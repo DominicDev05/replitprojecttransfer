@@ -12,5 +12,21 @@
       "reason": "Stop Loss: -25.7% loss exceeds 25.0% limit",
       "monitoring_hours": 19.925103836523164
     }
+  },
+  "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump_buy": {
+    "timestamp": 1760203501.8917792,
+    "token_address": "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump",
+    "token_name": "Agent Nigga AI",
+    "signal_type": "buy",
+    "process_id": 3781,
+    "content_hash": "156ea33a78ffb947",
+    "metadata": {
+      "token_name": "Agent Nigga AI",
+      "signal_type": "HIGH_CONVICTION",
+      "conviction_score": 7,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why Agent Nigga AI is a BUY:**\n1. viral social activity\n2. good liquidity 32.9%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 70.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
   }
 }

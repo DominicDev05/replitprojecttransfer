@@ -2022,18 +2022,17 @@
   },
   "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump": {
     "token_name": "Workcoin",
-    "attempts": 2,
-    "last_attempt_time": 1760196227.0742702,
-    "first_attempt_time": 1760195089.161967,
-    "last_rejection_reason": "5min volume spike 112.0x exceeds 50.0x limit (STANDARD)",
+    "attempts": 4,
+    "last_attempt_time": 1760203508.4186451,
+    "first_attempt_time": 1760203508.4186451,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 41.8x extrapolated ratio (Max for young token: 35.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 41.8x extrapolated ratio (Max for young token: 35.0x)",
     "rejection_history": [
       {
-        "time": 1760195089.161967,
-        "reason": "5min volume spike 77.7x exceeds 50.0x limit (STANDARD)"
-      },
-      {
-        "time": 1760196227.0742702,
-        "reason": "5min volume spike 112.0x exceeds 50.0x limit (STANDARD)"
+        "time": 1760203508.4186451,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 41.8x extrapolated ratio (Max for young token: 35.0x)",
+        "permanent": true
       }
     ]
   },
@@ -2498,10 +2497,10 @@
   },
   "BB86i3PeTpdZdNq7Xs5a7axLqEADZWrHG9HuKVPmxEd5": {
     "token_name": "NFT Strategy",
-    "attempts": 2,
-    "last_attempt_time": 1760199351.1408706,
+    "attempts": 3,
+    "last_attempt_time": 1760203123.543999,
     "first_attempt_time": 1760197356.0770335,
-    "last_rejection_reason": "5min volume spike 51.5x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 55.6x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1760197356.0770335,
@@ -2510,6 +2509,10 @@
       {
         "time": 1760199351.1408706,
         "reason": "5min volume spike 51.5x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1760203123.543999,
+        "reason": "5min volume spike 55.6x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -2898,8 +2901,8 @@
   },
   "5HjiM7wPxELV4nMtaTrtZSTvZxnAmKeVcfM4qefxpump": {
     "token_name": "futardio",
-    "attempts": 2,
-    "last_attempt_time": 1760200142.2705884,
+    "attempts": 3,
+    "last_attempt_time": 1760203769.1151853,
     "first_attempt_time": 1760199101.9206846,
     "last_rejection_reason": "No Solana trading pairs found",
     "rejection_history": [
@@ -2909,6 +2912,10 @@
       },
       {
         "time": 1760200142.2705884,
+        "reason": "No Solana trading pairs found"
+      },
+      {
+        "time": 1760203769.1151853,
         "reason": "No Solana trading pairs found"
       }
     ]
@@ -3332,14 +3339,18 @@
   },
   "69YKQcinMVQPxnaUmjJXAG8KkPqLkbUoWLrYr7im8G5j": {
     "token_name": "\u5931\u4e1a\u2728",
-    "attempts": 1,
-    "last_attempt_time": 1760202196.29851,
+    "attempts": 2,
+    "last_attempt_time": 1760203123.5084345,
     "first_attempt_time": 1760202196.29851,
-    "last_rejection_reason": "5min volume spike 51.8x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "Liquidity/MC ratio 1.6% too high (max 100%)",
     "rejection_history": [
       {
         "time": 1760202196.29851,
         "reason": "5min volume spike 51.8x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1760203123.5084345,
+        "reason": "Liquidity/MC ratio 1.6% too high (max 100%)"
       }
     ]
   },
@@ -3358,27 +3369,35 @@
   },
   "2dLgD325dk2tipBEccxpaHii9N3VYHSiWzfBrRfLiHiV": {
     "token_name": "CoT Backrooms",
-    "attempts": 1,
-    "last_attempt_time": 1760202196.352331,
+    "attempts": 2,
+    "last_attempt_time": 1760203123.5685842,
     "first_attempt_time": 1760202196.352331,
-    "last_rejection_reason": "Volume/MC ratio 307.5x exceeds 50.0x limit (STANDARD, 153.1m old)",
+    "last_rejection_reason": "Volume/MC ratio 73.3x exceeds 50.0x limit (STANDARD, 168.6m old)",
     "rejection_history": [
       {
         "time": 1760202196.352331,
         "reason": "Volume/MC ratio 307.5x exceeds 50.0x limit (STANDARD, 153.1m old)"
+      },
+      {
+        "time": 1760203123.5685842,
+        "reason": "Volume/MC ratio 73.3x exceeds 50.0x limit (STANDARD, 168.6m old)"
       }
     ]
   },
   "4vCbXzfENLwEui6CcBxh5uMWaZGapvkbsjM4Jid38aK1": {
     "token_name": "\u82f1\u4f1f\u8fbe",
-    "attempts": 1,
-    "last_attempt_time": 1760202379.9165397,
+    "attempts": 2,
+    "last_attempt_time": 1760203308.2130353,
     "first_attempt_time": 1760202379.9165397,
-    "last_rejection_reason": "5min volume spike 794.5x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 938.6x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1760202379.9165397,
         "reason": "5min volume spike 794.5x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1760203308.2130353,
+        "reason": "5min volume spike 938.6x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -3426,27 +3445,35 @@
   },
   "HSbGLgSZAjrc1C1DQrA2dArp8eY1tkZevexrd1LZNfEa": {
     "token_name": "hajimi_CTO_BNBMEME",
-    "attempts": 1,
-    "last_attempt_time": 1760202566.5327094,
+    "attempts": 2,
+    "last_attempt_time": 1760203492.597253,
     "first_attempt_time": 1760202566.5327094,
-    "last_rejection_reason": "5min volume spike 583.8x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 428.0x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1760202566.5327094,
         "reason": "5min volume spike 583.8x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1760203492.597253,
+        "reason": "5min volume spike 428.0x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
   "5kaiwZd7iw3sGqVatUEv98zaN7VNvF18DEz4DdHEcgkQ": {
     "token_name": "\u8c46\u5305AI\u2728.",
-    "attempts": 1,
-    "last_attempt_time": 1760202566.5629418,
+    "attempts": 2,
+    "last_attempt_time": 1760203492.6418087,
     "first_attempt_time": 1760202566.5629418,
-    "last_rejection_reason": "5min volume spike 816.6x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 606.4x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1760202566.5629418,
         "reason": "5min volume spike 816.6x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1760203492.6418087,
+        "reason": "5min volume spike 606.4x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -3468,13 +3495,17 @@
   },
   "DKpp6dRn1Wnsaatjr5MXeH1ZWYKj4kxKs5tdgZefpump": {
     "token_name": "Lovecoin",
-    "attempts": 1,
-    "last_attempt_time": 1760202578.3908446,
+    "attempts": 2,
+    "last_attempt_time": 1760203574.110638,
     "first_attempt_time": 1760202578.3908446,
     "last_rejection_reason": "No Solana trading pairs found",
     "rejection_history": [
       {
         "time": 1760202578.3908446,
+        "reason": "No Solana trading pairs found"
+      },
+      {
+        "time": 1760203574.110638,
         "reason": "No Solana trading pairs found"
       }
     ]
@@ -3494,27 +3525,35 @@
   },
   "AyKsg9D1zZDQ8TW9YqvAzoW1r6hiEbqMS88JFhPgn2xq": {
     "token_name": "\ud83d\udcb0\ud83d\udcb0\u5173\u7a0e1011\ud83d\udcb0",
-    "attempts": 1,
-    "last_attempt_time": 1760202759.6313865,
+    "attempts": 2,
+    "last_attempt_time": 1760203755.1265306,
     "first_attempt_time": 1760202759.6313865,
-    "last_rejection_reason": "5min volume spike 99.2x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "Liquidity/MC ratio 1.5% too high (max 100%)",
     "rejection_history": [
       {
         "time": 1760202759.6313865,
         "reason": "5min volume spike 99.2x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1760203755.1265306,
+        "reason": "Liquidity/MC ratio 1.5% too high (max 100%)"
       }
     ]
   },
   "FoxEdX48akaFdrXS3BdK32XfATZcnYskig5HLqCyruyn": {
     "token_name": "Konstantin Galish",
-    "attempts": 1,
-    "last_attempt_time": 1760202759.6507692,
+    "attempts": 2,
+    "last_attempt_time": 1760203755.1469505,
     "first_attempt_time": 1760202759.6507692,
-    "last_rejection_reason": "5min volume spike 959.8x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 932.1x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1760202759.6507692,
         "reason": "5min volume spike 959.8x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1760203755.1469505,
+        "reason": "5min volume spike 932.1x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -3544,6 +3583,210 @@
         "time": 1760202942.5871766,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 136.2x extrapolated ratio (Max for very_young token: 45.0x)",
         "permanent": true
+      }
+    ]
+  },
+  "GThvU8DCEpXTL8KSnXyov8VSfNubqNxLCU8zKR1XtXy9": {
+    "token_name": "\u9ed1\u5929\u9e45",
+    "attempts": 1,
+    "last_attempt_time": 1760203123.5227191,
+    "first_attempt_time": 1760203123.5227191,
+    "last_rejection_reason": "5min volume spike 571.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760203123.5227191,
+        "reason": "5min volume spike 571.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "BfiyAHVVcHMyNuzDFBHvzFppLQzewWUqNrMERwTexhDw": {
+    "token_name": "SuiDex Token",
+    "attempts": 1,
+    "last_attempt_time": 1760203123.5773852,
+    "first_attempt_time": 1760203123.5773852,
+    "last_rejection_reason": "5min volume spike 64.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760203123.5773852,
+        "reason": "5min volume spike 64.0x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "DjYNWJgn6xn29ryvLJgjmtZXxZ7qqjth1zAHfWk6Z9Kb": {
+    "token_name": "\u5e01\u5708\u9ed1\u5929\u9e45",
+    "attempts": 1,
+    "last_attempt_time": 1760203308.2263038,
+    "first_attempt_time": 1760203308.2263038,
+    "last_rejection_reason": "5min volume spike 52.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760203308.2263038,
+        "reason": "5min volume spike 52.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "9W5FL2QqwDQy19bCFrZP2XPuxPAX1iK78JDz97bgpump": {
+    "token_name": "Agent Nigga AI",
+    "attempts": 4,
+    "last_attempt_time": 1760203311.6236942,
+    "first_attempt_time": 1760203311.6236942,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 46.3x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 46.3x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1760203311.6236942,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 46.3x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "FbLJ43skAmcre3e1PoU5itpWvZiCZJcnwfLZUi3iqK23": {
+    "token_name": "\u9ed1\u5929\u9e45",
+    "attempts": 1,
+    "last_attempt_time": 1760203492.5841753,
+    "first_attempt_time": 1760203492.5841753,
+    "last_rejection_reason": "5min volume spike 432.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760203492.5841753,
+        "reason": "5min volume spike 432.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "DJWfmtG2eiCeMFGHTcSD5WkPjeGvYpfV73RnDwJbgQCM": {
+    "token_name": "Gold_Cryptoz.\ud83c\udf1f",
+    "attempts": 1,
+    "last_attempt_time": 1760203492.6150198,
+    "first_attempt_time": 1760203492.6150198,
+    "last_rejection_reason": "5min volume spike 563.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760203492.6150198,
+        "reason": "5min volume spike 563.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "BJXXApTi9qiJwUygoFch5eDhvHBJ2vKAMrUtNyR2ejdK": {
+    "token_name": "\u5de8\u9cb8\u5e01\ud83d\udd25",
+    "attempts": 1,
+    "last_attempt_time": 1760203492.6233678,
+    "first_attempt_time": 1760203492.6233678,
+    "last_rejection_reason": "Liquidity/MC ratio 1.9% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1760203492.6233678,
+        "reason": "Liquidity/MC ratio 1.9% too high (max 100%)"
+      }
+    ]
+  },
+  "6WsTKSmEAg4Vns4pwMwZztrpP4pwF3fPtUCKBvydETHT": {
+    "token_name": "Goonr AI",
+    "attempts": 1,
+    "last_attempt_time": 1760203492.6864748,
+    "first_attempt_time": 1760203492.6864748,
+    "last_rejection_reason": "5min volume spike 108.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760203492.6864748,
+        "reason": "5min volume spike 108.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "ASpApA4UguKTiz4e9khVvQMuCviAJ13DJTQ44qATZTwf": {
+    "token_name": "Sapnap",
+    "attempts": 4,
+    "last_attempt_time": 1760203493.8847697,
+    "first_attempt_time": 1760203493.8847697,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 93.2x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 93.2x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1760203493.8847697,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 93.2x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "8wtAKRx4h32tHYaK24vPSnksqxczJE2YAaEoU5aqKnqp": {
+    "token_name": "\u9a6c\u55bd\u4eba\u751f\uff01",
+    "attempts": 4,
+    "last_attempt_time": 1760203507.8109326,
+    "first_attempt_time": 1760203507.8109326,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 142.9x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 142.9x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1760203507.8109326,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 142.9x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "hjBSFCCRiGgHBRayiz6KVL9qzDC5KrJmwTEf7Hh8p4P": {
+    "token_name": "@YOMIRGO",
+    "attempts": 1,
+    "last_attempt_time": 1760203535.6803827,
+    "first_attempt_time": 1760203535.6803827,
+    "last_rejection_reason": "5min volume spike 385.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760203535.6803827,
+        "reason": "5min volume spike 385.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "4xH82iftz6qW69M3AEW3bjc36ZA6rrXSRTGZbS72jxMk": {
+    "token_name": "sunwukong \u5b59\u609f\u7a7a\u2728",
+    "attempts": 1,
+    "last_attempt_time": 1760203535.7299345,
+    "first_attempt_time": 1760203535.7299345,
+    "last_rejection_reason": "5min volume spike 702.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760203535.7299345,
+        "reason": "5min volume spike 702.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "FFBrUugeH7p4zq3uzqygdyCcn31uR6arqzw7SKBxHDBQ": {
+    "token_name": "\u5173\u7a0e\u6218CHINA",
+    "attempts": 1,
+    "last_attempt_time": 1760203755.080905,
+    "first_attempt_time": 1760203755.080905,
+    "last_rejection_reason": "5min volume spike 430.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760203755.080905,
+        "reason": "5min volume spike 430.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "3g3Fkv9w314AThES32d3Hd6Bjjj3QBHRiw2tbmuAtBXG": {
+    "token_name": ".\u609f\u7a7a\u5e01",
+    "attempts": 1,
+    "last_attempt_time": 1760203755.1099753,
+    "first_attempt_time": 1760203755.1099753,
+    "last_rejection_reason": "5min volume spike 63.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1760203755.1099753,
+        "reason": "5min volume spike 63.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "6CHsQPcfjPj6zQzotCHYyixN7rPNmorUWJayCtr3Qm6D": {
+    "token_name": "tariffcoin",
+    "attempts": 1,
+    "last_attempt_time": 1760203755.2064369,
+    "first_attempt_time": 1760203755.2064369,
+    "last_rejection_reason": "Liquidity/MC ratio 0.0% too low (min 20%)",
+    "rejection_history": [
+      {
+        "time": 1760203755.2064369,
+        "reason": "Liquidity/MC ratio 0.0% too low (min 20%)"
       }
     ]
   }

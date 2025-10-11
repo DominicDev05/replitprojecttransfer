@@ -5205,5 +5205,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "stop_loss"
+  },
+  {
+    "timestamp": 1760203555.1704378,
+    "token_address": "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump",
+    "token_symbol": "Workcoin",
+    "token_name": "Workcoin",
+    "entry_market_cap": 61643,
+    "entry_liquidity": 28291,
+    "social_score": 70,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -14.196259104845643,
+    "learning_roi": -14.196259104845643,
+    "max_roi": 33.870836915789305,
+    "hours_held": 0.9995683483282725,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false,
+    "is_sustainable": false,
+    "sustainable_reason": "Marginal outcome: -14.2% ROI (too small to learn from)",
+    "clear_failure": false,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "major_drawdown"
   }
 ]

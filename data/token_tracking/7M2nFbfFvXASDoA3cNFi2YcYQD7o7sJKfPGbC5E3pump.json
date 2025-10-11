@@ -1,0 +1,90 @@
+{
+  "address": "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump",
+  "symbol": "agentnigga",
+  "name": "Agent Nigga AI",
+  "entry_time": 1760203502.8412616,
+  "entry_price": 0.0001215,
+  "entry_market_cap": 122727,
+  "entry_liquidity": 40422,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 7,
+  "signal_type": "HIGH_CONVICTION",
+  "ai_confidence": 70.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1760462702.8412616,
+  "monitoring_session_id": "4b05dc26-4b4a-4d47-9484-179a9150ef12",
+  "monitoring_session_start_time": 1760203502.841261,
+  "max_price_seen": 0.0001454,
+  "current_price": 0.0001395,
+  "last_price_update": 1760203845.6536143,
+  "ath_price": 0.0001454,
+  "ath_timestamp": 1760203601.1462564,
+  "ath_market_cap": 145437,
+  "current_market_cap": 139508,
+  "max_market_cap": 145437,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0003645,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0006075,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.000972,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": -0.9989651828855917,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1760203503.192634,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760203540.0250208,
+      "roi": -0.9989651828855917
+    },
+    {
+      "timestamp": 1760203601.1462407,
+      "roi": 16.68500004074083
+    },
+    {
+      "timestamp": 1760203662.2917,
+      "roi": 18.504485565523478
+    },
+    {
+      "timestamp": 1760203723.3814745,
+      "roi": 14.67484742558687
+    },
+    {
+      "timestamp": 1760203784.4039273,
+      "roi": 16.75751872041197
+    },
+    {
+      "timestamp": 1760203845.6536155,
+      "roi": 10.147726254206491
+    }
+  ]
+}

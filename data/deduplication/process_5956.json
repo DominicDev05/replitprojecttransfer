@@ -1,0 +1,32 @@
+{
+  "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump_sell": {
+    "timestamp": 1760203555.9655075,
+    "token_address": "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump",
+    "token_name": "Workcoin",
+    "signal_type": "sell",
+    "process_id": 5956,
+    "content_hash": "5ad85c3819b409c7",
+    "metadata": {
+      "token_name": "Workcoin",
+      "roi_percent": -14.196259104845643,
+      "reason": "Major Drawdown: 35.9% from peak",
+      "monitoring_hours": 0.9995871436595917
+    }
+  },
+  "35PiucDSo3qt3MnjxmKVsEp1hV4NZBubm27GbhW6pump_buy": {
+    "timestamp": 1760203767.2200027,
+    "token_address": "35PiucDSo3qt3MnjxmKVsEp1hV4NZBubm27GbhW6pump",
+    "token_name": "CallScan",
+    "signal_type": "buy",
+    "process_id": 5956,
+    "content_hash": "ede7c3b90439eb60",
+    "metadata": {
+      "token_name": "CallScan",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on CallScan:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  }
+}

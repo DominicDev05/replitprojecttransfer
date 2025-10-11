@@ -1,46 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1760115949.107916,
-      "token_name": "Banter Royale",
-      "token_address": "BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Banter Royale:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
-      "market_cap": 193568.875785269,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1760116352.878918,
-      "token_name": "ohler55/ojg",
-      "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 57.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on ohler55/ojg:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
-      "market_cap": 211866.77472632244,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1760116543.0987341,
-      "token_name": "The Last Trencher",
-      "token_address": "CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 68.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why The Last Trencher is a BUY:**\n1. viral social activity\n2. good liquidity 30.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potentia...",
-      "market_cap": 168722.62184799972,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1760116750.6550333,
-      "token_name": "Housewife Olympics",
-      "token_address": "8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Housewife Olympics:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
-      "market_cap": 167161.81352866095,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1760118440.570701,
       "token_name": "ohler55/ojg",
       "token_address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
@@ -339,8 +299,38 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Furbu Furbies:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build...",
       "market_cap": 165733.7015685253,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1760203501.2553294,
+      "token_name": "Agent Nigga AI",
+      "token_address": "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 70.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why Agent Nigga AI is a BUY:**\n1. viral social activity\n2. good liquidity 32.9%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potenti...",
+      "market_cap": 122727.74091621806,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760203564.4837613,
+      "token_name": "Agent Nigga AI",
+      "token_address": "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 70.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why Agent Nigga AI is a BUY:**\n1. viral social activity\n2. good liquidity 30.2%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potenti...",
+      "market_cap": 145142.1956232425,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1760203766.5403576,
+      "token_name": "CallScan",
+      "token_address": "35PiucDSo3qt3MnjxmKVsEp1hV4NZBubm27GbhW6pump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on CallScan:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+      "market_cap": 266729.0217465099,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1760202384.5839503,
-  "total_signals": 34
+  "last_updated": 1760203766.5403664,
+  "total_signals": 33
 }

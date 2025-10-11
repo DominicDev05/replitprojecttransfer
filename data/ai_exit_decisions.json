@@ -3,1230 +3,6 @@
     "decision": {
       "action_type": "hold",
       "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-5.7%",
-      "confidence": 0.2271428571428572,
-      "technical_context": {
-        "current_roi": -5.695070547751781,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 13.191997381241213,
-        "time_in_trade_hours": 0.18616307755311332,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 13.191997381241213,
-        "time_since_ath_minutes": 3.421650485197703,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": -148.57914448272481,
-        "roi_velocity_15min": -30.610262786242288,
-        "roi_velocity_30min": -30.610262361292904,
-        "roi_acceleration": -117.96887243905013,
-        "volatility_regime": "moderate",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -30.591834146050022,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760114402.7575004
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01803,
-      "market_cap": 180328,
-      "entry_market_cap": 191218,
-      "liquidity": 86453,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -5.695070547751781,
-      "max_roi": 8.636216255791819,
-      "drawdown": 13.191997381241213
-    },
-    "decision_timestamp": 1760114402.7576156
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-5.4%",
-      "confidence": 0.2271428571428572,
-      "technical_context": {
-        "current_roi": -5.416331098536749,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 12.935416787014036,
-        "time_in_trade_hours": 0.20337895532449088,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 12.935416787014036,
-        "time_since_ath_minutes": 4.454603159427643,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": -126.28355314785675,
-        "roi_velocity_15min": -26.646400388385658,
-        "roi_velocity_30min": -26.646400023750306,
-        "roi_acceleration": -99.63714396850338,
-        "volatility_regime": "moderate",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -26.631715937584826,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760114464.7355413
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01808,
-      "market_cap": 180861,
-      "entry_market_cap": 191218,
-      "liquidity": 86566,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -5.416331098536749,
-      "max_roi": 8.636216255791819,
-      "drawdown": 12.935416787014036
-    },
-    "decision_timestamp": 1760114464.7357352
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-7.3%",
-      "confidence": 0.22784090909090915,
-      "technical_context": {
-        "current_roi": -7.271281992281062,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 14.642905281805401,
-        "time_in_trade_hours": 0.2206194903453191,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 14.642905281805401,
-        "time_since_ath_minutes": 5.489035220940908,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": -139.99014091600984,
-        "roi_velocity_15min": -32.975223580616635,
-        "roi_velocity_30min": -32.975223154752996,
-        "roi_acceleration": -107.01490815655008,
-        "volatility_regime": "moderate",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -32.9584717858834,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760114526.8006482
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01773,
-      "market_cap": 177314,
-      "entry_market_cap": 191218,
-      "liquidity": 85715,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -7.271281992281062,
-      "max_roi": 8.636216255791819,
-      "drawdown": 14.642905281805401
-    },
-    "decision_timestamp": 1760114526.80084
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-6.1%",
-      "confidence": 1,
-      "technical_context": {
-        "current_roi": -6.128607139495236,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 13.591069262318756,
-        "time_in_trade_hours": 0.23785140613714853,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 13.591069262318756,
-        "time_since_ath_minutes": 6.522950140635173,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": 46.10822872111196,
-        "roi_velocity_15min": -25.77868283038107,
-        "roi_velocity_30min": -25.77868250004569,
-        "roi_acceleration": 71.8869075121871,
-        "volatility_regime": "moderate",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -25.766535733701282,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760114588.8354619
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01794,
-      "market_cap": 179499,
-      "entry_market_cap": 191218,
-      "liquidity": 86096,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -6.128607139495236,
-      "max_roi": 8.636216255791819,
-      "drawdown": 13.591069262318756
-    },
-    "decision_timestamp": 1760114588.8356173
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-8.5%",
-      "confidence": 0.5828571428571427,
-      "technical_context": {
-        "current_roi": -8.510705059147151,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 15.783798355573527,
-        "time_in_trade_hours": 0.2551714729600483,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 15.783798355573527,
-        "time_since_ath_minutes": 7.562154177824656,
-        "is_dumping_from_ath": true,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": -25.289729078762086,
-        "roi_velocity_15min": -61.89301520339267,
-        "roi_velocity_30min": -33.3675393507537,
-        "roi_acceleration": 36.60328684884146,
-        "volatility_regime": "high",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -33.3528842168309,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760114651.1876628
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01749,
-      "market_cap": 174944,
-      "entry_market_cap": 191218,
-      "liquidity": 85151,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -8.510705059147151,
-      "max_roi": 8.636216255791819,
-      "drawdown": 15.783798355573527
-    },
-    "decision_timestamp": 1760114651.1877766
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-7.4%",
-      "confidence": 0.5806818181818181,
-      "technical_context": {
-        "current_roi": -7.387902812496732,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 14.75025513642578,
-        "time_in_trade_hours": 0.2724193436569638,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 14.75025513642578,
-        "time_since_ath_minutes": 8.597026411692301,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": -15.855466435439894,
-        "roi_velocity_15min": -41.2030096862822,
-        "roi_velocity_30min": -27.130757024847924,
-        "roi_acceleration": 25.347543673642484,
-        "volatility_regime": "moderate",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -27.11959535581621,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760114713.2800958
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.0177,
-      "market_cap": 177091,
-      "entry_market_cap": 191218,
-      "liquidity": 85552,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -7.387902812496732,
-      "max_roi": 8.636216255791819,
-      "drawdown": 14.75025513642578
-    },
-    "decision_timestamp": 1760114713.280281
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-7.0%",
-      "confidence": 0.5785310734463276,
-      "technical_context": {
-        "current_roi": -7.0171218190756095,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 14.408949993260547,
-        "time_in_trade_hours": 0.2896655061509874,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 14.408949993260547,
-        "time_since_ath_minutes": 9.631796153386434,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": -18.524337820364035,
-        "roi_velocity_15min": -23.933429263119343,
-        "roi_velocity_30min": -24.23428859742375,
-        "roi_acceleration": 5.409092426836818,
-        "volatility_regime": "moderate",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -24.22491210379596,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760114775.3662965
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01777,
-      "market_cap": 177800,
-      "entry_market_cap": 191218,
-      "liquidity": 85655,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -7.0171218190756095,
-      "max_roi": 8.636216255791819,
-      "drawdown": 14.408949993260547
-    },
-    "decision_timestamp": 1760114775.3664763
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-5.5%",
-      "confidence": 0.7292134831460674,
-      "technical_context": {
-        "current_roi": -5.469673357110732,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 12.984518514239502,
-        "time_in_trade_hours": 0.30690858635637497,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 12.984518514239502,
-        "time_since_ath_minutes": 10.666380945841471,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": -1.4039401961431828,
-        "roi_velocity_15min": -45.008372727426256,
-        "roi_velocity_30min": -17.828341655447023,
-        "roi_acceleration": 43.604430891553356,
-        "volatility_regime": "moderate",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -17.821831187397056,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760114837.4413352
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01807,
-      "market_cap": 180759,
-      "entry_market_cap": 191218,
-      "liquidity": 86303,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -5.469673357110732,
-      "max_roi": 8.636216255791819,
-      "drawdown": 12.984518514239502
-    },
-    "decision_timestamp": 1760114837.4415152
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-5.0%",
-      "confidence": 1,
-      "technical_context": {
-        "current_roi": -4.95769226746436,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 12.513238210771572,
-        "time_in_trade_hours": 0.3241390707757738,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 12.513238210771572,
-        "time_since_ath_minutes": 11.700210026899974,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": 28.933290772555257,
-        "roi_velocity_15min": -42.28079567419868,
-        "roi_velocity_30min": -15.300243741847408,
-        "roi_acceleration": 71.21408298294696,
-        "volatility_regime": "moderate",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -15.294953522468942,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760114899.47115
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01817,
-      "market_cap": 181738,
-      "entry_market_cap": 191218,
-      "liquidity": 86511,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -4.95769226746436,
-      "max_roi": 8.636216255791819,
-      "drawdown": 12.513238210771572
-    },
-    "decision_timestamp": 1760114899.4713087
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-3.6%",
-      "confidence": 1,
-      "technical_context": {
-        "current_roi": -3.599033563785836,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 11.262588334970056,
-        "time_in_trade_hours": 0.3414667121569316,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 11.262588334970056,
-        "time_since_ath_minutes": 12.739868533611297,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": 49.05654348202086,
-        "roi_velocity_15min": -44.76464602530748,
-        "roi_velocity_30min": -10.543385088910114,
-        "roi_acceleration": 93.82118483028239,
-        "volatility_regime": "moderate",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -10.539924608775582,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760114961.8506207
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01843,
-      "market_cap": 184336,
-      "entry_market_cap": 191218,
-      "liquidity": 87164,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -3.599033563785836,
-      "max_roi": 8.636216255791819,
-      "drawdown": 11.262588334970056
-    },
-    "decision_timestamp": 1760114961.850815
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-5.9%",
-      "confidence": 1,
-      "technical_context": {
-        "current_roi": -5.917852921796065,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 13.397069300829914,
-        "time_in_trade_hours": 0.3591100236442354,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 13.397069300829914,
-        "time_since_ath_minutes": 13.798467214902242,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": 16.93225931659468,
-        "roi_velocity_15min": -45.11889973826065,
-        "roi_velocity_30min": -16.48436338913403,
-        "roi_acceleration": 62.05115616789756,
-        "volatility_regime": "moderate",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -16.479218703893352,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760115025.3664985
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01799,
-      "market_cap": 179902,
-      "entry_market_cap": 191218,
-      "liquidity": 86060,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -5.917852921796065,
-      "max_roi": 8.636216255791819,
-      "drawdown": 13.397069300829914
-    },
-    "decision_timestamp": 1760115025.3666782
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-1.3%",
-      "confidence": 1,
-      "technical_context": {
-        "current_roi": -1.3340794276689434,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 9.177690485818266,
-        "time_in_trade_hours": 0.3771630495786667,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 9.177690485818266,
-        "time_since_ath_minutes": 14.881648766994477,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": 69.0874128596425,
-        "roi_velocity_15min": -26.37011661018482,
-        "roi_velocity_30min": -3.5381936586756337,
-        "roi_acceleration": 95.45752191218185,
-        "volatility_regime": "moderate",
-        "reversal_signals": {
-          "bearish_signals": 0,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -3.5371422644369552,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760115090.3577266
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01886,
-      "market_cap": 188667,
-      "entry_market_cap": 191218,
-      "liquidity": 87902,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -1.3340794276689434,
-      "max_roi": 8.636216255791819,
-      "drawdown": 9.177690485818266
-    },
-    "decision_timestamp": 1760115090.3579164
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-5.7%",
-      "confidence": 0.7277777777777777,
-      "technical_context": {
-        "current_roi": -5.666830528506731,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 13.166002349180674,
-        "time_in_trade_hours": 0.3989317075411479,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 13.166002349180674,
-        "time_since_ath_minutes": 16.187768228848775,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": -2.360567332867086,
-        "roi_velocity_15min": -55.86424953871612,
-        "roi_velocity_30min": -14.209005399556494,
-        "roi_acceleration": 53.50368113637596,
-        "volatility_regime": "moderate",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -14.205013599633316,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760115168.7245107
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01803,
-      "market_cap": 180382,
-      "entry_market_cap": 191218,
-      "liquidity": 86264,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -5.666830528506731,
-      "max_roi": 8.636216255791819,
-      "drawdown": 13.166002349180674
-    },
-    "decision_timestamp": 1760115168.7246144
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-6.9%",
-      "confidence": 0.2284530386740331,
-      "technical_context": {
-        "current_roi": -6.948613624240396,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 14.345887971039609,
-        "time_in_trade_hours": 0.4161713061067793,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 14.345887971039609,
-        "time_since_ath_minutes": 17.222144138813018,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": -23.84007919292767,
-        "roi_velocity_15min": -1.6523159243942829,
-        "roi_velocity_30min": -16.70101951727874,
-        "roi_acceleration": -22.18776124496444,
-        "volatility_regime": "moderate",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -16.696521982909164,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760115230.7871783
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01779,
-      "market_cap": 177931,
-      "entry_market_cap": 191218,
-      "liquidity": 85777,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -6.948613624240396,
-      "max_roi": 8.636216255791819,
-      "drawdown": 14.345887971039609
-    },
-    "decision_timestamp": 1760115230.7872856
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-7.2%",
-      "confidence": 0.2284530386740331,
-      "technical_context": {
-        "current_roi": -7.213756027152256,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 14.58995243871912,
-        "time_in_trade_hours": 0.43348521722687616,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 14.58995243871912,
-        "time_since_ath_minutes": 18.2609788219134,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": -18.512324937293485,
-        "roi_velocity_15min": -3.353614943162766,
-        "roi_velocity_30min": -16.645599456496143,
-        "roi_acceleration": -15.158708172510387,
-        "volatility_regime": "moderate",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -16.641295788151872,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760115293.1172233
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01774,
-      "market_cap": 177424,
-      "entry_market_cap": 191218,
-      "liquidity": 85569,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -7.213756027152256,
-      "max_roi": 8.636216255791819,
-      "drawdown": 14.58995243871912
-    },
-    "decision_timestamp": 1760115293.1173377
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-7.8%",
-      "confidence": 0.2326815642458101,
-      "technical_context": {
-        "current_roi": -7.8402660837368865,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 15.166657038877016,
-        "time_in_trade_hours": 0.45071061306529575,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 15.166657038877016,
-        "time_since_ath_minutes": 19.29450257619222,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": -46.2331372441966,
-        "roi_velocity_15min": -8.378199520415098,
-        "roi_velocity_30min": -17.39966982390958,
-        "roi_acceleration": -37.85493323557368,
-        "volatility_regime": "high",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -17.395343156271117,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760115355.1285846
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01762,
-      "market_cap": 176226,
-      "entry_market_cap": 191218,
-      "liquidity": 85314,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -7.8402660837368865,
-      "max_roi": 8.636216255791819,
-      "drawdown": 15.166657038877016
-    },
-    "decision_timestamp": 1760115355.128776
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
-      "reasoning": "Hold position: early in potential move. ROI: +-8.3%",
-      "confidence": 0.2326815642458101,
-      "technical_context": {
-        "current_roi": -8.253407106025582,
-        "max_roi_achieved": 8.636216255791819,
-        "drawdown_from_peak": 15.546954730133056,
-        "time_in_trade_hours": 0.4685641046365102,
-        "tp_signals_sent": 0,
-        "remaining_tp_slots": 3,
-        "tp_position": "1/3",
-        "ath_roi": 8.636216255791819,
-        "dump_from_ath_pct": 15.546954730133056,
-        "time_since_ath_minutes": 20.36571207443873,
-        "is_dumping_from_ath": false,
-        "trend_direction": "unknown",
-        "trend_strength": 0.5,
-        "momentum_score": 0,
-        "roi_velocity_5min": -75.59897029269905,
-        "roi_velocity_15min": -11.053583053041363,
-        "roi_velocity_30min": -17.618467399068553,
-        "roi_acceleration": -64.54537985178187,
-        "volatility_regime": "high",
-        "reversal_signals": {
-          "bearish_signals": 1,
-          "bullish_signals": 0,
-          "reversal_risk": "low"
-        },
-        "multi_timeframe_reversal": {
-          "timeframes_bearish": 0,
-          "timeframes_bullish": 0,
-          "confluence_strength": 0.0,
-          "reversal_confirmed": false
-        },
-        "resistance_proximity": "clear",
-        "volume_profile": "low",
-        "liquidity_health": "excellent",
-        "social_momentum": 0,
-        "market_correlation": {
-          "sector_bearish": false,
-          "correlation_strength": 0.0
-        },
-        "profit_velocity": -17.61425323960756,
-        "time_decay_factor": 1.0
-      },
-      "risk_assessment": {
-        "risk_level": "moderate"
-      },
-      "potential_upside": 0,
-      "decision_timestamp": 1760115419.401237
-    },
-    "token_context": {
-      "symbol": "OJG",
-      "address": "7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit",
-      "entry_price": 0.02045,
-      "current_price": 0.01754,
-      "market_cap": 175436,
-      "entry_market_cap": 191218,
-      "liquidity": 85199,
-      "trend_direction": "unknown"
-    },
-    "tracking_state": {
-      "entry_time": 1760113732.569985,
-      "current_roi": -8.253407106025582,
-      "max_roi": 8.636216255791819,
-      "drawdown": 15.546954730133056
-    },
-    "decision_timestamp": 1760115419.4014304
-  },
-  {
-    "decision": {
-      "action_type": "hold",
-      "percent_to_exit": 0,
       "reasoning": "Hold position: early in potential move. ROI: +-6.2%",
       "confidence": 0.22912087912087908,
       "technical_context": {
@@ -72022,5 +70798,1229 @@
       "drawdown": 3.8183654007965444
     },
     "decision_timestamp": 1760203025.4952335
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-0.2%",
+      "confidence": 0.4874015748031495,
+      "technical_context": {
+        "current_roi": -0.2210964789815886,
+        "max_roi_achieved": 1.5847147114633964,
+        "drawdown_from_peak": 1.7776406574297414,
+        "time_in_trade_hours": 1.1446815003951392,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 1.5847147114633964,
+        "dump_from_ath_pct": 1.7776406574297414,
+        "time_since_ath_minutes": 14.729898329575857,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": -6.6045291973360944,
+        "roi_velocity_15min": -3.6822697654735728,
+        "roi_velocity_30min": 29.444927623410468,
+        "roi_acceleration": -2.922259092410674,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -0.19315108704026707,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1760203164.406415
+    },
+    "token_context": {
+      "symbol": "Furbies",
+      "address": "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump",
+      "entry_price": 0.0001756,
+      "current_price": 0.0001751,
+      "market_cap": 175101,
+      "entry_market_cap": 175489,
+      "liquidity": 47802,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760199043.552506,
+      "current_roi": -0.2210964789815886,
+      "max_roi": 1.5847147114633964,
+      "drawdown": 1.7776406574297414
+    },
+    "decision_timestamp": 1760203164.4066107
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-3.1%",
+      "confidence": 0.13346456692913378,
+      "technical_context": {
+        "current_roi": -3.110736285465186,
+        "max_roi_achieved": 1.5847147114633964,
+        "drawdown_from_peak": 4.622202277444326,
+        "time_in_trade_hours": 1.1871179321077134,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 1.5847147114633964,
+        "dump_from_ath_pct": 4.622202277444326,
+        "time_since_ath_minutes": 17.27608420451482,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": -33.05759761610595,
+        "roi_velocity_15min": -17.406708342465326,
+        "roi_velocity_30min": 19.582903846758324,
+        "roi_acceleration": -15.650886785445294,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -2.620410452142002,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1760203317.1775763
+    },
+    "token_context": {
+      "symbol": "Furbies",
+      "address": "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump",
+      "entry_price": 0.0001756,
+      "current_price": 0.00017,
+      "market_cap": 170030,
+      "entry_market_cap": 175489,
+      "liquidity": 47123,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760199043.552506,
+      "current_roi": -3.110736285465186,
+      "max_roi": 1.5847147114633964,
+      "drawdown": 4.622202277444326
+    },
+    "decision_timestamp": 1760203317.1777723
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-3.0%",
+      "confidence": 0.28346456692913374,
+      "technical_context": {
+        "current_roi": -2.9694168865285,
+        "max_roi_achieved": 1.5847147114633964,
+        "drawdown_from_peak": 4.483087451618331,
+        "time_in_trade_hours": 1.2337744044595294,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 1.5847147114633964,
+        "dump_from_ath_pct": 4.483087451618331,
+        "time_since_ath_minutes": 20.075472581386567,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": -7.568767109645821,
+        "roi_velocity_15min": 0.7281913289026984,
+        "roi_velocity_30min": 18.759394668670705,
+        "roi_acceleration": -8.296958033891732,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -2.4067745668125626,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1760203485.1408145
+    },
+    "token_context": {
+      "symbol": "Furbies",
+      "address": "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump",
+      "entry_price": 0.0001756,
+      "current_price": 0.0001702,
+      "market_cap": 170278,
+      "entry_market_cap": 175489,
+      "liquidity": 47216,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760199043.552506,
+      "current_roi": -2.9694168865285,
+      "max_roi": 1.5847147114633964,
+      "drawdown": 4.483087451618331
+    },
+    "decision_timestamp": 1760203485.1409473
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-1.0%",
+      "confidence": 0.7477777777777778,
+      "technical_context": {
+        "current_roi": -0.9989651828855917,
+        "max_roi_achieved": 0.0,
+        "drawdown_from_peak": 0.9989651828855917,
+        "time_in_trade_hours": 0.0004042177067862617,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 0.0,
+        "dump_from_ath_pct": 0.9989651828855917,
+        "time_since_ath_minutes": 0.024253153800964357,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.4,
+        "roi_velocity_5min": null,
+        "roi_velocity_15min": null,
+        "roi_velocity_30min": null,
+        "roi_acceleration": null,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -2471.317086261079,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.4,
+      "decision_timestamp": 1760203504.2967823
+    },
+    "token_context": {
+      "symbol": "agentnigga",
+      "address": "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump",
+      "entry_price": 0.0001215,
+      "current_price": 0.0001215,
+      "market_cap": 121501,
+      "entry_market_cap": 122727,
+      "liquidity": 40422,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760203502.8412616,
+      "current_roi": -0.9989651828855917,
+      "max_roi": 0.0,
+      "drawdown": 0.9989651828855917
+    },
+    "decision_timestamp": 1760203504.2968931
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-10.1%",
+      "confidence": 0,
+      "technical_context": {
+        "current_roi": -10.085492270006327,
+        "max_roi_achieved": 33.870836915789305,
+        "drawdown_from_peak": 32.83488039553089,
+        "time_in_trade_hours": 0.9948740757836236,
+        "tp_signals_sent": 2,
+        "remaining_tp_slots": 1,
+        "tp_position": "3/3",
+        "ath_roi": 33.870836915789305,
+        "dump_from_ath_pct": 32.83488039553089,
+        "time_since_ath_minutes": 50.503863819440205,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": -146.36434511584878,
+        "roi_velocity_15min": -118.16356541867667,
+        "roi_velocity_30min": -0.6987782910480335,
+        "roi_acceleration": -28.200778139662404,
+        "volatility_regime": "high",
+        "reversal_signals": {
+          "bearish_signals": 2,
+          "bullish_signals": 0,
+          "reversal_risk": "moderate"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -10.137455966763373,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1760203538.229571
+    },
+    "token_context": {
+      "symbol": "Workcoin",
+      "address": "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump",
+      "entry_price": 6.122e-05,
+      "current_price": 5.542e-05,
+      "market_cap": 55426,
+      "entry_market_cap": 61643,
+      "liquidity": 26928,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760199956.6824503,
+      "current_roi": -10.085492270006327,
+      "max_roi": 33.870836915789305,
+      "drawdown": 32.83488039553089
+    },
+    "decision_timestamp": 1760203538.2297323
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-1.6%",
+      "confidence": 0.73125,
+      "technical_context": {
+        "current_roi": -1.564200605166136,
+        "max_roi_achieved": 1.5847147114633964,
+        "drawdown_from_peak": 3.0997924496550175,
+        "time_in_trade_hours": 1.2487237972021104,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 1.5847147114633964,
+        "dump_from_ath_pct": 3.0997924496550175,
+        "time_since_ath_minutes": 20.9724361538887,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": 7.007696595528561,
+        "roi_velocity_15min": 5.982655588155831,
+        "roi_velocity_30min": 16.076832435295035,
+        "roi_acceleration": 1.0250407657415206,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -1.2526393670905094,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1760203538.9586258
+    },
+    "token_context": {
+      "symbol": "Furbies",
+      "address": "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump",
+      "entry_price": 0.0001756,
+      "current_price": 0.0001727,
+      "market_cap": 172744,
+      "entry_market_cap": 175489,
+      "liquidity": 47556,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760199043.552506,
+      "current_roi": -1.564200605166136,
+      "max_roi": 1.5847147114633964,
+      "drawdown": 3.0997924496550175
+    },
+    "decision_timestamp": 1760203538.9588087
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: strong momentum continues, early in potential move. ROI: +16.7%",
+      "confidence": 1,
+      "technical_context": {
+        "current_roi": 16.68500004074083,
+        "max_roi_achieved": 16.68500004074083,
+        "drawdown_from_peak": 0.0,
+        "time_in_trade_hours": 0.010455452866024442,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 16.68500004074083,
+        "dump_from_ath_pct": 0.0,
+        "time_since_ath_minutes": 0.007597696781158447,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.8,
+        "roi_velocity_5min": 1610.8548080777362,
+        "roi_velocity_15min": 1610.8546123836388,
+        "roi_velocity_30min": 1610.8545608852003,
+        "roi_acceleration": 4.119874415664526e-05,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": 1595.8163372301892,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.8,
+      "decision_timestamp": 1760203540.4824407
+    },
+    "token_context": {
+      "symbol": "agentnigga",
+      "address": "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump",
+      "entry_price": 0.0001215,
+      "current_price": 0.0001432,
+      "market_cap": 143204,
+      "entry_market_cap": 122727,
+      "liquidity": 43895,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760203502.8412616,
+      "current_roi": 16.68500004074083,
+      "max_roi": 16.68500004074083,
+      "drawdown": 0.0
+    },
+    "decision_timestamp": 1760203540.482569
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: strong momentum continues, early in potential move. ROI: +18.5%",
+      "confidence": 1,
+      "technical_context": {
+        "current_roi": 18.504485565523478,
+        "max_roi_achieved": 18.504485565523478,
+        "drawdown_from_peak": 0.0,
+        "time_in_trade_hours": 0.02743577626016405,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 18.504485565523478,
+        "dump_from_ath_pct": 0.0,
+        "time_since_ath_minutes": 0.007730138301849365,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.8,
+        "roi_velocity_5min": 676.873397118161,
+        "roi_velocity_15min": 676.8727625386765,
+        "roi_velocity_30min": 676.8727428618123,
+        "roi_acceleration": 6.558954169122444e-06,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": 674.4646479585049,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.8,
+      "decision_timestamp": 1760203601.6105795
+    },
+    "token_context": {
+      "symbol": "agentnigga",
+      "address": "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump",
+      "entry_price": 0.0001215,
+      "current_price": 0.0001454,
+      "market_cap": 145437,
+      "entry_market_cap": 122727,
+      "liquidity": 44277,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760203502.8412616,
+      "current_roi": 18.504485565523478,
+      "max_roi": 18.504485565523478,
+      "drawdown": 0.0
+    },
+    "decision_timestamp": 1760203601.6107013
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-0.8%",
+      "confidence": 0.8751937984496124,
+      "technical_context": {
+        "current_roi": -0.8194245793183619,
+        "max_roi_achieved": 1.5847147114633964,
+        "drawdown_from_peak": 2.366634879676895,
+        "time_in_trade_hours": 1.2691589724355274,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 1.5847147114633964,
+        "dump_from_ath_pct": 2.366634879676895,
+        "time_since_ath_minutes": 22.198546648025513,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": 11.835699993107589,
+        "roi_velocity_15min": 8.15941202594378,
+        "roi_velocity_30min": 14.991756665474735,
+        "roi_acceleration": 3.6762876604079153,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -0.6456437600173721,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1760203612.5261955
+    },
+    "token_context": {
+      "symbol": "Furbies",
+      "address": "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump",
+      "entry_price": 0.0001756,
+      "current_price": 0.000174,
+      "market_cap": 174051,
+      "entry_market_cap": 175489,
+      "liquidity": 47758,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760199043.552506,
+      "current_roi": -0.8194245793183619,
+      "max_roi": 1.5847147114633964,
+      "drawdown": 2.366634879676895
+    },
+    "decision_timestamp": 1760203612.5263622
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +14.7%",
+      "confidence": 0.9942776194118056,
+      "technical_context": {
+        "current_roi": 14.67484742558687,
+        "max_roi_achieved": 18.504485565523478,
+        "drawdown_from_peak": 3.231639816552872,
+        "time_in_trade_hours": 0.04441809640990363,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 18.504485565523478,
+        "dump_from_ath_pct": 3.231639816552872,
+        "time_since_ath_minutes": 1.0266693433125813,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.6344341699691767,
+        "roi_velocity_5min": 331.10745312731376,
+        "roi_velocity_15min": 331.10744422148366,
+        "roi_velocity_30min": 331.1074407581054,
+        "roi_acceleration": 1.9790732039837167e-06,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": 330.3798397673134,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.6344341699691767,
+      "decision_timestamp": 1760203662.74687
+    },
+    "token_context": {
+      "symbol": "agentnigga",
+      "address": "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump",
+      "entry_price": 0.0001215,
+      "current_price": 0.0001407,
+      "market_cap": 140737,
+      "entry_market_cap": 122727,
+      "liquidity": 43580,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760203502.8412616,
+      "current_roi": 14.67484742558687,
+      "max_roi": 18.504485565523478,
+      "drawdown": 3.231639816552872
+    },
+    "decision_timestamp": 1760203662.7470336
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-0.1%",
+      "confidence": 0.7248091603053435,
+      "technical_context": {
+        "current_roi": -0.05128526574315199,
+        "max_roi_achieved": 1.5847147114633964,
+        "drawdown_from_peak": 1.6104784876872158,
+        "time_in_trade_hours": 1.2929963760243521,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 1.5847147114633964,
+        "dump_from_ath_pct": 1.6104784876872158,
+        "time_since_ath_minutes": 23.628791232903797,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": 1.6019112087960945,
+        "roi_velocity_15min": -2.0811538098646216,
+        "roi_velocity_30min": 19.28321014947493,
+        "roi_acceleration": 3.6830649327438536,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -0.03966388919990132,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1760203698.3398466
+    },
+    "token_context": {
+      "symbol": "Furbies",
+      "address": "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump",
+      "entry_price": 0.0001756,
+      "current_price": 0.0001753,
+      "market_cap": 175399,
+      "entry_market_cap": 175489,
+      "liquidity": 47999,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760199043.552506,
+      "current_roi": -0.05128526574315199,
+      "max_roi": 1.5847147114633964,
+      "drawdown": 1.6104784876872158
+    },
+    "decision_timestamp": 1760203698.3400104
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: strong momentum continues, early in potential move. ROI: +16.8%",
+      "confidence": 1,
+      "technical_context": {
+        "current_roi": 16.75751872041197,
+        "max_roi_achieved": 18.504485565523478,
+        "drawdown_from_peak": 1.4741778226998632,
+        "time_in_trade_hours": 0.06138699445459578,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 18.504485565523478,
+        "dump_from_ath_pct": 1.4741778226998632,
+        "time_since_ath_minutes": 2.0448032061258954,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.7244738000880669,
+        "roi_velocity_5min": 273.4162829961005,
+        "roi_velocity_15min": 273.41627767809075,
+        "roi_velocity_30min": 273.4162756099759,
+        "roi_acceleration": 1.4772247141081607e-06,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": 272.9815155165623,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.7244738000880669,
+      "decision_timestamp": 1760203723.8349001
+    },
+    "token_context": {
+      "symbol": "agentnigga",
+      "address": "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump",
+      "entry_price": 0.0001215,
+      "current_price": 0.0001432,
+      "market_cap": 143293,
+      "entry_market_cap": 122727,
+      "liquidity": 43955,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760203502.8412616,
+      "current_roi": 16.75751872041197,
+      "max_roi": 18.504485565523478,
+      "drawdown": 1.4741778226998632
+    },
+    "decision_timestamp": 1760203723.8351114
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-0.4%",
+      "confidence": 0.7389393939393939,
+      "technical_context": {
+        "current_roi": -0.41802728612186896,
+        "max_roi_achieved": 0.0,
+        "drawdown_from_peak": 0.41802728612186896,
+        "time_in_trade_hours": 0.0002848734458287557,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 0.0,
+        "dump_from_ath_pct": 0.41802728612186896,
+        "time_since_ath_minutes": 0.01709275245666504,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.4,
+        "roi_velocity_5min": null,
+        "roi_velocity_15min": null,
+        "roi_velocity_30min": null,
+        "roi_acceleration": null,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -1467.343398732477,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.4,
+      "decision_timestamp": 1760203769.1775155
+    },
+    "token_context": {
+      "symbol": "SCAN",
+      "address": "35PiucDSo3qt3MnjxmKVsEp1hV4NZBubm27GbhW6pump",
+      "entry_price": 0.0002656,
+      "current_price": 0.0002656,
+      "market_cap": 265614,
+      "entry_market_cap": 266729,
+      "liquidity": 59303,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760203768.1515307,
+      "current_roi": -0.41802728612186896,
+      "max_roi": 0.0,
+      "drawdown": 0.41802728612186896
+    },
+    "decision_timestamp": 1760203769.1776984
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +10.1%",
+      "confidence": 0.9452506304791641,
+      "technical_context": {
+        "current_roi": 10.147726254206491,
+        "max_roi_achieved": 18.504485565523478,
+        "drawdown_from_peak": 7.051850629482182,
+        "time_in_trade_hours": 0.07833925929334429,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 18.504485565523478,
+        "dump_from_ath_pct": 7.051850629482182,
+        "time_since_ath_minutes": 3.0619391600290933,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.43871422280933514,
+        "roi_velocity_5min": 129.69722450528744,
+        "roi_velocity_15min": 129.69722198030686,
+        "roi_velocity_30min": 129.6972213216163,
+        "roi_acceleration": 4.391270636006084e-07,
+        "volatility_regime": "moderate",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": 129.5356247977364,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.43871422280933514,
+      "decision_timestamp": 1760203784.8631086
+    },
+    "token_context": {
+      "symbol": "agentnigga",
+      "address": "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump",
+      "entry_price": 0.0001215,
+      "current_price": 0.0001351,
+      "market_cap": 135181,
+      "entry_market_cap": 122727,
+      "liquidity": 42701,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760203502.8412616,
+      "current_roi": 10.147726254206491,
+      "max_roi": 18.504485565523478,
+      "drawdown": 7.051850629482182
+    },
+    "decision_timestamp": 1760203784.8632188
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +1.1%",
+      "confidence": 1,
+      "technical_context": {
+        "current_roi": 1.1145997754845034,
+        "max_roi_achieved": 1.5847147114633964,
+        "drawdown_from_peak": 0.46278117462276325,
+        "time_in_trade_hours": 1.321728537943628,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 1.5847147114633964,
+        "dump_from_ath_pct": 0.46278117462276325,
+        "time_since_ath_minutes": 25.3527205546697,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.5626752966558793,
+        "roi_velocity_5min": 47.97182851194233,
+        "roi_velocity_15min": 1.5218120243771744,
+        "roi_velocity_30min": 19.996246840324176,
+        "roi_acceleration": 46.450014303350585,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": 0.8432894761124005,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.5626752966558793,
+      "decision_timestamp": 1760203801.7756047
+    },
+    "token_context": {
+      "symbol": "Furbies",
+      "address": "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump",
+      "entry_price": 0.0001756,
+      "current_price": 0.0001774,
+      "market_cap": 177445,
+      "entry_market_cap": 175489,
+      "liquidity": 48215,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760199043.552506,
+      "current_roi": 1.1145997754845034,
+      "max_roi": 1.5847147114633964,
+      "drawdown": 0.46278117462276325
+    },
+    "decision_timestamp": 1760203801.7757413
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: strong momentum continues, early in potential move. ROI: +0.1%",
+      "confidence": 0.9566666666666666,
+      "technical_context": {
+        "current_roi": 0.1364681005814891,
+        "max_roi_achieved": 0.1364681005814891,
+        "drawdown_from_peak": 0.0,
+        "time_in_trade_hours": 0.020242509908146328,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 0.1364681005814891,
+        "dump_from_ath_pct": 0.0,
+        "time_since_ath_minutes": 0.007742460568745931,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.8,
+        "roi_velocity_5min": 6.773656308059361,
+        "roi_velocity_15min": 6.773655862728566,
+        "roi_velocity_30min": 6.773655684596263,
+        "roi_acceleration": 1.1133267641127986e-07,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": 6.741654860125669,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.8,
+      "decision_timestamp": 1760203841.0251076
+    },
+    "token_context": {
+      "symbol": "SCAN",
+      "address": "35PiucDSo3qt3MnjxmKVsEp1hV4NZBubm27GbhW6pump",
+      "entry_price": 0.0002656,
+      "current_price": 0.000267,
+      "market_cap": 267093,
+      "entry_market_cap": 266729,
+      "liquidity": 59480,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760203768.1515307,
+      "current_roi": 0.1364681005814891,
+      "max_roi": 0.1364681005814891,
+      "drawdown": 0.0
+    },
+    "decision_timestamp": 1760203841.0252995
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +13.7%",
+      "confidence": 1,
+      "technical_context": {
+        "current_roi": 13.673437792824725,
+        "max_roi_achieved": 18.504485565523478,
+        "drawdown_from_peak": 4.076679249434463,
+        "time_in_trade_hours": 0.09535310957166884,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 18.504485565523478,
+        "dump_from_ath_pct": 4.076679249434463,
+        "time_since_ath_minutes": 4.082770117123922,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.5911404667547336,
+        "roi_velocity_5min": 172.56718267121258,
+        "roi_velocity_15min": 143.54484132788045,
+        "roi_velocity_30min": 143.54483973106383,
+        "roi_acceleration": 29.022337209240504,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": 143.39790153565016,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.5911404667547336,
+      "decision_timestamp": 1760203846.1128879
+    },
+    "token_context": {
+      "symbol": "agentnigga",
+      "address": "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump",
+      "entry_price": 0.0001215,
+      "current_price": 0.0001395,
+      "market_cap": 139508,
+      "entry_market_cap": 122727,
+      "liquidity": 43368,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1760203502.8412616,
+      "current_roi": 13.673437792824725,
+      "max_roi": 18.504485565523478,
+      "drawdown": 4.076679249434463
+    },
+    "decision_timestamp": 1760203846.1130435
   }
 ]

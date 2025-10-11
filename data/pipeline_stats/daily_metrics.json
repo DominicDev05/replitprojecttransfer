@@ -928,13 +928,13 @@
   },
   "2025-10-11": {
     "date": "2025-10-11",
-    "total_decisions": 59,
+    "total_decisions": 65,
     "high_confidence_bullish": 0,
-    "learning_signals": 59,
-    "avg_ai_confidence": 49.389830508474574,
-    "avg_conviction_score": 4.423728813559322,
-    "confidence_sum": 2914.0,
-    "conviction_sum": 261,
+    "learning_signals": 65,
+    "avg_ai_confidence": 49.98461538461538,
+    "avg_conviction_score": 4.492307692307692,
+    "confidence_sum": 3249.0,
+    "conviction_sum": 292,
     "tokens_processed": [
       "OctOVER",
       "OctOVER",
@@ -994,7 +994,13 @@
       "Workcoin",
       "Uranus",
       "Furbu Furbies",
-      "Harry Pepe"
+      "Harry Pepe",
+      "Agent Nigga AI",
+      "Nightmare Elmo",
+      "Harry Pepe",
+      "Agent Nigga AI",
+      "Nightmare Elmo",
+      "CallScan"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

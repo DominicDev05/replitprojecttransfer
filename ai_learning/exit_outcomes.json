@@ -11297,5 +11297,25 @@
     "liquidity": 29812,
     "chart_trend": "unknown",
     "social_score": 0
+  },
+  {
+    "timestamp": "2025-10-11T17:25:55.128522",
+    "token_address": "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump",
+    "token_symbol": "Workcoin",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -14.196259104845643,
+    "max_roi_achieved": 33.870836915789305,
+    "final_roi": null,
+    "hours_held": 0.9995683483282725,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 61643,
+    "entry_liquidity": 26307,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
   }
 ]
