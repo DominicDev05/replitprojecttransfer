@@ -69,9 +69,60 @@ class ExitStrategyAILearning:
         except Exception as e:
             logger.error(f"Error loading exit learning data: {e}")
     
+    def _validate_outcome_data(self, outcome: Dict[str, Any]) -> bool:
+        """Validate that outcome has meaningful data (not all zeros)"""
+        token_address = outcome.get('token_address', '')
+        exit_type = outcome.get('exit_type', '')
+        
+        timestamp = outcome.get('timestamp', outcome.get('exit_timestamp', ''))
+        
+        entry_price = outcome.get('entry_price', 0) or 0
+        exit_price = outcome.get('exit_price', 0) or 0
+        roi = outcome.get('roi_at_exit') or outcome.get('final_roi') or outcome.get('roi_pct') or 0
+        
+        if not token_address or token_address == '':
+            logger.warning(f"🚫 INVALID OUTCOME: Missing token address")
+            return False
+        
+        if not exit_type or exit_type == '':
+            logger.warning(f"🚫 INVALID OUTCOME: Missing exit type for {token_address[:8]}...")
+            return False
+        
+        if not timestamp or timestamp == '' or timestamp == 0:
+            logger.warning(f"🚫 INVALID OUTCOME: Missing/zero timestamp for {token_address[:8]}...")
+            return False
+        
+        try:
+            roi_float = float(roi) if roi is not None else 0.0
+            entry_float = float(entry_price) if entry_price is not None else 0.0
+            exit_float = float(exit_price) if exit_price is not None else 0.0
+            
+            has_meaningful_data = (
+                abs(roi_float) > 0.0 or
+                entry_float > 0.0 or
+                exit_float > 0.0
+            )
+        except (ValueError, TypeError):
+            logger.warning(f"🚫 INVALID OUTCOME: Invalid numeric data for {token_address[:8]}...")
+            return False
+        
+        if not has_meaningful_data:
+            logger.warning(f"🚫 INVALID OUTCOME: All prices/ROI are zero for {token_address[:8]}...")
+            return False
+        
+        return True
+    
     def save_exit_learning_data(self):
         """Save exit strategy learning data"""
         try:
+            # Validate and filter outcomes before saving
+            valid_outcomes = [o for o in self.exit_outcomes if self._validate_outcome_data(o)]
+            invalid_count = len(self.exit_outcomes) - len(valid_outcomes)
+            
+            if invalid_count > 0:
+                logger.warning(f"🚫 Filtered out {invalid_count} invalid outcomes before saving")
+                self.exit_outcomes = valid_outcomes
+            
             # Save exit outcomes
             with open(os.path.join(self.learning_data_dir, "exit_outcomes.json"), 'w') as f:
                 json.dump(self.exit_outcomes, f, indent=2)
@@ -125,14 +176,17 @@ class ExitStrategyAILearning:
                 "conviction_score": token_data.get("conviction_score", 0)
             }
             
-            self.exit_outcomes.append(outcome)
-            self._update_opportunity_patterns(outcome)
-            self._update_timing_intelligence(outcome)
-            
-            logger.info(f"📊 Take-profit outcome recorded: {token_data.get('symbol')} TP{take_profit_level} at {roi_at_exit:.1f}% ROI")
-            
-            # Auto-save after each outcome
-            self.save_exit_learning_data()
+            if self._validate_outcome_data(outcome):
+                self.exit_outcomes.append(outcome)
+                self._update_opportunity_patterns(outcome)
+                self._update_timing_intelligence(outcome)
+                
+                logger.info(f"📊 Take-profit outcome recorded: {token_data.get('symbol')} TP{take_profit_level} at {roi_at_exit:.1f}% ROI")
+                
+                # Auto-save after each outcome
+                self.save_exit_learning_data()
+            else:
+                logger.error(f"🚫 INVALID OUTCOME DATA - Not recording: {token_data.get('symbol')}")
             
         except Exception as e:
             logger.error(f"Error recording take-profit outcome: {e}")
@@ -140,13 +194,13 @@ class ExitStrategyAILearning:
     def record_sell_signal_outcome(self, token_data: Dict[str, Any], 
                                  sell_reason: str, roi_at_exit: float,
                                  max_roi_achieved: float, hours_held: float,
-                                 final_roi: float = None):
+                                 final_roi: Optional[float] = None):
         """Record outcome of a sell signal"""
         try:
             # Check if sell was correct (prevented bigger loss) or premature
             if final_roi is not None:
                 was_correct_sell = final_roi < roi_at_exit  # Sell prevented bigger loss
-                loss_prevented = max(0, roi_at_exit - final_roi)
+                loss_prevented = max(0.0, roi_at_exit - final_roi)
             else:
                 was_correct_sell = None  # Still monitoring
                 loss_prevented = 0
@@ -190,9 +244,12 @@ class ExitStrategyAILearning:
                     break
             
             if not is_duplicate:
-                self.exit_outcomes.append(outcome)
-                self._update_sell_intelligence(outcome)
-                logger.info(f"📊 Sell signal outcome recorded: {token_data.get('symbol')} due to {sell_reason} at {roi_at_exit:.1f}% ROI")
+                if self._validate_outcome_data(outcome):
+                    self.exit_outcomes.append(outcome)
+                    self._update_sell_intelligence(outcome)
+                    logger.info(f"📊 Sell signal outcome recorded: {token_data.get('symbol')} due to {sell_reason} at {roi_at_exit:.1f}% ROI")
+                else:
+                    logger.error(f"🚫 INVALID OUTCOME DATA - Not recording: {token_data.get('symbol')}")
             
             # Auto-save after each outcome
             self.save_exit_learning_data()
@@ -242,9 +299,12 @@ class ExitStrategyAILearning:
                     break
             
             if not is_duplicate:
-                self.exit_outcomes.append(outcome)
-                self._update_complete_outcome_learning(outcome)
-                logger.info(f"📊 Monitoring complete: {token_data.get('symbol')} final ROI {final_roi:.1f}% (max {max_roi_achieved:.1f}%)")
+                if self._validate_outcome_data(outcome):
+                    self.exit_outcomes.append(outcome)
+                    self._update_complete_outcome_learning(outcome)
+                    logger.info(f"📊 Monitoring complete: {token_data.get('symbol')} final ROI {final_roi:.1f}% (max {max_roi_achieved:.1f}%)")
+                else:
+                    logger.error(f"🚫 INVALID OUTCOME DATA - Not recording: {token_data.get('symbol')}")
             
             # Auto-save after each outcome
             self.save_exit_learning_data()

@@ -44,7 +44,7 @@
     }
   },
   "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump_take_profit_partial": {
-    "timestamp": 1761086864.2429442,
+    "timestamp": 1761090494.5420516,
     "ttl": 86400,
     "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
     "signal_type": "take_profit",
@@ -52,9 +52,9 @@
     "metadata": {
       "token_name": "Cobie",
       "level": "partial",
-      "roi_percent": 19.124549104802327,
-      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +19.1% - Monitoring will stop",
-      "monitoring_continues": false
+      "roi_percent": 16.957054780794305,
+      "reason": "AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: +17.0%",
+      "monitoring_continues": true
     }
   },
   "5ugBNjGZXo6knAnRqk5k8JjRkJznepXzpoqw7LbqWXyN_buy": {

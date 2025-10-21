@@ -1608,5 +1608,19 @@
     "pattern_match_count": 1464,
     "historical_win_rate": 0.06147540983606557,
     "datetime": "2025-10-21 23:22:43"
+  },
+  {
+    "token_name": "Cobie",
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "timestamp": 1761089697.2746856,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 339316.3889949141,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Cobie:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+    "pattern_match_count": 1464,
+    "historical_win_rate": 0.06284153005464481,
+    "datetime": "2025-10-21 23:34:57"
   }
 ]

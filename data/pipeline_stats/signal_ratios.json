@@ -319,8 +319,18 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why TOP3 is a BUY:**\n1. viral social activity\n2. excellent liquidity 89.9%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "market_cap": 123183.20173769437,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1761089697.3826635,
+      "token_name": "Cobie",
+      "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Cobie:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+      "market_cap": 339316.3889949141,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1761088693.865672,
-  "total_signals": 32
+  "last_updated": 1761089697.3826718,
+  "total_signals": 33
 }
