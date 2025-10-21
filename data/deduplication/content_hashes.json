@@ -30,17 +30,18 @@
     }
   },
   "7061757f467c0278": {
-    "timestamp": 1761067275.5226142,
+    "timestamp": 1761071278.751711,
     "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
     "token_name": "Cobie",
-    "signal_type": "sell",
-    "process_id": 2935,
+    "signal_type": "take_profit_partial",
+    "process_id": 5332,
     "content_hash": "7061757f467c0278",
     "metadata": {
       "token_name": "Cobie",
-      "roi_percent": -25.54504130525524,
-      "reason": "Stop Loss: -25.5% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.0001152841912375556
+      "level": "partial",
+      "roi_percent": 17.40228881429686,
+      "reason": "AI Partial Exit (45%): Take 45% profits: TP 3/3, prudent risk management. Current ROI: +17.4% - Monitoring will stop",
+      "monitoring_continues": false
     }
   },
   "80c87d66d86e9161": {
@@ -86,6 +87,325 @@
       "roi_percent": -39.14068556173771,
       "reason": "Major Drawdown: 39.1% from peak",
       "monitoring_hours": 0.060258785221311784
+    }
+  },
+  "de3f04a8f5d5418c": {
+    "timestamp": 1761070465.044657,
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "token_name": "Cobie",
+    "signal_type": "take_profit_partial",
+    "process_id": 5332,
+    "content_hash": "de3f04a8f5d5418c",
+    "metadata": {
+      "token_name": "Cobie",
+      "level": "partial",
+      "roi_percent": 22.26405101522298,
+      "reason": "AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: +22.3%",
+      "monitoring_continues": true
+    }
+  },
+  "52e889af46ae5e76": {
+    "timestamp": 1761072622.0147333,
+    "token_address": "5ugBNjGZXo6knAnRqk5k8JjRkJznepXzpoqw7LbqWXyN",
+    "token_name": "Silverbug",
+    "signal_type": "buy",
+    "process_id": 5332,
+    "content_hash": "52e889af46ae5e76",
+    "metadata": {
+      "token_name": "Silverbug",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Silverbug:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "300e434f2b9ec9b8": {
+    "timestamp": 1761072926.3522136,
+    "token_address": "5ugBNjGZXo6knAnRqk5k8JjRkJznepXzpoqw7LbqWXyN",
+    "token_name": "Silverbug",
+    "signal_type": "take_profit_partial",
+    "process_id": 5332,
+    "content_hash": "300e434f2b9ec9b8",
+    "metadata": {
+      "token_name": "Silverbug",
+      "level": "partial",
+      "roi_percent": 21.913333278338268,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +21.9% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "d0d49b74962a044a": {
+    "timestamp": 1761072997.228144,
+    "token_address": "oy9TZHFQfYyndYbfu9VDi4GRkcbJpfiP7mARMPQPAG5",
+    "token_name": "BetterTelegram Token",
+    "signal_type": "buy",
+    "process_id": 5332,
+    "content_hash": "d0d49b74962a044a",
+    "metadata": {
+      "token_name": "BetterTelegram Token",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on BetterTelegram Token:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "aa605ba644e63e44": {
+    "timestamp": 1761074047.742329,
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "token_name": "Cobie",
+    "signal_type": "take_profit_partial",
+    "process_id": 5332,
+    "content_hash": "aa605ba644e63e44",
+    "metadata": {
+      "token_name": "Cobie",
+      "level": "partial",
+      "roi_percent": 27.135988409581202,
+      "reason": "AI Partial Exit (15%): Take 15% profits: TP 1/3, prudent risk management. Current ROI: +27.1%",
+      "monitoring_continues": true
+    }
+  },
+  "9249978baf4f60f4": {
+    "timestamp": 1761074111.7521434,
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "token_name": "Cobie",
+    "signal_type": "take_profit_partial",
+    "process_id": 5332,
+    "content_hash": "9249978baf4f60f4",
+    "metadata": {
+      "token_name": "Cobie",
+      "level": "partial",
+      "roi_percent": 24.479585419635253,
+      "reason": "AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: +24.5%",
+      "monitoring_continues": true
+    }
+  },
+  "fd8133f35251b39f": {
+    "timestamp": 1761074176.0943103,
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "token_name": "Cobie",
+    "signal_type": "take_profit_partial",
+    "process_id": 5332,
+    "content_hash": "fd8133f35251b39f",
+    "metadata": {
+      "token_name": "Cobie",
+      "level": "partial",
+      "roi_percent": 21.129030974120568,
+      "reason": "AI Partial Exit (45%): Take 45% profits: TP 3/3, prudent risk management. Current ROI: +21.1% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "7ead276b9038c0dd": {
+    "timestamp": 1761074927.2498124,
+    "token_address": "5ugBNjGZXo6knAnRqk5k8JjRkJznepXzpoqw7LbqWXyN",
+    "token_name": "Silverbug",
+    "signal_type": "sell",
+    "process_id": 5332,
+    "content_hash": "7ead276b9038c0dd",
+    "metadata": {
+      "token_name": "Silverbug",
+      "roi_percent": -32.029765072607006,
+      "reason": "Major Drawdown: 36.7% from peak",
+      "monitoring_hours": 0.12019224617216322
+    }
+  },
+  "2f31b201f769372f": {
+    "timestamp": 1761075045.0227714,
+    "token_address": "FdjFHiaxMmZkAcaLYcPTrDW4XtGARHcuW9fDJrKWpump",
+    "token_name": "Pivot Protocol",
+    "signal_type": "buy",
+    "process_id": 5332,
+    "content_hash": "2f31b201f769372f",
+    "metadata": {
+      "token_name": "Pivot Protocol",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Pivot Protocol is a BUY:**\n1. strong social presence\n2. good liquidity 36.7%\n3. positive name signals\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "1a98bf8a12422998": {
+    "timestamp": 1761075398.0329635,
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "token_name": "Cobie",
+    "signal_type": "take_profit_100%",
+    "process_id": 5332,
+    "content_hash": "1a98bf8a12422998",
+    "metadata": {
+      "token_name": "Cobie",
+      "level": "100%",
+      "roi_percent": 11.839589618658035,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +11.8%. Final ROI: +11.8% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "fd7be20ebc61fe8f": {
+    "timestamp": 1761075415.768115,
+    "token_address": "EmJwpYmoqswzJpwFpgGaeP1duSD7gnLHiJM2DAJ3pump",
+    "token_name": "Capybara Reborn",
+    "signal_type": "buy",
+    "process_id": 5332,
+    "content_hash": "fd7be20ebc61fe8f",
+    "metadata": {
+      "token_name": "Capybara Reborn",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Capybara Reborn is a BUY:**\n1. viral social activity\n2. good liquidity 36.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 68.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "5b8dd662d251528e": {
+    "timestamp": 1761075484.92664,
+    "token_address": "oy9TZHFQfYyndYbfu9VDi4GRkcbJpfiP7mARMPQPAG5",
+    "token_name": "BetterTelegram Token",
+    "signal_type": "take_profit_100%",
+    "process_id": 5332,
+    "content_hash": "5b8dd662d251528e",
+    "metadata": {
+      "token_name": "BetterTelegram Token",
+      "level": "100%",
+      "roi_percent": 13.109633978775943,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +13.1%. Final ROI: +13.1% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "9322917fa62b3280": {
+    "timestamp": 1761075604.7640665,
+    "token_address": "98CRyRni9ekTaJnbxaQEECTxAez2qmE9ncxW48HKsKC2",
+    "token_name": "gus",
+    "signal_type": "buy",
+    "process_id": 5332,
+    "content_hash": "9322917fa62b3280",
+    "metadata": {
+      "token_name": "gus",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on gus:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "f11768a1a4080b9f": {
+    "timestamp": 1761076169.5712707,
+    "token_address": "DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump",
+    "token_name": "\u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae",
+    "signal_type": "buy",
+    "process_id": 5332,
+    "content_hash": "f11768a1a4080b9f",
+    "metadata": {
+      "token_name": "\u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on \u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "28505b0f3cb69dd1": {
+    "timestamp": 1761077837.5529602,
+    "token_address": "FfFpAvkqFrx3t6TotcNRUfEEWzYPgjB3pQAk8bEQpump",
+    "token_name": "Honey Badger",
+    "signal_type": "buy",
+    "process_id": 5332,
+    "content_hash": "28505b0f3cb69dd1",
+    "metadata": {
+      "token_name": "Honey Badger",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Honey Badger:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "cefbbe0595aacf84": {
+    "timestamp": 1761077889.6899612,
+    "token_address": "EmJwpYmoqswzJpwFpgGaeP1duSD7gnLHiJM2DAJ3pump",
+    "token_name": "Capybara Reborn",
+    "signal_type": "sell",
+    "process_id": 5332,
+    "content_hash": "cefbbe0595aacf84",
+    "metadata": {
+      "token_name": "Capybara Reborn",
+      "roi_percent": -34.80833716878165,
+      "reason": "Major Drawdown: 37.1% from peak",
+      "monitoring_hours": 0.686749353143904
+    }
+  },
+  "4d8cb53953eeba67": {
+    "timestamp": 1761078033.9791257,
+    "token_address": "DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump",
+    "token_name": "\u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae",
+    "signal_type": "sell",
+    "process_id": 5332,
+    "content_hash": "4d8cb53953eeba67",
+    "metadata": {
+      "token_name": "\u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae",
+      "roi_percent": -34.12757269023702,
+      "reason": "Major Drawdown: 35.9% from peak",
+      "monitoring_hours": 0.5174438873264524
+    }
+  },
+  "ddbff7892cf8c38b": {
+    "timestamp": 1761079294.291976,
+    "token_address": "FfFpAvkqFrx3t6TotcNRUfEEWzYPgjB3pQAk8bEQpump",
+    "token_name": "Honey Badger",
+    "signal_type": "take_profit_100%",
+    "process_id": 5332,
+    "content_hash": "ddbff7892cf8c38b",
+    "metadata": {
+      "token_name": "Honey Badger",
+      "level": "100%",
+      "roi_percent": 14.285293702011401,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +14.3%. Final ROI: +14.3% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "0d2ba24eebbf713b": {
+    "timestamp": 1761079500.167268,
+    "token_address": "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop",
+    "token_name": "TOP3",
+    "signal_type": "buy",
+    "process_id": 5332,
+    "content_hash": "0d2ba24eebbf713b",
+    "metadata": {
+      "token_name": "TOP3",
+      "signal_type": "HIGH_CONVICTION",
+      "conviction_score": 7,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why TOP3 is a BUY:**\n1. viral social activity\n2. excellent liquidity 93.4%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 70.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "f8c71d1d2edb1b07": {
+    "timestamp": 1761081004.6035337,
+    "token_address": "FdjFHiaxMmZkAcaLYcPTrDW4XtGARHcuW9fDJrKWpump",
+    "token_name": "Pivot Protocol",
+    "signal_type": "sell",
+    "process_id": 5332,
+    "content_hash": "f8c71d1d2edb1b07",
+    "metadata": {
+      "token_name": "Pivot Protocol",
+      "roi_percent": -28.87227857863202,
+      "reason": "Major Drawdown: 35.2% from peak",
+      "monitoring_hours": 1.6549895962079366
+    }
+  },
+  "0abb1dff33aeb2e8": {
+    "timestamp": 1761084935.1093245,
+    "token_address": "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop",
+    "token_name": "TOP3",
+    "signal_type": "take_profit_100%",
+    "process_id": 5332,
+    "content_hash": "0abb1dff33aeb2e8",
+    "metadata": {
+      "token_name": "TOP3",
+      "level": "100%",
+      "roi_percent": 18.068213511349427,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +18.1%. Final ROI: +18.1% - Monitoring will stop",
+      "monitoring_continues": false
     }
   }
 }
