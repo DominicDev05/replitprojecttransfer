@@ -936,10 +936,17 @@ class TokenMonitoringManager:
     ) -> bool:
         """Start monitoring a new token after buy signal"""
         try:
-            # 🛡️ FIX: Prevent duplicate monitoring - check if already being monitored
+            # 🛡️ SESSION DEDUPLICATION: Check if already being monitored
             if address in self.monitors:
                 logger.warning(f"⚠️ {symbol} ({address[:8]}...) is already being monitored - skipping duplicate")
                 return True  # Return success since it's already monitored
+            
+            # 🛡️ HISTORICAL EXIT CHECK: Check if token was already exited in ANY prior session
+            should_stop, stop_reason = check_monitoring_should_stop(address)
+            if should_stop:
+                logger.warning(f"🚫 HISTORICAL EXIT FOUND: {symbol} ({address[:8]}...) already exited in prior session - reason: {stop_reason}")
+                logger.warning(f"⚠️ BLOCKING new monitoring session to prevent duplicate signals")
+                return False  # Block monitoring - token already exited
             
             # Generate session ID for this monitoring session (prevents stale signal checks)
             session_id = str(uuid.uuid4())
@@ -1234,6 +1241,25 @@ class TokenMonitoringManager:
             state.signals_sent.append("SELL")
             state.last_signal_time = time.time()
             logger.info(f"✅ SAFE SIGNAL: SELL signal sent for {state.name} (from active monitoring)")
+            
+            # 🛑 IMMEDIATE MONITORING STOP - NO WAITING FOR NEXT LOOP
+            state.should_stop_monitoring = True
+            state.status = MonitoringStatus.STOPPED
+            state.stop_reason = StopReason.SELL_SIGNAL
+            
+            # Remove from active monitors IMMEDIATELY
+            if state.address in self.manager.active_monitors:
+                del self.manager.active_monitors[state.address]
+                logger.info(f"🗑️ Removed {state.name} from active monitors")
+            
+            # Cancel monitoring task if it exists
+            if self.monitoring_task and not self.monitoring_task.done():
+                self.monitoring_task.cancel()
+                logger.info(f"⏹️ Cancelled monitoring task for {state.name}")
+            
+            # Save state to disk
+            self.manager.state_manager.save_state(state)
+            logger.info(f"🛑 MONITORING TERMINATED IMMEDIATELY: {state.name}")
             
             # 📊 LOG TO HOURLY STATS
             try:
