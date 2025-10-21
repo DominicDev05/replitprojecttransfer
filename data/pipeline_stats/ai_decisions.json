@@ -810,5 +810,19 @@
     "pattern_match_count": 1425,
     "historical_win_rate": 0.05964912280701754,
     "datetime": "2025-10-21 17:24:03"
+  },
+  {
+    "token_name": "VibeArena",
+    "token_address": "BXnFMmjcoRkSszXuEdz9zc9vxwKz7c6phY7iJU5t4444",
+    "timestamp": 1761068162.804908,
+    "ai_confidence": 37.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 134428.6833852446,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on VibeArena:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+    "pattern_match_count": 1474,
+    "historical_win_rate": 0.060379918588873815,
+    "datetime": "2025-10-21 17:36:02"
   }
 ]

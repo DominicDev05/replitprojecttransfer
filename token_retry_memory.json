@@ -1708,5 +1708,44 @@
         "permanent": true
       }
     ]
+  },
+  "2NdD1sFC8ZP8Z5bM5BHCXaY8EnBRja9r4cjDWfL3UYoC": {
+    "token_name": "sns.sol",
+    "attempts": 1,
+    "last_attempt_time": 1761067969.555142,
+    "first_attempt_time": 1761067969.555142,
+    "last_rejection_reason": "5min volume spike 640.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761067969.555142,
+        "reason": "5min volume spike 640.0x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "3Mwzbgr6pSiygPXP3zANYLhvpq3ZvD8A2kThCLTgWy6T": {
+    "token_name": "BLUAI",
+    "attempts": 1,
+    "last_attempt_time": 1761068157.761097,
+    "first_attempt_time": 1761068157.761097,
+    "last_rejection_reason": "5min volume spike 527.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761068157.761097,
+        "reason": "5min volume spike 527.0x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "71i14J1XcmVuWxxhFoeemRtCucb8sAZPTLBjokCG3LWL": {
+    "token_name": "Suolala Cion",
+    "attempts": 1,
+    "last_attempt_time": 1761068157.7733657,
+    "first_attempt_time": 1761068157.7733657,
+    "last_rejection_reason": "5min volume spike 308.8x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761068157.7733657,
+        "reason": "5min volume spike 308.8x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }

@@ -173,5 +173,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-10-21T17:36:02.887209",
+    "token_name": "VibeArena",
+    "token_symbol": "VibeArena",
+    "token_address": "BXnFMmjcoRkSszXuEdz9zc9vxwKz7c6phY7iJU5t4444",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "confidence_percentage": 37.0,
+    "market_cap_at_signal": 134428.6833852446,
+    "liquidity_at_signal": 43255.46,
+    "volume_5min_at_signal": 6564.0,
+    "volume_24h_at_signal": 21806.43,
+    "price_at_signal": 0.0001345,
+    "age_hours_at_signal": 0.11209177416666667,
+    "social_score": 70,
+    "tweet_count": 19,
+    "unique_users": 17,
+    "avg_engagement": 3.6842105263157894,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

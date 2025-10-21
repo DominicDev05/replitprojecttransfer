@@ -1,0 +1,462 @@
+
+========================================================================================================================================================================================================
+COMPREHENSIVE 62-TOKEN ANALYSIS REPORT WITH AI EXIT REASONING
+========================================================================================================================================================================================================
+
+1. Cobie (COBIE)
+   Entry: $218K MC @ $0.00015710
+   Total ROI: -39.1%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+2. Cloud (CLOUD)
+   Entry: $168K MC @ $0.00020200
+   Total ROI: +20.6%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, AI_PARTIAL_40%
+   WARNING: No database records found (bug prevented saves)
+
+3. Alchemy (ALCH)
+   Entry: $385K MC @ $0.00041720
+   Total ROI: +9.7%
+   Status: STOPPED
+   Signals in tracking file: None
+   WARNING: No database records found (bug prevented saves)
+
+4. White Rabbit Pointing at a Clock (RABBIT)
+   Entry: $356K MC @ $0.00037410
+   Total ROI: -10.6%
+   Status: STOPPED
+   Signals in tracking file: None
+   WARNING: No database records found (bug prevented saves)
+
+5. SeriousCat (SeriousCat)
+   Entry: $157K MC @ $0.00015510
+   Total ROI: +15.9%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%
+   WARNING: No database records found (bug prevented saves)
+
+6. GAYER (GAYER)
+   Entry: $182K MC @ $0.00017970
+   Total ROI: -13.5%
+   Status: STOPPED
+   Signals in tracking file: None
+   WARNING: No database records found (bug prevented saves)
+
+7. the penny has been retired (penny)
+   Entry: $372K MC @ $0.00037630
+   Total ROI: +15.8%
+   Status: STOPPED
+   Signals in tracking file: None
+   WARNING: No database records found (bug prevented saves)
+
+8. Space ($SPACE)
+   Entry: $51K MC @ $0.00005162
+   Total ROI: -13.1%
+   Status: STOPPED
+   Signals in tracking file: None
+   WARNING: No database records found (bug prevented saves)
+
+9. Airdrop 4 All (AIRDROP)
+   Entry: $99K MC @ $0.00009864
+   Total ROI: +17.9%
+   Status: STOPPED
+   Signals in tracking file: None
+   WARNING: No database records found (bug prevented saves)
+
+10. The Airdrop (Airdrop)
+   Entry: $96K MC @ $0.00009388
+   Total ROI: +25.1%
+   Status: STOPPED
+   Signals in tracking file: None
+   WARNING: No database records found (bug prevented saves)
+
+11. Make Solana Great Again (MSGA)
+   Entry: $121K MC @ $0.00012100
+   Total ROI: +8.1%
+   Status: STOPPED
+   Signals in tracking file: None
+   WARNING: No database records found (bug prevented saves)
+
+12. Beauty and the Whale (whale)
+   Entry: $88K MC @ $0.00008688
+   Total ROI: +23.1%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, AI_PARTIAL_40%
+   WARNING: No database records found (bug prevented saves)
+
+13. dwarf deer (dweer)
+   Entry: $85K MC @ $0.00008217
+   Total ROI: -25.2%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+14. Lion with receding hairline (LWRH)
+   Entry: $143K MC @ $0.00014240
+   Total ROI: +11.2%
+   Status: STOPPED
+   Signals in tracking file: None
+   WARNING: No database records found (bug prevented saves)
+
+15. Fartcoin Gamecoin (GFARTCOIN)
+   Entry: $277K MC @ $0.00028890
+   Total ROI: +69.2%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, AI_PARTIAL_40%
+   WARNING: No database records found (bug prevented saves)
+
+16. Boom Cat (MRBOOM)
+   Entry: $101K MC @ $0.00010030
+   Total ROI: -28.7%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+17. handscat.jpg (catjpg)
+   Entry: $53K MC @ $0.00005337
+   Total ROI: -30.1%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+18. Entro Finance (ENTRO)
+   Entry: $266K MC @ $0.00027460
+   Total ROI: -25.6%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+19. The Texas ChainSOL Massacre  (ChainSOL )
+   Entry: $52K MC @ $0.00004948
+   Total ROI: -22.7%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, SELL
+   WARNING: No database records found (bug prevented saves)
+
+20. Network = Net Worth (Network)
+   Entry: $276K MC @ $0.00027600
+   Total ROI: +36.8%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, AI_PARTIAL_40%
+   WARNING: No database records found (bug prevented saves)
+
+21. The Hawk (UNBROKEN)
+   Entry: $56K MC @ $0.00005561
+   Total ROI: -53.4%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+22. Liminal Backrooms (Liminal )
+   Entry: $229K MC @ $0.00023930
+   Total ROI: -65.3%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+23. Starecat (Starecat)
+   Entry: $229K MC @ $0.00022910
+   Total ROI: +209.3%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, AI_PARTIAL_40%
+   WARNING: No database records found (bug prevented saves)
+
+24. Bloop.fi (BLOOP)
+   Entry: $68K MC @ $0.00006867
+   Total ROI: +51.4%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, AI_PARTIAL_40%
+   WARNING: No database records found (bug prevented saves)
+
+25. Hide Protocol (HIDE)
+   Entry: $112K MC @ $0.00011270
+   Total ROI: +35.5%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, AI_PARTIAL_40%
+   WARNING: No database records found (bug prevented saves)
+
+26. Multicycle Cockroach🪳 (Cockroach)
+   Entry: $383K MC @ $0.00037650
+   Total ROI: +92.4%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, AI_PARTIAL_40%
+   WARNING: No database records found (bug prevented saves)
+
+27. Sora Watermark (soramark)
+   Entry: $57K MC @ $0.00005692
+   Total ROI: -36.2%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+28. 梗 (梗)
+   Entry: $158K MC @ $0.00016220
+   Total ROI: -89.2%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+29. @TingHu888 (梭拉拿)
+   Entry: $51K MC @ $0.00004953
+   Total ROI: -65.2%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+30. CITIES Gamecoin (GCITIES)
+   Entry: $162K MC @ $0.00016860
+   Total ROI: -31.1%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+31. The Small Dog (DOG)
+   Entry: $105K MC @ $0.00010400
+   Total ROI: -44.4%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+32. 🧃  (🧃 )
+   Entry: $86K MC @ $0.00008466
+   Total ROI: -30.8%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+33. CARTMAN WORLD ORDER (CWO)
+   Entry: $90K MC @ $0.00008964
+   Total ROI: -30.3%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+34. BLOP (BLOP)
+   Entry: $118K MC @ $0.00011790
+   Total ROI: -29.1%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+35. The Ultimate Bush (BUSH)
+   Entry: $55K MC @ $0.00005530
+   Total ROI: -58.6%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, SELL
+   WARNING: No database records found (bug prevented saves)
+
+36. AI Wrestling (WWAI)
+   Entry: $66K MC @ $0.00006475
+   Total ROI: -85.1%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+37. Mamdummy Meme (DUMMY)
+   Entry: $202K MC @ $0.00020130
+   Total ROI: -34.1%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+38. The Peacemaker (PEACEMAKER)
+   Entry: $233K MC @ $0.00023400
+   Total ROI: -82.1%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+39. World Record Raid (Raid)
+   Entry: $108K MC @ $0.00010800
+   Total ROI: +13.3%
+   Status: STOPPED
+   Signals in tracking file: None
+   WARNING: No database records found (bug prevented saves)
+
+40. Soybean (SOY)
+   Entry: $56K MC @ $0.00005745
+   Total ROI: -26.6%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+41. Fartchan (FARTCHAN)
+   Entry: $82K MC @ $0.00007002
+   Total ROI: -26.4%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+42. Anna Wizard World (AnnaWiz)
+   Entry: $332K MC @ $0.00033290
+   Total ROI: -92.1%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+43. Solana 骚娜娜 (SaoNaNa)
+   Entry: $120K MC @ $0.00011770
+   Total ROI: -25.7%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+44. Infinity Chain (iChain)
+   Entry: $100K MC @ $0.00010020
+   Total ROI: +18.6%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, AI_PARTIAL_40%
+   WARNING: No database records found (bug prevented saves)
+
+45. Solanyt (SOLNYT)
+   Entry: $91K MC @ $0.00009081
+   Total ROI: -37.6%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+46. Catalyst (CATALYST)
+   Entry: $73K MC @ $0.00007680
+   Total ROI: -31.3%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+47. @tyh668 (索拉娜)
+   Entry: $107K MC @ $0.00010790
+   Total ROI: -25.3%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+48. And Then... (THEN)
+   Entry: $68K MC @ $0.00003619
+   Total ROI: -46.8%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+49. Burning Strategy (BSTRG)
+   Entry: $353K MC @ $0.00035270
+   Total ROI: +19.3%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, AI_PARTIAL_40%
+   WARNING: No database records found (bug prevented saves)
+
+50. Gamic Network Gems (GNG)
+   Entry: $140K MC @ $0.00013300
+   Total ROI: +16.1%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, AI_PARTIAL_40%
+   WARNING: No database records found (bug prevented saves)
+
+51. RetardCoin69000 (RC69000)
+   Entry: $164K MC @ $0.00016020
+   Total ROI: -25.3%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+52. Pumpfun cult (🟩⬜️)
+   Entry: $246K MC @ $0.00024560
+   Total ROI: -25.8%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+53. The Lioness (LIONESS)
+   Entry: $51K MC @ $0.00005103
+   Total ROI: -36.0%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+54. WANGHAF (WANGHAF)
+   Entry: $90K MC @ $0.00009012
+   Total ROI: -25.5%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+55. POORLESS COIN (POORLESS)
+   Entry: $52K MC @ $0.00005249
+   Total ROI: -31.7%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+56. Network = Net Worth (Network)
+   Entry: $94K MC @ $0.00009365
+   Total ROI: +25.4%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, AI_PARTIAL_40%
+   WARNING: No database records found (bug prevented saves)
+
+57. Network = Net Worth (Network)
+   Entry: $137K MC @ $0.00013750
+   Total ROI: +17.8%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, AI_PARTIAL_40%
+   WARNING: No database records found (bug prevented saves)
+
+58. The Pigeon (Pigeon)
+   Entry: $121K MC @ $0.00012040
+   Total ROI: -25.4%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+59. Ai Pranks (Ai Pranks)
+   Entry: $140K MC @ $0.00013630
+   Total ROI: +23.9%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_30%, AI_PARTIAL_40%
+   WARNING: No database records found (bug prevented saves)
+
+60. solana is life (SIL)
+   Entry: $175K MC @ $0.00017220
+   Total ROI: +18.0%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_55%, AI_PARTIAL_55%, AI_PARTIAL_70%
+   WARNING: No database records found (bug prevented saves)
+
+61.  EURO TRIP (EURO)
+   Entry: $78K MC @ $0.00007811
+   Total ROI: -25.2%
+   Status: STOPPED
+   Signals in tracking file: SELL
+   WARNING: No database records found (bug prevented saves)
+
+62. Redemption Arc (REDEMPTION)
+   Entry: $138K MC @ $0.00013640
+   Total ROI: +37.3%
+   Status: STOPPED
+   Signals in tracking file: AI_PARTIAL_15%, AI_PARTIAL_55%, AI_PARTIAL_70%
+   WARNING: No database records found (bug prevented saves)
+
+========================================================================================================================================================================================================
+SUMMARY STATISTICS
+========================================================================================================================================================================================================
+Total Tokens: 62
+Tokens with Signals in JSON: 52
+Tokens with Database Exit Records: 48
+
+ROI Statistics:
+  Average ROI: -10.0%
+  Best ROI: +209.3%
+  Worst ROI: -92.1%
+  Win Rate: 24/62 (38.7%)
+
+CRITICAL BUG IMPACT ANALYSIS:
+  - Tokens where AI made exit decisions (JSON tracking): 52
+  - Tokens where signals reached database: 48
+  - Gap (signals lost to bug): 4
+
+This gap represents the critical bug we just fixed:
+  - AI was making correct decisions (visible in signals_sent array)
+  - Bug at line 991 caused early return before Telegram/DB writes
+  - User received 0 signals despite AI working correctly
+  - Fix: Properly unpack tuple (should_stop, stop_reason) and check boolean
