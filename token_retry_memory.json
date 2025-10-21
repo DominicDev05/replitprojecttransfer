@@ -5164,27 +5164,35 @@
   },
   "AipUsxun4dQJKFYRUWcYieskUHoK5UjaTf79eKyqn73b": {
     "token_name": "\u4e16\u754c\u548c\u5e73",
-    "attempts": 1,
-    "last_attempt_time": 1761087311.1603556,
+    "attempts": 2,
+    "last_attempt_time": 1761088340.2980747,
     "first_attempt_time": 1761087311.1603556,
-    "last_rejection_reason": "5min volume spike 304.7x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 280.3x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1761087311.1603556,
         "reason": "5min volume spike 304.7x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761088340.2980747,
+        "reason": "5min volume spike 280.3x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
   "6qMtgJE3opTY4fsW6QFJntTwFUoXyHp3q571NARSExSB": {
     "token_name": "Base\u4eba\u751f",
-    "attempts": 1,
-    "last_attempt_time": 1761087311.194377,
+    "attempts": 2,
+    "last_attempt_time": 1761088340.317745,
     "first_attempt_time": 1761087311.194377,
-    "last_rejection_reason": "5min volume spike 924.4x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 732.6x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1761087311.194377,
         "reason": "5min volume spike 924.4x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761088340.317745,
+        "reason": "5min volume spike 732.6x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -5350,6 +5358,32 @@
         "time": 1761088159.2693894,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 94.0x extrapolated ratio (Max for very_young token: 45.0x)",
         "permanent": true
+      }
+    ]
+  },
+  "6xoxeSPpWCWZGHm5CC7e7LoodjLj8KfQe9TnBgmwz69d": {
+    "token_name": "Gemini\u4fe1\u7528\u5361",
+    "attempts": 1,
+    "last_attempt_time": 1761088340.3440638,
+    "first_attempt_time": 1761088340.3440638,
+    "last_rejection_reason": "5min volume spike 498.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761088340.3440638,
+        "reason": "5min volume spike 498.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "HZaDs3gRhhVzCdnYNCxwQ1BcqQroByjiFujYzqkDwCCr": {
+    "token_name": "Suolala Cion",
+    "attempts": 1,
+    "last_attempt_time": 1761088340.3698409,
+    "first_attempt_time": 1761088340.3698409,
+    "last_rejection_reason": "5min volume spike 321.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761088340.3698409,
+        "reason": "5min volume spike 321.6x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
