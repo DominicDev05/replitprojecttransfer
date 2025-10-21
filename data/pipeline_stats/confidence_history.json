@@ -1252,5 +1252,16 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1761088963.0309453,
+    "datetime": "2025-10-21 23:22:43",
+    "token_name": "Driving Granny",
+    "ai_confidence": 45.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

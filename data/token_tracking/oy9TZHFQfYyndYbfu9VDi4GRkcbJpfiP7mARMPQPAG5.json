@@ -16,12 +16,12 @@
   "monitoring_session_id": "82386114-47a8-414a-b86f-0f7cc156714c",
   "monitoring_session_start_time": 1761072998.1114752,
   "max_price_seen": 0.0002231,
-  "current_price": 0.0001911,
-  "last_price_update": 1761088766.8244286,
+  "current_price": 0.0001842,
+  "last_price_update": 1761088943.465462,
   "ath_price": 0.0002231,
   "ath_timestamp": 1761074748.4368377,
   "ath_market_cap": 223185,
-  "current_market_cap": 191118,
+  "current_market_cap": 184286,
   "max_market_cap": 223185,
   "take_profit_levels": [
     {
@@ -52,36 +52,12 @@
   "last_signal_time": 0,
   "signals_sent": [],
   "tp_signals_count": 0,
-  "worst_drawdown_pct": -4.7376400022309095,
+  "worst_drawdown_pct": -10.79912183299616,
   "stop_reason": null,
   "stop_time": null,
   "final_price": null,
   "final_roi_pct": null,
   "roi_history": [
-    {
-      "timestamp": 1761074876.6996772,
-      "roi": 6.359105405391702
-    },
-    {
-      "timestamp": 1761074950.437396,
-      "roi": 6.397639292396148
-    },
-    {
-      "timestamp": 1761075031.4273536,
-      "roi": 6.397639292396148
-    },
-    {
-      "timestamp": 1761075120.2581437,
-      "roi": 7.420815397330008
-    },
-    {
-      "timestamp": 1761075218.4835591,
-      "roi": 9.877350693863479
-    },
-    {
-      "timestamp": 1761075279.565536,
-      "roi": 10.412261888464679
-    },
     {
       "timestamp": 1761075340.6296196,
       "roi": 10.412261888464679
@@ -297,6 +273,30 @@
     {
       "timestamp": 1761088766.824429,
       "roi": -3.098428730054911
+    },
+    {
+      "timestamp": 1761088845.608584,
+      "roi": -3.098428730054911
+    },
+    {
+      "timestamp": 1761088861.8471644,
+      "roi": -10.79912183299616
+    },
+    {
+      "timestamp": 1761088878.6643102,
+      "roi": -10.79912183299616
+    },
+    {
+      "timestamp": 1761088895.3573806,
+      "roi": -10.79912183299616
+    },
+    {
+      "timestamp": 1761088912.1691267,
+      "roi": -10.79912183299616
+    },
+    {
+      "timestamp": 1761088943.465463,
+      "roi": -6.562422361823058
     }
   ]
 }

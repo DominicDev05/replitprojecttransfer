@@ -923,5 +923,30 @@
     "system_load": 10.4326171875,
     "disk_space_mb": 257455,
     "tracking_version": "2.0"
+  },
+  {
+    "timestamp": "2025-10-21T23:22:43.146947",
+    "token_name": "Driving Granny",
+    "token_symbol": "\u8089\u8089",
+    "token_address": "AAnRJjE3Gf6cy6rCw6Ew1oAaU2ZYYG8KMe5psBhy4444",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "confidence_percentage": 45.0,
+    "market_cap_at_signal": 140834.3222661446,
+    "liquidity_at_signal": 43518.36,
+    "volume_5min_at_signal": 7139.0,
+    "volume_24h_at_signal": 26898.15,
+    "price_at_signal": 0.0001406,
+    "age_hours_at_signal": 0.12383473277777779,
+    "social_score": 85,
+    "tweet_count": 19,
+    "unique_users": 18,
+    "avg_engagement": 920.3157894736842,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

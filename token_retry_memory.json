@@ -5273,14 +5273,17 @@
   },
   "8xhmZNKbFkA4hqgeJMrCy4WkvM61XhZNnH32WcXDW7kk": {
     "token_name": "$OpenSea",
-    "attempts": 1,
-    "last_attempt_time": 1761087971.146664,
-    "first_attempt_time": 1761087971.146664,
-    "last_rejection_reason": "5min volume spike 57.3x exceeds 50.0x limit (STANDARD)",
+    "attempts": 4,
+    "last_attempt_time": 1761088956.4937637,
+    "first_attempt_time": 1761088956.4937637,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 418.6x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 418.6x extrapolated ratio (Max for very_young token: 45.0x)",
     "rejection_history": [
       {
-        "time": 1761087971.146664,
-        "reason": "5min volume spike 57.3x exceeds 50.0x limit (STANDARD)"
+        "time": 1761088956.4937637,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 418.6x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
       }
     ]
   },
@@ -5443,6 +5446,32 @@
       {
         "time": 1761088671.5736878,
         "reason": "5min volume spike 375.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "CqrdKzJciuoXgSrc4wtxG2iXDgGBSgHggxwvCRzhpump": {
+    "token_name": "Cobiecoin",
+    "attempts": 1,
+    "last_attempt_time": 1761088955.1445732,
+    "first_attempt_time": 1761088955.1445732,
+    "last_rejection_reason": "Liquidity/MC ratio 0.2% too low (min 20%)",
+    "rejection_history": [
+      {
+        "time": 1761088955.1445732,
+        "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
+      }
+    ]
+  },
+  "AxiwVHgVLW6XvoqVGFjNthKSz2bTdgyPqVipaUenpump": {
+    "token_name": "MikeHunt",
+    "attempts": 1,
+    "last_attempt_time": 1761088955.22175,
+    "first_attempt_time": 1761088955.22175,
+    "last_rejection_reason": "Liquidity/MC ratio 0.2% too low (min 20%)",
+    "rejection_history": [
+      {
+        "time": 1761088955.22175,
+        "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
       }
     ]
   }

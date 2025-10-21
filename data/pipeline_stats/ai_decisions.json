@@ -1594,5 +1594,19 @@
     "pattern_match_count": 1512,
     "historical_win_rate": 0.061507936507936505,
     "datetime": "2025-10-21 23:19:07"
+  },
+  {
+    "token_name": "Driving Granny",
+    "token_address": "AAnRJjE3Gf6cy6rCw6Ew1oAaU2ZYYG8KMe5psBhy4444",
+    "timestamp": 1761088963.0309453,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 140834.3222661446,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on Driving Granny:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help buil...",
+    "pattern_match_count": 1464,
+    "historical_win_rate": 0.06147540983606557,
+    "datetime": "2025-10-21 23:22:43"
   }
 ]
