@@ -1222,5 +1222,21 @@
         "reason": "liquidity $7 < $20,000 minimum"
       }
     ]
+  },
+  "H4TEC9qoy2hniykEgWx7q2rboUjUKB7khnUCbcerwHgR": {
+    "token_name": "Travel Enthusiasts Remote Travel",
+    "attempts": 4,
+    "last_attempt_time": 1761067175.1991384,
+    "first_attempt_time": 1761067175.1991384,
+    "last_rejection_reason": "Volume manipulation: SUSPICIOUS HIGH LIQUIDITY: 12.775 ratio (Max allowed: 1.5)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: SUSPICIOUS HIGH LIQUIDITY: 12.775 ratio (Max allowed: 1.5)",
+    "rejection_history": [
+      {
+        "time": 1761067175.1991384,
+        "reason": "Volume manipulation: SUSPICIOUS HIGH LIQUIDITY: 12.775 ratio (Max allowed: 1.5)",
+        "permanent": true
+      }
+    ]
   }
 }

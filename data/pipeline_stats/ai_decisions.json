@@ -460,5 +460,33 @@
     "pattern_match_count": 1415,
     "historical_win_rate": 0.059363957597173146,
     "datetime": "2025-10-21 16:49:11"
+  },
+  {
+    "token_name": "Ballsackcoin",
+    "token_address": "6BFPDdf7VdkFdzePjWzVENzgigzs1DJmZJhKtjiTpump",
+    "timestamp": 1761067174.5318341,
+    "ai_confidence": 30.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 320851.5658083722,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (30% confidence)\n\n**Why collecting data on Ballsackcoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+    "pattern_match_count": 1467,
+    "historical_win_rate": 0.05930470347648262,
+    "datetime": "2025-10-21 17:19:34"
+  },
+  {
+    "token_name": "Cobie",
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "timestamp": 1761067180.0360174,
+    "ai_confidence": 55.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 218011.7695394819,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Cobie:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+    "pattern_match_count": 1437,
+    "historical_win_rate": 0.05915100904662491,
+    "datetime": "2025-10-21 17:19:40"
   }
 ]

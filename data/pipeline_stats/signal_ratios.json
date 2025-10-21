@@ -239,8 +239,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Cobie:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
       "market_cap": 218011.7695394819,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1761067180.1447735,
+      "token_name": "Cobie",
+      "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Cobie:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+      "market_cap": 218011.7695394819,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1761065338.3074086,
-  "total_signals": 24
+  "last_updated": 1761067180.144782,
+  "total_signals": 25
 }

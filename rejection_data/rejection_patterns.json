@@ -19,21 +19,21 @@
   },
   "SECURITY_LOW_LIQUIDITY": {
     "rejection_pattern": "SECURITY_LOW_LIQUIDITY",
-    "count": 274,
-    "avg_market_cap": 137473.78973475145,
-    "avg_liquidity": 43931.7458394161,
-    "avg_volume_24h": 24033.306532846706,
+    "count": 275,
+    "avg_market_cap": 138263.36726482963,
+    "avg_liquidity": 44029.89152727277,
+    "avg_volume_24h": 23966.572909090897,
     "first_seen": "2025-10-15T11:03:06.950042",
-    "last_seen": "2025-10-21T16:49:01.632558"
+    "last_seen": "2025-10-21T17:19:30.305203"
   },
   "LOW_CONFIDENCE_OTHER": {
     "rejection_pattern": "LOW_CONFIDENCE_OTHER",
-    "count": 71,
-    "avg_market_cap": 162775.85194923473,
-    "avg_liquidity": 47993.13183098592,
-    "avg_volume_24h": 586493.6661971834,
+    "count": 72,
+    "avg_market_cap": 164971.34797505607,
+    "avg_liquidity": 48478.33972222223,
+    "avg_volume_24h": 623413.8922222225,
     "first_seen": "2025-10-15T11:06:10.731655",
-    "last_seen": "2025-10-21T16:49:11.874712"
+    "last_seen": "2025-10-21T17:19:34.624841"
   },
   "CHART_SAFETY_FILTER_CHART_PATTERN": {
     "rejection_pattern": "CHART_SAFETY_FILTER_CHART_PATTERN",
@@ -82,11 +82,20 @@
   },
   "DEATH_SPIRAL_FILTER_OTHER": {
     "rejection_pattern": "DEATH_SPIRAL_FILTER_OTHER",
-    "count": 4,
-    "avg_market_cap": 102627.35084738795,
-    "avg_liquidity": 47767.104999999996,
-    "avg_volume_24h": 4608356.1775,
+    "count": 5,
+    "avg_market_cap": 82102.88067791036,
+    "avg_liquidity": 38223.75199999999,
+    "avg_volume_24h": 4931414.498000001,
     "first_seen": "2025-10-15T21:47:39.507341",
-    "last_seen": "2025-10-21T16:49:00.290920"
+    "last_seen": "2025-10-21T17:19:35.775675"
+  },
+  "VOLUME_MANIPULATION_LOW_LIQUIDITY": {
+    "rejection_pattern": "VOLUME_MANIPULATION_LOW_LIQUIDITY",
+    "count": 1,
+    "avg_market_cap": 19636.62,
+    "avg_liquidity": 250853.5633576644,
+    "avg_volume_24h": 205192.37,
+    "first_seen": "2025-10-21T17:19:35.198228",
+    "last_seen": "2025-10-21T17:19:35.198232"
   }
 }

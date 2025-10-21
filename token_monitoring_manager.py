@@ -988,8 +988,18 @@ class TokenMonitoringManager:
                 return
             
             # Check if monitoring should have stopped (SELL or 3 TPs already sent)
-            if check_monitoring_should_stop(state.address):
-                logger.warning(f"🛑 MONITORING STOPPED: Cannot send {signal_type} for {state.name} - monitoring already ended")
+            # 🔒 SESSION-AWARE: Pass session info to check only THIS monitoring session
+            from datetime import datetime as dt
+            session_start_dt = dt.fromtimestamp(state.monitoring_session_start_time) if state.monitoring_session_start_time else None
+            
+            should_stop, stop_reason = check_monitoring_should_stop(
+                state.address,
+                session_id=state.monitoring_session_id,
+                session_start_time=session_start_dt
+            )
+            
+            if should_stop:
+                logger.warning(f"🛑 MONITORING STOPPED: Cannot send {signal_type} for {state.name} - monitoring already ended ({stop_reason.value})")
                 return
             
             # NO SAFETY FILTER FOR ACTIVE POSITIONS

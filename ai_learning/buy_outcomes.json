@@ -8855,5 +8855,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "stop_loss"
+  },
+  {
+    "timestamp": 1761067180.5658352,
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "token_symbol": "COBIE",
+    "token_name": "Cobie",
+    "entry_market_cap": 218011,
+    "entry_liquidity": 47451,
+    "social_score": 85,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -26.617005563939433,
+    "learning_roi": -26.617005563939433,
+    "max_roi": 0.0,
+    "hours_held": 0.0001061477263768514,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "Clear loss: -26.6%",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "stop_loss"
   }
 ]
