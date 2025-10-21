@@ -1384,5 +1384,19 @@
     "pattern_match_count": 1474,
     "historical_win_rate": 0.060379918588873815,
     "datetime": "2025-10-21 22:39:39"
+  },
+  {
+    "token_name": "TOP3",
+    "token_address": "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop",
+    "timestamp": 1761086566.979323,
+    "ai_confidence": 70.0,
+    "signal_category": "HIGH_CONVICTION",
+    "signal_type": "BUY",
+    "conviction_score": 7,
+    "market_cap": 142521.43293451177,
+    "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why TOP3 is a BUY:**\n1. viral social activity\n2. excellent liquidity 83.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+    "pattern_match_count": 1426,
+    "historical_win_rate": 0.05960729312762973,
+    "datetime": "2025-10-21 22:42:46"
   }
 ]

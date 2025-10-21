@@ -249,8 +249,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Silverbug:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
       "market_cap": 131306.53814834796,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1761086567.0463626,
+      "token_name": "TOP3",
+      "token_address": "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 70.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why TOP3 is a BUY:**\n1. viral social activity\n2. excellent liquidity 83.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 142521.43293451177,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1761086379.1281812,
-  "total_signals": 25
+  "last_updated": 1761086567.0463672,
+  "total_signals": 26
 }

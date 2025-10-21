@@ -4095,10 +4095,10 @@
   },
   "DfGWCuZyGkXfc9j2snirtuV8GA62BWsuXyTGGU33pump": {
     "token_name": "Gold to Bitcoin",
-    "attempts": 2,
-    "last_attempt_time": 1761082855.4503746,
+    "attempts": 3,
+    "last_attempt_time": 1761086560.2590437,
     "first_attempt_time": 1761081922.8025928,
-    "last_rejection_reason": "POST-PUMP: Token is 6.1h old with only 0.10x vol/MC - likely missed the pump",
+    "last_rejection_reason": "POST-PUMP: Token is 7.1h old with only 0.10x vol/MC - likely missed the pump",
     "rejection_history": [
       {
         "time": 1761081922.8025928,
@@ -4107,6 +4107,10 @@
       {
         "time": 1761082855.4503746,
         "reason": "POST-PUMP: Token is 6.1h old with only 0.10x vol/MC - likely missed the pump"
+      },
+      {
+        "time": 1761086560.2590437,
+        "reason": "POST-PUMP: Token is 7.1h old with only 0.10x vol/MC - likely missed the pump"
       }
     ]
   },
@@ -4759,14 +4763,18 @@
   },
   "4tB9iUutzA1NvZhhTBowpvPPfuQtLS1S4tNFPJsAy1ea": {
     "token_name": "dm.fun",
-    "attempts": 1,
-    "last_attempt_time": 1761085623.658128,
+    "attempts": 2,
+    "last_attempt_time": 1761086560.1281013,
     "first_attempt_time": 1761085623.658128,
-    "last_rejection_reason": "5min volume spike 493.4x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 288.2x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1761085623.658128,
         "reason": "5min volume spike 493.4x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761086560.1281013,
+        "reason": "5min volume spike 288.2x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -4968,6 +4976,45 @@
       {
         "time": 1761086373.0994039,
         "reason": "5min volume spike 362.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "ATmKCNfhqQq51CHPzX1dUFqZWGJquFS5juiZg9VemPFj": {
+    "token_name": "fuxinggaozhao",
+    "attempts": 1,
+    "last_attempt_time": 1761086560.1019957,
+    "first_attempt_time": 1761086560.1019957,
+    "last_rejection_reason": "5min volume spike 396.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761086560.1019957,
+        "reason": "5min volume spike 396.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "6JsdSKMF1c3i5oC1mBXYXrt2vmGPEmJz83F7mLCb3CfT": {
+    "token_name": "dwivorce",
+    "attempts": 1,
+    "last_attempt_time": 1761086560.1548567,
+    "first_attempt_time": 1761086560.1548567,
+    "last_rejection_reason": "5min volume spike 449.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761086560.1548567,
+        "reason": "5min volume spike 449.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "5AvHUwsxBYaxb1koVoDaN4v6g1yGvvrEGDUaRQgpGEi4": {
+    "token_name": "dm.fun",
+    "attempts": 1,
+    "last_attempt_time": 1761086560.1802156,
+    "first_attempt_time": 1761086560.1802156,
+    "last_rejection_reason": "5min volume spike 192.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761086560.1802156,
+        "reason": "5min volume spike 192.4x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
