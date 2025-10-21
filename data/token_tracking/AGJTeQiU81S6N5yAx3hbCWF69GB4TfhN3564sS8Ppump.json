@@ -2,7 +2,7 @@
   "address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
   "symbol": "COBIE",
   "name": "Cobie",
-  "entry_time": 1761067180.1482613,
+  "entry_time": 1761067207.9818296,
   "entry_price": 0.0001599,
   "entry_market_cap": 218011,
   "entry_liquidity": 47451,
@@ -11,17 +11,17 @@
   "conviction_score": 5,
   "signal_type": "LEARNING",
   "ai_confidence": 55.0,
-  "status": "ACTIVE",
-  "monitoring_deadline": 1761326380.1482613,
-  "monitoring_session_id": "5cba861b-8d36-45df-bde1-f6570a0c259a",
-  "monitoring_session_start_time": 1761067180.1482608,
-  "max_price_seen": 0.0001599,
-  "current_price": 0.0001599,
-  "last_price_update": 1761067180.1482613,
+  "status": "STOPPED",
+  "monitoring_deadline": 1761326407.9818296,
+  "monitoring_session_id": "2fecf386-2509-40fb-af3b-cb3c01736c70",
+  "monitoring_session_start_time": 1761067207.9818292,
+  "max_price_seen": 0.000163,
+  "current_price": 0.000163,
+  "last_price_update": 1761067208.589382,
   "ath_price": 0.0001599,
-  "ath_timestamp": 1761067180.1482613,
+  "ath_timestamp": 1761067207.9818296,
   "ath_market_cap": 218011,
-  "current_market_cap": 218011,
+  "current_market_cap": 163007,
   "max_market_cap": 218011,
   "take_profit_levels": [
     {
@@ -50,12 +50,19 @@
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 25.0,
   "last_signal_time": 0,
-  "signals_sent": [],
+  "signals_sent": [
+    "SELL"
+  ],
   "tp_signals_count": 0,
   "worst_drawdown_pct": 0.0,
-  "stop_reason": null,
-  "stop_time": null,
-  "final_price": null,
-  "final_roi_pct": null,
-  "roi_history": []
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1761067210.1860802,
+  "final_price": 0.000163,
+  "final_roi_pct": -25.22991959121329,
+  "roi_history": [
+    {
+      "timestamp": 1761067208.5893838,
+      "roi": 0.0
+    }
+  ]
 }

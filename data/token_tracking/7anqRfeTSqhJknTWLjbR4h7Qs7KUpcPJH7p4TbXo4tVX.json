@@ -1,0 +1,77 @@
+{
+  "address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
+  "symbol": "CLOUD",
+  "name": "Cloud",
+  "entry_time": 1761067215.9056637,
+  "entry_price": 0.000202,
+  "entry_market_cap": 167508,
+  "entry_liquidity": 51341,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 6,
+  "signal_type": "EARLY_ENTRY",
+  "ai_confidence": 65.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1761326415.9056637,
+  "monitoring_session_id": "01e5bad3-019c-42b7-b7c0-5e9778dbe31a",
+  "monitoring_session_start_time": 1761067215.9056633,
+  "max_price_seen": 0.000202,
+  "current_price": 0.000202,
+  "last_price_update": 1761067253.9628913,
+  "ath_price": 0.000202,
+  "ath_timestamp": 1761067216.3344095,
+  "ath_market_cap": 202024,
+  "current_market_cap": 202024,
+  "max_market_cap": 202024,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.000606,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.00101,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.001616,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 2,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "AI_PARTIAL_15%",
+    "AI_PARTIAL_30%"
+  ],
+  "tp_signals_count": 2,
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1761067216.334393,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1761067248.4210708,
+      "roi": 20.605583016930535
+    },
+    {
+      "timestamp": 1761067253.9628928,
+      "roi": 20.605583016930535
+    }
+  ]
+}

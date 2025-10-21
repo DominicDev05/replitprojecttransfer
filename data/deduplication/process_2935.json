@@ -1,0 +1,17 @@
+{
+  "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX_take_profit_partial": {
+    "timestamp": 1761067255.6421335,
+    "token_address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
+    "token_name": "Cloud",
+    "signal_type": "take_profit_partial",
+    "process_id": 2935,
+    "content_hash": "8a1f56dad1851ff2",
+    "metadata": {
+      "token_name": "Cloud",
+      "level": "partial",
+      "roi_percent": 20.605583016930535,
+      "reason": "AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: +20.6%",
+      "monitoring_continues": true
+    }
+  }
+}

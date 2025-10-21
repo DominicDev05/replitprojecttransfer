@@ -906,14 +906,18 @@
   },
   "aPbMiTTM4vq3JDpwQv9K9FYHi7y9NDRLLpWne1xpump": {
     "token_name": "Meme the Capybara",
-    "attempts": 1,
-    "last_attempt_time": 1761065351.5082047,
+    "attempts": 2,
+    "last_attempt_time": 1761067204.0967493,
     "first_attempt_time": 1761065351.5082047,
-    "last_rejection_reason": "DexScreener API error: 429",
+    "last_rejection_reason": "market cap $176,701,124 > $5M (too late stage)",
     "rejection_history": [
       {
         "time": 1761065351.5082047,
         "reason": "DexScreener API error: 429"
+      },
+      {
+        "time": 1761067204.0967493,
+        "reason": "market cap $176,701,124 > $5M (too late stage)"
       }
     ]
   },
@@ -1235,6 +1239,38 @@
       {
         "time": 1761067175.1991384,
         "reason": "Volume manipulation: SUSPICIOUS HIGH LIQUIDITY: 12.775 ratio (Max allowed: 1.5)",
+        "permanent": true
+      }
+    ]
+  },
+  "9Z2GoC2C92nm1ot2RzoFfFwX94EcHhw3NHRBqN23kFxG": {
+    "token_name": "PUMPGUY",
+    "attempts": 4,
+    "last_attempt_time": 1761067182.841693,
+    "first_attempt_time": 1761067182.841693,
+    "last_rejection_reason": "Volume manipulation: SUSPICIOUS HIGH LIQUIDITY: 7.986 ratio (Max allowed: 1.5)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: SUSPICIOUS HIGH LIQUIDITY: 7.986 ratio (Max allowed: 1.5)",
+    "rejection_history": [
+      {
+        "time": 1761067182.841693,
+        "reason": "Volume manipulation: SUSPICIOUS HIGH LIQUIDITY: 7.986 ratio (Max allowed: 1.5)",
+        "permanent": true
+      }
+    ]
+  },
+  "EjxYCJ3hXjpds1rEiTqGxe17aggVxyD1UFuj2rkTNm9q": {
+    "token_name": "NVIDIA Official \u2713",
+    "attempts": 4,
+    "last_attempt_time": 1761067198.5575173,
+    "first_attempt_time": 1761067198.5575173,
+    "last_rejection_reason": "Volume manipulation: SUSPICIOUS HIGH LIQUIDITY: 7.267 ratio (Max allowed: 1.5)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: SUSPICIOUS HIGH LIQUIDITY: 7.267 ratio (Max allowed: 1.5)",
+    "rejection_history": [
+      {
+        "time": 1761067198.5575173,
+        "reason": "Volume manipulation: SUSPICIOUS HIGH LIQUIDITY: 7.267 ratio (Max allowed: 1.5)",
         "permanent": true
       }
     ]

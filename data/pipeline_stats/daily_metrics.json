@@ -2409,13 +2409,13 @@
   },
   "2025-10-21": {
     "date": "2025-10-21",
-    "total_decisions": 8,
+    "total_decisions": 17,
     "high_confidence_bullish": 0,
-    "learning_signals": 8,
-    "avg_ai_confidence": 46.375,
-    "avg_conviction_score": 4.25,
-    "confidence_sum": 371.0,
-    "conviction_sum": 34,
+    "learning_signals": 17,
+    "avg_ai_confidence": 46.23529411764706,
+    "avg_conviction_score": 4.176470588235294,
+    "confidence_sum": 786.0,
+    "conviction_sum": 71,
     "tokens_processed": [
       "Ballsackcoin",
       "Ballsackcoin",
@@ -2424,7 +2424,16 @@
       "See The World",
       "See The World",
       "Ballsackcoin",
-      "Cobie"
+      "Cobie",
+      "Cloud",
+      "Doguecoin",
+      "Ballsackcoin",
+      "See The World",
+      "Cobie",
+      "Cloud",
+      "Doguecoin",
+      "See The World",
+      "Ballsackcoin"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

@@ -52,12 +52,12 @@ class SolanaTrackerFilteredDiscovery:
             "Accept": "application/json"
         }
         
-        # SUCCESS PATTERN OPTIMIZATION: Based on analysis of 37 successful buy signals
-        # BREAKTHROUGH FINDINGS: 51.4% of winners were in $150K-$400K range (median $240K)
+        # SUCCESS PATTERN OPTIMIZATION: Based on analysis of 62 user-tracked tokens
+        # BREAKTHROUGH FINDINGS: Tokens <$100K MC have ~60% failure rate (higher rug risk)
         # PROVEN PERFORMANCE: Median winner achieves 141% ROI (2.4x), average 242% ROI (3.4x)
-        # USER-OPTIMIZED: Lower thresholds to catch early launches (most legit memes start with 5k-15k liquidity)
+        # USER-OPTIMIZED: Raised MC minimum to $100K based on performance data analysis
         self.filters = {
-            "min_market_cap": 50000,    # USER: Lowered to 50k for earlier detection
+            "min_market_cap": 100000,    # USER: Raised to 100k - tokens <100k perform poorly (60% fail rate)
             "max_market_cap": 400000,   # USER: Keep 400k upper limit
             "min_liquidity": 5000,      # USER: Lowered to 5k minimum (most legit launches start here)
             "min_volume_5m": 3000,      # USER: Keep 3K volume requirement
@@ -169,8 +169,8 @@ class SolanaTrackerFilteredDiscovery:
                 "minCreatedAt": int((time.time() - self.filters["max_age_hours"] * 60 * 60) * 1000),  # 24 hours ago
                 "maxCreatedAt": int((time.time() - self.filters["min_age_minutes"] * 60) * 1000),     # 5 minutes ago
                 
-                # USER: Market cap $50K-$400K
-                "minMarketCap": self.filters["min_market_cap"],  # 50K minimum
+                # USER: Market cap $100K-$400K (raised based on performance data)
+                "minMarketCap": self.filters["min_market_cap"],  # 100K minimum
                 "maxMarketCap": self.filters["max_market_cap"],  # 400K maximum
                 "minLiquidity": self.filters["min_liquidity"],   # 20K minimum
                 "minVolume_5m": self.filters["min_volume_5m"],   # 3K volume requirement

@@ -28,5 +28,50 @@
       "reason": "Stop Loss: -29.9% loss exceeds 25.0% limit",
       "monitoring_hours": 0.00010934227042728
     }
+  },
+  "7061757f467c0278": {
+    "timestamp": 1761067209.382604,
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "token_name": "Cobie",
+    "signal_type": "sell",
+    "process_id": 1241,
+    "content_hash": "7061757f467c0278",
+    "metadata": {
+      "token_name": "Cobie",
+      "roi_percent": -25.22991959121329,
+      "reason": "Stop Loss: -25.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.00017745594183603923
+    }
+  },
+  "80c87d66d86e9161": {
+    "timestamp": 1761067190.0832133,
+    "token_address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
+    "token_name": "Cloud",
+    "signal_type": "buy",
+    "process_id": 2488,
+    "content_hash": "80c87d66d86e9161",
+    "metadata": {
+      "token_name": "Cloud",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Cloud is a BUY:**\n1. viral social activity\n2. good liquidity 30.7%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "8a1f56dad1851ff2": {
+    "timestamp": 1761067255.6421335,
+    "token_address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
+    "token_name": "Cloud",
+    "signal_type": "take_profit_partial",
+    "process_id": 2935,
+    "content_hash": "8a1f56dad1851ff2",
+    "metadata": {
+      "token_name": "Cloud",
+      "level": "partial",
+      "roi_percent": 20.605583016930535,
+      "reason": "AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: +20.6%",
+      "monitoring_continues": true
+    }
   }
 }

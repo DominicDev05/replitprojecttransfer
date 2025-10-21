@@ -17079,23 +17079,49 @@
     "conviction_score": 5
   },
   {
-    "timestamp": "2025-10-21T17:19:40.530406",
+    "timestamp": "2025-10-21T17:20:08.589509",
     "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
     "token_symbol": "COBIE",
     "exit_type": "sell_signal",
     "sell_reason": "stop_loss",
-    "roi_at_exit": -26.617005563939433,
+    "roi_at_exit": -25.22991959121329,
     "max_roi_achieved": 0.0,
     "final_roi": null,
-    "hours_held": 0.0001061477263768514,
+    "hours_held": 0.00016879704263475206,
     "was_correct_sell": null,
     "loss_prevented": 0,
     "was_premature": false,
     "entry_market_cap": 218011,
-    "entry_liquidity": 47451,
+    "entry_liquidity": 47873,
     "volume_profile": "low",
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": 1761067217.403333,
+    "token_symbol": "CLOUD",
+    "token_address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
+    "decision_type": "partial",
+    "percent_exit": 15,
+    "roi_at_decision": 20.605583016930535,
+    "reasoning": "Take 15% profits: TP 1/3, prudent risk management. Current ROI: +20.6%",
+    "market_cap": 202024,
+    "liquidity": 51341,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": 1761067254.5805933,
+    "token_symbol": "CLOUD",
+    "token_address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
+    "decision_type": "partial",
+    "percent_exit": 30,
+    "roi_at_decision": 20.605583016930535,
+    "reasoning": "Take 30% profits: TP 2/3, prudent risk management. Current ROI: +20.6%",
+    "market_cap": 202024,
+    "liquidity": 51341,
+    "chart_trend": "unknown",
+    "social_score": 0
   }
 ]

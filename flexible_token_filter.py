@@ -54,7 +54,7 @@ class FlexibleTokenFilter:
             "filter_strict": {
                 "age_hours_max": 48,  # 2 days
                 "price_usd_min": 0.0000001,
-                "market_cap_usd_min": 50000,  # $50k
+                "market_cap_usd_min": 100000,  # $100k (raised based on user performance data)
                 "market_cap_usd_max": 10000000,  # $10M
                 "liquidity_usd_min": 50000,  # $50k
                 "liquidity_usd_max": 300000,  # $300k
