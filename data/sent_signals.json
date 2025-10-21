@@ -15,16 +15,16 @@
     }
   },
   "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump_sell": {
-    "timestamp": 1761067275.522598,
+    "timestamp": 1761067553.1913643,
     "ttl": 3600,
     "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
     "signal_type": "sell",
     "level": null,
     "metadata": {
       "token_name": "Cobie",
-      "roi_percent": -25.54504130525524,
-      "reason": "Stop Loss: -25.5% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.0001152841912375556
+      "roi_percent": -39.14068556173771,
+      "reason": "Major Drawdown: 39.1% from peak",
+      "monitoring_hours": 0.060258785221311784
     }
   },
   "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX_buy": {
@@ -43,7 +43,7 @@
     }
   },
   "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX_take_profit_partial": {
-    "timestamp": 1761067314.4233172,
+    "timestamp": 1761067471.3093965,
     "ttl": 86400,
     "token_address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
     "signal_type": "take_profit",

@@ -544,6 +544,13 @@ class SolanaTrackerFilteredDiscovery:
                 elif liquidity_mc_ratio > 1.00:
                     rejection_reason = f"Liquidity/MC ratio {liquidity_mc_ratio:.1f}% too high (max 100%)"
             
+            # 🚨 POST-PUMP DETECTION: Avoid tokens that already pumped and dumped (USER REQUEST)
+            # If token is >6 hours old with very low volume, it likely already had its pump
+            if not rejection_reason and token_age_minutes > 360:  # >6 hours old
+                vol_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
+                if vol_mc_ratio < 0.1:  # Volume <10% of MC = dead/post-pump token
+                    rejection_reason = f"POST-PUMP: Token is {token_age_minutes/60:.1f}h old with only {vol_mc_ratio:.2f}x vol/MC - likely missed the pump"
+            
             # Handle rejection or acceptance
             if rejection_reason:
                 logger.info(f"🚫 PRE-SCREEN BLOCK: {token_name} - {rejection_reason}")

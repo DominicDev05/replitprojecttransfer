@@ -548,5 +548,93 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1761067341.181692,
+    "datetime": "2025-10-21 17:22:21",
+    "token_name": "Cloud",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761067346.423276,
+    "datetime": "2025-10-21 17:22:26",
+    "token_name": "Doguecoin",
+    "ai_confidence": 37.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761067352.2288954,
+    "datetime": "2025-10-21 17:22:32",
+    "token_name": "See The World",
+    "ai_confidence": 48.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761067410.5475757,
+    "datetime": "2025-10-21 17:23:30",
+    "token_name": "Ballsackcoin",
+    "ai_confidence": 30.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761067415.6408997,
+    "datetime": "2025-10-21 17:23:35",
+    "token_name": "Cobie",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761067421.8181238,
+    "datetime": "2025-10-21 17:23:41",
+    "token_name": "Cloud",
+    "ai_confidence": 65.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761067433.5344892,
+    "datetime": "2025-10-21 17:23:53",
+    "token_name": "Doguecoin",
+    "ai_confidence": 37.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761067443.9358392,
+    "datetime": "2025-10-21 17:24:03",
+    "token_name": "See The World",
+    "ai_confidence": 48.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

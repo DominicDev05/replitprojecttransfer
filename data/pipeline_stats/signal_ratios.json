@@ -59,8 +59,38 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Cobie:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
       "market_cap": 218011.7695394819,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1761067341.2868173,
+      "token_name": "Cloud",
+      "token_address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Cloud is a BUY:**\n1. viral social activity\n2. good liquidity 30.7%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 167508.49804622863,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1761067415.7342992,
+      "token_name": "Cobie",
+      "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Cobie:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+      "market_cap": 218011.7695394819,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1761067421.9097002,
+      "token_name": "Cloud",
+      "token_address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 65.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Cloud is a BUY:**\n1. viral social activity\n2. good liquidity 30.7%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 167508.49804622863,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1761067335.5100513,
-  "total_signals": 6
+  "last_updated": 1761067421.9097054,
+  "total_signals": 9
 }

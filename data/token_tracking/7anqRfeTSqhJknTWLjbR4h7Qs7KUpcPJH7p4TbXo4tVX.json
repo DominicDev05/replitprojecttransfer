@@ -2,7 +2,7 @@
   "address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
   "symbol": "CLOUD",
   "name": "Cloud",
-  "entry_time": 1761067215.9056637,
+  "entry_time": 1761067341.288902,
   "entry_price": 0.000202,
   "entry_market_cap": 167508,
   "entry_liquidity": 51341,
@@ -12,14 +12,14 @@
   "signal_type": "EARLY_ENTRY",
   "ai_confidence": 65.0,
   "status": "STOPPED",
-  "monitoring_deadline": 1761326415.9056637,
-  "monitoring_session_id": "01e5bad3-019c-42b7-b7c0-5e9778dbe31a",
-  "monitoring_session_start_time": 1761067215.9056633,
+  "monitoring_deadline": 1761326541.288902,
+  "monitoring_session_id": "516793cc-7e96-4cfe-8b32-fa00d4d0dbeb",
+  "monitoring_session_start_time": 1761067341.2889016,
   "max_price_seen": 0.000202,
   "current_price": 0.000202,
-  "last_price_update": 1761067312.3114257,
+  "last_price_update": 1761067469.441777,
   "ath_price": 0.000202,
-  "ath_timestamp": 1761067216.3344095,
+  "ath_timestamp": 1761067341.660058,
   "ath_market_cap": 202024,
   "current_market_cap": 202024,
   "max_market_cap": 202024,
@@ -48,7 +48,7 @@
   ],
   "take_profits_hit": 3,
   "trailing_stop_pct": 15.0,
-  "hard_stop_pct": 25.0,
+  "hard_stop_pct": 50.0,
   "last_signal_time": 0,
   "signals_sent": [
     "AI_PARTIAL_15%",
@@ -58,28 +58,28 @@
   "tp_signals_count": 3,
   "worst_drawdown_pct": 0.0,
   "stop_reason": "MAX_TAKE_PROFITS",
-  "stop_time": 1761067315.3066823,
+  "stop_time": 1761067472.1487653,
   "final_price": 0.000202,
   "final_roi_pct": 20.605583016930535,
   "roi_history": [
     {
-      "timestamp": 1761067216.334393,
+      "timestamp": 1761067341.660043,
       "roi": 0.0
     },
     {
-      "timestamp": 1761067248.4210708,
+      "timestamp": 1761067373.901008,
       "roi": 20.605583016930535
     },
     {
-      "timestamp": 1761067253.9628928,
+      "timestamp": 1761067404.422576,
       "roi": 20.605583016930535
     },
     {
-      "timestamp": 1761067286.8370771,
+      "timestamp": 1761067438.2657099,
       "roi": 20.605583016930535
     },
     {
-      "timestamp": 1761067312.3114276,
+      "timestamp": 1761067469.4417787,
       "roi": 20.605583016930535
     }
   ]

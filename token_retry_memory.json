@@ -1274,5 +1274,18 @@
         "permanent": true
       }
     ]
+  },
+  "G5fGbpVVqAciMftsHmYbwWMpHyYTtZzGG4vJbPY7iH2F": {
+    "token_name": "TR\ud835\uddb7",
+    "attempts": 1,
+    "last_attempt_time": 1761067403.0266654,
+    "first_attempt_time": 1761067403.0266654,
+    "last_rejection_reason": "POST-PUMP: Token is 15.0h old with only 0.02x vol/MC - likely missed the pump",
+    "rejection_history": [
+      {
+        "time": 1761067403.0266654,
+        "reason": "POST-PUMP: Token is 15.0h old with only 0.02x vol/MC - likely missed the pump"
+      }
+    ]
   }
 }

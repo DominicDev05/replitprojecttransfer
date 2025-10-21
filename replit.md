@@ -18,7 +18,7 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 
 ### Core Pipeline Architecture
 The system uses a multi-stage progressive token reprocessing pipeline including:
-- **Optimized Discovery Stage**: Filters tokens based on market cap ($50K-$400K), liquidity ($5K min), age (5min-24 hours), and volume ($3K+).
+- **Optimized Discovery Stage**: Filters tokens based on market cap ($100K-$400K, raised from $50K based on performance data), liquidity ($5K min), age (5min-24 hours), and volume ($3K+).
 - **Market Validation**: Detects bot manipulation (max 50x volume/MC ratio).
 - **Security Verification**: Utilizes GoPlus API for risk scoring (7/10 min), honeypot detection, and liquidity locks ($60K+).
 - **Social Verification**: Analyzes Twitter trending status, velocity, and influencer engagement.
@@ -92,6 +92,22 @@ The system uses a multi-stage progressive token reprocessing pipeline including:
 - **PostgreSQL**: Database for persistent storage.
 
 ## Recent Changes
+
+### October 21, 2025 - Critical Signal Delivery Fix & Performance Optimization
+**CRITICAL FIX: TP signals were never reaching Telegram despite AI making correct decisions**
+- **Root Cause**: `check_monitoring_should_stop()` call at line 991 in token_monitoring_manager.py was missing session parameters and treating tuple return as boolean, causing early return before Telegram sending AND database writes
+- **User Impact**: Analysis of 62 manually-tracked tokens showed AI made correct exit decisions (visible in signals_sent array) but 0 signals reached Telegram
+- **Fix Applied**: Updated function call to properly unpack tuple `(should_stop, stop_reason)` and pass session_id/session_start_time for session-aware checks
+- **Performance Improvements Based on 62-Token User Analysis**:
+  - Raised minimum MC from $50K to $100K (tokens <$100K have ~60% failure rate)
+  - Changed stop loss from -25% to -50% to survive memecoin volatility (many tokens dump 25-50% before 5-16x pumps)
+  - Added post-pump detection filter (blocks tokens >6h old with <10% volume/MC ratio)
+- **Files Updated**:
+  - `token_monitoring_manager.py`: Fixed session-aware monitoring stop check (line 991-1006)
+  - `solana_tracker_filtered_discovery.py`: Raised min MC to 100k, added post-pump detection
+  - `flexible_token_filter.py`: Raised min MC to 100k in strict filter
+  - `token_tracking_state.py`: Changed hard_stop_pct from 25% to 50%
+  - `buy_signal_ai_learning.py`: Changed worst_drawdown threshold from -25% to -50%
 
 ### October 11, 2025 - Critical TP_4 Signal Fix
 **Fixed critical bug in TP signal counting:**

@@ -1,0 +1,31 @@
+{
+  "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX_take_profit_partial": {
+    "timestamp": 1761067471.3094175,
+    "token_address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
+    "token_name": "Cloud",
+    "signal_type": "take_profit_partial",
+    "process_id": 3891,
+    "content_hash": "8a1f56dad1851ff2",
+    "metadata": {
+      "token_name": "Cloud",
+      "level": "partial",
+      "roi_percent": 20.605583016930535,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, \ud83d\udcbc MOON BAG: Consider keeping remainder for potential moonshot. Current ROI: +20.6% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump_sell": {
+    "timestamp": 1761067553.1913784,
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "token_name": "Cobie",
+    "signal_type": "sell",
+    "process_id": 3891,
+    "content_hash": "2a4f1aff4c16ad3c",
+    "metadata": {
+      "token_name": "Cobie",
+      "roi_percent": -39.14068556173771,
+      "reason": "Major Drawdown: 39.1% from peak",
+      "monitoring_hours": 0.060258785221311784
+    }
+  }
+}
