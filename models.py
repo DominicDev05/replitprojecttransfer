@@ -265,6 +265,49 @@ class SignalHistory(db.Model):
                           name='uq_token_session_signal'),
     )
 
+class DiscoveredToken(db.Model):
+    """
+    Tracks all tokens that have entered the discovery pipeline.
+    Prevents duplicate processing and multiple monitoring sessions.
+    CRITICAL: This is the FIRST LINE OF DEFENSE against duplicate monitoring sessions.
+    """
+    __tablename__ = 'discovered_tokens'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Token identification
+    token_address = db.Column(db.String(64), unique=True, nullable=False, index=True)
+    token_name = db.Column(db.String(200))
+    token_symbol = db.Column(db.String(50))
+    
+    # Discovery tracking
+    first_discovered_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    discovery_count = db.Column(db.Integer, default=1)  # How many times discovered
+    last_seen_at = db.Column(db.DateTime, default=datetime.utcnow)
+    
+    # Processing outcome
+    was_signaled = db.Column(db.Boolean, default=False)  # Was a BUY/LEARNING signal sent?
+    signal_type = db.Column(db.String(50))  # BUY, LEARNING, etc.
+    signal_sent_at = db.Column(db.DateTime)
+    
+    # Entry metrics (from first discovery)
+    entry_price = db.Column(db.Float)
+    entry_market_cap = db.Column(db.Float)
+    entry_liquidity = db.Column(db.Float)
+    
+    # Monitoring tracking
+    monitoring_started = db.Column(db.Boolean, default=False)
+    monitoring_session_id = db.Column(db.String(64))  # Link to SignalHistory
+    
+    # Outcome tracking
+    final_outcome = db.Column(db.String(50))  # WIN, LOSS, MONITORING, REJECTED, etc.
+    final_roi = db.Column(db.Float)
+    
+    __table_args__ = (
+        Index('idx_discovered_at', 'first_discovered_at'),
+        Index('idx_was_signaled', 'was_signaled'),
+    )
+
 class TelegramAuditLog(db.Model):
     """
     Audit trail for all Telegram messages sent by the bot.

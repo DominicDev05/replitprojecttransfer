@@ -1142,5 +1142,115 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1761088527.3030102,
+    "datetime": "2025-10-21 23:15:27",
+    "token_name": "Ballsackcoin",
+    "ai_confidence": 30.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761088531.7758846,
+    "datetime": "2025-10-21 23:15:31",
+    "token_name": "VALOR",
+    "ai_confidence": 35.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761088537.4496996,
+    "datetime": "2025-10-21 23:15:37",
+    "token_name": "TOP3",
+    "ai_confidence": 70.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "HIGH_CONVICTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761088580.8828592,
+    "datetime": "2025-10-21 23:16:20",
+    "token_name": "Ballsackcoin",
+    "ai_confidence": 30.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761088586.4020052,
+    "datetime": "2025-10-21 23:16:26",
+    "token_name": "VALOR",
+    "ai_confidence": 35.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761088592.2434952,
+    "datetime": "2025-10-21 23:16:32",
+    "token_name": "TOP3",
+    "ai_confidence": 70.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "HIGH_CONVICTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761088680.257238,
+    "datetime": "2025-10-21 23:18:00",
+    "token_name": "Ballsackcoin",
+    "ai_confidence": 30.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761088684.7957683,
+    "datetime": "2025-10-21 23:18:04",
+    "token_name": "VALOR",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761088693.7698975,
+    "datetime": "2025-10-21 23:18:13",
+    "token_name": "TOP3",
+    "ai_confidence": 70.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "HIGH_CONVICTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761088747.101847,
+    "datetime": "2025-10-21 23:19:07",
+    "token_name": "Ballsackcoin",
+    "ai_confidence": 30.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

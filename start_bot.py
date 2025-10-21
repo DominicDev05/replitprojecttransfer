@@ -534,12 +534,44 @@ async def main():
                             if decision in ["BUY", "LEARNING"]:
                                 logger.info(f"🎯 {decision} SIGNAL: {token_name} | {signal_type} Mode | Confidence: {final_confidence:.1f}%")
                                 
-                                # DUPLICATE CHECK REMOVED: Was blocking valid signals incorrectly
                                 token_address = token_data.get('address', '')
                                 
-                                # Note: Removed final duplicate check as it was incorrectly blocking first-time signals
-                                # Pagination system already prevents duplicate discovery
-                                logger.info(f"✅ PROCEEDING TO SIGNAL: {token_name} - No false duplicate blocking")
+                                # 🛡️ CRITICAL: DISCOVERY PIPELINE DEDUPLICATION (FIRST LINE OF DEFENSE)
+                                # Prevents the same token from entering pipeline multiple times
+                                # This stops duplicate monitoring sessions before they start
+                                from utils.discovery_deduplicator import check_token_already_discovered, mark_token_discovered
+                                
+                                already_discovered, discovery_info = check_token_already_discovered(token_address)
+                                
+                                if already_discovered:
+                                    logger.warning(f"🚫 DUPLICATE TOKEN BLOCKED: {token_name} ({token_address[:8]}...)")
+                                    logger.warning(f"   First discovered: {discovery_info['first_discovered_at']}")
+                                    logger.warning(f"   Discovery count: {discovery_info['discovery_count']}")
+                                    logger.warning(f"   Was signaled: {discovery_info['was_signaled']} ({discovery_info['signal_type']})")
+                                    logger.warning(f"   Monitoring started: {discovery_info['monitoring_started']}")
+                                    logger.warning(f"   🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations")
+                                    
+                                    # Log rejection for analytics
+                                    rejection_tracker.log_rejection(token_data, "DUPLICATE_DISCOVERY", 
+                                        f"Token already discovered {discovery_info['discovery_count']} times")
+                                    continue
+                                
+                                # Mark token as discovered with entry metrics (for ROI calculations)
+                                mark_success = mark_token_discovered(
+                                    token_address=token_address,
+                                    token_name=token_name,
+                                    token_symbol=token_data.get('symbol', token_name),
+                                    entry_price=token_data.get('price', 0),
+                                    entry_market_cap=token_data.get('market_cap', 0),
+                                    entry_liquidity=token_data.get('liquidity', 0)
+                                )
+                                
+                                if mark_success:
+                                    logger.info(f"✅ FIRST TIME DISCOVERY: {token_name} - Entry MC ${token_data.get('market_cap', 0):,.0f}")
+                                else:
+                                    logger.warning(f"⚠️ Failed to mark {token_name} as discovered (continuing anyway)")
+                                
+                                logger.info(f"✅ PROCEEDING TO SIGNAL: {token_name} - No duplicate blocking")
                                 
                                 # 📊 ADD SUPER AI DATA TO TOKEN for tracking and Telegram
                                 token_data['ai_confidence'] = final_confidence
@@ -656,6 +688,13 @@ async def main():
                                         mark_signal_sent(token_address)
                                     except Exception as e:
                                         logger.warning(f"Failed to mark signal as sent: {e}")
+                                    
+                                    # Update discovered_tokens table to mark signal was sent
+                                    try:
+                                        from utils.discovery_deduplicator import update_token_signal_sent
+                                        update_token_signal_sent(token_address, signal_type)
+                                    except Exception as e:
+                                        logger.warning(f"Failed to update discovered token signal status: {e}")
                                 
                                 if telegram_success:
                                     logger.info(f"📤 Telegram signal sent for {token_name}")
@@ -693,6 +732,19 @@ async def main():
                                         
                                         if monitoring_started:
                                             logger.info(f"🔍 Started AI monitoring for {token_name} - watching for exit signals")
+                                            
+                                            # Get the monitoring session ID from the state
+                                            try:
+                                                monitor = token_monitor_manager.monitors.get(token_address)
+                                                if monitor and hasattr(monitor, 'state'):
+                                                    session_id = monitor.state.monitoring_session_id
+                                                    
+                                                    # Update discovered_tokens table to record monitoring started
+                                                    from utils.discovery_deduplicator import update_token_signal_sent
+                                                    update_token_signal_sent(token_address, signal_type, session_id)
+                                                    logger.info(f"✅ Updated discovered token with monitoring session: {session_id[:12]}...")
+                                            except Exception as e:
+                                                logger.warning(f"Failed to update monitoring session in discovered_tokens: {e}")
                                         else:
                                             logger.warning(f"⚠️ Failed to start monitoring for {token_name}")
                                     

@@ -333,5 +333,21 @@
       "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +18.1%. Final ROI: +18.1% - Monitoring will stop",
       "monitoring_continues": false
     }
+  },
+  "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA_buy": {
+    "timestamp": 1761088685.6859455,
+    "token_address": "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA",
+    "token_name": "VALOR",
+    "signal_type": "buy",
+    "process_id": 11611,
+    "content_hash": "c6ad45e386913dce",
+    "metadata": {
+      "token_name": "VALOR",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on VALOR:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
   }
 }

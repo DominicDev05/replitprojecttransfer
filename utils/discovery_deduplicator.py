@@ -1,0 +1,191 @@
+"""
+CRITICAL: Discovery Pipeline Deduplication
+Prevents the same token from entering the pipeline multiple times.
+This is the FIRST LINE OF DEFENSE against duplicate monitoring sessions.
+
+Purpose:
+- Ensure one token = one monitoring session EVER
+- Preserve first entry price for accurate ROI calculations
+- Prevent processing waste on already-seen tokens
+"""
+import logging
+from datetime import datetime
+from typing import Optional, Tuple
+from models import app, db, DiscoveredToken
+
+logger = logging.getLogger(__name__)
+
+
+def check_token_already_discovered(token_address: str) -> Tuple[bool, Optional[dict]]:
+    """
+    Check if token has already entered the discovery pipeline.
+    
+    Returns:
+        (already_discovered, token_info)
+        - already_discovered: True if token was already processed
+        - token_info: Dict with first discovery details if found, None otherwise
+    """
+    try:
+        with app.app_context():
+            discovered = DiscoveredToken.query.filter_by(token_address=token_address).first()
+            
+            if discovered:
+                # Update discovery count and last seen
+                discovered.discovery_count += 1
+                discovered.last_seen_at = datetime.utcnow()
+                db.session.commit()
+                
+                token_info = {
+                    'first_discovered_at': discovered.first_discovered_at,
+                    'discovery_count': discovered.discovery_count,
+                    'was_signaled': discovered.was_signaled,
+                    'signal_type': discovered.signal_type,
+                    'monitoring_started': discovered.monitoring_started,
+                    'entry_price': discovered.entry_price,
+                    'entry_market_cap': discovered.entry_market_cap,
+                    'token_name': discovered.token_name,
+                    'token_symbol': discovered.token_symbol
+                }
+                
+                logger.info(f"🔄 Token {token_address[:8]}... already discovered {discovered.discovery_count} times (first: {discovered.first_discovered_at})")
+                return True, token_info
+            
+            return False, None
+            
+    except Exception as e:
+        logger.error(f"❌ Error checking discovered token {token_address[:8]}...: {e}")
+        # Fail-open: If we can't check, allow processing (better than blocking legitimate tokens)
+        return False, None
+
+
+def mark_token_discovered(
+    token_address: str,
+    token_name: str,
+    token_symbol: str,
+    entry_price: float,
+    entry_market_cap: float,
+    entry_liquidity: float = 0
+) -> bool:
+    """
+    Mark a token as discovered (first time entering pipeline).
+    This should be called BEFORE any processing happens.
+    
+    Returns:
+        True if successfully marked, False otherwise
+    """
+    try:
+        with app.app_context():
+            # Check if already exists (race condition protection)
+            existing = DiscoveredToken.query.filter_by(token_address=token_address).first()
+            if existing:
+                logger.warning(f"⚠️ Token {token_address[:8]}... already marked as discovered")
+                return True
+            
+            discovered = DiscoveredToken(
+                token_address=token_address,
+                token_name=token_name,
+                token_symbol=token_symbol,
+                entry_price=entry_price,
+                entry_market_cap=entry_market_cap,
+                entry_liquidity=entry_liquidity,
+                first_discovered_at=datetime.utcnow(),
+                last_seen_at=datetime.utcnow(),
+                discovery_count=1
+            )
+            
+            db.session.add(discovered)
+            db.session.commit()
+            
+            logger.info(f"✅ Marked token {token_symbol} ({token_address[:8]}...) as discovered at MC ${entry_market_cap:,.0f}")
+            return True
+            
+    except Exception as e:
+        logger.error(f"❌ Error marking token {token_address[:8]}... as discovered: {e}")
+        try:
+            db.session.rollback()
+        except:
+            pass
+        return False
+
+
+def update_token_signal_sent(
+    token_address: str,
+    signal_type: str,
+    monitoring_session_id: str = None
+) -> bool:
+    """
+    Update discovered token record when a signal is sent.
+    
+    Returns:
+        True if successfully updated, False otherwise
+    """
+    try:
+        with app.app_context():
+            discovered = DiscoveredToken.query.filter_by(token_address=token_address).first()
+            
+            if not discovered:
+                logger.error(f"❌ Cannot update signal - token {token_address[:8]}... not found in discovered_tokens")
+                return False
+            
+            discovered.was_signaled = True
+            discovered.signal_type = signal_type
+            discovered.signal_sent_at = datetime.utcnow()
+            
+            if monitoring_session_id:
+                discovered.monitoring_started = True
+                discovered.monitoring_session_id = monitoring_session_id
+            
+            db.session.commit()
+            
+            logger.info(f"✅ Updated discovered token {token_address[:8]}... - signal_type={signal_type}, monitoring={monitoring_session_id is not None}")
+            return True
+            
+    except Exception as e:
+        logger.error(f"❌ Error updating discovered token {token_address[:8]}...: {e}")
+        try:
+            db.session.rollback()
+        except:
+            pass
+        return False
+
+
+def update_token_outcome(
+    token_address: str,
+    final_outcome: str,
+    final_roi: float = None
+) -> bool:
+    """
+    Update discovered token record with final outcome.
+    
+    Args:
+        token_address: Token contract address
+        final_outcome: WIN, LOSS, MONITORING, REJECTED, etc.
+        final_roi: Final ROI percentage (if applicable)
+    
+    Returns:
+        True if successfully updated, False otherwise
+    """
+    try:
+        with app.app_context():
+            discovered = DiscoveredToken.query.filter_by(token_address=token_address).first()
+            
+            if not discovered:
+                logger.warning(f"⚠️ Cannot update outcome - token {token_address[:8]}... not found")
+                return False
+            
+            discovered.final_outcome = final_outcome
+            if final_roi is not None:
+                discovered.final_roi = final_roi
+            
+            db.session.commit()
+            
+            logger.info(f"✅ Updated outcome for {token_address[:8]}... - outcome={final_outcome}, roi={final_roi}%")
+            return True
+            
+    except Exception as e:
+        logger.error(f"❌ Error updating token outcome {token_address[:8]}...: {e}")
+        try:
+            db.session.rollback()
+        except:
+            pass
+        return False

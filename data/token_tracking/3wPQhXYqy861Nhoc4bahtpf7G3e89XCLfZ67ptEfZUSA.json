@@ -1,0 +1,78 @@
+{
+  "address": "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA",
+  "symbol": "VALOR",
+  "name": "VALOR",
+  "entry_time": 1761088686.872734,
+  "entry_price": 0.0002356,
+  "entry_market_cap": 237456,
+  "entry_liquidity": 49983,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 55.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1761347886.872734,
+  "monitoring_session_id": "1ea3495c-778e-4ab7-ac4a-7106bf399b13",
+  "monitoring_session_start_time": 1761088686.8727326,
+  "max_price_seen": 0.0002356,
+  "current_price": 0.0002356,
+  "last_price_update": 1761088766.8236942,
+  "ath_price": 0.0002356,
+  "ath_timestamp": 1761088686.872734,
+  "ath_market_cap": 237456,
+  "current_market_cap": 235648,
+  "max_market_cap": 237456,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00056544,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0009424,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00150784,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 50.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": -0.7803550973654066,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1761088687.338141,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1761088722.0595644,
+      "roi": -0.7803550973654066
+    },
+    {
+      "timestamp": 1761088740.835318,
+      "roi": -0.7803550973654066
+    },
+    {
+      "timestamp": 1761088766.823695,
+      "roi": -0.7803550973654066
+    }
+  ]
+}
