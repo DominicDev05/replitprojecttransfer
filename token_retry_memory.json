@@ -4214,18 +4214,17 @@
   },
   "Cc2uoSefcZNUCx7Edas7ELmmPwXGEWMax2E5CbhxyGwT": {
     "token_name": "Alpha -Arena\u2604\ufe0f",
-    "attempts": 2,
-    "last_attempt_time": 1761083220.346598,
-    "first_attempt_time": 1761082304.1196811,
-    "last_rejection_reason": "5min volume spike 556.9x exceeds 50.0x limit (STANDARD)",
+    "attempts": 4,
+    "last_attempt_time": 1761086927.4002628,
+    "first_attempt_time": 1761086927.4002628,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 205.1x extrapolated ratio (Max for young token: 35.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 205.1x extrapolated ratio (Max for young token: 35.0x)",
     "rejection_history": [
       {
-        "time": 1761082304.1196811,
-        "reason": "5min volume spike 628.6x exceeds 50.0x limit (STANDARD)"
-      },
-      {
-        "time": 1761083220.346598,
-        "reason": "5min volume spike 556.9x exceeds 50.0x limit (STANDARD)"
+        "time": 1761086927.4002628,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 205.1x extrapolated ratio (Max for young token: 35.0x)",
+        "permanent": true
       }
     ]
   },
@@ -4927,27 +4926,35 @@
   },
   "DN4wDn1PxSmcdi1DunhKuTfeAYm1CfvzD5LmtuG4qh45": {
     "token_name": "Splendor Labs",
-    "attempts": 1,
-    "last_attempt_time": 1761086009.4091501,
+    "attempts": 2,
+    "last_attempt_time": 1761086926.0902584,
     "first_attempt_time": 1761086009.4091501,
-    "last_rejection_reason": "5min volume spike 694.4x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 408.3x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1761086009.4091501,
         "reason": "5min volume spike 694.4x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761086926.0902584,
+        "reason": "5min volume spike 408.3x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
   "DhdaAgLFTRhkXU4qomjTLaG2gEaDyuPHGNLQ6cDzx8iQ": {
     "token_name": "Solana Builders Cult",
-    "attempts": 1,
-    "last_attempt_time": 1761086009.4240801,
+    "attempts": 2,
+    "last_attempt_time": 1761086926.10834,
     "first_attempt_time": 1761086009.4240801,
-    "last_rejection_reason": "Liquidity/MC ratio 1.4% too high (max 100%)",
+    "last_rejection_reason": "Liquidity/MC ratio 1.2% too high (max 100%)",
     "rejection_history": [
       {
         "time": 1761086009.4240801,
         "reason": "Liquidity/MC ratio 1.4% too high (max 100%)"
+      },
+      {
+        "time": 1761086926.10834,
+        "reason": "Liquidity/MC ratio 1.2% too high (max 100%)"
       }
     ]
   },
