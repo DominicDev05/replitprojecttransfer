@@ -4838,40 +4838,51 @@
   },
   "45pRdZqeHgQPk8fS4rJnDr9PfSre8ppcRMn69gxiqEEX": {
     "token_name": "3I/Atlas_Anomaly.\ud83c\udf0f",
-    "attempts": 1,
-    "last_attempt_time": 1761085810.8738437,
+    "attempts": 2,
+    "last_attempt_time": 1761086731.9513607,
     "first_attempt_time": 1761085810.8738437,
-    "last_rejection_reason": "Volume/MC ratio 76.1x exceeds 50.0x limit (STANDARD, 271.0m old)",
+    "last_rejection_reason": "Volume/MC ratio 75.8x exceeds 50.0x limit (STANDARD, 286.4m old)",
     "rejection_history": [
       {
         "time": 1761085810.8738437,
         "reason": "Volume/MC ratio 76.1x exceeds 50.0x limit (STANDARD, 271.0m old)"
+      },
+      {
+        "time": 1761086731.9513607,
+        "reason": "Volume/MC ratio 75.8x exceeds 50.0x limit (STANDARD, 286.4m old)"
       }
     ]
   },
   "GwFbH3qcopGus5PFDEQd4TRXSqz6GUpKuvxXgSPzGPWu": {
     "token_name": "Apple-\u4e54 \u5e03\u65af",
-    "attempts": 1,
-    "last_attempt_time": 1761085810.901993,
+    "attempts": 2,
+    "last_attempt_time": 1761086731.9387603,
     "first_attempt_time": 1761085810.901993,
-    "last_rejection_reason": "5min volume spike 331.6x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 240.4x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1761085810.901993,
         "reason": "5min volume spike 331.6x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761086731.9387603,
+        "reason": "5min volume spike 240.4x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
   "EUZhdsK33Gc1hMr6G3QdsqUJVJVLcqAEvXZpvnLDJVoi": {
     "token_name": "BluwhaleAl-SOL",
-    "attempts": 1,
-    "last_attempt_time": 1761085810.9149485,
-    "first_attempt_time": 1761085810.9149485,
-    "last_rejection_reason": "Liquidity/MC ratio 1.1% too high (max 100%)",
+    "attempts": 4,
+    "last_attempt_time": 1761086740.403654,
+    "first_attempt_time": 1761086740.403654,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 366.2x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 366.2x extrapolated ratio (Max for very_young token: 45.0x)",
     "rejection_history": [
       {
-        "time": 1761085810.9149485,
-        "reason": "Liquidity/MC ratio 1.1% too high (max 100%)"
+        "time": 1761086740.403654,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 366.2x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
       }
     ]
   },
@@ -5015,6 +5026,19 @@
       {
         "time": 1761086560.1802156,
         "reason": "5min volume spike 192.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "wKrRBhpviTFT912ZgTFJhRqkErGCRPJbcrBJF3Wdaos": {
+    "token_name": "first AI actress",
+    "attempts": 1,
+    "last_attempt_time": 1761086732.0145469,
+    "first_attempt_time": 1761086732.0145469,
+    "last_rejection_reason": "5min volume spike 117.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761086732.0145469,
+        "reason": "5min volume spike 117.6x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }

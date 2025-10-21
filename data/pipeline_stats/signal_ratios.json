@@ -259,8 +259,18 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why TOP3 is a BUY:**\n1. viral social activity\n2. excellent liquidity 83.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "market_cap": 142521.43293451177,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1761086745.132408,
+      "token_name": "TOP3",
+      "token_address": "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop",
+      "category": "HIGH_CONVICTION",
+      "ai_confidence": 70.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why TOP3 is a BUY:**\n1. viral social activity\n2. excellent liquidity 83.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 143331.5745599976,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1761086567.0463672,
-  "total_signals": 26
+  "last_updated": 1761086745.132413,
+  "total_signals": 27
 }

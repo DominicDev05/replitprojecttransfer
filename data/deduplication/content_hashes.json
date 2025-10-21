@@ -407,5 +407,20 @@
       "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +18.1%. Final ROI: +18.1% - Monitoring will stop",
       "monitoring_continues": false
     }
+  },
+  "a1b8a01f03707c4c": {
+    "timestamp": 1761086801.3185656,
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "token_name": "Cobie",
+    "signal_type": "take_profit_partial",
+    "process_id": 7330,
+    "content_hash": "a1b8a01f03707c4c",
+    "metadata": {
+      "token_name": "Cobie",
+      "level": "partial",
+      "roi_percent": 17.886058901275533,
+      "reason": "AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: +17.9%",
+      "monitoring_continues": true
+    }
   }
 }

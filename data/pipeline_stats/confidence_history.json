@@ -1098,5 +1098,16 @@
     "signal_category": "HIGH_CONVICTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1761086745.0292861,
+    "datetime": "2025-10-21 22:45:45",
+    "token_name": "TOP3",
+    "ai_confidence": 70.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "HIGH_CONVICTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]
