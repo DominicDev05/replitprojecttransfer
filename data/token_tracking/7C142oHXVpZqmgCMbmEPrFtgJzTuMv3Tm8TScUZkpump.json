@@ -1,0 +1,112 @@
+{
+  "address": "7C142oHXVpZqmgCMbmEPrFtgJzTuMv3Tm8TScUZkpump",
+  "symbol": "SaoNaNa",
+  "name": "Solana \u9a9a\u5a1c\u5a1c",
+  "entry_time": 1760473333.0727355,
+  "entry_price": 0.0001177,
+  "entry_market_cap": 119667,
+  "entry_liquidity": 40915,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 57.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760732533.0727355,
+  "monitoring_session_id": "863ed4b4-69bb-4586-9ed9-04855169c689",
+  "monitoring_session_start_time": 1760473333.0727353,
+  "max_price_seen": 0.0001177,
+  "current_price": 8.892e-05,
+  "last_price_update": 1760473852.357525,
+  "ath_price": 0.0001177,
+  "ath_timestamp": 1760473333.0727355,
+  "ath_market_cap": 119667,
+  "current_market_cap": 88927,
+  "max_market_cap": 119667,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0003531,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0005885,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0009416,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "SELL"
+  ],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": -19.682953529377357,
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1760473853.9830058,
+  "final_price": 8.892e-05,
+  "final_roi_pct": -25.687950729942255,
+  "roi_history": [
+    {
+      "timestamp": 1760473333.7025456,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760473367.622373,
+      "roi": -1.5927532235286253
+    },
+    {
+      "timestamp": 1760473404.7443562,
+      "roi": -4.128957858056106
+    },
+    {
+      "timestamp": 1760473445.6179874,
+      "roi": -4.128957858056106
+    },
+    {
+      "timestamp": 1760473490.3845148,
+      "roi": -4.128957858056106
+    },
+    {
+      "timestamp": 1760473539.629605,
+      "roi": -4.128957858056106
+    },
+    {
+      "timestamp": 1760473593.6182194,
+      "roi": -4.128957858056106
+    },
+    {
+      "timestamp": 1760473653.0084121,
+      "roi": -4.128957858056106
+    },
+    {
+      "timestamp": 1760473718.1275613,
+      "roi": -6.095247645549734
+    },
+    {
+      "timestamp": 1760473790.4924185,
+      "roi": -6.095247645549734
+    },
+    {
+      "timestamp": 1760473821.5269961,
+      "roi": -19.682953529377357
+    },
+    {
+      "timestamp": 1760473852.3575258,
+      "roi": -19.682953529377357
+    }
+  ]
+}

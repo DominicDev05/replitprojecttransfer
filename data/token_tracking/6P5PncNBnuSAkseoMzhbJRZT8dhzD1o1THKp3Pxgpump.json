@@ -1,0 +1,253 @@
+{
+  "address": "6P5PncNBnuSAkseoMzhbJRZT8dhzD1o1THKp3Pxgpump",
+  "symbol": "ChainSOL ",
+  "name": "The Texas ChainSOL Massacre ",
+  "entry_time": 1760555471.4000494,
+  "entry_price": 4.948e-05,
+  "entry_market_cap": 52491,
+  "entry_liquidity": 26137,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 50.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760814671.4000494,
+  "monitoring_session_id": "0ad6b7f8-e093-4f06-8582-e802cb9a6aea",
+  "monitoring_session_start_time": 1760555471.4000487,
+  "max_price_seen": 6.756e-05,
+  "current_price": 4.058e-05,
+  "last_price_update": 1760556486.1947541,
+  "ath_price": 6.756e-05,
+  "ath_timestamp": 1760555759.5794768,
+  "ath_market_cap": 67560,
+  "current_market_cap": 40583,
+  "max_market_cap": 67560,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00014844,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0002474,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00039584,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 1,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "AI_PARTIAL_15%",
+    "SELL"
+  ],
+  "tp_signals_count": 1,
+  "worst_drawdown_pct": -10.253186260501801,
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1760556488.327996,
+  "final_price": 4.058e-05,
+  "final_roi_pct": -22.685793755119928,
+  "roi_history": [
+    {
+      "timestamp": 1760555471.7376757,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760555505.6856618,
+      "roi": -5.730506182012155
+    },
+    {
+      "timestamp": 1760555542.7784214,
+      "roi": 7.313634718332667
+    },
+    {
+      "timestamp": 1760555603.7860181,
+      "roi": 12.783143777028444
+    },
+    {
+      "timestamp": 1760555634.8316994,
+      "roi": 20.2320397782477
+    },
+    {
+      "timestamp": 1760555666.062738,
+      "roi": 21.733249509439716
+    },
+    {
+      "timestamp": 1760555697.1654086,
+      "roi": 24.24034596407003
+    },
+    {
+      "timestamp": 1760555728.0051336,
+      "roi": 25.187174944276165
+    },
+    {
+      "timestamp": 1760555759.5794666,
+      "roi": 25.187174944276165
+    },
+    {
+      "timestamp": 1760555790.5061936,
+      "roi": 28.707778476310224
+    },
+    {
+      "timestamp": 1760555822.3910747,
+      "roi": 21.35413689965899
+    },
+    {
+      "timestamp": 1760555883.2039082,
+      "roi": 16.829551732677984
+    },
+    {
+      "timestamp": 1760555899.1670341,
+      "roi": -4.193099769484292
+    },
+    {
+      "timestamp": 1760555914.975295,
+      "roi": -4.193099769484292
+    },
+    {
+      "timestamp": 1760555930.8005672,
+      "roi": -2.9300260997123315
+    },
+    {
+      "timestamp": 1760555946.737703,
+      "roi": -2.9300260997123315
+    },
+    {
+      "timestamp": 1760555962.7240205,
+      "roi": -2.92240574574689
+    },
+    {
+      "timestamp": 1760555979.2230604,
+      "roi": -2.92240574574689
+    },
+    {
+      "timestamp": 1760555995.0314817,
+      "roi": -2.11274313691871
+    },
+    {
+      "timestamp": 1760556010.8421085,
+      "roi": -2.11274313691871
+    },
+    {
+      "timestamp": 1760556026.7801201,
+      "roi": 2.9547922501000174
+    },
+    {
+      "timestamp": 1760556042.7359576,
+      "roi": 2.9547922501000174
+    },
+    {
+      "timestamp": 1760556073.7379568,
+      "roi": 4.065458840563144
+    },
+    {
+      "timestamp": 1760556104.6966863,
+      "roi": 8.49478958297613
+    },
+    {
+      "timestamp": 1760556135.5017753,
+      "roi": 11.541026080661448
+    },
+    {
+      "timestamp": 1760556151.4735744,
+      "roi": 2.5204320740698405
+    },
+    {
+      "timestamp": 1760556167.278831,
+      "roi": 2.5204320740698405
+    },
+    {
+      "timestamp": 1760556183.0977678,
+      "roi": 1.628850660113162
+    },
+    {
+      "timestamp": 1760556198.921061,
+      "roi": 1.628850660113162
+    },
+    {
+      "timestamp": 1760556214.906212,
+      "roi": 2.733801985102208
+    },
+    {
+      "timestamp": 1760556230.7222743,
+      "roi": 2.733801985102208
+    },
+    {
+      "timestamp": 1760556246.5284283,
+      "roi": 0.03429159284448763
+    },
+    {
+      "timestamp": 1760556262.9826584,
+      "roi": 0.03429159284448763
+    },
+    {
+      "timestamp": 1760556279.2486792,
+      "roi": -1.5488369434760245
+    },
+    {
+      "timestamp": 1760556295.060976,
+      "roi": -1.5488369434760245
+    },
+    {
+      "timestamp": 1760556310.9015512,
+      "roi": 0.5505705740031624
+    },
+    {
+      "timestamp": 1760556326.7363303,
+      "roi": 0.5505705740031624
+    },
+    {
+      "timestamp": 1760556342.7516778,
+      "roi": -0.4172143796079328
+    },
+    {
+      "timestamp": 1760556358.549677,
+      "roi": -0.4172143796079328
+    },
+    {
+      "timestamp": 1760556374.4043603,
+      "roi": -8.641481396810882
+    },
+    {
+      "timestamp": 1760556390.2121255,
+      "roi": -8.641481396810882
+    },
+    {
+      "timestamp": 1760556406.1413493,
+      "roi": -9.062505953401535
+    },
+    {
+      "timestamp": 1760556421.947299,
+      "roi": -9.062505953401535
+    },
+    {
+      "timestamp": 1760556438.0377202,
+      "roi": -10.253186260501801
+    },
+    {
+      "timestamp": 1760556454.115418,
+      "roi": -10.253186260501801
+    },
+    {
+      "timestamp": 1760556470.3668854,
+      "roi": -10.253186260501801
+    },
+    {
+      "timestamp": 1760556486.1947546,
+      "roi": -10.253186260501801
+    }
+  ]
+}

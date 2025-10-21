@@ -1,0 +1,68 @@
+{
+  "address": "2xaSikgyzzRmE3XFHrLXE4MeJcs2bgDVps8JF39Epump",
+  "symbol": "soramark",
+  "name": "Sora Watermark",
+  "entry_time": 1760484847.0911949,
+  "entry_price": 5.692e-05,
+  "entry_market_cap": 57325,
+  "entry_liquidity": 28553,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 6,
+  "signal_type": "EARLY_ENTRY",
+  "ai_confidence": 65.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760744047.0911949,
+  "monitoring_session_id": "696786a8-85d6-4cea-9b4c-07d047a84e66",
+  "monitoring_session_start_time": 1760484847.0911944,
+  "max_price_seen": 5.692e-05,
+  "current_price": 3.654e-05,
+  "last_price_update": 1760526092.6062095,
+  "ath_price": 5.692e-05,
+  "ath_timestamp": 1760484847.0911949,
+  "ath_market_cap": 57325,
+  "current_market_cap": 36547,
+  "max_market_cap": 57325,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00017076,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0002846,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00045536,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "SELL"
+  ],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1760526094.5102754,
+  "final_price": 3.654e-05,
+  "final_roi_pct": -36.24596598342782,
+  "roi_history": [
+    {
+      "timestamp": 1760526092.6062107,
+      "roi": 0.0
+    }
+  ]
+}

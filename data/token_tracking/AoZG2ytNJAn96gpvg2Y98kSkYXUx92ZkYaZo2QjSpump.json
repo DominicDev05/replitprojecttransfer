@@ -1,0 +1,90 @@
+{
+  "address": "AoZG2ytNJAn96gpvg2Y98kSkYXUx92ZkYaZo2QjSpump",
+  "symbol": "HIDE",
+  "name": "Hide Protocol",
+  "entry_time": 1760485039.5932438,
+  "entry_price": 0.0001127,
+  "entry_market_cap": 111581,
+  "entry_liquidity": 40524,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 6,
+  "signal_type": "EARLY_ENTRY",
+  "ai_confidence": 62.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760744239.5932438,
+  "monitoring_session_id": "9886ef37-01a7-4084-b692-71bf38d69790",
+  "monitoring_session_start_time": 1760485039.5932434,
+  "max_price_seen": 0.0001524,
+  "current_price": 0.0001511,
+  "last_price_update": 1760526182.1439133,
+  "ath_price": 0.0001524,
+  "ath_timestamp": 1760525978.3568635,
+  "ath_market_cap": 152410,
+  "current_market_cap": 151154,
+  "max_market_cap": 152410,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00033810000000000003,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0005635,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0009016,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 3,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "AI_PARTIAL_15%",
+    "AI_PARTIAL_30%",
+    "AI_PARTIAL_40%"
+  ],
+  "tp_signals_count": 3,
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": "MAX_TAKE_PROFITS",
+  "stop_time": 1760526183.1799026,
+  "final_price": 0.0001511,
+  "final_roi_pct": 35.465715489196185,
+  "roi_history": [
+    {
+      "timestamp": 1760525978.3568501,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760526056.451439,
+      "roi": 36.59135515903245
+    },
+    {
+      "timestamp": 1760526088.2725506,
+      "roi": 36.59135515903245
+    },
+    {
+      "timestamp": 1760526119.4601352,
+      "roi": 36.59135515903245
+    },
+    {
+      "timestamp": 1760526150.949551,
+      "roi": 35.465715489196185
+    },
+    {
+      "timestamp": 1760526182.143914,
+      "roi": 35.465715489196185
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "address": "5CPAzNCNyvR3Bd4veZQaDkQSYXkycKpKVeRxPSdN4444",
+  "symbol": "GNG",
+  "name": "Gamic Network Gems",
+  "entry_time": 1760450529.8965402,
+  "entry_price": 0.000133,
+  "entry_market_cap": 140477,
+  "entry_liquidity": 43054,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 50.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760709729.8965402,
+  "monitoring_session_id": "d09475dd-98d5-45c2-91b9-34357c0787e4",
+  "monitoring_session_start_time": 1760450529.8965397,
+  "max_price_seen": 0.0001654,
+  "current_price": 0.000163,
+  "last_price_update": 1760451262.5505204,
+  "ath_price": 0.0001654,
+  "ath_timestamp": 1760451077.8776836,
+  "ath_market_cap": 165425,
+  "current_market_cap": 163038,
+  "max_market_cap": 165425,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00039900000000000005,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.000665,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.001064,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 3,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "AI_PARTIAL_15%",
+    "AI_PARTIAL_30%",
+    "AI_PARTIAL_40%"
+  ],
+  "tp_signals_count": 3,
+  "worst_drawdown_pct": -5.308342290908833,
+  "stop_reason": "MAX_TAKE_PROFITS",
+  "stop_time": 1760451263.700055,
+  "final_price": 0.000163,
+  "final_roi_pct": 16.060280330587926,
+  "roi_history": [
+    {
+      "timestamp": 1760450530.2644634,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760450564.5025644,
+      "roi": -5.308342290908833
+    },
+    {
+      "timestamp": 1760450601.6872258,
+      "roi": -1.3461278358734883
+    },
+    {
+      "timestamp": 1760450642.5605032,
+      "roi": 0.9809434996476291
+    },
+    {
+      "timestamp": 1760450687.357412,
+      "roi": 3.888892843668359
+    },
+    {
+      "timestamp": 1760450748.3228426,
+      "roi": 12.469656954519245
+    },
+    {
+      "timestamp": 1760450815.281483,
+      "roi": 6.09067676559152
+    },
+    {
+      "timestamp": 1760450876.2481143,
+      "roi": 11.97349032225916
+    },
+    {
+      "timestamp": 1760450937.256053,
+      "roi": 11.76562711333528
+    },
+    {
+      "timestamp": 1760451004.2276106,
+      "roi": 8.945948447076745
+    },
+    {
+      "timestamp": 1760451077.8776734,
+      "roi": 6.716401973276764
+    },
+    {
+      "timestamp": 1760451139.4018557,
+      "roi": 17.7594908775102
+    },
+    {
+      "timestamp": 1760451200.9006596,
+      "roi": 16.060280330587926
+    },
+    {
+      "timestamp": 1760451262.550521,
+      "roi": 16.060280330587926
+    }
+  ]
+}

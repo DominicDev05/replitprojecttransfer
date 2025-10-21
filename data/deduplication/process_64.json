@@ -1,0 +1,48 @@
+{
+  "8D5NreJUwcszf49zjYeabv19vSYkcZJJ1Sjt7ET8pump_buy": {
+    "timestamp": 1760342113.6332145,
+    "token_address": "8D5NreJUwcszf49zjYeabv19vSYkcZJJ1Sjt7ET8pump",
+    "token_name": "The Pigeon",
+    "signal_type": "buy",
+    "process_id": 64,
+    "content_hash": "9ecf7ed0633fcb66",
+    "metadata": {
+      "token_name": "The Pigeon",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on The Pigeon:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "HM78kop6R7dRxrbVSHj2U26TRU7LqpUCEp5Jtrgqpump_buy": {
+    "timestamp": 1760342122.6450887,
+    "token_address": "HM78kop6R7dRxrbVSHj2U26TRU7LqpUCEp5Jtrgqpump",
+    "token_name": "End Stage Kidney Disease ",
+    "signal_type": "buy",
+    "process_id": 64,
+    "content_hash": "0f790d1cbcd6d300",
+    "metadata": {
+      "token_name": "End Stage Kidney Disease ",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why End Stage Kidney Disease  is a BUY:**\n1. viral social activity\n2. good liquidity 44.8%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "HM78kop6R7dRxrbVSHj2U26TRU7LqpUCEp5Jtrgqpump_sell": {
+    "timestamp": 1760343132.505972,
+    "token_address": "HM78kop6R7dRxrbVSHj2U26TRU7LqpUCEp5Jtrgqpump",
+    "token_name": "End Stage Kidney Disease ",
+    "signal_type": "sell",
+    "process_id": 64,
+    "content_hash": "c267d967aa9760f2",
+    "metadata": {
+      "token_name": "End Stage Kidney Disease ",
+      "roi_percent": -28.314203730272595,
+      "reason": "Stop Loss: -28.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.28006010671456655
+    }
+  }
+}

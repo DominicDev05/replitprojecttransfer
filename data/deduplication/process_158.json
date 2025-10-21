@@ -1,0 +1,162 @@
+{
+  "1c83hJxwNjxJvCCk32CQr4LGs3cxtGUqtYtbVsApump_sell": {
+    "timestamp": 1760555061.2261236,
+    "token_address": "1c83hJxwNjxJvCCk32CQr4LGs3cxtGUqtYtbVsApump",
+    "token_name": "Liminal Backrooms",
+    "signal_type": "sell",
+    "process_id": 158,
+    "content_hash": "c74e3ce8921a489d",
+    "metadata": {
+      "token_name": "Liminal Backrooms",
+      "roi_percent": -65.34354810546535,
+      "reason": "Stop Loss: -65.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 7.712863842844963
+    }
+  },
+  "6WUbAGBQd51XFQ3gagp3vJRsaz2Euo4PsE7uYvTLpump_sell": {
+    "timestamp": 1760555062.987753,
+    "token_address": "6WUbAGBQd51XFQ3gagp3vJRsaz2Euo4PsE7uYvTLpump",
+    "token_name": "The Hawk",
+    "signal_type": "sell",
+    "process_id": 158,
+    "content_hash": "e90e90642aedf57d",
+    "metadata": {
+      "token_name": "The Hawk",
+      "roi_percent": -53.3728714242591,
+      "reason": "Stop Loss: -53.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 7.656661869155036
+    }
+  },
+  "6P5PncNBnuSAkseoMzhbJRZT8dhzD1o1THKp3Pxgpump_sell": {
+    "timestamp": 1760556487.5285769,
+    "token_address": "6P5PncNBnuSAkseoMzhbJRZT8dhzD1o1THKp3Pxgpump",
+    "token_name": "The Texas ChainSOL Massacre ",
+    "signal_type": "sell",
+    "process_id": 158,
+    "content_hash": "8072307240f0f2e9",
+    "metadata": {
+      "token_name": "The Texas ChainSOL Massacre ",
+      "roi_percent": -22.685793755119928,
+      "reason": "Major Drawdown: 39.9% from peak",
+      "monitoring_hours": 0.2820363003677792
+    }
+  },
+  "HYnsveQmKoG3qPhWypcgx938widsvJ9BECd9xzmKpump_sell": {
+    "timestamp": 1760556898.8330626,
+    "token_address": "HYnsveQmKoG3qPhWypcgx938widsvJ9BECd9xzmKpump",
+    "token_name": "Entro Finance",
+    "signal_type": "sell",
+    "process_id": 158,
+    "content_hash": "6575304c79859328",
+    "metadata": {
+      "token_name": "Entro Finance",
+      "roi_percent": -25.638184802244396,
+      "reason": "Stop Loss: -25.6% loss exceeds 25.0% limit",
+      "monitoring_hours": 8.166729677253299
+    }
+  },
+  "7hp5A95LczMgJMfNa5yRj7gLBe9zgrtqmFNd7JFxpump_buy": {
+    "timestamp": 1760557547.2617638,
+    "token_address": "7hp5A95LczMgJMfNa5yRj7gLBe9zgrtqmFNd7JFxpump",
+    "token_name": "handscat.jpg",
+    "signal_type": "buy",
+    "process_id": 158,
+    "content_hash": "3b9f2ea2c6c81da0",
+    "metadata": {
+      "token_name": "handscat.jpg",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on handscat.jpg:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "7hp5A95LczMgJMfNa5yRj7gLBe9zgrtqmFNd7JFxpump_sell": {
+    "timestamp": 1760557583.2964847,
+    "token_address": "7hp5A95LczMgJMfNa5yRj7gLBe9zgrtqmFNd7JFxpump",
+    "token_name": "handscat.jpg",
+    "signal_type": "sell",
+    "process_id": 158,
+    "content_hash": "a597152077deeb0c",
+    "metadata": {
+      "token_name": "handscat.jpg",
+      "roi_percent": -30.13078186038612,
+      "reason": "Stop Loss: -30.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.009555364516046312
+    }
+  },
+  "8AESNJfezYdKTVz5Ns2ooqC9bHPP2FiH6X4NVGdcpump_sell": {
+    "timestamp": 1760561130.554835,
+    "token_address": "8AESNJfezYdKTVz5Ns2ooqC9bHPP2FiH6X4NVGdcpump",
+    "token_name": "Boom Cat",
+    "signal_type": "sell",
+    "process_id": 158,
+    "content_hash": "f05d6aafa08002ba",
+    "metadata": {
+      "token_name": "Boom Cat",
+      "roi_percent": -28.74380393783202,
+      "reason": "Stop Loss: -28.7% loss exceeds 25.0% limit",
+      "monitoring_hours": 22.50789925714334
+    }
+  },
+  "D7fdJwFg9Ykf4tL9GgiSAugxvbEXcFZRhJ4FEgr5pump_sell": {
+    "timestamp": 1760561269.6434562,
+    "token_address": "D7fdJwFg9Ykf4tL9GgiSAugxvbEXcFZRhJ4FEgr5pump",
+    "token_name": "the penny has been retired",
+    "signal_type": "sell",
+    "process_id": 158,
+    "content_hash": "ced83659a9707579",
+    "metadata": {
+      "token_name": "the penny has been retired",
+      "roi_percent": -28.429512222346244,
+      "reason": "Stop Loss: -28.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.5696193100346459
+    }
+  },
+  "CcsowtrUM7zibehfUWjApKwmWMAvfJhRjydMKDfuPumP_buy": {
+    "timestamp": 1760561293.8240442,
+    "token_address": "CcsowtrUM7zibehfUWjApKwmWMAvfJhRjydMKDfuPumP",
+    "token_name": "GAYER",
+    "signal_type": "buy",
+    "process_id": 158,
+    "content_hash": "42da2ef45e5abd64",
+    "metadata": {
+      "token_name": "GAYER",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on GAYER:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "8iJhFLFq2SHhZBGKpKK2DfsSaJ62JZRn18dmX3sbpump_buy": {
+    "timestamp": 1760565046.9081166,
+    "token_address": "8iJhFLFq2SHhZBGKpKK2DfsSaJ62JZRn18dmX3sbpump",
+    "token_name": "SeriousCat",
+    "signal_type": "buy",
+    "process_id": 158,
+    "content_hash": "5e1fcccafdffd611",
+    "metadata": {
+      "token_name": "SeriousCat",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on SeriousCat:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "9tvEVW7iZXavXdLyEfgJpaHDDFw5tCxgmHhEXrCpump_sell": {
+    "timestamp": 1760565964.2239747,
+    "token_address": "9tvEVW7iZXavXdLyEfgJpaHDDFw5tCxgmHhEXrCpump",
+    "token_name": "Beauty and the Whale",
+    "signal_type": "sell",
+    "process_id": 158,
+    "content_hash": "9f8604230249c1bb",
+    "metadata": {
+      "token_name": "Beauty and the Whale",
+      "roi_percent": -25.30733404984902,
+      "reason": "Stop Loss: -25.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.3068573632505205
+    }
+  }
+}

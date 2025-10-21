@@ -1,0 +1,16 @@
+{
+  "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump_sell": {
+    "timestamp": 1761065339.441435,
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "token_name": "Cobie",
+    "signal_type": "sell",
+    "process_id": 1241,
+    "content_hash": "e08dbc995f0c209d",
+    "metadata": {
+      "token_name": "Cobie",
+      "roi_percent": -29.91225213406663,
+      "reason": "Stop Loss: -29.9% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.00010934227042728
+    }
+  }
+}

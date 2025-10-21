@@ -1,0 +1,150 @@
+{
+  "address": "CxdydZZjuFcy3f5jaVeaLfAGTbAUou5twrEmfEcQpump",
+  "symbol": "BSTRG",
+  "name": "Burning Strategy",
+  "entry_time": 1760457400.9468265,
+  "entry_price": 0.0003527,
+  "entry_market_cap": 352543,
+  "entry_liquidity": 73419,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 55.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760716600.9468265,
+  "monitoring_session_id": "29e05e23-d432-4daa-a141-05f009153061",
+  "monitoring_session_start_time": 1760457400.9468262,
+  "max_price_seen": 0.0004386,
+  "current_price": 0.0004256,
+  "last_price_update": 1760458437.2156065,
+  "ath_price": 0.0004386,
+  "ath_timestamp": 1760458281.2898252,
+  "ath_market_cap": 433557,
+  "current_market_cap": 420679,
+  "max_market_cap": 433557,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00084648,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0014108,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00225728,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 3,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "AI_PARTIAL_15%",
+    "AI_PARTIAL_30%",
+    "AI_PARTIAL_40%"
+  ],
+  "tp_signals_count": 3,
+  "worst_drawdown_pct": -1.1039788054223172,
+  "stop_reason": "MAX_TAKE_PROFITS",
+  "stop_time": 1760458438.3604815,
+  "final_price": 0.0004256,
+  "final_roi_pct": 19.327004081771584,
+  "roi_history": [
+    {
+      "timestamp": 1760457401.2826476,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760457435.9722028,
+      "roi": -1.1039788054223172
+    },
+    {
+      "timestamp": 1760457473.2028189,
+      "roi": 0.3040763821718202
+    },
+    {
+      "timestamp": 1760457514.4544299,
+      "roi": -0.4257636657088639
+    },
+    {
+      "timestamp": 1760457560.2227244,
+      "roi": 0.6263065782046445
+    },
+    {
+      "timestamp": 1760457609.641205,
+      "roi": 0.4847635607571275
+    },
+    {
+      "timestamp": 1760457664.6188855,
+      "roi": 1.5515837784327018
+    },
+    {
+      "timestamp": 1760457724.2886794,
+      "roi": 0.6268738848878009
+    },
+    {
+      "timestamp": 1760457790.477708,
+      "roi": 2.9077304045180306
+    },
+    {
+      "timestamp": 1760457851.5458674,
+      "roi": 11.19381181870013
+    },
+    {
+      "timestamp": 1760457912.6139114,
+      "roi": 11.422436412012152
+    },
+    {
+      "timestamp": 1760457973.7253847,
+      "roi": 14.266628468016668
+    },
+    {
+      "timestamp": 1760458034.8622127,
+      "roi": 15.710707629991235
+    },
+    {
+      "timestamp": 1760458095.9280884,
+      "roi": 16.004856145207818
+    },
+    {
+      "timestamp": 1760458157.3720603,
+      "roi": 17.574310084159947
+    },
+    {
+      "timestamp": 1760458219.0196674,
+      "roi": 16.73696541982113
+    },
+    {
+      "timestamp": 1760458249.940843,
+      "roi": 21.178125788910858
+    },
+    {
+      "timestamp": 1760458281.2898166,
+      "roi": 21.178125788910858
+    },
+    {
+      "timestamp": 1760458312.3737037,
+      "roi": 22.97989181461552
+    },
+    {
+      "timestamp": 1760458375.6575384,
+      "roi": 18.54100067225842
+    },
+    {
+      "timestamp": 1760458437.2156074,
+      "roi": 19.38061456332986
+    }
+  ]
+}

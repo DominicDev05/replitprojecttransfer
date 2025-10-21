@@ -1,0 +1,72 @@
+{
+  "address": "Cmuxx149C1apSouJfbABzzihbECg85FqWAGSTcSwpump",
+  "symbol": "AnnaWiz",
+  "name": "Anna Wizard World",
+  "entry_time": 1760474101.759079,
+  "entry_price": 0.0003329,
+  "entry_market_cap": 332421,
+  "entry_liquidity": 68812,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 55.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760733301.759079,
+  "monitoring_session_id": "1b19a86e-da0e-4b2e-972d-a7d8dd636151",
+  "monitoring_session_start_time": 1760474101.7590785,
+  "max_price_seen": 0.0003329,
+  "current_price": 2.621e-05,
+  "last_price_update": 1760474136.0851793,
+  "ath_price": 0.0003329,
+  "ath_timestamp": 1760474102.1131356,
+  "ath_market_cap": 332959,
+  "current_market_cap": 26219,
+  "max_market_cap": 332959,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00079896,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0013316,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00213056,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "SELL"
+  ],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1760474137.6960306,
+  "final_price": 2.621e-05,
+  "final_roi_pct": -92.11271249409634,
+  "roi_history": [
+    {
+      "timestamp": 1760474102.1131217,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760474136.08518,
+      "roi": 0.16184296419299624
+    }
+  ]
+}

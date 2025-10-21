@@ -1,0 +1,160 @@
+{
+  "address": "6WUbAGBQd51XFQ3gagp3vJRsaz2Euo4PsE7uYvTLpump",
+  "symbol": "UNBROKEN",
+  "name": "The Hawk",
+  "entry_time": 1760527498.2338088,
+  "entry_price": 5.561e-05,
+  "entry_market_cap": 56317,
+  "entry_liquidity": 28233,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 7,
+  "signal_type": "HIGH_CONVICTION",
+  "ai_confidence": 73.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760786698.2338088,
+  "monitoring_session_id": "3b0219ac-7ed9-4e58-8aab-651abbdc3c5b",
+  "monitoring_session_start_time": 1760527498.233808,
+  "max_price_seen": 5.561e-05,
+  "current_price": 2.625e-05,
+  "last_price_update": 1760555062.1052754,
+  "ath_price": 5.561e-05,
+  "ath_timestamp": 1760527498.2338088,
+  "ath_market_cap": 56317,
+  "current_market_cap": 26259,
+  "max_market_cap": 56317,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00016683,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.00027805,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00044488,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "SELL"
+  ],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": -21.679066711650126,
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1760555063.9524348,
+  "final_price": 2.625e-05,
+  "final_roi_pct": -53.3728714242591,
+  "roi_history": [
+    {
+      "timestamp": 1760527498.8437517,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760527532.6382997,
+      "roi": -1.2482909245876024
+    },
+    {
+      "timestamp": 1760527569.8011782,
+      "roi": -1.5377239554663777
+    },
+    {
+      "timestamp": 1760527610.7399235,
+      "roi": -2.594243301312215
+    },
+    {
+      "timestamp": 1760527655.7278872,
+      "roi": -3.8283289237707976
+    },
+    {
+      "timestamp": 1760527704.8434665,
+      "roi": -4.561677646181437
+    },
+    {
+      "timestamp": 1760527758.7837546,
+      "roi": -4.858213328124723
+    },
+    {
+      "timestamp": 1760527818.0339935,
+      "roi": -4.701955004705506
+    },
+    {
+      "timestamp": 1760527883.126028,
+      "roi": -6.134914856970364
+    },
+    {
+      "timestamp": 1760527954.669379,
+      "roi": -6.635651757018307
+    },
+    {
+      "timestamp": 1760527985.4707983,
+      "roi": -11.136956869151412
+    },
+    {
+      "timestamp": 1760528016.263124,
+      "roi": -10.845748175506507
+    },
+    {
+      "timestamp": 1760528047.050458,
+      "roi": -10.099969813732976
+    },
+    {
+      "timestamp": 1760528077.8340487,
+      "roi": -10.099969813732976
+    },
+    {
+      "timestamp": 1760528111.6452081,
+      "roi": -9.858479677539641
+    },
+    {
+      "timestamp": 1760528142.433633,
+      "roi": -11.332279773425432
+    },
+    {
+      "timestamp": 1760528173.2613251,
+      "roi": -11.332279773425432
+    },
+    {
+      "timestamp": 1760528204.070461,
+      "roi": -11.332279773425432
+    },
+    {
+      "timestamp": 1760528234.87573,
+      "roi": -11.332279773425432
+    },
+    {
+      "timestamp": 1760528265.6683106,
+      "roi": -11.66077738515901
+    },
+    {
+      "timestamp": 1760528281.518075,
+      "roi": -21.494397783972868
+    },
+    {
+      "timestamp": 1760528297.480607,
+      "roi": -21.494397783972868
+    },
+    {
+      "timestamp": 1760528313.2637792,
+      "roi": -21.679066711650126
+    },
+    {
+      "timestamp": 1760555062.1052766,
+      "roi": -21.679066711650126
+    }
+  ]
+}

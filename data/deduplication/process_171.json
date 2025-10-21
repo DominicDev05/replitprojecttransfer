@@ -68,5 +68,93 @@
       "reason": "Stop Loss: -65.9% loss exceeds 25.0% limit",
       "monitoring_hours": 4.17909358965026
     }
+  },
+  "4k2HDtWVYMpHQSxts28HdMyK8AnJ8adkRF5cHnAKpump_sell": {
+    "timestamp": 1760265187.9472334,
+    "token_address": "4k2HDtWVYMpHQSxts28HdMyK8AnJ8adkRF5cHnAKpump",
+    "token_name": "AlphaCoin",
+    "signal_type": "sell",
+    "process_id": 171,
+    "content_hash": "84aabb021671bd18",
+    "metadata": {
+      "token_name": "AlphaCoin",
+      "roi_percent": -58.229246431754554,
+      "reason": "Stop Loss: -58.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 9.819818108214273
+    }
+  },
+  "35PiucDSo3qt3MnjxmKVsEp1hV4NZBubm27GbhW6pump_sell": {
+    "timestamp": 1760265190.1380823,
+    "token_address": "35PiucDSo3qt3MnjxmKVsEp1hV4NZBubm27GbhW6pump",
+    "token_name": "CallScan",
+    "signal_type": "sell",
+    "process_id": 171,
+    "content_hash": "778786d6eb7ece1e",
+    "metadata": {
+      "token_name": "CallScan",
+      "roi_percent": -29.895511924087742,
+      "reason": "Stop Loss: -29.9% loss exceeds 25.0% limit",
+      "monitoring_hours": 17.061429042683706
+    }
+  },
+  "GSxizPik5DqN4TDWorNswuKip1E7fsac15sg1DfYpump_buy": {
+    "timestamp": 1760267801.7010477,
+    "token_address": "GSxizPik5DqN4TDWorNswuKip1E7fsac15sg1DfYpump",
+    "token_name": "Hakimi",
+    "signal_type": "buy",
+    "process_id": 171,
+    "content_hash": "356bf35cb14d4152",
+    "metadata": {
+      "token_name": "Hakimi",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Hakimi:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "FcQJXLB9HxYzKea5xknW3dzwqRW4FUEeP38GdD8gpump_sell": {
+    "timestamp": 1760270548.3120933,
+    "token_address": "FcQJXLB9HxYzKea5xknW3dzwqRW4FUEeP38GdD8gpump",
+    "token_name": "Complex",
+    "signal_type": "sell",
+    "process_id": 171,
+    "content_hash": "a99e50d44a7ace8f",
+    "metadata": {
+      "token_name": "Complex",
+      "roi_percent": -29.63785355537933,
+      "reason": "Stop Loss: -29.6% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.7069882420698802
+    }
+  },
+  "4jeWmX3wVJJRnaxPFGzFcGP92zbqnGmxHyizwmqYpump_buy": {
+    "timestamp": 1760280572.1362815,
+    "token_address": "4jeWmX3wVJJRnaxPFGzFcGP92zbqnGmxHyizwmqYpump",
+    "token_name": " EURO TRIP",
+    "signal_type": "buy",
+    "process_id": 171,
+    "content_hash": "e5f5265b72d4cdb5",
+    "metadata": {
+      "token_name": " EURO TRIP",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on  EURO TRIP:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "6Zsy7nWrBPCvPN6tQN2Rh5UT4T9pXggSyrAp6Ap7pump_sell": {
+    "timestamp": 1760294634.518201,
+    "token_address": "6Zsy7nWrBPCvPN6tQN2Rh5UT4T9pXggSyrAp6Ap7pump",
+    "token_name": " EURO TRIP",
+    "signal_type": "sell",
+    "process_id": 171,
+    "content_hash": "e7729e8330f317e1",
+    "metadata": {
+      "token_name": " EURO TRIP",
+      "roi_percent": -26.334274748352527,
+      "reason": "Stop Loss: -26.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.1266447670592202
+    }
   }
 }

@@ -1,0 +1,234 @@
+{
+  "address": "y88XfoCrJ6nC3A1nBXZLuUFAVwBcEccH7nBUZrvgame",
+  "symbol": "GFARTCOIN",
+  "name": "Fartcoin Gamecoin",
+  "entry_time": 1760560908.8281524,
+  "entry_price": 0.0002889,
+  "entry_market_cap": 277419,
+  "entry_liquidity": 75406,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 55.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760820108.8281524,
+  "monitoring_session_id": "a9b929df-4581-45ae-b700-fec38d08c7f5",
+  "monitoring_session_start_time": 1760560908.8281522,
+  "max_price_seen": 0.0005045,
+  "current_price": 0.0004692,
+  "last_price_update": 1760561944.17461,
+  "ath_price": 0.0005045,
+  "ath_timestamp": 1760561592.1857536,
+  "ath_market_cap": 504515,
+  "current_market_cap": 469299,
+  "max_market_cap": 504515,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00069336,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0011556,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00184896,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 3,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "AI_PARTIAL_15%",
+    "AI_PARTIAL_30%",
+    "AI_PARTIAL_40%"
+  ],
+  "tp_signals_count": 3,
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": "MAX_TAKE_PROFITS",
+  "stop_time": 1760561945.4298162,
+  "final_price": 0.0004692,
+  "final_roi_pct": 69.16613497994008,
+  "roi_history": [
+    {
+      "timestamp": 1760560909.1605096,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760560943.7767007,
+      "roi": 4.157970434613347
+    },
+    {
+      "timestamp": 1760560981.036805,
+      "roi": 2.616259160331484
+    },
+    {
+      "timestamp": 1760561022.1708257,
+      "roi": 3.39414387623054
+    },
+    {
+      "timestamp": 1760561067.3548856,
+      "roi": 3.39414387623054
+    },
+    {
+      "timestamp": 1760561128.3732908,
+      "roi": 13.817726976162412
+    },
+    {
+      "timestamp": 1760561189.506006,
+      "roi": 15.046554129313423
+    },
+    {
+      "timestamp": 1760561250.4232461,
+      "roi": 15.333845194453154
+    },
+    {
+      "timestamp": 1760561311.312932,
+      "roi": 15.260670682253199
+    },
+    {
+      "timestamp": 1760561372.3155005,
+      "roi": 15.260670682253199
+    },
+    {
+      "timestamp": 1760561403.5240881,
+      "roi": 33.48761260043472
+    },
+    {
+      "timestamp": 1760561434.4752128,
+      "roi": 36.319069710438
+    },
+    {
+      "timestamp": 1760561465.5268722,
+      "roi": 37.3752338520433
+    },
+    {
+      "timestamp": 1760561496.483689,
+      "roi": 48.47613177179645
+    },
+    {
+      "timestamp": 1760561512.5115993,
+      "roi": 66.4817478254914
+    },
+    {
+      "timestamp": 1760561528.476511,
+      "roi": 66.4817478254914
+    },
+    {
+      "timestamp": 1760561544.2742145,
+      "roi": 71.85845237709026
+    },
+    {
+      "timestamp": 1760561560.2478347,
+      "roi": 71.85845237709026
+    },
+    {
+      "timestamp": 1760561576.2098463,
+      "roi": 78.97188008031173
+    },
+    {
+      "timestamp": 1760561592.1857445,
+      "roi": 78.97188008031173
+    },
+    {
+      "timestamp": 1760561608.009533,
+      "roi": 81.86029075153468
+    },
+    {
+      "timestamp": 1760561623.9603512,
+      "roi": 81.86029075153468
+    },
+    {
+      "timestamp": 1760561639.8727407,
+      "roi": 81.86029075153468
+    },
+    {
+      "timestamp": 1760561655.9638069,
+      "roi": 81.86029075153468
+    },
+    {
+      "timestamp": 1760561671.7797196,
+      "roi": 81.39204596657042
+    },
+    {
+      "timestamp": 1760561687.7781882,
+      "roi": 81.39204596657042
+    },
+    {
+      "timestamp": 1760561703.707392,
+      "roi": 67.92108687580878
+    },
+    {
+      "timestamp": 1760561719.6782238,
+      "roi": 67.92108687580878
+    },
+    {
+      "timestamp": 1760561735.5112722,
+      "roi": 59.74897177194064
+    },
+    {
+      "timestamp": 1760561751.4838006,
+      "roi": 59.74897177194064
+    },
+    {
+      "timestamp": 1760561767.5409658,
+      "roi": 63.8261979172299
+    },
+    {
+      "timestamp": 1760561783.8095434,
+      "roi": 63.8261979172299
+    },
+    {
+      "timestamp": 1760561799.6194804,
+      "roi": 69.06592554943965
+    },
+    {
+      "timestamp": 1760561815.572764,
+      "roi": 69.06592554943965
+    },
+    {
+      "timestamp": 1760561832.1927445,
+      "roi": 69.00536733244658
+    },
+    {
+      "timestamp": 1760561848.1275973,
+      "roi": 69.00536733244658
+    },
+    {
+      "timestamp": 1760561863.9352098,
+      "roi": 69.00536733244658
+    },
+    {
+      "timestamp": 1760561879.938544,
+      "roi": 69.00536733244658
+    },
+    {
+      "timestamp": 1760561896.5086553,
+      "roi": 69.25192578734693
+    },
+    {
+      "timestamp": 1760561912.3275597,
+      "roi": 69.25192578734693
+    },
+    {
+      "timestamp": 1760561928.1646116,
+      "roi": 69.07926277580123
+    },
+    {
+      "timestamp": 1760561944.1746106,
+      "roi": 69.07926277580123
+    }
+  ]
+}

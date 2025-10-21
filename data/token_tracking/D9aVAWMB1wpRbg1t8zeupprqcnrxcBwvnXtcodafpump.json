@@ -1,0 +1,242 @@
+{
+  "address": "D9aVAWMB1wpRbg1t8zeupprqcnrxcBwvnXtcodafpump",
+  "symbol": "REM",
+  "name": "Rare Earth Minerals",
+  "entry_time": 1760233336.75512,
+  "entry_price": 0.0001453,
+  "entry_market_cap": 145398,
+  "entry_liquidity": 46490,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 55.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760492536.75512,
+  "monitoring_session_id": "d0140a26-8628-4669-b4ae-1ae52f2ef4e9",
+  "monitoring_session_start_time": 1760233336.7551196,
+  "max_price_seen": 0.0003389,
+  "current_price": 0.0003191,
+  "last_price_update": 1760265832.9863532,
+  "ath_price": 0.0003389,
+  "ath_timestamp": 1760265639.755054,
+  "ath_market_cap": 338070,
+  "current_market_cap": 318249,
+  "max_market_cap": 338070,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0004359,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0007265,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0011624,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 3,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "AI_PARTIAL_25%",
+    "AI_PARTIAL_45%",
+    "AI_PARTIAL_60%"
+  ],
+  "tp_signals_count": 3,
+  "worst_drawdown_pct": -0.006877673695649184,
+  "stop_reason": "MAX_TAKE_PROFITS",
+  "stop_time": 1760265834.1111264,
+  "final_price": 0.0003191,
+  "final_roi_pct": 118.88127759666571,
+  "roi_history": [
+    {
+      "timestamp": 1760233337.1052592,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760233371.5686283,
+      "roi": -0.006877673695649184
+    },
+    {
+      "timestamp": 1760233408.813854,
+      "roi": 3.000729033411739
+    },
+    {
+      "timestamp": 1760265191.100224,
+      "roi": 3.8109189947592124
+    },
+    {
+      "timestamp": 1760265208.56876,
+      "roi": 103.19880603584643
+    },
+    {
+      "timestamp": 1760265224.357873,
+      "roi": 103.19880603584643
+    },
+    {
+      "timestamp": 1760265240.147307,
+      "roi": 97.41124362095765
+    },
+    {
+      "timestamp": 1760265255.9551148,
+      "roi": 97.41124362095765
+    },
+    {
+      "timestamp": 1760265271.989309,
+      "roi": 99.78266551121749
+    },
+    {
+      "timestamp": 1760265287.7783017,
+      "roi": 99.78266551121749
+    },
+    {
+      "timestamp": 1760265303.5924203,
+      "roi": 108.46779185408329
+    },
+    {
+      "timestamp": 1760265319.37445,
+      "roi": 108.46779185408329
+    },
+    {
+      "timestamp": 1760265335.2854064,
+      "roi": 118.95349317047001
+    },
+    {
+      "timestamp": 1760265351.0851712,
+      "roi": 118.95349317047001
+    },
+    {
+      "timestamp": 1760265366.8850572,
+      "roi": 129.3153963603351
+    },
+    {
+      "timestamp": 1760265382.6836667,
+      "roi": 129.3153963603351
+    },
+    {
+      "timestamp": 1760265400.0889788,
+      "roi": 131.97980715002956
+    },
+    {
+      "timestamp": 1760265415.903146,
+      "roi": 131.97980715002956
+    },
+    {
+      "timestamp": 1760265431.707771,
+      "roi": 128.9151157512483
+    },
+    {
+      "timestamp": 1760265447.5070457,
+      "roi": 128.9151157512483
+    },
+    {
+      "timestamp": 1760265463.503991,
+      "roi": 131.00936739157348
+    },
+    {
+      "timestamp": 1760265479.295076,
+      "roi": 131.00936739157348
+    },
+    {
+      "timestamp": 1760265495.4024312,
+      "roi": 127.84976409579222
+    },
+    {
+      "timestamp": 1760265511.2154884,
+      "roi": 127.84976409579222
+    },
+    {
+      "timestamp": 1760265527.1731198,
+      "roi": 126.42058350183633
+    },
+    {
+      "timestamp": 1760265542.9681497,
+      "roi": 126.42058350183633
+    },
+    {
+      "timestamp": 1760265558.760831,
+      "roi": 126.22181873203209
+    },
+    {
+      "timestamp": 1760265576.153706,
+      "roi": 126.22181873203209
+    },
+    {
+      "timestamp": 1760265592.0747118,
+      "roi": 130.151721481726
+    },
+    {
+      "timestamp": 1760265608.019114,
+      "roi": 130.151721481726
+    },
+    {
+      "timestamp": 1760265623.812814,
+      "roi": 131.88076864881222
+    },
+    {
+      "timestamp": 1760265639.7550454,
+      "roi": 131.88076864881222
+    },
+    {
+      "timestamp": 1760265655.7198617,
+      "roi": 132.51351462881195
+    },
+    {
+      "timestamp": 1760265671.6614969,
+      "roi": 132.51351462881195
+    },
+    {
+      "timestamp": 1760265687.4501798,
+      "roi": 130.5774494834867
+    },
+    {
+      "timestamp": 1760265703.4354224,
+      "roi": 130.5774494834867
+    },
+    {
+      "timestamp": 1760265719.927784,
+      "roi": 123.24309825444641
+    },
+    {
+      "timestamp": 1760265736.0472698,
+      "roi": 123.24309825444641
+    },
+    {
+      "timestamp": 1760265751.8434465,
+      "roi": 123.03814357831607
+    },
+    {
+      "timestamp": 1760265767.7672994,
+      "roi": 123.03814357831607
+    },
+    {
+      "timestamp": 1760265784.2540014,
+      "roi": 120.44594836242591
+    },
+    {
+      "timestamp": 1760265800.7686336,
+      "roi": 120.44594836242591
+    },
+    {
+      "timestamp": 1760265816.5428941,
+      "roi": 119.800822569774
+    },
+    {
+      "timestamp": 1760265832.9863539,
+      "roi": 119.800822569774
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "8iJhFLFq2SHhZBGKpKK2DfsSaJ62JZRn18dmX3sbpump_sell": {
+    "timestamp": 1760569043.9692187,
+    "token_address": "8iJhFLFq2SHhZBGKpKK2DfsSaJ62JZRn18dmX3sbpump",
+    "token_name": "SeriousCat",
+    "signal_type": "sell",
+    "process_id": 57,
+    "content_hash": "34ae6e9813cbcb67",
+    "metadata": {
+      "token_name": "SeriousCat",
+      "roi_percent": -25.207275252854107,
+      "reason": "Stop Loss: -25.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.0611886557605532
+    }
+  },
+  "9tvEVW7iZXavXdLyEfgJpaHDDFw5tCxgmHhEXrCpump_sell": {
+    "timestamp": 1760570453.1219006,
+    "token_address": "9tvEVW7iZXavXdLyEfgJpaHDDFw5tCxgmHhEXrCpump",
+    "token_name": "Beauty and the Whale",
+    "signal_type": "sell",
+    "process_id": 57,
+    "content_hash": "9ebd1ef112e266cd",
+    "metadata": {
+      "token_name": "Beauty and the Whale",
+      "roi_percent": -25.327371967984856,
+      "reason": "Stop Loss: -25.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.37527106046676634
+    }
+  },
+  "5HAkLkYn6nacfABweRmWpFyzHqXxNmBm7RpuoppEpump_buy": {
+    "timestamp": 1760571931.3753276,
+    "token_address": "5HAkLkYn6nacfABweRmWpFyzHqXxNmBm7RpuoppEpump",
+    "token_name": "dwarf deer",
+    "signal_type": "buy",
+    "process_id": 57,
+    "content_hash": "9e733cebdeb08d44",
+    "metadata": {
+      "token_name": "dwarf deer",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on dwarf deer:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "5HAkLkYn6nacfABweRmWpFyzHqXxNmBm7RpuoppEpump_sell": {
+    "timestamp": 1760572224.5745032,
+    "token_address": "5HAkLkYn6nacfABweRmWpFyzHqXxNmBm7RpuoppEpump",
+    "token_name": "dwarf deer",
+    "signal_type": "sell",
+    "process_id": 57,
+    "content_hash": "bcabc42503b4b67c",
+    "metadata": {
+      "token_name": "dwarf deer",
+      "roi_percent": -25.192571239544442,
+      "reason": "Stop Loss: -25.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.08096158974700504
+    }
+  }
+}

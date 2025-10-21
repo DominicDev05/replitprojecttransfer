@@ -1,0 +1,128 @@
+{
+  "address": "4REFYBLzsMvWbZoS8n6px4TQX93uU3i7fryWX1JovVUx",
+  "symbol": "SOY",
+  "name": "Soybean",
+  "entry_time": 1760478014.4840863,
+  "entry_price": 5.745e-05,
+  "entry_market_cap": 55771,
+  "entry_liquidity": 28518,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 50.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760737214.4840863,
+  "monitoring_session_id": "0655dbc2-8fa0-4eb6-bdca-35d0bb7876dd",
+  "monitoring_session_start_time": 1760478014.484086,
+  "max_price_seen": 5.745e-05,
+  "current_price": 4.096e-05,
+  "last_price_update": 1760478440.562771,
+  "ath_price": 5.745e-05,
+  "ath_timestamp": 1760478015.1407413,
+  "ath_market_cap": 57455,
+  "current_market_cap": 40960,
+  "max_market_cap": 57455,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00017235,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.00028725,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0004596,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "SELL"
+  ],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": -22.0975058722275,
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1760478442.1281948,
+  "final_price": 4.096e-05,
+  "final_roi_pct": -26.556812680425313,
+  "roi_history": [
+    {
+      "timestamp": 1760478015.1407268,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760478049.1403987,
+      "roi": 3.019490416166108
+    },
+    {
+      "timestamp": 1760478086.3099165,
+      "roi": -2.470818167147801
+    },
+    {
+      "timestamp": 1760478127.1711628,
+      "roi": -1.6245001882698895
+    },
+    {
+      "timestamp": 1760478157.99561,
+      "roi": -8.954474547704004
+    },
+    {
+      "timestamp": 1760478188.979366,
+      "roi": -12.596152122070611
+    },
+    {
+      "timestamp": 1760478219.8936276,
+      "roi": -10.996754585716591
+    },
+    {
+      "timestamp": 1760478250.9883401,
+      "roi": -12.831041222140538
+    },
+    {
+      "timestamp": 1760478281.909579,
+      "roi": -10.067956464829392
+    },
+    {
+      "timestamp": 1760478312.9864752,
+      "roi": -11.009305911674526
+    },
+    {
+      "timestamp": 1760478343.9722772,
+      "roi": -16.390238654497857
+    },
+    {
+      "timestamp": 1760478359.9234684,
+      "roi": -22.0975058722275
+    },
+    {
+      "timestamp": 1760478377.9236844,
+      "roi": -22.0975058722275
+    },
+    {
+      "timestamp": 1760478408.8147779,
+      "roi": -15.361029925947175
+    },
+    {
+      "timestamp": 1760478424.7307057,
+      "roi": -19.26987143856126
+    },
+    {
+      "timestamp": 1760478440.5627718,
+      "roi": -19.26987143856126
+    }
+  ]
+}

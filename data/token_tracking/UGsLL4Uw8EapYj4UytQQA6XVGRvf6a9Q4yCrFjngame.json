@@ -1,0 +1,68 @@
+{
+  "address": "UGsLL4Uw8EapYj4UytQQA6XVGRvf6a9Q4yCrFjngame",
+  "symbol": "GCITIES",
+  "name": "CITIES Gamecoin",
+  "entry_time": 1760486565.8119855,
+  "entry_price": 0.0001686,
+  "entry_market_cap": 162049,
+  "entry_liquidity": 58307,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 6,
+  "signal_type": "EARLY_ENTRY",
+  "ai_confidence": 65.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760745765.8119855,
+  "monitoring_session_id": "6e30559d-b2b5-4cc2-a75d-bd97fe5ec3df",
+  "monitoring_session_start_time": 1760486565.8119848,
+  "max_price_seen": 0.0001686,
+  "current_price": 0.0001117,
+  "last_price_update": 1760525971.8928967,
+  "ath_price": 0.0001686,
+  "ath_timestamp": 1760486565.8119855,
+  "ath_market_cap": 162049,
+  "current_market_cap": 111727,
+  "max_market_cap": 162049,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0005058,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.000843,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0013488,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "SELL"
+  ],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1760525979.981375,
+  "final_price": 0.0001117,
+  "final_roi_pct": -31.05357021641602,
+  "roi_history": [
+    {
+      "timestamp": 1760525971.8928983,
+      "roi": 0.0
+    }
+  ]
+}

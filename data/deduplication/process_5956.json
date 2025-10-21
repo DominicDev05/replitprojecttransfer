@@ -28,5 +28,127 @@
       "ai_confidence": 58.0,
       "signal_category": "LEARNING_SIGNAL"
     }
+  },
+  "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump_sell": {
+    "timestamp": 1760205939.4457078,
+    "token_address": "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump",
+    "token_name": "Agent Nigga AI",
+    "signal_type": "sell",
+    "process_id": 5956,
+    "content_hash": "52932032f8ce19a9",
+    "metadata": {
+      "token_name": "Agent Nigga AI",
+      "roi_percent": -36.01064125618731,
+      "reason": "Stop Loss: -36.0% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.13312695019774967
+    }
+  },
+  "3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump_sell": {
+    "timestamp": 1760206227.432988,
+    "token_address": "3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump",
+    "token_name": "PumpWatch TV",
+    "signal_type": "sell",
+    "process_id": 5956,
+    "content_hash": "2a4c6e8c1114f9e3",
+    "metadata": {
+      "token_name": "PumpWatch TV",
+      "roi_percent": -31.358942494858738,
+      "reason": "Stop Loss: -31.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.420893123878373
+    }
+  },
+  "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump_sell": {
+    "timestamp": 1760210954.7049584,
+    "token_address": "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump",
+    "token_name": "Furbu Furbies",
+    "signal_type": "sell",
+    "process_id": 5956,
+    "content_hash": "1cb39d7f2486420e",
+    "metadata": {
+      "token_name": "Furbu Furbies",
+      "roi_percent": -26.085226043694572,
+      "reason": "Stop Loss: -26.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.8058273257811864
+    }
+  },
+  "2f6KPSCVdn5qaGjx96UnzMVHThAqDFuNKrfYcffdpump_buy": {
+    "timestamp": 1760215115.4898977,
+    "token_address": "2f6KPSCVdn5qaGjx96UnzMVHThAqDFuNKrfYcffdpump",
+    "token_name": "Unstable Donald Trump",
+    "signal_type": "buy",
+    "process_id": 5956,
+    "content_hash": "def3fb4b9a34f1b1",
+    "metadata": {
+      "token_name": "Unstable Donald Trump",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Unstable Donald Trump:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "GQjQd92gC8MjpFwxb1Npa3nsA2Y1pfVvyBqXWXPspump_buy": {
+    "timestamp": 1760225591.5394464,
+    "token_address": "GQjQd92gC8MjpFwxb1Npa3nsA2Y1pfVvyBqXWXPspump",
+    "token_name": "Dank Memes",
+    "signal_type": "buy",
+    "process_id": 5956,
+    "content_hash": "d1d05d2208f17ca9",
+    "metadata": {
+      "token_name": "Dank Memes",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Dank Memes:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "4k2HDtWVYMpHQSxts28HdMyK8AnJ8adkRF5cHnAKpump_buy": {
+    "timestamp": 1760229834.481497,
+    "token_address": "4k2HDtWVYMpHQSxts28HdMyK8AnJ8adkRF5cHnAKpump",
+    "token_name": "AlphaCoin",
+    "signal_type": "buy",
+    "process_id": 5956,
+    "content_hash": "3199b5eb22c11517",
+    "metadata": {
+      "token_name": "AlphaCoin",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on AlphaCoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "D9aVAWMB1wpRbg1t8zeupprqcnrxcBwvnXtcodafpump_buy": {
+    "timestamp": 1760231500.1927383,
+    "token_address": "D9aVAWMB1wpRbg1t8zeupprqcnrxcBwvnXtcodafpump",
+    "token_name": "Rare Earth Minerals",
+    "signal_type": "buy",
+    "process_id": 5956,
+    "content_hash": "b297d76bb7441d77",
+    "metadata": {
+      "token_name": "Rare Earth Minerals",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Rare Earth Minerals:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "DcgaSavFXuDvz4GGjSrGZz91Fhu1BUBGjZ5oXerYPTyB_buy": {
+    "timestamp": 1760233149.585015,
+    "token_address": "DcgaSavFXuDvz4GGjSrGZz91Fhu1BUBGjZ5oXerYPTyB",
+    "token_name": "DURIAN CION",
+    "signal_type": "buy",
+    "process_id": 5956,
+    "content_hash": "03c13c833e83fb51",
+    "metadata": {
+      "token_name": "DURIAN CION",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why DURIAN CION is a BUY:**\n1. viral social activity\n2. good liquidity 31.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
   }
 }

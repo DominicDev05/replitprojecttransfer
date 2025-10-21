@@ -1,0 +1,68 @@
+{
+  "address": "FSBzti9sDXnKWCf3ZExvKUpcAHoVketz43oQRB1Bpump",
+  "symbol": "THEN",
+  "name": "And Then...",
+  "entry_time": 1760459174.4062974,
+  "entry_price": 3.619e-05,
+  "entry_market_cap": 68067,
+  "entry_liquidity": 22965,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 58.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760718374.4062974,
+  "monitoring_session_id": "e78e786e-357f-4f30-b5b6-df02312caee1",
+  "monitoring_session_start_time": 1760459174.4062967,
+  "max_price_seen": 3.619e-05,
+  "current_price": 3.619e-05,
+  "last_price_update": 1760459175.02306,
+  "ath_price": 3.619e-05,
+  "ath_timestamp": 1760459174.4062974,
+  "ath_market_cap": 68067,
+  "current_market_cap": 36193,
+  "max_market_cap": 68067,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00010857,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.00018094999999999998,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00028952,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "SELL"
+  ],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1760459176.7885504,
+  "final_price": 3.619e-05,
+  "final_roi_pct": -46.82739065920343,
+  "roi_history": [
+    {
+      "timestamp": 1760459175.0230606,
+      "roi": 0.0
+    }
+  ]
+}

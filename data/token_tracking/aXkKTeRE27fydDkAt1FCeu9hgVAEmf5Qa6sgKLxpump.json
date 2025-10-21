@@ -1,0 +1,110 @@
+{
+  "address": "aXkKTeRE27fydDkAt1FCeu9hgVAEmf5Qa6sgKLxpump",
+  "symbol": "Ai Pranks",
+  "name": "Ai Pranks",
+  "entry_time": 1760385298.9279327,
+  "entry_price": 0.0001363,
+  "entry_market_cap": 140027,
+  "entry_liquidity": 45066,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 50.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1760644498.9279327,
+  "monitoring_session_id": "4806dd97-cfd6-4595-a4bb-30e89e39012f",
+  "monitoring_session_start_time": 1760385298.9279323,
+  "max_price_seen": 0.0001734,
+  "current_price": 0.0001734,
+  "last_price_update": 1760385805.9525714,
+  "ath_price": 0.0001734,
+  "ath_timestamp": 1760385805.9525816,
+  "ath_market_cap": 173463,
+  "current_market_cap": 173463,
+  "max_market_cap": 173463,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0004089,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0006815,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0010904,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 3,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 25.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "AI_PARTIAL_15%",
+    "AI_PARTIAL_30%",
+    "AI_PARTIAL_40%"
+  ],
+  "tp_signals_count": 3,
+  "worst_drawdown_pct": -2.61520992380041,
+  "stop_reason": "MAX_TAKE_PROFITS",
+  "stop_time": 1760385807.1406002,
+  "final_price": 0.0001734,
+  "final_roi_pct": 23.87825205139009,
+  "roi_history": [
+    {
+      "timestamp": 1760385299.570633,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1760385333.6858785,
+      "roi": -2.61520992380041
+    },
+    {
+      "timestamp": 1760385370.9250286,
+      "roi": 7.743506609439608
+    },
+    {
+      "timestamp": 1760385431.9843066,
+      "roi": 10.412277632170937
+    },
+    {
+      "timestamp": 1760385492.9174006,
+      "roi": 13.103187242460383
+    },
+    {
+      "timestamp": 1760385553.9499907,
+      "roi": 10.46083969520164
+    },
+    {
+      "timestamp": 1760385620.8468108,
+      "roi": 9.7602605211852
+    },
+    {
+      "timestamp": 1760385681.758916,
+      "roi": 19.30270590671799
+    },
+    {
+      "timestamp": 1760385743.4113326,
+      "roi": 16.99457961678819
+    },
+    {
+      "timestamp": 1760385775.0015268,
+      "roi": 21.326601298321037
+    },
+    {
+      "timestamp": 1760385805.9525719,
+      "roi": 21.431581052225642
+    }
+  ]
+}

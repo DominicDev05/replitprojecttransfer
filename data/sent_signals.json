@@ -1,281 +1,30 @@
 {
-  "CZy3nB9ET6SxBDdAnd7zcaGiPU8JnFQWCwdEZfWhpump_buy": {
-    "timestamp": 1760119208.137086,
+  "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump_buy": {
+    "timestamp": 1761065336.1380768,
     "ttl": 86400,
-    "token_address": "CZy3nB9ET6SxBDdAnd7zcaGiPU8JnFQWCwdEZfWhpump",
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
     "signal_type": "buy",
     "level": null,
     "metadata": {
-      "token_name": "peace in the middle east",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 6,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why peace in the middle east is a BUY:**\n1. viral social activity\n2. good liquidity 48.6%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 68.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "C9R2dRdnzjVVjbK8o33TCmf4mNUUej8iz4QS98Eipump_buy": {
-    "timestamp": 1760119586.013579,
-    "ttl": 86400,
-    "token_address": "C9R2dRdnzjVVjbK8o33TCmf4mNUUej8iz4QS98Eipump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "mntdotfun",
+      "token_name": "Cobie",
       "signal_type": "LEARNING",
       "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (52% confidence)\n\n**Why collecting data on mntdotfun:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 52.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "Cucioi5P19HeKH7pJbbbpJiC13WsRT223rPfe87game_buy": {
-    "timestamp": 1760121666.914311,
-    "ttl": 86400,
-    "token_address": "Cucioi5P19HeKH7pJbbbpJiC13WsRT223rPfe87game",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "Cheese Gamecoin",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Cheese Gamecoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 50.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "Y52ycWtMr7CwMYVQsnRepbyZQEn6nWkJD8xdaekpump_buy": {
-    "timestamp": 1760121858.7598326,
-    "ttl": 86400,
-    "token_address": "Y52ycWtMr7CwMYVQsnRepbyZQEn6nWkJD8xdaekpump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "KNIGHT",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 6,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why KNIGHT is a BUY:**\n1. viral social activity\n2. good liquidity 44.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 68.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "4MSK1QhpttzWQVgzFNmUttdgRftNsDHoVCUC5wuE4KRp_buy": {
-    "timestamp": 1760123212.3829498,
-    "ttl": 86400,
-    "token_address": "4MSK1QhpttzWQVgzFNmUttdgRftNsDHoVCUC5wuE4KRp",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "Binance Alpha",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Binance Alpha:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Cobie:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
       "ai_confidence": 55.0,
       "signal_category": "LEARNING_SIGNAL"
     }
   },
-  "DWRkwm4EMSjKzC69vkytD411xQuXjSx28jTa3nPipump_buy": {
-    "timestamp": 1760128908.3173027,
-    "ttl": 86400,
-    "token_address": "DWRkwm4EMSjKzC69vkytD411xQuXjSx28jTa3nPipump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "World Record Raid",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on World Record Raid:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 50.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "5mFcTBDkhYwdBPkAJNNciY96tNzhFJxbJ6CnHirupump_buy": {
-    "timestamp": 1760130258.5699391,
-    "ttl": 86400,
-    "token_address": "5mFcTBDkhYwdBPkAJNNciY96tNzhFJxbJ6CnHirupump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "SKRT COIN",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on SKRT COIN:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 57.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "2NFTBig6NzuT3rn4dNVcMavVMHLUvoPpSoUoxRU7pump_buy": {
-    "timestamp": 1760147006.2998629,
-    "ttl": 86400,
-    "token_address": "2NFTBig6NzuT3rn4dNVcMavVMHLUvoPpSoUoxRU7pump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "OctOVER",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on OctOVER:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 57.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "HMqkqH9PZChB2tVb15Eoz2jLfRr2TUDDeig3zK9Gkpho_buy": {
-    "timestamp": 1760193790.9879754,
-    "ttl": 86400,
-    "token_address": "HMqkqH9PZChB2tVb15Eoz2jLfRr2TUDDeig3zK9Gkpho",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "\u80d6\u4e1c\u6765",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 6,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why \u80d6\u4e1c\u6765 is a BUY:**\n1. viral social activity\n2. good liquidity 34.7%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 65.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump_buy": {
-    "timestamp": 1760193990.3569658,
-    "ttl": 86400,
-    "token_address": "8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "Furbu Furbies",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 6,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Furbu Furbies is a BUY:**\n1. viral social activity\n2. good liquidity 32.2%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 65.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "dQ6dnnKjXTK3TVR8Q3wgoowtGUyrXhuYNshyCJMpump_buy": {
-    "timestamp": 1760195665.433842,
-    "ttl": 86400,
-    "token_address": "dQ6dnnKjXTK3TVR8Q3wgoowtGUyrXhuYNshyCJMpump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "JUSTICE FOR KOSTYA KUDO",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on JUSTICE FOR KOSTYA KUDO:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 55.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump_buy": {
-    "timestamp": 1760198106.7390475,
-    "ttl": 86400,
-    "token_address": "3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "PumpWatch TV",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 6,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why PumpWatch TV is a BUY:**\n1. viral social activity\n2. good liquidity 45.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 62.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "7oZCgJNtCFvBNBNx7S1Nza9TwfzSNaovXMkfnk4gpump_buy": {
-    "timestamp": 1760199098.6614463,
-    "ttl": 86400,
-    "token_address": "7oZCgJNtCFvBNBNx7S1Nza9TwfzSNaovXMkfnk4gpump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "Harry Pepe",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Harry Pepe:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 55.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump_buy": {
-    "timestamp": 1760199955.800044,
-    "ttl": 86400,
-    "token_address": "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "Workcoin",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Workcoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 57.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "7oZCgJNtCFvBNBNx7S1Nza9TwfzSNaovXMkfnk4gpump_sell": {
-    "timestamp": 1760201136.8585424,
+  "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump_sell": {
+    "timestamp": 1761065339.441422,
     "ttl": 3600,
-    "token_address": "7oZCgJNtCFvBNBNx7S1Nza9TwfzSNaovXMkfnk4gpump",
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
     "signal_type": "sell",
     "level": null,
     "metadata": {
-      "token_name": "Harry Pepe",
-      "roi_percent": -28.162440744864554,
-      "reason": "Stop Loss: -28.2% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.5657066073682573
-    }
-  },
-  "5mFcTBDkhYwdBPkAJNNciY96tNzhFJxbJ6CnHirupump_sell": {
-    "timestamp": 1760201990.7350981,
-    "ttl": 3600,
-    "token_address": "5mFcTBDkhYwdBPkAJNNciY96tNzhFJxbJ6CnHirupump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "SKRT COIN",
-      "roi_percent": -25.66984870765933,
-      "reason": "Stop Loss: -25.7% loss exceeds 25.0% limit",
-      "monitoring_hours": 19.925103836523164
-    }
-  },
-  "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump_buy": {
-    "timestamp": 1760203501.8917618,
-    "ttl": 86400,
-    "token_address": "7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "Agent Nigga AI",
-      "signal_type": "HIGH_CONVICTION",
-      "conviction_score": 7,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why Agent Nigga AI is a BUY:**\n1. viral social activity\n2. good liquidity 32.9%\n3. positive name signals\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 70.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump_sell": {
-    "timestamp": 1760203555.9646173,
-    "ttl": 3600,
-    "token_address": "GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "Workcoin",
-      "roi_percent": -14.196259104845643,
-      "reason": "Major Drawdown: 35.9% from peak",
-      "monitoring_hours": 0.9995871436595917
-    }
-  },
-  "35PiucDSo3qt3MnjxmKVsEp1hV4NZBubm27GbhW6pump_buy": {
-    "timestamp": 1760203767.2199872,
-    "ttl": 86400,
-    "token_address": "35PiucDSo3qt3MnjxmKVsEp1hV4NZBubm27GbhW6pump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "CallScan",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on CallScan:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 58.0,
-      "signal_category": "LEARNING_SIGNAL"
+      "token_name": "Cobie",
+      "roi_percent": -29.91225213406663,
+      "reason": "Stop Loss: -29.9% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.00010934227042728
     }
   }
 }

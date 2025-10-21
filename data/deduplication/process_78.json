@@ -1,0 +1,116 @@
+{
+  "FJnUYrGfdb9386ybtwjUt3i63c3KxYBANeg2iionpump_sell": {
+    "timestamp": 1760483256.1053412,
+    "token_address": "FJnUYrGfdb9386ybtwjUt3i63c3KxYBANeg2iionpump",
+    "token_name": "BLOP",
+    "signal_type": "sell",
+    "process_id": 78,
+    "content_hash": "b85a5af6b66c5a21",
+    "metadata": {
+      "token_name": "BLOP",
+      "roi_percent": -29.13401187446989,
+      "reason": "Stop Loss: -29.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 23.18542343073421
+    }
+  },
+  "AZHSuKdwAezJAZpGimViKteQbctAsTFJVZpcmfCmpump_sell": {
+    "timestamp": 1760483258.0078053,
+    "token_address": "AZHSuKdwAezJAZpGimViKteQbctAsTFJVZpcmfCmpump",
+    "token_name": "The Peacemaker",
+    "signal_type": "sell",
+    "process_id": 78,
+    "content_hash": "82839ef25a17b92f",
+    "metadata": {
+      "token_name": "The Peacemaker",
+      "roi_percent": -82.11123586838202,
+      "reason": "Stop Loss: -82.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 34.273679318229355
+    }
+  },
+  "7kKCX5Debhj8FVBrbfrUNgZjpaLxcgxx7zJfmohkpump_sell": {
+    "timestamp": 1760483259.8306258,
+    "token_address": "7kKCX5Debhj8FVBrbfrUNgZjpaLxcgxx7zJfmohkpump",
+    "token_name": "AI Wrestling",
+    "signal_type": "sell",
+    "process_id": 78,
+    "content_hash": "f0f1d38da0a463b0",
+    "metadata": {
+      "token_name": "AI Wrestling",
+      "roi_percent": -85.10680440015845,
+      "reason": "Stop Loss: -85.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 24.606859941615
+    }
+  },
+  "48tGn2aFPphLbdm1CKMVp4N6EviWrNob98BvTpHVpump_sell": {
+    "timestamp": 1760483262.3595912,
+    "token_address": "48tGn2aFPphLbdm1CKMVp4N6EviWrNob98BvTpHVpump",
+    "token_name": "The Ultimate Bush",
+    "signal_type": "sell",
+    "process_id": 78,
+    "content_hash": "c3b2e08c2b373abe",
+    "metadata": {
+      "token_name": "The Ultimate Bush",
+      "roi_percent": -58.57251027619529,
+      "reason": "Stop Loss: -58.6% loss exceeds 25.0% limit",
+      "monitoring_hours": 2.1546781099504893
+    }
+  },
+  "2xaSikgyzzRmE3XFHrLXE4MeJcs2bgDVps8JF39Epump_sell": {
+    "timestamp": 1760483264.1433225,
+    "token_address": "2xaSikgyzzRmE3XFHrLXE4MeJcs2bgDVps8JF39Epump",
+    "token_name": "Sora Watermark",
+    "signal_type": "sell",
+    "process_id": 78,
+    "content_hash": "401c3b03d04c047f",
+    "metadata": {
+      "token_name": "Sora Watermark",
+      "roi_percent": -36.11434108527132,
+      "reason": "Stop Loss: -36.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.514763636191686
+    }
+  },
+  "9JGMKyofuetkbmR8yEP6E84dwLEfHeu78m4abjUYpump_sell": {
+    "timestamp": 1760483268.699814,
+    "token_address": "9JGMKyofuetkbmR8yEP6E84dwLEfHeu78m4abjUYpump",
+    "token_name": "\ud83e\uddc3 ",
+    "signal_type": "sell",
+    "process_id": 78,
+    "content_hash": "e0c6ce73109f9755",
+    "metadata": {
+      "token_name": "\ud83e\uddc3 ",
+      "roi_percent": -38.132036024445156,
+      "reason": "Stop Loss: -38.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.946515482068062
+    }
+  },
+  "EwQhHAuCqV4Xv5EAPzR9whmkUVEaiK7ECKid81LBpump_sell": {
+    "timestamp": 1760483270.3249938,
+    "token_address": "EwQhHAuCqV4Xv5EAPzR9whmkUVEaiK7ECKid81LBpump",
+    "token_name": "Mamdummy Meme",
+    "signal_type": "sell",
+    "process_id": 78,
+    "content_hash": "65224dfa7eb1927e",
+    "metadata": {
+      "token_name": "Mamdummy Meme",
+      "roi_percent": -34.06508685660629,
+      "reason": "Stop Loss: -34.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 1.6307465739382638
+    }
+  },
+  "AwtRSWdb1J6Xg2o8qV3VS3dTn6Vfqe9e9nDn7H2fpump_buy": {
+    "timestamp": 1760483296.3359096,
+    "token_address": "AwtRSWdb1J6Xg2o8qV3VS3dTn6Vfqe9e9nDn7H2fpump",
+    "token_name": "\u6897",
+    "signal_type": "buy",
+    "process_id": 78,
+    "content_hash": "52853f13f422dc1b",
+    "metadata": {
+      "token_name": "\u6897",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on \u6897:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  }
+}

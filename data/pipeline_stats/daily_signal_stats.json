@@ -1,15 +1,4 @@
 {
-  "2025-09-20": {
-    "date": "2025-09-20",
-    "total_signals": 11,
-    "bullish_count": 7,
-    "learning_count": 4,
-    "bullish_ratio": 0.6363636363636364,
-    "learning_ratio": 0.36363636363636365,
-    "today_bullish": 7,
-    "today_learning": 4,
-    "last_updated": 1758367165.2831147
-  },
   "2025-09-30": {
     "date": "2025-09-30",
     "total_signals": 2,
@@ -133,13 +122,68 @@
   },
   "2025-10-11": {
     "date": "2025-10-11",
-    "total_signals": 33,
+    "total_signals": 27,
     "bullish_count": 0,
     "learning_count": 0,
     "bullish_ratio": 0.0,
     "learning_ratio": 0.0,
     "today_bullish": 0,
     "today_learning": 0,
-    "last_updated": 1760203766.5413833
+    "last_updated": 1760225590.8420534
+  },
+  "2025-10-12": {
+    "date": "2025-10-12",
+    "total_signals": 19,
+    "bullish_count": 0,
+    "learning_count": 0,
+    "bullish_ratio": 0.0,
+    "learning_ratio": 0.0,
+    "today_bullish": 0,
+    "today_learning": 0,
+    "last_updated": 1760299393.2920723
+  },
+  "2025-10-13": {
+    "date": "2025-10-13",
+    "total_signals": 51,
+    "bullish_count": 0,
+    "learning_count": 0,
+    "bullish_ratio": 0.0,
+    "learning_ratio": 0.0,
+    "today_bullish": 0,
+    "today_learning": 0,
+    "last_updated": 1760399787.8277202
+  },
+  "2025-10-14": {
+    "date": "2025-10-14",
+    "total_signals": 110,
+    "bullish_count": 0,
+    "learning_count": 0,
+    "bullish_ratio": 0.0,
+    "learning_ratio": 0.0,
+    "today_bullish": 0,
+    "today_learning": 0,
+    "last_updated": 1760485632.6580038
+  },
+  "2025-10-15": {
+    "date": "2025-10-15",
+    "total_signals": 23,
+    "bullish_count": 0,
+    "learning_count": 0,
+    "bullish_ratio": 0.0,
+    "learning_ratio": 0.0,
+    "today_bullish": 0,
+    "today_learning": 0,
+    "last_updated": 1760571930.733454
+  },
+  "2025-10-21": {
+    "date": "2025-10-21",
+    "total_signals": 1,
+    "bullish_count": 0,
+    "learning_count": 0,
+    "bullish_ratio": 0.0,
+    "learning_ratio": 0.0,
+    "today_bullish": 0,
+    "today_learning": 0,
+    "last_updated": 1761065338.3082933
   }
 }

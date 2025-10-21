@@ -1,0 +1,146 @@
+{
+  "AwtRSWdb1J6Xg2o8qV3VS3dTn6Vfqe9e9nDn7H2fpump_sell": {
+    "timestamp": 1760525963.7885149,
+    "token_address": "AwtRSWdb1J6Xg2o8qV3VS3dTn6Vfqe9e9nDn7H2fpump",
+    "token_name": "\u6897",
+    "signal_type": "sell",
+    "process_id": 151,
+    "content_hash": "47368f7d9451537a",
+    "metadata": {
+      "token_name": "\u6897",
+      "roi_percent": -89.15412951858616,
+      "reason": "Stop Loss: -89.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 11.314022164940834
+    }
+  },
+  "B8wqBNmJMrb3So7pW1HPT6uCzYspyrvYF57qG3AuWD89_sell": {
+    "timestamp": 1760525965.460508,
+    "token_address": "B8wqBNmJMrb3So7pW1HPT6uCzYspyrvYF57qG3AuWD89",
+    "token_name": "@TingHu888",
+    "signal_type": "sell",
+    "process_id": 151,
+    "content_hash": "9d78298961b2e3da",
+    "metadata": {
+      "token_name": "@TingHu888",
+      "roi_percent": -65.23250074044822,
+      "reason": "Stop Loss: -65.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 17.585929116341802
+    }
+  },
+  "EGwGdBehk6HyewDgaM93btUM7tTPXhi6yEYXiiUtpump_sell": {
+    "timestamp": 1760525967.1652849,
+    "token_address": "EGwGdBehk6HyewDgaM93btUM7tTPXhi6yEYXiiUtpump",
+    "token_name": "CARTMAN WORLD ORDER",
+    "signal_type": "sell",
+    "process_id": 151,
+    "content_hash": "b915946021c2ecf4",
+    "metadata": {
+      "token_name": "CARTMAN WORLD ORDER",
+      "roi_percent": -30.272218935901872,
+      "reason": "Stop Loss: -30.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 19.94482975171672
+    }
+  },
+  "9JGMKyofuetkbmR8yEP6E84dwLEfHeu78m4abjUYpump_sell": {
+    "timestamp": 1760525971.0967422,
+    "token_address": "9JGMKyofuetkbmR8yEP6E84dwLEfHeu78m4abjUYpump",
+    "token_name": "\ud83e\uddc3 ",
+    "signal_type": "sell",
+    "process_id": 151,
+    "content_hash": "8a12b20755b15b39",
+    "metadata": {
+      "token_name": "\ud83e\uddc3 ",
+      "roi_percent": -30.81472131645688,
+      "reason": "Stop Loss: -30.8% loss exceeds 25.0% limit",
+      "monitoring_hours": 11.791912428802915
+    }
+  },
+  "UGsLL4Uw8EapYj4UytQQA6XVGRvf6a9Q4yCrFjngame_sell": {
+    "timestamp": 1760525972.7316985,
+    "token_address": "UGsLL4Uw8EapYj4UytQQA6XVGRvf6a9Q4yCrFjngame",
+    "token_name": "CITIES Gamecoin",
+    "signal_type": "sell",
+    "process_id": 151,
+    "content_hash": "0771bcf97dc72af6",
+    "metadata": {
+      "token_name": "CITIES Gamecoin",
+      "roi_percent": -31.05357021641602,
+      "reason": "Stop Loss: -31.1% loss exceeds 25.0% limit",
+      "monitoring_hours": 10.946161874532699
+    }
+  },
+  "F48Acd96WcCXqPx9pcdokj48gqbzxbTSprE6SqHCpump_sell": {
+    "timestamp": 1760525977.371133,
+    "token_address": "F48Acd96WcCXqPx9pcdokj48gqbzxbTSprE6SqHCpump",
+    "token_name": "The Small Dog",
+    "signal_type": "sell",
+    "process_id": 151,
+    "content_hash": "c8fce579ae5be37f",
+    "metadata": {
+      "token_name": "The Small Dog",
+      "roi_percent": -44.437984311408066,
+      "reason": "Stop Loss: -44.4% loss exceeds 25.0% limit",
+      "monitoring_hours": 12.743695532679558
+    }
+  },
+  "2xaSikgyzzRmE3XFHrLXE4MeJcs2bgDVps8JF39Epump_sell": {
+    "timestamp": 1760526093.5263586,
+    "token_address": "2xaSikgyzzRmE3XFHrLXE4MeJcs2bgDVps8JF39Epump",
+    "token_name": "Sora Watermark",
+    "signal_type": "sell",
+    "process_id": 151,
+    "content_hash": "14088e6dae1b0ed4",
+    "metadata": {
+      "token_name": "Sora Watermark",
+      "roi_percent": -36.24596598342782,
+      "reason": "Stop Loss: -36.2% loss exceeds 25.0% limit",
+      "monitoring_hours": 11.457098564836715
+    }
+  },
+  "1c83hJxwNjxJvCCk32CQr4LGs3cxtGUqtYtbVsApump_buy": {
+    "timestamp": 1760527116.2343698,
+    "token_address": "1c83hJxwNjxJvCCk32CQr4LGs3cxtGUqtYtbVsApump",
+    "token_name": "Liminal Backrooms",
+    "signal_type": "buy",
+    "process_id": 151,
+    "content_hash": "a95d0900bc11833d",
+    "metadata": {
+      "token_name": "Liminal Backrooms",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Liminal Backrooms:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "6WUbAGBQd51XFQ3gagp3vJRsaz2Euo4PsE7uYvTLpump_buy": {
+    "timestamp": 1760527309.792746,
+    "token_address": "6WUbAGBQd51XFQ3gagp3vJRsaz2Euo4PsE7uYvTLpump",
+    "token_name": "The Hawk",
+    "signal_type": "buy",
+    "process_id": 151,
+    "content_hash": "4124684cbcca79ca",
+    "metadata": {
+      "token_name": "The Hawk",
+      "signal_type": "HIGH_CONVICTION",
+      "conviction_score": 7,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (73% confidence)\n\n**Why The Hawk is a BUY:**\n1. viral social activity\n2. excellent liquidity 51.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 73.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "6WUbAGBQd51XFQ3gagp3vJRsaz2Euo4PsE7uYvTLpump_sell": {
+    "timestamp": 1760528265.9187863,
+    "token_address": "6WUbAGBQd51XFQ3gagp3vJRsaz2Euo4PsE7uYvTLpump",
+    "token_name": "The Hawk",
+    "signal_type": "sell",
+    "process_id": 151,
+    "content_hash": "71d30db709ac683c",
+    "metadata": {
+      "token_name": "The Hawk",
+      "roi_percent": -26.28015940506561,
+      "reason": "Stop Loss: -26.3% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.2651377377907435
+    }
+  }
+}
