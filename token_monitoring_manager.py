@@ -1078,8 +1078,8 @@ class TokenMonitoringManager:
             tp_number = state.tp_signals_count + 1
             signal_type = f"TP_{tp_number}"
             
-            # Check database if this exact TP was already sent
-            if check_signal_already_sent(state.address, signal_type):
+            # Check database if this exact TP was already sent (with session ID for precision)
+            if check_signal_already_sent(state.address, signal_type, state.monitoring_session_id):
                 logger.warning(f"🚫 DATABASE BLOCK: {signal_type} already sent for {state.name}")
                 return
             
@@ -1201,7 +1201,7 @@ class TokenMonitoringManager:
         print(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}")
         try:
             # 🔒 DATABASE DUPLICATE PREVENTION (Restart-proof)
-            if check_signal_already_sent(state.address, 'SELL'):
+            if check_signal_already_sent(state.address, 'SELL', state.monitoring_session_id):
                 logger.warning(f"🚫 DATABASE BLOCK: SELL already sent for {state.name}")
                 return
             

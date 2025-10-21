@@ -16,12 +16,12 @@
   "monitoring_session_id": "92476f33-a159-4067-8d76-7ba80ad9390b",
   "monitoring_session_start_time": 1761086567.048586,
   "max_price_seen": 1.457e-05,
-  "current_price": 1.44e-05,
-  "last_price_update": 1761087620.7615318,
+  "current_price": 1.441e-05,
+  "last_price_update": 1761087678.3439155,
   "ath_price": 1.457e-05,
   "ath_timestamp": 1761087277.7374325,
   "ath_market_cap": 145758,
-  "current_market_cap": 144087,
+  "current_market_cap": 144154,
   "max_market_cap": 145758,
   "take_profit_levels": [
     {
@@ -153,6 +153,14 @@
     {
       "timestamp": 1761087620.7615335,
       "roi": 1.3906722518085053
+    },
+    {
+      "timestamp": 1761087658.7306888,
+      "roi": 1.098785442145368
+    },
+    {
+      "timestamp": 1761087678.3439162,
+      "roi": 1.1457960581247677
     }
   ]
 }
