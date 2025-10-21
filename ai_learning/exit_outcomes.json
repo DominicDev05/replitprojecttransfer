@@ -17547,5 +17547,36 @@
     "liquidity": 74322,
     "chart_trend": "unknown",
     "social_score": 0
+  },
+  {
+    "timestamp": 1761086863.182798,
+    "token_symbol": "COBIE",
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "decision_type": "partial",
+    "percent_exit": 40,
+    "roi_at_decision": 19.124549104802327,
+    "reasoning": "Take 40% profits: TP 3/3, prudent risk management. Current ROI: +19.1%",
+    "market_cap": 379451,
+    "liquidity": 74713,
+    "chart_trend": "unknown",
+    "social_score": 0
+  },
+  {
+    "timestamp": "2025-10-21T22:47:45.066605",
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "token_symbol": "COBIE",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 19.124549104802327,
+    "max_roi_achieved": 19.394850768994107,
+    "hours_held": 3.49180039829678,
+    "opportunity_size": "minimal",
+    "outcome_category": "excellent",
+    "entry_market_cap": 318533,
+    "entry_liquidity": 74713,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
   }
 ]
