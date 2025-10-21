@@ -17578,5 +17578,25 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": "2025-10-21T23:28:41.601892",
+    "token_address": "DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump",
+    "token_symbol": "AUDIOROT",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -41.46542643054479,
+    "max_roi_achieved": 0.06459563134776301,
+    "final_roi": null,
+    "hours_held": 0.9703468360503514,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 100626,
+    "entry_liquidity": 27964,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
   }
 ]

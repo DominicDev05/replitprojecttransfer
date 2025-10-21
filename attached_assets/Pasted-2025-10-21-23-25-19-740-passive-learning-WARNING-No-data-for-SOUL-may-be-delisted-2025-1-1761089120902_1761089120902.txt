@@ -1,0 +1,259 @@
+2025-10-21 23:25:19,740 - passive_learning - WARNING - ⚠️ No data for SOUL - may be delisted
+2025-10-21 23:25:19,920 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 6UyNs89oEKK7WPCChnSt1JTnciUC722WCCrzEvStpump
+2025-10-21 23:25:19,920 - passive_learning - WARNING - ⚠️ No data for Kaya - may be delisted
+2025-10-21 23:25:20,071 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 3Ydb2n8vAFdBJYpdiZEoDxRXLmiGDY1fuizVmMPMpump
+2025-10-21 23:25:20,071 - passive_learning - WARNING - ⚠️ No data for OPAN - may be delisted
+2025-10-21 23:25:20,120 - chart_analyzer - INFO - Retrieved price history for FHcyGcRboNeEqfwSsaRzah8X9ZtntXKz2UyQwZEkaRmE: 4 data points
+2025-10-21 23:25:20,120 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000004, peak_distance=-10.0%, h1_change=24.4%, entry_signal=GOOD_MOMENTUM
+2025-10-21 23:25:20,120 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-10-21 23:25:20,120 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=birth)
+2025-10-21 23:25:20,120 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, birth stage, score=3
+2025-10-21 23:25:20,120 - start_bot - INFO - 📊 CHART ANALYSIS: 币安安币🍌 - bullish trend (score: 3, stage: birth)
+2025-10-21 23:25:20,120 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-10-21 23:25:20,120 - start_bot - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), birth stage, bullish: True
+2025-10-21 23:25:20,120 - start_bot - INFO - ⚡ EARLY DETECTION: 币安安币🍌 age 0.1h - no minimum age restriction
+2025-10-21 23:25:20,120 - bulletproof_volume_guard - ERROR - 🚫 [BULLETPROOF_BLOCK] 币安安币🍌 (very_young, 0.1h): 5-MINUTE VOLUME SPIKE: 90.6x extrapolated ratio (Max for very_young token: 45.0x)
+2025-10-21 23:25:20,120 - start_bot - ERROR - 🚫 BULLETPROOF VOLUME BLOCK: 币安安币🍌 - 5-MINUTE VOLUME SPIKE: 90.6x extrapolated ratio (Max for very_young token: 45.0x)
+2025-10-21 23:25:20,123 - token_retry_system - WARNING - 🚫 [RetrySystem] PERMANENTLY BLOCKED: 币安安币🍌 - Volume manipulation: 5-MINUTE VOLUME SPIKE: 90.6x extrapolated ratio (Max for very_young token: 45.0x)
+2025-10-21 23:25:20,123 - token_retry_system - INFO - ⛔ [RetrySystem] 币安安币🍌 will NEVER be retried
+2025-10-21 23:25:20,134 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-10-21 23:25:20,134 - monitoring_hooks - INFO -    🛡️ Rugs blocked: 0
+2025-10-21 23:25:20,134 - monitoring_hooks - INFO -    ⚠️ False rejects: 0
+2025-10-21 23:25:20,134 - monitoring_hooks - INFO -    ⏱️ Avg discovery time: 0.000s
+2025-10-21 23:25:20,134 - monitoring_hooks - INFO -    📤 Signals per hour: 0.0
+2025-10-21 23:25:20,134 - monitoring_hooks - INFO -    🔍 Total discoveries: 0
+2025-10-21 23:25:20,134 - monitoring_hooks - INFO -    📊 Total signals sent: 0
+2025-10-21 23:25:20,134 - monitoring_hooks - INFO -    🚨 Security violations: 0
+2025-10-21 23:25:20,134 - start_bot - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2025-10-21 23:25:20,228 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for Douvcaqxxkb5fDEHMz9ZDxak1vQLEx8RzHvC6Rerpump
+2025-10-21 23:25:20,228 - passive_learning - WARNING - ⚠️ No data for DF - may be delisted
+2025-10-21 23:25:20,432 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 7CpWUvBdUNBiqoPKtQqy7qoWmHCRWvYR8asfqF6Ypump
+2025-10-21 23:25:20,432 - passive_learning - WARNING - ⚠️ No data for memories - may be delisted
+2025-10-21 23:25:20,608 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 8VnNqsjQuTK2J4uZ76SrXp5ecuLffysZx7hsKwjarBLV
+2025-10-21 23:25:20,608 - passive_learning - WARNING - ⚠️ No data for FLIPSTRAT - may be delisted
+2025-10-21 23:25:20,807 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 2M6aAgyFVS52z2QYXBvRNbZTRALv1y95UjU7MaTfpump
+2025-10-21 23:25:20,807 - passive_learning - WARNING - ⚠️ No data for SOL人生 - may be delisted
+2025-10-21 23:25:20,935 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for CtmadLp7st6DSehwFBE4BFvizBQib7kv8quJDTyoUJSP
+2025-10-21 23:25:20,935 - passive_learning - WARNING - ⚠️ No data for SP - may be delisted
+2025-10-21 23:25:21,092 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for Cjo1fK47BEhJhp9EQo7Fnpe3fZ5ZoBYSTuhmdoJftsHk
+2025-10-21 23:25:21,092 - passive_learning - WARNING - ⚠️ No data for brob - may be delisted
+2025-10-21 23:25:21,229 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for VZYpL8jea1UFAF5wyqWwfQKYNihu3zaEz7doYiGpump
+2025-10-21 23:25:21,229 - passive_learning - WARNING - ⚠️ No data for FCANCER - may be delisted
+2025-10-21 23:25:21,368 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 3TbnPjcMur8kZumdPiRCvJzNXvYqg7LpeQvdErurdaos
+2025-10-21 23:25:21,369 - passive_learning - WARNING - ⚠️ No data for NIHAO - may be delisted
+2025-10-21 23:25:21,531 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 7e3qPCZGkuhWGg6K82ZLRDzaoWkQS3uWRZApi6Mhpump
+2025-10-21 23:25:21,531 - passive_learning - WARNING - ⚠️ No data for DBULL - may be delisted
+2025-10-21 23:25:21,703 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 2RDJ2BifKMPad67H7YfxM3JCVHPsjHeKpJGNwTxXpump
+2025-10-21 23:25:21,704 - passive_learning - WARNING - ⚠️ No data for spark - may be delisted
+2025-10-21 23:25:21,875 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for FLdWc5kPJNZW1jHR3x5KPzHx6jP7DcHyAyBz6WSepump
+2025-10-21 23:25:21,875 - passive_learning - WARNING - ⚠️ No data for 18 - may be delisted
+2025-10-21 23:25:22,016 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for Azy1n8WgcziD2KfZd1d5vA6qVmvoKCkq88Wk2ZcHpump
+2025-10-21 23:25:22,016 - passive_learning - WARNING - ⚠️ No data for Home - may be delisted
+2025-10-21 23:25:22,186 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 8YRB13zT9SFvHSTRumbWw9pWoyvRUHxyw7gDPDL4pump
+2025-10-21 23:25:22,187 - passive_learning - WARNING - ⚠️ No data for HOUSEWIFE - may be delisted
+2025-10-21 23:25:22,361 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 4nBQGUjd3oRSEQCkbRuBVsz1QA2XuJuXJwPWvG5Cpump
+2025-10-21 23:25:22,361 - passive_learning - WARNING - ⚠️ No data for same - may be delisted
+2025-10-21 23:25:22,549 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for CCYf5RXBm5ipbecA8e8yb5zfwD99A8TuL1Cyjottpump
+2025-10-21 23:25:22,549 - passive_learning - WARNING - ⚠️ No data for Onoda - may be delisted
+2025-10-21 23:25:22,806 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for ADC6xLTywP8eCd8jFgd185XrWokwaxpbC9panPq5pump
+2025-10-21 23:25:22,807 - passive_learning - WARNING - ⚠️ No data for Corina - may be delisted
+2025-10-21 23:25:22,979 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for GWcCwfECLXbmJTFEstAfXjoR3Buz84wPHcSH5sXGoBSA
+2025-10-21 23:25:22,980 - passive_learning - WARNING - ⚠️ No data for BSA - may be delisted
+2025-10-21 23:25:23,149 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for HxyFShgky6wi1TZMtfcadxKEq5haXAU4hjiBaSbQsU2A
+2025-10-21 23:25:23,149 - passive_learning - WARNING - ⚠️ No data for PKMSTRAT - may be delisted
+2025-10-21 23:25:23,293 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for iux7FHupegweeFzKdWNKcPdkXU6YPk1ACSsfxZ9B2Ce
+2025-10-21 23:25:23,293 - passive_learning - WARNING - ⚠️ No data for AMERICA - may be delisted
+2025-10-21 23:25:23,428 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 7L4rHKdSe7YKB2xg9S7WmXyh46hEscEZbPg1DL2igit
+2025-10-21 23:25:23,429 - passive_learning - WARNING - ⚠️ No data for OJG - may be delisted
+2025-10-21 23:25:23,555 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for C9R2dRdnzjVVjbK8o33TCmf4mNUUej8iz4QS98Eipump
+2025-10-21 23:25:23,555 - passive_learning - WARNING - ⚠️ No data for MNTDOTFUN - may be delisted
+2025-10-21 23:25:23,716 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for CZy3nB9ET6SxBDdAnd7zcaGiPU8JnFQWCwdEZfWhpump
+2025-10-21 23:25:23,716 - passive_learning - WARNING - ⚠️ No data for 420 - may be delisted
+2025-10-21 23:25:23,883 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 4MSK1QhpttzWQVgzFNmUttdgRftNsDHoVCUC5wuE4KRp
+2025-10-21 23:25:23,884 - passive_learning - WARNING - ⚠️ No data for CZ - may be delisted
+2025-10-21 23:25:24,018 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for Y52ycWtMr7CwMYVQsnRepbyZQEn6nWkJD8xdaekpump
+2025-10-21 23:25:24,018 - passive_learning - WARNING - ⚠️ No data for KNIGHT - may be delisted
+2025-10-21 23:25:24,192 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for Cucioi5P19HeKH7pJbbbpJiC13WsRT223rPfe87game
+2025-10-21 23:25:24,193 - passive_learning - WARNING - ⚠️ No data for GCHEESE - may be delisted
+2025-10-21 23:25:24,354 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for BfuNFiKYXxvqC6oHuegS5zkXZc4ioDfj6XHJjQk2pump
+2025-10-21 23:25:24,355 - passive_learning - WARNING - ⚠️ No data for BR - may be delisted
+2025-10-21 23:25:24,489 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 2NFTBig6NzuT3rn4dNVcMavVMHLUvoPpSoUoxRU7pump
+2025-10-21 23:25:24,490 - passive_learning - WARNING - ⚠️ No data for OctOVER - may be delisted
+2025-10-21 23:25:24,675 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for HMqkqH9PZChB2tVb15Eoz2jLfRr2TUDDeig3zK9Gkpho
+2025-10-21 23:25:24,676 - passive_learning - WARNING - ⚠️ No data for 胖东来 - may be delisted
+2025-10-21 23:25:24,824 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 8c6zVpWojPkH6hbep84UhVpqAhKe5D7N33GGSYHvpump
+2025-10-21 23:25:24,825 - passive_learning - WARNING - ⚠️ No data for Furbies - may be delisted
+2025-10-21 23:25:24,991 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 3Q81xyjA7xi113Mw1hJTx2YswKVsy9PgkKqKgKdPpump
+2025-10-21 23:25:24,991 - passive_learning - WARNING - ⚠️ No data for PWTV - may be delisted
+2025-10-21 23:25:25,128 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for dQ6dnnKjXTK3TVR8Q3wgoowtGUyrXhuYNshyCJMpump
+2025-10-21 23:25:25,129 - passive_learning - WARNING - ⚠️ No data for Kostya - may be delisted
+2025-10-21 23:25:25,320 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 7oZCgJNtCFvBNBNx7S1Nza9TwfzSNaovXMkfnk4gpump
+2025-10-21 23:25:25,320 - passive_learning - WARNING - ⚠️ No data for HARRY - may be delisted
+2025-10-21 23:25:25,455 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 5mFcTBDkhYwdBPkAJNNciY96tNzhFJxbJ6CnHirupump
+2025-10-21 23:25:25,455 - passive_learning - WARNING - ⚠️ No data for SKRT - may be delisted
+2025-10-21 23:25:25,633 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for GzC9hwstA8ULvKnRmPu6QaXmA5qqrc7ZCq69rntbpump
+2025-10-21 23:25:25,633 - passive_learning - WARNING - ⚠️ No data for Workcoin - may be delisted
+2025-10-21 23:25:25,792 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 7M2nFbfFvXASDoA3cNFi2YcYQD7o7sJKfPGbC5E3pump
+2025-10-21 23:25:25,792 - passive_learning - WARNING - ⚠️ No data for agentnigga - may be delisted
+2025-10-21 23:25:26,071 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 2f6KPSCVdn5qaGjx96UnzMVHThAqDFuNKrfYcffdpump
+2025-10-21 23:25:26,071 - passive_learning - WARNING - ⚠️ No data for USDT - may be delisted
+2025-10-21 23:25:26,205 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 4k2HDtWVYMpHQSxts28HdMyK8AnJ8adkRF5cHnAKpump
+2025-10-21 23:25:26,205 - passive_learning - WARNING - ⚠️ No data for Alpha - may be delisted
+2025-10-21 23:25:26,383 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 35PiucDSo3qt3MnjxmKVsEp1hV4NZBubm27GbhW6pump
+2025-10-21 23:25:26,384 - passive_learning - WARNING - ⚠️ No data for SCAN - may be delisted
+2025-10-21 23:25:26,616 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for D9aVAWMB1wpRbg1t8zeupprqcnrxcBwvnXtcodafpump
+2025-10-21 23:25:26,617 - passive_learning - WARNING - ⚠️ No data for REM - may be delisted
+2025-10-21 23:25:26,786 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for DwAPjPkg2EAhvAC13spgwxt5ZRPDbucR7jz9tqsnpump
+2025-10-21 23:25:26,787 - passive_learning - WARNING - ⚠️ No data for gnzystrm - may be delisted
+2025-10-21 23:25:26,907 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for FcQJXLB9HxYzKea5xknW3dzwqRW4FUEeP38GdD8gpump
+2025-10-21 23:25:26,908 - passive_learning - WARNING - ⚠️ No data for God - may be delisted
+2025-10-21 23:25:27,052 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for GQjQd92gC8MjpFwxb1Npa3nsA2Y1pfVvyBqXWXPspump
+2025-10-21 23:25:27,052 - passive_learning - WARNING - ⚠️ No data for Dank  - may be delisted
+2025-10-21 23:25:27,222 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for DcgaSavFXuDvz4GGjSrGZz91Fhu1BUBGjZ5oXerYPTyB
+2025-10-21 23:25:27,223 - passive_learning - WARNING - ⚠️ No data for DRN - may be delisted
+2025-10-21 23:25:27,377 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 4jeWmX3wVJJRnaxPFGzFcGP92zbqnGmxHyizwmqYpump
+2025-10-21 23:25:27,379 - passive_learning - WARNING - ⚠️ No data for EURO - may be delisted
+2025-10-21 23:25:27,540 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 6Zsy7nWrBPCvPN6tQN2Rh5UT4T9pXggSyrAp6Ap7pump
+2025-10-21 23:25:27,541 - passive_learning - WARNING - ⚠️ No data for EURO - may be delisted
+2025-10-21 23:25:27,702 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for HM78kop6R7dRxrbVSHj2U26TRU7LqpUCEp5Jtrgqpump
+2025-10-21 23:25:27,703 - passive_learning - WARNING - ⚠️ No data for KIDNEYS - may be delisted
+2025-10-21 23:25:27,880 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for GSxizPik5DqN4TDWorNswuKip1E7fsac15sg1DfYpump
+2025-10-21 23:25:27,881 - passive_learning - WARNING - ⚠️ No data for Hakimi - may be delisted
+2025-10-21 23:25:28,041 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 8D5NreJUwcszf49zjYeabv19vSYkcZJJ1Sjt7ET8pump
+2025-10-21 23:25:28,041 - passive_learning - WARNING - ⚠️ No data for Pigeon - may be delisted
+2025-10-21 23:25:28,217 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for AZHSuKdwAezJAZpGimViKteQbctAsTFJVZpcmfCmpump
+2025-10-21 23:25:28,221 - passive_learning - WARNING - ⚠️ No data for PEACEMAKER - may be delisted
+2025-10-21 23:25:28,399 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 6xdfpmgALwfsnFcXUtiwSxdbH8Y7ew16UBaxKEmspump
+2025-10-21 23:25:28,400 - passive_learning - WARNING - ⚠️ No data for BLOOP - may be delisted
+2025-10-21 23:25:28,559 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for FQAhVceosC3NmBJu3abPXi6ocrkQSuFcdw6AbimPpump
+2025-10-21 23:25:28,559 - passive_learning - WARNING - ⚠️ No data for INSIDER - may be delisted
+2025-10-21 23:25:28,717 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for ALNY3VCprjsfgFYiEE1DkdHykJ37Xw32exncCJ6Jpump
+2025-10-21 23:25:28,717 - passive_learning - WARNING - ⚠️ No data for Pill - may be delisted
+2025-10-21 23:25:28,874 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 7KwKba9xbQqVXSeAzaoCwtQw1sB9mZ3ZCmM5fr3Ppump
+2025-10-21 23:25:28,875 - passive_learning - WARNING - ⚠️ No data for POORLESS - may be delisted
+2025-10-21 23:25:29,036 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 7ntSXzbWdtri5p4ygGRMZ15KBRWTeFEYA6WLXeV1pump
+2025-10-21 23:25:29,037 - passive_learning - WARNING - ⚠️ No data for REDEMPTION - may be delisted
+2025-10-21 23:25:29,216 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 56DTV25XtoYFSxW2Xe6MAz9vdReGt1UTgdFXkPwjpump
+2025-10-21 23:25:29,217 - passive_learning - WARNING - ⚠️ No data for SIL - may be delisted
+2025-10-21 23:25:29,380 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 3hVhbSBbu49Vwah3BG1jnCXnVvTxKqM7GEhcJWjWpump
+2025-10-21 23:25:29,381 - passive_learning - WARNING - ⚠️ No data for WANGHAF - may be delisted
+2025-10-21 23:25:29,549 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for FSBzti9sDXnKWCf3ZExvKUpcAHoVketz43oQRB1Bpump
+2025-10-21 23:25:29,549 - passive_learning - WARNING - ⚠️ No data for THEN - may be delisted
+2025-10-21 23:25:29,679 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for aXkKTeRE27fydDkAt1FCeu9hgVAEmf5Qa6sgKLxpump
+2025-10-21 23:25:29,679 - passive_learning - WARNING - ⚠️ No data for Ai Pranks - may be delisted
+2025-10-21 23:25:29,870 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for Aa6qKDbEPEp94fdSBtPaqUhyacsqhSDkFvAZHCDtpump
+2025-10-21 23:25:29,870 - passive_learning - WARNING - ⚠️ No data for RC69000 - may be delisted
+2025-10-21 23:25:30,402 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 7kKCX5Debhj8FVBrbfrUNgZjpaLxcgxx7zJfmohkpump
+2025-10-21 23:25:30,805 - passive_learning - WARNING - ⚠️ No data for WWAI - may be delisted
+2025-10-21 23:25:30,849 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Honey Badger: MC=$156,364, Liquidity=$51,606
+2025-10-21 23:25:30,849 - chart_analyzer - INFO - 🔍 Starting chart analysis for FfFpAvkqFrx3t6TotcNRUfEEWzYPgjB3pQAk8bEQpump
+2025-10-21 23:25:30,850 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for ₳ɄĐłØ•ⱤØ₮: MC=$69,775, Liquidity=$30,482
+2025-10-21 23:25:30,850 - token_monitoring_manager - INFO - 💰 AUDIOROT: -30.7% ROI ($0.00006977) | MC: $69,775
+2025-10-21 23:25:30,850 - chart_analyzer - INFO - 🔍 Starting chart analysis for DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump
+2025-10-21 23:25:30,978 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for FJnUYrGfdb9386ybtwjUt3i63c3KxYBANeg2iionpump
+2025-10-21 23:25:30,980 - passive_learning - WARNING - ⚠️ No data for BLOP - may be delisted
+2025-10-21 23:25:31,100 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for FrqdvLWecbHdr9rmAmeMN1eatf91HFRLn2o4hW7Lpump
+2025-10-21 23:25:31,101 - passive_learning - WARNING - ⚠️ No data for Network - may be delisted
+2025-10-21 23:25:31,254 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for jwKjwEQPqzyvg3HJYHofp9ArNEiwrB4q9ALozTwpump
+2025-10-21 23:25:31,254 - passive_learning - WARNING - ⚠️ No data for LIONESS - may be delisted
+2025-10-21 23:25:31,304 - chart_analyzer - INFO - Retrieved price history for DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump: 4 data points
+2025-10-21 23:25:31,304 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=-0.000003, peak_distance=13.5%, h1_change=3.9%, entry_signal=GOOD_MOMENTUM
+2025-10-21 23:25:31,304 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2025-10-21 23:25:31,304 - chart_analyzer - INFO - 📊 Trend Score: 0 (direction=neutral, stage=birth)
+2025-10-21 23:25:31,304 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, birth stage, score=0
+2025-10-21 23:25:31,310 - chart_analyzer - INFO - Retrieved price history for FfFpAvkqFrx3t6TotcNRUfEEWzYPgjB3pQAk8bEQpump: 4 data points
+2025-10-21 23:25:31,311 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000034, peak_distance=5.9%, h1_change=-5.9%, entry_signal=NEUTRAL
+2025-10-21 23:25:31,311 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2025-10-21 23:25:31,311 - chart_analyzer - INFO - 📊 Trend Score: 1 (direction=neutral, stage=growth)
+2025-10-21 23:25:31,311 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, growth stage, score=1
+2025-10-21 23:25:31,390 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 5VadVvgt42u5ibd4rqAfJhhquEkiLphLfvCS2p1Npump
+2025-10-21 23:25:31,391 - passive_learning - WARNING - ⚠️ No data for Network - may be delisted
+2025-10-21 23:25:31,592 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for Dc2mot4v1rZn6r9taoc2Mmqi3LM1h8eUbHtkQ1Xupump
+2025-10-21 23:25:31,592 - passive_learning - WARNING - ⚠️ No data for Network - may be delisted
+2025-10-21 23:25:31,753 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for EGwGdBehk6HyewDgaM93btUM7tTPXhi6yEYXiiUtpump
+2025-10-21 23:25:31,753 - passive_learning - WARNING - ⚠️ No data for CWO - may be delisted
+2025-10-21 23:25:31,912 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for CU7kipdz12vgsVDDHMRKJxahiGhaXQDHLvSNJJoTpump
+2025-10-21 23:25:31,912 - passive_learning - WARNING - ⚠️ No data for 🟩⬜️ - may be delisted
+2025-10-21 23:25:32,066 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 9JGMKyofuetkbmR8yEP6E84dwLEfHeu78m4abjUYpump
+2025-10-21 23:25:32,066 - passive_learning - WARNING - ⚠️ No data for 🧃  - may be delisted
+2025-10-21 23:25:32,247 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 2Pfg5efNnJ75PWhm6Qzt83sLC5axGybygTnCfCeTZSu1
+2025-10-21 23:25:32,247 - passive_learning - WARNING - ⚠️ No data for 索拉娜 - may be delisted
+2025-10-21 23:25:32,400 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 5CPAzNCNyvR3Bd4veZQaDkQSYXkycKpKVeRxPSdN4444
+2025-10-21 23:25:32,400 - passive_learning - WARNING - ⚠️ No data for GNG - may be delisted
+2025-10-21 23:25:32,522 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for EuXmwrSj6rAPMwqdG7tM3wrJWwvS9yvxQNo2uHj2pump
+2025-10-21 23:25:32,522 - passive_learning - WARNING - ⚠️ No data for Cockroach - may be delisted
+2025-10-21 23:25:32,647 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for CxdydZZjuFcy3f5jaVeaLfAGTbAUou5twrEmfEcQpump
+2025-10-21 23:25:32,647 - passive_learning - WARNING - ⚠️ No data for BSTRG - may be delisted
+2025-10-21 23:25:32,809 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for F48Acd96WcCXqPx9pcdokj48gqbzxbTSprE6SqHCpump
+2025-10-21 23:25:32,810 - passive_learning - WARNING - ⚠️ No data for DOG - may be delisted
+2025-10-21 23:25:32,971 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 8AESNJfezYdKTVz5Ns2ooqC9bHPP2FiH6X4NVGdcpump
+2025-10-21 23:25:32,971 - passive_learning - WARNING - ⚠️ No data for MRBOOM - may be delisted
+2025-10-21 23:25:33,161 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 7MiLCuSZfLoTAK7S7CztrLV75kC3rfJULEmDNUx5pump
+2025-10-21 23:25:33,161 - passive_learning - WARNING - ⚠️ No data for Starecat - may be delisted
+2025-10-21 23:25:33,337 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 8SAwv8EKMKaKnupTsYjoQdgBuWxJdo3ouA178UU7pump
+2025-10-21 23:25:33,337 - passive_learning - WARNING - ⚠️ No data for CATALYST - may be delisted
+2025-10-21 23:25:33,504 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for EwQhHAuCqV4Xv5EAPzR9whmkUVEaiK7ECKid81LBpump
+2025-10-21 23:25:33,504 - passive_learning - WARNING - ⚠️ No data for DUMMY - may be delisted
+2025-10-21 23:25:33,657 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for AoZG2ytNJAn96gpvg2Y98kSkYXUx92ZkYaZo2QjSpump
+2025-10-21 23:25:33,657 - passive_learning - WARNING - ⚠️ No data for HIDE - may be delisted
+2025-10-21 23:25:33,820 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for L83XypGrVdHhQix36jyFMkQt3JWAAJTsKqzWpCVbonk
+2025-10-21 23:25:33,820 - passive_learning - WARNING - ⚠️ No data for SOLNYT - may be delisted
+2025-10-21 23:25:33,996 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for HYnsveQmKoG3qPhWypcgx938widsvJ9BECd9xzmKpump
+2025-10-21 23:25:33,996 - passive_learning - WARNING - ⚠️ No data for ENTRO - may be delisted
+2025-10-21 23:25:34,168 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for A1TqaYkwDChbBJp1fLmCB7Vvsow86TgL5Y26f241pump
+2025-10-21 23:25:34,168 - passive_learning - WARNING - ⚠️ No data for iChain - may be delisted
+2025-10-21 23:25:34,333 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 7C142oHXVpZqmgCMbmEPrFtgJzTuMv3Tm8TScUZkpump
+2025-10-21 23:25:34,334 - passive_learning - WARNING - ⚠️ No data for SaoNaNa - may be delisted
+2025-10-21 23:25:34,486 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for Cmuxx149C1apSouJfbABzzihbECg85FqWAGSTcSwpump
+2025-10-21 23:25:34,486 - passive_learning - WARNING - ⚠️ No data for AnnaWiz - may be delisted
+2025-10-21 23:25:34,651 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for HE9yPQuX2QbSLhtzrZW1YyCApgvqAVhVnLnmRDjXpump
+2025-10-21 23:25:34,651 - passive_learning - WARNING - ⚠️ No data for FARTCHAN - may be delisted
+2025-10-21 23:25:34,811 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 4REFYBLzsMvWbZoS8n6px4TQX93uU3i7fryWX1JovVUx
+2025-10-21 23:25:34,811 - passive_learning - WARNING - ⚠️ No data for SOY - may be delisted
+2025-10-21 23:25:34,982 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 48tGn2aFPphLbdm1CKMVp4N6EviWrNob98BvTpHVpump
+2025-10-21 23:25:34,982 - passive_learning - WARNING - ⚠️ No data for BUSH - may be delisted
+2025-10-21 23:25:35,143 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 2xaSikgyzzRmE3XFHrLXE4MeJcs2bgDVps8JF39Epump
+2025-10-21 23:25:35,143 - passive_learning - WARNING - ⚠️ No data for soramark - may be delisted
+2025-10-21 23:25:35,313 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for AwtRSWdb1J6Xg2o8qV3VS3dTn6Vfqe9e9nDn7H2fpump
+2025-10-21 23:25:35,314 - passive_learning - WARNING - ⚠️ No data for 梗 - may be delisted
+2025-10-21 23:25:35,464 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for B8wqBNmJMrb3So7pW1HPT6uCzYspyrvYF57qG3AuWD89
+2025-10-21 23:25:35,464 - passive_learning - WARNING - ⚠️ No data for 梭拉拿 - may be delisted
+2025-10-21 23:25:35,631 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for UGsLL4Uw8EapYj4UytQQA6XVGRvf6a9Q4yCrFjngame
+2025-10-21 23:25:35,632 - passive_learning - WARNING - ⚠️ No data for GCITIES - may be delisted
+2025-10-21 23:25:35,820 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for AUUu7yuTkwq46jLmZJQC9DbuAYWKvmwmpTUq6VLMpump
+2025-10-21 23:25:35,820 - passive_learning - WARNING - ⚠️ No data for $SPACE - may be delisted
+2025-10-21 23:25:35,953 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 1c83hJxwNjxJvCCk32CQr4LGs3cxtGUqtYtbVsApump
+2025-10-21 23:25:35,953 - passive_learning - WARNING - ⚠️ No data for Liminal  - may be delisted
+2025-10-21 23:25:36,085 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 6WUbAGBQd51XFQ3gagp3vJRsaz2Euo4PsE7uYvTLpump
+2025-10-21 23:25:36,086 - passive_learning - WARNING - ⚠️ No data for UNBROKEN - may be delisted
+2025-10-21 23:25:36,271 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 6P5PncNBnuSAkseoMzhbJRZT8dhzD1o1THKp3Pxgpump
+2025-10-21 23:25:36,271 - passive_learning - WARNING - ⚠️ No data for ChainSOL  - may be delisted
+2025-10-21 23:25:36,391 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for D7fdJwFg9Ykf4tL9GgiSAugxvbEXcFZRhJ4FEgr5pump
+2025-10-21 23:25:36,391 - passive_learning - WARNING - ⚠️ No data for penny - may be delisted
+2025-10-21 23:25:36,513 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 7hp5A95LczMgJMfNa5yRj7gLBe9zgrtqmFNd7JFxpump
+2025-10-21 23:25:36,514 - passive_learning - WARNING - ⚠️ No data for catjpg - may be delisted
+2025-10-21 23:25:36,674 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for y88XfoCrJ6nC3A1nBXZLuUFAVwBcEccH7nBUZrvgame
+2025-10-21 23:25:36,674 - passive_learning - WARNING - ⚠️ No data for GFARTCOIN - may be delisted
+2025-10-21 23:25:36,855 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 9tvEVW7iZXavXdLyEfgJpaHDDFw5tCxgmHhEXrCpump
+2025-10-21 23:25:36,856 - passive_learning - WARNING - ⚠️ No data for whale - may be delisted
+2025-10-21 23:25:37,029 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for CcsowtrUM7zibehfUWjApKwmWMAvfJhRjydMKDfuPumP
+2025-10-21 23:25:37,029 - passive_learning - WARNING - ⚠️ No data for GAYER - may be delisted
+2025-10-21 23:25:37,185 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for S5HCZCtRjnSvnfubiaNEsCLU9Dw9gcFLx4uF4Dypump
+2025-10-21 23:25:37,186 - passive_learning - WARNING - ⚠️ No data for RABBIT - may be delisted
+2025-10-21 23:25:37,341 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 8iJhFLFq2SHhZBGKpKK2DfsSaJ62JZRn18dmX3sbpump
+2025-10-21 23:25:37,342 - passive_learning - WARNING - ⚠️ No data for SeriousCat - may be delisted
+2025-10-21 23:25:37,498 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 5HAkLkYn6nacfABweRmWpFyzHqXxNmBm7RpuoppEpump
+2025-10-21 23:25:37,498 - passive_learning - WARNING - ⚠️ No data for dweer - may be delisted
+2025-10-21 23:25:37,656 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump
+2025-10-21 23:25:37,657 - passive_learning - WARNING - ⚠️ No data for COBIE - may be delisted
+2025-10-21 23:25:37,814 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX
+2025-10-21 23:25:37,814 - passive_learning - WARNING - ⚠️ No data for CLOUD - may be delisted
+2025-10-21 23:25:37,944 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 5ugBNjGZXo6knAnRqk5k8JjRkJznepXzpoqw7LbqWXyN
+2025-10-21 23:25:37,944 - passive_learning - WARNING - ⚠️ No data for Silverbug - may be delisted
+2025-10-21 23:25:38,077 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for EmJwpYmoqswzJpwFpgGaeP1duSD7gnLHiJM2DAJ3pump
+2025-10-21 23:25:38,078 - passive_learning - WARNING - ⚠️ No data for CAPY - may be delisted
+2025-10-21 23:25:38,128 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump
+2025-10-21 23:25:38,128 - passive_learning - WARNING - ⚠️ No data for AUDIOROT - may be delisted
+2025-10-21 23:25:38,276 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for FdjFHiaxMmZkAcaLYcPTrDW4XtGARHcuW9fDJrKWpump
+2025-10-21 23:25:38,276 - passive_learning - WARNING - ⚠️ No data for pivot - may be delisted
+2025-10-21 23:25:38,276 - passive_learning - INFO - 🎓 Currently learning from 135 tokens

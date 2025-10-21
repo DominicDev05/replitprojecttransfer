@@ -1,0 +1,16 @@
+{
+  "DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump_sell": {
+    "timestamp": 1761089322.700992,
+    "token_address": "DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump",
+    "token_name": "\u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae",
+    "signal_type": "sell",
+    "process_id": 13207,
+    "content_hash": "a20f6d00c9ee3dbc",
+    "metadata": {
+      "token_name": "\u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae",
+      "roi_percent": -41.46542643054479,
+      "reason": "Major Drawdown: 41.5% from peak",
+      "monitoring_hours": 0.9703566637304094
+    }
+  }
+}

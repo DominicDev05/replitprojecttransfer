@@ -261,17 +261,17 @@
     }
   },
   "DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump_sell": {
-    "timestamp": 1761078033.9791257,
+    "timestamp": 1761089322.700992,
     "token_address": "DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump",
     "token_name": "\u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae",
     "signal_type": "sell",
-    "process_id": 5332,
-    "content_hash": "4d8cb53953eeba67",
+    "process_id": 13207,
+    "content_hash": "a20f6d00c9ee3dbc",
     "metadata": {
       "token_name": "\u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae",
-      "roi_percent": -34.12757269023702,
-      "reason": "Major Drawdown: 35.9% from peak",
-      "monitoring_hours": 0.5174438873264524
+      "roi_percent": -41.46542643054479,
+      "reason": "Major Drawdown: 41.5% from peak",
+      "monitoring_hours": 0.9703566637304094
     }
   },
   "FfFpAvkqFrx3t6TotcNRUfEEWzYPgjB3pQAk8bEQpump_take_profit_100%": {

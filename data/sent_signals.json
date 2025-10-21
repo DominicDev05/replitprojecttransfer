@@ -261,5 +261,18 @@
       "ai_confidence": 55.0,
       "signal_category": "LEARNING_SIGNAL"
     }
+  },
+  "DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump_sell": {
+    "timestamp": 1761089322.6998746,
+    "ttl": 3600,
+    "token_address": "DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "\u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae",
+      "roi_percent": -41.46542643054479,
+      "reason": "Major Drawdown: 41.5% from peak",
+      "monitoring_hours": 0.9703566637304094
+    }
   }
 }

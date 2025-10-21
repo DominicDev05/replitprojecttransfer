@@ -9155,5 +9155,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS"
+  },
+  {
+    "timestamp": 1761089321.623917,
+    "token_address": "DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump",
+    "token_symbol": "AUDIOROT",
+    "token_name": "\u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae",
+    "entry_market_cap": 100626,
+    "entry_liquidity": 36715,
+    "social_score": 70,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -41.46542643054479,
+    "learning_roi": -41.46542643054479,
+    "max_roi": 0.06459563134776301,
+    "hours_held": 0.9703468360503514,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "Clear loss: -41.5%",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "major_drawdown"
   }
 ]
