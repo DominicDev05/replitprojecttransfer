@@ -76,7 +76,7 @@ def log_telegram_send(
     telegram_response: Optional[dict] = None
 ):
     """
-    Log Telegram send attempt (success or failure).
+    Log Telegram send attempt (success or failure) to ALL 3 layers independently.
     This captures the actual Telegram API interaction.
     
     Args:
@@ -98,10 +98,51 @@ def log_telegram_send(
         "telegram_response": telegram_response
     }
     
+    # Layer 1 & 2: Console + File
     try:
         signal_logger.info(json.dumps(record, ensure_ascii=False))
     except Exception as e:
-        logging.error(f"❌ CRITICAL: Failed to log Telegram send: {e}")
+        logging.error(f"❌ CRITICAL: Failed to log Telegram send to file: {e}")
+    
+    # Layer 3: Database (independent write, survives even if business transaction fails)
+    try:
+        from models import app, db, TelegramAuditLog
+        import os
+        
+        with app.app_context():
+            # Extract token info from message if possible
+            token_name = None
+            token_symbol = None
+            if "🪙" in message_text:
+                try:
+                    token_line = message_text.split("🪙")[1].split("\n")[0].strip()
+                    parts = token_line.split("($")
+                    if len(parts) == 2:
+                        token_name = parts[0].strip()
+                        token_symbol = parts[1].rstrip(")")
+                except:
+                    pass
+            
+            audit_log = TelegramAuditLog(
+                message_type=signal_type,
+                channel_id=os.environ.get("TELEGRAM_CHANNEL_ID", "UNKNOWN"),
+                message_text=message_text,
+                message_length=len(message_text) if message_text else 0,
+                token_address=address if address != "UNKNOWN" else None,
+                token_name=token_name,
+                token_symbol=token_symbol,
+                status_code=200 if success else 500,
+                success=success,
+                error_message=error,
+                telegram_response=json.dumps(telegram_response) if telegram_response else None
+            )
+            
+            db.session.add(audit_log)
+            db.session.commit()
+            
+    except Exception as db_error:
+        # Database write failure is NOT fatal - file logging still succeeded
+        logging.error(f"⚠️ Failed to write Telegram send to database (file log still captured): {db_error}")
 
 
 def log_database_operation(

@@ -1440,5 +1440,19 @@
     "pattern_match_count": 1508,
     "historical_win_rate": 0.0610079575596817,
     "datetime": "2025-10-21 22:52:09"
+  },
+  {
+    "token_name": "fastcoin",
+    "token_address": "Cg2CaZMZzNz11mK8SRNBcmMip6hdErZnF4h9ssKApump",
+    "timestamp": 1761087976.0462298,
+    "ai_confidence": 37.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 104675.59436134183,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on fastcoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+    "pattern_match_count": 1509,
+    "historical_win_rate": 0.061630218687872766,
+    "datetime": "2025-10-21 23:06:16"
   }
 ]

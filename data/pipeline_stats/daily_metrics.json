@@ -2409,13 +2409,13 @@
   },
   "2025-10-21": {
     "date": "2025-10-21",
-    "total_decisions": 76,
+    "total_decisions": 77,
     "high_confidence_bullish": 0,
-    "learning_signals": 76,
-    "avg_ai_confidence": 49.53947368421053,
-    "avg_conviction_score": 4.434210526315789,
-    "confidence_sum": 3765.0,
-    "conviction_sum": 337,
+    "learning_signals": 77,
+    "avg_ai_confidence": 49.37662337662338,
+    "avg_conviction_score": 4.415584415584416,
+    "confidence_sum": 3802.0,
+    "conviction_sum": 340,
     "tokens_processed": [
       "Ballsackcoin",
       "Ballsackcoin",
@@ -2492,7 +2492,8 @@
       "TOP3",
       "TOP3",
       "Ballsackcoin",
-      "Silverbug"
+      "Silverbug",
+      "fastcoin"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

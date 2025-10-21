@@ -848,5 +848,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-10-21T23:06:16.122158",
+    "token_name": "fastcoin",
+    "token_symbol": "fastcoin",
+    "token_address": "Cg2CaZMZzNz11mK8SRNBcmMip6hdErZnF4h9ssKApump",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "confidence_percentage": 37.0,
+    "market_cap_at_signal": 104675.59436134183,
+    "liquidity_at_signal": 43735.48,
+    "volume_5min_at_signal": 6936.0,
+    "volume_24h_at_signal": 29869.74,
+    "price_at_signal": 0.0001022,
+    "age_hours_at_signal": 0.18702277916666668,
+    "social_score": 70,
+    "tweet_count": 19,
+    "unique_users": 16,
+    "avg_engagement": 4.0,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]
