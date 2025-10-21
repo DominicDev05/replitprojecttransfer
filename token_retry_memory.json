@@ -5440,14 +5440,18 @@
   },
   "CJ7ZiTNhXhQ7FMAtyvvH8rXtG8k7opVnYMVwDmAUaYLd": {
     "token_name": "\u8682\u8681\u96c6\u56e2\u2604\ufe0f",
-    "attempts": 1,
-    "last_attempt_time": 1761088522.0628731,
+    "attempts": 2,
+    "last_attempt_time": 1761089493.6446877,
     "first_attempt_time": 1761088522.0628731,
-    "last_rejection_reason": "5min volume spike 284.5x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 149.2x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1761088522.0628731,
         "reason": "5min volume spike 284.5x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761089493.6446877,
+        "reason": "5min volume spike 149.2x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -5555,6 +5559,48 @@
       {
         "time": 1761089300.7864177,
         "reason": "5min volume spike 52.8x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "4AEwhEGyh8zmhbKDrwDtU2xd9JfkKJhsbCzPQeCFUjnx": {
+    "token_name": "\ud83c\udf4f \ud83c\udf4f \ud83c\udf4f",
+    "attempts": 1,
+    "last_attempt_time": 1761089493.5430002,
+    "first_attempt_time": 1761089493.5430002,
+    "last_rejection_reason": "5min volume spike 378.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761089493.5430002,
+        "reason": "5min volume spike 378.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "upVHhZtbv3Zf8dRLj2X2ergf4gsDggFXhUaxBFnUK49": {
+    "token_name": "Block Stranding",
+    "attempts": 1,
+    "last_attempt_time": 1761089493.6076264,
+    "first_attempt_time": 1761089493.6076264,
+    "last_rejection_reason": "5min volume spike 806.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761089493.6076264,
+        "reason": "5min volume spike 806.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "HsTdqU937x29AXtd4FKYocbmS6XvoqFyN8n82Ka9JGRe": {
+    "token_name": "Kaanch Network.",
+    "attempts": 4,
+    "last_attempt_time": 1761089501.29152,
+    "first_attempt_time": 1761089501.29152,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 49.8x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 49.8x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1761089501.29152,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 49.8x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
       }
     ]
   }
