@@ -1615,5 +1615,98 @@
         "permanent": true
       }
     ]
+  },
+  "8sdoDhTBQPN68vqb3Rhpgj2NfVFf8GbPv4axtcEUYojo": {
+    "token_name": "SpaceX.Al",
+    "attempts": 4,
+    "last_attempt_time": 1761067790.9098532,
+    "first_attempt_time": 1761067790.9098532,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 307.9x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 307.9x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1761067790.9098532,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 307.9x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "BLvEEeTcw2hLqyGz1FHr2Uy3iDh49yUdScBk2yhYB777": {
+    "token_name": "ChatGPT Atlas",
+    "attempts": 4,
+    "last_attempt_time": 1761067798.345247,
+    "first_attempt_time": 1761067798.345247,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 80.9x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 80.9x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1761067798.345247,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 80.9x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "53k9AizDU3Cxxtvnqtn85CsPqDqgxcpnPFMceCFsbonk": {
+    "token_name": "Vanguard",
+    "attempts": 4,
+    "last_attempt_time": 1761067798.9821477,
+    "first_attempt_time": 1761067798.9821477,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 68.7x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 68.7x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1761067798.9821477,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 68.7x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "6KKF1GK6mdGjmHug1y6CiwphRcQdag2uR2Vs83hN4444": {
+    "token_name": "\u6211\u4eec\u56de\u6765\u4e86",
+    "attempts": 4,
+    "last_attempt_time": 1761067799.5637927,
+    "first_attempt_time": 1761067799.5637927,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 89.2x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 89.2x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1761067799.5637927,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 89.2x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "2CSSB6SNxC36XFN7e5kTr72AUt1XFomAesBAEAerz777": {
+    "token_name": "Just Imagine...",
+    "attempts": 1,
+    "last_attempt_time": 1761067800.1989393,
+    "first_attempt_time": 1761067800.1989393,
+    "last_rejection_reason": "Insufficient market cap: $0.00",
+    "rejection_history": [
+      {
+        "time": 1761067800.1989393,
+        "reason": "Insufficient market cap: $0.00"
+      }
+    ]
+  },
+  "43qq1y4XRskXmstWkG3YHoj8xXHCdHwDhC9cYLMP1777": {
+    "token_name": "ADLOWS",
+    "attempts": 4,
+    "last_attempt_time": 1761067800.7866735,
+    "first_attempt_time": 1761067800.7866735,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 78.1x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 78.1x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1761067800.7866735,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 78.1x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
   }
 }
