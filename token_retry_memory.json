@@ -5102,14 +5102,18 @@
   },
   "EGxMbRoD3Kgr3sRQr6DByNQW815URFShf95cqWXiWi6F": {
     "token_name": "dm.fun",
-    "attempts": 1,
-    "last_attempt_time": 1761087110.2315307,
+    "attempts": 2,
+    "last_attempt_time": 1761088157.2448978,
     "first_attempt_time": 1761087110.2315307,
-    "last_rejection_reason": "5min volume spike 228.2x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 198.9x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1761087110.2315307,
         "reason": "5min volume spike 228.2x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761088157.2448978,
+        "reason": "5min volume spike 198.9x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -5262,6 +5266,90 @@
       {
         "time": 1761087971.146664,
         "reason": "5min volume spike 57.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "WfjfPoNRK1ARYcZJ7JcTPu3ioaXMQ7gbLrSHJxpJihD": {
+    "token_name": "RZTO.IO",
+    "attempts": 1,
+    "last_attempt_time": 1761088157.1579883,
+    "first_attempt_time": 1761088157.1579883,
+    "last_rejection_reason": "5min volume spike 481.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761088157.1579883,
+        "reason": "5min volume spike 481.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "E2QMAE3fQsAyTmtXVRRYxe6vu3Dbj86WBeVBKams4xPE": {
+    "token_name": "Actually Useless",
+    "attempts": 1,
+    "last_attempt_time": 1761088157.1997263,
+    "first_attempt_time": 1761088157.1997263,
+    "last_rejection_reason": "5min volume spike 446.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761088157.1997263,
+        "reason": "5min volume spike 446.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "6JhjZ9gnJKacrcNdv3medLrSWtMrMvhFeSBryL3fpump": {
+    "token_name": "Buried deep",
+    "attempts": 1,
+    "last_attempt_time": 1761088157.302933,
+    "first_attempt_time": 1761088157.302933,
+    "last_rejection_reason": "5min volume spike 87.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761088157.302933,
+        "reason": "5min volume spike 87.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "fYE5ovVFaGeXygJTBXx728PjnWqcqbcVNYd9qRSdaos": {
+    "token_name": "RWA.xyz",
+    "attempts": 1,
+    "last_attempt_time": 1761088157.3884103,
+    "first_attempt_time": 1761088157.3884103,
+    "last_rejection_reason": "5min volume spike 55.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761088157.3884103,
+        "reason": "5min volume spike 55.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "B71uN6Mxk2XeChVBm6T15UM4euvfHsd1QmpfKTMjmJQx": {
+    "token_name": "SpaceX*",
+    "attempts": 4,
+    "last_attempt_time": 1761088158.6814282,
+    "first_attempt_time": 1761088158.6814282,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 438.7x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 438.7x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1761088158.6814282,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 438.7x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "5xQz3indrZNw6Jujyms11p1wECnuUy5AsEg5xY7LcLF3": {
+    "token_name": "\u7537\u6a21",
+    "attempts": 4,
+    "last_attempt_time": 1761088159.2693894,
+    "first_attempt_time": 1761088159.2693894,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 94.0x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 94.0x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1761088159.2693894,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 94.0x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
       }
     ]
   }

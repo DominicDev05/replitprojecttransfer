@@ -142,6 +142,13 @@ def log_telegram_send(
             
     except Exception as db_error:
         # Database write failure is NOT fatal - file logging still succeeded
+        # CRITICAL: Must rollback to prevent PendingRollbackError on next DB operation
+        try:
+            from models import app, db
+            with app.app_context():
+                db.session.rollback()
+        except Exception as rollback_error:
+            logging.error(f"⚠️ Failed to rollback session after DB write failure: {rollback_error}")
         logging.error(f"⚠️ Failed to write Telegram send to database (file log still captured): {db_error}")
 
 
