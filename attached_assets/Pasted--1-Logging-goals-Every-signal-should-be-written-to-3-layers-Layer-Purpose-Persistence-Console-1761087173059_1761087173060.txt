@@ -1,0 +1,136 @@
+🧩 1️⃣ Logging goals
+
+Every signal should be written to 3 layers:
+
+Layer	Purpose	Persistence
+Console logger	Real-time debug (stdout)	ephemeral
+File logger (signals.log)	Forensic audit, local backup	persistent
+Database (SignalHistory)	Queryable analytics	persistent
+
+If any of the 3 fails, the others still keep the record.
+
+⚙️ 2️⃣ Implementation Plan
+A. Create a unified log_signal() helper
+
+Add this at utils/logger.py:
+
+import json
+import logging
+from datetime import datetime
+from pathlib import Path
+
+# Configure global signal logger once
+signal_log_path = Path("/var/log/coin_catcher/signals.log")
+signal_log_path.parent.mkdir(parents=True, exist_ok=True)
+
+signal_logger = logging.getLogger("signal_logger")
+signal_logger.setLevel(logging.INFO)
+
+# File handler (append mode)
+file_handler = logging.FileHandler(signal_log_path, mode="a", encoding="utf-8")
+file_handler.setFormatter(logging.Formatter("%(message)s"))
+signal_logger.addHandler(file_handler)
+
+# Optional: also stream to stdout for realtime visibility
+console_handler = logging.StreamHandler()
+console_handler.setFormatter(logging.Formatter("%(message)s"))
+signal_logger.addHandler(console_handler)
+
+
+def log_signal(address: str, signal_type: str, session_id: str, payload: dict):
+    """Record a signal event to file + console (atomic and always safe)."""
+    record = {
+        "timestamp": datetime.utcnow().isoformat(),
+        "token_address": address,
+        "signal_type": signal_type,
+        "monitoring_session_id": session_id,
+        "payload": payload,
+    }
+    # Always JSON line
+    signal_logger.info(json.dumps(record, ensure_ascii=False))
+
+
+Now every signal event (buy, tp, sell, etc.) will appear both in the console and signals.log as a JSON line, e.g.:
+
+{"timestamp": "2025-10-22T17:35:42.031Z", "token_address": "AGJTeQi...", "signal_type": "SELL", "monitoring_session_id": "aa2e3...", "payload": {"reason": "stop loss"}}
+
+B. Call log_signal() everywhere a signal is generated
+
+Example inside _send_sell_signal():
+
+async def _send_sell_signal(self, state, reason):
+    payload = {"reason": reason, "mc": state.market_cap, "liq": state.liquidity}
+    
+    # 1. Telegram send
+    await signal_bus.send_full_exit(state.address, reason)
+    
+    # 2. DB record (with retry)
+    record_signal_sent(db, SignalHistory, state.address, 'SELL', state.monitoring_session_id, payload)
+    
+    # 3. Local file log (independent of DB)
+    log_signal(state.address, 'SELL', state.monitoring_session_id, payload)
+    
+    # 4. Stop monitoring
+    state.should_stop_monitoring = True
+    state.status = MonitoringStatus.STOPPED
+    self.manager.active_monitors.pop(state.address, None)
+    manager.state_manager.save_state(state)
+
+
+Do this for every _send_buy_signal(), _send_tp_signal(), _send_stop_signal(), etc.
+
+C. Add fallback in record_signal_sent()
+
+If DB commit fails, still log to file (so you never lose data):
+
+def record_signal_sent(...):
+    try:
+        # normal DB insert logic
+        ...
+    except Exception as e:
+        logger.error("DB write failed for %s %s: %s", address, signal_type, e)
+        log_signal(address, signal_type, session_id, {"error": str(e), **payload})
+        raise
+
+📊 3️⃣ Resulting Log System Overview
+
+Location: /var/log/coin_catcher/signals.log
+
+Format: One JSON per line (easy to grep, parse, or import into pandas)
+
+Size control: Rotate weekly with logrotate or Python RotatingFileHandler
+
+Example rotation config (Linux)
+
+/etc/logrotate.d/coin_catcher
+
+/var/log/coin_catcher/signals.log {
+    weekly
+    rotate 12
+    compress
+    missingok
+    notifempty
+    copytruncate
+}
+
+🧠 4️⃣ Optional — Add a daily verification script
+
+A small script can cross-check the signals.log and the DB each night:
+
+import json
+from pathlib import Path
+from database import db, SignalHistory
+
+log_path = Path("/var/log/coin_catcher/signals.log")
+
+def reconcile():
+    with log_path.open() as f:
+        for line in f:
+            data = json.loads(line)
+            exists = SignalHistory.query.filter_by(
+                token_address=data["token_address"],
+                signal_type=data["signal_type"],
+                monitoring_session_id=data["monitoring_session_id"]
+            ).first()
+            if not exists:
+                print("⚠️ Missing in DB:", data)

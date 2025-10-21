@@ -25,130 +25,219 @@ from market_correlation_detector import market_correlation_detector
 logger = logging.getLogger(__name__)
 
 # 🔒 DATABASE-BACKED SIGNAL TRACKING (Restart-Proof)
-def check_signal_already_sent(token_address: str, signal_type: str) -> bool:
+def check_signal_already_sent(token_address: str, signal_type: str, session_id: str = None) -> bool:
     """
     Check if a signal was already sent for this token (survives restarts).
     Returns True if duplicate, False if safe to send.
+    
+    FAIL-CLOSED: On database errors, returns True (blocks signal) to prevent duplicates.
+    SESSION + HISTORICAL AWARE: Checks both current session AND all historical sessions.
     """
     try:
         from models import app, db, SignalHistory
         with app.app_context():
-            # Check if this exact signal type was already sent
-            existing = SignalHistory.query.filter_by(
+            # Fast path: Check current session first
+            if session_id:
+                session_signal = SignalHistory.query.filter_by(
+                    token_address=token_address,
+                    signal_type=signal_type,
+                    monitoring_session_id=session_id
+                ).first()
+                
+                if session_signal:
+                    time_since = (datetime.utcnow() - session_signal.signal_timestamp).total_seconds()
+                    logger.warning(f"🚫 DUPLICATE BLOCKED (CURRENT SESSION): {signal_type} for {token_address[:8]}... sent {time_since:.0f}s ago")
+                    return True
+            
+            # Safety net: Check ALL historical sessions
+            any_signal = SignalHistory.query.filter_by(
                 token_address=token_address,
                 signal_type=signal_type
             ).first()
             
-            if existing:
-                time_since = (datetime.utcnow() - existing.signal_timestamp).total_seconds()
-                logger.warning(f"🚫 DUPLICATE BLOCKED: {signal_type} for {token_address[:8]}... already sent {time_since:.0f}s ago")
+            if any_signal:
+                time_since = (datetime.utcnow() - any_signal.signal_timestamp).total_seconds()
+                session_info = f" (session: {any_signal.monitoring_session_id[:8]}...)" if any_signal.monitoring_session_id else ""
+                logger.warning(f"🚫 DUPLICATE BLOCKED (HISTORICAL): {signal_type} for {token_address[:8]}... sent {time_since:.0f}s ago{session_info}")
                 return True
+            
             return False
     except Exception as e:
         logger.error(f"❌ Error checking signal history: {e}")
-        return False  # On error, allow (fail-open)
+        # FAIL-CLOSED: On database error, block signal to prevent duplicates
+        logger.warning(f"⚠️ FAIL-CLOSED: Blocking {signal_type} for {token_address[:8]}... due to DB error")
+        return True
 
 def check_monitoring_should_stop(token_address: str, session_id: str = None, session_start_time: datetime = None) -> tuple:
     """
     Check database to see if monitoring should be stopped for this token.
     Returns tuple: (should_stop: bool, reason: StopReason)
     
-    Session-aware: Only considers signals from current session or after session start time.
-    This prevents stale signals from previous sessions triggering premature stops.
+    CRITICAL SAFETY NET: Checks BOTH current session AND all historical sessions.
+    This prevents monitoring restart bugs where new sessions lose context of prior exits.
     """
     try:
         from models import app, db, SignalHistory
         with app.app_context():
-            # Build base query filters
-            base_filters = [SignalHistory.token_address == token_address]
-            
-            # Session-aware filtering: only check signals from this session or after session start
-            if session_id:
-                # Prefer session_id match (most precise)
-                base_filters.append(SignalHistory.monitoring_session_id == session_id)
-            elif session_start_time:
-                # Fallback to timestamp check if session_id not available
-                base_filters.append(SignalHistory.signal_timestamp >= session_start_time)
-            
-            # Check if SELL signal was sent in this session
-            sell_signal = SignalHistory.query.filter(
-                *base_filters,
-                SignalHistory.signal_type == 'SELL'
+            # SAFETY NET: Check for ANY historical SELL signal across ALL sessions
+            any_sell = SignalHistory.query.filter_by(
+                token_address=token_address,
+                signal_type='SELL'
             ).first()
             
-            if sell_signal:
-                logger.info(f"🛑 SESSION STOP: {token_address[:8]}... - SELL signal sent in current session")
+            if any_sell:
+                session_info = f" (session: {any_sell.monitoring_session_id[:8]}...)" if any_sell.monitoring_session_id else ""
+                logger.warning(f"🛑 HISTORICAL STOP: {token_address[:8]}... - SELL signal found{session_info}")
                 return True, StopReason.SELL_SIGNAL
             
-            # Check if 3 TP signals were sent in this session
-            tp_count = SignalHistory.query.filter(
-                *base_filters,
+            # SAFETY NET: Check for 3+ TP signals across ALL sessions
+            total_tp_count = SignalHistory.query.filter(
+                SignalHistory.token_address == token_address,
                 SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3', 'TP_4'])
             ).count()
             
-            if tp_count >= 3:
-                logger.info(f"🛑 SESSION STOP: {token_address[:8]}... - 3 TP signals sent in current session")
+            if total_tp_count >= 3:
+                logger.warning(f"🛑 HISTORICAL STOP: {token_address[:8]}... - {total_tp_count} TP signals found across sessions")
                 return True, StopReason.MAX_TAKE_PROFITS
+            
+            # Current session check (fast path for recent signals)
+            if session_id or session_start_time:
+                base_filters = [SignalHistory.token_address == token_address]
+                
+                if session_id:
+                    base_filters.append(SignalHistory.monitoring_session_id == session_id)
+                elif session_start_time:
+                    base_filters.append(SignalHistory.signal_timestamp >= session_start_time)
+                
+                # Check current session SELL
+                session_sell = SignalHistory.query.filter(
+                    *base_filters,
+                    SignalHistory.signal_type == 'SELL'
+                ).first()
+                
+                if session_sell:
+                    logger.info(f"🛑 CURRENT SESSION STOP: {token_address[:8]}... - SELL in this session")
+                    return True, StopReason.SELL_SIGNAL
+                
+                # Check current session TPs
+                session_tp_count = SignalHistory.query.filter(
+                    *base_filters,
+                    SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3', 'TP_4'])
+                ).count()
+                
+                if session_tp_count >= 3:
+                    logger.info(f"🛑 CURRENT SESSION STOP: {token_address[:8]}... - 3 TPs in this session")
+                    return True, StopReason.MAX_TAKE_PROFITS
             
             return False, None
     except Exception as e:
         logger.error(f"❌ Error checking monitoring status: {e}")
+        # FAIL-SAFE: On error, don't stop (allow monitoring to continue with other safety checks)
         return False, None
 
 def record_signal_sent(token_address: str, token_name: str, token_symbol: str, 
                        signal_type: str, roi_pct: float, price: float, market_cap: float,
                        session_id: str = None, session_start: datetime = None):
     """
-    Persist signal to database (survives restarts).
-    Updates monitoring_active status if needed.
-    Includes session tracking to prevent stale signal checks.
+    Persist signal to database with atomic transaction, verification, and retry logic.
+    FAIL-CLOSED: Raises exception if database write fails after retries.
+    3-LAYER LOGGING: Always logs to file even if DB fails.
     """
-    try:
-        from models import app, db, SignalHistory
-        with app.app_context():
-            # SESSION-AWARE TP COUNT: Only count TP signals from current session
-            base_filters = [
-                SignalHistory.token_address == token_address,
-                SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3', 'TP_4'])
-            ]
+    from utils.signal_logger import log_signal, log_database_operation
+    
+    # Payload for file logging (independent of DB)
+    payload = {
+        "roi_pct": roi_pct,
+        "price": price,
+        "market_cap": market_cap
+    }
+    
+    max_retries = 3
+    last_error = None
+    
+    for attempt in range(max_retries):
+        try:
+            from models import app, db, SignalHistory
+            with app.app_context():
+                # SESSION-AWARE TP COUNT: Only count TP signals from current session
+                base_filters = [
+                    SignalHistory.token_address == token_address,
+                    SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3', 'TP_4'])
+                ]
+                
+                if session_id:
+                    base_filters.append(SignalHistory.monitoring_session_id == session_id)
+                elif session_start:
+                    base_filters.append(SignalHistory.monitoring_session_start >= session_start)
+                
+                tp_count = SignalHistory.query.filter(*base_filters).count()
+                
+                # Determine if monitoring should stop
+                is_sell = signal_type == 'SELL'
+                is_third_tp = signal_type in ['TP_1', 'TP_2', 'TP_3', 'TP_4'] and (tp_count + 1) >= 3
+                monitoring_active = not (is_sell or is_third_tp)
+                
+                # Create signal record
+                signal = SignalHistory(
+                    token_address=token_address,
+                    token_name=token_name,
+                    token_symbol=token_symbol,
+                    signal_type=signal_type,
+                    roi_at_signal=roi_pct,
+                    price_at_signal=price,
+                    market_cap_at_signal=market_cap,
+                    monitoring_active=monitoring_active,
+                    tp_count=tp_count + 1 if signal_type in ['TP_1', 'TP_2', 'TP_3', 'TP_4'] else 0,
+                    monitoring_session_id=session_id,
+                    monitoring_session_start=session_start
+                )
+                
+                db.session.add(signal)
+                db.session.commit()
+                
+                log_database_operation(token_address, signal_type, "COMMIT", True)
+                
+                # VERIFY write succeeded
+                verify = SignalHistory.query.filter_by(
+                    token_address=token_address,
+                    signal_type=signal_type,
+                    monitoring_session_id=session_id
+                ).first()
+                
+                if not verify:
+                    raise RuntimeError(f"DB write verification failed for {signal_type}")
+                
+                log_database_operation(token_address, signal_type, "VERIFY", True, verification_passed=True)
+                
+                # Log to file (3-layer logging)
+                log_signal(token_address, signal_type, session_id, payload, token_name, token_symbol)
+                
+                status = "🛑 STOP" if not monitoring_active else "✅ CONTINUE"
+                session_info = f" [Session: {session_id[:8]}...]" if session_id else ""
+                logger.info(f"💾 Signal recorded: {token_name} - {signal_type} ({status} monitoring){session_info}")
+                
+                return True  # Success
+                
+        except Exception as e:
+            last_error = e
+            db.session.rollback()
+            logger.error(f"❌ record_signal_sent attempt {attempt + 1}/{max_retries} failed: {e}")
+            log_database_operation(token_address, signal_type, f"ATTEMPT_{attempt+1}", False, error=str(e))
             
-            # Filter by current session (same logic as check_monitoring_should_stop)
-            if session_id:
-                base_filters.append(SignalHistory.monitoring_session_id == session_id)
-            elif session_start:
-                base_filters.append(SignalHistory.monitoring_session_start >= session_start)
-            
-            tp_count = SignalHistory.query.filter(*base_filters).count()
-            
-            # Determine if monitoring should stop after this signal
-            is_sell = signal_type == 'SELL'
-            is_third_tp = signal_type in ['TP_1', 'TP_2', 'TP_3', 'TP_4'] and (tp_count + 1) >= 3
-            monitoring_active = not (is_sell or is_third_tp)
-            
-            # Create signal record with session tracking
-            signal = SignalHistory(
-                token_address=token_address,
-                token_name=token_name,
-                token_symbol=token_symbol,
-                signal_type=signal_type,
-                roi_at_signal=roi_pct,
-                price_at_signal=price,
-                market_cap_at_signal=market_cap,
-                monitoring_active=monitoring_active,
-                tp_count=tp_count + 1 if signal_type in ['TP_1', 'TP_2', 'TP_3', 'TP_4'] else 0,
-                monitoring_session_id=session_id,
-                monitoring_session_start=session_start
-            )
-            
-            db.session.add(signal)
-            db.session.commit()
-            
-            status = "🛑 STOP" if not monitoring_active else "✅ CONTINUE"
-            session_info = f" [Session: {session_id[:8]}...]" if session_id else ""
-            logger.info(f"💾 Signal recorded: {token_name} - {signal_type} ({status} monitoring){session_info}")
-            
-    except Exception as e:
-        logger.error(f"❌ Error recording signal: {e}")
+            if attempt < max_retries - 1:
+                time.sleep(0.5 * (attempt + 1))  # Exponential backoff
+    
+    # All retries failed - log to file and raise
+    log_signal(token_address, signal_type, session_id, {**payload, "db_error": str(last_error)}, token_name, token_symbol)
+    log_database_operation(token_address, signal_type, "FINAL_FAILURE", False, error=str(last_error))
+    
+    error_msg = f"CRITICAL DB WRITE FAILURE for {token_address[:8]}... {signal_type}: {last_error}"
+    logger.critical(error_msg)
+    
+    # TODO: Send admin alert here
+    # alert_admin(error_msg)
+    
+    raise RuntimeError(error_msg)
 
 def build_enriched_token_data(state: TrackingState) -> dict:
     """Build enriched token data for AI learning with all context"""

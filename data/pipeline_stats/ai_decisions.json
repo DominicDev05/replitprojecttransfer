@@ -1412,5 +1412,33 @@
     "pattern_match_count": 1460,
     "historical_win_rate": 0.06027397260273973,
     "datetime": "2025-10-21 22:45:45"
+  },
+  {
+    "token_name": "Ballsackcoin",
+    "token_address": "6BFPDdf7VdkFdzePjWzVENzgigzs1DJmZJhKtjiTpump",
+    "timestamp": 1761087116.0670977,
+    "ai_confidence": 30.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 396876.6509980644,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (30% confidence)\n\n**Why collecting data on Ballsackcoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+    "pattern_match_count": 1508,
+    "historical_win_rate": 0.0610079575596817,
+    "datetime": "2025-10-21 22:51:56"
+  },
+  {
+    "token_name": "Silverbug",
+    "token_address": "5ugBNjGZXo6knAnRqk5k8JjRkJznepXzpoqw7LbqWXyN",
+    "timestamp": 1761087129.9747002,
+    "ai_confidence": 57.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 102833.82291873271,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Silverbug:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+    "pattern_match_count": 1508,
+    "historical_win_rate": 0.0610079575596817,
+    "datetime": "2025-10-21 22:52:09"
   }
 ]

@@ -255,11 +255,14 @@ class SignalHistory(db.Model):
     monitoring_session_id = db.Column(db.String(64), index=True)  # UUID for each monitoring session
     monitoring_session_start = db.Column(db.DateTime)  # When monitoring session started
     
-    # Indexes for fast lookups
+    # Indexes and constraints for fast lookups and duplicate prevention
     __table_args__ = (
         Index('idx_token_signal_time', 'token_address', 'signal_timestamp'),
         Index('idx_token_monitoring', 'token_address', 'monitoring_active'),
         Index('idx_session_id', 'monitoring_session_id'),
+        # Unique constraint to prevent duplicate signals (database-level enforcement)
+        db.UniqueConstraint('token_address', 'monitoring_session_id', 'signal_type', 
+                          name='uq_token_session_signal'),
     )
 
 class TelegramAuditLog(db.Model):

@@ -477,7 +477,8 @@ class TelegramSignalService:
             return False
     
     async def _send_telegram_message(self, message: str) -> bool:
-        """Send message directly via Telegram Bot API"""
+        """Send message directly via Telegram Bot API with 3-layer logging"""
+        from utils.signal_logger import log_telegram_send
         
         # >>> TRACE LOGGING: Extract token info from message
         token_id = "UNKNOWN"
@@ -504,6 +505,7 @@ class TelegramSignalService:
         if "16.3149646825 hours ago" in message or "Bot Confidence:" in message or "3.5x" in message and "7.0x" in message:
             logger.error("🚨 LEGACY PATTERN BLOCKED: Message contains legacy formatting patterns")
             logger.error(f"🚨 BLOCKED MESSAGE PREVIEW: {message[:200]}...")
+            log_telegram_send(token_id, decision, False, message, error="LEGACY_PATTERN_BLOCKED")
             return False
             
         try:
@@ -514,6 +516,7 @@ class TelegramSignalService:
             
             if not bot_token or not channel_id:
                 logger.error("❌ [UnifiedSender] Missing Telegram credentials")
+                log_telegram_send(token_id, decision, False, message, error="MISSING_CREDENTIALS")
                 return False
             
             url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
@@ -529,13 +532,18 @@ class TelegramSignalService:
             
             if response.status_code == 200:
                 logger.info("✅ [UnifiedSender] Message sent successfully via Telegram API")
+                # 3-LAYER LOGGING: Log successful Telegram send
+                telegram_response = response.json() if response.text else None
+                log_telegram_send(token_id, decision, True, message, telegram_response=telegram_response)
                 return True
             else:
                 logger.error(f"❌ [UnifiedSender] Telegram API error: {response.status_code} - {response.text}")
+                log_telegram_send(token_id, decision, False, message, error=f"API_ERROR_{response.status_code}")
                 return False
                 
         except Exception as e:
             logger.error(f"❌ [UnifiedSender] Error sending Telegram message: {e}")
+            log_telegram_send(token_id, decision, False, message, error=str(e))
             return False
     
     async def send_take_profit(self, token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True, from_active_monitoring: bool = False) -> bool:

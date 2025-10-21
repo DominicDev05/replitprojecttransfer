@@ -177,13 +177,13 @@
   },
   "2025-10-21": {
     "date": "2025-10-21",
-    "total_signals": 27,
+    "total_signals": 28,
     "bullish_count": 0,
     "learning_count": 0,
     "bullish_ratio": 0.0,
     "learning_ratio": 0.0,
     "today_bullish": 0,
     "today_learning": 0,
-    "last_updated": 1761086745.1336284
+    "last_updated": 1761087130.0641627
   }
 }
