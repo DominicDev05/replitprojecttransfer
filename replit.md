@@ -93,6 +93,83 @@ The system uses a multi-stage progressive token reprocessing pipeline including:
 
 ## Recent Changes
 
+### October 21, 2025 - CRITICAL: Multi-System Signal Delivery & Duplicate Prevention Overhaul
+**EMERGENCY FIX: Systemic failures in signal delivery, database tracking, and session management**
+
+**Root Causes Identified (Cobie Token Investigation):**
+- Duplicate SELL signals sent in same minute (database duplicate prevention failed)
+- TP signals sent AFTER SELL signals (monitoring didn't stop immediately)
+- Multiple monitoring sessions for same token (no session deduplication)
+- Database writes failing silently (no verification, no error alerting)
+- Session-aware filtering too strict (missed exits from prior sessions)
+
+**Critical Fixes Applied:**
+
+1. **3-Layer Logging System** (Comprehensive Signal Audit Trail)
+   - Created `utils/signal_logger.py` with file-based logging (`logs/signals.log`)
+   - Every Telegram send logged to: Console + File + Database (independent failure isolation)
+   - Added detailed logging for all database operations and Telegram API calls
+   - Files Modified: `utils/signal_logger.py` (new), `unified_sender.py`
+
+2. **Atomic Database Writes with Verification** (Fail-Closed)
+   - `record_signal_sent()` now has 3-retry logic with exponential backoff
+   - Post-write verification confirms database commit succeeded
+   - Raises exception on failure (no silent fails)
+   - Logs to file even if database fails (3-layer guarantee)
+   - Files Modified: `token_monitoring_manager.py`
+
+3. **Session + Historical Duplicate Prevention** (Cross-Session Safety)
+   - `check_signal_already_sent()` now checks BOTH current session AND all historical sessions
+   - Fail-closed behavior: blocks signal on database errors to prevent duplicates
+   - Updated all calls to pass session_id parameter for precision
+   - Files Modified: `token_monitoring_manager.py`
+
+4. **Database-Level Duplicate Prevention** (Last Line of Defense)
+   - Added UNIQUE constraint on SignalHistory: (token_address, monitoring_session_id, signal_type)
+   - Prevents duplicate signals even if application logic fails
+   - Migration applied via db.create_all()
+   - Files Modified: `models.py`
+
+5. **Historical Exit Detection** (Cross-Session Monitoring Protection)
+   - `check_monitoring_should_stop()` now checks ALL historical sessions first
+   - Prevents monitoring restart bugs where new sessions lose context
+   - Safety net catches exits from prior sessions before checking current session
+   - Files Modified: `token_monitoring_manager.py`
+
+6. **Session Deduplication Before Monitoring Start** (Prevent Multiple Sessions)
+   - `start_monitoring_token()` now checks for historical exits before starting
+   - Blocks new monitoring session if token was already exited in ANY prior session
+   - Prevents the exact scenario that caused Cobie's duplicate signals
+   - Files Modified: `token_monitoring_manager.py`
+
+7. **Immediate Monitoring Termination After SELL** (No Wait for Next Loop)
+   - `_send_sell_signal()` now immediately:
+     - Sets state.should_stop_monitoring = True
+     - Removes from active_monitors dict
+     - Cancels monitoring task
+     - Saves state to disk
+   - No more waiting for next loop iteration (prevents duplicate signals)
+   - Files Modified: `token_monitoring_manager.py`
+
+**Impact:**
+- **Prevents Duplicate Signals**: Database + application-level duplicate prevention with fail-closed behavior
+- **Zero Data Loss**: 3-layer logging ensures all signals are tracked even if database fails
+- **Cross-Session Safety**: Historical exit detection prevents monitoring restart bugs
+- **Immediate Stops**: SELL signals now stop monitoring instantly (no lag time for duplicates)
+- **Full Audit Trail**: Every Telegram send logged to file for forensic analysis
+
+**Files Modified:**
+- `utils/signal_logger.py` (NEW) - 3-layer logging infrastructure
+- `token_monitoring_manager.py` - All critical logic fixes
+- `models.py` - Unique constraint added
+- `unified_sender.py` - Telegram logging integration
+
+**Testing Required:**
+- Verify database unique constraint blocks duplicate inserts
+- Verify logs/signals.log captures all Telegram sends
+- Verify monitoring stops immediately after SELL
+- Verify historical exit detection prevents restart bugs
+
 ### October 21, 2025 - Critical Signal Delivery Fix & Performance Optimization
 **CRITICAL FIX: TP signals were never reaching Telegram despite AI making correct decisions**
 - **Root Cause**: `check_monitoring_should_stop()` call at line 991 in token_monitoring_manager.py was missing session parameters and treating tuple return as boolean, causing early return before Telegram sending AND database writes
