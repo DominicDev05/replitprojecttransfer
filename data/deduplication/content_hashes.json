@@ -30,17 +30,17 @@
     }
   },
   "7061757f467c0278": {
-    "timestamp": 1761067209.382604,
+    "timestamp": 1761067275.5226142,
     "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
     "token_name": "Cobie",
     "signal_type": "sell",
-    "process_id": 1241,
+    "process_id": 2935,
     "content_hash": "7061757f467c0278",
     "metadata": {
       "token_name": "Cobie",
-      "roi_percent": -25.22991959121329,
-      "reason": "Stop Loss: -25.2% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.00017745594183603923
+      "roi_percent": -25.54504130525524,
+      "reason": "Stop Loss: -25.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.0001152841912375556
     }
   },
   "80c87d66d86e9161": {
@@ -60,18 +60,18 @@
     }
   },
   "8a1f56dad1851ff2": {
-    "timestamp": 1761067255.6421335,
+    "timestamp": 1761067314.4250004,
     "token_address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
     "token_name": "Cloud",
     "signal_type": "take_profit_partial",
-    "process_id": 2935,
+    "process_id": 3282,
     "content_hash": "8a1f56dad1851ff2",
     "metadata": {
       "token_name": "Cloud",
       "level": "partial",
       "roi_percent": 20.605583016930535,
-      "reason": "AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: +20.6%",
-      "monitoring_continues": true
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, \ud83d\udcbc MOON BAG: Consider keeping remainder for potential moonshot. Current ROI: +20.6% - Monitoring will stop",
+      "monitoring_continues": false
     }
   }
 }

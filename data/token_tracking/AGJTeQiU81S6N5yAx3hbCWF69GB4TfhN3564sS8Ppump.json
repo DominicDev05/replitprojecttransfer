@@ -2,45 +2,45 @@
   "address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
   "symbol": "COBIE",
   "name": "Cobie",
-  "entry_time": 1761067207.9818296,
-  "entry_price": 0.0001599,
+  "entry_time": 1761067335.511543,
+  "entry_price": 0.0001571,
   "entry_market_cap": 218011,
-  "entry_liquidity": 47451,
+  "entry_liquidity": 47033,
   "chart_momentum": "unknown",
   "social_strength": 85,
   "conviction_score": 5,
   "signal_type": "LEARNING",
   "ai_confidence": 55.0,
-  "status": "STOPPED",
-  "monitoring_deadline": 1761326407.9818296,
-  "monitoring_session_id": "2fecf386-2509-40fb-af3b-cb3c01736c70",
-  "monitoring_session_start_time": 1761067207.9818292,
-  "max_price_seen": 0.000163,
-  "current_price": 0.000163,
-  "last_price_update": 1761067208.589382,
-  "ath_price": 0.0001599,
-  "ath_timestamp": 1761067207.9818296,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1761326535.511543,
+  "monitoring_session_id": "00083df0-7b26-464e-a9bb-5118e1aaa57a",
+  "monitoring_session_start_time": 1761067335.5115428,
+  "max_price_seen": 0.0001571,
+  "current_price": 0.0001571,
+  "last_price_update": 1761067335.511543,
+  "ath_price": 0.0001571,
+  "ath_timestamp": 1761067335.511543,
   "ath_market_cap": 218011,
-  "current_market_cap": 163007,
+  "current_market_cap": 218011,
   "max_market_cap": 218011,
   "take_profit_levels": [
     {
       "level": 1,
-      "target_price": 0.00038376,
+      "target_price": 0.00037704,
       "target_multiplier": 2.4,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 2,
-      "target_price": 0.0006396,
+      "target_price": 0.0006284,
       "target_multiplier": 4.0,
       "hit": false,
       "hit_time": null
     },
     {
       "level": 3,
-      "target_price": 0.00102336,
+      "target_price": 0.00100544,
       "target_multiplier": 6.4,
       "hit": false,
       "hit_time": null
@@ -48,21 +48,14 @@
   ],
   "take_profits_hit": 0,
   "trailing_stop_pct": 15.0,
-  "hard_stop_pct": 25.0,
+  "hard_stop_pct": 50.0,
   "last_signal_time": 0,
-  "signals_sent": [
-    "SELL"
-  ],
+  "signals_sent": [],
   "tp_signals_count": 0,
   "worst_drawdown_pct": 0.0,
-  "stop_reason": "SELL_SIGNAL",
-  "stop_time": 1761067210.1860802,
-  "final_price": 0.000163,
-  "final_roi_pct": -25.22991959121329,
-  "roi_history": [
-    {
-      "timestamp": 1761067208.5893838,
-      "roi": 0.0
-    }
-  ]
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": []
 }

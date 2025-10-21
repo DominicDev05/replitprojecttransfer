@@ -15,16 +15,16 @@
     }
   },
   "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump_sell": {
-    "timestamp": 1761067209.3825889,
+    "timestamp": 1761067275.522598,
     "ttl": 3600,
     "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
     "signal_type": "sell",
     "level": null,
     "metadata": {
       "token_name": "Cobie",
-      "roi_percent": -25.22991959121329,
-      "reason": "Stop Loss: -25.2% loss exceeds 25.0% limit",
-      "monitoring_hours": 0.00017745594183603923
+      "roi_percent": -25.54504130525524,
+      "reason": "Stop Loss: -25.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.0001152841912375556
     }
   },
   "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX_buy": {
@@ -43,7 +43,7 @@
     }
   },
   "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX_take_profit_partial": {
-    "timestamp": 1761067255.641375,
+    "timestamp": 1761067314.4233172,
     "ttl": 86400,
     "token_address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
     "signal_type": "take_profit",
@@ -52,8 +52,8 @@
       "token_name": "Cloud",
       "level": "partial",
       "roi_percent": 20.605583016930535,
-      "reason": "AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: +20.6%",
-      "monitoring_continues": true
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, \ud83d\udcbc MOON BAG: Consider keeping remainder for potential moonshot. Current ROI: +20.6% - Monitoring will stop",
+      "monitoring_continues": false
     }
   }
 }

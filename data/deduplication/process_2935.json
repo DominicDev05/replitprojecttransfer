@@ -13,5 +13,19 @@
       "reason": "AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: +20.6%",
       "monitoring_continues": true
     }
+  },
+  "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump_sell": {
+    "timestamp": 1761067275.5226142,
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "token_name": "Cobie",
+    "signal_type": "sell",
+    "process_id": 2935,
+    "content_hash": "7061757f467c0278",
+    "metadata": {
+      "token_name": "Cobie",
+      "roi_percent": -25.54504130525524,
+      "reason": "Stop Loss: -25.5% loss exceeds 25.0% limit",
+      "monitoring_hours": 0.0001152841912375556
+    }
   }
 }

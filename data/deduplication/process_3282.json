@@ -1,0 +1,17 @@
+{
+  "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX_take_profit_partial": {
+    "timestamp": 1761067314.4250004,
+    "token_address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
+    "token_name": "Cloud",
+    "signal_type": "take_profit_partial",
+    "process_id": 3282,
+    "content_hash": "8a1f56dad1851ff2",
+    "metadata": {
+      "token_name": "Cloud",
+      "level": "partial",
+      "roi_percent": 20.605583016930535,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, \ud83d\udcbc MOON BAG: Consider keeping remainder for potential moonshot. Current ROI: +20.6% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  }
+}

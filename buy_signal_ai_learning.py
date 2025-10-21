@@ -148,11 +148,11 @@ class BuySignalAILearning:
         
         # 🎯 SIMPLE PROFITABILITY LOGIC (based on ACTUAL ROI)
         
-        # 🚨 CRITICAL FIX: Check worst drawdown - tokens that dipped >25% are NOT successful
-        # Even if they later recovered to profit!
+        # 🚨 CRITICAL FIX: Check worst drawdown - tokens that dipped >50% are NOT successful
+        # Even if they later recovered to profit! (USER: Raised to -50% for memecoin volatility)
         worst_drawdown = token_data.get("worst_drawdown_pct", 0)
-        if worst_drawdown < -25:
-            # Token dipped below -25% stop loss threshold - NOT A SUCCESS
+        if worst_drawdown < -50:
+            # Token dipped below -50% stop loss threshold - NOT A SUCCESS
             return {
                 "sustainable": False,
                 "clear_failure": True,
