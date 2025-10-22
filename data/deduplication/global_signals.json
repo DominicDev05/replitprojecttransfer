@@ -1,65 +1,4 @@
 {
-  "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump_buy": {
-    "timestamp": 1761065336.1380887,
-    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
-    "token_name": "Cobie",
-    "signal_type": "buy",
-    "process_id": 174,
-    "content_hash": "c9e02fd842bb86e7",
-    "metadata": {
-      "token_name": "Cobie",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Cobie:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 55.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump_sell": {
-    "timestamp": 1761067553.1913784,
-    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
-    "token_name": "Cobie",
-    "signal_type": "sell",
-    "process_id": 3891,
-    "content_hash": "2a4f1aff4c16ad3c",
-    "metadata": {
-      "token_name": "Cobie",
-      "roi_percent": -39.14068556173771,
-      "reason": "Major Drawdown: 39.1% from peak",
-      "monitoring_hours": 0.060258785221311784
-    }
-  },
-  "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX_buy": {
-    "timestamp": 1761067190.0832133,
-    "token_address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
-    "token_name": "Cloud",
-    "signal_type": "buy",
-    "process_id": 2488,
-    "content_hash": "80c87d66d86e9161",
-    "metadata": {
-      "token_name": "Cloud",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 6,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Cloud is a BUY:**\n1. viral social activity\n2. good liquidity 30.7%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 65.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX_take_profit_partial": {
-    "timestamp": 1761067471.3094175,
-    "token_address": "7anqRfeTSqhJknTWLjbR4h7Qs7KUpcPJH7p4TbXo4tVX",
-    "token_name": "Cloud",
-    "signal_type": "take_profit_partial",
-    "process_id": 3891,
-    "content_hash": "8a1f56dad1851ff2",
-    "metadata": {
-      "token_name": "Cloud",
-      "level": "partial",
-      "roi_percent": 20.605583016930535,
-      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, \ud83d\udcbc MOON BAG: Consider keeping remainder for potential moonshot. Current ROI: +20.6% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
   "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump_take_profit_partial": {
     "timestamp": 1761092501.288315,
     "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
@@ -75,53 +14,6 @@
       "monitoring_continues": false
     }
   },
-  "5ugBNjGZXo6knAnRqk5k8JjRkJznepXzpoqw7LbqWXyN_buy": {
-    "timestamp": 1761072622.0147333,
-    "token_address": "5ugBNjGZXo6knAnRqk5k8JjRkJznepXzpoqw7LbqWXyN",
-    "token_name": "Silverbug",
-    "signal_type": "buy",
-    "process_id": 5332,
-    "content_hash": "52e889af46ae5e76",
-    "metadata": {
-      "token_name": "Silverbug",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Silverbug:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 57.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "5ugBNjGZXo6knAnRqk5k8JjRkJznepXzpoqw7LbqWXyN_take_profit_partial": {
-    "timestamp": 1761072926.3522136,
-    "token_address": "5ugBNjGZXo6knAnRqk5k8JjRkJznepXzpoqw7LbqWXyN",
-    "token_name": "Silverbug",
-    "signal_type": "take_profit_partial",
-    "process_id": 5332,
-    "content_hash": "300e434f2b9ec9b8",
-    "metadata": {
-      "token_name": "Silverbug",
-      "level": "partial",
-      "roi_percent": 21.913333278338268,
-      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +21.9% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "oy9TZHFQfYyndYbfu9VDi4GRkcbJpfiP7mARMPQPAG5_buy": {
-    "timestamp": 1761072997.228144,
-    "token_address": "oy9TZHFQfYyndYbfu9VDi4GRkcbJpfiP7mARMPQPAG5",
-    "token_name": "BetterTelegram Token",
-    "signal_type": "buy",
-    "process_id": 5332,
-    "content_hash": "d0d49b74962a044a",
-    "metadata": {
-      "token_name": "BetterTelegram Token",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on BetterTelegram Token:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 58.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
   "5ugBNjGZXo6knAnRqk5k8JjRkJznepXzpoqw7LbqWXyN_sell": {
     "timestamp": 1761091348.592976,
     "token_address": "5ugBNjGZXo6knAnRqk5k8JjRkJznepXzpoqw7LbqWXyN",
@@ -134,220 +26,6 @@
       "roi_percent": -34.85141577688757,
       "reason": "Major Drawdown: 35.0% from peak",
       "monitoring_hours": 1.3801306606663597
-    }
-  },
-  "FdjFHiaxMmZkAcaLYcPTrDW4XtGARHcuW9fDJrKWpump_buy": {
-    "timestamp": 1761075045.0227714,
-    "token_address": "FdjFHiaxMmZkAcaLYcPTrDW4XtGARHcuW9fDJrKWpump",
-    "token_name": "Pivot Protocol",
-    "signal_type": "buy",
-    "process_id": 5332,
-    "content_hash": "2f31b201f769372f",
-    "metadata": {
-      "token_name": "Pivot Protocol",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 6,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Pivot Protocol is a BUY:**\n1. strong social presence\n2. good liquidity 36.7%\n3. positive name signals\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
-      "ai_confidence": 65.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump_take_profit_100%": {
-    "timestamp": 1761075398.0329635,
-    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
-    "token_name": "Cobie",
-    "signal_type": "take_profit_100%",
-    "process_id": 5332,
-    "content_hash": "1a98bf8a12422998",
-    "metadata": {
-      "token_name": "Cobie",
-      "level": "100%",
-      "roi_percent": 11.839589618658035,
-      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +11.8%. Final ROI: +11.8% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "EmJwpYmoqswzJpwFpgGaeP1duSD7gnLHiJM2DAJ3pump_buy": {
-    "timestamp": 1761075415.768115,
-    "token_address": "EmJwpYmoqswzJpwFpgGaeP1duSD7gnLHiJM2DAJ3pump",
-    "token_name": "Capybara Reborn",
-    "signal_type": "buy",
-    "process_id": 5332,
-    "content_hash": "fd7be20ebc61fe8f",
-    "metadata": {
-      "token_name": "Capybara Reborn",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 6,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Capybara Reborn is a BUY:**\n1. viral social activity\n2. good liquidity 36.3%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 68.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "oy9TZHFQfYyndYbfu9VDi4GRkcbJpfiP7mARMPQPAG5_take_profit_100%": {
-    "timestamp": 1761075484.92664,
-    "token_address": "oy9TZHFQfYyndYbfu9VDi4GRkcbJpfiP7mARMPQPAG5",
-    "token_name": "BetterTelegram Token",
-    "signal_type": "take_profit_100%",
-    "process_id": 5332,
-    "content_hash": "5b8dd662d251528e",
-    "metadata": {
-      "token_name": "BetterTelegram Token",
-      "level": "100%",
-      "roi_percent": 13.109633978775943,
-      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +13.1%. Final ROI: +13.1% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "98CRyRni9ekTaJnbxaQEECTxAez2qmE9ncxW48HKsKC2_buy": {
-    "timestamp": 1761075604.7640665,
-    "token_address": "98CRyRni9ekTaJnbxaQEECTxAez2qmE9ncxW48HKsKC2",
-    "token_name": "gus",
-    "signal_type": "buy",
-    "process_id": 5332,
-    "content_hash": "9322917fa62b3280",
-    "metadata": {
-      "token_name": "gus",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on gus:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 55.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump_buy": {
-    "timestamp": 1761076169.5712707,
-    "token_address": "DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump",
-    "token_name": "\u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae",
-    "signal_type": "buy",
-    "process_id": 5332,
-    "content_hash": "f11768a1a4080b9f",
-    "metadata": {
-      "token_name": "\u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on \u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 57.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "FfFpAvkqFrx3t6TotcNRUfEEWzYPgjB3pQAk8bEQpump_buy": {
-    "timestamp": 1761077837.5529602,
-    "token_address": "FfFpAvkqFrx3t6TotcNRUfEEWzYPgjB3pQAk8bEQpump",
-    "token_name": "Honey Badger",
-    "signal_type": "buy",
-    "process_id": 5332,
-    "content_hash": "28505b0f3cb69dd1",
-    "metadata": {
-      "token_name": "Honey Badger",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Honey Badger:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 58.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "EmJwpYmoqswzJpwFpgGaeP1duSD7gnLHiJM2DAJ3pump_sell": {
-    "timestamp": 1761077889.6899612,
-    "token_address": "EmJwpYmoqswzJpwFpgGaeP1duSD7gnLHiJM2DAJ3pump",
-    "token_name": "Capybara Reborn",
-    "signal_type": "sell",
-    "process_id": 5332,
-    "content_hash": "cefbbe0595aacf84",
-    "metadata": {
-      "token_name": "Capybara Reborn",
-      "roi_percent": -34.80833716878165,
-      "reason": "Major Drawdown: 37.1% from peak",
-      "monitoring_hours": 0.686749353143904
-    }
-  },
-  "DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump_sell": {
-    "timestamp": 1761089322.700992,
-    "token_address": "DvDP579GRikhKmM9Y88dchQaCTndCxUDzc3T3vpwpump",
-    "token_name": "\u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae",
-    "signal_type": "sell",
-    "process_id": 13207,
-    "content_hash": "a20f6d00c9ee3dbc",
-    "metadata": {
-      "token_name": "\u20b3\u0244\u0110\u0142\u00d8\u2022\u2c64\u00d8\u20ae",
-      "roi_percent": -41.46542643054479,
-      "reason": "Major Drawdown: 41.5% from peak",
-      "monitoring_hours": 0.9703566637304094
-    }
-  },
-  "FfFpAvkqFrx3t6TotcNRUfEEWzYPgjB3pQAk8bEQpump_take_profit_100%": {
-    "timestamp": 1761079294.291976,
-    "token_address": "FfFpAvkqFrx3t6TotcNRUfEEWzYPgjB3pQAk8bEQpump",
-    "token_name": "Honey Badger",
-    "signal_type": "take_profit_100%",
-    "process_id": 5332,
-    "content_hash": "ddbff7892cf8c38b",
-    "metadata": {
-      "token_name": "Honey Badger",
-      "level": "100%",
-      "roi_percent": 14.285293702011401,
-      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +14.3%. Final ROI: +14.3% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop_buy": {
-    "timestamp": 1761079500.167268,
-    "token_address": "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop",
-    "token_name": "TOP3",
-    "signal_type": "buy",
-    "process_id": 5332,
-    "content_hash": "0d2ba24eebbf713b",
-    "metadata": {
-      "token_name": "TOP3",
-      "signal_type": "HIGH_CONVICTION",
-      "conviction_score": 7,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (70% confidence)\n\n**Why TOP3 is a BUY:**\n1. viral social activity\n2. excellent liquidity 93.4%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 70.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "FdjFHiaxMmZkAcaLYcPTrDW4XtGARHcuW9fDJrKWpump_sell": {
-    "timestamp": 1761081004.6035337,
-    "token_address": "FdjFHiaxMmZkAcaLYcPTrDW4XtGARHcuW9fDJrKWpump",
-    "token_name": "Pivot Protocol",
-    "signal_type": "sell",
-    "process_id": 5332,
-    "content_hash": "f8c71d1d2edb1b07",
-    "metadata": {
-      "token_name": "Pivot Protocol",
-      "roi_percent": -28.87227857863202,
-      "reason": "Major Drawdown: 35.2% from peak",
-      "monitoring_hours": 1.6549895962079366
-    }
-  },
-  "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop_take_profit_100%": {
-    "timestamp": 1761084935.1093245,
-    "token_address": "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop",
-    "token_name": "TOP3",
-    "signal_type": "take_profit_100%",
-    "process_id": 5332,
-    "content_hash": "0abb1dff33aeb2e8",
-    "metadata": {
-      "token_name": "TOP3",
-      "level": "100%",
-      "roi_percent": 18.068213511349427,
-      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +18.1%. Final ROI: +18.1% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA_buy": {
-    "timestamp": 1761088685.6859455,
-    "token_address": "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA",
-    "token_name": "VALOR",
-    "signal_type": "buy",
-    "process_id": 11611,
-    "content_hash": "c6ad45e386913dce",
-    "metadata": {
-      "token_name": "VALOR",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on VALOR:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 55.0,
-      "signal_category": "LEARNING_SIGNAL"
     }
   },
   "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA_take_profit_100%": {
@@ -457,17 +135,17 @@
     }
   },
   "G4k4dnpU2xG4Dq31Hhv2GCxoaXfsPeP4oZijxRBqpump_take_profit_100%": {
-    "timestamp": 1761131840.209891,
+    "timestamp": 1761138263.8795233,
     "token_address": "G4k4dnpU2xG4Dq31Hhv2GCxoaXfsPeP4oZijxRBqpump",
     "token_name": "Wigger",
     "signal_type": "take_profit_100%",
-    "process_id": 146,
+    "process_id": 2093,
     "content_hash": "ec53e383b641f469",
     "metadata": {
       "token_name": "Wigger",
       "level": "100%",
-      "roi_percent": 11.728289520552824,
-      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +11.7%. Final ROI: +11.7% - Monitoring will stop",
+      "roi_percent": 12.45422811141982,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +12.5%. Final ROI: +12.5% - Monitoring will stop",
       "monitoring_continues": false
     }
   },
@@ -499,6 +177,264 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on luck coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
       "ai_confidence": 58.0,
       "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "5TEADZJsKzYaoHSSdB27hYLLNeQuoM8r2HmoHWsopump_take_profit_partial": {
+    "timestamp": 1761138229.895201,
+    "token_address": "5TEADZJsKzYaoHSSdB27hYLLNeQuoM8r2HmoHWsopump",
+    "token_name": "luck coin",
+    "signal_type": "take_profit_partial",
+    "process_id": 2093,
+    "content_hash": "acc1c49ccbb9f1aa",
+    "metadata": {
+      "token_name": "luck coin",
+      "level": "partial",
+      "roi_percent": 21.24444665473112,
+      "reason": "AI Partial Exit (70%): Take 70% profits: TP 3/3, dump from ATH: -10.5%. Current ROI: +21.2% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "AdzWWhKNVszP8DSAbfNYXoDUgBYWXJJdDBw9yZwKpump_buy": {
+    "timestamp": 1761138323.1276937,
+    "token_address": "AdzWWhKNVszP8DSAbfNYXoDUgBYWXJJdDBw9yZwKpump",
+    "token_name": "fire",
+    "signal_type": "buy",
+    "process_id": 2093,
+    "content_hash": "1eecab583acdeac3",
+    "metadata": {
+      "token_name": "fire",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why fire is a BUY:**\n1. viral social activity\n2. good liquidity 34.8%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 68.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "G1r487Exo1Z5pLmkqLbdhT7s18WoRr6pDpdD3uSqpump_buy": {
+    "timestamp": 1761138887.4008694,
+    "token_address": "G1r487Exo1Z5pLmkqLbdhT7s18WoRr6pDpdD3uSqpump",
+    "token_name": "Zerebro Coin",
+    "signal_type": "buy",
+    "process_id": 2093,
+    "content_hash": "c9dba4c5f8264869",
+    "metadata": {
+      "token_name": "Zerebro Coin",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Zerebro Coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "G1r487Exo1Z5pLmkqLbdhT7s18WoRr6pDpdD3uSqpump_take_profit_partial": {
+    "timestamp": 1761139448.7388573,
+    "token_address": "G1r487Exo1Z5pLmkqLbdhT7s18WoRr6pDpdD3uSqpump",
+    "token_name": "Zerebro Coin",
+    "signal_type": "take_profit_partial",
+    "process_id": 2093,
+    "content_hash": "8f8277fba66c2721",
+    "metadata": {
+      "token_name": "Zerebro Coin",
+      "level": "partial",
+      "roi_percent": 35.707037196050116,
+      "reason": "AI Partial Exit (45%): Take 45% profits: TP 3/3, dump from ATH: -13.2%. Current ROI: +35.7% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "28a2oQVCPrJB7SLZo4DVMVdHchSXiG8sZy31DohPpump_buy": {
+    "timestamp": 1761141667.0703804,
+    "token_address": "28a2oQVCPrJB7SLZo4DVMVdHchSXiG8sZy31DohPpump",
+    "token_name": "Print",
+    "signal_type": "buy",
+    "process_id": 2093,
+    "content_hash": "aea30a42fc70811c",
+    "metadata": {
+      "token_name": "Print",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Print:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "H7NfWkniwm9FsqMok4b8rzNkVufoJsKMseSSJHXMUacd_buy": {
+    "timestamp": 1761142050.5078654,
+    "token_address": "H7NfWkniwm9FsqMok4b8rzNkVufoJsKMseSSJHXMUacd",
+    "token_name": "UTILITY",
+    "signal_type": "buy",
+    "process_id": 2093,
+    "content_hash": "71da1c445b270a75",
+    "metadata": {
+      "token_name": "UTILITY",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on UTILITY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 53.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "AdzWWhKNVszP8DSAbfNYXoDUgBYWXJJdDBw9yZwKpump_take_profit_partial": {
+    "timestamp": 1761143554.3093634,
+    "token_address": "AdzWWhKNVszP8DSAbfNYXoDUgBYWXJJdDBw9yZwKpump",
+    "token_name": "fire",
+    "signal_type": "take_profit_partial",
+    "process_id": 2093,
+    "content_hash": "03af625e3695cb4c",
+    "metadata": {
+      "token_name": "fire",
+      "level": "partial",
+      "roi_percent": 20.782957506232545,
+      "reason": "AI Partial Exit (45%): Take 45% profits: TP 3/3, prudent risk management. Current ROI: +20.8% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "28a2oQVCPrJB7SLZo4DVMVdHchSXiG8sZy31DohPpump_take_profit_100%": {
+    "timestamp": 1761146027.8351982,
+    "token_address": "28a2oQVCPrJB7SLZo4DVMVdHchSXiG8sZy31DohPpump",
+    "token_name": "Print",
+    "signal_type": "take_profit_100%",
+    "process_id": 2093,
+    "content_hash": "680d35edf20c8d95",
+    "metadata": {
+      "token_name": "Print",
+      "level": "100%",
+      "roi_percent": 10.348914431673052,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +10.3%. Final ROI: +10.3% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "G4k4dnpU2xG4Dq31Hhv2GCxoaXfsPeP4oZijxRBqpump_sell": {
+    "timestamp": 1761160509.874932,
+    "token_address": "G4k4dnpU2xG4Dq31Hhv2GCxoaXfsPeP4oZijxRBqpump",
+    "token_name": "Wigger",
+    "signal_type": "sell",
+    "process_id": 109,
+    "content_hash": "c76f9c314202bff9",
+    "metadata": {
+      "token_name": "Wigger",
+      "roi_percent": -21.397734558666382,
+      "reason": "Major Drawdown: 37.2% from peak",
+      "monitoring_hours": 8.167686053580708
+    }
+  },
+  "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump_buy": {
+    "timestamp": 1761161986.2716823,
+    "token_address": "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump",
+    "token_name": "Pokemon National Geographic",
+    "signal_type": "buy",
+    "process_id": 109,
+    "content_hash": "a5da13d2ba700c63",
+    "metadata": {
+      "token_name": "Pokemon National Geographic",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Pokemon National Geographic:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump_take_profit_100%": {
+    "timestamp": 1761162661.1615288,
+    "token_address": "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump",
+    "token_name": "Pokemon National Geographic",
+    "signal_type": "take_profit_100%",
+    "process_id": 109,
+    "content_hash": "b2527b4433fcb2be",
+    "metadata": {
+      "token_name": "Pokemon National Geographic",
+      "level": "100%",
+      "roi_percent": 11.630219864789666,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +11.6%. Final ROI: +11.6% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "E7R7UMCrdXXfTXTXKV1A4dCARQwQkpCS6E6knGgEpump_buy": {
+    "timestamp": 1761162722.92711,
+    "token_address": "E7R7UMCrdXXfTXTXKV1A4dCARQwQkpCS6E6knGgEpump",
+    "token_name": "Fear",
+    "signal_type": "buy",
+    "process_id": 109,
+    "content_hash": "3627f6e390035348",
+    "metadata": {
+      "token_name": "Fear",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Fear is a BUY:**\n1. viral social activity\n2. good liquidity 32.7%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "5qhC9LpnqRTjmbmSHasWYGAfCrJZYPZSPBnjqCtvsJV_buy": {
+    "timestamp": 1761164370.8015108,
+    "token_address": "5qhC9LpnqRTjmbmSHasWYGAfCrJZYPZSPBnjqCtvsJV",
+    "token_name": "TULIP MANIA",
+    "signal_type": "buy",
+    "process_id": 92,
+    "content_hash": "10ab9c2ef55fd9fd",
+    "metadata": {
+      "token_name": "TULIP MANIA",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on TULIP MANIA:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "28a2oQVCPrJB7SLZo4DVMVdHchSXiG8sZy31DohPpump_sell": {
+    "timestamp": 1761165212.9698565,
+    "token_address": "28a2oQVCPrJB7SLZo4DVMVdHchSXiG8sZy31DohPpump",
+    "token_name": "Print",
+    "signal_type": "sell",
+    "process_id": 109,
+    "content_hash": "1a5de4d01923aee6",
+    "metadata": {
+      "token_name": "Print",
+      "roi_percent": -33.44572158365261,
+      "reason": "Major Drawdown: 43.6% from peak",
+      "monitoring_hours": 6.53984071539508
+    }
+  },
+  "E7R7UMCrdXXfTXTXKV1A4dCARQwQkpCS6E6knGgEpump_sell": {
+    "timestamp": 1761166547.2902334,
+    "token_address": "E7R7UMCrdXXfTXTXKV1A4dCARQwQkpCS6E6knGgEpump",
+    "token_name": "Fear",
+    "signal_type": "sell",
+    "process_id": 109,
+    "content_hash": "3e4688b2155bd0af",
+    "metadata": {
+      "token_name": "Fear",
+      "roi_percent": -37.71114864864865,
+      "reason": "Major Drawdown: 37.7% from peak",
+      "monitoring_hours": 1.061639296412468
+    }
+  },
+  "CuFFw6irQnSV48HwdM4mKGauSwEWqTEztL14kShLpump_sell": {
+    "timestamp": 1761169105.9522552,
+    "token_address": "CuFFw6irQnSV48HwdM4mKGauSwEWqTEztL14kShLpump",
+    "token_name": "Enkrion",
+    "signal_type": "sell",
+    "process_id": 92,
+    "content_hash": "c3e6aa340d01883f",
+    "metadata": {
+      "token_name": "Enkrion",
+      "roi_percent": -28.41672602660609,
+      "reason": "Major Drawdown: 38.0% from peak",
+      "monitoring_hours": 11.781795122490989
+    }
+  },
+  "5qhC9LpnqRTjmbmSHasWYGAfCrJZYPZSPBnjqCtvsJV_take_profit_partial": {
+    "timestamp": 1761175789.485477,
+    "token_address": "5qhC9LpnqRTjmbmSHasWYGAfCrJZYPZSPBnjqCtvsJV",
+    "token_name": "TULIP MANIA",
+    "signal_type": "take_profit_partial",
+    "process_id": 92,
+    "content_hash": "da19542acf616113",
+    "metadata": {
+      "token_name": "TULIP MANIA",
+      "level": "partial",
+      "roi_percent": 21.55382570723372,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +21.6% - Monitoring will stop",
+      "monitoring_continues": false
     }
   }
 }

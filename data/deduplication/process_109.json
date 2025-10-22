@@ -155,5 +155,108 @@
       "ai_confidence": 65.0,
       "signal_category": "LEARNING_SIGNAL"
     }
+  },
+  "G4k4dnpU2xG4Dq31Hhv2GCxoaXfsPeP4oZijxRBqpump_sell": {
+    "timestamp": 1761160509.874932,
+    "token_address": "G4k4dnpU2xG4Dq31Hhv2GCxoaXfsPeP4oZijxRBqpump",
+    "token_name": "Wigger",
+    "signal_type": "sell",
+    "process_id": 109,
+    "content_hash": "c76f9c314202bff9",
+    "metadata": {
+      "token_name": "Wigger",
+      "roi_percent": -21.397734558666382,
+      "reason": "Major Drawdown: 37.2% from peak",
+      "monitoring_hours": 8.167686053580708
+    }
+  },
+  "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump_buy": {
+    "timestamp": 1761161986.2716823,
+    "token_address": "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump",
+    "token_name": "Pokemon National Geographic",
+    "signal_type": "buy",
+    "process_id": 109,
+    "content_hash": "a5da13d2ba700c63",
+    "metadata": {
+      "token_name": "Pokemon National Geographic",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Pokemon National Geographic:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump_take_profit_100%": {
+    "timestamp": 1761162661.1615288,
+    "token_address": "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump",
+    "token_name": "Pokemon National Geographic",
+    "signal_type": "take_profit_100%",
+    "process_id": 109,
+    "content_hash": "b2527b4433fcb2be",
+    "metadata": {
+      "token_name": "Pokemon National Geographic",
+      "level": "100%",
+      "roi_percent": 11.630219864789666,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +11.6%. Final ROI: +11.6% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "E7R7UMCrdXXfTXTXKV1A4dCARQwQkpCS6E6knGgEpump_buy": {
+    "timestamp": 1761162722.92711,
+    "token_address": "E7R7UMCrdXXfTXTXKV1A4dCARQwQkpCS6E6knGgEpump",
+    "token_name": "Fear",
+    "signal_type": "buy",
+    "process_id": 109,
+    "content_hash": "3627f6e390035348",
+    "metadata": {
+      "token_name": "Fear",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Fear is a BUY:**\n1. viral social activity\n2. good liquidity 32.7%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "28a2oQVCPrJB7SLZo4DVMVdHchSXiG8sZy31DohPpump_sell": {
+    "timestamp": 1761165212.9698565,
+    "token_address": "28a2oQVCPrJB7SLZo4DVMVdHchSXiG8sZy31DohPpump",
+    "token_name": "Print",
+    "signal_type": "sell",
+    "process_id": 109,
+    "content_hash": "1a5de4d01923aee6",
+    "metadata": {
+      "token_name": "Print",
+      "roi_percent": -33.44572158365261,
+      "reason": "Major Drawdown: 43.6% from peak",
+      "monitoring_hours": 6.53984071539508
+    }
+  },
+  "E7R7UMCrdXXfTXTXKV1A4dCARQwQkpCS6E6knGgEpump_sell": {
+    "timestamp": 1761166547.2902334,
+    "token_address": "E7R7UMCrdXXfTXTXKV1A4dCARQwQkpCS6E6knGgEpump",
+    "token_name": "Fear",
+    "signal_type": "sell",
+    "process_id": 109,
+    "content_hash": "3e4688b2155bd0af",
+    "metadata": {
+      "token_name": "Fear",
+      "roi_percent": -37.71114864864865,
+      "reason": "Major Drawdown: 37.7% from peak",
+      "monitoring_hours": 1.061639296412468
+    }
+  },
+  "CuFFw6irQnSV48HwdM4mKGauSwEWqTEztL14kShLpump_sell": {
+    "timestamp": 1761169105.7207952,
+    "token_address": "CuFFw6irQnSV48HwdM4mKGauSwEWqTEztL14kShLpump",
+    "token_name": "Enkrion",
+    "signal_type": "sell",
+    "process_id": 109,
+    "content_hash": "c3e6aa340d01883f",
+    "metadata": {
+      "token_name": "Enkrion",
+      "roi_percent": -28.41672602660609,
+      "reason": "Major Drawdown: 38.0% from peak",
+      "monitoring_hours": 11.781714516679445
+    }
   }
 }

@@ -359,8 +359,58 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on luck coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
       "market_cap": 241296.61630935568,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1761138322.3129246,
+      "token_name": "fire",
+      "token_address": "AdzWWhKNVszP8DSAbfNYXoDUgBYWXJJdDBw9yZwKpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 68.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why fire is a BUY:**\n1. viral social activity\n2. good liquidity 34.8%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "market_cap": 106698.45960222409,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1761138886.5593164,
+      "token_name": "Zerebro Coin",
+      "token_address": "G1r487Exo1Z5pLmkqLbdhT7s18WoRr6pDpdD3uSqpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Zerebro Coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+      "market_cap": 102484.89690790085,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1761141666.2518818,
+      "token_name": "Print",
+      "token_address": "28a2oQVCPrJB7SLZo4DVMVdHchSXiG8sZy31DohPpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Print:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+      "market_cap": 195750.90570644577,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1761142049.672664,
+      "token_name": "UTILITY",
+      "token_address": "H7NfWkniwm9FsqMok4b8rzNkVufoJsKMseSSJHXMUacd",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 53.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (53% confidence)\n\n**Why collecting data on UTILITY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 358036.28959328256,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1761164369.990444,
+      "token_name": "TULIP MANIA",
+      "token_address": "5qhC9LpnqRTjmbmSHasWYGAfCrJZYPZSPBnjqCtvsJV",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on TULIP MANIA:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 131675.25670911034,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1761132962.574518,
-  "total_signals": 36
+  "last_updated": 1761164369.9904506,
+  "total_signals": 41
 }

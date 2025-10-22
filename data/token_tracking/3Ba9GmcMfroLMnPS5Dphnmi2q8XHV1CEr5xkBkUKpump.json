@@ -1,0 +1,122 @@
+{
+  "address": "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump",
+  "symbol": "PNG",
+  "name": "Pokemon National Geographic",
+  "entry_time": 1761161987.7593694,
+  "entry_price": 0.0001679,
+  "entry_market_cap": 168922,
+  "entry_liquidity": 47228,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 55.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1761421187.7593694,
+  "monitoring_session_id": "ef59e0cc-14a1-44dd-8af4-5dd630f4bfa2",
+  "monitoring_session_start_time": 1761161987.759369,
+  "max_price_seen": 0.0002076,
+  "current_price": 0.0001885,
+  "last_price_update": 1761162659.155309,
+  "ath_price": 0.0002076,
+  "ath_timestamp": 1761162318.9053679,
+  "ath_market_cap": 207622,
+  "current_market_cap": 188568,
+  "max_market_cap": 207622,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0005036999999999999,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0008395,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0013432,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 1,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 50.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 1,
+  "worst_drawdown_pct": -0.5730455476492109,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1761161989.3015678,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1761162023.4529831,
+      "roi": -0.5730455476492109
+    },
+    {
+      "timestamp": 1761162060.8042421,
+      "roi": 3.1967416914315483
+    },
+    {
+      "timestamp": 1761162101.8926768,
+      "roi": 2.2797504173523877
+    },
+    {
+      "timestamp": 1761162146.858429,
+      "roi": 0.04854311457359018
+    },
+    {
+      "timestamp": 1761162196.7334518,
+      "roi": -0.5316063035010241
+    },
+    {
+      "timestamp": 1761162257.7507486,
+      "roi": 10.461041190608682
+    },
+    {
+      "timestamp": 1761162318.9053583,
+      "roi": 17.81058713489066
+    },
+    {
+      "timestamp": 1761162351.6126664,
+      "roi": 22.909982121926095
+    },
+    {
+      "timestamp": 1761162412.6702905,
+      "roi": 14.776050484839157
+    },
+    {
+      "timestamp": 1761162473.8976371,
+      "roi": 16.792957696451616
+    },
+    {
+      "timestamp": 1761162535.1997614,
+      "roi": 13.613975681083575
+    },
+    {
+      "timestamp": 1761162596.722857,
+      "roi": 13.390795751885488
+    },
+    {
+      "timestamp": 1761162627.9714916,
+      "roi": 5.242064384745622
+    },
+    {
+      "timestamp": 1761162659.1553097,
+      "roi": 6.279229466854525
+    }
+  ]
+}
