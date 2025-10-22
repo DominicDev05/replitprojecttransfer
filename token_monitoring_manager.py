@@ -569,16 +569,24 @@ class TokenMonitor:
                 reasoning=decision.reasoning
             )
             
-            # Update position tracking BEFORE sending signal (so TP count is accurate)
+            # 🔒 FIX: Calculate TP number BEFORE incrementing (prevents duplicate TP_1 bug)
+            tp_number = self.state.tp_signals_count + 1
+            
+            # Update position tracking BEFORE sending signal
             self.state.take_profits_hit += 1
             self.state.tp_signals_count += 1  # Increment TP signal counter
+            
+            # 💾 SAVE STATE IMMEDIATELY after increment (prevents state loss on reload)
+            self.manager.state_manager.save_state(self.state)
+            logger.info(f"💾 Saved state: {self.state.symbol} tp_signals_count={self.state.tp_signals_count}")
             
             # Check if this is the 3rd TP (final one)
             is_final_tp = (self.state.tp_signals_count >= 3)
             
             # Send partial take-profit signal with AI reasoning
             await self.manager._send_take_profit_signal(
-                self.state, 
+                self.state,
+                tp_number,  # Pass calculated TP number (1, 2, or 3)
                 None,  # No fixed TP level for AI decisions
                 f"AI Partial Exit ({decision.percent_to_exit:.0f}%): {decision.reasoning}",
                 will_stop_monitoring=is_final_tp  # Stop monitoring after 3rd TP
@@ -607,9 +615,21 @@ class TokenMonitor:
             # If ROI is positive, send as TAKE PROFIT (100% exit)
             # If ROI is negative, send as SELL signal
             if self.state.current_roi_pct >= 0:
+                # 🔒 FIX: Calculate TP number BEFORE incrementing (prevents duplicate TP_1 bug)
+                tp_number = self.state.tp_signals_count + 1
+                
+                # 🔒 FIX: Increment TP counter for full exit at profit
+                self.state.take_profits_hit += 1
+                self.state.tp_signals_count += 1
+                
+                # 💾 SAVE STATE IMMEDIATELY after increment
+                self.manager.state_manager.save_state(self.state)
+                logger.info(f"💾 Saved state: {self.state.symbol} tp_signals_count={self.state.tp_signals_count}")
+                
                 # Positive ROI - send as 100% take profit, not SELL
                 await self.manager._send_take_profit_signal(
                     self.state,
+                    tp_number,  # Pass calculated TP number (1, 2, or 3)
                     "100%",  # Full exit level
                     f"AI Full Exit (100%): {decision.reasoning}. Final ROI: +{self.state.current_roi_pct:.1f}%",
                     will_stop_monitoring=True  # Stop after this
@@ -651,14 +671,24 @@ class TokenMonitor:
         if (current_roi > 20 and  # Must be profitable
             self.state.drawdown_from_peak_pct >= self.state.trailing_stop_pct):
             
+            # 🔒 FIX: Calculate TP number BEFORE incrementing
+            tp_number = self.state.tp_signals_count + 1
+            
+            # Update counters
+            self.state.take_profits_hit += 1
+            self.state.tp_signals_count += 1  # Keep both fields in sync
+            
+            # 💾 SAVE STATE IMMEDIATELY after increment
+            self.manager.state_manager.save_state(self.state)
+            logger.info(f"💾 Saved state: {self.state.symbol} tp_signals_count={self.state.tp_signals_count}")
+            
             await self.manager._send_take_profit_signal(
-                self.state, 
+                self.state,
+                tp_number,  # Pass calculated TP number
                 None, 
                 f"Fallback Trailing Stop: {self.state.drawdown_from_peak_pct:.1f}% retracement",
                 will_stop_monitoring=False  # Trailing stops continue monitoring
             )
-            self.state.take_profits_hit += 1
-            self.state.tp_signals_count += 1  # Keep both fields in sync
             self.state.signals_sent.append("FALLBACK_TP")
             logger.info(f"📉 Fallback TP for {self.state.symbol}: {self.state.drawdown_from_peak_pct:.1f}% retracement")
     
@@ -1068,14 +1098,21 @@ class TokenMonitoringManager:
         
         return status
     
-    async def _send_take_profit_signal(self, state: TrackingState, tp_level: Optional[str], reason: str, will_stop_monitoring: bool = False):
-        """Send take-profit signal via Telegram through unified sender"""
-        logger.info(f"🚨 [TRACE] _send_take_profit_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%")
-        print(f"🚨 [TRACE] _send_take_profit_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%")
+    async def _send_take_profit_signal(self, state: TrackingState, tp_number: int, tp_level: Optional[str], reason: str, will_stop_monitoring: bool = False):
+        """Send take-profit signal via Telegram through unified sender
+        
+        Args:
+            state: Token tracking state
+            tp_number: The TP signal number (1, 2, or 3) - calculated by caller BEFORE increment
+            tp_level: Optional level description (e.g., "partial", "100%")
+            reason: Exit reasoning from AI
+            will_stop_monitoring: Whether monitoring will stop after this signal
+        """
+        logger.info(f"🚨 [TRACE] _send_take_profit_signal CALLED for {state.name} TP_{tp_number} at {state.current_roi_pct:.1f}%")
+        print(f"🚨 [TRACE] _send_take_profit_signal CALLED for {state.name} TP_{tp_number} at {state.current_roi_pct:.1f}%")
         try:
             # 🔒 DATABASE DUPLICATE PREVENTION (Restart-proof)
-            # Determine which TP number this is (TP_1, TP_2, or TP_3)
-            tp_number = state.tp_signals_count + 1
+            # Use the TP number passed by caller (calculated before state increment)
             signal_type = f"TP_{tp_number}"
             
             # Check database if this exact TP was already sent (with session ID for precision)

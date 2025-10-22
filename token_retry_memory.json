@@ -2093,13 +2093,17 @@
   },
   "7MiEk8BH6wPhscP6TVwQrtHiUsoh99EV31aUc79dkM11": {
     "token_name": "Miri Grok Companion",
-    "attempts": 1,
-    "last_attempt_time": 1761131834.3812,
+    "attempts": 2,
+    "last_attempt_time": 1761132748.8987389,
     "first_attempt_time": 1761131834.3812,
     "last_rejection_reason": "5min volume spike 603.3x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1761131834.3812,
+        "reason": "5min volume spike 603.3x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761132748.8987389,
         "reason": "5min volume spike 603.3x exceeds 50.0x limit (STANDARD)"
       }
     ]
@@ -2328,6 +2332,32 @@
         "time": 1761132651.6841133,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 743.7x extrapolated ratio (Max for very_young token: 45.0x)",
         "permanent": true
+      }
+    ]
+  },
+  "7rG5ThXJo96fXfCFLcbzarUFXLnsDut79F3ZRRc77cK8": {
+    "token_name": "pug",
+    "attempts": 1,
+    "last_attempt_time": 1761132776.4121165,
+    "first_attempt_time": 1761132776.4121165,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1761132776.4121165,
+        "reason": "No Solana trading pairs found"
+      }
+    ]
+  },
+  "916pSJX79Hm1fGqm4QnpawpjjyfR3zQ1QEqnvyjsCwJC": {
+    "token_name": "Miri Grok Companion",
+    "attempts": 1,
+    "last_attempt_time": 1761132924.5317733,
+    "first_attempt_time": 1761132924.5317733,
+    "last_rejection_reason": "5min volume spike 105.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761132924.5317733,
+        "reason": "5min volume spike 105.4x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
