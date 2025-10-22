@@ -1,1 +1,16 @@
-{}
+{
+  "FfFpAvkqFrx3t6TotcNRUfEEWzYPgjB3pQAk8bEQpump_sell": {
+    "timestamp": 1761119658.7861469,
+    "token_address": "FfFpAvkqFrx3t6TotcNRUfEEWzYPgjB3pQAk8bEQpump",
+    "token_name": "Honey Badger",
+    "signal_type": "sell",
+    "process_id": 156,
+    "content_hash": "a052db45fcfe7caa",
+    "metadata": {
+      "token_name": "Honey Badger",
+      "roi_percent": -24.972325592350085,
+      "reason": "Major Drawdown: 38.5% from peak",
+      "monitoring_hours": 11.616453320715163
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA_take_profit_partial": {
+    "timestamp": 1761092821.551299,
+    "token_address": "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA",
+    "token_name": "VALOR",
+    "signal_type": "take_profit_partial",
+    "process_id": 203,
+    "content_hash": "d3a91f9299604145",
+    "metadata": {
+      "token_name": "VALOR",
+      "level": "partial",
+      "roi_percent": 605.3449902297689,
+      "reason": "AI Partial Exit (45%): Take 45% profits: TP 3/3, \ud83d\udcbc MOON BAG: Consider keeping remainder for potential moonshot, approaching major resistance, substantial gains achieved. Current ROI: +605.3% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA_take_profit_partial": {
+    "timestamp": 1761092929.0433056,
+    "token_address": "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA",
+    "token_name": "VALOR",
+    "signal_type": "take_profit_partial",
+    "process_id": 213,
+    "content_hash": "782d246123644308",
+    "metadata": {
+      "token_name": "VALOR",
+      "level": "partial",
+      "roi_percent": 444.04142241088874,
+      "reason": "AI Partial Exit (85%): Take 85% profits: TP 3/3, \ud83d\udea8 ATH DUMP: -27.3% from ATH (648%), moderate reversal risk, high volatility regime, approaching major resistance, substantial gains achieved. Current ROI: +444.0% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  }
+}

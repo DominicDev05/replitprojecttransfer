@@ -61,8 +61,7 @@
     "opportunity_missed": 4.483312356234537,
     "opportunity_size": "small",
     "outcome_category": "BREAKEVEN",
-    "volume_profile": "unknown",
-    "take_profit_level": 1
+    "volume_profile": "unknown"
   },
   {
     "timestamp": "2025-10-10T16:04:10.068406",
@@ -90,12 +89,11 @@
     "social_strength": 0,
     "was_correct_sell": null,
     "loss_prevented": 0.0,
-    "was_premature": true,
+    "was_premature": false,
     "opportunity_missed": 17.007620071457936,
     "opportunity_size": "medium",
     "outcome_category": "BREAKEVEN",
-    "volume_profile": "unknown",
-    "take_profit_level": 1
+    "volume_profile": "unknown"
   },
   {
     "timestamp": "2025-10-10T14:33:27.242122",
@@ -447,8 +445,7 @@
     "opportunity_missed": 0.4420541955251984,
     "opportunity_size": "medium",
     "outcome_category": "WIN",
-    "volume_profile": "unknown",
-    "take_profit_level": 2
+    "volume_profile": "unknown"
   },
   {
     "timestamp": "2025-10-09T11:13:18.353573",
@@ -640,8 +637,7 @@
     "opportunity_missed": 3.9126258714175055,
     "opportunity_size": "small",
     "outcome_category": "BREAKEVEN",
-    "volume_profile": "unknown",
-    "take_profit_level": 1
+    "volume_profile": "unknown"
   },
   {
     "timestamp": "2025-10-08T22:45:58.986986",
@@ -833,8 +829,7 @@
     "opportunity_missed": 1.8094288263833178,
     "opportunity_size": "medium",
     "outcome_category": "WIN",
-    "volume_profile": "unknown",
-    "take_profit_level": 2
+    "volume_profile": "unknown"
   },
   {
     "timestamp": "2025-10-08T08:34:21.783518",
@@ -1058,8 +1053,7 @@
     "opportunity_missed": 0.3975697846963655,
     "opportunity_size": "medium",
     "outcome_category": "WIN",
-    "volume_profile": "unknown",
-    "take_profit_level": 2
+    "volume_profile": "unknown"
   },
   {
     "timestamp": "2025-10-07T01:38:16.443357",
@@ -1089,10 +1083,9 @@
     "loss_prevented": 0.0,
     "was_premature": false,
     "opportunity_missed": 23.268280550985992,
-    "opportunity_size": "large",
+    "opportunity_size": "medium",
     "outcome_category": "WIN",
-    "volume_profile": "unknown",
-    "take_profit_level": 4
+    "volume_profile": "unknown"
   },
   {
     "timestamp": "2025-10-06T23:43:26.951844",
@@ -1184,12 +1177,11 @@
     "social_strength": 0,
     "was_correct_sell": null,
     "loss_prevented": 0.0,
-    "was_premature": true,
+    "was_premature": false,
     "opportunity_missed": 26.09326686439073,
     "opportunity_size": "medium",
     "outcome_category": "BREAKEVEN",
-    "volume_profile": "unknown",
-    "take_profit_level": 1
+    "volume_profile": "unknown"
   },
   {
     "timestamp": "2025-10-06T21:19:59.643185",
@@ -1221,8 +1213,7 @@
     "opportunity_missed": 0.07630293516126585,
     "opportunity_size": "medium",
     "outcome_category": "WIN",
-    "volume_profile": "unknown",
-    "take_profit_level": 2
+    "volume_profile": "unknown"
   },
   {
     "timestamp": "2025-10-06T21:16:31.306924",
@@ -1380,10 +1371,9 @@
     "loss_prevented": 0.0,
     "was_premature": false,
     "opportunity_missed": 18.777187046882567,
-    "opportunity_size": "large",
+    "opportunity_size": "medium",
     "outcome_category": "WIN",
-    "volume_profile": "unknown",
-    "take_profit_level": 4
+    "volume_profile": "unknown"
   },
   {
     "timestamp": "2025-10-06T18:15:36.243442",
@@ -1479,8 +1469,7 @@
     "opportunity_missed": 0.0,
     "opportunity_size": "medium",
     "outcome_category": "WIN",
-    "volume_profile": "unknown",
-    "take_profit_level": 2
+    "volume_profile": "unknown"
   },
   {
     "timestamp": "2025-10-05T00:07:05.868853",
@@ -1542,9 +1531,122 @@
     "loss_prevented": 0.0,
     "was_premature": false,
     "opportunity_missed": 20.77097505668933,
-    "opportunity_size": "large",
+    "opportunity_size": "medium",
     "outcome_category": "WIN",
-    "volume_profile": "unknown",
-    "take_profit_level": 3
+    "volume_profile": "unknown"
+  },
+  {
+    "timestamp": "2025-10-22T00:02:27.569028",
+    "token_address": "5ugBNjGZXo6knAnRqk5k8JjRkJznepXzpoqw7LbqWXyN",
+    "token_symbol": "Silverbug",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -34.85141577688757,
+    "max_roi_achieved": 0.29320823115470734,
+    "final_roi": null,
+    "hours_held": 1.380121681822671,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 131306,
+    "entry_liquidity": 33875,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
+  },
+  {
+    "timestamp": "2025-10-22T00:21:42.153735",
+    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
+    "token_symbol": "COBIE",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 22.81147956477148,
+    "max_roi_achieved": 31.04480778978887,
+    "hours_held": 0.7789364890919791,
+    "opportunity_size": "minimal",
+    "outcome_category": "good",
+    "entry_market_cap": 339316,
+    "entry_liquidity": 77947,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
+  },
+  {
+    "timestamp": "2025-10-22T00:28:49.875653",
+    "token_address": "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA",
+    "token_symbol": "VALOR",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 444.04142241088874,
+    "max_roi_achieved": 648.3508523684388,
+    "hours_held": 1.1786119180255465,
+    "opportunity_size": "large",
+    "outcome_category": "good",
+    "entry_market_cap": 237456,
+    "entry_liquidity": 121386,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
+  },
+  {
+    "timestamp": "2025-10-22T07:54:17.699568",
+    "token_address": "FfFpAvkqFrx3t6TotcNRUfEEWzYPgjB3pQAk8bEQpump",
+    "token_symbol": "BADGER",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -24.972325592350085,
+    "max_roi_achieved": 22.083588487446416,
+    "final_roi": null,
+    "hours_held": 11.616449347469542,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 169832,
+    "entry_liquidity": 46277,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
+  },
+  {
+    "timestamp": "2025-10-22T08:31:44.307753",
+    "token_address": "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop",
+    "token_symbol": "TOP3",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 22.30688810771746,
+    "max_roi_achieved": 22.366528441422666,
+    "hours_held": 9.81590531984965,
+    "opportunity_size": "minimal",
+    "outcome_category": "excellent",
+    "entry_market_cap": 142521,
+    "entry_liquidity": 131926,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 7
+  },
+  {
+    "timestamp": "2025-10-22T11:23:08.195177",
+    "token_address": "oy9TZHFQfYyndYbfu9VDi4GRkcbJpfiP7mARMPQPAG5",
+    "token_symbol": "BTELEGRAM",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -30.026517398557008,
+    "max_roi_achieved": 13.160336461676527,
+    "final_roi": null,
+    "hours_held": 16.44168991400136,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 197229,
+    "entry_liquidity": 43473,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
   }
 ]

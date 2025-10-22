@@ -2509,5 +2509,33 @@
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0
+  },
+  "2025-10-22": {
+    "date": "2025-10-22",
+    "total_decisions": 14,
+    "high_confidence_bullish": 0,
+    "learning_signals": 14,
+    "avg_ai_confidence": 41.92857142857143,
+    "avg_conviction_score": 3.7857142857142856,
+    "confidence_sum": 587.0,
+    "conviction_sum": 53,
+    "tokens_processed": [
+      "Pump For St Jude",
+      "Exprime Trade",
+      "Trench Arena",
+      "TOP3",
+      "Moonbag coin",
+      "\u4e00\u8d77\u68d2",
+      "FLASH dot TRADE",
+      "CloudBuilderOS",
+      "Printer Coin",
+      "Meteora\ud83d\udd25",
+      "Enkrion",
+      "REALPHA TECH CORP",
+      "this coin is only green",
+      "Wigger"
+    ],
+    "bullish_ratio": 0.0,
+    "learning_ratio": 1.0
   }
 }

@@ -1,0 +1,47 @@
+{
+  "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop_take_profit_partial": {
+    "timestamp": 1761121903.4943836,
+    "token_address": "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop",
+    "token_name": "TOP3",
+    "signal_type": "take_profit_partial",
+    "process_id": 82,
+    "content_hash": "38511046630a41c0",
+    "metadata": {
+      "token_name": "TOP3",
+      "level": "partial",
+      "roi_percent": 22.30688810771746,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, \ud83d\udcbc MOON BAG: Consider keeping remainder for potential moonshot. Current ROI: +22.3% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "CuFFw6irQnSV48HwdM4mKGauSwEWqTEztL14kShLpump_buy": {
+    "timestamp": 1761126688.9483433,
+    "token_address": "CuFFw6irQnSV48HwdM4mKGauSwEWqTEztL14kShLpump",
+    "token_name": "Enkrion",
+    "signal_type": "buy",
+    "process_id": 82,
+    "content_hash": "0dd0c491af63872f",
+    "metadata": {
+      "token_name": "Enkrion",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Enkrion:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "oy9TZHFQfYyndYbfu9VDi4GRkcbJpfiP7mARMPQPAG5_sell": {
+    "timestamp": 1761132189.3310046,
+    "token_address": "oy9TZHFQfYyndYbfu9VDi4GRkcbJpfiP7mARMPQPAG5",
+    "token_name": "BetterTelegram Token",
+    "signal_type": "sell",
+    "process_id": 82,
+    "content_hash": "f8160c1bfb0c2361",
+    "metadata": {
+      "token_name": "BetterTelegram Token",
+      "roi_percent": -30.026517398557008,
+      "reason": "Major Drawdown: 38.2% from peak",
+      "monitoring_hours": 16.44169345855713
+    }
+  }
+}

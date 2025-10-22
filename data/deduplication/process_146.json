@@ -1,0 +1,91 @@
+{
+  "FfFpAvkqFrx3t6TotcNRUfEEWzYPgjB3pQAk8bEQpump_sell": {
+    "timestamp": 1761119658.7387838,
+    "token_address": "FfFpAvkqFrx3t6TotcNRUfEEWzYPgjB3pQAk8bEQpump",
+    "token_name": "Honey Badger",
+    "signal_type": "sell",
+    "process_id": 146,
+    "content_hash": "a052db45fcfe7caa",
+    "metadata": {
+      "token_name": "Honey Badger",
+      "roi_percent": -24.972325592350085,
+      "reason": "Major Drawdown: 38.5% from peak",
+      "monitoring_hours": 11.616356789337264
+    }
+  },
+  "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop_take_profit_partial": {
+    "timestamp": 1761121907.0839286,
+    "token_address": "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop",
+    "token_name": "TOP3",
+    "signal_type": "take_profit_partial",
+    "process_id": 146,
+    "content_hash": "38511046630a41c0",
+    "metadata": {
+      "token_name": "TOP3",
+      "level": "partial",
+      "roi_percent": 22.30688810771746,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, \ud83d\udcbc MOON BAG: Consider keeping remainder for potential moonshot. Current ROI: +22.3% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "G4k4dnpU2xG4Dq31Hhv2GCxoaXfsPeP4oZijxRBqpump_buy": {
+    "timestamp": 1761131103.5881023,
+    "token_address": "G4k4dnpU2xG4Dq31Hhv2GCxoaXfsPeP4oZijxRBqpump",
+    "token_name": "Wigger",
+    "signal_type": "buy",
+    "process_id": 146,
+    "content_hash": "56d15d9bb12967c8",
+    "metadata": {
+      "token_name": "Wigger",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Wigger:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "G4k4dnpU2xG4Dq31Hhv2GCxoaXfsPeP4oZijxRBqpump_take_profit_partial": {
+    "timestamp": 1761131776.8845623,
+    "token_address": "G4k4dnpU2xG4Dq31Hhv2GCxoaXfsPeP4oZijxRBqpump",
+    "token_name": "Wigger",
+    "signal_type": "take_profit_partial",
+    "process_id": 146,
+    "content_hash": "ec53e383b641f469",
+    "metadata": {
+      "token_name": "Wigger",
+      "level": "partial",
+      "roi_percent": 16.956614661252402,
+      "reason": "AI Partial Exit (20%): Take 20% profits: TP 1/3, prudent risk management. Current ROI: +17.0%",
+      "monitoring_continues": true
+    }
+  },
+  "G4k4dnpU2xG4Dq31Hhv2GCxoaXfsPeP4oZijxRBqpump_take_profit_100%": {
+    "timestamp": 1761131840.209891,
+    "token_address": "G4k4dnpU2xG4Dq31Hhv2GCxoaXfsPeP4oZijxRBqpump",
+    "token_name": "Wigger",
+    "signal_type": "take_profit_100%",
+    "process_id": 146,
+    "content_hash": "ec53e383b641f469",
+    "metadata": {
+      "token_name": "Wigger",
+      "level": "100%",
+      "roi_percent": 11.728289520552824,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +11.7%. Final ROI: +11.7% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "oy9TZHFQfYyndYbfu9VDi4GRkcbJpfiP7mARMPQPAG5_sell": {
+    "timestamp": 1761132189.133988,
+    "token_address": "oy9TZHFQfYyndYbfu9VDi4GRkcbJpfiP7mARMPQPAG5",
+    "token_name": "BetterTelegram Token",
+    "signal_type": "sell",
+    "process_id": 146,
+    "content_hash": "f8160c1bfb0c2361",
+    "metadata": {
+      "token_name": "BetterTelegram Token",
+      "roi_percent": -30.026517398557008,
+      "reason": "Major Drawdown: 38.2% from peak",
+      "monitoring_hours": 16.44163701766067
+    }
+  }
+}
