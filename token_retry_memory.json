@@ -2360,5 +2360,21 @@
         "reason": "5min volume spike 105.4x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "3oJqRvRzgeGUzycAqrBCTYqwxW4jfp6ZeC2mR5Bwpump": {
+    "token_name": "pug",
+    "attempts": 4,
+    "last_attempt_time": 1761132939.3492374,
+    "first_attempt_time": 1761132939.3492374,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 51.3x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 51.3x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1761132939.3492374,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 51.3x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
   }
 }
