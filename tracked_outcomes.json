@@ -16630,5 +16630,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "5TEADZJsKzYaoHSSdB27hYLLNeQuoM8r2HmoHWsopump": {
+    "token_address": "5TEADZJsKzYaoHSSdB27hYLLNeQuoM8r2HmoHWsopump",
+    "token_name": "luck coin",
+    "token_symbol": "luck",
+    "signal_timestamp": "2025-10-22T11:36:02.542276",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "entry_price": 0.0002416,
+    "entry_market_cap": 241296.61630935568,
+    "entry_liquidity": 57288.47,
+    "entry_volume_24h": 978183.67,
+    "age_hours_at_signal": 9.232991390833334,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0002416,
+    "worst_price": 0.0002416,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

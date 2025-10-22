@@ -691,5 +691,21 @@
       "reason": "Major Drawdown: 38.2% from peak",
       "monitoring_hours": 16.44169345855713
     }
+  },
+  "b646957a593b3d7e": {
+    "timestamp": 1761132963.567411,
+    "token_address": "5TEADZJsKzYaoHSSdB27hYLLNeQuoM8r2HmoHWsopump",
+    "token_name": "luck coin",
+    "signal_type": "buy",
+    "process_id": 2093,
+    "content_hash": "b646957a593b3d7e",
+    "metadata": {
+      "token_name": "luck coin",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on luck coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
   }
 }

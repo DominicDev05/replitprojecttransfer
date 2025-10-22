@@ -349,8 +349,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Wigger:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
       "market_cap": 140370.55502845882,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1761132962.574511,
+      "token_name": "luck coin",
+      "token_address": "5TEADZJsKzYaoHSSdB27hYLLNeQuoM8r2HmoHWsopump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 58.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on luck coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+      "market_cap": 241296.61630935568,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1761131102.7951603,
-  "total_signals": 35
+  "last_updated": 1761132962.574518,
+  "total_signals": 36
 }

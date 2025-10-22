@@ -17,7 +17,7 @@
   "monitoring_session_start_time": 1761131105.044062,
   "max_price_seen": 0.0001739,
   "current_price": 0.0001421,
-  "last_price_update": 1761132945.76955,
+  "last_price_update": 1761133008.5216484,
   "ath_price": 0.0001739,
   "ath_timestamp": 1761131466.8809555,
   "ath_market_cap": 173979,
@@ -206,6 +206,14 @@
     },
     {
       "timestamp": 1761132945.7695513,
+      "roi": 1.2623780009973642
+    },
+    {
+      "timestamp": 1761132977.49851,
+      "roi": 1.2623780009973642
+    },
+    {
+      "timestamp": 1761133008.5216491,
       "roi": 1.2623780009973642
     }
   ]

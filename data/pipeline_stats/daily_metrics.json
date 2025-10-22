@@ -2512,13 +2512,13 @@
   },
   "2025-10-22": {
     "date": "2025-10-22",
-    "total_decisions": 14,
+    "total_decisions": 15,
     "high_confidence_bullish": 0,
-    "learning_signals": 14,
-    "avg_ai_confidence": 41.92857142857143,
-    "avg_conviction_score": 3.7857142857142856,
-    "confidence_sum": 587.0,
-    "conviction_sum": 53,
+    "learning_signals": 15,
+    "avg_ai_confidence": 43.0,
+    "avg_conviction_score": 3.8666666666666667,
+    "confidence_sum": 645.0,
+    "conviction_sum": 58,
     "tokens_processed": [
       "Pump For St Jude",
       "Exprime Trade",
@@ -2533,7 +2533,8 @@
       "Enkrion",
       "REALPHA TECH CORP",
       "this coin is only green",
-      "Wigger"
+      "Wigger",
+      "luck coin"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

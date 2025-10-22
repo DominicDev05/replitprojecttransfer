@@ -1,0 +1,70 @@
+{
+  "address": "5TEADZJsKzYaoHSSdB27hYLLNeQuoM8r2HmoHWsopump",
+  "symbol": "luck",
+  "name": "luck coin",
+  "entry_time": 1761132965.076644,
+  "entry_price": 0.0002416,
+  "entry_market_cap": 241296,
+  "entry_liquidity": 57288,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 58.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1761392165.076644,
+  "monitoring_session_id": "68a2cd66-e06f-4afe-9562-d11f42b0bac4",
+  "monitoring_session_start_time": 1761132965.0766432,
+  "max_price_seen": 0.0002416,
+  "current_price": 0.0002416,
+  "last_price_update": 1761133000.9302652,
+  "ath_price": 0.0002416,
+  "ath_timestamp": 1761132966.2181532,
+  "ath_market_cap": 241603,
+  "current_market_cap": 241603,
+  "max_market_cap": 241603,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00057984,
+      "target_multiplier": 2.4,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0009664,
+      "target_multiplier": 4.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00154624,
+      "target_multiplier": 6.4,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 50.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1761132966.2181184,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1761133000.9302661,
+      "roi": 0.12722962668258073
+    }
+  ]
+}

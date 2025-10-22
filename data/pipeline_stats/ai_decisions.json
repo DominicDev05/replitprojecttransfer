@@ -1818,5 +1818,19 @@
     "pattern_match_count": 1522,
     "historical_win_rate": 0.06241787122207622,
     "datetime": "2025-10-22 11:05:02"
+  },
+  {
+    "token_name": "luck coin",
+    "token_address": "5TEADZJsKzYaoHSSdB27hYLLNeQuoM8r2HmoHWsopump",
+    "timestamp": 1761132962.1921196,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 241296.61630935568,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on luck coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+    "pattern_match_count": 1508,
+    "historical_win_rate": 0.0636604774535809,
+    "datetime": "2025-10-22 11:36:02"
   }
 ]
