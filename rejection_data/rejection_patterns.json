@@ -127,11 +127,11 @@
   },
   "DUPLICATE_DISCOVERY_OTHER": {
     "rejection_pattern": "DUPLICATE_DISCOVERY_OTHER",
-    "count": 138,
-    "avg_market_cap": 189823.4418188468,
-    "avg_liquidity": 58973.88028985506,
-    "avg_volume_24h": 1544394.535144927,
+    "count": 140,
+    "avg_market_cap": 188850.5956072995,
+    "avg_liquidity": 58754.58957142856,
+    "avg_volume_24h": 1539178.309928571,
     "first_seen": "2025-10-21T23:19:33.685701",
-    "last_seen": "2025-10-22T23:38:33.958889"
+    "last_seen": "2025-10-22T23:51:05.555575"
   }
 }
