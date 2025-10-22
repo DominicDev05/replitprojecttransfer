@@ -2275,5 +2275,60 @@
         "reason": "5min volume spike 450.8x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "HHJYMxFTa9pJ6cJfrey1dqm3i6F2CMoQSQRuCvHu9EBC": {
+    "token_name": "Miri Grok Companion",
+    "attempts": 1,
+    "last_attempt_time": 1761132642.1811655,
+    "first_attempt_time": 1761132642.1811655,
+    "last_rejection_reason": "5min volume spike 749.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761132642.1811655,
+        "reason": "5min volume spike 749.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "DWksgxe1WFnnHPZQpoRHe6TydJvTdL35VLZ8QBT7BFcB": {
+    "token_name": "ChinaAMC",
+    "attempts": 1,
+    "last_attempt_time": 1761132642.1874595,
+    "first_attempt_time": 1761132642.1874595,
+    "last_rejection_reason": "5min volume spike 497.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761132642.1874595,
+        "reason": "5min volume spike 497.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "43Ag4kEdxbxxjKTQAueg5YYWVVBEV12YU3y4Fomzpump": {
+    "token_name": "Triolet",
+    "attempts": 1,
+    "last_attempt_time": 1761132642.2079525,
+    "first_attempt_time": 1761132642.2079525,
+    "last_rejection_reason": "Volume/MC ratio 52.8x exceeds 50.0x limit (STANDARD, 337.3m old)",
+    "rejection_history": [
+      {
+        "time": 1761132642.2079525,
+        "reason": "Volume/MC ratio 52.8x exceeds 50.0x limit (STANDARD, 337.3m old)"
+      }
+    ]
+  },
+  "CtDJj7mm3kqD74ePSe8GXeUEUU59ULdmJY16XkDnY2B6": {
+    "token_name": "\u62db\u8d22\u732b$\ud83c\udf1f",
+    "attempts": 4,
+    "last_attempt_time": 1761132651.6841133,
+    "first_attempt_time": 1761132651.6841133,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 743.7x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 743.7x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1761132651.6841133,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 743.7x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
   }
 }
