@@ -2561,15 +2561,17 @@
   },
   "2025-10-23": {
     "date": "2025-10-23",
-    "total_decisions": 1,
+    "total_decisions": 3,
     "high_confidence_bullish": 0,
-    "learning_signals": 1,
-    "avg_ai_confidence": 45.0,
+    "learning_signals": 3,
+    "avg_ai_confidence": 46.0,
     "avg_conviction_score": 4.0,
-    "confidence_sum": 45.0,
-    "conviction_sum": 4,
+    "confidence_sum": 138.0,
+    "conviction_sum": 12,
     "tokens_processed": [
-      "Poly Collective"
+      "Poly Collective",
+      "Apple",
+      "Covert Skins Index"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

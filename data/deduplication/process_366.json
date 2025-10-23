@@ -1,0 +1,18 @@
+{
+  "Aj8VSASJArUW3h9gkBKctzjGRDzUTvNQ2rzgcfiGKtu_buy": {
+    "timestamp": 1761208312.6361668,
+    "token_address": "Aj8VSASJArUW3h9gkBKctzjGRDzUTvNQ2rzgcfiGKtu",
+    "token_name": "Covert Skins Index",
+    "signal_type": "buy",
+    "process_id": 366,
+    "content_hash": "5819e172954e6827",
+    "metadata": {
+      "token_name": "Covert Skins Index",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Covert Skins Index:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  }
+}

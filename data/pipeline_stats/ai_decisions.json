@@ -2126,5 +2126,33 @@
     "pattern_match_count": 1499,
     "historical_win_rate": 0.06404269513008673,
     "datetime": "2025-10-23 00:27:26"
+  },
+  {
+    "token_name": "Apple",
+    "token_address": "BPpgtCFP1ZcFKafFpGtx8D6jNzTcAo63gyfQtghd3oFU",
+    "timestamp": 1761208305.9614437,
+    "ai_confidence": 35.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 128037.91052250462,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (35% confidence)\n\n**Why collecting data on Apple:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histori...",
+    "pattern_match_count": 1522,
+    "historical_win_rate": 0.06373193166885677,
+    "datetime": "2025-10-23 08:31:45"
+  },
+  {
+    "token_name": "Covert Skins Index",
+    "token_address": "Aj8VSASJArUW3h9gkBKctzjGRDzUTvNQ2rzgcfiGKtu",
+    "timestamp": 1761208311.0759425,
+    "ai_confidence": 58.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 127332.68297419668,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Covert Skins Index:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
+    "pattern_match_count": 1521,
+    "historical_win_rate": 0.06377383300460224,
+    "datetime": "2025-10-23 08:31:51"
   }
 ]

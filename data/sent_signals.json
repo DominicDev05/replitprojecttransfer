@@ -1,60 +1,4 @@
 {
-  "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump_take_profit_partial": {
-    "timestamp": 1761092501.2882972,
-    "ttl": 86400,
-    "token_address": "AGJTeQiU81S6N5yAx3hbCWF69GB4TfhN3564sS8Ppump",
-    "signal_type": "take_profit",
-    "level": "partial",
-    "metadata": {
-      "token_name": "Cobie",
-      "level": "partial",
-      "roi_percent": 22.81147956477148,
-      "reason": "AI Partial Exit (45%): Take 45% profits: TP 3/3, prudent risk management. Current ROI: +22.8% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA_take_profit_100%": {
-    "timestamp": 1761090806.595048,
-    "ttl": 86400,
-    "token_address": "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA",
-    "signal_type": "take_profit",
-    "level": "100%",
-    "metadata": {
-      "token_name": "VALOR",
-      "level": "100%",
-      "roi_percent": 14.555538710329493,
-      "reason": "AI Full Exit (100%): Full exit: \ud83d\udea8 SEVERE ATH DUMP: -30.4% from ATH (65%). Final ROI: +14.6%. Final ROI: +14.6% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA_take_profit_partial": {
-    "timestamp": 1761092929.0432916,
-    "ttl": 86400,
-    "token_address": "3wPQhXYqy861Nhoc4bahtpf7G3e89XCLfZ67ptEfZUSA",
-    "signal_type": "take_profit",
-    "level": "partial",
-    "metadata": {
-      "token_name": "VALOR",
-      "level": "partial",
-      "roi_percent": 444.04142241088874,
-      "reason": "AI Partial Exit (85%): Take 85% profits: TP 3/3, \ud83d\udea8 ATH DUMP: -27.3% from ATH (648%), moderate reversal risk, high volatility regime, approaching major resistance, substantial gains achieved. Current ROI: +444.0% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop_take_profit_partial": {
-    "timestamp": 1761121907.083911,
-    "ttl": 86400,
-    "token_address": "HKWXr2eMKYBzYTf8nP1omU2ZRb9rQDtqDAx1WxugBTop",
-    "signal_type": "take_profit",
-    "level": "partial",
-    "metadata": {
-      "token_name": "TOP3",
-      "level": "partial",
-      "roi_percent": 22.30688810771746,
-      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, \ud83d\udcbc MOON BAG: Consider keeping remainder for potential moonshot. Current ROI: +22.3% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
   "CuFFw6irQnSV48HwdM4mKGauSwEWqTEztL14kShLpump_buy": {
     "timestamp": 1761126688.9483292,
     "ttl": 86400,
@@ -315,6 +259,21 @@
       "roi_percent": 21.55382570723372,
       "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +21.6% - Monitoring will stop",
       "monitoring_continues": false
+    }
+  },
+  "Aj8VSASJArUW3h9gkBKctzjGRDzUTvNQ2rzgcfiGKtu_buy": {
+    "timestamp": 1761208312.636155,
+    "ttl": 86400,
+    "token_address": "Aj8VSASJArUW3h9gkBKctzjGRDzUTvNQ2rzgcfiGKtu",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "token_name": "Covert Skins Index",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Covert Skins Index:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
     }
   }
 }
