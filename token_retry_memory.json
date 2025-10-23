@@ -9728,14 +9728,18 @@
   },
   "9eSzuy5CH4XFHeFXpWo5ELsi5dRqqQNkyJeRPT6smDzg": {
     "token_name": "Money Sharks",
-    "attempts": 1,
-    "last_attempt_time": 1761177246.070645,
+    "attempts": 2,
+    "last_attempt_time": 1761178158.2397525,
     "first_attempt_time": 1761177246.070645,
-    "last_rejection_reason": "Volume/MC ratio 572.3x exceeds 50.0x limit (STANDARD, 579.9m old)",
+    "last_rejection_reason": "Volume/MC ratio 394.2x exceeds 50.0x limit (STANDARD, 595.1m old)",
     "rejection_history": [
       {
         "time": 1761177246.070645,
         "reason": "Volume/MC ratio 572.3x exceeds 50.0x limit (STANDARD, 579.9m old)"
+      },
+      {
+        "time": 1761178158.2397525,
+        "reason": "Volume/MC ratio 394.2x exceeds 50.0x limit (STANDARD, 595.1m old)"
       }
     ]
   },
@@ -9846,6 +9850,19 @@
         "time": 1761177977.7439587,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 70.4x extrapolated ratio (Max for very_young token: 45.0x)",
         "permanent": true
+      }
+    ]
+  },
+  "DgSgvKGDgDNYv28QhfCQi7hRHsJMPo5uvB7NxbyXe7Ju": {
+    "token_name": "Orochi Network Token..\ud83d\udcb0",
+    "attempts": 1,
+    "last_attempt_time": 1761178141.1425397,
+    "first_attempt_time": 1761178141.1425397,
+    "last_rejection_reason": "5min volume spike 246.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761178141.1425397,
+        "reason": "5min volume spike 246.7x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
