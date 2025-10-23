@@ -862,10 +862,10 @@
   },
   "AGxNpaJLcFefwcbwUbPQJUVo92JSwdzbhxE14BJfm5kF": {
     "token_name": "\u907f\u5b55\u5957 \u5934 \u90aa\u6559",
-    "attempts": 2,
-    "last_attempt_time": 1761230726.0956025,
+    "attempts": 3,
+    "last_attempt_time": 1761234513.3437495,
     "first_attempt_time": 1761229811.6510105,
-    "last_rejection_reason": "Volume/MC ratio 62.9x exceeds 50.0x limit (STANDARD, 21.0m old)",
+    "last_rejection_reason": "Volume/MC ratio 119.7x exceeds 50.0x limit (STANDARD, 84.2m old)",
     "rejection_history": [
       {
         "time": 1761229811.6510105,
@@ -874,6 +874,10 @@
       {
         "time": 1761230726.0956025,
         "reason": "Volume/MC ratio 62.9x exceeds 50.0x limit (STANDARD, 21.0m old)"
+      },
+      {
+        "time": 1761234513.3437495,
+        "reason": "Volume/MC ratio 119.7x exceeds 50.0x limit (STANDARD, 84.2m old)"
       }
     ]
   },
@@ -1322,14 +1326,18 @@
   },
   "FrH6kG5tctSM3dEZMm6jEsGVfGEoxhDTvokepSqFq6ap": {
     "token_name": "\u7d22\u62c9\u62c9",
-    "attempts": 1,
-    "last_attempt_time": 1761233479.6045222,
+    "attempts": 2,
+    "last_attempt_time": 1761234513.3957942,
     "first_attempt_time": 1761233479.6045222,
-    "last_rejection_reason": "Liquidity/MC ratio 1.2% too high (max 100%)",
+    "last_rejection_reason": "Liquidity/MC ratio 1.1% too high (max 100%)",
     "rejection_history": [
       {
         "time": 1761233479.6045222,
         "reason": "Liquidity/MC ratio 1.2% too high (max 100%)"
+      },
+      {
+        "time": 1761234513.3957942,
+        "reason": "Liquidity/MC ratio 1.1% too high (max 100%)"
       }
     ]
   },
@@ -1356,6 +1364,71 @@
       {
         "time": 1761234222.7277644,
         "reason": "5min volume spike 51.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "EEg6CWKzXrWjGBCCRxXiXpNyEWPL6SuC3vuHniV4z4Hc": {
+    "token_name": "\u8d66\u514d",
+    "attempts": 1,
+    "last_attempt_time": 1761234513.3378732,
+    "first_attempt_time": 1761234513.3378732,
+    "last_rejection_reason": "5min volume spike 314.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761234513.3378732,
+        "reason": "5min volume spike 314.0x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "3gqMtfYM3pKgFEXW3D4nw4JzGPUDmAm8ZL1iZerFNasE": {
+    "token_name": "TEsilaModel 3",
+    "attempts": 1,
+    "last_attempt_time": 1761234513.362481,
+    "first_attempt_time": 1761234513.362481,
+    "last_rejection_reason": "5min volume spike 515.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761234513.362481,
+        "reason": "5min volume spike 515.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "4D7XL4qPLKVRGPMzJZ5i9PbVbShmSif65ruWPMUwKbCn": {
+    "token_name": "CoinGecko",
+    "attempts": 1,
+    "last_attempt_time": 1761234513.3751624,
+    "first_attempt_time": 1761234513.3751624,
+    "last_rejection_reason": "5min volume spike 600.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761234513.3751624,
+        "reason": "5min volume spike 600.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "FFWLM4xPzkJWuCH8GWT7BPoTAA2t7SmXUENXHUxQPjsK": {
+    "token_name": "CRIME IS LEGAL",
+    "attempts": 1,
+    "last_attempt_time": 1761234513.3870864,
+    "first_attempt_time": 1761234513.3870864,
+    "last_rejection_reason": "5min volume spike 570.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761234513.3870864,
+        "reason": "5min volume spike 570.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "dBZJ1EuUCh8fMFMxvVimtD8Qb71CmeZL57ALXaGpump": {
+    "token_name": "CZ is Trump Friends",
+    "attempts": 1,
+    "last_attempt_time": 1761234513.4148905,
+    "first_attempt_time": 1761234513.4148905,
+    "last_rejection_reason": "5min volume spike 273.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761234513.4148905,
+        "reason": "5min volume spike 273.2x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
