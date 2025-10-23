@@ -1,1 +1,94 @@
-{}
+{
+  "8e947JQsHHmLwxR6SR5jdz2ktbemzjpGfRhsCRT4pump_buy": {
+    "timestamp": 1761212558.669006,
+    "token_address": "8e947JQsHHmLwxR6SR5jdz2ktbemzjpGfRhsCRT4pump",
+    "token_name": "Lick Cat",
+    "signal_type": "buy",
+    "process_id": 166,
+    "content_hash": "dd631a8495348b6e",
+    "metadata": {
+      "token_name": "Lick Cat",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Lick Cat is a BUY:**\n1. viral social activity\n2. good liquidity 35.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 68.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "8e947JQsHHmLwxR6SR5jdz2ktbemzjpGfRhsCRT4pump_take_profit_partial": {
+    "timestamp": 1761213449.090956,
+    "token_address": "8e947JQsHHmLwxR6SR5jdz2ktbemzjpGfRhsCRT4pump",
+    "token_name": "Lick Cat",
+    "signal_type": "take_profit_partial",
+    "process_id": 166,
+    "content_hash": "60c4471838155957",
+    "metadata": {
+      "token_name": "Lick Cat",
+      "level": "partial",
+      "roi_percent": 22.892453678461084,
+      "reason": "AI Partial Exit (45%): Take 45% profits: TP 3/3, prudent risk management. Current ROI: +22.9% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "39zMwCQm3JWhAL8ZwjUojEbndGwYPTwBf7af5KqFpump_buy": {
+    "timestamp": 1761216237.7878358,
+    "token_address": "39zMwCQm3JWhAL8ZwjUojEbndGwYPTwBf7af5KqFpump",
+    "token_name": "LIQUID",
+    "signal_type": "buy",
+    "process_id": 166,
+    "content_hash": "6575368942a0df0c",
+    "metadata": {
+      "token_name": "LIQUID",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on LIQUID:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 58.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "39zMwCQm3JWhAL8ZwjUojEbndGwYPTwBf7af5KqFpump_sell": {
+    "timestamp": 1761220989.909251,
+    "token_address": "39zMwCQm3JWhAL8ZwjUojEbndGwYPTwBf7af5KqFpump",
+    "token_name": "LIQUID",
+    "signal_type": "sell",
+    "process_id": 166,
+    "content_hash": "8d950e0d322b8fcc",
+    "metadata": {
+      "token_name": "LIQUID",
+      "roi_percent": -26.749487597774714,
+      "reason": "Major Drawdown: 35.5% from peak",
+      "monitoring_hours": 1.3192825669712491
+    }
+  },
+  "FL4eKdJrVZ1dVu1RoekeQRnuPxavzD4oCcR5HTcspump_buy": {
+    "timestamp": 1761225411.452307,
+    "token_address": "FL4eKdJrVZ1dVu1RoekeQRnuPxavzD4oCcR5HTcspump",
+    "token_name": "CINEMA",
+    "signal_type": "buy",
+    "process_id": 166,
+    "content_hash": "c896e89673e196c8",
+    "metadata": {
+      "token_name": "CINEMA",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on CINEMA:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "FL4eKdJrVZ1dVu1RoekeQRnuPxavzD4oCcR5HTcspump_take_profit_partial": {
+    "timestamp": 1761227482.2988803,
+    "token_address": "FL4eKdJrVZ1dVu1RoekeQRnuPxavzD4oCcR5HTcspump",
+    "token_name": "CINEMA",
+    "signal_type": "take_profit_partial",
+    "process_id": 166,
+    "content_hash": "261ffaf934deb635",
+    "metadata": {
+      "token_name": "CINEMA",
+      "level": "partial",
+      "roi_percent": 54.64571987284553,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +54.6% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  }
+}

@@ -1692,5 +1692,170 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1761212184.0443785,
+    "datetime": "2025-10-23 09:36:24",
+    "token_name": "SPL Token",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761212551.990185,
+    "datetime": "2025-10-23 09:42:31",
+    "token_name": "The Baton Kid",
+    "ai_confidence": 37.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761212557.0794685,
+    "datetime": "2025-10-23 09:42:37",
+    "token_name": "Lick Cat",
+    "ai_confidence": 68.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761213841.9801989,
+    "datetime": "2025-10-23 10:04:01",
+    "token_name": "Zmoola",
+    "ai_confidence": 60.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "EARLY_ENTRY",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761216236.7900388,
+    "datetime": "2025-10-23 10:43:56",
+    "token_name": "LIQUID",
+    "ai_confidence": 58.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761218791.831664,
+    "datetime": "2025-10-23 11:26:31",
+    "token_name": "PolyPing",
+    "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761219530.271779,
+    "datetime": "2025-10-23 11:38:50",
+    "token_name": "Zerebro Coin",
+    "ai_confidence": 47.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761221920.608803,
+    "datetime": "2025-10-23 12:18:40",
+    "token_name": "Kilian G\u00f3mez",
+    "ai_confidence": 37.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761225410.3178806,
+    "datetime": "2025-10-23 13:16:50",
+    "token_name": "CINEMA",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761225410.452418,
+    "datetime": "2025-10-23 13:16:50",
+    "token_name": "CINEMA",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761225418.436316,
+    "datetime": "2025-10-23 13:16:58",
+    "token_name": "TRENCHMARK AI",
+    "ai_confidence": 35.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761225418.529422,
+    "datetime": "2025-10-23 13:16:58",
+    "token_name": "TRENCHMARK AI",
+    "ai_confidence": 35.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761232197.8534613,
+    "datetime": "2025-10-23 15:09:57",
+    "token_name": "Mr.Amwal",
+    "ai_confidence": 30.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761232750.8775978,
+    "datetime": "2025-10-23 15:19:10",
+    "token_name": "Serif AI ",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761233668.5819626,
+    "datetime": "2025-10-23 15:34:28",
+    "token_name": "asset",
+    "ai_confidence": 45.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

@@ -11,17 +11,17 @@
   "conviction_score": 5,
   "signal_type": "LEARNING",
   "ai_confidence": 55.0,
-  "status": "ACTIVE",
+  "status": "STOPPED",
   "monitoring_deadline": 1761421187.7593694,
   "monitoring_session_id": "ef59e0cc-14a1-44dd-8af4-5dd630f4bfa2",
   "monitoring_session_start_time": 1761161987.759369,
   "max_price_seen": 0.0002076,
-  "current_price": 0.0001694,
-  "last_price_update": 1761208393.6641881,
+  "current_price": 0.0001248,
+  "last_price_update": 1761208648.1833818,
   "ath_price": 0.0002076,
   "ath_timestamp": 1761162318.9053679,
   "ath_market_cap": 207622,
-  "current_market_cap": 169407,
+  "current_market_cap": 124806,
   "max_market_cap": 207622,
   "take_profit_levels": [
     {
@@ -50,13 +50,15 @@
   "trailing_stop_pct": 15.0,
   "hard_stop_pct": 50.0,
   "last_signal_time": 0,
-  "signals_sent": [],
+  "signals_sent": [
+    "SELL"
+  ],
   "tp_signals_count": 1,
-  "worst_drawdown_pct": -1.6848012692248493,
-  "stop_reason": null,
-  "stop_time": null,
-  "final_price": null,
-  "final_roi_pct": null,
+  "worst_drawdown_pct": -18.26168290690378,
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1761208653.0128832,
+  "final_price": 0.0001248,
+  "final_roi_pct": -26.116195640591517,
   "roi_history": [
     {
       "timestamp": 1761161989.3015678,
@@ -137,6 +139,58 @@
     {
       "timestamp": 1761208393.664189,
       "roi": 0.15746912776310962
+    },
+    {
+      "timestamp": 1761208424.7141752,
+      "roi": 0.2871147630267224
+    },
+    {
+      "timestamp": 1761208456.2891624,
+      "roi": -1.0253252980665633
+    },
+    {
+      "timestamp": 1761208487.3285656,
+      "roi": 0.5227264654692698
+    },
+    {
+      "timestamp": 1761208503.363418,
+      "roi": -17.456577592024722
+    },
+    {
+      "timestamp": 1761208519.4058235,
+      "roi": -17.456577592024722
+    },
+    {
+      "timestamp": 1761208535.3267214,
+      "roi": -15.658114395993417
+    },
+    {
+      "timestamp": 1761208551.6018662,
+      "roi": -15.658114395993417
+    },
+    {
+      "timestamp": 1761208567.6238768,
+      "roi": -14.427368844792271
+    },
+    {
+      "timestamp": 1761208583.683024,
+      "roi": -14.427368844792271
+    },
+    {
+      "timestamp": 1761208599.9313767,
+      "roi": -14.543398728407194
+    },
+    {
+      "timestamp": 1761208615.9623783,
+      "roi": -14.543398728407194
+    },
+    {
+      "timestamp": 1761208632.149585,
+      "roi": -18.26168290690378
+    },
+    {
+      "timestamp": 1761208648.1833825,
+      "roi": -18.26168290690378
     }
   ]
 }

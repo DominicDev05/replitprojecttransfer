@@ -1,0 +1,109 @@
+{
+  "TuRxSumS6hwYfnJrVecWN7uVHVXBLUah9qCHVeqKZEC_buy": {
+    "timestamp": 1761213843.049446,
+    "token_address": "TuRxSumS6hwYfnJrVecWN7uVHVXBLUah9qCHVeqKZEC",
+    "token_name": "Z-Moola",
+    "signal_type": "buy",
+    "process_id": 210,
+    "content_hash": "aa423d0d0b5b57d5",
+    "metadata": {
+      "token_name": "Z-Moola",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Z-Moola is a BUY:**\n1. strong social presence\n2. good liquidity 34.4%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 60.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "TuRxSumS6hwYfnJrVecWN7uVHVXBLUah9qCHVeqKZEC_sell": {
+    "timestamp": 1761215505.2424247,
+    "token_address": "TuRxSumS6hwYfnJrVecWN7uVHVXBLUah9qCHVeqKZEC",
+    "token_name": "Zmoola",
+    "signal_type": "sell",
+    "process_id": 210,
+    "content_hash": "d6da987edd712563",
+    "metadata": {
+      "token_name": "Zmoola",
+      "roi_percent": -28.599554040852244,
+      "reason": "Major Drawdown: 37.1% from peak",
+      "monitoring_hours": 0.46099292596181235
+    }
+  },
+  "3HwuPcznMavzQR7aUFbbDFWawZ94cfUdWApGxbjVpump_buy": {
+    "timestamp": 1761218792.8155377,
+    "token_address": "3HwuPcznMavzQR7aUFbbDFWawZ94cfUdWApGxbjVpump",
+    "token_name": "PolyPing",
+    "signal_type": "buy",
+    "process_id": 210,
+    "content_hash": "bf3b4f196ddbe788",
+    "metadata": {
+      "token_name": "PolyPing",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on PolyPing:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "3HwuPcznMavzQR7aUFbbDFWawZ94cfUdWApGxbjVpump_sell": {
+    "timestamp": 1761220227.5919538,
+    "token_address": "3HwuPcznMavzQR7aUFbbDFWawZ94cfUdWApGxbjVpump",
+    "token_name": "PolyPing",
+    "signal_type": "sell",
+    "process_id": 210,
+    "content_hash": "ca6988d40913fcbb",
+    "metadata": {
+      "token_name": "PolyPing",
+      "roi_percent": -36.55233687745916,
+      "reason": "Major Drawdown: 36.6% from peak",
+      "monitoring_hours": 0.3977939928240246
+    }
+  },
+  "FL4eKdJrVZ1dVu1RoekeQRnuPxavzD4oCcR5HTcspump_buy": {
+    "timestamp": 1761225411.49187,
+    "token_address": "FL4eKdJrVZ1dVu1RoekeQRnuPxavzD4oCcR5HTcspump",
+    "token_name": "CINEMA",
+    "signal_type": "buy",
+    "process_id": 210,
+    "content_hash": "c896e89673e196c8",
+    "metadata": {
+      "token_name": "CINEMA",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on CINEMA:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "FL4eKdJrVZ1dVu1RoekeQRnuPxavzD4oCcR5HTcspump_take_profit_partial": {
+    "timestamp": 1761227481.011832,
+    "token_address": "FL4eKdJrVZ1dVu1RoekeQRnuPxavzD4oCcR5HTcspump",
+    "token_name": "CINEMA",
+    "signal_type": "take_profit_partial",
+    "process_id": 210,
+    "content_hash": "261ffaf934deb635",
+    "metadata": {
+      "token_name": "CINEMA",
+      "level": "partial",
+      "roi_percent": 54.64571987284553,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +54.6% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "23VS6aQ2c83uvQ9HnKxoixMRjvZGWk6eY9iTDdEopump_buy": {
+    "timestamp": 1761232751.9059956,
+    "token_address": "23VS6aQ2c83uvQ9HnKxoixMRjvZGWk6eY9iTDdEopump",
+    "token_name": "Serif AI ",
+    "signal_type": "buy",
+    "process_id": 210,
+    "content_hash": "ef698eb34396ad54",
+    "metadata": {
+      "token_name": "Serif AI ",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Serif AI :**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  }
+}

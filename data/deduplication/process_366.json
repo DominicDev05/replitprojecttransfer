@@ -14,5 +14,34 @@
       "ai_confidence": 58.0,
       "signal_category": "LEARNING_SIGNAL"
     }
+  },
+  "Aj8VSASJArUW3h9gkBKctzjGRDzUTvNQ2rzgcfiGKtu_take_profit_partial": {
+    "timestamp": 1761208714.492076,
+    "token_address": "Aj8VSASJArUW3h9gkBKctzjGRDzUTvNQ2rzgcfiGKtu",
+    "token_name": "Covert Skins Index",
+    "signal_type": "take_profit_partial",
+    "process_id": 366,
+    "content_hash": "c5d0c2b3f59fb506",
+    "metadata": {
+      "token_name": "Covert Skins Index",
+      "level": "partial",
+      "roi_percent": 24.211510068168256,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +24.2% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump_sell": {
+    "timestamp": 1761208652.133219,
+    "token_address": "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump",
+    "token_name": "Pokemon National Geographic",
+    "signal_type": "sell",
+    "process_id": 366,
+    "content_hash": "9685c6407a71d27c",
+    "metadata": {
+      "token_name": "Pokemon National Geographic",
+      "roi_percent": -26.116195640591517,
+      "reason": "Major Drawdown: 39.9% from peak",
+      "monitoring_hours": 12.962002022067706
+    }
   }
 }

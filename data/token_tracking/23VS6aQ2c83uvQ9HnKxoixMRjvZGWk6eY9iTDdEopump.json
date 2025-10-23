@@ -1,0 +1,130 @@
+{
+  "address": "23VS6aQ2c83uvQ9HnKxoixMRjvZGWk6eY9iTDdEopump",
+  "symbol": "SERIF",
+  "name": "Serif AI ",
+  "entry_time": 1761232753.3944507,
+  "entry_price": 0.0001422,
+  "entry_market_cap": 140922,
+  "entry_liquidity": 44067,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 50.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1761491953.3944507,
+  "monitoring_session_id": "75b641b2-88d1-41df-a7fa-2508587acb8e",
+  "monitoring_session_start_time": 1761232753.39445,
+  "max_price_seen": 0.0001589,
+  "current_price": 0.0001541,
+  "last_price_update": 1761234362.078264,
+  "ath_price": 0.0001589,
+  "ath_timestamp": 1761232961.8674026,
+  "ath_market_cap": 158917,
+  "current_market_cap": 154142,
+  "max_market_cap": 158917,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00042659999999999996,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0007109999999999999,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0011376,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 50.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": -0.17172620314784065,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1761232754.168694,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1761232788.363781,
+      "roi": 0.9473325669519309
+    },
+    {
+      "timestamp": 1761232825.7625434,
+      "roi": 4.151232596755652
+    },
+    {
+      "timestamp": 1761232867.2941046,
+      "roi": 4.9076794254977925
+    },
+    {
+      "timestamp": 1761232912.3452718,
+      "roi": -0.17172620314784065
+    },
+    {
+      "timestamp": 1761232961.8673935,
+      "roi": 7.959722399625324
+    },
+    {
+      "timestamp": 1761233023.0200367,
+      "roi": 12.769475312584266
+    },
+    {
+      "timestamp": 1761233090.3243413,
+      "roi": 7.079093399185366
+    },
+    {
+      "timestamp": 1761233164.2471263,
+      "roi": 9.381076056258072
+    },
+    {
+      "timestamp": 1761233245.3614104,
+      "roi": 9.381076056258072
+    },
+    {
+      "timestamp": 1761233334.4002607,
+      "roi": 9.381076056258072
+    },
+    {
+      "timestamp": 1761233578.4099517,
+      "roi": 9.381076056258072
+    },
+    {
+      "timestamp": 1761233739.1741674,
+      "roi": 9.381076056258072
+    },
+    {
+      "timestamp": 1761233915.7973745,
+      "roi": 9.381076056258072
+    },
+    {
+      "timestamp": 1761234109.9836745,
+      "roi": 9.381076056258072
+    },
+    {
+      "timestamp": 1761234326.0026727,
+      "roi": 9.381076056258072
+    },
+    {
+      "timestamp": 1761234362.0782661,
+      "roi": 9.381076056258072
+    }
+  ]
+}
