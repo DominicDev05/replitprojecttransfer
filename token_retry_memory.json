@@ -9745,14 +9745,18 @@
   },
   "gfFZ3HoEJyohdXdCXHE5PWvbqSNNty35mC9vLf6TDz5": {
     "token_name": "Grok.Al  \u2728 \ud83c\udf10 \u26bd\ufe0f",
-    "attempts": 1,
-    "last_attempt_time": 1761177407.4790013,
+    "attempts": 2,
+    "last_attempt_time": 1761178322.2883239,
     "first_attempt_time": 1761177407.4790013,
-    "last_rejection_reason": "5min volume spike 298.2x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 203.2x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1761177407.4790013,
         "reason": "5min volume spike 298.2x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761178322.2883239,
+        "reason": "5min volume spike 203.2x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -9863,6 +9867,19 @@
       {
         "time": 1761178141.1425397,
         "reason": "5min volume spike 246.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "uzhLb7ubGPjErsSNk8hrSi5zZBZSfqbreqsXoqbdaos": {
+    "token_name": "Asset",
+    "attempts": 1,
+    "last_attempt_time": 1761178322.322454,
+    "first_attempt_time": 1761178322.322454,
+    "last_rejection_reason": "5min volume spike 82.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761178322.322454,
+        "reason": "5min volume spike 82.3x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
