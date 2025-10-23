@@ -1431,5 +1431,31 @@
         "reason": "5min volume spike 273.2x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "FcBFz4jxPFSEKET6iaLiwibPFfkHSyzcpJbtEf9NBTy3": {
+    "token_name": "Solana ETF",
+    "attempts": 1,
+    "last_attempt_time": 1761234694.473142,
+    "first_attempt_time": 1761234694.473142,
+    "last_rejection_reason": "5min volume spike 446.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761234694.473142,
+        "reason": "5min volume spike 446.0x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "UFf1wwjpH9HYSkPjy9t3forr2Neg18X4dcfiX1cA6ZW": {
+    "token_name": "CZ is Trump Friends",
+    "attempts": 1,
+    "last_attempt_time": 1761234694.478686,
+    "first_attempt_time": 1761234694.478686,
+    "last_rejection_reason": "5min volume spike 1008.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761234694.478686,
+        "reason": "5min volume spike 1008.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
