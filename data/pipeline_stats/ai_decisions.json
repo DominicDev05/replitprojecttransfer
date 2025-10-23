@@ -2112,5 +2112,19 @@
     "pattern_match_count": 1557,
     "historical_win_rate": 0.06358381502890173,
     "datetime": "2025-10-22 23:44:25"
+  },
+  {
+    "token_name": "Poly Collective",
+    "token_address": "44tS88P8N56Mma5BAdrEUHHKja2RDqQQ7sVhTm2Epump",
+    "timestamp": 1761179246.2665796,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 107254.40259651653,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on Poly Collective:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bui...",
+    "pattern_match_count": 1499,
+    "historical_win_rate": 0.06404269513008673,
+    "datetime": "2025-10-23 00:27:26"
   }
 ]

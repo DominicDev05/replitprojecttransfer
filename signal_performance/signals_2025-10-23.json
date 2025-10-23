@@ -1,0 +1,27 @@
+[
+  {
+    "timestamp": "2025-10-23T00:27:26.341758",
+    "token_name": "Poly Collective",
+    "token_symbol": "Collective",
+    "token_address": "44tS88P8N56Mma5BAdrEUHHKja2RDqQQ7sVhTm2Epump",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "confidence_percentage": 45.0,
+    "market_cap_at_signal": 107254.40259651653,
+    "liquidity_at_signal": 37466.22,
+    "volume_5min_at_signal": 5467.0,
+    "volume_24h_at_signal": 13913.23,
+    "price_at_signal": 0.0001091,
+    "age_hours_at_signal": 0.08640606305555555,
+    "social_score": 85,
+    "tweet_count": 19,
+    "unique_users": 14,
+    "avg_engagement": 635.6842105263158,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
+  }
+]

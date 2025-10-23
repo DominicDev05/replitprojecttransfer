@@ -17190,5 +17190,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "44tS88P8N56Mma5BAdrEUHHKja2RDqQQ7sVhTm2Epump": {
+    "token_address": "44tS88P8N56Mma5BAdrEUHHKja2RDqQQ7sVhTm2Epump",
+    "token_name": "Poly Collective",
+    "token_symbol": "Collective",
+    "signal_timestamp": "2025-10-23T00:27:26.311967",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "entry_price": 0.0001091,
+    "entry_market_cap": 107254.40259651653,
+    "entry_liquidity": 37466.22,
+    "entry_volume_24h": 13913.23,
+    "age_hours_at_signal": 0.08640606305555555,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0001091,
+    "worst_price": 0.0001091,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }
