@@ -2560,5 +2560,33 @@
     "pattern_match_count": 1559,
     "historical_win_rate": 0.06478511866581142,
     "datetime": "2025-10-24 09:17:39"
+  },
+  {
+    "token_name": "Solano",
+    "token_address": "HhCoh92eN2D2C3XVZj7n2erWWBzufjgg1wgrui8LnMWc",
+    "timestamp": 1761299026.0937746,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 370011.15037661657,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on Solano:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
+    "pattern_match_count": 1626,
+    "historical_win_rate": 0.06457564575645756,
+    "datetime": "2025-10-24 09:43:46"
+  },
+  {
+    "token_name": "Hatched",
+    "token_address": "wKwbmqBW4C8Na7pvu8Z89Bu1Y4C92JCpTp8Vuvrpump",
+    "timestamp": 1761300542.0132878,
+    "ai_confidence": 47.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 155493.5086093248,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on Hatched:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+    "pattern_match_count": 1628,
+    "historical_win_rate": 0.0644963144963145,
+    "datetime": "2025-10-24 10:09:02"
   }
 ]

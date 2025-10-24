@@ -2602,19 +2602,21 @@
   },
   "2025-10-24": {
     "date": "2025-10-24",
-    "total_decisions": 5,
+    "total_decisions": 7,
     "high_confidence_bullish": 0,
-    "learning_signals": 5,
-    "avg_ai_confidence": 46.6,
-    "avg_conviction_score": 4.2,
-    "confidence_sum": 233.0,
-    "conviction_sum": 21,
+    "learning_signals": 7,
+    "avg_ai_confidence": 46.42857142857143,
+    "avg_conviction_score": 4.142857142857143,
+    "confidence_sum": 325.0,
+    "conviction_sum": 29,
     "tokens_processed": [
       "Mother of God",
       "Mother of God",
       "Mika Grok Companion",
       "EBTcoin",
-      "Who's the Diva?"
+      "Who's the Diva?",
+      "Solano",
+      "Hatched"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

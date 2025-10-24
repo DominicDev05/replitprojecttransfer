@@ -13,5 +13,19 @@
       "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +13.0%. Final ROI: +13.0% - Monitoring will stop",
       "monitoring_continues": false
     }
+  },
+  "FpX9AAto9yYGNFrauFY2K2Dcmd1YVGNs4faH42CLpump_sell": {
+    "timestamp": 1761299220.950619,
+    "token_address": "FpX9AAto9yYGNFrauFY2K2Dcmd1YVGNs4faH42CLpump",
+    "token_name": "EBTcoin",
+    "signal_type": "sell",
+    "process_id": 441,
+    "content_hash": "b724f56a27431ffb",
+    "metadata": {
+      "token_name": "EBTcoin",
+      "roi_percent": -31.01368445262189,
+      "reason": "Major Drawdown: 35.5% from peak",
+      "monitoring_hours": 0.5393429642253452
+    }
   }
 }

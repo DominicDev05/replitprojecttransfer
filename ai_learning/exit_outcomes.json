@@ -1970,5 +1970,43 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": "2025-10-24T09:46:59.842183",
+    "token_address": "FpX9AAto9yYGNFrauFY2K2Dcmd1YVGNs4faH42CLpump",
+    "token_symbol": "EBTcoin",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -31.01368445262189,
+    "max_roi_achieved": 6.876149954001839,
+    "final_roi": null,
+    "hours_held": 0.5393384870555665,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 173920,
+    "entry_liquidity": 41295,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
+  },
+  {
+    "timestamp": "2025-10-24T10:08:51.677347",
+    "token_address": "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump",
+    "token_symbol": "Diva",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "MAX_TAKE_PROFITS",
+    "final_roi": 53.38276596125293,
+    "max_roi_achieved": 53.38276596125293,
+    "hours_held": 0.8525980567269855,
+    "opportunity_size": "small",
+    "outcome_category": "excellent",
+    "entry_market_cap": 111802,
+    "entry_liquidity": 48513,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 6
   }
 ]

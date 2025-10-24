@@ -1,51 +1,4 @@
 {
-  "dd631a8495348b6e": {
-    "timestamp": 1761212558.669006,
-    "token_address": "8e947JQsHHmLwxR6SR5jdz2ktbemzjpGfRhsCRT4pump",
-    "token_name": "Lick Cat",
-    "signal_type": "buy",
-    "process_id": 166,
-    "content_hash": "dd631a8495348b6e",
-    "metadata": {
-      "token_name": "Lick Cat",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 6,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Lick Cat is a BUY:**\n1. viral social activity\n2. good liquidity 35.5%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 68.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "60c4471838155957": {
-    "timestamp": 1761213449.090956,
-    "token_address": "8e947JQsHHmLwxR6SR5jdz2ktbemzjpGfRhsCRT4pump",
-    "token_name": "Lick Cat",
-    "signal_type": "take_profit_partial",
-    "process_id": 166,
-    "content_hash": "60c4471838155957",
-    "metadata": {
-      "token_name": "Lick Cat",
-      "level": "partial",
-      "roi_percent": 22.892453678461084,
-      "reason": "AI Partial Exit (45%): Take 45% profits: TP 3/3, prudent risk management. Current ROI: +22.9% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "aa423d0d0b5b57d5": {
-    "timestamp": 1761213843.049446,
-    "token_address": "TuRxSumS6hwYfnJrVecWN7uVHVXBLUah9qCHVeqKZEC",
-    "token_name": "Z-Moola",
-    "signal_type": "buy",
-    "process_id": 210,
-    "content_hash": "aa423d0d0b5b57d5",
-    "metadata": {
-      "token_name": "Z-Moola",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 6,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Z-Moola is a BUY:**\n1. strong social presence\n2. good liquidity 34.4%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
-      "ai_confidence": 60.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
   "d6da987edd712563": {
     "timestamp": 1761215505.2424247,
     "token_address": "TuRxSumS6hwYfnJrVecWN7uVHVXBLUah9qCHVeqKZEC",
@@ -438,6 +391,35 @@
       "level": "100%",
       "roi_percent": 12.951467773385092,
       "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +13.0%. Final ROI: +13.0% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "b724f56a27431ffb": {
+    "timestamp": 1761299220.950619,
+    "token_address": "FpX9AAto9yYGNFrauFY2K2Dcmd1YVGNs4faH42CLpump",
+    "token_name": "EBTcoin",
+    "signal_type": "sell",
+    "process_id": 441,
+    "content_hash": "b724f56a27431ffb",
+    "metadata": {
+      "token_name": "EBTcoin",
+      "roi_percent": -31.01368445262189,
+      "reason": "Major Drawdown: 35.5% from peak",
+      "monitoring_hours": 0.5393429642253452
+    }
+  },
+  "8e493de8dc8a7094": {
+    "timestamp": 1761300530.864597,
+    "token_address": "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump",
+    "token_name": "Who's the Diva?",
+    "signal_type": "take_profit_partial",
+    "process_id": 89,
+    "content_hash": "8e493de8dc8a7094",
+    "metadata": {
+      "token_name": "Who's the Diva?",
+      "level": "partial",
+      "roi_percent": 53.38276596125293,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, \ud83d\udcbc MOON BAG: Consider keeping remainder for potential moonshot. Current ROI: +53.4% - Monitoring will stop",
       "monitoring_continues": false
     }
   }
