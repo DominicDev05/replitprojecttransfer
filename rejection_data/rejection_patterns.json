@@ -127,12 +127,12 @@
   },
   "DUPLICATE_DISCOVERY_OTHER": {
     "rejection_pattern": "DUPLICATE_DISCOVERY_OTHER",
-    "count": 267,
-    "avg_market_cap": 184728.43285488905,
-    "avg_liquidity": 55696.15258426964,
-    "avg_volume_24h": 1181266.3198501864,
+    "count": 269,
+    "avg_market_cap": 184241.64656828833,
+    "avg_liquidity": 55856.83568773232,
+    "avg_volume_24h": 1179777.8435687723,
     "first_seen": "2025-10-21T23:19:33.685701",
-    "last_seen": "2025-10-24T10:35:03.854398"
+    "last_seen": "2025-10-24T10:35:15.176036"
   },
   "SOCIAL_SOCIAL_REQUIREMENTS": {
     "rejection_pattern": "SOCIAL_SOCIAL_REQUIREMENTS",
