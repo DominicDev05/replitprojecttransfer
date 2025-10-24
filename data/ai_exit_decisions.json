@@ -40330,5 +40330,77 @@
       "drawdown": 10.927000898433928
     },
     "decision_timestamp": 1761298512.955817
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-4.8%",
+      "confidence": 0.49133858267716524,
+      "technical_context": {
+        "current_roi": -4.802207911683533,
+        "max_roi_achieved": 6.876149954001839,
+        "drawdown_from_peak": 10.927000898433928,
+        "time_in_trade_hours": 0.36035582151677875,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 6.876149954001839,
+        "dump_from_ath_pct": 10.927000898433928,
+        "time_since_ath_minutes": 18.982015625635782,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": -33.531324711998344,
+        "roi_velocity_15min": -39.69928566959649,
+        "roi_velocity_30min": -13.333750951627039,
+        "roi_acceleration": 6.167962005528317,
+        "volatility_regime": "moderate",
+        "reversal_signals": {
+          "bearish_signals": 1,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -13.326294365084074,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1761298575.5048857
+    },
+    "token_context": {
+      "symbol": "EBTcoin",
+      "address": "FpX9AAto9yYGNFrauFY2K2Dcmd1YVGNs4faH42CLpump",
+      "entry_price": 0.0001741,
+      "current_price": 0.0001655,
+      "market_cap": 165568,
+      "entry_market_cap": 173920,
+      "liquidity": 48485,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1761297278.223618,
+      "current_roi": -4.802207911683533,
+      "max_roi": 6.876149954001839,
+      "drawdown": 10.927000898433928
+    },
+    "decision_timestamp": 1761298575.5050235
   }
 ]
