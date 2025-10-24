@@ -1,0 +1,62 @@
+{
+  "CSgAt76hAjjNyiv6UikFsHcjsLpXwmjSjCHaDF7aCoCa_sell": {
+    "timestamp": 1761295979.236963,
+    "token_address": "CSgAt76hAjjNyiv6UikFsHcjsLpXwmjSjCHaDF7aCoCa",
+    "token_name": "COCACOIN",
+    "signal_type": "sell",
+    "process_id": 51,
+    "content_hash": "e230b52b999a5fa5",
+    "metadata": {
+      "token_name": "COCACOIN",
+      "roi_percent": -40.39154158382509,
+      "reason": "Major Drawdown: 42.2% from peak",
+      "monitoring_hours": 9.643793333503934
+    }
+  },
+  "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump_take_profit_partial": {
+    "timestamp": 1761296129.0064232,
+    "token_address": "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump",
+    "token_name": "What if?",
+    "signal_type": "take_profit_partial",
+    "process_id": 51,
+    "content_hash": "dd1c9024d8742a9e",
+    "metadata": {
+      "token_name": "What if?",
+      "level": "partial",
+      "roi_percent": 41.27213935116757,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +41.3% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump_buy": {
+    "timestamp": 1761297460.640269,
+    "token_address": "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump",
+    "token_name": "Who's the Diva?",
+    "signal_type": "buy",
+    "process_id": 51,
+    "content_hash": "0579af7fcfc9699c",
+    "metadata": {
+      "token_name": "Who's the Diva?",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Who's the Diva? is a BUY:**\n1. viral social activity\n2. good liquidity 35.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 68.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump_take_profit_100%": {
+    "timestamp": 1761297910.0105224,
+    "token_address": "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump",
+    "token_name": "Who's the Diva?",
+    "signal_type": "take_profit_100%",
+    "process_id": 51,
+    "content_hash": "5ff784951307d912",
+    "metadata": {
+      "token_name": "Who's the Diva?",
+      "level": "100%",
+      "roi_percent": 27.44315844081501,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +27.4%. Final ROI: +27.4% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  }
+}

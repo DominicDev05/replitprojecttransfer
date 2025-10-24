@@ -1,0 +1,47 @@
+{
+  "CSgAt76hAjjNyiv6UikFsHcjsLpXwmjSjCHaDF7aCoCa_sell": {
+    "timestamp": 1761295979.888938,
+    "token_address": "CSgAt76hAjjNyiv6UikFsHcjsLpXwmjSjCHaDF7aCoCa",
+    "token_name": "COCACOIN",
+    "signal_type": "sell",
+    "process_id": 61,
+    "content_hash": "e230b52b999a5fa5",
+    "metadata": {
+      "token_name": "COCACOIN",
+      "roi_percent": -40.39154158382509,
+      "reason": "Major Drawdown: 42.2% from peak",
+      "monitoring_hours": 9.64406369778845
+    }
+  },
+  "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump_take_profit_partial": {
+    "timestamp": 1761296129.0528905,
+    "token_address": "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump",
+    "token_name": "What if?",
+    "signal_type": "take_profit_partial",
+    "process_id": 61,
+    "content_hash": "dd1c9024d8742a9e",
+    "metadata": {
+      "token_name": "What if?",
+      "level": "partial",
+      "roi_percent": 41.27213935116757,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +41.3% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "FpX9AAto9yYGNFrauFY2K2Dcmd1YVGNs4faH42CLpump_buy": {
+    "timestamp": 1761297276.783558,
+    "token_address": "FpX9AAto9yYGNFrauFY2K2Dcmd1YVGNs4faH42CLpump",
+    "token_name": "EBTcoin",
+    "signal_type": "buy",
+    "process_id": 61,
+    "content_hash": "7b81f548d1ba3ce6",
+    "metadata": {
+      "token_name": "EBTcoin",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on EBTcoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  }
+}

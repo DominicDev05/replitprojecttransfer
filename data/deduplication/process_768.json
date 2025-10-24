@@ -1,0 +1,140 @@
+{
+  "g2M4twkhi5uGMdHQS8RbugciyABB2CmngqSUBDupump_buy": {
+    "timestamp": 1761235807.6220462,
+    "token_address": "g2M4twkhi5uGMdHQS8RbugciyABB2CmngqSUBDupump",
+    "token_name": "AISI SPACE",
+    "signal_type": "buy",
+    "process_id": 768,
+    "content_hash": "d9cafa64e2db7941",
+    "metadata": {
+      "token_name": "AISI SPACE",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why AISI SPACE is a BUY:**\n1. strong social presence\n2. good liquidity 35.2%\n3. positive name signals\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "2S3C4t8kvrTkAYNjLHdgMA6Pxxi4aUctUoAZhFTqoray_buy": {
+    "timestamp": 1761241660.1533885,
+    "token_address": "2S3C4t8kvrTkAYNjLHdgMA6Pxxi4aUctUoAZhFTqoray",
+    "token_name": "LYSY",
+    "signal_type": "buy",
+    "process_id": 768,
+    "content_hash": "711a23662b781001",
+    "metadata": {
+      "token_name": "LYSY",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on LYSY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "2S3C4t8kvrTkAYNjLHdgMA6Pxxi4aUctUoAZhFTqoray_sell": {
+    "timestamp": 1761251761.05927,
+    "token_address": "2S3C4t8kvrTkAYNjLHdgMA6Pxxi4aUctUoAZhFTqoray",
+    "token_name": "LYSY",
+    "signal_type": "sell",
+    "process_id": 768,
+    "content_hash": "3c85bb285a0f2174",
+    "metadata": {
+      "token_name": "LYSY",
+      "roi_percent": -23.190921793623236,
+      "reason": "Major Drawdown: 35.4% from peak",
+      "monitoring_hours": 2.805101655522982
+    }
+  },
+  "5nvNUh3ZU2Q3AJmD5YP8ykcUSv2P8C4Z8MKt5vmTpump_buy": {
+    "timestamp": 1761252265.596956,
+    "token_address": "5nvNUh3ZU2Q3AJmD5YP8ykcUSv2P8C4Z8MKt5vmTpump",
+    "token_name": "Animals Wif Guns",
+    "signal_type": "buy",
+    "process_id": 768,
+    "content_hash": "a00022b25c87bc99",
+    "metadata": {
+      "token_name": "Animals Wif Guns",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Animals Wif Guns is a BUY:**\n1. viral social activity\n2. good liquidity 35.4%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "5nvNUh3ZU2Q3AJmD5YP8ykcUSv2P8C4Z8MKt5vmTpump_take_profit_partial": {
+    "timestamp": 1761253364.026468,
+    "token_address": "5nvNUh3ZU2Q3AJmD5YP8ykcUSv2P8C4Z8MKt5vmTpump",
+    "token_name": "Animals Wif Guns",
+    "signal_type": "take_profit_partial",
+    "process_id": 768,
+    "content_hash": "1769ad4312e23a4a",
+    "metadata": {
+      "token_name": "Animals Wif Guns",
+      "level": "partial",
+      "roi_percent": 38.7321726245601,
+      "reason": "AI Partial Exit (45%): Take 45% profits: TP 3/3, dump from ATH: -11.8%. Current ROI: +38.7% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "g2M4twkhi5uGMdHQS8RbugciyABB2CmngqSUBDupump_sell": {
+    "timestamp": 1761254521.9197505,
+    "token_address": "g2M4twkhi5uGMdHQS8RbugciyABB2CmngqSUBDupump",
+    "token_name": "AISI SPACE",
+    "signal_type": "sell",
+    "process_id": 768,
+    "content_hash": "6297557d265bae9c",
+    "metadata": {
+      "token_name": "AISI SPACE",
+      "roi_percent": -33.3589567858929,
+      "reason": "Major Drawdown: 35.6% from peak",
+      "monitoring_hours": 5.197657463285658
+    }
+  },
+  "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump_buy": {
+    "timestamp": 1761255560.1216333,
+    "token_address": "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump",
+    "token_name": "What if?",
+    "signal_type": "buy",
+    "process_id": 768,
+    "content_hash": "a8bf5a66ceac2b4e",
+    "metadata": {
+      "token_name": "What if?",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on What if?:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump_take_profit_100%": {
+    "timestamp": 1761255934.0357969,
+    "token_address": "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump",
+    "token_name": "What if?",
+    "signal_type": "take_profit_100%",
+    "process_id": 768,
+    "content_hash": "9e557e66caeb54cf",
+    "metadata": {
+      "token_name": "What if?",
+      "level": "100%",
+      "roi_percent": 14.689784243793918,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +14.7%. Final ROI: +14.7% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "CSgAt76hAjjNyiv6UikFsHcjsLpXwmjSjCHaDF7aCoCa_buy": {
+    "timestamp": 1761261258.7473505,
+    "token_address": "CSgAt76hAjjNyiv6UikFsHcjsLpXwmjSjCHaDF7aCoCa",
+    "token_name": "COCACOIN",
+    "signal_type": "buy",
+    "process_id": 768,
+    "content_hash": "f2bf426cf3d0d3a1",
+    "metadata": {
+      "token_name": "COCACOIN",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why COCACOIN is a BUY:**\n1. strong social presence\n2. excellent liquidity 83.4%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 62.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump_take_profit_100%": {
+    "timestamp": 1761298449.8187635,
+    "token_address": "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump",
+    "token_name": "Who's the Diva?",
+    "signal_type": "take_profit_100%",
+    "process_id": 441,
+    "content_hash": "64fa09bfa02ff9a7",
+    "metadata": {
+      "token_name": "Who's the Diva?",
+      "level": "100%",
+      "roi_percent": 12.951467773385092,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +13.0%. Final ROI: +13.0% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  }
+}

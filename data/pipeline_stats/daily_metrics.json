@@ -2561,13 +2561,13 @@
   },
   "2025-10-23": {
     "date": "2025-10-23",
-    "total_decisions": 18,
+    "total_decisions": 27,
     "high_confidence_bullish": 0,
-    "learning_signals": 18,
-    "avg_ai_confidence": 47.44444444444444,
-    "avg_conviction_score": 4.222222222222222,
-    "confidence_sum": 854.0,
-    "conviction_sum": 76,
+    "learning_signals": 27,
+    "avg_ai_confidence": 49.629629629629626,
+    "avg_conviction_score": 4.444444444444445,
+    "confidence_sum": 1340.0,
+    "conviction_sum": 120,
     "tokens_processed": [
       "Poly Collective",
       "Apple",
@@ -2586,7 +2586,35 @@
       "TRENCHMARK AI",
       "Mr.Amwal",
       "Serif AI ",
-      "asset"
+      "asset",
+      "Solano",
+      "AISI SPACE",
+      "LYSY",
+      "Jobs Not Finished",
+      "Animals Wif Guns",
+      "What if?",
+      "IT DO BE LIKE THAT MR.STANCIL",
+      "COCACOIN",
+      "Diamond Balls Only Auto Flywheel"
+    ],
+    "bullish_ratio": 0.0,
+    "learning_ratio": 1.0
+  },
+  "2025-10-24": {
+    "date": "2025-10-24",
+    "total_decisions": 5,
+    "high_confidence_bullish": 0,
+    "learning_signals": 5,
+    "avg_ai_confidence": 46.6,
+    "avg_conviction_score": 4.2,
+    "confidence_sum": 233.0,
+    "conviction_sum": 21,
+    "tokens_processed": [
+      "Mother of God",
+      "Mother of God",
+      "Mika Grok Companion",
+      "EBTcoin",
+      "Who's the Diva?"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

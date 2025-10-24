@@ -1,0 +1,142 @@
+{
+  "address": "FpX9AAto9yYGNFrauFY2K2Dcmd1YVGNs4faH42CLpump",
+  "symbol": "EBTcoin",
+  "name": "EBTcoin",
+  "entry_time": 1761297278.223618,
+  "entry_price": 0.0001741,
+  "entry_market_cap": 173920,
+  "entry_liquidity": 49817,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 50.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1761556478.223618,
+  "monitoring_session_id": "c9e3c14c-b3b5-4de6-920b-042aa84834cf",
+  "monitoring_session_start_time": 1761297278.2236176,
+  "max_price_seen": 0.0001858,
+  "current_price": 0.0001655,
+  "last_price_update": 1761298543.6124203,
+  "ath_price": 0.0001858,
+  "ath_timestamp": 1761297436.5836446,
+  "ath_market_cap": 185879,
+  "current_market_cap": 165568,
+  "max_market_cap": 185879,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0005223000000000001,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0008705,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0013928,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 50.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": -4.802207911683533,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1761297278.9490755,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1761297313.0717506,
+      "roi": 0.13684452621895124
+    },
+    {
+      "timestamp": 1761297350.5177531,
+      "roi": -1.2603495860165592
+    },
+    {
+      "timestamp": 1761297391.5437694,
+      "roi": 1.6961821527138914
+    },
+    {
+      "timestamp": 1761297436.5836298,
+      "roi": 5.826816927322907
+    },
+    {
+      "timestamp": 1761297486.2579198,
+      "roi": 6.876149954001839
+    },
+    {
+      "timestamp": 1761297540.5294068,
+      "roi": 6.876149954001839
+    },
+    {
+      "timestamp": 1761297600.3200538,
+      "roi": 6.721481140754369
+    },
+    {
+      "timestamp": 1761297665.7152994,
+      "roi": 5.230565777368906
+    },
+    {
+      "timestamp": 1761297737.6546214,
+      "roi": 5.230565777368906
+    },
+    {
+      "timestamp": 1761297816.5334303,
+      "roi": -0.19721711131554737
+    },
+    {
+      "timestamp": 1761297903.242184,
+      "roi": -0.19721711131554737
+    },
+    {
+      "timestamp": 1761297998.4997842,
+      "roi": -0.19721711131554737
+    },
+    {
+      "timestamp": 1761298103.7477796,
+      "roi": -0.19721711131554737
+    },
+    {
+      "timestamp": 1761298218.8237348,
+      "roi": -1.4799908003679851
+    },
+    {
+      "timestamp": 1761298345.4050863,
+      "roi": -1.4799908003679851
+    },
+    {
+      "timestamp": 1761298447.1806602,
+      "roi": -3.8063477460901565
+    },
+    {
+      "timestamp": 1761298481.4772909,
+      "roi": -4.802207911683533
+    },
+    {
+      "timestamp": 1761298512.5115712,
+      "roi": -4.802207911683533
+    },
+    {
+      "timestamp": 1761298543.6124208,
+      "roi": -4.802207911683533
+    }
+  ]
+}

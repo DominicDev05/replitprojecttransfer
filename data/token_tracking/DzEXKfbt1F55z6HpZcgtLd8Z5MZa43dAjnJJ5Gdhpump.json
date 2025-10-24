@@ -1,0 +1,106 @@
+{
+  "address": "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump",
+  "symbol": "Diva",
+  "name": "Who's the Diva?",
+  "entry_time": 1761297462.3243256,
+  "entry_price": 0.0001114,
+  "entry_market_cap": 111802,
+  "entry_liquidity": 39174,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 6,
+  "signal_type": "EARLY_ENTRY",
+  "ai_confidence": 68.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1761556662.3243256,
+  "monitoring_session_id": "2c38097d-32ef-4b94-91d8-5e64f6796aec",
+  "monitoring_session_start_time": 1761297462.324325,
+  "max_price_seen": 0.0001424,
+  "current_price": 0.0001262,
+  "last_price_update": 1761298447.134846,
+  "ath_price": 0.0001424,
+  "ath_timestamp": 1761297907.80152,
+  "ath_market_cap": 142484,
+  "current_market_cap": 126282,
+  "max_market_cap": 142484,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0003342,
+      "target_multiplier": 3.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.000557,
+      "target_multiplier": 5.0,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0008912,
+      "target_multiplier": 8.0,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 2,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 50.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 2,
+  "worst_drawdown_pct": -0.32468113271676713,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1761297463.6563952,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1761297497.8217905,
+      "roi": -0.32468113271676713
+    },
+    {
+      "timestamp": 1761297558.999664,
+      "roi": 11.24577377864439
+    },
+    {
+      "timestamp": 1761297626.0606508,
+      "roi": 8.622386003828195
+    },
+    {
+      "timestamp": 1761297699.8036692,
+      "roi": 2.0178529901075115
+    },
+    {
+      "timestamp": 1761297782.7582958,
+      "roi": 6.598271945045705
+    },
+    {
+      "timestamp": 1761297814.4261758,
+      "roi": 26.293805119765302
+    },
+    {
+      "timestamp": 1761297845.5420706,
+      "roi": 24.725854635874136
+    },
+    {
+      "timestamp": 1761297876.717858,
+      "roi": 24.664138387506483
+    },
+    {
+      "timestamp": 1761297907.8015103,
+      "roi": 27.327775889518975
+    },
+    {
+      "timestamp": 1761298447.1348472,
+      "roi": 27.44315844081501
+    }
+  ]
+}

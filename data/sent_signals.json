@@ -1,106 +1,4 @@
 {
-  "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump_buy": {
-    "timestamp": 1761161986.2716708,
-    "ttl": 86400,
-    "token_address": "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "Pokemon National Geographic",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Pokemon National Geographic:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 55.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump_take_profit_100%": {
-    "timestamp": 1761162661.1615129,
-    "ttl": 86400,
-    "token_address": "3Ba9GmcMfroLMnPS5Dphnmi2q8XHV1CEr5xkBkUKpump",
-    "signal_type": "take_profit",
-    "level": "100%",
-    "metadata": {
-      "token_name": "Pokemon National Geographic",
-      "level": "100%",
-      "roi_percent": 11.630219864789666,
-      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +11.6%. Final ROI: +11.6% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "E7R7UMCrdXXfTXTXKV1A4dCARQwQkpCS6E6knGgEpump_buy": {
-    "timestamp": 1761162722.927097,
-    "ttl": 86400,
-    "token_address": "E7R7UMCrdXXfTXTXKV1A4dCARQwQkpCS6E6knGgEpump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "Fear",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 6,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Fear is a BUY:**\n1. viral social activity\n2. good liquidity 32.7%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "ai_confidence": 65.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "5qhC9LpnqRTjmbmSHasWYGAfCrJZYPZSPBnjqCtvsJV_buy": {
-    "timestamp": 1761164370.8014994,
-    "ttl": 86400,
-    "token_address": "5qhC9LpnqRTjmbmSHasWYGAfCrJZYPZSPBnjqCtvsJV",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "TULIP MANIA",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on TULIP MANIA:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 50.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "5qhC9LpnqRTjmbmSHasWYGAfCrJZYPZSPBnjqCtvsJV_take_profit_partial": {
-    "timestamp": 1761175789.4854577,
-    "ttl": 86400,
-    "token_address": "5qhC9LpnqRTjmbmSHasWYGAfCrJZYPZSPBnjqCtvsJV",
-    "signal_type": "take_profit",
-    "level": "partial",
-    "metadata": {
-      "token_name": "TULIP MANIA",
-      "level": "partial",
-      "roi_percent": 21.55382570723372,
-      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +21.6% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "Aj8VSASJArUW3h9gkBKctzjGRDzUTvNQ2rzgcfiGKtu_buy": {
-    "timestamp": 1761208312.636155,
-    "ttl": 86400,
-    "token_address": "Aj8VSASJArUW3h9gkBKctzjGRDzUTvNQ2rzgcfiGKtu",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "Covert Skins Index",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Covert Skins Index:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 58.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "Aj8VSASJArUW3h9gkBKctzjGRDzUTvNQ2rzgcfiGKtu_take_profit_partial": {
-    "timestamp": 1761208714.492058,
-    "ttl": 86400,
-    "token_address": "Aj8VSASJArUW3h9gkBKctzjGRDzUTvNQ2rzgcfiGKtu",
-    "signal_type": "take_profit",
-    "level": "partial",
-    "metadata": {
-      "token_name": "Covert Skins Index",
-      "level": "partial",
-      "roi_percent": 24.211510068168256,
-      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +24.2% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
   "8e947JQsHHmLwxR6SR5jdz2ktbemzjpGfRhsCRT4pump_buy": {
     "timestamp": 1761212558.6689894,
     "ttl": 86400,
@@ -217,6 +115,180 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Serif AI :**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
       "ai_confidence": 50.0,
       "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "g2M4twkhi5uGMdHQS8RbugciyABB2CmngqSUBDupump_buy": {
+    "timestamp": 1761235807.6220334,
+    "ttl": 86400,
+    "token_address": "g2M4twkhi5uGMdHQS8RbugciyABB2CmngqSUBDupump",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "token_name": "AISI SPACE",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why AISI SPACE is a BUY:**\n1. strong social presence\n2. good liquidity 35.2%\n3. positive name signals\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "2S3C4t8kvrTkAYNjLHdgMA6Pxxi4aUctUoAZhFTqoray_buy": {
+    "timestamp": 1761241660.1533737,
+    "ttl": 86400,
+    "token_address": "2S3C4t8kvrTkAYNjLHdgMA6Pxxi4aUctUoAZhFTqoray",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "token_name": "LYSY",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on LYSY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "5nvNUh3ZU2Q3AJmD5YP8ykcUSv2P8C4Z8MKt5vmTpump_buy": {
+    "timestamp": 1761252265.5969443,
+    "ttl": 86400,
+    "token_address": "5nvNUh3ZU2Q3AJmD5YP8ykcUSv2P8C4Z8MKt5vmTpump",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "token_name": "Animals Wif Guns",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Animals Wif Guns is a BUY:**\n1. viral social activity\n2. good liquidity 35.4%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 65.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "5nvNUh3ZU2Q3AJmD5YP8ykcUSv2P8C4Z8MKt5vmTpump_take_profit_partial": {
+    "timestamp": 1761253364.026456,
+    "ttl": 86400,
+    "token_address": "5nvNUh3ZU2Q3AJmD5YP8ykcUSv2P8C4Z8MKt5vmTpump",
+    "signal_type": "take_profit",
+    "level": "partial",
+    "metadata": {
+      "token_name": "Animals Wif Guns",
+      "level": "partial",
+      "roi_percent": 38.7321726245601,
+      "reason": "AI Partial Exit (45%): Take 45% profits: TP 3/3, dump from ATH: -11.8%. Current ROI: +38.7% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump_buy": {
+    "timestamp": 1761255560.121618,
+    "ttl": 86400,
+    "token_address": "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "token_name": "What if?",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on What if?:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 55.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump_take_profit_100%": {
+    "timestamp": 1761255934.035785,
+    "ttl": 86400,
+    "token_address": "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump",
+    "signal_type": "take_profit",
+    "level": "100%",
+    "metadata": {
+      "token_name": "What if?",
+      "level": "100%",
+      "roi_percent": 14.689784243793918,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +14.7%. Final ROI: +14.7% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "CSgAt76hAjjNyiv6UikFsHcjsLpXwmjSjCHaDF7aCoCa_buy": {
+    "timestamp": 1761261258.7473364,
+    "ttl": 86400,
+    "token_address": "CSgAt76hAjjNyiv6UikFsHcjsLpXwmjSjCHaDF7aCoCa",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "token_name": "COCACOIN",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why COCACOIN is a BUY:**\n1. strong social presence\n2. excellent liquidity 83.4%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 62.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "CSgAt76hAjjNyiv6UikFsHcjsLpXwmjSjCHaDF7aCoCa_sell": {
+    "timestamp": 1761295979.888064,
+    "ttl": 3600,
+    "token_address": "CSgAt76hAjjNyiv6UikFsHcjsLpXwmjSjCHaDF7aCoCa",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "COCACOIN",
+      "roi_percent": -40.39154158382509,
+      "reason": "Major Drawdown: 42.2% from peak",
+      "monitoring_hours": 9.64406369778845
+    }
+  },
+  "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump_take_profit_partial": {
+    "timestamp": 1761296129.0528717,
+    "ttl": 86400,
+    "token_address": "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump",
+    "signal_type": "take_profit",
+    "level": "partial",
+    "metadata": {
+      "token_name": "What if?",
+      "level": "partial",
+      "roi_percent": 41.27213935116757,
+      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +41.3% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  },
+  "FpX9AAto9yYGNFrauFY2K2Dcmd1YVGNs4faH42CLpump_buy": {
+    "timestamp": 1761297276.7835464,
+    "ttl": 86400,
+    "token_address": "FpX9AAto9yYGNFrauFY2K2Dcmd1YVGNs4faH42CLpump",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "token_name": "EBTcoin",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on EBTcoin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump_buy": {
+    "timestamp": 1761297460.640253,
+    "ttl": 86400,
+    "token_address": "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "token_name": "Who's the Diva?",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Who's the Diva? is a BUY:**\n1. viral social activity\n2. good liquidity 35.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
+      "ai_confidence": 68.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump_take_profit_100%": {
+    "timestamp": 1761298449.8180277,
+    "ttl": 86400,
+    "token_address": "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump",
+    "signal_type": "take_profit",
+    "level": "100%",
+    "metadata": {
+      "token_name": "Who's the Diva?",
+      "level": "100%",
+      "roi_percent": 12.951467773385092,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +13.0%. Final ROI: +13.0% - Monitoring will stop",
+      "monitoring_continues": false
     }
   }
 }
