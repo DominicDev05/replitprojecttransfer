@@ -82,6 +82,9 @@ class TrackingState:
     current_market_cap: int = 0
     max_market_cap: int = 0  # Track peak market cap for accurate ROI/drawdown calculations
     
+    # Liquidity tracking (for rug pull detection)
+    current_liquidity: int = 0  # Current liquidity updated each monitoring cycle
+    
     # Take-profit configuration
     take_profit_levels: List[TakeProfitLevel] = None
     take_profits_hit: int = 0

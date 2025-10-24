@@ -9805,5 +9805,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "MAX_TAKE_PROFITS"
+  },
+  {
+    "timestamp": 1761301459.918828,
+    "token_address": "23VS6aQ2c83uvQ9HnKxoixMRjvZGWk6eY9iTDdEopump",
+    "token_symbol": "SERIF",
+    "token_name": "Serif AI ",
+    "entry_market_cap": 140922,
+    "entry_liquidity": 44067,
+    "social_score": 85,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -100.0,
+    "learning_roi": -100.0,
+    "max_roi": 16028.142518556364,
+    "hours_held": 19.08514291379187,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "Clear loss: -100.0%",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "honeypot_rug_zero_liquidity"
   }
 ]

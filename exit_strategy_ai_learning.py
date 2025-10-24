@@ -521,14 +521,115 @@ class ExitStrategyAILearning:
             return 0.5
     
     def _assess_timing_confidence(self, token_data: Dict[str, Any]) -> float:
-        """Assess confidence in timing based on learned patterns"""
-        # Placeholder - implement based on historical timing success
-        return 0.6
+        """Assess confidence in timing based on learned patterns from 73+ exit outcomes"""
+        try:
+            if not self.exit_outcomes:
+                return 0.6  # Default if no data
+            
+            # Find similar exits based on ROI and market conditions
+            current_roi = token_data.get('current_roi_pct', 0)
+            similar_exits = []
+            
+            for outcome in self.exit_outcomes:
+                # NULL-SAFE: Handle None/null ROI values
+                outcome_roi = outcome.get('roi_at_exit')
+                if outcome_roi is None:
+                    continue  # Skip null entries
+                
+                # Convert to float if string
+                try:
+                    outcome_roi = float(outcome_roi)
+                except (TypeError, ValueError):
+                    continue  # Skip invalid values
+                
+                # Match exits with similar ROI (±20%)
+                if abs(outcome_roi - current_roi) < 20:
+                    similar_exits.append(outcome)
+            
+            if not similar_exits:
+                return 0.6  # Default if no matches
+            
+            # Calculate timing quality: how many were "correct" exits?
+            correct_exits = sum(1 for e in similar_exits if e.get('was_correct_sell', False))
+            premature_exits = sum(1 for e in similar_exits if e.get('was_premature', False))
+            
+            # Higher confidence if historical exits at this ROI were correct
+            if len(similar_exits) > 3:
+                confidence = correct_exits / len(similar_exits)
+                
+                # Penalty for premature exits
+                if premature_exits > 0:
+                    premature_rate = premature_exits / len(similar_exits)
+                    confidence -= premature_rate * 0.3
+                
+                logger.debug(f"📊 TIMING LEARNING: {len(similar_exits)} similar exits at ~{current_roi:.0f}% ROI, {confidence:.1%} were correct")
+                return max(0.3, min(1.0, confidence))
+            
+            return 0.6  # Default for small sample
+            
+        except Exception as e:
+            logger.error(f"Error assessing timing confidence: {e}")
+            return 0.6
     
     def _assess_token_resilience(self, token_data: Dict[str, Any]) -> float:
-        """Assess how resilient token is to drawdowns"""
-        # Placeholder - implement based on historical resilience patterns
-        return 0.5
+        """Assess how resilient token is to drawdowns based on historical patterns"""
+        try:
+            if not self.exit_outcomes:
+                return 0.5  # Default if no data
+            
+            # Find tokens with similar market cap and conviction
+            target_mc = token_data.get('entry_market_cap', 0)
+            conviction = token_data.get('conviction_score', 5)
+            similar_tokens = []
+            
+            for outcome in self.exit_outcomes:
+                hist_mc = outcome.get('entry_market_cap', 0)
+                hist_conviction = outcome.get('conviction_score', 5)
+                
+                # Match by market cap (within 3x) and conviction score
+                if hist_mc > 0 and target_mc > 0:
+                    mc_ratio = min(hist_mc, target_mc) / max(hist_mc, target_mc)
+                    if mc_ratio > 0.33 and abs(hist_conviction - conviction) <= 2:
+                        similar_tokens.append(outcome)
+            
+            if not similar_tokens:
+                return 0.5  # Default if no matches
+            
+            # Calculate resilience: tokens that recovered from drawdowns
+            # Look at tokens that dipped but still ended profitable
+            resilient_count = 0
+            for token in similar_tokens:
+                # NULL-SAFE: Handle None/null ROI values
+                final_roi = token.get('roi_at_exit')
+                max_roi = token.get('max_roi_achieved')
+                
+                # Skip if either is null
+                if final_roi is None or max_roi is None:
+                    continue
+                
+                # Convert to float if string
+                try:
+                    final_roi = float(final_roi)
+                    max_roi = float(max_roi)
+                except (TypeError, ValueError):
+                    continue  # Skip invalid values
+                
+                # Token was resilient if it ended positive despite drawdowns
+                if final_roi > 0 and max_roi > final_roi * 1.2:  # Had 20%+ drawdown but recovered
+                    resilient_count += 1
+            
+            # Calculate resilience only if we have valid data
+            if similar_tokens:
+                resilience = resilient_count / len(similar_tokens)
+            else:
+                resilience = 0.5
+            
+            logger.debug(f"📊 RESILIENCE LEARNING: {len(similar_tokens)} similar tokens, {resilience:.1%} showed resilience")
+            return max(0.2, min(0.9, resilience))
+            
+        except Exception as e:
+            logger.error(f"Error assessing token resilience: {e}", exc_info=True)
+            return 0.5
     
     def record_ai_exit_decision(self, token_data: Dict[str, Any], decision_type: str, 
                                 percent_exit: float, roi_at_decision: float, reasoning: str):

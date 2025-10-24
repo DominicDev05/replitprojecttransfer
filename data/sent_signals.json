@@ -260,5 +260,18 @@
       "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, \ud83d\udcbc MOON BAG: Consider keeping remainder for potential moonshot. Current ROI: +53.4% - Monitoring will stop",
       "monitoring_continues": false
     }
+  },
+  "23VS6aQ2c83uvQ9HnKxoixMRjvZGWk6eY9iTDdEopump_sell": {
+    "timestamp": 1761301461.048521,
+    "ttl": 3600,
+    "token_address": "23VS6aQ2c83uvQ9HnKxoixMRjvZGWk6eY9iTDdEopump",
+    "signal_type": "sell",
+    "level": null,
+    "metadata": {
+      "token_name": "Serif AI ",
+      "roi_percent": 16028.142518556364,
+      "reason": "\ud83d\udea8 HONEYPOT RUG DETECTED \ud83d\udea8 Liquidity drained to $0 (CANNOT SELL)",
+      "monitoring_hours": 19.085152643786536
+    }
   }
 }

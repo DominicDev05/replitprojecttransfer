@@ -1,0 +1,16 @@
+{
+  "23VS6aQ2c83uvQ9HnKxoixMRjvZGWk6eY9iTDdEopump_sell": {
+    "timestamp": 1761301461.0494134,
+    "token_address": "23VS6aQ2c83uvQ9HnKxoixMRjvZGWk6eY9iTDdEopump",
+    "token_name": "Serif AI ",
+    "signal_type": "sell",
+    "process_id": 1218,
+    "content_hash": "f12f454d5f8b95d6",
+    "metadata": {
+      "token_name": "Serif AI ",
+      "roi_percent": 16028.142518556364,
+      "reason": "\ud83d\udea8 HONEYPOT RUG DETECTED \ud83d\udea8 Liquidity drained to $0 (CANNOT SELL)",
+      "monitoring_hours": 19.085152643786536
+    }
+  }
+}

@@ -289,6 +289,7 @@ class SuperAIEngine:
     def _find_similar_patterns(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
         """Find similar historical patterns with smart matching"""
         if not self.historical_data or len(self.historical_data) < 5:
+            logger.debug(f"⚠️ PATTERN MATCH: Insufficient data ({len(self.historical_data) if self.historical_data else 0} records)")
             return {'matched_count': 0, 'win_rate': 0}
         
         target_mc = token_data.get('market_cap', 0)
@@ -305,12 +306,12 @@ class SuperAIEngine:
             similarity_score = 0
             factors = 0
             
-            # Market cap similarity (within 3x range)
+            # Market cap similarity (within 3x range) - HIGHEST WEIGHT
             if target_mc > 0 and hist_mc > 0:
                 mc_ratio = min(target_mc, hist_mc) / max(target_mc, hist_mc)
                 if mc_ratio > 0.33:  # Within 3x
-                    similarity_score += mc_ratio
-                    factors += 1
+                    similarity_score += mc_ratio * 2  # Double weight for MC
+                    factors += 2
             
             # Social similarity (within 30 points)
             social_diff = abs(target_social - hist_social)
@@ -319,26 +320,40 @@ class SuperAIEngine:
                 similarity_score += social_sim
                 factors += 1
             
-            # Liquidity similarity (within 3x)
+            # Liquidity similarity (within 3x) - OPTIONAL (many old records have 0)
             if target_liquidity > 0 and hist_liq > 0:
                 liq_ratio = min(target_liquidity, hist_liq) / max(target_liquidity, hist_liq)
                 if liq_ratio > 0.33:
                     similarity_score += liq_ratio
                     factors += 1
+            # IMPORTANT: Don't penalize if liquidity data is missing from historical record
+            # This allows matching old data that didn't track liquidity
             
-            # Average similarity
-            if factors > 0:
+            # Average similarity - require at least 2 factors matched
+            if factors >= 2:
                 avg_sim = similarity_score / factors
-                if avg_sim > 0.5:  # 50%+ similarity
+                if avg_sim > 0.4:  # 40%+ similarity (lowered from 50% for better matching)
                     hist['similarity'] = avg_sim
                     similar_tokens.append(hist)
         
         if not similar_tokens:
+            logger.debug(f"⚠️ PATTERN MATCH: No similar tokens found for MC=${target_mc:,.0f}, Social={target_social}")
             return {'matched_count': 0, 'win_rate': 0}
         
         # Calculate win rate from similar tokens
         winners = [t for t in similar_tokens if t.get('was_profitable', t.get('final_roi', 0) > 0)]
         win_rate = len(winners) / len(similar_tokens) if similar_tokens else 0
+        
+        # 📊 PROOF OF LEARNING: Log pattern matches
+        logger.info(f"📊 PATTERN MATCH: Found {len(similar_tokens)} similar tokens")
+        logger.info(f"   Win Rate: {win_rate:.1%} ({len(winners)} wins, {len(similar_tokens) - len(winners)} losses)")
+        logger.info(f"   Target: MC=${target_mc:,.0f}, Social={target_social}")
+        
+        # Log top 3 most similar for debugging
+        top_matches = sorted(similar_tokens, key=lambda x: x.get('similarity', 0), reverse=True)[:3]
+        for i, match in enumerate(top_matches, 1):
+            roi = match.get('final_roi', 0)
+            logger.debug(f"   #{i}: {match.get('token_name', 'Unknown')} (ROI: {roi:+.1f}%, Sim: {match.get('similarity', 0):.1%})")
         
         return {
             'matched_count': len(similar_tokens),

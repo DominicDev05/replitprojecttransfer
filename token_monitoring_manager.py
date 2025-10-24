@@ -700,6 +700,103 @@ class TokenMonitor:
         if "SELL" in self.state.signals_sent:
             return
         
+        # 🚨 HONEYPOT/RUG DETECTION: Check liquidity drain (HIGHEST PRIORITY)
+        # This catches tokens like Serif AI that show high market cap but $0 liquidity
+        current_liquidity = getattr(self.state, 'current_liquidity', 0)
+        entry_liquidity = getattr(self.state, 'entry_liquidity', 0)
+        
+        # CRITICAL: Detect liquidity drain (honeypot / rug pull)
+        if current_liquidity <= 500:  # Less than $500 liquidity = honeypot
+            # ATOMIC: Set status and flag IMMEDIATELY
+            self.state.status = MonitoringStatus.STOPPED
+            self.state.signals_sent.append("SELL")
+            
+            # AI LEARNING: Record honeypot rug outcome
+            try:
+                hours_held = (time.time() - self.state.entry_time) / 3600
+                token_data = build_enriched_token_data(self.state)
+                
+                exit_strategy_ai.record_sell_signal_outcome(
+                    token_data=token_data,
+                    sell_reason="honeypot_rug_zero_liquidity",
+                    roi_at_exit=self.state.current_roi_pct,
+                    max_roi_achieved=self.state.max_roi_pct,
+                    hours_held=hours_held
+                )
+                
+                # BUY SIGNAL AI LEARNING: Critical for AI to learn rug patterns!
+                buy_signal_ai.record_buy_signal_outcome(
+                    token_data=token_data,
+                    final_roi=-100.0,  # Honeypots are total losses
+                    max_roi=self.state.max_roi_pct,
+                    hours_held=hours_held,
+                    conviction_score=getattr(self.state, 'conviction_score', 8),
+                    exit_reason="honeypot_rug_zero_liquidity"
+                )
+                
+                # Mark as recorded
+                self._ai_outcome_recorded = True
+                
+            except Exception as e:
+                logger.error(f"❌ Failed to record honeypot outcome: {e}")
+            
+            hours_held = (time.time() - self.state.entry_time) / 3600
+            await self.manager._send_sell_signal(
+                self.state,
+                f"🚨 HONEYPOT RUG DETECTED 🚨 Liquidity drained to ${current_liquidity:.0f} (CANNOT SELL)",
+                monitoring_hours=hours_held
+            )
+            await self.stop_monitoring(StopReason.SELL_SIGNAL)
+            logger.error(f"🚨 HONEYPOT RUG: {self.state.symbol} - Liquidity=${current_liquidity:.0f}, MC=${self.state.current_market_cap:,.0f}")
+            return
+        
+        # Check for >90% liquidity drain (rug pull in progress)
+        elif entry_liquidity > 0 and current_liquidity < (entry_liquidity * 0.1):
+            liquidity_drain_pct = ((entry_liquidity - current_liquidity) / entry_liquidity) * 100
+            
+            # ATOMIC: Set status and flag IMMEDIATELY
+            self.state.status = MonitoringStatus.STOPPED
+            self.state.signals_sent.append("SELL")
+            
+            # AI LEARNING: Record liquidity drain rug outcome
+            try:
+                hours_held = (time.time() - self.state.entry_time) / 3600
+                token_data = build_enriched_token_data(self.state)
+                
+                exit_strategy_ai.record_sell_signal_outcome(
+                    token_data=token_data,
+                    sell_reason="liquidity_drain_rug",
+                    roi_at_exit=self.state.current_roi_pct,
+                    max_roi_achieved=self.state.max_roi_pct,
+                    hours_held=hours_held
+                )
+                
+                # BUY SIGNAL AI LEARNING: Teach AI to avoid similar tokens
+                buy_signal_ai.record_buy_signal_outcome(
+                    token_data=token_data,
+                    final_roi=self.state.current_roi_pct,
+                    max_roi=self.state.max_roi_pct,
+                    hours_held=hours_held,
+                    conviction_score=getattr(self.state, 'conviction_score', 8),
+                    exit_reason="liquidity_drain_rug"
+                )
+                
+                # Mark as recorded
+                self._ai_outcome_recorded = True
+                
+            except Exception as e:
+                logger.error(f"❌ Failed to record liquidity drain outcome: {e}")
+            
+            hours_held = (time.time() - self.state.entry_time) / 3600
+            await self.manager._send_sell_signal(
+                self.state,
+                f"🚨 RUG PULL DETECTED 🚨 Liquidity drained {liquidity_drain_pct:.1f}% (${entry_liquidity:,.0f} → ${current_liquidity:,.0f})",
+                monitoring_hours=hours_held
+            )
+            await self.stop_monitoring(StopReason.SELL_SIGNAL)
+            logger.error(f"🚨 LIQUIDITY DRAIN RUG: {self.state.symbol} - {liquidity_drain_pct:.1f}% drain (${entry_liquidity:,.0f} → ${current_liquidity:,.0f})")
+            return
+        
         # Hard stop loss - ATOMIC: Check and set status/flag IMMEDIATELY
         if self.state.current_roi_pct <= -self.state.hard_stop_pct:
             # CRITICAL: Set BOTH status and flag IMMEDIATELY before any async operations

@@ -2008,5 +2008,25 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 6
+  },
+  {
+    "timestamp": "2025-10-24T10:24:19.908952",
+    "token_address": "23VS6aQ2c83uvQ9HnKxoixMRjvZGWk6eY9iTDdEopump",
+    "token_symbol": "SERIF",
+    "exit_type": "sell_signal",
+    "sell_reason": "honeypot_rug_zero_liquidity",
+    "roi_at_exit": 16028.142518556364,
+    "max_roi_achieved": 16028.142518556364,
+    "final_roi": null,
+    "hours_held": 19.08514291379187,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 140922,
+    "entry_liquidity": 0,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
   }
 ]
