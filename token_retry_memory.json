@@ -5688,27 +5688,35 @@
   },
   "GBkFMPxWWHqs3MahFNmdqdPyTxvXAzp7QujmpviM2dxy": {
     "token_name": "Crypto Bitlord",
-    "attempts": 1,
-    "last_attempt_time": 1761420549.2515743,
+    "attempts": 2,
+    "last_attempt_time": 1761421457.8559573,
     "first_attempt_time": 1761420549.2515743,
-    "last_rejection_reason": "5min volume spike 801.5x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "Volume/MC ratio 69.5x exceeds 50.0x limit (STANDARD, 26.8m old)",
     "rejection_history": [
       {
         "time": 1761420549.2515743,
         "reason": "5min volume spike 801.5x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761421457.8559573,
+        "reason": "Volume/MC ratio 69.5x exceeds 50.0x limit (STANDARD, 26.8m old)"
       }
     ]
   },
   "6NS8LtsXoZVaoDCRod1C52SJqhAAiqoKd39Z1YwzogAh": {
     "token_name": "QuantCat",
-    "attempts": 1,
-    "last_attempt_time": 1761420549.3103266,
+    "attempts": 2,
+    "last_attempt_time": 1761421457.8707016,
     "first_attempt_time": 1761420549.3103266,
-    "last_rejection_reason": "5min volume spike 306.6x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 414.1x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1761420549.3103266,
         "reason": "5min volume spike 306.6x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761421457.8707016,
+        "reason": "5min volume spike 414.1x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -5777,6 +5785,32 @@
         "time": 1761421095.4274905,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 130.4x extrapolated ratio (Max for very_young token: 45.0x)",
         "permanent": true
+      }
+    ]
+  },
+  "8QdHY2HuZH4BiYQwUJi1vbGqNQmWE5vy3Hz3gKGPDxtc": {
+    "token_name": "Common",
+    "attempts": 1,
+    "last_attempt_time": 1761421457.8264039,
+    "first_attempt_time": 1761421457.8264039,
+    "last_rejection_reason": "5min volume spike 615.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761421457.8264039,
+        "reason": "5min volume spike 615.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "GGsEfwvbUkTfWfQSrf5RuUESCodsRdk1k5xAiRADRxuF": {
+    "token_name": "$JamFi",
+    "attempts": 1,
+    "last_attempt_time": 1761421457.94266,
+    "first_attempt_time": 1761421457.94266,
+    "last_rejection_reason": "5min volume spike 60.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761421457.94266,
+        "reason": "5min volume spike 60.7x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
