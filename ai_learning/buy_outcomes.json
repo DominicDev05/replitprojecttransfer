@@ -10005,5 +10005,30 @@
     "is_mintable": true,
     "top_holder_percentage": 0,
     "exit_reason": "major_drawdown"
+  },
+  {
+    "timestamp": 1761420728.2768314,
+    "token_address": "7aBn1EwvYqF11Lb486Fd1UvRZgAhqj1qTzV7PUQepump",
+    "token_symbol": "402G",
+    "token_name": "402Gate",
+    "entry_market_cap": 105363,
+    "entry_liquidity": 37450,
+    "social_score": 70,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -35.786756261685795,
+    "learning_roi": -35.786756261685795,
+    "max_roi": 0.0,
+    "hours_held": 0.3039163837167952,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "Clear loss: -35.8%",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "major_drawdown"
   }
 ]

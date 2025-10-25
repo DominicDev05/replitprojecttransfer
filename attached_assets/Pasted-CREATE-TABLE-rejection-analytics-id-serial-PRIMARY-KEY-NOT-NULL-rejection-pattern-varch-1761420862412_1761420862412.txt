@@ -1,0 +1,187 @@
+CREATE TABLE "rejection_analytics" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"rejection_pattern" varchar(200) NOT NULL,
+	"pattern_count" integer,
+	"avg_market_cap" double precision,
+	"avg_liquidity" double precision,
+	"avg_volume_24h" double precision,
+	"first_seen" timestamp,
+	"last_seen" timestamp,
+	"trend_direction" varchar(20),
+	"impact_score" double precision
+);
+CREATE TABLE "telegram_audit_log" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"message_type" varchar(50) NOT NULL,
+	"channel_id" varchar(50) NOT NULL,
+	"message_text" text NOT NULL,
+	"message_length" integer,
+	"token_address" varchar(64),
+	"token_name" varchar(200),
+	"token_symbol" varchar(50),
+	"status_code" integer,
+	"success" boolean,
+	"error_message" text,
+	"sent_at" timestamp,
+	"report_hour_slot" timestamp,
+	"telegram_response" text
+);
+CREATE TABLE "processing_stats" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"date" date NOT NULL,
+	"tokens_discovered" integer,
+	"tokens_processed" integer,
+	"hard_filter_rejections" integer,
+	"bot_volume_rejections" integer,
+	"chart_filter_rejections" integer,
+	"market_validation_rejections" integer,
+	"security_rejections" integer,
+	"social_rejections" integer,
+	"tokens_reaching_social" integer,
+	"signals_generated" integer,
+	"avg_processing_time_ms" double precision,
+	"api_calls_made" integer,
+	"api_errors" integer,
+	"created_at" timestamp,
+	"updated_at" timestamp,
+	CONSTRAINT "processing_stats_date_key" UNIQUE("date")
+);
+CREATE TABLE "exit_signals" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"token_address" varchar(64) NOT NULL,
+	"token_name" varchar(200) NOT NULL,
+	"token_symbol" varchar(50),
+	"entry_timestamp" timestamp NOT NULL,
+	"entry_price" double precision NOT NULL,
+	"entry_market_cap" double precision NOT NULL,
+	"entry_liquidity" double precision,
+	"entry_signal_type" varchar(50),
+	"entry_conviction_score" integer,
+	"entry_ai_confidence" double precision,
+	"exit_timestamp" timestamp NOT NULL,
+	"exit_price" double precision NOT NULL,
+	"exit_market_cap" double precision,
+	"exit_type" varchar(50) NOT NULL,
+	"exit_roi_pct" double precision NOT NULL,
+	"max_roi_pct" double precision,
+	"hours_held" double precision,
+	"ai_exit_reasoning" text,
+	"ai_exit_confidence" double precision,
+	"chart_pattern" varchar(50),
+	"trend_direction" varchar(20),
+	"support_level" double precision,
+	"resistance_level" double precision,
+	"outcome_category" varchar(20)
+);
+CREATE TABLE "token_rejections" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"token_address" varchar(64) NOT NULL,
+	"token_name" varchar(200) NOT NULL,
+	"token_symbol" varchar(50),
+	"rejection_stage" varchar(50) NOT NULL,
+	"rejection_reason" varchar(500) NOT NULL,
+	"rejection_timestamp" timestamp,
+	"market_cap" double precision,
+	"liquidity" double precision,
+	"volume_24h" double precision,
+	"volume_5m" double precision,
+	"price" double precision,
+	"chart_trend" varchar(20),
+	"chart_score" integer,
+	"chart_stage" varchar(20),
+	"volume_mc_ratio" double precision,
+	"liquidity_mc_ratio" double precision,
+	"token_age_hours" double precision
+);
+CREATE TABLE "hourly_statistics" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"discovered" integer DEFAULT 0,
+	"validation_passed" integer DEFAULT 0,
+	"security_passed" integer DEFAULT 0,
+	"volume_blocked" integer DEFAULT 0,
+	"chart_blocked" integer DEFAULT 0,
+	"market_failed" integer DEFAULT 0,
+	"security_failed" integer DEFAULT 0,
+	"social_passed" integer DEFAULT 0,
+	"social_failed" integer DEFAULT 0,
+	"ai_analyzed" integer DEFAULT 0,
+	"buy_signals" integer DEFAULT 0,
+	"learning_signals" integer DEFAULT 0,
+	"total_signals" integer DEFAULT 0,
+	"telegram_sent" integer DEFAULT 0,
+	"telegram_failed" integer DEFAULT 0,
+	"api_errors" integer DEFAULT 0,
+	"rate_limits" integer DEFAULT 0,
+	"unique_tokens" text DEFAULT '[]',
+	"rejected_reasons" text DEFAULT '{}',
+	"top_performers" text DEFAULT '[]',
+	"last_report_time" timestamp DEFAULT CURRENT_TIMESTAMP,
+	"start_time" timestamp DEFAULT CURRENT_TIMESTAMP,
+	"updated_at" timestamp DEFAULT CURRENT_TIMESTAMP,
+	"tp_signals" integer DEFAULT 0,
+	"sell_signals" integer DEFAULT 0,
+	"last_report_slot" timestamp
+);
+CREATE TABLE "discovered_tokens" (
+	"id" serial PRIMARY KEY NOT NULL,
+	"token_address" varchar(64) NOT NULL,
+	"token_name" varchar(200),
+	"token_symbol" varchar(50),
+	"first_discovered_at" timestamp NOT NULL,
+	"discovery_count" integer,
+	"last_seen_at" timestamp,
+	"was_signaled" boolean,
+	"signal_type" varchar(50),
+	"signal_sent_at" timestamp,
+	"entry_price" double precision,
+	"entry_market_cap" double precision,
+	"entry_liquidity" double precision,
+	"monitoring_started" boolean,
+	"monitoring_session_id" varchar(64),
+	"final_outcome" varchar(50),
+	"final_roi" double precision
+);
+ALTER TABLE "signal_history" DROP CONSTRAINT "signal_history_token_id_fkey";
+ALTER TABLE "signal_history" ADD COLUMN "token_address" varchar(64) NOT NULL;
+ALTER TABLE "signal_history" ADD COLUMN "token_name" varchar(200) NOT NULL;
+ALTER TABLE "signal_history" ADD COLUMN "token_symbol" varchar(50);
+ALTER TABLE "signal_history" ADD COLUMN "signal_timestamp" timestamp;
+ALTER TABLE "signal_history" ADD COLUMN "roi_at_signal" double precision;
+ALTER TABLE "signal_history" ADD COLUMN "price_at_signal" double precision;
+ALTER TABLE "signal_history" ADD COLUMN "market_cap_at_signal" double precision;
+ALTER TABLE "signal_history" ADD COLUMN "monitoring_active" boolean;
+ALTER TABLE "signal_history" ADD COLUMN "tp_count" integer;
+ALTER TABLE "signal_history" ADD COLUMN "monitoring_session_id" varchar(64);
+ALTER TABLE "signal_history" ADD COLUMN "monitoring_session_start" timestamp;
+CREATE INDEX "idx_message_type_sent_at" ON "telegram_audit_log" USING btree ("message_type","sent_at");
+CREATE INDEX "idx_report_slot" ON "telegram_audit_log" USING btree ("report_hour_slot");
+CREATE INDEX "ix_telegram_audit_log_channel_id" ON "telegram_audit_log" USING btree ("channel_id");
+CREATE INDEX "ix_telegram_audit_log_message_type" ON "telegram_audit_log" USING btree ("message_type");
+CREATE INDEX "ix_telegram_audit_log_report_hour_slot" ON "telegram_audit_log" USING btree ("report_hour_slot");
+CREATE INDEX "ix_telegram_audit_log_sent_at" ON "telegram_audit_log" USING btree ("sent_at");
+CREATE INDEX "ix_telegram_audit_log_token_address" ON "telegram_audit_log" USING btree ("token_address");
+CREATE INDEX "idx_entry_signal_type" ON "exit_signals" USING btree ("entry_signal_type");
+CREATE INDEX "idx_exit_timestamp" ON "exit_signals" USING btree ("exit_timestamp");
+CREATE INDEX "idx_exit_type" ON "exit_signals" USING btree ("exit_type");
+CREATE INDEX "idx_outcome_category" ON "exit_signals" USING btree ("outcome_category");
+CREATE INDEX "ix_exit_signals_token_address" ON "exit_signals" USING btree ("token_address");
+CREATE INDEX "idx_market_cap" ON "token_rejections" USING btree ("market_cap");
+CREATE INDEX "idx_rejection_stage" ON "token_rejections" USING btree ("rejection_stage");
+CREATE INDEX "idx_rejection_timestamp" ON "token_rejections" USING btree ("rejection_timestamp");
+CREATE INDEX "idx_token_address" ON "token_rejections" USING btree ("token_address");
+CREATE INDEX "idx_discovered_at" ON "discovered_tokens" USING btree ("first_discovered_at");
+CREATE INDEX "idx_was_signaled" ON "discovered_tokens" USING btree ("was_signaled");
+CREATE UNIQUE INDEX "ix_discovered_tokens_token_address" ON "discovered_tokens" USING btree ("token_address");
+CREATE INDEX "idx_session_id" ON "signal_history" USING btree ("monitoring_session_id");
+CREATE INDEX "idx_token_monitoring" ON "signal_history" USING btree ("token_address","monitoring_active");
+CREATE INDEX "idx_token_signal_time" ON "signal_history" USING btree ("token_address","signal_timestamp");
+CREATE INDEX "ix_signal_history_signal_timestamp" ON "signal_history" USING btree ("signal_timestamp");
+CREATE INDEX "ix_signal_history_signal_type" ON "signal_history" USING btree ("signal_type");
+CREATE INDEX "ix_signal_history_token_address" ON "signal_history" USING btree ("token_address");
+ALTER TABLE "signal_history" DROP COLUMN "token_id";
+ALTER TABLE "signal_history" DROP COLUMN "market_cap";
+ALTER TABLE "signal_history" DROP COLUMN "timestamp";
+ALTER TABLE "signal_history" DROP COLUMN "performance";
+ALTER TABLE "signal_history" DROP COLUMN "confidence_score";
+ALTER TABLE "signal_history" DROP COLUMN "social_score";
+ALTER TABLE "signal_history" ADD CONSTRAINT "uq_token_session_signal" UNIQUE("token_address","signal_type","monitoring_session_id");

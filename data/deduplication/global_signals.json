@@ -151,5 +151,19 @@
       "ai_confidence": 57.0,
       "signal_category": "LEARNING_SIGNAL"
     }
+  },
+  "7aBn1EwvYqF11Lb486Fd1UvRZgAhqj1qTzV7PUQepump_sell": {
+    "timestamp": 1761420729.3329892,
+    "token_address": "7aBn1EwvYqF11Lb486Fd1UvRZgAhqj1qTzV7PUQepump",
+    "token_name": "402Gate",
+    "signal_type": "sell",
+    "process_id": 1907,
+    "content_hash": "2503d163a7f6abe8",
+    "metadata": {
+      "token_name": "402Gate",
+      "roi_percent": -35.786756261685795,
+      "reason": "Major Drawdown: 35.8% from peak",
+      "monitoring_hours": 0.3039267157183753
+    }
   }
 }
