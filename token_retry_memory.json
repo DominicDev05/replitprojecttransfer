@@ -3333,14 +3333,18 @@
   },
   "AXHg2nAhX6pMS7wrEJsJV7284iQBm67H5n9t37LR5FY9": {
     "token_name": "Dave",
-    "attempts": 1,
-    "last_attempt_time": 1761393729.0531263,
+    "attempts": 2,
+    "last_attempt_time": 1761394730.9660296,
     "first_attempt_time": 1761393729.0531263,
-    "last_rejection_reason": "5min volume spike 616.3x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 290.6x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1761393729.0531263,
         "reason": "5min volume spike 616.3x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761394730.9660296,
+        "reason": "5min volume spike 290.6x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -3393,6 +3397,19 @@
       {
         "time": 1761394301.304441,
         "reason": "5min volume spike 1082.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8nEU919H46E3hBK3ouHeMbQLGeK2cvqyUifutQSacriA": {
+    "token_name": "1 coin can change your life",
+    "attempts": 1,
+    "last_attempt_time": 1761394730.9822142,
+    "first_attempt_time": 1761394730.9822142,
+    "last_rejection_reason": "5min volume spike 90.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761394730.9822142,
+        "reason": "5min volume spike 90.5x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
