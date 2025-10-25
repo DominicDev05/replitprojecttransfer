@@ -18450,5 +18450,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "9Eufcq8yqukb4A9eUTAXrRpzB7aKTdAuUnqe75ttpump": {
+    "token_address": "9Eufcq8yqukb4A9eUTAXrRpzB7aKTdAuUnqe75ttpump",
+    "token_name": "Pumpkin",
+    "token_symbol": "Pumpkin",
+    "signal_timestamp": "2025-10-25T17:08:40.519950",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "entry_price": 0.0003922,
+    "entry_market_cap": 389839.5772247268,
+    "entry_liquidity": 79290.27,
+    "entry_volume_24h": 3118902.85,
+    "age_hours_at_signal": 11.032180553888887,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0003922,
+    "worst_price": 0.0003922,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

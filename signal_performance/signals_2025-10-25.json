@@ -173,5 +173,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-10-25T17:08:40.551201",
+    "token_name": "Pumpkin",
+    "token_symbol": "Pumpkin",
+    "token_address": "9Eufcq8yqukb4A9eUTAXrRpzB7aKTdAuUnqe75ttpump",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "confidence_percentage": 45.0,
+    "market_cap_at_signal": 389839.5772247268,
+    "liquidity_at_signal": 79290.27,
+    "volume_5min_at_signal": 10048.0,
+    "volume_24h_at_signal": 3118902.85,
+    "price_at_signal": 0.0003922,
+    "age_hours_at_signal": 11.032180553888887,
+    "social_score": 85,
+    "tweet_count": 18,
+    "unique_users": 17,
+    "avg_engagement": 16227.666666666666,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]
