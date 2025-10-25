@@ -2994,5 +2994,33 @@
     "pattern_match_count": 348,
     "historical_win_rate": 0.2959770114942529,
     "datetime": "2025-10-25 10:09:38"
+  },
+  {
+    "token_name": "No Data",
+    "token_address": "2kQXaTMyf6tojju9bx5Hq24ahdAHBu1E9dkfkxSfpump",
+    "timestamp": 1761396670.2935107,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 133474.00129762306,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on No Data:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+    "pattern_match_count": 356,
+    "historical_win_rate": 0.29213483146067415,
+    "datetime": "2025-10-25 12:51:10"
+  },
+  {
+    "token_name": "FBA Nexus",
+    "token_address": "Bka82D2u8a6tVdtW6MA1kZq27kG57t7VwbzqCWmmpump",
+    "timestamp": 1761407424.1090257,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 115140.75093950261,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on FBA Nexus:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+    "pattern_match_count": 347,
+    "historical_win_rate": 0.29971181556195964,
+    "datetime": "2025-10-25 15:50:24"
   }
 ]

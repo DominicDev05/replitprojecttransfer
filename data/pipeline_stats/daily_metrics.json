@@ -2649,17 +2649,19 @@
   },
   "2025-10-25": {
     "date": "2025-10-25",
-    "total_decisions": 3,
+    "total_decisions": 5,
     "high_confidence_bullish": 0,
-    "learning_signals": 3,
-    "avg_ai_confidence": 45.666666666666664,
-    "avg_conviction_score": 4.333333333333333,
-    "confidence_sum": 137.0,
-    "conviction_sum": 13,
+    "learning_signals": 5,
+    "avg_ai_confidence": 45.4,
+    "avg_conviction_score": 4.2,
+    "confidence_sum": 227.0,
+    "conviction_sum": 21,
     "tokens_processed": [
       "Luno",
       "Slack AI Companion",
-      "Zeresys Protocol"
+      "Zeresys Protocol",
+      "No Data",
+      "FBA Nexus"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0
