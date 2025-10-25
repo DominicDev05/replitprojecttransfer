@@ -155,7 +155,7 @@ class BerlinHourlyScheduler:
                 logger.info("⏰ Error recovery: sleeping 60s then retrying...")
                 await asyncio.sleep(60)
     
-    async def send_report(self, hour_slot: datetime = None):
+    async def send_report(self, hour_slot: Optional[datetime] = None):
         """Generate and send hourly report in funnel format - reads from PostgreSQL"""
         # Use hour slot for accurate report time (not current time which could be 04:59 or 05:01)
         if hour_slot is None:

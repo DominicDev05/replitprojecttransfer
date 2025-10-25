@@ -5222,5 +5222,112 @@
         "reason": "5min volume spike 677.8x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "HG2X9P3eojwxjDkYst9aayEMjcg8j1mquMRc37weqGNh": {
+    "token_name": "Hallowif",
+    "attempts": 1,
+    "last_attempt_time": 1761418249.4743803,
+    "first_attempt_time": 1761418249.4743803,
+    "last_rejection_reason": "5min volume spike 302.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761418249.4743803,
+        "reason": "5min volume spike 302.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "Vrb3u5yd9R9X8utxyBo2TKqdGpzU9RzkzEjd9Tupump": {
+    "token_name": "PUMP Halloween Cult \ud83c\udf83",
+    "attempts": 1,
+    "last_attempt_time": 1761418249.4871836,
+    "first_attempt_time": 1761418249.4871836,
+    "last_rejection_reason": "5min volume spike 54.7x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761418249.4871836,
+        "reason": "5min volume spike 54.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "C9jTQAVNGrJYJAHFZXj33Jn1aXpL9bbFexv4vi7ZzdLp": {
+    "token_name": "GiggleFund",
+    "attempts": 1,
+    "last_attempt_time": 1761418436.9165711,
+    "first_attempt_time": 1761418436.9165711,
+    "last_rejection_reason": "Liquidity/MC ratio 1.4% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1761418436.9165711,
+        "reason": "Liquidity/MC ratio 1.4% too high (max 100%)"
+      }
+    ]
+  },
+  "5etSyaAv7t6UFUxTYincGCG7KmCtRKkbTmcYjmTpXC81": {
+    "token_name": "Sticker",
+    "attempts": 1,
+    "last_attempt_time": 1761418436.9502974,
+    "first_attempt_time": 1761418436.9502974,
+    "last_rejection_reason": "Liquidity/MC ratio 0.0% too low (min 20%)",
+    "rejection_history": [
+      {
+        "time": 1761418436.9502974,
+        "reason": "Liquidity/MC ratio 0.0% too low (min 20%)"
+      }
+    ]
+  },
+  "5ioGMnRdtykYKYoC828kvULwKEeDgZfUdWfu9wCs8dhr": {
+    "token_name": "bob3dot0",
+    "attempts": 1,
+    "last_attempt_time": 1761418621.1743062,
+    "first_attempt_time": 1761418621.1743062,
+    "last_rejection_reason": "Volume/MC ratio 52.6x exceeds 50.0x limit (STANDARD, 24.8m old)",
+    "rejection_history": [
+      {
+        "time": 1761418621.1743062,
+        "reason": "Volume/MC ratio 52.6x exceeds 50.0x limit (STANDARD, 24.8m old)"
+      }
+    ]
+  },
+  "7g1EiA4cCdiJXncDH9GNG1qsbqWJx2V8w3mbZtRQ8dTi": {
+    "token_name": "HumidiFinance\u2728",
+    "attempts": 1,
+    "last_attempt_time": 1761418621.2132132,
+    "first_attempt_time": 1761418621.2132132,
+    "last_rejection_reason": "Liquidity/MC ratio 0.2% too low (min 20%)",
+    "rejection_history": [
+      {
+        "time": 1761418621.2132132,
+        "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
+      }
+    ]
+  },
+  "4uXzX9RCAiXd29E96GMXz32tK3SFyHwQ5jErTQTodFsF": {
+    "token_name": "Token Ferrari\u2728",
+    "attempts": 1,
+    "last_attempt_time": 1761418621.238591,
+    "first_attempt_time": 1761418621.238591,
+    "last_rejection_reason": "Liquidity/MC ratio 0.2% too low (min 20%)",
+    "rejection_history": [
+      {
+        "time": 1761418621.238591,
+        "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
+      }
+    ]
+  },
+  "F9bMcWUbThQGaxxeQv3Xgkpa4yQtpRzTGgnEnnGqBnUP": {
+    "token_name": "@easytopredict",
+    "attempts": 4,
+    "last_attempt_time": 1761418774.5120575,
+    "first_attempt_time": 1761418774.5120575,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 91.7x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 91.7x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1761418774.5120575,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 91.7x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
   }
 }
