@@ -5655,14 +5655,18 @@
   },
   "Bs8KUyZjvB6TyrsKoKDzgTt5yfzn5W3mSqkMRHknYfuS": {
     "token_name": "PING",
-    "attempts": 1,
-    "last_attempt_time": 1761420365.831172,
+    "attempts": 2,
+    "last_attempt_time": 1761421276.35622,
     "first_attempt_time": 1761420365.831172,
-    "last_rejection_reason": "5min volume spike 508.8x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 406.5x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1761420365.831172,
         "reason": "5min volume spike 508.8x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761421276.35622,
+        "reason": "5min volume spike 406.5x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
