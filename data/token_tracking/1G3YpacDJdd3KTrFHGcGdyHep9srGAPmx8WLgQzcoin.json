@@ -11,7 +11,7 @@
   "conviction_score": 5,
   "signal_type": "LEARNING",
   "ai_confidence": 57.0,
-  "status": "ACTIVE",
+  "status": "STOPPED",
   "monitoring_deadline": 1761598473.9632316,
   "monitoring_session_id": "d33420a7-9993-4ab1-8c51-a19455cf3375",
   "monitoring_session_start_time": 1761339273.9632313,
@@ -54,10 +54,10 @@
   "signals_sent": [],
   "tp_signals_count": 3,
   "worst_drawdown_pct": -22.46764698023638,
-  "stop_reason": null,
-  "stop_time": null,
-  "final_price": null,
-  "final_roi_pct": null,
+  "stop_reason": "NO_ACTIVITY",
+  "stop_time": 1761395566.326186,
+  "final_price": 0.0001236,
+  "final_roi_pct": 10.146334511965941,
   "roi_history": [
     {
       "timestamp": 1761393121.6430466,

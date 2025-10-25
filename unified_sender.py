@@ -6,11 +6,13 @@ This module provides the ONLY path for sending telegram signals to prevent dupli
 All other modules must route through this service instead of sending directly.
 """
 
+import asyncio
 import json
 import os
 import time
 import logging
 import fcntl
+from collections import defaultdict
 from datetime import datetime, timedelta
 from typing import Dict, Any, Optional, Literal
 from pathlib import Path
@@ -172,6 +174,11 @@ class TelegramSignalService:
         
         # Memory-based deduplication as failsafe  
         self._memory_signals = {}
+        
+        # 🔒 ATOMIC LOCKING: Per-token locks to prevent race conditions
+        # Using defaultdict so each token gets its own lock automatically
+        self._token_locks = defaultdict(asyncio.Lock)
+        logger.info("🔒 Atomic pre-send locking initialized")
         
         # Initialize metrics tracking for hourly reports
         try:
@@ -547,26 +554,33 @@ class TelegramSignalService:
             return False
     
     async def send_take_profit(self, token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True, from_active_monitoring: bool = False) -> bool:
-        """Send take-profit signal with per-level deduplication"""
+        """Send take-profit signal with ATOMIC PRE-SEND LOCKING to prevent race conditions"""
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
         logger.info(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
         print(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
         
-        # 🚨 CRITICAL: Strict deduplication - Check if EXACT same ROI signal sent within 5 seconds
-        dedup_key = f"{token_address}:TP:{roi_percent:.1f}"
+        # 🔒 ATOMIC LOCKING: Acquire per-token lock to prevent concurrent sends
+        token_lock = self._token_locks[token_address]
+        dedup_key = f"{token_address}:TP:{level}:{roi_percent:.1f}"
         current_time = time.time()
-        if dedup_key in self._memory_signals:
-            last_send_time = self._memory_signals[dedup_key]
-            if current_time - last_send_time < 5:  # 5 second window for exact duplicates
-                logger.warning(f"🚫 [EXACT_DUPLICATE] Blocking identical TP signal for {token_name} at {roi_percent:.1f}% (sent {current_time - last_send_time:.1f}s ago)")
-                return True
         
-        # 🛡️ FIX: Add deduplication check to prevent spam (30 second cooldown for different ROIs)
-        if self._is_duplicate_exit_signal(token_data, "take_profit", level, cooldown_seconds=30):
-            logger.warning(f"🚫 [DUPLICATE_BLOCKED] TP signal for {token_name} sent within last 30s - preventing spam")
-            return True  # Return success to not trigger retries
+        async with token_lock:
+            # 🚨 CRITICAL: Check duplicates INSIDE lock to prevent race conditions
+            if dedup_key in self._memory_signals:
+                last_send_time = self._memory_signals[dedup_key]
+                if current_time - last_send_time < 30:  # 30 second cooldown
+                    time_since = current_time - last_send_time
+                    logger.warning(f"🚫 [ATOMIC_DUPLICATE_BLOCKED] TP signal ({level}) for {token_name} at {roi_percent:.1f}% sent {time_since:.1f}s ago (cooldown: 30s)")
+                    logger.info(f"📊 [DEDUP_STATS] Dedup key: {dedup_key}, Last send: {last_send_time}, Current: {current_time}")
+                    return True
+            
+            # ✅ PRE-MARK as sent BEFORE sending (prevents race condition)
+            self._memory_signals[dedup_key] = current_time
+            logger.debug(f"🔒 [PRE_MARK] TP signal pre-marked for {token_name} at {roi_percent:.1f}% level {level} (dedup_key: {dedup_key})")
+        
+        # Lock released here - other tokens can proceed while this one sends
         
         # 🚨 CRITICAL USER RULE: NO SAFETY FILTERS FOR ACTIVE POSITIONS 🚨
         # Safety filters apply ONLY to pre-entry screening, NOT to exit signals from active monitoring
@@ -629,7 +643,7 @@ class TelegramSignalService:
             success = await self._send_telegram_message(message)
             
             if success:
-                # Mark as sent for this level
+                # Mark as sent for this level (persistent tracking)
                 metadata = {
                     'token_name': token_name,
                     'level': level,
@@ -652,6 +666,12 @@ class TelegramSignalService:
                 
                 logger.info(f"✅ [UnifiedSender] Take-profit sent: {token_name} at +{roi_percent:.1f}% ({level})")
             else:
+                # 🔒 ATOMIC CLEANUP: Remove pre-mark if send failed (allow retry)
+                async with token_lock:
+                    if dedup_key in self._memory_signals:
+                        del self._memory_signals[dedup_key]
+                        logger.warning(f"🔓 [PRE_MARK_REMOVED] TP signal pre-mark removed for {token_name} due to send failure")
+                
                 logger.error(f"❌ [UnifiedSender] Failed to send take-profit: {token_name}")
                 # Track failed telegram send
                 if self.metrics_db:
@@ -663,30 +683,46 @@ class TelegramSignalService:
             return success
             
         except Exception as e:
+            # 🔒 ATOMIC CLEANUP: Remove pre-mark on exception (allow retry)
+            try:
+                async with token_lock:
+                    if dedup_key in self._memory_signals:
+                        del self._memory_signals[dedup_key]
+                        logger.warning(f"🔓 [PRE_MARK_REMOVED] TP signal pre-mark removed for {token_name} due to exception")
+            except Exception as cleanup_error:
+                logger.error(f"⚠️ Failed to cleanup pre-mark: {cleanup_error}")
+            
             logger.error(f"❌ [UnifiedSender] Error sending take-profit for {token_name}: {e}")
             return False
     
     async def send_full_exit(self, token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None, from_active_monitoring: bool = False) -> bool:
-        """Send full exit signal with state-change deduplication and monitoring info"""
+        """Send full exit signal with ATOMIC PRE-SEND LOCKING to prevent race conditions"""
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
         logger.info(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring})")
         print(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring})")
         
-        # 🚨 CRITICAL: Strict deduplication - Check if EXACT same ROI SELL signal sent within 5 seconds
+        # 🔒 ATOMIC LOCKING: Acquire per-token lock to prevent concurrent sends
+        token_lock = self._token_locks[token_address]
         dedup_key = f"{token_address}:SELL:{roi_percent:.1f}"
         current_time = time.time()
-        if dedup_key in self._memory_signals:
-            last_send_time = self._memory_signals[dedup_key]
-            if current_time - last_send_time < 5:  # 5 second window for exact duplicates
-                logger.warning(f"🚫 [EXACT_DUPLICATE] Blocking identical SELL signal for {token_name} at {roi_percent:.1f}% (sent {current_time - last_send_time:.1f}s ago)")
-                return True
         
-        # 🛡️ FIX: Add deduplication check to prevent spam (30 second cooldown for different ROIs)
-        if self._is_duplicate_exit_signal(token_data, "sell", None, cooldown_seconds=30):
-            logger.warning(f"🚫 [DUPLICATE_BLOCKED] SELL signal for {token_name} sent within last 30s - preventing spam")
-            return True  # Return success to not trigger retries
+        async with token_lock:
+            # 🚨 CRITICAL: Check duplicates INSIDE lock to prevent race conditions
+            if dedup_key in self._memory_signals:
+                last_send_time = self._memory_signals[dedup_key]
+                if current_time - last_send_time < 30:  # 30 second cooldown
+                    time_since = current_time - last_send_time
+                    logger.warning(f"🚫 [ATOMIC_DUPLICATE_BLOCKED] SELL signal for {token_name} at {roi_percent:.1f}% sent {time_since:.1f}s ago (cooldown: 30s)")
+                    logger.info(f"📊 [DEDUP_STATS] Dedup key: {dedup_key}, Last send: {last_send_time}, Current: {current_time}")
+                    return True
+            
+            # ✅ PRE-MARK as sent BEFORE sending (prevents race condition)
+            self._memory_signals[dedup_key] = current_time
+            logger.debug(f"🔒 [PRE_MARK] SELL signal pre-marked for {token_name} at {roi_percent:.1f}% (dedup_key: {dedup_key})")
+        
+        # Lock released here - other tokens can proceed while this one sends
         
         # 🚨 CRITICAL USER RULE: NO SAFETY FILTERS FOR ACTIVE POSITIONS 🚨
         # Safety filters apply ONLY to pre-entry screening, NOT to exit signals from active monitoring
@@ -743,7 +779,7 @@ class TelegramSignalService:
             success = await self._send_telegram_message(message)
             
             if success:
-                # Mark as sent
+                # Mark as sent (persistent tracking)
                 metadata = {
                     'token_name': token_name,
                     'roi_percent': roi_percent,
@@ -765,6 +801,12 @@ class TelegramSignalService:
                 
                 logger.info(f"✅ [UnifiedSender] Full exit sent: {token_name} at {roi_display} ({reason})")
             else:
+                # 🔒 ATOMIC CLEANUP: Remove pre-mark if send failed (allow retry)
+                async with token_lock:
+                    if dedup_key in self._memory_signals:
+                        del self._memory_signals[dedup_key]
+                        logger.warning(f"🔓 [PRE_MARK_REMOVED] SELL signal pre-mark removed for {token_name} due to send failure")
+                
                 logger.error(f"❌ [UnifiedSender] Failed to send exit signal: {token_name}")
                 # Track failed telegram send
                 if self.metrics_db:
@@ -776,6 +818,15 @@ class TelegramSignalService:
             return success
             
         except Exception as e:
+            # 🔒 ATOMIC CLEANUP: Remove pre-mark on exception (allow retry)
+            try:
+                async with token_lock:
+                    if dedup_key in self._memory_signals:
+                        del self._memory_signals[dedup_key]
+                        logger.warning(f"🔓 [PRE_MARK_REMOVED] SELL signal pre-mark removed for {token_name} due to exception")
+            except Exception as cleanup_error:
+                logger.error(f"⚠️ Failed to cleanup pre-mark: {cleanup_error}")
+            
             logger.error(f"❌ [UnifiedSender] Error sending exit signal for {token_name}: {e}")
             return False
     

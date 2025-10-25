@@ -3418,14 +3418,18 @@
   },
   "8nEU919H46E3hBK3ouHeMbQLGeK2cvqyUifutQSacriA": {
     "token_name": "1 coin can change your life",
-    "attempts": 1,
-    "last_attempt_time": 1761394730.9822142,
+    "attempts": 2,
+    "last_attempt_time": 1761395678.7880282,
     "first_attempt_time": 1761394730.9822142,
-    "last_rejection_reason": "5min volume spike 90.5x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "Liquidity/MC ratio 0.2% too low (min 20%)",
     "rejection_history": [
       {
         "time": 1761394730.9822142,
         "reason": "5min volume spike 90.5x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761395678.7880282,
+        "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
       }
     ]
   },
@@ -3533,6 +3537,45 @@
       {
         "time": 1761395525.4381874,
         "reason": "5min volume spike 608.7x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "76fk11K9f68CpacJxMDsTVAynFAwnxbKACQHLD8Hfscw": {
+    "token_name": "GiggleFund",
+    "attempts": 1,
+    "last_attempt_time": 1761395576.248306,
+    "first_attempt_time": 1761395576.248306,
+    "last_rejection_reason": "5min volume spike 1542.9x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761395576.248306,
+        "reason": "5min volume spike 1542.9x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "E8Ei8AtygJFQcU9p6muUdRFFxH8uyKoQcH35dZEPpump": {
+    "token_name": "Pumpkin",
+    "attempts": 1,
+    "last_attempt_time": 1761395584.1734855,
+    "first_attempt_time": 1761395584.1734855,
+    "last_rejection_reason": "DexScreener API error: 429",
+    "rejection_history": [
+      {
+        "time": 1761395584.1734855,
+        "reason": "DexScreener API error: 429"
+      }
+    ]
+  },
+  "GKEGxPuznVZYHh5J4Hqk8kSabgPjJTYviLLhfF47pump": {
+    "token_name": "Zeresys Protocol",
+    "attempts": 1,
+    "last_attempt_time": 1761395602.691219,
+    "first_attempt_time": 1761395602.691219,
+    "last_rejection_reason": "DexScreener API error: 429",
+    "rejection_history": [
+      {
+        "time": 1761395602.691219,
+        "reason": "DexScreener API error: 429"
       }
     ]
   }
