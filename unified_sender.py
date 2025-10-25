@@ -668,9 +668,17 @@ class TelegramSignalService:
             else:
                 # 🔒 ATOMIC CLEANUP: Remove pre-mark if send failed (allow retry)
                 async with token_lock:
+                    # Remove from in-memory tracking
                     if dedup_key in self._memory_signals:
                         del self._memory_signals[dedup_key]
-                        logger.warning(f"🔓 [PRE_MARK_REMOVED] TP signal pre-mark removed for {token_name} due to send failure")
+                    
+                    # Remove from bulletproof deduplicator (cross-process tracking)
+                    try:
+                        from bulletproof_signal_deduplicator import bulletproof_dedup
+                        bulletproof_dedup.unmark_signal_sent(token_data, f"take_profit_{level}")
+                        logger.warning(f"🔓 [PRE_MARK_REMOVED] TP signal pre-mark removed for {token_name} (in-memory + bulletproof)")
+                    except Exception as unmark_error:
+                        logger.error(f"⚠️ Failed to unmark from bulletproof dedup: {unmark_error}")
                 
                 logger.error(f"❌ [UnifiedSender] Failed to send take-profit: {token_name}")
                 # Track failed telegram send
@@ -686,9 +694,17 @@ class TelegramSignalService:
             # 🔒 ATOMIC CLEANUP: Remove pre-mark on exception (allow retry)
             try:
                 async with token_lock:
+                    # Remove from in-memory tracking
                     if dedup_key in self._memory_signals:
                         del self._memory_signals[dedup_key]
-                        logger.warning(f"🔓 [PRE_MARK_REMOVED] TP signal pre-mark removed for {token_name} due to exception")
+                    
+                    # Remove from bulletproof deduplicator (cross-process tracking)
+                    try:
+                        from bulletproof_signal_deduplicator import bulletproof_dedup
+                        bulletproof_dedup.unmark_signal_sent(token_data, f"take_profit_{level}")
+                        logger.warning(f"🔓 [PRE_MARK_REMOVED] TP signal pre-mark removed for {token_name} (in-memory + bulletproof)")
+                    except Exception as unmark_error:
+                        logger.error(f"⚠️ Failed to unmark from bulletproof dedup: {unmark_error}")
             except Exception as cleanup_error:
                 logger.error(f"⚠️ Failed to cleanup pre-mark: {cleanup_error}")
             
@@ -803,9 +819,17 @@ class TelegramSignalService:
             else:
                 # 🔒 ATOMIC CLEANUP: Remove pre-mark if send failed (allow retry)
                 async with token_lock:
+                    # Remove from in-memory tracking
                     if dedup_key in self._memory_signals:
                         del self._memory_signals[dedup_key]
-                        logger.warning(f"🔓 [PRE_MARK_REMOVED] SELL signal pre-mark removed for {token_name} due to send failure")
+                    
+                    # Remove from bulletproof deduplicator (cross-process tracking)
+                    try:
+                        from bulletproof_signal_deduplicator import bulletproof_dedup
+                        bulletproof_dedup.unmark_signal_sent(token_data, "sell")
+                        logger.warning(f"🔓 [PRE_MARK_REMOVED] SELL signal pre-mark removed for {token_name} (in-memory + bulletproof)")
+                    except Exception as unmark_error:
+                        logger.error(f"⚠️ Failed to unmark from bulletproof dedup: {unmark_error}")
                 
                 logger.error(f"❌ [UnifiedSender] Failed to send exit signal: {token_name}")
                 # Track failed telegram send
@@ -821,9 +845,17 @@ class TelegramSignalService:
             # 🔒 ATOMIC CLEANUP: Remove pre-mark on exception (allow retry)
             try:
                 async with token_lock:
+                    # Remove from in-memory tracking
                     if dedup_key in self._memory_signals:
                         del self._memory_signals[dedup_key]
-                        logger.warning(f"🔓 [PRE_MARK_REMOVED] SELL signal pre-mark removed for {token_name} due to exception")
+                    
+                    # Remove from bulletproof deduplicator (cross-process tracking)
+                    try:
+                        from bulletproof_signal_deduplicator import bulletproof_dedup
+                        bulletproof_dedup.unmark_signal_sent(token_data, "sell")
+                        logger.warning(f"🔓 [PRE_MARK_REMOVED] SELL signal pre-mark removed for {token_name} (in-memory + bulletproof)")
+                    except Exception as unmark_error:
+                        logger.error(f"⚠️ Failed to unmark from bulletproof dedup: {unmark_error}")
             except Exception as cleanup_error:
                 logger.error(f"⚠️ Failed to cleanup pre-mark: {cleanup_error}")
             

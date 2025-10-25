@@ -121,9 +121,14 @@ class BulletproofSignalDeduplicator:
         content = f"{address}|{name}|{mc_rounded}"
         return hashlib.md5(content.encode()).hexdigest()[:16]
     
-    def is_duplicate_signal(self, token_data: Dict, signal_type: str = "buy") -> bool:
+    def is_duplicate_signal(self, token_data: Dict, signal_type: str = "buy", cooldown_seconds: Optional[int] = None) -> bool:
         """
         Check if signal is a duplicate across ALL processes and content variations
+        
+        Args:
+            token_data: Token information dictionary
+            signal_type: Type of signal (buy, sell, take_profit, TP_1, TP_2, etc.)
+            cooldown_seconds: Custom cooldown period (overrides default TTL for exit signals)
         
         Returns:
             True if duplicate (should not send)
@@ -139,6 +144,38 @@ class BulletproofSignalDeduplicator:
         current_time = time.time()
         content_hash = self._generate_content_hash(token_data)
         
+        # 🔒 EXTENDED SUPPORT: Different TTLs for different signal types
+        # BUY signals: 24 hours (avoid duplicate entry signals)
+        # SELL/TP signals: 30 seconds (prevent race condition duplicates)
+        
+        # Parse composite signal types correctly:
+        # "take_profit_TP_1" → "take_profit" (base type)
+        # "sell" → "sell"
+        # "TP_1" → "TP" (TP signal)
+        # "buy" → "buy"
+        signal_lower = signal_type.lower()
+        signal_upper = signal_type.upper()
+        
+        is_exit_signal = False
+        if 'take_profit' in signal_lower or signal_lower.startswith('tp_'):
+            is_exit_signal = True
+            base_signal_type = 'take_profit'
+        elif signal_lower == 'sell' or signal_lower.startswith('sell_'):
+            is_exit_signal = True
+            base_signal_type = 'sell'
+        else:
+            is_exit_signal = False
+            base_signal_type = signal_lower.split('_')[0]  # "buy" or other
+        
+        if cooldown_seconds is not None:
+            effective_ttl = cooldown_seconds
+        elif is_exit_signal:
+            effective_ttl = 30  # Short cooldown for SELL/TP exit signals
+        else:
+            effective_ttl = self.ttl  # Default 24h for buy signals
+        
+        logger.debug(f"🔍 Bulletproof dedup check: {name} - signal_type={signal_type}, base_type={base_signal_type}, is_exit={is_exit_signal}, TTL={effective_ttl}s")
+        
         # LAYER 1: Global cross-process check with file locking
         global_lock_fd = self._acquire_lock(self.global_lock)
         if global_lock_fd is None:
@@ -148,19 +185,20 @@ class BulletproofSignalDeduplicator:
         try:
             global_signals = self._load_json_safely(self.global_signals_file)
             
-            # Check by address
+            # Check by address and signal type
             address_key = f"{address}_{signal_type}"
             if address_key in global_signals:
                 timestamp = global_signals[address_key].get('timestamp', 0)
-                if current_time - timestamp < self.ttl:
-                    hours_ago = (current_time - timestamp) / 3600
-                    logger.info(f"🚫 GLOBAL DUPLICATE BLOCKED: {name} sent {hours_ago:.1f}h ago")
+                if current_time - timestamp < effective_ttl:
+                    time_since = current_time - timestamp
+                    logger.info(f"🚫 BULLETPROOF DUPLICATE BLOCKED: {name} {signal_type} sent {time_since:.1f}s ago (TTL: {effective_ttl}s)")
                     return True
             
         finally:
             self._release_lock(global_lock_fd, self.global_lock)
         
         # LAYER 2: Content-based deduplication (prevents same token with minor data variations)
+        # 🔒 FIX: Use effective_ttl (not self.ttl) for exit signals
         content_lock_fd = self._acquire_lock(self.content_lock)
         if content_lock_fd is None:
             logger.warning(f"⚠️ Could not acquire content lock for {name} - proceeding with caution")
@@ -170,23 +208,73 @@ class BulletproofSignalDeduplicator:
                 
                 if content_hash in content_hashes:
                     timestamp = content_hashes[content_hash].get('timestamp', 0)
-                    if current_time - timestamp < self.ttl:
-                        hours_ago = (current_time - timestamp) / 3600
-                        logger.info(f"🚫 CONTENT DUPLICATE BLOCKED: {name} (similar content sent {hours_ago:.1f}h ago)")
+                    if current_time - timestamp < effective_ttl:
+                        time_since = current_time - timestamp
+                        logger.info(f"🚫 CONTENT DUPLICATE BLOCKED: {name} {signal_type} (similar content sent {time_since:.1f}s ago, TTL: {effective_ttl}s)")
                         return True
             finally:
                 self._release_lock(content_lock_fd, self.content_lock)
         
         # LAYER 3: Process-level check (local memory)
+        # 🔒 FIX: Use effective_ttl (not 3600s) for exit signals
         process_signals = self._load_json_safely(self.process_signals_file)
         if address_key in process_signals:
             timestamp = process_signals[address_key].get('timestamp', 0)
-            if current_time - timestamp < 3600:  # 1 hour process-level protection
-                logger.info(f"🚫 PROCESS DUPLICATE BLOCKED: {name} sent by this process recently")
+            if current_time - timestamp < effective_ttl:
+                time_since = current_time - timestamp
+                logger.info(f"🚫 PROCESS DUPLICATE BLOCKED: {name} {signal_type} sent by PID {os.getpid()} {time_since:.1f}s ago (TTL: {effective_ttl}s)")
                 return True
         
         logger.info(f"✅ UNIQUE SIGNAL CONFIRMED: {name} passed all deduplication layers")
         return False
+    
+    def unmark_signal_sent(self, token_data: Dict, signal_type: str = "buy"):
+        """
+        Remove signal mark from tracking systems (for failed sends).
+        Allows retry after send failure.
+        """
+        address = token_data.get('address', '')
+        name = token_data.get('name', 'Unknown')
+        
+        if not address:
+            logger.error(f"❌ Cannot unmark signal - no address for {name}")
+            return False
+        
+        address_key = f"{address}_{signal_type}"
+        
+        # UNMARK FROM GLOBAL TRACKING
+        global_lock_fd = self._acquire_lock(self.global_lock)
+        if global_lock_fd:
+            try:
+                global_signals = self._load_json_safely(self.global_signals_file)
+                if address_key in global_signals:
+                    del global_signals[address_key]
+                    self._save_json_safely(self.global_signals_file, global_signals)
+                    logger.info(f"🔓 GLOBAL UNMARK: {name} {signal_type} removed from tracking")
+            finally:
+                self._release_lock(global_lock_fd, self.global_lock)
+        
+        # UNMARK FROM CONTENT TRACKING
+        content_hash = self._generate_content_hash(token_data)
+        content_lock_fd = self._acquire_lock(self.content_lock)
+        if content_lock_fd:
+            try:
+                content_hashes = self._load_json_safely(self.content_hash_file)
+                if content_hash in content_hashes:
+                    del content_hashes[content_hash]
+                    self._save_json_safely(self.content_hash_file, content_hashes)
+                    logger.info(f"🔓 CONTENT UNMARK: {name} content hash removed from tracking")
+            finally:
+                self._release_lock(content_lock_fd, self.content_lock)
+        
+        # UNMARK FROM PROCESS TRACKING
+        process_signals = self._load_json_safely(self.process_signals_file)
+        if address_key in process_signals:
+            del process_signals[address_key]
+            self._save_json_safely(self.process_signals_file, process_signals)
+            logger.info(f"🔓 PROCESS UNMARK: {name} removed from PID {os.getpid()} tracking")
+        
+        return True
     
     def mark_signal_sent(self, token_data: Dict, signal_type: str = "buy", metadata: Optional[Dict] = None):
         """
