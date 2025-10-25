@@ -1,93 +1,4 @@
 {
-  "JADKVctQ2uSqdzAiJZFUFP78qwc2XD3yQu12yLaHpump_buy": {
-    "timestamp": 1761319350.0614543,
-    "ttl": 86400,
-    "token_address": "JADKVctQ2uSqdzAiJZFUFP78qwc2XD3yQu12yLaHpump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "1% coin",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on 1% coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 55.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "Bjo7AFYqf1MRP8xHo2Ltqgdto1fmzG1ihTwMJh8Cpump_buy": {
-    "timestamp": 1761321014.8903558,
-    "ttl": 86400,
-    "token_address": "Bjo7AFYqf1MRP8xHo2Ltqgdto1fmzG1ihTwMJh8Cpump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "Duelligence",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Duelligence:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 50.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "D2BQ1spUpdZeJfDMLmdJjJQQwn4QA2dDunaaauKFppeC_buy": {
-    "timestamp": 1761327298.610537,
-    "ttl": 86400,
-    "token_address": "D2BQ1spUpdZeJfDMLmdJjJQQwn4QA2dDunaaauKFppeC",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "\u6296\u97f3",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on \u6296\u97f3:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 57.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "8baKuXLMmRX8qBKUrxawDdqSirydRzoLpMDgp2Yapump_buy": {
-    "timestamp": 1761328965.3443043,
-    "ttl": 86400,
-    "token_address": "8baKuXLMmRX8qBKUrxawDdqSirydRzoLpMDgp2Yapump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "Boo",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Boo:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 55.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "2Nv5jiaJo4b7vbjApAuH4PkAY4pc7Xw91Zc5McSB4dT9_buy": {
-    "timestamp": 1761332077.0562449,
-    "ttl": 86400,
-    "token_address": "2Nv5jiaJo4b7vbjApAuH4PkAY4pc7Xw91Zc5McSB4dT9",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "RECC - Private Sale Spot",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on RECC - Private Sale Spot:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 55.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "2Nv5jiaJo4b7vbjApAuH4PkAY4pc7Xw91Zc5McSB4dT9_take_profit_100%": {
-    "timestamp": 1761332913.9995515,
-    "ttl": 86400,
-    "token_address": "2Nv5jiaJo4b7vbjApAuH4PkAY4pc7Xw91Zc5McSB4dT9",
-    "signal_type": "take_profit",
-    "level": "100%",
-    "metadata": {
-      "token_name": "RECC - Private Sale Spot",
-      "level": "100%",
-      "roi_percent": 20.39750862855556,
-      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +20.4%. Final ROI: +20.4% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
   "1G3YpacDJdd3KTrFHGcGdyHep9srGAPmx8WLgQzcoin_buy": {
     "timestamp": 1761339272.2318742,
     "ttl": 86400,
@@ -173,6 +84,36 @@
       "roi_percent": 20.293775693974787,
       "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +20.3% - Monitoring will stop",
       "monitoring_continues": false
+    }
+  },
+  "7wTT5wGFRgY21okVnsDmp5hcGw2n8hL1wEAKjS5wpump_buy": {
+    "timestamp": 1761419524.5367,
+    "ttl": 86400,
+    "token_address": "7wTT5wGFRgY21okVnsDmp5hcGw2n8hL1wEAKjS5wpump",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "token_name": "Viainti",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why Viainti is a BUY:**\n1. strong social presence\n2. good liquidity 37.1%\n3. positive name signals\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 62.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "7aBn1EwvYqF11Lb486Fd1UvRZgAhqj1qTzV7PUQepump_buy": {
+    "timestamp": 1761419632.7210534,
+    "ttl": 86400,
+    "token_address": "7aBn1EwvYqF11Lb486Fd1UvRZgAhqj1qTzV7PUQepump",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "token_name": "402Gate",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on 402Gate:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
     }
   }
 }

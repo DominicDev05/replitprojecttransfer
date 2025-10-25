@@ -221,13 +221,13 @@
   },
   "2025-10-25": {
     "date": "2025-10-25",
-    "total_signals": 9,
+    "total_signals": 5,
     "bullish_count": 0,
     "learning_count": 0,
     "bullish_ratio": 0.0,
     "learning_ratio": 0.0,
     "today_bullish": 0,
     "today_learning": 0,
-    "last_updated": 1761356090.71283
+    "last_updated": 1761419631.909381
   }
 }

@@ -1,0 +1,79 @@
+{
+  "address": "7wTT5wGFRgY21okVnsDmp5hcGw2n8hL1wEAKjS5wpump",
+  "symbol": "viainti",
+  "name": "Viainti",
+  "entry_time": 1761419525.9915125,
+  "entry_price": 0.000131,
+  "entry_market_cap": 115140,
+  "entry_liquidity": 42669,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 6,
+  "signal_type": "EARLY_ENTRY",
+  "ai_confidence": 62.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1761678725.9915125,
+  "monitoring_session_id": "b47bebac-b3c2-42bd-a497-1558a53edb0a",
+  "monitoring_session_start_time": 1761419525.991512,
+  "max_price_seen": 0.000131,
+  "current_price": 0.0001105,
+  "last_price_update": 1761419647.1900392,
+  "ath_price": 0.000131,
+  "ath_timestamp": 1761419526.766812,
+  "ath_market_cap": 131096,
+  "current_market_cap": 110574,
+  "max_market_cap": 131096,
+  "current_liquidity": 39193,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00035370000000000003,
+      "target_multiplier": 2.7,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0005895000000000001,
+      "target_multiplier": 4.5,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0009432000000000002,
+      "target_multiplier": 7.2,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 50.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": -3.965607087024492,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1761419526.7667897,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1761419587.9892623,
+      "roi": 13.857912107000173
+    },
+    {
+      "timestamp": 1761419616.1078954,
+      "roi": -3.965607087024492
+    },
+    {
+      "timestamp": 1761419647.1900418,
+      "roi": -3.965607087024492
+    }
+  ]
+}

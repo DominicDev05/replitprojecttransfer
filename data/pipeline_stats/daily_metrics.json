@@ -2649,13 +2649,13 @@
   },
   "2025-10-25": {
     "date": "2025-10-25",
-    "total_decisions": 8,
+    "total_decisions": 10,
     "high_confidence_bullish": 0,
-    "learning_signals": 8,
-    "avg_ai_confidence": 42.375,
-    "avg_conviction_score": 3.875,
-    "confidence_sum": 339.0,
-    "conviction_sum": 31,
+    "learning_signals": 10,
+    "avg_ai_confidence": 45.8,
+    "avg_conviction_score": 4.2,
+    "confidence_sum": 458.0,
+    "conviction_sum": 42,
     "tokens_processed": [
       "Luno",
       "Slack AI Companion",
@@ -2664,7 +2664,9 @@
       "FBA Nexus",
       "PUMP Halloween Cult \ud83c\udf83",
       "Pumpkin",
-      "Tesla xStock"
+      "Tesla xStock",
+      "Viainti",
+      "402Gate"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

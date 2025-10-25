@@ -89,8 +89,28 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Slack AI Companion:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
       "market_cap": 131597.26412466558,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1761419523.6670883,
+      "token_name": "Viainti",
+      "token_address": "7wTT5wGFRgY21okVnsDmp5hcGw2n8hL1wEAKjS5wpump",
+      "category": "EARLY_ENTRY",
+      "ai_confidence": 62.0,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why Viainti is a BUY:**\n1. strong social presence\n2. good liquidity 37.1%\n3. positive name signals\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "market_cap": 115140.05947035937,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1761419631.9083395,
+      "token_name": "402Gate",
+      "token_address": "7aBn1EwvYqF11Lb486Fd1UvRZgAhqj1qTzV7PUQepump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on 402Gate:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 105363.52632338763,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1761356090.7121062,
-  "total_signals": 9
+  "last_updated": 1761419631.908347,
+  "total_signals": 11
 }

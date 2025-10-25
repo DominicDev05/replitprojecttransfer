@@ -1,0 +1,18 @@
+{
+  "7wTT5wGFRgY21okVnsDmp5hcGw2n8hL1wEAKjS5wpump_buy": {
+    "timestamp": 1761419524.5367146,
+    "token_address": "7wTT5wGFRgY21okVnsDmp5hcGw2n8hL1wEAKjS5wpump",
+    "token_name": "Viainti",
+    "signal_type": "buy",
+    "process_id": 1398,
+    "content_hash": "0384bd8915c338e6",
+    "metadata": {
+      "token_name": "Viainti",
+      "signal_type": "EARLY_ENTRY",
+      "conviction_score": 6,
+      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why Viainti is a BUY:**\n1. strong social presence\n2. good liquidity 37.1%\n3. positive name signals\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
+      "ai_confidence": 62.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  }
+}

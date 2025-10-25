@@ -1,0 +1,18 @@
+{
+  "7aBn1EwvYqF11Lb486Fd1UvRZgAhqj1qTzV7PUQepump_buy": {
+    "timestamp": 1761419632.7210696,
+    "token_address": "7aBn1EwvYqF11Lb486Fd1UvRZgAhqj1qTzV7PUQepump",
+    "token_name": "402Gate",
+    "signal_type": "buy",
+    "process_id": 1907,
+    "content_hash": "2389c9a62b2ea42c",
+    "metadata": {
+      "token_name": "402Gate",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on 402Gate:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  }
+}
