@@ -18422,5 +18422,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "Vrb3u5yd9R9X8utxyBo2TKqdGpzU9RzkzEjd9Tupump": {
+    "token_address": "Vrb3u5yd9R9X8utxyBo2TKqdGpzU9RzkzEjd9Tupump",
+    "token_name": "PUMP Halloween Cult \ud83c\udf83",
+    "token_symbol": "HALLOWEEN",
+    "signal_timestamp": "2025-10-25T17:02:22.065036",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "entry_price": 0.0002292,
+    "entry_market_cap": 223293.6990471255,
+    "entry_liquidity": 56332.64,
+    "entry_volume_24h": 252538.11,
+    "age_hours_at_signal": 0.7451197172222221,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0002292,
+    "worst_price": 0.0002292,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

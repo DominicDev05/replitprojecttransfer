@@ -3022,5 +3022,19 @@
     "pattern_match_count": 347,
     "historical_win_rate": 0.29971181556195964,
     "datetime": "2025-10-25 15:50:24"
+  },
+  {
+    "token_name": "PUMP Halloween Cult \ud83c\udf83",
+    "token_address": "Vrb3u5yd9R9X8utxyBo2TKqdGpzU9RzkzEjd9Tupump",
+    "timestamp": 1761411741.841374,
+    "ai_confidence": 32.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 223293.6990471255,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (32% confidence)\n\n**Why collecting data on PUMP Halloween Cult \ud83c\udf83:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will he...",
+    "pattern_match_count": 377,
+    "historical_win_rate": 0.28116710875331563,
+    "datetime": "2025-10-25 17:02:21"
   }
 ]
