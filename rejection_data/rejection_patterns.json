@@ -10,30 +10,30 @@
   },
   "VOLUME_MANIPULATION_LOW_VOLUME": {
     "rejection_pattern": "VOLUME_MANIPULATION_LOW_VOLUME",
-    "count": 408,
-    "avg_market_cap": 177766.83593463225,
-    "avg_liquidity": 109723.3982338639,
-    "avg_volume_24h": 745932.6999754899,
+    "count": 412,
+    "avg_market_cap": 177956.15594998488,
+    "avg_liquidity": 109756.56160126085,
+    "avg_volume_24h": 758137.0921359219,
     "first_seen": "2025-10-15T11:03:05.216909",
-    "last_seen": "2025-10-25T19:38:15.422970"
+    "last_seen": "2025-10-25T20:24:16.496689"
   },
   "SECURITY_LOW_LIQUIDITY": {
     "rejection_pattern": "SECURITY_LOW_LIQUIDITY",
-    "count": 906,
-    "avg_market_cap": 139102.26083025747,
-    "avg_liquidity": 44523.85875913987,
-    "avg_volume_24h": 80064.07263796924,
+    "count": 910,
+    "avg_market_cap": 139290.8387408754,
+    "avg_liquidity": 44546.62619316563,
+    "avg_volume_24h": 82995.30363736275,
     "first_seen": "2025-10-15T11:03:06.950042",
-    "last_seen": "2025-10-25T19:26:07.430812"
+    "last_seen": "2025-10-25T20:24:22.256033"
   },
   "LOW_CONFIDENCE_OTHER": {
     "rejection_pattern": "LOW_CONFIDENCE_OTHER",
-    "count": 189,
-    "avg_market_cap": 170031.65741453884,
-    "avg_liquidity": 49820.971746031755,
-    "avg_volume_24h": 815146.0606349205,
+    "count": 190,
+    "avg_market_cap": 169947.7505913556,
+    "avg_liquidity": 49807.25594736844,
+    "avg_volume_24h": 811077.3241578946,
     "first_seen": "2025-10-15T11:06:10.731655",
-    "last_seen": "2025-10-25T18:45:05.324529"
+    "last_seen": "2025-10-25T20:15:49.317057"
   },
   "CHART_SAFETY_FILTER_CHART_PATTERN": {
     "rejection_pattern": "CHART_SAFETY_FILTER_CHART_PATTERN",
@@ -127,12 +127,12 @@
   },
   "DUPLICATE_DISCOVERY_OTHER": {
     "rejection_pattern": "DUPLICATE_DISCOVERY_OTHER",
-    "count": 487,
-    "avg_market_cap": 184415.59555671827,
-    "avg_liquidity": 55214.215564681646,
-    "avg_volume_24h": 1117097.8899383994,
+    "count": 496,
+    "avg_market_cap": 184272.87554905785,
+    "avg_liquidity": 55144.321370967664,
+    "avg_volume_24h": 1114506.07810484,
     "first_seen": "2025-10-21T23:19:33.685701",
-    "last_seen": "2025-10-25T19:44:23.432385"
+    "last_seen": "2025-10-25T20:24:21.348483"
   },
   "SOCIAL_SOCIAL_REQUIREMENTS": {
     "rejection_pattern": "SOCIAL_SOCIAL_REQUIREMENTS",

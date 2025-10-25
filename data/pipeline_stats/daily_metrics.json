@@ -2649,13 +2649,13 @@
   },
   "2025-10-25": {
     "date": "2025-10-25",
-    "total_decisions": 10,
+    "total_decisions": 11,
     "high_confidence_bullish": 0,
-    "learning_signals": 10,
-    "avg_ai_confidence": 45.8,
-    "avg_conviction_score": 4.2,
-    "confidence_sum": 458.0,
-    "conviction_sum": 42,
+    "learning_signals": 11,
+    "avg_ai_confidence": 45.0,
+    "avg_conviction_score": 4.090909090909091,
+    "confidence_sum": 495.0,
+    "conviction_sum": 45,
     "tokens_processed": [
       "Luno",
       "Slack AI Companion",
@@ -2666,7 +2666,8 @@
       "Pumpkin",
       "Tesla xStock",
       "Viainti",
-      "402Gate"
+      "402Gate",
+      "PFPputer"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

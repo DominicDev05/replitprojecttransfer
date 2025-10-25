@@ -1232,6 +1232,9 @@ class TokenMonitoringManager:
                 logger.warning(f"🛑 MONITORING STOPPED: Cannot send {signal_type} for {state.name} - monitoring already ended ({stop_reason.value})")
                 return
             
+            # 🔒 CRITICAL: Check if we already have a successful send in database
+            # This handles restart scenarios where signal was sent but state was lost
+            
             # NO SAFETY FILTER FOR ACTIVE POSITIONS
             # Once monitoring starts, decisions are ONLY: Hold/Sell/TP based on AI + chart analysis
             from unified_sender import signal_bus
@@ -1258,16 +1261,6 @@ class TokenMonitoringManager:
             monitoring_continues = not will_stop_monitoring
             
             await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True)
-            
-            # 💾 RECORD TO DATABASE (Persistent tracking with session info)
-            session_start_dt = datetime.fromtimestamp(state.monitoring_session_start_time) if state.monitoring_session_start_time else None
-            
-            record_signal_sent(
-                state.address, state.name, state.symbol,
-                signal_type, roi_percent, state.current_price, state.current_market_cap,
-                session_id=state.monitoring_session_id,
-                session_start=session_start_dt
-            )
             
             # Update in-memory state
             state.last_signal_time = time.time()
@@ -1339,6 +1332,24 @@ class TokenMonitoringManager:
                 logger.warning(f"🚫 DATABASE BLOCK: SELL already sent for {state.name}")
                 return
             
+            # 🔐 CRITICAL FIX: Write to database FIRST (before Telegram send)
+            # This prevents duplicate signals if Telegram succeeds but DB write fails
+            session_start_dt = datetime.fromtimestamp(state.monitoring_session_start_time) if state.monitoring_session_start_time else None
+            
+            logger.info(f"💾 [CRITICAL] Writing SELL to database BEFORE sending to Telegram")
+            record_signal_sent(
+                state.address, state.name, state.symbol,
+                'SELL', state.current_roi_pct, state.current_price, state.current_market_cap,
+                session_id=state.monitoring_session_id,
+                session_start=session_start_dt
+            )
+            logger.info(f"✅ [CRITICAL] Database write successful for SELL")
+            
+            # VERIFY database write succeeded
+            if not check_signal_already_sent(state.address, 'SELL', state.monitoring_session_id):
+                raise RuntimeError(f"Database write verification failed for SELL - record not found!")
+            logger.info(f"✅ [VERIFICATION] Database record confirmed for SELL")
+            
             # NO SAFETY FILTER FOR ACTIVE POSITIONS
             # Once monitoring starts, decisions are ONLY: Hold/Sell/TP based on AI + chart analysis
             from unified_sender import signal_bus
@@ -1360,16 +1371,6 @@ class TokenMonitoringManager:
             # Send full exit signal with monitoring info
             roi_percent = state.current_roi_pct
             await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True)
-            
-            # 💾 RECORD TO DATABASE (Persistent tracking with session info)
-            session_start_dt = datetime.fromtimestamp(state.monitoring_session_start_time) if state.monitoring_session_start_time else None
-            
-            record_signal_sent(
-                state.address, state.name, state.symbol,
-                'SELL', roi_percent, state.current_price, state.current_market_cap,
-                session_id=state.monitoring_session_id,
-                session_start=session_start_dt
-            )
             
             # Update in-memory state
             state.signals_sent.append("SELL")

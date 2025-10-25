@@ -3092,5 +3092,19 @@
     "pattern_match_count": 354,
     "historical_win_rate": 0.2937853107344633,
     "datetime": "2025-10-25 19:13:51"
+  },
+  {
+    "token_name": "PFPputer",
+    "token_address": "HA3oYBZk2VAhCb9gQL3heyNgmZw26B67jRnJPzPQBAGS",
+    "timestamp": 1761423349.076744,
+    "ai_confidence": 37.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 154089.36100972898,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (37% confidence)\n\n**Why collecting data on PFPputer:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
+    "pattern_match_count": 374,
+    "historical_win_rate": 0.28609625668449196,
+    "datetime": "2025-10-25 20:15:49"
   }
 ]
