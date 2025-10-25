@@ -18,6 +18,24 @@ mkdir -p logs
 
 echo ""
 echo "=========================================="
+echo "🗄️ INITIALIZING PRODUCTION DATABASE"
+echo "=========================================="
+
+# Initialize database tables (safe to run multiple times)
+python3 init_production_db.py
+DB_INIT_EXIT=$?
+
+if [ $DB_INIT_EXIT -ne 0 ]; then
+    echo "❌ DATABASE INITIALIZATION FAILED"
+    echo "❌ Cannot start bot without database"
+    exit 1
+fi
+
+echo "✅ Database initialization successful"
+sleep 2
+
+echo ""
+echo "=========================================="
 echo "📊 STARTING FLASK WEB DASHBOARD"
 echo "=========================================="
 
