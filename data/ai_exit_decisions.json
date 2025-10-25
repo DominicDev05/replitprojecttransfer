@@ -56468,5 +56468,77 @@
       "drawdown": 10.056831272559712
     },
     "decision_timestamp": 1761394001.576308
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +4.3%",
+      "confidence": 1,
+      "technical_context": {
+        "current_roi": 4.331252170970012,
+        "max_roi_achieved": 15.972104705327004,
+        "drawdown_from_peak": 10.037631518316566,
+        "time_in_trade_hours": 15.219406405687332,
+        "tp_signals_sent": 1,
+        "remaining_tp_slots": 2,
+        "tp_position": "2/3",
+        "ath_roi": 15.972104705327004,
+        "dump_from_ath_pct": 10.037631518316566,
+        "time_since_ath_minutes": 881.0244618852934,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.21694083533151176,
+        "roi_velocity_5min": 111.58789351337718,
+        "roi_velocity_15min": 47.162235175314116,
+        "roi_velocity_30min": 63.935153972359146,
+        "roi_acceleration": 64.42564933097785,
+        "volatility_regime": "moderate",
+        "reversal_signals": {
+          "bearish_signals": 1,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": 0.28458745702273447,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.21694083533151176,
+      "decision_timestamp": 1761394063.8266466
+    },
+    "token_context": {
+      "symbol": "ZEREBRO",
+      "address": "1G3YpacDJdd3KTrFHGcGdyHep9srGAPmx8WLgQzcoin",
+      "entry_price": 0.0001124,
+      "current_price": 0.0001171,
+      "market_cap": 117140,
+      "entry_market_cap": 112277,
+      "liquidity": 39870,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1761339273.9632316,
+      "current_roi": 4.331252170970012,
+      "max_roi": 15.972104705327004,
+      "drawdown": 10.037631518316566
+    },
+    "decision_timestamp": 1761394063.826894
   }
 ]
