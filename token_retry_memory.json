@@ -3566,14 +3566,18 @@
   },
   "76fk11K9f68CpacJxMDsTVAynFAwnxbKACQHLD8Hfscw": {
     "token_name": "GiggleFund",
-    "attempts": 1,
-    "last_attempt_time": 1761395576.248306,
+    "attempts": 2,
+    "last_attempt_time": 1761396658.914925,
     "first_attempt_time": 1761395576.248306,
-    "last_rejection_reason": "5min volume spike 1542.9x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "Volume/MC ratio 59.2x exceeds 50.0x limit (STANDARD, 23.1m old)",
     "rejection_history": [
       {
         "time": 1761395576.248306,
         "reason": "5min volume spike 1542.9x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761396658.914925,
+        "reason": "Volume/MC ratio 59.2x exceeds 50.0x limit (STANDARD, 23.1m old)"
       }
     ]
   },
