@@ -11,7 +11,7 @@
   "conviction_score": 5,
   "signal_type": "LEARNING",
   "ai_confidence": 55.0,
-  "status": "ACTIVE",
+  "status": "STOPPED",
   "monitoring_deadline": 1761334805.6433177,
   "monitoring_session_id": "41c4232b-d4e0-482c-8304-8a3d25c860a4",
   "monitoring_session_start_time": 1761075605.6433172,
@@ -23,6 +23,7 @@
   "ath_market_cap": 216356,
   "current_market_cap": 216356,
   "max_market_cap": 216356,
+  "current_liquidity": 0,
   "take_profit_levels": [
     {
       "level": 1,
@@ -53,10 +54,10 @@
   "signals_sent": [],
   "tp_signals_count": 0,
   "worst_drawdown_pct": 0.0,
-  "stop_reason": null,
-  "stop_time": null,
-  "final_price": null,
-  "final_roi_pct": null,
+  "stop_reason": "TIME_EXPIRED",
+  "stop_time": 1761386418.4565156,
+  "final_price": 0.0002163,
+  "final_roi_pct": 7.4799179330250025,
   "roi_history": [
     {
       "timestamp": 1761147052.2807496,

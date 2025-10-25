@@ -1,0 +1,165 @@
+{
+  "address": "A8ZgGRapQBEnJP7JbPhyLhpCVLQCp8etfEyiLo2tpump",
+  "symbol": "Serra",
+  "name": "Serra Angel Grok Companion",
+  "entry_time": 1761349060.531847,
+  "entry_price": 0.0001146,
+  "entry_market_cap": 115819,
+  "entry_liquidity": 40549,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 55.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1761608260.531847,
+  "monitoring_session_id": "2d71a6e9-c8aa-43f4-9d1b-55d1efac066d",
+  "monitoring_session_start_time": 1761349060.531846,
+  "max_price_seen": 0.0001392,
+  "current_price": 9.008e-05,
+  "last_price_update": 1761391057.1854975,
+  "ath_price": 0.0001392,
+  "ath_timestamp": 1761349377.5160103,
+  "ath_market_cap": 139257,
+  "current_market_cap": 90082,
+  "max_market_cap": 139257,
+  "current_liquidity": 36474,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00030942000000000003,
+      "target_multiplier": 2.7,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0005157,
+      "target_multiplier": 4.5,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0008251199999999999,
+      "target_multiplier": 7.2,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 2,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 50.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "SELL"
+  ],
+  "tp_signals_count": 2,
+  "worst_drawdown_pct": -19.81108453707941,
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1761391059.5725775,
+  "final_price": 9.008e-05,
+  "final_roi_pct": -22.221742546559717,
+  "roi_history": [
+    {
+      "timestamp": 1761349061.2732227,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1761349095.3115633,
+      "roi": -0.9903383728058437
+    },
+    {
+      "timestamp": 1761349132.703924,
+      "roi": 0.9454407307954653
+    },
+    {
+      "timestamp": 1761349193.8961747,
+      "roi": 10.400711454942627
+    },
+    {
+      "timestamp": 1761349254.9160116,
+      "roi": 12.976281957191826
+    },
+    {
+      "timestamp": 1761349316.0673559,
+      "roi": 17.598148835683265
+    },
+    {
+      "timestamp": 1761349377.5159945,
+      "roi": 12.367573541474197
+    },
+    {
+      "timestamp": 1761349408.6731372,
+      "roi": 20.236748719985496
+    },
+    {
+      "timestamp": 1761349442.7548487,
+      "roi": 8.442483530336128
+    },
+    {
+      "timestamp": 1761349503.917713,
+      "roi": 11.069859004135765
+    },
+    {
+      "timestamp": 1761386425.9520407,
+      "roi": 13.274160543606836
+    },
+    {
+      "timestamp": 1761386574.5355995,
+      "roi": 0.9773871299182345
+    },
+    {
+      "timestamp": 1761390801.2632322,
+      "roi": 11.002512541120197
+    },
+    {
+      "timestamp": 1761390818.3269083,
+      "roi": -14.684119185971214
+    },
+    {
+      "timestamp": 1761390892.6437507,
+      "roi": -14.684119185971214
+    },
+    {
+      "timestamp": 1761390909.1535385,
+      "roi": -13.865600635474317
+    },
+    {
+      "timestamp": 1761390925.4940767,
+      "roi": -13.865600635474317
+    },
+    {
+      "timestamp": 1761390941.831708,
+      "roi": -13.865600635474317
+    },
+    {
+      "timestamp": 1761390958.178402,
+      "roi": -13.865600635474317
+    },
+    {
+      "timestamp": 1761390974.627078,
+      "roi": -15.08129063452456
+    },
+    {
+      "timestamp": 1761390991.027471,
+      "roi": -15.08129063452456
+    },
+    {
+      "timestamp": 1761391008.0821817,
+      "roi": -15.213393311978173
+    },
+    {
+      "timestamp": 1761391024.4306355,
+      "roi": -15.213393311978173
+    },
+    {
+      "timestamp": 1761391040.830375,
+      "roi": -19.81108453707941
+    },
+    {
+      "timestamp": 1761391057.1854985,
+      "roi": -19.81108453707941
+    }
+  ]
+}

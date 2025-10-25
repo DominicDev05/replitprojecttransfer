@@ -1,0 +1,135 @@
+{
+  "address": "3wZyjRkicv1jgWmZ1C3MkSsyXcYGPK2PaHhXHJMbpump",
+  "symbol": "Slackbot",
+  "name": "Slack AI Companion",
+  "entry_time": 1761356093.0666587,
+  "entry_price": 0.0001318,
+  "entry_market_cap": 131597,
+  "entry_liquidity": 42759,
+  "chart_momentum": "unknown",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 50.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1761615293.0666587,
+  "monitoring_session_id": "4f0f7101-7451-4919-910b-23d953ef2464",
+  "monitoring_session_start_time": 1761356093.0666583,
+  "max_price_seen": 0.0001601,
+  "current_price": 0.0001583,
+  "last_price_update": 1761386637.8054645,
+  "ath_price": 0.0001601,
+  "ath_timestamp": 1761356677.8165698,
+  "ath_market_cap": 160121,
+  "current_market_cap": 158303,
+  "max_market_cap": 160121,
+  "current_liquidity": 47157,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00035586000000000005,
+      "target_multiplier": 2.7,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0005931,
+      "target_multiplier": 4.5,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0009489600000000001,
+      "target_multiplier": 7.2,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 3,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 50.0,
+  "last_signal_time": 0,
+  "signals_sent": [
+    "AI_PARTIAL_15%",
+    "AI_PARTIAL_30%",
+    "AI_PARTIAL_40%"
+  ],
+  "tp_signals_count": 3,
+  "worst_drawdown_pct": -2.3913919010311786,
+  "stop_reason": "MAX_TAKE_PROFITS",
+  "stop_time": 1761386640.750185,
+  "final_price": 0.0001583,
+  "final_roi_pct": 20.293775693974787,
+  "roi_history": [
+    {
+      "timestamp": 1761356093.8253005,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1761356127.9873338,
+      "roi": 0.18693435260682234
+    },
+    {
+      "timestamp": 1761356165.3262303,
+      "roi": -0.4460588007325395
+    },
+    {
+      "timestamp": 1761356206.45705,
+      "roi": -2.3913919010311786
+    },
+    {
+      "timestamp": 1761356251.4488468,
+      "roi": -2.190019529320577
+    },
+    {
+      "timestamp": 1761356300.8740644,
+      "roi": 4.206022933653503
+    },
+    {
+      "timestamp": 1761356355.1162038,
+      "roi": 1.2310311025327325
+    },
+    {
+      "timestamp": 1761356415.1643429,
+      "roi": 1.916457062091081
+    },
+    {
+      "timestamp": 1761356480.7042086,
+      "roi": 9.430306161994574
+    },
+    {
+      "timestamp": 1761356555.400243,
+      "roi": 9.834570696900386
+    },
+    {
+      "timestamp": 1761356616.6160269,
+      "roi": 15.061893508210675
+    },
+    {
+      "timestamp": 1761356677.81656,
+      "roi": 19.239800299398922
+    },
+    {
+      "timestamp": 1761356708.9519928,
+      "roi": 21.67526615348374
+    },
+    {
+      "timestamp": 1761386422.970997,
+      "roi": 20.293775693974787
+    },
+    {
+      "timestamp": 1761386573.1085424,
+      "roi": 20.293775693974787
+    },
+    {
+      "timestamp": 1761386606.7750227,
+      "roi": 20.293775693974787
+    },
+    {
+      "timestamp": 1761386637.8054657,
+      "roi": 20.293775693974787
+    }
+  ]
+}

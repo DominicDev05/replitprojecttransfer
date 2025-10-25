@@ -90,5 +90,19 @@
       "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +54.6% - Monitoring will stop",
       "monitoring_continues": false
     }
+  },
+  "A8ZgGRapQBEnJP7JbPhyLhpCVLQCp8etfEyiLo2tpump_sell": {
+    "timestamp": 1761391053.171545,
+    "token_address": "A8ZgGRapQBEnJP7JbPhyLhpCVLQCp8etfEyiLo2tpump",
+    "token_name": "Serra Angel Grok Companion",
+    "signal_type": "sell",
+    "process_id": 166,
+    "content_hash": "f99cdda9311b1294",
+    "metadata": {
+      "token_name": "Serra Angel Grok Companion",
+      "roi_percent": -22.221742546559717,
+      "reason": "Major Drawdown: 35.3% from peak",
+      "monitoring_hours": 11.664308374590345
+    }
   }
 }

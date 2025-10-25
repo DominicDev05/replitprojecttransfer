@@ -1,106 +1,6 @@
 {
   "signals": [
     {
-      "timestamp": 1761208311.7459478,
-      "token_name": "Covert Skins Index",
-      "token_address": "Aj8VSASJArUW3h9gkBKctzjGRDzUTvNQ2rzgcfiGKtu",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 58.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (58% confidence)\n\n**Why collecting data on Covert Skins Index:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
-      "market_cap": 127332.68297419668,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761213842.1516666,
-      "token_name": "Z-Moola",
-      "token_address": "TuRxSumS6hwYfnJrVecWN7uVHVXBLUah9qCHVeqKZEC",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 60.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (60% confidence)\n\n**Why Z-Moola is a BUY:**\n1. strong social presence\n2. good liquidity 34.4%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
-      "market_cap": 134093.7230043359,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761218791.9770832,
-      "token_name": "PolyPing",
-      "token_address": "3HwuPcznMavzQR7aUFbbDFWawZ94cfUdWApGxbjVpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 57.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on PolyPing:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 102423.2671697042,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761225410.5383737,
-      "token_name": "CINEMA",
-      "token_address": "FL4eKdJrVZ1dVu1RoekeQRnuPxavzD4oCcR5HTcspump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on CINEMA:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histor...",
-      "market_cap": 211711.2073608133,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761232751.0237675,
-      "token_name": "Serif AI ",
-      "token_address": "23VS6aQ2c83uvQ9HnKxoixMRjvZGWk6eY9iTDdEopump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Serif AI :**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
-      "market_cap": 140922.15509291424,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761235806.7210448,
-      "token_name": "AISI SPACE",
-      "token_address": "g2M4twkhi5uGMdHQS8RbugciyABB2CmngqSUBDupump",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 65.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why AISI SPACE is a BUY:**\n1. strong social presence\n2. good liquidity 35.2%\n3. positive name signals\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
-      "market_cap": 107974.0824159008,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761241659.2442124,
-      "token_name": "LYSY",
-      "token_address": "2S3C4t8kvrTkAYNjLHdgMA6Pxxi4aUctUoAZhFTqoray",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 57.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on LYSY:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historic...",
-      "market_cap": 118085.95960344061,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761252264.7780147,
-      "token_name": "Animals Wif Guns",
-      "token_address": "5nvNUh3ZU2Q3AJmD5YP8ykcUSv2P8C4Z8MKt5vmTpump",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 65.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (65% confidence)\n\n**Why Animals Wif Guns is a BUY:**\n1. viral social activity\n2. good liquidity 35.4%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "market_cap": 107980.60406016863,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761255559.2347927,
-      "token_name": "What if?",
-      "token_address": "Co9TrFstWCLqp5bs4KPhxS73bf5ijXoEX4vzJVD5pump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on What if?:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hist...",
-      "market_cap": 198233.79500499283,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761261257.942511,
-      "token_name": "COCACOIN",
-      "token_address": "CSgAt76hAjjNyiv6UikFsHcjsLpXwmjSjCHaDF7aCoCa",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 62.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why COCACOIN is a BUY:**\n1. strong social presence\n2. excellent liquidity 83.4%\n3. proven resilience\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
-      "market_cap": 157429.18612280232,
-      "conviction_score": 0
-    },
-    {
       "timestamp": 1761297459.6697662,
       "token_name": "Who's the Diva?",
       "token_address": "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump",
@@ -109,8 +9,88 @@
       "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Who's the Diva? is a BUY:**\n1. viral social activity\n2. good liquidity 35.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
       "market_cap": 111802.76884649247,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1761319349.0863569,
+      "token_name": "1% coin",
+      "token_address": "JADKVctQ2uSqdzAiJZFUFP78qwc2XD3yQu12yLaHpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on 1% coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 137407.29464330722,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1761321014.0079737,
+      "token_name": "Duelligence",
+      "token_address": "Bjo7AFYqf1MRP8xHo2Ltqgdto1fmzG1ihTwMJh8Cpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Duelligence:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
+      "market_cap": 135784.04832191078,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1761327297.7226593,
+      "token_name": "\u6296\u97f3",
+      "token_address": "D2BQ1spUpdZeJfDMLmdJjJQQwn4QA2dDunaaauKFppeC",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on \u6296\u97f3:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical...",
+      "market_cap": 127261.9739234345,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1761328964.4102774,
+      "token_name": "Boo",
+      "token_address": "8baKuXLMmRX8qBKUrxawDdqSirydRzoLpMDgp2Yapump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Boo:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historica...",
+      "market_cap": 105128.90187054855,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1761332076.2487075,
+      "token_name": "RECC - Private Sale Spot",
+      "token_address": "2Nv5jiaJo4b7vbjApAuH4PkAY4pc7Xw91Zc5McSB4dT9",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on RECC - Private Sale Spot:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will...",
+      "market_cap": 126035.98748449743,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1761339271.391409,
+      "token_name": "zerebro",
+      "token_address": "1G3YpacDJdd3KTrFHGcGdyHep9srGAPmx8WLgQzcoin",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on zerebro:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+      "market_cap": 112277.76398599084,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1761349058.009033,
+      "token_name": "Serra Angel Grok Companion",
+      "token_address": "A8ZgGRapQBEnJP7JbPhyLhpCVLQCp8etfEyiLo2tpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 55.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Serra Angel Grok Companion:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Wi...",
+      "market_cap": 115819.45139626009,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1761356090.7120965,
+      "token_name": "Slack AI Companion",
+      "token_address": "3wZyjRkicv1jgWmZ1C3MkSsyXcYGPK2PaHhXHJMbpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 50.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Slack AI Companion:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
+      "market_cap": 131597.26412466558,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1761297459.6697721,
-  "total_signals": 11
+  "last_updated": 1761356090.7121062,
+  "total_signals": 9
 }
