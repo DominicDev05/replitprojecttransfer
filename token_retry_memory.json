@@ -4575,5 +4575,18 @@
         "reason": "5min volume spike 57.0x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "BECJh75hidnQfGRN97A7y9osSRnXn2g7AmrpKQ4JbmGj": {
+    "token_name": "\u82f1\u4f1f\u8fbe",
+    "attempts": 1,
+    "last_attempt_time": 1761407683.1792533,
+    "first_attempt_time": 1761407683.1792533,
+    "last_rejection_reason": "Volume/MC ratio 66.2x exceeds 50.0x limit (STANDARD, 54.5m old)",
+    "rejection_history": [
+      {
+        "time": 1761407683.1792533,
+        "reason": "Volume/MC ratio 66.2x exceeds 50.0x limit (STANDARD, 54.5m old)"
+      }
+    ]
   }
 }
