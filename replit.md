@@ -39,6 +39,7 @@ The system uses a multi-stage progressive token reprocessing pipeline including:
 - **JSON-based Storage**: Token memory system with 24-hour tracking for deduplication.
 - **Bulletproof Tracking System**: Five independent tracking methods with thread-safe operations.
 - **PostgreSQL Durable Persistence**: Stores hourly statistics, Telegram audit logs, and exit signals for zero data loss.
+- **Advanced Duplicate Prevention**: Atomic pre-send locking prevents race conditions in exit signals. Three-layer deduplication (global/content/process) with intelligent TTLs: 30s for exit signals (SELL/TP), 24h for buy signals. Automatic unmark on send failures enables immediate retry.
 
 ### Security & Risk Management
 - **Token Contract Analysis**: GoPlus API assigns security risk scores.
