@@ -18478,5 +18478,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "A5b9w7YhECWGnNbFLjvpVyEUHeQRLndFG8CQLswk4xf1": {
+    "token_address": "A5b9w7YhECWGnNbFLjvpVyEUHeQRLndFG8CQLswk4xf1",
+    "token_name": "Tesla xStock",
+    "token_symbol": "TSLAx",
+    "signal_timestamp": "2025-10-25T18:45:05.290016",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "entry_price": 0.0001707,
+    "entry_market_cap": 169732.1525887383,
+    "entry_liquidity": 47893.39,
+    "entry_volume_24h": 161663.36,
+    "age_hours_at_signal": 0.713978455,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0001707,
+    "worst_price": 0.0001707,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

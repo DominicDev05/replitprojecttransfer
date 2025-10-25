@@ -3050,5 +3050,19 @@
     "pattern_match_count": 331,
     "historical_win_rate": 0.311178247734139,
     "datetime": "2025-10-25 17:08:40"
+  },
+  {
+    "token_name": "Tesla xStock",
+    "token_address": "A5b9w7YhECWGnNbFLjvpVyEUHeQRLndFG8CQLswk4xf1",
+    "timestamp": 1761417904.7085092,
+    "ai_confidence": 35.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 169732.1525887383,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (35% confidence)\n\n**Why collecting data on Tesla xStock:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build ...",
+    "pattern_match_count": 366,
+    "historical_win_rate": 0.28688524590163933,
+    "datetime": "2025-10-25 18:45:04"
   }
 ]

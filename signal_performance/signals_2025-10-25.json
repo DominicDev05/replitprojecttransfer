@@ -198,5 +198,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-10-25T18:45:05.314428",
+    "token_name": "Tesla xStock",
+    "token_symbol": "TSLAx",
+    "token_address": "A5b9w7YhECWGnNbFLjvpVyEUHeQRLndFG8CQLswk4xf1",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "confidence_percentage": 35.0,
+    "market_cap_at_signal": 169732.1525887383,
+    "liquidity_at_signal": 47893.39,
+    "volume_5min_at_signal": 5373.0,
+    "volume_24h_at_signal": 161663.36,
+    "price_at_signal": 0.0001707,
+    "age_hours_at_signal": 0.713978455,
+    "social_score": 85,
+    "tweet_count": 19,
+    "unique_users": 14,
+    "avg_engagement": 790.7368421052631,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]
