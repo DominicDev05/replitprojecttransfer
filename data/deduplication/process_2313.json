@@ -1,0 +1,17 @@
+{
+  "1G3YpacDJdd3KTrFHGcGdyHep9srGAPmx8WLgQzcoin_take_profit_100%": {
+    "timestamp": 1761394941.3486843,
+    "token_address": "1G3YpacDJdd3KTrFHGcGdyHep9srGAPmx8WLgQzcoin",
+    "token_name": "zerebro",
+    "signal_type": "take_profit_100%",
+    "process_id": 2313,
+    "content_hash": "3416f1b29d82a468",
+    "metadata": {
+      "token_name": "zerebro",
+      "level": "100%",
+      "roi_percent": 13.146058409113175,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +13.1%. Final ROI: +13.1% - Monitoring will stop",
+      "monitoring_continues": false
+    }
+  }
+}

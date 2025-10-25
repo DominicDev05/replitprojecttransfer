@@ -167,17 +167,17 @@
     }
   },
   "1G3YpacDJdd3KTrFHGcGdyHep9srGAPmx8WLgQzcoin_take_profit_100%": {
-    "timestamp": 1761341388.0048325,
+    "timestamp": 1761395529.9155624,
     "token_address": "1G3YpacDJdd3KTrFHGcGdyHep9srGAPmx8WLgQzcoin",
     "token_name": "zerebro",
     "signal_type": "take_profit_100%",
-    "process_id": 191,
+    "process_id": 2852,
     "content_hash": "2ff440427b96104b",
     "metadata": {
       "token_name": "zerebro",
       "level": "100%",
-      "roi_percent": 10.181960686516383,
-      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +10.2%. Final ROI: +10.2% - Monitoring will stop",
+      "roi_percent": 10.146334511965941,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +10.1%. Final ROI: +10.1% - Monitoring will stop",
       "monitoring_continues": false
     }
   },

@@ -104,7 +104,7 @@
     }
   },
   "1G3YpacDJdd3KTrFHGcGdyHep9srGAPmx8WLgQzcoin_take_profit_100%": {
-    "timestamp": 1761341388.0048172,
+    "timestamp": 1761395529.9138076,
     "ttl": 86400,
     "token_address": "1G3YpacDJdd3KTrFHGcGdyHep9srGAPmx8WLgQzcoin",
     "signal_type": "take_profit",
@@ -112,8 +112,8 @@
     "metadata": {
       "token_name": "zerebro",
       "level": "100%",
-      "roi_percent": 10.181960686516383,
-      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +10.2%. Final ROI: +10.2% - Monitoring will stop",
+      "roi_percent": 10.146334511965941,
+      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +10.1%. Final ROI: +10.1% - Monitoring will stop",
       "monitoring_continues": false
     }
   },
@@ -173,19 +173,6 @@
       "roi_percent": 20.293775693974787,
       "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +20.3% - Monitoring will stop",
       "monitoring_continues": false
-    }
-  },
-  "A8ZgGRapQBEnJP7JbPhyLhpCVLQCp8etfEyiLo2tpump_sell": {
-    "timestamp": 1761391058.7363946,
-    "ttl": 3600,
-    "token_address": "A8ZgGRapQBEnJP7JbPhyLhpCVLQCp8etfEyiLo2tpump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "Serra Angel Grok Companion",
-      "roi_percent": -22.221742546559717,
-      "reason": "Major Drawdown: 35.3% from peak",
-      "monitoring_hours": 11.665873126453823
     }
   }
 }

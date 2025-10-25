@@ -1,0 +1,272 @@
+Nice work — excellent, thorough investigation. This report correctly identifies the async race and the best immediate fix. Below I give a concise, implementable patch plan with ready-to-use code snippets (single-process and multi-process options), unit/integration test ideas, logging/monitoring actions, and a rollout/rollback checklist. Use what fits your architecture.
+
+TL;DR (one-liner)
+
+Add atomic pre-send marking + per-token locking so the deduplicator can see a "reserved" signal before any async send starts. For multi-process deployments use a distributed lock (Redis/DB unique insert) instead of asyncio.Lock.
+
+1) Quick design summary (why)
+
+Root cause: two async tasks concurrently check dedupe memory, both see "not sent", then both send.
+
+Fix: reserve the dedup key before making the external call, under a lock. If send fails, release the reservation. Use per-token locks to avoid global serialization across tokens.
+
+Multi-process: asyncio.Lock is insufficient — use Redis SETNX or DB unique constraint.
+
+2) Single-process patch (drop-in)
+
+unified_sender.py (excerpt — replace send_full_exit implementation):
+
+# unified_sender.py
+import asyncio
+import time
+import logging
+from collections import defaultdict
+
+logger = logging.getLogger(__name__)
+
+class TelegramSignalService:
+    def __init__(self, telegram_client, memory_signals=None):
+        self._telegram = telegram_client
+        # dedup map: dedup_key -> timestamp
+        self._memory_signals = memory_signals if memory_signals is not None else {}
+        # per-token locks to minimize contention across different tokens
+        self._token_locks = defaultdict(asyncio.Lock)
+        # fallback global lock for rare edgecases
+        self._global_lock = asyncio.Lock()
+
+    def _dedup_key(self, token_address, signal_type, roi_percent=None):
+        if roi_percent is None:
+            return f"{token_address}:{signal_type}"
+        return f"{token_address}:{signal_type}:{roi_percent:.1f}"
+
+    def _is_duplicate_exit_signal(self, dedup_key, cooldown_seconds=30):
+        last = self._memory_signals.get(dedup_key)
+        if not last:
+            return False
+        return (time.time() - last) < cooldown_seconds
+
+    async def _send_telegram_message(self, chat_id, text):
+        # wrapper for the actual async telegram call; returns True/False
+        try:
+            await self._telegram.send_message(chat_id, text)
+            return True
+        except Exception as e:
+            logger.exception("Telegram send failed")
+            return False
+
+    async def send_full_exit(self, token_address, roi_percent, reason, chat_id, cooldown_seconds=30):
+        dedup_key = self._dedup_key(token_address, "SELL", roi_percent)
+        lock = self._token_locks[token_address]
+
+        async with lock:
+            # 1) check deduplication state
+            if self._is_duplicate_exit_signal(dedup_key, cooldown_seconds=cooldown_seconds):
+                logger.info("Blocked duplicate exit (pre-check) %s", dedup_key)
+                return True  # considered handled
+
+            # 2) PRE-MARK as sent (atomic in-process)
+            self._memory_signals[dedup_key] = time.time()
+            logger.debug("Pre-marked dedup key %s", dedup_key)
+
+        # 3) Outside the lock: perform the send (so sending doesn't block other tokens)
+        #    Note: we intentionally release per-token lock before network send to avoid long blocking.
+        success = await self._send_telegram_message(chat_id, f"SELL SIGNAL - {token_address} ROI {roi_percent:.1f}% Reason: {reason}")
+
+        if not success:
+            # if send fails, remove the mark so future attempts are allowed
+            # re-acquire token lock to modify shared memory safely
+            async with lock:
+                # verify that this instance is the one that marked it (timestamp check optional)
+                ts = self._memory_signals.get(dedup_key)
+                if ts:
+                    del self._memory_signals[dedup_key]
+                    logger.warning("Removed pre-mark for failed send %s", dedup_key)
+            return False
+
+        # On success, record to persistent history (async fire-and-forget or awaited)
+        try:
+            # e.g. await self._signal_history.save(...)
+            pass
+        except Exception:
+            logger.exception("Failed to persist signal history")
+
+        logger.info("Sent exit signal %s", dedup_key)
+        return True
+
+
+Notes:
+
+We use a defaultdict(asyncio.Lock) to create per-token locks.
+
+We pre-mark while holding the lock then release the lock before actual network call to avoid blocking other tokens.
+
+If send fails we remove the pre-mark under the same lock.
+
+This is safe for single-process concurrency.
+
+3) Multi-process / multi-worker deployments
+
+If multiple processes/containers may attempt to send at once, an in-memory lock won't help. Use one of these:
+
+Option A — Redis distributed lock + pre-mark (recommended)
+
+Use SET key value NX EX seconds or Redlock to acquire a lock; or do SETNX on a dedup key.
+
+Implementation idea (pseudo):
+
+# using aioredis
+async def reserve_dedup_key(redis, dedup_key, reserve_ttl=60):
+    # set if not exists
+    return await redis.set(dedup_key, str(time.time()), exist=redis.SET_IF_NOT_EXIST, ex=reserve_ttl)
+
+
+Flow:
+
+Try SETNX dedup_key => reserved with TTL (e.g. 60s).
+
+If SETNX returns false and TTL remaining < cooldown, treat as duplicate.
+
+If SETNX succeeds, proceed to send.
+
+On success, persist to DB and replace the TTL value with a long-running record or write into SignalHistory table.
+
+On failure, DEL dedup_key to release.
+
+Option B — DB unique constraint
+
+Insert a row into a signal_reservations table with unique index on (token_address, signal_type, roi_rounded).
+
+If insert fails due to unique constraint, treat as duplicate.
+
+On send failure delete the row or mark failed.
+
+Both Options are bulletproof for multi-process setups.
+
+4) Extend Bulletproof deduplicator to SELL/TP
+
+Modify bulletproof_signal_deduplicator.py to accept signal_type argument and apply same logic for SELL/TP as BUY. Ensure token_monitoring_manager uses it for all signal types.
+
+Example change:
+
+def is_duplicate(bulletproof_store, token_address, signal_type, roi=None, window_seconds=30):
+    key = f"bullet:{token_address}:{signal_type}:{roi or 'NA'}"
+    # check bulletproof_store (Redis/DB)
+
+5) token_monitoring_manager centralization
+
+Centralize all exit triggers to one dispatcher method so that multiple conditions call the same request_exit_send(token, reason, roi) which will run reservation+send logic. This reduces inconsistent dedup checks across modules.
+
+Pseudo:
+
+async def request_exit_send(self, token, roi, reason):
+    # central place that calls unified_sender.send_full_exit
+    return await self.unified_sender.send_full_exit(token.address, roi, reason, chat_id)
+
+
+Make all modules call this method instead of calling unified_sender directly.
+
+6) Tests (unit + integration)
+Unit test (async, pytest + pytest-asyncio)
+
+Mock _send_telegram_message with configurable delay.
+
+Spawn two tasks that call send_full_exit concurrently (one short, one longer) and assert only one send call happened.
+
+Example unit test snippet:
+
+import pytest, asyncio
+from unittest.mock import AsyncMock
+
+@pytest.mark.asyncio
+async def test_no_duplicate_on_concurrent_calls():
+    telegram = AsyncMock()
+    # simulate network latency
+    async def fake_send(chat_id, text):
+        await asyncio.sleep(0.5)
+        return True
+    telegram.send_message.side_effect = fake_send
+
+    svc = TelegramSignalService(telegram)
+    t1 = asyncio.create_task(svc.send_full_exit("TOK", 1.2, "A", chat_id=1))
+    t2 = asyncio.create_task(svc.send_full_exit("TOK", 1.2, "B", chat_id=1))
+    results = await asyncio.gather(t1, t2)
+    # ensure telegram.send_message called only once
+    assert telegram.send_message.call_count == 1
+
+Integration test (multi-process)
+
+With Redis option, run two separate worker processes (or separate test processes) that attempt concurrent sends; verify only one broadcast. Use ephemeral Redis DB for test.
+
+7) Logging & monitoring
+
+Add structured logs when:
+
+pre-mark created (DEBUG)
+
+duplicate blocked (INFO)
+
+send success (INFO)
+
+send failure & pre-mark removed (WARN)
+
+Add metric counters:
+
+signals.sent.total
+
+signals.duplicates.blocked
+
+signals.send.failures
+
+Alert if duplicates blocked rate > threshold (could indicate overly aggressive monitoring or a bug).
+
+8) Rollout plan (safe)
+
+Implement the single-process patch in a feature branch.
+
+Add unit tests and run CI.
+
+Deploy to staging with traffic mirroring for a small token subset.
+
+Monitor metrics for duplicates and send failures.
+
+For production with multiple workers:
+
+Implement Redis or DB reservation version.
+
+Migrate live to Redis-backed reservation using a migration window (short TTL).
+
+After stable, remove old dedup workaround code.
+
+Rollback: revert to previous commit and disable new reservation code path (or set a config flag to disabled) — keep feature gated.
+
+9) Edge cases & extras
+
+ROI rounding: dedup key uses roi_percent:.1f in your report. Consider rounding to a consistent bin (e.g., to 0.1 or whole percent) to avoid minor float variance causing misses.
+
+TP signals: ensure deduping for TP1/TP2 uses same logic and keys.
+
+Backpressure: if lock acquisition fails or Redis unavailable, decide safe fallback: allow send but log high-severity warning (or fail-safe: block send and alert).
+
+Long send times: since we pre-mark then send, long sends can block retry for that dedup ttl. Use short reservation TTL (e.g., 60s) but always persist final history on success to extend effective cooldown.
+
+Idempotency: include message_id or unique UUID in outgoing payload and use Telegram mechanisms (if available) for idempotent sending.
+
+10) Suggested TODO checklist (copy/paste)
+
+ Add per-token asyncio.Lock + pre-mark logic (unified_sender.py).
+
+ Add unit tests for concurrent sends.
+
+ Extend bulletproof deduplicator to SELL/TP.
+
+ Centralize exit dispatch in token_monitoring_manager.
+
+ Implement Redis reservation for multi-worker deployments (or DB unique insert).
+
+ Add structured logging and metrics (Prometheus counters).
+
+ Deploy to staging + smoke test.
+
+ Deploy to production behind feature flag.
+
+ Monitor for 24–72 hours, then remove old dedup code and feature flag.
