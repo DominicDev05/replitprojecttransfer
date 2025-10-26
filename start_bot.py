@@ -1,7 +1,74 @@
 #!/usr/bin/env python3
 """
 Simple startup script for the token discovery bot
+Automatically starts Flask web dashboard in background
 """
+
+# ================================
+# AUTO-START FLASK WEB DASHBOARD
+# ================================
+import subprocess
+import os
+import sys
+import time
+import logging
+import socket
+
+def check_port_open(port, host='0.0.0.0', timeout=1):
+    """Check if a port is open and accepting connections"""
+    try:
+        sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        sock.settimeout(timeout)
+        result = sock.connect_ex((host if host != '0.0.0.0' else '127.0.0.1', port))
+        sock.close()
+        return result == 0
+    except:
+        return False
+
+# Start Flask/gunicorn in background (for web dashboard)
+print("🌐 Starting Flask web dashboard in background...")
+
+# Production-safe: No PIPE (prevents deadlock), no --reload (prevents instability)
+flask_log = open('/tmp/flask_gunicorn.log', 'a')
+flask_process = subprocess.Popen(
+    ['gunicorn', '--bind', '0.0.0.0:5000', 'main:app', '--workers', '2'],
+    stdout=flask_log,
+    stderr=flask_log,
+    start_new_session=True  # Detach from parent
+)
+print(f"✅ Flask web dashboard started (PID: {flask_process.pid})")
+
+# Verify Flask actually started successfully
+print("⏳ Verifying Flask startup...")
+startup_verified = False
+for attempt in range(10):  # Try for 10 seconds
+    time.sleep(1)
+    
+    # Check if process is still alive
+    if flask_process.poll() is not None:
+        print(f"❌ CRITICAL: Flask exited early with code {flask_process.returncode}")
+        print("📋 Last 20 lines of Flask log:")
+        flask_log.close()
+        with open('/tmp/flask_gunicorn.log', 'r') as f:
+            lines = f.readlines()
+            print(''.join(lines[-20:]))
+        print("⚠️ Continuing without web dashboard...")
+        flask_process = None  # Mark as failed
+        break
+    
+    # Check if port is accepting connections
+    if check_port_open(5000):
+        startup_verified = True
+        print(f"✅ Flask verified running on port 5000 after {attempt + 1}s")
+        break
+
+if not startup_verified and flask_process is not None:
+    print("⚠️ Flask may not be fully ready, but continuing with bot startup...")
+
+# ================================
+# START TRADING BOT
+# ================================
+print("🤖 Starting Solana memecoin trading bot...")
 
 # 🚫 NUCLEAR OPTION: Universal content-based blocker (patches ALL telegram methods)
 import telegram_universal_blocker  # BLOCKS old format reports across all libraries
@@ -13,10 +80,6 @@ import telegram_network_guard  # This auto-installs protection
 import telegram_interceptor
 
 import asyncio
-import os
-import sys
-import time
-import logging
 
 # Add current directory to path
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -795,3 +858,24 @@ if __name__ == "__main__":
         logger.info("🛑 Bot stopped by user")
     except Exception as e:
         logger.error(f"🔥 Fatal error: {e}")
+    finally:
+        # Cleanup: Stop Flask when bot exits
+        if 'flask_process' in globals() and flask_process is not None:
+            print("🛑 Stopping Flask web dashboard...")
+            try:
+                flask_process.terminate()
+                flask_process.wait(timeout=5)
+                print("✅ Flask stopped cleanly")
+            except Exception as cleanup_error:
+                print(f"⚠️ Error stopping Flask: {cleanup_error}")
+                try:
+                    flask_process.kill()
+                except:
+                    pass
+        
+        # Close Flask log file
+        if 'flask_log' in globals() and not flask_log.closed:
+            try:
+                flask_log.close()
+            except:
+                pass

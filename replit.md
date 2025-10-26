@@ -5,6 +5,16 @@ The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot
 
 ## Recent Changes (October 26, 2025)
 
+**AUTOMATIC DEPLOYMENT STARTUP - CONFIGURED** ✅
+Both Flask web dashboard and trading bot now start automatically on deployment.
+
+**Deployment Architecture:**
+- Single entry point: `python start_bot.py` (configured in .replit deployment section)
+- start_bot.py automatically starts Flask/gunicorn in background (port 5000)
+- Then starts trading bot in foreground
+- On bot exit, Flask is automatically terminated for clean shutdown
+- Workspace still uses separate workflow for Flask (development convenience)
+
 **AI PATTERN LEARNING SYSTEM - FULLY OPERATIONAL** ✅
 Complete end-to-end pattern persistence with graceful degradation (bootstrap mode) now production-ready.
 
