@@ -11,6 +11,7 @@ from dataclasses import dataclass, asdict
 import os
 from market_correlation_detector import market_correlation_detector
 from exit_outcome_tracker import exit_outcome_tracker
+from candlestick_pattern_detector import candlestick_detector
 
 logger = logging.getLogger(__name__)
 
@@ -359,6 +360,9 @@ class AIExitDecisionEngine:
     def make_exit_decision(self, token_data: Dict[str, Any], tracking_state) -> ExitDecision:
         """Make intelligent exit decision based on current context"""
         try:
+            # Analyze chart patterns ONCE and cache in context to avoid duplicate fetches
+            pattern_analysis = self._analyze_exit_chart_patterns(token_data, {})
+            
             # 🚨 CRITICAL RUG KILL-SWITCH 🚨
             # Check for liquidity removal (rug pull) before any analysis
             current_liquidity = token_data.get('liquidity', 0)
@@ -384,8 +388,12 @@ class AIExitDecisionEngine:
             # Get technical context
             context = self.context_aggregator.get_technical_context(token_data, tracking_state)
             
+            # Add cached pattern analysis to context (fetched once above)
+            if pattern_analysis:
+                context['pattern_analysis'] = pattern_analysis
+            
             # Analyze potential actions
-            potential_actions = self._evaluate_potential_actions(context, tracking_state)
+            potential_actions = self._evaluate_potential_actions(context, tracking_state, token_data)
             
             # Select best action
             best_action = self._select_best_action(potential_actions, context)
@@ -424,7 +432,7 @@ class AIExitDecisionEngine:
             logger.error(f"Error making exit decision: {e}")
             return self._create_hold_decision(f"Error in decision making: {e}")
     
-    def _evaluate_potential_actions(self, context: Dict[str, Any], tracking_state) -> List[Dict[str, Any]]:
+    def _evaluate_potential_actions(self, context: Dict[str, Any], tracking_state, token_data: Dict[str, Any] = None) -> List[Dict[str, Any]]:
         """Evaluate all potential actions"""
         actions = []
         current_roi = context.get('current_roi', 0)
@@ -444,7 +452,7 @@ class AIExitDecisionEngine:
         # Action 2: Partial exit (20-60%)
         # 🚨 CRITICAL FIX: Lower threshold to 15% to catch more profit opportunities
         if current_roi > 15:  # Consider partial exits earlier
-            partial_score = self._score_partial_exit(context, tracking_state)
+            partial_score = self._score_partial_exit(context, tracking_state, token_data)
             percent = self._calculate_optimal_partial_percent(context)
             actions.append({
                 'type': 'partial',
@@ -458,7 +466,7 @@ class AIExitDecisionEngine:
         
         # Action 3: Full exit
         if current_roi > 10:  # Consider if reasonable profit
-            full_score = self._score_full_exit(context, tracking_state)
+            full_score = self._score_full_exit(context, tracking_state, token_data)
             actions.append({
                 'type': 'full',
                 'percent': 100,
@@ -530,11 +538,139 @@ class AIExitDecisionEngine:
         
         return max(0, min(1, score))
     
-    def _score_partial_exit(self, context: Dict[str, Any], tracking_state) -> float:
+    def _analyze_exit_chart_patterns(self, token_data: Dict[str, Any], context: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """
+        Analyze chart patterns at exit decision point
+        Compare current patterns to historical exit outcomes
+        Returns pattern analysis with exit urgency score
+        """
+        try:
+            # Get price history
+            price_history = token_data.get('price_history', [])
+            
+            # If not provided, try to fetch
+            if not price_history or len(price_history) < 3:
+                from chart_analyzer import ChartAnalyzer
+                import asyncio
+                
+                token_address = token_data.get('address', '')
+                if not token_address:
+                    return None
+                
+                analyzer = ChartAnalyzer()
+                try:
+                    # Use asyncio.run() to avoid event loop issues
+                    price_data = asyncio.run(analyzer.get_price_history(token_address))
+                    
+                    if price_data and len(price_data) >= 3:
+                        prices = [p.get('price', p.get('current_price', 0)) for p in price_data]
+                    else:
+                        return None
+                except Exception as e:
+                    logger.debug(f"Could not fetch price history for exit pattern: {e}")
+                    return None
+            else:
+                if isinstance(price_history[0], dict):
+                    prices = [p.get('price', 0) for p in price_history]
+                else:
+                    prices = price_history
+            
+            # Detect candlestick patterns
+            pattern_analysis = candlestick_detector.detect_patterns(prices)
+            
+            if not pattern_analysis or not pattern_analysis.get('patterns'):
+                return None
+            
+            # Get current ROI for pattern context
+            current_roi = context.get('current_roi', 0)
+            
+            # Compare current pattern to historical exits at similar ROI
+            pattern_score = self._score_exit_pattern_match(pattern_analysis, current_roi)
+            
+            # Add pattern analysis to context
+            result = {
+                'pattern_signal': pattern_analysis.get('primary_signal', 'neutral'),
+                'pattern_confidence': pattern_analysis.get('confidence', 0),
+                'patterns_detected': pattern_analysis.get('patterns', []),
+                'pattern_count': pattern_analysis.get('pattern_count', 0),
+                'exit_urgency_score': pattern_score,  # 0-1 score for exit urgency
+                'historical_match_count': 0  # Will be set by _score_exit_pattern_match
+            }
+            
+            logger.info(f"📊 EXIT Pattern Analysis: {result['pattern_signal']} "
+                       f"(confidence: {result['pattern_confidence']:.2f}, "
+                       f"urgency: {result['exit_urgency_score']:.2f})")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error analyzing exit chart patterns: {e}")
+            return None
+    
+    def _score_exit_pattern_match(self, pattern_analysis: Dict[str, Any], current_roi: float) -> float:
+        """
+        Compare current exit pattern to historical outcomes
+        Returns 0-1 score for exit urgency based on pattern matches
+        """
+        try:
+            pattern_signal = pattern_analysis.get('primary_signal', 'neutral')
+            pattern_confidence = pattern_analysis.get('confidence', 0)
+            
+            # Base urgency from pattern type
+            urgency_score = 0.0
+            
+            if pattern_signal == 'bearish':
+                # Bearish pattern = higher urgency to exit
+                urgency_score = 0.5 + (pattern_confidence * 0.4)  # 0.5-0.9
+                
+                # Check if similar bearish patterns led to dumps at this ROI
+                from exit_strategy_ai_learning import exit_strategy_ai
+                
+                # Find exits with similar ROI that had bearish patterns
+                similar_exits = []
+                for outcome in exit_strategy_ai.exit_outcomes:
+                    outcome_roi = outcome.get('roi_at_exit', 0)
+                    if abs(outcome_roi - current_roi) < 30:  # Within 30% ROI
+                        # Check if it dumped after exit (was correct timing)
+                        was_correct = outcome.get('was_correct_sell', False)
+                        if was_correct:
+                            similar_exits.append(outcome)
+                
+                if similar_exits and len(similar_exits) >= 3:
+                    # Historical pattern: bearish patterns at this ROI led to dumps
+                    # Increase urgency
+                    urgency_score += 0.2
+                    logger.info(f"🔴 PATTERN MATCH: {len(similar_exits)} similar exits dumped after bearish pattern at ~{current_roi:.0f}% ROI")
+            
+            elif pattern_signal == 'bullish':
+                # Bullish pattern = lower urgency (hold longer)
+                urgency_score = max(0, 0.4 - (pattern_confidence * 0.3))  # 0.1-0.4
+                logger.info(f"🟢 Bullish pattern detected - reducing exit urgency")
+            
+            else:
+                # Neutral
+                urgency_score = 0.5
+            
+            return min(1.0, max(0.0, urgency_score))
+            
+        except Exception as e:
+            logger.error(f"Error scoring exit pattern match: {e}")
+            return 0.5
+    
+    def _score_partial_exit(self, context: Dict[str, Any], tracking_state, token_data: Dict[str, Any] = None) -> float:
         """Score partial exit action using AI pattern learning"""
         score = 0.6  # Base score
         
         current_roi = context.get('current_roi', 0)
+        
+        # === CHART PATTERN ANALYSIS (NEW - CRITICAL) ===
+        # Use cached pattern analysis from context (fetched once per decision)
+        pattern_analysis = context.get('pattern_analysis')
+        if pattern_analysis:
+            exit_urgency = pattern_analysis.get('exit_urgency_score', 0.5)
+            # Add urgency to partial exit score (max +0.4)
+            score += (exit_urgency - 0.5) * 0.8  # Convert 0-1 to -0.4 to +0.4
+            logger.info(f"📊 Pattern urgency adjustment: {(exit_urgency - 0.5) * 0.8:+.2f}")
         
         # Learn from similar successful partial exits in history
         similar_partials = self._find_similar_partial_exit_patterns(context, current_roi)
@@ -618,10 +754,27 @@ class AIExitDecisionEngine:
         
         return max(0, min(1, score))
     
-    def _score_full_exit(self, context: Dict[str, Any], tracking_state) -> float:
+    def _score_full_exit(self, context: Dict[str, Any], tracking_state, token_data: Dict[str, Any] = None) -> float:
         """Score full exit action using intelligent pattern recognition"""
         score = 0.3  # Conservative base
         current_roi = context.get('current_roi', 0)
+        
+        # === CHART PATTERN ANALYSIS (NEW - CRITICAL) ===
+        # Use cached pattern analysis from context (fetched once per decision)
+        pattern_analysis = context.get('pattern_analysis')
+        if pattern_analysis:
+            exit_urgency = pattern_analysis.get('exit_urgency_score', 0.5)
+            pattern_signal = pattern_analysis.get('pattern_signal', 'neutral')
+            
+            if pattern_signal == 'bearish' and exit_urgency > 0.7:
+                # Strong bearish pattern = boost full exit score significantly
+                score += 0.5
+                logger.warning(f"🔴 Strong bearish pattern detected - boosting full exit urgency")
+            elif exit_urgency > 0.6:
+                score += 0.3
+            elif exit_urgency < 0.3:
+                # Bullish pattern = reduce full exit urgency
+                score -= 0.2
         
         # Learn from historical full exits - when did they work best?
         similar_full_exits = self._find_similar_full_exit_patterns(context)

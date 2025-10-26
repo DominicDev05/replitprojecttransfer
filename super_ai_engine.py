@@ -396,21 +396,47 @@ class SuperAIEngine:
         Returns pattern analysis with bullish/bearish/neutral signal
         """
         try:
-            # Get price history if available
+            # Try to get price history from token_data first
             price_history = token_data.get('price_history', [])
             
+            # If not provided, fetch from DexScreener using chart_analyzer
             if not price_history or len(price_history) < 3:
-                # No chart data - skip pattern analysis
-                return None
-            
-            # Extract price list
-            if isinstance(price_history[0], dict):
-                prices = [p.get('price', 0) for p in price_history]
+                # Import here to avoid circular dependency
+                from chart_analyzer import ChartAnalyzer
+                import asyncio
+                
+                token_address = token_data.get('address', '')
+                if not token_address:
+                    return None
+                
+                # Fetch price history
+                analyzer = ChartAnalyzer()
+                try:
+                    # Use asyncio.run() to avoid event loop issues
+                    price_data = asyncio.run(analyzer.get_price_history(token_address))
+                    
+                    if price_data and len(price_data) >= 3:
+                        # Extract prices from price_data
+                        prices = [p.get('price', p.get('current_price', 0)) for p in price_data]
+                    else:
+                        logger.debug(f"Insufficient price history for pattern analysis: {token_address[:8]}")
+                        return None
+                except Exception as e:
+                    logger.debug(f"Could not fetch price history: {e}")
+                    return None
             else:
-                prices = price_history
+                # Extract price list from provided data
+                if isinstance(price_history[0], dict):
+                    prices = [p.get('price', 0) for p in price_history]
+                else:
+                    prices = price_history
             
             # Detect candlestick patterns
             pattern_analysis = candlestick_detector.detect_patterns(prices)
+            
+            logger.info(f"📊 Chart Pattern Analysis: {pattern_analysis.get('primary_signal', 'neutral')} "
+                       f"(confidence: {pattern_analysis.get('confidence', 0):.2f}, "
+                       f"patterns: {pattern_analysis.get('pattern_count', 0)})")
             
             return pattern_analysis
             
