@@ -33,6 +33,7 @@ from datetime import datetime
 from typing import Dict, Any, List, Tuple, Optional
 from pathlib import Path
 from candlestick_pattern_detector import candlestick_detector
+from sqlalchemy.orm import Session
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("super_ai")
@@ -294,7 +295,8 @@ class SuperAIEngine:
                 'category': category,
                 'pattern_match_count': pattern_result['matched_count'],
                 'historical_win_rate': pattern_result.get('win_rate', 0),
-                'ai_engine_version': 'super_ai_v1.0'
+                'ai_engine_version': 'super_ai_v1.0',
+                'chart_pattern_analysis': chart_patterns  # For database persistence
             }
             
             logger.info(f"🎯 SUPER AI DECISION: {token_data.get('name')} → {signal_type} ({final_confidence:.1f}%)")
@@ -573,6 +575,73 @@ class SuperAIEngine:
             reasoning += f"{i}. {risk.split('(')[1].rstrip(')')}\n"
         
         return reasoning.strip()
+    
+    def save_entry_pattern_to_database(self, pattern_analysis: Optional[Dict[str, Any]], 
+                                      token_data: Dict[str, Any], 
+                                      signal_id: int,
+                                      db_session: Session) -> bool:
+        """
+        Save entry chart patterns to database for AI learning
+        
+        Args:
+            pattern_analysis: Pattern analysis data from _analyze_chart_patterns()
+            token_data: Token information
+            signal_id: ID of the generated signal (links to SignalHistory)
+            db_session: Database session
+            
+        Returns:
+            True if saved successfully, False otherwise
+        """
+        try:
+            if not pattern_analysis:
+                logger.debug(f"No pattern analysis to save for signal {signal_id}")
+                return False
+            
+            # Import here to avoid circular dependency
+            from models import EntryChartPatterns
+            
+            # Extract pattern data
+            entry_pattern = EntryChartPatterns(
+                token_address=token_data.get('address', ''),
+                signal_id=signal_id,
+                
+                # Candlestick patterns
+                candlestick_pattern=pattern_analysis.get('primary_pattern', 'none'),
+                pattern_confidence=pattern_analysis.get('confidence', 0.5),
+                pattern_signal=pattern_analysis.get('primary_signal', 'neutral'),
+                
+                # Fibonacci levels
+                fibonacci_level=pattern_analysis.get('fibonacci_level', 0.0),
+                is_bounce_zone=pattern_analysis.get('is_bounce_zone', False),
+                
+                # Technical indicators (from token_data)
+                rsi_value=token_data.get('rsi', 50.0),
+                momentum_score=token_data.get('momentum_score', 0.5),
+                trend_direction=token_data.get('trend_direction', 'neutral'),
+                
+                # Support/resistance (if available)
+                support_level=pattern_analysis.get('support_level', 0.0),
+                resistance_level=pattern_analysis.get('resistance_level', 0.0),
+                
+                # Market context
+                entry_market_cap=token_data.get('market_cap', 0),
+                entry_liquidity=token_data.get('liquidity', 0),
+                entry_volume_24h=token_data.get('volume_24h', 0),
+                
+                # Timestamp
+                created_at=datetime.utcnow()
+            )
+            
+            db_session.add(entry_pattern)
+            db_session.commit()
+            
+            logger.info(f"✅ Saved entry pattern to database: {pattern_analysis.get('primary_pattern')} (signal_id={signal_id})")
+            return True
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to save entry pattern to database: {e}")
+            db_session.rollback()
+            return False
 
 # Global instance
 super_ai = SuperAIEngine()

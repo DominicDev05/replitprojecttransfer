@@ -45,10 +45,12 @@ def format_hours_clean(hours: float) -> str:
         else:
             return f"{rounded_hours} hours ago"
 
-def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_session_id: Optional[str] = None) -> bool:
+def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_session_id: Optional[str] = None, 
+                              super_ai_result: Optional[Dict] = None) -> bool:
     """
     🔥 DATABASE PERSISTENCE: Record signal to PostgreSQL for durability and AI learning.
     This ensures signals survive restarts and are available for AI training.
+    Now also saves entry chart patterns for pattern learning.
     """
     with app.app_context():
         try:
@@ -65,6 +67,21 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                 monitoring_session_id=monitoring_session_id or f"session_{int(time.time())}"
             )
             db.session.add(signal_record)
+            db.session.flush()  # Get signal_id before commit
+            
+            # Save entry chart patterns if available
+            if super_ai_result and super_ai_result.get('chart_pattern_analysis'):
+                from super_ai_engine import super_ai
+                try:
+                    super_ai.save_entry_pattern_to_database(
+                        pattern_analysis=super_ai_result.get('chart_pattern_analysis'),
+                        token_data=token_data,
+                        signal_id=signal_record.id,
+                        db_session=db.session
+                    )
+                except Exception as pattern_error:
+                    logger.warning(f"⚠️ [DATABASE] Failed to save entry pattern (non-fatal): {pattern_error}")
+            
             db.session.commit()
             logger.info(f"✅ [DATABASE] Signal recorded to PostgreSQL: {token_data.get('name')} ({signal_type})")
             return True
@@ -79,10 +96,11 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
 
 def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: float, 
                              entry_signal_type: str = "UNKNOWN", hours_held: Optional[float] = None,
-                             max_roi: Optional[float] = None) -> bool:
+                             max_roi: Optional[float] = None, pattern_analysis: Optional[Dict] = None) -> bool:
     """
     🔥 DATABASE PERSISTENCE: Record exit signal to PostgreSQL for AI learning.
     This data is critical for training the exit strategy AI.
+    Now also saves exit chart patterns for pattern learning.
     """
     with app.app_context():
         try:
@@ -115,6 +133,23 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 outcome_category=outcome
             )
             db.session.add(exit_record)
+            db.session.flush()  # Get exit_record.id before commit
+            
+            # Save exit chart patterns if available
+            if pattern_analysis:
+                from ai_exit_decision_engine import ai_exit_engine
+                try:
+                    ai_exit_engine.save_exit_pattern_to_database(
+                        pattern_analysis=pattern_analysis,
+                        token_data=token_data,
+                        exit_signal_id=exit_record.id,
+                        exit_type=exit_type,
+                        roi_at_exit=roi_percent,
+                        db_session=db.session
+                    )
+                except Exception as pattern_error:
+                    logger.warning(f"⚠️ [DATABASE] Failed to save exit pattern (non-fatal): {pattern_error}")
+            
             db.session.commit()
             logger.info(f"✅ [DATABASE] Exit signal recorded to PostgreSQL: {token_data.get('name')} ({exit_type}, ROI: {roi_percent:.1f}%)")
             return True
@@ -538,7 +573,8 @@ class TelegramSignalService:
                 
                 # 🔥 DATABASE PERSISTENCE: Record to PostgreSQL for durability and AI learning
                 monitoring_session_id = f"{token_address}_{int(time.time())}"
-                _record_signal_to_database(token_data, signal_type, monitoring_session_id)
+                super_ai_result = token_data.get('super_ai_result')  # Get pattern data for persistence
+                _record_signal_to_database(token_data, signal_type, monitoring_session_id, super_ai_result)
                 
                 # Centralized tracking
                 await self._track_signal(token_data, success, "unified_sender")

@@ -647,6 +647,7 @@ async def main():
                                         logger.warning(f"⚠️ Negative conviction score {conviction_score}, using 50% confidence")
                                 token_data['signal_type'] = signal_type
                                 token_data['risk_level'] = 2  # Low risk for passed tokens
+                                token_data['super_ai_result'] = super_ai_result  # Store for pattern persistence
                                 
                                 # CRITICAL: Check confidence before sending signal (prevent 0% confidence signals)
                                 ai_reasoning = token_data.get('ai_reasoning', 'AI analysis complete')

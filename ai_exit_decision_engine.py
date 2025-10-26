@@ -26,6 +26,7 @@ class ExitDecision:
     risk_assessment: Dict[str, Any]
     potential_upside: float
     decision_timestamp: float
+    pattern_analysis: Optional[Dict[str, Any]] = None  # Chart pattern analysis for database persistence
     
 class TechnicalContextAggregator:
     """Aggregates technical indicators and market context"""
@@ -359,6 +360,7 @@ class AIExitDecisionEngine:
         
     def make_exit_decision(self, token_data: Dict[str, Any], tracking_state) -> ExitDecision:
         """Make intelligent exit decision based on current context"""
+        pattern_analysis = None  # Initialize for error handling
         try:
             # Analyze chart patterns ONCE and cache in context to avoid duplicate fetches
             pattern_analysis = self._analyze_exit_chart_patterns(token_data, {})
@@ -373,6 +375,7 @@ class AIExitDecisionEngine:
                     action_type='emergency_rug_exit',
                     percent_to_exit=100.0,
                     reasoning='🚨 CRITICAL RUG PULL ALERT: Liquidity removed ($0) - immediate exit required. Token is no longer tradeable.',
+                    pattern_analysis=pattern_analysis,  # Include even for emergency exits
                     confidence=1.0,
                     technical_context={'emergency': True, 'liquidity': 0, 'rug_detected': True},
                     risk_assessment={'risk_level': 'CRITICAL', 'rug_pull': True},
@@ -403,6 +406,7 @@ class AIExitDecisionEngine:
                 action_type=best_action['type'],
                 percent_to_exit=best_action['percent'],
                 reasoning=best_action['reasoning'],
+                pattern_analysis=pattern_analysis,  # Include for database persistence
                 confidence=best_action['confidence'],
                 technical_context=context,
                 risk_assessment=best_action['risk_assessment'],
@@ -430,7 +434,7 @@ class AIExitDecisionEngine:
             
         except Exception as e:
             logger.error(f"Error making exit decision: {e}")
-            return self._create_hold_decision(f"Error in decision making: {e}")
+            return self._create_hold_decision(f"Error in decision making: {e}", pattern_analysis)
     
     def _evaluate_potential_actions(self, context: Dict[str, Any], tracking_state, token_data: Dict[str, Any] = None) -> List[Dict[str, Any]]:
         """Evaluate all potential actions"""
@@ -1154,12 +1158,13 @@ class AIExitDecisionEngine:
             'downside_protection': True
         }
     
-    def _create_hold_decision(self, reasoning: str) -> ExitDecision:
+    def _create_hold_decision(self, reasoning: str, pattern_analysis: Optional[Dict[str, Any]] = None) -> ExitDecision:
         """Create default hold decision"""
         return ExitDecision(
             action_type='hold',
             percent_to_exit=0,
             reasoning=reasoning,
+            pattern_analysis=pattern_analysis,  # Include for database persistence
             confidence=0.5,
             technical_context={},
             risk_assessment={'risk_level': 'unknown'},
@@ -1414,6 +1419,80 @@ class AIExitDecisionEngine:
                 json.dump(recent_decisions, f, indent=2)
         except Exception as e:
             logger.error(f"Error saving decisions history: {e}")
+    
+    def save_exit_pattern_to_database(self, pattern_analysis: Optional[Dict[str, Any]], 
+                                     token_data: Dict[str, Any], 
+                                     exit_signal_id: int,
+                                     exit_type: str,
+                                     roi_at_exit: float,
+                                     db_session) -> bool:
+        """
+        Save exit chart patterns to database for AI learning
+        
+        Args:
+            pattern_analysis: Pattern analysis from _analyze_exit_chart_patterns()
+            token_data: Token information
+            exit_signal_id: ID of the exit signal record
+            exit_type: Type of exit (TP_1, TP_2, SELL, etc.)
+            roi_at_exit: ROI percentage at exit
+            db_session: Database session
+            
+        Returns:
+            True if saved successfully, False otherwise
+        """
+        try:
+            if not pattern_analysis:
+                logger.debug(f"No exit pattern analysis to save for signal {exit_signal_id}")
+                return False
+            
+            # Import here to avoid circular dependency
+            from models import ExitChartPatterns
+            
+            # Extract pattern data
+            exit_pattern = ExitChartPatterns(
+                token_address=token_data.get('address', ''),
+                exit_signal_id=exit_signal_id,
+                
+                # Exit type and ROI
+                exit_type=exit_type,
+                roi_at_exit=roi_at_exit,
+                
+                # Candlestick patterns
+                candlestick_pattern=pattern_analysis.get('detected_patterns', [{}])[0].get('pattern', 'none') if pattern_analysis.get('detected_patterns') else 'none',
+                pattern_confidence=pattern_analysis.get('exit_urgency_score', 0.5),
+                pattern_signal=pattern_analysis.get('pattern_signal', 'neutral'),
+                
+                # Exit urgency score
+                exit_urgency_score=pattern_analysis.get('exit_urgency_score', 0.5),
+                
+                # Technical indicators (from token_data)
+                rsi_value=token_data.get('rsi', 50.0),
+                momentum_score=token_data.get('momentum_score', 0.5),
+                trend_direction=token_data.get('trend_direction', 'neutral'),
+                
+                # Support/resistance
+                resistance_level=pattern_analysis.get('resistance_level', 0.0),
+                resistance_broken=pattern_analysis.get('resistance_broken', False),
+                
+                # Market context
+                market_cap_at_exit=token_data.get('market_cap', 0),
+                liquidity_at_exit=token_data.get('liquidity', 0),
+                volume_24h_at_exit=token_data.get('volume_24h', 0),
+                
+                # Timestamp
+                created_at=datetime.utcnow()
+            )
+            
+            db_session.add(exit_pattern)
+            db_session.commit()
+            
+            logger.info(f"✅ Saved exit pattern to database: {pattern_analysis.get('pattern_signal')} (exit_signal_id={exit_signal_id}, ROI={roi_at_exit:.1f}%)")
+            return True
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to save exit pattern to database: {e}")
+            db_session.rollback()
+            return False
 
 # Global instance
 ai_exit_engine = AIExitDecisionEngine()
