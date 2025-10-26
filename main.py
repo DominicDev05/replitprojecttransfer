@@ -314,9 +314,9 @@ def start_bot_with_lock():
         # Another worker already has the lock - don't start bot
         print("⏭️ Lock held by another worker - skipping bot start (prevents duplicates)")
 
-# AUTO-START: Bot enabled for 24/7 Reserved VM operation
-# Uses file lock to prevent duplicate instances across gunicorn workers
-start_bot_with_lock()
+# DISABLED: Bot auto-start removed to prevent dual pipeline conflict
+# Only the deployment bot (Reserved VM) should run 24/7
+# start_bot_with_lock()
 
 # Create a simple app object for gunicorn compatibility
 class SimpleApp:

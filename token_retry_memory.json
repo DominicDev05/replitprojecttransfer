@@ -6915,5 +6915,57 @@
         "reason": "Volume/MC ratio 107.8x exceeds 50.0x limit (STANDARD, 42.5m old)"
       }
     ]
+  },
+  "8Ch473M54Hhi6qTNJqfdyNs2kcVxMw6xKKv1m4MKk86U": {
+    "token_name": "taHere",
+    "attempts": 1,
+    "last_attempt_time": 1761495894.161294,
+    "first_attempt_time": 1761495894.161294,
+    "last_rejection_reason": "5min volume spike 731.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761495894.161294,
+        "reason": "5min volume spike 731.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "8eL4Ez3XwmkALC7SbDwjJKPzKCjM8LiuobXycgNoUtCA": {
+    "token_name": "Stand With Crypto Fund",
+    "attempts": 1,
+    "last_attempt_time": 1761495894.1818225,
+    "first_attempt_time": 1761495894.1818225,
+    "last_rejection_reason": "Liquidity/MC ratio 1.7% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1761495894.1818225,
+        "reason": "Liquidity/MC ratio 1.7% too high (max 100%)"
+      }
+    ]
+  },
+  "4bmDyKJxbFX3ZiBguoamZU5A6T9CKRBVnoSF3DLEVAgP": {
+    "token_name": "Elizo X402",
+    "attempts": 1,
+    "last_attempt_time": 1761495894.1983712,
+    "first_attempt_time": 1761495894.1983712,
+    "last_rejection_reason": "5min volume spike 733.0x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761495894.1983712,
+        "reason": "5min volume spike 733.0x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "7qNnUnbUikNaoqooLPEqvXwyt5upphHpm5QC2krjZFuk": {
+    "token_name": "Oops",
+    "attempts": 1,
+    "last_attempt_time": 1761495895.6082397,
+    "first_attempt_time": 1761495895.6082397,
+    "last_rejection_reason": "No Solana trading pairs found",
+    "rejection_history": [
+      {
+        "time": 1761495895.6082397,
+        "reason": "No Solana trading pairs found"
+      }
+    ]
   }
 }

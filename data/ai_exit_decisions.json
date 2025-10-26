@@ -70004,5 +70004,221 @@
       "drawdown": 5.956619077329614
     },
     "decision_timestamp": 1761495709.3707764
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-3.4%",
+      "confidence": 0.6468085106382978,
+      "technical_context": {
+        "current_roi": -3.385513153019637,
+        "max_roi_achieved": 5.158546375200691,
+        "drawdown_from_peak": 8.124931185084597,
+        "time_in_trade_hours": 0.3882757982280519,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 5.158546375200691,
+        "dump_from_ath_pct": 8.124931185084597,
+        "time_since_ath_minutes": 22.709961088498435,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": -1.539705574839669,
+        "roi_velocity_15min": -1.5397055702597369,
+        "roi_velocity_30min": -8.723933289891953,
+        "roi_acceleration": -1.3470389248482206e-09,
+        "volatility_regime": "moderate",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -8.719351261321414,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1761495781.8259387
+    },
+    "token_context": {
+      "symbol": "Elizo",
+      "address": "CwWzEcaVdsBwxu85Loonv2E33A27M4YgujBhUrHgpump",
+      "entry_price": 0.0001259,
+      "current_price": 0.0001251,
+      "market_cap": 125166,
+      "entry_market_cap": 129552,
+      "liquidity": 42440,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1761494384.0327523,
+      "current_roi": -3.385513153019637,
+      "max_roi": 5.158546375200691,
+      "drawdown": 8.124931185084597
+    },
+    "decision_timestamp": 1761495781.8260424
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-4.5%",
+      "confidence": 0.6562841530054644,
+      "technical_context": {
+        "current_roi": -4.528683463010992,
+        "max_roi_achieved": 5.158546375200691,
+        "drawdown_from_peak": 9.212023342019304,
+        "time_in_trade_hours": 0.40831861085361904,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 5.158546375200691,
+        "dump_from_ath_pct": 9.212023342019304,
+        "time_since_ath_minutes": 23.91252984603246,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": -4.330653083374513,
+        "roi_velocity_15min": -4.3306530689816665,
+        "roi_velocity_30min": -11.096595126409188,
+        "roi_acceleration": -3.5982115065280595e-09,
+        "volatility_regime": "moderate",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -11.091052959693869,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1761495853.9800873
+    },
+    "token_context": {
+      "symbol": "Elizo",
+      "address": "CwWzEcaVdsBwxu85Loonv2E33A27M4YgujBhUrHgpump",
+      "entry_price": 0.0001259,
+      "current_price": 0.0001236,
+      "market_cap": 123685,
+      "entry_market_cap": 129552,
+      "liquidity": 42196,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1761494384.0327523,
+      "current_roi": -4.528683463010992,
+      "max_roi": 5.158546375200691,
+      "drawdown": 9.212023342019304
+    },
+    "decision_timestamp": 1761495853.9802454
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: strong momentum continues, early in potential move. ROI: +6.9%",
+      "confidence": 1,
+      "technical_context": {
+        "current_roi": 6.938526614795604,
+        "max_roi_achieved": 6.938526614795604,
+        "drawdown_from_peak": 0.0,
+        "time_in_trade_hours": 0.4282891148991055,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 6.938526614795604,
+        "dump_from_ath_pct": 0.0,
+        "time_since_ath_minutes": 0.007538763682047526,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0.8,
+        "roi_velocity_5min": 23.27590721228858,
+        "roi_velocity_15min": 23.275907131256258,
+        "roi_velocity_30min": 16.20828454192007,
+        "roi_acceleration": 2.2099722940538413e-08,
+        "volatility_regime": "low",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": 16.200566874211717,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0.8,
+      "decision_timestamp": 1761495925.8738816
+    },
+    "token_context": {
+      "symbol": "Elizo",
+      "address": "CwWzEcaVdsBwxu85Loonv2E33A27M4YgujBhUrHgpump",
+      "entry_price": 0.0001259,
+      "current_price": 0.0001385,
+      "market_cap": 138541,
+      "entry_market_cap": 129552,
+      "liquidity": 44694,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1761494384.0327523,
+      "current_roi": 6.938526614795604,
+      "max_roi": 6.938526614795604,
+      "drawdown": 0.0
+    },
+    "decision_timestamp": 1761495925.8740191
   }
 ]
