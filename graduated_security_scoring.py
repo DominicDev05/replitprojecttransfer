@@ -98,6 +98,12 @@ class GraduatedSecurityScoring:
                 # LP is locked - now verify AMOUNT locked is sufficient
                 liquidity_usd = dexscreener_data.get('liquidity', {}).get('usd', 0)
                 
+                # Safety: Convert to float and handle None/null values
+                try:
+                    liquidity_usd = float(liquidity_usd) if liquidity_usd is not None else 0.0
+                except (TypeError, ValueError):
+                    liquidity_usd = 0.0
+                
                 if liquidity_usd >= MIN_LP_LOCK_AMOUNT:
                     lp_locked = True
                     score_breakdown.append(f"✅ LP LOCKED ${liquidity_usd:,.0f} (DexScreener): +3 points")
