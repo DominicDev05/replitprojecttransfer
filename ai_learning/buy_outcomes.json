@@ -11070,6 +11070,12 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -28.02935556713566,
+      "days_tracked": 0.017065964316328366
+    }
   }
 ]

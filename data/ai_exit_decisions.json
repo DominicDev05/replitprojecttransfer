@@ -69932,5 +69932,77 @@
       "drawdown": 2.802735581079412
     },
     "decision_timestamp": 1761494385.210835
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-1.1%",
+      "confidence": 0.8926229508196721,
+      "technical_context": {
+        "current_roi": -1.1053476596270224,
+        "max_roi_achieved": 5.158546375200691,
+        "drawdown_from_peak": 5.956619077329614,
+        "time_in_trade_hours": 0.3681493235958947,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 5.158546375200691,
+        "dump_from_ath_pct": 5.956619077329614,
+        "time_since_ath_minutes": 21.502372936407724,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": 4.736373678349227,
+        "roi_velocity_15min": 4.736373656467157,
+        "roi_velocity_30min": -3.004107776060001,
+        "roi_acceleration": 8.752827795888152e-09,
+        "volatility_regime": "moderate",
+        "reversal_signals": {
+          "bearish_signals": 0,
+          "bullish_signals": 0,
+          "reversal_risk": "low"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -3.0024436734894047,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1761495709.370627
+    },
+    "token_context": {
+      "symbol": "Elizo",
+      "address": "CwWzEcaVdsBwxu85Loonv2E33A27M4YgujBhUrHgpump",
+      "entry_price": 0.0001259,
+      "current_price": 0.0001281,
+      "market_cap": 128120,
+      "entry_market_cap": 129552,
+      "liquidity": 42932,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1761494384.0327523,
+      "current_roi": -1.1053476596270224,
+      "max_roi": 5.158546375200691,
+      "drawdown": 5.956619077329614
+    },
+    "decision_timestamp": 1761495709.3707764
   }
 ]

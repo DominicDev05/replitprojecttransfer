@@ -80,13 +80,13 @@
     "adjustment_factor": 1.0
   },
   "6": {
-    "total_signals": 38,
-    "profitable_signals": 15,
-    "total_roi": -127.43678682412154,
-    "max_roi_seen": 99.37304630424964,
+    "total_signals": 1,
+    "profitable_signals": 0,
+    "total_roi": -28.02935556713566,
+    "max_roi_seen": 13.857912107000173,
     "ten_x_count": 0,
-    "avg_roi": -3.353599653266356,
-    "success_rate": 0.39473684210526316,
+    "avg_roi": -28.02935556713566,
+    "success_rate": 0.0,
     "adjustment_factor": 1.0
   },
   "6": {
