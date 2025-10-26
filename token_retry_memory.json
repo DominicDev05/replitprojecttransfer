@@ -6529,14 +6529,18 @@
   },
   "9efKqGKhDdminNN6qssZ7Ti7Uk5QaLu9gKxq4NmiNfXf": {
     "token_name": "Curve Finance",
-    "attempts": 1,
-    "last_attempt_time": 1761492360.169282,
+    "attempts": 2,
+    "last_attempt_time": 1761493607.8906417,
     "first_attempt_time": 1761492360.169282,
-    "last_rejection_reason": "5min volume spike 1005.7x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 716.7x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1761492360.169282,
         "reason": "5min volume spike 1005.7x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1761493607.8906417,
+        "reason": "5min volume spike 716.7x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -6650,6 +6654,48 @@
       {
         "time": 1761493131.9688354,
         "reason": "5min volume spike 516.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "JD4iQJJyVfupDCwZatscCYcRSTV1cUQLNGK3zNH3CRYf": {
+    "token_name": "LittlePepe",
+    "attempts": 1,
+    "last_attempt_time": 1761493607.874044,
+    "first_attempt_time": 1761493607.874044,
+    "last_rejection_reason": "5min volume spike 463.1x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761493607.874044,
+        "reason": "5min volume spike 463.1x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "BaoJJhirtJZmdfQ1AnSrNGdBjiYFxDaqHNLptmuKzr5K": {
+    "token_name": "Start Here",
+    "attempts": 4,
+    "last_attempt_time": 1761493609.62019,
+    "first_attempt_time": 1761493609.62019,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 136.2x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 136.2x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1761493609.62019,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 136.2x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
+  },
+  "2zuzcN4GdT683BaQVwDDWDEydyxgsP4vvuN9Sjk7k13t": {
+    "token_name": "MetaMask.eth",
+    "attempts": 1,
+    "last_attempt_time": 1761493685.4881072,
+    "first_attempt_time": 1761493685.4881072,
+    "last_rejection_reason": "5min volume spike 670.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761493685.4881072,
+        "reason": "5min volume spike 670.6x exceeds 50.0x limit (STANDARD)"
       }
     ]
   }
