@@ -18,6 +18,8 @@ from typing import Dict, Any, Optional, Literal
 from pathlib import Path
 from utils.debug_trace import debug_trace
 from hourly_metrics_db import HourlyMetricsDB
+from models import db, app, SignalHistory, ExitSignal
+from datetime import datetime as dt
 
 logger = logging.getLogger(__name__)
 
