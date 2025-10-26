@@ -1,0 +1,53 @@
+2025-10-26 18:37:51,501 - INFO - 🚀 Starting trading bot...
+2025-10-26 18:37:51,886 - telegram_universal_blocker - INFO - ✅ Layer 1: requests.post patched
+2025-10-26 18:37:51,886 - telegram_universal_blocker - INFO - ✅ Layer 2: urllib.request.urlopen patched
+2025-10-26 18:37:51,886 - telegram_universal_blocker - INFO - ✅ Layer 3: http.client patched
+2025-10-26 18:37:51,888 - telegram_universal_blocker - INFO - ⏭️ python-telegram-bot not installed, skipping
+2025-10-26 18:37:51,889 - telegram_universal_blocker - INFO - ================================================================================
+2025-10-26 18:37:51,889 - telegram_universal_blocker - INFO - 🚫 TELEGRAM UNIVERSAL BLOCKER ACTIVE
+2025-10-26 18:37:51,889 - telegram_universal_blocker - INFO - ================================================================================
+2025-10-26 18:37:51,890 - telegram_universal_blocker - INFO - ✅ Blocking old format reports with 'CONVERSION RATES' across ALL libraries
+2025-10-26 18:37:51,890 - telegram_universal_blocker - INFO - ✅ Trading channel (-1002949350483) protected from spam
+2025-10-26 18:37:51,890 - telegram_universal_blocker - INFO - ================================================================================
+2025-10-26 18:37:51,891 - telegram_network_guard - INFO - 🛡️ Installing Telegram Network Guard...
+2025-10-26 18:37:51,891 - telegram_network_guard - INFO - ✅ Telegram Network Guard installed successfully
+2025-10-26 18:37:51,892 - telegram_network_guard - INFO - 🚫 All unauthorized Telegram API calls will be blocked
+2025-10-26 18:37:51,892 - telegram_network_guard - INFO - ✅ Only unified_sender.py can send telegram messages
+2025-10-26 18:37:51,893 - telegram_interceptor - INFO - ✅ Telegram interceptor installed - will log ALL telegram sends
+2025-10-26 18:37:52,157 - market_validator - INFO - Simple Market Validator initialized
+2025-10-26 18:37:52,159 - fixed_security_verification - INFO - 🔒 Fixed Security Verification System initialized
+2025-10-26 18:37:52,159 - fixed_security_verification - INFO -    GoPlus API Key: Not provided
+2025-10-26 18:37:52,160 - fixed_security_verification - INFO -    Security Thresholds: Min Score 7/10
+2025-10-26 18:37:52,686 - super_ai - INFO - 📊 Loaded 1697 total historical signals
+2025-10-26 18:37:52,688 - super_ai - INFO - 🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE
+2025-10-26 18:37:52,688 - super_ai - INFO - 📚 Loaded 1697 historical patterns for analysis
+2025-10-26 18:37:54,107 - unified_sender - INFO - 🔒 Atomic pre-send locking initialized
+2025-10-26 18:37:54,345 - unified_sender - INFO - ✅ HourlyMetricsDB initialized in UnifiedSender
+2025-10-26 18:37:54,346 - rejection_tracker - INFO - Rejection tracker initialized: rejection_data
+2025-10-26 18:37:54,371 - redis_rejection_cache - WARNING - ⚠️ Redis not installed - rejection cache disabled
+2025-10-26 18:37:54,371 - redis_rejection_cache - INFO - ✅ Fallback in-memory rejection cache enabled with PROGRESSIVE TIMEOUTS
+2025-10-26 18:37:54,745 - database_archiver - INFO - ✅ Database archiver enabled
+2025-10-26 18:37:54,746 - monitoring_hooks - INFO - ✅ Monitoring hooks system initialized
+2025-10-26 18:37:54,752 - roi_tracker - INFO - 🎯 Real-Time ROI Tracker initialized
+2025-10-26 18:37:54,754 - signal_ratio_manager - INFO - 🎯 Signal Ratio Manager initialized - enforcing 80/20 bullish/learning ratio
+2025-10-26 18:37:54,772 - berlin_hourly_scheduler - INFO - ✅ Berlin Hourly Scheduler initialized with DURABLE PostgreSQL persistence
+2025-10-26 18:37:54,773 - berlin_hourly_scheduler - INFO -    Timezone: Europe/Berlin
+2025-10-26 18:37:54,774 - __main__ - INFO - 🚀 Starting Solana Token Discovery Bot
+2025-10-26 18:37:54,775 - __main__ - INFO - 📊 Token tracking system has been reset - tracking new tokens only
+2025-10-26 18:37:54,778 - bot_reliability_monitor - INFO - 🔍 Bot reliability monitor started
+2025-10-26 18:37:54,778 - bot_reliability_monitor - INFO - ✅ Reliability monitoring enabled
+2025-10-26 18:37:54,779 - __main__ - INFO - ✅ Berlin hourly report scheduler started - reports at XX:00 only
+2025-10-26 18:37:54,780 - bot_reliability_monitor - WARNING - 💀 Bot heartbeat lost - attempting restart...
+2025-10-26 18:37:54,783 - bot_reliability_monitor - INFO - 🔄 Restarting bot due to heartbeat failure...
+2025-10-26 18:37:54,910 - passive_learning - INFO - 🎓 Passive Learning Tracker initialized
+2025-10-26 18:37:54,910 - passive_learning - INFO -    Check interval: 3600s (1 hour)
+2025-10-26 18:37:54,912 - passive_learning - INFO -    Dead token threshold: $20,000 MC
+2025-10-26 18:37:54,913 - passive_learning - INFO -    Stagnant timeout: 24h
+2025-10-26 18:37:54,913 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-10-26 18:37:54,984 - solana_tracker_discovery - INFO - Solana Tracker Discovery initialized with filters: {'min_market_cap': 100000, 'max_market_cap': 400000, 'min_liquidity': 5000, 'min_volume_5m': 3000, 'min_age_minutes': 5, 'max_age_hours': 24, 'max_volume_mc_ratio': 50.0}
+2025-10-26 18:37:54,989 - fixed_security_verification - INFO - 🔒 Fixed Security Verification System initialized
+2025-10-26 18:37:54,990 - fixed_security_verification - INFO -    GoPlus API Key: Not provided
+2025-10-26 18:37:54,990 - fixed_security_verification - INFO -    Security Thresholds: Min Score 7/10
+2025-10-26 18:37:54,991 - social_verification - INFO - 🔑 TweetScout API Key loaded: ✅ Found
+2025-10-26 18:37:54,991 - social_verification - INFO - Social Verifier initialized with TweetScout API
+2025-10-26 18:37:54,992 - social_verification - INFO - 🔧 TweetScout API active - real social data collection enabled
