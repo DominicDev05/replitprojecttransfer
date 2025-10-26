@@ -109,8 +109,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on 402Gate:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
       "market_cap": 105363.52632338763,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1761491833.4415982,
+      "token_name": "Dead Pepe",
+      "token_address": "6mkvaWGEW3Zi6AQNJBSgqwqjCi72muANsqNJNHohpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Dead Pepe:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+      "market_cap": 105679.27814311636,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1761419631.908347,
-  "total_signals": 11
+  "last_updated": 1761491833.4416027,
+  "total_signals": 12
 }

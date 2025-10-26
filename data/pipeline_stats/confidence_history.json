@@ -2440,5 +2440,27 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1761491826.030059,
+    "datetime": "2025-10-26 15:17:06",
+    "token_name": "GhostofRichy",
+    "ai_confidence": 50.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1761491833.3769352,
+    "datetime": "2025-10-26 15:17:13",
+    "token_name": "Dead Pepe",
+    "ai_confidence": 57.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

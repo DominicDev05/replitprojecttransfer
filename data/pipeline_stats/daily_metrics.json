@@ -2671,5 +2671,21 @@
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0
+  },
+  "2025-10-26": {
+    "date": "2025-10-26",
+    "total_decisions": 2,
+    "high_confidence_bullish": 0,
+    "learning_signals": 2,
+    "avg_ai_confidence": 53.5,
+    "avg_conviction_score": 5.0,
+    "confidence_sum": 107.0,
+    "conviction_sum": 10,
+    "tokens_processed": [
+      "GhostofRichy",
+      "Dead Pepe"
+    ],
+    "bullish_ratio": 0.0,
+    "learning_ratio": 1.0
   }
 }

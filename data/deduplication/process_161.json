@@ -102,5 +102,21 @@
       "reason": "Stop Loss: -25.7% loss exceeds 25.0% limit",
       "monitoring_hours": 0.41410098916954463
     }
+  },
+  "BDuWXaAcs8SguisXQWvdiDGDVNn7eR7Wxw5Q5KLgpump_buy": {
+    "timestamp": 1761491827.751761,
+    "token_address": "BDuWXaAcs8SguisXQWvdiDGDVNn7eR7Wxw5Q5KLgpump",
+    "token_name": "GhostofRichy",
+    "signal_type": "buy",
+    "process_id": 161,
+    "content_hash": "5bc3f588a1dee772",
+    "metadata": {
+      "token_name": "GhostofRichy",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on GhostofRichy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
   }
 }

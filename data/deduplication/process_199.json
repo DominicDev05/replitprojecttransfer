@@ -40,5 +40,21 @@
       "reason": "Stop Loss: -25.4% loss exceeds 25.0% limit",
       "monitoring_hours": 0.2794706149895986
     }
+  },
+  "6mkvaWGEW3Zi6AQNJBSgqwqjCi72muANsqNJNHohpump_buy": {
+    "timestamp": 1761491834.4501765,
+    "token_address": "6mkvaWGEW3Zi6AQNJBSgqwqjCi72muANsqNJNHohpump",
+    "token_name": "Dead Pepe",
+    "signal_type": "buy",
+    "process_id": 199,
+    "content_hash": "bcd3c989eef29e69",
+    "metadata": {
+      "token_name": "Dead Pepe",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Dead Pepe:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
   }
 }

@@ -10,21 +10,21 @@
   },
   "VOLUME_MANIPULATION_LOW_VOLUME": {
     "rejection_pattern": "VOLUME_MANIPULATION_LOW_VOLUME",
-    "count": 412,
-    "avg_market_cap": 177956.15594998488,
-    "avg_liquidity": 109756.56160126085,
-    "avg_volume_24h": 758137.0921359219,
+    "count": 414,
+    "avg_market_cap": 178475.18983949945,
+    "avg_liquidity": 110251.31203450997,
+    "avg_volume_24h": 779352.3807246374,
     "first_seen": "2025-10-15T11:03:05.216909",
-    "last_seen": "2025-10-25T20:24:16.496689"
+    "last_seen": "2025-10-26T15:26:02.909790"
   },
   "SECURITY_LOW_LIQUIDITY": {
     "rejection_pattern": "SECURITY_LOW_LIQUIDITY",
-    "count": 911,
-    "avg_market_cap": 139275.94730737657,
-    "avg_liquidity": 44544.4949789031,
-    "avg_volume_24h": 82925.45737650945,
+    "count": 915,
+    "avg_market_cap": 139436.2991368825,
+    "avg_liquidity": 44585.72085877677,
+    "avg_volume_24h": 83422.11848087443,
     "first_seen": "2025-10-15T11:03:06.950042",
-    "last_seen": "2025-10-25T20:42:37.644440"
+    "last_seen": "2025-10-26T15:17:10.534233"
   },
   "LOW_CONFIDENCE_OTHER": {
     "rejection_pattern": "LOW_CONFIDENCE_OTHER",
@@ -118,21 +118,21 @@
   },
   "MARKET_VALIDATION_MARKET_CAP_THRESHOLD": {
     "rejection_pattern": "MARKET_VALIDATION_MARKET_CAP_THRESHOLD",
-    "count": 1,
-    "avg_market_cap": 55507.92618125595,
-    "avg_liquidity": 42112.25,
-    "avg_volume_24h": 22475.82,
+    "count": 2,
+    "avg_market_cap": 83472.67085447078,
+    "avg_liquidity": 39997.735,
+    "avg_volume_24h": 66560.1,
     "first_seen": "2025-10-21T17:30:00.197640",
-    "last_seen": "2025-10-21T17:30:00.197644"
+    "last_seen": "2025-10-26T15:23:20.150830"
   },
   "DUPLICATE_DISCOVERY_OTHER": {
     "rejection_pattern": "DUPLICATE_DISCOVERY_OTHER",
-    "count": 497,
-    "avg_market_cap": 184232.53425433033,
-    "avg_liquidity": 55129.92350100596,
-    "avg_volume_24h": 1113361.2346478885,
+    "count": 500,
+    "avg_market_cap": 184121.4418287911,
+    "avg_liquidity": 55094.60949999992,
+    "avg_volume_24h": 1111856.4218200012,
     "first_seen": "2025-10-21T23:19:33.685701",
-    "last_seen": "2025-10-25T20:33:32.375847"
+    "last_seen": "2025-10-26T15:17:16.644252"
   },
   "SOCIAL_SOCIAL_REQUIREMENTS": {
     "rejection_pattern": "SOCIAL_SOCIAL_REQUIREMENTS",

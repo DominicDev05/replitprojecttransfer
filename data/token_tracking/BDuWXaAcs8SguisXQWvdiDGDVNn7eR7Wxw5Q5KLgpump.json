@@ -1,0 +1,115 @@
+{
+  "address": "BDuWXaAcs8SguisXQWvdiDGDVNn7eR7Wxw5Q5KLgpump",
+  "symbol": "RICHY",
+  "name": "GhostofRichy",
+  "entry_time": 1761491829.1733973,
+  "entry_price": 0.0001989,
+  "entry_market_cap": 198711,
+  "entry_liquidity": 54761,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 50.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1761751029.1733973,
+  "monitoring_session_id": "3b50f9b4-7e9d-47db-be73-6539fd58dc18",
+  "monitoring_session_start_time": 1761491829.173396,
+  "max_price_seen": 0.0002338,
+  "current_price": 0.0002064,
+  "last_price_update": 1761492426.8421924,
+  "ath_price": 0.0002338,
+  "ath_timestamp": 1761491914.2457645,
+  "ath_market_cap": 233809,
+  "current_market_cap": 206486,
+  "max_market_cap": 233809,
+  "current_liquidity": 55877,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.0005370300000000001,
+      "target_multiplier": 2.7,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.0008950500000000001,
+      "target_multiplier": 4.5,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00143208,
+      "target_multiplier": 7.2,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 50.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": 0.0,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1761491829.9084938,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1761491914.2457528,
+      "roi": 0.09813246372873166
+    },
+    {
+      "timestamp": 1761491975.3696876,
+      "roi": 17.662836984364226
+    },
+    {
+      "timestamp": 1761492036.4570415,
+      "roi": 11.09551056559526
+    },
+    {
+      "timestamp": 1761492103.533003,
+      "roi": 9.470537614928212
+    },
+    {
+      "timestamp": 1761492177.2386184,
+      "roi": 6.610102108086618
+    },
+    {
+      "timestamp": 1761492208.3813412,
+      "roi": 5.0253886297185355
+    },
+    {
+      "timestamp": 1761492239.7381587,
+      "roi": 5.041492418638123
+    },
+    {
+      "timestamp": 1761492276.9110005,
+      "roi": 9.489660864270222
+    },
+    {
+      "timestamp": 1761492337.9916046,
+      "roi": 10.321522210647624
+    },
+    {
+      "timestamp": 1761492362.0574005,
+      "roi": 5.205549768256413
+    },
+    {
+      "timestamp": 1761492393.6475916,
+      "roi": 5.205549768256413
+    },
+    {
+      "timestamp": 1761492426.8421934,
+      "roi": 3.870445018141925
+    }
+  ]
+}

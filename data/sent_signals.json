@@ -1,91 +1,4 @@
 {
-  "1G3YpacDJdd3KTrFHGcGdyHep9srGAPmx8WLgQzcoin_buy": {
-    "timestamp": 1761339272.2318742,
-    "ttl": 86400,
-    "token_address": "1G3YpacDJdd3KTrFHGcGdyHep9srGAPmx8WLgQzcoin",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "zerebro",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on zerebro:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 57.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "1G3YpacDJdd3KTrFHGcGdyHep9srGAPmx8WLgQzcoin_take_profit_100%": {
-    "timestamp": 1761395529.9138076,
-    "ttl": 86400,
-    "token_address": "1G3YpacDJdd3KTrFHGcGdyHep9srGAPmx8WLgQzcoin",
-    "signal_type": "take_profit",
-    "level": "100%",
-    "metadata": {
-      "token_name": "zerebro",
-      "level": "100%",
-      "roi_percent": 10.146334511965941,
-      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +10.1%. Final ROI: +10.1% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "A8ZgGRapQBEnJP7JbPhyLhpCVLQCp8etfEyiLo2tpump_buy": {
-    "timestamp": 1761349058.9457188,
-    "ttl": 86400,
-    "token_address": "A8ZgGRapQBEnJP7JbPhyLhpCVLQCp8etfEyiLo2tpump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "Serra Angel Grok Companion",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Serra Angel Grok Companion:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 55.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "A8ZgGRapQBEnJP7JbPhyLhpCVLQCp8etfEyiLo2tpump_take_profit_100%": {
-    "timestamp": 1761386576.4907932,
-    "ttl": 86400,
-    "token_address": "A8ZgGRapQBEnJP7JbPhyLhpCVLQCp8etfEyiLo2tpump",
-    "signal_type": "take_profit",
-    "level": "100%",
-    "metadata": {
-      "token_name": "Serra Angel Grok Companion",
-      "level": "100%",
-      "roi_percent": 11.002512541120197,
-      "reason": "AI Full Exit (100%): Full exit: risk management. Final ROI: +11.0%. Final ROI: +11.0% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
-  "3wZyjRkicv1jgWmZ1C3MkSsyXcYGPK2PaHhXHJMbpump_buy": {
-    "timestamp": 1761356091.581864,
-    "ttl": 86400,
-    "token_address": "3wZyjRkicv1jgWmZ1C3MkSsyXcYGPK2PaHhXHJMbpump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "Slack AI Companion",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Slack AI Companion:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 50.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "3wZyjRkicv1jgWmZ1C3MkSsyXcYGPK2PaHhXHJMbpump_take_profit_partial": {
-    "timestamp": 1761386639.9126165,
-    "ttl": 86400,
-    "token_address": "3wZyjRkicv1jgWmZ1C3MkSsyXcYGPK2PaHhXHJMbpump",
-    "signal_type": "take_profit",
-    "level": "partial",
-    "metadata": {
-      "token_name": "Slack AI Companion",
-      "level": "partial",
-      "roi_percent": 20.293775693974787,
-      "reason": "AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +20.3% - Monitoring will stop",
-      "monitoring_continues": false
-    }
-  },
   "7wTT5wGFRgY21okVnsDmp5hcGw2n8hL1wEAKjS5wpump_buy": {
     "timestamp": 1761419524.5367,
     "ttl": 86400,
@@ -116,17 +29,34 @@
       "signal_category": "LEARNING_SIGNAL"
     }
   },
-  "7aBn1EwvYqF11Lb486Fd1UvRZgAhqj1qTzV7PUQepump_sell": {
-    "timestamp": 1761420729.332972,
-    "ttl": 3600,
-    "token_address": "7aBn1EwvYqF11Lb486Fd1UvRZgAhqj1qTzV7PUQepump",
-    "signal_type": "sell",
+  "BDuWXaAcs8SguisXQWvdiDGDVNn7eR7Wxw5Q5KLgpump_buy": {
+    "timestamp": 1761491827.7517476,
+    "ttl": 86400,
+    "token_address": "BDuWXaAcs8SguisXQWvdiDGDVNn7eR7Wxw5Q5KLgpump",
+    "signal_type": "buy",
     "level": null,
     "metadata": {
-      "token_name": "402Gate",
-      "roi_percent": -35.786756261685795,
-      "reason": "Major Drawdown: 35.8% from peak",
-      "monitoring_hours": 0.3039267157183753
+      "token_name": "GhostofRichy",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on GhostofRichy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 50.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
+  },
+  "6mkvaWGEW3Zi6AQNJBSgqwqjCi72muANsqNJNHohpump_buy": {
+    "timestamp": 1761491834.4501662,
+    "ttl": 86400,
+    "token_address": "6mkvaWGEW3Zi6AQNJBSgqwqjCi72muANsqNJNHohpump",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "token_name": "Dead Pepe",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Dead Pepe:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
     }
   }
 }
