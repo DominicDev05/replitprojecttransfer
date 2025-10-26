@@ -82,10 +82,11 @@ class GraduatedSecurityScoring:
                 'block_reason': 'CRITICAL: Cannot sell tokens'
             }
         
-        # Check liquidity lock status
+        # Check liquidity lock status AND amount
         lp_holder_count = int(goplus_data.get('lp_holder_count', '0'))
         lp_locked = False
         lp_lock_duration = None
+        MIN_LP_LOCK_AMOUNT = 60000  # $60K minimum locked liquidity
         
         # Check DexScreener for lock status first
         if dexscreener_data:
@@ -94,12 +95,21 @@ class GraduatedSecurityScoring:
             is_locked_dex, lock_reason = verifier.is_liquidity_locked_dexscreener(dexscreener_data)
             
             if is_locked_dex:
-                lp_locked = True
-                # Try to determine lock duration from DexScreener
-                # For now, assume locked = safe (will enhance later with duration detection)
-                score_breakdown.append("✅ LP LOCKED (DexScreener): +3 points")
-                risk_score += 3
-                logger.info(f"✅ LP LOCKED (DexScreener confirmed): +3 points")
+                # LP is locked - now verify AMOUNT locked is sufficient
+                liquidity_usd = dexscreener_data.get('liquidity', {}).get('usd', 0)
+                
+                if liquidity_usd >= MIN_LP_LOCK_AMOUNT:
+                    lp_locked = True
+                    score_breakdown.append(f"✅ LP LOCKED ${liquidity_usd:,.0f} (DexScreener): +3 points")
+                    risk_score += 3
+                    logger.info(f"✅ LP LOCKED ${liquidity_usd:,.0f} >= ${MIN_LP_LOCK_AMOUNT:,.0f}: +3 points")
+                else:
+                    # LP locked but amount too small - treat as NOT locked
+                    lp_locked = False
+                    risk_factors.append(f"LP_LOCK_TOO_SMALL_${liquidity_usd:.0f}")
+                    score_breakdown.append(f"❌ LP locked but only ${liquidity_usd:,.0f} < ${MIN_LP_LOCK_AMOUNT:,.0f}: -3 points")
+                    risk_score -= 3
+                    logger.warning(f"❌ LP locked but only ${liquidity_usd:,.0f} (need ${MIN_LP_LOCK_AMOUNT:,.0f}): -3 points")
         
         # If not locked via DexScreener, check GoPlus holder count
         if not lp_locked:

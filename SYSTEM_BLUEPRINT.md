@@ -24,7 +24,7 @@
 ## 🎯 SYSTEM OVERVIEW
 
 ### Mission
-Achieve consistent 30% gains while avoiding losses over 50% through AI-driven token discovery, analysis, and exit strategies.
+Achieve consistent positive ROI with 100%+ upside potential while avoiding losses over 50% through AI-driven token discovery, analysis, and exit strategies. Focus on quality over quantity - sustainable gains, not fixed percentage targets.
 
 ### Core Architecture
 ```
@@ -38,7 +38,7 @@ Achieve consistent 30% gains while avoiding losses over 50% through AI-driven to
 ```
 
 ### Key Performance Metrics (7-Day Average)
-- **Win Rate Target:** 30%+ consistent gains
+- **Win Rate Target:** Positive ROI with 100%+ upside potential
 - **Loss Prevention:** Avoid >50% losses (rug protection)
 - **Signal Quality:** 1-3 high-conviction signals per day
 - **AI Confidence Threshold:** 60% minimum for BUY signals
@@ -91,7 +91,7 @@ fcntl.flock(_bot_lock_file.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
 #### API Integration
 - **Primary:** Solana Tracker API (`https://data.solanatracker.io`)
 - **API Key:** `SOLANA_TRACKER_API_KEY` environment variable
-- **Discovery Interval:** Every 5 minutes
+- **Discovery Interval:** Every 3 minutes (180 seconds)
 
 #### Filtering Criteria (Server-Side)
 ```python
@@ -1220,18 +1220,24 @@ except Exception as e:
 
 ## ⚠️ KNOWN ISSUES & LIMITATIONS
 
-### 1. Security Verification - Liquidity Lock Amount
-**File:** `fixed_security_verification.py`  
-**Issue:** GoPlus API returns `lp_locked='1'` even for tiny locks (e.g., $100)  
-**Impact:** Sophisticated rugs with small LP locks can pass security  
-**Severity:** HIGH  
-**Recommended Fix:**
+### 1. Security Verification - Liquidity Lock Amount (FIXED)
+**File:** `graduated_security_scoring.py`  
+**Status:** ✅ FIXED (October 26, 2025)  
+**Solution:** Added minimum LP lock amount verification ($60K)  
+**Implementation:**
 ```python
-# Add minimum lock amount verification
-lp_lock_amount = data.get('lp_total_supply', 0)
-if lp_locked == '1' and lp_lock_amount < 60000:  # $60K minimum
-    risk_score += 3
-    risk_factors.append("LP_LOCK_TOO_SMALL")
+MIN_LP_LOCK_AMOUNT = 60000  # $60K minimum locked liquidity
+
+if is_locked_dex:
+    liquidity_usd = dexscreener_data.get('liquidity', {}).get('usd', 0)
+    
+    if liquidity_usd >= MIN_LP_LOCK_AMOUNT:
+        lp_locked = True
+        risk_score += 3  # Safe
+    else:
+        # LP locked but amount too small - treat as NOT locked
+        risk_score -= 3  # Reject
+        risk_factors.append(f"LP_LOCK_TOO_SMALL_${liquidity_usd:.0f}")
 ```
 
 ### 2. Duplicate Signal Prevention - Race Condition
@@ -1464,7 +1470,7 @@ HELIUS_API_KEY=...
 ```
 
 ### Discovery Cycle Timing
-- **Discovery interval:** 300 seconds (5 minutes)
+- **Discovery interval:** 180 seconds (3 minutes)
 - **Token processing:** Parallel (async)
 - **Monitoring polls:** 15-60 seconds (adaptive)
 - **Hourly reports:** XX:00 (Berlin timezone)
