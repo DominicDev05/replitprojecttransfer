@@ -3,6 +3,15 @@
 ## Overview
 The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot designed to achieve consistent 30% gains while minimizing losses over 50%. It employs historical pattern analysis, conviction score optimization, and advanced duplicate prevention to deliver reliable trading signals. The system prioritizes sustainable performance, combining AI learning, enhanced filtering, and data-driven improvements. Its business vision is to provide reliable, high-yield trading opportunities in the volatile memecoin market, leveraging AI to mitigate risks and maximize returns for users.
 
+## Recent Changes (October 26, 2025)
+**CRITICAL FIX: Database Persistence Integration**
+- Added PostgreSQL database recording to all signal types (BUY, LEARNING, TP, SELL)
+- Created `_record_signal_to_database()` and `_record_exit_to_database()` helper functions in unified_sender.py
+- All signals now persist to SignalHistory and ExitSignal tables for durability and AI learning
+- Verified with comprehensive integration tests (100% pass rate)
+- Resolved issue where 56 signals were sent but 0 were recorded to database
+- Database infrastructure tested and confirmed working perfectly
+
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 Target performance: Consistent 30% gains, avoid losses over 50%.

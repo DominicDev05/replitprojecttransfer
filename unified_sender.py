@@ -45,6 +45,88 @@ def format_hours_clean(hours: float) -> str:
         else:
             return f"{rounded_hours} hours ago"
 
+def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_session_id: Optional[str] = None) -> bool:
+    """
+    🔥 DATABASE PERSISTENCE: Record signal to PostgreSQL for durability and AI learning.
+    This ensures signals survive restarts and are available for AI training.
+    """
+    with app.app_context():
+        try:
+            signal_record = SignalHistory(
+                token_address=token_data.get('address', ''),
+                token_name=token_data.get('name', 'Unknown'),
+                token_symbol=token_data.get('symbol', 'UNK'),
+                signal_type=signal_type,
+                roi_at_signal=token_data.get('current_roi', 0.0),
+                price_at_signal=token_data.get('price', 0.0),
+                market_cap_at_signal=token_data.get('market_cap', 0.0),
+                monitoring_active=True if signal_type in ['BUY', 'LEARNING', 'EARLY_ENTRY', 'SNIPER'] else False,
+                tp_count=0,
+                monitoring_session_id=monitoring_session_id or f"session_{int(time.time())}"
+            )
+            db.session.add(signal_record)
+            db.session.commit()
+            logger.info(f"✅ [DATABASE] Signal recorded to PostgreSQL: {token_data.get('name')} ({signal_type})")
+            return True
+        except Exception as e:
+            logger.error(f"❌ [DATABASE] Failed to record signal: {e}")
+            try:
+                db.session.rollback()
+                logger.warning(f"⚠️ [DATABASE] Session rolled back after signal recording error")
+            except Exception as rollback_error:
+                logger.error(f"🔥 [DATABASE] Rollback failed: {rollback_error}")
+            return False
+
+def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: float, 
+                             entry_signal_type: str = "UNKNOWN", hours_held: Optional[float] = None,
+                             max_roi: Optional[float] = None) -> bool:
+    """
+    🔥 DATABASE PERSISTENCE: Record exit signal to PostgreSQL for AI learning.
+    This data is critical for training the exit strategy AI.
+    """
+    with app.app_context():
+        try:
+            # Determine outcome category
+            if roi_percent >= 30:
+                outcome = "WIN"
+            elif roi_percent >= -10:
+                outcome = "BREAKEVEN"
+            else:
+                outcome = "LOSS"
+            
+            exit_record = ExitSignal(
+                token_address=token_data.get('address', ''),
+                token_name=token_data.get('name', 'Unknown'),
+                token_symbol=token_data.get('symbol', 'UNK'),
+                entry_timestamp=dt.utcnow() - timedelta(hours=hours_held or 0),
+                entry_price=token_data.get('entry_price', 0.0),
+                entry_market_cap=token_data.get('entry_market_cap', 0.0),
+                entry_liquidity=token_data.get('entry_liquidity', 0.0),
+                entry_signal_type=entry_signal_type,
+                entry_conviction_score=token_data.get('conviction_score', 0),
+                entry_ai_confidence=token_data.get('ai_confidence', 0.0),
+                exit_timestamp=dt.utcnow(),
+                exit_price=token_data.get('price', 0.0),
+                exit_market_cap=token_data.get('market_cap', 0.0),
+                exit_type=exit_type,
+                exit_roi_pct=roi_percent,
+                max_roi_pct=max_roi or roi_percent,
+                hours_held=hours_held,
+                outcome_category=outcome
+            )
+            db.session.add(exit_record)
+            db.session.commit()
+            logger.info(f"✅ [DATABASE] Exit signal recorded to PostgreSQL: {token_data.get('name')} ({exit_type}, ROI: {roi_percent:.1f}%)")
+            return True
+        except Exception as e:
+            logger.error(f"❌ [DATABASE] Failed to record exit signal: {e}")
+            try:
+                db.session.rollback()
+                logger.warning(f"⚠️ [DATABASE] Session rolled back after exit signal recording error")
+            except Exception as rollback_error:
+                logger.error(f"🔥 [DATABASE] Rollback failed: {rollback_error}")
+            return False
+
 def format_enhanced_signal_message(token_data: Dict, signal_type: str, conviction_score: int, ai_reasoning: str) -> str:
     """Create properly formatted signal message with clean numbers and AI confidence"""
     
@@ -454,6 +536,10 @@ class TelegramSignalService:
                 }
                 self._mark_as_sent(token_data, "buy", None, metadata)
                 
+                # 🔥 DATABASE PERSISTENCE: Record to PostgreSQL for durability and AI learning
+                monitoring_session_id = f"{token_address}_{int(time.time())}"
+                _record_signal_to_database(token_data, signal_type, monitoring_session_id)
+                
                 # Centralized tracking
                 await self._track_signal(token_data, success, "unified_sender")
                 
@@ -655,6 +741,12 @@ class TelegramSignalService:
                 }
                 self._mark_as_sent(token_data, "take_profit", level, metadata)
                 
+                # 🔥 DATABASE PERSISTENCE: Record exit to PostgreSQL for AI learning
+                entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
+                hours_held = token_data.get('hours_held', None)
+                max_roi = token_data.get('max_roi', roi_percent)
+                _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi)
+                
                 # Track in hourly metrics for accurate reporting
                 if self.metrics_db:
                     try:
@@ -805,6 +897,11 @@ class TelegramSignalService:
                     'monitoring_hours': monitoring_hours
                 }
                 self._mark_as_sent(token_data, "sell", None, metadata)
+                
+                # 🔥 DATABASE PERSISTENCE: Record exit to PostgreSQL for AI learning
+                entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
+                max_roi = token_data.get('max_roi', roi_percent)
+                _record_exit_to_database(token_data, "SELL", roi_percent, entry_signal_type, monitoring_hours, max_roi)
                 
                 # Track in hourly metrics for accurate reporting
                 if self.metrics_db:
