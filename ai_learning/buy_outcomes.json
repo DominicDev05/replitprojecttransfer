@@ -11046,5 +11046,30 @@
       "exit_roi": -23.708803236861574,
       "days_tracked": 0.0017266969520736623
     }
+  },
+  {
+    "timestamp": 1761494226.1354215,
+    "token_address": "7wTT5wGFRgY21okVnsDmp5hcGw2n8hL1wEAKjS5wpump",
+    "token_symbol": "viainti",
+    "token_name": "Viainti",
+    "entry_market_cap": 115140,
+    "entry_liquidity": 42669,
+    "social_score": 70,
+    "chart_momentum": "unknown",
+    "conviction_score": 6,
+    "final_roi": -28.02935556713566,
+    "learning_roi": -28.02935556713566,
+    "max_roi": 13.857912107000173,
+    "hours_held": 20.75003915104601,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "Clear loss: -28.0%",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "major_drawdown"
   }
 ]

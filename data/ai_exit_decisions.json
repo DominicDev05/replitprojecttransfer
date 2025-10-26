@@ -69788,5 +69788,149 @@
       "drawdown": 25.572099835235246
     },
     "decision_timestamp": 1761493687.038233
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-24.5%",
+      "confidence": 0.13773006134969334,
+      "technical_context": {
+        "current_roi": -24.5483758902206,
+        "max_roi_achieved": 13.857912107000173,
+        "drawdown_from_peak": 33.7317690852505,
+        "time_in_trade_hours": 20.740014188223416,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 13.857912107000173,
+        "dump_from_ath_pct": 33.7317690852505,
+        "time_since_ath_minutes": 1244.3879297534625,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": -73.43401132923685,
+        "roi_velocity_15min": -18.423488075196428,
+        "roi_velocity_30min": -9.696987133496634,
+        "roi_acceleration": -55.01051930565387,
+        "volatility_regime": "high",
+        "reversal_signals": {
+          "bearish_signals": 2,
+          "bullish_signals": 0,
+          "reversal_risk": "moderate"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -1.1836238706603446,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1761494190.0429015
+    },
+    "token_context": {
+      "symbol": "viainti",
+      "address": "7wTT5wGFRgY21okVnsDmp5hcGw2n8hL1wEAKjS5wpump",
+      "entry_price": 0.000131,
+      "current_price": 8.687e-05,
+      "market_cap": 86875,
+      "entry_market_cap": 115140,
+      "liquidity": 35316,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1761419525.9915125,
+      "current_roi": -24.5483758902206,
+      "max_roi": 13.857912107000173,
+      "drawdown": 33.7317690852505
+    },
+    "decision_timestamp": 1761494190.0430536
+  },
+  {
+    "decision": {
+      "action_type": "hold",
+      "percent_to_exit": 0,
+      "reasoning": "Hold position: early in potential move. ROI: +-24.5%",
+      "confidence": 0.13773006134969334,
+      "technical_context": {
+        "current_roi": -24.5483758902206,
+        "max_roi_achieved": 13.857912107000173,
+        "drawdown_from_peak": 33.7317690852505,
+        "time_in_trade_hours": 20.741174219051995,
+        "tp_signals_sent": 0,
+        "remaining_tp_slots": 3,
+        "tp_position": "1/3",
+        "ath_roi": 13.857912107000173,
+        "dump_from_ath_pct": 33.7317690852505,
+        "time_since_ath_minutes": 1244.4575315634409,
+        "is_dumping_from_ath": false,
+        "trend_direction": "unknown",
+        "trend_strength": 0.5,
+        "momentum_score": 0,
+        "roi_velocity_5min": -72.76679941937579,
+        "roi_velocity_15min": -18.339449423514058,
+        "roi_velocity_30min": -9.781111744000748,
+        "roi_acceleration": -54.42734665543596,
+        "volatility_regime": "high",
+        "reversal_signals": {
+          "bearish_signals": 2,
+          "bullish_signals": 0,
+          "reversal_risk": "moderate"
+        },
+        "multi_timeframe_reversal": {
+          "timeframes_bearish": 0,
+          "timeframes_bullish": 0,
+          "confluence_strength": 0.0,
+          "reversal_confirmed": false
+        },
+        "resistance_proximity": "clear",
+        "volume_profile": "low",
+        "liquidity_health": "excellent",
+        "social_momentum": 0,
+        "market_correlation": {
+          "sector_bearish": false,
+          "correlation_strength": 0.0
+        },
+        "profit_velocity": -1.1835576720738321,
+        "time_decay_factor": 1.0
+      },
+      "risk_assessment": {
+        "risk_level": "moderate"
+      },
+      "potential_upside": 0,
+      "decision_timestamp": 1761494194.218953
+    },
+    "token_context": {
+      "symbol": "viainti",
+      "address": "7wTT5wGFRgY21okVnsDmp5hcGw2n8hL1wEAKjS5wpump",
+      "entry_price": 0.000131,
+      "current_price": 8.687e-05,
+      "market_cap": 86875,
+      "entry_market_cap": 115140,
+      "liquidity": 35316,
+      "trend_direction": "unknown"
+    },
+    "tracking_state": {
+      "entry_time": 1761419525.9915125,
+      "current_roi": -24.5483758902206,
+      "max_roi": 13.857912107000173,
+      "drawdown": 33.7317690852505
+    },
+    "decision_timestamp": 1761494194.21907
   }
 ]

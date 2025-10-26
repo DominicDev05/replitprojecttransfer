@@ -2226,5 +2226,25 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 5
+  },
+  {
+    "timestamp": "2025-10-26T15:57:06.132467",
+    "token_address": "7wTT5wGFRgY21okVnsDmp5hcGw2n8hL1wEAKjS5wpump",
+    "token_symbol": "viainti",
+    "exit_type": "sell_signal",
+    "sell_reason": "major_drawdown",
+    "roi_at_exit": -28.02935556713566,
+    "max_roi_achieved": 13.857912107000173,
+    "final_roi": null,
+    "hours_held": 20.75003915104601,
+    "was_correct_sell": null,
+    "loss_prevented": 0,
+    "was_premature": false,
+    "entry_market_cap": 115140,
+    "entry_liquidity": 34491,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 6
   }
 ]
