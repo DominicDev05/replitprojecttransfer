@@ -1,7 +1,7 @@
 # Solana Memecoin Discovery System
 
 ## Overview
-The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot designed to achieve consistent 30% gains while minimizing losses over 50%. It employs historical pattern analysis, conviction score optimization, and advanced duplicate prevention to deliver reliable trading signals. The system prioritizes sustainable performance, combining AI learning, enhanced filtering, and data-driven improvements. Its business vision is to provide reliable, high-yield trading opportunities in the volatile memecoin market, leveraging AI to mitigate risks and maximize returns for users.
+The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot designed to achieve positive ROI with 100%+ upside potential while minimizing losses over 50%. It employs historical pattern analysis, conviction score optimization, and advanced duplicate prevention to deliver reliable trading signals. The system prioritizes sustainable performance over fixed percentage targets, combining AI learning, enhanced filtering, and data-driven improvements. Its business vision is to provide reliable, high-yield trading opportunities in the volatile memecoin market, leveraging AI to mitigate risks and maximize returns for users.
 
 ## Recent Changes (October 26, 2025)
 **CRITICAL FIX: Database Persistence Integration**
@@ -12,10 +12,18 @@ The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot
 - Resolved issue where 56 signals were sent but 0 were recorded to database
 - Database infrastructure tested and confirmed working perfectly
 
+**SECURITY ENHANCEMENT: LP Lock Amount Verification**
+- Added minimum LP lock amount check ($60,000 minimum) in graduated_security_scoring.py
+- Prevents sophisticated rugs with tiny LP locks (e.g., $100) that pass boolean lock checks
+- System now verifies actual locked USD amount from DexScreener data
+- Locked but insufficient LP (< $60K) receives -3 risk score and is rejected
+- Added null/None safety handling for liquidity values
+- Closes critical security gap identified in user blueprint review
+
 ## User Preferences
 Preferred communication style: Simple, everyday language.
-Target performance: Consistent 30% gains, avoid losses over 50%.
-Priority: Quality over quantity - sustainable performance over high-risk chasing.
+Target performance: Positive ROI with 100%+ upside potential, avoid losses over 50%.
+Priority: Quality over quantity - sustainable gains over fixed percentage targets.
 Focus: Minimize rugs and major losses through data-driven optimization.
 
 **CRITICAL USER RULES:**
