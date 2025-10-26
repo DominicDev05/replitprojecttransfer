@@ -589,7 +589,8 @@ class TokenMonitor:
                 tp_number,  # Pass calculated TP number (1, 2, or 3)
                 None,  # No fixed TP level for AI decisions
                 f"AI Partial Exit ({decision.percent_to_exit:.0f}%): {decision.reasoning}",
-                will_stop_monitoring=is_final_tp  # Stop monitoring after 3rd TP
+                will_stop_monitoring=is_final_tp,  # Stop monitoring after 3rd TP
+                pattern_analysis=decision.pattern_analysis  # Pass chart patterns for AI learning
             )
             
             self.state.signals_sent.append(f"AI_PARTIAL_{decision.percent_to_exit:.0f}%")
@@ -632,14 +633,16 @@ class TokenMonitor:
                     tp_number,  # Pass calculated TP number (1, 2, or 3)
                     "100%",  # Full exit level
                     f"AI Full Exit (100%): {decision.reasoning}. Final ROI: +{self.state.current_roi_pct:.1f}%",
-                    will_stop_monitoring=True  # Stop after this
+                    will_stop_monitoring=True,  # Stop after this
+                    pattern_analysis=decision.pattern_analysis  # Pass chart patterns for AI learning
                 )
                 logger.info(f"🧠 AI Full Exit (Profit): {self.state.symbol} at +{self.state.current_roi_pct:.1f}% - {decision.reasoning}")
             else:
                 # Negative ROI - send as SELL signal
                 await self.manager._send_sell_signal(
                     self.state,
-                    f"AI Full Exit: {decision.reasoning}"
+                    f"AI Full Exit: {decision.reasoning}",
+                    pattern_analysis=decision.pattern_analysis  # Pass chart patterns for AI learning
                 )
                 logger.info(f"🧠 AI Full Exit (Loss): {self.state.symbol} at {self.state.current_roi_pct:.1f}% - {decision.reasoning}")
                 
@@ -1195,7 +1198,7 @@ class TokenMonitoringManager:
         
         return status
     
-    async def _send_take_profit_signal(self, state: TrackingState, tp_number: int, tp_level: Optional[str], reason: str, will_stop_monitoring: bool = False):
+    async def _send_take_profit_signal(self, state: TrackingState, tp_number: int, tp_level: Optional[str], reason: str, will_stop_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None):
         """Send take-profit signal via Telegram through unified sender
         
         Args:
@@ -1204,6 +1207,7 @@ class TokenMonitoringManager:
             tp_level: Optional level description (e.g., "partial", "100%")
             reason: Exit reasoning from AI
             will_stop_monitoring: Whether monitoring will stop after this signal
+            pattern_analysis: Chart pattern analysis data for AI learning
         """
         logger.info(f"🚨 [TRACE] _send_take_profit_signal CALLED for {state.name} TP_{tp_number} at {state.current_roi_pct:.1f}%")
         print(f"🚨 [TRACE] _send_take_profit_signal CALLED for {state.name} TP_{tp_number} at {state.current_roi_pct:.1f}%")
@@ -1260,7 +1264,7 @@ class TokenMonitoringManager:
             # Determine if monitoring continues after this take profit
             monitoring_continues = not will_stop_monitoring
             
-            await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True)
+            await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True, pattern_analysis=pattern_analysis)
             
             # Update in-memory state
             state.last_signal_time = time.time()
@@ -1322,8 +1326,15 @@ class TokenMonitoringManager:
         except Exception as e:
             logger.error(f"❌ Failed to send take-profit signal: {e}")
     
-    async def _send_sell_signal(self, state: TrackingState, reason: str, monitoring_hours: Optional[float] = None):
-        """Send sell signal via Telegram through unified sender - ALWAYS SENDS"""
+    async def _send_sell_signal(self, state: TrackingState, reason: str, monitoring_hours: Optional[float] = None, pattern_analysis: Optional[Dict[str, Any]] = None):
+        """Send sell signal via Telegram through unified sender - ALWAYS SENDS
+        
+        Args:
+            state: Token tracking state
+            reason: Exit reasoning
+            monitoring_hours: Optional tracking duration
+            pattern_analysis: Chart pattern analysis data for AI learning
+        """
         logger.info(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}")
         print(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}")
         try:
@@ -1370,7 +1381,7 @@ class TokenMonitoringManager:
             
             # Send full exit signal with monitoring info
             roi_percent = state.current_roi_pct
-            await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True)
+            await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis)
             
             # Update in-memory state
             state.signals_sent.append("SELL")

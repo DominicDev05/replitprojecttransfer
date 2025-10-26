@@ -677,7 +677,7 @@ class TelegramSignalService:
             log_telegram_send(token_id, decision, False, message, error=str(e))
             return False
     
-    async def send_take_profit(self, token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True, from_active_monitoring: bool = False) -> bool:
+    async def send_take_profit(self, token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None) -> bool:
         """Send take-profit signal with ATOMIC PRE-SEND LOCKING to prevent race conditions"""
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
@@ -781,7 +781,7 @@ class TelegramSignalService:
                 entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
                 hours_held = token_data.get('hours_held', None)
                 max_roi = token_data.get('max_roi', roi_percent)
-                _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi)
+                _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi, pattern_analysis)
                 
                 # Track in hourly metrics for accurate reporting
                 if self.metrics_db:
@@ -841,7 +841,7 @@ class TelegramSignalService:
             logger.error(f"❌ [UnifiedSender] Error sending take-profit for {token_name}: {e}")
             return False
     
-    async def send_full_exit(self, token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None, from_active_monitoring: bool = False) -> bool:
+    async def send_full_exit(self, token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None) -> bool:
         """Send full exit signal with ATOMIC PRE-SEND LOCKING to prevent race conditions"""
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
@@ -937,7 +937,7 @@ class TelegramSignalService:
                 # 🔥 DATABASE PERSISTENCE: Record exit to PostgreSQL for AI learning
                 entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
                 max_roi = token_data.get('max_roi', roi_percent)
-                _record_exit_to_database(token_data, "SELL", roi_percent, entry_signal_type, monitoring_hours, max_roi)
+                _record_exit_to_database(token_data, "SELL", roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis)
                 
                 # Track in hourly metrics for accurate reporting
                 if self.metrics_db:
