@@ -514,9 +514,17 @@ def analyze_token(token_data):
         }
 ```
 
-#### Historical Pattern Matching
+#### Historical Pattern Matching (CURRENT IMPLEMENTATION)
+**File:** `super_ai_engine.py` lines 289-350
+
+**What It Does:**
+Matches tokens based on:
+- Market cap similarity (within 3x)
+- Social score similarity (within 30 points)
+- Calculates win rate from similar historical tokens
+
 ```python
-def find_similar_patterns(token_data):
+def _find_similar_patterns(self, token_data):
     similar_tokens = []
     
     for hist_token in historical_data:
@@ -538,6 +546,36 @@ def find_similar_patterns(token_data):
     
     return similar_tokens
 ```
+
+**LIMITATION:** Does NOT analyze actual chart patterns (candlestick patterns, support/resistance, fibonacci levels, etc.)
+
+#### Future Enhancement Needed: Chart Pattern Analysis for Entry Signals
+
+**User Requirement:**
+AI should analyze actual chart patterns (similar to exit AI pattern recognition) and save this data separately in database:
+
+1. **Technical Analysis:**
+   - Candlestick patterns (doji, hammer, engulfing, etc.)
+   - Support/resistance levels
+   - Chart formations (head & shoulders, double top/bottom, etc.)
+   - Moving average crossovers
+   - Fibonacci retracements
+
+2. **Pattern Recognition:**
+   - Compare current chart patterns to historical successful/failed entries
+   - Determine if current chart setup is bullish, bearish, or neutral
+   - Learn which patterns led to 100%+ gains vs rugs
+
+3. **Database Storage:**
+   - Create separate `EntryChartPatterns` table
+   - Store: pattern type, confidence, timeframe, support/resistance levels
+   - Link to signal outcomes for AI learning
+
+**Implementation Path:**
+- Enhance chart_analyzer.py to identify specific candlestick patterns
+- Add pattern recognition to super_ai_engine.py
+- Create database table for entry chart patterns
+- Train AI on successful vs failed chart setups
 
 ---
 
@@ -739,18 +777,81 @@ async def check_exit_conditions(state):
     return False, None
 ```
 
-#### 4-Tier Take-Profit System
-```python
-TP_LEVELS = {
-    "TP_1": 20%,   # Conservative - secure initial gains
-    "TP_2": 40%,   # Moderate - lock in solid profit
-    "TP_3": 75%,   # Aggressive - capitalize on pumps
-    "TP_4": 150%   # Moon shot - rare but possible
-}
+#### Take-Profit System (CURRENT IMPLEMENTATION)
 
-# Max 3 TP signals per token
-# Monitoring stops after 3rd TP OR 1 SELL signal
+**File:** `start_bot.py` lines 709-715
+
+**What It Does:**
+Uses FIXED multipliers based on signal type, then AI decides exit timing within those targets:
+
+```python
+# Fixed multipliers by signal type
+if signal_type in ['SNIPER', 'HIGH_CONVICTION']:
+    multipliers = [1.5, 2.0, 3.0]  # 50%, 100%, 200% gains
+elif signal_type == 'EARLY_ENTRY':
+    multipliers = [1.3, 1.8, 2.5]  # 30%, 80%, 150% gains
+else:  # LEARNING signals
+    multipliers = [1.3, 1.5, 2.0]  # 30%, 50%, 100% gains
+
+# AI Exit Decision Engine (ai_exit_decision_engine.py)
+# - Analyzes 50+ technical factors
+# - Dynamic exit percentages: 15-85% position size
+# - But still triggers at FIXED multiplier levels above
 ```
+
+**What Works:**
+- AI makes intelligent partial/full exit decisions
+- Dynamic position sizing (15-85%) based on volatility, liquidity, momentum
+- Multi-timeframe reversal detection
+- ROI velocity tracking
+
+**LIMITATION:** TP triggers are FIXED percentages, not dynamic based on chart patterns
+
+#### Future Enhancement Needed: Fully Dynamic Chart-Based TP System
+
+**User Requirement:**
+AI should decide WHEN to take profits based on chart patterns, not fixed percentages:
+
+**Problem with Current System:**
+- At 40% gain with bullish chart = shouldn't TP (could hit 200%)
+- At 40% gain with bearish pattern = should TP immediately (dump imminent)
+- Fixed percentages ignore chart context
+
+**Desired System:**
+1. **Pattern-Based Exit Decision:**
+   - AI compares current chart to 1,600+ historical exit patterns
+   - Identifies bearish patterns: rising wedge breakdown, death cross, distribution
+   - Identifies bullish patterns: bullish flag, golden cross, accumulation
+   - Takes profit ONLY when bearish pattern detected, regardless of ROI%
+
+2. **Historical Chart Pattern Learning:**
+   - Save chart patterns at each TP/SELL signal to database
+   - Track what happened after: continued pump vs dump
+   - Learn: "When I see THIS pattern at X% ROI, it usually dumps/pumps next"
+
+3. **Database Storage:**
+   - Create `ExitChartPatterns` table separate from `EntryChartPatterns`
+   - Store: pattern type, ROI at decision, what happened next (outcome)
+   - AI learns: "Head & shoulders at +60% ROI → 80% chance of dump"
+
+4. **Decision Logic:**
+   ```python
+   current_chart_pattern = analyze_chart(token_data)
+   historical_outcomes = find_similar_exit_patterns(current_chart_pattern, current_roi)
+   
+   if most_historical_outcomes_led_to_dump:
+       send_TP_signal("Chart pattern suggests reversal imminent")
+   elif most_historical_outcomes_led_to_continued_pump:
+       hold_position("Chart pattern suggests more upside")
+   ```
+
+**Implementation Path:**
+- Enhance chart_analyzer.py to detect exit-specific patterns
+- Add pattern comparison to ai_exit_decision_engine.py
+- Create ExitChartPatterns database table
+- Remove fixed multipliers, make AI fully pattern-driven
+
+**Max 3 TP signals per token** - Monitoring stops after 3rd TP OR 1 SELL signal (this limit stays)
 
 ---
 
