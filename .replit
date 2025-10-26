@@ -6,7 +6,7 @@ packages = ["cairo", "ffmpeg-full", "freetype", "ghostscript", "glibcLocales", "
 
 [deployment]
 deploymentTarget = "gce"
-run = ["sh", "-c", "bash start_full_system.sh"]
+run = ["sh", "-c", "python start_bot.py"]
 ignorePorts = true
 
 [workflows]
