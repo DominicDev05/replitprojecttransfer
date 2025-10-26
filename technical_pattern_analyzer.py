@@ -45,6 +45,7 @@ class TechnicalPatternAnalyzer:
             volume_analysis = self._analyze_volume_patterns(price_history)
             momentum_signals = self._calculate_momentum_indicators(price_history)
             trend_analysis = self._analyze_trend_structure(price_history)
+            fibonacci_levels = self._calculate_fibonacci_levels(price_history)
             
             # Current position relative to levels
             current_price = price_history[-1]['price']
@@ -64,6 +65,7 @@ class TechnicalPatternAnalyzer:
                 'volume_analysis': volume_analysis,
                 'momentum_signals': momentum_signals,
                 'trend_analysis': trend_analysis,
+                'fibonacci_levels': fibonacci_levels,
                 'position_analysis': position_analysis,
                 'trading_signals': trading_signals,
                 'current_price': current_price,
@@ -489,6 +491,62 @@ class TechnicalPatternAnalyzer:
         except Exception as e:
             logger.error(f"Error analyzing volume: {e}")
             return {'trend': 'neutral', 'strength': 'weak'}
+    
+    def _calculate_fibonacci_levels(self, price_history: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """
+        Calculate Fibonacci retracement levels from recent swing high/low
+        Returns key retracement levels and identifies if price is near a level
+        """
+        try:
+            prices = [p['price'] for p in price_history]
+            
+            if len(prices) < 5:
+                return {'levels': {}, 'current_level': None, 'at_fibonacci': False}
+            
+            # Find swing high and low
+            swing_high = max(prices)
+            swing_low = min(prices)
+            current_price = prices[-1]
+            
+            if swing_high == swing_low:
+                return {'levels': {}, 'current_level': None, 'at_fibonacci': False}
+            
+            price_range = swing_high - swing_low
+            
+            # Calculate Fibonacci retracement levels
+            fib_levels = {
+                '0.0': swing_low,
+                '0.236': swing_low + (price_range * 0.236),
+                '0.382': swing_low + (price_range * 0.382),
+                '0.5': swing_low + (price_range * 0.5),
+                '0.618': swing_low + (price_range * 0.618),
+                '0.786': swing_low + (price_range * 0.786),
+                '1.0': swing_high
+            }
+            
+            # Check if current price is near a Fibonacci level (within 2%)
+            tolerance = price_range * 0.02  # 2% tolerance
+            at_fibonacci = False
+            current_level = None
+            
+            for level_name, level_price in fib_levels.items():
+                if abs(current_price - level_price) <= tolerance:
+                    at_fibonacci = True
+                    current_level = level_name
+                    break
+            
+            return {
+                'levels': fib_levels,
+                'swing_high': swing_high,
+                'swing_low': swing_low,
+                'current_level': current_level,
+                'at_fibonacci': at_fibonacci,
+                'current_retracement_pct': ((current_price - swing_low) / price_range) if price_range > 0 else 0
+            }
+            
+        except Exception as e:
+            logger.error(f"Error calculating Fibonacci levels: {e}")
+            return {'levels': {}, 'current_level': None, 'at_fibonacci': False}
     
     def _calculate_momentum_indicators(self, price_history: List[Dict[str, Any]]) -> Dict[str, Any]:
         """Calculate momentum indicators"""

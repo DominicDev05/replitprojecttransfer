@@ -32,6 +32,7 @@ import numpy as np
 from datetime import datetime
 from typing import Dict, Any, List, Tuple, Optional
 from pathlib import Path
+from candlestick_pattern_detector import candlestick_detector
 
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("super_ai")
@@ -177,6 +178,33 @@ class SuperAIEngine:
                 if fallback_score > 0:
                     confidence += fallback_score
                     confidence_factors.append(f"+{fallback_score:.0f}% (fallback heuristics - no pattern data)")
+            
+            # === CHART PATTERN ANALYSIS (0-20%) ===
+            chart_patterns = self._analyze_chart_patterns(token_data)
+            if chart_patterns:
+                pattern_signal = chart_patterns.get('primary_signal', 'neutral')
+                pattern_confidence = chart_patterns.get('confidence', 0)
+                
+                if pattern_signal == 'bullish' and pattern_confidence >= 0.7:
+                    boost = 20
+                    confidence += boost
+                    patterns_list = ', '.join([p['pattern'] for p in chart_patterns.get('patterns', [])])
+                    confidence_factors.append(f"+{boost}% (bullish chart patterns: {patterns_list})")
+                elif pattern_signal == 'bullish' and pattern_confidence >= 0.5:
+                    boost = 12
+                    confidence += boost
+                    patterns_list = ', '.join([p['pattern'] for p in chart_patterns.get('patterns', [])])
+                    confidence_factors.append(f"+{boost}% (moderate bullish patterns: {patterns_list})")
+                elif pattern_signal == 'bearish' and pattern_confidence >= 0.7:
+                    penalty = 20
+                    confidence -= penalty
+                    patterns_list = ', '.join([p['pattern'] for p in chart_patterns.get('patterns', [])])
+                    confidence_factors.append(f"-{penalty}% (bearish chart patterns: {patterns_list})")
+                elif pattern_signal == 'bearish' and pattern_confidence >= 0.5:
+                    penalty = 12
+                    confidence -= penalty
+                    patterns_list = ', '.join([p['pattern'] for p in chart_patterns.get('patterns', [])])
+                    confidence_factors.append(f"-{penalty}% (moderate bearish patterns: {patterns_list})")
             
             # === TRENDING/ACCELERATION (0-10%) ===
             trending_acceleration = token_data.get('trending_acceleration', 1.0)
@@ -361,6 +389,34 @@ class SuperAIEngine:
             'winners': len(winners),
             'losers': len(similar_tokens) - len(winners)
         }
+    
+    def _analyze_chart_patterns(self, token_data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        """
+        Analyze candlestick and chart patterns for entry signal
+        Returns pattern analysis with bullish/bearish/neutral signal
+        """
+        try:
+            # Get price history if available
+            price_history = token_data.get('price_history', [])
+            
+            if not price_history or len(price_history) < 3:
+                # No chart data - skip pattern analysis
+                return None
+            
+            # Extract price list
+            if isinstance(price_history[0], dict):
+                prices = [p.get('price', 0) for p in price_history]
+            else:
+                prices = price_history
+            
+            # Detect candlestick patterns
+            pattern_analysis = candlestick_detector.detect_patterns(prices)
+            
+            return pattern_analysis
+            
+        except Exception as e:
+            logger.error(f"Error analyzing chart patterns: {e}")
+            return None
     
     def _calculate_fallback_score(self, token_data: Dict[str, Any]) -> float:
         """Fallback heuristics when no historical patterns found"""

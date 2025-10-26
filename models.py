@@ -346,3 +346,144 @@ class TelegramAuditLog(db.Model):
         Index('idx_message_type_sent_at', 'message_type', 'sent_at'),
         Index('idx_report_slot', 'report_hour_slot'),
     )
+
+class EntryChartPatterns(db.Model):
+    """
+    Stores chart patterns detected at entry signals for AI learning.
+    Enables pattern-based entry analysis: which chart setups led to 100%+ gains vs rugs.
+    """
+    __tablename__ = 'entry_chart_patterns'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Link to signal
+    token_address = db.Column(db.String(64), nullable=False, index=True)
+    token_symbol = db.Column(db.String(50))
+    signal_timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    signal_type = db.Column(db.String(50))  # BUY, LEARNING, SNIPER
+    
+    # Candlestick patterns
+    candlestick_pattern = db.Column(db.String(100))  # doji, hammer, engulfing, shooting_star, etc.
+    candlestick_confidence = db.Column(db.Float)  # 0-1 confidence in pattern detection
+    
+    # Chart formations
+    chart_formation = db.Column(db.String(100))  # head_shoulders, double_top, triangle, flag, wedge
+    formation_signal = db.Column(db.String(20))  # bullish, bearish, neutral
+    formation_confidence = db.Column(db.Float)
+    
+    # Technical indicators at entry
+    rsi = db.Column(db.Float)  # Relative Strength Index
+    rsi_signal = db.Column(db.String(20))  # overbought, oversold, neutral
+    trend_direction = db.Column(db.String(20))  # bullish, bearish, neutral
+    trend_strength = db.Column(db.Float)  # 0-1
+    
+    # Support/Resistance levels
+    support_level = db.Column(db.Float)
+    resistance_level = db.Column(db.Float)
+    entry_position = db.Column(db.String(50))  # at_support, at_resistance, mid_range
+    distance_from_support_pct = db.Column(db.Float)
+    distance_from_resistance_pct = db.Column(db.Float)
+    
+    # Fibonacci levels (if applicable)
+    fibonacci_retracement = db.Column(db.Float)  # 0.236, 0.382, 0.5, 0.618, 0.786
+    at_fibonacci_level = db.Column(db.Boolean)
+    
+    # Volume analysis
+    volume_trend = db.Column(db.String(20))  # increasing, decreasing, stable
+    volume_breakout = db.Column(db.Boolean)  # High volume spike?
+    
+    # Entry timing quality
+    entry_quality = db.Column(db.String(20))  # GOOD, FAIR, POOR
+    overextended_signals = db.Column(db.Integer)  # Number of overextension warnings
+    
+    # Outcome tracking (for AI learning)
+    final_roi = db.Column(db.Float)  # Final ROI achieved
+    max_roi = db.Column(db.Float)  # Maximum ROI hit
+    was_profitable = db.Column(db.Boolean)  # > 0% ROI
+    hit_target = db.Column(db.Boolean)  # > 100% ROI
+    was_rug = db.Column(db.Boolean)  # < -50% ROI
+    
+    # Pattern success metrics
+    pattern_led_to_success = db.Column(db.Boolean)  # Did this pattern setup lead to gains?
+    
+    __table_args__ = (
+        Index('idx_candlestick_pattern', 'candlestick_pattern'),
+        Index('idx_chart_formation', 'chart_formation'),
+        Index('idx_entry_quality', 'entry_quality'),
+        Index('idx_pattern_success', 'pattern_led_to_success'),
+        Index('idx_token_timestamp', 'token_address', 'signal_timestamp'),
+    )
+
+class ExitChartPatterns(db.Model):
+    """
+    Stores chart patterns detected at exit signals for AI learning.
+    Enables fully dynamic exits: AI learns which patterns led to dumps vs continued pumps.
+    """
+    __tablename__ = 'exit_chart_patterns'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Link to exit signal
+    token_address = db.Column(db.String(64), nullable=False, index=True)
+    token_symbol = db.Column(db.String(50))
+    exit_timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    exit_type = db.Column(db.String(50))  # TP_1, TP_2, TP_3, SELL
+    
+    # ROI context at exit
+    roi_at_exit = db.Column(db.Float, nullable=False)
+    max_roi_before_exit = db.Column(db.Float)
+    drawdown_from_peak = db.Column(db.Float)
+    
+    # Candlestick patterns at exit
+    candlestick_pattern = db.Column(db.String(100))
+    candlestick_signal = db.Column(db.String(20))  # bearish_reversal, bullish_continuation, etc.
+    candlestick_confidence = db.Column(db.Float)
+    
+    # Chart formations at exit
+    chart_formation = db.Column(db.String(100))  # rising_wedge, head_shoulders_top, distribution, etc.
+    formation_signal = db.Column(db.String(20))  # bearish, bullish, neutral
+    formation_confidence = db.Column(db.Float)
+    
+    # Technical indicators at exit
+    rsi = db.Column(db.Float)
+    rsi_signal = db.Column(db.String(20))
+    trend_direction = db.Column(db.String(20))
+    trend_strength = db.Column(db.Float)
+    momentum_score = db.Column(db.Float)
+    
+    # Support/Resistance at exit
+    support_level = db.Column(db.Float)
+    resistance_level = db.Column(db.Float)
+    exit_position = db.Column(db.String(50))  # at_resistance, breakdown_support, mid_range
+    
+    # Reversal signals
+    reversal_signals_count = db.Column(db.Integer)  # Number of bearish signals
+    reversal_risk = db.Column(db.String(20))  # low, moderate, high
+    multi_timeframe_reversal = db.Column(db.Boolean)  # Multiple timeframes showing reversal?
+    
+    # Volume at exit
+    volume_trend = db.Column(db.String(20))
+    volume_spike = db.Column(db.Boolean)  # Abnormal volume (dump or pump)
+    
+    # AI decision context
+    ai_exit_reasoning = db.Column(db.Text)
+    ai_exit_confidence = db.Column(db.Float)
+    percent_exited = db.Column(db.Float)  # What % of position was exited
+    
+    # Outcome tracking (what happened AFTER exit)
+    price_7days_later = db.Column(db.Float)  # Did it dump or pump after exit?
+    roi_7days_later = db.Column(db.Float)  # ROI if held 7 more days
+    was_correct_exit = db.Column(db.Boolean)  # Did it dump after exit (good timing)?
+    was_premature = db.Column(db.Boolean)  # Did it pump significantly after exit (bad timing)?
+    
+    # Pattern effectiveness
+    pattern_predicted_correctly = db.Column(db.Boolean)  # Did pattern signal lead to correct outcome?
+    
+    __table_args__ = (
+        Index('idx_exit_chart_type', 'exit_type'),
+        Index('idx_exit_chart_roi', 'roi_at_exit'),
+        Index('idx_exit_chart_formation', 'chart_formation'),
+        Index('idx_exit_chart_reversal', 'reversal_risk'),
+        Index('idx_exit_chart_pattern_correct', 'pattern_predicted_correctly'),
+        Index('idx_exit_chart_token_time', 'token_address', 'exit_timestamp'),
+    )
