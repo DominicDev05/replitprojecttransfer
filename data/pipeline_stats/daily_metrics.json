@@ -2674,16 +2674,17 @@
   },
   "2025-10-26": {
     "date": "2025-10-26",
-    "total_decisions": 2,
+    "total_decisions": 3,
     "high_confidence_bullish": 0,
-    "learning_signals": 2,
-    "avg_ai_confidence": 53.5,
-    "avg_conviction_score": 5.0,
-    "confidence_sum": 107.0,
-    "conviction_sum": 10,
+    "learning_signals": 3,
+    "avg_ai_confidence": 49.0,
+    "avg_conviction_score": 4.666666666666667,
+    "confidence_sum": 147.0,
+    "conviction_sum": 14,
     "tokens_processed": [
       "GhostofRichy",
-      "Dead Pepe"
+      "Dead Pepe",
+      "aWs AI\u2728"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

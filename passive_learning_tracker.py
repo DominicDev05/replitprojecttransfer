@@ -176,8 +176,28 @@ class PassiveLearningTracker:
         token_data = await get_token_from_dexscreener(state.address)
         
         if not token_data or token_data.get('market_cap', 0) == 0:
-            logger.warning(f"⚠️ No data for {state.symbol} - may be delisted")
+            logger.warning(f"⚠️ No data for {state.symbol} - likely delisted")
+            
+            # Mark as delisted and finalize learning with last known data
+            state.status = LearningStatus.STOPPED_DEAD
+            state.stop_reason = f"Token delisted from DexScreener (last MC: ${state.current_market_cap:,.0f})"
             state.check_count += 1
+            
+            # Use last known data for learning outcome
+            state.learning_outcome = "token_delisted"
+            
+            # Save final state with all historical data intact
+            self._save_state(state)
+            
+            # Feed to AI for learning (patterns from delisted tokens are valuable!)
+            self._feed_to_exit_ai(state)
+            self._feed_to_buy_signal_ai(state)
+            
+            # Remove from active tracking
+            if state.address in self.learning_states:
+                del self.learning_states[state.address]
+            
+            logger.info(f"✅ Stopped tracking delisted token {state.symbol} - data saved for AI learning")
             return
         
         # Update current state

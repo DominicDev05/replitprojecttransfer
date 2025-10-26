@@ -2462,5 +2462,16 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1761493173.4123693,
+    "datetime": "2025-10-26 15:39:33",
+    "token_name": "aWs AI\u2728",
+    "ai_confidence": 40.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "DATA_COLLECTION",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

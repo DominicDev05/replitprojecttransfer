@@ -3134,5 +3134,19 @@
     "pattern_match_count": 355,
     "historical_win_rate": 0.29295774647887324,
     "datetime": "2025-10-26 15:17:13"
+  },
+  {
+    "token_name": "aWs AI\u2728",
+    "token_address": "FKa8AKnmqNKraEwJPystXxija6WEHrY9mGdg496z7aiw",
+    "timestamp": 1761493173.4123693,
+    "ai_confidence": 40.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 105360.8304484671,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (40% confidence)\n\n**Why collecting data on aWs AI\u2728:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
+    "pattern_match_count": 344,
+    "historical_win_rate": 0.3023255813953488,
+    "datetime": "2025-10-26 15:39:33"
   }
 ]

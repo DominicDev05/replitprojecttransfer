@@ -98,5 +98,30 @@
     "system_load": 1.8134765625,
     "disk_space_mb": 257515,
     "tracking_version": "2.0"
+  },
+  {
+    "timestamp": "2025-10-26T15:39:33.798587",
+    "token_name": "aWs AI\u2728",
+    "token_symbol": "aWs\u2728",
+    "token_address": "FKa8AKnmqNKraEwJPystXxija6WEHrY9mGdg496z7aiw",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "confidence_percentage": 40.0,
+    "market_cap_at_signal": 105360.8304484671,
+    "liquidity_at_signal": 30443.88,
+    "volume_5min_at_signal": 4396.0,
+    "volume_24h_at_signal": 42969.05,
+    "price_at_signal": 0.0001006,
+    "age_hours_at_signal": 0.16338399666666664,
+    "social_score": 85,
+    "tweet_count": 19,
+    "unique_users": 15,
+    "avg_engagement": 5819.315789473684,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

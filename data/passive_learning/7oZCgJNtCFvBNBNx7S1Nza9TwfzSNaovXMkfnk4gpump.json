@@ -12,7 +12,7 @@
   "entry_time": 1760265393.2604134,
   "learning_start_time": 1760342287.3604882,
   "last_check_time": 1760342287.3604882,
-  "check_count": 0,
+  "check_count": 1,
   "current_price": 0.0,
   "current_market_cap": 0.0,
   "current_roi_vs_exit": 0.0,
@@ -20,7 +20,7 @@
   "peak_mc_after_exit": 0.0,
   "last_significant_movement_time": 1760342287.3604884,
   "hours_stagnant": 0.0,
-  "status": "active",
-  "stop_reason": null,
-  "learning_outcome": null
+  "status": "stopped_dead",
+  "stop_reason": "Token delisted from DexScreener (last MC: $0)",
+  "learning_outcome": "token_delisted"
 }

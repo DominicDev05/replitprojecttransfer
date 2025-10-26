@@ -3105,7 +3105,13 @@
     "exit_reason": "unknown",
     "reclassification_reason": "loss_-40%",
     "reclassified_at": "2025-10-08T23:25:48.704816",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -40.47029702970297,
+      "days_tracked": 19.891558041903707
+    }
   },
   {
     "timestamp": 1759781029.188277,
@@ -3133,7 +3139,13 @@
     "exit_reason": "unknown",
     "reclassification_reason": "loss_-25%",
     "reclassified_at": "2025-10-08T23:25:48.704901",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.03639010189229,
+      "days_tracked": 19.816403717486946
+    }
   },
   {
     "timestamp": 1759774536.5408337,
@@ -3161,7 +3173,13 @@
     "exit_reason": "unknown",
     "reclassification_reason": "loss_-31%",
     "reclassified_at": "2025-10-08T23:25:48.704824",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -31.12434847356665,
+      "days_tracked": 19.891550769880414
+    }
   },
   {
     "timestamp": 1759774988.4128177,
@@ -3189,7 +3207,13 @@
     "exit_reason": "unknown",
     "reclassification_reason": "profitable_47%",
     "reclassified_at": "2025-10-08T23:25:48.704829",
-    "outcome_tier": "NORMAL"
+    "outcome_tier": "NORMAL",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 22.370649830612873,
+      "days_tracked": 19.576403346379045
+    }
   },
   {
     "timestamp": 1759778497.7350974,
@@ -3217,7 +3241,13 @@
     "exit_reason": "unknown",
     "reclassification_reason": "profitable_37%",
     "reclassified_at": "2025-10-08T23:25:48.704844",
-    "outcome_tier": "NORMAL"
+    "outcome_tier": "NORMAL",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -36.17486632452911,
+      "days_tracked": 19.18460031093271
+    }
   },
   {
     "timestamp": 1759778497.269011,
@@ -3245,7 +3275,13 @@
     "exit_reason": "unknown",
     "reclassification_reason": "profitable_42%",
     "reclassified_at": "2025-10-08T23:25:48.704840",
-    "outcome_tier": "NORMAL"
+    "outcome_tier": "NORMAL",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 59.473175447075896,
+      "days_tracked": 19.842092051053488
+    }
   },
   {
     "timestamp": 1759778739.2499187,
@@ -3273,7 +3309,13 @@
     "exit_reason": "unknown",
     "reclassification_reason": "profitable_33%",
     "reclassified_at": "2025-10-08T23:25:48.704848",
-    "outcome_tier": "NORMAL"
+    "outcome_tier": "NORMAL",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -39.69392163848189,
+      "days_tracked": 19.18455787488156
+    }
   },
   {
     "timestamp": 1759782775.196506,
@@ -3301,7 +3343,13 @@
     "exit_reason": "unknown",
     "reclassification_reason": "profitable_31%",
     "reclassified_at": "2025-10-08T23:25:48.704909",
-    "outcome_tier": "NORMAL"
+    "outcome_tier": "NORMAL",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -34.223523710340984,
+      "days_tracked": 19.696775794150653
+    }
   },
   {
     "timestamp": 1759781173.822445,
@@ -3329,7 +3377,13 @@
     "exit_reason": "unknown",
     "reclassification_reason": "loss_-35%",
     "reclassified_at": "2025-10-08T23:25:48.704905",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -35.381429064549536,
+      "days_tracked": 19.814736869972613
+    }
   },
   {
     "timestamp": 1759783778.649039,
@@ -3357,7 +3411,13 @@
     "exit_reason": "unknown",
     "reclassification_reason": "loss_-30%",
     "reclassified_at": "2025-10-08T23:25:48.704922",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -30.187398747756035,
+      "days_tracked": 19.784584896743848
+    }
   },
   {
     "timestamp": 1759791091.9918444,
@@ -3389,7 +3449,13 @@
     "user_success_category": "failure",
     "is_user_failure": true,
     "is_user_success": false,
-    "previous_tier": "NORMAL"
+    "previous_tier": "NORMAL",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 19.018225416912866,
+      "days_tracked": 19.699949667660725
+    }
   },
   {
     "timestamp": 1759794204.6245759,
@@ -3417,7 +3483,13 @@
     "exit_reason": "stop_loss",
     "reclassification_reason": "loss_-30%",
     "reclassified_at": "2025-10-08T23:25:48.705029",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -29.802790217016877,
+      "days_tracked": 19.663894775084874
+    }
   },
   {
     "timestamp": 1759801097.1492176,
@@ -3445,7 +3517,13 @@
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "profitable_74%",
     "reclassified_at": "2025-10-08T23:25:48.705044",
-    "outcome_tier": "SUCCESSFUL"
+    "outcome_tier": "SUCCESSFUL",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 73.85153822412795,
+      "days_tracked": 19.5841506721852
+    }
   },
   {
     "timestamp": 1759843942.1829374,
@@ -3473,7 +3551,13 @@
     "exit_reason": "stop_loss",
     "reclassification_reason": "loss_-27%",
     "reclassified_at": "2025-10-08T23:25:48.705061",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -27.16023908506327,
+      "days_tracked": 19.088243828818754
+    }
   },
   {
     "timestamp": 1759912453.5956013,
@@ -3501,7 +3585,13 @@
     "exit_reason": "stop_loss",
     "reclassification_reason": "loss_-36%",
     "reclassified_at": "2025-10-08T23:25:48.705065",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -36.03649420513935,
+      "days_tracked": 18.295219275060074
+    }
   },
   {
     "timestamp": 1759912456.1037796,
@@ -3529,7 +3619,13 @@
     "exit_reason": "stop_loss",
     "reclassification_reason": "loss_-52%",
     "reclassified_at": "2025-10-08T23:25:48.705068",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -52.268694550063366,
+      "days_tracked": 18.295253614002355
+    }
   },
   {
     "timestamp": 1759912460.2120428,
@@ -3557,7 +3653,13 @@
     "exit_reason": "stop_loss",
     "reclassification_reason": "loss_-44%",
     "reclassified_at": "2025-10-08T23:25:48.705072",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -44.366055160711554,
+      "days_tracked": 18.2952263956379
+    }
   },
   {
     "timestamp": 1759922886.7465227,
@@ -3585,7 +3687,13 @@
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "profitable_32%",
     "reclassified_at": "2025-10-08T23:25:48.705076",
-    "outcome_tier": "NORMAL"
+    "outcome_tier": "NORMAL",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 31.793606634822318,
+      "days_tracked": 18.174571047574283
+    }
   },
   {
     "timestamp": 1759923357.9545581,
@@ -3613,7 +3721,13 @@
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "modest_profit_22%",
     "reclassified_at": "2025-10-08T23:25:48.705080",
-    "outcome_tier": "NORMAL"
+    "outcome_tier": "NORMAL",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.8581376717816,
+      "days_tracked": 17.7038258428982
+    }
   },
   {
     "timestamp": 1759961100.9117148,
@@ -3641,7 +3755,13 @@
     "exit_reason": "stop_loss",
     "reclassification_reason": "loss_-25%",
     "reclassified_at": "2025-10-08T23:25:48.705155",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.27282944093378,
+      "days_tracked": 17.732258340495605
+    }
   },
   {
     "timestamp": 1759943986.3502336,
@@ -3673,7 +3793,13 @@
     "user_success_category": "failure",
     "is_user_failure": true,
     "is_user_success": false,
-    "previous_tier": "SUCCESSFUL"
+    "previous_tier": "SUCCESSFUL",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 15.924399690162664,
+      "days_tracked": 17.695083068979006
+    }
   },
   {
     "timestamp": 1759943306.3874104,
@@ -3701,7 +3827,13 @@
     "exit_reason": "stop_loss",
     "reclassification_reason": "loss_-25%",
     "reclassified_at": "2025-10-08T23:25:48.705111",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.033523862265383,
+      "days_tracked": 17.938096841107363
+    }
   },
   {
     "timestamp": 1759938288.9600592,
@@ -3729,7 +3861,13 @@
     "exit_reason": "stop_loss",
     "reclassification_reason": "loss_-30%",
     "reclassified_at": "2025-10-08T23:25:48.705103",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -29.714325581894585,
+      "days_tracked": 17.99626290264781
+    }
   },
   {
     "timestamp": 1759948173.9695065,
@@ -3757,7 +3895,13 @@
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "profitable_95%",
     "reclassified_at": "2025-10-08T23:25:48.705119",
-    "outcome_tier": "SUCCESSFUL"
+    "outcome_tier": "SUCCESSFUL",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -27.730913226861286,
+      "days_tracked": 17.07335604182824
+    }
   },
   {
     "timestamp": 1759948244.4252498,
@@ -3785,7 +3929,13 @@
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "profitable_67%",
     "reclassified_at": "2025-10-08T23:25:48.705123",
-    "outcome_tier": "SUCCESSFUL"
+    "outcome_tier": "SUCCESSFUL",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 26.880725160384284,
+      "days_tracked": 17.12743450258617
+    }
   },
   {
     "timestamp": 1759948820.5296235,
@@ -3813,7 +3963,13 @@
     "exit_reason": "stop_loss",
     "reclassification_reason": "loss_-38%",
     "reclassified_at": "2025-10-08T23:25:48.705127",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -42.259420552833724,
+      "days_tracked": 17.824358208276056
+    }
   },
   {
     "timestamp": 1759965679.2175276,
@@ -3841,7 +3997,13 @@
     "exit_reason": "stop_loss",
     "reclassification_reason": "loss_-31%",
     "reclassified_at": "2025-10-08T23:25:48.705203",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -31.46327467482785,
+      "days_tracked": 17.675332981568797
+    }
   },
   {
     "timestamp": 1759950664.2052286,
@@ -3869,7 +4031,13 @@
     "exit_reason": "stop_loss",
     "reclassification_reason": "loss_-28%",
     "reclassified_at": "2025-10-08T23:25:48.705136",
-    "outcome_tier": "FAILURE"
+    "outcome_tier": "FAILURE",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -31.70534045106966,
+      "days_tracked": 17.184858984836826
+    }
   },
   {
     "timestamp": 1759965898.6349614,
@@ -3897,7 +4065,13 @@
     "exit_reason": "MAX_TAKE_PROFITS",
     "reclassification_reason": "profitable_47%",
     "reclassified_at": "2025-10-08T23:25:48.705211",
-    "outcome_tier": "NORMAL"
+    "outcome_tier": "NORMAL",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -30.825027828833264,
+      "days_tracked": 17.63137255836968
+    }
   },
   {
     "timestamp": 1759968402.8204405,
@@ -3922,7 +4096,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.809235427706284,
+      "days_tracked": 17.647745872865674
+    }
   },
   {
     "timestamp": 1759993748.4754097,
@@ -3947,7 +4127,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.33452347806148,
+      "days_tracked": 17.35440152410556
+    }
   },
   {
     "timestamp": 1760008399.1642227,
@@ -3972,7 +4158,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -37.549034120346384,
+      "days_tracked": 17.080541715163875
+    }
   },
   {
     "timestamp": 1760012163.4247828,
@@ -3997,7 +4189,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -69.23948737322367,
+      "days_tracked": 16.288106802886833
+    }
   },
   {
     "timestamp": 1760013137.1020339,
@@ -4022,7 +4220,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -30.97004534966982,
+      "days_tracked": 16.82456006611111
+    }
   },
   {
     "timestamp": 1760038422.7905784,
@@ -4047,7 +4251,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.936094862918306,
+      "days_tracked": 16.83733933041217
+    }
   },
   {
     "timestamp": 1760039526.9588063,
@@ -4097,7 +4307,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.370825731736335,
+      "days_tracked": 16.804428410557684
+    }
   },
   {
     "timestamp": 1760041927.5139182,
@@ -4122,7 +4338,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.74710814349685,
+      "days_tracked": 16.796770420270384
+    }
   },
   {
     "timestamp": 1760085876.4234245,
@@ -4172,7 +4394,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -32.58690776562938,
+      "days_tracked": 15.819560976663121
+    }
   },
   {
     "timestamp": 1760089799.89223,
@@ -4197,7 +4425,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.93608193958252,
+      "days_tracked": 16.045876888850774
+    }
   },
   {
     "timestamp": 1760092885.1045485,
@@ -4297,7 +4531,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -37.50192624554,
+      "days_tracked": 15.872195955760501
+    }
   },
   {
     "timestamp": 1760103953.1976023,
@@ -4322,7 +4562,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.36194018381336,
+      "days_tracked": 16.078832796836892
+    }
   },
   {
     "timestamp": 1760104892.6714456,
@@ -4604,7 +4850,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -65.88333376755334,
+      "days_tracked": 15.715162821525224
+    }
   },
   {
     "timestamp": 1760112977.5310297,
@@ -4654,7 +4906,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -18.77691225463028,
+      "days_tracked": 15.9663963754006
+    }
   },
   {
     "timestamp": 1760113674.9532123,
@@ -4704,7 +4962,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -21.959479039883423,
+      "days_tracked": 15.966395439301376
+    }
   },
   {
     "timestamp": 1760113675.0497777,
@@ -4729,7 +4993,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -45.49626974839087,
+      "days_tracked": 15.715188054845289
+    }
   },
   {
     "timestamp": 1760119753.130416,
@@ -4754,7 +5024,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.379759321365157,
+      "days_tracked": 15.896032004659926
+    }
   },
   {
     "timestamp": 1760121439.544164,
@@ -4779,7 +5055,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -24.912519302421128,
+      "days_tracked": 15.87651531420648
+    }
   },
   {
     "timestamp": 1760121811.9645934,
@@ -4829,7 +5111,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 47.225669731432,
+      "days_tracked": 15.843554646463858
+    }
   },
   {
     "timestamp": 1760126360.7684858,
@@ -4879,7 +5167,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -48.11236336863567,
+      "days_tracked": 15.71521449898128
+    }
   },
   {
     "timestamp": 1760135376.445084,
@@ -4929,7 +5223,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -69.89734079060734,
+      "days_tracked": 15.715190815152946
+    }
   },
   {
     "timestamp": 1760135379.8299925,
@@ -4979,7 +5279,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -33.07313192263184,
+      "days_tracked": 15.03948553705381
+    }
   },
   {
     "timestamp": 1760194153.0473983,
@@ -5004,7 +5310,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -26.087471850183714,
+      "days_tracked": 15.0045759487704
+    }
   },
   {
     "timestamp": 1760195098.484445,
@@ -5029,7 +5341,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -20.992377474422515,
+      "days_tracked": 15.010044870506283
+    }
   },
   {
     "timestamp": 1760196304.6217098,
@@ -5104,7 +5422,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 138.12438453685553,
+      "days_tracked": 14.687669462663708
+    }
   },
   {
     "timestamp": 1760199572.3724809,
@@ -5129,7 +5453,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -31.358942494858738,
+      "days_tracked": 14.89520707813126
+    }
   },
   {
     "timestamp": 1760199928.9437299,
@@ -5154,7 +5484,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -14.28431829025045,
+      "days_tracked": 14.968097725436092
+    }
   },
   {
     "timestamp": 1760201136.0925624,
@@ -5179,7 +5515,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 30.94792703559773,
+      "days_tracked": 13.32045180665674
+    }
   },
   {
     "timestamp": 1760201989.8482888,
@@ -5204,7 +5546,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.66984870765933,
+      "days_tracked": 14.944246064968132
+    }
   },
   {
     "timestamp": 1760203555.1704378,
@@ -5229,7 +5577,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -14.196259104845643,
+      "days_tracked": 14.92613042888542
+    }
   },
   {
     "timestamp": 1760205938.6603518,
@@ -5254,7 +5608,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -36.01064125618731,
+      "days_tracked": 14.898544881641865
+    }
   },
   {
     "timestamp": 1760206226.6179447,
@@ -5329,7 +5689,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 34.63914977755808,
+      "days_tracked": 14.779499803144072
+    }
   },
   {
     "timestamp": 1760224159.5568259,
@@ -5379,7 +5745,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -58.229246431754554,
+      "days_tracked": 14.212773981593825
+    }
   },
   {
     "timestamp": 1760265189.2866108,
@@ -5404,7 +5776,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -29.895511924087742,
+      "days_tracked": 14.212755939579672
+    }
   },
   {
     "timestamp": 1760265834.0041137,
@@ -5429,7 +5807,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 118.88127759666571,
+      "days_tracked": 14.205333254900243
+    }
   },
   {
     "timestamp": 1760267719.4073992,
@@ -5454,7 +5838,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 16.423623623623623,
+      "days_tracked": 14.183513382838832
+    }
   },
   {
     "timestamp": 1760270547.535532,
@@ -5479,7 +5869,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -29.63785355537933,
+      "days_tracked": 14.150763106762811
+    }
   },
   {
     "timestamp": 1760272661.2951536,
@@ -5504,7 +5900,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 17.090682813584472,
+      "days_tracked": 14.126316144758905
+    }
   },
   {
     "timestamp": 1760273282.3657088,
@@ -5529,7 +5931,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 39.16181813767935,
+      "days_tracked": 14.119129429451293
+    }
   },
   {
     "timestamp": 1760281398.0441806,
@@ -5554,7 +5962,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 33.70730197107517,
+      "days_tracked": 14.025198774481261
+    }
   },
   {
     "timestamp": 1760294633.7459495,
@@ -5579,7 +5993,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.19831049757907,
+      "days_tracked": 12.945242224526075
+    }
   },
   {
     "timestamp": 1760342287.3511052,
@@ -5629,7 +6049,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -28.314203730272595,
+      "days_tracked": 13.310671783663608
+    }
   },
   {
     "timestamp": 1760352360.2447066,
@@ -5654,7 +6080,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -27.039212964131558,
+      "days_tracked": 13.203828142729622
+    }
   },
   {
     "timestamp": 1760352777.2876654,
@@ -5679,7 +6111,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.39130291059947,
+      "days_tracked": 12.801803779036359
+    }
   },
   {
     "timestamp": 1760355153.4562309,
@@ -5704,7 +6142,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -82.11123586838202,
+      "days_tracked": 11.688709714338183
+    }
   },
   {
     "timestamp": 1760358781.1721482,
@@ -5729,7 +6173,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 51.369913163174154,
+      "days_tracked": 11.19200446088005
+    }
   },
   {
     "timestamp": 1760361429.9921591,
@@ -5754,7 +6204,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -47.63842153563781,
+      "days_tracked": 13.098790562497797
+    }
   },
   {
     "timestamp": 1760367761.7425208,
@@ -5829,7 +6285,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 37.26809880912664,
+      "days_tracked": 12.954133716816152
+    }
   },
   {
     "timestamp": 1760374704.7085338,
@@ -5879,7 +6341,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -31.749580771380657,
+      "days_tracked": 12.54358025567951
+    }
   },
   {
     "timestamp": 1760380144.5969467,
@@ -5904,7 +6372,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 18.023747003082544,
+      "days_tracked": 12.882308660248915
+    }
   },
   {
     "timestamp": 1760381002.3107762,
@@ -5979,7 +6453,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.4561231755073,
+      "days_tracked": 12.504480577194029
+    }
   },
   {
     "timestamp": 1760385615.8389997,
@@ -6029,7 +6509,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -46.82739065920343,
+      "days_tracked": 11.967586276009678
+    }
   },
   {
     "timestamp": 1760385807.1288025,
@@ -6054,7 +6540,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 23.87825205139009,
+      "days_tracked": 12.816772765898042
+    }
   },
   {
     "timestamp": 1760386453.1842208,
@@ -6129,7 +6621,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.30603010773727,
+      "days_tracked": 12.111433821731696
+    }
   },
   {
     "timestamp": 1760395323.3431022,
@@ -6229,7 +6727,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -29.13401187446989,
+      "days_tracked": 11.68871838171173
+    }
   },
   {
     "timestamp": 1760399583.8555915,
@@ -6304,7 +6808,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 17.77490712966815,
+      "days_tracked": 12.579082832184655
+    }
   },
   {
     "timestamp": 1760406378.819761,
@@ -6329,7 +6839,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -35.966011433941574,
+      "days_tracked": 12.46634549772022
+    }
   },
   {
     "timestamp": 1760406666.9271553,
@@ -6404,7 +6920,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 25.370664969774104,
+      "days_tracked": 12.56962662971406
+    }
   },
   {
     "timestamp": 1760409008.320836,
@@ -6479,7 +7001,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 36.7887166617102,
+      "days_tracked": 10.845869100510523
+    }
   },
   {
     "timestamp": 1760410706.75243,
@@ -6629,7 +7157,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -30.272218935901872,
+      "days_tracked": 11.19442865723537
+    }
   },
   {
     "timestamp": 1760416082.8260264,
@@ -6704,7 +7238,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -30.81472131645688,
+      "days_tracked": 11.194429501720048
+    }
   },
   {
     "timestamp": 1760419947.671618,
@@ -7004,7 +7544,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.277230220196,
+      "days_tracked": 11.952781069907877
+    }
   },
   {
     "timestamp": 1760451263.6925967,
@@ -7029,7 +7575,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 16.060280330587926,
+      "days_tracked": 12.059183486012948
+    }
   },
   {
     "timestamp": 1760454209.5460262,
@@ -7079,7 +7631,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 92.40255777686214,
+      "days_tracked": 11.192343386930448
+    }
   },
   {
     "timestamp": 1760454460.7799628,
@@ -7179,7 +7737,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -44.437984311408066,
+      "days_tracked": 11.19441396465456
+    }
   },
   {
     "timestamp": 1760459175.1863408,
@@ -7229,7 +7793,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -28.74380393783202,
+      "days_tracked": 10.787554969307449
+    }
   },
   {
     "timestamp": 1760459835.5844567,
@@ -7304,7 +7874,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 209.2774063558934,
+      "days_tracked": 11.19144763711978
+    }
   },
   {
     "timestamp": 1760460861.4371512,
@@ -7454,7 +8030,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 35.465715489196185,
+      "days_tracked": 11.192066069965561
+    }
   },
   {
     "timestamp": 1760468567.2718747,
@@ -7554,7 +8136,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -34.06508685660629,
+      "days_tracked": 11.68873131606038
+    }
   },
   {
     "timestamp": 1760471761.2474985,
@@ -7579,7 +8167,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -37.63604318131747,
+      "days_tracked": 11.821932296209313
+    }
   },
   {
     "timestamp": 1760472754.4263058,
@@ -7629,7 +8223,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 18.576831210191084,
+      "days_tracked": 11.803903819435725
+    }
   },
   {
     "timestamp": 1760473850.4718826,
@@ -7654,7 +8254,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.687950729942255,
+      "days_tracked": 11.797730937911956
+    }
   },
   {
     "timestamp": 1760474136.1145625,
@@ -7679,7 +8285,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -92.11271249409634,
+      "days_tracked": 11.794447943615141
+    }
   },
   {
     "timestamp": 1760474730.4713876,
@@ -7754,7 +8366,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -26.413850361398712,
+      "days_tracked": 11.777658141688617
+    }
   },
   {
     "timestamp": 1760478360.5847518,
@@ -7804,7 +8422,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -26.556812680425313,
+      "days_tracked": 11.74462996383508
+    }
   },
   {
     "timestamp": 1760478726.8928683,
@@ -7979,7 +8603,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -85.10680440015845,
+      "days_tracked": 11.688717664466411
+    }
   },
   {
     "timestamp": 1760483262.5456278,
@@ -8004,7 +8634,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -58.57251027619529,
+      "days_tracked": 11.688738159013015
+    }
   },
   {
     "timestamp": 1760483264.2818303,
@@ -8054,7 +8690,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -36.24596598342782,
+      "days_tracked": 11.193099236350369
+    }
   },
   {
     "timestamp": 1760483269.6671422,
@@ -8104,7 +8746,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -89.15412951858616,
+      "days_tracked": 11.194425386753347
+    }
   },
   {
     "timestamp": 1760525964.7139049,
@@ -8129,7 +8777,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -65.23250074044822,
+      "days_tracked": 11.19442625913631
+    }
   },
   {
     "timestamp": 1760525966.3533056,
@@ -8204,7 +8858,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -31.05357021641602,
+      "days_tracked": 11.194427045804483
+    }
   },
   {
     "timestamp": 1760525973.6166809,
@@ -8304,7 +8964,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.638184802244396,
+      "days_tracked": 10.836535832040289
+    }
   },
   {
     "timestamp": 1760526158.740233,
@@ -8404,7 +9070,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -65.34354810546535,
+      "days_tracked": 10.857808526677115
+    }
   },
   {
     "timestamp": 1760528265.1852305,
@@ -8429,7 +9101,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -53.3728714242591,
+      "days_tracked": 10.857809122734599
+    }
   },
   {
     "timestamp": 1760555060.371892,
@@ -8529,7 +9207,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -22.685793755119928,
+      "days_tracked": 10.841324019652825
+    }
   },
   {
     "timestamp": 1760556898.0789013,
@@ -8579,7 +9263,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -30.13078186038612,
+      "days_tracked": 10.828642939778941
+    }
   },
   {
     "timestamp": 1760561129.7699225,
@@ -8629,7 +9319,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -28.429512222346244,
+      "days_tracked": 10.785975174757617
+    }
   },
   {
     "timestamp": 1760561912.4443903,
@@ -8654,7 +9350,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 69.16613497994008,
+      "days_tracked": 10.778165371760174
+    }
   },
   {
     "timestamp": 1760563938.4604232,
@@ -8679,7 +9381,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 23.074473770995144,
+      "days_tracked": 10.657095658848132
+    }
   },
   {
     "timestamp": 1760564550.122959,
@@ -8704,7 +9412,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 24.72551443321457,
+      "days_tracked": 10.748019846250061
+    }
   },
   {
     "timestamp": 1760565963.4642668,
@@ -8754,7 +9468,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 91.05994030072121,
+      "days_tracked": 10.691910558130454
+    }
   },
   {
     "timestamp": 1760569027.9695027,
@@ -8779,7 +9499,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -25.207275252854107,
+      "days_tracked": 10.696003495490661
+    }
   },
   {
     "timestamp": 1760570447.2078173,
@@ -8854,7 +9580,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "stop_loss"
+    "exit_reason": "stop_loss",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 22.81147956477148,
+      "days_tracked": 4.637471779201317
+    }
   },
   {
     "timestamp": 1761067208.6095476,
@@ -8904,7 +9636,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 20.605583016930535,
+      "days_tracked": 4.92717179318821
+    }
   },
   {
     "timestamp": 1761067472.1341429,
@@ -9004,7 +9742,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -34.85141577688757,
+      "days_tracked": 4.650815577255907
+    }
   },
   {
     "timestamp": 1761074176.9736218,
@@ -9079,7 +9823,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -34.80833716878165,
+      "days_tracked": 4.806590190678835
+    }
   },
   {
     "timestamp": 1761078033.2170372,
@@ -9104,7 +9854,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -41.46542643054479,
+      "days_tracked": 4.674264451328803
+    }
   },
   {
     "timestamp": 1761081003.82307,
@@ -9129,7 +9885,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -28.87227857863202,
+      "days_tracked": 4.770539636675406
+    }
   },
   {
     "timestamp": 1761086865.0957778,
@@ -9254,7 +10016,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 444.04142241088874,
+      "days_tracked": 4.632526216796703
+    }
   },
   {
     "timestamp": 1761119657.703112,
@@ -9279,7 +10047,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -24.972325592350085,
+      "days_tracked": 4.32315088595781
+    }
   },
   {
     "timestamp": 1761121904.3118002,
@@ -9304,7 +10078,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 22.30688810771746,
+      "days_tracked": 4.29713418274566
+    }
   },
   {
     "timestamp": 1761132188.197877,
@@ -9329,7 +10109,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -30.026517398557008,
+      "days_tracked": 4.178127600059465
+    }
   },
   {
     "timestamp": 1761138230.707126,
@@ -9354,7 +10140,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 21.24444665473112,
+      "days_tracked": 4.1082143234792685
+    }
   },
   {
     "timestamp": 1761139449.5656238,
@@ -9379,7 +10171,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 35.707037196050116,
+      "days_tracked": 4.0941079280580635
+    }
   },
   {
     "timestamp": 1761143555.147045,
@@ -9404,7 +10202,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 20.782957506232545,
+      "days_tracked": 4.046590474783271
+    }
   },
   {
     "timestamp": 1761160505.0520875,
@@ -9429,7 +10233,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -21.397734558666382,
+      "days_tracked": 3.850346596356895
+    }
   },
   {
     "timestamp": 1761165209.2486343,
@@ -9454,7 +10264,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -33.44572158365261,
+      "days_tracked": 3.7959139065720415
+    }
   },
   {
     "timestamp": 1761169104.8995805,
@@ -9479,7 +10295,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -28.41672602660609,
+      "days_tracked": 3.7508579975918486
+    }
   },
   {
     "timestamp": 1761175790.3247674,
@@ -9504,7 +10326,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 21.55382570723372,
+      "days_tracked": 3.673502480575332
+    }
   },
   {
     "timestamp": 1761208650.951354,
@@ -9529,7 +10357,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -26.116195640591517,
+      "days_tracked": 3.293157463520765
+    }
   },
   {
     "timestamp": 1761208715.3549824,
@@ -9554,7 +10388,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 24.211510068168256,
+      "days_tracked": 3.29243709138974
+    }
   },
   {
     "timestamp": 1761213449.8915856,
@@ -9579,7 +10419,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 22.892453678461084,
+      "days_tracked": 3.237639576326366
+    }
   },
   {
     "timestamp": 1761220988.778021,
@@ -9604,7 +10450,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -26.749487597774714,
+      "days_tracked": 3.150367520170079
+    }
   },
   {
     "timestamp": 1761227483.1151054,
@@ -9629,7 +10481,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 54.64571987284553,
+      "days_tracked": 3.075225487373493
+    }
   },
   {
     "timestamp": 1761251759.9890444,
@@ -9654,7 +10512,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -23.190921793623236,
+      "days_tracked": 2.794221333168723
+    }
   },
   {
     "timestamp": 1761253365.235583,
@@ -9679,7 +10543,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 38.7321726245601,
+      "days_tracked": 2.7756653431251093
+    }
   },
   {
     "timestamp": 1761254520.7071059,
@@ -9704,7 +10574,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -33.3589567858929,
+      "days_tracked": 2.762268886455783
+    }
   },
   {
     "timestamp": 1761295978.8509393,
@@ -9729,7 +10605,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -40.39154158382509,
+      "days_tracked": 2.282431858791797
+    }
   },
   {
     "timestamp": 1761296129.98667,
@@ -9754,7 +10636,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 41.27213935116757,
+      "days_tracked": 2.280705234521517
+    }
   },
   {
     "timestamp": 1761299219.8455842,
@@ -9779,7 +10667,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -31.01368445262189,
+      "days_tracked": 2.2449204680185626
+    }
   },
   {
     "timestamp": 1761300531.6839242,
@@ -9804,7 +10698,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 53.38276596125293,
+      "days_tracked": 2.2297612780553324
+    }
   },
   {
     "timestamp": 1761301459.918828,
@@ -9829,7 +10729,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "honeypot_rug_zero_liquidity"
+    "exit_reason": "honeypot_rug_zero_liquidity",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 16028.142518556364,
+      "days_tracked": 2.218995938058253
+    }
   },
   {
     "timestamp": 1761321370.3318257,
@@ -9854,7 +10760,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -29.24814601876178,
+      "days_tracked": 1.9885496321624077
+    }
   },
   {
     "timestamp": 1761321887.9480505,
@@ -9879,7 +10791,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -38.5229482118659,
+      "days_tracked": 1.9825627777891026
+    }
   },
   {
     "timestamp": 1761327335.2602198,
@@ -9904,7 +10822,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "honeypot_rug_zero_liquidity"
+    "exit_reason": "honeypot_rug_zero_liquidity",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 10.945222809816048,
+      "days_tracked": 1.9195166656181768
+    }
   },
   {
     "timestamp": 1761331149.9744458,
@@ -9929,7 +10853,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -35.634654896887604,
+      "days_tracked": 1.8753649032005557
+    }
   },
   {
     "timestamp": 1761386574.4427547,
@@ -9954,7 +10884,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "MAX_TAKE_PROFITS"
+    "exit_reason": "MAX_TAKE_PROFITS",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": 20.293775693974787,
+      "days_tracked": 1.2331339137421713
+    }
   },
   {
     "timestamp": 1761386804.3002462,
@@ -9979,7 +10915,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -37.29202205736502,
+      "days_tracked": 1.2312205728557375
+    }
   },
   {
     "timestamp": 1761391057.659177,
@@ -10004,7 +10946,13 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -22.221742546559717,
+      "days_tracked": 1.181991591376287
+    }
   },
   {
     "timestamp": 1761420728.2768314,
@@ -10029,6 +10977,74 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "major_drawdown"
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -35.786756261685795,
+      "days_tracked": 0.8385828350015261
+    }
+  },
+  {
+    "timestamp": 1761492679.5955696,
+    "token_address": "6mkvaWGEW3Zi6AQNJBSgqwqjCi72muANsqNJNHohpump",
+    "token_symbol": "DEPE",
+    "token_name": "Dead Pepe",
+    "entry_market_cap": 105679,
+    "entry_liquidity": 39405,
+    "social_score": 70,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -43.137236347807985,
+    "learning_roi": -43.137236347807985,
+    "max_roi": 0.14193926891813888,
+    "hours_held": 0.23436349696583217,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "Clear loss: -43.1%",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -43.137236347807985,
+      "days_tracked": 0.0058318238732991395
+    }
+  },
+  {
+    "timestamp": 1761493034.358155,
+    "token_address": "BDuWXaAcs8SguisXQWvdiDGDVNn7eR7Wxw5Q5KLgpump",
+    "token_symbol": "RICHY",
+    "token_name": "GhostofRichy",
+    "entry_market_cap": 198711,
+    "entry_liquidity": 54761,
+    "social_score": 70,
+    "chart_momentum": "unknown",
+    "conviction_score": 5,
+    "final_roi": -23.708803236861574,
+    "learning_roi": -23.708803236861574,
+    "max_roi": 17.662836984364226,
+    "hours_held": 0.33477270404497783,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": true,
+    "is_sustainable": false,
+    "sustainable_reason": "Clear loss: -23.7%",
+    "clear_failure": true,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "major_drawdown",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -23.708803236861574,
+      "days_tracked": 0.0017266969520736623
+    }
   }
 ]
