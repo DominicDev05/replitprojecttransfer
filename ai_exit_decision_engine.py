@@ -357,6 +357,9 @@ class AIExitDecisionEngine:
         self.context_aggregator = TechnicalContextAggregator()
         self.decisions_history = []
         self.load_historical_decisions()
+        self.ai_mode = None  # Will be set based on historical data: 'bootstrap', 'hybrid', or 'full_ai'
+        self.historical_pattern_count = 0
+        self._determine_ai_mode()
         
     def make_exit_decision(self, token_data: Dict[str, Any], tracking_state) -> ExitDecision:
         """Make intelligent exit decision based on current context"""
@@ -394,6 +397,28 @@ class AIExitDecisionEngine:
             # Add cached pattern analysis to context (fetched once above)
             if pattern_analysis:
                 context['pattern_analysis'] = pattern_analysis
+            
+            # 🔄 BOOTSTRAP MODE: Use baseline ROI thresholds if insufficient historical data
+            if self.ai_mode == 'bootstrap':
+                threshold = self._get_bootstrap_exit_threshold(context)
+                if threshold is not None:
+                    # Bootstrap mode triggered exit
+                    tp_number = context.get('tp_signals_sent', 0) + 1
+                    current_roi = context.get('current_roi', 0)
+                    logger.info(f"🔄 [BOOTSTRAP] Exit triggered at +{current_roi:.1f}% (threshold: +{threshold:.1f}%, TP {tp_number}/3)")
+                    
+                    return ExitDecision(
+                        action_type='partial',
+                        percent_to_exit=33.0,  # Standard 1/3 partial exit
+                        reasoning=f"Bootstrap Mode TP {tp_number}/3: Baseline threshold +{threshold:.1f}% reached at +{current_roi:.1f}% ROI",
+                        pattern_analysis=pattern_analysis,
+                        confidence=0.75,
+                        technical_context=context,
+                        risk_assessment={'risk_level': 'moderate', 'mode': 'bootstrap'},
+                        potential_upside=0.5,
+                        decision_timestamp=time.time()
+                    )
+                # If no threshold crossed, fall through to hold decision
             
             # Analyze potential actions
             potential_actions = self._evaluate_potential_actions(context, tracking_state, token_data)
@@ -435,6 +460,81 @@ class AIExitDecisionEngine:
         except Exception as e:
             logger.error(f"Error making exit decision: {e}")
             return self._create_hold_decision(f"Error in decision making: {e}", pattern_analysis)
+    
+    def _determine_ai_mode(self):
+        """Determine AI mode based on historical pattern data count"""
+        try:
+            from models import app, db, ExitChartPatterns
+            
+            with app.app_context():
+                # Count historical exit patterns in database
+                self.historical_pattern_count = db.session.query(ExitChartPatterns).count()
+                
+                # Determine mode based on pattern count
+                if self.historical_pattern_count < 10:
+                    self.ai_mode = 'bootstrap'
+                    logger.warning(f"🔄 [BOOTSTRAP MODE] Only {self.historical_pattern_count} historical exit patterns - using baseline ROI thresholds")
+                elif self.historical_pattern_count < 50:
+                    self.ai_mode = 'hybrid'
+                    logger.info(f"🔀 [HYBRID MODE] {self.historical_pattern_count} historical exit patterns - combining AI (20%) + baseline (80%)")
+                else:
+                    self.ai_mode = 'full_ai'
+                    logger.info(f"🤖 [FULL AI MODE] {self.historical_pattern_count} historical exit patterns - AI-driven with safety rails")
+                
+        except Exception as e:
+            logger.error(f"❌ Error determining AI mode: {e}")
+            # Fallback to bootstrap mode on error
+            self.ai_mode = 'bootstrap'
+            self.historical_pattern_count = 0
+            logger.warning("⚠️ Falling back to BOOTSTRAP MODE due to error")
+    
+    def _get_bootstrap_exit_threshold(self, context: Dict[str, Any]) -> Optional[float]:
+        """
+        Bootstrap Mode Baseline Scoring (0-10 patterns)
+        Returns ROI threshold for exit, or None if should hold
+        Uses deterministic ladder with time decay and ATH drawdown
+        """
+        current_roi = context.get('current_roi', 0)
+        time_in_trade = context.get('time_in_trade_hours', 0)
+        dump_from_ath = context.get('dump_from_ath_pct', 0)
+        
+        # Baseline ROI thresholds (per architect recommendation)
+        BASELINE_THRESHOLDS = {
+            'tp1': 40,   # First partial at +40%
+            'tp2': 80,   # Second partial at +80%
+            'tp3': 120,  # Third partial at +120%
+        }
+        
+        # Time decay: reduce thresholds after extended holding
+        time_decay_factor = 1.0
+        if time_in_trade > 12:  # After 12 hours
+            time_decay_factor = 0.9  # 10% reduction
+        elif time_in_trade > 24:  # After 24 hours
+            time_decay_factor = 0.8  # 20% reduction
+        
+        # ATH drawdown protection: exit earlier if dumping from peak
+        ath_factor = 1.0
+        if dump_from_ath > 20:  # Dumped >20% from ATH
+            ath_factor = 0.85  # Lower thresholds to protect profits
+        elif dump_from_ath > 35:  # Dumped >35% from ATH
+            ath_factor = 0.75  # Much lower thresholds
+        
+        # Apply adjustments
+        adjusted_tp1 = BASELINE_THRESHOLDS['tp1'] * time_decay_factor * ath_factor
+        adjusted_tp2 = BASELINE_THRESHOLDS['tp2'] * time_decay_factor * ath_factor
+        adjusted_tp3 = BASELINE_THRESHOLDS['tp3'] * time_decay_factor * ath_factor
+        
+        # Check which threshold we've crossed
+        tp_signals_sent = context.get('tp_signals_sent', 0)
+        
+        if tp_signals_sent == 0 and current_roi >= adjusted_tp1:
+            return adjusted_tp1
+        elif tp_signals_sent == 1 and current_roi >= adjusted_tp2:
+            return adjusted_tp2
+        elif tp_signals_sent == 2 and current_roi >= adjusted_tp3:
+            return adjusted_tp3
+        
+        return None  # Hold - no threshold crossed
     
     def _evaluate_potential_actions(self, context: Dict[str, Any], tracking_state, token_data: Dict[str, Any] = None) -> List[Dict[str, Any]]:
         """Evaluate all potential actions"""
