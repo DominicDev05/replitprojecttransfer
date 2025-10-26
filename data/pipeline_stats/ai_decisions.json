@@ -3148,5 +3148,19 @@
     "pattern_match_count": 344,
     "historical_win_rate": 0.3023255813953488,
     "datetime": "2025-10-26 15:39:33"
+  },
+  {
+    "token_name": "Elizo X402",
+    "token_address": "CwWzEcaVdsBwxu85Loonv2E33A27M4YgujBhUrHgpump",
+    "timestamp": 1761494380.8022265,
+    "ai_confidence": 57.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 129552.65765574489,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Elizo X402:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+    "pattern_match_count": 362,
+    "historical_win_rate": 0.287292817679558,
+    "datetime": "2025-10-26 15:59:40"
   }
 ]

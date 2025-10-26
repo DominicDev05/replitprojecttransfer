@@ -119,8 +119,18 @@
       "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Dead Pepe:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
       "market_cap": 105679.27814311636,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1761494380.9051297,
+      "token_name": "Elizo X402",
+      "token_address": "CwWzEcaVdsBwxu85Loonv2E33A27M4YgujBhUrHgpump",
+      "category": "DATA_COLLECTION",
+      "ai_confidence": 57.0,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Elizo X402:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
+      "market_cap": 129552.65765574489,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1761491833.4416027,
-  "total_signals": 12
+  "last_updated": 1761494380.9051359,
+  "total_signals": 13
 }

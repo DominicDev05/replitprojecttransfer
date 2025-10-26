@@ -6726,5 +6726,34 @@
         "reason": "5min volume spike 470.4x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "5AwvWtECP6mKzNwjgWKe16fejPw9g2biMYK6k9AYNZ8Z": {
+    "token_name": "Chill House",
+    "attempts": 1,
+    "last_attempt_time": 1761494370.5165455,
+    "first_attempt_time": 1761494370.5165455,
+    "last_rejection_reason": "5min volume spike 52.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1761494370.5165455,
+        "reason": "5min volume spike 52.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "EHTGTmqWHbTQVfHzJti9emwWAMZN9T55xjUoh5NpzTFH": {
+    "token_name": "Ferrari 499P",
+    "attempts": 4,
+    "last_attempt_time": 1761494374.3953633,
+    "first_attempt_time": 1761494374.3953633,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 57.2x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 57.2x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1761494374.3953633,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 57.2x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
   }
 }

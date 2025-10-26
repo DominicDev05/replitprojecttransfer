@@ -2674,17 +2674,18 @@
   },
   "2025-10-26": {
     "date": "2025-10-26",
-    "total_decisions": 3,
+    "total_decisions": 4,
     "high_confidence_bullish": 0,
-    "learning_signals": 3,
-    "avg_ai_confidence": 49.0,
-    "avg_conviction_score": 4.666666666666667,
-    "confidence_sum": 147.0,
-    "conviction_sum": 14,
+    "learning_signals": 4,
+    "avg_ai_confidence": 51.0,
+    "avg_conviction_score": 4.75,
+    "confidence_sum": 204.0,
+    "conviction_sum": 19,
     "tokens_processed": [
       "GhostofRichy",
       "Dead Pepe",
-      "aWs AI\u2728"
+      "aWs AI\u2728",
+      "Elizo X402"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

@@ -18674,5 +18674,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "CwWzEcaVdsBwxu85Loonv2E33A27M4YgujBhUrHgpump": {
+    "token_address": "CwWzEcaVdsBwxu85Loonv2E33A27M4YgujBhUrHgpump",
+    "token_name": "Elizo X402",
+    "token_symbol": "Elizo",
+    "signal_timestamp": "2025-10-26T15:59:40.885154",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "entry_price": 0.0001259,
+    "entry_market_cap": 129552.65765574489,
+    "entry_liquidity": 42565.1,
+    "entry_volume_24h": 335200.51,
+    "age_hours_at_signal": 1.7917899730555555,
+    "social_score_at_signal": 70,
+    "chart_pattern": "unknown",
+    "trend_direction": "unknown",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0001259,
+    "worst_price": 0.0001259,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

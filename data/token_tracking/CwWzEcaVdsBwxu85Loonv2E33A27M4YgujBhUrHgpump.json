@@ -1,0 +1,71 @@
+{
+  "address": "CwWzEcaVdsBwxu85Loonv2E33A27M4YgujBhUrHgpump",
+  "symbol": "Elizo",
+  "name": "Elizo X402",
+  "entry_time": 1761494384.0327523,
+  "entry_price": 0.0001259,
+  "entry_market_cap": 129552,
+  "entry_liquidity": 42565,
+  "chart_momentum": "unknown",
+  "social_strength": 70,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 57.0,
+  "status": "ACTIVE",
+  "monitoring_deadline": 1761753584.0327523,
+  "monitoring_session_id": "819fb925-301d-4384-9ad8-9bffe1b14fb5",
+  "monitoring_session_start_time": 1761494384.0327516,
+  "max_price_seen": 0.0001362,
+  "current_price": 0.0001362,
+  "last_price_update": 1761494419.2279494,
+  "ath_price": 0.0001362,
+  "ath_timestamp": 1761494419.227967,
+  "ath_market_cap": 136235,
+  "current_market_cap": 136235,
+  "max_market_cap": 136235,
+  "current_liquidity": 44270,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00033993,
+      "target_multiplier": 2.7,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.00056655,
+      "target_multiplier": 4.5,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.00090648,
+      "target_multiplier": 7.2,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 50.0,
+  "last_signal_time": 0,
+  "signals_sent": [],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": -2.802735581079412,
+  "stop_reason": null,
+  "stop_time": null,
+  "final_price": null,
+  "final_roi_pct": null,
+  "roi_history": [
+    {
+      "timestamp": 1761494384.766894,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1761494419.2279506,
+      "roi": -2.802735581079412
+    }
+  ]
+}

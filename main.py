@@ -314,8 +314,9 @@ def start_bot_with_lock():
         # Another worker already has the lock - don't start bot
         print("⏭️ Lock held by another worker - skipping bot start (prevents duplicates)")
 
-# Start bot with lock protection
-start_bot_with_lock()
+# DISABLED: Bot auto-start removed to prevent dual pipeline conflict
+# Only the deployment bot (start_full_system.sh) should run now
+# start_bot_with_lock()
 
 # Create a simple app object for gunicorn compatibility
 class SimpleApp:

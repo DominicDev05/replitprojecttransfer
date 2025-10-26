@@ -76,5 +76,21 @@
       "ai_confidence": 57.0,
       "signal_category": "LEARNING_SIGNAL"
     }
+  },
+  "2d8a3695ea2ea6c9": {
+    "timestamp": 1761494381.8555396,
+    "token_address": "CwWzEcaVdsBwxu85Loonv2E33A27M4YgujBhUrHgpump",
+    "token_name": "Elizo X402",
+    "signal_type": "buy",
+    "process_id": 563,
+    "content_hash": "2d8a3695ea2ea6c9",
+    "metadata": {
+      "token_name": "Elizo X402",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Elizo X402:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
+      "ai_confidence": 57.0,
+      "signal_category": "LEARNING_SIGNAL"
+    }
   }
 }
