@@ -1,0 +1,36 @@
+2025-10-27 18:01:55.65
+72b11472
+User
+2025-10-27 17:01:55,658 - chart_analyzer - INFO - Retrieved price history for 8qyQja263NG2NKMkdiv6KDpwWazJfXY9wSz15g7rpump: 4 data points
+2025-10-27 18:01:55.72
+72b11472
+User
+2025-10-27 17:01:55,721 - market_validator - INFO - ✅ Market validation PASSED for 8qyQja263NG2NKMkdiv6KDpwWazJfXY9wSz15g7rpump
+2025-10-27 18:01:56.52
+72b11472
+User
+2025-10-27 17:01:56,528 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8qyQja263NG2NKMkdiv6KDpwWazJfXY9wSz15g7rpump
+2025-10-27 18:01:56.52
+72b11472
+User
+2025-10-27 17:01:56,528 - chart_analyzer - INFO - Using cached price history for 8qyQja263NG2NKMkdiv6KDpwWazJfXY9wSz15g7rpump
+2025-10-27 18:02:01.98
+72b11472
+User
+2025-10-27 17:02:01,986 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=8qyQja263NG2NKMkdiv6KDpwWazJfXY9wSz15g7rpump decision=LEARNING_SIGNAL
+2025-10-27 18:02:01.99
+72b11472
+User
+📐 8qyQja263NG2NKMkdiv6KDpwWazJfXY9wSz15g7rpump
+2025-10-27 18:02:02.46
+72b11472
+User
+{"timestamp": "2025-10-27T17:02:02.467447", "event": "TELEGRAM_SEND", "token_address": "8qyQja263NG2NKMkdiv6KDpwWazJfXY9wSz15g7rpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 The Mode ($Mode)\n📐 8qyQja263NG2NKMkdiv6KDpwWazJfXY9wSz15g7rpump\n\n💎 Market Cap: $117K\n🕙 Created: 52 minutes ago\n📈 5min Vol: $10K\n💧 Liquidit", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1224, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761584522, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 The Mode ($Mode)\n📐 8qyQja263NG2NKMkdiv6KDpwWazJfXY9wSz15g7rpump\n\n💎 Market Cap: $117K\n🕙 Created: 52 minutes ago\n📈 5min Vol: $10K\n💧 Liquidity: $41K\n\n🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (45% confidence)\n\nWhy collecting data on The Mode:\n• Passes basic security checks (not a rug pull)\n• Has measurable social activity for tracking\n• Will help build historical pattern database\n• Borderline metrics make it perfect for learning\n\nNote: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 45%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium"}}}
+2025-10-27 18:30:09.86
+72b11472
+User
+>>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=8qyQja263NG2NKMkdiv6KDpwWazJfXY9wSz15g7rpump decision=LEARNING_SIGNAL
+2025-10-27 18:30:09.86
+72b11472
+User
+📐 8qyQja263NG2NKMkdiv6KDpwWazJfXY9wSz15g7rpump
