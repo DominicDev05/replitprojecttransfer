@@ -1,0 +1,54 @@
+# TASK: Full Data Flow Integrity Report & Token Simulation
+
+ReptidAgent, I need you to perform a complete end-to-end system audit and create a detailed report file named "data_flow_integrity_report.md".
+
+🎯 GOAL:
+Trace and document the full journey of one simulated token through the entire CoinCatcher pipeline — from discovery to learning — to identify exactly where the data flow breaks inside the deployed environment.
+
+🚀 STEPS TO EXECUTE:
+
+1. **Simulate a Perfect Token**
+   - Generate a mock token with ideal metrics (volume, liquidity, holders, dev wallet clean, etc.).
+   - Treat this as a "golden token" that should pass through every single stage of the system without being filtered out.
+
+2. **Flow Through Full Pipeline**
+   - Follow the token as it moves through:
+     1. Discovery stage  
+     2. Filtering stage  
+     3. Security checks  
+     4. Social verification  
+     5. AI decision stage (Buy / Skip)  
+     6. Database recording (PostgreSQL in production)  
+     7. Monitoring and signal tracking  
+     8. Take-Profit / Sell signal generation  
+     9. Learning and model feedback (AI evaluation)
+
+3. **Trace All Connections**
+   - Verify and log whether data successfully travels between:
+     - The AI module and the Database
+     - The Database and the Monitoring system
+     - The Monitoring system and the Learning system
+     - The Learning system and the Deployment process (Replit / VM)
+   - Note any missing or broken links ("dams" in the river).
+
+4. **Generate a Full Technical Protocol**
+   - Log timestamps, function names, and component states for every stage.
+   - Record any failures, exceptions, or dropped data packets.
+   - Include whether `db.create_all()` has executed successfully and whether all expected tables exist in production (`discovered_tokens`, `signal_history`, `exit_signals`, etc.).
+
+5. **Analyze and Summarize**
+   - At the end of the report, provide:
+     - A summary of which connections succeeded or failed.
+     - The exact location of the first "data dam" (bottleneck).
+     - Suggested fix actions for each failed connection.
+
+6. **Output**
+   - Save the complete log and report as a Markdown file:  
+     **/home/runner/data_flow_integrity_report.md**
+   - Confirm in logs:  
+     `✅ Data Flow Integrity Report successfully generated.`
+
+💡 PURPOSE:
+This test will act as a "boat down the river" simulation. If the token reaches the end (learning complete), the data flow is fully functional. If it gets blocked, we’ll have a detailed technical protocol identifying the exact failure point.
+
+Begin the task now.
