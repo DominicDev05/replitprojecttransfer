@@ -1,5 +1,26 @@
 # Solana Memecoin Discovery System
 
+## 🔥 CRITICAL FIX REQUIRED - October 27, 2025
+
+**DATABASE CONFIGURATION BUG IN PRODUCTION**
+
+Architect discovered production deployment writes to local SQLite instead of Postgres!
+
+**Root Cause:**
+- Production deployment missing DATABASE_URL secret
+- Flask-SQLAlchemy silently falls back to SQLite (instance/app.db)
+- All signals sent ✅, database writes succeed ✅, but Postgres tables empty ❌
+
+**Fix Steps:**
+1. Go to Deployments → Active Deployment → Secrets
+2. Add/Link DATABASE_URL secret (point to production Postgres)
+3. Redeploy bot
+4. Verify logs show: "✅ Database connected: [postgres connection]"
+
+**Safety Guard Added (models.py):**
+- Bot now FAILS FAST if DATABASE_URL missing or points to SQLite
+- Prevents silent SQLite fallback in future deployments
+
 ## Overview
 The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot designed to achieve positive ROI with 100%+ upside potential while minimizing losses over 50%. It employs historical pattern analysis, conviction score optimization, and advanced duplicate prevention to deliver reliable trading signals. The system prioritizes sustainable performance over fixed percentage targets, combining AI learning, enhanced filtering, and data-driven improvements. Its business vision is to provide reliable, high-yield trading opportunities in the volatile memecoin market, leveraging AI to mitigate risks and maximize returns for users.
 

@@ -13,12 +13,23 @@ db = SQLAlchemy(model_class=Base)
 
 # Create app for database context
 app = Flask(__name__)
-app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL")
+
+# 🔥 CRITICAL: Ensure DATABASE_URL is configured (prevent silent SQLite fallback)
+database_url = os.environ.get("DATABASE_URL")
+if not database_url:
+    raise RuntimeError("❌ CRITICAL: DATABASE_URL environment variable not set! Bot cannot start without database connection.")
+if database_url.startswith("sqlite"):
+    raise RuntimeError(f"❌ CRITICAL: DATABASE_URL points to SQLite ({database_url}). Production must use Postgres!")
+
+app.config["SQLALCHEMY_DATABASE_URI"] = database_url
 app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
     "pool_recycle": 300,
     "pool_pre_ping": True,
 }
 db.init_app(app)
+
+# Log database connection (without credentials) for debugging
+print(f"✅ Database connected: {database_url.split('@')[1] if '@' in database_url else 'local'}")
 
 class TokenRejection(db.Model):
     """
