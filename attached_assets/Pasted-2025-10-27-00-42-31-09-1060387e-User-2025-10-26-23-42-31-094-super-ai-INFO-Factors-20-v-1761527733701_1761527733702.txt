@@ -1,0 +1,104 @@
+2025-10-27 00:42:31.09
+1060387e
+User
+2025-10-26 23:42:31,094 - super_ai - INFO - Factors: +20% (viral social activity), +10% (good liquidity 35.9%), -10% (similar patterns failed 30%)...
+2025-10-27 00:42:33.03
+1060387e
+User
+2025-10-26 23:42:33,039 - __main__ - WARNING - Chart analysis failed for Just a Chill Ghost: 'chart_pattern'
+2025-10-27 00:42:36.09
+1060387e
+User
+2025-10-26 23:42:36,097 - super_ai - INFO - Factors: +20% (viral social activity), +10% (good liquidity 36.0%), -10% (similar patterns failed 30%)...
+2025-10-27 00:45:43.13
+1060387e
+User
+2025-10-26 23:45:43,133 - __main__ - WARNING - Chart analysis failed for TOBER: 'chart_pattern'
+2025-10-27 00:45:45.96
+1060387e
+User
+2025-10-26 23:45:45,966 - super_ai - INFO - Factors: +20% (viral social activity), +10% (good liquidity 37.6%), -10% (similar patterns failed 30%)...
+2025-10-27 00:46:22.83
+b87c3043
+User
+2025-10-26 23:46:22,831 - __main__ - WARNING - Chart analysis failed for TOBER: 'chart_pattern'
+2025-10-27 00:46:26.15
+b87c3043
+User
+2025-10-26 23:46:26,155 - super_ai - INFO - Factors: +20% (viral social activity), +10% (good liquidity 38.0%), -10% (similar patterns failed 30%)...
+2025-10-27 00:49:32.72
+b87c3043
+User
+2025-10-26 23:49:32,722 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Haunted House: Security verification failed - Risk score: -5, Factors: NO_LP_HOLDERS, LOW_HOLDER_COUNT_0, NO_LIQUIDITY
+2025-10-27 00:52:37.81
+b87c3043
+User
+2025-10-26 23:52:37,814 - __main__ - WARNING - Chart analysis failed for Just a Chill Ghost: 'chart_pattern'
+2025-10-27 00:52:41.78
+b87c3043
+User
+2025-10-26 23:52:41,782 - super_ai - INFO - Factors: +20% (viral social activity), +10% (good liquidity 32.7%), -10% (similar patterns failed 29%)...
+2025-10-27 00:52:44.30
+b87c3043
+User
+2025-10-26 23:52:44,309 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Midcurve: Security verification failed - Risk score: -5, Factors: NO_LP_HOLDERS, LOW_HOLDER_COUNT_0, NO_LIQUIDITY
+2025-10-27 01:11:04.26
+b87c3043
+User
+2025-10-27 00:11:04,268 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Troll67Guy: Security verification failed - Risk score: -5, Factors: NO_LP_HOLDERS, LOW_HOLDER_COUNT_1, NO_LIQUIDITY
+2025-10-27 01:17:11.55
+b87c3043
+User
+2025-10-27 00:17:11,554 - __main__ - WARNING - Chart analysis failed for TOBER: 'chart_pattern'
+2025-10-27 01:17:14.68
+b87c3043
+User
+2025-10-27 00:17:14,679 - super_ai - INFO - Factors: +20% (viral social activity), +10% (good liquidity 37.1%), -10% (similar patterns failed 30%)...
+2025-10-27 01:23:23.45
+b87c3043
+User
+2025-10-27 00:23:23,459 - __main__ - WARNING - Chart analysis failed for Just a Chill Ghost: 'chart_pattern'
+2025-10-27 01:26:30.42
+b87c3043
+User
+2025-10-27 00:26:30,422 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Troll67: Security verification failed - Risk score: -5, Factors: NO_LP_HOLDERS, LOW_HOLDER_COUNT_0, NO_LIQUIDITY
+2025-10-27 01:38:41.98
+b87c3043
+User
+2025-10-27 00:38:41,986 - __main__ - WARNING - Chart analysis failed for Sol402 Proxy: 'chart_pattern'
+2025-10-27 01:38:44.80
+b87c3043
+User
+2025-10-27 00:38:44,805 - super_ai - INFO - Factors: +12% (strong social presence), -10% (similar patterns failed 28%), -10% (minor security concerns)...
+2025-10-27 01:41:49.08
+b87c3043
+User
+2025-10-27 00:41:49,083 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Housed: Security verification failed - Risk score: -5, Factors: NO_LP_HOLDERS, LOW_HOLDER_COUNT_0, NO_LIQUIDITY
+2025-10-27 01:47:56.03
+b87c3043
+User
+2025-10-27 00:47:56,030 - __main__ - WARNING - Chart analysis failed for TOBER: 'chart_pattern'
+2025-10-27 01:47:58.74
+b87c3043
+User
+2025-10-27 00:47:58,745 - super_ai - INFO - Factors: +20% (viral social activity), +10% (good liquidity 34.5%), -10% (similar patterns failed 29%)...
+2025-10-27 02:00:08.47
+b87c3043
+User
+2025-10-27 01:00:08,473 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for : Security verification failed - Risk score: -5, Factors: NO_LP_HOLDERS, LOW_HOLDER_COUNT_0, NO_LIQUIDITY
+2025-10-27 02:03:11.93
+b87c3043
+User
+2025-10-27 01:03:11,936 - __main__ - WARNING - Chart analysis failed for Just a Chill Ghost: 'chart_pattern'
+2025-10-27 02:03:15.04
+b87c3043
+User
+2025-10-27 01:03:15,049 - super_ai - INFO - Factors: +20% (viral social activity), +10% (good liquidity 30.5%), -10% (similar patterns failed 29%)...
+2025-10-27 02:06:20.41
+b87c3043
+User
+2025-10-27 01:06:20,410 - __main__ - WARNING - Chart analysis failed for Lindy Coin : 'chart_pattern'
+2025-10-27 02:06:23.15
+b87c3043
+User
+2025-10-27 01:06:23,151 - super_ai - INFO - Factors: +12% (strong social presence), +10% (good liquidity 37.5%), -10% (similar patterns failed 29%)...

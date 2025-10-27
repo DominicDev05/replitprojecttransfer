@@ -508,11 +508,20 @@ class ChartAnalyzer:
             if not price_history:
                 logger.warning(f"No price history available for {token_address}")
                 return {
+                    'chart_pattern': 'unknown',
                     'trend_direction': 'neutral',
                     'lifecycle_stage': 'unknown',
                     'trend_score': 0,
+                    'volume_trend': 'unknown',
+                    'support_level': 0,
+                    'resistance_level': 0,
+                    'price_momentum': 0,
                     'indicators': {},
-                    'analysis_available': False
+                    'analysis_available': False,
+                    'peak_distance_pct': 0,
+                    'h1_change': 0,
+                    'h4_change': 0,
+                    'h24_change': 0
                 }
             
             # Calculate indicators
@@ -543,11 +552,20 @@ class ChartAnalyzer:
         except Exception as e:
             logger.error(f"Error in chart analysis for {token_address}: {e}")
             return {
+                'chart_pattern': 'unknown',
                 'trend_direction': 'neutral',
                 'lifecycle_stage': 'unknown',
                 'trend_score': 0,
+                'volume_trend': 'unknown',
+                'support_level': 0,
+                'resistance_level': 0,
+                'price_momentum': 0,
                 'indicators': {},
                 'analysis_available': False,
+                'peak_distance_pct': 0,
+                'h1_change': 0,
+                'h4_change': 0,
+                'h24_change': 0,
                 'error': str(e)
             }
     

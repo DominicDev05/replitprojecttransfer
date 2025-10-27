@@ -1,0 +1,84 @@
+2025-10-27 00:42:07.52
+1060387e
+User
+2025-10-26 23:42:07,527 - telegram_network_guard - INFO - ✅ Telegram Network Guard installed successfully
+2025-10-27 00:42:07.52
+1060387e
+User
+2025-10-26 23:42:07,527 - telegram_network_guard - INFO - 🚫 All unauthorized Telegram API calls will be blocked
+2025-10-27 00:42:07.52
+1060387e
+User
+2025-10-26 23:42:07,529 - telegram_interceptor - INFO - ✅ Telegram interceptor installed - will log ALL telegram sends
+2025-10-27 00:42:20.72
+1060387e
+User
+2025-10-26 23:42:20,724 - telegram_network_guard - INFO - 🛡️ Installing Telegram Network Guard...
+2025-10-27 00:42:20.72
+1060387e
+User
+2025-10-26 23:42:20,724 - telegram_network_guard - INFO - ✅ Telegram Network Guard installed successfully
+2025-10-27 00:42:20.72
+1060387e
+User
+2025-10-26 23:42:20,724 - telegram_network_guard - INFO - 🚫 All unauthorized Telegram API calls will be blocked
+2025-10-27 00:42:20.72
+1060387e
+User
+2025-10-26 23:42:20,725 - telegram_interceptor - INFO - ✅ Telegram interceptor installed - will log ALL telegram sends
+2025-10-27 00:45:59.97
+b87c3043
+User
+2025-10-26 23:45:59,970 - telegram_network_guard - INFO - 🛡️ Installing Telegram Network Guard...
+2025-10-27 00:45:59.97
+b87c3043
+User
+2025-10-26 23:45:59,970 - telegram_network_guard - INFO - ✅ Telegram Network Guard installed successfully
+2025-10-27 00:45:59.97
+b87c3043
+User
+2025-10-26 23:45:59,971 - telegram_network_guard - INFO - 🚫 All unauthorized Telegram API calls will be blocked
+2025-10-27 00:45:59.97
+b87c3043
+User
+2025-10-26 23:45:59,974 - telegram_interceptor - INFO - ✅ Telegram interceptor installed - will log ALL telegram sends
+2025-10-27 00:46:15.89
+b87c3043
+User
+2025-10-26 23:46:15,895 - telegram_network_guard - INFO - 🛡️ Installing Telegram Network Guard...
+2025-10-27 00:46:15.89
+b87c3043
+User
+2025-10-26 23:46:15,895 - telegram_network_guard - INFO - ✅ Telegram Network Guard installed successfully
+2025-10-27 00:46:15.89
+b87c3043
+User
+2025-10-26 23:46:15,895 - telegram_network_guard - INFO - 🚫 All unauthorized Telegram API calls will be blocked
+2025-10-27 00:46:15.89
+b87c3043
+User
+2025-10-26 23:46:15,896 - telegram_interceptor - INFO - ✅ Telegram interceptor installed - will log ALL telegram sends
+2025-10-27 01:00:03.04
+b87c3043
+User
+2025-10-27 00:00:03,039 - berlin_hourly_scheduler - INFO - 📡 Telegram response status: 200
+2025-10-27 01:00:03.04
+b87c3043
+User
+2025-10-27 00:00:03,041 - hourly_metrics_db - INFO - Logged Telegram send to audit: HOURLY_REPORT to -1002792384211 (success=True)
+2025-10-27 02:00:04.02
+b87c3043
+User
+2025-10-27 01:00:04,029 - berlin_hourly_scheduler - INFO - 📡 Telegram response status: 200
+2025-10-27 02:00:04.03
+b87c3043
+User
+2025-10-27 01:00:04,030 - hourly_metrics_db - INFO - Logged Telegram send to audit: HOURLY_REPORT to -1002792384211 (success=True)
+2025-10-27 02:06:25.61
+b87c3043
+User
+2025-10-27 01:06:25,617 - unified_sender - INFO - ✅ [UnifiedSender] Message sent successfully via Telegram API
+2025-10-27 02:06:27.35
+b87c3043
+User
+2025-10-27 01:06:27,356 - __main__ - INFO - 📤 Telegram signal sent for Lindy Coin

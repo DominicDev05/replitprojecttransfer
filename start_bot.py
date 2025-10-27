@@ -471,7 +471,7 @@ async def main():
                             
                             # Add chart data to token profile
                             token_data.update(chart_analysis)
-                            logger.info(f"✅ Chart analysis complete: {chart_analysis['trend_direction']} trend, {chart_analysis['chart_pattern']} pattern")
+                            logger.info(f"✅ Chart analysis complete: {chart_analysis.get('trend_direction', 'unknown')} trend, {chart_analysis.get('chart_pattern', 'unknown')} pattern")
                             
                         except Exception as e:
                             logger.warning(f"Chart analysis failed for {token_name}: {e}")
