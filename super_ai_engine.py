@@ -600,46 +600,67 @@ class SuperAIEngine:
             # Import here to avoid circular dependency
             from models import EntryChartPatterns
             
-            # Extract pattern data
+            # Get primary signal (bullish/bearish/neutral)
+            primary_signal = pattern_analysis.get('primary_signal', 'neutral')
+            
+            # Extract pattern data matching database schema
             entry_pattern = EntryChartPatterns(
+                # Token identification
                 token_address=token_data.get('address', ''),
-                signal_id=signal_id,
+                token_symbol=token_data.get('symbol', ''),
+                signal_timestamp=datetime.utcnow(),
+                signal_type=token_data.get('signal_type', 'LEARNING'),
                 
                 # Candlestick patterns
                 candlestick_pattern=pattern_analysis.get('primary_pattern', 'none'),
-                pattern_confidence=pattern_analysis.get('confidence', 0.5),
-                pattern_signal=pattern_analysis.get('primary_signal', 'neutral'),
+                candlestick_confidence=pattern_analysis.get('confidence', 0.5),
                 
-                # Fibonacci levels
-                fibonacci_level=pattern_analysis.get('fibonacci_level', 0.0),
-                is_bounce_zone=pattern_analysis.get('is_bounce_zone', False),
+                # Chart formations (if available)
+                chart_formation=pattern_analysis.get('chart_formation', None),
+                formation_signal=primary_signal,
+                formation_confidence=pattern_analysis.get('formation_confidence', 0.5),
                 
-                # Technical indicators (from token_data)
-                rsi_value=token_data.get('rsi', 50.0),
-                momentum_score=token_data.get('momentum_score', 0.5),
+                # Technical indicators
+                rsi=token_data.get('rsi', 50.0),
+                rsi_signal='oversold' if token_data.get('rsi', 50) < 30 else ('overbought' if token_data.get('rsi', 50) > 70 else 'neutral'),
                 trend_direction=token_data.get('trend_direction', 'neutral'),
+                trend_strength=token_data.get('trend_score', 0.5) / 100.0 if token_data.get('trend_score', 0) > 1 else token_data.get('trend_score', 0.5),
                 
-                # Support/resistance (if available)
+                # Support/Resistance levels
                 support_level=pattern_analysis.get('support_level', 0.0),
                 resistance_level=pattern_analysis.get('resistance_level', 0.0),
+                entry_position=pattern_analysis.get('entry_position', 'mid_range'),
+                distance_from_support_pct=pattern_analysis.get('distance_from_support_pct', 0.0),
+                distance_from_resistance_pct=pattern_analysis.get('distance_from_resistance_pct', 0.0),
                 
-                # Market context
-                entry_market_cap=token_data.get('market_cap', 0),
-                entry_liquidity=token_data.get('liquidity', 0),
-                entry_volume_24h=token_data.get('volume_24h', 0),
+                # Fibonacci levels
+                fibonacci_retracement=pattern_analysis.get('fibonacci_level', None),
+                at_fibonacci_level=pattern_analysis.get('is_bounce_zone', False),
                 
-                # Timestamp
-                created_at=datetime.utcnow()
+                # Volume analysis
+                volume_trend='increasing' if token_data.get('volume_5min', 0) > token_data.get('volume_24h', 0) / 288 else 'stable',
+                volume_breakout=token_data.get('volume_5min', 0) > token_data.get('volume_24h', 0) / 100,
+                
+                # Entry quality
+                entry_quality='GOOD' if primary_signal == 'bullish' else ('POOR' if primary_signal == 'bearish' else 'FAIR'),
+                overextended_signals=token_data.get('overextension_count', 0),
+                
+                # Outcome tracking (updated later by exit system)
+                final_roi=None,
+                max_roi=None,
+                was_profitable=None,
+                hit_target=None,
+                was_rug=None
             )
             
             db_session.add(entry_pattern)
             db_session.commit()
             
-            logger.info(f"✅ Saved entry pattern to database: {pattern_analysis.get('primary_pattern')} (signal_id={signal_id})")
+            logger.info(f"✅ Saved entry pattern to database: {pattern_analysis.get('primary_pattern')} ({primary_signal}, signal_id={signal_id})")
             return True
             
         except Exception as e:
-            logger.error(f"❌ Failed to save entry pattern to database: {e}")
+            logger.error(f"❌ Failed to save entry pattern to database: {e}", exc_info=True)
             db_session.rollback()
             return False
 

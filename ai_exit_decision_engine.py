@@ -1548,50 +1548,73 @@ class AIExitDecisionEngine:
             
             # Import here to avoid circular dependency
             from models import ExitChartPatterns
+            from datetime import datetime
             
-            # Extract pattern data
+            # Extract detected patterns
+            detected_patterns = pattern_analysis.get('detected_patterns', [])
+            primary_pattern = detected_patterns[0] if detected_patterns else {}
+            
+            # Get pattern signal (bearish_reversal, bullish_continuation, etc.)
+            pattern_signal = pattern_analysis.get('pattern_signal', 'neutral')
+            
+            # Extract pattern data matching database schema
             exit_pattern = ExitChartPatterns(
+                # Token identification
                 token_address=token_data.get('address', ''),
-                exit_signal_id=exit_signal_id,
-                
-                # Exit type and ROI
+                token_symbol=token_data.get('symbol', ''),
+                exit_timestamp=datetime.utcnow(),
                 exit_type=exit_type,
+                
+                # ROI context
                 roi_at_exit=roi_at_exit,
+                max_roi_before_exit=token_data.get('max_roi', roi_at_exit),
+                drawdown_from_peak=max(0, token_data.get('max_roi', roi_at_exit) - roi_at_exit),
                 
                 # Candlestick patterns
-                candlestick_pattern=pattern_analysis.get('detected_patterns', [{}])[0].get('pattern', 'none') if pattern_analysis.get('detected_patterns') else 'none',
-                pattern_confidence=pattern_analysis.get('exit_urgency_score', 0.5),
-                pattern_signal=pattern_analysis.get('pattern_signal', 'neutral'),
+                candlestick_pattern=primary_pattern.get('pattern', 'none') if primary_pattern else 'none',
+                candlestick_signal=pattern_signal,
+                candlestick_confidence=primary_pattern.get('confidence', 0.5) if primary_pattern else 0.5,
                 
-                # Exit urgency score
-                exit_urgency_score=pattern_analysis.get('exit_urgency_score', 0.5),
+                # Chart formations
+                chart_formation=pattern_analysis.get('chart_formation', None),
+                formation_signal=pattern_signal,
+                formation_confidence=pattern_analysis.get('exit_urgency_score', 0.5),
                 
-                # Technical indicators (from token_data)
-                rsi_value=token_data.get('rsi', 50.0),
-                momentum_score=token_data.get('momentum_score', 0.5),
+                # Technical indicators
+                rsi=token_data.get('rsi', 50.0),
+                rsi_signal='overbought' if token_data.get('rsi', 50) > 70 else ('oversold' if token_data.get('rsi', 50) < 30 else 'neutral'),
                 trend_direction=token_data.get('trend_direction', 'neutral'),
+                trend_strength=token_data.get('trend_score', 0.5) / 100.0 if token_data.get('trend_score', 0) > 1 else token_data.get('trend_score', 0.5),
+                momentum_score=token_data.get('momentum_score', 0.5),
                 
-                # Support/resistance
+                # Support/Resistance
+                support_level=pattern_analysis.get('support_level', 0.0),
                 resistance_level=pattern_analysis.get('resistance_level', 0.0),
-                resistance_broken=pattern_analysis.get('resistance_broken', False),
+                exit_position=pattern_analysis.get('exit_position', 'mid_range'),
                 
-                # Market context
-                market_cap_at_exit=token_data.get('market_cap', 0),
-                liquidity_at_exit=token_data.get('liquidity', 0),
-                volume_24h_at_exit=token_data.get('volume_24h', 0),
+                # Reversal signals
+                reversal_signals_count=len([p for p in detected_patterns if 'reversal' in p.get('pattern', '').lower()]),
+                reversal_risk=pattern_analysis.get('reversal_risk', 'low'),
+                multi_timeframe_reversal=pattern_analysis.get('multi_timeframe_reversal', False),
                 
-                # Timestamp
-                created_at=datetime.utcnow()
+                # Volume
+                volume_trend=pattern_analysis.get('volume_trend', 'stable'),
+                volume_spike=pattern_analysis.get('volume_spike', False),
+                
+                # AI exit reasoning
+                ai_exit_reasoning=pattern_analysis.get('ai_reasoning', 'Pattern-based exit decision')[:500],
+                ai_exit_confidence=pattern_analysis.get('exit_urgency_score', 0.5),
+                percent_exited=pattern_analysis.get('percent_exited', 100.0)
             )
             
             db_session.add(exit_pattern)
             db_session.commit()
             
-            logger.info(f"✅ Saved exit pattern to database: {pattern_analysis.get('pattern_signal')} (exit_signal_id={exit_signal_id}, ROI={roi_at_exit:.1f}%)")
+            logger.info(f"✅ Saved exit pattern to database: {pattern_signal} (exit_type={exit_type}, ROI={roi_at_exit:.1f}%)")
             return True
             
         except Exception as e:
-            logger.error(f"❌ Failed to save exit pattern to database: {e}")
+            logger.error(f"❌ Failed to save exit pattern to database: {e}", exc_info=True)
             db_session.rollback()
             return False
 
