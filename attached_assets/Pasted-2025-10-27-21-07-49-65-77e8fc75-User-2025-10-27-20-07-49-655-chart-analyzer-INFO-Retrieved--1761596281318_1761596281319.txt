@@ -1,0 +1,28 @@
+2025-10-27 21:07:49.65
+77e8fc75
+User
+2025-10-27 20:07:49,655 - chart_analyzer - INFO - Retrieved price history for Z6RHtkv5xrhpHwswaHSP6W1GQkhgqH3fAcA4NHforma: 4 data points
+2025-10-27 21:07:49.70
+77e8fc75
+User
+2025-10-27 20:07:49,704 - market_validator - INFO - ✅ Market validation PASSED for Z6RHtkv5xrhpHwswaHSP6W1GQkhgqH3fAcA4NHforma
+2025-10-27 21:07:50.56
+77e8fc75
+User
+2025-10-27 20:07:50,563 - chart_analyzer - INFO - 🔍 Starting chart analysis for Z6RHtkv5xrhpHwswaHSP6W1GQkhgqH3fAcA4NHforma
+2025-10-27 21:07:50.56
+77e8fc75
+User
+2025-10-27 20:07:50,564 - chart_analyzer - INFO - Using cached price history for Z6RHtkv5xrhpHwswaHSP6W1GQkhgqH3fAcA4NHforma
+2025-10-27 21:07:56.06
+77e8fc75
+User
+2025-10-27 20:07:56,059 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=Z6RHtkv5xrhpHwswaHSP6W1GQkhgqH3fAcA4NHforma decision=LEARNING_SIGNAL
+2025-10-27 21:07:56.06
+77e8fc75
+User
+📐 Z6RHtkv5xrhpHwswaHSP6W1GQkhgqH3fAcA4NHforma
+2025-10-27 21:07:56.52
+77e8fc75
+User
+{"timestamp": "2025-10-27T20:07:56.520255", "event": "TELEGRAM_SEND", "token_address": "Z6RHtkv5xrhpHwswaHSP6W1GQkhgqH3fAcA4NHforma", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Forma Robotics ($FORMA)\n📐 Z6RHtkv5xrhpHwswaHSP6W1GQkhgqH3fAcA4NHforma\n\n💎 Market Cap: $118K\n🕙 Created: 28 minutes ago\n📈 5min Vol: $12K\n💧 Li", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1234, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761595676, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Forma Robotics ($FORMA)\n📐 Z6RHtkv5xrhpHwswaHSP6W1GQkhgqH3fAcA4NHforma\n\n💎 Market Cap: $118K\n🕙 Created: 28 minutes ago\n📈 5min Vol: $12K\n💧 Liquidity: $38K\n\n🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (45% confidence)\n\nWhy collecting data on Forma Robotics:\n• Passes basic security checks (not a rug pull)\n• Has measurable social activity for tracking\n• Will help build historical pattern database\n• Borderline metrics make it perfect for learning\n\nNote: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 45%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 79, "length": 6, "type": "cashtag"}]}}}
