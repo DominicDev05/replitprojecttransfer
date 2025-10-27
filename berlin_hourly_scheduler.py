@@ -343,7 +343,7 @@ Report Time: {hour_slot.strftime('%H:%M')} Berlin
         metrics_db.increment_counter('ai_analyzed', 1)
         if signal_type in ['SNIPER', 'HIGH_CONVICTION', 'EARLY_ENTRY']:
             metrics_db.increment_counter('buy_signals', 1)
-        elif signal_type == 'LEARNING':
+        elif signal_type in ['LEARNING', 'DATA_COLLECTION']:
             metrics_db.increment_counter('learning_signals', 1)
     
     def log_signal_sent(self):
