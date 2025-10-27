@@ -1,0 +1,36 @@
+2025-10-27 17:30:10.17
+8ad782ea
+User
+2025-10-27 16:30:10,171 - chart_analyzer - INFO - Retrieved price history for 7fGUtRkdwguRAmwcs1MHGFbYBdsWFD8ctjbHPwHzpump: 4 data points
+2025-10-27 17:30:10.21
+8ad782ea
+User
+2025-10-27 16:30:10,212 - market_validator - INFO - ✅ Market validation PASSED for 7fGUtRkdwguRAmwcs1MHGFbYBdsWFD8ctjbHPwHzpump
+2025-10-27 17:30:10.89
+8ad782ea
+User
+2025-10-27 16:30:10,899 - chart_analyzer - INFO - 🔍 Starting chart analysis for 7fGUtRkdwguRAmwcs1MHGFbYBdsWFD8ctjbHPwHzpump
+2025-10-27 17:30:10.90
+8ad782ea
+User
+2025-10-27 16:30:10,899 - chart_analyzer - INFO - Using cached price history for 7fGUtRkdwguRAmwcs1MHGFbYBdsWFD8ctjbHPwHzpump
+2025-10-27 17:30:16.32
+8ad782ea
+User
+2025-10-27 16:30:16,329 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=7fGUtRkdwguRAmwcs1MHGFbYBdsWFD8ctjbHPwHzpump decision=LEARNING_SIGNAL
+2025-10-27 17:30:16.33
+8ad782ea
+User
+📐 7fGUtRkdwguRAmwcs1MHGFbYBdsWFD8ctjbHPwHzpump
+2025-10-27 17:30:16.77
+8ad782ea
+User
+{"timestamp": "2025-10-27T16:30:16.778660", "event": "TELEGRAM_SEND", "token_address": "7fGUtRkdwguRAmwcs1MHGFbYBdsWFD8ctjbHPwHzpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Haunted Chill House ($HCH)\n📐 7fGUtRkdwguRAmwcs1MHGFbYBdsWFD8ctjbHPwHzpump\n\n💎 Market Cap: $184K\n🕙 Created: 21 minutes ago\n📈 5min Vol: $20K\n", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1221, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761582616, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Haunted Chill House ($HCH)\n📐 7fGUtRkdwguRAmwcs1MHGFbYBdsWFD8ctjbHPwHzpump\n\n💎 Market Cap: $184K\n🕙 Created: 21 minutes ago\n📈 5min Vol: $20K\n💧 Liquidity: $53K\n\n🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (35% confidence)\n\nWhy collecting data on Haunted Chill House:\n• Passes basic security checks (not a rug pull)\n• Has measurable social activity for tracking\n• Will help build historical pattern database\n• Borderline metrics make it perfect for learning\n\nNote: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 35%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 84, "length": 4, "type": "cashtag"}]}}}
+2025-10-27 17:36:40.13
+8ad782ea
+User
+>>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=7fGUtRkdwguRAmwcs1MHGFbYBdsWFD8ctjbHPwHzpump decision=LEARNING_SIGNAL
+2025-10-27 17:36:40.13
+8ad782ea
+User
+📐 7fGUtRkdwguRAmwcs1MHGFbYBdsWFD8ctjbHPwHzpump

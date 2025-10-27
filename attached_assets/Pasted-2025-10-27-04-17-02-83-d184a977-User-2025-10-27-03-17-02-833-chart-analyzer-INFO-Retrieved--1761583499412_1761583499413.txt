@@ -1,0 +1,44 @@
+2025-10-27 04:17:02.83
+d184a977
+User
+2025-10-27 03:17:02,833 - chart_analyzer - INFO - Retrieved price history for GLsuNSkEAwKPFDCEGoHkceNbHCqu981rCwhS3VXcpump: 4 data points
+2025-10-27 17:36:26.26
+8ad782ea
+User
+2025-10-27 16:36:26,269 - chart_analyzer - INFO - 🔍 Starting chart analysis for GLsuNSkEAwKPFDCEGoHkceNbHCqu981rCwhS3VXcpump
+2025-10-27 17:36:26.75
+8ad782ea
+User
+2025-10-27 16:36:26,750 - chart_analyzer - INFO - Retrieved price history for GLsuNSkEAwKPFDCEGoHkceNbHCqu981rCwhS3VXcpump: 4 data points
+2025-10-27 17:36:26.81
+8ad782ea
+User
+2025-10-27 16:36:26,814 - market_validator - INFO - ✅ Market validation PASSED for GLsuNSkEAwKPFDCEGoHkceNbHCqu981rCwhS3VXcpump
+2025-10-27 17:36:27.69
+8ad782ea
+User
+2025-10-27 16:36:27,698 - chart_analyzer - INFO - 🔍 Starting chart analysis for GLsuNSkEAwKPFDCEGoHkceNbHCqu981rCwhS3VXcpump
+2025-10-27 17:36:27.69
+8ad782ea
+User
+2025-10-27 16:36:27,698 - chart_analyzer - INFO - Using cached price history for GLsuNSkEAwKPFDCEGoHkceNbHCqu981rCwhS3VXcpump
+2025-10-27 17:36:31.50
+8ad782ea
+User
+2025-10-27 16:36:31,504 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=GLsuNSkEAwKPFDCEGoHkceNbHCqu981rCwhS3VXcpump decision=LEARNING_SIGNAL
+2025-10-27 17:36:31.50
+8ad782ea
+User
+📐 GLsuNSkEAwKPFDCEGoHkceNbHCqu981rCwhS3VXcpump
+2025-10-27 17:36:31.99
+8ad782ea
+User
+{"timestamp": "2025-10-27T16:36:31.996974", "event": "TELEGRAM_SEND", "token_address": "GLsuNSkEAwKPFDCEGoHkceNbHCqu981rCwhS3VXcpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 OpenPoly ($OP)\n📐 GLsuNSkEAwKPFDCEGoHkceNbHCqu981rCwhS3VXcpump\n\n💎 Market Cap: $134K\n🕙 Created: 22 hours ago\n📈 5min Vol: $6K\n💧 Liquidity: $4", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1222, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761582991, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 OpenPoly ($OP)\n📐 GLsuNSkEAwKPFDCEGoHkceNbHCqu981rCwhS3VXcpump\n\n💎 Market Cap: $134K\n🕙 Created: 22 hours ago\n📈 5min Vol: $6K\n💧 Liquidity: $45K\n\n🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (50% confidence)\n\nWhy collecting data on OpenPoly:\n• Passes basic security checks (not a rug pull)\n• Has measurable social activity for tracking\n• Will help build historical pattern database\n• Borderline metrics make it perfect for learning\n\nNote: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 50%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 73, "length": 3, "type": "cashtag"}]}}}
+2025-10-27 17:36:40.13
+8ad782ea
+User
+>>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=GLsuNSkEAwKPFDCEGoHkceNbHCqu981rCwhS3VXcpump decision=LEARNING_SIGNAL
+2025-10-27 17:36:40.13
+8ad782ea
+User
+📐 GLsuNSkEAwKPFDCEGoHkceNbHCqu981rCwhS3VXcpump
