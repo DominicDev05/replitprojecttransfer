@@ -91,6 +91,8 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
             return True
         except Exception as e:
             logger.error(f"❌ [DATABASE] Failed to record signal: {e}")
+            logger.error(f"❌ [DATABASE] Exception type: {type(e).__name__}")
+            logger.error(f"❌ [DATABASE] Full error: {str(e)}", exc_info=True)
             try:
                 db.session.rollback()
                 logger.warning(f"⚠️ [DATABASE] Session rolled back after signal recording error")
@@ -159,6 +161,8 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
             return True
         except Exception as e:
             logger.error(f"❌ [DATABASE] Failed to record exit signal: {e}")
+            logger.error(f"❌ [DATABASE] Exception type: {type(e).__name__}")
+            logger.error(f"❌ [DATABASE] Full error: {str(e)}", exc_info=True)
             try:
                 db.session.rollback()
                 logger.warning(f"⚠️ [DATABASE] Session rolled back after exit signal recording error")

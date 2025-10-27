@@ -128,9 +128,19 @@ from berlin_hourly_scheduler import berlin_scheduler
 async def main():
     """Main bot loop"""
     # 🔥 CRITICAL FIX: Push Flask app context for database operations
-    from models import app
+    from models import app, db
     app.app_context().push()
     logger.info("✅ Flask app context initialized for database operations")
+    
+    # 🔥 CRITICAL FIX: Bootstrap database schema (create tables if missing)
+    # This ensures discovered_tokens, signal_history, exit_signals tables exist
+    try:
+        db.create_all()
+        logger.info("✅ Database schema verified/created - all tables ready")
+    except Exception as schema_error:
+        logger.critical(f"❌ FATAL: Cannot create database schema: {schema_error}")
+        logger.critical("🛑 Bot cannot start without database tables - exiting")
+        raise SystemExit(1)
     
     logger.info("🚀 Starting Solana Token Discovery Bot")
     logger.info("📊 Token tracking system has been reset - tracking new tokens only")

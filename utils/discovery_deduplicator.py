@@ -101,6 +101,8 @@ def mark_token_discovered(
             
     except Exception as e:
         logger.error(f"❌ Error marking token {token_address[:8]}... as discovered: {e}")
+        logger.error(f"❌ Exception type: {type(e).__name__}")
+        logger.error(f"❌ Full error: {str(e)}", exc_info=True)
         try:
             db.session.rollback()
         except:
@@ -151,6 +153,8 @@ def update_token_signal_sent(
             
     except Exception as e:
         logger.error(f"❌ Error updating discovered token {token_address[:8]}...: {e}")
+        logger.error(f"❌ Exception type: {type(e).__name__}")
+        logger.error(f"❌ Full error: {str(e)}", exc_info=True)
         try:
             db.session.rollback()
         except:
