@@ -752,13 +752,6 @@ async def main():
                                         mark_signal_sent(token_address)
                                     except Exception as e:
                                         logger.warning(f"Failed to mark signal as sent: {e}")
-                                    
-                                    # Update discovered_tokens table to mark signal was sent
-                                    try:
-                                        from utils.discovery_deduplicator import update_token_signal_sent
-                                        update_token_signal_sent(token_address, signal_type)
-                                    except Exception as e:
-                                        logger.warning(f"Failed to update discovered token signal status: {e}")
                                 
                                 if telegram_success:
                                     logger.info(f"📤 Telegram signal sent for {token_name}")
@@ -810,7 +803,14 @@ async def main():
                                             except Exception as e:
                                                 logger.warning(f"Failed to update monitoring session in discovered_tokens: {e}")
                                         else:
-                                            logger.warning(f"⚠️ Failed to start monitoring for {token_name}")
+                                            logger.error(f"🚨 CRITICAL: Failed to start monitoring for {token_name} - Check for historical exits or database errors!")
+                                            logger.error(f"🚨 Signal was sent but monitoring never started - This is a BUG that needs investigation")
+                                            # Still update discovered_tokens to mark signal was sent (without monitoring)
+                                            try:
+                                                from utils.discovery_deduplicator import update_token_signal_sent
+                                                update_token_signal_sent(token_address, signal_type, None)
+                                            except Exception as e:
+                                                logger.warning(f"Failed to update discovered token: {e}")
                                     
                                     except Exception as monitor_error:
                                         logger.error(f"❌ Error starting token monitoring for {token_name}: {monitor_error}")

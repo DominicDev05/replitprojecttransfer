@@ -1,0 +1,136 @@
+2025-10-27 10:28:47.97
+d184a977
+User
+2025-10-27 09:28:47,969 - chart_analyzer - INFO - 🔍 Starting chart analysis for GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump
+2025-10-27 10:28:48.40
+d184a977
+User
+2025-10-27 09:28:48,404 - chart_analyzer - INFO - Retrieved price history for GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump: 4 data points
+2025-10-27 11:56:35.04
+939e35f4
+User
+2025-10-27 10:56:35,044 - __main__ - INFO - 💾 Saved Autonoma Network (GNp2Vzrf...) to memory to prevent reprocessing
+2025-10-27 11:56:35.15
+939e35f4
+User
+2025-10-27 10:56:35,159 - chart_analyzer - INFO - 🔍 Starting chart analysis for GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump
+2025-10-27 11:56:35.58
+939e35f4
+User
+2025-10-27 10:56:35,587 - chart_analyzer - INFO - Retrieved price history for GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump: 4 data points
+2025-10-27 11:56:35.63
+939e35f4
+User
+2025-10-27 10:56:35,633 - market_validator - INFO - ✅ Market validation PASSED for GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump
+2025-10-27 11:56:35.63
+939e35f4
+User
+2025-10-27 10:56:35,634 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for GNp2Vzrf...
+2025-10-27 11:56:35.92
+939e35f4
+User
+2025-10-27 10:56:35,922 - graduated_security_scoring - INFO - 📊 Calculating risk score for GNp2Vzrf...
+2025-10-27 11:56:35.92
+939e35f4
+User
+2025-10-27 10:56:35,922 - fixed_security_verification - INFO - 📊 Risk Scoring: GNp2Vzrf - Risk Score: -3, Pass to AI: True
+2025-10-27 11:56:36.22
+939e35f4
+User
+2025-10-27 10:56:36,224 - chart_analyzer - INFO - 🔍 Starting chart analysis for GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump
+2025-10-27 11:56:36.22
+939e35f4
+User
+2025-10-27 10:56:36,224 - chart_analyzer - INFO - Using cached price history for GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump
+2025-10-27 11:56:40.22
+939e35f4
+User
+2025-10-27 10:56:40,227 - utils.discovery_deduplicator - INFO - ✅ Marked token ATNM (GNp2Vzrf...) as discovered at MC $123,183
+2025-10-27 11:56:40.60
+939e35f4
+User
+2025-10-27 10:56:40,605 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump decision=LEARNING_SIGNAL
+2025-10-27 11:56:40.67
+939e35f4
+User
+📐 GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump
+2025-10-27 11:56:41.15
+939e35f4
+User
+{"timestamp": "2025-10-27T10:56:41.154398", "event": "TELEGRAM_SEND", "token_address": "GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Autonoma Network ($ATNM)\n📐 GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump\n\n💎 Market Cap: $123K\n🕙 Created: 3 hours ago\n📈 5min Vol: $7K\n💧 Liqu", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1212, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761562601, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Autonoma Network ($ATNM)\n📐 GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump\n\n💎 Market Cap: $123K\n🕙 Created: 3 hours ago\n📈 5min Vol: $7K\n💧 Liquidity: $43K\n\n🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (52% confidence)\n\nWhy collecting data on Autonoma Network:\n• Passes basic security checks (not a rug pull)\n• Has measurable social activity for tracking\n• Will help build historical pattern database\n• Borderline metrics make it perfect for learning\n\nNote: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 52%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 81, "length": 5, "type": "cashtag"}]}}}
+2025-10-27 11:56:41.42
+939e35f4
+User
+2025-10-27 10:56:41,425 - unified_sender - INFO - ✅ [UnifiedSender] BACKUP tracking updated: buy for GNp2Vzrf...
+2025-10-27 11:56:42.91
+939e35f4
+User
+2025-10-27 10:56:42,915 - utils.discovery_deduplicator - INFO - ✅ Updated discovered token GNp2Vzrf... - signal_type=LEARNING, monitoring=False
+2025-10-27 12:00:00.39
+939e35f4
+User
+2025-10-27 11:00:00,397 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: GNp2Vzrf5V... sent 198s ago
+2025-10-27 12:03:02.35
+939e35f4
+User
+2025-10-27 11:03:02,358 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: GNp2Vzrf5V... sent 380s ago
+2025-10-27 12:06:06.28
+939e35f4
+User
+2025-10-27 11:06:06,288 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: GNp2Vzrf5V... sent 564s ago
+2025-10-27 12:09:13.41
+939e35f4
+User
+2025-10-27 11:09:13,414 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: GNp2Vzrf5V... sent 751s ago
+2025-10-27 12:12:15.06
+939e35f4
+User
+2025-10-27 11:12:15,059 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: GNp2Vzrf5V... sent 932s ago
+2025-10-27 12:15:16.79
+939e35f4
+User
+2025-10-27 11:15:16,792 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: GNp2Vzrf5V... sent 1114s ago
+2025-10-27 12:18:18.47
+939e35f4
+User
+2025-10-27 11:18:18,472 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: GNp2Vzrf5V... sent 1296s ago
+2025-10-27 12:21:23.08
+939e35f4
+User
+2025-10-27 11:21:23,083 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: GNp2Vzrf5V... sent 1480s ago
+2025-10-27 12:24:25.17
+939e35f4
+User
+2025-10-27 11:24:25,173 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: GNp2Vzrf5V... sent 1663s ago
+2025-10-27 12:27:26.96
+939e35f4
+User
+2025-10-27 11:27:26,969 - __main__ - INFO - 💾 Saved Autonoma Network (GNp2Vzrf...) to memory to prevent reprocessing
+2025-10-27 12:27:27.07
+939e35f4
+User
+2025-10-27 11:27:27,072 - chart_analyzer - INFO - 🔍 Starting chart analysis for GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump
+2025-10-27 12:27:27.54
+939e35f4
+User
+2025-10-27 11:27:27,546 - chart_analyzer - INFO - Retrieved price history for GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump: 4 data points
+2025-10-27 12:27:27.61
+939e35f4
+User
+2025-10-27 11:27:27,614 - market_validator - INFO - ✅ Market validation PASSED for GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump
+2025-10-27 12:27:27.61
+939e35f4
+User
+2025-10-27 11:27:27,614 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for GNp2Vzrf...
+2025-10-27 12:27:27.89
+939e35f4
+User
+2025-10-27 11:27:27,899 - graduated_security_scoring - INFO - 📊 Calculating risk score for GNp2Vzrf...
+2025-10-27 12:27:27.90
+939e35f4
+User
+2025-10-27 11:27:27,899 - fixed_security_verification - INFO - 📊 Risk Scoring: GNp2Vzrf - Risk Score: -3, Pass to AI: True
+2025-10-27 12:27:28.19
+939e35f4
+User
+2025-10-27 11:27:28,196 - chart_analyzer - INFO - 🔍 Starting chart analysis for GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump

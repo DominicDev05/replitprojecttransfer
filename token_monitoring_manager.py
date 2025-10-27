@@ -1072,11 +1072,15 @@ class TokenMonitoringManager:
                 return True  # Return success since it's already monitored
             
             # 🛡️ HISTORICAL EXIT CHECK: Check if token was already exited in ANY prior session
+            # EXCEPTION: Allow LEARNING signals to re-monitor for data collection
             should_stop, stop_reason = check_monitoring_should_stop(address)
-            if should_stop:
+            if should_stop and signal_type != "LEARNING":
                 logger.warning(f"🚫 HISTORICAL EXIT FOUND: {symbol} ({address[:8]}...) already exited in prior session - reason: {stop_reason}")
                 logger.warning(f"⚠️ BLOCKING new monitoring session to prevent duplicate signals")
                 return False  # Block monitoring - token already exited
+            elif should_stop and signal_type == "LEARNING":
+                logger.info(f"📚 LEARNING SIGNAL: Allowing re-monitoring of {symbol} despite historical exit - Data collection purpose")
+                logger.info(f"🔄 Previous exit reason: {stop_reason} - Will collect new performance data")
             
             # Generate session ID for this monitoring session (prevents stale signal checks)
             session_id = str(uuid.uuid4())

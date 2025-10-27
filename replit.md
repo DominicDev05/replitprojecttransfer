@@ -3,6 +3,28 @@
 ## Overview
 The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot designed to achieve positive ROI with 100%+ upside potential while minimizing losses over 50%. It employs historical pattern analysis, conviction score optimization, and advanced duplicate prevention to deliver reliable trading signals. The system prioritizes sustainable performance over fixed percentage targets, combining AI learning, enhanced filtering, and data-driven improvements. Its business vision is to provide reliable, high-yield trading opportunities in the volatile memecoin market, leveraging AI to mitigate risks and maximize returns for users.
 
+## Recent Changes (October 27, 2025)
+
+**MONITORING STARTUP BUG FIX - CRITICAL** 🔧
+Fixed critical bug where LEARNING signals failed to start monitoring after being sent.
+
+**Root Cause:**
+- Historical exit check was blocking ALL re-monitoring attempts, including LEARNING signals
+- Discovery deduplicator was updated BEFORE monitoring started, causing "monitoring=False" logs
+- Error logging was insufficient (WARNING instead of ERROR)
+
+**Fixes Applied:**
+1. **LEARNING Signal Exception**: LEARNING signals can now re-monitor tokens for data collection even if historical exits exist
+2. **Discovery Update Timing**: Moved discovery_deduplicator update to AFTER monitoring starts successfully
+3. **Enhanced Error Logging**: Changed from WARNING to ERROR when monitoring fails to start
+4. **Explicit Fallback**: Still updates discovery table even if monitoring fails (prevents silent failures)
+
+**Impact:**
+- ✅ LEARNING signals now properly tracked for AI pattern learning
+- ✅ Historical data collection works even for previously-exited tokens
+- ✅ Monitoring failures are now loudly logged for immediate detection
+- ✅ Fixes "signal sent but no TP/SELL" issue
+
 ## Recent Changes (October 26, 2025)
 
 **AUTOMATIC DEPLOYMENT STARTUP - CONFIGURED** ✅
