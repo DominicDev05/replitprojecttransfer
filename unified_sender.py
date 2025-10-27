@@ -1070,7 +1070,7 @@ class TelegramSignalService:
         signal_type = token_data.get('signal_type', 'UNKNOWN')
         
         # Different thresholds for different purposes
-        if signal_category == 'DATA_COLLECTION' or signal_type == 'LEARNING':
+        if signal_category == 'DATA_COLLECTION' or signal_category == 'LEARNING_SIGNAL' or signal_type == 'LEARNING':
             # LEARNING signals designed for 30-59% confidence range
             min_confidence = 30
             if ai_confidence < min_confidence:
