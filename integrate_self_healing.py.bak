@@ -118,9 +118,8 @@ def update_ultimate_pipeline():
             except Exception as e:
                 self.logger.error(f"Error in self-healing task: {e}")
                 await asyncio.sleep(300)  # Wait 5 minutes on error
-        
-    async def start_pipeline(self):"""
     
+    # Pattern matching for code generation
     if "async def start_self_healing" not in content:
         content = content.replace(start_pipeline_pattern, start_healing_method)
         
