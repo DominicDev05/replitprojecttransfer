@@ -1,0 +1,28 @@
+2025-10-27 20:03:40.49
+15778df5
+User
+2025-10-27 19:03:40,490 - chart_analyzer - INFO - Retrieved price history for ENijruGs4GNAcSH15wpiF3DBZpxex7aWjQ8toLSipump: 4 data points
+2025-10-27 20:03:40.54
+15778df5
+User
+2025-10-27 19:03:40,546 - market_validator - INFO - ✅ Market validation PASSED for ENijruGs4GNAcSH15wpiF3DBZpxex7aWjQ8toLSipump
+2025-10-27 20:03:41.43
+15778df5
+User
+2025-10-27 19:03:41,431 - chart_analyzer - INFO - 🔍 Starting chart analysis for ENijruGs4GNAcSH15wpiF3DBZpxex7aWjQ8toLSipump
+2025-10-27 20:03:41.43
+15778df5
+User
+2025-10-27 19:03:41,432 - chart_analyzer - INFO - Using cached price history for ENijruGs4GNAcSH15wpiF3DBZpxex7aWjQ8toLSipump
+2025-10-27 20:03:47.25
+15778df5
+User
+2025-10-27 19:03:47,254 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=ENijruGs4GNAcSH15wpiF3DBZpxex7aWjQ8toLSipump decision=LEARNING_SIGNAL
+2025-10-27 20:03:47.25
+15778df5
+User
+📐 ENijruGs4GNAcSH15wpiF3DBZpxex7aWjQ8toLSipump
+2025-10-27 20:03:47.68
+15778df5
+User
+{"timestamp": "2025-10-27T19:03:47.680993", "event": "TELEGRAM_SEND", "token_address": "ENijruGs4GNAcSH15wpiF3DBZpxex7aWjQ8toLSipump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Ratio coin ($Ratio)\n📐 ENijruGs4GNAcSH15wpiF3DBZpxex7aWjQ8toLSipump\n\n💎 Market Cap: $122K\n🕙 Created: 3 hours ago\n📈 5min Vol: $5K\n💧 Liquidity", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1228, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761591827, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Ratio coin ($Ratio)\n📐 ENijruGs4GNAcSH15wpiF3DBZpxex7aWjQ8toLSipump\n\n💎 Market Cap: $122K\n🕙 Created: 3 hours ago\n📈 5min Vol: $5K\n💧 Liquidity: $42K\n\n🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (55% confidence)\n\nWhy collecting data on Ratio coin:\n• Passes basic security checks (not a rug pull)\n• Has measurable social activity for tracking\n• Will help build historical pattern database\n• Borderline metrics make it perfect for learning\n\nNote: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 55%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium"}}}
