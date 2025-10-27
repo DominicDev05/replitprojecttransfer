@@ -336,8 +336,8 @@ class SecureTokenVerifier:
         3. If rules fail → LEARNING signal only (even with 65%+ confidence)
         
         CONFIDENCE SYSTEM:
-        - Below 50% confidence → BLOCKED (too risky)
-        - 50-65% confidence → LEARNING SIGNAL (experimental)
+        - Below 30% confidence → BLOCKED (too risky)
+        - 30-65% confidence → LEARNING SIGNAL (data collection)
         - Above 65% confidence → Check pattern matching for BUY eligibility
         
         Args:
@@ -349,16 +349,16 @@ class SecureTokenVerifier:
         """
         token_name = token_data.get('name', 'Unknown')[:15]
         
-        # BLOCKED: Below 50% confidence
-        if bot_confidence < 50:
-            reason = f"BLOCKED: {bot_confidence:.1f}% confidence below 50% threshold"
+        # BLOCKED: Below 30% confidence (minimum for LEARNING signals)
+        if bot_confidence < 30:
+            reason = f"BLOCKED: {bot_confidence:.1f}% confidence below 30% minimum threshold"
             logger.warning(f"🚫 CONFIDENCE BLOCK: {token_name} - {reason}")
             return False, reason
         
-        # 50-65% confidence → LEARNING SIGNAL (experimental)
+        # 30-65% confidence → LEARNING SIGNAL (data collection)
         elif bot_confidence < 65:
             token_data['signal_category'] = 'LEARNING_SIGNAL'
-            reason = f"LEARNING SIGNAL: {bot_confidence:.1f}% confidence (experimental, 50-65% range)"
+            reason = f"LEARNING SIGNAL: {bot_confidence:.1f}% confidence (data collection, 30-65% range)"
             logger.info(f"🧪 LEARNING SIGNAL: {token_name} - {reason}")
             return True, reason
         
