@@ -796,21 +796,85 @@ async def main():
                                                 if monitor and hasattr(monitor, 'state'):
                                                     session_id = monitor.state.monitoring_session_id
                                                     
-                                                    # Update discovered_tokens table to record monitoring started
+                                                    # 🔥 CRITICAL ATOMIC UPDATE: Update discovered_tokens FIRST, then create SignalHistory
+                                                    # This ensures if process crashes, discovered_tokens has the truth
+                                                    # SignalHistory is less critical (can be missing) but discovered_tokens MUST be correct
+                                                    from unified_sender import _record_signal_to_database
                                                     from utils.discovery_deduplicator import update_token_signal_sent
-                                                    update_token_signal_sent(token_address, signal_type, session_id)
-                                                    logger.info(f"✅ Updated discovered token with monitoring session: {session_id[:12]}...")
+                                                    
+                                                    try:
+                                                        # STEP 1: Update discovered_tokens (this is the source of truth)
+                                                        dt_success = update_token_signal_sent(token_address, signal_type, session_id)
+                                                        
+                                                        # 🔥 CRITICAL: Check return value (can be False if token not found)
+                                                        if not dt_success:
+                                                            raise RuntimeError(f"discovered_tokens update returned False - token not found or update failed")
+                                                        
+                                                        logger.info(f"✅ [1/2] Updated discovered_tokens with monitoring session: {session_id[:12]}...")
+                                                        
+                                                        # STEP 2: Create SignalHistory (for historical tracking and AI learning)
+                                                        super_ai_result = token_data.get('super_ai_result_for_db')
+                                                        db_success = _record_signal_to_database(
+                                                            token_data, 
+                                                            signal_type, 
+                                                            session_id,  # REAL session_id from monitor
+                                                            super_ai_result, 
+                                                            monitoring_active=True  # Monitoring IS active now
+                                                        )
+                                                        
+                                                        if db_success:
+                                                            logger.info(f"✅ [2/2] Created SignalHistory with monitoring_active=TRUE")
+                                                            logger.info(f"🎯 ATOMIC SUCCESS: Both tables updated, monitoring active")
+                                                        else:
+                                                            # SignalHistory failed but discovered_tokens succeeded
+                                                            # This is OK - discovered_tokens is source of truth
+                                                            # Monitoring will continue but without historical record (non-fatal)
+                                                            logger.warning(f"⚠️ SignalHistory creation failed but monitoring continues (discovered_tokens is source of truth)")
+                                                            
+                                                    except Exception as db_error:
+                                                        # discovered_tokens update failed (either raised exception OR returned False)
+                                                        # This is CRITICAL - Stop monitoring to prevent zombie state
+                                                        logger.error(f"❌ CRITICAL: Failed to update discovered_tokens: {db_error}")
+                                                        logger.error(f"❌ Stopping monitoring to prevent zombie state")
+                                                        
+                                                        try:
+                                                            await token_monitor_manager.stop_monitoring_token(token_address)
+                                                            logger.error(f"🛑 Stopped monitoring for {token_name} - database persistence failed")
+                                                        except Exception as stop_error:
+                                                            logger.error(f"❌ Failed to stop monitoring after DB failure: {stop_error}")
                                             except Exception as e:
-                                                logger.warning(f"Failed to update monitoring session in discovered_tokens: {e}")
+                                                logger.error(f"❌ Failed to persist monitoring session to database: {e}")
+                                                # CRITICAL: If database persistence fails, stop monitoring to avoid zombie state
+                                                try:
+                                                    await token_monitor_manager.stop_monitoring_token(token_address)
+                                                    logger.error(f"🛑 Stopped monitoring for {token_name} due to database persistence failure")
+                                                except Exception as stop_error:
+                                                    logger.error(f"❌ Failed to stop monitoring after DB error: {stop_error}")
                                         else:
                                             logger.error(f"🚨 CRITICAL: Failed to start monitoring for {token_name} - Check for historical exits or database errors!")
                                             logger.error(f"🚨 Signal was sent but monitoring never started - This is a BUG that needs investigation")
-                                            # Still update discovered_tokens to mark signal was sent (without monitoring)
+                                            
+                                            # 🔥 CLEANUP: Record monitoring failure to database
                                             try:
+                                                # 1. CREATE SignalHistory record with monitoring_active=FALSE (monitoring failed)
+                                                from unified_sender import _record_signal_to_database
+                                                super_ai_result = token_data.get('super_ai_result_for_db')
+                                                placeholder_session_id = f"FAILED_{token_address[:8]}_{int(time.time())}"
+                                                _record_signal_to_database(
+                                                    token_data, 
+                                                    signal_type, 
+                                                    placeholder_session_id,
+                                                    super_ai_result, 
+                                                    monitoring_active=False  # Monitoring FAILED
+                                                )
+                                                logger.warning(f"⚠️ Created SignalHistory with monitoring_active=FALSE (failed to start)")
+                                                
+                                                # 2. Update discovered_tokens to mark signal was sent but monitoring=FALSE
                                                 from utils.discovery_deduplicator import update_token_signal_sent
                                                 update_token_signal_sent(token_address, signal_type, None)
+                                                logger.warning(f"⚠️ Updated discovered_tokens with monitoring=FALSE")
                                             except Exception as e:
-                                                logger.warning(f"Failed to update discovered token: {e}")
+                                                logger.error(f"❌ Failed to record monitoring failure to database: {e}")
                                     
                                     except Exception as monitor_error:
                                         logger.error(f"❌ Error starting token monitoring for {token_name}: {monitor_error}")

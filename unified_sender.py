@@ -45,12 +45,91 @@ def format_hours_clean(hours: float) -> str:
         else:
             return f"{rounded_hours} hours ago"
 
+def _update_signal_monitoring_started(token_address: str, monitoring_session_id: str) -> bool:
+    """
+    🔥 UPDATE SignalHistory to mark monitoring as active AFTER monitoring successfully starts.
+    This function is called by start_bot.py after start_monitoring_token() succeeds.
+    
+    Args:
+        token_address: Token contract address
+        monitoring_session_id: The monitoring session ID from the monitor
+    
+    Returns:
+        True if successfully updated, False otherwise
+    """
+    with app.app_context():
+        try:
+            # Find the signal record by token_address and session_id
+            signal = SignalHistory.query.filter_by(
+                token_address=token_address,
+                monitoring_session_id=monitoring_session_id
+            ).first()
+            
+            if not signal:
+                logger.error(f"❌ [DATABASE] Cannot update monitoring - signal not found for {token_address[:8]}...")
+                return False
+            
+            # Update to monitoring_active=True
+            signal.monitoring_active = True
+            db.session.commit()
+            
+            logger.info(f"✅ [DATABASE] Updated SignalHistory to monitoring_active=TRUE for {token_address[:8]}...")
+            return True
+            
+        except Exception as e:
+            logger.error(f"❌ [DATABASE] Failed to update monitoring status: {e}")
+            try:
+                db.session.rollback()
+            except:
+                pass
+            return False
+
+
+def _update_signal_monitoring_failed(token_address: str, monitoring_session_id: str) -> bool:
+    """
+    🔥 CLEANUP: Mark signal as monitoring_active=False if monitoring failed to start.
+    This prevents zombie states where DB shows monitoring=TRUE but no session exists.
+    
+    Args:
+        token_address: Token contract address
+        monitoring_session_id: The monitoring session ID that failed
+    
+    Returns:
+        True if successfully updated, False otherwise
+    """
+    with app.app_context():
+        try:
+            signal = SignalHistory.query.filter_by(
+                token_address=token_address,
+                monitoring_session_id=monitoring_session_id
+            ).first()
+            
+            if signal:
+                signal.monitoring_active = False
+                db.session.commit()
+                logger.warning(f"⚠️ [DATABASE] Marked SignalHistory as monitoring_active=FALSE for failed monitoring {token_address[:8]}...")
+                return True
+            return False
+            
+        except Exception as e:
+            logger.error(f"❌ [DATABASE] Failed to update failed monitoring status: {e}")
+            try:
+                db.session.rollback()
+            except:
+                pass
+            return False
+
+
 def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_session_id: Optional[str] = None, 
-                              super_ai_result: Optional[Dict] = None) -> bool:
+                              super_ai_result: Optional[Dict] = None, monitoring_active: bool = False) -> bool:
     """
     🔥 DATABASE PERSISTENCE: Record signal to PostgreSQL for durability and AI learning.
     This ensures signals survive restarts and are available for AI training.
     Now also saves entry chart patterns for pattern learning.
+    
+    🔥 BUG FIX: monitoring_active is now a parameter, NOT hardcoded.
+    Caller must explicitly pass monitoring_active=True AFTER monitoring actually starts.
+    This prevents "zombie" database states where monitoring_active=True but no monitoring session exists.
     """
     with app.app_context():
         try:
@@ -62,7 +141,7 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                 roi_at_signal=token_data.get('current_roi', 0.0),
                 price_at_signal=token_data.get('price', 0.0),
                 market_cap_at_signal=token_data.get('market_cap', 0.0),
-                monitoring_active=True if signal_type in ['BUY', 'LEARNING', 'EARLY_ENTRY', 'SNIPER'] else False,
+                monitoring_active=monitoring_active,  # 🔥 EXPLICIT parameter, not hardcoded
                 tp_count=0,
                 monitoring_session_id=monitoring_session_id or f"session_{int(time.time())}"
             )
@@ -571,10 +650,12 @@ class TelegramSignalService:
                 }
                 self._mark_as_sent(token_data, "buy", None, metadata)
                 
-                # 🔥 DATABASE PERSISTENCE: Record to PostgreSQL for durability and AI learning
-                monitoring_session_id = f"{token_address}_{int(time.time())}"
-                super_ai_result = token_data.get('super_ai_result')  # Get pattern data for persistence
-                _record_signal_to_database(token_data, signal_type, monitoring_session_id, super_ai_result)
+                # 🔥 CRITICAL FIX: DO NOT create SignalHistory yet!
+                # We don't have the real monitoring_session_id yet (that comes from token_monitor_manager)
+                # start_bot.py will create the SignalHistory record AFTER monitoring starts successfully
+                # This prevents session_id mismatch that causes update failures
+                # Store super_ai_result in token_data for later use by start_bot.py
+                token_data['super_ai_result_for_db'] = token_data.get('super_ai_result')
                 
                 # Centralized tracking
                 await self._track_signal(token_data, success, "unified_sender")

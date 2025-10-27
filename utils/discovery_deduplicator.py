@@ -116,12 +116,16 @@ def update_token_signal_sent(
     """
     Update discovered token record when a signal is sent.
     
+    🔥 BUG FIX: Only set monitoring_started=True when we have a VALID monitoring_session_id.
+    This prevents orphaned records where monitoring=True but session_id=NULL.
+    
     Returns:
         True if successfully updated, False otherwise
     """
     try:
         with app.app_context():
-            discovered = DiscoveredToken.query.filter_by(token_address=token_address).first()
+            # Use row-level lock to prevent race conditions
+            discovered = DiscoveredToken.query.filter_by(token_address=token_address).with_for_update().first()
             
             if not discovered:
                 logger.error(f"❌ Cannot update signal - token {token_address[:8]}... not found in discovered_tokens")
@@ -131,13 +135,18 @@ def update_token_signal_sent(
             discovered.signal_type = signal_type
             discovered.signal_sent_at = datetime.utcnow()
             
+            # 🔥 CRITICAL FIX: Only set monitoring_started=True if we have a valid session_id
             if monitoring_session_id:
                 discovered.monitoring_started = True
                 discovered.monitoring_session_id = monitoring_session_id
+                logger.info(f"✅ Updated discovered token {token_address[:8]}... - signal_type={signal_type}, monitoring=TRUE, session_id={monitoring_session_id[:12]}...")
+            else:
+                # Explicit: monitoring did NOT start successfully
+                discovered.monitoring_started = False
+                discovered.monitoring_session_id = None
+                logger.info(f"✅ Updated discovered token {token_address[:8]}... - signal_type={signal_type}, monitoring=FALSE (no session_id)")
             
             db.session.commit()
-            
-            logger.info(f"✅ Updated discovered token {token_address[:8]}... - signal_type={signal_type}, monitoring={monitoring_session_id is not None}")
             return True
             
     except Exception as e:
@@ -146,7 +155,8 @@ def update_token_signal_sent(
             db.session.rollback()
         except:
             pass
-        return False
+        # Re-raise to signal failure to caller
+        raise
 
 
 def update_token_outcome(

@@ -1,0 +1,211 @@
+Great — this analysis is excellent and you’ve already fixed important bits. I’ll be concise and action-oriented: below are the must-have code changes, DB migrations / repair queries, test checklist, and an atomic deployment plan you can run now. I include ready-to-paste snippets (Python + SQL) you can drop into the workspace/PR.
+
+Immediate priority (apply in this order)
+
+Fix unified_sender (Bug #4) — avoid writing monitoring_active=True before monitor is running.
+Use defer-write or record+compensate pattern. I recommend defer-write (cleanest): only insert SignalHistory with monitoring_active=True after monitoring start success; otherwise, insert a failed/placeholder row or nothing.
+
+# unified_sender.py (pseudo-code)
+async def send_signal_and_start_monitor(...):
+    # 1) Send telegram
+    telegram_success = await self._send_telegram(...)
+    if not telegram_success:
+        return False
+
+    # 2) Try to start monitoring BEFORE committing active=true
+    monitoring_started = await token_monitor_manager.start_monitoring_token(...)
+    if monitoring_started:
+        # get session_id from monitor
+        monitor = token_monitor_manager.monitors.get(token_address)
+        session_id = getattr(monitor.state, 'monitoring_session_id', None)
+        # Now record SignalHistory as active with session_id within a transaction
+        try:
+            await self._record_signal_to_database(
+                token_address=token_address,
+                signal_type=signal_type,
+                monitoring_active=True,
+                monitoring_session_id=session_id,
+                ...
+            )
+        except Exception:
+            logger.error("Failed to persist SignalHistory after monitoring started; rolling back monitoring...")
+            # cleanup: stop monitoring if possible
+            await token_monitor_manager.stop_monitoring_token(token_address)
+            raise
+        return True
+    else:
+        # Monitoring failed -> persist a non-active record or update discovered_tokens (see below)
+        await self._record_signal_to_database(
+            token_address=token_address,
+            signal_type=signal_type,
+            monitoring_active=False,
+            monitoring_session_id=None,
+            send_only=True
+        )
+        logger.error("Monitoring failed to start after telegram send")
+        return False
+
+
+If you prefer to keep existing order, add a compensation path: after _record_signal_to_database() detect monitoring failure and update that record to monitoring_active=False (inside transaction), and remove any duplicate ownership flags.
+
+Fix update_token_signal_sent() (Bug #5) — only set monitoring_started=True when a valid monitoring_session_id exists, and use transactions + rollback.
+
+# utils/discovery_deduplicator.py
+def update_token_signal_sent(token_address, signal_type, monitoring_session_id=None):
+    try:
+        token = DiscoveredToken.query.filter_by(token_address=token_address).with_for_update().first()
+        token.was_signaled = True
+        token.signal_type = signal_type
+        token.signal_sent_at = datetime.utcnow()
+
+        if monitoring_session_id:
+            token.monitoring_started = True
+            token.monitoring_session_id = monitoring_session_id
+        else:
+            token.monitoring_started = False
+            token.monitoring_session_id = None
+
+        db.session.commit()
+    except Exception as e:
+        db.session.rollback()
+        logger.error(f"Failed to update discovered token: {e}")
+        raise
+
+
+Use with_for_update() where supported to avoid race conditions updating same row concurrently.
+
+Re-raise so callers handle failure (and can cleanup monitoring).
+
+Fix check_signal_already_sent() race (Bug #6) — use optimistic insert with unique constraint or a DB row lock.
+Preferred: try to insert a claim row and rely on DB UNIQUE constraint to prevent duplicates.
+
+DB migration: add UNIQUE constraint (Postgres example):
+
+-- migration: add unique constraint to prevent duplicate active signals per token+type+session
+ALTER TABLE signal_history
+ADD CONSTRAINT uq_signal_unique
+UNIQUE (token_address, signal_type, monitoring_session_id);
+
+
+Atomic claim-insert approach:
+
+# unified_sender.py
+from sqlalchemy.exc import IntegrityError
+
+async def claim_signal(token_address, signal_type):
+    try:
+        new = SignalHistory(
+            token_address=token_address,
+            signal_type=signal_type,
+            monitoring_active=False,
+            created_at=datetime.utcnow()
+        )
+        db.session.add(new)
+        db.session.commit()
+        return new  # we own the claim
+    except IntegrityError:
+        db.session.rollback()
+        return None  # another worker already claimed
+
+
+If claim_signal() returns None, skip send.
+
+After monitoring starts, update that record to monitoring_active=True and set monitoring_session_id in the same transaction.
+
+If your DB supports INSERT ... ON CONFLICT DO NOTHING RETURNING id, that works well too.
+
+Repair / Audit SQL (run once BEFORE redeploy test, and again after)
+
+Find zombie SignalHistory records (active but no actual monitor/linked discovered token):
+
+-- Zombies: active signals with no discovered_tokens link or missing session
+SELECT sh.*
+FROM signal_history sh
+LEFT JOIN discovered_tokens dt
+  ON sh.monitoring_session_id = dt.monitoring_session_id
+WHERE sh.monitoring_active = TRUE
+  AND (dt.monitoring_session_id IS NULL OR dt.monitoring_started = FALSE);
+
+
+Find discovered_tokens marked monitored but missing session_id:
+
+SELECT * FROM discovered_tokens
+WHERE monitoring_started = TRUE
+  AND (monitoring_session_id IS NULL OR monitoring_session_id = '');
+
+
+Repair script (suggested actions):
+
+For SignalHistory where monitoring_active = TRUE but monitoring_session_id missing → set monitoring_active = FALSE and add note column if helpful.
+
+UPDATE signal_history
+SET monitoring_active = FALSE, updated_at = now()
+WHERE monitoring_active = TRUE
+  AND (monitoring_session_id IS NULL OR monitoring_session_id = '');
+
+
+For discovered_tokens with monitoring_started = TRUE and monitoring_session_id IS NULL → set monitoring_started = FALSE:
+
+UPDATE discovered_tokens
+SET monitoring_started = FALSE, updated_at = now()
+WHERE monitoring_started = TRUE
+  AND (monitoring_session_id IS NULL OR monitoring_session_id = '');
+
+
+Optional: create a small audit table capturing pre-repair rows (copy rows before updating).
+
+Tests to run (automated + manual)
+
+Unit: check_signal_already_sent() under concurrent threads/processes — assert only one claim created.
+
+Unit: update_token_signal_sent() writes monitoring_started=True only when session_id provided.
+
+Integration: full pipeline run:
+
+send signal → monitoring starts → DB shows monitoring_started = TRUE and session_id present in discovered_tokens and signal_history.
+
+simulate monitor startup failure → DB shows monitoring_active=False.
+
+Concurrency: start 5 concurrent LEARNING retries for same token — expect only one Telegram send and one SignalHistory claim.
+
+Quick verification SQL after running a test LEARNING signal:
+
+SELECT token_address, was_signaled, signal_type, monitoring_started, monitoring_session_id, signal_sent_at
+FROM discovered_tokens
+WHERE token_address = '<TEST_ADDRESS>';
+
+Deployment plan (atomic)
+
+Create migration: add UNIQUE constraint and any new columns needed (e.g., note, claimed_by, timestamps).
+
+Merge code fixes for unified_sender, discovery_deduplicator, token_monitoring_manager.
+
+Run unit + integration tests in CI (include concurrent test).
+
+Run DB migration on staging and run repair scripts if needed.
+
+Deploy code + DB migration atomically to production (use a maintenance window if you can).
+
+Post-deploy: run audit queries above and sanity checks:
+
+log lines: ✅ Telegram signal sent, 🔍 Started AI monitoring, ✅ Updated discovered token with monitoring session
+
+no new zombies created for 1–2 hours; run the zombie detection SQL again.
+
+Do NOT deploy #1-3 fixes alone. Patch unified_sender + deduplicator + DB constraints in same release.
+
+Extras / reliability improvements (recommended)
+
+Add a monitoring watchdog endpoint that compares active self.monitors to signal_history with monitoring_active = TRUE. Alert on mismatch.
+
+Add retries with exponential backoff for start_monitoring_token() but ensure dedup semantics remain (claim must be held).
+
+Add an admin repair endpoint/script to clear zombie records safely.
+
+If you want, I can:
+
+generate the full PR diff for unified_sender.py + utils/discovery_deduplicator.py + migration SQL + repair scripts; or
+
+produce a small concurrency test script (Python) you can run locally/CI to validate fixes.
+
+Which of those should I produce now?
