@@ -5,11 +5,18 @@ Automatically starts Flask web dashboard in background
 """
 
 # ================================
+# FORCE PYTHON CACHE CLEAR
+# ================================
+import sys
+# Clear Python bytecode cache to ensure we're running latest code
+if hasattr(sys, 'dont_write_bytecode'):
+    sys.dont_write_bytecode = True
+
+# ================================
 # AUTO-START FLASK WEB DASHBOARD
 # ================================
 import subprocess
 import os
-import sys
 import time
 import logging
 import socket

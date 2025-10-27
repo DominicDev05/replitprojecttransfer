@@ -1,0 +1,136 @@
+2025-10-27 21:33:12.24
+77e8fc75
+User
+2025-10-27 20:33:12,240 - market_validator - INFO - 💧 Liquidity: $43,289.33
+2025-10-27 21:33:12.24
+77e8fc75
+User
+2025-10-27 20:33:12,240 - __main__ - INFO - ✅ Market cap validation PASSED: $204,002.00
+2025-10-27 21:33:12.24
+77e8fc75
+User
+2025-10-27 20:33:12,240 - __main__ - INFO - 🔒 Running comprehensive security verification for IBM AI✨
+2025-10-27 21:33:12.24
+77e8fc75
+User
+2025-10-27 20:33:12,241 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for ERX5ss4r...
+2025-10-27 21:33:12.61
+77e8fc75
+User
+2025-10-27 20:33:12,617 - graduated_security_scoring - INFO - 📊 Calculating risk score for ERX5ss4r...
+2025-10-27 21:33:12.61
+77e8fc75
+User
+2025-10-27 20:33:12,617 - graduated_security_scoring - WARNING - ❌ No locked liquidity (0 holders): -3 points
+2025-10-27 21:33:12.61
+77e8fc75
+User
+2025-10-27 20:33:12,617 - graduated_security_scoring - WARNING - ⚠️ Low holder count (0): -2 points
+2025-10-27 21:33:12.61
+77e8fc75
+User
+2025-10-27 20:33:12,617 - graduated_security_scoring - INFO - ✅ Renounced contract: +2 points
+2025-10-27 21:33:12.61
+77e8fc75
+User
+2025-10-27 20:33:12,617 - graduated_security_scoring - WARNING - ❌ No liquidity: -2 points
+2025-10-27 21:33:12.61
+77e8fc75
+User
+2025-10-27 20:33:12,617 - graduated_security_scoring - WARNING - ⚠️ BLOCK: Risk score -5 < -3
+2025-10-27 21:33:12.61
+77e8fc75
+User
+2025-10-27 20:33:12,617 - graduated_security_scoring - WARNING - Breakdown: ❌ No locked liquidity: -3 points (high risk) | ⚠️ < 10 holders (0): -2 points | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points
+2025-10-27 21:33:12.61
+77e8fc75
+User
+2025-10-27 20:33:12,617 - fixed_security_verification - WARNING - 📊 Risk Scoring: ERX5ss4r - Risk Score: -5, Pass to AI: False
+2025-10-27 21:33:12.61
+77e8fc75
+User
+2025-10-27 20:33:12,618 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for IBM AI✨: Security verification failed - Risk score: -5, Factors: NO_LP_HOLDERS, LOW_HOLDER_COUNT_0, NO_LIQUIDITY
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,620 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Digital Art - retry system candidate
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,620 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: CpJyC3byuB... sent 396s ago
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,620 - __main__ - INFO - ⏭️ Skipping Digital Art - signal already sent recently
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,620 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating USELESS HOUSE - retry system candidate
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,620 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: vx91ZoRCAP... sent 206s ago
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,620 - __main__ - INFO - ⏭️ Skipping USELESS HOUSE - signal already sent recently
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,620 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Troll67 - retry system candidate
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,620 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: 6GMY9op8ed... sent 200s ago
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,620 - __main__ - INFO - ⏭️ Skipping Troll67 - signal already sent recently
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,620 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Forma Robotics - retry system candidate
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,621 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: Z6RHtkv5xr... sent 1515s ago
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,621 - __main__ - INFO - ⏭️ Skipping Forma Robotics - signal already sent recently
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,621 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,621 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,621 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,621 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,621 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,621 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,621 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,621 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-10-27 21:33:12.62
+77e8fc75
+User
+2025-10-27 20:33:12,621 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
