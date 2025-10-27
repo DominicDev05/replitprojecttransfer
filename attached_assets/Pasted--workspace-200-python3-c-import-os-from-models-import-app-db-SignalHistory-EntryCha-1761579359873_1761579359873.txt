@@ -1,0 +1,50 @@
+~/workspace$ ^[[200~python3 -c "
+> import os
+> from models import app, db, SignalHistory, EntryChartPatterns
+> 
+> token_address = 'GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump'
+> 
+> with app.app_context():
+>     # Check if entry pattern was saved
+>     entry = EntryChartPatterns.query.filter_by(token_address=token_address).first()
+>     if entry:
+>         print(f'✅ Entry Pattern Saved: {entry.signal_type} at {entry.signal_timestamp}')
+>         print(f'   Candlestick: {entry.candlestick_pattern}')
+>         print(f'   RSI: {entry.rsi}, Trend: {entry.trend_direction}')
+>     else:
+>         print('❌ No entry pattern found')
+>     
+>     # Check for any TP/SELL signals
+>     signals = SignalHistory.query.filter_by(token_address=token_address).all()
+>     if signals:
+>         print(f'\n📊 Signals Found: {len(signals)}')
+>         for sig in signals:
+>             print(f'   {sig.signal_type} at {sig.signal_timestamp} (ROI: {sig.roi_pct:.1f}%)')
+>     else:
+>         print('\n📊 No TP/SELL signals yet - Still monitoring')
+> "~
+python3 -c \"
+import os
+from models import app, db, SignalHistory, EntryChartPatterns
+
+token_address = 'GNp2Vzrf5VfjA1vRF7MyzpcC3YfF8LEiJLY7rNsRpump'
+
+with app.app_context():
+    # Check if entry pattern was saved
+    entry = EntryChartPatterns.query.filter_by(token_address=token_address).first()
+    if entry:
+        print(f'✅ Entry Pattern Saved: {entry.signal_type} at {entry.signal_timestamp}')
+        print(f'   Candlestick: {entry.candlestick_pattern}')
+        print(f'   RSI: {entry.rsi}, Trend: {entry.trend_direction}')
+    else:
+        print('❌ No entry pattern found')
+    
+    # Check for any TP/SELL signals
+    signals = SignalHistory.query.filter_by(token_address=token_address).all()
+    if signals:
+        print(f'\n📊 Signals Found: {len(signals)}')
+        for sig in signals:
+            print(f'   {sig.signal_type} at {sig.signal_timestamp} (ROI: {sig.roi_pct:.1f}%)')
+    else:
+        print('\n📊 No TP/SELL signals yet - Still monitoring')
+\"~bash: python3: command not found
