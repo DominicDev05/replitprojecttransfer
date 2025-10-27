@@ -127,6 +127,11 @@ from berlin_hourly_scheduler import berlin_scheduler
 
 async def main():
     """Main bot loop"""
+    # 🔥 CRITICAL FIX: Push Flask app context for database operations
+    from models import app
+    app.app_context().push()
+    logger.info("✅ Flask app context initialized for database operations")
+    
     logger.info("🚀 Starting Solana Token Discovery Bot")
     logger.info("📊 Token tracking system has been reset - tracking new tokens only")
     

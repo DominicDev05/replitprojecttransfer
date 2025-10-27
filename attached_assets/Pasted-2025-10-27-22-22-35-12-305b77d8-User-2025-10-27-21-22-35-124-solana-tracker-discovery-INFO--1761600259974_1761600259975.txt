@@ -1,0 +1,124 @@
+2025-10-27 22:22:35.12
+305b77d8
+User
+2025-10-27 21:22:35,124 - solana_tracker_discovery - INFO - Age filtering: 24 → 24 tokens
+2025-10-27 22:22:35.12
+305b77d8
+User
+2025-10-27 21:22:35,127 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for PENG! x402⭐ - allowing processing
+2025-10-27 22:22:35.12
+305b77d8
+User
+2025-10-27 21:22:35,127 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: PENG! x402⭐ - 5min volume spike 644.9x exceeds 50.0x limit (STANDARD)
+2025-10-27 22:22:35.12
+305b77d8
+User
+2025-10-27 21:22:35,129 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for PENG! x402⭐: 5min volume spike 644.9x exceeds 50.0x limit (STANDARD)
+2025-10-27 22:22:35.12
+305b77d8
+User
+2025-10-27 21:22:35,129 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 15m at 21:37:35
+2025-10-27 22:22:35.32
+305b77d8
+User
+2025-10-27 21:22:35,320 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for TRUMPKIN - allowing processing
+2025-10-27 22:22:35.32
+305b77d8
+User
+2025-10-27 21:22:35,320 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: TRUMPKIN - Volume/MC ratio 196.0x exceeds 50.0x limit (STANDARD, 1363.6m old)
+2025-10-27 22:22:35.32
+305b77d8
+User
+2025-10-27 21:22:35,322 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for TRUMPKIN: Volume/MC ratio 196.0x exceeds 50.0x limit (STANDARD, 1363.6m old)
+2025-10-27 22:22:35.32
+305b77d8
+User
+2025-10-27 21:22:35,322 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 15m at 21:37:35
+2025-10-27 22:22:35.32
+305b77d8
+User
+2025-10-27 21:22:35,327 - token_retry_system - WARNING - ⛔ [RetrySystem] OpenSea PERMANENTLY BLOCKED - Volume manipulation: VOLUME MANIPULATION: 48.6x volume/MC ratio (Max for mature token: 25.0x)
+2025-10-27 22:22:35.32
+305b77d8
+User
+2025-10-27 21:22:35,328 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for UPCoin - allowing processing
+2025-10-27 22:22:35.32
+305b77d8
+User
+2025-10-27 21:22:35,328 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: UPCoin - 5min volume spike 1393.6x exceeds 50.0x limit (STANDARD)
+2025-10-27 22:22:35.32
+305b77d8
+User
+2025-10-27 21:22:35,329 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for UPCoin: 5min volume spike 1393.6x exceeds 50.0x limit (STANDARD)
+2025-10-27 22:22:35.32
+305b77d8
+User
+2025-10-27 21:22:35,329 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 15m at 21:37:35
+2025-10-27 22:22:35.40
+305b77d8
+User
+2025-10-27 21:22:35,408 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Common Sol - allowing processing
+2025-10-27 22:22:35.40
+305b77d8
+User
+2025-10-27 21:22:35,408 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: Common Sol - Liquidity/MC ratio 1.8% too high (max 100%)
+2025-10-27 22:22:35.41
+305b77d8
+User
+2025-10-27 21:22:35,409 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for Common Sol: Liquidity/MC ratio 1.8% too high (max 100%)
+2025-10-27 22:22:35.41
+305b77d8
+User
+2025-10-27 21:22:35,409 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 15m at 21:37:35
+2025-10-27 22:22:35.41
+305b77d8
+User
+2025-10-27 21:22:35,414 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for PENG! x402⭐ - allowing processing
+2025-10-27 22:22:35.41
+305b77d8
+User
+2025-10-27 21:22:35,414 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: PENG! x402⭐ - Volume/MC: 0.1x, Liquidity/MC: 0.9%
+2025-10-27 22:22:35.41
+305b77d8
+User
+2025-10-27 21:22:35,416 - token_retry_system - WARNING - ⛔ [RetrySystem] Chill House PERMANENTLY BLOCKED - Volume manipulation: 5-MINUTE VOLUME SPIKE: 32.6x extrapolated ratio (Max for mature token: 25.0x)
+2025-10-27 22:22:35.41
+305b77d8
+User
+2025-10-27 21:22:35,417 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Autonoma Network - allowing processing
+2025-10-27 22:22:35.41
+305b77d8
+User
+2025-10-27 21:22:35,418 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Autonoma Network - MC=$270,452, Vol/MC: 13.6x, Age: 816.3m - EXACTLY THE B2F WINDOW!
+2025-10-27 22:22:35.41
+305b77d8
+User
+2025-10-27 21:22:35,419 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Haunted Chill House - allowing processing
+2025-10-27 22:22:35.41
+305b77d8
+User
+2025-10-27 21:22:35,419 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Haunted Chill House - MC=$270,592, Vol/MC: 2.7x, Age: 314.1m - EXACTLY THE B2F WINDOW!
+2025-10-27 22:22:35.42
+305b77d8
+User
+2025-10-27 21:22:35,420 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for ZeroXPay - allowing processing
+2025-10-27 22:22:35.42
+305b77d8
+User
+2025-10-27 21:22:35,420 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: ZeroXPay - MC=$187,551, Vol/MC: 1.8x, Age: 94.9m - EXACTLY THE B2F WINDOW!
+2025-10-27 22:22:35.42
+305b77d8
+User
+2025-10-27 21:22:35,421 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for USELESS HOUSE - allowing processing
+2025-10-27 22:22:35.42
+305b77d8
+User
+2025-10-27 21:22:35,421 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: USELESS HOUSE - MC=$164,648, Vol/MC: 3.9x, Age: 289.9m - EXACTLY THE B2F WINDOW!
+2025-10-27 22:22:35.42
+305b77d8
+User
+2025-10-27 21:22:35,422 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Clanker Dynamics - allowing processing
+2025-10-27 22:22:35.42
+305b77d8
+User
+2025-10-27 21:22:35,422 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: Clanker Dynamics - Volume/MC: 1.4x, Liquidity/MC: 0.4%
