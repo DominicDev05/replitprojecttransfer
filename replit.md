@@ -12,6 +12,13 @@ The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot
 - **Fix**: Made `update_token_signal_sent()` UPSERT - creates `discovered_tokens` record if missing instead of failing, added production logger integration for all database operations
 - **Result**: Entry signals now persist to signal_history table for ALL signal types, exit signals can save properly, AI learning enabled, resource waste eliminated (deduplication works), no more silent failures
 
+### Exit Signal Data Completeness Fix (2025-10-28)
+- **🔥 CRITICAL BUG FIXED - Incomplete Exit Signal Data**: Fixed format string error and missing `ai_exit_reasoning` field causing exit_signals records to save with NULL/empty data
+- **Root Cause**: `_record_exit_to_database()` had logging that crashed when `max_roi` or `hours_held` was `None` (unsupported format string passed to NoneType.__format__), preventing complete database write. Additionally, `ai_exit_reasoning` parameter was never passed from `send_take_profit()` and `send_full_exit()` functions
+- **Impact**: Exit signals saved to database but missing critical AI learning data - no ROI percentages, no exit reasoning, no outcome analysis. AI couldn't learn from exit decisions
+- **Fix**: Added None-safe formatting in logging, added `ai_reasoning` parameter to `_record_exit_to_database()`, updated all call sites to pass the AI exit reasoning text
+- **Result**: Exit signals now save complete data including ROI, max ROI, hours held, AI exit reasoning, and outcome category. AI can now learn from complete exit decision lifecycle
+
 ### Database Logging Enhancements (Latest - 2025-10-28)
 - **Comprehensive Entry Signal Logging**: Entry signals now log token details, session ID, entry price, market cap, database connection used, and write success/failure with full tracebacks
 - **Comprehensive Exit Signal Logging**: SELL signals now log entry/exit comparison, ROI tracking, outcome category, AI reasoning, record IDs, and verification status

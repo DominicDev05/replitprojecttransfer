@@ -148,7 +148,8 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
 
 def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: float, 
                              entry_signal_type: str = "UNKNOWN", hours_held: Optional[float] = None,
-                             max_roi: Optional[float] = None, pattern_analysis: Optional[Dict] = None) -> bool:
+                             max_roi: Optional[float] = None, pattern_analysis: Optional[Dict] = None,
+                             ai_reasoning: Optional[str] = None) -> bool:
     """
     🔥 DATABASE PERSISTENCE: Record exit signal to PostgreSQL for AI learning.
     This data is critical for training the exit strategy AI.
@@ -159,7 +160,8 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
     
     # 🔥 ENHANCED LOGGING: Log attempt with full details
     logger.info(f"💾 [DATABASE EXIT WRITE ATTEMPT] Token: {token_name}, Type: {exit_type}, ROI: {roi_percent:.1f}%")
-    logger.info(f"💾 [DATABASE EXIT DATA] Address: {token_address}, Max ROI: {max_roi:.1f}%, Hours: {hours_held:.1f}h")
+    logger.info(f"💾 [DATABASE EXIT DATA] Address: {token_address}, Max ROI: {max_roi:.1f if max_roi is not None else 'N/A'}%, Hours: {hours_held:.1f if hours_held is not None else 'N/A'}h")
+    logger.info(f"💾 [DATABASE EXIT REASONING] AI Reasoning: {ai_reasoning[:100] if ai_reasoning else 'N/A'}...")
     
     with app.app_context():
         try:
@@ -194,6 +196,7 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 exit_roi_pct=roi_percent,
                 max_roi_pct=max_roi or roi_percent,
                 hours_held=hours_held,
+                ai_exit_reasoning=ai_reasoning,
                 outcome_category=outcome
             )
             db.session.add(exit_record)
@@ -879,7 +882,7 @@ class TelegramSignalService:
                 entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
                 hours_held = token_data.get('hours_held', None)
                 max_roi = token_data.get('max_roi', roi_percent)
-                _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi, pattern_analysis)
+                _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi, pattern_analysis, ai_reasoning=reason)
                 
                 # Track in hourly metrics for accurate reporting
                 if self.metrics_db:
@@ -1035,7 +1038,7 @@ class TelegramSignalService:
                 # 🔥 DATABASE PERSISTENCE: Record exit to PostgreSQL for AI learning
                 entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
                 max_roi = token_data.get('max_roi', roi_percent)
-                _record_exit_to_database(token_data, "SELL", roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis)
+                _record_exit_to_database(token_data, "SELL", roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis, ai_reasoning=reason)
                 
                 # Track in hourly metrics for accurate reporting
                 if self.metrics_db:

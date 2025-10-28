@@ -1,0 +1,136 @@
+2025-10-28 22:21:05.14
+df6744a4
+User
+2025-10-28 21:21:05,148 - unified_sender - INFO - 🚀 [TRACE] send_take_profit CALLED for Stakefy at 42.8% ROI (from_active_monitoring=True)
+2025-10-28 22:21:05.14
+df6744a4
+User
+2025-10-28 21:21:05,149 - unified_sender - INFO - ✅ [ACTIVE_POSITION] Bypassing safety checks for Stakefy - already monitoring
+2025-10-28 22:21:05.20
+df6744a4
+User
+💰 **Stakefy** (SFY)
+2025-10-28 22:21:05.61
+df6744a4
+User
+{"timestamp": "2025-10-28T21:21:05.610420", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #1** 🎯\n\n💰 **Stakefy** (SFY)\n📈 **ROI**: +42.8% (1.4x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (33%): Bootstrap Mode TP 1/3: Baseline threshold +40.0% reached at +42.8% ROI\n🔄 ", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1295, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761686465, "text": "🎯 TAKE PROFIT #1 🎯\n\n💰 Stakefy (SFY)\n📈 ROI: +42.8% (1.4x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (33%): Bootstrap Mode TP 1/3: Baseline threshold +40.0% reached at +42.8% ROI\n🔄 Still monitoring for additional opportunities (TP 1/3)\n\n🔗 Contract: FrMU7uzwoTwad8E8aLBtHbQcKesZHaT2sJkZFwcKoDua\n📊 Current MC: $227K\n\n✅ Take partial profits now!", "entities": [{"offset": 256, "length": 44, "type": "code"}]}}}
+2025-10-28 22:21:05.92
+df6744a4
+User
+2025-10-28 21:21:05,929 - bulletproof_dedup - INFO - ✅ GLOBAL TRACKING: Stakefy marked as sent
+2025-10-28 22:21:05.93
+df6744a4
+User
+2025-10-28 21:21:05,931 - bulletproof_dedup - INFO - ✅ CONTENT TRACKING: Stakefy content hash marked as sent
+2025-10-28 22:21:05.93
+df6744a4
+User
+2025-10-28 21:21:05,932 - bulletproof_dedup - INFO - ✅ PROCESS TRACKING: Stakefy marked as sent by PID 15
+2025-10-28 22:21:05.93
+df6744a4
+User
+2025-10-28 21:21:05,932 - unified_sender - INFO - ✅ [UnifiedSender] BULLETPROOF tracking: take_profit for Stakefy marked across all processes
+2025-10-28 22:21:05.93
+df6744a4
+User
+2025-10-28 21:21:05,934 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Stakefy, Type: TP_partial, ROI: 42.8%
+2025-10-28 22:21:05.93
+df6744a4
+User
+2025-10-28 21:21:05,936 - bulletproof_dedup - INFO - 🔓 GLOBAL UNMARK: Stakefy take_profit_partial removed from tracking
+2025-10-28 22:21:05.93
+df6744a4
+User
+2025-10-28 21:21:05,937 - bulletproof_dedup - INFO - 🔓 CONTENT UNMARK: Stakefy content hash removed from tracking
+2025-10-28 22:21:05.93
+df6744a4
+User
+2025-10-28 21:21:05,939 - bulletproof_dedup - INFO - 🔓 PROCESS UNMARK: Stakefy removed from PID 15 tracking
+2025-10-28 22:21:05.93
+df6744a4
+User
+2025-10-28 21:21:05,939 - unified_sender - WARNING - 🔓 [PRE_MARK_REMOVED] TP signal pre-mark removed for Stakefy (in-memory + bulletproof)
+2025-10-28 22:21:05.93
+df6744a4
+User
+2025-10-28 21:21:05,939 - unified_sender - ERROR - ❌ [UnifiedSender] Error sending take-profit for Stakefy: unsupported format string passed to NoneType.__format__
+2025-10-28 22:21:06.50
+df6744a4
+User
+2025-10-28 21:21:06,505 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: TP_1 sent for Stakefy (from active monitoring)
+2025-10-28 22:21:06.81
+df6744a4
+User
+2025-10-28 21:21:06,817 - berlin_hourly_scheduler - INFO - 📊 Recording ROI: Stakefy at +42.8%
+2025-10-28 22:21:06.81
+df6744a4
+User
+2025-10-28 21:21:06,818 - hourly_metrics_db - INFO - 📊 Logging exit ROI: Stakefy at +42.8%
+2025-10-28 22:21:07.13
+df6744a4
+User
+2025-10-28 21:21:07,137 - token_monitoring_manager - INFO - 💾 Saved TAKE_PROFIT signal to database: Stakefy (WIN)
+2025-10-28 22:24:00.70
+df6744a4
+User
+2025-10-28 21:24:00,701 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Stakefy ($196497 MC)
+2025-10-28 22:24:00.70
+df6744a4
+User
+2025-10-28 21:24:00,701 - solana_tracker_discovery - INFO - ✅ Age validated: Stakefy (100.8 min old)
+2025-10-28 22:24:00.71
+df6744a4
+User
+2025-10-28 21:24:00,718 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Stakefy - allowing processing
+2025-10-28 22:24:00.71
+df6744a4
+User
+2025-10-28 21:24:00,718 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Stakefy - MC=$196,497, Vol/MC: 4.4x, Age: 100.8m - EXACTLY THE B2F WINDOW!
+2025-10-28 22:24:00.72
+df6744a4
+User
+2025-10-28 21:24:00,723 - solana_tracker_discovery - INFO - ✅ Added token to batch: Stakefy - Pipeline will handle security verification
+2025-10-28 22:24:00.72
+df6744a4
+User
+2025-10-28 21:24:00,724 - solana_tracker_discovery - INFO - RE-EVAL Token 2: Stakefy (SFY) - Age: 1.7h, Market Cap: $196,497, Liquidity: $53,447
+2025-10-28 22:24:01.43
+df6744a4
+User
+2025-10-28 21:24:01,433 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Stakefy - retry system candidate
+2025-10-28 22:24:01.43
+df6744a4
+User
+2025-10-28 21:24:01,433 - __main__ - INFO - ⏭️ Skipping Stakefy - signal already sent recently
+2025-10-28 22:27:01.89
+df6744a4
+User
+2025-10-28 21:27:01,893 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Stakefy ($216752 MC)
+2025-10-28 22:27:01.89
+df6744a4
+User
+2025-10-28 21:27:01,893 - solana_tracker_discovery - INFO - ✅ Age validated: Stakefy (103.8 min old)
+2025-10-28 22:27:01.90
+df6744a4
+User
+2025-10-28 21:27:01,909 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Stakefy - allowing processing
+2025-10-28 22:27:01.90
+df6744a4
+User
+2025-10-28 21:27:01,909 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Stakefy - MC=$216,752, Vol/MC: 4.0x, Age: 103.8m - EXACTLY THE B2F WINDOW!
+2025-10-28 22:27:01.91
+df6744a4
+User
+2025-10-28 21:27:01,914 - solana_tracker_discovery - INFO - ✅ Added token to batch: Stakefy - Pipeline will handle security verification
+2025-10-28 22:27:01.91
+df6744a4
+User
+2025-10-28 21:27:01,915 - solana_tracker_discovery - INFO - RE-EVAL Token 3: Stakefy (SFY) - Age: 1.7h, Market Cap: $216,752, Liquidity: $56,042
+2025-10-28 22:27:03.61
+df6744a4
+User
+2025-10-28 21:27:03,610 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Stakefy - retry system candidate
+2025-10-28 22:27:03.61
+df6744a4
+User
+2025-10-28 21:27:03,610 - __main__ - INFO - ⏭️ Skipping Stakefy - signal already sent recently
