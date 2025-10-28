@@ -98,6 +98,7 @@ class TrackingState:
     signals_sent: List[str] = None  # Track what signals were sent
     tp_signals_count: int = 0  # Count of TP signals sent (max 3 allowed)
     worst_drawdown_pct: float = 0.0  # Track worst drawdown from entry for learning classification
+    last_ai_decision_time: float = 0  # Track last AI exit decision to avoid spam
     
     # Stop tracking
     stop_reason: Optional[StopReason] = None
