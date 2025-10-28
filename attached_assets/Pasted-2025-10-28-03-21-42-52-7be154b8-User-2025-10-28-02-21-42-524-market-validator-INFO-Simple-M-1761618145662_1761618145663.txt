@@ -1,0 +1,128 @@
+2025-10-28 03:21:42.52
+7be154b8
+User
+2025-10-28 02:21:42,524 - market_validator - INFO - Simple Market Validator initialized
+2025-10-28 03:21:42.53
+7be154b8
+User
+2025-10-28 02:21:42,533 - fixed_security_verification - INFO - 🔒 Fixed Security Verification System initialized
+2025-10-28 03:21:42.53
+7be154b8
+User
+2025-10-28 02:21:42,534 - fixed_security_verification - INFO - GoPlus API Key: Not provided
+2025-10-28 03:21:42.53
+7be154b8
+User
+2025-10-28 02:21:42,534 - fixed_security_verification - INFO - Security Thresholds: Min Score 7/10
+2025-10-28 03:21:43.62
+7be154b8
+User
+2025-10-28 02:21:43,624 - super_ai - INFO - 📊 Loaded 1697 total historical signals
+2025-10-28 03:21:43.62
+7be154b8
+User
+2025-10-28 02:21:43,625 - super_ai - INFO - 🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE
+2025-10-28 03:21:43.62
+7be154b8
+User
+2025-10-28 02:21:43,625 - super_ai - INFO - 📚 Loaded 1697 historical patterns for analysis
+2025-10-28 03:21:45.96
+7be154b8
+User
+2025-10-28 02:21:45,961 - unified_sender - INFO - 🔒 Atomic pre-send locking initialized
+2025-10-28 03:21:46.20
+7be154b8
+User
+2025-10-28 02:21:46,203 - unified_sender - INFO - ✅ HourlyMetricsDB initialized in UnifiedSender
+2025-10-28 03:21:46.21
+7be154b8
+User
+2025-10-28 02:21:46,213 - rejection_tracker - INFO - Rejection tracker initialized: rejection_data
+2025-10-28 03:21:46.27
+7be154b8
+User
+2025-10-28 02:21:46,276 - redis_rejection_cache - WARNING - ⚠️ Redis not installed - rejection cache disabled
+2025-10-28 03:21:46.27
+7be154b8
+User
+2025-10-28 02:21:46,277 - redis_rejection_cache - INFO - ✅ Fallback in-memory rejection cache enabled with PROGRESSIVE TIMEOUTS
+2025-10-28 03:21:46.64
+7be154b8
+User
+2025-10-28 02:21:46,645 - database_archiver - INFO - ✅ Database archiver enabled
+2025-10-28 03:21:46.64
+7be154b8
+User
+2025-10-28 02:21:46,649 - monitoring_hooks - INFO - ✅ Monitoring hooks system initialized
+2025-10-28 03:21:46.65
+7be154b8
+User
+2025-10-28 02:21:46,651 - roi_tracker - INFO - 🎯 Real-Time ROI Tracker initialized
+2025-10-28 03:21:46.65
+7be154b8
+User
+2025-10-28 02:21:46,653 - signal_ratio_manager - INFO - 🎯 Signal Ratio Manager initialized - enforcing 80/20 bullish/learning ratio
+2025-10-28 03:21:46.68
+7be154b8
+User
+2025-10-28 02:21:46,685 - berlin_hourly_scheduler - INFO - ✅ Berlin Hourly Scheduler initialized with DURABLE PostgreSQL persistence
+2025-10-28 03:21:46.68
+7be154b8
+User
+2025-10-28 02:21:46,685 - berlin_hourly_scheduler - INFO - Timezone: Europe/Berlin
+2025-10-28 03:21:46.68
+7be154b8
+User
+2025-10-28 02:21:46,687 - __main__ - INFO - ✅ Flask app context initialized for database operations
+2025-10-28 03:21:47.53
+7be154b8
+User
+2025-10-28 02:21:47,533 - __main__ - INFO - ✅ Database schema verified/created - all tables ready
+2025-10-28 03:21:47.78
+7be154b8
+User
+2025-10-28 02:21:47,781 - __main__ - INFO - 🚀 Starting Solana Token Discovery Bot
+2025-10-28 03:21:47.78
+7be154b8
+User
+2025-10-28 02:21:47,781 - __main__ - INFO - 📊 Token tracking system has been reset - tracking new tokens only
+2025-10-28 03:21:47.78
+7be154b8
+User
+2025-10-28 02:21:47,783 - bot_reliability_monitor - INFO - 🔍 Bot reliability monitor started
+2025-10-28 03:21:47.78
+7be154b8
+User
+2025-10-28 02:21:47,783 - bot_reliability_monitor - INFO - ✅ Reliability monitoring enabled
+2025-10-28 03:21:47.78
+7be154b8
+User
+2025-10-28 02:21:47,784 - __main__ - INFO - ✅ Berlin hourly report scheduler started - reports at XX:00 only
+2025-10-28 03:21:47.78
+7be154b8
+User
+2025-10-28 02:21:47,784 - bot_reliability_monitor - WARNING - 💀 Bot heartbeat lost - attempting restart...
+2025-10-28 03:21:47.78
+7be154b8
+User
+2025-10-28 02:21:47,785 - bot_reliability_monitor - INFO - 🔄 Restarting bot due to heartbeat failure...
+2025-10-28 03:21:47.86
+7be154b8
+System
+command finished with error [sh -c python start_bot.py]: signal: terminated
+2025-10-28 03:21:52.01
+7be154b8
+User
+2025-10-28 02:21:52,011 - telegram_universal_blocker - INFO - ✅ Layer 1: requests.post patched
+2025-10-28 03:21:52.01
+7be154b8
+User
+2025-10-28 02:21:52,012 - telegram_universal_blocker - INFO - ✅ Layer 2: urllib.request.urlopen patched
+2025-10-28 03:21:52.01
+7be154b8
+User
+2025-10-28 02:21:52,012 - telegram_universal_blocker - INFO - ✅ Layer 3: http.client patched
+2025-10-28 03:21:52.02
+7be154b8
+User
+2025-10-28 02:21:52,019 - telegram_universal_blocker - INFO - ⏭️ python-telegram-bot not installed, skipping
