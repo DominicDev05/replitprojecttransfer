@@ -21,6 +21,7 @@ from dexscreener_data_verifier import DexScreenerDataVerifier
 from exit_strategy_ai_learning import exit_strategy_ai
 from buy_signal_ai_learning import buy_signal_ai
 from market_correlation_detector import market_correlation_detector
+from production_logger import prod_log
 
 logger = logging.getLogger(__name__)
 
@@ -1268,7 +1269,32 @@ class TokenMonitoringManager:
             # Determine if monitoring continues after this take profit
             monitoring_continues = not will_stop_monitoring
             
-            await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True, pattern_analysis=pattern_analysis)
+            telegram_success = await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True, pattern_analysis=pattern_analysis)
+            
+            # Log to production logger
+            prod_log.telegram_signal(
+                signal_type=signal_type,
+                token_address=state.address,
+                token_name=state.name,
+                success=telegram_success if isinstance(telegram_success, bool) else True
+            )
+            prod_log.info(
+                'exit_signal_generated',
+                f"TP signal generated: {state.name} at {roi_percent:.1f}% ROI",
+                token_address=state.address,
+                token_name=state.name,
+                token_symbol=state.symbol,
+                details={
+                    'signal_type': signal_type,
+                    'roi_pct': roi_percent,
+                    'max_roi_pct': state.max_roi_pct,
+                    'entry_price': state.entry_price,
+                    'current_price': state.current_price,
+                    'ai_reasoning': reason[:200],
+                    'monitoring_continues': monitoring_continues,
+                    'pattern_analysis': bool(pattern_analysis)
+                }
+            )
             
             # Update in-memory state
             state.last_signal_time = time.time()
@@ -1323,9 +1349,37 @@ class TokenMonitoringManager:
                     db.session.add(exit_signal)
                     db.session.commit()
                     logger.info(f"💾 Saved TAKE_PROFIT signal to database: {state.name} ({outcome})")
+                    
+                    # Log to production logger
+                    prod_log.database_write(
+                        operation='save_exit_signal',
+                        token_address=state.address,
+                        success=True,
+                        details={
+                            'token_name': state.name,
+                            'exit_type': 'TAKE_PROFIT',
+                            'roi_pct': roi_percent,
+                            'max_roi_pct': state.max_roi_pct,
+                            'outcome': outcome,
+                            'hours_held': (time.time() - state.entry_time) / 3600,
+                            'ai_reasoning': reason[:200]
+                        }
+                    )
             
             except Exception as db_error:
                 logger.error(f"❌ Failed to save exit signal to database: {db_error}")
+                # Log database write failure to production logger
+                prod_log.database_write(
+                    operation='save_exit_signal',
+                    token_address=state.address,
+                    success=False,
+                    error=db_error,
+                    details={
+                        'token_name': state.name,
+                        'exit_type': 'TAKE_PROFIT',
+                        'roi_pct': roi_percent
+                    }
+                )
             
         except Exception as e:
             logger.error(f"❌ Failed to send take-profit signal: {e}")
@@ -1385,7 +1439,32 @@ class TokenMonitoringManager:
             
             # Send full exit signal with monitoring info
             roi_percent = state.current_roi_pct
-            await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis)
+            telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis)
+            
+            # Log to production logger
+            prod_log.telegram_signal(
+                signal_type='SELL',
+                token_address=state.address,
+                token_name=state.name,
+                success=telegram_success if isinstance(telegram_success, bool) else True
+            )
+            prod_log.info(
+                'exit_signal_generated',
+                f"SELL signal generated: {state.name} at {roi_percent:.1f}% ROI",
+                token_address=state.address,
+                token_name=state.name,
+                token_symbol=state.symbol,
+                details={
+                    'signal_type': 'SELL',
+                    'roi_pct': roi_percent,
+                    'max_roi_pct': state.max_roi_pct,
+                    'entry_price': state.entry_price,
+                    'current_price': state.current_price,
+                    'ai_reasoning': reason[:200],
+                    'monitoring_hours': monitoring_hours,
+                    'pattern_analysis': bool(pattern_analysis)
+                }
+            )
             
             # Update in-memory state
             state.signals_sent.append("SELL")
@@ -1460,6 +1539,22 @@ class TokenMonitoringManager:
                     db.session.add(exit_signal)
                     db.session.commit()
                     logger.info(f"💾 Saved SELL signal to database: {state.name} ({outcome})")
+                    
+                    # Log to production logger
+                    prod_log.database_write(
+                        operation='save_exit_signal',
+                        token_address=state.address,
+                        success=True,
+                        details={
+                            'token_name': state.name,
+                            'exit_type': 'SELL',
+                            'roi_pct': roi_percent,
+                            'max_roi_pct': state.max_roi_pct,
+                            'outcome': outcome,
+                            'hours_held': monitoring_hours,
+                            'ai_reasoning': reason[:200]
+                        }
+                    )
                 
                 # 🧠 RELOAD AI LEARNING DATA - CRITICAL FOR CONTINUOUS IMPROVEMENT
                 logger.info(f"🔄 Reloading AI learning data after {state.name} exit...")
@@ -1480,6 +1575,18 @@ class TokenMonitoringManager:
             
             except Exception as db_error:
                 logger.error(f"❌ Failed to save exit signal to database: {db_error}")
+                # Log database write failure to production logger
+                prod_log.database_write(
+                    operation='save_exit_signal',
+                    token_address=state.address,
+                    success=False,
+                    error=db_error,
+                    details={
+                        'token_name': state.name,
+                        'exit_type': 'SELL',
+                        'roi_pct': roi_percent
+                    }
+                )
             
         except Exception as e:
             logger.error(f"❌ Failed to send sell signal: {e}")
