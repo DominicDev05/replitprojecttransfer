@@ -1,0 +1,58 @@
+Time
+Log
+10-28 11:42:37
+starting up user application
+10-28 11:44:11
+2025-10-28 10:44:11,950 - berlin_hourly_scheduler - INFO - ================================================================================
+10-28 11:44:11
+2025-10-28 10:44:11,950 - berlin_hourly_scheduler - INFO - ⏰ Current Berlin time: 11:44:11
+10-28 11:44:11
+2025-10-28 10:44:11,950 - berlin_hourly_scheduler - INFO - ⏰ Sleeping 949s until next top of hour: 12:00:00
+10-28 11:44:11
+2025-10-28 10:44:11,950 - passive_learning - INFO - 🎓 Passive learning tracker started
+10-28 11:44:12
+2025-10-28 10:44:12,007 - __main__ - ERROR - 🔥 Fatal error: ProductionLogger._log() got an unexpected keyword argument 'traceback'
+10-28 11:44:12
+🚀 Running in DEPLOYMENT mode - web dashboard managed by Replit
+10-28 11:44:12
+✅ Web dashboard handled by deployment - skipping local verification
+10-28 11:44:12
+🤖 Starting Solana memecoin trading bot...
+10-28 11:44:12
+================================================================================
+10-28 11:44:12
+🚫 TELEGRAM UNIVERSAL BLOCKER ACTIVE
+10-28 11:44:12
+================================================================================
+10-28 11:44:12
+✅ Blocking old format reports with 'CONVERSION RATES' across ALL libraries
+10-28 11:44:12
+✅ Trading channel (-1002949350483) protected from spam
+10-28 11:44:12
+================================================================================
+10-28 11:44:12
+🛡️ Installing Telegram Network Guard...
+10-28 11:44:12
+✅ Telegram Network Guard active - all unauthorized sends will be blocked
+10-28 11:44:12
+✅ Database connected: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+10-28 11:44:12
+✅ SocialVerifier INIT complete
+10-28 11:44:12
+command finished successfully with exit code 0
+10-28 11:44:12
+main done, exiting
+10-28 11:45:19
+2025-10-28 10:45:19,101 - telegram_universal_blocker - INFO - ✅ Layer 2: urllib.request.urlopen patched
+10-28 11:45:19
+2025-10-28 10:45:19,104 - telegram_universal_blocker - INFO - ⏭️ python-telegram-bot not installed, skipping
+10-28 11:45:19
+2025-10-28 10:45:19,104 - telegram_universal_blocker - INFO - 🚫 TELEGRAM UNIVERSAL BLOCKER ACTIVE
+10-28 11:45:19
+2025-10-28 10:45:19,104 - telegram_universal_blocker - INFO - ✅ Trading channel (-1002949350483) protected from spam
+10-28 11:45:19
+2025-10-28 10:45:19,107 - telegram_network_guard - INFO - ✅ Only unified_sender.py can send telegram messages
+10-28 11:45:20
+2025-10-28 10:45:20,723 - super_ai - INFO - 📊 Loaded 1697 total historical signals
+10-28 11:45:20
+2025-10-28 10:45:20,724 - super_ai - INFO - 📚 Loaded 1697 historical patterns for analysis

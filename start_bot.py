@@ -196,7 +196,7 @@ async def main():
         error_traceback = ''.join(traceback.format_exception(type(e), e, e.__traceback__))
         logger.error(f"❌ Failed to initialize token monitoring system: {e}")
         logger.error(f"📋 Full traceback:\n{error_traceback}")
-        prod_log.error('monitoring_init_failed', 'Failed to initialize monitoring system', error=e, traceback=error_traceback)
+        prod_log.error('monitoring_init_failed', f'Failed to initialize monitoring system: {e}\n{error_traceback}')
         logger.error(f"⚠️ Continuing without monitoring - signals will be sent but no exit tracking")
         token_monitor_manager = None  # Explicitly set to None on failure
 
