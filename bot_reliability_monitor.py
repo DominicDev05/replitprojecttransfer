@@ -26,6 +26,8 @@ class BotReliabilityMonitor:
         self.restart_count = 0
         self.max_restarts_per_hour = 10
         self.restart_times = []
+        self.startup_time = None  # Track when monitoring started
+        self.startup_grace_period = 120  # 2 minutes grace period for bot initialization
         
     def write_heartbeat(self):
         """Write heartbeat to file - called by main bot"""
@@ -93,10 +95,22 @@ class BotReliabilityMonitor:
     
     def monitor_loop(self):
         """Main monitoring loop"""
+        self.startup_time = time.time()
         logger.info("🔍 Bot reliability monitor started")
+        logger.info(f"⏳ Startup grace period: {self.startup_grace_period}s (heartbeat checks disabled)")
         
         while True:
             try:
+                # During startup grace period, skip heartbeat checks
+                elapsed = time.time() - self.startup_time
+                if elapsed < self.startup_grace_period:
+                    remaining = int(self.startup_grace_period - elapsed)
+                    if remaining % 30 == 0 or remaining < 10:  # Log every 30s or in last 10s
+                        logger.info(f"⏳ Startup grace period: {remaining}s remaining...")
+                    time.sleep(10)  # Check more frequently during startup
+                    continue
+                
+                # Grace period over - start normal monitoring
                 if not self.check_heartbeat():
                     logger.warning("💀 Bot heartbeat lost - attempting restart...")
                     self.restart_bot()

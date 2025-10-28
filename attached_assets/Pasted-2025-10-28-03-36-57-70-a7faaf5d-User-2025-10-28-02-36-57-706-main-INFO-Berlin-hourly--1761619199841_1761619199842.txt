@@ -1,0 +1,96 @@
+2025-10-28 03:36:57.70
+a7faaf5d
+User
+2025-10-28 02:36:57,706 - __main__ - INFO - ✅ Berlin hourly report scheduler started - reports at XX:00 only
+2025-10-28 03:36:57.70
+a7faaf5d
+User
+2025-10-28 02:36:57,707 - bot_reliability_monitor - WARNING - 💀 Bot heartbeat lost - attempting restart...
+2025-10-28 03:36:57.70
+a7faaf5d
+User
+2025-10-28 02:36:57,707 - bot_reliability_monitor - INFO - 🔄 Restarting bot due to heartbeat failure...
+2025-10-28 03:36:57.77
+a7faaf5d
+System
+command finished with error [sh -c python start_bot.py]: signal: terminated
+2025-10-28 03:37:02.10
+a7faaf5d
+User
+2025-10-28 02:37:02,102 - telegram_universal_blocker - INFO - ✅ Layer 3: http.client patched
+2025-10-28 03:37:02.10
+a7faaf5d
+User
+2025-10-28 02:37:02,104 - telegram_universal_blocker - INFO - ⏭️ python-telegram-bot not installed, skipping
+2025-10-28 03:37:02.10
+a7faaf5d
+User
+2025-10-28 02:37:02,104 - telegram_universal_blocker - INFO - ================================================================================
+2025-10-28 03:37:02.10
+a7faaf5d
+User
+2025-10-28 02:37:02,105 - telegram_universal_blocker - INFO - 🚫 TELEGRAM UNIVERSAL BLOCKER ACTIVE
+2025-10-28 03:37:02.10
+a7faaf5d
+User
+2025-10-28 02:37:02,105 - telegram_universal_blocker - INFO - ================================================================================
+2025-10-28 03:37:02.10
+a7faaf5d
+User
+2025-10-28 02:37:02,105 - telegram_universal_blocker - INFO - ✅ Blocking old format reports with 'CONVERSION RATES' across ALL libraries
+2025-10-28 03:37:02.10
+a7faaf5d
+User
+2025-10-28 02:37:02,105 - telegram_universal_blocker - INFO - ✅ Trading channel (-1002949350483) protected from spam
+2025-10-28 03:37:02.10
+a7faaf5d
+User
+2025-10-28 02:37:02,105 - telegram_universal_blocker - INFO - ================================================================================
+2025-10-28 03:37:02.10
+a7faaf5d
+User
+2025-10-28 02:37:02,106 - telegram_network_guard - INFO - 🛡️ Installing Telegram Network Guard...
+2025-10-28 03:37:02.10
+a7faaf5d
+User
+2025-10-28 02:37:02,106 - telegram_network_guard - INFO - ✅ Telegram Network Guard installed successfully
+2025-10-28 03:37:02.10
+a7faaf5d
+User
+2025-10-28 02:37:02,106 - telegram_network_guard - INFO - 🚫 All unauthorized Telegram API calls will be blocked
+2025-10-28 03:37:02.10
+a7faaf5d
+User
+2025-10-28 02:37:02,106 - telegram_network_guard - INFO - ✅ Only unified_sender.py can send telegram messages
+2025-10-28 03:37:02.10
+a7faaf5d
+User
+2025-10-28 02:37:02,107 - telegram_interceptor - INFO - ✅ Telegram interceptor installed - will log ALL telegram sends
+2025-10-28 03:37:02.38
+a7faaf5d
+User
+2025-10-28 02:37:02,383 - market_validator - INFO - Simple Market Validator initialized
+2025-10-28 03:37:02.38
+a7faaf5d
+User
+2025-10-28 02:37:02,389 - fixed_security_verification - INFO - 🔒 Fixed Security Verification System initialized
+2025-10-28 03:37:02.38
+a7faaf5d
+User
+2025-10-28 02:37:02,389 - fixed_security_verification - INFO - GoPlus API Key: Not provided
+2025-10-28 03:37:02.39
+a7faaf5d
+User
+2025-10-28 02:37:02,389 - fixed_security_verification - INFO - Security Thresholds: Min Score 7/10
+2025-10-28 03:37:03.48
+a7faaf5d
+User
+2025-10-28 02:37:03,487 - super_ai - INFO - 📊 Loaded 1697 total historical signals
+2025-10-28 03:37:03.48
+a7faaf5d
+User
+2025-10-28 02:37:03,488 - super_ai - INFO - 🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE
+2025-10-28 03:37:03.48
+a7faaf5d
+User
+2025-10-28 02:37:03,488 - super_ai - INFO - 📚 Loaded 1697 historical patterns for analysis
