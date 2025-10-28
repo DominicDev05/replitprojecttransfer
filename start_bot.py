@@ -642,21 +642,35 @@ async def main():
                                     continue
                                 
                                 # Mark token as discovered with entry metrics (for ROI calculations)
-                                mark_success = mark_token_discovered(
-                                    token_address=token_address,
-                                    token_name=token_name,
-                                    token_symbol=token_data.get('symbol', token_name),
-                                    entry_price=token_data.get('price', 0),
-                                    entry_market_cap=token_data.get('market_cap', 0),
-                                    entry_liquidity=token_data.get('liquidity', 0)
-                                )
-                                
-                                if mark_success:
+                                # 🔥 CRITICAL: This MUST succeed before sending signal (prevents zombie signals)
+                                try:
+                                    mark_success = mark_token_discovered(
+                                        token_address=token_address,
+                                        token_name=token_name,
+                                        token_symbol=token_data.get('symbol', token_name),
+                                        entry_price=token_data.get('price', 0),
+                                        entry_market_cap=token_data.get('market_cap', 0),
+                                        entry_liquidity=token_data.get('liquidity', 0)
+                                    )
+                                    
+                                    if not mark_success:
+                                        # Database write failed - ABORT signal to prevent zombie state
+                                        error_msg = f"❌ CRITICAL: Failed to mark {token_name} as discovered in database"
+                                        logger.error(error_msg)
+                                        logger.error(f"❌ ABORTING SIGNAL: Cannot send without database tracking")
+                                        rejection_tracker.log_rejection(token_data, "DB_WRITE_FAILED", error_msg)
+                                        continue  # Skip this token completely
+                                    
                                     logger.info(f"✅ FIRST TIME DISCOVERY: {token_name} - Entry MC ${token_data.get('market_cap', 0):,.0f}")
-                                else:
-                                    logger.warning(f"⚠️ Failed to mark {token_name} as discovered (continuing anyway)")
-                                
-                                logger.info(f"✅ PROCEEDING TO SIGNAL: {token_name} - No duplicate blocking")
+                                    logger.info(f"✅ PROCEEDING TO SIGNAL: {token_name} - Database tracking confirmed")
+                                    
+                                except Exception as db_error:
+                                    # Database operation raised exception - ABORT signal
+                                    error_msg = f"❌ CRITICAL: Database error marking {token_name}: {db_error}"
+                                    logger.error(error_msg, exc_info=True)
+                                    logger.error(f"❌ ABORTING SIGNAL: Cannot proceed without database persistence")
+                                    rejection_tracker.log_rejection(token_data, "DB_ERROR", str(db_error))
+                                    continue  # Skip this token completely
                                 
                                 # 📊 ADD SUPER AI DATA TO TOKEN for tracking and Telegram
                                 token_data['ai_confidence'] = final_confidence

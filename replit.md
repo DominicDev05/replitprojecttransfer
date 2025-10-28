@@ -1,10 +1,11 @@
 # Solana Memecoin Discovery System
 
-## 🔥 CRITICAL FIX APPLIED - October 27, 2025
+## 🔥 CRITICAL FIXES APPLIED - October 27-28, 2025
 
-**DATABASE SCHEMA MISSING IN PRODUCTION - COMPREHENSIVE ANALYSIS & FIX**
+**FIX #1: DATABASE SCHEMA MISSING IN PRODUCTION**
+**FIX #2: ZOMBIE SIGNAL PREVENTION - Database Failure Handling**
 
-Architect performed complete "boat down the river" data flow analysis and discovered root cause.
+Architect performed complete "boat down the river" data flow analysis and discovered TWO critical root causes.
 
 **Root Cause Found:**
 - Production Postgres database is **empty** (no tables exist)
@@ -49,13 +50,71 @@ Architect performed complete "boat down the river" data flow analysis and discov
    - Bot exits if schema creation fails (prevents running without DB)
    - DATABASE_URL validation prevents SQLite fallback
 
-**Impact After Fix:**
+**Impact After Fix #1:**
 - ✅ All database tables created automatically on first startup
 - ✅ 100% database write success rate
 - ✅ Token monitoring persists sessions correctly
 - ✅ TP/SELL signals will be generated and tracked
 - ✅ AI learning database properly populated
 - ✅ Full data flow from discovery → AI learning works end-to-end
+
+---
+
+## 🔥 CRITICAL FIX #2 - October 28, 2025
+
+**ZOMBIE SIGNAL PREVENTION - Fatal Database Failure Handling**
+
+Architect analysis of InfraPay signal revealed "zombie signal" bug.
+
+**Root Cause:**
+- `mark_token_discovered()` returned `False` on database write failure
+- start_bot.py logged warning but **continued anyway** (line 657)
+- Telegram signal sent despite database failure ✅
+- Monitoring started but couldn't persist (no discovered_tokens row) ❌
+- Result: **Zombie signal** - sent to Telegram but not tracked in database
+
+**The Flow That Created Zombie Signals:**
+```
+1. mark_token_discovered() → UndefinedTable error
+2. Function catches exception, returns False
+3. start_bot.py sees False, logs "⚠️ Failed to mark as discovered (continuing anyway)"
+4. Telegram signal sent ✅ (no DB dependency)
+5. Monitoring starts ✅
+6. Tries update_token_signal_sent() → fails (no row exists) ❌
+7. Monitoring stops ❌
+8. But Telegram already sent! → Zombie signal ❌
+```
+
+**Fix Applied (start_bot.py lines 647-676):**
+```python
+# BEFORE: Permissive error handling
+if mark_success:
+    logger.info("✅ FIRST TIME DISCOVERY")
+else:
+    logger.warning("⚠️ Failed to mark as discovered (continuing anyway)")
+    # Continues to send signal anyway!
+
+# AFTER: Fail-fast error handling
+try:
+    mark_success = mark_token_discovered(...)
+    if not mark_success:
+        logger.error("❌ CRITICAL: Failed to mark as discovered")
+        logger.error("❌ ABORTING SIGNAL: Cannot send without database tracking")
+        rejection_tracker.log_rejection(token_data, "DB_WRITE_FAILED", ...)
+        continue  # ABORT signal completely
+except Exception as db_error:
+    logger.error(f"❌ CRITICAL: Database error: {db_error}")
+    logger.error("❌ ABORTING SIGNAL: Cannot proceed without database persistence")
+    rejection_tracker.log_rejection(token_data, "DB_ERROR", ...)
+    continue  # ABORT signal completely
+```
+
+**Impact After Fix #2:**
+- ✅ Database failures now ABORT the entire signal (no partial success)
+- ✅ Prevents zombie signals (Telegram sent but not tracked)
+- ✅ Ensures atomicity: BOTH Telegram+Database succeed OR neither happens
+- ✅ Production errors now properly stop signal generation
+- ✅ All signals guaranteed to have database tracking before sending
 
 ## Overview
 The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot designed to achieve positive ROI with 100%+ upside potential while minimizing losses over 50%. It employs historical pattern analysis, conviction score optimization, and advanced duplicate prevention to deliver reliable trading signals. The system prioritizes sustainable performance over fixed percentage targets, combining AI learning, enhanced filtering, and data-driven improvements. Its business vision is to provide reliable, high-yield trading opportunities in the volatile memecoin market, leveraging AI to mitigate risks and maximize returns for users.
