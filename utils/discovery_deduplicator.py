@@ -12,6 +12,7 @@ import logging
 from datetime import datetime
 from typing import Optional, Tuple
 from models import app, db, DiscoveredToken
+from production_logger import prod_log
 
 logger = logging.getLogger(__name__)
 
@@ -97,12 +98,34 @@ def mark_token_discovered(
             db.session.commit()
             
             logger.info(f"✅ Marked token {token_symbol} ({token_address[:8]}...) as discovered at MC ${entry_market_cap:,.0f}")
+            prod_log.database_write(
+                operation='mark_discovered',
+                token_address=token_address,
+                success=True,
+                details={
+                    'token_name': token_name,
+                    'token_symbol': token_symbol,
+                    'entry_price': entry_price,
+                    'entry_mc': entry_market_cap,
+                    'entry_liquidity': entry_liquidity
+                }
+            )
             return True
             
     except Exception as e:
         logger.error(f"❌ Error marking token {token_address[:8]}... as discovered: {e}")
         logger.error(f"❌ Exception type: {type(e).__name__}")
         logger.error(f"❌ Full error: {str(e)}", exc_info=True)
+        prod_log.database_write(
+            operation='mark_discovered',
+            token_address=token_address,
+            success=False,
+            error=e,
+            details={
+                'token_name': token_name,
+                'token_symbol': token_symbol
+            }
+        )
         try:
             db.session.rollback()
         except:

@@ -663,8 +663,26 @@ async def main():
 
                                 if mark_success:
                                     logger.info(f"✅ FIRST TIME DISCOVERY: {token_name} - Entry MC ${token_data.get('market_cap', 0):,.0f}")
+                                    prod_log.token_discovered(
+                                        token_address=token_address,
+                                        token_name=token_name,
+                                        market_cap=token_data.get('market_cap', 0),
+                                        liquidity=token_data.get('liquidity', 0)
+                                    )
+                                    prod_log.database_write(
+                                        operation='mark_discovered',
+                                        token_address=token_address,
+                                        success=True,
+                                        details={'entry_price': token_data.get('price', 0), 'entry_mc': token_data.get('market_cap', 0)}
+                                    )
                                 else:
                                     logger.warning(f"⚠️ Failed to mark {token_name} as discovered (continuing anyway)")
+                                    prod_log.database_write(
+                                        operation='mark_discovered',
+                                        token_address=token_address,
+                                        success=False,
+                                        details={'token_name': token_name}
+                                    )
 
                                 logger.info(f"✅ PROCEEDING TO SIGNAL: {token_name} - No duplicate blocking")
 
@@ -787,6 +805,12 @@ async def main():
 
                                 if telegram_success:
                                     logger.info(f"📤 Telegram signal sent for {token_name}")
+                                    prod_log.telegram_signal(
+                                        signal_type=signal_type,
+                                        token_address=token_address,
+                                        token_name=token_name,
+                                        success=True
+                                    )
 
                                     # 🎯 START TOKEN MONITORING FOR EXIT SIGNALS
                                     # 🔥 CRITICAL: Check if token_monitor_manager is initialized
@@ -826,6 +850,13 @@ async def main():
 
                                             if monitoring_started:
                                                 logger.info(f"🔍 Started AI monitoring for {token_name} - watching for exit signals")
+                                                prod_log.monitoring_event(
+                                                    event_type='started',
+                                                    token_address=token_address,
+                                                    token_name=token_name,
+                                                    success=True,
+                                                    details={'signal_type': signal_type, 'entry_price': entry_price, 'entry_mc': entry_mc}
+                                                )
 
                                                 # Get the monitoring session ID from the state
                                                 try:
@@ -890,6 +921,13 @@ async def main():
                                             else:
                                                 logger.error(f"🚨 CRITICAL: Failed to start monitoring for {token_name} - Check for historical exits or database errors!")
                                                 logger.error(f"🚨 Signal was sent but monitoring never started - This is a BUG that needs investigation")
+                                                prod_log.monitoring_event(
+                                                    event_type='start_failed',
+                                                    token_address=token_address,
+                                                    token_name=token_name,
+                                                    success=False,
+                                                    details={'signal_type': signal_type, 'reason': 'monitoring_started returned False'}
+                                                )
 
                                                 # 🔥 CLEANUP: Record monitoring failure to database
                                                 try:
@@ -915,10 +953,24 @@ async def main():
 
                                         except Exception as monitor_error:
                                             logger.error(f"❌ Error starting token monitoring for {token_name}: {monitor_error}")
+                                            prod_log.monitoring_event(
+                                                event_type='start_error',
+                                                token_address=token_address,
+                                                token_name=token_name,
+                                                success=False,
+                                                error=monitor_error,
+                                                details={'signal_type': signal_type}
+                                            )
                                             # Don't fail the signal if monitoring fails
 
                                 else:
                                     logger.error(f"❌ Failed to send Telegram signal for {token_name}")
+                                    prod_log.telegram_signal(
+                                        signal_type=signal_type,
+                                        token_address=token_address,
+                                        token_name=token_name,
+                                        success=False
+                                    )
                                     rejection_tracker.log_rejection(token_data, "TELEGRAM_FAILED", "Telegram delivery failed")
                             else:
                                 rejection_reason = f"Conviction score {conviction_score}/12 insufficient for signal generation"
