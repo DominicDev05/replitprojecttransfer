@@ -32,7 +32,7 @@ The system utilizes a multi-stage progressive token reprocessing pipeline includ
 - **Caching Layer**: LRU eviction for memory management and API call reduction.
 - **Offline-Resistant Operation**: Persistent storage, append-only logging, and background sync.
 - **Crash-Proof Auto-Restart**: Automatic bot restarts with exponential backoff and detailed crash logging.
-- **Production Logging System**: Database-backed for real-time visibility into deployment events, capturing token context, event details, and error stack traces. Includes fail-safe logging, specialized methods for various events, and automatic log cleanup.
+- **Production Logging System**: Database-backed for real-time visibility into complete signal lifecycle (entry + exit). Captures 100% of critical events including token discovery, database writes, Telegram sends, TP/SELL signals with ROI/AI reasoning/pattern analysis. Even database write failures preserve full AI learning data (max ROI, outcome, hours held, session ID). Fail-safe design prevents logging errors from crashing bot. Auto-cleanup maintains 7-day retention window.
 
 ### Data Storage & Tracking
 - **JSON-based Storage**: Token memory system with 24-hour tracking for deduplication.
