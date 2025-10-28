@@ -1368,7 +1368,8 @@ class TokenMonitoringManager:
             
             except Exception as db_error:
                 logger.error(f"❌ Failed to save exit signal to database: {db_error}")
-                # Log database write failure to production logger
+                # Log database write failure to production logger with FULL AI learning data
+                outcome = 'WIN' if roi_percent >= 20 else 'BREAKEVEN' if roi_percent > 0 else 'LOSS'
                 prod_log.database_write(
                     operation='save_exit_signal',
                     token_address=state.address,
@@ -1377,7 +1378,12 @@ class TokenMonitoringManager:
                     details={
                         'token_name': state.name,
                         'exit_type': 'TAKE_PROFIT',
-                        'roi_pct': roi_percent
+                        'roi_pct': roi_percent,
+                        'max_roi_pct': state.max_roi_pct,
+                        'outcome': outcome,
+                        'hours_held': (time.time() - state.entry_time) / 3600,
+                        'ai_reasoning': reason[:200],
+                        'monitoring_session_id': state.monitoring_session_id
                     }
                 )
             
@@ -1575,7 +1581,8 @@ class TokenMonitoringManager:
             
             except Exception as db_error:
                 logger.error(f"❌ Failed to save exit signal to database: {db_error}")
-                # Log database write failure to production logger
+                # Log database write failure to production logger with FULL AI learning data
+                outcome = 'WIN' if roi_percent >= 20 else 'BREAKEVEN' if roi_percent > 0 else 'LOSS'
                 prod_log.database_write(
                     operation='save_exit_signal',
                     token_address=state.address,
@@ -1584,7 +1591,12 @@ class TokenMonitoringManager:
                     details={
                         'token_name': state.name,
                         'exit_type': 'SELL',
-                        'roi_pct': roi_percent
+                        'roi_pct': roi_percent,
+                        'max_roi_pct': state.max_roi_pct,
+                        'outcome': outcome,
+                        'hours_held': monitoring_hours,
+                        'ai_reasoning': reason[:200],
+                        'monitoring_session_id': state.monitoring_session_id
                     }
                 )
             
