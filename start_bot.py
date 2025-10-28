@@ -33,44 +33,55 @@ def check_port_open(port, host='0.0.0.0', timeout=1):
         return False
 
 # Start Flask/gunicorn in background (for web dashboard)
-print("🌐 Starting Flask web dashboard in background...")
+# ⚠️ DEPLOYMENT CHECK: Skip Flask subprocess if running in Replit deployment
+# (deployment already manages the web server)
+is_deployed = os.environ.get('REPL_DEPLOYMENT') == '1' or os.environ.get('REPLIT_DEPLOYMENT') == '1'
 
-# Production-safe: No PIPE (prevents deadlock), no --reload (prevents instability)
-flask_log = open('/tmp/flask_gunicorn.log', 'a')
-flask_process = subprocess.Popen(
-    ['gunicorn', '--bind', '0.0.0.0:5000', 'main:app', '--workers', '2'],
-    stdout=flask_log,
-    stderr=flask_log,
-    start_new_session=True  # Detach from parent
-)
-print(f"✅ Flask web dashboard started (PID: {flask_process.pid})")
+if is_deployed:
+    print("🚀 Running in DEPLOYMENT mode - web dashboard managed by Replit")
+    flask_process = None
+else:
+    print("🌐 Starting Flask web dashboard in background (workspace mode)...")
+    
+    # Production-safe: No PIPE (prevents deadlock), no --reload (prevents instability)
+    flask_log = open('/tmp/flask_gunicorn.log', 'a')
+    flask_process = subprocess.Popen(
+        ['gunicorn', '--bind', '0.0.0.0:5000', 'main:app', '--workers', '2'],
+        stdout=flask_log,
+        stderr=flask_log,
+        start_new_session=True  # Detach from parent
+    )
+    print(f"✅ Flask web dashboard started (PID: {flask_process.pid})")
 
-# Verify Flask actually started successfully
-print("⏳ Verifying Flask startup...")
-startup_verified = False
-for attempt in range(10):  # Try for 10 seconds
-    time.sleep(1)
+# Verify Flask actually started successfully (skip if deployed)
+if flask_process is not None:
+    print("⏳ Verifying Flask startup...")
+    startup_verified = False
+    for attempt in range(10):  # Try for 10 seconds
+        time.sleep(1)
 
-    # Check if process is still alive
-    if flask_process.poll() is not None:
-        print(f"❌ CRITICAL: Flask exited early with code {flask_process.returncode}")
-        print("📋 Last 20 lines of Flask log:")
-        flask_log.close()
-        with open('/tmp/flask_gunicorn.log', 'r') as f:
-            lines = f.readlines()
-            print(''.join(lines[-20:]))
-        print("⚠️ Continuing without web dashboard...")
-        flask_process = None  # Mark as failed
-        break
+        # Check if process is still alive
+        if flask_process.poll() is not None:
+            print(f"❌ CRITICAL: Flask exited early with code {flask_process.returncode}")
+            print("📋 Last 20 lines of Flask log:")
+            flask_log.close()
+            with open('/tmp/flask_gunicorn.log', 'r') as f:
+                lines = f.readlines()
+                print(''.join(lines[-20:]))
+            print("⚠️ Continuing without web dashboard...")
+            flask_process = None  # Mark as failed
+            break
 
-    # Check if port is accepting connections
-    if check_port_open(5000):
-        startup_verified = True
-        print(f"✅ Flask verified running on port 5000 after {attempt + 1}s")
-        break
+        # Check if port is accepting connections
+        if check_port_open(5000):
+            startup_verified = True
+            print(f"✅ Flask verified running on port 5000 after {attempt + 1}s")
+            break
 
-if not startup_verified and flask_process is not None:
-    print("⚠️ Flask may not be fully ready, but continuing with bot startup...")
+    if not startup_verified and flask_process is not None:
+        print("⚠️ Flask may not be fully ready, but continuing with bot startup...")
+else:
+    print("✅ Web dashboard handled by deployment - skipping local verification")
 
 # ================================
 # START TRADING BOT
