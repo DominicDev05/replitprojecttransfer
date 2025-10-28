@@ -425,6 +425,44 @@ class EntryChartPatterns(db.Model):
         Index('idx_token_timestamp', 'token_address', 'signal_timestamp'),
     )
 
+class ProductionLog(db.Model):
+    """
+    Real-time production event logging for deployment visibility.
+    Enables workspace to see production events, errors, and debugging info.
+    Auto-cleanup: Logs older than 7 days are automatically deleted.
+    """
+    __tablename__ = 'production_logs'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Event classification
+    timestamp = db.Column(db.DateTime, default=datetime.utcnow, nullable=False, index=True)
+    level = db.Column(db.String(20), nullable=False, index=True)  # INFO, WARNING, ERROR, CRITICAL
+    event_type = db.Column(db.String(50), nullable=False, index=True)  # token_discovered, db_write, telegram_sent, etc.
+    
+    # Token context (if applicable)
+    token_address = db.Column(db.String(64), index=True)
+    token_name = db.Column(db.String(200))
+    token_symbol = db.Column(db.String(50))
+    
+    # Event details
+    message = db.Column(db.Text, nullable=False)  # Human-readable message
+    details = db.Column(db.Text)  # JSON data for additional context
+    
+    # Error tracking
+    error_type = db.Column(db.String(100))  # Exception type
+    stack_trace = db.Column(db.Text)  # Full stack trace for errors
+    
+    # Performance tracking
+    execution_time_ms = db.Column(db.Float)  # How long did operation take
+    
+    # Indexes for fast queries
+    __table_args__ = (
+        Index('idx_timestamp_level', 'timestamp', 'level'),
+        Index('idx_event_type', 'event_type'),
+        Index('idx_token_logs', 'token_address', 'timestamp'),
+    )
+
 class ExitChartPatterns(db.Model):
     """
     Stores chart patterns detected at exit signals for AI learning.

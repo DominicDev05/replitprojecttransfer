@@ -125,6 +125,9 @@ from bot_reliability_monitor import heartbeat, start_monitoring
 # Import Berlin timezone hourly reporter
 from berlin_hourly_scheduler import berlin_scheduler
 
+# 🔥 Import production logger for deployment visibility
+from production_logger import prod_log
+
 async def main():
     """Main bot loop"""
     # 🔥 CRITICAL FIX: Push Flask app context for database operations
@@ -137,8 +140,10 @@ async def main():
     try:
         db.create_all()
         logger.info("✅ Database schema verified/created - all tables ready")
+        prod_log.info('bot_startup', '✅ Database schema verified/created - all tables ready')
     except Exception as schema_error:
         logger.critical(f"❌ FATAL: Cannot create database schema: {schema_error}")
+        prod_log.critical('database_bootstrap_failed', 'Failed to create database schema', error=schema_error)
         logger.critical("🛑 Bot cannot start without database tables - exiting")
         raise SystemExit(1)
 
@@ -169,12 +174,14 @@ async def main():
         from token_monitoring_manager import token_monitor_manager
         await token_monitor_manager.recovery_startup()
         logger.info("✅ Token monitoring system initialized successfully")
+        prod_log.info('monitoring_init', '✅ Token monitoring system initialized successfully')
 
         # Inject state_manager into berlin_scheduler to show active positions
         berlin_scheduler.state_manager = token_monitor_manager.state_manager
         logger.info("✅ Berlin scheduler connected to monitoring state")
     except Exception as e:
         logger.error(f"❌ Failed to initialize token monitoring system: {e}")
+        prod_log.error('monitoring_init_failed', 'Failed to initialize monitoring system', error=e)
         logger.error(f"⚠️ Continuing without monitoring - signals will be sent but no exit tracking")
         token_monitor_manager = None  # Explicitly set to None on failure
 
