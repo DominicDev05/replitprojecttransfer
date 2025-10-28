@@ -360,15 +360,25 @@ class TrackingStateManager:
             return False
     
     def load_state(self, address: str) -> Optional[TrackingState]:
-        """Load tracking state from disk"""
+        """Load tracking state from disk with robust error handling for fresh deployments"""
         try:
             file_path = self._get_file_path(address)
             
             if not os.path.exists(file_path):
                 return None
             
-            with open(file_path, 'r') as f:
-                state_dict = json.load(f)
+            # 🛡️ DEFENSIVE: Guard against corrupted JSON files
+            try:
+                with open(file_path, 'r') as f:
+                    state_dict = json.load(f)
+            except json.JSONDecodeError as e:
+                logger.error(f"❌ Corrupted tracking file {file_path}: {e}")
+                logger.info(f"🗑️ Removing corrupted file: {file_path}")
+                os.remove(file_path)
+                return None
+            except Exception as e:
+                logger.error(f"❌ Failed to read tracking file {file_path}: {e}")
+                return None
             
             # Convert string enums back to enum objects
             state_dict['status'] = MonitoringStatus(state_dict['status'])
@@ -402,27 +412,50 @@ class TrackingStateManager:
             return False
     
     def get_all_active_states(self) -> List[TrackingState]:
-        """Get all active tracking states"""
+        """Get all active tracking states with defensive error handling for fresh deployments"""
         active_states = []
         
         try:
+            # 🛡️ DEFENSIVE: Ensure storage directory exists (fresh deployments)
+            os.makedirs(self.storage_dir, exist_ok=True)
+            
             logger.info(f"🔍 Searching for active states in {self.storage_dir}")
-            files = os.listdir(self.storage_dir)
+            
+            # 🛡️ DEFENSIVE: Guard against missing/unreadable directory
+            try:
+                files = os.listdir(self.storage_dir)
+            except FileNotFoundError:
+                logger.warning(f"⚠️ Storage directory doesn't exist yet: {self.storage_dir}")
+                logger.info("✅ Starting with clean slate (no active positions)")
+                return []
+            except Exception as e:
+                logger.error(f"❌ Cannot read storage directory: {e}")
+                logger.info("✅ Starting with clean slate (no active positions)")
+                return []
+            
             logger.info(f"🔍 Found {len(files)} tracking files")
             
             for filename in files:
                 if filename.endswith('.json'):
                     address = filename[:-5]  # Remove .json extension
-                    state = self.load_state(address)
                     
-                    if state:
-                        logger.debug(f"📄 Loaded {state.symbol} ({state.name}) - status: {state.status.value}")
-                        if state.status == MonitoringStatus.ACTIVE:
-                            active_states.append(state)
-                            logger.info(f"✅ Active position found: {state.symbol} at {state.current_roi_pct:+.1f}% ROI")
+                    # 🛡️ DEFENSIVE: Each file load is independent - one failure doesn't crash all
+                    try:
+                        state = self.load_state(address)
+                        
+                        if state:
+                            logger.debug(f"📄 Loaded {state.symbol} ({state.name}) - status: {state.status.value}")
+                            if state.status == MonitoringStatus.ACTIVE:
+                                active_states.append(state)
+                                logger.info(f"✅ Active position found: {state.symbol} at {state.current_roi_pct:+.1f}% ROI")
+                    except Exception as e:
+                        logger.error(f"❌ Failed to load {filename}: {e}")
+                        continue  # Skip corrupted file, continue with others
                         
         except Exception as e:
             logger.error(f"❌ Failed to load active states: {e}", exc_info=True)
+            logger.info("✅ Starting with clean slate (no active positions)")
+            return []  # Return empty instead of crashing
         
         logger.info(f"📊 Total active positions: {len(active_states)}")
         return active_states

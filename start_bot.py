@@ -191,8 +191,12 @@ async def main():
         berlin_scheduler.state_manager = token_monitor_manager.state_manager
         logger.info("✅ Berlin scheduler connected to monitoring state")
     except Exception as e:
+        # 🛡️ DEFENSIVE: Full traceback logging for fresh deployment debugging
+        import traceback
+        error_traceback = ''.join(traceback.format_exception(type(e), e, e.__traceback__))
         logger.error(f"❌ Failed to initialize token monitoring system: {e}")
-        prod_log.error('monitoring_init_failed', 'Failed to initialize monitoring system', error=e)
+        logger.error(f"📋 Full traceback:\n{error_traceback}")
+        prod_log.error('monitoring_init_failed', 'Failed to initialize monitoring system', error=e, traceback=error_traceback)
         logger.error(f"⚠️ Continuing without monitoring - signals will be sent but no exit tracking")
         token_monitor_manager = None  # Explicitly set to None on failure
 

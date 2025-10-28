@@ -1,0 +1,50 @@
+10-28 03:47:17
+💧 Liquidity: $69K
+10-28 03:47:17
+10-28 03:47:17
+10-28 03:47:17
+**Why collecting data on xNova402...
+10-28 03:47:17
+2025-10-28 02:47:17,134 - telegram_interceptor - INFO -
+10-28 03:47:17
+📋 CALL STACK:
+10-28 03:47:17
+2025-10-28 02:47:17,137 - telegram_interceptor - INFO - File "/home/runner/workspace/start_bot.py", line 1020, in
+10-28 03:47:17
+2025-10-28 02:47:17,138 - telegram_interceptor - INFO - File "/home/runner/workspace/start_bot.py", line 802, in main
+10-28 03:47:17
+telegram_success = await signal_bus.send_buy_signal(
+10-28 03:47:17
+success = await self._send_telegram_message(message)
+10-28 03:47:17
+2025-10-28 02:47:17,138 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 672, in _send_telegram_message
+10-28 03:47:17
+response = requests.post(url, data=data, timeout=30)
+10-28 03:47:17
+2025-10-28 02:47:17,138 - telegram_interceptor - INFO - ================================================================================
+10-28 03:47:17
+2025-10-28 02:47:17,547 - unified_sender - INFO - ✅ [UnifiedSender] Message sent successfully via Telegram API
+10-28 03:47:17
+{"timestamp": "2025-10-28T02:47:17.547781", "event": "TELEGRAM_SEND", "token_address": "Bt7rUdZ62TWyHB5HsBjLhFqQ3VDg42VUb5Ttwiqvpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 xNova402 ($NOVA)\n📐 Bt7rUdZ62TWyHB5HsBjLhFqQ3VDg42VUb5Ttwiqvpump\n\n💎 Market Cap: $307K\n🕙 Created: 3 hours ago\n📈 5min Vol: $7K\n💧 Liquidity: $", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1246, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761619638, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 xNova402 ($NOVA)\n📐 Bt7rUdZ62TWyHB5HsBjLhFqQ3VDg42VUb5Ttwiqvpump\n\n💎 Market Cap: $307K\n🕙 Created: 3 hours ago\n📈 5min Vol: $7K\n💧 Liquidity: $69K\n\n🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (47% confidence)\n\nWhy collecting data on xNova402:\n• Passes basic security checks (not a rug pull)\n• Has measurable social activity for tracking\n• Will help build historical pattern database\n• Borderline metrics make it perfect for learning\n\nNote: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 47%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 73, "length": 5, "type": "cashtag"}]}}}
+10-28 03:47:17
+2025-10-28 02:47:17,819 - bulletproof_dedup - INFO - ✅ PROCESS TRACKING: xNova402 marked as sent by PID 15
+10-28 03:47:17
+2025-10-28 02:47:17,822 - unified_sender - INFO - ✅ [UnifiedSender] BACKUP tracking updated: buy for Bt7rUdZ6...
+10-28 03:47:17
+2025-10-28 02:47:17,825 - offline_resistant_tracker - INFO - 🔄 Background sync thread started
+10-28 03:47:17
+2025-10-28 02:47:17,825 - offline_resistant_tracker - INFO - ✅ Offline-resistant tracker initialized
+10-28 03:47:17
+2025-10-28 02:47:17,835 - offline_resistant_tracker - INFO - ✅ Atomic temp file tracking successful for xNova402_1761619637
+10-28 03:47:17
+2025-10-28 02:47:17,852 - unified_sender - INFO - ✅ [UnifiedSender] Signal tracked via offline_resistant_tracker
+10-28 03:47:18
+2025-10-28 02:47:18,767 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for xNova402
+10-28 03:47:18
+2025-10-28 02:47:18,767 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: xNova402 (LEARNING, Score: 4, AI: 47.0%, Category: LEARNING_SIGNAL)
+10-28 03:47:18
+2025-10-28 02:47:18,768 - __main__ - INFO - 📤 Telegram signal sent for xNova402
+10-28 03:47:19
+2025-10-28 02:47:19,011 - __main__ - ERROR - ❌ Token monitoring system not available - skipping monitoring for xNova402
+10-28 03:47:19
+2025-10-28 02:47:19,012 - __main__ - INFO - ✅ Processed token: xNova402
