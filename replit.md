@@ -12,12 +12,15 @@ The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot
 - **Fix**: Made `update_token_signal_sent()` UPSERT - creates `discovered_tokens` record if missing instead of failing, added production logger integration for all database operations
 - **Result**: Entry signals now persist to signal_history table for ALL signal types, exit signals can save properly, AI learning enabled, resource waste eliminated (deduplication works), no more silent failures
 
-### Database Logging Enhancements (Latest)
-- **Comprehensive Database Write Logging**: All signal/exit writes now log detailed information including token data, database connection, record IDs, and success/failure status
+### Database Logging Enhancements (Latest - 2025-10-28)
+- **Comprehensive Entry Signal Logging**: Entry signals now log token details, session ID, entry price, market cap, database connection used, and write success/failure with full tracebacks
+- **Comprehensive Exit Signal Logging**: SELL signals now log entry/exit comparison, ROI tracking, outcome category, AI reasoning, record IDs, and verification status
+- **Database Write Verification**: Every signal write (entry/exit) is verified by querying back the record to ensure persistence succeeded before continuing
+- **Missing Entry Detection**: Exit signal failures now check if entry signal exists, list all historical signals for token, and diagnose root cause with detailed error context
 - **Startup Database Verification**: Bot startup now tests database connection, logs connection details (masked), verifies all critical tables exist, and lists total tables
 - **Production Logger Integration**: All database writes now call production_logger.database_write() for centralized logging and monitoring
-- **Enhanced Error Diagnostics**: Full error tracebacks, error types, and detailed context for all database failures
-- **Database Connection Visibility**: Logs show which database is connected (workspace vs deployment) for diagnosing environment issues
+- **Enhanced Error Diagnostics**: Full error tracebacks, error types, detailed context, and database connection visibility for all failures
+- **Connection Visibility**: Logs explicitly show which database is connected (workspace vs deployment) for every critical operation
 
 ## Critical Bug Fixes (2025-10-28)
 - **Fixed deployment crash loop:** Resolved port 5000 conflict by detecting deployment mode (REPL_DEPLOYMENT=1) and skipping Flask subprocess

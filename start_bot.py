@@ -941,9 +941,14 @@ async def main():
                                                             if not dt_success:
                                                                 raise RuntimeError(f"discovered_tokens update returned False - token not found or update failed")
 
-                                                            logger.info(f"✅ [1/2] Updated discovered_tokens with monitoring session: {session_id[:12]}...")
+                                                            logger.info(f"✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: {session_id[:12]}...")
 
                                                             # STEP 2: Create SignalHistory (for historical tracking and AI learning)
+                                                            logger.info(f"💾 [DATABASE] [2/2] Writing entry signal to signal_history table")
+                                                            logger.info(f"💾 [DATABASE] Token: {token_name} ({token_address[:12]}...)")
+                                                            logger.info(f"💾 [DATABASE] Signal type: {signal_type}, Session: {session_id[:12]}...")
+                                                            logger.info(f"💾 [DATABASE] Entry price: ${entry_price:.8f}, MC: ${entry_mc:,.0f}")
+                                                            
                                                             super_ai_result = token_data.get('super_ai_result_for_db')
                                                             db_success = _record_signal_to_database(
                                                                 token_data, 
@@ -954,19 +959,25 @@ async def main():
                                                             )
 
                                                             if db_success:
-                                                                logger.info(f"✅ [2/2] Created SignalHistory with monitoring_active=TRUE")
-                                                                logger.info(f"🎯 ATOMIC SUCCESS: Both tables updated, monitoring active")
+                                                                logger.info(f"✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully")
+                                                                logger.info(f"✅ [DATABASE] Database connection: {os.environ.get('DATABASE_URL', 'NOT_SET')[:50]}...")
+                                                                logger.info(f"🎯 [DATABASE] ATOMIC SUCCESS: Both tables updated, monitoring active, AI learning enabled")
                                                             else:
                                                                 # SignalHistory failed but discovered_tokens succeeded
                                                                 # This is OK - discovered_tokens is source of truth
                                                                 # Monitoring will continue but without historical record (non-fatal)
-                                                                logger.warning(f"⚠️ SignalHistory creation failed but monitoring continues (discovered_tokens is source of truth)")
+                                                                logger.error(f"❌ [DATABASE] CRITICAL: signal_history write failed but discovered_tokens succeeded")
+                                                                logger.error(f"❌ [DATABASE] Exit signals WILL FAIL (no entry record to reference)")
+                                                                logger.error(f"⚠️ [DATABASE] Monitoring continues but AI learning DISABLED for this token")
 
                                                         except Exception as db_error:
                                                             # discovered_tokens update failed (either raised exception OR returned False)
                                                             # This is CRITICAL - Stop monitoring to prevent zombie state
-                                                            logger.error(f"❌ CRITICAL: Failed to update discovered_tokens: {db_error}")
-                                                            logger.error(f"❌ Stopping monitoring to prevent zombie state")
+                                                            logger.error(f"❌ [DATABASE] CRITICAL: Failed to update discovered_tokens: {db_error}")
+                                                            logger.error(f"❌ [DATABASE] Error type: {type(db_error).__name__}")
+                                                            logger.error(f"❌ [DATABASE] Full traceback:", exc_info=True)
+                                                            logger.error(f"❌ [DATABASE] Database connection: {os.environ.get('DATABASE_URL', 'NOT_SET')[:50]}...")
+                                                            logger.error(f"❌ [DATABASE] Stopping monitoring to prevent zombie state")
 
                                                             try:
                                                                 await token_monitor_manager.stop_monitoring_token(token_address)

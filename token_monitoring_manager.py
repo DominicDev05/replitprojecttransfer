@@ -1411,19 +1411,48 @@ class TokenMonitoringManager:
             # This prevents duplicate signals if Telegram succeeds but DB write fails
             session_start_dt = datetime.fromtimestamp(state.monitoring_session_start_time) if state.monitoring_session_start_time else None
             
-            logger.info(f"💾 [CRITICAL] Writing SELL to database BEFORE sending to Telegram")
-            record_signal_sent(
-                state.address, state.name, state.symbol,
-                'SELL', state.current_roi_pct, state.current_price, state.current_market_cap,
-                session_id=state.monitoring_session_id,
-                session_start=session_start_dt
-            )
-            logger.info(f"✅ [CRITICAL] Database write successful for SELL")
+            logger.info(f"💾 [DATABASE] Writing SELL to signal_history table")
+            logger.info(f"💾 [DATABASE] Token: {state.name} ({state.address[:12]}...)")
+            logger.info(f"💾 [DATABASE] ROI: {state.current_roi_pct:.1f}%, Price: ${state.current_price:.8f}, MC: ${state.current_market_cap:,.0f}")
+            logger.info(f"💾 [DATABASE] Session ID: {state.monitoring_session_id}")
+            logger.info(f"💾 [DATABASE] Session Start: {session_start_dt}")
             
-            # VERIFY database write succeeded
-            if not check_signal_already_sent(state.address, 'SELL', state.monitoring_session_id):
-                raise RuntimeError(f"Database write verification failed for SELL - record not found!")
-            logger.info(f"✅ [VERIFICATION] Database record confirmed for SELL")
+            try:
+                record_signal_sent(
+                    state.address, state.name, state.symbol,
+                    'SELL', state.current_roi_pct, state.current_price, state.current_market_cap,
+                    session_id=state.monitoring_session_id,
+                    session_start=session_start_dt
+                )
+                logger.info(f"✅ [DATABASE] SELL saved to signal_history table successfully")
+                
+                # VERIFY database write succeeded
+                if not check_signal_already_sent(state.address, 'SELL', state.monitoring_session_id):
+                    logger.error(f"❌ [DATABASE] VERIFICATION FAILED - SELL not found in signal_history after write!")
+                    logger.error(f"❌ [DATABASE] Queried for: address={state.address[:12]}..., signal_type=SELL, session_id={state.monitoring_session_id}")
+                    raise RuntimeError(f"Database write verification failed for SELL - record not found!")
+                
+                logger.info(f"✅ [DATABASE] VERIFICATION PASSED - SELL found in signal_history table")
+                
+            except Exception as db_write_error:
+                logger.error(f"❌ [DATABASE] CRITICAL ERROR writing SELL to signal_history: {db_write_error}")
+                logger.error(f"❌ [DATABASE] Error type: {type(db_write_error).__name__}")
+                logger.error(f"❌ [DATABASE] Full traceback:", exc_info=True)
+                
+                # Log to production logger
+                prod_log.database_write(
+                    operation='save_sell_signal_history',
+                    token_address=state.address,
+                    success=False,
+                    error=db_write_error,
+                    details={
+                        'token_name': state.name,
+                        'signal_type': 'SELL',
+                        'roi_pct': state.current_roi_pct,
+                        'monitoring_session_id': state.monitoring_session_id
+                    }
+                )
+                raise  # Re-raise to prevent Telegram send if DB write failed
             
             # NO SAFETY FILTER FOR ACTIVE POSITIONS
             # Once monitoring starts, decisions are ONLY: Hold/Sell/TP based on AI + chart analysis
@@ -1505,6 +1534,11 @@ class TokenMonitoringManager:
                 logger.error(f"❌ Failed to log SELL signal to stats: {stats_error}")
             
             # 💾 SAVE EXIT SIGNAL TO DATABASE FOR AI LEARNING
+            logger.info(f"💾 [DATABASE] Saving SELL to exit_signals table for AI learning")
+            logger.info(f"💾 [DATABASE] Entry: ${state.entry_price:.8f} @ ${state.entry_market_cap:,.0f} MC, {datetime.fromtimestamp(state.entry_time)}")
+            logger.info(f"💾 [DATABASE] Exit: ${state.current_price:.8f} @ ${state.current_market_cap:,.0f} MC, ROI: {roi_percent:.1f}%")
+            logger.info(f"💾 [DATABASE] Max ROI: {state.max_roi_pct:.1f}%, Hours held: {monitoring_hours:.1f}h")
+            
             try:
                 from models import app, db, ExitSignal
                 from datetime import datetime
@@ -1517,6 +1551,9 @@ class TokenMonitoringManager:
                         outcome = 'BREAKEVEN'
                     else:
                         outcome = 'LOSS'
+                    
+                    logger.info(f"💾 [DATABASE] Outcome category: {outcome}")
+                    logger.info(f"💾 [DATABASE] AI reasoning: {reason[:100]}...")
                     
                     exit_signal = ExitSignal(
                         token_address=state.address,
@@ -1542,9 +1579,22 @@ class TokenMonitoringManager:
                         outcome_category=outcome
                     )
                     
+                    logger.info(f"💾 [DATABASE] Adding ExitSignal record to session...")
                     db.session.add(exit_signal)
+                    
+                    logger.info(f"💾 [DATABASE] Committing transaction...")
                     db.session.commit()
-                    logger.info(f"💾 Saved SELL signal to database: {state.name} ({outcome})")
+                    
+                    # Get the ID of the saved record
+                    record_id = exit_signal.id
+                    logger.info(f"✅ [DATABASE] SELL saved to exit_signals table successfully (ID: {record_id})")
+                    
+                    # VERIFY the write
+                    verify = ExitSignal.query.filter_by(id=record_id).first()
+                    if verify:
+                        logger.info(f"✅ [DATABASE] VERIFICATION PASSED - ExitSignal record found (ID: {record_id})")
+                    else:
+                        logger.error(f"❌ [DATABASE] VERIFICATION FAILED - ExitSignal record NOT found after commit!")
                     
                     # Log to production logger
                     prod_log.database_write(
@@ -1558,7 +1608,8 @@ class TokenMonitoringManager:
                             'max_roi_pct': state.max_roi_pct,
                             'outcome': outcome,
                             'hours_held': monitoring_hours,
-                            'ai_reasoning': reason[:200]
+                            'ai_reasoning': reason[:200],
+                            'record_id': record_id
                         }
                     )
                 
@@ -1580,7 +1631,39 @@ class TokenMonitoringManager:
                     logger.error(f"❌ Failed to reload AI learning data: {reload_error}")
             
             except Exception as db_error:
-                logger.error(f"❌ Failed to save exit signal to database: {db_error}")
+                logger.error(f"❌ [DATABASE] CRITICAL ERROR saving SELL to exit_signals table: {db_error}")
+                logger.error(f"❌ [DATABASE] Error type: {type(db_error).__name__}")
+                logger.error(f"❌ [DATABASE] Full traceback:", exc_info=True)
+                
+                # Check if signal_history entry exists (prerequisite)
+                try:
+                    from models import app, SignalHistory
+                    with app.app_context():
+                        entry_signal = SignalHistory.query.filter_by(
+                            token_address=state.address,
+                            monitoring_session_id=state.monitoring_session_id
+                        ).filter(
+                            SignalHistory.signal_type.in_(['BUY', 'SNIPER', 'EARLY_ENTRY', 'LEARNING'])
+                        ).first()
+                        
+                        if entry_signal:
+                            logger.info(f"✅ [DATABASE] Entry signal found in signal_history: {entry_signal.signal_type} at {entry_signal.signal_timestamp}")
+                        else:
+                            logger.error(f"❌ [DATABASE] NO ENTRY SIGNAL FOUND in signal_history for session {state.monitoring_session_id}")
+                            logger.error(f"❌ [DATABASE] This is why exit signals can't be saved - missing entry record!")
+                            
+                            # Query for ANY signals for this token
+                            any_signals = SignalHistory.query.filter_by(token_address=state.address).all()
+                            if any_signals:
+                                logger.warning(f"⚠️ [DATABASE] Found {len(any_signals)} total signals for this token:")
+                                for sig in any_signals:
+                                    logger.warning(f"   - {sig.signal_type} at {sig.signal_timestamp} (session: {sig.monitoring_session_id[:12] if sig.monitoring_session_id else 'None'}...)")
+                            else:
+                                logger.error(f"❌ [DATABASE] ZERO signal_history records found for token {state.address[:12]}...")
+                
+                except Exception as check_error:
+                    logger.error(f"❌ [DATABASE] Error checking entry signal: {check_error}")
+                
                 # Log database write failure to production logger with FULL AI learning data
                 outcome = 'WIN' if roi_percent >= 20 else 'BREAKEVEN' if roi_percent > 0 else 'LOSS'
                 prod_log.database_write(
