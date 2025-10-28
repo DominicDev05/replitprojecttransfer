@@ -1,0 +1,135 @@
+2025-10-28 02:09:23.54
+a3c97992
+User
+2025-10-28 01:09:23,545 - super_ai - INFO - Win Rate: 27.9% (107 wins, 277 losses)
+2025-10-28 02:09:23.54
+a3c97992
+User
+2025-10-28 01:09:23,545 - super_ai - INFO - Target: MC=$177,757, Social=70
+2025-10-28 02:09:23.54
+a3c97992
+User
+2025-10-28 01:09:23,546 - super_ai - INFO - 🎯 SUPER AI DECISION: Polymask → LEARNING (50.0%)
+2025-10-28 02:09:23.54
+a3c97992
+User
+2025-10-28 01:09:23,546 - super_ai - INFO - Category: DATA_COLLECTION
+2025-10-28 02:09:23.54
+a3c97992
+User
+2025-10-28 01:09:23,546 - super_ai - INFO - Factors: +12% (strong social presence), -10% (similar patterns failed 28%), -10% (minor security concerns)...
+2025-10-28 02:09:23.54
+a3c97992
+User
+2025-10-28 01:09:23,546 - __main__ - INFO - 🤖 SUPER AI DECISION: Polymask → LEARNING (50.0%)
+2025-10-28 02:09:23.54
+a3c97992
+User
+2025-10-28 01:09:23,547 - __main__ - INFO - Category: DATA_COLLECTION
+2025-10-28 02:09:23.54
+a3c97992
+User
+2025-10-28 01:09:23,547 - __main__ - INFO - Reasoning: 📚 APPROVED FOR DATA LEARNING (50% confidence)
+2025-10-28 02:09:23.54
+a3c97992
+User
+2025-10-28 02:09:23.54
+a3c97992
+User
+**Why collecting data on Polymask:**
+2025-10-28 02:09:23.54
+a3c97992
+User
+• Passes basic security checks (not a rug pull)
+2025-10-28 02:09:23.54
+a3c97992
+User
+• Has measurable s...
+2025-10-28 02:09:24.18
+a3c97992
+User
+2025-10-28 01:09:24,181 - __main__ - INFO - 📚 LEARNING SIGNAL: Polymask - Approved for data collection
+2025-10-28 02:09:24.18
+a3c97992
+User
+2025-10-28 01:09:24,182 - __main__ - INFO - 🎯 SIGNAL APPROVED: Polymask | LEARNING | Confidence: 50.0%
+2025-10-28 02:09:24.18
+a3c97992
+User
+2025-10-28 01:09:24,182 - __main__ - INFO - 🎯 LEARNING SIGNAL: Polymask | LEARNING Mode | Confidence: 50.0%
+2025-10-28 02:09:24.68
+a3c97992
+User
+2025-10-28 01:09:24,685 - utils.discovery_deduplicator - INFO - 🔄 Token 3pDjFXDs... already discovered 10 times (first: 2025-10-27 19:52:20.181762)
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,744 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED: Polymask (3pDjFXDs...)
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,744 - __main__ - WARNING - First discovered: 2025-10-27 19:52:20.181762
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,744 - __main__ - WARNING - Discovery count: 10
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,745 - __main__ - WARNING - Was signaled: False (None)
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,745 - __main__ - WARNING - Monitoring started: False
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,745 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,747 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating InfraPay - retry system candidate
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,747 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: J3Arr7LHF8... sent 375s ago
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,747 - __main__ - INFO - ⏭️ Skipping InfraPay - signal already sent recently
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,747 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,747 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,747 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,747 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,747 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,747 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,747 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,747 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-10-28 02:09:24.74
+a3c97992
+User
+2025-10-28 01:09:24,747 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
