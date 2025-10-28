@@ -86,7 +86,7 @@ class TrackingState:
     current_liquidity: int = 0  # Current liquidity updated each monitoring cycle
     
     # Take-profit configuration
-    take_profit_levels: List[TakeProfitLevel] = None
+    take_profit_levels: Optional[List[TakeProfitLevel]] = None
     take_profits_hit: int = 0
     
     # Risk management
@@ -95,7 +95,7 @@ class TrackingState:
     
     # Signal tracking
     last_signal_time: float = 0
-    signals_sent: List[str] = None  # Track what signals were sent
+    signals_sent: Optional[List[str]] = None  # Track what signals were sent
     tp_signals_count: int = 0  # Count of TP signals sent (max 3 allowed)
     worst_drawdown_pct: float = 0.0  # Track worst drawdown from entry for learning classification
     last_ai_decision_time: float = 0  # Track last AI exit decision to avoid spam
@@ -107,7 +107,7 @@ class TrackingState:
     final_roi_pct: Optional[float] = None
     
     # ROI Velocity Tracking (for Exit AI improvements)
-    roi_history: List[Dict[str, float]] = None  # List of {timestamp, roi} snapshots
+    roi_history: Optional[List[Dict[str, float]]] = None  # List of {timestamp, roi} snapshots
     
     def __post_init__(self):
         """Initialize default values after creation"""
