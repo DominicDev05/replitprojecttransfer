@@ -3,7 +3,16 @@
 ## Overview
 The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot designed to achieve positive ROI with 100%+ upside potential while minimizing losses over 50%. It employs historical pattern analysis, conviction score optimization, and advanced duplicate prevention to deliver reliable trading signals. The system prioritizes sustainable performance over fixed percentage targets, combining AI learning, enhanced filtering, and data-driven improvements. Its business vision is to provide reliable, high-yield trading opportunities in the volatile memecoin market, leveraging AI to mitigate risks and maximize returns for users.
 
-## Recent Deployment Fixes (2025-10-28)
+## Recent Deployment Fixes & Enhancements (2025-10-28)
+
+### Database Logging Enhancements (Latest)
+- **Comprehensive Database Write Logging**: All signal/exit writes now log detailed information including token data, database connection, record IDs, and success/failure status
+- **Startup Database Verification**: Bot startup now tests database connection, logs connection details (masked), verifies all critical tables exist, and lists total tables
+- **Production Logger Integration**: All database writes now call production_logger.database_write() for centralized logging and monitoring
+- **Enhanced Error Diagnostics**: Full error tracebacks, error types, and detailed context for all database failures
+- **Database Connection Visibility**: Logs show which database is connected (workspace vs deployment) for diagnosing environment issues
+
+## Critical Bug Fixes (2025-10-28)
 - **Fixed deployment crash loop:** Resolved port 5000 conflict by detecting deployment mode (REPL_DEPLOYMENT=1) and skipping Flask subprocess
 - **Fixed heartbeat monitor false alarms:** Added 120-second startup grace period to prevent premature restart attempts during initialization
 - **Fixed token monitoring initialization on fresh deployments:** Added defensive error handling for missing/corrupted tracking files, auto-creates directories, returns empty state instead of crashing
