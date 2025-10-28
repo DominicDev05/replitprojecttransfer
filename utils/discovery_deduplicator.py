@@ -136,13 +136,18 @@ def mark_token_discovered(
 def update_token_signal_sent(
     token_address: str,
     signal_type: str,
-    monitoring_session_id: str = None
+    monitoring_session_id: str = None,
+    token_name: str = "Unknown",
+    token_symbol: str = "UNK",
+    entry_price: float = 0,
+    entry_market_cap: float = 0,
+    entry_liquidity: float = 0
 ) -> bool:
     """
     Update discovered token record when a signal is sent.
     
-    🔥 BUG FIX: Only set monitoring_started=True when we have a VALID monitoring_session_id.
-    This prevents orphaned records where monitoring=True but session_id=NULL.
+    🔥 BUG FIX: UPSERT - Creates token record if missing (handles manually queued/learning tokens)
+    This prevents failure for tokens that didn't go through normal discovery flow.
     
     Returns:
         True if successfully updated, False otherwise
@@ -152,9 +157,22 @@ def update_token_signal_sent(
             # Use row-level lock to prevent race conditions
             discovered = DiscoveredToken.query.filter_by(token_address=token_address).with_for_update().first()
             
+            # 🔥 CRITICAL FIX: UPSERT - Create if missing
             if not discovered:
-                logger.error(f"❌ Cannot update signal - token {token_address[:8]}... not found in discovered_tokens")
-                return False
+                logger.warning(f"⚠️ Token {token_address[:8]}... not in discovered_tokens - creating record (manual/learning token)")
+                discovered = DiscoveredToken(
+                    token_address=token_address,
+                    token_name=token_name,
+                    token_symbol=token_symbol,
+                    entry_price=entry_price,
+                    entry_market_cap=entry_market_cap,
+                    entry_liquidity=entry_liquidity,
+                    first_discovered_at=datetime.utcnow(),
+                    last_seen_at=datetime.utcnow(),
+                    discovery_count=1
+                )
+                db.session.add(discovered)
+                logger.info(f"✅ Created discovered_tokens record for {token_name} ({token_address[:8]}...)")
             
             discovered.was_signaled = True
             discovered.signal_type = signal_type
@@ -172,12 +190,39 @@ def update_token_signal_sent(
                 logger.info(f"✅ Updated discovered token {token_address[:8]}... - signal_type={signal_type}, monitoring=FALSE (no session_id)")
             
             db.session.commit()
+            
+            # Log to production logger
+            prod_log.database_write(
+                operation='update_signal_sent',
+                token_address=token_address,
+                success=True,
+                details={
+                    'token_name': token_name,
+                    'signal_type': signal_type,
+                    'monitoring_started': bool(monitoring_session_id),
+                    'monitoring_session_id': monitoring_session_id[:12] if monitoring_session_id else None
+                }
+            )
+            
             return True
             
     except Exception as e:
         logger.error(f"❌ Error updating discovered token {token_address[:8]}...: {e}")
         logger.error(f"❌ Exception type: {type(e).__name__}")
         logger.error(f"❌ Full error: {str(e)}", exc_info=True)
+        
+        # Log to production logger
+        prod_log.database_write(
+            operation='update_signal_sent',
+            token_address=token_address,
+            success=False,
+            error=e,
+            details={
+                'token_name': token_name,
+                'signal_type': signal_type
+            }
+        )
+        
         try:
             db.session.rollback()
         except:

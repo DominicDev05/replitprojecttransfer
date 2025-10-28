@@ -923,7 +923,19 @@ async def main():
 
                                                         try:
                                                             # STEP 1: Update discovered_tokens (this is the source of truth)
-                                                            dt_success = update_token_signal_sent(token_address, signal_type, session_id)
+                                                            # 🔥 SAFETY: Safe cast liquidity to avoid TypeError on non-numeric values
+                                                            safe_liquidity = int(float(token_data.get('liquidity', 0)))
+                                                            
+                                                            dt_success = update_token_signal_sent(
+                                                                token_address=token_address,
+                                                                signal_type=signal_type,
+                                                                monitoring_session_id=session_id,
+                                                                token_name=token_name,
+                                                                token_symbol=symbol,
+                                                                entry_price=entry_price,
+                                                                entry_market_cap=entry_mc,
+                                                                entry_liquidity=safe_liquidity
+                                                            )
 
                                                             # 🔥 CRITICAL: Check return value (can be False if token not found)
                                                             if not dt_success:
@@ -997,7 +1009,19 @@ async def main():
 
                                                     # 2. Update discovered_tokens to mark signal was sent but monitoring=FALSE
                                                     from utils.discovery_deduplicator import update_token_signal_sent
-                                                    update_token_signal_sent(token_address, signal_type, None)
+                                                    # 🔥 SAFETY: Safe cast liquidity to avoid TypeError on non-numeric values
+                                                    safe_liquidity = int(float(token_data.get('liquidity', 0)))
+                                                    
+                                                    update_token_signal_sent(
+                                                        token_address=token_address,
+                                                        signal_type=signal_type,
+                                                        monitoring_session_id=None,
+                                                        token_name=token_name,
+                                                        token_symbol=symbol,
+                                                        entry_price=entry_price,
+                                                        entry_market_cap=entry_mc,
+                                                        entry_liquidity=safe_liquidity
+                                                    )
                                                     logger.warning(f"⚠️ Updated discovered_tokens with monitoring=FALSE")
                                                 except Exception as e:
                                                     logger.error(f"❌ Failed to record monitoring failure to database: {e}")

@@ -1,0 +1,108 @@
+2025-10-28 20:48:16.08
+660e35f4
+User
+2025-10-28 19:48:16,084 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Just a Token - retry system candidate
+2025-10-28 20:48:16.08
+660e35f4
+User
+2025-10-28 19:48:16,084 - __main__ - INFO - ⏭️ Skipping Just a Token - signal already sent recently
+2025-10-28 20:51:16.74
+660e35f4
+User
+2025-10-28 19:51:16,742 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Just a Token ($119137 MC)
+2025-10-28 20:51:16.74
+660e35f4
+User
+2025-10-28 19:51:16,742 - solana_tracker_discovery - INFO - ✅ Age validated: Just a Token (74.6 min old)
+2025-10-28 20:51:16.75
+660e35f4
+User
+2025-10-28 19:51:16,759 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for Just a Token (attempt 2) - allowing retry
+2025-10-28 20:51:16.75
+660e35f4
+User
+2025-10-28 19:51:16,759 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: Just a Token - Volume/MC: 2.8x, Liquidity/MC: 0.3%
+2025-10-28 20:51:16.76
+660e35f4
+User
+2025-10-28 19:51:16,761 - solana_tracker_discovery - INFO - ✅ Added token to batch: Just a Token - Pipeline will handle security verification
+2025-10-28 20:51:18.46
+660e35f4
+User
+2025-10-28 19:51:18,463 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Just a Token - retry system candidate
+2025-10-28 20:51:18.46
+660e35f4
+User
+2025-10-28 19:51:18,463 - __main__ - INFO - ⏭️ Skipping Just a Token - signal already sent recently
+2025-10-28 20:54:18.95
+660e35f4
+User
+2025-10-28 19:54:18,956 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Just a Token ($119137 MC)
+2025-10-28 20:54:18.95
+660e35f4
+User
+2025-10-28 19:54:18,956 - solana_tracker_discovery - INFO - ✅ Age validated: Just a Token (77.7 min old)
+2025-10-28 20:54:18.98
+660e35f4
+User
+2025-10-28 19:54:18,984 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for Just a Token (attempt 2) - allowing retry
+2025-10-28 20:54:18.98
+660e35f4
+User
+2025-10-28 19:54:18,984 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: Just a Token - Volume/MC: 2.8x, Liquidity/MC: 0.3%
+2025-10-28 20:54:18.98
+660e35f4
+User
+2025-10-28 19:54:18,986 - solana_tracker_discovery - INFO - ✅ Added token to batch: Just a Token - Pipeline will handle security verification
+2025-10-28 20:54:22.85
+660e35f4
+User
+2025-10-28 19:54:22,850 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Just a Token - retry system candidate
+2025-10-28 20:54:22.85
+660e35f4
+User
+2025-10-28 19:54:22,850 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Just a Token
+2025-10-28 20:54:22.85
+660e35f4
+User
+2025-10-28 19:54:22,852 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for Just a Token (attempt 2) - allowing retry
+2025-10-28 20:54:22.85
+660e35f4
+User
+2025-10-28 19:54:22,854 - __main__ - INFO - 💾 Saved Just a Token (9hiVTXAC...) to memory to prevent reprocessing
+2025-10-28 20:54:22.85
+660e35f4
+User
+2025-10-28 19:54:22,854 - __main__ - INFO - 🔍 Verifying data with DexScreener for Just a Token
+2025-10-28 20:54:23.46
+660e35f4
+User
+2025-10-28 19:54:23,459 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Just a Token: MC=$44,528, Liquidity=$25,102
+2025-10-28 20:54:23.46
+660e35f4
+User
+2025-10-28 19:54:23,460 - dexscreener_data_verifier - INFO - 🔧 Correcting market_cap: $119,137 → $44,528 for Just a Token (62.6% difference)
+2025-10-28 20:54:23.46
+660e35f4
+User
+2025-10-28 19:54:23,460 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $41,219 → $25,102 for Just a Token (using accurate on-chain data (was $41,219))
+2025-10-28 20:54:23.46
+660e35f4
+User
+2025-10-28 19:54:23,460 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Just a Token (missing data)
+2025-10-28 20:54:23.46
+660e35f4
+User
+2025-10-28 19:54:23,460 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $329,171 for Just a Token (missing data)
+2025-10-28 20:54:23.46
+660e35f4
+User
+2025-10-28 19:54:23,460 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $2,309 for Just a Token (missing data)
+2025-10-28 20:54:23.46
+660e35f4
+User
+2025-10-28 19:54:23,460 - dexscreener_data_verifier - INFO - ✅ Data corrected for Just a Token using DexScreener
+2025-10-28 20:54:23.46
+660e35f4
+User
+2025-10-28 19:54:23,460 - __main__ - INFO - ✅ Data corrected by DexScreener for Just a Token

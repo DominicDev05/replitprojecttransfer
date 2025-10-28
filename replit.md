@@ -5,6 +5,13 @@ The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot
 
 ## Recent Deployment Fixes & Enhancements (2025-10-28)
 
+### Critical Bug Fix: Missing Database Persistence (2025-10-28)
+- **🔥 CRITICAL BUG FIXED - No Signals Saved to Database**: Fixed `update_token_signal_sent()` failing for manually queued/LEARNING tokens not in `discovered_tokens` table, causing ALL entry signals (BUY/SNIPER/LEARNING) to be sent to Telegram but NEVER saved to PostgreSQL
+- **Root Cause**: When tokens didn't go through normal discovery flow (manually queued, retry system, LEARNING signals), `update_token_signal_sent()` returned False → start_bot.py threw RuntimeError → `_record_signal_to_database()` never called → no signal_history record → exit signals failed (no entry to reference) → SELL signals caught in try-except and swallowed silently
+- **Impact**: 100% data loss for AI learning - all signals lost, exit signals couldn't save (missing entry records), monitoring couldn't track positions properly, resource waste (token kept rescanning)
+- **Fix**: Made `update_token_signal_sent()` UPSERT - creates `discovered_tokens` record if missing instead of failing, added production logger integration for all database operations
+- **Result**: Entry signals now persist to signal_history table for ALL signal types, exit signals can save properly, AI learning enabled, resource waste eliminated (deduplication works), no more silent failures
+
 ### Database Logging Enhancements (Latest)
 - **Comprehensive Database Write Logging**: All signal/exit writes now log detailed information including token data, database connection, record IDs, and success/failure status
 - **Startup Database Verification**: Bot startup now tests database connection, logs connection details (masked), verifies all critical tables exist, and lists total tables

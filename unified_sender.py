@@ -671,11 +671,6 @@ class TelegramSignalService:
                     'signal_category': signal_category
                 }
                 self._mark_as_sent(token_data, "buy", None, metadata)
-                
-                # 🔥 CRITICAL FIX: DO NOT create SignalHistory yet!
-                # We don't have the real monitoring_session_id yet (that comes from token_monitor_manager)
-                # start_bot.py will create the SignalHistory record AFTER monitoring starts successfully
-                # This prevents session_id mismatch that causes update failures
                 # Store super_ai_result in token_data for later use by start_bot.py
                 token_data['super_ai_result_for_db'] = token_data.get('super_ai_result')
                 
