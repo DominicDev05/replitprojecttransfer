@@ -190,7 +190,75 @@ class ProductionLogger:
 prod_log = ProductionLogger()
 
 
-# Quick query helpers for workspace debugging
+# Quick query helpers for workspace debugging and AI learning visibility
+def get_ai_learning_stats():
+    """
+    Get AI learning statistics - shows what the AI has learned from exit signals.
+    
+    Returns:
+        dict: Statistics about AI learning progress
+    """
+    try:
+        from models import app, db, ExitSignal
+        
+        with app.app_context():
+            total_exits = ExitSignal.query.count()
+            
+            if total_exits == 0:
+                return {
+                    'total_exits': 0,
+                    'message': 'No exit signals yet - AI will start learning after first exit'
+                }
+            
+            # Get outcome breakdown
+            wins = ExitSignal.query.filter_by(outcome_category='WIN').count()
+            losses = ExitSignal.query.filter_by(outcome_category='LOSS').count()
+            breakeven = ExitSignal.query.filter_by(outcome_category='BREAKEVEN').count()
+            
+            # Get exit type breakdown
+            tp_exits = ExitSignal.query.filter(ExitSignal.exit_type.like('TP%')).count()
+            sell_exits = ExitSignal.query.filter_by(exit_type='SELL').count()
+            
+            # Calculate average ROI
+            avg_roi_query = db.session.query(db.func.avg(ExitSignal.exit_roi_pct)).scalar()
+            avg_roi = round(float(avg_roi_query), 2) if avg_roi_query else 0
+            
+            # Calculate average max ROI (best potential)
+            avg_max_roi_query = db.session.query(db.func.avg(ExitSignal.max_roi_pct)).scalar()
+            avg_max_roi = round(float(avg_max_roi_query), 2) if avg_max_roi_query else 0
+            
+            # Get most recent exit
+            latest_exit = ExitSignal.query.order_by(ExitSignal.exit_timestamp.desc()).first()
+            
+            return {
+                'total_exits': total_exits,
+                'win_rate': round((wins / total_exits) * 100, 1) if total_exits > 0 else 0,
+                'outcomes': {
+                    'wins': wins,
+                    'losses': losses,
+                    'breakeven': breakeven
+                },
+                'exit_types': {
+                    'take_profits': tp_exits,
+                    'sells': sell_exits
+                },
+                'performance': {
+                    'avg_roi_at_exit': avg_roi,
+                    'avg_max_roi_potential': avg_max_roi,
+                    'avg_opportunity_missed': round(avg_max_roi - avg_roi, 2)
+                },
+                'latest_exit': {
+                    'token': latest_exit.token_symbol if latest_exit else None,
+                    'exit_type': latest_exit.exit_type if latest_exit else None,
+                    'roi': latest_exit.exit_roi_pct if latest_exit else None,
+                    'timestamp': latest_exit.exit_timestamp.isoformat() if latest_exit and latest_exit.exit_timestamp else None
+                },
+                'message': f'AI is learning from {total_exits} historical exits'
+            }
+    except Exception as e:
+        return {'error': str(e)}
+
+
 def get_recent_logs(limit=100, level=None, event_type=None, token_address=None):
     """
     Query recent production logs from workspace.

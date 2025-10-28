@@ -38,13 +38,20 @@ class ExitStrategyAILearning:
         logger.info("🎯 Exit Strategy AI Learning System initialized")
     
     def load_exit_learning_data(self):
-        """Load existing exit strategy learning data"""
+        """Load existing exit strategy learning data from DATABASE (primary) and JSON files (fallback)"""
         try:
-            # Load exit outcomes history
-            outcomes_file = os.path.join(self.learning_data_dir, "exit_outcomes.json")
-            if os.path.exists(outcomes_file):
-                with open(outcomes_file, 'r') as f:
-                    self.exit_outcomes = json.load(f)
+            # 🔥 PRIMARY SOURCE: Load from ExitSignal database table
+            db_outcomes = self._load_from_database()
+            if db_outcomes:
+                self.exit_outcomes = db_outcomes
+                logger.info(f"📚 Loaded {len(self.exit_outcomes)} exit outcomes from DATABASE (real-time AI learning)")
+            else:
+                # Fallback: Load from JSON files if database is empty
+                outcomes_file = os.path.join(self.learning_data_dir, "exit_outcomes.json")
+                if os.path.exists(outcomes_file):
+                    with open(outcomes_file, 'r') as f:
+                        self.exit_outcomes = json.load(f)
+                    logger.info(f"📚 Loaded {len(self.exit_outcomes)} exit outcomes from JSON (fallback)")
             
             # Load opportunity patterns
             patterns_file = os.path.join(self.learning_data_dir, "opportunity_patterns.json")
@@ -64,10 +71,60 @@ class ExitStrategyAILearning:
                 with open(thresholds_file, 'r') as f:
                     self.threshold_adjustments = json.load(f)
             
-            logger.info(f"📚 Loaded exit learning data: {len(self.exit_outcomes)} outcome records")
+            logger.info(f"🎓 AI Learning Ready: {len(self.exit_outcomes)} historical exits loaded")
             
         except Exception as e:
             logger.error(f"Error loading exit learning data: {e}")
+    
+    def _load_from_database(self):
+        """Load exit outcomes from ExitSignal database table"""
+        try:
+            from models import app, db, ExitSignal
+            
+            with app.app_context():
+                # Query all exit signals from database
+                exit_signals = ExitSignal.query.order_by(ExitSignal.exit_timestamp.desc()).all()
+                
+                if not exit_signals:
+                    logger.info("📭 No exit signals in database yet")
+                    return []
+                
+                # Convert database records to AI learning format
+                outcomes = []
+                for signal in exit_signals:
+                    outcome = {
+                        "timestamp": signal.exit_timestamp.isoformat() if signal.exit_timestamp else None,
+                        "token_address": signal.token_address,
+                        "token_symbol": signal.token_symbol,
+                        "token_name": signal.token_name,
+                        "exit_type": signal.exit_type,  # TP_1, TP_2, TP_3, SELL
+                        "roi_at_exit": signal.exit_roi_pct,
+                        "max_roi_achieved": signal.max_roi_pct,
+                        "hours_held": signal.hours_held,
+                        "entry_price": signal.entry_price,
+                        "exit_price": signal.exit_price,
+                        "entry_market_cap": signal.entry_market_cap,
+                        "exit_market_cap": signal.exit_market_cap,
+                        "entry_liquidity": signal.entry_liquidity,
+                        "entry_signal_type": signal.entry_signal_type,
+                        "entry_conviction_score": signal.entry_conviction_score,
+                        "entry_ai_confidence": signal.entry_ai_confidence,
+                        "ai_exit_reasoning": signal.ai_exit_reasoning,
+                        "chart_pattern": signal.chart_pattern,
+                        "trend_direction": signal.trend_direction,
+                        "outcome_category": signal.outcome_category,  # WIN/LOSS/BREAKEVEN
+                        "opportunity_missed": max(0, (signal.max_roi_pct or 0) - (signal.exit_roi_pct or 0)) if signal.max_roi_pct else 0,
+                        "was_profitable": (signal.exit_roi_pct or 0) > 0,
+                        "was_early_exit": signal.exit_type in ['TP_1', 'TP_2'] and (signal.max_roi_pct or 0) > (signal.exit_roi_pct or 0) * 1.5
+                    }
+                    outcomes.append(outcome)
+                
+                logger.info(f"✅ Loaded {len(outcomes)} exit signals from database")
+                return outcomes
+                
+        except Exception as e:
+            logger.error(f"❌ Failed to load from database: {e}")
+            return []
     
     def _validate_outcome_data(self, outcome: Dict[str, Any]) -> bool:
         """Validate that outcome has meaningful data (not all zeros)"""
