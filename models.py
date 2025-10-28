@@ -29,7 +29,15 @@ app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
 db.init_app(app)
 
 # Log database connection (without credentials) for debugging
-print(f"✅ Database connected: {database_url.split('@')[1] if '@' in database_url else 'local'}")
+db_host = database_url.split('@')[1] if '@' in database_url else 'local'
+print(f"✅ Database connected: {db_host}")
+
+# 🔥 ENHANCED LOGGING: Detailed database connection info
+import logging
+logger = logging.getLogger(__name__)
+logger.info(f"💾 [DATABASE INIT] Database URL configured: {db_host}")
+logger.info(f"💾 [DATABASE INIT] Database type: PostgreSQL (verified non-SQLite)")
+logger.info(f"💾 [DATABASE INIT] Pool settings: recycle=300s, pre_ping=True")
 
 class TokenRejection(db.Model):
     """

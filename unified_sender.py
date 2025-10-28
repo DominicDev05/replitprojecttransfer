@@ -56,11 +56,23 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
     Caller must explicitly pass monitoring_active=True AFTER monitoring actually starts.
     This prevents "zombie" database states where monitoring_active=True but no monitoring session exists.
     """
+    token_name = token_data.get('name', 'Unknown')
+    token_address = token_data.get('address', '')
+    
+    # 🔥 ENHANCED LOGGING: Log attempt with full details
+    logger.info(f"💾 [DATABASE WRITE ATTEMPT] Token: {token_name}, Type: {signal_type}, Session: {monitoring_session_id[:8] if monitoring_session_id else 'N/A'}...")
+    logger.info(f"💾 [DATABASE WRITE DATA] Address: {token_address}, MC: ${token_data.get('market_cap', 0):,.0f}, Monitoring: {monitoring_active}")
+    
     with app.app_context():
         try:
+            # Log database connection info
+            db_engine = db.engine
+            db_url_masked = str(db_engine.url).split('@')[1] if '@' in str(db_engine.url) else 'unknown'
+            logger.info(f"💾 [DATABASE CONNECTION] Writing to: {db_url_masked}")
+            
             signal_record = SignalHistory(
-                token_address=token_data.get('address', ''),
-                token_name=token_data.get('name', 'Unknown'),
+                token_address=token_address,
+                token_name=token_name,
                 token_symbol=token_data.get('symbol', 'UNK'),
                 signal_type=signal_type,
                 roi_at_signal=token_data.get('current_roi', 0.0),
@@ -72,6 +84,7 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
             )
             db.session.add(signal_record)
             db.session.flush()  # Get signal_id before commit
+            logger.info(f"💾 [DATABASE] Flushed - Record ID: {signal_record.id}")
             
             # Save entry chart patterns if available
             if super_ai_result and super_ai_result.get('chart_pattern_analysis'):
@@ -83,16 +96,49 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                         signal_id=signal_record.id,
                         db_session=db.session
                     )
+                    logger.info(f"💾 [DATABASE] Chart patterns saved for signal ID {signal_record.id}")
                 except Exception as pattern_error:
                     logger.warning(f"⚠️ [DATABASE] Failed to save entry pattern (non-fatal): {pattern_error}")
             
             db.session.commit()
-            logger.info(f"✅ [DATABASE] Signal recorded to PostgreSQL: {token_data.get('name')} ({signal_type})")
+            logger.info(f"✅ [DATABASE WRITE SUCCESS] {token_name} ({signal_type}) - Record ID: {signal_record.id}")
+            
+            # Production logger call
+            from production_logger import prod_log
+            prod_log.database_write(
+                operation='save_signal',
+                token_address=token_address,
+                success=True,
+                details={
+                    'token_name': token_name,
+                    'signal_type': signal_type,
+                    'monitoring_session_id': monitoring_session_id,
+                    'monitoring_active': monitoring_active,
+                    'record_id': signal_record.id
+                }
+            )
+            
             return True
         except Exception as e:
-            logger.error(f"❌ [DATABASE] Failed to record signal: {e}")
+            logger.error(f"❌ [DATABASE WRITE FAILED] Token: {token_name}, Error: {e}")
             logger.error(f"❌ [DATABASE] Exception type: {type(e).__name__}")
             logger.error(f"❌ [DATABASE] Full error: {str(e)}", exc_info=True)
+            
+            # Production logger call for failure
+            from production_logger import prod_log
+            prod_log.database_write(
+                operation='save_signal',
+                token_address=token_address,
+                success=False,
+                error=e,
+                details={
+                    'token_name': token_name,
+                    'signal_type': signal_type,
+                    'monitoring_session_id': monitoring_session_id,
+                    'error_type': type(e).__name__
+                }
+            )
+            
             try:
                 db.session.rollback()
                 logger.warning(f"⚠️ [DATABASE] Session rolled back after signal recording error")
@@ -108,8 +154,20 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
     This data is critical for training the exit strategy AI.
     Now also saves exit chart patterns for pattern learning.
     """
+    token_name = token_data.get('name', 'Unknown')
+    token_address = token_data.get('address', '')
+    
+    # 🔥 ENHANCED LOGGING: Log attempt with full details
+    logger.info(f"💾 [DATABASE EXIT WRITE ATTEMPT] Token: {token_name}, Type: {exit_type}, ROI: {roi_percent:.1f}%")
+    logger.info(f"💾 [DATABASE EXIT DATA] Address: {token_address}, Max ROI: {max_roi:.1f}%, Hours: {hours_held:.1f}h")
+    
     with app.app_context():
         try:
+            # Log database connection info
+            db_engine = db.engine
+            db_url_masked = str(db_engine.url).split('@')[1] if '@' in str(db_engine.url) else 'unknown'
+            logger.info(f"💾 [DATABASE CONNECTION] Writing exit to: {db_url_masked}")
+            
             # Determine outcome category
             if roi_percent >= 30:
                 outcome = "WIN"
@@ -119,8 +177,8 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 outcome = "LOSS"
             
             exit_record = ExitSignal(
-                token_address=token_data.get('address', ''),
-                token_name=token_data.get('name', 'Unknown'),
+                token_address=token_address,
+                token_name=token_name,
                 token_symbol=token_data.get('symbol', 'UNK'),
                 entry_timestamp=dt.utcnow() - timedelta(hours=hours_held or 0),
                 entry_price=token_data.get('entry_price', 0.0),
@@ -140,6 +198,7 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
             )
             db.session.add(exit_record)
             db.session.flush()  # Get exit_record.id before commit
+            logger.info(f"💾 [DATABASE] Flushed exit - Record ID: {exit_record.id}, Outcome: {outcome}")
             
             # Save exit chart patterns if available
             if pattern_analysis:
@@ -153,16 +212,50 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                         roi_at_exit=roi_percent,
                         db_session=db.session
                     )
+                    logger.info(f"💾 [DATABASE] Chart patterns saved for exit ID {exit_record.id}")
                 except Exception as pattern_error:
                     logger.warning(f"⚠️ [DATABASE] Failed to save exit pattern (non-fatal): {pattern_error}")
             
             db.session.commit()
-            logger.info(f"✅ [DATABASE] Exit signal recorded to PostgreSQL: {token_data.get('name')} ({exit_type}, ROI: {roi_percent:.1f}%)")
+            logger.info(f"✅ [DATABASE EXIT WRITE SUCCESS] {token_name} ({exit_type}, {outcome}) - Record ID: {exit_record.id}")
+            
+            # Production logger call
+            from production_logger import prod_log
+            prod_log.database_write(
+                operation='save_exit_signal',
+                token_address=token_address,
+                success=True,
+                details={
+                    'token_name': token_name,
+                    'exit_type': exit_type,
+                    'roi_pct': roi_percent,
+                    'max_roi_pct': max_roi,
+                    'outcome': outcome,
+                    'record_id': exit_record.id
+                }
+            )
+            
             return True
         except Exception as e:
-            logger.error(f"❌ [DATABASE] Failed to record exit signal: {e}")
+            logger.error(f"❌ [DATABASE EXIT WRITE FAILED] Token: {token_name}, Error: {e}")
             logger.error(f"❌ [DATABASE] Exception type: {type(e).__name__}")
             logger.error(f"❌ [DATABASE] Full error: {str(e)}", exc_info=True)
+            
+            # Production logger call for failure
+            from production_logger import prod_log
+            prod_log.database_write(
+                operation='save_exit_signal',
+                token_address=token_address,
+                success=False,
+                error=e,
+                details={
+                    'token_name': token_name,
+                    'exit_type': exit_type,
+                    'roi_pct': roi_percent,
+                    'error_type': type(e).__name__
+                }
+            )
+            
             try:
                 db.session.rollback()
                 logger.warning(f"⚠️ [DATABASE] Session rolled back after exit signal recording error")

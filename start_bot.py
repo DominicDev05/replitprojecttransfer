@@ -149,11 +149,47 @@ async def main():
     # 🔥 CRITICAL FIX: Bootstrap database schema (create tables if missing)
     # This ensures discovered_tokens, signal_history, exit_signals tables exist
     try:
+        # 🔥 ENHANCED LOGGING: Verify database connection and log details
+        logger.info("💾 [DATABASE STARTUP] Verifying database connection...")
+        
+        # Test database connection
+        db_engine = db.engine
+        connection = db_engine.connect()
+        
+        # Log database connection details (masked for security)
+        db_url_masked = str(db_engine.url).split('@')[1] if '@' in str(db_engine.url) else 'unknown'
+        logger.info(f"💾 [DATABASE STARTUP] Connected to: {db_url_masked}")
+        logger.info(f"💾 [DATABASE STARTUP] Driver: {db_engine.dialect.name}")
+        logger.info(f"💾 [DATABASE STARTUP] Pool size: {db_engine.pool.size()}")
+        
+        # Test a simple query
+        result = connection.execute(db.text("SELECT 1"))
+        result.close()
+        connection.close()
+        logger.info("💾 [DATABASE STARTUP] Connection test PASSED ✅")
+        
+        # Create/verify schema
         db.create_all()
         logger.info("✅ Database schema verified/created - all tables ready")
+        
+        # 🔥 ENHANCED LOGGING: Verify critical tables exist
+        inspector = db.inspect(db.engine)
+        tables = inspector.get_table_names()
+        critical_tables = ['signal_history', 'exit_signals', 'discovered_tokens', 'production_logs']
+        
+        for table in critical_tables:
+            if table in tables:
+                logger.info(f"💾 [DATABASE STARTUP] Table '{table}' exists ✅")
+            else:
+                logger.error(f"💾 [DATABASE STARTUP] Table '{table}' MISSING ❌")
+        
+        logger.info(f"💾 [DATABASE STARTUP] Total tables: {len(tables)}")
         prod_log.info('bot_startup', '✅ Database schema verified/created - all tables ready')
     except Exception as schema_error:
         logger.critical(f"❌ FATAL: Cannot create database schema: {schema_error}")
+        logger.critical(f"❌ FATAL: Error type: {type(schema_error).__name__}")
+        import traceback
+        logger.critical(f"❌ FATAL: Traceback:\n{traceback.format_exc()}")
         prod_log.critical('database_bootstrap_failed', 'Failed to create database schema', error=schema_error)
         logger.critical("🛑 Bot cannot start without database tables - exiting")
         raise SystemExit(1)
