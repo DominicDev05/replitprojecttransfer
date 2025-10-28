@@ -1,0 +1,136 @@
+2025-10-28 02:03:00.16
+a3c97992
+User
+2025-10-28 01:03:00,165 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for InfraPay - allowing processing
+2025-10-28 02:03:00.16
+a3c97992
+User
+2025-10-28 01:03:00,166 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: InfraPay - Volume/MC: 2.6x, Liquidity/MC: 0.3%
+2025-10-28 02:03:00.16
+a3c97992
+User
+2025-10-28 01:03:00,169 - solana_tracker_discovery - INFO - ✅ Added token to batch: InfraPay - Pipeline will handle security verification
+2025-10-28 02:03:00.16
+a3c97992
+User
+2025-10-28 01:03:00,169 - solana_tracker_discovery - INFO - NEW Token 1: InfraPay (INPAY) - Age: 3.6h, Market Cap: $139,499, Liquidity: $44,911
+2025-10-28 02:03:02.10
+a3c97992
+User
+2025-10-28 01:03:02,099 - __main__ - INFO - 🆕 FIRST-TIME: Processing new token: InfraPay
+2025-10-28 02:03:02.10
+a3c97992
+User
+2025-10-28 01:03:02,101 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for InfraPay - allowing processing
+2025-10-28 02:03:02.10
+a3c97992
+User
+2025-10-28 01:03:02,101 - __main__ - INFO - 💾 Saved InfraPay (J3Arr7LH...) to memory to prevent reprocessing
+2025-10-28 02:03:02.10
+a3c97992
+User
+2025-10-28 01:03:02,101 - __main__ - INFO - 🔍 Verifying data with DexScreener for InfraPay
+2025-10-28 02:03:02.19
+a3c97992
+User
+2025-10-28 01:03:02,195 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for InfraPay: MC=$139,295, Liquidity=$44,879
+2025-10-28 02:03:02.19
+a3c97992
+User
+2025-10-28 01:03:02,195 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $44,911 → $44,879 for InfraPay (using accurate on-chain data (was $44,911))
+2025-10-28 02:03:02.19
+a3c97992
+User
+2025-10-28 01:03:02,195 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for InfraPay (missing data)
+2025-10-28 02:03:02.19
+a3c97992
+User
+2025-10-28 01:03:02,195 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $370,540 for InfraPay (missing data)
+2025-10-28 02:03:02.19
+a3c97992
+User
+2025-10-28 01:03:02,195 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $8,128 for InfraPay (missing data)
+2025-10-28 02:03:02.19
+a3c97992
+User
+2025-10-28 01:03:02,195 - dexscreener_data_verifier - INFO - ✅ Data corrected for InfraPay using DexScreener
+2025-10-28 02:03:02.19
+a3c97992
+User
+2025-10-28 01:03:02,195 - __main__ - INFO - ✅ Data corrected by DexScreener for InfraPay
+2025-10-28 02:03:02.19
+a3c97992
+User
+2025-10-28 01:03:02,195 - __main__ - INFO - 📈 Analyzing chart trends for InfraPay
+2025-10-28 02:03:02.62
+a3c97992
+User
+2025-10-28 01:03:02,629 - __main__ - INFO - 📊 CHART ANALYSIS: InfraPay - bullish trend (score: 3, stage: growth)
+2025-10-28 02:03:02.62
+a3c97992
+User
+2025-10-28 01:03:02,629 - __main__ - INFO - ⚡ EARLY DETECTION: InfraPay age 3.6h - no minimum age restriction
+2025-10-28 02:03:02.62
+a3c97992
+User
+2025-10-28 01:03:02,629 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] InfraPay (young, 3.6h): Volume ratio 2.66x, threshold 35.0x, all checks passed
+2025-10-28 02:03:02.62
+a3c97992
+User
+2025-10-28 01:03:02,629 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: InfraPay - Vol/MC: 2.7x, Liquidity: 32.2%
+2025-10-28 02:03:02.63
+a3c97992
+User
+2025-10-28 01:03:02,630 - __main__ - INFO - 🔍 Real-time market validation for InfraPay
+2025-10-28 02:03:02.71
+a3c97992
+User
+2025-10-28 01:03:02,714 - __main__ - INFO - 🔒 Running comprehensive security verification for InfraPay
+2025-10-28 02:03:03.13
+a3c97992
+User
+2025-10-28 01:03:03,134 - __main__ - INFO - ✅ Security verification PASSED for InfraPay (Risk score: -3/10)
+2025-10-28 02:03:03.43
+a3c97992
+User
+2025-10-28 01:03:03,437 - __main__ - INFO - 📊 Running chart analysis for InfraPay
+2025-10-28 02:03:03.43
+a3c97992
+User
+2025-10-28 01:03:03,438 - __main__ - INFO - 🐦 Running social verification for InfraPay
+2025-10-28 02:03:03.43
+a3c97992
+User
+2025-10-28 01:03:03,438 - social_verification - INFO - 🐦 Analyzing social activity for InfraPay (INPAY)
+2025-10-28 02:03:03.43
+a3c97992
+User
+2025-10-28 01:03:03,439 - social_verification - INFO - 🔍 TweetScout search strategies for InfraPay: ['InfraPay', 'INPAY', '$INPAY']
+2025-10-28 02:03:03.43
+a3c97992
+User
+2025-10-28 01:03:03,439 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='InfraPay'
+2025-10-28 02:03:05.56
+a3c97992
+User
+2025-10-28 01:03:05,566 - social_verification - INFO - ✅ TweetScout success for query 'InfraPay': 19 tweets found
+2025-10-28 02:03:05.57
+a3c97992
+User
+2025-10-28 01:03:05,571 - social_verification - INFO - ✅ TIER 2 (2/3 metrics) PASSED for InfraPay
+2025-10-28 02:03:05.57
+a3c97992
+User
+2025-10-28 01:03:05,571 - social_verification - INFO - 📊 METRIC ANALYSIS for InfraPay:
+2025-10-28 02:03:05.57
+a3c97992
+User
+2025-10-28 01:03:05,571 - social_verification - INFO - Social verification for InfraPay: ✅ PASS (Score: 70/100)
+2025-10-28 02:03:05.57
+a3c97992
+User
+2025-10-28 01:03:05,571 - __main__ - INFO - ✅ Social verification PASSED for InfraPay
+2025-10-28 02:03:05.87
+a3c97992
+User
+2025-10-28 01:03:05,874 - __main__ - INFO - 🧠 Analyzing historical patterns for InfraPay
