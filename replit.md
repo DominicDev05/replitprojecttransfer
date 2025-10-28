@@ -9,6 +9,8 @@ The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot
 - **Fixed token monitoring initialization on fresh deployments:** Added defensive error handling for missing/corrupted tracking files, auto-creates directories, returns empty state instead of crashing
 - **Fixed ProductionLogger error:** Removed invalid 'traceback' parameter from prod_log.error() calls
 - **Enhanced error logging:** Added full exception tracebacks for monitoring initialization failures to aid debugging
+- **Fixed missing 'Any' type import:** Added missing 'Any' to token_monitoring_manager.py imports - was causing NameError preventing monitoring system initialization
+- **Workspace workflow note:** Workspace uses `gunicorn main:app` (status server only). Deployment uses `python start_bot.py` (full bot). This is intentional - deployment runs 24/7 bot, workspace can manually test with `python start_bot.py`
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
