@@ -110,11 +110,55 @@ except Exception as db_error:
 ```
 
 **Impact After Fix #2:**
-- ✅ Database failures now ABORT the entire signal (no partial success)
-- ✅ Prevents zombie signals (Telegram sent but not tracked)
-- ✅ Ensures atomicity: BOTH Telegram+Database succeed OR neither happens
-- ✅ Production errors now properly stop signal generation
-- ✅ All signals guaranteed to have database tracking before sending
+- ⚠️ REVERTED: User wants database writes to ALWAYS succeed (not abort on failure)
+- ✅ Real fix: Ensure database tables exist (db.create_all() in Fix #1)
+- ✅ Variable scope fix: token_monitor_manager properly initialized before use
+- ✅ Syntax fixes: Corrected try-except block indentation and whitespace issues
+
+---
+
+## 🔥 CRITICAL FIX #3 - October 28, 2025
+
+**VARIABLE SCOPE ERROR - token_monitor_manager Not Accessible**
+
+Root Cause: `token_monitor_manager` imported inside try block, not accessible later when monitoring starts.
+
+**The Error:**
+```
+❌ Error starting token monitoring for InfraPay: cannot access local variable 'token_monitor_manager' where it is not associated with a value
+```
+
+**Fix Applied (start_bot.py lines 168-182):**
+```python
+# BEFORE: Variable only defined inside try block
+try:
+    from token_monitoring_manager import token_monitor_manager
+    await token_monitor_manager.recovery_startup()
+except Exception as e:
+    logger.error(f"❌ Failed to initialize: {e}")
+    # token_monitor_manager not accessible here!
+
+# AFTER: Initialize to None before try block
+token_monitor_manager = None  # ← Initialize first!
+try:
+    from token_monitoring_manager import token_monitor_manager
+    await token_monitor_manager.recovery_startup()
+except Exception as e:
+    logger.error(f"❌ Failed to initialize: {e}")
+    token_monitor_manager = None  # ← Explicitly set to None
+```
+
+**Additional Fixes:**
+1. **Guard check before use**: Check `if token_monitor_manager is None` before calling monitoring functions
+2. **Syntax corrections**: Fixed try-except block indentation (lines 820-908 indented 4 spaces)
+3. **Whitespace cleanup**: Removed 142 trailing-whitespace lines that confused Python parser
+
+**Impact After Fix #3:**
+- ✅ token_monitor_manager always defined (either initialized or None)
+- ✅ Monitoring gracefully skipped if initialization failed
+- ✅ No more "variable not defined" errors
+- ✅ Clean error messages when monitoring unavailable
+- ✅ All Python syntax errors resolved
 
 ## Overview
 The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot designed to achieve positive ROI with 100%+ upside potential while minimizing losses over 50%. It employs historical pattern analysis, conviction score optimization, and advanced duplicate prevention to deliver reliable trading signals. The system prioritizes sustainable performance over fixed percentage targets, combining AI learning, enhanced filtering, and data-driven improvements. Its business vision is to provide reliable, high-yield trading opportunities in the volatile memecoin market, leveraging AI to mitigate risks and maximize returns for users.

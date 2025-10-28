@@ -50,7 +50,7 @@ print("⏳ Verifying Flask startup...")
 startup_verified = False
 for attempt in range(10):  # Try for 10 seconds
     time.sleep(1)
-    
+
     # Check if process is still alive
     if flask_process.poll() is not None:
         print(f"❌ CRITICAL: Flask exited early with code {flask_process.returncode}")
@@ -62,7 +62,7 @@ for attempt in range(10):  # Try for 10 seconds
         print("⚠️ Continuing without web dashboard...")
         flask_process = None  # Mark as failed
         break
-    
+
     # Check if port is accepting connections
     if check_port_open(5000):
         startup_verified = True
@@ -131,7 +131,7 @@ async def main():
     from models import app, db
     app.app_context().push()
     logger.info("✅ Flask app context initialized for database operations")
-    
+
     # 🔥 CRITICAL FIX: Bootstrap database schema (create tables if missing)
     # This ensures discovered_tokens, signal_history, exit_signals tables exist
     try:
@@ -141,65 +141,68 @@ async def main():
         logger.critical(f"❌ FATAL: Cannot create database schema: {schema_error}")
         logger.critical("🛑 Bot cannot start without database tables - exiting")
         raise SystemExit(1)
-    
+
     logger.info("🚀 Starting Solana Token Discovery Bot")
     logger.info("📊 Token tracking system has been reset - tracking new tokens only")
-    
+
     # Start reliability monitoring
     start_monitoring()
-    
+
     # Start Berlin hourly report scheduler in background
     asyncio.create_task(berlin_scheduler.run())
     logger.info("✅ Berlin hourly report scheduler started - reports at XX:00 only")
-    
+
     # Start passive learning tracker (learns from tokens post-exit)
     from passive_learning_tracker import passive_learning_tracker
     asyncio.create_task(passive_learning_tracker.run())
     logger.info("✅ Passive learning tracker started - hourly post-exit tracking")
-    
+
     # Initialize components
     solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
     security_verifier = SecureTokenVerifier()
     social_verifier = SocialVerifier()
-    
+
     # Initialize token monitoring system for take-profit and sell signals
+    # 🔥 CRITICAL: Initialize to None BEFORE try block for proper variable scope
+    token_monitor_manager = None
     try:
         from token_monitoring_manager import token_monitor_manager
         await token_monitor_manager.recovery_startup()
         logger.info("✅ Token monitoring system initialized successfully")
-        
+
         # Inject state_manager into berlin_scheduler to show active positions
         berlin_scheduler.state_manager = token_monitor_manager.state_manager
         logger.info("✅ Berlin scheduler connected to monitoring state")
     except Exception as e:
         logger.error(f"❌ Failed to initialize token monitoring system: {e}")
-        # Continue without monitoring (non-critical for discovery)
-    
+        logger.error(f"⚠️ Continuing without monitoring - signals will be sent but no exit tracking")
+        token_monitor_manager = None  # Explicitly set to None on failure
+
     # ✅ Use unified telegram sender (single source of truth - no more duplicates!)
-    
+
     processed_tokens = set()
     last_reset_time = time.time()
-    
+
     while True:
         try:
             # Send heartbeat to reliability monitor
             heartbeat()
-            
+
             logger.info("🔍 Starting discovery cycle...")
-            
+
             # Load memory
             discovered_token_memory = load_discovered_token_memory()
             current_time = time.time()
-            
+
             # Reset processed tokens every 30 minutes to allow reprocessing
             if current_time - last_reset_time > 1800:  # 30 minutes
                 processed_tokens.clear()
                 last_reset_time = current_time
                 logger.info("🔄 Reset processed tokens cache - allowing reprocessing")
-            
+
             # Get tokens from discovery
             filtered_tokens = solana_tracker_discovery.discover_tokens()
-            
+
             # METRICS FIX: Log ACTUAL discovery count EVERY cycle (even if no tokens to process)
             # This ensures hourly reports are accurate regardless of downstream filtering
             actual_discovered = solana_tracker_discovery.last_discovery_count
@@ -207,34 +210,34 @@ async def main():
             berlin_scheduler.log_discovery(actual_discovered)
             berlin_scheduler.log_volume_passed(actual_volume_passed)
             logger.info(f"📊 METRICS: {actual_discovered} discovered → {actual_volume_passed} passed volume → {len(filtered_tokens)} for processing")
-            
+
             if filtered_tokens:
                 logger.info(f"✅ Found {len(filtered_tokens)} tokens for processing")
-                
+
                 # Sort tokens by market cap descending to process best candidates first
                 filtered_tokens_sorted = sorted(filtered_tokens, 
                                                key=lambda x: x.get("market_cap", 0), 
                                                reverse=True)
-                
+
                 for token_data in filtered_tokens_sorted:
                     try:
                         token_address = token_data.get("address")
                         token_name = token_data.get("name", "")
                         is_reevaluation = token_data.get("is_reevaluation", False)
-                        
+
                         if not token_address or not token_name:
                             continue
-                        
+
                         # ENHANCED DUPLICATE CHECK: Skip if already processed this session
                         # BUT: Allow re-evaluation candidates to bypass session cache (retry system needs this)
                         if token_address in processed_tokens and not is_reevaluation:
                             logger.info(f"⏭️ Skipping {token_name} - already processed this session")
                             continue
-                        
+
                         # Re-evaluation candidates get a second chance
                         if is_reevaluation:
                             logger.info(f"🔄 RETRY CANDIDATE: Re-evaluating {token_name} - retry system candidate")
-                        
+
                         # PERSISTENT DUPLICATE CHECK: Skip if in 24h memory (by contract address)
                         # BUT: Allow re-evaluation candidates to bypass 24h memory (retry system needs this)
                         if not is_reevaluation:
@@ -242,26 +245,26 @@ async def main():
                                 logger.info(f"⏭️ Skipping {token_name} - processed within last 24 hours")
                                 processed_tokens.add(token_address)
                                 continue
-                        
+
                         # SIGNAL DUPLICATE CHECK: Skip if signal already sent recently
                         try:
                             from signal_deduplicator import should_send_signal
-                            
+
                             if not should_send_signal(token_address):
                                 logger.info(f"⏭️ Skipping {token_name} - signal already sent recently")
                                 processed_tokens.add(token_address)
                                 continue
                         except Exception as e:
                             logger.warning(f"Signal deduplication check failed for {token_name}: {e}")
-                        
+
                         # Note: Duplicate check now handled by unified sender automatically
-                        
+
                         # CLARITY: Log distinction between first-time tokens and retry candidates
                         if is_reevaluation:
                             logger.info(f"🔄 RETRY: Processing retry candidate: {token_name}")
                         else:
                             logger.info(f"🆕 FIRST-TIME: Processing new token: {token_name}")
-                        
+
                         # RETRY SYSTEM: Check if token should be processed based on cooldown logic
                         try:
                             from token_retry_system import retry_system
@@ -272,7 +275,7 @@ async def main():
                                 continue
                         except Exception as e:
                             logger.warning(f"Retry system check failed for {token_name}: {e}")
-                        
+
                         # MEMORY FIX: Save token to memory immediately when processing starts
                         # This prevents infinite reprocessing of rejected tokens
                         # Store by BOTH name and address for comprehensive deduplication
@@ -280,23 +283,23 @@ async def main():
                         discovered_token_memory[token_address] = current_time
                         save_discovered_token_memory(discovered_token_memory)
                         logger.info(f"💾 Saved {token_name} ({token_address[:8]}...) to memory to prevent reprocessing")
-                        
+
                         # NEW: DexScreener data verification and correction
                         logger.info(f"🔍 Verifying data with DexScreener for {token_name}")
                         verified_data, was_corrected = await verify_token_data(token_data)
-                        
+
                         if was_corrected:
                             logger.info(f"✅ Data corrected by DexScreener for {token_name}")
                             token_data = verified_data
-                        
+
                         # 80/20 BULLISH SYSTEM: Enhanced chart analysis for quality signals
                         logger.info(f"📈 Analyzing chart trends for {token_name}")
                         chart_analysis = await analyze_token_trend(token_address)
-                        
+
                         trend_score = chart_analysis.get('trend_score', 0)
                         trend_direction = chart_analysis.get('trend_direction', 'neutral')
                         lifecycle_stage = chart_analysis.get('lifecycle_stage', 'unknown')
-                        
+
                         # STRICT BLOCKING: Only block death spirals and extreme bearish at this stage
                         # Let the 80/20 system in make_dual_mode_decision handle the rest
                         if trend_direction == 'death_spiral' or trend_score <= -4:
@@ -305,7 +308,7 @@ async def main():
                             rejection_tracker.log_rejection(token_data, "DEATH_SPIRAL_FILTER", block_reason, chart_analysis)
                             processed_tokens.add(token_address)
                             continue
-                        
+
                         # Enhanced chart blocking logic (existing safety checks)
                         should_block, block_reason = chart_analyzer.should_block_signal(chart_analysis)
                         if should_block:
@@ -313,12 +316,12 @@ async def main():
                             rejection_tracker.log_rejection(token_data, "CHART_SAFETY_FILTER", block_reason, chart_analysis)
                             processed_tokens.add(token_address)
                             continue
-                        
+
                         # Log chart analysis for 80/20 system decision making
                         is_bullish_trend = trend_direction in ['bullish', 'strong_bullish']
                         logger.info(f"📊 CHART ANALYSIS: {token_name} - {trend_direction} trend (score: {trend_score}, stage: {lifecycle_stage})")
                         logger.info(f"🎯 80/20 SYSTEM: {'✅ BULLISH' if is_bullish_trend else '⚠️ NON-BULLISH'} trend detected - passing to conviction scoring")
-                        
+
                         # Add enhanced chart data to token_data for 80/20 conviction scoring
                         token_data.update({
                             'trend_direction': chart_analysis.get('trend_direction', 'neutral'),
@@ -328,14 +331,14 @@ async def main():
                             'is_bullish_trend': is_bullish_trend,
                             'chart_confidence': chart_analysis.get('confidence', 0.5)
                         })
-                        
+
                         logger.info(f"📊 Chart data for 80/20 system: {trend_direction} trend (score: {trend_score}), {lifecycle_stage} stage, bullish: {is_bullish_trend}")
-                        
+
                         # NEW: Hard rejection filters BEFORE any processing (quality over quantity)
                         # LEGACY DYNAMIC FILTER DISABLED: dynamic_filter_adjustment deleted as part of cleanup
                         # Static liquidity requirement
                         liquidity_threshold = 20000  # Static threshold (was dynamic)
-                        
+
                         if token_data.get("liquidity", 0) < liquidity_threshold:
                             rejection_reason = f"liquidity ${token_data.get('liquidity', 0):,.0f} < ${liquidity_threshold:,.0f} minimum"
                             logger.info(f"❌ HARD FILTER: {token_name} rejected - {rejection_reason}")
@@ -347,7 +350,7 @@ async def main():
                                 pass
                             processed_tokens.add(token_address)
                             continue
-                        
+
                         # Check market cap range
                         if token_data.get("market_cap", 0) > 5000000:
                             rejection_reason = f"market cap ${token_data.get('market_cap', 0):,.0f} > $5M (too late stage)"
@@ -360,39 +363,39 @@ async def main():
                                 pass
                             processed_tokens.add(token_address)
                             continue
-                        
+
                         # EARLY DETECTION: Allow 0+ minute tokens to catch before first pump
                         # Removed age filter - rely on discovery stage filtering instead
                         # User specifically requested 0 minute minimum for early opportunities
                         project_age_hours = token_data.get("project_age_hours", 0)
                         age_hours = token_data.get("age_hours", project_age_hours)
                         logger.info(f"⚡ EARLY DETECTION: {token_name} age {age_hours:.1f}h - no minimum age restriction")
-                        
+
                         # NEW: Bot volume manipulation protection
                         volume_24h = token_data.get("volume_24h", 0)
                         market_cap = token_data.get("market_cap", 1)
                         liquidity = token_data.get("liquidity", 0)
-                        
+
                         # CRITICAL: Add age_hours to token_data for dynamic volume thresholds
                         token_data['age_hours'] = age_hours
-                        
+
                         # 🚨 BULLETPROOF VOLUME MANIPULATION GUARD (DYNAMIC AGE-BASED THRESHOLDS) 🚨
                         from bulletproof_volume_guard import check_token_manipulation
-                        
+
                         is_manipulated, manipulation_reason = check_token_manipulation(token_data)
                         if is_manipulated:
                             logger.error(f"🚫 BULLETPROOF VOLUME BLOCK: {token_name} - {manipulation_reason}")
                             rejection_tracker.log_rejection(token_data, "VOLUME_MANIPULATION", manipulation_reason)
-                            
+
                             # PERMANENT BLOCK: Volume manipulation tokens should NOT be retried
                             try:
                                 retry_system.record_permanent_block(token_data, f"Volume manipulation: {manipulation_reason}")
                             except:
                                 pass
-                            
+
                             processed_tokens.add(token_address)
                             continue
-                        
+
                         # Filter 2: Liquidity depth validation (ensure real backing)
                         liquidity_mc_ratio = liquidity / market_cap if market_cap > 0 else 0
                         if liquidity_mc_ratio < 0.15:  # Less than 15% liquidity backing
@@ -401,22 +404,22 @@ async def main():
                             rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
                             processed_tokens.add(token_address)
                             continue
-                        
+
                         # Calculate volume/market cap ratio for logging
                         vol_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
-                        
+
                         # Volume filters passed - log success
                         logger.info(f"✅ VOLUME FILTERS PASSED: {token_name} - Vol/MC: {vol_mc_ratio:.1f}x, Liquidity: {liquidity_mc_ratio:.1%}")
-                        
+
                         # Add to memory after passing hard filters
                         discovered_token_memory[token_name] = current_time
                         save_discovered_token_memory(discovered_token_memory)
                         processed_tokens.add(token_address)
-                        
+
                         # Real-time market validation
                         logger.info(f"🔍 Real-time market validation for {token_name}")
                         is_valid, market_data, rejection_reason = validate_token_market_cap(token_address)
-                        
+
                         if not is_valid:
                             logger.warning(f"❌ Market validation FAILED for {token_name}: {rejection_reason}")
                             rejection_tracker.log_rejection(token_data, "MARKET_VALIDATION", rejection_reason)
@@ -426,11 +429,11 @@ async def main():
                             except:
                                 pass
                             continue
-                        
+
                         # Check market cap range in real-time
                         if market_data:
                             current_market_cap = market_data.get('market_cap', 0)
-                            
+
                             if current_market_cap < 25000:
                                 rejection_reason = f"Current market cap ${current_market_cap:,.0f} below 25K minimum"
                                 logger.warning(f"❌ REJECTED {token_name}: {rejection_reason}")
@@ -441,19 +444,19 @@ async def main():
                                 logger.warning(f"❌ REJECTED {token_name}: {rejection_reason}")
                                 rejection_tracker.log_rejection(token_data, "MARKET_VALIDATION", rejection_reason)
                                 continue
-                            
+
                             logger.info(f"✅ Market cap validation PASSED: ${current_market_cap:,.2f}")
-                        
+
                         # FIXED SECURITY VERIFICATION - Using proper GoPlus API integration
                         logger.info(f"🔒 Running comprehensive security verification for {token_name}")
-                        
+
                         # Import the FIXED security verification system
                         from fixed_security_verification import verify_token_security, verify_signal_confidence
-                        
+
                         try:
                             # Pass DexScreener data for liquidity lock cross-checking
                             is_safe, security_details = await security_verifier.verify_token_security_goplus(token_address, token_data)
-                            
+
                             if not is_safe:
                                 risk_score = security_details.get("risk_score", 10)
                                 risk_factors = security_details.get("risk_factors", [])
@@ -461,40 +464,40 @@ async def main():
                                 logger.warning(f"❌ SECURITY VERIFICATION FAILED for {token_name}: {rejection_reason}")
                                 rejection_tracker.log_rejection(token_data, "SECURITY", rejection_reason)
                                 continue
-                            
+
                             # Add security data to token profile
                             token_data['security_verification'] = security_details
                             token_data['security_verified'] = True  # Flag required by emergency safety gate
                             risk_score = security_details.get("risk_score", 0)
                             logger.info(f"✅ Security verification PASSED for {token_name} (Risk score: {risk_score}/10)")
-                            
+
                             # Track security pass for hourly metrics
                             berlin_scheduler.log_security_passed()
-                            
+
                         except Exception as e:
                             logger.error(f"❌ Security verification error for {token_name}: {e}")
-                            
+
                             # 🚨 CRITICAL SECURITY FIX: REJECT ALL TOKENS WHEN SECURITY CHECK FAILS
                             # This was the exact bug causing rugs like $Plasma, $MetaMask, $Back to pass!
                             # Previous weak fallback only checked obvious names, letting sophisticated rugs through
-                            
+
                             rejection_reason = f"Security verification failed with error: {str(e)[:100]} - BLOCKED for safety (zero tolerance for security failures)"
                             logger.error(f"🚫 SECURITY SYSTEM FAILURE BLOCK: {token_name} - {rejection_reason}")
                             rejection_tracker.log_rejection(token_data, "SECURITY_SYSTEM_FAILURE", rejection_reason)
-                            
+
                             # BULLETPROOF: When security check fails, ALWAYS reject to prevent rugs
                             continue
-                        
+
                         # ENHANCED CHART ANALYSIS
                         logger.info(f"📊 Running chart analysis for {token_name}")
                         chart_analysis = {}
                         try:
                             chart_analysis = await chart_analyzer.analyze_token_chart(token_address)
-                            
+
                             # Add chart data to token profile
                             token_data.update(chart_analysis)
                             logger.info(f"✅ Chart analysis complete: {chart_analysis.get('trend_direction', 'unknown')} trend, {chart_analysis.get('chart_pattern', 'unknown')} pattern")
-                            
+
                         except Exception as e:
                             logger.warning(f"Chart analysis failed for {token_name}: {e}")
                             # Add default chart data
@@ -507,18 +510,18 @@ async def main():
                                 'price_momentum': 0,
                                 'volatility': 0
                             })
-                        
+
                         # Social verification
                         logger.info(f"🐦 Running social verification for {token_name}")
                         is_socially_viable, social_details = await social_verifier.verify_token_social(token_data)
-                        
+
                         if is_socially_viable:
                             logger.info(f"✅ Social verification PASSED for {token_name}")
                             rejection_tracker.log_success(token_data, "SOCIAL_VERIFICATION")
-                            
+
                             # Track social pass for hourly metrics
                             berlin_scheduler.log_social_passed()
-                            
+
                             # Map data for conviction scoring
                             token_data.update({
                                 "social_score": social_details.get("social_score", 0),
@@ -531,27 +534,27 @@ async def main():
                                 "price_slope": 1,  # Positive momentum assumed
                                 "narrative_match": True
                             })
-                            
+
                             # HISTORICAL MEMORY ANALYSIS
                             logger.info(f"🧠 Analyzing historical patterns for {token_name}")
                             try:
                                 from historical_memory import historical_memory
                                 similar_tokens = historical_memory.find_similar_tokens(token_data)
-                                
+
                                 if similar_tokens:
                                     historical_analysis = historical_memory.analyze_historical_outcomes(similar_tokens)
                                     token_data['historical_analysis'] = historical_analysis
-                                    
+
                                     logger.info(f"🔍 Historical analysis: {historical_analysis['success_rate']}% success rate, "
                                               f"{historical_analysis['confidence']}% confidence → {historical_analysis['prediction']}")
                                 else:
                                     logger.info(f"📊 No similar historical patterns found for {token_name}")
                                     token_data['historical_analysis'] = {'success_rate': 50, 'confidence': 30, 'prediction': 'insufficient_data'}
-                                    
+
                             except Exception as e:
                                 logger.warning(f"Historical analysis failed for {token_name}: {e}")
                                 token_data['historical_analysis'] = {'success_rate': 50, 'confidence': 30, 'prediction': 'error'}
-                            
+
                             # 🚀 SUPER AI ENGINE: Unified intelligence system with dual signal types
                             try:
                                 # Prepare comprehensive token data for super AI
@@ -570,64 +573,64 @@ async def main():
                                     'trend_direction': token_data.get('trend_direction', 'neutral'),
                                     'trend_score': token_data.get('trend_score', 0)
                                 }
-                                
+
                                 # Analyze token with super AI
                                 super_ai_result = super_ai.analyze_token(ai_token_data)
-                                
+
                                 signal_type_decision = super_ai_result.get('signal_type', 'REJECT')
                                 final_confidence = super_ai_result.get('confidence', 0)
                                 ai_reasoning = super_ai_result.get('ai_reasoning', 'AI analysis completed')
                                 signal_category = super_ai_result.get('category', 'UNKNOWN')
-                                
+
                                 logger.info(f"🤖 SUPER AI DECISION: {token_name} → {signal_type_decision} ({final_confidence:.1f}%)")
                                 logger.info(f"   Category: {signal_category}")
                                 logger.info(f"   Reasoning: {ai_reasoning[:150]}...")
-                                
+
                                 # Track AI analysis statistics
                                 berlin_scheduler.log_ai_analyzed(signal_category)
-                                
+
                                 # Handle signal types
                                 if signal_type_decision == "REJECT":
                                     logger.warning(f"❌ SUPER AI REJECTED: {token_name} - {ai_reasoning}")
                                     rejection_tracker.log_rejection(token_data, "SUPER_AI_REJECT", ai_reasoning)
                                     continue
-                                
+
                                 elif signal_type_decision == "LEARNING":
                                     logger.info(f"📚 LEARNING SIGNAL: {token_name} - Approved for data collection")
                                     decision = "LEARNING"
                                     signal_type = "LEARNING"
                                     conviction_score = int(final_confidence / 10)  # Convert confidence to legacy score
-                                
+
                                 elif signal_type_decision == "BUY":
                                     logger.info(f"🚀 BUY SIGNAL: {token_name} - {signal_category}")
                                     decision = "BUY"
                                     signal_type = signal_category  # SNIPER, HIGH_CONVICTION, or EARLY_ENTRY
                                     conviction_score = int(final_confidence / 10)  # Convert confidence to legacy score
-                                
+
                                 else:
                                     logger.error(f"Unknown signal type: {signal_type_decision}")
                                     continue
-                                
+
                                 logger.info(f"🎯 SIGNAL APPROVED: {token_name} | {signal_type} | Confidence: {final_confidence:.1f}%")
-                                
+
                             except Exception as e:
                                 logger.error(f"Super AI analysis failed for {token_name}: {e}", exc_info=True)
                                 # Reject on AI failure for safety
                                 rejection_tracker.log_rejection(token_data, "SUPER_AI_ERROR", str(e))
                                 continue
-                            
+
                             if decision in ["BUY", "LEARNING"]:
                                 logger.info(f"🎯 {decision} SIGNAL: {token_name} | {signal_type} Mode | Confidence: {final_confidence:.1f}%")
-                                
+
                                 token_address = token_data.get('address', '')
-                                
+
                                 # 🛡️ CRITICAL: DISCOVERY PIPELINE DEDUPLICATION (FIRST LINE OF DEFENSE)
                                 # Prevents the same token from entering pipeline multiple times
                                 # This stops duplicate monitoring sessions before they start
                                 from utils.discovery_deduplicator import check_token_already_discovered, mark_token_discovered
-                                
+
                                 already_discovered, discovery_info = check_token_already_discovered(token_address)
-                                
+
                                 if already_discovered:
                                     logger.warning(f"🚫 DUPLICATE TOKEN BLOCKED: {token_name} ({token_address[:8]}...)")
                                     logger.warning(f"   First discovered: {discovery_info['first_discovered_at']}")
@@ -635,43 +638,29 @@ async def main():
                                     logger.warning(f"   Was signaled: {discovery_info['was_signaled']} ({discovery_info['signal_type']})")
                                     logger.warning(f"   Monitoring started: {discovery_info['monitoring_started']}")
                                     logger.warning(f"   🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations")
-                                    
+
                                     # Log rejection for analytics
                                     rejection_tracker.log_rejection(token_data, "DUPLICATE_DISCOVERY", 
                                         f"Token already discovered {discovery_info['discovery_count']} times")
                                     continue
-                                
+
                                 # Mark token as discovered with entry metrics (for ROI calculations)
-                                # 🔥 CRITICAL: This MUST succeed before sending signal (prevents zombie signals)
-                                try:
-                                    mark_success = mark_token_discovered(
-                                        token_address=token_address,
-                                        token_name=token_name,
-                                        token_symbol=token_data.get('symbol', token_name),
-                                        entry_price=token_data.get('price', 0),
-                                        entry_market_cap=token_data.get('market_cap', 0),
-                                        entry_liquidity=token_data.get('liquidity', 0)
-                                    )
-                                    
-                                    if not mark_success:
-                                        # Database write failed - ABORT signal to prevent zombie state
-                                        error_msg = f"❌ CRITICAL: Failed to mark {token_name} as discovered in database"
-                                        logger.error(error_msg)
-                                        logger.error(f"❌ ABORTING SIGNAL: Cannot send without database tracking")
-                                        rejection_tracker.log_rejection(token_data, "DB_WRITE_FAILED", error_msg)
-                                        continue  # Skip this token completely
-                                    
+                                mark_success = mark_token_discovered(
+                                    token_address=token_address,
+                                    token_name=token_name,
+                                    token_symbol=token_data.get('symbol', token_name),
+                                    entry_price=token_data.get('price', 0),
+                                    entry_market_cap=token_data.get('market_cap', 0),
+                                    entry_liquidity=token_data.get('liquidity', 0)
+                                )
+
+                                if mark_success:
                                     logger.info(f"✅ FIRST TIME DISCOVERY: {token_name} - Entry MC ${token_data.get('market_cap', 0):,.0f}")
-                                    logger.info(f"✅ PROCEEDING TO SIGNAL: {token_name} - Database tracking confirmed")
-                                    
-                                except Exception as db_error:
-                                    # Database operation raised exception - ABORT signal
-                                    error_msg = f"❌ CRITICAL: Database error marking {token_name}: {db_error}"
-                                    logger.error(error_msg, exc_info=True)
-                                    logger.error(f"❌ ABORTING SIGNAL: Cannot proceed without database persistence")
-                                    rejection_tracker.log_rejection(token_data, "DB_ERROR", str(db_error))
-                                    continue  # Skip this token completely
-                                
+                                else:
+                                    logger.warning(f"⚠️ Failed to mark {token_name} as discovered (continuing anyway)")
+
+                                logger.info(f"✅ PROCEEDING TO SIGNAL: {token_name} - No duplicate blocking")
+
                                 # 📊 ADD SUPER AI DATA TO TOKEN for tracking and Telegram
                                 token_data['ai_confidence'] = final_confidence
                                 token_data['ai_reasoning'] = ai_reasoning
@@ -680,7 +669,7 @@ async def main():
                                 token_data['ml_confidence_used'] = True
                                 token_data['bullish_prediction_type'] = "BUY_SIGNAL" if decision == "BUY" else "LEARNING_SIGNAL"
                                 token_data['super_ai_engine_version'] = super_ai_result.get('ai_engine_version', 'v1.0')
-                                
+
                                 # Log AI metrics
                                 try:
                                     from pipeline_metrics_logger import log_ai_decision
@@ -699,7 +688,7 @@ async def main():
                                     })
                                 except Exception as e:
                                     logger.warning(f"Failed to log AI metrics for {token_name}: {e}")
-                                
+
                                 # STORE IN HISTORICAL MEMORY for future learning
                                 try:
                                     from historical_memory import historical_memory
@@ -707,7 +696,7 @@ async def main():
                                     logger.info(f"💾 Stored in historical memory: {token_name}")
                                 except Exception as e:
                                     logger.warning(f"Failed to store in historical memory: {e}")
-                                
+
                                 # REGISTER FOR OUTCOME TRACKING
                                 try:
                                     from outcome_tracker import register_signal_for_tracking
@@ -715,19 +704,19 @@ async def main():
                                     logger.info(f"📊 Registered for outcome tracking: {token_name}")
                                 except Exception as e:
                                     logger.warning(f"Failed to register for outcome tracking: {e}")
-                                
+
                                 # MARK AS PROCESSED IMMEDIATELY to prevent any duplicates
                                 processed_tokens.add(token_address)
-                                
+
                                 # Track signal FIRST before Telegram (capture all signals)
                                 from signal_performance_tracker import signal_performance_tracker
                                 tracking_success = signal_performance_tracker.log_signal(token_data, signal_type, conviction_score)
-                                
+
                                 if tracking_success:
                                     logger.info(f"✅ Signal logged for performance tracking: {token_name}")
                                 else:
                                     logger.warning(f"⚠️ Signal tracking failed for {token_name}")
-                                
+
                                 # Add required fields for Telegram formatting
                                 # Ensure conviction_score is properly handled (fix confidence calculation)
                                 if conviction_score >= 0:
@@ -739,7 +728,7 @@ async def main():
                                     # Only override confidence if AI hasn't already set it
                                     existing_confidence = token_data.get('confidence_percentage', 0)
                                     ml_used = token_data.get('ml_confidence_used', False)
-                                    
+
                                     if ml_used and existing_confidence > 0:
                                         logger.info(f"✅ Preserving AI confidence {existing_confidence}% despite negative conviction {conviction_score}")
                                     else:
@@ -747,32 +736,32 @@ async def main():
                                 token_data['signal_type'] = signal_type
                                 token_data['risk_level'] = 2  # Low risk for passed tokens
                                 token_data['super_ai_result'] = super_ai_result  # Store for pattern persistence
-                                
+
                                 # CRITICAL: Check confidence before sending signal (prevent 0% confidence signals)
                                 ai_reasoning = token_data.get('ai_reasoning', 'AI analysis complete')
                                 final_confidence = token_data.get('ai_confidence', 50)
                                 signal_category = token_data.get('signal_category', 'LEARNING_SIGNAL')
-                                
+
                                 # CONFIDENCE VERIFICATION: Block low confidence signals (like Gold Card rug pull)
                                 should_send, confidence_reason = verify_signal_confidence(final_confidence, token_data)
-                                
+
                                 if not should_send:
                                     logger.error(f"🚨 SIGNAL BLOCKED: {token_name} - {confidence_reason}")
                                     rejection_tracker.log_rejection(token_data, "LOW_CONFIDENCE", confidence_reason)
                                     continue
-                                
+
                                 logger.info(f"✅ Confidence check PASSED: {token_name} - {confidence_reason}")
-                                
+
                                 # Log to ratio manager before sending
                                 signal_ratio_manager.log_signal_sent(token_data, signal_category, final_confidence, ai_reasoning)
-                                
+
                                 # >>> TRACE LOGGING: Main bot preparing to send signal (before duplicate check)
                                 print(f"\n>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token={token_address[:16]}... decision={signal_type}")
                                 print(f">>> SEND DATA: signal_type={signal_type}, conviction_score={conviction_score}, final_confidence={final_confidence}")
                                 print(f">>> AI_REASONING: {ai_reasoning[:100]}...")
                                 print(f">>> TOKEN_DATA CONFIDENCE FIELDS: ai_confidence={token_data.get('ai_confidence')}, confidence_percentage={token_data.get('confidence_percentage')}, confidence_score={token_data.get('confidence_score')}\n")
                                 logger.info(f">>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token={token_name}, signal_type={signal_type}")
-                                
+
                                 # BULLETPROOF DEDUPLICATION - Unified sender with cross-process protection
                                 telegram_success = await signal_bus.send_buy_signal(
                                     token_data=token_data,
@@ -780,7 +769,7 @@ async def main():
                                     conviction_score=conviction_score,
                                     ai_reasoning=ai_reasoning
                                 )
-                                
+
                                 # Mark in persistent deduplicator if Telegram success
                                 if telegram_success:
                                     try:
@@ -788,27 +777,32 @@ async def main():
                                         mark_signal_sent(token_address)
                                     except Exception as e:
                                         logger.warning(f"Failed to mark signal as sent: {e}")
-                                
+
                                 if telegram_success:
                                     logger.info(f"📤 Telegram signal sent for {token_name}")
-                                    
+
                                     # 🎯 START TOKEN MONITORING FOR EXIT SIGNALS
-                                    try:
-                                        # Get entry price and market cap for monitoring
-                                        entry_price = token_data.get('price', 0)
-                                        entry_mc = token_data.get('market_cap', 0)
-                                        symbol = token_data.get('symbol', token_name)
-                                        
-                                        # Determine take-profit multipliers based on signal type
-                                        if signal_type in ['SNIPER', 'HIGH_CONVICTION']:
-                                            multipliers = [1.5, 2.0, 3.0]  # Aggressive targets
-                                        elif signal_type == 'EARLY_ENTRY':
-                                            multipliers = [1.3, 1.8, 2.5]  # Moderate targets
-                                        else:  # LEARNING signals
-                                            multipliers = [1.3, 1.5, 2.0]  # Conservative targets
-                                        
-                                        # Start monitoring with AI-driven exit decisions
-                                        monitoring_started = await token_monitor_manager.start_monitoring_token(
+                                    # 🔥 CRITICAL: Check if token_monitor_manager is initialized
+                                    if token_monitor_manager is None:
+                                        logger.error(f"❌ Token monitoring system not available - skipping monitoring for {token_name}")
+                                        logger.error(f"⚠️ Signal sent but no exit tracking - monitoring initialization failed at startup")
+                                    else:
+                                        try:
+                                            # Get entry price and market cap for monitoring
+                                            entry_price = token_data.get('price', 0)
+                                            entry_mc = token_data.get('market_cap', 0)
+                                            symbol = token_data.get('symbol', token_name)
+
+                                            # Determine take-profit multipliers based on signal type
+                                            if signal_type in ['SNIPER', 'HIGH_CONVICTION']:
+                                                multipliers = [1.5, 2.0, 3.0]  # Aggressive targets
+                                            elif signal_type == 'EARLY_ENTRY':
+                                                multipliers = [1.3, 1.8, 2.5]  # Moderate targets
+                                            else:  # LEARNING signals
+                                                multipliers = [1.3, 1.5, 2.0]  # Conservative targets
+
+                                            # Start monitoring with AI-driven exit decisions
+                                            monitoring_started = await token_monitor_manager.start_monitoring_token(
                                             address=token_address,
                                             symbol=symbol,
                                             name=token_name,
@@ -822,100 +816,100 @@ async def main():
                                             signal_type=signal_type,
                                             ai_confidence=final_confidence
                                         )
-                                        
-                                        if monitoring_started:
-                                            logger.info(f"🔍 Started AI monitoring for {token_name} - watching for exit signals")
-                                            
-                                            # Get the monitoring session ID from the state
-                                            try:
-                                                monitor = token_monitor_manager.monitors.get(token_address)
-                                                if monitor and hasattr(monitor, 'state'):
-                                                    session_id = monitor.state.monitoring_session_id
-                                                    
-                                                    # 🔥 CRITICAL ATOMIC UPDATE: Update discovered_tokens FIRST, then create SignalHistory
-                                                    # This ensures if process crashes, discovered_tokens has the truth
-                                                    # SignalHistory is less critical (can be missing) but discovered_tokens MUST be correct
-                                                    from unified_sender import _record_signal_to_database
-                                                    from utils.discovery_deduplicator import update_token_signal_sent
-                                                    
-                                                    try:
-                                                        # STEP 1: Update discovered_tokens (this is the source of truth)
-                                                        dt_success = update_token_signal_sent(token_address, signal_type, session_id)
-                                                        
-                                                        # 🔥 CRITICAL: Check return value (can be False if token not found)
-                                                        if not dt_success:
-                                                            raise RuntimeError(f"discovered_tokens update returned False - token not found or update failed")
-                                                        
-                                                        logger.info(f"✅ [1/2] Updated discovered_tokens with monitoring session: {session_id[:12]}...")
-                                                        
-                                                        # STEP 2: Create SignalHistory (for historical tracking and AI learning)
-                                                        super_ai_result = token_data.get('super_ai_result_for_db')
-                                                        db_success = _record_signal_to_database(
-                                                            token_data, 
-                                                            signal_type, 
-                                                            session_id,  # REAL session_id from monitor
-                                                            super_ai_result, 
-                                                            monitoring_active=True  # Monitoring IS active now
-                                                        )
-                                                        
-                                                        if db_success:
-                                                            logger.info(f"✅ [2/2] Created SignalHistory with monitoring_active=TRUE")
-                                                            logger.info(f"🎯 ATOMIC SUCCESS: Both tables updated, monitoring active")
-                                                        else:
-                                                            # SignalHistory failed but discovered_tokens succeeded
-                                                            # This is OK - discovered_tokens is source of truth
-                                                            # Monitoring will continue but without historical record (non-fatal)
-                                                            logger.warning(f"⚠️ SignalHistory creation failed but monitoring continues (discovered_tokens is source of truth)")
-                                                            
-                                                    except Exception as db_error:
-                                                        # discovered_tokens update failed (either raised exception OR returned False)
-                                                        # This is CRITICAL - Stop monitoring to prevent zombie state
-                                                        logger.error(f"❌ CRITICAL: Failed to update discovered_tokens: {db_error}")
-                                                        logger.error(f"❌ Stopping monitoring to prevent zombie state")
-                                                        
-                                                        try:
-                                                            await token_monitor_manager.stop_monitoring_token(token_address)
-                                                            logger.error(f"🛑 Stopped monitoring for {token_name} - database persistence failed")
-                                                        except Exception as stop_error:
-                                                            logger.error(f"❌ Failed to stop monitoring after DB failure: {stop_error}")
-                                            except Exception as e:
-                                                logger.error(f"❌ Failed to persist monitoring session to database: {e}")
-                                                # CRITICAL: If database persistence fails, stop monitoring to avoid zombie state
+
+                                            if monitoring_started:
+                                                logger.info(f"🔍 Started AI monitoring for {token_name} - watching for exit signals")
+
+                                                # Get the monitoring session ID from the state
                                                 try:
-                                                    await token_monitor_manager.stop_monitoring_token(token_address)
-                                                    logger.error(f"🛑 Stopped monitoring for {token_name} due to database persistence failure")
-                                                except Exception as stop_error:
-                                                    logger.error(f"❌ Failed to stop monitoring after DB error: {stop_error}")
-                                        else:
-                                            logger.error(f"🚨 CRITICAL: Failed to start monitoring for {token_name} - Check for historical exits or database errors!")
-                                            logger.error(f"🚨 Signal was sent but monitoring never started - This is a BUG that needs investigation")
-                                            
-                                            # 🔥 CLEANUP: Record monitoring failure to database
-                                            try:
-                                                # 1. CREATE SignalHistory record with monitoring_active=FALSE (monitoring failed)
-                                                from unified_sender import _record_signal_to_database
-                                                super_ai_result = token_data.get('super_ai_result_for_db')
-                                                placeholder_session_id = f"FAILED_{token_address[:8]}_{int(time.time())}"
-                                                _record_signal_to_database(
-                                                    token_data, 
-                                                    signal_type, 
-                                                    placeholder_session_id,
-                                                    super_ai_result, 
-                                                    monitoring_active=False  # Monitoring FAILED
-                                                )
-                                                logger.warning(f"⚠️ Created SignalHistory with monitoring_active=FALSE (failed to start)")
-                                                
-                                                # 2. Update discovered_tokens to mark signal was sent but monitoring=FALSE
-                                                from utils.discovery_deduplicator import update_token_signal_sent
-                                                update_token_signal_sent(token_address, signal_type, None)
-                                                logger.warning(f"⚠️ Updated discovered_tokens with monitoring=FALSE")
-                                            except Exception as e:
-                                                logger.error(f"❌ Failed to record monitoring failure to database: {e}")
-                                    
-                                    except Exception as monitor_error:
-                                        logger.error(f"❌ Error starting token monitoring for {token_name}: {monitor_error}")
-                                        # Don't fail the signal if monitoring fails
-                                    
+                                                    monitor = token_monitor_manager.monitors.get(token_address)
+                                                    if monitor and hasattr(monitor, 'state'):
+                                                        session_id = monitor.state.monitoring_session_id
+
+                                                        # 🔥 CRITICAL ATOMIC UPDATE: Update discovered_tokens FIRST, then create SignalHistory
+                                                        # This ensures if process crashes, discovered_tokens has the truth
+                                                        # SignalHistory is less critical (can be missing) but discovered_tokens MUST be correct
+                                                        from unified_sender import _record_signal_to_database
+                                                        from utils.discovery_deduplicator import update_token_signal_sent
+
+                                                        try:
+                                                            # STEP 1: Update discovered_tokens (this is the source of truth)
+                                                            dt_success = update_token_signal_sent(token_address, signal_type, session_id)
+
+                                                            # 🔥 CRITICAL: Check return value (can be False if token not found)
+                                                            if not dt_success:
+                                                                raise RuntimeError(f"discovered_tokens update returned False - token not found or update failed")
+
+                                                            logger.info(f"✅ [1/2] Updated discovered_tokens with monitoring session: {session_id[:12]}...")
+
+                                                            # STEP 2: Create SignalHistory (for historical tracking and AI learning)
+                                                            super_ai_result = token_data.get('super_ai_result_for_db')
+                                                            db_success = _record_signal_to_database(
+                                                                token_data, 
+                                                                signal_type, 
+                                                                session_id,  # REAL session_id from monitor
+                                                                super_ai_result, 
+                                                                monitoring_active=True  # Monitoring IS active now
+                                                            )
+
+                                                            if db_success:
+                                                                logger.info(f"✅ [2/2] Created SignalHistory with monitoring_active=TRUE")
+                                                                logger.info(f"🎯 ATOMIC SUCCESS: Both tables updated, monitoring active")
+                                                            else:
+                                                                # SignalHistory failed but discovered_tokens succeeded
+                                                                # This is OK - discovered_tokens is source of truth
+                                                                # Monitoring will continue but without historical record (non-fatal)
+                                                                logger.warning(f"⚠️ SignalHistory creation failed but monitoring continues (discovered_tokens is source of truth)")
+
+                                                        except Exception as db_error:
+                                                            # discovered_tokens update failed (either raised exception OR returned False)
+                                                            # This is CRITICAL - Stop monitoring to prevent zombie state
+                                                            logger.error(f"❌ CRITICAL: Failed to update discovered_tokens: {db_error}")
+                                                            logger.error(f"❌ Stopping monitoring to prevent zombie state")
+
+                                                            try:
+                                                                await token_monitor_manager.stop_monitoring_token(token_address)
+                                                                logger.error(f"🛑 Stopped monitoring for {token_name} - database persistence failed")
+                                                            except Exception as stop_error:
+                                                                logger.error(f"❌ Failed to stop monitoring after DB failure: {stop_error}")
+                                                except Exception as e:
+                                                    logger.error(f"❌ Failed to persist monitoring session to database: {e}")
+                                                    # CRITICAL: If database persistence fails, stop monitoring to avoid zombie state
+                                                    try:
+                                                        await token_monitor_manager.stop_monitoring_token(token_address)
+                                                        logger.error(f"🛑 Stopped monitoring for {token_name} due to database persistence failure")
+                                                    except Exception as stop_error:
+                                                        logger.error(f"❌ Failed to stop monitoring after DB error: {stop_error}")
+                                            else:
+                                                logger.error(f"🚨 CRITICAL: Failed to start monitoring for {token_name} - Check for historical exits or database errors!")
+                                                logger.error(f"🚨 Signal was sent but monitoring never started - This is a BUG that needs investigation")
+
+                                                # 🔥 CLEANUP: Record monitoring failure to database
+                                                try:
+                                                    # 1. CREATE SignalHistory record with monitoring_active=FALSE (monitoring failed)
+                                                    from unified_sender import _record_signal_to_database
+                                                    super_ai_result = token_data.get('super_ai_result_for_db')
+                                                    placeholder_session_id = f"FAILED_{token_address[:8]}_{int(time.time())}"
+                                                    _record_signal_to_database(
+                                                        token_data, 
+                                                        signal_type, 
+                                                        placeholder_session_id,
+                                                        super_ai_result, 
+                                                        monitoring_active=False  # Monitoring FAILED
+                                                    )
+                                                    logger.warning(f"⚠️ Created SignalHistory with monitoring_active=FALSE (failed to start)")
+
+                                                    # 2. Update discovered_tokens to mark signal was sent but monitoring=FALSE
+                                                    from utils.discovery_deduplicator import update_token_signal_sent
+                                                    update_token_signal_sent(token_address, signal_type, None)
+                                                    logger.warning(f"⚠️ Updated discovered_tokens with monitoring=FALSE")
+                                                except Exception as e:
+                                                    logger.error(f"❌ Failed to record monitoring failure to database: {e}")
+
+                                        except Exception as monitor_error:
+                                            logger.error(f"❌ Error starting token monitoring for {token_name}: {monitor_error}")
+                                            # Don't fail the signal if monitoring fails
+
                                 else:
                                     logger.error(f"❌ Failed to send Telegram signal for {token_name}")
                                     rejection_tracker.log_rejection(token_data, "TELEGRAM_FAILED", "Telegram delivery failed")
@@ -926,27 +920,27 @@ async def main():
                         else:
                             logger.info(f"❌ Social verification FAILED for {token_name}")
                             rejection_tracker.log_rejection(token_data, "SOCIAL", "Social verification requirements not met")
-                        
+
                         # ALWAYS mark as processed, even if no signal sent
                         processed_tokens.add(token_address)
-                        
+
                         logger.info(f"✅ Processed token: {token_name}")
-                        
+
                     except Exception as e:
                         logger.error(f"❌ Error processing token {token_data.get('name', 'Unknown')}: {e}")
                         continue
             else:
                 logger.info("❌ No tokens found in this discovery cycle")
-            
+
             # ENHANCEMENT: Log operational metrics summary every cycle
             log_metrics_summary()
-            
+
             # NOTE: Hourly reports handled by Berlin scheduler running in background (sends at XX:00 only)
-            
+
             # OPTIMIZED: Wait 3 minutes for high-frequency discovery (20 cycles/hour for 50+ tokens)
             logger.info("⏱️ Waiting 3 minutes before next discovery...")
             await asyncio.sleep(180)
-            
+
         except Exception as e:
             logger.error(f"❌ CRITICAL ERROR in discovery loop: {e}")
             await asyncio.sleep(10)
@@ -972,7 +966,7 @@ if __name__ == "__main__":
                     flask_process.kill()
                 except:
                     pass
-        
+
         # Close Flask log file
         if 'flask_log' in globals() and not flask_log.closed:
             try:
