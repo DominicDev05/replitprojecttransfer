@@ -1,0 +1,48 @@
+Have a look, this token got called out, but it ended up beinmg a rug, the liquidty got removed... Next you can see the token got three TPs, all of them same MC and time... Why? Is it in generall broken, because of the rug? Anyways did it get recorded to the database and does it say liquidity got removed, meaning its a bad signal? Will the AI learn from the mistake? Please check deployment logs and database. 
+
+Also its weird to see that for the flow token, we got one buy signal and then the bot claim thats it, no futher signals will be send... Why? Is the token not looking good? It should write or explain itself, since we only got 10% roi, whichj isnt good. Check the pasted stuff i linked:📚 LEARNING SIGNAL - DATA COLLECTION 📚
+✅ CODE v2.0 ACTIVE
+
+🪙 flow402x ($flow402)
+📐 HDzTPAndwe5XRvReLzLdUNaNCkbVv141ELZ2AGKGCpAA
+
+💎 Market Cap: $379K
+🕙 Created: 10 hours ago
+📈 5min Vol: $10K
+💧 Liquidity: $80K
+
+🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (30% confidence)
+
+Why collecting data on flow402x:
+• Passes basic security checks (not a rug pull)
+• Has measurable social activity for tracking
+• Will help build historical pattern database
+• Borderline metrics make it perfect for learning
+
+Note: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 30%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium
+
+🎯 TAKE PROFIT #1 🎯
+
+💰 flow402x (flow402)
+📈 ROI: +13.9% (1.1x)
+🎯 Level: 100%
+💡 Reason: AI Full Exit (100%): Full exit: risk management. Final ROI: +13.9%. Final ROI: +13.9% - Monitoring will stop
+🛑 Monitoring stopped - No further signals for this token
+
+🔗 Contract: HDzTPAndwe5XRvReLzLdUNaNCkbVv141ELZ2AGKGCpAA
+📊 Current MC: $431K
+
+✅ Take 100% profits now!
