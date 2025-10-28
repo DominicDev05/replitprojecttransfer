@@ -1,0 +1,54 @@
+10-28 12:32:49
+2025-10-28 11:32:49,983 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Bunnie - retry system candidate
+10-28 12:32:49
+2025-10-28 11:32:49,983 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: 7XeR2pjfqo... sent 753s ago
+10-28 12:32:49
+2025-10-28 11:32:49,983 - __main__ - INFO - ⏭️ Skipping Bunnie - signal already sent recently
+10-28 12:32:49
+2025-10-28 11:32:49,983 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating chilltrollhouse67 - retry system candidate
+10-28 12:32:49
+2025-10-28 11:32:49,983 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: AVPYqEFYQ9... sent 939s ago
+10-28 12:32:49
+2025-10-28 11:32:49,983 - __main__ - INFO - ⏭️ Skipping chilltrollhouse67 - signal already sent recently
+10-28 12:32:49
+2025-10-28 11:32:49,983 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating 402CAT - retry system candidate
+10-28 12:32:49
+2025-10-28 11:32:49,983 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: ycDxV6PEo3... sent 182s ago
+10-28 12:32:49
+2025-10-28 11:32:49,983 - __main__ - INFO - ⏭️ Skipping 402CAT - signal already sent recently
+10-28 12:32:49
+2025-10-28 11:32:49,984 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+10-28 12:32:49
+2025-10-28 11:32:49,984 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+10-28 12:32:49
+2025-10-28 11:32:49,984 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+10-28 12:32:49
+2025-10-28 11:32:49,984 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+10-28 12:32:49
+2025-10-28 11:32:49,984 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+10-28 12:32:49
+2025-10-28 11:32:49,984 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+10-28 12:32:49
+2025-10-28 11:32:49,984 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+10-28 12:32:49
+2025-10-28 11:32:49,984 - monitoring_hooks - INFO - 🚨 Security violations: 0
+10-28 12:32:49
+2025-10-28 11:32:49,984 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
+10-28 12:33:17
+2025-10-28 11:33:17,569 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for 402CAT: MC=$124,352, Liquidity=$43,418
+10-28 12:33:17
+2025-10-28 11:33:17,569 - token_monitoring_manager - INFO - 🏆 402CAT: NEW ATH - Price: $0.00012680, MC: $124,352
+10-28 12:33:17
+2025-10-28 11:33:17,569 - token_monitoring_manager - INFO - 💰 402CAT: +12.8% ROI ($0.00012680) | MC: $124,352
+10-28 12:33:17
+2025-10-28 11:33:17,570 - chart_analyzer - INFO - 🔍 Starting chart analysis for ycDxV6PEo3pXWo46Ajuk3NwUHjcU6d6DBKLn481pump
+10-28 12:33:18
+2025-10-28 11:33:18,031 - chart_analyzer - INFO - Retrieved price history for ycDxV6PEo3pXWo46Ajuk3NwUHjcU6d6DBKLn481pump: 4 data points
+10-28 12:33:18
+2025-10-28 11:33:18,032 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000009, peak_distance=-15.6%, h1_change=97.2%, entry_signal=GOOD_MOMENTUM
+10-28 12:33:18
+2025-10-28 11:33:18,032 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+10-28 12:33:18
+2025-10-28 11:33:18,032 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+10-28 12:33:18
+2025-10-28 11:33:18,032 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
