@@ -1,0 +1,125 @@
+TASK: Full data-integrity and I/O audit for the token-discovery & signal pipeline.
+
+PURPOSE
+You must perform an automated, exhaustive check of all code and data paths that write to, read from, or train on the production database used by the token-discovery bot. Focus strictly on the three areas: WRITE, READ, and LEARN. Produce a machine-readable JSON report with findings, severity, reproduction steps, and concrete fixes (or suggest code patches). Do not assume anything; validate by running small controlled tests where possible. If production access is restricted, run the same checks against the provided staging/dev dataset and clearly label any gaps that require prod access.
+
+SCOPE
+- All modules that touch the database, including: discovery, validation, signal generation (LEARNING/BODY/EXIT), chart pattern extraction, performance aggregation, rejection logic, and history persistence.
+- Database tables to verify at minimum: DiscoveredTokens, ExitSignals, TokenPerformance, TokenRejection, SignalHistory, EntryChartPatterns, ExitChartPatterns, token_metadata, historical_charts, exit_signals, learning_signals.
+- All code repositories and services in the monorepo that contain DB queries, ORM models, or serialization/deserialization logic.
+- Logs that include DB errors, warnings, or missing-field messages.
+
+REQUIREMENTS & RULES
+1. Work read-only by default. For write-tests use a designated test schema or a transactional sandbox that rolls back. If you must run any mutation against prod, require explicit human approval and log every mutation with a timestamp and diff.
+2. Output format must be JSON that follows the schema below (see OUTPUT-SCHEMA).
+3. Prioritize checks that explain why a table has 0 rows when related signals exist.
+4. Produce small, runnable unit/integration tests and SQL queries that the developer can paste/run. If you propose code changes, provide exact code diffs or patch snippets.
+
+STEPS TO EXECUTE (automated where possible)
+A. STATIC CODE ANALYSIS
+- Find every file/function that references DB tables in scope. List file path, function name, and exact query/ORM call.
+- For each call, extract expected schema (fields), types, and whether values can be NULL.
+- Flag any places where field names are constructed dynamically, string-concatenated, or where mapping between model fields and DB columns is ambiguous.
+
+B. SCHEMA & MIGRATION CHECKS
+- Pull database schema for all tables in scope (columns, types, defaults, indexes, constraints).
+- Validate model/ORM definitions against actual schema and report mismatches.
+- Check migration history for recent changes that could cause missing writes (e.g., renamed columns, new NOT NULL without default).
+
+C. SIMPLE DATA HEALTH CHECKS (SQL queries to run)
+- Row counts:
+  * `SELECT COUNT(*) FROM DiscoveredTokens;`
+  * `SELECT COUNT(*) FROM ExitSignals;`
+  * `SELECT COUNT(*) FROM TokenPerformance;`
+  * `SELECT COUNT(*) FROM TokenRejection;`
+  * `SELECT COUNT(*) FROM SignalHistory;`
+  * `SELECT COUNT(*) FROM EntryChartPatterns;`
+  * `SELECT COUNT(*) FROM ExitChartPatterns;`
+- Null / required field scans:
+  * `SELECT COUNT(*) FROM TokenPerformance WHERE token_id IS NULL OR performance IS NULL;`
+- Time-window consistency (do events exist but are outside expected windows?):
+  * `SELECT MIN(created_at), MAX(created_at) FROM ExitSignals;`
+- Referential integrity:
+  * `SELECT s.id FROM SignalHistory s LEFT JOIN DiscoveredTokens d ON s.token_id = d.token_id WHERE d.token_id IS NULL LIMIT 10;`
+
+D. DYNAMIC/INTEGRATION CHECKS (end-to-end playback)
+- Create a deterministic test token (or use staging token) and feed it through the entire pipeline:
+  1. Insert a test DiscoveredToken (in sandbox) and assert a corresponding SignalHistory record is created or that the code path attempted a write.
+  2. Run the historical-chart matching routine for that token and assert EntryChartPatterns and ExitChartPatterns are written.
+  3. Trigger a full lifecycle: discovery → pass filters → generate learning signal → send exit signal; assert each table receives the expected rows.
+- For each step, capture the SQL emitted (or ORM call) and the returned result. If a write is attempted but no DB row appears, capture the returned DB driver response, and any exceptions.
+
+E. LOG & TELEMETRY ANALYSIS
+- Search logs for patterns like `couldn't find`, `no rows`, `INSERT 0`, `duplicate key`, `constraint`, `transaction aborted`, `rollback`, `timeout`, `connection refused`.
+- Correlate timestamps in logs with DB timestamps. Identify cases where code logs success but DB shows no row (indicates false-positive logging).
+- Produce examples (log lines + corresponding DB query + result).
+
+F. COMMON FAILURE PATTERNS TO CHECK (explicit)
+- Silent exception swallowing (try/except with empty except).
+- Uncommitted transactions (begins but never COMMIT).
+- Wrong DB/Schema used in environment variables (staging vs prod).
+- Race conditions: concurrent writes overwriting or deleting.
+- Wrong key mapping (e.g., field `tokenId` vs `token_id`).
+- Missing serialization (big JSON stored as string vs parsed).
+- Timezone mismatch causing records to be filtered out by date-range queries.
+- Data truncation due to mismatched column sizes or types.
+- Index misconfiguration causing SELECTs to return empty sets due to wrong WHERE clause.
+
+G. TESTS & ASSERTIONS TO GENERATE
+- For each table produce:
+  * SQL assertion: e.g., `ASSERT (SELECT COUNT(*) FROM ExitSignals WHERE created_at > now() - interval '1 hour') >= expected_count;`
+- Integration test harness: provide code snippet (language: repo default) that runs the end-to-end scenario in a transaction and returns DB state.
+
+H. AUTO-REMEDIATION / FIX SUGGESTIONS
+- For each failure type, propose exact code fixes or migration steps. Example:
+  * Failure: missing COMMIT in module `signal_writer.py:write_exit_signal`
+    - Fix: ensure `with db.transaction() as tx: tx.execute(...); tx.commit()` or use the ORM session.commit() in the finally block.
+  * Failure: wrong field mapping in `models/signal.py` (`exit_reason` stored as `reason` in DB)
+    - Fix: change model mapping or rename DB column + migration. Provide migration SQL.
+
+OUTPUT-SCHEMA (JSON)
+- Produce a single JSON object with these keys:
+  {
+    "summary": { "total_checks": int, "failures": int, "warnings": int },
+    "tables": {
+      "<table_name>": {
+        "row_count": int,
+        "last_row_at": "ISO8601 timestamp or null",
+        "issues": [ {"severity":"ERROR|WARN|OK", "message":string, "evidence": { "sql": string, "log_sample": [string], "file_refs": [ {"file":"path","line":n} ] } } ],
+        "suggested_fixes": [ string ]
+      },
+      ...
+    },
+    "end_to_end_playbacks": [ { "token":string, "steps": [ {"step":"discovery|validation|signal|exit|persist","status":"OK|FAIL","evidence":{...}} ] } ],
+    "code_mismatches": [ { "file":"path", "function":"name", "mismatch":"describe" } ],
+    "quick_fixes": [ { "id":string, "patch":"unified-diff or code snippet", "risk":"low|medium|high" } ],
+    "run_instructions": "exact commands to re-run checks",
+    "blocking_prod_checks": [ "list of checks that require prod access and why" ]
+  }
+
+REPORTING
+- Save the JSON to `/tmp/data_integrity_report_<timestamp>.json` and upload it to the repo as `diagnostics/reports/` (or print it to STDOUT if upload not allowed).
+- Also produce a short human-readable summary (max 10 lines) at the top explaining the 3 highest-severity problems and immediate next steps.
+
+EXAMPLE SQL & TEST SNIPPETS (provide exact runnable snippets)
+- Provide an example for: verifying uncommitted transactions, checking last commit time, and replaying a token through the pipeline (include transaction rollback option).
+- Provide a unit test style snippet for the repository's test framework (e.g., pytest or jest), that asserts SignalHistory increments when a hit is sent.
+
+DELIVERABLES
+1. One JSON report by OUTPUT-SCHEMA.
+2. A list of exact SQL queries used.
+3. A set of minimal runnable test scripts for dev to run locally.
+4. Concrete code patches or diffs for the top 5 high-severity issues.
+5. A small checklist for CI to run these checks automatically on every deploy (pre-deploy health gate).
+
+PRIORITY RULES FOR YOU (the agent)
+1. If you find any silent-error swallowing or missing commits → mark as HIGH severity and propose patch immediately.
+2. If a table has 0 rows while dependent tables have non-zero rows (e.g., ExitSignals > 0 but TokenPerformance == 0) → produce the chain of calls that should have written TokenPerformance and show where the flow breaks.
+3. If DB schema mismatches model/ORM → provide migration SQL and test queries.
+
+FINAL NOTES
+- Where you cannot access production, clearly label checks as "NOT_RUN_REQUIRES_PROD".
+- Keep the output actionable and minimal: developer must be able to reproduce each finding in <= 5 commands.
+- If any suggestion requires human approval (destructive migration, write to prod), mark it and provide an approval checklist.
+
+END
