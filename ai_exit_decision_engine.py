@@ -366,6 +366,75 @@ class AIExitDecisionEngine:
         """Make intelligent exit decision based on current context"""
         pattern_analysis = None  # Initialize for error handling
         try:
+            # 🚨 CRITICAL HARD STOP-LOSS 🚨
+            # Force immediate 100% SELL on catastrophic losses (>50%)
+            current_roi = tracking_state.current_roi_pct
+            drawdown_from_peak = tracking_state.drawdown_from_peak_pct
+            token_name = token_data.get('name', 'Unknown')
+            token_address = token_data.get('address', 'unknown')
+            
+            if current_roi <= -50:
+                # CRITICAL: -50% or worse loss detected
+                logger.error(f"🚨 HARD STOP-LOSS TRIGGERED: {token_name} ({token_address[:8]}...) at {current_roi:.1f}% ROI")
+                logger.error(f"🚨 IMMEDIATE 100% SELL: Overriding all AI decisions to prevent further losses")
+                
+                # Alert production logger for deployment visibility
+                from production_logger import prod_log
+                prod_log.error(
+                    event_type='hard_stop_loss_triggered',
+                    message=f"Hard stop-loss triggered for {token_name}",
+                    token_address=token_address,
+                    token_name=token_name,
+                    details={
+                        'current_roi': current_roi,
+                        'drawdown_from_peak': drawdown_from_peak,
+                        'trigger_reason': 'roi_below_minus_50_percent'
+                    }
+                )
+                
+                return ExitDecision(
+                    action_type='hard_stop_loss',
+                    percent_to_exit=100.0,
+                    reasoning=f'🚨 HARD STOP-LOSS: Token down {abs(current_roi):.1f}% (exceeded -50% threshold). Immediate full exit to prevent catastrophic losses. This override protects against tokens that bleed down without triggering pattern-based exits.',
+                    pattern_analysis=None,  # Skip pattern analysis for emergency exits
+                    confidence=1.0,
+                    technical_context={'emergency': True, 'current_roi': current_roi, 'stop_loss_triggered': True},
+                    risk_assessment={'risk_level': 'CRITICAL', 'hard_stop_loss': True},
+                    potential_upside=0.0,
+                    decision_timestamp=time.time()
+                )
+            
+            elif drawdown_from_peak > 55:
+                # CRITICAL: >55% drawdown from peak detected
+                logger.error(f"🚨 HARD STOP-LOSS TRIGGERED: {token_name} ({token_address[:8]}...) dumped {drawdown_from_peak:.1f}% from peak (current ROI: {current_roi:.1f}%)")
+                logger.error(f"🚨 IMMEDIATE 100% SELL: Overriding all AI decisions to prevent further losses")
+                
+                # Alert production logger
+                from production_logger import prod_log
+                prod_log.error(
+                    event_type='hard_stop_loss_triggered',
+                    message=f"Hard stop-loss triggered for {token_name}",
+                    token_address=token_address,
+                    token_name=token_name,
+                    details={
+                        'current_roi': current_roi,
+                        'drawdown_from_peak': drawdown_from_peak,
+                        'trigger_reason': 'drawdown_exceeds_55_percent'
+                    }
+                )
+                
+                return ExitDecision(
+                    action_type='hard_stop_loss',
+                    percent_to_exit=100.0,
+                    reasoning=f'🚨 HARD STOP-LOSS: Token dumped {drawdown_from_peak:.1f}% from peak (current ROI: {current_roi:+.1f}%). Immediate full exit to prevent further losses. Drawdown exceeded 55% safety threshold.',
+                    pattern_analysis=None,
+                    confidence=1.0,
+                    technical_context={'emergency': True, 'drawdown_from_peak': drawdown_from_peak, 'stop_loss_triggered': True},
+                    risk_assessment={'risk_level': 'CRITICAL', 'hard_stop_loss': True},
+                    potential_upside=0.0,
+                    decision_timestamp=time.time()
+                )
+            
             # Analyze chart patterns ONCE and cache in context to avoid duplicate fetches
             pattern_analysis = self._analyze_exit_chart_patterns(token_data, {})
             
