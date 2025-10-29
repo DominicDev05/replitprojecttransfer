@@ -287,6 +287,61 @@ def populate_token_performance():
         print(f"\n{'='*70}")
         print("✅ TOKEN_PERFORMANCE TABLE POPULATED")
         print(f"{'='*70}")
+        
+        # Show top performers with exit percentages
+        print(f"\n{'='*70}")
+        print("TOP 5 PERFORMERS (WITH EXIT PERCENTAGES)")
+        print(f"{'='*70}")
+        
+        top_performers = db.session.execute(text("""
+            SELECT 
+                token_symbol,
+                entry_market_cap,
+                exit1_roi_pct,
+                exit1_percent_sold,
+                exit2_roi_pct,
+                exit2_percent_sold,
+                exit3_roi_pct,
+                exit3_percent_sold,
+                total_time_held_hours,
+                total_roi_pct,
+                investment_10_return,
+                outcome_category
+            FROM token_performance
+            WHERE outcome_category = 'SUCCESSFUL'
+            ORDER BY total_roi_pct DESC
+            LIMIT 5
+        """)).fetchall()
+        
+        for row in top_performers:
+            symbol = row[0] or 'N/A'
+            entry_mc = f"${row[1]:,.0f}" if row[1] else "N/A"
+            category = row[11]
+            hours = f"{row[8]:.1f}h" if row[8] else "N/A"
+            total_roi = f"{row[9]:+.1f}%" if row[9] is not None else "N/A"
+            investment = f"${row[10]:.2f}" if row[10] else "$10.00"
+            
+            print(f"\n🏆 {symbol} | Entry MC: {entry_mc}")
+            
+            # Show exits with percentages
+            if row[2] is not None:
+                exit1_roi = f"{row[2]:+.1f}%"
+                exit1_pct = f"({row[3]:.0f}% sold)" if row[3] else ""
+                print(f"   TP #1: {exit1_roi} {exit1_pct}")
+            
+            if row[4] is not None:
+                exit2_roi = f"{row[4]:+.1f}%"
+                exit2_pct = f"({row[5]:.0f}% sold)" if row[5] else ""
+                print(f"   TP #2: {exit2_roi} {exit2_pct}")
+            
+            if row[6] is not None:
+                exit3_roi = f"{row[6]:+.1f}%"
+                exit3_pct = f"({row[7]:.0f}% sold)" if row[7] else ""
+                print(f"   TP #3: {exit3_roi} {exit3_pct}")
+            
+            print(f"   💰 Total: {total_roi} | ⏱️ {hours} | 💵 $10 → {investment}")
+        
+        print(f"\n{'='*70}")
 
 if __name__ == "__main__":
     populate_token_performance()
