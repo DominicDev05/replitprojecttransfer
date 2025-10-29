@@ -40,11 +40,11 @@ def classify_three_tier(outcomes: List[Dict[str, Any]]) -> Dict[str, List[Dict[s
     """
     Classify outcomes into 3 tiers based on ROI:
     - Failures: ROI < 0%
-    - Normal: ROI 0-50% (okay but not our goal)
-    - Successful: ROI >= 50% (our target)
+    - Low Performers: ROI 0-60% (below target - discouraged)
+    - Successful: ROI >= 60% (USER GOAL: 60%+)
     """
     failures = []
-    normal = []
+    normal = []  # Renamed to low_performers in logic, but keep variable name for compatibility
     successful = []
     
     for outcome in outcomes:
@@ -54,8 +54,8 @@ def classify_three_tier(outcomes: List[Dict[str, Any]]) -> Dict[str, List[Dict[s
         if roi < 0:
             outcome['outcome_tier'] = 'FAILURE'
             failures.append(outcome)
-        elif roi < 50:
-            outcome['outcome_tier'] = 'NORMAL'
+        elif roi < 60:  # 🔥 CHANGED FROM 50 TO 60: User wants 60%+ ROI minimum
+            outcome['outcome_tier'] = 'LOW_PERFORMER'
             normal.append(outcome)
         else:
             outcome['outcome_tier'] = 'SUCCESSFUL'

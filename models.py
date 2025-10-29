@@ -179,6 +179,10 @@ class ExitSignal(db.Model):
     max_roi_pct = db.Column(db.Float)  # Maximum ROI achieved
     hours_held = db.Column(db.Float)  # Time from entry to exit
     
+    # 🆕 POSITION TRACKING: Track what % of position was sold at each TP
+    percent_to_exit = db.Column(db.Float)  # % of position sold (e.g., 40.0 = 40%)
+    weighted_avg_roi = db.Column(db.Float)  # Weighted average ROI across all exits for this token
+    
     # AI exit decision context
     ai_exit_reasoning = db.Column(db.Text)  # Why AI decided to exit
     ai_exit_confidence = db.Column(db.Float)  # AI confidence in exit decision

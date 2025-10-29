@@ -455,12 +455,12 @@ class BuySignalAILearning:
         
         Analyzes token similarity to 3 tiers of historical outcomes:
         - FAILURES (ROI < 0%): Patterns to avoid
-        - NORMAL (0-50% ROI): Okay but not our goal
-        - SUCCESSFUL (50%+ ROI): Target patterns
+        - LOW_PERFORMERS (0-60% ROI): Below target - discouraged
+        - SUCCESSFUL (60%+ ROI): TARGET PATTERNS (user goal: 60%+)
         
         GOLDEN RULES for BUY signals:
         1. MUST match at least 1 SUCCESSFUL pattern (no successful match = LEARNING only)
-        2. Normal + Successful matches MUST outweigh Failure matches (by quantity)
+        2. Successful matches MUST outweigh Low Performer + Failure matches (by quantity)
         3. Otherwise: LEARNING signal only
         """
         try:
