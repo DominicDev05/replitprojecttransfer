@@ -253,7 +253,8 @@ def build_enriched_token_data(state: TrackingState) -> dict:
         "chart_momentum": getattr(state, 'chart_momentum', 'neutral'),
         "social_strength": getattr(state, 'social_strength', 50),
         "conviction_score": getattr(state, 'conviction_score', 8),
-        "worst_drawdown_pct": state.worst_drawdown_pct  # 🚨 CRITICAL: For learning classification - tokens that dip >25% are NOT successful
+        "worst_drawdown_pct": state.worst_drawdown_pct,  # 🚨 CRITICAL: For learning classification - tokens that dip >25% are NOT successful
+        "monitoring_session_id": state.monitoring_session_id  # 🔥 FIX: Include session ID for session-aware TP numbering
     }
 
 class TokenMonitor:
@@ -613,47 +614,30 @@ class TokenMonitor:
                 reasoning=decision.reasoning
             )
             
-            # 🛡️ FIX: Send correct signal type based on ROI
-            # If ROI is positive, send as TAKE PROFIT (100% exit)
-            # If ROI is negative, send as SELL signal
+            # 🔥 FIX: Send FULL EXIT using send_full_exit() for both positive and negative ROI
+            # This ensures proper "FULL EXIT" template instead of "TAKE PROFIT #N"
+            hours_held = (time.time() - self.state.entry_time) / 3600 if self.state.entry_time else None
+            
+            # Prepare message based on ROI
             if self.state.current_roi_pct >= 0:
-                # 🔒 FIX: Calculate TP number BEFORE incrementing (prevents duplicate TP_1 bug)
-                tp_number = self.state.tp_signals_count + 1
-                
-                # 🔒 FIX: Increment TP counter for full exit at profit
-                self.state.take_profits_hit += 1
-                self.state.tp_signals_count += 1
-                
-                # 💾 SAVE STATE IMMEDIATELY after increment
-                self.manager.state_manager.save_state(self.state)
-                logger.info(f"💾 Saved state: {self.state.symbol} tp_signals_count={self.state.tp_signals_count}")
-                
-                # Positive ROI - send as 100% take profit, not SELL
-                await self.manager._send_take_profit_signal(
-                    self.state,
-                    tp_number,  # Pass calculated TP number (1, 2, or 3)
-                    "100%",  # Full exit level
-                    f"AI Full Exit (100%): {decision.reasoning}. Final ROI: +{self.state.current_roi_pct:.1f}%",
-                    will_stop_monitoring=True,  # Stop after this
-                    pattern_analysis=decision.pattern_analysis  # Pass chart patterns for AI learning
-                )
+                exit_message = f"AI Full Exit (100%): {decision.reasoning}. Final ROI: +{self.state.current_roi_pct:.1f}%"
                 logger.info(f"🧠 AI Full Exit (Profit): {self.state.symbol} at +{self.state.current_roi_pct:.1f}% - {decision.reasoning}")
             else:
-                # Negative ROI - send as SELL signal
-                await self.manager._send_sell_signal(
-                    self.state,
-                    f"AI Full Exit: {decision.reasoning}",
-                    pattern_analysis=decision.pattern_analysis  # Pass chart patterns for AI learning
-                )
+                exit_message = f"AI Full Exit: {decision.reasoning}"
                 logger.info(f"🧠 AI Full Exit (Loss): {self.state.symbol} at {self.state.current_roi_pct:.1f}% - {decision.reasoning}")
-                
-                # 🚨 CRITICAL FIX: STOP MONITORING IMMEDIATELY after SELL signal!
-                await self.stop_monitoring(StopReason.SELL_SIGNAL)
-                return  # Exit immediately, no more signals
             
-            # Mark as stopped (for positive ROI path only)
+            # Send as FULL EXIT (not TP) - uses proper SELL template via send_full_exit()
+            await self.manager._send_sell_signal(
+                self.state,
+                exit_message,
+                monitoring_hours=hours_held,
+                pattern_analysis=decision.pattern_analysis
+            )
+            
+            # Mark as stopped and stop monitoring
             self.state.stop_reason = "AI_FULL_EXIT"
             self.state.signals_sent.append("AI_FULL_EXIT")
+            await self.stop_monitoring(StopReason.SELL_SIGNAL)
             
         except Exception as e:
             logger.error(f"❌ Failed to execute full exit: {e}")

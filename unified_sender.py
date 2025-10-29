@@ -1217,17 +1217,40 @@ class TelegramSignalService:
                 else:
                     return f"{market_cap:.0f}"
             
-            # Extract TP position from reason (AI includes "TP 1/3", "TP 2/3", etc.)
-            tp_position = "1/3"  # Default
-            if reason and "TP " in reason:
-                import re
-                match = re.search(r'TP (\d/\d)', reason)
-                if match:
-                    tp_position = match.group(1)
+            # 🔥 FIX: Query actual TP count from database instead of parsing AI text
+            # CRITICAL: Use tp_count directly WITHOUT incrementing (already incremented by caller)
+            tp_number = 1  # Default for first TP
+            try:
+                from models import app, db, SignalHistory
+                # Get monitoring_session_id from token_data (passed by monitoring manager)
+                monitoring_session_id = token_data.get('monitoring_session_id')
+                
+                with app.app_context():
+                    # 🔒 SESSION-AWARE: Filter by both token_address AND session_id
+                    query = db.session.query(SignalHistory).filter_by(token_address=token_address)
+                    if monitoring_session_id:
+                        query = query.filter_by(monitoring_session_id=monitoring_session_id)
+                    
+                    signal_record = query.order_by(SignalHistory.signal_timestamp.desc()).first()
+                    
+                    if signal_record and signal_record.tp_count is not None:
+                        # Use tp_count directly (already incremented by _send_take_profit_signal)
+                        tp_number = signal_record.tp_count
+                    else:
+                        # First TP for this session
+                        tp_number = 1
+                    
+                    logger.info(f"📊 [TP_COUNT] {token_name}: Using TP #{tp_number} (from session: {monitoring_session_id[:8] if monitoring_session_id else 'none'})")
+            except Exception as e:
+                logger.warning(f"⚠️ [TP_COUNT] Could not query tp_count from database: {e} - defaulting to TP #1")
+                tp_number = 1
+            
+            # Format TP position as "1/3", "2/3", etc (max 3 TPs per token)
+            tp_position = f"{tp_number}/3"
             
             # Add monitoring status info with position awareness
             monitoring_status = ""
-            if tp_position == "3/3":
+            if tp_number >= 3:
                 # Final TP - warn no more updates
                 monitoring_status = "\n⚠️ **FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN**"
             elif monitoring_continues:
@@ -1236,7 +1259,7 @@ class TelegramSignalService:
                 monitoring_status = "\n🛑 **Monitoring stopped** - No further signals for this token"
             
             # Create take-profit message with proper formatting
-            message = f"""🎯 **TAKE PROFIT #{tp_position.split('/')[0]}** 🎯
+            message = f"""🎯 **TAKE PROFIT #{tp_number}** 🎯
 
 💰 **{token_name}** ({token_data.get('symbol', 'N/A')})
 📈 **ROI**: +{roi_percent:.1f}% ({_format_multiplier(roi_percent)})
@@ -1267,6 +1290,21 @@ class TelegramSignalService:
                 hours_held = token_data.get('hours_held', None)
                 max_roi = token_data.get('max_roi', roi_percent)
                 _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi, pattern_analysis, ai_reasoning=reason)
+                
+                # 🔥 FIX: Update tp_count in SignalHistory for accurate TP numbering
+                try:
+                    from models import app, db, SignalHistory
+                    with app.app_context():
+                        signal_record = db.session.query(SignalHistory).filter_by(
+                            token_address=token_address
+                        ).order_by(SignalHistory.signal_timestamp.desc()).first()
+                        
+                        if signal_record:
+                            signal_record.tp_count = tp_number
+                            db.session.commit()
+                            logger.info(f"✅ [TP_COUNT] Updated SignalHistory tp_count to {tp_number} for {token_name}")
+                except Exception as tp_update_error:
+                    logger.warning(f"⚠️ [TP_COUNT] Could not update tp_count: {tp_update_error}")
                 
                 # Track in hourly metrics for accurate reporting
                 if self.metrics_db:
