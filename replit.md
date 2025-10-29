@@ -95,6 +95,25 @@ The system utilizes a multi-stage progressive token reprocessing pipeline includ
 - **PostgreSQL**: Database for persistent storage.
 ## Recent Critical Fixes
 
+### 🚨 SELL SIGNAL TELEGRAM SEND BUG (2025-10-29)
+- **Root Cause**: AI exit decision engine correctly decided to send SELL signals, logged outcomes to AI learning database, but never sent Telegram notifications to users due to premature state modification and improper operation ordering.
+- **Impact**: Users never received SELL signals despite AI making correct exit decisions. Token down >50% without user notification.
+- **Evidence**: Log showed "📊 Sell signal outcome recorded: BDH due to major_drawdown at -23.7% ROI" but no Telegram send.
+- **Bugs Identified**:
+  1. **Premature State Modification**: `signals_sent.append("SELL")` called BEFORE Telegram send
+  2. **Wrong Operation Order**: AI learning executed before Telegram send (critical path blocked by non-critical operations)
+  3. **Duplicate Append**: "SELL" appended twice to signals_sent (line 946 and 1505)
+  4. **Silent Failures**: Exceptions in AI learning could prevent Telegram send
+- **Fix Implemented**:
+  - Removed premature `signals_sent.append("SELL")` calls (lines 903, 946)
+  - Reordered operations: **Telegram send FIRST** (critical path), AI learning SECOND (non-critical)
+  - Added comprehensive trace logging with logger.error for high visibility
+  - Made AI learning failures non-blocking with exc_info=True
+  - signals_sent only updated AFTER successful Telegram send (inside _send_sell_signal)
+- **Result**: SELL signals now send to Telegram immediately when AI decides to exit. AI learning failures no longer block critical user notifications.
+- **Files Changed**: `token_monitoring_manager.py` (major_drawdown, bearish_trend triggers)
+- **Documentation**: Full investigation report in `SELL_SIGNAL_BUG_INVESTIGATION_REPORT.md`
+
 ### 🔥 TOKEN_PERFORMANCE TABLE POPULATION FIX (2025-10-29)
 - **Root Cause**: Syntax error in `_update_token_performance` function - broken try/except pairing caused by orphaned except block without matching try statement. Function couldn't load, preventing token_performance table from ever populating.
 - **Impact**: exit_signals table populated correctly (13 rows) but token_performance stayed at 0 rows, preventing AI from learning complete token lifecycles.
