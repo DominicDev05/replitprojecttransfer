@@ -3,44 +3,6 @@
 ## Overview
 The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot designed to achieve positive ROI with 100%+ upside potential while minimizing losses over 50%. It employs historical pattern analysis, conviction score optimization, and advanced duplicate prevention to deliver reliable trading signals. The system prioritizes sustainable performance over fixed percentage targets, combining AI learning, enhanced filtering, and data-driven improvements. Its business vision is to provide reliable, high-yield trading opportunities in the volatile memecoin market, leveraging AI to mitigate risks and maximize returns for users.
 
-## Recent Deployment Fixes & Enhancements (2025-10-28)
-
-### Critical Bug Fix: Missing Database Persistence (2025-10-28)
-- **🔥 CRITICAL BUG FIXED - No Signals Saved to Database**: Fixed `update_token_signal_sent()` failing for manually queued/LEARNING tokens not in `discovered_tokens` table, causing ALL entry signals (BUY/SNIPER/LEARNING) to be sent to Telegram but NEVER saved to PostgreSQL
-- **Root Cause**: When tokens didn't go through normal discovery flow (manually queued, retry system, LEARNING signals), `update_token_signal_sent()` returned False → start_bot.py threw RuntimeError → `_record_signal_to_database()` never called → no signal_history record → exit signals failed (no entry to reference) → SELL signals caught in try-except and swallowed silently
-- **Impact**: 100% data loss for AI learning - all signals lost, exit signals couldn't save (missing entry records), monitoring couldn't track positions properly, resource waste (token kept rescanning)
-- **Fix**: Made `update_token_signal_sent()` UPSERT - creates `discovered_tokens` record if missing instead of failing, added production logger integration for all database operations
-- **Result**: Entry signals now persist to signal_history table for ALL signal types, exit signals can save properly, AI learning enabled, resource waste eliminated (deduplication works), no more silent failures
-
-### Exit Signal Data Completeness Fix (2025-10-28)
-- **🔥 CRITICAL BUG FIXED - Incomplete Exit Signal Data**: Fixed format string error and missing `ai_exit_reasoning` field causing exit_signals records to save with NULL/empty data
-- **Root Cause**: `_record_exit_to_database()` had logging that crashed when `max_roi` or `hours_held` was `None` (unsupported format string passed to NoneType.__format__), preventing complete database write. Additionally, `ai_exit_reasoning` parameter was never passed from `send_take_profit()` and `send_full_exit()` functions
-- **Impact**: Exit signals saved to database but missing critical AI learning data - no ROI percentages, no exit reasoning, no outcome analysis. AI couldn't learn from exit decisions
-- **Fix**: Added None-safe formatting in logging, added `ai_reasoning` parameter to `_record_exit_to_database()`, updated all call sites to pass the AI exit reasoning text
-- **Result**: Exit signals now save complete data including ROI, max ROI, hours held, AI exit reasoning, and outcome category. AI can now learn from complete exit decision lifecycle
-
-### Database Logging Enhancements (Latest - 2025-10-28)
-- **Comprehensive Entry Signal Logging**: Entry signals now log token details, session ID, entry price, market cap, database connection used, and write success/failure with full tracebacks
-- **Comprehensive Exit Signal Logging**: SELL signals now log entry/exit comparison, ROI tracking, outcome category, AI reasoning, record IDs, and verification status
-- **Database Write Verification**: Every signal write (entry/exit) is verified by querying back the record to ensure persistence succeeded before continuing
-- **Missing Entry Detection**: Exit signal failures now check if entry signal exists, list all historical signals for token, and diagnose root cause with detailed error context
-- **Startup Database Verification**: Bot startup now tests database connection, logs connection details (masked), verifies all critical tables exist, and lists total tables
-- **Production Logger Integration**: All database writes now call production_logger.database_write() for centralized logging and monitoring
-- **Enhanced Error Diagnostics**: Full error tracebacks, error types, detailed context, and database connection visibility for all failures
-- **Connection Visibility**: Logs explicitly show which database is connected (workspace vs deployment) for every critical operation
-
-## Critical Bug Fixes (2025-10-28)
-- **Fixed deployment crash loop:** Resolved port 5000 conflict by detecting deployment mode (REPL_DEPLOYMENT=1) and skipping Flask subprocess
-- **Fixed heartbeat monitor false alarms:** Added 120-second startup grace period to prevent premature restart attempts during initialization
-- **Fixed token monitoring initialization on fresh deployments:** Added defensive error handling for missing/corrupted tracking files, auto-creates directories, returns empty state instead of crashing
-- **Fixed ProductionLogger error:** Removed invalid 'traceback' parameter from prod_log.error() calls
-- **Enhanced error logging:** Added full exception tracebacks for monitoring initialization failures to aid debugging
-- **Fixed missing 'Any' type import:** Added missing 'Any' to token_monitoring_manager.py imports - was causing NameError preventing monitoring system initialization
-- **🔥 CRITICAL FIX - Duplicate TP #1 Bug:** Added missing `last_ai_decision_time` attribute to TrackingState to prevent AttributeError crashes in monitoring loop. Monitoring was crashing after first TP signal, losing state, causing duplicate "TP #1" instead of proper TP #1, TP #2, TP #3 sequence.
-- **🔥 CRITICAL FIX - Empty Database:** Guarded `alpha_security_integration` import to prevent ImportError crashes. Module was missing, causing monitoring to crash before database writes, resulting in zero signals saved to PostgreSQL.
-- **🔥 CRITICAL FIX - Missed Peak Exits:** Both above fixes enable AI exit engine to run continuously without crashes, allowing proper peak detection and exit signal generation at optimal ROI levels.
-- **Workspace workflow note:** Workspace uses `gunicorn main:app` (status server only). Deployment uses `python start_bot.py` (full bot). This is intentional - deployment runs 24/7 bot, workspace can manually test with `python start_bot.py`
-
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 Target performance: Positive ROI with 100%+ upside potential, avoid losses over 50%.
@@ -70,14 +32,15 @@ The system utilizes a multi-stage progressive token reprocessing pipeline includ
 - **Caching Layer**: LRU eviction for memory management and API call reduction.
 - **Offline-Resistant Operation**: Persistent storage, append-only logging, and background sync.
 - **Crash-Proof Auto-Restart**: Automatic bot restarts with exponential backoff and detailed crash logging.
-- **Production Logging System**: Database-backed for real-time visibility into complete signal lifecycle (entry + exit). Captures 100% of critical events including token discovery, database writes, Telegram sends, TP/SELL signals with ROI/AI reasoning/pattern analysis. Even database write failures preserve full AI learning data (max ROI, outcome, hours held, session ID). Fail-safe design prevents logging errors from crashing bot. Auto-cleanup maintains 7-day retention window.
+- **Production Logging System**: Database-backed for real-time visibility into complete signal lifecycle (entry + exit).
+- **Critical Database Connection Handling**: Implements retry logic and session refreshing to prevent `psycopg2.InterfaceError: "connection already closed"` due to long-running deployments.
 
 ### Data Storage & Tracking
 - **JSON-based Storage**: Token memory system with 24-hour tracking for deduplication.
 - **Bulletproof Tracking System**: Five independent tracking methods with thread-safe operations.
 - **PostgreSQL Durable Persistence**: Stores hourly statistics, Telegram audit logs, and exit signals for zero data loss.
-- **Advanced Duplicate Prevention**: Atomic pre-send locking prevents race conditions in exit signals. Three-layer deduplication (global/content/process) with intelligent TTLs: 30s for exit signals (SELL/TP), 24h for buy signals. Automatic unmark on send failures enables immediate retry.
-- **Automatic Schema Bootstrap**: Ensures all database tables are created on startup, preventing `UndefinedTable` errors and ensuring data persistence.
+- **Advanced Duplicate Prevention**: Atomic pre-send locking and three-layer deduplication with intelligent TTLs.
+- **Automatic Schema Bootstrap**: Ensures all database tables are created on startup.
 
 ### Security & Risk Management
 - **Token Contract Analysis**: GoPlus API assigns security risk scores.
@@ -87,7 +50,7 @@ The system utilizes a multi-stage progressive token reprocessing pipeline includ
 - **Post-Pump Detection**: Hard blocks tokens showing 4+ overextension signals.
 - **LP Lock Verification**: Enforces liquidity lock requirements.
 - **ATH Tracking & Anti-Dump System**: Tracks all-time high and triggers phased exits to protect profits.
-- **Zombie Signal Prevention**: Ensures signals are only sent if they can be fully tracked in the database, preventing inconsistencies.
+- **Zombie Signal Prevention**: Ensures signals are only sent if they can be fully tracked in the database.
 
 ### Signal Generation
 - **V2 Conviction Scoring**: Additive system with measurable factors.
