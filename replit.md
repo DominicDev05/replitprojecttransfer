@@ -115,13 +115,16 @@ The system utilizes a multi-stage progressive token reprocessing pipeline includ
 - **Documentation**: Full investigation report in `SELL_SIGNAL_BUG_INVESTIGATION_REPORT.md`
 
 ### 🔥 TOKEN_PERFORMANCE TABLE POPULATION FIX (2025-10-29)
-- **Root Cause**: Syntax error in `_update_token_performance` function - broken try/except pairing caused by orphaned except block without matching try statement. Function couldn't load, preventing token_performance table from ever populating.
-- **Impact**: exit_signals table populated correctly (13 rows) but token_performance stayed at 0 rows, preventing AI from learning complete token lifecycles.
-- **Previous Behavior**: Exit signals saved successfully, auto-update called, but failed silently without logs showing the actual error.
+- **Root Cause #1** (Initial): Syntax error in `_update_token_performance` function - broken try/except pairing caused by orphaned except block.
+- **Root Cause #2** (Critical): `_update_token_performance()` called from INSIDE exit write transaction with NESTED `app.app_context()`, causing database session conflicts. Function ran but commits failed silently.
+- **Impact**: exit_signals table populated correctly (13+ rows) but token_performance stayed at 0 rows, preventing AI from learning complete token lifecycles.
 - **Fix Implemented**:
-  - Fixed syntax error by removing orphaned except block
-  - Added app.app_context() wrapper to ensure database session availability
-  - Enhanced logging: function start, exit count, successful commit confirmation
-  - Improved error handling with exc_info=True for full stack traces
-  - Production logger alerts for token_performance failures
+  - Fixed syntax error by removing orphaned except block  
+  - **CRITICAL FIX**: Moved `_update_token_performance()` call to OUTSIDE the exit write transaction
+  - Prevents nested app.app_context() and database session conflicts
+  - Added comprehensive trace logging with logger.error for high visibility
+  - Added production_logs success/failure events for monitoring
+  - Enhanced error handling with exc_info=True for full stack traces
 - **Result**: token_performance table now populates automatically after each exit signal. Complete lifecycle data (entry + all exits + aggregated metrics) persists for AI learning.
+- **Files Changed**: `unified_sender.py` (lines 264-500, 569-625)
+- **Documentation**: Full investigation report in `TOKEN_PERFORMANCE_BUG_FIX_REPORT.md`
