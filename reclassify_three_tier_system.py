@@ -97,9 +97,9 @@ def main():
     print(f"\n{'='*70}")
     print("FINAL 3-TIER DISTRIBUTION (DEDUPLICATED)")
     print(f"{'='*70}")
-    print(f"❌ FAILURES (< 0%):       {len(failures):3d} tokens ({len(failures)/len(deduplicated)*100:.1f}%)")
-    print(f"⚪ NORMAL (0-50%):        {len(normal):3d} tokens ({len(normal)/len(deduplicated)*100:.1f}%)")
-    print(f"✅ SUCCESSFUL (50%+):     {len(successful):3d} tokens ({len(successful)/len(deduplicated)*100:.1f}%)")
+    print(f"❌ FAILURES (< 0%):           {len(failures):3d} tokens ({len(failures)/len(deduplicated)*100:.1f}%)")
+    print(f"⚠️  LOW PERFORMERS (0-60%):    {len(normal):3d} tokens ({len(normal)/len(deduplicated)*100:.1f}%)")
+    print(f"✅ SUCCESSFUL (60%+):         {len(successful):3d} tokens ({len(successful)/len(deduplicated)*100:.1f}%)")
     print(f"━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━")
     print(f"TOTAL UNIQUE TOKENS:      {len(deduplicated):3d}")
     
@@ -110,7 +110,7 @@ def main():
     
     if normal:
         avg_normal_roi = sum(o['final_roi'] for o in normal) / len(normal)
-        print(f"⚪ Normal avg ROI: {avg_normal_roi:.1f}%")
+        print(f"⚠️  Low Performers avg ROI: {avg_normal_roi:.1f}%")
     
     if successful:
         avg_successful_roi = sum(o['final_roi'] for o in successful) / len(successful)
@@ -118,7 +118,7 @@ def main():
     
     # Show successful tokens
     print(f"\n{'='*70}")
-    print(f"SUCCESSFUL TOKENS (50%+ ROI) - OUR TARGET PATTERNS")
+    print(f"SUCCESSFUL TOKENS (60%+ ROI) - USER TARGET PATTERNS")
     print(f"{'='*70}")
     for i, outcome in enumerate(sorted(successful, key=lambda x: x['final_roi'], reverse=True), 1):
         symbol = outcome.get('token_symbol', 'Unknown')
