@@ -248,11 +248,15 @@ class HistoricalMemory:
         """
         try:
             # Extract historical token data (based on table structure)
-            hist_mc = float(historical_token[4])  # market_cap
-            hist_age = float(historical_token[5])  # age_hours
-            hist_social = int(historical_token[6])  # social_score
-            hist_pattern = historical_token[10]  # chart_pattern
-            hist_trend = historical_token[12]  # trend_direction
+            # Column indices: id(0), token_address(1), token_name(2), token_symbol(3), timestamp(4),
+            #                 market_cap(5), age_hours(6), social_score(7), liquidity_ratio(8),
+            #                 volume_24h(9), vol_mc_ratio(10), chart_pattern(11), volume_trend(12),
+            #                 trend_direction(13), ...
+            hist_mc = float(historical_token[5])  # market_cap (was 4, now 5 due to id column)
+            hist_age = float(historical_token[6])  # age_hours (was 5, now 6)
+            hist_social = int(historical_token[7])  # social_score (was 6, now 7)
+            hist_pattern = historical_token[11]  # chart_pattern (was 10, now 11)
+            hist_trend = historical_token[13]  # trend_direction (was 12, now 13)
             
             score = 0.0
             

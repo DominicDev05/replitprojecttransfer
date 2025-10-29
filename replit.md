@@ -95,6 +95,25 @@ The system utilizes a multi-stage progressive token reprocessing pipeline includ
 - **PostgreSQL**: Database for persistent storage.
 ## Recent Critical Fixes
 
+### 🔥 HISTORICAL SIMILARITY BUG FIX (2025-10-29)
+- **Root Cause**: Column index mismatch in `historical_memory.py` - code didn't account for `id` column in `token_profiles` table, causing it to try converting timestamp strings to floats.
+- **Impact**: ALL similarity calculations failed with errors, preventing historical pattern matching. Fallback heuristics never triggered because errors occurred before fallback logic could run.
+- **Evidence**: Logs showed "Error calculating similarity score: could not convert string to float: '2025-10-10T15:56:08.698596'" and "Only found 0 similar tokens (need 5)".
+- **Fix Implemented**:
+  - Corrected column indices in `_calculate_similarity_score()` to account for auto-increment `id` column
+  - Changed `historical_token[4]` → `historical_token[5]` for market_cap
+  - Changed `historical_token[5]` → `historical_token[6]` for age_hours
+  - Changed `historical_token[6]` → `historical_token[7]` for social_score
+  - Changed `historical_token[10]` → `historical_token[11]` for chart_pattern
+  - Changed `historical_token[12]` → `historical_token[13]` for trend_direction
+  - Added detailed comments documenting column structure
+- **Result**: Historical pattern matching now works correctly. When sufficient similar tokens exist, AI uses pattern data. When insufficient data exists, fallback heuristics system activates automatically.
+- **Fallback System**: When <5 similar historical tokens found, `_calculate_fallback_score()` provides confidence based on market cap, social score, liquidity, and chart patterns.
+- **Files Changed**: `historical_memory.py` (lines 244-262)
+- **Status**: ✅ Bot running successfully with fix deployed
+
+
+
 ### 🚨 SELL SIGNAL TELEGRAM SEND BUG (2025-10-29)
 - **Root Cause**: AI exit decision engine correctly decided to send SELL signals, logged outcomes to AI learning database, but never sent Telegram notifications to users due to premature state modification and improper operation ordering.
 - **Impact**: Users never received SELL signals despite AI making correct exit decisions. Token down >50% without user notification.
