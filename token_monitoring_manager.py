@@ -899,10 +899,18 @@ class TokenMonitor:
             # Extremely bearish trend
             trend_score = chart_result.get('trend_score', 0)
             if trend_score <= -4:
-                # MARK SELL FIRST to prevent duplicate execution
-                self.state.signals_sent.append("SELL")
+                # 🚨 CRITICAL TRACE LOGGING
+                logger.error(f"🚨 [TRACE] Bearish trend detected: {self.state.symbol} (score: {trend_score})")
                 
-                # AI LEARNING: Record bearish trend sell outcome
+                # 🔧 FIX: Send Telegram FIRST (critical path), AI learning SECOND (non-critical)
+                logger.error(f"🚨 [TRACE] Calling _send_sell_signal for {self.state.symbol}...")
+                await self.manager._send_sell_signal(
+                    self.state, 
+                    f"Extremely Bearish Trend (score: {trend_score})"
+                )
+                logger.error(f"🚨 [TRACE] _send_sell_signal completed for {self.state.symbol}")
+                
+                # AI LEARNING: Record after Telegram send (non-blocking)
                 try:
                     hours_held = (time.time() - self.state.entry_time) / 3600
                     token_data = build_enriched_token_data(self.state)
@@ -927,27 +935,34 @@ class TokenMonitor:
                     
                     # Mark as recorded to prevent double-recording in stop_monitoring
                     self._ai_outcome_recorded = True
+                    logger.error(f"✅ [TRACE] AI learning recorded for {self.state.symbol}")
                     
                 except Exception as e:
-                    logger.error(f"❌ Failed to record bearish trend outcome: {e}")
+                    logger.error(f"❌ Failed to record bearish trend outcome (NON-BLOCKING): {e}", exc_info=True)
                     # Don't set flag - let stop_monitoring retry as fallback
                 
-                await self.manager._send_sell_signal(
-                    self.state, 
-                    f"Extremely Bearish Trend (score: {trend_score})"
-                )
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
             
             # Major drawdown from peak
             if self.state.drawdown_from_peak_pct >= 35 and self.state.current_roi_pct < 0:
-                # ATOMIC: Set status and flag IMMEDIATELY
-                self.state.status = MonitoringStatus.STOPPED
-                self.state.signals_sent.append("SELL")
+                # 🚨 CRITICAL TRACE LOGGING
+                logger.error(f"🚨 [TRACE] Major drawdown detected: {self.state.symbol} at {self.state.current_roi_pct:.1f}% (peak dump: {self.state.drawdown_from_peak_pct:.1f}%)")
+                logger.error(f"🚨 [TRACE] Preparing to send SELL signal...")
                 
-                # AI LEARNING: Record major drawdown sell outcome
+                # 🔧 FIX: Send Telegram FIRST (critical path), AI learning SECOND (non-critical)
+                hours_held = (time.time() - self.state.entry_time) / 3600
+                
+                logger.error(f"🚨 [TRACE] Calling _send_sell_signal for {self.state.symbol}...")
+                await self.manager._send_sell_signal(
+                    self.state,
+                    f"Major Drawdown: {self.state.drawdown_from_peak_pct:.1f}% from peak",
+                    monitoring_hours=hours_held
+                )
+                logger.error(f"🚨 [TRACE] _send_sell_signal completed for {self.state.symbol}")
+                
+                # AI LEARNING: Record after Telegram send (non-blocking)
                 try:
-                    hours_held = (time.time() - self.state.entry_time) / 3600
                     token_data = build_enriched_token_data(self.state)
                     
                     exit_strategy_ai.record_sell_signal_outcome(
@@ -970,17 +985,12 @@ class TokenMonitor:
                     
                     # Mark as recorded to prevent double-recording in stop_monitoring
                     self._ai_outcome_recorded = True
+                    logger.error(f"✅ [TRACE] AI learning recorded for {self.state.symbol}")
                     
                 except Exception as e:
-                    logger.error(f"❌ Failed to record major drawdown outcome: {e}")
+                    logger.error(f"❌ Failed to record major drawdown outcome (NON-BLOCKING): {e}", exc_info=True)
                     # Don't set flag - let stop_monitoring retry as fallback
                 
-                hours_held = (time.time() - self.state.entry_time) / 3600
-                await self.manager._send_sell_signal(
-                    self.state,
-                    f"Major Drawdown: {self.state.drawdown_from_peak_pct:.1f}% from peak",
-                    monitoring_hours=hours_held
-                )
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
                 
