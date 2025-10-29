@@ -196,10 +196,10 @@ def _update_token_performance(token_address: str) -> None:
         last_exit_timestamp = exits[-1][5]
         total_time_held_hours = (last_exit_timestamp - entry_timestamp).total_seconds() / 3600
         
-        # Prepare exit data (max 3 exits)
-        exit_data = []
-        for idx, exit_row in enumerate(exits[:3]):
-            exit_data.append({
+        # Prepare ALL exit data (including final SELL if exists)
+        all_exits = []
+        for idx, exit_row in enumerate(exits):
+            all_exits.append({
                 'timestamp': exit_row[5],
                 'price': exit_row[6],
                 'market_cap': exit_row[7],
@@ -211,35 +211,41 @@ def _update_token_performance(token_address: str) -> None:
             })
         
         # Calculate weighted ROI and $10 investment return
+        # CRITICAL: percent_to_exit is % of ORIGINAL position, not remaining
         total_weighted_roi = 0
         total_weight = 0
         investment_10_return = 0
-        remaining_investment = 10.0
+        original_investment = 10.0
         
-        for ed in exit_data:
+        for ed in all_exits:
             percent_sold = ed.get('percent_sold') or 0
             roi_pct = ed.get('roi_pct') or 0
             
             if percent_sold > 0:
-                # Weighted ROI calculation
+                # Weighted ROI calculation (% of original position)
                 total_weighted_roi += roi_pct * (percent_sold / 100.0)
                 total_weight += (percent_sold / 100.0)
                 
-                # $10 investment calculation
-                portion = remaining_investment * (percent_sold / 100.0)
+                # $10 investment calculation (% of original $10)
+                portion = original_investment * (percent_sold / 100.0)
                 portion_return = portion * (1 + roi_pct / 100.0)
                 investment_10_return += portion_return
-                remaining_investment -= portion
         
-        # Add any remaining investment (not sold)
-        investment_10_return += remaining_investment
+        # If we didn't exit 100%, add remaining at break-even
+        if total_weight < 1.0:
+            remaining_percent = 1.0 - total_weight
+            remaining_value = original_investment * remaining_percent
+            investment_10_return += remaining_value
         
         # Final weighted ROI
         if total_weight > 0:
             total_roi_pct = total_weighted_roi / total_weight
         else:
             # If no percent_sold data, use simple average
-            total_roi_pct = sum(ed.get('roi_pct', 0) for ed in exit_data) / len(exit_data)
+            total_roi_pct = sum(ed.get('roi_pct', 0) for ed in all_exits) / len(all_exits)
+        
+        # For display: use first 3 exits only
+        exit_data = all_exits[:3]
         
         # Determine outcome category
         if total_roi_pct < 0:

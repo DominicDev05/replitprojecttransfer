@@ -14,35 +14,38 @@ def calculate_10_dollar_return(exits):
     """
     Calculate what a $10 investment would return following bot's exit strategy.
     
+    CRITICAL: percent_to_exit is % of ORIGINAL position, not remaining.
+    
     Example: 
-    - Exit 1: Sold 25% at 80% ROI → $2.50 becomes $4.50 (+$2.00)
-    - Exit 2: Sold 50% at 120% ROI → $5.00 becomes $11.00 (+$6.00)  
-    - Exit 3: Sold 25% at 100% ROI → $2.50 becomes $5.00 (+$2.50)
-    - Total: $10 investment returned $20.50 (105% ROI)
+    - Exit 1: Sold 40% of original at 80% ROI → $4.00 becomes $7.20 (+$3.20)
+    - Exit 2: Sold 30% of original at 120% ROI → $3.00 becomes $6.60 (+$3.60)
+    - Exit 3: Sold 30% of original at 100% ROI → $3.00 becomes $6.00 (+$3.00)
+    - Total: $10 investment returned $19.80 (98% ROI)
     """
     total_return = 0
-    remaining_investment = 10.0
+    original_investment = 10.0
+    total_percent_sold = 0
     
     for exit_data in exits:
         percent_sold = exit_data.get('percent_sold', 0) or 0
         roi_pct = exit_data.get('roi_pct', 0) or 0
         
         if percent_sold > 0:
-            # Calculate portion of investment being sold
-            portion = remaining_investment * (percent_sold / 100.0)
+            # Calculate portion of ORIGINAL investment being sold
+            portion = original_investment * (percent_sold / 100.0)
             
             # Calculate return on that portion
             portion_return = portion * (1 + roi_pct / 100.0)
             
             # Add to total return
             total_return += portion_return
-            
-            # Subtract from remaining investment
-            remaining_investment -= portion
+            total_percent_sold += percent_sold
     
-    # If any investment remains (didn't exit 100%), it's lost or held
-    # For now, we'll add it at entry price (0% gain on remaining)
-    total_return += remaining_investment
+    # If we didn't exit 100%, add remaining at break-even
+    if total_percent_sold < 100:
+        remaining_percent = 100 - total_percent_sold
+        remaining_value = original_investment * (remaining_percent / 100.0)
+        total_return += remaining_value
     
     return round(total_return, 2)
 
@@ -109,10 +112,10 @@ def populate_token_performance():
             if not exits:
                 continue
             
-            # Prepare exit data
-            exit_data = []
-            for exit_row in exits[:3]:  # Max 3 exits (TP1, TP2, TP3)
-                exit_data.append({
+            # Prepare ALL exit data (including final SELL)
+            all_exits = []
+            for exit_row in exits:  # Include ALL exits
+                all_exits.append({
                     'timestamp': exit_row[0],
                     'price': exit_row[1],
                     'market_cap': exit_row[2],
@@ -127,10 +130,10 @@ def populate_token_performance():
             last_exit_timestamp = exits[-1][0]
             total_time_held_hours = (last_exit_timestamp - entry_timestamp).total_seconds() / 3600
             
-            # Calculate weighted ROI
+            # Calculate weighted ROI using ALL exits
             total_weighted_roi = 0
             total_weight = 0
-            for ed in exit_data:
+            for ed in all_exits:
                 percent_sold = ed.get('percent_sold', 0) or 0
                 roi_pct = ed.get('roi_pct', 0) or 0
                 if percent_sold > 0:
@@ -142,10 +145,13 @@ def populate_token_performance():
                 total_roi_pct = total_weighted_roi / total_weight
             else:
                 # If no percent_sold data, use simple average
-                total_roi_pct = sum(ed.get('roi_pct', 0) for ed in exit_data) / len(exit_data)
+                total_roi_pct = sum(ed.get('roi_pct', 0) for ed in all_exits) / len(all_exits)
             
-            # Calculate $10 investment return
-            investment_10_return = calculate_10_dollar_return(exit_data)
+            # Calculate $10 investment return using ALL exits
+            investment_10_return = calculate_10_dollar_return(all_exits)
+            
+            # For display in DB: use first 3 exits only
+            exit_data = all_exits[:3]
             
             # Determine outcome category
             if total_roi_pct < 0:
