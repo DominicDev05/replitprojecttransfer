@@ -475,6 +475,72 @@ class ProductionLog(db.Model):
         Index('idx_token_logs', 'token_address', 'timestamp'),
     )
 
+class TokenPerformance(db.Model):
+    """
+    Consolidated performance tracking: one row per token with all exits.
+    Makes analysis easy: see exactly how much a $10 investment would have returned.
+    """
+    __tablename__ = 'token_performance'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Token identification
+    token_address = db.Column(db.String(64), unique=True, nullable=False, index=True)
+    token_name = db.Column(db.String(200), nullable=False)
+    token_symbol = db.Column(db.String(50))
+    
+    # Entry metrics
+    entry_timestamp = db.Column(db.DateTime, nullable=False)
+    entry_market_cap = db.Column(db.Float)
+    entry_price = db.Column(db.Float)
+    
+    # Exit 1 (TP #1 or SELL)
+    exit1_timestamp = db.Column(db.DateTime)
+    exit1_market_cap = db.Column(db.Float)
+    exit1_price = db.Column(db.Float)
+    exit1_roi_pct = db.Column(db.Float)
+    exit1_type = db.Column(db.String(50))  # TAKE_PROFIT, SELL
+    exit1_reason = db.Column(db.Text)  # AI reasoning for exit
+    exit1_percent_sold = db.Column(db.Float)  # % of position sold
+    
+    # Exit 2 (TP #2 or SELL)
+    exit2_timestamp = db.Column(db.DateTime)
+    exit2_market_cap = db.Column(db.Float)
+    exit2_price = db.Column(db.Float)
+    exit2_roi_pct = db.Column(db.Float)
+    exit2_type = db.Column(db.String(50))
+    exit2_reason = db.Column(db.Text)
+    exit2_percent_sold = db.Column(db.Float)
+    
+    # Exit 3 (TP #3 or SELL)
+    exit3_timestamp = db.Column(db.DateTime)
+    exit3_market_cap = db.Column(db.Float)
+    exit3_price = db.Column(db.Float)
+    exit3_roi_pct = db.Column(db.Float)
+    exit3_type = db.Column(db.String(50))
+    exit3_reason = db.Column(db.Text)
+    exit3_percent_sold = db.Column(db.Float)
+    
+    # Overall performance
+    total_time_held_hours = db.Column(db.Float)  # From first entry to last exit
+    total_roi_pct = db.Column(db.Float)  # Weighted average ROI across all exits
+    max_roi_pct = db.Column(db.Float)  # Peak ROI achieved
+    
+    # Investment calculator: If you invested $10, what would you get?
+    investment_10_return = db.Column(db.Float)  # Following bot's exit strategy
+    
+    # Performance category
+    outcome_category = db.Column(db.String(20))  # FAILURE (<0%), LOW_PERFORMER (0-60%), SUCCESSFUL (60%+)
+    
+    # Metadata
+    last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    
+    __table_args__ = (
+        Index('idx_performance_outcome', 'outcome_category'),
+        Index('idx_performance_roi', 'total_roi_pct'),
+        Index('idx_performance_timestamp', 'entry_timestamp'),
+    )
+
 class ExitChartPatterns(db.Model):
     """
     Stores chart patterns detected at exit signals for AI learning.
