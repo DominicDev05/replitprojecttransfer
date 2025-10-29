@@ -1,0 +1,249 @@
+Nice — excellent, thorough report. I’ll give you an actionable, prioritized fix plan + ready-to-drop code patches, tests and DB diagnostics so you can (1) stop missing SELL Telegrams and (2) harden the pipeline against the same failure again. I’ll keep it concise and practical.
+
+# 1 — Quick summary & immediate change (what to deploy now)
+
+Root cause: state mutated **before** the critical path (Telegram send) + DB-check/verify logic short-circuited sending.
+Immediate fix to deploy **right now** (zero-risk rollback): **send Telegram first**, then record DB/AI learning. Only mark `signals_sent` AFTER the Telegram send completes successfully.
+
+# 2 — Patch (drop-in) — `token_monitoring_manager.py`
+
+Below are the simplest, safest changes. They:
+
+* Move state mutation to after successful send
+* Make _send_sell_signal responsible for finalizing `signals_sent` only after success
+* Make DB-check non-blocking for sends (treat DB as advisory, not gatekeeper)
+* Add robust logging and retries for Telegram send
+
+### Replace the existing drawdown handling block with:
+
+```python
+# === inside token_monitoring_manager.py: major drawdown branch ===
+if self.state.drawdown_from_peak_pct >= 35 and self.state.current_roi_pct < 0:
+    logger.info(f"🚨 [TRACE] Major drawdown detected for {self.state.symbol} ({self.state.address}) "
+                f"{self.state.drawdown_from_peak_pct:.1f}% drawdown, roi {self.state.current_roi_pct:.2f}%")
+
+    # 1) Attempt Telegram send first (critical path)
+    hours_held = (time.time() - self.state.entry_time) / 3600
+    try:
+        await self.manager._send_sell_signal(
+            self.state,
+            f"Major Drawdown: {self.state.drawdown_from_peak_pct:.1f}% from peak",
+            monitoring_hours=hours_held
+        )
+    except Exception as e:
+        # If Telegram failed, log and mark transient failure (do not prematurely change monitoring state)
+        logger.error(f"❌ Telegram send failed for {self.state.symbol}: {e}")
+        # Optionally set a transient flag to retry later; do NOT mutate signals_sent or status.
+        self.state.last_send_error = str(e)
+        # escalate alert if needed
+        alert_ops_team(f"Failed to send SELL Telegram for {self.state.symbol}: {e}")
+        # Still attempt AI logging in background
+    finally:
+        # 2) AI learning/logging (non-critical path) — failures should not block notifications
+        try:
+            hours_held = (time.time() - self.state.entry_time) / 3600
+            token_data = build_enriched_token_data(self.state)
+            exit_strategy_ai.record_sell_signal_outcome(
+                token_data=token_data,
+                sell_reason="major_drawdown",
+                roi_at_exit=self.state.current_roi_pct,
+                max_roi_achieved=self.state.max_roi_pct,
+                hours_held=hours_held
+            )
+            buy_signal_ai.record_buy_signal_outcome(...)  # keep existing args
+            self._ai_outcome_recorded = True
+        except Exception as e:
+            logger.error(f"❌ Failed to record AI learning for SELL {self.state.symbol}: {e}")
+            # do not re-raise — this must not stop anything else
+
+    # 3) Stop monitoring (status change) only after Telegram confirmed success
+    if getattr(self.state, "telegram_last_send_success", False):
+        self.state.status = MonitoringStatus.STOPPED
+        # append SELL only once (append is done by _send_sell_signal after success)
+        await self.stop_monitoring(StopReason.SELL_SIGNAL)
+    else:
+        logger.warning(f"⚠️ SELL send not confirmed for {self.state.symbol}; keeping monitor active for retry")
+    return
+```
+
+### Modify `_send_sell_signal` semantics
+
+Make `_send_sell_signal`:
+
+* return boolean `True`/`False` (success)
+* perform DB write as best-effort (retryable), but **do not early-return** on `check_signal_already_sent(...)`
+* append `signals_sent` only after successful Telegram send
+
+```python
+async def _send_sell_signal(self, state: TrackingState, reason: str, ...):
+    """
+    Returns True on telegram send success, False otherwise.
+    Side effects:
+     - writes to telegram_audit_log
+     - attempts to record signal_history (best-effort)
+     - appends state.signals_sent only after telegram success
+    """
+    send_id = make_idempotency_token(state.address, state.monitoring_session_id)  # new helper
+    try:
+        # DB advisory check: log, but do NOT return early
+        already = check_signal_already_sent(state.address, 'SELL', state.monitoring_session_id)
+        if already:
+            logger.warning(f"⚠️ [DB] SELL already recorded for {state.symbol} (session {state.monitoring_session_id}) — will still attempt send if not previously sent via telegram_audit_log")
+
+        # Attempt to write signal_history (retry attempts inside helper)
+        try:
+            record_signal_sent(
+                state.address, state.name, state.symbol,
+                'SELL', state.current_roi_pct, state.current_price, state.current_market_cap,
+                session_id=state.monitoring_session_id,
+                session_start=session_start_dt,
+                send_id=send_id
+            )
+            logger.info(f"✅ [DATABASE] SELL saved to signal_history (send_id={send_id})")
+        except Exception as db_write_error:
+            logger.error(f"❌ [DATABASE] Failed to write signal_history for {state.symbol}: {db_write_error}")
+            # continue to attempt Telegram send — DB write is best-effort here
+
+        # TELEGRAM send with retries and exponential backoff
+        max_retries = 3
+        for attempt in range(1, max_retries + 1):
+            try:
+                telegram_success = await signal_bus.send_full_exit(
+                    token_data, roi_percent, reason, monitoring_hours,
+                    from_active_monitoring=True, pattern_analysis=pattern_analysis,
+                    idempotency_key=send_id
+                )
+                if telegram_success:
+                    # record in audit table
+                    record_telegram_audit(state.address, 'SELL', send_id, message_text=..., send_success=True)
+                    state.signals_sent.append("SELL")  # only append on success
+                    state.telegram_last_send_success = True
+                    logger.info(f"✅ Telegram SELL sent for {state.symbol} (attempt {attempt})")
+                    return True
+                else:
+                    # send_full_exit returned False (treat as failure)
+                    logger.warning(f"⚠️ Telegram send_full_exit returned False for {state.symbol} (attempt {attempt})")
+                    record_telegram_audit(state.address, 'SELL', send_id, message_text=..., send_success=False)
+            except TransientNetworkError as tne:
+                logger.warning(f"🔁 Transient Telegram error (attempt {attempt}) for {state.symbol}: {tne}")
+            except Exception as e:
+                logger.error(f"❌ Unexpected error sending Telegram for {state.symbol} (attempt {attempt}): {e}")
+
+            # backoff
+            await asyncio.sleep(2 ** attempt)
+
+        # if reached here, all attempts failed
+        state.telegram_last_send_success = False
+        logger.error(f"❌ All Telegram send attempts failed for {state.symbol}")
+        return False
+
+    except Exception as outer:
+        logger.exception(f"❌ _send_sell_signal fatal error for {state.symbol}: {outer}")
+        return False
+```
+
+Notes:
+
+* `make_idempotency_token()` creates a stable token per send attempt (e.g., sha256(address + session_id + timestamp-truncated)).
+* `record_telegram_audit()` writes rows to `telegram_audit_log` immediately (so you can detect attempts/failures).
+* `send_full_exit` should accept an `idempotency_key` and be idempotent; if it doesn’t, make wrapper that records and prevents duplicates.
+
+# 3 — DB / diagnostic SQL (ready to run)
+
+You already included great queries. Add these helper queries to find missed sends and re-send candidates.
+
+### A: Find exit_signals with no successful telegram audit
+
+```sql
+SELECT es.token_address, es.exit_timestamp, es.exit_type, es.roi_at_exit, es.exit_reasoning
+FROM exit_signals es
+LEFT JOIN telegram_audit_log tal
+  ON tal.token_address = es.token_address
+  AND tal.message_type = 'SELL'
+  AND tal.send_success = true
+WHERE es.exit_timestamp >= now() - interval '2 day'
+  AND tal.sent_at IS NULL;
+```
+
+### B: Find signal_history rows without telegram audit
+
+```sql
+SELECT sh.token_address, sh.session_id, sh.signal_type, sh.signal_timestamp
+FROM signal_history sh
+LEFT JOIN telegram_audit_log tal
+  ON tal.send_id = sh.send_id  -- requires storing send_id in signal_history
+WHERE sh.signal_type = 'SELL'
+  AND tal.sent_at IS NULL;
+```
+
+If you don’t store `send_id` in `signal_history`, join by token_address + date windows.
+
+# 4 — Short remediation script: re-send missing SELL telegrams
+
+Pseudo-code (Python) you can run as a one-off to re-send missed notifs for the tokens found by query A:
+
+```python
+rows = run_sql(query_A)
+for r in rows:
+    state = hydrate_state_from_token_address(r['token_address'])
+    send_id = make_idempotency_token(state.address, state.monitoring_session_id)
+    try:
+        success = await manager._send_sell_signal(state, f"Major Drawdown (RE-SEND): reason", monitoring_hours=...)
+        if success:
+            logger.info(f"Re-sent SELL for {state.symbol}")
+            mark_manual_resend(r['token_address'], send_id)
+    except Exception as e:
+        logger.error(f"Failed to re-send for {r['token_address']}: {e}")
+```
+
+# 5 — Tests / CI (unit + integration)
+
+Add tests that mock DB and Telegram:
+
+### Unit test (pytest) skeleton
+
+```python
+def test_send_sell_signal_appends_after_success(mocker, event_loop):
+    # arrange
+    mocker.patch('module.check_signal_already_sent', return_value=False)
+    mocker.patch('module.record_signal_sent', side_effect=lambda *a, **k: None)
+    send_mock = mocker.patch('module.signal_bus.send_full_exit', return_value=asyncio.Future())
+    send_mock.return_value.set_result(True)
+
+    state = TrackingState(...)
+    mgr = Manager(...)
+    result = event_loop.run_until_complete(mgr._send_sell_signal(state, "reason", monitoring_hours=1.2))
+    assert result is True
+    assert "SELL" in state.signals_sent
+```
+
+Also add tests for:
+
+* DB write failing but Telegram success (should still append)
+* Telegram failing with retries (should return False)
+* Duplicate DB entry present — still attempts send if no successful telegram_audit_log
+
+# 6 — Additional architectural suggestions (priority order)
+
+1. **Idempotency token** for every send (store `send_id` in `signal_history` and `telegram_audit_log`).
+2. **Telegram audit log MUST be authoritative for delivery** (if `telegram_audit_log` shows success, assume delivered). Do not gate sends on `signal_history` alone.
+3. **Queue-based sender**: separate critical path (notifications) onto a message queue (Redis/RabbitMQ) consumed by a single-shipping worker — easier retries, backoff, and observability.
+4. **Circuit breaker** for DB errors: if DB is down, continue sending; mark records for background reconciliation.
+5. **Monitoring + alerting**: add alert if `telegram_success_rate` < 99% / hour.
+6. **Tracing**: add a unique `trace_id` to logs for each signal attempt.
+
+# 7 — Verification checklist (post-deploy)
+
+* [ ] Deploy patch to staging; simulate a SELL path and confirm `state.signals_sent` only updated AFTER Telegram send.
+* [ ] Confirm `_send_sell_signal` writes to `telegram_audit_log` for both success and failure.
+* [ ] Run the remediation query; re-send any missing notifications and confirm users received messages (manual spot-check).
+* [ ] Monitor logs for `TRACE` entries added in fix.
+* [ ] Confirm unit tests pass in CI and add an integration test that mocks failures.
+
+# 8 — Small follow-ups I can provide immediately (pick any)
+
+* a) Full PR diff file ready to paste into repo (I can produce it now)
+* b) A one-off Python re-send script (complete and runnable) to repair missed sends (I can produce now)
+* c) Pytest test files for the three core cases above (I can produce now)
+
+Tell me which of (a)/(b)/(c) you want and I’ll generate it immediately. If you want all three, say “all” and I’ll return them in one message.
