@@ -160,7 +160,7 @@ class BuySignalAILearning:
                 "reason": f"Hit stop loss ({worst_drawdown:.1f}% worst drawdown) - even though final ROI was {final_roi:.1f}%"
             }
         
-        # 🎯 USER TARGET: 60%+ ROI = PROFITABLE SUCCESS (if didn't hit stop loss)
+        # 🎯 TARGET: 60%+ ROI = PROFITABLE & MEETS TARGET (if didn't hit stop loss)
         if final_roi >= 60:
             # Check if it's sustainable (held gains) or just a spike
             is_sustainable = holding_time_minutes >= 60  # At least 1 hour
@@ -168,16 +168,16 @@ class BuySignalAILearning:
                 "sustainable": is_sustainable,
                 "clear_failure": False,
                 "is_profitable": True,  # ✅ Meets user's 60%+ target!
-                "reason": f"Successful: {final_roi:.1f}% ROI in {holding_time_minutes:.0f}min (Worst: {worst_drawdown:.1f}%)"
+                "reason": f"Successful (meets target): {final_roi:.1f}% ROI in {holding_time_minutes:.0f}min (Worst: {worst_drawdown:.1f}%)"
             }
         
-        # 🚫 BELOW TARGET: 10-59% ROI = LOW PERFORMER (user wants 60%+, not 10-20%)
+        # ✅ PROFITABLE BUT BELOW TARGET: 10-59% ROI = Still learn from these!
         if final_roi >= 10:
             return {
                 "sustainable": False,
                 "clear_failure": False,
-                "is_profitable": False,  # 🔥 CHANGED: <60% ROI is NOT profitable per user goal
-                "reason": f"Below target: {final_roi:.1f}% ROI (user wants 60%+, not 10-20%)"
+                "is_profitable": True,  # ✅ Still profitable, just below 60% target
+                "reason": f"Profitable but below target: {final_roi:.1f}% ROI (target is 60%+)"
             }
         
         # Clear losses: -20% or worse = UNPROFITABLE
@@ -285,12 +285,12 @@ class BuySignalAILearning:
                 "exit_reason": exit_reason
             }
             
-            # 🎯 USER TARGET: Learn from 60%+ ROI OR clear failures ONLY
-            # DON'T learn from 10-59% ROI (user wants 60%+, not 10-20%)
+            # 🔧 LEARN FROM ALL CLEAR OUTCOMES (profitable OR clear failures)
+            # User wants AI to learn from 10-59% too - more data = better predictions!
             should_learn = (
-                is_actually_profitable or  # Learn from 60%+ ROI outcomes only
-                is_clear_failure          # Learn from clear failures (rugs, major losses)
-                # 🚫 REMOVED: abs(final_roi) >= 10 - This was including 10-59% tokens!
+                is_actually_profitable or  # Learn from all profitable outcomes (10%+)
+                is_clear_failure or        # Learn from clear failures (rugs, major losses)
+                abs(final_roi) >= 10       # Learn from significant outcomes (±10%)
             )
             
             if should_learn:
