@@ -125,6 +125,8 @@ The system utilizes a multi-stage progressive token reprocessing pipeline includ
   - Added comprehensive trace logging with logger.error for high visibility
   - Added production_logs success/failure events for monitoring
   - Enhanced error handling with exc_info=True for full stack traces
+  - **Indentation Fix**: Corrected try/except block indentation after adding app.app_context() wrapper (all code properly indented inside try block)
 - **Result**: token_performance table now populates automatically after each exit signal. Complete lifecycle data (entry + all exits + aggregated metrics) persists for AI learning.
 - **Files Changed**: `unified_sender.py` (lines 264-500, 569-625)
 - **Documentation**: Full investigation report in `TOKEN_PERFORMANCE_BUG_FIX_REPORT.md`
+- **Status**: ✅ Bot running successfully with fix deployed

@@ -1,0 +1,52 @@
+10-29 22:09:02
+2025-10-29 21:09:02,091 - fixed_security_verification - INFO - GoPlus API Key: Not provided
+10-29 22:09:02
+2025-10-29 21:09:02,091 - fixed_security_verification - INFO - Security Thresholds: Min Score 7/10
+10-29 22:09:03
+2025-10-29 21:09:03,401 - super_ai - INFO - 📊 Loaded 1589 total historical signals
+10-29 22:09:03
+2025-10-29 21:09:03,401 - super_ai - INFO - 🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE
+10-29 22:09:03
+2025-10-29 21:09:03,401 - super_ai - INFO - 📚 Loaded 1589 historical patterns for analysis
+10-29 22:09:03
+🚀 Running in DEPLOYMENT mode - web dashboard managed by Replit
+10-29 22:09:03
+✅ Web dashboard handled by deployment - skipping local verification
+10-29 22:09:03
+🤖 Starting Solana memecoin trading bot...
+10-29 22:09:03
+================================================================================
+10-29 22:09:03
+🚫 TELEGRAM UNIVERSAL BLOCKER ACTIVE
+10-29 22:09:03
+================================================================================
+10-29 22:09:03
+✅ Blocking old format reports with 'CONVERSION RATES' across ALL libraries
+10-29 22:09:03
+✅ Trading channel (-1002949350483) protected from spam
+10-29 22:09:03
+================================================================================
+10-29 22:09:03
+🛡️ Installing Telegram Network Guard...
+10-29 22:09:03
+✅ Telegram Network Guard active - all unauthorized sends will be blocked
+10-29 22:09:03
+Traceback (most recent call last):
+10-29 22:09:03
+File "/home/runner/workspace/start_bot.py", line 113, in
+10-29 22:09:03
+from unified_sender import signal_bus # BULLETPROOF DEDUPLICATION
+10-29 22:09:03
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+10-29 22:09:03
+File "/home/runner/workspace/unified_sender.py", line 300
+10-29 22:09:03
+exits = db.session.execute(exits_query, {"addr": token_address}).fetchall()
+10-29 22:09:03
+^^^^^
+10-29 22:09:03
+SyntaxError: expected 'except' or 'finally' block
+10-29 22:09:03
+command finished with error [sh -c python start_bot.py]: exit status 1
+10-29 22:09:04
+2025-10-29 21:09:04,134 - telegram_universal_blocker - INFO - ✅ Layer 1: requests.post patched
