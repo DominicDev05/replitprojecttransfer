@@ -485,16 +485,16 @@ def _update_token_performance(token_address: str) -> None:
             }
         )
         
-        except Exception as e:
-            logger.error(f"🔥 [TOKEN PERFORMANCE] Exception during update: {e}", exc_info=True)
-            prod_log.error(
-                event_type='token_performance_exception',
-                message=f"Exception in token_performance update for {token_address}",
-                token_address=token_address,
-                details={'error_type': type(e).__name__, 'error': str(e)}
-            )
-            # Re-raise to be caught by outer handler
-            raise
+    except Exception as e:
+        logger.error(f"🔥 [TOKEN PERFORMANCE] Exception during update: {e}", exc_info=True)
+        prod_log.error(
+            event_type='token_performance_exception',
+            message=f"Exception in token_performance update for {token_address}",
+            token_address=token_address,
+            details={'error_type': type(e).__name__, 'error': str(e)}
+        )
+        # Re-raise to be caught by outer handler
+        raise
 
 def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: float, 
                              entry_signal_type: str = "UNKNOWN", hours_held: Optional[float] = None,
