@@ -395,6 +395,12 @@ class TrackingStateManager:
                 state_dict['take_profit_levels'] = tp_levels
             
             state = TrackingState(**state_dict)
+            
+            # 🔥 CRITICAL FIX: Double-check signals_sent is a list (prevent SELL signal crash)
+            if state.signals_sent is None or not isinstance(state.signals_sent, list):
+                logger.warning(f"⚠️ Fixed signals_sent for {address} - was {type(state.signals_sent)}")
+                state.signals_sent = []
+            
             return state
             
         except Exception as e:
