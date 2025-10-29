@@ -1,0 +1,26 @@
+2025-10-29T15:12:16Z info: Created hosting layer
+2025-10-29T15:13:44Z info: Created Repl layer
+2025-10-29T15:13:44Z info: Pushing Repl (cache) layer...
+2025-10-29T15:13:44Z info: Created Repl (cache) layer
+2025-10-29T15:13:47Z info: Pushed image manifest
+2025-10-29T15:13:48Z info: Pushed soci index manifest
+2025-10-29T15:13:55Z info: Creating virtual machine
+2025-10-29T15:14:19Z info: Virtual machine created
+2025-10-29T15:14:19Z info: Waiting for deployment to be ready
+starting up user application
+2025-10-29 15:14:57,752 - telegram_universal_blocker - INFO - ✅ Layer 3: http.client patched
+2025-10-29 15:14:57,900 - telegram_universal_blocker - INFO - ================================================================================
+2025-10-29 15:14:57,900 - telegram_universal_blocker - INFO - ✅ Blocking old format reports with 'CONVERSION RATES' across ALL libraries
+2025-10-29 15:14:57,902 - telegram_interceptor - INFO - ✅ Telegram interceptor installed - will log ALL telegram sends
+2025-10-29 15:14:57,752 - telegram_universal_blocker - INFO - ✅ Layer 1: requests.post patched
+2025-10-29 15:14:57,752 - telegram_universal_blocker - INFO - ✅ Layer 2: urllib.request.urlopen patched
+2025-10-29 15:14:57,899 - telegram_universal_blocker - INFO - ⏭️ python-telegram-bot not installed, skipping
+2025-10-29 15:14:57,900 - telegram_universal_blocker - INFO - ================================================================================
+2025-10-29 15:14:57,900 - telegram_universal_blocker - INFO - 🚫 TELEGRAM UNIVERSAL BLOCKER ACTIVE
+2025-10-29 15:14:57,900 - telegram_universal_blocker - INFO - ================================================================================
+2025-10-29 15:14:57,901 - telegram_network_guard - INFO - 🚫 All unauthorized Telegram API calls will be blocked
+2025-10-29 15:14:57,901 - telegram_network_guard - INFO - ✅ Only unified_sender.py can send telegram messages
+2025-10-29 15:14:57,901 - telegram_network_guard - INFO - ✅ Telegram Network Guard installed successfully
+2025-10-29 15:14:57,900 - telegram_universal_blocker - INFO - ✅ Trading channel (-1002949350483) protected from spam
+2025-10-29 15:14:57,901 - telegram_network_guard - INFO - 🛡️ Installing Telegram Network Guard...
+2025-10-29T15:15:00Z info: Deployment successful

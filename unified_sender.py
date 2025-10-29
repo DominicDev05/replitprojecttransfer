@@ -265,7 +265,10 @@ def _update_token_performance(token_address: str) -> None:
     """
     from sqlalchemy import text
     
-    try:
+    # 🔥 WRAP IN APP CONTEXT: Ensure database session is available
+    with app.app_context():
+        logger.info(f"📊 [TOKEN PERFORMANCE] Starting auto-update for {token_address}")
+        
         # Get all exits for this token
         exits_query = text("""
             SELECT 
@@ -291,7 +294,10 @@ def _update_token_performance(token_address: str) -> None:
         exits = db.session.execute(exits_query, {"addr": token_address}).fetchall()
         
         if not exits:
+            logger.warning(f"⚠️ [TOKEN PERFORMANCE] No exits found for {token_address}")
             return
+        
+        logger.info(f"📊 [TOKEN PERFORMANCE] Found {len(exits)} exit(s) for {token_address}")
         
         # Get token info from first exit
         first_exit = exits[0]
@@ -455,11 +461,7 @@ def _update_token_performance(token_address: str) -> None:
             db.session.add(new_record)
         
         db.session.commit()
-        
-    except Exception as e:
-        logger.error(f"❌ [TOKEN PERFORMANCE] Auto-update failed: {e}")
-        db.session.rollback()
-        raise
+        logger.info(f"✅ [TOKEN PERFORMANCE] Successfully committed performance data for {token_name}")
 
 def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: float, 
                              entry_signal_type: str = "UNKNOWN", hours_held: Optional[float] = None,
@@ -562,7 +564,20 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                     _update_token_performance(token_address)
                     logger.info(f"✅ [TOKEN PERFORMANCE] Auto-updated performance table for {token_name}")
                 except Exception as perf_error:
-                    logger.warning(f"⚠️ [TOKEN PERFORMANCE] Auto-update failed (non-fatal): {perf_error}")
+                    # 🔥 CRITICAL: Log full stack trace to diagnose token_performance failures
+                    logger.error(f"🔥 [TOKEN PERFORMANCE] Auto-update failed: {perf_error}", exc_info=True)
+                    logger.error(f"🔥 [TOKEN PERFORMANCE] Exception type: {type(perf_error).__name__}")
+                    logger.error(f"🔥 [TOKEN PERFORMANCE] Token: {token_name}, Address: {token_address}")
+                    
+                    # Alert production logger
+                    from production_logger import prod_log
+                    prod_log.error(
+                        event_type='token_performance_update_failed',
+                        message=f"token_performance auto-update failed for {token_name}",
+                        token_address=token_address,
+                        token_name=token_name,
+                        details={'error_type': type(perf_error).__name__, 'error': str(perf_error)}
+                    )
                 
                 return True
             except Exception as e:

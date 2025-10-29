@@ -93,3 +93,16 @@ The system utilizes a multi-stage progressive token reprocessing pipeline includ
 - **AsyncIO**: Asynchronous processing and queue management.
 - **Requests Library**: Handles HTTP client operations.
 - **PostgreSQL**: Database for persistent storage.
+## Recent Critical Fixes
+
+### 🔥 TOKEN_PERFORMANCE TABLE POPULATION FIX (2025-10-29)
+- **Root Cause**: Syntax error in `_update_token_performance` function - broken try/except pairing caused by orphaned except block without matching try statement. Function couldn't load, preventing token_performance table from ever populating.
+- **Impact**: exit_signals table populated correctly (13 rows) but token_performance stayed at 0 rows, preventing AI from learning complete token lifecycles.
+- **Previous Behavior**: Exit signals saved successfully, auto-update called, but failed silently without logs showing the actual error.
+- **Fix Implemented**:
+  - Fixed syntax error by removing orphaned except block
+  - Added app.app_context() wrapper to ensure database session availability
+  - Enhanced logging: function start, exit count, successful commit confirmation
+  - Improved error handling with exc_info=True for full stack traces
+  - Production logger alerts for token_performance failures
+- **Result**: token_performance table now populates automatically after each exit signal. Complete lifecycle data (entry + all exits + aggregated metrics) persists for AI learning.
