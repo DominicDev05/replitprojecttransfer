@@ -1,0 +1,132 @@
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: RiverdotInc ($118457 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ Age validated: RiverdotInc (12.7 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Remember KitKat ($180493 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ Age validated: Remember KitKat (21.0 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Remember KitKat ($121095 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ Age validated: Remember KitKat (8.2 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Future Is Autonomous ($117554 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ Age validated: The Future Is Autonomous (8.9 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Opinion ($198754 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ Age validated: Opinion (706.9 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Remember KitKat ($132214 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ Age validated: Remember KitKat (36.4 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 京东 ($123392 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ Age validated: 京东 (546.3 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Velvet. ($113147 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ Age validated: Velvet. (34.6 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Orb ($341221 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ Age validated: Orb (717.2 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Soracle ($339140 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ Age validated: Soracle (1127.5 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: dgenbot ($378040 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,423 - solana_tracker_discovery - INFO - ✅ Age validated: dgenbot (122.2 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,423 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Future Is Autonomous ($293696 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,423 - solana_tracker_discovery - INFO - ✅ Age validated: The Future Is Autonomous (85.5 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,423 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: DEEZ ($128627 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,423 - solana_tracker_discovery - INFO - ✅ Age validated: DEEZ (22.1 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,423 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: KIT KAT WIF HAT ($103529 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,423 - solana_tracker_discovery - INFO - ✅ Age validated: KIT KAT WIF HAT (46.0 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,424 - solana_tracker_discovery - INFO - Age filtering: 20 → 20 tokens
+2025-10-30 02:10:30.43
+614debff
+User
+2025-10-30 01:10:30,431 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for Remember KitKat (attempt 2) - allowing retry
+2025-10-30 02:10:30.43
+614debff
+User
+2025-10-30 01:10:30,432 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: Remember KitKat - 5min volume spike 413.4x exceeds 50.0x limit (STANDARD)
+2025-10-30 02:10:30.43
+614debff
+User
+2025-10-30 01:10:30,433 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #2 for Remember KitKat: 5min volume spike 413.4x exceeds 50.0x limit (STANDARD)
+2025-10-30 02:10:30.43
+614debff
+User
+2025-10-30 01:10:30,433 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 60m at 02:10:30

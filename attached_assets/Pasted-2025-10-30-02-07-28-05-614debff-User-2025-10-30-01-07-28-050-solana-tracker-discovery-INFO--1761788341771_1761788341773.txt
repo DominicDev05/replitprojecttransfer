@@ -1,0 +1,136 @@
+2025-10-30 02:07:28.05
+614debff
+User
+2025-10-30 01:07:28,050 - solana_tracker_discovery - INFO - Making request to: https://data.solanatracker.io/search
+2025-10-30 02:07:28.05
+614debff
+User
+2025-10-30 01:07:28,051 - solana_tracker_discovery - INFO - Headers: [API key present - not logged for security]
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,305 - solana_tracker_discovery - INFO - Response status: 200
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,305 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"4aBCNP2zdCS8SBMnHNohtcFDm9KHRYGAAeAxecWiyAa1_J1fRzPrVKZBmKU95dKgMjhRbq5EbF91EUPgarQBReS8x","name":"Justice For KitKat","symbol":"KITKAT","mint":"4aBCNP2zdCS8SBMnHNohtcFDm9KHRYGAAeAxecWiyAa1","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmRPUjuyQdmU73U3z18ky9sN8ZwRHzxx3h9ZzgiibMED7h","decimals":6,"hasSocials":true,"poolAddress":"J1fRzPrVKZBmKU95dKgMjhRbq5EbF91EUPgarQBReS8x","liquidityUsd":539367.3284926441,"marketCapUsd":34350
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,306 - solana_tracker_discovery - INFO - Successfully fetched 20 tokens from Solana Tracker
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,307 - solana_tracker_discovery - WARNING - ⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,307 - solana_tracker_discovery - INFO - 🔍 Successfully discovered 20 tokens for pipeline processing
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,307 - solana_tracker_discovery - INFO - 📊 PIPELINE FILTERING: TokenFilter will apply sweet spot criteria downstream
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,307 - solana_tracker_discovery - INFO - ✅ 20 tokens ready for pipeline processing
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,307 - solana_tracker_discovery - INFO - 📈 Discovery Success: 20 tokens sent to filtering pipeline
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,308 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Justice For KitKat ($343501 MC)
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,308 - solana_tracker_discovery - INFO - ✅ Age validated: Justice For KitKat (34.5 min old)
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,308 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: PING SOL🔥 ($336724 MC)
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,308 - solana_tracker_discovery - INFO - ✅ Age validated: PING SOL🔥 (72.7 min old)
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,308 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Future Is Autonomous ($227539 MC)
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,308 - solana_tracker_discovery - INFO - ✅ Age validated: The Future Is Autonomous (16.0 min old)
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,309 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Future Is Autonomous ($217423 MC)
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,309 - solana_tracker_discovery - INFO - ✅ Age validated: The Future Is Autonomous (11.3 min old)
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,309 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Lumen ($225865 MC)
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,309 - solana_tracker_discovery - INFO - ✅ Age validated: Lumen (79.4 min old)
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,309 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 💊Justice For KitKatⓂ️ ($184226 MC)
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,309 - solana_tracker_discovery - INFO - ✅ Age validated: 💊Justice For KitKatⓂ️ (34.5 min old)
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,309 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: RiverdotInc ($116852 MC)
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,309 - solana_tracker_discovery - INFO - ✅ Age validated: RiverdotInc (9.7 min old)
+2025-10-30 02:07:28.30
+614debff
+User
+2025-10-30 01:07:28,309 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Remember KitKat ($157795 MC)
+2025-10-30 02:07:28.31
+614debff
+User
+2025-10-30 01:07:28,309 - solana_tracker_discovery - INFO - ✅ Age validated: Remember KitKat (17.9 min old)
+2025-10-30 02:07:28.31
+614debff
+User
+2025-10-30 01:07:28,310 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Remember KitKat ($111384 MC)
+2025-10-30 02:07:28.31
+614debff
+User
+2025-10-30 01:07:28,310 - solana_tracker_discovery - INFO - ✅ Age validated: Remember KitKat (5.1 min old)
+2025-10-30 02:07:28.31
+614debff
+User
+2025-10-30 01:07:28,310 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Opinion ($197562 MC)
+2025-10-30 02:07:28.31
+614debff
+User
+2025-10-30 01:07:28,310 - solana_tracker_discovery - INFO - ✅ Age validated: Opinion (703.9 min old)
+2025-10-30 02:07:28.31
+614debff
+User
+2025-10-30 01:07:28,310 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Future Is Autonomous ($107181 MC)
+2025-10-30 02:07:28.31
+614debff
+User
+2025-10-30 01:07:28,310 - solana_tracker_discovery - INFO - ✅ Age validated: The Future Is Autonomous (5.9 min old)
+2025-10-30 02:07:28.31
+614debff
+User
+2025-10-30 01:07:28,310 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 京东 ($123312 MC)
+2025-10-30 02:07:28.31
+614debff
+User
+2025-10-30 01:07:28,310 - solana_tracker_discovery - INFO - ✅ Age validated: 京东 (543.3 min old)

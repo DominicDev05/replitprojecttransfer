@@ -1,0 +1,128 @@
+2025-10-30 02:13:32.16
+614debff
+User
+2025-10-30 01:13:32,161 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: DEEZ ($119470 MC)
+2025-10-30 02:13:32.16
+614debff
+User
+2025-10-30 01:13:32,161 - solana_tracker_discovery - INFO - ✅ Age validated: DEEZ (25.1 min old)
+2025-10-30 02:13:32.16
+614debff
+User
+2025-10-30 01:13:32,161 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: glorp ($107953 MC)
+2025-10-30 02:13:32.16
+614debff
+User
+2025-10-30 01:13:32,161 - solana_tracker_discovery - INFO - ✅ Age validated: glorp (6.3 min old)
+2025-10-30 02:13:32.16
+614debff
+User
+2025-10-30 01:13:32,161 - solana_tracker_discovery - INFO - Age filtering: 21 → 21 tokens
+2025-10-30 02:13:32.16
+614debff
+User
+2025-10-30 01:13:32,165 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for The Future Is Autonomous (attempt 2) - allowing retry
+2025-10-30 02:13:32.16
+614debff
+User
+2025-10-30 01:13:32,165 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: The Future Is Autonomous - Liquidity/MC ratio 1.8% too high (max 100%)
+2025-10-30 02:13:32.16
+614debff
+User
+2025-10-30 01:13:32,166 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #2 for The Future Is Autonomous: Liquidity/MC ratio 1.8% too high (max 100%)
+2025-10-30 02:13:32.16
+614debff
+User
+2025-10-30 01:13:32,166 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 60m at 02:13:32
+2025-10-30 02:13:32.17
+614debff
+User
+2025-10-30 01:13:32,178 - token_retry_system - WARNING - ⛔ [RetrySystem] Opinion PERMANENTLY BLOCKED - Volume manipulation: 5-MINUTE VOLUME SPIKE: 41.4x extrapolated ratio (Max for mature token: 25.0x)
+2025-10-30 02:13:32.18
+614debff
+User
+2025-10-30 01:13:32,179 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Justice For Scabby the Rat - allowing processing
+2025-10-30 02:13:32.18
+614debff
+User
+2025-10-30 01:13:32,180 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: Justice For Scabby the Rat - 5min volume spike 62.3x exceeds 50.0x limit (STANDARD)
+2025-10-30 02:13:32.18
+614debff
+User
+2025-10-30 01:13:32,181 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for Justice For Scabby the Rat: 5min volume spike 62.3x exceeds 50.0x limit (STANDARD)
+2025-10-30 02:13:32.18
+614debff
+User
+2025-10-30 01:13:32,181 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 15m at 01:28:32
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,190 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Orb - allowing processing
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,190 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Orb - MC=$288,596, Vol/MC: 12.2x, Age: 720.3m - EXACTLY THE B2F WINDOW!
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,193 - token_retry_system - WARNING - ⛔ [RetrySystem] DEEZ PERMANENTLY BLOCKED - Volume manipulation: 5-MINUTE VOLUME SPIKE: 63.9x extrapolated ratio (Max for very_young token: 45.0x)
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,194 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for glorp - allowing processing
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,194 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: glorp - Volume/MC: 0.5x, Liquidity/MC: 0.3%
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,194 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 21 → 2 tokens passed
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,194 - solana_tracker_discovery - INFO - Volume pre-screening: 21 → 2 tokens
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,194 - solana_tracker_discovery - INFO - ✅ Added token to batch: Orb - Pipeline will handle security verification
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,194 - solana_tracker_discovery - INFO - ✅ Added token to batch: glorp - Pipeline will handle security verification
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,194 - solana_tracker_discovery - INFO - Normalized 2 tokens with valid data
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,195 - solana_tracker_discovery - INFO - 🔍 ENHANCED DISCOVERY RESULTS:
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,195 - solana_tracker_discovery - INFO - API returned: 2 tokens
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,195 - solana_tracker_discovery - INFO - NEW tokens: 1 tokens
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,195 - solana_tracker_discovery - INFO - Re-evaluation candidates: 1 tokens
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,195 - solana_tracker_discovery - INFO - TOTAL for processing: 2 tokens
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,195 - solana_tracker_discovery - INFO - ✅ Found 2 tokens for processing (NEW + RE-EVAL)!
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,195 - solana_tracker_discovery - INFO - NEW Token 1: glorp (glorp) - Age: 0.1h, Market Cap: $107,953, Liquidity: $32,855
+2025-10-30 02:13:32.19
+614debff
+User
+2025-10-30 01:13:32,195 - solana_tracker_discovery - INFO - RE-EVAL Token 2: Orb (Orb) - Age: 12.0h, Market Cap: $288,596, Liquidity: $69,556
