@@ -515,11 +515,38 @@ class TokenMonitor:
                 
                 logger.debug(f"📊 {self.state.symbol}: Updated market cap to ${current_market_cap:,.0f}")
             
-            # **FIX: Update current liquidity for AI rug detection**
-            liquidity = data.get('liquidity', 0)
-            if liquidity > 0:
+            # 🚨 CRITICAL RUG FIX: Update current_liquidity for VALID data only
+            # Differentiate between real zeros (rug) vs invalid/missing data (API issue)
+            liquidity_raw = data.get('liquidity')
+            
+            # Defensive type conversion: handle None, strings, and non-numeric values
+            liquidity_is_valid = False
+            liquidity = 0
+            
+            try:
+                if liquidity_raw is not None:
+                    liquidity = float(liquidity_raw)
+                    liquidity_is_valid = True
+                else:
+                    # None means data is missing, not zero
+                    logger.debug(f"⚠️ {self.state.symbol}: Liquidity data missing from API (None)")
+                    liquidity_is_valid = False
+            except (ValueError, TypeError):
+                # If conversion fails, data is invalid
+                logger.warning(f"⚠️ {self.state.symbol}: Invalid liquidity data '{liquidity_raw}' from API")
+                liquidity_is_valid = False
+            
+            # Only update state if we got VALID numeric data (including valid zeros)
+            if liquidity_is_valid:
                 self.state.current_liquidity = int(liquidity)
-                logger.debug(f"💧 {self.state.symbol}: Updated liquidity to ${liquidity:,.0f}")
+                if liquidity > 0:
+                    logger.debug(f"💧 {self.state.symbol}: Updated liquidity to ${liquidity:,.0f}")
+                else:
+                    # Real zero from valid API response = potential rug
+                    logger.warning(f"🚨 {self.state.symbol}: Liquidity is $0 from valid API response - potential rug pull!")
+            else:
+                # Invalid/missing data: keep old liquidity value, don't count as zero
+                logger.debug(f"💧 {self.state.symbol}: Keeping previous liquidity ${self.state.current_liquidity:,.0f} (bad API data)")
             
             # Update market correlation detector with token snapshot
             market_correlation_detector.update_token_snapshot(
