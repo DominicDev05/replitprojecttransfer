@@ -577,40 +577,59 @@ class TokenMonitor:
     async def _check_rug_detection(self):
         """
         🚨 CRITICAL RUG DETECTION 🚨
-        Monitors liquidity to detect rug pulls in real-time.
+        Monitors liquidity to detect rug pulls in real-time with confirmation mechanism.
         When liquidity is removed, ROI is set to -100% and immediate SELL signal is sent.
+        
+        DEFENSIVE LOGIC:
+        - Requires multiple consecutive zero/low readings to avoid false positives
+        - Only applies absolute threshold to tokens with sufficient entry liquidity
+        - Differentiates between missing data and actual rugpull
         """
         try:
             # Get current liquidity (updated by _update_token_data)
             current_liquidity = getattr(self.state, 'current_liquidity', 0)
             entry_liquidity = getattr(self.state, 'entry_liquidity', 0)
             
+            # Initialize rug confirmation counter if not exists
+            if not hasattr(self.state, 'zero_liquidity_count'):
+                self.state.zero_liquidity_count = 0
+            if not hasattr(self.state, 'last_valid_liquidity'):
+                self.state.last_valid_liquidity = entry_liquidity
+            
             # Define rug detection thresholds
-            ABSOLUTE_MIN_LIQUIDITY = 1000  # $1,000 absolute minimum
-            RELATIVE_LIQUIDITY_DROP = 0.90  # 90% drop from entry
+            RELATIVE_LIQUIDITY_DROP = 0.95  # 95% drop from entry (very aggressive)
+            CONFIRMATION_REQUIRED = 3  # Require 3 consecutive zero/low readings
+            MIN_ENTRY_LIQUIDITY_FOR_ABSOLUTE_CHECK = 10000  # Only check absolute threshold if entry was >$10K
+            
+            # Update last valid liquidity if current reading is positive
+            if current_liquidity > 0:
+                self.state.last_valid_liquidity = current_liquidity
+                self.state.zero_liquidity_count = 0  # Reset confirmation counter
             
             # Check for rug pull conditions
             is_rug = False
             rug_reason = ""
             
-            # Case 1: Liquidity dropped below absolute minimum
-            if current_liquidity > 0 and current_liquidity < ABSOLUTE_MIN_LIQUIDITY:
-                is_rug = True
-                rug_reason = f"Liquidity dropped to ${current_liquidity:,.0f} (below ${ABSOLUTE_MIN_LIQUIDITY:,.0f} threshold)"
+            # Case 1: Massive liquidity drop (95%+) from entry - ONLY if entry liquidity was substantial
+            if entry_liquidity >= MIN_ENTRY_LIQUIDITY_FOR_ABSOLUTE_CHECK:
+                if current_liquidity > 0 and current_liquidity < (entry_liquidity * (1 - RELATIVE_LIQUIDITY_DROP)):
+                    liquidity_drop_pct = ((entry_liquidity - current_liquidity) / entry_liquidity) * 100
+                    is_rug = True
+                    rug_reason = f"Liquidity dropped {liquidity_drop_pct:.1f}% from ${entry_liquidity:,.0f} to ${current_liquidity:,.0f}"
             
-            # Case 2: Liquidity dropped by 90%+ from entry
-            elif entry_liquidity > 0 and current_liquidity < (entry_liquidity * (1 - RELATIVE_LIQUIDITY_DROP)):
-                liquidity_drop_pct = ((entry_liquidity - current_liquidity) / entry_liquidity) * 100
-                is_rug = True
-                rug_reason = f"Liquidity dropped {liquidity_drop_pct:.1f}% from ${entry_liquidity:,.0f} to ${current_liquidity:,.0f}"
-            
-            # Case 3: Liquidity is completely gone (0 or None)
-            elif current_liquidity <= 0:
-                is_rug = True
-                rug_reason = "All liquidity removed from pool"
+            # Case 2: Complete liquidity removal - Requires confirmation
+            if current_liquidity <= 0:
+                self.state.zero_liquidity_count += 1
+                logger.warning(f"⚠️ {self.state.symbol}: Zero liquidity reading #{self.state.zero_liquidity_count}/{CONFIRMATION_REQUIRED}")
+                
+                # Only trigger rug if we have multiple consecutive zero readings
+                if self.state.zero_liquidity_count >= CONFIRMATION_REQUIRED:
+                    is_rug = True
+                    rug_reason = f"All liquidity removed from pool (confirmed over {CONFIRMATION_REQUIRED} consecutive checks)"
             
             if is_rug:
                 logger.error(f"🚨 RUG DETECTED: {self.state.symbol} - {rug_reason}")
+                logger.error(f"📊 Liquidity stats: Entry=${entry_liquidity:,.0f}, Last Valid=${self.state.last_valid_liquidity:,.0f}, Current=${current_liquidity:,.0f}")
                 
                 # 🔥 SET ROI TO -100% (position is worthless)
                 self.state.current_roi_pct = -100.0
