@@ -1,0 +1,96 @@
+2025-10-30 12:06:48.25
+7e963078
+User
+Traceback (most recent call last):
+2025-10-30 12:06:48.25
+7e963078
+User
+File "/home/runner/workspace/start_bot.py", line 113, in
+2025-10-30 12:06:48.25
+7e963078
+User
+from unified_sender import signal_bus # BULLETPROOF DEDUPLICATION
+2025-10-30 12:06:48.25
+7e963078
+User
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-10-30 12:06:48.25
+7e963078
+User
+File "/home/runner/workspace/unified_sender.py", line 331
+2025-10-30 12:06:48.25
+7e963078
+User
+exits = db.session.execute(exits_query, {"addr": token_address}).fetchall()
+2025-10-30 12:06:48.25
+7e963078
+User
+IndentationError: unexpected indent
+2025-10-30 12:06:48.40
+7e963078
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,400 - telegram_universal_blocker - INFO - ✅ Layer 1: requests.post patched
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,401 - telegram_universal_blocker - INFO - ✅ Layer 2: urllib.request.urlopen patched
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,401 - telegram_universal_blocker - INFO - ✅ Layer 3: http.client patched
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,403 - telegram_universal_blocker - INFO - ⏭️ python-telegram-bot not installed, skipping
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,403 - telegram_universal_blocker - INFO - ================================================================================
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,403 - telegram_universal_blocker - INFO - 🚫 TELEGRAM UNIVERSAL BLOCKER ACTIVE
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,403 - telegram_universal_blocker - INFO - ================================================================================
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,403 - telegram_universal_blocker - INFO - ✅ Blocking old format reports with 'CONVERSION RATES' across ALL libraries
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,403 - telegram_universal_blocker - INFO - ✅ Trading channel (-1002949350483) protected from spam
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,403 - telegram_universal_blocker - INFO - ================================================================================
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,404 - telegram_network_guard - INFO - 🛡️ Installing Telegram Network Guard...
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,404 - telegram_network_guard - INFO - ✅ Telegram Network Guard installed successfully
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,404 - telegram_network_guard - INFO - 🚫 All unauthorized Telegram API calls will be blocked
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,404 - telegram_network_guard - INFO - ✅ Only unified_sender.py can send telegram messages
+2025-10-30 12:06:49.40
+7e963078
+User
+2025-10-30 11:06:49,405 - telegram_interceptor - INFO - ✅ Telegram interceptor installed - will log ALL telegram sends
+2025-10-30 12:06:49.62
+7e963078
+User
+2025-10-30 11:06:49,625 - market_validator - INFO - Simple Market Validator initialized

@@ -327,194 +327,194 @@ def _update_token_performance(token_address: str) -> None:
                 WHERE token_address = :addr
                     ORDER BY exit_timestamp ASC
                 """)
+            
+            exits = db.session.execute(exits_query, {"addr": token_address}).fetchall()
+            
+            if not exits:
+                logger.warning(f"⚠️ [TOKEN PERFORMANCE] No exits found for {token_address}")
+                return
+            
+            logger.info(f"📊 [TOKEN PERFORMANCE] Found {len(exits)} exit(s) for {token_address}")
+            
+            # Get token info from first exit
+            first_exit = exits[0]
+            token_name = first_exit[0]
+            token_symbol = first_exit[1]
+            entry_timestamp = first_exit[2]
+            entry_price = first_exit[3]
+            entry_market_cap = first_exit[4]
+            
+            # Calculate max ROI across all exits
+            max_roi_pct = max((e[13] or e[8] or 0) for e in exits)
+            
+            # Calculate total time held (entry to last exit)
+            last_exit_timestamp = exits[-1][5]
+            total_time_held_hours = (last_exit_timestamp - entry_timestamp).total_seconds() / 3600
+            
+            # Prepare ALL exit data (including final SELL if exists)
+            all_exits = []
+            for idx, exit_row in enumerate(exits):
+                all_exits.append({
+                    'timestamp': exit_row[5],
+                    'price': exit_row[6],
+                    'market_cap': exit_row[7],
+                    'roi_pct': exit_row[8],
+                    'type': exit_row[9],
+                    'reason': exit_row[10],
+                    'percent_sold': exit_row[11],
+                    'hours_held': exit_row[12]
+                })
+            
+            # Calculate weighted ROI and $10 investment return
+            # CRITICAL: percent_to_exit is % of ORIGINAL position, not remaining
+            total_weighted_roi = 0
+            total_weight = 0
+            investment_10_return = 0
+            original_investment = 10.0
+            
+            for ed in all_exits:
+                percent_sold = ed.get('percent_sold') or 0
+                roi_pct = ed.get('roi_pct') or 0
                 
-                exits = db.session.execute(exits_query, {"addr": token_address}).fetchall()
-                
-                if not exits:
-                    logger.warning(f"⚠️ [TOKEN PERFORMANCE] No exits found for {token_address}")
-                    return
-                
-                logger.info(f"📊 [TOKEN PERFORMANCE] Found {len(exits)} exit(s) for {token_address}")
-                
-                # Get token info from first exit
-                first_exit = exits[0]
-                token_name = first_exit[0]
-                token_symbol = first_exit[1]
-                entry_timestamp = first_exit[2]
-                entry_price = first_exit[3]
-                entry_market_cap = first_exit[4]
-                
-                # Calculate max ROI across all exits
-                max_roi_pct = max((e[13] or e[8] or 0) for e in exits)
-                
-                # Calculate total time held (entry to last exit)
-                last_exit_timestamp = exits[-1][5]
-                total_time_held_hours = (last_exit_timestamp - entry_timestamp).total_seconds() / 3600
-                
-                # Prepare ALL exit data (including final SELL if exists)
-                all_exits = []
-                for idx, exit_row in enumerate(exits):
-                    all_exits.append({
-                        'timestamp': exit_row[5],
-                        'price': exit_row[6],
-                        'market_cap': exit_row[7],
-                        'roi_pct': exit_row[8],
-                        'type': exit_row[9],
-                        'reason': exit_row[10],
-                        'percent_sold': exit_row[11],
-                        'hours_held': exit_row[12]
-                    })
-                
-                # Calculate weighted ROI and $10 investment return
-                # CRITICAL: percent_to_exit is % of ORIGINAL position, not remaining
-                total_weighted_roi = 0
-                total_weight = 0
-                investment_10_return = 0
-                original_investment = 10.0
-                
-                for ed in all_exits:
-                    percent_sold = ed.get('percent_sold') or 0
-                    roi_pct = ed.get('roi_pct') or 0
+                if percent_sold > 0:
+                    # Weighted ROI calculation (% of original position)
+                    total_weighted_roi += roi_pct * (percent_sold / 100.0)
+                    total_weight += (percent_sold / 100.0)
                     
-                    if percent_sold > 0:
-                        # Weighted ROI calculation (% of original position)
-                        total_weighted_roi += roi_pct * (percent_sold / 100.0)
-                        total_weight += (percent_sold / 100.0)
-                        
-                        # $10 investment calculation (% of original $10)
-                        portion = original_investment * (percent_sold / 100.0)
-                        portion_return = portion * (1 + roi_pct / 100.0)
-                        investment_10_return += portion_return
+                    # $10 investment calculation (% of original $10)
+                    portion = original_investment * (percent_sold / 100.0)
+                    portion_return = portion * (1 + roi_pct / 100.0)
+                    investment_10_return += portion_return
+            
+            # If we didn't exit 100%, add remaining at break-even
+            if total_weight < 1.0:
+                remaining_percent = 1.0 - total_weight
+                remaining_value = original_investment * remaining_percent
+                investment_10_return += remaining_value
+            
+            # Final weighted ROI
+            if total_weight > 0:
+                total_roi_pct = total_weighted_roi / total_weight
+            else:
+                # If no percent_sold data, use simple average
+                total_roi_pct = sum(ed.get('roi_pct', 0) for ed in all_exits) / len(all_exits)
+            
+            # For display: use first 3 exits only
+            exit_data = all_exits[:3]
+            
+            # Determine outcome category
+            if total_roi_pct < 0:
+                outcome_category = 'FAILURE'
+            elif total_roi_pct < 60:
+                outcome_category = 'LOW_PERFORMER'
+            else:
+                outcome_category = 'SUCCESSFUL'
+            
+            # Check if record exists
+            existing = TokenPerformance.query.filter_by(token_address=token_address).first()
+            
+            if existing:
+                # Update existing record
+                existing.token_name = token_name
+                existing.token_symbol = token_symbol
+                existing.entry_timestamp = entry_timestamp
+                existing.entry_market_cap = entry_market_cap
+                existing.entry_price = entry_price
+                existing.total_time_held_hours = total_time_held_hours
+                existing.total_roi_pct = total_roi_pct
+                existing.max_roi_pct = max_roi_pct
+                existing.investment_10_return = investment_10_return
+                existing.outcome_category = outcome_category
                 
-                # If we didn't exit 100%, add remaining at break-even
-                if total_weight < 1.0:
-                    remaining_percent = 1.0 - total_weight
-                    remaining_value = original_investment * remaining_percent
-                    investment_10_return += remaining_value
-                
-                # Final weighted ROI
-                if total_weight > 0:
-                    total_roi_pct = total_weighted_roi / total_weight
-                else:
-                    # If no percent_sold data, use simple average
-                    total_roi_pct = sum(ed.get('roi_pct', 0) for ed in all_exits) / len(all_exits)
-                
-                # For display: use first 3 exits only
-                exit_data = all_exits[:3]
-                
-                # Determine outcome category
-                if total_roi_pct < 0:
-                    outcome_category = 'FAILURE'
-                elif total_roi_pct < 60:
-                    outcome_category = 'LOW_PERFORMER'
-                else:
-                    outcome_category = 'SUCCESSFUL'
-                
-                # Check if record exists
-                existing = TokenPerformance.query.filter_by(token_address=token_address).first()
-                
-                if existing:
-                    # Update existing record
-                    existing.token_name = token_name
-                    existing.token_symbol = token_symbol
-                    existing.entry_timestamp = entry_timestamp
-                    existing.entry_market_cap = entry_market_cap
-                    existing.entry_price = entry_price
-                    existing.total_time_held_hours = total_time_held_hours
-                    existing.total_roi_pct = total_roi_pct
-                    existing.max_roi_pct = max_roi_pct
-                    existing.investment_10_return = investment_10_return
-                    existing.outcome_category = outcome_category
-                    
-                    # Update exits
-                    for idx, ed in enumerate(exit_data, 1):
-                        if idx == 1:
-                            existing.exit1_timestamp = ed.get('timestamp')
-                            existing.exit1_market_cap = ed.get('market_cap')
-                            existing.exit1_price = ed.get('price')
-                            existing.exit1_roi_pct = ed.get('roi_pct')
-                            existing.exit1_type = ed.get('type')
-                            existing.exit1_reason = ed.get('reason')
-                            existing.exit1_percent_sold = ed.get('percent_sold')
-                        elif idx == 2:
-                            existing.exit2_timestamp = ed.get('timestamp')
-                            existing.exit2_market_cap = ed.get('market_cap')
-                            existing.exit2_price = ed.get('price')
-                            existing.exit2_roi_pct = ed.get('roi_pct')
-                            existing.exit2_type = ed.get('type')
-                            existing.exit2_reason = ed.get('reason')
-                            existing.exit2_percent_sold = ed.get('percent_sold')
-                        elif idx == 3:
-                            existing.exit3_timestamp = ed.get('timestamp')
-                            existing.exit3_market_cap = ed.get('market_cap')
-                            existing.exit3_price = ed.get('price')
-                            existing.exit3_roi_pct = ed.get('roi_pct')
-                            existing.exit3_type = ed.get('type')
-                            existing.exit3_reason = ed.get('reason')
-                            existing.exit3_percent_sold = ed.get('percent_sold')
-                else:
-                    # Create new record
-                    new_record = TokenPerformance(
-                        token_address=token_address,
-                        token_name=token_name,
-                        token_symbol=token_symbol,
-                        entry_timestamp=entry_timestamp,
-                        entry_market_cap=entry_market_cap,
-                        entry_price=entry_price,
-                        total_time_held_hours=total_time_held_hours,
-                        total_roi_pct=total_roi_pct,
-                        max_roi_pct=max_roi_pct,
-                        investment_10_return=investment_10_return,
-                        outcome_category=outcome_category
-                    )
-                    
-                    # Add exits
-                    for idx, ed in enumerate(exit_data, 1):
-                        if idx == 1:
-                            new_record.exit1_timestamp = ed.get('timestamp')
-                            new_record.exit1_market_cap = ed.get('market_cap')
-                            new_record.exit1_price = ed.get('price')
-                            new_record.exit1_roi_pct = ed.get('roi_pct')
-                            new_record.exit1_type = ed.get('type')
-                            new_record.exit1_reason = ed.get('reason')
-                            new_record.exit1_percent_sold = ed.get('percent_sold')
-                        elif idx == 2:
-                            new_record.exit2_timestamp = ed.get('timestamp')
-                            new_record.exit2_market_cap = ed.get('market_cap')
-                            new_record.exit2_price = ed.get('price')
-                            new_record.exit2_roi_pct = ed.get('roi_pct')
-                            new_record.exit2_type = ed.get('type')
-                            new_record.exit2_reason = ed.get('reason')
-                            new_record.exit2_percent_sold = ed.get('percent_sold')
-                        elif idx == 3:
-                            new_record.exit3_timestamp = ed.get('timestamp')
-                            new_record.exit3_market_cap = ed.get('market_cap')
-                            new_record.exit3_price = ed.get('price')
-                            new_record.exit3_roi_pct = ed.get('roi_pct')
-                            new_record.exit3_type = ed.get('type')
-                            new_record.exit3_reason = ed.get('reason')
-                            new_record.exit3_percent_sold = ed.get('percent_sold')
-                    
-                    db.session.add(new_record)
-                    logger.error(f"📊 [TRACE] Added new TokenPerformance record for {token_name}")
-                
-                db.session.commit()
-                logger.error(f"✅ [TRACE] db.session.commit() completed for token_performance")
-                logger.info(f"✅ [TOKEN PERFORMANCE] Successfully committed performance data for {token_name}")
-                
-                # Alert production logger on success
-                prod_log.info(
-                    event_type='token_performance_updated',
-                    message=f"token_performance updated for {token_name}",
+                # Update exits
+                for idx, ed in enumerate(exit_data, 1):
+                    if idx == 1:
+                        existing.exit1_timestamp = ed.get('timestamp')
+                        existing.exit1_market_cap = ed.get('market_cap')
+                        existing.exit1_price = ed.get('price')
+                        existing.exit1_roi_pct = ed.get('roi_pct')
+                        existing.exit1_type = ed.get('type')
+                        existing.exit1_reason = ed.get('reason')
+                        existing.exit1_percent_sold = ed.get('percent_sold')
+                    elif idx == 2:
+                        existing.exit2_timestamp = ed.get('timestamp')
+                        existing.exit2_market_cap = ed.get('market_cap')
+                        existing.exit2_price = ed.get('price')
+                        existing.exit2_roi_pct = ed.get('roi_pct')
+                        existing.exit2_type = ed.get('type')
+                        existing.exit2_reason = ed.get('reason')
+                        existing.exit2_percent_sold = ed.get('percent_sold')
+                    elif idx == 3:
+                        existing.exit3_timestamp = ed.get('timestamp')
+                        existing.exit3_market_cap = ed.get('market_cap')
+                        existing.exit3_price = ed.get('price')
+                        existing.exit3_roi_pct = ed.get('roi_pct')
+                        existing.exit3_type = ed.get('type')
+                        existing.exit3_reason = ed.get('reason')
+                        existing.exit3_percent_sold = ed.get('percent_sold')
+            else:
+                # Create new record
+                new_record = TokenPerformance(
                     token_address=token_address,
                     token_name=token_name,
-                    details={
-                        'total_roi_pct': total_roi_pct,
-                        'max_roi_pct': max_roi_pct,
-                        'outcome_category': outcome_category,
-                        'num_exits': len(exits)
-                    }
+                    token_symbol=token_symbol,
+                    entry_timestamp=entry_timestamp,
+                    entry_market_cap=entry_market_cap,
+                    entry_price=entry_price,
+                    total_time_held_hours=total_time_held_hours,
+                    total_roi_pct=total_roi_pct,
+                    max_roi_pct=max_roi_pct,
+                    investment_10_return=investment_10_return,
+                    outcome_category=outcome_category
                 )
+                
+                # Add exits
+                for idx, ed in enumerate(exit_data, 1):
+                    if idx == 1:
+                        new_record.exit1_timestamp = ed.get('timestamp')
+                        new_record.exit1_market_cap = ed.get('market_cap')
+                        new_record.exit1_price = ed.get('price')
+                        new_record.exit1_roi_pct = ed.get('roi_pct')
+                        new_record.exit1_type = ed.get('type')
+                        new_record.exit1_reason = ed.get('reason')
+                        new_record.exit1_percent_sold = ed.get('percent_sold')
+                    elif idx == 2:
+                        new_record.exit2_timestamp = ed.get('timestamp')
+                        new_record.exit2_market_cap = ed.get('market_cap')
+                        new_record.exit2_price = ed.get('price')
+                        new_record.exit2_roi_pct = ed.get('roi_pct')
+                        new_record.exit2_type = ed.get('type')
+                        new_record.exit2_reason = ed.get('reason')
+                        new_record.exit2_percent_sold = ed.get('percent_sold')
+                    elif idx == 3:
+                        new_record.exit3_timestamp = ed.get('timestamp')
+                        new_record.exit3_market_cap = ed.get('market_cap')
+                        new_record.exit3_price = ed.get('price')
+                        new_record.exit3_roi_pct = ed.get('roi_pct')
+                        new_record.exit3_type = ed.get('type')
+                        new_record.exit3_reason = ed.get('reason')
+                        new_record.exit3_percent_sold = ed.get('percent_sold')
+                
+                db.session.add(new_record)
+                logger.error(f"📊 [TRACE] Added new TokenPerformance record for {token_name}")
+            
+            db.session.commit()
+            logger.error(f"✅ [TRACE] db.session.commit() completed for token_performance")
+            logger.info(f"✅ [TOKEN PERFORMANCE] Successfully committed performance data for {token_name}")
+            
+            # Alert production logger on success
+            prod_log.info(
+                event_type='token_performance_updated',
+                message=f"token_performance updated for {token_name}",
+                token_address=token_address,
+                token_name=token_name,
+                details={
+                    'total_roi_pct': total_roi_pct,
+                    'max_roi_pct': max_roi_pct,
+                    'outcome_category': outcome_category,
+                    'num_exits': len(exits)
+                }
+            )
                 
     try:
         # Use centralized retry with max_retries=5 (write operation)
