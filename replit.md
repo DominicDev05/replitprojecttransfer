@@ -60,14 +60,14 @@ The system processes tokens through a multi-stage pipeline:
 
 ### Intelligent AI Exit System
 - **Pattern Learning**: Learns from 1,600+ historical exit decisions.
-- **Passive Learning Integration**: Loads post-exit outcomes to determine if past exits were too early/late, adjusts future thresholds accordingly.
-- **Strategic Exit Timing**: Base thresholds TP1=+30%, TP2=+60%, TP3=+100%, dynamically adjusted based on historical learning data and current momentum.
-- **Momentum Confirmation**: Raises exit thresholds when strong momentum detected (score >0.7, trend strength >0.6) to avoid exiting into pumps.
-- **Reversal Detection**: Identifies reversal points based on similar tokens.
+- **Continuation vs Exhaustion Scoring**: NO hardcoded ROI thresholds - dynamic scoring based on market conditions (can hold through 120%+ if bullish OR exit at 15% if reversal detected).
+- **Passive Learning Integration**: Loads post-exit outcomes to determine if past exits were too early/late, feeds into future decisions.
+- **Adaptive Check Intervals**: Fast 15min checks for first 6 hours or active tokens, slower 30-60min for stabilized tokens.
+- **Momentum Confirmation**: Won't exit during strong pumps (momentum >0.8, trend >0.7) - lets winners run.
+- **Reversal Detection**: Multi-timeframe reversal analysis across 5m/15m/1h windows.
 - **Chart Analysis Integration**: Uses support/resistance, trend, and momentum.
-- **ROI Velocity Tracking**: Monitors profit rate changes across multiple time windows.
+- **ROI Velocity Tracking**: Monitors profit rate changes across multiple time windows for acceleration/deceleration detection.
 - **Risk-Adjusted Position Sizing**: Dynamically adjusts exit percentages (15-85%) based on volatility, liquidity, ROI velocity, momentum, and resistance levels.
-- **Multi-Timeframe Reversal Detection**: Analyzes price changes across 5m/15m/1h.
 - **Passive Learning Tracker**: Tracks tokens after exit for up to 7 days with resilient delisting detection (5 consecutive API failures before giving up).
 - **Market Correlation Detection**: Detects sector-wide dumps to boost exit urgency.
 
@@ -98,35 +98,35 @@ The system processes tokens through a multi-stage pipeline:
 
 ## Recent Changes
 
-### October 31, 2025 - Strategic Exit Timing & AI Learning Integration
+### October 31, 2025 - Dynamic Exit System & AI Learning Integration (V2)
 
-**1. Passive Learning Delisting Detection Fix (Completed)**
-- **Issue**: Tokens were being marked as delisted after just 1 failed API check, preventing 7-day post-exit tracking
-- **Impact**: `data/passive_learning/` directory was always empty - no learning data was being collected
-- **Fix**: Now allows 5 consecutive API failures before marking token as delisted
-- **Benefit**: Resilient tracking of low-volume tokens that occasionally have missing data
-- **Files**: passive_learning_tracker.py (PassiveLearningState class, _check_token method)
-
-**2. AI Exit Decision Learning Integration (Completed)**
-- **Issue**: AI collected passive learning data but never used it for exit decisions
-- **Impact**: Bot exited at hardcoded 15% ROI, missing 100%+ pumps (KOMI example)
-- **Fix**: AI now loads post-exit learning outcomes and uses them to adjust exit thresholds
+**1. Continuation vs Exhaustion Scoring Framework (Completed)**
+- **Issue**: Hardcoded ROI thresholds (30%, 60%, 100%) prevented catching 40x moves - would sell at 120% when token goes to 4000%!
+- **Solution**: Replaced ALL hardcoded thresholds with dynamic condition-based scoring
 - **Implementation**: 
-  - New `_load_passive_learning_data()` method reads all `data/passive_learning/*.json` files
-  - New `_get_strategic_exit_threshold()` method analyzes past early exits
-  - If pattern of early exits detected, raises threshold by 1.5x
-  - If strong momentum detected, raises threshold by 1.2x
-- **Files**: ai_exit_decision_engine.py
+  - **Continuation Score** (0-1): Momentum strength, trend velocity, ROI acceleration, volume increase, liquidity health
+  - **Exhaustion Score** (0-1): Reversal signals, multi-timeframe reversal, drawdown from peak, resistance proximity
+  - **Decision Logic**: HOLD when continuation dominates, PARTIAL when scores converge, FULL EXIT when exhaustion dominates
+- **Result**: AI can now hold through +120% ROI if momentum is strong, OR exit at +15% ROI if strong reversal signals detected
+- **Logging**: Every decision logs "📊 AI Scores - Continuation: X.XX, Exhaustion: Y.YY" for full transparency
+- **Files**: ai_exit_decision_engine.py (_calculate_continuation_exhaustion_scores, _score_hold_action, _score_partial_exit, _score_full_exit)
 
-**3. Strategic Exit Thresholds (Completed)**
-- **Old Behavior**: Considered exits at just +15% ROI (too early!)
-- **New Behavior**: Strategic thresholds based on TP position and learning:
-  - **TP1**: Base +30% (raised from 15%), adjusted up to +45% if strong momentum
-  - **TP2**: Base +60%, adjusted up to +72% if strong momentum
-  - **TP3**: Base +100%, adjusted up to +120% if strong momentum
-- **Momentum Confirmation**: Won't exit into pumps (momentum >0.7 + trend >0.6)
-- **Learning Adjustments**: If 2+ early exits detected with 50%+ missed upside, raises threshold above historical early exit level
-- **Result**: Bot will now wait for actual peaks instead of exiting at first profit
+**2. Adaptive Passive Learning Intervals (Completed)**
+- **Issue**: Fixed hourly checks might miss early pumps/dumps after exit
+- **Solution**: Dynamic check intervals based on time since exit and recent activity
+- **Intervals**:
+  - **Fast (15 min)**: First 6 hours after exit OR recent significant movement (catch early action)
+  - **Medium (30 min)**: Moderate activity (balance between catching moves and API costs)
+  - **Slow (60 min)**: Stabilized tokens (reduce API load)
+- **Logging**: "📊 Checking X (interval: 15min)" shows active interval per token
+- **Files**: passive_learning_tracker.py (_get_adaptive_check_interval, check_learning_tokens)
+
+**3. Resilient Delisting Detection (Completed)**
+- **Issue**: Tokens marked delisted after 1 failed API check → no learning data collected
+- **Solution**: Requires 5 consecutive API failures before marking delisted
+- **Final State Preservation**: Last known market cap, price, and peak values saved before delisting
+- **Logging**: "⚠️ No data for X (failure 1/5)" shows progress toward delisting threshold
+- **Files**: passive_learning_tracker.py (PassiveLearningState class, _check_token method)
 
 ### October 30, 2025 - Database Optimization & Validation Layer
 
