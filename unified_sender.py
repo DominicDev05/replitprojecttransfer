@@ -1274,11 +1274,14 @@ class TelegramSignalService:
                     
                     signal_record = query.order_by(SignalHistory.signal_timestamp.desc()).first()
                     
+                    # 🔥 FIX: Always increment tp_count since BUY signals start at 0
+                    # First TP: tp_count=0 -> tp_number=1
+                    # Second TP: tp_count=1 -> tp_number=2
+                    # Third TP: tp_count=2 -> tp_number=3
                     if signal_record and signal_record.tp_count is not None:
-                        # Use tp_count directly (already incremented by _send_take_profit_signal)
-                        tp_number = signal_record.tp_count
+                        tp_number = (signal_record.tp_count or 0) + 1
                     else:
-                        # First TP for this session
+                        # No record yet - first TP
                         tp_number = 1
                     
                     logger.info(f"📊 [TP_COUNT] {token_name}: Using TP #{tp_number} (from session: {monitoring_session_id[:8] if monitoring_session_id else 'none'})")
