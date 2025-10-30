@@ -154,6 +154,18 @@ The system processes tokens through a multi-stage pipeline:
 - **File**: migrations/create_token_performance_view.sql
 - **Status**: ⏳ SQL migration created, awaiting user execution on production database
 
+### October 31, 2025 - Critical Telegram Send Bug Fix
+
+**1. Python Scoping Bug Blocking All Sell Signals (CRITICAL - Fixed)**
+- **Issue**: Duplicate `from datetime import datetime` import at line 1763 shadowed the global datetime import
+- **Impact**: ALL sell signals failed to send to Telegram (1CLICK, QCAT, nut, LYNX, etc.)
+- **Error**: `cannot access local variable 'datetime' where it is not associated with a value`
+- **Root Cause**: Line 1631 uses `datetime.fromtimestamp()` but line 1763 imports `datetime` locally, creating Python scoping error
+- **Result**: Function crashed before Telegram send, AI learning succeeded but users never notified
+- **Fix**: Removed duplicate local `from datetime import datetime` statements (lines 1527, 1763)
+- **Status**: ✅ DEPLOYED - Sell signals will now properly reach Telegram
+- **Files**: token_monitoring_manager.py (_send_sell_signal, _send_take_profit_signal)
+
 ### October 30, 2025 - Critical Bug Fixes
 
 **1. Market Cap Reading Error (Fixed)**
