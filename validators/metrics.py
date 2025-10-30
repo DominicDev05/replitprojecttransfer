@@ -310,7 +310,7 @@ class MetricsValidator:
 
 
 # Convenience functions for quick validation
-def validate_before_db_write(metrics: Dict[str, Any], table_name: str, token_symbol: str = "") -> bool:
+def validate_before_db_write(metrics: Dict[str, Any], table_name: str, token_symbol: str = "", allow_placeholders: bool = False) -> bool:
     """
     Quick validation before database write.
     Logs errors and returns True/False.
@@ -319,10 +319,22 @@ def validate_before_db_write(metrics: Dict[str, Any], table_name: str, token_sym
         metrics: Metrics dictionary to validate
         table_name: Table being written to
         token_symbol: Token symbol for logging
+        allow_placeholders: If True, allows 0 values for unknown/placeholder data (e.g., manual tokens)
         
     Returns:
         True if valid, False if validation failed
     """
+    # 🔥 PLACEHOLDER SUPPORT: For UPSERT paths where data may be unknown
+    # If all values are 0 or None (placeholders), skip validation
+    if allow_placeholders:
+        all_zero_or_none = all(
+            v == 0 or v is None or v == 0.0
+            for v in metrics.values()
+        )
+        if all_zero_or_none:
+            logger.info(f"⚠️ PLACEHOLDER MODE: Allowing zero/None values for {table_name} - {token_symbol}")
+            return True
+    
     context = f"[{table_name}] {token_symbol}".strip()
     is_valid, validated_metrics, warnings = MetricsValidator.validate_token_metrics(metrics, context)
     

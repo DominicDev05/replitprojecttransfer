@@ -175,6 +175,7 @@ def update_token_signal_sent(
                 logger.warning(f"⚠️ Token {token_address[:8]}... not in discovered_tokens - creating record (manual/learning token)")
                 
                 # 🔥 VALIDATION LAYER: Validate metrics before database write
+                # Allow placeholders (0 values) for manual/learning tokens where data may be unknown
                 from validators.metrics import validate_before_db_write
                 
                 metrics_to_validate = {
@@ -183,7 +184,7 @@ def update_token_signal_sent(
                     'liquidity': entry_liquidity,
                 }
                 
-                if not validate_before_db_write(metrics_to_validate, 'discovered_tokens', token_symbol):
+                if not validate_before_db_write(metrics_to_validate, 'discovered_tokens', token_symbol, allow_placeholders=True):
                     logger.error(f"🚫 VALIDATION FAILED - Blocking discovered_tokens write for {token_symbol}")
                     return False  # Block the write
                 
