@@ -63,6 +63,10 @@ class PassiveLearningState:
     last_significant_movement_time: float = 0.0
     hours_stagnant: float = 0.0
     
+    # API failure tracking (prevent premature delisting)
+    consecutive_api_failures: int = 0
+    max_consecutive_failures: int = 5  # Allow 5 failures before giving up
+    
     # Status
     status: LearningStatus = LearningStatus.ACTIVE
     stop_reason: Optional[str] = None
@@ -176,29 +180,43 @@ class PassiveLearningTracker:
         token_data = await get_token_from_dexscreener(state.address)
         
         if not token_data or token_data.get('market_cap', 0) == 0:
-            logger.warning(f"⚠️ No data for {state.symbol} - likely delisted")
+            # API failure or token temporarily unlisted
+            state.consecutive_api_failures += 1
+            logger.warning(f"⚠️ No data for {state.symbol} (failure {state.consecutive_api_failures}/{state.max_consecutive_failures})")
             
-            # Mark as delisted and finalize learning with last known data
-            state.status = LearningStatus.STOPPED_DEAD
-            state.stop_reason = f"Token delisted from DexScreener (last MC: ${state.current_market_cap:,.0f})"
-            state.check_count += 1
+            # Only mark as delisted after MULTIPLE consecutive failures
+            if state.consecutive_api_failures >= state.max_consecutive_failures:
+                logger.warning(f"🚫 {state.symbol} failed {state.max_consecutive_failures} checks - marking as delisted")
+                
+                # Mark as delisted and finalize learning with last known data
+                state.status = LearningStatus.STOPPED_DEAD
+                state.stop_reason = f"Token delisted from DexScreener after {state.max_consecutive_failures} failed checks (last MC: ${state.current_market_cap:,.0f})"
+                state.check_count += 1
+                
+                # Use last known data for learning outcome
+                state.learning_outcome = "token_delisted"
+                
+                # Save final state with all historical data intact
+                self._save_state(state)
+                
+                # Feed to AI for learning (patterns from delisted tokens are valuable!)
+                self._feed_to_exit_ai(state)
+                self._feed_to_buy_signal_ai(state)
+                
+                # Remove from active tracking
+                if state.address in self.learning_states:
+                    del self.learning_states[state.address]
+                
+                logger.info(f"✅ Stopped tracking delisted token {state.symbol} - data saved for AI learning")
+            else:
+                # Temporary failure - keep tracking, save state for persistence
+                logger.info(f"⏳ {state.symbol}: Temporary API failure, will retry next hour")
+                self._save_state(state)
             
-            # Use last known data for learning outcome
-            state.learning_outcome = "token_delisted"
-            
-            # Save final state with all historical data intact
-            self._save_state(state)
-            
-            # Feed to AI for learning (patterns from delisted tokens are valuable!)
-            self._feed_to_exit_ai(state)
-            self._feed_to_buy_signal_ai(state)
-            
-            # Remove from active tracking
-            if state.address in self.learning_states:
-                del self.learning_states[state.address]
-            
-            logger.info(f"✅ Stopped tracking delisted token {state.symbol} - data saved for AI learning")
             return
+        
+        # Successfully got data - reset failure counter
+        state.consecutive_api_failures = 0
         
         # Update current state
         state.current_price = token_data.get('price', 0)

@@ -1,0 +1,153 @@
+2025-10-30 16:19:28.18
+bb78dfe9
+User
+2025-10-30 08:19:28,187 - passive_learning - INFO - Exit: $826,920 MC at +118.5% ROI
+
+2025-10-30 16:19:28.18
+bb78dfe9
+User
+2025-10-30 08:19:28,187 - passive_learning - INFO - Will track hourly to learn if we exited too early/late
+2025-10-30 16:43:43.62
+bb78dfe9
+User
+2025-10-30 08:43:43,620 - passive_learning - INFO - 🎓 Started passive learning for ATLAS
+2025-10-30 16:43:43.62
+bb78dfe9
+User
+2025-10-30 08:43:43,620 - passive_learning - INFO - Exit: $114,261 MC at -28.2% ROI
+2025-10-30 16:43:43.62
+bb78dfe9
+User
+2025-10-30 08:43:43,620 - passive_learning - INFO - Will track hourly to learn if we exited too early/late
+2025-10-30 16:55:22.71
+bb78dfe9
+User
+2025-10-30 08:55:22,712 - passive_learning - INFO - 🎓 Started passive learning for Solx402
+2025-10-30 16:55:22.71
+bb78dfe9
+User
+2025-10-30 08:55:22,712 - passive_learning - INFO - Exit: $208,125 MC at -32.3% ROI
+2025-10-30 16:55:22.71
+bb78dfe9
+User
+2025-10-30 08:55:22,712 - passive_learning - INFO - Will track hourly to learn if we exited too early/late
+2025-10-30 17:07:52.82
+bb78dfe9
+User
+2025-10-30 09:07:52,825 - passive_learning - INFO - ✅ Fed learning outcome to exit AI: token_delisted
+2025-10-30 17:07:52.84
+bb78dfe9
+User
+2025-10-30 09:07:52,839 - passive_learning - INFO - ✅ Fed learning outcome to buy signal AI: token_delisted
+2025-10-30 17:07:52.84
+bb78dfe9
+User
+2025-10-30 09:07:52,839 - passive_learning - INFO - ✅ Stopped tracking delisted token NYSE - data saved for AI learning
+2025-10-30 17:07:52.91
+bb78dfe9
+User
+2025-10-30 09:07:52,918 - passive_learning - WARNING - ⚠️ No data for ATLAS - likely delisted
+2025-10-30 17:07:52.92
+bb78dfe9
+User
+2025-10-30 09:07:52,922 - passive_learning - INFO - ✅ Fed learning outcome to exit AI: token_delisted
+2025-10-30 17:07:52.93
+bb78dfe9
+User
+2025-10-30 09:07:52,937 - passive_learning - INFO - ✅ Fed learning outcome to buy signal AI: token_delisted
+2025-10-30 17:07:52.93
+bb78dfe9
+User
+2025-10-30 09:07:52,937 - passive_learning - INFO - ✅ Stopped tracking delisted token ATLAS - data saved for AI learning
+2025-10-30 17:07:52.99
+bb78dfe9
+User
+2025-10-30 09:07:52,996 - passive_learning - WARNING - ⚠️ No data for Solx402 - likely delisted
+2025-10-30 17:07:53.00
+bb78dfe9
+User
+2025-10-30 09:07:53,000 - passive_learning - INFO - ✅ Fed learning outcome to exit AI: token_delisted
+2025-10-30 17:07:53.01
+bb78dfe9
+User
+2025-10-30 09:07:53,014 - passive_learning - INFO - ✅ Fed learning outcome to buy signal AI: token_delisted
+2025-10-30 17:07:53.01
+bb78dfe9
+User
+2025-10-30 09:07:53,014 - passive_learning - INFO - ✅ Stopped tracking delisted token Solx402 - data saved for AI learning
+2025-10-30 17:14:49.02
+bb78dfe9
+User
+2025-10-30 09:14:49,022 - passive_learning - INFO - 🎓 Started passive learning for KitKat
+2025-10-30 17:14:49.02
+bb78dfe9
+User
+2025-10-30 09:14:49,022 - passive_learning - INFO - Exit: $140,647 MC at +18.5% ROI
+2025-10-30 17:14:49.02
+bb78dfe9
+User
+2025-10-30 09:14:49,022 - passive_learning - INFO - Will track hourly to learn if we exited too early/late
+2025-10-30 18:07:53.01
+bb78dfe9
+User
+2025-10-30 10:07:53,016 - passive_learning - INFO - 🔍 Checking 1 learning tokens...
+2025-10-30 18:07:53.11
+bb78dfe9
+User
+2025-10-30 10:07:53,113 - passive_learning - WARNING - ⚠️ No data for KitKat - likely delisted
+2025-10-30 18:07:53.12
+bb78dfe9
+User
+2025-10-30 10:07:53,119 - passive_learning - INFO - ✅ Fed learning outcome to exit AI: token_delisted
+2025-10-30 18:07:53.14
+bb78dfe9
+User
+2025-10-30 10:07:53,140 - passive_learning - INFO - ✅ Fed learning outcome to buy signal AI: token_delisted
+2025-10-30 18:07:53.14
+bb78dfe9
+User
+2025-10-30 10:07:53,140 - passive_learning - INFO - ✅ Stopped tracking delisted token KitKat - data saved for AI learning
+2025-10-30 18:24:31.39
+bb78dfe9
+User
+2025-10-30 10:24:31,396 - passive_learning - INFO - 🎓 Started passive learning for AINET
+2025-10-30 18:24:31.39
+bb78dfe9
+User
+2025-10-30 10:24:31,396 - passive_learning - INFO - Exit: $215,294 MC at +10.2% ROI
+2025-10-30 18:24:31.39
+bb78dfe9
+User
+2025-10-30 10:24:31,397 - passive_learning - INFO - Will track hourly to learn if we exited too early/late
+2025-10-30 19:17:14.16
+0ff0e607
+User
+2025-10-30 11:17:14,167 - passive_learning - INFO - 🎓 Passive Learning Tracker initialized
+2025-10-30 19:17:14.16
+0ff0e607
+User
+2025-10-30 11:17:14,167 - passive_learning - INFO - Check interval: 3600s (1 hour)
+2025-10-30 19:17:14.16
+0ff0e607
+User
+2025-10-30 11:17:14,167 - passive_learning - INFO - Dead token threshold: $20,000 MC
+2025-10-30 19:17:14.16
+0ff0e607
+User
+2025-10-30 11:17:14,167 - passive_learning - INFO - Stagnant timeout: 24h
+2025-10-30 19:17:16.21
+0ff0e607
+User
+2025-10-30 11:17:16,210 - passive_learning - INFO - 🎓 Passive learning tracker started
+2025-10-30 20:08:32.18
+0ff0e607
+User
+2025-10-30 12:08:32,182 - passive_learning - INFO - 🎓 Started passive learning for MOONPIG
+2025-10-30 20:08:32.18
+0ff0e607
+User
+2025-10-30 12:08:32,182 - passive_learning - INFO - Exit: $155,989 MC at +28.1% ROI
+2025-10-30 20:08:32.18
+0ff0e607
+User
+2025-10-30 12:08:32,182 - passive_learning - INFO - Will track hourly to learn if we exited too early/late
