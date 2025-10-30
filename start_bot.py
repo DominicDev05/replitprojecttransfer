@@ -862,6 +862,10 @@ async def main():
                                         token_name=token_name,
                                         success=True
                                     )
+                                    
+                                    # Track signal sent in hourly metrics (only counts actually sent signals)
+                                    berlin_scheduler.log_signal_sent(signal_type)
+                                    logger.info(f"📊 Hourly metrics updated: {signal_type} signal counted")
 
                                     # 🎯 START TOKEN MONITORING FOR EXIT SIGNALS
                                     # 🔥 CRITICAL: Check if token_monitor_manager is initialized

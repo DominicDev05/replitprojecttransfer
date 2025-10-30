@@ -149,3 +149,16 @@ The system utilizes a multi-stage progressive token reprocessing pipeline includ
 - **Files Changed**: `unified_sender.py` (lines 264-500, 569-625)
 - **Documentation**: Full investigation report in `TOKEN_PERFORMANCE_BUG_FIX_REPORT.md`
 - **Status**: ✅ Bot running successfully with fix deployed
+
+### 📊 HOURLY REPORT COUNTER ACCURACY FIX (2025-10-30)
+- **Root Cause**: buy_signals and learning_signals counters incremented at AI analysis (line 648 start_bot.py), BEFORE duplicate check and confidence check. This counted AI approvals as "signals sent" even when they were correctly blocked.
+- **Impact**: Hourly reports showed misleading numbers like "BUY Signals: 12, Signals Sent: 0" - making it appear signals were broken when actually all 12 were correctly blocked as duplicates.
+- **Evidence**: Logs between 01:00-02:00 UTC showed 12 tokens blocked as duplicates (Soracle, Orb, CORTEX, clank, PayNet, X4A) but counters already incremented.
+- **Fix Implemented**:
+  - Modified `log_ai_analyzed()` in `berlin_hourly_scheduler.py` to ONLY track ai_analyzed counter (removed buy_signals/learning_signals increment)
+  - Modified `log_signal_sent()` to accept signal_type parameter and increment buy_signals/learning_signals AFTER successful Telegram send
+  - Updated `start_bot.py` to call `log_signal_sent(signal_type)` after Telegram success (line 870)
+  - Updated `unified_sender.py` to increment buy_signals/learning_signals after successful Telegram send (lines 1078-1081)
+- **Result**: Hourly reports now show accurate numbers - counters only increment for signals that actually reach users.
+- **Files Changed**: `berlin_hourly_scheduler.py` (lines 344-360), `start_bot.py` (line 870), `unified_sender.py` (lines 1070-1086)
+- **Status**: ✅ Fix deployed, awaiting production testing after republish

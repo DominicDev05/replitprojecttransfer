@@ -339,16 +339,22 @@ Report Time: {hour_slot.strftime('%H:%M')} Berlin
         metrics_db.increment_counter('social_passed', 1)
     
     def log_ai_analyzed(self, signal_type: str):
-        """Log AI analysis and signal types to PostgreSQL"""
+        """Log AI analysis to PostgreSQL (tracks all AI-analyzed tokens regardless of send status)"""
         metrics_db.increment_counter('ai_analyzed', 1)
+    
+    def log_signal_sent(self, signal_type: str):
+        """
+        Log signal sent to PostgreSQL after successful Telegram delivery.
+        This increments buy_signals/learning_signals counters only for actually sent signals.
+        Args:
+            signal_type: The signal type (SNIPER, HIGH_CONVICTION, EARLY_ENTRY, LEARNING, DATA_COLLECTION)
+        """
+        metrics_db.increment_counter('total_signals', 1)
+        
         if signal_type in ['SNIPER', 'HIGH_CONVICTION', 'EARLY_ENTRY']:
             metrics_db.increment_counter('buy_signals', 1)
         elif signal_type in ['LEARNING', 'DATA_COLLECTION']:
             metrics_db.increment_counter('learning_signals', 1)
-    
-    def log_signal_sent(self):
-        """Log signal sent to PostgreSQL"""
-        metrics_db.increment_counter('total_signals', 1)
     
     def log_tp_signal(self):
         """Log take-profit signal to PostgreSQL"""
