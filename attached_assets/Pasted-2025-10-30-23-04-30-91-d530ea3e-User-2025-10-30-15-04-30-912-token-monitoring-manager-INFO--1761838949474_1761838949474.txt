@@ -1,0 +1,148 @@
+2025-10-30 23:04:30.91
+d530ea3e
+User
+2025-10-30 15:04:30,912 - token_monitoring_manager - INFO - 🧠 AI Decision for QCAT: Hold position: strong momentum continues, early in potential move. ROI: +6.3%
+2025-10-30 23:05:57.30
+d530ea3e
+User
+2025-10-30 15:05:57,307 - token_monitoring_manager - INFO - 🧠 AI Decision for QCAT: Hold position: early in potential move. ROI: +5.4%
+2025-10-30 23:06:34.39
+d530ea3e
+User
+🪙 IBM Quantum Cat ($QCAT)
+2025-10-30 23:07:40.48
+d530ea3e
+User
+2025-10-30 15:07:40,485 - token_monitoring_manager - INFO - 🏆 QCAT: NEW ATH - Price: $0.00013660, MC: $136,680
+2025-10-30 23:07:41.13
+d530ea3e
+User
+2025-10-30 15:07:41,134 - token_monitoring_manager - INFO - 🧠 AI Decision for QCAT: Hold position: strong momentum continues, early in potential move. ROI: +8.0%
+2025-10-30 23:08:40.27
+d530ea3e
+User
+2025-10-30 15:08:40,274 - token_monitoring_manager - INFO - 🏆 QCAT: NEW ATH - Price: $0.00013760, MC: $137,690
+2025-10-30 23:09:45.78
+d530ea3e
+User
+2025-10-30 15:09:45,787 - token_monitoring_manager - INFO - 🏆 QCAT: NEW ATH - Price: $0.00015020, MC: $150,212
+2025-10-30 23:09:45.78
+d530ea3e
+User
+2025-10-30 15:09:45,787 - token_monitoring_manager - INFO - 💰 QCAT: +18.7% ROI ($0.00015020) | MC: $150,212
+2025-10-30 23:09:46.42
+d530ea3e
+User
+2025-10-30 15:09:46,420 - token_monitoring_manager - INFO - 🧠 AI Decision for QCAT: Hold position: strong momentum continues, early in potential move. ROI: +18.7%
+2025-10-30 23:10:47.20
+d530ea3e
+User
+2025-10-30 15:10:47,208 - token_monitoring_manager - INFO - 💰 QCAT: +15.5% ROI ($0.00014620) | MC: $146,214
+2025-10-30 23:10:47.88
+d530ea3e
+User
+2025-10-30 15:10:47,880 - token_monitoring_manager - INFO - 🧠 AI Decision for QCAT: Hold position: early in potential move. ROI: +15.5%
+2025-10-30 23:11:48.61
+d530ea3e
+User
+2025-10-30 15:11:48,616 - token_monitoring_manager - INFO - 💰 QCAT: +15.5% ROI ($0.00014620) | MC: $146,214
+2025-10-30 23:11:49.26
+d530ea3e
+User
+2025-10-30 15:11:49,265 - token_monitoring_manager - INFO - 🧠 AI Decision for QCAT: Hold position: early in potential move. ROI: +15.5%
+2025-10-30 23:12:49.93
+d530ea3e
+User
+2025-10-30 15:12:49,939 - token_monitoring_manager - INFO - 💰 QCAT: +15.5% ROI ($0.00014620) | MC: $146,214
+2025-10-30 23:12:50.61
+d530ea3e
+User
+2025-10-30 15:12:50,619 - token_monitoring_manager - INFO - 🧠 AI Decision for QCAT: Hold position: early in potential move. ROI: +15.5%
+2025-10-30 23:13:51.42
+d530ea3e
+User
+2025-10-30 15:13:51,424 - token_monitoring_manager - INFO - 💰 QCAT: +15.5% ROI ($0.00014620) | MC: $146,214
+2025-10-30 23:13:52.03
+d530ea3e
+User
+2025-10-30 15:13:52,039 - token_monitoring_manager - INFO - 🧠 AI Decision for QCAT: Hold position: early in potential move. ROI: +15.5%
+2025-10-30 23:14:53.61
+d530ea3e
+User
+2025-10-30 15:14:53,615 - token_monitoring_manager - INFO - 💰 QCAT: +15.5% ROI ($0.00014620) | MC: $146,214
+2025-10-30 23:14:54.24
+d530ea3e
+User
+2025-10-30 15:14:54,240 - token_monitoring_manager - INFO - 🧠 AI Decision for QCAT: Hold position: early in potential move. ROI: +15.5%
+2025-10-30 23:17:00.24
+d530ea3e
+User
+2025-10-30 15:17:00,240 - token_monitoring_manager - INFO - 💰 QCAT: +15.5% ROI ($0.00014620) | MC: $146,214
+2025-10-30 23:17:00.89
+d530ea3e
+User
+2025-10-30 15:17:00,891 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: partial 30% for QCAT - Take 30% profits: TP 2/3, prudent risk management. Current ROI: +15.5%
+2025-10-30 23:17:00.89
+d530ea3e
+User
+2025-10-30 15:17:00,892 - token_monitoring_manager - INFO - 💾 Saved state: QCAT tp_signals_count=2
+2025-10-30 23:17:02.02
+d530ea3e
+User
+💰 **IBM Quantum Cat** (QCAT)
+2025-10-30 23:17:02.44
+d530ea3e
+User
+{"timestamp": "2025-10-30T15:17:02.440659", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #2** 🎯\n\n💰 **IBM Quantum Cat** (QCAT)\n📈 **ROI**: +15.5% (1.2x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: ", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1448, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761837422, "text": "🎯 TAKE PROFIT #2 🎯\n\n💰 IBM Quantum Cat (QCAT)\n📈 ROI: +15.5% (1.2x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (30%): Take 30% profits: TP 2/3, prudent risk management. Current ROI: +15.5%\n🔄 Still monitoring for additional opportunities (TP 2/3)\n\n🔗 Contract: EWfsu43KG6EaBiqw8Zs6Dyp5vusFCEQx2sABL8yVpump\n📊 Current MC: $146K\n\n✅ Take partial profits now!", "entities": [{"offset": 265, "length": 44, "type": "code"}]}}}
+2025-10-30 23:17:04.87
+d530ea3e
+User
+2025-10-30 15:17:04,878 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: QCAT - Take 30% profits: TP 2/3, prudent risk management. Current ROI: +15.5% (TP #2/3)
+2025-10-30 23:18:05.53
+d530ea3e
+User
+2025-10-30 15:18:05,530 - token_monitoring_manager - INFO - 💰 QCAT: +15.5% ROI ($0.00014620) | MC: $146,214
+2025-10-30 23:18:06.19
+d530ea3e
+User
+2025-10-30 15:18:06,189 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: partial 40% for QCAT - Take 40% profits: TP 3/3, prudent risk management. Current ROI: +15.5%
+2025-10-30 23:18:06.19
+d530ea3e
+User
+2025-10-30 15:18:06,191 - token_monitoring_manager - INFO - 💾 Saved state: QCAT tp_signals_count=3
+2025-10-30 23:18:07.32
+d530ea3e
+User
+💰 **IBM Quantum Cat** (QCAT)
+2025-10-30 23:18:07.75
+d530ea3e
+User
+{"timestamp": "2025-10-30T15:18:07.756413", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #3** 🎯\n\n💰 **IBM Quantum Cat** (QCAT)\n📈 **ROI**: +15.5% (1.2x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: ", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1449, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761837487, "text": "🎯 TAKE PROFIT #3 🎯\n\n💰 IBM Quantum Cat (QCAT)\n📈 ROI: +15.5% (1.2x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (40%): Take 40% profits: TP 3/3, prudent risk management. Current ROI: +15.5% - Monitoring will stop\n⚠️ FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN\n\n🔗 Contract: EWfsu43KG6EaBiqw8Zs6Dyp5vusFCEQx2sABL8yVpump\n📊 Current MC: $146K\n\n✅ Take partial profits now!", "entities": [{"offset": 290, "length": 44, "type": "code"}]}}}
+2025-10-30 23:18:10.18
+d530ea3e
+User
+2025-10-30 15:18:10,188 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: QCAT - Take 40% profits: TP 3/3, prudent risk management. Current ROI: +15.5% (TP #3/3)
+2025-10-30 23:18:10.19
+d530ea3e
+User
+2025-10-30 15:18:10,190 - token_monitoring_manager - INFO - ✅ MONITORING COMPLETE: QCAT reached max 3 TP signals - stopping monitoring
+2025-10-30 23:18:10.19
+d530ea3e
+User
+2025-10-30 15:18:10,190 - exit_strategy_ai - INFO - 📊 Monitoring complete: QCAT final ROI 15.5% (max 18.7%)
+2025-10-30 23:18:10.19
+d530ea3e
+User
+2025-10-30 15:18:10,196 - buy_signal_ai - INFO - 📚 AI LEARNING: QCAT - 📈 Profitable (Profitable but below target: 15.5% ROI (target is 60%+))
+2025-10-30 23:18:10.21
+d530ea3e
+User
+2025-10-30 15:18:10,213 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for QCAT (MAX_TAKE_PROFITS)
+2025-10-30 23:18:10.21
+d530ea3e
+User
+2025-10-30 15:18:10,213 - passive_learning - INFO - 🎓 Started passive learning for QCAT
+2025-10-30 23:18:10.21
+d530ea3e
+User
+2025-10-30 15:18:10,215 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring QCAT: MAX_TAKE_PROFITS

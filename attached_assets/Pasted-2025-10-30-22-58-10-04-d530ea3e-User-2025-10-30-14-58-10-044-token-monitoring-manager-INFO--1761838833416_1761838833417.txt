@@ -1,0 +1,153 @@
+2025-10-30 22:58:10.04
+d530ea3e
+User
+2025-10-30 14:58:10,044 - token_monitoring_manager - INFO - 💰 LYNX: -10.7% ROI ($0.00023350) | MC: $233,547
+2025-10-30 22:58:59.07
+d530ea3e
+User
+2025-10-30 14:58:59,071 - token_monitoring_manager - INFO - 💰 LYNX: -12.5% ROI ($0.00022860) | MC: $228,674
+2025-10-30 22:58:59.69
+d530ea3e
+User
+2025-10-30 14:58:59,695 - token_monitoring_manager - INFO - 🧠 AI Decision for LYNX: Hold position: early in potential move. ROI: +-12.5%
+2025-10-30 22:59:15.36
+d530ea3e
+User
+2025-10-30 14:59:15,360 - token_monitoring_manager - INFO - 💰 LYNX: -12.5% ROI ($0.00022860) | MC: $228,674
+2025-10-30 22:59:31.40
+d530ea3e
+User
+2025-10-30 14:59:31,406 - token_monitoring_manager - INFO - 💰 LYNX: -10.6% ROI ($0.00023370) | MC: $233,682
+2025-10-30 22:59:47.56
+d530ea3e
+User
+2025-10-30 14:59:47,565 - token_monitoring_manager - INFO - 💰 LYNX: -10.6% ROI ($0.00023370) | MC: $233,682
+2025-10-30 23:00:02.56
+d530ea3e
+User
+2025-10-30 15:00:02,566 - token_tracking_state - INFO - ✅ Active position found: LYNX at -10.6% ROI
+2025-10-30 23:00:02.56
+d530ea3e
+User
+2025-10-30 15:00:02,566 - berlin_hourly_scheduler - INFO - - LYNX: -10.6% ROI
+2025-10-30 23:00:05.14
+d530ea3e
+User
+2025-10-30 15:00:05,145 - token_monitoring_manager - INFO - 💰 LYNX: -11.1% ROI ($0.00023230) | MC: $232,333
+2025-10-30 23:00:05.80
+d530ea3e
+User
+2025-10-30 15:00:05,805 - token_monitoring_manager - INFO - 🧠 AI Decision for LYNX: Hold position: early in potential move. ROI: +-11.1%
+2025-10-30 23:00:21.36
+d530ea3e
+User
+2025-10-30 15:00:21,367 - token_monitoring_manager - INFO - 💰 LYNX: -11.1% ROI ($0.00023230) | MC: $232,333
+2025-10-30 23:00:37.64
+d530ea3e
+User
+2025-10-30 15:00:37,643 - token_monitoring_manager - INFO - 💰 LYNX: -12.4% ROI ($0.00022910) | MC: $229,078
+2025-10-30 23:00:53.70
+d530ea3e
+User
+2025-10-30 15:00:53,703 - token_monitoring_manager - INFO - 💰 LYNX: -12.4% ROI ($0.00022910) | MC: $229,078
+2025-10-30 23:01:10.63
+d530ea3e
+User
+2025-10-30 15:01:10,631 - token_monitoring_manager - INFO - 🧠 AI Decision for LYNX: Hold position: early in potential move. ROI: +-6.4%
+2025-10-30 23:03:20.11
+d530ea3e
+User
+2025-10-30 15:03:20,111 - token_monitoring_manager - INFO - 🧠 AI Decision for LYNX: Hold position: early in potential move. ROI: +-8.1%
+2025-10-30 23:04:25.57
+d530ea3e
+User
+2025-10-30 15:04:25,576 - token_monitoring_manager - INFO - 🧠 AI Decision for LYNX: Hold position: early in potential move. ROI: +1.4%
+2025-10-30 23:05:29.01
+d530ea3e
+User
+2025-10-30 15:05:29,017 - token_monitoring_manager - INFO - 🧠 AI Decision for LYNX: Hold position: early in potential move. ROI: +-9.5%
+2025-10-30 23:06:32.80
+d530ea3e
+User
+2025-10-30 15:06:32,807 - token_monitoring_manager - INFO - 🏆 LYNX: NEW ATH - Price: $0.37500000, MC: $374,963,920
+2025-10-30 23:06:32.80
+d530ea3e
+User
+2025-10-30 15:06:32,807 - token_monitoring_manager - INFO - 💰 LYNX: +143325.3% ROI ($0.37500000) | MC: $374,963,920
+2025-10-30 23:06:33.40
+d530ea3e
+User
+2025-10-30 15:06:33,407 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: partial 33.0% for LYNX - Bootstrap Mode TP 1/3: Baseline threshold +40.0% reached at +143325.3% ROI
+2025-10-30 23:06:33.40
+d530ea3e
+User
+2025-10-30 15:06:33,409 - token_monitoring_manager - INFO - 💾 Saved state: LYNX tp_signals_count=1
+2025-10-30 23:06:34.39
+d530ea3e
+User
+🪙 Iberian Lynx ($LYNX)
+2025-10-30 23:06:34.39
+d530ea3e
+User
+💰 **Iberian Lynx** (LYNX)
+2025-10-30 23:06:34.45
+d530ea3e
+User
+💰 **Iberian Lynx** (LYNX)
+2025-10-30 23:06:34.93
+d530ea3e
+User
+{"timestamp": "2025-10-30T15:06:34.930855", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #1** 🎯\n\n💰 **Iberian Lynx** (LYNX)\n📈 **ROI**: +143325.3% (1434.3x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (33%): Bootstrap Mode TP 1/3: Baseline threshold +40.0% reached at ", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1446, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761836794, "text": "🎯 TAKE PROFIT #1 🎯\n\n💰 Iberian Lynx (LYNX)\n📈 ROI: +143325.3% (1434.3x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (33%): Bootstrap Mode TP 1/3: Baseline threshold +40.0% reached at +143325.3% ROI\n🔄 Still monitoring for additional opportunities (TP 1/3)\n\n🔗 Contract: 7i3NQjXC3ZxHwBnDMdoNX8zaeWJ7LfPq68AomNwmpump\n📊 Current MC: $375.0M\n\n✅ Take partial profits now!", "entities": [{"offset": 273, "length": 44, "type": "code"}]}}}
+2025-10-30 23:06:37.13
+d530ea3e
+User
+2025-10-30 15:06:37,130 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: LYNX - Bootstrap Mode TP 1/3: Baseline threshold +40.0% reached at +143325.3% ROI (TP #1/3)
+2025-10-30 23:06:52.71
+d530ea3e
+User
+2025-10-30 15:06:52,713 - token_monitoring_manager - INFO - 💰 LYNX: +143325.3% ROI ($0.37500000) | MC: $374,963,920
+2025-10-30 23:07:08.77
+d530ea3e
+User
+2025-10-30 15:07:08,777 - token_monitoring_manager - INFO - 💰 LYNX: -11.8% ROI ($0.00023060) | MC: $230,614
+2025-10-30 23:07:09.24
+d530ea3e
+User
+2025-10-30 15:07:09,247 - token_monitoring_manager - ERROR - 🚨 [TRACE] Major drawdown detected: LYNX at -11.8% (peak dump: 99.9%)
+2025-10-30 23:07:09.24
+d530ea3e
+User
+2025-10-30 15:07:09,247 - token_monitoring_manager - ERROR - 🚨 [TRACE] Calling _send_sell_signal for LYNX...
+2025-10-30 23:07:09.55
+d530ea3e
+User
+2025-10-30 15:07:09,551 - token_monitoring_manager - ERROR - 🚨 [TRACE] _send_sell_signal completed for LYNX
+2025-10-30 23:07:09.55
+d530ea3e
+User
+2025-10-30 15:07:09,551 - exit_strategy_ai - INFO - 📊 Sell signal outcome recorded: LYNX due to major_drawdown at -11.8% ROI
+2025-10-30 23:07:09.55
+d530ea3e
+User
+2025-10-30 15:07:09,557 - buy_signal_ai - INFO - 📚 AI LEARNING: LYNX - 📉 Loss (Marginal outcome: -11.8% ROI (too small to learn from))
+2025-10-30 23:07:09.57
+d530ea3e
+User
+2025-10-30 15:07:09,578 - token_monitoring_manager - ERROR - ✅ [TRACE] AI learning recorded for LYNX
+2025-10-30 23:07:09.64
+d530ea3e
+User
+2025-10-30 15:07:09,642 - passive_learning - INFO - 🎓 Started passive learning for LYNX
+2025-10-30 23:07:09.64
+d530ea3e
+User
+2025-10-30 15:07:09,644 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring LYNX: SELL_SIGNAL
+2025-10-30 23:09:18.86
+d530ea3e
+User
+2025-10-30 15:09:18,860 - solana_tracker_discovery - INFO - RE-EVAL Token 3: Iberian Lynx (LYNX) - Age: 21.5h, Market Cap: $230,140, Liquidity: $55,976
+
+2025-10-30 23:12:20.81
+d530ea3e
+User
+2025-10-30 15:12:20,815 - solana_tracker_discovery - INFO - RE-EVAL Token 3: Iberian Lynx (LYNX) - Age: 21.5h, Market Cap: $279,461, Liquidity: $61,726

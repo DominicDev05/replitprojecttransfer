@@ -1,0 +1,57 @@
+2025-10-30 22:27:43.02
+3a163755
+User
+• Passes basic security checks (not a rug pull)
+
+2025-10-30 22:27:49.33
+3a163755
+User
+• Passes basic security checks (not a rug pull)
+2025-10-30 22:30:55.66
+3a163755
+User
+• Passes basic security checks (not a rug pull)
+2025-10-30 22:41:17.65
+d530ea3e
+User
+• Passes basic security checks (not a rug pull)
+2025-10-30 22:41:23.59
+d530ea3e
+User
+• Passes basic security checks (not a rug pull)
+2025-10-30 22:41:28.28
+d530ea3e
+User
+• Passes basic security checks (not a rug pull)
+2025-10-30 22:47:40.56
+d530ea3e
+User
+• Passes basic security checks (not a rug pull)
+2025-10-30 22:47:45.33
+d530ea3e
+User
+• Passes basic security checks (not a rug pull)
+2025-10-30 22:47:48.81
+d530ea3e
+User
+{"timestamp": "2025-10-30T14:47:48.813309", "event": "TELEGRAM_SEND", "token_address": "7i3NQjXC3ZxHwBnDMdoNX8zaeWJ7LfPq68AomNwmpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Iberian Lynx ($LYNX)\n📐 7i3NQjXC3ZxHwBnDMdoNX8zaeWJ7LfPq68AomNwmpump\n\n💎 Market Cap: $261K\n🕙 Created: 21 hours ago\n📈 5min Vol: $19K\n💧 Liquid", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1444, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761835668, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Iberian Lynx ($LYNX)\n📐 7i3NQjXC3ZxHwBnDMdoNX8zaeWJ7LfPq68AomNwmpump\n\n💎 Market Cap: $261K\n🕙 Created: 21 hours ago\n📈 5min Vol: $19K\n💧 Liquidity: $55K\n\n🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (58% confidence)\n\nWhy collecting data on Iberian Lynx:\n• Passes basic security checks (not a rug pull)\n• Has measurable social activity for tracking\n• Will help build historical pattern database\n• Borderline metrics make it perfect for learning\n\nNote: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 58%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 77, "length": 5, "type": "cashtag"}]}}}
+2025-10-30 22:50:59.73
+d530ea3e
+User
+• Passes basic security checks (not a rug pull)
+2025-10-30 23:03:10.16
+d530ea3e
+User
+• Passes basic security checks (not a rug pull)
+2025-10-30 23:03:12.63
+d530ea3e
+User
+{"timestamp": "2025-10-30T15:03:12.636050", "event": "TELEGRAM_SEND", "token_address": "EWfsu43KG6EaBiqw8Zs6Dyp5vusFCEQx2sABL8yVpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 IBM Quantum Cat ($QCAT)\n📐 EWfsu43KG6EaBiqw8Zs6Dyp5vusFCEQx2sABL8yVpump\n\n💎 Market Cap: $127K\n🕙 Created: 7 minutes ago\n📈 5min Vol: $5K\n💧 Liq", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1445, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761836592, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 IBM Quantum Cat ($QCAT)\n📐 EWfsu43KG6EaBiqw8Zs6Dyp5vusFCEQx2sABL8yVpump\n\n💎 Market Cap: $127K\n🕙 Created: 7 minutes ago\n📈 5min Vol: $5K\n💧 Liquidity: $41K\n\n🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (30% confidence)\n\nWhy collecting data on IBM Quantum Cat:\n• Passes basic security checks (not a rug pull)\n• Has measurable social activity for tracking\n• Will help build historical pattern database\n• Borderline metrics make it perfect for learning\n\nNote: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 30%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 80, "length": 5, "type": "cashtag"}]}}}
+2025-10-30 23:12:27.69
+d530ea3e
+User
+• Passes basic security checks (not a rug pull)
+2025-10-30 23:12:33.11
+d530ea3e
+User
+• Passes basic security checks (not a rug pull)

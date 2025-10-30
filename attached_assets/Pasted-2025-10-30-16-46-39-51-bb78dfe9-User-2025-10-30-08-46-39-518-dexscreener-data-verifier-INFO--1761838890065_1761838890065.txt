@@ -1,0 +1,37 @@
+2025-10-30 16:46:39.51
+bb78dfe9
+User
+2025-10-30 08:46:39,518 - dexscreener_data_verifier - INFO - 🔧 Correcting market_cap: $106,616 → $19,556 for French Bitcoin Reserves (81.7% difference)
+
+2025-10-30 18:17:15.08
+bb78dfe9
+User
+>>> TOKEN DATA KEYS: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence', 'security_verification', 'security_verified', 'indicators', 'analysis_available', 'peak_distance_pct', 'h1_change', 'h4_change', 'h24_change', 'social_score', 'tweet_count', 'unique_users', 'avg_engagement', 'engagement_ratio', 'price_slope', 'narrative_match', 'historical_analysis', 'ai_confidence', 'ai_reasoning', 'signal_category', 'confidence_percentage', 'ml_confidence_used', 'bullish_prediction_type', 'super_ai_engine_version', 'confidence_score', 'signal_type', 'risk_level', 'super_ai_result']
+2025-10-30 18:17:15.08
+bb78dfe9
+User
+>>> TOKEN DATA KEYS: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence', 'security_verification', 'security_verified', 'indicators', 'analysis_available', 'peak_distance_pct', 'h1_change', 'h4_change', 'h24_change', 'social_score', 'tweet_count', 'unique_users', 'avg_engagement', 'engagement_ratio', 'price_slope', 'narrative_match', 'historical_analysis', 'ai_confidence', 'ai_reasoning', 'signal_category', 'confidence_percentage', 'ml_confidence_used', 'bullish_prediction_type', 'super_ai_engine_version', 'confidence_score', 'signal_type', 'risk_level', 'super_ai_result']
+2025-10-30 19:17:14.19
+0ff0e607
+User
+2025-10-30 11:17:14,194 - solana_tracker_discovery - INFO - Solana Tracker Discovery initialized with filters: {'min_market_cap': 100000, 'max_market_cap': 400000, 'min_liquidity': 5000, 'min_volume_5m': 3000, 'min_age_minutes': 5, 'max_age_hours': 24, 'max_volume_mc_ratio': 50.0}
+2025-10-30 20:06:50.05
+0ff0e607
+User
+2025-10-30 12:06:50,053 - dexscreener_data_verifier - INFO - 🔧 Correcting market_cap: $138,819 → $57,781 for Pechi Coin (58.4% difference)
+2025-10-30 21:06:34.76
+5c5895b0
+User
+>>> TOKEN DATA KEYS: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence', 'security_verification', 'security_verified', 'indicators', 'analysis_available', 'peak_distance_pct', 'h1_change', 'h4_change', 'h24_change', 'social_score', 'tweet_count', 'unique_users', 'avg_engagement', 'engagement_ratio', 'price_slope', 'narrative_match', 'historical_analysis', 'ai_confidence', 'ai_reasoning', 'signal_category', 'confidence_percentage', 'ml_confidence_used', 'bullish_prediction_type', 'super_ai_engine_version', 'confidence_score', 'signal_type', 'risk_level', 'super_ai_result', 'pattern_analysis']
+2025-10-30 21:20:33.57
+5c5895b0
+User
+2025-10-30 13:20:33,577 - solana_tracker_discovery - INFO - Solana Tracker Discovery initialized with filters: {'min_market_cap': 100000, 'max_market_cap': 400000, 'min_liquidity': 5000, 'min_volume_5m': 3000, 'min_age_minutes': 5, 'max_age_hours': 24, 'max_volume_mc_ratio': 50.0}
+2025-10-30 23:06:34.39
+d530ea3e
+User
+>>> TOKEN DATA KEYS: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence', 'security_verification', 'security_verified', 'indicators', 'analysis_available', 'peak_distance_pct', 'h1_change', 'h4_change', 'h24_change', 'social_score', 'tweet_count', 'unique_users', 'avg_engagement', 'engagement_ratio', 'price_slope', 'narrative_match', 'historical_analysis', 'ai_confidence', 'ai_reasoning', 'signal_category', 'confidence_percentage', 'ml_confidence_used', 'bullish_prediction_type', 'super_ai_engine_version', 'confidence_score', 'signal_type', 'risk_level', 'super_ai_result']
+2025-10-30 23:06:34.39
+d530ea3e
+User
+>>> TOKEN DATA KEYS: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence', 'security_verification', 'security_verified', 'indicators', 'analysis_available', 'peak_distance_pct', 'h1_change', 'h4_change', 'h24_change', 'social_score', 'tweet_count', 'unique_users', 'avg_engagement', 'engagement_ratio', 'price_slope', 'narrative_match', 'historical_analysis', 'ai_confidence', 'ai_reasoning', 'signal_category', 'confidence_percentage', 'ml_confidence_used', 'bullish_prediction_type', 'super_ai_engine_version', 'confidence_score', 'signal_type', 'risk_level', 'super_ai_result']
