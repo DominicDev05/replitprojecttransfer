@@ -1,0 +1,64 @@
+2025-10-30 13:06:26.59
+0ff0e607
+User
+2025-10-30 12:06:26,595 - token_monitoring_manager - INFO - 💰 MOONPIG: +28.1% ROI ($0.00015590) | MC: $155,989
+2025-10-30 13:06:27.28
+0ff0e607
+User
+2025-10-30 12:06:27,284 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: partial 15% for MOONPIG - Take 15% profits: TP 1/3, prudent risk management. Current ROI: +28.1%
+2025-10-30 13:06:27.28
+0ff0e607
+User
+2025-10-30 12:06:27,285 - token_monitoring_manager - INFO - 💾 Saved state: MOONPIG tp_signals_count=1
+2025-10-30 13:06:27.28
+0ff0e607
+User
+2025-10-30 12:06:27,287 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: MOONPIG - Take 15% profits: TP 1/3, prudent risk management. Current ROI: +28.1% (TP #1/3)
+2025-10-30 13:06:57.83
+0ff0e607
+User
+2025-10-30 12:06:57,838 - token_monitoring_manager - INFO - 💰 MOONPIG: +28.1% ROI ($0.00015590) | MC: $155,989
+2025-10-30 13:07:28.87
+0ff0e607
+User
+2025-10-30 12:07:28,871 - token_monitoring_manager - INFO - 💰 MOONPIG: +28.1% ROI ($0.00015590) | MC: $155,989
+2025-10-30 13:07:29.53
+0ff0e607
+User
+2025-10-30 12:07:29,531 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: partial 30% for MOONPIG - Take 30% profits: TP 2/3, prudent risk management. Current ROI: +28.1%
+2025-10-30 13:07:29.53
+0ff0e607
+User
+2025-10-30 12:07:29,533 - token_monitoring_manager - INFO - 💾 Saved state: MOONPIG tp_signals_count=2
+2025-10-30 13:07:29.53
+0ff0e607
+User
+2025-10-30 12:07:29,534 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: MOONPIG - Take 30% profits: TP 2/3, prudent risk management. Current ROI: +28.1% (TP #2/3)
+2025-10-30 13:08:00.41
+0ff0e607
+User
+2025-10-30 12:08:00,418 - token_monitoring_manager - INFO - 💰 MOONPIG: +28.1% ROI ($0.00015590) | MC: $155,989
+2025-10-30 13:08:31.44
+0ff0e607
+User
+2025-10-30 12:08:31,440 - token_monitoring_manager - INFO - 💰 MOONPIG: +28.1% ROI ($0.00015590) | MC: $155,989
+2025-10-30 13:08:32.09
+0ff0e607
+User
+2025-10-30 12:08:32,093 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: partial 40% for MOONPIG - Take 40% profits: TP 3/3, 💼 MOON BAG: Consider keeping remainder for potential moonshot. Current ROI: +28.1%
+2025-10-30 13:08:32.09
+0ff0e607
+User
+2025-10-30 12:08:32,098 - token_monitoring_manager - INFO - 💾 Saved state: MOONPIG tp_signals_count=3
+2025-10-30 13:08:32.09
+0ff0e607
+User
+2025-10-30 12:08:32,099 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: MOONPIG - Take 40% profits: TP 3/3, 💼 MOON BAG: Consider keeping remainder for potential moonshot. Current ROI: +28.1% (TP #3/3)
+2025-10-30 13:08:32.10
+0ff0e607
+User
+2025-10-30 12:08:32,102 - token_monitoring_manager - INFO - ✅ MONITORING COMPLETE: MOONPIG reached max 3 TP signals - stopping monitoring
+2025-10-30 13:08:32.10
+0ff0e607
+User
+2025-10-30 12:08:32,103 - exit_strategy_ai - INFO - 📊 Monitoring complete: MOONPIG final ROI 28.1% (max 29.4%)
