@@ -31,43 +31,72 @@ def check_signal_already_sent(token_address: str, signal_type: str, session_id: 
     Check if a signal was already sent for this token (survives restarts).
     Returns True if duplicate, False if safe to send.
     
+    🔥 CRITICAL FIX: Handles stale database connections with session refresh + retry.
     FAIL-CLOSED: On database errors, returns True (blocks signal) to prevent duplicates.
     SESSION + HISTORICAL AWARE: Checks both current session AND all historical sessions.
     """
-    try:
-        from models import app, db, SignalHistory
-        with app.app_context():
-            # Fast path: Check current session first
-            if session_id:
-                session_signal = SignalHistory.query.filter_by(
+    import psycopg2
+    from sqlalchemy.exc import InterfaceError, OperationalError
+    
+    max_retries = 2
+    for attempt in range(max_retries):
+        try:
+            from models import app, db, SignalHistory
+            with app.app_context():
+                # 🔥 CRITICAL: Refresh session on retry attempts (handles stale connections)
+                if attempt > 0:
+                    try:
+                        db.session.rollback()  # Clear any bad state
+                        db.session.remove()  # Remove stale session
+                        logger.info(f"🔄 [DATABASE RETRY] Attempt {attempt + 1}/{max_retries} for signal check")
+                    except Exception as refresh_error:
+                        logger.warning(f"⚠️ Session refresh error: {refresh_error}")
+                
+                # Fast path: Check current session first
+                if session_id:
+                    session_signal = SignalHistory.query.filter_by(
+                        token_address=token_address,
+                        signal_type=signal_type,
+                        monitoring_session_id=session_id
+                    ).first()
+                    
+                    if session_signal:
+                        time_since = (datetime.utcnow() - session_signal.signal_timestamp).total_seconds()
+                        logger.warning(f"🚫 DUPLICATE BLOCKED (CURRENT SESSION): {signal_type} for {token_address[:8]}... sent {time_since:.0f}s ago")
+                        return True
+                
+                # Safety net: Check ALL historical sessions
+                any_signal = SignalHistory.query.filter_by(
                     token_address=token_address,
-                    signal_type=signal_type,
-                    monitoring_session_id=session_id
+                    signal_type=signal_type
                 ).first()
                 
-                if session_signal:
-                    time_since = (datetime.utcnow() - session_signal.signal_timestamp).total_seconds()
-                    logger.warning(f"🚫 DUPLICATE BLOCKED (CURRENT SESSION): {signal_type} for {token_address[:8]}... sent {time_since:.0f}s ago")
+                if any_signal:
+                    time_since = (datetime.utcnow() - any_signal.signal_timestamp).total_seconds()
+                    session_info = f" (session: {any_signal.monitoring_session_id[:8]}...)" if any_signal.monitoring_session_id else ""
+                    logger.warning(f"🚫 DUPLICATE BLOCKED (HISTORICAL): {signal_type} for {token_address[:8]}... sent {time_since:.0f}s ago{session_info}")
                     return True
-            
-            # Safety net: Check ALL historical sessions
-            any_signal = SignalHistory.query.filter_by(
-                token_address=token_address,
-                signal_type=signal_type
-            ).first()
-            
-            if any_signal:
-                time_since = (datetime.utcnow() - any_signal.signal_timestamp).total_seconds()
-                session_info = f" (session: {any_signal.monitoring_session_id[:8]}...)" if any_signal.monitoring_session_id else ""
-                logger.warning(f"🚫 DUPLICATE BLOCKED (HISTORICAL): {signal_type} for {token_address[:8]}... sent {time_since:.0f}s ago{session_info}")
+                
+                return False
+                
+        except (InterfaceError, OperationalError, psycopg2.InterfaceError) as db_error:
+            logger.error(f"❌ Database connection error (attempt {attempt + 1}/{max_retries}): {db_error}", exc_info=True)
+            if attempt < max_retries - 1:
+                time.sleep(0.5)  # Brief delay before retry
+                continue
+            else:
+                # FAIL-CLOSED after all retries: Block signal to prevent duplicates
+                logger.error(f"🚨 FAIL-CLOSED: Blocking {signal_type} for {token_address[:8]}... after {max_retries} failed attempts")
                 return True
-            
-            return False
-    except Exception as e:
-        logger.error(f"❌ Error checking signal history: {e}")
-        # FAIL-CLOSED: On database error, block signal to prevent duplicates
-        logger.warning(f"⚠️ FAIL-CLOSED: Blocking {signal_type} for {token_address[:8]}... due to DB error")
-        return True
+                
+        except Exception as e:
+            logger.error(f"❌ Error checking signal history: {e}", exc_info=True)
+            # FAIL-CLOSED: On non-connection errors, block signal to prevent duplicates
+            logger.warning(f"⚠️ FAIL-CLOSED: Blocking {signal_type} for {token_address[:8]}... due to error")
+            return True
+    
+    # Should never reach here, but fail-closed just in case
+    return True
 
 def check_monitoring_should_stop(token_address: str, session_id: str = None, session_start_time: datetime = None) -> tuple:
     """
@@ -153,6 +182,9 @@ def record_signal_sent(token_address: str, token_name: str, token_symbol: str,
         "market_cap": market_cap
     }
     
+    import psycopg2
+    from sqlalchemy.exc import InterfaceError, OperationalError
+    
     max_retries = 3
     last_error = None
     
@@ -160,6 +192,15 @@ def record_signal_sent(token_address: str, token_name: str, token_symbol: str,
         try:
             from models import app, db, SignalHistory
             with app.app_context():
+                # 🔥 CRITICAL: Refresh session on retry attempts (handles stale connections)
+                if attempt > 0:
+                    try:
+                        db.session.rollback()  # Clear any bad state
+                        db.session.remove()  # Remove stale session
+                        logger.info(f"🔄 [DATABASE RETRY] Attempt {attempt + 1}/{max_retries} for record_signal_sent")
+                    except Exception as refresh_error:
+                        logger.warning(f"⚠️ Session refresh error: {refresh_error}")
+                
                 # SESSION-AWARE TP COUNT: Only count TP signals from current session
                 base_filters = [
                     SignalHistory.token_address == token_address,
@@ -219,10 +260,26 @@ def record_signal_sent(token_address: str, token_name: str, token_symbol: str,
                 
                 return True  # Success
                 
+        except (InterfaceError, OperationalError, psycopg2.InterfaceError) as db_error:
+            last_error = db_error
+            logger.error(f"❌ Database connection error (attempt {attempt + 1}/{max_retries}): {db_error}", exc_info=True)
+            log_database_operation(token_address, signal_type, f"ATTEMPT_{attempt+1}", False, error=str(db_error))
+            
+            try:
+                db.session.rollback()
+            except:
+                pass
+            
+            if attempt < max_retries - 1:
+                time.sleep(0.5 * (attempt + 1))  # Exponential backoff
+                
         except Exception as e:
             last_error = e
-            db.session.rollback()
-            logger.error(f"❌ record_signal_sent attempt {attempt + 1}/{max_retries} failed: {e}")
+            try:
+                db.session.rollback()
+            except:
+                pass
+            logger.error(f"❌ record_signal_sent attempt {attempt + 1}/{max_retries} failed: {e}", exc_info=True)
             log_database_operation(token_address, signal_type, f"ATTEMPT_{attempt+1}", False, error=str(e))
             
             if attempt < max_retries - 1:

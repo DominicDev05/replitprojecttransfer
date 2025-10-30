@@ -265,15 +265,31 @@ def _update_token_performance(token_address: str) -> None:
     
     CRITICAL: This function is called from OUTSIDE the exit write transaction
     to avoid nested app.app_context() and session conflicts.
+    🔥 CRITICAL FIX: Adds retry logic with session refresh to handle stale connections.
     """
+    import psycopg2
     from sqlalchemy import text
+    from sqlalchemy.exc import InterfaceError, OperationalError
     from production_logger import prod_log
     
-    # 🔥 WRAP IN APP CONTEXT: Called from OUTSIDE the exit write transaction
-    with app.app_context():
-        try:
-            logger.error(f"📊 [TRACE] _update_token_performance CALLED for {token_address}")
-            logger.info(f"📊 [TOKEN PERFORMANCE] Starting auto-update for {token_address}")
+    max_retries = 3
+    last_error = None
+    
+    for attempt in range(max_retries):
+        # 🔥 WRAP IN APP CONTEXT: Called from OUTSIDE the exit write transaction
+        with app.app_context():
+            try:
+                # 🔥 CRITICAL: Refresh session on retry attempts (handles stale connections)
+                if attempt > 0:
+                    try:
+                        db.session.rollback()  # Clear any bad state
+                        db.session.remove()  # Remove stale session
+                        logger.info(f"🔄 [DATABASE RETRY] Attempt {attempt + 1}/{max_retries} for token_performance update")
+                    except Exception as refresh_error:
+                        logger.warning(f"⚠️ Session refresh error: {refresh_error}")
+                
+                logger.error(f"📊 [TRACE] _update_token_performance CALLED for {token_address}")
+                logger.info(f"📊 [TOKEN PERFORMANCE] Starting auto-update for {token_address}")
             
             # Get all exits for this token
             exits_query = text("""
@@ -472,29 +488,58 @@ def _update_token_performance(token_address: str) -> None:
             logger.info(f"✅ [TOKEN PERFORMANCE] Successfully committed performance data for {token_name}")
             
             # Alert production logger on success
-            prod_log.info(
-                event_type='token_performance_updated',
-                message=f"token_performance updated for {token_name}",
-                token_address=token_address,
-                token_name=token_name,
-                details={
-                    'total_roi_pct': total_roi_pct,
-                    'max_roi_pct': max_roi_pct,
-                    'outcome_category': outcome_category,
-                    'num_exits': len(exits)
-                }
-            )
-            
-        except Exception as e:
-            logger.error(f"🔥 [TOKEN PERFORMANCE] Exception during update: {e}", exc_info=True)
-            prod_log.error(
-                event_type='token_performance_exception',
-                message=f"Exception in token_performance update for {token_address}",
-                token_address=token_address,
-                details={'error_type': type(e).__name__, 'error': str(e)}
-            )
-            # Re-raise to be caught by outer handler
-            raise
+                prod_log.info(
+                    event_type='token_performance_updated',
+                    message=f"token_performance updated for {token_name}",
+                    token_address=token_address,
+                    token_name=token_name,
+                    details={
+                        'total_roi_pct': total_roi_pct,
+                        'max_roi_pct': max_roi_pct,
+                        'outcome_category': outcome_category,
+                        'num_exits': len(exits)
+                    }
+                )
+                
+                # Success - exit retry loop
+                return
+                
+            except (InterfaceError, OperationalError, psycopg2.InterfaceError) as db_error:
+                last_error = db_error
+                logger.error(f"❌ Database connection error (attempt {attempt + 1}/{max_retries}): {db_error}", exc_info=True)
+                
+                try:
+                    db.session.rollback()
+                except:
+                    pass
+                
+                if attempt < max_retries - 1:
+                    time.sleep(0.5 * (attempt + 1))  # Exponential backoff
+                    continue  # Retry
+                    
+            except Exception as e:
+                last_error = e
+                logger.error(f"🔥 [TOKEN PERFORMANCE] Exception during update (attempt {attempt + 1}/{max_retries}): {e}", exc_info=True)
+                
+                try:
+                    db.session.rollback()
+                except:
+                    pass
+                
+                if attempt < max_retries - 1:
+                    time.sleep(0.5 * (attempt + 1))  # Exponential backoff
+                    continue  # Retry
+    
+    # All retries failed
+    logger.error(f"🚨 [TOKEN PERFORMANCE] All {max_retries} retry attempts failed for {token_address}")
+    prod_log.error(
+        event_type='token_performance_failed',
+        message=f"token_performance update failed after {max_retries} attempts",
+        token_address=token_address,
+        details={'error_type': type(last_error).__name__, 'error': str(last_error)}
+    )
+    # Don't raise - log error but allow program to continue
+    logger.warning(f"⚠️ [TOKEN PERFORMANCE] Continuing despite failure - data loss for {token_address}")
 
 def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: float, 
                              entry_signal_type: str = "UNKNOWN", hours_held: Optional[float] = None,
