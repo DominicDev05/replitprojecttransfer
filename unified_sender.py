@@ -546,6 +546,7 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
     token_address = token_data.get('address', '')
     
     # 🔥 ENHANCED LOGGING: Log attempt with full details
+    logger.error(f"🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for {token_name}")
     logger.info(f"💾 [DATABASE EXIT WRITE ATTEMPT] Token: {token_name}, Type: {exit_type}, ROI: {roi_percent:.1f}%")
     logger.info(f"💾 [DATABASE EXIT DATA] Address: {token_address}, Max ROI: {max_roi:.1f if max_roi is not None else 'N/A'}%, Hours: {hours_held:.1f if hours_held is not None else 'N/A'}h")
     logger.info(f"💾 [DATABASE EXIT REASONING] AI Reasoning: {ai_reasoning[:100] if ai_reasoning else 'N/A'}...")
@@ -662,11 +663,12 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
     
     # 🔥 CRITICAL FIX: Update token_performance AFTER exit write completes
     # This prevents nested app.app_context() and session conflicts
+    logger.error(f"🔍 [TRACE] exit_write_success = {exit_write_success}")
     if exit_write_success:
         try:
-            logger.error(f"📊 [TRACE] Calling _update_token_performance AFTER exit write for {token_name}")
+            logger.error(f"🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for {token_name}")
             _update_token_performance(token_address)
-            logger.error(f"✅ [TRACE] _update_token_performance completed for {token_name}")
+            logger.error(f"✅✅✅ [CRITICAL TRACE] _update_token_performance COMPLETED for {token_name}")
         except Exception as perf_error:
             # 🔥 CRITICAL: Log full stack trace to diagnose token_performance failures
             logger.error(f"🔥 [TOKEN PERFORMANCE] Auto-update failed: {perf_error}", exc_info=True)
@@ -1330,10 +1332,13 @@ class TelegramSignalService:
                 self._mark_as_sent(token_data, "take_profit", level, metadata)
                 
                 # 🔥 DATABASE PERSISTENCE: Record exit to PostgreSQL for AI learning
+                logger.error(f"🔍 [TRACE] About to call _record_exit_to_database for {token_name}")
                 entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
                 hours_held = token_data.get('hours_held', None)
                 max_roi = token_data.get('max_roi', roi_percent)
-                _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi, pattern_analysis, ai_reasoning=reason)
+                logger.error(f"🔍 [TRACE] Calling _record_exit_to_database(exit_type='TP_{level}', roi={roi_percent:.1f}%, hours={hours_held})")
+                db_write_success = _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi, pattern_analysis, ai_reasoning=reason)
+                logger.error(f"🔍 [TRACE] _record_exit_to_database returned: {db_write_success}")
                 
                 # 🔥 FIX: Update tp_count in SignalHistory for accurate TP numbering
                 try:
