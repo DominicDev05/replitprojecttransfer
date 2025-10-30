@@ -1,0 +1,53 @@
+2025-10-30 01:58:38.94
+104bdb1b
+User
+2025-10-29 17:58:38,941 - buy_signal_ai - INFO - 📚 AI LEARNING: Orb - 📈 Profitable (Profitable but below target: 43.8% ROI (target is 60%+))
+
+2025-10-30 12:09:06.62
+bb78dfe9
+User
+2025-10-30 04:09:06,626 - buy_signal_ai - INFO - 📚 AI LEARNING: KITKATWIF - 📈 Profitable (Profitable but below target: 11.2% ROI (target is 60%+))
+2025-10-30 12:56:23.69
+bb78dfe9
+User
+2025-10-30 04:56:23,699 - buy_signal_ai - INFO - 📚 AI LEARNING: TFIA - 📈 Profitable (Profitable but below target: 12.0% ROI (target is 60%+))
+2025-10-30 13:04:10.03
+bb78dfe9
+User
+2025-10-30 05:04:10,036 - buy_signal_ai - INFO - 📚 AI LEARNING: FENT - 📈 Profitable (Profitable but below target: 13.4% ROI (target is 60%+))
+2025-10-30 14:23:47.15
+bb78dfe9
+User
+2025-10-30 06:23:47,152 - buy_signal_ai - INFO - 📚 AI LEARNING: Milkers - 📈 Profitable (Profitable but below target: 32.1% ROI (target is 60%+))
+2025-10-30 15:37:10.31
+bb78dfe9
+User
+2025-10-30 07:37:10,316 - buy_signal_ai - INFO - 📚 AI LEARNING: QIKO - 📈 Profitable (Profitable but below target: 10.5% ROI (target is 60%+))
+2025-10-30 15:49:13.58
+bb78dfe9
+User
+2025-10-30 07:49:13,585 - buy_signal_ai - INFO - 📚 AI LEARNING: 235 - 📈 Profitable (Profitable but below target: 30.2% ROI (target is 60%+))
+2025-10-30 17:14:49.00
+bb78dfe9
+User
+2025-10-30 09:14:49,004 - buy_signal_ai - INFO - 📚 AI LEARNING: KitKat - 📈 Profitable (Profitable but below target: 18.5% ROI (target is 60%+))
+2025-10-30 18:24:31.37
+bb78dfe9
+User
+2025-10-30 10:24:31,376 - buy_signal_ai - INFO - 📚 AI LEARNING: AINET - 📈 Profitable (Profitable but below target: 10.2% ROI (target is 60%+))
+2025-10-30 20:08:32.10
+0ff0e607
+User
+2025-10-30 12:08:32,108 - buy_signal_ai - INFO - 📚 AI LEARNING: MOONPIG - 📈 Profitable (Profitable but below target: 28.1% ROI (target is 60%+))
+2025-10-30 21:06:36.75
+5c5895b0
+User
+2025-10-30 13:06:36,754 - buy_signal_ai - INFO - 📚 AI LEARNING: GM - 📈 Profitable (Profitable but below target: 41.2% ROI (target is 60%+))
+2025-10-30 21:58:24.37
+3a163755
+User
+2025-10-30 13:58:24,374 - buy_signal_ai - INFO - 📚 AI LEARNING: VERIX402 - 📈 Profitable (Profitable but below target: 56.4% ROI (target is 60%+))
+2025-10-30 23:18:10.19
+d530ea3e
+User
+2025-10-30 15:18:10,196 - buy_signal_ai - INFO - 📚 AI LEARNING: QCAT - 📈 Profitable (Profitable but below target: 15.5% ROI (target is 60%+))

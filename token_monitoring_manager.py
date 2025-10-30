@@ -488,11 +488,26 @@ class TokenMonitor:
             data = await dex_verifier.get_token_data_async(self.state.address)
             
             if not data or 'price' not in data:
+                # Data validation failed or API error - keep using last known good data
+                logger.warning(f"⚠️ {self.state.symbol}: No valid data from DexScreener, using last known values")
                 return False
             
             new_price = float(data.get('price', 0))
             if new_price <= 0:
                 return False
+            
+            # 🚨 PRICE SPIKE DETECTION: Reject impossible price changes
+            if self.state.current_price > 0:  # Only check if we have previous price
+                price_change_pct = ((new_price - self.state.current_price) / self.state.current_price) * 100
+                
+                # Flag 500%+ changes in one poll cycle (typically 15 seconds)
+                if abs(price_change_pct) > 500:
+                    logger.error(f"🚨 SUSPICIOUS PRICE SPIKE DETECTED for {self.state.symbol}!")
+                    logger.error(f"   Old: ${self.state.current_price:.8f} → New: ${new_price:.8f} ({price_change_pct:+.1f}%)")
+                    logger.error(f"   REJECTING THIS DATA READING - likely API glitch or FDV contamination")
+                    
+                    # Skip this reading, use last known good price
+                    return False
             
             # Update price tracking
             price_increased = self.state.update_price(new_price)
@@ -581,14 +596,32 @@ class TokenMonitor:
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
             
-            # 🚨 CRITICAL RUG DETECTION: Check for liquidity removal (rug pull)
+            # 🚨 CRITICAL RUG DETECTION: ALWAYS check first (even after 3 TPs)
             await self._check_rug_detection()
             
             # If RUG was detected and SELL sent, stop immediately
             if "SELL" in self.state.signals_sent or self.state.status == MonitoringStatus.STOPPED:
                 return
             
-            # Check sell signal conditions FIRST (higher priority than TP)
+            # 🔥 EXTENDED PASSIVE RUG MONITORING: After 3 TPs, ONLY rug detection (no other signals)
+            # This prevents the QCAT scenario where rug happened after 3 TPs were sent
+            if self.state.tp_signals_count >= 3:
+                # Already hit 3 TPs - extended rug monitoring mode (rugs only, no TP/SELL)
+                # Continue monitoring for rugs for 2 more hours, then stop
+                time_since_last_tp = time.time() - self.state.last_signal_time
+                extended_monitoring_hours = 2.0  # 2 hours of rug protection after 3 TPs
+                
+                if time_since_last_tp > (extended_monitoring_hours * 3600):
+                    logger.info(f"⏰ {self.state.symbol}: Extended rug monitoring complete ({extended_monitoring_hours}h after 3 TPs)")
+                    await self.stop_monitoring(StopReason.MAX_TAKE_PROFITS)
+                    return
+                else:
+                    # Still in extended rug monitoring period - skip TP and regular SELL checks
+                    remaining_minutes = ((extended_monitoring_hours * 3600) - time_since_last_tp) / 60
+                    logger.debug(f"🛡️ {self.state.symbol}: Extended rug monitoring active ({remaining_minutes:.0f}min remaining, rugs ONLY)")
+                    return  # Skip TP and regular SELL checks, but rug detection already ran above
+            
+            # Normal monitoring: Check sell signal conditions FIRST (higher priority than TP)
             await self._check_sell_signals()
             
             # If SELL was just sent, don't check TP

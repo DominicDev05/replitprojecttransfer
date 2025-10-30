@@ -1,0 +1,107 @@
+Perfect — here’s a clean, optimized DB architecture for your bot with minimal disruption and full AI learning enabled. I’ll show tables, views, and data flow.
+
+🗂 Simplified DB Architecture
+[discovered_tokens]        [signal_history]
+      |                         |
+      |                         |
+      v                         v
+[exit_signals] <—————— Pattern tables populated here
+      |                 |  
+      |                 |
+      v                 v
+[entry_chart_patterns]  [exit_chart_patterns]
+      |
+      v
+  AI Learning Engine
+      |
+      v
+Dynamic Performance View
+(token_performance_view)
+
+1️⃣ Tables We Keep
+Table	Purpose	Notes
+discovered_tokens	Token discovery metadata	Keep as-is, no duplication of exits
+signal_history	Signal uniqueness & session tracking	Only stores signal + session, no entry/exit metrics duplication
+exit_signals	Canonical source of truth for entries & exits	AI reads all learning columns here
+hourly_statistics	Hourly pipeline metrics	Feed into daily aggregates
+processing_stats	Daily aggregates	Ensure it’s populated at EOD
+telegram_audit_log	Audit Telegram messages	Keep for delivery tracking
+production_logs	Debugging	Optional retention policy for old logs
+2️⃣ Tables That Become Views / Derived
+Name	Purpose	Notes
+token_performance_view	Dynamic performance summary	Generates per-token ROI & exits from exit_signals dynamically; handles unlimited exits; prevents corruption
+Optional: combined_exit_ai_view	AI can query one table	Join exit_signals + exit_chart_patterns + entry_chart_patterns for easy learning
+3️⃣ Tables We Must Populate for AI
+Table	Purpose	Action Needed
+entry_chart_patterns	Entry pattern learning	Populate on every BUY signal
+exit_chart_patterns	Exit pattern learning	Populate on every EXIT signal; include roi_after_exit_1h/24h via background job
+token_rejections	Rejection analytics	Populate for better filter learning (optional but useful)
+4️⃣ Dynamic Performance View Example
+CREATE VIEW token_performance_view AS
+SELECT token_address,
+       token_name,
+       token_symbol,
+       MIN(entry_timestamp) AS first_entry,
+       MAX(exit_timestamp) AS last_exit,
+       SUM(exit_roi_pct) AS total_roi_pct,
+       MAX(max_roi_pct) AS peak_roi_pct,
+       ARRAY_AGG(JSON_BUILD_OBJECT(
+           'timestamp', exit_timestamp,
+           'price', exit_price,
+           'roi', exit_roi_pct,
+           'type', exit_type,
+           'percent_sold', exit_percent
+       ) ORDER BY exit_timestamp) AS exits,
+       CASE
+           WHEN SUM(exit_roi_pct) > 0 THEN 'WIN'
+           ELSE 'LOSS'
+       END AS outcome_category
+FROM exit_signals
+GROUP BY token_address, token_name, token_symbol;
+
+
+✅ Always consistent
+
+✅ No corruption risk
+
+✅ Unlimited exits
+
+✅ Quick AI analysis
+
+5️⃣ Data Flow for AI Learning
+
+Signal generation → fills exit_signals
+
+Pattern extraction → fills entry_chart_patterns and exit_chart_patterns
+
+Post-exit update job → updates roi_after_exit_1h/24h in exit_chart_patterns
+
+AI Engine → queries exit_signals + patterns (or combined view)
+
+Performance analytics → token_performance_view dynamically calculated
+
+6️⃣ Validation & Sanity Layer
+
+Before writing any data, apply:
+
+Market cap > 0
+
+ROI ≥ -100%
+
+Liquidity ≥ 0
+
+Log warning if ROI > 1000% or market cap > $1B
+
+Optionally, trigger DB constraints for additional safety.
+
+✅ Summary of Improvements
+
+Single source of truth for all entry/exit data → exit_signals
+
+token_performance no longer stores redundant corrupted data → replaced by view
+
+Entry & exit pattern tables populated → AI can now learn
+
+Post-exit ROI automatically updated → correct AI validation
+
+Minimal disruption to existing bot code (just change token_performance queries to view + add pattern insertions + validation)

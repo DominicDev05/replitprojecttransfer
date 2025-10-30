@@ -1,0 +1,49 @@
+2025-10-30 23:03:15.75
+d530ea3e
+User
+2025-10-30 15:03:15,759 - token_monitoring_manager - INFO - 🔍 Started monitoring QCAT (EWfsu43K...)
+
+2025-10-30 23:03:15.75
+d530ea3e
+User
+2025-10-30 15:03:15,759 - token_monitoring_manager - INFO - 🎯 Started monitoring QCAT with 3 TP levels
+2025-10-30 23:17:00.89
+d530ea3e
+User
+2025-10-30 15:17:00,891 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: partial 30% for QCAT - Take 30% profits: TP 2/3, prudent risk management. Current ROI: +15.5%
+2025-10-30 23:17:00.89
+d530ea3e
+User
+2025-10-30 15:17:00,892 - token_monitoring_manager - INFO - 💾 Saved state: QCAT tp_signals_count=2
+2025-10-30 23:17:04.87
+d530ea3e
+User
+2025-10-30 15:17:04,878 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: QCAT - Take 30% profits: TP 2/3, prudent risk management. Current ROI: +15.5% (TP #2/3)
+2025-10-30 23:18:06.19
+d530ea3e
+User
+2025-10-30 15:18:06,189 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: partial 40% for QCAT - Take 40% profits: TP 3/3, prudent risk management. Current ROI: +15.5%
+2025-10-30 23:18:06.19
+d530ea3e
+User
+2025-10-30 15:18:06,191 - token_monitoring_manager - INFO - 💾 Saved state: QCAT tp_signals_count=3
+2025-10-30 23:18:10.18
+d530ea3e
+User
+2025-10-30 15:18:10,188 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: QCAT - Take 40% profits: TP 3/3, prudent risk management. Current ROI: +15.5% (TP #3/3)
+2025-10-30 23:18:10.19
+d530ea3e
+User
+2025-10-30 15:18:10,190 - token_monitoring_manager - INFO - ✅ MONITORING COMPLETE: QCAT reached max 3 TP signals - stopping monitoring
+2025-10-30 23:18:10.19
+d530ea3e
+User
+2025-10-30 15:18:10,190 - exit_strategy_ai - INFO - 📊 Monitoring complete: QCAT final ROI 15.5% (max 18.7%)
+2025-10-30 23:18:10.19
+d530ea3e
+User
+2025-10-30 15:18:10,196 - buy_signal_ai - INFO - 📚 AI LEARNING: QCAT - 📈 Profitable (Profitable but below target: 15.5% ROI (target is 60%+))
+2025-10-30 23:18:10.21
+d530ea3e
+User
+2025-10-30 15:18:10,213 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for QCAT (MAX_TAKE_PROFITS)

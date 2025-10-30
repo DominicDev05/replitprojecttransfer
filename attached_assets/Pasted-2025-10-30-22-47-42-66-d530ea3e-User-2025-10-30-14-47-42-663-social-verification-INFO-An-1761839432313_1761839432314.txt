@@ -1,0 +1,153 @@
+2025-10-30 22:47:42.66
+d530ea3e
+User
+2025-10-30 14:47:42,663 - social_verification - INFO - 🐦 Analyzing social activity for Iberian Lynx (LYNX)
+
+2025-10-30 22:47:42.66
+d530ea3e
+User
+2025-10-30 14:47:42,663 - social_verification - INFO - 🔍 TweetScout search strategies for Iberian Lynx: ['Iberian Lynx', 'LYNX', '$LYNX']
+2025-10-30 22:47:43.48
+d530ea3e
+User
+2025-10-30 14:47:43,484 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='LYNX'
+2025-10-30 22:47:43.66
+d530ea3e
+User
+2025-10-30 14:47:43,663 - social_verification - WARNING - TweetScout API error 403 for 'LYNX' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-10-30 22:47:43.66
+d530ea3e
+User
+2025-10-30 14:47:43,664 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='LYNX'
+2025-10-30 22:47:43.85
+d530ea3e
+User
+2025-10-30 14:47:43,852 - social_verification - WARNING - TweetScout API error 403 for 'LYNX' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-10-30 22:47:43.85
+d530ea3e
+User
+2025-10-30 14:47:43,853 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='LYNX'
+2025-10-30 22:47:44.08
+d530ea3e
+User
+2025-10-30 14:47:44,084 - social_verification - WARNING - TweetScout API error 403 for 'LYNX' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-10-30 22:47:44.08
+d530ea3e
+User
+2025-10-30 14:47:44,085 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='LYNX'
+2025-10-30 22:47:44.25
+d530ea3e
+User
+2025-10-30 14:47:44,253 - social_verification - WARNING - TweetScout API error 404 for 'LYNX' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-10-30 22:47:44.25
+d530ea3e
+User
+2025-10-30 14:47:44,254 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='$LYNX'
+2025-10-30 22:47:44.43
+d530ea3e
+User
+2025-10-30 14:47:44,436 - social_verification - WARNING - TweetScout API error 403 for '$LYNX' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-10-30 22:47:44.43
+d530ea3e
+User
+2025-10-30 14:47:44,437 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='$LYNX'
+2025-10-30 22:47:44.62
+d530ea3e
+User
+2025-10-30 14:47:44,620 - social_verification - WARNING - TweetScout API error 403 for '$LYNX' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-10-30 22:47:44.62
+d530ea3e
+User
+2025-10-30 14:47:44,620 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='$LYNX'
+2025-10-30 22:47:44.84
+d530ea3e
+User
+2025-10-30 14:47:44,847 - social_verification - WARNING - TweetScout API error 403 for '$LYNX' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-10-30 22:47:44.84
+d530ea3e
+User
+2025-10-30 14:47:44,847 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='$LYNX'
+2025-10-30 22:47:45.01
+d530ea3e
+User
+2025-10-30 14:47:45,013 - social_verification - WARNING - TweetScout API error 404 for '$LYNX' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-10-30 22:47:46.20
+d530ea3e
+User
+2025-10-30 14:47:46,208 - utils.discovery_deduplicator - INFO - ✅ Marked token LYNX (7i3NQjXC...) as discovered at MC $261,436
+2025-10-30 22:47:48.31
+d530ea3e
+User
+🪙 Iberian Lynx ($LYNX)
+2025-10-30 22:47:48.81
+d530ea3e
+User
+{"timestamp": "2025-10-30T14:47:48.813309", "event": "TELEGRAM_SEND", "token_address": "7i3NQjXC3ZxHwBnDMdoNX8zaeWJ7LfPq68AomNwmpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Iberian Lynx ($LYNX)\n📐 7i3NQjXC3ZxHwBnDMdoNX8zaeWJ7LfPq68AomNwmpump\n\n💎 Market Cap: $261K\n🕙 Created: 21 hours ago\n📈 5min Vol: $19K\n💧 Liquid", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1444, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761835668, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Iberian Lynx ($LYNX)\n📐 7i3NQjXC3ZxHwBnDMdoNX8zaeWJ7LfPq68AomNwmpump\n\n💎 Market Cap: $261K\n🕙 Created: 21 hours ago\n📈 5min Vol: $19K\n💧 Liquidity: $55K\n\n🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (58% confidence)\n\nWhy collecting data on Iberian Lynx:\n• Passes basic security checks (not a rug pull)\n• Has measurable social activity for tracking\n• Will help build historical pattern database\n• Borderline metrics make it perfect for learning\n\nNote: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 58%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 77, "length": 5, "type": "cashtag"}]}}}
+2025-10-30 22:47:51.54
+d530ea3e
+User
+2025-10-30 14:47:51,542 - token_monitoring_manager - INFO - 🆔 Started monitoring session de5836e7... for LYNX
+2025-10-30 22:47:51.54
+d530ea3e
+User
+2025-10-30 14:47:51,543 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for LYNX: [2.2, 3.6, 5.8]
+2025-10-30 22:47:51.54
+d530ea3e
+User
+2025-10-30 14:47:51,544 - token_monitoring_manager - INFO - 🔍 Started monitoring LYNX (7i3NQjXC...)
+2025-10-30 22:47:51.54
+d530ea3e
+User
+2025-10-30 14:47:51,544 - token_monitoring_manager - INFO - 🎯 Started monitoring LYNX with 3 TP levels
+2025-10-30 22:47:53.93
+d530ea3e
+User
+2025-10-30 14:47:53,936 - token_monitoring_manager - INFO - 💰 LYNX: -14.8% ROI ($0.00022260) | MC: $222,650
+2025-10-30 22:49:27.13
+d530ea3e
+User
+2025-10-30 14:49:27,138 - token_monitoring_manager - INFO - 🏆 LYNX: NEW ATH - Price: $0.00032940, MC: $329,398
+2025-10-30 22:49:27.13
+d530ea3e
+User
+2025-10-30 14:49:27,138 - token_monitoring_manager - INFO - 💰 LYNX: +26.0% ROI ($0.00032940) | MC: $329,398
+2025-10-30 22:49:27.78
+d530ea3e
+User
+2025-10-30 14:49:27,787 - token_monitoring_manager - INFO - 🧠 AI Decision for LYNX: Hold position: strong momentum continues, early in potential move. ROI: +26.0%
+2025-10-30 22:49:58.43
+d530ea3e
+User
+2025-10-30 14:49:58,436 - token_monitoring_manager - INFO - 💰 LYNX: +20.4% ROI ($0.00031470) | MC: $314,735
+2025-10-30 22:50:29.54
+d530ea3e
+User
+2025-10-30 14:50:29,545 - token_monitoring_manager - INFO - 💰 LYNX: +15.0% ROI ($0.00030060) | MC: $300,608
+2025-10-30 22:50:30.16
+d530ea3e
+User
+2025-10-30 14:50:30,164 - token_monitoring_manager - INFO - 🧠 AI Decision for LYNX: Hold position: early in potential move. ROI: +15.0%
+2025-10-30 22:50:55.11
+d530ea3e
+User
+2025-10-30 14:50:55,113 - solana_tracker_discovery - INFO - RE-EVAL Token 2: Iberian Lynx (LYNX) - Age: 21.2h, Market Cap: $291,794, Liquidity: $63,009
+2025-10-30 22:51:30.73
+d530ea3e
+User
+2025-10-30 14:51:30,736 - token_monitoring_manager - INFO - 💰 LYNX: +11.5% ROI ($0.00029150) | MC: $291,540
+2025-10-30 22:51:31.39
+d530ea3e
+User
+2025-10-30 14:51:31,394 - token_monitoring_manager - INFO - 🧠 AI Decision for LYNX: Hold position: early in potential move. ROI: +11.5%
+2025-10-30 22:52:33.93
+d530ea3e
+User
+2025-10-30 14:52:33,936 - token_monitoring_manager - INFO - 🧠 AI Decision for LYNX: Hold position: early in potential move. ROI: +-1.4%
+2025-10-30 22:53:38.98
+d530ea3e
+User
+2025-10-30 14:53:38,988 - token_monitoring_manager - INFO - 🧠 AI Decision for LYNX: Hold position: early in potential move. ROI: +4.1%
+2025-10-30 22:54:42.57
+d530ea3e
+User
+2025-10-30 14:54:42,579 - token_monitoring_manager - INFO - 🧠 AI Decision for LYNX: Hold position: early in potential move. ROI: +-0.3%

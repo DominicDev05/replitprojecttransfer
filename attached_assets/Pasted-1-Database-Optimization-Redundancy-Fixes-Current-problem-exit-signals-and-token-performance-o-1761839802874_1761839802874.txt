@@ -1,0 +1,125 @@
+1️⃣ Database Optimization & Redundancy Fixes
+
+Current problem:
+
+exit_signals and token_performance overlap heavily → risk of corruption and extra complexity.
+
+Entry metrics and signal data are saved in 3–4 tables → minor redundancy.
+
+Action Plan:
+
+Keep exit_signals as the primary source of truth
+
+It’s normalized, handles unlimited exits, and contains full AI reasoning context.
+
+AI should always read from exit_signals.
+
+Deprecate or convert token_performance to a dynamic view
+
+Instead of saving 3 exit slots per token, generate this view on-demand:
+
+CREATE VIEW token_performance_view AS
+SELECT token_address,
+       MIN(entry_timestamp) as entry_timestamp,
+       MAX(exit_timestamp) as last_exit_timestamp,
+       SUM(exit_roi_pct) as total_roi_pct,
+       ARRAY_AGG(JSON_BUILD_OBJECT('price', exit_price, 'roi', exit_roi_pct)) as exits
+FROM exit_signals
+GROUP BY token_address;
+
+
+✅ Advantages: no corruption risk, always consistent, easier to query ROI, can handle unlimited exits.
+
+Merge signal_history + exit_signals partially
+
+signal_history is mostly historical reference for signals.
+
+Keep it for signal uniqueness and session tracking but don’t duplicate entry/exit metrics.
+
+Hourly/daily stats
+
+Populate processing_stats from hourly_statistics → no empty tables, trend analysis possible.
+
+2️⃣ AI Learning Enablement
+
+Current problem:
+
+Entry and exit pattern tables are empty → AI cannot learn from patterns.
+
+Post-exit ROI (roi_after_exit_1h/24h) never updated → no validation of exits.
+
+Action Plan:
+
+Entry & Exit AI
+
+Ensure bot populates entry_chart_patterns and exit_chart_patterns on every signal/exit.
+
+Minimal change: just call a pattern-saving function at the point of signal generation / exit.
+
+Post-exit tracking job
+
+Background job to fill roi_after_exit_1h/24h for every exit.
+
+Could run every 10–15 min for recent exits.
+
+AI should always read from exit_signals
+
+No need for token_performance for learning.
+
+Patterns, technical indicators, and AI reasoning columns in exit_signals are sufficient.
+
+3️⃣ Data Validation & Cleanliness
+
+Current problem:
+
+LYNX and QCAT corruption → AI learns wrong outcomes.
+
+No sanity checks before database writes.
+
+Action Plan:
+
+Validation Layer
+
+Market cap > 0, ROI > -100%, liquidity ≥ 0
+
+Reject or log anomalies before saving
+
+Corruption Cleanup
+
+Regenerate token_performance (or the dynamic view) from exit_signals
+
+Optionally, scan exit_signals for suspicious values (like LYNX > $1B) and fix manually
+
+Logging & Warnings
+
+Log warnings when abnormal ROI/market cap appears
+
+Keeps production safe
+
+4️⃣ Minimal Change Strategy
+
+Because you want low risk and minimal disruption, I suggest:
+
+Keep exit_signals as the canonical table (no structural change)
+
+Deprecate token_performance → replace with dynamic view
+
+Populate pattern tables with minimal insertion code
+
+Add sanity checks at the DB write layer
+
+Add a post-exit background job for roi_after_exit_*
+
+This achieves:
+
+Clean, single source of truth
+
+AI actually learns from historical data
+
+Easy analysis of performance
+
+Avoids rewriting 90% of the bot
+
+💡 Optional nicety:
+
+Combine exit_signals + pattern tables into a joined view for AI. Then the AI can query one table instead of multiple → simpler, cleaner, and future-proof.

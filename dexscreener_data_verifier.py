@@ -167,13 +167,79 @@ class DexScreenerDataVerifier:
                         market_cap_value = float(best_pair.get('fdv', 0) or 0)
                         logger.warning(f"⚠️ No marketCap for {token_address}, using fdv as fallback: ${market_cap_value:,.0f}")
                     
+                    liquidity_value = float(best_pair.get('liquidity', {}).get('usd', 0))
+                    price_value = float(best_pair.get('priceUsd', 0))
+                    
+                    # 🚨 CRITICAL DATA VALIDATION: Sanity checks to prevent corrupted data
+                    # LYNX Bug: DexScreener returned MC=$375M + Liquidity=$44M (8.5x ratio) for a $235K token
+                    validation_failed = False
+                    validation_reason = ""
+                    
+                    # Check 1: Market Cap vs Liquidity Ratio
+                    # Normal tokens: 1-20x ratio. Memecoins can reach 30x. Anything >50x is highly suspicious.
+                    # LYNX had 8.5x BUT both values were inflated 1000x, so we need multi-layered checks
+                    if liquidity_value > 1000:  # Only check if liquidity is meaningful
+                        mc_to_liq_ratio = market_cap_value / liquidity_value if liquidity_value > 0 else 0
+                        
+                        # Progressive thresholds based on liquidity
+                        if liquidity_value < 100000:  # <$100K liquidity
+                            # For smaller tokens, ratio should be <30x
+                            if mc_to_liq_ratio > 30:
+                                validation_failed = True
+                                validation_reason = f"MC/Liquidity ratio {mc_to_liq_ratio:.1f}x too high for low-liquidity token (>30x threshold)"
+                                logger.error(f"🚨 DATA VALIDATION FAILED for {token_address}: {validation_reason}")
+                                logger.error(f"   MC=${market_cap_value:,.0f}, Liquidity=${liquidity_value:,.0f}")
+                        elif liquidity_value > 1000000:  # >$1M liquidity
+                            # Very high liquidity is suspicious for new memecoins
+                            if mc_to_liq_ratio > 100 or liquidity_value > 10000000:
+                                validation_failed = True
+                                validation_reason = f"Suspiciously high liquidity ${liquidity_value:,.0f} or ratio {mc_to_liq_ratio:.1f}x"
+                                logger.error(f"🚨 DATA VALIDATION FAILED for {token_address}: {validation_reason}")
+                        else:  # $100K - $1M liquidity
+                            # Normal range, allow up to 50x
+                            if mc_to_liq_ratio > 50:
+                                validation_failed = True
+                                validation_reason = f"MC/Liquidity ratio {mc_to_liq_ratio:.1f}x exceeds 50x threshold"
+                                logger.error(f"🚨 DATA VALIDATION FAILED for {token_address}: {validation_reason}")
+                    
+                    # Check 2: Absolute Impossibility Checks for Young Tokens
+                    # LYNX had MC=$375M for a 21h old token - no new memecoin reaches this legitimately
+                    token_age_hours = (time.time() - best_pair.get('pairCreatedAt', 0) / 1000) / 3600 if best_pair.get('pairCreatedAt') else 999
+                    
+                    if token_age_hours < 48:
+                        # Absolute market cap limits for young tokens (regardless of liquidity)
+                        # A <48h old memecoin should NEVER have MC >$10M unless it's a major listing
+                        # Our discovery filters target $100K-$400K tokens, so $10M+ is 25-100x inflation
+                        if market_cap_value > 10000000:
+                            validation_failed = True
+                            validation_reason = f"Market cap ${market_cap_value:,.0f} impossibly high for {token_age_hours:.1f}h old token (>$10M limit)"
+                            logger.error(f"🚨 DATA VALIDATION FAILED for {token_address}: {validation_reason}")
+                        
+                        # Double-check: Both MC and liquidity impossibly high together
+                        if market_cap_value > 100000000 and liquidity_value > 10000000:
+                            validation_failed = True
+                            validation_reason = f"Both MC and liquidity impossibly high for {token_age_hours:.1f}h old token: MC=${market_cap_value:,.0f}, Liq=${liquidity_value:,.0f}"
+                            logger.error(f"🚨 DATA VALIDATION FAILED for {token_address}: {validation_reason}")
+                        
+                        # Reject extremely high liquidity alone
+                        if liquidity_value > 10000000:
+                            validation_failed = True
+                            validation_reason = f"Liquidity ${liquidity_value:,.0f} impossibly high for {token_age_hours:.1f}h old token (>$10M)"
+                            logger.error(f"🚨 DATA VALIDATION FAILED for {token_address}: {validation_reason}")
+                    
+                    # If validation failed, return None to reject this data
+                    if validation_failed:
+                        logger.error(f"❌ REJECTING CORRUPTED DATA from DexScreener for {token_address}")
+                        logger.error(f"   Reason: {validation_reason}")
+                        return None
+                    
                     token_data = {
                         'address': token_address,
                         'name': best_pair.get('baseToken', {}).get('name', 'Unknown'),
                         'symbol': best_pair.get('baseToken', {}).get('symbol', 'Unknown'),
                         'market_cap': market_cap_value,
-                        'liquidity': float(best_pair.get('liquidity', {}).get('usd', 0)),
-                        'price': float(best_pair.get('priceUsd', 0)),
+                        'liquidity': liquidity_value,
+                        'price': price_value,
                         'volume_24h': float(best_pair.get('volume', {}).get('h24', 0)),
                         'volume_5m': float(best_pair.get('volume', {}).get('m5', 0)),
                         'price_change_24h': float(best_pair.get('priceChange', {}).get('h24', 0)),
@@ -192,7 +258,8 @@ class DexScreenerDataVerifier:
                     
                     logger.info(f"✅ DexScreener data retrieved for {token_data['name']}: "
                               f"MC=${token_data['market_cap']:,.0f}, "
-                              f"Liquidity=${token_data['liquidity']:,.0f}")
+                              f"Liquidity=${token_data['liquidity']:,.0f} "
+                              f"(Ratio: {token_data['market_cap']/token_data['liquidity']:.1f}x)")
                     
                     return token_data
                 else:
