@@ -1,0 +1,101 @@
+2025-10-30 20:06:27.28
+0ff0e607
+User
+2025-10-30 12:06:27,286 - token_monitoring_manager - ERROR - 🚨 FAIL-CLOSED: Blocking TP_1 for 7Azk89Xo due to error: cannot import name 'DetachedInstanceError' from 'sqlalchemy.exc' (/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/exc.py)
+
+2025-10-30 20:07:29.53
+0ff0e607
+User
+2025-10-30 12:07:29,533 - token_monitoring_manager - ERROR - 🚨 FAIL-CLOSED: Blocking TP_2 for 7Azk89Xo due to error: cannot import name 'DetachedInstanceError' from 'sqlalchemy.exc' (/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/exc.py)
+2025-10-30 20:08:32.09
+0ff0e607
+User
+2025-10-30 12:08:32,099 - token_monitoring_manager - ERROR - 🚨 FAIL-CLOSED: Blocking TP_3 for 7Azk89Xo due to error: cannot import name 'DetachedInstanceError' from 'sqlalchemy.exc' (/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/exc.py)
+2025-10-30 21:01:14.64
+5c5895b0
+User
+2025-10-30 13:01:14,641 - unified_sender - ERROR - ❌ [UnifiedSender] Error sending take-profit for Good Morning: Invalid format specifier '.1f if max_roi is not None else 'N/A'' for object of type 'float'
+2025-10-30 21:03:23.87
+5c5895b0
+User
+2025-10-30 13:03:23,871 - unified_sender - ERROR - ❌ [UnifiedSender] Error sending take-profit for Good Morning: Invalid format specifier '.1f if max_roi is not None else 'N/A'' for object of type 'float'
+2025-10-30 21:06:35.45
+5c5895b0
+User
+2025-10-30 13:06:35,458 - unified_sender - ERROR - ❌ [UnifiedSender] Error sending take-profit for Good Morning: Invalid format specifier '.1f if max_roi is not None else 'N/A'' for object of type 'float'
+2025-10-30 21:57:15.30
+3a163755
+User
+2025-10-30 13:57:15,305 - unified_sender - ERROR - ❌ [UnifiedSender] Error sending take-profit for Verix402: Invalid format specifier '.1f if max_roi is not None else 'N/A'' for object of type 'float'
+2025-10-30 21:58:23.08
+3a163755
+User
+2025-10-30 13:58:23,083 - unified_sender - ERROR - ❌ [UnifiedSender] Error sending take-profit for Verix402: Invalid format specifier '.1f if max_roi is not None else 'N/A'' for object of type 'float'
+2025-10-30 23:06:35.18
+d530ea3e
+User
+2025-10-30 15:06:35,189 - unified_sender - ERROR - ❌ [UnifiedSender] Error sending take-profit for Iberian Lynx: Invalid format specifier '.1f if max_roi is not None else 'N/A'' for object of type 'float'
+2025-10-30 23:17:02.69
+d530ea3e
+User
+2025-10-30 15:17:02,697 - unified_sender - ERROR - ❌ [UnifiedSender] Error sending take-profit for IBM Quantum Cat: Invalid format specifier '.1f if max_roi is not None else 'N/A'' for object of type 'float'
+2025-10-30 23:18:08.00
+d530ea3e
+User
+2025-10-30 15:18:08,007 - unified_sender - ERROR - ❌ [UnifiedSender] Error sending take-profit for IBM Quantum Cat: Invalid format specifier '.1f if max_roi is not None else 'N/A'' for object of type 'float'
+2025-10-31 01:11:01.30
+6f7ae5b5
+User
+2025-10-30 17:11:01,301 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for HfBYj2gLYA4LRNA1jsaHaGUqWzBmvpKA3jB7tLWpump: float division by zero
+2025-10-31 01:17:26.76
+6f7ae5b5
+User
+2025-10-30 17:17:26,764 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 9ug6V2cF3wnstUziGDFnQU3ptLhk25KBrg1Jh7zkDr9d: float division by zero
+2025-10-31 01:23:42.55
+6f7ae5b5
+User
+2025-10-30 17:23:42,553 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 2oDFM9as2LLetZab72GgdzPwMUsvSPssfLwniZmUEhpK: float division by zero
+2025-10-31 01:51:15.41
+6f7ae5b5
+User
+2025-10-30 17:51:15,417 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 8efaWUxszoGz2zrpD5sCFkL2kKzNPzLjzTstuLvV8xUE: float division by zero
+2025-10-31 02:00:29.56
+6f7ae5b5
+User
+2025-10-30 18:00:29,565 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for EG3dnDRkV4WAq473bqHZ9sgvo9vn3tMaFkncyXdvv6WT: float division by zero
+2025-10-31 02:37:16.31
+6f7ae5b5
+User
+2025-10-30 18:37:16,314 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for A48XSunCrJswT9ZSHsMRMbBDGLnkLkBT5MyFcerP6M4o: float division by zero
+2025-10-31 02:48:14.10
+6f7ae5b5
+User
+2025-10-30 18:48:14,106 - unified_sender - ERROR - ❌ [UnifiedSender] Error sending take-profit for 1 click can change your life: Invalid format specifier '.1f if max_roi is not None else 'N/A'' for object of type 'float'
+2025-10-31 02:49:18.87
+6f7ae5b5
+User
+2025-10-30 18:49:18,871 - unified_sender - ERROR - ❌ [UnifiedSender] Error sending take-profit for 1 click can change your life: Invalid format specifier '.1f if max_roi is not None else 'N/A'' for object of type 'float'
+2025-10-31 02:52:30.03
+6f7ae5b5
+User
+2025-10-30 18:52:30,035 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for Ep527GsFJ4aLQiJkKSAR87nm9Y4yEVxKDEh1HDd8dCc4: float division by zero
+2025-10-31 02:52:30.61
+6f7ae5b5
+User
+2025-10-30 18:52:30,618 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for EhdKXHMUcRnQZ5WoCd8tfVyD2tTGq3dNohxXwgFy8DRb: float division by zero
+2025-10-31 02:52:31.25
+6f7ae5b5
+User
+2025-10-30 18:52:31,251 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 6kxbKNNhk5LznhVxTvezU9whbUSgRLWpkJF7cTSgchq6: float division by zero
+2025-10-31 03:05:20.24
+6f7ae5b5
+User
+2025-10-30 19:05:20,246 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for Hqku2KseJuZ3qdVw9YkC9z24ChSHdkYMivRLPQrGokhA: float division by zero
+2025-10-31 03:05:20.80
+6f7ae5b5
+User
+2025-10-30 19:05:20,801 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for BR5ZBhju8Rf4zXiVcLc16WBkzG1fP7jVj4HNLweRRmpA: float division by zero
+2025-10-31 03:05:21.39
+6f7ae5b5
+User
+2025-10-30 19:05:21,399 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for Bn3sM7qZkBZP4oh7iKB2KbP7NmadT5vpZkzitJwh225R: float division by zero
