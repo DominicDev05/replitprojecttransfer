@@ -561,40 +561,139 @@ class AIExitDecisionEngine:
         })
         
         # Action 2: Partial exit (20-60%)
-        # 🎯 STRATEGIC EXIT TIMING: Check if historical data suggests waiting longer
-        min_roi_threshold = self._get_strategic_exit_threshold(context, tracking_state)
-        
-        if current_roi > min_roi_threshold:
-            partial_score = self._score_partial_exit(context, tracking_state, token_data)
-            percent = self._calculate_optimal_partial_percent(context)
-            actions.append({
-                'type': 'partial',
-                'percent': percent,
-                'score': partial_score,
-                'reasoning': self._generate_partial_exit_reasoning(context, percent),
-                'confidence': partial_score,
-                'risk_assessment': self._assess_partial_exit_risk(context),
-                'upside_potential': context.get('momentum_score', 0.5) * 0.7  # Reduced after partial
-            })
+        # 🎯 DYNAMIC SCORING: No hardcoded ROI thresholds - AI decides based on conditions
+        # Always consider partial exits (no ROI gates) - let scoring decide
+        partial_score = self._score_partial_exit(context, tracking_state, token_data)
+        percent = self._calculate_optimal_partial_percent(context)
+        actions.append({
+            'type': 'partial',
+            'percent': percent,
+            'score': partial_score,
+            'reasoning': self._generate_partial_exit_reasoning(context, percent),
+            'confidence': partial_score,
+            'risk_assessment': self._assess_partial_exit_risk(context),
+            'upside_potential': context.get('momentum_score', 0.5) * 0.7  # Reduced after partial
+        })
         
         # Action 3: Full exit
-        if current_roi > 10:  # Consider if reasonable profit
-            full_score = self._score_full_exit(context, tracking_state, token_data)
-            actions.append({
-                'type': 'full',
-                'percent': 100,
-                'score': full_score,
-                'reasoning': self._generate_full_exit_reasoning(context),
-                'confidence': full_score,
-                'risk_assessment': {'risk_level': 'low'},
-                'upside_potential': 0
-            })
+        # 🎯 DYNAMIC SCORING: Always consider full exit - let scoring decide based on exhaustion signals
+        full_score = self._score_full_exit(context, tracking_state, token_data)
+        actions.append({
+            'type': 'full',
+            'percent': 100,
+            'score': full_score,
+            'reasoning': self._generate_full_exit_reasoning(context),
+            'confidence': full_score,
+            'risk_assessment': {'risk_level': 'low'},
+            'upside_potential': 0
+        })
         
         return actions
     
+    def _calculate_continuation_exhaustion_scores(self, context: Dict[str, Any], tracking_state) -> Tuple[float, float]:
+        """
+        🎯 Core AI Exit Framework: Continuation vs Exhaustion Scoring
+        
+        Returns (continuation_score, exhaustion_score) both 0-1
+        - High continuation = bullish momentum, hold for bigger gains
+        - High exhaustion = reversal signals, time to exit
+        - Convergence = partial exit territory
+        
+        This replaces hardcoded ROI thresholds with dynamic condition-based scoring.
+        """
+        continuation_score = 0.0
+        exhaustion_score = 0.0
+        
+        # === CONTINUATION FACTORS (Bullish signals to hold) ===
+        
+        # 1. Momentum strength
+        momentum = context.get('momentum_score', 0.5)
+        if momentum > 0.8:
+            continuation_score += 0.25  # Very strong momentum
+        elif momentum > 0.6:
+            continuation_score += 0.15  # Good momentum
+        elif momentum < 0.3:
+            exhaustion_score += 0.15  # Losing momentum
+        
+        # 2. Trend strength and direction
+        trend_strength = context.get('trend_strength', 0.5)
+        if trend_strength > 0.7:
+            continuation_score += 0.20  # Strong uptrend
+        elif trend_strength < 0.3:
+            exhaustion_score += 0.20  # Weak/downtrend
+        
+        # 3. ROI velocity (profit rate acceleration)
+        roi_velocity_5min = context.get('roi_velocity_5min', 0)
+        roi_velocity_15min = context.get('roi_velocity_15min', 0)
+        if roi_velocity_5min and roi_velocity_15min:
+            if roi_velocity_5min > 20 and roi_velocity_15min > 15:
+                continuation_score += 0.25  # Accelerating gains
+            elif roi_velocity_5min < -10:
+                exhaustion_score += 0.25  # Rapid decline
+        
+        # 4. Volume profile
+        volume_profile = context.get('volume_profile', 'stable')
+        if volume_profile == 'increasing':
+            continuation_score += 0.10
+        elif volume_profile == 'decreasing':
+            exhaustion_score += 0.10
+        
+        # 5. Liquidity health
+        liquidity_health = context.get('liquidity_health', 'moderate')
+        if liquidity_health == 'strong':
+            continuation_score += 0.10
+        elif liquidity_health == 'weak':
+            exhaustion_score += 0.15
+        
+        # === EXHAUSTION FACTORS (Bearish signals to exit) ===
+        
+        # 6. Reversal signals
+        reversal_signals = context.get('reversal_signals', {})
+        bearish_signals = reversal_signals.get('bearish_signals', 0)
+        if bearish_signals >= 3:
+            exhaustion_score += 0.30  # Strong reversal pattern
+        elif bearish_signals >= 2:
+            exhaustion_score += 0.15
+        
+        # 7. Multi-timeframe reversal
+        multi_tf_reversal = context.get('multi_timeframe_reversal', False)
+        if multi_tf_reversal:
+            exhaustion_score += 0.20  # Reversal across multiple timeframes
+        
+        # 8. Drawdown from peak
+        drawdown = abs(context.get('drawdown_from_peak', 0))
+        if drawdown > 25:
+            exhaustion_score += 0.25  # Significant dump from peak
+        elif drawdown > 15:
+            exhaustion_score += 0.15
+        
+        # 9. ATH dump detection
+        is_dumping_from_ath = context.get('is_dumping_from_ath', False)
+        dump_from_ath = context.get('dump_from_ath_pct', 0)
+        if is_dumping_from_ath and dump_from_ath > 20:
+            exhaustion_score += 0.20
+        
+        # 10. Resistance proximity
+        resistance_proximity = context.get('resistance_proximity', 'far')
+        if resistance_proximity == 'at_resistance':
+            exhaustion_score += 0.15  # Hitting resistance
+        
+        # Normalize scores to 0-1 range
+        continuation_score = min(1.0, continuation_score)
+        exhaustion_score = min(1.0, exhaustion_score)
+        
+        logger.info(f"📊 AI Scores - Continuation: {continuation_score:.2f}, Exhaustion: {exhaustion_score:.2f}")
+        
+        return (continuation_score, exhaustion_score)
+    
     def _score_hold_action(self, context: Dict[str, Any], tracking_state) -> float:
-        """Score the hold action using intelligent pattern analysis"""
-        score = 0.5  # Base score
+        """Score the hold action using Continuation vs Exhaustion framework"""
+        # Get core AI scores
+        continuation_score, exhaustion_score = self._calculate_continuation_exhaustion_scores(context, tracking_state)
+        
+        # HOLD score = high when continuation dominates
+        score = continuation_score - (exhaustion_score * 0.7)  # Exhaustion reduces hold score
+        
         current_roi = context.get('current_roi', 0)
         
         # Learn from similar historical patterns
@@ -771,8 +870,13 @@ class AIExitDecisionEngine:
             return 0.5
     
     def _score_partial_exit(self, context: Dict[str, Any], tracking_state, token_data: Dict[str, Any] = None) -> float:
-        """Score partial exit action using AI pattern learning"""
-        score = 0.6  # Base score
+        """Score partial exit action using Continuation vs Exhaustion framework"""
+        # Get core AI scores
+        continuation_score, exhaustion_score = self._calculate_continuation_exhaustion_scores(context, tracking_state)
+        
+        # PARTIAL score = high when scores converge (uncertainty territory)
+        # Start with exhaustion as base, reduce if continuation still strong
+        score = exhaustion_score - (continuation_score * 0.4)
         
         current_roi = context.get('current_roi', 0)
         
@@ -868,8 +972,13 @@ class AIExitDecisionEngine:
         return max(0, min(1, score))
     
     def _score_full_exit(self, context: Dict[str, Any], tracking_state, token_data: Dict[str, Any] = None) -> float:
-        """Score full exit action using intelligent pattern recognition"""
-        score = 0.3  # Conservative base
+        """Score full exit action using Continuation vs Exhaustion framework"""
+        # Get core AI scores
+        continuation_score, exhaustion_score = self._calculate_continuation_exhaustion_scores(context, tracking_state)
+        
+        # FULL EXIT score = high when exhaustion dominates (reversal confirmed)
+        score = exhaustion_score - (continuation_score * 0.6)  # Strong continuation can override exhaustion
+        
         current_roi = context.get('current_roi', 0)
         
         # === CHART PATTERN ANALYSIS (NEW - CRITICAL) ===

@@ -96,7 +96,13 @@ class PassiveLearningTracker:
         self.storage_dir.mkdir(parents=True, exist_ok=True)
         
         self.learning_states: Dict[str, PassiveLearningState] = {}
-        self.check_interval = 3600  # 1 hour between checks
+        
+        # 🎯 ADAPTIVE CHECK INTERVALS (per architect recommendation)
+        # Fast checks when hot, slower when stabilized
+        self.check_interval_fast = 900    # 15 minutes for first 6 hours / high activity
+        self.check_interval_medium = 1800  # 30 minutes for moderate activity
+        self.check_interval_slow = 3600    # 60 minutes (1 hour) for stabilized tokens
+        self.check_interval = self.check_interval_slow  # Default to slow (will be adaptive per token)
         
         # Smart stopping thresholds
         self.dead_mc_threshold = 20000  # Below $20K = likely dead
@@ -108,7 +114,7 @@ class PassiveLearningTracker:
         self._load_states()
         
         logger.info("🎓 Passive Learning Tracker initialized")
-        logger.info(f"   Check interval: {self.check_interval}s (1 hour)")
+        logger.info(f"   Adaptive check intervals: 15min (hot) → 30min (warm) → 60min (cold)")
         logger.info(f"   Dead token threshold: ${self.dead_mc_threshold:,} MC")
         logger.info(f"   Stagnant timeout: {self.dead_stagnant_hours}h")
         
@@ -147,20 +153,68 @@ class PassiveLearningTracker:
         
         logger.info(f"🎓 Started passive learning for {learning_state.symbol}")
         logger.info(f"   Exit: ${learning_state.exit_market_cap:,.0f} MC at {learning_state.exit_roi_pct:+.1f}% ROI")
-        logger.info(f"   Will track hourly to learn if we exited too early/late")
+        interval = self._get_adaptive_check_interval(learning_state)
+        logger.info(f"   Will track every {interval//60}min (adaptive) to learn if we exited too early/late")
+    
+    def _get_adaptive_check_interval(self, state: PassiveLearningState) -> int:
+        """
+        🎯 Determine adaptive check interval based on time since exit and activity
+        
+        Returns interval in seconds:
+        - 900s (15min): First 6 hours OR high recent movement
+        - 1800s (30min): Moderate activity
+        - 3600s (60min): Stabilized/cold tokens
+        """
+        hours_since_exit = (time.time() - state.exit_time) / 3600
+        
+        # Fast checks for first 6 hours (catch early pumps/dumps)
+        if hours_since_exit < 6:
+            return self.check_interval_fast  # 15 minutes
+        
+        # Check recent movement velocity
+        hours_since_movement = (time.time() - state.last_significant_movement_time) / 3600
+        
+        # If token had significant movement recently, check more frequently
+        if hours_since_movement < 2:
+            return self.check_interval_medium  # 30 minutes
+        
+        # Stabilized token - slow checks
+        return self.check_interval_slow  # 60 minutes
     
     async def check_learning_tokens(self):
-        """Hourly check of all learning tokens"""
+        """Check learning tokens with adaptive intervals per token"""
         if not self.learning_states:
             return
         
-        logger.info(f"🔍 Checking {len(self.learning_states)} learning tokens...")
+        tokens_to_check = []
+        tokens_skipped = []
         
+        # Determine which tokens are due for checking based on their adaptive intervals
         for address, state in list(self.learning_states.items()):
             if state.status != LearningStatus.ACTIVE:
                 continue
             
+            # Get adaptive interval for this token
+            adaptive_interval = self._get_adaptive_check_interval(state)
+            time_since_check = time.time() - state.last_check_time
+            
+            if time_since_check >= adaptive_interval:
+                tokens_to_check.append((address, state, adaptive_interval))
+            else:
+                tokens_skipped.append((state.symbol, adaptive_interval, time_since_check))
+        
+        if tokens_to_check:
+            logger.info(f"🔍 Checking {len(tokens_to_check)}/{len(self.learning_states)} learning tokens (adaptive intervals)")
+        
+        if tokens_skipped:
+            # Log skipped tokens for observability
+            for symbol, interval, time_elapsed in tokens_skipped[:3]:  # Show first 3
+                remaining = int((interval - time_elapsed) / 60)
+                logger.debug(f"⏰ Skipping {symbol} - next check in {remaining}min")
+        
+        for address, state, interval in tokens_to_check:
             try:
+                logger.info(f"📊 Checking {state.symbol} (interval: {interval//60}min)")
                 await self._check_token(state)
             except Exception as e:
                 logger.error(f"❌ Error checking {state.symbol}: {e}")
