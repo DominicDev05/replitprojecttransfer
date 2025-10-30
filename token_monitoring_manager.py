@@ -554,6 +554,13 @@ class TokenMonitor:
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
             
+            # 🚨 CRITICAL RUG DETECTION: Check for liquidity removal (rug pull)
+            await self._check_rug_detection()
+            
+            # If RUG was detected and SELL sent, stop immediately
+            if "SELL" in self.state.signals_sent or self.state.status == MonitoringStatus.STOPPED:
+                return
+            
             # Check sell signal conditions FIRST (higher priority than TP)
             await self._check_sell_signals()
             
@@ -566,6 +573,75 @@ class TokenMonitor:
             
         except Exception as e:
             logger.error(f"❌ Signal analysis error for {self.state.symbol}: {e}")
+    
+    async def _check_rug_detection(self):
+        """
+        🚨 CRITICAL RUG DETECTION 🚨
+        Monitors liquidity to detect rug pulls in real-time.
+        When liquidity is removed, ROI is set to -100% and immediate SELL signal is sent.
+        """
+        try:
+            # Get current liquidity (updated by _update_token_data)
+            current_liquidity = getattr(self.state, 'current_liquidity', 0)
+            entry_liquidity = getattr(self.state, 'entry_liquidity', 0)
+            
+            # Define rug detection thresholds
+            ABSOLUTE_MIN_LIQUIDITY = 1000  # $1,000 absolute minimum
+            RELATIVE_LIQUIDITY_DROP = 0.90  # 90% drop from entry
+            
+            # Check for rug pull conditions
+            is_rug = False
+            rug_reason = ""
+            
+            # Case 1: Liquidity dropped below absolute minimum
+            if current_liquidity > 0 and current_liquidity < ABSOLUTE_MIN_LIQUIDITY:
+                is_rug = True
+                rug_reason = f"Liquidity dropped to ${current_liquidity:,.0f} (below ${ABSOLUTE_MIN_LIQUIDITY:,.0f} threshold)"
+            
+            # Case 2: Liquidity dropped by 90%+ from entry
+            elif entry_liquidity > 0 and current_liquidity < (entry_liquidity * (1 - RELATIVE_LIQUIDITY_DROP)):
+                liquidity_drop_pct = ((entry_liquidity - current_liquidity) / entry_liquidity) * 100
+                is_rug = True
+                rug_reason = f"Liquidity dropped {liquidity_drop_pct:.1f}% from ${entry_liquidity:,.0f} to ${current_liquidity:,.0f}"
+            
+            # Case 3: Liquidity is completely gone (0 or None)
+            elif current_liquidity <= 0:
+                is_rug = True
+                rug_reason = "All liquidity removed from pool"
+            
+            if is_rug:
+                logger.error(f"🚨 RUG DETECTED: {self.state.symbol} - {rug_reason}")
+                
+                # 🔥 SET ROI TO -100% (position is worthless)
+                self.state.current_roi_pct = -100.0
+                self.state.current_price = 0.0  # Price is effectively zero
+                self.state.current_market_cap = 0  # MC is zero
+                
+                # Send immediate SELL signal with rug detection reasoning
+                await self.manager._send_sell_signal(
+                    self.state,
+                    f"🚨 RUG PULL DETECTED: {rug_reason}. Token is worthless.",
+                    monitoring_hours=(time.time() - self.state.entry_time) / 3600 if self.state.entry_time else None,
+                    pattern_analysis=None
+                )
+                
+                # Mark as rugged in state
+                self.state.signals_sent.append("RUG_DETECTED")
+                
+                # Stop monitoring immediately
+                logger.error(f"🛑 Stopping monitoring for {self.state.symbol} due to rug pull")
+                await self.stop_monitoring(StopReason.SELL_SIGNAL)
+                
+            elif current_liquidity > 0:
+                # Log liquidity status for debugging
+                if entry_liquidity > 0:
+                    liquidity_change_pct = ((current_liquidity - entry_liquidity) / entry_liquidity) * 100
+                    logger.debug(f"💧 {self.state.symbol}: Liquidity ${current_liquidity:,.0f} ({liquidity_change_pct:+.1f}% from entry)")
+                else:
+                    logger.debug(f"💧 {self.state.symbol}: Current liquidity ${current_liquidity:,.0f}")
+                    
+        except Exception as e:
+            logger.error(f"❌ Rug detection error for {self.state.symbol}: {e}")
     
     async def _check_take_profit_signals(self):
         """AI-driven intelligent exit decisions"""
