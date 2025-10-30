@@ -344,6 +344,18 @@ def _update_token_performance(token_address: str) -> None:
             entry_price = first_exit[3]
             entry_market_cap = first_exit[4]
             
+            # 🔥 VALIDATION LAYER: Validate entry metrics before using them
+            from validators.metrics import validate_before_db_write
+            
+            entry_metrics = {
+                'market_cap': entry_market_cap,
+                'price': entry_price,
+            }
+            
+            if not validate_before_db_write(entry_metrics, 'token_performance', token_name):
+                logger.error(f"🚫 VALIDATION FAILED - Skipping token_performance update for {token_name} (corrupted entry metrics)")
+                return  # Skip the update
+            
             # Calculate max ROI across all exits
             max_roi_pct = max((e[13] or e[8] or 0) for e in exits)
             
@@ -559,6 +571,21 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 db_engine = db.engine
                 db_url_masked = str(db_engine.url).split('@')[1] if '@' in str(db_engine.url) else 'unknown'
                 logger.info(f"💾 [DATABASE CONNECTION] Writing exit to: {db_url_masked}")
+                
+                # 🔥 VALIDATION LAYER: Validate metrics before database write
+                from validators.metrics import validate_before_db_write
+                
+                metrics_to_validate = {
+                    'market_cap': token_data.get('market_cap'),
+                    'price': token_data.get('price'),
+                    'entry_market_cap': token_data.get('entry_market_cap'),
+                    'entry_price': token_data.get('entry_price'),
+                    'roi_pct': roi_percent,
+                }
+                
+                if not validate_before_db_write(metrics_to_validate, 'exit_signals', token_name):
+                    logger.error(f"🚫 VALIDATION FAILED - Blocking exit signal write for {token_name}")
+                    return False  # Block the write
                 
                 # Determine outcome category
                 if roi_percent >= 30:

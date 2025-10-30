@@ -82,6 +82,19 @@ def mark_token_discovered(
                 logger.warning(f"⚠️ Token {token_address[:8]}... already marked as discovered")
                 return True
             
+            # 🔥 VALIDATION LAYER: Validate metrics before database write
+            from validators.metrics import validate_before_db_write
+            
+            metrics_to_validate = {
+                'market_cap': entry_market_cap,
+                'price': entry_price,
+                'liquidity': entry_liquidity,
+            }
+            
+            if not validate_before_db_write(metrics_to_validate, 'discovered_tokens', token_symbol):
+                logger.error(f"🚫 VALIDATION FAILED - Blocking discovered_tokens write for {token_symbol}")
+                return False  # Block the write
+            
             discovered = DiscoveredToken(
                 token_address=token_address,
                 token_name=token_name,
@@ -160,6 +173,20 @@ def update_token_signal_sent(
             # 🔥 CRITICAL FIX: UPSERT - Create if missing
             if not discovered:
                 logger.warning(f"⚠️ Token {token_address[:8]}... not in discovered_tokens - creating record (manual/learning token)")
+                
+                # 🔥 VALIDATION LAYER: Validate metrics before database write
+                from validators.metrics import validate_before_db_write
+                
+                metrics_to_validate = {
+                    'market_cap': entry_market_cap,
+                    'price': entry_price,
+                    'liquidity': entry_liquidity,
+                }
+                
+                if not validate_before_db_write(metrics_to_validate, 'discovered_tokens', token_symbol):
+                    logger.error(f"🚫 VALIDATION FAILED - Blocking discovered_tokens write for {token_symbol}")
+                    return False  # Block the write
+                
                 discovered = DiscoveredToken(
                     token_address=token_address,
                     token_name=token_name,
