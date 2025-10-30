@@ -1260,35 +1260,43 @@ class TelegramSignalService:
                 else:
                     return f"{market_cap:.0f}"
             
-            # 🔥 FIX: Query actual TP count from database instead of parsing AI text
-            # CRITICAL: Use tp_count directly WITHOUT incrementing (already incremented by caller)
+            # 🔥 FIX: Count actual TAKE_PROFIT signals for THIS monitoring session
+            # Uses exit_signals table which is reliable even without monitoring_session_id stored
             tp_number = 1  # Default for first TP
             try:
-                from models import app, db, SignalHistory
-                # Get monitoring_session_id from token_data (passed by monitoring manager)
+                from models import app, db, ExitSignal, SignalHistory
                 monitoring_session_id = token_data.get('monitoring_session_id')
                 
                 with app.app_context():
-                    # 🔒 SESSION-AWARE: Filter by both token_address AND session_id
-                    query = db.session.query(SignalHistory).filter_by(token_address=token_address)
                     if monitoring_session_id:
-                        query = query.filter_by(monitoring_session_id=monitoring_session_id)
-                    
-                    signal_record = query.order_by(SignalHistory.signal_timestamp.desc()).first()
-                    
-                    # 🔥 FIX: Always increment tp_count since BUY signals start at 0
-                    # First TP: tp_count=0 -> tp_number=1
-                    # Second TP: tp_count=1 -> tp_number=2
-                    # Third TP: tp_count=2 -> tp_number=3
-                    if signal_record and signal_record.tp_count is not None:
-                        tp_number = (signal_record.tp_count or 0) + 1
+                        # SESSION-AWARE: Get entry timestamp for this session to filter exits
+                        signal_history = db.session.query(SignalHistory).filter_by(
+                            token_address=token_address,
+                            monitoring_session_id=monitoring_session_id
+                        ).first()
+                        
+                        if signal_history and signal_history.signal_timestamp:
+                            # Count TPs that occurred AFTER this session started
+                            tp_count = db.session.query(ExitSignal).filter(
+                                ExitSignal.token_address == token_address,
+                                ExitSignal.exit_type == 'TAKE_PROFIT',
+                                ExitSignal.exit_timestamp >= signal_history.signal_timestamp
+                            ).count()
+                            tp_number = tp_count + 1
+                            logger.info(f"📊 [TP_COUNT] {token_name}: Session {monitoring_session_id[:8]}, TPs={tp_count}, This is TP #{tp_number}")
+                        else:
+                            # Session ID exists but no signal history found - first TP
+                            logger.info(f"📊 [TP_COUNT] {token_name}: Session {monitoring_session_id[:8]}, No history found, defaulting to TP #1")
                     else:
-                        # No record yet - first TP
-                        tp_number = 1
-                    
-                    logger.info(f"📊 [TP_COUNT] {token_name}: Using TP #{tp_number} (from session: {monitoring_session_id[:8] if monitoring_session_id else 'none'})")
+                        # NO SESSION ID: Fallback to counting all TPs for this token
+                        tp_count = db.session.query(ExitSignal).filter(
+                            ExitSignal.token_address == token_address,
+                            ExitSignal.exit_type == 'TAKE_PROFIT'
+                        ).count()
+                        tp_number = tp_count + 1
+                        logger.info(f"📊 [TP_COUNT] {token_name}: No session ID, total TPs={tp_count}, This is TP #{tp_number}")
             except Exception as e:
-                logger.warning(f"⚠️ [TP_COUNT] Could not query tp_count from database: {e} - defaulting to TP #1")
+                logger.warning(f"⚠️ [TP_COUNT] Could not query exit_signals: {e} - defaulting to TP #1")
                 tp_number = 1
             
             # Format TP position as "1/3", "2/3", etc (max 3 TPs per token)

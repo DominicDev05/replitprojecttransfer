@@ -1515,6 +1515,15 @@ class TokenMonitoringManager:
                             'ai_reasoning': reason[:200]
                         }
                     )
+                    
+                    # 🔥 CRITICAL FIX: Update token_performance table after exit is saved
+                    try:
+                        logger.error(f"🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for {state.name}")
+                        from unified_sender import _update_token_performance
+                        _update_token_performance(state.address)
+                        logger.error(f"✅ [TOKEN PERFORMANCE] Successfully updated performance table for {state.name}")
+                    except Exception as perf_error:
+                        logger.error(f"❌ [TOKEN PERFORMANCE] Failed to update: {perf_error}", exc_info=True)
             
             except Exception as db_error:
                 logger.error(f"❌ Failed to save exit signal to database: {db_error}")
