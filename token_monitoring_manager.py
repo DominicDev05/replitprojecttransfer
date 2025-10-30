@@ -1521,7 +1521,6 @@ class TokenMonitoringManager:
             # 💾 SAVE EXIT SIGNAL TO DATABASE FOR AI LEARNING
             try:
                 from models import app, db, ExitSignal
-                from datetime import datetime
                 
                 with app.app_context():
                     # Determine outcome category
@@ -1760,7 +1759,6 @@ class TokenMonitoringManager:
             
             try:
                 from models import app, db, ExitSignal
-                from datetime import datetime
                 
                 with app.app_context():
                     # Determine outcome category
