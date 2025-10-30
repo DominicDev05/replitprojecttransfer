@@ -25,40 +25,72 @@ from sqlalchemy import exc as sqlalchemy_exc
 
 logger = logging.getLogger(__name__)
 
-def _refresh_db_session():
+def _db_retry_with_engine_refresh(operation_func, operation_name: str, max_retries: int = 3, base_delay: float = 0.5):
     """
-    🔥 CONNECTION REFRESH: Fix stale database connections
+    🔥 CENTRALIZED DATABASE RETRY HELPER
+    Centralized retry helper that properly handles stale database connections.
     
-    Long-running deployments hit connection timeouts causing psycopg2.InterfaceError.
-    This helper detects stale connections and forces a fresh session.
-    
-    🔥 FIX: Must run inside app context and dispose engine connections.
-    """
-    try:
-        with app.app_context():
-            # Close and remove current session
-            db.session.close()
-            db.session.remove()
-            # Dispose of pooled connections to force new ones
-            db.engine.dispose()
-            logger.info("✅ [DATABASE] Session and connection pool refreshed successfully")
-    except Exception as e:
-        logger.warning(f"⚠️ [DATABASE] Session refresh failed: {e}")
-
-def _db_operation_with_retry(operation_func, operation_name: str, max_retries: int = 2):
-    """
-    🔥 RETRY WRAPPER: Retry database operations with connection refresh on failure
-    
-    Handles psycopg2.InterfaceError (connection closed) by refreshing session and retrying.
-    This fixes the "silent failure" bug where stale connections cause all writes to fail.
+    **KEY FIX**: Disposes of SQLAlchemy engine to clear poisoned connection pool.
     
     Args:
-        operation_func: Function to execute (must return bool for success/failure)
+        operation_func: Function to retry (should accept no arguments)
         operation_name: Name for logging
-        max_retries: Number of retry attempts (default: 2)
-        
+        max_retries: Number of retry attempts (default: 3 for reads, use 5 for writes)
+        base_delay: Base delay in seconds for exponential backoff (default: 0.5s)
+    
     Returns:
-        bool: True if operation succeeded, False if all retries failed
+        Result from operation_func, or raises exception on failure
+    """
+    from sqlalchemy.exc import InterfaceError, OperationalError, InvalidRequestError, DetachedInstanceError
+    
+    last_error = None
+    
+    for attempt in range(max_retries):
+        try:
+            # On retry attempts, aggressively refresh database state
+            if attempt > 0:
+                try:
+                    logger.info(f"🔄 [DATABASE RETRY] Attempt {attempt + 1}/{max_retries} for {operation_name}")
+                    # 🔥 CRITICAL FIX: Wrap in app context for Flask-SQLAlchemy
+                    with app.app_context():
+                        db.session.rollback()  # Clear any bad transaction state
+                        db.session.remove()  # Remove stale session from registry
+                        db.engine.dispose()  # 🔥 CRITICAL: Dispose entire connection pool to clear poisoned connections
+                    logger.info(f"✅ [DATABASE REFRESH] Engine disposed, pool cleared")
+                except Exception as refresh_error:
+                    logger.warning(f"⚠️ Session/engine refresh error: {refresh_error}")
+            
+            # Execute the operation
+            return operation_func()
+            
+        except (InterfaceError, OperationalError, psycopg2.InterfaceError, InvalidRequestError, DetachedInstanceError) as db_error:
+            last_error = db_error
+            logger.error(f"❌ Database error in {operation_name} (attempt {attempt + 1}/{max_retries}): {db_error}", exc_info=True)
+            
+            # Try to rollback on error
+            try:
+                db.session.rollback()
+            except:
+                pass
+            
+            # If not the last attempt, wait with exponential backoff
+            if attempt < max_retries - 1:
+                delay = base_delay * (2 ** attempt)  # Exponential: 0.5s, 1s, 2s, 4s...
+                logger.info(f"⏳ Waiting {delay:.1f}s before retry...")
+                time.sleep(delay)
+            else:
+                # Last attempt failed - re-raise
+                logger.error(f"🚨 All {max_retries} retries exhausted for {operation_name}")
+                raise
+    
+    # Should never reach here due to raise above, but for safety
+    raise last_error
+
+# DEPRECATED: Old retry function kept for backward compatibility  
+def _db_operation_with_retry(operation_func, operation_name: str, max_retries: int = 2):
+    """
+    DEPRECATED: Use _db_retry_with_engine_refresh instead.
+    This old version doesn't dispose of the engine properly.
     """
     for attempt in range(max_retries + 1):
         try:
@@ -69,7 +101,6 @@ def _db_operation_with_retry(operation_func, operation_name: str, max_retries: i
                 # Operation returned False but didn't raise exception
                 if attempt < max_retries:
                     logger.warning(f"⚠️ [DATABASE RETRY] {operation_name} returned False, attempt {attempt + 1}/{max_retries + 1}")
-                    _refresh_db_session()
                     time.sleep(0.5 * (attempt + 1))  # Exponential backoff
                 else:
                     logger.error(f"❌ [DATABASE RETRY] {operation_name} failed after {max_retries + 1} attempts")
@@ -265,31 +296,15 @@ def _update_token_performance(token_address: str) -> None:
     
     CRITICAL: This function is called from OUTSIDE the exit write transaction
     to avoid nested app.app_context() and session conflicts.
-    🔥 CRITICAL FIX: Adds retry logic with session refresh to handle stale connections.
+    🔥 CRITICAL FIX: Uses centralized retry helper with engine disposal (max_retries=5 for write).
     """
-    import psycopg2
     from sqlalchemy import text
-    from sqlalchemy.exc import InterfaceError, OperationalError
     from production_logger import prod_log
     
-    max_retries = 3
-    last_error = None
-    
-    for attempt in range(max_retries):
-        # 🔥 WRAP IN APP CONTEXT: Called from OUTSIDE the exit write transaction
+    def _do_update():
         with app.app_context():
-            try:
-                # 🔥 CRITICAL: Refresh session on retry attempts (handles stale connections)
-                if attempt > 0:
-                    try:
-                        db.session.rollback()  # Clear any bad state
-                        db.session.remove()  # Remove stale session
-                        logger.info(f"🔄 [DATABASE RETRY] Attempt {attempt + 1}/{max_retries} for token_performance update")
-                    except Exception as refresh_error:
-                        logger.warning(f"⚠️ Session refresh error: {refresh_error}")
-                
-                logger.error(f"📊 [TRACE] _update_token_performance CALLED for {token_address}")
-                logger.info(f"📊 [TOKEN PERFORMANCE] Starting auto-update for {token_address}")
+            logger.error(f"📊 [TRACE] _update_token_performance CALLED for {token_address}")
+            logger.info(f"📊 [TOKEN PERFORMANCE] Starting auto-update for {token_address}")
             
             # Get all exits for this token
             exits_query = text("""
@@ -310,184 +325,184 @@ def _update_token_performance(token_address: str) -> None:
                     max_roi_pct
                 FROM exit_signals
                 WHERE token_address = :addr
-                ORDER BY exit_timestamp ASC
-            """)
-            
-            exits = db.session.execute(exits_query, {"addr": token_address}).fetchall()
-            
-            if not exits:
-                logger.warning(f"⚠️ [TOKEN PERFORMANCE] No exits found for {token_address}")
-                return
-            
-            logger.info(f"📊 [TOKEN PERFORMANCE] Found {len(exits)} exit(s) for {token_address}")
-            
-            # Get token info from first exit
-            first_exit = exits[0]
-            token_name = first_exit[0]
-            token_symbol = first_exit[1]
-            entry_timestamp = first_exit[2]
-            entry_price = first_exit[3]
-            entry_market_cap = first_exit[4]
-            
-            # Calculate max ROI across all exits
-            max_roi_pct = max((e[13] or e[8] or 0) for e in exits)
-            
-            # Calculate total time held (entry to last exit)
-            last_exit_timestamp = exits[-1][5]
-            total_time_held_hours = (last_exit_timestamp - entry_timestamp).total_seconds() / 3600
-            
-            # Prepare ALL exit data (including final SELL if exists)
-            all_exits = []
-            for idx, exit_row in enumerate(exits):
-                all_exits.append({
-                    'timestamp': exit_row[5],
-                    'price': exit_row[6],
-                    'market_cap': exit_row[7],
-                    'roi_pct': exit_row[8],
-                    'type': exit_row[9],
-                    'reason': exit_row[10],
-                    'percent_sold': exit_row[11],
-                    'hours_held': exit_row[12]
-                })
-            
-            # Calculate weighted ROI and $10 investment return
-            # CRITICAL: percent_to_exit is % of ORIGINAL position, not remaining
-            total_weighted_roi = 0
-            total_weight = 0
-            investment_10_return = 0
-            original_investment = 10.0
-            
-            for ed in all_exits:
-                percent_sold = ed.get('percent_sold') or 0
-                roi_pct = ed.get('roi_pct') or 0
+                    ORDER BY exit_timestamp ASC
+                """)
                 
-                if percent_sold > 0:
-                    # Weighted ROI calculation (% of original position)
-                    total_weighted_roi += roi_pct * (percent_sold / 100.0)
-                    total_weight += (percent_sold / 100.0)
+                exits = db.session.execute(exits_query, {"addr": token_address}).fetchall()
+                
+                if not exits:
+                    logger.warning(f"⚠️ [TOKEN PERFORMANCE] No exits found for {token_address}")
+                    return
+                
+                logger.info(f"📊 [TOKEN PERFORMANCE] Found {len(exits)} exit(s) for {token_address}")
+                
+                # Get token info from first exit
+                first_exit = exits[0]
+                token_name = first_exit[0]
+                token_symbol = first_exit[1]
+                entry_timestamp = first_exit[2]
+                entry_price = first_exit[3]
+                entry_market_cap = first_exit[4]
+                
+                # Calculate max ROI across all exits
+                max_roi_pct = max((e[13] or e[8] or 0) for e in exits)
+                
+                # Calculate total time held (entry to last exit)
+                last_exit_timestamp = exits[-1][5]
+                total_time_held_hours = (last_exit_timestamp - entry_timestamp).total_seconds() / 3600
+                
+                # Prepare ALL exit data (including final SELL if exists)
+                all_exits = []
+                for idx, exit_row in enumerate(exits):
+                    all_exits.append({
+                        'timestamp': exit_row[5],
+                        'price': exit_row[6],
+                        'market_cap': exit_row[7],
+                        'roi_pct': exit_row[8],
+                        'type': exit_row[9],
+                        'reason': exit_row[10],
+                        'percent_sold': exit_row[11],
+                        'hours_held': exit_row[12]
+                    })
+                
+                # Calculate weighted ROI and $10 investment return
+                # CRITICAL: percent_to_exit is % of ORIGINAL position, not remaining
+                total_weighted_roi = 0
+                total_weight = 0
+                investment_10_return = 0
+                original_investment = 10.0
+                
+                for ed in all_exits:
+                    percent_sold = ed.get('percent_sold') or 0
+                    roi_pct = ed.get('roi_pct') or 0
                     
-                    # $10 investment calculation (% of original $10)
-                    portion = original_investment * (percent_sold / 100.0)
-                    portion_return = portion * (1 + roi_pct / 100.0)
-                    investment_10_return += portion_return
-            
-            # If we didn't exit 100%, add remaining at break-even
-            if total_weight < 1.0:
-                remaining_percent = 1.0 - total_weight
-                remaining_value = original_investment * remaining_percent
-                investment_10_return += remaining_value
-            
-            # Final weighted ROI
-            if total_weight > 0:
-                total_roi_pct = total_weighted_roi / total_weight
-            else:
-                # If no percent_sold data, use simple average
-                total_roi_pct = sum(ed.get('roi_pct', 0) for ed in all_exits) / len(all_exits)
-            
-            # For display: use first 3 exits only
-            exit_data = all_exits[:3]
-            
-            # Determine outcome category
-            if total_roi_pct < 0:
-                outcome_category = 'FAILURE'
-            elif total_roi_pct < 60:
-                outcome_category = 'LOW_PERFORMER'
-            else:
-                outcome_category = 'SUCCESSFUL'
-            
-            # Check if record exists
-            existing = TokenPerformance.query.filter_by(token_address=token_address).first()
-            
-            if existing:
-                # Update existing record
-                existing.token_name = token_name
-                existing.token_symbol = token_symbol
-                existing.entry_timestamp = entry_timestamp
-                existing.entry_market_cap = entry_market_cap
-                existing.entry_price = entry_price
-                existing.total_time_held_hours = total_time_held_hours
-                existing.total_roi_pct = total_roi_pct
-                existing.max_roi_pct = max_roi_pct
-                existing.investment_10_return = investment_10_return
-                existing.outcome_category = outcome_category
+                    if percent_sold > 0:
+                        # Weighted ROI calculation (% of original position)
+                        total_weighted_roi += roi_pct * (percent_sold / 100.0)
+                        total_weight += (percent_sold / 100.0)
+                        
+                        # $10 investment calculation (% of original $10)
+                        portion = original_investment * (percent_sold / 100.0)
+                        portion_return = portion * (1 + roi_pct / 100.0)
+                        investment_10_return += portion_return
                 
-                # Update exits
-                for idx, ed in enumerate(exit_data, 1):
-                    if idx == 1:
-                        existing.exit1_timestamp = ed.get('timestamp')
-                        existing.exit1_market_cap = ed.get('market_cap')
-                        existing.exit1_price = ed.get('price')
-                        existing.exit1_roi_pct = ed.get('roi_pct')
-                        existing.exit1_type = ed.get('type')
-                        existing.exit1_reason = ed.get('reason')
-                        existing.exit1_percent_sold = ed.get('percent_sold')
-                    elif idx == 2:
-                        existing.exit2_timestamp = ed.get('timestamp')
-                        existing.exit2_market_cap = ed.get('market_cap')
-                        existing.exit2_price = ed.get('price')
-                        existing.exit2_roi_pct = ed.get('roi_pct')
-                        existing.exit2_type = ed.get('type')
-                        existing.exit2_reason = ed.get('reason')
-                        existing.exit2_percent_sold = ed.get('percent_sold')
-                    elif idx == 3:
-                        existing.exit3_timestamp = ed.get('timestamp')
-                        existing.exit3_market_cap = ed.get('market_cap')
-                        existing.exit3_price = ed.get('price')
-                        existing.exit3_roi_pct = ed.get('roi_pct')
-                        existing.exit3_type = ed.get('type')
-                        existing.exit3_reason = ed.get('reason')
-                        existing.exit3_percent_sold = ed.get('percent_sold')
-            else:
-                # Create new record
-                new_record = TokenPerformance(
-                    token_address=token_address,
-                    token_name=token_name,
-                    token_symbol=token_symbol,
-                    entry_timestamp=entry_timestamp,
-                    entry_market_cap=entry_market_cap,
-                    entry_price=entry_price,
-                    total_time_held_hours=total_time_held_hours,
-                    total_roi_pct=total_roi_pct,
-                    max_roi_pct=max_roi_pct,
-                    investment_10_return=investment_10_return,
-                    outcome_category=outcome_category
-                )
+                # If we didn't exit 100%, add remaining at break-even
+                if total_weight < 1.0:
+                    remaining_percent = 1.0 - total_weight
+                    remaining_value = original_investment * remaining_percent
+                    investment_10_return += remaining_value
                 
-                # Add exits
-                for idx, ed in enumerate(exit_data, 1):
-                    if idx == 1:
-                        new_record.exit1_timestamp = ed.get('timestamp')
-                        new_record.exit1_market_cap = ed.get('market_cap')
-                        new_record.exit1_price = ed.get('price')
-                        new_record.exit1_roi_pct = ed.get('roi_pct')
-                        new_record.exit1_type = ed.get('type')
-                        new_record.exit1_reason = ed.get('reason')
-                        new_record.exit1_percent_sold = ed.get('percent_sold')
-                    elif idx == 2:
-                        new_record.exit2_timestamp = ed.get('timestamp')
-                        new_record.exit2_market_cap = ed.get('market_cap')
-                        new_record.exit2_price = ed.get('price')
-                        new_record.exit2_roi_pct = ed.get('roi_pct')
-                        new_record.exit2_type = ed.get('type')
-                        new_record.exit2_reason = ed.get('reason')
-                        new_record.exit2_percent_sold = ed.get('percent_sold')
-                    elif idx == 3:
-                        new_record.exit3_timestamp = ed.get('timestamp')
-                        new_record.exit3_market_cap = ed.get('market_cap')
-                        new_record.exit3_price = ed.get('price')
-                        new_record.exit3_roi_pct = ed.get('roi_pct')
-                        new_record.exit3_type = ed.get('type')
-                        new_record.exit3_reason = ed.get('reason')
-                        new_record.exit3_percent_sold = ed.get('percent_sold')
+                # Final weighted ROI
+                if total_weight > 0:
+                    total_roi_pct = total_weighted_roi / total_weight
+                else:
+                    # If no percent_sold data, use simple average
+                    total_roi_pct = sum(ed.get('roi_pct', 0) for ed in all_exits) / len(all_exits)
                 
-                db.session.add(new_record)
-                logger.error(f"📊 [TRACE] Added new TokenPerformance record for {token_name}")
-            
-            db.session.commit()
-            logger.error(f"✅ [TRACE] db.session.commit() completed for token_performance")
-            logger.info(f"✅ [TOKEN PERFORMANCE] Successfully committed performance data for {token_name}")
-            
-            # Alert production logger on success
+                # For display: use first 3 exits only
+                exit_data = all_exits[:3]
+                
+                # Determine outcome category
+                if total_roi_pct < 0:
+                    outcome_category = 'FAILURE'
+                elif total_roi_pct < 60:
+                    outcome_category = 'LOW_PERFORMER'
+                else:
+                    outcome_category = 'SUCCESSFUL'
+                
+                # Check if record exists
+                existing = TokenPerformance.query.filter_by(token_address=token_address).first()
+                
+                if existing:
+                    # Update existing record
+                    existing.token_name = token_name
+                    existing.token_symbol = token_symbol
+                    existing.entry_timestamp = entry_timestamp
+                    existing.entry_market_cap = entry_market_cap
+                    existing.entry_price = entry_price
+                    existing.total_time_held_hours = total_time_held_hours
+                    existing.total_roi_pct = total_roi_pct
+                    existing.max_roi_pct = max_roi_pct
+                    existing.investment_10_return = investment_10_return
+                    existing.outcome_category = outcome_category
+                    
+                    # Update exits
+                    for idx, ed in enumerate(exit_data, 1):
+                        if idx == 1:
+                            existing.exit1_timestamp = ed.get('timestamp')
+                            existing.exit1_market_cap = ed.get('market_cap')
+                            existing.exit1_price = ed.get('price')
+                            existing.exit1_roi_pct = ed.get('roi_pct')
+                            existing.exit1_type = ed.get('type')
+                            existing.exit1_reason = ed.get('reason')
+                            existing.exit1_percent_sold = ed.get('percent_sold')
+                        elif idx == 2:
+                            existing.exit2_timestamp = ed.get('timestamp')
+                            existing.exit2_market_cap = ed.get('market_cap')
+                            existing.exit2_price = ed.get('price')
+                            existing.exit2_roi_pct = ed.get('roi_pct')
+                            existing.exit2_type = ed.get('type')
+                            existing.exit2_reason = ed.get('reason')
+                            existing.exit2_percent_sold = ed.get('percent_sold')
+                        elif idx == 3:
+                            existing.exit3_timestamp = ed.get('timestamp')
+                            existing.exit3_market_cap = ed.get('market_cap')
+                            existing.exit3_price = ed.get('price')
+                            existing.exit3_roi_pct = ed.get('roi_pct')
+                            existing.exit3_type = ed.get('type')
+                            existing.exit3_reason = ed.get('reason')
+                            existing.exit3_percent_sold = ed.get('percent_sold')
+                else:
+                    # Create new record
+                    new_record = TokenPerformance(
+                        token_address=token_address,
+                        token_name=token_name,
+                        token_symbol=token_symbol,
+                        entry_timestamp=entry_timestamp,
+                        entry_market_cap=entry_market_cap,
+                        entry_price=entry_price,
+                        total_time_held_hours=total_time_held_hours,
+                        total_roi_pct=total_roi_pct,
+                        max_roi_pct=max_roi_pct,
+                        investment_10_return=investment_10_return,
+                        outcome_category=outcome_category
+                    )
+                    
+                    # Add exits
+                    for idx, ed in enumerate(exit_data, 1):
+                        if idx == 1:
+                            new_record.exit1_timestamp = ed.get('timestamp')
+                            new_record.exit1_market_cap = ed.get('market_cap')
+                            new_record.exit1_price = ed.get('price')
+                            new_record.exit1_roi_pct = ed.get('roi_pct')
+                            new_record.exit1_type = ed.get('type')
+                            new_record.exit1_reason = ed.get('reason')
+                            new_record.exit1_percent_sold = ed.get('percent_sold')
+                        elif idx == 2:
+                            new_record.exit2_timestamp = ed.get('timestamp')
+                            new_record.exit2_market_cap = ed.get('market_cap')
+                            new_record.exit2_price = ed.get('price')
+                            new_record.exit2_roi_pct = ed.get('roi_pct')
+                            new_record.exit2_type = ed.get('type')
+                            new_record.exit2_reason = ed.get('reason')
+                            new_record.exit2_percent_sold = ed.get('percent_sold')
+                        elif idx == 3:
+                            new_record.exit3_timestamp = ed.get('timestamp')
+                            new_record.exit3_market_cap = ed.get('market_cap')
+                            new_record.exit3_price = ed.get('price')
+                            new_record.exit3_roi_pct = ed.get('roi_pct')
+                            new_record.exit3_type = ed.get('type')
+                            new_record.exit3_reason = ed.get('reason')
+                            new_record.exit3_percent_sold = ed.get('percent_sold')
+                    
+                    db.session.add(new_record)
+                    logger.error(f"📊 [TRACE] Added new TokenPerformance record for {token_name}")
+                
+                db.session.commit()
+                logger.error(f"✅ [TRACE] db.session.commit() completed for token_performance")
+                logger.info(f"✅ [TOKEN PERFORMANCE] Successfully committed performance data for {token_name}")
+                
+                # Alert production logger on success
                 prod_log.info(
                     event_type='token_performance_updated',
                     message=f"token_performance updated for {token_name}",
@@ -501,45 +516,20 @@ def _update_token_performance(token_address: str) -> None:
                     }
                 )
                 
-                # Success - exit retry loop
-                return
-                
-            except (InterfaceError, OperationalError, psycopg2.InterfaceError) as db_error:
-                last_error = db_error
-                logger.error(f"❌ Database connection error (attempt {attempt + 1}/{max_retries}): {db_error}", exc_info=True)
-                
-                try:
-                    db.session.rollback()
-                except:
-                    pass
-                
-                if attempt < max_retries - 1:
-                    time.sleep(0.5 * (attempt + 1))  # Exponential backoff
-                    continue  # Retry
-                    
-            except Exception as e:
-                last_error = e
-                logger.error(f"🔥 [TOKEN PERFORMANCE] Exception during update (attempt {attempt + 1}/{max_retries}): {e}", exc_info=True)
-                
-                try:
-                    db.session.rollback()
-                except:
-                    pass
-                
-                if attempt < max_retries - 1:
-                    time.sleep(0.5 * (attempt + 1))  # Exponential backoff
-                    continue  # Retry
-    
-    # All retries failed
-    logger.error(f"🚨 [TOKEN PERFORMANCE] All {max_retries} retry attempts failed for {token_address}")
-    prod_log.error(
-        event_type='token_performance_failed',
-        message=f"token_performance update failed after {max_retries} attempts",
-        token_address=token_address,
-        details={'error_type': type(last_error).__name__, 'error': str(last_error)}
-    )
-    # Don't raise - log error but allow program to continue
-    logger.warning(f"⚠️ [TOKEN PERFORMANCE] Continuing despite failure - data loss for {token_address}")
+    try:
+        # Use centralized retry with max_retries=5 (write operation)
+        _db_retry_with_engine_refresh(_do_update, f"token_performance_update_{token_address[:8]}", max_retries=5)
+    except Exception as e:
+        # All retries failed - log error but don't crash the program
+        logger.error(f"🚨 [TOKEN PERFORMANCE] All retries exhausted for {token_address}: {e}")
+        prod_log.error(
+            event_type='token_performance_failed',
+            message=f"token_performance update failed after retries",
+            token_address=token_address,
+            details={'error_type': type(e).__name__, 'error': str(e)}
+        )
+        # Don't raise - log error but allow program to continue
+        logger.warning(f"⚠️ [TOKEN PERFORMANCE] Continuing despite failure - data loss for {token_address}")
 
 def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: float, 
                              entry_signal_type: str = "UNKNOWN", hours_held: Optional[float] = None,

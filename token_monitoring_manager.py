@@ -25,78 +25,118 @@ from production_logger import prod_log
 
 logger = logging.getLogger(__name__)
 
+# 🔥 CENTRALIZED DATABASE RETRY HELPER
+def _db_retry_with_engine_refresh(operation_func, operation_name: str, max_retries: int = 3, base_delay: float = 0.5):
+    """
+    Centralized retry helper that properly handles stale database connections.
+    
+    **KEY FIX**: Disposes of SQLAlchemy engine to clear poisoned connection pool.
+    
+    Args:
+        operation_func: Function to retry (should accept no arguments)
+        operation_name: Name for logging
+        max_retries: Number of retry attempts (default: 3 for reads, use 5 for writes)
+        base_delay: Base delay in seconds for exponential backoff (default: 0.5s)
+    
+    Returns:
+        Result from operation_func, or raises exception on failure
+    """
+    import psycopg2
+    from sqlalchemy.exc import InterfaceError, OperationalError, InvalidRequestError, DetachedInstanceError
+    from models import db
+    
+    last_error = None
+    
+    for attempt in range(max_retries):
+        try:
+            # On retry attempts, aggressively refresh database state
+            if attempt > 0:
+                from models import app
+                try:
+                    logger.info(f"🔄 [DATABASE RETRY] Attempt {attempt + 1}/{max_retries} for {operation_name}")
+                    # 🔥 CRITICAL FIX: Wrap in app context for Flask-SQLAlchemy
+                    with app.app_context():
+                        db.session.rollback()  # Clear any bad transaction state
+                        db.session.remove()  # Remove stale session from registry
+                        db.engine.dispose()  # 🔥 CRITICAL: Dispose entire connection pool to clear poisoned connections
+                    logger.info(f"✅ [DATABASE REFRESH] Engine disposed, pool cleared")
+                except Exception as refresh_error:
+                    logger.warning(f"⚠️ Session/engine refresh error: {refresh_error}")
+            
+            # Execute the operation
+            return operation_func()
+            
+        except (InterfaceError, OperationalError, psycopg2.InterfaceError, InvalidRequestError, DetachedInstanceError) as db_error:
+            last_error = db_error
+            logger.error(f"❌ Database error in {operation_name} (attempt {attempt + 1}/{max_retries}): {db_error}", exc_info=True)
+            
+            # Try to rollback on error
+            try:
+                db.session.rollback()
+            except:
+                pass
+            
+            # If not the last attempt, wait with exponential backoff
+            if attempt < max_retries - 1:
+                delay = base_delay * (2 ** attempt)  # Exponential: 0.5s, 1s, 2s, 4s...
+                logger.info(f"⏳ Waiting {delay:.1f}s before retry...")
+                time.sleep(delay)
+            else:
+                # Last attempt failed - re-raise
+                logger.error(f"🚨 All {max_retries} retries exhausted for {operation_name}")
+                raise
+    
+    # Should never reach here due to raise above, but for safety
+    raise last_error
+
 # 🔒 DATABASE-BACKED SIGNAL TRACKING (Restart-Proof)
 def check_signal_already_sent(token_address: str, signal_type: str, session_id: str = None) -> bool:
     """
     Check if a signal was already sent for this token (survives restarts).
     Returns True if duplicate, False if safe to send.
     
-    🔥 CRITICAL FIX: Handles stale database connections with session refresh + retry.
+    🔥 CRITICAL FIX: Uses centralized retry helper with engine disposal.
     FAIL-CLOSED: On database errors, returns True (blocks signal) to prevent duplicates.
     SESSION + HISTORICAL AWARE: Checks both current session AND all historical sessions.
     """
-    import psycopg2
-    from sqlalchemy.exc import InterfaceError, OperationalError
+    from models import app, db, SignalHistory
     
-    max_retries = 2
-    for attempt in range(max_retries):
-        try:
-            from models import app, db, SignalHistory
-            with app.app_context():
-                # 🔥 CRITICAL: Refresh session on retry attempts (handles stale connections)
-                if attempt > 0:
-                    try:
-                        db.session.rollback()  # Clear any bad state
-                        db.session.remove()  # Remove stale session
-                        logger.info(f"🔄 [DATABASE RETRY] Attempt {attempt + 1}/{max_retries} for signal check")
-                    except Exception as refresh_error:
-                        logger.warning(f"⚠️ Session refresh error: {refresh_error}")
-                
-                # Fast path: Check current session first
-                if session_id:
-                    session_signal = SignalHistory.query.filter_by(
-                        token_address=token_address,
-                        signal_type=signal_type,
-                        monitoring_session_id=session_id
-                    ).first()
-                    
-                    if session_signal:
-                        time_since = (datetime.utcnow() - session_signal.signal_timestamp).total_seconds()
-                        logger.warning(f"🚫 DUPLICATE BLOCKED (CURRENT SESSION): {signal_type} for {token_address[:8]}... sent {time_since:.0f}s ago")
-                        return True
-                
-                # Safety net: Check ALL historical sessions
-                any_signal = SignalHistory.query.filter_by(
+    def _do_check():
+        with app.app_context():
+            # Fast path: Check current session first
+            if session_id:
+                session_signal = SignalHistory.query.filter_by(
                     token_address=token_address,
-                    signal_type=signal_type
+                    signal_type=signal_type,
+                    monitoring_session_id=session_id
                 ).first()
                 
-                if any_signal:
-                    time_since = (datetime.utcnow() - any_signal.signal_timestamp).total_seconds()
-                    session_info = f" (session: {any_signal.monitoring_session_id[:8]}...)" if any_signal.monitoring_session_id else ""
-                    logger.warning(f"🚫 DUPLICATE BLOCKED (HISTORICAL): {signal_type} for {token_address[:8]}... sent {time_since:.0f}s ago{session_info}")
+                if session_signal:
+                    time_since = (datetime.utcnow() - session_signal.signal_timestamp).total_seconds()
+                    logger.warning(f"🚫 DUPLICATE BLOCKED (CURRENT SESSION): {signal_type} for {token_address[:8]}... sent {time_since:.0f}s ago")
                     return True
-                
-                return False
-                
-        except (InterfaceError, OperationalError, psycopg2.InterfaceError) as db_error:
-            logger.error(f"❌ Database connection error (attempt {attempt + 1}/{max_retries}): {db_error}", exc_info=True)
-            if attempt < max_retries - 1:
-                time.sleep(0.5)  # Brief delay before retry
-                continue
-            else:
-                # FAIL-CLOSED after all retries: Block signal to prevent duplicates
-                logger.error(f"🚨 FAIL-CLOSED: Blocking {signal_type} for {token_address[:8]}... after {max_retries} failed attempts")
+            
+            # Safety net: Check ALL historical sessions
+            any_signal = SignalHistory.query.filter_by(
+                token_address=token_address,
+                signal_type=signal_type
+            ).first()
+            
+            if any_signal:
+                time_since = (datetime.utcnow() - any_signal.signal_timestamp).total_seconds()
+                session_info = f" (session: {any_signal.monitoring_session_id[:8]}...)" if any_signal.monitoring_session_id else ""
+                logger.warning(f"🚫 DUPLICATE BLOCKED (HISTORICAL): {signal_type} for {token_address[:8]}... sent {time_since:.0f}s ago{session_info}")
                 return True
-                
-        except Exception as e:
-            logger.error(f"❌ Error checking signal history: {e}", exc_info=True)
-            # FAIL-CLOSED: On non-connection errors, block signal to prevent duplicates
-            logger.warning(f"⚠️ FAIL-CLOSED: Blocking {signal_type} for {token_address[:8]}... due to error")
-            return True
+            
+            return False
     
-    # Should never reach here, but fail-closed just in case
-    return True
+    try:
+        # Use centralized retry with max_retries=3 (read operation)
+        return _db_retry_with_engine_refresh(_do_check, f"check_signal_{signal_type}_{token_address[:8]}", max_retries=3)
+    except Exception as e:
+        # FAIL-CLOSED: Return True to block signal on any error
+        logger.error(f"🚨 FAIL-CLOSED: Blocking {signal_type} for {token_address[:8]} due to error: {e}")
+        return True
 
 def check_monitoring_should_stop(token_address: str, session_id: str = None, session_start_time: datetime = None) -> tuple:
     """
@@ -170,10 +210,12 @@ def record_signal_sent(token_address: str, token_name: str, token_symbol: str,
                        session_id: str = None, session_start: datetime = None):
     """
     Persist signal to database with atomic transaction, verification, and retry logic.
+    🔥 CRITICAL FIX: Uses centralized retry helper with engine disposal (max_retries=5 for write).
     FAIL-CLOSED: Raises exception if database write fails after retries.
     3-LAYER LOGGING: Always logs to file even if DB fails.
     """
     from utils.signal_logger import log_signal, log_database_operation
+    from models import app, db, SignalHistory
     
     # Payload for file logging (independent of DB)
     payload = {
@@ -182,120 +224,82 @@ def record_signal_sent(token_address: str, token_name: str, token_symbol: str,
         "market_cap": market_cap
     }
     
-    import psycopg2
-    from sqlalchemy.exc import InterfaceError, OperationalError
-    
-    max_retries = 3
-    last_error = None
-    
-    for attempt in range(max_retries):
-        try:
-            from models import app, db, SignalHistory
-            with app.app_context():
-                # 🔥 CRITICAL: Refresh session on retry attempts (handles stale connections)
-                if attempt > 0:
-                    try:
-                        db.session.rollback()  # Clear any bad state
-                        db.session.remove()  # Remove stale session
-                        logger.info(f"🔄 [DATABASE RETRY] Attempt {attempt + 1}/{max_retries} for record_signal_sent")
-                    except Exception as refresh_error:
-                        logger.warning(f"⚠️ Session refresh error: {refresh_error}")
-                
-                # SESSION-AWARE TP COUNT: Only count TP signals from current session
-                base_filters = [
-                    SignalHistory.token_address == token_address,
-                    SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3', 'TP_4'])
-                ]
-                
-                if session_id:
-                    base_filters.append(SignalHistory.monitoring_session_id == session_id)
-                elif session_start:
-                    base_filters.append(SignalHistory.monitoring_session_start >= session_start)
-                
-                tp_count = SignalHistory.query.filter(*base_filters).count()
-                
-                # Determine if monitoring should stop
-                is_sell = signal_type == 'SELL'
-                is_third_tp = signal_type in ['TP_1', 'TP_2', 'TP_3', 'TP_4'] and (tp_count + 1) >= 3
-                monitoring_active = not (is_sell or is_third_tp)
-                
-                # Create signal record
-                signal = SignalHistory(
-                    token_address=token_address,
-                    token_name=token_name,
-                    token_symbol=token_symbol,
-                    signal_type=signal_type,
-                    roi_at_signal=roi_pct,
-                    price_at_signal=price,
-                    market_cap_at_signal=market_cap,
-                    monitoring_active=monitoring_active,
-                    tp_count=tp_count + 1 if signal_type in ['TP_1', 'TP_2', 'TP_3', 'TP_4'] else 0,
-                    monitoring_session_id=session_id,
-                    monitoring_session_start=session_start
-                )
-                
-                db.session.add(signal)
-                db.session.commit()
-                
-                log_database_operation(token_address, signal_type, "COMMIT", True)
-                
-                # VERIFY write succeeded
-                verify = SignalHistory.query.filter_by(
-                    token_address=token_address,
-                    signal_type=signal_type,
-                    monitoring_session_id=session_id
-                ).first()
-                
-                if not verify:
-                    raise RuntimeError(f"DB write verification failed for {signal_type}")
-                
-                log_database_operation(token_address, signal_type, "VERIFY", True, verification_passed=True)
-                
-                # Log to file (3-layer logging)
-                log_signal(token_address, signal_type, session_id, payload, token_name, token_symbol)
-                
-                status = "🛑 STOP" if not monitoring_active else "✅ CONTINUE"
-                session_info = f" [Session: {session_id[:8]}...]" if session_id else ""
-                logger.info(f"💾 Signal recorded: {token_name} - {signal_type} ({status} monitoring){session_info}")
-                
-                return True  # Success
-                
-        except (InterfaceError, OperationalError, psycopg2.InterfaceError) as db_error:
-            last_error = db_error
-            logger.error(f"❌ Database connection error (attempt {attempt + 1}/{max_retries}): {db_error}", exc_info=True)
-            log_database_operation(token_address, signal_type, f"ATTEMPT_{attempt+1}", False, error=str(db_error))
+    def _do_write():
+        with app.app_context():
+            # SESSION-AWARE TP COUNT: Only count TP signals from current session
+            base_filters = [
+                SignalHistory.token_address == token_address,
+                SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3', 'TP_4'])
+            ]
             
-            try:
-                db.session.rollback()
-            except:
-                pass
+            if session_id:
+                base_filters.append(SignalHistory.monitoring_session_id == session_id)
+            elif session_start:
+                base_filters.append(SignalHistory.monitoring_session_start >= session_start)
             
-            if attempt < max_retries - 1:
-                time.sleep(0.5 * (attempt + 1))  # Exponential backoff
-                
-        except Exception as e:
-            last_error = e
-            try:
-                db.session.rollback()
-            except:
-                pass
-            logger.error(f"❌ record_signal_sent attempt {attempt + 1}/{max_retries} failed: {e}", exc_info=True)
-            log_database_operation(token_address, signal_type, f"ATTEMPT_{attempt+1}", False, error=str(e))
+            tp_count = SignalHistory.query.filter(*base_filters).count()
             
-            if attempt < max_retries - 1:
-                time.sleep(0.5 * (attempt + 1))  # Exponential backoff
+            # Determine if monitoring should stop
+            is_sell = signal_type == 'SELL'
+            is_third_tp = signal_type in ['TP_1', 'TP_2', 'TP_3', 'TP_4'] and (tp_count + 1) >= 3
+            monitoring_active = not (is_sell or is_third_tp)
+            
+            # Create signal record
+            signal = SignalHistory(
+                token_address=token_address,
+                token_name=token_name,
+                token_symbol=token_symbol,
+                signal_type=signal_type,
+                roi_at_signal=roi_pct,
+                price_at_signal=price,
+                market_cap_at_signal=market_cap,
+                monitoring_active=monitoring_active,
+                tp_count=tp_count + 1 if signal_type in ['TP_1', 'TP_2', 'TP_3', 'TP_4'] else 0,
+                monitoring_session_id=session_id,
+                monitoring_session_start=session_start
+            )
+            
+            db.session.add(signal)
+            db.session.commit()
+            
+            log_database_operation(token_address, signal_type, "COMMIT", True)
+            
+            # VERIFY write succeeded
+            verify = SignalHistory.query.filter_by(
+                token_address=token_address,
+                signal_type=signal_type,
+                monitoring_session_id=session_id
+            ).first()
+            
+            if not verify:
+                raise RuntimeError(f"DB write verification failed for {signal_type}")
+            
+            log_database_operation(token_address, signal_type, "VERIFY", True, verification_passed=True)
+            
+            # Log to file (3-layer logging)
+            log_signal(token_address, signal_type, session_id, payload, token_name, token_symbol)
+            
+            status = "🛑 STOP" if not monitoring_active else "✅ CONTINUE"
+            session_info = f" [Session: {session_id[:8]}...]" if session_id else ""
+            logger.info(f"💾 Signal recorded: {token_name} - {signal_type} ({status} monitoring){session_info}")
+            
+            return True  # Success
     
-    # All retries failed - log to file and raise
-    log_signal(token_address, signal_type, session_id, {**payload, "db_error": str(last_error)}, token_name, token_symbol)
-    log_database_operation(token_address, signal_type, "FINAL_FAILURE", False, error=str(last_error))
-    
-    error_msg = f"CRITICAL DB WRITE FAILURE for {token_address[:8]}... {signal_type}: {last_error}"
-    logger.critical(error_msg)
-    
-    # TODO: Send admin alert here
-    # alert_admin(error_msg)
-    
-    raise RuntimeError(error_msg)
+    try:
+        # Use centralized retry with max_retries=5 (write operation)
+        return _db_retry_with_engine_refresh(_do_write, f"record_signal_{signal_type}_{token_address[:8]}", max_retries=5)
+    except Exception as e:
+        # All retries failed - log to file and raise
+        log_signal(token_address, signal_type, session_id, {**payload, "db_error": str(e)}, token_name, token_symbol)
+        log_database_operation(token_address, signal_type, "FINAL_FAILURE", False, error=str(e))
+        
+        error_msg = f"CRITICAL DB WRITE FAILURE for {token_address[:8]}... {signal_type}: {e}"
+        logger.critical(error_msg)
+        
+        # TODO: Send admin alert here
+        # alert_admin(error_msg)
+        
+        raise RuntimeError(error_msg)
 
 def build_enriched_token_data(state: TrackingState) -> dict:
     """Build enriched token data for AI learning with all context"""
