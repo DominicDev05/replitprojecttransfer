@@ -91,8 +91,13 @@ class EnhancedTokenFormatter:
             else:
                 liquidity_usd = float(liquidity_data or 0)
             
-            # Extract market cap from FDV (fully diluted valuation)
-            market_cap = float(token_data.get('fdv', 0) or 0)
+            # 🔥 CRITICAL FIX: Use marketCap (actual) instead of fdv (theoretical max)
+            # marketCap = circulating supply * price (correct value)
+            # fdv = total supply * price (can be 100-1000x higher!)
+            market_cap = float(token_data.get('marketCap', 0) or 0)
+            if market_cap == 0:
+                # Fallback to fdv only if marketCap is missing
+                market_cap = float(token_data.get('fdv', 0) or 0)
             
             # Extract creation time
             created_at = 0

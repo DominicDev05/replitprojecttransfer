@@ -158,11 +158,20 @@ class DexScreenerDataVerifier:
                     best_pair = max(solana_pairs, key=lambda x: float((x.get('liquidity') or {}).get('usd', 0)))
                     
                     # Extract accurate data including liquidity lock indicators
+                    # 🔥 CRITICAL FIX: Use marketCap (actual) instead of fdv (theoretical max)
+                    # marketCap = circulating supply * price (correct value)
+                    # fdv = total supply * price (can be 100-1000x higher, causes massive errors)
+                    market_cap_value = float(best_pair.get('marketCap', 0) or 0)
+                    if market_cap_value == 0:
+                        # Fallback to fdv only if marketCap is missing
+                        market_cap_value = float(best_pair.get('fdv', 0) or 0)
+                        logger.warning(f"⚠️ No marketCap for {token_address}, using fdv as fallback: ${market_cap_value:,.0f}")
+                    
                     token_data = {
                         'address': token_address,
                         'name': best_pair.get('baseToken', {}).get('name', 'Unknown'),
                         'symbol': best_pair.get('baseToken', {}).get('symbol', 'Unknown'),
-                        'market_cap': float(best_pair.get('fdv', 0)),
+                        'market_cap': market_cap_value,
                         'liquidity': float(best_pair.get('liquidity', {}).get('usd', 0)),
                         'price': float(best_pair.get('priceUsd', 0)),
                         'volume_24h': float(best_pair.get('volume', {}).get('h24', 0)),
@@ -332,9 +341,16 @@ async def get_token_from_dexscreener(token_address: str) -> Optional[Dict[str, A
                 
                 pair = pairs[0]
                 
+                # 🔥 CRITICAL FIX: Use marketCap (actual) instead of fdv (theoretical max)
+                market_cap_value = float(pair.get('marketCap', 0) or 0)
+                if market_cap_value == 0:
+                    # Fallback to fdv only if marketCap is missing
+                    market_cap_value = float(pair.get('fdv', 0) or 0)
+                    logger.warning(f"⚠️ No marketCap for {token_address}, using fdv as fallback: ${market_cap_value:,.0f}")
+                
                 return {
                     'price': float(pair.get('priceUsd', 0)),
-                    'market_cap': float(pair.get('fdv', 0) or pair.get('marketCap', 0)),
+                    'market_cap': market_cap_value,
                     'liquidity': float(pair.get('liquidity', {}).get('usd', 0))
                 }
             else:
