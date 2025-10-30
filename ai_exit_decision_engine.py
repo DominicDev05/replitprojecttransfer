@@ -358,9 +358,15 @@ class AIExitDecisionEngine:
         self.context_aggregator = TechnicalContextAggregator()
         self.decisions_history = []
         self.load_historical_decisions()
+        
+        # 🎓 Load passive learning data for strategic exit timing
+        self.passive_learning_outcomes = self._load_passive_learning_data()
+        
         self.ai_mode = None  # Will be set based on historical data: 'bootstrap', 'hybrid', or 'full_ai'
         self.historical_pattern_count = 0
         self._determine_ai_mode()
+        
+        logger.info(f"🧠 AI Exit Decision Engine: {len(self.passive_learning_outcomes)} post-exit learning outcomes loaded")
         
     def make_exit_decision(self, token_data: Dict[str, Any], tracking_state) -> ExitDecision:
         """Make intelligent exit decision based on current context"""
@@ -555,8 +561,10 @@ class AIExitDecisionEngine:
         })
         
         # Action 2: Partial exit (20-60%)
-        # 🚨 CRITICAL FIX: Lower threshold to 15% to catch more profit opportunities
-        if current_roi > 15:  # Consider partial exits earlier
+        # 🎯 STRATEGIC EXIT TIMING: Check if historical data suggests waiting longer
+        min_roi_threshold = self._get_strategic_exit_threshold(context, tracking_state)
+        
+        if current_roi > min_roi_threshold:
             partial_score = self._score_partial_exit(context, tracking_state, token_data)
             percent = self._calculate_optimal_partial_percent(context)
             actions.append({
@@ -1509,6 +1517,92 @@ class AIExitDecisionEngine:
         except Exception as e:
             logger.error(f"Error loading decisions history: {e}")
             self.decisions_history = []
+    
+    def _load_passive_learning_data(self) -> List[Dict[str, Any]]:
+        """
+        Load post-exit learning data from passive learning tracker.
+        This data shows what happened to tokens AFTER we exited - crucial for learning if exits were too early/late.
+        """
+        learning_outcomes = []
+        try:
+            # Load from passive learning directory (JSON files for each token)
+            learning_dir = "data/passive_learning"
+            if os.path.exists(learning_dir):
+                for filename in os.listdir(learning_dir):
+                    if filename.endswith('.json'):
+                        filepath = os.path.join(learning_dir, filename)
+                        try:
+                            with open(filepath, 'r') as f:
+                                outcome = json.load(f)
+                                learning_outcomes.append(outcome)
+                        except Exception as e:
+                            logger.error(f"Error loading {filename}: {e}")
+                
+                logger.info(f"🎓 Loaded {len(learning_outcomes)} post-exit learning outcomes from files")
+            else:
+                logger.info("📁 No passive learning directory found yet - will create on first exit")
+            
+            return learning_outcomes
+            
+        except Exception as e:
+            logger.error(f"Error loading passive learning data: {e}")
+            return []
+    
+    def _get_strategic_exit_threshold(self, context: Dict[str, Any], tracking_state) -> float:
+        """
+        🎓 Use passive learning data to determine optimal minimum ROI threshold.
+        Learns from past exits: if we've exited too early historically, raise the threshold.
+        """
+        # Get current position context
+        tp_signals_sent = context.get('tp_signals_sent', 0)
+        momentum_score = context.get('momentum_score', 0.5)
+        trend_strength = context.get('trend_strength', 0.5)
+        
+        # Base thresholds for each TP position (conservative starting points)
+        BASE_THRESHOLDS = {
+            0: 30,   # TP1: Wait for at least +30% ROI
+            1: 60,   # TP2: Wait for at least +60% ROI
+            2: 100,  # TP3: Wait for at least +100% ROI
+        }
+        
+        base_threshold = BASE_THRESHOLDS.get(tp_signals_sent, 30)
+        
+        # 🎓 AI LEARNING: Analyze passive learning outcomes to adjust threshold
+        if len(self.passive_learning_outcomes) >= 3:
+            # Find similar exits that were too early
+            early_exits = []
+            for outcome in self.passive_learning_outcomes:
+                if outcome.get('learning_outcome') == 'sold_too_early':
+                    exit_roi = outcome.get('exit_roi_pct', 0)
+                    peak_after_exit = outcome.get('peak_mc_after_exit', 0)
+                    exit_mc = outcome.get('exit_market_cap', 1)
+                    
+                    if peak_after_exit > exit_mc:
+                        missed_upside_pct = ((peak_after_exit / exit_mc) - 1) * 100
+                        early_exits.append({
+                            'exit_roi': exit_roi,
+                            'missed_upside': missed_upside_pct
+                        })
+            
+            # If we have consistent pattern of early exits, raise threshold
+            if len(early_exits) >= 2:
+                avg_early_exit_roi = sum(e['exit_roi'] for e in early_exits) / len(early_exits)
+                avg_missed_upside = sum(e['missed_upside'] for e in early_exits) / len(early_exits)
+                
+                if avg_missed_upside > 50:  # Consistently missing 50%+ upside
+                    # Raise threshold above historical early exit level
+                    adjusted_threshold = max(base_threshold, avg_early_exit_roi * 1.5)
+                    logger.info(f"🎓 AI Learning: Raising exit threshold to +{adjusted_threshold:.0f}% (learned from {len(early_exits)} early exits, avg missed: +{avg_missed_upside:.0f}%)")
+                    return adjusted_threshold
+        
+        # If strong momentum, wait longer (don't exit into a pump)
+        if momentum_score > 0.7 and trend_strength > 0.6:
+            adjusted_threshold = base_threshold * 1.2
+            logger.info(f"🚀 Strong momentum detected - raising exit threshold to +{adjusted_threshold:.0f}%")
+            return adjusted_threshold
+        
+        logger.info(f"📊 Using base exit threshold: +{base_threshold:.0f}% (TP {tp_signals_sent + 1}/3)")
+        return base_threshold
     
     def _save_decisions_history(self):
         """Save decisions history"""
