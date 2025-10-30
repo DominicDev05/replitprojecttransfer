@@ -95,6 +95,32 @@ The system processes tokens through a multi-stage pipeline:
 
 ## Recent Changes
 
+### October 30, 2025 - Database Optimization & Validation Layer
+
+**3. Comprehensive Database Validation Layer (Deployed)**
+- **Purpose**: Prevent database corruption from impossible values (market cap inflation, extreme ROI spikes, invalid MC/liquidity ratios)
+- **Implementation**: Multi-tier validation system at all database write points
+  - Hard fails: >500% price spikes, impossible MC/liquidity ratios (>100x for mature tokens)
+  - Soft warnings: Anomalies that may indicate issues but aren't corruption
+  - Placeholder support: Allows UPSERT paths for manual/learning tokens
+- **Coverage**: Exit signals, token performance updates, discovery pipeline
+- **Thresholds**: Progressive MC/liquidity ratios (30x/<48h, 50x/<7d, 100x/>7d), price sanity checks, ROI bounds
+- **Files**: validators/metrics.py, unified_sender.py, utils/discovery_deduplicator.py
+- **Status**: ✅ Architect-approved, deployed to development, ready for production
+
+**4. Production Database Cleanup (Completed)**
+- **QCAT Rug Pull**: Fixed ROI from +15.5% to -100%, outcome LOSS (correctly reflects rug pull)
+- **LYNX Market Cap**: Verified within acceptable range (~$143K)
+- **Method**: Direct SQL updates via production database pane
+- **Status**: ✅ Corrupted data cleaned, validation layer prevents future corruption
+
+**5. Token Performance View Migration (Pending User Execution)**
+- **Purpose**: Replace denormalized `token_performance` table with materialized view
+- **Benefits**: Single source of truth (exit_signals), eliminates corruption risk, handles unlimited exits
+- **Features**: Weighted ROI calculation, JSON array of all exits, backward compatibility
+- **File**: migrations/create_token_performance_view.sql
+- **Status**: ⏳ SQL migration created, awaiting user execution on production database
+
 ### October 30, 2025 - Critical Bug Fixes
 
 **1. Market Cap Reading Error (Fixed)**
