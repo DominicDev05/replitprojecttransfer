@@ -1,0 +1,832 @@
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,110 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Future Is Autonomous ($146698 MC)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,110 - solana_tracker_discovery - INFO - ✅ Age validated: The Future Is Autonomous (20.0 min old)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,110 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Future Is Autonomous ($130854 MC)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ Age validated: The Future Is Autonomous (11.2 min old)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Business ($123572 MC)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ Age validated: Business (20.0 min old)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Lumen ($127304 MC)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ Age validated: Lumen (45.4 min old)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Opinion ($195060 MC)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ Age validated: Opinion (669.9 min old)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Justice For KitKat ($100132 MC)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ Age validated: Justice For KitKat (5.1 min old)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 京东 ($105508 MC)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ Age validated: 京东 (509.3 min old)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: UPTOBER ($117704 MC)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ Age validated: UPTOBER (41.5 min old)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Orb ($398073 MC)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ Age validated: Orb (680.2 min old)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Soracle ($344881 MC)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ Age validated: Soracle (1090.4 min old)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: YZY ($258172 MC)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ Age validated: YZY (33.7 min old)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,111 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Future Is Autonomous ($221740 MC)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,112 - solana_tracker_discovery - INFO - ✅ Age validated: The Future Is Autonomous (48.5 min old)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,112 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: In Time ($163200 MC)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,112 - solana_tracker_discovery - INFO - ✅ Age validated: In Time (11.2 min old)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,112 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Remember KitKat ($133681 MC)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,112 - solana_tracker_discovery - INFO - ✅ Age validated: Remember KitKat (6.5 min old)
+2025-10-30 01:33:27.11
+614debff
+User
+2025-10-30 00:33:27,112 - solana_tracker_discovery - INFO - Age filtering: 22 → 22 tokens
+2025-10-30 01:36:36.61
+614debff
+User
+2025-10-30 00:36:36,612 - __main__ - INFO - ✅ Data corrected by DexScreener for JEWSKI
+2025-10-30 01:36:36.61
+614debff
+User
+2025-10-30 00:36:36,612 - __main__ - INFO - 📈 Analyzing chart trends for JEWSKI
+2025-10-30 01:36:36.61
+614debff
+User
+2025-10-30 00:36:36,612 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5MH7c6MESUnGJkyf6UvRxVgmAGJd4BMsZb8mbpdjpump
+2025-10-30 01:36:37.09
+614debff
+User
+2025-10-30 00:36:37,098 - chart_analyzer - INFO - Retrieved price history for 5MH7c6MESUnGJkyf6UvRxVgmAGJd4BMsZb8mbpdjpump: 4 data points
+2025-10-30 01:36:37.09
+614debff
+User
+2025-10-30 00:36:37,099 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000004, peak_distance=-4.5%, h1_change=4.5%, entry_signal=GOOD_MOMENTUM
+2025-10-30 01:36:37.09
+614debff
+User
+2025-10-30 00:36:37,099 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=3
+2025-10-30 01:36:37.09
+614debff
+User
+2025-10-30 00:36:37,099 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=birth)
+2025-10-30 01:36:37.09
+614debff
+User
+2025-10-30 00:36:37,099 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, birth stage, score=3
+2025-10-30 01:36:37.09
+614debff
+User
+2025-10-30 00:36:37,099 - __main__ - INFO - 📊 CHART ANALYSIS: JEWSKI - bullish trend (score: 3, stage: birth)
+2025-10-30 01:36:37.09
+614debff
+User
+2025-10-30 00:36:37,099 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-10-30 01:36:37.10
+614debff
+User
+2025-10-30 00:36:37,100 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), birth stage, bullish: True
+2025-10-30 01:36:37.10
+614debff
+User
+2025-10-30 00:36:37,100 - __main__ - INFO - ⚡ EARLY DETECTION: JEWSKI age 1.5h - no minimum age restriction
+2025-10-30 01:36:37.10
+614debff
+User
+2025-10-30 00:36:37,100 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] JEWSKI (young, 1.5h): Volume ratio 4.12x, threshold 35.0x, all checks passed
+2025-10-30 01:36:37.10
+614debff
+User
+2025-10-30 00:36:37,100 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: JEWSKI - Vol/MC: 4.1x, Liquidity: 36.1%
+2025-10-30 01:36:37.10
+614debff
+User
+2025-10-30 00:36:37,100 - __main__ - INFO - 🔍 Real-time market validation for JEWSKI
+2025-10-30 01:36:37.16
+614debff
+User
+2025-10-30 00:36:37,162 - market_validator - INFO - ✅ Market validation PASSED for 5MH7c6MESUnGJkyf6UvRxVgmAGJd4BMsZb8mbpdjpump
+2025-10-30 01:36:37.16
+614debff
+User
+2025-10-30 00:36:37,162 - market_validator - INFO - 💰 Market Cap: $106,697.00
+2025-10-30 01:36:37.16
+614debff
+User
+2025-10-30 00:36:37,162 - market_validator - INFO - 💧 Liquidity: $38,804.05
+2025-10-30 01:36:37.16
+614debff
+User
+2025-10-30 00:36:37,162 - __main__ - INFO - ✅ Market cap validation PASSED: $106,697.00
+2025-10-30 01:36:37.16
+614debff
+User
+2025-10-30 00:36:37,162 - __main__ - INFO - 🔒 Running comprehensive security verification for JEWSKI
+2025-10-30 01:36:37.16
+614debff
+User
+2025-10-30 00:36:37,163 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for 5MH7c6ME...
+2025-10-30 01:36:37.59
+614debff
+User
+2025-10-30 00:36:37,596 - graduated_security_scoring - INFO - 📊 Calculating risk score for 5MH7c6ME...
+2025-10-30 01:36:37.59
+614debff
+User
+2025-10-30 00:36:37,597 - graduated_security_scoring - WARNING - ❌ No locked liquidity (0 holders): -3 points
+2025-10-30 01:36:37.59
+614debff
+User
+2025-10-30 00:36:37,597 - graduated_security_scoring - WARNING - ⚠️ Low holder count (0): -2 points
+2025-10-30 01:36:37.59
+614debff
+User
+2025-10-30 00:36:37,597 - graduated_security_scoring - INFO - ✅ Renounced contract: +2 points
+2025-10-30 01:36:37.59
+614debff
+User
+2025-10-30 00:36:37,597 - graduated_security_scoring - WARNING - ❌ No liquidity: -2 points
+2025-10-30 01:36:37.59
+614debff
+User
+2025-10-30 00:36:37,597 - graduated_security_scoring - WARNING - ⚠️ BLOCK: Risk score -5 < -3
+2025-10-30 01:36:37.59
+614debff
+User
+2025-10-30 00:36:37,597 - graduated_security_scoring - WARNING - Breakdown: ❌ No locked liquidity: -3 points (high risk) | ⚠️ < 10 holders (0): -2 points | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points
+2025-10-30 01:36:37.59
+614debff
+User
+2025-10-30 00:36:37,597 - fixed_security_verification - WARNING - 📊 Risk Scoring: 5MH7c6ME - Risk Score: -5, Pass to AI: False
+2025-10-30 01:36:37.59
+614debff
+User
+2025-10-30 00:36:37,598 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for JEWSKI: Security verification failed - Risk score: -5, Factors: NO_LP_HOLDERS, LOW_HOLDER_COUNT_0, NO_LIQUIDITY
+2025-10-30 01:36:37.60
+614debff
+User
+2025-10-30 00:36:37,600 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-10-30 01:36:37.60
+614debff
+User
+2025-10-30 00:36:37,600 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-10-30 01:39:43.08
+614debff
+User
+2025-10-30 00:39:43,088 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='$X4A'
+2025-10-30 01:39:43.27
+614debff
+User
+2025-10-30 00:39:43,271 - social_verification - WARNING - TweetScout API error 403 for '$X4A' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-10-30 01:39:43.27
+614debff
+User
+2025-10-30 00:39:43,272 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='$X4A'
+2025-10-30 01:39:43.45
+614debff
+User
+2025-10-30 00:39:43,457 - social_verification - WARNING - TweetScout API error 403 for '$X4A' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-10-30 01:39:43.45
+614debff
+User
+2025-10-30 00:39:43,458 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='$X4A'
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,625 - social_verification - WARNING - TweetScout API error 404 for '$X4A' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,625 - social_verification - WARNING - All TweetScout queries failed for X4A Autonomous Agents Market
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,625 - social_verification - INFO - ❌ No TweetScout data for X4A Autonomous Agents Market - using intelligent fallback scoring
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,626 - social_verification - INFO - 🔧 REALISTIC Fallback scoring for X4A Autonomous Agents Market:
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,626 - social_verification - INFO - Market Cap: $117,240 → 10 points
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,626 - social_verification - INFO - Age: 14.9h → 10 points
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,626 - social_verification - INFO - Volume Activity: 8.3x → 15 points
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,626 - social_verification - INFO - Liquidity Backing: 36.4% → 10 points
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,626 - social_verification - INFO - Name Quality: → 2 points
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,626 - social_verification - INFO - 🎲 Randomness Applied: 1.26x
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,626 - social_verification - INFO - 🎯 FINAL SCORE: 90/100 (Range: 15-95)
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,626 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for X4A Autonomous Agents Market
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,626 - social_verification - INFO - 📊 METRIC ANALYSIS for X4A Autonomous Agents Market:
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,626 - social_verification - INFO - Tweets ≥10: 23 ✅
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,626 - social_verification - INFO - Users ≥5: 15 ✅
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,626 - social_verification - INFO - Avg Engagement ≥300: 493.0 ✅
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,627 - social_verification - INFO - Metrics Passed: 3/3
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,627 - social_verification - INFO - Social Score: 85/100
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,627 - social_verification - INFO - Verified Boost: 0
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,627 - social_verification - INFO - 🔍 QUALITY-BASED VERIFICATION CRITERIA:
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,627 - social_verification - INFO - Tweets ≥50: 23 ❌
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,627 - social_verification - INFO - Users ≥15: 15 ✅
+2025-10-30 01:39:43.62
+614debff
+User
+2025-10-30 00:39:43,627 - social_verification - INFO - Avg Engagement ≥600: 493.0 ❌
+2025-10-30 01:42:56.92
+614debff
+User
+2025-10-30 00:42:56,923 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-10-30 01:42:56.92
+614debff
+User
+2025-10-30 00:42:56,923 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, unknown stage, score=3
+2025-10-30 01:42:56.92
+614debff
+User
+2025-10-30 00:42:56,923 - __main__ - INFO - 📊 CHART ANALYSIS: Justice For KitKat - bullish trend (score: 3, stage: unknown)
+2025-10-30 01:42:56.92
+614debff
+User
+2025-10-30 00:42:56,923 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-10-30 01:42:56.92
+614debff
+User
+2025-10-30 00:42:56,923 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), unknown stage, bullish: True
+2025-10-30 01:42:56.92
+614debff
+User
+2025-10-30 00:42:56,923 - bulletproof_volume_guard - ERROR - 🚫 [BULLETPROOF_BLOCK] Justice For KitKat (very_young, 0.1h): 5-MINUTE VOLUME SPIKE: 84.6x extrapolated ratio (Max for very_young token: 45.0x)
+2025-10-30 01:42:56.92
+614debff
+User
+2025-10-30 00:42:56,923 - __main__ - ERROR - 🚫 BULLETPROOF VOLUME BLOCK: Justice For KitKat - 5-MINUTE VOLUME SPIKE: 84.6x extrapolated ratio (Max for very_young token: 45.0x)
+2025-10-30 01:42:56.92
+614debff
+User
+2025-10-30 00:42:56,926 - token_retry_system - WARNING - 🚫 [RetrySystem] PERMANENTLY BLOCKED: Justice For KitKat - Volume manipulation: 5-MINUTE VOLUME SPIKE: 84.6x extrapolated ratio (Max for very_young token: 45.0x)
+2025-10-30 01:42:56.92
+614debff
+User
+2025-10-30 00:42:56,926 - token_retry_system - INFO - ⛔ [RetrySystem] Justice For KitKat will NEVER be retried
+2025-10-30 01:42:56.93
+614debff
+User
+2025-10-30 00:42:56,930 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating JEWSKI - retry system candidate
+2025-10-30 01:42:56.93
+614debff
+User
+2025-10-30 00:42:56,930 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: 5MH7c6MESU... sent 380s ago
+2025-10-30 01:42:56.93
+614debff
+User
+2025-10-30 00:42:56,930 - __main__ - INFO - ⏭️ Skipping JEWSKI - signal already sent recently
+2025-10-30 01:42:56.93
+614debff
+User
+2025-10-30 00:42:56,930 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-10-30 01:42:56.93
+614debff
+User
+2025-10-30 00:42:56,930 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-10-30 01:42:56.93
+614debff
+User
+2025-10-30 00:42:56,930 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-10-30 01:42:56.93
+614debff
+User
+2025-10-30 00:42:56,930 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-10-30 01:42:56.93
+614debff
+User
+2025-10-30 00:42:56,931 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+2025-10-30 01:42:56.93
+614debff
+User
+2025-10-30 00:42:56,931 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-10-30 01:42:56.93
+614debff
+User
+2025-10-30 00:42:56,931 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-10-30 01:42:56.93
+614debff
+User
+2025-10-30 00:42:56,931 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2025-10-30 01:45:57.46
+614debff
+User
+2025-10-30 00:45:57,465 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for The Future Is Autonomou - allowing processing
+2025-10-30 01:45:57.46
+614debff
+User
+2025-10-30 00:45:57,465 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: The Future Is Autonomou - Volume/MC: 4.6x, Liquidity/MC: 0.4%
+2025-10-30 01:45:57.46
+614debff
+User
+2025-10-30 00:45:57,465 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 17 → 4 tokens passed
+2025-10-30 01:45:57.46
+614debff
+User
+2025-10-30 00:45:57,465 - solana_tracker_discovery - INFO - Volume pre-screening: 17 → 4 tokens
+2025-10-30 01:45:57.46
+614debff
+User
+2025-10-30 00:45:57,465 - solana_tracker_discovery - INFO - ✅ Added token to batch: Orb - Pipeline will handle security verification
+2025-10-30 01:45:57.46
+614debff
+User
+2025-10-30 00:45:57,465 - solana_tracker_discovery - INFO - ✅ Added token to batch: clank - Pipeline will handle security verification
+2025-10-30 01:45:57.46
+614debff
+User
+2025-10-30 00:45:57,465 - solana_tracker_discovery - INFO - ✅ Added token to batch: dgenbot - Pipeline will handle security verification
+2025-10-30 01:45:57.46
+614debff
+User
+2025-10-30 00:45:57,465 - solana_tracker_discovery - INFO - ✅ Added token to batch: The Future Is Autonomou - Pipeline will handle security verification
+2025-10-30 01:45:57.46
+614debff
+User
+2025-10-30 00:45:57,465 - solana_tracker_discovery - INFO - Normalized 4 tokens with valid data
+2025-10-30 01:45:57.46
+614debff
+User
+2025-10-30 00:45:57,465 - solana_tracker_discovery - INFO - 🔍 ENHANCED DISCOVERY RESULTS:
+2025-10-30 01:45:57.46
+614debff
+User
+2025-10-30 00:45:57,466 - solana_tracker_discovery - INFO - API returned: 4 tokens
+2025-10-30 01:45:57.46
+614debff
+User
+2025-10-30 00:45:57,466 - solana_tracker_discovery - INFO - NEW tokens: 2 tokens
+2025-10-30 01:45:57.46
+614debff
+User
+2025-10-30 00:45:57,466 - solana_tracker_discovery - INFO - Re-evaluation candidates: 2 tokens
+2025-10-30 01:45:57.46
+614debff
+User
+2025-10-30 00:45:57,466 - solana_tracker_discovery - INFO - TOTAL for processing: 4 tokens
+2025-10-30 01:49:03.93
+614debff
+User
+2025-10-30 00:49:03,936 - graduated_security_scoring - INFO - ✅ PASS TO AI: Risk score -3 >= -3
+2025-10-30 01:49:03.93
+614debff
+User
+2025-10-30 00:49:03,937 - graduated_security_scoring - INFO - Breakdown: ❌ No locked liquidity: -3 points (high risk) | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points
+2025-10-30 01:49:03.93
+614debff
+User
+2025-10-30 00:49:03,937 - fixed_security_verification - INFO - 📊 Risk Scoring: E9qT2T2Y - Risk Score: -3, Pass to AI: True
+2025-10-30 01:49:03.93
+614debff
+User
+2025-10-30 00:49:03,937 - __main__ - INFO - ✅ Security verification PASSED for Soracle (Risk score: -3/10)
+2025-10-30 01:49:04.24
+614debff
+User
+2025-10-30 00:49:04,241 - __main__ - INFO - 📊 Running chart analysis for Soracle
+2025-10-30 01:49:04.24
+614debff
+User
+2025-10-30 00:49:04,241 - chart_analyzer - INFO - 🔍 Starting chart analysis for E9qT2T2YHfD67X7VKXZ7PWGnhaZ1nYdEBGbx9xbKpump
+2025-10-30 01:49:04.24
+614debff
+User
+2025-10-30 00:49:04,241 - chart_analyzer - INFO - Using cached price history for E9qT2T2YHfD67X7VKXZ7PWGnhaZ1nYdEBGbx9xbKpump
+2025-10-30 01:49:04.24
+614debff
+User
+2025-10-30 00:49:04,242 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000081, peak_distance=13.8%, h1_change=-13.8%, entry_signal=NEUTRAL
+2025-10-30 01:49:04.24
+614debff
+User
+2025-10-30 00:49:04,242 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=3
+2025-10-30 01:49:04.24
+614debff
+User
+2025-10-30 00:49:04,242 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-10-30 01:49:04.24
+614debff
+User
+2025-10-30 00:49:04,242 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-10-30 01:49:04.24
+614debff
+User
+2025-10-30 00:49:04,242 - __main__ - INFO - ✅ Chart analysis complete: bullish trend, unknown pattern
+2025-10-30 01:49:04.24
+614debff
+User
+2025-10-30 00:49:04,242 - __main__ - INFO - 🐦 Running social verification for Soracle
+2025-10-30 01:49:04.24
+614debff
+User
+2025-10-30 00:49:04,242 - social_verification - INFO - 🐦 Analyzing social activity for Soracle (SORACLE)
+2025-10-30 01:49:04.24
+614debff
+User
+2025-10-30 00:49:04,242 - social_verification - INFO - 💰 Market Cap: $322,892.50 → Mid Cap ($300K-$1M) → Score needed: 50
+2025-10-30 01:49:04.24
+614debff
+User
+2025-10-30 00:49:04,243 - social_verification - INFO - 🔍 TweetScout search strategies for Soracle: ['Soracle', 'SORACLE', '$SORACLE']
+2025-10-30 01:49:04.24
+614debff
+User
+2025-10-30 00:49:04,243 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='Soracle'
+2025-10-30 01:49:05.27
+614debff
+User
+2025-10-30 00:49:05,276 - social_verification - WARNING - TweetScout API error 403 for 'SORACLE' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-10-30 01:49:05.27
+614debff
+User
+2025-10-30 00:49:05,276 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='SORACLE'
+2025-10-30 01:49:05.46
+614debff
+User
+2025-10-30 00:49:05,460 - social_verification - WARNING - TweetScout API error 403 for 'SORACLE' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-10-30 01:49:05.46
+614debff
+User
+2025-10-30 00:49:05,460 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='SORACLE'
+2025-10-30 01:49:05.64
+614debff
+User
+2025-10-30 00:49:05,646 - social_verification - WARNING - TweetScout API error 403 for 'SORACLE' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-10-30 01:49:05.64
+614debff
+User
+2025-10-30 00:49:05,647 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='SORACLE'
+2025-10-30 01:49:05.81
+614debff
+User
+2025-10-30 00:49:05,816 - social_verification - WARNING - TweetScout API error 404 for 'SORACLE' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-10-30 01:49:05.81
+614debff
+User
+2025-10-30 00:49:05,816 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='$SORACLE'
+2025-10-30 01:49:06.00
+614debff
+User
+2025-10-30 00:49:06,003 - social_verification - WARNING - TweetScout API error 403 for '$SORACLE' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-10-30 01:49:06.00
+614debff
+User
+2025-10-30 00:49:06,004 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='$SORACLE'
+2025-10-30 01:49:06.18
+614debff
+User
+2025-10-30 00:49:06,189 - social_verification - WARNING - TweetScout API error 403 for '$SORACLE' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-10-30 01:49:06.18
+614debff
+User
+2025-10-30 00:49:06,189 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='$SORACLE'
+2025-10-30 01:49:06.37
+614debff
+User
+2025-10-30 00:49:06,374 - social_verification - WARNING - TweetScout API error 403 for '$SORACLE' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-10-30 01:49:06.37
+614debff
+User
+2025-10-30 00:49:06,374 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='$SORACLE'
+2025-10-30 01:49:06.54
+614debff
+User
+2025-10-30 00:49:06,542 - social_verification - WARNING - TweetScout API error 404 for '$SORACLE' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-10-30 01:49:06.54
+614debff
+User
+2025-10-30 00:49:06,542 - social_verification - WARNING - All TweetScout queries failed for Soracle
+2025-10-30 01:52:18.82
+614debff
+User
+2025-10-30 00:52:18,820 - graduated_security_scoring - INFO - 📊 Calculating risk score for HSTz1WoG...
+2025-10-30 01:52:18.82
+614debff
+User
+2025-10-30 00:52:18,820 - graduated_security_scoring - WARNING - ❌ No locked liquidity (0 holders): -3 points
+2025-10-30 01:52:18.82
+614debff
+User
+2025-10-30 00:52:18,820 - graduated_security_scoring - WARNING - ⚠️ Low holder count (0): -2 points
+2025-10-30 01:52:18.82
+614debff
+User
+2025-10-30 00:52:18,820 - graduated_security_scoring - INFO - ✅ Renounced contract: +2 points
+2025-10-30 01:52:18.82
+614debff
+User
+2025-10-30 00:52:18,820 - graduated_security_scoring - WARNING - ❌ No liquidity: -2 points
+2025-10-30 01:52:18.82
+614debff
+User
+2025-10-30 00:52:18,820 - graduated_security_scoring - WARNING - ⚠️ BLOCK: Risk score -5 < -3
+2025-10-30 01:52:18.82
+614debff
+User
+2025-10-30 00:52:18,820 - graduated_security_scoring - WARNING - Breakdown: ❌ No locked liquidity: -3 points (high risk) | ⚠️ < 10 holders (0): -2 points | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points
+2025-10-30 01:52:18.82
+614debff
+User
+2025-10-30 00:52:18,821 - fixed_security_verification - WARNING - 📊 Risk Scoring: HSTz1WoG - Risk Score: -5, Pass to AI: False
+2025-10-30 01:52:18.82
+614debff
+User
+2025-10-30 00:52:18,821 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Alex Masmej: Security verification failed - Risk score: -5, Factors: NO_LP_HOLDERS, LOW_HOLDER_COUNT_0, NO_LIQUIDITY
+2025-10-30 01:52:18.82
+614debff
+User
+2025-10-30 00:52:18,823 - __main__ - INFO - 🆕 FIRST-TIME: Processing new token: Remember KitKat
+2025-10-30 01:52:18.82
+614debff
+User
+2025-10-30 00:52:18,825 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Remember KitKat - allowing processing
+2025-10-30 01:52:18.82
+614debff
+User
+2025-10-30 00:52:18,826 - __main__ - INFO - 💾 Saved Remember KitKat (ALSYidu1...) to memory to prevent reprocessing
+2025-10-30 01:52:18.82
+614debff
+User
+2025-10-30 00:52:18,826 - __main__ - INFO - 🔍 Verifying data with DexScreener for Remember KitKat
+2025-10-30 01:52:18.90
+614debff
+User
+2025-10-30 00:52:18,901 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Remember KitKat: MC=$106,343, Liquidity=$0
+2025-10-30 01:52:18.90
+614debff
+User
+2025-10-30 00:52:18,902 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Remember KitKat (missing data)
+2025-10-30 01:52:18.90
+614debff
+User
+2025-10-30 00:52:18,902 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $51,075 for Remember KitKat (missing data)
+2025-10-30 01:52:18.90
+614debff
+User
+2025-10-30 00:52:18,902 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $34,230 for Remember KitKat (missing data)
+2025-10-30 01:52:18.90
+614debff
+User
+2025-10-30 00:52:18,902 - dexscreener_data_verifier - INFO - ✅ Data corrected for Remember KitKat using DexScreener
+2025-10-30 01:52:18.90
+614debff
+User
+2025-10-30 00:52:18,902 - __main__ - INFO - ✅ Data corrected by DexScreener for Remember KitKat
+2025-10-30 01:52:18.90
+614debff
+User
+2025-10-30 00:52:18,902 - __main__ - INFO - 📈 Analyzing chart trends for Remember KitKat
+2025-10-30 01:52:18.90
+614debff
+User
+2025-10-30 00:52:18,902 - chart_analyzer - INFO - 🔍 Starting chart analysis for ALSYidu14hgunMzzUieXTR474MB2VTfSk6pi4RiUF68i
+2025-10-30 01:52:19.36
+614debff
+User
+2025-10-30 00:52:19,366 - chart_analyzer - INFO - Retrieved price history for ALSYidu14hgunMzzUieXTR474MB2VTfSk6pi4RiUF68i: 4 data points
+2025-10-30 01:52:19.36
+614debff
+User
+2025-10-30 00:52:19,366 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000010, peak_distance=-186.0%, h1_change=1276.0%, entry_signal=AVOID_OVEREXTENDED
+2025-10-30 01:52:19.36
+614debff
+User
+2025-10-30 00:52:19,367 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-10-30 01:52:19.36
+614debff
+User
+2025-10-30 00:52:19,367 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=unknown)
+2025-10-30 01:52:19.36
+614debff
+User
+2025-10-30 00:52:19,367 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, unknown stage, score=3
+2025-10-30 01:52:19.36
+614debff
+User
+2025-10-30 00:52:19,367 - __main__ - INFO - 📊 CHART ANALYSIS: Remember KitKat - bullish trend (score: 3, stage: unknown)
+2025-10-30 01:52:19.36
+614debff
+User
+2025-10-30 00:52:19,367 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-10-30 01:52:19.36
+614debff
+User
+2025-10-30 00:52:19,367 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), unknown stage, bullish: True
+2025-10-30 01:52:19.36
+614debff
+User
+2025-10-30 00:52:19,367 - __main__ - INFO - ⚡ EARLY DETECTION: Remember KitKat age 0.1h - no minimum age restriction
+2025-10-30 01:58:23.51
+614debff
+User
+2025-10-30 00:58:23,509 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-10-30 01:58:23.51
+614debff
+User
+2025-10-30 00:58:23,510 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2025-10-30 02:00:01.05
+614debff
+User
+2025-10-30 01:00:01,054 - berlin_hourly_scheduler - INFO - ✅ Wake up! Starting hourly loop...
+2025-10-30 02:00:01.05
+614debff
+User
+2025-10-30 01:00:01,054 - berlin_hourly_scheduler - INFO - ================================================================================
+2025-10-30 02:00:01.05
+614debff
+User
+2025-10-30 01:00:01,054 - berlin_hourly_scheduler - INFO - 🕐 TOP OF HOUR CHECK: 2025-10-30 02:00:01 Berlin
+2025-10-30 02:00:01.05
+614debff
+User
+2025-10-30 01:00:01,055 - berlin_hourly_scheduler - INFO - 📌 Current hour timestamp: 2025-10-30-02
+2025-10-30 02:00:01.05
+614debff
+User
+2025-10-30 01:00:01,055 - berlin_hourly_scheduler - INFO - ================================================================================
+2025-10-30 02:00:01.05
+614debff
+User
+2025-10-30 01:00:01,058 - berlin_hourly_scheduler - INFO - 🔒 Acquired file lock - performing atomic DB check-and-set
+2025-10-30 02:00:01.94
+614debff
+User
+2025-10-30 01:00:01,941 - hourly_metrics_db - INFO - ✅ [DB LOCK] Atomically reserved slot 2025-10-30 02:00:00+01:00 for report
+2025-10-30 02:00:02.08
+614debff
+User
+2025-10-30 01:00:02,085 - berlin_hourly_scheduler - INFO - 📊 SENDING REPORT: 02:00 Berlin
+2025-10-30 02:00:02.08
+614debff
+User
+2025-10-30 01:00:02,085 - berlin_hourly_scheduler - INFO - [AUDIT] Report slot 2025-10-30-02 atomically reserved
+2025-10-30 02:00:02.08
+614debff
+User
+2025-10-30 01:00:02,085 - berlin_hourly_scheduler - INFO - 📝 Generating report for hour slot: 02:00 Berlin...
+2025-10-30 02:00:02.27
+614debff
+User
+2025-10-30 01:00:02,271 - hourly_metrics_db - INFO - 🔒 ATOMIC snapshot+reset: captured 410 discovered tokens, reset to 0
+2025-10-30 02:00:02.39
+614debff
+User
+2025-10-30 01:00:02,396 - berlin_hourly_scheduler - INFO - 📊 Atomic snapshot: 410 discovered, 1 buy signals (stats now reset)
+2025-10-30 02:00:02.39
+614debff
+User
+2025-10-30 01:00:02,396 - berlin_hourly_scheduler - INFO - 📊 Fetching active positions from state_manager...
+2025-10-30 02:00:02.39
+614debff
+User
+2025-10-30 01:00:02,397 - token_tracking_state - INFO - 🔍 Searching for active states in data/token_tracking
+2025-10-30 02:00:02.39
+614debff
+User
+2025-10-30 01:00:02,398 - token_tracking_state - INFO - 🔍 Found 57 tracking files
+2025-10-30 02:00:02.60
+614debff
+User
+2025-10-30 01:00:02,607 - token_tracking_state - INFO - 📊 Total active positions: 0
+2025-10-30 02:00:02.60
+614debff
+User
+2025-10-30 01:00:02,607 - berlin_hourly_scheduler - INFO - 📊 Retrieved 0 active positions
+2025-10-30 02:00:02.60
+614debff
+User
+2025-10-30 01:00:02,608 - berlin_hourly_scheduler - INFO - 📤 Sending report to ADMIN channel -1002792384211...
+2025-10-30 02:00:02.60
+614debff
+User
+2025-10-30 01:00:02,608 - berlin_hourly_scheduler - INFO - 📝 Report length: 601 characters
+2025-10-30 02:00:02.60
+614debff
+User
+2025-10-30 01:00:02,608 - telegram_interceptor - INFO -

@@ -1,0 +1,312 @@
+Skip to content
+Files
+Commands
+Search
+Search
+Time
+Deployment
+Source
+Log
+2025-10-30 01:49:05.27
+614debff
+User
+2025-10-30 00:49:05,276 - social_verification - WARNING - TweetScout API error 403 for 'SORACLE' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,205 - solana_tracker_discovery - INFO - ✅ Age validated: Opinion (688.7 min old)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,205 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 京东 ($117342 MC)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,205 - solana_tracker_discovery - INFO - ✅ Age validated: 京东 (528.1 min old)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,205 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: KIT KAT WIF HAT ($102027 MC)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,205 - solana_tracker_discovery - INFO - ✅ Age validated: KIT KAT WIF HAT (10.0 min old)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,205 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Remember KitKat ($396152 MC)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,205 - solana_tracker_discovery - INFO - ✅ Age validated: Remember KitKat (25.3 min old)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,205 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Orb ($365586 MC)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,205 - solana_tracker_discovery - INFO - ✅ Age validated: Orb (699.0 min old)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,205 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Future Is Autonomous ($358625 MC)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,205 - solana_tracker_discovery - INFO - ✅ Age validated: The Future Is Autonomous (67.3 min old)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,205 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Soracle ($311417 MC)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,205 - solana_tracker_discovery - INFO - ✅ Age validated: Soracle (1109.2 min old)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,205 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: dgenbot ($157048 MC)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,206 - solana_tracker_discovery - INFO - ✅ Age validated: dgenbot (104.0 min old)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,206 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Remember KitKat ($106371 MC)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,206 - solana_tracker_discovery - INFO - ✅ Age validated: Remember KitKat (8.0 min old)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,206 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Alex Masmej ($126318 MC)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,206 - solana_tracker_discovery - INFO - ✅ Age validated: Alex Masmej (5.6 min old)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,206 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: BART ($103335 MC)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,206 - solana_tracker_discovery - INFO - ✅ Age validated: BART (12.0 min old)
+2025-10-30 01:52:14.20
+614debff
+User
+2025-10-30 00:52:14,206 - solana_tracker_discovery - INFO - Age filtering: 17 → 17 tokens
+2025-10-30 01:52:14.21
+614debff
+User
+2025-10-30 00:52:14,213 - token_retry_system - WARNING - ⛔ [RetrySystem] Opinion PERMANENTLY BLOCKED - Volume manipulation: 5-MINUTE VOLUME SPIKE: 41.4x extrapolated ratio (Max for mature token: 25.0x)
+2025-10-30 01:52:14.21
+614debff
+User
+2025-10-30 00:52:14,215 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for KIT KAT WIF HAT - allowing processing
+2025-10-30 01:52:14.21
+614debff
+User
+2025-10-30 00:52:14,216 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: KIT KAT WIF HAT - 5min volume spike 1396.1x exceeds 50.0x limit (STANDARD)
+2025-10-30 01:52:14.21
+614debff
+User
+2025-10-30 00:52:14,217 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for KIT KAT WIF HAT: 5min volume spike 1396.1x exceeds 50.0x limit (STANDARD)
+2025-10-30 01:52:14.21
+614debff
+User
+2025-10-30 00:52:14,217 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 15m at 01:07:14
+2025-10-30 01:52:14.22
+614debff
+User
+2025-10-30 00:52:14,223 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Orb - allowing processing
+2025-10-30 01:52:14.22
+614debff
+User
+2025-10-30 00:52:14,223 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Orb - MC=$365,586, Vol/MC: 9.6x, Age: 699.0m - EXACTLY THE B2F WINDOW!
+2025-10-30 01:52:14.22
+614debff
+User
+2025-10-30 00:52:14,225 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Soracle - allowing processing
+2025-10-30 01:52:14.22
+614debff
+User
+2025-10-30 00:52:14,225 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Soracle - MC=$311,417, Vol/MC: 8.7x, Age: 1109.2m - EXACTLY THE B2F WINDOW!
+2025-10-30 01:52:14.22
+614debff
+User
+2025-10-30 00:52:14,226 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for dgenbot - allowing processing
+2025-10-30 01:52:14.22
+614debff
+User
+2025-10-30 00:52:14,226 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: dgenbot - 5min volume spike 74.4x exceeds 50.0x limit (STANDARD)
+2025-10-30 01:52:14.22
+614debff
+User
+2025-10-30 00:52:14,227 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for dgenbot: 5min volume spike 74.4x exceeds 50.0x limit (STANDARD)
+2025-10-30 01:52:14.22
+614debff
+User
+2025-10-30 00:52:14,227 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 15m at 01:07:14
+2025-10-30 01:52:14.23
+614debff
+User
+2025-10-30 00:52:14,232 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Remember KitKat - allowing processing
+2025-10-30 01:52:14.23
+614debff
+User
+2025-10-30 00:52:14,233 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: Remember KitKat - Volume/MC: 0.5x, Liquidity/MC: 0.4%
+2025-10-30 01:52:14.23
+614debff
+User
+2025-10-30 00:52:14,234 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Alex Masmej - allowing processing
+2025-10-30 01:52:14.23
+614debff
+User
+2025-10-30 00:52:14,234 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: Alex Masmej - Volume/MC: 0.1x, Liquidity/MC: 0.3%
+2025-10-30 01:52:14.23
+614debff
+User
+2025-10-30 00:52:14,235 - token_retry_system - WARNING - ⛔ [RetrySystem] BART PERMANENTLY BLOCKED - Volume manipulation: 5-MINUTE VOLUME SPIKE: 88.1x extrapolated ratio (Max for very_young token: 45.0x)
+2025-10-30 01:52:14.23
+614debff
+User
+2025-10-30 00:52:14,235 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 17 → 4 tokens passed
+2025-10-30 01:52:14.23
+614debff
+User
+2025-10-30 00:52:14,235 - solana_tracker_discovery - INFO - Volume pre-screening: 17 → 4 tokens
+2025-10-30 01:52:14.23
+614debff
+User
+2025-10-30 00:52:14,235 - solana_tracker_discovery - INFO - ✅ Added token to batch: Orb - Pipeline will handle security verification
+2025-10-30 01:52:14.23
+614debff
+User
+2025-10-30 00:52:14,235 - solana_tracker_discovery - INFO - ✅ Added token to batch: Soracle - Pipeline will handle security verification
+2025-10-30 01:52:14.23
+614debff
+User
+2025-10-30 00:52:14,235 - solana_tracker_discovery - INFO - ✅ Added token to batch: Remember KitKat - Pipeline will handle security verification
+2025-10-30 01:52:14.23
+614debff
+User
+2025-10-30 00:52:14,235 - solana_tracker_discovery - INFO - ✅ Added token to batch: Alex Masmej - Pipeline will handle security verification
+
+Wrap
+
+Colors
+gunicorn --bind 0.0.0.0:5000 --reuse-port --reload main:app
+88m
+ • 
+1 hour ago
+gunicorn --bind 0.0.0.0:5000 --reuse-port --reload main:app
+59m
+ • 
+59 minutes ago
+Databases
+Development Database
+30.32MB / 10GB
+Production Database
+30.88MB / 100GB
+Billing Period
+Renews monthly, 18. Nov.
+Hours of Compute Used
+17,8 hours
+Enable "Accessible Terminal" in Workspace Settings to use a screen reader with the shell.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Make, test, iterate…
+
+Build

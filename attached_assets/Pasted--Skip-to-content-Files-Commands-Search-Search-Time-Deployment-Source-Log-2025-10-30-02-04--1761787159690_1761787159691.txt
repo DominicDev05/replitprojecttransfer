@@ -1,0 +1,309 @@
+
+Skip to content
+Files
+Commands
+Search
+Search
+Time
+Deployment
+Source
+Log
+2025-10-30 02:04:27.51
+614debff
+User
+2025-10-30 01:04:27,514 - chart_analyzer - INFO - Retrieved price history for 54KSdWrXPENFb9KMfxHL7oexkrPrSPuVRVZZ8umpump: 4 data points
+2025-10-30 02:10:30.03
+614debff
+User
+2025-10-30 01:10:30,030 - solana_tracker_discovery - INFO - Headers: [API key present - not logged for security]
+2025-10-30 02:10:30.41
+614debff
+User
+2025-10-30 01:10:30,418 - solana_tracker_discovery - INFO - Response status: 200
+2025-10-30 02:10:30.41
+614debff
+User
+2025-10-30 01:10:30,418 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"4aBCNP2zdCS8SBMnHNohtcFDm9KHRYGAAeAxecWiyAa1_J1fRzPrVKZBmKU95dKgMjhRbq5EbF91EUPgarQBReS8x","name":"Justice For KitKat","symbol":"KITKAT","mint":"4aBCNP2zdCS8SBMnHNohtcFDm9KHRYGAAeAxecWiyAa1","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmRPUjuyQdmU73U3z18ky9sN8ZwRHzxx3h9ZzgiibMED7h","decimals":6,"hasSocials":true,"poolAddress":"J1fRzPrVKZBmKU95dKgMjhRbq5EbF91EUPgarQBReS8x","liquidityUsd":545757.7260138474,"marketCapUsd":34649
+2025-10-30 02:10:30.41
+614debff
+User
+2025-10-30 01:10:30,419 - solana_tracker_discovery - INFO - Successfully fetched 20 tokens from Solana Tracker
+2025-10-30 02:10:30.41
+614debff
+User
+2025-10-30 01:10:30,419 - solana_tracker_discovery - WARNING - ⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity
+2025-10-30 02:10:30.41
+614debff
+User
+2025-10-30 01:10:30,419 - solana_tracker_discovery - INFO - 🔍 Successfully discovered 20 tokens for pipeline processing
+2025-10-30 02:10:30.41
+614debff
+User
+2025-10-30 01:10:30,419 - solana_tracker_discovery - INFO - 📊 PIPELINE FILTERING: TokenFilter will apply sweet spot criteria downstream
+2025-10-30 02:10:30.41
+614debff
+User
+2025-10-30 01:10:30,419 - solana_tracker_discovery - INFO - ✅ 20 tokens ready for pipeline processing
+2025-10-30 02:10:30.41
+614debff
+User
+2025-10-30 01:10:30,419 - solana_tracker_discovery - INFO - 📈 Discovery Success: 20 tokens sent to filtering pipeline
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,420 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Justice For KitKat ($346492 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,420 - solana_tracker_discovery - INFO - ✅ Age validated: Justice For KitKat (37.5 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,420 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: PING SOL🔥 ($348157 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,420 - solana_tracker_discovery - INFO - ✅ Age validated: PING SOL🔥 (75.7 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,420 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Future Is Autonomous ($232965 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,420 - solana_tracker_discovery - INFO - ✅ Age validated: The Future Is Autonomous (19.1 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,420 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Future Is Autonomous ($217257 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,420 - solana_tracker_discovery - INFO - ✅ Age validated: The Future Is Autonomous (14.3 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,420 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Lumen ($242235 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ Age validated: Lumen (82.5 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 💊Justice For KitKatⓂ️ ($184734 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ Age validated: 💊Justice For KitKatⓂ️ (37.5 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: RiverdotInc ($118457 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ Age validated: RiverdotInc (12.7 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Remember KitKat ($180493 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ Age validated: Remember KitKat (21.0 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Remember KitKat ($121095 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ Age validated: Remember KitKat (8.2 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Future Is Autonomous ($117554 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ Age validated: The Future Is Autonomous (8.9 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Opinion ($198754 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ Age validated: Opinion (706.9 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Remember KitKat ($132214 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,421 - solana_tracker_discovery - INFO - ✅ Age validated: Remember KitKat (36.4 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 京东 ($123392 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ Age validated: 京东 (546.3 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Velvet. ($113147 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ Age validated: Velvet. (34.6 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Orb ($341221 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ Age validated: Orb (717.2 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Soracle ($339140 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ Age validated: Soracle (1127.5 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,422 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: dgenbot ($378040 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,423 - solana_tracker_discovery - INFO - ✅ Age validated: dgenbot (122.2 min old)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,423 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Future Is Autonomous ($293696 MC)
+2025-10-30 02:10:30.42
+614debff
+User
+2025-10-30 01:10:30,423 - solana_tracker_discovery - INFO - ✅ Age validated: The Future Is Autonomous (85.5 min old)
+
+Wrap
+
+Colors
+gunicorn --bind 0.0.0.0:5000 --reuse-port --reload main:app
+95m
+ • 
+2 hours ago
+gunicorn --bind 0.0.0.0:5000 --reuse-port --reload main:app
+66m
+ • 
+1 hour ago
+Databases
+Development Database
+30.32MB / 10GB
+Production Database
+30.88MB / 100GB
+Billing Period
+Renews monthly, 18. Nov.
+Hours of Compute Used
+17,8 hours
+Enable "Accessible Terminal" in Workspace Settings to use a screen reader with the shell.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Make, test, iterate…
+
+Build
