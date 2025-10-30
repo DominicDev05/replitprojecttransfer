@@ -42,7 +42,7 @@ def _db_retry_with_engine_refresh(operation_func, operation_name: str, max_retri
         Result from operation_func, or raises exception on failure
     """
     import psycopg2
-    from sqlalchemy.exc import InterfaceError, OperationalError, InvalidRequestError, DetachedInstanceError
+    from sqlalchemy.exc import InterfaceError, OperationalError, InvalidRequestError
     from models import db
     
     last_error = None
@@ -66,7 +66,7 @@ def _db_retry_with_engine_refresh(operation_func, operation_name: str, max_retri
             # Execute the operation
             return operation_func()
             
-        except (InterfaceError, OperationalError, psycopg2.InterfaceError, InvalidRequestError, DetachedInstanceError) as db_error:
+        except (InterfaceError, OperationalError, psycopg2.InterfaceError, InvalidRequestError) as db_error:
             last_error = db_error
             logger.error(f"❌ Database error in {operation_name} (attempt {attempt + 1}/{max_retries}): {db_error}", exc_info=True)
             
