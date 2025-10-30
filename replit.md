@@ -92,3 +92,23 @@ The system processes tokens through a multi-stage pipeline:
 - **AsyncIO**: Asynchronous processing and queue management.
 - **Requests Library**: Handles HTTP client operations.
 - **PostgreSQL**: Database for persistent storage.
+
+## Recent Changes
+
+### October 30, 2025 - Critical Bug Fixes
+
+**1. Market Cap Reading Error (Fixed)**
+- **Issue**: Bot was reading DexScreener's `fdv` (Fully Diluted Valuation) instead of `marketCap`, causing 100-1600x inflated values
+- **Example**: LYNX showed $375M when actual market cap was $235K
+- **Impact**: Completely broke ROI calculations and AI exit decisions
+- **Fix**: Updated 3 locations to prioritize `marketCap` over `fdv` with proper fallback handling
+- **Files**: dexscreener_data_verifier.py (2 functions), enhanced_token_formatter.py
+
+**2. Rug Detection Failure (Fixed)**
+- **Issue**: Bot detected `Liquidity=$0` but failed to send exit signals due to conditional state update
+- **Example**: QCAT rugpull with liquidity removal went undetected
+- **Root Cause**: Code only updated `current_liquidity` when `liquidity > 0`, so rug detection always read stale (positive) values
+- **Impact**: No SELL signals sent during actual rug pulls, complete failure of rug protection
+- **Fix**: Implemented smart liquidity validation that differentiates valid zeros (real rugs) from invalid/missing API data
+- **Protection**: Only counts confirmed zeros from valid API responses toward rug confirmation (3 consecutive), prevents false positives from API failures
+- **Files**: token_monitoring_manager.py (_update_token_data function)
