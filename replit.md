@@ -60,12 +60,15 @@ The system processes tokens through a multi-stage pipeline:
 
 ### Intelligent AI Exit System
 - **Pattern Learning**: Learns from 1,600+ historical exit decisions.
+- **Passive Learning Integration**: Loads post-exit outcomes to determine if past exits were too early/late, adjusts future thresholds accordingly.
+- **Strategic Exit Timing**: Base thresholds TP1=+30%, TP2=+60%, TP3=+100%, dynamically adjusted based on historical learning data and current momentum.
+- **Momentum Confirmation**: Raises exit thresholds when strong momentum detected (score >0.7, trend strength >0.6) to avoid exiting into pumps.
 - **Reversal Detection**: Identifies reversal points based on similar tokens.
 - **Chart Analysis Integration**: Uses support/resistance, trend, and momentum.
 - **ROI Velocity Tracking**: Monitors profit rate changes across multiple time windows.
 - **Risk-Adjusted Position Sizing**: Dynamically adjusts exit percentages (15-85%) based on volatility, liquidity, ROI velocity, momentum, and resistance levels.
 - **Multi-Timeframe Reversal Detection**: Analyzes price changes across 5m/15m/1h.
-- **Passive Learning Tracker**: Tracks tokens after exit for up to 7 days for continuous AI improvement.
+- **Passive Learning Tracker**: Tracks tokens after exit for up to 7 days with resilient delisting detection (5 consecutive API failures before giving up).
 - **Market Correlation Detection**: Detects sector-wide dumps to boost exit urgency.
 
 ## External Dependencies
@@ -94,6 +97,36 @@ The system processes tokens through a multi-stage pipeline:
 - **PostgreSQL**: Database for persistent storage.
 
 ## Recent Changes
+
+### October 31, 2025 - Strategic Exit Timing & AI Learning Integration
+
+**1. Passive Learning Delisting Detection Fix (Completed)**
+- **Issue**: Tokens were being marked as delisted after just 1 failed API check, preventing 7-day post-exit tracking
+- **Impact**: `data/passive_learning/` directory was always empty - no learning data was being collected
+- **Fix**: Now allows 5 consecutive API failures before marking token as delisted
+- **Benefit**: Resilient tracking of low-volume tokens that occasionally have missing data
+- **Files**: passive_learning_tracker.py (PassiveLearningState class, _check_token method)
+
+**2. AI Exit Decision Learning Integration (Completed)**
+- **Issue**: AI collected passive learning data but never used it for exit decisions
+- **Impact**: Bot exited at hardcoded 15% ROI, missing 100%+ pumps (KOMI example)
+- **Fix**: AI now loads post-exit learning outcomes and uses them to adjust exit thresholds
+- **Implementation**: 
+  - New `_load_passive_learning_data()` method reads all `data/passive_learning/*.json` files
+  - New `_get_strategic_exit_threshold()` method analyzes past early exits
+  - If pattern of early exits detected, raises threshold by 1.5x
+  - If strong momentum detected, raises threshold by 1.2x
+- **Files**: ai_exit_decision_engine.py
+
+**3. Strategic Exit Thresholds (Completed)**
+- **Old Behavior**: Considered exits at just +15% ROI (too early!)
+- **New Behavior**: Strategic thresholds based on TP position and learning:
+  - **TP1**: Base +30% (raised from 15%), adjusted up to +45% if strong momentum
+  - **TP2**: Base +60%, adjusted up to +72% if strong momentum
+  - **TP3**: Base +100%, adjusted up to +120% if strong momentum
+- **Momentum Confirmation**: Won't exit into pumps (momentum >0.7 + trend >0.6)
+- **Learning Adjustments**: If 2+ early exits detected with 50%+ missed upside, raises threshold above historical early exit level
+- **Result**: Bot will now wait for actual peaks instead of exiting at first profit
 
 ### October 30, 2025 - Database Optimization & Validation Layer
 
