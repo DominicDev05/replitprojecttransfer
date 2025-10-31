@@ -775,20 +775,24 @@ class TokenMonitor:
                 # NEGATIVE ROI - This is a SELL (cut loss), not a TAKE_PROFIT
                 logger.warning(f"🚨 Negative ROI ({current_roi:.1f}%) - Sending SELL instead of TP for {self.state.symbol}")
                 
+                # Generate proper LOSS exit reasoning (not profit-taking reasoning)
+                # Extract core reason from AI decision but reframe as loss exit
+                loss_reasoning = f"AI Exit ({decision.percent_to_exit:.0f}%): Loss protection - {decision.reasoning.split(':', 1)[-1].strip() if ':' in decision.reasoning else decision.reasoning}"
+                
                 # Record the AI decision as a loss exit
                 exit_strategy_ai.record_ai_exit_decision(
                     token_data=token_data,
                     decision_type='full',  # Treat as full exit for losses
                     percent_exit=decision.percent_to_exit,
                     roi_at_decision=current_roi,
-                    reasoning=decision.reasoning
+                    reasoning=loss_reasoning
                 )
                 
                 # Send SELL signal (not TAKE_PROFIT) for negative ROI
                 hours_held = (time.time() - self.state.entry_time) / 3600 if self.state.entry_time else None
                 await self.manager._send_sell_signal(
                     self.state,
-                    f"AI Exit ({decision.percent_to_exit:.0f}%): {decision.reasoning}",
+                    loss_reasoning,
                     monitoring_hours=hours_held,
                     pattern_analysis=decision.pattern_analysis,
                     percent_to_exit=decision.percent_to_exit,
