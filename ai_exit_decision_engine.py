@@ -390,7 +390,7 @@ class AIExitDecisionEngine:
     # 🎯 EXIT DECISION THRESHOLD: Ensures exits only happen when bearish signals dominate
     # Exit action must score 0.15+ higher than hold to prevent premature exits
     # This means we're significantly more bearish than bullish before exiting
-    EXIT_SCORE_MARGIN = 0.20  # Balanced: stricter than 0.15 but not too aggressive
+    EXIT_SCORE_MARGIN = 0.25  # Memecoin-aware: Require strong technical breakdown to exit
     
     def __init__(self):
         self.logger = logger
@@ -407,7 +407,7 @@ class AIExitDecisionEngine:
         
         logger.info(f"🧠 AI Exit Decision Engine: {len(self.passive_learning_outcomes)} post-exit learning outcomes loaded")
         logger.info(f"🎯 EXIT_SCORE_MARGIN: {self.EXIT_SCORE_MARGIN} (exit must score {self.EXIT_SCORE_MARGIN:.2f} higher than hold)")
-        logger.info(f"🛡️ MEMECOIN VOLATILITY PROTECTION: Active for positions <15min old (80% velocity penalty reduction)")
+        logger.info(f"🪙 MEMECOIN MODE: Velocity-based exits disabled. Using technical analysis (support/resistance/exhaustion) for exit decisions")
         
     def make_exit_decision(self, token_data: Dict[str, Any], tracking_state) -> ExitDecision:
         """Make intelligent exit decision based on current context"""
@@ -690,13 +690,14 @@ class AIExitDecisionEngine:
             exhaustion_score += 0.20  # Weak/downtrend
         
         # 3. ROI velocity (profit rate acceleration)
+        # 🪙 MEMECOIN FIX: Only track POSITIVE velocity (accelerating gains)
+        # Negative velocity (-10 to -50%/hr) is NORMAL memecoin volatility - don't penalize!
         roi_velocity_5min = context.get('roi_velocity_5min', 0)
         roi_velocity_15min = context.get('roi_velocity_15min', 0)
         if roi_velocity_5min and roi_velocity_15min:
             if roi_velocity_5min > 20 and roi_velocity_15min > 15:
                 continuation_score += 0.25  # Accelerating gains
-            elif roi_velocity_5min < -10:
-                exhaustion_score += 0.25  # Rapid decline
+            # REMOVED: elif roi_velocity_5min < -10 penalty (normal memecoin volatility!)
         
         # 4. Volume profile
         volume_profile = context.get('volume_profile', 'stable')
@@ -750,6 +751,12 @@ class AIExitDecisionEngine:
         exhaustion_score = min(1.0, exhaustion_score)
         
         logger.info(f"📊 AI Scores - Continuation: {continuation_score:.2f}, Exhaustion: {exhaustion_score:.2f}")
+        
+        # 🪙 MEMECOIN DECISION CONTEXT
+        if continuation_score > exhaustion_score:
+            logger.info(f"   ✅ Bullish momentum intact (continuation dominates)")
+        else:
+            logger.warning(f"   ⚠️ Technical breakdown detected (exhaustion dominates)")
         
         return (continuation_score, exhaustion_score)
     
@@ -825,29 +832,25 @@ class AIExitDecisionEngine:
         except Exception as e:
             logger.warning(f"Smart chart analysis failed: {e}, continuing with base scoring")
         
-        # 🎯 NEAR-ENTRY PROTECTION: Balanced hold boost for fresh positions with small losses
-        # Goal: Give tokens time to recover from initial volatility before exiting
-        # User feedback: "We hold for 1 minute and sell at -5%, what was even the point in buying?"
-        # CRITICAL: Only apply protection if continuation > exhaustion AND losses are small!
-        if time_in_trade_hours < 0.25:  # Less than 15 minutes old
-            # Only protect if continuation signals DOMINATE exhaustion (healthy volatility, not a dump!)
-            continuation_score_value = continuation_score if 'continuation_score' in locals() else 0.5
-            
-            # 🎯 SMART CONDITIONAL BOOST: Only boost if continuation > exhaustion (uptrend with normal dips)
-            if continuation_score_value > exhaustion_score:  # Bullish momentum with temporary dip
-                if current_roi > -10:  # Small dip (not a serious dump)
-                    # Moderate boost - strong enough to prevent panic, weak enough to allow rug exits
-                    near_entry_boost = 0.7 - (time_in_trade_hours * 2.8)  # Decays from 0.7 to 0 over 15 min
-                    score += near_entry_boost
-                    logger.info(f"🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by {near_entry_boost:.2f} (time: {time_in_trade_hours*60:.1f}min, ROI: {current_roi:.1f}%, continuation: {continuation_score_value:.2f} > exhaustion: {exhaustion_score:.2f})")
-                elif current_roi > -20:  # Moderate loss but still bullish
-                    # Smaller boost for moderate losses
-                    near_entry_boost = 0.35
-                    score += near_entry_boost
-                    logger.info(f"⚠️ NEAR-ENTRY PROTECTION (moderate loss): Boosting hold score by {near_entry_boost:.2f}")
-            else:
-                # Exhaustion dominates = genuine dump, NO PROTECTION!
-                logger.warning(f"⚠️ NEAR-ENTRY PROTECTION SKIPPED: Exhaustion {exhaustion_score:.2f} > continuation {continuation_score_value:.2f} - probable dump, not protecting!")
+        # 🪙 MEMECOIN HOLD STRATEGY: Trust continuation/exhaustion + technical analysis
+        # Research: Degens hold through -20% to -50% dips for 100x gains
+        # Only exit when: Exhaustion > Continuation AND technical breakdown confirmed
+        
+        # Get continuation vs exhaustion from earlier calculation
+        continuation_score_value = continuation_score if 'continuation_score' in locals() else 0.5
+        
+        # 📊 TECHNICAL BREAKDOWN CHECK: Only boost hold if uptrend intact
+        # This prevents holding through genuine breakdowns while allowing normal volatility
+        if continuation_score_value > exhaustion_score:  # Uptrend with normal dip
+            # Continuation dominates = bullish structure intact despite price dip
+            momentum_boost = (continuation_score_value - exhaustion_score) * 0.5
+            score += momentum_boost
+            logger.info(f"📈 BULLISH STRUCTURE INTACT: Continuation {continuation_score_value:.2f} > Exhaustion {exhaustion_score:.2f} (+{momentum_boost:.2f} hold boost)")
+        else:
+            # Exhaustion dominates = technical breakdown, reduce hold bias
+            breakdown_penalty = (exhaustion_score - continuation_score_value) * 0.3
+            score -= breakdown_penalty
+            logger.warning(f"📉 TECHNICAL BREAKDOWN: Exhaustion {exhaustion_score:.2f} > Continuation {continuation_score_value:.2f} (-{breakdown_penalty:.2f} hold penalty)")
         
         # Learn from similar historical patterns
         similar_holds = self._find_similar_hold_patterns(context)
@@ -862,10 +865,10 @@ class AIExitDecisionEngine:
         score += momentum * 0.3
         score += trend_strength * 0.2
         
-        # ROI Velocity Analysis (Improvement #2)
+        # 🪙 MEMECOIN VELOCITY HANDLING
+        # Only boost hold on POSITIVE velocity (gains accelerating)
+        # DO NOT penalize negative velocity - it's normal memecoin volatility!
         roi_velocity_5min = context.get('roi_velocity_5min')
-        roi_velocity_15min = context.get('roi_velocity_15min')
-        roi_acceleration = context.get('roi_acceleration')
         
         if roi_velocity_5min is not None:
             # Positive velocity = ROI increasing, favor holding
@@ -873,19 +876,9 @@ class AIExitDecisionEngine:
                 score += 0.25
             elif roi_velocity_5min > 0:
                 score += 0.1
-            # Negative velocity = ROI decreasing, reduce hold score
-            elif roi_velocity_5min < -10:  # Rapid decline
-                score -= 0.3
-            elif roi_velocity_5min < 0:
-                score -= 0.15
+            # REMOVED: Negative velocity penalties (normal memecoin behavior!)
         
-        if roi_acceleration is not None:
-            # Positive acceleration = momentum building, good for holding
-            if roi_acceleration > 5:
-                score += 0.15
-            # Negative acceleration = momentum fading, reduce hold
-            elif roi_acceleration < -5:
-                score -= 0.2
+        # REMOVED: roi_acceleration penalties (also causes panic exits on normal volatility)
         
         # Negative factors from chart analysis
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
@@ -1158,45 +1151,23 @@ class AIExitDecisionEngine:
             if success_rate > 0.7:  # Strong historical success
                 score += 0.3
         
-        # ROI Velocity Analysis (Improvement #2)
+        # 🪙 MEMECOIN VOLATILITY AWARENESS: Velocity-based exits disabled
+        # Research shows: -20% to -50% dips are NORMAL in memecoin trading
+        # Degens hold through -50% swings for +100-500% pumps
+        # Velocity panic = selling the dip before the pump!
+        #
+        # Instead: Trust technical analysis (support/resistance breakdown)
         roi_velocity_5min = context.get('roi_velocity_5min')
-        roi_velocity_15min = context.get('roi_velocity_15min')
-        roi_acceleration = context.get('roi_acceleration')
-        time_in_trade_hours = context.get('time_in_trade_hours', 0)
         
-        # 🛡️ MEMECOIN VOLATILITY PROTECTION: Reduce velocity sensitivity for fresh positions
-        # Memecoins REGULARLY swing ±5-10% in minutes before pumping - don't panic exit!
-        # BUT: Keep rug detection active with fast path for severe velocity crashes
-        velocity_sensitivity = 1.0
+        # 🚨 RUG DETECTION ONLY: Extreme velocity crash (liquidity likely removed)
+        # Note: Separate liquidity monitoring already detects actual rugs
+        if roi_velocity_5min is not None and roi_velocity_5min < -80:  # -80%/hr = catastrophic
+            # This is beyond normal volatility - probable liquidity event
+            score += 0.5
+            logger.error(f"🚨 CATASTROPHIC VELOCITY: {roi_velocity_5min:.1f}%/hr - probable liquidity crisis!")
         
-        # 🚨 RUG FAST PATH: Bypass shield if velocity crash is EXTREME (>-50% per hour = probable rug)
-        is_rug_velocity = roi_velocity_5min is not None and roi_velocity_5min < -50
-        
-        if time_in_trade_hours < 0.25 and not is_rug_velocity:  # Less than 15 minutes old AND not a rug
-            # Reduce velocity penalties for normal fresh position volatility
-            velocity_sensitivity = 0.5  # 50% reduction (was 80% - too aggressive)
-            logger.info(f"🛡️ FRESH POSITION VOLATILITY SHIELD: Reducing velocity penalties to {velocity_sensitivity*100:.0f}% for {time_in_trade_hours*60:.1f}min old position")
-        elif time_in_trade_hours < 0.5 and not is_rug_velocity:  # 15-30 minutes old AND not a rug
-            velocity_sensitivity = 0.75  # 25% reduction
-        
-        # Rapid decline = strong signal for full exit (reduced for fresh positions, EXCEPT rugs!)
-        if roi_velocity_5min is not None:
-            if roi_velocity_5min < -50:  # EXTREME crash (probable rug)
-                # OVERRIDE ALL SHIELDS - This is a rug!
-                score += 0.6  # Strong exit signal
-                logger.error(f"🚨 RUG VELOCITY DETECTED: {roi_velocity_5min:.1f}%/hr - BYPASSING ALL SHIELDS!")
-            elif roi_velocity_5min < -20:  # Very rapid decline
-                velocity_penalty = 0.4 * velocity_sensitivity
-                score += velocity_penalty
-                if velocity_sensitivity < 1.0:
-                    logger.info(f"   Velocity penalty reduced: {velocity_penalty:.2f} (from 0.4 × {velocity_sensitivity:.1f})")
-            elif roi_velocity_5min < -10:  # Significant decline
-                velocity_penalty = 0.25 * velocity_sensitivity
-                score += velocity_penalty
-        
-        if roi_acceleration is not None and roi_acceleration < -10:
-            # Sharply decelerating = exit now
-            score += 0.3
+        # REMOVED: Normal velocity penalties (-10 to -50) that caused panic exits
+        # Memecoin volatility is 50x Bitcoin - these swings are expected behavior!
         
         # Multi-Timeframe Reversal Analysis (Improvement #1)
         mtf_reversal = context.get('multi_timeframe_reversal', {})
