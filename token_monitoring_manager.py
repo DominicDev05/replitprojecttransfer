@@ -808,7 +808,8 @@ class TokenMonitor:
                 None,  # No fixed TP level for AI decisions
                 f"AI Partial Exit ({decision.percent_to_exit:.0f}%): {decision.reasoning}",
                 will_stop_monitoring=is_final_tp,  # Stop monitoring after 3rd TP
-                pattern_analysis=decision.pattern_analysis  # Pass chart patterns for AI learning
+                pattern_analysis=decision.pattern_analysis,  # Pass chart patterns for AI learning
+                percent_to_exit=decision.percent_to_exit  # Pass % sold for investment calculator
             )
             
             self.state.signals_sent.append(f"AI_PARTIAL_{decision.percent_to_exit:.0f}%")
@@ -847,7 +848,8 @@ class TokenMonitor:
                 self.state,
                 exit_message,
                 monitoring_hours=hours_held,
-                pattern_analysis=decision.pattern_analysis
+                pattern_analysis=decision.pattern_analysis,
+                percent_to_exit=100.0  # Full exit = 100%
             )
             
             # Mark as stopped and stop monitoring
@@ -1413,7 +1415,7 @@ class TokenMonitoringManager:
         
         return status
     
-    async def _send_take_profit_signal(self, state: TrackingState, tp_number: int, tp_level: Optional[str], reason: str, will_stop_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None):
+    async def _send_take_profit_signal(self, state: TrackingState, tp_number: int, tp_level: Optional[str], reason: str, will_stop_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None, percent_to_exit: float = 0.0):
         """Send take-profit signal via Telegram through unified sender
         
         Args:
@@ -1423,6 +1425,7 @@ class TokenMonitoringManager:
             reason: Exit reasoning from AI
             will_stop_monitoring: Whether monitoring will stop after this signal
             pattern_analysis: Chart pattern analysis data for AI learning
+            percent_to_exit: Percentage of position being exited (0-100)
         """
         logger.info(f"🚨 [TRACE] _send_take_profit_signal CALLED for {state.name} TP_{tp_number} at {state.current_roi_pct:.1f}%")
         print(f"🚨 [TRACE] _send_take_profit_signal CALLED for {state.name} TP_{tp_number} at {state.current_roi_pct:.1f}%")
@@ -1549,6 +1552,7 @@ class TokenMonitoringManager:
                         exit_roi_pct=roi_percent,
                         max_roi_pct=state.max_roi_pct,
                         hours_held=(time.time() - state.entry_time) / 3600,
+                        percent_to_exit=percent_to_exit,
                         ai_exit_reasoning=reason,
                         chart_pattern=getattr(state, 'chart_pattern', None),
                         trend_direction=getattr(state, 'trend_direction', None),
@@ -1608,7 +1612,7 @@ class TokenMonitoringManager:
         except Exception as e:
             logger.error(f"❌ Failed to send take-profit signal: {e}")
     
-    async def _send_sell_signal(self, state: TrackingState, reason: str, monitoring_hours: Optional[float] = None, pattern_analysis: Optional[Dict[str, Any]] = None):
+    async def _send_sell_signal(self, state: TrackingState, reason: str, monitoring_hours: Optional[float] = None, pattern_analysis: Optional[Dict[str, Any]] = None, percent_to_exit: float = 100.0):
         """Send sell signal via Telegram through unified sender - ALWAYS SENDS
         
         Args:
@@ -1616,6 +1620,7 @@ class TokenMonitoringManager:
             reason: Exit reasoning
             monitoring_hours: Optional tracking duration
             pattern_analysis: Chart pattern analysis data for AI learning
+            percent_to_exit: Percentage of position being exited (default 100.0 for full exit)
         """
         logger.info(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}")
         print(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}")
@@ -1793,6 +1798,7 @@ class TokenMonitoringManager:
                         exit_roi_pct=roi_percent,
                         max_roi_pct=state.max_roi_pct,
                         hours_held=monitoring_hours,
+                        percent_to_exit=percent_to_exit,
                         ai_exit_reasoning=reason,
                         chart_pattern=getattr(state, 'chart_pattern', None),
                         trend_direction=getattr(state, 'trend_direction', None),
