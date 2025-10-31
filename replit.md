@@ -3,6 +3,16 @@
 ## Overview
 The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot focused on the memecoin market. Its primary goal is to achieve positive ROI with high upside potential while minimizing significant losses. The system uses AI learning, historical pattern analysis, and advanced filtering to provide reliable trading signals, aiming for sustainable performance and risk mitigation through data-driven optimization.
 
+## Recent Changes
+**Oct 31, 2025 - Exit Signal Classification Fix**
+- Fixed critical bug where all exit signals were classified as "SELL" regardless of profitability
+- Profitable exits (ROI > 0) now correctly classified as "TAKE_PROFIT"
+- Loss exits (ROI ≤ 0) correctly classified as "SELL"
+- This fix enables proper database persistence and AI learning from profitable exits
+- Passive learning tracker can now properly start after TAKE_PROFIT signals
+- Files affected: unified_sender.py, token_monitoring_manager.py
+- Division by zero protection added to dexscreener_data_verifier.py
+
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 Target performance: Positive ROI with 100%+ upside potential, avoid losses over 50%.
