@@ -1,0 +1,204 @@
+High-level rules (one line each)
+
+Scale out in 3 Take-Profit signals (TP1, TP2, TP3) + remaining full-close condition.
+
+Use chart-aware HOLD overrides (support bounce, breakout, uptrend) to avoid selling into structure.
+
+Use an Exit Score (−1..+1) combining TA + momentum + social/volume signals + ML downside probability.
+
+If Exit Score ≤ SELL_ALL_THRESHOLD ➜ SELL EVERYTHING immediately.
+
+Use dynamic TP thresholds based on short-term volatility (ATR or stddev) rather than fixed percents alone.
+
+Default parameters (good starting point for memecoins)
+
+TP tiers (example):
+
+TP1: target_roi = 0.12 (12%) → sell_pct = 0.30 (30% of position)
+
+TP2: target_roi = 0.30 (30%) → sell_pct = 0.40 (40%)
+
+TP3: target_roi = 0.80 (80%) → sell_pct = 0.30 (30% remaining)
+
+SELL_ALL_THRESHOLD (exit_score): -0.6 (strong bearish)
+
+HOLD_BOOST when at support & uptrend: +0.6 to exit_score (helps avoid premature exits)
+
+VOLATILITY_WINDOW: 20 candles, ATR multiplier for TP adjust: 1.0
+
+DRAWDOWN_FROM_PEAK_TO_CLOSE_ALL: 0.36 (36% drop from peak after partial sells → force final close) — based on your example.
+
+EXIT_SCORE_MARGIN (used in existing code): keep 0.15 as baseline but use combined score below.
+
+Exit Score composition (normalized −1..+1)
+
+Compute components, weight and sum:
+
+trend_score ∈ [−1,1] (uptrend=+1, downtrend=−1) — from higher highs/lows count and trend slope. weight = 0.35
+
+structure_score ∈ [−1,1] (price vs nearest support/resistance; bounce off support => +1; failing support => −1). weight = 0.30
+
+momentum_score ∈ [−1,1] (RSI/price momentum/ROC). weight = 0.15
+
+volatility_adjust ∈ [−0.2..+0.2] (if very noisy, bias to hold small positive if trend positive). weight = 0.05
+
+ml_downside_prob ∈ [0..1] → convert to ml_score = 1 - 2*P(downside) so if P=0.8 → ml_score = -0.6. weight = 0.15
+
+Final:
+
+exit_score = normalize(
+  0.35*trend_score +
+  0.30*structure_score +
+  0.15*momentum_score +
+  0.05*volatility_adjust +
+  0.15*ml_score
+)
+
+
+Interpretation:
+
+exit_score > +0.2 => prefer HOLD
+
+−0.2 < exit_score <= +0.2 => NEUTRAL (let TP triggers handle)
+
+exit_score <= −0.6 => SELL_ALL (force immediate total exit)
+
+Chart analysis functions (implement these; deterministic + explainable)
+def detect_support_resistance(prices):
+    # prices: list of floats (oldest -> newest)
+    supports, resistances = [], []
+    n = len(prices)
+    for i in range(2, n-2):
+        if prices[i] < prices[i-1] and prices[i] < prices[i+1] and prices[i] < prices[i-2] and prices[i] < prices[i+2]:
+            supports.append((i, prices[i]))
+        if prices[i] > prices[i-1] and prices[i] > prices[i+1] and prices[i] > prices[i-2] and prices[i] > prices[i+2]:
+            resistances.append((i, prices[i]))
+    nearest_support = min([p for _,p in supports]) if supports else None
+    nearest_resistance = max([p for _,p in resistances]) if resistances else None
+    return {
+      'nearest_support': nearest_support,
+      'nearest_resistance': nearest_resistance,
+      'support_strength': len(supports),
+      'resistance_strength': len(resistances)
+    }
+
+def analyze_trend(prices):
+    lows, highs = [], []
+    n = len(prices)
+    for i in range(2, n-2):
+        if prices[i] < prices[i-1] and prices[i] < prices[i+1]: lows.append(prices[i])
+        if prices[i] > prices[i-1] and prices[i] > prices[i+1]: highs.append(prices[i])
+    higher_lows = len(lows) >= 2 and all(lows[i] > lows[i-1] for i in range(1, len(lows)))
+    higher_highs = len(highs) >= 2 and all(highs[i] > highs[i-1] for i in range(1, len(highs)))
+    is_uptrend = higher_lows and higher_highs
+    trend_strength = len(lows) + len(highs)
+    # also compute slope of short linear regression for confirmation
+    return {'is_uptrend': is_uptrend, 'is_downtrend': not is_uptrend and trend_strength>0, 'trend_strength': trend_strength}
+
+
+Note: add an ATR (Average True Range) function or short-window stddev to tune TP thresholds dynamically.
+
+TP decision engine (pseudocode)
+def decide_exits(position, current_price, price_history, ml_model, telemetry):
+    chart = detect_support_resistance(price_history)
+    trend = analyze_trend(price_history)
+    momentum_score = compute_momentum(price_history)  # scaled -1..1
+    vol = compute_atr(price_history)
+    ml_p = ml_model.predict_downside_prob(features_for_current)
+    ml_score = 1 - 2*ml_p
+
+    # compose exit_score
+    exit_score = compose_exit_score(trend, chart, momentum_score, vol, ml_score)
+
+    # SELL-ALL check
+    if exit_score <= SELL_ALL_THRESHOLD:
+        send_sell_signal('SELL_ALL', reason='exit_score_breached', exit_score=exit_score)
+        return
+
+    # compute dynamic targets using vol
+    tp_targets = [
+      max(TP1_base, current_price*(1 + (TP1_base / 2) * (vol/vol_ref))),
+      max(TP2_base, current_price*(1 + (TP2_base) )),
+      max(TP3_base, current_price*(1 + (TP3_base) ))
+    ]
+
+    # prefer not to sell if price is within 5% of support and trend is up
+    if chart['nearest_support'] and abs(current_price - chart['nearest_support']) / chart['nearest_support'] < 0.05 and trend['is_uptrend']:
+        exit_score += HOLD_BOOST
+
+    # evaluate TPs from earliest to latest
+    for tier in [TP1, TP2, TP3]:
+        if not tier.triggered and current_roi >= tier.target_roi:
+            # before sending TP, check exit_score/structure for override
+            if exit_score > -0.2 or (tier.allow_on_neutral and exit_score > -0.5):
+                send_take_profit(tier.sell_pct, tier.name, reason='target_hit', roi=current_roi, exit_score=exit_score)
+                tier.triggered = True
+            else:
+                # too bearish to take profit? then send smaller chunk or skip
+                send_take_profit(tier.sell_pct * 0.5, tier.name, reason='partial_due_to_bearish_score', roi=current_roi)
+                tier.triggered = True
+
+Concrete TP numbers & logic (final)
+
+TP1 (fast profit): 12% → sell 30% of position when ROI ≥ 12% AND exit_score > −0.5. If exit_score ≤ −0.5, sell only 15% (partial mitigation).
+
+TP2 (confirm): 30% → sell 40% when ROI ≥ 30% AND exit_score > −0.6. If market volatile but uptrend holds, allow TP2 even if exit_score slightly negative.
+
+TP3 (final profit-taking): 80% → sell remaining part (remaining ~30%) when ROI ≥ 80% OR if price has broken strong resistance and looks like mature breakout (then delay final close to capture extended move).
+
+If after TP1+TP2 token retraces >36% from peak price since entry (or since your last partial take) → final SELL_ALL to preserve capital.
+
+Why scale like this: memecoins spike fast; partial sells lock gains and reduce emotional risk while leaving size to benefit from continued momentum. Aggressive final TP (80%) aims to capture large runners — common in memecoins.
+
+ML / Pattern learning integration (practical)
+
+Labels: for each past trade, record outcome (profit%, max_drawdown_after_entry, held_time, exit_reason).
+
+Features: recent returns, ATR, RSI, volume spikes, social signals (tweet_volume, sentiment), liquidity (DEX taker volume), orderbook imbalances.
+
+Model: lightweight XGBoost or small MLP predicting P(downside > X% in next T minutes) and expected_short_term_roi. Retrain daily with last N trades + synthetic augmentation.
+
+Use model output only as a component of exit_score (not sole decider). Always keep deterministic fallbacks.
+
+Implementation & telemetry (must-have DB fields)
+
+Record per-signal:
+
+trade_id, token, entry_price, entry_time, current_price, current_roi, peak_since_entry, price_history_snapshot, exit_score, ml_downside_prob, support, resistance, trend_flag, signal_type (TP1/TP2/TP3/SELL_ALL), qty_sold_pct, reason, wallet_balance_after.
+Track metrics: win_rate per TP tier, avg ROI retained after TPs, strategy expectancy, max drawdown, latencies.
+
+Backtest & simulation rules (strict)
+
+Backtest on tick/candle resolution you will run live (1m/5m).
+
+Use slippage and realistic fees (DEX slippage often large).
+
+Replay memecoin runs and compute: expectancy, max consecutive losses, time-in-trade distribution.
+
+If slippage kills TP1 profits, shift TP1 up by ATR*factor or increase min ROI to 15–20%.
+
+Short checklist to drop into your bot
+
+Add detect_support_resistance and analyze_trend.
+
+Compute exit_score each tick and store it.
+
+Wire TP tiers: try default numbers above, allow dynamic ATR scaling.
+
+Implement SELL_ALL if exit_score ≤ −0.6 or price breaks support with volume (support_strength low).
+
+Add ML downside model as additional input; use conservative weighting at first.
+
+Backtest aggressively; tune SELL_ALL threshold conservatively to avoid whipsaws.
+
+Quick reference snippet: scoring + sell-all rule
+if exit_score <= -0.6:
+    # emergency
+    send_sell_all(reason='exit_score <= -0.6', score=exit_score)
+elif current_roi >= TP1 and not TP1_done:
+    send_take_profit(0.30, 'TP1')
+elif current_roi >= TP2 and not TP2_done:
+    send_take_profit(0.40, 'TP2')
+elif current_roi >= TP3 and not TP3_done:
+    send_take_profit(remaining_pct, 'TP3')
+# add support/ trend hold overrides as shown earlier
