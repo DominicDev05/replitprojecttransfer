@@ -917,6 +917,10 @@ class TokenMonitor:
             self.state.status = MonitoringStatus.STOPPED
             self.state.signals_sent.append("SELL")
             
+            # 🔥 CRITICAL FIX: Override ROI to -99% for rugs (cannot sell = total loss)
+            self.state.current_roi_pct = -99.0
+            logger.warning(f"🚨 RUG OVERRIDE: {self.state.symbol} ROI set to -99% (liquidity drained, cannot sell)")
+            
             # AI LEARNING: Record honeypot rug outcome
             try:
                 hours_held = (time.time() - self.state.entry_time) / 3600
@@ -925,7 +929,7 @@ class TokenMonitor:
                 exit_strategy_ai.record_sell_signal_outcome(
                     token_data=token_data,
                     sell_reason="honeypot_rug_zero_liquidity",
-                    roi_at_exit=self.state.current_roi_pct,
+                    roi_at_exit=-99.0,  # Use -99% for rugs
                     max_roi_achieved=self.state.max_roi_pct,
                     hours_held=hours_held
                 )
@@ -933,7 +937,7 @@ class TokenMonitor:
                 # BUY SIGNAL AI LEARNING: Critical for AI to learn rug patterns!
                 buy_signal_ai.record_buy_signal_outcome(
                     token_data=token_data,
-                    final_roi=-100.0,  # Honeypots are total losses
+                    final_roi=-99.0,  # Rugs are -99% (cannot sell = total loss)
                     max_roi=self.state.max_roi_pct,
                     hours_held=hours_held,
                     conviction_score=getattr(self.state, 'conviction_score', 8),
@@ -949,8 +953,9 @@ class TokenMonitor:
             hours_held = (time.time() - self.state.entry_time) / 3600
             await self.manager._send_sell_signal(
                 self.state,
-                f"🚨 HONEYPOT RUG DETECTED 🚨 Liquidity drained to ${current_liquidity:.0f} (CANNOT SELL)",
-                monitoring_hours=hours_held
+                f"🚨 HONEYPOT RUG DETECTED 🚨 Liquidity drained to ${current_liquidity:.0f} (CANNOT SELL) - LIQUIDITY REMOVED",
+                monitoring_hours=hours_held,
+                percent_to_exit=100.0
             )
             await self.stop_monitoring(StopReason.SELL_SIGNAL)
             logger.error(f"🚨 HONEYPOT RUG: {self.state.symbol} - Liquidity=${current_liquidity:.0f}, MC=${self.state.current_market_cap:,.0f}")
@@ -964,6 +969,10 @@ class TokenMonitor:
             self.state.status = MonitoringStatus.STOPPED
             self.state.signals_sent.append("SELL")
             
+            # 🔥 CRITICAL FIX: Override ROI to -99% for rugs (>90% liquidity drain = cannot sell)
+            self.state.current_roi_pct = -99.0
+            logger.warning(f"🚨 RUG OVERRIDE: {self.state.symbol} ROI set to -99% ({liquidity_drain_pct:.1f}% liquidity drained, cannot sell)")
+            
             # AI LEARNING: Record liquidity drain rug outcome
             try:
                 hours_held = (time.time() - self.state.entry_time) / 3600
@@ -972,7 +981,7 @@ class TokenMonitor:
                 exit_strategy_ai.record_sell_signal_outcome(
                     token_data=token_data,
                     sell_reason="liquidity_drain_rug",
-                    roi_at_exit=self.state.current_roi_pct,
+                    roi_at_exit=-99.0,  # Use -99% for rugs
                     max_roi_achieved=self.state.max_roi_pct,
                     hours_held=hours_held
                 )
@@ -980,7 +989,7 @@ class TokenMonitor:
                 # BUY SIGNAL AI LEARNING: Teach AI to avoid similar tokens
                 buy_signal_ai.record_buy_signal_outcome(
                     token_data=token_data,
-                    final_roi=self.state.current_roi_pct,
+                    final_roi=-99.0,  # Rugs are -99% (cannot sell = total loss)
                     max_roi=self.state.max_roi_pct,
                     hours_held=hours_held,
                     conviction_score=getattr(self.state, 'conviction_score', 8),
@@ -996,8 +1005,9 @@ class TokenMonitor:
             hours_held = (time.time() - self.state.entry_time) / 3600
             await self.manager._send_sell_signal(
                 self.state,
-                f"🚨 RUG PULL DETECTED 🚨 Liquidity drained {liquidity_drain_pct:.1f}% (${entry_liquidity:,.0f} → ${current_liquidity:,.0f})",
-                monitoring_hours=hours_held
+                f"🚨 RUG PULL DETECTED 🚨 Liquidity drained {liquidity_drain_pct:.1f}% (${entry_liquidity:,.0f} → ${current_liquidity:,.0f}) - LIQUIDITY REMOVED",
+                monitoring_hours=hours_held,
+                percent_to_exit=100.0
             )
             await self.stop_monitoring(StopReason.SELL_SIGNAL)
             logger.error(f"🚨 LIQUIDITY DRAIN RUG: {self.state.symbol} - {liquidity_drain_pct:.1f}% drain (${entry_liquidity:,.0f} → ${current_liquidity:,.0f})")

@@ -1339,11 +1339,14 @@ class TelegramSignalService:
             else:
                 monitoring_status = "\n🛑 **Monitoring stopped** - No further signals for this token"
             
+            # Format ROI with correct sign
+            roi_sign = "+" if roi_percent >= 0 else ""
+            
             # Create take-profit message with proper formatting
             message = f"""🎯 **TAKE PROFIT #{tp_number}** 🎯
 
 💰 **{token_name}** ({token_data.get('symbol', 'N/A')})
-📈 **ROI**: +{roi_percent:.1f}% ({_format_multiplier(roi_percent)})
+📈 **ROI**: {roi_sign}{roi_percent:.1f}% ({_format_multiplier(roi_percent)})
 🎯 **Level**: {level}
 💡 **Reason**: {reason or 'Target achieved'}{monitoring_status}
 
