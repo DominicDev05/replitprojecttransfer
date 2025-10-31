@@ -1,0 +1,85 @@
+2025-10-31 10:08:45.92
+ee5bd0d0
+User
+2025-10-31 02:08:45,920 - token_monitoring_manager - INFO - 🏆 POPKITKAT: NEW ATH - Price: $0.00012410, MC: $124,166
+
+2025-10-31 10:08:45.92
+ee5bd0d0
+User
+2025-10-31 02:08:45,920 - token_monitoring_manager - INFO - 💰 POPKITKAT: +15.4% ROI ($0.00012410) | MC: $124,166
+2025-10-31 10:08:45.92
+ee5bd0d0
+User
+2025-10-31 02:08:45,920 - chart_analyzer - INFO - 🔍 Starting chart analysis for 56suNWuwawuGCAoXbs6wLE1wYCrXHhGVuUVvkxRApump
+2025-10-31 10:08:46.38
+ee5bd0d0
+User
+2025-10-31 02:08:46,389 - chart_analyzer - INFO - Retrieved price history for 56suNWuwawuGCAoXbs6wLE1wYCrXHhGVuUVvkxRApump: 4 data points
+2025-10-31 10:08:46.39
+ee5bd0d0
+User
+2025-10-31 02:08:46,390 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000016, peak_distance=-1.2%, h1_change=43.7%, entry_signal=GOOD_MOMENTUM
+2025-10-31 10:08:46.39
+ee5bd0d0
+User
+2025-10-31 02:08:46,390 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-10-31 10:08:46.39
+ee5bd0d0
+User
+2025-10-31 02:08:46,390 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-10-31 10:08:46.39
+ee5bd0d0
+User
+2025-10-31 02:08:46,390 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-10-31 10:08:46.39
+ee5bd0d0
+User
+2025-10-31 02:08:46,390 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
+2025-10-31 10:08:46.39
+ee5bd0d0
+User
+2025-10-31 02:08:46,391 - ai_exit_decision_engine - INFO - 🧠 Found 44 similar hold patterns, success rate: 50.0%
+2025-10-31 10:08:46.39
+ee5bd0d0
+User
+2025-10-31 02:08:46,391 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
+2025-10-31 10:08:46.39
+ee5bd0d0
+User
+2025-10-31 02:08:46,391 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
+2025-10-31 10:08:46.39
+ee5bd0d0
+User
+2025-10-31 02:08:46,391 - ai_exit_decision_engine - INFO - 🧠 Considering 13 similar historical contexts
+2025-10-31 10:08:46.49
+ee5bd0d0
+User
+2025-10-31 02:08:46,493 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: strong momentum continues, early in potential move. ROI: +15.4%
+2025-10-31 10:08:46.49
+ee5bd0d0
+User
+2025-10-31 02:08:46,493 - token_monitoring_manager - INFO - 🧠 AI Decision for POPKITKAT: Hold position: strong momentum continues, early in potential move. ROI: +15.4%
+2025-10-31 10:10:51.33
+ee5bd0d0
+User
+2025-10-31 02:10:51,331 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for POPKITKAT: MC=$120,552, Liquidity=$39,961 (Ratio: 3.0x)
+2025-10-31 10:10:51.33
+ee5bd0d0
+User
+2025-10-31 02:10:51,331 - token_monitoring_manager - INFO - 💰 POPKITKAT: +12.0% ROI ($0.00012050) | MC: $120,552
+2025-10-31 10:10:51.33
+ee5bd0d0
+User
+2025-10-31 02:10:51,332 - chart_analyzer - INFO - 🔍 Starting chart analysis for 56suNWuwawuGCAoXbs6wLE1wYCrXHhGVuUVvkxRApump
+2025-10-31 10:10:51.82
+ee5bd0d0
+User
+2025-10-31 02:10:51,822 - chart_analyzer - INFO - Retrieved price history for 56suNWuwawuGCAoXbs6wLE1wYCrXHhGVuUVvkxRApump: 4 data points
+2025-10-31 10:10:51.82
+ee5bd0d0
+User
+2025-10-31 02:10:51,822 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000014, peak_distance=-3.4%, h1_change=42.0%, entry_signal=GOOD_MOMENTUM
+2025-10-31 10:10:51.82
+ee5bd0d0
+User
+2025-10-31 02:10:51,823 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
