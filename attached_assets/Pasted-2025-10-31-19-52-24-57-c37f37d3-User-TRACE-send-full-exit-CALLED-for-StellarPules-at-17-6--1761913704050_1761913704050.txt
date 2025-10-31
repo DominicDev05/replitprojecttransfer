@@ -1,0 +1,29 @@
+2025-10-31 19:52:24.57
+c37f37d3
+User
+🚀 [TRACE] send_full_exit CALLED for StellarPules at -17.6% ROI, reason: AI Exit (100%): Loss protection - TP 1/3, 🚨 ATH DUMP: -21.4% from ATH (5%), moderate reversal risk, high volatility regime. Current ROI: -17.6% (from_active_monitoring=True) - Signal type: SELL
+
+2025-10-31 19:52:24.57
+c37f37d3
+User
+🔻 **Reason**: AI Exit (100%): Loss protection - TP 1/3, 🚨 ATH DUMP: -21.4% from ATH (5%), moderate reversal risk, high volatility regime. Current ROI: -17.6%
+2025-10-31 19:56:54.61
+c37f37d3
+User
+2025-10-31 11:56:54,614 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: full 100.0% for PEENK - AI Exit (100%): Loss protection - TP 1/3, prudent risk management. Current ROI: -2.3%
+2025-10-31 19:56:54.61
+c37f37d3
+User
+2025-10-31 11:56:54,614 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for PEENK at -2.3%, reason: AI Exit (100%): Loss protection - TP 1/3, prudent risk management. Current ROI: -2.3%
+2025-10-31 19:56:55.87
+c37f37d3
+User
+2025-10-31 11:56:55,875 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for PEENK at -2.3% ROI, reason: AI Exit (100%): Loss protection - TP 1/3, prudent risk management. Current ROI: -2.3% (from_active_monitoring=True) - Signal type: SELL
+2025-10-31 19:56:55.87
+c37f37d3
+User
+🔻 **Reason**: AI Exit (100%): Loss protection - TP 1/3, prudent risk management. Current ROI: -2.3%
+2025-10-31 19:56:56.37
+c37f37d3
+User
+{"timestamp": "2025-10-31T11:56:56.373555", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **PEENK** (PEENK)\n📊 **Final ROI**: -2.3% (1.0x)\n🔻 **Reason**: AI Exit (100%): Loss protection - TP 1/3, prudent risk management. Current ROI: -2.3%\n⏱️ **Monitored**: 0.1 hours\n\n", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1497, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761911816, "text": "🚨 SELL SIGNAL 🚨\n\n📉 PEENK (PEENK)\n📊 Final ROI: -2.3% (1.0x)\n🔻 Reason: AI Exit (100%): Loss protection - TP 1/3, prudent risk management. Current ROI: -2.3%\n⏱️ Monitored: 0.1 hours\n\n🔗 Contract: 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6\n📈 Final MC: $152K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 198, "length": 44, "type": "code"}]}}}

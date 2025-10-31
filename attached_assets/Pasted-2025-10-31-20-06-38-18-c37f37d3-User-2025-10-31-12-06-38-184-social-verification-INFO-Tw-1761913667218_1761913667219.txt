@@ -1,0 +1,153 @@
+2025-10-31 20:06:38.18
+c37f37d3
+User
+2025-10-31 12:06:38,184 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='PEENK'
+2025-10-31 20:06:38.37
+c37f37d3
+User
+2025-10-31 12:06:38,372 - social_verification - WARNING - TweetScout API error 403 for 'PEENK' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-10-31 20:06:38.37
+c37f37d3
+User
+2025-10-31 12:06:38,372 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='PEENK'
+2025-10-31 20:06:38.55
+c37f37d3
+User
+2025-10-31 12:06:38,555 - social_verification - WARNING - TweetScout API error 403 for 'PEENK' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-10-31 20:06:38.55
+c37f37d3
+User
+2025-10-31 12:06:38,555 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='PEENK'
+2025-10-31 20:06:38.72
+c37f37d3
+User
+2025-10-31 12:06:38,721 - social_verification - WARNING - TweetScout API error 404 for 'PEENK' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-10-31 20:06:38.72
+c37f37d3
+User
+2025-10-31 12:06:38,721 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='$PEENK'
+2025-10-31 20:06:38.90
+c37f37d3
+User
+2025-10-31 12:06:38,907 - social_verification - WARNING - TweetScout API error 403 for '$PEENK' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-10-31 20:06:38.90
+c37f37d3
+User
+2025-10-31 12:06:38,908 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='$PEENK'
+2025-10-31 20:06:39.08
+c37f37d3
+User
+2025-10-31 12:06:39,087 - social_verification - WARNING - TweetScout API error 403 for '$PEENK' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-10-31 20:06:39.08
+c37f37d3
+User
+2025-10-31 12:06:39,087 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='$PEENK'
+2025-10-31 20:06:39.27
+c37f37d3
+User
+2025-10-31 12:06:39,273 - social_verification - WARNING - TweetScout API error 403 for '$PEENK' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-10-31 20:06:39.27
+c37f37d3
+User
+2025-10-31 12:06:39,273 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='$PEENK'
+2025-10-31 20:06:39.43
+c37f37d3
+User
+2025-10-31 12:06:39,438 - social_verification - WARNING - TweetScout API error 404 for '$PEENK' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-10-31 20:06:39.43
+c37f37d3
+User
+2025-10-31 12:06:39,439 - social_verification - WARNING - All TweetScout queries failed for PEENK
+2025-10-31 20:06:39.43
+c37f37d3
+User
+2025-10-31 12:06:39,439 - social_verification - INFO - ❌ No TweetScout data for PEENK - using intelligent fallback scoring
+2025-10-31 20:06:39.43
+c37f37d3
+User
+2025-10-31 12:06:39,439 - social_verification - INFO - 🔧 REALISTIC Fallback scoring for PEENK:
+2025-10-31 20:06:39.43
+c37f37d3
+User
+2025-10-31 12:06:39,439 - social_verification - INFO - ✅ TIER 2 (2/3 metrics) PASSED for PEENK
+2025-10-31 20:06:39.43
+c37f37d3
+User
+2025-10-31 12:06:39,439 - social_verification - INFO - 📊 METRIC ANALYSIS for PEENK:
+2025-10-31 20:06:39.44
+c37f37d3
+User
+2025-10-31 12:06:39,440 - social_verification - INFO - Social verification for PEENK: ✅ PASS (Score: 70/100)
+2025-10-31 20:06:39.44
+c37f37d3
+User
+2025-10-31 12:06:39,440 - __main__ - INFO - ✅ Social verification PASSED for PEENK
+2025-10-31 20:06:39.74
+c37f37d3
+User
+2025-10-31 12:06:39,743 - __main__ - INFO - 🧠 Analyzing historical patterns for PEENK
+2025-10-31 20:06:39.76
+c37f37d3
+User
+2025-10-31 12:06:39,768 - super_ai - INFO - 🧠 SUPER AI analyzing: PEENK
+2025-10-31 20:06:39.77
+c37f37d3
+User
+2025-10-31 12:06:39,771 - super_ai - INFO - 🎯 SUPER AI DECISION: PEENK → LEARNING (47.0%)
+2025-10-31 20:06:39.77
+c37f37d3
+User
+2025-10-31 12:06:39,771 - __main__ - INFO - 🤖 SUPER AI DECISION: PEENK → LEARNING (47.0%)
+2025-10-31 20:06:39.77
+c37f37d3
+User
+**Why collecting data on PEENK:**
+2025-10-31 20:06:40.08
+c37f37d3
+User
+2025-10-31 12:06:40,083 - __main__ - INFO - 📚 LEARNING SIGNAL: PEENK - Approved for data collection
+2025-10-31 20:06:40.08
+c37f37d3
+User
+2025-10-31 12:06:40,083 - __main__ - INFO - 🎯 SIGNAL APPROVED: PEENK | LEARNING | Confidence: 47.0%
+2025-10-31 20:06:40.08
+c37f37d3
+User
+2025-10-31 12:06:40,083 - __main__ - INFO - 🎯 LEARNING SIGNAL: PEENK | LEARNING Mode | Confidence: 47.0%
+2025-10-31 20:06:40.65
+c37f37d3
+User
+2025-10-31 12:06:40,654 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED: PEENK (5fHrSV4u...)
+2025-10-31 20:12:51.49
+c37f37d3
+User
+2025-10-31 12:12:51,496 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: PEENK ($173504 MC)
+2025-10-31 20:12:51.49
+c37f37d3
+User
+2025-10-31 12:12:51,496 - solana_tracker_discovery - INFO - ✅ Age validated: PEENK (106.3 min old)
+2025-10-31 20:12:51.51
+c37f37d3
+User
+2025-10-31 12:12:51,510 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for PEENK - allowing processing
+2025-10-31 20:12:51.51
+c37f37d3
+User
+2025-10-31 12:12:51,510 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: PEENK - MC=$173,504, Vol/MC: 2.3x, Age: 106.3m - EXACTLY THE B2F WINDOW!
+2025-10-31 20:12:51.51
+c37f37d3
+User
+2025-10-31 12:12:51,512 - solana_tracker_discovery - INFO - ✅ Added token to batch: PEENK - Pipeline will handle security verification
+2025-10-31 20:12:51.51
+c37f37d3
+User
+2025-10-31 12:12:51,513 - solana_tracker_discovery - INFO - RE-EVAL Token 3: PEENK (PEENK) - Age: 1.8h, Market Cap: $173,504, Liquidity: $48,740
+2025-10-31 20:12:52.70
+c37f37d3
+User
+2025-10-31 12:12:52,702 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating PEENK - retry system candidate
+
+2025-10-31 20:12:52.70
+c37f37d3
+User
+2025-10-31 12:12:52,702 - __main__ - INFO - ⏭️ Skipping PEENK - signal already sent recently

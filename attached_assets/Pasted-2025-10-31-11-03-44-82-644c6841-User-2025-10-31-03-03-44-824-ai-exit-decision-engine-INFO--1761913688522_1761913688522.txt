@@ -1,0 +1,69 @@
+2025-10-31 11:03:44.82
+644c6841
+User
+2025-10-31 03:03:44,824 - ai_exit_decision_engine - INFO - 🧠 AI Exit Decision Engine: 173 post-exit learning outcomes loaded
+
+2025-10-31 11:08:42.31
+c7feab64
+User
+2025-10-31 03:08:42,318 - ai_exit_decision_engine - INFO - 🧠 AI Exit Decision Engine: 173 post-exit learning outcomes loaded
+2025-10-31 18:18:10.15
+b3ba9710
+User
+2025-10-31 10:18:10,153 - ai_exit_decision_engine - INFO - 🧠 AI Exit Decision Engine: 173 post-exit learning outcomes loaded
+2025-10-31 18:43:53.54
+443bcca5
+User
+2025-10-31 10:43:53,543 - ai_exit_decision_engine - INFO - 🧠 AI Exit Decision Engine: 173 post-exit learning outcomes loaded
+2025-10-31 18:45:06.52
+443bcca5
+User
+2025-10-31 10:45:06,529 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for ai5Z at -5.3%, reason: AI Exit (100%): Take 100% profits: TP 1/3, prudent risk management. Current ROI: -5.3%
+2025-10-31 18:45:07.77
+443bcca5
+User
+2025-10-31 10:45:07,776 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for ai5Z at -5.3% ROI, reason: AI Exit (100%): Take 100% profits: TP 1/3, prudent risk management. Current ROI: -5.3% (from_active_monitoring=True) - Signal type: SELL
+2025-10-31 18:45:07.78
+443bcca5
+User
+🔻 **Reason**: AI Exit (100%): Take 100% profits: TP 1/3, prudent risk management. Current ROI: -5.3%
+2025-10-31 18:45:08.25
+443bcca5
+User
+{"timestamp": "2025-10-31T10:45:08.253470", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **ai5Z** (ai5Z)\n📊 **Final ROI**: -5.3% (0.9x)\n🔻 **Reason**: AI Exit (100%): Take 100% profits: TP 1/3, prudent risk management. Current ROI: -5.3%\n⏱️ **Monitored**: 0.0 hours\n\n🔗", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1492, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761907508, "text": "🚨 SELL SIGNAL 🚨\n\n📉 ai5Z (ai5Z)\n📊 Final ROI: -5.3% (0.9x)\n🔻 Reason: AI Exit (100%): Take 100% profits: TP 1/3, prudent risk management. Current ROI: -5.3%\n⏱️ Monitored: 0.0 hours\n\n🔗 Contract: B8m4sQjsjYXBbxzJzDugqHXHFBpJuPPN6aLAqmq2pump\n📈 Final MC: $96K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 197, "length": 44, "type": "code"}]}}}
+2025-10-31 19:27:29.78
+c37f37d3
+User
+2025-10-31 11:27:29,782 - ai_exit_decision_engine - INFO - 🧠 AI Exit Decision Engine: 173 post-exit learning outcomes loaded
+2025-10-31 19:52:24.57
+c37f37d3
+User
+🚨 [TRACE] _send_sell_signal CALLED for StellarPules at -17.6%, reason: AI Exit (100%): Loss protection - TP 1/3, 🚨 ATH DUMP: -21.4% from ATH (5%), moderate reversal risk, high volatility regime. Current ROI: -17.6%
+2025-10-31 19:52:24.57
+c37f37d3
+User
+🚀 [TRACE] send_full_exit CALLED for StellarPules at -17.6% ROI, reason: AI Exit (100%): Loss protection - TP 1/3, 🚨 ATH DUMP: -21.4% from ATH (5%), moderate reversal risk, high volatility regime. Current ROI: -17.6% (from_active_monitoring=True) - Signal type: SELL
+2025-10-31 19:52:24.57
+c37f37d3
+User
+🔻 **Reason**: AI Exit (100%): Loss protection - TP 1/3, 🚨 ATH DUMP: -21.4% from ATH (5%), moderate reversal risk, high volatility regime. Current ROI: -17.6%
+2025-10-31 19:56:54.61
+c37f37d3
+User
+2025-10-31 11:56:54,614 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: full 100.0% for PEENK - AI Exit (100%): Loss protection - TP 1/3, prudent risk management. Current ROI: -2.3%
+2025-10-31 19:56:54.61
+c37f37d3
+User
+2025-10-31 11:56:54,614 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for PEENK at -2.3%, reason: AI Exit (100%): Loss protection - TP 1/3, prudent risk management. Current ROI: -2.3%
+2025-10-31 19:56:55.87
+c37f37d3
+User
+2025-10-31 11:56:55,875 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for PEENK at -2.3% ROI, reason: AI Exit (100%): Loss protection - TP 1/3, prudent risk management. Current ROI: -2.3% (from_active_monitoring=True) - Signal type: SELL
+2025-10-31 19:56:55.87
+c37f37d3
+User
+🔻 **Reason**: AI Exit (100%): Loss protection - TP 1/3, prudent risk management. Current ROI: -2.3%
+2025-10-31 19:56:56.37
+c37f37d3
+User
+{"timestamp": "2025-10-31T11:56:56.373555", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **PEENK** (PEENK)\n📊 **Final ROI**: -2.3% (1.0x)\n🔻 **Reason**: AI Exit (100%): Loss protection - TP 1/3, prudent risk management. Current ROI: -2.3%\n⏱️ **Monitored**: 0.1 hours\n\n", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1497, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761911816, "text": "🚨 SELL SIGNAL 🚨\n\n📉 PEENK (PEENK)\n📊 Final ROI: -2.3% (1.0x)\n🔻 Reason: AI Exit (100%): Loss protection - TP 1/3, prudent risk management. Current ROI: -2.3%\n⏱️ Monitored: 0.1 hours\n\n🔗 Contract: 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6\n📈 Final MC: $152K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 198, "length": 44, "type": "code"}]}}}
