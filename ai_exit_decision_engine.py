@@ -679,13 +679,20 @@ class AIExitDecisionEngine:
             continuation_score += 0.25  # Very strong momentum
         elif momentum > 0.6:
             continuation_score += 0.15  # Good momentum
+        elif momentum >= 0.4:  # 🪙 MEMECOIN FIX: Neutral momentum = still holding structure
+            continuation_score += 0.10  # Baseline continuation (not breaking down)
         elif momentum < 0.3:
             exhaustion_score += 0.15  # Losing momentum
         
         # 2. Trend strength and direction
         trend_strength = context.get('trend_strength', 0.5)
+        
+        # 🔍 DEBUG LOGGING: Show actual values for production diagnosis
+        logger.debug(f"   Momentum: {momentum:.2f}, Trend: {trend_strength:.2f}")
         if trend_strength > 0.7:
             continuation_score += 0.20  # Strong uptrend
+        elif trend_strength >= 0.4:  # 🪙 MEMECOIN FIX: Neutral trend = consolidation, not breakdown
+            continuation_score += 0.10  # Baseline continuation (structure intact)
         elif trend_strength < 0.3:
             exhaustion_score += 0.20  # Weak/downtrend
         
