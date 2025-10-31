@@ -1,0 +1,53 @@
+2025-10-31 18:06:15.45
+c7feab64
+User
+2025-10-31 10:06:15,455 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] hold this in november (mature, 13.8h): Volume ratio 11.70x, threshold 25.0x, all checks passed
+
+2025-10-31 18:17:46.98
+b3ba9710
+User
+2025-10-31 10:17:46,982 - passive_learning - INFO - Dead token threshold: $20,000 MC
+2025-10-31 18:17:49.69
+b3ba9710
+User
+2025-10-31 10:17:49,694 - bulletproof_volume_guard - INFO - 📊 Dynamic volume thresholds enabled:
+2025-10-31 18:17:49.69
+b3ba9710
+User
+2025-10-31 10:17:49,694 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Wobbles (mature, 7.6h): Volume ratio 6.82x, threshold 25.0x, all checks passed
+2025-10-31 18:17:50.06
+b3ba9710
+User
+2025-10-31 10:17:50,065 - graduated_security_scoring - INFO - Min risk threshold: -3 (pass if >= -3)
+2025-10-31 18:17:50.56
+b3ba9710
+User
+2025-10-31 10:17:50,564 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] The signs of a bubble (mature, 8.9h): Volume ratio 16.94x, threshold 25.0x, all checks passed
+2025-10-31 18:17:51.38
+b3ba9710
+User
+2025-10-31 10:17:51,387 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] hold this in november (mature, 14.0h): Volume ratio 9.60x, threshold 25.0x, all checks passed
+2025-10-31 18:17:58.35
+b3ba9710
+User
+2025-10-31 10:17:58,350 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Goat (young, 2.4h): Volume ratio 6.20x, threshold 35.0x, all checks passed
+2025-10-31 18:18:01.66
+b3ba9710
+User
+2025-10-31 10:18:01,662 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Goat (young, 2.4h): Volume ratio 6.20x, threshold 35.0x, all checks passed
+2025-10-31 18:18:01.66
+b3ba9710
+User
+2025-10-31 10:18:01,662 - unified_sender - INFO - ✅ [LEARNING_APPROVED] Goat: 47.0% confidence passes 30% threshold for data collection
+2025-10-31 18:43:38.84
+443bcca5
+User
+2025-10-31 10:43:38,843 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] ai5Z (young, 1.6h): Volume ratio 6.36x, threshold 35.0x, all checks passed
+2025-10-31 18:43:44.69
+443bcca5
+User
+2025-10-31 10:43:44,693 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] ai5Z (young, 1.6h): Volume ratio 6.36x, threshold 35.0x, all checks passed
+2025-10-31 18:43:44.69
+443bcca5
+User
+2025-10-31 10:43:44,693 - unified_sender - INFO - ✅ [LEARNING_APPROVED] ai5Z: 45.0% confidence passes 30% threshold for data collection

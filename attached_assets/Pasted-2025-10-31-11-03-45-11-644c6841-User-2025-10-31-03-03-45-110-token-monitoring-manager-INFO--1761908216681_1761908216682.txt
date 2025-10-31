@@ -1,0 +1,85 @@
+2025-10-31 11:03:45.11
+644c6841
+User
+2025-10-31 03:03:45,110 - token_monitoring_manager - INFO - 🧠 AI Decision for BOBO: Hold position: early in potential move. ROI: +-4.0%
+
+2025-10-31 11:08:42.59
+c7feab64
+User
+2025-10-31 03:08:42,599 - token_monitoring_manager - INFO - 🧠 AI Decision for $CWIF: Hold position: early in potential move. ROI: +-1.8%
+2025-10-31 11:09:54.29
+c7feab64
+User
+2025-10-31 03:09:54,293 - token_monitoring_manager - INFO - 🧠 AI Decision for $CWIF: Hold position: strong momentum continues, early in potential move. ROI: +1.4%
+2025-10-31 11:11:20.50
+c7feab64
+User
+2025-10-31 03:11:20,508 - token_monitoring_manager - INFO - 🧠 AI Decision for $CWIF: Hold position: strong momentum continues, early in potential move. ROI: +8.9%
+2025-10-31 11:13:11.08
+c7feab64
+User
+2025-10-31 03:13:11,084 - token_monitoring_manager - INFO - 🧠 AI Decision for $CWIF: Hold position: strong momentum continues, early in potential move. ROI: +18.5%
+2025-10-31 11:14:12.96
+c7feab64
+User
+2025-10-31 03:14:12,968 - token_monitoring_manager - INFO - 🧠 AI Decision for $CWIF: Hold position: strong momentum continues. ROI: +31.2%
+2025-10-31 11:15:15.34
+c7feab64
+User
+2025-10-31 03:15:15,341 - token_monitoring_manager - INFO - 🧠 AI Decision for $CWIF: Hold position: strong momentum continues. ROI: +31.1%
+2025-10-31 15:16:23.01
+c7feab64
+User
+2025-10-31 07:16:23,010 - token_monitoring_manager - INFO - 🧠 AI Decision for SNAP: Hold position: early in potential move. ROI: +-0.6%
+2025-10-31 15:17:34.54
+c7feab64
+User
+2025-10-31 07:17:34,542 - token_monitoring_manager - INFO - 🧠 AI Decision for SNAP: Hold position: strong momentum continues, early in potential move. ROI: +1.5%
+2025-10-31 15:19:00.58
+c7feab64
+User
+2025-10-31 07:19:00,585 - token_monitoring_manager - INFO - 🧠 AI Decision for SNAP: Hold position: strong momentum continues, early in potential move. ROI: +11.7%
+2025-10-31 15:20:01.70
+c7feab64
+User
+2025-10-31 07:20:01,705 - token_monitoring_manager - INFO - 🧠 AI Decision for SNAP: Hold position: strong momentum continues, early in potential move. ROI: +17.1%
+2025-10-31 15:21:02.97
+c7feab64
+User
+2025-10-31 07:21:02,970 - token_monitoring_manager - INFO - 🧠 AI Decision for SNAP: Hold position: early in potential move. ROI: +8.4%
+2025-10-31 15:22:11.22
+c7feab64
+User
+2025-10-31 07:22:11,222 - token_monitoring_manager - INFO - 🧠 AI Decision for SNAP: Hold position: early in potential move. ROI: +11.4%
+2025-10-31 15:23:12.47
+c7feab64
+User
+2025-10-31 07:23:12,472 - token_monitoring_manager - INFO - 🧠 AI Decision for SNAP: Hold position: early in potential move. ROI: +13.6%
+2025-10-31 15:24:13.65
+c7feab64
+User
+2025-10-31 07:24:13,655 - token_monitoring_manager - INFO - 🧠 AI Decision for SNAP: Hold position: early in potential move. ROI: +7.4%
+2025-10-31 15:50:21.50
+c7feab64
+User
+2025-10-31 07:50:21,508 - token_monitoring_manager - INFO - 🧠 AI Decision for AETHER: Hold position: early in potential move. ROI: +-0.8%
+2025-10-31 15:51:32.97
+c7feab64
+User
+2025-10-31 07:51:32,974 - token_monitoring_manager - INFO - 🧠 AI Decision for AETHER: Hold position: strong momentum continues, early in potential move. ROI: +8.0%
+2025-10-31 15:52:59.00
+c7feab64
+User
+2025-10-31 07:52:59,004 - token_monitoring_manager - INFO - 🧠 AI Decision for AETHER: Hold position: early in potential move. ROI: +3.6%
+2025-10-31 16:18:16.78
+c7feab64
+User
+2025-10-31 08:18:16,782 - token_monitoring_manager - INFO - 🧠 AI Decision for PumpMon: Hold position: early in potential move. ROI: +-3.3%
+2025-10-31 18:18:10.32
+b3ba9710
+User
+2025-10-31 10:18:10,320 - token_monitoring_manager - INFO - 🧠 AI Decision for 🐐: Hold position: early in potential move. ROI: +-0.7%
+2025-10-31 18:43:53.81
+443bcca5
+User
+2025-10-31 10:43:53,819 - token_monitoring_manager - INFO - 🧠 AI Decision for ai5Z: Hold position: strong momentum continues, early in potential move. ROI: +0.9%
