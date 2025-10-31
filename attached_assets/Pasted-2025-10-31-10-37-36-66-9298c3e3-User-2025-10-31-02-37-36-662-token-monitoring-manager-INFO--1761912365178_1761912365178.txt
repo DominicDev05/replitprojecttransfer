@@ -1,0 +1,105 @@
+2025-10-31 10:37:36.66
+9298c3e3
+User
+2025-10-31 02:37:36,662 - token_monitoring_manager - INFO - 🔍 Started monitoring SHABOT (6vZtcKvu...)
+
+2025-10-31 10:37:36.66
+9298c3e3
+User
+2025-10-31 02:37:36,662 - token_monitoring_manager - INFO - 🎯 Started monitoring SHABOT with 3 TP levels
+2025-10-31 11:03:40.85
+644c6841
+User
+2025-10-31 03:03:40,850 - token_monitoring_manager - INFO - 🆔 Started monitoring session dff7c449... for BOBO
+2025-10-31 11:03:40.85
+644c6841
+User
+2025-10-31 03:03:40,851 - token_monitoring_manager - INFO - 🔍 Started monitoring BOBO (EQS494mD...)
+2025-10-31 11:03:40.85
+644c6841
+User
+2025-10-31 03:03:40,852 - token_monitoring_manager - INFO - 🎯 Started monitoring BOBO with 3 TP levels
+2025-10-31 11:08:36.39
+c7feab64
+User
+2025-10-31 03:08:36,393 - token_monitoring_manager - INFO - 🆔 Started monitoring session 8cfe5a9c... for $CWIF
+2025-10-31 11:08:36.39
+c7feab64
+User
+2025-10-31 03:08:36,395 - token_monitoring_manager - INFO - 🔍 Started monitoring $CWIF (9u6yj2N5...)
+2025-10-31 11:08:36.39
+c7feab64
+User
+2025-10-31 03:08:36,395 - token_monitoring_manager - INFO - 🎯 Started monitoring $CWIF with 3 TP levels
+2025-10-31 15:16:20.32
+c7feab64
+User
+2025-10-31 07:16:20,322 - token_monitoring_manager - INFO - 🆔 Started monitoring session 0fd311b5... for SNAP
+2025-10-31 15:16:20.32
+c7feab64
+User
+2025-10-31 07:16:20,325 - token_monitoring_manager - INFO - 🔍 Started monitoring SNAP (5amEEXbt...)
+2025-10-31 15:16:20.32
+c7feab64
+User
+2025-10-31 07:16:20,325 - token_monitoring_manager - INFO - 🎯 Started monitoring SNAP with 3 TP levels
+2025-10-31 15:50:18.86
+c7feab64
+User
+2025-10-31 07:50:18,865 - token_monitoring_manager - INFO - 🆔 Started monitoring session 7d982ad3... for AETHER
+2025-10-31 15:50:18.86
+c7feab64
+User
+2025-10-31 07:50:18,869 - token_monitoring_manager - INFO - 🔍 Started monitoring AETHER (EXF5Frsw...)
+2025-10-31 15:50:18.86
+c7feab64
+User
+2025-10-31 07:50:18,869 - token_monitoring_manager - INFO - 🎯 Started monitoring AETHER with 3 TP levels
+2025-10-31 16:18:14.05
+c7feab64
+User
+2025-10-31 08:18:14,057 - token_monitoring_manager - INFO - 🆔 Started monitoring session b21d120c... for PumpMon
+2025-10-31 16:18:14.06
+c7feab64
+User
+2025-10-31 08:18:14,061 - token_monitoring_manager - INFO - 🔍 Started monitoring PumpMon (DGCkpCWD...)
+2025-10-31 16:18:14.06
+c7feab64
+User
+2025-10-31 08:18:14,061 - token_monitoring_manager - INFO - 🎯 Started monitoring PumpMon with 3 TP levels
+2025-10-31 18:18:04.91
+b3ba9710
+User
+2025-10-31 10:18:04,914 - token_monitoring_manager - INFO - 🆔 Started monitoring session a24dd6b3... for 🐐
+2025-10-31 18:18:04.91
+b3ba9710
+User
+2025-10-31 10:18:04,916 - token_monitoring_manager - INFO - 🔍 Started monitoring 🐐 (4yEZxWLD...)
+2025-10-31 18:18:04.91
+b3ba9710
+User
+2025-10-31 10:18:04,916 - token_monitoring_manager - INFO - 🎯 Started monitoring 🐐 with 3 TP levels
+2025-10-31 18:43:48.81
+443bcca5
+User
+2025-10-31 10:43:48,814 - token_monitoring_manager - INFO - 🆔 Started monitoring session 8de11973... for ai5Z
+2025-10-31 18:43:48.81
+443bcca5
+User
+2025-10-31 10:43:48,816 - token_monitoring_manager - INFO - 🔍 Started monitoring ai5Z (B8m4sQjs...)
+2025-10-31 18:43:48.81
+443bcca5
+User
+2025-10-31 10:43:48,816 - token_monitoring_manager - INFO - 🎯 Started monitoring ai5Z with 3 TP levels
+2025-10-31 19:27:25.90
+c37f37d3
+User
+2025-10-31 11:27:25,906 - token_monitoring_manager - INFO - 🆔 Started monitoring session afd46e41... for Stlp
+2025-10-31 19:27:25.90
+c37f37d3
+User
+2025-10-31 11:27:25,908 - token_monitoring_manager - INFO - 🔍 Started monitoring Stlp (4qZR4Qs4...)
+2025-10-31 19:27:25.90
+c37f37d3
+User
+2025-10-31 11:27:25,908 - token_monitoring_manager - INFO - 🎯 Started monitoring Stlp with 3 TP levels
