@@ -1,0 +1,45 @@
+2025-10-31 11:43:53.68
+443bcca5
+User
+2025-10-31 10:43:53,683 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.140 vs hold 0.742 (gap: -0.602, need: 0.15)
+
+2025-10-31 12:27:29.79
+c37f37d3
+User
+2025-10-31 11:27:29,791 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.140 vs hold 1.000 (gap: -0.860, need: 0.15)
+2025-10-31 12:55:08.86
+c37f37d3
+User
+2025-10-31 11:55:08,863 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.040 vs hold 1.000 (gap: -0.960, need: 0.15)
+2025-10-31 17:56:56.16
+b4c4315e
+User
+2025-10-31 16:56:56,160 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.040 vs hold 1.000 (gap: -0.960, need: 0.15)
+2025-10-31 17:57:57.61
+b4c4315e
+User
+2025-10-31 16:57:57,609 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.100 vs hold 1.000 (gap: -0.900, need: 0.15)
+2025-10-31 18:06:55.85
+b4c4315e
+User
+2025-10-31 17:06:55,858 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.200 vs hold 0.915 (gap: -0.715, need: 0.15)
+2025-10-31 19:21:13.01
+b4c4315e
+User
+2025-10-31 18:21:13,019 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.200 vs hold 0.962 (gap: -0.762, need: 0.15)
+2025-10-31 19:27:39.15
+b4c4315e
+User
+2025-10-31 18:27:39,159 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.550 vs hold 1.000 (gap: -0.450, need: 0.15)
+2025-10-31 20:59:21.50
+01c06e1b
+User
+2025-10-31 19:59:21,502 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.200 vs hold 0.948 (gap: -0.748, need: 0.15)
+2025-10-31 23:22:49.61
+80be9d87
+User
+2025-10-31 22:22:49,615 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.200 vs hold 0.950 (gap: -0.750, need: 0.15)
+2025-11-01 00:22:18.89
+52fdf57c
+User
+2025-10-31 23:22:18,894 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.140 vs hold 0.836 (gap: -0.696, need: 0.25)

@@ -1,0 +1,105 @@
+2025-11-01 00:21:48.34
+52fdf57c
+User
+2025-10-31 23:21:48,345 - social_verification - WARNING - TweetScout API error 403 for 'ZERITH' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+
+2025-11-01 00:21:48.34
+52fdf57c
+User
+2025-10-31 23:21:48,346 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='ZERITH'
+2025-11-01 00:21:48.57
+52fdf57c
+User
+2025-10-31 23:21:48,572 - social_verification - WARNING - TweetScout API error 403 for 'ZERITH' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-11-01 00:21:48.57
+52fdf57c
+User
+2025-10-31 23:21:48,573 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='ZERITH'
+2025-11-01 00:21:48.77
+52fdf57c
+User
+2025-10-31 23:21:48,774 - social_verification - WARNING - TweetScout API error 403 for 'ZERITH' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-11-01 00:21:48.77
+52fdf57c
+User
+2025-10-31 23:21:48,774 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='ZERITH'
+2025-11-01 00:21:48.98
+52fdf57c
+User
+2025-10-31 23:21:48,980 - social_verification - WARNING - TweetScout API error 404 for 'ZERITH' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-11-01 00:21:48.98
+52fdf57c
+User
+2025-10-31 23:21:48,980 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='$ZERITH'
+2025-11-01 00:21:49.19
+52fdf57c
+User
+2025-10-31 23:21:49,197 - social_verification - WARNING - TweetScout API error 403 for '$ZERITH' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-11-01 00:21:49.19
+52fdf57c
+User
+2025-10-31 23:21:49,198 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='$ZERITH'
+2025-11-01 00:21:49.42
+52fdf57c
+User
+2025-10-31 23:21:49,421 - social_verification - WARNING - TweetScout API error 403 for '$ZERITH' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-11-01 00:21:49.42
+52fdf57c
+User
+2025-10-31 23:21:49,422 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='$ZERITH'
+2025-11-01 00:21:49.64
+52fdf57c
+User
+2025-10-31 23:21:49,642 - social_verification - WARNING - TweetScout API error 403 for '$ZERITH' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-11-01 00:21:49.64
+52fdf57c
+User
+2025-10-31 23:21:49,642 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='$ZERITH'
+2025-11-01 00:21:49.84
+52fdf57c
+User
+2025-10-31 23:21:49,847 - social_verification - WARNING - TweetScout API error 404 for '$ZERITH' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-11-01 00:21:52.88
+52fdf57c
+User
+{"timestamp": "2025-10-31T23:21:52.879651", "event": "TELEGRAM_SEND", "token_address": "59yQZzHvGvdM3DvMXuDHWsYdbqzERoD8QfT1Y25Npump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Zerith ($ZERITH)\n📐 59yQZzHvGvdM3DvMXuDHWsYdbqzERoD8QfT1Y25Npump\n\n💎 Market Cap: $159K\n🕙 Created: 2 hours ago\n📈 5min Vol: $3K\n💧 Liquidity: $", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1514, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761952912, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Zerith ($ZERITH)\n📐 59yQZzHvGvdM3DvMXuDHWsYdbqzERoD8QfT1Y25Npump\n\n💎 Market Cap: $159K\n🕙 Created: 2 hours ago\n📈 5min Vol: $3K\n💧 Liquidity: $46K\n\n🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (47% confidence)\n\nWhy collecting data on Zerith:\n• Passes basic security checks (not a rug pull)\n• Has measurable social activity for tracking\n• Will help build historical pattern database\n• Borderline metrics make it perfect for learning\n\nNote: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 47%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 71, "length": 7, "type": "cashtag"}]}}}
+2025-11-01 00:21:56.09
+52fdf57c
+User
+2025-10-31 23:21:56,091 - token_monitoring_manager - INFO - 🆔 Started monitoring session 0e703794... for ZERITH
+2025-11-01 00:21:56.09
+52fdf57c
+User
+2025-10-31 23:21:56,091 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for ZERITH: [2.7, 4.5, 7.2]
+2025-11-01 00:21:56.09
+52fdf57c
+User
+2025-10-31 23:21:56,093 - token_monitoring_manager - INFO - 🔍 Started monitoring ZERITH (59yQZzHv...)
+2025-11-01 00:21:56.09
+52fdf57c
+User
+2025-10-31 23:21:56,093 - token_monitoring_manager - INFO - 🎯 Started monitoring ZERITH with 3 TP levels
+2025-11-01 00:21:58.89
+52fdf57c
+User
+2025-10-31 23:21:58,894 - token_monitoring_manager - INFO - 🏆 ZERITH: NEW ATH - Price: $0.00015980, MC: $159,880
+2025-11-01 00:22:19.03
+52fdf57c
+User
+2025-10-31 23:22:19,030 - token_monitoring_manager - INFO - 🧠 AI Decision for ZERITH: Hold position: strong momentum continues, early in potential move. ROI: +0.3%
+2025-11-01 00:22:52.77
+52fdf57c
+User
+2025-10-31 23:22:52,771 - token_monitoring_manager - INFO - 💰 ZERITH: -12.8% ROI ($0.00013910) | MC: $139,108
+2025-11-01 00:23:24.05
+52fdf57c
+User
+2025-10-31 23:23:24,057 - token_monitoring_manager - INFO - 💰 ZERITH: -13.7% ROI ($0.00013760) | MC: $137,680
+2025-11-01 00:23:24.85
+52fdf57c
+User
+2025-10-31 23:23:24,855 - token_monitoring_manager - WARNING - 🚨 Negative ROI (-13.7%) - Sending SELL instead of TP for ZERITH
+2025-11-01 00:23:25.94
+52fdf57c
+User
+{"timestamp": "2025-10-31T23:23:25.945632", "token_address": "59yQZzHvGvdM3DvMXuDHWsYdbqzERoD8QfT1Y25Npump", "token_name": "Zerith", "token_symbol": "ZERITH", "signal_type": "SELL", "monitoring_session_id": "0e703794-8cb9-4cba-b1f8-096cc222e623", "payload": {"roi_pct": -13.662387829456879, "price": 0.0001376, "market_cap": 137680}}

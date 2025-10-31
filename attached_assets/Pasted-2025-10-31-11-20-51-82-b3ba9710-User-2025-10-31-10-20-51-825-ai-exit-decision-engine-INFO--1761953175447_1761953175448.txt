@@ -1,0 +1,53 @@
+2025-10-31 11:20:51.82
+b3ba9710
+User
+2025-10-31 10:20:51,825 - ai_exit_decision_engine - INFO - 🎯 EXIT THRESHOLD PASSED: partial score 0.900 > hold 0.215 + margin 0.15
+
+2025-10-31 11:22:39.05
+b3ba9710
+User
+2025-10-31 10:22:39,056 - ai_exit_decision_engine - INFO - 🎯 EXIT THRESHOLD PASSED: partial score 0.950 > hold 0.188 + margin 0.15
+2025-10-31 11:45:06.25
+443bcca5
+User
+2025-10-31 10:45:06,252 - ai_exit_decision_engine - INFO - 🎯 EXIT THRESHOLD PASSED: partial score 1.000 > hold 0.040 + margin 0.15
+2025-10-31 12:56:54.45
+c37f37d3
+User
+2025-10-31 11:56:54,456 - ai_exit_decision_engine - INFO - 🎯 EXIT THRESHOLD PASSED: partial score 1.000 > hold 0.226 + margin 0.15
+2025-10-31 17:58:59.14
+b4c4315e
+User
+2025-10-31 16:58:59,146 - ai_exit_decision_engine - INFO - 🎯 EXIT THRESHOLD PASSED: partial score 1.000 > hold 0.153 + margin 0.15
+2025-10-31 18:00:11.90
+b4c4315e
+User
+2025-10-31 17:00:11,905 - ai_exit_decision_engine - INFO - 🎯 EXIT THRESHOLD PASSED: partial score 1.000 > hold 0.140 + margin 0.15
+2025-10-31 18:01:30.20
+b4c4315e
+User
+2025-10-31 17:01:30,206 - ai_exit_decision_engine - INFO - 🎯 EXIT THRESHOLD PASSED: partial score 1.000 > hold 0.116 + margin 0.15
+2025-10-31 18:08:01.84
+b4c4315e
+User
+2025-10-31 17:08:01,846 - ai_exit_decision_engine - INFO - 🎯 EXIT THRESHOLD PASSED: partial score 1.000 > hold 0.423 + margin 0.15
+2025-10-31 19:22:25.07
+b4c4315e
+User
+2025-10-31 18:22:25,071 - ai_exit_decision_engine - INFO - 🎯 EXIT THRESHOLD PASSED: full score 0.850 > hold 0.543 + margin 0.15
+2025-10-31 21:00:33.86
+01c06e1b
+User
+2025-10-31 20:00:33,862 - ai_exit_decision_engine - INFO - 🎯 EXIT THRESHOLD PASSED: full score 0.850 > hold 0.557 + margin 0.15
+2025-10-31 21:56:35.64
+01c06e1b
+User
+2025-10-31 20:56:35,641 - ai_exit_decision_engine - INFO - 🎯 EXIT THRESHOLD PASSED: full score 1.000 > hold 0.604 + margin 0.15
+2025-10-31 23:24:01.72
+80be9d87
+User
+2025-10-31 22:24:01,724 - ai_exit_decision_engine - INFO - 🎯 EXIT THRESHOLD PASSED: full score 0.850 > hold 0.538 + margin 0.15
+2025-11-01 00:23:24.67
+52fdf57c
+User
+2025-10-31 23:23:24,679 - ai_exit_decision_engine - INFO - ✅ EXIT THRESHOLD PASSED: partial score 0.900 > hold 0.494 + margin 0.25
