@@ -1,0 +1,33 @@
+2025-10-31 18:00:13.16
+b4c4315e
+User
+telegram_success = await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+
+2025-10-31 18:01:31.48
+b4c4315e
+User
+telegram_success = await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+2025-10-31 18:01:31.48
+b4c4315e
+User
+telegram_success = await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+2025-10-31 18:01:31.48
+b4c4315e
+User
+telegram_success = await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+2025-10-31 18:08:03.42
+b4c4315e
+User
+telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+2025-10-31 19:21:04.62
+b4c4315e
+User
+telegram_success = await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+2025-10-31 19:21:04.62
+b4c4315e
+User
+telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+2025-10-31 19:22:26.66
+b4c4315e
+User
+telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
