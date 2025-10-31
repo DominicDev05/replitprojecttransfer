@@ -1,0 +1,65 @@
+2025-10-31 12:55:08.86
+c37f37d3
+User
+2025-10-31 11:55:08,861 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.51 (time: 2.7min, ROI: 2.5%, exhaustion: 0.20)
+
+2025-10-31 12:56:54.45
+c37f37d3
+User
+2025-10-31 11:56:54,454 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.45 (time: 4.4min, ROI: -2.3%, exhaustion: 0.60)
+2025-10-31 17:56:56.15
+b4c4315e
+User
+2025-10-31 16:56:56,159 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.41 (time: 5.6min, ROI: 15.9%, exhaustion: 0.20)
+2025-10-31 17:57:57.60
+b4c4315e
+User
+2025-10-31 16:57:57,608 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.38 (time: 6.7min, ROI: 10.7%, exhaustion: 0.20)
+2025-10-31 17:58:59.14
+b4c4315e
+User
+2025-10-31 16:58:59,145 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.34 (time: 7.7min, ROI: 7.2%, exhaustion: 0.45)
+2025-10-31 18:00:11.90
+b4c4315e
+User
+2025-10-31 17:00:11,904 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.30 (time: 8.9min, ROI: 8.6%, exhaustion: 0.45)
+2025-10-31 18:01:30.20
+b4c4315e
+User
+2025-10-31 17:01:30,205 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.26 (time: 10.2min, ROI: 9.6%, exhaustion: 0.45)
+2025-10-31 18:06:55.85
+b4c4315e
+User
+2025-10-31 17:06:55,857 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.60 (time: 0.1min, ROI: -0.4%, exhaustion: 0.20)
+2025-10-31 19:21:13.01
+b4c4315e
+User
+2025-10-31 18:21:13,018 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.60 (time: 0.1min, ROI: -3.8%, exhaustion: 0.20)
+2025-10-31 19:22:25.07
+b4c4315e
+User
+2025-10-31 18:22:25,070 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.56 (time: 1.3min, ROI: -3.4%, exhaustion: 0.45)
+2025-10-31 19:27:39.15
+b4c4315e
+User
+2025-10-31 18:27:39,158 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.60 (time: 0.1min, ROI: -14.2%, exhaustion: 0.20)
+2025-10-31 20:59:21.50
+01c06e1b
+User
+2025-10-31 19:59:21,501 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.58 (time: 0.5min, ROI: -0.5%, exhaustion: 0.20)
+2025-10-31 21:00:33.86
+01c06e1b
+User
+2025-10-31 20:00:33,861 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.54 (time: 1.7min, ROI: -1.7%, exhaustion: 0.45)
+2025-10-31 21:56:35.63
+01c06e1b
+User
+2025-10-31 20:56:35,639 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.56 (time: 1.3min, ROI: -8.8%, exhaustion: 0.45)
+2025-10-31 23:22:49.61
+80be9d87
+User
+2025-10-31 22:22:49,613 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.59 (time: 0.4min, ROI: -0.4%, exhaustion: 0.20)
+2025-10-31 23:24:01.72
+80be9d87
+User
+2025-10-31 22:24:01,723 - ai_exit_decision_engine - INFO - 🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by 0.55 (time: 1.6min, ROI: -0.7%, exhaustion: 0.45)

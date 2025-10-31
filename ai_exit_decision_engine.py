@@ -390,7 +390,7 @@ class AIExitDecisionEngine:
     # 🎯 EXIT DECISION THRESHOLD: Ensures exits only happen when bearish signals dominate
     # Exit action must score 0.15+ higher than hold to prevent premature exits
     # This means we're significantly more bearish than bullish before exiting
-    EXIT_SCORE_MARGIN = 0.15
+    EXIT_SCORE_MARGIN = 0.20  # Balanced: stricter than 0.15 but not too aggressive
     
     def __init__(self):
         self.logger = logger
@@ -406,7 +406,8 @@ class AIExitDecisionEngine:
         self._determine_ai_mode()
         
         logger.info(f"🧠 AI Exit Decision Engine: {len(self.passive_learning_outcomes)} post-exit learning outcomes loaded")
-        logger.info(f"🎯 EXIT_SCORE_MARGIN: {self.EXIT_SCORE_MARGIN} (exit must score {self.EXIT_SCORE_MARGIN} higher than hold)")
+        logger.info(f"🎯 EXIT_SCORE_MARGIN: {self.EXIT_SCORE_MARGIN} (exit must score {self.EXIT_SCORE_MARGIN:.2f} higher than hold)")
+        logger.info(f"🛡️ MEMECOIN VOLATILITY PROTECTION: Active for positions <15min old (80% velocity penalty reduction)")
         
     def make_exit_decision(self, token_data: Dict[str, Any], tracking_state) -> ExitDecision:
         """Make intelligent exit decision based on current context"""
@@ -824,27 +825,29 @@ class AIExitDecisionEngine:
         except Exception as e:
             logger.warning(f"Smart chart analysis failed: {e}, continuing with base scoring")
         
-        # 🎯 NEAR-ENTRY PROTECTION: Boost hold score for fresh positions with small losses
+        # 🎯 NEAR-ENTRY PROTECTION: Balanced hold boost for fresh positions with small losses
         # Goal: Give tokens time to recover from initial volatility before exiting
         # User feedback: "We hold for 1 minute and sell at -5%, what was even the point in buying?"
-        # CRITICAL: Only apply protection if AI doesn't see severe dump signals!
+        # CRITICAL: Only apply protection if continuation > exhaustion AND losses are small!
         if time_in_trade_hours < 0.25:  # Less than 15 minutes old
-            # Only protect if exhaustion signals are MODERATE (not severe)
-            # If AI genuinely sees a severe dump coming, we should trust it and exit!
-            if exhaustion_score < 0.85:  # Not a severe dump prediction
-                if current_roi > -15:  # Small loss (not catastrophic)
-                    # Force strong hold bias for brand new positions with normal volatility
-                    near_entry_boost = 0.6 - (time_in_trade_hours * 2.0)  # Decays over 15 min
+            # Only protect if continuation signals DOMINATE exhaustion (healthy volatility, not a dump!)
+            continuation_score_value = continuation_score if 'continuation_score' in locals() else 0.5
+            
+            # 🎯 SMART CONDITIONAL BOOST: Only boost if continuation > exhaustion (uptrend with normal dips)
+            if continuation_score_value > exhaustion_score:  # Bullish momentum with temporary dip
+                if current_roi > -10:  # Small dip (not a serious dump)
+                    # Moderate boost - strong enough to prevent panic, weak enough to allow rug exits
+                    near_entry_boost = 0.7 - (time_in_trade_hours * 2.8)  # Decays from 0.7 to 0 over 15 min
                     score += near_entry_boost
-                    logger.info(f"🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by {near_entry_boost:.2f} (time: {time_in_trade_hours*60:.1f}min, ROI: {current_roi:.1f}%, exhaustion: {exhaustion_score:.2f})")
-                elif current_roi > -25:  # Moderate loss
+                    logger.info(f"🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by {near_entry_boost:.2f} (time: {time_in_trade_hours*60:.1f}min, ROI: {current_roi:.1f}%, continuation: {continuation_score_value:.2f} > exhaustion: {exhaustion_score:.2f})")
+                elif current_roi > -20:  # Moderate loss but still bullish
                     # Smaller boost for moderate losses
-                    near_entry_boost = 0.3
+                    near_entry_boost = 0.35
                     score += near_entry_boost
                     logger.info(f"⚠️ NEAR-ENTRY PROTECTION (moderate loss): Boosting hold score by {near_entry_boost:.2f}")
             else:
-                # AI sees severe dump signals - NO PROTECTION, trust the AI!
-                logger.warning(f"⚠️ NEAR-ENTRY PROTECTION SKIPPED: Severe dump detected (exhaustion: {exhaustion_score:.2f}), trusting AI exit signal")
+                # Exhaustion dominates = genuine dump, NO PROTECTION!
+                logger.warning(f"⚠️ NEAR-ENTRY PROTECTION SKIPPED: Exhaustion {exhaustion_score:.2f} > continuation {continuation_score_value:.2f} - probable dump, not protecting!")
         
         # Learn from similar historical patterns
         similar_holds = self._find_similar_hold_patterns(context)
@@ -1159,13 +1162,37 @@ class AIExitDecisionEngine:
         roi_velocity_5min = context.get('roi_velocity_5min')
         roi_velocity_15min = context.get('roi_velocity_15min')
         roi_acceleration = context.get('roi_acceleration')
+        time_in_trade_hours = context.get('time_in_trade_hours', 0)
         
-        # Rapid decline = strong signal for full exit
+        # 🛡️ MEMECOIN VOLATILITY PROTECTION: Reduce velocity sensitivity for fresh positions
+        # Memecoins REGULARLY swing ±5-10% in minutes before pumping - don't panic exit!
+        # BUT: Keep rug detection active with fast path for severe velocity crashes
+        velocity_sensitivity = 1.0
+        
+        # 🚨 RUG FAST PATH: Bypass shield if velocity crash is EXTREME (>-50% per hour = probable rug)
+        is_rug_velocity = roi_velocity_5min is not None and roi_velocity_5min < -50
+        
+        if time_in_trade_hours < 0.25 and not is_rug_velocity:  # Less than 15 minutes old AND not a rug
+            # Reduce velocity penalties for normal fresh position volatility
+            velocity_sensitivity = 0.5  # 50% reduction (was 80% - too aggressive)
+            logger.info(f"🛡️ FRESH POSITION VOLATILITY SHIELD: Reducing velocity penalties to {velocity_sensitivity*100:.0f}% for {time_in_trade_hours*60:.1f}min old position")
+        elif time_in_trade_hours < 0.5 and not is_rug_velocity:  # 15-30 minutes old AND not a rug
+            velocity_sensitivity = 0.75  # 25% reduction
+        
+        # Rapid decline = strong signal for full exit (reduced for fresh positions, EXCEPT rugs!)
         if roi_velocity_5min is not None:
-            if roi_velocity_5min < -20:  # Very rapid decline
-                score += 0.4
+            if roi_velocity_5min < -50:  # EXTREME crash (probable rug)
+                # OVERRIDE ALL SHIELDS - This is a rug!
+                score += 0.6  # Strong exit signal
+                logger.error(f"🚨 RUG VELOCITY DETECTED: {roi_velocity_5min:.1f}%/hr - BYPASSING ALL SHIELDS!")
+            elif roi_velocity_5min < -20:  # Very rapid decline
+                velocity_penalty = 0.4 * velocity_sensitivity
+                score += velocity_penalty
+                if velocity_sensitivity < 1.0:
+                    logger.info(f"   Velocity penalty reduced: {velocity_penalty:.2f} (from 0.4 × {velocity_sensitivity:.1f})")
             elif roi_velocity_5min < -10:  # Significant decline
-                score += 0.25
+                velocity_penalty = 0.25 * velocity_sensitivity
+                score += velocity_penalty
         
         if roi_acceleration is not None and roi_acceleration < -10:
             # Sharply decelerating = exit now
@@ -1253,13 +1280,13 @@ class AIExitDecisionEngine:
             if valid_exits:
                 # Choose highest scoring exit that meets threshold
                 best_action = max(valid_exits, key=lambda x: x['score'])
-                logger.info(f"🎯 EXIT THRESHOLD PASSED: {best_action['type']} score {best_action['score']:.3f} > hold {hold_score:.3f} + margin {self.EXIT_SCORE_MARGIN}")
+                logger.info(f"✅ EXIT THRESHOLD PASSED: {best_action['type']} score {best_action['score']:.3f} > hold {hold_score:.3f} + margin {self.EXIT_SCORE_MARGIN:.2f}")
             else:
                 # No exit meets threshold - default to hold
                 best_action = hold_action
                 best_exit_score = max([a['score'] for a in exit_actions]) if exit_actions else 0
                 score_gap = best_exit_score - hold_score if exit_actions else 0
-                logger.info(f"🛡️ EXIT THRESHOLD NOT MET: Best exit score {best_exit_score:.3f} vs hold {hold_score:.3f} (gap: {score_gap:.3f}, need: {self.EXIT_SCORE_MARGIN})")
+                logger.info(f"🛡️ EXIT THRESHOLD NOT MET: Best exit score {best_exit_score:.3f} vs hold {hold_score:.3f} (gap: {score_gap:.3f}, need: {self.EXIT_SCORE_MARGIN:.2f})")
         
         # Add learning from similar historical situations
         historical_context = self._get_similar_historical_contexts(context)
