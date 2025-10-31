@@ -1769,7 +1769,10 @@ class TokenMonitoringManager:
                     else:
                         outcome = 'LOSS'
                     
-                    logger.info(f"💾 [DATABASE] Outcome category: {outcome}")
+                    # 🔥 FIX: Determine exit_type based on ROI (TAKE_PROFIT for profit, SELL for loss)
+                    exit_type = 'TAKE_PROFIT' if roi_percent > 0 else 'SELL'
+                    
+                    logger.info(f"💾 [DATABASE] Outcome category: {outcome}, Exit type: {exit_type}")
                     logger.info(f"💾 [DATABASE] AI reasoning: {reason[:100]}...")
                     
                     exit_signal = ExitSignal(
@@ -1786,7 +1789,7 @@ class TokenMonitoringManager:
                         exit_timestamp=datetime.now(),
                         exit_price=state.current_price,
                         exit_market_cap=state.current_market_cap,
-                        exit_type='SELL',
+                        exit_type=exit_type,
                         exit_roi_pct=roi_percent,
                         max_roi_pct=state.max_roi_pct,
                         hours_held=monitoring_hours,
@@ -1820,7 +1823,7 @@ class TokenMonitoringManager:
                         success=True,
                         details={
                             'token_name': state.name,
-                            'exit_type': 'SELL',
+                            'exit_type': exit_type,
                             'roi_pct': roi_percent,
                             'max_roi_pct': state.max_roi_pct,
                             'outcome': outcome,
@@ -1848,7 +1851,7 @@ class TokenMonitoringManager:
                     logger.error(f"❌ Failed to reload AI learning data: {reload_error}")
             
             except Exception as db_error:
-                logger.error(f"❌ [DATABASE] CRITICAL ERROR saving SELL to exit_signals table: {db_error}")
+                logger.error(f"❌ [DATABASE] CRITICAL ERROR saving {exit_type} to exit_signals table: {db_error}")
                 logger.error(f"❌ [DATABASE] Error type: {type(db_error).__name__}")
                 logger.error(f"❌ [DATABASE] Full traceback:", exc_info=True)
                 
@@ -1883,6 +1886,7 @@ class TokenMonitoringManager:
                 
                 # Log database write failure to production logger with FULL AI learning data
                 outcome = 'WIN' if roi_percent >= 20 else 'BREAKEVEN' if roi_percent > 0 else 'LOSS'
+                exit_type_fallback = 'TAKE_PROFIT' if roi_percent > 0 else 'SELL'
                 prod_log.database_write(
                     operation='save_exit_signal',
                     token_address=state.address,
@@ -1890,7 +1894,7 @@ class TokenMonitoringManager:
                     error=db_error,
                     details={
                         'token_name': state.name,
-                        'exit_type': 'SELL',
+                        'exit_type': exit_type_fallback,
                         'roi_pct': roi_percent,
                         'max_roi_pct': state.max_roi_pct,
                         'outcome': outcome,

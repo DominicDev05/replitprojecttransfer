@@ -1453,12 +1453,15 @@ class TelegramSignalService:
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
-        logger.info(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring})")
-        print(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring})")
+        # 🔥 FIX: Determine signal type based on ROI (TAKE_PROFIT for profit, SELL for loss)
+        signal_type = "TAKE_PROFIT" if roi_percent > 0 else "SELL"
+        
+        logger.info(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring}) - Signal type: {signal_type}")
+        print(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring}) - Signal type: {signal_type}")
         
         # 🔒 ATOMIC LOCKING: Acquire per-token lock to prevent concurrent sends
         token_lock = self._token_locks[token_address]
-        dedup_key = f"{token_address}:SELL:{roi_percent:.1f}"
+        dedup_key = f"{token_address}:{signal_type}:{roi_percent:.1f}"
         current_time = time.time()
         
         async with token_lock:
@@ -1467,13 +1470,13 @@ class TelegramSignalService:
                 last_send_time = self._memory_signals[dedup_key]
                 if current_time - last_send_time < 30:  # 30 second cooldown
                     time_since = current_time - last_send_time
-                    logger.warning(f"🚫 [ATOMIC_DUPLICATE_BLOCKED] SELL signal for {token_name} at {roi_percent:.1f}% sent {time_since:.1f}s ago (cooldown: 30s)")
+                    logger.warning(f"🚫 [ATOMIC_DUPLICATE_BLOCKED] {signal_type} signal for {token_name} at {roi_percent:.1f}% sent {time_since:.1f}s ago (cooldown: 30s)")
                     logger.info(f"📊 [DEDUP_STATS] Dedup key: {dedup_key}, Last send: {last_send_time}, Current: {current_time}")
                     return True
             
             # ✅ PRE-MARK as sent BEFORE sending (prevents race condition)
             self._memory_signals[dedup_key] = current_time
-            logger.debug(f"🔒 [PRE_MARK] SELL signal pre-marked for {token_name} at {roi_percent:.1f}% (dedup_key: {dedup_key})")
+            logger.debug(f"🔒 [PRE_MARK] {signal_type} signal pre-marked for {token_name} at {roi_percent:.1f}% (dedup_key: {dedup_key})")
         
         # Lock released here - other tokens can proceed while this one sends
         
@@ -1507,7 +1510,16 @@ class TelegramSignalService:
                     return f"{market_cap:.0f}"
             
             # Create exit message with proper formatting and monitoring info
-            status_emoji = "🚨" if roi_percent < 0 else "💰"
+            # 🔥 FIX: Use correct signal type in message (TAKE_PROFIT vs SELL)
+            if signal_type == "TAKE_PROFIT":
+                status_emoji = "💰"
+                signal_header = "TAKE PROFIT SIGNAL"
+                exit_icon = "📈"
+            else:
+                status_emoji = "🚨"
+                signal_header = "SELL SIGNAL"
+                exit_icon = "📉"
+            
             roi_display = f"+{roi_percent:.1f}%" if roi_percent >= 0 else f"{roi_percent:.1f}%"
             multiplier_display = _format_multiplier(roi_percent)
             
@@ -1516,9 +1528,9 @@ class TelegramSignalService:
             if monitoring_hours is not None:
                 monitoring_info = f"\n⏱️ **Monitored**: {monitoring_hours:.1f} hours"
             
-            message = f"""{status_emoji} **SELL SIGNAL** {status_emoji}
+            message = f"""{status_emoji} **{signal_header}** {status_emoji}
 
-📉 **{token_name}** ({token_data.get('symbol', 'N/A')})
+{exit_icon} **{token_name}** ({token_data.get('symbol', 'N/A')})
 📊 **Final ROI**: {roi_display} ({multiplier_display})
 🔻 **Reason**: {reason}{monitoring_info}
 
@@ -1533,29 +1545,32 @@ class TelegramSignalService:
             
             if success:
                 # Mark as sent (persistent tracking)
+                # 🔥 FIX: Use correct signal type for tracking
                 metadata = {
                     'token_name': token_name,
                     'roi_percent': roi_percent,
                     'reason': reason,
                     'monitoring_hours': monitoring_hours
                 }
-                self._mark_as_sent(token_data, "sell", None, metadata)
+                self._mark_as_sent(token_data, signal_type.lower(), None, metadata)
                 
                 # 🔥 DATABASE PERSISTENCE: Record exit to PostgreSQL for AI learning
+                # 🔥 FIX: Pass correct signal_type to database (TAKE_PROFIT vs SELL)
                 entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
                 max_roi = token_data.get('max_roi', roi_percent)
-                _record_exit_to_database(token_data, "SELL", roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis, ai_reasoning=reason)
+                _record_exit_to_database(token_data, signal_type, roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis, ai_reasoning=reason)
                 
                 # Track in hourly metrics for accurate reporting
+                # 🔥 FIX: Track sell_signals counter for both SELL and TAKE_PROFIT (exit metrics)
                 if self.metrics_db:
                     try:
                         self.metrics_db.increment_counter('sell_signals')
-                        # Note: total_signals only counts BUY+LEARNING signals, not SELL
+                        # Note: total_signals only counts BUY+LEARNING signals, not exits
                         self.metrics_db.increment_counter('telegram_sent')
                         self.metrics_db.add_unique_token(token_data.get('address', ''))
-                        logger.info(f"📊 Metrics: Tracked SELL signal for {token_name}")
+                        logger.info(f"📊 Metrics: Tracked {signal_type} signal for {token_name}")
                     except Exception as e:
-                        logger.error(f"⚠️ Failed to track SELL metrics: {e}")
+                        logger.error(f"⚠️ Failed to track exit metrics: {e}")
                 
                 logger.info(f"✅ [UnifiedSender] Full exit sent: {token_name} at {roi_display} ({reason})")
             else:
@@ -1566,10 +1581,11 @@ class TelegramSignalService:
                         del self._memory_signals[dedup_key]
                     
                     # Remove from bulletproof deduplicator (cross-process tracking)
+                    # 🔥 FIX: Use correct signal type for cleanup
                     try:
                         from bulletproof_signal_deduplicator import bulletproof_dedup
-                        bulletproof_dedup.unmark_signal_sent(token_data, "sell")
-                        logger.warning(f"🔓 [PRE_MARK_REMOVED] SELL signal pre-mark removed for {token_name} (in-memory + bulletproof)")
+                        bulletproof_dedup.unmark_signal_sent(token_data, signal_type.lower())
+                        logger.warning(f"🔓 [PRE_MARK_REMOVED] {signal_type} signal pre-mark removed for {token_name} (in-memory + bulletproof)")
                     except Exception as unmark_error:
                         logger.error(f"⚠️ Failed to unmark from bulletproof dedup: {unmark_error}")
                 
@@ -1592,10 +1608,11 @@ class TelegramSignalService:
                         del self._memory_signals[dedup_key]
                     
                     # Remove from bulletproof deduplicator (cross-process tracking)
+                    # 🔥 FIX: Use correct signal type for cleanup
                     try:
                         from bulletproof_signal_deduplicator import bulletproof_dedup
-                        bulletproof_dedup.unmark_signal_sent(token_data, "sell")
-                        logger.warning(f"🔓 [PRE_MARK_REMOVED] SELL signal pre-mark removed for {token_name} (in-memory + bulletproof)")
+                        bulletproof_dedup.unmark_signal_sent(token_data, signal_type.lower())
+                        logger.warning(f"🔓 [PRE_MARK_REMOVED] {signal_type} signal pre-mark removed for {token_name} (in-memory + bulletproof)")
                     except Exception as unmark_error:
                         logger.error(f"⚠️ Failed to unmark from bulletproof dedup: {unmark_error}")
             except Exception as cleanup_error:
