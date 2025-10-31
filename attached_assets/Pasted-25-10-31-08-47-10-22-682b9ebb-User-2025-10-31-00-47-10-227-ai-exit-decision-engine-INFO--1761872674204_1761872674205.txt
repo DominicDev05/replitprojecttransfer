@@ -1,0 +1,57 @@
+25-10-31 08:47:10.22
+682b9ebb
+User
+2025-10-31 00:47:10,227 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.00, Exhaustion: 0.20
+2025-10-31 08:47:10.22
+682b9ebb
+User
+2025-10-31 00:47:10,228 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.00, Exhaustion: 0.20
+2025-10-31 08:48:22.12
+682b9ebb
+User
+2025-10-31 00:48:22,128 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
+2025-10-31 08:48:22.12
+682b9ebb
+User
+2025-10-31 00:48:22,128 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
+2025-10-31 08:48:22.12
+682b9ebb
+User
+2025-10-31 00:48:22,128 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
+2025-10-31 08:49:48.44
+682b9ebb
+User
+2025-10-31 00:49:48,446 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
+2025-10-31 08:49:48.44
+682b9ebb
+User
+2025-10-31 00:49:48,447 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
+2025-10-31 08:49:48.44
+682b9ebb
+User
+2025-10-31 00:49:48,447 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
+2025-10-31 08:51:32.41
+682b9ebb
+User
+2025-10-31 00:51:32,412 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
+2025-10-31 08:51:32.41
+682b9ebb
+User
+2025-10-31 00:51:32,413 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
+2025-10-31 08:51:32.41
+682b9ebb
+User
+2025-10-31 00:51:32,413 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
+2025-10-31 08:52:34.24
+682b9ebb
+User
+2025-10-31 00:52:34,242 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
+2025-10-31 08:52:34.24
+682b9ebb
+User
+2025-10-31 00:52:34,242 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
+
+2025-10-31 08:52:34.24
+682b9ebb
+User
+2025-10-31 00:52:34,243 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.40, Exhaustion: 0.20
