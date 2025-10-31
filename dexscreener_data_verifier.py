@@ -256,10 +256,20 @@ class DexScreenerDataVerifier:
                     # Cache the result
                     self._add_to_cache(cache_key, token_data)
                     
+                    # 🛡️ CRITICAL FIX: Guard against division by zero when liquidity is $0 (rugpulls)
+                    if token_data['liquidity'] == 0 and token_data['market_cap'] == 0:
+                        logger.warning(f"⚠️ Both old and new liquidity are $0 - potential rug pull or delisting for {token_data['name']}")
+                        logger.warning(f"⚠️ CRITICAL: Allowing $0 values to propagate for rug detection")
+                        ratio_str = "N/A (RUG DETECTED)"
+                    elif token_data['liquidity'] > 0:
+                        ratio_str = f"{token_data['market_cap']/token_data['liquidity']:.1f}x"
+                    else:
+                        ratio_str = "N/A"
+                    
                     logger.info(f"✅ DexScreener data retrieved for {token_data['name']}: "
                               f"MC=${token_data['market_cap']:,.0f}, "
                               f"Liquidity=${token_data['liquidity']:,.0f} "
-                              f"(Ratio: {token_data['market_cap']/token_data['liquidity']:.1f}x)")
+                              f"(Ratio: {ratio_str})")
                     
                     return token_data
                 else:
