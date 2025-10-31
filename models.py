@@ -629,6 +629,46 @@ class ExitChartPatterns(db.Model):
     # Stage 5: Decision Reasoning (full traceability)
     decision_primary_factors = db.Column(db.Text)  # JSON list of key factors that drove decision
     
+    # 🎯 NEW: Smart Exit AI Learning System (Oct 31, 2025)
+    # PART 1: Exit Score Component Breakdown
+    exit_score_trend = db.Column(db.Float)  # Trend component (0-1), weight=0.35
+    exit_score_structure = db.Column(db.Float)  # Support/resistance structure (0-1), weight=0.30
+    exit_score_momentum = db.Column(db.Float)  # Momentum strength (0-1), weight=0.15
+    exit_score_volatility = db.Column(db.Float)  # Memecoin volatility normalization, weight=0.05
+    exit_score_ml_risk = db.Column(db.Float)  # ML-predicted downside risk, weight=0.15
+    exit_score_final = db.Column(db.Float)  # Final weighted exit score (-1 to +1)
+    
+    # PART 2: Chart-Aware HOLD Boost Data (PEENK Fix)
+    is_at_support_in_uptrend = db.Column(db.Boolean)  # KEY FLAG: Price at support + uptrend
+    hold_boost_applied = db.Column(db.Boolean, default=False)  # Was HOLD boost applied?
+    hold_boost_amount = db.Column(db.Float)  # HOLD score boost (+0.6 to +0.8)
+    action_recommendation = db.Column(db.String(50))  # STRONG_HOLD, RIDE_VOLATILITY, CAUTION, SELL_ALL
+    action_confidence = db.Column(db.Float)  # Confidence in action (0-1)
+    
+    # PART 3: Enhanced Technical Context
+    trend_structure = db.Column(db.String(50))  # uptrend, downtrend, sideways, choppy
+    price_at_support = db.Column(db.Boolean)  # Within ±5% of support
+    price_at_resistance = db.Column(db.Boolean)  # Within ±5% of resistance
+    momentum_strength = db.Column(db.Float)  # Buying/selling pressure (0-1)
+    nearest_support_price = db.Column(db.Float)  # Closest support level
+    nearest_resistance_price = db.Column(db.Float)  # Closest resistance level
+    
+    # PART 4: Post-Exit Outcome Tracking (CRITICAL FOR LEARNING)
+    roi_1h_after_exit = db.Column(db.Float)  # ROI 1h after exit (identifies premature exits)
+    roi_4h_after_exit = db.Column(db.Float)  # ROI 4h after exit
+    roi_24h_after_exit = db.Column(db.Float)  # ROI 24h after exit
+    price_1h_after_exit = db.Column(db.Float)  # Price 1h after exit
+    price_4h_after_exit = db.Column(db.Float)  # Price 4h after exit
+    price_24h_after_exit = db.Column(db.Float)  # Price 24h after exit
+    was_premature_exit = db.Column(db.Boolean)  # Token pumped >20% after exit
+    missed_upside_pct = db.Column(db.Float)  # Upside missed by exiting (PEENK = +19.3%)
+    exit_quality_score = db.Column(db.Float)  # Retrospective quality: 1.0=perfect, 0.0=terrible
+    
+    # PART 5: Context Data for ML Models
+    market_cap_at_exit = db.Column(db.Float)  # Market cap at exit
+    liquidity_at_exit = db.Column(db.Float)  # Liquidity at exit
+    volume_24h_at_exit = db.Column(db.Float)  # 24h volume at exit
+    
     __table_args__ = (
         Index('idx_exit_chart_type', 'exit_type'),
         Index('idx_exit_chart_roi', 'roi_at_exit'),
@@ -639,4 +679,11 @@ class ExitChartPatterns(db.Model):
         Index('idx_exit_chart_dump_severity', 'dump_severity'),
         Index('idx_exit_chart_recovery', 'recovery_potential'),
         Index('idx_exit_chart_market_state', 'market_state'),
+        # Smart Exit AI Learning Indexes
+        Index('idx_exit_is_at_support_uptrend', 'is_at_support_in_uptrend'),
+        Index('idx_exit_action_recommendation', 'action_recommendation'),
+        Index('idx_exit_was_premature', 'was_premature_exit'),
+        Index('idx_exit_quality_score', 'exit_quality_score'),
+        Index('idx_exit_hold_boost_applied', 'hold_boost_applied'),
+        Index('idx_exit_trend_structure', 'trend_structure'),
     )
