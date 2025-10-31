@@ -151,12 +151,19 @@ class ExitScoreComposer:
         """
         try:
             # Extract features for ML model
-            features = self._extract_ml_features(token_data, tracking_state)
+            features_dict = self._extract_ml_features(token_data, tracking_state)
             
             # Try to get ML prediction (if models are trained)
             if self.ml_manager.risk_classifier and self.ml_manager.performance_predictor:
-                # Predict downside probability
-                downside_prob = self.ml_manager.predict_risk(features)
+                # Use ML manager's extract_features method and predict
+                ml_features = self.ml_manager.extract_features(features_dict)
+                features_scaled = self.ml_manager.scaler.transform([ml_features])
+                
+                # Get risk probabilities [safe, risky, very_risky]
+                risk_proba = self.ml_manager.risk_classifier.predict_proba(features_scaled)[0]
+                
+                # Calculate downside probability (risky + very_risky)
+                downside_prob = risk_proba[1] + risk_proba[2]
                 
                 # Convert to score: high downside prob = negative score
                 # downside_prob is 0-1, convert to -1 to +1

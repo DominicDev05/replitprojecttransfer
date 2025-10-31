@@ -16,6 +16,7 @@ from candlestick_pattern_detector import candlestick_detector
 from exit_learning_analyzer import exit_learning_analyzer
 from dump_depth_predictor import dump_depth_predictor, DumpSeverity
 from recovery_potential_scorer import recovery_potential_scorer
+from exit_score_composer import exit_score_composer
 
 logger = logging.getLogger(__name__)
 
@@ -72,6 +73,15 @@ class TechnicalContextAggregator:
             
             # Technical indicators
             context = {
+                # Token identification (for smart chart analysis)
+                'token_address': token_data.get('address', ''),
+                'current_price': token_data.get('current_price', tracking_state.current_price if hasattr(tracking_state, 'current_price') else 0),
+                
+                # Market data (for ML risk scoring)
+                'market_cap': token_data.get('market_cap', 0),
+                'liquidity': token_data.get('liquidity', 0),
+                'volume_24h': token_data.get('volume_24h', 0),
+                
                 # Performance metrics
                 'current_roi': current_roi,
                 'max_roi_achieved': max_roi,
@@ -739,7 +749,7 @@ class AIExitDecisionEngine:
         return (continuation_score, exhaustion_score)
     
     def _score_hold_action(self, context: Dict[str, Any], tracking_state) -> float:
-        """Score the hold action using Continuation vs Exhaustion framework"""
+        """Score the hold action using Continuation vs Exhaustion framework + Smart Chart Analysis"""
         # Get core AI scores
         continuation_score, exhaustion_score = self._calculate_continuation_exhaustion_scores(context, tracking_state)
         
@@ -748,6 +758,61 @@ class AIExitDecisionEngine:
         
         current_roi = context.get('current_roi', 0)
         time_in_trade_hours = context.get('time_in_trade_hours', 0)
+        
+        # 🎯 SMART CHART ANALYSIS: Enhance scoring with technical analysis (support/resistance, trends)
+        # This addresses the PEENK issue: bot exited at -2.3%, but chart showed support + uptrend → now up 17%!
+        try:
+            token_address = context.get('token_address', '')
+            current_price = context.get('current_price', 0)
+            
+            if token_address and current_price > 0:
+                # Get token data for exit score composer
+                token_data = {
+                    'address': token_address,
+                    'market_cap': context.get('market_cap', 0),
+                    'liquidity': context.get('liquidity', 0),
+                    'volume_24h': context.get('volume_24h', 0),
+                    'social_score': context.get('social_momentum', 0)
+                }
+                
+                # Calculate smart exit score with chart analysis
+                exit_score_result = exit_score_composer.calculate_exit_score(
+                    token_address, current_price, token_data, tracking_state, context
+                )
+                
+                # Extract chart-aware insights
+                chart_action = exit_score_result.get('action', 'RIDE_VOLATILITY')
+                exit_score_value = exit_score_result.get('exit_score', 0.0)
+                hold_boost_applied = exit_score_result.get('hold_boost_applied', False)
+                tech_scores = exit_score_result.get('technical_scores', {})
+                
+                # 📊 CHART-AWARE HOLD BOOST: If at support in uptrend, strongly boost HOLD
+                # This prevents PEENK-style premature exits!
+                if hold_boost_applied:
+                    chart_boost = 0.8  # Very strong boost from chart analysis
+                    score += chart_boost
+                    logger.info(f"📊 CHART-AWARE HOLD BOOST: +{chart_boost:.2f} (at support in uptrend - prevents premature exit!)")
+                    logger.info(f"   Support: {tech_scores.get('nearest_support')}, Trend: {tech_scores.get('trend_structure')}")
+                
+                # Enhance score based on exit score composer's analysis
+                # High exit score (bullish) = boost hold, low exit score (bearish) = reduce hold
+                elif chart_action == 'STRONG_HOLD':
+                    score += 0.4
+                    logger.info(f"📊 Chart Analysis: STRONG_HOLD signal (+0.4 to hold score)")
+                elif chart_action == 'RIDE_VOLATILITY':
+                    # Normal memecoin volatility - don't panic exit
+                    score += 0.2
+                    logger.debug(f"📊 Chart Analysis: Normal volatility - ride it out (+0.2)")
+                elif chart_action == 'SELL_ALL':
+                    # Chart shows genuine dump - reduce hold score
+                    score -= 0.6
+                    logger.warning(f"📊 Chart Analysis: SELL_ALL signal (-0.6 to hold score)")
+                
+                # Log comprehensive exit score breakdown for debugging
+                logger.info(f"   Exit Score: {exit_score_value:.2f}, Action: {chart_action}, Confidence: {exit_score_result.get('confidence', 0):.2f}")
+                
+        except Exception as e:
+            logger.warning(f"Smart chart analysis failed: {e}, continuing with base scoring")
         
         # 🎯 NEAR-ENTRY PROTECTION: Boost hold score for fresh positions with small losses
         # Goal: Give tokens time to recover from initial volatility before exiting
