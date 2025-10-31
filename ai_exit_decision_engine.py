@@ -2050,7 +2050,14 @@ class AIExitDecisionEngine:
             db_session.add(exit_pattern)
             db_session.commit()
             
-            logger.info(f"✅ Saved exit pattern to database: {pattern_signal} (exit_type={exit_type}, ROI={roi_at_exit:.1f}%)")
+            # Log Smart Exit AI data save
+            if exit_score_result:
+                logger.info(f"🧠 SMART EXIT AI: Saved exit pattern with 29 learning columns (exit_type={exit_type}, ROI={roi_at_exit:.1f}%)")
+                logger.info(f"📊 Exit Scores: trend={exit_pattern.exit_score_trend:.3f}, structure={exit_pattern.exit_score_structure:.3f}, final={exit_pattern.exit_score_final:.3f}")
+                logger.info(f"🎯 Action: {exit_pattern.action_recommendation}, HOLD boost={exit_pattern.hold_boost_applied}, at_support_uptrend={exit_pattern.is_at_support_in_uptrend}")
+            else:
+                logger.info(f"✅ Saved exit pattern to database: {pattern_signal} (exit_type={exit_type}, ROI={roi_at_exit:.1f}%)")
+            
             return True
             
         except Exception as e:
