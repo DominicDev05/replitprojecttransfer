@@ -1,0 +1,148 @@
+2025-10-31 19:56:56.70
+c37f37d3
+User
+2025-10-31 11:56:56,702 - bulletproof_dedup - INFO - 🔓 GLOBAL UNMARK: PEENK sell removed from tracking
+2025-10-31 19:56:56.70
+c37f37d3
+User
+2025-10-31 11:56:56,703 - bulletproof_dedup - INFO - 🔓 CONTENT UNMARK: PEENK content hash removed from tracking
+2025-10-31 19:56:56.70
+c37f37d3
+User
+2025-10-31 11:56:56,704 - bulletproof_dedup - INFO - 🔓 PROCESS UNMARK: PEENK removed from PID 16 tracking
+2025-10-31 19:56:56.70
+c37f37d3
+User
+2025-10-31 11:56:56,704 - unified_sender - WARNING - 🔓 [PRE_MARK_REMOVED] SELL signal pre-mark removed for PEENK (in-memory + bulletproof)
+2025-10-31 19:56:56.70
+c37f37d3
+User
+2025-10-31 11:56:56,704 - unified_sender - ERROR - ❌ [UnifiedSender] Error sending exit signal for PEENK: Invalid format specifier '.1f if max_roi is not None else 'N/A'' for object of type 'float'
+2025-10-31 19:56:57.26
+c37f37d3
+User
+2025-10-31 11:56:57,265 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for PEENK (from active monitoring)
+2025-10-31 19:56:57.26
+c37f37d3
+User
+2025-10-31 11:56:57,266 - exit_strategy_ai - INFO - 📊 Monitoring complete: PEENK final ROI -2.3% (max 3.0%)
+2025-10-31 19:56:57.27
+c37f37d3
+User
+2025-10-31 11:56:57,272 - buy_signal_ai - WARNING - 🚫 FILTERED OUT: PEENK - Marginal outcome: -2.3% ROI (too small to learn from) (marginal outcome, not learning)
+2025-10-31 19:56:57.29
+c37f37d3
+User
+2025-10-31 11:56:57,295 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for PEENK (SELL_SIGNAL)
+2025-10-31 19:56:57.29
+c37f37d3
+User
+2025-10-31 11:56:57,297 - passive_learning - INFO - 🎓 Started passive learning for PEENK
+2025-10-31 19:56:57.30
+c37f37d3
+User
+2025-10-31 11:56:57,300 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring PEENK: SELL_SIGNAL
+2025-10-31 19:58:31.49
+c37f37d3
+User
+2025-10-31 11:58:31,498 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: PEENK ($155588 MC)
+2025-10-31 19:58:31.49
+c37f37d3
+User
+2025-10-31 11:58:31,498 - solana_tracker_discovery - INFO - ✅ Age validated: PEENK (9.9 min old)
+2025-10-31 19:58:31.51
+c37f37d3
+User
+2025-10-31 11:58:31,515 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for PEENK - allowing processing
+2025-10-31 19:58:31.51
+c37f37d3
+User
+2025-10-31 11:58:31,515 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: PEENK - MC=$155,588, Vol/MC: 0.4x, Age: 9.9m - EXACTLY THE B2F WINDOW!
+2025-10-31 19:58:31.52
+c37f37d3
+User
+2025-10-31 11:58:31,521 - solana_tracker_discovery - INFO - ✅ Added token to batch: PEENK - Pipeline will handle security verification
+2025-10-31 19:58:31.52
+c37f37d3
+User
+2025-10-31 11:58:31,522 - solana_tracker_discovery - INFO - RE-EVAL Token 2: PEENK (PEENK) - Age: 0.2h, Market Cap: $155,588, Liquidity: $44,137
+2025-10-31 19:58:37.77
+c37f37d3
+User
+2025-10-31 11:58:37,778 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating PEENK - retry system candidate
+2025-10-31 19:58:37.77
+c37f37d3
+User
+2025-10-31 11:58:37,778 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: PEENK
+2025-10-31 19:58:37.78
+c37f37d3
+User
+2025-10-31 11:58:37,780 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for PEENK - allowing processing
+2025-10-31 19:58:37.78
+c37f37d3
+User
+2025-10-31 11:58:37,781 - __main__ - INFO - 💾 Saved PEENK (6p5fPSET...) to memory to prevent reprocessing
+2025-10-31 19:58:37.78
+c37f37d3
+User
+2025-10-31 11:58:37,781 - __main__ - INFO - 🔍 Verifying data with DexScreener for PEENK
+2025-10-31 19:58:37.84
+c37f37d3
+User
+2025-10-31 11:58:37,840 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for PEENK: MC=$155,494, Liquidity=$44,014 (Ratio: 3.5x)
+2025-10-31 19:58:37.84
+c37f37d3
+User
+2025-10-31 11:58:37,841 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $44,137 → $44,014 for PEENK (using accurate on-chain data (was $44,137))
+2025-10-31 19:58:37.84
+c37f37d3
+User
+2025-10-31 11:58:37,841 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for PEENK (missing data)
+2025-10-31 19:58:37.84
+c37f37d3
+User
+2025-10-31 11:58:37,841 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $66,018 for PEENK (missing data)
+2025-10-31 19:58:37.84
+c37f37d3
+User
+2025-10-31 11:58:37,841 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $21,321 for PEENK (missing data)
+2025-10-31 19:58:37.84
+c37f37d3
+User
+2025-10-31 11:58:37,841 - dexscreener_data_verifier - INFO - ✅ Data corrected for PEENK using DexScreener
+2025-10-31 19:58:37.84
+c37f37d3
+User
+2025-10-31 11:58:37,841 - __main__ - INFO - ✅ Data corrected by DexScreener for PEENK
+2025-10-31 19:58:37.84
+c37f37d3
+User
+2025-10-31 11:58:37,841 - __main__ - INFO - 📈 Analyzing chart trends for PEENK
+2025-10-31 19:58:38.28
+c37f37d3
+User
+2025-10-31 11:58:38,281 - __main__ - INFO - 📊 CHART ANALYSIS: PEENK - bullish trend (score: 3, stage: unknown)
+2025-10-31 19:58:38.28
+c37f37d3
+User
+2025-10-31 11:58:38,282 - __main__ - INFO - ⚡ EARLY DETECTION: PEENK age 0.2h - no minimum age restriction
+2025-10-31 19:58:38.28
+c37f37d3
+User
+2025-10-31 11:58:38,282 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] PEENK (very_young, 0.2h): Volume ratio 0.42x, threshold 45.0x, all checks passed
+2025-10-31 19:58:38.28
+c37f37d3
+User
+2025-10-31 11:58:38,282 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: PEENK - Vol/MC: 0.4x, Liquidity: 28.3%
+2025-10-31 19:58:38.28
+c37f37d3
+User
+2025-10-31 11:58:38,282 - __main__ - INFO - 🔍 Real-time market validation for PEENK
+2025-10-31 19:58:38.31
+c37f37d3
+User
+2025-10-31 11:58:38,319 - __main__ - INFO - 🔒 Running comprehensive security verification for PEENK
+2025-10-31 19:58:38.59
+c37f37d3
+User
+2025-10-31 11:58:38,591 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for PEENK: Security verification failed - Risk score: -5, Factors: NO_LP_HOLDERS, LOW_HOLDER_COUNT_0, NO_LIQUIDITY
