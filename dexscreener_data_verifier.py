@@ -327,10 +327,18 @@ class DexScreenerDataVerifier:
                     logger.error(f"🚨 LIQUIDITY MISMATCH: Solana Tracker claimed ${original_value:,.0f} but actual is ${dex_value:,.0f}")
             elif original_value > 0 and dex_value > 0:
                 # Both have data - only correct if DexScreener is significantly different
-                diff_ratio = abs(original_value - dex_value) / max(original_value, dex_value)
-                if diff_ratio > 0.5:  # More than 50% difference
-                    should_correct = True
-                    reason = f"{diff_ratio:.1%} difference"
+                max_value = max(original_value, dex_value)
+                if max_value > 0:  # Protect against division by zero
+                    diff_ratio = abs(original_value - dex_value) / max_value
+                    if diff_ratio > 0.5:  # More than 50% difference
+                        should_correct = True
+                        reason = f"{diff_ratio:.1%} difference"
+            elif original_value == 0 and dex_value == 0:
+                # Both are zero - this happens during rug pulls when liquidity is removed
+                # Use zero value to trigger rug detection
+                should_correct = True
+                reason = "both sources show zero (possible rug pull)"
+                logger.warning(f"⚠️ ZERO VALUE DETECTED for {field} in {original_data.get('name', 'Unknown')} - possible rug pull!")
             
             if should_correct:
                 logger.info(f"🔧 Correcting {field}: ${original_value:,.0f} → ${dex_value:,.0f} for {original_data.get('name', 'Unknown')} ({reason})")
