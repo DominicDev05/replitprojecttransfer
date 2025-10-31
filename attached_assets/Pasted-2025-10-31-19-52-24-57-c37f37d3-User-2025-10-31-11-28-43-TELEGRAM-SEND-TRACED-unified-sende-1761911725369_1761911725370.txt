@@ -1,0 +1,124 @@
+2025-10-31 19:52:24.57
+c37f37d3
+User
+[2025-10-31 11:28:43] 🚨 TELEGRAM SEND TRACED [unified_sender.py/_send_telegram_message] 🚨
+
+2025-10-31 19:52:24.57
+c37f37d3
+User
+File "/home/runner/workspace/token_monitoring_manager.py", line 793, in _execute_partial_exit
+2025-10-31 19:52:24.57
+c37f37d3
+User
+await self.manager._send_sell_signal(
+2025-10-31 19:52:24.57
+c37f37d3
+User
+File "/home/runner/workspace/token_monitoring_manager.py", line 1751, in _send_sell_signal
+2025-10-31 19:52:24.57
+c37f37d3
+User
+telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis)
+2025-10-31 19:52:24.57
+c37f37d3
+User
+File "/home/runner/workspace/unified_sender.py", line 1547, in send_full_exit
+2025-10-31 19:52:24.57
+c37f37d3
+User
+success = await self._send_telegram_message(message)
+2025-10-31 19:52:24.57
+c37f37d3
+User
+File "/home/runner/workspace/unified_sender.py", line 1216, in _send_telegram_message
+2025-10-31 19:52:24.57
+c37f37d3
+User
+debug_trace()
+2025-10-31 19:52:24.57
+c37f37d3
+User
+File "/home/runner/workspace/utils/debug_trace.py", line 23, in debug_trace
+2025-10-31 19:52:24.57
+c37f37d3
+User
+stack = "".join(traceback.format_stack(limit=5))
+2025-10-31 19:52:24.57
+c37f37d3
+User
+2025-10-31 19:52:24.57
+c37f37d3
+User
+2025-10-31 19:52:24.57
+c37f37d3
+User
+2025-10-31 19:52:24.57
+c37f37d3
+User
+>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token=5fHrSV4uhSbLzRN5... decision=LEARNING
+2025-10-31 19:52:24.57
+c37f37d3
+User
+>>> SEND DATA: signal_type=LEARNING, conviction_score=4, final_confidence=40.0
+2025-10-31 19:52:24.57
+c37f37d3
+User
+>>> AI_REASONING: 📚 APPROVED FOR DATA LEARNING (40% confidence)
+2025-10-31 19:52:24.57
+c37f37d3
+User
+2025-10-31 19:52:24.57
+c37f37d3
+User
+**Why collecting data on PEENK:**
+2025-10-31 19:52:24.57
+c37f37d3
+User
+• Passes basic secu...
+2025-10-31 19:52:24.57
+c37f37d3
+User
+>>> TOKEN_DATA CONFIDENCE FIELDS: ai_confidence=40.0, confidence_percentage=40.0, confidence_score=25
+2025-10-31 19:52:24.57
+c37f37d3
+User
+2025-10-31 19:52:24.57
+c37f37d3
+User
+2025-10-31 19:52:24.57
+c37f37d3
+User
+>>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [send_buy_signal] token=5fHrSV4uhSbLzRN5... decision=BUY_REQUEST
+2025-10-31 19:52:24.57
+c37f37d3
+User
+>>> SIGNAL DATA: signal_type=LEARNING, conviction_score=4
+2025-10-31 19:52:24.57
+c37f37d3
+User
+>>> AI REASONING: 📚 APPROVED FOR DATA LEARNING (40% confidence)
+2025-10-31 19:52:24.57
+c37f37d3
+User
+2025-10-31 19:52:24.57
+c37f37d3
+User
+**Why collecting data on PEENK:**
+2025-10-31 19:52:24.57
+c37f37d3
+User
+• Passes basic secu...
+2025-10-31 19:52:24.57
+c37f37d3
+User
+>>> TOKEN DATA KEYS: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence', 'security_verification', 'security_verified', 'indicators', 'analysis_available', 'peak_distance_pct', 'h1_change', 'h4_change', 'h24_change', 'social_score', 'tweet_count', 'unique_users', 'avg_engagement', 'engagement_ratio', 'price_slope', 'narrative_match', 'historical_analysis', 'ai_confidence', 'ai_reasoning', 'signal_category', 'confidence_percentage', 'ml_confidence_used', 'bullish_prediction_type', 'super_ai_engine_version', 'confidence_score', 'signal_type', 'risk_level', 'super_ai_result']
+2025-10-31 19:52:24.57
+c37f37d3
+User
+2025-10-31 19:52:24.57
+c37f37d3
+User
+2025-10-31 19:52:24.57
+c37f37d3
+User
+>>> TELEGRAM FORMATTER TRIGGERED: [unified_sender.py] [format_enhanced_signal_message]

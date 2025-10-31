@@ -1,0 +1,116 @@
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,405 - solana_tracker_discovery - INFO - ✅ Age validated: KOMI (36.1 min old)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,405 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Golden Toilet ($115696 MC)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,405 - solana_tracker_discovery - INFO - ✅ Age validated: Golden Toilet (18.8 min old)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The 8 Figure Shitter ($346492 MC)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ Age validated: The 8 Figure Shitter (30.2 min old)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Tesla ($139461 MC)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ Age validated: Tesla (472.6 min old)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Solscam ($320611 MC)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ Age validated: Solscam (34.9 min old)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The 8 Figure Shitter ($293537 MC)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ Age validated: The 8 Figure Shitter (98.0 min old)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: People With… ($234933 MC)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ Age validated: People With… (71.7 min old)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The signs of a bubble ($215467 MC)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ Age validated: The signs of a bubble (629.5 min old)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: LWUMEN ($205794 MC)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ Age validated: LWUMEN (33.3 min old)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Grokipedia ($102594 MC)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - ✅ Age validated: Grokipedia (21.2 min old)
+2025-10-31 19:55:30.40
+c37f37d3
+User
+2025-10-31 11:55:30,406 - solana_tracker_discovery - INFO - Age filtering: 16 → 16 tokens
+2025-10-31 19:55:30.41
+c37f37d3
+User
+2025-10-31 11:55:30,410 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for XChange - allowing processing
+2025-10-31 19:55:30.41
+c37f37d3
+User
+2025-10-31 11:55:30,410 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: XChange - 5min volume spike 435.3x exceeds 50.0x limit (STANDARD)
+2025-10-31 19:55:30.41
+c37f37d3
+User
+2025-10-31 11:55:30,411 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for XChange: 5min volume spike 435.3x exceeds 50.0x limit (STANDARD)
+2025-10-31 19:55:30.41
+c37f37d3
+User
+2025-10-31 11:55:30,411 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 15m at 12:10:30
+2025-10-31 19:55:30.42
+c37f37d3
+User
+2025-10-31 11:55:30,420 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for The signs of a bubble - allowing processing
+2025-10-31 19:55:30.42
+c37f37d3
+User
+2025-10-31 11:55:30,421 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: The signs of a bubble - MC=$215,467, Vol/MC: 18.1x, Age: 629.5m - EXACTLY THE B2F WINDOW!
+2025-10-31 19:55:30.42
+c37f37d3
+User
+2025-10-31 11:55:30,423 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Grokipedia - allowing processing
+2025-10-31 19:55:30.42
+c37f37d3
+User
+2025-10-31 11:55:30,423 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: Grokipedia - Volume/MC: 1.1x, Liquidity/MC: 0.4%
+2025-10-31 19:55:30.42
+c37f37d3
+User
+2025-10-31 11:55:30,423 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 16 → 2 tokens passed
