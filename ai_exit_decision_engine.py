@@ -1358,8 +1358,10 @@ class AIExitDecisionEngine:
             
         if len(reasons) == 1:  # Only TP position, add generic reason
             reasons.append("prudent risk management")
-            
-        return f"Take {percent:.0f}% profits: {', '.join(reasons)}. Current ROI: +{current_roi:.1f}%"
+        
+        # Format ROI with proper +/- sign
+        roi_sign = "+" if current_roi >= 0 else ""
+        return f"Take {percent:.0f}% profits: {', '.join(reasons)}. Current ROI: {roi_sign}{current_roi:.1f}%"
     
     def _generate_full_exit_reasoning(self, context: Dict[str, Any]) -> str:
         """Generate reasoning for full exit"""
@@ -1391,8 +1393,10 @@ class AIExitDecisionEngine:
             
         if not reasons:
             reasons.append("risk management")
-            
-        return f"Full exit: {', '.join(reasons)}. Final ROI: +{current_roi:.1f}%"
+        
+        # Format ROI with proper +/- sign
+        roi_sign = "+" if current_roi >= 0 else ""
+        return f"Full exit: {', '.join(reasons)}. Final ROI: {roi_sign}{current_roi:.1f}%"
     
     def _assess_partial_exit_risk(self, context: Dict[str, Any]) -> Dict[str, Any]:
         """Assess risk of partial exit"""

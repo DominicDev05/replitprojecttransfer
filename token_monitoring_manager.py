@@ -768,6 +768,41 @@ class TokenMonitor:
     async def _execute_partial_exit(self, decision, token_data):
         """Execute AI-recommended partial exit"""
         try:
+            # 🔥 CRITICAL FIX: If ROI is negative, send SELL signal instead of TAKE_PROFIT
+            current_roi = self.state.current_roi_pct
+            
+            if current_roi < 0:
+                # NEGATIVE ROI - This is a SELL (cut loss), not a TAKE_PROFIT
+                logger.warning(f"🚨 Negative ROI ({current_roi:.1f}%) - Sending SELL instead of TP for {self.state.symbol}")
+                
+                # Record the AI decision as a loss exit
+                exit_strategy_ai.record_ai_exit_decision(
+                    token_data=token_data,
+                    decision_type='full',  # Treat as full exit for losses
+                    percent_exit=decision.percent_to_exit,
+                    roi_at_decision=current_roi,
+                    reasoning=decision.reasoning
+                )
+                
+                # Send SELL signal (not TAKE_PROFIT) for negative ROI
+                hours_held = (time.time() - self.state.entry_time) / 3600 if self.state.entry_time else None
+                await self.manager._send_sell_signal(
+                    self.state,
+                    f"AI Exit ({decision.percent_to_exit:.0f}%): {decision.reasoning}",
+                    monitoring_hours=hours_held,
+                    pattern_analysis=decision.pattern_analysis,
+                    percent_to_exit=decision.percent_to_exit,
+                    decision_evidence=decision.decision_evidence
+                )
+                
+                # Mark as stopped
+                self.state.stop_reason = "AI_SELL_NEGATIVE_ROI"
+                self.state.signals_sent.append(f"AI_SELL_{decision.percent_to_exit:.0f}%")
+                await self.stop_monitoring(StopReason.SELL_SIGNAL)
+                return
+            
+            # POSITIVE ROI - Continue with normal TAKE_PROFIT logic
+            
             # 🚨 CRITICAL: Check TP limit (max 3 TP signals per token)
             if self.state.tp_signals_count >= 3:
                 logger.warning(f"⏸️ {self.state.symbol} reached max 3 TP signals - no more TP allowed")
@@ -783,7 +818,7 @@ class TokenMonitor:
                 token_data=token_data,
                 decision_type='partial',
                 percent_exit=decision.percent_to_exit,
-                roi_at_decision=self.state.current_roi_pct,
+                roi_at_decision=current_roi,
                 reasoning=decision.reasoning
             )
             
