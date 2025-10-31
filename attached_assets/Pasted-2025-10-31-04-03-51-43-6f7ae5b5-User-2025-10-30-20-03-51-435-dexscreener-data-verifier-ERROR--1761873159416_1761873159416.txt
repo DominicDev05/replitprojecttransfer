@@ -1,0 +1,113 @@
+2025-10-31 04:03:51.43
+6f7ae5b5
+User
+2025-10-30 20:03:51,435 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for GRPLxGyceWgHVHB9ZNv3wgieFS3w9sL9WhvE2U4spUka: float division by zero
+
+2025-10-31 04:06:53.15
+6f7ae5b5
+User
+2025-10-30 20:06:53,158 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 77obN8PS26rhBhSP2Z8MpP1whtEit3oqKwEGHTvCkQ1R: float division by zero
+2025-10-31 04:06:53.71
+6f7ae5b5
+User
+2025-10-30 20:06:53,718 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 5PDWnhVZgcXZjGVVq4SGMX5Y34HpwxXsd5aHcMZuxPzR: float division by zero
+2025-10-31 04:06:54.26
+6f7ae5b5
+User
+2025-10-30 20:06:54,265 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for AZobr1fxFRNCisfvvEeN4XaasXyjiHPPLdZaXs1vZppZ: float division by zero
+2025-10-31 04:22:02.47
+6f7ae5b5
+User
+2025-10-30 20:22:02,471 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for FYRJZaUw6S3e1nXZQBUgwvansPSisYgkksgsh3Zpbonk: float division by zero
+2025-10-31 04:34:24.00
+6f7ae5b5
+User
+2025-10-30 20:34:24,003 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 351pefCDxXUGaNCud9Tmse3kUbjm5xZgnzQzDxpZtDpB: float division by zero
+2025-10-31 04:37:37.12
+6f7ae5b5
+User
+2025-10-30 20:37:37,127 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for EKLcYbpk9KVwRiB5w89VeNdzSK8BvvFjRbBG7H9taVVc: float division by zero
+2025-10-31 04:56:02.20
+6f7ae5b5
+User
+2025-10-30 20:56:02,201 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 3ZchZ8zHxD2TaM6XuXbw8fkYLzhVJKNZQLHKVbtQmtfy: float division by zero
+2025-10-31 04:56:02.95
+6f7ae5b5
+User
+2025-10-30 20:56:02,957 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 54SAJQZnKNoeygNhSXKoBRG3psYkKQSk695k8Uzk5inF: float division by zero
+2025-10-31 05:17:57.59
+6f7ae5b5
+User
+2025-10-30 21:17:57,597 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for Fd8NW9AbZB9rWG7DCirW742pUhQbwetXtsKzTeZbJATm: float division by zero
+2025-10-31 05:24:07.05
+6f7ae5b5
+User
+2025-10-30 21:24:07,050 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 6Q4zqdPptpeUKwHf6khKbZyVwGmc7abnUcZUSjQXY7K9: float division by zero
+2025-10-31 06:17:02.39
+6f7ae5b5
+User
+2025-10-30 22:17:02,391 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for AiwfYYKPNbEK9yVAA6RfZN6dVU8HiBDqu8Rj6Mn4FiLD: float division by zero
+2025-10-31 06:23:10.70
+6f7ae5b5
+User
+2025-10-30 22:23:10,701 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 41bbLGNhXG8cbRuygCpvLAsYmSVxbsuZZkHdwnYBgRDb: float division by zero
+2025-10-31 06:29:23.17
+6f7ae5b5
+User
+2025-10-30 22:29:23,175 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 5QTNhfq4Umq2yRbgeb1Khywuxnq3DyfuBFhaxKYgY9vD: float division by zero
+2025-10-31 07:23:40.89
+682b9ebb
+User
+2025-10-30 23:23:40,892 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 8nJ5CXYz5F5p4ysERL35HoHxXyHPZJSurzFT3VFEybbv: float division by zero
+2025-10-31 07:32:55.97
+682b9ebb
+User
+2025-10-30 23:32:55,977 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 9yfGCe9aBF39ALKTef3E3fBKdo4aRBas1yZGTz6LT5SM: float division by zero
+2025-10-31 07:39:10.37
+682b9ebb
+User
+2025-10-30 23:39:10,376 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 13HyFunm7zfssFXZcG4uw9GrjwKVfWenKFDp8j5Kd7qC: float division by zero
+2025-10-31 08:06:54.93
+682b9ebb
+User
+2025-10-31 00:06:54,938 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 5y38GZ5rS2HAvYCnvzoNzNAdxBLPUHZASMrZbdjRYTUs: float division by zero
+2025-10-31 08:12:59.94
+682b9ebb
+User
+2025-10-31 00:12:59,946 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 31sAYaiTd2cGehRnzY4qj91Www76x6mfqkDT4E3xYzbM: float division by zero
+2025-10-31 08:28:25.73
+682b9ebb
+User
+2025-10-31 00:28:25,731 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for HVYDb6DhCGAAAKnikbzNS7XSmH4NbzKqosoNLMaB1ufo: float division by zero
+2025-10-31 08:37:37.42
+682b9ebb
+User
+2025-10-31 00:37:37,427 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for GRvrpMGhzF8g4MxotUqokGABRvWz4VAyDL3GVJmpmoon: float division by zero
+2025-10-31 08:53:34.94
+682b9ebb
+User
+2025-10-31 00:53:34,947 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for De9VYaH1viQa63nj4Z1tYrjhtcUzbFy1ibHRKujN4444: float division by zero
+2025-10-31 08:55:08.37
+682b9ebb
+User
+2025-10-31 00:55:08,378 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for De9VYaH1viQa63nj4Z1tYrjhtcUzbFy1ibHRKujN4444: float division by zero
+2025-10-31 08:57:23.95
+682b9ebb
+User
+2025-10-31 00:57:23,950 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for De9VYaH1viQa63nj4Z1tYrjhtcUzbFy1ibHRKujN4444: float division by zero
+2025-10-31 09:00:47.23
+682b9ebb
+User
+2025-10-31 01:00:47,234 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for De9VYaH1viQa63nj4Z1tYrjhtcUzbFy1ibHRKujN4444: float division by zero
+2025-10-31 09:05:47.95
+682b9ebb
+User
+2025-10-31 01:05:47,952 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for De9VYaH1viQa63nj4Z1tYrjhtcUzbFy1ibHRKujN4444: float division by zero
+2025-10-31 09:10:51.34
+682b9ebb
+User
+2025-10-31 01:10:51,348 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for De9VYaH1viQa63nj4Z1tYrjhtcUzbFy1ibHRKujN4444: float division by zero
+2025-10-31 09:11:37.60
+682b9ebb
+User
+2025-10-31 01:11:37,605 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for GRvrpMGhzF8g4MxotUqokGABRvWz4VAyDL3GVJmpmoon: float division by zero
