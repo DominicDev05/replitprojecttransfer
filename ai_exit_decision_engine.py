@@ -52,6 +52,7 @@ class ExitDecision:
     decision_timestamp: float
     pattern_analysis: Optional[Dict[str, Any]] = None  # Chart pattern analysis for database persistence
     decision_evidence: Optional[DecisionEvidence] = None  # NEW: Full decision evidence for learning
+    exit_score_result: Optional[Dict[str, Any]] = None  # NEW: Smart Exit AI score breakdown for learning
     
 class TechnicalContextAggregator:
     """Aggregates technical indicators and market context"""
@@ -759,6 +760,9 @@ class AIExitDecisionEngine:
         current_roi = context.get('current_roi', 0)
         time_in_trade_hours = context.get('time_in_trade_hours', 0)
         
+        # Store exit_score_result for database persistence
+        exit_score_result = None
+        
         # 🎯 SMART CHART ANALYSIS: Enhance scoring with technical analysis (support/resistance, trends)
         # This addresses the PEENK issue: bot exited at -2.3%, but chart showed support + uptrend → now up 17%!
         try:
@@ -779,6 +783,9 @@ class AIExitDecisionEngine:
                 exit_score_result = exit_score_composer.calculate_exit_score(
                     token_address, current_price, token_data, tracking_state, context
                 )
+                
+                # Store in context for later retrieval
+                context['exit_score_result'] = exit_score_result
                 
                 # Extract chart-aware insights
                 chart_action = exit_score_result.get('action', 'RIDE_VOLATILITY')
@@ -1900,7 +1907,8 @@ class AIExitDecisionEngine:
                                      exit_type: str,
                                      roi_at_exit: float,
                                      db_session,
-                                     decision_evidence: Optional['DecisionEvidence'] = None) -> bool:
+                                     decision_evidence: Optional['DecisionEvidence'] = None,
+                                     exit_score_result: Optional[Dict[str, Any]] = None) -> bool:
         """
         Save exit chart patterns to database for AI learning
         
@@ -1992,7 +2000,47 @@ class AIExitDecisionEngine:
                 historical_avg_drawdown=decision_evidence.historical_avg_drawdown if decision_evidence else None,
                 historical_missed_upside=decision_evidence.historical_missed_upside if decision_evidence else None,
                 historical_match_confidence=decision_evidence.confidence_breakdown.get('historical_match') if decision_evidence and decision_evidence.confidence_breakdown else None,
-                decision_primary_factors=json.dumps(list(decision_evidence.primary_factors)) if decision_evidence and decision_evidence.primary_factors else None
+                decision_primary_factors=json.dumps(list(decision_evidence.primary_factors)) if decision_evidence and decision_evidence.primary_factors else None,
+                
+                # 🎯 SMART EXIT AI LEARNING DATA (Oct 31, 2025)
+                # Part 1: Exit Score Component Breakdown
+                exit_score_trend=exit_score_result.get('technical_scores', {}).get('trend_score') if exit_score_result else None,
+                exit_score_structure=exit_score_result.get('technical_scores', {}).get('structure_score') if exit_score_result else None,
+                exit_score_momentum=exit_score_result.get('technical_scores', {}).get('momentum_score') if exit_score_result else None,
+                exit_score_volatility=exit_score_result.get('component_scores', {}).get('volatility') if exit_score_result else None,
+                exit_score_ml_risk=exit_score_result.get('component_scores', {}).get('ml_risk') if exit_score_result else None,
+                exit_score_final=exit_score_result.get('exit_score') if exit_score_result else None,
+                
+                # Part 2: Chart-Aware HOLD Boost Data (PEENK Fix)
+                is_at_support_in_uptrend=exit_score_result.get('technical_scores', {}).get('is_at_support_in_uptrend') if exit_score_result else None,
+                hold_boost_applied=exit_score_result.get('hold_boost_applied') if exit_score_result else False,
+                hold_boost_amount=0.8 if exit_score_result and exit_score_result.get('hold_boost_applied') else None,  # +0.8 when applied
+                action_recommendation=exit_score_result.get('action') if exit_score_result else None,
+                action_confidence=exit_score_result.get('confidence') if exit_score_result else None,
+                
+                # Part 3: Enhanced Technical Context
+                trend_structure=exit_score_result.get('technical_scores', {}).get('trend_structure') if exit_score_result else None,
+                price_at_support=exit_score_result.get('technical_scores', {}).get('price_at_support') if exit_score_result else None,
+                price_at_resistance=exit_score_result.get('technical_scores', {}).get('price_at_resistance') if exit_score_result else None,
+                momentum_strength=exit_score_result.get('technical_scores', {}).get('momentum_strength') if exit_score_result else None,
+                nearest_support_price=exit_score_result.get('technical_scores', {}).get('nearest_support') if exit_score_result else None,
+                nearest_resistance_price=exit_score_result.get('technical_scores', {}).get('nearest_resistance') if exit_score_result else None,
+                
+                # Part 4: Post-Exit Outcome Tracking (will be filled by background tracker)
+                roi_1h_after_exit=None,  # Filled by post_exit_outcome_tracker.py
+                roi_4h_after_exit=None,
+                roi_24h_after_exit=None,
+                price_1h_after_exit=None,
+                price_4h_after_exit=None,
+                price_24h_after_exit=None,
+                was_premature_exit=None,  # Calculated after outcomes tracked
+                missed_upside_pct=None,
+                exit_quality_score=None,  # Retrospective quality score
+                
+                # Part 5: Context Data for ML Models
+                market_cap_at_exit=token_data.get('market_cap', 0.0),
+                liquidity_at_exit=token_data.get('liquidity', 0.0),
+                volume_24h_at_exit=token_data.get('volume_24h', 0.0)
             )
             
             db_session.add(exit_pattern)
