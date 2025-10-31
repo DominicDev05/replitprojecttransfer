@@ -752,17 +752,24 @@ class AIExitDecisionEngine:
         # 🎯 NEAR-ENTRY PROTECTION: Boost hold score for fresh positions with small losses
         # Goal: Give tokens time to recover from initial volatility before exiting
         # User feedback: "We hold for 1 minute and sell at -5%, what was even the point in buying?"
+        # CRITICAL: Only apply protection if AI doesn't see severe dump signals!
         if time_in_trade_hours < 0.25:  # Less than 15 minutes old
-            if current_roi > -15:  # Small loss (not catastrophic)
-                # Force strong hold bias for brand new positions
-                near_entry_boost = 0.6 - (time_in_trade_hours * 2.0)  # Decays over 15 min
-                score += near_entry_boost
-                logger.info(f"🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by {near_entry_boost:.2f} (time: {time_in_trade_hours*60:.1f}min, ROI: {current_roi:.1f}%)")
-            elif current_roi > -25:  # Moderate loss
-                # Smaller boost for moderate losses
-                near_entry_boost = 0.3
-                score += near_entry_boost
-                logger.info(f"⚠️ NEAR-ENTRY PROTECTION (moderate loss): Boosting hold score by {near_entry_boost:.2f}")
+            # Only protect if exhaustion signals are MODERATE (not severe)
+            # If AI genuinely sees a severe dump coming, we should trust it and exit!
+            if exhaustion_score < 0.85:  # Not a severe dump prediction
+                if current_roi > -15:  # Small loss (not catastrophic)
+                    # Force strong hold bias for brand new positions with normal volatility
+                    near_entry_boost = 0.6 - (time_in_trade_hours * 2.0)  # Decays over 15 min
+                    score += near_entry_boost
+                    logger.info(f"🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by {near_entry_boost:.2f} (time: {time_in_trade_hours*60:.1f}min, ROI: {current_roi:.1f}%, exhaustion: {exhaustion_score:.2f})")
+                elif current_roi > -25:  # Moderate loss
+                    # Smaller boost for moderate losses
+                    near_entry_boost = 0.3
+                    score += near_entry_boost
+                    logger.info(f"⚠️ NEAR-ENTRY PROTECTION (moderate loss): Boosting hold score by {near_entry_boost:.2f}")
+            else:
+                # AI sees severe dump signals - NO PROTECTION, trust the AI!
+                logger.warning(f"⚠️ NEAR-ENTRY PROTECTION SKIPPED: Severe dump detected (exhaustion: {exhaustion_score:.2f}), trusting AI exit signal")
         
         # Learn from similar historical patterns
         similar_holds = self._find_similar_hold_patterns(context)

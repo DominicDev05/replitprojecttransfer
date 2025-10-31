@@ -8,16 +8,19 @@ The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot
 - Fixed critical issue: Bot exiting positions within 1-2 minutes at small losses (-5% to -10%)
 - Root cause: AI correctly detected dumps but immediately exited fresh positions without allowing recovery time
 - User feedback: "We hold for 1 minute and sell at -5%, what was even the point in buying?"
-- Solution: Implemented NEAR-ENTRY PROTECTION with time-based hold boosting
-  - Positions <15 minutes old with ROI >-15%: +0.6 hold score boost (forces strong hold bias)
-  - Positions <15 minutes old with ROI >-25%: +0.3 hold score boost (moderate protection)
-  - Boost decays linearly over 15 minutes to allow normal AI scoring
-  - Emergency exits still enabled for catastrophic dumps (>25% loss in first minutes)
+- Solution: Implemented INTELLIGENT NEAR-ENTRY PROTECTION with conditional hold boosting
+  - **Conditional Logic**: Only applies protection if exhaustion_score < 0.85 (not a severe dump)
+  - If AI sees severe dump signals (exhaustion ≥ 0.85) → NO protection, trust AI and exit
+  - If AI sees moderate volatility (exhaustion < 0.85) → Apply protection:
+    - Positions <15 min old with ROI >-15%: +0.6 hold score boost (strong hold bias)
+    - Positions <15 min old with ROI >-25%: +0.3 hold score boost (moderate protection)
+    - Boost decays linearly over 15 minutes to allow normal AI scoring
+  - Emergency exits still enabled for catastrophic losses (>25%) or severe AI dump predictions
 - Database migration completed: All 12 new exit_chart_patterns columns verified in production
 - 5-Stage intelligent profit-taking system now active (was in bootstrap mode due to missing DB columns)
-- Files affected: ai_exit_decision_engine.py (lines 755-768)
-- Expected behavior: Fresh positions get 15 minutes to recover from initial volatility before AI makes exit decisions
-- Deployment: Code deployed to development, user republished to Reserved VM production
+- Files affected: ai_exit_decision_engine.py (lines 755-775)
+- Expected behavior: Fresh positions get protection from normal volatility, but AI can still exit on genuine dump signals
+- Deployment: Code deployed to development, user needs to republish to Reserved VM production
 
 **Oct 31, 2025 - CRITICAL: Negative ROI Take-Profit Bug Fix**
 - Fixed critical regression: Bot was sending "TAKE PROFIT" signals at negative ROI (-5.8%, -6.4%, -2.9%)
