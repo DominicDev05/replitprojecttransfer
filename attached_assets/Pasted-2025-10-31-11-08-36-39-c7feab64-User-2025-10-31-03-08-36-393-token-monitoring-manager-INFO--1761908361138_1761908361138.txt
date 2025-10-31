@@ -1,0 +1,113 @@
+2025-10-31 11:08:36.39
+c7feab64
+User
+2025-10-31 03:08:36,393 - token_monitoring_manager - INFO - 🆔 Started monitoring session 8cfe5a9c... for $CWIF
+
+2025-10-31 11:08:37.40
+c7feab64
+User
+2025-10-31 03:08:37,407 - __main__ - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: 8cfe5a9c-edb...
+2025-10-31 11:36:19.82
+c7feab64
+User
+2025-10-31 03:36:19,824 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 11:36:25.13
+c7feab64
+User
+2025-10-31 03:36:25,132 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 12:07:21.73
+c7feab64
+User
+2025-10-31 04:07:21,735 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 12:16:39.99
+c7feab64
+User
+2025-10-31 04:16:39,994 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 12:22:53.23
+c7feab64
+User
+2025-10-31 04:22:53,234 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 12:47:49.36
+c7feab64
+User
+2025-10-31 04:47:49,366 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 12:50:58.72
+c7feab64
+User
+2025-10-31 04:50:58,728 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 13:34:10.22
+c7feab64
+User
+2025-10-31 05:34:10,227 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 14:14:21.38
+c7feab64
+User
+2025-10-31 06:14:21,386 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 14:36:05.32
+c7feab64
+User
+2025-10-31 06:36:05,323 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 14:54:38.87
+c7feab64
+User
+2025-10-31 06:54:38,871 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 15:16:20.32
+c7feab64
+User
+2025-10-31 07:16:20,322 - token_monitoring_manager - INFO - 🆔 Started monitoring session 0fd311b5... for SNAP
+2025-10-31 15:16:21.11
+c7feab64
+User
+2025-10-31 07:16:21,112 - __main__ - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: 0fd311b5-5b4...
+2025-10-31 15:25:37.83
+c7feab64
+User
+2025-10-31 07:25:37,838 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 15:50:18.86
+c7feab64
+User
+2025-10-31 07:50:18,865 - token_monitoring_manager - INFO - 🆔 Started monitoring session 7d982ad3... for AETHER
+2025-10-31 15:50:19.64
+c7feab64
+User
+2025-10-31 07:50:19,641 - __main__ - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: 7d982ad3-94c...
+2025-10-31 15:53:26.23
+c7feab64
+User
+2025-10-31 07:53:26,238 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 16:18:14.05
+c7feab64
+User
+2025-10-31 08:18:14,057 - token_monitoring_manager - INFO - 🆔 Started monitoring session b21d120c... for PumpMon
+2025-10-31 16:18:14.90
+c7feab64
+User
+2025-10-31 08:18:14,905 - __main__ - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: b21d120c-f13...
+2025-10-31 17:10:36.52
+c7feab64
+User
+2025-10-31 09:10:36,523 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 17:56:54.67
+c7feab64
+User
+2025-10-31 09:56:54,675 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 18:03:09.96
+c7feab64
+User
+2025-10-31 10:03:09,967 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 18:06:19.76
+c7feab64
+User
+2025-10-31 10:06:19,765 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 18:17:55.50
+b3ba9710
+User
+2025-10-31 10:17:55,503 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-10-31 18:18:04.91
+b3ba9710
+User
+2025-10-31 10:18:04,914 - token_monitoring_manager - INFO - 🆔 Started monitoring session a24dd6b3... for 🐐
+2025-10-31 18:18:05.69
+b3ba9710
+User
+2025-10-31 10:18:05,695 - __main__ - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: a24dd6b3-9e8...

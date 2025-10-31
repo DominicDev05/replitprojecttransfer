@@ -1,0 +1,149 @@
+2025-10-31 18:43:49.84
+443bcca5
+User
+2025-10-31 10:43:49,844 - __main__ - INFO - 💾 [DATABASE] Token: ai5Z (B8m4sQjsjYXB...)
+2025-10-31 18:43:49.84
+443bcca5
+User
+2025-10-31 10:43:49,844 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: ai5Z, Type: LEARNING, Session: 8de11973...
+2025-10-31 18:43:50.40
+443bcca5
+User
+2025-10-31 10:43:50,408 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] ai5Z (LEARNING) - Record ID: 140
+2025-10-31 18:43:51.03
+443bcca5
+User
+2025-10-31 10:43:51,032 - __main__ - INFO - ✅ Processed token: ai5Z
+2025-10-31 18:43:52.25
+443bcca5
+User
+2025-10-31 10:43:52,258 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for ai5Z: MC=$102,826, Liquidity=$37,721 (Ratio: 2.7x)
+2025-10-31 18:43:52.25
+443bcca5
+User
+2025-10-31 10:43:52,258 - token_monitoring_manager - INFO - 🏆 ai5Z: NEW ATH - Price: $0.00010280, MC: $102,826
+2025-10-31 18:43:53.81
+443bcca5
+User
+2025-10-31 10:43:53,819 - token_monitoring_manager - INFO - 🧠 AI Decision for ai5Z: Hold position: strong momentum continues, early in potential move. ROI: +0.9%
+2025-10-31 18:44:27.34
+443bcca5
+User
+2025-10-31 10:44:27,344 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for ai5Z: MC=$94,395, Liquidity=$36,148 (Ratio: 2.6x)
+2025-10-31 18:45:05.76
+443bcca5
+User
+2025-10-31 10:45:05,767 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for ai5Z: MC=$96,419, Liquidity=$36,531 (Ratio: 2.6x)
+2025-10-31 18:45:06.40
+443bcca5
+User
+2025-10-31 10:45:06,407 - token_monitoring_manager - WARNING - 🚨 Negative ROI (-5.3%) - Sending SELL instead of TP for ai5Z
+2025-10-31 18:45:06.52
+443bcca5
+User
+2025-10-31 10:45:06,529 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: full 100.0% for ai5Z - Take 100% profits: TP 1/3, prudent risk management. Current ROI: -5.3%
+2025-10-31 18:45:06.52
+443bcca5
+User
+2025-10-31 10:45:06,529 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for ai5Z at -5.3%, reason: AI Exit (100%): Take 100% profits: TP 1/3, prudent risk management. Current ROI: -5.3%
+2025-10-31 18:45:06.82
+443bcca5
+User
+2025-10-31 10:45:06,824 - token_monitoring_manager - INFO - 💾 [DATABASE] Token: ai5Z (B8m4sQjsjYXB...)
+2025-10-31 18:45:07.40
+443bcca5
+User
+{"timestamp": "2025-10-31T10:45:07.402840", "token_address": "B8m4sQjsjYXBbxzJzDugqHXHFBpJuPPN6aLAqmq2pump", "token_name": "ai5Z", "token_symbol": "ai5Z", "signal_type": "SELL", "monitoring_session_id": "8de11973-a501-4f1a-8458-cdd6e6d3f541", "payload": {"roi_pct": -5.345362444043038, "price": 9.641e-05, "market_cap": 96419}}
+2025-10-31 18:45:07.40
+443bcca5
+User
+2025-10-31 10:45:07,402 - token_monitoring_manager - INFO - 💾 Signal recorded: ai5Z - SELL (🛑 STOP monitoring) [Session: 8de11973...]
+2025-10-31 18:45:07.77
+443bcca5
+User
+2025-10-31 10:45:07,776 - token_monitoring_manager - INFO - 🚨 [TRACE] About to call signal_bus.send_full_exit for ai5Z
+2025-10-31 18:45:07.77
+443bcca5
+User
+2025-10-31 10:45:07,776 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for ai5Z at -5.3% ROI, reason: AI Exit (100%): Take 100% profits: TP 1/3, prudent risk management. Current ROI: -5.3% (from_active_monitoring=True) - Signal type: SELL
+2025-10-31 18:45:07.77
+443bcca5
+User
+2025-10-31 10:45:07,776 - unified_sender - INFO - ✅ [ACTIVE_POSITION] Bypassing safety checks for ai5Z - already monitoring
+2025-10-31 18:45:07.78
+443bcca5
+User
+📉 **ai5Z** (ai5Z)
+2025-10-31 18:45:08.25
+443bcca5
+User
+{"timestamp": "2025-10-31T10:45:08.253470", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **ai5Z** (ai5Z)\n📊 **Final ROI**: -5.3% (0.9x)\n🔻 **Reason**: AI Exit (100%): Take 100% profits: TP 1/3, prudent risk management. Current ROI: -5.3%\n⏱️ **Monitored**: 0.0 hours\n\n🔗", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1492, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761907508, "text": "🚨 SELL SIGNAL 🚨\n\n📉 ai5Z (ai5Z)\n📊 Final ROI: -5.3% (0.9x)\n🔻 Reason: AI Exit (100%): Take 100% profits: TP 1/3, prudent risk management. Current ROI: -5.3%\n⏱️ Monitored: 0.0 hours\n\n🔗 Contract: B8m4sQjsjYXBbxzJzDugqHXHFBpJuPPN6aLAqmq2pump\n📈 Final MC: $96K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 197, "length": 44, "type": "code"}]}}}
+2025-10-31 18:45:08.49
+443bcca5
+User
+2025-10-31 10:45:08,489 - bulletproof_dedup - INFO - ✅ GLOBAL TRACKING: ai5Z marked as sent
+2025-10-31 18:45:08.49
+443bcca5
+User
+2025-10-31 10:45:08,491 - bulletproof_dedup - INFO - ✅ CONTENT TRACKING: ai5Z content hash marked as sent
+2025-10-31 18:45:08.49
+443bcca5
+User
+2025-10-31 10:45:08,493 - bulletproof_dedup - INFO - ✅ PROCESS TRACKING: ai5Z marked as sent by PID 15
+2025-10-31 18:45:08.49
+443bcca5
+User
+2025-10-31 10:45:08,493 - unified_sender - INFO - ✅ [UnifiedSender] BULLETPROOF tracking: sell for ai5Z marked across all processes
+2025-10-31 18:45:08.49
+443bcca5
+User
+2025-10-31 10:45:08,494 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for ai5Z
+2025-10-31 18:45:08.49
+443bcca5
+User
+2025-10-31 10:45:08,494 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: ai5Z, Type: SELL, ROI: -5.3%
+2025-10-31 18:45:08.49
+443bcca5
+User
+2025-10-31 10:45:08,496 - bulletproof_dedup - INFO - 🔓 GLOBAL UNMARK: ai5Z sell removed from tracking
+2025-10-31 18:45:08.49
+443bcca5
+User
+2025-10-31 10:45:08,497 - bulletproof_dedup - INFO - 🔓 CONTENT UNMARK: ai5Z content hash removed from tracking
+2025-10-31 18:45:08.49
+443bcca5
+User
+2025-10-31 10:45:08,498 - bulletproof_dedup - INFO - 🔓 PROCESS UNMARK: ai5Z removed from PID 15 tracking
+2025-10-31 18:45:08.49
+443bcca5
+User
+2025-10-31 10:45:08,498 - unified_sender - WARNING - 🔓 [PRE_MARK_REMOVED] SELL signal pre-mark removed for ai5Z (in-memory + bulletproof)
+2025-10-31 18:45:08.49
+443bcca5
+User
+2025-10-31 10:45:08,498 - unified_sender - ERROR - ❌ [UnifiedSender] Error sending exit signal for ai5Z: Invalid format specifier '.1f if max_roi is not None else 'N/A'' for object of type 'float'
+2025-10-31 18:45:09.04
+443bcca5
+User
+2025-10-31 10:45:09,048 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for ai5Z (from active monitoring)
+2025-10-31 18:45:09.04
+443bcca5
+User
+2025-10-31 10:45:09,049 - exit_strategy_ai - INFO - 📊 Monitoring complete: ai5Z final ROI -5.3% (max 0.9%)
+2025-10-31 18:45:09.05
+443bcca5
+User
+2025-10-31 10:45:09,056 - buy_signal_ai - WARNING - 🚫 FILTERED OUT: ai5Z - Marginal outcome: -5.3% ROI (too small to learn from) (marginal outcome, not learning)
+
+2025-10-31 18:45:09.07
+443bcca5
+User
+2025-10-31 10:45:09,072 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for ai5Z (SELL_SIGNAL)
+2025-10-31 18:45:09.10
+443bcca5
+User
+2025-10-31 10:45:09,107 - passive_learning - INFO - 🎓 Started passive learning for ai5Z
+2025-10-31 18:45:09.10
+443bcca5
+User
+2025-10-31 10:45:09,109 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring ai5Z: SELL_SIGNAL

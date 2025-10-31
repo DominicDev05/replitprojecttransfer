@@ -747,6 +747,22 @@ class AIExitDecisionEngine:
         score = continuation_score - (exhaustion_score * 0.7)  # Exhaustion reduces hold score
         
         current_roi = context.get('current_roi', 0)
+        time_in_trade_hours = context.get('time_in_trade_hours', 0)
+        
+        # 🎯 NEAR-ENTRY PROTECTION: Boost hold score for fresh positions with small losses
+        # Goal: Give tokens time to recover from initial volatility before exiting
+        # User feedback: "We hold for 1 minute and sell at -5%, what was even the point in buying?"
+        if time_in_trade_hours < 0.25:  # Less than 15 minutes old
+            if current_roi > -15:  # Small loss (not catastrophic)
+                # Force strong hold bias for brand new positions
+                near_entry_boost = 0.6 - (time_in_trade_hours * 2.0)  # Decays over 15 min
+                score += near_entry_boost
+                logger.info(f"🛡️ NEAR-ENTRY PROTECTION: Boosting hold score by {near_entry_boost:.2f} (time: {time_in_trade_hours*60:.1f}min, ROI: {current_roi:.1f}%)")
+            elif current_roi > -25:  # Moderate loss
+                # Smaller boost for moderate losses
+                near_entry_boost = 0.3
+                score += near_entry_boost
+                logger.info(f"⚠️ NEAR-ENTRY PROTECTION (moderate loss): Boosting hold score by {near_entry_boost:.2f}")
         
         # Learn from similar historical patterns
         similar_holds = self._find_similar_hold_patterns(context)
