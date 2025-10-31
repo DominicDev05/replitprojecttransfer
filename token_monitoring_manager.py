@@ -849,7 +849,8 @@ class TokenMonitor:
                 will_stop_monitoring=is_final_tp,  # Stop monitoring after 3rd TP
                 pattern_analysis=decision.pattern_analysis,  # Pass chart patterns for AI learning
                 percent_to_exit=decision.percent_to_exit,  # Pass % sold for investment calculator
-                decision_evidence=decision.decision_evidence  # NEW: Pass tiered prediction data for learning
+                decision_evidence=decision.decision_evidence,  # NEW: Pass tiered prediction data for learning
+                exit_score_result=decision.exit_score_result  # SMART EXIT AI: Pass exit score breakdown for learning
             )
             
             self.state.signals_sent.append(f"AI_PARTIAL_{decision.percent_to_exit:.0f}%")
@@ -890,7 +891,8 @@ class TokenMonitor:
                 monitoring_hours=hours_held,
                 pattern_analysis=decision.pattern_analysis,
                 percent_to_exit=100.0,  # Full exit = 100%
-                decision_evidence=decision.decision_evidence  # NEW: Pass tiered prediction data for learning
+                decision_evidence=decision.decision_evidence,  # NEW: Pass tiered prediction data for learning
+                exit_score_result=decision.exit_score_result  # SMART EXIT AI: Pass exit score breakdown for learning
             )
             
             # Mark as stopped and stop monitoring
@@ -1466,7 +1468,7 @@ class TokenMonitoringManager:
         
         return status
     
-    async def _send_take_profit_signal(self, state: TrackingState, tp_number: int, tp_level: Optional[str], reason: str, will_stop_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None, percent_to_exit: float = 0.0, decision_evidence=None):
+    async def _send_take_profit_signal(self, state: TrackingState, tp_number: int, tp_level: Optional[str], reason: str, will_stop_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None, percent_to_exit: float = 0.0, decision_evidence=None, exit_score_result: Optional[Dict[str, Any]] = None):
         """Send take-profit signal via Telegram through unified sender
         
         Args:
@@ -1533,7 +1535,7 @@ class TokenMonitoringManager:
             # Determine if monitoring continues after this take profit
             monitoring_continues = not will_stop_monitoring
             
-            telegram_success = await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True, pattern_analysis=pattern_analysis)
+            telegram_success = await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
             
             # Log to production logger
             prod_log.telegram_signal(
@@ -1663,7 +1665,7 @@ class TokenMonitoringManager:
         except Exception as e:
             logger.error(f"❌ Failed to send take-profit signal: {e}")
     
-    async def _send_sell_signal(self, state: TrackingState, reason: str, monitoring_hours: Optional[float] = None, pattern_analysis: Optional[Dict[str, Any]] = None, percent_to_exit: float = 100.0, decision_evidence=None):
+    async def _send_sell_signal(self, state: TrackingState, reason: str, monitoring_hours: Optional[float] = None, pattern_analysis: Optional[Dict[str, Any]] = None, percent_to_exit: float = 100.0, decision_evidence=None, exit_score_result: Optional[Dict[str, Any]] = None):
         """Send sell signal via Telegram through unified sender - ALWAYS SENDS
         
         Args:
@@ -1748,7 +1750,7 @@ class TokenMonitoringManager:
             
             # Send full exit signal with monitoring info
             roi_percent = state.current_roi_pct
-            telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis)
+            telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
             
             # Log to production logger
             prod_log.telegram_signal(

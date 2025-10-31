@@ -430,7 +430,8 @@ class AIExitDecisionEngine:
                     technical_context={'emergency': True, 'liquidity': 0, 'rug_detected': True},
                     risk_assessment={'risk_level': 'CRITICAL', 'rug_pull': True},
                     potential_upside=0.0,
-                    decision_timestamp=time.time()
+                    decision_timestamp=time.time(),
+                    exit_score_result=None  # No Smart Exit AI data for emergency exits
                 )
             
             # Additional safety check for very low liquidity
@@ -463,7 +464,8 @@ class AIExitDecisionEngine:
                         technical_context=context,
                         risk_assessment={'risk_level': 'moderate', 'mode': 'bootstrap'},
                         potential_upside=0.5,
-                        decision_timestamp=time.time()
+                        decision_timestamp=time.time(),
+                        exit_score_result=context.get('exit_score_result')  # Include Smart Exit AI data if available
                     )
                 # If no threshold crossed, fall through to hold decision
             
@@ -506,7 +508,8 @@ class AIExitDecisionEngine:
                 risk_assessment=best_action['risk_assessment'],
                 potential_upside=best_action['upside_potential'],
                 decision_timestamp=time.time(),
-                decision_evidence=decision_evidence  # NEW: Include full evidence trail
+                decision_evidence=decision_evidence,  # NEW: Include full evidence trail
+                exit_score_result=context.get('exit_score_result')  # NEW: Smart Exit AI learning data
             )
             
             # Log decision for learning
@@ -1564,7 +1567,8 @@ class AIExitDecisionEngine:
             technical_context={},
             risk_assessment={'risk_level': 'unknown'},
             potential_upside=0.5,
-            decision_timestamp=time.time()
+            decision_timestamp=time.time(),
+            exit_score_result=None  # No Smart Exit AI data for hold decisions
         )
     
     def _log_decision(self, decision: ExitDecision, token_data: Dict[str, Any], tracking_state):

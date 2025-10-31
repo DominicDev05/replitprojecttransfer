@@ -546,7 +546,7 @@ def _update_token_performance(token_address: str) -> None:
 def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: float, 
                              entry_signal_type: str = "UNKNOWN", hours_held: Optional[float] = None,
                              max_roi: Optional[float] = None, pattern_analysis: Optional[Dict] = None,
-                             ai_reasoning: Optional[str] = None) -> bool:
+                             ai_reasoning: Optional[str] = None, exit_score_result: Optional[Dict] = None) -> bool:
     """
     🔥 DATABASE PERSISTENCE: Record exit signal to PostgreSQL for AI learning.
     This data is critical for training the exit strategy AI.
@@ -630,7 +630,8 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                             exit_signal_id=exit_record.id,
                             exit_type=exit_type,
                             roi_at_exit=roi_percent,
-                            db_session=db.session
+                            db_session=db.session,
+                            exit_score_result=exit_score_result  # Pass Smart Exit AI learning data
                         )
                         logger.info(f"💾 [DATABASE] Chart patterns saved for exit ID {exit_record.id}")
                     except Exception as pattern_error:
@@ -1232,7 +1233,7 @@ class TelegramSignalService:
             log_telegram_send(token_id, decision, False, message, error=str(e))
             return False
     
-    async def send_take_profit(self, token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None) -> bool:
+    async def send_take_profit(self, token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None, exit_score_result: Optional[Dict[str, Any]] = None) -> bool:
         """Send take-profit signal with ATOMIC PRE-SEND LOCKING to prevent race conditions"""
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
@@ -1375,7 +1376,7 @@ class TelegramSignalService:
                 hours_held = token_data.get('hours_held', None)
                 max_roi = token_data.get('max_roi', roi_percent)
                 logger.error(f"🔍 [TRACE] Calling _record_exit_to_database(exit_type='TP_{level}', roi={roi_percent:.1f}%, hours={hours_held})")
-                db_write_success = _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi, pattern_analysis, ai_reasoning=reason)
+                db_write_success = _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result)
                 logger.error(f"🔍 [TRACE] _record_exit_to_database returned: {db_write_success}")
                 
                 # 🔥 FIX: Update tp_count in SignalHistory for accurate TP numbering
@@ -1451,7 +1452,7 @@ class TelegramSignalService:
             logger.error(f"❌ [UnifiedSender] Error sending take-profit for {token_name}: {e}")
             return False
     
-    async def send_full_exit(self, token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None) -> bool:
+    async def send_full_exit(self, token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None, exit_score_result: Optional[Dict[str, Any]] = None) -> bool:
         """Send full exit signal with ATOMIC PRE-SEND LOCKING to prevent race conditions"""
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
@@ -1561,7 +1562,7 @@ class TelegramSignalService:
                 # 🔥 FIX: Pass correct signal_type to database (TAKE_PROFIT vs SELL)
                 entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
                 max_roi = token_data.get('max_roi', roi_percent)
-                _record_exit_to_database(token_data, signal_type, roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis, ai_reasoning=reason)
+                _record_exit_to_database(token_data, signal_type, roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result)
                 
                 # Track in hourly metrics for accurate reporting
                 # 🔥 FIX: Track sell_signals counter for both SELL and TAKE_PROFIT (exit metrics)
@@ -1817,13 +1818,13 @@ async def send_buy_signal(token_data: Dict, signal_type: str, conviction_score: 
     """Send buy signal through unified service"""
     return await signal_bus.send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning)
 
-async def send_take_profit(token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True, from_active_monitoring: bool = False) -> bool:
+async def send_take_profit(token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None, exit_score_result: Optional[Dict[str, Any]] = None) -> bool:
     """Send take-profit signal through unified service"""
-    return await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring)
+    return await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring, pattern_analysis, exit_score_result)
 
-async def send_full_exit(token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None, from_active_monitoring: bool = False) -> bool:
+async def send_full_exit(token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None, exit_score_result: Optional[Dict[str, Any]] = None) -> bool:
     """Send full exit signal through unified service"""
-    return await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring)
+    return await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring, pattern_analysis, exit_score_result)
 
 async def send_status(token_data: Dict, message: str) -> bool:
     """Send status update through unified service"""

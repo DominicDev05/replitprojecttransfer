@@ -3,6 +3,21 @@
 ## Overview
 The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot focused on the memecoin market. Its primary goal is to achieve positive ROI with high upside potential while minimizing significant losses. The system uses AI learning, historical pattern analysis, and advanced filtering to provide reliable trading signals, aiming for sustainable performance and risk mitigation through data-driven optimization. The project envisions a future where traders can confidently navigate the volatile memecoin market, leveraging AI for superior decision-making and consistent profitability.
 
+## 🎯 SMART EXIT AI DATABASE LEARNING (Oct 31, 2025)
+**Goal**: Enable continuous learning from every exit to improve timing and prevent premature exits (like PEENK: exited at -2.3%, missed +17%).
+
+**Database Upgrade**: 29 new columns in `exit_chart_patterns` table capture:
+1. **Exit Score Components** (trend, structure, momentum, volatility, ML risk) - understand what drives decisions
+2. **HOLD Boost Data** (is_at_support_in_uptrend, hold_boost_applied) - track PEENK-fix effectiveness
+3. **Technical Context** (trend_structure, price_at_support/resistance) - detailed chart state
+4. **Post-Exit Outcomes** (roi_1h/4h/24h_after_exit, was_premature_exit, missed_upside_pct) - learn from mistakes
+5. **Market Context** (market_cap, liquidity, volume_24h at exit) - ML model features
+
+**Status**:
+- ✅ Development database: Auto-upgraded via models.py
+- ⏳ Production database: User must run PRODUCTION_MIGRATION_SMART_EXIT_AI.sql
+- ✅ Code integration: ai_exit_decision_engine.py saves Smart Exit AI data on every exit
+
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 Target performance: Positive ROI with 100%+ upside potential, avoid losses over 50%.
