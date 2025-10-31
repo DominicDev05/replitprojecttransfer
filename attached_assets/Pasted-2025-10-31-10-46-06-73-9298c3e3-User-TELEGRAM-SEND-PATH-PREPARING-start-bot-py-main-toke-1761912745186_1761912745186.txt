@@ -1,0 +1,69 @@
+2025-10-31 10:46:06.73
+9298c3e3
+User
+>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token=6vZtcKvuvSzEngab... decision=LEARNING
+
+2025-10-31 11:03:36.47
+644c6841
+User
+2025-10-31 03:03:36,470 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=bobo, signal_type=LEARNING
+2025-10-31 11:08:32.03
+c7feab64
+User
+2025-10-31 03:08:32,031 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=catwifhat, signal_type=LEARNING
+2025-10-31 15:16:17.13
+c7feab64
+User
+2025-10-31 07:16:17,138 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=Sorry No Aid Provided, signal_type=HIGH_CONVICTION
+2025-10-31 15:16:17.21
+c7feab64
+User
+>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token=9u6yj2N54gcUTzo1... decision=LEARNING
+2025-10-31 15:16:17.21
+c7feab64
+User
+>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token=5amEEXbtaXZ69st9... decision=HIGH_CONVICTION
+2025-10-31 15:50:15.68
+c7feab64
+User
+2025-10-31 07:50:15,688 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=Aether, signal_type=LEARNING
+2025-10-31 15:50:15.75
+c7feab64
+User
+>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token=EXF5FrswB3rVrwp2... decision=LEARNING
+2025-10-31 16:18:10.93
+c7feab64
+User
+2025-10-31 08:18:10,937 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=PumpMon, signal_type=LEARNING
+2025-10-31 16:19:29.24
+c7feab64
+User
+>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token=DGCkpCWD8h4pQipK... decision=LEARNING
+2025-10-31 18:18:01.65
+b3ba9710
+User
+2025-10-31 10:18:01,655 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=Goat, signal_type=LEARNING
+2025-10-31 18:22:40.62
+b3ba9710
+User
+>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token=4yEZxWLDxcF8rVny... decision=LEARNING
+2025-10-31 18:43:44.55
+443bcca5
+User
+2025-10-31 10:43:44,550 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=ai5Z, signal_type=LEARNING
+2025-10-31 19:27:22.71
+c37f37d3
+User
+2025-10-31 11:27:22,709 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=StellarPules, signal_type=LEARNING
+2025-10-31 19:52:24.48
+c37f37d3
+User
+2025-10-31 11:52:24,480 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=PEENK, signal_type=LEARNING
+2025-10-31 19:52:24.57
+c37f37d3
+User
+>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token=4qZR4Qs4Yz7fawUE... decision=LEARNING
+2025-10-31 19:52:24.57
+c37f37d3
+User
+>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token=5fHrSV4uhSbLzRN5... decision=LEARNING

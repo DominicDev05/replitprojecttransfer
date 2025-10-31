@@ -1,0 +1,125 @@
+2025-10-31 18:56:10.38
+443bcca5
+User
+2025-10-31 10:56:10,388 - chart_analyzer - INFO - Retrieved price history for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6: 4 data points
+2025-10-31 19:52:19.53
+c37f37d3
+User
+2025-10-31 11:52:19,532 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6
+2025-10-31 19:52:19.99
+c37f37d3
+User
+2025-10-31 11:52:19,998 - chart_analyzer - INFO - Retrieved price history for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6: 4 data points
+2025-10-31 19:52:20.03
+c37f37d3
+User
+2025-10-31 11:52:20,034 - market_validator - INFO - ✅ Market validation PASSED for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6
+2025-10-31 19:52:20.65
+c37f37d3
+User
+2025-10-31 11:52:20,654 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6
+
+2025-10-31 19:52:20.65
+c37f37d3
+User
+2025-10-31 11:52:20,654 - chart_analyzer - INFO - Using cached price history for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6
+2025-10-31 19:52:24.57
+c37f37d3
+User
+>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token=5fHrSV4uhSbLzRN5... decision=LEARNING
+2025-10-31 19:52:24.57
+c37f37d3
+User
+>>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [send_buy_signal] token=5fHrSV4uhSbLzRN5... decision=BUY_REQUEST
+2025-10-31 19:52:24.57
+c37f37d3
+User
+>>> FORMATTER INPUT: token=PEENK (5fHrSV4uhSbLzRN5...)
+2025-10-31 19:52:24.57
+c37f37d3
+User
+2025-10-31 11:52:24,576 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6 decision=LEARNING_SIGNAL
+2025-10-31 19:52:24.57
+c37f37d3
+User
+📐 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6
+2025-10-31 19:52:25.04
+c37f37d3
+User
+{"timestamp": "2025-10-31T11:52:25.047126", "event": "TELEGRAM_SEND", "token_address": "5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 PEENK ($PEENK)\n📐 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6\n\n💎 Market Cap: $155K\n🕙 Created: 1 hour ago\n📈 5min Vol: $4K\n💧 Liquidity: $46K", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1496, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761911544, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 PEENK ($PEENK)\n📐 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6\n\n💎 Market Cap: $155K\n🕙 Created: 1 hour ago\n📈 5min Vol: $4K\n💧 Liquidity: $46K\n\n🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (40% confidence)\n\nWhy collecting data on PEENK:\n• Passes basic security checks (not a rug pull)\n• Has measurable social activity for tracking\n• Will help build historical pattern database\n• Borderline metrics make it perfect for learning\n\nNote: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 40%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 70, "length": 6, "type": "cashtag"}]}}}
+2025-10-31 19:53:42.11
+c37f37d3
+User
+2025-10-31 11:53:42,112 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6
+2025-10-31 19:54:23.43
+c37f37d3
+User
+2025-10-31 11:54:23,433 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6
+2025-10-31 19:54:23.91
+c37f37d3
+User
+2025-10-31 11:54:23,917 - chart_analyzer - INFO - Retrieved price history for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6: 4 data points
+2025-10-31 19:55:08.38
+c37f37d3
+User
+2025-10-31 11:55:08,380 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6
+2025-10-31 19:55:08.85
+c37f37d3
+User
+2025-10-31 11:55:08,859 - chart_analyzer - INFO - Retrieved price history for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6: 4 data points
+2025-10-31 19:55:59.78
+c37f37d3
+User
+2025-10-31 11:55:59,786 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6
+2025-10-31 19:56:00.25
+c37f37d3
+User
+2025-10-31 11:56:00,256 - chart_analyzer - INFO - Retrieved price history for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6: 4 data points
+2025-10-31 19:56:53.99
+c37f37d3
+User
+2025-10-31 11:56:53,992 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6
+2025-10-31 19:56:54.45
+c37f37d3
+User
+2025-10-31 11:56:54,453 - chart_analyzer - INFO - Retrieved price history for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6: 4 data points
+2025-10-31 19:56:55.31
+c37f37d3
+User
+{"timestamp": "2025-10-31T11:56:55.316803", "event": "DATABASE_OPERATION", "token_address": "5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6", "signal_type": "SELL", "operation": "COMMIT", "success": true, "verification_passed": null, "error": null}
+2025-10-31 19:56:55.55
+c37f37d3
+User
+{"timestamp": "2025-10-31T11:56:55.554828", "event": "DATABASE_OPERATION", "token_address": "5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6", "signal_type": "SELL", "operation": "VERIFY", "success": true, "verification_passed": true, "error": null}
+2025-10-31 19:56:55.55
+c37f37d3
+User
+{"timestamp": "2025-10-31T11:56:55.555044", "token_address": "5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6", "token_name": "PEENK", "token_symbol": "PEENK", "signal_type": "SELL", "monitoring_session_id": "ed6e90cd-eee0-4fce-8546-c4158ab6971a", "payload": {"roi_pct": -2.2762718636814765, "price": 0.0001516, "market_cap": 151634}}
+2025-10-31 19:56:55.87
+c37f37d3
+User
+🔗 **Contract**: `5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6`
+2025-10-31 19:56:56.37
+c37f37d3
+User
+{"timestamp": "2025-10-31T11:56:56.373555", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **PEENK** (PEENK)\n📊 **Final ROI**: -2.3% (1.0x)\n🔻 **Reason**: AI Exit (100%): Loss protection - TP 1/3, prudent risk management. Current ROI: -2.3%\n⏱️ **Monitored**: 0.1 hours\n\n", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1497, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1761911816, "text": "🚨 SELL SIGNAL 🚨\n\n📉 PEENK (PEENK)\n📊 Final ROI: -2.3% (1.0x)\n🔻 Reason: AI Exit (100%): Loss protection - TP 1/3, prudent risk management. Current ROI: -2.3%\n⏱️ Monitored: 0.1 hours\n\n🔗 Contract: 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6\n📈 Final MC: $152K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 198, "length": 44, "type": "code"}]}}}
+2025-10-31 20:06:36.81
+c37f37d3
+User
+2025-10-31 12:06:36,814 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6
+2025-10-31 20:06:37.26
+c37f37d3
+User
+2025-10-31 12:06:37,264 - chart_analyzer - INFO - Retrieved price history for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6: 4 data points
+2025-10-31 20:06:37.30
+c37f37d3
+User
+2025-10-31 12:06:37,305 - market_validator - INFO - ✅ Market validation PASSED for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6
+2025-10-31 20:06:37.87
+c37f37d3
+User
+2025-10-31 12:06:37,879 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6
+2025-10-31 20:06:37.87
+c37f37d3
+User
+2025-10-31 12:06:37,879 - chart_analyzer - INFO - Using cached price history for 5fHrSV4uhSbLzRN5aRfu3q1HMPEJkJhb6GeNckcwVHa6
