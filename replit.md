@@ -50,6 +50,8 @@ The system processes tokens through a multi-stage pipeline:
 - **LP Lock Verification**: Enforces liquidity lock requirements.
 - **ATH Tracking & Anti-Dump System**: Tracks all-time high and triggers phased exits.
 - **Zombie Signal Prevention**: Ensures signals are only sent if fully trackable.
+- **Rug Pull Detection**: Real-time liquidity monitoring with 3-strike confirmation system.
+- **Division-by-Zero Protection**: Guards against zero-value comparisons in data verification (Oct 31, 2025 fix).
 
 ### Signal Generation
 - **V2 Conviction Scoring**: Additive system with measurable factors.
