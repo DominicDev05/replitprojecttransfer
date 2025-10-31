@@ -1,0 +1,346 @@
+"""
+Exit Score Composer
+
+Intelligent exit scoring system that combines:
+- Technical Analysis (trend, structure, momentum)
+- ML Risk Predictions
+- Memecoin Volatility Awareness
+- Chart-Aware HOLD Overrides
+
+Exit Score Scale:
+  +0.2 to +1.0 = STRONG HOLD (bullish signals)
+  -0.3 to +0.2 = RIDE VOLATILITY (normal memecoin noise - don't panic!)
+  -0.6 to -0.3 = CAUTION (partial exits allowed)
+  < -0.6 = SELL ALL (genuine dump detected)
+"""
+
+import logging
+from typing import Dict, Any, Optional
+from datetime import datetime
+from technical_context_service import technical_context_service
+from ml_risk_manager import MLRiskManager
+
+logger = logging.getLogger(__name__)
+
+
+class ExitScoreComposer:
+    """
+    Composes intelligent exit scores from multiple analysis sources
+    """
+    
+    def __init__(self):
+        """Initialize exit score composer"""
+        self.technical_service = technical_context_service
+        self.ml_manager = MLRiskManager()
+        
+        # Scoring weights (from architect's plan)
+        self.weights = {
+            'trend': 0.35,       # Trend structure (uptrend/downtrend)
+            'structure': 0.30,   # Support/resistance position
+            'momentum': 0.15,    # RSI and momentum indicators
+            'volatility': 0.05,  # Volatility normalization
+            'ml_risk': 0.15      # ML-predicted downside risk
+        }
+        
+        # Memecoin-aware thresholds
+        self.thresholds = {
+            'strong_hold': 0.2,      # > 0.2 = strong bullish signals
+            'ride_volatility': -0.3,  # -0.3 to +0.2 = normal memecoin noise
+            'caution': -0.6,         # -0.6 to -0.3 = allow partial exits
+            'sell_all': -0.6         # < -0.6 = immediate full exit
+        }
+        
+        # HOLD boost when at support in uptrend (prevents PEENK-style exits)
+        self.support_uptrend_boost = 0.6
+        
+    def calculate_exit_score(self, token_address: str, current_price: float,
+                            token_data: Dict[str, Any], tracking_state,
+                            technical_context: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Calculate comprehensive exit score with full transparency
+        
+        Returns:
+            {
+                'exit_score': float,  # -1 to +1 final score
+                'action': str,  # 'STRONG_HOLD', 'RIDE_VOLATILITY', 'CAUTION', 'SELL_ALL'
+                'component_scores': Dict,  # Breakdown of all components
+                'hold_boost_applied': bool,
+                'reasoning': List[str],  # Human-readable reasoning
+                'confidence': float  # 0-1 confidence in decision
+            }
+        """
+        try:
+            # 1. Get Technical Scores
+            tech_scores = self.technical_service.get_technical_scores(
+                token_address, 
+                current_price,
+                {'price_at_signal': tracking_state.entry_price}
+            )
+            
+            # 2. Get ML Risk Score
+            ml_score = self._get_ml_risk_score(token_data, tracking_state)
+            
+            # 3. Calculate Volatility Adjustment
+            volatility_score = self._calculate_volatility_score(
+                technical_context, tracking_state
+            )
+            
+            # 4. Compose weighted exit score
+            component_scores = {
+                'trend': tech_scores['trend_score'],
+                'structure': tech_scores['structure_score'],
+                'momentum': tech_scores['momentum_score'],
+                'volatility': volatility_score,
+                'ml_risk': ml_score
+            }
+            
+            # Calculate base score
+            exit_score = (
+                self.weights['trend'] * self._normalize_to_score(component_scores['trend']) +
+                self.weights['structure'] * component_scores['structure'] +
+                self.weights['momentum'] * self._normalize_to_score(component_scores['momentum']) +
+                self.weights['volatility'] * volatility_score +
+                self.weights['ml_risk'] * ml_score
+            )
+            
+            # 5. Apply HOLD boost if at support in uptrend
+            hold_boost_applied = False
+            if tech_scores['is_at_support_in_uptrend']:
+                logger.info(f"🛡️ CHART-AWARE HOLD BOOST: Price at support in uptrend - "
+                           f"adding +{self.support_uptrend_boost} to exit score")
+                exit_score += self.support_uptrend_boost
+                hold_boost_applied = True
+            
+            # Clamp to [-1, 1] range
+            exit_score = max(-1.0, min(1.0, exit_score))
+            
+            # 6. Determine action and reasoning
+            action, reasoning = self._determine_action(exit_score, tech_scores, component_scores)
+            
+            # 7. Calculate confidence
+            confidence = self._calculate_confidence(tech_scores, ml_score)
+            
+            result = {
+                'exit_score': exit_score,
+                'action': action,
+                'component_scores': component_scores,
+                'technical_scores': tech_scores,
+                'hold_boost_applied': hold_boost_applied,
+                'reasoning': reasoning,
+                'confidence': confidence,
+                'timestamp': datetime.now().isoformat()
+            }
+            
+            # Log detailed breakdown
+            self._log_exit_score_breakdown(result)
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error calculating exit score: {e}")
+            return self._get_fallback_exit_score()
+    
+    def _get_ml_risk_score(self, token_data: Dict[str, Any], tracking_state) -> float:
+        """
+        Get ML-predicted risk score normalized to -1 to +1
+        
+        Returns:
+            -1 = high predicted downside (bearish)
+            0 = neutral
+            +1 = low predicted downside (bullish)
+        """
+        try:
+            # Extract features for ML model
+            features = self._extract_ml_features(token_data, tracking_state)
+            
+            # Try to get ML prediction (if models are trained)
+            if self.ml_manager.risk_classifier and self.ml_manager.performance_predictor:
+                # Predict downside probability
+                downside_prob = self.ml_manager.predict_risk(features)
+                
+                # Convert to score: high downside prob = negative score
+                # downside_prob is 0-1, convert to -1 to +1
+                ml_score = 1.0 - 2.0 * downside_prob
+                
+                logger.debug(f"📊 ML Risk: downside_prob={downside_prob:.2f}, ml_score={ml_score:.2f}")
+                return ml_score
+            else:
+                # Fallback: use simple heuristics
+                return self._fallback_ml_score(token_data, tracking_state)
+                
+        except Exception as e:
+            logger.warning(f"ML risk prediction failed: {e}, using fallback")
+            return self._fallback_ml_score(token_data, tracking_state)
+    
+    def _extract_ml_features(self, token_data: Dict[str, Any], tracking_state) -> Dict[str, Any]:
+        """Extract features for ML model"""
+        return {
+            'current_roi': tracking_state.current_roi_pct,
+            'max_roi': tracking_state.max_roi_pct,
+            'time_in_trade': (datetime.now().timestamp() - tracking_state.entry_time) / 3600,
+            'market_cap': token_data.get('market_cap', 0),
+            'liquidity': token_data.get('liquidity', 0),
+            'volume_24h': token_data.get('volume_24h', 0),
+            'social_score': token_data.get('social_score', 0),
+            'liquidity_ratio': token_data.get('liquidity', 0) / max(token_data.get('market_cap', 1), 1)
+        }
+    
+    def _fallback_ml_score(self, token_data: Dict[str, Any], tracking_state) -> float:
+        """
+        Fallback ML score based on simple heuristics when ML models unavailable
+        """
+        # Simple heuristic: good liquidity ratio = lower risk
+        liquidity = token_data.get('liquidity', 0)
+        market_cap = token_data.get('market_cap', 1)
+        liquidity_ratio = liquidity / max(market_cap, 1)
+        
+        # High liquidity ratio (>30%) = bullish (low risk)
+        if liquidity_ratio > 0.3:
+            return 0.3
+        # Medium liquidity ratio (10-30%) = neutral
+        elif liquidity_ratio > 0.1:
+            return 0.0
+        # Low liquidity ratio (<10%) = bearish (high risk)
+        else:
+            return -0.3
+    
+    def _calculate_volatility_score(self, technical_context: Dict[str, Any], 
+                                   tracking_state) -> float:
+        """
+        Calculate volatility normalization score
+        
+        Memecoin-aware: ±20% ROI swings are NORMAL - don't treat them as danger
+        """
+        current_roi = tracking_state.current_roi_pct
+        roi_velocity_5min = technical_context.get('roi_velocity_5min', 0)
+        volatility_regime = technical_context.get('volatility_regime', 'normal')
+        
+        # For memecoins, volatility within ±20% is normal noise
+        if abs(current_roi) < 20:
+            # Low volatility = slight positive bias (don't exit on noise)
+            if volatility_regime == 'low':
+                return 0.1
+            else:
+                return 0.0
+        
+        # High volatility (±20-50%) but not catastrophic
+        elif abs(current_roi) < 50:
+            # If ROI velocity is slowing, that's slightly bullish
+            if abs(roi_velocity_5min) < 10:
+                return 0.0
+            else:
+                return -0.1
+        
+        # Extreme volatility (>50%)
+        else:
+            # Very bearish
+            return -0.2
+    
+    def _normalize_to_score(self, value: float) -> float:
+        """
+        Normalize 0-1 values to -1 to +1 score range
+        (0 = bearish, 0.5 = neutral, 1 = bullish)
+        """
+        return (value - 0.5) * 2.0
+    
+    def _determine_action(self, exit_score: float, tech_scores: Dict[str, Any],
+                         component_scores: Dict[str, Any]) -> tuple:
+        """
+        Determine action and reasoning based on exit score
+        """
+        reasoning = []
+        
+        # Analyze components
+        if component_scores['trend'] > 0.7:
+            reasoning.append(f"Strong uptrend detected (score: {component_scores['trend']:.2f})")
+        elif component_scores['trend'] < 0.3:
+            reasoning.append(f"Downtrend detected (score: {component_scores['trend']:.2f})")
+        
+        if tech_scores['is_at_support_in_uptrend']:
+            reasoning.append(f"Price at support level in uptrend - HOLD signal")
+        
+        if component_scores['structure'] > 0.5:
+            reasoning.append(f"Bullish price structure (score: {component_scores['structure']:.2f})")
+        elif component_scores['structure'] < -0.3:
+            reasoning.append(f"Bearish price structure - breaking support")
+        
+        if component_scores['momentum'] > 0.7:
+            reasoning.append(f"Strong bullish momentum")
+        elif component_scores['momentum'] < 0.3:
+            reasoning.append(f"Weak momentum")
+        
+        # Determine action
+        if exit_score >= self.thresholds['strong_hold']:
+            action = 'STRONG_HOLD'
+            reasoning.append(f"Exit score {exit_score:.2f} indicates strong bullish conditions")
+        elif exit_score >= self.thresholds['ride_volatility']:
+            action = 'RIDE_VOLATILITY'
+            reasoning.append(f"Exit score {exit_score:.2f} - within normal memecoin volatility range")
+        elif exit_score >= self.thresholds['caution']:
+            action = 'CAUTION'
+            reasoning.append(f"Exit score {exit_score:.2f} - partial exits may be prudent")
+        else:
+            action = 'SELL_ALL'
+            reasoning.append(f"Exit score {exit_score:.2f} indicates severe bearish conditions - SELL ALL")
+        
+        return action, reasoning
+    
+    def _calculate_confidence(self, tech_scores: Dict[str, Any], ml_score: float) -> float:
+        """
+        Calculate confidence in the exit decision
+        """
+        # Higher confidence when:
+        # 1. Technical data quality is good
+        # 2. All components agree (trending in same direction)
+        # 3. Strong support/resistance levels detected
+        
+        data_quality = tech_scores.get('data_quality', 'low')
+        
+        if data_quality == 'high':
+            base_confidence = 0.8
+        elif data_quality == 'medium':
+            base_confidence = 0.6
+        else:
+            base_confidence = 0.4
+        
+        # Boost confidence if at support in uptrend (clear signal)
+        if tech_scores.get('is_at_support_in_uptrend'):
+            base_confidence = min(1.0, base_confidence + 0.2)
+        
+        return base_confidence
+    
+    def _log_exit_score_breakdown(self, result: Dict[str, Any]):
+        """Log detailed breakdown of exit score for debugging"""
+        logger.info(f"📊 EXIT SCORE BREAKDOWN:")
+        logger.info(f"   Final Score: {result['exit_score']:.3f} → Action: {result['action']}")
+        logger.info(f"   Components:")
+        for component, score in result['component_scores'].items():
+            weight = self.weights.get(component, 0)
+            logger.info(f"      {component}: {score:.3f} (weight: {weight:.2f})")
+        logger.info(f"   HOLD Boost: {'+' if result['hold_boost_applied'] else 'NOT '}applied")
+        logger.info(f"   Confidence: {result['confidence']:.2f}")
+        logger.info(f"   Reasoning: {'; '.join(result['reasoning'])}")
+    
+    def _get_fallback_exit_score(self) -> Dict[str, Any]:
+        """Fallback when exit score calculation fails"""
+        logger.warning("⚠️ Using fallback exit score")
+        return {
+            'exit_score': 0.0,
+            'action': 'RIDE_VOLATILITY',
+            'component_scores': {
+                'trend': 0.5,
+                'structure': 0.0,
+                'momentum': 0.5,
+                'volatility': 0.0,
+                'ml_risk': 0.0
+            },
+            'technical_scores': {},
+            'hold_boost_applied': False,
+            'reasoning': ['Fallback: insufficient data for exit scoring'],
+            'confidence': 0.3,
+            'timestamp': datetime.now().isoformat()
+        }
+
+
+# Global singleton instance
+exit_score_composer = ExitScoreComposer()
