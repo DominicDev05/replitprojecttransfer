@@ -4,6 +4,18 @@
 The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot focused on the memecoin market. Its primary goal is to achieve positive ROI with high upside potential while minimizing significant losses. The system uses AI learning, historical pattern analysis, and advanced filtering to provide reliable trading signals, aiming for sustainable performance and risk mitigation through data-driven optimization.
 
 ## Recent Changes
+**Oct 31, 2025 - 5-Stage Intelligent Profit-Taking System**
+- Implemented architect-designed profit-taking blueprint for capturing gains at market peaks
+- Stage 1: Historical Learning Analyzer - queries 1,600+ exits for recovery rates, drawdowns, missed upside
+- Stage 2: Dump Depth Predictor - classifies dumps as MINOR (0-15%), MEDIUM (15-35%), SEVERE (>35%)
+- Stage 3: Recovery Potential Scorer - predicts rebound likelihood using 10 technical factors
+- Stage 4: Tiered Exit Allocation Curve - maps dump/recovery predictions to 15-85% exit ranges
+- Stage 5: Decision Evidence Logging - full traceability for continuous learning
+- Added EXIT_SCORE_MARGIN = 0.15 (exit must score significantly higher than hold)
+- Exit percentages now determined by chart analysis + historical patterns, NOT fixed ROI thresholds
+- New modules: exit_learning_analyzer.py, dump_depth_predictor.py, recovery_potential_scorer.py
+- Files refactored: ai_exit_decision_engine.py (complete profit-taking overhaul)
+
 **Oct 31, 2025 - Exit Signal Classification Fix**
 - Fixed critical bug where all exit signals were classified as "SELL" regardless of profitability
 - Profitable exits (ROI > 0) now correctly classified as "TAKE_PROFIT"
@@ -71,7 +83,29 @@ The system processes tokens through a multi-stage pipeline:
 - **4-Tier Take-Profit System**: TP_1, TP_2, TP_3, TP_4 with monitoring stopping after 3 TPs or 1 SELL signal.
 
 ### Intelligent AI Exit System
-- **Pattern Learning**: Learns from 1,600+ historical exit decisions.
+- **5-Stage Profit-Taking Pipeline**: Takes profits at market peaks using chart analysis + historical learning
+  - **Stage 1: Historical Learning** - Queries 1,600+ past exits to find similar patterns
+    - Returns recovery rates, average drawdowns, missed upside statistics
+    - Learns from exit_outcome_tracker, passive_learning_tracker, and ExitChartPatterns DB
+    - Identifies if past similar exits were too early/late
+  - **Stage 2: Dump Depth Prediction** - Classifies expected dump severity
+    - Analyzes 7 factors: MTF reversal, ROI velocity, ATH dump, liquidity, sector correlation, reversal risk, historical patterns
+    - Returns MINOR (0-15%), MEDIUM (15-35%), or SEVERE (>35%) dump classification
+    - Confidence-weighted prediction with factor breakdown
+  - **Stage 3: Recovery Potential Scoring** - Predicts rebound likelihood
+    - Uses 10 factors: support proximity, momentum, trend, velocity, liquidity, volume, historical recovery rate, timeframe analysis, time in trade, market correlation
+    - Returns 0-1 score for recovery probability
+    - HIGH (>0.7), MODERATE (0.5-0.7), LOW (0.3-0.5), VERY_LOW (<0.3)
+  - **Stage 4: Tiered Exit Allocation Curve** - Maps predictions to exit %
+    - High recovery + minor dump → 15-25% exit (keep most position)
+    - Balanced signals → 40-60% exit (take some profit)
+    - Severe dump + low recovery → 85% exit (protect capital)
+    - NO fixed ROI thresholds - decisions based on market conditions
+  - **Stage 5: Decision Evidence Logging** - Full traceability for learning
+    - Logs market state, dump predictions, recovery scores, historical cohort matches
+    - Enables passive learning to improve exit timing over time
+- **EXIT_SCORE_MARGIN = 0.15**: Exit action must score 0.15+ higher than hold (ensures bearish dominance before exiting)
+- **NO Minimum Holding Time**: Allows emergency exits when tokens dump anytime
 - **Continuation vs Exhaustion Scoring**: Dynamic scoring based on market conditions, not hardcoded ROI thresholds.
 - **Passive Learning Integration**: Loads post-exit outcomes to determine if past exits were too early/late, feeding into future decisions.
 - **Adaptive Check Intervals**: Fast 15min checks for first 6 hours or active tokens, slower 30-60min for stabilized tokens.
@@ -79,7 +113,7 @@ The system processes tokens through a multi-stage pipeline:
 - **Reversal Detection**: Multi-timeframe reversal analysis across 5m/15m/1h windows.
 - **Chart Analysis Integration**: Uses support/resistance, trend, and momentum.
 - **ROI Velocity Tracking**: Monitors profit rate changes across multiple time windows.
-- **Risk-Adjusted Position Sizing**: Dynamically adjusts exit percentages (15-85%) based on volatility, liquidity, ROI velocity, momentum, and resistance levels.
+- **Risk-Adjusted Position Sizing**: Dynamically adjusts exit percentages (15-85%) based on dump predictions and recovery potential.
 - **Passive Learning Tracker**: Tracks tokens after exit for up to 7 days with resilient delisting detection.
 - **Market Correlation Detection**: Detects sector-wide dumps to boost exit urgency.
 

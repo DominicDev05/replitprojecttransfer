@@ -13,8 +13,30 @@ from datetime import datetime
 from market_correlation_detector import market_correlation_detector
 from exit_outcome_tracker import exit_outcome_tracker
 from candlestick_pattern_detector import candlestick_detector
+from exit_learning_analyzer import exit_learning_analyzer
+from dump_depth_predictor import dump_depth_predictor, DumpSeverity
+from recovery_potential_scorer import recovery_potential_scorer
 
 logger = logging.getLogger(__name__)
+
+@dataclass
+class DecisionEvidence:
+    """Evidence and reasoning behind exit decision for traceability and learning"""
+    # Market State Classification
+    market_state: str  # 'healthy_correction', 'exhaustion_top', 'rug_pull', etc.
+    dump_severity: str  # 'minor', 'medium', 'severe'
+    expected_dump_pct: float
+    recovery_potential: float  # 0-1
+    
+    # Historical Learning
+    historical_cohort_size: int
+    historical_recovery_rate: float
+    historical_avg_drawdown: float
+    historical_missed_upside: float
+    
+    # Decision Factors
+    primary_factors: List[str]  # Top factors that influenced decision
+    confidence_breakdown: Dict[str, float]  # Confidence from each component
 
 @dataclass
 class ExitDecision:
@@ -28,6 +50,7 @@ class ExitDecision:
     potential_upside: float
     decision_timestamp: float
     pattern_analysis: Optional[Dict[str, Any]] = None  # Chart pattern analysis for database persistence
+    decision_evidence: Optional[DecisionEvidence] = None  # NEW: Full decision evidence for learning
     
 class TechnicalContextAggregator:
     """Aggregates technical indicators and market context"""
@@ -353,6 +376,11 @@ class TechnicalContextAggregator:
 class AIExitDecisionEngine:
     """Main AI decision engine for exit strategies"""
     
+    # 🎯 EXIT DECISION THRESHOLD: Ensures exits only happen when bearish signals dominate
+    # Exit action must score 0.15+ higher than hold to prevent premature exits
+    # This means we're significantly more bearish than bullish before exiting
+    EXIT_SCORE_MARGIN = 0.15
+    
     def __init__(self):
         self.logger = logger
         self.context_aggregator = TechnicalContextAggregator()
@@ -367,6 +395,7 @@ class AIExitDecisionEngine:
         self._determine_ai_mode()
         
         logger.info(f"🧠 AI Exit Decision Engine: {len(self.passive_learning_outcomes)} post-exit learning outcomes loaded")
+        logger.info(f"🎯 EXIT_SCORE_MARGIN: {self.EXIT_SCORE_MARGIN} (exit must score {self.EXIT_SCORE_MARGIN} higher than hold)")
         
     def make_exit_decision(self, token_data: Dict[str, Any], tracking_state) -> ExitDecision:
         """Make intelligent exit decision based on current context"""
@@ -433,6 +462,28 @@ class AIExitDecisionEngine:
             # Select best action
             best_action = self._select_best_action(potential_actions, context)
             
+            # Create DecisionEvidence if available from decision process
+            decision_evidence = None
+            if '_decision_evidence' in context:
+                evidence_data = context['_decision_evidence']
+                historical_profile = evidence_data.get('historical_profile')
+                
+                decision_evidence = DecisionEvidence(
+                    market_state=self._classify_market_state(context),
+                    dump_severity=evidence_data.get('dump_severity', 'unknown'),
+                    expected_dump_pct=evidence_data.get('expected_dump_pct', 0),
+                    recovery_potential=evidence_data.get('recovery_potential', 0.5),
+                    historical_cohort_size=historical_profile.cohort_size if historical_profile else 0,
+                    historical_recovery_rate=historical_profile.recovery_rate if historical_profile else 0.5,
+                    historical_avg_drawdown=historical_profile.average_drawdown if historical_profile else 0,
+                    historical_missed_upside=historical_profile.missed_upside_avg if historical_profile else 0,
+                    primary_factors=evidence_data.get('dump_details', {}).get('factors', {}).keys() if evidence_data.get('dump_details') else [],
+                    confidence_breakdown={
+                        'dump_prediction': evidence_data.get('dump_confidence', 0.5),
+                        'historical_match': historical_profile.confidence if historical_profile else 0
+                    }
+                )
+            
             # Create decision
             decision = ExitDecision(
                 action_type=best_action['type'],
@@ -443,7 +494,8 @@ class AIExitDecisionEngine:
                 technical_context=context,
                 risk_assessment=best_action['risk_assessment'],
                 potential_upside=best_action['upside_potential'],
-                decision_timestamp=time.time()
+                decision_timestamp=time.time(),
+                decision_evidence=decision_evidence  # NEW: Include full evidence trail
             )
             
             # Log decision for learning
@@ -1082,9 +1134,34 @@ class AIExitDecisionEngine:
         return max(0, min(1, score))
     
     def _select_best_action(self, actions: List[Dict[str, Any]], context: Dict[str, Any]) -> Dict[str, Any]:
-        """Select the best action from evaluated options using AI learning"""
-        # Find action with highest score
-        best_action = max(actions, key=lambda x: x['score'])
+        """Select the best action from evaluated options using AI learning + exit threshold"""
+        # Find hold and exit actions
+        hold_action = next((a for a in actions if a['type'] == 'hold'), None)
+        exit_actions = [a for a in actions if a['type'] in ['partial', 'full']]
+        
+        if not hold_action:
+            # Fallback: if no hold action found, use old logic
+            best_action = max(actions, key=lambda x: x['score'])
+        else:
+            hold_score = hold_action['score']
+            
+            # 🎯 EXIT THRESHOLD: Exit action must score significantly higher than hold
+            # This prevents premature exits when scores are close (e.g., 0.51 vs 0.49)
+            valid_exits = [
+                a for a in exit_actions 
+                if a['score'] > (hold_score + self.EXIT_SCORE_MARGIN)
+            ]
+            
+            if valid_exits:
+                # Choose highest scoring exit that meets threshold
+                best_action = max(valid_exits, key=lambda x: x['score'])
+                logger.info(f"🎯 EXIT THRESHOLD PASSED: {best_action['type']} score {best_action['score']:.3f} > hold {hold_score:.3f} + margin {self.EXIT_SCORE_MARGIN}")
+            else:
+                # No exit meets threshold - default to hold
+                best_action = hold_action
+                best_exit_score = max([a['score'] for a in exit_actions]) if exit_actions else 0
+                score_gap = best_exit_score - hold_score if exit_actions else 0
+                logger.info(f"🛡️ EXIT THRESHOLD NOT MET: Best exit score {best_exit_score:.3f} vs hold {hold_score:.3f} (gap: {score_gap:.3f}, need: {self.EXIT_SCORE_MARGIN})")
         
         # Add learning from similar historical situations
         historical_context = self._get_similar_historical_contexts(context)
@@ -1094,147 +1171,103 @@ class AIExitDecisionEngine:
         return best_action
     
     def _calculate_optimal_partial_percent(self, context: Dict[str, Any]) -> float:
-        """Calculate POSITION-AWARE optimal percentage for 3-TP strategy"""
-        current_roi = context.get('current_roi', 0)
-        reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
-        momentum = context.get('momentum_score', 0.5)
-        volatility = context.get('volatility_regime', 'low')
-        resistance = context.get('resistance_proximity', 'clear')
-        time_hours = context.get('time_in_trade_hours', 0)
-        
-        # 🎯 NEW: TP Position Awareness
-        tp_signals_sent = context.get('tp_signals_sent', 0)
-        remaining_slots = context.get('remaining_tp_slots', 3)
+        """
+        Calculate optimal exit percentage using tiered allocation curve
+        Integrates: dump depth prediction + recovery potential + historical learning
+        """
+        # 🚨 EMERGENCY OVERRIDE: Liquidity removal / rug pull
+        current_liquidity = context.get('current_liquidity', 0)
+        if current_liquidity == 0:
+            logger.error("🚨 RUG PULL: Liquidity removed, forcing 100% exit")
+            return 100.0
         
         # 🚨 ATH DUMP OVERRIDE - Immediate aggressive exit on severe dumps
         is_dumping_from_ath = context.get('is_dumping_from_ath', False)
         dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
         
-        if is_dumping_from_ath:
-            # Severe ATH dump detected - override with large exit percentage
-            if dump_from_ath_pct > 25:
-                # Critical dump (>25%) - exit 80-100% immediately
-                return 85.0
-            elif dump_from_ath_pct > 20:
-                # Major dump (>20%) - exit 65-80%
-                return 70.0
-            else:
-                # Significant dump (>15%) - exit 50-65%
-                return 55.0
+        if is_dumping_from_ath and dump_from_ath_pct > 25:
+            # Critical ATH dump (>25%) - override with large exit
+            logger.warning(f"🚨 CRITICAL ATH DUMP: {dump_from_ath_pct:.1f}% - forcing 85% exit")
+            return 85.0
         
-        # 🎯 POSITION-AWARE BASE PERCENTAGE (Progressive Strategy)
-        if tp_signals_sent == 0:
-            # TP 1/3: SECURE EARLY PROFITS (Conservative)
-            # Goal: Lock in gains, prevent total loss
-            if current_roi > 100:
-                base_percent = 25.0  # Take 25% on huge gains
-            elif current_roi > 50:
-                base_percent = 20.0  # Take 20% on good gains
-            else:
-                base_percent = 15.0  # Take 15% on modest gains
-                
-        elif tp_signals_sent == 1:
-            # TP 2/3: CAPTURE MOMENTUM (Moderate)
-            # Goal: Take advantage of strong runs
-            if current_roi > 150:
-                base_percent = 50.0  # Take 50% on massive gains
-            elif current_roi > 100:
-                base_percent = 40.0  # Take 40% on large gains
-            elif current_roi > 50:
-                base_percent = 30.0  # Take 30% on good gains
-            else:
-                base_percent = 25.0  # Take 25% minimum
-                
-        else:  # tp_signals_sent == 2 (Final TP)
-            # TP 3/3: MAXIMIZE PEAK CAPTURE (Aggressive)
-            # Goal: Take most profit at top, suggest moon bag if warranted
-            if dump_from_ath_pct > 10:
-                # Dumping - take more
+        # === STAGE 1: Query Historical Learning ===
+        historical_profile = exit_learning_analyzer.find_similar_exits(context)
+        
+        # === STAGE 2: Predict Dump Depth ===
+        dump_severity, dump_confidence, dump_details = dump_depth_predictor.predict_dump_depth(
+            context, historical_profile
+        )
+        expected_dump_pct = dump_details.get('expected_dump_pct', 25.0)
+        
+        # === STAGE 3: Score Recovery Potential ===
+        recovery_potential = recovery_potential_scorer.score_recovery_potential(
+            context, historical_profile
+        )
+        
+        # === STAGE 4: Tiered Exit Allocation Curve ===
+        # Map (dump_severity, recovery_potential) → exit percentage
+        
+        if dump_severity == DumpSeverity.SEVERE:
+            # SEVERE dump expected (>35%)
+            if recovery_potential < 0.3:
+                # Severe dump + low recovery = FULL EXIT
+                base_percent = 85.0
+                logger.warning(f"🔴 SEVERE DUMP + LOW RECOVERY: {expected_dump_pct:.0f}% dump expected, {recovery_potential:.0%} recovery - exiting {base_percent:.0f}%")
+            elif recovery_potential < 0.5:
+                # Severe dump + moderate recovery = LARGE EXIT
                 base_percent = 70.0
-            elif current_roi > 200:
-                base_percent = 65.0  # Big exit at peaks
-            elif current_roi > 100:
-                base_percent = 55.0  # Moderate exit
-            elif current_roi > 50:
-                base_percent = 45.0  # Conservative exit
+                logger.warning(f"🟠 SEVERE DUMP + MODERATE RECOVERY: {expected_dump_pct:.0f}% dump expected - exiting {base_percent:.0f}%")
             else:
-                base_percent = 40.0  # Minimum final exit
+                # Severe dump + high recovery = SIGNIFICANT EXIT
+                base_percent = 55.0
+                logger.info(f"🟡 SEVERE DUMP + HIGH RECOVERY: {expected_dump_pct:.0f}% dump expected but recovery likely - exiting {base_percent:.0f}%")
         
-        # Risk-based adjustments (Improvement #3: Risk-Adjusted Position Sizing)
-        if reversal_risk == 'high':
-            base_percent += 20  # Get out faster
-        elif reversal_risk == 'moderate':
-            base_percent += 10
-        elif reversal_risk == 'low':
-            base_percent -= 5   # Hold more
-            
-        # 🛡️ FIX: Enhanced momentum-based adjustments
-        # Strong momentum (high upside) = REDUCE exit percentage (keep more for gains)
-        # Weak momentum (low upside) = INCREASE exit percentage (protect profits)
-        if momentum > 0.9:      # Exceptional momentum - massive upside potential
-            base_percent -= 25  # Hold much more, this could run
-        elif momentum > 0.8:    # Very strong momentum
-            base_percent -= 20  # Hold more, ride the wave
-        elif momentum > 0.6:    # Good momentum
-            base_percent -= 15  # Still bullish, hold more
-        elif momentum > 0.4:    # Moderate momentum
-            base_percent -= 5   # Slight reduction
-        elif momentum < 0.3:    # Weak momentum - limited upside
-            base_percent += 20  # Exit more aggressively
-        elif momentum < 0.4:    # Below average momentum
-            base_percent += 10  # Exit more
-            
-        # Volatility adjustments (Improvement #3)
-        if volatility == 'high':
-            base_percent += 15  # More volatile = take more profits
-        elif volatility == 'low':
-            base_percent -= 5   # Stable = hold more
-            
-        # Resistance adjustments
-        if resistance == 'major_resistance':
-            base_percent += 15  # Big resistance ahead
-        elif resistance == 'significant_resistance':
-            base_percent += 10
+        elif dump_severity == DumpSeverity.MEDIUM:
+            # MEDIUM dump expected (15-35%)
+            if recovery_potential < 0.3:
+                # Medium dump + low recovery = LARGE EXIT
+                base_percent = 60.0
+                logger.info(f"🟠 MEDIUM DUMP + LOW RECOVERY: {expected_dump_pct:.0f}% dump expected - exiting {base_percent:.0f}%")
+            elif recovery_potential < 0.5:
+                # Medium dump + moderate recovery = MODERATE EXIT
+                base_percent = 45.0
+                logger.info(f"🟡 MEDIUM DUMP + MODERATE RECOVERY: {expected_dump_pct:.0f}% dump expected - exiting {base_percent:.0f}%")
+            else:
+                # Medium dump + high recovery = BALANCED EXIT
+                base_percent = 30.0
+                logger.info(f"🟢 MEDIUM DUMP + HIGH RECOVERY: {expected_dump_pct:.0f}% dump expected but strong recovery - exiting {base_percent:.0f}%")
         
-        # Liquidity health adjustments (Improvement #3)
-        liquidity_health = context.get('liquidity_health', 'unknown')
-        if liquidity_health == 'poor':
-            base_percent += 10  # Poor liquidity = exit more
-        elif liquidity_health == 'fair':
-            base_percent += 5
-        elif liquidity_health == 'excellent':
-            base_percent -= 5   # Great liquidity = can hold more
+        else:  # DumpSeverity.MINOR
+            # MINOR dump expected (0-15%)
+            if recovery_potential < 0.3:
+                # Minor dump + low recovery = MODERATE EXIT
+                base_percent = 40.0
+                logger.info(f"🟡 MINOR DUMP + LOW RECOVERY: {expected_dump_pct:.0f}% dip expected - exiting {base_percent:.0f}%")
+            elif recovery_potential < 0.5:
+                # Minor dump + moderate recovery = SMALL EXIT
+                base_percent = 25.0
+                logger.info(f"🟢 MINOR DUMP + MODERATE RECOVERY: {expected_dump_pct:.0f}% dip expected - exiting {base_percent:.0f}%")
+            else:
+                # Minor dump + high recovery = MINIMAL EXIT
+                base_percent = 15.0
+                logger.info(f"🟢 MINOR DUMP + HIGH RECOVERY: {expected_dump_pct:.0f}% dip expected, strong recovery likely - exiting {base_percent:.0f}%")
         
-        # ROI Velocity adjustments (Improvement #3)
-        roi_velocity_5min = context.get('roi_velocity_5min')
-        if roi_velocity_5min is not None:
-            if roi_velocity_5min < -10:  # Rapid decline
-                base_percent += 20  # Exit aggressively
-            elif roi_velocity_5min < 0:  # Declining
-                base_percent += 10
-            elif roi_velocity_5min > 10:  # Rapid growth
-                base_percent -= 10  # Hold more, ride the wave
-            
-        # Time-based adjustments (opportunity cost)
-        if time_hours > 48:     # Been in trade too long
-            base_percent += 10
-        elif time_hours > 24:
-            base_percent += 5
-            
-        # 🎯 ENFORCE TP POSITION-SPECIFIC RANGES (Critical for 3-TP strategy)
-        if tp_signals_sent == 0:
-            # TP 1/3: MUST stay in 15-25% range
-            final_percent = max(15, min(25, base_percent))
-        elif tp_signals_sent == 1:
-            # TP 2/3: MUST stay in 30-50% range  
-            final_percent = max(30, min(50, base_percent))
-        elif tp_signals_sent == 2:
-            # TP 3/3: MUST stay in 40-70% range (higher for final exit)
-            final_percent = max(40, min(70, base_percent))
-        else:
-            # Fallback for safety (shouldn't hit this)
-            final_percent = max(10, min(85, base_percent))
-            
+        # === STAGE 5: Store Decision Evidence ===
+        # Cache evidence for DecisionEvidence creation
+        context['_decision_evidence'] = {
+            'dump_severity': dump_severity.value,
+            'expected_dump_pct': expected_dump_pct,
+            'recovery_potential': recovery_potential,
+            'dump_confidence': dump_confidence,
+            'historical_profile': historical_profile,
+            'dump_details': dump_details
+        }
+        
+        # Final bounds: Ensure exit percentage stays in reasonable range
+        final_percent = max(15.0, min(85.0, base_percent))
+        
+        logger.info(f"🎯 FINAL EXIT PERCENTAGE: {final_percent:.0f}% (tiered allocation curve)")
+        
         return final_percent
     
     def _generate_hold_reasoning(self, context: Dict[str, Any]) -> str:
@@ -1375,6 +1408,40 @@ class AIExitDecisionEngine:
             'upside_risk': momentum > 0.7,
             'downside_protection': True
         }
+    
+    def _classify_market_state(self, context: Dict[str, Any]) -> str:
+        """Classify current market state for decision evidence"""
+        # Check for rug pull
+        if context.get('current_liquidity', 0) == 0:
+            return 'rug_pull'
+        
+        # Check for ATH dump
+        if context.get('is_dumping_from_ath', False):
+            dump_pct = context.get('dump_from_ath_pct', 0)
+            if dump_pct > 25:
+                return 'severe_ath_dump'
+            elif dump_pct > 15:
+                return 'ath_correction'
+        
+        # Check reversal risk
+        reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
+        mtf_reversal = context.get('multi_timeframe_reversal', {})
+        
+        if reversal_risk == 'high' and mtf_reversal.get('reversal_confirmed', False):
+            return 'exhaustion_top'
+        elif reversal_risk == 'moderate':
+            return 'moderate_correction'
+        
+        # Check momentum
+        momentum = context.get('momentum_score', 0.5)
+        trend_strength = context.get('trend_strength', 0.5)
+        
+        if momentum > 0.7 and trend_strength > 0.6:
+            return 'strong_uptrend'
+        elif momentum > 0.5:
+            return 'healthy_correction'
+        else:
+            return 'weakening_trend'
     
     def _create_hold_decision(self, reasoning: str, pattern_analysis: Optional[Dict[str, Any]] = None) -> ExitDecision:
         """Create default hold decision"""
