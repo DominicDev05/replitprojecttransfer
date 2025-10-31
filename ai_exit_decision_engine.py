@@ -1409,6 +1409,17 @@ class AIExitDecisionEngine:
             'downside_protection': True
         }
     
+    def _classify_recovery(self, recovery_score: float) -> str:
+        """Classify recovery potential score into categories"""
+        if recovery_score >= 0.7:
+            return 'HIGH'
+        elif recovery_score >= 0.5:
+            return 'MODERATE'
+        elif recovery_score >= 0.3:
+            return 'LOW'
+        else:
+            return 'VERY_LOW'
+    
     def _classify_market_state(self, context: Dict[str, Any]) -> str:
         """Classify current market state for decision evidence"""
         # Check for rug pull
@@ -1796,7 +1807,8 @@ class AIExitDecisionEngine:
                                      exit_signal_id: int,
                                      exit_type: str,
                                      roi_at_exit: float,
-                                     db_session) -> bool:
+                                     db_session,
+                                     decision_evidence: Optional['DecisionEvidence'] = None) -> bool:
         """
         Save exit chart patterns to database for AI learning
         
@@ -1874,7 +1886,21 @@ class AIExitDecisionEngine:
                 # AI exit reasoning
                 ai_exit_reasoning=pattern_analysis.get('ai_reasoning', 'Pattern-based exit decision')[:500],
                 ai_exit_confidence=pattern_analysis.get('exit_urgency_score', 0.5),
-                percent_exited=pattern_analysis.get('percent_exited', 100.0)
+                percent_exited=pattern_analysis.get('percent_exited', 100.0),
+                
+                # 🎯 NEW: 5-Stage Intelligent Profit-Taking Data
+                market_state=decision_evidence.market_state if decision_evidence else None,
+                dump_severity=decision_evidence.dump_severity if decision_evidence else None,
+                expected_dump_pct=decision_evidence.expected_dump_pct if decision_evidence else None,
+                dump_prediction_confidence=decision_evidence.confidence_breakdown.get('dump_prediction') if decision_evidence and decision_evidence.confidence_breakdown else None,
+                recovery_potential=decision_evidence.recovery_potential if decision_evidence else None,
+                recovery_classification=self._classify_recovery(decision_evidence.recovery_potential) if decision_evidence else None,
+                historical_cohort_size=decision_evidence.historical_cohort_size if decision_evidence else None,
+                historical_recovery_rate=decision_evidence.historical_recovery_rate if decision_evidence else None,
+                historical_avg_drawdown=decision_evidence.historical_avg_drawdown if decision_evidence else None,
+                historical_missed_upside=decision_evidence.historical_missed_upside if decision_evidence else None,
+                historical_match_confidence=decision_evidence.confidence_breakdown.get('historical_match') if decision_evidence and decision_evidence.confidence_breakdown else None,
+                decision_primary_factors=json.dumps(list(decision_evidence.primary_factors)) if decision_evidence and decision_evidence.primary_factors else None
             )
             
             db_session.add(exit_pattern)

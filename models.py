@@ -606,6 +606,29 @@ class ExitChartPatterns(db.Model):
     # Pattern effectiveness
     pattern_predicted_correctly = db.Column(db.Boolean)  # Did pattern signal lead to correct outcome?
     
+    # 🎯 NEW: 5-Stage Intelligent Profit-Taking Data (Oct 31, 2025)
+    # Stage 1: Market State Classification
+    market_state = db.Column(db.String(50))  # exhaustion_top, healthy_correction, strong_uptrend, etc.
+    
+    # Stage 2: Dump Depth Prediction
+    dump_severity = db.Column(db.String(20))  # MINOR, MEDIUM, SEVERE
+    expected_dump_pct = db.Column(db.Float)  # Predicted dump percentage
+    dump_prediction_confidence = db.Column(db.Float)  # 0-1 confidence score
+    
+    # Stage 3: Recovery Potential Scoring
+    recovery_potential = db.Column(db.Float)  # 0-1 score for rebound likelihood
+    recovery_classification = db.Column(db.String(20))  # HIGH, MODERATE, LOW, VERY_LOW
+    
+    # Stage 4: Historical Learning Data
+    historical_cohort_size = db.Column(db.Integer)  # Number of similar past patterns
+    historical_recovery_rate = db.Column(db.Float)  # % of similar patterns that recovered
+    historical_avg_drawdown = db.Column(db.Float)  # Average drawdown from similar patterns
+    historical_missed_upside = db.Column(db.Float)  # Average missed gains from similar patterns
+    historical_match_confidence = db.Column(db.Float)  # Confidence in historical match
+    
+    # Stage 5: Decision Reasoning (full traceability)
+    decision_primary_factors = db.Column(db.Text)  # JSON list of key factors that drove decision
+    
     __table_args__ = (
         Index('idx_exit_chart_type', 'exit_type'),
         Index('idx_exit_chart_roi', 'roi_at_exit'),
@@ -613,4 +636,7 @@ class ExitChartPatterns(db.Model):
         Index('idx_exit_chart_reversal', 'reversal_risk'),
         Index('idx_exit_chart_pattern_correct', 'pattern_predicted_correctly'),
         Index('idx_exit_chart_token_time', 'token_address', 'exit_timestamp'),
+        Index('idx_exit_chart_dump_severity', 'dump_severity'),
+        Index('idx_exit_chart_recovery', 'recovery_potential'),
+        Index('idx_exit_chart_market_state', 'market_state'),
     )
