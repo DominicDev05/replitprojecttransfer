@@ -1220,24 +1220,27 @@ class AIExitDecisionEngine:
         elif confluence_strength > 0.5:
             score += 0.2
         
-        # ATH Dump Detection (Anti-Dump System) - Severe dumps trigger full exit
+        # ATH Dump Detection (MEMECOIN-AWARE: -20% to -50% is NORMAL!)
+        # Only panic on REAL rugs (>60%) or severe dumps (>40%), not normal volatility
         is_dumping_from_ath = context.get('is_dumping_from_ath', False)
         dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
         time_since_ath = context.get('time_since_ath_minutes', 999)
         
         if is_dumping_from_ath:
-            # Rapid dump from ATH - STRONG full exit signal
-            if dump_from_ath_pct > 25:
-                # Severe dump (>25%) - exit NOW
+            # Rapid dump from ATH - STRONG full exit signal ONLY on severe dumps
+            if dump_from_ath_pct > 60:
+                # RUG PULL territory (>60% dump)
                 score += 0.6
+                logger.error(f"🚨 RUG PULL DETECTED: {dump_from_ath_pct:.1f}% dump from ATH!")
+            elif dump_from_ath_pct > 40:
+                # Severe dump (>40%) - exit NOW
+                score += 0.5
                 logger.error(f"🚨 SEVERE ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes - FULL EXIT RECOMMENDED")
-            else:
-                # Moderate ATH dump (15-25%)
-                score += 0.45
-                logger.warning(f"⚠️ ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes - consider full exit")
-        elif dump_from_ath_pct > 20 and time_since_ath < 30:
-            # Significant dump from ATH
-            score += 0.35
+            elif dump_from_ath_pct > 25:
+                # Moderate ATH dump (25-40%) - caution but not panic
+                score += 0.25
+                logger.warning(f"⚠️ MODERATE ATH DUMP: {dump_from_ath_pct:.1f}% dump - monitoring closely")
+            # else: <25% is NORMAL memecoin volatility, no exit penalty!
         
         # Market Correlation Analysis (Improvement #5)
         market_corr = context.get('market_correlation', {})
@@ -1497,10 +1500,16 @@ class AIExitDecisionEngine:
             reasons.append("💼 MOON BAG: Consider keeping remainder for potential moonshot")
         
         # ATH dump detection
+        # ATH dump detection - MEMECOIN-AWARE (partial exit messaging)
         if is_dumping_from_ath:
-            reasons.append(f"🚨 ATH DUMP: -{dump_from_ath_pct:.1f}% from ATH ({ath_roi:.0f}%)")
-        elif dump_from_ath_pct > 10:
-            reasons.append(f"dump from ATH: -{dump_from_ath_pct:.1f}%")
+            if dump_from_ath_pct > 60:
+                reasons.append(f"🚨 RUG PULL: -{dump_from_ath_pct:.1f}% from ATH ({ath_roi:.0f}%)")
+            elif dump_from_ath_pct > 40:
+                reasons.append(f"🚨 SEVERE DUMP: -{dump_from_ath_pct:.1f}% from ATH ({ath_roi:.0f}%)")
+            elif dump_from_ath_pct > 25:
+                reasons.append(f"⚠️ ATH DUMP: -{dump_from_ath_pct:.1f}% from ATH ({ath_roi:.0f}%)")
+            elif dump_from_ath_pct > 15:
+                reasons.append(f"dump from ATH: -{dump_from_ath_pct:.1f}%")
         
         if reversal_risk in ['moderate', 'high']:
             reasons.append(f"{reversal_risk} reversal risk")
@@ -1530,11 +1539,15 @@ class AIExitDecisionEngine:
         
         reasons = []
         
-        # ATH dump detection - priority
+        # ATH dump detection - MEMECOIN-AWARE messaging
         if is_dumping_from_ath:
-            reasons.append(f"🚨 SEVERE ATH DUMP: -{dump_from_ath_pct:.1f}% from ATH ({ath_roi:.0f}%)")
-        elif dump_from_ath_pct > 20:
-            reasons.append(f"major dump from ATH: -{dump_from_ath_pct:.1f}%")
+            if dump_from_ath_pct > 60:
+                reasons.append(f"🚨 RUG PULL: -{dump_from_ath_pct:.1f}% from ATH ({ath_roi:.0f}%)")
+            elif dump_from_ath_pct > 40:
+                reasons.append(f"🚨 SEVERE ATH DUMP: -{dump_from_ath_pct:.1f}% from ATH ({ath_roi:.0f}%)")
+            elif dump_from_ath_pct > 25:
+                reasons.append(f"⚠️ Moderate dump: -{dump_from_ath_pct:.1f}% from ATH ({ath_roi:.0f}%)")
+            # else: <25% is normal, don't mention it as a concern
         
         if reversal_risk == 'high':
             reasons.append("high reversal risk detected")
@@ -1585,13 +1598,16 @@ class AIExitDecisionEngine:
         if context.get('current_liquidity', 0) == 0:
             return 'rug_pull'
         
-        # Check for ATH dump
+        # Check for ATH dump (MEMECOIN-AWARE thresholds)
         if context.get('is_dumping_from_ath', False):
             dump_pct = context.get('dump_from_ath_pct', 0)
-            if dump_pct > 25:
+            if dump_pct > 60:
+                return 'rug_pull'
+            elif dump_pct > 40:
                 return 'severe_ath_dump'
-            elif dump_pct > 15:
+            elif dump_pct > 25:
                 return 'ath_correction'
+            # else: <25% is normal volatility, not a concerning scenario
         
         # Check reversal risk
         reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')

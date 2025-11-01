@@ -75,20 +75,23 @@ class DumpDepthPredictor:
                 dump_score += 1.5  # Accelerating downward
                 factors['acceleration'] = 'accelerating_down'
             
-            # === FACTOR 3: ATH Dump Detection ===
+            # === FACTOR 3: ATH Dump Detection (MEMECOIN-AWARE) ===
+            # Research: -20% to -50% ATH dips are NORMAL memecoin volatility
+            # Only severe dumps (>60%) indicate real rugs, not normal volatility
             is_dumping_from_ath = context.get('is_dumping_from_ath', False)
             dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
             
             if is_dumping_from_ath:
-                if dump_from_ath_pct > 25:
-                    dump_score += 3.0  # Severe ATH dump
+                if dump_from_ath_pct > 60:
+                    dump_score += 3.0  # RUG PULL territory (>60% dump)
+                    factors['ath_dump'] = 'rug_pull'
+                elif dump_from_ath_pct > 40:
+                    dump_score += 2.0  # Severe ATH dump (40-60%)
                     factors['ath_dump'] = 'severe'
-                elif dump_from_ath_pct > 15:
-                    dump_score += 2.0  # Major ATH dump
-                    factors['ath_dump'] = 'major'
-                else:
-                    dump_score += 1.0  # Moderate ATH dump
+                elif dump_from_ath_pct > 25:
+                    dump_score += 1.0  # Moderate ATH dump (25-40%)
                     factors['ath_dump'] = 'moderate'
+                # else: <25% is normal memecoin volatility, no penalty
             
             # === FACTOR 4: Liquidity Health ===
             liquidity_health = context.get('liquidity_health', 'unknown')
