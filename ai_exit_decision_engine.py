@@ -388,9 +388,10 @@ class AIExitDecisionEngine:
     """Main AI decision engine for exit strategies"""
     
     # 🎯 EXIT DECISION THRESHOLD: Ensures exits only happen when bearish signals dominate
-    # Exit action must score 0.15+ higher than hold to prevent premature exits
-    # This means we're significantly more bearish than bullish before exiting
-    EXIT_SCORE_MARGIN = 0.25  # Memecoin-aware: Require strong technical breakdown to exit
+    # MEMECOIN-AWARE: Increased from 0.25 to 0.40 to handle -20% to -50% normal volatility
+    # Research shows: 30-50% intraday swings are common, bot needs patience to avoid panic selling
+    # Exit action must score 0.40+ higher than hold to prevent premature exits during normal dips
+    EXIT_SCORE_MARGIN = 0.40  # Memecoin volatility tolerance (was 0.25)
     
     def __init__(self):
         self.logger = logger
@@ -859,6 +860,28 @@ class AIExitDecisionEngine:
             score -= breakdown_penalty
             logger.warning(f"📉 TECHNICAL BREAKDOWN: Exhaustion {exhaustion_score:.2f} > Continuation {continuation_score_value:.2f} (-{breakdown_penalty:.2f} hold penalty)")
         
+        # 🪙 MEMECOIN NORMAL VOLATILITY BOOST: -5% to -50% is expected volatility, not a rug
+        # Research: 30-50% intraday swings are common, -20% to -50% dips often precede +100-500% pumps
+        # ⚠️ CRITICAL GUARD: Only apply boost if bullish structure intact (continuation > exhaustion)
+        # If exhaustion dominates, this is a real breakdown - don't override with volatility boost!
+        dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
+        
+        # Only boost if continuation >= exhaustion (technical structure still bullish)
+        if continuation_score_value >= exhaustion_score:
+            if -5 >= current_roi >= -25 and dump_from_ath_pct <= 25:
+                # We're down 5-25% but bullish structure intact = NORMAL VOLATILITY DIP
+                volatility_boost = 0.50  # Strong boost to hold through normal dips
+                score += volatility_boost
+                logger.info(f"🪙 MEMECOIN VOLATILITY BOOST: +{volatility_boost:.2f} (ROI: {current_roi:.1f}%, ATH dip: {dump_from_ath_pct:.1f}% - normal dip with bullish structure)")
+            elif -25 >= current_roi >= -50 and dump_from_ath_pct <= 40:
+                # Deep dip but bullish structure intact = still normal memecoin volatility
+                deep_dip_boost = 0.30
+                score += deep_dip_boost
+                logger.info(f"🪙 DEEP DIP TOLERANCE: +{deep_dip_boost:.2f} (ROI: {current_roi:.1f}%, ATH dip: {dump_from_ath_pct:.1f}% - steep dip but structure holds)")
+        else:
+            # Exhaustion dominates = technical breakdown, DO NOT apply volatility boost
+            logger.warning(f"⚠️ TECHNICAL BREAKDOWN: Exhaustion {exhaustion_score:.2f} > Continuation {continuation_score_value:.2f} - volatility boost blocked, allowing exit")
+        
         # Learn from similar historical patterns
         similar_holds = self._find_similar_hold_patterns(context)
         if similar_holds:
@@ -1082,21 +1105,30 @@ class AIExitDecisionEngine:
             # Moderate confluence = take some profit
             score += 0.15
         
-        # ATH Dump Detection (Anti-Dump System)
+        # ATH Dump Detection (MEMECOIN-AWARE: -20% to -50% is NORMAL volatility!)
+        # Research shows: 30-50% intraday swings are common, only 8% of coins survive 60 days
+        # Only panic on SEVERE dumps (>50%), not normal memecoin volatility
         is_dumping_from_ath = context.get('is_dumping_from_ath', False)
         dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
         time_since_ath = context.get('time_since_ath_minutes', 999)
         
-        if is_dumping_from_ath:
-            # Rapid dump from ATH detected - boost partial exit urgency
-            score += 0.4
-            logger.warning(f"🚨 ATH DUMP DETECTED: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes from ATH")
-        elif dump_from_ath_pct > 10 and time_since_ath < 15:
-            # Moderate dump from recent ATH
-            score += 0.25
-        elif dump_from_ath_pct > 5 and time_since_ath < 5:
-            # Early dump signals
-            score += 0.15
+        if dump_from_ath_pct > 60:
+            # CRITICAL RUG TERRITORY: >60% dump = likely rug pull
+            score += 0.6
+            logger.error(f"🚨 CRITICAL RUG DUMP: {dump_from_ath_pct:.1f}% dump from ATH - likely rug pull!")
+        elif dump_from_ath_pct > 40 and time_since_ath < 10:
+            # SEVERE dump from recent ATH (>40% in <10 min) = serious concern
+            score += 0.35
+            logger.warning(f"⚠️ SEVERE ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes")
+        elif dump_from_ath_pct > 30 and time_since_ath < 5:
+            # MODERATE fast dump (>30% in <5 min) = caution
+            score += 0.20
+            logger.info(f"📉 Moderate ATH dump: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes")
+        elif dump_from_ath_pct <= 25:
+            # NORMAL MEMECOIN VOLATILITY: -25% or less is standard volatility
+            # Research: 30-50% intraday swings are common, don't panic!
+            logger.info(f"✅ Normal volatility: {dump_from_ath_pct:.1f}% dip from ATH (within normal -20% to -50% range)")
+            # No score penalty - this is expected behavior
         
         # Market Correlation Analysis (Improvement #5)
         market_corr = context.get('market_correlation', {})
@@ -1284,13 +1316,18 @@ class AIExitDecisionEngine:
             logger.error("🚨 RUG PULL: Liquidity removed, forcing 100% exit")
             return 100.0
         
-        # 🚨 ATH DUMP OVERRIDE - Immediate aggressive exit on severe dumps
+        # 🚨 ATH DUMP OVERRIDE - Only on SEVERE dumps (>50%), not normal volatility
+        # Research: -20% to -50% dips are NORMAL memecoin volatility, don't panic!
         is_dumping_from_ath = context.get('is_dumping_from_ath', False)
         dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
         
-        if is_dumping_from_ath and dump_from_ath_pct > 25:
-            # Critical ATH dump (>25%) - override with large exit
-            logger.warning(f"🚨 CRITICAL ATH DUMP: {dump_from_ath_pct:.1f}% - forcing 85% exit")
+        if dump_from_ath_pct > 60:
+            # RUG PULL TERRITORY: >60% dump from ATH = likely rug, exit immediately
+            logger.error(f"🚨 RUG PULL ALERT: {dump_from_ath_pct:.1f}% dump from ATH - forcing 100% exit!")
+            return 100.0
+        elif dump_from_ath_pct > 50:
+            # SEVERE dump (>50%) - aggressive exit but not full panic
+            logger.warning(f"⚠️ SEVERE DUMP: {dump_from_ath_pct:.1f}% dump from ATH - forcing 85% exit")
             return 85.0
         
         # === STAGE 1: Query Historical Learning ===

@@ -34,6 +34,12 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - **MEMECOIN VOLATILITY AWARENESS (Oct 31, 2025)**: Exit logic redesigned to respect memecoin trading dynamics. -20% to -50% dips are normal volatility (not rugs). Bot now holds through dips using technical analysis (continuation vs exhaustion, support/resistance) instead of velocity-based panic exits.
 - **CONTINUATION SCORING FIX (Oct 31, 2025)**: Fixed dead zones in continuation scoring where neutral momentum/trend values (0.4-0.6) contributed 0.00 to continuation score, causing exhaustion to always win. Now neutral values contribute baseline +0.10 continuation since holding structure during dips is positive.
 - **PARTIAL EXIT PERCENTAGE FIX (Nov 1, 2025)**: Fixed AI calculating 100% exits for "partial" exit actions. Now enforces true partial exits: TP1 (25-50%), TP2 (30-60%), TP3 (40-85%) of current position to ensure progressive scale-outs instead of full exits disguised as partials.
+- **MEMECOIN VOLATILITY TOLERANCE (Nov 1, 2025)**: Complete overhaul based on research showing -20% to -50% dips are NORMAL memecoin volatility (30-50% intraday swings common). Bot now:
+  - Holds through -5% to -50% dips with HOLD boosts (+0.30 to +0.50)
+  - Only panics on REAL rugs: >60% dumps or liquidity removal
+  - EXIT_SCORE_MARGIN increased from 0.25 to 0.40 for patience
+  - ATH dump thresholds: <25% = normal, 25-40% = moderate, 40-60% = severe, >60% = rug
+  - Research: Memecoins are 50× more volatile than Bitcoin, winners pump after dips
 
 ## System Architecture
 
