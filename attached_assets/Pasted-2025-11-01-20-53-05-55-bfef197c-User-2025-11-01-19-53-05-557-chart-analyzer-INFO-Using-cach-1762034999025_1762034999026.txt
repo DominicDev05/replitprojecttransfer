@@ -1,0 +1,137 @@
+2025-11-01 20:53:05.55
+bfef197c
+User
+2025-11-01 19:53:05,557 - chart_analyzer - INFO - Using cached price history for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump
+
+2025-11-01 20:53:10.42
+bfef197c
+User
+2025-11-01 19:53:10,425 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump decision=LEARNING_SIGNAL
+2025-11-01 20:53:10.53
+bfef197c
+User
+📐 DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump
+2025-11-01 20:53:11.02
+bfef197c
+User
+{"timestamp": "2025-11-01T19:53:11.029356", "event": "TELEGRAM_SEND", "token_address": "DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Goro by Matt Furie ($GORO)\n📐 DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump\n\n💎 Market Cap: $101K\n🕙 Created: 1 hour ago\n📈 5min Vol: $7K\n💧 Liq", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1543, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1762026790, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Goro by Matt Furie ($GORO)\n📐 DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump\n\n💎 Market Cap: $101K\n🕙 Created: 1 hour ago\n📈 5min Vol: $7K\n💧 Liquidity: $38K\n\n🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (40% confidence)\n\nWhy collecting data on Goro by Matt Furie:\n• Passes basic security checks (not a rug pull)\n• Has measurable social activity for tracking\n• Will help build historical pattern database\n• Borderline metrics make it perfect for learning\n\nNote: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 40%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 83, "length": 5, "type": "cashtag"}]}}}
+2025-11-01 20:53:11.30
+bfef197c
+User
+2025-11-01 19:53:11,307 - unified_sender - INFO - ✅ [UnifiedSender] BACKUP tracking updated: buy for DpVSBqGT...
+2025-11-01 20:53:18.41
+bfef197c
+User
+2025-11-01 19:53:18,417 - chart_analyzer - INFO - 🔍 Starting chart analysis for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump
+2025-11-01 20:53:18.90
+bfef197c
+User
+2025-11-01 19:53:18,909 - chart_analyzer - INFO - Retrieved price history for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump: 4 data points
+2025-11-01 20:53:37.80
+bfef197c
+User
+2025-11-01 19:53:37,805 - technical_context_service - INFO - 📊 Technical scores for DpVSBqGT: trend=0.35, structure=0.00, momentum=0.60
+2025-11-01 20:54:11.65
+bfef197c
+User
+2025-11-01 19:54:11,657 - chart_analyzer - INFO - 🔍 Starting chart analysis for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump
+2025-11-01 20:54:12.11
+bfef197c
+User
+2025-11-01 19:54:12,117 - chart_analyzer - INFO - Retrieved price history for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump: 4 data points
+2025-11-01 20:54:42.69
+bfef197c
+User
+2025-11-01 19:54:42,695 - chart_analyzer - INFO - 🔍 Starting chart analysis for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump
+2025-11-01 20:54:43.16
+bfef197c
+User
+2025-11-01 19:54:43,165 - chart_analyzer - INFO - Retrieved price history for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump: 4 data points
+2025-11-01 20:54:43.23
+bfef197c
+User
+2025-11-01 19:54:43,232 - technical_context_service - INFO - 📊 Technical scores for DpVSBqGT: trend=0.35, structure=0.00, momentum=0.60
+2025-11-01 20:55:14.08
+bfef197c
+User
+2025-11-01 19:55:14,087 - chart_analyzer - INFO - 🔍 Starting chart analysis for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump
+2025-11-01 20:55:14.59
+bfef197c
+User
+2025-11-01 19:55:14,599 - chart_analyzer - INFO - Retrieved price history for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump: 4 data points
+2025-11-01 20:56:15.18
+bfef197c
+User
+2025-11-01 19:56:15,181 - chart_analyzer - INFO - 🔍 Starting chart analysis for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump
+2025-11-01 20:56:15.65
+bfef197c
+User
+2025-11-01 19:56:15,656 - chart_analyzer - INFO - Retrieved price history for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump: 4 data points
+2025-11-01 20:56:15.73
+bfef197c
+User
+2025-11-01 19:56:15,730 - technical_context_service - INFO - 📊 Technical scores for DpVSBqGT: trend=0.35, structure=0.00, momentum=0.60
+2025-11-01 20:56:46.57
+bfef197c
+User
+2025-11-01 19:56:46,570 - chart_analyzer - INFO - 🔍 Starting chart analysis for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump
+2025-11-01 20:56:47.04
+bfef197c
+User
+2025-11-01 19:56:47,046 - chart_analyzer - INFO - Retrieved price history for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump: 4 data points
+2025-11-01 20:57:17.65
+bfef197c
+User
+2025-11-01 19:57:17,659 - chart_analyzer - INFO - 🔍 Starting chart analysis for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump
+2025-11-01 20:57:18.14
+bfef197c
+User
+2025-11-01 19:57:18,148 - chart_analyzer - INFO - Retrieved price history for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump: 4 data points
+2025-11-01 20:57:18.22
+bfef197c
+User
+2025-11-01 19:57:18,222 - technical_context_service - INFO - 📊 Technical scores for DpVSBqGT: trend=0.35, structure=0.00, momentum=0.60
+2025-11-01 20:57:49.08
+bfef197c
+User
+2025-11-01 19:57:49,079 - chart_analyzer - INFO - 🔍 Starting chart analysis for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump
+2025-11-01 20:57:49.57
+bfef197c
+User
+2025-11-01 19:57:49,570 - chart_analyzer - INFO - Retrieved price history for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump: 4 data points
+2025-11-01 20:58:20.44
+bfef197c
+User
+2025-11-01 19:58:20,446 - chart_analyzer - INFO - 🔍 Starting chart analysis for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump
+2025-11-01 20:58:20.92
+bfef197c
+User
+2025-11-01 19:58:20,926 - chart_analyzer - INFO - Retrieved price history for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump: 4 data points
+2025-11-01 20:58:21.01
+bfef197c
+User
+2025-11-01 19:58:21,010 - technical_context_service - INFO - 📊 Technical scores for DpVSBqGT: trend=0.35, structure=0.00, momentum=0.60
+2025-11-01 20:59:21.83
+bfef197c
+User
+2025-11-01 19:59:21,836 - chart_analyzer - INFO - 🔍 Starting chart analysis for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump
+2025-11-01 20:59:22.32
+bfef197c
+User
+2025-11-01 19:59:22,321 - chart_analyzer - INFO - Retrieved price history for DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump: 4 data points
+2025-11-01 20:59:22.41
+bfef197c
+User
+2025-11-01 19:59:22,412 - technical_context_service - INFO - 📊 Technical scores for DpVSBqGT: trend=0.35, structure=0.00, momentum=0.60
+2025-11-01 20:59:22.58
+bfef197c
+User
+2025-11-01 19:59:22,582 - exit_strategy_ai - WARNING - 🚫 INVALID OUTCOME: Missing exit type for DpVSBqGT...
+2025-11-01 20:59:23.00
+bfef197c
+User
+2025-11-01 19:59:22,999 - token_monitoring_manager - INFO - 💾 [DATABASE] Token: Goro by Matt Furie (DpVSBqGT3RmK...)
+2025-11-01 20:59:23.42
+bfef197c
+User
+{"timestamp": "2025-11-01T19:59:23.429574", "event": "DATABASE_OPERATION", "token_address": "DpVSBqGT3RmKjqtVhD6zZpzY5MrYAQoqpeTxVpP6pump", "signal_type": "SELL", "operation": "COMMIT", "success": true, "verification_passed": null, "error": null}

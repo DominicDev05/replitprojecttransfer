@@ -1,0 +1,133 @@
+2025-10-31 03:46:08.66
+9298c3e3
+User
+2025-10-31 02:46:08,663 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 6vZtcKvuvSzEngabygddDTSbwS15a91JV1oDCwhpump
+
+2025-10-31 03:46:08.84
+9298c3e3
+User
+2025-10-31 02:46:08,844 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 3 exit(s) for 6vZtcKvuvSzEngabygddDTSbwS15a91JV1oDCwhpump
+2025-10-31 03:46:09.02
+9298c3e3
+User
+2025-10-31 02:46:09,029 - unified_sender - INFO - ✅ [TOKEN PERFORMANCE] Successfully committed performance data for ShaBot
+2025-10-31 03:46:09.26
+9298c3e3
+User
+2025-10-31 02:46:09,267 - token_monitoring_manager - ERROR - ✅ [TOKEN PERFORMANCE] Successfully updated performance table for ShaBot
+2025-10-31 08:25:25.11
+c7feab64
+User
+2025-10-31 07:25:25,116 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Sorry No Aid Provided
+2025-10-31 08:25:25.11
+c7feab64
+User
+2025-10-31 07:25:25,117 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 5amEEXbtaXZ69st9uyYC3S9V9K22BMYswesHWEsrpump
+2025-10-31 08:25:25.35
+c7feab64
+User
+2025-10-31 07:25:25,356 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for 5amEEXbtaXZ69st9uyYC3S9V9K22BMYswesHWEsrpump
+2025-10-31 08:25:25.61
+c7feab64
+User
+2025-10-31 07:25:25,616 - unified_sender - INFO - ✅ [TOKEN PERFORMANCE] Successfully committed performance data for Sorry No Aid Provided
+2025-10-31 08:25:25.85
+c7feab64
+User
+2025-10-31 07:25:25,853 - token_monitoring_manager - ERROR - ✅ [TOKEN PERFORMANCE] Successfully updated performance table for Sorry No Aid Provided
+2025-10-31 08:26:31.83
+c7feab64
+User
+2025-10-31 07:26:31,837 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Sorry No Aid Provided
+2025-10-31 08:26:31.83
+c7feab64
+User
+2025-10-31 07:26:31,838 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 5amEEXbtaXZ69st9uyYC3S9V9K22BMYswesHWEsrpump
+2025-10-31 08:26:32.07
+c7feab64
+User
+2025-10-31 07:26:32,070 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 2 exit(s) for 5amEEXbtaXZ69st9uyYC3S9V9K22BMYswesHWEsrpump
+2025-10-31 08:26:32.30
+c7feab64
+User
+2025-10-31 07:26:32,308 - unified_sender - INFO - ✅ [TOKEN PERFORMANCE] Successfully committed performance data for Sorry No Aid Provided
+2025-10-31 08:26:32.54
+c7feab64
+User
+2025-10-31 07:26:32,544 - token_monitoring_manager - ERROR - ✅ [TOKEN PERFORMANCE] Successfully updated performance table for Sorry No Aid Provided
+2025-10-31 08:27:41.15
+c7feab64
+User
+2025-10-31 07:27:41,158 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Sorry No Aid Provided
+2025-10-31 08:27:41.15
+c7feab64
+User
+2025-10-31 07:27:41,158 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 5amEEXbtaXZ69st9uyYC3S9V9K22BMYswesHWEsrpump
+2025-10-31 08:27:41.33
+c7feab64
+User
+2025-10-31 07:27:41,335 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 3 exit(s) for 5amEEXbtaXZ69st9uyYC3S9V9K22BMYswesHWEsrpump
+2025-10-31 08:27:41.51
+c7feab64
+User
+2025-10-31 07:27:41,515 - unified_sender - INFO - ✅ [TOKEN PERFORMANCE] Successfully committed performance data for Sorry No Aid Provided
+2025-10-31 08:27:41.82
+c7feab64
+User
+2025-10-31 07:27:41,827 - token_monitoring_manager - ERROR - ✅ [TOKEN PERFORMANCE] Successfully updated performance table for Sorry No Aid Provided
+2025-10-31 08:54:22.92
+c7feab64
+User
+2025-10-31 07:54:22,922 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Aether
+2025-10-31 08:54:22.92
+c7feab64
+User
+2025-10-31 07:54:22,923 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for EXF5FrswB3rVrwp2VnVwBGMpsKVykYeEqZEJbAq1Sdev
+2025-10-31 08:54:23.13
+c7feab64
+User
+2025-10-31 07:54:23,132 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for EXF5FrswB3rVrwp2VnVwBGMpsKVykYeEqZEJbAq1Sdev
+2025-10-31 08:54:23.39
+c7feab64
+User
+2025-10-31 07:54:23,397 - unified_sender - INFO - ✅ [TOKEN PERFORMANCE] Successfully committed performance data for Aether
+2025-10-31 08:54:23.62
+c7feab64
+User
+2025-10-31 07:54:23,629 - token_monitoring_manager - ERROR - ✅ [TOKEN PERFORMANCE] Successfully updated performance table for Aether
+2025-10-31 11:19:25.17
+b3ba9710
+User
+2025-10-31 10:19:25,176 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Goat
+2025-10-31 11:19:25.17
+b3ba9710
+User
+2025-10-31 10:19:25,176 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 4yEZxWLDxcF8rVnyP46zCYMiWraL7cRNSFETQ5RRpump
+2025-10-31 11:19:25.35
+b3ba9710
+User
+2025-10-31 10:19:25,355 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for 4yEZxWLDxcF8rVnyP46zCYMiWraL7cRNSFETQ5RRpump
+2025-10-31 11:19:25.56
+b3ba9710
+User
+2025-10-31 10:19:25,560 - unified_sender - INFO - ✅ [TOKEN PERFORMANCE] Successfully committed performance data for Goat
+2025-10-31 11:19:25.83
+b3ba9710
+User
+2025-10-31 10:19:25,835 - token_monitoring_manager - ERROR - ✅ [TOKEN PERFORMANCE] Successfully updated performance table for Goat
+2025-10-31 11:20:54.95
+b3ba9710
+User
+2025-10-31 10:20:54,957 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Goat
+2025-10-31 11:20:54.95
+b3ba9710
+User
+2025-10-31 10:20:54,957 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 4yEZxWLDxcF8rVnyP46zCYMiWraL7cRNSFETQ5RRpump
+2025-10-31 11:20:55.13
+b3ba9710
+User
+2025-10-31 10:20:55,138 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 2 exit(s) for 4yEZxWLDxcF8rVnyP46zCYMiWraL7cRNSFETQ5RRpump
+2025-10-31 11:20:55.32
+b3ba9710
+User
+2025-10-31 10:20:55,323 - unified_sender - INFO - ✅ [TOKEN PERFORMANCE] Successfully committed performance data for Goat

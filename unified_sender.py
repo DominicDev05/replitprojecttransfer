@@ -243,20 +243,24 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                 db.session.commit()
                 logger.info(f"✅ [DATABASE WRITE SUCCESS] {token_name} ({signal_type}) - Record ID: {signal_record.id}")
                 
-                # Production logger call
-                from production_logger import prod_log
-                prod_log.database_write(
-                    operation='save_signal',
-                    token_address=token_address,
-                    success=True,
-                    details={
-                        'token_name': token_name,
-                        'signal_type': signal_type,
-                        'monitoring_session_id': monitoring_session_id,
-                        'monitoring_active': monitoring_active,
-                        'record_id': signal_record.id
-                    }
-                )
+                # Production logger call - wrapped to prevent failures
+                try:
+                    from production_logger import prod_log
+                    prod_log.database_write(
+                        operation='save_signal',
+                        token_address=token_address,
+                        success=True,
+                        details={
+                            'token_name': token_name,
+                            'signal_type': signal_type,
+                            'monitoring_session_id': monitoring_session_id,
+                            'monitoring_active': monitoring_active,
+                            'record_id': signal_record.id
+                        }
+                    )
+                except Exception as log_error:
+                    # Don't let logging failures break the signal write
+                    logger.warning(f"⚠️ Production logger failed (non-fatal): {log_error}")
                 
                 return True
             except Exception as e:
@@ -264,30 +268,39 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                 logger.error(f"❌ [DATABASE] Exception type: {type(e).__name__}")
                 logger.error(f"❌ [DATABASE] Full error: {str(e)}", exc_info=True)
                 
-                # Production logger call for failure
-                from production_logger import prod_log
-                prod_log.database_write(
-                    operation='save_signal',
-                    token_address=token_address,
-                    success=False,
-                    error=e,
-                    details={
-                        'token_name': token_name,
-                        'signal_type': signal_type,
-                        'monitoring_session_id': monitoring_session_id,
-                        'error_type': type(e).__name__
-                    }
-                )
+                # Production logger call for failure - wrapped to prevent secondary failures
+                try:
+                    from production_logger import prod_log
+                    prod_log.database_write(
+                        operation='save_signal',
+                        token_address=token_address,
+                        success=False,
+                        error=e,
+                        details={
+                            'token_name': token_name,
+                            'signal_type': signal_type,
+                            'monitoring_session_id': monitoring_session_id,
+                            'error_type': type(e).__name__
+                        }
+                    )
+                except Exception as log_error:
+                    logger.warning(f"⚠️ Production logger failed (non-fatal): {log_error}")
                 
                 try:
                     db.session.rollback()
                     logger.warning(f"⚠️ [DATABASE] Session rolled back after signal recording error")
                 except Exception as rollback_error:
                     logger.error(f"🔥 [DATABASE] Rollback failed: {rollback_error}")
-                return False
+                raise  # Re-raise to trigger retry
     
-    # 🔥 USE RETRY WRAPPER: Execute with automatic connection refresh on failure
-    return _db_operation_with_retry(_do_signal_write, f"entry_signal_write_{token_name}")
+    # 🔥 CRITICAL FIX: Use the NEW retry wrapper with engine disposal
+    # This replaces the old deprecated _db_operation_with_retry which could silently fail
+    try:
+        _db_retry_with_engine_refresh(_do_signal_write, f"entry_signal_write_{token_name}", max_retries=5)
+        return True
+    except Exception as write_error:
+        logger.error(f"🚨 [SIGNAL WRITE] All retries failed for {token_name}: {write_error}")
+        return False
 
 def _update_token_performance(token_address: str) -> None:
     """
@@ -679,21 +692,25 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 db.session.commit()
                 logger.info(f"✅ [DATABASE EXIT WRITE SUCCESS] {token_name} ({exit_type}, {outcome}) - Record ID: {exit_record.id}")
                 
-                # Production logger call
-                from production_logger import prod_log
-                prod_log.database_write(
-                    operation='save_exit_signal',
-                    token_address=token_address,
-                    success=True,
-                    details={
-                        'token_name': token_name,
-                        'exit_type': exit_type,
-                        'roi_pct': roi_percent,
-                        'max_roi_pct': max_roi,
-                        'outcome': outcome,
-                        'record_id': exit_record.id
-                    }
-                )
+                # Production logger call - wrapped to prevent failures
+                try:
+                    from production_logger import prod_log
+                    prod_log.database_write(
+                        operation='save_exit_signal',
+                        token_address=token_address,
+                        success=True,
+                        details={
+                            'token_name': token_name,
+                            'exit_type': exit_type,
+                            'roi_pct': roi_percent,
+                            'max_roi_pct': max_roi,
+                            'outcome': outcome,
+                            'record_id': exit_record.id
+                        }
+                    )
+                except Exception as log_error:
+                    # Don't let logging failures break the exit write
+                    logger.warning(f"⚠️ Production logger failed (non-fatal): {log_error}")
                 
                 # 🔥 CRITICAL FIX: Return success WITHOUT calling _update_token_performance here
                 # Performance table update happens OUTSIDE this transaction to avoid session conflicts
@@ -703,30 +720,40 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 logger.error(f"❌ [DATABASE] Exception type: {type(e).__name__}")
                 logger.error(f"❌ [DATABASE] Full error: {str(e)}", exc_info=True)
                 
-                # Production logger call for failure
-                from production_logger import prod_log
-                prod_log.database_write(
-                    operation='save_exit_signal',
-                    token_address=token_address,
-                    success=False,
-                    error=e,
-                    details={
-                        'token_name': token_name,
-                        'exit_type': exit_type,
-                        'roi_pct': roi_percent,
-                        'error_type': type(e).__name__
-                    }
-                )
+                # Production logger call for failure - wrapped to prevent secondary failures
+                try:
+                    from production_logger import prod_log
+                    prod_log.database_write(
+                        operation='save_exit_signal',
+                        token_address=token_address,
+                        success=False,
+                        error=e,
+                        details={
+                            'token_name': token_name,
+                            'exit_type': exit_type,
+                            'roi_pct': roi_percent,
+                            'error_type': type(e).__name__
+                        }
+                    )
+                except Exception as log_error:
+                    logger.warning(f"⚠️ Production logger failed (non-fatal): {log_error}")
                 
                 try:
                     db.session.rollback()
                     logger.warning(f"⚠️ [DATABASE] Session rolled back after exit signal recording error")
                 except Exception as rollback_error:
                     logger.error(f"🔥 [DATABASE] Rollback failed: {rollback_error}")
-                return False
+                raise  # Re-raise to trigger retry
     
-    # 🔥 USE RETRY WRAPPER: Execute with automatic connection refresh on failure
-    exit_write_success = _db_operation_with_retry(_do_exit_write, f"exit_signal_write_{token_name}")
+    # 🔥 CRITICAL FIX: Use the NEW retry wrapper with engine disposal
+    # This replaces the old deprecated _db_operation_with_retry which could silently fail
+    try:
+        _db_retry_with_engine_refresh(_do_exit_write, f"exit_signal_write_{token_name}", max_retries=5)
+        exit_write_success = True
+        logger.info(f"✅ [EXIT WRITE] Successfully saved exit signal for {token_name}")
+    except Exception as write_error:
+        exit_write_success = False
+        logger.error(f"🚨 [EXIT WRITE] All retries failed for {token_name}: {write_error}")
     
     # 🔥 CRITICAL FIX: Update token_performance AFTER exit write completes
     # This prevents nested app.app_context() and session conflicts
@@ -742,15 +769,18 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
             logger.error(f"🔥 [TOKEN PERFORMANCE] Exception type: {type(perf_error).__name__}")
             logger.error(f"🔥 [TOKEN PERFORMANCE] Token: {token_name}, Address: {token_address}")
             
-            # Alert production logger
-            from production_logger import prod_log
-            prod_log.error(
-                event_type='token_performance_update_failed',
-                message=f"token_performance auto-update failed for {token_name}",
-                token_address=token_address,
-                token_name=token_name,
-                details={'error_type': type(perf_error).__name__, 'error': str(perf_error)}
-            )
+            # Alert production logger - wrapped to prevent secondary failures
+            try:
+                from production_logger import prod_log
+                prod_log.error(
+                    event_type='token_performance_update_failed',
+                    message=f"token_performance auto-update failed for {token_name}",
+                    token_address=token_address,
+                    token_name=token_name,
+                    details={'error_type': type(perf_error).__name__, 'error': str(perf_error)}
+                )
+            except Exception as log_error:
+                logger.warning(f"⚠️ Production logger failed (non-fatal): {log_error}")
     
     return exit_write_success
 
