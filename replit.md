@@ -39,7 +39,13 @@ Focus: Minimize rugs and major losses through data-driven optimization.
   - Only panics on REAL rugs: >60% dumps or liquidity removal
   - EXIT_SCORE_MARGIN increased from 0.25 to 0.40 for patience
   - ATH dump thresholds: <25% = normal, 25-40% = moderate, 40-60% = severe, >60% = rug
+  - Fixed ALL panic override code paths (dump_depth_predictor, scoring, messaging)
   - Research: Memecoins are 50× more volatile than Bitcoin, winners pump after dips
+- **DATABASE CALCULATION FIX (Nov 1, 2025)**: Fixed token_performance table ROI calculations
+  - Root cause: percent_to_exit field was NOT being saved to database (always NULL)
+  - Impact: Kardex showing $33 from $10 instead of correct $11.30 (counted each TP as 100%)
+  - Fix: Now extracts percent_to_exit from exit_score_result and saves to ExitSignal table
+  - Missing tokens: Only tokens with exit signals create token_performance records
 
 ## System Architecture
 

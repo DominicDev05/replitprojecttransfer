@@ -595,6 +595,21 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 else:
                     outcome = "LOSS"
                 
+                # 🔥 FIX: Extract percent_to_exit from exit_score_result (AI decision)
+                # NOTE: If exit_score_result is missing, this is likely an emergency/manual exit
+                # that should exit 100% of the position (watchdog, liquidity failure, etc.)
+                percent_to_exit = 100.0  # Safe default for emergency exits
+                if exit_score_result and isinstance(exit_score_result, dict):
+                    percent_to_exit = exit_score_result.get('percent_to_exit', 100.0)
+                    logger.info(f"📊 [PERCENT_TO_EXIT] Extracted from exit_score_result: {percent_to_exit}%")
+                    # Sanity check: percent_to_exit should be 0-100
+                    if not (0 <= percent_to_exit <= 100):
+                        logger.error(f"🚨 [PERCENT_TO_EXIT] Invalid value {percent_to_exit}%, clamping to 0-100 range")
+                        percent_to_exit = max(0, min(100, percent_to_exit))
+                else:
+                    logger.warning(f"⚠️ [PERCENT_TO_EXIT] No exit_score_result provided - using 100% (emergency/manual exit)")
+                    logger.warning(f"   Exit type: {exit_type}, ROI: {roi_percent:.1f}%, Token: {token_name}")
+                
                 exit_record = ExitSignal(
                     token_address=token_address,
                     token_name=token_name,
@@ -613,6 +628,7 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                     exit_roi_pct=roi_percent,
                     max_roi_pct=max_roi or roi_percent,
                     hours_held=hours_held,
+                    percent_to_exit=percent_to_exit,  # 🔥 FIX: Now saving percent_to_exit!
                     ai_exit_reasoning=ai_reasoning,
                     outcome_category=outcome
                 )
