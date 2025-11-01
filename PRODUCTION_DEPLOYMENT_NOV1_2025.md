@@ -27,28 +27,63 @@
 
 ---
 
-### 2. **Database ROI Calculation Fix**
-**Problem:** `percent_to_exit` field was NOT being saved to database → wrong $10 investment calculations
+### 2. **Database ROI Calculation Fix (THREE CRITICAL BUGS)**
+**Problems:** 
+1. `percent_to_exit` field was NOT being saved to database
+2. AI was returning 100% for "partial" exits (emergency overrides bypassed TP clamping)
+3. Calculation logic wrong - treated percentages as "% of original" instead of "% of remaining"
 
-**Root Cause:**
+**Root Causes:**
+
+**Bug #1: Database Field Missing**
 - ExitSignal creation was missing `percent_to_exit` field
 - All partial exits (25%, 33%, etc.) were NULL in database
-- Calculation treated NULL as 100%, causing triple-counting
+- Calculation had no data to work with
+
+**Bug #2: AI Returning 100% for Partials**
+- `_calculate_optimal_partial_percent()` had early returns that bypassed TP clamping
+- Emergency conditions (liquidity=0, dump>60%) would `return 100.0` directly
+- Result: Telegram showed "AI Partial Exit (100%)" which is contradictory
+
+**Bug #3: Wrong Math Logic**
+- Old code treated percent_to_exit as "% of ORIGINAL $10 position"
+- Example: 50% + 70% = 120% of original ❌
+- Should be: 50% of $10 + 70% of REMAINING 50% = 85% of original ✅
 
 **Example Bug:**
-- **Kardex:** 3 TPs at +13% ROI each
-- **Database:** percent_to_exit = NULL for all 3 → treated as 100% each
-- **Wrong Calc:** $10 × (1.13 + 1.13 + 1.13) = **$33.90** ❌
-- **Correct:** $10 × (33% × 1.13 + 33% × 1.13 + 34% × 1.13) = **$11.30** ✅
+- **Kardex:** $10 → +80% → sell 50% → +100% → sell 70%
+- **Wrong Calc:** $10 × (50% × 1.80 + 70% × 2.00) = $9 + $14 = $23 ❌
+- **Correct:** 
+  - Sell 50% at +80%: $18 × 50% = $9
+  - Sell 70% of remaining 50% at +100%: $20 × 50% × 70% = $7
+  - Keep remaining 15%: $20 × 15% = $3
+  - Total: $9 + $7 + $3 = **$19** ✅
 
-**Solution:**
-- Added `percent_to_exit` extraction from `exit_score_result` (lines 601-614)
-- Added validation: clamps values to 0-100% range
-- Added defensive logging for emergency exits (watchdog, liquidity failure)
-- Safe default: 100% for manual/emergency exits (correct behavior)
+**Solutions:**
 
-**Fixed File:**
-- `unified_sender.py`: `_record_exit_to_database()` function
+**Fix #1: Database Field (unified_sender.py)**
+- Extract `percent_to_exit` from `exit_score_result` (lines 601-614)
+- Add validation: clamp values to 0-100% range
+- Safe default: 100% for manual/emergency exits
+
+**Fix #2: AI Partial Exit % (ai_exit_decision_engine.py)**
+- Removed ALL early returns that returned 100.0
+- Emergency conditions now set `base_percent` (75-85%), then TP clamping applies:
+  - TP1: 25-50% max
+  - TP2: 30-60% max
+  - TP3: 40-85% max
+- IMPOSSIBLE for partial exits to return 100%
+
+**Fix #3: Math Logic (unified_sender.py)**
+- Track `remaining_position_fraction` (what % of original position we still hold)
+- For each exit:
+  - Calculate `sold_fraction_of_original = remaining_position_fraction × (percent_sold/100)`
+  - Use this for BOTH cash flow AND weighted ROI calculation
+- Weighted ROI now correctly sums to ≤1.0
+
+**Fixed Files:**
+- `ai_exit_decision_engine.py`: `_calculate_optimal_partial_percent()` function (lines 1314-1433)
+- `unified_sender.py`: `_record_exit_to_database()` and `_update_token_performance()` functions
 
 ---
 
@@ -82,6 +117,9 @@ After republishing, search for these log patterns:
 ```
 - Should appear for ALL AI-driven exits (TPs and SELLs)
 - Values should be realistic (25-85% for partials, 100% for full exits)
+- **NEW:** Telegram messages will show exact percentages:
+  - "AI Partial Exit (33%): Take 33% profits at +45.2% ROI" ✅
+  - NEVER "AI Partial Exit (100%)" ❌
 
 **4. Emergency Exit Defaults:**
 ```
@@ -173,7 +211,9 @@ WHERE percent_to_exit IS NULL
 ### After Fix:
 - **Kardex (-18% dip):** No panic override → Normal scoring → Can hold for bounce
 - **DROP (-20% dip):** No severe warning → Can hold through dip → Catch +200% second leg
-- **Database:** TPs recorded with correct % (33%, 40%, etc.) → accurate ROI math
+- **Database:** TPs recorded with correct % (25-85%) → accurate ROI math
+- **Telegram:** "AI Partial Exit (33%)" instead of "(100%)"
+- **Analytics:** $10 investment calculations use "% of remaining" logic → correct totals
 
 ---
 
