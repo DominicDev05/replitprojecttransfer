@@ -378,30 +378,53 @@ def _update_token_performance(token_address: str) -> None:
                 })
             
             # Calculate weighted ROI and $10 investment return
-            # CRITICAL: percent_to_exit is % of ORIGINAL position, not remaining
+            # 🔥 CRITICAL FIX: percent_to_exit is % of REMAINING position, not original!
+            # Example: $10 entry → +80% ROI (position=$18) → sell 50% ($9) → +100% ROI (0.5 position=$10) → sell 70% ($7)
+            # NOTE: ROI is always from ENTRY price, not from last sale price!
             total_weighted_roi = 0
             total_weight = 0
             investment_10_return = 0
-            original_investment = 10.0
+            remaining_position_fraction = 1.0  # Track what % of original position we still hold (1.0 = 100%)
             
             for ed in all_exits:
                 percent_sold = ed.get('percent_sold') or 0
                 roi_pct = ed.get('roi_pct') or 0
                 
                 if percent_sold > 0:
-                    # Weighted ROI calculation (% of original position)
-                    total_weighted_roi += roi_pct * (percent_sold / 100.0)
-                    total_weight += (percent_sold / 100.0)
+                    # At this ROI, the FULL original $10 position would be worth:
+                    full_position_value = 10.0 * (1 + roi_pct / 100.0)
                     
-                    # $10 investment calculation (% of original $10)
-                    portion = original_investment * (percent_sold / 100.0)
-                    portion_return = portion * (1 + roi_pct / 100.0)
-                    investment_10_return += portion_return
+                    # We sell percent_sold% of REMAINING position
+                    # Our remaining position is remaining_position_fraction of the full position
+                    position_value_we_have = full_position_value * remaining_position_fraction
+                    sold_value = position_value_we_have * (percent_sold / 100.0)
+                    investment_10_return += sold_value
+                    
+                    # 🔥 CRITICAL: Calculate what fraction of ORIGINAL position this sale represents
+                    # Example: If we sell 70% of remaining 50%, that's 0.70 × 0.50 = 0.35 of original
+                    sold_fraction_of_original = remaining_position_fraction * (percent_sold / 100.0)
+                    
+                    # Update remaining position fraction
+                    remaining_position_fraction *= (1 - percent_sold / 100.0)
+                    
+                    # Weighted ROI calculation (using fraction of ORIGINAL position as weight)
+                    total_weighted_roi += roi_pct * sold_fraction_of_original
+                    total_weight += sold_fraction_of_original
             
-            # If we didn't exit 100%, add remaining at break-even
-            if total_weight < 1.0:
-                remaining_percent = 1.0 - total_weight
-                remaining_value = original_investment * remaining_percent
+            # Add any remaining position at last known ROI (if we didn't sell 100%)
+            # Edge cases:
+            # - If final exit was 100%, remaining_position_fraction = 0, skip this
+            # - If no exits yet, remaining_position_fraction = 1.0, use 0% ROI (still at entry)
+            if remaining_position_fraction > 0.001:  # Small epsilon to handle floating point errors
+                if all_exits:
+                    # Use last exit's ROI to value remaining position
+                    last_roi = all_exits[-1].get('roi_pct', 0)
+                else:
+                    # No exits yet - still holding at entry price (0% ROI)
+                    last_roi = 0
+                
+                full_position_value = 10.0 * (1 + last_roi / 100.0)
+                remaining_value = full_position_value * remaining_position_fraction
                 investment_10_return += remaining_value
             
             # Final weighted ROI

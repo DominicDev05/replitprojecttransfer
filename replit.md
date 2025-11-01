@@ -42,9 +42,14 @@ Focus: Minimize rugs and major losses through data-driven optimization.
   - Fixed ALL panic override code paths (dump_depth_predictor, scoring, messaging)
   - Research: Memecoins are 50× more volatile than Bitcoin, winners pump after dips
 - **DATABASE CALCULATION FIX (Nov 1, 2025)**: Fixed token_performance table ROI calculations
-  - Root cause: percent_to_exit field was NOT being saved to database (always NULL)
-  - Impact: Kardex showing $33 from $10 instead of correct $11.30 (counted each TP as 100%)
-  - Fix: Now extracts percent_to_exit from exit_score_result and saves to ExitSignal table
+  - Root cause #1: percent_to_exit field was NOT being saved to database (always NULL)
+  - Root cause #2: AI was returning 100% for "partial" exits (emergency overrides bypassed TP-based clamping)
+  - Root cause #3: Calculation logic wrong - treated percentages as "% of original" instead of "% of remaining"
+  - Impact: Kardex showing $33 from $10 instead of correct calculation
+  - Fixes:
+    - Now extracts percent_to_exit from exit_score_result and saves to ExitSignal table
+    - AI partial exits NEVER return 100% - clamped to 25-50% (TP1), 30-60% (TP2), 40-85% (TP3)
+    - $10 calculation now uses "% of REMAINING position" logic (e.g., $10 → +80% → sell 50% ($9) → +100% → sell 70% of remaining ($7))
   - Missing tokens: Only tokens with exit signals create token_performance records
 
 ## System Architecture

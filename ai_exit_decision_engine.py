@@ -1312,99 +1312,103 @@ class AIExitDecisionEngine:
         """
         Calculate optimal exit percentage using tiered allocation curve
         Integrates: dump depth prediction + recovery potential + historical learning
+        
+        🚨 CRITICAL: This function is for PARTIAL exits only - NEVER return 100%!
+        100% exits should use action_type='full', not 'partial'
         """
         # 🚨 EMERGENCY OVERRIDE: Liquidity removal / rug pull
+        # NOTE: Even for emergencies, partial exits max out at 85% to leave room for slippage/recovery
+        # A TRUE rug pull (liquidity = 0) should trigger action_type='full', not 'partial'
         current_liquidity = context.get('current_liquidity', 0)
+        base_percent = 50.0  # Default partial exit percentage
+        
         if current_liquidity == 0:
-            logger.error("🚨 RUG PULL: Liquidity removed, forcing 100% exit")
-            return 100.0
-        
-        # 🚨 ATH DUMP OVERRIDE - Only on SEVERE dumps (>50%), not normal volatility
+            logger.error("🚨 RUG PULL: Liquidity removed - setting base to 85% (will be clamped by TP level)")
+            base_percent = 85.0
+        # 🚨 ATH DUMP OVERRIDE - Only on SEVERE dumps (>40%), not normal volatility
         # Research: -20% to -50% dips are NORMAL memecoin volatility, don't panic!
-        is_dumping_from_ath = context.get('is_dumping_from_ath', False)
-        dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
-        
-        if dump_from_ath_pct > 60:
-            # RUG PULL TERRITORY: >60% dump from ATH = likely rug, exit immediately
-            logger.error(f"🚨 RUG PULL ALERT: {dump_from_ath_pct:.1f}% dump from ATH - forcing 100% exit!")
-            return 100.0
-        elif dump_from_ath_pct > 50:
-            # SEVERE dump (>50%) - aggressive exit but not full panic
-            logger.warning(f"⚠️ SEVERE DUMP: {dump_from_ath_pct:.1f}% dump from ATH - forcing 85% exit")
-            return 85.0
-        
-        # === STAGE 1: Query Historical Learning ===
-        historical_profile = exit_learning_analyzer.find_similar_exits(context)
-        
-        # === STAGE 2: Predict Dump Depth ===
-        dump_severity, dump_confidence, dump_details = dump_depth_predictor.predict_dump_depth(
-            context, historical_profile
-        )
-        expected_dump_pct = dump_details.get('expected_dump_pct', 25.0)
-        
-        # === STAGE 3: Score Recovery Potential ===
-        recovery_potential = recovery_potential_scorer.score_recovery_potential(
-            context, historical_profile
-        )
-        
-        # === STAGE 4: Tiered Exit Allocation Curve ===
-        # Map (dump_severity, recovery_potential) → exit percentage
-        
-        if dump_severity == DumpSeverity.SEVERE:
-            # SEVERE dump expected (>35%)
-            if recovery_potential < 0.3:
-                # Severe dump + low recovery = FULL EXIT
-                base_percent = 85.0
-                logger.warning(f"🔴 SEVERE DUMP + LOW RECOVERY: {expected_dump_pct:.0f}% dump expected, {recovery_potential:.0%} recovery - exiting {base_percent:.0f}%")
-            elif recovery_potential < 0.5:
-                # Severe dump + moderate recovery = LARGE EXIT
-                base_percent = 70.0
-                logger.warning(f"🟠 SEVERE DUMP + MODERATE RECOVERY: {expected_dump_pct:.0f}% dump expected - exiting {base_percent:.0f}%")
-            else:
-                # Severe dump + high recovery = SIGNIFICANT EXIT
-                base_percent = 55.0
-                logger.info(f"🟡 SEVERE DUMP + HIGH RECOVERY: {expected_dump_pct:.0f}% dump expected but recovery likely - exiting {base_percent:.0f}%")
-        
-        elif dump_severity == DumpSeverity.MEDIUM:
-            # MEDIUM dump expected (15-35%)
-            if recovery_potential < 0.3:
-                # Medium dump + low recovery = LARGE EXIT
-                base_percent = 60.0
-                logger.info(f"🟠 MEDIUM DUMP + LOW RECOVERY: {expected_dump_pct:.0f}% dump expected - exiting {base_percent:.0f}%")
-            elif recovery_potential < 0.5:
-                # Medium dump + moderate recovery = MODERATE EXIT
-                base_percent = 45.0
-                logger.info(f"🟡 MEDIUM DUMP + MODERATE RECOVERY: {expected_dump_pct:.0f}% dump expected - exiting {base_percent:.0f}%")
-            else:
-                # Medium dump + high recovery = BALANCED EXIT
-                base_percent = 30.0
-                logger.info(f"🟢 MEDIUM DUMP + HIGH RECOVERY: {expected_dump_pct:.0f}% dump expected but strong recovery - exiting {base_percent:.0f}%")
-        
-        else:  # DumpSeverity.MINOR
-            # MINOR dump expected (0-15%)
-            if recovery_potential < 0.3:
-                # Minor dump + low recovery = MODERATE EXIT
-                base_percent = 40.0
-                logger.info(f"🟡 MINOR DUMP + LOW RECOVERY: {expected_dump_pct:.0f}% dip expected - exiting {base_percent:.0f}%")
-            elif recovery_potential < 0.5:
-                # Minor dump + moderate recovery = SMALL EXIT
-                base_percent = 25.0
-                logger.info(f"🟢 MINOR DUMP + MODERATE RECOVERY: {expected_dump_pct:.0f}% dip expected - exiting {base_percent:.0f}%")
-            else:
-                # Minor dump + high recovery = MINIMAL EXIT
-                base_percent = 15.0
-                logger.info(f"🟢 MINOR DUMP + HIGH RECOVERY: {expected_dump_pct:.0f}% dip expected, strong recovery likely - exiting {base_percent:.0f}%")
-        
-        # === STAGE 5: Store Decision Evidence ===
-        # Cache evidence for DecisionEvidence creation
-        context['_decision_evidence'] = {
-            'dump_severity': dump_severity.value,
-            'expected_dump_pct': expected_dump_pct,
-            'recovery_potential': recovery_potential,
-            'dump_confidence': dump_confidence,
-            'historical_profile': historical_profile,
-            'dump_details': dump_details
-        }
+        elif context.get('dump_from_ath_pct', 0) > 60:
+            # RUG PULL TERRITORY: >60% dump from ATH = likely rug
+            logger.error(f"🚨 RUG PULL ALERT: {context.get('dump_from_ath_pct', 0):.1f}% dump from ATH - base 85%")
+            base_percent = 85.0
+        elif context.get('dump_from_ath_pct', 0) > 40:
+            # SEVERE dump (>40%) - aggressive exit
+            logger.warning(f"⚠️ SEVERE DUMP: {context.get('dump_from_ath_pct', 0):.1f}% dump from ATH - base 75%")
+            base_percent = 75.0
+        else:
+            # Normal conditions - use tiered allocation curve
+            # === STAGE 1: Query Historical Learning ===
+            historical_profile = exit_learning_analyzer.find_similar_exits(context)
+            
+            # === STAGE 2: Predict Dump Depth ===
+            dump_severity, dump_confidence, dump_details = dump_depth_predictor.predict_dump_depth(
+                context, historical_profile
+            )
+            expected_dump_pct = dump_details.get('expected_dump_pct', 25.0)
+            
+            # === STAGE 3: Score Recovery Potential ===
+            recovery_potential = recovery_potential_scorer.score_recovery_potential(
+                context, historical_profile
+            )
+            
+            # === STAGE 4: Tiered Exit Allocation Curve ===
+            # Map (dump_severity, recovery_potential) → exit percentage
+            
+            if dump_severity == DumpSeverity.SEVERE:
+                # SEVERE dump expected (>35%)
+                if recovery_potential < 0.3:
+                    # Severe dump + low recovery = FULL EXIT
+                    base_percent = 85.0
+                    logger.warning(f"🔴 SEVERE DUMP + LOW RECOVERY: {expected_dump_pct:.0f}% dump expected, {recovery_potential:.0%} recovery - exiting {base_percent:.0f}%")
+                elif recovery_potential < 0.5:
+                    # Severe dump + moderate recovery = LARGE EXIT
+                    base_percent = 70.0
+                    logger.warning(f"🟠 SEVERE DUMP + MODERATE RECOVERY: {expected_dump_pct:.0f}% dump expected - exiting {base_percent:.0f}%")
+                else:
+                    # Severe dump + high recovery = SIGNIFICANT EXIT
+                    base_percent = 55.0
+                    logger.info(f"🟡 SEVERE DUMP + HIGH RECOVERY: {expected_dump_pct:.0f}% dump expected but recovery likely - exiting {base_percent:.0f}%")
+            
+            elif dump_severity == DumpSeverity.MEDIUM:
+                # MEDIUM dump expected (15-35%)
+                if recovery_potential < 0.3:
+                    # Medium dump + low recovery = LARGE EXIT
+                    base_percent = 60.0
+                    logger.info(f"🟠 MEDIUM DUMP + LOW RECOVERY: {expected_dump_pct:.0f}% dump expected - exiting {base_percent:.0f}%")
+                elif recovery_potential < 0.5:
+                    # Medium dump + moderate recovery = MODERATE EXIT
+                    base_percent = 45.0
+                    logger.info(f"🟡 MEDIUM DUMP + MODERATE RECOVERY: {expected_dump_pct:.0f}% dump expected - exiting {base_percent:.0f}%")
+                else:
+                    # Medium dump + high recovery = BALANCED EXIT
+                    base_percent = 30.0
+                    logger.info(f"🟢 MEDIUM DUMP + HIGH RECOVERY: {expected_dump_pct:.0f}% dump expected but strong recovery - exiting {base_percent:.0f}%")
+            
+            else:  # DumpSeverity.MINOR
+                # MINOR dump expected (0-15%)
+                if recovery_potential < 0.3:
+                    # Minor dump + low recovery = MODERATE EXIT
+                    base_percent = 40.0
+                    logger.info(f"🟡 MINOR DUMP + LOW RECOVERY: {expected_dump_pct:.0f}% dip expected - exiting {base_percent:.0f}%")
+                elif recovery_potential < 0.5:
+                    # Minor dump + moderate recovery = SMALL EXIT
+                    base_percent = 25.0
+                    logger.info(f"🟢 MINOR DUMP + MODERATE RECOVERY: {expected_dump_pct:.0f}% dip expected - exiting {base_percent:.0f}%")
+                else:
+                    # Minor dump + high recovery = MINIMAL EXIT
+                    base_percent = 15.0
+                    logger.info(f"🟢 MINOR DUMP + HIGH RECOVERY: {expected_dump_pct:.0f}% dip expected, strong recovery likely - exiting {base_percent:.0f}%")
+            
+            # === STAGE 5: Store Decision Evidence ===
+            # Cache evidence for DecisionEvidence creation
+            context['_decision_evidence'] = {
+                'dump_severity': dump_severity.value,
+                'expected_dump_pct': expected_dump_pct,
+                'recovery_potential': recovery_potential,
+                'dump_confidence': dump_confidence,
+                'historical_profile': historical_profile,
+                'dump_details': dump_details
+            }
         
         # 🎯 CRITICAL FIX: Partial exits should be true partials, not full exits
         # For PARTIAL exit action, cap at reasonable partial percentages
