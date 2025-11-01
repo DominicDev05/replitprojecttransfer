@@ -1,0 +1,71 @@
+~/workspace$ # Find where logs are stored
+ls -la *.log
+
+# OR check if logs are in a different location
+find . -name "*.log" -type f
+
+# Check the most recent log entries
+tail -100 production.log
+
+# Or if logs go to stdout/stderr
+journalctl -u your-app-name --since "1 hour ago"
+#-rw-r--r-- 1 runner runner  6673 Oct 26 22:31 bot.log
+-rw-r--r-- 1 runner runner 65216 Sep 15 16:19 signal_security.log
+-rw-r--r-- 1 runner runner  2686 Sep  5 14:22 telegram_sender.log
+./logs/pipeline_stdout.log
+./logs/pipeline_stderr.log
+./logs/full_pipeline_test_20250418_120938.log
+./logs/pipeline_output.log
+./logs/pipeline_error.log
+./logs/pipeline_startup.log
+./logs/integrated_startup.log
+./logs/integrated_pipeline_20250509.log
+./logs/jupiter_api_detailed.log
+./logs/dexscreener_api_detailed.log
+./logs/api_diagnostics.log
+./logs/pipeline_debug.log
+./logs/api_reliability.log
+./logs/pipeline_api.log
+./logs/final_integration.log
+./logs/cloudflare_api.log
+./logs/optimized_pipeline.log
+./logs/parallel_discovery.log
+./logs/discovery_sources.log
+./logs/resilient_pipeline.log
+./logs/enhanced_api_clients.log
+./logs/optimized_discovery.log
+./logs/flexible_filter.log
+./logs/enhanced_discovery.log
+./logs/dexscreener_test.log
+./logs/quick_discovery.log
+./logs/integrated_pipeline.log
+./logs/dexscreener_pipeline.log
+./logs/fast_discovery.log
+./logs/memecoin_discoverer.log
+./logs/full_system.log
+./logs/pipeline.log
+./logs/channel_sender.log
+./logs/keyword_generator.log
+./logs/birdeye_api.log
+./logs/dexscreener_scraper.log
+./logs/workflow_watchdog.log
+./logs/social_verification.log
+./logs/discovery_stdout.log
+./logs/discovery_stderr.log
+./logs/filter_discovery.log
+./logs/filter_pipeline.log
+./logs/robust_bot.log
+./logs/pipeline_launcher.log
+./logs/discovery_output.log
+./logs/connector_output.log
+./logs/pipeline_connector.log
+./logs/discovery_bot.log
+./logs/volume_filtered_main.log
+./logs/signals.log
+./telegram_sender.log
+./signal_security.log
+./bot.log
+tail: cannot open 'production.log' for reading: No such file or directory
+journalctl: command not installed. Multiple versions of this command were found in Nix.
+Select one to run (or press Ctrl-C to cancel):
+> #
