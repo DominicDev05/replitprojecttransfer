@@ -1366,10 +1366,25 @@ class AIExitDecisionEngine:
             'dump_details': dump_details
         }
         
-        # Final bounds: Ensure exit percentage stays in reasonable range
-        final_percent = max(15.0, min(85.0, base_percent))
+        # 🎯 CRITICAL FIX: Partial exits should be true partials, not full exits
+        # For PARTIAL exit action, cap at reasonable partial percentages
+        # Full exits (100%) should use the 'full' action type, not 'partial'
         
-        logger.info(f"🎯 FINAL EXIT PERCENTAGE: {final_percent:.0f}% (tiered allocation curve)")
+        # Calculate position-aware exit based on TP number
+        tp_signals_sent = context.get('tp_signals_sent', 0)
+        
+        # Apply stricter bounds for partial exits to ensure we're actually doing partials
+        if tp_signals_sent == 0:
+            # First TP: Exit 25-50% maximum (keep majority of position)
+            final_percent = max(25.0, min(50.0, base_percent))
+        elif tp_signals_sent == 1:
+            # Second TP: Exit 30-60% of REMAINING (which is ~20-40% of original if first was 33%)
+            final_percent = max(30.0, min(60.0, base_percent))
+        else:
+            # Third TP: Can exit larger portion of remaining
+            final_percent = max(40.0, min(85.0, base_percent))
+        
+        logger.info(f"🎯 FINAL EXIT PERCENTAGE: {final_percent:.0f}% of current position (TP #{tp_signals_sent + 1}/3, tiered allocation curve)")
         
         return final_percent
     
