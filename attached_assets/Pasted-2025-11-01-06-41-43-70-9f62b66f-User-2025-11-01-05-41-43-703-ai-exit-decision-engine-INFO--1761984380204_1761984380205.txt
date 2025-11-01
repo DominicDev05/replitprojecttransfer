@@ -1,0 +1,92 @@
+2025-11-01 06:41:43.70
+9f62b66f
+User
+2025-11-01 05:41:43,703 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.20, Exhaustion: 0.20
+2025-11-01 06:43:27.38
+9f62b66f
+User
+2025-11-01 05:43:27,380 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.50, Exhaustion: 0.20
+2025-11-01 06:43:27.44
+9f62b66f
+User
+2025-11-01 05:43:27,448 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.50, Exhaustion: 0.20
+2025-11-01 06:43:27.44
+9f62b66f
+User
+2025-11-01 05:43:27,449 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.50, Exhaustion: 0.20
+2025-11-01 06:44:27.67
+9f62b66f
+User
+2025-11-01 05:44:27,674 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.50, Exhaustion: 0.20
+2025-11-01 06:44:27.74
+9f62b66f
+User
+2025-11-01 05:44:27,740 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.50, Exhaustion: 0.20
+2025-11-01 06:44:27.74
+9f62b66f
+User
+2025-11-01 05:44:27,740 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.50, Exhaustion: 0.20
+2025-11-01 06:45:33.29
+9f62b66f
+User
+2025-11-01 05:45:33,297 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.50, Exhaustion: 0.20
+2025-11-01 06:45:33.36
+9f62b66f
+User
+2025-11-01 05:45:33,361 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.50, Exhaustion: 0.20
+2025-11-01 06:45:33.36
+9f62b66f
+User
+2025-11-01 05:45:33,362 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.50, Exhaustion: 0.20
+2025-11-01 06:46:47.03
+9f62b66f
+User
+2025-11-01 05:46:47,038 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.45, Exhaustion: 0.20
+2025-11-01 06:46:47.10
+9f62b66f
+User
+2025-11-01 05:46:47,107 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.45, Exhaustion: 0.20
+2025-11-01 06:46:47.10
+9f62b66f
+User
+2025-11-01 05:46:47,108 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.45, Exhaustion: 0.20
+2025-11-01 06:48:08.86
+9f62b66f
+User
+2025-11-01 05:48:08,867 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.45, Exhaustion: 0.20
+2025-11-01 06:48:08.94
+9f62b66f
+User
+2025-11-01 05:48:08,946 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.45, Exhaustion: 0.20
+2025-11-01 06:48:08.94
+9f62b66f
+User
+2025-11-01 05:48:08,946 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.45, Exhaustion: 0.20
+2025-11-01 06:49:35.79
+9f62b66f
+User
+2025-11-01 05:49:35,792 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.50, Exhaustion: 0.20
+2025-11-01 06:49:35.87
+9f62b66f
+User
+2025-11-01 05:49:35,878 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.50, Exhaustion: 0.20
+2025-11-01 06:49:35.87
+9f62b66f
+User
+2025-11-01 05:49:35,879 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.50, Exhaustion: 0.20
+2025-11-01 06:51:15.33
+9f62b66f
+User
+2025-11-01 05:51:15,333 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.20, Exhaustion: 0.20
+2025-11-01 06:51:15.40
+9f62b66f
+User
+2025-11-01 05:51:15,403 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.20, Exhaustion: 0.20
+2025-11-01 06:51:15.40
+9f62b66f
+User
+2025-11-01 05:51:15,404 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.20, Exhaustion: 0.20
+2025-11-01 06:54:58.34
+9f62b66f
+User
+2025-11-01 05:54:58,344 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.10, Exhaustion: 0.35
