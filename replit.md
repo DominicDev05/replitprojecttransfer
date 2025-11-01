@@ -51,6 +51,15 @@ Focus: Minimize rugs and major losses through data-driven optimization.
     - AI partial exits NEVER return 100% - clamped to 25-50% (TP1), 30-60% (TP2), 40-85% (TP3)
     - $10 calculation now uses "% of REMAINING position" logic (e.g., $10 → +80% → sell 50% ($9) → +100% → sell 70% of remaining ($7))
   - Missing tokens: Only tokens with exit signals create token_performance records
+- **TOKEN PERFORMANCE DATABASE BUG FIX (Nov 1, 2025)**: Fixed critical bug where tokens weren't being saved to token_performance table
+  - Root cause: Deprecated retry wrapper (_db_operation_with_retry) silently failed when production_logger threw exceptions
+  - Impact: GORO token exit signal saved, but _update_token_performance() never called
+  - Fixes:
+    - Replaced deprecated retry wrapper with _db_retry_with_engine_refresh (5 retries with exponential backoff)
+    - Wrapped all production_logger calls in try-except to prevent them from breaking database operations
+    - Changed exception handling to re-raise exceptions for proper retry logic
+    - Applied fix to both entry and exit signal recording functions
+  - Result: All tokens with exit signals now reliably create token_performance records
 
 ## System Architecture
 
