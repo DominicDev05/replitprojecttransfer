@@ -1,0 +1,52 @@
+11-02 09:27:35
+2025-11-02 08:27:35,076 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: NUTFLIX ($118850 MC)
+11-02 09:27:35
+2025-11-02 08:27:35,076 - solana_tracker_discovery - INFO - ✅ Age validated: NUTFLIX (365.9 min old)
+11-02 09:27:35
+2025-11-02 08:27:35,100 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for NUTFLIX - allowing processing
+11-02 09:27:35
+2025-11-02 08:27:35,101 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: NUTFLIX - Volume/MC: 4.8x, Liquidity/MC: 0.3%
+11-02 09:27:40
+2025-11-02 08:27:40,971 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating NUTFLIX - retry system candidate
+11-02 09:27:40
+2025-11-02 08:27:40,971 - __main__ - INFO - ⏭️ Skipping NUTFLIX - signal already sent recently
+11-02 09:30:41
+2025-11-02 08:30:41,528 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: NUTFLIX ($132330 MC)
+11-02 09:30:41
+2025-11-02 08:30:41,528 - solana_tracker_discovery - INFO - ✅ Age validated: NUTFLIX (9.0 min old)
+11-02 09:30:41
+2025-11-02 08:30:41,529 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: NUTFLIX ($101860 MC)
+11-02 09:30:41
+2025-11-02 08:30:41,529 - solana_tracker_discovery - INFO - ✅ Age validated: NUTFLIX (369.0 min old)
+11-02 09:30:41
+2025-11-02 08:30:41,557 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for NUTFLIX - allowing processing
+11-02 09:30:41
+2025-11-02 08:30:41,570 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for NUTFLIX - allowing processing
+11-02 09:30:46
+2025-11-02 08:30:46,010 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating NUTFLIX - retry system candidate
+11-02 09:30:46
+2025-11-02 08:30:46,010 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: NUTFLIX
+11-02 09:30:46
+2025-11-02 08:30:46,012 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for NUTFLIX - allowing processing
+11-02 09:30:46
+2025-11-02 08:30:46,013 - __main__ - INFO - 💾 Saved NUTFLIX (EVkTjDyQ...) to memory to prevent reprocessing
+11-02 09:30:46
+2025-11-02 08:30:46,013 - __main__ - INFO - 🔍 Verifying data with DexScreener for NUTFLIX
+11-02 09:30:46
+2025-11-02 08:30:46,091 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for NUTFLIX: MC=$132,759, Liquidity=$0 (Ratio: N/A)
+11-02 09:30:46
+2025-11-02 08:30:46,091 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for NUTFLIX (missing data)
+11-02 09:30:46
+2025-11-02 08:30:46,092 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $10,959 for NUTFLIX (missing data)
+11-02 09:30:46
+2025-11-02 08:30:46,092 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $5,319 for NUTFLIX (missing data)
+11-02 09:30:46
+2025-11-02 08:30:46,092 - dexscreener_data_verifier - INFO - ✅ Data corrected for NUTFLIX using DexScreener
+11-02 09:30:46
+2025-11-02 08:30:46,092 - __main__ - INFO - ✅ Data corrected by DexScreener for NUTFLIX
+11-02 09:30:46
+2025-11-02 08:30:46,092 - __main__ - INFO - 📈 Analyzing chart trends for NUTFLIX
+11-02 09:30:46
+2025-11-02 08:30:46,524 - __main__ - INFO - 🔍 Real-time market validation for NUTFLIX
+11-02 09:30:46
+2025-11-02 08:30:46,599 - __main__ - WARNING - ❌ Market validation FAILED for NUTFLIX: No Solana trading pairs found
