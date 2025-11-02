@@ -28,27 +28,55 @@ token_performance table: 0 rows (COMPLETELY EMPTY!)
 
 ## 🎯 Root Cause
 
-The `_update_token_performance()` function has a validation layer that blocks database writes if entry metrics are invalid:
+**CRITICAL DISCOVERY**: There were TWO validation layers blocking SELL signals, not just one!
+
+### Validation Layer #1: `_record_exit_to_database()` (LINE 632)
+This was the **ACTUAL BLOCKER** preventing SELL signals from being saved:
 
 ```python
-# Line 368 in unified_sender.py - THE BUG
+# Line 632 in unified_sender.py - THE PRIMARY BUG
+if not validate_before_db_write(metrics_to_validate, 'exit_signals', token_name):
+    logger.error(f"🚫 VALIDATION FAILED - Blocking exit signal write...")
+    return False  # ❌ RETURNS FALSE - EXIT NEVER SAVED TO DATABASE!
+```
+
+**Critical Impact**: When this validation failed, the function returned `False` immediately. The exit signal was NEVER saved to `exit_signals` table, which meant `_update_token_performance()` was never even called!
+
+### Validation Layer #2: `_update_token_performance()` (LINE 373)
+This was a secondary validation that would have blocked token_performance updates IF the exit signal had made it past the first validation:
+
+```python
+# Line 373 in unified_sender.py - THE SECONDARY BUG
 if not validate_before_db_write(entry_metrics, 'token_performance', token_name):
     logger.error(f"🚫 VALIDATION FAILED - Skipping token_performance update...")
     return  # ❌ SKIP THE UPDATE - NO RECORD CREATED!
 ```
 
-**Why validation failed:**
+**Why BOTH validations failed for SELL signals:**
 1. When sell signals are sent by the monitoring system, the `token_data` doesn't contain `entry_price` or `entry_market_cap`
-2. These fields default to `0.0` in the exit_signals record (line 657-658)
+2. These fields default to `0.0` or `None` when missing
 3. The validator sees `entry_price=0.0` and `entry_market_cap=0.0`
-4. Validation fails because 0 is below the minimum threshold
-5. Update is SKIPPED - no token_performance record created
-6. **AI loses all learning data from that token**
+4. Validation #1 fails → Function returns False → Exit signal NEVER saved to exit_signals table
+5. Since exit signal wasn't saved, `_update_token_performance()` was never called
+6. Even if it was called, Validation #2 would have blocked it anyway
+7. **Result: AI had ZERO learning data from SELL signals**
 
 ## ✅ The Fix
 
-Changed line 373 to allow placeholder values (0 or None) for entry metrics:
+**TWO changes required** to fix both validation layers:
 
+### Fix #1: Allow placeholders in `_record_exit_to_database()` (LINE 632)
+```python
+# BEFORE (line 628):
+if not validate_before_db_write(metrics_to_validate, 'exit_signals', token_name):
+
+# AFTER (line 632):
+if not validate_before_db_write(metrics_to_validate, 'exit_signals', token_name, allow_placeholders=True):
+```
+
+**Impact**: Exit signals can now be saved to the `exit_signals` table even when entry data is missing.
+
+### Fix #2: Allow placeholders in `_update_token_performance()` (LINE 373)
 ```python
 # BEFORE (line 368):
 if not validate_before_db_write(entry_metrics, 'token_performance', token_name):
@@ -57,11 +85,14 @@ if not validate_before_db_write(entry_metrics, 'token_performance', token_name):
 if not validate_before_db_write(entry_metrics, 'token_performance', token_name, allow_placeholders=True):
 ```
 
+**Impact**: Token performance records can now be created even when entry data is missing.
+
 **Why this works:**
 - The `allow_placeholders=True` flag tells the validator to accept 0 or None values
 - We can still calculate ROI and track performance even without perfect entry data
 - The ROI in exit_signals is calculated from the actual entry price (tracked internally by monitoring system)
 - Entry price/MC are optional metadata - not critical for AI learning
+- **Both fixes are required**: Without Fix #1, exits aren't saved. Without Fix #2, token_performance isn't created.
 
 ## 📋 Deployment Steps
 
@@ -176,9 +207,11 @@ Without token_performance data, the AI is **blind** to all sell signals and cann
 
 ## 📝 Files Modified
 
-1. **unified_sender.py** (line 373)
-   - Added `allow_placeholders=True` to validation call
-   - Allows 0/None entry values for token_performance updates
+1. **unified_sender.py** (TWO LINES CHANGED)
+   - **Line 632**: Added `allow_placeholders=True` to validation in `_record_exit_to_database()`
+     - **CRITICAL**: This was the primary blocker preventing exit_signals from being saved
+   - **Line 373**: Added `allow_placeholders=True` to validation in `_update_token_performance()`
+     - Secondary blocker preventing token_performance records from being created
 
 2. **backfill_token_performance.py** (new)
    - Script to recover historical token_performance data

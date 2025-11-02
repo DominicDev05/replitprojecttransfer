@@ -1,11 +1,15 @@
 # 🚀 Deployment Steps - Fix Sell Signals Not Saving to token_performance
 
 ## What Was Fixed
-Your sell signals were being sent to Telegram successfully, but they weren't being saved to the `token_performance` table. This meant the AI had NO data to learn from exits and improve its strategy.
+Your sell signals were being sent to Telegram successfully, but they weren't being saved to EITHER the `exit_signals` OR `token_performance` tables. This meant the AI had NO data to learn from exits and improve its strategy.
 
-**The problem**: Validation was too strict and rejected exit data when entry_price or entry_market_cap were missing (which is common for monitoring system sell signals).
+**The problem**: There were TWO validation layers blocking SELL signals:
+1. **Primary blocker**: `_record_exit_to_database()` validation rejected exit data with missing entry_price/entry_market_cap
+2. **Secondary blocker**: `_update_token_performance()` validation would have rejected it too
 
-**The fix**: One line change - allow placeholder values (0 or None) in the validation so updates aren't blocked.
+When validation #1 failed, the exit signal was never saved to the database at all, so validation #2 never even ran.
+
+**The fix**: TWO line changes - allow placeholder values (0 or None) in BOTH validations so neither blocks the database writes.
 
 ---
 

@@ -615,6 +615,7 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 logger.info(f"💾 [DATABASE CONNECTION] Writing exit to: {db_url_masked}")
                 
                 # 🔥 VALIDATION LAYER: Validate metrics before database write
+                # 🔥 FIX: Allow placeholders for entry data that may be missing in SELL signals
                 from validators.metrics import validate_before_db_write
                 
                 metrics_to_validate = {
@@ -625,7 +626,7 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                     'roi_pct': roi_percent,
                 }
                 
-                if not validate_before_db_write(metrics_to_validate, 'exit_signals', token_name):
+                if not validate_before_db_write(metrics_to_validate, 'exit_signals', token_name, allow_placeholders=True):
                     logger.error(f"🚫 VALIDATION FAILED - Blocking exit signal write for {token_name}")
                     return False  # Block the write
                 

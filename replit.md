@@ -71,15 +71,20 @@ Focus: Minimize rugs and major losses through data-driven optimization.
     - Removed partial percentage from SELL signal messages
     - Updated signal tracking to always show "AI_SELL_100%"
   - Result: All SELL signals now correctly show and execute as 100% exits
-- **CRITICAL: SELL SIGNALS NOT SAVING TO TOKEN_PERFORMANCE (Nov 2, 2025)**: Fixed validation blocking all token_performance updates
-  - Root cause: Strict validation rejected 0 values for entry_price/entry_market_cap, which are often missing in sell signals from monitoring system
-  - Impact: **100% of sell signals** failed to create token_performance records - AI had ZERO learning data from exits
+- **CRITICAL: SELL SIGNALS NOT SAVING TO TOKEN_PERFORMANCE (Nov 2, 2025)**: Fixed TWO validation layers blocking all SELL signal database writes
+  - Root cause: Strict validation rejected 0 values for entry_price/entry_market_cap at TWO points in the code
+    1. **Primary blocker (line 632)**: `_record_exit_to_database()` validation blocked exit_signals table writes
+    2. **Secondary blocker (line 373)**: `_update_token_performance()` validation blocked token_performance table writes
+  - Impact: **100% of sell signals** failed to save to ANY database table - AI had ZERO learning data from exits
   - Production evidence:
-    - exit_signals table: 10 rows (Drop Campaigns, Rick, Kardex, etc.)
+    - exit_signals table: 10 rows initially (only TAKE_PROFIT signals saved, zero SELL signals)
     - token_performance table: 0 rows (COMPLETELY EMPTY)
-    - Logs showed "VALIDATION FAILED" and "Skipping token_performance update" for every exit
-  - Fix: Added `allow_placeholders=True` to validation in _update_token_performance (unified_sender.py line 373)
-    - Now accepts 0/None entry values since ROI can still be calculated from exit_signals data
+    - Logs showed "VALIDATION FAILED" and "Blocking exit signal write" for every SELL signal
+    - TAKE_PROFIT signals worked because they had valid entry data from discovery signals
+  - Fix: Added `allow_placeholders=True` to BOTH validation calls (unified_sender.py lines 632 and 373)
+    - Line 632: Allow missing entry data in exit_signals table writes
+    - Line 373: Allow missing entry data in token_performance table writes
+    - Now accepts 0/None entry values since ROI can still be calculated from monitoring system data
     - Entry price/MC are optional metadata, not critical for AI learning
   - Backfill: Created backfill_token_performance.py to recover historical data from all existing exit_signals
   - Result: AI learning system now has complete exit data for pattern learning and strategy improvement
