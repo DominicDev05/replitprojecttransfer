@@ -183,3 +183,76 @@ This bug highlighted the need for:
 **Reviewed**: ✅ Architect approved  
 **Ready**: ✅ Ready for production deployment  
 **Date**: November 1, 2025
+
+
+## 🚨 CRITICAL UPDATE - November 2, 2025: ACTUAL Root Cause Found
+
+### The REAL Bug
+After deploying the first fix, FUDERNAKAMOTO and multiple other tokens STILL failed to save to token_performance. Investigation revealed the actual bug:
+
+**Line 599 in `_record_exit_to_database` had INVALID Python f-string syntax:**
+```python
+# BROKEN CODE - Invalid f-string format specifier
+logger.info(f"💾 [DATABASE EXIT DATA] Address: {token_address}, Max ROI: {max_roi:.1f if max_roi is not None else 'N/A'}%, Hours: {hours_held:.1f if hours_held is not None else \N/A'}h")
+```
+
+### Why This Broke Everything
+- Python f-strings CANNOT have ternary operators inside the format specifier (the `:.1f` part)
+- This threw a `ValueError: Invalid format specifier` exception BEFORE any logging occurred
+- The exception was caught by the outer try-except in `send_full_exit`, which just logged the error
+- Since the Telegram message was already sent, the bot thought everything worked
+- Result: EXIT SIGNAL sent, but DATABASE WRITE completely skipped
+
+### Production Evidence
+Multiple tokens affected (from production error logs):
+```
+2025-11-01 14:05:45 - ERROR - ❌ [UnifiedSender] Error sending exit signal for Labubie: Invalid format specifier...
+2025-11-01 14:27:34 - ERROR - ❌ [UnifiedSender] Error sending take-profit for Optimistic Oracle: Invalid format specifier...
+2025-11-01 15:29:14 - ERROR - ❌ [UnifiedSender] Error sending exit signal for Polybased: Invalid format specifier...
+```
+
+### The Complete Fix
+
+**1. Fixed f-string syntax (lines 600-607):**
+```python
+# Format optional values safely (can't use ternary in f-string format spec)
+max_roi_display = f"{max_roi:.1f}" if max_roi is not None else "N/A"
+hours_held_display = f"{hours_held:.1f}" if hours_held is not None else "N/A"
+logger.info(f"💾 [DATABASE EXIT DATA] Address: {token_address}, Max ROI: {max_roi_display}%, Hours: {hours_held_display}h")
+```
+
+**2. Added trace logging in `send_full_exit` (lines 1635-1647):**
+```python
+logger.error(f"🔍 [TRACE] About to call _record_exit_to_database for {token_name}")
+entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
+max_roi = token_data.get('max_roi', roi_percent)
+logger.error(f"🔍 [TRACE] Calling _record_exit_to_database(exit_type='{signal_type}', roi={roi_percent:.1f}%, hours={monitoring_hours})")
+db_write_success = _record_exit_to_database(token_data, signal_type, roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result)
+logger.error(f"🔍 [TRACE] _record_exit_to_database returned: {db_write_success}")
+
+# Check if database write failed
+if not db_write_success:
+    logger.error(f"🚨 [DATABASE] Exit write returned False for {token_name} - DATA LOSS EVENT!")
+```
+
+### Impact Assessment
+- **BOTH fixes were needed**: 
+  - First fix (retry wrapper) was correct but incomplete
+  - Second fix (f-string syntax) was the actual blocker preventing database writes
+- **All exit signals since Nov 1 were affected** by the f-string bug
+- **Both SELL and TP signals** were broken
+- **Every exited token lost its token_performance record**
+
+### Files Modified
+- `unified_sender.py`: Fixed f-string syntax + added trace logging
+
+### Status
+✅ **Both bugs fixed**  
+✅ **Architect reviewed and approved**  
+⏳ **Ready for production deployment**  
+📊 **Next exit signal will test the fix**
+
+---
+**Date**: November 2, 2025  
+**Critical Priority**: ZERO TOLERANCE FOR DATA LOSS
+

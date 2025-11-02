@@ -596,7 +596,11 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
     # 🔥 ENHANCED LOGGING: Log attempt with full details
     logger.error(f"🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for {token_name}")
     logger.info(f"💾 [DATABASE EXIT WRITE ATTEMPT] Token: {token_name}, Type: {exit_type}, ROI: {roi_percent:.1f}%")
-    logger.info(f"💾 [DATABASE EXIT DATA] Address: {token_address}, Max ROI: {max_roi:.1f if max_roi is not None else 'N/A'}%, Hours: {hours_held:.1f if hours_held is not None else 'N/A'}h")
+    
+    # Format optional values safely (can't use ternary in f-string format spec)
+    max_roi_display = f"{max_roi:.1f}" if max_roi is not None else "N/A"
+    hours_held_display = f"{hours_held:.1f}" if hours_held is not None else "N/A"
+    logger.info(f"💾 [DATABASE EXIT DATA] Address: {token_address}, Max ROI: {max_roi_display}%, Hours: {hours_held_display}h")
     logger.info(f"💾 [DATABASE EXIT REASONING] AI Reasoning: {ai_reasoning[:100] if ai_reasoning else 'N/A'}...")
     
     # 🔥 WRAP WITH RETRY: Define inner function to be retried
