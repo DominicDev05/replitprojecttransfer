@@ -1629,9 +1629,19 @@ class TelegramSignalService:
                 
                 # 🔥 DATABASE PERSISTENCE: Record exit to PostgreSQL for AI learning
                 # 🔥 FIX: Pass correct signal_type to database (TAKE_PROFIT vs SELL)
+                logger.error(f"🔍 [TRACE] About to call _record_exit_to_database for {token_name}")
                 entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
                 max_roi = token_data.get('max_roi', roi_percent)
-                _record_exit_to_database(token_data, signal_type, roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result)
+                logger.error(f"🔍 [TRACE] Calling _record_exit_to_database(exit_type='{signal_type}', roi={roi_percent:.1f}%, hours={monitoring_hours})")
+                db_write_success = _record_exit_to_database(token_data, signal_type, roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result)
+                logger.error(f"🔍 [TRACE] _record_exit_to_database returned: {db_write_success}")
+                
+                # 🔥 CRITICAL: Check if database write failed (returns False on validation/retry failure)
+                if not db_write_success:
+                    logger.error(f"🚨 [DATABASE] Exit write returned False for {token_name} - DATA LOSS EVENT!")
+                    logger.error(f"🚨 [DATABASE] Token will NOT appear in token_performance table!")
+                    # Telegram message was sent - don't fail the whole operation
+                    # But log prominently for debugging
                 
                 # Track in hourly metrics for accurate reporting
                 # 🔥 FIX: Track sell_signals counter for both SELL and TAKE_PROFIT (exit metrics)
