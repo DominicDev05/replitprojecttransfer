@@ -775,33 +775,35 @@ class TokenMonitor:
                 # NEGATIVE ROI - This is a SELL (cut loss), not a TAKE_PROFIT
                 logger.warning(f"🚨 Negative ROI ({current_roi:.1f}%) - Sending SELL instead of TP for {self.state.symbol}")
                 
-                # Generate proper LOSS exit reasoning (not profit-taking reasoning)
-                # Extract core reason from AI decision but reframe as loss exit
-                loss_reasoning = f"AI Exit ({decision.percent_to_exit:.0f}%): Loss protection - {decision.reasoning.split(':', 1)[-1].strip() if ':' in decision.reasoning else decision.reasoning}"
+                # 🔥 CRITICAL FIX: SELL signals are ALWAYS 100% exits, never partial
+                # Extract core reason from AI decision but remove partial exit percentage
+                core_reason = decision.reasoning.split(':', 1)[-1].strip() if ':' in decision.reasoning else decision.reasoning
+                loss_reasoning = f"Loss protection - {core_reason}"
                 
-                # Record the AI decision as a loss exit
+                # Record the AI decision as a FULL exit (100%)
                 exit_strategy_ai.record_ai_exit_decision(
                     token_data=token_data,
-                    decision_type='full',  # Treat as full exit for losses
-                    percent_exit=decision.percent_to_exit,
+                    decision_type='full',  # Full exit for losses
+                    percent_exit=100.0,  # SELL is always 100%
                     roi_at_decision=current_roi,
                     reasoning=loss_reasoning
                 )
                 
                 # Send SELL signal (not TAKE_PROFIT) for negative ROI
+                # 🔥 CRITICAL: Always pass 100.0 for SELL signals, never partial
                 hours_held = (time.time() - self.state.entry_time) / 3600 if self.state.entry_time else None
                 await self.manager._send_sell_signal(
                     self.state,
                     loss_reasoning,
                     monitoring_hours=hours_held,
                     pattern_analysis=decision.pattern_analysis,
-                    percent_to_exit=decision.percent_to_exit,
+                    percent_to_exit=100.0,  # SELL is always 100%
                     decision_evidence=decision.decision_evidence
                 )
                 
                 # Mark as stopped
                 self.state.stop_reason = "AI_SELL_NEGATIVE_ROI"
-                self.state.signals_sent.append(f"AI_SELL_{decision.percent_to_exit:.0f}%")
+                self.state.signals_sent.append("AI_SELL_100%")  # Always 100%
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
             
@@ -1673,10 +1675,17 @@ class TokenMonitoringManager:
             reason: Exit reasoning
             monitoring_hours: Optional tracking duration
             pattern_analysis: Chart pattern analysis data for AI learning
-            percent_to_exit: Percentage of position being exited (default 100.0 for full exit)
+            percent_to_exit: Percentage of position being exited (ALWAYS forced to 100.0 for SELL signals)
         """
-        logger.info(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}")
-        print(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}")
+        # 🔥 CRITICAL GUARD: SELL signals are ALWAYS 100% exits, never partial
+        # This prevents database corruption and user confusion
+        if percent_to_exit != 100.0:
+            logger.warning(f"⚠️ [SELL GUARD] Caller passed percent_to_exit={percent_to_exit}% for SELL signal - FORCING to 100%")
+            logger.warning(f"⚠️ [SELL GUARD] Token: {state.name}, Reason: {reason}")
+            percent_to_exit = 100.0  # Hard override
+        
+        logger.info(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}, percent_to_exit={percent_to_exit}%")
+        print(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}, percent_to_exit={percent_to_exit}%")
         try:
             # 🔒 DATABASE DUPLICATE PREVENTION (Restart-proof)
             if check_signal_already_sent(state.address, 'SELL', state.monitoring_session_id):

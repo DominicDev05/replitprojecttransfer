@@ -62,6 +62,15 @@ Focus: Minimize rugs and major losses through data-driven optimization.
     - Added trace logging in send_full_exit to track database write success/failure
     - Applied fixes to both entry and exit signal recording functions
   - Result: All tokens with exit signals now reliably create token_performance records
+- **SELL SIGNAL PARTIAL EXIT BUG FIX (Nov 2, 2025)**: Fixed SELL signals incorrectly showing partial exit percentages
+  - Root cause: AI was calculating partial exit percentages (e.g., 50%) for loss protection, but SELL signals must ALWAYS be 100% exits
+  - Impact: FUDERNAKAMOTO showed "AI Exit (50%)" instead of full exit, causing user confusion and potential database corruption
+  - Fixes:
+    - Added hard guard in _send_sell_signal to force percent_to_exit=100.0 regardless of caller input
+    - Fixed _execute_partial_exit to force 100% when sending SELL for negative ROI
+    - Removed partial percentage from SELL signal messages
+    - Updated signal tracking to always show "AI_SELL_100%"
+  - Result: All SELL signals now correctly show and execute as 100% exits
 
 ## System Architecture
 
