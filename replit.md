@@ -71,6 +71,18 @@ Focus: Minimize rugs and major losses through data-driven optimization.
     - Removed partial percentage from SELL signal messages
     - Updated signal tracking to always show "AI_SELL_100%"
   - Result: All SELL signals now correctly show and execute as 100% exits
+- **CRITICAL: SELL SIGNALS NOT SAVING TO TOKEN_PERFORMANCE (Nov 2, 2025)**: Fixed validation blocking all token_performance updates
+  - Root cause: Strict validation rejected 0 values for entry_price/entry_market_cap, which are often missing in sell signals from monitoring system
+  - Impact: **100% of sell signals** failed to create token_performance records - AI had ZERO learning data from exits
+  - Production evidence:
+    - exit_signals table: 10 rows (Drop Campaigns, Rick, Kardex, etc.)
+    - token_performance table: 0 rows (COMPLETELY EMPTY)
+    - Logs showed "VALIDATION FAILED" and "Skipping token_performance update" for every exit
+  - Fix: Added `allow_placeholders=True` to validation in _update_token_performance (unified_sender.py line 373)
+    - Now accepts 0/None entry values since ROI can still be calculated from exit_signals data
+    - Entry price/MC are optional metadata, not critical for AI learning
+  - Backfill: Created backfill_token_performance.py to recover historical data from all existing exit_signals
+  - Result: AI learning system now has complete exit data for pattern learning and strategy improvement
 
 ## System Architecture
 

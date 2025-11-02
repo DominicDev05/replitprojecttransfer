@@ -1,0 +1,50 @@
+10-31 08:27:41
+2025-10-31 07:27:41,158 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 5amEEXbtaXZ69st9uyYC3S9V9K22BMYswesHWEsrpump
+10-31 08:54:22
+2025-10-31 07:54:22,922 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Aether
+10-31 08:54:22
+2025-10-31 07:54:22,923 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for EXF5FrswB3rVrwp2VnVwBGMpsKVykYeEqZEJbAq1Sdev
+10-31 11:19:25
+2025-10-31 10:19:25,176 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Goat
+10-31 11:19:25
+2025-10-31 10:19:25,176 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 4yEZxWLDxcF8rVnyP46zCYMiWraL7cRNSFETQ5RRpump
+10-31 11:20:54
+2025-10-31 10:20:54,957 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Goat
+10-31 11:20:54
+2025-10-31 10:20:54,957 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 4yEZxWLDxcF8rVnyP46zCYMiWraL7cRNSFETQ5RRpump
+10-31 11:22:42
+2025-10-31 10:22:42,923 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Goat
+10-31 11:22:42
+2025-10-31 10:22:42,923 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 4yEZxWLDxcF8rVnyP46zCYMiWraL7cRNSFETQ5RRpump
+10-31 17:59:03
+2025-10-31 16:59:03,444 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Beez in the Trap
+10-31 17:59:03
+2025-10-31 16:59:03,444 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for Gn3zXRQWRrUFDCdnA4dpSBns2kUu7Tb1ez1hGirxpump
+10-31 18:00:15
+2025-10-31 17:00:15,465 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Beez in the Trap
+10-31 18:00:15
+2025-10-31 17:00:15,465 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for Gn3zXRQWRrUFDCdnA4dpSBns2kUu7Tb1ez1hGirxpump
+10-31 18:01:33
+2025-10-31 17:01:33,845 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Beez in the Trap
+10-31 18:01:33
+2025-10-31 17:01:33,845 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for Gn3zXRQWRrUFDCdnA4dpSBns2kUu7Tb1ez1hGirxpump
+11-01 02:51:35
+2025-11-01 01:51:35,013 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for JD Vwance
+11-01 02:51:35
+2025-11-01 01:51:35,013 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for GqSonnDCNqdnDVhRvsmuCpL8ikHw1Z1kJC4HakGnpump
+11-01 15:27:35
+2025-11-01 14:27:35,585 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Optimistic Oracle
+11-01 15:27:35
+2025-11-01 14:27:35,585 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 86BMwo29TgobuYTCFU7tf3DBhgNvgeCkNTQXbAvUpump
+11-01 15:28:44
+2025-11-01 14:28:44,683 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Optimistic Oracle
+11-01 15:28:44
+2025-11-01 14:28:44,683 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 86BMwo29TgobuYTCFU7tf3DBhgNvgeCkNTQXbAvUpump
+11-01 15:40:59
+2025-11-01 14:40:59,739 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Kardex
+11-01 15:40:59
+2025-11-01 14:40:59,740 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for AMoXP4sinP65iojb2iEyspQ8TgB4gaaP5VmGMy7ppump
+11-01 16:02:30
+2025-11-01 15:02:30,736 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Drop Campaigns
+11-01 16:02:30
+2025-11-01 15:02:30,737 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 5F5vspKx8PHSpThnk792azimzSZjnT3PnVWWk6focBLV

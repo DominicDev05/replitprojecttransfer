@@ -358,6 +358,8 @@ def _update_token_performance(token_address: str) -> None:
             entry_market_cap = first_exit[4]
             
             # 🔥 VALIDATION LAYER: Validate entry metrics before using them
+            # 🔥 FIX: Allow placeholders (0/None) for entry data that may be missing
+            # This happens when monitoring system sends sell signals without original entry data
             from validators.metrics import validate_before_db_write
             
             entry_metrics = {
@@ -365,7 +367,7 @@ def _update_token_performance(token_address: str) -> None:
                 'price': entry_price,
             }
             
-            if not validate_before_db_write(entry_metrics, 'token_performance', token_name):
+            if not validate_before_db_write(entry_metrics, 'token_performance', token_name, allow_placeholders=True):
                 logger.error(f"🚫 VALIDATION FAILED - Skipping token_performance update for {token_name} (corrupted entry metrics)")
                 return  # Skip the update
             
