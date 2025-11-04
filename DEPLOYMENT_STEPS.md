@@ -3,13 +3,17 @@
 ## What Was Fixed
 Your sell signals were being sent to Telegram successfully, but they weren't being saved to EITHER the `exit_signals` OR `token_performance` tables. This meant the AI had NO data to learn from exits and improve its strategy.
 
-**The problem**: There were TWO validation layers blocking SELL signals:
-1. **Primary blocker**: `_record_exit_to_database()` validation rejected exit data with missing entry_price/entry_market_cap
-2. **Secondary blocker**: `_update_token_performance()` validation would have rejected it too
+**The REAL problem**: A logic flaw in the validator that required ALL fields to be 0/None to trigger placeholder mode. SELL signals have MIXED values (some real, some placeholders), so they never triggered placeholder mode and failed validation.
 
-When validation #1 failed, the exit signal was never saved to the database at all, so validation #2 never even ran.
+**Example**: Ongo SELL signal had:
+- Real values: market_cap=$161K, price=$0.00001, roi=-16.9% ✅
+- Placeholders: entry_price=0, entry_market_cap=0 ❌
+- Validator saw the mix and rejected it!
 
-**The fix**: TWO line changes - allow placeholder values (0 or None) in BOTH validations so neither blocks the database writes.
+**The fix**: THREE changes:
+1. Fixed validator logic to filter out INDIVIDUAL 0/None fields (not require ALL to be 0)
+2. Added `allow_placeholders=True` to line 632 (exit_signals write)
+3. Added `allow_placeholders=True` to line 373 (token_performance write)
 
 ---
 

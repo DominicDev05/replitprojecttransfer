@@ -325,18 +325,29 @@ def validate_before_db_write(metrics: Dict[str, Any], table_name: str, token_sym
         True if valid, False if validation failed
     """
     # 🔥 PLACEHOLDER SUPPORT: For UPSERT paths where data may be unknown
-    # If all values are 0 or None (placeholders), skip validation
+    # Remove 0/None placeholder fields from validation when allow_placeholders=True
     if allow_placeholders:
-        all_zero_or_none = all(
-            v == 0 or v is None or v == 0.0
-            for v in metrics.values()
-        )
-        if all_zero_or_none:
-            logger.info(f"⚠️ PLACEHOLDER MODE: Allowing zero/None values for {table_name} - {token_symbol}")
+        # Filter out 0/None values (placeholders) from validation
+        metrics_to_validate = {
+            k: v for k, v in metrics.items()
+            if v is not None and v != 0 and v != 0.0
+        }
+        
+        # If we filtered out some placeholders, log it
+        if len(metrics_to_validate) < len(metrics):
+            placeholder_fields = [k for k, v in metrics.items() if v is None or v == 0 or v == 0.0]
+            logger.info(f"⚠️ PLACEHOLDER MODE: Skipping validation for zero/None fields: {placeholder_fields} - {table_name} - {token_symbol}")
+        
+        # If ALL values were placeholders, allow the write
+        if not metrics_to_validate:
+            logger.info(f"⚠️ PLACEHOLDER MODE: All values are placeholders, allowing write for {table_name} - {token_symbol}")
             return True
+    else:
+        # Normal mode: validate all fields
+        metrics_to_validate = metrics
     
     context = f"[{table_name}] {token_symbol}".strip()
-    is_valid, validated_metrics, warnings = MetricsValidator.validate_token_metrics(metrics, context)
+    is_valid, validated_metrics, warnings = MetricsValidator.validate_token_metrics(metrics_to_validate, context)
     
     if not is_valid:
         logger.error(f"🚫 BLOCKED DATABASE WRITE to {table_name} for {token_symbol}: Validation failed")
