@@ -42,3 +42,4 @@ flask
 jinja2
 werkzeug
 cloudscraper
+openpyxl
