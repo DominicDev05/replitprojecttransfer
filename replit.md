@@ -3,6 +3,54 @@
 ## Overview
 The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot focused on the memecoin market. Its primary goal is to achieve positive ROI with high upside potential while minimizing significant losses. The system uses AI learning, historical pattern analysis, and advanced filtering to provide reliable trading signals, aiming for sustainable performance and risk mitigation through data-driven optimization. The project envisions a future where traders can confidently navigate the volatile memecoin market, leveraging AI for superior decision-making and consistent profitability.
 
+## 🎯 AI CONSENSUS SYSTEM (Nov 9, 2025)
+**Goal**: Prevent Entry AI and Exit AI conflicts that cause premature exits (missing 5x-17x pumps).
+
+**Problem Identified**: User manually analyzed 34 tokens - bot sells too early (1-2 minute panic sells). Entry AI says "buy," Exit AI says "sell immediately" → conflicts → missed opportunities.
+
+**Solution - AI Consensus Gate**:
+Entry AI and Exit AI must AGREE before buying:
+1. **Entry AI** analyzes token → 70% confident
+2. **Exit AI pre-check** evaluates same token → would_hold=True, 85% confident
+3. **Position Manager** checks consensus:
+   - Rule 1: Exit AI must have would_hold=True (critical)
+   - Rule 2: Confidence gap ≤ 35 points
+   - Both rules pass → APPROVED ✅ → Send Telegram signal
+   - Either fails → REJECTED ❌ → Block signal
+
+**Benefits**:
+- Prevents buying tokens Exit AI would immediately dump
+- Both AIs share understanding at entry time
+- Exit AI remembers it approved entry (more patient during monitoring)
+- Fewer premature exits, better capture of big pumps
+
+**Database**: New `position_contexts` table tracks every consensus decision (18 columns):
+- Entry AI confidence, reasoning, conviction score
+- Exit AI pre-check confidence, reasoning
+- Consensus state (approved/rejected), gap
+- Market metrics at entry time
+- Timestamp for auditing
+
+**Structured Logging**: JSON logs for production monitoring:
+```json
+{"decision": "CONSENSUS_APPROVED", "token_name": "GigaChad", 
+ "entry_confidence": 70.0, "exit_precheck_confidence": 100.0, 
+ "consensus_gap": 30.0, "reason": "Exit AI would_hold=True, gap 30.0 within threshold"}
+```
+
+**Status**:
+- ✅ All tests passing (3/3 test cases verified)
+- ✅ Database schema created (position_contexts table)
+- ✅ Architect review: APPROVED
+- ✅ Ready for production deployment
+- 📄 See DEPLOYMENT_CONSENSUS.md for complete deployment guide
+
+**Expected Results**:
+- Fewer signals sent (30-50% reduction - filtering low-quality)
+- Better hold times (no more 1-2 minute exits)
+- Capture more 3x-10x pumps
+- Higher ROI per trade
+
 ## 🎯 SMART EXIT AI DATABASE LEARNING (Oct 31, 2025)
 **Goal**: Enable continuous learning from every exit to improve timing and prevent premature exits (like PEENK: exited at -2.3%, missed +17%).
 
