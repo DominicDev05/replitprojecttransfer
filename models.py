@@ -204,6 +204,59 @@ class ExitSignal(db.Model):
         Index('idx_entry_signal_type', 'entry_signal_type'),
     )
 
+class PositionContext(db.Model):
+    """
+    AI Consensus System - Position Context Storage
+    
+    Stores the complete context of why we entered a position:
+    - Entry AI reasoning and confidence
+    - Exit AI pre-check results
+    - Consensus decision
+    
+    This allows Exit AI to understand Entry AI's thesis during monitoring.
+    """
+    __tablename__ = 'position_contexts'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Token identification
+    token_address = db.Column(db.String(64), nullable=False, index=True)
+    token_name = db.Column(db.String(200), nullable=False)
+    token_symbol = db.Column(db.String(50))
+    
+    # Entry AI Analysis
+    entry_signal_type = db.Column(db.String(50))  # BUY, LEARNING
+    entry_confidence = db.Column(db.Float, nullable=False)  # 0-100
+    entry_reasoning = db.Column(db.Text, nullable=False)  # Why Entry AI liked this token
+    conviction_score = db.Column(db.Integer)  # Decision maker score (0-12)
+    
+    # Entry metrics
+    entry_market_cap = db.Column(db.Float)
+    entry_liquidity = db.Column(db.Float)
+    entry_price = db.Column(db.Float)
+    
+    # Exit AI Pre-Check Results
+    exit_precheck_confidence = db.Column(db.Float)  # Exit AI's confidence at entry
+    exit_precheck_reasoning = db.Column(db.Text)  # Exit AI's opinion
+    
+    # Consensus Results
+    consensus_state = db.Column(db.String(20), nullable=False, index=True)  # approved, rejected, error
+    consensus_gap = db.Column(db.Float)  # abs(entry_conf - exit_conf)
+    
+    # Status tracking
+    is_active = db.Column(db.Boolean, default=True, index=True)  # Position still being monitored
+    
+    # Timestamps
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    
+    # Indexes for querying
+    __table_args__ = (
+        Index('idx_position_token_active', 'token_address', 'is_active'),
+        Index('idx_position_consensus', 'consensus_state'),
+        Index('idx_position_created', 'created_at'),
+    )
+
 class HourlyStatistics(db.Model):
     """
     Persistent storage for hourly pipeline statistics.

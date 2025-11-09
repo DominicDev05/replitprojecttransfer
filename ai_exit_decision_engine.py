@@ -2142,5 +2142,171 @@ class AIExitDecisionEngine:
             db_session.rollback()
             return False
 
-# Global instance
+class ExitAIPrecheck:
+    """
+    Exit AI Pre-Check System for Consensus Gating
+    
+    This evaluates tokens at ENTRY time (not exit time) to answer:
+    "If I just bought this token, would I immediately sell it?"
+    
+    Used by PositionManager to achieve Entry/Exit AI consensus.
+    """
+    
+    def __init__(self):
+        self.logger = logger
+        self.exit_engine = None  # Will be set to ai_exit_engine after initialization
+    
+    def evaluate_entry_candidate(self,
+                                 token_data: Dict[str, Any],
+                                 entry_context: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Evaluate token from Exit AI perspective at entry time.
+        
+        Args:
+            token_data: Current token data
+            entry_context: Entry AI's analysis context
+        
+        Returns:
+            {
+                'confidence': float (0-100),
+                'reasoning': str,
+                'would_hold': bool
+            }
+        """
+        try:
+            token_name = token_data.get('name', 'Unknown')
+            entry_confidence = entry_context.get('entry_confidence', 50)
+            entry_reasoning = entry_context.get('entry_reasoning', '')
+            
+            self.logger.info(f"🔍 [EXIT AI PRE-CHECK] Evaluating {token_name}")
+            self.logger.info(f"   Entry AI says: {entry_confidence:.1f}% confident")
+            
+            # Assess token from Exit AI perspective
+            market_cap = token_data.get('market_cap', 0)
+            liquidity = token_data.get('liquidity', 0)
+            volume_24h = token_data.get('volume_24h', 0)
+            price = token_data.get('current_price', 0)
+            
+            # Start with neutral confidence
+            confidence = 50.0
+            reasons = []
+            red_flags = []
+            
+            # Factor 1: Liquidity Health (critical for exit ability)
+            if liquidity > 0 and market_cap > 0:
+                liq_ratio = liquidity / market_cap
+                if liq_ratio >= 0.5:  # Very healthy
+                    confidence += 15
+                    reasons.append(f"Strong liquidity {liq_ratio:.1%} of MC")
+                elif liq_ratio >= 0.3:  # Acceptable
+                    confidence += 8
+                    reasons.append(f"Adequate liquidity {liq_ratio:.1%}")
+                elif liq_ratio < 0.15:  # Concerning
+                    confidence -= 10
+                    red_flags.append(f"Low liquidity {liq_ratio:.1%} - risky exit")
+            
+            # Factor 2: Volume Activity (can we actually sell?)
+            if volume_24h > 0 and market_cap > 0:
+                vol_ratio = volume_24h / market_cap
+                if vol_ratio >= 2.0:  # Very active
+                    confidence += 10
+                    reasons.append(f"High volume {vol_ratio:.1f}x MC")
+                elif vol_ratio >= 1.0:  # Active
+                    confidence += 5
+                    reasons.append(f"Good volume {vol_ratio:.1f}x")
+                elif vol_ratio < 0.3:  # Low activity
+                    confidence -= 8
+                    red_flags.append(f"Low volume {vol_ratio:.1f}x - hard to exit")
+            
+            # Factor 3: Market Cap Size (too small = risky)
+            if market_cap > 0:
+                if market_cap >= 300000:  # Decent size
+                    confidence += 8
+                    reasons.append(f"Healthy MC ${market_cap/1000:.0f}K")
+                elif market_cap >= 150000:  # Acceptable
+                    confidence += 3
+                elif market_cap < 80000:  # Very risky
+                    confidence -= 12
+                    red_flags.append(f"Tiny MC ${market_cap/1000:.0f}K - high risk")
+            
+            # Factor 4: Chart Momentum (from Entry AI's perspective)
+            chart_score = token_data.get('chart_score', 0)
+            if chart_score is not None:
+                if chart_score > 3:
+                    confidence += 10
+                    reasons.append(f"Strong chart momentum {chart_score}")
+                elif chart_score > 0:
+                    confidence += 5
+                elif chart_score < -2:
+                    confidence -= 8
+                    red_flags.append(f"Weak chart momentum {chart_score}")
+            
+            # Factor 5: Social Proof (reduces rug risk)
+            social_score = token_data.get('social_score', 0)
+            if social_score >= 70:
+                confidence += 8
+                reasons.append(f"Strong social {social_score}")
+            elif social_score >= 50:
+                confidence += 4
+            elif social_score < 30:
+                confidence -= 5
+                red_flags.append(f"Weak social {social_score}")
+            
+            # Factor 6: Entry AI Conviction Alignment
+            # If Entry AI is very confident, give Exit AI slight positive bias
+            if entry_confidence >= 70:
+                confidence += 5
+                reasons.append(f"Entry AI high confidence {entry_confidence:.0f}%")
+            elif entry_confidence < 50:
+                confidence -= 3
+                red_flags.append(f"Entry AI low confidence {entry_confidence:.0f}%")
+            
+            # Clamp confidence to 0-100 range
+            confidence = max(0, min(100, confidence))
+            
+            # Decision: Would Exit AI hold this token?
+            would_hold = confidence >= 50  # Neutral or better
+            
+            # Build reasoning string
+            if would_hold:
+                reasoning = f"Exit AI would HOLD this token ({confidence:.1f}% confident). "
+                reasoning += "Positive factors: " + ", ".join(reasons[:3]) if reasons else "No major concerns"
+                if red_flags:
+                    reasoning += f". Minor concerns: {', '.join(red_flags[:2])}"
+            else:
+                reasoning = f"Exit AI would NOT HOLD this token ({confidence:.1f}% confident). "
+                reasoning += "Red flags: " + ", ".join(red_flags[:3]) if red_flags else "Multiple concerns"
+                if reasons:
+                    reasoning += f". Some positives: {', '.join(reasons[:2])}"
+            
+            self.logger.info(f"   Exit AI: {confidence:.1f}% confident → {'WOULD HOLD' if would_hold else 'WOULD NOT HOLD'}")
+            self.logger.info(f"   Reasoning: {reasoning[:150]}...")
+            
+            return {
+                'confidence': confidence,
+                'reasoning': reasoning,
+                'would_hold': would_hold
+            }
+            
+        except Exception as e:
+            self.logger.error(f"Error in Exit AI pre-check: {e}", exc_info=True)
+            
+            # Default to cautious on error
+            return {
+                'confidence': 40.0,
+                'reasoning': f"Exit AI error during pre-check: {str(e)}",
+                'would_hold': False
+            }
+
+# Global instances
 ai_exit_engine = AIExitDecisionEngine()
+exit_ai_precheck = ExitAIPrecheck()
+exit_ai_precheck.exit_engine = ai_exit_engine  # Link to main engine
+
+# Create a global singleton for position_manager to import
+class ExitDecisionEngineWrapper:
+    """Wrapper to expose evaluate_entry_candidate globally"""
+    def evaluate_entry_candidate(self, token_data, entry_context):
+        return exit_ai_precheck.evaluate_entry_candidate(token_data, entry_context)
+
+exit_decision_engine = ExitDecisionEngineWrapper()
