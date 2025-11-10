@@ -1,0 +1,29 @@
+2025-11-10 04:32:43.22
+75a2d579
+User
+2025-11-09 20:32:43,228 - position_manager - INFO - 🟢 CONSENSUS_APPROVED: {"decision": "CONSENSUS_APPROVED", "token_address": "2WEJugzmBq1hJnebG9XcEExgBEiF422J5m2sy31Sbonk", "token_name": "Bonke", "token_symbol": "Bonke", "entry_confidence": 30.0, "exit_precheck_confidence": 59.0, "consensus_gap": 29.0, "conviction_score": 3, "reason": "Exit AI would_hold=True, gap 29.0 within threshold", "timestamp": "2025-11-09T20:32:43.228481"}
+
+2025-11-10 06:55:09.61
+75a2d579
+User
+2025-11-09 22:55:09,610 - position_manager - INFO - 🟢 CONSENSUS_APPROVED: {"decision": "CONSENSUS_APPROVED", "token_address": "BwTAmhugJfhkVgMCzqwHUf7jo8ZXMN3DjfrL5c5opump", "token_name": "CircomChan", "token_symbol": "CIRCOM", "entry_confidence": 37.0, "exit_precheck_confidence": 63.0, "consensus_gap": 26.0, "conviction_score": 3, "reason": "Exit AI would_hold=True, gap 26.0 within threshold", "timestamp": "2025-11-09T22:55:09.609922"}
+2025-11-10 09:36:48.96
+75a2d579
+User
+2025-11-10 01:36:48,968 - position_manager - INFO - 🟢 CONSENSUS_APPROVED: {"decision": "CONSENSUS_APPROVED", "token_address": "J6XrzjBppeJdLAjsE7jsNnFEug5yzWEuLL4QtNLcpump", "token_name": "Sparko", "token_symbol": "Sparko", "entry_confidence": 47.0, "exit_precheck_confidence": 55.0, "consensus_gap": 8.0, "conviction_score": 4, "reason": "Exit AI would_hold=True, gap 8.0 within threshold", "timestamp": "2025-11-10T01:36:48.968421"}
+2025-11-10 13:25:14.32
+75a2d579
+User
+2025-11-10 05:25:14,328 - position_manager - INFO - 🟢 CONSENSUS_APPROVED: {"decision": "CONSENSUS_APPROVED", "token_address": "8FuWPkMNN7WxxHaGoDXDnP56UexQLYFJ9nZRBjbQEx3y", "token_name": "TROLL", "token_symbol": "TROLL", "entry_confidence": 37.0, "exit_precheck_confidence": 68.0, "consensus_gap": 31.0, "conviction_score": 3, "reason": "Exit AI would_hold=True, gap 31.0 within threshold", "timestamp": "2025-11-10T05:25:14.328523"}
+2025-11-10 13:43:39.52
+75a2d579
+User
+2025-11-10 05:43:39,527 - position_manager - INFO - 🟢 CONSENSUS_APPROVED: {"decision": "CONSENSUS_APPROVED", "token_address": "EmfK5JSoLFVDPwntg8V1FJPbLizaYV4mvuXXFG6dpump", "token_name": "SPACE CAT", "token_symbol": "SCAT", "entry_confidence": 40.0, "exit_precheck_confidence": 56.0, "consensus_gap": 16.0, "conviction_score": 4, "reason": "Exit AI would_hold=True, gap 16.0 within threshold", "timestamp": "2025-11-10T05:43:39.527735"}
+2025-11-10 21:34:43.79
+75a2d579
+User
+2025-11-10 13:34:43,798 - position_manager - INFO - 🟢 CONSENSUS_APPROVED: {"decision": "CONSENSUS_APPROVED", "token_address": "8yeMPJGVVJKRyXdsRBne4ncJekcC5Bd8MtTmJ4j7pump", "token_name": "VETTR AI", "token_symbol": "VETTR", "entry_confidence": 62.0, "exit_precheck_confidence": 66.0, "consensus_gap": 4.0, "conviction_score": 6, "reason": "Exit AI would_hold=True, gap 4.0 within threshold", "timestamp": "2025-11-10T13:34:43.798044"}
+2025-11-11 05:27:00.40
+75a2d579
+User
+2025-11-10 21:27:00,402 - position_manager - INFO - 🟢 CONSENSUS_APPROVED: {"decision": "CONSENSUS_APPROVED",
