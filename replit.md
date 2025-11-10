@@ -25,6 +25,11 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - TOKEN PERFORMANCE DATABASE BUG FIX: Fixed critical bug where tokens weren't being saved to token_performance table due to logging exceptions and an invalid retry wrapper.
 - SELL SIGNAL PARTIAL EXIT BUG FIX: Fixed SELL signals incorrectly showing partial exit percentages; now forces 100% exits for SELL signals.
 - CRITICAL: SELL SIGNALS NOT SAVING TO TOKEN_PERFORMANCE: Fixed validator logic flaw blocking all SELL signal database writes, ensuring complete exit data for AI learning.
+- **EMERGENCY RUG PROTECTION FIX (Nov 10, 2025):** Added critical missing security checks to prevent rug pulls:
+  - FREEZE_AUTHORITY hard block: Instantly rejects tokens where creator can freeze all transfers (instant rug capability)
+  - LP LOCK DURATION verification: Graduated scoring based on lock expiry (30+ days = +5 points, 7-30 days = -3 points, <7 days = -5 points)
+  - Prevents rugs like ANI, SIRIUS, NUKA that had freeze authority or short LP locks
+- **DUPLICATE DETECTION FIX (Nov 10, 2025):** Changed from name-based to address-only duplicate detection. Fixes bug where tokens with same name but different addresses were incorrectly blocked (e.g., "High Calorie Human" HCH). Includes automatic migration to clean legacy data.
 
 ## System Architecture
 

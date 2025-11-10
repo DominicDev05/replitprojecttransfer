@@ -34,7 +34,7 @@ class GraduatedSecurityScoring:
         self.min_risk_threshold = -3  # Pass if >= -3 (not total rug obvious)
         
         # Critical blocks (still hard reject obvious scams)
-        self.critical_blocks = ['HONEYPOT_DETECTED', 'CANNOT_SELL']
+        self.critical_blocks = ['HONEYPOT_DETECTED', 'CANNOT_SELL', 'FREEZE_AUTHORITY_PRESENT']
         
         logger.info("📊 Graduated Security Risk Scoring initialized")
         logger.info(f"   Min risk threshold: {self.min_risk_threshold} (pass if >= -3)")
@@ -82,11 +82,46 @@ class GraduatedSecurityScoring:
                 'block_reason': 'CRITICAL: Cannot sell tokens'
             }
         
-        # Check liquidity lock status AND amount
+        # CRITICAL: Hard reject tokens with freeze authority (creator can freeze all transfers)
+        freeze_authority = goplus_data.get('freeze_authority', '0')
+        if freeze_authority == '1':
+            risk_factors.append("FREEZE_AUTHORITY_PRESENT")
+            score_breakdown.append("🚨 FREEZE AUTHORITY: CRITICAL BLOCK (creator can freeze all transfers)")
+            logger.error(f"🚨 FREEZE AUTHORITY PRESENT - HARD REJECT (instant rug risk)")
+            return -999, {
+                'risk_score': -999,
+                'pass_to_ai': False,
+                'score_breakdown': score_breakdown,
+                'risk_factors': risk_factors,
+                'block_reason': 'CRITICAL: Freeze authority present - creator can freeze all transfers'
+            }
+        
+        # Check liquidity lock status AND amount AND duration
         lp_holder_count = int(goplus_data.get('lp_holder_count', '0'))
         lp_locked = False
-        lp_lock_duration = None
+        lp_lock_duration_days = None
         MIN_LP_LOCK_AMOUNT = 60000  # $60K minimum locked liquidity
+        MIN_SAFE_LOCK_DAYS = 30  # 30+ days lock required for safety
+        
+        # Check LP holders for lock duration from GoPlus
+        lp_holders = goplus_data.get('lp_holders', [])
+        if lp_holders and isinstance(lp_holders, list):
+            current_time = int(time.time())
+            
+            for holder in lp_holders:
+                # Check for lock/locker indicators
+                holder_tag = holder.get('tag', '').lower()
+                if 'lock' in holder_tag or 'locker' in holder_tag:
+                    # Found a locked holder - check unlock time
+                    unlock_time = holder.get('unlock_time', 0)
+                    if unlock_time:
+                        try:
+                            unlock_timestamp = int(unlock_time)
+                            days_until_unlock = (unlock_timestamp - current_time) / 86400  # seconds to days
+                            lp_lock_duration_days = max(lp_lock_duration_days or 0, days_until_unlock)
+                            logger.info(f"🔒 LP lock found: {days_until_unlock:.1f} days remaining")
+                        except (ValueError, TypeError):
+                            logger.warning(f"⚠️ Invalid unlock_time format: {unlock_time}")
         
         # Check DexScreener for lock status first
         if dexscreener_data:
@@ -106,9 +141,31 @@ class GraduatedSecurityScoring:
                 
                 if liquidity_usd >= MIN_LP_LOCK_AMOUNT:
                     lp_locked = True
-                    score_breakdown.append(f"✅ LP LOCKED ${liquidity_usd:,.0f} (DexScreener): +3 points")
-                    risk_score += 3
-                    logger.info(f"✅ LP LOCKED ${liquidity_usd:,.0f} >= ${MIN_LP_LOCK_AMOUNT:,.0f}: +3 points")
+                    
+                    # CRITICAL: Check lock DURATION (not just amount)
+                    if lp_lock_duration_days is not None:
+                        if lp_lock_duration_days >= MIN_SAFE_LOCK_DAYS:
+                            # Safe: 30+ days lock
+                            score_breakdown.append(f"✅ LP LOCKED ${liquidity_usd:,.0f} for {lp_lock_duration_days:.0f} days: +5 points")
+                            risk_score += 5
+                            logger.info(f"✅ LP LOCKED ${liquidity_usd:,.0f} for {lp_lock_duration_days:.0f} days (safe): +5 points")
+                        elif lp_lock_duration_days >= 7:
+                            # Medium risk: 7-30 days lock
+                            risk_factors.append(f"SHORT_LP_LOCK_{lp_lock_duration_days:.0f}_DAYS")
+                            score_breakdown.append(f"⚠️ LP locked ${liquidity_usd:,.0f} but only {lp_lock_duration_days:.0f} days: -3 points")
+                            risk_score -= 3
+                            logger.warning(f"⚠️ LP lock expires in {lp_lock_duration_days:.0f} days (need {MIN_SAFE_LOCK_DAYS}+): -3 points")
+                        else:
+                            # High risk: < 7 days lock
+                            risk_factors.append(f"VERY_SHORT_LP_LOCK_{lp_lock_duration_days:.0f}_DAYS")
+                            score_breakdown.append(f"❌ LP locked ${liquidity_usd:,.0f} but expires in {lp_lock_duration_days:.0f} days: -5 points")
+                            risk_score -= 5
+                            logger.error(f"❌ LP lock expires in {lp_lock_duration_days:.0f} days (very short): -5 points")
+                    else:
+                        # Unknown duration - proceed with caution (no duration penalty but also no duration bonus)
+                        score_breakdown.append(f"✅ LP LOCKED ${liquidity_usd:,.0f} (duration unknown): +1 point")
+                        risk_score += 1
+                        logger.info(f"✅ LP LOCKED ${liquidity_usd:,.0f} (duration unknown): +1 point")
                 else:
                     # LP locked but amount too small - treat as NOT locked
                     lp_locked = False
