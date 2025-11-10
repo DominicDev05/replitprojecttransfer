@@ -1,0 +1,149 @@
+2025-11-11 06:47:22.08
+75a2d579
+User
+2025-11-10 22:47:22,089 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: High Calorie Human ($243532 MC)
+2025-11-11 06:47:22.08
+75a2d579
+User
+2025-11-10 22:47:22,089 - solana_tracker_discovery - INFO - ✅ Age validated: High Calorie Human (153.4 min old)
+2025-11-11 06:47:24.01
+75a2d579
+User
+2025-11-10 22:47:24,014 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating High Calorie Human - retry system candidate
+2025-11-11 06:47:24.01
+75a2d579
+User
+2025-11-10 22:47:24,014 - __main__ - INFO - ⏭️ Skipping High Calorie Human - signal already sent recently
+2025-11-11 06:50:24.34
+75a2d579
+User
+2025-11-10 22:50:24,343 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: High Calorie Human ($273063 MC)
+2025-11-11 06:50:24.34
+75a2d579
+User
+2025-11-10 22:50:24,343 - solana_tracker_discovery - INFO - ✅ Age validated: High Calorie Human (156.5 min old)
+2025-11-11 06:50:24.40
+75a2d579
+User
+2025-11-10 22:50:24,400 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for High Calorie Human (attempt 3) - allowing retry
+2025-11-11 06:50:24.40
+75a2d579
+User
+2025-11-10 22:50:24,401 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: High Calorie Human - MC=$273,063, Vol/MC: 4.2x, Age: 156.5m - EXACTLY THE B2F WINDOW!
+2025-11-11 06:53:26.70
+75a2d579
+User
+2025-11-10 22:53:26,708 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: High Calorie Human ($269545 MC)
+2025-11-11 06:53:26.70
+75a2d579
+User
+2025-11-10 22:53:26,708 - solana_tracker_discovery - INFO - ✅ Age validated: High Calorie Human (159.5 min old)
+2025-11-11 06:53:26.85
+75a2d579
+User
+2025-11-10 22:53:26,850 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: High Calorie Human - MC=$269,545, Vol/MC: 4.3x, Age: 159.5m - EXACTLY THE B2F WINDOW!
+2025-11-11 06:53:28.77
+75a2d579
+User
+2025-11-10 22:53:28,773 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating High Calorie Human - retry system candidate
+2025-11-11 06:53:28.77
+75a2d579
+User
+2025-11-10 22:53:28,773 - __main__ - INFO - ⏭️ Skipping High Calorie Human - signal already sent recently
+2025-11-11 06:56:29.19
+75a2d579
+User
+2025-11-10 22:56:29,193 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: High Calorie Human ($366070 MC)
+2025-11-11 06:56:29.19
+75a2d579
+User
+2025-11-10 22:56:29,193 - solana_tracker_discovery - INFO - ✅ Age validated: High Calorie Human (162.5 min old)
+2025-11-11 06:56:29.25
+75a2d579
+User
+2025-11-10 22:56:29,252 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for High Calorie Human (attempt 3) - allowing retry
+2025-11-11 06:56:29.26
+75a2d579
+User
+2025-11-10 22:56:29,260 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #3 for High Calorie Human: Liquidity/MC ratio 0.2% too low (min 20%)
+2025-11-11 06:59:36.69
+75a2d579
+User
+2025-11-10 22:59:36,693 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: High Calorie Human ($332325 MC)
+2025-11-11 06:59:36.69
+75a2d579
+User
+2025-11-10 22:59:36,693 - solana_tracker_discovery - INFO - ✅ Age validated: High Calorie Human (165.7 min old)
+2025-11-11 07:02:41.27
+75a2d579
+User
+2025-11-10 23:02:41,275 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: High Calorie Human ($396976 MC)
+2025-11-11 07:02:41.27
+75a2d579
+User
+2025-11-10 23:02:41,275 - solana_tracker_discovery - INFO - ✅ Age validated: High Calorie Human (168.7 min old)
+2025-11-11 07:05:46.54
+75a2d579
+User
+2025-11-10 23:05:46,543 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: High Calorie Human ($351641 MC)
+2025-11-11 07:05:46.54
+75a2d579
+User
+2025-11-10 23:05:46,543 - solana_tracker_discovery - INFO - ✅ Age validated: High Calorie Human (171.8 min old)
+2025-11-11 07:08:48.96
+75a2d579
+User
+2025-11-10 23:08:48,964 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: High Calorie Human ($319036 MC)
+2025-11-11 07:08:48.96
+75a2d579
+User
+2025-11-10 23:08:48,964 - solana_tracker_discovery - INFO - ✅ Age validated: High Calorie Human (174.9 min old)
+2025-11-11 07:11:54.15
+75a2d579
+User
+2025-11-10 23:11:54,154 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: High Calorie Human ($339745 MC)
+2025-11-11 07:11:54.15
+75a2d579
+User
+2025-11-10 23:11:54,155 - solana_tracker_discovery - INFO - ✅ Age validated: High Calorie Human (178.0 min old)
+2025-11-11 07:15:04.70
+75a2d579
+User
+2025-11-10 23:15:04,708 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: High Calorie Human ($354525 MC)
+2025-11-11 07:15:04.70
+75a2d579
+User
+2025-11-10 23:15:04,708 - solana_tracker_discovery - INFO - ✅ Age validated: High Calorie Human (181.1 min old)
+2025-11-11 07:18:07.17
+75a2d579
+User
+2025-11-10 23:18:07,170 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: High Calorie Human ($322208 MC)
+2025-11-11 07:18:07.17
+75a2d579
+User
+2025-11-10 23:18:07,170 - solana_tracker_discovery - INFO - ✅ Age validated: High Calorie Human (184.2 min old)
+2025-11-11 07:21:14.03
+75a2d579
+User
+2025-11-10 23:21:14,034 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: High Calorie Human ($283477 MC)
+2025-11-11 07:21:14.03
+75a2d579
+User
+2025-11-10 23:21:14,034 - solana_tracker_discovery - INFO - ✅ Age validated: High Calorie Human (187.3 min old)
+2025-11-11 07:27:25.81
+75a2d579
+User
+2025-11-10 23:27:25,816 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: High Calorie Human ($279343 MC)
+2025-11-11 07:27:25.81
+75a2d579
+User
+2025-11-10 23:27:25,816 - solana_tracker_discovery - INFO - ✅ Age validated: High Calorie Human (193.5 min old)
+2025-11-11 07:30:29.01
+75a2d579
+User
+2025-11-10 23:30:29,014 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: High Calorie Human ($253937 MC)
+
+2025-11-11 07:30:29.01
+75a2d579
+User
+2025-11-10 23:30:29,014 - solana_tracker_discovery - INFO - ✅ Age validated: High Calorie Human (196.5 min old)

@@ -652,14 +652,15 @@ class SolanaTrackerFilteredDiscovery:
         logger.info("🎯 Starting Solana Tracker filtered token discovery...")
         
         # Load already-processed tokens to exclude them
+        # 🔥 CRITICAL FIX: Memory now contains contract addresses only (not token names)
         try:
             from token_memory_utils import load_discovered_token_memory
             discovered_memory = load_discovered_token_memory()
-            processed_token_names = set(discovered_memory.keys())
-            logger.info(f"📚 Loaded {len(processed_token_names)} already-processed tokens from memory")
+            processed_addresses = set(discovered_memory.keys())  # These are contract addresses now
+            logger.info(f"📚 Loaded {len(processed_addresses)} already-processed token addresses from memory")
         except Exception as e:
             logger.warning(f"Failed to load token memory: {e}")
-            processed_token_names = set()
+            processed_addresses = set()
         
         # Load retry system for smart cooldowns
         try:
@@ -693,8 +694,9 @@ class SolanaTrackerFilteredDiscovery:
             token_name = token.get('name', '')
             token_address = token.get('address', '')
             
-            # Check if token was seen before
-            is_previously_seen = (token_name in processed_token_names or 
+            # Check if token was seen before (by CONTRACT ADDRESS only)
+            # 🔥 CRITICAL FIX: Only check contract address, NOT token name
+            is_previously_seen = (token_address in processed_addresses or 
                                 self._is_address_processed(token_address))
             
             if not is_previously_seen:

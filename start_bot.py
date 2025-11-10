@@ -296,11 +296,12 @@ async def main():
                         if is_reevaluation:
                             logger.info(f"🔄 RETRY CANDIDATE: Re-evaluating {token_name} - retry system candidate")
 
-                        # PERSISTENT DUPLICATE CHECK: Skip if in 24h memory (by contract address)
+                        # PERSISTENT DUPLICATE CHECK: Skip if in 24h memory (by contract address ONLY)
                         # BUT: Allow re-evaluation candidates to bypass 24h memory (retry system needs this)
+                        # 🔥 CRITICAL FIX: Now only checks contract address, NOT token name
                         if not is_reevaluation:
-                            if token_name in discovered_token_memory or token_address in discovered_token_memory:
-                                logger.info(f"⏭️ Skipping {token_name} - processed within last 24 hours")
+                            if token_address in discovered_token_memory:
+                                logger.info(f"⏭️ Skipping {token_name} ({token_address[:8]}...) - processed within last 24 hours")
                                 processed_tokens.add(token_address)
                                 continue
 
@@ -336,8 +337,7 @@ async def main():
 
                         # MEMORY FIX: Save token to memory immediately when processing starts
                         # This prevents infinite reprocessing of rejected tokens
-                        # Store by BOTH name and address for comprehensive deduplication
-                        discovered_token_memory[token_name] = current_time
+                        # 🔥 CRITICAL FIX: Store by contract address ONLY (not by name)
                         discovered_token_memory[token_address] = current_time
                         save_discovered_token_memory(discovered_token_memory)
                         logger.info(f"💾 Saved {token_name} ({token_address[:8]}...) to memory to prevent reprocessing")
@@ -470,7 +470,8 @@ async def main():
                         logger.info(f"✅ VOLUME FILTERS PASSED: {token_name} - Vol/MC: {vol_mc_ratio:.1f}x, Liquidity: {liquidity_mc_ratio:.1%}")
 
                         # Add to memory after passing hard filters
-                        discovered_token_memory[token_name] = current_time
+                        # 🔥 CRITICAL FIX: Store by contract address ONLY (not by name)
+                        discovered_token_memory[token_address] = current_time
                         save_discovered_token_memory(discovered_token_memory)
                         processed_tokens.add(token_address)
 

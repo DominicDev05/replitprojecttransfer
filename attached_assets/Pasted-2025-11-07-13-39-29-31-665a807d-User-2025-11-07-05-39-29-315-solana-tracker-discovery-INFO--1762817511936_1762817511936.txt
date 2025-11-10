@@ -1,0 +1,89 @@
+2025-11-07 13:39:29.31
+665a807d
+User
+2025-11-07 05:39:29,315 - solana_tracker_discovery - INFO - ✅ Age validated: ONCHAINZMOZART (6.2 min old)
+
+2025-11-07 13:39:29.53
+665a807d
+User
+2025-11-07 05:39:29,539 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for ONCHAINZMOZART - allowing processing
+2025-11-07 13:39:29.54
+665a807d
+User
+2025-11-07 05:39:29,541 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: ONCHAINZMOZART - MC=$186,563, Vol/MC: 0.1x, Age: 6.2m - EXACTLY THE B2F WINDOW!
+2025-11-07 13:39:33.27
+665a807d
+User
+2025-11-07 05:39:33,275 - __main__ - INFO - 💾 Saved ONCHAINZMOZART (DoQXzdNc...) to memory to prevent reprocessing
+2025-11-07 13:39:33.38
+665a807d
+User
+2025-11-07 05:39:33,379 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for ONCHAINZMOZART: MC=$574,706, Liquidity=$32,376 (Ratio: 17.8x)
+2025-11-07 13:39:33.38
+665a807d
+User
+2025-11-07 05:39:33,380 - dexscreener_data_verifier - INFO - 🔧 Correcting market_cap: $186,563 → $574,706 for ONCHAINZMOZART (67.5% difference)
+2025-11-07 13:39:33.38
+665a807d
+User
+2025-11-07 05:39:33,380 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $165,527 → $32,376 for ONCHAINZMOZART (using accurate on-chain data (was $165,527))
+2025-11-07 13:39:33.38
+665a807d
+User
+2025-11-07 05:39:33,380 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for ONCHAINZMOZART (missing data)
+2025-11-07 13:39:33.38
+665a807d
+User
+2025-11-07 05:39:33,380 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $5,190 for ONCHAINZMOZART (missing data)
+2025-11-07 13:39:33.38
+665a807d
+User
+2025-11-07 05:39:33,380 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $5,190 for ONCHAINZMOZART (missing data)
+2025-11-07 13:39:33.38
+665a807d
+User
+2025-11-07 05:39:33,380 - dexscreener_data_verifier - INFO - ✅ Data corrected for ONCHAINZMOZART using DexScreener
+2025-11-07 13:39:33.38
+665a807d
+User
+2025-11-07 05:39:33,380 - __main__ - INFO - ✅ Data corrected by DexScreener for ONCHAINZMOZART
+2025-11-07 13:39:33.38
+665a807d
+User
+2025-11-07 05:39:33,380 - __main__ - INFO - 📈 Analyzing chart trends for ONCHAINZMOZART
+2025-11-07 13:39:33.84
+665a807d
+User
+2025-11-07 05:39:33,847 - __main__ - INFO - 📊 CHART ANALYSIS: ONCHAINZMOZART - neutral trend (score: 0, stage: unknown)
+2025-11-07 13:39:33.84
+665a807d
+User
+2025-11-07 05:39:33,848 - __main__ - INFO - ⚡ EARLY DETECTION: ONCHAINZMOZART age 0.1h - no minimum age restriction
+2025-11-07 13:39:33.84
+665a807d
+User
+2025-11-07 05:39:33,848 - bulletproof_volume_guard - ERROR - 🚫 [BULLETPROOF_BLOCK] ONCHAINZMOZART: INSUFFICIENT LIQUIDITY: 0.056 ratio (Min required: 0.15)
+2025-11-07 13:39:33.84
+665a807d
+User
+2025-11-07 05:39:33,848 - __main__ - ERROR - 🚫 BULLETPROOF VOLUME BLOCK: ONCHAINZMOZART - INSUFFICIENT LIQUIDITY: 0.056 ratio (Min required: 0.15)
+2025-11-07 13:39:33.86
+665a807d
+User
+2025-11-07 05:39:33,864 - token_retry_system - WARNING - 🚫 [RetrySystem] PERMANENTLY BLOCKED: ONCHAINZMOZART - Volume manipulation: INSUFFICIENT LIQUIDITY: 0.056 ratio (Min required: 0.15)
+2025-11-07 13:39:33.86
+665a807d
+User
+2025-11-07 05:39:33,864 - token_retry_system - INFO - ⛔ [RetrySystem] ONCHAINZMOZART will NEVER be retried
+2025-11-07 13:42:34.15
+665a807d
+User
+2025-11-07 05:42:34,155 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: ONCHAINZMOZART ($186563 MC)
+2025-11-07 13:42:34.15
+665a807d
+User
+2025-11-07 05:42:34,155 - solana_tracker_discovery - INFO - ✅ Age validated: ONCHAINZMOZART (9.2 min old)
+2025-11-07 13:42:34.30
+665a807d
+User
+2025-11-07 05:42:34,299 - token_retry_system - WARNING - ⛔ [RetrySystem] ONCHAINZMOZART PERMANENTLY BLOCKED - Volume manipulation: INSUFFICIENT LIQUIDITY: 0.056 ratio (Min required: 0.15)
