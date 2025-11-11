@@ -1,0 +1,109 @@
+2025-11-11 23:10:26.00
+29f29e8d
+User
+2025-11-11 15:10:26,007 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+
+2025-11-11 23:56:25.15
+29f29e8d
+User
+2025-11-11 15:56:25,159 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+2025-11-11 23:56:25.15
+29f29e8d
+User
+2025-11-11 15:56:25,159 - graduated_security_scoring - INFO - 📊 [SCORE BREAKDOWN] ❌ No locked liquidity: -3 points (high risk) | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points | 🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)
+2025-11-12 00:02:34.36
+29f29e8d
+User
+2025-11-11 16:02:34,359 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+2025-11-12 00:02:34.36
+29f29e8d
+User
+2025-11-11 16:02:34,359 - graduated_security_scoring - INFO - 📊 [SCORE BREAKDOWN] ❌ No locked liquidity: -3 points (high risk) | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points | 🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)
+2025-11-12 00:11:47.07
+29f29e8d
+User
+2025-11-11 16:11:47,075 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+2025-11-12 00:14:52.45
+29f29e8d
+User
+2025-11-11 16:14:52,453 - graduated_security_scoring - INFO - 📊 [SCORE BREAKDOWN] ❌ No locked liquidity: -3 points (high risk) | ⚠️ < 10 holders (0): -2 points | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points | 🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)
+2025-11-12 00:36:17.89
+29f29e8d
+User
+2025-11-11 16:36:17,889 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+2025-11-12 00:42:26.79
+29f29e8d
+User
+2025-11-11 16:42:26,789 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+2025-11-12 00:42:26.79
+29f29e8d
+User
+2025-11-11 16:42:26,790 - graduated_security_scoring - INFO - 📊 [SCORE BREAKDOWN] ❌ No locked liquidity: -3 points (high risk) | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points | 🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)
+2025-11-12 00:57:45.85
+29f29e8d
+User
+2025-11-11 16:57:45,854 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+2025-11-12 00:57:45.85
+29f29e8d
+User
+2025-11-11 16:57:45,854 - graduated_security_scoring - INFO - 📊 [SCORE BREAKDOWN] ❌ No locked liquidity: -3 points (high risk) | ⚠️ < 10 holders (3): -2 points | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points | 🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)
+2025-11-12 01:03:54.95
+29f29e8d
+User
+2025-11-11 17:03:54,954 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+2025-11-12 01:03:54.95
+29f29e8d
+User
+2025-11-11 17:03:54,954 - graduated_security_scoring - INFO - 📊 [SCORE BREAKDOWN] ❌ No locked liquidity: -3 points (high risk) | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points | 🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)
+2025-11-12 01:16:13.62
+29f29e8d
+User
+2025-11-11 17:16:13,622 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+2025-11-12 01:16:13.62
+29f29e8d
+User
+2025-11-11 17:16:13,622 - graduated_security_scoring - INFO - 📊 [SCORE BREAKDOWN] ❌ No locked liquidity: -3 points (high risk) | ⚠️ < 10 holders (0): -2 points | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points | 🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)
+2025-11-12 01:22:20.15
+29f29e8d
+User
+2025-11-11 17:22:20,153 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+2025-11-12 01:22:20.15
+29f29e8d
+User
+2025-11-11 17:22:20,153 - graduated_security_scoring - INFO - 📊 [SCORE BREAKDOWN] ❌ No locked liquidity: -3 points (high risk) | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points | 🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)
+2025-11-12 01:31:32.50
+29f29e8d
+User
+2025-11-11 17:31:32,506 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+2025-11-12 01:40:46.88
+29f29e8d
+User
+2025-11-11 17:40:46,879 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+2025-11-12 01:40:46.88
+29f29e8d
+User
+2025-11-11 17:40:46,879 - graduated_security_scoring - INFO - 📊 [SCORE BREAKDOWN] ❌ No locked liquidity: -3 points (high risk) | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points | 🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)
+2025-11-12 02:02:09.23
+29f29e8d
+User
+2025-11-11 18:02:09,239 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+2025-11-12 02:02:09.23
+29f29e8d
+User
+2025-11-11 18:02:09,239 - graduated_security_scoring - INFO - 📊 [SCORE BREAKDOWN] ❌ No locked liquidity: -3 points (high risk) | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points | 🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)
+2025-11-12 02:11:23.96
+29f29e8d
+User
+2025-11-11 18:11:23,963 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+2025-11-12 02:11:23.96
+29f29e8d
+User
+2025-11-11 18:11:23,963 - graduated_security_scoring - INFO - 📊 [SCORE BREAKDOWN] ❌ No locked liquidity: -3 points (high risk) | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points | 🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)
+2025-11-12 02:14:27.05
+29f29e8d
+User
+2025-11-11 18:14:27,057 - graduated_security_scoring - ERROR - 🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)
+2025-11-12 02:14:27.05
+29f29e8d
+User
+2025-11-11 18:14:27,057 - graduated_security_scoring - INFO - 📊 [SCORE BREAKDOWN] ❌ No locked liquidity: -3 points (high risk) | ✅ Renounced contract: +2 points | ❌ No liquidity: -2 points | 🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)
