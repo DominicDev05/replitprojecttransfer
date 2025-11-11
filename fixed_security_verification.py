@@ -191,6 +191,31 @@ class SecureTokenVerifier:
                 logger.error(f"   Offending values: lp_holders={type(goplus_data.get('lp_holders'))}, buy_tax={type(goplus_data.get('buy_tax'))}")
                 return await self._fallback_security_check(token_address, f"scoring_crash_{type(e).__name__}")
             
+            # 🚨 DEFENSIVE CHECK: Enforce LP lock requirement even if scoring allows it through
+            # This is a safety net to ensure NO rugs get through regardless of scoring bugs
+            if not scoring_details.get('lp_locked', False):
+                logger.error(f"🚨 DEFENSIVE REJECTION: {token_address[:8]} - NO LOCKED LIQUIDITY (rug prevention)")
+                logger.info(f"🔒 [DEFENSIVE CHECK] lp_locked=False - HARD REJECTING to prevent rug")
+                return False, {
+                    'token_address': token_address,
+                    'source': 'defensive_lp_lock_check',
+                    'timestamp': int(time.time()),
+                    'is_safe': False,
+                    'risk_score': -999,
+                    'security_score': 0,
+                    'risk_factors': ['NO_LOCKED_LIQUIDITY_DEFENSIVE_BLOCK'],
+                    'score_breakdown': ['🚨 DEFENSIVE CHECK: No locked liquidity detected'],
+                    'holder_count': scoring_details.get('holder_count', 0),
+                    'lp_holder_count': scoring_details.get('lp_holder_count', 0),
+                    'lp_locked': False,
+                    'ownership_renounced': scoring_details.get('ownership_renounced', False),
+                    'buy_tax': scoring_details.get('buy_tax', 0),
+                    'sell_tax': scoring_details.get('sell_tax', 0),
+                    'pass_to_ai': False,
+                    'graduated_scoring': True,
+                    'analysis_summary': 'DEFENSIVE REJECTION: No locked liquidity (rug prevention)'
+                }
+            
             # Convert to security_details format expected by callers
             security_details = {
                 'token_address': token_address,
