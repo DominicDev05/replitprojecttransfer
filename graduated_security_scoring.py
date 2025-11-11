@@ -136,7 +136,11 @@ class GraduatedSecurityScoring:
                 # Check for lock/locker indicators
                 holder_tag = holder.get('tag', '').lower()
                 if 'lock' in holder_tag or 'locker' in holder_tag:
-                    # Found a locked holder - check unlock time
+                    # Found a locked holder - this counts as "some" locked liquidity
+                    has_any_locked_liquidity = True
+                    logger.info(f"🔒 GoPlus detected LP lock tag: {holder_tag}")
+                    
+                    # Check unlock time for duration scoring
                     unlock_time = holder.get('unlock_time', 0)
                     if unlock_time:
                         try:
@@ -300,6 +304,7 @@ class GraduatedSecurityScoring:
             'holder_count': holder_count,
             'lp_holder_count': lp_holder_count,
             'lp_locked': lp_locked,
+            'has_any_locked_liquidity': has_any_locked_liquidity,  # CRITICAL: Propagate for defensive check
             'ownership_renounced': is_renounced,
             'buy_tax': buy_tax,
             'sell_tax': sell_tax,
