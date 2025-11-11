@@ -124,6 +124,9 @@ class GraduatedSecurityScoring:
         MIN_LP_LOCK_AMOUNT = 60000  # $60K minimum locked liquidity
         MIN_SAFE_LOCK_DAYS = 30  # 30+ days lock required for safety
         
+        # CRITICAL: Track if ANY locked liquidity exists (for hard requirement check later)
+        has_any_locked_liquidity = False
+        
         # Check LP holders for lock duration from GoPlus
         lp_holders = goplus_data.get('lp_holders', [])
         if lp_holders and isinstance(lp_holders, list):
@@ -162,6 +165,7 @@ class GraduatedSecurityScoring:
                 
                 if liquidity_usd >= MIN_LP_LOCK_AMOUNT:
                     lp_locked = True
+                    has_any_locked_liquidity = True  # CRITICAL: Track that we found locked LP
                     
                     # CRITICAL: Check lock DURATION (not just amount)
                     if lp_lock_duration_days is not None:
@@ -186,14 +190,16 @@ class GraduatedSecurityScoring:
                         # Unknown duration - proceed with caution (no duration penalty but also no duration bonus)
                         score_breakdown.append(f"✅ LP LOCKED ${liquidity_usd:,.0f} (duration unknown): +1 point")
                         risk_score += 1
+                        has_any_locked_liquidity = True  # CRITICAL: Track that we found locked LP
                         logger.info(f"✅ LP LOCKED ${liquidity_usd:,.0f} (duration unknown): +1 point")
                 else:
-                    # LP locked but amount too small - treat as NOT locked
-                    lp_locked = False
+                    # LP locked but amount too small - still counts as "some" locked LP (prevents hard reject)
+                    lp_locked = False  # Not enough for optimal scoring
+                    has_any_locked_liquidity = True  # But at least SOME LP is locked (prevents rug)
                     risk_factors.append(f"LP_LOCK_TOO_SMALL_${liquidity_usd:.0f}")
-                    score_breakdown.append(f"❌ LP locked but only ${liquidity_usd:,.0f} < ${MIN_LP_LOCK_AMOUNT:,.0f}: -3 points")
+                    score_breakdown.append(f"⚠️ LP locked but only ${liquidity_usd:,.0f} < ${MIN_LP_LOCK_AMOUNT:,.0f}: -3 points")
                     risk_score -= 3
-                    logger.warning(f"❌ LP locked but only ${liquidity_usd:,.0f} (need ${MIN_LP_LOCK_AMOUNT:,.0f}): -3 points")
+                    logger.warning(f"⚠️ LP locked but only ${liquidity_usd:,.0f} (need ${MIN_LP_LOCK_AMOUNT:,.0f}): -3 points")
         
         # If not locked via DexScreener, check GoPlus holder count
         if not lp_locked:
@@ -260,6 +266,28 @@ class GraduatedSecurityScoring:
             score_breakdown.append(f"⚠️ High tax (buy:{buy_tax*100:.0f}%, sell:{sell_tax*100:.0f}%): -1 point")
             risk_score -= 1
             logger.warning(f"⚠️ High tax: -1 point")
+        
+        # 🚨 CRITICAL HARD REQUIREMENT: MUST HAVE LOCKED LIQUIDITY TO PREVENT RUGS 🚨
+        # This overrides all scoring - tokens without locked LP are HARD REJECTED
+        if not has_any_locked_liquidity:
+            risk_factors.append("NO_LOCKED_LIQUIDITY_HARD_BLOCK")
+            score_breakdown.append("🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)")
+            logger.error(f"🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)")
+            logger.info(f"🔒 [LP LOCK] REQUIREMENT CHECK: has_any_locked_liquidity=False - REJECTING")
+            return -999, {
+                'risk_score': -999,
+                'pass_to_ai': False,
+                'score_breakdown': score_breakdown,
+                'risk_factors': risk_factors,
+                'block_reason': 'CRITICAL: No locked liquidity detected - high rug pull risk',
+                'holder_count': holder_count,
+                'lp_holder_count': lp_holder_count,
+                'lp_locked': False,
+                'ownership_renounced': is_renounced,
+                'buy_tax': buy_tax,
+                'sell_tax': sell_tax,
+                'timestamp': int(time.time())
+            }
         
         # Determine if we pass to AI stage
         pass_to_ai = risk_score >= self.min_risk_threshold
