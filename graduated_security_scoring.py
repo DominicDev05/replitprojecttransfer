@@ -126,19 +126,25 @@ class GraduatedSecurityScoring:
         
         # CRITICAL: Track if ANY locked liquidity exists (for hard requirement check later)
         has_any_locked_liquidity = False
+        logger.info(f"🔍 [LP LOCK TRACKING] Initialized has_any_locked_liquidity=False")
         
         # Check LP holders for lock duration from GoPlus
         lp_holders = goplus_data.get('lp_holders', [])
+        logger.info(f"🔍 [LP LOCK TRACKING] GoPlus lp_holders count: {len(lp_holders) if lp_holders else 0}")
+        
         if lp_holders and isinstance(lp_holders, list):
             current_time = int(time.time())
             
             for holder in lp_holders:
                 # Check for lock/locker indicators
                 holder_tag = holder.get('tag', '').lower()
+                logger.info(f"🔍 [LP LOCK TRACKING] Checking holder tag: '{holder_tag}'")
+                
                 if 'lock' in holder_tag or 'locker' in holder_tag:
                     # Found a locked holder - this counts as "some" locked liquidity
                     has_any_locked_liquidity = True
                     logger.info(f"🔒 GoPlus detected LP lock tag: {holder_tag}")
+                    logger.info(f"🔍 [LP LOCK TRACKING] SET has_any_locked_liquidity=TRUE (GoPlus lock tag)")
                     
                     # Check unlock time for duration scoring
                     unlock_time = holder.get('unlock_time', 0)
@@ -152,10 +158,13 @@ class GraduatedSecurityScoring:
                             logger.warning(f"⚠️ Invalid unlock_time format: {unlock_time}")
         
         # Check DexScreener for lock status first
+        logger.info(f"🔍 [LP LOCK TRACKING] Before DexScreener check: has_any_locked_liquidity={has_any_locked_liquidity}")
+        
         if dexscreener_data:
             from dexscreener_data_verifier import DexScreenerDataVerifier
             verifier = DexScreenerDataVerifier()
             is_locked_dex, lock_reason = verifier.is_liquidity_locked_dexscreener(dexscreener_data)
+            logger.info(f"🔍 [LP LOCK TRACKING] DexScreener lock status: is_locked={is_locked_dex}, reason='{lock_reason}'")
             
             if is_locked_dex:
                 # LP is locked - now verify AMOUNT locked is sufficient
@@ -170,6 +179,7 @@ class GraduatedSecurityScoring:
                 if liquidity_usd >= MIN_LP_LOCK_AMOUNT:
                     lp_locked = True
                     has_any_locked_liquidity = True  # CRITICAL: Track that we found locked LP
+                    logger.info(f"🔍 [LP LOCK TRACKING] SET has_any_locked_liquidity=TRUE (DexScreener ${liquidity_usd:,.0f} >= ${MIN_LP_LOCK_AMOUNT:,.0f})")
                     
                     # CRITICAL: Check lock DURATION (not just amount)
                     if lp_lock_duration_days is not None:
@@ -196,6 +206,7 @@ class GraduatedSecurityScoring:
                         risk_score += 1
                         has_any_locked_liquidity = True  # CRITICAL: Track that we found locked LP
                         logger.info(f"✅ LP LOCKED ${liquidity_usd:,.0f} (duration unknown): +1 point")
+                        logger.info(f"🔍 [LP LOCK TRACKING] SET has_any_locked_liquidity=TRUE (DexScreener locked, duration unknown)")
                 else:
                     # LP locked but amount too small - still counts as "some" locked LP (prevents hard reject)
                     lp_locked = False  # Not enough for optimal scoring
@@ -204,6 +215,7 @@ class GraduatedSecurityScoring:
                     score_breakdown.append(f"⚠️ LP locked but only ${liquidity_usd:,.0f} < ${MIN_LP_LOCK_AMOUNT:,.0f}: -3 points")
                     risk_score -= 3
                     logger.warning(f"⚠️ LP locked but only ${liquidity_usd:,.0f} (need ${MIN_LP_LOCK_AMOUNT:,.0f}): -3 points")
+                    logger.info(f"🔍 [LP LOCK TRACKING] SET has_any_locked_liquidity=TRUE (DexScreener locked but < $60K)")
         
         # If not locked via DexScreener, check GoPlus holder count
         if not lp_locked:
@@ -273,6 +285,8 @@ class GraduatedSecurityScoring:
         
         # 🚨 CRITICAL HARD REQUIREMENT: MUST HAVE LOCKED LIQUIDITY TO PREVENT RUGS 🚨
         # This overrides all scoring - tokens without locked LP are HARD REJECTED
+        logger.info(f"🔍 [LP LOCK TRACKING] FINAL CHECK: has_any_locked_liquidity={has_any_locked_liquidity}")
+        
         if not has_any_locked_liquidity:
             risk_factors.append("NO_LOCKED_LIQUIDITY_HARD_BLOCK")
             score_breakdown.append("🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)")
