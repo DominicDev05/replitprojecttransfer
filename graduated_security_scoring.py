@@ -118,7 +118,19 @@ class GraduatedSecurityScoring:
             }
         
         # Check liquidity lock status AND amount AND duration
-        lp_holder_count = int(goplus_data.get('lp_holder_count', '0'))
+        # CRITICAL: Distinguish between missing data (None/null) vs explicit zero
+        lp_holder_count_raw = goplus_data.get('lp_holder_count')
+        if lp_holder_count_raw is None or lp_holder_count_raw == '':
+            lp_holder_count = None  # Missing data - treat as UNCERTAIN
+            logger.info(f"🔍 lp_holder_count is MISSING - treating as uncertain")
+        else:
+            try:
+                lp_holder_count = int(lp_holder_count_raw)
+                logger.info(f"🔍 lp_holder_count = {lp_holder_count} (explicit value from API)")
+            except (ValueError, TypeError):
+                lp_holder_count = None  # Invalid data - treat as UNCERTAIN
+                logger.warning(f"⚠️ Invalid lp_holder_count format: {lp_holder_count_raw}")
+        
         lp_locked = False
         lp_lock_duration_days = None
         MIN_LP_LOCK_AMOUNT = 60000  # $60K minimum locked liquidity
@@ -218,25 +230,36 @@ class GraduatedSecurityScoring:
                     logger.info(f"🔍 [LP LOCK TRACKING] SET has_any_locked_liquidity=TRUE (DexScreener locked but < $60K)")
         
         # If not locked via DexScreener, check GoPlus holder count
+        # Track whether we can CONFIRM the liquidity is unlocked (vs just missing data)
+        confirmed_unlocked = False
+        
         if not lp_locked:
-            if lp_holder_count == 0:
-                # No LP holders = liquidity can be removed anytime
-                risk_factors.append("NO_LP_HOLDERS")
-                score_breakdown.append("❌ No locked liquidity: -3 points (high risk)")
-                risk_score -= 3
-                logger.warning(f"❌ No locked liquidity (0 holders): -3 points")
-            elif lp_holder_count > 5:
-                # Multiple holders = LP not locked in contract
-                risk_factors.append(f"LP_NOT_LOCKED_{lp_holder_count}_HOLDERS")
-                score_breakdown.append("❌ No locked liquidity: -3 points (high risk)")
-                risk_score -= 3
-                logger.warning(f"❌ No locked liquidity ({lp_holder_count} holders): -3 points")
-            elif lp_holder_count <= 5:
-                # 1-5 holders = likely locked but < 10 holders
-                risk_factors.append(f"LOW_LP_HOLDERS_{lp_holder_count}")
-                score_breakdown.append("⚠️ < 10 LP holders: -2 points (medium risk)")
+            if lp_holder_count is None:
+                # Missing/null data = UNCERTAIN (not confirmed unlocked)
+                risk_factors.append("LP_HOLDER_COUNT_MISSING")
+                score_breakdown.append("⚠️ LP holder count unknown: -2 points (uncertain)")
                 risk_score -= 2
-                logger.warning(f"⚠️ Low LP holders ({lp_holder_count}): -2 points")
+                logger.warning(f"⚠️ LP holder count missing (uncertain lock status): -2 points")
+            elif lp_holder_count == 0:
+                # Explicit 0 from API = liquidity can be removed anytime (CONFIRMED UNLOCKED)
+                confirmed_unlocked = True
+                risk_factors.append("NO_LP_HOLDERS")
+                score_breakdown.append("❌ Confirmed 0 LP holders: CRITICAL (removable liquidity)")
+                risk_score -= 3
+                logger.error(f"❌ CONFIRMED 0 LP holders (removable liquidity): -3 points")
+            elif lp_holder_count > 5:
+                # Multiple holders = LP not locked in contract (CONFIRMED UNLOCKED)
+                confirmed_unlocked = True
+                risk_factors.append(f"LP_NOT_LOCKED_{lp_holder_count}_HOLDERS")
+                score_breakdown.append(f"❌ Confirmed {lp_holder_count} LP holders: CRITICAL (not locked)")
+                risk_score -= 3
+                logger.error(f"❌ CONFIRMED {lp_holder_count} LP holders (not locked): -3 points")
+            elif lp_holder_count <= 5:
+                # 1-5 holders = likely locked but not confirmed (UNCERTAIN, not confirmed unlocked)
+                risk_factors.append(f"LOW_LP_HOLDERS_{lp_holder_count}")
+                score_breakdown.append(f"⚠️ {lp_holder_count} LP holders: -2 points (medium risk)")
+                risk_score -= 2
+                logger.warning(f"⚠️ {lp_holder_count} LP holders (likely locked): -2 points")
         
         # Check holder count
         holder_count = int(goplus_data.get('holder_count', '0'))
@@ -283,16 +306,36 @@ class GraduatedSecurityScoring:
             risk_score -= 1
             logger.warning(f"⚠️ High tax: -1 point")
         
-        # 🔍 LP LOCK STATUS LOGGING (for visibility, not hard blocking)
-        # NOTE: Removed hard LP lock requirement because APIs don't reliably report lock status
-        # GoPlus and DexScreener frequently return missing/empty lock data
-        # Instead, we rely on graduated scoring (-3 points for no lock) to filter risky tokens
-        # Freeze authority remains a HARD BLOCK as it's a confirmed instant-rug capability
-        logger.info(f"🔍 [LP LOCK TRACKING] FINAL CHECK: has_any_locked_liquidity={has_any_locked_liquidity}")
+        # 🚨 HARD BLOCK: CONFIRMED UNLOCKED LIQUIDITY
+        # Distinguish between "missing lock data" (uncertain) vs "confirmed unlocked" (rug risk)
+        # confirmed_unlocked = True when lp_holder_count == 0 OR lp_holder_count > 5
+        # This prevents rugs while still allowing tokens with missing/uncertain lock data
+        logger.info(f"🔍 [LP LOCK TRACKING] FINAL CHECK: has_any_locked_liquidity={has_any_locked_liquidity}, confirmed_unlocked={confirmed_unlocked}")
         
-        if not has_any_locked_liquidity:
-            logger.warning(f"⚠️ NO CONFIRMED LP LOCK - Relying on risk score to filter")
-            logger.info(f"🔒 [LP LOCK] No lock detected, but allowing through based on score (risk_score={risk_score})")
+        if confirmed_unlocked:
+            risk_factors.append("CONFIRMED_UNLOCKED_LIQUIDITY_HARD_BLOCK")
+            score_breakdown.append("🚨 CONFIRMED UNLOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)")
+            logger.error(f"🚨 CONFIRMED UNLOCKED LIQUIDITY - HARD REJECT (prevents rugs)")
+            logger.info(f"🔒 [LP LOCK] CONFIRMED unlocked (lp_holder_count={lp_holder_count}) - REJECTING")
+            return -999, {
+                'risk_score': -999,
+                'pass_to_ai': False,
+                'score_breakdown': score_breakdown,
+                'risk_factors': risk_factors,
+                'block_reason': f'CRITICAL: Confirmed unlocked liquidity (lp_holder_count={lp_holder_count}) - high rug pull risk',
+                'holder_count': holder_count,
+                'lp_holder_count': lp_holder_count,
+                'lp_locked': False,
+                'has_any_locked_liquidity': False,
+                'ownership_renounced': is_renounced,
+                'buy_tax': buy_tax,
+                'sell_tax': sell_tax,
+                'timestamp': int(time.time())
+            }
+        elif not has_any_locked_liquidity:
+            # Missing/uncertain lock data - allow through with score penalty
+            logger.warning(f"⚠️ UNCERTAIN LP LOCK STATUS - Relying on risk score to filter")
+            logger.info(f"🔒 [LP LOCK] Uncertain lock status (lp_holder_count={lp_holder_count}), allowing through based on score (risk_score={risk_score})")
         
         # Determine if we pass to AI stage
         pass_to_ai = risk_score >= self.min_risk_threshold
