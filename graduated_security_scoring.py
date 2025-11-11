@@ -283,29 +283,16 @@ class GraduatedSecurityScoring:
             risk_score -= 1
             logger.warning(f"⚠️ High tax: -1 point")
         
-        # 🚨 CRITICAL HARD REQUIREMENT: MUST HAVE LOCKED LIQUIDITY TO PREVENT RUGS 🚨
-        # This overrides all scoring - tokens without locked LP are HARD REJECTED
+        # 🔍 LP LOCK STATUS LOGGING (for visibility, not hard blocking)
+        # NOTE: Removed hard LP lock requirement because APIs don't reliably report lock status
+        # GoPlus and DexScreener frequently return missing/empty lock data
+        # Instead, we rely on graduated scoring (-3 points for no lock) to filter risky tokens
+        # Freeze authority remains a HARD BLOCK as it's a confirmed instant-rug capability
         logger.info(f"🔍 [LP LOCK TRACKING] FINAL CHECK: has_any_locked_liquidity={has_any_locked_liquidity}")
         
         if not has_any_locked_liquidity:
-            risk_factors.append("NO_LOCKED_LIQUIDITY_HARD_BLOCK")
-            score_breakdown.append("🚨 NO LOCKED LIQUIDITY: CRITICAL BLOCK (rug risk)")
-            logger.error(f"🚨 NO LOCKED LIQUIDITY - HARD REJECT (prevents rugs)")
-            logger.info(f"🔒 [LP LOCK] REQUIREMENT CHECK: has_any_locked_liquidity=False - REJECTING")
-            return -999, {
-                'risk_score': -999,
-                'pass_to_ai': False,
-                'score_breakdown': score_breakdown,
-                'risk_factors': risk_factors,
-                'block_reason': 'CRITICAL: No locked liquidity detected - high rug pull risk',
-                'holder_count': holder_count,
-                'lp_holder_count': lp_holder_count,
-                'lp_locked': False,
-                'ownership_renounced': is_renounced,
-                'buy_tax': buy_tax,
-                'sell_tax': sell_tax,
-                'timestamp': int(time.time())
-            }
+            logger.warning(f"⚠️ NO CONFIRMED LP LOCK - Relying on risk score to filter")
+            logger.info(f"🔒 [LP LOCK] No lock detected, but allowing through based on score (risk_score={risk_score})")
         
         # Determine if we pass to AI stage
         pass_to_ai = risk_score >= self.min_risk_threshold

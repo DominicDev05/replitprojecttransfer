@@ -1,0 +1,38 @@
+11-11 22:19:24
+2025-11-11 21:19:24,882 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] Before DexScreener check: has_any_locked_liquidity=False
+11-11 22:19:24
+2025-11-11 21:19:24,883 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] DexScreener lock status: is_locked=False, reason='No explicit liquidity lock evidence from DexScreener'
+11-11 22:19:24
+2025-11-11 21:19:24,883 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] FINAL CHECK: has_any_locked_liquidity=False
+11-11 22:53:04
+2025-11-11 21:53:04,371 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] Initialized has_any_locked_liquidity=False
+11-11 22:53:04
+2025-11-11 21:53:04,372 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] GoPlus lp_holders count: 0
+11-11 22:53:04
+2025-11-11 21:53:04,372 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] Before DexScreener check: has_any_locked_liquidity=False
+11-11 22:53:04
+2025-11-11 21:53:04,372 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] DexScreener lock status: is_locked=False, reason='No explicit liquidity lock evidence from DexScreener'
+11-11 22:53:04
+2025-11-11 21:53:04,372 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] FINAL CHECK: has_any_locked_liquidity=False
+11-11 23:20:36
+2025-11-11 22:20:36,527 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] Initialized has_any_locked_liquidity=False
+11-11 23:20:36
+2025-11-11 22:20:36,527 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] GoPlus lp_holders count: 0
+11-11 23:20:36
+2025-11-11 22:20:36,527 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] Before DexScreener check: has_any_locked_liquidity=False
+11-11 23:20:36
+2025-11-11 22:20:36,527 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] DexScreener lock status: is_locked=False, reason='No explicit liquidity lock evidence from DexScreener'
+11-11 23:20:36
+2025-11-11 22:20:36,528 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] FINAL CHECK: has_any_locked_liquidity=False
+11-11 23:23:42
+2025-11-11 22:23:42,804 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] Before DexScreener check: has_any_locked_liquidity=False
+11-11 23:57:20
+2025-11-11 22:57:20,914 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] Initialized has_any_locked_liquidity=False
+11-11 23:57:20
+2025-11-11 22:57:20,914 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] GoPlus lp_holders count: 0
+11-11 23:57:20
+2025-11-11 22:57:20,914 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] Before DexScreener check: has_any_locked_liquidity=False
+11-11 23:57:20
+2025-11-11 22:57:20,914 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] DexScreener lock status: is_locked=False, reason='No explicit liquidity lock evidence from DexScreener'
+11-11 23:57:20
+2025-11-11 22:57:20,914 - graduated_security_scoring - INFO - 🔍 [LP LOCK TRACKING] FINAL CHECK: has_any_locked_liquidity=False
