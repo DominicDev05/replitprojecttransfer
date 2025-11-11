@@ -1,0 +1,124 @@
+2025-11-10 06:09:43.22
+75a2d579
+User
+2025-11-10 05:09:43,224 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for 20267 (both sources show zero (possible rug pull))
+2025-11-10 06:37:33.28
+75a2d579
+User
+2025-11-10 05:37:33,286 - token_monitoring_manager - WARNING - 🚨 TROLL: Liquidity is $0 from valid API response - potential rug pull!
+2025-11-10 06:43:37.85
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 07:02:13.02
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 07:48:23.25
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 07:57:39.36
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 08:56:03.23
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 09:39:09.46
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 10:03:39.21
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 10:24:19.92
+75a2d579
+User
+2025-11-10 09:24:19,926 - token_monitoring_manager - WARNING - 🚨 Choosen: Liquidity is $0 from valid API response - potential rug pull!
+2025-11-10 10:24:19.97
+75a2d579
+User
+2025-11-10 09:24:19,976 - buy_signal_ai - WARNING - 🧠 AI SELF-ASSESSMENT: 🚨 CRITICAL: Major loss rate is 31.9% - I'm picking too many rug pulls!
+2025-11-10 10:24:19.97
+75a2d579
+User
+║ 🚨 CRITICAL: Major loss rate is 31.9% - I'm picking too many rug pulls!
+2025-11-10 10:59:19.49
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 12:03:52.83
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 12:56:24.63
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 18:29:43.84
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 18:48:22.76
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 19:16:08.43
+75a2d579
+User
+{"timestamp": "2025-11-10T18:16:08.431822", "event": "TELEGRAM_SEND", "token_address": "A6PnqF2WyQEUv25ZFkRjXzmks2MMsyA13t4brVxK6FR4", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 PEIPEI ($PEIPEI)\n📐 A6PnqF2WyQEUv25ZFkRjXzmks2MMsyA13t4brVxK6FR4\n\n💎 Market Cap: $127K\n🕙 Created: 1 hour ago\n📈 5min Vol: $7K\n💧 Liquidity: $3", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1823, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1762798568, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 PEIPEI ($PEIPEI)\n📐 A6PnqF2WyQEUv25ZFkRjXzmks2MMsyA13t4brVxK6FR4\n\n💎 Market Cap: $127K\n🕙 Created: 1 hour ago\n📈 5min Vol: $7K\n💧 Liquidity: $38K\n\n🧠 AI Analysis: 📚 APPROVED FOR DATA LEARNING (47% confidence)\n\nWhy collecting data on PEIPEI:\n• Passes basic security checks (not a rug pull)\n• Has measurable social activity for tracking\n• Will help build historical pattern database\n• Borderline metrics make it perfect for learning\n\nNote: This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 47%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 71, "length": 7, "type": "cashtag"}]}}}
+2025-11-10 19:16:18.50
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 20:32:57.97
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 21:03:45.13
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 21:13:03.12
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 22:26:57.77
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 23:22:24.16
+75a2d579
+User
+2025-11-10 22:22:24,160 - buy_signal_ai - WARNING - 🧠 AI SELF-ASSESSMENT: 🚨 CRITICAL: Major loss rate is 32.1% - I'm picking too many rug pulls!
+2025-11-10 23:22:24.16
+75a2d579
+User
+║ 🚨 CRITICAL: Major loss rate is 32.1% - I'm picking too many rug pulls!
+2025-11-10 23:40:53.35
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 23:41:08.07
+75a2d579
+User
+• Passes basic security checks (not a rug pull)
+2025-11-10 23:42:22.93
+75a2d579
+User
+2025-11-10 22:42:22,937 - buy_signal_ai - WARNING - 🧠 AI SELF-ASSESSMENT: 🚨 CRITICAL: Major loss rate is 32.1% - I'm picking too many rug pulls!
+2025-11-10 23:42:22.93
+75a2d579
+User
+║ 🚨 CRITICAL: Major loss rate is 32.1% - I'm picking too many rug pulls!
+2025-11-11 01:26:04.02
+0d3b9013
+User
+• Passes basic security checks (not a rug pull)
+2025-11-11 01:26:23.21
+0d3b9013
+User
+• Passes basic security checks (not a rug pull)

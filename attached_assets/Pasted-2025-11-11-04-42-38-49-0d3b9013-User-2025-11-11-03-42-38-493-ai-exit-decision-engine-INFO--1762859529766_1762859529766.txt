@@ -1,0 +1,124 @@
+2025-11-11 04:42:38.49
+0d3b9013
+User
+2025-11-11 03:42:38,493 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:42:38.49
+0d3b9013
+User
+2025-11-11 03:42:38,494 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:43:41.05
+0d3b9013
+User
+2025-11-11 03:43:41,059 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:43:41.18
+0d3b9013
+User
+2025-11-11 03:43:41,181 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:43:41.18
+0d3b9013
+User
+2025-11-11 03:43:41,182 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:44:44.18
+0d3b9013
+User
+2025-11-11 03:44:44,183 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:44:44.24
+0d3b9013
+User
+2025-11-11 03:44:44,249 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:44:44.25
+0d3b9013
+User
+2025-11-11 03:44:44,250 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:45:46.84
+0d3b9013
+User
+2025-11-11 03:45:46,844 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:45:46.94
+0d3b9013
+User
+2025-11-11 03:45:46,944 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:45:46.94
+0d3b9013
+User
+2025-11-11 03:45:46,944 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:46:49.46
+0d3b9013
+User
+2025-11-11 03:46:49,462 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:46:49.54
+0d3b9013
+User
+2025-11-11 03:46:49,545 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:46:49.54
+0d3b9013
+User
+2025-11-11 03:46:49,546 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:47:52.05
+0d3b9013
+User
+2025-11-11 03:47:52,050 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:47:52.13
+0d3b9013
+User
+2025-11-11 03:47:52,133 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:47:52.13
+0d3b9013
+User
+2025-11-11 03:47:52,134 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:48:54.67
+0d3b9013
+User
+2025-11-11 03:48:54,673 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:48:54.79
+0d3b9013
+User
+2025-11-11 03:48:54,797 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:48:54.79
+0d3b9013
+User
+2025-11-11 03:48:54,799 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:50:00.18
+0d3b9013
+User
+2025-11-11 03:50:00,180 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:50:00.24
+0d3b9013
+User
+2025-11-11 03:50:00,249 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 04:50:00.25
+0d3b9013
+User
+2025-11-11 03:50:00,250 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 05:01:34.57
+0d3b9013
+User
+2025-11-11 04:01:34,570 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 05:01:34.64
+0d3b9013
+User
+2025-11-11 04:01:34,644 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 05:01:34.64
+0d3b9013
+User
+2025-11-11 04:01:34,645 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 05:02:46.45
+0d3b9013
+User
+2025-11-11 04:02:46,456 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 05:02:46.52
+0d3b9013
+User
+2025-11-11 04:02:46,524 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 05:02:46.52
+0d3b9013
+User
+2025-11-11 04:02:46,525 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 05:04:12.82
+0d3b9013
+User
+2025-11-11 04:04:12,826 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-11 05:04:12.90
+0d3b9013
+User
+2025-11-11 04:04:12,906 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
