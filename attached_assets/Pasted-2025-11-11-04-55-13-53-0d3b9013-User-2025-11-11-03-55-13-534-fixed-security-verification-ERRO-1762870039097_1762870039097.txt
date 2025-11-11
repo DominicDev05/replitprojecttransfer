@@ -1,0 +1,128 @@
+2025-11-11 04:55:13.53
+0d3b9013
+User
+2025-11-11 03:55:13,534 - fixed_security_verification - ERROR - Full Payload: exception_HTTPSConnectionPool(
+2025-11-11 04:55:13.53
+0d3b9013
+User
+2025-11-11 03:55:13,534 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Just a bone guy: Security verification failed - Risk score: 10, Factors: SECURITY_VERIFICATION_FAILED_exception_HTTPSConnectionPool(
+2025-11-11 07:27:05.69
+0d3b9013
+User
+2025-11-11 06:27:05,698 - fixed_security_verification - ERROR - 🚨 SECURITY FALLBACK REJECTION: CPuyMCjs - exception_argument of type 'No
+2025-11-11 07:27:05.69
+0d3b9013
+User
+2025-11-11 06:27:05,698 - fixed_security_verification - ERROR - Full Payload: exception_argument of type 'No
+2025-11-11 07:27:05.69
+0d3b9013
+User
+2025-11-11 06:27:05,699 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Alibaba: Security verification failed - Risk score: 10, Factors: SECURITY_VERIFICATION_FAILED_exception_argument of type 'No
+2025-11-11 08:13:30.52
+0d3b9013
+User
+2025-11-11 07:13:30,525 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for PayPal: Security verification failed - Risk score: 10, Factors: SECURITY_VERIFICATION_FAILED_exception_argument of type 'No
+2025-11-11 10:32:35.02
+0d3b9013
+User
+2025-11-11 09:32:35,027 - fixed_security_verification - ERROR - Full Payload: exception_argument of type 'No
+2025-11-11 10:35:39.03
+0d3b9013
+User
+2025-11-11 09:35:39,031 - fixed_security_verification - ERROR - 🚨 SECURITY FALLBACK REJECTION: GjE5KyDQ - exception_argument of type 'No
+2025-11-11 10:35:39.03
+0d3b9013
+User
+2025-11-11 09:35:39,031 - fixed_security_verification - ERROR - Full Payload: exception_argument of type 'No
+2025-11-11 10:35:39.03
+0d3b9013
+User
+2025-11-11 09:35:39,032 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Alibaba: Security verification failed - Risk score: 10, Factors: SECURITY_VERIFICATION_FAILED_exception_argument of type 'No
+2025-11-11 10:35:40.25
+0d3b9013
+User
+2025-11-11 09:35:40,253 - fixed_security_verification - ERROR - 🚨 SECURITY FALLBACK REJECTION: 55ZbkAkq - exception_argument of type 'No
+2025-11-11 10:35:40.25
+0d3b9013
+User
+2025-11-11 09:35:40,253 - fixed_security_verification - ERROR - Full Payload: exception_argument of type 'No
+2025-11-11 10:35:40.25
+0d3b9013
+User
+2025-11-11 09:35:40,254 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Babel: Security verification failed - Risk score: 10, Factors: SECURITY_VERIFICATION_FAILED_exception_argument of type 'No
+2025-11-11 10:41:46.26
+0d3b9013
+User
+2025-11-11 09:41:46,268 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Babel: Security verification failed - Risk score: 10, Factors: SECURITY_VERIFICATION_FAILED_exception_argument of type 'No
+2025-11-11 11:12:30.91
+0d3b9013
+User
+2025-11-11 10:12:30,915 - fixed_security_verification - ERROR - 🚨 SECURITY FALLBACK REJECTION: RikJSkJ7 - exception_argument of type 'No
+2025-11-11 11:12:30.91
+0d3b9013
+User
+2025-11-11 10:12:30,916 - fixed_security_verification - ERROR - Full Payload: exception_argument of type 'No
+2025-11-11 11:12:30.91
+0d3b9013
+User
+2025-11-11 10:12:30,916 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Babel: Security verification failed - Risk score: 10, Factors: SECURITY_VERIFICATION_FAILED_exception_argument of type 'No
+2025-11-11 11:21:53.14
+0d3b9013
+User
+2025-11-11 10:21:53,145 - fixed_security_verification - ERROR - 🚨 SECURITY FALLBACK REJECTION: DbPuqGFJ - exception_argument of type 'No
+2025-11-11 11:21:53.14
+0d3b9013
+User
+2025-11-11 10:21:53,145 - fixed_security_verification - ERROR - Full Payload: exception_argument of type 'No
+2025-11-11 11:21:53.14
+0d3b9013
+User
+2025-11-11 10:21:53,146 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for dogwifpants: Security verification failed - Risk score: 10, Factors: SECURITY_VERIFICATION_FAILED_exception_argument of type 'No
+2025-11-11 11:43:23.90
+0d3b9013
+User
+2025-11-11 10:43:23,901 - fixed_security_verification - ERROR - 🚨 SECURITY FALLBACK REJECTION: RikJSkJ7 - exception_argument of type 'No
+2025-11-11 11:43:23.90
+0d3b9013
+User
+2025-11-11 10:43:23,901 - fixed_security_verification - ERROR - Full Payload: exception_argument of type 'No
+2025-11-11 11:43:23.90
+0d3b9013
+User
+2025-11-11 10:43:23,901 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Babel: Security verification failed - Risk score: 10, Factors: SECURITY_VERIFICATION_FAILED_exception_argument of type 'No
+2025-11-11 12:14:06.13
+0d3b9013
+User
+2025-11-11 11:14:06,132 - fixed_security_verification - ERROR - 🚨 SECURITY FALLBACK REJECTION: RikJSkJ7 - exception_argument of type 'No
+2025-11-11 12:14:06.13
+0d3b9013
+User
+2025-11-11 11:14:06,132 - fixed_security_verification - ERROR - Full Payload: exception_argument of type 'No
+2025-11-11 12:14:06.13
+0d3b9013
+User
+2025-11-11 11:14:06,133 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Babel: Security verification failed - Risk score: 10, Factors: SECURITY_VERIFICATION_FAILED_exception_argument of type 'No
+2025-11-11 12:28:48.17
+a6c8450a
+User
+2025-11-11 11:28:48,179 - fixed_security_verification - ERROR - 🚨 SECURITY FALLBACK REJECTION: RikJSkJ7 - exception_argument of type 'No
+2025-11-11 12:28:48.18
+a6c8450a
+User
+2025-11-11 11:28:48,180 - fixed_security_verification - ERROR - Full Payload: exception_argument of type 'No
+2025-11-11 12:28:48.18
+a6c8450a
+User
+2025-11-11 11:28:48,180 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Babel: Security verification failed - Risk score: 10, Factors: SECURITY_VERIFICATION_FAILED_exception_argument of type 'No
+2025-11-11 13:45:59.61
+a6c8450a
+User
+2025-11-11 12:45:59,617 - fixed_security_verification - ERROR - 🚨 SECURITY FALLBACK REJECTION: RikJSkJ7 - exception_argument of type 'No
+2025-11-11 13:45:59.61
+a6c8450a
+User
+2025-11-11 12:45:59,617 - fixed_security_verification - ERROR - Full Payload: exception_argument of type 'No
+2025-11-11 13:45:59.61
+a6c8450a
+User
+2025-11-11 12:45:59,618 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Babel: Security verification failed - Risk score: 10, Factors: SECURITY_VERIFICATION_FAILED_exception_argument of type 'No

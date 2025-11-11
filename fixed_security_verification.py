@@ -104,6 +104,43 @@ class SecureTokenVerifier:
             logger.error(f"❌ GoPlus API call failed for {token_address[:8]}...: {e}")
             return await self._fallback_security_check(token_address, f"exception_{str(e)[:20]}")
     
+    def _normalize_goplus_data(self, goplus_data: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Normalize and validate GoPlus API data to prevent TypeErrors
+        
+        Args:
+            goplus_data: Raw GoPlus API response
+            
+        Returns:
+            Normalized dictionary with safe default values
+        """
+        normalized = goplus_data.copy()
+        
+        normalized['is_honeypot'] = str(goplus_data.get('is_honeypot', '0'))
+        normalized['can_sell_all'] = str(goplus_data.get('can_sell_all', '1'))
+        normalized['freeze_authority'] = str(goplus_data.get('freeze_authority', '0'))
+        
+        normalized['lp_holder_count'] = str(goplus_data.get('lp_holder_count', '0'))
+        normalized['holder_count'] = str(goplus_data.get('holder_count', '0'))
+        
+        lp_holders = goplus_data.get('lp_holders', [])
+        normalized['lp_holders'] = lp_holders if isinstance(lp_holders, list) else []
+        
+        try:
+            normalized['buy_tax'] = float(goplus_data.get('buy_tax', 0))
+        except (TypeError, ValueError):
+            normalized['buy_tax'] = 0.0
+        
+        try:
+            normalized['sell_tax'] = float(goplus_data.get('sell_tax', 0))
+        except (TypeError, ValueError):
+            normalized['sell_tax'] = 0.0
+        
+        normalized['owner_address'] = str(goplus_data.get('owner_address', ''))
+        normalized['lp_total_supply'] = str(goplus_data.get('lp_total_supply', '0'))
+        
+        return normalized
+    
     async def _analyze_goplus_data(self, token_address: str, goplus_data: Dict[str, Any], dexscreener_data: Optional[Dict[str, Any]] = None, use_graduated_scoring: bool = True) -> Tuple[bool, Dict[str, Any]]:
         """
         Analyze GoPlus security data and determine if token is safe
@@ -120,10 +157,22 @@ class SecureTokenVerifier:
         """
         # USE GRADUATED RISK SCORING (default behavior)
         if use_graduated_scoring:
-            from graduated_security_scoring import verify_token_with_risk_scoring
-            pass_to_ai, risk_score, scoring_details = await verify_token_with_risk_scoring(
-                token_address, goplus_data, dexscreener_data
-            )
+            try:
+                normalized_data = self._normalize_goplus_data(goplus_data)
+                logger.info(f"🔍 Normalized GoPlus data for {token_address[:8]}, calling graduated scoring...")
+                
+                from graduated_security_scoring import verify_token_with_risk_scoring
+                pass_to_ai, risk_score, scoring_details = await verify_token_with_risk_scoring(
+                    token_address, normalized_data, dexscreener_data
+                )
+                
+                logger.info(f"✅ Graduated scoring completed for {token_address[:8]}: risk_score={risk_score}, pass={pass_to_ai}")
+                
+            except Exception as e:
+                logger.error(f"🚨 GRADUATED SCORING CRASHED for {token_address[:8]}: {type(e).__name__}: {str(e)}")
+                logger.error(f"   GoPlus data keys: {list(goplus_data.keys())}")
+                logger.error(f"   Offending values: lp_holders={type(goplus_data.get('lp_holders'))}, buy_tax={type(goplus_data.get('buy_tax'))}")
+                return await self._fallback_security_check(token_address, f"scoring_crash_{type(e).__name__}")
             
             # Convert to security_details format expected by callers
             security_details = {

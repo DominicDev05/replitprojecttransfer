@@ -88,12 +88,19 @@ class GraduatedSecurityScoring:
             risk_factors.append("FREEZE_AUTHORITY_PRESENT")
             score_breakdown.append("🚨 FREEZE AUTHORITY: CRITICAL BLOCK (creator can freeze all transfers)")
             logger.error(f"🚨 FREEZE AUTHORITY PRESENT - HARD REJECT (instant rug risk)")
+            logger.info(f"🔒 Security Check: FREEZE_AUTHORITY={freeze_authority} - REJECTING")
             return -999, {
                 'risk_score': -999,
                 'pass_to_ai': False,
                 'score_breakdown': score_breakdown,
                 'risk_factors': risk_factors,
-                'block_reason': 'CRITICAL: Freeze authority present - creator can freeze all transfers'
+                'block_reason': 'CRITICAL: Freeze authority present - creator can freeze all transfers',
+                'holder_count': 0,
+                'lp_holder_count': 0,
+                'lp_locked': False,
+                'ownership_renounced': False,
+                'buy_tax': 0,
+                'sell_tax': 0
             }
         
         # Check liquidity lock status AND amount AND duration
@@ -148,7 +155,7 @@ class GraduatedSecurityScoring:
                             # Safe: 30+ days lock
                             score_breakdown.append(f"✅ LP LOCKED ${liquidity_usd:,.0f} for {lp_lock_duration_days:.0f} days: +5 points")
                             risk_score += 5
-                            logger.info(f"✅ LP LOCKED ${liquidity_usd:,.0f} for {lp_lock_duration_days:.0f} days (safe): +5 points")
+                            logger.info(f"🔒 [LP LOCK] SAFE: ${liquidity_usd:,.0f} locked for {lp_lock_duration_days:.0f} days: +5 points")
                         elif lp_lock_duration_days >= 7:
                             # Medium risk: 7-30 days lock
                             risk_factors.append(f"SHORT_LP_LOCK_{lp_lock_duration_days:.0f}_DAYS")
@@ -279,7 +286,7 @@ class GraduatedSecurityScoring:
         Returns:
             Tuple of (pass_to_ai, risk_score, scoring_details)
         """
-        logger.info(f"📊 Calculating risk score for {token_address[:8]}...")
+        logger.info(f"📊 [GRADUATED SCORING] Starting risk calculation for {token_address[:8]}...")
         
         risk_score, scoring_details = self.calculate_risk_score(goplus_data, dexscreener_data)
         
@@ -287,6 +294,9 @@ class GraduatedSecurityScoring:
         
         scoring_details['token_address'] = token_address
         scoring_details['verification_type'] = 'graduated_risk_scoring'
+        
+        logger.info(f"📊 [GRADUATED SCORING] Completed for {token_address[:8]}: risk_score={risk_score}, pass_to_ai={pass_to_ai}")
+        logger.info(f"📊 [SCORE BREAKDOWN] {' | '.join(scoring_details.get('score_breakdown', []))}")
         
         return pass_to_ai, risk_score, scoring_details
 
