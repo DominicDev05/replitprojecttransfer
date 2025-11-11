@@ -1,0 +1,136 @@
+2025-11-11 04:02:44.27
+0d3b9013
+User
+2025-11-11 03:02:44,277 - chart_analyzer - INFO - Retrieved price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump: 4 data points
+2025-11-11 04:02:44.35
+0d3b9013
+User
+2025-11-11 03:02:44,354 - market_validator - INFO - ✅ Market validation PASSED for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:02:45.03
+0d3b9013
+User
+2025-11-11 03:02:45,032 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:02:45.03
+0d3b9013
+User
+2025-11-11 03:02:45,032 - chart_analyzer - INFO - Using cached price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:02:49.51
+0d3b9013
+User
+2025-11-11 03:02:49,519 - position_manager - INFO - 🟢 CONSENSUS_APPROVED: {"decision": "CONSENSUS_APPROVED", "token_address": "KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump", "token_name": "Mining Tycoon", "token_symbol": "GPU", "entry_confidence": 65.0, "exit_precheck_confidence": 76.0, "consensus_gap": 11.0, "conviction_score": 6, "reason": "Exit AI would_hold=True, gap 11.0 within threshold", "timestamp": "2025-11-11T03:02:49.519503"}
+2025-11-11 04:02:49.93
+0d3b9013
+User
+2025-11-11 03:02:49,936 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump decision=BUY_SIGNAL
+2025-11-11 04:02:54.38
+0d3b9013
+User
+2025-11-11 03:02:54,385 - unified_sender - INFO - 💾 [DATABASE WRITE DATA] Address: KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump, MC: $121,680, Monitoring: True
+2025-11-11 04:02:55.72
+0d3b9013
+User
+2025-11-11 03:02:55,725 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:03:30.31
+0d3b9013
+User
+2025-11-11 03:03:30,312 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:03:30.79
+0d3b9013
+User
+2025-11-11 03:03:30,790 - chart_analyzer - INFO - Retrieved price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump: 4 data points
+2025-11-11 04:04:07.80
+0d3b9013
+User
+2025-11-11 03:04:07,801 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:04:08.28
+0d3b9013
+User
+2025-11-11 03:04:08,282 - chart_analyzer - INFO - Retrieved price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump: 4 data points
+2025-11-11 04:04:39.10
+0d3b9013
+User
+2025-11-11 03:04:39,101 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:04:39.64
+0d3b9013
+User
+2025-11-11 03:04:39,640 - chart_analyzer - INFO - Retrieved price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump: 4 data points
+2025-11-11 04:05:10.36
+0d3b9013
+User
+2025-11-11 03:05:10,368 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:05:10.86
+0d3b9013
+User
+2025-11-11 03:05:10,859 - chart_analyzer - INFO - Retrieved price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump: 4 data points
+2025-11-11 04:05:41.82
+0d3b9013
+User
+2025-11-11 03:05:41,826 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:05:42.30
+0d3b9013
+User
+2025-11-11 03:05:42,303 - chart_analyzer - INFO - Retrieved price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump: 4 data points
+2025-11-11 04:06:13.05
+0d3b9013
+User
+2025-11-11 03:06:13,053 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:06:13.58
+0d3b9013
+User
+2025-11-11 03:06:13,585 - chart_analyzer - INFO - Retrieved price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump: 4 data points
+2025-11-11 04:06:44.55
+0d3b9013
+User
+2025-11-11 03:06:44,552 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:06:45.10
+0d3b9013
+User
+2025-11-11 03:06:45,103 - chart_analyzer - INFO - Retrieved price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump: 4 data points
+2025-11-11 04:07:15.76
+0d3b9013
+User
+2025-11-11 03:07:15,765 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:07:16.25
+0d3b9013
+User
+2025-11-11 03:07:16,256 - chart_analyzer - INFO - Retrieved price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump: 4 data points
+2025-11-11 04:07:47.84
+0d3b9013
+User
+2025-11-11 03:07:47,846 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:07:48.32
+0d3b9013
+User
+2025-11-11 03:07:48,327 - chart_analyzer - INFO - Retrieved price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump: 4 data points
+2025-11-11 04:08:19.10
+0d3b9013
+User
+2025-11-11 03:08:19,100 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:08:19.58
+0d3b9013
+User
+2025-11-11 03:08:19,582 - chart_analyzer - INFO - Retrieved price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump: 4 data points
+2025-11-11 04:08:50.70
+0d3b9013
+User
+2025-11-11 03:08:50,700 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:08:51.19
+0d3b9013
+User
+2025-11-11 03:08:51,196 - chart_analyzer - INFO - Retrieved price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump: 4 data points
+2025-11-11 04:09:21.83
+0d3b9013
+User
+2025-11-11 03:09:21,830 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:09:22.34
+0d3b9013
+User
+2025-11-11 03:09:22,348 - chart_analyzer - INFO - Retrieved price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump: 4 data points
+2025-11-11 04:09:53.26
+0d3b9013
+User
+2025-11-11 03:09:53,263 - chart_analyzer - INFO - 🔍 Starting chart analysis for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump
+2025-11-11 04:09:53.74
+0d3b9013
+User
+2025-11-11 03:09:53,748 - chart_analyzer - INFO - Retrieved price history for KNT35xCHndUgJRbXccyfYyQEUb64mwwvkWWxG5ppump: 4 data points

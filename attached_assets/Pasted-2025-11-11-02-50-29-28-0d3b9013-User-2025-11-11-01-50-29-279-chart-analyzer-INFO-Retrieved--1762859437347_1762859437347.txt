@@ -1,0 +1,124 @@
+2025-11-11 02:50:29.28
+0d3b9013
+User
+2025-11-11 01:50:29,279 - chart_analyzer - INFO - Retrieved price history for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump: 4 data points
+2025-11-11 02:50:29.35
+0d3b9013
+User
+2025-11-11 01:50:29,355 - market_validator - INFO - ✅ Market validation PASSED for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 02:50:30.13
+0d3b9013
+User
+2025-11-11 01:50:30,139 - chart_analyzer - INFO - 🔍 Starting chart analysis for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 02:50:38.95
+0d3b9013
+User
+2025-11-11 01:50:38,959 - unified_sender - INFO - 💾 [DATABASE WRITE DATA] Address: CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump, MC: $101,391, Monitoring: True
+2025-11-11 02:50:40.53
+0d3b9013
+User
+2025-11-11 01:50:40,531 - chart_analyzer - INFO - 🔍 Starting chart analysis for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 02:50:41.01
+0d3b9013
+User
+2025-11-11 01:50:41,018 - chart_analyzer - INFO - Retrieved price history for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump: 4 data points
+2025-11-11 02:51:14.90
+0d3b9013
+User
+2025-11-11 01:51:14,906 - chart_analyzer - INFO - 🔍 Starting chart analysis for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 02:51:15.43
+0d3b9013
+User
+2025-11-11 01:51:15,436 - chart_analyzer - INFO - Retrieved price history for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump: 4 data points
+2025-11-11 02:51:52.41
+0d3b9013
+User
+2025-11-11 01:51:52,411 - chart_analyzer - INFO - 🔍 Starting chart analysis for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 02:51:52.91
+0d3b9013
+User
+2025-11-11 01:51:52,915 - chart_analyzer - INFO - Retrieved price history for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump: 4 data points
+2025-11-11 02:52:33.76
+0d3b9013
+User
+2025-11-11 01:52:33,766 - chart_analyzer - INFO - 🔍 Starting chart analysis for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 02:52:34.26
+0d3b9013
+User
+2025-11-11 01:52:34,261 - chart_analyzer - INFO - Retrieved price history for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump: 4 data points
+2025-11-11 02:53:18.86
+0d3b9013
+User
+2025-11-11 01:53:18,864 - chart_analyzer - INFO - 🔍 Starting chart analysis for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 02:53:19.34
+0d3b9013
+User
+2025-11-11 01:53:19,340 - chart_analyzer - INFO - Retrieved price history for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump: 4 data points
+2025-11-11 02:55:02.84
+0d3b9013
+User
+2025-11-11 01:55:02,849 - chart_analyzer - INFO - 🔍 Starting chart analysis for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 02:56:03.01
+0d3b9013
+User
+2025-11-11 01:56:03,018 - chart_analyzer - INFO - 🔍 Starting chart analysis for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 02:56:03.49
+0d3b9013
+User
+2025-11-11 01:56:03,494 - chart_analyzer - INFO - Retrieved price history for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump: 4 data points
+2025-11-11 02:56:04.80
+0d3b9013
+User
+{"timestamp": "2025-11-11T01:56:04.804127", "event": "DATABASE_OPERATION", "token_address": "CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump", "signal_type": "SELL", "operation": "COMMIT", "success": true, "verification_passed": null, "error": null}
+2025-11-11 02:56:05.01
+0d3b9013
+User
+{"timestamp": "2025-11-11T01:56:05.013608", "event": "DATABASE_OPERATION", "token_address": "CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump", "signal_type": "SELL", "operation": "VERIFY", "success": true, "verification_passed": true, "error": null}
+2025-11-11 02:56:05.01
+0d3b9013
+User
+{"timestamp": "2025-11-11T01:56:05.013831", "token_address": "CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump", "token_name": "KAI", "token_symbol": "KAI", "signal_type": "SELL", "monitoring_session_id": "4f0027a2-6871-4802-9819-2127bea7b16a", "payload": {"roi_pct": -20.91231876910938, "price": 8.018e-05, "market_cap": 80187}}
+2025-11-11 03:21:53.78
+0d3b9013
+User
+2025-11-11 02:21:53,779 - chart_analyzer - INFO - Retrieved price history for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump: 4 data points
+2025-11-11 03:21:53.89
+0d3b9013
+User
+2025-11-11 02:21:53,895 - market_validator - INFO - ✅ Market validation PASSED for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 03:21:54.62
+0d3b9013
+User
+2025-11-11 02:21:54,628 - chart_analyzer - INFO - 🔍 Starting chart analysis for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 03:21:54.62
+0d3b9013
+User
+2025-11-11 02:21:54,629 - chart_analyzer - INFO - Using cached price history for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 03:54:00.68
+0d3b9013
+User
+2025-11-11 02:54:00,686 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 03:56:30.16
+0d3b9013
+User
+>>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump decision=BUY_SIGNAL
+2025-11-11 03:56:30.16
+0d3b9013
+User
+📐 CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 04:54:01.11
+0d3b9013
+User
+2025-11-11 03:54:01,112 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 05:54:01.78
+0d3b9013
+User
+2025-11-11 04:54:01,786 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 06:54:02.54
+0d3b9013
+User
+2025-11-11 05:54:02,542 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
+2025-11-11 07:54:03.01
+0d3b9013
+User
+2025-11-11 06:54:03,013 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for CZHcDHQZerSch8Fhhi2KgV4cLiD2KtdwjJBrb8fypump
