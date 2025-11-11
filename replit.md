@@ -35,6 +35,15 @@ Focus: Minimize rugs and major losses through data-driven optimization.
   - **Fix**: Added GoPlus data normalization with safe_int_str/safe_float helpers, comprehensive try/except error handling, complete return dictionaries for all code paths
   - **Result**: Security scoring now runs reliably, INFO-level logs visible in production, tokens properly scored based on LP lock/freeze_authority/honeypot checks
   - **Verification**: Search logs for `[GRADUATED SCORING]`, `[LP LOCK]`, `[SCORE BREAKDOWN]` markers to confirm fix is active
+- **ZERO-RUG LOCKED LIQUIDITY REQUIREMENT (Nov 11, 2025):** Implemented hard requirement to prevent ALL rugs:
+  - **Requirement**: Tokens MUST have at least SOME locked liquidity to pass security verification (doesn't need to be 100%, but must exist)
+  - **Implementation**: 
+    - tracks `has_any_locked_liquidity` flag from GoPlus lock tags OR DexScreener lock confirmations
+    - Hard blocks ALL tokens with `has_any_locked_liquidity=False` (returns -999 risk score)
+    - Accepts tokens with ANY amount of locked LP (even < $60K minimum) to prevent rug pulls
+    - Freeze authority remains hard-blocked (instant rug capability)
+  - **Defensive Layer**: Double-check in fixed_security_verification catches scoring bugs where unlocked tokens bypass the requirement
+  - **Result**: Zero rugs can get through - both GoPlus and DexScreener lock data sources monitored
 
 ## System Architecture
 
