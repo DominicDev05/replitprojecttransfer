@@ -30,6 +30,11 @@ Focus: Minimize rugs and major losses through data-driven optimization.
   - LP LOCK DURATION verification: Graduated scoring based on lock expiry (30+ days = +5 points, 7-30 days = -3 points, <7 days = -5 points)
   - Prevents rugs like ANI, SIRIUS, NUKA that had freeze authority or short LP locks
 - **DUPLICATE DETECTION FIX (Nov 10, 2025):** Changed from name-based to address-only duplicate detection. Fixes bug where tokens with same name but different addresses were incorrectly blocked (e.g., "High Calorie Human" HCH). Includes automatic migration to clean legacy data.
+- **SECURITY VERIFICATION SILENT FAILURE FIX (Nov 11, 2025):** Fixed critical production bug where security checks crashed silently:
+  - **Root Cause**: graduated_security_scoring crashed on malformed GoPlus data (None values), logged at DEBUG only, returned fallback -3 score allowing risky tokens through
+  - **Fix**: Added GoPlus data normalization with safe_int_str/safe_float helpers, comprehensive try/except error handling, complete return dictionaries for all code paths
+  - **Result**: Security scoring now runs reliably, INFO-level logs visible in production, tokens properly scored based on LP lock/freeze_authority/honeypot checks
+  - **Verification**: Search logs for `[GRADUATED SCORING]`, `[LP LOCK]`, `[SCORE BREAKDOWN]` markers to confirm fix is active
 
 ## System Architecture
 
