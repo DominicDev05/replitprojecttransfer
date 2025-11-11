@@ -1,0 +1,132 @@
+2025-11-11 14:55:37.48
+a6c8450a
+User
+2025-11-11 13:55:37,485 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 14:56:08.29
+a6c8450a
+User
+2025-11-11 13:56:08,292 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 14:56:08.76
+a6c8450a
+User
+2025-11-11 13:56:08,767 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 14:56:39.59
+a6c8450a
+User
+2025-11-11 13:56:39,591 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 14:56:40.09
+a6c8450a
+User
+2025-11-11 13:56:40,094 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 14:57:10.86
+a6c8450a
+User
+2025-11-11 13:57:10,867 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 14:57:11.35
+a6c8450a
+User
+2025-11-11 13:57:11,358 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 14:57:42.27
+a6c8450a
+User
+2025-11-11 13:57:42,277 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 14:57:42.75
+a6c8450a
+User
+2025-11-11 13:57:42,752 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 14:58:13.53
+a6c8450a
+User
+2025-11-11 13:58:13,537 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 14:58:14.02
+a6c8450a
+User
+2025-11-11 13:58:14,028 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 14:58:45.00
+a6c8450a
+User
+2025-11-11 13:58:45,008 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 14:58:45.50
+a6c8450a
+User
+2025-11-11 13:58:45,505 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 14:59:01.57
+a6c8450a
+User
+2025-11-11 13:59:01,577 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 14:59:02.11
+a6c8450a
+User
+2025-11-11 13:59:02,113 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 14:59:17.76
+a6c8450a
+User
+2025-11-11 13:59:17,767 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 14:59:18.24
+a6c8450a
+User
+2025-11-11 13:59:18,245 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 14:59:34.28
+a6c8450a
+User
+2025-11-11 13:59:34,289 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 14:59:34.79
+a6c8450a
+User
+2025-11-11 13:59:34,793 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 14:59:52.38
+a6c8450a
+User
+2025-11-11 13:59:52,389 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 15:00:07.91
+a6c8450a
+User
+2025-11-11 14:00:07,916 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 15:00:08.42
+a6c8450a
+User
+2025-11-11 14:00:08,422 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 15:00:24.24
+a6c8450a
+User
+2025-11-11 14:00:24,247 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 15:00:24.72
+a6c8450a
+User
+2025-11-11 14:00:24,721 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 15:00:40.48
+a6c8450a
+User
+2025-11-11 14:00:40,481 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 15:00:40.95
+a6c8450a
+User
+2025-11-11 14:00:40,953 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 15:00:59.75
+a6c8450a
+User
+2025-11-11 14:00:59,750 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 15:01:00.22
+a6c8450a
+User
+2025-11-11 14:01:00,225 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 15:01:15.81
+a6c8450a
+User
+2025-11-11 14:01:15,811 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 15:01:16.28
+a6c8450a
+User
+2025-11-11 14:01:16,286 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
+2025-11-11 15:01:32.01
+a6c8450a
+User
+2025-11-11 14:01:32,018 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 15:01:48.30
+a6c8450a
+User
+2025-11-11 14:01:48,303 - chart_analyzer - INFO - 🔍 Starting chart analysis for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t
+2025-11-11 15:01:48.85
+a6c8450a
+User
+2025-11-11 14:01:48,855 - chart_analyzer - INFO - Retrieved price history for HGo6sCzeYK8m54DqSojVRNqp4jvoS75bsgUKJ7uyhJ7t: 4 data points
