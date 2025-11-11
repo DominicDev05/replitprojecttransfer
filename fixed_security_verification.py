@@ -191,34 +191,6 @@ class SecureTokenVerifier:
                 logger.error(f"   Offending values: lp_holders={type(goplus_data.get('lp_holders'))}, buy_tax={type(goplus_data.get('buy_tax'))}")
                 return await self._fallback_security_check(token_address, f"scoring_crash_{type(e).__name__}")
             
-            # 🚨 DEFENSIVE CHECK: Catch bugs where scoring allows tokens through without ANY locked LP
-            # This should NEVER trigger if graduated_security_scoring is working correctly
-            # If this triggers, it means there's a bug in the scoring logic that we need to fix
-            if pass_to_ai and not scoring_details.get('has_any_locked_liquidity', False):
-                logger.error(f"🚨 DEFENSIVE REJECTION: {token_address[:8]} - SCORING BUG DETECTED!")
-                logger.error(f"   Graduated scoring allowed token through BUT has_any_locked_liquidity=False")
-                logger.error(f"   This indicates a bug in graduated_security_scoring.py")
-                logger.info(f"🔒 [DEFENSIVE CHECK] pass_to_ai=True + no locked LP - HARD REJECTING")
-                return False, {
-                    'token_address': token_address,
-                    'source': 'defensive_lp_lock_check',
-                    'timestamp': int(time.time()),
-                    'is_safe': False,
-                    'risk_score': -999,
-                    'security_score': 0,
-                    'risk_factors': ['NO_LOCKED_LIQUIDITY_DEFENSIVE_BLOCK'],
-                    'score_breakdown': ['🚨 DEFENSIVE CHECK: No locked liquidity detected'],
-                    'holder_count': scoring_details.get('holder_count', 0),
-                    'lp_holder_count': scoring_details.get('lp_holder_count', 0),
-                    'lp_locked': False,
-                    'ownership_renounced': scoring_details.get('ownership_renounced', False),
-                    'buy_tax': scoring_details.get('buy_tax', 0),
-                    'sell_tax': scoring_details.get('sell_tax', 0),
-                    'pass_to_ai': False,
-                    'graduated_scoring': True,
-                    'analysis_summary': 'DEFENSIVE REJECTION: No locked liquidity (rug prevention)'
-                }
-            
             # Convert to security_details format expected by callers
             security_details = {
                 'token_address': token_address,

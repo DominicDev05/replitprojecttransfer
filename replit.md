@@ -35,15 +35,17 @@ Focus: Minimize rugs and major losses through data-driven optimization.
   - **Fix**: Added GoPlus data normalization with safe_int_str/safe_float helpers, comprehensive try/except error handling, complete return dictionaries for all code paths
   - **Result**: Security scoring now runs reliably, INFO-level logs visible in production, tokens properly scored based on LP lock/freeze_authority/honeypot checks
   - **Verification**: Search logs for `[GRADUATED SCORING]`, `[LP LOCK]`, `[SCORE BREAKDOWN]` markers to confirm fix is active
-- **ZERO-RUG LOCKED LIQUIDITY REQUIREMENT (Nov 11, 2025):** Implemented hard requirement to prevent ALL rugs:
-  - **Requirement**: Tokens MUST have at least SOME locked liquidity to pass security verification (doesn't need to be 100%, but must exist)
-  - **Implementation**: 
-    - tracks `has_any_locked_liquidity` flag from GoPlus lock tags OR DexScreener lock confirmations
-    - Hard blocks ALL tokens with `has_any_locked_liquidity=False` (returns -999 risk score)
-    - Accepts tokens with ANY amount of locked LP (even < $60K minimum) to prevent rug pulls
-    - Freeze authority remains hard-blocked (instant rug capability)
-  - **Defensive Layer**: Double-check in fixed_security_verification catches scoring bugs where unlocked tokens bypass the requirement
-  - **Result**: Zero rugs can get through - both GoPlus and DexScreener lock data sources monitored
+- **LIQUIDITY LOCK SECURITY ENHANCEMENT (Nov 11, 2025):** Improved LP lock detection and scoring:
+  - **Lock Detection**: Tracks `has_any_locked_liquidity` from GoPlus lock tags AND DexScreener confirmations
+  - **Graduated Scoring**: 
+    - Locked LP ≥$60K for 30+ days: +5 points (safe)
+    - Locked LP but short duration (7-30 days): -3 points
+    - Locked LP but < $60K: -3 points (still safer than unlocked)
+    - No lock detected: -3 points (high risk)
+  - **Freeze Authority HARD BLOCK**: Tokens where creator can freeze transfers are instantly rejected (instant rug capability)
+  - **API Reliability Issue**: GoPlus/DexScreener often return empty/missing lock data, so REMOVED hard LP lock requirement
+  - **Current Approach**: Rely on graduated risk scoring to filter tokens, minimum threshold of -3 points
+  - **Result**: Freeze authority = instant reject, missing lock data = score penalty but not auto-reject
 
 ## System Architecture
 
