@@ -108,6 +108,8 @@ class SecureTokenVerifier:
         """
         Normalize and validate GoPlus API data to prevent TypeErrors
         
+        Converts None/invalid values to safe defaults to prevent crashes in graduated_security_scoring
+        
         Args:
             goplus_data: Raw GoPlus API response
             
@@ -116,28 +118,43 @@ class SecureTokenVerifier:
         """
         normalized = goplus_data.copy()
         
-        normalized['is_honeypot'] = str(goplus_data.get('is_honeypot', '0'))
-        normalized['can_sell_all'] = str(goplus_data.get('can_sell_all', '1'))
-        normalized['freeze_authority'] = str(goplus_data.get('freeze_authority', '0'))
+        # String fields - use str() only if value exists, otherwise default
+        normalized['is_honeypot'] = str(goplus_data.get('is_honeypot', '0')) if goplus_data.get('is_honeypot') is not None else '0'
+        normalized['can_sell_all'] = str(goplus_data.get('can_sell_all', '1')) if goplus_data.get('can_sell_all') is not None else '1'
+        normalized['freeze_authority'] = str(goplus_data.get('freeze_authority', '0')) if goplus_data.get('freeze_authority') is not None else '0'
         
-        normalized['lp_holder_count'] = str(goplus_data.get('lp_holder_count', '0'))
-        normalized['holder_count'] = str(goplus_data.get('holder_count', '0'))
+        # Numeric fields stored as strings - convert safely
+        def safe_int_str(value, default='0'):
+            if value is None:
+                return default
+            try:
+                return str(int(value))
+            except (TypeError, ValueError):
+                return default
         
+        normalized['lp_holder_count'] = safe_int_str(goplus_data.get('lp_holder_count'), '0')
+        normalized['holder_count'] = safe_int_str(goplus_data.get('holder_count'), '0')
+        normalized['lp_total_supply'] = safe_int_str(goplus_data.get('lp_total_supply'), '0')
+        
+        # List fields
         lp_holders = goplus_data.get('lp_holders', [])
         normalized['lp_holders'] = lp_holders if isinstance(lp_holders, list) else []
         
-        try:
-            normalized['buy_tax'] = float(goplus_data.get('buy_tax', 0))
-        except (TypeError, ValueError):
-            normalized['buy_tax'] = 0.0
+        # Float fields - keep as float
+        def safe_float(value, default=0.0):
+            if value is None:
+                return default
+            try:
+                return float(value)
+            except (TypeError, ValueError):
+                return default
         
-        try:
-            normalized['sell_tax'] = float(goplus_data.get('sell_tax', 0))
-        except (TypeError, ValueError):
-            normalized['sell_tax'] = 0.0
+        normalized['buy_tax'] = safe_float(goplus_data.get('buy_tax'), 0.0)
+        normalized['sell_tax'] = safe_float(goplus_data.get('sell_tax'), 0.0)
         
-        normalized['owner_address'] = str(goplus_data.get('owner_address', ''))
-        normalized['lp_total_supply'] = str(goplus_data.get('lp_total_supply', '0'))
+        # Owner address
+        owner = goplus_data.get('owner_address', '')
+        normalized['owner_address'] = str(owner) if owner is not None else ''
         
         return normalized
     
