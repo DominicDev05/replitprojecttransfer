@@ -66,7 +66,14 @@ class GraduatedSecurityScoring:
                 'pass_to_ai': False,
                 'score_breakdown': score_breakdown,
                 'risk_factors': risk_factors,
-                'block_reason': 'CRITICAL: Honeypot detected'
+                'block_reason': 'CRITICAL: Honeypot detected',
+                'holder_count': int(goplus_data.get('holder_count', '0')),
+                'lp_holder_count': int(goplus_data.get('lp_holder_count', '0')),
+                'lp_locked': False,
+                'ownership_renounced': False,
+                'buy_tax': float(goplus_data.get('buy_tax', 0)),
+                'sell_tax': float(goplus_data.get('sell_tax', 0)),
+                'timestamp': int(time.time())
             }
         
         can_sell_all = goplus_data.get('can_sell_all', '1')
@@ -79,7 +86,14 @@ class GraduatedSecurityScoring:
                 'pass_to_ai': False,
                 'score_breakdown': score_breakdown,
                 'risk_factors': risk_factors,
-                'block_reason': 'CRITICAL: Cannot sell tokens'
+                'block_reason': 'CRITICAL: Cannot sell tokens',
+                'holder_count': int(goplus_data.get('holder_count', '0')),
+                'lp_holder_count': int(goplus_data.get('lp_holder_count', '0')),
+                'lp_locked': False,
+                'ownership_renounced': False,
+                'buy_tax': float(goplus_data.get('buy_tax', 0)),
+                'sell_tax': float(goplus_data.get('sell_tax', 0)),
+                'timestamp': int(time.time())
             }
         
         # CRITICAL: Hard reject tokens with freeze authority (creator can freeze all transfers)
