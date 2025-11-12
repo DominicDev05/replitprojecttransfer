@@ -927,12 +927,7 @@ async def main():
                                                     success=True,
                                                     details={'signal_type': signal_type, 'entry_price': entry_price, 'entry_mc': entry_mc, 'tp_multipliers': multipliers}
                                                 )
-                                            else:
-                                                logger.error(f"❌ [MONITORING STARTUP] FAILED to start monitoring for {token_name}")
-                                                logger.error(f"⚠️ [MONITORING STARTUP] monitoring_started returned False - check token_monitoring_manager logs")
-                                                prod_log.error('monitoring_startup_failed', f'Failed to start monitoring for {token_name}',
-                                                              details={'token_address': token_address, 'signal_type': signal_type})
-
+                                                
                                                 # Get the monitoring session ID from the state
                                                 try:
                                                     monitor = token_monitor_manager.monitors.get(token_address)
@@ -1017,6 +1012,10 @@ async def main():
                                                     except Exception as stop_error:
                                                         logger.error(f"❌ Failed to stop monitoring after DB error: {stop_error}")
                                             else:
+                                                logger.error(f"❌ [MONITORING STARTUP] FAILED to start monitoring for {token_name}")
+                                                logger.error(f"⚠️ [MONITORING STARTUP] monitoring_started returned False - check token_monitoring_manager logs")
+                                                prod_log.error('monitoring_startup_failed', f'Failed to start monitoring for {token_name}',
+                                                              details={'token_address': token_address, 'signal_type': signal_type})
                                                 logger.error(f"🚨 CRITICAL: Failed to start monitoring for {token_name} - Check for historical exits or database errors!")
                                                 logger.error(f"🚨 Signal was sent but monitoring never started - This is a BUG that needs investigation")
                                                 prod_log.monitoring_event(
