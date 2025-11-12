@@ -1,0 +1,141 @@
+2025-11-12 23:26:17.43
+77c38e38
+User
+File "/home/runner/workspace/start_bot.py", line 1019
+
+2025-11-12 23:26:17.43
+77c38e38
+User
+else:
+2025-11-12 23:26:17.43
+77c38e38
+User
+^^^^
+2025-11-12 23:26:17.43
+77c38e38
+User
+SyntaxError: invalid syntax
+2025-11-12 23:26:17.43
+77c38e38
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-11-12 23:26:17.59
+77c38e38
+User
+File "/home/runner/workspace/start_bot.py", line 1019
+2025-11-12 23:26:17.59
+77c38e38
+User
+else:
+2025-11-12 23:26:17.59
+77c38e38
+User
+^^^^
+2025-11-12 23:26:17.59
+77c38e38
+User
+SyntaxError: invalid syntax
+2025-11-12 23:26:17.60
+77c38e38
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-11-12 23:26:17.87
+77c38e38
+User
+File "/home/runner/workspace/start_bot.py", line 1019
+2025-11-12 23:26:17.87
+77c38e38
+User
+else:
+2025-11-12 23:26:17.87
+77c38e38
+User
+^^^^
+2025-11-12 23:26:17.87
+77c38e38
+User
+SyntaxError: invalid syntax
+2025-11-12 23:26:17.88
+77c38e38
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-11-12 23:26:17.98
+77c38e38
+User
+File "/home/runner/workspace/start_bot.py", line 1019
+2025-11-12 23:26:17.98
+77c38e38
+User
+else:
+2025-11-12 23:26:17.98
+77c38e38
+User
+^^^^
+2025-11-12 23:26:17.98
+77c38e38
+User
+SyntaxError: invalid syntax
+2025-11-12 23:26:17.99
+77c38e38
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-11-12 23:26:18.18
+77c38e38
+User
+File "/home/runner/workspace/start_bot.py", line 1019
+2025-11-12 23:26:18.18
+77c38e38
+User
+else:
+2025-11-12 23:26:18.18
+77c38e38
+User
+^^^^
+2025-11-12 23:26:18.18
+77c38e38
+User
+SyntaxError: invalid syntax
+2025-11-12 23:26:18.19
+77c38e38
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-11-12 23:26:18.86
+77c38e38
+User
+File "/home/runner/workspace/start_bot.py", line 1019
+2025-11-12 23:26:18.86
+77c38e38
+User
+else:
+2025-11-12 23:26:18.86
+77c38e38
+User
+^^^^
+2025-11-12 23:26:18.86
+77c38e38
+User
+SyntaxError: invalid syntax
+2025-11-12 23:26:18.86
+77c38e38
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-11-12 23:26:20.04
+77c38e38
+User
+File "/home/runner/workspace/start_bot.py", line 1019
+2025-11-12 23:26:20.04
+77c38e38
+User
+else:
+2025-11-12 23:26:20.04
+77c38e38
+User
+^^^^
+2025-11-12 23:26:20.04
+77c38e38
+User
+SyntaxError: invalid syntax
+2025-11-12 23:26:20.05
+77c38e38
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
