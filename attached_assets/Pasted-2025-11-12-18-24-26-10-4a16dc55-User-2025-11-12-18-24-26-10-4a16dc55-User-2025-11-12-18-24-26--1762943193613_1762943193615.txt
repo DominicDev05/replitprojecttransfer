@@ -1,0 +1,107 @@
+2025-11-12 18:24:26.10
+4a16dc55
+User
+2025-11-12 18:24:26.10
+4a16dc55
+User
+2025-11-12 18:24:26.10
+4a16dc55
+User
+Sorry, you have been blocked
+2025-11-12 18:24:26.10
+4a16dc55
+User
+You are unable to access dexscreener.com
+2025-11-12 18:24:26.10
+4a16dc55
+User
+2025-11-12 18:24:26.10
+4a16dc55
+User
+2025-11-12 18:24:26.10
+4a16dc55
+User
+2025-11-12 18:24:26.10
+4a16dc55
+User
+2025-11-12 18:24:26.10
+4a16dc55
+User
+2025-11-12 18:24:26.10
+4a16dc55
+User
+2025-11-12 18:24:26.10
+4a16dc55
+User
+2025-11-12 18:24:26.10
+4a16dc55
+User
+Why have I been blocked?
+2025-11-12 18:27:27.46
+4a16dc55
+User
+2025-11-12 10:27:27,466 - __main__ - INFO - 🔍 Starting discovery cycle...
+2025-11-12 18:27:27.46
+4a16dc55
+User
+2025-11-12 10:27:27,468 - solana_tracker_discovery - INFO - 🎯 Starting Solana Tracker filtered token discovery...
+2025-11-12 18:27:27.46
+4a16dc55
+User
+2025-11-12 10:27:27,469 - solana_tracker_discovery - INFO - 📚 Loaded 36 already-processed token addresses from memory
+2025-11-12 18:27:27.47
+4a16dc55
+User
+2025-11-12 10:27:27,470 - solana_tracker_discovery - INFO - 🔄 Retry system: 52 ready, 0 cooling down, 94 blocked
+2025-11-12 18:27:27.47
+4a16dc55
+User
+2025-11-12 10:27:27,470 - solana_tracker_discovery - INFO - 🔍 Searching for pre-filtered tokens via Solana Tracker API...
+2025-11-12 18:27:27.47
+4a16dc55
+User
+2025-11-12 10:27:27,470 - solana_tracker_discovery - INFO - 🆕 Discovery Strategy: NEWEST TOKENS - PAGE 2
+2025-11-12 18:27:27.47
+4a16dc55
+User
+2025-11-12 10:27:27,471 - solana_tracker_discovery - INFO - API params: {'minCreatedAt': 1762856847470, 'maxCreatedAt': 1762942947470, 'minMarketCap': 100000, 'maxMarketCap': 400000, 'minLiquidity': 5000, 'minVolume_5m': 3000, 'sort': 'createdAt:desc', 'limit': 150, 'offset': 100}
+2025-11-12 18:27:27.47
+4a16dc55
+User
+2025-11-12 10:27:27,471 - solana_tracker_discovery - INFO - Making request to: https://data.solanatracker.io/search
+2025-11-12 18:27:27.47
+4a16dc55
+User
+2025-11-12 10:27:27,471 - solana_tracker_discovery - INFO - Headers: [API key present - not logged for security]
+2025-11-12 18:27:27.71
+4a16dc55
+User
+2025-11-12 10:27:27,718 - solana_tracker_discovery - INFO - Response status: 403
+2025-11-12 18:27:27.71
+4a16dc55
+User
+2025-11-12 10:27:27,718 - solana_tracker_discovery - INFO - Response content preview: {"error":"Insufficient credits for this request"}
+2025-11-12 18:27:27.71
+4a16dc55
+User
+2025-11-12 10:27:27,718 - solana_tracker_discovery - ERROR - Solana Tracker API error 403: {"error":"Insufficient credits for this request"}
+2025-11-12 18:27:27.71
+4a16dc55
+User
+2025-11-12 10:27:27,718 - solana_tracker_discovery - WARNING - 🚨 SOLANA TRACKER CREDITS EXHAUSTED - Activating multi-source fallback
+2025-11-12 18:27:27.71
+4a16dc55
+User
+2025-11-12 10:27:27,718 - solana_tracker_discovery - INFO - 🛡️ ACTIVATING BULLETPROOF BACKUP SYSTEM - Multiple fallback sources
+2025-11-12 18:27:27.71
+4a16dc55
+User
+2025-11-12 10:27:27,718 - solana_tracker_discovery - INFO - 🔄 FALLBACK: Using DexScreener trending API for token discovery
+2025-11-12 18:27:27.71
+4a16dc55
+User
+2025-11-12 10:27:27,718 - solana_tracker_discovery - INFO - 🛡️ Using Cloudscraper to bypass Cloudflare protection
+2025-11-12 18:27:27.74
+4a16dc55
+User
+2025-11-12 10:27:27,742 - solana_tracker_discovery - ERROR - DexScreener trending API error 403:
