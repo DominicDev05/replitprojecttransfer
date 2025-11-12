@@ -37,9 +37,11 @@ def check_port_open(port, host='0.0.0.0', timeout=1):
 # (deployment already manages the web server)
 is_deployed = os.environ.get('REPL_DEPLOYMENT') == '1' or os.environ.get('REPLIT_DEPLOYMENT') == '1'
 
+flask_log = None  # Initialize to prevent unbound errors
+flask_process = None  # Initialize to prevent unbound errors
+
 if is_deployed:
     print("🚀 Running in DEPLOYMENT mode - web dashboard managed by Replit")
-    flask_process = None
 else:
     print("🌐 Starting Flask web dashboard in background (workspace mode)...")
     
@@ -1000,7 +1002,7 @@ async def main():
 
                                                             try:
                                                                 from token_tracking_state import StopReason
-                                                                await token_monitor_manager.stop_monitoring_token(token_address, reason=StopReason.DATABASE_ERROR)
+                                                                await token_monitor_manager.stop_monitoring_token(token_address, reason=StopReason.ERROR)
                                                                 logger.error(f"🛑 Stopped monitoring for {token_name} - database persistence failed")
                                                             except Exception as stop_error:
                                                                 logger.error(f"❌ Failed to stop monitoring after DB failure: {stop_error}")
@@ -1009,7 +1011,7 @@ async def main():
                                                     # CRITICAL: If database persistence fails, stop monitoring to avoid zombie state
                                                     try:
                                                         from token_tracking_state import StopReason
-                                                        await token_monitor_manager.stop_monitoring_token(token_address, reason=StopReason.DATABASE_ERROR)
+                                                        await token_monitor_manager.stop_monitoring_token(token_address, reason=StopReason.ERROR)
                                                         logger.error(f"🛑 Stopped monitoring for {token_name} due to database persistence failure")
                                                     except Exception as stop_error:
                                                         logger.error(f"❌ Failed to stop monitoring after DB error: {stop_error}")

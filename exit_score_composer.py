@@ -51,7 +51,9 @@ class ExitScoreComposer:
         }
         
         # HOLD boost when at support in uptrend (prevents PEENK-style exits)
-        self.support_uptrend_boost = 0.6
+        # 🔥 CRITICAL FIX: Reduced from 0.6 to 0.2 (was overwhelming negative factors)
+        # Previous 0.6 boost caused Pochita +37%→-4% slide without exits
+        self.support_uptrend_boost = 0.2
         
     def calculate_exit_score(self, token_address: str, current_price: float,
                             token_data: Dict[str, Any], tracking_state,
