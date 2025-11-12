@@ -1,0 +1,65 @@
+2025-11-11 10:56:30.15
+0d3b9013
+User
+2025-11-11 02:56:30,157 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=FatCat, signal_type=LEARNING
+
+2025-11-11 10:56:34.52
+0d3b9013
+User
+2025-11-11 02:56:34,527 - utils.discovery_deduplicator - INFO - ✅ Updated discovered token 5z2xwsqy... - signal_type=LEARNING, monitoring=TRUE, session_id=0a9aac01-8f5...
+2025-11-11 12:01:27.85
+0d3b9013
+User
+2025-11-11 04:01:27,851 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=build-on bob, signal_type=LEARNING
+2025-11-11 12:01:32.30
+0d3b9013
+User
+2025-11-11 04:01:32,308 - utils.discovery_deduplicator - INFO - ✅ Updated discovered token 8gLdgbRw... - signal_type=LEARNING, monitoring=TRUE, session_id=845ff4ea-fca...
+2025-11-11 12:10:53.79
+0d3b9013
+User
+2025-11-11 04:10:53,792 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=High Calorie Human, signal_type=LEARNING
+2025-11-11 12:10:53.79
+0d3b9013
+User
+2025-11-11 04:10:53,796 - unified_sender - INFO - >>> TELEGRAM SEND PATH: [send_buy_signal] signal_type=LEARNING, token=High Calorie Human
+2025-11-11 12:27:08.88
+0d3b9013
+User
+>>> SEND DATA: signal_type=LEARNING, conviction_score=4, final_confidence=48.0
+2025-11-11 12:27:08.88
+0d3b9013
+User
+>>> SIGNAL DATA: signal_type=LEARNING, conviction_score=4
+2025-11-11 15:22:54.05
+0d3b9013
+User
+2025-11-11 07:22:54,050 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=PUMPFUN CULT, signal_type=LEARNING
+2025-11-11 15:22:54.05
+0d3b9013
+User
+2025-11-11 07:22:54,055 - unified_sender - INFO - >>> TELEGRAM SEND PATH: [send_buy_signal] signal_type=LEARNING, token=PUMPFUN CULT
+2025-11-11 15:22:58.87
+0d3b9013
+User
+2025-11-11 07:22:58,869 - utils.discovery_deduplicator - INFO - ✅ Updated discovered token ACWtx24y... - signal_type=LEARNING, monitoring=TRUE, session_id=2f6d0485-07e...
+2025-11-11 15:57:04.03
+0d3b9013
+User
+2025-11-11 07:57:04,035 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=1 click can change your life, signal_type=LEARNING
+2025-11-11 15:57:04.04
+0d3b9013
+User
+2025-11-11 07:57:04,040 - unified_sender - INFO - >>> TELEGRAM SEND PATH: [send_buy_signal] signal_type=LEARNING, token=1 click can change your life
+2025-11-11 20:33:46.13
+a6c8450a
+User
+2025-11-11 12:33:46,130 - utils.discovery_deduplicator - INFO - ✅ Updated discovered token 94H6cuHs... - signal_type=LEARNING, monitoring=TRUE, session_id=6fedd376-57a...
+2025-11-11 21:23:11.82
+a6c8450a
+User
+2025-11-11 13:23:11,824 - utils.discovery_deduplicator - INFO - ✅ Updated discovered token HGo6sCze... - signal_type=LEARNING, monitoring=TRUE, session_id=b6e35ccd-1d9...
+2025-11-12 21:56:51.59
+fbe66e90
+User
+2025-11-12 13:56:51,592 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=FRED WICK , signal_type=LEARNING

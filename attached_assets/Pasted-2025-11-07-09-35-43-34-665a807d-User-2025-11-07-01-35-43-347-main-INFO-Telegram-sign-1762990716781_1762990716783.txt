@@ -1,0 +1,117 @@
+2025-11-07 09:35:43.34
+665a807d
+User
+2025-11-07 01:35:43,347 - __main__ - INFO - 📤 Telegram signal sent for Eric Cartman
+
+2025-11-07 19:45:00.15
+665a807d
+User
+2025-11-07 11:45:00,159 - __main__ - INFO - 📤 Telegram signal sent for Pockemy
+2025-11-07 22:48:23.36
+665a807d
+User
+2025-11-07 14:48:23,366 - __main__ - INFO - 📤 Telegram signal sent for Bored Coin
+2025-11-08 00:21:28.65
+665a807d
+User
+2025-11-07 16:21:28,657 - __main__ - INFO - 📤 Telegram signal sent for Permagit
+2025-11-08 00:30:49.40
+665a807d
+User
+2025-11-07 16:30:49,400 - __main__ - INFO - 📤 Telegram signal sent for NVIDIA MEME Token
+2025-11-08 00:40:03.53
+665a807d
+User
+2025-11-07 16:40:03,531 - __main__ - INFO - 📤 Telegram signal sent for CoinGecko
+2025-11-08 01:10:58.61
+665a807d
+User
+2025-11-07 17:10:58,616 - __main__ - INFO - 📤 Telegram signal sent for Fasnatic Network
+2025-11-08 13:34:25.24
+665a807d
+User
+2025-11-08 05:34:25,245 - __main__ - INFO - 📤 Telegram signal sent for MANEKI
+2025-11-08 18:19:13.37
+665a807d
+User
+2025-11-08 10:19:13,374 - __main__ - INFO - 📤 Telegram signal sent for Sparko The Dynamic Retriever
+2025-11-08 22:22:19.87
+665a807d
+User
+2025-11-08 14:22:19,873 - __main__ - INFO - 📤 Telegram signal sent for up🔥
+2025-11-09 09:58:54.83
+665a807d
+User
+2025-11-09 01:58:54,839 - __main__ - INFO - 📤 Telegram signal sent for Zcash Shielded Asset
+2025-11-09 10:48:38.80
+665a807d
+User
+2025-11-09 02:48:38,803 - __main__ - INFO - 📤 Telegram signal sent for RISE AGAIN
+2025-11-09 11:16:29.84
+665a807d
+User
+2025-11-09 03:16:29,847 - __main__ - INFO - 📤 Telegram signal sent for Nexus Credit System
+2025-11-09 21:16:36.09
+665a807d
+User
+2025-11-09 13:16:36,096 - __main__ - INFO - 📤 Telegram signal sent for NVIDIA Token
+2025-11-10 01:09:05.42
+665a807d
+User
+2025-11-09 17:09:05,429 - __main__ - INFO - 📤 Telegram signal sent for Kaio
+2025-11-10 02:41:28.50
+75a2d579
+User
+2025-11-09 18:41:28,501 - __main__ - INFO - 📤 Telegram signal sent for NUTCOIN
+2025-11-10 04:36:04.12
+75a2d579
+User
+2025-11-09 20:36:04,120 - __main__ - INFO - 📤 Telegram signal sent for Ragebait
+2025-11-10 06:55:23.84
+75a2d579
+User
+2025-11-09 22:55:23,844 - __main__ - INFO - 📤 Telegram signal sent for dogwifouthat
+2025-11-10 17:16:09.11
+75a2d579
+User
+2025-11-10 09:16:09,111 - __main__ - INFO - 📤 Telegram signal sent for Choosen Systems Privacy
+2025-11-10 19:31:43.75
+75a2d579
+User
+2025-11-10 11:31:43,752 - __main__ - INFO - 📤 Telegram signal sent for METAMAS
+2025-11-11 00:49:48.72
+75a2d579
+User
+2025-11-10 16:49:48,725 - __main__ - INFO - 📤 Telegram signal sent for TTR
+2025-11-11 01:29:48.23
+75a2d579
+User
+2025-11-10 17:29:48,236 - __main__ - INFO - 📤 Telegram signal sent for BountyOS
+2025-11-11 01:48:28.06
+75a2d579
+User
+2025-11-10 17:48:28,066 - __main__ - INFO - 📤 Telegram signal sent for xAI
+2025-11-11 02:16:10.10
+75a2d579
+User
+2025-11-10 18:16:10,106 - __main__ - INFO - 📤 Telegram signal sent for PEIPEI
+2025-11-11 05:27:03.32
+75a2d579
+User
+2025-11-10 21:27:03,329 - __main__ - INFO - 📤 Telegram signal sent for r1x Labs
+2025-11-11 06:40:59.09
+75a2d579
+User
+2025-11-10 22:40:59,097 - __main__ - INFO - 📤 Telegram signal sent for CHUD
+2025-11-11 12:01:30.43
+0d3b9013
+User
+2025-11-11 04:01:30,434 - __main__ - INFO - 📤 Telegram signal sent for build-on bob
+2025-11-11 20:33:43.77
+a6c8450a
+User
+2025-11-11 12:33:43,771 - __main__ - INFO - 📤 Telegram signal sent for Spyra Pumpfun Privacy
+2025-11-11 21:23:09.55
+a6c8450a
+User
+2025-11-11 13:23:09,555 - __main__ - INFO - 📤 Telegram signal sent for Uniswap

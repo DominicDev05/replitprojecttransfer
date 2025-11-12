@@ -1,0 +1,105 @@
+2025-11-09 10:48:39.63
+665a807d
+User
+2025-11-09 02:48:39,634 - __main__ - INFO - 📊 Hourly metrics updated: HIGH_CONVICTION signal counted
+
+2025-11-09 11:16:30.86
+665a807d
+User
+2025-11-09 03:16:30,863 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-09 15:52:09.38
+665a807d
+User
+2025-11-09 07:52:09,387 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-09 18:17:38.78
+665a807d
+User
+2025-11-09 10:17:38,781 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-10 01:09:06.43
+665a807d
+User
+2025-11-09 17:09:06,437 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-10 02:41:29.40
+75a2d579
+User
+2025-11-09 18:41:29,403 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-10 04:36:05.13
+75a2d579
+User
+2025-11-09 20:36:05,135 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-10 06:55:13.19
+75a2d579
+User
+2025-11-09 22:55:13,194 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-10 06:55:24.80
+75a2d579
+User
+2025-11-09 22:55:24,805 - __main__ - INFO - 📊 Hourly metrics updated: EARLY_ENTRY signal counted
+2025-11-10 12:26:53.30
+75a2d579
+User
+2025-11-10 04:26:53,304 - __main__ - INFO - 📊 Hourly metrics updated: EARLY_ENTRY signal counted
+2025-11-10 13:25:17.89
+75a2d579
+User
+2025-11-10 05:25:17,893 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-10 17:16:09.96
+75a2d579
+User
+2025-11-10 09:16:09,961 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-10 19:03:58.21
+75a2d579
+User
+2025-11-10 11:03:58,214 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-10 19:31:44.62
+75a2d579
+User
+2025-11-10 11:31:44,628 - __main__ - INFO - 📊 Hourly metrics updated: HIGH_CONVICTION signal counted
+2025-11-11 00:49:49.57
+75a2d579
+User
+2025-11-10 16:49:49,570 - __main__ - INFO - 📊 Hourly metrics updated: HIGH_CONVICTION signal counted
+2025-11-11 01:29:49.20
+75a2d579
+User
+2025-11-10 17:29:49,200 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-11 01:48:29.16
+75a2d579
+User
+2025-11-10 17:48:29,168 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-11 02:16:11.01
+75a2d579
+User
+2025-11-10 18:16:11,010 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-11 04:13:08.22
+75a2d579
+User
+2025-11-10 20:13:08,227 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-11 05:27:04.49
+75a2d579
+User
+2025-11-10 21:27:04,498 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-11 06:41:00.26
+75a2d579
+User
+2025-11-10 22:41:00,265 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-11 08:26:28.80
+0d3b9013
+User
+2025-11-11 00:26:28,803 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-11 10:56:33.63
+0d3b9013
+User
+2025-11-11 02:56:33,633 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-11 12:01:31.47
+0d3b9013
+User
+2025-11-11 04:01:31,475 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-11 20:33:45.02
+a6c8450a
+User
+2025-11-11 12:33:45,022 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-11-11 21:23:10.73
+a6c8450a
+User
+2025-11-11 13:23:10,738 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted

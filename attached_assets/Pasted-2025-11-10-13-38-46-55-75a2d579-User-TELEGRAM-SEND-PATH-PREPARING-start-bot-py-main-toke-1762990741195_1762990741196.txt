@@ -1,0 +1,85 @@
+2025-11-10 13:38:46.55
+75a2d579
+User
+>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token=8FuWPkMNN7WxxHaG... decision=LEARNING
+
+2025-11-10 13:43:39.52
+75a2d579
+User
+2025-11-10 05:43:39,523 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=SPACE CAT, signal_type=LEARNING
+2025-11-10 19:03:54.95
+75a2d579
+User
+2025-11-10 11:03:54,950 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=xAI, signal_type=LEARNING
+2025-11-10 21:34:43.79
+75a2d579
+User
+2025-11-10 13:34:43,792 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=VETTR AI, signal_type=EARLY_ENTRY
+2025-11-11 01:48:25.07
+75a2d579
+User
+2025-11-10 17:48:25,075 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=xAI, signal_type=LEARNING
+2025-11-11 04:13:04.91
+75a2d579
+User
+2025-11-10 20:13:04,912 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=ROBRIX, signal_type=LEARNING
+2025-11-11 05:27:00.39
+75a2d579
+User
+2025-11-10 21:27:00,393 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=r1x Labs, signal_type=LEARNING
+2025-11-11 07:54:04.20
+0d3b9013
+User
+2025-11-10 23:54:04,205 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=build-on bob, signal_type=LEARNING
+2025-11-11 07:54:37.96
+0d3b9013
+User
+2025-11-10 23:54:37,967 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=NVIDIA MEME Token, signal_type=LEARNING
+2025-11-11 07:54:57.62
+0d3b9013
+User
+2025-11-10 23:54:57,621 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=Alibaba, signal_type=EARLY_ENTRY
+2025-11-11 08:26:25.17
+0d3b9013
+User
+2025-11-11 00:26:25,178 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=Veteran’s Edition, signal_type=LEARNING
+2025-11-11 09:50:34.04
+0d3b9013
+User
+2025-11-11 01:50:34,047 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=KAI, signal_type=EARLY_ENTRY
+2025-11-11 10:50:14.20
+0d3b9013
+User
+2025-11-11 02:50:14,203 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=20267, signal_type=HIGH_CONVICTION
+2025-11-11 10:56:30.15
+0d3b9013
+User
+2025-11-11 02:56:30,157 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=FatCat, signal_type=LEARNING
+2025-11-11 11:02:49.51
+0d3b9013
+User
+2025-11-11 03:02:49,516 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=Mining Tycoon, signal_type=EARLY_ENTRY
+2025-11-11 12:01:27.85
+0d3b9013
+User
+2025-11-11 04:01:27,851 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=build-on bob, signal_type=LEARNING
+2025-11-11 12:10:53.79
+0d3b9013
+User
+2025-11-11 04:10:53,792 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=High Calorie Human, signal_type=LEARNING
+2025-11-11 12:27:08.88
+0d3b9013
+User
+>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token=DuhWAVKwCtUG7juP... decision=LEARNING
+2025-11-11 15:22:54.05
+0d3b9013
+User
+2025-11-11 07:22:54,050 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=PUMPFUN CULT, signal_type=LEARNING
+2025-11-11 15:57:04.03
+0d3b9013
+User
+2025-11-11 07:57:04,035 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=1 click can change your life, signal_type=LEARNING
+2025-11-12 21:56:51.59
+fbe66e90
+User
+2025-11-12 13:56:51,592 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=FRED WICK , signal_type=LEARNING

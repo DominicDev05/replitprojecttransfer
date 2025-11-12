@@ -1,0 +1,79 @@
+### 3. Code Not Deployed (Version Mismatch)
+**Symptom:** Production file differs from development file
+
+**On your VM, run:**
+```bash
+grep -n "MONITORING STARTUP" start_bot.py
+```
+
+**Expected output:**
+```
+873:                                    logger.info(f"🔍 [MONITORING STARTUP] Attempting to start monitoring for {token_name} (signal_type={signal_type})")
+876:                                        logger.error(f"❌ [MONITORING STARTUP] Token monitoring system NOT AVAILABLE
+888:                                            logger.info(f"📊 [MONITORING STARTUP] Entry data: price=
+```
+
+**If MISSING:** Code isn't deployed yet - need to restart bot
+
+---
+
+## Step-by-Step Diagnostic Process
+
+### Step 1: Check if ANY signals are being sent
+```bash
+# Search production logs for the last 48 hours
+grep "Telegram signal sent" production.log
+grep "LEARNING" production.log | grep "signal_type"
+```
+
+**Result A:** Found signals → Go to Step 2  
+**Result B:** No signals → Go to Step 5
+
+---
+
+### Step 2: Check if monitoring startup code is reached
+```bash
+grep "MONITORING STARTUP" production.log
+grep "Hourly metrics updated" production.log
+```
+
+**Result A:** Found "MONITORING STARTUP" → Monitoring IS starting (good!)  
+**Result B:** Found "Hourly metrics" but NO "MONITORING STARTUP" → Exception on line 868-869  
+**Result C:** Found neither → Telegram sends are failing silently
+
+---
+
+### Step 3: Verify code is deployed
+```bash
+# On your VM
+cat start_bot.py | grep -A 5 "Telegram signal sent"
+```
+
+**Expected to see immediately after "Telegram signal sent":**
+```python
+# 🎯 START TOKEN MONITORING FOR EXIT SIGNALS
+# 🔥 CRITICAL: Check if token_monitor_manager is initialized
+logger.info(f"🔍 [MONITORING STARTUP] Attempting to start monitoring...")
+```
+
+**If you see OLD code (no MONITORING STARTUP):** Bot needs restart to load new code
+
+---
+
+### Step 4: Check for silent exceptions
+```bash
+# Search for errors around signal sending time
+grep -B 5 -A 5 "Telegram signal sent" production.log | grep -i "error\|exception\|traceback"
+```
+
+---
+
+### Step 5: Find why tokens are rejected
+```bash
+grep "SIGNAL BLOCKED" production.log
+grep "DUPLICATE TOKEN BLOCKED" production.log
+grep "Super AI" production.log | grep -i "reject\|error"
+grep "discovery pipeline" production.log
+```
+
+---
