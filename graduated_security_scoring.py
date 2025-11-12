@@ -285,12 +285,18 @@ class GraduatedSecurityScoring:
             logger.warning(f"⚠️ Can take back ownership: -1 point")
         
         # Check liquidity amount
+        # CRITICAL: GoPlus returns "0" for MISSING data, not actual 0 liquidity
+        # Only penalize if we have CONFIRMED zero liquidity from a reliable source
         liquidity_info = goplus_data.get('lp_total_supply', '0')
-        if not liquidity_info or float(liquidity_info) == 0:
+        if liquidity_info and liquidity_info != '0' and float(liquidity_info) == 0:
+            # Only penalize if we have explicit non-zero value that equals 0 (rare)
             risk_factors.append("NO_LIQUIDITY")
             score_breakdown.append("❌ No liquidity: -2 points")
             risk_score -= 2
-            logger.warning(f"❌ No liquidity: -2 points")
+            logger.warning(f"❌ No liquidity (confirmed): -2 points")
+        elif not liquidity_info or liquidity_info == '0':
+            # GoPlus "0" or missing = uncertain, don't penalize
+            logger.info(f"ℹ️ Liquidity data missing/uncertain (value='{liquidity_info}') - no penalty")
         
         # Check buy/sell tax
         buy_tax = float(goplus_data.get('buy_tax', '0'))

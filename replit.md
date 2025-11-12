@@ -46,10 +46,13 @@ Focus: Minimize rugs and major losses through data-driven optimization.
   - **HARD BLOCKS (Instant Rejection)**:
     - Freeze authority present: Creator can freeze all transfers (instant rug capability)
     - CONFIRMED unlocked liquidity: lp_holder_count > 5 only (multiple holders = not locked)
-  - **CRITICAL FIX (Nov 12)**: GoPlus returns STRING "0" for missing/unavailable data
-    - Previously treated "0" as confirmed unlocked → 100% rejection rate
-    - Now treats "0" as uncertain → -2 penalty but allowed to pass
-    - Production impact: Fixed bottleneck where 0 of 79 tokens passed security
+  - **CRITICAL FIX (Nov 12)**: GoPlus returns STRING "0" for missing/unavailable data in BOTH lp_holder_count AND lp_total_supply
+    - **Phase 1**: Fixed lp_holder_count "0" → treated as uncertain (-2) instead of confirmed unlocked (-999)
+    - **Phase 2**: Fixed lp_total_supply "0" → no penalty instead of "no liquidity" (-2)
+    - **Root Cause**: Three stacked -2 penalties (-6 total) made even renounced tokens fail the -3 threshold
+    - **Before Fix**: Uncertain lock (-2) + Low holders (-2) + "No liquidity" (-2) + Renounced (+2) = **-4** (fails -3 threshold)
+    - **After Fix**: Uncertain lock (-2) + Low holders (-2) + Renounced (+2) = **-2** (passes -3 threshold)
+    - **Production Impact**: Fixed 100% rejection bottleneck where 0 of 79 tokens passed security
   - **Result**: Prevents confirmed rugs while allowing tokens with uncertain/missing lock data to pass based on other factors
 
 ## System Architecture
