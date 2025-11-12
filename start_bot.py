@@ -866,9 +866,14 @@ async def main():
                                         success=True
                                     )
                                     
-                                    # Track signal sent in hourly metrics (only counts actually sent signals)
-                                    berlin_scheduler.log_signal_sent(signal_type)
-                                    logger.info(f"📊 Hourly metrics updated: {signal_type} signal counted")
+                                    # 🔥 CRITICAL FIX: Wrap berlin_scheduler in separate try/catch
+                                    # If this fails, monitoring startup should still proceed
+                                    try:
+                                        berlin_scheduler.log_signal_sent(signal_type)
+                                        logger.info(f"📊 Hourly metrics updated: {signal_type} signal counted")
+                                    except Exception as scheduler_error:
+                                        logger.warning(f"⚠️ Berlin scheduler logging failed (non-fatal): {scheduler_error}")
+                                        # Continue with monitoring startup even if metrics fail
 
                                     # 🎯 START TOKEN MONITORING FOR EXIT SIGNALS
                                     # 🔥 CRITICAL: Check if token_monitor_manager is initialized
