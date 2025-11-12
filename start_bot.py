@@ -870,24 +870,36 @@ async def main():
 
                                     # 🎯 START TOKEN MONITORING FOR EXIT SIGNALS
                                     # 🔥 CRITICAL: Check if token_monitor_manager is initialized
+                                    logger.info(f"🔍 [MONITORING STARTUP] Attempting to start monitoring for {token_name} (signal_type={signal_type})")
+                                    
                                     if token_monitor_manager is None:
-                                        logger.error(f"❌ Token monitoring system not available - skipping monitoring for {token_name}")
-                                        logger.error(f"⚠️ Signal sent but no exit tracking - monitoring initialization failed at startup")
+                                        logger.error(f"❌ [MONITORING STARTUP] Token monitoring system NOT AVAILABLE - skipping monitoring for {token_name}")
+                                        logger.error(f"⚠️ [MONITORING STARTUP] Signal sent but NO EXIT TRACKING - monitoring initialization failed at startup")
+                                        logger.error(f"🚨 [MONITORING STARTUP] This token will have NO intelligent exits - manual intervention required!")
+                                        prod_log.error('monitoring_startup_failed', f'Monitoring system unavailable for {token_name}', 
+                                                      details={'token_address': token_address, 'signal_type': signal_type})
                                     else:
                                         try:
                                             # Get entry price and market cap for monitoring
                                             entry_price = token_data.get('price', 0)
                                             entry_mc = token_data.get('market_cap', 0)
                                             symbol = token_data.get('symbol', token_name)
+                                            
+                                            logger.info(f"📊 [MONITORING STARTUP] Entry data: price=${entry_price}, MC=${entry_mc}, symbol={symbol}")
 
                                             # Determine take-profit multipliers based on signal type
                                             if signal_type in ['SNIPER', 'HIGH_CONVICTION']:
                                                 multipliers = [1.5, 2.0, 3.0]  # Aggressive targets
+                                                logger.info(f"🎯 [MONITORING STARTUP] Using AGGRESSIVE TP targets for {signal_type}: {multipliers}")
                                             elif signal_type == 'EARLY_ENTRY':
                                                 multipliers = [1.3, 1.8, 2.5]  # Moderate targets
+                                                logger.info(f"🎯 [MONITORING STARTUP] Using MODERATE TP targets for {signal_type}: {multipliers}")
                                             else:  # LEARNING signals
                                                 multipliers = [1.3, 1.5, 2.0]  # Conservative targets
+                                                logger.info(f"📚 [MONITORING STARTUP] Using CONSERVATIVE TP targets for {signal_type}: {multipliers}")
 
+                                            logger.info(f"⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for {token_name}...")
+                                            
                                             # Start monitoring with AI-driven exit decisions
                                             monitoring_started = await token_monitor_manager.start_monitoring_token(
                                             address=token_address,
@@ -905,14 +917,21 @@ async def main():
                                         )
 
                                             if monitoring_started:
-                                                logger.info(f"🔍 Started AI monitoring for {token_name} - watching for exit signals")
+                                                logger.info(f"✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for {token_name}")
+                                                logger.info(f"🤖 [MONITORING STARTUP] Exit AI will track: ATH, dump detection, intelligent TPs")
+                                                logger.info(f"📈 [MONITORING STARTUP] Watching for exit signals with {len(multipliers)} TP levels")
                                                 prod_log.monitoring_event(
                                                     event_type='started',
                                                     token_address=token_address,
                                                     token_name=token_name,
                                                     success=True,
-                                                    details={'signal_type': signal_type, 'entry_price': entry_price, 'entry_mc': entry_mc}
+                                                    details={'signal_type': signal_type, 'entry_price': entry_price, 'entry_mc': entry_mc, 'tp_multipliers': multipliers}
                                                 )
+                                            else:
+                                                logger.error(f"❌ [MONITORING STARTUP] FAILED to start monitoring for {token_name}")
+                                                logger.error(f"⚠️ [MONITORING STARTUP] monitoring_started returned False - check token_monitoring_manager logs")
+                                                prod_log.error('monitoring_startup_failed', f'Failed to start monitoring for {token_name}',
+                                                              details={'token_address': token_address, 'signal_type': signal_type})
 
                                                 # Get the monitoring session ID from the state
                                                 try:
