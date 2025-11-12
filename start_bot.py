@@ -690,17 +690,17 @@ async def main():
 
                                 already_discovered, discovery_info = check_token_already_discovered(token_address)
 
-                                if already_discovered:
+                                if already_discovered and discovery_info:
                                     logger.warning(f"🚫 DUPLICATE TOKEN BLOCKED: {token_name} ({token_address[:8]}...)")
-                                    logger.warning(f"   First discovered: {discovery_info['first_discovered_at']}")
-                                    logger.warning(f"   Discovery count: {discovery_info['discovery_count']}")
-                                    logger.warning(f"   Was signaled: {discovery_info['was_signaled']} ({discovery_info['signal_type']})")
-                                    logger.warning(f"   Monitoring started: {discovery_info['monitoring_started']}")
+                                    logger.warning(f"   First discovered: {discovery_info.get('first_discovered_at', 'Unknown')}")
+                                    logger.warning(f"   Discovery count: {discovery_info.get('discovery_count', 0)}")
+                                    logger.warning(f"   Was signaled: {discovery_info.get('was_signaled', False)} ({discovery_info.get('signal_type', 'N/A')})")
+                                    logger.warning(f"   Monitoring started: {discovery_info.get('monitoring_started', False)}")
                                     logger.warning(f"   🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations")
 
                                     # Log rejection for analytics
                                     rejection_tracker.log_rejection(token_data, "DUPLICATE_DISCOVERY", 
-                                        f"Token already discovered {discovery_info['discovery_count']} times")
+                                        f"Token already discovered {discovery_info.get('discovery_count', 1)} times")
                                     continue
 
                                 # Mark token as discovered with entry metrics (for ROI calculations)
@@ -999,7 +999,8 @@ async def main():
                                                             logger.error(f"❌ [DATABASE] Stopping monitoring to prevent zombie state")
 
                                                             try:
-                                                                await token_monitor_manager.stop_monitoring_token(token_address)
+                                                                from token_tracking_state import StopReason
+                                                                await token_monitor_manager.stop_monitoring_token(token_address, reason=StopReason.DATABASE_ERROR)
                                                                 logger.error(f"🛑 Stopped monitoring for {token_name} - database persistence failed")
                                                             except Exception as stop_error:
                                                                 logger.error(f"❌ Failed to stop monitoring after DB failure: {stop_error}")
@@ -1007,7 +1008,8 @@ async def main():
                                                     logger.error(f"❌ Failed to persist monitoring session to database: {e}")
                                                     # CRITICAL: If database persistence fails, stop monitoring to avoid zombie state
                                                     try:
-                                                        await token_monitor_manager.stop_monitoring_token(token_address)
+                                                        from token_tracking_state import StopReason
+                                                        await token_monitor_manager.stop_monitoring_token(token_address, reason=StopReason.DATABASE_ERROR)
                                                         logger.error(f"🛑 Stopped monitoring for {token_name} due to database persistence failure")
                                                     except Exception as stop_error:
                                                         logger.error(f"❌ Failed to stop monitoring after DB error: {stop_error}")
