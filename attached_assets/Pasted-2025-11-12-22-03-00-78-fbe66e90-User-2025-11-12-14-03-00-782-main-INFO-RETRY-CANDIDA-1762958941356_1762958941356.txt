@@ -1,0 +1,148 @@
+2025-11-12 22:03:00.78
+fbe66e90
+User
+2025-11-12 14:03:00,782 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Pochita - retry system candidate
+2025-11-12 22:03:00.78
+fbe66e90
+User
+2025-11-12 14:03:00,782 - __main__ - INFO - ⏭️ Skipping Pochita - signal already sent recently
+2025-11-12 22:09:07.70
+fbe66e90
+User
+2025-11-12 14:09:07,703 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Pochita ($171715 MC)
+2025-11-12 22:09:07.70
+fbe66e90
+User
+2025-11-12 14:09:07,703 - solana_tracker_discovery - INFO - ✅ Age validated: Pochita (218.1 min old)
+2025-11-12 22:09:07.72
+fbe66e90
+User
+2025-11-12 14:09:07,724 - solana_tracker_discovery - INFO - RE-EVAL Token 1: Pochita (Pochita) - Age: 3.6h, Market Cap: $171,715, Liquidity: $43,199
+2025-11-12 22:09:11.73
+fbe66e90
+User
+2025-11-12 14:09:11,738 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Pochita - retry system candidate
+2025-11-12 22:09:11.73
+fbe66e90
+User
+2025-11-12 14:09:11,738 - __main__ - INFO - ⏭️ Skipping Pochita - signal already sent recently
+2025-11-12 22:12:12.09
+fbe66e90
+User
+2025-11-12 14:12:12,090 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Pochita ($186807 MC)
+2025-11-12 22:12:12.10
+fbe66e90
+User
+2025-11-12 14:12:12,103 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for Pochita (attempt 2) - allowing retry
+2025-11-12 22:12:12.10
+fbe66e90
+User
+2025-11-12 14:12:12,103 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Pochita - MC=$186,807, Vol/MC: 3.9x, Age: 221.2m - EXACTLY THE B2F WINDOW!
+2025-11-12 22:12:12.10
+fbe66e90
+User
+2025-11-12 14:12:12,103 - solana_tracker_discovery - INFO - ✅ Added token to batch: Pochita - Pipeline will handle security verification
+2025-11-12 22:12:16.08
+fbe66e90
+User
+2025-11-12 14:12:16,088 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Pochita - retry system candidate
+2025-11-12 22:12:16.08
+fbe66e90
+User
+2025-11-12 14:12:16,088 - __main__ - INFO - ⏭️ Skipping Pochita - signal already sent recently
+2025-11-12 22:19:22.49
+fbe66e90
+User
+2025-11-12 14:19:22,497 - passive_learning - INFO - 📊 Checking Pochita (interval: 15min)
+2025-11-12 22:19:22.63
+fbe66e90
+User
+2025-11-12 14:19:22,635 - passive_learning - WARNING - ⚠️ No data for Pochita (failure 1/5)
+2025-11-12 22:19:22.63
+fbe66e90
+User
+2025-11-12 14:19:22,635 - passive_learning - INFO - ⏳ Pochita: Temporary API failure, will retry next hour
+2025-11-12 22:30:41.46
+fbe66e90
+User
+2025-11-12 14:30:41,468 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Pochita ($200821 MC)
+2025-11-12 22:30:41.46
+fbe66e90
+User
+2025-11-12 14:30:41,468 - solana_tracker_discovery - INFO - ✅ Age validated: Pochita (239.7 min old)
+2025-11-12 22:30:41.49
+fbe66e90
+User
+2025-11-12 14:30:41,491 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Pochita - MC=$200,821, Vol/MC: 3.7x, Age: 239.7m - EXACTLY THE B2F WINDOW!
+2025-11-12 22:30:45.61
+fbe66e90
+User
+2025-11-12 14:30:45,617 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Pochita - retry system candidate
+2025-11-12 22:30:45.61
+fbe66e90
+User
+2025-11-12 14:30:45,617 - __main__ - INFO - ⏭️ Skipping Pochita - signal already sent recently
+2025-11-12 22:33:46.19
+fbe66e90
+User
+2025-11-12 14:33:46,191 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Pochita ($197303 MC)
+2025-11-12 22:33:46.20
+fbe66e90
+User
+2025-11-12 14:33:46,204 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Pochita - MC=$197,303, Vol/MC: 3.8x, Age: 242.8m - EXACTLY THE B2F WINDOW!
+2025-11-12 22:33:49.96
+fbe66e90
+User
+2025-11-12 14:33:49,968 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Pochita - retry system candidate
+2025-11-12 22:33:49.96
+fbe66e90
+User
+2025-11-12 14:33:49,968 - __main__ - INFO - ⏭️ Skipping Pochita - signal already sent recently
+2025-11-12 22:46:09.73
+fbe66e90
+User
+2025-11-12 14:46:09,737 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Pochita ($252703 MC)
+2025-11-12 22:46:09.73
+fbe66e90
+User
+2025-11-12 14:46:09,737 - solana_tracker_discovery - INFO - ✅ Age validated: Pochita (255.2 min old)
+2025-11-12 22:46:09.76
+fbe66e90
+User
+2025-11-12 14:46:09,760 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for Pochita (attempt 2) - allowing retry
+2025-11-12 22:46:09.76
+fbe66e90
+User
+2025-11-12 14:46:09,760 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Pochita - MC=$252,703, Vol/MC: 3.0x, Age: 255.2m - EXACTLY THE B2F WINDOW!
+2025-11-12 22:46:09.76
+fbe66e90
+User
+2025-11-12 14:46:09,763 - solana_tracker_discovery - INFO - ✅ Added token to batch: Pochita - Pipeline will handle security verification
+2025-11-12 22:46:13.37
+fbe66e90
+User
+2025-11-12 14:46:13,379 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Pochita - retry system candidate
+2025-11-12 22:46:13.38
+fbe66e90
+User
+2025-11-12 14:46:13,380 - __main__ - INFO - ⏭️ Skipping Pochita - signal already sent recently
+2025-11-12 22:49:13.63
+fbe66e90
+User
+2025-11-12 14:49:13,639 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Pochita ($233472 MC)
+2025-11-12 22:49:13.65
+fbe66e90
+User
+2025-11-12 14:49:13,659 - solana_tracker_discovery - INFO - ✅ Added token to batch: Pochita - Pipeline will handle security verification
+2025-11-12 22:49:13.65
+fbe66e90
+User
+2025-11-12 14:49:13,659 - solana_tracker_discovery - INFO - RE-EVAL Token 1: Pochita (Pochita) - Age: 4.3h, Market Cap: $233,472, Liquidity: $50,388
+2025-11-12 22:49:15.27
+fbe66e90
+User
+2025-11-12 14:49:15,279 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Pochita - retry system candidate
+2025-11-12 22:49:15.28
+fbe66e90
+User
+2025-11-12 14:49:15,279 - __main__ - INFO - ⏭️ Skipping Pochita - signal already sent recently
