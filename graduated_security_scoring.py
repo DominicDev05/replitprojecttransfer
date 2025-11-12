@@ -118,11 +118,12 @@ class GraduatedSecurityScoring:
             }
         
         # Check liquidity lock status AND amount AND duration
-        # CRITICAL: Distinguish between missing data (None/null) vs explicit zero
+        # CRITICAL: GoPlus returns "0" for MISSING data, not actual 0 holders
+        # Only values > 0 are reliable - treat "0" as uncertain/missing
         lp_holder_count_raw = goplus_data.get('lp_holder_count')
-        if lp_holder_count_raw is None or lp_holder_count_raw == '':
-            lp_holder_count = None  # Missing data - treat as UNCERTAIN
-            logger.info(f"🔍 lp_holder_count is MISSING - treating as uncertain")
+        if lp_holder_count_raw is None or lp_holder_count_raw == '' or lp_holder_count_raw == '0':
+            lp_holder_count = None  # Missing/"0" data - treat as UNCERTAIN
+            logger.info(f"🔍 lp_holder_count is MISSING/ZERO - treating as uncertain (GoPlus uses '0' for missing data)")
         else:
             try:
                 lp_holder_count = int(lp_holder_count_raw)
@@ -235,18 +236,12 @@ class GraduatedSecurityScoring:
         
         if not lp_locked:
             if lp_holder_count is None:
-                # Missing/null data = UNCERTAIN (not confirmed unlocked)
+                # Missing/null/"0" data = UNCERTAIN (not confirmed unlocked)
+                # Note: GoPlus returns "0" for missing data, so this is the most common case
                 risk_factors.append("LP_HOLDER_COUNT_MISSING")
                 score_breakdown.append("⚠️ LP holder count unknown: -2 points (uncertain)")
                 risk_score -= 2
-                logger.warning(f"⚠️ LP holder count missing (uncertain lock status): -2 points")
-            elif lp_holder_count == 0:
-                # Explicit 0 from API = liquidity can be removed anytime (CONFIRMED UNLOCKED)
-                confirmed_unlocked = True
-                risk_factors.append("NO_LP_HOLDERS")
-                score_breakdown.append("❌ Confirmed 0 LP holders: CRITICAL (removable liquidity)")
-                risk_score -= 3
-                logger.error(f"❌ CONFIRMED 0 LP holders (removable liquidity): -3 points")
+                logger.warning(f"⚠️ LP holder count missing/zero (uncertain lock status): -2 points")
             elif lp_holder_count > 5:
                 # Multiple holders = LP not locked in contract (CONFIRMED UNLOCKED)
                 confirmed_unlocked = True
@@ -254,7 +249,7 @@ class GraduatedSecurityScoring:
                 score_breakdown.append(f"❌ Confirmed {lp_holder_count} LP holders: CRITICAL (not locked)")
                 risk_score -= 3
                 logger.error(f"❌ CONFIRMED {lp_holder_count} LP holders (not locked): -3 points")
-            elif lp_holder_count <= 5:
+            else:
                 # 1-5 holders = likely locked but not confirmed (UNCERTAIN, not confirmed unlocked)
                 risk_factors.append(f"LOW_LP_HOLDERS_{lp_holder_count}")
                 score_breakdown.append(f"⚠️ {lp_holder_count} LP holders: -2 points (medium risk)")

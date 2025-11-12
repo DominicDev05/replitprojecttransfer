@@ -35,19 +35,21 @@ Focus: Minimize rugs and major losses through data-driven optimization.
   - **Fix**: Added GoPlus data normalization with safe_int_str/safe_float helpers, comprehensive try/except error handling, complete return dictionaries for all code paths
   - **Result**: Security scoring now runs reliably, INFO-level logs visible in production, tokens properly scored based on LP lock/freeze_authority/honeypot checks
   - **Verification**: Search logs for `[GRADUATED SCORING]`, `[LP LOCK]`, `[SCORE BREAKDOWN]` markers to confirm fix is active
-- **LIQUIDITY LOCK SECURITY ENHANCEMENT (Nov 11, 2025):** Improved LP lock detection with smart confirmed-unlock blocking:
+- **LIQUIDITY LOCK SECURITY ENHANCEMENT (Nov 11-12, 2025):** Improved LP lock detection with smart confirmed-unlock blocking:
   - **Lock Detection**: Tracks `has_any_locked_liquidity` from GoPlus lock tags AND DexScreener confirmations
   - **Graduated Scoring**: 
     - Locked LP ≥$60K for 30+ days: +5 points (safe)
     - Locked LP but short duration (7-30 days): -3 points
     - Locked LP but < $60K: -3 points (still safer than unlocked)
     - 1-5 LP holders (uncertain lock status): -2 points (medium risk, ALLOWED)
+    - GoPlus "0" string: -2 points (treated as missing data, not actual 0 holders)
   - **HARD BLOCKS (Instant Rejection)**:
     - Freeze authority present: Creator can freeze all transfers (instant rug capability)
-    - CONFIRMED unlocked liquidity: lp_holder_count == 0 OR lp_holder_count > 5 (liquidity can be pulled anytime)
-  - **API Reliability Strategy**: GoPlus/DexScreener often return empty/missing lock data
-    - UNCERTAIN lock status (1-5 holders or missing data): Score penalty but ALLOWED through
-    - CONFIRMED unlocked (0 or >5 holders): HARD REJECTED
+    - CONFIRMED unlocked liquidity: lp_holder_count > 5 only (multiple holders = not locked)
+  - **CRITICAL FIX (Nov 12)**: GoPlus returns STRING "0" for missing/unavailable data
+    - Previously treated "0" as confirmed unlocked → 100% rejection rate
+    - Now treats "0" as uncertain → -2 penalty but allowed to pass
+    - Production impact: Fixed bottleneck where 0 of 79 tokens passed security
   - **Result**: Prevents confirmed rugs while allowing tokens with uncertain/missing lock data to pass based on other factors
 
 ## System Architecture
