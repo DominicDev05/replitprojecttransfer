@@ -1484,5 +1484,18 @@
         "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
       }
     ]
+  },
+  "5o7j5G4aXX9kxAapi8pYrn7fkGESvznVn5RQtaBtpump": {
+    "token_name": "just put the fries in the bag",
+    "attempts": 1,
+    "last_attempt_time": 1763063127.5427597,
+    "first_attempt_time": 1763063127.5427597,
+    "last_rejection_reason": "5min volume spike 64.8x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1763063127.5427597,
+        "reason": "5min volume spike 64.8x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
