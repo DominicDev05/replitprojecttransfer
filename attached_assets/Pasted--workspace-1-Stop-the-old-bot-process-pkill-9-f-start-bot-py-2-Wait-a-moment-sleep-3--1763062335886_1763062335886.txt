@@ -1,0 +1,43 @@
+~/workspace$ # 1. Stop the old bot process
+pkill -9 -f start_bot.py
+
+# 2. Wait a moment
+sleep 3
+
+# 3. Start the bot fresh (use your normal start command)
+python start_bot.py > bot_new.log 2>&1 &
+
+# 4. Verify it started
+sleep 5
+tail -30 bot_new.log
+[1] 4099
+2025-11-13 19:33:08,863 - telegram_universal_blocker - INFO - ✅ Layer 1: requests.post patched
+2025-11-13 19:33:08,863 - telegram_universal_blocker - INFO - ✅ Layer 2: urllib.request.urlopen patched
+2025-11-13 19:33:08,863 - telegram_universal_blocker - INFO - ✅ Layer 3: http.client patched
+2025-11-13 19:33:08,864 - telegram_universal_blocker - INFO - ⏭️ python-telegram-bot not installed, skipping
+2025-11-13 19:33:08,864 - telegram_universal_blocker - INFO - ================================================================================
+2025-11-13 19:33:08,864 - telegram_universal_blocker - INFO - 🚫 TELEGRAM UNIVERSAL BLOCKER ACTIVE
+2025-11-13 19:33:08,864 - telegram_universal_blocker - INFO - ================================================================================
+2025-11-13 19:33:08,864 - telegram_universal_blocker - INFO - ✅ Blocking old format reports with 'CONVERSION RATES' across ALL libraries
+2025-11-13 19:33:08,864 - telegram_universal_blocker - INFO - ✅ Trading channel (-1002949350483) protected from spam
+2025-11-13 19:33:08,864 - telegram_universal_blocker - INFO - ================================================================================
+2025-11-13 19:33:08,866 - telegram_network_guard - INFO - 🛡️ Installing Telegram Network Guard...
+2025-11-13 19:33:08,866 - telegram_network_guard - INFO - ✅ Telegram Network Guard installed successfully
+2025-11-13 19:33:08,866 - telegram_network_guard - INFO - 🚫 All unauthorized Telegram API calls will be blocked
+2025-11-13 19:33:08,866 - telegram_network_guard - INFO - ✅ Only unified_sender.py can send telegram messages
+2025-11-13 19:33:08,867 - telegram_interceptor - INFO - ✅ Telegram interceptor installed - will log ALL telegram sends
+2025-11-13 19:33:08,996 - market_validator - INFO - Simple Market Validator initialized
+2025-11-13 19:33:08,997 - fixed_security_verification - INFO - 🔒 Fixed Security Verification System initialized
+2025-11-13 19:33:08,997 - fixed_security_verification - INFO -    GoPlus API Key: Present
+2025-11-13 19:33:08,997 - fixed_security_verification - INFO -    Security Thresholds: Min Score 7/10
+2025-11-13 19:33:10,114 - super_ai - INFO - 📊 Loaded 1589 total historical signals
+2025-11-13 19:33:10,115 - super_ai - INFO - 🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE
+2025-11-13 19:33:10,115 - super_ai - INFO - 📚 Loaded 1589 historical patterns for analysis
+2025-11-13 19:33:10,509 - models - INFO - 💾 [DATABASE INIT] Database URL configured: ep-yellow-cake-a5stzvbp.us-east-2.aws.neon.tech/neondb?sslmode=require
+2025-11-13 19:33:10,510 - models - INFO - 💾 [DATABASE INIT] Database type: PostgreSQL (verified non-SQLite)
+2025-11-13 19:33:10,510 - models - INFO - 💾 [DATABASE INIT] Pool settings: recycle=300s, pre_ping=True
+2025-11-13 19:33:12,027 - unified_sender - INFO - 🔒 Atomic pre-send locking initialized
+2025-11-13 19:33:12,259 - unified_sender - INFO - ✅ HourlyMetricsDB initialized in UnifiedSender
+2025-11-13 19:33:12,261 - rejection_tracker - INFO - Rejection tracker initialized: rejection_data
+2025-11-13 19:33:12,286 - redis_rejection_cache - WARNING - ⚠️ Redis not installed - rejection cache disabled
+2025-11-13 19:33:12,286 - redis_rejection_cache - INFO - ✅ Fallback in-memory rejection cache enabled with PROGRESSIVE TIMEOUTS
