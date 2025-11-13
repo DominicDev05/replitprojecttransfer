@@ -1,0 +1,141 @@
+2025-11-14 04:03:46.21
+8a3a9658
+User
+2025-11-13 20:03:46,212 - __main__ - INFO - 📊 CHART ANALYSIS: Permagit - bullish trend (score: 3, stage: growth)
+
+2025-11-14 04:03:46.21
+8a3a9658
+User
+2025-11-13 20:03:46,213 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-11-14 04:03:46.21
+8a3a9658
+User
+2025-11-13 20:03:46,213 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), growth stage, bullish: True
+2025-11-14 04:03:46.21
+8a3a9658
+User
+2025-11-13 20:03:46,214 - __main__ - INFO - ⚡ EARLY DETECTION: Permagit age 2.4h - no minimum age restriction
+2025-11-14 04:03:46.21
+8a3a9658
+User
+2025-11-13 20:03:46,214 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Permagit (young, 2.4h): Volume ratio 1.83x, threshold 35.0x, all checks passed
+2025-11-14 04:03:46.21
+8a3a9658
+User
+2025-11-13 20:03:46,214 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: Permagit - Vol/MC: 1.8x, Liquidity: 32.4%
+2025-11-14 04:03:46.21
+8a3a9658
+User
+2025-11-13 20:03:46,215 - __main__ - INFO - 🔍 Real-time market validation for Permagit
+2025-11-14 04:03:46.30
+8a3a9658
+User
+2025-11-13 20:03:46,308 - market_validator - INFO - ✅ Market validation PASSED for DWNza6UifVRzmtXjQEBE5Y7cwyZrucFGTh5DM5nNbonk
+2025-11-14 04:03:46.30
+8a3a9658
+User
+2025-11-13 20:03:46,309 - market_validator - INFO - 💰 Market Cap: $204,371.00
+2025-11-14 04:03:46.30
+8a3a9658
+User
+2025-11-13 20:03:46,309 - market_validator - INFO - 💧 Liquidity: $65,775.12
+2025-11-14 04:03:46.30
+8a3a9658
+User
+2025-11-13 20:03:46,309 - __main__ - INFO - ✅ Market cap validation PASSED: $204,371.00
+2025-11-14 04:03:46.30
+8a3a9658
+User
+2025-11-13 20:03:46,309 - __main__ - INFO - 🔒 Running comprehensive security verification for Permagit
+2025-11-14 04:03:46.31
+8a3a9658
+User
+2025-11-13 20:03:46,309 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for DWNza6Ui...
+2025-11-14 04:03:46.67
+8a3a9658
+User
+2025-11-13 20:03:46,669 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for DWNza6Ui...
+2025-11-14 04:03:46.67
+8a3a9658
+User
+2025-11-13 20:03:46,670 - fixed_security_verification - WARNING - ⚠️ GoPlus has no data for DWNza6Ui (likely very fresh token)
+2025-11-14 04:03:46.67
+8a3a9658
+User
+2025-11-13 20:03:46,670 - fixed_security_verification - INFO - 🔍 Verifying fresh token DWNza6Ui via DexScreener...
+2025-11-14 04:03:46.67
+8a3a9658
+User
+2025-11-13 20:03:46,670 - fixed_security_verification - ERROR - 🚨 Fresh token DWNza6Ui FAILED DexScreener lock check: No explicit liquidity lock evidence from DexScreener
+2025-11-14 04:03:46.67
+8a3a9658
+User
+2025-11-13 20:03:46,670 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Permagit: Security verification failed - Risk score: 10, Factors: NO_GOPLUS_DATA, DEXSCREENER_No explicit liquidity lock evidence from DexScreener
+2025-11-14 04:03:46.67
+8a3a9658
+User
+2025-11-13 20:03:46,672 - __main__ - INFO - 🆕 FIRST-TIME: Processing new token: Emotional Damage
+2025-11-14 04:03:46.67
+8a3a9658
+User
+2025-11-13 20:03:46,673 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for Emotional Damage (attempt 2) - allowing retry
+2025-11-14 04:03:46.67
+8a3a9658
+User
+2025-11-13 20:03:46,673 - __main__ - INFO - 💾 Saved Emotional Damage (Gg6CC61L...) to memory to prevent reprocessing
+2025-11-14 04:03:46.67
+8a3a9658
+User
+2025-11-13 20:03:46,673 - __main__ - INFO - 🔍 Verifying data with DexScreener for Emotional Damage
+2025-11-14 04:03:46.75
+8a3a9658
+User
+2025-11-13 20:03:46,753 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Emotional Damage: MC=$198,690, Liquidity=$46,863 (Ratio: 4.2x)
+2025-11-14 04:03:46.75
+8a3a9658
+User
+2025-11-13 20:03:46,753 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $46,596 → $46,863 for Emotional Damage (using accurate on-chain data (was $46,596))
+2025-11-14 04:03:46.75
+8a3a9658
+User
+2025-11-13 20:03:46,753 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Emotional Damage (missing data)
+2025-11-14 04:03:46.75
+8a3a9658
+User
+2025-11-13 20:03:46,753 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $1,441,481 for Emotional Damage (missing data)
+2025-11-14 04:03:46.75
+8a3a9658
+User
+2025-11-13 20:03:46,753 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $19,460 for Emotional Damage (missing data)
+2025-11-14 04:03:46.75
+8a3a9658
+User
+2025-11-13 20:03:46,753 - dexscreener_data_verifier - INFO - ✅ Data corrected for Emotional Damage using DexScreener
+2025-11-14 04:03:46.75
+8a3a9658
+User
+2025-11-13 20:03:46,753 - __main__ - INFO - ✅ Data corrected by DexScreener for Emotional Damage
+2025-11-14 04:03:46.75
+8a3a9658
+User
+2025-11-13 20:03:46,753 - __main__ - INFO - 📈 Analyzing chart trends for Emotional Damage
+2025-11-14 04:03:46.75
+8a3a9658
+User
+2025-11-13 20:03:46,753 - chart_analyzer - INFO - 🔍 Starting chart analysis for Gg6CC61LH2o7FNXZqSBuHxnismtxuQ97oCxu9ZjLr9ik
+2025-11-14 04:03:47.19
+8a3a9658
+User
+2025-11-13 20:03:47,192 - chart_analyzer - INFO - Retrieved price history for Gg6CC61LH2o7FNXZqSBuHxnismtxuQ97oCxu9ZjLr9ik: 4 data points
+2025-11-14 04:03:47.19
+8a3a9658
+User
+2025-11-13 20:03:47,192 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000053, peak_distance=13.2%, h1_change=-13.2%, entry_signal=NEUTRAL
+2025-11-14 04:03:47.19
+8a3a9658
+User
+2025-11-13 20:03:47,192 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=3
+2025-11-14 04:03:47.19
+8a3a9658
+User
+2025-11-13 20:03:47,193 - __main__ - INFO - 📊 CHART ANALYSIS: Emotional Damage - bullish trend (score: 3, stage: growth)
