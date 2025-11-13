@@ -3,20 +3,6 @@
 ## Overview
 The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot focused on the memecoin market. Its primary goal is to achieve positive ROI with high upside potential while minimizing significant losses. The system uses AI learning, historical pattern analysis, and advanced filtering to provide reliable trading signals, aiming for sustainable performance and risk mitigation through data-driven optimization. The project envisions a future where traders can confidently navigate the volatile memecoin market, leveraging AI for superior decision-making and consistent profitability.
 
-## CRITICAL FIX (Nov 13, 2025): Exit AI Database Tables Missing
-- **ROOT CAUSE IDENTIFIED**: Production database was missing `monitoring_sessions` table entirely!
-  - Code tried to write monitoring data → table didn't exist → failed silently
-  - Result: Buy signals worked but NO exit AI could run (no monitoring data to work with)
-  - Explains Pochita +37% → -4% slide (monitoring never actually started)
-- **FIXES APPLIED**:
-  1. Created `MonitoringSession` SQLAlchemy model with heartbeat tracking
-  2. Added missing `created_at` column to `SignalHistory` table
-  3. Ensured all models imported before `db.create_all()` runs
-  4. Reduced hold boost from 0.6 → 0.2 (was too patient with drawdowns)
-  5. Added hard drawdown guard: >20% from ATH = forced exit
-  6. Wrapped `berlin_scheduler.log_signal_sent()` to prevent monitoring abortion
-- **DEPLOYMENT NOTES**: On next restart, bot will auto-create missing tables via `db.create_all()`
-
 ## User Preferences
 Preferred communication style: Simple, everyday language.
 Target performance: Positive ROI with 100%+ upside potential, avoid losses over 50%.
@@ -39,42 +25,13 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - TOKEN PERFORMANCE DATABASE BUG FIX: Fixed critical bug where tokens weren't being saved to token_performance table due to logging exceptions and an invalid retry wrapper.
 - SELL SIGNAL PARTIAL EXIT BUG FIX: Fixed SELL signals incorrectly showing partial exit percentages; now forces 100% exits for SELL signals.
 - CRITICAL: SELL SIGNALS NOT SAVING TO TOKEN_PERFORMANCE: Fixed validator logic flaw blocking all SELL signal database writes, ensuring complete exit data for AI learning.
-- **EMERGENCY RUG PROTECTION FIX (Nov 10, 2025):** Added critical missing security checks to prevent rug pulls:
-  - FREEZE_AUTHORITY hard block: Instantly rejects tokens where creator can freeze all transfers (instant rug capability)
-  - LP LOCK DURATION verification: Graduated scoring based on lock expiry (30+ days = +5 points, 7-30 days = -3 points, <7 days = -5 points)
-  - Prevents rugs like ANI, SIRIUS, NUKA that had freeze authority or short LP locks
-- **DUPLICATE DETECTION FIX (Nov 10, 2025):** Changed from name-based to address-only duplicate detection. Fixes bug where tokens with same name but different addresses were incorrectly blocked (e.g., "High Calorie Human" HCH). Includes automatic migration to clean legacy data.
-- **SECURITY VERIFICATION SILENT FAILURE FIX (Nov 11, 2025):** Fixed critical production bug where security checks crashed silently:
-  - **Root Cause**: graduated_security_scoring crashed on malformed GoPlus data (None values), logged at DEBUG only, returned fallback -3 score allowing risky tokens through
-  - **Fix**: Added GoPlus data normalization with safe_int_str/safe_float helpers, comprehensive try/except error handling, complete return dictionaries for all code paths
-  - **Result**: Security scoring now runs reliably, INFO-level logs visible in production, tokens properly scored based on LP lock/freeze_authority/honeypot checks
-  - **Verification**: Search logs for `[GRADUATED SCORING]`, `[LP LOCK]`, `[SCORE BREAKDOWN]` markers to confirm fix is active
-- **LIQUIDITY LOCK SECURITY ENHANCEMENT (Nov 11-12, 2025):** Improved LP lock detection with smart confirmed-unlock blocking:
-  - **Lock Detection**: Tracks `has_any_locked_liquidity` from GoPlus lock tags AND DexScreener confirmations
-  - **Graduated Scoring**: 
-    - Locked LP ≥$60K for 30+ days: +5 points (safe)
-    - Locked LP but short duration (7-30 days): -3 points
-    - Locked LP but < $60K: -3 points (still safer than unlocked)
-    - 1-5 LP holders (uncertain lock status): -2 points (medium risk, ALLOWED)
-    - GoPlus "0" string: -2 points (treated as missing data, not actual 0 holders)
-  - **HARD BLOCKS (Instant Rejection)**:
-    - Freeze authority present: Creator can freeze all transfers (instant rug capability)
-    - CONFIRMED unlocked liquidity: lp_holder_count > 5 only (multiple holders = not locked)
-  - **CRITICAL FIX (Nov 12)**: GoPlus returns STRING "0" for missing/unavailable data in BOTH lp_holder_count AND lp_total_supply
-    - **Phase 1**: Fixed lp_holder_count "0" → treated as uncertain (-2) instead of confirmed unlocked (-999)
-    - **Phase 2**: Fixed lp_total_supply "0" → no penalty instead of "no liquidity" (-2)
-    - **Root Cause**: Three stacked -2 penalties (-6 total) made even renounced tokens fail the -3 threshold
-    - **Before Fix**: Uncertain lock (-2) + Low holders (-2) + "No liquidity" (-2) + Renounced (+2) = **-4** (fails -3 threshold)
-    - **After Fix**: Uncertain lock (-2) + Low holders (-2) + Renounced (+2) = **-2** (passes -3 threshold)
-    - **Production Impact**: Fixed 100% rejection bottleneck where 0 of 79 tokens passed security
-  - **Result**: Prevents confirmed rugs while allowing tokens with uncertain/missing lock data to pass based on other factors
 
 ## System Architecture
 
 ### Core Pipeline
 The system processes tokens through a multi-stage pipeline:
 - **Optimized Discovery**: Filtering based on market cap, liquidity, age, and volume.
-- **Market Validation & Security Verification**: Detecting bot manipulation and using GoPlus API for risk scoring.
+- **Market Validation & Security Verification**: Detecting bot manipulation and using GoPlus API for risk scoring, with smart fallback security for fresh tokens requiring DexScreener liquidity lock confirmation.
 - **Social Verification**: Analyzing Twitter trends and influencer engagement.
 - **Technical Chart Analysis (TA)**: Incorporating RSI, momentum, support/resistance, and entry timing.
 - **Expanded Conviction Scoring**: A 0-20 point system factoring entry timing and social trending.
@@ -94,19 +51,19 @@ The system processes tokens through a multi-stage pipeline:
 ### Data Storage & Tracking
 - **JSON-based Storage**: Token memory system for deduplication.
 - **Bulletproof Tracking System**: Five independent, thread-safe tracking methods.
-- **PostgreSQL**: Durable persistence for hourly statistics, Telegram audit logs, exit signals, and `position_contexts` table.
+- **PostgreSQL**: Durable persistence for hourly statistics, Telegram audit logs, exit signals, and `position_contexts` table. Automatic schema bootstrap ensures table creation on startup, including critical `MonitoringSession` table for exit AI.
 - **Advanced Duplicate Prevention**: Atomic pre-send locking and three-layer deduplication.
-- **Automatic Schema Bootstrap**: Ensures database tables are created on startup.
 - **Smart Exit AI Database Learning**: Continuously learns from every exit to improve timing, capturing 29 new columns in `exit_chart_patterns` table for detailed analysis and post-exit outcomes.
 
 ### Security & Risk Management
-- **Token Contract Analysis**: GoPlus API assigns security risk scores.
+- **Token Contract Analysis**: GoPlus API assigns security risk scores, including robust handling for malformed data and ensuring reliable scoring based on LP lock/freeze_authority/honeypot checks.
 - **Red Flag Filtering**: Rejects known scam patterns.
 - **Signal Security Monitor**: Validates signals against quality controls and conviction scoring, enforcing minimum AI confidence (60%).
 - **Post-Pump Detection**: Blocks tokens showing 4+ overextension signals.
-- **LP Lock Verification**: Enforces liquidity lock requirements.
-- **ATH Tracking & Anti-Dump System**: Tracks all-time high and triggers phased exits.
+- **LP Lock Verification**: Enforces liquidity lock requirements with graduated scoring and hard blocks for confirmed unlocked liquidity or freeze authority. Addresses GoPlus API nuances for "0" string values to prevent false rejections.
+- **ATH Tracking & Anti-Dump System**: Tracks all-time high and triggers phased exits, with a hard drawdown guard for forced exits >20% from ATH.
 - **Rug Pull Detection**: Real-time liquidity monitoring with 3-strike confirmation system.
+- **Duplicate Detection**: Address-only duplicate detection to prevent blocking tokens with same name but different addresses.
 
 ### Signal Generation
 - **V2 Conviction Scoring**: Additive system with measurable factors.
@@ -131,7 +88,7 @@ The system processes tokens through a multi-stage pipeline:
 ## External Dependencies
 
 ### Primary APIs
-- **DexScreener API**: Token discovery and real-time price data.
+- **DexScreener API**: Token discovery, real-time price data, and liquidity lock verification.
 - **TweetScout API**: Social media verification and engagement analysis.
 - **GoPlus API**: Token security analysis and risk assessment.
 - **Solana Tracker API**: Real-time token data and market validation.

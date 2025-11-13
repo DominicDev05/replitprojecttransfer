@@ -1,0 +1,128 @@
+2025-11-14 03:47:43.06
+5d7c9a28
+User
+2025-11-13 19:47:43,062 - telegram_universal_blocker - INFO - ⏭️ python-telegram-bot not installed, skipping
+2025-11-14 03:47:43.06
+5d7c9a28
+User
+2025-11-13 19:47:43,062 - telegram_universal_blocker - INFO - ================================================================================
+2025-11-14 03:47:43.06
+5d7c9a28
+User
+2025-11-13 19:47:43,062 - telegram_universal_blocker - INFO - 🚫 TELEGRAM UNIVERSAL BLOCKER ACTIVE
+2025-11-14 03:47:43.06
+5d7c9a28
+User
+2025-11-13 19:47:43,063 - telegram_universal_blocker - INFO - ================================================================================
+2025-11-14 03:47:43.06
+5d7c9a28
+User
+2025-11-13 19:47:43,063 - telegram_universal_blocker - INFO - ✅ Blocking old format reports with 'CONVERSION RATES' across ALL libraries
+2025-11-14 03:47:43.06
+5d7c9a28
+User
+2025-11-13 19:47:43,063 - telegram_universal_blocker - INFO - ✅ Trading channel (-1002949350483) protected from spam
+2025-11-14 03:47:43.06
+5d7c9a28
+User
+2025-11-13 19:47:43,063 - telegram_universal_blocker - INFO - ================================================================================
+2025-11-14 03:47:43.06
+5d7c9a28
+User
+2025-11-13 19:47:43,064 - telegram_network_guard - INFO - 🛡️ Installing Telegram Network Guard...
+2025-11-14 03:47:43.06
+5d7c9a28
+User
+2025-11-13 19:47:43,064 - telegram_network_guard - INFO - ✅ Telegram Network Guard installed successfully
+2025-11-14 03:47:43.06
+5d7c9a28
+User
+2025-11-13 19:47:43,064 - telegram_network_guard - INFO - 🚫 All unauthorized Telegram API calls will be blocked
+2025-11-14 03:47:43.06
+5d7c9a28
+User
+2025-11-13 19:47:43,064 - telegram_network_guard - INFO - ✅ Only unified_sender.py can send telegram messages
+2025-11-14 03:47:43.06
+5d7c9a28
+User
+2025-11-13 19:47:43,066 - telegram_interceptor - INFO - ✅ Telegram interceptor installed - will log ALL telegram sends
+2025-11-14 03:47:44.04
+5d7c9a28
+System
+initializing deployment without listening for application ports
+2025-11-14 03:47:45.00
+5d7c9a28
+User
+2025-11-13 19:47:45,002 - market_validator - INFO - Simple Market Validator initialized
+2025-11-14 03:47:45.20
+5d7c9a28
+User
+2025-11-13 19:47:45,205 - fixed_security_verification - INFO - 🔒 Fixed Security Verification System initialized
+2025-11-14 03:47:45.20
+5d7c9a28
+User
+2025-11-13 19:47:45,205 - fixed_security_verification - INFO - GoPlus API Key: Present
+2025-11-14 03:47:45.20
+5d7c9a28
+User
+2025-11-13 19:47:45,205 - fixed_security_verification - INFO - Security Thresholds: Min Score 7/10
+2025-11-14 03:47:47.56
+6acadba1
+System
+system: received signal terminated
+2025-11-14 03:47:47.58
+6acadba1
+System
+command finished with error [sh -c python start_bot.py]: signal: terminated
+2025-11-14 03:47:47.64
+6acadba1
+System
+main done, exiting
+2025-11-14 03:47:50.78
+5d7c9a28
+User
+2025-11-13 19:47:50,785 - super_ai - INFO - 📊 Loaded 1589 total historical signals
+2025-11-14 03:47:50.78
+5d7c9a28
+User
+2025-11-13 19:47:50,785 - super_ai - INFO - 🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE
+2025-11-14 03:47:50.78
+5d7c9a28
+User
+2025-11-13 19:47:50,785 - super_ai - INFO - 📚 Loaded 1589 historical patterns for analysis
+2025-11-14 03:47:53.06
+5d7c9a28
+User
+2025-11-13 19:47:53,064 - models - INFO - 💾 [DATABASE INIT] Database URL configured: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-14 03:47:53.06
+5d7c9a28
+User
+2025-11-13 19:47:53,064 - models - INFO - 💾 [DATABASE INIT] Database type: PostgreSQL (verified non-SQLite)
+2025-11-14 03:47:53.06
+5d7c9a28
+User
+2025-11-13 19:47:53,064 - models - INFO - 💾 [DATABASE INIT] Pool settings: recycle=300s, pre_ping=True
+2025-11-14 03:47:56.31
+5d7c9a28
+User
+2025-11-13 19:47:56,310 - unified_sender - INFO - 🔒 Atomic pre-send locking initialized
+2025-11-14 03:47:56.55
+5d7c9a28
+User
+2025-11-13 19:47:56,554 - unified_sender - INFO - ✅ HourlyMetricsDB initialized in UnifiedSender
+2025-11-14 03:47:56.56
+5d7c9a28
+User
+2025-11-13 19:47:56,564 - rejection_tracker - INFO - Rejection tracker initialized: rejection_data
+2025-11-14 03:47:56.95
+5d7c9a28
+User
+2025-11-13 19:47:56,953 - redis_rejection_cache - WARNING - ⚠️ Redis not installed - rejection cache disabled
+2025-11-14 03:47:56.95
+5d7c9a28
+User
+2025-11-13 19:47:56,953 - redis_rejection_cache - INFO - ✅ Fallback in-memory rejection cache enabled with PROGRESSIVE TIMEOUTS
+2025-11-14 03:47:57.42
+5d7c9a28
+User
+2025-11-13 19:47:57,425 - database_archiver - INFO - ✅ Database archiver enabled
