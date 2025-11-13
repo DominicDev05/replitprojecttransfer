@@ -187,6 +187,15 @@ class DexScreenerDataVerifier:
                     # Sort by liquidity and take the best pair
                     best_pair = max(solana_pairs, key=lambda x: float((x.get('liquidity') or {}).get('usd', 0)))
                     
+                    # 🔍 DEBUG: Log raw DexScreener response to understand structure
+                    import json
+                    logger.info(f"🔍 RAW DEXSCREENER RESPONSE for {token_address[:8]}...")
+                    logger.info(f"   Keys: {list(best_pair.keys())}")
+                    logger.info(f"   Liquidity structure: {json.dumps(best_pair.get('liquidity', {}), indent=2)}")
+                    logger.info(f"   Labels: {best_pair.get('labels', [])}")
+                    logger.info(f"   Boosts: {best_pair.get('boosts', {})}")
+                    logger.info(f"   Info: {json.dumps(best_pair.get('info', {}), indent=2)}")
+                    
                     # Extract accurate data including liquidity lock indicators
                     # 🔥 CRITICAL FIX: Use marketCap (actual) instead of fdv (theoretical max)
                     # marketCap = circulating supply * price (correct value)
