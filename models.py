@@ -317,6 +317,7 @@ class SignalHistory(db.Model):
     # Signal details
     signal_type = db.Column(db.String(50), nullable=False, index=True)  # BUY, LEARNING, TP_1, TP_2, TP_3, TP_4, SELL
     signal_timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)  # 🔥 ADDED: Missing column for queries
     
     # Signal metrics
     roi_at_signal = db.Column(db.Float)  # ROI when signal was sent
@@ -339,6 +340,67 @@ class SignalHistory(db.Model):
         # Unique constraint to prevent duplicate signals (database-level enforcement)
         db.UniqueConstraint('token_address', 'monitoring_session_id', 'signal_type', 
                           name='uq_token_session_signal'),
+    )
+
+class MonitoringSession(db.Model):
+    """
+    🔥 CRITICAL: Tracks active monitoring sessions for exit AI.
+    This table MUST exist for monitoring to work!
+    Each row represents an active position being monitored for exit signals.
+    """
+    __tablename__ = 'monitoring_sessions'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Session identification
+    monitoring_session_id = db.Column(db.String(64), unique=True, nullable=False, index=True)
+    
+    # Token details
+    token_address = db.Column(db.String(64), nullable=False, index=True)
+    token_name = db.Column(db.String(200), nullable=False)
+    token_symbol = db.Column(db.String(50))
+    
+    # Entry metrics
+    entry_price = db.Column(db.Float, nullable=False)
+    entry_market_cap = db.Column(db.Float)
+    entry_liquidity = db.Column(db.Float)
+    entry_timestamp = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    
+    # Signal details
+    signal_type = db.Column(db.String(50))  # SNIPER, EARLY_ENTRY, LEARNING
+    conviction_score = db.Column(db.Integer)
+    ai_confidence = db.Column(db.Float)
+    
+    # Monitoring state
+    monitoring_active = db.Column(db.Boolean, default=True, index=True)
+    tp_count = db.Column(db.Integer, default=0)  # Number of TP signals sent
+    
+    # Take-profit targets
+    tp1_target = db.Column(db.Float)
+    tp2_target = db.Column(db.Float)
+    tp3_target = db.Column(db.Float)
+    
+    # ATH tracking
+    all_time_high_price = db.Column(db.Float)
+    all_time_high_roi = db.Column(db.Float, default=0.0)
+    all_time_high_timestamp = db.Column(db.DateTime)
+    
+    # Heartbeat for zombie detection
+    last_heartbeat_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    
+    # Stop reason (when monitoring ends)
+    stop_reason = db.Column(db.String(50))  # SELL_SIGNAL, MAX_TAKE_PROFITS, TIME_EXPIRED, ERROR
+    stopped_at = db.Column(db.DateTime)
+    
+    # Timestamps
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    
+    # Indexes
+    __table_args__ = (
+        Index('idx_session_active', 'monitoring_active'),
+        Index('idx_session_heartbeat', 'last_heartbeat_at'),
+        Index('idx_token_active', 'token_address', 'monitoring_active'),
     )
 
 class DiscoveredToken(db.Model):

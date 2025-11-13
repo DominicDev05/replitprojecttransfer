@@ -151,6 +151,16 @@ async def main():
     # 🔥 CRITICAL FIX: Bootstrap database schema (create tables if missing)
     # This ensures discovered_tokens, signal_history, exit_signals tables exist
     try:
+        # 🔥 IMPORT ALL MODELS TO ENSURE TABLES ARE CREATED
+        # Import here to ensure they're loaded before db.create_all()
+        from models import (
+            MonitoringSession, SignalHistory, DiscoveredToken,
+            TokenRejection, ExitSignal, PositionContext, HourlyStatistics,
+            TelegramAuditLog, ProductionLog, TokenPerformance,
+            EntryChartPatterns, ExitChartPatterns
+        )
+        logger.info("✅ All database models imported")
+        
         # 🔥 ENHANCED LOGGING: Verify database connection and log details
         logger.info("💾 [DATABASE STARTUP] Verifying database connection...")
         
@@ -170,9 +180,10 @@ async def main():
         connection.close()
         logger.info("💾 [DATABASE STARTUP] Connection test PASSED ✅")
         
-        # Create/verify schema
+        # Create/verify schema - THIS WILL NOW CREATE monitoring_sessions TABLE!
         db.create_all()
         logger.info("✅ Database schema verified/created - all tables ready")
+        logger.info("🔥 CRITICAL: monitoring_sessions table created - exit AI can now work!")
         
         # 🔥 ENHANCED LOGGING: Verify critical tables exist
         inspector = db.inspect(db.engine)
