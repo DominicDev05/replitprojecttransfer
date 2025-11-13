@@ -185,10 +185,33 @@ class SecureTokenVerifier:
                 
                 logger.info(f"✅ Graduated scoring completed for {token_address[:8]}: risk_score={risk_score}, pass={pass_to_ai}")
                 
+                # 🔥 PRODUCTION LOGGING: Log security check to database
+                from production_logger import prod_log
+                prod_log.security_check(
+                    token_address=token_address,
+                    token_name=f"Token_{token_address[:8]}",
+                    security_score=risk_score,
+                    flags=scoring_details.get('risk_factors', []),
+                    passed=pass_to_ai,
+                    rejection_reason=None if pass_to_ai else scoring_details.get('block_reason', 'Risk score too low'),
+                    metrics=scoring_details
+                )
+                
             except Exception as e:
                 logger.error(f"🚨 GRADUATED SCORING CRASHED for {token_address[:8]}: {type(e).__name__}: {str(e)}")
                 logger.error(f"   GoPlus data keys: {list(goplus_data.keys())}")
                 logger.error(f"   Offending values: lp_holders={type(goplus_data.get('lp_holders'))}, buy_tax={type(goplus_data.get('buy_tax'))}")
+                
+                # 🔥 PRODUCTION LOGGING: Log the crash
+                from production_logger import prod_log
+                prod_log.error(
+                    'security_check_crash',
+                    f"Security scoring crashed: {type(e).__name__}",
+                    token_address=token_address,
+                    error=e,
+                    details={'goplus_keys': list(goplus_data.keys())}
+                )
+                
                 return await self._fallback_security_check(token_address, f"scoring_crash_{type(e).__name__}")
             
             # Convert to security_details format expected by callers
