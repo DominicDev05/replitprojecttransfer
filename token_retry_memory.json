@@ -1471,5 +1471,18 @@
         "reason": "5min volume spike 53.1x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "CTsw38asC6tevQjuHy6mhmrbmEhJD2dxbFCgvLB4WZ7S": {
+    "token_name": "FOMO.MEDIA\u2728",
+    "attempts": 1,
+    "last_attempt_time": 1763062763.5913627,
+    "first_attempt_time": 1763062763.5913627,
+    "last_rejection_reason": "Liquidity/MC ratio 0.2% too low (min 20%)",
+    "rejection_history": [
+      {
+        "time": 1763062763.5913627,
+        "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
+      }
+    ]
   }
 }
