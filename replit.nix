@@ -1,5 +1,8 @@
 {pkgs}: {
   deps = [
+    pkgs.tmux
+    pkgs.screen
+    pkgs.systemdMinimal
     pkgs.jq
     pkgs.libxcrypt
     pkgs.tk
