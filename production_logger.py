@@ -184,6 +184,144 @@ class ProductionLogger:
                 error=error,
                 details=details
             )
+    
+    # ========================================
+    # PIPELINE STAGE LOGGING (Architect-recommended structured logging)
+    # ========================================
+    
+    def pipeline_stage(self, stage, token_address, token_name, outcome, reason=None, metrics=None, execution_time_ms=None):
+        """
+        Log pipeline stage transitions with standardized format.
+        
+        Stages: DISCOVERY, VOLUME_FILTER, CHART_FILTER, MARKET_VALIDATION, SECURITY_CHECK, 
+                SOCIAL_VERIFICATION, AI_ANALYSIS, SIGNAL_GENERATION, MONITORING_START
+        
+        Outcomes: PASS, FAIL, SKIP, ERROR
+        """
+        details = {
+            'stage': stage,
+            'outcome': outcome,
+            'reason': reason or 'No reason provided'
+        }
+        if metrics:
+            details['metrics'] = metrics
+        
+        level = 'INFO' if outcome in ['PASS', 'SKIP'] else 'WARNING'
+        message = f"[{stage}] {outcome}: {token_name} - {reason or 'OK'}"
+        
+        self._log(level, f'pipeline_{stage.lower()}', message,
+                 token_address=token_address, token_name=token_name,
+                 details=details, execution_time_ms=execution_time_ms)
+    
+    def ai_decision(self, decision_type, token_address, token_name, confidence, signal_type=None, 
+                   reasoning=None, metrics=None, execution_time_ms=None):
+        """
+        Log AI decision (Entry AI or Exit AI) with full context.
+        
+        decision_type: ENTRY_AI, EXIT_AI, CONSENSUS_CHECK
+        """
+        details = {
+            'decision_type': decision_type,
+            'confidence': confidence,
+            'signal_type': signal_type,
+            'reasoning': reasoning
+        }
+        if metrics:
+            details['metrics'] = metrics
+        
+        message = f"[{decision_type}] {signal_type or 'Decision'} @ {confidence}% confidence: {token_name}"
+        
+        self.info(f'ai_{decision_type.lower()}', message,
+                 token_address=token_address, token_name=token_name,
+                 details=details, execution_time_ms=execution_time_ms)
+    
+    def exit_decision(self, action, token_address, token_name, roi, exit_score, hold_score, 
+                     reasoning=None, chart_analysis=None, execution_time_ms=None):
+        """
+        Log Exit AI decision with scoring breakdown.
+        
+        action: HOLD, SELL, TP_1, TP_2, TP_3, TP_4
+        """
+        details = {
+            'action': action,
+            'current_roi': roi,
+            'exit_score': exit_score,
+            'hold_score': hold_score,
+            'score_margin': exit_score - hold_score,
+            'reasoning': reasoning,
+            'chart_analysis': chart_analysis
+        }
+        
+        message = f"[EXIT AI] {action} @ {roi:+.1f}% ROI | Exit={exit_score:.2f} Hold={hold_score:.2f}: {token_name}"
+        
+        self.info('exit_ai_decision', message,
+                 token_address=token_address, token_name=token_name,
+                 details=details, execution_time_ms=execution_time_ms)
+    
+    def monitoring_lifecycle(self, lifecycle_event, session_id, token_address, token_name, 
+                           details=None, execution_time_ms=None):
+        """
+        Log monitoring lifecycle events with session tracking.
+        
+        lifecycle_event: SESSION_START, HEARTBEAT, ATH_UPDATE, SESSION_STOP
+        """
+        event_details = {
+            'lifecycle_event': lifecycle_event,
+            'session_id': session_id
+        }
+        if details:
+            event_details.update(details)
+        
+        message = f"[MONITORING] {lifecycle_event} - {token_name} (session: {session_id[:8]}...)"
+        
+        self.info(f'monitoring_{lifecycle_event.lower()}', message,
+                 token_address=token_address, token_name=token_name,
+                 details=event_details, execution_time_ms=execution_time_ms)
+    
+    def signal_bus(self, bus_event, token_address, token_name, signal_type, 
+                  outcome, reason=None, details=None):
+        """
+        Log signal bus operations (queue, dedupe, send, fallback).
+        
+        bus_event: QUEUE_INTAKE, DEDUPE_CHECK, TELEGRAM_SEND, DB_PERSIST, FALLBACK
+        outcome: SUCCESS, DUPLICATE, FAILED, SKIPPED
+        """
+        event_details = {
+            'bus_event': bus_event,
+            'signal_type': signal_type,
+            'outcome': outcome,
+            'reason': reason
+        }
+        if details:
+            event_details.update(details)
+        
+        message = f"[SIGNAL BUS] {bus_event} - {signal_type} for {token_name}: {outcome}"
+        
+        level = 'INFO' if outcome in ['SUCCESS', 'DUPLICATE', 'SKIPPED'] else 'WARNING'
+        self._log(level, f'signal_bus_{bus_event.lower()}', message,
+                 token_address=token_address, token_name=token_name,
+                 details=event_details)
+    
+    def security_check(self, token_address, token_name, security_score, flags, 
+                      passed, rejection_reason=None, metrics=None, execution_time_ms=None):
+        """
+        Log security verification results with structured scoring.
+        """
+        details = {
+            'security_score': security_score,
+            'flags': flags,
+            'passed': passed,
+            'rejection_reason': rejection_reason,
+            'metrics': metrics or {}
+        }
+        
+        outcome = "PASS" if passed else "FAIL"
+        message = f"[SECURITY] {outcome} - Score: {security_score} - {token_name}"
+        
+        level = 'INFO' if passed else 'WARNING'
+        self._log(level, 'security_check', message,
+                 token_address=token_address, token_name=token_name,
+                 details=details, execution_time_ms=execution_time_ms)
 
 
 # Global instance

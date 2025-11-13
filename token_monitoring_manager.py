@@ -421,6 +421,23 @@ class TokenMonitor:
         # No standalone monitoring stopped messages - status included in final sell/take-profit signals only
         
         logger.info(f"⏹️ Stopped monitoring {self.state.symbol}: {reason.value}")
+        
+        # 🔥 PRODUCTION LOGGING: Monitor session stop
+        from production_logger import prod_log
+        prod_log.monitoring_lifecycle(
+            lifecycle_event='SESSION_STOP',
+            session_id=self.state.monitoring_session_id,
+            token_address=self.state.address,
+            token_name=self.state.name,
+            details={
+                'symbol': self.state.symbol,
+                'stop_reason': reason.value,
+                'final_roi': self.state.current_roi_pct,
+                'max_roi': self.state.max_roi_pct,
+                'tp_count': self.state.take_profit_count,
+                'hours_held': (time.time() - self.state.entry_time) / 3600
+            }
+        )
     
     async def _monitor_loop(self):
         """Main monitoring loop with adaptive polling"""
@@ -1408,6 +1425,26 @@ class TokenMonitoringManager:
             await monitor.start_monitoring()
             
             logger.info(f"🎯 Started monitoring {symbol} with {len(take_profit_multipliers)} TP levels")
+            
+            # 🔥 PRODUCTION LOGGING: Monitor session start
+            from production_logger import prod_log
+            prod_log.monitoring_lifecycle(
+                lifecycle_event='SESSION_START',
+                session_id=session_id,
+                token_address=address,
+                token_name=name,
+                details={
+                    'symbol': symbol,
+                    'entry_price': entry_price,
+                    'entry_market_cap': entry_market_cap,
+                    'signal_type': signal_type,
+                    'conviction_score': conviction_score,
+                    'ai_confidence': ai_confidence,
+                    'tp_levels': len(final_multipliers),
+                    'tp_multipliers': final_multipliers
+                }
+            )
+            
             return True
             
         except Exception as e:
