@@ -1,0 +1,160 @@
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,126 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: The Audit Oracle (dexId: pumpfun-amm)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,126 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: JoinEmploymentEducationTraining (dexId: meteora-curve)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,126 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: @Lighter_xyz (dexId: meteora-curve)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,126 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: THE NAKED CRAB MAN (dexId: meteora-curve)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,126 - solana_tracker_discovery - INFO - 📊 PIPELINE FILTERING: TokenFilter will apply sweet spot criteria downstream
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,126 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: BOBO THE BEAR (dexId: pumpfun-amm)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,126 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: NVIDIA*Compute Network (no pump.fun dexId found)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,126 - solana_tracker_discovery - INFO - 🔍 Successfully discovered 11 tokens for pipeline processing
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,126 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: zOS (no pump.fun dexId found)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,126 - solana_tracker_discovery - INFO - 📈 Discovery Success: 11 tokens sent to filtering pipeline
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,127 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Dogecoin ($278369 MC)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,127 - solana_tracker_discovery - INFO - ✅ Age validated: Dogecoin (533.2 min old)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,127 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Play Solana COIN@ ($239375 MC)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,127 - solana_tracker_discovery - INFO - ✅ Age validated: U.S. Crypto Reserve Index (1175.3 min old)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,127 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: @Lighter_xyz ($345595 MC)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,127 - solana_tracker_discovery - INFO - ✅ Age validated: @Lighter_xyz (189.0 min old)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,127 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: U.S. Crypto Reserve Index ($389907 MC)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,127 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: wopill ($129975 MC)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,127 - solana_tracker_discovery - INFO - ✅ Age validated: Play Solana COIN@ (226.8 min old)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,128 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: JoinEmploymentEducationTraining ($125059 MC)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,128 - solana_tracker_discovery - INFO - ✅ Age validated: JoinEmploymentEducationTraining (187.1 min old)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,127 - solana_tracker_discovery - INFO - ✅ Age validated: wopill (208.9 min old)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,128 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Copium ($211419 MC)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,128 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: BOBO THE BEAR ($396066 MC)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,128 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: THE NAKED CRAB MAN ($109694 MC)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,128 - solana_tracker_discovery - INFO - ✅ Age validated: BOBO THE BEAR (1424.0 min old)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,128 - solana_tracker_discovery - INFO - ✅ Age validated: THE NAKED CRAB MAN (185.7 min old)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,128 - solana_tracker_discovery - INFO - ✅ Age validated: Copium (619.4 min old)
+2025-11-15 01:55:57.12
+c4671b87
+User
+2025-11-14 17:55:57,128 - solana_tracker_discovery - INFO - Age filtering: 11 → 11 tokens
+2025-11-15 01:55:57.13
+c4671b87
+User
+2025-11-14 17:55:57,132 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for @Lighter_xyz (attempt 2) - allowing retry
+2025-11-15 01:55:57.13
+c4671b87
+User
+2025-11-14 17:55:57,134 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: JoinEmploymentEducationTraining - Volume/MC: 0.0x, Liquidity/MC: 0.9%
+2025-11-15 01:55:57.13
+c4671b87
+User
+2025-11-14 17:55:57,134 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for JoinEmploymentEducationTraining (attempt 2) - allowing retry
+2025-11-15 01:55:57.13
+c4671b87
+User
+2025-11-14 17:55:57,135 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: THE NAKED CRAB MAN - Volume/MC: 0.0x, Liquidity/MC: 0.9%
+2025-11-15 01:55:57.13
+c4671b87
+User
+2025-11-14 17:55:57,135 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for THE NAKED CRAB MAN (attempt 2) - allowing retry
+2025-11-15 01:55:57.13
+c4671b87
+User
+2025-11-14 17:55:57,139 - solana_tracker_discovery - INFO - ✅ Added token to batch: wopill - Pipeline will handle security verification
+2025-11-15 01:55:57.13
+c4671b87
+User
+2025-11-14 17:55:57,139 - solana_tracker_discovery - INFO - ✅ Added token to batch: JoinEmploymentEducationTraining - Pipeline will handle security verification
+2025-11-15 01:55:57.14
+c4671b87
+User
+2025-11-14 17:55:57,139 - solana_tracker_discovery - INFO - API returned: 5 tokens
+
+2025-11-15 01:55:57.14
+c4671b87
+User
+2025-11-14 17:55:57,139 - solana_tracker_discovery - INFO - Normalized 5 tokens with valid data
+
+Collapse
+
+Wrap
+
+Colors
+
