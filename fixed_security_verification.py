@@ -144,9 +144,41 @@ class SecureTokenVerifier:
                 
                 return is_safe, details
             except Exception as e:
-                logger.error(f"❌ Pump.fun rug protection failed: {e}")
-                # Fall back to standard security check
-                logger.warning(f"⚠️ Falling back to standard security check for {token_address[:8]}...")
+                logger.error(f"❌ Pump.fun rug protection failed with exception: {e}")
+                
+                # 🔒 FAIL-CLOSED SECURITY: BLOCK token when rug protection fails
+                # Security > Uptime: Any failure in Pump.fun rug protection MUST block the token
+                logger.error(f"🚫 BLOCKING {token_address[:8]} - Pump.fun rug protection exception (fail-closed)")
+                
+                # Return standardized blocked result
+                blocked_details = {
+                    'token_address': token_address,
+                    'is_safe': False,
+                    'source': 'pumpfun_rug_protection_exception',
+                    'security_score': 0,
+                    'security_summary': f"Pump.fun Rug Protection EXCEPTION - BLOCKED",
+                    'risk_flags': [f"rug_protection_exception: {type(e).__name__}"],
+                    'block_reason': f"pumpfun_rug_protection_failed: {str(e)[:100]}",
+                    'exception': str(e),
+                    'fail_closed': True
+                }
+                
+                # Cache the blocked result
+                self._add_to_cache(token_address, blocked_details)
+                
+                # Log to production logger
+                from production_logger import prod_log
+                prod_log.security_check(
+                    token_address=token_address,
+                    token_name=f"Pump.fun_{token_address[:8]}",
+                    security_score=0,
+                    flags=[f"exception_{type(e).__name__}"],
+                    passed=False,
+                    rejection_reason=f"Pump.fun rug protection exception: {type(e).__name__}",
+                    metrics=blocked_details
+                )
+                
+                return False, blocked_details
         # END PUMP.FUN RUG PROTECTION
         
         try:
