@@ -100,6 +100,9 @@ class TrackingState:
     worst_drawdown_pct: float = 0.0  # Track worst drawdown from entry for learning classification
     last_ai_decision_time: float = 0  # Track last AI exit decision to avoid spam
     
+    # Monitoring control flags
+    _should_stop_monitoring: bool = False  # Private flag to force stop monitoring loop
+    
     # Stop tracking
     stop_reason: Optional[StopReason] = None
     stop_time: Optional[float] = None
@@ -213,7 +216,10 @@ class TrackingState:
     
     @property
     def should_stop_monitoring(self) -> bool:
-        """Check if monitoring should stop based on rules"""
+        """Check if monitoring should stop based on rules or manual flag"""
+        # Check manual stop flag first
+        if self._should_stop_monitoring:
+            return True
         if self.status == MonitoringStatus.STOPPED:
             return True
         if self.is_expired:
@@ -225,6 +231,16 @@ class TrackingState:
         if self.stop_reason is not None:
             return True
         return False
+    
+    @should_stop_monitoring.setter
+    def should_stop_monitoring(self, value: bool):
+        """Allow manual override of monitoring stop flag"""
+        self._should_stop_monitoring = value
+    
+    @property
+    def take_profit_count(self) -> int:
+        """Alias for tp_signals_count for backward compatibility"""
+        return self.tp_signals_count
     
     def update_price(self, new_price: float) -> bool:
         """Update current price and track maximum. Returns True if max updated."""
