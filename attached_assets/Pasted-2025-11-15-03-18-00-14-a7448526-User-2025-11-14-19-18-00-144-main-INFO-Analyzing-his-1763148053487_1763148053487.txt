@@ -1,0 +1,120 @@
+2025-11-15 03:18:00.14
+a7448526
+User
+2025-11-14 19:18:00,144 - __main__ - INFO - 🧠 Analyzing historical patterns for Copium
+2025-11-15 03:18:00.17
+a7448526
+User
+2025-11-14 19:18:00,176 - historical_memory - INFO - 🧠 Historical Memory System initialized
+2025-11-15 03:18:00.17
+a7448526
+User
+2025-11-14 19:18:00,176 - historical_memory - INFO - ✅ Historical database initialized
+2025-11-15 03:18:00.17
+a7448526
+User
+2025-11-14 19:18:00,178 - historical_memory - INFO - 🔍 Found 5 similar tokens (best match: 49.2%)
+2025-11-15 03:18:00.17
+a7448526
+User
+2025-11-14 19:18:00,179 - __main__ - INFO - 🔍 Historical analysis: 0.0% success rate, 48.5% confidence → avoid
+2025-11-15 03:18:00.17
+a7448526
+User
+2025-11-14 19:18:00,179 - historical_memory - INFO - 📊 Historical Analysis: 0.0% success, 48.5% confidence, 5 matches → avoid
+2025-11-15 03:18:00.18
+a7448526
+User
+2025-11-14 19:18:00,179 - super_ai - INFO - 🧠 SUPER AI analyzing: Copium
+2025-11-15 03:18:00.18
+a7448526
+User
+2025-11-14 19:18:00,182 - super_ai - INFO - 📊 PATTERN MATCH: Found 274 similar tokens
+2025-11-15 03:18:00.18
+a7448526
+User
+2025-11-14 19:18:00,182 - super_ai - INFO - Win Rate: 28.8% (79 wins, 195 losses)
+2025-11-15 03:18:00.18
+a7448526
+User
+2025-11-14 19:18:00,182 - super_ai - INFO - Target: MC=$232,121, Social=85
+2025-11-15 03:18:00.18
+a7448526
+User
+2025-11-14 19:18:00,183 - super_ai - INFO - Category: DATA_COLLECTION
+2025-11-15 03:18:00.18
+a7448526
+User
+2025-11-14 19:18:00,183 - __main__ - INFO - 🤖 SUPER AI DECISION: Copium → LEARNING (58.0%)
+2025-11-15 03:18:00.18
+a7448526
+User
+2025-11-14 19:18:00,183 - super_ai - INFO - Factors: +20% (viral social activity), -10% (similar patterns failed 29%), -10% (minor security concerns)...
+2025-11-15 03:18:00.18
+a7448526
+User
+2025-11-14 19:18:00,183 - __main__ - INFO - Category: DATA_COLLECTION
+2025-11-15 03:18:00.18
+a7448526
+User
+2025-11-14 19:18:00,183 - super_ai - INFO - 🎯 SUPER AI DECISION: Copium → LEARNING (58.0%)
+2025-11-15 03:18:00.18
+a7448526
+User
+2025-11-14 19:18:00,183 - __main__ - INFO - Reasoning: 📚 APPROVED FOR DATA LEARNING (58% confidence)
+2025-11-15 03:18:00.18
+a7448526
+User
+• Has measurable soc...
+2025-11-15 03:18:00.18
+a7448526
+User
+• Passes basic security checks (not a rug pull)
+2025-11-15 03:18:00.18
+a7448526
+User
+**Why collecting data on Copium:**
+2025-11-15 03:18:00.61
+a7448526
+User
+2025-11-14 19:18:00,610 - __main__ - INFO - 📚 LEARNING SIGNAL: Copium - Approved for data collection
+2025-11-15 03:18:00.61
+a7448526
+User
+2025-11-14 19:18:00,611 - __main__ - INFO - 🎯 LEARNING SIGNAL: Copium | LEARNING Mode | Confidence: 58.0%
+2025-11-15 03:18:00.61
+a7448526
+User
+2025-11-14 19:18:00,610 - __main__ - INFO - 🎯 SIGNAL APPROVED: Copium | LEARNING | Confidence: 58.0%
+2025-11-15 03:18:01.42
+a7448526
+User
+2025-11-14 19:18:01,420 - utils.discovery_deduplicator - INFO - ✅ Marked token COPIUM (CUc1tBi1...) as discovered at MC $232,121
+2025-11-15 03:18:01.76
+a7448526
+User
+2025-11-14 19:18:01,761 - __main__ - INFO - ✅ FIRST TIME DISCOVERY: Copium - Entry MC $232,121
+2025-11-15 03:18:02.44
+a7448526
+User
+2025-11-14 19:18:02,444 - __main__ - INFO - ✅ PROCEEDING TO SIGNAL: Copium - No duplicate blocking
+2025-11-15 03:18:02.45
+a7448526
+User
+2025-11-14 19:18:02,450 - pipeline_metrics_logger - INFO - 📊 Pipeline Metrics Logger initialized
+2025-11-15 03:18:02.47
+a7448526
+User
+2025-11-14 19:18:02,477 - pipeline_metrics_logger - INFO - 📊 AI decision logged: Copium - DATA_COLLECTION (58.0% confidence)
+2025-11-15 03:18:02.48
+a7448526
+User
+2025-11-14 19:18:02,487 - historical_memory - INFO - 💾 Stored token profile: Copium (232121 MC, unknown)
+2025-11-15 03:18:02.48
+a7448526
+User
+2025-11-14 19:18:02,487 - __main__ - INFO - 💾 Stored in historical memory: Copium
+2025-11-15 03:18:02.50
+a7448526
+User
+2025-11-14 19:18:02,507 - outcome_tracker - INFO - 📊 Outcome Tracker initialized

@@ -1,0 +1,159 @@
+2025-11-15 03:21:15.58
+a7448526
+User
+2025-11-14 19:21:15,584 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-11-15 03:21:15.58
+a7448526
+User
+2025-11-14 19:21:15,583 - dexscreener_data_verifier - INFO - Using cached DexScreener data for 9GuqvJbdtSrK6JNHKTvi742T75ShGv1R1ieTmEutpump
+2025-11-15 03:21:15.58
+a7448526
+User
+2025-11-14 19:21:15,583 - dexscreener_data_verifier - INFO - ✅ Data corrected for konekt.market using DexScreener
+2025-11-15 03:21:15.58
+a7448526
+User
+2025-11-14 19:21:15,584 - __main__ - INFO - 📊 CHART ANALYSIS: konekt.market - bullish trend (score: 3, stage: growth)
+2025-11-15 03:21:15.58
+a7448526
+User
+2025-11-14 19:21:15,583 - __main__ - INFO - ✅ Data corrected by DexScreener for konekt.market
+2025-11-15 03:21:15.58
+a7448526
+User
+2025-11-14 19:21:15,584 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), growth stage, bullish: True
+2025-11-15 03:21:15.58
+a7448526
+User
+2025-11-14 19:21:15,582 - __main__ - INFO - 💾 Saved konekt.market (9GuqvJbd...) to memory to prevent reprocessing
+2025-11-15 03:21:15.58
+a7448526
+User
+2025-11-14 19:21:15,583 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $266,846 for konekt.market (missing data)
+2025-11-15 03:21:15.58
+a7448526
+User
+2025-11-14 19:21:15,583 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $6,126 for konekt.market (missing data)
+2025-11-15 03:21:15.58
+a7448526
+User
+2025-11-14 19:21:15,583 - __main__ - INFO - 📈 Analyzing chart trends for konekt.market
+2025-11-15 03:21:15.58
+a7448526
+User
+2025-11-14 19:21:15,583 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for konekt.market (missing data)
+2025-11-15 03:21:15.58
+a7448526
+User
+2025-11-14 19:21:15,584 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-15 03:21:15.58
+a7448526
+User
+2025-11-14 19:21:15,583 - chart_analyzer - INFO - 🔍 Starting chart analysis for 9GuqvJbdtSrK6JNHKTvi742T75ShGv1R1ieTmEutpump
+2025-11-15 03:21:15.58
+a7448526
+User
+2025-11-14 19:21:15,585 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] konekt.market (young, 3.8h): Volume ratio 2.34x, threshold 35.0x, all checks passed
+2025-11-15 03:21:15.82
+a7448526
+User
+2025-11-14 19:21:15,826 - __main__ - INFO - 🔍 Real-time market validation for konekt.market
+2025-11-15 03:21:15.85
+a7448526
+User
+2025-11-14 19:21:15,858 - market_validator - INFO - ✅ Market validation PASSED for 9GuqvJbdtSrK6JNHKTvi742T75ShGv1R1ieTmEutpump
+2025-11-15 03:21:15.85
+a7448526
+User
+2025-11-14 19:21:15,859 - __main__ - INFO - Layer 1: GoPlus API (mint/freeze authority, honeypot)
+2025-11-15 03:21:15.85
+a7448526
+User
+2025-11-14 19:21:15,859 - __main__ - INFO - ✅ Market cap validation PASSED: $112,875.00
+2025-11-15 03:21:16.69
+a7448526
+User
+2025-11-14 19:21:16,694 - social_verification - INFO - 🐦 Analyzing social activity for konekt.market (konekt)
+2025-11-15 03:21:16.69
+a7448526
+User
+2025-11-14 19:21:16,694 - __main__ - INFO - ✅ Chart analysis complete: bullish trend, unknown pattern
+2025-11-15 03:21:16.69
+a7448526
+User
+2025-11-14 19:21:16,694 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-11-15 03:21:16.69
+a7448526
+User
+2025-11-14 19:21:16,695 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='konektmarket'
+2025-11-15 03:21:20.02
+a7448526
+User
+2025-11-14 19:21:20,029 - utils.discovery_deduplicator - INFO - 🔄 Token 9GuqvJbd... already discovered 2 times (first: 2025-11-14 19:18:09.637219)
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,090 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED: konekt.market (9GuqvJbd...)
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,091 - __main__ - WARNING - Was signaled: False (None)
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,091 - __main__ - WARNING - 🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,091 - __main__ - WARNING - First discovered: 2025-11-14 19:18:09.637219
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,091 - __main__ - WARNING - Monitoring started: False
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,091 - __main__ - WARNING - Discovery count: 2
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,093 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,094 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,094 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,094 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,094 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,093 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,094 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,094 - monitoring_hooks - INFO - 🚨 Security violations: 0
+
+2025-11-15 03:21:20.09
+a7448526
+User
+2025-11-14 19:21:20,094 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+
+Collapse
+
+Wrap
+
+Colors

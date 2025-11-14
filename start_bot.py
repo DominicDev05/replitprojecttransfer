@@ -560,6 +560,58 @@ async def main():
 
                             # Track security pass for hourly metrics
                             berlin_scheduler.log_security_passed()
+                            
+                            # 🛡️ DISCOVERY PIPELINE DEDUPLICATION (MOVED AFTER SECURITY)
+                            # CRITICAL: Now runs AFTER security verification, ensuring ALL tokens get security checked
+                            # Prevents duplicate monitoring sessions while guaranteeing security validation
+                            from utils.discovery_deduplicator import check_token_already_discovered, mark_token_discovered
+                            
+                            already_discovered, discovery_info = check_token_already_discovered(token_address)
+                            
+                            if already_discovered and discovery_info:
+                                logger.warning(f"🚫 DUPLICATE TOKEN BLOCKED (after security): {token_name} ({token_address[:8]}...)")
+                                logger.warning(f"   First discovered: {discovery_info.get('first_discovered_at', 'Unknown')}")
+                                logger.warning(f"   Discovery count: {discovery_info.get('discovery_count', 0)}")
+                                logger.warning(f"   Was signaled: {discovery_info.get('was_signaled', False)} ({discovery_info.get('signal_type', 'N/A')})")
+                                logger.warning(f"   Monitoring started: {discovery_info.get('monitoring_started', False)}")
+                                logger.warning(f"   ✅ Security verified, but blocking duplicate to prevent confused ROI calculations")
+                                
+                                rejection_tracker.log_rejection(token_data, "DUPLICATE_DISCOVERY",
+                                    f"Token already discovered {discovery_info.get('discovery_count', 1)} times (passed security)")
+                                continue
+                            
+                            # Mark token as discovered with entry metrics (for first-time discoveries)
+                            mark_success = mark_token_discovered(
+                                token_address=token_address,
+                                token_name=token_name,
+                                token_symbol=token_data.get('symbol', token_name),
+                                entry_price=token_data.get('price', 0),
+                                entry_market_cap=token_data.get('market_cap', 0),
+                                entry_liquidity=token_data.get('liquidity', 0)
+                            )
+                            
+                            if mark_success:
+                                logger.info(f"✅ FIRST TIME DISCOVERY: {token_name} - Entry MC ${token_data.get('market_cap', 0):,.0f}")
+                                prod_log.token_discovered(
+                                    token_address=token_address,
+                                    token_name=token_name,
+                                    market_cap=token_data.get('market_cap', 0),
+                                    liquidity=token_data.get('liquidity', 0)
+                                )
+                                prod_log.database_write(
+                                    operation='mark_discovered',
+                                    token_address=token_address,
+                                    success=True,
+                                    details={'entry_price': token_data.get('price', 0), 'entry_mc': token_data.get('market_cap', 0)}
+                                )
+                            else:
+                                logger.warning(f"⚠️ Failed to mark {token_name} as discovered (continuing anyway)")
+                                prod_log.database_write(
+                                    operation='mark_discovered',
+                                    token_address=token_address,
+                                    success=False,
+                                    details={'token_name': token_name}
+                                )
 
                         except Exception as e:
                             logger.error(f"❌ Security verification error for {token_name}: {e}")
@@ -711,61 +763,10 @@ async def main():
 
                                 token_address = token_data.get('address', '')
 
-                                # 🛡️ CRITICAL: DISCOVERY PIPELINE DEDUPLICATION (FIRST LINE OF DEFENSE)
-                                # Prevents the same token from entering pipeline multiple times
-                                # This stops duplicate monitoring sessions before they start
-                                from utils.discovery_deduplicator import check_token_already_discovered, mark_token_discovered
-
-                                already_discovered, discovery_info = check_token_already_discovered(token_address)
-
-                                if already_discovered and discovery_info:
-                                    logger.warning(f"🚫 DUPLICATE TOKEN BLOCKED: {token_name} ({token_address[:8]}...)")
-                                    logger.warning(f"   First discovered: {discovery_info.get('first_discovered_at', 'Unknown')}")
-                                    logger.warning(f"   Discovery count: {discovery_info.get('discovery_count', 0)}")
-                                    logger.warning(f"   Was signaled: {discovery_info.get('was_signaled', False)} ({discovery_info.get('signal_type', 'N/A')})")
-                                    logger.warning(f"   Monitoring started: {discovery_info.get('monitoring_started', False)}")
-                                    logger.warning(f"   🎯 BLOCKING: Prevents duplicate monitoring sessions and confused ROI calculations")
-
-                                    # Log rejection for analytics
-                                    rejection_tracker.log_rejection(token_data, "DUPLICATE_DISCOVERY", 
-                                        f"Token already discovered {discovery_info.get('discovery_count', 1)} times")
-                                    continue
-
-                                # Mark token as discovered with entry metrics (for ROI calculations)
-                                mark_success = mark_token_discovered(
-                                    token_address=token_address,
-                                    token_name=token_name,
-                                    token_symbol=token_data.get('symbol', token_name),
-                                    entry_price=token_data.get('price', 0),
-                                    entry_market_cap=token_data.get('market_cap', 0),
-                                    entry_liquidity=token_data.get('liquidity', 0)
-                                )
-
-                                if mark_success:
-                                    logger.info(f"✅ FIRST TIME DISCOVERY: {token_name} - Entry MC ${token_data.get('market_cap', 0):,.0f}")
-                                    prod_log.token_discovered(
-                                        token_address=token_address,
-                                        token_name=token_name,
-                                        market_cap=token_data.get('market_cap', 0),
-                                        liquidity=token_data.get('liquidity', 0)
-                                    )
-                                    prod_log.database_write(
-                                        operation='mark_discovered',
-                                        token_address=token_address,
-                                        success=True,
-                                        details={'entry_price': token_data.get('price', 0), 'entry_mc': token_data.get('market_cap', 0)}
-                                    )
-                                else:
-                                    logger.warning(f"⚠️ Failed to mark {token_name} as discovered (continuing anyway)")
-                                    prod_log.database_write(
-                                        operation='mark_discovered',
-                                        token_address=token_address,
-                                        success=False,
-                                        details={'token_name': token_name}
-                                    )
-
-                                logger.info(f"✅ PROCEEDING TO SIGNAL: {token_name} - No duplicate blocking")
-
+                                # NOTE: Discovery deduplication was moved to AFTER security verification (line 567)
+                                # This ensures ALL tokens get security checked, even duplicates
+                                # Duplicates are blocked early to save social/AI processing costs
+                                
                                 # 📊 ADD SUPER AI DATA TO TOKEN for tracking and Telegram
                                 token_data['ai_confidence'] = final_confidence
                                 token_data['ai_reasoning'] = ai_reasoning
