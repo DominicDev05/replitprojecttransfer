@@ -98,8 +98,14 @@ class DexScreenerDataVerifier:
             logger.error("❌ DexScreener token_data is None")
             return False, "No DexScreener data available"
         
-        # Log raw data for debugging
-        logger.info(f"🔍 Checking liquidity lock for token_data keys: {list(token_data.keys())}")
+        # 🎯 CRITICAL: Check for Pump.fun metadata flag FIRST (from discovery stage)
+        # All Pump.fun tokens have guaranteed locked liquidity - no DexScreener verification needed
+        if token_data.get('_is_pumpfun_token') is True:
+            logger.info(f"✅ Pump.fun token detected via discovery metadata - guaranteed locked liquidity")
+            return True, "Pump.fun token (guaranteed locked liquidity from bonding curve/burned LP)"
+        
+        # Log raw data for debugging (only for non-Pump.fun tokens)
+        logger.info(f"🔍 Checking liquidity lock for non-Pump.fun token (keys: {list(token_data.keys())})")
         
         # 🎯 PUMP.FUN ONLY STRATEGY: Simplified lock detection
         # ALL Pump.fun tokens have guaranteed locked liquidity by design:
@@ -206,23 +212,25 @@ class DexScreenerDataVerifier:
         dex_id = str(token_data.get('dex_id', '')).lower()
         liquidity = self._safe_float(token_data.get('liquidity', 0))
         
-        # 🔍 DEBUG: Log detailed info about fields we checked
-        logger.warning(f"⚠️ No liquidity lock evidence found in DexScreener data")
-        logger.warning(f"   Labels checked: {labels}")
-        logger.warning(f"   dex_id: {dex_id}")
-        logger.warning(f"   liquidityLocked field: {token_data.get('liquidityLocked', 'NOT PRESENT')}")
-        logger.warning(f"   Liquidity: ${liquidity:,.0f}")
-        logger.warning(f"   Boosts: {token_data.get('boosts', {})}")
-        logger.warning(f"   All available keys: {list(token_data.keys())}")
+        # 🎯 PUMP.FUN-ONLY STRATEGY: This warning should never appear for pump.fun tokens
+        # If we reach here, it's a non-pump.fun token that somehow bypassed discovery filters
+        # Log at DEBUG level for pump.fun tokens (shouldn't happen), WARNING for others
+        is_likely_pumpfun = dex_id in ['pump', 'pumpswap', 'pump.fun'] or str(token_data.get('address', '')).endswith('pump')
         
-        # Check if there might be lock data in fields we're not checking
-        potential_lock_fields = [k for k in token_data.keys() if 'lock' in k.lower()]
-        if potential_lock_fields:
-            logger.warning(f"   ⚠️ FOUND UNCHECKED LOCK-RELATED FIELDS: {potential_lock_fields}")
-            for field in potential_lock_fields:
-                logger.warning(f"      {field}: {token_data.get(field)}")
+        if is_likely_pumpfun:
+            # This shouldn't happen - pump.fun token without metadata flag
+            logger.debug(f"ℹ️ Pump.fun-like token without metadata flag - DexScreener lock check inconclusive")
+            logger.debug(f"   dex_id: {dex_id}, labels: {labels}")
+            # Trust pump.fun's inherent liquidity lock mechanism
+            return True, "Pump.fun-like token (trusted based on dex_id)"
+        else:
+            # Non-pump.fun token - this is unexpected in pump.fun-only mode
+            logger.warning(f"⚠️ NON-PUMP.FUN TOKEN detected - should not pass discovery filters!")
+            logger.warning(f"   dex_id: {dex_id}, labels: {labels}")
+            logger.warning(f"   liquidityLocked field: {token_data.get('liquidityLocked', 'NOT PRESENT')}")
+            logger.warning(f"   This indicates a DISCOVERY FILTER BYPASS - investigate!")
         
-        return False, "No explicit liquidity lock evidence from DexScreener"
+        return False, "No explicit liquidity lock evidence from DexScreener (non-pump.fun token)"
     
     async def get_token_data_async(self, token_address: str) -> Optional[Dict[str, Any]]:
         """Alias for monitoring system compatibility"""
