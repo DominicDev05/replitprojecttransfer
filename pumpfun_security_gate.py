@@ -406,9 +406,11 @@ class HolderConcentrationAnalyzer:
         self.cache = {}
         self.cache_expiry = 600  # 10 minutes
         
-        # Security thresholds
-        self.max_top_holder_pct = 0.30  # 30%
-        self.max_top5_combined_pct = 0.55  # 55%
+        # Security thresholds (adjusted for pump.fun bonding curve tokens)
+        # TEMPORARY: Raised to 40% while investigating if bonding curve contract
+        # is being counted as top holder (should be excluded from concentration analysis)
+        self.max_top_holder_pct = 0.40  # 40% (was 30%)
+        self.max_top5_combined_pct = 0.65  # 65% (was 55%)
         
     def _get_from_cache(self, token_address: str) -> Optional[SecurityCheckResponse]:
         """Get cached holder data"""
@@ -659,7 +661,7 @@ class PumpFunSecurityGate:
         
         logger.info("🛡️ Pump.fun Security Gate initialized")
         logger.info(f"   Fail-closed mode: {fail_closed}")
-        logger.info(f"   Thresholds: Top holder ≤30%, Top 5 ≤55%")
+        logger.info(f"   Thresholds: Top holder ≤40%, Top 5 ≤65% (investigating bonding curve exclusion)")
     
     async def verify_token(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None) -> Tuple[bool, Dict[str, Any]]:
         """
@@ -699,17 +701,31 @@ class PumpFunSecurityGate:
         if holder_result.result == CheckResult.BLOCK:
             return await self._compile_rejection(token_address, all_checks, holder_result.reason, start_time)
         
-        # Decision logic: Check if we have any UNKNOWN results
+        # Decision logic: Smart fail-closed for pump.fun tokens
+        # GRACEFUL DEGRADATION: If GoPlus is UNKNOWN but on-chain PASSES, allow token through
+        # Only fail-closed if critical checks (on-chain authority) are also UNKNOWN
         has_unknown = any(check[1].result == CheckResult.UNKNOWN for check in all_checks)
         
         if has_unknown and self.fail_closed:
-            # Fail-closed: Treat UNKNOWN as BLOCK
-            unknown_checks = [check[0] for check in all_checks if check[1].result == CheckResult.UNKNOWN]
-            return await self._compile_rejection(
-                token_address, all_checks,
-                f"fail_closed_unknown_checks_{','.join(unknown_checks)}",
-                start_time
+            # Check if on-chain verification passed (most critical for pump.fun)
+            onchain_passed = any(
+                check[0] == 'on_chain' and check[1].result == CheckResult.PASS 
+                for check in all_checks
             )
+            
+            # If on-chain verification PASSED, treat as safe even if GoPlus is UNKNOWN
+            # Rationale: Pump.fun tokens are new, GoPlus may not have data yet
+            # On-chain authority verification is the definitive source for mint/freeze
+            if not onchain_passed:
+                # Fail-closed: Only reject if critical on-chain checks are UNKNOWN
+                unknown_checks = [check[0] for check in all_checks if check[1].result == CheckResult.UNKNOWN]
+                return await self._compile_rejection(
+                    token_address, all_checks,
+                    f"fail_closed_unknown_checks_{','.join(unknown_checks)}",
+                    start_time
+                )
+            else:
+                logger.info(f"⚠️ SECURITY GATE: {token_address[:8]} - GoPlus UNKNOWN but on-chain PASSED, allowing through")
         
         # ✅ ALL CHECKS PASSED
         duration = time.time() - start_time

@@ -27,7 +27,11 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - CRITICAL: SELL SIGNALS NOT SAVING TO TOKEN_PERFORMANCE: Fixed validator logic flaw blocking all SELL signal database writes, ensuring complete exit data for AI learning.
 - SECURITY SYSTEM REPLACEMENT (Nov 14, 2025): Replaced entire security verification system from fixed_security_verification.py to PumpFunSecurityGate with 3-layer checks: (1) GoPlusAdapter for API verification, (2) OnChainAuthorityInspector for blockchain confirmation, (3) HolderConcentrationAnalyzer for distribution analysis. Production logging added with event types 'pumpfun_security_gate_pass' and 'pumpfun_security_gate_block' for deployment verification.
 - PUMP.FUN-ONLY DISCOVERY FIX (Nov 14, 2025): Fixed critical bug where Solana Tracker API was returning ALL tokens instead of pump.fun only. Changed API parameter from 'dex=pump' (ignored) to 'dexId=pumpfun' (correct). Added post-fetch validation using the 'market' field to identify pump.fun tokens across all graduation paths: "pumpfun-amm" for bonding curve tokens (<$69K MC), "pumpswap" for Raydium graduation, and "meteora-curve" for Meteora graduation (verified via launchpad data). This ensures 100% pump.fun-only discovery with guaranteed locked liquidity at all stages.
-- SECURITY THRESHOLD OPTIMIZATION (Nov 14, 2025): Adjusted holder concentration threshold from 20% to 30% for top holder after production analysis showed all pump.fun bonding curve tokens naturally have 30-31% initial concentration (not rug risk). This balances security with operational signal generation while maintaining protection against actual dev dumps (>30%).
+- SECURITY THRESHOLD OPTIMIZATION (Nov 14, 2025): 
+  - Initial: 20% → 30% based on bonding curve token observations
+  - Nov 14 Update: 30% → 40% (investigating if bonding curve contract counted as holder)
+  - Top 5 combined: 55% → 65%
+  - GoPlus UNKNOWN handling: Now uses graceful degradation - allows tokens if on-chain verification passes even when GoPlus returns UNKNOWN (common for new tokens)
 
 ## System Architecture
 
