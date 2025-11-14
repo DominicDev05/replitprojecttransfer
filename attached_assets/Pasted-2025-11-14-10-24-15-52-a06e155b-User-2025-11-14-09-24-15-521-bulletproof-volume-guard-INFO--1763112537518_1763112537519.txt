@@ -1,0 +1,250 @@
+2025-11-14 10:24:15.52
+a06e155b
+User
+2025-11-14 09:24:15,521 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] pacifier coin (very_young, 0.1h): Volume ratio 0.42x, threshold 45.0x, all checks passed
+2025-11-14 10:24:15.52
+a06e155b
+User
+2025-11-14 09:24:15,521 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: pacifier coin - Vol/MC: 0.4x, Liquidity: 23.0%
+2025-11-14 10:24:15.52
+a06e155b
+User
+2025-11-14 09:24:15,522 - __main__ - INFO - 🔍 Real-time market validation for pacifier coin
+2025-11-14 10:24:15.58
+a06e155b
+User
+2025-11-14 09:24:15,586 - market_validator - INFO - ✅ Market validation PASSED for 2SbWdzrci5oERd4C1DUuk1c5xXkeiK6JejMvFkM4xFzv
+2025-11-14 10:24:15.58
+a06e155b
+User
+2025-11-14 09:24:15,586 - market_validator - INFO - 💰 Market Cap: $196,906.00
+2025-11-14 10:24:15.58
+a06e155b
+User
+2025-11-14 09:24:15,586 - market_validator - INFO - 💧 Liquidity: $44,039.14
+2025-11-14 10:24:15.58
+a06e155b
+User
+2025-11-14 09:24:15,586 - __main__ - INFO - ✅ Market cap validation PASSED: $196,906.00
+2025-11-14 10:24:15.58
+a06e155b
+User
+2025-11-14 09:24:15,586 - __main__ - INFO - 🔒 Running comprehensive security verification for pacifier coin
+2025-11-14 10:24:15.58
+a06e155b
+User
+2025-11-14 09:24:15,586 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for 2SbWdzrc...
+2025-11-14 10:24:15.89
+a06e155b
+User
+2025-11-14 09:24:15,896 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for 2SbWdzrc...
+2025-11-14 10:24:15.89
+a06e155b
+User
+2025-11-14 09:24:15,896 - fixed_security_verification - WARNING - ⚠️ GoPlus has no data for 2SbWdzrc (likely very fresh token)
+2025-11-14 10:24:15.89
+a06e155b
+User
+2025-11-14 09:24:15,896 - fixed_security_verification - INFO - 🔍 Verifying fresh token 2SbWdzrc via DexScreener...
+2025-11-14 10:24:15.89
+a06e155b
+User
+2025-11-14 09:24:15,896 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 10:24:15.89
+a06e155b
+User
+2025-11-14 09:24:15,896 - dexscreener_data_verifier - WARNING - ⚠️ No liquidity lock evidence found in DexScreener data
+2025-11-14 10:24:15.89
+a06e155b
+User
+2025-11-14 09:24:15,897 - dexscreener_data_verifier - WARNING - Labels: []
+2025-11-14 10:24:15.89
+a06e155b
+User
+2025-11-14 09:24:15,897 - dexscreener_data_verifier - WARNING - dex_id:
+2025-11-14 10:24:15.89
+a06e155b
+User
+2025-11-14 09:24:15,897 - dexscreener_data_verifier - WARNING - liquidityLocked: NOT PRESENT
+2025-11-14 10:24:15.89
+a06e155b
+User
+2025-11-14 09:24:15,897 - fixed_security_verification - ERROR - 🚨 Fresh token 2SbWdzrc FAILED DexScreener lock check: No explicit liquidity lock evidence from DexScreener
+2025-11-14 10:24:15.89
+a06e155b
+User
+2025-11-14 09:24:15,897 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for pacifier coin: Security verification failed - Risk score: 10, Factors: NO_GOPLUS_DATA, DEXSCREENER_No explicit liquidity lock evidence from DexScreener
+2025-11-14 10:24:15.90
+a06e155b
+User
+2025-11-14 09:24:15,900 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Popdog - retry system candidate
+2025-11-14 10:24:15.90
+a06e155b
+User
+2025-11-14 09:24:15,900 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: BpHUVW5Hbm... sent 187s ago
+2025-11-14 10:24:15.90
+a06e155b
+User
+2025-11-14 09:24:15,901 - __main__ - INFO - 🆕 FIRST-TIME: Processing new token: WalletBox
+2025-11-14 10:24:15.90
+a06e155b
+User
+2025-11-14 09:24:15,903 - __main__ - INFO - 💾 Saved WalletBox (CXyvYhWS...) to memory to prevent reprocessing
+2025-11-14 10:24:16.78
+a06e155b
+User
+2025-11-14 09:24:16,780 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for CXyvYhWS...
+2025-11-14 10:24:16.78
+a06e155b
+User
+2025-11-14 09:24:16,781 - fixed_security_verification - WARNING - ⚠️ GoPlus has no data for CXyvYhWS (likely very fresh token)
+2025-11-14 10:24:16.78
+a06e155b
+User
+2025-11-14 09:24:16,781 - fixed_security_verification - INFO - 🔍 Verifying fresh token CXyvYhWS via DexScreener...
+2025-11-14 10:24:16.78
+a06e155b
+User
+2025-11-14 09:24:16,781 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 10:24:16.78
+a06e155b
+User
+2025-11-14 09:24:16,781 - dexscreener_data_verifier - WARNING - ⚠️ No liquidity lock evidence found in DexScreener data
+2025-11-14 10:24:16.78
+a06e155b
+User
+2025-11-14 09:24:16,781 - dexscreener_data_verifier - WARNING - Labels: []
+2025-11-14 10:24:16.78
+a06e155b
+User
+2025-11-14 09:24:16,781 - dexscreener_data_verifier - WARNING - dex_id:
+2025-11-14 10:24:16.78
+a06e155b
+User
+2025-11-14 09:24:16,781 - dexscreener_data_verifier - WARNING - liquidityLocked: NOT PRESENT
+
+fixed-security-verification --> No Logs
+GoPlus 
+
+2025-11-14 06:31:09.97
+42b67875
+User
+2025-11-14 05:31:09,970 - fixed_security_verification - WARNING - ⚠️ GoPlus has no data for GgXVZA9A (likely very fresh token)
+2025-11-14 06:34:12.76
+42b67875
+User
+2025-11-14 05:34:12,762 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for AgejrJJw...
+2025-11-14 06:34:13.16
+42b67875
+User
+2025-11-14 05:34:13,168 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for AgejrJJw...
+2025-11-14 06:34:13.16
+42b67875
+User
+2025-11-14 05:34:13,168 - fixed_security_verification - WARNING - ⚠️ GoPlus has no data for AgejrJJw (likely very fresh token)
+2025-11-14 07:01:36.31
+42b67875
+User
+2025-11-14 06:01:36,319 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for GgXVZA9A...
+2025-11-14 07:01:37.62
+42b67875
+User
+2025-11-14 06:01:37,622 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for GgXVZA9A...
+2025-11-14 07:16:51.35
+42b67875
+User
+2025-11-14 06:16:51,358 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for GYM5euVE...
+2025-11-14 07:16:51.74
+42b67875
+User
+2025-11-14 06:16:51,742 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for GYM5euVE...
+2025-11-14 07:16:51.74
+42b67875
+User
+2025-11-14 06:16:51,742 - fixed_security_verification - WARNING - ⚠️ GoPlus has no data for GYM5euVE (likely very fresh token)
+2025-11-14 07:47:22.99
+42b67875
+User
+2025-11-14 06:47:22,996 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for GYM5euVE...
+2025-11-14 07:47:23.29
+42b67875
+User
+2025-11-14 06:47:23,291 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for GYM5euVE...
+2025-11-14 07:47:23.29
+42b67875
+User
+2025-11-14 06:47:23,291 - fixed_security_verification - WARNING - ⚠️ GoPlus has no data for GYM5euVE (likely very fresh token)
+2025-11-14 07:50:27.52
+42b67875
+User
+2025-11-14 06:50:27,524 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for GgXVZA9A...
+2025-11-14 07:50:27.82
+42b67875
+User
+2025-11-14 06:50:27,828 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for GgXVZA9A...
+2025-11-14 08:14:45.76
+42b67875
+User
+2025-11-14 07:14:45,769 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for DWNza6Ui...
+2025-11-14 08:14:45.76
+42b67875
+User
+2025-11-14 07:14:45,769 - fixed_security_verification - WARNING - ⚠️ GoPlus has no data for DWNza6Ui (likely very fresh token)
+2025-11-14 08:48:18.09
+42b67875
+User
+2025-11-14 07:48:18,099 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for GYM5euVE...
+2025-11-14 08:48:18.40
+42b67875
+User
+2025-11-14 07:48:18,400 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for GYM5euVE...
+2025-11-14 08:48:18.40
+42b67875
+User
+2025-11-14 07:48:18,400 - fixed_security_verification - WARNING - ⚠️ GoPlus has no data for GYM5euVE (likely very fresh token)
+2025-11-14 09:18:51.32
+42b67875
+User
+2025-11-14 08:18:51,322 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for BpHUVW5H...
+2025-11-14 09:18:51.70
+42b67875
+User
+2025-11-14 08:18:51,707 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for BpHUVW5H...
+2025-11-14 10:13:43.18
+42b67875
+User
+2025-11-14 09:13:43,182 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for EhRB3AwM...
+2025-11-14 10:20:52.44
+a06e155b
+User
+2025-11-14 09:20:52,446 - fixed_security_verification - INFO - GoPlus API Key: Present
+2025-11-14 10:21:05.54
+a06e155b
+User
+2025-11-14 09:21:05,545 - fixed_security_verification - INFO - GoPlus API Key: Present
+2025-11-14 10:24:15.58
+a06e155b
+User
+2025-11-14 09:24:15,586 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for 2SbWdzrc...
+2025-11-14 10:24:15.89
+a06e155b
+User
+2025-11-14 09:24:15,896 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for 2SbWdzrc...
+2025-11-14 10:24:15.89
+a06e155b
+User
+2025-11-14 09:24:15,896 - fixed_security_verification - WARNING - ⚠️ GoPlus has no data for 2SbWdzrc (likely very fresh token)
+2025-11-14 10:24:16.78
+a06e155b
+User
+2025-11-14 09:24:16,780 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for CXyvYhWS...
+2025-11-14 10:24:16.78
+a06e155b
+User
+2025-11-14 09:24:16,781 - fixed_security_verification - WARNING - ⚠️ GoPlus has no data for CXyvYhWS (likely very fresh token)
+2025-11-14 10:24:17.77
+a06e155b
+User
+2025-11-14 09:24:17,774 - fixed_security_verification - WARNING - ⚠️ GoPlus has no data for 2q59cfpZ (likely very fresh token)
+
+fixed-security-verification --> No Logs
