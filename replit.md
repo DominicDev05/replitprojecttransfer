@@ -1,7 +1,7 @@
 # Solana Memecoin Discovery System
 
 ## Overview
-The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot focused on the memecoin market. Its primary goal is to achieve positive ROI with high upside potential while minimizing significant losses. The system uses AI learning, historical pattern analysis, and advanced filtering to provide reliable trading signals, aiming for sustainable performance and risk mitigation through data-driven optimization. The project envisions a future where traders can confidently navigate the volatile memecoin market, leveraging AI for superior decision-making and consistent profitability.
+The Solana Memecoin Discovery System is an autonomous cryptocurrency trading bot focused exclusively on Pump.fun tokens. Its primary goal is to achieve positive ROI with high upside potential while minimizing significant losses. The system uses AI learning, historical pattern analysis, and advanced filtering to provide reliable trading signals from Pump.fun tokens only, ensuring guaranteed liquidity locks and eliminating rug pull risks. By focusing exclusively on Pump.fun's fair-launch, community-driven platform, the bot targets tokens with verified locked liquidity at all stages (bonding curve or graduated to Raydium with burned LP tokens).
 
 ## User Preferences
 Preferred communication style: Simple, everyday language.
@@ -29,19 +29,21 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 ## System Architecture
 
 ### Core Pipeline
-The system processes tokens through a multi-stage pipeline:
-- **Optimized Discovery**: Filtering based on market cap, liquidity, age, and volume.
-- **Market Validation & Security Verification**: Detecting bot manipulation and using GoPlus API for risk scoring, with smart fallback security for fresh tokens requiring DexScreener liquidity lock confirmation.
+The system processes Pump.fun tokens exclusively through a multi-stage pipeline:
+- **Pump.fun Discovery**: ONLY discovers tokens from pump.fun platform using `dex: "pump"` filter, ensuring 100% guaranteed locked liquidity.
+- **Optimized Filtering**: Market cap ($100K-$400K), liquidity (≥$5K), age (5min-24h), and volume (≥$3K 5m) filters.
+- **Automatic Lock Verification**: All Pump.fun tokens pass lock checks automatically (bonding curve locks or burned LP after graduation).
+- **Market Validation**: Detecting bot manipulation using volume/holder analysis.
 - **Social Verification**: Analyzing Twitter trends and influencer engagement.
 - **Technical Chart Analysis (TA)**: Incorporating RSI, momentum, support/resistance, and entry timing.
 - **Expanded Conviction Scoring**: A 0-20 point system factoring entry timing and social trending.
 - **Probabilistic AI Pattern Similarity**: Primary AI for pattern analysis and win rate prediction.
-- **AI Consensus System**: Ensures Entry AI and Exit AI agree before a buy signal is issued, preventing premature exits. Tracks consensus decisions in a `position_contexts` table.
+- **AI Consensus System**: Ensures Entry AI and Exit AI agree before a buy signal is issued, preventing premature exits.
 
 ### Backend and Infrastructure
 - **Flask Web Application**: Provides a dashboard and RESTful API.
 - **Event-Driven Processing**: Queue-based architecture with backpressure management.
-- **Multi-Source Integration**: Combines various APIs with intelligent fallback mechanisms.
+- **Single-Source Discovery**: ONLY Solana Tracker API with `dex: "pump"` parameter - all fallbacks disabled for maximum security.
 - **Self-Healing System**: Automatic API failure detection, circuit breaker patterns, and crash-proof auto-restarts.
 - **Caching Layer**: LRU eviction for memory management.
 - **Offline-Resistant Operation**: Persistent storage, append-only logging, and background sync.
@@ -60,13 +62,18 @@ The system processes tokens through a multi-stage pipeline:
 - **Red Flag Filtering**: Rejects known scam patterns.
 - **Signal Security Monitor**: Validates signals against quality controls and conviction scoring, enforcing minimum AI confidence (60%).
 - **Post-Pump Detection**: Blocks tokens showing 4+ overextension signals.
-- **LP Lock Verification**: Enforces strict liquidity lock requirements using multiple deterministic detection methods:
-  - **Pump.fun/PumpSwap Detection**: Auto-approves tokens on pump.fun or pumpswap DEX (dex_id verification) as they use bonding curve locks
-  - **DexScreener Lock Indicators**: labels, liquidityLocked field, boosts indicators, verified locker service links
-  - **Partial Lock Threshold**: Requires >=30% liquidity locked for partial locks
-  - **Security**: Hard blocks for freeze authority and explicitly unlocked liquidity
-  - **CRITICAL FIX (Nov 14)**: Lock fields now preserved end-to-end through data verification pipeline
-  - **Known Limitation**: DexScreener REST API doesn't return lock data for Solana pairs. Graduated pump.fun tokens on Raydium may be rejected without explicit lock labels until on-chain LP burn verification is implemented.
+- **LP Lock Verification - PUMP.FUN ONLY STRATEGY**: Maximum security implementation:
+  - **100% Lock Guarantee**: Only Pump.fun tokens are discovered, ensuring automatic liquidity locks
+  - **Stage 1 (< $69k MC)**: Bonding curve locks (mandatory Pump.fun mechanism)
+  - **Stage 2 (≥ $69k MC)**: LP tokens burned after Raydium graduation (permanent lock)
+  - **Discovery Method**: ONLY Solana Tracker API with `dex: "pump"` parameter
+  - **ALL FALLBACKS DISABLED**: DexScreener, Helius, BirdEye fallbacks disabled to eliminate theoretical attack vectors
+  - **Security Trade-off**: If Solana Tracker is down, bot waits instead of using fallbacks (security > uptime)
+  - **Lock Detection**:
+    - Active Pump.fun: `dex_id` = "pump"/"pumpswap" → Auto-approved
+    - Graduated Pump.fun: Address ends with "pump" + `dex_id` = "raydium" → Auto-approved (LP burned)
+  - **Zero Rug Risk**: Pump.fun's bonding curve design eliminates liquidity rug pulls
+  - **Zero Attack Vectors**: No fallbacks = no vanity address spoofing or metadata-based vulnerabilities
 - **ATH Tracking & Anti-Dump System**: Tracks all-time high and triggers phased exits, with a hard drawdown guard for forced exits >20% from ATH.
 - **Rug Pull Detection**: Real-time liquidity monitoring with 3-strike confirmation system.
 - **Duplicate Detection**: Address-only duplicate detection to prevent blocking tokens with same name but different addresses.

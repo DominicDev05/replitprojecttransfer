@@ -163,7 +163,9 @@ class SolanaTrackerFilteredDiscovery:
                 skip_offset = 0
                 logger.info("🔍 Discovery Strategy: HIGH LIQUIDITY - REAL TRADING")
             
-            # USER-OPTIMIZED FILTERING: Simplified discovery with broader capture
+            # 🎯 PUMP.FUN ONLY STRATEGY: Only discover tokens with guaranteed locked liquidity
+            # All Pump.fun tokens have automatic bonding curve locks (< $69k MC)
+            # or burned LP tokens (graduated to Raydium at $69k MC)
             params = {
                 # USER: 5 minutes to 24 hours age window
                 "minCreatedAt": int((time.time() - self.filters["max_age_hours"] * 60 * 60) * 1000),  # 24 hours ago
@@ -172,8 +174,12 @@ class SolanaTrackerFilteredDiscovery:
                 # USER: Market cap $100K-$400K (raised based on performance data)
                 "minMarketCap": self.filters["min_market_cap"],  # 100K minimum
                 "maxMarketCap": self.filters["max_market_cap"],  # 400K maximum
-                "minLiquidity": self.filters["min_liquidity"],   # 20K minimum
+                "minLiquidity": self.filters["min_liquidity"],   # 5K minimum
                 "minVolume_5m": self.filters["min_volume_5m"],   # 3K volume requirement
+                
+                # 🚀 PUMP.FUN ONLY: Filter for tokens from pump.fun platform
+                # This ensures ALL tokens have guaranteed locked liquidity
+                "dex": "pump",  # Only Pump.fun tokens
                 
                 # SORTING: Different strategies to discover diverse tokens
                 "sort": sort_method,
@@ -314,44 +320,12 @@ class SolanaTrackerFilteredDiscovery:
 
     def _fallback_helius_discovery(self) -> List[Dict[str, Any]]:
         """
-        Final backup using Helius RPC to get recent token data.
+        DISABLED: Helius fallback disabled for Pump.fun-only strategy.
+        Only Pump.fun tokens are allowed, and Helius doesn't provide Pump.fun filtering.
         """
-        try:
-            logger.info("🔄 HELIUS BACKUP: Using Helius RPC for basic token discovery")
-            
-            # Use Helius to get recent program accounts (simplified approach)
-            helius_url = f"https://rpc.helius.xyz/?api-key={os.environ.get('HELIUS_API_KEY', '')}"
-            
-            # Simple fallback: return minimal token data for testing
-            fallback_tokens = [
-                {
-                    "name": "Emergency Fallback Token 1",
-                    "symbol": "EFT1", 
-                    "address": f"FALLBACK{int(time.time())}1",
-                    "marketCapUsd": 250000,
-                    "liquidityUsd": 80000,
-                    "volume_24h": 500000,
-                    "createdAt": int(time.time() * 1000),
-                    "source": "helius_fallback"
-                },
-                {
-                    "name": "Emergency Fallback Token 2", 
-                    "symbol": "EFT2",
-                    "address": f"FALLBACK{int(time.time())}2",
-                    "marketCapUsd": 300000,
-                    "liquidityUsd": 90000,
-                    "volume_24h": 600000,
-                    "createdAt": int(time.time() * 1000),
-                    "source": "helius_fallback"
-                }
-            ]
-            
-            logger.info(f"📈 Helius backup generated {len(fallback_tokens)} emergency tokens")
-            return fallback_tokens
-            
-        except Exception as e:
-            logger.error(f"Helius backup failed: {e}")
-            return []
+        logger.warning("⚠️ Helius fallback DISABLED - Pump.fun-only strategy active")
+        logger.info("🎯 Only Pump.fun tokens with guaranteed locked liquidity are discovered")
+        return []
 
     def fetch_detailed_token_data(self, token_address: str) -> Optional[Dict[str, Any]]:
         """
@@ -832,6 +806,22 @@ class SolanaTrackerFilteredDiscovery:
     
     def _fallback_dexscreener_discovery(self) -> List[Dict[str, Any]]:
         """
+        DISABLED: DexScreener fallback disabled for Pump.fun-only strategy.
+        
+        Reason: Cannot verify Pump.fun provenance with 100% certainty using
+        DexScreener metadata alone (vanity address spoofing theoretical risk).
+        
+        Only Solana Tracker API with "dex":"pump" parameter provides guaranteed
+        Pump.fun-only filtering at the source.
+        """
+        logger.warning("⚠️ DexScreener fallback DISABLED - Pump.fun-only strategy active")
+        logger.info("🎯 Only Solana Tracker API with dex:pump parameter is used")
+        logger.info("💡 If Solana Tracker is down, wait for it to recover for guaranteed Pump.fun tokens")
+        return []
+    
+    def _fallback_dexscreener_discovery_DISABLED(self) -> List[Dict[str, Any]]:
+        """
+        DISABLED FALLBACK - Kept for reference only.
         Fallback discovery using DexScreener API when Solana Tracker fails.
         Applies the same sweet spot filters to DexScreener trending tokens.
         """
@@ -850,10 +840,25 @@ class SolanaTrackerFilteredDiscovery:
             
             trending_data = response.json()
             
-            # Extract Solana pairs only
+            # Extract Solana pairs - PUMP.FUN ONLY
             solana_pairs = []
             for pair in trending_data.get("pairs", []):
                 if pair.get("chainId") == "solana":
+                    # 🎯 PUMP.FUN ONLY: Filter for pump.fun/pumpswap tokens
+                    # Use SAME logic as lock detection for consistency
+                    dex_id = str(pair.get("dexId", "")).lower()
+                    token_address = str(pair.get("baseToken", {}).get("address", ""))
+                    
+                    # Check 1: Active Pump.fun tokens
+                    is_pump_fun = dex_id in ['pump', 'pumpswap', 'pump.fun']
+                    
+                    # Check 2: Graduated Pump.fun tokens (Raydium with "pump" address suffix)
+                    is_graduated_pump = (dex_id == 'raydium' and token_address.endswith('pump'))
+                    
+                    if not (is_pump_fun or is_graduated_pump):
+                        # Skip non-Pump.fun tokens
+                        continue
+                    
                     # Convert DexScreener format to our expected format
                     token_data = {
                         "name": pair.get("baseToken", {}).get("name", "Unknown"),
