@@ -1,0 +1,149 @@
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,091 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: DoubleZero ($266967 MC)
+
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,091 - solana_tracker_discovery - INFO - ✅ Age validated: DoubleZero (467.5 min old)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,091 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Pieverse Token ($317436 MC)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,091 - solana_tracker_discovery - INFO - ✅ Age validated: Pieverse Token (58.0 min old)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,091 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Dogecoin ($278369 MC)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,091 - solana_tracker_discovery - INFO - ✅ Age validated: Dogecoin (310.0 min old)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,091 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Sol Packs ($252244 MC)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,091 - solana_tracker_discovery - INFO - ✅ Age validated: Sol Packs (44.6 min old)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,092 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Sei ($226309 MC)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,092 - solana_tracker_discovery - INFO - ✅ Age validated: Sei (119.4 min old)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,092 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: DoubleZero ($192975 MC)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,092 - solana_tracker_discovery - INFO - ✅ Age validated: DoubleZero (19.0 min old)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,092 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: something positive ($113219 MC)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,092 - solana_tracker_discovery - INFO - ✅ Age validated: something positive (18.8 min old)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,092 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Abandoned Ship ($108558 MC)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,092 - solana_tracker_discovery - INFO - ✅ Age validated: Abandoned Ship (17.1 min old)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,092 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Emotional Damage ($107061 MC)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,092 - solana_tracker_discovery - INFO - ✅ Age validated: Emotional Damage (1238.2 min old)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,092 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: BlockchainFX ($373707 MC)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,092 - solana_tracker_discovery - INFO - ✅ Age validated: BlockchainFX (37.6 min old)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,093 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Sol Packs ($181619 MC)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,093 - solana_tracker_discovery - INFO - ✅ Age validated: Sol Packs (176.6 min old)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,093 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: just put the fries in the bag ($111669 MC)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,093 - solana_tracker_discovery - INFO - ✅ Age validated: just put the fries in the bag (1144.0 min old)
+2025-11-14 22:12:45.09
+d27c228e
+User
+2025-11-14 14:12:45,093 - solana_tracker_discovery - INFO - Age filtering: 14 → 14 tokens
+2025-11-14 22:12:45.10
+d27c228e
+User
+2025-11-14 14:12:45,102 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for something positive - allowing processing
+2025-11-14 22:12:45.10
+d27c228e
+User
+2025-11-14 14:12:45,102 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: something positive - 5min volume spike 404.3x exceeds 50.0x limit (STANDARD)
+2025-11-14 22:12:45.10
+d27c228e
+User
+2025-11-14 14:12:45,104 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for something positive: 5min volume spike 404.3x exceeds 50.0x limit (STANDARD)
+2025-11-14 22:12:45.11
+d27c228e
+User
+2025-11-14 14:12:45,110 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Abandoned Ship - allowing processing
+2025-11-14 22:12:45.11
+d27c228e
+User
+2025-11-14 14:12:45,110 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: Abandoned Ship - 5min volume spike 844.6x exceeds 50.0x limit (STANDARD)
+2025-11-14 22:12:45.11
+d27c228e
+User
+2025-11-14 14:12:45,111 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for Abandoned Ship: 5min volume spike 844.6x exceeds 50.0x limit (STANDARD)
+2025-11-14 22:12:45.11
+d27c228e
+User
+2025-11-14 14:12:45,111 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 15m at 14:27:45
+2025-11-14 22:12:45.12
+d27c228e
+User
+2025-11-14 14:12:45,121 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for just put the fries in the bag (attempt 2) - allowing retry
+2025-11-14 22:12:45.12
+d27c228e
+User
+2025-11-14 14:12:45,121 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 14 → 3 tokens passed
+2025-11-14 22:12:45.12
+d27c228e
+User
+2025-11-14 14:12:45,121 - solana_tracker_discovery - INFO - Volume pre-screening: 14 → 3 tokens
+2025-11-14 22:12:45.12
+d27c228e
+User
+2025-11-14 14:12:45,121 - solana_tracker_discovery - INFO - ✅ Added token to batch: Sol Packs - Pipeline will handle security verification
+2025-11-14 22:12:46.06
+d27c228e
+User
+2025-11-14 14:12:46,069 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: BlockchainFX
