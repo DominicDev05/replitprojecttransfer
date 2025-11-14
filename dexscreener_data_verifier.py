@@ -182,11 +182,21 @@ class DexScreenerDataVerifier:
         dex_id = str(token_data.get('dex_id', '')).lower()
         liquidity = self._safe_float(token_data.get('liquidity', 0))
         
+        # 🔍 DEBUG: Log detailed info about fields we checked
         logger.warning(f"⚠️ No liquidity lock evidence found in DexScreener data")
-        logger.warning(f"   Labels: {labels}")
+        logger.warning(f"   Labels checked: {labels}")
         logger.warning(f"   dex_id: {dex_id}")
-        logger.warning(f"   liquidityLocked: {token_data.get('liquidityLocked', 'NOT PRESENT')}")
+        logger.warning(f"   liquidityLocked field: {token_data.get('liquidityLocked', 'NOT PRESENT')}")
         logger.warning(f"   Liquidity: ${liquidity:,.0f}")
+        logger.warning(f"   Boosts: {token_data.get('boosts', {})}")
+        logger.warning(f"   All available keys: {list(token_data.keys())}")
+        
+        # Check if there might be lock data in fields we're not checking
+        potential_lock_fields = [k for k in token_data.keys() if 'lock' in k.lower()]
+        if potential_lock_fields:
+            logger.warning(f"   ⚠️ FOUND UNCHECKED LOCK-RELATED FIELDS: {potential_lock_fields}")
+            for field in potential_lock_fields:
+                logger.warning(f"      {field}: {token_data.get(field)}")
         
         return False, "No explicit liquidity lock evidence from DexScreener"
     
@@ -216,6 +226,10 @@ class DexScreenerDataVerifier:
         try:
             # Search for token pairs on DexScreener
             url = f"{self.base_url}/search/?q={token_address}"
+            
+            if not self.session:
+                logger.error("Session not available")
+                return None
             
             async with self.session.get(url) as response:
                 if response.status == 200:
@@ -410,6 +424,7 @@ class DexScreenerDataVerifier:
             # 3. Don't override good pre-filtered liquidity data
             
             should_correct = False
+            reason = ""
             
             if original_value == 0 and dex_value > 0:
                 # Missing data - use DexScreener
@@ -498,6 +513,10 @@ async def get_token_from_dexscreener(token_address: str) -> Optional[Dict[str, A
     
     try:
         await verifier.ensure_session()
+        
+        if not verifier.session:
+            logger.error("Session not available")
+            return None
         
         # Try to get token data from DexScreener
         url = f"{verifier.base_url}/tokens/solana/{token_address}"

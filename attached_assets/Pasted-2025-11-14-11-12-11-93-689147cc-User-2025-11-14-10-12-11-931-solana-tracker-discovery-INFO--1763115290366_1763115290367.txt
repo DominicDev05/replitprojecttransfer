@@ -1,0 +1,120 @@
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,931 - solana_tracker_discovery - INFO - Successfully fetched 18 tokens from Solana Tracker
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,931 - solana_tracker_discovery - INFO - 🔍 Successfully discovered 18 tokens for pipeline processing
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,931 - solana_tracker_discovery - INFO - 📊 PIPELINE FILTERING: TokenFilter will apply sweet spot criteria downstream
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,931 - solana_tracker_discovery - INFO - ✅ 18 tokens ready for pipeline processing
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,932 - solana_tracker_discovery - INFO - 📈 Discovery Success: 18 tokens sent to filtering pipeline
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,932 - solana_tracker_discovery - INFO - ✅ Age validated: U.S. Crypto Reserve Index (711.6 min old)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,933 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: DoubleZero ($266967 MC)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,933 - solana_tracker_discovery - INFO - ✅ Age validated: DoubleZero (226.9 min old)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,933 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: U.S. Crypto Reserve Index ($265085 MC)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,933 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Dogecoin ($260866 MC)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,933 - solana_tracker_discovery - INFO - ✅ Age validated: Dogecoin (69.5 min old)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,933 - solana_tracker_discovery - INFO - ✅ Age validated: Play Solana (26.6 min old)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,933 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Wojak ($169918 MC)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,933 - solana_tracker_discovery - INFO - ✅ Age validated: Wojak (18.1 min old)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,933 - solana_tracker_discovery - INFO - ✅ Age validated: $Popfrog (135.9 min old)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,933 - solana_tracker_discovery - INFO - ✅ Age validated: Greatest Of All Trenchers (1260.8 min old)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,933 - solana_tracker_discovery - INFO - ✅ Age validated: Luna (32.9 min old)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,933 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Greatest Of All Trenchers ($103983 MC)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,934 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Emotional Damage ($107061 MC)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,934 - solana_tracker_discovery - INFO - ✅ Age validated: Emotional Damage (997.7 min old)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,934 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: DoubleZero ($122251 MC)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,934 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: LandWolf ($215316 MC)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,934 - solana_tracker_discovery - INFO - ✅ Age validated: LOL GUY (738.0 min old)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,934 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Popdog ($118520 MC)
+2025-11-14 11:12:11.93
+689147cc
+User
+2025-11-14 10:12:11,934 - solana_tracker_discovery - INFO - ✅ Age validated: Popdog (411.5 min old)
+2025-11-14 11:12:11.94
+689147cc
+User
+2025-11-14 10:12:11,945 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for DoubleZero - allowing processing
+2025-11-14 11:12:11.94
+689147cc
+User
+2025-11-14 10:12:11,946 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Canary_XRPETF - allowing processing
+2025-11-14 11:12:11.94
+689147cc
+User
+2025-11-14 10:12:11,946 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Canary_XRPETF - MC=$293,521, Vol/MC: 1.0x, Age: 38.1m - EXACTLY THE B2F WINDOW!
+2025-11-14 11:12:11.94
+689147cc
+User
+2025-11-14 10:12:11,947 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for LandWolf - allowing processing
+2025-11-14 11:12:11.94
+689147cc
+User
+2025-11-14 10:12:11,947 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: LandWolf - MC=$215,316, Vol/MC: 0.7x, Age: 117.5m - EXACTLY THE B2F WINDOW!

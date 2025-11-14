@@ -460,7 +460,20 @@ class SecureTokenVerifier:
             is_locked_dex, lock_reason = verifier.is_liquidity_locked_dexscreener(dexscreener_data)
             
             if not is_locked_dex:
+                # 🔍 DEBUG: Log actual DexScreener payload for rejected tokens
+                import json
+                sanitized_payload = {
+                    'token_address': token_address,
+                    'labels': dexscreener_data.get('labels', []),
+                    'liquidityLocked': dexscreener_data.get('liquidityLocked', 'NOT PRESENT'),
+                    'liquidity': dexscreener_data.get('liquidity', 'NOT PRESENT'),
+                    'boosts': dexscreener_data.get('boosts', {}),
+                    'info_websites': dexscreener_data.get('info', {}).get('websites', []) if isinstance(dexscreener_data.get('info'), dict) else [],
+                    'dex_id': dexscreener_data.get('dex_id', 'NOT PRESENT'),
+                    'all_keys': list(dexscreener_data.keys())
+                }
                 logger.error(f"🚨 Fresh token {token_address[:8]} FAILED DexScreener lock check: {lock_reason}")
+                logger.error(f"📋 DEXSCREENER PAYLOAD FOR REJECTED TOKEN:\n{json.dumps(sanitized_payload, indent=2)}")
                 security_details = {
                     'token_address': token_address,
                     'source': 'fallback_dexscreener_reject',
