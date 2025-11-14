@@ -132,3 +132,56 @@ The system processes Pump.fun tokens exclusively through a multi-stage pipeline:
 - **AsyncIO**: Asynchronous processing and queue management.
 - **Requests Library**: Handles HTTP client operations.
 - **PostgreSQL**: Database for persistent storage.
+
+## Production Verification Guide
+
+### How to Verify Pump.fun-Only Discovery in Production
+
+Since the bot runs on a separate VM, you can verify the pump.fun-only configuration through deployment logs and database queries:
+
+**1. Log Keywords to Check:**
+- Search deployment logs for `"dex":"pump"` - should appear in Solana Tracker API requests
+- Search for `✅ Pump.fun token detected` - indicates proper detection
+- Search for `⚠️ NON-PUMP.FUN TOKEN detected` - should NEVER appear if filters work correctly
+- Search for token addresses - verify they don't show "meteora", "raydium" (unless graduated from pump.fun)
+
+**2. Database Queries to Run:**
+```sql
+-- Check discovered tokens table for non-pump.fun tokens
+SELECT token_address, token_name, discovery_count 
+FROM discovered_tokens 
+ORDER BY first_discovered_at DESC 
+LIMIT 20;
+
+-- Check production logs for security rejections
+SELECT operation, details 
+FROM production_logs 
+WHERE operation LIKE '%security%' 
+ORDER BY timestamp DESC 
+LIMIT 50;
+```
+
+**3. What Fixed in This Session:**
+- ✅ All LSP errors in start_bot.py fixed (logger initialization, pool.size handling)
+- ✅ Multi-layer pump.fun verification with cross-validation:
+  - Metadata flag (_is_pumpfun_token) from discovery
+  - DexScreener dex_id verification (pump, pumpswap, pump.fun)
+  - Address pattern check for graduated tokens (Raydium)
+- ✅ Security: Metadata not trusted blindly - requires dex_id confirmation
+- ✅ Metadata mismatch detection: logs WARNING if flag doesn't match DexScreener data
+- ✅ Discovery filter bypass detection: all non-pump.fun tokens log WARNING
+- ✅ Confirmed pump.fun tokens log at DEBUG (reduce spam for normal operations)
+
+**4. Expected Behavior:**
+- ALL discovered tokens should have `_is_pumpfun_token=True` metadata flag
+- Security should SKIP liquidity lock checks for pump.fun tokens (auto-pass)
+- Any token showing "meteora" or non-pump DEX indicates a CRITICAL discovery filter bypass
+
+## Recent Changes
+
+**November 14, 2025**:
+- Fixed critical LSP errors in start_bot.py (null checks, type hints, import scoping)
+- Enhanced pump.fun verification with multi-layer cross-validation (metadata + dex_id)
+- Added metadata mismatch detection to prevent discovery filter bypasses
+- Restored WARNING severity for all non-pump.fun tokens (security hardening)
+- Confirmed pump.fun tokens log at DEBUG to reduce spam
