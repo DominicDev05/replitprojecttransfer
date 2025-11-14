@@ -1,0 +1,100 @@
+2025-11-15 00:43:55.22
+3e585b91
+User
+2025-11-14 16:43:55,227 - __main__ - INFO - 📈 Analyzing chart trends for Ugandan Knuckles
+2025-11-15 00:43:55.22
+3e585b91
+User
+2025-11-14 16:43:55,226 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Ugandan Knuckles (missing data)
+2025-11-15 00:43:55.22
+3e585b91
+User
+2025-11-14 16:43:55,226 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $63,009 for Ugandan Knuckles (missing data)
+2025-11-15 00:43:55.22
+3e585b91
+User
+2025-11-14 16:43:55,227 - chart_analyzer - INFO - 🔍 Starting chart analysis for Ew74nqVWNaE5UiXjZg6LaMrFL8W8LM1E6fo3kQdWpump
+2025-11-15 00:43:55.22
+3e585b91
+User
+2025-11-14 16:43:55,227 - __main__ - INFO - ✅ Data corrected by DexScreener for Ugandan Knuckles
+2025-11-15 00:43:55.66
+3e585b91
+User
+2025-11-14 16:43:55,669 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-11-15 00:43:55.66
+3e585b91
+User
+2025-11-14 16:43:55,669 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=unknown)
+2025-11-15 00:43:55.66
+3e585b91
+User
+2025-11-14 16:43:55,668 - chart_analyzer - INFO - Retrieved price history for Ew74nqVWNaE5UiXjZg6LaMrFL8W8LM1E6fo3kQdWpump: 4 data points
+2025-11-15 00:43:55.66
+3e585b91
+User
+2025-11-14 16:43:55,669 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, unknown stage, score=3
+2025-11-15 00:43:55.66
+3e585b91
+User
+2025-11-14 16:43:55,669 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000021, peak_distance=4.8%, h1_change=95.4%, entry_signal=CAUTION_EXTENDED
+2025-11-15 00:43:55.67
+3e585b91
+User
+2025-11-14 16:43:55,670 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: Ugandan Knuckles - Vol/MC: 0.5x, Liquidity: 29.8%
+2025-11-15 00:43:55.67
+3e585b91
+User
+2025-11-14 16:43:55,669 - __main__ - INFO - 📊 CHART ANALYSIS: Ugandan Knuckles - bullish trend (score: 3, stage: unknown)
+2025-11-15 00:43:55.67
+3e585b91
+User
+2025-11-14 16:43:55,670 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), unknown stage, bullish: True
+2025-11-15 00:43:55.67
+3e585b91
+User
+2025-11-14 16:43:55,670 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-11-15 00:43:55.67
+3e585b91
+User
+2025-11-14 16:43:55,670 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Ugandan Knuckles (very_young, 0.5h): Volume ratio 0.55x, threshold 45.0x, all checks passed
+2025-11-15 00:43:55.72
+3e585b91
+User
+2025-11-14 16:43:55,721 - market_validator - INFO - ✅ Market validation PASSED for Ew74nqVWNaE5UiXjZg6LaMrFL8W8LM1E6fo3kQdWpump
+2025-11-15 00:43:55.72
+3e585b91
+User
+2025-11-14 16:43:55,721 - __main__ - INFO - 🔒 Running Pump.fun security verification for Ugandan Knuckles
+2025-11-15 00:43:55.72
+3e585b91
+User
+2025-11-14 16:43:55,721 - __main__ - INFO - ✅ Market cap validation PASSED: $114,730.00
+2025-11-15 00:43:55.72
+3e585b91
+User
+2025-11-14 16:43:55,721 - market_validator - INFO - 💰 Market Cap: $114,730.00
+2025-11-15 00:43:55.72
+3e585b91
+User
+2025-11-14 16:43:55,721 - __main__ - INFO - Layer 1: GoPlus API (mint/freeze authority, honeypot)
+2025-11-15 00:43:55.72
+3e585b91
+User
+2025-11-14 16:43:55,722 - pumpfun_security_gate - INFO - 🔍 GoPlus: Checking Ew74nqVW...
+2025-11-15 00:43:55.99
+3e585b91
+User
+2025-11-14 16:43:55,996 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for Ew74nqVW
+2025-11-15 00:43:56.13
+3e585b91
+User
+2025-11-14 16:43:56,130 - pumpfun_security_gate - ERROR - 🚨 LARGE DEV WALLET: Ew74nqVW - Top holder: 30.5%
+2025-11-15 00:45:41.01
+3e585b91
+User
+2025-11-14 16:45:41,010 - bot_reliability_monitor - INFO - ⏳ Startup grace period: 9s remaining...
+2025-11-15 00:47:00.38
+3e585b91
+User
+2025-11-14 16:47:00,387 - __main__ - INFO - 🔍 Starting discovery cycle...

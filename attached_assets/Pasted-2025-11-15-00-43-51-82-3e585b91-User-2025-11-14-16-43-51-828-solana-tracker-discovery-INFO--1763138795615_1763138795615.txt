@@ -1,0 +1,85 @@
+2025-11-15 00:43:51.82
+3e585b91
+User
+2025-11-14 16:43:51,828 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: DoubleZero (dexId: pumpfun-amm)
+
+2025-11-15 00:43:51.82
+3e585b91
+User
+2025-11-14 16:43:51,828 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Pieverse Token (dexId: pumpfun-amm)
+2025-11-15 00:43:51.82
+3e585b91
+User
+2025-11-14 16:43:51,828 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: U.S. Crypto Reserve Index (dexId: pumpfun-amm)
+2025-11-15 00:43:51.82
+3e585b91
+User
+2025-11-14 16:43:51,828 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Play Solana COIN@ (dexId: pumpfun-amm)
+2025-11-15 00:43:51.82
+3e585b91
+User
+2025-11-14 16:43:51,828 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Dogecoin (dexId: pumpfun-amm)
+2025-11-15 00:43:51.82
+3e585b91
+User
+2025-11-14 16:43:51,829 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: bitcon (dexId: pumpfun-amm)
+2025-11-15 00:47:00.63
+3e585b91
+User
+2025-11-14 16:47:00,639 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: U.S. Crypto Reserve Index (dexId: pumpfun-amm)
+2025-11-15 00:47:00.64
+3e585b91
+User
+2025-11-14 16:47:00,639 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Play Solana COIN@ (dexId: pumpfun-amm)
+2025-11-15 00:47:00.64
+3e585b91
+User
+2025-11-14 16:47:00,640 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: konekt.market (dexId: pumpfun-amm)
+2025-11-15 00:47:00.64
+3e585b91
+User
+2025-11-14 16:47:00,640 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Emotional Damage (dexId: pumpfun-amm)
+2025-11-15 00:47:00.64
+3e585b91
+User
+2025-11-14 16:47:00,640 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: bitcon (dexId: pumpfun-amm)
+2025-11-15 00:47:00.64
+3e585b91
+User
+2025-11-14 16:47:00,639 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Pieverse Token (dexId: pumpfun-amm)
+2025-11-15 00:47:00.64
+3e585b91
+User
+2025-11-14 16:47:00,639 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Dogecoin (dexId: pumpfun-amm)
+2025-11-15 00:47:00.64
+3e585b91
+User
+2025-11-14 16:47:00,640 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: 🐶𝕏 Dogs (dexId: pumpfun-amm)
+2025-11-15 00:47:00.64
+3e585b91
+User
+2025-11-14 16:47:00,640 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: wopill (dexId: pumpfun-amm)
+2025-11-15 00:47:00.64
+3e585b91
+User
+2025-11-14 16:47:00,640 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: U.S. Crypto Reserve Index (dexId: pumpfun-amm)
+2025-11-15 00:47:00.64
+3e585b91
+User
+2025-11-14 16:47:00,639 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: DoubleZero (dexId: pumpfun-amm)
+2025-11-15 00:47:00.64
+3e585b91
+User
+2025-11-14 16:47:00,640 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Copium (dexId: pumpfun-amm)
+2025-11-15 00:47:00.64
+3e585b91
+User
+2025-11-14 16:47:00,640 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: wopill (dexId: pumpfun-amm)
+2025-11-15 00:47:00.64
+3e585b91
+User
+2025-11-14 16:47:00,640 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: SolidoMoney (dexId: pumpfun-amm)
+2025-11-15 00:47:00.64
+3e585b91
+User
+2025-11-14 16:47:00,640 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: The Audit Oracle (dexId: pumpfun-amm)
