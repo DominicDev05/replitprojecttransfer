@@ -56,22 +56,47 @@ class DexScreenerDataVerifier:
         """Add data to cache"""
         self.cache[key] = (data, time.time())
     
+    def _safe_float(self, value: Any) -> float:
+        """
+        Safely convert any value to float, handling None, dicts, and strings
+        Used to prevent TypeError crashes when DexScreener returns null/invalid values
+        """
+        if value is None:
+            return 0.0
+        if isinstance(value, dict):
+            # Handle dict with 'usd' key
+            return self._safe_float(value.get('usd', 0))
+        if isinstance(value, (int, float)):
+            return float(value)
+        if isinstance(value, str):
+            try:
+                return float(value)
+            except (ValueError, TypeError):
+                return 0.0
+        return 0.0
+    
     def is_liquidity_locked_dexscreener(self, token_data: Dict[str, Any]) -> Tuple[bool, str]:
         """
-        Determine if liquidity is locked based on DexScreener data (CORRECTED FIELDS)
+        Determine if liquidity is locked based on DexScreener data (STRICT MODE)
         
         DexScreener provides lock information through:
         1. labels array containing "lpLocked" or "pumpFunLock"  
-        2. Pump.fun platform detection (locks by default)
-        3. liquidityLocked field (if present)
+        2. liquidityLocked field (if present)
+        3. boosts indicators
+        4. verified locker service links
         
         Args:
             token_data: Token data from DexScreener (from get_token_data_from_dexscreener)
                 Expected fields: labels, liquidityLocked, liquidity, dex_id, etc.
             
         Returns:
-            Tuple of (is_locked, reason) - Returns True for lock evidence
+            Tuple of (is_locked, reason) - Returns True ONLY for deterministic lock evidence
         """
+        # Guard against None input
+        if token_data is None:
+            logger.error("❌ DexScreener token_data is None")
+            return False, "No DexScreener data available"
+        
         # Log raw data for debugging
         logger.info(f"🔍 Checking liquidity lock for token_data keys: {list(token_data.keys())}")
         
@@ -83,23 +108,16 @@ class DexScreenerDataVerifier:
             labels_lower = [str(label).lower() for label in labels]
             logger.info(f"📋 DexScreener labels: {labels}")
             
-            # Check for explicit LP lock labels
+            # Check for explicit LP lock labels ONLY
             if 'lplocked' in labels_lower:
                 return True, "DexScreener label: lpLocked"
-            if 'pumpfunlock' in labels_lower or 'pumpfun' in labels_lower:
+            # STRICT: Only accept pumpFunLock label, not generic "pump" in dex_id
+            if 'pumpfunlock' in labels_lower:
                 return True, "DexScreener label: pumpFunLock"
             if 'locked' in labels_lower:
                 return True, "DexScreener label: locked"
         
-        # METHOD 2: Check for Pump.fun platform (locks liquidity by default)
-        dex_id = token_data.get('dex_id', '').lower()
-        if 'pump' in dex_id:
-            liquidity = token_data.get('liquidity', 0)
-            if liquidity > 1000:
-                logger.info(f"✅ Pump.fun token detected: {dex_id} with ${liquidity:,.0f} liquidity")
-                return True, f"Pump.fun platform ({dex_id}) - locks liquidity by default"
-        
-        # METHOD 3: Check liquidityLocked field (if present)
+        # METHOD 2: Check liquidityLocked field (if present)
         # This field may contain liquidity.usd value or percentage
         liquidity_locked_info = token_data.get('liquidityLocked')
         if liquidity_locked_info:
@@ -107,18 +125,19 @@ class DexScreenerDataVerifier:
             
             # If it's a dict with usd field
             if isinstance(liquidity_locked_info, dict):
-                locked_usd = float(liquidity_locked_info.get('usd', 0))
-                total_liquidity_usd = float(token_data.get('liquidity', 0))
+                locked_usd = self._safe_float(liquidity_locked_info.get('usd', 0))
+                # Safely convert total liquidity (handles None, dict, etc.)
+                total_liquidity_usd = self._safe_float(token_data.get('liquidity', 0))
                 
                 if locked_usd > 0 and total_liquidity_usd > 0:
                     locked_percentage = (locked_usd / total_liquidity_usd) * 100
                     logger.info(f"🔒 Locked liquidity: ${locked_usd:,.0f} / ${total_liquidity_usd:,.0f} ({locked_percentage:.1f}%)")
                     
-                    # Require >= 95% locked to consider it safe
+                    # STRICT: Require >= 95% locked (reject partial locks <95%)
                     if locked_percentage >= 95:
                         return True, f"{locked_percentage:.1f}% of liquidity locked (${locked_usd:,.0f})"
-                    elif locked_percentage >= 80:
-                        return True, f"{locked_percentage:.1f}% of liquidity locked (partial lock, ${locked_usd:,.0f})"
+                    else:
+                        logger.warning(f"⚠️ Partial lock rejected: only {locked_percentage:.1f}% locked (need >=95%)")
             
             # If it's a boolean
             elif isinstance(liquidity_locked_info, bool) and liquidity_locked_info:
@@ -128,17 +147,46 @@ class DexScreenerDataVerifier:
             elif isinstance(liquidity_locked_info, (int, float)) and liquidity_locked_info > 0:
                 return True, f"liquidityLocked=${liquidity_locked_info:,.0f}"
         
-        # METHOD 4: Check boosts field (sometimes indicates locked liquidity)
+        # METHOD 3: Check boosts field (sometimes indicates locked liquidity)
         boosts = token_data.get('boosts', {})
         if boosts and isinstance(boosts, dict):
             if boosts.get('liquidityLocked') or boosts.get('lpLocked'):
                 return True, "DexScreener boosts indicate LP locked"
         
+        # METHOD 4: Check info field for VERIFIED locker service links
+        # Only whitelist known trusted locker domains (exact hostname match)
+        TRUSTED_LOCKERS = ['uncx.network', 'app.uncx.network', 'www.pinksale.finance', 'pinksale.finance', 
+                          'app.gempad.app', 'gempad.app', 'team.finance', 'app.team.finance']
+        
+        info = token_data.get('info', {})
+        if info and isinstance(info, dict):
+            websites = info.get('websites', [])
+            if isinstance(websites, list):
+                for website in websites:
+                    if isinstance(website, dict):
+                        url_raw = str(website.get('url', ''))
+                        # Parse domain properly
+                        try:
+                            from urllib.parse import urlparse
+                            parsed = urlparse(url_raw)
+                            domain = parsed.netloc.lower()
+                            # Check if domain exactly matches a trusted locker
+                            if domain in TRUSTED_LOCKERS:
+                                logger.info(f"✅ Verified locker service link: {domain}")
+                                return True, f"Verified locker service: {domain}"
+                        except Exception:
+                            pass
+        
         # FAIL-CLOSED: No explicit lock evidence found
+        # Initialize variables for logging (avoid NameError/UnboundLocalError/TypeError)
+        dex_id = str(token_data.get('dex_id', '')).lower()
+        liquidity = self._safe_float(token_data.get('liquidity', 0))
+        
         logger.warning(f"⚠️ No liquidity lock evidence found in DexScreener data")
         logger.warning(f"   Labels: {labels}")
         logger.warning(f"   dex_id: {dex_id}")
         logger.warning(f"   liquidityLocked: {token_data.get('liquidityLocked', 'NOT PRESENT')}")
+        logger.warning(f"   Liquidity: ${liquidity:,.0f}")
         
         return False, "No explicit liquidity lock evidence from DexScreener"
     
@@ -184,8 +232,8 @@ class DexScreenerDataVerifier:
                         logger.warning(f"No Solana pairs found for {token_address}")
                         return None
                     
-                    # Sort by liquidity and take the best pair
-                    best_pair = max(solana_pairs, key=lambda x: float((x.get('liquidity') or {}).get('usd', 0)))
+                    # Sort by liquidity and take the best pair (use safe_float to handle None values)
+                    best_pair = max(solana_pairs, key=lambda x: self._safe_float(x.get('liquidity', {})))
                     
                     # 🔍 DEBUG: Log raw DexScreener response to understand structure
                     import json
@@ -200,14 +248,14 @@ class DexScreenerDataVerifier:
                     # 🔥 CRITICAL FIX: Use marketCap (actual) instead of fdv (theoretical max)
                     # marketCap = circulating supply * price (correct value)
                     # fdv = total supply * price (can be 100-1000x higher, causes massive errors)
-                    market_cap_value = float(best_pair.get('marketCap', 0) or 0)
+                    market_cap_value = self._safe_float(best_pair.get('marketCap', 0))
                     if market_cap_value == 0:
                         # Fallback to fdv only if marketCap is missing
-                        market_cap_value = float(best_pair.get('fdv', 0) or 0)
+                        market_cap_value = self._safe_float(best_pair.get('fdv', 0))
                         logger.warning(f"⚠️ No marketCap for {token_address}, using fdv as fallback: ${market_cap_value:,.0f}")
                     
-                    liquidity_value = float(best_pair.get('liquidity', {}).get('usd', 0))
-                    price_value = float(best_pair.get('priceUsd', 0))
+                    liquidity_value = self._safe_float(best_pair.get('liquidity', {}))
+                    price_value = self._safe_float(best_pair.get('priceUsd', 0))
                     
                     # 🚨 CRITICAL DATA VALIDATION: Sanity checks to prevent corrupted data
                     # LYNX Bug: DexScreener returned MC=$375M + Liquidity=$44M (8.5x ratio) for a $235K token
@@ -279,9 +327,9 @@ class DexScreenerDataVerifier:
                         'market_cap': market_cap_value,
                         'liquidity': liquidity_value,
                         'price': price_value,
-                        'volume_24h': float(best_pair.get('volume', {}).get('h24', 0)),
-                        'volume_5m': float(best_pair.get('volume', {}).get('m5', 0)),
-                        'price_change_24h': float(best_pair.get('priceChange', {}).get('h24', 0)),
+                        'volume_24h': self._safe_float(best_pair.get('volume', {}).get('h24', 0)),
+                        'volume_5m': self._safe_float(best_pair.get('volume', {}).get('m5', 0)),
+                        'price_change_24h': self._safe_float(best_pair.get('priceChange', {}).get('h24', 0)),
                         'created_at': best_pair.get('pairCreatedAt', 0),
                         'source': 'DexScreener_Verified',
                         'pair_address': best_pair.get('pairAddress', ''),
@@ -353,8 +401,8 @@ class DexScreenerDataVerifier:
         }
         
         for field, dex_field in critical_fields.items():
-            original_value = float(original_data.get(field, 0))
-            dex_value = float(dex_data.get(dex_field, 0))
+            original_value = self._safe_float(original_data.get(field, 0))
+            dex_value = self._safe_float(dex_data.get(dex_field, 0))
             
             # Only correct data in these cases:
             # 1. Original data is missing (0 or None)
@@ -466,16 +514,16 @@ async def get_token_from_dexscreener(token_address: str) -> Optional[Dict[str, A
                 pair = pairs[0]
                 
                 # 🔥 CRITICAL FIX: Use marketCap (actual) instead of fdv (theoretical max)
-                market_cap_value = float(pair.get('marketCap', 0) or 0)
+                market_cap_value = verifier._safe_float(pair.get('marketCap', 0))
                 if market_cap_value == 0:
                     # Fallback to fdv only if marketCap is missing
-                    market_cap_value = float(pair.get('fdv', 0) or 0)
+                    market_cap_value = verifier._safe_float(pair.get('fdv', 0))
                     logger.warning(f"⚠️ No marketCap for {token_address}, using fdv as fallback: ${market_cap_value:,.0f}")
                 
                 return {
-                    'price': float(pair.get('priceUsd', 0)),
+                    'price': verifier._safe_float(pair.get('priceUsd', 0)),
                     'market_cap': market_cap_value,
-                    'liquidity': float(pair.get('liquidity', {}).get('usd', 0))
+                    'liquidity': verifier._safe_float(pair.get('liquidity', {}))
                 }
             else:
                 logger.warning(f"DexScreener returned {response.status} for {token_address}")

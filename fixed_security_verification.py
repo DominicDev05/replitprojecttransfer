@@ -450,9 +450,8 @@ class SecureTokenVerifier:
             self._add_to_cache(token_address, security_details)
             return False, security_details
         
-        # SAFE FALLBACK: Check DexScreener with age-based leniency
-        # Very fresh tokens (<6h): Lock labels may not exist yet - allow with safeguards
-        # Older tokens (>6h): Lock should be confirmed - hard reject if missing
+        # MANDATORY: Verify liquidity lock via DexScreener before passing
+        # STRICT MODE: Reject if lock cannot be confirmed
         logger.info(f"🔍 Verifying fresh token {token_address[:8]} via DexScreener...")
         
         try:
@@ -460,42 +459,26 @@ class SecureTokenVerifier:
             verifier = DexScreenerDataVerifier()
             is_locked_dex, lock_reason = verifier.is_liquidity_locked_dexscreener(dexscreener_data)
             
-            # Get token age for age-based leniency
-            token_age_hours = dexscreener_data.get('age_hours', 999)  # Default to old if unknown
-            MIN_LIQUIDITY_USD = 30000  # $30K minimum liquidity for unlocked tokens
-            liquidity_usd = dexscreener_data.get('liquidity', {})
-            if isinstance(liquidity_usd, dict):
-                liquidity_usd = float(liquidity_usd.get('usd', 0))
-            else:
-                liquidity_usd = float(liquidity_usd) if liquidity_usd else 0
+            if not is_locked_dex:
+                logger.error(f"🚨 Fresh token {token_address[:8]} FAILED DexScreener lock check: {lock_reason}")
+                security_details = {
+                    'token_address': token_address,
+                    'source': 'fallback_dexscreener_reject',
+                    'timestamp': int(time.time()),
+                    'is_safe': False,
+                    'security_score': 0,
+                    'risk_factors': ['NO_GOPLUS_DATA', f'DEXSCREENER_{lock_reason}'],
+                    'analysis_summary': f"REJECTED: DexScreener failed liquidity lock check ({lock_reason})",
+                    'lp_locked': False,
+                    'ownership_renounced': False,
+                    'holder_count': 0,
+                    'security_verification_failed': True,
+                    'failure_reason': f'dexscreener_{lock_reason}'
+                }
+                self._add_to_cache(token_address, security_details)
+                return False, security_details
             
-            if is_locked_dex:
-                logger.info(f"✅ DexScreener confirms liquidity lock: {lock_reason}")
-            else:
-                logger.warning(f"⚠️ DexScreener shows no lock evidence for {token_address[:8]}: {lock_reason}")
-                
-                # SAFETY CHECK: Only allow if VERY fresh (<6h) AND high liquidity
-                if token_age_hours < 6 and liquidity_usd >= MIN_LIQUIDITY_USD:
-                    logger.info(f"🎯 LENIENT MODE: Very fresh token ({token_age_hours:.1f}h) with ${liquidity_usd:,.0f} liquidity - allowing to graduated scoring")
-                else:
-                    # Hard reject: Either old enough that lock should exist, or insufficient liquidity
-                    logger.error(f"🚨 Fresh token {token_address[:8]} REJECTED: age={token_age_hours:.1f}h, liquidity=${liquidity_usd:,.0f}, lock={lock_reason}")
-                    security_details = {
-                        'token_address': token_address,
-                        'source': 'fallback_dexscreener_reject',
-                        'timestamp': int(time.time()),
-                        'is_safe': False,
-                        'security_score': 0,
-                        'risk_factors': ['NO_GOPLUS_DATA', f'NO_LOCK_age_{token_age_hours:.1f}h_liq_${liquidity_usd:.0f}'],
-                        'analysis_summary': f"REJECTED: No lock evidence (age {token_age_hours:.1f}h, need <6h with ${MIN_LIQUIDITY_USD:,.0f}+ liquidity)",
-                        'lp_locked': False,
-                        'ownership_renounced': False,
-                        'holder_count': 0,
-                        'security_verification_failed': True,
-                        'failure_reason': f'no_lock_age_{token_age_hours:.1f}h'
-                    }
-                    self._add_to_cache(token_address, security_details)
-                    return False, security_details
+            logger.info(f"✅ DexScreener confirms liquidity lock: {lock_reason}")
             
             # Use graduated scoring to assess risk - works for both locked and unlocked fresh tokens
             from graduated_security_scoring import verify_token_with_risk_scoring
