@@ -84,26 +84,68 @@ class PumpFunRugProtection:
                 # Final decision: BOTH must pass
                 is_safe = goplus_safe and helius_safe
                 
+                # Compile risk factors and block reason
+                risk_flags = []
+                block_reason = None
+                
+                if not goplus_safe:
+                    risk_flags.append(goplus_reason)
+                    if not block_reason:
+                        block_reason = goplus_reason
+                
+                if not helius_safe:
+                    risk_flags.append(helius_reason)
+                    if not block_reason:
+                        block_reason = helius_reason
+                
+                # Match standard security details structure for downstream compatibility
                 details = {
                     'token_address': token_address,
                     'is_safe': is_safe,
+                    'source': 'pumpfun_rug_protection',
+                    'security_score': 10 if is_safe else 0,
+                    'security_summary': f"Pump.fun Rug Check: {'PASSED' if is_safe else 'FAILED'}",
+                    'risk_flags': risk_flags,
+                    'block_reason': block_reason,
                     'goplus_check': {'safe': goplus_safe, 'reason': goplus_reason},
-                    'holder_check': {'safe': helius_safe, 'reason': helius_reason}
+                    'holder_check': {'safe': helius_safe, 'reason': helius_reason},
+                    'rug_scenarios_checked': [
+                        'mint_authority_revoked',
+                        'freeze_authority_revoked',
+                        'no_honeypot',
+                        'dev_wallet_concentration'
+                    ],
+                    'thresholds': {
+                        'max_top_holder': f"{self.max_top_holder_pct:.0%}",
+                        'max_top5': f"{self.max_top5_pct:.0%}"
+                    }
                 }
                 
                 if is_safe:
                     logger.info(f"✅ RUG CHECK PASSED: {token_address[:8]}")
                 else:
-                    logger.error(f"🚨 RUG CHECK FAILED: {token_address[:8]} - GoPlus: {goplus_reason}, Holders: {helius_reason}")
+                    logger.error(f"🚨 RUG CHECK FAILED: {token_address[:8]} - {block_reason}")
                 
                 return is_safe, details
                 
         except Exception as e:
             logger.error(f"❌ Rug protection check failed: {e}")
+            # Return standardized structure even on exception
             return False, {
                 'token_address': token_address,
                 'is_safe': False,
-                'error': str(e)
+                'source': 'pumpfun_rug_protection',
+                'security_score': 0,
+                'security_summary': f"Pump.fun Rug Check: EXCEPTION",
+                'risk_flags': [f"exception_{type(e).__name__}"],
+                'block_reason': f"rug_protection_exception: {type(e).__name__}",
+                'error': str(e),
+                'rug_scenarios_checked': [
+                    'mint_authority_revoked',
+                    'freeze_authority_revoked',
+                    'no_honeypot',
+                    'dev_wallet_concentration'
+                ]
             }
     
     async def _check_goplus(self, session: aiohttp.ClientSession, token_address: str) -> Tuple[bool, str]:

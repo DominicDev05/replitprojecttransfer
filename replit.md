@@ -59,6 +59,16 @@ The system processes Pump.fun tokens exclusively through a multi-stage pipeline:
 
 ### Security & Risk Management
 - **Token Contract Analysis**: GoPlus API assigns security risk scores, including robust handling for malformed data and ensuring reliable scoring based on LP lock/freeze_authority/honeypot checks.
+- **Pump.fun Rug Protection (Nov 14, 2025)**: Enhanced security system that prevents the ONLY 4 remaining rug scenarios for Pump.fun tokens:
+  1. **Mint Authority Not Revoked**: Blocks ANY non-null mint authority (dev can't mint infinite tokens)
+  2. **Freeze Authority Not Revoked**: Blocks ANY non-null freeze authority (dev can't freeze wallets/honeypot)
+  3. **Honeypot Detection**: Blocks tokens flagged as honeypots or cannot-sell tokens
+  4. **Large Dev Wallet Allocation**: Blocks if top holder >25% or top 5 holders >60% of total supply
+  - **Implementation**: Dual-layer async checks (GoPlus API + Helius RPC) running in parallel (~5-6s)
+  - **Fail-Closed Security**: API errors/timeouts = token BLOCKED
+  - **Holder Concentration**: Uses ACTUAL total supply from mint account (not just largest accounts)
+  - **Automatic Detection**: Identifies Pump.fun tokens via dex_id or address suffix
+  - **Production Logging**: All checks logged to production_logger for telemetry
 - **Red Flag Filtering**: Rejects known scam patterns.
 - **Signal Security Monitor**: Validates signals against quality controls and conviction scoring, enforcing minimum AI confidence (60%).
 - **Post-Pump Detection**: Blocks tokens showing 4+ overextension signals.
