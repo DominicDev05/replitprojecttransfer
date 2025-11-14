@@ -687,6 +687,7 @@ class PumpFunSecurityGate:
             return await self._compile_rejection(token_address, all_checks, goplus_result.reason, start_time)
         
         # Layer 2: On-chain authority verification (if GoPlus passed or unknown)
+        onchain_result = None  # Initialize to prevent unbound variable
         if goplus_result.result == CheckResult.PASS or not self.fail_closed:
             onchain_result = await self.on_chain.check(token_address)
             all_checks.append(('on_chain', onchain_result))
@@ -738,8 +739,8 @@ class PumpFunSecurityGate:
             'checks_passed': len([c for c in all_checks if c[1].result == CheckResult.PASS]),
             'checks_unknown': len([c for c in all_checks if c[1].result == CheckResult.UNKNOWN]),
             'goplus': goplus_result.details,
-            'on_chain': onchain_result.details if len(all_checks) > 1 else {},
-            'holders': holder_result.details if len(all_checks) > 2 else {},
+            'on_chain': onchain_result.details if onchain_result else {},
+            'holders': holder_result.details,
             'rug_scenarios_blocked': [
                 'mint_authority_revoked',
                 'freeze_authority_revoked',
