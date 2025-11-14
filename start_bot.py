@@ -862,7 +862,7 @@ async def main():
                                 # Log to ratio manager before sending
                                 signal_ratio_manager.log_signal_sent(token_data, signal_category, final_confidence, ai_reasoning)
 
-                                # >>> TRACE LOGGING: Main bot preparing to send signal (before duplicate check)
+                                # >>> TRACE LOGGING: Main bot preparing to send signal
                                 print(f"\n>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token={token_address[:16]}... decision={signal_type}")
                                 print(f">>> SEND DATA: signal_type={signal_type}, conviction_score={conviction_score}, final_confidence={final_confidence}")
                                 print(f">>> AI_REASONING: {ai_reasoning[:100]}...")
@@ -870,13 +870,13 @@ async def main():
                                 logger.info(f">>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token={token_name}, signal_type={signal_type}")
 
                                 # SIGNAL DUPLICATE CHECK: Skip if signal already sent recently
-                                # CRITICAL: This check MUST happen AFTER security verification (not before)
-                                # Otherwise tokens fail security but get marked as "sent", blocking future checks
+                                # CRITICAL: This check happens AFTER ALL validation (security/social/conviction)
+                                # Only tokens that passed everything reach this point
                                 try:
                                     from signal_deduplicator import should_send_signal
 
                                     if not should_send_signal(token_address):
-                                        logger.info(f"⏭️ Skipping {token_name} - signal already sent recently (post-security check)")
+                                        logger.info(f"⏭️ Skipping {token_name} - signal already sent recently")
                                         processed_tokens.add(token_address)
                                         continue
                                 except Exception as e:
