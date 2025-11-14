@@ -32,6 +32,11 @@ Focus: Minimize rugs and major losses through data-driven optimization.
   - Nov 14 Update: 30% → 40% (investigating if bonding curve contract counted as holder)
   - Top 5 combined: 55% → 65%
   - GoPlus UNKNOWN handling: Now uses graceful degradation - allows tokens if on-chain verification passes even when GoPlus returns UNKNOWN (common for new tokens)
+- CRITICAL FLOW BUG FIX (Nov 14, 2025): Fixed signal deduplication running BEFORE security checks, causing tokens to be blocked before reaching security gate. Changes:
+  - Moved signal_deduplicator check from line 336 (before security) to line 875 (after ALL validation: security/social/conviction)
+  - Made is_duplicate() read-only (removed auto-recording) - only mark_signal_sent() records after successful sends
+  - Implemented selective processed_tokens marking: success (line 906), conviction/social rejections (1146/1150), NO marking for Telegram failures (allows retries)
+  - Result: All tokens now reach security verification, failed Telegram sends can retry, production logs will show pumpfun_security_gate_pass/block events
 
 ## System Architecture
 
