@@ -58,89 +58,87 @@ class DexScreenerDataVerifier:
     
     def is_liquidity_locked_dexscreener(self, token_data: Dict[str, Any]) -> Tuple[bool, str]:
         """
-        Determine if liquidity is locked based on DexScreener data
+        Determine if liquidity is locked based on DexScreener data (CORRECTED FIELDS)
         
-        CORRECTED to check actual DexScreener API fields:
-        - pair['liquidity']['lockInfo'] with isLocked, percent, unlockDate
-        - pair['liquidity']['locked'] as fallback boolean
-        - pair['dexId'] for Pump.fun detection
+        DexScreener provides lock information through:
+        1. labels array containing "lpLocked" or "pumpFunLock"  
+        2. Pump.fun platform detection (locks by default)
+        3. liquidityLocked field (if present)
         
         Args:
-            token_data: Token data from DexScreener (processed by get_token_data_from_dexscreener)
-                The 'liquidity' field is already extracted as USD value
-                The 'info' field contains nested pair data including lockInfo
+            token_data: Token data from DexScreener (from get_token_data_from_dexscreener)
+                Expected fields: labels, liquidityLocked, liquidity, dex_id, etc.
             
         Returns:
-            Tuple of (is_locked, reason) - Returns True for explicit lock evidence
+            Tuple of (is_locked, reason) - Returns True for lock evidence
         """
-        import time
+        # Log raw data for debugging
+        logger.info(f"🔍 Checking liquidity lock for token_data keys: {list(token_data.keys())}")
         
-        # Log for debugging
-        logger.info(f"🔍 Checking liquidity lock - available keys: {list(token_data.keys())}")
-        
-        # PRIMARY METHOD: Check pair['liquidity']['lockInfo'] from DexScreener
-        # This is stored in token_data['info'] after processing
-        info = token_data.get('info', {})
-        
-        # Check for liquidity lock info in the nested structure
-        if isinstance(info, dict):
-            liquidity_info = info.get('liquidity', {})
-            
-            if isinstance(liquidity_info, dict):
-                # Check lockInfo object (primary source of truth)
-                lock_info = liquidity_info.get('lockInfo')
-                if lock_info and isinstance(lock_info, dict):
-                    is_locked = lock_info.get('isLocked', False)
-                    percent_locked = lock_info.get('percent', 0)
-                    unlock_date = lock_info.get('unlockDate')
-                    
-                    logger.info(f"🔒 DexScreener lockInfo found: isLocked={is_locked}, percent={percent_locked}%, unlockDate={unlock_date}")
-                    
-                    # Check if locked
-                    if is_locked:
-                        if unlock_date:
-                            # Verify unlock date is in the future
-                            try:
-                                unlock_timestamp = int(unlock_date) / 1000 if len(str(unlock_date)) > 10 else int(unlock_date)
-                                if unlock_timestamp > time.time():
-                                    return True, f"Liquidity locked until {unlock_date} ({percent_locked}% locked)"
-                            except:
-                                pass
-                        return True, f"DexScreener lockInfo: {percent_locked}% locked"
-                    
-                    # Check if high percentage locked (even if isLocked=False)
-                    if percent_locked >= 95:
-                        return True, f"DexScreener lockInfo: {percent_locked}% locked (≥95%)"
-                
-                # Fallback: Check 'locked' boolean field
-                if liquidity_info.get('locked', False):
-                    return True, "DexScreener liquidity.locked=true"
-        
-        # SECONDARY METHOD: Check for Pump.fun platform via dexId
-        # Pump.fun locks liquidity by default
-        dex_id = token_data.get('dex_id', '').lower()
-        if 'pump' in dex_id or 'pumpfun' in dex_id:
-            liquidity_usd = token_data.get('liquidity', 0)
-            if liquidity_usd > 1000:
-                logger.info(f"✅ Pump.fun token detected via dexId: {dex_id}")
-                return True, f"Pump.fun platform ({dex_id}) - locks liquidity by default"
-        
-        # TERTIARY METHOD: Check labels array (less reliable but useful)
+        # METHOD 1: Check labels array for explicit lock tags
+        # DexScreener uses labels like ["lpLocked", "v3", "pumpFunLock"]
         labels = token_data.get('labels', [])
         if labels and isinstance(labels, list):
+            # Convert to lowercase for comparison
             labels_lower = [str(label).lower() for label in labels]
             logger.info(f"📋 DexScreener labels: {labels}")
             
+            # Check for explicit LP lock labels
             if 'lplocked' in labels_lower:
                 return True, "DexScreener label: lpLocked"
-            if 'pumpfunlock' in labels_lower:
+            if 'pumpfunlock' in labels_lower or 'pumpfun' in labels_lower:
                 return True, "DexScreener label: pumpFunLock"
+            if 'locked' in labels_lower:
+                return True, "DexScreener label: locked"
+        
+        # METHOD 2: Check for Pump.fun platform (locks liquidity by default)
+        dex_id = token_data.get('dex_id', '').lower()
+        if 'pump' in dex_id:
+            liquidity = token_data.get('liquidity', 0)
+            if liquidity > 1000:
+                logger.info(f"✅ Pump.fun token detected: {dex_id} with ${liquidity:,.0f} liquidity")
+                return True, f"Pump.fun platform ({dex_id}) - locks liquidity by default"
+        
+        # METHOD 3: Check liquidityLocked field (if present)
+        # This field may contain liquidity.usd value or percentage
+        liquidity_locked_info = token_data.get('liquidityLocked')
+        if liquidity_locked_info:
+            logger.info(f"💧 liquidityLocked field present: {liquidity_locked_info}")
+            
+            # If it's a dict with usd field
+            if isinstance(liquidity_locked_info, dict):
+                locked_usd = float(liquidity_locked_info.get('usd', 0))
+                total_liquidity_usd = float(token_data.get('liquidity', 0))
+                
+                if locked_usd > 0 and total_liquidity_usd > 0:
+                    locked_percentage = (locked_usd / total_liquidity_usd) * 100
+                    logger.info(f"🔒 Locked liquidity: ${locked_usd:,.0f} / ${total_liquidity_usd:,.0f} ({locked_percentage:.1f}%)")
+                    
+                    # Require >= 95% locked to consider it safe
+                    if locked_percentage >= 95:
+                        return True, f"{locked_percentage:.1f}% of liquidity locked (${locked_usd:,.0f})"
+                    elif locked_percentage >= 80:
+                        return True, f"{locked_percentage:.1f}% of liquidity locked (partial lock, ${locked_usd:,.0f})"
+            
+            # If it's a boolean
+            elif isinstance(liquidity_locked_info, bool) and liquidity_locked_info:
+                return True, "liquidityLocked=true"
+            
+            # If it's a number (USD value)
+            elif isinstance(liquidity_locked_info, (int, float)) and liquidity_locked_info > 0:
+                return True, f"liquidityLocked=${liquidity_locked_info:,.0f}"
+        
+        # METHOD 4: Check boosts field (sometimes indicates locked liquidity)
+        boosts = token_data.get('boosts', {})
+        if boosts and isinstance(boosts, dict):
+            if boosts.get('liquidityLocked') or boosts.get('lpLocked'):
+                return True, "DexScreener boosts indicate LP locked"
         
         # FAIL-CLOSED: No explicit lock evidence found
         logger.warning(f"⚠️ No liquidity lock evidence found in DexScreener data")
-        logger.warning(f"   info.liquidity.lockInfo: {info.get('liquidity', {}).get('lockInfo', 'NOT PRESENT')}")
+        logger.warning(f"   Labels: {labels}")
         logger.warning(f"   dex_id: {dex_id}")
-        logger.warning(f"   labels: {labels}")
+        logger.warning(f"   liquidityLocked: {token_data.get('liquidityLocked', 'NOT PRESENT')}")
         
         return False, "No explicit liquidity lock evidence from DexScreener"
     
@@ -188,6 +186,15 @@ class DexScreenerDataVerifier:
                     
                     # Sort by liquidity and take the best pair
                     best_pair = max(solana_pairs, key=lambda x: float((x.get('liquidity') or {}).get('usd', 0)))
+                    
+                    # 🔍 DEBUG: Log raw DexScreener response to understand structure
+                    import json
+                    logger.info(f"🔍 RAW DEXSCREENER RESPONSE for {token_address[:8]}...")
+                    logger.info(f"   Keys: {list(best_pair.keys())}")
+                    logger.info(f"   Liquidity structure: {json.dumps(best_pair.get('liquidity', {}), indent=2)}")
+                    logger.info(f"   Labels: {best_pair.get('labels', [])}")
+                    logger.info(f"   Boosts: {best_pair.get('boosts', {})}")
+                    logger.info(f"   Info: {json.dumps(best_pair.get('info', {}), indent=2)}")
                     
                     # Extract accurate data including liquidity lock indicators
                     # 🔥 CRITICAL FIX: Use marketCap (actual) instead of fdv (theoretical max)

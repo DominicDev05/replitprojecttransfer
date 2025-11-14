@@ -56,7 +56,7 @@ class TokenRejection(db.Model):
     # Rejection details
     rejection_stage = db.Column(db.String(50), nullable=False)  # HARD_FILTER, BOT_VOLUME, CHART_FILTER, etc.
     rejection_reason = db.Column(db.String(500), nullable=False)
-    rejection_timestamp = db.Column(db.DateTime(timezone=True), server_default=db.func.now())
+    rejection_timestamp = db.Column(db.DateTime, default=datetime.utcnow)
     
     # Token metrics at rejection
     market_cap = db.Column(db.Float)
@@ -115,8 +115,8 @@ class TokenProcessingStats(db.Model):
     api_calls_made = db.Column(db.Integer, default=0)
     api_errors = db.Column(db.Integer, default=0)
     
-    created_at = db.Column(db.DateTime(timezone=True), server_default=db.func.now())
-    updated_at = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), onupdate=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
 class RejectionAnalytics(db.Model):
     """
@@ -136,8 +136,8 @@ class RejectionAnalytics(db.Model):
     avg_volume_24h = db.Column(db.Float)
     
     # Time analysis
-    first_seen = db.Column(db.DateTime(timezone=True), server_default=db.func.now())
-    last_seen = db.Column(db.DateTime(timezone=True), server_default=db.func.now())
+    first_seen = db.Column(db.DateTime, default=datetime.utcnow)
+    last_seen = db.Column(db.DateTime, default=datetime.utcnow)
     
     # Trend analysis
     trend_direction = db.Column(db.String(20))  # increasing, decreasing, stable
@@ -158,7 +158,7 @@ class ExitSignal(db.Model):
     token_symbol = db.Column(db.String(50))
     
     # Entry metrics
-    entry_timestamp = db.Column(db.DateTime(timezone=True), nullable=False)
+    entry_timestamp = db.Column(db.DateTime, nullable=False)
     entry_price = db.Column(db.Float, nullable=False)
     entry_market_cap = db.Column(db.Float, nullable=False)
     entry_liquidity = db.Column(db.Float)
@@ -169,7 +169,7 @@ class ExitSignal(db.Model):
     entry_ai_confidence = db.Column(db.Float)
     
     # Exit metrics
-    exit_timestamp = db.Column(db.DateTime(timezone=True), nullable=False)
+    exit_timestamp = db.Column(db.DateTime, nullable=False)
     exit_price = db.Column(db.Float, nullable=False)
     exit_market_cap = db.Column(db.Float)
     
@@ -247,8 +247,8 @@ class PositionContext(db.Model):
     is_active = db.Column(db.Boolean, default=True, index=True)  # Position still being monitored
     
     # Timestamps
-    created_at = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), index=True)
-    updated_at = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), onupdate=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
     # Indexes for querying
     __table_args__ = (
@@ -295,10 +295,10 @@ class HourlyStatistics(db.Model):
     top_performers = db.Column(db.Text, default='[]')  # JSON array
     
     # Timestamps
-    last_report_time = db.Column(db.DateTime(timezone=True), server_default=db.func.now())
-    last_report_slot = db.Column(db.DateTime(timezone=True), server_default=db.func.now())  # Hour-slot for deduplication
-    start_time = db.Column(db.DateTime(timezone=True), server_default=db.func.now())
-    updated_at = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), onupdate=datetime.utcnow)
+    last_report_time = db.Column(db.DateTime, default=datetime.utcnow)
+    last_report_slot = db.Column(db.DateTime, default=datetime.utcnow)  # Hour-slot for deduplication
+    start_time = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
 class SignalHistory(db.Model):
     """
@@ -316,8 +316,8 @@ class SignalHistory(db.Model):
     
     # Signal details
     signal_type = db.Column(db.String(50), nullable=False, index=True)  # BUY, LEARNING, TP_1, TP_2, TP_3, TP_4, SELL
-    signal_timestamp = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), index=True)
-    created_at = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), nullable=False)  # TIMESTAMPTZ to match production
+    signal_timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)  # 🔥 ADDED: Missing column for queries
     
     # Signal metrics
     roi_at_signal = db.Column(db.Float)  # ROI when signal was sent
@@ -330,7 +330,7 @@ class SignalHistory(db.Model):
     
     # Session tracking (prevents stale signal checks across restarts)
     monitoring_session_id = db.Column(db.String(64), index=True)  # UUID for each monitoring session
-    monitoring_session_start = db.Column(db.DateTime(timezone=True))  # When monitoring session started
+    monitoring_session_start = db.Column(db.DateTime)  # When monitoring session started
     
     # Indexes and constraints for fast lookups and duplicate prevention
     __table_args__ = (
@@ -338,7 +338,6 @@ class SignalHistory(db.Model):
         Index('idx_token_monitoring', 'token_address', 'monitoring_active'),
         Index('idx_session_id', 'monitoring_session_id'),
         # Unique constraint to prevent duplicate signals (database-level enforcement)
-        # CRITICAL: Column order MUST match production: (token_address, monitoring_session_id, signal_type)
         db.UniqueConstraint('token_address', 'monitoring_session_id', 'signal_type', 
                           name='uq_token_session_signal'),
     )
@@ -365,7 +364,7 @@ class MonitoringSession(db.Model):
     entry_price = db.Column(db.Float, nullable=False)
     entry_market_cap = db.Column(db.Float)
     entry_liquidity = db.Column(db.Float)
-    entry_timestamp = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), nullable=False)
+    entry_timestamp = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
     
     # Signal details
     signal_type = db.Column(db.String(50))  # SNIPER, EARLY_ENTRY, LEARNING
@@ -384,18 +383,18 @@ class MonitoringSession(db.Model):
     # ATH tracking
     all_time_high_price = db.Column(db.Float)
     all_time_high_roi = db.Column(db.Float, default=0.0)
-    all_time_high_timestamp = db.Column(db.DateTime(timezone=True))
+    all_time_high_timestamp = db.Column(db.DateTime)
     
     # Heartbeat for zombie detection
-    last_heartbeat_at = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), index=True)
+    last_heartbeat_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
     
     # Stop reason (when monitoring ends)
     stop_reason = db.Column(db.String(50))  # SELL_SIGNAL, MAX_TAKE_PROFITS, TIME_EXPIRED, ERROR
-    stopped_at = db.Column(db.DateTime(timezone=True))
+    stopped_at = db.Column(db.DateTime)
     
     # Timestamps
-    created_at = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), nullable=False)
-    updated_at = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), onupdate=datetime.utcnow)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
     # Indexes
     __table_args__ = (
@@ -420,14 +419,14 @@ class DiscoveredToken(db.Model):
     token_symbol = db.Column(db.String(50))
     
     # Discovery tracking
-    first_discovered_at = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), nullable=False)
+    first_discovered_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
     discovery_count = db.Column(db.Integer, default=1)  # How many times discovered
-    last_seen_at = db.Column(db.DateTime(timezone=True), server_default=db.func.now())
+    last_seen_at = db.Column(db.DateTime, default=datetime.utcnow)
     
     # Processing outcome
     was_signaled = db.Column(db.Boolean, default=False)  # Was a BUY/LEARNING signal sent?
     signal_type = db.Column(db.String(50))  # BUY, LEARNING, etc.
-    signal_sent_at = db.Column(db.DateTime(timezone=True))
+    signal_sent_at = db.Column(db.DateTime)
     
     # Entry metrics (from first discovery)
     entry_price = db.Column(db.Float)
@@ -475,7 +474,7 @@ class TelegramAuditLog(db.Model):
     error_message = db.Column(db.Text)
     
     # Timing
-    sent_at = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), index=True)
+    sent_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
     report_hour_slot = db.Column(db.DateTime, index=True)  # For hourly reports, the hour slot (e.g., 2025-10-06 14:00:00)
     
     # Response metadata
@@ -498,7 +497,7 @@ class EntryChartPatterns(db.Model):
     # Link to signal
     token_address = db.Column(db.String(64), nullable=False, index=True)
     token_symbol = db.Column(db.String(50))
-    signal_timestamp = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), index=True)
+    signal_timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
     signal_type = db.Column(db.String(50))  # BUY, LEARNING, SNIPER
     
     # Candlestick patterns
@@ -564,7 +563,7 @@ class ProductionLog(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     
     # Event classification
-    timestamp = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), nullable=False, index=True)
+    timestamp = db.Column(db.DateTime, default=datetime.utcnow, nullable=False, index=True)
     level = db.Column(db.String(20), nullable=False, index=True)  # INFO, WARNING, ERROR, CRITICAL
     event_type = db.Column(db.String(50), nullable=False, index=True)  # token_discovered, db_write, telegram_sent, etc.
     
@@ -606,12 +605,12 @@ class TokenPerformance(db.Model):
     token_symbol = db.Column(db.String(50))
     
     # Entry metrics
-    entry_timestamp = db.Column(db.DateTime(timezone=True), nullable=False)
+    entry_timestamp = db.Column(db.DateTime, nullable=False)
     entry_market_cap = db.Column(db.Float)
     entry_price = db.Column(db.Float)
     
     # Exit 1 (TP #1 or SELL)
-    exit1_timestamp = db.Column(db.DateTime(timezone=True))
+    exit1_timestamp = db.Column(db.DateTime)
     exit1_market_cap = db.Column(db.Float)
     exit1_price = db.Column(db.Float)
     exit1_roi_pct = db.Column(db.Float)
@@ -620,7 +619,7 @@ class TokenPerformance(db.Model):
     exit1_percent_sold = db.Column(db.Float)  # % of position sold
     
     # Exit 2 (TP #2 or SELL)
-    exit2_timestamp = db.Column(db.DateTime(timezone=True))
+    exit2_timestamp = db.Column(db.DateTime)
     exit2_market_cap = db.Column(db.Float)
     exit2_price = db.Column(db.Float)
     exit2_roi_pct = db.Column(db.Float)
@@ -629,7 +628,7 @@ class TokenPerformance(db.Model):
     exit2_percent_sold = db.Column(db.Float)
     
     # Exit 3 (TP #3 or SELL)
-    exit3_timestamp = db.Column(db.DateTime(timezone=True))
+    exit3_timestamp = db.Column(db.DateTime)
     exit3_market_cap = db.Column(db.Float)
     exit3_price = db.Column(db.Float)
     exit3_roi_pct = db.Column(db.Float)
@@ -649,7 +648,7 @@ class TokenPerformance(db.Model):
     outcome_category = db.Column(db.String(20))  # FAILURE (<0%), LOW_PERFORMER (0-60%), SUCCESSFUL (60%+)
     
     # Metadata
-    last_updated = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), onupdate=datetime.utcnow)
+    last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
     __table_args__ = (
         Index('idx_performance_outcome', 'outcome_category'),
@@ -669,7 +668,7 @@ class ExitChartPatterns(db.Model):
     # Link to exit signal
     token_address = db.Column(db.String(64), nullable=False, index=True)
     token_symbol = db.Column(db.String(50))
-    exit_timestamp = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), index=True)
+    exit_timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
     exit_type = db.Column(db.String(50))  # TP_1, TP_2, TP_3, SELL
     
     # ROI context at exit
