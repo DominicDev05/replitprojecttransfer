@@ -108,7 +108,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 # Import the discovery modules directly
 from solana_tracker_filtered_discovery import SolanaTrackerFilteredDiscovery
 from simple_market_validator import validate_token_market_cap
-from fixed_security_verification import SecureTokenVerifier
+# 🔒 NEW PUMP.FUN SECURITY GATE: 3-layer verification (GoPlus + On-Chain + Holder Concentration)
+from pumpfun_security_gate import PumpFunSecurityGate
 from social_verification import SocialVerifier
 from super_ai_engine import super_ai
 from dexscreener_data_verifier import verify_token_data
@@ -237,7 +238,8 @@ async def main():
 
     # Initialize components
     solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
-    security_verifier = SecureTokenVerifier()
+    # 🔒 NEW: Initialize Pump.fun Security Gate with 3-layer verification
+    security_verifier = PumpFunSecurityGate(fail_closed=True)
     social_verifier = SocialVerifier()
 
     # Initialize token monitoring system for take-profit and sell signals
@@ -536,15 +538,22 @@ async def main():
 
                             logger.info(f"✅ Market cap validation PASSED: ${current_market_cap:,.2f}")
 
-                        # FIXED SECURITY VERIFICATION - Using proper GoPlus API integration
-                        logger.info(f"🔒 Running comprehensive security verification for {token_name}")
-
-                        # Import the FIXED security verification system
-                        from fixed_security_verification import verify_token_security, verify_signal_confidence
+                        # 🔒 NEW PUMP.FUN SECURITY GATE - 3-layer verification system
+                        logger.info(f"🔒 Running Pump.fun security verification for {token_name}")
+                        logger.info(f"   Layer 1: GoPlus API (mint/freeze authority, honeypot)")
+                        logger.info(f"   Layer 2: On-chain verification (blockchain confirmation)")
+                        logger.info(f"   Layer 3: Holder concentration (prevent dev dumps)")
 
                         try:
-                            # Pass DexScreener data for liquidity lock cross-checking
-                            is_safe, security_details = await security_verifier.verify_token_security_goplus(token_address, token_data)
+                            # Pass DexScreener data for holder concentration analysis
+                            is_safe, security_details = await security_verifier.verify_token(token_address, token_data)
+                            
+                            # 📊 PRODUCTION LOGGING: Log security verification result
+                            if is_safe:
+                                prod_log.info('pumpfun_security_gate_pass', f'✅ Token {token_name} PASSED all 3 security checks', token_address=token_address, details=security_details)
+                            else:
+                                rejection_reason = security_details.get('rejection_reason', 'Unknown security failure')
+                                prod_log.error('pumpfun_security_gate_block', f'❌ Token {token_name} BLOCKED: {rejection_reason}', token_address=token_address, details=security_details)
 
                             if not is_safe:
                                 risk_score = security_details.get("risk_score", 10)
@@ -849,13 +858,15 @@ async def main():
                                 final_confidence = token_data.get('ai_confidence', 50)
                                 signal_category = token_data.get('signal_category', 'LEARNING_SIGNAL')
 
-                                # CONFIDENCE VERIFICATION: Block low confidence signals (like Gold Card rug pull)
-                                should_send, confidence_reason = verify_signal_confidence(final_confidence, token_data)
-
-                                if not should_send:
+                                # CONFIDENCE VERIFICATION: Block low confidence signals (minimum 60%)
+                                MIN_CONFIDENCE = 60
+                                if final_confidence < MIN_CONFIDENCE:
+                                    confidence_reason = f"AI confidence {final_confidence}% below minimum {MIN_CONFIDENCE}%"
                                     logger.error(f"🚨 SIGNAL BLOCKED: {token_name} - {confidence_reason}")
                                     rejection_tracker.log_rejection(token_data, "LOW_CONFIDENCE", confidence_reason)
                                     continue
+                                else:
+                                    confidence_reason = f"AI confidence {final_confidence}% meets minimum {MIN_CONFIDENCE}%"
 
                                 logger.info(f"✅ Confidence check PASSED: {token_name} - {confidence_reason}")
 

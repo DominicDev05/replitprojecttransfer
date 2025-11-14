@@ -1229,16 +1229,17 @@ class TelegramSignalService:
         
         # 🚨 CRITICAL CONFIDENCE BYPASS PROTECTION 🚨
         # Validate confidence even in unified sender to prevent bypasses
-        try:
-            from fixed_security_verification import verify_signal_confidence
-            should_send, confidence_reason = verify_signal_confidence(ai_confidence, token_data)
-            
-            if not should_send:
-                logger.error(f"🚨 [UnifiedSender] CONFIDENCE BYPASS BLOCKED: {token_name} - {confidence_reason}")
-                self._mark_as_sent(token_data, "buy", None, {'blocked_reason': confidence_reason})  # Mark as processed to prevent retries
-                return False
-        except Exception as e:
-            logger.warning(f"⚠️ [UnifiedSender] Confidence verification failed: {e}")
+        MIN_CONFIDENCE = 60
+        final_confidence = token_data.get('ai_confidence', 50)
+        
+        if final_confidence < MIN_CONFIDENCE:
+            confidence_reason = f"Confidence {final_confidence:.1f}% below {MIN_CONFIDENCE}% minimum"
+            logger.error(f"🚨 [UnifiedSender] CONFIDENCE BYPASS BLOCKED: {token_name} - {confidence_reason}")
+            self._mark_as_sent(token_data, "buy", None, {'blocked_reason': confidence_reason})  # Mark as processed to prevent retries
+            return False
+        
+        confidence_reason = f"Confidence {final_confidence:.1f}% meets {MIN_CONFIDENCE}% minimum"
+        logger.info(f"✅ [UnifiedSender] Confidence check passed: {token_name} - {confidence_reason}")
         
         # Create the properly formatted signal message
         try:
