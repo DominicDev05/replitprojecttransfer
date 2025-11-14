@@ -1,0 +1,148 @@
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,291 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: The Audit Oracle (dexId: pumpfun-amm)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,292 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: U.S. Crypto Reserve Index ($389907 MC)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,292 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Play Solana COIN@ ($239375 MC)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,292 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Dogecoin ($278369 MC)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,292 - solana_tracker_discovery - INFO - ✅ Age validated: U.S. Crypto Reserve Index (1109.4 min old)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,292 - solana_tracker_discovery - INFO - ✅ Age validated: Dogecoin (467.4 min old)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,293 - solana_tracker_discovery - INFO - ✅ Age validated: Emotional Damage (1395.6 min old)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,293 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Emotional Damage ($107061 MC)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,293 - solana_tracker_discovery - INFO - ✅ Age validated: konekt.market (75.7 min old)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,293 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Copium ($164470 MC)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,292 - solana_tracker_discovery - INFO - ✅ Age validated: Play Solana COIN@ (160.9 min old)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,292 - solana_tracker_discovery - INFO - ✅ Age validated: 🐶𝕏 Dogs (12.6 min old)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,292 - solana_tracker_discovery - INFO - ✅ Age validated: U.S. Crypto Reserve Index (34.1 min old)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,292 - solana_tracker_discovery - INFO - ✅ Age validated: SolidoMoney (11.4 min old)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,292 - solana_tracker_discovery - INFO - ✅ Age validated: Pieverse Token (29.5 min old)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,292 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: U.S. Crypto Reserve Index ($216338 MC)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,292 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 🐶𝕏 Dogs ($306985 MC)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,292 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: DoubleZero ($206550 MC)
+2025-11-15 00:50:04.29
+3e585b91
+User
+2025-11-14 16:50:04,292 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Pieverse Token ($239004 MC)
+2025-11-15 00:50:04.30
+3e585b91
+User
+2025-11-14 16:50:04,304 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Copium - allowing processing
+2025-11-15 00:50:05.64
+3e585b91
+User
+2025-11-14 16:50:05,649 - __main__ - INFO - ⏭️ Skipping Copium - signal already sent recently
+2025-11-15 00:50:05.64
+3e585b91
+User
+2025-11-14 16:50:05,649 - __main__ - INFO - 📊 METRICS: 15 discovered → 2 passed volume → 2 for processing
+2025-11-15 00:50:05.64
+3e585b91
+User
+2025-11-14 16:50:05,649 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating konekt.market - retry system candidate
+2025-11-15 00:50:05.64
+3e585b91
+User
+2025-11-14 16:50:05,649 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: CUc1tBi1tC... sent 372s ago
+2025-11-15 00:50:05.64
+3e585b91
+User
+2025-11-14 16:50:05,649 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Copium - retry system candidate
+2025-11-15 00:50:05.64
+3e585b91
+User
+2025-11-14 16:50:05,649 - __main__ - INFO - ✅ Found 2 tokens for processing
+2025-11-15 00:50:05.65
+3e585b91
+User
+2025-11-14 16:50:05,650 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-11-15 00:50:05.65
+3e585b91
+User
+2025-11-14 16:50:05,650 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-11-15 00:50:05.65
+3e585b91
+User
+2025-11-14 16:50:05,650 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-11-15 00:50:05.65
+3e585b91
+User
+2025-11-14 16:50:05,650 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2025-11-15 00:50:05.65
+3e585b91
+User
+2025-11-14 16:50:05,650 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: 9GuqvJbdtS... sent 368s ago
+2025-11-15 00:50:05.65
+3e585b91
+User
+2025-11-14 16:50:05,650 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-11-15 00:50:05.65
+3e585b91
+User
+2025-11-14 16:50:05,650 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-11-15 00:50:05.65
+3e585b91
+User
+2025-11-14 16:50:05,650 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-11-15 00:50:05.65
+3e585b91
+User
+2025-11-14 16:50:05,650 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-11-15 00:50:05.65
+3e585b91
+User
+2025-11-14 16:50:05,650 - __main__ - INFO - ⏭️ Skipping konekt.market - signal already sent recently
+2025-11-15 00:50:05.65
+3e585b91
+User
+2025-11-14 16:50:05,650 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
