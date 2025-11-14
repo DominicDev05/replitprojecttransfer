@@ -1,0 +1,156 @@
+2025-11-15 00:37:29.64
+524819f5
+User
+"liquidityUsd": 554609.9647538441,
+2025-11-15 00:37:29.64
+524819f5
+User
+"lpBurn": 0,
+2025-11-15 00:37:29.64
+524819f5
+User
+"market": "pumpfun-amm",
+2025-11-15 00:37:29.64
+524819f5
+User
+"marketCapUsd": 389906.84783681156,
+2025-11-15 00:37:29.64
+524819f5
+User
+"mint": "C71kDG1agKhcamdkJqJE7bDpjJ6oq483bPNZJkJ8yvne",
+2025-11-15 00:37:29.64
+524819f5
+User
+"mintAuthority": null,
+2025-11-15 00:37:29.64
+524819f5
+User
+"name": "U.S. Crypto Reserve Index",
+2025-11-15 00:37:29.64
+524819f5
+User
+"poolAddress": "9di4c4JyamCcGK9CL3LZgFyZPi47te5wazZFTZCg8FFa",
+2025-11-15 00:37:29.64
+524819f5
+User
+"priceUsd": 0.0003899068956696303,
+2025-11-15 00:37:29.64
+524819f5
+User
+"quoteToken": "So11111111111111111111111111111111111111112",
+2025-11-15 00:37:29.64
+524819f5
+User
+"sells": 3221,
+2025-11-15 00:37:29.64
+524819f5
+User
+"snipers": 1.0132,
+2025-11-15 00:37:29.64
+524819f5
+User
+"socials": {
+2025-11-15 00:37:29.64
+524819f5
+User
+"twitter": "https://x.com/WhiteHouse/status/1986141789359652979",
+2025-11-15 00:37:29.64
+524819f5
+User
+"website": "https://truthsocial.com/@realDonaldTrump/posts/114093526901586124"
+2025-11-15 00:37:29.64
+524819f5
+User
+},
+2025-11-15 00:37:29.64
+524819f5
+User
+"status": "default",
+2025-11-15 00:37:29.64
+524819f5
+User
+"symbol": "USCR",
+2025-11-15 00:37:29.64
+524819f5
+User
+"tokenDetails": {
+2025-11-15 00:37:29.64
+524819f5
+User
+"creator": "7nnsiGkDgntc6cXtHTihJCkLp3DzdwrqcVnv2ACAV9vB",
+2025-11-15 00:37:29.64
+524819f5
+User
+"time": 1763072437,
+2025-11-15 00:37:29.64
+524819f5
+User
+"tx": "4TsFq7y839pFiksVrYZCZNfBDo5wif4gyA3oi5yN1GdKRuUu7h4bEqBFvzepjcdsoWBDRC59UWCi2EeWJmm1ZZxK"
+2025-11-15 00:37:29.64
+524819f5
+User
+"totalTransactions": 6450,
+2025-11-15 00:37:29.64
+524819f5
+User
+"volume_24h": 413523,
+2025-11-15 00:37:29.64
+524819f5
+User
+"volume_30m": 234911,
+2025-11-15 00:37:29.64
+524819f5
+User
+"buys": 3127,
+2025-11-15 00:37:29.64
+524819f5
+User
+"hasSocials": true,
+2025-11-15 00:37:29.64
+524819f5
+User
+"insiders": 0,
+2025-11-15 00:37:31.26
+524819f5
+User
+2025-11-14 16:37:31,261 - __main__ - INFO - 📊 METRICS: 0 discovered → 0 passed volume → 0 for processing
+2025-11-15 00:37:31.26
+524819f5
+User
+2025-11-14 16:37:31,262 - __main__ - INFO - ❌ No tokens found in this discovery cycle
+2025-11-15 00:37:31.26
+524819f5
+User
+2025-11-14 16:37:31,262 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-11-15 00:37:31.26
+524819f5
+User
+2025-11-14 16:37:31,262 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-11-15 00:37:31.26
+524819f5
+User
+2025-11-14 16:37:31,262 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-11-15 00:37:31.26
+524819f5
+User
+2025-11-14 16:37:31,262 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-11-15 00:37:31.26
+524819f5
+User
+2025-11-14 16:37:31,262 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-11-15 00:37:31.26
+524819f5
+User
+2025-11-14 16:37:31,262 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+2025-11-15 00:37:31.26
+524819f5
+User
+2025-11-14 16:37:31,262 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-11-15 00:37:31.26
+524819f5
+User
+2025-11-14 16:37:31,262 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-11-15 00:37:31.26
+524819f5
+User
+2025-11-14 16:37:31,263 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...

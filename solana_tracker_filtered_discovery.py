@@ -245,21 +245,31 @@ class SolanaTrackerFilteredDiscovery:
             
             def resolve_pumpfun_dex(token):
                 """
-                Extract dexId from Solana Tracker API response.
-                Solana Tracker returns dex info in nested structures, not at top level.
-                Checks: token['dexId'], token['dex'], token['dexes'][*]['dexId']
+                Extract pump.fun identifier from Solana Tracker API response.
+                
+                PRIMARY METHOD: Check 'market' field for 'pumpfun-amm' or variations
+                FALLBACK METHODS: Check dexId, dex, dexes[], markets[] arrays
+                
+                Returns:
+                    str: The pump.fun identifier if found, None otherwise
                 """
-                # Try top-level dexId first
+                # 🎯 PRIMARY: Check 'market' field (Solana Tracker's actual pump.fun identifier)
+                # Example: "market": "pumpfun-amm" or "market": "pumpfun"
+                market = str(token.get('market', '')).lower().strip()
+                if market and ('pumpfun' in market or 'pump.fun' in market):
+                    return market  # Return the actual market value
+                
+                # FALLBACK: Try top-level dexId field
                 dex_id = str(token.get('dexId', '')).lower().strip()
                 if dex_id and dex_id in VALID_PUMPFUN_DEX_IDS:
                     return dex_id
                 
-                # Try top-level 'dex' field
+                # FALLBACK: Try top-level 'dex' field
                 dex_id = str(token.get('dex', '')).lower().strip()
                 if dex_id and dex_id in VALID_PUMPFUN_DEX_IDS:
                     return dex_id
                 
-                # Try nested dexes array (common in Solana Tracker responses)
+                # FALLBACK: Try nested dexes array
                 dexes = token.get('dexes', [])
                 if isinstance(dexes, list):
                     for dex_obj in dexes:
@@ -268,7 +278,7 @@ class SolanaTrackerFilteredDiscovery:
                             if nested_dex_id and nested_dex_id in VALID_PUMPFUN_DEX_IDS:
                                 return nested_dex_id
                 
-                # Try markets array
+                # FALLBACK: Try markets array
                 markets = token.get('markets', [])
                 if isinstance(markets, list):
                     for market_obj in markets:
