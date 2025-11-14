@@ -1,0 +1,57 @@
+2025-11-14 14:45:18.21
+d27c228e
+User
+2025-11-14 13:45:18,209 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: 996ie2bkqa... sent 184s ago
+
+2025-11-14 14:45:18.21
+d27c228e
+User
+2025-11-14 13:45:18,209 - __main__ - INFO - ⏭️ Skipping BlockchainFX - signal already sent recently
+2025-11-14 14:45:18.21
+d27c228e
+User
+2025-11-14 13:45:18,209 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Sol Packs - retry system candidate
+2025-11-14 14:45:18.21
+d27c228e
+User
+2025-11-14 13:45:18,209 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: 3MGzZ3aeii... sent 368s ago
+2025-11-14 14:45:18.21
+d27c228e
+User
+2025-11-14 13:45:18,210 - __main__ - INFO - ⏭️ Skipping Sol Packs - signal already sent recently
+2025-11-14 14:45:18.21
+d27c228e
+User
+2025-11-14 13:45:18,210 - __main__ - INFO - 🆕 FIRST-TIME: Processing new token: Mog Coin
+2025-11-14 14:45:18.21
+d27c228e
+User
+2025-11-14 13:45:18,213 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Mog Coin - allowing processing
+2025-11-14 14:45:18.21
+d27c228e
+User
+2025-11-14 13:45:18,215 - __main__ - INFO - 💾 Saved Mog Coin (EhRB3AwM...) to memory to prevent reprocessing
+2025-11-14 14:45:18.21
+d27c228e
+User
+2025-11-14 13:45:18,215 - __main__ - INFO - 🔍 Verifying data with DexScreener for Mog Coin
+2025-11-14 14:45:18.33
+d27c228e
+User
+2025-11-14 13:45:18,336 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for EhRB3AwM...
+2025-11-14 14:45:18.33
+d27c228e
+User
+2025-11-14 13:45:18,336 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info', 'boosts']
+2025-11-14 14:45:18.33
+d27c228e
+User
+2025-11-14 13:45:18,336 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-11-14 14:45:18.33
+d27c228e
+User
+"usd": 32956.04,
+2025-11-14 14:45:18.33
+d27c228e
+User
+"base": 153571325,
