@@ -317,7 +317,7 @@ class SignalHistory(db.Model):
     # Signal details
     signal_type = db.Column(db.String(50), nullable=False, index=True)  # BUY, LEARNING, TP_1, TP_2, TP_3, TP_4, SELL
     signal_timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
-    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)  # 🔥 ADDED: Missing column for queries
+    created_at = db.Column(db.DateTime(timezone=True), server_default=db.func.now(), nullable=False)  # TIMESTAMPTZ to match production
     
     # Signal metrics
     roi_at_signal = db.Column(db.Float)  # ROI when signal was sent
