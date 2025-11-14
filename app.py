@@ -2,6 +2,7 @@ import os
 
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
+from flask_migrate import Migrate
 from sqlalchemy.orm import DeclarativeBase
 from werkzeug.middleware.proxy_fix import ProxyFix
 
@@ -25,8 +26,10 @@ app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
 # initialize the app with the extension, flask-sqlalchemy >= 3.0.x
 db.init_app(app)
 
-with app.app_context():
-    # Make sure to import the models here or their tables won't be created
-    import models  # noqa: F401
+# Initialize Flask-Migrate for proper database migrations
+# This satisfies Replit's deployment validation requirements
+migrate = Migrate(app, db)
 
-    db.create_all()
+with app.app_context():
+    # Import all models to ensure they're registered with SQLAlchemy
+    import models  # noqa: F401
