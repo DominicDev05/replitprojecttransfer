@@ -1,0 +1,37 @@
+2025-11-15 00:12:45.67
+49f1e16f
+User
+2025-11-14 16:12:45,677 - token_monitoring_manager - INFO - 🔧 TokenMonitoringManager initialized
+
+2025-11-15 00:12:45.71
+49f1e16f
+User
+2025-11-14 16:12:45,714 - token_monitoring_manager - INFO - ✅ Recovered monitoring for 0 tokens
+2025-11-15 00:12:46.03
+49f1e16f
+User
+2025-11-14 16:12:46,039 - solana_tracker_discovery - INFO - 🔄 Retry system: 23 ready, 0 cooling down, 75 blocked
+2025-11-15 00:12:46.03
+49f1e16f
+User
+2025-11-14 16:12:46,039 - solana_tracker_discovery - INFO - 🔍 Searching for pre-filtered tokens via Solana Tracker API...
+2025-11-15 00:12:46.48
+49f1e16f
+User
+2025-11-14 16:12:46,481 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: U.S. Crypto Reserve Index (no pump.fun dexId found)
+2025-11-15 00:12:46.48
+49f1e16f
+User
+2025-11-14 16:12:46,481 - solana_tracker_discovery - WARNING - 🔍 DEBUG: Sample dropped token structure for Dogecoin: {'id': '27JrSZjjvCmTovccSzSdGRUM2EcUJnwXshfMEjhCATLC_YKGp88nSjG4dRM8TW4dWcxVoga87RXFfuYaR7Yd4hqr', 'name': 'Dogecoin', 'symbol': 'DOGE', 'mint': '27JrSZjjvCmTovccSzSdGRUM2EcUJnwXshfMEjhCATLC', 'image': 'https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmcFsMcuFqNmP8PSCcztxS7rL6tSSfrLmgyew3gsh8hE3G', 'decimals': 6, 'hasSocials': True, 'poolAddress': 'YKGp88nSjG4dRM8TW4dWcxVoga87RXFfuYaR7Yd4hqr', 'liquidityUsd': 457671.87224241, 'marketCapUsd': 278368.87485910027, 'priceUsd': 0.0002783689067803131, 'lpBurn': 0, 'market': 'pumpfun-amm', 'quoteToken': 'So11111111111111111111111111111111111111112', 'freezeAuthority': None, 'mintAuthority': None, 'deployer': '2EArmLchR1dEjdbcfrzyAEHscrm76SLagKX3EciFgdDi', 'status': 'default', 'createdAt': 1763110962678, 'lastUpdated': 1763115650462, 'holders': 2482, 'launchpad': None, 'buys': 3127, 'sells': 3110, 'totalTransactions': 6237, 'volume': 18565405.97977752, 'volume_5m': 210134, 'volume_15m': 215775, 'volume_30m': 219461, 'volume_1h': 228088, 'volume_6h': 236826, 'volume_12h': 236826, 'volume_24h': 236826, 'top10': 12.8059, 'dev': 82.206, 'insiders': 0, 'snipers': 0, 'socials': {'twitter': 'https://x.com/dogecoinonX', 'telegram': 'https://t.me/Dogecoinontg', 'website': 'https://dogecoinsolana.com/'}, 'tokenDetails': {'creator': '2EArmLchR1dEjdbcfrzyAEHscrm76SLagKX3EciFgdDi', 'tx': '4je5Beypi9RBBqcjGKZHXZ3Rp8itrtSeEGzUPzG9FtEMSwZeHpeh8kEvB6p53T24rkQnBVjuXKk8jWPot59pkmHQ', 'time': 1763110963}}
+2025-11-15 00:12:46.48
+49f1e16f
+User
+2025-11-14 16:12:46,482 - solana_tracker_discovery - WARNING - 🔍 DEBUG: Sample dropped token structure for Play Solana COIN@: {'id': 'CiKXrxSy32g33GKhYmYYHtBr6Lw3wiE8sTpbpHvtXNgg_HFxC2SZbrE1cv4e4DnK77yMeuv3av2PF7dMDh2ThypZd', 'name': 'Play Solana COIN@', 'symbol': 'PLAYSOLANA', 'mint': 'CiKXrxSy32g33GKhYmYYHtBr6Lw3wiE8sTpbpHvtXNgg', 'image': 'https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmWs5WuLNu4EpB22s7jwXAmMMdkTGe9FjNKBuYj65tQLGR', 'decimals': 6, 'hasSocials': True, 'poolAddress': 'HFxC2SZbrE1cv4e4DnK77yMeuv3av2PF7dMDh2ThypZd', 'liquidityUsd': 409689.6222944168, 'marketCapUsd': 239375.2178307378, 'priceUsd': 0.00023937522198170833, 'lpBurn': 0, 'market': 'pumpfun-amm', 'quoteToken': 'So11111111111111111111111111111111111111112', 'freezeAuthority': None, 'mintAuthority': None, 'deployer': '8awZ5WxN9v445maj88nee1FtZ5bdwxtgZ1HPWEQRxWcy', 'status': 'default', 'createdAt': 1763129351579, 'lastUpdated': 1763131498103, 'holders': 1146, 'launchpad': None, 'buys': 1760, 'sells': 1743, 'totalTransactions': 3503, 'volume': 8011345.902210409, 'volume_5m': 218560, 'volume_15m': 230643, 'volume_30m': 238398, 'volume_1h': 245074, 'volume_6h': 245074, 'volume_12h': 245074, 'volume_24h': 245074, 'top10': 10.7624, 'dev': 0, 'insiders': 0, 'snipers': 0, 'socials': {'twitter': 'https://x.com/playsolana', 'telegram': 'https://t.me/playsolanaofficial', 'website': 'https://www.playsolana.com/'}, 'fees': {'total': 0.000106, 'totalTrading': 0.0001, 'totalTips': 6e-06}, 'tokenDetails': {'creator': '8awZ5WxN9v445maj88nee1FtZ5bdwxtgZ1HPWEQRxWcy', 'tx': '3m1VfwLzKn85XNezvk1nSGcbD6py1pT14eEMNufYXJSEho7bRaj1AiF3LRbM3SCWyar9YRYwr3vSh2LYY1unZQTW', 'time': 1763129352}}
+2025-11-15 00:12:46.48
+49f1e16f
+User
+2025-11-14 16:12:46,482 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: @Lighter_xyz (no pump.fun dexId found)
+2025-11-15 00:12:46.48
+49f1e16f
+User
+2025-11-14 16:12:46,482 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Archivas (no pump.fun dexId found)
