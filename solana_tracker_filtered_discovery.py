@@ -247,7 +247,8 @@ class SolanaTrackerFilteredDiscovery:
                 """
                 Extract pump.fun identifier from Solana Tracker API response.
                 
-                PRIMARY METHOD: Check 'market' field for 'pumpfun-amm', 'pumpswap', or variations
+                PRIMARY METHOD: Check 'market' field for pump.fun graduation paths
+                SECONDARY: Verify launchpad data for pump.fun origin
                 FALLBACK METHODS: Check dexId, dex, dexes[], markets[] arrays
                 
                 Returns:
@@ -255,10 +256,26 @@ class SolanaTrackerFilteredDiscovery:
                 """
                 # 🎯 PRIMARY: Check 'market' field (Solana Tracker's actual pump.fun identifier)
                 # Bonding curve tokens: "market": "pumpfun-amm" (<$69K MC)
-                # Graduated tokens: "market": "pumpswap" (≥$69K MC, burned LP on Raydium)
+                # Graduated tokens (3 possible paths after bonding curve completion):
+                #   - "pumpswap": Graduated to Raydium via PumpSwap (most common)
+                #   - "meteora-curve": Graduated to Meteora DEX (alternative path)
+                #   - "raydium": Direct Raydium listing (rare)
                 market = str(token.get('market', '')).lower().strip()
                 if market and ('pumpfun' in market or 'pump.fun' in market or 'pumpswap' in market):
                     return market  # Return the actual market value
+                
+                # 🎯 SECONDARY: Check for Meteora graduation from pump.fun
+                # Meteora is a valid graduation path for pump.fun tokens
+                # Verify by checking launchpad data or image URL for pump.fun origin
+                if market == 'meteora-curve':
+                    # Verify this is actually a pump.fun token via launchpad data
+                    launchpad = token.get('launchpad', {})
+                    image_url = str(token.get('image', '')).lower()
+                    
+                    # Check if launchpad has pump.fun characteristics (curvePercentage exists)
+                    # OR if image comes from images.pump.fun domain
+                    if (isinstance(launchpad, dict) and 'curvePercentage' in launchpad) or 'pump.fun' in image_url:
+                        return market  # Accept meteora-curve as valid pump.fun graduation
                 
                 # FALLBACK: Try top-level dexId field
                 dex_id = str(token.get('dexId', '')).lower().strip()
