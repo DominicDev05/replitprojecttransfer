@@ -686,9 +686,10 @@ class PumpFunSecurityGate:
         if goplus_result.result == CheckResult.BLOCK:
             return await self._compile_rejection(token_address, all_checks, goplus_result.reason, start_time)
         
-        # Layer 2: On-chain authority verification (if GoPlus passed or unknown)
+        # Layer 2: On-chain authority verification (ALWAYS run unless GoPlus explicitly blocked)
+        # CRITICAL FIX: Run on-chain check for PASS or UNKNOWN results to enable graceful degradation
         onchain_result = None  # Initialize to prevent unbound variable
-        if goplus_result.result == CheckResult.PASS or not self.fail_closed:
+        if goplus_result.result != CheckResult.BLOCK:
             onchain_result = await self.on_chain.check(token_address)
             all_checks.append(('on_chain', onchain_result))
             

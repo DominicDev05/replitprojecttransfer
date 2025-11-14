@@ -1,0 +1,111 @@
+
+2025-11-14 19:01:54,917 - __main__ - INFO - ✅ Market cap validation PASSED: $226,617.00
+
+2025-11-15 03:01:54.91
+9a82055c
+User
+2025-11-14 19:01:54,917 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: CUc1tBi1 REJECTED - fail_closed_unknown_checks_goplus (0.00s)
+2025-11-15 03:01:55.64
+9a82055c
+User
+2025-11-14 19:01:55,644 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Copium: Security verification failed - Risk score: 10, Factors:
+2025-11-15 03:01:55.64
+9a82055c
+User
+2025-11-14 19:01:55,647 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: wopill
+2025-11-15 03:01:55.64
+9a82055c
+User
+2025-11-14 19:01:55,647 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating wopill - retry system candidate
+2025-11-15 03:01:55.64
+9a82055c
+User
+2025-11-14 19:01:55,649 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for wopill - allowing processing
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,650 - __main__ - INFO - 🔍 Verifying data with DexScreener for wopill
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,650 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $229 for wopill (missing data)
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,650 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for wopill (missing data)
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,650 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $1,447,182 for wopill (missing data)
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,650 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $39,616 → $7,755 for wopill (using accurate on-chain data (was $39,616))
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,650 - dexscreener_data_verifier - ERROR - 🚨 LIQUIDITY MISMATCH: Solana Tracker claimed $39,616 but actual is $7,755
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,650 - dexscreener_data_verifier - INFO - 🔧 Correcting market_cap: $151,783 → $5,271 for wopill (96.5% difference)
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,650 - __main__ - INFO - 💾 Saved wopill (CP3wKJeE...) to memory to prevent reprocessing
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,650 - dexscreener_data_verifier - INFO - Using cached DexScreener data for CP3wKJeEDB2ho2h6D3ZKbt4xAJCyADAYFPfV1p6apump
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,650 - dexscreener_data_verifier - INFO - ✅ Data corrected for wopill using DexScreener
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,651 - __main__ - INFO - 📈 Analyzing chart trends for wopill
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,650 - __main__ - INFO - ✅ Data corrected by DexScreener for wopill
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,652 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: wopill blocked - Token crashed 90.8% from peak
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,652 - chart_analyzer - INFO - 📊 Trend Score: -3 (direction=neutral, stage=death)
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,653 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,653 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,653 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-11-15 03:01:55.65
+9a82055c
+User
+2025-11-14 19:01:55,653 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-11-15 03:04:55.68
+9a82055c
+User
+2025-11-14 19:04:55,684 - __main__ - INFO - 🔍 Starting discovery cycle...
+2025-11-15 03:04:55.68
+9a82055c
+User
+2025-11-14 19:04:55,684 - solana_tracker_discovery - INFO - 🎯 Starting Solana Tracker filtered token discovery...
+2025-11-15 03:04:55.68
+9a82055c
+User
+2025-11-14 19:04:55,685 - solana_tracker_discovery - INFO - 📚 Loaded 6 already-processed token addresses from memory
+2025-11-15 03:04:55.68
+9a82055c
+User
+2025-11-14 19:04:55,687 - solana_tracker_discovery - INFO - 🔍 Searching for pre-filtered tokens via Solana Tracker API...

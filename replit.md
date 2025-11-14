@@ -37,6 +37,7 @@ Focus: Minimize rugs and major losses through data-driven optimization.
   - Made is_duplicate() read-only (removed auto-recording) - only mark_signal_sent() records after successful sends
   - Implemented selective processed_tokens marking: success (line 906), conviction/social rejections (1146/1150), NO marking for Telegram failures (allows retries)
   - Result: All tokens now reach security verification, failed Telegram sends can retry, production logs will show pumpfun_security_gate_pass/block events
+- CRITICAL GRACEFUL DEGRADATION BUG FIX (Nov 14, 2025): Fixed PumpFunSecurityGate skipping on-chain verification when GoPlus returns UNKNOWN. Issue: Line 691 only ran on-chain checks if GoPlus PASSED or fail_closed=False, causing all UNKNOWN GoPlus results to fail immediately without fallback verification. Fix: Changed condition from `if goplus_result.result == CheckResult.PASS or not self.fail_closed:` to `if goplus_result.result != CheckResult.BLOCK:` to always run on-chain + holder checks unless GoPlus explicitly blocked. Result: Graceful degradation now functional - tokens with UNKNOWN GoPlus but PASSED on-chain verification are approved.
 
 ## System Architecture
 
