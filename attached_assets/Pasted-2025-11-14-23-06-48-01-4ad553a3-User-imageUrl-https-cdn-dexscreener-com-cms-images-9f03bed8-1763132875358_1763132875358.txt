@@ -1,0 +1,152 @@
+2025-11-14 23:06:48.01
+4ad553a3
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/9f03bed8e346a039f3710797d12ad795e14036d466e442ddbce27e41ae27b0f5?width=64&height=64&quality=90",
+2025-11-14 23:06:48.01
+4ad553a3
+User
+"header": "https://cdn.dexscreener.com/cms/images/50cd4530455430c3d750b3afb3c4990b64f9b4eb47f1283c1880ab4ccf0492b8?width=128&height=128&quality=90",
+2025-11-14 23:06:48.01
+4ad553a3
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/BqyXGyQ3VYKyZS13HvzeVeUBiyKd4xMYXPDR9KWNpump?timestamp=1763132700000",
+2025-11-14 23:06:48.01
+4ad553a3
+User
+"websites": [],
+2025-11-14 23:06:48.01
+4ad553a3
+User
+"socials": [
+2025-11-14 23:06:48.01
+4ad553a3
+User
+{
+2025-11-14 23:06:48.01
+4ad553a3
+User
+"url": "https://x.com/neekneo/status/1989176484813238674?s=46",
+2025-11-14 23:06:48.01
+4ad553a3
+User
+"type": "twitter"
+2025-11-14 23:06:48.01
+4ad553a3
+User
+}
+2025-11-14 23:06:48.01
+4ad553a3
+User
+]
+2025-11-14 23:06:48.01
+4ad553a3
+User
+}
+2025-11-14 23:06:48.01
+4ad553a3
+User
+2025-11-14 15:06:48,017 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for OFFICIAL TRUMP 2: MC=$231,509, Liquidity=$50,212 (Ratio: 4.6x)
+2025-11-14 23:06:48.01
+4ad553a3
+User
+2025-11-14 15:06:48,017 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $48,585 → $50,212 for OFFICIAL TRUMP 2 (using accurate on-chain data (was $48,585))
+2025-11-14 23:06:48.01
+4ad553a3
+User
+2025-11-14 15:06:48,017 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for OFFICIAL TRUMP 2 (missing data)
+2025-11-14 23:06:48.01
+4ad553a3
+User
+2025-11-14 15:06:48,018 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $1,422,717 for OFFICIAL TRUMP 2 (missing data)
+2025-11-14 23:06:48.01
+4ad553a3
+User
+2025-11-14 15:06:48,018 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $4,887 for OFFICIAL TRUMP 2 (missing data)
+2025-11-14 23:06:48.01
+4ad553a3
+User
+2025-11-14 15:06:48,018 - dexscreener_data_verifier - INFO - ✅ Data corrected for OFFICIAL TRUMP 2 using DexScreener
+2025-11-14 23:06:48.01
+4ad553a3
+User
+2025-11-14 15:06:48,018 - __main__ - INFO - ✅ Data corrected by DexScreener for OFFICIAL TRUMP 2
+2025-11-14 23:06:48.01
+4ad553a3
+User
+2025-11-14 15:06:48,018 - __main__ - INFO - 📈 Analyzing chart trends for OFFICIAL TRUMP 2
+2025-11-14 23:06:48.01
+4ad553a3
+User
+2025-11-14 15:06:48,018 - chart_analyzer - INFO - 🔍 Starting chart analysis for BqyXGyQ3VYKyZS13HvzeVeUBiyKd4xMYXPDR9KWNpump
+2025-11-14 23:06:48.49
+4ad553a3
+User
+2025-11-14 15:06:48,493 - chart_analyzer - INFO - Retrieved price history for BqyXGyQ3VYKyZS13HvzeVeUBiyKd4xMYXPDR9KWNpump: 4 data points
+2025-11-14 23:06:48.49
+4ad553a3
+User
+2025-11-14 15:06:48,494 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000074, peak_distance=17.9%, h1_change=43.4%, entry_signal=GOOD_MOMENTUM
+2025-11-14 23:06:48.49
+4ad553a3
+User
+2025-11-14 15:06:48,494 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-11-14 23:06:48.49
+4ad553a3
+User
+2025-11-14 15:06:48,494 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-11-14 23:06:48.49
+4ad553a3
+User
+2025-11-14 15:06:48,494 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-14 23:06:48.49
+4ad553a3
+User
+2025-11-14 15:06:48,494 - __main__ - INFO - 📊 CHART ANALYSIS: OFFICIAL TRUMP 2 - bullish trend (score: 3, stage: growth)
+2025-11-14 23:06:48.49
+4ad553a3
+User
+2025-11-14 15:06:48,495 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-11-14 23:06:48.49
+4ad553a3
+User
+2025-11-14 15:06:48,495 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), growth stage, bullish: True
+2025-11-14 23:06:48.49
+4ad553a3
+User
+2025-11-14 15:06:48,495 - __main__ - INFO - ⚡ EARLY DETECTION: OFFICIAL TRUMP 2 age 11.0h - no minimum age restriction
+2025-11-14 23:06:48.49
+4ad553a3
+User
+2025-11-14 15:06:48,495 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] OFFICIAL TRUMP 2 (mature, 11.0h): Volume ratio 6.57x, threshold 25.0x, all checks passed
+2025-11-14 23:06:48.49
+4ad553a3
+User
+2025-11-14 15:06:48,495 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: OFFICIAL TRUMP 2 - Vol/MC: 6.6x, Liquidity: 23.2%
+2025-11-14 23:06:48.49
+4ad553a3
+User
+2025-11-14 15:06:48,495 - __main__ - INFO - 🔍 Real-time market validation for OFFICIAL TRUMP 2
+2025-11-14 23:06:48.55
+4ad553a3
+User
+2025-11-14 15:06:48,552 - market_validator - INFO - ✅ Market validation PASSED for BqyXGyQ3VYKyZS13HvzeVeUBiyKd4xMYXPDR9KWNpump
+2025-11-14 23:06:48.55
+4ad553a3
+User
+2025-11-14 15:06:48,552 - market_validator - INFO - 💰 Market Cap: $231,509.00
+2025-11-14 23:06:48.55
+4ad553a3
+User
+2025-11-14 15:06:48,552 - market_validator - INFO - 💧 Liquidity: $50,211.74
+2025-11-14 23:06:48.55
+4ad553a3
+User
+2025-11-14 15:06:48,553 - __main__ - INFO - ✅ Market cap validation PASSED: $231,509.00
+2025-11-14 23:06:48.55
+4ad553a3
+User
+2025-11-14 15:06:48,553 - fixed_security_verification - INFO - 🔍 Calling GoPlus API for BqyXGyQ3...
+2025-11-14 23:06:48.87
+4ad553a3
+User
+2025-11-14 15:06:48,876 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for BqyXGyQ3...
