@@ -1,0 +1,98 @@
+ - Making request to: https://data.solanatracker.io/search
+
+2025-11-14 23:53:40.33
+9ddcc3b6
+User
+2025-11-14 15:53:40,334 - solana_tracker_discovery - INFO - Headers: [API key present - not logged for security]
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,671 - solana_tracker_discovery - INFO - Response status: 200
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,671 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"C71kDG1agKhcamdkJqJE7bDpjJ6oq483bPNZJkJ8yvne_9di4c4JyamCcGK9CL3LZgFyZPi47te5wazZFTZCg8FFa","name":"U.S. Crypto Reserve Index","symbol":"USCR","mint":"C71kDG1agKhcamdkJqJE7bDpjJ6oq483bPNZJkJ8yvne","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZKcg1JP96CrfT8EoijGUfVD6ubXVrbpCopWfSSrHa5BY","decimals":6,"hasSocials":true,"poolAddress":"9di4c4JyamCcGK9CL3LZgFyZPi47te5wazZFTZCg8FFa","liquidityUsd":554609.9647538441,"marketCapUsd":
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,672 - solana_tracker_discovery - INFO - Successfully fetched 21 tokens from Solana Tracker
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,672 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: U.S. Crypto Reserve Index (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,672 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: DoubleZero (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,672 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Dogecoin (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,672 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Play Solana COIN@ (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,672 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: @Lighter_xyz (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,672 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: wopill (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,672 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Archivas (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,672 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: wopill (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,672 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: JoinEmploymentEducationTraining (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,672 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Emotional Damage (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,672 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: NVIDIA MEME Token (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,672 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: THE NAKED CRAB MAN (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,672 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Polyfluid (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,673 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: MetaMask (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,673 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Copium (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,673 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: wopill (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,673 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: connect the dots (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,673 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Sol Packs (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,673 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: aura (dexId: )
+2025-11-14 23:53:40.67
+9ddcc3b6
+User
+2025-11-14 15:53:40,673 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: konekt.market (dexId: )
