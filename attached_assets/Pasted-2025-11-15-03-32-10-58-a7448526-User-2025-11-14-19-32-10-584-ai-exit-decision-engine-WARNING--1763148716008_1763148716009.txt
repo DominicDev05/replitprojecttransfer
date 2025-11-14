@@ -1,0 +1,153 @@
+2025-11-15 03:32:10.58
+a7448526
+User
+2025-11-14 19:32:10,584 - ai_exit_decision_engine - WARNING - 📉 TECHNICAL BREAKDOWN: Exhaustion 0.80 > Continuation 0.20 (-0.18 hold penalty)
+2025-11-15 03:32:10.58
+a7448526
+User
+2025-11-14 19:32:10,584 - exit_score_composer - INFO - trend: 0.350 (weight: 0.35)
+2025-11-15 03:32:10.58
+a7448526
+User
+2025-11-14 19:32:10,584 - exit_score_composer - INFO - ml_risk: 0.300 (weight: 0.15)
+2025-11-15 03:32:10.58
+a7448526
+User
+2025-11-14 19:32:10,584 - exit_score_composer - INFO - volatility: -0.100 (weight: 0.05)
+2025-11-15 03:32:10.58
+a7448526
+User
+2025-11-14 19:32:10,583 - technical_context_service - INFO - 📊 Technical scores for GgXVZA9A: trend=0.35, structure=0.00, momentum=0.60
+2025-11-15 03:32:10.58
+a7448526
+User
+2025-11-14 19:32:10,584 - exit_score_composer - INFO - Components:
+2025-11-15 03:32:10.58
+a7448526
+User
+2025-11-14 19:32:10,584 - exit_score_composer - INFO - 📊 EXIT SCORE BREAKDOWN:
+2025-11-15 03:32:10.58
+a7448526
+User
+2025-11-14 19:32:10,584 - exit_score_composer - INFO - momentum: 0.600 (weight: 0.15)
+2025-11-15 03:32:10.58
+a7448526
+User
+2025-11-14 19:32:10,585 - ai_exit_decision_engine - INFO - 🎯 FINAL EXIT PERCENTAGE: 50% of current position (TP #1/3, tiered allocation curve)
+2025-11-15 03:32:10.58
+a7448526
+User
+2025-11-14 19:32:10,585 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-15 03:32:10.58
+a7448526
+User
+2025-11-14 19:32:10,585 - ai_exit_decision_engine - ERROR - 🚨 RUG PULL: Liquidity removed - setting base to 85% (will be clamped by TP level)
+2025-11-15 03:32:10.58
+a7448526
+User
+2025-11-14 19:32:10,586 - ai_exit_decision_engine - INFO - ✅ EXIT THRESHOLD PASSED: partial score 1.000 > hold 0.350 + margin 0.40
+2025-11-15 03:32:10.58
+a7448526
+User
+2025-11-14 19:32:10,586 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.20, Exhaustion: 0.80
+2025-11-15 03:32:10.58
+a7448526
+User
+2025-11-14 19:32:10,586 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-15 03:32:10.74
+a7448526
+User
+2025-11-14 19:32:10,747 - ai_exit_decision_engine - INFO - 🧠 AI Decision: partial - Take 50% profits: TP 1/3, ⚠️ ATH DUMP: -33.1% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -33.1%
+2025-11-15 03:32:10.74
+a7448526
+User
+2025-11-14 19:32:10,748 - exit_strategy_ai - WARNING - 🚫 INVALID OUTCOME: All prices/ROI are zero for HhkYdLsS...
+2025-11-15 03:32:10.75
+a7448526
+User
+2025-11-14 19:32:10,750 - exit_strategy_ai - WARNING - 🚫 Filtered out 4 invalid outcomes before saving
+2025-11-15 03:32:10.95
+a7448526
+User
+2025-11-14 19:32:10,956 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for zOS at -33.1%, reason: Loss protection - TP 1/3, ⚠️ ATH DUMP: -33.1% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -33.1%, percent_to_exit=100.0%
+2025-11-15 03:32:11.25
+a7448526
+User
+2025-11-14 19:32:11,257 - token_monitoring_manager - INFO - 💾 [DATABASE] Session ID: d6eaf962-83ba-425a-a3b7-c6106cafa8a4
+2025-11-15 03:32:11.25
+a7448526
+User
+2025-11-14 19:32:11,257 - token_monitoring_manager - INFO - 💾 [DATABASE] Writing SELL to signal_history table
+2025-11-15 03:32:11.25
+a7448526
+User
+2025-11-14 19:32:11,257 - token_monitoring_manager - INFO - 💾 [DATABASE] Session Start: 2025-11-14 19:25:13.331633
+2025-11-15 03:32:14.81
+a7448526
+User
+2025-11-14 19:32:14,818 - unified_sender - ERROR - ✅✅✅ [CRITICAL TRACE] _update_token_performance COMPLETED for zOS
+2025-11-15 03:32:14.81
+a7448526
+User
+2025-11-14 19:32:14,819 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: True
+2025-11-15 03:32:15.88
+a7448526
+User
+2025-11-14 19:32:15,881 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: zOS at -33.1% (Loss protection - TP 1/3, ⚠️ ATH DUMP: -33.1% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -33.1%)
+2025-11-15 03:32:15.88
+a7448526
+User
+2025-11-14 19:32:15,881 - unified_sender - INFO - 📊 Metrics: Tracked SELL signal for zOS
+2025-11-15 03:32:16.45
+a7448526
+User
+2025-11-14 19:32:16,457 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for zOS (from active monitoring)
+2025-11-15 03:32:16.45
+a7448526
+User
+2025-11-14 19:32:16,458 - token_monitoring_manager - ERROR - ❌ Failed to send sell signal: property 'should_stop_monitoring' of 'TrackingState' object has no setter
+2025-11-15 03:32:16.45
+a7448526
+User
+2025-11-14 19:32:16,459 - exit_strategy_ai - INFO - 📊 Monitoring complete: ZOS final ROI -33.1% (max 0.0%)
+2025-11-15 03:32:16.47
+a7448526
+User
+2025-11-14 19:32:16,477 - exit_strategy_ai - INFO - 💾 Exit strategy learning data saved
+2025-11-15 03:32:16.47
+a7448526
+User
+2025-11-14 19:32:16,478 - buy_signal_ai - INFO - 📚 AI LEARNING: ZOS - 📉 Loss (Clear loss: -33.1%)
+2025-11-15 03:32:16.47
+a7448526
+User
+2025-11-14 19:32:16,478 - buy_signal_ai - INFO - 📊 Updated conviction 6: 0.0% success, -33.1% avg ROI, 0 10x hits
+2025-11-15 03:32:16.49
+a7448526
+User
+2025-11-14 19:32:16,499 - buy_signal_ai - INFO - 💾 Buy learning data saved
+2025-11-15 03:32:16.49
+a7448526
+User
+2025-11-14 19:32:16,499 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for ZOS (SELL_SIGNAL)
+2025-11-15 03:32:16.50
+a7448526
+User
+2025-11-14 19:32:16,504 - passive_learning - INFO - 🎓 Started passive learning for ZOS
+2025-11-15 03:32:16.50
+a7448526
+User
+2025-11-14 19:32:16,505 - passive_learning - INFO - Will track every 15min (adaptive) to learn if we exited too early/late
+
+2025-11-15 03:32:16.50
+a7448526
+User
+2025-11-14 19:32:16,504 - passive_learning - INFO - Exit: $74,331 MC at -33.1% ROI
+2025-11-15 03:32:16.50
+a7448526
+User
+2025-11-14 19:32:16,506 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring ZOS: SELL_SIGNAL
+2025-11-15 03:32:16.50
+a7448526
+User
+2025-11-14 19:32:16,506 - token_monitoring_manager - ERROR - ❌ Failed to execute partial exit: 'TrackingState' object has no attribute 'take_profit_count'
