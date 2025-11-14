@@ -1,0 +1,121 @@
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,355 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Emotional Damage ($107061 MC)
+
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,355 - solana_tracker_discovery - INFO - ✅ Age validated: Emotional Damage (1319.7 min old)
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,355 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: BlockchainFX ($396346 MC)
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,355 - solana_tracker_discovery - INFO - ✅ Age validated: BlockchainFX (119.1 min old)
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,355 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: NVIDIA MEME Token ($113744 MC)
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,355 - solana_tracker_discovery - INFO - ✅ Age validated: NVIDIA MEME Token (422.9 min old)
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,355 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: THE NAKED CRAB MAN ($109694 MC)
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,355 - solana_tracker_discovery - INFO - ✅ Age validated: THE NAKED CRAB MAN (44.0 min old)
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,355 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Wigger Pig ($161245 MC)
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,355 - solana_tracker_discovery - INFO - ✅ Age validated: Wigger Pig (788.0 min old)
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,355 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: aura ($220102 MC)
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,355 - solana_tracker_discovery - INFO - ✅ Age validated: aura (829.8 min old)
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,355 - solana_tracker_discovery - INFO - ✅ Age validated: OFFICIAL TRUMP 2 (686.1 min old)
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,355 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: MetaMask ($139205 MC)
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,356 - solana_tracker_discovery - INFO - ✅ Age validated: wopill (80.6 min old)
+2025-11-14 23:34:13.35
+a56ea1e3
+User
+2025-11-14 15:34:13,356 - solana_tracker_discovery - INFO - ✅ Age validated: connect the dots (123.1 min old)
+2025-11-14 23:34:13.36
+a56ea1e3
+User
+2025-11-14 15:34:13,364 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for wopill - allowing processing
+2025-11-14 23:34:13.36
+a56ea1e3
+User
+2025-11-14 15:34:13,365 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 15m at 15:49:13
+2025-11-14 23:34:13.37
+a56ea1e3
+User
+2025-11-14 15:34:13,371 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for BlockchainFX - allowing processing
+2025-11-14 23:34:13.37
+a56ea1e3
+User
+2025-11-14 15:34:13,371 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: BlockchainFX - MC=$396,346, Vol/MC: 0.8x, Age: 119.1m - EXACTLY THE B2F WINDOW!
+2025-11-14 23:34:13.37
+a56ea1e3
+User
+2025-11-14 15:34:13,375 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: aura - MC=$220,102, Vol/MC: 2.2x, Age: 829.8m - EXACTLY THE B2F WINDOW!
+2025-11-14 23:34:13.37
+a56ea1e3
+User
+2025-11-14 15:34:13,378 - token_retry_system - WARNING - ⛔ [RetrySystem] wopill PERMANENTLY BLOCKED - Volume manipulation: 5-MINUTE VOLUME SPIKE: 83.5x extrapolated ratio (Max for young token: 35.0x)
+2025-11-14 23:34:13.38
+a56ea1e3
+User
+2025-11-14 15:34:13,381 - solana_tracker_discovery - INFO - ✅ Added token to batch: connect the dots - Pipeline will handle security verification
+2025-11-14 23:34:17.11
+a56ea1e3
+User
+2025-11-14 15:34:17,115 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for connect the dots: Security verification failed - Risk score: 10, Factors:
+2025-11-14 23:34:17.11
+a56ea1e3
+User
+2025-11-14 15:34:17,118 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-11-14 23:34:17.11
+a56ea1e3
+User
+2025-11-14 15:34:17,118 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-11-14 23:34:17.11
+a56ea1e3
+User
+2025-11-14 15:34:17,118 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-11-14 23:34:17.11
+a56ea1e3
+User
+2025-11-14 15:34:17,118 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-11-14 23:34:17.11
+a56ea1e3
+User
+2025-11-14 15:34:17,118 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-11-14 23:34:17.11
+a56ea1e3
+User
+2025-11-14 15:34:17,118 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
