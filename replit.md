@@ -25,6 +25,7 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - TOKEN PERFORMANCE DATABASE BUG FIX: Fixed critical bug where tokens weren't being saved to token_performance table due to logging exceptions and an invalid retry wrapper.
 - SELL SIGNAL PARTIAL EXIT BUG FIX: Fixed SELL signals incorrectly showing partial exit percentages; now forces 100% exits for SELL signals.
 - CRITICAL: SELL SIGNALS NOT SAVING TO TOKEN_PERFORMANCE: Fixed validator logic flaw blocking all SELL signal database writes, ensuring complete exit data for AI learning.
+- SECURITY SYSTEM REPLACEMENT (Nov 14, 2025): Replaced entire security verification system from fixed_security_verification.py to PumpFunSecurityGate with 3-layer checks: (1) GoPlusAdapter for API verification, (2) OnChainAuthorityInspector for blockchain confirmation, (3) HolderConcentrationAnalyzer for distribution analysis. Production logging added with event types 'pumpfun_security_gate_pass' and 'pumpfun_security_gate_block' for deployment verification.
 
 ## System Architecture
 
@@ -58,8 +59,11 @@ The system processes Pump.fun tokens exclusively through a multi-stage pipeline:
 - **Smart Exit AI Database Learning**: Continuously learns from every exit to improve timing, capturing 29 new columns in `exit_chart_patterns` table for detailed analysis.
 
 ### Security & Risk Management
-- **Token Contract Analysis**: GoPlus API assigns security risk scores, including robust handling for malformed data and reliable scoring based on LP lock/freeze_authority/honeypot checks.
-- **Pump.fun Rug Protection**: Enhanced security system prevents the ONLY 4 remaining rug scenarios for Pump.fun tokens (Mint Authority Not Revoked, Freeze Authority Not Revoked, Honeypot Detection, Large Dev Wallet Allocation). Implemented with dual-layer async checks (GoPlus API + Helius RPC) and fail-closed security.
+- **PumpFunSecurityGate (3-Layer Verification)**: New unified security system replacing old fixed_security_verification module. Implements fail-closed architecture with three independent layers:
+  - **Layer 1 - GoPlusAdapter**: API-based checks for mint authority, freeze authority, and honeypot detection
+  - **Layer 2 - OnChainAuthorityInspector**: Blockchain verification via Helius RPC for authority confirmation
+  - **Layer 3 - HolderConcentrationAnalyzer**: Distribution analysis ensuring top holder <20% and top 5 combined <55%
+- **Pump.fun Rug Protection**: Prevents the ONLY 4 remaining rug scenarios for Pump.fun tokens (Mint Authority Not Revoked, Freeze Authority Not Revoked, Honeypot Detection, Large Dev Wallet Allocation). All checks must pass for signal generation.
 - **Red Flag Filtering**: Rejects known scam patterns.
 - **Signal Security Monitor**: Validates signals against quality controls and conviction scoring, enforcing minimum AI confidence (60%).
 - **Post-Pump Detection**: Blocks tokens showing 4+ overextension signals.
