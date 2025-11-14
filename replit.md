@@ -30,20 +30,20 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 
 ### Core Pipeline
 The system processes Pump.fun tokens exclusively through a multi-stage pipeline:
-- **Pump.fun Discovery**: ONLY discovers tokens from pump.fun platform using `dex: "pump"` filter, ensuring 100% guaranteed locked liquidity.
+- **Pump.fun Discovery**: ONLY discovers tokens from pump.fun platform.
 - **Optimized Filtering**: Market cap ($100K-$400K), liquidity (≥$5K), age (5min-24h), and volume (≥$3K 5m) filters.
-- **Automatic Lock Verification**: All Pump.fun tokens pass lock checks automatically (bonding curve locks or burned LP after graduation).
-- **Market Validation**: Detecting bot manipulation using volume/holder analysis.
-- **Social Verification**: Analyzing Twitter trends and influencer engagement.
+- **Automatic Lock Verification**: All Pump.fun tokens pass lock checks automatically.
+- **Market Validation**: Detecting bot manipulation.
+- **Social Verification**: Analyzing Twitter trends.
 - **Technical Chart Analysis (TA)**: Incorporating RSI, momentum, support/resistance, and entry timing.
 - **Expanded Conviction Scoring**: A 0-20 point system factoring entry timing and social trending.
 - **Probabilistic AI Pattern Similarity**: Primary AI for pattern analysis and win rate prediction.
-- **AI Consensus System**: Ensures Entry AI and Exit AI agree before a buy signal is issued, preventing premature exits.
+- **AI Consensus System**: Ensures Entry AI and Exit AI agree before a buy signal is issued.
 
 ### Backend and Infrastructure
 - **Flask Web Application**: Provides a dashboard and RESTful API.
 - **Event-Driven Processing**: Queue-based architecture with backpressure management.
-- **Single-Source Discovery**: ONLY Solana Tracker API with `dex: "pump"` parameter - all fallbacks disabled for maximum security.
+- **Single-Source Discovery**: ONLY Solana Tracker API with `dex: "pump"` parameter.
 - **Self-Healing System**: Automatic API failure detection, circuit breaker patterns, and crash-proof auto-restarts.
 - **Caching Layer**: LRU eviction for memory management.
 - **Offline-Resistant Operation**: Persistent storage, append-only logging, and background sync.
@@ -53,40 +53,20 @@ The system processes Pump.fun tokens exclusively through a multi-stage pipeline:
 ### Data Storage & Tracking
 - **JSON-based Storage**: Token memory system for deduplication.
 - **Bulletproof Tracking System**: Five independent, thread-safe tracking methods.
-- **PostgreSQL**: Durable persistence for hourly statistics, Telegram audit logs, exit signals, and `position_contexts` table. Automatic schema bootstrap ensures table creation on startup, including critical `MonitoringSession` table for exit AI.
+- **PostgreSQL**: Durable persistence for hourly statistics, Telegram audit logs, exit signals, and `position_contexts` table. Automatic schema bootstrap, including `MonitoringSession` table.
 - **Advanced Duplicate Prevention**: Atomic pre-send locking and three-layer deduplication.
-- **Smart Exit AI Database Learning**: Continuously learns from every exit to improve timing, capturing 29 new columns in `exit_chart_patterns` table for detailed analysis and post-exit outcomes.
+- **Smart Exit AI Database Learning**: Continuously learns from every exit to improve timing, capturing 29 new columns in `exit_chart_patterns` table for detailed analysis.
 
 ### Security & Risk Management
-- **Token Contract Analysis**: GoPlus API assigns security risk scores, including robust handling for malformed data and ensuring reliable scoring based on LP lock/freeze_authority/honeypot checks.
-- **Pump.fun Rug Protection (Nov 14, 2025)**: Enhanced security system that prevents the ONLY 4 remaining rug scenarios for Pump.fun tokens:
-  1. **Mint Authority Not Revoked**: Blocks ANY non-null mint authority (dev can't mint infinite tokens)
-  2. **Freeze Authority Not Revoked**: Blocks ANY non-null freeze authority (dev can't freeze wallets/honeypot)
-  3. **Honeypot Detection**: Blocks tokens flagged as honeypots or cannot-sell tokens
-  4. **Large Dev Wallet Allocation**: Blocks if top holder >25% or top 5 holders >60% of total supply
-  - **Implementation**: Dual-layer async checks (GoPlus API + Helius RPC) running in parallel (~5-6s)
-  - **Fail-Closed Security**: API errors/timeouts = token BLOCKED
-  - **Holder Concentration**: Uses ACTUAL total supply from mint account (not just largest accounts)
-  - **Automatic Detection**: Identifies Pump.fun tokens via dex_id or address suffix
-  - **Production Logging**: All checks logged to production_logger for telemetry
+- **Token Contract Analysis**: GoPlus API assigns security risk scores, including robust handling for malformed data and reliable scoring based on LP lock/freeze_authority/honeypot checks.
+- **Pump.fun Rug Protection**: Enhanced security system prevents the ONLY 4 remaining rug scenarios for Pump.fun tokens (Mint Authority Not Revoked, Freeze Authority Not Revoked, Honeypot Detection, Large Dev Wallet Allocation). Implemented with dual-layer async checks (GoPlus API + Helius RPC) and fail-closed security.
 - **Red Flag Filtering**: Rejects known scam patterns.
 - **Signal Security Monitor**: Validates signals against quality controls and conviction scoring, enforcing minimum AI confidence (60%).
 - **Post-Pump Detection**: Blocks tokens showing 4+ overextension signals.
-- **LP Lock Verification - PUMP.FUN ONLY STRATEGY**: Maximum security implementation:
-  - **100% Lock Guarantee**: Only Pump.fun tokens are discovered, ensuring automatic liquidity locks
-  - **Stage 1 (< $69k MC)**: Bonding curve locks (mandatory Pump.fun mechanism)
-  - **Stage 2 (≥ $69k MC)**: LP tokens burned after Raydium graduation (permanent lock)
-  - **Discovery Method**: ONLY Solana Tracker API with `dex: "pump"` parameter
-  - **ALL FALLBACKS DISABLED**: DexScreener, Helius, BirdEye fallbacks disabled to eliminate theoretical attack vectors
-  - **Security Trade-off**: If Solana Tracker is down, bot waits instead of using fallbacks (security > uptime)
-  - **Lock Detection**:
-    - Active Pump.fun: `dex_id` = "pump"/"pumpswap" → Auto-approved
-    - Graduated Pump.fun: Address ends with "pump" + `dex_id` = "raydium" → Auto-approved (LP burned)
-  - **Zero Rug Risk**: Pump.fun's bonding curve design eliminates liquidity rug pulls
-  - **Zero Attack Vectors**: No fallbacks = no vanity address spoofing or metadata-based vulnerabilities
+- **LP Lock Verification - PUMP.FUN ONLY STRATEGY**: Maximum security implementation ensuring 100% liquidity lock guarantee via Pump.fun's bonding curve or burned LP after graduation. All fallbacks are disabled.
 - **ATH Tracking & Anti-Dump System**: Tracks all-time high and triggers phased exits, with a hard drawdown guard for forced exits >20% from ATH.
 - **Rug Pull Detection**: Real-time liquidity monitoring with 3-strike confirmation system.
-- **Duplicate Detection**: Address-only duplicate detection to prevent blocking tokens with same name but different addresses.
+- **Duplicate Detection**: Address-only duplicate detection.
 
 ### Signal Generation
 - **V2 Conviction Scoring**: Additive system with measurable factors.
@@ -97,7 +77,7 @@ The system processes Pump.fun tokens exclusively through a multi-stage pipeline:
 
 ### Intelligent AI Exit System
 - **5-Stage Profit-Taking Pipeline**: Takes profits at market peaks using chart analysis and historical learning, incorporating: Historical Learning, Dump Depth Prediction, Recovery Potential Scoring, Tiered Exit Allocation Curve, and Decision Evidence Logging.
-- **Smart Exit AI with Chart-Aware HOLD Boosts**: Incorporates a **TechnicalContextService**, **ExitScoreComposer**, and an **AI Exit Decision Engine** to prevent premature exits based on technical analysis (support/resistance, trend, momentum) with a chart-aware HOLD boost when at support in an uptrend.
+- **Smart Exit AI with Chart-Aware HOLD Boosts**: Incorporates a **TechnicalContextService**, **ExitScoreComposer**, and an **AI Exit Decision Engine** to prevent premature exits based on technical analysis with a chart-aware HOLD boost.
 - **Near-Entry Protection System**: Conditionally applies a hold score boost to new positions (<15 min old) with moderate losses.
 - **Intelligent Profit-Taking Bug Fix**: Correctly classifies negative ROI exits as "SELL" signals.
 - **EXIT_SCORE_MARGIN = 0.15**: Exit action must score significantly higher than hold.
@@ -132,56 +112,3 @@ The system processes Pump.fun tokens exclusively through a multi-stage pipeline:
 - **AsyncIO**: Asynchronous processing and queue management.
 - **Requests Library**: Handles HTTP client operations.
 - **PostgreSQL**: Database for persistent storage.
-
-## Production Verification Guide
-
-### How to Verify Pump.fun-Only Discovery in Production
-
-Since the bot runs on a separate VM, you can verify the pump.fun-only configuration through deployment logs and database queries:
-
-**1. Log Keywords to Check:**
-- Search deployment logs for `"dex":"pump"` - should appear in Solana Tracker API requests
-- Search for `✅ Pump.fun token detected` - indicates proper detection
-- Search for `⚠️ NON-PUMP.FUN TOKEN detected` - should NEVER appear if filters work correctly
-- Search for token addresses - verify they don't show "meteora", "raydium" (unless graduated from pump.fun)
-
-**2. Database Queries to Run:**
-```sql
--- Check discovered tokens table for non-pump.fun tokens
-SELECT token_address, token_name, discovery_count 
-FROM discovered_tokens 
-ORDER BY first_discovered_at DESC 
-LIMIT 20;
-
--- Check production logs for security rejections
-SELECT operation, details 
-FROM production_logs 
-WHERE operation LIKE '%security%' 
-ORDER BY timestamp DESC 
-LIMIT 50;
-```
-
-**3. What Fixed in This Session:**
-- ✅ All LSP errors in start_bot.py fixed (logger initialization, pool.size handling)
-- ✅ Multi-layer pump.fun verification with cross-validation:
-  - Metadata flag (_is_pumpfun_token) from discovery
-  - DexScreener dex_id verification (pump, pumpswap, pump.fun)
-  - Address pattern check for graduated tokens (Raydium)
-- ✅ Security: Metadata not trusted blindly - requires dex_id confirmation
-- ✅ Metadata mismatch detection: logs WARNING if flag doesn't match DexScreener data
-- ✅ Discovery filter bypass detection: all non-pump.fun tokens log WARNING
-- ✅ Confirmed pump.fun tokens log at DEBUG (reduce spam for normal operations)
-
-**4. Expected Behavior:**
-- ALL discovered tokens should have `_is_pumpfun_token=True` metadata flag
-- Security should SKIP liquidity lock checks for pump.fun tokens (auto-pass)
-- Any token showing "meteora" or non-pump DEX indicates a CRITICAL discovery filter bypass
-
-## Recent Changes
-
-**November 14, 2025**:
-- Fixed critical LSP errors in start_bot.py (null checks, type hints, import scoping)
-- Enhanced pump.fun verification with multi-layer cross-validation (metadata + dex_id)
-- Added metadata mismatch detection to prevent discovery filter bypasses
-- Restored WARNING severity for all non-pump.fun tokens (security hardening)
-- Confirmed pump.fun tokens log at DEBUG to reduce spam
