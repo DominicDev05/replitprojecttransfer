@@ -1,0 +1,133 @@
+2025-11-14 23:25:02.13
+a56ea1e3
+User
+2025-11-14 15:25:02,138 - market_validator - INFO - ✅ Market validation PASSED for CAurDj4T1jzsbPssynZKNYPYaB42m2wLxkjqjkHCpump
+2025-11-14 23:25:02.13
+a56ea1e3
+User
+2025-11-14 15:25:02,138 - market_validator - INFO - 💰 Market Cap: $222,404.00
+
+2025-11-14 23:25:02.13
+a56ea1e3
+User
+2025-11-14 15:25:02,138 - market_validator - INFO - 💧 Liquidity: $49,153.92
+2025-11-14 23:25:02.13
+a56ea1e3
+User
+2025-11-14 15:25:02,138 - __main__ - INFO - ✅ Market cap validation PASSED: $222,404.00
+2025-11-14 23:25:02.13
+a56ea1e3
+User
+2025-11-14 15:25:02,138 - __main__ - INFO - 🔒 Running Pump.fun security verification for Polyfluid
+2025-11-14 23:25:02.13
+a56ea1e3
+User
+2025-11-14 15:25:02,139 - __main__ - INFO - Layer 1: GoPlus API (mint/freeze authority, honeypot)
+2025-11-14 23:25:02.13
+a56ea1e3
+User
+2025-11-14 15:25:02,139 - __main__ - INFO - Layer 2: On-chain verification (blockchain confirmation)
+2025-11-14 23:25:02.13
+a56ea1e3
+User
+2025-11-14 15:25:02,139 - __main__ - INFO - Layer 3: Holder concentration (prevent dev dumps)
+2025-11-14 23:25:02.13
+a56ea1e3
+User
+2025-11-14 15:25:02,139 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CAurDj4T...
+2025-11-14 23:25:02.41
+a56ea1e3
+User
+2025-11-14 15:25:02,413 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for CAurDj4T
+2025-11-14 23:25:02.41
+a56ea1e3
+User
+2025-11-14 15:25:02,413 - pumpfun_security_gate - INFO - 🔍 Helius: Getting largest accounts for CAurDj4T...
+2025-11-14 23:25:02.59
+a56ea1e3
+User
+2025-11-14 15:25:02,595 - pumpfun_security_gate - ERROR - 🚨 LARGE DEV WALLET: CAurDj4T - Top holder: 24.0%
+2025-11-14 23:25:03.24
+a56ea1e3
+User
+2025-11-14 15:25:03,246 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Wigger Pig - allowing processing
+2025-11-14 23:25:06.82
+a56ea1e3
+User
+2025-11-14 15:25:06,823 - chart_analyzer - INFO - Retrieved price history for 6Req1ZHhTccWdXkGwP3qQm7qXmcttUG5fFuAsVjYtqng: 3 data points
+2025-11-14 23:25:06.82
+a56ea1e3
+User
+2025-11-14 15:25:06,824 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000000, peak_distance=-57.0%, h1_change=57.0%, entry_signal=GOOD_MOMENTUM
+2025-11-14 23:25:06.82
+a56ea1e3
+User
+2025-11-14 15:25:06,824 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2025-11-14 23:25:06.82
+a56ea1e3
+User
+2025-11-14 15:25:06,824 - chart_analyzer - INFO - 📊 Trend Score: 0 (direction=neutral, stage=unknown)
+2025-11-14 23:25:06.82
+a56ea1e3
+User
+2025-11-14 15:25:06,824 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, unknown stage, score=0
+2025-11-14 23:25:06.82
+a56ea1e3
+User
+2025-11-14 15:25:06,824 - __main__ - INFO - 📊 CHART ANALYSIS: JoinEmploymentEducationTraining - neutral trend (score: 0, stage: unknown)
+2025-11-14 23:25:06.82
+a56ea1e3
+User
+2025-11-14 15:25:06,824 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-14 23:25:06.82
+a56ea1e3
+User
+2025-11-14 15:25:06,824 - __main__ - INFO - 📊 Chart data for 80/20 system: neutral trend (score: 0), unknown stage, bullish: False
+2025-11-14 23:25:06.82
+a56ea1e3
+User
+2025-11-14 15:25:06,824 - __main__ - INFO - ❌ HARD FILTER: JoinEmploymentEducationTraining rejected - liquidity $2 < $20,000 minimum
+2025-11-14 23:25:06.82
+a56ea1e3
+User
+2025-11-14 15:25:06,828 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for JoinEmploymentEducationTraining: liquidity $2 < $20,000 minimum
+2025-11-14 23:25:06.82
+a56ea1e3
+User
+2025-11-14 15:25:06,828 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 15m at 15:40:06
+2025-11-14 23:25:06.83
+a56ea1e3
+User
+2025-11-14 15:25:06,833 - __main__ - INFO - 🆕 FIRST-TIME: Processing new token: NVIDIA MEME Token
+2025-11-14 23:25:06.83
+a56ea1e3
+User
+2025-11-14 15:25:06,834 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for NVIDIA MEME Token - allowing processing
+2025-11-14 23:25:06.83
+a56ea1e3
+User
+2025-11-14 15:25:06,834 - __main__ - INFO - 💾 Saved NVIDIA MEME Token (5L6me2FJ...) to memory to prevent reprocessing
+2025-11-14 23:25:06.83
+a56ea1e3
+User
+2025-11-14 15:25:06,834 - __main__ - INFO - 🔍 Verifying data with DexScreener for NVIDIA MEME Token
+2025-11-14 23:25:06.96
+a56ea1e3
+User
+2025-11-14 15:25:06,964 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 5L6me2FJ...
+2025-11-14 23:25:06.96
+a56ea1e3
+User
+2025-11-14 15:25:06,964 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'labels', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt']
+2025-11-14 23:25:06.96
+a56ea1e3
+User
+2025-11-14 15:25:06,964 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-11-14 23:25:06.96
+a56ea1e3
+User
+"usd": 100592.32,
+2025-11-14 23:25:06.96
+a56ea1e3
+User
+"base": 448852132,

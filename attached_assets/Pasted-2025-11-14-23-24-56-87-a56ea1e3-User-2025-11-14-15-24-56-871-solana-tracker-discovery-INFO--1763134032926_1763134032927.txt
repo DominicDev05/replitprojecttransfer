@@ -1,0 +1,105 @@
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,871 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: OFFICIAL TRUMP 2 ($248080 MC)
+
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,871 - solana_tracker_discovery - INFO - ✅ Age validated: OFFICIAL TRUMP 2 (676.8 min old)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,871 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Polyfluid ($221365 MC)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,871 - solana_tracker_discovery - INFO - ✅ Age validated: Polyfluid (1081.7 min old)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,871 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Wigger Pig ($156066 MC)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,871 - solana_tracker_discovery - INFO - ✅ Age validated: Wigger Pig (778.7 min old)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,871 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: MetaMask ($139205 MC)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,871 - solana_tracker_discovery - INFO - ✅ Age validated: MetaMask (44.7 min old)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,871 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: wopill ($151783 MC)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,871 - solana_tracker_discovery - INFO - ✅ Age validated: wopill (71.3 min old)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,871 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Copium ($148916 MC)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,872 - solana_tracker_discovery - INFO - ✅ Age validated: Copium (468.4 min old)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,872 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Audit Oracle ($244245 MC)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,872 - solana_tracker_discovery - INFO - ✅ Age validated: The Audit Oracle (35.6 min old)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,872 - solana_tracker_discovery - INFO - Age filtering: 21 → 21 tokens
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,873 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for U.S. Crypto Reserve Index - allowing processing
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,874 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: U.S. Crypto Reserve Index - Volume/MC ratio 88.3x exceeds 50.0x limit (STANDARD, 1024.3m old)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,875 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for U.S. Crypto Reserve Index: Volume/MC ratio 88.3x exceeds 50.0x limit (STANDARD, 1024.3m old)
+2025-11-14 23:24:56.87
+a56ea1e3
+User
+2025-11-14 15:24:56,875 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 15m at 15:39:56
+2025-11-14 23:24:56.88
+a56ea1e3
+User
+2025-11-14 15:24:56,881 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for DoubleZero - allowing processing
+2025-11-14 23:24:56.88
+a56ea1e3
+User
+2025-11-14 15:24:56,881 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: DoubleZero - 5min volume spike 208.1x exceeds 50.0x limit (STANDARD)
+2025-11-14 23:24:56.88
+a56ea1e3
+User
+2025-11-14 15:24:56,887 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for Dogecoin: Volume/MC ratio 66.7x exceeds 50.0x limit (STANDARD, 382.2m old)
+2025-11-14 23:24:56.89
+a56ea1e3
+User
+2025-11-14 15:24:56,895 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Sei - allowing processing
+2025-11-14 23:24:56.89
+a56ea1e3
+User
+2025-11-14 15:24:56,896 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: Sei - Liquidity/MC ratio 1.4% too high (max 100%)
+2025-11-14 23:25:01.66
+a56ea1e3
+User
+"url": "https://x.com/polyfluiddex",
+2025-11-14 23:25:01.66
+a56ea1e3
+User
+"type": "twitter"
