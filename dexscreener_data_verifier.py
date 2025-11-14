@@ -348,8 +348,9 @@ class DexScreenerDataVerifier:
                         'source': 'DexScreener_Verified',
                         'pair_address': best_pair.get('pairAddress', ''),
                         'dex_id': best_pair.get('dexId', ''),
-                        # Liquidity lock indicators
+                        # Liquidity lock indicators - CRITICAL for security verification
                         'labels': best_pair.get('labels', []),
+                        'liquidityLocked': best_pair.get('liquidityLocked'),  # Can be dict, bool, number, or None
                         'boosts': best_pair.get('boosts', {}),
                         'info': best_pair.get('info', {}),
                     }
@@ -466,6 +467,14 @@ class DexScreenerDataVerifier:
         corrected_data['dex_verified'] = True
         corrected_data['verification_source'] = 'DexScreener'
         corrected_data['pair_address'] = dex_data.get('pair_address', '')
+        
+        # 🔒 CRITICAL FIX: Preserve liquidity lock indicators from DexScreener
+        # These fields are required for is_liquidity_locked_dexscreener() to work
+        corrected_data['labels'] = dex_data.get('labels', [])
+        corrected_data['liquidityLocked'] = dex_data.get('liquidityLocked')  # Can be dict, bool, number, or None
+        corrected_data['boosts'] = dex_data.get('boosts', {})
+        corrected_data['info'] = dex_data.get('info', {})
+        corrected_data['dex_id'] = dex_data.get('dex_id', '')
         
         if corrections_made:
             logger.info(f"✅ Data corrected for {corrected_data['name']} using DexScreener")
