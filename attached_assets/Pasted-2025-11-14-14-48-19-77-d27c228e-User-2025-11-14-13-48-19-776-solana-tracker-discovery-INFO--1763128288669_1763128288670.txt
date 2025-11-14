@@ -1,0 +1,136 @@
+2025-11-14 14:48:19.77
+d27c228e
+User
+2025-11-14 13:48:19,776 - solana_tracker_discovery - INFO - ✅ Age validated: Mog Coin (717.3 min old)
+2025-11-14 14:48:19.78
+d27c228e
+User
+2025-11-14 13:48:19,784 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Play Solana - allowing processing
+2025-11-14 14:48:19.78
+d27c228e
+User
+2025-11-14 13:48:19,785 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: Play Solana - 5min volume spike 357.9x exceeds 50.0x limit (STANDARD)
+2025-11-14 14:48:19.78
+d27c228e
+User
+2025-11-14 13:48:19,786 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for Play Solana: 5min volume spike 357.9x exceeds 50.0x limit (STANDARD)
+2025-11-14 14:48:19.79
+d27c228e
+User
+2025-11-14 13:48:19,791 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for something positive - allowing processing
+2025-11-14 14:48:19.79
+d27c228e
+User
+2025-11-14 13:48:19,792 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: something positive - 5min volume spike 428.9x exceeds 50.0x limit (STANDARD)
+2025-11-14 14:48:19.79
+d27c228e
+User
+2025-11-14 13:48:19,793 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for something positive: 5min volume spike 428.9x exceeds 50.0x limit (STANDARD)
+2025-11-14 14:48:19.79
+d27c228e
+User
+2025-11-14 13:48:19,793 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 15m at 14:03:19
+2025-11-14 14:48:19.80
+d27c228e
+User
+2025-11-14 13:48:19,802 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Sol Packs - allowing processing
+2025-11-14 14:48:19.80
+d27c228e
+User
+2025-11-14 13:48:19,804 - solana_tracker_discovery - INFO - Volume pre-screening: 16 → 3 tokens
+2025-11-14 14:48:19.80
+d27c228e
+User
+2025-11-14 13:48:19,804 - solana_tracker_discovery - INFO - ✅ Added token to batch: BlockchainFX - Pipeline will handle security verification
+2025-11-14 14:48:19.80
+d27c228e
+User
+2025-11-14 13:48:19,804 - solana_tracker_discovery - INFO - ✅ Added token to batch: Sol Packs - Pipeline will handle security verification
+2025-11-14 14:48:19.80
+d27c228e
+User
+2025-11-14 13:48:19,804 - solana_tracker_discovery - INFO - ✅ Added token to batch: Mog Coin - Pipeline will handle security verification
+2025-11-14 14:48:19.80
+d27c228e
+User
+2025-11-14 13:48:19,805 - solana_tracker_discovery - INFO - Normalized 3 tokens with valid data
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,119 - __main__ - INFO - 📊 METRICS: 16 discovered → 3 passed volume → 3 for processing
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,119 - __main__ - INFO - ✅ Found 3 tokens for processing
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,120 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating BlockchainFX - retry system candidate
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,120 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: 996ie2bkqa... sent 369s ago
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,120 - __main__ - INFO - ⏭️ Skipping BlockchainFX - signal already sent recently
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,120 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Sol Packs - retry system candidate
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,120 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: 3MGzZ3aeii... sent 552s ago
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,120 - __main__ - INFO - ⏭️ Skipping Sol Packs - signal already sent recently
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,120 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Mog Coin - retry system candidate
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,120 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: EhRB3AwMtf... sent 185s ago
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,120 - __main__ - INFO - ⏭️ Skipping Mog Coin - signal already sent recently
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,120 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,120 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,120 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,120 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,120 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,121 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,121 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,121 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-11-14 14:48:23.12
+d27c228e
+User
+2025-11-14 13:48:23,121 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
