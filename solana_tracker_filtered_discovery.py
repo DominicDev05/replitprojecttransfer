@@ -202,25 +202,23 @@ class SolanaTrackerFilteredDiscovery:
             if response.status_code != 200:
                 logger.error(f"Solana Tracker API error {response.status_code}: {response.text}")
                 
-                # BULLETPROOF RATE LIMIT HANDLING
+                # 🔒 PUMP.FUN-ONLY STRATEGY: NO FALLBACKS - Security over uptime
+                # All fallback discovery methods are DISABLED to ensure only Pump.fun tokens with
+                # guaranteed locked liquidity are discovered. If Solana Tracker fails, bot WAITS.
                 if response.status_code == 429:
-                    logger.warning("🚨 RATE LIMIT HIT - Implementing intelligent backoff strategy")
-                    # Try multiple backup sources instead of failing completely
-                    backup_tokens = self._try_multiple_fallback_sources()
-                    if backup_tokens:
-                        logger.info(f"✅ Successfully recovered {len(backup_tokens)} tokens from backup sources")
-                        return backup_tokens
-                    else:
-                        logger.warning("⚠️ All backup sources failed - using reduced frequency retry")
-                        return []  # Return empty but don't crash - retry in next cycle
+                    logger.warning("🚨 RATE LIMIT HIT - Bot will wait and retry (NO FALLBACKS)")
+                    logger.info("🔒 SECURITY: Fallbacks disabled - only Pump.fun tokens allowed")
+                    return []  # Return empty and retry in next cycle
                 
-                # CRITICAL: Implement fallback discovery when Solana Tracker fails (403 = insufficient credits)
                 if response.status_code == 403:
-                    logger.warning("🚨 SOLANA TRACKER CREDITS EXHAUSTED - Activating multi-source fallback")
-                    return self._try_multiple_fallback_sources()
-                else:
-                    logger.warning("⚠️ Solana Tracker API temporarily unavailable - Activating multi-source fallback") 
-                    return self._try_multiple_fallback_sources()
+                    logger.warning("🚨 SOLANA TRACKER CREDITS EXHAUSTED - Bot will wait (NO FALLBACKS)")
+                    logger.info("🔒 SECURITY: Fallbacks disabled - only Pump.fun tokens allowed")
+                    return []
+                
+                # Any other error
+                logger.warning("⚠️ Solana Tracker API temporarily unavailable - Bot will wait (NO FALLBACKS)")
+                logger.info("🔒 SECURITY: Fallbacks disabled - only Pump.fun tokens allowed") 
+                return []
             
             # Parse response according to Solana Tracker API format
             response_data = response.json()
@@ -256,6 +254,11 @@ class SolanaTrackerFilteredDiscovery:
                     logger.debug(f"❌ SKIPPED: {token_name} — Missing timestamp")
                     continue
                 
+                # 🎯 ADD PUMP.FUN METADATA FLAG: Tag all tokens as Pump.fun for downstream security checks
+                # This ensures security verification doesn't depend on DexScreener data availability
+                token['_is_pumpfun_token'] = True
+                token['_discovery_source'] = 'solana_tracker_pumpfun_only'
+                
                 validated_tokens.append(token)
             
             logger.info(f"✅ {len(validated_tokens)} tokens ready for pipeline processing")
@@ -265,57 +268,25 @@ class SolanaTrackerFilteredDiscovery:
             
         except Exception as e:
             logger.error(f"Error fetching tokens from Solana Tracker API: {e}")
-            # Try fallback sources on any error
-            return self._try_multiple_fallback_sources()
+            # 🔒 PUMP.FUN-ONLY STRATEGY: NO FALLBACKS - Security over uptime
+            logger.info("🔒 SECURITY: Fallbacks disabled - bot will wait and retry next cycle")
+            return []
     
     def _try_multiple_fallback_sources(self) -> List[Dict[str, Any]]:
         """
-        BULLETPROOF BACKUP SYSTEM: Try multiple discovery sources when primary fails.
-        This prevents the B2F situation where we miss major opportunities due to API failures.
+        🔒 DISABLED - PUMP.FUN-ONLY STRATEGY
+        
+        All fallback discovery methods are PERMANENTLY DISABLED to ensure only Pump.fun
+        tokens with guaranteed locked liquidity are discovered.
+        
+        Security > Uptime: If Solana Tracker fails, bot waits instead of using fallbacks.
         
         Returns:
-            List of tokens from any available backup source
+            Empty list - no fallbacks allowed
         """
-        logger.info("🛡️ ACTIVATING BULLETPROOF BACKUP SYSTEM - Multiple fallback sources")
-        
-        # Try DexScreener first
-        try:
-            backup_tokens = self._fallback_dexscreener_discovery()
-            if backup_tokens:
-                logger.info(f"✅ DexScreener backup successful: {len(backup_tokens)} tokens")
-                return backup_tokens
-        except Exception as e:
-            logger.warning(f"DexScreener backup failed: {e}")
-        
-        # Try BirdEye second
-        try:
-            backup_tokens = self._fallback_birdeye_discovery()
-            if backup_tokens:
-                logger.info(f"✅ BirdEye backup successful: {len(backup_tokens)} tokens")
-                return backup_tokens
-        except Exception as e:
-            logger.warning(f"BirdEye backup failed: {e}")
-        
-        # Try Jupiter third
-        try:
-            backup_tokens = self._fallback_jupiter_discovery()
-            if backup_tokens:
-                logger.info(f"✅ Jupiter backup successful: {len(backup_tokens)} tokens")
-                return backup_tokens
-        except Exception as e:
-            logger.warning(f"Jupiter backup failed: {e}")
-        
-        # Try simplified Helius as final backup
-        try:
-            backup_tokens = self._fallback_helius_discovery()
-            if backup_tokens:
-                logger.info(f"✅ Helius backup successful: {len(backup_tokens)} tokens")
-                return backup_tokens
-        except Exception as e:
-            logger.warning(f"Helius backup failed: {e}")
-        
-        logger.error("❌ ALL BACKUP SOURCES FAILED - Complete discovery blind spot!")
-        logger.error("🚨 This is exactly how we missed B2F - returning empty but alerting user")
+        logger.warning("🔒 FALLBACK DISCOVERY DISABLED - Pump.fun-only strategy active")
+        logger.info("🎯 Only Pump.fun tokens with guaranteed locked liquidity are allowed")
+        logger.info("⏰ Bot will wait and retry Solana Tracker in next cycle")
         return []
 
     def _fallback_helius_discovery(self) -> List[Dict[str, Any]]:

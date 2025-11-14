@@ -61,9 +61,10 @@ class SecureTokenVerifier:
         """
         Detect if token is from Pump.fun platform
         
-        Detection methods:
-        1. dex_id is 'pump', 'pumpswap', or 'pump.fun'
-        2. Address ends with 'pump' AND dex_id is 'raydium' (graduated tokens)
+        Detection methods (in priority order):
+        1. PRIMARY: Check for '_is_pumpfun_token' metadata flag from discovery (reliable)
+        2. FALLBACK: Check dex_id for 'pump', 'pumpswap', or 'pump.fun'
+        3. FALLBACK: Check if graduated (address ends with 'pump' AND dex_id is 'raydium')
         
         Args:
             dexscreener_data: DexScreener pair data
@@ -74,15 +75,24 @@ class SecureTokenVerifier:
         if not dexscreener_data:
             return False
         
+        # 🎯 PRIMARY DETECTION: Use metadata flag from discovery (most reliable)
+        # This ensures detection works even if DexScreener data is incomplete/delayed
+        if dexscreener_data.get('_is_pumpfun_token') is True:
+            logger.info("✅ Pump.fun token detected via discovery metadata flag")
+            return True
+        
+        # FALLBACK DETECTION: Use dex_id checking (for backward compatibility)
         dex_id = str(dexscreener_data.get('dexId', '')).lower()
         token_address = str(dexscreener_data.get('baseToken', {}).get('address', ''))
         
-        # Method 1: Active Pump.fun token
+        # Method 2: Active Pump.fun token
         if dex_id in ['pump', 'pumpswap', 'pump.fun']:
+            logger.info("✅ Pump.fun token detected via dex_id")
             return True
         
-        # Method 2: Graduated Pump.fun token (Raydium with 'pump' address suffix)
+        # Method 3: Graduated Pump.fun token (Raydium with 'pump' address suffix)
         if dex_id == 'raydium' and token_address.endswith('pump'):
+            logger.info("✅ Pump.fun token detected via graduated token pattern")
             return True
         
         return False
