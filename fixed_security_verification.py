@@ -57,9 +57,46 @@ class SecureTokenVerifier:
         """Cache security verification results"""
         self.cache[token_address] = (time.time(), data)
     
+    def _is_pumpfun_token(self, dexscreener_data: Optional[Dict[str, Any]]) -> bool:
+        """
+        Detect if token is from Pump.fun platform
+        
+        Detection methods:
+        1. dex_id is 'pump', 'pumpswap', or 'pump.fun'
+        2. Address ends with 'pump' AND dex_id is 'raydium' (graduated tokens)
+        
+        Args:
+            dexscreener_data: DexScreener pair data
+            
+        Returns:
+            True if Pump.fun token, False otherwise
+        """
+        if not dexscreener_data:
+            return False
+        
+        dex_id = str(dexscreener_data.get('dexId', '')).lower()
+        token_address = str(dexscreener_data.get('baseToken', {}).get('address', ''))
+        
+        # Method 1: Active Pump.fun token
+        if dex_id in ['pump', 'pumpswap', 'pump.fun']:
+            return True
+        
+        # Method 2: Graduated Pump.fun token (Raydium with 'pump' address suffix)
+        if dex_id == 'raydium' and token_address.endswith('pump'):
+            return True
+        
+        return False
+    
     async def verify_token_security_goplus(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None) -> Tuple[bool, Dict[str, Any]]:
         """
         Verify token security using GoPlus API with DexScreener cross-check
+        
+        🎯 PUMP.FUN ENHANCEMENT: For Pump.fun tokens, uses enhanced rug protection
+        that prevents the 4 remaining rug scenarios:
+        1. Mint authority not revoked
+        2. Freeze authority not revoked
+        3. Honeypot (cannot sell)
+        4. Large dev wallet allocation
         
         Args:
             token_address: Solana token address
@@ -72,6 +109,35 @@ class SecureTokenVerifier:
         cached = self._get_from_cache(token_address)
         if cached:
             return cached['is_safe'], cached
+        
+        # 🎯 PUMP.FUN RUG PROTECTION: Enhanced security for Pump.fun tokens
+        if self._is_pumpfun_token(dexscreener_data):
+            try:
+                logger.info(f"🎯 Detected Pump.fun token {token_address[:8]}, using enhanced rug protection...")
+                from pumpfun_rug_protection import verify_pumpfun_token
+                is_safe, details = await verify_pumpfun_token(token_address, dexscreener_data)
+                
+                # Cache the result
+                self._add_to_cache(token_address, details)
+                
+                # Log to production logger
+                from production_logger import prod_log
+                prod_log.security_check(
+                    token_address=token_address,
+                    token_name=f"Pump.fun_{token_address[:8]}",
+                    security_score=10 if is_safe else 0,
+                    flags=[] if is_safe else [details.get('goplus_check', {}).get('reason', 'unknown')],
+                    passed=is_safe,
+                    rejection_reason=None if is_safe else f"Pump.fun rug check failed",
+                    metrics=details
+                )
+                
+                return is_safe, details
+            except Exception as e:
+                logger.error(f"❌ Pump.fun rug protection failed: {e}")
+                # Fall back to standard security check
+                logger.warning(f"⚠️ Falling back to standard security check for {token_address[:8]}...")
+        # END PUMP.FUN RUG PROTECTION
         
         try:
             # GoPlus API endpoint for Solana (CORRECT endpoint as of 2025)

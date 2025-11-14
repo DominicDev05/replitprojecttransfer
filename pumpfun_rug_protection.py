@@ -162,10 +162,29 @@ class PumpFunRugProtection:
         """
         Check holder concentration via Helius RPC
         
+        CRITICAL: Uses ACTUAL total supply from mint account, not just sum of largest accounts
+        
         Returns:
             Tuple of (is_safe, reason)
         """
         try:
+            # STEP 1: Get mint account info for decimals AND total supply
+            mint_info = await self._get_mint_info(session, token_address)
+            if not mint_info:
+                return (False, "no_mint_info")
+            
+            decimals = mint_info.get('decimals', 9)
+            supply_str = mint_info.get('supply')
+            
+            if not supply_str:
+                return (False, "no_supply_data")
+            
+            # Convert supply to actual number (accounting for decimals)
+            total_supply_raw = int(supply_str)
+            if total_supply_raw == 0:
+                return (False, "zero_total_supply")
+            
+            # STEP 2: Get largest token accounts
             payload = {
                 "jsonrpc": "2.0",
                 "id": 1,
@@ -187,32 +206,27 @@ class PumpFunRugProtection:
                 if not largest_accounts or len(largest_accounts) == 0:
                     return (False, "no_largest_accounts")
                 
-                # Get mint info for decimals
-                mint_info = await self._get_mint_info(session, token_address)
-                decimals = mint_info.get('decimals', 9) if mint_info else 9
-                
-                # Calculate holder percentages
+                # STEP 3: Calculate percentages using ACTUAL total supply
                 amounts = [int(acc.get('amount', 0)) for acc in largest_accounts]
-                total_supply = sum(amounts)
                 
-                if total_supply == 0:
-                    return (False, "zero_total_supply")
-                
-                # Check top holder
-                top_holder_pct = amounts[0] / total_supply if len(amounts) > 0 else 0
+                # Check top holder percentage (vs ACTUAL total supply)
+                top_holder_pct = amounts[0] / total_supply_raw if len(amounts) > 0 else 0
                 if top_holder_pct > self.max_top_holder_pct:
                     return (False, f"top_holder_exceeds_threshold: {top_holder_pct:.1%} > {self.max_top_holder_pct:.0%}")
                 
-                # Check top 5 combined
-                top5_pct = sum(amounts[:5]) / total_supply if len(amounts) >= 5 else sum(amounts) / total_supply
+                # Check top 5 combined percentage (vs ACTUAL total supply)
+                top5_amount = sum(amounts[:5]) if len(amounts) >= 5 else sum(amounts)
+                top5_pct = top5_amount / total_supply_raw
                 if top5_pct > self.max_top5_pct:
                     return (False, f"top5_exceeds_threshold: {top5_pct:.1%} > {self.max_top5_pct:.0%}")
                 
+                logger.info(f"✅ Holder check: top1={top_holder_pct:.1%}, top5={top5_pct:.1%} (supply={total_supply_raw})")
                 return (True, f"holders_passed (top1:{top_holder_pct:.1%}, top5:{top5_pct:.1%})")
                 
         except asyncio.TimeoutError:
             return (False, "helius_timeout")
         except Exception as e:
+            logger.error(f"Holder check exception: {e}")
             return (False, f"helius_exception: {type(e).__name__}")
     
     async def _get_mint_info(self, session: aiohttp.ClientSession, token_address: str) -> Optional[Dict[str, Any]]:
