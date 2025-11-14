@@ -1,0 +1,109 @@
+2025-11-14 11:53:04.93
+7805e480
+User
+"vol_5min",
+2025-11-14 11:53:04.93
+7805e480
+User
+"volume_5min",
+2025-11-14 11:53:04.93
+7805e480
+User
+"volume_30min_avg",
+2025-11-14 11:53:04.93
+7805e480
+User
+"is_reevaluation",
+2025-11-14 11:53:04.93
+7805e480
+User
+"volume_24h",
+2025-11-14 11:53:04.93
+7805e480
+User
+"volume_5m",
+2025-11-14 11:53:04.93
+7805e480
+User
+"dex_verified",
+2025-11-14 11:53:04.93
+7805e480
+User
+"verification_source",
+2025-11-14 11:53:04.93
+7805e480
+User
+"pair_address",
+2025-11-14 11:53:04.93
+7805e480
+User
+"labels",
+2025-11-14 11:53:04.93
+7805e480
+User
+"liquidityLocked",
+2025-11-14 11:53:04.93
+7805e480
+User
+"boosts",
+2025-11-14 11:53:04.93
+7805e480
+User
+"info",
+2025-11-14 11:53:04.93
+7805e480
+User
+"dex_id",
+2025-11-14 11:53:04.93
+7805e480
+User
+"trend_direction",
+2025-11-14 11:53:04.93
+7805e480
+User
+"trend_score",
+2025-11-14 11:53:04.93
+7805e480
+User
+"lifecycle_stage",
+2025-11-14 11:53:04.93
+7805e480
+User
+"chart_analysis_available",
+2025-11-14 11:53:04.93
+7805e480
+User
+"is_bullish_trend",
+2025-11-14 11:53:04.93
+7805e480
+User
+"chart_confidence"
+2025-11-14 11:53:04.93
+7805e480
+User
+]
+2025-11-14 11:53:04.93
+7805e480
+User
+}
+2025-11-14 11:53:04.93
+7805e480
+User
+2025-11-14 10:53:04,932 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for OFFICIAL TRUMP 2: Security verification failed - Risk score: 10, Factors: NO_GOPLUS_DATA, DEXSCREENER_No explicit liquidity lock evidence from DexScreener
+2025-11-14 11:53:04.93
+7805e480
+User
+2025-11-14 10:53:04,934 - __main__ - INFO - 🆕 FIRST-TIME: Processing new token: WalletBox
+2025-11-14 11:53:04.93
+7805e480
+User
+2025-11-14 10:53:04,935 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for WalletBox - allowing processing
+2025-11-14 11:53:04.96
+7805e480
+User
+2025-11-14 10:53:04,962 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for CXyvYhWS...
+
+2025-11-14 11:53:04.96
+7805e480
+User
+"base": 128491886,

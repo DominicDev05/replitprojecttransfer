@@ -60,7 +60,13 @@ The system processes tokens through a multi-stage pipeline:
 - **Red Flag Filtering**: Rejects known scam patterns.
 - **Signal Security Monitor**: Validates signals against quality controls and conviction scoring, enforcing minimum AI confidence (60%).
 - **Post-Pump Detection**: Blocks tokens showing 4+ overextension signals.
-- **LP Lock Verification**: Enforces strict liquidity lock requirements using multiple deterministic detection methods (DexScreener labels, liquidityLocked field, boosts indicators, verified locker service links from trusted providers). When GoPlus has no data, requires DexScreener to confirm locks before allowing tokens to pass. Requires >=30% liquidity locked for partial locks. Hard blocks for freeze authority and explicitly unlocked liquidity. CRITICAL FIX (Nov 14): Lock fields now preserved end-to-end through data verification pipeline.
+- **LP Lock Verification**: Enforces strict liquidity lock requirements using multiple deterministic detection methods:
+  - **Pump.fun/PumpSwap Detection**: Auto-approves tokens on pump.fun or pumpswap DEX (dex_id verification) as they use bonding curve locks
+  - **DexScreener Lock Indicators**: labels, liquidityLocked field, boosts indicators, verified locker service links
+  - **Partial Lock Threshold**: Requires >=30% liquidity locked for partial locks
+  - **Security**: Hard blocks for freeze authority and explicitly unlocked liquidity
+  - **CRITICAL FIX (Nov 14)**: Lock fields now preserved end-to-end through data verification pipeline
+  - **Known Limitation**: DexScreener REST API doesn't return lock data for Solana pairs. Graduated pump.fun tokens on Raydium may be rejected without explicit lock labels until on-chain LP burn verification is implemented.
 - **ATH Tracking & Anti-Dump System**: Tracks all-time high and triggers phased exits, with a hard drawdown guard for forced exits >20% from ATH.
 - **Rug Pull Detection**: Real-time liquidity monitoring with 3-strike confirmation system.
 - **Duplicate Detection**: Address-only duplicate detection to prevent blocking tokens with same name but different addresses.
