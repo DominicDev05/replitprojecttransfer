@@ -338,8 +338,8 @@ class SignalHistory(db.Model):
         Index('idx_token_monitoring', 'token_address', 'monitoring_active'),
         Index('idx_session_id', 'monitoring_session_id'),
         # Unique constraint to prevent duplicate signals (database-level enforcement)
-        # Column order matches production database to prevent migration errors
-        db.UniqueConstraint('token_address', 'signal_type', 'monitoring_session_id', 
+        # CRITICAL: Column order MUST match production: (token_address, monitoring_session_id, signal_type)
+        db.UniqueConstraint('token_address', 'monitoring_session_id', 'signal_type', 
                           name='uq_token_session_signal'),
     )
 
