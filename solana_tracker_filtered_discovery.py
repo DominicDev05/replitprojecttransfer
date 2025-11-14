@@ -242,15 +242,56 @@ class SolanaTrackerFilteredDiscovery:
             # Ensures API parameter drift doesn't allow non-pump.fun tokens through
             # Accept all valid pump.fun dexId variants: 'pump', 'pumpswap', 'pump.fun', 'pumpfun'
             VALID_PUMPFUN_DEX_IDS = ['pump', 'pumpswap', 'pump.fun', 'pumpfun']
+            
+            def resolve_pumpfun_dex(token):
+                """
+                Extract dexId from Solana Tracker API response.
+                Solana Tracker returns dex info in nested structures, not at top level.
+                Checks: token['dexId'], token['dex'], token['dexes'][*]['dexId']
+                """
+                # Try top-level dexId first
+                dex_id = str(token.get('dexId', '')).lower().strip()
+                if dex_id and dex_id in VALID_PUMPFUN_DEX_IDS:
+                    return dex_id
+                
+                # Try top-level 'dex' field
+                dex_id = str(token.get('dex', '')).lower().strip()
+                if dex_id and dex_id in VALID_PUMPFUN_DEX_IDS:
+                    return dex_id
+                
+                # Try nested dexes array (common in Solana Tracker responses)
+                dexes = token.get('dexes', [])
+                if isinstance(dexes, list):
+                    for dex_obj in dexes:
+                        if isinstance(dex_obj, dict):
+                            nested_dex_id = str(dex_obj.get('dexId', '')).lower().strip()
+                            if nested_dex_id and nested_dex_id in VALID_PUMPFUN_DEX_IDS:
+                                return nested_dex_id
+                
+                # Try markets array
+                markets = token.get('markets', [])
+                if isinstance(markets, list):
+                    for market_obj in markets:
+                        if isinstance(market_obj, dict):
+                            nested_dex_id = str(market_obj.get('dexId', '')).lower().strip()
+                            if nested_dex_id and nested_dex_id in VALID_PUMPFUN_DEX_IDS:
+                                return nested_dex_id
+                
+                return None
+            
             pumpfun_tokens = []
             for token in tokens:
-                dex_id = str(token.get('dexId', '')).lower()
                 token_name = token.get('name', 'Unknown')
+                resolved_dex_id = resolve_pumpfun_dex(token)
                 
-                if dex_id in VALID_PUMPFUN_DEX_IDS:
+                if resolved_dex_id:
                     pumpfun_tokens.append(token)
+                    logger.info(f"✅ ACCEPTED PUMP.FUN TOKEN: {token_name} (dexId: {resolved_dex_id})")
                 else:
-                    logger.warning(f"🚫 DROPPED NON-PUMP.FUN TOKEN: {token_name} (dexId: {dex_id})")
+                    # Log the full token for debugging the first few times
+                    if len(pumpfun_tokens) == 0:
+                        logger.warning(f"🔍 DEBUG: Sample dropped token structure for {token_name}: {token}")
+                    logger.warning(f"🚫 DROPPED NON-PUMP.FUN TOKEN: {token_name} (no pump.fun dexId found)")
             
             tokens = pumpfun_tokens
             logger.info(f"✅ PUMP.FUN VALIDATION: {len(tokens)} pump.fun tokens after filtering (accepted dexIds: {VALID_PUMPFUN_DEX_IDS})")
