@@ -1,0 +1,156 @@
+2025-11-15 07:50:13.50
+602a0941
+User
+2025-11-14 23:50:13,503 - __main__ - INFO - 💾 Stored in historical memory: SPX6700
+2025-11-15 07:50:13.54
+602a0941
+User
+2025-11-14 23:50:13,547 - outcome_tracker - INFO - 🎯 Registered signal for tracking: SPX6700 (LEARNING, conviction 4)
+2025-11-15 07:50:13.54
+602a0941
+User
+2025-11-14 23:50:13,548 - __main__ - INFO - 📊 Registered for outcome tracking: SPX6700
+2025-11-15 07:50:13.54
+602a0941
+User
+2025-11-14 23:50:13,549 - signal_performance_tracker - INFO - ✅ Signal logged for performance tracking: SPX6700
+2025-11-15 07:50:13.55
+602a0941
+User
+2025-11-14 23:50:13,550 - __main__ - INFO - ✅ Signal logged for performance tracking: SPX6700
+2025-11-15 07:50:13.55
+602a0941
+User
+2025-11-14 23:50:13,550 - __main__ - INFO - 🎯 Confidence calculated: conviction=4 → confidence=25.0%
+2025-11-15 07:50:13.55
+602a0941
+User
+2025-11-14 23:50:13,550 - __main__ - ERROR - 🚨 SIGNAL BLOCKED: SPX6700 - AI confidence 47.0% below minimum 60%
+2025-11-15 07:50:13.55
+602a0941
+User
+2025-11-14 23:50:13,553 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating KERMIT THE FROG - retry system candidate
+2025-11-15 07:50:13.55
+602a0941
+User
+2025-11-14 23:50:13,553 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: KERMIT THE FROG
+2025-11-15 07:50:13.55
+602a0941
+User
+2025-11-14 23:50:13,556 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for KERMIT THE FROG - allowing processing
+2025-11-15 07:50:13.55
+602a0941
+User
+2025-11-14 23:50:13,557 - __main__ - INFO - 💾 Saved KERMIT THE FROG (CkTFDNGU...) to memory to prevent reprocessing
+2025-11-15 07:50:13.55
+602a0941
+User
+2025-11-14 23:50:13,557 - __main__ - INFO - 🔍 Verifying data with DexScreener for KERMIT THE FROG
+2025-11-15 07:50:13.59
+602a0941
+User
+2025-11-14 23:50:13,595 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $32,960 → $32,738 for KERMIT THE FROG (using accurate on-chain data (was $32,960))
+2025-11-15 07:50:13.59
+602a0941
+User
+"usd": 32738.42,
+2025-11-15 07:50:13.59
+602a0941
+User
+}
+2025-11-15 07:50:13.59
+602a0941
+User
+2025-11-14 23:50:13,595 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-15 07:50:13.59
+602a0941
+User
+}
+2025-11-15 07:50:13.59
+602a0941
+User
+"websites": [],
+2025-11-15 07:50:13.59
+602a0941
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/CkTFDNGUtw58dBDEnMD9RW3tjTVKaoVXctcXdq8Gpump?timestamp=1763164200000",
+2025-11-15 07:50:13.59
+602a0941
+User
+}
+2025-11-15 07:50:13.59
+602a0941
+User
+2025-11-14 23:50:13,595 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-15 07:50:13.59
+602a0941
+User
+"quote": 117.9491
+2025-11-15 07:50:13.59
+602a0941
+User
+"header": "https://cdn.dexscreener.com/cms/images/56b1eb67fe8d1fac4ad799c724f848d4c8d4096475a8e6fda00ae7d3e13bab7c?width=128&height=128&quality=90",
+2025-11-15 07:50:13.59
+602a0941
+User
+"socials": [
+2025-11-15 07:50:13.59
+602a0941
+User
+]
+2025-11-15 07:50:13.59
+602a0941
+User
+"base": 150817550,
+2025-11-15 07:50:13.59
+602a0941
+User
+{
+2025-11-15 07:50:13.59
+602a0941
+User
+2025-11-14 23:50:13,595 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for CkTFDNGU...
+2025-11-15 07:50:13.59
+602a0941
+User
+2025-11-14 23:50:13,595 - dexscreener_data_verifier - INFO - Info: {
+2025-11-15 07:50:13.59
+602a0941
+User
+2025-11-14 23:50:13,595 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for KERMIT THE FROG: MC=$108,085, Liquidity=$32,738 (Ratio: 3.3x)
+2025-11-15 07:50:13.59
+602a0941
+User
+2025-11-14 23:50:13,595 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-11-15 07:50:13.59
+602a0941
+User
+2025-11-14 23:50:13,596 - chart_analyzer - INFO - 🔍 Starting chart analysis for CkTFDNGUtw58dBDEnMD9RW3tjTVKaoVXctcXdq8Gpump
+2025-11-15 07:50:14.04
+602a0941
+User
+2025-11-14 23:50:14,040 - __main__ - INFO - ⚡ EARLY DETECTION: KERMIT THE FROG age 0.8h - no minimum age restriction
+2025-11-15 07:50:14.04
+602a0941
+User
+2025-11-14 23:50:14,040 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-11-15 07:50:14.04
+602a0941
+User
+2025-11-14 23:50:14,040 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] KERMIT THE FROG (very_young, 0.8h): Volume ratio 1.30x, threshold 45.0x, all checks passed
+2025-11-15 07:50:14.08
+602a0941
+User
+2025-11-14 23:50:14,081 - market_validator - INFO - 💧 Liquidity: $33,637.23
+2025-11-15 07:50:14.08
+602a0941
+User
+2025-11-14 23:50:14,081 - market_validator - INFO - ✅ Market validation PASSED for CkTFDNGUtw58dBDEnMD9RW3tjTVKaoVXctcXdq8Gpump
+2025-11-15 07:50:14.08
+602a0941
+User
+2025-11-14 23:50:14,081 - market_validator - INFO - ✅ Market validation PASSED for CkTFDNGUtw58dBDEnMD9RW3tjTVKaoVXctcXdq8Gpump
+2025-11-15 07:50:14.08
+602a0941
+User
+2025-11-14 23:50:14,081 - market_validator - INFO - 💧 Liquidity: $33,637.23
