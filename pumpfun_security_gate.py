@@ -83,7 +83,7 @@ class GoPlusAdapter:
         1. mint_authority must be null (revoked)
         2. freeze_authority must be null (revoked)
         3. is_honeypot must be '0' (not a honeypot)
-        4. Top holder must be <20% (prevent dev dumps)
+        4. Top holder must be <30% (prevent dev dumps)
         
         Returns:
             SecurityCheckResponse with PASS/BLOCK/UNKNOWN
@@ -395,7 +395,7 @@ class HolderConcentrationAnalyzer:
     Third-line security check for holder distribution analysis
     
     Checks:
-    - Top holder percentage (max 20%)
+    - Top holder percentage (max 30%)
     - Top 5 holders combined (max 55%)
     - Prevents insider dump scenarios
     """
@@ -407,7 +407,7 @@ class HolderConcentrationAnalyzer:
         self.cache_expiry = 600  # 10 minutes
         
         # Security thresholds
-        self.max_top_holder_pct = 0.20  # 20%
+        self.max_top_holder_pct = 0.30  # 30%
         self.max_top5_combined_pct = 0.55  # 55%
         
     def _get_from_cache(self, token_address: str) -> Optional[SecurityCheckResponse]:
@@ -432,7 +432,7 @@ class HolderConcentrationAnalyzer:
         2. Helius getTokenLargestAccounts as fallback
         
         Thresholds:
-        - Top 1 holder: Max 20%
+        - Top 1 holder: Max 30%
         - Top 5 combined: Max 55%
         
         Returns:
@@ -659,7 +659,7 @@ class PumpFunSecurityGate:
         
         logger.info("🛡️ Pump.fun Security Gate initialized")
         logger.info(f"   Fail-closed mode: {fail_closed}")
-        logger.info(f"   Thresholds: Top holder ≤20%, Top 5 ≤55%")
+        logger.info(f"   Thresholds: Top holder ≤30%, Top 5 ≤55%")
     
     async def verify_token(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None) -> Tuple[bool, Dict[str, Any]]:
         """
