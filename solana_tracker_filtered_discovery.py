@@ -179,7 +179,8 @@ class SolanaTrackerFilteredDiscovery:
                 
                 # 🚀 PUMP.FUN ONLY: Filter for tokens from pump.fun platform
                 # This ensures ALL tokens have guaranteed locked liquidity
-                "dex": "pump",  # Only Pump.fun tokens
+                # CRITICAL FIX: Use 'dexId' not 'dex' - Solana Tracker API expects 'dexId'
+                "dexId": "pumpfun",  # Only Pump.fun tokens (correct parameter name)
                 
                 # SORTING: Different strategies to discover diverse tokens
                 "sort": sort_method,
@@ -236,6 +237,23 @@ class SolanaTrackerFilteredDiscovery:
                 return []
             
             logger.info(f"Successfully fetched {len(tokens)} tokens from Solana Tracker")
+            
+            # 🚨 CRITICAL VALIDATION: Drop any non-pump.fun tokens
+            # Ensures API parameter drift doesn't allow non-pump.fun tokens through
+            # Accept all valid pump.fun dexId variants: 'pump', 'pumpswap', 'pump.fun', 'pumpfun'
+            VALID_PUMPFUN_DEX_IDS = ['pump', 'pumpswap', 'pump.fun', 'pumpfun']
+            pumpfun_tokens = []
+            for token in tokens:
+                dex_id = str(token.get('dexId', '')).lower()
+                token_name = token.get('name', 'Unknown')
+                
+                if dex_id in VALID_PUMPFUN_DEX_IDS:
+                    pumpfun_tokens.append(token)
+                else:
+                    logger.warning(f"🚫 DROPPED NON-PUMP.FUN TOKEN: {token_name} (dexId: {dex_id})")
+            
+            tokens = pumpfun_tokens
+            logger.info(f"✅ PUMP.FUN VALIDATION: {len(tokens)} pump.fun tokens after filtering (accepted dexIds: {VALID_PUMPFUN_DEX_IDS})")
             logger.warning(f"⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity")
             
             # BROAD DISCOVERY: Return all tokens for pipeline filtering

@@ -26,6 +26,7 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - SELL SIGNAL PARTIAL EXIT BUG FIX: Fixed SELL signals incorrectly showing partial exit percentages; now forces 100% exits for SELL signals.
 - CRITICAL: SELL SIGNALS NOT SAVING TO TOKEN_PERFORMANCE: Fixed validator logic flaw blocking all SELL signal database writes, ensuring complete exit data for AI learning.
 - SECURITY SYSTEM REPLACEMENT (Nov 14, 2025): Replaced entire security verification system from fixed_security_verification.py to PumpFunSecurityGate with 3-layer checks: (1) GoPlusAdapter for API verification, (2) OnChainAuthorityInspector for blockchain confirmation, (3) HolderConcentrationAnalyzer for distribution analysis. Production logging added with event types 'pumpfun_security_gate_pass' and 'pumpfun_security_gate_block' for deployment verification.
+- PUMP.FUN-ONLY DISCOVERY FIX (Nov 14, 2025): Fixed critical bug where Solana Tracker API was returning ALL tokens instead of pump.fun only. Changed API parameter from 'dex=pump' (ignored) to 'dexId=pumpfun' (correct). Added post-fetch validation to drop non-pump.fun tokens (validates against dexId: pump|pumpswap|pump.fun|pumpfun). This ensures 100% pump.fun-only discovery with guaranteed locked liquidity.
 
 ## System Architecture
 
