@@ -247,16 +247,17 @@ class SolanaTrackerFilteredDiscovery:
                 """
                 Extract pump.fun identifier from Solana Tracker API response.
                 
-                PRIMARY METHOD: Check 'market' field for 'pumpfun-amm' or variations
+                PRIMARY METHOD: Check 'market' field for 'pumpfun-amm', 'pumpswap', or variations
                 FALLBACK METHODS: Check dexId, dex, dexes[], markets[] arrays
                 
                 Returns:
                     str: The pump.fun identifier if found, None otherwise
                 """
                 # 🎯 PRIMARY: Check 'market' field (Solana Tracker's actual pump.fun identifier)
-                # Example: "market": "pumpfun-amm" or "market": "pumpfun"
+                # Bonding curve tokens: "market": "pumpfun-amm" (<$69K MC)
+                # Graduated tokens: "market": "pumpswap" (≥$69K MC, burned LP on Raydium)
                 market = str(token.get('market', '')).lower().strip()
-                if market and ('pumpfun' in market or 'pump.fun' in market):
+                if market and ('pumpfun' in market or 'pump.fun' in market or 'pumpswap' in market):
                     return market  # Return the actual market value
                 
                 # FALLBACK: Try top-level dexId field
