@@ -1,0 +1,144 @@
+2025-11-14 11:33:42.12
+14c7b181
+User
+2025-11-14 10:33:42,123 - dexscreener_data_verifier - WARNING - dex_id:
+2025-11-14 11:33:42.12
+14c7b181
+User
+2025-11-14 10:33:42,123 - dexscreener_data_verifier - WARNING - liquidityLocked field: NOT PRESENT
+2025-11-14 11:33:42.12
+14c7b181
+User
+2025-11-14 10:33:42,123 - dexscreener_data_verifier - WARNING - Liquidity: $41,929
+2025-11-14 11:33:42.12
+14c7b181
+User
+2025-11-14 10:33:42,123 - dexscreener_data_verifier - WARNING - Boosts: {}
+2025-11-14 11:33:42.12
+14c7b181
+User
+2025-11-14 10:33:42,123 - dexscreener_data_verifier - WARNING - All available keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 11:33:42.12
+14c7b181
+User
+2025-11-14 10:33:42,124 - fixed_security_verification - ERROR - 🚨 Fresh token BWFTKMWL FAILED DexScreener lock check: No explicit liquidity lock evidence from DexScreener
+2025-11-14 11:33:42.12
+14c7b181
+User
+2025-11-14 10:33:42,124 - fixed_security_verification - ERROR - 📋 DEXSCREENER PAYLOAD FOR REJECTED TOKEN:
+2025-11-14 11:33:42.12
+14c7b181
+User
+{
+2025-11-14 11:33:42.12
+14c7b181
+User
+"token_address": "BWFTKMWLQjZbmG8XSNSsmjXucaob8LP1DZp5cvBGpump",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"labels": [],
+2025-11-14 11:33:42.12
+14c7b181
+User
+"liquidityLocked": "NOT PRESENT",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"liquidity": 41929.17,
+2025-11-14 11:33:42.12
+14c7b181
+User
+"boosts": {},
+2025-11-14 11:33:42.12
+14c7b181
+User
+"info_websites": [],
+2025-11-14 11:33:42.12
+14c7b181
+User
+"dex_id": "NOT PRESENT",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"all_keys": [
+2025-11-14 11:33:42.12
+14c7b181
+User
+"name",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"symbol",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"address",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"market_cap",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"liquidity",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"price",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"created_at",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"source",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"age_hours",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"vol_5min",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"volume_5min",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"volume_30min_avg",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"is_reevaluation",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"volume_24h",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"volume_5m",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"pair_address",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"lifecycle_stage",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"chart_analysis_available",
+2025-11-14 11:33:42.12
+14c7b181
+User
+"is_bullish_trend",
+2025-11-14 11:33:42.12
+14c7b181
+User
+]
