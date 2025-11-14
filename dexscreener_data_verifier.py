@@ -500,6 +500,15 @@ class DexScreenerDataVerifier:
         corrected_data['info'] = dex_data.get('info', {})
         corrected_data['dex_id'] = dex_data.get('dex_id', '')
         
+        # 🎯 CRITICAL METADATA PRESERVATION: Ensure Pump.fun detection metadata survives data correction
+        # These flags are added by discovery and must NOT be lost during DexScreener verification
+        if '_is_pumpfun_token' in original_data:
+            corrected_data['_is_pumpfun_token'] = original_data['_is_pumpfun_token']
+            logger.info(f"✅ Preserved Pump.fun metadata flag for {corrected_data.get('name', 'Unknown')}")
+        
+        if '_discovery_source' in original_data:
+            corrected_data['_discovery_source'] = original_data['_discovery_source']
+        
         if corrections_made:
             logger.info(f"✅ Data corrected for {corrected_data['name']} using DexScreener")
         
