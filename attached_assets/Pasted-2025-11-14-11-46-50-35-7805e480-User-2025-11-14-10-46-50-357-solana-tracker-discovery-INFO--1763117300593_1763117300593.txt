@@ -1,0 +1,96 @@
+2025-11-14 11:46:50.35
+7805e480
+User
+2025-11-14 10:46:50,357 - solana_tracker_discovery - INFO - ✅ Age validated: Canary_XRPETF (72.7 min old)
+2025-11-14 11:46:50.35
+7805e480
+User
+2025-11-14 10:46:50,357 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Popdog ($153143 MC)
+2025-11-14 11:46:50.35
+7805e480
+User
+2025-11-14 10:46:50,357 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: LandWolf ($122957 MC)
+2025-11-14 11:46:50.35
+7805e480
+User
+2025-11-14 10:46:50,357 - solana_tracker_discovery - INFO - ✅ Age validated: Banjo Dog (11.9 min old)
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,910 - fixed_security_verification - WARNING - ⚠️ GoPlus API returned no data for GkZ2tVrc...
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,910 - fixed_security_verification - WARNING - ⚠️ GoPlus has no data for GkZ2tVrc (likely very fresh token)
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,910 - fixed_security_verification - INFO - 🔍 Verifying fresh token GkZ2tVrc via DexScreener...
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,910 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,910 - dexscreener_data_verifier - INFO - 📋 DexScreener labels: ['CLMM']
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,910 - dexscreener_data_verifier - WARNING - ⚠️ No liquidity lock evidence found in DexScreener data
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,910 - dexscreener_data_verifier - WARNING - Labels checked: ['CLMM']
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,910 - dexscreener_data_verifier - WARNING - dex_id: raydium
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,910 - dexscreener_data_verifier - WARNING - liquidityLocked field: None
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,910 - dexscreener_data_verifier - WARNING - Liquidity: $114,812
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,910 - dexscreener_data_verifier - WARNING - Boosts: {}
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,910 - dexscreener_data_verifier - WARNING - All available keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,911 - dexscreener_data_verifier - WARNING - ⚠️ FOUND UNCHECKED LOCK-RELATED FIELDS: ['liquidityLocked']
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,911 - dexscreener_data_verifier - WARNING - liquidityLocked: None
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,911 - fixed_security_verification - ERROR - 🚨 Fresh token GkZ2tVrc FAILED DexScreener lock check: No explicit liquidity lock evidence from DexScreener
+2025-11-14 11:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,911 - fixed_security_verification - ERROR - 📋 DEXSCREENER PAYLOAD FOR REJECTED TOKEN:
+2025-11-14 11:46:53.91
+7805e480
+User
+{
+2025-11-14 11:46:53.91
+7805e480
+User
+"token_address": "GkZ2tVrcpgXofYr2mCFfR9BTFT4cpied24rZzDt1Uw6g",
+2025-11-14 11:46:53.91
+7805e480
+User
+"labels": [
+2025-11-14 11:46:53.91
+7805e480
+User
+"CLMM"
