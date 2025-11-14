@@ -149,7 +149,7 @@ def mark_token_discovered(
 def update_token_signal_sent(
     token_address: str,
     signal_type: str,
-    monitoring_session_id: str = None,
+    monitoring_session_id: Optional[str] = None,
     token_name: str = "Unknown",
     token_symbol: str = "UNK",
     entry_price: float = 0,
@@ -262,7 +262,7 @@ def update_token_signal_sent(
 def update_token_outcome(
     token_address: str,
     final_outcome: str,
-    final_roi: float = None
+    final_roi: Optional[float] = None
 ) -> bool:
     """
     Update discovered token record with final outcome.

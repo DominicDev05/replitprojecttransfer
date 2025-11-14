@@ -66,7 +66,8 @@ if flask_process is not None:
         if flask_process.poll() is not None:
             print(f"❌ CRITICAL: Flask exited early with code {flask_process.returncode}")
             print("📋 Last 20 lines of Flask log:")
-            flask_log.close()
+            if flask_log is not None:
+                flask_log.close()
             with open('/tmp/flask_gunicorn.log', 'r') as f:
                 lines = f.readlines()
                 print(''.join(lines[-20:]))
@@ -125,12 +126,19 @@ from signal_ratio_manager import signal_ratio_manager
 import json
 import time
 
-# Configure logging
+# Configure logging FIRST before any logger calls
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
 )
 logger = logging.getLogger(__name__)
+
+# Import retry system with fallback (may not be available in all deployments)
+try:
+    from token_retry_system import retry_system
+except ImportError:
+    logger.warning("⚠️ token_retry_system not available - retry functionality disabled")
+    retry_system = None
 
 # Import reliability monitor
 from bot_reliability_monitor import heartbeat, start_monitoring
@@ -172,7 +180,12 @@ async def main():
         db_url_masked = str(db_engine.url).split('@')[1] if '@' in str(db_engine.url) else 'unknown'
         logger.info(f"💾 [DATABASE STARTUP] Connected to: {db_url_masked}")
         logger.info(f"💾 [DATABASE STARTUP] Driver: {db_engine.dialect.name}")
-        logger.info(f"💾 [DATABASE STARTUP] Pool size: {db_engine.pool.size()}")
+        try:
+            # Pool size may not be available in all SQLAlchemy versions
+            pool_size = getattr(db_engine.pool, 'size', 'unknown')
+            logger.info(f"💾 [DATABASE STARTUP] Pool size: {pool_size}")
+        except Exception:
+            logger.info(f"💾 [DATABASE STARTUP] Pool info: available")
         
         # Test a simple query
         result = connection.execute(db.text("SELECT 1"))
@@ -338,15 +351,15 @@ async def main():
                             logger.info(f"🆕 FIRST-TIME: Processing new token: {token_name}")
 
                         # RETRY SYSTEM: Check if token should be processed based on cooldown logic
-                        try:
-                            from token_retry_system import retry_system
-                            should_process, retry_reason = retry_system.should_process_token(token_data)
-                            if not should_process:
-                                logger.info(f"🔄 [RetrySystem] Skipping {token_name}: {retry_reason}")
-                                processed_tokens.add(token_address)
-                                continue
-                        except Exception as e:
-                            logger.warning(f"Retry system check failed for {token_name}: {e}")
+                        if retry_system is not None:
+                            try:
+                                should_process, retry_reason = retry_system.should_process_token(token_data)
+                                if not should_process:
+                                    logger.info(f"🔄 [RetrySystem] Skipping {token_name}: {retry_reason}")
+                                    processed_tokens.add(token_address)
+                                    continue
+                            except Exception as e:
+                                logger.warning(f"⚠️ Retry system check failed for {token_name}: {e}")
 
                         # MEMORY FIX: Save token to memory immediately when processing starts
                         # This prevents infinite reprocessing of rejected tokens
@@ -415,10 +428,11 @@ async def main():
                             logger.info(f"❌ HARD FILTER: {token_name} rejected - {rejection_reason}")
                             rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
                             # Record retry for liquidity rejection
-                            try:
-                                retry_system.record_rejection(token_data, rejection_reason)
-                            except:
-                                pass
+                            if retry_system is not None:
+                                try:
+                                    retry_system.record_rejection(token_data, rejection_reason)
+                                except Exception as e:
+                                    logger.warning(f"⚠️ Retry system record_rejection failed: {e}")
                             processed_tokens.add(token_address)
                             continue
 
@@ -428,10 +442,11 @@ async def main():
                             logger.info(f"❌ HARD FILTER: {token_name} rejected - {rejection_reason}")
                             rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
                             # Record retry for market cap rejection
-                            try:
-                                retry_system.record_rejection(token_data, rejection_reason)
-                            except:
-                                pass
+                            if retry_system is not None:
+                                try:
+                                    retry_system.record_rejection(token_data, rejection_reason)
+                                except Exception as e:
+                                    logger.warning(f"⚠️ Retry system record_rejection failed: {e}")
                             processed_tokens.add(token_address)
                             continue
 
@@ -459,10 +474,11 @@ async def main():
                             rejection_tracker.log_rejection(token_data, "VOLUME_MANIPULATION", manipulation_reason)
 
                             # PERMANENT BLOCK: Volume manipulation tokens should NOT be retried
-                            try:
-                                retry_system.record_permanent_block(token_data, f"Volume manipulation: {manipulation_reason}")
-                            except:
-                                pass
+                            if retry_system is not None:
+                                try:
+                                    retry_system.record_permanent_block(token_data, f"Volume manipulation: {manipulation_reason}")
+                                except Exception as e:
+                                    logger.warning(f"⚠️ Retry system record_permanent_block failed: {e}")
 
                             processed_tokens.add(token_address)
                             continue
@@ -496,10 +512,11 @@ async def main():
                             logger.warning(f"❌ Market validation FAILED for {token_name}: {rejection_reason}")
                             rejection_tracker.log_rejection(token_data, "MARKET_VALIDATION", rejection_reason)
                             # Record retry for market validation rejection
-                            try:
-                                retry_system.record_rejection(token_data, rejection_reason)
-                            except:
-                                pass
+                            if retry_system is not None:
+                                try:
+                                    retry_system.record_rejection(token_data, rejection_reason)
+                                except Exception as e:
+                                    logger.warning(f"⚠️ Retry system record_rejection failed: {e}")
                             continue
 
                         # Check market cap range in real-time
@@ -1156,7 +1173,7 @@ if __name__ == "__main__":
                     pass
 
         # Close Flask log file
-        if 'flask_log' in globals() and not flask_log.closed:
+        if 'flask_log' in globals() and flask_log is not None and not flask_log.closed:
             try:
                 flask_log.close()
             except:
