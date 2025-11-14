@@ -60,10 +60,11 @@ The system processes tokens through a multi-stage pipeline:
 - **Red Flag Filtering**: Rejects known scam patterns.
 - **Signal Security Monitor**: Validates signals against quality controls and conviction scoring, enforcing minimum AI confidence (60%).
 - **Post-Pump Detection**: Blocks tokens showing 4+ overextension signals.
-- **LP Lock Verification**: Enforces liquidity lock requirements with graduated scoring and hard blocks for confirmed unlocked liquidity or freeze authority. Addresses GoPlus API nuances for "0" string values to prevent false rejections.
+- **LP Lock Verification**: Enforces liquidity lock requirements with graduated scoring and age-based leniency. Very fresh tokens (<6h old) with high liquidity (>$30K) are allowed even without lock evidence, as lock labels often lag for fresh memecoins. Older tokens (>6h) require confirmed locks. Hard blocks for freeze authority and explicitly unlocked liquidity.
 - **ATH Tracking & Anti-Dump System**: Tracks all-time high and triggers phased exits, with a hard drawdown guard for forced exits >20% from ATH.
 - **Rug Pull Detection**: Real-time liquidity monitoring with 3-strike confirmation system.
 - **Duplicate Detection**: Address-only duplicate detection to prevent blocking tokens with same name but different addresses.
+- **Security Fallback System**: When GoPlus has no data (common for fresh tokens), uses age-based fallback with minimum liquidity requirements ($30K+) to prevent rug pulls while allowing legitimate fresh tokens to pass.
 
 ### Signal Generation
 - **V2 Conviction Scoring**: Additive system with measurable factors.

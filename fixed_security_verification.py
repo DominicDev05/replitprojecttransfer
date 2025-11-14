@@ -450,7 +450,9 @@ class SecureTokenVerifier:
             self._add_to_cache(token_address, security_details)
             return False, security_details
         
-        # MANDATORY: Verify liquidity lock via DexScreener before passing
+        # SAFE FALLBACK: Check DexScreener with age-based leniency
+        # Very fresh tokens (<6h): Lock labels may not exist yet - allow with safeguards
+        # Older tokens (>6h): Lock should be confirmed - hard reject if missing
         logger.info(f"🔍 Verifying fresh token {token_address[:8]} via DexScreener...")
         
         try:
@@ -458,37 +460,53 @@ class SecureTokenVerifier:
             verifier = DexScreenerDataVerifier()
             is_locked_dex, lock_reason = verifier.is_liquidity_locked_dexscreener(dexscreener_data)
             
-            if not is_locked_dex:
-                logger.error(f"🚨 Fresh token {token_address[:8]} FAILED DexScreener lock check: {lock_reason}")
-                security_details = {
-                    'token_address': token_address,
-                    'source': 'fallback_dexscreener_reject',
-                    'timestamp': int(time.time()),
-                    'is_safe': False,
-                    'security_score': 0,
-                    'risk_factors': ['NO_GOPLUS_DATA', f'DEXSCREENER_{lock_reason}'],
-                    'analysis_summary': f"REJECTED: DexScreener failed liquidity lock check ({lock_reason})",
-                    'lp_locked': False,
-                    'ownership_renounced': False,
-                    'holder_count': 0,
-                    'security_verification_failed': True,
-                    'failure_reason': f'dexscreener_{lock_reason}'
-                }
-                self._add_to_cache(token_address, security_details)
-                return False, security_details
+            # Get token age for age-based leniency
+            token_age_hours = dexscreener_data.get('age_hours', 999)  # Default to old if unknown
+            MIN_LIQUIDITY_USD = 30000  # $30K minimum liquidity for unlocked tokens
+            liquidity_usd = dexscreener_data.get('liquidity', {})
+            if isinstance(liquidity_usd, dict):
+                liquidity_usd = float(liquidity_usd.get('usd', 0))
+            else:
+                liquidity_usd = float(liquidity_usd) if liquidity_usd else 0
             
-            logger.info(f"✅ DexScreener confirms liquidity lock: {lock_reason}")
+            if is_locked_dex:
+                logger.info(f"✅ DexScreener confirms liquidity lock: {lock_reason}")
+            else:
+                logger.warning(f"⚠️ DexScreener shows no lock evidence for {token_address[:8]}: {lock_reason}")
+                
+                # SAFETY CHECK: Only allow if VERY fresh (<6h) AND high liquidity
+                if token_age_hours < 6 and liquidity_usd >= MIN_LIQUIDITY_USD:
+                    logger.info(f"🎯 LENIENT MODE: Very fresh token ({token_age_hours:.1f}h) with ${liquidity_usd:,.0f} liquidity - allowing to graduated scoring")
+                else:
+                    # Hard reject: Either old enough that lock should exist, or insufficient liquidity
+                    logger.error(f"🚨 Fresh token {token_address[:8]} REJECTED: age={token_age_hours:.1f}h, liquidity=${liquidity_usd:,.0f}, lock={lock_reason}")
+                    security_details = {
+                        'token_address': token_address,
+                        'source': 'fallback_dexscreener_reject',
+                        'timestamp': int(time.time()),
+                        'is_safe': False,
+                        'security_score': 0,
+                        'risk_factors': ['NO_GOPLUS_DATA', f'NO_LOCK_age_{token_age_hours:.1f}h_liq_${liquidity_usd:.0f}'],
+                        'analysis_summary': f"REJECTED: No lock evidence (age {token_age_hours:.1f}h, need <6h with ${MIN_LIQUIDITY_USD:,.0f}+ liquidity)",
+                        'lp_locked': False,
+                        'ownership_renounced': False,
+                        'holder_count': 0,
+                        'security_verification_failed': True,
+                        'failure_reason': f'no_lock_age_{token_age_hours:.1f}h'
+                    }
+                    self._add_to_cache(token_address, security_details)
+                    return False, security_details
             
-            # DexScreener passed - now use graduated scoring with CONSERVATIVE defaults
-            # Use graduated scoring to assess other risk factors
+            # Use graduated scoring to assess risk - works for both locked and unlocked fresh tokens
             from graduated_security_scoring import verify_token_with_risk_scoring
             
-            # Create conservative fallback data (penalize unknown = safer)
+            # Create conservative fallback data for fresh tokens without GoPlus data
+            # Assume safe defaults but let graduated scoring apply penalties if lock not confirmed
             conservative_goplus_data = {
-                'is_honeypot': '0',  # Assume safe (DexScreener verified lock)
-                'can_sell_all': '1',  # Assume sellable
-                'freeze_authority': '0',  # Assume no freeze (lock verified by DexScreener)
-                'lp_holder_count': '1',  # Conservative: treat as locked (DexScreener confirmed)
+                'is_honeypot': '0',  # Assume safe (no evidence of honeypot)
+                'can_sell_all': '1',  # Assume sellable (no evidence otherwise)
+                'freeze_authority': '0',  # Assume no freeze (no evidence)
+                'lp_holder_count': '1' if is_locked_dex else '10',  # If locked=treat as 1, else=multiple holders (penalty)
                 'holder_count': '50',  # Conservative: assume minimum holders
                 'lp_total_supply': '1',  # Has liquidity (DexScreener confirmed)
                 'buy_tax': '0',
@@ -501,35 +519,44 @@ class SecureTokenVerifier:
                 token_address, conservative_goplus_data, dexscreener_data
             )
             
+            # Build risk factors list based on lock status
+            risk_factors_list = scoring_details.get('risk_factors', []) + ['GOPLUS_NO_DATA_FRESH_TOKEN']
+            if is_locked_dex:
+                risk_factors_list.append('DEXSCREENER_LOCK_CONFIRMED')
+                lock_status_msg = f"DexScreener verified lock ({lock_reason})"
+            else:
+                risk_factors_list.append(f'DEXSCREENER_NO_LOCK_{lock_reason}')
+                lock_status_msg = f"No lock evidence ({lock_reason})"
+            
             security_details = {
                 'token_address': token_address,
-                'source': 'fallback_dexscreener_verified',
+                'source': 'fallback_fresh_token_lenient',
                 'timestamp': int(time.time()),
                 'is_safe': pass_to_ai,
                 'risk_score': risk_score,
                 'security_score': risk_score + 10,
-                'risk_factors': scoring_details.get('risk_factors', []) + ['GOPLUS_NO_DATA_FRESH_TOKEN', 'DEXSCREENER_LOCK_CONFIRMED'],
+                'risk_factors': risk_factors_list,
                 'score_breakdown': scoring_details.get('score_breakdown', []),
-                'analysis_summary': f"Fresh token (DexScreener verified lock), Risk Score: {risk_score}, Pass: {pass_to_ai}",
-                'lp_locked': True,  # DexScreener confirmed
+                'analysis_summary': f"Fresh token ({lock_status_msg}), Risk Score: {risk_score}, Pass: {pass_to_ai}",
+                'lp_locked': is_locked_dex,  # Actual DexScreener status
                 'ownership_renounced': scoring_details.get('ownership_renounced', False),
                 'holder_count': scoring_details.get('holder_count', 50),
-                'lp_holder_count': 1,  # Locked (DexScreener confirmed)
+                'lp_holder_count': 1 if is_locked_dex else 10,  # Reflects lock status
                 'buy_tax': 0.0,
                 'sell_tax': 0.0,
                 'pass_to_ai': pass_to_ai,
                 'graduated_scoring': True,
                 'goplus_data_available': False,
-                'dexscreener_lock_verified': True,
+                'dexscreener_lock_verified': is_locked_dex,
                 'dexscreener_lock_reason': lock_reason
             }
             
             self._add_to_cache(token_address, security_details)
             
             if pass_to_ai:
-                logger.info(f"✅ FRESH TOKEN PASS: {token_address[:8]} - DexScreener verified, Risk Score: {risk_score}")
+                logger.info(f"✅ FRESH TOKEN PASS: {token_address[:8]} - {lock_status_msg}, Risk Score: {risk_score}")
             else:
-                logger.warning(f"❌ FRESH TOKEN REJECT: {token_address[:8]} - Risk Score: {risk_score}")
+                logger.warning(f"❌ FRESH TOKEN REJECT: {token_address[:8]} - {lock_status_msg}, Risk Score: {risk_score}")
             
             # 🔥 PRODUCTION LOGGING
             from production_logger import prod_log
