@@ -1,0 +1,100 @@
+2025-11-14 23:37:21.72
+a56ea1e3
+User
+2025-11-14 15:37:21,723 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying H5Htn34h...
+2025-11-15 00:59:16.07
+3e585b91
+User
+2025-11-14 16:59:16,073 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying BqyXGyQ3...
+2025-11-15 01:20:23.63
+34c2e0b0
+User
+2025-11-14 17:20:23,639 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CUc1tBi1...
+2025-11-15 02:58:46.84
+9a82055c
+User
+2025-11-14 18:58:46,843 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CUc1tBi1...
+2025-11-15 03:01:54.91
+9a82055c
+User
+2025-11-14 19:01:54,917 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CUc1tBi1...
+2025-11-15 03:08:03.17
+9a82055c
+User
+2025-11-14 19:08:03,175 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CUc1tBi1...
+2025-11-15 03:14:12.66
+9a82055c
+User
+2025-11-14 19:14:12,660 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 9GuqvJbd...
+2025-11-15 03:17:19.48
+9a82055c
+User
+2025-11-14 19:17:19,482 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CUc1tBi1...
+2025-11-15 03:24:25.00
+a7448526
+User
+2025-11-14 19:24:25,004 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CUc1tBi1...
+2025-11-15 03:31:30.51
+a7448526
+User
+2025-11-14 19:31:30,517 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 9GuqvJbd...
+2025-11-15 03:37:57.37
+a7448526
+User
+2025-11-14 19:37:57,375 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CUc1tBi1...
+2025-11-15 03:44:20.66
+a7448526
+User
+2025-11-14 19:44:20,669 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 2NresLVv...
+2025-11-15 04:02:13.19
+662f1ebc
+User
+2025-11-14 20:02:13,192 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 2NresLVv...
+2025-11-15 04:28:28.24
+602a0941
+User
+2025-11-14 20:28:28,245 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying J84rwAuo...
+2025-11-15 04:31:39.12
+602a0941
+User
+2025-11-14 20:31:39,121 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying J84rwAuo...
+2025-11-15 04:34:43.29
+602a0941
+User
+2025-11-14 20:34:43,294 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying J84rwAuo...
+2025-11-15 04:37:50.41
+602a0941
+User
+2025-11-14 20:37:50,416 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying J84rwAuo...
+2025-11-15 04:47:15.86
+602a0941
+User
+2025-11-14 20:47:15,863 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CAurDj4T...
+2025-11-15 05:08:58.46
+602a0941
+User
+2025-11-14 21:08:58,460 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying GSgszR4r...
+2025-11-15 05:33:44.21
+602a0941
+User
+2025-11-14 21:33:44,214 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying J84rwAuo...
+2025-11-15 05:45:58.50
+602a0941
+User
+2025-11-14 21:45:58,503 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 22CNpFDs...
+2025-11-15 06:32:48.32
+602a0941
+User
+2025-11-14 22:32:48,320 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying B15qLoUq...
+2025-11-15 06:42:08.45
+602a0941
+User
+2025-11-14 22:42:08,455 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying EhRB3AwM...
+2025-11-15 06:57:34.02
+602a0941
+User
+2025-11-14 22:57:34,022 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 4bY7N2hP...
+2025-11-15 07:50:08.42
+602a0941
+User
+2025-11-14 23:50:08,422 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 7aXR7tHh...
