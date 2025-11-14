@@ -288,9 +288,13 @@ class SolanaTrackerFilteredDiscovery:
                     pumpfun_tokens.append(token)
                     logger.info(f"✅ ACCEPTED PUMP.FUN TOKEN: {token_name} (dexId: {resolved_dex_id})")
                 else:
-                    # Log the full token for debugging the first few times
+                    # Log the COMPLETE token JSON for debugging (not truncated Python dict)
                     if len(pumpfun_tokens) == 0:
-                        logger.warning(f"🔍 DEBUG: Sample dropped token structure for {token_name}: {token}")
+                        import json
+                        full_token_json = json.dumps(token, indent=2, sort_keys=True)
+                        logger.warning(f"🔍 FULL_TOKEN_JSON_START for {token_name}")
+                        logger.warning(full_token_json)
+                        logger.warning(f"🔍 FULL_TOKEN_JSON_END for {token_name}")
                     logger.warning(f"🚫 DROPPED NON-PUMP.FUN TOKEN: {token_name} (no pump.fun dexId found)")
             
             tokens = pumpfun_tokens

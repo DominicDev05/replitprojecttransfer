@@ -1,0 +1,105 @@
+2025-11-15 00:12:47.28
+49f1e16f
+User
+2025-11-14 16:12:47,285 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+
+2025-11-15 00:12:47.28
+49f1e16f
+User
+2025-11-14 16:12:47,285 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-11-15 00:12:47.28
+49f1e16f
+User
+2025-11-14 16:12:47,285 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2025-11-15 00:12:47.28
+49f1e16f
+User
+2025-11-14 16:12:47,285 - berlin_hourly_scheduler - INFO - ================================================================================
+2025-11-15 00:12:47.28
+49f1e16f
+User
+2025-11-14 16:12:47,285 - berlin_hourly_scheduler - INFO - 🕐 Berlin Hourly Scheduler STARTING
+2025-11-15 00:12:47.28
+49f1e16f
+User
+2025-11-14 16:12:47,286 - berlin_hourly_scheduler - INFO - ================================================================================
+2025-11-15 00:12:47.28
+49f1e16f
+User
+2025-11-14 16:12:47,286 - berlin_hourly_scheduler - INFO - ⏰ Current Berlin time: 17:12:47
+2025-11-15 00:12:47.28
+49f1e16f
+User
+2025-11-14 16:12:47,286 - berlin_hourly_scheduler - INFO - ⏰ Sleeping 2833s until next top of hour: 18:00:00
+2025-11-15 00:12:47.28
+49f1e16f
+User
+2025-11-14 16:12:47,286 - passive_learning - INFO - 🎓 Passive learning tracker started
+2025-11-15 00:14:34.77
+49f1e16f
+User
+2025-11-14 16:14:34,778 - bot_reliability_monitor - INFO - ⏳ Startup grace period: 9s remaining...
+2025-11-15 00:15:47.60
+49f1e16f
+User
+2025-11-14 16:15:47,608 - solana_tracker_discovery - INFO - 📚 Loaded 1 already-processed token addresses from memory
+2025-11-15 00:15:47.61
+49f1e16f
+User
+2025-11-14 16:15:47,610 - solana_tracker_discovery - INFO - API params: {'minCreatedAt': 1763050547610, 'maxCreatedAt': 1763136647610, 'minMarketCap': 100000, 'maxMarketCap': 400000, 'minLiquidity': 5000, 'minVolume_5m': 3000, 'dexId': 'pumpfun', 'sort': 'createdAt:desc', 'limit': 150, 'offset': 100}
+2025-11-15 00:15:47.61
+49f1e16f
+User
+2025-11-14 16:15:47,610 - solana_tracker_discovery - INFO - Making request to: https://data.solanatracker.io/search
+2025-11-15 00:15:47.61
+49f1e16f
+User
+2025-11-14 16:15:47,610 - solana_tracker_discovery - INFO - Headers: [API key present - not logged for security]
+2025-11-15 00:15:47.99
+49f1e16f
+User
+2025-11-14 16:15:47,989 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"C71kDG1agKhcamdkJqJE7bDpjJ6oq483bPNZJkJ8yvne_9di4c4JyamCcGK9CL3LZgFyZPi47te5wazZFTZCg8FFa","name":"U.S. Crypto Reserve Index","symbol":"USCR","mint":"C71kDG1agKhcamdkJqJE7bDpjJ6oq483bPNZJkJ8yvne","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZKcg1JP96CrfT8EoijGUfVD6ubXVrbpCopWfSSrHa5BY","decimals":6,"hasSocials":true,"poolAddress":"9di4c4JyamCcGK9CL3LZgFyZPi47te5wazZFTZCg8FFa","liquidityUsd":554609.9647538441,"marketCapUsd":
+2025-11-15 00:15:47.99
+49f1e16f
+User
+2025-11-14 16:15:47,990 - solana_tracker_discovery - WARNING - 🔍 DEBUG: Sample dropped token structure for U.S. Crypto Reserve Index: {'id': 'C71kDG1agKhcamdkJqJE7bDpjJ6oq483bPNZJkJ8yvne_9di4c4JyamCcGK9CL3LZgFyZPi47te5wazZFTZCg8FFa', 'name': 'U.S. Crypto Reserve Index', 'symbol': 'USCR', 'mint': 'C71kDG1agKhcamdkJqJE7bDpjJ6oq483bPNZJkJ8yvne', 'image': 'https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZKcg1JP96CrfT8EoijGUfVD6ubXVrbpCopWfSSrHa5BY', 'decimals': 6, 'hasSocials': True, 'poolAddress': '9di4c4JyamCcGK9CL3LZgFyZPi47te5wazZFTZCg8FFa', 'liquidityUsd': 554609.9647538441, 'marketCapUsd': 389906.84783681156, 'priceUsd': 0.0003899068956696303, 'lpBurn': 0, 'market': 'pumpfun-amm', 'quoteToken': 'So11111111111111111111111111111111111111112', 'freezeAuthority': None, 'mintAuthority': None, 'deployer': '7nnsiGkDgntc6cXtHTihJCkLp3DzdwrqcVnv2ACAV9vB', 'status': 'default', 'createdAt': 1763072437460, 'lastUpdated': 1763081567188, 'holders': 79, 'launchpad': None, 'buys': 3229, 'sells': 3221, 'totalTransactions': 6450, 'volume': 34435294.608595245, 'volume_5m': 226901, 'volume_15m': 231435, 'volume_30m': 234911, 'volume_1h': 245401, 'volume_6h': 413523, 'volume_12h': 413523, 'volume_24h': 413523, 'top10': 14.4559, 'dev': 0, 'insiders': 0, 'snipers': 1.0132, 'socials': {'twitter': 'https://x.com/WhiteHouse/status/1986141789359652979', 'website': 'https://truthsocial.com/@realDonaldTrump/posts/114093526901586124'}, 'fees': {'total': 0.041026, 'totalTrading': 0.001016, 'totalTips': 0.04001}, 'tokenDetails': {'creator': '7nnsiGkDgntc6cXtHTihJCkLp3DzdwrqcVnv2ACAV9vB', 'tx': '4TsFq7y839pFiksVrYZCZNfBDo5wif4gyA3oi5yN1GdKRuUu7h4bEqBFvzepjcdsoWBDRC59UWCi2EeWJmm1ZZxK', 'time': 1763072437}}
+2025-11-15 00:15:47.99
+49f1e16f
+User
+2025-11-14 16:15:47,991 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Play Solana COIN@ (no pump.fun dexId found)
+2025-11-15 00:15:47.99
+49f1e16f
+User
+2025-11-14 16:15:47,991 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: @Lighter_xyz (no pump.fun dexId found)
+2025-11-15 00:15:47.99
+49f1e16f
+User
+2025-11-14 16:15:47,991 - solana_tracker_discovery - WARNING - 🔍 DEBUG: Sample dropped token structure for Archivas: {'id': 'A4g4VhFZmgLi5CnCpjQay5EpKHfpmZds3rahMrFWpPTc_G2GssDgm3eNDRNv9RvjGfCZhbN9f9vuYQ4dbMH98tKdL', 'name': 'Archivas', 'symbol': 'RCHV', 'mint': 'A4g4VhFZmgLi5CnCpjQay5EpKHfpmZds3rahMrFWpPTc', 'image': 'https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmYiryUi2npytwRCdrX4DL3wyUK9uePaNhBtkanbqhaoK6', 'decimals': 6, 'hasSocials': True, 'poolAddress': 'G2GssDgm3eNDRNv9RvjGfCZhbN9f9vuYQ4dbMH98tKdL', 'liquidityUsd': 211599.28895061975, 'marketCapUsd': 132845.05501836134, 'priceUsd': 0.00013284519568845416, 'lpBurn': 0, 'market': 'pumpfun-amm', 'quoteToken': 'So11111111111111111111111111111111111111112', 'freezeAuthority': None, 'mintAuthority': None, 'deployer': '3i3wHYfnMnn3P28VeLqoZWwYF1Zhue6JpcFDfnUJdQMT', 'status': 'default', 'createdAt': 1763132310341, 'lastUpdated': 1763136943134, 'holders': 2297, 'launchpad': None, 'buys': 2885, 'sells': 2842, 'totalTransactions': 5727, 'volume': 14491189.500173299, 'volume_5m': 73910, 'volume_15m': 106527, 'volume_30m': 138648, 'volume_1h': 288871, 'volume_6h': 314872, 'volume_12h': 314872, 'volume_24h': 314872, 'top10': 15.5234, 'dev': 0, 'insiders': 0, 'snipers': 0, 'socials': {'twitter': 'https://x.com/archivas', 'website': 'https://archivas.ai/'}, 'tokenDetails': {'creator': '3i3wHYfnMnn3P28VeLqoZWwYF1Zhue6JpcFDfnUJdQMT', 'tx': '5kv7A3CbouL8P1MDdYJaMUahoFwHKZtT2w6cDjfWHYBKjWY4pFoLfieN3ZUxRugEgwbbGzL9R5UTRJFhSEp8rMm2', 'time': 1763132310}}
+2025-11-15 00:15:47.99
+49f1e16f
+User
+2025-11-14 16:15:47,991 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Archivas (no pump.fun dexId found)
+2025-11-15 00:15:47.99
+49f1e16f
+User
+2025-11-14 16:15:47,991 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Official McDonald Worker (no pump.fun dexId found)
+2025-11-15 00:15:47.99
+49f1e16f
+User
+2025-11-14 16:15:47,991 - solana_tracker_discovery - WARNING - 🔍 DEBUG: Sample dropped token structure for wopill: {'id': 'EpnT6VZyDyFAtH4JKMsURoLrCqkVHaMYLdeuVy5CWpw5_AZiA1yf2pN7fg9HSmkVBUXmNnZ6DrrxdkpE3p1DFPDgW', 'name': 'wopill', 'symbol': 'wopill', 'mint': 'EpnT6VZyDyFAtH4JKMsURoLrCqkVHaMYLdeuVy5CWpw5', 'image': 'https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmavZJWzLHcbeNb1oQNLLriN8cj4xiS49HhybY8AikBQWY', 'decimals': 6, 'hasSocials': True, 'poolAddress': 'AZiA1yf2pN7fg9HSmkVBUXmNnZ6DrrxdkpE3p1DFPDgW', 'liquidityUsd': 133206.60834511888, 'marketCapUsd': 129974.92805635852, 'priceUsd': 0.0001299752264292422, 'lpBurn': 0, 'market': 'pumpfun-amm', 'quoteToken': 'So11111111111111111111111111111111111111112', 'freezeAuthority': None, 'mintAuthority': None, 'deployer': '4jPjS7X3Ht69wohEevxDWfjPU5ipMDM3QWVR7w5iYfXb', 'status': 'default', 'createdAt': 1763130422685, 'lastUpdated': 1763131498773, 'holders': 54, 'launchpad': None, 'buys': 682, 'sells': 677, 'totalTransactions': 1359, 'volume': 3311281.723195657, 'volume_5m': 312206, 'volume_15m': 338297, 'volume_30m': 340085, 'volume_1h': 340085, 'volume_6h': 340085, 'volume_12h': 340085, 'volume_24h': 340085, 'top10': 19.9954, 'dev': 0, 'insiders': 0, 'snipers': 0, 'socials': {'twitter': 'https://x.com/i/communities/1989334111173939345'}, 'tokenDetails': {'creator': '4jPjS7X3Ht69wohEevxDWfjPU5ipMDM3QWVR7w5iYfXb', 'tx': '26R4WDV76YKVidCodGZzdejhSteBh6UcMLSr73nH8ggUHsiubFnSgnT6wAggSQaAgmHHpseUv85kQBNRBfFqqzKk', 'time': 1763130423}}
+2025-11-15 00:15:47.99
+49f1e16f
+User
+2025-11-14 16:15:47,992 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: wopill (no pump.fun dexId found)
+2025-11-15 00:15:47.99
+49f1e16f
+User
+2025-11-14 16:15:47,992 - solana_tracker_discovery - WARNING - 🔍 DEBUG: Sample dropped token structure for bitcon: {'id': '4o3dLEj3aw4ABMrScY5e59sdNyF2qPpuECdXqfoGjozs_6TM6Tr73EPR5DYaD6r3jPCVGd4VhJbv9Tovzf1QCj1zb', 'name': 'bitcon', 'symbol': 'bitcon', 'mint': '4o3dLEj3aw4ABMrScY5e59sdNyF2qPpuECdXqfoGjozs', 'image': 'https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmaj7mgC5it9YNDeo6a1RzeVdNQDPqtV156mAnJSAsnHeW', 'decimals': 6, 'hasSocials': True, 'poolAddress': '6TM6Tr73EPR5DYaD6r3jPCVGd4VhJbv9Tovzf1QCj1zb', 'liquidityUsd': 121190.61790672771, 'marketCapUsd': 116172.03140002307, 'priceUsd': 0.0001161722119704542, 'lpBurn': 0, 'market': 'pumpfun-amm', 'quoteToken': 'So11111111111111111111111111111111111111112', 'freezeAuthority': None, 'mintAuthority': None, 'deployer': '4jPjS7X3Ht69wohEevxDWfjPU5ipMDM3QWVR7w5iYfXb', 'status': 'default', 'createdAt': 1763136337558, 'lastUpdated': 1763136943044, 'holders': 61, 'launchpad': None, 'buys': 408, 'sells': 409, 'totalTransactions': 817, 'volume': 1827219.0960403797, 'volume_5m': 313326, 'volume_15m': 331114, 'volume_30m': 331114, 'volume_1h': 331114, 'volume_6h': 331114, 'volume_12h': 331114, 'volume_24h': 331114, 'top10': 19.6457, 'dev': 0, 'insiders': 0, 'snipers': 2.7109, 'socials': {'twitter': 'https://x.com/opkion_/status/1989341201254732065'}, 'tokenDetails': {'creator': '4jPjS7X3Ht69wohEevxDWfjPU5ipMDM3QWVR7w5iYfXb', 'tx': 'nkCUVdhbEUkmCSf5zKTeivt886Ak7sGV21UGxnAuEx1ccPQRmfGsdc1DZ2KKka8tyMgzyQb7GFo2CyiKCcLbLhg', 'time': 1763136338}}
+2025-11-15 00:15:47.99
+49f1e16f
+User
+2025-11-14 16:15:47,992 - solana_tracker_discovery - WARNING - 🔍 DEBUG: Sample dropped token structure for NVIDIA MEME Token: {'id': '5L6me2FJcxRYKFN3dzAeuStzn6hpjCrgPYGYrVfHyhgh_9aBLF6K8rrgCfdPCTYbhiZNrSTtVX6RhcarD31LW5vb2', 'name': 'NVIDIA MEME Token', 'symbol': 'NVIDIA', 'mint': '5L6me2FJcxRYKFN3dzAeuStzn6hpjCrgPYGYrVfHyhgh', 'image': 'https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZqzDZgDPgVFfT1DUQw5LXpEgrc1d8FxqH8Dm54NHjLf5', 'decimals': 6, 'hasSocials': True, 'poolAddress': '9aBLF6K8rrgCfdPCTYbhiZNrSTtVX6RhcarD31LW5vb2', 'liquidityUsd': 109100.71420114115, 'marketCapUsd': 130105.63868264324, 'priceUsd': 0.00013010563868264335, 'lpBurn': 0, 'market': 'raydium-clmm', 'quoteToken': 'So11111111111111111111111111111111111111112', 'freezeAuthority': None, 'mintAuthority': None, 'deployer': '4WBi4wgzvwhqth71UM7LKALbhGGuMNnKHQqP8ZpNwFnq', 'status': 'default', 'createdAt': 1763109077021, 'lastUpdated': 1763136940904, 'holders': 4856, 'launchpad': None, 'buys': 1022, 'sells': 1147, 'totalTransactions': 2169, 'volume': 859302.2938989736, 'volume_5m': 3322, 'volume_15m': 3822, 'volume_30m': 3901, 'volume_1h': 4250, 'volume_6h': 4427, 'volume_12h': 4471, 'volume_24h': 4471, 'top10': 15.6709, 'dev': 0, 'insiders': 0, 'snipers': 0, 'socials': {'twitter': 'https://x.com/nvidia', 'website': 'https://www.nvidia.com/'}, 'fees': {'total': 0.026392, 'totalTrading': 0.010382, 'totalTips': 0.01601}, 'tokenDetails': {'creator': '4WBi4wgzvwhqth71UM7LKALbhGGuMNnKHQqP8ZpNwFnq', 'tx': '4DyBA1qyQnmnjZ5yZf3oiodgndTrWz43EMS1oHhUFUbgVK3JTAcBWmrNQNj7YC845ErHrYumK3QNUZkpRXDVaQJJ', 'time': 1763109077}}
+2025-11-15 00:15:47.99
+49f1e16f
+User
+2025-11-14 16:15:47,992 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: NVIDIA MEME Token (no pump.fun dexId found)
