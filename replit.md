@@ -60,7 +60,7 @@ The system processes tokens through a multi-stage pipeline:
 - **Red Flag Filtering**: Rejects known scam patterns.
 - **Signal Security Monitor**: Validates signals against quality controls and conviction scoring, enforcing minimum AI confidence (60%).
 - **Post-Pump Detection**: Blocks tokens showing 4+ overextension signals.
-- **LP Lock Verification**: Enforces strict liquidity lock requirements using multiple deterministic detection methods (DexScreener labels, liquidityLocked field, boosts indicators, verified locker service links from trusted providers). When GoPlus has no data, requires DexScreener to confirm locks before allowing tokens to pass. Requires >=95% liquidity locked for partial locks. Hard blocks for freeze authority and explicitly unlocked liquidity.
+- **LP Lock Verification**: Enforces strict liquidity lock requirements using multiple deterministic detection methods (DexScreener labels, liquidityLocked field, boosts indicators, verified locker service links from trusted providers). When GoPlus has no data, requires DexScreener to confirm locks before allowing tokens to pass. Requires >=30% liquidity locked for partial locks. Hard blocks for freeze authority and explicitly unlocked liquidity.
 - **ATH Tracking & Anti-Dump System**: Tracks all-time high and triggers phased exits, with a hard drawdown guard for forced exits >20% from ATH.
 - **Rug Pull Detection**: Real-time liquidity monitoring with 3-strike confirmation system.
 - **Duplicate Detection**: Address-only duplicate detection to prevent blocking tokens with same name but different addresses.

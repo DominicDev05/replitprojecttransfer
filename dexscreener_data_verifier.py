@@ -133,11 +133,11 @@ class DexScreenerDataVerifier:
                     locked_percentage = (locked_usd / total_liquidity_usd) * 100
                     logger.info(f"🔒 Locked liquidity: ${locked_usd:,.0f} / ${total_liquidity_usd:,.0f} ({locked_percentage:.1f}%)")
                     
-                    # STRICT: Require >= 95% locked (reject partial locks <95%)
-                    if locked_percentage >= 95:
+                    # Require >= 30% locked (reject partial locks <30%)
+                    if locked_percentage >= 30:
                         return True, f"{locked_percentage:.1f}% of liquidity locked (${locked_usd:,.0f})"
                     else:
-                        logger.warning(f"⚠️ Partial lock rejected: only {locked_percentage:.1f}% locked (need >=95%)")
+                        logger.warning(f"⚠️ Partial lock rejected: only {locked_percentage:.1f}% locked (need >=30%)")
             
             # If it's a boolean
             elif isinstance(liquidity_locked_info, bool) and liquidity_locked_info:
