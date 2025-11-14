@@ -1,0 +1,160 @@
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,011 - solana_tracker_discovery - INFO - ✅ Age validated: wopill (253.5 min old)
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,011 - solana_tracker_discovery - INFO - ✅ Age validated: JoinEmploymentEducationTraining (231.7 min old)
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,011 - solana_tracker_discovery - INFO - ✅ Age validated: @Lighter_xyz (233.6 min old)
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,011 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: JoinEmploymentEducationTraining ($125059 MC)
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,011 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: @Lighter_xyz ($345595 MC)
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,011 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: wopill ($129975 MC)
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,011 - solana_tracker_discovery - INFO - ✅ Age validated: THE NAKED CRAB MAN (230.3 min old)
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,010 - solana_tracker_discovery - INFO - ✅ Age validated: Play Solana COIN@ (271.3 min old)
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,011 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: catwifbagpipes ($119755 MC)
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,011 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Audit Oracle ($244245 MC)
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,011 - solana_tracker_discovery - INFO - ✅ Age validated: LOL GUY (1246.3 min old)
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,011 - solana_tracker_discovery - INFO - ✅ Age validated: wopill (266.9 min old)
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,011 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: LOL GUY ($309125 MC)
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,011 - solana_tracker_discovery - INFO - ✅ Age validated: The Audit Oracle (231.2 min old)
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,018 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: wopill - MC=$151,783, Vol/MC: 0.4x, Age: 266.9m - EXACTLY THE B2F WINDOW!
+2025-11-15 02:40:30.01
+dcf17da0
+User
+2025-11-14 18:40:30,018 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for wopill - allowing processing
+2025-11-15 02:40:30.02
+dcf17da0
+User
+2025-11-14 18:40:30,019 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Bitcoin - allowing processing
+2025-11-15 02:40:30.02
+dcf17da0
+User
+2025-11-14 18:40:30,021 - solana_tracker_discovery - INFO - ✅ Added token to batch: wopill - Pipeline will handle security verification
+2025-11-15 02:40:30.02
+dcf17da0
+User
+2025-11-14 18:40:30,021 - solana_tracker_discovery - INFO - ✅ Added token to batch: Bitcoin - Pipeline will handle security verification
+2025-11-15 02:40:30.02
+dcf17da0
+User
+2025-11-14 18:40:30,022 - solana_tracker_discovery - INFO - Re-evaluation candidates: 2 tokens
+2025-11-15 02:40:30.02
+dcf17da0
+User
+2025-11-14 18:40:30,022 - solana_tracker_discovery - INFO - TOTAL for processing: 2 tokens
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,300 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating wopill - retry system candidate
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,300 - __main__ - INFO - 📊 METRICS: 12 discovered → 2 passed volume → 2 for processing
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,300 - __main__ - INFO - ✅ Found 2 tokens for processing
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,300 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: CP3wKJeEDB... sent 372s ago
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,300 - __main__ - INFO - ⏭️ Skipping wopill - signal already sent recently
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,301 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,301 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,300 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Bitcoin - retry system candidate
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,301 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,301 - __main__ - INFO - ⏭️ Skipping Bitcoin - signal already sent recently
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,301 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,301 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,301 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,301 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,301 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,301 - signal_deduplicator - WARNING - 🚫 DUPLICATE BLOCKED: 22CNpFDsrC... sent 371s ago
+
+2025-11-15 02:40:33.30
+dcf17da0
+User
+2025-11-14 18:40:33,301 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+
+Collapse
+
+Wrap
+
+Colors
+

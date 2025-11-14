@@ -333,18 +333,7 @@ async def main():
                                 processed_tokens.add(token_address)
                                 continue
 
-                        # SIGNAL DUPLICATE CHECK: Skip if signal already sent recently
-                        try:
-                            from signal_deduplicator import should_send_signal
-
-                            if not should_send_signal(token_address):
-                                logger.info(f"⏭️ Skipping {token_name} - signal already sent recently")
-                                processed_tokens.add(token_address)
-                                continue
-                        except Exception as e:
-                            logger.warning(f"Signal deduplication check failed for {token_name}: {e}")
-
-                        # Note: Duplicate check now handled by unified sender automatically
+                        # Note: Signal deduplication moved to after security checks (line ~883)
 
                         # CLARITY: Log distinction between first-time tokens and retry candidates
                         if is_reevaluation:
@@ -821,8 +810,8 @@ async def main():
                                 except Exception as e:
                                     logger.warning(f"Failed to register for outcome tracking: {e}")
 
-                                # MARK AS PROCESSED IMMEDIATELY to prevent any duplicates
-                                processed_tokens.add(token_address)
+                                # NOTE: processed_tokens.add() moved to AFTER successful send
+                                # This allows retries if send fails (e.g., Telegram outage)
 
                                 # Track signal FIRST before Telegram (capture all signals)
                                 from signal_performance_tracker import signal_performance_tracker
@@ -880,6 +869,19 @@ async def main():
                                 print(f">>> TOKEN_DATA CONFIDENCE FIELDS: ai_confidence={token_data.get('ai_confidence')}, confidence_percentage={token_data.get('confidence_percentage')}, confidence_score={token_data.get('confidence_score')}\n")
                                 logger.info(f">>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token={token_name}, signal_type={signal_type}")
 
+                                # SIGNAL DUPLICATE CHECK: Skip if signal already sent recently
+                                # CRITICAL: This check MUST happen AFTER security verification (not before)
+                                # Otherwise tokens fail security but get marked as "sent", blocking future checks
+                                try:
+                                    from signal_deduplicator import should_send_signal
+
+                                    if not should_send_signal(token_address):
+                                        logger.info(f"⏭️ Skipping {token_name} - signal already sent recently (post-security check)")
+                                        processed_tokens.add(token_address)
+                                        continue
+                                except Exception as e:
+                                    logger.warning(f"Signal deduplication check failed for {token_name}: {e}")
+
                                 # BULLETPROOF DEDUPLICATION - Unified sender with cross-process protection
                                 telegram_success = await signal_bus.send_buy_signal(
                                     token_data=token_data,
@@ -895,6 +897,10 @@ async def main():
                                         mark_signal_sent(token_address)
                                     except Exception as e:
                                         logger.warning(f"Failed to mark signal as sent: {e}")
+                                    
+                                    # MARK AS PROCESSED only after successful send
+                                    # This allows retries if send fails (e.g., Telegram outage)
+                                    processed_tokens.add(token_address)
 
                                 if telegram_success:
                                     logger.info(f"📤 Telegram signal sent for {token_name}")
@@ -1129,16 +1135,16 @@ async def main():
                                         success=False
                                     )
                                     rejection_tracker.log_rejection(token_data, "TELEGRAM_FAILED", "Telegram delivery failed")
+                                    # NOTE: Do NOT add to processed_tokens - allow retry if Telegram recovers
                             else:
                                 rejection_reason = f"Conviction score {conviction_score}/12 insufficient for signal generation"
                                 logger.info(f"❌ No buy signal for {token_name} | Conviction: {conviction_score}/12")
                                 rejection_tracker.log_rejection(token_data, "CONVICTION", rejection_reason)
+                                processed_tokens.add(token_address)  # Mark as processed - don't retry low conviction
                         else:
                             logger.info(f"❌ Social verification FAILED for {token_name}")
                             rejection_tracker.log_rejection(token_data, "SOCIAL", "Social verification requirements not met")
-
-                        # ALWAYS mark as processed, even if no signal sent
-                        processed_tokens.add(token_address)
+                            processed_tokens.add(token_address)  # Mark as processed - don't retry failed social
 
                         logger.info(f"✅ Processed token: {token_name}")
 

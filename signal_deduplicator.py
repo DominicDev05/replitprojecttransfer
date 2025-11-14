@@ -23,7 +23,13 @@ class SignalDeduplicator:
         self.cooldown_minutes = 30  # No duplicates within 30 minutes
         
     def is_duplicate(self, token_address: str) -> bool:
-        """Check if signal would be duplicate"""
+        """
+        Check if signal would be duplicate (READ-ONLY check)
+        
+        CRITICAL: This method ONLY checks, does NOT record.
+        Recording happens in mark_signal_sent() after successful send.
+        This prevents failed sends from blocking retries.
+        """
         with self.lock:
             if token_address in self.recent_signals:
                 last_time = self.recent_signals[token_address]
@@ -32,9 +38,6 @@ class SignalDeduplicator:
                 if time_diff.total_seconds() < (self.cooldown_minutes * 60):
                     logger.warning(f"🚫 DUPLICATE BLOCKED: {token_address[:10]}... sent {time_diff.total_seconds():.0f}s ago")
                     return True
-            
-            # Not a duplicate, record this signal
-            self.recent_signals[token_address] = datetime.now()
             
             # Clean old entries (older than 1 hour)
             cutoff = datetime.now() - timedelta(hours=1)
