@@ -587,6 +587,15 @@ class ChartAnalyzer:
         lifecycle_stage = analysis.get('lifecycle_stage', 'unknown')
         peak_distance = analysis.get('peak_distance_pct', 0)
         h1_change = analysis.get('h1_change', 0)
+        indicators = analysis.get('indicators', {})
+        
+        # CRITICAL BUG FIX: Block tokens in blow-off top phase (post-pump detection)
+        # This prevents entry at vertical parabolic tops like joffrey epstoon at $160K peak
+        entry_signal = indicators.get('entry_signal', 'NEUTRAL')
+        overextended_signals = indicators.get('overextended_signals', 0)
+        
+        if entry_signal == 'AVOID_OVEREXTENDED' or overextended_signals >= 4:
+            return True, f"Token overextended - likely post-pump blow-off top (signals={overextended_signals})"
         
         # Hard blocks for death spiral
         if trend_direction == 'death_spiral':
