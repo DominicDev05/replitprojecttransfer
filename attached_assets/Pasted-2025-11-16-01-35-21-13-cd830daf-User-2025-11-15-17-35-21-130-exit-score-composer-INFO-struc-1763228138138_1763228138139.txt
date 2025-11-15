@@ -1,0 +1,152 @@
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,130 - exit_score_composer - INFO - structure: 0.000 (weight: 0.30)
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,129 - technical_context_service - INFO - 📊 Technical scores for grsr3eSo: trend=0.35, structure=0.00, momentum=0.60
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,130 - exit_score_composer - INFO - trend: 0.350 (weight: 0.35)
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,130 - exit_score_composer - INFO - volatility: -0.100 (weight: 0.05)
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,130 - exit_score_composer - INFO - momentum: 0.600 (weight: 0.15)
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,131 - ai_exit_decision_engine - WARNING - ⚠️ TECHNICAL BREAKDOWN: Exhaustion 0.70 > Continuation 0.20 - volatility boost blocked, allowing exit
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,131 - ai_exit_decision_engine - INFO - Exit Score: -0.04, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,131 - exit_score_composer - INFO - Reasoning: Exit score -0.04 - within normal memecoin volatility range
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,130 - exit_score_composer - INFO - Confidence: 0.40
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,131 - ai_exit_decision_engine - WARNING - 📉 TECHNICAL BREAKDOWN: Exhaustion 0.70 > Continuation 0.20 (-0.15 hold penalty)
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,132 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,132 - ai_exit_decision_engine - INFO - ✅ Normal volatility: 21.8% dip from ATH (within normal -20% to -50% range)
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,132 - ai_exit_decision_engine - ERROR - 🚨 RUG PULL: Liquidity removed - setting base to 85% (will be clamped by TP level)
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,132 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.20, Exhaustion: 0.70
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,132 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,132 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.20, Exhaustion: 0.70
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,132 - ai_exit_decision_engine - INFO - 🧠 Found 166 similar hold patterns, success rate: 94.0%
+2025-11-16 01:35:21.13
+cd830daf
+User
+2025-11-15 17:35:21,132 - ai_exit_decision_engine - INFO - 🎯 FINAL EXIT PERCENTAGE: 50% of current position (TP #1/3, tiered allocation curve)
+2025-11-16 01:35:21.29
+cd830daf
+User
+2025-11-15 17:35:21,292 - token_monitoring_manager - WARNING - 🚨 Negative ROI (-21.8%) - Sending SELL instead of TP for epstoon
+2025-11-16 01:35:21.29
+cd830daf
+User
+2025-11-15 17:35:21,291 - ai_exit_decision_engine - INFO - 🧠 AI Decision: partial - Take 50% profits: TP 1/3, dump from ATH: -21.8%, moderate reversal risk, high volatility regime. Current ROI: -21.8%
+2025-11-16 01:35:21.29
+cd830daf
+User
+2025-11-15 17:35:21,293 - exit_strategy_ai - WARNING - 🚫 INVALID OUTCOME: Missing exit type for grsr3eSo...
+2025-11-16 01:35:21.48
+cd830daf
+User
+2025-11-15 17:35:21,484 - exit_strategy_ai - INFO - 💾 Exit strategy learning data saved
+2025-11-16 01:35:21.79
+cd830daf
+User
+2025-11-15 17:35:21,794 - token_monitoring_manager - INFO - 💾 [DATABASE] ROI: -21.8%, Price: $0.00008343, MC: $83,404
+2025-11-16 01:35:22.28
+cd830daf
+User
+{"timestamp": "2025-11-15T17:35:22.285335", "token_address": "grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump", "token_name": "joffrey epstoon", "token_symbol": "epstoon", "signal_type": "SELL", "monitoring_session_id": "3c2714cd-2285-4708-9638-7227ccbe8305", "payload": {"roi_pct": -21.79946368631275, "price": 8.343e-05, "market_cap": 83404}}
+2025-11-16 01:35:25.52
+cd830daf
+User
+2025-11-15 17:35:25,529 - unified_sender - INFO - 📊 Metrics: Tracked SELL signal for joffrey epstoon
+2025-11-16 01:35:25.52
+cd830daf
+User
+2025-11-15 17:35:25,529 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: joffrey epstoon at -21.8% (Loss protection - TP 1/3, dump from ATH: -21.8%, moderate reversal risk, high volatility regime. Current ROI: -21.8%)
+2025-11-16 01:35:26.01
+cd830daf
+User
+2025-11-15 17:35:26,016 - token_monitoring_manager - ERROR - ❌ Failed to send sell signal: 'TokenMonitoringManager' object has no attribute 'manager'
+2025-11-16 01:35:26.01
+cd830daf
+User
+2025-11-15 17:35:26,016 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for joffrey epstoon (from active monitoring)
+2025-11-16 01:35:26.01
+cd830daf
+User
+2025-11-15 17:35:26,017 - exit_strategy_ai - INFO - 📊 Monitoring complete: epstoon final ROI -21.8% (max 0.0%)
+2025-11-16 01:35:26.03
+cd830daf
+User
+2025-11-15 17:35:26,033 - exit_strategy_ai - INFO - 💾 Exit strategy learning data saved
+2025-11-16 01:35:26.03
+cd830daf
+User
+2025-11-15 17:35:26,034 - buy_signal_ai - INFO - 📚 AI LEARNING: epstoon - 📉 Loss (Clear loss: -21.8%)
+2025-11-16 01:35:26.03
+cd830daf
+User
+2025-11-15 17:35:26,034 - buy_signal_ai - INFO - 📊 Updated conviction 6: 0.0% success, -21.8% avg ROI, 0 10x hits
+2025-11-16 01:35:26.05
+cd830daf
+User
+2025-11-15 17:35:26,052 - buy_signal_ai - INFO - 💾 Buy learning data saved
+2025-11-16 01:35:26.05
+cd830daf
+User
+2025-11-15 17:35:26,052 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for epstoon (SELL_SIGNAL)
+2025-11-16 01:35:26.09
+cd830daf
+User
+2025-11-15 17:35:26,095 - passive_learning - INFO - Exit: $83,404 MC at -21.8% ROI
+2025-11-16 01:35:26.09
+cd830daf
+User
+2025-11-15 17:35:26,095 - passive_learning - INFO - 🎓 Started passive learning for epstoon
+2025-11-16 01:35:26.09
+cd830daf
+User
+2025-11-15 17:35:26,095 - passive_learning - INFO - Will track every 15min (adaptive) to learn if we exited too early/late
+2025-11-16 01:35:26.09
+cd830daf
+User
+2025-11-15 17:35:26,096 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring epstoon: SELL_SIGNAL
