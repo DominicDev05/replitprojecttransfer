@@ -26,10 +26,7 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - SELL SIGNAL PARTIAL EXIT BUG FIX: Fixed SELL signals incorrectly showing partial exit percentages; now forces 100% exits for SELL signals.
 - CRITICAL: SELL SIGNALS NOT SAVING TO TOKEN_PERFORMANCE: Fixed validator logic flaw blocking all SELL signal database writes, ensuring complete exit data for AI learning.
 - CRITICAL CONFIDENCE CALCULATION BUG FIX (Nov 15, 2025): Fixed conviction-to-confidence formula inflating all scores by 25%. Issue: Formula divided conviction by 16.0 instead of 20.0, causing conviction 4 to map to 25% instead of 20%. Found in start_bot.py line 829 and reinforcement_learning_agent.py line 147. Fix: Changed both instances from /16.0 to /20.0 to match the 0-20 conviction scoring system. Result: Confidence scores now accurately reflect conviction levels (conviction 4 = 20%, conviction 10 = 50%, conviction 20 = 100%). Warning: Tokens now need conviction ≥12 to pass the 60% minimum threshold (previously ≥10), resulting in higher quality but potentially fewer signals.
-- **SECURITY GATE REBALANCING (Nov 15, 2025):** After analyzing production data showing 96-100% security rejection rate (only 0-4 tokens/hour passing), rebalanced holder concentration thresholds based on Architect research showing 45-60% top holder is NORMAL for 2-6h old pump.fun tokens during bonding curve phase:
-  - **Holder Concentration:** Top holder 40%→60%, Top 5 combined 65%→85% (only blocks EXTREME concentration indicative of dev dumps)
-  - **Rationale:** Old thresholds designed for established tokens, not pump.fun bonding curve distribution. New thresholds allow viable early-stage tokens while still blocking obvious rug setups (>60% single wallet or >85% insider cartel). Expected security pass rate: 0-4/hour → 8-15/hour (30-50% of volume-cleared tokens).
-- THRESHOLD ADJUSTMENTS (Nov 15, 2025): After analyzing 8-hour pipeline data showing 90% social rejection rate, adjusted thresholds:
+- THRESHOLD ADJUSTMENTS (Nov 15, 2025): After analyzing 8-hour pipeline data showing 90% social rejection rate and 0 signals sent, adjusted thresholds:
   - **Social Verification (2-out-of-3 system):** Tweets 10→3, Users 5→2, Engagement 300→150, Fallback score 50→20 (balanced for pump.fun tokens while maintaining quality)
   - **AI Confidence Gate:** MIN_CONFIDENCE 60%→50% (allows conviction 10-11 tokens to pass, previously required ≥12)
   - **Rationale:** Architect analysis revealed social verification was blocking 90% of security-cleared tokens (old thresholds designed for established tokens, not 24h-old pump.fun launches), and AI conviction scores (8-11) were all below the 60% threshold post-confidence fix. New thresholds require 2 out of 3 metrics (tweets ≥3, users ≥2, engagement ≥150) OR social_score ≥60 OR fallback (score ≥20 OR 3 mentions + 2 users). These adjustments balance quality filtering with signal generation, targeting 2-5 high-quality signals per day.
@@ -110,7 +107,7 @@ The system processes Pump.fun tokens through a multi-stage pipeline involving:
 - **PumpFunSecurityGate (3-Layer Verification)**: A unified security system with a fail-closed architecture:
   - **Layer 1 - GoPlusAdapter**: API-based checks for mint authority, freeze authority, and honeypot detection.
   - **Layer 2 - OnChainAuthorityInspector**: Blockchain verification via Helius RPC for authority confirmation.
-  - **Layer 3 - HolderConcentrationAnalyzer**: Distribution analysis ensuring top holder <60% and top 5 combined <85% (BALANCED for pump.fun bonding curve tokens where 45-60% early concentration is normal).
+  - **Layer 3 - HolderConcentrationAnalyzer**: Distribution analysis ensuring top holder <40% and top 5 combined <65%.
 - **Pump.fun Rug Protection**: Addresses all known Pump.fun rug scenarios, requiring all checks to pass for signal generation.
 - **Red Flag Filtering**: Rejects known scam patterns.
 - **Signal Security Monitor**: Validates signals against quality controls and conviction scoring, enforcing minimum AI confidence (60%).
