@@ -157,7 +157,8 @@ class SuperAIEngine:
         - category: High confidence category for BUY signals
         """
         try:
-            logger.info(f"🧠 SUPER AI analyzing: {token_data.get('name', 'Unknown')}")
+            token_name_display = token_data.get('name', 'Unknown')
+            logger.info(f"🧠 [SUPER AI START] Analyzing: {token_name_display}")
             
             # Extract features
             market_cap = token_data.get('market_cap', 0)
@@ -168,6 +169,10 @@ class SuperAIEngine:
             volume_24h = token_data.get('volume_24h', 0)
             tweet_count = token_data.get('tweet_count', 0)
             unique_users = token_data.get('unique_users', 0)
+            
+            # 🔥 CRITICAL LOGGING: Input features for pattern matching verification
+            logger.info(f"📊 [SUPER AI INPUT] MC=${market_cap:,.0f}, Liq=${liquidity:,.0f}, Social={social_score}, Age={age_hours:.1f}h")
+            logger.info(f"📊 [SUPER AI INPUT] Volume24h=${volume_24h:,.0f}, Tweets={tweet_count}, Users={unique_users}")
             
             # Base confidence starts at 50% (neutral)
             confidence = 50.0
@@ -209,22 +214,31 @@ class SuperAIEngine:
             
             # === HISTORICAL PATTERN MATCH (0-25%) ===
             pattern_result = self._find_similar_patterns(token_data)
-            if pattern_result['matched_count'] > 0:
-                win_rate = pattern_result['win_rate']
+            
+            # 🔥 CRITICAL LOGGING: Pattern matching results for verification
+            matched_count = pattern_result.get('matched_count', 0)
+            win_rate = pattern_result.get('win_rate', 0)
+            logger.info(f"🔍 [PATTERN MATCH] Found {matched_count} similar patterns, Win rate: {win_rate:.1%}")
+            
+            if matched_count > 0:
                 if win_rate >= 0.6:  # 60%+ win rate
                     boost = 25
                     confidence += boost
                     confidence_factors.append(f"+{boost}% (similar patterns won {win_rate:.0%})")
+                    logger.info(f"✅ [PATTERN MATCH] High win rate → +{boost}% confidence boost")
                 elif win_rate >= 0.4:
                     boost = 15
                     confidence += boost
                     confidence_factors.append(f"+{boost}% (moderate pattern match {win_rate:.0%})")
+                    logger.info(f"⚠️ [PATTERN MATCH] Moderate win rate → +{boost}% confidence boost")
                 else:
                     penalty = 10
                     confidence -= penalty
                     confidence_factors.append(f"-{penalty}% (similar patterns failed {win_rate:.0%})")
+                    logger.warning(f"❌ [PATTERN MATCH] Low win rate → -{penalty}% confidence penalty")
             else:
                 # No historical patterns - use fallback heuristics
+                logger.warning(f"⚠️ [PATTERN MATCH] No similar patterns found → Using fallback scoring")
                 fallback_score = self._calculate_fallback_score(token_data)
                 if fallback_score > 0:
                     confidence += fallback_score
@@ -350,9 +364,18 @@ class SuperAIEngine:
                 'chart_pattern_analysis': chart_patterns  # For database persistence
             }
             
-            logger.info(f"🎯 SUPER AI DECISION: {token_data.get('name')} → {signal_type} ({final_confidence:.1f}%)")
-            logger.info(f"   Category: {category}")
-            logger.info(f"   Factors: {', '.join(confidence_factors[:3])}...")
+            # 🔥 CRITICAL LOGGING: Final decision breakdown for verification
+            logger.info(f"🎯 [SUPER AI DECISION] {token_data.get('name')} → {signal_type} ({final_confidence:.1f}%)")
+            logger.info(f"📋 [DECISION DETAILS] Category: {category}, Pattern Matches: {pattern_result['matched_count']}, Historical Win Rate: {pattern_result.get('win_rate', 0):.1%}")
+            logger.info(f"🔧 [CONFIDENCE BREAKDOWN] All factors: {', '.join(confidence_factors)}")
+            
+            # Log threshold check result
+            if signal_type == "BUY":
+                logger.info(f"✅ [THRESHOLD CHECK] Confidence {final_confidence:.1f}% ≥ 75% → Signal APPROVED")
+            elif signal_type == "LEARNING":
+                logger.info(f"📚 [THRESHOLD CHECK] Confidence {final_confidence:.1f}% (30%-75%) → LEARNING mode")
+            else:
+                logger.warning(f"❌ [THRESHOLD CHECK] Confidence {final_confidence:.1f}% < 30% → Signal REJECTED")
             
             return result
             
