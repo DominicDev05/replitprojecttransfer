@@ -592,6 +592,10 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
     
     🔥 FIX: Now uses retry wrapper to handle connection timeouts.
     """
+    # CRITICAL BUG FIX: Write-time validation to prevent database corruption
+    # Ensure exit_type is ALWAYS populated before database write
+    if not exit_type or exit_type.strip() == '':
+        raise ValueError(f"FATAL: exit_type is required but got '{exit_type}' for token {token_data.get('address', 'UNKNOWN')[:8]}... - This would violate database constraint and corrupt AI learning data!")
     token_name = token_data.get('name', 'Unknown')
     token_address = token_data.get('address', '')
     
