@@ -1,0 +1,152 @@
+2025-11-15 21:21:40.98
+439b7a2a
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py", line 661, in traverse_single
+2025-11-15 21:21:40.98
+439b7a2a
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py", line 661, in traverse_single
+2025-11-15 21:21:40.98
+439b7a2a
+User
+Traceback (most recent call last):
+2025-11-15 21:21:40.98
+439b7a2a
+User
+self._call_for_binds(bind_key, "create_all")
+2025-11-15 21:21:40.98
+439b7a2a
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 900, in create_all
+2025-11-15 21:21:40.98
+439b7a2a
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 1026, in visit_table
+2025-11-15 21:21:40.98
+439b7a2a
+User
+db.create_all()
+2025-11-15 21:21:40.98
+439b7a2a
+User
+^^^^^^^^^^^^^^^^^^^^^^^^
+2025-11-15 21:21:40.98
+439b7a2a
+User
+return meth(obj, **kw)
+2025-11-15 21:21:40.98
+439b7a2a
+User
+^^^^^^^^^^^^^^^
+2025-11-15 21:21:40.98
+439b7a2a
+User
+return meth(obj, **kw)
+2025-11-15 21:21:40.98
+439b7a2a
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 1063, in visit_index
+2025-11-15 21:21:40.98
+439b7a2a
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+2025-11-15 21:21:40.98
+439b7a2a
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 21:21:40.98
+439b7a2a
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/sql/schema.py", line 5924, in create_all
+2025-11-15 21:21:40.98
+439b7a2a
+User
+CreateIndex(index)._invoke_with(self.connection)
+2025-11-15 21:21:40.98
+439b7a2a
+User
+self.dialect.do_execute(
+2025-11-15 21:21:40.98
+439b7a2a
+User
+psycopg2.errors.DuplicateTable: relation "idx_rejection_timestamp" already exists
+2025-11-15 21:21:40.98
+439b7a2a
+User
+cursor.execute(statement, parameters)
+2025-11-15 21:21:40.98
+439b7a2a
+User
+2025-11-15 13:21:40,986 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 21:21:40.98
+439b7a2a
+User
+getattr(metadata, op_name)(bind=engine)
+2025-11-15 21:21:40.98
+439b7a2a
+User
+Traceback (most recent call last):
+2025-11-15 21:21:40.98
+439b7a2a
+User
+return meth(
+2025-11-15 21:21:45.20
+439b7a2a
+User
+2025-11-15 13:21:45,200 - super_ai - INFO - 📚 Loaded 1589 historical patterns for analysis
+2025-11-15 21:21:45.20
+439b7a2a
+User
+2025-11-15 13:21:45,200 - super_ai - INFO - 📊 Loaded 1589 total historical signals
+2025-11-15 21:21:47.74
+439b7a2a
+User
+2025-11-15 13:21:47,745 - unified_sender - INFO - 🔒 Atomic pre-send locking initialized
+2025-11-15 21:21:48.02
+439b7a2a
+User
+2025-11-15 13:21:48,029 - unified_sender - INFO - ✅ HourlyMetricsDB initialized in UnifiedSender
+2025-11-15 21:21:48.04
+439b7a2a
+User
+2025-11-15 13:21:48,039 - rejection_tracker - INFO - Rejection tracker initialized: rejection_data
+2025-11-15 21:21:48.08
+439b7a2a
+User
+2025-11-15 13:21:48,080 - redis_rejection_cache - INFO - ✅ Fallback in-memory rejection cache enabled with PROGRESSIVE TIMEOUTS
+2025-11-15 21:21:48.52
+439b7a2a
+User
+2025-11-15 13:21:48,519 - database_archiver - INFO - ✅ Database archiver enabled
+2025-11-15 21:21:48.52
+439b7a2a
+User
+2025-11-15 13:21:48,527 - roi_tracker - INFO - 🎯 Real-Time ROI Tracker initialized
+2025-11-15 21:21:48.52
+439b7a2a
+User
+2025-11-15 13:21:48,529 - signal_ratio_manager - INFO - 🎯 Signal Ratio Manager initialized - enforcing 80/20 bullish/learning ratio
+2025-11-15 21:21:48.56
+439b7a2a
+User
+2025-11-15 13:21:48,560 - __main__ - INFO - ✅ All database models imported
+2025-11-15 21:21:48.56
+439b7a2a
+User
+2025-11-15 13:21:48,560 - __main__ - INFO - ✅ Flask app context initialized for database operations
+2025-11-15 21:21:48.56
+439b7a2a
+User
+2025-11-15 13:21:48,560 - __main__ - INFO - 💾 [DATABASE STARTUP] Verifying database connection...
+2025-11-15 21:21:48.63
+439b7a2a
+User
+2025-11-15 13:21:48,630 - __main__ - INFO - 💾 [DATABASE STARTUP] Pool size: >
+2025-11-15 21:21:48.63
+439b7a2a
+User
+2025-11-15 13:21:48,630 - __main__ - INFO - 💾 [DATABASE STARTUP] Driver: postgresql
+2025-11-15 21:21:48.83
+439b7a2a
+User
+2025-11-15 13:21:48,839 - __main__ - INFO - 💾 [DATABASE STARTUP] Connection test PASSED ✅
