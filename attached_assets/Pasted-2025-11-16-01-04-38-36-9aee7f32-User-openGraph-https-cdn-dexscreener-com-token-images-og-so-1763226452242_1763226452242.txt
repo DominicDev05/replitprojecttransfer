@@ -1,0 +1,153 @@
+2025-11-16 01:04:38.36
+9aee7f32
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/5ghVo53TgXcUma2xJZX7MnzAo7GCSKaCVGEj4zc2pump?timestamp=1763226300000",
+2025-11-16 01:04:38.36
+9aee7f32
+User
+2025-11-15 17:04:38,360 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $4,802 for bubba (missing data)
+2025-11-16 01:04:38.36
+9aee7f32
+User
+2025-11-15 17:04:38,360 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $744,461 for bubba (missing data)
+2025-11-16 01:04:38.36
+9aee7f32
+User
+2025-11-15 17:04:38,360 - __main__ - INFO - ✅ Data corrected by DexScreener for bubba
+2025-11-16 01:04:38.36
+9aee7f32
+User
+2025-11-15 17:04:38,359 - dexscreener_data_verifier - INFO - Info: {
+2025-11-16 01:04:38.36
+9aee7f32
+User
+"url": "https://x.com/i/communities/1989417204304011409",
+2025-11-16 01:04:38.36
+9aee7f32
+User
+2025-11-15 17:04:38,360 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5ghVo53TgXcUma2xJZX7MnzAo7GCSKaCVGEj4zc2pump
+2025-11-16 01:04:38.36
+9aee7f32
+User
+}
+2025-11-16 01:04:38.36
+9aee7f32
+User
+2025-11-15 17:04:38,360 - __main__ - INFO - 📈 Analyzing chart trends for bubba
+2025-11-16 01:04:38.36
+9aee7f32
+User
+"type": "twitter"
+2025-11-16 01:04:38.36
+9aee7f32
+User
+{
+2025-11-16 01:04:38.36
+9aee7f32
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/f23baccde0ce7cb2b1826e0502476ee75e88549560f2df524ff16716e8c404fc?width=64&height=64&quality=90",
+2025-11-16 01:04:38.36
+9aee7f32
+User
+2025-11-15 17:04:38,360 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for bubba (missing data)
+2025-11-16 01:04:38.36
+9aee7f32
+User
+2025-11-15 17:04:38,360 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $41,055 → $40,901 for bubba (using accurate on-chain data (was $41,055))
+2025-11-16 01:04:38.36
+9aee7f32
+User
+"socials": [
+2025-11-16 01:04:38.36
+9aee7f32
+User
+"websites": [],
+2025-11-16 01:04:38.36
+9aee7f32
+User
+2025-11-15 17:04:38,360 - dexscreener_data_verifier - INFO - ✅ Data corrected for bubba using DexScreener
+2025-11-16 01:04:38.36
+9aee7f32
+User
+"header": "https://cdn.dexscreener.com/cms/images/40db9d244d6f9136304d7f1337a6a1816eac9010c7f6d0890768da5f834984e2?width=128&height=128&quality=90",
+2025-11-16 01:04:39.15
+9aee7f32
+User
+2025-11-15 17:04:39,153 - chart_analyzer - INFO - Retrieved price history for 5ghVo53TgXcUma2xJZX7MnzAo7GCSKaCVGEj4zc2pump: 4 data points
+2025-11-16 01:04:39.15
+9aee7f32
+User
+2025-11-15 17:04:39,154 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=3
+2025-11-16 01:04:39.15
+9aee7f32
+User
+2025-11-15 17:04:39,154 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-11-16 01:04:39.15
+9aee7f32
+User
+2025-11-15 17:04:39,154 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000040, peak_distance=12.6%, h1_change=0.3%, entry_signal=GOOD_MOMENTUM
+2025-11-16 01:04:39.15
+9aee7f32
+User
+2025-11-15 17:04:39,154 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), growth stage, bullish: True
+2025-11-16 01:04:39.15
+9aee7f32
+User
+2025-11-15 17:04:39,154 - __main__ - INFO - 📊 CHART ANALYSIS: bubba - bullish trend (score: 3, stage: growth)
+2025-11-16 01:04:39.15
+9aee7f32
+User
+2025-11-15 17:04:39,154 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-16 01:04:39.15
+9aee7f32
+User
+2025-11-15 17:04:39,154 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-11-16 01:04:39.15
+9aee7f32
+User
+2025-11-15 17:04:39,154 - __main__ - INFO - ⚡ EARLY DETECTION: bubba age 21.4h - no minimum age restriction
+2025-11-16 01:04:39.15
+9aee7f32
+User
+2025-11-15 17:04:39,154 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: bubba - Vol/MC: 4.7x, Liquidity: 25.9%
+2025-11-16 01:04:39.15
+9aee7f32
+User
+2025-11-15 17:04:39,154 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] bubba (mature, 21.4h): Volume ratio 4.71x, threshold 25.0x, all checks passed
+2025-11-16 01:04:39.15
+9aee7f32
+User
+2025-11-15 17:04:39,155 - __main__ - INFO - 🔍 Real-time market validation for bubba
+2025-11-16 01:04:39.20
+9aee7f32
+User
+2025-11-15 17:04:39,200 - market_validator - INFO - 💰 Market Cap: $158,043.00
+2025-11-16 01:04:39.20
+9aee7f32
+User
+2025-11-15 17:04:39,200 - market_validator - INFO - ✅ Market validation PASSED for 5ghVo53TgXcUma2xJZX7MnzAo7GCSKaCVGEj4zc2pump
+2025-11-16 01:04:39.20
+9aee7f32
+User
+2025-11-15 17:04:39,201 - __main__ - INFO - ✅ Market cap validation PASSED: $158,043.00
+2025-11-16 01:04:39.20
+9aee7f32
+User
+2025-11-15 17:04:39,200 - market_validator - INFO - 💧 Liquidity: $41,070.54
+2025-11-16 01:04:39.20
+9aee7f32
+User
+2025-11-15 17:04:39,201 - __main__ - INFO - Layer 2: On-chain verification (blockchain confirmation)
+
+2025-11-16 01:04:39.72
+9aee7f32
+User
+2025-11-15 17:04:39,722 - __main__ - INFO - ✅ Security verification PASSED for bubba (Risk score: 0/10)
+2025-11-16 01:04:40.60
+9aee7f32
+User
+2025-11-15 17:04:40,605 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): bubba (5ghVo53T...)
+2025-11-16 01:04:40.60
+9aee7f32
+User
+2025-11-15 17:04:40,606 - __main__ - WARNING - ✅ Security verified, but blocking duplicate to prevent confused ROI calculations
