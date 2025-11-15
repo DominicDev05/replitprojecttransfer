@@ -1,0 +1,153 @@
+2025-11-16 04:17:03.22
+15e7532e
+User
+2025-11-15 20:17:03,227 - __main__ - INFO - ✅ Social verification PASSED for Carl Johnson
+2025-11-16 04:17:03.22
+15e7532e
+User
+2025-11-15 20:17:03,227 - social_verification - INFO - Avg Engagement ≥120: 228.0 ✅
+2025-11-16 04:17:03.22
+15e7532e
+User
+2025-11-15 20:17:03,227 - social_verification - INFO - Social verification for Carl Johnson: ✅ PASS (Score: 85/100)
+2025-11-16 04:17:03.22
+15e7532e
+User
+2025-11-15 20:17:03,227 - social_verification - INFO - TweetScout Score: 43/100
+2025-11-16 04:17:03.22
+15e7532e
+User
+2025-11-15 20:17:03,227 - social_verification - INFO - Metrics Passed: 3/3 (need 2/3)
+2025-11-16 04:17:03.22
+15e7532e
+User
+2025-11-15 20:17:03,227 - social_verification - INFO - Users ≥2: 8 ✅
+2025-11-16 04:17:03.22
+15e7532e
+User
+2025-11-15 20:17:03,227 - social_verification - INFO - Verified Boost: 0
+2025-11-16 04:17:03.22
+15e7532e
+User
+2025-11-15 20:17:03,226 - social_verification - INFO - Tweets ≥3: 6 ✅
+2025-11-16 04:17:03.22
+15e7532e
+User
+2025-11-15 20:17:03,227 - social_verification - INFO - 🔍 QUALITY-BASED VERIFICATION CRITERIA:
+2025-11-16 04:17:03.62
+15e7532e
+User
+2025-11-15 20:17:03,624 - __main__ - INFO - 🧠 Analyzing historical patterns for Carl Johnson
+2025-11-16 04:17:03.70
+15e7532e
+User
+2025-11-15 20:17:03,704 - historical_memory - INFO - 📊 Historical Analysis: 0.0% success, 52.1% confidence, 5 matches → avoid
+2025-11-16 04:17:03.70
+15e7532e
+User
+2025-11-15 20:17:03,704 - super_ai - INFO - 🧠 SUPER AI analyzing: Carl Johnson
+2025-11-16 04:17:03.70
+15e7532e
+User
+2025-11-15 20:17:03,704 - __main__ - INFO - 🔍 Historical analysis: 0.0% success rate, 52.1% confidence → avoid
+2025-11-16 04:17:03.70
+15e7532e
+User
+2025-11-15 20:17:03,703 - historical_memory - INFO - 🔍 Found 5 similar tokens (best match: 58.6%)
+2025-11-16 04:17:03.71
+15e7532e
+User
+2025-11-15 20:17:03,710 - super_ai - INFO - Target: MC=$101,476, Social=85
+2025-11-16 04:17:03.71
+15e7532e
+User
+2025-11-15 20:17:03,710 - super_ai - INFO - Win Rate: 32.8% (77 wins, 158 losses)
+2025-11-16 04:17:03.71
+15e7532e
+User
+2025-11-15 20:17:03,710 - super_ai - INFO - 📊 PATTERN MATCH: Found 235 similar tokens
+2025-11-16 04:17:03.71
+15e7532e
+User
+2025-11-15 20:17:03,711 - super_ai - INFO - 🎯 SUPER AI DECISION: Carl Johnson → LEARNING (45.0%)
+2025-11-16 04:17:03.71
+15e7532e
+User
+2025-11-15 20:17:03,711 - __main__ - INFO - Reasoning: 📚 APPROVED FOR DATA LEARNING (45% confidence)
+2025-11-16 04:17:03.71
+15e7532e
+User
+• Passes basic security checks (not a rug pull)
+2025-11-16 04:17:03.71
+15e7532e
+User
+2025-11-15 20:17:03,711 - __main__ - INFO - Category: DATA_COLLECTION
+2025-11-16 04:17:03.71
+15e7532e
+User
+2025-11-15 20:17:03,711 - super_ai - INFO - Factors: +20% (viral social activity), +10% (good liquidity 30.3%), -10% (similar patterns failed 33%)...
+2025-11-16 04:17:03.71
+15e7532e
+User
+2025-11-15 20:17:03,711 - __main__ - INFO - 🤖 SUPER AI DECISION: Carl Johnson → LEARNING (45.0%)
+2025-11-16 04:17:03.71
+15e7532e
+User
+**Why collecting data on Carl Johnson:**
+2025-11-16 04:17:03.71
+15e7532e
+User
+• Has measurab...
+2025-11-16 04:17:03.71
+15e7532e
+User
+2025-11-15 20:17:03,711 - super_ai - INFO - Category: DATA_COLLECTION
+2025-11-16 04:17:04.11
+15e7532e
+User
+2025-11-15 20:17:04,116 - __main__ - INFO - 📚 LEARNING SIGNAL: Carl Johnson - Approved for data collection
+2025-11-16 04:17:04.11
+15e7532e
+User
+2025-11-15 20:17:04,117 - __main__ - INFO - 🎯 LEARNING SIGNAL: Carl Johnson | LEARNING Mode | Confidence: 45.0%
+2025-11-16 04:17:04.11
+15e7532e
+User
+2025-11-15 20:17:04,117 - __main__ - INFO - 🎯 SIGNAL APPROVED: Carl Johnson | LEARNING | Confidence: 45.0%
+2025-11-16 04:17:04.14
+15e7532e
+User
+2025-11-15 20:17:04,144 - pipeline_metrics_logger - INFO - 📊 AI decision logged: Carl Johnson - DATA_COLLECTION (45.0% confidence)
+2025-11-16 04:17:04.15
+15e7532e
+User
+2025-11-15 20:17:04,155 - historical_memory - INFO - 💾 Stored token profile: Carl Johnson (101476 MC, unknown)
+2025-11-16 04:17:04.19
+15e7532e
+User
+2025-11-15 20:17:04,196 - __main__ - INFO - ✅ Signal logged for performance tracking: Carl Johnson
+2025-11-16 04:17:04.19
+15e7532e
+User
+2025-11-15 20:17:04,197 - __main__ - ERROR - 🚨 SIGNAL BLOCKED: Carl Johnson - AI confidence 45.0% below minimum 50%
+2025-11-16 04:17:04.28
+15e7532e
+User
+**Why collecti
+2025-11-16 04:17:04.28
+15e7532e
+User
+2025-11-15 20:17:04,281 - ai_rejection_logger - INFO - 🚫 AI REJECT: Carl Johnson (EPQxT9SD...), because AI confidence 45.0% below minimum 50%. 📚 APPROVED FOR DATA LEARNING (45% confidence)
+2025-11-16 04:17:04.71
+15e7532e
+User
+2025-11-15 20:17:04,717 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+
+2025-11-16 04:17:04.71
+15e7532e
+User
+2025-11-15 20:17:04,717 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-11-16 04:17:04.71
+15e7532e
+User
+2025-11-15 20:17:04,717 - monitoring_hooks - INFO - 🚨 Security violations: 0
