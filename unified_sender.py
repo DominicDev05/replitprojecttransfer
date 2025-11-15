@@ -86,78 +86,9 @@ def _db_retry_with_engine_refresh(operation_func, operation_name: str, max_retri
     # Should never reach here due to raise above, but for safety
     raise last_error
 
-# DEPRECATED: Old retry function kept for backward compatibility  
-def _db_operation_with_retry(operation_func, operation_name: str, max_retries: int = 2):
-    """
-    DEPRECATED: Use _db_retry_with_engine_refresh instead.
-    This old version doesn't dispose of the engine properly.
-    """
-    for attempt in range(max_retries + 1):
-        try:
-            result = operation_func()
-            if result:
-                return True
-            else:
-                # Operation returned False but didn't raise exception
-                if attempt < max_retries:
-                    logger.warning(f"⚠️ [DATABASE RETRY] {operation_name} returned False, attempt {attempt + 1}/{max_retries + 1}")
-                    time.sleep(0.5 * (attempt + 1))  # Exponential backoff
-                else:
-                    logger.error(f"❌ [DATABASE RETRY] {operation_name} failed after {max_retries + 1} attempts")
-                    return False
-                    
-        except (psycopg2.InterfaceError, psycopg2.OperationalError, 
-                sqlalchemy_exc.InterfaceError, sqlalchemy_exc.OperationalError) as conn_error:
-            # Connection error - refresh and retry
-            # Note: SQLAlchemy wraps psycopg2 errors, so we catch both
-            logger.error(f"🔥 [DATABASE CONNECTION ERROR] {operation_name}: {type(conn_error).__name__}: {conn_error}")
-            
-            if attempt < max_retries:
-                logger.warning(f"🔄 [DATABASE RETRY] Refreshing session and retrying ({attempt + 1}/{max_retries + 1})...")
-                _refresh_db_session()
-                time.sleep(0.5 * (attempt + 1))  # Exponential backoff
-            else:
-                logger.error(f"❌ [DATABASE FATAL] {operation_name} failed after {max_retries + 1} attempts with connection errors")
-                
-                # 🔥 CRITICAL: Log to production logger so deployment alerts fire
-                try:
-                    from production_logger import production_logger as prod_log
-                    prod_log.error(
-                        event_type='database_connection_fatal',
-                        details={
-                            'operation': operation_name,
-                            'error_type': type(conn_error).__name__,
-                            'error_message': str(conn_error),
-                            'attempts': max_retries + 1
-                        }
-                    )
-                except Exception as log_err:
-                    logger.error(f"Failed to log to production logger: {log_err}")
-                
-                return False
-                
-        except Exception as e:
-            # Non-connection error - log and return False immediately
-            logger.error(f"❌ [DATABASE ERROR] {operation_name}: {type(e).__name__}: {e}")
-            logger.error(f"❌ [DATABASE] Full traceback:", exc_info=True)
-            
-            # 🔥 CRITICAL: Log to production logger
-            try:
-                from production_logger import production_logger as prod_log
-                prod_log.error(
-                    event_type='database_write_error',
-                    details={
-                        'operation': operation_name,
-                        'error_type': type(e).__name__,
-                        'error_message': str(e)
-                    }
-                )
-            except Exception as log_err:
-                logger.error(f"Failed to log to production logger: {log_err}")
-            
-            return False
-    
-    return False
+# DEPRECATED: Removed _db_operation_with_retry - Use _db_retry_with_engine_refresh instead
+# The old version had bugs (_refresh_db_session undefined) and didn't dispose engine properly
+# All code now uses _db_retry_with_engine_refresh which properly handles connection failures
 
 def format_smart_number(value: float) -> str:
     """Format numbers intelligently - use M for millions, K for thousands"""
@@ -228,16 +159,25 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                 
                 # Save entry chart patterns if available
                 if super_ai_result and super_ai_result.get('chart_pattern_analysis'):
-                    from super_ai_engine import super_ai
+                    from super_ai_engine import get_super_ai
                     try:
-                        super_ai.save_entry_pattern_to_database(
+                        # Use getter to access initialized SuperAI singleton
+                        ai_engine = get_super_ai()
+                        ai_engine.save_entry_pattern_to_database(
                             pattern_analysis=super_ai_result.get('chart_pattern_analysis'),
                             token_data=token_data,
                             signal_id=signal_record.id,
                             db_session=db.session
                         )
                         logger.info(f"💾 [DATABASE] Chart patterns saved for signal ID {signal_record.id}")
+                    except RuntimeError as init_error:
+                        # SuperAI not initialized - CRITICAL error, fail fast
+                        logger.critical(f"❌ [CRITICAL] SuperAI not initialized when trying to save pattern: {init_error}")
+                        logger.critical(f"❌ [CRITICAL] This indicates bot startup sequence failed - check logs for initialization errors")
+                        # Re-raise to prevent silent degradation
+                        raise
                     except Exception as pattern_error:
+                        # Other errors (database issues, etc.) are non-fatal
                         logger.warning(f"⚠️ [DATABASE] Failed to save entry pattern (non-fatal): {pattern_error}")
                 
                 db.session.commit()
@@ -319,7 +259,7 @@ def _update_token_performance(token_address: str) -> None:
             logger.error(f"📊 [TRACE] _update_token_performance CALLED for {token_address}")
             logger.info(f"📊 [TOKEN PERFORMANCE] Starting auto-update for {token_address}")
             
-            # Get all exits for this token
+            # Get all exits for this token (including AI learning fields)
             exits_query = text("""
                 SELECT 
                     token_name,
@@ -327,6 +267,14 @@ def _update_token_performance(token_address: str) -> None:
                     entry_timestamp,
                     entry_price,
                     entry_market_cap,
+                    entry_liquidity,
+                    entry_social_score,
+                    entry_tweet_count,
+                    entry_unique_users,
+                    entry_volume_24h,
+                    entry_age_hours,
+                    entry_conviction_score,
+                    signal_category,
                     exit_timestamp,
                     exit_price,
                     exit_market_cap,
@@ -349,13 +297,21 @@ def _update_token_performance(token_address: str) -> None:
             
             logger.info(f"📊 [TOKEN PERFORMANCE] Found {len(exits)} exit(s) for {token_address}")
             
-            # Get token info from first exit
+            # Get token info from first exit (with AI learning fields)
             first_exit = exits[0]
             token_name = first_exit[0]
             token_symbol = first_exit[1]
             entry_timestamp = first_exit[2]
             entry_price = first_exit[3]
             entry_market_cap = first_exit[4]
+            entry_liquidity = first_exit[5]
+            entry_social_score = first_exit[6]
+            entry_tweet_count = first_exit[7]
+            entry_unique_users = first_exit[8]
+            entry_volume_24h = first_exit[9]
+            entry_age_hours = first_exit[10]
+            entry_conviction_score = first_exit[11]
+            signal_category = first_exit[12]
             
             # 🔥 VALIDATION LAYER: Validate entry metrics before using them
             # 🔥 FIX: Allow placeholders (0/None) for entry data that may be missing
@@ -371,25 +327,29 @@ def _update_token_performance(token_address: str) -> None:
                 logger.error(f"🚫 VALIDATION FAILED - Skipping token_performance update for {token_name} (corrupted entry metrics)")
                 return  # Skip the update
             
-            # Calculate max ROI across all exits
-            max_roi_pct = max((e[13] or e[8] or 0) for e in exits)
+            # Calculate max ROI across all exits (index adjusted for new AI learning fields)
+            # Old indices: max_roi was [13] or roi_pct [8]
+            # New indices: max_roi is [21], roi_pct is [16]
+            max_roi_pct = max((e[21] or e[16] or 0) for e in exits)
             
             # Calculate total time held (entry to last exit)
-            last_exit_timestamp = exits[-1][5]
+            # Old index: exit_timestamp was [5]
+            # New index: exit_timestamp is [13] (after 8 AI learning fields)
+            last_exit_timestamp = exits[-1][13]
             total_time_held_hours = (last_exit_timestamp - entry_timestamp).total_seconds() / 3600
             
             # Prepare ALL exit data (including final SELL if exists)
             all_exits = []
             for idx, exit_row in enumerate(exits):
                 all_exits.append({
-                    'timestamp': exit_row[5],
-                    'price': exit_row[6],
-                    'market_cap': exit_row[7],
-                    'roi_pct': exit_row[8],
-                    'type': exit_row[9],
-                    'reason': exit_row[10],
-                    'percent_sold': exit_row[11],
-                    'hours_held': exit_row[12]
+                    'timestamp': exit_row[13],  # exit_timestamp
+                    'price': exit_row[14],  # exit_price
+                    'market_cap': exit_row[15],  # exit_market_cap
+                    'roi_pct': exit_row[16],  # exit_roi_pct
+                    'type': exit_row[17],  # exit_type
+                    'reason': exit_row[18],  # ai_exit_reasoning
+                    'percent_sold': exit_row[19],  # percent_to_exit
+                    'hours_held': exit_row[20]  # hours_held
                 })
             
             # Calculate weighted ROI and $10 investment return
@@ -464,12 +424,20 @@ def _update_token_performance(token_address: str) -> None:
             existing = TokenPerformance.query.filter_by(token_address=token_address).first()
             
             if existing:
-                # Update existing record
+                # Update existing record (including AI learning fields)
                 existing.token_name = token_name
                 existing.token_symbol = token_symbol
                 existing.entry_timestamp = entry_timestamp
                 existing.entry_market_cap = entry_market_cap
                 existing.entry_price = entry_price
+                existing.entry_liquidity = entry_liquidity
+                existing.entry_social_score = entry_social_score
+                existing.entry_tweet_count = entry_tweet_count
+                existing.entry_unique_users = entry_unique_users
+                existing.entry_volume_24h = entry_volume_24h
+                existing.entry_age_hours = entry_age_hours
+                existing.conviction_score = entry_conviction_score
+                existing.signal_category = signal_category
                 existing.total_time_held_hours = total_time_held_hours
                 existing.total_roi_pct = total_roi_pct
                 existing.max_roi_pct = max_roi_pct
@@ -503,7 +471,7 @@ def _update_token_performance(token_address: str) -> None:
                         existing.exit3_reason = ed.get('reason')
                         existing.exit3_percent_sold = ed.get('percent_sold')
             else:
-                # Create new record
+                # Create new record (including AI learning fields)
                 new_record = TokenPerformance(
                     token_address=token_address,
                     token_name=token_name,
@@ -511,6 +479,14 @@ def _update_token_performance(token_address: str) -> None:
                     entry_timestamp=entry_timestamp,
                     entry_market_cap=entry_market_cap,
                     entry_price=entry_price,
+                    entry_liquidity=entry_liquidity,
+                    entry_social_score=entry_social_score,
+                    entry_tweet_count=entry_tweet_count,
+                    entry_unique_users=entry_unique_users,
+                    entry_volume_24h=entry_volume_24h,
+                    entry_age_hours=entry_age_hours,
+                    conviction_score=entry_conviction_score,
+                    signal_category=signal_category,
                     total_time_held_hours=total_time_held_hours,
                     total_roi_pct=total_roi_pct,
                     max_roi_pct=max_roi_pct,
@@ -665,7 +641,14 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                     entry_price=token_data.get('entry_price', 0.0),
                     entry_market_cap=token_data.get('entry_market_cap', 0.0),
                     entry_liquidity=token_data.get('entry_liquidity', 0.0),
+                    # AI Learning features for pattern matching
+                    entry_social_score=token_data.get('social_score', 50),
+                    entry_tweet_count=token_data.get('tweet_count', 0),
+                    entry_unique_users=token_data.get('unique_users', 0),
+                    entry_volume_24h=token_data.get('volume_24h', 0.0),
+                    entry_age_hours=token_data.get('age_hours', 12.0),
                     entry_signal_type=entry_signal_type,
+                    signal_category=token_data.get('signal_category', 'UNKNOWN'),
                     entry_conviction_score=token_data.get('conviction_score', 0),
                     entry_ai_confidence=token_data.get('ai_confidence', 0.0),
                     exit_timestamp=dt.utcnow(),

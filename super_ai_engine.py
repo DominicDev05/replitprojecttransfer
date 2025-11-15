@@ -41,59 +41,109 @@ logger = logging.getLogger("super_ai")
 class SuperAIEngine:
     """Unified AI engine for memecoin analysis with dual signal generation"""
     
-    def __init__(self):
+    def __init__(self, db_session=None):
         self.historical_data = []
         self.learning_data_dir = Path("ai_learning")
         self.learning_data_dir.mkdir(exist_ok=True)
+        self.db_session = db_session
         
-        # Load all historical data
+        # Load all historical data from database (preferred) and JSON (fallback)
         self._load_all_historical_data()
         
         logger.info("🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE")
         logger.info(f"📚 Loaded {len(self.historical_data)} historical patterns for analysis")
     
     def _load_all_historical_data(self):
-        """Load all available historical data from multiple sources"""
+        """Load all available historical data from database (preferred) and JSON (fallback)"""
         all_signals = []
+        db_records_loaded = 0
         
         try:
-            # Load from AI learning outcomes
+            # PRIMARY SOURCE: Load from token_performance database table
+            if self.db_session:
+                try:
+                    from models import TokenPerformance
+                    
+                    # Query all completed trades from token_performance
+                    completed_trades = self.db_session.query(TokenPerformance).filter(
+                        TokenPerformance.total_roi_pct.isnot(None)  # Has completed ROI calculation
+                    ).all()
+                    
+                    for trade in completed_trades:
+                        # Calculate age at entry from timestamp
+                        age_hours = trade.entry_age_hours if trade.entry_age_hours else 12.0  # Default if missing
+                        
+                        signal = {
+                            'token_name': trade.token_name,
+                            'token_symbol': trade.token_symbol,
+                            'token_address': trade.token_address,
+                            'market_cap': trade.entry_market_cap or 0,
+                            'liquidity': trade.entry_liquidity or 0,
+                            'social_score': trade.entry_social_score or 50,
+                            'age_hours': age_hours,
+                            'tweet_count': trade.entry_tweet_count or 0,
+                            'unique_users': trade.entry_unique_users or 0,
+                            'volume_24h': trade.entry_volume_24h or 0,
+                            'conviction_score': trade.conviction_score or 0,
+                            'final_roi': trade.total_roi_pct or 0,
+                            'max_roi': trade.max_roi_pct or 0,
+                            'was_profitable': (trade.total_roi_pct or 0) > 0,
+                            'hours_held': trade.total_time_held_hours or 0,
+                            'outcome_category': trade.outcome_category,
+                            'data_source': 'database'
+                        }
+                        all_signals.append(signal)
+                        db_records_loaded += 1
+                    
+                    logger.info(f"✅ [DATABASE] Loaded {db_records_loaded} historical trades from token_performance table")
+                    
+                except Exception as e:
+                    logger.warning(f"⚠️ Could not load from database: {e}. Falling back to JSON.")
+            
+            # FALLBACK SOURCE: Load from AI learning outcomes JSON
             outcomes_file = self.learning_data_dir / "buy_outcomes.json"
             if outcomes_file.exists():
                 with open(outcomes_file, 'r') as f:
                     outcomes = json.load(f)
                     if isinstance(outcomes, list):
+                        json_loaded = 0
                         for outcome in outcomes:
+                            # Skip if already loaded from database (check by token_address)
+                            token_addr = outcome.get('token_address', '')
+                            if token_addr and any(s.get('token_address') == token_addr for s in all_signals):
+                                continue  # Skip duplicates
+                            
                             signal = {
                                 'token_name': outcome.get('token_name', ''),
                                 'token_symbol': outcome.get('token_symbol', ''),
+                                'token_address': token_addr,
                                 'market_cap': outcome.get('entry_market_cap', 0),
                                 'liquidity': outcome.get('entry_liquidity', 0),
                                 'social_score': outcome.get('social_score', 50),
+                                'age_hours': outcome.get('hours_held', 12),  # Use hours_held as proxy
+                                'tweet_count': 0,  # Not available in old JSON
+                                'unique_users': 0,  # Not available in old JSON
+                                'volume_24h': 0,  # Not available in old JSON
                                 'final_roi': outcome.get('final_roi', 0),
                                 'max_roi': outcome.get('max_roi', 0),
                                 'was_profitable': outcome.get('was_profitable', False),
-                                'is_sustainable': outcome.get('is_sustainable', False)
+                                'hours_held': outcome.get('hours_held', 0),
+                                'data_source': 'json_fallback'
                             }
                             all_signals.append(signal)
-            
-            # Load from signal performance files
-            perf_dir = Path("signal_performance")
-            if perf_dir.exists():
-                for signal_file in perf_dir.glob("signals_*.json"):
-                    try:
-                        with open(signal_file, 'r') as f:
-                            signals = json.load(f)
-                            if isinstance(signals, list):
-                                all_signals.extend(signals)
-                    except Exception as e:
-                        logger.debug(f"Could not load {signal_file}: {e}")
+                            json_loaded += 1
+                        
+                        if json_loaded > 0:
+                            logger.info(f"📄 [JSON FALLBACK] Loaded {json_loaded} additional historical trades from buy_outcomes.json")
             
             self.historical_data = all_signals
-            logger.info(f"📊 Loaded {len(all_signals)} total historical signals")
+            logger.info(f"📊 TOTAL: {len(all_signals)} historical patterns loaded ({db_records_loaded} from DB, {len(all_signals) - db_records_loaded} from JSON)")
+            
+            if db_records_loaded == 0 and len(all_signals) > 0:
+                logger.warning("⚠️ WARNING: All data loaded from JSON fallback. Database should be primary source for best AI learning.")
             
         except Exception as e:
-            logger.error(f"Error loading historical data: {e}")
+            logger.error(f"❌ Error loading historical data: {e}", exc_info=True)
             self.historical_data = []
     
     def analyze_token(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
@@ -665,5 +715,59 @@ class SuperAIEngine:
             db_session.rollback()
             return False
 
-# Global instance
-super_ai = SuperAIEngine()
+# Global instance - MUST be initialized in start_bot.py after app context is ready
+super_ai = None
+
+def get_super_ai():
+    """
+    Get SuperAI instance - MUST be initialized first by calling initialize_super_ai()
+    in start_bot.py after Flask app context is entered.
+    """
+    global super_ai
+    
+    if super_ai is None:
+        raise RuntimeError("SuperAI not initialized! Call initialize_super_ai() first from start_bot.py")
+    
+    return super_ai
+
+def initialize_super_ai():
+    """
+    Initialize SuperAI with database session.
+    MUST be called from start_bot.py inside Flask app context.
+    Sets the global super_ai instance for use by all modules.
+    """
+    global super_ai
+    
+    if super_ai is not None:
+        logger.warning("⚠️ SuperAI already initialized, skipping re-initialization")
+        return super_ai
+    
+    # Initialize with database session
+    try:
+        from models import db, app
+        # Verify we're in app context
+        if not hasattr(app, 'app_context'):
+            raise RuntimeError("Flask app not properly initialized")
+        
+        # Create SuperAI with database session for learning from production data  
+        super_ai = SuperAIEngine(db_session=db.session)
+        logger.info("✅ SuperAI initialized with database session for AI learning")
+        logger.info(f"📚 Loaded {len(super_ai.historical_data)} historical patterns from database")
+        
+        # CRITICAL: Verify database loading worked
+        if len(super_ai.historical_data) == 0:
+            logger.warning("⚠️ WARNING: SuperAI loaded 0 historical patterns from database!")
+            logger.warning("⚠️ Check that token_performance table has data with total_roi_pct populated")
+        else:
+            # Log data source breakdown
+            db_count = sum(1 for p in super_ai.historical_data if p.get('data_source') == 'database')
+            json_count = len(super_ai.historical_data) - db_count
+            logger.info(f"📊 Data sources: {db_count} from database, {json_count} from JSON fallback")
+            
+    except Exception as e:
+        logger.error(f"❌ Could not initialize SuperAI with database session: {e}", exc_info=True)
+        logger.warning("⚠️ Falling back to JSON-only mode (degraded learning capability)")
+        super_ai = SuperAIEngine(db_session=None)
+        logger.warning(f"📚 Loaded {len(super_ai.historical_data)} historical patterns from JSON fallback")
+    
+    return super_ai

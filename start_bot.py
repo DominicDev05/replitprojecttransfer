@@ -111,7 +111,7 @@ from simple_market_validator import validate_token_market_cap
 # 🔒 NEW PUMP.FUN SECURITY GATE: 3-layer verification (GoPlus + On-Chain + Holder Concentration)
 from pumpfun_security_gate import PumpFunSecurityGate
 from social_verification import SocialVerifier
-from super_ai_engine import super_ai
+from super_ai_engine import initialize_super_ai, get_super_ai
 from dexscreener_data_verifier import verify_token_data
 from chart_analyzer import analyze_token_trend, chart_analyzer
 from unified_sender import signal_bus  # BULLETPROOF DEDUPLICATION
@@ -257,6 +257,50 @@ async def main():
         
         logger.info(f"💾 [DATABASE STARTUP] Total tables: {len(tables)}")
         prod_log.info('bot_startup', '✅ Database schema verified/created - all tables ready')
+        
+        # 🔥 CRITICAL: Initialize SuperAI with database session for AI learning
+        logger.info("🧠 [SUPER AI] Initializing AI learning system with database...")
+        try:
+            initialize_super_ai()
+            
+            # CRITICAL HEALTH CHECK: Verify SuperAI loaded successfully
+            ai_engine = get_super_ai()
+            pattern_count = len(ai_engine.historical_data)
+            
+            # Check database to distinguish bootstrap from load failure
+            from models import TokenPerformance
+            db_record_count = db.session.query(TokenPerformance).filter(
+                TokenPerformance.total_roi_pct.isnot(None)
+            ).count()
+            
+            if pattern_count == 0:
+                if db_record_count > 0:
+                    # FAILURE MODE: Database has data but SuperAI didn't load it
+                    logger.critical(f"❌ FATAL: Database has {db_record_count} TokenPerformance records but SuperAI loaded 0 patterns!")
+                    logger.critical(f"❌ FATAL: This indicates a loading bug - check SQL query, filtering logic, and database session")
+                    logger.critical(f"❌ FATAL: Bot cannot operate with degraded AI when historical data exists")
+                    prod_log.critical('super_ai_load_failure', f'SuperAI failed to load {db_record_count} existing patterns from database')
+                    raise RuntimeError(f"SuperAI failed to load {db_record_count} existing patterns from database - check logs for SQL errors")
+                else:
+                    # BOOTSTRAP MODE: First deployment, no data yet (expected)
+                    logger.warning("⚠️ [BOOTSTRAP MODE] No historical data in token_performance table yet")
+                    logger.warning("⚠️ [BOOTSTRAP MODE] Bot will collect data from first signals")
+                    logger.warning("⚠️ [BOOTSTRAP MODE] 75% confidence threshold will block signals until data accumulates")
+                    prod_log.info('super_ai_bootstrap', 'SuperAI initialized in bootstrap mode - no historical data yet')
+            else:
+                logger.info(f"✅ [SUPER AI] AI learning system initialized with {pattern_count} historical patterns")
+                logger.info(f"📊 [SUPER AI] Database has {db_record_count} TokenPerformance records")
+                prod_log.info('super_ai_initialized', f'SuperAI loaded {pattern_count} patterns from database')
+                
+        except RuntimeError as critical_error:
+            # Critical errors (load failure with existing data) should stop the bot
+            logger.critical(f"❌ FATAL: Cannot start bot - SuperAI initialization failed: {critical_error}")
+            raise SystemExit(1)
+        except Exception as ai_init_error:
+            logger.error(f"❌ [SUPER AI] Failed to initialize AI system: {ai_init_error}", exc_info=True)
+            logger.critical("❌ FATAL: Unexpected error during SuperAI initialization")
+            raise SystemExit(1)
+        
     except Exception as schema_error:
         logger.critical(f"❌ FATAL: Cannot create database schema: {schema_error}")
         logger.critical(f"❌ FATAL: Error type: {type(schema_error).__name__}")
@@ -758,8 +802,8 @@ async def main():
                                     'trend_score': token_data.get('trend_score', 0)
                                 }
 
-                                # Analyze token with super AI
-                                super_ai_result = super_ai.analyze_token(ai_token_data)
+                                # Analyze token with super AI (use getter to access initialized singleton)
+                                super_ai_result = get_super_ai().analyze_token(ai_token_data)
 
                                 signal_type_decision = super_ai_result.get('signal_type', 'REJECT')
                                 final_confidence = super_ai_result.get('confidence', 0)

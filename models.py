@@ -130,8 +130,16 @@ class ExitSignal(db.Model):
     entry_market_cap = db.Column(db.Float, nullable=False)
     entry_liquidity = db.Column(db.Float)
     
+    # AI Learning features - captured at entry for pattern matching
+    entry_social_score = db.Column(db.Float)  # Social score (0-100)
+    entry_tweet_count = db.Column(db.Integer)  # Number of tweets
+    entry_unique_users = db.Column(db.Integer)  # Unique Twitter users
+    entry_volume_24h = db.Column(db.Float)  # 24h volume
+    entry_age_hours = db.Column(db.Float)  # Token age in hours at entry
+    
     # Entry signal details
     entry_signal_type = db.Column(db.String(50))  # EARLY_ENTRY, SNIPER, LEARNING
+    signal_category = db.Column(db.String(50))  # HIGH_CONVICTION_SNIPER, etc.
     entry_conviction_score = db.Column(db.Integer)
     entry_ai_confidence = db.Column(db.Float)
     
@@ -634,6 +642,16 @@ class TokenPerformance(db.Model):
     entry_timestamp = db.Column(db.DateTime, nullable=False)
     entry_market_cap = db.Column(db.Float)
     entry_price = db.Column(db.Float)
+    
+    # AI Learning features - captured at entry for pattern matching
+    entry_liquidity = db.Column(db.Float)  # Liquidity at entry
+    entry_social_score = db.Column(db.Float)  # Social score (0-100)
+    entry_tweet_count = db.Column(db.Integer)  # Number of tweets
+    entry_unique_users = db.Column(db.Integer)  # Unique Twitter users
+    entry_volume_24h = db.Column(db.Float)  # 24h volume
+    entry_age_hours = db.Column(db.Float)  # Token age in hours at entry
+    conviction_score = db.Column(db.Integer)  # Conviction score (0-20)
+    signal_category = db.Column(db.String(50))  # SNIPER, EARLY_ENTRY, etc.
     
     # Exit 1 (TP #1 or SELL)
     exit1_timestamp = db.Column(db.DateTime)
