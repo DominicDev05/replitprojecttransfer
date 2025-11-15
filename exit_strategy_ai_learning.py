@@ -92,12 +92,19 @@ class ExitStrategyAILearning:
                 # Convert database records to AI learning format
                 outcomes = []
                 for signal in exit_signals:
+                    # CRITICAL BUG FIX: Add defensive default for exit_type to handle old/corrupt DB records
+                    # If exit_type is None/empty, infer from ROI: positive = TAKE_PROFIT, negative = SELL
+                    exit_type = signal.exit_type
+                    if not exit_type:
+                        exit_type = 'TAKE_PROFIT' if (signal.exit_roi_pct or 0) > 0 else 'SELL'
+                        logger.warning(f"⚠️ Missing exit_type for {signal.token_address[:8]}... - inferred as {exit_type} from ROI")
+                    
                     outcome = {
                         "timestamp": signal.exit_timestamp.isoformat() if signal.exit_timestamp else None,
                         "token_address": signal.token_address,
                         "token_symbol": signal.token_symbol,
                         "token_name": signal.token_name,
-                        "exit_type": signal.exit_type,  # TP_1, TP_2, TP_3, SELL
+                        "exit_type": exit_type,  # TP_1, TP_2, TP_3, SELL (with defensive default)
                         "roi_at_exit": signal.exit_roi_pct,
                         "max_roi_achieved": signal.max_roi_pct,
                         "hours_held": signal.hours_held,
