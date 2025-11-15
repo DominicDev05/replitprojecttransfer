@@ -552,6 +552,62 @@ class EntryChartPatterns(db.Model):
         Index('idx_token_timestamp', 'token_address', 'signal_timestamp'),
     )
 
+class AIRejection(db.Model):
+    """
+    AI Rejection Learning System - Tracks tokens rejected by AI for learning from mistakes.
+    
+    Captures every token the AI decides not to send as a signal, allowing:
+    - Manual review of rejected top performers
+    - Feedback loop for AI improvement
+    - Pattern analysis of what the AI is missing
+    """
+    __tablename__ = 'ai_rejections'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Token identification
+    token_address = db.Column(db.String(64), nullable=False, index=True)
+    token_name = db.Column(db.String(200), nullable=False)
+    token_symbol = db.Column(db.String(50))
+    
+    # Rejection details
+    rejection_timestamp = db.Column(db.DateTime, default=datetime.utcnow, nullable=False, index=True)
+    rejection_reason = db.Column(db.Text, nullable=False)  # Detailed AI reasoning
+    rejection_category = db.Column(db.String(50))  # TOO_RISKY, LOW_CONFIDENCE, etc.
+    
+    # AI scoring at rejection
+    ai_confidence = db.Column(db.Float)  # 0-100
+    ai_conviction = db.Column(db.Integer)  # 0-20
+    
+    # Token metrics at rejection
+    market_cap = db.Column(db.Float)
+    liquidity = db.Column(db.Float)
+    price = db.Column(db.Float)
+    volume_24h = db.Column(db.Float)
+    
+    # Social metrics
+    social_score = db.Column(db.Float)
+    twitter_mentions = db.Column(db.Integer)
+    twitter_users = db.Column(db.Integer)
+    
+    # User feedback system
+    marked_as_mistake = db.Column(db.Boolean, default=False, index=True)
+    user_feedback = db.Column(db.Text)  # User notes on why AI was wrong
+    actual_performance_1h = db.Column(db.Float)  # ROI after 1h (filled manually)
+    actual_performance_24h = db.Column(db.Float)  # ROI after 24h (filled manually)
+    feedback_timestamp = db.Column(db.DateTime)  # When user marked it
+    
+    # Learning integration
+    added_to_training = db.Column(db.Boolean, default=False)  # Has this been added to AI training data?
+    
+    # Indexes for queries
+    __table_args__ = (
+        Index('idx_rejection_timestamp', 'rejection_timestamp'),
+        Index('idx_marked_mistake', 'marked_as_mistake'),
+        Index('idx_token_rejection', 'token_address', 'rejection_timestamp'),
+        Index('idx_ai_confidence', 'ai_confidence'),
+    )
+
 class ProductionLog(db.Model):
     """
     Real-time production event logging for deployment visibility.
