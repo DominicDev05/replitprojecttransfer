@@ -1,0 +1,149 @@
+2025-11-15 20:28:02.33
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+
+2025-11-15 20:28:18.77
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:28:27.55
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:28:49.19
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:28:56.55
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:29:04.70
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:29:13.68
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:29:21.88
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:29:29.79
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:29:39.69
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:29:48.67
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:29:58.84
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:30:13.37
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:30:34.52
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:30:42.57
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:30:50.96
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:30:58.80
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:31:07.11
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:31:07.64
+4d4b9c85
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-11-15 20:31:15.56
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:31:23.43
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:31:31.69
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:31:32.32
+4d4b9c85
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-11-15 20:31:45.22
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:31:52.78
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:32:59.32
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:33:07.69
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:33:16.59
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:33:24.14
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:33:32.26
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:33:40.59
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:33:41.23
+4d4b9c85
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-11-15 20:33:51.08
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:34:01.70
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:34:18.52
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:34:35.88
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:34:36.41
+4d4b9c85
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
