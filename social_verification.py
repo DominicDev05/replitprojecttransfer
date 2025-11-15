@@ -139,14 +139,14 @@ class SocialVerifier:
             # Get average engagement for stricter filtering
             avg_engagement = social_metrics.get("engagement_24h", 0) / max(mention_count, 1)
             
-            # FLEXIBLE 1-OUT-OF-3 VERIFICATION SYSTEM (USER REQUESTED)
+            # FLEXIBLE 2-OUT-OF-3 VERIFICATION SYSTEM (QUALITY BALANCED)
             if self.criteria["quality_filter_enabled"]:
-                # Define the three key metrics with USER-LOWERED thresholds
-                tweets_threshold = mention_count >= 1   # LOWERED: 10→1 for new pump.fun tokens
-                users_threshold = unique_users >= 1     # LOWERED: 5→1 for new pump.fun tokens
-                engagement_threshold = avg_engagement >= 100  # LOWERED: 300→100 for emerging tokens
+                # Define the three key metrics with BALANCED thresholds for pump.fun tokens
+                tweets_threshold = mention_count >= 3   # Minimum viable social presence
+                users_threshold = unique_users >= 2     # At least 2 unique engaged users
+                engagement_threshold = avg_engagement >= 150  # Moderate engagement floor
                 
-                # Count how many metrics pass
+                # Count how many metrics pass (NOW REQUIRES 2 out of 3)
                 metrics_passed = sum([tweets_threshold, users_threshold, engagement_threshold])
                 
                 # Check for verified influencer boost
@@ -154,8 +154,8 @@ class SocialVerifier:
                 if social_metrics and 'tweets' in str(social_metrics):
                     verified_boost = 5
                 
-                # PASS CONDITIONS: 1 out of 3 metrics OR high social score (USER REQUESTED)
-                if metrics_passed >= 1:
+                # PASS CONDITIONS: 2 out of 3 metrics AND meets market-cap score requirement
+                if metrics_passed >= 2:
                     # Calculate score based on performance level
                     if metrics_passed == 3:
                         social_score = 85 + verified_boost  # All 3 metrics passed
@@ -167,24 +167,29 @@ class SocialVerifier:
                         social_score = 55 + verified_boost  # 1 out of 3 metrics passed
                         tier_name = "TIER 3 (1/3 metrics)"
                     
-                    is_viable = True
-                    logger.info(f"✅ {tier_name} PASSED for {token_name}")
+                    # MARKET CAP GATING: Ensure social score meets minimum for market cap tier
+                    if social_score >= required_score:
+                        is_viable = True
+                        logger.info(f"✅ {tier_name} PASSED for {token_name} (Score: {social_score} ≥ Required: {required_score})")
+                    else:
+                        is_viable = False
+                        logger.info(f"❌ FAILED MARKET CAP GATE for {token_name} ({tier_name} Score: {social_score} < Required: {required_score})")
                 
-                # CONVICTION SCORE OVERRIDE: Pass if social score ≥60 regardless of individual metrics
-                elif social_score >= 60:
+                # CONVICTION SCORE OVERRIDE: Pass if social score ≥60 AND at least 1 metric passes
+                elif social_score >= 60 and metrics_passed >= 1:
                     is_viable = True
                     social_score = social_score + verified_boost
-                    logger.info(f"✅ CONVICTION OVERRIDE for {token_name} (Score: {social_score}/100)")
+                    logger.info(f"✅ CONVICTION OVERRIDE for {token_name} (Score: {social_score}/100, {metrics_passed}/3 metrics)")
                 
                 else:
                     is_viable = False
-                    logger.info(f"❌ FAILED VERIFICATION for {token_name} (Only {metrics_passed}/3 metrics passed, Score: {social_score})")
+                    logger.info(f"❌ FAILED VERIFICATION for {token_name} (Only {metrics_passed}/3 metrics passed - need 2/3, Score: {social_score})")
                 
                 # Enhanced logging for transparency
                 logger.info(f"📊 METRIC ANALYSIS for {token_name}:")
-                logger.info(f"  Tweets ≥1: {mention_count} {'✅' if tweets_threshold else '❌'}")
-                logger.info(f"  Users ≥1: {unique_users} {'✅' if users_threshold else '❌'}")
-                logger.info(f"  Avg Engagement ≥100: {avg_engagement:.1f} {'✅' if engagement_threshold else '❌'}")
+                logger.info(f"  Tweets ≥3: {mention_count} {'✅' if tweets_threshold else '❌'}")
+                logger.info(f"  Users ≥2: {unique_users} {'✅' if users_threshold else '❌'}")
+                logger.info(f"  Avg Engagement ≥150: {avg_engagement:.1f} {'✅' if engagement_threshold else '❌'}")
                 logger.info(f"  Metrics Passed: {metrics_passed}/3")
                 logger.info(f"  Social Score: {social_score}/100")
                 logger.info(f"  Verified Boost: {verified_boost}")
@@ -192,8 +197,8 @@ class SocialVerifier:
             else:
                 # Fallback to simplified scoring
                 is_viable = (
-                    social_score >= 10 or  # LOWERED: 50→10 for new tokens
-                    (mention_count >= 1 and unique_users >= 1)  # LOWERED: 10/6→1/1 for new tokens
+                    social_score >= 20 or  # BALANCED: 50→20 for new tokens
+                    (mention_count >= 3 and unique_users >= 2)  # BALANCED: 10/6→3/2 for new tokens
                 )
             
             logger.info(f"🔍 QUALITY-BASED VERIFICATION CRITERIA:")
