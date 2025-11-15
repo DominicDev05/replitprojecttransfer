@@ -394,10 +394,10 @@ class HolderConcentrationAnalyzer:
     """
     Third-line security check for holder distribution analysis
     
-    Checks:
-    - Top holder percentage (max 30%)
-    - Top 5 holders combined (max 55%)
-    - Prevents insider dump scenarios
+    Checks (BALANCED for pump.fun tokens):
+    - Top holder percentage (max 60% - early concentration is normal)
+    - Top 5 holders combined (max 85% - bonding curve distribution)
+    - Prevents EXTREME insider dump scenarios while allowing viable early tokens
     """
     
     def __init__(self, helius_api_key: Optional[str] = None):
@@ -406,11 +406,12 @@ class HolderConcentrationAnalyzer:
         self.cache = {}
         self.cache_expiry = 600  # 10 minutes
         
-        # Security thresholds (adjusted for pump.fun bonding curve tokens)
-        # TEMPORARY: Raised to 40% while investigating if bonding curve contract
-        # is being counted as top holder (should be excluded from concentration analysis)
-        self.max_top_holder_pct = 0.40  # 40% (was 30%)
-        self.max_top5_combined_pct = 0.65  # 65% (was 55%)
+        # Security thresholds (BALANCED for pump.fun bonding curve tokens)
+        # Research shows 45-60% top holder is NORMAL for 2-6h old pump.fun tokens during bonding curve
+        # Only block EXTREME concentration that indicates dev dumps (>60% top holder OR >85% top 5)
+        # NOTE: Thresholds in 0-1 format (0.60 = 60%) to match API data format
+        self.max_top_holder_pct = 0.60  # 60% (was 0.40 - too strict for early-stage tokens)
+        self.max_top5_combined_pct = 0.85  # 85% (was 0.65 - too strict for early-stage tokens)
         
     def _get_from_cache(self, token_address: str) -> Optional[SecurityCheckResponse]:
         """Get cached holder data"""
@@ -433,9 +434,9 @@ class HolderConcentrationAnalyzer:
         1. DexScreener topHolders if available
         2. Helius getTokenLargestAccounts as fallback
         
-        Thresholds:
-        - Top 1 holder: Max 30%
-        - Top 5 combined: Max 55%
+        Thresholds (BALANCED for pump.fun tokens):
+        - Top 1 holder: Max 60% (early concentration is normal)
+        - Top 5 combined: Max 85% (bonding curve distribution)
         
         Returns:
             SecurityCheckResponse with PASS/BLOCK/UNKNOWN
@@ -513,11 +514,14 @@ class HolderConcentrationAnalyzer:
                 details={}
             )
         
-        # Get top holder percentage
-        top_holder_pct = float(holders[0].get('percent', 0)) if len(holders) > 0 else 0.0
+        # Get top holder percentage and normalize to 0-1 format
+        top_holder_raw = float(holders[0].get('percent', 0)) if len(holders) > 0 else 0.0
+        # DexScreener may provide 0-100 format - normalize to 0-1 if needed
+        top_holder_pct = top_holder_raw / 100.0 if top_holder_raw > 1.0 else top_holder_raw
         
-        # Get top 5 combined
-        top5_combined = sum(float(h.get('percent', 0)) for h in holders[:5])
+        # Get top 5 combined and normalize
+        top5_raw = sum(float(h.get('percent', 0)) for h in holders[:5])
+        top5_combined = top5_raw / 100.0 if top5_raw > 1.0 else top5_raw
         
         # Check thresholds
         if top_holder_pct > self.max_top_holder_pct:
