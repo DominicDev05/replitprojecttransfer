@@ -1,0 +1,101 @@
+2025-11-16 01:31:29.98
+cd830daf
+User
+2025-11-15 17:31:29,983 - market_validator - INFO - ✅ Market validation PASSED for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump
+
+2025-11-16 01:31:47.90
+cd830daf
+User
+2025-11-15 17:31:47,900 - position_manager - INFO - 🟢 CONSENSUS_APPROVED: {"decision": "CONSENSUS_APPROVED", "token_address": "grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump", "token_name": "joffrey epstoon", "token_symbol": "epstoon", "entry_confidence": 65.0, "exit_precheck_confidence": 76.0, "consensus_gap": 11.0, "conviction_score": 6, "reason": "Exit AI would_hold=True, gap 11.0 within threshold", "timestamp": "2025-11-15T17:31:47.900492"}
+2025-11-16 01:31:48.26
+cd830daf
+User
+2025-11-15 17:31:48,260 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump decision=BUY_SIGNAL
+2025-11-16 01:31:48.27
+cd830daf
+User
+📐 grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump
+2025-11-16 01:31:52.64
+cd830daf
+User
+2025-11-15 17:31:52,644 - unified_sender - INFO - 💾 [DATABASE WRITE DATA] Address: grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump, MC: $106,655, Monitoring: True
+2025-11-16 01:31:54.24
+cd830daf
+User
+2025-11-15 17:31:54,243 - chart_analyzer - INFO - 🔍 Starting chart analysis for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump
+2025-11-16 01:32:28.60
+cd830daf
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump?timestamp=1763227800000",
+2025-11-16 01:32:28.60
+cd830daf
+User
+2025-11-15 17:32:28,607 - chart_analyzer - INFO - 🔍 Starting chart analysis for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump
+2025-11-16 01:32:29.08
+cd830daf
+User
+2025-11-15 17:32:29,080 - chart_analyzer - INFO - Retrieved price history for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump: 4 data points
+2025-11-16 01:33:05.99
+cd830daf
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump?timestamp=1763228100000",
+2025-11-16 01:33:05.99
+cd830daf
+User
+2025-11-15 17:33:05,993 - chart_analyzer - INFO - 🔍 Starting chart analysis for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump
+2025-11-16 01:33:06.48
+cd830daf
+User
+2025-11-15 17:33:06,481 - chart_analyzer - INFO - Retrieved price history for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump: 4 data points
+2025-11-16 01:33:47.18
+cd830daf
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump?timestamp=1763228100000",
+2025-11-16 01:33:47.18
+cd830daf
+User
+2025-11-15 17:33:47,180 - chart_analyzer - INFO - 🔍 Starting chart analysis for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump
+2025-11-16 01:33:47.64
+cd830daf
+User
+2025-11-15 17:33:47,642 - chart_analyzer - INFO - Retrieved price history for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump: 4 data points
+2025-11-16 01:34:18.26
+cd830daf
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump?timestamp=1763228100000",
+2025-11-16 01:34:18.26
+cd830daf
+User
+2025-11-15 17:34:18,265 - chart_analyzer - INFO - 🔍 Starting chart analysis for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump
+2025-11-16 01:34:18.72
+cd830daf
+User
+2025-11-15 17:34:18,728 - chart_analyzer - INFO - Retrieved price history for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump: 4 data points
+2025-11-16 01:34:49.53
+cd830daf
+User
+2025-11-15 17:34:49,532 - chart_analyzer - INFO - 🔍 Starting chart analysis for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump
+2025-11-16 01:34:49.53
+cd830daf
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump?timestamp=1763228100000",
+2025-11-16 01:34:50.00
+cd830daf
+User
+2025-11-15 17:34:50,000 - chart_analyzer - INFO - Retrieved price history for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump: 4 data points
+2025-11-16 01:35:20.57
+cd830daf
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump?timestamp=1763228100000",
+2025-11-16 01:35:20.57
+cd830daf
+User
+2025-11-15 17:35:20,575 - chart_analyzer - INFO - 🔍 Starting chart analysis for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump
+2025-11-16 01:35:21.04
+cd830daf
+User
+2025-11-15 17:35:21,042 - chart_analyzer - INFO - Retrieved price history for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump: 4 data points
+2025-11-16 01:35:22.28
+cd830daf
+User
+{"timestamp": "2025-11-15T17:35:22.285335", "token_address": "grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump", "token_name": "joffrey epstoon", "token_symbol": "epstoon", "signal_type": "SELL", "monitoring_session_id": "3c2714cd-2285-4708-9638-7227ccbe8305", "payload": {"roi_pct": -21.79946368631275, "price": 8.343e-05, "market_cap": 83404}}
