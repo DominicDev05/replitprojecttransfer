@@ -26,6 +26,10 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - SELL SIGNAL PARTIAL EXIT BUG FIX: Fixed SELL signals incorrectly showing partial exit percentages; now forces 100% exits for SELL signals.
 - CRITICAL: SELL SIGNALS NOT SAVING TO TOKEN_PERFORMANCE: Fixed validator logic flaw blocking all SELL signal database writes, ensuring complete exit data for AI learning.
 - CRITICAL CONFIDENCE CALCULATION BUG FIX (Nov 15, 2025): Fixed conviction-to-confidence formula inflating all scores by 25%. Issue: Formula divided conviction by 16.0 instead of 20.0, causing conviction 4 to map to 25% instead of 20%. Found in start_bot.py line 829 and reinforcement_learning_agent.py line 147. Fix: Changed both instances from /16.0 to /20.0 to match the 0-20 conviction scoring system. Result: Confidence scores now accurately reflect conviction levels (conviction 4 = 20%, conviction 10 = 50%, conviction 20 = 100%). Warning: Tokens now need conviction ≥12 to pass the 60% minimum threshold (previously ≥10), resulting in higher quality but potentially fewer signals.
+- THRESHOLD ADJUSTMENTS (Nov 15, 2025): After analyzing 8-hour pipeline data showing 90% social rejection rate and 0 signals sent, lowered thresholds:
+  - **Social Verification:** min_social_score 20→10, min_mentions 3→1 (new pump.fun tokens score 6-15 with 0-2 mentions in 24h)
+  - **AI Confidence Gate:** MIN_CONFIDENCE 60%→50% (allows conviction 10-11 tokens to pass, previously required ≥12)
+  - **Rationale:** Architect analysis revealed social verification was blocking 90% of security-cleared tokens, and AI conviction scores (8-11) were all below the 60% threshold post-confidence fix. These adjustments balance quality filtering with signal generation, targeting 2-5 high-quality signals per day.
 
 ## Database Query Reference
 

@@ -24,8 +24,8 @@ class SocialVerification:
     def __init__(self):
         """Initialize social verification component"""
         self.tweetscout_client = TweetScoutAPIClient()
-        self.min_social_score = 20
-        self.min_mentions = 3
+        self.min_social_score = 10  # Lowered from 20 to catch early pump.fun tokens
+        self.min_mentions = 1  # Lowered from 3 to catch emerging narratives
         self.session = None
         self.cache = {}
         self.cache_file = "social_cache/social_verification.json"

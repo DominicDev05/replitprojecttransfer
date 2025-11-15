@@ -1,0 +1,143 @@
+2025-11-15 10:01:59.88
+602a0941
+User
+2025-11-15 09:01:59,886 - solana_tracker_discovery - INFO - Age filtering: 18 → 18 tokens
+2025-11-15 10:01:59.91
+602a0941
+User
+2025-11-15 09:01:59,913 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: wopill - MC=$151,783, Vol/MC: 0.4x, Age: 1128.4m - EXACTLY THE B2F WINDOW!
+2025-11-15 10:02:03.54
+602a0941
+User
+2025-11-15 09:02:03,549 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: wopill
+2025-11-15 10:02:03.54
+602a0941
+User
+2025-11-15 09:02:03,549 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating wopill - retry system candidate
+2025-11-15 10:02:03.54
+602a0941
+User
+2025-11-15 09:02:03,549 - __main__ - INFO - ✅ Found 1 tokens for processing
+2025-11-15 10:02:03.54
+602a0941
+User
+2025-11-15 09:02:03,549 - __main__ - INFO - 📊 METRICS: 18 discovered → 1 passed volume → 1 for processing
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,554 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for wopill - allowing processing
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,556 - __main__ - INFO - 🔍 Verifying data with DexScreener for wopill
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,556 - dexscreener_data_verifier - INFO - Using cached DexScreener data for CP3wKJeEDB2ho2h6D3ZKbt4xAJCyADAYFPfV1p6apump
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,556 - __main__ - INFO - 💾 Saved wopill (CP3wKJeE...) to memory to prevent reprocessing
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,557 - dexscreener_data_verifier - INFO - 🔧 Correcting market_cap: $151,783 → $10,756 for wopill (92.9% difference)
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,557 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $39,616 → $11,058 for wopill (using accurate on-chain data (was $39,616))
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,557 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $1,461,349 for wopill (missing data)
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,557 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for wopill (missing data)
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,557 - dexscreener_data_verifier - INFO - ✅ Data corrected for wopill using DexScreener
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,557 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $95 for wopill (missing data)
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,557 - __main__ - INFO - ✅ Data corrected by DexScreener for wopill
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,558 - chart_analyzer - INFO - Using cached price history for CP3wKJeEDB2ho2h6D3ZKbt4xAJCyADAYFPfV1p6apump
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,558 - chart_analyzer - INFO - 🔍 Starting chart analysis for CP3wKJeEDB2ho2h6D3ZKbt4xAJCyADAYFPfV1p6apump
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,557 - __main__ - INFO - 📈 Analyzing chart trends for wopill
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,559 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, death stage, score=-2
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,559 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,559 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=-0.000016, peak_distance=81.3%, h1_change=-0.0%, entry_signal=NEUTRAL
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,559 - chart_analyzer - INFO - 📊 Trend Score: -2 (direction=neutral, stage=death)
+2025-11-15 10:02:03.55
+602a0941
+User
+2025-11-15 09:02:03,559 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: wopill blocked - Token crashed 81.3% from peak
+2025-11-15 10:02:03.56
+602a0941
+User
+2025-11-15 09:02:03,562 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-11-15 10:02:03.56
+602a0941
+User
+2025-11-15 09:02:03,562 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-11-15 10:02:03.56
+602a0941
+User
+2025-11-15 09:02:03,562 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-11-15 10:02:03.56
+602a0941
+User
+2025-11-15 09:02:03,562 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-11-15 10:02:03.56
+602a0941
+User
+2025-11-15 09:02:03,562 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+2025-11-15 10:02:03.56
+602a0941
+User
+2025-11-15 09:02:03,562 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+
+2025-11-15 10:02:03.56
+602a0941
+User
+2025-11-15 09:02:03,562 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-11-15 10:02:03.56
+602a0941
+User
+2025-11-15 09:02:03,562 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-11-15 10:02:03.56
+602a0941
+User
+2025-11-15 09:02:03,563 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
+
+Collapse
+
+Wrap
+
+Co

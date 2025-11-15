@@ -142,9 +142,9 @@ class SocialVerifier:
             # FLEXIBLE 1-OUT-OF-3 VERIFICATION SYSTEM (USER REQUESTED)
             if self.criteria["quality_filter_enabled"]:
                 # Define the three key metrics with USER-LOWERED thresholds
-                tweets_threshold = mention_count >= 10  # USER: Lowered from 15 to 10
-                users_threshold = unique_users >= 5     # USER: Lowered from 8 to 5
-                engagement_threshold = avg_engagement >= 300  # Keep at 300
+                tweets_threshold = mention_count >= 1   # LOWERED: 10→1 for new pump.fun tokens
+                users_threshold = unique_users >= 1     # LOWERED: 5→1 for new pump.fun tokens
+                engagement_threshold = avg_engagement >= 100  # LOWERED: 300→100 for emerging tokens
                 
                 # Count how many metrics pass
                 metrics_passed = sum([tweets_threshold, users_threshold, engagement_threshold])
@@ -182,9 +182,9 @@ class SocialVerifier:
                 
                 # Enhanced logging for transparency
                 logger.info(f"📊 METRIC ANALYSIS for {token_name}:")
-                logger.info(f"  Tweets ≥10: {mention_count} {'✅' if tweets_threshold else '❌'}")
-                logger.info(f"  Users ≥5: {unique_users} {'✅' if users_threshold else '❌'}")
-                logger.info(f"  Avg Engagement ≥300: {avg_engagement:.1f} {'✅' if engagement_threshold else '❌'}")
+                logger.info(f"  Tweets ≥1: {mention_count} {'✅' if tweets_threshold else '❌'}")
+                logger.info(f"  Users ≥1: {unique_users} {'✅' if users_threshold else '❌'}")
+                logger.info(f"  Avg Engagement ≥100: {avg_engagement:.1f} {'✅' if engagement_threshold else '❌'}")
                 logger.info(f"  Metrics Passed: {metrics_passed}/3")
                 logger.info(f"  Social Score: {social_score}/100")
                 logger.info(f"  Verified Boost: {verified_boost}")
@@ -192,8 +192,8 @@ class SocialVerifier:
             else:
                 # Fallback to simplified scoring
                 is_viable = (
-                    social_score >= 50 or
-                    (mention_count >= 10 and unique_users >= 6)
+                    social_score >= 10 or  # LOWERED: 50→10 for new tokens
+                    (mention_count >= 1 and unique_users >= 1)  # LOWERED: 10/6→1/1 for new tokens
                 )
             
             logger.info(f"🔍 QUALITY-BASED VERIFICATION CRITERIA:")
