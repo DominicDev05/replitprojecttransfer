@@ -274,7 +274,8 @@ class SuperAIEngine:
             final_confidence = max(0, min(100, confidence))
             
             # === DETERMINE SIGNAL TYPE ===
-            if final_confidence >= 60:
+            # 🚨 URGENT FIX: Raised from 60% to 75% to block fallback signals until pattern matching fixed
+            if final_confidence >= 75:
                 signal_type = "BUY"
                 category = self._determine_buy_category(final_confidence, token_data)
                 ai_reasoning = self._generate_buy_reasoning(token_data, final_confidence, confidence_factors)

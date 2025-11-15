@@ -903,8 +903,8 @@ async def main():
                                 final_confidence = token_data.get('ai_confidence', 50)
                                 signal_category = token_data.get('signal_category', 'LEARNING_SIGNAL')
 
-                                # CONFIDENCE VERIFICATION: Block low confidence signals (minimum 50%)
-                                MIN_CONFIDENCE = 50  # Lowered from 60% to allow conviction 10-11 tokens
+                                # CONFIDENCE VERIFICATION: Block low confidence signals (minimum 75%)
+                                MIN_CONFIDENCE = 75  # 🚨 URGENT: Raised to block fallback signals until pattern matching fixed
                                 if final_confidence < MIN_CONFIDENCE:
                                     confidence_reason = f"AI confidence {final_confidence}% below minimum {MIN_CONFIDENCE}%"
                                     logger.error(f"🚨 SIGNAL BLOCKED: {token_name} - {confidence_reason}")

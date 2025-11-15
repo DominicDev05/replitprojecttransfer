@@ -1233,7 +1233,7 @@ class TelegramSignalService:
         
         # 🚨 CRITICAL CONFIDENCE BYPASS PROTECTION 🚨
         # Validate confidence even in unified sender to prevent bypasses
-        MIN_CONFIDENCE = 60
+        MIN_CONFIDENCE = 75  # 🚨 URGENT: Raised to block fallback signals until pattern matching fixed
         final_confidence = token_data.get('ai_confidence', 50)
         
         if final_confidence < MIN_CONFIDENCE:
