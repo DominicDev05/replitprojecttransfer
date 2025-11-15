@@ -49,15 +49,16 @@ class SocialVerifier:
         
         logger.info(f"🔑 TweetScout API Key loaded: {'✅ Found' if self.api_key else '❌ Missing'}")
         
-        # Quality-based social verification criteria (updated from performance analysis)
+        # TIERED social verification criteria for pump.fun tokens (Architect-optimized for 30-40% rejection)
         self.criteria = {
             "quality_filter_enabled": True,
-            "min_tweet_count": 50,         # Increased significantly for quality
+            # These are logged for visibility but NOT enforced (2-out-of-3 system is used instead)
+            "min_tweet_count": 3,          # Lowered from 50 for pump.fun reality
             "min_engagement_score": 70,    # Keep high engagement requirement
             "max_negative_sentiment": 40,  # Maximum negative sentiment %
-            "min_unique_users": 15,        # Increased for genuine community
+            "min_unique_users": 2,         # Lowered from 15 for pump.fun reality
             "min_crypto_relevance": 80,    # Require 80%+ crypto-related tweets
-            "min_avg_engagement": 600      # Doubled minimum average engagement
+            "min_avg_engagement": 120      # Lowered from 600 for pump.fun reality
         }
         
         logger.info("Social Verifier initialized with TweetScout API")
@@ -94,19 +95,32 @@ class SocialVerifier:
             if not isinstance(market_cap, (int, float)):
                 market_cap = 0
             
-            # DYNAMIC SOCIAL THRESHOLDS BASED ON MARKET CAP
-            if market_cap < 300000:  # Under $300K
-                required_score = 40
-                threshold_type = "Small Cap (<$300K)"
-            elif market_cap < 1000000:  # $300K - $1M
-                required_score = 50
-                threshold_type = "Mid Cap ($300K-$1M)"
-            elif market_cap < 5000000:  # $1M - $5M
-                required_score = 50
-                threshold_type = "Large Cap ($1M-$5M)"
-            else:  # $5M+
-                required_score = 50
-                threshold_type = "Mega Cap (>$5M)"
+            # Get token age for tier calculation
+            token_age_hours = token_data.get("age_hours", 24)  # Default to 24h if not available
+            
+            # TIERED THRESHOLDS: Market cap AND age determine strictness (Architect-optimized)
+            # Goal: 30-40% social rejection rate instead of 93%
+            # CRITICAL: Check age FIRST before market cap to ensure mature tokens get strict thresholds
+            if token_age_hours >= 24:  # Mature tokens (regardless of market cap)
+                min_tweets, min_users, min_engagement = 10, 6, 300
+                required_score = 55  # Strict thresholds for established tokens
+                threshold_type = "Mature Token (≥24h)"
+            elif market_cap >= 750000:  # Large-cap
+                min_tweets, min_users, min_engagement = 10, 6, 300
+                required_score = 55
+                threshold_type = "Large-Cap (≥$750K)"
+            elif market_cap < 150000 and token_age_hours < 12:  # Micro-cap + very new
+                min_tweets, min_users, min_engagement = 3, 2, 120
+                required_score = 30  # Lowest bar for very new micro-caps
+                threshold_type = "Micro-Cap Fresh (<$150K, <12h)"
+            elif market_cap < 750000:  # Mid-cap (young tokens only, since ≥24h already handled)
+                min_tweets, min_users, min_engagement = 6, 4, 200
+                required_score = 45
+                threshold_type = "Mid-Cap ($150K-$750K, <24h)"
+            else:  # Fallback
+                min_tweets, min_users, min_engagement = 6, 4, 200
+                required_score = 45
+                threshold_type = "Standard"
             
             logger.info(f"🐦 Analyzing social activity for {token_name} ({token_symbol})")
             logger.info(f"💰 Market Cap: ${market_cap:,.2f} → {threshold_type} → Score needed: {required_score}")
@@ -139,12 +153,12 @@ class SocialVerifier:
             # Get average engagement for stricter filtering
             avg_engagement = social_metrics.get("engagement_24h", 0) / max(mention_count, 1)
             
-            # FLEXIBLE 2-OUT-OF-3 VERIFICATION SYSTEM (QUALITY BALANCED)
+            # TIERED 2-OUT-OF-3 VERIFICATION SYSTEM (Architect-optimized for pump.fun)
             if self.criteria["quality_filter_enabled"]:
-                # Define the three key metrics with BALANCED thresholds for pump.fun tokens
-                tweets_threshold = mention_count >= 3   # Minimum viable social presence
-                users_threshold = unique_users >= 2     # At least 2 unique engaged users
-                engagement_threshold = avg_engagement >= 150  # Moderate engagement floor
+                # Define the three key metrics with TIERED thresholds based on market cap/age
+                tweets_threshold = mention_count >= min_tweets
+                users_threshold = unique_users >= min_users
+                engagement_threshold = avg_engagement >= min_engagement
                 
                 # Count how many metrics pass (NOW REQUIRES 2 out of 3)
                 metrics_passed = sum([tweets_threshold, users_threshold, engagement_threshold])
@@ -186,14 +200,14 @@ class SocialVerifier:
                     social_score = original_social_score + verified_boost
                     logger.info(f"❌ FAILED VERIFICATION for {token_name} (Only {metrics_passed}/3 metrics passed - need 2/3, TweetScout: {original_social_score})")
                 
-                # Enhanced logging for transparency
-                logger.info(f"📊 METRIC ANALYSIS for {token_name}:")
-                logger.info(f"  Tweets ≥3: {mention_count} {'✅' if tweets_threshold else '❌'}")
-                logger.info(f"  Users ≥2: {unique_users} {'✅' if users_threshold else '❌'}")
-                logger.info(f"  Avg Engagement ≥150: {avg_engagement:.1f} {'✅' if engagement_threshold else '❌'}")
-                logger.info(f"  Metrics Passed: {metrics_passed}/3")
+                # Enhanced logging for transparency (shows TIERED thresholds)
+                logger.info(f"📊 METRIC ANALYSIS for {token_name} ({threshold_type}):")
+                logger.info(f"  Tweets ≥{min_tweets}: {mention_count} {'✅' if tweets_threshold else '❌'}")
+                logger.info(f"  Users ≥{min_users}: {unique_users} {'✅' if users_threshold else '❌'}")
+                logger.info(f"  Avg Engagement ≥{min_engagement}: {avg_engagement:.1f} {'✅' if engagement_threshold else '❌'}")
+                logger.info(f"  Metrics Passed: {metrics_passed}/3 (need 2/3)")
                 logger.info(f"  TweetScout Score: {original_social_score}/100")
-                logger.info(f"  Required Score: {required_score}/100")
+                logger.info(f"  Required Score: {required_score}/100 ({threshold_type})")
                 logger.info(f"  Verified Boost: {verified_boost}")
                 
             else:

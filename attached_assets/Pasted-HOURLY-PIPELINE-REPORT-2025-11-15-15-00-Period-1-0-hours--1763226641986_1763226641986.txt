@@ -1,0 +1,160 @@
+HOURLY PIPELINE REPORT
+⏰ 2025-11-15 15:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 413 tokens
+    ↓
+✅ Passed Volume: 69 tokens
+    ↓
+🔒 Passed Security: 42 tokens
+    ↓
+🐦 Passed Social: 5 tokens
+    ↓
+🤖 AI Analyzed: 5 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 15:00 Berlin
+
+⏱️ NEXT REPORT: 16:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-15 16:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 263 tokens
+    ↓
+✅ Passed Volume: 21 tokens
+    ↓
+🔒 Passed Security: 15 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 16:00 Berlin
+
+⏱️ NEXT REPORT: 17:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-15 17:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 220 tokens
+    ↓
+✅ Passed Volume: 16 tokens
+    ↓
+🔒 Passed Security: 11 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 17:00 Berlin
+
+⏱️ NEXT REPORT: 18:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-15 18:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 259 tokens
+    ↓
+✅ Passed Volume: 20 tokens
+    ↓
+🔒 Passed Security: 18 tokens
+    ↓
+🐦 Passed Social: 1 tokens
+    ↓
+🤖 AI Analyzed: 1 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 18:00 Berlin
+
+⏱️ NEXT REPORT: 19:00:00
+

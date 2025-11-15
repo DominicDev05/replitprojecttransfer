@@ -1,0 +1,145 @@
+2025-11-15 21:26:12.17
+439b7a2a
+User
+2025-11-15 13:26:12,176 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+
+2025-11-15 21:26:20.93
+439b7a2a
+User
+2025-11-15 13:26:20,930 - __main__ - CRITICAL - ❌ FATAL: Error type: ProgrammingError
+2025-11-15 21:26:20.93
+439b7a2a
+User
+2025-11-15 13:26:20,929 - __main__ - CRITICAL - ❌ FATAL: Cannot create database schema: (psycopg2.errors.DuplicateTable) relation "idx_rejection_timestamp" already exists
+2025-11-15 21:26:20.94
+439b7a2a
+User
+2025-11-15 13:26:20,942 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 21:26:29.32
+439b7a2a
+User
+2025-11-15 13:26:29,327 - __main__ - CRITICAL - ❌ FATAL: Cannot create database schema: (psycopg2.errors.DuplicateTable) relation "idx_rejection_timestamp" already exists
+2025-11-15 21:26:29.32
+439b7a2a
+User
+2025-11-15 13:26:29,327 - __main__ - CRITICAL - ❌ FATAL: Error type: ProgrammingError
+2025-11-15 21:26:29.34
+439b7a2a
+User
+2025-11-15 13:26:29,341 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 21:26:37.54
+439b7a2a
+User
+2025-11-15 13:26:37,540 - __main__ - CRITICAL - ❌ FATAL: Cannot create database schema: (psycopg2.errors.DuplicateTable) relation "idx_rejection_timestamp" already exists
+2025-11-15 21:26:37.54
+439b7a2a
+User
+2025-11-15 13:26:37,540 - __main__ - CRITICAL - ❌ FATAL: Error type: ProgrammingError
+2025-11-15 21:26:37.55
+439b7a2a
+User
+2025-11-15 13:26:37,550 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 21:26:46.14
+439b7a2a
+User
+2025-11-15 13:26:46,142 - __main__ - CRITICAL - ❌ FATAL: Cannot create database schema: (psycopg2.errors.DuplicateTable) relation "idx_rejection_timestamp" already exists
+2025-11-15 21:26:46.14
+439b7a2a
+User
+2025-11-15 13:26:46,142 - __main__ - CRITICAL - ❌ FATAL: Error type: ProgrammingError
+2025-11-15 21:26:46.15
+439b7a2a
+User
+2025-11-15 13:26:46,155 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 21:26:55.93
+439b7a2a
+User
+2025-11-15 13:26:55,935 - __main__ - CRITICAL - ❌ FATAL: Cannot create database schema: (psycopg2.errors.DuplicateTable) relation "idx_rejection_timestamp" already exists
+2025-11-15 21:26:55.93
+439b7a2a
+User
+2025-11-15 13:26:55,935 - __main__ - CRITICAL - ❌ FATAL: Error type: ProgrammingError
+2025-11-15 21:26:55.95
+439b7a2a
+User
+2025-11-15 13:26:55,952 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 21:27:05.73
+439b7a2a
+User
+2025-11-15 13:27:05,733 - __main__ - CRITICAL - ❌ FATAL: Error type: ProgrammingError
+2025-11-15 21:27:05.73
+439b7a2a
+User
+2025-11-15 13:27:05,733 - __main__ - CRITICAL - ❌ FATAL: Cannot create database schema: (psycopg2.errors.DuplicateTable) relation "idx_rejection_timestamp" already exists
+2025-11-15 21:27:05.74
+439b7a2a
+User
+2025-11-15 13:27:05,748 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 21:27:16.16
+439b7a2a
+User
+2025-11-15 13:27:16,168 - __main__ - CRITICAL - ❌ FATAL: Cannot create database schema: (psycopg2.errors.DuplicateTable) relation "idx_rejection_timestamp" already exists
+2025-11-15 21:27:16.16
+439b7a2a
+User
+2025-11-15 13:27:16,168 - __main__ - CRITICAL - ❌ FATAL: Error type: ProgrammingError
+2025-11-15 21:27:16.18
+439b7a2a
+User
+2025-11-15 13:27:16,181 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 21:27:28.79
+439b7a2a
+User
+2025-11-15 13:27:28,797 - __main__ - CRITICAL - ❌ FATAL: Error type: ProgrammingError
+2025-11-15 21:27:28.79
+439b7a2a
+User
+2025-11-15 13:27:28,796 - __main__ - CRITICAL - ❌ FATAL: Cannot create database schema: (psycopg2.errors.DuplicateTable) relation "idx_rejection_timestamp" already exists
+2025-11-15 21:27:28.81
+439b7a2a
+User
+2025-11-15 13:27:28,811 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 21:27:39.15
+439b7a2a
+User
+2025-11-15 13:27:39,154 - __main__ - CRITICAL - ❌ FATAL: Error type: ProgrammingError
+2025-11-15 21:27:39.15
+439b7a2a
+User
+2025-11-15 13:27:39,154 - __main__ - CRITICAL - ❌ FATAL: Cannot create database schema: (psycopg2.errors.DuplicateTable) relation "idx_rejection_timestamp" already exists
+2025-11-15 21:27:39.16
+439b7a2a
+User
+2025-11-15 13:27:39,167 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 21:28:46.68
+439b7a2a
+User
+2025-11-15 13:28:46,686 - __main__ - CRITICAL - ❌ FATAL: Error type: ProgrammingError
+2025-11-15 21:28:46.68
+439b7a2a
+User
+2025-11-15 13:28:46,686 - __main__ - CRITICAL - ❌ FATAL: Cannot create database schema: (psycopg2.errors.DuplicateTable) relation "idx_rejection_timestamp" already exists
+2025-11-15 21:28:46.69
+439b7a2a
+User
+2025-11-15 13:28:46,699 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 21:28:54.61
+439b7a2a
+User
+2025-11-15 13:28:54,611 - __main__ - CRITICAL - ❌ FATAL: Error type: ProgrammingError
+2025-11-15 21:28:54.61
+439b7a2a
+User
+2025-11-15 13:28:54,610 - __main__ - CRITICAL - ❌ FATAL: Cannot create database schema: (psycopg2.errors.DuplicateTable) relation "idx_rejection_timestamp" already exists
+2025-11-15 21:28:54.62
+439b7a2a
+User
+2025-11-15 13:28:54,626 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 21:29:02.82
+439b7a2a
+User
+2025-11-15 13:29:02,825 - __main__ - CRITICAL - ❌ FATAL: Cannot create database schema: (psycopg2.errors.DuplicateTable) relation "idx_rejection_timestamp" already exists
+2025-11-15 21:29:02.82
+439b7a2a
+User
+2025-11-15 13:29:02,825 - __main__ - CRITICAL - ❌ FATAL: Error type: ProgrammingError
