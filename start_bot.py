@@ -166,7 +166,7 @@ async def main():
             MonitoringSession, SignalHistory, DiscoveredToken,
             TokenRejection, ExitSignal, PositionContext, HourlyStatistics,
             TelegramAuditLog, ProductionLog, TokenPerformance,
-            EntryChartPatterns, ExitChartPatterns
+            EntryChartPatterns, ExitChartPatterns, AIRejection
         )
         logger.info("✅ All database models imported")
         
@@ -732,6 +732,16 @@ async def main():
                                 if signal_type_decision == "REJECT":
                                     logger.warning(f"❌ SUPER AI REJECTED: {token_name} - {ai_reasoning}")
                                     rejection_tracker.log_rejection(token_data, "SUPER_AI_REJECT", ai_reasoning)
+                                    
+                                    # 🚫 AI REJECTION LEARNING: Log to database for mistake review
+                                    from ai_rejection_logger import log_ai_rejection
+                                    log_ai_rejection(
+                                        token_data=token_data,
+                                        rejection_category="TOO_RISKY",
+                                        rejection_reason=ai_reasoning,
+                                        ai_confidence=final_confidence,
+                                        ai_conviction=0  # No conviction score for rejected tokens
+                                    )
                                     continue
 
                                 elif signal_type_decision == "LEARNING":
@@ -854,6 +864,16 @@ async def main():
                                     confidence_reason = f"AI confidence {final_confidence}% below minimum {MIN_CONFIDENCE}%"
                                     logger.error(f"🚨 SIGNAL BLOCKED: {token_name} - {confidence_reason}")
                                     rejection_tracker.log_rejection(token_data, "LOW_CONFIDENCE", confidence_reason)
+                                    
+                                    # 🚫 AI REJECTION LEARNING: Log to database for mistake review
+                                    from ai_rejection_logger import log_ai_rejection
+                                    log_ai_rejection(
+                                        token_data=token_data,
+                                        rejection_category="LOW_CONFIDENCE",
+                                        rejection_reason=f"{confidence_reason}. {ai_reasoning}",
+                                        ai_confidence=final_confidence,
+                                        ai_conviction=conviction_score if conviction_score >= 0 else 0
+                                    )
                                     continue
                                 else:
                                     confidence_reason = f"AI confidence {final_confidence}% meets minimum {MIN_CONFIDENCE}%"
