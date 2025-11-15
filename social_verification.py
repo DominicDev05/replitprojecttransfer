@@ -132,7 +132,7 @@ class SocialVerifier:
                     }
             
             # Use the social score calculated in _analyze_tweets (no re-calculation)
-            social_score = social_metrics.get("total_social_score", 0)
+            original_social_score = social_metrics.get("total_social_score", 0)
             mention_count = social_metrics.get("mention_count_24h", 0)
             unique_users = social_metrics.get("unique_users", 0)
             
@@ -156,34 +156,35 @@ class SocialVerifier:
                 
                 # PASS CONDITIONS: 2 out of 3 metrics AND meets market-cap score requirement
                 if metrics_passed >= 2:
-                    # Calculate score based on performance level
-                    if metrics_passed == 3:
-                        social_score = 85 + verified_boost  # All 3 metrics passed
-                        tier_name = "TIER 1 (3/3 metrics)"
-                    elif metrics_passed == 2:
-                        social_score = 70 + verified_boost  # 2 out of 3 metrics passed
-                        tier_name = "TIER 2 (2/3 metrics)"
-                    else:
-                        social_score = 55 + verified_boost  # 1 out of 3 metrics passed
-                        tier_name = "TIER 3 (1/3 metrics)"
-                    
-                    # MARKET CAP GATING: Ensure social score meets minimum for market cap tier
-                    if social_score >= required_score:
+                    # MARKET CAP GATING: Check ORIGINAL TweetScout score against market cap requirement
+                    if original_social_score + verified_boost >= required_score:
                         is_viable = True
-                        logger.info(f"✅ {tier_name} PASSED for {token_name} (Score: {social_score} ≥ Required: {required_score})")
+                        # Calculate display score based on performance level
+                        if metrics_passed == 3:
+                            social_score = 85 + verified_boost  # All 3 metrics passed
+                            tier_name = "TIER 1 (3/3 metrics)"
+                        elif metrics_passed == 2:
+                            social_score = 70 + verified_boost  # 2 out of 3 metrics passed
+                            tier_name = "TIER 2 (2/3 metrics)"
+                        else:
+                            social_score = 55 + verified_boost  # 1 out of 3 metrics passed
+                            tier_name = "TIER 3 (1/3 metrics)"
+                        logger.info(f"✅ {tier_name} PASSED for {token_name} (TweetScout: {original_social_score} ≥ Required: {required_score})")
                     else:
                         is_viable = False
-                        logger.info(f"❌ FAILED MARKET CAP GATE for {token_name} ({tier_name} Score: {social_score} < Required: {required_score})")
+                        social_score = original_social_score + verified_boost
+                        logger.info(f"❌ FAILED MARKET CAP GATE for {token_name} (TweetScout: {original_social_score} < Required: {required_score})")
                 
-                # CONVICTION SCORE OVERRIDE: Pass if social score ≥60 AND at least 1 metric passes
-                elif social_score >= 60 and metrics_passed >= 1:
+                # CONVICTION SCORE OVERRIDE: Pass if TweetScout score ≥60 AND at least 1 metric passes
+                elif original_social_score >= 60 and metrics_passed >= 1:
                     is_viable = True
-                    social_score = social_score + verified_boost
-                    logger.info(f"✅ CONVICTION OVERRIDE for {token_name} (Score: {social_score}/100, {metrics_passed}/3 metrics)")
+                    social_score = original_social_score + verified_boost
+                    logger.info(f"✅ CONVICTION OVERRIDE for {token_name} (TweetScout: {original_social_score}/100, {metrics_passed}/3 metrics)")
                 
                 else:
                     is_viable = False
-                    logger.info(f"❌ FAILED VERIFICATION for {token_name} (Only {metrics_passed}/3 metrics passed - need 2/3, Score: {social_score})")
+                    social_score = original_social_score + verified_boost
+                    logger.info(f"❌ FAILED VERIFICATION for {token_name} (Only {metrics_passed}/3 metrics passed - need 2/3, TweetScout: {original_social_score})")
                 
                 # Enhanced logging for transparency
                 logger.info(f"📊 METRIC ANALYSIS for {token_name}:")
@@ -191,13 +192,15 @@ class SocialVerifier:
                 logger.info(f"  Users ≥2: {unique_users} {'✅' if users_threshold else '❌'}")
                 logger.info(f"  Avg Engagement ≥150: {avg_engagement:.1f} {'✅' if engagement_threshold else '❌'}")
                 logger.info(f"  Metrics Passed: {metrics_passed}/3")
-                logger.info(f"  Social Score: {social_score}/100")
+                logger.info(f"  TweetScout Score: {original_social_score}/100")
+                logger.info(f"  Required Score: {required_score}/100")
                 logger.info(f"  Verified Boost: {verified_boost}")
                 
             else:
-                # Fallback to simplified scoring
+                # Fallback to simplified scoring using ORIGINAL TweetScout score
+                social_score = original_social_score + verified_boost
                 is_viable = (
-                    social_score >= 20 or  # BALANCED: 50→20 for new tokens
+                    original_social_score >= 20 or  # BALANCED: 50→20 for new tokens
                     (mention_count >= 3 and unique_users >= 2)  # BALANCED: 10/6→3/2 for new tokens
                 )
             
