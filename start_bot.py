@@ -195,9 +195,54 @@ async def main():
         logger.info("💾 [DATABASE STARTUP] Connection test PASSED ✅")
         
         # Create/verify schema - THIS WILL NOW CREATE monitoring_sessions TABLE!
-        db.create_all()
-        logger.info("✅ Database schema verified/created - all tables ready")
-        logger.info("🔥 CRITICAL: monitoring_sessions table created - exit AI can now work!")
+        from psycopg2 import errors as pg_errors
+        from sqlalchemy import exc, text
+        
+        schema_creation_success = False
+        try:
+            # First attempt: create all schema objects
+            db.create_all()
+            schema_creation_success = True
+            logger.info("✅ Database schema verified/created - all tables ready")
+            logger.info("🔥 CRITICAL: monitoring_sessions table created - exit AI can now work!")
+        except exc.ProgrammingError as create_error:
+            # Handle duplicate index errors (common in production with existing schemas)
+            if isinstance(create_error.orig, (pg_errors.DuplicateTable, pg_errors.DuplicateObject)):
+                logger.warning(f"⚠️ Duplicate database object detected (expected in production)")
+                
+                # Drop the specific duplicate index and retry
+                error_str = str(create_error.orig)
+                if 'idx_rejection_timestamp' in error_str:
+                    logger.info("🔧 Attempting to recreate idx_rejection_timestamp safely...")
+                    try:
+                        db.session.execute(text("DROP INDEX IF EXISTS idx_rejection_timestamp CASCADE"))
+                        db.session.commit()
+                        logger.info("✅ Dropped existing index, retrying schema creation...")
+                        
+                        # Retry full schema creation
+                        db.create_all()
+                        schema_creation_success = True
+                        logger.info("✅ Database schema successfully created after index cleanup")
+                    except Exception as retry_error:
+                        logger.warning(f"⚠️ Index cleanup failed: {retry_error}")
+                        # Continue to fallback verification
+                
+                if not schema_creation_success:
+                    logger.warning("⚠️ Using fallback: verifying schema completeness...")
+                    # Fallback: verify all tables exist (indexes may be incomplete)
+                    inspector = db.inspect(db.engine)
+                    existing_tables = set(inspector.get_table_names())
+                    expected_tables = {table.name for table in db.metadata.sorted_tables}
+                    
+                    missing = expected_tables - existing_tables
+                    if missing:
+                        logger.critical(f"❌ FATAL: Tables missing: {missing}")
+                        raise RuntimeError(f"Incomplete schema - missing tables: {missing}")
+                    
+                    logger.info(f"✅ All {len(existing_tables)} tables exist (indexes may need manual migration)")
+            else:
+                # Re-raise non-duplicate errors
+                raise
         
         # 🔥 ENHANCED LOGGING: Verify critical tables exist
         inspector = db.inspect(db.engine)
