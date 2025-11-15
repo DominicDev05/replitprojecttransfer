@@ -31,12 +31,13 @@ Focus: Minimize rugs and major losses through data-driven optimization.
   - **Social Verification (2-out-of-3 system):** Tweets 10→3, Users 5→2, Engagement 300→150, Fallback score 50→20.
   - **AI Confidence Gate:** MIN_CONFIDENCE 60%→50%.
   - Rationale: Old thresholds were blocking too many quality pump.fun tokens. New thresholds require 2 out of 3 metrics (tweets ≥3, users ≥2, engagement ≥150) OR social_score ≥60 OR fallback (score ≥20 OR 3 mentions + 2 users).
-- **NOVEMBER 2025 BUG FIXES - 5 CRITICAL PRODUCTION ISSUES RESOLVED:**
+- **NOVEMBER 2025 BUG FIXES - 6 CRITICAL PRODUCTION ISSUES RESOLVED:**
   - **Bug #1 - False Rug-Pull Alerts:** Fixed ai_exit_decision_engine.py using velocity-based heuristics instead of actual liquidity tracking. Now requires >60% LP removal to trigger rug alert. Eliminated false positives from API errors or normal volatility.
   - **Bug #2 - Missing exit_type Data Corruption:** Added two-layer protection: (1) Read-time defensive defaults in exit_strategy_ai_learning.py infer exit_type from ROI if missing, (2) Write-time validation in unified_sender.py raises ValueError if exit_type is empty. Prevents database constraint violations and AI learning data corruption.
   - **Bug #3 - TokenMonitoringManager AttributeError:** Fixed self.manager.* references in _send_sell_signal (token_monitoring_manager.py lines 1841, 1852) to use self.monitors and self.state_manager directly. Eliminated crashes during exit signal generation.
   - **Bug #4 - Peak-Entry/Blow-off Top Detection:** Added overextension check to ChartAnalyzer.should_block_signal - blocks tokens with entry_signal=='AVOID_OVEREXTENDED' or >=4 overextension markers. Prevents entry at vertical parabolic tops (addresses joffrey epstoon $160K→$29K -80% scenario).
   - **Bug #5 - FATAL Startup Crash Loop (idx_rejection_timestamp):** Fixed production database schema conflict causing repeated FATAL crashes. Bot now drops duplicate idx_rejection_timestamp index and retries full schema creation. Eliminates crash loop while ensuring all tables/indexes get created. Uses PostgreSQL-specific error handling with fallback verification.
+  - **Bug #6 - SuperAI Pattern Matching Failure → Fallback Mode Disaster:** Discovered SuperAIEngine stuck in fallback mode assigning identical scores (65% confidence, 85 social) to all tokens. Root cause: buy_outcomes.json has 276 historical records but _find_similar_patterns() expects rich data fields (age, tweets, liquidity ratios) that are missing from loaded records. Pattern matching returns 0 matches → fallback activates → 100% of signals get same scores. URGENT FIX: Raised confidence threshold from 60% to 75% in super_ai_engine.py, start_bot.py, and unified_sender.py to block fallback signals until pattern matching is repaired by migrating to token_performance table with complete feature data.
 
 ## System Architecture
 
