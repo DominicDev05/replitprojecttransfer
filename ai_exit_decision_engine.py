@@ -557,6 +557,10 @@ class AIExitDecisionEngine:
                     tracking_state=tracking_state
                 )
             
+            # 🔥 CRITICAL LOGGING: Final exit decision before return (audit trail)
+            logger.info(f"🎯 [FINAL EXIT DECISION] {token_data.get('name', 'Unknown')} → ACTION: {decision.action_type.upper()}, EXIT %: {decision.percent_to_exit:.0f}%, CONFIDENCE: {decision.confidence:.2f}")
+            logger.info(f"💬 [EXIT REASONING] {decision.reasoning[:200]}...")
+            
             return decision
             
         except Exception as e:
