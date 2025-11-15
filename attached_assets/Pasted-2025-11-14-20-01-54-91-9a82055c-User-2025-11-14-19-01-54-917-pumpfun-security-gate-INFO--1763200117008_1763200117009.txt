@@ -1,0 +1,132 @@
+2025-11-14 20:01:54.91
+9a82055c
+User
+2025-11-14 19:01:54,917 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CUc1tBi1...
+2025-11-14 20:08:03.17
+9a82055c
+User
+2025-11-14 19:08:03,175 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CUc1tBi1...
+2025-11-14 20:14:12.66
+9a82055c
+User
+2025-11-14 19:14:12,660 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 9GuqvJbd...
+2025-11-14 20:17:19.48
+9a82055c
+User
+2025-11-14 19:17:19,482 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CUc1tBi1...
+2025-11-14 20:24:25.00
+a7448526
+User
+2025-11-14 19:24:25,004 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CUc1tBi1...
+2025-11-14 20:31:30.51
+a7448526
+User
+2025-11-14 19:31:30,517 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 9GuqvJbd...
+2025-11-14 20:37:57.37
+a7448526
+User
+2025-11-14 19:37:57,375 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CUc1tBi1...
+2025-11-14 20:44:20.66
+a7448526
+User
+2025-11-14 19:44:20,669 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 2NresLVv...
+2025-11-14 21:02:13.19
+662f1ebc
+User
+2025-11-14 20:02:13,192 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 2NresLVv...
+2025-11-14 21:28:28.24
+602a0941
+User
+2025-11-14 20:28:28,245 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying J84rwAuo...
+2025-11-14 21:31:39.12
+602a0941
+User
+2025-11-14 20:31:39,121 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying J84rwAuo...
+2025-11-14 21:34:43.29
+602a0941
+User
+2025-11-14 20:34:43,294 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying J84rwAuo...
+2025-11-14 21:37:50.41
+602a0941
+User
+2025-11-14 20:37:50,416 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying J84rwAuo...
+2025-11-14 21:47:15.86
+602a0941
+User
+2025-11-14 20:47:15,863 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CAurDj4T...
+2025-11-14 22:08:58.46
+602a0941
+User
+2025-11-14 21:08:58,460 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying GSgszR4r...
+2025-11-14 22:33:44.21
+602a0941
+User
+2025-11-14 21:33:44,214 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying J84rwAuo...
+2025-11-14 22:45:58.50
+602a0941
+User
+2025-11-14 21:45:58,503 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 22CNpFDs...
+2025-11-14 23:32:48.32
+602a0941
+User
+2025-11-14 22:32:48,320 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying B15qLoUq...
+2025-11-14 23:42:08.45
+602a0941
+User
+2025-11-14 22:42:08,455 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying EhRB3AwM...
+2025-11-14 23:57:34.02
+602a0941
+User
+2025-11-14 22:57:34,022 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 4bY7N2hP...
+2025-11-15 00:50:08.42
+602a0941
+User
+2025-11-14 23:50:08,422 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 7aXR7tHh...
+2025-11-15 01:24:23.44
+602a0941
+User
+2025-11-15 00:24:23,445 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 7aXR7tHh...
+2025-11-15 01:30:34.12
+602a0941
+User
+2025-11-15 00:30:34,128 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 7aXR7tHh...
+2025-11-15 01:33:41.55
+602a0941
+User
+2025-11-15 00:33:41,550 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 7aXR7tHh...
+2025-11-15 01:42:58.75
+602a0941
+User
+2025-11-15 00:42:58,759 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 6Vik7Zf4...
+2025-11-15 01:52:24.83
+602a0941
+User
+2025-11-15 00:52:24,829 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 6Vik7Zf4...
+2025-11-15 01:55:31.56
+602a0941
+User
+2025-11-15 00:55:31,567 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 6Vik7Zf4...
+2025-11-15 02:01:48.36
+602a0941
+User
+2025-11-15 01:01:48,364 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 6Vik7Zf4...
+2025-11-15 02:05:08.02
+602a0941
+User
+2025-11-15 01:05:08,027 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 6Vik7Zf4...
+2025-11-15 02:11:26.03
+602a0941
+User
+2025-11-15 01:11:26,031 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 6Vik7Zf4...
+2025-11-15 02:17:40.53
+602a0941
+User
+2025-11-15 01:17:40,536 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 6Vik7Zf4...
+2025-11-15 02:20:54.79
+602a0941
+User
+2025-11-15 01:20:54,794 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying CkTFDNGU...
+2025-11-15 02:24:00.81
+602a0941
+User
+2025-11-15 01:24:00,815 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 6Vik7Zf4...
