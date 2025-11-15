@@ -1,0 +1,85 @@
+2025-11-15 20:45:45.21
+456405a0
+User
+2025-11-15 12:45:45,210 - monitoring_hooks - INFO - ✅ Monitoring hooks system initialized
+
+2025-11-15 20:45:45.21
+456405a0
+User
+2025-11-15 12:45:45,212 - roi_tracker - INFO - 🎯 Real-Time ROI Tracker initialized
+2025-11-15 20:45:45.21
+456405a0
+User
+2025-11-15 12:45:45,213 - signal_ratio_manager - INFO - 🎯 Signal Ratio Manager initialized - enforcing 80/20 bullish/learning ratio
+2025-11-15 20:45:45.23
+456405a0
+User
+2025-11-15 12:45:45,236 - berlin_hourly_scheduler - INFO - ✅ Berlin Hourly Scheduler initialized with DURABLE PostgreSQL persistence
+2025-11-15 20:45:45.23
+456405a0
+User
+2025-11-15 12:45:45,237 - berlin_hourly_scheduler - INFO - Timezone: Europe/Berlin
+2025-11-15 20:45:45.24
+456405a0
+User
+2025-11-15 12:45:45,243 - __main__ - INFO - 💾 [DATABASE STARTUP] Verifying database connection...
+2025-11-15 20:45:45.24
+456405a0
+User
+2025-11-15 12:45:45,243 - __main__ - INFO - ✅ Flask app context initialized for database operations
+2025-11-15 20:45:45.24
+456405a0
+User
+2025-11-15 12:45:45,243 - __main__ - INFO - ✅ All database models imported
+2025-11-15 20:45:45.30
+456405a0
+User
+2025-11-15 12:45:45,303 - __main__ - INFO - 💾 [DATABASE STARTUP] Connected to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-15 20:45:45.30
+456405a0
+User
+2025-11-15 12:45:45,303 - __main__ - INFO - 💾 [DATABASE STARTUP] Driver: postgresql
+2025-11-15 20:45:45.30
+456405a0
+User
+2025-11-15 12:45:45,303 - __main__ - INFO - 💾 [DATABASE STARTUP] Pool size: >
+2025-11-15 20:45:45.48
+456405a0
+User
+2025-11-15 12:45:45,483 - __main__ - INFO - 💾 [DATABASE STARTUP] Connection test PASSED ✅
+2025-11-15 20:45:46.89
+456405a0
+User
+[SQL: CREATE INDEX idx_rejection_timestamp ON ai_rejections (rejection_timestamp)]
+2025-11-15 20:45:46.89
+456405a0
+User
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-11-15 20:45:46.89
+456405a0
+User
+2025-11-15 12:45:46,892 - __main__ - CRITICAL - ❌ FATAL: Error type: ProgrammingError
+2025-11-15 20:45:46.89
+456405a0
+User
+2025-11-15 12:45:46,892 - __main__ - CRITICAL - ❌ FATAL: Cannot create database schema: (psycopg2.errors.DuplicateTable) relation "idx_rejection_timestamp" already exists
+2025-11-15 20:45:46.90
+456405a0
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+2025-11-15 20:45:46.90
+456405a0
+User
+return bind.execute(self)
+2025-11-15 20:45:46.90
+456405a0
+User
+getattr(metadata, op_name)(bind=engine)
+2025-11-15 20:45:46.90
+456405a0
+User
+Traceback (most recent call last):
+2025-11-15 20:45:46.90
+456405a0
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/sql/schema.py", line 5924, in create_all
