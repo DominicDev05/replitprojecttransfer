@@ -1,0 +1,119 @@
+2025-11-15 20:35:48.96
+4d4b9c85
+User
+2025-11-15 12:35:48,961 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 20:35:56.49
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:35:56.49
+4d4b9c85
+User
+2025-11-15 12:35:56,496 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+
+2025-11-15 20:35:56.49
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:36:04.13
+4d4b9c85
+User
+2025-11-15 12:36:04,133 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 20:36:04.13
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:36:04.13
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:36:11.78
+4d4b9c85
+User
+2025-11-15 12:36:11,781 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 20:36:11.78
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:36:11.78
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:36:21.09
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:36:21.09
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:36:21.09
+4d4b9c85
+User
+2025-11-15 12:36:21,090 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 20:36:31.60
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:36:31.60
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:36:31.60
+4d4b9c85
+User
+2025-11-15 12:36:31,608 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 20:36:41.52
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:36:41.52
+4d4b9c85
+User
+2025-11-15 12:36:41,529 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 20:36:41.52
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:36:52.80
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:36:52.80
+4d4b9c85
+User
+2025-11-15 12:36:52,809 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 20:36:52.80
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:37:01.68
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:37:01.68
+4d4b9c85
+User
+2025-11-15 12:37:01,680 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 20:37:01.68
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:37:01.68
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:37:01.68
+4d4b9c85
+User
+2025-11-15 12:37:01,680 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 20:37:01.68
+4d4b9c85
+User
+Traceback (most recent call last):
+
+Collapse
+
+Wrap
+
+Colors
