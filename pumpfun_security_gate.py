@@ -513,11 +513,11 @@ class HolderConcentrationAnalyzer:
                 details={}
             )
         
-        # Get top holder percentage
-        top_holder_pct = float(holders[0].get('percent', 0)) if len(holders) > 0 else 0.0
+        # Get top holder percentage (DexScreener returns percent as 30.9, not 0.309)
+        top_holder_pct = float(holders[0].get('percent', 0)) / 100.0 if len(holders) > 0 else 0.0
         
-        # Get top 5 combined
-        top5_combined = sum(float(h.get('percent', 0)) for h in holders[:5])
+        # Get top 5 combined (convert EACH percentage to decimal before summing)
+        top5_combined = sum(float(h.get('percent', 0)) / 100.0 for h in holders[:5])
         
         # Check thresholds
         if top_holder_pct > self.max_top_holder_pct:
