@@ -33,3 +33,7 @@ migrate = Migrate(app, db)
 with app.app_context():
     # Import all models to ensure they're registered with SQLAlchemy
     import models  # noqa: F401
+    
+    # Create all database tables
+    db.create_all()
+    print("✅ Database tables created/verified")
