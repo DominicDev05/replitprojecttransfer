@@ -25,54 +25,12 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - TOKEN PERFORMANCE DATABASE BUG FIX: Fixed critical bug where tokens weren't being saved to token_performance table due to logging exceptions and an invalid retry wrapper.
 - SELL SIGNAL PARTIAL EXIT BUG FIX: Fixed SELL signals incorrectly showing partial exit percentages; now forces 100% exits for SELL signals.
 - CRITICAL: SELL SIGNALS NOT SAVING TO TOKEN_PERFORMANCE: Fixed validator logic flaw blocking all SELL signal database writes, ensuring complete exit data for AI learning.
-- CRITICAL CONFIDENCE CALCULATION BUG FIX (Nov 15, 2025): Fixed conviction-to-confidence formula inflating all scores by 25%. Issue: Formula divided conviction by 16.0 instead of 20.0, causing conviction 4 to map to 25% instead of 20%. Found in start_bot.py line 829 and reinforcement_learning_agent.py line 147. Fix: Changed both instances from /16.0 to /20.0 to match the 0-20 conviction scoring system. Result: Confidence scores now accurately reflect conviction levels (conviction 4 = 20%, conviction 10 = 50%, conviction 20 = 100%). Warning: Tokens now need conviction ≥12 to pass the 60% minimum threshold (previously ≥10), resulting in higher quality but potentially fewer signals.
-- CRITICAL HOLDER CONCENTRATION BUG FIX (Nov 15, 2025): Fixed security gate incorrectly blocking tokens at 30-40% holder concentration when threshold is 40%. Issue: DexScreener returns percentages as 30.9 (not 0.309), causing comparison bug (30.9 > 0.40 = TRUE blocks all tokens). Fix: Divide by 100 to convert to decimal (0.309 > 0.40 = FALSE passes correctly). Impact: Unblocks 95% of tokens previously rejected at security stage.
-- THRESHOLD ADJUSTMENTS (Nov 15, 2025): After analyzing 8-hour pipeline data showing 90% social rejection rate and 0 signals sent, adjusted thresholds:
-  - **Social Verification (2-out-of-3 system):** Tweets 10→3, Users 5→2, Engagement 300→150, Fallback score 50→20 (balanced for pump.fun tokens while maintaining quality)
-  - **AI Confidence Gate:** MIN_CONFIDENCE 60%→50% (allows conviction 10-11 tokens to pass, previously required ≥12)
-  - **Rationale:** Architect analysis revealed social verification was blocking 90% of security-cleared tokens (old thresholds designed for established tokens, not 24h-old pump.fun launches), and AI conviction scores (8-11) were all below the 60% threshold post-confidence fix. New thresholds require 2 out of 3 metrics (tweets ≥3, users ≥2, engagement ≥150) OR social_score ≥60 OR fallback (score ≥20 OR 3 mentions + 2 users). These adjustments balance quality filtering with signal generation, targeting 2-5 high-quality signals per day.
-
-## Database Query Reference
-
-### Verifying Exit Signals
-```sql
--- Check if SELL signal was saved to database
-SELECT 
-    token_name,
-    token_symbol,
-    exit_type,
-    exit_roi_pct,
-    ai_exit_reasoning,
-    exit_timestamp,
-    hours_held
-FROM exit_signals 
-WHERE token_address LIKE '<first 8 chars>%'
-ORDER BY exit_timestamp DESC 
-LIMIT 5;
-```
-
-### Verifying Token Performance
-```sql
--- Check token performance data with all exits
-SELECT 
-    token_name,
-    token_symbol,
-    total_roi_pct,
-    max_roi_pct,
-    exit1_type,
-    exit1_roi_pct,
-    exit1_reason,
-    total_time_held_hours
-FROM token_performance 
-WHERE token_address LIKE '<first 8 chars>%'
-ORDER BY entry_timestamp DESC 
-LIMIT 5;
-```
-
-### Buy Signal Learning
-**Note:** Buy signal learning data is stored in JSON file `ai_learning/buy_outcomes.json`, not in the database. To verify learning:
-- Check file contents directly
-- Or use the AI learning CLI if available
+- CRITICAL CONFIDENCE CALCULATION BUG FIX: Fixed conviction-to-confidence formula inflating all scores by 25%. Changed instances from /16.0 to /20.0 to match 0-20 conviction scoring system. Confidence scores now accurately reflect conviction levels.
+- CRITICAL HOLDER CONCENTRATION BUG FIX: Fixed security gate incorrectly blocking tokens at 30-40% holder concentration when threshold is 40%. Issue: DexScreener returns percentages as 30.9 (not 0.309), causing comparison bug. Fix: Divide by 100 to convert to decimal. Unblocks 95% of tokens previously rejected.
+- THRESHOLD ADJUSTMENTS: After analyzing 8-hour pipeline data showing 90% social rejection rate and 0 signals sent, adjusted thresholds:
+  - **Social Verification (2-out-of-3 system):** Tweets 10→3, Users 5→2, Engagement 300→150, Fallback score 50→20.
+  - **AI Confidence Gate:** MIN_CONFIDENCE 60%→50%.
+  - Rationale: Old thresholds were blocking too many quality pump.fun tokens. New thresholds require 2 out of 3 metrics (tweets ≥3, users ≥2, engagement ≥150) OR social_score ≥60 OR fallback (score ≥20 OR 3 mentions + 2 users).
 
 ## System Architecture
 
@@ -87,10 +45,12 @@ The system processes Pump.fun tokens through a multi-stage pipeline involving:
 - **Probabilistic AI Pattern Similarity**: Primary AI for pattern analysis and win rate prediction.
 - **AI Consensus System**: Ensures agreement between Entry AI and Exit AI before signal issuance.
 
+### AI Rejection Learning System
+The bot tracks every token rejected by the AI (`ai_rejections` database table) for review and feedback. Users can mark AI mistakes (e.g., tokens that pumped 100%+) via SQL queries to improve future AI decisions.
+
 ### Backend and Infrastructure
 - **Flask Web Application**: Provides a dashboard and RESTful API.
 - **Event-Driven Processing**: Queue-based architecture with backpressure management.
-- **Single-Source Discovery**: Primarily uses Solana Tracker API.
 - **Self-Healing System**: Features automatic API failure detection, circuit breaker patterns, and crash-proof auto-restarts.
 - **Caching Layer**: Utilizes LRU eviction for memory management.
 - **Offline-Resistant Operation**: Employs persistent storage, append-only logging, and background synchronization.
@@ -100,7 +60,7 @@ The system processes Pump.fun tokens through a multi-stage pipeline involving:
 ### Data Storage & Tracking
 - **JSON-based Storage**: Token memory system for deduplication.
 - **Bulletproof Tracking System**: Five independent, thread-safe tracking methods.
-- **PostgreSQL**: Used for durable persistence of hourly statistics, Telegram audit logs, exit signals, and `position_contexts` table, with automatic schema bootstrapping.
+- **PostgreSQL**: Used for durable persistence of hourly statistics, Telegram audit logs, exit signals, and `position_contexts` table.
 - **Advanced Duplicate Prevention**: Employs atomic pre-send locking and three-layer deduplication.
 - **Smart Exit AI Database Learning**: Continuously learns from every exit to refine timing, capturing 29 new columns in `exit_chart_patterns`.
 
@@ -109,9 +69,9 @@ The system processes Pump.fun tokens through a multi-stage pipeline involving:
   - **Layer 1 - GoPlusAdapter**: API-based checks for mint authority, freeze authority, and honeypot detection.
   - **Layer 2 - OnChainAuthorityInspector**: Blockchain verification via Helius RPC for authority confirmation.
   - **Layer 3 - HolderConcentrationAnalyzer**: Distribution analysis ensuring top holder <40% and top 5 combined <65%.
-- **Pump.fun Rug Protection**: Addresses all known Pump.fun rug scenarios, requiring all checks to pass for signal generation.
+- **Pump.fun Rug Protection**: Addresses all known Pump.fun rug scenarios.
 - **Red Flag Filtering**: Rejects known scam patterns.
-- **Signal Security Monitor**: Validates signals against quality controls and conviction scoring, enforcing minimum AI confidence (60%).
+- **Signal Security Monitor**: Validates signals against quality controls and conviction scoring, enforcing minimum AI confidence (50%).
 - **Post-Pump Detection**: Blocks tokens showing 4+ overextension signals.
 - **LP Lock Verification - PUMP.FUN ONLY STRATEGY**: Ensures 100% liquidity lock guarantee via Pump.fun's bonding curve or burned LP after graduation.
 - **ATH Tracking & Anti-Dump System**: Tracks all-time high and triggers phased exits, with a hard drawdown guard for forced exits >20% from ATH.
@@ -125,7 +85,7 @@ The system processes Pump.fun tokens through a multi-stage pipeline involving:
 - **4-Tier Take-Profit System**: TP_1, TP_2, TP_3, TP_4 with monitoring stopping after 3 TPs or 1 SELL signal.
 
 ### Intelligent AI Exit System
-- **5-Stage Profit-Taking Pipeline**: Takes profits at market peaks using chart analysis and historical learning, incorporating: Historical Learning, Dump Depth Prediction, Recovery Potential Scoring, Tiered Exit Allocation Curve, and Decision Evidence Logging.
+- **5-Stage Profit-Taking Pipeline**: Takes profits at market peaks using chart analysis and historical learning (Historical Learning, Dump Depth Prediction, Recovery Potential Scoring, Tiered Exit Allocation Curve, Decision Evidence Logging).
 - **Smart Exit AI with Chart-Aware HOLD Boosts**: Uses a **TechnicalContextService**, **ExitScoreComposer**, and an **AI Exit Decision Engine** to prevent premature exits with chart-aware HOLD boosts.
 - **Near-Entry Protection System**: Conditionally applies a hold score boost to new positions (<15 min old) with moderate losses.
 - **Intelligent Profit-Taking Bug Fix**: Correctly classifies negative ROI exits as "SELL" signals.
