@@ -567,15 +567,15 @@ class AIRejection(db.Model):
     # Learning integration
     added_to_training = db.Column(db.Boolean, default=False)  # Has this been added to AI training data?
     
-    # Indexes and constraints for queries
+    # Indexes and constraints for queries (using unique names to avoid conflicts with token_rejections table)
     __table_args__ = (
-        Index('idx_rejection_timestamp', 'rejection_timestamp'),
-        Index('idx_marked_mistake', 'marked_as_mistake'),
-        Index('idx_token_rejection', 'token_address', 'rejection_timestamp'),
-        Index('idx_ai_confidence', 'ai_confidence'),
+        Index('idx_ai_rej_timestamp', 'rejection_timestamp'),
+        Index('idx_ai_rej_mistake', 'marked_as_mistake'),
+        Index('idx_ai_rej_token', 'token_address', 'rejection_timestamp'),
+        Index('idx_ai_rej_confidence', 'ai_confidence'),
         # Prevent excessive duplicates: limit to 10 rejections per token per day
         # (allows re-evaluation but prevents unbounded growth)
-        Index('idx_dedup_check', 'token_address', 'rejection_category', 'rejection_timestamp'),
+        Index('idx_ai_rej_dedup', 'token_address', 'rejection_category', 'rejection_timestamp'),
     )
 
 class ProductionLog(db.Model):
