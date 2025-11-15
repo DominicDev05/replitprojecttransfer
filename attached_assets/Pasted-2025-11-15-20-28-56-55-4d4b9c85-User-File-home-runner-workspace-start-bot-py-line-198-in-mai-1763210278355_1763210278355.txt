@@ -1,0 +1,145 @@
+2025-11-15 20:28:56.55
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+
+2025-11-15 20:29:04.70
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:29:13.68
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:29:21.88
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:29:21.88
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+2025-11-15 20:29:29.79
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:29:39.69
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:29:48.67
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:29:58.84
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:30:13.37
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:30:34.52
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:30:42.57
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:30:50.96
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:30:58.80
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:31:07.11
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:31:15.56
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:31:23.43
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+2025-11-15 20:31:23.43
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:31:31.69
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:31:45.22
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:31:52.78
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:32:59.32
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:33:07.69
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:33:16.59
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:33:24.14
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:33:32.26
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+2025-11-15 20:33:32.26
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:33:40.59
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:33:51.08
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:33:51.08
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+2025-11-15 20:34:01.70
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:34:01.70
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+2025-11-15 20:34:18.52
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:34:35.88
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:35:40.84
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:35:48.96
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main

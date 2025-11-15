@@ -1,0 +1,157 @@
+2025-11-15 20:39:05.39
+4d4b9c85
+User
+2025-11-15 12:39:05,395 - __main__ - CRITICAL - ❌ FATAL: Cannot create database schema: (psycopg2.errors.DuplicateTable) relation "idx_rejection_timestamp" already exists
+2025-11-15 20:39:05.39
+4d4b9c85
+User
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+self._call_for_binds(bind_key, "create_all")
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+^^^^^^^^^^^^^^^^^^^^^^^^
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 900, in create_all
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+cursor.execute(statement, parameters)
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+File "/home/runner/workspace/start_bot.py", line 198, in main
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2459, in _run_ddl_visitor
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+The above exception was the direct cause of the following exception:
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+2025-11-15 12:39:05,411 - __main__ - CRITICAL - ❌ FATAL: Traceback:
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+psycopg2.errors.DuplicateTable: relation "idx_rejection_timestamp" already exists
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 3252, in _run_ddl_visitor
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1986, in _exec_single_context
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+bind._run_ddl_visitor(
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+return bind.execute(self)
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+return connection._execute_ddl(
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 1063, in visit_index
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py", line 661, in traverse_single
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/sql/ddl.py", line 187, in _execute_on_connection
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+conn._run_ddl_visitor(visitorcallable, element, **kwargs)
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+self.traverse_single(index, create_ok=True)
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+CreateIndex(index)._invoke_with(self.connection)
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+return meth(obj, **kw)
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+return meth(obj, **kw)
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/sql/visitors.py", line 661, in traverse_single
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/sql/schema.py", line 5924, in create_all
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+^^^^^^^^^^^^^^^
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+db.create_all()
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/flask_sqlalchemy/extension.py", line 881, in _call_for_binds
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+Traceback (most recent call last):
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+getattr(metadata, op_name)(bind=engine)
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+).traverse_single(element)
+2025-11-15 20:39:05.41
+4d4b9c85
+User
+self.dialect.do_execute(
+2025-11-15 20:39:06.06
+4d4b9c85
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+
+2025-11-15 20:39:12.49
+4d4b9c85
+System
+crash loop detected
+2025-11-15 20:39:12.49
+4d4b9c85
+System
+crash loop detected
