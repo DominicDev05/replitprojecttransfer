@@ -826,7 +826,7 @@ async def main():
                                 # Add required fields for Telegram formatting
                                 # Ensure conviction_score is properly handled (fix confidence calculation)
                                 if conviction_score >= 0:
-                                    calculated_confidence = min(100, max(10, (conviction_score / 16.0) * 100))  # Convert to 0-100%, min 10%
+                                    calculated_confidence = min(100, max(10, (conviction_score / 20.0) * 100))  # Convert to 0-100% (max conviction=20), min 10%
                                     token_data['confidence_score'] = int(calculated_confidence)
                                     logger.info(f"🎯 Confidence calculated: conviction={conviction_score} → confidence={calculated_confidence}%")
                                 else:

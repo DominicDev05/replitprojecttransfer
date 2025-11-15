@@ -144,7 +144,7 @@ class EnvironmentReplay:
         # Price and momentum features
         age_hours = signal_data.get('age_hours_at_signal', 24)
         social_score = signal_data.get('social_score', 50) / 100.0
-        conviction_score = signal_data.get('conviction_score', 0) / 16.0
+        conviction_score = signal_data.get('conviction_score', 0) / 20.0  # Max conviction score is 20
         
         # Calculate pump speed (estimated from age and market cap)
         pump_speed = max(0, min(10, market_cap / max(age_hours * 10000, 1)))
