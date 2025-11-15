@@ -1,0 +1,137 @@
+2025-11-16 01:28:06.22
+cd830daf
+User
+2025-11-15 17:28:06,229 - solana_tracker_discovery - INFO - Solana Tracker Discovery initialized with filters: {'min_market_cap': 100000, 'max_market_cap': 400000, 'min_liquidity': 5000, 'min_volume_5m': 3000, 'min_age_minutes': 5, 'max_age_hours': 24, 'max_volume_mc_ratio': 50.0}
+
+2025-11-16 01:28:08.94
+cd830daf
+User
+2025-11-15 17:28:08,946 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-16 01:28:08.94
+cd830daf
+User
+2025-11-15 17:28:08,947 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $51,674 → $51,472 for fat pumpoeat (using accurate on-chain data (was $51,674))
+2025-11-16 01:31:18.51
+cd830daf
+User
+2025-11-15 17:31:18,515 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"GdKMCaCcdRkZBXGzVwsaxAVuCW44HuSUscG9hNidUGhG_7in7pQSvMEzQY5kqoxs4Ew43C3v4ZiR5fi2oY126tBrL","name":"Official Barron Coin","symbol":"BARRON","mint":"GdKMCaCcdRkZBXGzVwsaxAVuCW44HuSUscG9hNidUGhG","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmPwjxjnHMTdDZMQiEJHp5H7fddF5WwhcmQ9RV45jeAajq","decimals":6,"hasSocials":true,"poolAddress":"7in7pQSvMEzQY5kqoxs4Ew43C3v4ZiR5fi2oY126tBrL","liquidityUsd":479200.92219093774,"marketCapUsd":33
+2025-11-16 01:31:18.51
+cd830daf
+User
+2025-11-15 17:31:18,517 - solana_tracker_discovery - WARNING - ⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity
+2025-11-16 01:31:21.87
+cd830daf
+User
+2025-11-15 17:31:21,878 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $51,215 → $51,472 for fat pumpoeat (using accurate on-chain data (was $51,215))
+2025-11-16 01:31:26.98
+cd830daf
+User
+2025-11-15 17:31:26,987 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info', 'boosts']
+2025-11-16 01:31:26.98
+cd830daf
+User
+2025-11-15 17:31:26,987 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $36,086 → $35,473 for Wojak's Brother (using accurate on-chain data (was $36,086))
+2025-11-16 01:31:35.32
+cd830daf
+User
+2025-11-15 17:31:35,328 - super_ai - INFO - Factors: +20% (viral social activity), +10% (good liquidity 31.2%), -10% (similar patterns failed 32%)...
+2025-11-16 01:31:35.32
+cd830daf
+User
+2. good liquidity 31.2%
+2025-11-16 01:31:47.89
+cd830daf
+User
+FROM (SELECT exit_chart_patterns.id AS exit_chart_patterns_id, exit_chart_patterns.token_address AS exit_chart_patterns_token_address, exit_chart_patterns.token_symbol AS exit_chart_patterns_token_symbol, exit_chart_patterns.exit_timestamp AS exit_chart_patterns_exit_timestamp, exit_chart_patterns.exit_type AS exit_chart_patterns_exit_type, exit_chart_patterns.roi_at_exit AS exit_chart_patterns_roi_at_exit, exit_chart_patterns.max_roi_before_exit AS exit_chart_patterns_max_roi_before_exit, exit_chart_patterns.drawdown_from_peak AS exit_chart_patterns_drawdown_from_peak, exit_chart_patterns.candlestick_pattern AS exit_chart_patterns_candlestick_pattern, exit_chart_patterns.candlestick_signal AS exit_chart_patterns_candlestick_signal, exit_chart_patterns.candlestick_confidence AS exit_chart_patterns_candlestick_confidence, exit_chart_patterns.chart_formation AS exit_chart_patterns_chart_formation, exit_chart_patterns.formation_signal AS exit_chart_patterns_formation_signal, exit_chart_patterns.formation_confidence AS exit_chart_patterns_formation_confidence, exit_chart_patterns.rsi AS exit_chart_patterns_rsi, exit_chart_patterns.rsi_signal AS exit_chart_patterns_rsi_signal, exit_chart_patterns.trend_direction AS exit_chart_patterns_trend_direction, exit_chart_patterns.trend_strength AS exit_chart_patterns_trend_strength, exit_chart_patterns.momentum_score AS exit_chart_patterns_momentum_score, exit_chart_patterns.support_level AS exit_chart_patterns_support_level, exit_chart_patterns.resistance_level AS exit_chart_patterns_resistance_level, exit_chart_patterns.exit_position AS exit_chart_patterns_exit_position, exit_chart_patterns.reversal_signals_count AS exit_chart_patterns_reversal_signals_count, exit_chart_patterns.reversal_risk AS exit_chart_patterns_reversal_risk, exit_chart_patterns.multi_timeframe_reversal AS exit_chart_patterns_multi_timeframe_reversal, exit_chart_patterns.volume_trend AS exit_chart_patterns_volume_trend, exit_chart_patterns.volume_spike AS exit_chart_patterns_volume_spike, exit_chart_patterns.ai_exit_reasoning AS exit_chart_patterns_ai_exit_reasoning, exit_chart_patterns.ai_exit_confidence AS exit_chart_patterns_ai_exit_confidence, exit_chart_patterns.percent_exited AS exit_chart_patterns_percent_exited, exit_chart_patterns.price_7days_later AS exit_chart_patterns_price_7days_later, exit_chart_patterns.roi_7days_later AS exit_chart_patterns_roi_7days_later, exit_chart_patterns.was_correct_exit AS exit_chart_patterns_was_correct_exit, exit_chart_patterns.was_premature AS exit_chart_patterns_was_premature, exit_chart_patterns.pattern_predicted_correctly AS exit_chart_patterns_pattern_predicted_correctly, exit_chart_patterns.market_state AS exit_chart_patterns_market_state, exit_chart_patterns.dump_severity AS exit_chart_patterns_dump_severity, exit_chart_patterns.expected_dump_pct AS exit_chart_patterns_expected_dump_pct, exit_chart_patterns.dump_prediction_confidence AS exit_chart_patterns_dump_prediction_confidence, exit_chart_patterns.recovery_potential AS exit_chart_patterns_recovery_potential, exit_chart_patterns.recovery_classification AS exit_chart_patterns_recovery_classification, exit_chart_patterns.historical_cohort_size AS exit_chart_patterns_historical_cohort_size, exit_chart_patterns.historical_recovery_rate AS exit_chart_patterns_historical_recovery_rate, exit_chart_patterns.historical_avg_drawdown AS exit_chart_patterns_historical_avg_drawdown, exit_chart_patterns.historical_missed_upside AS exit_chart_patterns_historical_missed_upside, exit_chart_patterns.historical_match_confidence AS exit_chart_patterns_historical_match_confidence, exit_chart_patterns.decision_primary_factors AS exit_chart_patterns_decision_primary_factors, exit_chart_patterns.exit_score_trend AS exit_chart_patterns_exit_score_trend, exit_chart_patterns.exit_score_structure AS exit_chart_patterns_exit_score_structure, exit_chart_patterns.exit_score_momentum AS exit_chart_patterns_exit_score_momentum, exit_chart_patterns.exit_score_volatility AS exit_chart_patterns_exit_score_volatility, exit_chart_patterns.exit_score_ml_risk AS exit_chart_patterns_exit_score_ml_risk, exit_chart_patterns.exit_score_final AS exit_chart_patterns_exit_score_final, exit_chart_patterns.is_at_support_in_uptrend AS exit_chart_patterns_is_at_support_in_uptrend, exit_chart_patterns.hold_boost_applied AS exit_chart_patterns_hold_boost_applied, exit_chart_patterns.hold_boost_amount AS exit_chart_patterns_hold_boost_amount, exit_chart_patterns.action_recommendation AS exit_chart_patterns_action_recommendation, exit_chart_patterns.action_confidence AS exit_chart_patterns_action_confidence, exit_chart_patterns.trend_structure AS exit_chart_patterns_trend_structure, exit_chart_patterns.price_at_support AS exit_chart_patterns_price_at_support, exit_chart_patterns.price_at_resistance AS exit_chart_patterns_price_at_resistance, exit_chart_patterns.momentum_strength AS exit_chart_patterns_momentum_strength, exit_chart_patterns.nearest_support_price AS exit_chart_patterns_nearest_support_price, exit_chart_patterns.nearest_resistance_price AS exit_chart_patterns_nearest_resistance_price, exit_chart_patterns.roi_1h_after_exit AS exit_chart_patterns_roi_1h_after_exit, exit_chart_patterns.roi_4h_after_exit AS exit_chart_patterns_roi_4h_after_exit, exit_chart_patterns.roi_24h_after_exit AS exit_chart_patterns_roi_24h_after_exit, exit_chart_patterns.price_1h_after_exit AS exit_chart_patterns_price_1h_after_exit, exit_chart_patterns.price_4h_after_exit AS exit_chart_patterns_price_4h_after_exit, exit_chart_patterns.price_24h_after_exit AS exit_chart_patterns_price_24h_after_exit, exit_chart_patterns.was_premature_exit AS exit_chart_patterns_was_premature_exit, exit_chart_patterns.missed_upside_pct AS exit_chart_patterns_missed_upside_pct, exit_chart_patterns.exit_quality_score AS exit_chart_patterns_exit_quality_score, exit_chart_patterns.market_cap_at_exit AS exit_chart_patterns_market_cap_at_exit, exit_chart_patterns.liquidity_at_exit AS exit_chart_patterns_liquidity_at_exit, exit_chart_patterns.volume_24h_at_exit AS exit_chart_patterns_volume_24h_at_exit
+2025-11-16 01:31:47.90
+cd830daf
+User
+2025-11-15 17:31:47,900 - ai_exit_decision_engine - INFO - Reasoning: Exit AI would HOLD this token (76.0% confident). Positive factors: Adequate liquidity 31.2%, High volume 3.1x MC, Strong social 85...
+2025-11-16 01:31:47.90
+cd830daf
+User
+2025-11-15 17:31:47,900 - position_manager - INFO - Exit Reasoning: Exit AI would HOLD this token (76.0% confident). Positive factors: Adequate liquidity 31.2%, High vo...
+2025-11-16 01:31:48.23
+cd830daf
+User
+2025-11-15 17:31:48,235 - unified_sender - INFO - ✅ [SAFETY_GATE] Fresh liquidity verified: $32,805 for joffrey epstoon
+2025-11-16 01:31:54.24
+cd830daf
+User
+2025-11-15 17:31:54,242 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-16 01:32:28.60
+cd830daf
+User
+2025-11-15 17:32:28,605 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-16 01:33:05.99
+cd830daf
+User
+2025-11-15 17:33:05,992 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-16 01:33:06.54
+cd830daf
+User
+2025-11-15 17:33:06,548 - ai_exit_decision_engine - ERROR - 🚨 CATASTROPHIC VELOCITY: -284.6%/hr - probable liquidity crisis!
+2025-11-16 01:33:47.18
+cd830daf
+User
+2025-11-15 17:33:47,180 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-16 01:34:18.26
+cd830daf
+User
+2025-11-15 17:34:18,264 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,803 - ai_exit_decision_engine - ERROR - 🚨 CATASTROPHIC VELOCITY: -289.3%/hr - probable liquidity crisis!
+2025-11-16 01:34:49.53
+cd830daf
+User
+2025-11-15 17:34:49,531 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-16 01:34:54.11
+cd830daf
+User
+2025-11-15 17:34:54,112 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"GdKMCaCcdRkZBXGzVwsaxAVuCW44HuSUscG9hNidUGhG_7in7pQSvMEzQY5kqoxs4Ew43C3v4ZiR5fi2oY126tBrL","name":"Official Barron Coin","symbol":"BARRON","mint":"GdKMCaCcdRkZBXGzVwsaxAVuCW44HuSUscG9hNidUGhG","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmPwjxjnHMTdDZMQiEJHp5H7fddF5WwhcmQ9RV45jeAajq","decimals":6,"hasSocials":true,"poolAddress":"7in7pQSvMEzQY5kqoxs4Ew43C3v4ZiR5fi2oY126tBrL","liquidityUsd":487015.3925377575,"marketCapUsd":345
+2025-11-16 01:34:54.11
+cd830daf
+User
+2025-11-15 17:34:54,114 - solana_tracker_discovery - WARNING - ⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity
+2025-11-16 01:34:54.88
+cd830daf
+User
+2025-11-15 17:34:54,881 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-16 01:34:54.88
+cd830daf
+User
+2025-11-15 17:34:54,885 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $48,362 → $49,204 for fat pumpoeat (using accurate on-chain data (was $48,362))
+2025-11-16 01:34:56.83
+cd830daf
+User
+2025-11-15 17:34:56,837 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-16 01:35:01.19
+cd830daf
+User
+2025-11-15 17:35:01,193 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $37,582 → $37,773 for bubba (using accurate on-chain data (was $37,582))
+2025-11-16 01:35:20.57
+cd830daf
+User
+2025-11-15 17:35:20,574 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-16 01:38:02.86
+cd830daf
+User
+2025-11-15 17:38:02,860 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"GdKMCaCcdRkZBXGzVwsaxAVuCW44HuSUscG9hNidUGhG_7in7pQSvMEzQY5kqoxs4Ew43C3v4ZiR5fi2oY126tBrL","name":"Official Barron Coin","symbol":"BARRON","mint":"GdKMCaCcdRkZBXGzVwsaxAVuCW44HuSUscG9hNidUGhG","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmPwjxjnHMTdDZMQiEJHp5H7fddF5WwhcmQ9RV45jeAajq","decimals":6,"hasSocials":true,"poolAddress":"7in7pQSvMEzQY5kqoxs4Ew43C3v4ZiR5fi2oY126tBrL","liquidityUsd":494422.6788448192,"marketCapUsd":354
+2025-11-16 01:38:02.86
+cd830daf
+User
+2025-11-15 17:38:02,862 - solana_tracker_discovery - WARNING - ⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity
+2025-11-16 01:38:09.14
+cd830daf
+User
+2025-11-15 17:38:09,147 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info', 'boosts']
+2025-11-16 01:38:09.14
+cd830daf
+User
+2025-11-15 17:38:09,148 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $38,794 → $38,605 for Wojak's Brother (using accurate on-chain data (was $38,794))
+2025-11-16 01:38:11.27
+cd830daf
+User
+2025-11-15 17:38:11,278 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info', 'boosts']

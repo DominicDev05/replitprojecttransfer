@@ -1,0 +1,136 @@
+2025-11-15 16:40:34.71
+602a0941
+User
+2025-11-15 08:40:34,712 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 16:49:44.45
+602a0941
+User
+2025-11-15 08:49:44,453 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 16:49:44.45
+602a0941
+User
+2025-11-15 08:49:44,453 - dexscreener_data_verifier - WARNING - ⚠️ ZERO VALUE DETECTED for volume_5m in wopill - possible rug pull!
+2025-11-15 16:52:49.05
+602a0941
+User
+2025-11-15 08:52:49,056 - dexscreener_data_verifier - WARNING - ⚠️ ZERO VALUE DETECTED for volume_5m in wopill - possible rug pull!
+2025-11-15 16:52:49.05
+602a0941
+User
+2025-11-15 08:52:49,056 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 16:55:54.14
+602a0941
+User
+2025-11-15 08:55:54,149 - dexscreener_data_verifier - WARNING - ⚠️ ZERO VALUE DETECTED for volume_5m in wopill - possible rug pull!
+2025-11-15 16:55:54.14
+602a0941
+User
+2025-11-15 08:55:54,149 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 17:05:09.93
+602a0941
+User
+2025-11-15 09:05:09,935 - dexscreener_data_verifier - WARNING - ⚠️ ZERO VALUE DETECTED for volume_5m in wopill - possible rug pull!
+2025-11-15 17:05:09.93
+602a0941
+User
+2025-11-15 09:05:09,935 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 17:08:14.46
+602a0941
+User
+2025-11-15 09:08:14,462 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 17:08:14.46
+602a0941
+User
+2025-11-15 09:08:14,462 - dexscreener_data_verifier - WARNING - ⚠️ ZERO VALUE DETECTED for volume_5m in wopill - possible rug pull!
+2025-11-15 17:26:44.03
+602a0941
+User
+2025-11-15 09:26:44,031 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 17:26:44.03
+602a0941
+User
+2025-11-15 09:26:44,031 - dexscreener_data_verifier - WARNING - ⚠️ ZERO VALUE DETECTED for volume_5m in wopill - possible rug pull!
+2025-11-15 17:55:34.29
+f0fe0bcc
+User
+• Passes basic security checks (not a rug pull)
+2025-11-15 17:58:39.17
+f0fe0bcc
+User
+2025-11-15 09:58:39,170 - dexscreener_data_verifier - WARNING - ⚠️ ZERO VALUE DETECTED for volume_5m in wopill - possible rug pull!
+2025-11-15 17:58:39.17
+f0fe0bcc
+User
+2025-11-15 09:58:39,170 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 18:14:08.88
+1c27c341
+User
+• Passes basic security checks (not a rug pull)
+2025-11-15 18:20:27.89
+1c27c341
+User
+2025-11-15 10:20:27,899 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 18:20:27.89
+1c27c341
+User
+2025-11-15 10:20:27,899 - dexscreener_data_verifier - WARNING - ⚠️ ZERO VALUE DETECTED for volume_5m in wopill - possible rug pull!
+2025-11-15 18:23:37.01
+1c27c341
+User
+2025-11-15 10:23:37,012 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 18:23:37.01
+1c27c341
+User
+2025-11-15 10:23:37,012 - dexscreener_data_verifier - WARNING - ⚠️ ZERO VALUE DETECTED for volume_5m in wopill - possible rug pull!
+2025-11-15 18:29:52.60
+1c27c341
+User
+2025-11-15 10:29:52,602 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 18:29:52.60
+1c27c341
+User
+2025-11-15 10:29:52,602 - dexscreener_data_verifier - WARNING - ⚠️ ZERO VALUE DETECTED for volume_5m in wopill - possible rug pull!
+2025-11-15 18:32:58.20
+1c27c341
+User
+2025-11-15 10:32:58,208 - dexscreener_data_verifier - WARNING - ⚠️ ZERO VALUE DETECTED for volume_5m in wopill - possible rug pull!
+2025-11-15 18:32:58.20
+1c27c341
+User
+2025-11-15 10:32:58,208 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 18:36:03.14
+1c27c341
+User
+2025-11-15 10:36:03,148 - dexscreener_data_verifier - WARNING - ⚠️ ZERO VALUE DETECTED for volume_5m in wopill - possible rug pull!
+2025-11-15 18:36:03.14
+1c27c341
+User
+2025-11-15 10:36:03,148 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 19:13:22.22
+1c27c341
+User
+2025-11-15 11:13:22,229 - dexscreener_data_verifier - WARNING - ⚠️ ZERO VALUE DETECTED for volume_5m in wopill - possible rug pull!
+2025-11-15 19:13:22.23
+1c27c341
+User
+2025-11-15 11:13:22,229 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 19:16:29.08
+1c27c341
+User
+2025-11-15 11:16:29,084 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-15 19:19:32.84
+1c27c341
+User
+2025-11-15 11:19:32,843 - dexscreener_data_verifier - WARNING - ⚠️ ZERO VALUE DETECTED for volume_5m in wopill - possible rug pull!
+2025-11-15 19:19:32.84
+1c27c341
+User
+2025-11-15 11:19:32,843 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $0 for wopill (both sources show zero (possible rug pull))
+2025-11-16 00:03:03.33
+9aee7f32
+User
+• Passes basic security checks (not a rug pull)
+2025-11-16 01:28:14.90
+cd830daf
+User
+• Passes basic security checks (not a rug pull)
