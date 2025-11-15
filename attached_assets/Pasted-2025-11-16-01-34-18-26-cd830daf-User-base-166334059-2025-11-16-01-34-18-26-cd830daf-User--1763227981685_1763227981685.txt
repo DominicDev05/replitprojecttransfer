@@ -1,0 +1,152 @@
+2025-11-16 01:34:18.26
+cd830daf
+User
+"base": 166334059,
+2025-11-16 01:34:18.26
+cd830daf
+User
+"socials": [
+2025-11-16 01:34:18.26
+cd830daf
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/156db9d70eaa1b01eaea09512b8835c71f23704c27b06e3a66225800b4d11215?width=64&height=64&quality=90",
+2025-11-16 01:34:18.26
+cd830daf
+User
+2025-11-15 17:34:18,264 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-16 01:34:18.26
+cd830daf
+User
+"url": "https://x.com/i/communities/1989719442629042293",
+2025-11-16 01:34:18.26
+cd830daf
+User
+2025-11-15 17:34:18,265 - chart_analyzer - INFO - 🔍 Starting chart analysis for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump
+2025-11-16 01:34:18.72
+cd830daf
+User
+2025-11-15 17:34:18,728 - chart_analyzer - INFO - Retrieved price history for grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump: 4 data points
+2025-11-16 01:34:18.72
+cd830daf
+User
+2025-11-15 17:34:18,729 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-11-16 01:34:18.72
+cd830daf
+User
+2025-11-15 17:34:18,729 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-16 01:34:18.72
+cd830daf
+User
+2025-11-15 17:34:18,729 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000012, peak_distance=1.0%, h1_change=13.4%, entry_signal=GOOD_MOMENTUM
+2025-11-16 01:34:18.72
+cd830daf
+User
+2025-11-15 17:34:18,729 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-11-16 01:34:18.73
+cd830daf
+User
+2025-11-15 17:34:18,730 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-16 01:34:18.73
+cd830daf
+User
+2025-11-15 17:34:18,730 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.20, Exhaustion: 0.20
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,800 - exit_score_composer - INFO - 📊 EXIT SCORE BREAKDOWN:
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,800 - technical_context_service - INFO - 📊 Technical scores for grsr3eSo: trend=0.35, structure=0.00, momentum=0.60
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,801 - exit_score_composer - INFO - Reasoning: Exit score -0.03 - within normal memecoin volatility range
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,801 - exit_score_composer - INFO - volatility: 0.000 (weight: 0.05)
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,800 - exit_score_composer - INFO - Components:
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,801 - exit_score_composer - INFO - trend: 0.350 (weight: 0.35)
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,801 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,801 - exit_score_composer - INFO - Confidence: 0.40
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,801 - exit_score_composer - INFO - structure: 0.000 (weight: 0.30)
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,800 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,801 - exit_score_composer - INFO - momentum: 0.600 (weight: 0.15)
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,801 - exit_score_composer - INFO - ml_risk: 0.300 (weight: 0.15)
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,802 - ai_exit_decision_engine - INFO - 🧠 Found 189 similar hold patterns, success rate: 92.6%
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,801 - ai_exit_decision_engine - INFO - 🪙 MEMECOIN VOLATILITY BOOST: +0.50 (ROI: -11.6%, ATH dip: 11.6% - normal dip with bullish structure)
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,801 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,802 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.20, Exhaustion: 0.20
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,802 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,801 - ai_exit_decision_engine - WARNING - 📉 TECHNICAL BREAKDOWN: Exhaustion 0.20 > Continuation 0.20 (-0.00 hold penalty)
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,802 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.20, Exhaustion: 0.20
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,802 - ai_exit_decision_engine - ERROR - 🚨 RUG PULL: Liquidity removed - setting base to 85% (will be clamped by TP level)
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,803 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.580 vs hold 1.000 (gap: -0.420, need: 0.40)
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,803 - ai_exit_decision_engine - ERROR - 🚨 CATASTROPHIC VELOCITY: -289.3%/hr - probable liquidity crisis!
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,802 - ai_exit_decision_engine - INFO - ✅ Normal volatility: 11.6% dip from ATH (within normal -20% to -50% range)
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,802 - ai_exit_decision_engine - INFO - 🎯 FINAL EXIT PERCENTAGE: 50% of current position (TP #1/3, tiered allocation curve)
+2025-11-16 01:34:18.93
+cd830daf
+User
+2025-11-15 17:34:18,934 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: early in potential move. ROI: +-11.6
