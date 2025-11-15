@@ -1,0 +1,148 @@
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,462 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: America First (dexId: pumpfun-amm)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,462 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: fat pumpoeat (dexId: pumpfun-amm)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,462 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: IRONMAN (no pump.fun dexId found)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,462 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: 67Rizzmas (dexId: pumpfun-amm)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,462 - solana_tracker_discovery - INFO - 📊 PIPELINE FILTERING: TokenFilter will apply sweet spot criteria downstream
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,461 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Donni Tee (dexId: pumpfun-amm)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,462 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Ghetto Chongus (dexId: pumpfun-amm)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,462 - solana_tracker_discovery - INFO - 📈 Discovery Success: 11 tokens sent to filtering pipeline
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,462 - solana_tracker_discovery - INFO - ✅ 11 tokens ready for pipeline processing
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,462 - solana_tracker_discovery - WARNING - ⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,462 - solana_tracker_discovery - INFO - 🔍 Successfully discovered 11 tokens for pipeline processing
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: littlepepetoken ($236473 MC)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: America First ($202791 MC)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ Age validated: America First (19.2 min old)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: U.S. Crypto Reserve Index ($243650 MC)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Donica Lewinsky ($197148 MC)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ Age validated: littlepepetoken (251.9 min old)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ Age validated: Donica Lewinsky (13.0 min old)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ Age validated: U.S. Crypto Reserve Index (67.3 min old)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,464 - solana_tracker_discovery - INFO - Age filtering: 11 → 11 tokens
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ Age validated: Donni Tee (172.8 min old)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ Age validated: $Janction (1183.5 min old)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,464 - solana_tracker_discovery - INFO - ✅ Age validated: 67Rizzmas (30.2 min old)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,464 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 67Rizzmas ($111868 MC)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Little Pepe-sol ($158113 MC)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,464 - solana_tracker_discovery - INFO - ✅ Age validated: America First (271.6 min old)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,464 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: America First ($198864 MC)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ Age validated: fat pumpoeat (96.6 min old)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ Age validated: Little Pepe-sol (1021.5 min old)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,464 - solana_tracker_discovery - INFO - ✅ Age validated: Ghetto Chongus (73.6 min old)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: $Janction ($100014 MC)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Donni Tee ($308615 MC)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: fat pumpoeat ($186594 MC)
+2025-11-16 02:22:33.46
+a47c2437
+User
+2025-11-15 18:22:33,463 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Ghetto Chongus ($155890 MC)
+2025-11-16 02:22:33.48
+a47c2437
+User
+2025-11-15 18:22:33,484 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 60m at 19:22:33
+2025-11-16 02:22:33.49
+a47c2437
+User
+2025-11-15 18:22:33,491 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 60m at 19:22:33
+2025-11-16 02:22:33.49
+a47c2437
+User
+2025-11-15 18:22:33,490 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #2 for $Janction: Volume/MC ratio 90.5x exceeds 50.0x limit (STANDARD, 1183.5m old)
