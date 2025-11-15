@@ -11,9 +11,9 @@ This module captures every token the AI decides not to send as a signal, allowin
 import logging
 from datetime import datetime
 from typing import Dict, Any
-from models import db, AIRejection
+from app import db
+from models import AIRejection
 
-logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("ai_rejection_logger")
 
 def log_ai_rejection(
@@ -42,8 +42,13 @@ def log_ai_rejection(
         token_name = token_data.get('name', 'Unknown')[:200]
         token_symbol = token_data.get('symbol', '')[:50]
         
+        # Validate token address (skip empty/invalid addresses)
+        if not token_address or len(token_address) < 8:
+            logger.debug(f"⏭️ Skipping AI rejection log - invalid token address: {token_address}")
+            return True  # Not an error, just skip
+        
         # 🚫 AI REJECT: Console logging with required format
-        logger.error(f"🚫 AI REJECT: {token_name} ({token_address[:8]}...), because {rejection_reason[:100]}")
+        logger.info(f"🚫 AI REJECT: {token_name} ({token_address[:8]}...), because {rejection_reason[:100]}")
         
         # Extract token metrics
         market_cap = float(token_data.get('market_cap', 0) or 0)
@@ -77,11 +82,27 @@ def log_ai_rejection(
             added_to_training=False
         )
         
+        # Check for existing rejection (deduplication within 1 hour)
+        from sqlalchemy import and_
+        from datetime import timedelta
+        one_hour_ago = datetime.utcnow() - timedelta(hours=1)
+        existing = AIRejection.query.filter(
+            and_(
+                AIRejection.token_address == token_address,
+                AIRejection.rejection_category == rejection_category,
+                AIRejection.rejection_timestamp >= one_hour_ago
+            )
+        ).first()
+        
+        if existing:
+            logger.debug(f"⏭️ Skipping duplicate AI rejection: {token_name} (already rejected in last hour)")
+            return True  # Not an error, just already logged
+        
         # Save to database
         db.session.add(ai_rejection)
         db.session.commit()
         
-        logger.info(f"💾 AI rejection saved to database: {token_name}")
+        logger.debug(f"💾 AI rejection saved to database: {token_name}")
         return True
         
     except Exception as e:

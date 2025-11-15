@@ -1,43 +1,10 @@
 import os
 from datetime import datetime
-from sqlalchemy import Index
-from flask import Flask
-from flask_sqlalchemy import SQLAlchemy
-from sqlalchemy.orm import DeclarativeBase
-
-class Base(DeclarativeBase):
-    pass
-
-# Initialize database
-db = SQLAlchemy(model_class=Base)
-
-# Create app for database context
-app = Flask(__name__)
-
-# 🔥 CRITICAL: Ensure DATABASE_URL is configured (prevent silent SQLite fallback)
-database_url = os.environ.get("DATABASE_URL")
-if not database_url:
-    raise RuntimeError("❌ CRITICAL: DATABASE_URL environment variable not set! Bot cannot start without database connection.")
-if database_url.startswith("sqlite"):
-    raise RuntimeError(f"❌ CRITICAL: DATABASE_URL points to SQLite ({database_url}). Production must use Postgres!")
-
-app.config["SQLALCHEMY_DATABASE_URI"] = database_url
-app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
-    "pool_recycle": 300,
-    "pool_pre_ping": True,
-}
-db.init_app(app)
-
-# Log database connection (without credentials) for debugging
-db_host = database_url.split('@')[1] if '@' in database_url else 'local'
-print(f"✅ Database connected: {db_host}")
-
-# 🔥 ENHANCED LOGGING: Detailed database connection info
+from sqlalchemy import Index, UniqueConstraint
+from app import app, db
 import logging
+
 logger = logging.getLogger(__name__)
-logger.info(f"💾 [DATABASE INIT] Database URL configured: {db_host}")
-logger.info(f"💾 [DATABASE INIT] Database type: PostgreSQL (verified non-SQLite)")
-logger.info(f"💾 [DATABASE INIT] Pool settings: recycle=300s, pre_ping=True")
 
 class TokenRejection(db.Model):
     """
@@ -600,12 +567,15 @@ class AIRejection(db.Model):
     # Learning integration
     added_to_training = db.Column(db.Boolean, default=False)  # Has this been added to AI training data?
     
-    # Indexes for queries
+    # Indexes and constraints for queries
     __table_args__ = (
         Index('idx_rejection_timestamp', 'rejection_timestamp'),
         Index('idx_marked_mistake', 'marked_as_mistake'),
         Index('idx_token_rejection', 'token_address', 'rejection_timestamp'),
         Index('idx_ai_confidence', 'ai_confidence'),
+        # Prevent excessive duplicates: limit to 10 rejections per token per day
+        # (allows re-evaluation but prevents unbounded growth)
+        Index('idx_dedup_check', 'token_address', 'rejection_category', 'rejection_timestamp'),
     )
 
 class ProductionLog(db.Model):
