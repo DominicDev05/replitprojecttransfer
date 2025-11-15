@@ -25,6 +25,49 @@ Focus: Minimize rugs and major losses through data-driven optimization.
 - TOKEN PERFORMANCE DATABASE BUG FIX: Fixed critical bug where tokens weren't being saved to token_performance table due to logging exceptions and an invalid retry wrapper.
 - SELL SIGNAL PARTIAL EXIT BUG FIX: Fixed SELL signals incorrectly showing partial exit percentages; now forces 100% exits for SELL signals.
 - CRITICAL: SELL SIGNALS NOT SAVING TO TOKEN_PERFORMANCE: Fixed validator logic flaw blocking all SELL signal database writes, ensuring complete exit data for AI learning.
+- CRITICAL CONFIDENCE CALCULATION BUG FIX (Nov 15, 2025): Fixed conviction-to-confidence formula inflating all scores by 25%. Issue: Formula divided conviction by 16.0 instead of 20.0, causing conviction 4 to map to 25% instead of 20%. Found in start_bot.py line 829 and reinforcement_learning_agent.py line 147. Fix: Changed both instances from /16.0 to /20.0 to match the 0-20 conviction scoring system. Result: Confidence scores now accurately reflect conviction levels (conviction 4 = 20%, conviction 10 = 50%, conviction 20 = 100%). Warning: Tokens now need conviction ≥12 to pass the 60% minimum threshold (previously ≥10), resulting in higher quality but potentially fewer signals.
+
+## Database Query Reference
+
+### Verifying Exit Signals
+```sql
+-- Check if SELL signal was saved to database
+SELECT 
+    token_name,
+    token_symbol,
+    exit_type,
+    exit_roi_pct,
+    ai_exit_reasoning,
+    exit_timestamp,
+    hours_held
+FROM exit_signals 
+WHERE token_address LIKE '<first 8 chars>%'
+ORDER BY exit_timestamp DESC 
+LIMIT 5;
+```
+
+### Verifying Token Performance
+```sql
+-- Check token performance data with all exits
+SELECT 
+    token_name,
+    token_symbol,
+    total_roi_pct,
+    max_roi_pct,
+    exit1_type,
+    exit1_roi_pct,
+    exit1_reason,
+    total_time_held_hours
+FROM token_performance 
+WHERE token_address LIKE '<first 8 chars>%'
+ORDER BY entry_timestamp DESC 
+LIMIT 5;
+```
+
+### Buy Signal Learning
+**Note:** Buy signal learning data is stored in JSON file `ai_learning/buy_outcomes.json`, not in the database. To verify learning:
+- Check file contents directly
+- Or use the AI learning CLI if available
 
 ## System Architecture
 
