@@ -1834,8 +1834,9 @@ class TokenMonitoringManager:
             state.stop_reason = StopReason.SELL_SIGNAL
             
             # Remove from active monitors IMMEDIATELY
-            if state.address in self.manager.active_monitors:
-                del self.manager.active_monitors[state.address]
+            # CRITICAL FIX: self.manager doesn't exist - use self.monitors directly
+            if state.address in self.monitors:
+                del self.monitors[state.address]
                 logger.info(f"🗑️ Removed {state.name} from active monitors")
             
             # Cancel monitoring task if it exists
@@ -1844,7 +1845,8 @@ class TokenMonitoringManager:
                 logger.info(f"⏹️ Cancelled monitoring task for {state.name}")
             
             # Save state to disk
-            self.manager.state_manager.save_state(state)
+            # CRITICAL FIX: self.manager doesn't exist - use self.state_manager directly
+            self.state_manager.save_state(state)
             logger.info(f"🛑 MONITORING TERMINATED IMMEDIATELY: {state.name}")
             
             # 📊 LOG TO HOURLY STATS

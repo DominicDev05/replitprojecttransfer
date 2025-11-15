@@ -1343,15 +1343,22 @@ class AIExitDecisionEngine:
         🚨 CRITICAL: This function is for PARTIAL exits only - NEVER return 100%!
         100% exits should use action_type='full', not 'partial'
         """
-        # 🚨 EMERGENCY OVERRIDE: Liquidity removal / rug pull
+        # 🚨 EMERGENCY OVERRIDE: Liquidity removal / rug pull (FIXED: Check actual LP DELTAS, not just == 0)
         # NOTE: Even for emergencies, partial exits max out at 85% to leave room for slippage/recovery
         # A TRUE rug pull (liquidity = 0) should trigger action_type='full', not 'partial'
         current_liquidity = context.get('current_liquidity', 0)
+        entry_liquidity = context.get('entry_liquidity', 0)
         base_percent = 50.0  # Default partial exit percentage
         
-        if current_liquidity == 0:
-            logger.error("🚨 RUG PULL: Liquidity removed - setting base to 85% (will be clamped by TP level)")
-            base_percent = 85.0
+        # CRITICAL FIX: Only trigger rug alert if liquidity ACTUALLY DROPPED >60%
+        # Don't trigger on API errors or missing data (current_liquidity == 0 doesn't mean rug!)
+        if entry_liquidity > 0 and current_liquidity > 0:
+            liquidity_drop_pct = ((entry_liquidity - current_liquidity) / entry_liquidity) * 100
+            if liquidity_drop_pct > 60:
+                # REAL rug pull: >60% liquidity removal
+                logger.error(f"🚨 RUG PULL: Liquidity dropped {liquidity_drop_pct:.1f}% (${entry_liquidity:,.0f} → ${current_liquidity:,.0f})")
+                base_percent = 85.0
+        # NOTE: Removed false trigger on current_liquidity == 0 (API errors aren't rugs!)
         # 🚨 ATH DUMP OVERRIDE - Only on SEVERE dumps (>40%), not normal volatility
         # Research: -20% to -50% dips are NORMAL memecoin volatility, don't panic!
         elif context.get('dump_from_ath_pct', 0) > 60:
