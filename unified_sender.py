@@ -1215,17 +1215,25 @@ class TelegramSignalService:
         learning_ai_score = token_data.get('learning_ai_confidence', ai_confidence)
         
         # 🚨 CRITICAL CONFIDENCE BYPASS PROTECTION 🚨
-        # Validate confidence even in unified sender to prevent bypasses
-        MIN_CONFIDENCE = 75  # 🚨 URGENT: Raised to block fallback signals until pattern matching fixed
+        # Architect-optimized: Different thresholds for BUY (65%) vs LEARNING (50%) signals
         final_confidence = token_data.get('ai_confidence', 50)
+        signal_type_from_ai = token_data.get('super_ai_result', {}).get('signal_type', signal_type)
+        
+        # Determine threshold based on signal type
+        if signal_type_from_ai == "LEARNING" or signal_category == "DATA_COLLECTION":
+            MIN_CONFIDENCE = 50  # LEARNING signals for data collection
+            signal_purpose = "DATA_COLLECTION"
+        else:
+            MIN_CONFIDENCE = 65  # BUY signals (lowered from 75% for 10/day target)
+            signal_purpose = "BUY_SIGNAL"
         
         if final_confidence < MIN_CONFIDENCE:
-            confidence_reason = f"Confidence {final_confidence:.1f}% below {MIN_CONFIDENCE}% minimum"
+            confidence_reason = f"Confidence {final_confidence:.1f}% below {MIN_CONFIDENCE}% minimum for {signal_purpose}"
             logger.error(f"🚨 [UnifiedSender] CONFIDENCE BYPASS BLOCKED: {token_name} - {confidence_reason}")
-            self._mark_as_sent(token_data, "buy", None, {'blocked_reason': confidence_reason})  # Mark as processed to prevent retries
+            self._mark_as_sent(token_data, "buy", None, {'blocked_reason': confidence_reason})
             return False
         
-        confidence_reason = f"Confidence {final_confidence:.1f}% meets {MIN_CONFIDENCE}% minimum"
+        confidence_reason = f"Confidence {final_confidence:.1f}% meets {MIN_CONFIDENCE}% minimum for {signal_purpose}"
         logger.info(f"✅ [UnifiedSender] Confidence check passed: {token_name} - {confidence_reason}")
         
         # Create the properly formatted signal message

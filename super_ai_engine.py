@@ -338,12 +338,13 @@ class SuperAIEngine:
             final_confidence = max(0, min(100, confidence))
             
             # === DETERMINE SIGNAL TYPE ===
-            # 🚨 URGENT FIX: Raised from 60% to 75% to block fallback signals until pattern matching fixed
-            if final_confidence >= 75:
+            # Architect-optimized: Lowered to 65% for ~10 signals/day with maintained quality (≥9 conviction)
+            # LEARNING signals (50-64%) populate TokenPerformance for continuous AI improvement
+            if final_confidence >= 65:
                 signal_type = "BUY"
                 category = self._determine_buy_category(final_confidence, token_data)
                 ai_reasoning = self._generate_buy_reasoning(token_data, final_confidence, confidence_factors)
-            elif final_confidence >= 30:
+            elif final_confidence >= 50:
                 signal_type = "LEARNING"
                 category = "DATA_COLLECTION"
                 ai_reasoning = self._generate_learning_reasoning(token_data, final_confidence, confidence_factors)
@@ -371,11 +372,11 @@ class SuperAIEngine:
             
             # Log threshold check result
             if signal_type == "BUY":
-                logger.info(f"✅ [THRESHOLD CHECK] Confidence {final_confidence:.1f}% ≥ 75% → Signal APPROVED")
+                logger.info(f"✅ [THRESHOLD CHECK] Confidence {final_confidence:.1f}% ≥ 65% → BUY Signal APPROVED")
             elif signal_type == "LEARNING":
-                logger.info(f"📚 [THRESHOLD CHECK] Confidence {final_confidence:.1f}% (30%-75%) → LEARNING mode")
+                logger.info(f"📚 [THRESHOLD CHECK] Confidence {final_confidence:.1f}% (50%-64%) → LEARNING Signal for Data Collection")
             else:
-                logger.warning(f"❌ [THRESHOLD CHECK] Confidence {final_confidence:.1f}% < 30% → Signal REJECTED")
+                logger.warning(f"❌ [THRESHOLD CHECK] Confidence {final_confidence:.1f}% < 50% → Signal REJECTED")
             
             return result
             
