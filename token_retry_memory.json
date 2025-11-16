@@ -2966,5 +2966,31 @@
         "reason": "5min volume spike 341.3x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "GaXBeAKip3BvMmCBYFoAsJDUteo83L6h459msSSHV1rT": {
+    "token_name": "Canary_XRPETF",
+    "attempts": 1,
+    "last_attempt_time": 1763289648.3244958,
+    "first_attempt_time": 1763289648.3244958,
+    "last_rejection_reason": "5min volume spike 546.6x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1763289648.3244958,
+        "reason": "5min volume spike 546.6x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "GFrWNWJG8jdy4nkoG5rgTB7cxhFEGB62RavwFHk38GBD": {
+    "token_name": "PHUKIT",
+    "attempts": 1,
+    "last_attempt_time": 1763289832.5561519,
+    "first_attempt_time": 1763289832.5561519,
+    "last_rejection_reason": "5min volume spike 93.4x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1763289832.5561519,
+        "reason": "5min volume spike 93.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }

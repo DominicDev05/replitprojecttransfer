@@ -2692,13 +2692,13 @@
   },
   "2025-11-16": {
     "date": "2025-11-16",
-    "total_decisions": 12,
+    "total_decisions": 13,
     "high_confidence_bullish": 0,
-    "learning_signals": 12,
-    "avg_ai_confidence": 48.833333333333336,
-    "avg_conviction_score": 4.333333333333333,
-    "confidence_sum": 586.0,
-    "conviction_sum": 52,
+    "learning_signals": 13,
+    "avg_ai_confidence": 48.53846153846154,
+    "avg_conviction_score": 4.3076923076923075,
+    "confidence_sum": 631.0,
+    "conviction_sum": 56,
     "tokens_processed": [
       "Alternative Coin",
       "Mayhem Mode",
@@ -2711,7 +2711,8 @@
       "Smol Fans",
       "Player versus Environment",
       "hope",
-      "Smoking Chicken Fish"
+      "Smoking Chicken Fish",
+      "Dividends"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

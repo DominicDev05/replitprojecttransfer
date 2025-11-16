@@ -298,5 +298,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-11-16T10:37:46.956935",
+    "token_name": "Dividends",
+    "token_symbol": "Dividends",
+    "token_address": "BEUSQdbQUuf1ENhdQfXnZkPUqvB7UpJKc6EtGJXjpump",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "confidence_percentage": 45.0,
+    "market_cap_at_signal": 105595.60092059305,
+    "liquidity_at_signal": 32083.44,
+    "volume_5min_at_signal": 8906.0,
+    "volume_24h_at_signal": 36595.48,
+    "price_at_signal": 0.0001019,
+    "age_hours_at_signal": 0.1495953638888889,
+    "social_score": 85,
+    "tweet_count": 6,
+    "unique_users": 8,
+    "avg_engagement": 200.0,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

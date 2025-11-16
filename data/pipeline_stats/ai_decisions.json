@@ -3330,5 +3330,19 @@
     "pattern_match_count": 276,
     "historical_win_rate": 0.2898550724637681,
     "datetime": "2025-11-16 07:39:40"
+  },
+  {
+    "token_name": "Dividends",
+    "token_address": "BEUSQdbQUuf1ENhdQfXnZkPUqvB7UpJKc6EtGJXjpump",
+    "timestamp": 1763289466.8634632,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 105595.60092059305,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on Dividends:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+    "pattern_match_count": 237,
+    "historical_win_rate": 0.32489451476793246,
+    "datetime": "2025-11-16 10:37:46"
   }
 ]
