@@ -28,7 +28,7 @@ import logging
 from typing import Dict, List, Any, Tuple
 from pattern_matching_engine import analyze_token_patterns, pattern_engine
 from performance_monitoring_system import record_signal_outcome, performance_monitor
-from V2_conviction_scoring_complete import make_dual_mode_decision
+from decision_maker import IntelligentDecisionMaker
 
 logger = logging.getLogger(__name__)
 
@@ -101,7 +101,8 @@ class SuccessPatternSystem:
             self.success_stats['patterns_matched'] += 1
         
         # Phase 2: Conviction Scoring with Success Pattern Thresholds
-        decision, signal_type, final_conviction_score, detailed_analysis = make_dual_mode_decision(token_data)
+        decision_maker = IntelligentDecisionMaker()
+        decision, signal_type, final_conviction_score, detailed_analysis = decision_maker.make_dual_mode_decision(token_data)
         
         # Integrate pattern matching with conviction decision
         if decision == "BUY" and success_probability >= 50:
