@@ -314,9 +314,16 @@ def start_bot_with_lock():
         # Another worker already has the lock - don't start bot
         print("⏭️ Lock held by another worker - skipping bot start (prevents duplicates)")
 
-# AUTO-START ENABLED: Start bot on deployment (Reserved VM)
+# AUTO-START ENABLED: Start bot ONLY on deployment (Reserved VM)
+# CRITICAL: Console bot completely disabled - only deployment bot runs
 # Lock mechanism prevents duplicate instances across gunicorn workers
-start_bot_with_lock()
+if os.getenv('REPLIT_DEPLOYMENT') or os.getenv('REPL_DEPLOYMENT') or os.getenv('IS_DEPLOYMENT'):
+    print("🚀 DEPLOYMENT MODE DETECTED - Starting bot...")
+    start_bot_with_lock()
+else:
+    print("🛑 CONSOLE MODE DETECTED - Bot startup DISABLED (deployment only)")
+    print("ℹ️ This is the workspace console - bot will NOT run here")
+    print("✅ Only the deployment bot on reversed VM is active")
 
 # Create a simple app object for gunicorn compatibility
 class SimpleApp:
