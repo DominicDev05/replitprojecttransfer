@@ -2681,10 +2681,10 @@
   },
   "6dM5CqQ7r3MS61C9MkPbcQQ8aAeFnxoypevxTp34HNzV": {
     "token_name": "Smoking Chicken Fish",
-    "attempts": 2,
-    "last_attempt_time": 1763284138.606227,
+    "attempts": 3,
+    "last_attempt_time": 1763287810.5987315,
     "first_attempt_time": 1763283211.6679416,
-    "last_rejection_reason": "Volume/MC ratio 167.4x exceeds 50.0x limit (STANDARD, 92.0m old)",
+    "last_rejection_reason": "Volume/MC ratio 186.0x exceeds 50.0x limit (STANDARD, 153.2m old)",
     "rejection_history": [
       {
         "time": 1763283211.6679416,
@@ -2693,6 +2693,10 @@
       {
         "time": 1763284138.606227,
         "reason": "Volume/MC ratio 167.4x exceeds 50.0x limit (STANDARD, 92.0m old)"
+      },
+      {
+        "time": 1763287810.5987315,
+        "reason": "Volume/MC ratio 186.0x exceeds 50.0x limit (STANDARD, 153.2m old)"
       }
     ]
   },
