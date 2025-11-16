@@ -1,0 +1,152 @@
+2025-11-16 23:08:41.25
+56617e71
+User
+"url": "https://x.com/i/communities/1989983225746239579",
+2025-11-16 23:08:41.25
+56617e71
+User
+"socials": [
+2025-11-16 23:08:41.25
+56617e71
+User
+2025-11-16 15:08:41,253 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-11-16 23:08:41.25
+56617e71
+User
+]
+2025-11-16 23:08:41.25
+56617e71
+User
+}
+2025-11-16 23:08:41.25
+56617e71
+User
+"url": "https://www.boboonsol.xyz/",
+2025-11-16 23:08:41.25
+56617e71
+User
+2025-11-16 15:08:41,253 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-16 23:08:41.25
+56617e71
+User
+2025-11-16 15:08:41,253 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-16 23:08:41.25
+56617e71
+User
+}
+2025-11-16 23:08:41.25
+56617e71
+User
+"usd": 49155.52,
+2025-11-16 23:08:41.25
+56617e71
+User
+{
+2025-11-16 23:08:41.25
+56617e71
+User
+2025-11-16 15:08:41,253 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Bobo: MC=$202,687, Liquidity=$49,156 (Ratio: 4.1x)
+2025-11-16 23:08:41.25
+56617e71
+User
+2025-11-16 15:08:41,254 - __main__ - INFO - 📈 Analyzing chart trends for Bobo
+2025-11-16 23:08:41.25
+56617e71
+User
+2025-11-16 15:08:41,254 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $3,004 for Bobo (missing data)
+2025-11-16 23:08:41.25
+56617e71
+User
+2025-11-16 15:08:41,254 - dexscreener_data_verifier - INFO - ✅ Data corrected for Bobo using DexScreener
+2025-11-16 23:08:41.25
+56617e71
+User
+2025-11-16 15:08:41,254 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Bobo (missing data)
+2025-11-16 23:08:41.25
+56617e71
+User
+2025-11-16 15:08:41,254 - __main__ - INFO - ✅ Data corrected by DexScreener for Bobo
+2025-11-16 23:08:41.25
+56617e71
+User
+2025-11-16 15:08:41,254 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $1,804,533 for Bobo (missing data)
+2025-11-16 23:08:41.25
+56617e71
+User
+2025-11-16 15:08:41,254 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $49,421 → $49,156 for Bobo (using accurate on-chain data (was $49,421))
+2025-11-16 23:08:41.25
+56617e71
+User
+2025-11-16 15:08:41,254 - chart_analyzer - INFO - 🔍 Starting chart analysis for Dcz1AxD7dF665jMBWacqWsu4g1xjSBWstbS5DGLopump
+2025-11-16 23:08:41.72
+56617e71
+User
+2025-11-16 15:08:41,723 - chart_analyzer - INFO - Retrieved price history for Dcz1AxD7dF665jMBWacqWsu4g1xjSBWstbS5DGLopump: 4 data points
+2025-11-16 23:08:41.72
+56617e71
+User
+2025-11-16 15:08:41,724 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2025-11-16 23:08:41.72
+56617e71
+User
+2025-11-16 15:08:41,724 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-16 23:08:41.72
+56617e71
+User
+2025-11-16 15:08:41,724 - chart_analyzer - INFO - 📊 Trend Score: 1 (direction=neutral, stage=growth)
+2025-11-16 23:08:41.72
+56617e71
+User
+2025-11-16 15:08:41,724 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000057, peak_distance=12.5%, h1_change=-12.5%, entry_signal=NEUTRAL
+2025-11-16 23:08:41.72
+56617e71
+User
+2025-11-16 15:08:41,724 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, growth stage, score=1
+2025-11-16 23:08:41.72
+56617e71
+User
+2025-11-16 15:08:41,724 - __main__ - INFO - 📊 CHART ANALYSIS: Bobo - neutral trend (score: 1, stage: growth)
+2025-11-16 23:08:41.72
+56617e71
+User
+2025-11-16 15:08:41,725 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Bobo (mature, 6.3h): Volume ratio 9.04x, threshold 25.0x, all checks passed
+2025-11-16 23:08:41.72
+56617e71
+User
+2025-11-16 15:08:41,725 - __main__ - INFO - 📊 Chart data for 80/20 system: neutral trend (score: 1), growth stage, bullish: False
+2025-11-16 23:08:41.72
+56617e71
+User
+2025-11-16 15:08:41,725 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: Bobo - Vol/MC: 9.0x, Liquidity: 24.6%
+2025-11-16 23:08:41.72
+56617e71
+User
+2025-11-16 15:08:41,725 - __main__ - INFO - ⚡ EARLY DETECTION: Bobo age 6.3h - no minimum age restriction
+2025-11-16 23:08:41.72
+56617e71
+User
+2025-11-16 15:08:41,726 - __main__ - INFO - 🔍 Real-time market validation for Bobo
+2025-11-16 23:08:41.77
+56617e71
+User
+2025-11-16 15:08:41,775 - market_validator - INFO - ✅ Market validation PASSED for Dcz1AxD7dF665jMBWacqWsu4g1xjSBWstbS5DGLopump
+2025-11-16 23:08:41.77
+56617e71
+User
+2025-11-16 15:08:41,775 - market_validator - INFO - 💰 Market Cap: $202,687.00
+2025-11-16 23:08:41.77
+56617e71
+User
+2025-11-16 15:08:41,775 - __main__ - INFO - ✅ Market cap validation PASSED: $202,687.00
+2025-11-16 23:08:41.77
+56617e71
+User
+2025-11-16 15:08:41,775 - market_validator - INFO - 💧 Liquidity: $49,155.52
+2025-11-16 23:08:41.77
+56617e71
+User
+2025-11-16 15:08:41,775 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying Dcz1AxD7...
+2025-11-16 23:08:43.43
+56617e71
+User
+2025-11-16 15:08:43,435 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Bobo (Dcz1AxD7...)

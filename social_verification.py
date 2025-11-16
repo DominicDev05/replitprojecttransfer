@@ -98,8 +98,8 @@ class SocialVerifier:
             # Get token age for tier calculation
             token_age_hours = token_data.get("age_hours", 24)  # Default to 24h if not available
             
-            # TIERED THRESHOLDS: Market cap AND age determine strictness (Architect-optimized)
-            # Goal: 30-40% social rejection rate instead of 93%
+            # TIERED THRESHOLDS: Market cap AND age determine strictness (Architect-optimized for 10/day signals)
+            # Goal: 25-35% social pass rate to enable ~10 signals/day
             # CRITICAL: Check age FIRST before market cap to ensure mature tokens get strict thresholds
             if token_age_hours >= 24:  # Mature tokens (regardless of market cap)
                 min_tweets, min_users, min_engagement = 10, 6, 300
@@ -109,17 +109,17 @@ class SocialVerifier:
                 min_tweets, min_users, min_engagement = 10, 6, 300
                 required_score = 55
                 threshold_type = "Large-Cap (≥$750K)"
-            elif market_cap < 150000 and token_age_hours < 12:  # Micro-cap + very new
-                min_tweets, min_users, min_engagement = 3, 2, 120
-                required_score = 30  # Lowest bar for very new micro-caps
-                threshold_type = "Micro-Cap Fresh (<$150K, <12h)"
+            elif market_cap <= 250000 and token_age_hours < 12:  # Fresh low-cap (RELAXED for signal volume)
+                min_tweets, min_users, min_engagement = 2, 2, 80  # Architect: Lowered from 3/2/120
+                required_score = 20  # Architect: Lowered from 30 to enable LEARNING signals
+                threshold_type = "Fresh Low-Cap (≤$250K, <12h)"
             elif market_cap < 750000:  # Mid-cap (young tokens only, since ≥24h already handled)
-                min_tweets, min_users, min_engagement = 6, 4, 200
-                required_score = 45
-                threshold_type = "Mid-Cap ($150K-$750K, <24h)"
+                min_tweets, min_users, min_engagement = 4, 3, 150  # Architect: Relaxed from 6/4/200
+                required_score = 40  # Architect: Lowered from 45
+                threshold_type = "Mid-Cap ($250K-$750K, <24h)"
             else:  # Fallback
-                min_tweets, min_users, min_engagement = 6, 4, 200
-                required_score = 45
+                min_tweets, min_users, min_engagement = 4, 3, 150
+                required_score = 40
                 threshold_type = "Standard"
             
             logger.info(f"🐦 Analyzing social activity for {token_name} ({token_symbol})")

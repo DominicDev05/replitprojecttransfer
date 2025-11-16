@@ -3640,5 +3640,31 @@
         "reason": "5min volume spike 406.7x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "5JWn8FKkw5Gv2SfLvrAX5fRyFAiy42kThKC8tBJEDYVW": {
+    "token_name": "Memecoins Ruined People",
+    "attempts": 1,
+    "last_attempt_time": 1763306031.3898427,
+    "first_attempt_time": 1763306031.3898427,
+    "last_rejection_reason": "Volume/MC ratio 66.7x exceeds 50.0x limit (STANDARD, 44.4m old)",
+    "rejection_history": [
+      {
+        "time": 1763306031.3898427,
+        "reason": "Volume/MC ratio 66.7x exceeds 50.0x limit (STANDARD, 44.4m old)"
+      }
+    ]
+  },
+  "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump": {
+    "token_name": "World Record Apple",
+    "attempts": 1,
+    "last_attempt_time": 1763306031.4168706,
+    "first_attempt_time": 1763306031.4168706,
+    "last_rejection_reason": "5min volume spike 112.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1763306031.4168706,
+        "reason": "5min volume spike 112.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
