@@ -1342,10 +1342,10 @@
   },
   "97JvTiKYsuXbXYEAe8m5umzog4QL9TbWBZwDk4fapump": {
     "token_name": "Donni Tee",
-    "attempts": 2,
-    "last_attempt_time": 1763281006.0256715,
+    "attempts": 3,
+    "last_attempt_time": 1763290420.8958151,
     "first_attempt_time": 1763253129.014643,
-    "last_rejection_reason": "Volume/MC ratio 88.2x exceeds 50.0x limit (STANDARD, 1007.1m old)",
+    "last_rejection_reason": "Volume/MC ratio 91.0x exceeds 50.0x limit (STANDARD, 1164.0m old)",
     "rejection_history": [
       {
         "time": 1763253129.014643,
@@ -1354,6 +1354,10 @@
       {
         "time": 1763281006.0256715,
         "reason": "Volume/MC ratio 88.2x exceeds 50.0x limit (STANDARD, 1007.1m old)"
+      },
+      {
+        "time": 1763290420.8958151,
+        "reason": "Volume/MC ratio 91.0x exceeds 50.0x limit (STANDARD, 1164.0m old)"
       }
     ]
   },
