@@ -1,0 +1,17 @@
+2025-11-15 05:46:27.46
+602a0941
+User
+2025-11-14 21:46:27,465 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=22CNpFDsrCCXAjVGwcs2qfzcn8qUn4fziHEiP66dpump decision=BUY_SIGNAL
+
+2025-11-16 01:31:48.26
+cd830daf
+User
+2025-11-15 17:31:48,260 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=grsr3eSoU2Joxdpbob5gAavhnDSyjZMt6UDyVY7pump decision=BUY_SIGNAL
+2025-11-16 02:59:30.32
+15e7532e
+User
+2025-11-15 18:59:30,323 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=9e9XqcxfhM6NQJSDLx8JNYPdXST5rmtwaAwHuc3apump decision=BUY_SIGNAL
+2025-11-16 02:59:30.77
+15e7532e
+User
+{"timestamp": "2025-11-15T18:59:30.778390", "event": "TELEGRAM_SEND", "token_address": "9e9XqcxfhM6NQJSDLx8JNYPdXST5rmtwaAwHuc3apump", "signal_type": "BUY_SIGNAL", "success": true, "message_preview": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n[✅ CODE v2.0 ACTIVE]\n\n🪙 67Rizzmas ($67Rizzmas)\n📐 9e9XqcxfhM6NQJSDLx8JNYPdXST5rmtwaAwHuc3apump\n\n💎 Market Cap: $106K\n🕙 Created: 1 hour ago\n📈 5min Vol: $8K\n\n🎯 Marke", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1892, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1763233170, "text": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n✅ CODE v2.0 ACTIVE\n\n🪙 67Rizzmas ($67Rizzmas)\n📐 9e9XqcxfhM6NQJSDLx8JNYPdXST5rmtwaAwHuc3apump\n\n💎 Market Cap: $106K\n🕙 Created: 1 hour ago\n📈 5min Vol: $8K\n\n🎯 Market Cap Targets\nEntry —> $106K\nMin Target —> $585K (5.5x)\nMax Target —> $1.2M (11.5x)\n\n🤖 Signal Analysis:\n• TREND FORMATION: 1h maturity showing sustained interest\n• QUALITY ENGAGEMENT: High social score (85/100) with organic community\n• EXPLOSIVE VOLUME: 8% of market cap traded in 5 minutes\n• ADEQUATE BACKING: $32K liquidity for medium-sized trades\n\n🧠 AI Reasoning: 🚀 BULLISH SIGNAL (65% confidence)\n\nWhy 67Rizzmas is a BUY:\n1. viral social activity\n2. good liquidity 30.5%\n3. proven resilience\n\n✅ Strong social momentum (85/100) indicates viral potential\n\n🎲 Strategy: High Growth\n📊 Position Size: 3-7% portfolio\n⏰ Time Horizon: 2-7 days\n📈 Entry: IMMEDIATE - High volume confirms strong interest\n\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n🎯 AI Confidence: 65%\n\n💰 Buy on Raydium"}}}

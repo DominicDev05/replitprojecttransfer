@@ -1,0 +1,109 @@
+2025-11-17 04:39:56.64
+937e7f95
+User
+2025-11-16 20:39:56,641 - __main__ - WARNING - Was signaled: True (LEARNING)
+
+2025-11-17 04:52:17.20
+7c1d3732
+User
+2025-11-16 20:52:17,203 - __main__ - WARNING - Was signaled: True (LEARNING)
+2025-11-17 04:55:24.05
+7c1d3732
+User
+2025-11-16 20:55:24,050 - __main__ - WARNING - Was signaled: True (LEARNING)
+2025-11-17 05:04:44.46
+7c1d3732
+User
+2025-11-16 21:04:44,467 - __main__ - WARNING - Was signaled: True (LEARNING)
+2025-11-17 05:07:53.14
+7c1d3732
+User
+2025-11-16 21:07:53,147 - __main__ - WARNING - Was signaled: True (LEARNING)
+2025-11-17 05:08:22.96
+7c1d3732
+User
+2025-11-16 21:08:22,969 - super_ai - INFO - 🎯 [SUPER AI DECISION] Universal Blockchain Protocol → LEARNING (50.0%)
+2025-11-17 05:08:22.97
+7c1d3732
+User
+2025-11-16 21:08:22,970 - super_ai - INFO - 📚 [THRESHOLD CHECK] Confidence 50.0% (50%-64%) → LEARNING Signal for Data Collection
+2025-11-17 05:08:22.97
+7c1d3732
+User
+2025-11-16 21:08:22,970 - __main__ - INFO - 🤖 SUPER AI DECISION: Universal Blockchain Protocol → LEARNING (50.0%)
+2025-11-17 05:08:22.97
+7c1d3732
+User
+2025-11-16 21:08:22,970 - __main__ - INFO - Reasoning: 📚 APPROVED FOR DATA LEARNING (50% confidence)
+2025-11-17 05:08:23.26
+7c1d3732
+User
+2025-11-16 21:08:23,268 - __main__ - INFO - 🎯 SIGNAL APPROVED: Universal Blockchain Protocol | LEARNING | Confidence: 50.0%
+2025-11-17 05:08:23.26
+7c1d3732
+User
+2025-11-16 21:08:23,268 - __main__ - INFO - 🎯 LEARNING SIGNAL: Universal Blockchain Protocol | LEARNING Mode | Confidence: 50.0%
+2025-11-17 05:08:23.26
+7c1d3732
+User
+2025-11-16 21:08:23,268 - __main__ - INFO - 📚 LEARNING SIGNAL: Universal Blockchain Protocol - Approved for data collection
+2025-11-17 05:08:23.64
+7c1d3732
+User
+2025-11-16 21:08:23,642 - outcome_tracker - INFO - 🎯 Registered signal for tracking: Universal Blockchain Protocol (LEARNING, conviction 5)
+2025-11-17 05:08:23.67
+7c1d3732
+User
+2025-11-16 21:08:23,677 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=Universal Blockchain Protocol, signal_type=LEARNING
+2025-11-17 05:08:23.75
+7c1d3732
+User
+2025-11-16 21:08:23,758 - unified_sender - INFO - >>> TELEGRAM SEND PATH: [send_buy_signal] signal_type=LEARNING, token=Universal Blockchain Protocol
+2025-11-17 05:08:23.76
+7c1d3732
+User
+2025-11-16 21:08:23,766 - position_manager - INFO - Entry Reasoning: 📚 APPROVED FOR DATA LEARNING (50% confidence)
+2025-11-17 05:08:25.01
+7c1d3732
+User
+2025-11-16 21:08:25,012 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=9kMeU9mTfayZU48dF1rEC9zAccotdtqam11dJ5Uxpump decision=LEARNING_SIGNAL
+2025-11-17 05:08:28.79
+7c1d3732
+User
+2025-11-16 21:08:28,793 - utils.discovery_deduplicator - INFO - ✅ Updated discovered token 9kMeU9mT... - signal_type=LEARNING, monitoring=TRUE, session_id=5fcc6866-5a4...
+2025-11-17 05:08:29.16
+7c1d3732
+User
+2025-11-16 21:08:29,160 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: Universal Blockchain Protocol, Type: LEARNING, Session: 5fcc6866...
+2025-11-17 05:08:29.16
+7c1d3732
+User
+2025-11-16 21:08:29,159 - __main__ - INFO - 💾 [DATABASE] Signal type: LEARNING, Session: 5fcc6866-5a4...
+2025-11-17 05:08:29.58
+7c1d3732
+User
+2025-11-16 21:08:29,587 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] Universal Blockchain Protocol (LEARNING) - Record ID: 427
+2025-11-17 05:10:28.93
+7c1d3732
+User
+2025-11-16 21:10:28,939 - buy_signal_ai - INFO - 📚 AI LEARNING: UBP - 📉 Loss (Clear loss: -37.5%)
+2025-11-17 05:14:48.33
+7c1d3732
+User
+2025-11-16 21:14:48,329 - __main__ - WARNING - Was signaled: True (LEARNING)
+2025-11-17 05:24:08.65
+7c1d3732
+User
+2025-11-16 21:24:08,659 - __main__ - WARNING - Was signaled: True (LEARNING)
+2025-11-17 05:27:16.20
+7c1d3732
+User
+2025-11-16 21:27:16,207 - __main__ - WARNING - Was signaled: True (LEARNING)
+2025-11-17 05:30:28.80
+7c1d3732
+User
+2025-11-16 21:30:28,809 - __main__ - WARNING - Was signaled: True (LEARNING)
+2025-11-17 05:30:30.46
+7c1d3732
+User
+2025-11-16 21:30:30,460 - __main__ - WARNING - Was signaled: True (LEARNING)
