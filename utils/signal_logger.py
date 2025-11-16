@@ -73,7 +73,8 @@ def log_telegram_send(
     success: bool,
     message_text: str,
     error: Optional[str] = None,
-    telegram_response: Optional[dict] = None
+    telegram_response: Optional[dict] = None,
+    conviction: Optional[int] = None
 ):
     """
     Log Telegram send attempt (success or failure) to ALL 3 layers independently.
@@ -81,11 +82,12 @@ def log_telegram_send(
     
     Args:
         address: Token contract address
-        signal_type: Type of signal being sent
+        signal_type: Type of signal being sent (BUY_SIGNAL, LEARNING_SIGNAL, TP_1, etc.)
         success: Whether Telegram send succeeded
         message_text: Full message text sent to Telegram
         error: Error message if failed
         telegram_response: Raw Telegram API response
+        conviction: Conviction score (0-15) for BUY/LEARNING signals
     """
     record = {
         "timestamp": datetime.utcnow().isoformat(),
@@ -123,6 +125,13 @@ def log_telegram_send(
                 except:
                     pass
             
+            # Extract signal category (BUY, LEARNING, TP, SELL) from signal_type
+            # signal_type format: "BUY_SIGNAL", "LEARNING_SIGNAL", "TP_1", "SELL_SIGNAL"
+            if "_" in signal_type:
+                signal_category = signal_type.split("_")[0]  # BUY, LEARNING, TP, SELL
+            else:
+                signal_category = signal_type
+            
             audit_log = TelegramAuditLog(
                 message_type=signal_type,
                 channel_id=os.environ.get("TELEGRAM_CHANNEL_ID", "UNKNOWN"),
@@ -131,6 +140,8 @@ def log_telegram_send(
                 token_address=address if address != "UNKNOWN" else None,
                 token_name=token_name,
                 token_symbol=token_symbol,
+                signal_type=signal_category,  # NEW: Save signal category to dedicated column
+                conviction=conviction,  # NEW: Save conviction score
                 status_code=200 if success else 500,
                 success=success,
                 error_message=error,
