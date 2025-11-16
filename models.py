@@ -442,6 +442,8 @@ class TelegramAuditLog(db.Model):
     token_address = db.Column(db.String(64), index=True)
     token_name = db.Column(db.String(200))
     token_symbol = db.Column(db.String(50))
+    signal_type = db.Column(db.String(50), index=True)  # BUY, LEARNING, TP, SELL
+    conviction = db.Column(db.Integer)  # Conviction score 0-15
     
     # Delivery status
     status_code = db.Column(db.Integer)  # HTTP status
