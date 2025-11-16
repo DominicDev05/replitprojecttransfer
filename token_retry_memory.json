@@ -2945,5 +2945,18 @@
         "reason": "5min volume spike 344.5x exceeds 50.0x limit (STANDARD)"
       }
     ]
+  },
+  "4JpwaktpCZnrBRBJPKUreww6rpfKYhwYAEyGLGYhTLgt": {
+    "token_name": "batixSol",
+    "attempts": 1,
+    "last_attempt_time": 1763288357.3052824,
+    "first_attempt_time": 1763288357.3052824,
+    "last_rejection_reason": "5min volume spike 374.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1763288357.3052824,
+        "reason": "5min volume spike 374.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
