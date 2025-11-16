@@ -1328,5 +1328,18 @@
         "reason": "Volume/MC ratio 81.2x exceeds 50.0x limit (STANDARD, 348.2m old)"
       }
     ]
+  },
+  "3DCP4EDrV6yAL5T6Dn2aLrMohyiJqNq2axSSMtcL5cch": {
+    "token_name": "Donni Tee",
+    "attempts": 1,
+    "last_attempt_time": 1763252376.502558,
+    "first_attempt_time": 1763252376.502558,
+    "last_rejection_reason": "5min volume spike 115.8x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1763252376.502558,
+        "reason": "5min volume spike 115.8x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
