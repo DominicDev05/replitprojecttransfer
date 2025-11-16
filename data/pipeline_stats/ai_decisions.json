@@ -3358,5 +3358,47 @@
     "pattern_match_count": 243,
     "historical_win_rate": 0.3168724279835391,
     "datetime": "2025-11-16 10:59:56"
+  },
+  {
+    "token_name": "William Eyelash",
+    "token_address": "3qf3AkPFKNcr2zVbnxYeYTYHYLmZSyNRTifgg2UMCTTo",
+    "timestamp": 1763293106.3419824,
+    "ai_confidence": 65.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 6,
+    "market_cap": 102075.79395334069,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (65% confidence)\n\n**Why collecting data on William Eyelash:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bui...",
+    "pattern_match_count": 236,
+    "historical_win_rate": 0.326271186440678,
+    "datetime": "2025-11-16 11:38:26"
+  },
+  {
+    "token_name": "Bobo",
+    "token_address": "Dcz1AxD7dF665jMBWacqWsu4g1xjSBWstbS5DGLopump",
+    "timestamp": 1763299199.73586,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 281368.93808800465,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on Bobo:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historic...",
+    "pattern_match_count": 268,
+    "historical_win_rate": 0.2947761194029851,
+    "datetime": "2025-11-16 13:19:59"
+  },
+  {
+    "token_name": "Santa Inu",
+    "token_address": "GncEcu55v1d2o7Cd4uQAEBD1uTxh6cm56ZApahoFpump",
+    "timestamp": 1763299762.1170068,
+    "ai_confidence": 47.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 117802.46148286888,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (47% confidence)\n\n**Why collecting data on Santa Inu:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
+    "pattern_match_count": 250,
+    "historical_win_rate": 0.304,
+    "datetime": "2025-11-16 13:29:22"
   }
 ]
