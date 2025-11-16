@@ -2702,10 +2702,10 @@
   },
   "4RFLi4z6t1SN54xtkpD6LoAPtKkxnV4mcnQs7YNm1azF": {
     "token_name": "U.S. Crypto Reserve Index",
-    "attempts": 2,
-    "last_attempt_time": 1763284507.6906347,
+    "attempts": 3,
+    "last_attempt_time": 1763288175.0437827,
     "first_attempt_time": 1763283581.7159948,
-    "last_rejection_reason": "Volume/MC ratio 105.2x exceeds 50.0x limit (STANDARD, 652.8m old)",
+    "last_rejection_reason": "Volume/MC ratio 105.2x exceeds 50.0x limit (STANDARD, 713.9m old)",
     "rejection_history": [
       {
         "time": 1763283581.7159948,
@@ -2714,15 +2714,19 @@
       {
         "time": 1763284507.6906347,
         "reason": "Volume/MC ratio 105.2x exceeds 50.0x limit (STANDARD, 652.8m old)"
+      },
+      {
+        "time": 1763288175.0437827,
+        "reason": "Volume/MC ratio 105.2x exceeds 50.0x limit (STANDARD, 713.9m old)"
       }
     ]
   },
   "5WGXhDkmowxgzU1fyBNhuCVyCEvDjAUCZDdcUaLMAwTb": {
     "token_name": "littlepepetoken",
-    "attempts": 2,
-    "last_attempt_time": 1763284507.7000036,
+    "attempts": 3,
+    "last_attempt_time": 1763288175.0544927,
     "first_attempt_time": 1763283581.7258184,
-    "last_rejection_reason": "Volume/MC ratio 70.3x exceeds 50.0x limit (STANDARD, 1144.5m old)",
+    "last_rejection_reason": "Volume/MC ratio 70.3x exceeds 50.0x limit (STANDARD, 1205.6m old)",
     "rejection_history": [
       {
         "time": 1763283581.7258184,
@@ -2731,15 +2735,19 @@
       {
         "time": 1763284507.7000036,
         "reason": "Volume/MC ratio 70.3x exceeds 50.0x limit (STANDARD, 1144.5m old)"
+      },
+      {
+        "time": 1763288175.0544927,
+        "reason": "Volume/MC ratio 70.3x exceeds 50.0x limit (STANDARD, 1205.6m old)"
       }
     ]
   },
   "Dcz1AxD7dF665jMBWacqWsu4g1xjSBWstbS5DGLopump": {
     "token_name": "Bobo",
-    "attempts": 2,
-    "last_attempt_time": 1763284507.7121484,
+    "attempts": 3,
+    "last_attempt_time": 1763288175.1035163,
     "first_attempt_time": 1763283581.7419312,
-    "last_rejection_reason": "5min volume spike 51.2x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "Liquidity/MC ratio 0.2% too low (min 20%)",
     "rejection_history": [
       {
         "time": 1763283581.7419312,
@@ -2748,6 +2756,10 @@
       {
         "time": 1763284507.7121484,
         "reason": "5min volume spike 51.2x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1763288175.1035163,
+        "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
       }
     ]
   },
@@ -2893,14 +2905,18 @@
   },
   "AmqtuUek4Mx3JtyKinnnFECLh9NAbKoubnk6q8vMGV1Q": {
     "token_name": "Bobo",
-    "attempts": 1,
-    "last_attempt_time": 1763287264.4270728,
+    "attempts": 2,
+    "last_attempt_time": 1763288175.069486,
     "first_attempt_time": 1763287264.4270728,
-    "last_rejection_reason": "Volume/MC ratio 111.1x exceeds 50.0x limit (STANDARD, 40.5m old)",
+    "last_rejection_reason": "Volume/MC ratio 141.1x exceeds 50.0x limit (STANDARD, 55.7m old)",
     "rejection_history": [
       {
         "time": 1763287264.4270728,
         "reason": "Volume/MC ratio 111.1x exceeds 50.0x limit (STANDARD, 40.5m old)"
+      },
+      {
+        "time": 1763288175.069486,
+        "reason": "Volume/MC ratio 141.1x exceeds 50.0x limit (STANDARD, 55.7m old)"
       }
     ]
   },

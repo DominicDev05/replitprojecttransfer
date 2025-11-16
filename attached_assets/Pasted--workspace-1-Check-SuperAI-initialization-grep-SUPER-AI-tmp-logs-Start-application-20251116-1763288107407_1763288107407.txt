@@ -1,0 +1,123 @@
+~/workspace$ # 1. Check SuperAI initialization
+grep "SUPER AI" /tmp/logs/Start_application_20251116_101140_460.log | head -30
+
+# 2. Check if any tokens passed filters
+grep "SWEET SPOT SUCCESS" /tmp/logs/Start_application_20251116_101140_460.log
+
+# 3. Check how many tokens were blocked
+grep "PERMANENTLY BLOCKED" /tmp/logs/Start_application_20251116_101140_460.log | wc -l
+
+# 4. Check retry system stats
+grep "Retry system:" /tmp/logs/Start_application_20251116_101140_460.log | tail -5
+
+# 5. See latest discovery cycle
+tail -100 /tmp/logs/Start_application_20251116_101140_460.log
+2025-11-16 09:48:49,052 - start_bot - INFO - 🧠 [SUPER AI] Initializing AI learning system with database...
+2025-11-16 09:48:49,732 - start_bot - INFO - ✅ [SUPER AI] AI learning system initialized with 276 historical patterns
+2025-11-16 09:48:49,732 - start_bot - INFO - 📊 [SUPER AI] Database has 0 TokenPerformance records
+11
+2025-11-16 09:57:59,532 - solana_tracker_discovery - INFO - 🔄 Retry system: 83 ready, 17 cooling down, 82 blocked
+2025-11-16 10:01:03,636 - solana_tracker_discovery - INFO - 🔄 Retry system: 82 ready, 18 cooling down, 82 blocked
+2025-11-16 10:04:05,155 - solana_tracker_discovery - INFO - 🔄 Retry system: 83 ready, 19 cooling down, 82 blocked
+2025-11-16 10:07:07,376 - solana_tracker_discovery - INFO - 🔄 Retry system: 83 ready, 19 cooling down, 82 blocked
+2025-11-16 10:10:09,670 - solana_tracker_discovery - INFO - 🔄 Retry system: 85 ready, 17 cooling down, 82 blocked
+2025-11-16 10:07:08,232 - solana_tracker_discovery - WARNING - ❌ No tokens found for processing
+2025-11-16 10:07:09,567 - start_bot - INFO - 📊 METRICS: 12 discovered → 0 passed volume → 0 for processing
+2025-11-16 10:07:09,567 - start_bot - INFO - ❌ No tokens found in this discovery cycle
+2025-11-16 10:07:09,568 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-11-16 10:07:09,568 - monitoring_hooks - INFO -    🛡️ Rugs blocked: 0
+2025-11-16 10:07:09,568 - monitoring_hooks - INFO -    ⚠️ False rejects: 0
+2025-11-16 10:07:09,568 - monitoring_hooks - INFO -    ⏱️ Avg discovery time: 0.000s
+2025-11-16 10:07:09,568 - monitoring_hooks - INFO -    📤 Signals per hour: 0.0
+2025-11-16 10:07:09,568 - monitoring_hooks - INFO -    🔍 Total discoveries: 0
+2025-11-16 10:07:09,568 - monitoring_hooks - INFO -    📊 Total signals sent: 0
+2025-11-16 10:07:09,568 - monitoring_hooks - INFO -    🚨 Security violations: 0
+2025-11-16 10:07:09,568 - start_bot - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2025-11-16 10:10:09,668 - start_bot - INFO - 🔍 Starting discovery cycle...
+2025-11-16 10:10:09,669 - solana_tracker_discovery - INFO - 🎯 Starting Solana Tracker filtered token discovery...
+2025-11-16 10:10:09,669 - solana_tracker_discovery - INFO - 📚 Loaded 18 already-processed token addresses from memory
+2025-11-16 10:10:09,670 - solana_tracker_discovery - INFO - 🔄 Retry system: 85 ready, 17 cooling down, 82 blocked
+2025-11-16 10:10:09,670 - solana_tracker_discovery - INFO - 🔍 Searching for pre-filtered tokens via Solana Tracker API...
+2025-11-16 10:10:09,670 - solana_tracker_discovery - INFO - 💎 Discovery Strategy: QUALITY CAPS - ESTABLISHED TOKENS
+2025-11-16 10:10:09,670 - solana_tracker_discovery - INFO - API params: {'minCreatedAt': 1763201409670, 'maxCreatedAt': 1763287509670, 'minMarketCap': 100000, 'maxMarketCap': 400000, 'minLiquidity': 5000, 'minVolume_5m': 3000, 'dexId': 'pumpfun', 'sort': 'marketCapUsd:desc', 'limit': 150}
+2025-11-16 10:10:09,670 - solana_tracker_discovery - INFO - Making request to: https://data.solanatracker.io/search
+2025-11-16 10:10:09,670 - solana_tracker_discovery - INFO - Headers: [API key present - not logged for security]
+2025-11-16 10:10:10,589 - solana_tracker_discovery - INFO - Response status: 200
+2025-11-16 10:10:10,589 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"Bdx2MZK29iKxy6BKUVxQbWSBeDejgkPUq7ruZsaZBAD2_Hg1FNwQxjyDePqD4JmevjCsVFrzDzmgA6AQTmVvyDf5H","name":"$$Alternative Coin","symbol":"Altcoin","mint":"Bdx2MZK29iKxy6BKUVxQbWSBeDejgkPUq7ruZsaZBAD2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmbPVnTgK8F1iYzcUw7Kd7N97ZJkdBT3Y7C2zzvQFnQovR","decimals":6,"hasSocials":true,"poolAddress":"Hg1FNwQxjyDePqD4JmevjCsVFrzDzmgA6AQTmVvyDf5H","liquidityUsd":533784.4622877762,"marketCapUsd":3234
+2025-11-16 10:10:10,589 - solana_tracker_discovery - INFO - Successfully fetched 18 tokens from Solana Tracker
+2025-11-16 10:10:10,589 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: $$Alternative Coin (dexId: pumpfun-amm)
+2025-11-16 10:10:10,589 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: U.S. Crypto Reserve Index (dexId: pumpfun-amm)
+2025-11-16 10:10:10,589 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: 💰SAME COIN (dexId: pumpfun-amm)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Same Coin (dexId: pumpfun-amm)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: The Official 67 Coin (no pump.fun dexId found)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: littlepepetoken (dexId: pumpfun-amm)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Same Coin (dexId: pumpfun-amm)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Smoking Chicken Fish (dexId: pumpfun-amm)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Bobo (dexId: pumpfun-amm)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: CoW DAO (no pump.fun dexId found)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Bobo (dexId: pumpfun-amm)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Bloody Buddy (no pump.fun dexId found)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: NeuroMesh (no pump.fun dexId found)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Alternative Coin (dexId: pumpfun-amm)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: jobless (dexId: pumpfun-amm)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Privacy Cat (dexId: pumpfun-amm)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Poly (no pump.fun dexId found)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: IRONMAN (no pump.fun dexId found)
+2025-11-16 10:10:10,590 - solana_tracker_discovery - INFO - ✅ PUMP.FUN VALIDATION: 12 pump.fun tokens after filtering (accepted dexIds: ['pump', 'pumpswap', 'pump.fun', 'pumpfun'])
+2025-11-16 10:10:10,590 - solana_tracker_discovery - WARNING - ⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity
+2025-11-16 10:10:10,590 - solana_tracker_discovery - INFO - 🔍 Successfully discovered 12 tokens for pipeline processing
+2025-11-16 10:10:10,590 - solana_tracker_discovery - INFO - 📊 PIPELINE FILTERING: TokenFilter will apply sweet spot criteria downstream
+2025-11-16 10:10:10,590 - solana_tracker_discovery - INFO - ✅ 12 tokens ready for pipeline processing
+2025-11-16 10:10:10,590 - solana_tracker_discovery - INFO - 📈 Discovery Success: 12 tokens sent to filtering pipeline
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: $$Alternative Coin ($323464 MC)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ Age validated: $$Alternative Coin (96.0 min old)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: U.S. Crypto Reserve Index ($275885 MC)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ Age validated: U.S. Crypto Reserve Index (707.8 min old)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 💰SAME COIN ($257579 MC)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ Age validated: 💰SAME COIN (177.1 min old)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Same Coin ($270358 MC)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ Age validated: Same Coin (53.5 min old)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: littlepepetoken ($236473 MC)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ Age validated: littlepepetoken (1199.5 min old)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Same Coin ($261806 MC)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ Age validated: Same Coin (498.8 min old)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Smoking Chicken Fish ($170096 MC)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ Age validated: Smoking Chicken Fish (153.1 min old)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Bobo ($103350 MC)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ Age validated: Bobo (49.6 min old)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Bobo ($342246 MC)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ Age validated: Bobo (76.9 min old)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Alternative Coin ($164220 MC)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ Age validated: Alternative Coin (739.2 min old)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: jobless ($152548 MC)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ Age validated: jobless (941.8 min old)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Privacy Cat ($131608 MC)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - ✅ Age validated: Privacy Cat (101.1 min old)
+2025-11-16 10:10:10,591 - solana_tracker_discovery - INFO - Age filtering: 12 → 12 tokens
+2025-11-16 10:10:10,597 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for Smoking Chicken Fish (attempt 3) - allowing retry
+2025-11-16 10:10:10,598 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: Smoking Chicken Fish - Volume/MC ratio 186.0x exceeds 50.0x limit (STANDARD, 153.2m old)
+2025-11-16 10:10:10,598 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #3 for Smoking Chicken Fish: Volume/MC ratio 186.0x exceeds 50.0x limit (STANDARD, 153.2m old)
+2025-11-16 10:10:10,598 - token_retry_system - INFO - ⏰ [RetrySystem] Next retry in 180m at 13:10:10
+2025-11-16 10:10:10,607 - token_retry_system - WARNING - ⛔ [RetrySystem] Alternative Coin PERMANENTLY BLOCKED - Volume manipulation: 5-MINUTE VOLUME SPIKE: 35.5x extrapolated ratio (Max for young token: 35.0x)
+2025-11-16 10:10:10,609 - token_retry_system - WARNING - ⛔ [RetrySystem] Privacy Cat PERMANENTLY BLOCKED - Volume manipulation: 5-MINUTE VOLUME SPIKE: 54.6x extrapolated ratio (Max for very_young token: 45.0x)
+2025-11-16 10:10:10,609 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 12 → 0 tokens passed
+2025-11-16 10:10:10,609 - solana_tracker_discovery - INFO - Volume pre-screening: 12 → 0 tokens
+2025-11-16 10:10:10,609 - solana_tracker_discovery - INFO - Normalized 0 tokens with valid data
+2025-11-16 10:10:10,610 - solana_tracker_discovery - INFO - 🔍 ENHANCED DISCOVERY RESULTS:
+2025-11-16 10:10:10,610 - solana_tracker_discovery - INFO -    API returned: 0 tokens
+2025-11-16 10:10:10,610 - solana_tracker_discovery - INFO -    NEW tokens: 0 tokens
+2025-11-16 10:10:10,610 - solana_tracker_discovery - INFO -    Re-evaluation candidates: 0 tokens
+2025-11-16 10:10:10,610 - solana_tracker_discovery - INFO -    TOTAL for processing: 0 tokens
+2025-11-16 10:10:10,610 - solana_tracker_discovery - WARNING - ❌ No tokens found for processing
+2025-11-16 10:10:11,819 - start_bot - INFO - 📊 METRICS: 12 discovered → 0 passed volume → 0 for processing
+2025-11-16 10:10:11,820 - start_bot - INFO - ❌ No tokens found in this discovery cycle
+2025-11-16 10:10:11,820 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-11-16 10:10:11,820 - monitoring_hooks - INFO -    🛡️ Rugs blocked: 0
+2025-11-16 10:10:11,820 - monitoring_hooks - INFO -    ⚠️ False rejects: 0
+2025-11-16 10:10:11,820 - monitoring_hooks - INFO -    ⏱️ Avg discovery time: 0.000s
+2025-11-16 10:10:11,820 - monitoring_hooks - INFO -    📤 Signals per hour: 0.0
+2025-11-16 10:10:11,820 - monitoring_hooks - INFO -    🔍 Total discoveries: 0
+2025-11-16 10:10:11,820 - monitoring_hooks - INFO -    📊 Total signals sent: 0
+2025-11-16 10:10:11,820 - monitoring_hooks - INFO -    🚨 Security violations: 0
+2025-11-16 10:10:11,820 - start_bot - INFO - ⏱️ Waiting 3 minutes before next discovery...</logs>
+</workflow>
