@@ -1,0 +1,65 @@
+2025-11-15 05:47:47.91
+602a0941
+User
+2025-11-14 21:47:47,912 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.580 vs hold 1.000 (gap: -0.420, need: 0.40)
+
+2025-11-16 01:31:54.91
+cd830daf
+User
+2025-11-15 17:31:54,912 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.120 vs hold 0.776 (gap: -0.656, need: 0.40)
+2025-11-16 01:34:18.80
+cd830daf
+User
+2025-11-15 17:34:18,803 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.580 vs hold 1.000 (gap: -0.420, need: 0.40)
+2025-11-16 03:12:30.68
+15e7532e
+User
+2025-11-15 19:12:30,683 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.510 vs hold 0.520 (gap: -0.010, need: 0.40)
+2025-11-16 03:13:43.94
+15e7532e
+User
+2025-11-15 19:13:43,948 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.510 vs hold 0.496 (gap: 0.014, need: 0.40)
+2025-11-16 03:15:03.24
+15e7532e
+User
+2025-11-15 19:15:03,247 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.310 vs hold 0.766 (gap: -0.456, need: 0.40)
+2025-11-16 03:18:38.55
+15e7532e
+User
+2025-11-15 19:18:38,550 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.860 vs hold 0.558 (gap: 0.302, need: 0.40)
+2025-11-17 03:53:01.29
+97b9aa6b
+User
+2025-11-16 19:53:01,292 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.160 vs hold 1.000 (gap: -0.840, need: 0.40)
+2025-11-17 03:55:06.83
+97b9aa6b
+User
+2025-11-16 19:55:06,834 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.560 vs hold 0.840 (gap: -0.280, need: 0.40)
+2025-11-17 04:00:17.14
+97b9aa6b
+User
+2025-11-16 20:00:17,144 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.000 vs hold 1.000 (gap: -1.000, need: 0.40)
+2025-11-17 04:02:51.31
+97b9aa6b
+User
+2025-11-16 20:02:51,318 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.000 vs hold 1.000 (gap: -1.000, need: 0.40)
+2025-11-17 04:03:53.79
+97b9aa6b
+User
+2025-11-16 20:03:53,793 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.000 vs hold 1.000 (gap: -1.000, need: 0.40)
+2025-11-17 04:04:56.22
+97b9aa6b
+User
+2025-11-16 20:04:56,226 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.100 vs hold 0.897 (gap: -0.797, need: 0.40)
+2025-11-17 04:07:07.47
+97b9aa6b
+User
+2025-11-16 20:07:07,475 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.000 vs hold 1.000 (gap: -1.000, need: 0.40)
+2025-11-17 05:09:43.44
+7c1d3732
+User
+2025-11-16 21:09:43,443 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.060 vs hold 1.000 (gap: -0.940, need: 0.40)
+2025-11-17 05:41:18.09
+7c1d3732
+User
+2025-11-16 21:41:18,093 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.000 vs hold 1.000 (gap: -1.000, need: 0.40)
