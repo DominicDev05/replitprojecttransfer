@@ -1,0 +1,109 @@
+2025-11-16 14:49:01.31
+050af172
+User
+2025-11-16 06:49:01,318 - super_ai - INFO - 🎯 [SUPER AI DECISION] hope → LEARNING (45.0%)
+
+2025-11-16 14:49:01.31
+050af172
+User
+2025-11-16 06:49:01,319 - super_ai - INFO - 📚 [THRESHOLD CHECK] Confidence 45.0% (30%-75%) → LEARNING mode
+2025-11-16 14:49:01.31
+050af172
+User
+2025-11-16 06:49:01,319 - __main__ - INFO - 🤖 SUPER AI DECISION: hope → LEARNING (45.0%)
+2025-11-16 14:49:01.31
+050af172
+User
+2025-11-16 06:49:01,319 - __main__ - INFO - Reasoning: 📚 APPROVED FOR DATA LEARNING (45% confidence)
+2025-11-16 14:49:01.62
+050af172
+User
+2025-11-16 06:49:01,624 - __main__ - INFO - 🎯 SIGNAL APPROVED: hope | LEARNING | Confidence: 45.0%
+2025-11-16 14:49:01.62
+050af172
+User
+2025-11-16 06:49:01,624 - __main__ - INFO - 📚 LEARNING SIGNAL: hope - Approved for data collection
+2025-11-16 14:49:01.70
+050af172
+User
+2025-11-16 06:49:01,702 - outcome_tracker - INFO - 🎯 Registered signal for tracking: hope (LEARNING, conviction 4)
+2025-11-16 15:35:03.31
+050af172
+User
+2025-11-16 07:35:03,319 - __main__ - INFO - Reasoning: 📚 APPROVED FOR DATA LEARNING (45% confidence)
+2025-11-16 18:39:18.93
+b7458ff0
+User
+2025-11-16 10:39:18,935 - __main__ - INFO - Reasoning: 📚 APPROVED FOR DATA LEARNING (35% confidence)
+2025-11-16 18:59:20.06
+4ad46a49
+User
+2025-11-16 10:59:20,060 - super_ai - INFO - 🎯 [SUPER AI DECISION] The Privacy Mascot → LEARNING (58.0%)
+2025-11-16 18:59:20.06
+4ad46a49
+User
+2025-11-16 10:59:20,061 - __main__ - INFO - Reasoning: 📚 APPROVED FOR DATA LEARNING (58% confidence)
+2025-11-16 18:59:20.06
+4ad46a49
+User
+2025-11-16 10:59:20,060 - super_ai - INFO - 📚 [THRESHOLD CHECK] Confidence 58.0% (30%-75%) → LEARNING mode
+2025-11-16 18:59:20.06
+4ad46a49
+User
+2025-11-16 10:59:20,061 - __main__ - INFO - 🤖 SUPER AI DECISION: The Privacy Mascot → LEARNING (58.0%)
+2025-11-16 18:59:20.36
+4ad46a49
+User
+2025-11-16 10:59:20,365 - __main__ - INFO - 🎯 SIGNAL APPROVED: The Privacy Mascot | LEARNING | Confidence: 58.0%
+2025-11-16 18:59:20.36
+4ad46a49
+User
+2025-11-16 10:59:20,365 - __main__ - INFO - 🎯 LEARNING SIGNAL: The Privacy Mascot | LEARNING Mode | Confidence: 58.0%
+2025-11-16 21:20:17.35
+56617e71
+User
+2025-11-16 13:20:17,352 - super_ai - INFO - 🎯 [SUPER AI DECISION] Bobo → LEARNING (37.0%)
+2025-11-16 21:20:17.35
+56617e71
+User
+2025-11-16 13:20:17,352 - super_ai - INFO - 📚 [THRESHOLD CHECK] Confidence 37.0% (30%-75%) → LEARNING mode
+2025-11-17 03:50:12.86
+97b9aa6b
+User
+2025-11-16 19:50:12,869 - super_ai - INFO - 🎯 [SUPER AI DECISION] The Official 41 Coin → LEARNING (65.0%)
+2025-11-17 03:50:12.86
+97b9aa6b
+User
+2025-11-16 19:50:12,869 - super_ai - WARNING - ⚠️ [CONVICTION FAILURE DOWNGRADE] The Official 41 Coin: Conviction system error → Forced LEARNING
+2025-11-17 03:50:12.86
+97b9aa6b
+User
+2025-11-16 19:50:12,869 - super_ai - ERROR - Result: Signal will be downgraded to LEARNING/REJECT to maintain quality gate
+2025-11-17 03:50:12.87
+97b9aa6b
+User
+2025-11-16 19:50:12,870 - __main__ - INFO - 🤖 SUPER AI DECISION: The Official 41 Coin → LEARNING (65.0%)
+2025-11-17 03:50:12.87
+97b9aa6b
+User
+2025-11-16 19:50:12,870 - __main__ - INFO - Reasoning: AI confidence 65.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model...
+2025-11-17 03:50:12.87
+97b9aa6b
+User
+2025-11-16 19:50:12,870 - super_ai - INFO - 📚 [THRESHOLD CHECK] Confidence 65.0% (50%-64%) → LEARNING Signal for Data Collection
+2025-11-17 03:50:13.26
+97b9aa6b
+User
+2025-11-16 19:50:13,266 - __main__ - INFO - 📚 LEARNING SIGNAL: The Official 41 Coin - Approved for data collection
+2025-11-17 03:50:13.26
+97b9aa6b
+User
+2025-11-16 19:50:13,266 - __main__ - INFO - 🎯 SIGNAL APPROVED: The Official 41 Coin | LEARNING | Confidence: 65.0%
+2025-11-17 03:50:13.26
+97b9aa6b
+User
+2025-11-16 19:50:13,266 - __main__ - INFO - 🎯 LEARNING SIGNAL: The Official 41 Coin | LEARNING Mode | Confidence: 65.0%
+2025-11-17 03:50:13.52
+97b9aa6b
+User
+2025-11-16 19:50:13,526 - outcome_tracker - INFO - 🎯 Registered signal for tracking: The Official 41 Coin (LEARNING, conviction 6)

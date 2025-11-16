@@ -1,0 +1,101 @@
+2025-11-17 02:47:01.04
+56617e71
+User
+2025-11-16 18:47:01,043 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 8 → 1 tokens passed
+2025-11-17 02:53:12.37
+56617e71
+User
+2025-11-16 18:53:12,369 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 10 → 1 tokens passed
+
+2025-11-17 02:53:12.37
+56617e71
+User
+2025-11-16 18:53:12,370 - solana_tracker_discovery - INFO - Volume pre-screening: 10 → 1 tokens
+2025-11-17 02:56:17.91
+56617e71
+User
+2025-11-16 18:56:17,911 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 11 → 2 tokens passed
+2025-11-17 02:59:24.61
+56617e71
+User
+2025-11-16 18:59:24,613 - solana_tracker_discovery - INFO - Volume pre-screening: 12 → 1 tokens
+2025-11-17 02:59:24.61
+56617e71
+User
+2025-11-16 18:59:24,613 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 12 → 1 tokens passed
+2025-11-17 03:08:37.89
+56617e71
+User
+2025-11-16 19:08:37,896 - solana_tracker_discovery - INFO - Volume pre-screening: 12 → 1 tokens
+2025-11-17 03:14:44.94
+56617e71
+User
+2025-11-16 19:14:44,946 - solana_tracker_discovery - INFO - Volume pre-screening: 13 → 1 tokens
+2025-11-17 03:14:44.94
+56617e71
+User
+2025-11-16 19:14:44,946 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 13 → 1 tokens passed
+2025-11-17 03:17:50.00
+56617e71
+User
+2025-11-16 19:17:50,004 - solana_tracker_discovery - INFO - Volume pre-screening: 9 → 1 tokens
+2025-11-17 03:17:50.00
+56617e71
+User
+2025-11-16 19:17:50,004 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 9 → 1 tokens passed
+2025-11-17 03:20:54.28
+56617e71
+User
+2025-11-16 19:20:54,285 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 9 → 1 tokens passed
+2025-11-17 03:23:59.64
+56617e71
+User
+2025-11-16 19:23:59,647 - solana_tracker_discovery - INFO - Volume pre-screening: 8 → 0 tokens
+2025-11-17 03:23:59.64
+56617e71
+User
+2025-11-16 19:23:59,647 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 8 → 0 tokens passed
+2025-11-17 03:27:04.13
+56617e71
+User
+2025-11-16 19:27:04,139 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 11 → 2 tokens passed
+2025-11-17 03:30:09.42
+56617e71
+User
+2025-11-16 19:30:09,428 - solana_tracker_discovery - INFO - Volume pre-screening: 10 → 0 tokens
+2025-11-17 03:33:13.85
+56617e71
+User
+2025-11-16 19:33:13,852 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 12 → 0 tokens passed
+2025-11-17 03:39:16.68
+56617e71
+User
+2025-11-16 19:39:16,685 - solana_tracker_discovery - INFO - Volume pre-screening: 13 → 0 tokens
+2025-11-17 03:42:18.87
+56617e71
+User
+2025-11-16 19:42:18,872 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 10 → 0 tokens passed
+2025-11-17 03:42:18.87
+56617e71
+User
+2025-11-16 19:42:18,872 - solana_tracker_discovery - INFO - Volume pre-screening: 10 → 0 tokens
+2025-11-17 03:45:23.19
+56617e71
+User
+2025-11-16 19:45:23,197 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 11 → 1 tokens passed
+2025-11-17 03:45:23.19
+56617e71
+User
+2025-11-16 19:45:23,198 - solana_tracker_discovery - INFO - Volume pre-screening: 11 → 1 tokens
+2025-11-17 03:48:28.04
+56617e71
+User
+2025-11-16 19:48:28,048 - solana_tracker_discovery - INFO - Volume pre-screening: 9 → 1 tokens
+2025-11-17 03:48:28.04
+56617e71
+User
+2025-11-16 19:48:28,048 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 9 → 1 tokens passed
+2025-11-17 03:53:22.04
+97b9aa6b
+User
+2025-11-16 19:53:22,045 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 10 → 3 tokens passed
