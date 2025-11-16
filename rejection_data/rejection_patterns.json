@@ -145,11 +145,11 @@
   },
   "DUPLICATE_DISCOVERY_SECURITY_RISK": {
     "rejection_pattern": "DUPLICATE_DISCOVERY_SECURITY_RISK",
-    "count": 1,
-    "avg_market_cap": 159960.96145024197,
-    "avg_liquidity": 41106.33,
-    "avg_volume_24h": 994305.79,
+    "count": 2,
+    "avg_market_cap": 171250.29915601993,
+    "avg_liquidity": 42676.31,
+    "avg_volume_24h": 997631.125,
     "first_seen": "2025-11-16T00:19:41.216982",
-    "last_seen": "2025-11-16T00:19:41.216987"
+    "last_seen": "2025-11-16T00:22:45.499320"
   }
 }
