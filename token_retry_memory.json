@@ -2425,10 +2425,10 @@
   },
   "7Z1ugNU86JRHmsNpu782t9uqVRVY5ajWrUda7m7776wh": {
     "token_name": "Same Coin",
-    "attempts": 3,
-    "last_attempt_time": 1763281375.5194697,
+    "attempts": 4,
+    "last_attempt_time": 1763292188.16771,
     "first_attempt_time": 1763276747.3398504,
-    "last_rejection_reason": "Volume/MC ratio 125.4x exceeds 50.0x limit (STANDARD, 391.5m old)",
+    "last_rejection_reason": "Volume/MC ratio 125.4x exceeds 50.0x limit (STANDARD, 571.7m old)",
     "rejection_history": [
       {
         "time": 1763276747.3398504,
@@ -2441,6 +2441,10 @@
       {
         "time": 1763281375.5194697,
         "reason": "Volume/MC ratio 125.4x exceeds 50.0x limit (STANDARD, 391.5m old)"
+      },
+      {
+        "time": 1763292188.16771,
+        "reason": "Volume/MC ratio 125.4x exceeds 50.0x limit (STANDARD, 571.7m old)"
       }
     ]
   },
