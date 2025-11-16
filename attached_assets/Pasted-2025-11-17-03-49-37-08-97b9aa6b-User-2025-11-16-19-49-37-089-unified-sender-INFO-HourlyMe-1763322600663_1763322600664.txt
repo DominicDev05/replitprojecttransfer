@@ -1,0 +1,109 @@
+2025-11-17 03:49:37.08
+97b9aa6b
+User
+2025-11-16 19:49:37,089 - unified_sender - INFO - ✅ HourlyMetricsDB initialized in UnifiedSender
+2025-11-17 03:49:37.10
+97b9aa6b
+User
+2025-11-16 19:49:37,100 - rejection_tracker - INFO - Rejection tracker initialized: rejection_data
+2025-11-17 03:49:37.56
+97b9aa6b
+User
+2025-11-16 19:49:37,564 - redis_rejection_cache - INFO - ✅ Fallback in-memory rejection cache enabled with PROGRESSIVE TIMEOUTS
+2025-11-17 03:49:37.56
+97b9aa6b
+User
+2025-11-16 19:49:37,564 - redis_rejection_cache - WARNING - ⚠️ Redis not installed - rejection cache disabled
+2025-11-17 03:49:39.94
+97b9aa6b
+User
+2025-11-16 19:49:39,945 - __main__ - INFO - 💾 [DATABASE STARTUP] Total tables: 16
+2025-11-17 03:49:39.94
+97b9aa6b
+User
+2025-11-16 19:49:39,944 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'production_logs' exists ✅
+2025-11-17 03:49:40.22
+97b9aa6b
+User
+2025-11-16 19:49:40,228 - __main__ - INFO - 🧠 [SUPER AI] Initializing AI learning system with database...
+2025-11-17 03:49:40.56
+97b9aa6b
+User
+2025-11-16 19:49:40,566 - super_ai - INFO - ✅ [DATABASE] Loaded 127 historical trades from token_performance table
+2025-11-17 03:49:40.58
+97b9aa6b
+User
+2025-11-16 19:49:40,582 - super_ai - INFO - 📊 TOTAL: 404 historical patterns loaded (127 from DB, 277 from JSON)
+2025-11-17 03:49:40.58
+97b9aa6b
+User
+2025-11-16 19:49:40,581 - super_ai - INFO - 📄 [JSON FALLBACK] Loaded 277 additional historical trades from buy_outcomes.json
+2025-11-17 03:49:40.58
+97b9aa6b
+User
+2025-11-16 19:49:40,583 - super_ai - INFO - 📊 Data sources: 127 from database, 277 from JSON fallback
+2025-11-17 03:49:40.58
+97b9aa6b
+User
+2025-11-16 19:49:40,583 - super_ai - INFO - 📚 Loaded 404 historical patterns from database
+2025-11-17 03:49:40.58
+97b9aa6b
+User
+2025-11-16 19:49:40,583 - super_ai - INFO - 📚 Loaded 404 historical patterns for analysis
+2025-11-17 03:49:40.58
+97b9aa6b
+User
+2025-11-16 19:49:40,583 - super_ai - INFO - ✅ SuperAI initialized with database session for AI learning
+2025-11-17 03:49:40.58
+97b9aa6b
+User
+2025-11-16 19:49:40,583 - super_ai - INFO - 🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE
+2025-11-17 03:49:40.83
+97b9aa6b
+User
+2025-11-16 19:49:40,837 - __main__ - INFO - ✅ [SUPER AI] AI learning system initialized with 404 historical patterns
+
+2025-11-17 03:49:40.83
+97b9aa6b
+User
+2025-11-16 19:49:40,837 - __main__ - INFO - 📊 [SUPER AI] Database has 127 TokenPerformance records
+2025-11-17 03:49:41.55
+97b9aa6b
+User
+2025-11-16 19:49:41,551 - __main__ - INFO - 📊 Token tracking system has been reset - tracking new tokens only
+2025-11-17 03:49:41.55
+97b9aa6b
+User
+2025-11-16 19:49:41,551 - __main__ - INFO - 🚀 Starting Solana Token Discovery Bot
+2025-11-17 03:49:41.55
+97b9aa6b
+User
+2025-11-16 19:49:41,552 - __main__ - INFO - ✅ Berlin hourly report scheduler started - reports at XX:00 only
+2025-11-17 03:49:41.55
+97b9aa6b
+User
+2025-11-16 19:49:41,552 - bot_reliability_monitor - INFO - ⏳ Startup grace period: 120s (heartbeat checks disabled)
+2025-11-17 03:49:41.55
+97b9aa6b
+User
+2025-11-16 19:49:41,552 - bot_reliability_monitor - INFO - ✅ Reliability monitoring enabled
+2025-11-17 03:49:41.55
+97b9aa6b
+User
+2025-11-16 19:49:41,552 - bot_reliability_monitor - INFO - 🔍 Bot reliability monitor started
+2025-11-17 03:49:41.66
+97b9aa6b
+User
+2025-11-16 19:49:41,663 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-17 03:49:41.66
+97b9aa6b
+User
+2025-11-16 19:49:41,663 - passive_learning - INFO - 🎓 Passive Learning Tracker initialized
+2025-11-17 03:49:41.66
+97b9aa6b
+User
+2025-11-16 19:49:41,663 - passive_learning - INFO - Dead token threshold: $20,000 MC
+2025-11-17 03:49:41.66
+97b9aa6b
+User
+2025-11-16 19:49:41,663 - passive_learning - INFO - Stagnant timeout: 24h
