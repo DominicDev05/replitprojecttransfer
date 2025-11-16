@@ -29,8 +29,18 @@
       "ai_reasoning": "AI confidence 35.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
       "market_cap": 113751.13433601755,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1763311664.3364174,
+      "token_name": "jobless",
+      "token_address": "HCtTJiDYhQ7uqefTvDeDTQGgnvtNVqL5rPfNDKSQpump",
+      "category": "CONVICTION_FAILURE",
+      "ai_confidence": 48.0,
+      "ai_reasoning": "AI confidence 48.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
+      "market_cap": 238142.09860661725,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1763309983.909513,
-  "total_signals": 3
+  "last_updated": 1763311664.3364239,
+  "total_signals": 4
 }

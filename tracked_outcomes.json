@@ -19262,5 +19262,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "HCtTJiDYhQ7uqefTvDeDTQGgnvtNVqL5rPfNDKSQpump": {
+    "token_address": "HCtTJiDYhQ7uqefTvDeDTQGgnvtNVqL5rPfNDKSQpump",
+    "token_name": "jobless",
+    "token_symbol": "jobless",
+    "signal_timestamp": "2025-11-16T16:47:44.288150",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "entry_price": 0.0002414,
+    "entry_market_cap": 238142.09860661725,
+    "entry_liquidity": 52090.66,
+    "entry_volume_24h": 1768211.76,
+    "age_hours_at_signal": 22.32171788388889,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "bullish",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0002414,
+    "worst_price": 0.0002414,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

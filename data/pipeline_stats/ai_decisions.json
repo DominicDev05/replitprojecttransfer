@@ -3442,5 +3442,19 @@
     "pattern_match_count": 243,
     "historical_win_rate": 0.3168724279835391,
     "datetime": "2025-11-16 16:19:43"
+  },
+  {
+    "token_name": "jobless",
+    "token_address": "HCtTJiDYhQ7uqefTvDeDTQGgnvtNVqL5rPfNDKSQpump",
+    "timestamp": 1763311664.2451518,
+    "ai_confidence": 48.0,
+    "signal_category": "CONVICTION_FAILURE",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 238142.09860661725,
+    "ai_reasoning": "AI confidence 48.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
+    "pattern_match_count": 274,
+    "historical_win_rate": 0.28832116788321166,
+    "datetime": "2025-11-16 16:47:44"
   }
 ]

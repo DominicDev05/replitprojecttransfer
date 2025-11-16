@@ -2692,13 +2692,13 @@
   },
   "2025-11-16": {
     "date": "2025-11-16",
-    "total_decisions": 20,
+    "total_decisions": 21,
     "high_confidence_bullish": 0,
-    "learning_signals": 20,
-    "avg_ai_confidence": 49.05,
-    "avg_conviction_score": 4.35,
-    "confidence_sum": 981.0,
-    "conviction_sum": 87,
+    "learning_signals": 21,
+    "avg_ai_confidence": 49.0,
+    "avg_conviction_score": 4.333333333333333,
+    "confidence_sum": 1029.0,
+    "conviction_sum": 91,
     "tokens_processed": [
       "Alternative Coin",
       "Mayhem Mode",
@@ -2719,7 +2719,8 @@
       "Santa Inu",
       "shit coin",
       "World Record Apple",
-      "UFO COIN"
+      "UFO COIN",
+      "jobless"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

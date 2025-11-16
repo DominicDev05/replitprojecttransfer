@@ -145,20 +145,20 @@
   },
   "DUPLICATE_DISCOVERY_SECURITY_RISK": {
     "rejection_pattern": "DUPLICATE_DISCOVERY_SECURITY_RISK",
-    "count": 161,
-    "avg_market_cap": 168293.9051907644,
-    "avg_liquidity": 42619.61124223604,
-    "avg_volume_24h": 1109729.1404968943,
+    "count": 162,
+    "avg_market_cap": 168347.53387059426,
+    "avg_liquidity": 42619.21314814816,
+    "avg_volume_24h": 1105971.027222222,
     "first_seen": "2025-11-16T00:19:41.216982",
-    "last_seen": "2025-11-16T16:44:36.524050"
+    "last_seen": "2025-11-16T16:47:46.884978"
   },
   "TELEGRAM_FAILED_OTHER": {
     "rejection_pattern": "TELEGRAM_FAILED_OTHER",
-    "count": 2,
-    "avg_market_cap": 112765.39329996229,
-    "avg_liquidity": 32983.64,
-    "avg_volume_24h": 115971.08499999999,
+    "count": 3,
+    "avg_market_cap": 154557.62840218062,
+    "avg_liquidity": 39352.64666666667,
+    "avg_volume_24h": 666717.9766666667,
     "first_seen": "2025-11-16T16:10:14.204980",
-    "last_seen": "2025-11-16T16:19:44.658579"
+    "last_seen": "2025-11-16T16:47:45.032740"
   }
 }

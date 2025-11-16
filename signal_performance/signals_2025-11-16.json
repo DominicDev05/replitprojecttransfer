@@ -523,5 +523,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-11-16T16:47:44.333251",
+    "token_name": "jobless",
+    "token_symbol": "jobless",
+    "token_address": "HCtTJiDYhQ7uqefTvDeDTQGgnvtNVqL5rPfNDKSQpump",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "confidence_percentage": 48.0,
+    "market_cap_at_signal": 238142.09860661725,
+    "liquidity_at_signal": 52090.66,
+    "volume_5min_at_signal": 3042.0,
+    "volume_24h_at_signal": 1768211.76,
+    "price_at_signal": 0.0002414,
+    "age_hours_at_signal": 22.32171788388889,
+    "social_score": 85,
+    "tweet_count": 24,
+    "unique_users": 14,
+    "avg_engagement": 500.0,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

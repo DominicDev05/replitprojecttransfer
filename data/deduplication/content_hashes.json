@@ -50,5 +50,16 @@
       "reason": "Loss protection - TP 1/3, \u26a0\ufe0f ATH DUMP: -31.1% from ATH (19%), moderate reversal risk, high volatility regime. Current ROI: -18.2%",
       "monitoring_hours": 0.22673187408182355
     }
+  },
+  "4302af2fd8bffbb3": {
+    "timestamp": 1763311664.7950048,
+    "token_address": "HCtTJiDYhQ7uqefTvDeDTQGgnvtNVqL5rPfNDKSQpump",
+    "token_name": "jobless",
+    "signal_type": "buy",
+    "process_id": 15537,
+    "content_hash": "4302af2fd8bffbb3",
+    "metadata": {
+      "blocked_reason": "Confidence 48.0% below 50% minimum for DATA_COLLECTION"
+    }
   }
 }
