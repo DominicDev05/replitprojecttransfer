@@ -1,0 +1,199 @@
+025-11-16 19:37:52,446 - berlin_hourly_scheduler - INFO - ⏰ Sleeping 1328s until next top of hour: 21:00:00
+2025-11-16 19:37:52,446 - passive_learning - INFO - 🎓 Passive learning tracker started
+2025-11-16 19:37:52,456 - passive_learning - INFO - 📂 Loaded learning state for Apple
+2025-11-16 19:37:52,456 - passive_learning - INFO - 🔍 Checking 1/1 learning tokens (adaptive intervals)
+2025-11-16 19:37:52,456 - passive_learning - INFO - 📊 Checking Apple (interval: 15min)
+2025-11-16 19:37:52,521 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump
+2025-11-16 19:37:52,521 - passive_learning - WARNING - ⚠️ No data for Apple (failure 5/5)
+2025-11-16 19:37:52,521 - passive_learning - WARNING - 🚫 Apple failed 5 checks - marking as delisted
+2025-11-16 19:37:52,522 - exit_strategy_ai - INFO - 📚 Post-exit learning recorded: Apple - token_delisted
+2025-11-16 19:37:52,522 - exit_strategy_ai - INFO -    Exit: -18.2% → Peak after: -100.0%
+2025-11-16 19:37:52,522 - exit_strategy_ai - WARNING - 🚫 INVALID OUTCOME: All prices/ROI are zero for DoLdHPVQ...
+2025-11-16 19:37:52,522 - exit_strategy_ai - WARNING - 🚫 Filtered out 1 invalid outcomes before saving
+2025-11-16 19:37:52,523 - exit_strategy_ai - INFO - 💾 Exit strategy learning data saved
+2025-11-16 19:37:52,523 - passive_learning - INFO - ✅ Fed learning outcome to exit AI: token_delisted
+2025-11-16 19:37:52,523 - buy_signal_ai - INFO - 📊 Updated conviction 5: 0.0% success, -18.2% avg ROI, 0 10x hits
+2025-11-16 19:37:52,536 - buy_signal_ai - INFO - 💾 Buy learning data saved
+2025-11-16 19:37:52,536 - buy_signal_ai - INFO - 📚 Buy AI learned from post-exit: Apple - token_delisted
+2025-11-16 19:37:52,536 - passive_learning - INFO - ✅ Fed learning outcome to buy signal AI: token_delisted
+2025-11-16 19:37:52,536 - passive_learning - INFO - ✅ Stopped tracking delisted token Apple - data saved for AI learning
+2025-11-16 19:37:52,637 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for Buag3WZq...
+2025-11-16 19:37:52,637 - dexscreener_data_verifier - INFO -    Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt']
+2025-11-16 19:37:52,637 - dexscreener_data_verifier - INFO -    Liquidity structure: {
+  "usd": 168664.9,
+  "base": 405684890,
+  "quote": 610.6794
+}
+2025-11-16 19:37:52,637 - dexscreener_data_verifier - INFO -    Labels: []
+2025-11-16 19:37:52,637 - dexscreener_data_verifier - INFO -    Boosts: {}
+2025-11-16 19:37:52,637 - dexscreener_data_verifier - INFO -    Info: {}
+2025-11-16 19:37:52,637 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for The Official 41 Coin: MC=$208,774, Liquidity=$168,665 (Ratio: 1.2x)
+2025-11-16 19:37:52,637 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $167,437 → $168,665 for The Official 41 Coin (using accurate on-chain data (was $167,437))
+2025-11-16 19:37:52,637 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for The Official 41 Coin (missing data)
+2025-11-16 19:37:52,637 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $4,377,949 for The Official 41 Coin (missing data)
+2025-11-16 19:37:52,637 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $981,458 for The Official 41 Coin (missing data)
+2025-11-16 19:37:52,637 - dexscreener_data_verifier - INFO - ✅ Data corrected for The Official 41 Coin using DexScreener
+2025-11-16 19:37:52,637 - start_bot - INFO - ✅ Data corrected by DexScreener for The Official 41 Coin
+2025-11-16 19:37:52,637 - start_bot - INFO - 📈 Analyzing chart trends for The Official 41 Coin
+2025-11-16 19:37:52,637 - chart_analyzer - INFO - 🔍 Starting chart analysis for Buag3WZq5eZHDmigJq7pefhC8mnb3tjx6tdEtdVa66GJ
+2025-11-16 19:37:53,085 - chart_analyzer - INFO - Retrieved price history for Buag3WZq5eZHDmigJq7pefhC8mnb3tjx6tdEtdVa66GJ: 4 data points
+2025-11-16 19:37:53,086 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000034, peak_distance=-61.0%, h1_change=635.0%, entry_signal=AVOID_OVEREXTENDED
+2025-11-16 19:37:53,086 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-11-16 19:37:53,086 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-11-16 19:37:53,086 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-16 19:37:53,086 - start_bot - WARNING - ⚠️ CHART SAFETY FILTER: The Official 41 Coin blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-16 19:37:53,087 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating The Official 41 Coin - retry system candidate
+2025-11-16 19:37:53,088 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: The Official 41 Coin
+2025-11-16 19:37:53,089 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for The Official 41 Coin - allowing processing
+2025-11-16 19:37:53,090 - start_bot - INFO - 💾 Saved The Official 41 Coin (3dYXT71b...) to memory to prevent reprocessing
+2025-11-16 19:37:53,090 - start_bot - INFO - 🔍 Verifying data with DexScreener for The Official 41 Coin
+2025-11-16 19:37:53,222 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 3dYXT71b...
+2025-11-16 19:37:53,222 - dexscreener_data_verifier - INFO -    Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-16 19:37:53,222 - dexscreener_data_verifier - INFO -    Liquidity structure: {
+  "usd": 40113.19,
+  "base": 125297161,
+  "quote": 146.008149
+}
+2025-11-16 19:37:53,222 - dexscreener_data_verifier - INFO -    Labels: []
+2025-11-16 19:37:53,222 - dexscreener_data_verifier - INFO -    Boosts: {}
+2025-11-16 19:37:53,222 - dexscreener_data_verifier - INFO -    Info: {
+  "imageUrl": "https://cdn.dexscreener.com/cms/images/f99ad5ed4d2f4687f730ea8d25f5df1cb99c8e321c3edb1990dcacaaedb2fbbb?width=64&height=64&quality=90",
+  "header": "https://cdn.dexscreener.com/cms/images/5927c4757768bda31820bcd34fec0b815975929d21ffd176c853ae13010c45cc?width=128&height=128&quality=90",
+  "openGraph": "https://cdn.dexscreener.com/token-images/og/solana/3dYXT71bZn3JAmpzAYfJsDoyM16pfXFVeUPFDK9Ppump?timestamp=1763321700000",
+  "websites": [
+    {
+      "url": "https://www.41coin.xyz/",
+      "label": "Website"
+    }
+  ],
+  "socials": [
+    {
+      "url": "https://x.com/Official41coin",
+      "type": "twitter"
+    }
+  ]
+}
+2025-11-16 19:37:53,222 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for The Official 41 Coin: MC=$159,963, Liquidity=$40,113 (Ratio: 4.0x)
+2025-11-16 19:37:53,222 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $40,843 → $40,113 for The Official 41 Coin (using accurate on-chain data (was $40,843))
+2025-11-16 19:37:53,222 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for The Official 41 Coin (missing data)
+2025-11-16 19:37:53,222 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $372,844 for The Official 41 Coin (missing data)
+2025-11-16 19:37:53,222 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $18,469 for The Official 41 Coin (missing data)
+2025-11-16 19:37:53,222 - dexscreener_data_verifier - INFO - ✅ Data corrected for The Official 41 Coin using DexScreener
+2025-11-16 19:37:53,223 - start_bot - INFO - ✅ Data corrected by DexScreener for The Official 41 Coin
+2025-11-16 19:37:53,223 - start_bot - INFO - 📈 Analyzing chart trends for The Official 41 Coin
+2025-11-16 19:37:53,223 - chart_analyzer - INFO - 🔍 Starting chart analysis for 3dYXT71bZn3JAmpzAYfJsDoyM16pfXFVeUPFDK9Ppump
+2025-11-16 19:37:53,648 - chart_analyzer - INFO - Retrieved price history for 3dYXT71bZn3JAmpzAYfJsDoyM16pfXFVeUPFDK9Ppump: 4 data points
+2025-11-16 19:37:53,649 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000043, peak_distance=14.3%, h1_change=161.0%, entry_signal=AVOID_OVEREXTENDED
+2025-11-16 19:37:53,649 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-11-16 19:37:53,649 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-11-16 19:37:53,649 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-16 19:37:53,649 - start_bot - WARNING - ⚠️ CHART SAFETY FILTER: The Official 41 Coin blocked - Token overextended - likely post-pump blow-off top (signals=4)
+2025-11-16 19:37:53,650 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-11-16 19:37:53,650 - monitoring_hooks - INFO -    🛡️ Rugs blocked: 0
+2025-11-16 19:37:53,650 - monitoring_hooks - INFO -    ⚠️ False rejects: 0
+2025-11-16 19:37:53,650 - monitoring_hooks - INFO -    ⏱️ Avg discovery time: 0.000s
+2025-11-16 19:37:53,650 - monitoring_hooks - INFO -    📤 Signals per hour: 0.0
+2025-11-16 19:37:53,651 - monitoring_hooks - INFO -    🔍 Total discoveries: 0
+2025-11-16 19:37:53,651 - monitoring_hooks - INFO -    📊 Total signals sent: 0
+2025-11-16 19:37:53,651 - monitoring_hooks - INFO -    🚨 Security violations: 0
+2025-11-16 19:37:53,651 - start_bot - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2025-11-16 19:39:40,557 - bot_reliability_monitor - INFO - ⏳ Startup grace period: 9s remaining...
+2025-11-16 19:40:53,751 - start_bot - INFO - 🔍 Starting discovery cycle...
+2025-11-16 19:40:53,752 - solana_tracker_discovery - INFO - 🎯 Starting Solana Tracker filtered token discovery...
+2025-11-16 19:40:53,752 - solana_tracker_discovery - INFO - 📚 Loaded 48 already-processed token addresses from memory
+2025-11-16 19:40:53,754 - solana_tracker_discovery - INFO - 🔄 Retry system: 165 ready, 15 cooling down, 88 blocked
+2025-11-16 19:40:53,754 - solana_tracker_discovery - INFO - 🔍 Searching for pre-filtered tokens via Solana Tracker API...
+2025-11-16 19:40:53,754 - solana_tracker_discovery - INFO - 💎 Discovery Strategy: QUALITY CAPS - ESTABLISHED TOKENS
+2025-11-16 19:40:53,754 - solana_tracker_discovery - INFO - API params: {'minCreatedAt': 1763235653754, 'maxCreatedAt': 1763321753754, 'minMarketCap': 100000, 'maxMarketCap': 400000, 'minLiquidity': 5000, 'minVolume_5m': 3000, 'dexId': 'pumpfun', 'sort': 'marketCapUsd:desc', 'limit': 150}
+2025-11-16 19:40:53,754 - solana_tracker_discovery - INFO - Making request to: https://data.solanatracker.io/search
+2025-11-16 19:40:53,754 - solana_tracker_discovery - INFO - Headers: [API key present - not logged for security]
+2025-11-16 19:40:54,763 - solana_tracker_discovery - INFO - Response status: 200
+2025-11-16 19:40:54,763 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"HHoQuTPcEMze1Ved7MRjGSj3JBjJwCjQGGkFJovyH3sP_DqV7pddc6d6CGAD9EzxeXr1FQxQfMSsLhA9KSd4U7tRS","name":"U.S. Crypto Reserve Index","symbol":"USCR","mint":"HHoQuTPcEMze1Ved7MRjGSj3JBjJwCjQGGkFJovyH3sP","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZKcg1JP96CrfT8EoijGUfVD6ubXVrbpCopWfSSrHa5BY","decimals":6,"hasSocials":true,"poolAddress":"DqV7pddc6d6CGAD9EzxeXr1FQxQfMSsLhA9KSd4U7tRS","liquidityUsd":570750.6857657474,"marketCapUsd":
+2025-11-16 19:40:54,763 - solana_tracker_discovery - INFO - Successfully fetched 12 tokens from Solana Tracker
+2025-11-16 19:40:54,763 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: U.S. Crypto Reserve Index (dexId: pumpfun-amm)
+2025-11-16 19:40:54,763 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: U.S. Crypto Reserve Index (dexId: pumpfun-amm)
+2025-11-16 19:40:54,763 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: The Epstein Files (dexId: pumpfun-amm)
+2025-11-16 19:40:54,763 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: OFFICIAL TRUMP 2 (dexId: pumpfun-amm)
+2025-11-16 19:40:54,763 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Same Coin (dexId: pumpfun-amm)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Same Coin (dexId: pumpfun-amm)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Monad (no pump.fun dexId found)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: May I Meet You? (dexId: pumpfun-amm)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: The Official 41 Coin (dexId: pumpfun-amm)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: USD Toly (dexId: pumpfun-amm)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: The Official 41 Coin (dexId: pumpfun-amm)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Alternative Coin (dexId: pumpfun-amm)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ PUMP.FUN VALIDATION: 11 pump.fun tokens after filtering (accepted dexIds: ['pump', 'pumpswap', 'pump.fun', 'pumpfun'])
+2025-11-16 19:40:54,764 - solana_tracker_discovery - WARNING - ⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - 🔍 Successfully discovered 11 tokens for pipeline processing
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - 📊 PIPELINE FILTERING: TokenFilter will apply sweet spot criteria downstream
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ 11 tokens ready for pipeline processing
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - 📈 Discovery Success: 11 tokens sent to filtering pipeline
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: U.S. Crypto Reserve Index ($330185 MC)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ Age validated: U.S. Crypto Reserve Index (402.5 min old)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: U.S. Crypto Reserve Index ($275885 MC)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ Age validated: U.S. Crypto Reserve Index (1278.5 min old)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Epstein Files ($294121 MC)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ Age validated: The Epstein Files (113.7 min old)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: OFFICIAL TRUMP 2 ($235863 MC)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ Age validated: OFFICIAL TRUMP 2 (46.4 min old)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Same Coin ($213142 MC)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ Age validated: Same Coin (36.6 min old)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Same Coin ($261806 MC)
+2025-11-16 19:40:54,764 - solana_tracker_discovery - INFO - ✅ Age validated: Same Coin (1069.5 min old)
+2025-11-16 19:40:54,765 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: May I Meet You? ($153703 MC)
+2025-11-16 19:40:54,765 - solana_tracker_discovery - INFO - ✅ Age validated: May I Meet You? (118.8 min old)
+2025-11-16 19:40:54,765 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Official 41 Coin ($258975 MC)
+2025-11-16 19:40:54,765 - solana_tracker_discovery - INFO - ✅ Age validated: The Official 41 Coin (24.7 min old)
+2025-11-16 19:40:54,765 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: USD Toly ($136822 MC)
+2025-11-16 19:40:54,765 - solana_tracker_discovery - INFO - ✅ Age validated: USD Toly (33.1 min old)
+2025-11-16 19:40:54,765 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: The Official 41 Coin ($130435 MC)
+2025-11-16 19:40:54,765 - solana_tracker_discovery - INFO - ✅ Age validated: The Official 41 Coin (26.1 min old)
+2025-11-16 19:40:54,765 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Alternative Coin ($338012 MC)
+2025-11-16 19:40:54,765 - solana_tracker_discovery - INFO - ✅ Age validated: Alternative Coin (1310.0 min old)
+2025-11-16 19:40:54,765 - solana_tracker_discovery - INFO - Age filtering: 11 → 11 tokens
+2025-11-16 19:40:54,777 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for The Official 41 Coin - allowing processing
+2025-11-16 19:40:54,777 - solana_tracker_discovery - WARNING - ⚠️ [HIGH_5MIN_VOL] The Official 41 Coin (VERY_YOUNG, 0.4h): 331.8x 5min spike (threshold: 120.0x) - ALLOWING (Pump.fun protected)
+2025-11-16 19:40:54,777 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: The Official 41 Coin - MC=$258,975, Vol/MC: 19.4x, Age: 24.7m - EXACTLY THE B2F WINDOW!
+2025-11-16 19:40:54,782 - token_retry_system - WARNING - ⛔ [RetrySystem] Alternative Coin PERMANENTLY BLOCKED - Volume manipulation: 5-MINUTE VOLUME SPIKE: 35.5x extrapolated ratio (Max for young token: 35.0x)
+2025-11-16 19:40:54,782 - solana_tracker_discovery - INFO - 📊 Volume pre-screening: 11 → 1 tokens passed
+2025-11-16 19:40:54,782 - solana_tracker_discovery - INFO - Volume pre-screening: 11 → 1 tokens
+2025-11-16 19:40:54,782 - solana_tracker_discovery - INFO - ✅ Added token to batch: The Official 41 Coin - Pipeline will handle security verification
+2025-11-16 19:40:54,782 - solana_tracker_discovery - INFO - Normalized 1 tokens with valid data
+2025-11-16 19:40:54,782 - solana_tracker_discovery - INFO - 🔍 ENHANCED DISCOVERY RESULTS:
+2025-11-16 19:40:54,782 - solana_tracker_discovery - INFO -    API returned: 1 tokens
+2025-11-16 19:40:54,782 - solana_tracker_discovery - INFO -    NEW tokens: 0 tokens
+2025-11-16 19:40:54,782 - solana_tracker_discovery - INFO -    Re-evaluation candidates: 1 tokens
+2025-11-16 19:40:54,782 - solana_tracker_discovery - INFO -    TOTAL for processing: 1 tokens
+2025-11-16 19:40:54,782 - solana_tracker_discovery - INFO - ✅ Found 1 tokens for processing (NEW + RE-EVAL)!
+2025-11-16 19:40:54,782 - solana_tracker_discovery - INFO - RE-EVAL Token 1: The Official 41 Coin (41) - Age: 0.4h, Market Cap: $258,975, Liquidity: $189,172
+2025-11-16 19:40:55,740 - start_bot - INFO - 📊 METRICS: 11 discovered → 1 passed volume → 1 for processing
+2025-11-16 19:40:55,740 - start_bot - INFO - ✅ Found 1 tokens for processing
+2025-11-16 19:40:55,740 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating The Official 41 Coin - retry system candidate
+2025-11-16 19:40:55,740 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: The Official 41 Coin
+2025-11-16 19:40:55,745 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for The Official 41 Coin - allowing processing
+2025-11-16 19:40:55,747 - start_bot - INFO - 💾 Saved The Official 41 Coin (Buag3WZq...) to memory to prevent reprocessing
+2025-11-16 19:40:55,747 - start_bot - INFO - 🔍 Verifying data with DexScreener for The Official 41 Coin
+2025-11-16 19:40:55,751 - dexscreener_data_verifier - INFO - Using cached DexScreener data for Buag3WZq5eZHDmigJq7pefhC8mnb3tjx6tdEtdVa66GJ
+2025-11-16 19:40:55,751 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $189,172 → $168,665 for The Official 41 Coin (using accurate on-chain data (was $189,172))
+2025-11-16 19:40:55,751 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for The Official 41 Coin (missing data)
+2025-11-16 19:40:55,751 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $4,377,949 for The Official 41 Coin (missing data)
+2025-11-16 19:40:55,751 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $981,458 for The Official 41 Coin (missing data)
+2025-11-16 19:40:55,752 - dexscreener_data_verifier - INFO - ✅ Data corrected for The Official 41 Coin using DexScreener
+2025-11-16 19:40:55,752 - start_bot - INFO - ✅ Data corrected by DexScreener for The Official 41 Coin
+2025-11-16 19:40:55,752 - start_bot - INFO - 📈 Analyzing chart trends for The Official 41 Coin
+2025-11-16 19:40:55,753 - chart_analyzer - INFO - 🔍 Starting chart analysis for Buag3WZq5eZHDmigJq7pefhC8mnb3tjx6tdEtdVa66GJ
+2025-11-16 19:40:55,753 - chart_analyzer - INFO - Using cached price history for Buag3WZq5eZHDmigJq7pefhC8mnb3tjx6tdEtdVa66GJ
+2025-11-16 19:40:55,753 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000034, peak_distance=-61.0%, h1_change=635.0%, entry_signal=AVOID_OVEREXTENDED
+2025-11-16 19:40:55,753 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-11-16 19:40:55,754 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-11-16 19:40:55,754 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-16 19:40:55,754 - start_bot - WARNING - ⚠️ CHART SAFETY FILTER: The Official 41 Coin blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-16 19:40:55,756 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-11-16 19:40:55,756 - monitoring_hooks - INFO -    🛡️ Rugs blocked: 0
+2025-11-16 19:40:55,756 - monitoring_hooks - INFO -    ⚠️ False rejects: 0
+2025-11-16 19:40:55,756 - monitoring_hooks - INFO -    ⏱️ Avg discovery time: 0.000s
+2025-11-16 19:40:55,756 - monitoring_hooks - INFO -    📤 Signals per hour: 0.0
+2025-11-16 19:40:55,756 - monitoring_hooks - INFO -    🔍 Total discoveries: 0
+2025-11-16 19:40:55,756 - monitoring_hooks - INFO -    📊 Total signals sent: 0
+2025-11-16 19:40:55,756 - monitoring_hooks - INFO -    🚨 Security violations: 0
+2025-11-16 19:40:55,756 - start_bot - INFO - ⏱️ Waiting 3 minutes before next discovery...
