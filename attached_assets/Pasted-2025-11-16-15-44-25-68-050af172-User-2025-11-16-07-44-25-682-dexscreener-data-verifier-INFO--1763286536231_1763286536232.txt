@@ -1,0 +1,152 @@
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,682 - dexscreener_data_verifier - INFO - ✅ Data corrected for hope using DexScreener
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,682 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $213,083 for hope (missing data)
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,682 - __main__ - INFO - 💾 Saved hope (2JVZ7LF7...) to memory to prevent reprocessing
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,682 - __main__ - INFO - 🔍 Verifying data with DexScreener for hope
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,682 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $37,786 → $35,374 for hope (using accurate on-chain data (was $37,786))
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,682 - __main__ - INFO - ✅ Data corrected by DexScreener for hope
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,683 - __main__ - INFO - 📈 Analyzing chart trends for hope
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,683 - chart_analyzer - INFO - Using cached price history for 2JVZ7LF7dPj8EfmKcGe6CPjXZRLRZqe3wE66jR4Bpump
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,683 - chart_analyzer - INFO - 🔍 Starting chart analysis for 2JVZ7LF7dPj8EfmKcGe6CPjXZRLRZqe3wE66jR4Bpump
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,684 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,684 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), growth stage, bullish: True
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,684 - __main__ - INFO - 📊 CHART ANALYSIS: hope - bullish trend (score: 3, stage: growth)
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,684 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,684 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,684 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000012, peak_distance=-28.8%, h1_change=60.1%, entry_signal=GOOD_MOMENTUM
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,684 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,684 - __main__ - INFO - ⚡ EARLY DETECTION: hope age 1.9h - no minimum age restriction
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,685 - __main__ - INFO - 🔍 Real-time market validation for hope
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,685 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: hope - Vol/MC: 1.5x, Liquidity: 25.3%
+2025-11-16 15:44:25.68
+050af172
+User
+2025-11-16 07:44:25,684 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] hope (young, 1.9h): Volume ratio 1.52x, threshold 35.0x, all checks passed
+2025-11-16 15:44:25.71
+050af172
+User
+2025-11-16 07:44:25,712 - market_validator - INFO - 💧 Liquidity: $37,807.15
+2025-11-16 15:44:25.71
+050af172
+User
+2025-11-16 07:44:25,712 - market_validator - INFO - 💰 Market Cap: $140,080.00
+2025-11-16 15:44:25.71
+050af172
+User
+2025-11-16 07:44:25,712 - market_validator - INFO - ✅ Market validation PASSED for 2JVZ7LF7dPj8EfmKcGe6CPjXZRLRZqe3wE66jR4Bpump
+2025-11-16 15:44:25.71
+050af172
+User
+2025-11-16 07:44:25,712 - __main__ - INFO - Layer 1: GoPlus API (mint/freeze authority, honeypot)
+2025-11-16 15:44:25.71
+050af172
+User
+2025-11-16 07:44:25,712 - __main__ - INFO - 🔒 Running Pump.fun security verification for hope
+2025-11-16 15:44:25.71
+050af172
+User
+2025-11-16 07:44:25,712 - __main__ - INFO - Layer 3: Holder concentration (prevent dev dumps)
+2025-11-16 15:44:25.71
+050af172
+User
+2025-11-16 07:44:25,713 - pumpfun_security_gate - INFO - ⚠️ SECURITY GATE: 2JVZ7LF7 - GoPlus UNKNOWN but on-chain PASSED, allowing through
+2025-11-16 15:44:25.71
+050af172
+User
+2025-11-16 07:44:25,713 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: 2JVZ7LF7 PASSED all checks in 0.00s
+2025-11-16 15:44:25.71
+050af172
+User
+2025-11-16 07:44:25,712 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 2JVZ7LF7...
+2025-11-16 15:44:25.71
+050af172
+User
+2025-11-16 07:44:25,712 - __main__ - INFO - ✅ Market cap validation PASSED: $140,080.00
+2025-11-16 15:44:25.71
+050af172
+User
+2025-11-16 07:44:25,712 - __main__ - INFO - Layer 2: On-chain verification (blockchain confirmation)
+2025-11-16 15:44:26.19
+050af172
+User
+2025-11-16 07:44:26,192 - __main__ - INFO - ✅ Security verification PASSED for hope (Risk score: 0/10)
+2025-11-16 15:44:26.96
+050af172
+User
+2025-11-16 07:44:26,968 - utils.discovery_deduplicator - INFO - 🔄 Token 2JVZ7LF7... already discovered 10 times (first: 2025-11-16 06:48:58.557325)
+2025-11-16 15:44:27.02
+050af172
+User
+2025-11-16 07:44:27,028 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): hope (2JVZ7LF7...)
+2025-11-16 15:44:27.02
+050af172
+User
+2025-11-16 07:44:27,028 - __main__ - WARNING - First discovered: 2025-11-16 06:48:58.557325
+2025-11-16 15:44:27.02
+050af172
+User
+2025-11-16 07:44:27,028 - __main__ - WARNING - Discovery count: 10
+2025-11-16 15:44:27.03
+050af172
+User
+2025-11-16 07:44:27,031 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-11-16 15:44:27.03
+050af172
+User
+2025-11-16 07:44:27,031 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0

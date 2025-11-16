@@ -2692,15 +2692,26 @@
   },
   "2025-11-16": {
     "date": "2025-11-16",
-    "total_decisions": 1,
+    "total_decisions": 12,
     "high_confidence_bullish": 0,
-    "learning_signals": 1,
-    "avg_ai_confidence": 45.0,
-    "avg_conviction_score": 4.0,
-    "confidence_sum": 45.0,
-    "conviction_sum": 4,
+    "learning_signals": 12,
+    "avg_ai_confidence": 48.833333333333336,
+    "avg_conviction_score": 4.333333333333333,
+    "confidence_sum": 586.0,
+    "conviction_sum": 52,
     "tokens_processed": [
-      "Alternative Coin"
+      "Alternative Coin",
+      "Mayhem Mode",
+      "America First",
+      "Stimulus Pepe",
+      "Theros",
+      "JoeCoin",
+      "Just a guy with balls",
+      "America First America Only",
+      "Smol Fans",
+      "Player versus Environment",
+      "hope",
+      "Smoking Chicken Fish"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0
