@@ -1,0 +1,117 @@
+2025-11-16 08:33:25.39
+050af172
+User
+2025-11-16 00:33:25,396 - super_ai - INFO - 🎯 [SUPER AI DECISION] Stimulus Pepe → LEARNING (35.0%)
+
+2025-11-16 08:33:25.39
+050af172
+User
+2025-11-16 00:33:25,396 - __main__ - INFO - 🤖 SUPER AI DECISION: Stimulus Pepe → LEARNING (35.0%)
+2025-11-16 08:55:17.84
+050af172
+User
+2025-11-16 00:55:17,844 - super_ai - INFO - 📊 [SUPER AI INPUT] MC=$131,464, Liq=$36,644, Social=85, Age=5.1h
+2025-11-16 08:55:17.84
+050af172
+User
+2025-11-16 00:55:17,847 - super_ai - INFO - 🎯 [SUPER AI DECISION] Theros → LEARNING (55.0%)
+2025-11-16 10:03:23.69
+050af172
+User
+2025-11-16 02:03:23,697 - super_ai - INFO - 🎯 [SUPER AI DECISION] Just a guy with balls → LEARNING (55.0%)
+2025-11-16 12:43:35.57
+050af172
+User
+2025-11-16 04:43:35,575 - super_ai - INFO - 📊 [SUPER AI INPUT] MC=$103,117, Liq=$32,222, Social=85, Age=0.5h
+2025-11-16 12:43:35.57
+050af172
+User
+2025-11-16 04:43:35,575 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: Player versus Environment
+2025-11-16 12:43:35.57
+050af172
+User
+2025-11-16 04:43:35,575 - super_ai - INFO - 📊 [SUPER AI INPUT] Volume24h=$159,306, Tweets=6, Users=8
+2025-11-16 12:43:35.57
+050af172
+User
+2025-11-16 04:43:35,579 - __main__ - INFO - 🤖 SUPER AI DECISION: Player versus Environment → LEARNING (45.0%)
+2025-11-16 12:43:35.57
+050af172
+User
+2025-11-16 04:43:35,579 - super_ai - INFO - 🎯 [SUPER AI DECISION] Player versus Environment → LEARNING (45.0%)
+2025-11-16 14:49:01.31
+050af172
+User
+2025-11-16 06:49:01,314 - super_ai - INFO - 📊 [SUPER AI INPUT] Volume24h=$141,349, Tweets=8, Users=7
+2025-11-16 14:49:01.31
+050af172
+User
+2025-11-16 06:49:01,314 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: hope
+2025-11-16 14:49:01.31
+050af172
+User
+2025-11-16 06:49:01,314 - super_ai - INFO - 📊 [SUPER AI INPUT] MC=$101,981, Liq=$32,309, Social=85, Age=1.0h
+2025-11-16 14:49:01.31
+050af172
+User
+2025-11-16 06:49:01,318 - super_ai - INFO - 🎯 [SUPER AI DECISION] hope → LEARNING (45.0%)
+2025-11-16 14:49:01.31
+050af172
+User
+2025-11-16 06:49:01,319 - __main__ - INFO - 🤖 SUPER AI DECISION: hope → LEARNING (45.0%)
+2025-11-16 15:35:03.31
+050af172
+User
+2025-11-16 07:35:03,317 - super_ai - INFO - 📊 [SUPER AI INPUT] MC=$200,662, Liq=$48,105, Social=85, Age=5.0h
+2025-11-16 17:16:59.63
+050af172
+User
+2025-11-16 09:16:59,635 - __main__ - INFO - 🧠 [SUPER AI] Initializing AI learning system with database...
+2025-11-16 17:17:00.32
+050af172
+User
+2025-11-16 09:17:00,321 - __main__ - INFO - ✅ [SUPER AI] AI learning system initialized with 276 historical patterns
+2025-11-16 18:23:57.03
+b7458ff0
+User
+2025-11-16 10:23:57,034 - __main__ - INFO - 🧠 [SUPER AI] Initializing AI learning system with database...
+2025-11-16 18:23:57.56
+b7458ff0
+User
+2025-11-16 10:23:57,565 - __main__ - INFO - ✅ [SUPER AI] AI learning system initialized with 276 historical patterns
+2025-11-16 18:23:57.56
+b7458ff0
+User
+2025-11-16 10:23:57,565 - __main__ - INFO - 📊 [SUPER AI] Database has 0 TokenPerformance records
+2025-11-16 18:39:18.93
+b7458ff0
+User
+2025-11-16 10:39:18,930 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: Dividends
+2025-11-16 18:39:18.93
+b7458ff0
+User
+2025-11-16 10:39:18,931 - super_ai - INFO - 📊 [SUPER AI INPUT] Volume24h=$39,516, Tweets=7, Users=4
+2025-11-16 18:56:04.71
+4ad46a49
+User
+2025-11-16 10:56:04,714 - __main__ - INFO - 🧠 [SUPER AI] Initializing AI learning system with database...
+2025-11-16 18:56:05.21
+4ad46a49
+User
+2025-11-16 10:56:05,214 - __main__ - INFO - 📊 [SUPER AI] Database has 0 TokenPerformance records
+2025-11-16 18:56:05.21
+4ad46a49
+User
+2025-11-16 10:56:05,214 - __main__ - INFO - ✅ [SUPER AI] AI learning system initialized with 276 historical patterns
+2025-11-16 18:59:20.05
+4ad46a49
+User
+2025-11-16 10:59:20,057 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: The Privacy Mascot
+2025-11-16 18:59:20.05
+4ad46a49
+User
+2025-11-16 10:59:20,058 - super_ai - INFO - 📊 [SUPER AI INPUT] Volume24h=$185,865, Tweets=14, Users=9
+2025-11-16 18:59:20.05
+4ad46a49
+User
+2025-11-16 10:59:20,058 - super_ai - INFO - 📊 [SUPER AI INPUT] MC=$116,471, Liq=$33,301, Social=85, Age=23.7h
