@@ -1,0 +1,337 @@
+Skip to content
+
+
+AI
+
+
+
+
+SmartMemecoinSignal
+
+
+
+
+Republish
+
+
+Files
+
+
+
+Commands
+Search
+
+Overview
+
+Logs
+
+Analytics
+
+Resources
+
+Domains
+
+Manage
+Search
+
+
+Errors only
+
+Date
+Time
+Deployment
+Source
+Log
+2025-11-16 15:50:35.04
+050af172
+User
+2025-11-16 07:50:35,040 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Smoking Chicken Fish (dexId: pumpfun-amm)
+2025-11-16 15:50:37.79
+050af172
+User
+2025-11-16 07:50:37,798 - __main__ - WARNING - ✅ Security verified, but blocking duplicate to prevent confused ROI calculations
+2025-11-16 15:50:37.79
+050af172
+User
+2025-11-16 07:50:37,798 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Smoking Chicken Fish (GPqgnQ5x...)
+2025-11-16 15:50:37.79
+050af172
+User
+2025-11-16 07:50:37,798 - __main__ - WARNING - Was signaled: False (None)
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,801 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating hope - retry system candidate
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,801 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: hope
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,804 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for hope - allowing processing
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,805 - __main__ - INFO - 🔍 Verifying data with DexScreener for hope
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,805 - __main__ - INFO - 💾 Saved hope (2JVZ7LF7...) to memory to prevent reprocessing
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,806 - chart_analyzer - INFO - 🔍 Starting chart analysis for 2JVZ7LF7dPj8EfmKcGe6CPjXZRLRZqe3wE66jR4Bpump
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,806 - __main__ - INFO - ✅ Data corrected by DexScreener for hope
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,806 - dexscreener_data_verifier - INFO - ✅ Data corrected for hope using DexScreener
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,806 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for hope (missing data)
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,806 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $37,925 → $36,538 for hope (using accurate on-chain data (was $37,925))
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,806 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $12,407 for hope (missing data)
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,805 - dexscreener_data_verifier - INFO - Using cached DexScreener data for 2JVZ7LF7dPj8EfmKcGe6CPjXZRLRZqe3wE66jR4Bpump
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,806 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $226,771 for hope (missing data)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,871 - solana_tracker_discovery - INFO - ✅ Age validated: zama (168.4 min old)
+
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,871 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: zama ($393541 MC)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,871 - solana_tracker_discovery - INFO - ✅ Age validated: U.S. Crypto Reserve Index (100.8 min old)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,871 - solana_tracker_discovery - INFO - ✅ Age validated: U.S. Crypto Reserve Index (571.3 min old)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,871 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: U.S. Crypto Reserve Index ($249151 MC)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,872 - solana_tracker_discovery - INFO - ✅ Age validated: hope (123.6 min old)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,872 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Smoking Chicken Fish ($174769 MC)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,872 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Same Coin ($261806 MC)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,872 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: hope ($131359 MC)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,871 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: littlepepetoken ($236473 MC)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,872 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: hope ($162009 MC)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,872 - solana_tracker_discovery - INFO - ✅ Age validated: Smoking Chicken Fish (110.0 min old)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,872 - solana_tracker_discovery - INFO - ✅ Age validated: littlepepetoken (1063.0 min old)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,872 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Smoking Chicken Fish ($199540 MC)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,872 - solana_tracker_discovery - INFO - ✅ Age validated: Same Coin (362.2 min old)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,872 - solana_tracker_discovery - INFO - ✅ Age validated: hope (18.0 min old)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,872 - solana_tracker_discovery - INFO - ✅ Age validated: Alternative Coin (602.7 min old)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,872 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Alternative Coin ($256547 MC)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,872 - solana_tracker_discovery - INFO - ✅ Age validated: Smoking Chicken Fish (25.6 min old)
+2025-11-16 15:53:39.88
+050af172
+User
+2025-11-16 07:53:39,883 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Smoking Chicken Fish - MC=$174,769, Vol/MC: 3.2x, Age: 110.0m - EXACTLY THE B2F WINDOW!
+2025-11-16 15:53:39.88
+050af172
+User
+2025-11-16 07:53:39,885 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for hope - allowing processing
+2025-11-16 15:53:39.88
+050af172
+User
+2025-11-16 07:53:39,885 - solana_tracker_discovery - INFO - ✅ Added token to batch: hope - Pipeline will handle security verification
+2025-11-16 15:53:39.88
+050af172
+User
+2025-11-16 07:53:39,885 - solana_tracker_discovery - INFO - ✅ Found 2 tokens for processing (NEW + RE-EVAL)!
+2025-11-16 15:53:39.88
+050af172
+User
+2025-11-16 07:53:39,885 - solana_tracker_discovery - INFO - NEW tokens: 0 tokens
+2025-11-16 15:53:41.23
+050af172
+User
+2025-11-16 07:53:41,238 - __main__ - INFO - ✅ Found 2 tokens for processing
+2025-11-16 15:53:41.23
+050af172
+User
+2025-11-16 07:53:41,238 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Smoking Chicken Fish
+2025-11-16 15:53:41.23
+050af172
+User
+2025-11-16 07:53:41,238 - __main__ - INFO - 📊 METRICS: 10 discovered → 2 passed volume → 2 for processing
+2025-11-16 15:53:41.23
+050af172
+User
+2025-11-16 07:53:41,238 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Smoking Chicken Fish - retry system candidate
+2025-11-16 15:53:41.24
+050af172
+User
+2025-11-16 07:53:41,240 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for Smoking Chicken Fish (attempt 3) - allowing retry
+2025-11-16 15:53:41.24
+050af172
+User
+2025-11-16 07:53:41,241 - __main__ - INFO - 🔍 Verifying data with DexScreener for Smoking Chicken Fish
+2025-11-16 15:53:41.24
+050af172
+User
+2025-11-16 07:53:41,241 - __main__ - INFO - 💾 Saved Smoking Chicken Fish (GPqgnQ5x...) to memory to prevent reprocessing
+2025-11-16 15:53:41.32
+050af172
+User
+2025-11-16 07:53:41,329 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-16 15:53:41.32
+050af172
+User
+2025-11-16 07:53:41,329 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info', 'boosts']
+
+Collapse
+
+Wrap
+
+Colors
+
+Live
+
+All Databases
+
+Production Database
+You're viewing your database in read-only.
+Enable Editing
+
+
+Back to Tables
+Search...
+
+
+
+
+
+
+Powered by
+
+
+Prettify
+Shift + Alt + F
+
+Run
+Ctrl+Enter
+
+Selection deleted
+1
+
+
+
+
+
+gunicorn --bind 0.0.0.0:5000 --reuse-port --reload main:app
+
+Ask Agent…
+4m
+ • 
+5 minutes ago
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Scroll to latest
+
+
+Build

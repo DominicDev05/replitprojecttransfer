@@ -1,0 +1,108 @@
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,610 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Smoking Chicken Fish (no pump.fun dexId found)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,610 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Donni Tee (dexId: pumpfun-amm)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,610 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Smoking Chicken Fish (dexId: pumpfun-amm)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,610 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: IRONMAN (no pump.fun dexId found)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,610 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: NeuroMesh (no pump.fun dexId found)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,610 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Mirai (dexId: pumpfun-amm)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,610 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: America First America Only (dexId: pumpfun-amm)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,609 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: America First (no pump.fun dexId found)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,611 - solana_tracker_discovery - INFO - 🔍 Successfully discovered 9 tokens for pipeline processing
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,610 - solana_tracker_discovery - WARNING - ⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,611 - solana_tracker_discovery - INFO - 📊 PIPELINE FILTERING: TokenFilter will apply sweet spot criteria downstream
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,611 - solana_tracker_discovery - INFO - ✅ 9 tokens ready for pipeline processing
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,611 - solana_tracker_discovery - INFO - 📈 Discovery Success: 9 tokens sent to filtering pipeline
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,612 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: U.S. Crypto Reserve Index ($275885 MC)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,612 - solana_tracker_discovery - INFO - ✅ Age validated: U.S. Crypto Reserve Index (592.9 min old)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,613 - solana_tracker_discovery - INFO - ✅ Age validated: America First America Only (339.8 min old)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,612 - solana_tracker_discovery - INFO - ✅ Age validated: Same Coin (383.9 min old)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,613 - solana_tracker_discovery - INFO - ✅ Age validated: Smoking Chicken Fish (131.6 min old)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,613 - solana_tracker_discovery - INFO - ✅ Age validated: Donni Tee (1005.6 min old)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,612 - solana_tracker_discovery - INFO - ✅ Age validated: Smoking Chicken Fish (47.2 min old)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,612 - solana_tracker_discovery - INFO - ✅ Age validated: littlepepetoken (1084.7 min old)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,612 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: littlepepetoken ($236473 MC)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,612 - solana_tracker_discovery - INFO - ✅ Age validated: U.S. Crypto Reserve Index (122.5 min old)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,613 - solana_tracker_discovery - INFO - ✅ Age validated: Mirai (39.7 min old)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,613 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Donni Tee ($103775 MC)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,613 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Mirai ($102380 MC)
+2025-11-16 16:15:18.61
+050af172
+User
+2025-11-16 08:15:18,612 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: U.S. Crypto Reserve Index ($269268 MC)

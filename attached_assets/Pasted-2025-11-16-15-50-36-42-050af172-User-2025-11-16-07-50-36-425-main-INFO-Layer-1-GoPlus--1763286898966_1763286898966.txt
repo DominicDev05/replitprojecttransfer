@@ -1,0 +1,133 @@
+2025-11-16 15:50:36.42
+050af172
+User
+2025-11-16 07:50:36,425 - __main__ - INFO - Layer 1: GoPlus API (mint/freeze authority, honeypot)
+
+2025-11-16 15:50:36.42
+050af172
+User
+2025-11-16 07:50:36,425 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying GPqgnQ5x...
+2025-11-16 15:50:36.42
+050af172
+User
+2025-11-16 07:50:36,425 - __main__ - INFO - Layer 3: Holder concentration (prevent dev dumps)
+2025-11-16 15:50:36.42
+050af172
+User
+2025-11-16 07:50:36,425 - __main__ - INFO - Layer 2: On-chain verification (blockchain confirmation)
+2025-11-16 15:50:36.42
+050af172
+User
+2025-11-16 07:50:36,425 - __main__ - INFO - 🔒 Running Pump.fun security verification for Smoking Chicken Fish
+2025-11-16 15:50:36.42
+050af172
+User
+2025-11-16 07:50:36,425 - pumpfun_security_gate - INFO - ⚠️ SECURITY GATE: GPqgnQ5x - GoPlus UNKNOWN but on-chain PASSED, allowing through
+2025-11-16 15:50:36.42
+050af172
+User
+2025-11-16 07:50:36,425 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: GPqgnQ5x PASSED all checks in 0.00s
+2025-11-16 15:50:36.93
+050af172
+User
+2025-11-16 07:50:36,933 - __main__ - INFO - ✅ Security verification PASSED for Smoking Chicken Fish (Risk score: 0/10)
+2025-11-16 15:50:37.73
+050af172
+User
+2025-11-16 07:50:37,738 - utils.discovery_deduplicator - INFO - 🔄 Token GPqgnQ5x... already discovered 6 times (first: 2025-11-16 07:28:45.262185)
+2025-11-16 15:50:37.79
+050af172
+User
+2025-11-16 07:50:37,798 - __main__ - WARNING - First discovered: 2025-11-16 07:28:45.262185
+2025-11-16 15:50:37.79
+050af172
+User
+2025-11-16 07:50:37,798 - __main__ - WARNING - Discovery count: 6
+2025-11-16 15:50:37.79
+050af172
+User
+2025-11-16 07:50:37,798 - __main__ - WARNING - Monitoring started: False
+2025-11-16 15:50:37.79
+050af172
+User
+2025-11-16 07:50:37,798 - __main__ - WARNING - ✅ Security verified, but blocking duplicate to prevent confused ROI calculations
+2025-11-16 15:50:37.79
+050af172
+User
+2025-11-16 07:50:37,798 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Smoking Chicken Fish (GPqgnQ5x...)
+2025-11-16 15:50:37.79
+050af172
+User
+2025-11-16 07:50:37,798 - __main__ - WARNING - Was signaled: False (None)
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,801 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating hope - retry system candidate
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,801 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: hope
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,804 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for hope - allowing processing
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,805 - __main__ - INFO - 🔍 Verifying data with DexScreener for hope
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,805 - __main__ - INFO - 💾 Saved hope (2JVZ7LF7...) to memory to prevent reprocessing
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,806 - chart_analyzer - INFO - 🔍 Starting chart analysis for 2JVZ7LF7dPj8EfmKcGe6CPjXZRLRZqe3wE66jR4Bpump
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,806 - __main__ - INFO - ✅ Data corrected by DexScreener for hope
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,806 - dexscreener_data_verifier - INFO - ✅ Data corrected for hope using DexScreener
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,806 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for hope (missing data)
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,806 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $37,925 → $36,538 for hope (using accurate on-chain data (was $37,925))
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,806 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $12,407 for hope (missing data)
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,805 - dexscreener_data_verifier - INFO - Using cached DexScreener data for 2JVZ7LF7dPj8EfmKcGe6CPjXZRLRZqe3wE66jR4Bpump
+2025-11-16 15:50:37.80
+050af172
+User
+2025-11-16 07:50:37,806 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $226,771 for hope (missing data)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,871 - solana_tracker_discovery - INFO - ✅ Age validated: zama (168.4 min old)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,871 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: zama ($393541 MC)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,871 - solana_tracker_discovery - INFO - ✅ Age validated: U.S. Crypto Reserve Index (100.8 min old)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,871 - solana_tracker_discovery - INFO - ✅ Age validated: U.S. Crypto Reserve Index (571.3 min old)
+2025-11-16 15:53:39.87
+050af172
+User
+2025-11-16 07:53:39,871 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: U.S. Crypto Reserve Index ($249151 MC)

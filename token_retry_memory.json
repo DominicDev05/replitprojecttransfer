@@ -2536,8 +2536,8 @@
   },
   "4SkFDZZ1SxSw3M79ohRPfmdxYKKCd21hxQnhYeWNpump": {
     "token_name": "America First",
-    "attempts": 2,
-    "last_attempt_time": 1763281190.951267,
+    "attempts": 3,
+    "last_attempt_time": 1763287264.4510002,
     "first_attempt_time": 1763280265.1582441,
     "last_rejection_reason": "Liquidity/MC ratio 0.2% too low (min 20%)",
     "rejection_history": [
@@ -2547,6 +2547,10 @@
       },
       {
         "time": 1763281190.951267,
+        "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
+      },
+      {
+        "time": 1763287264.4510002,
         "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
       }
     ]
@@ -2566,10 +2570,10 @@
   },
   "8SmVoeZgpqku1jj5ZSpAq1CQqdSjAeKc5ZoMReVcpump": {
     "token_name": "America First America Only",
-    "attempts": 2,
-    "last_attempt_time": 1763282113.1378555,
+    "attempts": 3,
+    "last_attempt_time": 1763287445.9303856,
     "first_attempt_time": 1763281006.0002427,
-    "last_rejection_reason": "Volume/MC ratio 84.5x exceeds 50.0x limit (STANDARD, 359.7m old)",
+    "last_rejection_reason": "Volume/MC ratio 54.7x exceeds 50.0x limit (STANDARD, 448.6m old)",
     "rejection_history": [
       {
         "time": 1763281006.0002427,
@@ -2578,6 +2582,10 @@
       {
         "time": 1763282113.1378555,
         "reason": "Volume/MC ratio 84.5x exceeds 50.0x limit (STANDARD, 359.7m old)"
+      },
+      {
+        "time": 1763287445.9303856,
+        "reason": "Volume/MC ratio 54.7x exceeds 50.0x limit (STANDARD, 448.6m old)"
       }
     ]
   },
@@ -2626,10 +2634,10 @@
   },
   "Bdx2MZK29iKxy6BKUVxQbWSBeDejgkPUq7ruZsaZBAD2": {
     "token_name": "$$Alternative Coin",
-    "attempts": 2,
-    "last_attempt_time": 1763283395.2350037,
+    "attempts": 3,
+    "last_attempt_time": 1763287080.304355,
     "first_attempt_time": 1763282479.8550737,
-    "last_rejection_reason": "5min volume spike 276.6x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "Volume/MC ratio 83.4x exceeds 50.0x limit (STANDARD, 83.8m old)",
     "rejection_history": [
       {
         "time": 1763282479.8550737,
@@ -2638,6 +2646,10 @@
       {
         "time": 1763283395.2350037,
         "reason": "5min volume spike 276.6x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1763287080.304355,
+        "reason": "Volume/MC ratio 83.4x exceeds 50.0x limit (STANDARD, 83.8m old)"
       }
     ]
   },
@@ -2847,14 +2859,18 @@
   },
   "F8uAUibYevmpQzB8CUCRLzV7kPNXkg81adFnohv9Py26": {
     "token_name": "Beware Of Attack",
-    "attempts": 1,
-    "last_attempt_time": 1763286532.1497245,
+    "attempts": 2,
+    "last_attempt_time": 1763287445.9219368,
     "first_attempt_time": 1763286532.1497245,
-    "last_rejection_reason": "5min volume spike 346.7x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 317.8x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1763286532.1497245,
         "reason": "5min volume spike 346.7x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1763287445.9219368,
+        "reason": "5min volume spike 317.8x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -2868,6 +2884,32 @@
       {
         "time": 1763286713.815282,
         "reason": "Liquidity/MC ratio 0.0% too low (min 20%)"
+      }
+    ]
+  },
+  "AmqtuUek4Mx3JtyKinnnFECLh9NAbKoubnk6q8vMGV1Q": {
+    "token_name": "Bobo",
+    "attempts": 1,
+    "last_attempt_time": 1763287264.4270728,
+    "first_attempt_time": 1763287264.4270728,
+    "last_rejection_reason": "Volume/MC ratio 111.1x exceeds 50.0x limit (STANDARD, 40.5m old)",
+    "rejection_history": [
+      {
+        "time": 1763287264.4270728,
+        "reason": "Volume/MC ratio 111.1x exceeds 50.0x limit (STANDARD, 40.5m old)"
+      }
+    ]
+  },
+  "BwGV4tUV1jzV5MGGUjQn1y3pxmx92rFecD64UcPkujgL": {
+    "token_name": "Same Coin",
+    "attempts": 1,
+    "last_attempt_time": 1763287264.4352934,
+    "first_attempt_time": 1763287264.4352934,
+    "last_rejection_reason": "Volume/MC ratio 69.8x exceeds 50.0x limit (STANDARD, 46.3m old)",
+    "rejection_history": [
+      {
+        "time": 1763287264.4352934,
+        "reason": "Volume/MC ratio 69.8x exceeds 50.0x limit (STANDARD, 46.3m old)"
       }
     ]
   }
