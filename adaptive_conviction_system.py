@@ -182,9 +182,10 @@ class AdaptiveConvictionSystem:
             # Get ML prediction for this signal
             ml_prediction = ml_risk_manager.predict_signal_performance(token_data)
             
-            # Base conviction score using existing system
-            from V2_conviction_scoring_complete import make_dual_mode_decision
-            _, _, base_conviction, analysis = make_dual_mode_decision(token_data)
+            # Base conviction score using V2 dual-mode decision system
+            from decision_maker import IntelligentDecisionMaker
+            decision_maker = IntelligentDecisionMaker()
+            _, _, base_conviction, analysis = decision_maker.make_dual_mode_decision(token_data)
             
             # Apply adaptive weights to different factors
             social_score = token_data.get('social_score', 0)
@@ -252,9 +253,10 @@ class AdaptiveConvictionSystem:
             
         except Exception as e:
             logger.error(f"Error in enhanced conviction scoring: {e}")
-            # Fallback to base system
-            from V2_conviction_scoring_complete import make_dual_mode_decision
-            _, _, conviction, analysis = make_dual_mode_decision(token_data)
+            # Fallback to base V2 dual-mode system
+            from decision_maker import IntelligentDecisionMaker
+            decision_maker = IntelligentDecisionMaker()
+            _, _, conviction, analysis = decision_maker.make_dual_mode_decision(token_data)
             return conviction, analysis
     
     def update_system(self):

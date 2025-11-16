@@ -14,6 +14,12 @@ Buy Signal System LOCKED - super_ai_engine.py, adaptive_conviction_system.py, bu
 NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
 
 ## Recent Changes
+**November 16, 2025 - Conviction System Fix (5-Minute Fix)**
+- **Conviction Import Fixed**: Updated `adaptive_conviction_system.py` to import from correct module (`IntelligentDecisionMaker`)
+- **Quality Gate Restored**: BUY signals now require BOTH ≥65% AI confidence AND ≥9 conviction points
+- **Console Bot Disabled**: Console workspace bot completely disabled - only deployment bot runs on reversed VM
+- **Expected Impact**: Higher quality BUY signals (dual-gate validation), LEARNING signals continue populating database
+
 **November 16, 2025 - Volume Threshold Relaxation (Architect-Approved)**
 - **Volume Thresholds Dramatically Relaxed**: Leveraging Pump.fun's bonded liquidity protection
   * <1h tokens: 120x ratio (up from 45x) - catch viral winners like SAME Coin
