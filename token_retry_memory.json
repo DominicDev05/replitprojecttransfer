@@ -3021,5 +3021,21 @@
         "reason": "Volume/MC ratio 86.8x exceeds 50.0x limit (STANDARD, 31.1m old)"
       }
     ]
+  },
+  "BNyyCp5Qt3jByaHeQeSq9iuEbUnnvm6AgbVHMGWNpump": {
+    "token_name": "Solana Coin",
+    "attempts": 4,
+    "last_attempt_time": 1763291822.7039614,
+    "first_attempt_time": 1763291822.7039614,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 115.6x extrapolated ratio (Max for very_young token: 45.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 115.6x extrapolated ratio (Max for very_young token: 45.0x)",
+    "rejection_history": [
+      {
+        "time": 1763291822.7039614,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 115.6x extrapolated ratio (Max for very_young token: 45.0x)",
+        "permanent": true
+      }
+    ]
   }
 }
