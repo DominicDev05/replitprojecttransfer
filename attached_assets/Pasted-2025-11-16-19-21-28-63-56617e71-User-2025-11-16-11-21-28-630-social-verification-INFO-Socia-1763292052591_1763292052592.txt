@@ -1,0 +1,124 @@
+2025-11-16 19:21:28.63
+56617e71
+User
+2025-11-16 11:21:28,630 - social_verification - INFO - Social Verifier initialized with TweetScout API
+2025-11-16 19:21:28.63
+56617e71
+User
+2025-11-16 11:21:28,629 - pumpfun_security_gate - INFO - 🛡️ Pump.fun Security Gate initialized
+2025-11-16 19:21:28.63
+56617e71
+User
+2025-11-16 11:21:28,630 - pumpfun_security_gate - INFO - Thresholds: Top holder ≤40%, Top 5 ≤65% (investigating bonding curve exclusion)
+2025-11-16 19:21:29.09
+56617e71
+User
+2025-11-16 11:21:29,096 - exit_strategy_ai - INFO - ✅ Loaded 339 exit signals from database
+2025-11-16 19:21:29.15
+56617e71
+User
+2025-11-16 11:21:29,157 - exit_strategy_ai - INFO - 📚 Loaded 339 exit outcomes from DATABASE (real-time AI learning)
+2025-11-16 19:21:29.16
+56617e71
+User
+2025-11-16 11:21:29,159 - exit_strategy_ai - INFO - 🎓 AI Learning Ready: 339 historical exits loaded
+2025-11-16 19:21:29.16
+56617e71
+User
+2025-11-16 11:21:29,160 - exit_strategy_ai - INFO - 🎯 Exit Strategy AI Learning System initialized
+2025-11-16 19:21:29.18
+56617e71
+User
+2025-11-16 11:21:29,184 - buy_signal_ai - INFO - 📚 Loaded buy learning data: 276 outcome records
+2025-11-16 19:21:29.19
+56617e71
+User
+2025-11-16 11:21:29,191 - buy_signal_ai - INFO - 🎯 Buy Signal AI Learning System initialized - USER CRITERIA FOCUSED
+2025-11-16 19:21:29.19
+56617e71
+User
+2025-11-16 11:21:29,190 - user_success_evaluator - INFO - 🎯 User Success Criteria Evaluator initialized
+2025-11-16 19:21:29.19
+56617e71
+User
+2025-11-16 11:21:29,191 - buy_signal_ai - INFO - 🎯 AI now matches user's practical trading approach
+2025-11-16 19:21:29.19
+56617e71
+User
+2025-11-16 11:21:29,190 - user_success_evaluator - INFO - 📊 Learning from user's practical profit-opportunity approach
+2025-11-16 19:21:29.19
+56617e71
+User
+2025-11-16 11:21:29,191 - buy_signal_ai - INFO - ✅ Focus: Profit opportunity timing (41.4% user success rate)
+2025-11-16 19:21:29.40
+56617e71
+User
+2025-11-16 11:21:29,405 - market_correlation_detector - INFO - 📊 Loaded 70 tokens for market correlation
+2025-11-16 19:21:29.40
+56617e71
+User
+2025-11-16 11:21:29,407 - token_monitoring_manager - INFO - 🔄 Recovering monitoring states from storage...
+2025-11-16 19:21:29.40
+56617e71
+User
+2025-11-16 11:21:29,406 - token_tracking_state - INFO - 📁 TrackingStateManager initialized with storage: data/token_tracking
+2025-11-16 19:21:29.40
+56617e71
+User
+2025-11-16 11:21:29,409 - token_tracking_state - INFO - 📊 Total active positions: 0
+2025-11-16 19:21:29.40
+56617e71
+User
+2025-11-16 11:21:29,409 - __main__ - INFO - ✅ Token monitoring system initialized successfully
+2025-11-16 19:21:29.65
+56617e71
+User
+2025-11-16 11:21:29,654 - __main__ - INFO - ✅ Berlin scheduler connected to monitoring state
+2025-11-16 19:21:29.65
+56617e71
+User
+2025-11-16 11:21:29,655 - __main__ - INFO - 🔍 Starting discovery cycle...
+2025-11-16 19:21:29.65
+56617e71
+User
+2025-11-16 11:21:29,657 - solana_tracker_discovery - INFO - 🎯 Starting Solana Tracker filtered token discovery...
+2025-11-16 19:21:29.65
+56617e71
+User
+2025-11-16 11:21:29,658 - solana_tracker_discovery - INFO - 📚 Loaded 22 already-processed token addresses from memory
+2025-11-16 19:21:29.66
+56617e71
+User
+2025-11-16 11:21:29,662 - solana_tracker_discovery - INFO - 🆕 Discovery Strategy: NEWEST TOKENS - PAGE 2
+2025-11-16 19:21:29.66
+56617e71
+User
+2025-11-16 11:21:29,662 - solana_tracker_discovery - INFO - 🔍 Searching for pre-filtered tokens via Solana Tracker API...
+2025-11-16 19:21:29.66
+56617e71
+User
+2025-11-16 11:21:29,661 - solana_tracker_discovery - INFO - 🔄 Retry system: 91 ready, 16 cooling down, 83 blocked
+2025-11-16 19:21:29.66
+56617e71
+User
+2025-11-16 11:21:29,662 - solana_tracker_discovery - INFO - API params: {'minCreatedAt': 1763205689662, 'maxCreatedAt': 1763291789662, 'minMarketCap': 100000, 'maxMarketCap': 400000, 'minLiquidity': 5000, 'minVolume_5m': 3000, 'dexId': 'pumpfun', 'sort': 'createdAt:desc', 'limit': 150, 'offset': 100}
+2025-11-16 19:21:29.66
+56617e71
+User
+2025-11-16 11:21:29,663 - solana_tracker_discovery - INFO - Headers: [API key present - not logged for security]
+2025-11-16 19:21:29.66
+56617e71
+User
+2025-11-16 11:21:29,662 - solana_tracker_discovery - INFO - Making request to: https://data.solanatracker.io/search
+2025-11-16 19:21:30.09
+56617e71
+User
+2025-11-16 11:21:30,096 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"4RFLi4z6t1SN54xtkpD6LoAPtKkxnV4mcnQs7YNm1azF_FKnZPwqtC4KQ8fKZBu2CjRPm4msva2BeLjiqkkba9TrG","name":"U.S. Crypto Reserve Index","symbol":"USCR","mint":"4RFLi4z6t1SN54xtkpD6LoAPtKkxnV4mcnQs7YNm1azF","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZKcg1JP96CrfT8EoijGUfVD6ubXVrbpCopWfSSrHa5BY","decimals":6,"hasSocials":true,"poolAddress":"FKnZPwqtC4KQ8fKZBu2CjRPm4msva2BeLjiqkkba9TrG","liquidityUsd":501499.3000109239,"marketCapUsd":
+2025-11-16 19:21:30.09
+56617e71
+User
+2025-11-16 11:21:30,096 - solana_tracker_discovery - INFO - Response status: 200
+2025-11-16 19:21:30.09
+56617e71
+User
+2025-11-16 11:21:30,097 - solana_tracker_discovery - INFO - Successfully fetched 14 tokens from Solana Tracker
