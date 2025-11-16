@@ -2692,13 +2692,13 @@
   },
   "2025-11-16": {
     "date": "2025-11-16",
-    "total_decisions": 17,
+    "total_decisions": 20,
     "high_confidence_bullish": 0,
-    "learning_signals": 17,
-    "avg_ai_confidence": 50.35294117647059,
-    "avg_conviction_score": 4.470588235294118,
-    "confidence_sum": 856.0,
-    "conviction_sum": 76,
+    "learning_signals": 20,
+    "avg_ai_confidence": 49.05,
+    "avg_conviction_score": 4.35,
+    "confidence_sum": 981.0,
+    "conviction_sum": 87,
     "tokens_processed": [
       "Alternative Coin",
       "Mayhem Mode",
@@ -2716,7 +2716,10 @@
       "The Privacy Mascot",
       "William Eyelash",
       "Bobo",
-      "Santa Inu"
+      "Santa Inu",
+      "shit coin",
+      "World Record Apple",
+      "UFO COIN"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

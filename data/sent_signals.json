@@ -1,77 +1,50 @@
 {
-  "7wTT5wGFRgY21okVnsDmp5hcGw2n8hL1wEAKjS5wpump_buy": {
-    "timestamp": 1761419524.5367,
+  "3SYwysGg57xffansgsdvRobS7dydhCbYJ3VWoPjPpump_buy": {
+    "timestamp": 1763309413.9676533,
     "ttl": 86400,
-    "token_address": "7wTT5wGFRgY21okVnsDmp5hcGw2n8hL1wEAKjS5wpump",
+    "token_address": "3SYwysGg57xffansgsdvRobS7dydhCbYJ3VWoPjPpump",
     "signal_type": "buy",
     "level": null,
     "metadata": {
-      "token_name": "Viainti",
-      "signal_type": "EARLY_ENTRY",
-      "conviction_score": 6,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why Viainti is a BUY:**\n1. strong social presence\n2. good liquidity 37.1%\n3. positive name signals\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
-      "ai_confidence": 62.0,
-      "signal_category": "LEARNING_SIGNAL"
+      "blocked_reason": "Confidence 35.0% below 50% minimum for DATA_COLLECTION"
     }
   },
-  "7aBn1EwvYqF11Lb486Fd1UvRZgAhqj1qTzV7PUQepump_buy": {
-    "timestamp": 1761419632.7210534,
+  "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump_buy": {
+    "timestamp": 1763309785.5981317,
     "ttl": 86400,
-    "token_address": "7aBn1EwvYqF11Lb486Fd1UvRZgAhqj1qTzV7PUQepump",
+    "token_address": "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump",
     "signal_type": "buy",
     "level": null,
     "metadata": {
-      "token_name": "402Gate",
+      "token_name": "World Record Apple",
       "signal_type": "LEARNING",
       "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on 402Gate:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 57.0,
-      "signal_category": "LEARNING_SIGNAL"
+      "ai_reasoning": "AI confidence 55.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
+      "ai_confidence": 55.0,
+      "signal_category": "CONVICTION_FAILURE"
     }
   },
-  "BDuWXaAcs8SguisXQWvdiDGDVNn7eR7Wxw5Q5KLgpump_buy": {
-    "timestamp": 1761491827.7517476,
+  "AUMi1ZHeYTGCwjKLQB78DCQ74hp7L9R9Strh5JxLpump_buy": {
+    "timestamp": 1763309984.2052417,
     "ttl": 86400,
-    "token_address": "BDuWXaAcs8SguisXQWvdiDGDVNn7eR7Wxw5Q5KLgpump",
+    "token_address": "AUMi1ZHeYTGCwjKLQB78DCQ74hp7L9R9Strh5JxLpump",
     "signal_type": "buy",
     "level": null,
     "metadata": {
-      "token_name": "GhostofRichy",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on GhostofRichy:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 50.0,
-      "signal_category": "LEARNING_SIGNAL"
+      "blocked_reason": "Confidence 35.0% below 50% minimum for DATA_COLLECTION"
     }
   },
-  "6mkvaWGEW3Zi6AQNJBSgqwqjCi72muANsqNJNHohpump_buy": {
-    "timestamp": 1761491834.4501662,
-    "ttl": 86400,
-    "token_address": "6mkvaWGEW3Zi6AQNJBSgqwqjCi72muANsqNJNHohpump",
-    "signal_type": "buy",
+  "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump_sell": {
+    "timestamp": 1763310606.077689,
+    "ttl": 3600,
+    "token_address": "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump",
+    "signal_type": "sell",
     "level": null,
     "metadata": {
-      "token_name": "Dead Pepe",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Dead Pepe:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 57.0,
-      "signal_category": "LEARNING_SIGNAL"
-    }
-  },
-  "CwWzEcaVdsBwxu85Loonv2E33A27M4YgujBhUrHgpump_buy": {
-    "timestamp": 1761494381.8555243,
-    "ttl": 86400,
-    "token_address": "CwWzEcaVdsBwxu85Loonv2E33A27M4YgujBhUrHgpump",
-    "signal_type": "buy",
-    "level": null,
-    "metadata": {
-      "token_name": "Elizo X402",
-      "signal_type": "LEARNING",
-      "conviction_score": 5,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Elizo X402:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical pattern database\n\u2022 Borderline metrics make it perfect for learning\n\n**Note:** This is a data collection signal. The token shows promise but needs more validation. By tracking its performance, we'll improve future predictions and escape the data sparsity trap.",
-      "ai_confidence": 57.0,
-      "signal_category": "LEARNING_SIGNAL"
+      "token_name": "World Record Apple",
+      "roi_percent": -18.242406037622498,
+      "reason": "Loss protection - TP 1/3, \u26a0\ufe0f ATH DUMP: -31.1% from ATH (19%), moderate reversal risk, high volatility regime. Current ROI: -18.2%",
+      "monitoring_hours": 0.22673187408182355
     }
   }
 }

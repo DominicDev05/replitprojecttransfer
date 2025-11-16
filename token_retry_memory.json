@@ -2874,48 +2874,6 @@
       }
     ]
   },
-  "7Z1ugNU86JRHmsNpu782t9uqVRVY5ajWrUda7m7776wh": {
-    "token_name": "Same Coin",
-    "attempts": 3,
-    "last_attempt_time": 1763296979.400609,
-    "first_attempt_time": 1763292370.3526864,
-    "last_rejection_reason": "Volume/MC ratio 125.4x exceeds 50.0x limit (STANDARD, 651.6m old)",
-    "rejection_history": [
-      {
-        "time": 1763292370.3526864,
-        "reason": "Volume/MC ratio 125.4x exceeds 50.0x limit (STANDARD, 574.8m old)"
-      },
-      {
-        "time": 1763293287.657557,
-        "reason": "Volume/MC ratio 125.4x exceeds 50.0x limit (STANDARD, 590.1m old)"
-      },
-      {
-        "time": 1763296979.400609,
-        "reason": "Volume/MC ratio 125.4x exceeds 50.0x limit (STANDARD, 651.6m old)"
-      }
-    ]
-  },
-  "2XsS2E1nfoqzrea3FrmggrvU7BCGr68E6k1Ts76LeeYo": {
-    "token_name": "\ud83d\udcb0SAME COIN",
-    "attempts": 3,
-    "last_attempt_time": 1763298456.4605153,
-    "first_attempt_time": 1763293841.0287476,
-    "last_rejection_reason": "Volume/MC ratio 104.4x exceeds 50.0x limit (STANDARD, 354.5m old)",
-    "rejection_history": [
-      {
-        "time": 1763293841.0287476,
-        "reason": "Volume/MC ratio 104.4x exceeds 50.0x limit (STANDARD, 277.6m old)"
-      },
-      {
-        "time": 1763294758.993975,
-        "reason": "Volume/MC ratio 104.4x exceeds 50.0x limit (STANDARD, 292.9m old)"
-      },
-      {
-        "time": 1763298456.4605153,
-        "reason": "Volume/MC ratio 104.4x exceeds 50.0x limit (STANDARD, 354.5m old)"
-      }
-    ]
-  },
   "4fDMWvT9uZDhuhKzRhM9eVc1enitLYB84PqV36WHG7Yc": {
     "token_name": "Piggycell",
     "attempts": 3,
@@ -3436,10 +3394,10 @@
   },
   "6ckmmznBpxshYRvZrj3QUGEkFo3Q9qrBABtzN5pCVV7y": {
     "token_name": "Same Coin",
-    "attempts": 2,
-    "last_attempt_time": 1763303296.3297007,
+    "attempts": 3,
+    "last_attempt_time": 1763306971.1530817,
     "first_attempt_time": 1763302368.1597917,
-    "last_rejection_reason": "5min volume spike 313.1x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "Volume/MC ratio 63.0x exceeds 50.0x limit (STANDARD, 84.5m old)",
     "rejection_history": [
       {
         "time": 1763302368.1597917,
@@ -3448,15 +3406,19 @@
       {
         "time": 1763303296.3297007,
         "reason": "5min volume spike 313.1x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1763306971.1530817,
+        "reason": "Volume/MC ratio 63.0x exceeds 50.0x limit (STANDARD, 84.5m old)"
       }
     ]
   },
   "hTSdVfFoae4drSAZ94GEFnUt4CqFMfbCiKENKpTEgam": {
     "token_name": "Same Coin",
-    "attempts": 2,
-    "last_attempt_time": 1763303480.8533251,
+    "attempts": 3,
+    "last_attempt_time": 1763307194.8456805,
     "first_attempt_time": 1763302552.6798363,
-    "last_rejection_reason": "5min volume spike 245.0x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "Liquidity/MC ratio 1.5% too high (max 100%)",
     "rejection_history": [
       {
         "time": 1763302552.6798363,
@@ -3465,6 +3427,10 @@
       {
         "time": 1763303480.8533251,
         "reason": "5min volume spike 245.0x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1763307194.8456805,
+        "reason": "Liquidity/MC ratio 1.5% too high (max 100%)"
       }
     ]
   },
@@ -3630,10 +3596,10 @@
   },
   "5FL9DEvEQm7GnAf664dUpUCNiBrLa8aJY6hYpWrckAne": {
     "token_name": "Memecoins Ruined People",
-    "attempts": 2,
-    "last_attempt_time": 1763306276.187213,
+    "attempts": 3,
+    "last_attempt_time": 1763309975.1526835,
     "first_attempt_time": 1763305325.217163,
-    "last_rejection_reason": "5min volume spike 278.7x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "Liquidity/MC ratio 1.7% too high (max 100%)",
     "rejection_history": [
       {
         "time": 1763305325.217163,
@@ -3642,19 +3608,31 @@
       {
         "time": 1763306276.187213,
         "reason": "5min volume spike 278.7x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1763309975.1526835,
+        "reason": "Liquidity/MC ratio 1.7% too high (max 100%)"
       }
     ]
   },
   "5JWn8FKkw5Gv2SfLvrAX5fRyFAiy42kThKC8tBJEDYVW": {
     "token_name": "Memecoins Ruined People",
-    "attempts": 1,
-    "last_attempt_time": 1763306031.3898427,
+    "attempts": 3,
+    "last_attempt_time": 1763310722.375038,
     "first_attempt_time": 1763306031.3898427,
-    "last_rejection_reason": "Volume/MC ratio 66.7x exceeds 50.0x limit (STANDARD, 44.4m old)",
+    "last_rejection_reason": "Liquidity/MC ratio 1.4% too high (max 100%)",
     "rejection_history": [
       {
         "time": 1763306031.3898427,
         "reason": "Volume/MC ratio 66.7x exceeds 50.0x limit (STANDARD, 44.4m old)"
+      },
+      {
+        "time": 1763306971.1692212,
+        "reason": "Volume/MC ratio 76.1x exceeds 50.0x limit (STANDARD, 60.1m old)"
+      },
+      {
+        "time": 1763310722.375038,
+        "reason": "Liquidity/MC ratio 1.4% too high (max 100%)"
       }
     ]
   },
@@ -3697,6 +3675,222 @@
         "time": 1763306464.4165623,
         "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 28.9x extrapolated ratio (Max for mature token: 25.0x)",
         "permanent": true
+      }
+    ]
+  },
+  "GWnmkPmcqpiaNRdvLEtPnLv55JyeQ8wZ2VDjfQfC8ZPm": {
+    "token_name": "life changing meme",
+    "attempts": 1,
+    "last_attempt_time": 1763306971.2169561,
+    "first_attempt_time": 1763306971.2169561,
+    "last_rejection_reason": "5min volume spike 759.2x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1763306971.2169561,
+        "reason": "5min volume spike 759.2x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "97JvTiKYsuXbXYEAe8m5umzog4QL9TbWBZwDk4fapump": {
+    "token_name": "Donni Tee",
+    "attempts": 1,
+    "last_attempt_time": 1763306971.237291,
+    "first_attempt_time": 1763306971.237291,
+    "last_rejection_reason": "Volume/MC ratio 89.8x exceeds 50.0x limit (STANDARD, 1439.8m old)",
+    "rejection_history": [
+      {
+        "time": 1763306971.237291,
+        "reason": "Volume/MC ratio 89.8x exceeds 50.0x limit (STANDARD, 1439.8m old)"
+      }
+    ]
+  },
+  "G8AzcfcKQ7hFJ8rreoKThy7DDhbX4jkvPFmZc9MiVsBB": {
+    "token_name": "World Record Apple",
+    "attempts": 1,
+    "last_attempt_time": 1763307743.8427691,
+    "first_attempt_time": 1763307743.8427691,
+    "last_rejection_reason": "Liquidity/MC ratio 1.0% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1763307743.8427691,
+        "reason": "Liquidity/MC ratio 1.0% too high (max 100%)"
+      }
+    ]
+  },
+  "7Z1ugNU86JRHmsNpu782t9uqVRVY5ajWrUda7m7776wh": {
+    "token_name": "Same Coin",
+    "attempts": 2,
+    "last_attempt_time": 1763309027.2148275,
+    "first_attempt_time": 1763308111.4771838,
+    "last_rejection_reason": "Liquidity/MC ratio 1.3% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1763308111.4771838,
+        "reason": "Liquidity/MC ratio 1.3% too high (max 100%)"
+      },
+      {
+        "time": 1763309027.2148275,
+        "reason": "Liquidity/MC ratio 1.3% too high (max 100%)"
+      }
+    ]
+  },
+  "nvpibXP3CT5aNZuaYcSU3r61n2Jm5jpmFabccKPFRDx": {
+    "token_name": "World Record Apple",
+    "attempts": 1,
+    "last_attempt_time": 1763309210.3387575,
+    "first_attempt_time": 1763309210.3387575,
+    "last_rejection_reason": "Liquidity/MC ratio 1.1% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1763309210.3387575,
+        "reason": "Liquidity/MC ratio 1.1% too high (max 100%)"
+      }
+    ]
+  },
+  "GCZ36UXfor2ueMFFdWo4M8kW6hjAcZeFGUYyQbSgZk8a": {
+    "token_name": "BUBBAGATE",
+    "attempts": 1,
+    "last_attempt_time": 1763309397.2872007,
+    "first_attempt_time": 1763309397.2872007,
+    "last_rejection_reason": "Liquidity/MC ratio 1.2% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1763309397.2872007,
+        "reason": "Liquidity/MC ratio 1.2% too high (max 100%)"
+      }
+    ]
+  },
+  "2XsS2E1nfoqzrea3FrmggrvU7BCGr68E6k1Ts76LeeYo": {
+    "token_name": "\ud83d\udcb0SAME COIN",
+    "attempts": 2,
+    "last_attempt_time": 1763310535.5396688,
+    "first_attempt_time": 1763309595.138347,
+    "last_rejection_reason": "Liquidity/MC ratio 1.7% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1763309595.138347,
+        "reason": "Liquidity/MC ratio 1.7% too high (max 100%)"
+      },
+      {
+        "time": 1763310535.5396688,
+        "reason": "Liquidity/MC ratio 1.7% too high (max 100%)"
+      }
+    ]
+  },
+  "HjVU64nve3EiUtS2NguQY4q52eUYntFGTognoKB1D5Uu": {
+    "token_name": "UFO COIN",
+    "attempts": 1,
+    "last_attempt_time": 1763309595.1520736,
+    "first_attempt_time": 1763309595.1520736,
+    "last_rejection_reason": "Liquidity/MC ratio 1.3% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1763309595.1520736,
+        "reason": "Liquidity/MC ratio 1.3% too high (max 100%)"
+      }
+    ]
+  },
+  "8irDaSfbWjinaS6XYn1N7okUbHudFwyASenEvjcXNWQ2": {
+    "token_name": "shit coin",
+    "attempts": 1,
+    "last_attempt_time": 1763309595.1612964,
+    "first_attempt_time": 1763309595.1612964,
+    "last_rejection_reason": "Liquidity/MC ratio 1.0% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1763309595.1612964,
+        "reason": "Liquidity/MC ratio 1.0% too high (max 100%)"
+      }
+    ]
+  },
+  "2rU2GBS9niAiTJErfrA8YXo498iMyDhugRzxtDw8jmce": {
+    "token_name": "Bobo",
+    "attempts": 1,
+    "last_attempt_time": 1763310535.5641506,
+    "first_attempt_time": 1763310535.5641506,
+    "last_rejection_reason": "Liquidity/MC ratio 0.1% too low (min 20%)",
+    "rejection_history": [
+      {
+        "time": 1763310535.5641506,
+        "reason": "Liquidity/MC ratio 0.1% too low (min 20%)"
+      }
+    ]
+  },
+  "CkNRwoXgTpH3zVvT5werh998PnbtA5y3MBLwAw1ao5Ji": {
+    "token_name": "Wojak Inu",
+    "attempts": 1,
+    "last_attempt_time": 1763310722.3863332,
+    "first_attempt_time": 1763310722.3863332,
+    "last_rejection_reason": "Liquidity/MC ratio 1.2% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1763310722.3863332,
+        "reason": "Liquidity/MC ratio 1.2% too high (max 100%)"
+      }
+    ]
+  },
+  "2yicgrugpHATX7oB2EsNU8Pd3RHVN7cfUWN2Z73koLuZ": {
+    "token_name": "Hentai coin",
+    "attempts": 1,
+    "last_attempt_time": 1763310722.398193,
+    "first_attempt_time": 1763310722.398193,
+    "last_rejection_reason": "Liquidity/MC ratio 1.3% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1763310722.398193,
+        "reason": "Liquidity/MC ratio 1.3% too high (max 100%)"
+      }
+    ]
+  },
+  "2jimqascZepxoJfxrp9DSZ1k5jsgaNshzu5tZPgeNHz6": {
+    "token_name": "@@@Datagram Network",
+    "attempts": 1,
+    "last_attempt_time": 1763311095.048929,
+    "first_attempt_time": 1763311095.048929,
+    "last_rejection_reason": "Liquidity/MC ratio 1.8% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1763311095.048929,
+        "reason": "Liquidity/MC ratio 1.8% too high (max 100%)"
+      }
+    ]
+  },
+  "5wJAuwaqcLb8TFjrCDhqW8Cv9yjkeQwWRyBVyAmZQRP1": {
+    "token_name": "GhostwareOS",
+    "attempts": 1,
+    "last_attempt_time": 1763311283.562433,
+    "first_attempt_time": 1763311283.562433,
+    "last_rejection_reason": "Liquidity/MC ratio 1.8% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1763311283.562433,
+        "reason": "Liquidity/MC ratio 1.8% too high (max 100%)"
+      }
+    ]
+  },
+  "AUMi1ZHeYTGCwjKLQB78DCQ74hp7L9R9Strh5JxLpump": {
+    "token_name": "UFO COIN",
+    "attempts": 1,
+    "last_attempt_time": 1763311283.5730152,
+    "first_attempt_time": 1763311283.5730152,
+    "last_rejection_reason": "Liquidity/MC ratio 0.2% too low (min 20%)",
+    "rejection_history": [
+      {
+        "time": 1763311283.5730152,
+        "reason": "Liquidity/MC ratio 0.2% too low (min 20%)"
+      }
+    ]
+  },
+  "7d93gVZNrpZLp1bb7iU7SXrWnQxbry3JaWuMgWXg8DAF": {
+    "token_name": "\u24c2\ufe0fSAME COIN",
+    "attempts": 1,
+    "last_attempt_time": 1763311471.495016,
+    "first_attempt_time": 1763311471.495016,
+    "last_rejection_reason": "Liquidity/MC ratio 1.8% too high (max 100%)",
+    "rejection_history": [
+      {
+        "time": 1763311471.495016,
+        "reason": "Liquidity/MC ratio 1.8% too high (max 100%)"
       }
     ]
   }

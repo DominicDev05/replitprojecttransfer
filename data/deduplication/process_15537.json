@@ -1,0 +1,54 @@
+{
+  "3SYwysGg57xffansgsdvRobS7dydhCbYJ3VWoPjPpump_buy": {
+    "timestamp": 1763309413.9676692,
+    "token_address": "3SYwysGg57xffansgsdvRobS7dydhCbYJ3VWoPjPpump",
+    "token_name": "shit coin",
+    "signal_type": "buy",
+    "process_id": 15537,
+    "content_hash": "1ce5f5b2e14b7b6c",
+    "metadata": {
+      "blocked_reason": "Confidence 35.0% below 50% minimum for DATA_COLLECTION"
+    }
+  },
+  "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump_buy": {
+    "timestamp": 1763309785.5981479,
+    "token_address": "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump",
+    "token_name": "World Record Apple",
+    "signal_type": "buy",
+    "process_id": 15537,
+    "content_hash": "af5e8900fa849764",
+    "metadata": {
+      "token_name": "World Record Apple",
+      "signal_type": "LEARNING",
+      "conviction_score": 5,
+      "ai_reasoning": "AI confidence 55.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
+      "ai_confidence": 55.0,
+      "signal_category": "CONVICTION_FAILURE"
+    }
+  },
+  "AUMi1ZHeYTGCwjKLQB78DCQ74hp7L9R9Strh5JxLpump_buy": {
+    "timestamp": 1763309984.2052574,
+    "token_address": "AUMi1ZHeYTGCwjKLQB78DCQ74hp7L9R9Strh5JxLpump",
+    "token_name": "UFO COIN",
+    "signal_type": "buy",
+    "process_id": 15537,
+    "content_hash": "22c11bc1a5dbc1d1",
+    "metadata": {
+      "blocked_reason": "Confidence 35.0% below 50% minimum for DATA_COLLECTION"
+    }
+  },
+  "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump_sell": {
+    "timestamp": 1763310606.0777051,
+    "token_address": "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump",
+    "token_name": "World Record Apple",
+    "signal_type": "sell",
+    "process_id": 15537,
+    "content_hash": "20d304c6a099d999",
+    "metadata": {
+      "token_name": "World Record Apple",
+      "roi_percent": -18.242406037622498,
+      "reason": "Loss protection - TP 1/3, \u26a0\ufe0f ATH DUMP: -31.1% from ATH (19%), moderate reversal risk, high volatility regime. Current ROI: -18.2%",
+      "monitoring_hours": 0.22673187408182355
+    }
+  }
+}

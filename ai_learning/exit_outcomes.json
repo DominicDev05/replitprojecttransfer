@@ -2246,5 +2246,23 @@
     "chart_momentum": "unknown",
     "social_strength": 0,
     "conviction_score": 6
+  },
+  {
+    "timestamp": "2025-11-16T16:30:08.629934",
+    "token_address": "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump",
+    "token_symbol": "Apple",
+    "exit_type": "monitoring_complete",
+    "stop_reason": "SELL_SIGNAL",
+    "final_roi": -18.242406037622498,
+    "max_roi_achieved": 18.728019124144232,
+    "hours_held": 0.22794251183668773,
+    "opportunity_size": "minimal",
+    "outcome_category": "small_loss",
+    "entry_market_cap": 159798,
+    "entry_liquidity": 36267,
+    "volume_profile": "low",
+    "chart_momentum": "unknown",
+    "social_strength": 0,
+    "conviction_score": 5
   }
 ]

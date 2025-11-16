@@ -19,26 +19,31 @@ class BulletproofVolumeGuard:
     """
     
     def __init__(self):
-        # DYNAMIC AGE-BASED THRESHOLDS - More lenient for young tokens (expect volatility)
-        # Early stage tokens are naturally volatile, so we use graduated thresholds
-        # UPDATED: Increased limits to catch viral winners (based on 10M+ token analysis)
+        # ARCHITECT-RECOMMENDED RELAXED THRESHOLDS (Nov 16, 2025)
+        # Pump.fun's bonded liquidity removes rug risk from volume spikes - catch viral winners
+        # Hard blocks ONLY for extreme patterns (liquidity <8% + volume >200x)
         self.AGE_BASED_THRESHOLDS = {
-            'very_young': {'age_hours': 1.0, 'max_ratio': 45.0},   # < 1h: Allow 45x (viral momentum detection)
-            'young': {'age_hours': 6.0, 'max_ratio': 35.0},         # 1-6h: Allow 35x (early growth phase)
-            'mature': {'age_hours': 24.0, 'max_ratio': 25.0}        # 6-24h: Allow 25x (settling phase)
+            'very_young': {'age_hours': 1.0, 'max_ratio': 120.0},   # <1h: Allow 120x (viral momentum)
+            'young': {'age_hours': 6.0, 'max_ratio': 80.0},          # 1-6h: Allow 80x (growth phase)
+            'mature': {'age_hours': 24.0, 'max_ratio': 45.0}         # 6-24h: Allow 45x (settling)
         }
         
         # Fallback for tokens without age data
-        self.DEFAULT_MAX_RATIO = 12.0
+        self.DEFAULT_MAX_RATIO = 25.0  # Relaxed from 12.0
         
-        # Liquidity ratio thresholds (unchanged)
-        self.MIN_LIQUIDITY_RATIO = 0.15     # Minimum liquidity requirement
+        # CRITICAL manipulation threshold: Only hard block when BOTH conditions met
+        self.CRITICAL_VOLUME_RATIO = 200.0  # >200x volume spike
+        self.CRITICAL_LIQUIDITY_RATIO = 0.08  # <8% liquidity
+        
+        # Liquidity ratio thresholds (relaxed for Pump.fun)
+        self.MIN_LIQUIDITY_RATIO = 0.08     # Minimum liquidity requirement (lowered from 0.15)
         self.MAX_LIQUIDITY_RATIO = 1.5      # Maximum to prevent fake liquidity
         
-        logger.info("📊 Dynamic volume thresholds enabled:")
+        logger.info("📊 RELAXED volume thresholds for Pump.fun viral detection:")
         logger.info(f"   < 1h old: {self.AGE_BASED_THRESHOLDS['very_young']['max_ratio']}x ratio")
         logger.info(f"   1-6h old: {self.AGE_BASED_THRESHOLDS['young']['max_ratio']}x ratio")
         logger.info(f"   6-24h old: {self.AGE_BASED_THRESHOLDS['mature']['max_ratio']}x ratio")
+        logger.info(f"   CRITICAL block: >{self.CRITICAL_VOLUME_RATIO}x volume + <{self.CRITICAL_LIQUIDITY_RATIO:.0%} liquidity")
         
     def _get_age_based_threshold(self, token_age_hours: float) -> Tuple[float, str]:
         """
@@ -62,13 +67,18 @@ class BulletproofVolumeGuard:
     
     def check_volume_manipulation(self, token_data: Dict[str, Any]) -> Tuple[bool, str, Dict[str, Any]]:
         """
-        DYNAMIC volume manipulation check with age-based thresholds.
+        RELAXED volume check with Pump.fun viral detection (Nov 16, 2025 update).
         Returns: (is_manipulated, reason, detailed_analysis)
         
-        Uses graduated thresholds based on token age (UPDATED for viral detection):
-        - < 1h: 45x ratio (viral momentum - catch 10M runners)
-        - 1-6h: 35x ratio (early growth phase)
-        - 6-24h: 25x ratio (settling phase)
+        ARCHITECT-GUIDED APPROACH:
+        - Pump.fun's bonded liquidity removes rug risk from volume spikes
+        - Hard blocks ONLY for critical manipulation: >200x volume + <8% liquidity
+        - Otherwise WARN but ALLOW to catch viral winners
+        
+        Relaxed age-based thresholds (warnings only):
+        - <1h: 120x ratio (viral momentum - catch winners like SAME Coin)
+        - 1-6h: 80x ratio (early growth phase)
+        - 6-24h: 45x ratio (settling phase)
         """
         try:
             token_name = token_data.get('name', 'Unknown Token')
@@ -99,17 +109,26 @@ class BulletproofVolumeGuard:
                 'max_ratio_applied': max_ratio
             }
             
-            # 🚨 CRITICAL CHECK 1: Volume/Market Cap Ratio (AGE-ADJUSTED)
-            if vol_mc_ratio > max_ratio:
-                reason = f"VOLUME MANIPULATION: {vol_mc_ratio:.1f}x volume/MC ratio (Max for {age_category} token: {max_ratio}x)"
+            # 🚨 CRITICAL CHECK 1: Extreme Volume + Low Liquidity (HARD BLOCK)
+            # Only block if BOTH: >200x volume AND <8% liquidity (critical manipulation)
+            if vol_mc_ratio > self.CRITICAL_VOLUME_RATIO and liquidity_ratio < self.CRITICAL_LIQUIDITY_RATIO:
+                reason = f"CRITICAL MANIPULATION: {vol_mc_ratio:.1f}x vol/MC with {liquidity_ratio:.1%} liquidity (requires >{self.CRITICAL_LIQUIDITY_RATIO:.0%})"
+                logger.error(f"🚫 [BULLETPROOF_BLOCK] {token_name} ({age_category}, {token_age_hours:.1f}h): {reason}")
+                return True, reason, analysis
+            
+            # 🚨 CRITICAL CHECK 2: Extreme 5min Spike + Low Liquidity (HARD BLOCK)
+            if vol_5m_ratio > self.CRITICAL_VOLUME_RATIO and liquidity_ratio < self.CRITICAL_LIQUIDITY_RATIO:
+                reason = f"CRITICAL 5MIN SPIKE: {vol_5m_ratio:.1f}x with {liquidity_ratio:.1%} liquidity (requires >{self.CRITICAL_LIQUIDITY_RATIO:.0%})"
                 logger.error(f"🚫 [BULLETPROOF_BLOCK] {token_name} ({age_category}, {token_age_hours:.1f}h): {reason}")
                 return True, reason, analysis
                 
-            # 🚨 CRITICAL CHECK 2: 5-Minute Volume Spike (AGE-ADJUSTED)  
+            # ⚠️ WARNING CHECK 1: High Volume/MC Ratio (AGE-ADJUSTED) - Log but allow
+            if vol_mc_ratio > max_ratio:
+                logger.warning(f"⚠️ [HIGH_VOLUME] {token_name} ({age_category}, {token_age_hours:.1f}h): {vol_mc_ratio:.1f}x vol/MC (threshold: {max_ratio}x) - ALLOWING (Pump.fun protected)")
+                
+            # ⚠️ WARNING CHECK 2: High 5-Minute Volume Spike (AGE-ADJUSTED) - Log but allow  
             if vol_5m_ratio > max_ratio:
-                reason = f"5-MINUTE VOLUME SPIKE: {vol_5m_ratio:.1f}x extrapolated ratio (Max for {age_category} token: {max_ratio}x)"
-                logger.error(f"🚫 [BULLETPROOF_BLOCK] {token_name} ({age_category}, {token_age_hours:.1f}h): {reason}")
-                return True, reason, analysis
+                logger.warning(f"⚠️ [HIGH_5MIN_VOL] {token_name} ({age_category}, {token_age_hours:.1f}h): {vol_5m_ratio:.1f}x 5min spike (threshold: {max_ratio}x) - ALLOWING (Pump.fun protected)")
                 
             # 🚨 CRITICAL CHECK 3: Liquidity Manipulation
             if liquidity_ratio < self.MIN_LIQUIDITY_RATIO:

@@ -1,0 +1,136 @@
+{
+  "address": "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump",
+  "symbol": "Apple",
+  "name": "World Record Apple",
+  "entry_time": 1763309788.0368724,
+  "entry_price": 0.000152,
+  "entry_market_cap": 159798,
+  "entry_liquidity": 39108,
+  "chart_momentum": "bullish",
+  "social_strength": 85,
+  "conviction_score": 5,
+  "signal_type": "LEARNING",
+  "ai_confidence": 55.0,
+  "status": "STOPPED",
+  "monitoring_deadline": 1763568988.0368724,
+  "monitoring_session_id": "bfd74fc0-cca2-4f36-a458-27866f1fee91",
+  "monitoring_session_start_time": 1763309788.036871,
+  "max_price_seen": 0.0001897,
+  "current_price": 0.0001306,
+  "last_price_update": 1763310603.4646301,
+  "ath_price": 0.0001897,
+  "ath_timestamp": 1763309865.6287804,
+  "ath_market_cap": 189725,
+  "current_market_cap": 130647,
+  "max_market_cap": 189725,
+  "current_liquidity": 36267,
+  "take_profit_levels": [
+    {
+      "level": 1,
+      "target_price": 0.00041040000000000006,
+      "target_multiplier": 2.7,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 2,
+      "target_price": 0.000684,
+      "target_multiplier": 4.5,
+      "hit": false,
+      "hit_time": null
+    },
+    {
+      "level": 3,
+      "target_price": 0.0010944000000000001,
+      "target_multiplier": 7.2,
+      "hit": false,
+      "hit_time": null
+    }
+  ],
+  "take_profits_hit": 0,
+  "trailing_stop_pct": 15.0,
+  "hard_stop_pct": 50.0,
+  "last_signal_time": 1763310608.6294615,
+  "signals_sent": [
+    "SELL",
+    "AI_SELL_100%"
+  ],
+  "tp_signals_count": 0,
+  "worst_drawdown_pct": -4.8310992628193095,
+  "last_ai_decision_time": 1763310603.9158,
+  "_should_stop_monitoring": true,
+  "stop_reason": "SELL_SIGNAL",
+  "stop_time": 1763310608.6507416,
+  "final_price": 0.0001306,
+  "final_roi_pct": -18.242406037622498,
+  "roi_history": [
+    {
+      "timestamp": 1763309792.5986364,
+      "roi": 0.0
+    },
+    {
+      "timestamp": 1763309828.2382367,
+      "roi": -4.8310992628193095
+    },
+    {
+      "timestamp": 1763309865.6287704,
+      "roi": 0.8154044481157462
+    },
+    {
+      "timestamp": 1763309927.043862,
+      "roi": 18.728019124144232
+    },
+    {
+      "timestamp": 1763309988.3445816,
+      "roi": 16.30621159213507
+    },
+    {
+      "timestamp": 1763310049.6908772,
+      "roi": 12.059600245309705
+    },
+    {
+      "timestamp": 1763310117.8418803,
+      "roi": 7.018861312406914
+    },
+    {
+      "timestamp": 1763310179.4120157,
+      "roi": 11.045820348189588
+    },
+    {
+      "timestamp": 1763310240.8331757,
+      "roi": 15.575288802112667
+    },
+    {
+      "timestamp": 1763310272.3233757,
+      "roi": 3.709057685327726
+    },
+    {
+      "timestamp": 1763310303.423098,
+      "roi": 3.46625114206686
+    },
+    {
+      "timestamp": 1763310334.8437088,
+      "roi": 6.689069950812901
+    },
+    {
+      "timestamp": 1763310395.9229352,
+      "roi": 11.012653475012204
+    },
+    {
+      "timestamp": 1763310465.0238798,
+      "roi": 8.838033016683564
+    },
+    {
+      "timestamp": 1763310541.1367042,
+      "roi": 7.430005381794516
+    },
+    {
+      "timestamp": 1763310572.4461908,
+      "roi": 4.643988034894054
+    },
+    {
+      "timestamp": 1763310603.4646308,
+      "roi": -1.1871237437264548
+    }
+  ]
+}

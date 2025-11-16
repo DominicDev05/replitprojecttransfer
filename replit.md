@@ -14,6 +14,15 @@ Buy Signal System LOCKED - super_ai_engine.py, adaptive_conviction_system.py, bu
 NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
 
 ## Recent Changes
+**November 16, 2025 - Volume Threshold Relaxation (Architect-Approved)**
+- **Volume Thresholds Dramatically Relaxed**: Leveraging Pump.fun's bonded liquidity protection
+  * <1h tokens: 120x ratio (up from 45x) - catch viral winners like SAME Coin
+  * 1-6h tokens: 80x ratio (up from 35x)
+  * 6-24h tokens: 45x ratio (up from 25x)
+- **Hard Blocks Reserved for Critical Manipulation**: Only block when BOTH >200x volume AND <8% liquidity
+- **Volume Warnings Only**: High volume now logs warnings but allows tokens through (Pump.fun protected)
+- **Rationale**: 95.5% volume rejection rate was missing top performers. Pump.fun's bonded curve eliminates traditional rug pull risk from volume spikes.
+
 **November 16, 2025 - Signal Volume Optimization (Architect-Approved)**
 - **AI Confidence Thresholds Relaxed**: BUY signals lowered from 75% to 65% confidence (maintaining ≥9 conviction requirement)
 - **LEARNING Signals Enabled**: 50-64% confidence signals now sent for data collection and TokenPerformance database population

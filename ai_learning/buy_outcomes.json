@@ -8402,5 +8402,30 @@
       "days_tracked": 0.017065964316328366
     },
     "outcome_tier": "FAILURE"
+  },
+  {
+    "timestamp": 1763310608.6359675,
+    "token_address": "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump",
+    "token_symbol": "Apple",
+    "token_name": "World Record Apple",
+    "entry_market_cap": 159798,
+    "entry_liquidity": 39108,
+    "social_score": 85,
+    "chart_momentum": "bullish",
+    "conviction_score": 5,
+    "final_roi": -18.242406037622498,
+    "learning_roi": -18.242406037622498,
+    "max_roi": 18.728019124144232,
+    "hours_held": 0.22794251183668773,
+    "was_10x_plus": false,
+    "was_profitable": false,
+    "was_major_loss": false,
+    "is_sustainable": false,
+    "sustainable_reason": "Marginal outcome: -18.2% ROI (too small to learn from)",
+    "clear_failure": false,
+    "has_liquidity_lock": false,
+    "is_mintable": true,
+    "top_holder_percentage": 0,
+    "exit_reason": "SELL_SIGNAL"
   }
 ]

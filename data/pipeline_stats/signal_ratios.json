@@ -1,136 +1,36 @@
 {
   "signals": [
     {
-      "timestamp": 1761297459.6697662,
-      "token_name": "Who's the Diva?",
-      "token_address": "DzEXKfbt1F55z6HpZcgtLd8Z5MZa43dAjnJJ5Gdhpump",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 68.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (68% confidence)\n\n**Why Who's the Diva? is a BUY:**\n1. viral social activity\n2. good liquidity 35.0%\n3. proven resilience\n\n\u2705 Strong social momentum (85/100) indicates viral potential",
-      "market_cap": 111802.76884649247,
+      "timestamp": 1763309413.25467,
+      "token_name": "shit coin",
+      "token_address": "3SYwysGg57xffansgsdvRobS7dydhCbYJ3VWoPjPpump",
+      "category": "CONVICTION_FAILURE",
+      "ai_confidence": 35.0,
+      "ai_reasoning": "AI confidence 35.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
+      "market_cap": 111779.65226390703,
       "conviction_score": 0
     },
     {
-      "timestamp": 1761319349.0863569,
-      "token_name": "1% coin",
-      "token_address": "JADKVctQ2uSqdzAiJZFUFP78qwc2XD3yQu12yLaHpump",
-      "category": "DATA_COLLECTION",
+      "timestamp": 1763309784.4787135,
+      "token_name": "World Record Apple",
+      "token_address": "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump",
+      "category": "CONVICTION_FAILURE",
       "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on 1% coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
-      "market_cap": 137407.29464330722,
+      "ai_reasoning": "AI confidence 55.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
+      "market_cap": 159798.62658641182,
       "conviction_score": 0
     },
     {
-      "timestamp": 1761321014.0079737,
-      "token_name": "Duelligence",
-      "token_address": "Bjo7AFYqf1MRP8xHo2Ltqgdto1fmzG1ihTwMJh8Cpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Duelligence:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build h...",
-      "market_cap": 135784.04832191078,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761327297.7226593,
-      "token_name": "\u6296\u97f3",
-      "token_address": "D2BQ1spUpdZeJfDMLmdJjJQQwn4QA2dDunaaauKFppeC",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 57.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on \u6296\u97f3:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historical...",
-      "market_cap": 127261.9739234345,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761328964.4102774,
-      "token_name": "Boo",
-      "token_address": "8baKuXLMmRX8qBKUrxawDdqSirydRzoLpMDgp2Yapump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Boo:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build historica...",
-      "market_cap": 105128.90187054855,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761332076.2487075,
-      "token_name": "RECC - Private Sale Spot",
-      "token_address": "2Nv5jiaJo4b7vbjApAuH4PkAY4pc7Xw91Zc5McSB4dT9",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on RECC - Private Sale Spot:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will...",
-      "market_cap": 126035.98748449743,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761339271.391409,
-      "token_name": "zerebro",
-      "token_address": "1G3YpacDJdd3KTrFHGcGdyHep9srGAPmx8WLgQzcoin",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 57.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on zerebro:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
-      "market_cap": 112277.76398599084,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761349058.009033,
-      "token_name": "Serra Angel Grok Companion",
-      "token_address": "A8ZgGRapQBEnJP7JbPhyLhpCVLQCp8etfEyiLo2tpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 55.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (55% confidence)\n\n**Why collecting data on Serra Angel Grok Companion:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Wi...",
-      "market_cap": 115819.45139626009,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761356090.7120965,
-      "token_name": "Slack AI Companion",
-      "token_address": "3wZyjRkicv1jgWmZ1C3MkSsyXcYGPK2PaHhXHJMbpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 50.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (50% confidence)\n\n**Why collecting data on Slack AI Companion:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
-      "market_cap": 131597.26412466558,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761419523.6670883,
-      "token_name": "Viainti",
-      "token_address": "7wTT5wGFRgY21okVnsDmp5hcGw2n8hL1wEAKjS5wpump",
-      "category": "EARLY_ENTRY",
-      "ai_confidence": 62.0,
-      "ai_reasoning": "\ud83d\ude80 BULLISH SIGNAL (62% confidence)\n\n**Why Viainti is a BUY:**\n1. strong social presence\n2. good liquidity 37.1%\n3. positive name signals\n\n\u2705 Strong social momentum (70/100) indicates viral potential",
-      "market_cap": 115140.05947035937,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761419631.9083395,
-      "token_name": "402Gate",
-      "token_address": "7aBn1EwvYqF11Lb486Fd1UvRZgAhqj1qTzV7PUQepump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 57.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on 402Gate:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build histo...",
-      "market_cap": 105363.52632338763,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761491833.4415982,
-      "token_name": "Dead Pepe",
-      "token_address": "6mkvaWGEW3Zi6AQNJBSgqwqjCi72muANsqNJNHohpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 57.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Dead Pepe:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build his...",
-      "market_cap": 105679.27814311636,
-      "conviction_score": 0
-    },
-    {
-      "timestamp": 1761494380.9051297,
-      "token_name": "Elizo X402",
-      "token_address": "CwWzEcaVdsBwxu85Loonv2E33A27M4YgujBhUrHgpump",
-      "category": "DATA_COLLECTION",
-      "ai_confidence": 57.0,
-      "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (57% confidence)\n\n**Why collecting data on Elizo X402:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help build hi...",
-      "market_cap": 129552.65765574489,
+      "timestamp": 1763309983.9095063,
+      "token_name": "UFO COIN",
+      "token_address": "AUMi1ZHeYTGCwjKLQB78DCQ74hp7L9R9Strh5JxLpump",
+      "category": "CONVICTION_FAILURE",
+      "ai_confidence": 35.0,
+      "ai_reasoning": "AI confidence 35.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
+      "market_cap": 113751.13433601755,
       "conviction_score": 0
     }
   ],
-  "last_updated": 1761494380.9051359,
-  "total_signals": 13
+  "last_updated": 1763309983.909513,
+  "total_signals": 3
 }

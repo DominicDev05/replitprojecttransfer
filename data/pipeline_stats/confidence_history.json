@@ -2671,5 +2671,38 @@
     "signal_category": "DATA_COLLECTION",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1763309413.1116264,
+    "datetime": "2025-11-16 16:10:13",
+    "token_name": "shit coin",
+    "ai_confidence": 35.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "CONVICTION_FAILURE",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1763309784.3517778,
+    "datetime": "2025-11-16 16:16:24",
+    "token_name": "World Record Apple",
+    "ai_confidence": 55.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "CONVICTION_FAILURE",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1763309983.8177624,
+    "datetime": "2025-11-16 16:19:43",
+    "token_name": "UFO COIN",
+    "ai_confidence": 35.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "CONVICTION_FAILURE",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

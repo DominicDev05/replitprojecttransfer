@@ -3400,5 +3400,47 @@
     "pattern_match_count": 250,
     "historical_win_rate": 0.304,
     "datetime": "2025-11-16 13:29:22"
+  },
+  {
+    "token_name": "shit coin",
+    "token_address": "3SYwysGg57xffansgsdvRobS7dydhCbYJ3VWoPjPpump",
+    "timestamp": 1763309413.1116264,
+    "ai_confidence": 35.0,
+    "signal_category": "CONVICTION_FAILURE",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 111779.65226390703,
+    "ai_reasoning": "AI confidence 35.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
+    "pattern_match_count": 240,
+    "historical_win_rate": 0.32083333333333336,
+    "datetime": "2025-11-16 16:10:13"
+  },
+  {
+    "token_name": "World Record Apple",
+    "token_address": "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump",
+    "timestamp": 1763309784.3517778,
+    "ai_confidence": 55.0,
+    "signal_category": "CONVICTION_FAILURE",
+    "signal_type": "LEARNING",
+    "conviction_score": 5,
+    "market_cap": 159798.62658641182,
+    "ai_reasoning": "AI confidence 55.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
+    "pattern_match_count": 255,
+    "historical_win_rate": 0.30196078431372547,
+    "datetime": "2025-11-16 16:16:24"
+  },
+  {
+    "token_name": "UFO COIN",
+    "token_address": "AUMi1ZHeYTGCwjKLQB78DCQ74hp7L9R9Strh5JxLpump",
+    "timestamp": 1763309983.8177624,
+    "ai_confidence": 35.0,
+    "signal_category": "CONVICTION_FAILURE",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 113751.13433601755,
+    "ai_reasoning": "AI confidence 35.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
+    "pattern_match_count": 243,
+    "historical_win_rate": 0.3168724279835391,
+    "datetime": "2025-11-16 16:19:43"
   }
 ]

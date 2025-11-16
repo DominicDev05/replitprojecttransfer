@@ -63,8 +63,19 @@ class SolanaTrackerFilteredDiscovery:
             "min_volume_5m": 3000,      # USER: Keep 3K volume requirement
             "min_age_minutes": 5,       # USER: Minimum 5 minutes age
             "max_age_hours": 24,        # USER: Extended to 24 hours maximum
-            "max_volume_mc_ratio": 50.0  # USER: Increased to 50x to allow more tokens through to AI stage
         }
+        
+        # ARCHITECT-RECOMMENDED: Relaxed age-based volume thresholds (Nov 16, 2025)
+        # Pump.fun's bonded liquidity removes rug risk from volume spikes - catch viral winners
+        # Hard blocks ONLY for extreme patterns (liquidity <8% + volume >200x)
+        self.volume_thresholds = {
+            'very_young': {'age_hours': 1.0, 'max_ratio': 120.0},   # <1h: Allow 120x (viral momentum)
+            'young': {'age_hours': 6.0, 'max_ratio': 80.0},          # 1-6h: Allow 80x (growth phase)
+            'mature': {'age_hours': 24.0, 'max_ratio': 45.0}         # 6-24h: Allow 45x (settling)
+        }
+        
+        # Critical liquidity threshold for hard blocks
+        self.min_safe_liquidity_ratio = 0.08  # Block if liquidity <8% AND volume >200x
         
         # DexScreener fallback configuration with Cloudflare bypass
         # Create cloudscraper session for bypassing Cloudflare protection
@@ -541,8 +552,8 @@ class SolanaTrackerFilteredDiscovery:
                 
             rejection_reason = None
             
-            # AGE-AWARE VOLUME SCREENING: Different thresholds based on token age
-            # Very early tokens naturally have high volume/MC ratios during initial pumps
+            # AGE-AWARE VOLUME SCREENING: Relaxed thresholds for Pump.fun viral winners
+            # Architect guidance: Pump.fun's bonded liquidity removes rug risk from volume spikes
             token_created_at = token.get('createdAt', 0)
             if token_created_at > 0:
                 # Convert to minutes if in milliseconds
@@ -552,33 +563,57 @@ class SolanaTrackerFilteredDiscovery:
             else:
                 token_age_minutes = 999  # Unknown age - treat as old for safety
             
-            # USER: STRICT 8x MAXIMUM VOLUME/MC RATIO - NEVER EXCEED
-            # No dynamic scaling - unified 8x limit for all tokens regardless of age or market cap
-            max_volume_mc_ratio = self.filters["max_volume_mc_ratio"]  # Fixed 8.0x max
-            skip_5min_check = False
-            age_category = "STANDARD"
+            # Get age-based threshold (120x/<1h, 80x/1-6h, 45x/6-24h)
+            token_age_hours = token_age_minutes / 60
+            if token_age_hours < self.volume_thresholds['very_young']['age_hours']:
+                max_volume_mc_ratio = self.volume_thresholds['very_young']['max_ratio']
+                age_category = "VERY_YOUNG"
+            elif token_age_hours < self.volume_thresholds['young']['age_hours']:
+                max_volume_mc_ratio = self.volume_thresholds['young']['max_ratio']
+                age_category = "YOUNG"
+            elif token_age_hours < self.volume_thresholds['mature']['age_hours']:
+                max_volume_mc_ratio = self.volume_thresholds['mature']['max_ratio']
+                age_category = "MATURE"
+            else:
+                max_volume_mc_ratio = 25.0  # >24h: Conservative threshold
+                age_category = "OLD"
             
-            # Volume/MC ratio check with age-aware limits
+            # Calculate liquidity ratio for critical checks
+            liquidity_ratio = liquidity / market_cap if market_cap > 0 else 0
+            
+            # Volume/MC ratio check - ONLY hard block for critical manipulation
             if volume_24h > 0 and market_cap > 0:
                 volume_mc_ratio = volume_24h / market_cap
-                if volume_mc_ratio > max_volume_mc_ratio:
-                    rejection_reason = f"Volume/MC ratio {volume_mc_ratio:.1f}x exceeds {max_volume_mc_ratio}x limit ({age_category}, {token_age_minutes:.1f}m old)"
+                # HARD BLOCK only if BOTH: >200x volume AND <8% liquidity
+                if volume_mc_ratio > 200 and liquidity_ratio < self.min_safe_liquidity_ratio:
+                    rejection_reason = f"CRITICAL MANIPULATION: {volume_mc_ratio:.1f}x vol/MC with {liquidity_ratio:.1%} liquidity (requires >8%)"
+                # Otherwise just warn but ALLOW token through
+                elif volume_mc_ratio > max_volume_mc_ratio:
+                    logger.warning(f"⚠️ [HIGH_VOLUME] {token_name} ({age_category}, {token_age_hours:.1f}h): {volume_mc_ratio:.1f}x vol/MC (threshold: {max_volume_mc_ratio}x) - ALLOWING (Pump.fun protected)")
             
-            # 5-minute volume extrapolation check (skip for very early tokens)
-            if not rejection_reason and not skip_5min_check and volume_5m > 0 and market_cap > 0:
+            # 5-minute volume extrapolation check - ONLY hard block for critical manipulation
+            if not rejection_reason and volume_5m > 0 and market_cap > 0:
                 # Extrapolate 5min volume to 24h (288 * 5min periods)
                 extrapolated_24h = volume_5m * 288
                 extrap_ratio = extrapolated_24h / market_cap
-                if extrap_ratio > max_volume_mc_ratio:
-                    rejection_reason = f"5min volume spike {extrap_ratio:.1f}x exceeds {max_volume_mc_ratio}x limit ({age_category})"
+                # HARD BLOCK only if BOTH: >200x AND <8% liquidity
+                if extrap_ratio > 200 and liquidity_ratio < self.min_safe_liquidity_ratio:
+                    rejection_reason = f"CRITICAL 5MIN SPIKE: {extrap_ratio:.1f}x with {liquidity_ratio:.1%} liquidity (requires >8%)"
+                # Otherwise just warn but ALLOW token through
+                elif extrap_ratio > max_volume_mc_ratio:
+                    logger.warning(f"⚠️ [HIGH_5MIN_VOL] {token_name} ({age_category}, {token_age_hours:.1f}h): {extrap_ratio:.1f}x 5min spike (threshold: {max_volume_mc_ratio}x) - ALLOWING (Pump.fun protected)")
             
-            # Liquidity/MC ratio check (must be between 20-100% for real tokens)
+            # Liquidity/MC ratio check - Relaxed for Pump.fun (bonded liquidity protection)
+            # HARD BLOCK only if <8% (critical manipulation threshold)
+            # Otherwise warn but allow (Pump.fun protects against rug pulls)
             if not rejection_reason and liquidity > 0 and market_cap > 0:
                 liquidity_mc_ratio = liquidity / market_cap
-                if liquidity_mc_ratio < 0.20:
-                    rejection_reason = f"Liquidity/MC ratio {liquidity_mc_ratio:.1f}% too low (min 20%)"
+                if liquidity_mc_ratio < self.min_safe_liquidity_ratio:  # <8%
+                    rejection_reason = f"CRITICAL LOW LIQUIDITY: {liquidity_mc_ratio:.1%} ratio (min required: {self.min_safe_liquidity_ratio:.0%})"
+                elif liquidity_mc_ratio < 0.15:  # 8-15% range - warn but allow
+                    logger.warning(f"⚠️ [LOW_LIQUIDITY] {token_name}: {liquidity_mc_ratio:.1%} liquidity (below 15% ideal) - ALLOWING (Pump.fun protected)")
                 elif liquidity_mc_ratio > 1.00:
-                    rejection_reason = f"Liquidity/MC ratio {liquidity_mc_ratio:.1f}% too high (max 100%)"
+                    rejection_reason = f"Liquidity/MC ratio {liquidity_mc_ratio:.1%} too high (max 100%)"
             
             # 🚨 POST-PUMP DETECTION: Avoid tokens that already pumped and dumped (USER REQUEST)
             # If token is >6 hours old with very low volume, it likely already had its pump
