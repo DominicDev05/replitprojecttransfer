@@ -1,0 +1,27 @@
+[
+  {
+    "timestamp": "2025-11-16T00:16:35.243563",
+    "token_name": "Alternative Coin",
+    "token_symbol": "Altcoin",
+    "token_address": "6PDR3o1KGccEt3m8XfkoRvkBfjkkkwuQz5gtLxGApump",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "confidence_percentage": 45.0,
+    "market_cap_at_signal": 156703.932802723,
+    "liquidity_at_signal": 41106.33,
+    "volume_5min_at_signal": 9805.0,
+    "volume_24h_at_signal": 994305.79,
+    "price_at_signal": 0.000157,
+    "age_hours_at_signal": 2.4258203308333335,
+    "social_score": 85,
+    "tweet_count": 16,
+    "unique_users": 9,
+    "avg_engagement": 339.0,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
+  }
+]

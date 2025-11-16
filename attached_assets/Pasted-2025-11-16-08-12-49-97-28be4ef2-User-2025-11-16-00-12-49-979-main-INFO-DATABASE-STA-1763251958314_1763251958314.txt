@@ -1,0 +1,157 @@
+2025-11-16 08:12:49.97
+28be4ef2
+User
+2025-11-16 00:12:49,979 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'discovered_tokens' exists ✅
+2025-11-16 08:12:49.97
+28be4ef2
+User
+2025-11-16 00:12:49,979 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'production_logs' exists ✅
+2025-11-16 08:12:49.97
+28be4ef2
+User
+2025-11-16 00:12:49,979 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+2025-11-16 08:12:49.98
+28be4ef2
+User
+2025-11-16 00:12:49,979 - __main__ - INFO - 💾 [DATABASE STARTUP] Total tables: 16
+2025-11-16 08:12:50.21
+28be4ef2
+User
+2025-11-16 00:12:50,219 - __main__ - INFO - 🧠 [SUPER AI] Initializing AI learning system with database...
+2025-11-16 08:12:50.40
+28be4ef2
+User
+(Background on this error at: https://sqlalche.me/e/20/f405). Falling back to JSON.
+2025-11-16 08:12:50.40
+28be4ef2
+User
+WHERE token_performance.total_roi_pct IS NOT NULL]
+2025-11-16 08:12:50.40
+28be4ef2
+User
+FROM token_performance
+2025-11-16 08:12:50.40
+28be4ef2
+User
+[SQL: SELECT token_performance.id AS token_performance_id, token_performance.token_address AS token_performance_token_address, token_performance.token_name AS token_performance_token_name, token_performance.token_symbol AS token_performance_token_symbol, token_performance.entry_timestamp AS token_performance_entry_timestamp, token_performance.entry_market_cap AS token_performance_entry_market_cap, token_performance.entry_price AS token_performance_entry_price, token_performance.entry_liquidity AS token_performance_entry_liquidity, token_performance.entry_social_score AS token_performance_entry_social_score, token_performance.entry_tweet_count AS token_performance_entry_tweet_count, token_performance.entry_unique_users AS token_performance_entry_unique_users, token_performance.entry_volume_24h AS token_performance_entry_volume_24h, token_performance.entry_age_hours AS token_performance_entry_age_hours, token_performance.conviction_score AS token_performance_conviction_score, token_performance.signal_category AS token_performance_signal_category, token_performance.exit1_timestamp AS token_performance_exit1_timestamp, token_performance.exit1_market_cap AS token_performance_exit1_market_cap, token_performance.exit1_price AS token_performance_exit1_price, token_performance.exit1_roi_pct AS token_performance_exit1_roi_pct, token_performance.exit1_type AS token_performance_exit1_type, token_performance.exit1_reason AS token_performance_exit1_reason, token_performance.exit1_percent_sold AS token_performance_exit1_percent_sold, token_performance.exit2_timestamp AS token_performance_exit2_timestamp, token_performance.exit2_market_cap AS token_performance_exit2_market_cap, token_performance.exit2_price AS token_performance_exit2_price, token_performance.exit2_roi_pct AS token_performance_exit2_roi_pct, token_performance.exit2_type AS token_performance_exit2_type, token_performance.exit2_reason AS token_performance_exit2_reason, token_performance.exit2_percent_sold AS token_performance_exit2_percent_sold, token_performance.exit3_timestamp AS token_performance_exit3_timestamp, token_performance.exit3_market_cap AS token_performance_exit3_market_cap, token_performance.exit3_price AS token_performance_exit3_price, token_performance.exit3_roi_pct AS token_performance_exit3_roi_pct, token_performance.exit3_type AS token_performance_exit3_type, token_performance.exit3_reason AS token_performance_exit3_reason, token_performance.exit3_percent_sold AS token_performance_exit3_percent_sold, token_performance.total_time_held_hours AS token_performance_total_time_held_hours, token_performance.total_roi_pct AS token_performance_total_roi_pct, token_performance.max_roi_pct AS token_performance_max_roi_pct, token_performance.investment_10_return AS token_performance_investment_10_return, token_performance.outcome_category AS token_performance_outcome_category, token_performance.last_updated AS token_performance_last_updated
+2025-11-16 08:12:50.40
+28be4ef2
+User
+2025-11-16 00:12:50,401 - super_ai - WARNING - ⚠️ Could not load from database: (psycopg2.errors.UndefinedColumn) column token_performance.entry_liquidity does not exist
+2025-11-16 08:12:50.40
+28be4ef2
+User
+LINE 1: ...nce.entry_price AS token_performance_entry_price, token_perf...
+2025-11-16 08:12:50.40
+28be4ef2
+User
+^
+2025-11-16 08:12:50.41
+28be4ef2
+User
+2025-11-16 00:12:50,415 - super_ai - INFO - 🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE
+2025-11-16 08:12:50.41
+28be4ef2
+User
+2025-11-16 00:12:50,414 - super_ai - INFO - 📄 [JSON FALLBACK] Loaded 276 additional historical trades from buy_outcomes.json
+2025-11-16 08:12:50.41
+28be4ef2
+User
+2025-11-16 00:12:50,415 - super_ai - INFO - 📊 TOTAL: 276 historical patterns loaded (0 from DB, 276 from JSON)
+2025-11-16 08:12:50.41
+28be4ef2
+User
+2025-11-16 00:12:50,415 - super_ai - WARNING - ⚠️ WARNING: All data loaded from JSON fallback. Database should be primary source for best AI learning.
+2025-11-16 08:12:50.41
+28be4ef2
+User
+2025-11-16 00:12:50,416 - super_ai - INFO - ✅ SuperAI initialized with database session for AI learning
+2025-11-16 08:12:50.41
+28be4ef2
+User
+2025-11-16 00:12:50,416 - super_ai - INFO - 📊 Data sources: 0 from database, 276 from JSON fallback
+2025-11-16 08:12:50.41
+28be4ef2
+User
+2025-11-16 00:12:50,416 - super_ai - INFO - 📚 Loaded 276 historical patterns from database
+2025-11-16 08:12:50.41
+28be4ef2
+User
+2025-11-16 00:12:50,415 - super_ai - INFO - 📚 Loaded 276 historical patterns for analysis
+2025-11-16 08:12:50.49
+28be4ef2
+User
+File "/home/runner/workspace/start_bot.py", line 274, in main
+2025-11-16 08:12:50.49
+28be4ef2
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2835, in scalar
+2025-11-16 08:12:50.49
+28be4ef2
+User
+FROM (SELECT token_performance.id AS token_performance_id, token_performance.token_address AS token_performance_token_address, token_performance.token_name AS token_performance_token_name, token_performance.token_symbol AS token_performance_token_symbol, token_performance.entry_timestamp AS token_performance_entry_timestamp, token_performance.entry_market_cap AS token_performance_entry_market_cap, token_performance.entry_price AS token_performance_entry_price, token_performance.entry_liquidity AS token_performance_entry_liquidity, token_performance.entry_social_score AS token_performance_entry_social_score, token_performance.entry_tweet_count AS token_performance_entry_tweet_count, token_performance.entry_unique_users AS token_performance_entry_unique_users, token_performance.entry_volume_24h AS token_performance_entry_volume_24h, token_performance.entry_age_hours AS token_performance_entry_age_hours, token_performance.conviction_score AS token_performance_conviction_score, token_performance.signal_category AS token_performance_signal_category, token_performance.exit1_timestamp AS token_performance_exit1_timestamp, token_performance.exit1_market_cap AS token_performance_exit1_market_cap, token_performance.exit1_price AS token_performance_exit1_price, token_performance.exit1_roi_pct AS token_performance_exit1_roi_pct, token_performance.exit1_type AS token_performance_exit1_type, token_performance.exit1_reason AS token_performance_exit1_reason, token_performance.exit1_percent_sold AS token_performance_exit1_percent_sold, token_performance.exit2_timestamp AS token_performance_exit2_timestamp, token_performance.exit2_market_cap AS token_performance_exit2_market_cap, token_performance.exit2_price AS token_performance_exit2_price, token_performance.exit2_roi_pct AS token_performance_exit2_roi_pct, token_performance.exit2_type AS token_performance_exit2_type, token_performance.exit2_reason AS token_performance_exit2_reason, token_performance.exit2_percent_sold AS token_performance_exit2_percent_sold, token_performance.exit3_timestamp AS token_performance_exit3_timestamp, token_performance.exit3_market_cap AS token_performance_exit3_market_cap, token_performance.exit3_price AS token_performance_exit3_price, token_performance.exit3_roi_pct AS token_performance_exit3_roi_pct, token_performance.exit3_type AS token_performance_exit3_type, token_performance.exit3_reason AS token_performance_exit3_reason, token_performance.exit3_percent_sold AS token_performance_exit3_percent_sold, token_performance.total_time_held_hours AS token_performance_total_time_held_hours, token_performance.total_roi_pct AS token_performance_total_roi_pct, token_performance.max_roi_pct AS token_performance_max_roi_pct, token_performance.investment_10_return AS token_performance_investment_10_return, token_performance.outcome_category AS token_performance_outcome_category, token_performance.last_updated AS token_performance_last_updated
+2025-11-16 08:12:50.49
+28be4ef2
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 3146, in count
+2025-11-16 08:12:50.49
+28be4ef2
+User
+WHERE token_performance.total_roi_pct IS NOT NULL) AS anon_1]
+2025-11-16 08:12:50.49
+28be4ef2
+User
+2025-11-16 00:12:50,482 - __main__ - ERROR - ❌ [SUPER AI] Failed to initialize AI system: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+2025-11-16 08:12:50.49
+28be4ef2
+User
+FROM token_performance
+2025-11-16 08:12:50.49
+28be4ef2
+User
+^^^^^^^
+2025-11-16 08:12:50.49
+28be4ef2
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/context.py", line 306, in orm_execute_statement
+2025-11-16 08:12:50.49
+28be4ef2
+User
+result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+2025-11-16 08:12:50.49
+28be4ef2
+User
+[SQL: SELECT count(*) AS count_1
+2025-11-16 08:12:50.49
+28be4ef2
+User
+(Background on this error at: https://sqlalche.me/e/20/2j85)
+2025-11-16 08:12:50.49
+28be4ef2
+User
+cursor.execute(statement, parameters)
+2025-11-16 08:12:50.49
+28be4ef2
+User
+Traceback (most recent call last):
+2025-11-16 08:12:50.49
+28be4ef2
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/query.py", line 2808, in one
+2025-11-16 08:12:50.49
+28be4ef2
+User
+Traceback (most recent call last):
+2025-11-16 08:12:50.93
+28be4ef2
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+
+2025-11-16 08:12:58.05
+28be4ef2
+System
+crash loop detected
+2025-11-16 08:12:58.05
+28be4ef2
+System
+crash loop detected

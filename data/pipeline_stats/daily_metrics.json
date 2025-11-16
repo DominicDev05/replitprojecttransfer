@@ -2689,5 +2689,20 @@
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0
+  },
+  "2025-11-16": {
+    "date": "2025-11-16",
+    "total_decisions": 1,
+    "high_confidence_bullish": 0,
+    "learning_signals": 1,
+    "avg_ai_confidence": 45.0,
+    "avg_conviction_score": 4.0,
+    "confidence_sum": 45.0,
+    "conviction_sum": 4,
+    "tokens_processed": [
+      "Alternative Coin"
+    ],
+    "bullish_ratio": 0.0,
+    "learning_ratio": 1.0
   }
 }

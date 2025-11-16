@@ -267,11 +267,27 @@ async def main():
             ai_engine = get_super_ai()
             pattern_count = len(ai_engine.historical_data)
             
+            # 🔧 TRANSACTION SAFETY: Rollback any failed transactions before health check
+            # If SuperAI had database errors, transaction might be in error state
+            if db.session.is_active:
+                try:
+                    db.session.rollback()
+                    logger.debug("🔄 [DATABASE] Rolled back session before health check")
+                except Exception as rollback_error:
+                    logger.debug(f"⚠️ Session rollback warning (safe to ignore): {rollback_error}")
+            
             # Check database to distinguish bootstrap from load failure
             from models import TokenPerformance
-            db_record_count = db.session.query(TokenPerformance).filter(
-                TokenPerformance.total_roi_pct.isnot(None)
-            ).count()
+            try:
+                db_record_count = db.session.query(TokenPerformance).filter(
+                    TokenPerformance.total_roi_pct.isnot(None)
+                ).count()
+            except Exception as count_error:
+                # If count fails (e.g., missing columns), assume bootstrap mode
+                logger.warning(f"⚠️ [DATABASE] Could not query TokenPerformance: {count_error}")
+                logger.warning(f"⚠️ [DATABASE] Assuming bootstrap mode - will rely on JSON fallback")
+                db.session.rollback()  # Clear error state
+                db_record_count = 0
             
             if pattern_count == 0:
                 if db_record_count > 0:

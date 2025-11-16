@@ -3162,5 +3162,19 @@
     "pattern_match_count": 362,
     "historical_win_rate": 0.287292817679558,
     "datetime": "2025-10-26 15:59:40"
+  },
+  {
+    "token_name": "Alternative Coin",
+    "token_address": "6PDR3o1KGccEt3m8XfkoRvkBfjkkkwuQz5gtLxGApump",
+    "timestamp": 1763252195.1431544,
+    "ai_confidence": 45.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 156703.932802723,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (45% confidence)\n\n**Why collecting data on Alternative Coin:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help bu...",
+    "pattern_match_count": 255,
+    "historical_win_rate": 0.30196078431372547,
+    "datetime": "2025-11-16 00:16:35"
   }
 ]

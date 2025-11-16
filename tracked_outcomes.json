@@ -18702,5 +18702,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "6PDR3o1KGccEt3m8XfkoRvkBfjkkkwuQz5gtLxGApump": {
+    "token_address": "6PDR3o1KGccEt3m8XfkoRvkBfjkkkwuQz5gtLxGApump",
+    "token_name": "Alternative Coin",
+    "token_symbol": "Altcoin",
+    "signal_timestamp": "2025-11-16T00:16:35.211615",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "entry_price": 0.000157,
+    "entry_market_cap": 156703.932802723,
+    "entry_liquidity": 41106.33,
+    "entry_volume_24h": 994305.79,
+    "age_hours_at_signal": 2.4258203308333335,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "bullish",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.000157,
+    "worst_price": 0.000157,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }
