@@ -1,0 +1,121 @@
+2025-11-14 17:24:16.78
+a06e155b
+User
+2025-11-14 09:24:16,781 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+
+2025-11-14 17:39:32.11
+a06e155b
+User
+2025-11-14 09:39:32,117 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 18:12:14.30
+689147cc
+User
+2025-11-14 10:12:14,300 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 18:33:42.12
+14c7b181
+User
+2025-11-14 10:33:42,123 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 18:46:53.91
+7805e480
+User
+2025-11-14 10:46:53,910 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 18:53:04.93
+7805e480
+User
+2025-11-14 10:53:04,931 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 19:17:31.25
+7805e480
+User
+2025-11-14 11:17:31,256 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 19:26:39.72
+7805e480
+User
+2025-11-14 11:26:39,724 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 20:18:35.79
+7805e480
+User
+2025-11-14 12:18:35,797 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 20:33:55.08
+7805e480
+User
+2025-11-14 12:33:55,084 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 21:08:39.26
+d27c228e
+User
+2025-11-14 13:08:39,266 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 21:11:43.15
+d27c228e
+User
+2025-11-14 13:11:43,157 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 21:11:43.15
+d27c228e
+User
+2025-11-14 13:11:43,157 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 21:39:12.62
+d27c228e
+User
+2025-11-14 13:39:12,627 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 21:39:12.62
+d27c228e
+User
+2025-11-14 13:39:12,627 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 21:45:19.22
+d27c228e
+User
+2025-11-14 13:45:19,229 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 22:03:39.76
+d27c228e
+User
+2025-11-14 14:03:39,761 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 22:09:44.74
+d27c228e
+User
+2025-11-14 14:09:44,745 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 22:12:47.81
+d27c228e
+User
+2025-11-14 14:12:47,813 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 22:12:47.81
+d27c228e
+User
+2025-11-14 14:12:47,814 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 22:18:58.31
+d27c228e
+User
+2025-11-14 14:18:58,313 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 22:18:58.31
+d27c228e
+User
+2025-11-14 14:18:58,313 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-14 22:31:09.36
+d27c228e
+User
+2025-11-14 14:31:09,368 - dexscreener_data_verifier - INFO - 🔍 Checking liquidity lock for token_data keys: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence']
+2025-11-15 08:09:50.52
+602a0941
+User
+2025-11-15 00:09:50,528 - passive_learning - INFO - 🔍 Checking 1/1 learning tokens (adaptive intervals)
+2025-11-15 09:09:50.62
+602a0941
+User
+2025-11-15 01:09:50,621 - passive_learning - INFO - 🔍 Checking 1/1 learning tokens (adaptive intervals)
+2025-11-15 10:09:50.72
+602a0941
+User
+2025-11-15 02:09:50,722 - passive_learning - INFO - 🔍 Checking 1/1 learning tokens (adaptive intervals)
+2025-11-15 11:09:50.84
+602a0941
+User
+2025-11-15 03:09:50,847 - passive_learning - INFO - 🔍 Checking 1/1 learning tokens (adaptive intervals)
+2025-11-16 03:43:21.10
+15e7532e
+User
+2025-11-15 19:43:21,109 - passive_learning - INFO - 🔍 Checking 2/2 learning tokens (adaptive intervals)
+2025-11-16 04:43:21.65
+15e7532e
+User
+2025-11-15 20:43:21,651 - passive_learning - INFO - 🔍 Checking 2/2 learning tokens (adaptive intervals)
+2025-11-17 06:47:36.04
+8cbaecac
+User
+2025-11-16 22:47:36,043 - passive_learning - INFO - 🔍 Checking 1/1 learning tokens (adaptive intervals)

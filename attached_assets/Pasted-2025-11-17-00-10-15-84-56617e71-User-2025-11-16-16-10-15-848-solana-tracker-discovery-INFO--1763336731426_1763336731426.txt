@@ -1,0 +1,153 @@
+2025-11-17 00:10:15.84
+56617e71
+User
+2025-11-16 16:10:15,848 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: BUBBAGATE ($114904 MC)
+
+2025-11-17 00:10:15.84
+56617e71
+User
+2025-11-16 16:10:15,848 - solana_tracker_discovery - INFO - ✅ Age validated: BUBBAGATE (15.2 min old)
+2025-11-17 00:10:15.87
+56617e71
+User
+2025-11-16 16:10:15,872 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for BUBBAGATE - allowing processing
+2025-11-17 00:13:20.57
+56617e71
+User
+2025-11-16 16:13:20,579 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: BUBBAGATE (dexId: pumpfun-amm)
+2025-11-17 00:13:20.58
+56617e71
+User
+2025-11-16 16:13:20,581 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: BUBBAGATE ($126444 MC)
+2025-11-17 00:13:20.58
+56617e71
+User
+2025-11-16 16:13:20,581 - solana_tracker_discovery - INFO - ✅ Age validated: BUBBAGATE (18.3 min old)
+2025-11-17 07:03:40.64
+136e4bce
+User
+2025-11-16 23:03:40,646 - utils.discovery_deduplicator - INFO - ✅ Marked token BUBBA (9z5G5kai...) as discovered at MC $115,645
+2025-11-17 07:03:41.38
+136e4bce
+User
+2025-11-16 23:03:41,384 - social_verification - INFO - 🐦 Analyzing social activity for Bubba the horse (BUBBA)
+2025-11-17 07:03:41.38
+136e4bce
+User
+2025-11-16 23:03:41,385 - social_verification - INFO - 🔍 TweetScout search strategies for Bubba the horse: ['Bubba the horse', 'BUBBA', '$BUBBA']
+2025-11-17 07:03:42.21
+136e4bce
+User
+2025-11-16 23:03:42,217 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='BUBBA'
+2025-11-17 07:03:42.39
+136e4bce
+User
+2025-11-16 23:03:42,397 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='BUBBA'
+2025-11-17 07:03:42.39
+136e4bce
+User
+2025-11-16 23:03:42,397 - social_verification - WARNING - TweetScout API error 403 for 'BUBBA' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-11-17 07:03:42.57
+136e4bce
+User
+2025-11-16 23:03:42,577 - social_verification - WARNING - TweetScout API error 403 for 'BUBBA' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-11-17 07:03:42.57
+136e4bce
+User
+2025-11-16 23:03:42,578 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='BUBBA'
+2025-11-17 07:03:42.76
+136e4bce
+User
+2025-11-16 23:03:42,762 - social_verification - WARNING - TweetScout API error 403 for 'BUBBA' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-11-17 07:03:42.76
+136e4bce
+User
+2025-11-16 23:03:42,763 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='BUBBA'
+2025-11-17 07:03:42.93
+136e4bce
+User
+2025-11-16 23:03:42,930 - social_verification - WARNING - TweetScout API error 404 for 'BUBBA' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-11-17 07:03:42.93
+136e4bce
+User
+2025-11-16 23:03:42,930 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='$BUBBA'
+2025-11-17 07:03:43.11
+136e4bce
+User
+2025-11-16 23:03:43,116 - social_verification - WARNING - TweetScout API error 403 for '$BUBBA' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-11-17 07:03:43.11
+136e4bce
+User
+2025-11-16 23:03:43,117 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='$BUBBA'
+2025-11-17 07:03:43.30
+136e4bce
+User
+2025-11-16 23:03:43,301 - social_verification - WARNING - TweetScout API error 403 for '$BUBBA' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-11-17 07:03:43.30
+136e4bce
+User
+2025-11-16 23:03:43,301 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='$BUBBA'
+2025-11-17 07:03:43.48
+136e4bce
+User
+2025-11-16 23:03:43,483 - social_verification - WARNING - TweetScout API error 403 for '$BUBBA' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-11-17 07:03:43.48
+136e4bce
+User
+2025-11-16 23:03:43,483 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='$BUBBA'
+2025-11-17 07:03:43.65
+136e4bce
+User
+2025-11-16 23:03:43,652 - social_verification - WARNING - TweetScout API error 404 for '$BUBBA' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-11-17 07:04:05.53
+136e4bce
+User
+2025-11-16 23:04:05,539 - position_manager - INFO - 🟢 CONSENSUS_APPROVED: {"decision": "CONSENSUS_APPROVED", "token_address": "9z5G5kaiHj9oJRtrW7WzNZhTwotX7TETuLgSvuCXpump", "token_name": "Bubba the horse", "token_symbol": "BUBBA", "entry_confidence": 55.0, "exit_precheck_confidence": 68.0, "consensus_gap": 13.0, "conviction_score": 5, "reason": "Exit AI would_hold=True, gap 13.0 within threshold", "timestamp": "2025-11-16T23:04:05.539180"}
+2025-11-17 07:04:06.00
+136e4bce
+User
+🪙 Bubba the horse ($BUBBA)
+2025-11-17 07:04:46.37
+136e4bce
+User
+2025-11-16 23:04:46,374 - token_monitoring_manager - INFO - 🏆 BUBBA: NEW ATH - Price: $0.00012150, MC: $121,520
+2025-11-17 07:07:39.82
+136e4bce
+User
+2025-11-16 23:07:39,822 - token_monitoring_manager - INFO - 🏆 BUBBA: NEW ATH - Price: $0.00012790, MC: $127,905
+2025-11-17 07:07:39.82
+136e4bce
+User
+2025-11-16 23:07:39,822 - token_monitoring_manager - INFO - 💰 BUBBA: +10.6% ROI ($0.00012790) | MC: $127,905
+2025-11-17 07:08:41.26
+136e4bce
+User
+2025-11-16 23:08:41,267 - token_monitoring_manager - INFO - 💰 BUBBA: +17.5% ROI ($0.00013580) | MC: $135,847
+2025-11-17 07:08:41.26
+136e4bce
+User
+2025-11-16 23:08:41,267 - token_monitoring_manager - INFO - 🏆 BUBBA: NEW ATH - Price: $0.00013580, MC: $135,847
+2025-11-17 07:09:42.62
+136e4bce
+User
+2025-11-16 23:09:42,623 - token_monitoring_manager - INFO - 🏆 BUBBA: NEW ATH - Price: $0.00013800, MC: $138,096
+2025-11-17 07:09:42.62
+136e4bce
+User
+2025-11-16 23:09:42,623 - token_monitoring_manager - INFO - 💰 BUBBA: +19.4% ROI ($0.00013800) | MC: $138,096
+2025-11-17 07:10:44.35
+136e4bce
+User
+2025-11-16 23:10:44,352 - token_monitoring_manager - INFO - 💰 BUBBA: +22.9% ROI ($0.00014210) | MC: $142,109
+2025-11-17 07:10:44.35
+136e4bce
+User
+2025-11-16 23:10:44,352 - token_monitoring_manager - INFO - 🏆 BUBBA: NEW ATH - Price: $0.00014210, MC: $142,109
+2025-11-17 07:11:15.73
+136e4bce
+User
+2025-11-16 23:11:15,733 - token_monitoring_manager - INFO - 💰 BUBBA: +18.0% ROI ($0.00013640) | MC: $136,424
+2025-11-17 07:12:16.92
+136e4bce
+User
+2025-11-16 23:12:16,924 - token_monitoring_manager - INFO - 💰 BUBBA: +22.7% ROI ($0.00014180) | MC: $141,850

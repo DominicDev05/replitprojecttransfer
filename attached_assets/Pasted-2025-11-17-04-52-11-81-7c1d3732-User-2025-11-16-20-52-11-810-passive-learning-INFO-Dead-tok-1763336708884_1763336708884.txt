@@ -1,0 +1,109 @@
+2025-11-17 04:52:11.81
+7c1d3732
+User
+2025-11-16 20:52:11,810 - passive_learning - INFO - Dead token threshold: $20,000 MC
+2025-11-17 05:10:28.98
+7c1d3732
+User
+2025-11-16 21:10:28,984 - passive_learning - INFO - 🎓 Started passive learning for UBP
+
+2025-11-17 05:10:28.98
+7c1d3732
+User
+2025-11-16 21:10:28,985 - passive_learning - INFO - Will track every 15min (adaptive) to learn if we exited too early/late
+2025-11-17 05:10:28.98
+7c1d3732
+User
+2025-11-16 21:10:28,984 - passive_learning - INFO - Exit: $66,723 MC at -37.5% ROI
+2025-11-17 05:45:08.89
+7c1d3732
+User
+2025-11-16 21:45:08,898 - passive_learning - INFO - Exit: $95,221 MC at -8.0% ROI
+2025-11-17 05:45:08.89
+7c1d3732
+User
+2025-11-16 21:45:08,898 - passive_learning - INFO - Will track every 15min (adaptive) to learn if we exited too early/late
+2025-11-17 05:45:08.89
+7c1d3732
+User
+2025-11-16 21:45:08,897 - passive_learning - INFO - 🎓 Started passive learning for KB
+2025-11-17 05:47:33.07
+8cbaecac
+User
+2025-11-16 21:47:33,071 - passive_learning - INFO - Adaptive check intervals: 15min (hot) → 30min (warm) → 60min (cold)
+2025-11-17 05:47:33.07
+8cbaecac
+User
+2025-11-16 21:47:33,071 - passive_learning - INFO - 🎓 Passive Learning Tracker initialized
+2025-11-17 05:47:33.07
+8cbaecac
+User
+2025-11-16 21:47:33,071 - passive_learning - INFO - Dead token threshold: $20,000 MC
+2025-11-17 05:47:33.07
+8cbaecac
+User
+2025-11-16 21:47:33,071 - passive_learning - INFO - Stagnant timeout: 24h
+2025-11-17 05:47:35.26
+8cbaecac
+User
+2025-11-16 21:47:35,261 - passive_learning - INFO - 🎓 Passive learning tracker started
+2025-11-17 06:08:17.17
+8cbaecac
+User
+2025-11-16 22:08:17,174 - passive_learning - INFO - 🎓 Started passive learning for 93
+2025-11-17 06:08:17.17
+8cbaecac
+User
+2025-11-16 22:08:17,174 - passive_learning - INFO - Exit: $85,278 MC at -22.4% ROI
+2025-11-17 06:08:17.17
+8cbaecac
+User
+2025-11-16 22:08:17,174 - passive_learning - INFO - Will track every 15min (adaptive) to learn if we exited too early/late
+2025-11-17 06:47:36.04
+8cbaecac
+User
+2025-11-16 22:47:36,043 - passive_learning - INFO - 🔍 Checking 1/1 learning tokens (adaptive intervals)
+2025-11-17 06:47:36.04
+8cbaecac
+User
+2025-11-16 22:47:36,043 - passive_learning - INFO - 📊 Checking 93 (interval: 15min)
+2025-11-17 06:47:36.26
+8cbaecac
+User
+2025-11-16 22:47:36,260 - passive_learning - WARNING - ⚠️ No data for 93 (failure 1/5)
+2025-11-17 06:47:36.26
+8cbaecac
+User
+2025-11-16 22:47:36,261 - passive_learning - INFO - ⏳ 93: Temporary API failure, will retry next hour
+2025-11-17 06:47:36.26
+8cbaecac
+User
+2025-11-16 22:47:36,262 - passive_learning - INFO - 🎓 Currently learning from 1 tokens
+2025-11-17 06:47:56.93
+136e4bce
+User
+2025-11-16 22:47:56,936 - passive_learning - INFO - Dead token threshold: $20,000 MC
+2025-11-17 06:47:56.93
+136e4bce
+User
+2025-11-16 22:47:56,936 - passive_learning - INFO - Adaptive check intervals: 15min (hot) → 30min (warm) → 60min (cold)
+2025-11-17 06:47:56.93
+136e4bce
+User
+2025-11-16 22:47:56,935 - passive_learning - INFO - 🎓 Passive Learning Tracker initialized
+2025-11-17 06:47:56.93
+136e4bce
+User
+2025-11-16 22:47:56,936 - passive_learning - INFO - Stagnant timeout: 24h
+2025-11-17 07:18:59.33
+136e4bce
+User
+2025-11-16 23:18:59,332 - passive_learning - INFO - 🎓 Started passive learning for BUBBA
+2025-11-17 07:18:59.33
+136e4bce
+User
+2025-11-16 23:18:59,333 - passive_learning - INFO - Exit: $128,403 MC at +11.0% ROI
+2025-11-17 07:18:59.33
+136e4bce
+User
+2025-11-16 23:18:59,333 - passive_learning - INFO - Will track every 15min (adaptive) to learn if we exited too early/late

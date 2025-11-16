@@ -1,0 +1,84 @@
+2025-11-17 07:13:19.54
+136e4bce
+User
+2025-11-16 23:13:19,548 - token_monitoring_manager - INFO - 💰 BUBBA: +34.9% ROI ($0.00015590) | MC: $155,994
+2025-11-17 07:13:19.54
+136e4bce
+User
+2025-11-16 23:13:19,548 - token_monitoring_manager - INFO - 🏆 BUBBA: NEW ATH - Price: $0.00015590, MC: $155,994
+2025-11-17 07:13:52.16
+136e4bce
+User
+2025-11-16 23:13:52,161 - token_monitoring_manager - INFO - 💰 BUBBA: +24.5% ROI ($0.00014390) | MC: $143,985
+2025-11-17 07:14:23.26
+136e4bce
+User
+2025-11-16 23:14:23,261 - token_monitoring_manager - INFO - 💰 BUBBA: +28.7% ROI ($0.00014870) | MC: $148,779
+2025-11-17 07:14:54.98
+136e4bce
+User
+2025-11-16 23:14:54,988 - token_monitoring_manager - INFO - 💰 BUBBA: +25.6% ROI ($0.00014520) | MC: $145,253
+2025-11-17 07:15:26.08
+136e4bce
+User
+2025-11-16 23:15:26,080 - token_monitoring_manager - INFO - 💰 BUBBA: +21.4% ROI ($0.00014030) | MC: $140,357
+2025-11-17 07:15:57.47
+136e4bce
+User
+2025-11-16 23:15:57,473 - token_monitoring_manager - INFO - 💰 BUBBA: +10.5% ROI ($0.00012770) | MC: $127,747
+2025-11-17 07:16:38.84
+136e4bce
+User
+2025-11-16 23:16:38,841 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: BUBBA - Take 45% profits: TP 1/3, dump from ATH: -20.4%, moderate reversal risk, high volatility regime. Current ROI: +7.3% (TP #1/3)
+2025-11-17 07:17:49.40
+136e4bce
+User
+2025-11-16 23:17:49,408 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: BUBBA - Take 45% profits: TP 2/3, dump from ATH: -24.4%, moderate reversal risk, high volatility regime. Current ROI: +1.9% (TP #2/3)
+2025-11-17 07:18:20.95
+136e4bce
+User
+2025-11-16 23:18:20,958 - token_monitoring_manager - INFO - 💰 BUBBA: +11.1% ROI ($0.00012840) | MC: $128,457
+2025-11-17 07:18:52.39
+136e4bce
+User
+2025-11-16 23:18:52,392 - token_monitoring_manager - INFO - 💰 BUBBA: +11.0% ROI ($0.00012840) | MC: $128,403
+2025-11-17 07:18:59.25
+136e4bce
+User
+2025-11-16 23:18:59,252 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: BUBBA - Take 45% profits: TP 3/3, dump from ATH: -17.7%, high volatility regime. Current ROI: +11.0% (TP #3/3)
+
+2025-11-17 07:18:59.25
+136e4bce
+User
+2025-11-16 23:18:59,254 - token_monitoring_manager - INFO - ✅ MONITORING COMPLETE: BUBBA reached max 3 TP signals - stopping monitoring
+2025-11-17 07:18:59.25
+136e4bce
+User
+2025-11-16 23:18:59,256 - exit_strategy_ai - INFO - 📊 Monitoring complete: BUBBA final ROI 11.0% (max 34.9%)
+2025-11-17 07:18:59.27
+136e4bce
+User
+2025-11-16 23:18:59,272 - buy_signal_ai - INFO - 📚 AI LEARNING: BUBBA - 📈 Profitable (Profitable but below target: 11.0% ROI (target is 60%+))
+2025-11-17 07:18:59.30
+136e4bce
+User
+2025-11-16 23:18:59,309 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for BUBBA (MAX_TAKE_PROFITS)
+2025-11-17 07:18:59.33
+136e4bce
+User
+2025-11-16 23:18:59,332 - passive_learning - INFO - 🎓 Started passive learning for BUBBA
+2025-11-17 07:18:59.33
+136e4bce
+User
+2025-11-16 23:18:59,334 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring BUBBA: MAX_TAKE_PROFITS
+2025-11-17 07:25:48.56
+136e4bce
+User
+2025-11-16 23:25:48,559 - solana_tracker_discovery - INFO - RE-EVAL Token 2: Bubba the horse (BUBBA) - Age: 1.4h, Market Cap: $114,735, Liquidity: $34,055
+
+Collapse
+
+Wrap
+
+Colors
+

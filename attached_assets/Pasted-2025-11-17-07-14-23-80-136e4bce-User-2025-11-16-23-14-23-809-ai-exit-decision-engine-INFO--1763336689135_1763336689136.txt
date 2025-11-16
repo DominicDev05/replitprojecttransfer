@@ -1,0 +1,153 @@
+2025-11-17 07:14:23.80
+136e4bce
+User
+2025-11-16 23:14:23,809 - ai_exit_decision_engine - INFO - 🧠 Found 6 similar hold patterns, success rate: 0.0%
+2025-11-17 07:14:23.81
+136e4bce
+User
+2025-11-16 23:14:23,810 - ai_exit_decision_engine - INFO - ✅ Normal volatility: 4.6% dip from ATH (within normal -20% to -50% range)
+2025-11-17 07:15:26.54
+136e4bce
+User
+2025-11-16 23:15:26,545 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-17 07:15:26.54
+136e4bce
+User
+2025-11-16 23:15:26,545 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.45, Exhaustion: 0.20
+2025-11-17 07:15:26.61
+136e4bce
+User
+2025-11-16 23:15:26,618 - ai_exit_decision_engine - INFO - 📈 BULLISH STRUCTURE INTACT: Continuation 0.45 > Exhaustion 0.20 (+0.12 hold boost)
+2025-11-17 07:15:26.61
+136e4bce
+User
+2025-11-16 23:15:26,618 - ai_exit_decision_engine - INFO - Exit Score: -0.04, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-17 07:15:26.61
+136e4bce
+User
+2025-11-16 23:15:26,618 - ai_exit_decision_engine - INFO - 🧠 Found 20 similar hold patterns, success rate: 65.0%
+2025-11-17 07:15:26.61
+136e4bce
+User
+2025-11-16 23:15:26,619 - ai_exit_decision_engine - INFO - ✅ Normal volatility: 10.0% dip from ATH (within normal -20% to -50% range)
+2025-11-17 07:15:26.61
+136e4bce
+User
+2025-11-16 23:15:26,619 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.45, Exhaustion: 0.20
+2025-11-17 07:15:26.61
+136e4bce
+User
+2025-11-16 23:15:26,619 - ai_exit_decision_engine - INFO - ✅ Bullish momentum intact (continuation dominates)
+2025-11-17 07:16:31.87
+136e4bce
+User
+2025-11-16 23:16:31,875 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-17 07:16:31.87
+136e4bce
+User
+2025-11-16 23:16:31,875 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.10, Exhaustion: 0.85
+2025-11-17 07:16:31.96
+136e4bce
+User
+2025-11-16 23:16:31,969 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.10, Exhaustion: 0.85
+2025-11-17 07:16:31.96
+136e4bce
+User
+2025-11-16 23:16:31,969 - ai_exit_decision_engine - INFO - 🧠 Found 73 similar hold patterns, success rate: 75.3%
+2025-11-17 07:17:43.04
+136e4bce
+User
+2025-11-16 23:17:43,046 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.10, Exhaustion: 0.85
+2025-11-17 07:17:43.04
+136e4bce
+User
+2025-11-16 23:17:43,046 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-17 07:17:43.16
+136e4bce
+User
+2025-11-16 23:17:43,167 - ai_exit_decision_engine - WARNING - 📉 TECHNICAL BREAKDOWN: Exhaustion 0.85 > Continuation 0.10 (-0.23 hold penalty)
+2025-11-17 07:17:43.16
+136e4bce
+User
+2025-11-16 23:17:43,167 - ai_exit_decision_engine - WARNING - ⚠️ TECHNICAL BREAKDOWN: Exhaustion 0.85 > Continuation 0.10 - volatility boost blocked, allowing exit
+2025-11-17 07:17:43.16
+136e4bce
+User
+2025-11-16 23:17:43,167 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-17 07:17:43.16
+136e4bce
+User
+2025-11-16 23:17:43,168 - ai_exit_decision_engine - INFO - ✅ Normal volatility: 24.4% dip from ATH (within normal -20% to -50% range)
+2025-11-17 07:17:43.16
+136e4bce
+User
+2025-11-16 23:17:43,168 - ai_exit_decision_engine - INFO - 🧠 Found 86 similar hold patterns, success rate: 79.1%
+2025-11-17 07:17:43.41
+136e4bce
+User
+2025-11-16 23:17:43,411 - ai_exit_decision_engine - INFO - 🟡 MEDIUM DUMP + MODERATE RECOVERY: 25% dump expected - exiting 45%
+2025-11-17 07:17:43.41
+136e4bce
+User
+2025-11-16 23:17:43,412 - ai_exit_decision_engine - INFO - ⏰ MULTI-TIMEFRAME ANALYSIS:
+2025-11-17 07:17:43.41
+136e4bce
+User
+2025-11-16 23:17:43,412 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-17 07:17:43.41
+136e4bce
+User
+2025-11-16 23:17:43,412 - ai_exit_decision_engine - INFO - Drawdown from Peak: 24.4%
+2025-11-17 07:17:43.41
+136e4bce
+User
+2025-11-16 23:17:43,412 - ai_exit_decision_engine - INFO - 🔄 MULTI-TIMEFRAME REVERSAL:
+2025-11-17 07:17:43.41
+136e4bce
+User
+2025-11-16 23:17:43,412 - ai_exit_decision_engine - INFO - 🧠 AI EXIT DECISION ANALYSIS
+2025-11-17 07:18:52.87
+136e4bce
+User
+2025-11-16 23:18:52,871 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-17 07:18:52.87
+136e4bce
+User
+2025-11-16 23:18:52,871 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.10, Exhaustion: 0.50
+2025-11-17 07:18:52.94
+136e4bce
+User
+2025-11-16 23:18:52,949 - ai_exit_decision_engine - WARNING - ⚠️ TECHNICAL BREAKDOWN: Exhaustion 0.50 > Continuation 0.10 - volatility boost blocked, allowing exit
+2025-11-17 07:18:52.94
+136e4bce
+User
+2025-11-16 23:18:52,949 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-17 07:18:52.94
+136e4bce
+User
+2025-11-16 23:18:52,949 - ai_exit_decision_engine - INFO - 🧠 Found 53 similar hold patterns, success rate: 66.0%
+2025-11-17 07:18:52.94
+136e4bce
+User
+2025-11-16 23:18:52,949 - ai_exit_decision_engine - WARNING - 📉 TECHNICAL BREAKDOWN: Exhaustion 0.50 > Continuation 0.10 (-0.12 hold penalty)
+2025-11-17 07:18:52.95
+136e4bce
+User
+2025-11-16 23:18:52,950 - ai_exit_decision_engine - INFO - ✅ Normal volatility: 17.7% dip from ATH (within normal -20% to -50% range)
+2025-11-17 07:18:52.95
+136e4bce
+User
+2025-11-16 23:18:52,950 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.10, Exhaustion: 0.50
+2025-11-17 07:18:53.18
+136e4bce
+User
+2025-11-16 23:18:53,189 - ai_exit_decision_engine - ERROR - 🚨 CATASTROPHIC VELOCITY: -285.6%/hr - probable liquidity crisis!
+2025-11-17 07:18:53.18
+136e4bce
+User
+2025-11-16 23:18:53,189 - ai_exit_decision_engine - INFO - 🟡 MEDIUM DUMP + MODERATE RECOVERY: 20% dump expected - exiting 45%
+
+2025-11-17 07:18:53.18
+136e4bce
+User
+2025-11-16 23:18:53,189 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
