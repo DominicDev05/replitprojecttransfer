@@ -2815,10 +2815,10 @@
   },
   "B54CU55FT5pD9vAS4mD9c9rYvWgh7BZpg7qXjistQRa3": {
     "token_name": "Same Coin",
-    "attempts": 2,
-    "last_attempt_time": 1763286531.7157395,
+    "attempts": 3,
+    "last_attempt_time": 1763290135.6819372,
     "first_attempt_time": 1763285056.1705992,
-    "last_rejection_reason": "5min volume spike 241.9x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "Volume/MC ratio 50.9x exceeds 50.0x limit (STANDARD, 92.3m old)",
     "rejection_history": [
       {
         "time": 1763285056.1705992,
@@ -2827,6 +2827,10 @@
       {
         "time": 1763286531.7157395,
         "reason": "5min volume spike 241.9x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1763290135.6819372,
+        "reason": "Volume/MC ratio 50.9x exceeds 50.0x limit (STANDARD, 92.3m old)"
       }
     ]
   },
@@ -2990,6 +2994,19 @@
       {
         "time": 1763289832.5561519,
         "reason": "5min volume spike 93.4x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "GrPTiRhfJdeWY2HXASN9HoBPTiRSb4N9oQbtyzaANM7f": {
+    "token_name": "Privacy Exchange Token",
+    "attempts": 1,
+    "last_attempt_time": 1763290135.693541,
+    "first_attempt_time": 1763290135.693541,
+    "last_rejection_reason": "Volume/MC ratio 86.8x exceeds 50.0x limit (STANDARD, 31.1m old)",
+    "rejection_history": [
+      {
+        "time": 1763290135.693541,
+        "reason": "Volume/MC ratio 86.8x exceeds 50.0x limit (STANDARD, 31.1m old)"
       }
     ]
   }
