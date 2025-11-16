@@ -156,6 +156,15 @@ class PassiveLearningTracker:
         interval = self._get_adaptive_check_interval(learning_state)
         logger.info(f"   Will track every {interval//60}min (adaptive) to learn if we exited too early/late")
     
+    def _calculate_roi_pct(self, current_value: float, base_value: float) -> float:
+        """
+        Zero-safe ROI calculation helper
+        Returns percentage change from base_value to current_value
+        """
+        if base_value <= 0:
+            return 0.0
+        return ((current_value / base_value) - 1) * 100
+    
     def _get_adaptive_check_interval(self, state: PassiveLearningState) -> int:
         """
         🎯 Determine adaptive check interval based on time since exit and activity
@@ -278,14 +287,25 @@ class PassiveLearningTracker:
         state.last_check_time = time.time()
         state.check_count += 1
         
-        # Calculate ROI since exit
-        if state.exit_market_cap > 0:
-            state.current_roi_vs_exit = ((state.current_market_cap / state.exit_market_cap) - 1) * 100
+        # Calculate ROI since exit (using zero-safe helper)
+        state.current_roi_vs_exit = self._calculate_roi_pct(state.current_market_cap, state.exit_market_cap)
         
         # Track peak after exit
         if state.current_market_cap > state.peak_mc_after_exit:
+            old_peak_mc = state.peak_mc_after_exit
             state.peak_mc_after_exit = state.current_market_cap
             state.peak_price_after_exit = state.current_price
+            
+            # 🎯 DATABASE UPDATE: Update max_roi_pct in exit_signals table (using zero-safe helper)
+            peak_roi_pct = self._calculate_roi_pct(state.peak_mc_after_exit, state.exit_market_cap)
+            self._update_database_peak_roi(state.address, peak_roi_pct, state.current_market_cap)
+            
+            # 🔔 MISSED OPPORTUNITY ALERT: Log when token pumps significantly after exit
+            if peak_roi_pct > state.exit_roi_pct + 20:  # >20% higher than our exit
+                missed_profit = peak_roi_pct - state.exit_roi_pct
+                logger.warning(f"🚀 MISSED OPPORTUNITY: {state.symbol} pumped to +{peak_roi_pct:.1f}% (we exited at +{state.exit_roi_pct:.1f}%)")
+                logger.warning(f"   Missed Profit: +{missed_profit:.1f}% | Exit MC: ${state.exit_market_cap:,.0f} → Peak MC: ${state.current_market_cap:,.0f}")
+                logger.warning(f"   📝 This data will be used by AI to avoid early exits in future!")
         
         # Check for significant movement
         if abs(state.current_roi_vs_exit) >= self.significant_movement_pct:
@@ -295,7 +315,9 @@ class PassiveLearningTracker:
             hours_since_movement = (time.time() - state.last_significant_movement_time) / 3600
             state.hours_stagnant = hours_since_movement
         
-        logger.info(f"📊 {state.symbol}: ${state.current_market_cap:,.0f} MC ({state.current_roi_vs_exit:+.1f}% vs exit)")
+        # Calculate peak ROI safely using helper
+        peak_roi_pct = self._calculate_roi_pct(state.peak_mc_after_exit, state.exit_market_cap)
+        logger.info(f"📊 {state.symbol}: ${state.current_market_cap:,.0f} MC ({state.current_roi_vs_exit:+.1f}% vs exit) | Peak: +{peak_roi_pct:.1f}%")
         
         # Check if we should stop learning
         should_stop, reason = self._should_stop_learning(state)
@@ -332,8 +354,8 @@ class PassiveLearningTracker:
     
     def _finalize_learning(self, state: PassiveLearningState):
         """Finalize learning and determine outcome"""
-        # Determine learning outcome
-        peak_roi_after_exit = ((state.peak_mc_after_exit / state.exit_market_cap) - 1) * 100 if state.exit_market_cap > 0 else 0
+        # Determine learning outcome (using zero-safe helper)
+        peak_roi_after_exit = self._calculate_roi_pct(state.peak_mc_after_exit, state.exit_market_cap)
         
         if peak_roi_after_exit >= 100:  # Went up 2x+ after we sold
             state.learning_outcome = "sold_too_early"
@@ -374,7 +396,7 @@ class PassiveLearningTracker:
                 'exit_mc': state.exit_market_cap,
                 'exit_roi': state.exit_roi_pct,
                 'peak_mc_after_exit': state.peak_mc_after_exit,
-                'peak_roi_after_exit': ((state.peak_mc_after_exit / state.exit_market_cap) - 1) * 100,
+                'peak_roi_after_exit': self._calculate_roi_pct(state.peak_mc_after_exit, state.exit_market_cap),
                 'learning_outcome': state.learning_outcome,
                 'exit_reason': state.exit_reason,
                 'days_tracked': (time.time() - state.learning_start_time) / 86400
@@ -399,7 +421,7 @@ class PassiveLearningTracker:
                 'exit_mc': state.exit_market_cap,
                 'exit_roi': state.exit_roi_pct,
                 'peak_mc_after_exit': state.peak_mc_after_exit,
-                'peak_roi_after_exit': ((state.peak_mc_after_exit / state.exit_market_cap) - 1) * 100,
+                'peak_roi_after_exit': self._calculate_roi_pct(state.peak_mc_after_exit, state.exit_market_cap),
                 'learning_outcome': state.learning_outcome,
                 'exit_reason': state.exit_reason,
                 'days_tracked': (time.time() - state.learning_start_time) / 86400
@@ -410,6 +432,38 @@ class PassiveLearningTracker:
             
         except Exception as e:
             logger.error(f"❌ Failed to feed learning to buy signal AI: {e}")
+    
+    def _update_database_peak_roi(self, token_address: str, peak_roi_pct: float, peak_market_cap: float):
+        """
+        🎯 UPDATE DATABASE WITH POST-EXIT PEAK ROI
+        This fixes the issue where database shows max_roi_pct=41% but token actually reached 100%
+        """
+        try:
+            from app import db
+            from models import ExitSignal
+            
+            # Update all exit_signals for this token (there may be multiple TPs)
+            exit_signals = db.session.query(ExitSignal).filter_by(token_address=token_address).all()
+            
+            if exit_signals:
+                for signal in exit_signals:
+                    # Only update if new peak is higher
+                    if signal.max_roi_pct is None or peak_roi_pct > signal.max_roi_pct:
+                        signal.max_roi_pct = peak_roi_pct
+                        logger.info(f"   📝 DATABASE: Updated {signal.token_symbol} max_roi_pct: {signal.max_roi_pct:.1f}% → {peak_roi_pct:.1f}%")
+                
+                db.session.commit()
+                logger.info(f"   ✅ Database updated with new peak ROI for {token_address[:8]}...")
+            else:
+                logger.debug(f"   ⚠️ No exit_signals found for {token_address[:8]}... (may not have been written yet)")
+                
+        except Exception as e:
+            logger.error(f"   ❌ Failed to update database peak ROI: {e}")
+            try:
+                from app import db as db_instance
+                db_instance.session.rollback()
+            except:
+                pass
     
     def _save_state(self, state: PassiveLearningState):
         """Save learning state to disk"""

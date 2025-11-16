@@ -799,6 +799,85 @@ class AIExitDecisionEngine:
         
         return (continuation_score, exhaustion_score)
     
+    def _apply_multi_timeframe_confirmation(self, context: Dict[str, Any]) -> float:
+        """
+        🎯 MULTI-TIMEFRAME CONFIRMATION LOGIC
+        
+        Prevents panic sells when only short-term (5m) is bearish but higher timeframes (1h, 4h) are still bullish.
+        This is THE critical fix for preventing early exits like KB token (-8% on seconds chart).
+        
+        Logic:
+        - If 5m is down but 1h/4h are flat/up → STRONG BOOST (temporary dip in uptrend)
+        - If 5m/1h down but 4h is up → MODERATE BOOST (correction in longer uptrend)
+        - If all timeframes down → NO BOOST (genuine reversal, allow exit)
+        
+        Returns:
+            float: 0.0 to 1.0 boost to add to hold score
+        """
+        try:
+            price_history = context.get('price_history', [])
+            if not price_history:
+                return 0.0
+            
+            # Extract timeframe data
+            tf_signals = {}
+            for tf_data in price_history:
+                tf = tf_data.get('timeframe', '')
+                change_pct = tf_data.get('change_pct', 0)
+                
+                if tf in ['m5', 'h1', 'h4']:
+                    # Classify as bullish (+2%), bearish (-2%), or neutral
+                    if change_pct > 2:
+                        tf_signals[tf] = 'BULLISH'
+                    elif change_pct < -2:
+                        tf_signals[tf] = 'BEARISH'
+                    else:
+                        tf_signals[tf] = 'NEUTRAL'
+            
+            # Get each timeframe signal
+            m5_signal = tf_signals.get('m5', 'UNKNOWN')
+            h1_signal = tf_signals.get('h1', 'UNKNOWN')
+            h4_signal = tf_signals.get('h4', 'UNKNOWN')
+            
+            # Calculate boost based on timeframe alignment
+            boost = 0.0
+            
+            # SCENARIO 1: 5m bearish but 1h/4h bullish/neutral (temporary dip in uptrend)
+            if m5_signal == 'BEARISH' and h1_signal in ['BULLISH', 'NEUTRAL'] and h4_signal in ['BULLISH', 'NEUTRAL']:
+                boost = 0.6  # STRONG BOOST - don't panic sell on temporary dip!
+                logger.info(f"   🎯 MTF Scenario 1: 5m down but 1h/4h holding → Temporary dip in uptrend")
+                logger.info(f"      5m: {m5_signal}, 1h: {h1_signal}, 4h: {h4_signal}")
+            
+            # SCENARIO 2: 5m/1h bearish but 4h still bullish/neutral (correction in longer uptrend)
+            elif m5_signal == 'BEARISH' and h1_signal == 'BEARISH' and h4_signal in ['BULLISH', 'NEUTRAL']:
+                boost = 0.4  # MODERATE BOOST - correction in longer uptrend
+                logger.info(f"   🎯 MTF Scenario 2: 5m/1h down but 4h holding → Correction in uptrend")
+                logger.info(f"      5m: {m5_signal}, 1h: {h1_signal}, 4h: {h4_signal}")
+            
+            # SCENARIO 3: All bullish (strong continuation)
+            elif m5_signal in ['BULLISH', 'NEUTRAL'] and h1_signal in ['BULLISH', 'NEUTRAL'] and h4_signal in ['BULLISH', 'NEUTRAL']:
+                boost = 0.3  # BASELINE BOOST - all timeframes agree, hold strong
+                logger.info(f"   🎯 MTF Scenario 3: All timeframes bullish/neutral → Strong hold")
+                logger.info(f"      5m: {m5_signal}, 1h: {h1_signal}, 4h: {h4_signal}")
+            
+            # SCENARIO 4: All bearish (genuine reversal - NO BOOST)
+            elif m5_signal == 'BEARISH' and h1_signal == 'BEARISH' and h4_signal == 'BEARISH':
+                boost = 0.0  # NO BOOST - all timeframes confirm reversal, allow exit
+                logger.warning(f"   ⚠️ MTF Scenario 4: All timeframes bearish → Genuine reversal confirmed")
+                logger.warning(f"      5m: {m5_signal}, 1h: {h1_signal}, 4h: {h4_signal}")
+            
+            # SCENARIO 5: Mixed signals (use caution)
+            else:
+                boost = 0.1  # MINIMAL BOOST - unclear picture
+                logger.debug(f"   🤔 MTF Scenario 5: Mixed signals → Slight hold bias")
+                logger.debug(f"      5m: {m5_signal}, 1h: {h1_signal}, 4h: {h4_signal}")
+            
+            return boost
+            
+        except Exception as e:
+            logger.error(f"Error in multi-timeframe confirmation: {e}")
+            return 0.0
+    
     def _score_hold_action(self, context: Dict[str, Any], tracking_state) -> float:
         """Score the hold action using Continuation vs Exhaustion framework + Smart Chart Analysis"""
         # Get core AI scores
@@ -809,6 +888,13 @@ class AIExitDecisionEngine:
         
         current_roi = context.get('current_roi', 0)
         time_in_trade_hours = context.get('time_in_trade_hours', 0)
+        
+        # 🎯 MULTI-TIMEFRAME CONFIRMATION: Prevent panic sells when only short-term is bearish
+        # This is THE KEY FIX for preventing early exits like KB token (-8% on seconds chart)
+        mtf_boost = self._apply_multi_timeframe_confirmation(context)
+        if mtf_boost > 0:
+            score += mtf_boost
+            logger.info(f"🎯 MULTI-TIMEFRAME HOLD BOOST: +{mtf_boost:.2f} (higher timeframes still bullish - don't panic sell!)")
         
         # Store exit_score_result for database persistence
         exit_score_result = None
@@ -1302,8 +1388,79 @@ class AIExitDecisionEngine:
             
         return max(0, min(1, score))
     
+    def _log_exit_decision_context(self, context: Dict[str, Any], actions: List[Dict[str, Any]]) -> None:
+        """
+        📊 COMPREHENSIVE EXIT DECISION LOGGING
+        Logs all factors influencing the exit decision for production debugging
+        """
+        try:
+            logger.info("=" * 80)
+            logger.info("🧠 AI EXIT DECISION ANALYSIS")
+            logger.info("=" * 80)
+            
+            # Performance Metrics
+            logger.info(f"📈 PERFORMANCE:")
+            logger.info(f"   Current ROI: {context.get('current_roi', 0):.1f}%")
+            logger.info(f"   Max ROI: {context.get('max_roi_achieved', 0):.1f}%")
+            logger.info(f"   Drawdown from Peak: {context.get('drawdown_from_peak', 0):.1f}%")
+            logger.info(f"   ATH ROI: {context.get('ath_roi', 0):.1f}%")
+            logger.info(f"   Dump from ATH: {context.get('dump_from_ath_pct', 0):.1f}%")
+            logger.info(f"   Time in Trade: {context.get('time_in_trade_hours', 0):.2f}h")
+            
+            # Multi-Timeframe Analysis (CRITICAL - This is what's missing!)
+            logger.info(f"⏰ MULTI-TIMEFRAME ANALYSIS:")
+            price_history = context.get('price_history', [])
+            if price_history:
+                for tf_data in price_history:
+                    tf = tf_data.get('timeframe', '')
+                    change = tf_data.get('change_pct', 0)
+                    volume = tf_data.get('volume', 0)
+                    signal = "🟢 UP" if change > 2 else ("🔴 DOWN" if change < -2 else "⚪ FLAT")
+                    logger.info(f"   {tf.upper():6s}: {signal} {change:+.1f}% | Vol: ${volume:,.0f}")
+            else:
+                logger.info(f"   ⚠️ No multi-timeframe data available")
+            
+            # Multi-Timeframe Reversal Signals
+            mtf_reversal = context.get('multi_timeframe_reversal', {})
+            if mtf_reversal:
+                logger.info(f"🔄 MULTI-TIMEFRAME REVERSAL:")
+                logger.info(f"   Bearish TFs: {mtf_reversal.get('timeframes_bearish', 0)}")
+                logger.info(f"   Bullish TFs: {mtf_reversal.get('timeframes_bullish', 0)}")
+                logger.info(f"   Confluence Strength: {mtf_reversal.get('confluence_strength', 0):.2f}")
+                logger.info(f"   Reversal Confirmed: {mtf_reversal.get('reversal_confirmed', False)}")
+            
+            # Momentum & Trend
+            logger.info(f"📊 MOMENTUM & TREND:")
+            logger.info(f"   Trend Direction: {context.get('trend_direction', 'unknown')}")
+            logger.info(f"   Trend Strength: {context.get('trend_strength', 0):.2f}")
+            logger.info(f"   Momentum Score: {context.get('momentum_score', 0):.2f}")
+            logger.info(f"   ROI Velocity 5m: {context.get('roi_velocity_5min', 0):.1f}%/hr")
+            logger.info(f"   ROI Velocity 15m: {context.get('roi_velocity_15min', 0):.1f}%/hr")
+            
+            # Market Conditions
+            logger.info(f"🌐 MARKET CONDITIONS:")
+            logger.info(f"   Volume Profile: {context.get('volume_profile', 'unknown')}")
+            logger.info(f"   Liquidity Health: {context.get('liquidity_health', 'unknown')}")
+            logger.info(f"   Volatility Regime: {context.get('volatility_regime', 'unknown')}")
+            
+            # Action Scores
+            logger.info(f"🎯 ACTION SCORES:")
+            for action in actions:
+                action_type = action.get('type', 'unknown').upper()
+                score = action.get('score', 0)
+                confidence = action.get('confidence', 0)
+                logger.info(f"   {action_type:8s}: Score={score:.3f}, Confidence={confidence:.3f}")
+            
+            logger.info("=" * 80)
+            
+        except Exception as e:
+            logger.error(f"Error logging exit decision context: {e}")
+    
     def _select_best_action(self, actions: List[Dict[str, Any]], context: Dict[str, Any]) -> Dict[str, Any]:
         """Select the best action from evaluated options using AI learning + exit threshold"""
+        # 📊 LOG COMPREHENSIVE DECISION CONTEXT
+        self._log_exit_decision_context(context, actions)
+        
         # Find hold and exit actions
         hold_action = next((a for a in actions if a['type'] == 'hold'), None)
         exit_actions = [a for a in actions if a['type'] in ['partial', 'full']]
@@ -1325,12 +1482,14 @@ class AIExitDecisionEngine:
                 # Choose highest scoring exit that meets threshold
                 best_action = max(valid_exits, key=lambda x: x['score'])
                 logger.info(f"✅ EXIT THRESHOLD PASSED: {best_action['type']} score {best_action['score']:.3f} > hold {hold_score:.3f} + margin {self.EXIT_SCORE_MARGIN:.2f}")
+                logger.info(f"   📍 Exit Reasoning: {best_action.get('reasoning', 'No reasoning')}")
             else:
                 # No exit meets threshold - default to hold
                 best_action = hold_action
                 best_exit_score = max([a['score'] for a in exit_actions]) if exit_actions else 0
                 score_gap = best_exit_score - hold_score if exit_actions else 0
                 logger.info(f"🛡️ EXIT THRESHOLD NOT MET: Best exit score {best_exit_score:.3f} vs hold {hold_score:.3f} (gap: {score_gap:.3f}, need: {self.EXIT_SCORE_MARGIN:.2f})")
+                logger.info(f"   📍 Hold Reasoning: {hold_action.get('reasoning', 'No reasoning')}")
         
         # Add learning from similar historical situations
         historical_context = self._get_similar_historical_contexts(context)
