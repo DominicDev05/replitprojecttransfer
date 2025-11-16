@@ -1,0 +1,149 @@
+2025-11-15 00:43:50.26
+3e585b91
+User
+2025-11-14 16:43:50,259 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 01:03:18.46
+33e8dd78
+User
+2025-11-14 17:03:18,467 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+
+2025-11-15 01:20:20.91
+34c2e0b0
+User
+2025-11-14 17:20:20,917 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 01:37:29.96
+c4671b87
+User
+2025-11-14 17:37:29,962 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 02:13:41.62
+81951c03
+User
+2025-11-14 18:13:41,628 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 02:34:14.78
+dcf17da0
+User
+2025-11-14 18:34:14,785 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 02:58:43.05
+9a82055c
+User
+2025-11-14 18:58:43,058 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 03:17:51.58
+a7448526
+User
+2025-11-14 19:17:51,584 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 03:25:07.87
+a7448526
+User
+2025-11-14 19:25:07,871 - ai_exit_decision_engine - INFO - 🎓 Loaded 173 post-exit learning outcomes from files
+2025-11-15 03:25:08.23
+a7448526
+User
+2025-11-14 19:25:08,234 - ai_exit_decision_engine - INFO - 🧠 AI Exit Decision Engine: 173 post-exit learning outcomes loaded
+2025-11-15 03:49:01.81
+67cd6d10
+User
+2025-11-14 19:49:01,813 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 04:02:09.16
+662f1ebc
+User
+2025-11-14 20:02:09,161 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 04:09:48.29
+602a0941
+User
+2025-11-14 20:09:48,294 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 05:46:26.73
+602a0941
+User
+2025-11-14 21:46:26,739 - ai_exit_decision_engine - INFO - 🎓 Loaded 173 post-exit learning outcomes from files
+2025-11-15 05:46:27.01
+602a0941
+User
+2025-11-14 21:46:27,012 - ai_exit_decision_engine - INFO - 🧠 AI Exit Decision Engine: 173 post-exit learning outcomes loaded
+2025-11-15 11:09:51.01
+602a0941
+User
+2025-11-15 03:09:51,015 - buy_signal_ai - INFO - 📚 Buy AI learned from post-exit: Bitcoin - token_delisted
+2025-11-15 17:27:04.92
+f0fe0bcc
+User
+2025-11-15 09:27:04,920 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 17:27:34.78
+f0fe0bcc
+User
+2025-11-15 09:27:34,784 - ai_exit_decision_engine - INFO - 🎓 Loaded 173 post-exit learning outcomes from files
+2025-11-15 17:27:35.04
+f0fe0bcc
+User
+2025-11-15 09:27:35,045 - ai_exit_decision_engine - INFO - 🧠 AI Exit Decision Engine: 173 post-exit learning outcomes loaded
+2025-11-15 18:14:00.54
+1c27c341
+User
+2025-11-15 10:14:00,542 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 20:41:03.01
+4d4b9c85
+User
+2025-11-15 12:41:03,015 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 20:45:00.10
+4d4b9c85
+User
+2025-11-15 12:45:00,104 - ai_exit_decision_engine - INFO - 🎓 Loaded 173 post-exit learning outcomes from files
+2025-11-15 20:45:00.44
+4d4b9c85
+User
+2025-11-15 12:45:00,448 - ai_exit_decision_engine - INFO - 🧠 AI Exit Decision Engine: 173 post-exit learning outcomes loaded
+2025-11-15 20:47:43.90
+456405a0
+User
+2025-11-15 12:47:43,900 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 21:30:51.52
+9aee7f32
+User
+2025-11-15 13:30:51,520 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-15 21:47:10.85
+9aee7f32
+User
+2025-11-15 13:47:10,857 - ai_exit_decision_engine - INFO - 🎓 Loaded 173 post-exit learning outcomes from files
+2025-11-15 21:47:11.15
+9aee7f32
+User
+2025-11-15 13:47:11,157 - ai_exit_decision_engine - INFO - 🧠 AI Exit Decision Engine: 173 post-exit learning outcomes loaded
+2025-11-16 01:28:06.20
+cd830daf
+User
+2025-11-15 17:28:06,205 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-16 01:31:47.63
+cd830daf
+User
+2025-11-15 17:31:47,632 - ai_exit_decision_engine - INFO - 🎓 Loaded 173 post-exit learning outcomes from files
+2025-11-16 01:31:47.89
+cd830daf
+User
+2025-11-15 17:31:47,899 - ai_exit_decision_engine - INFO - 🧠 AI Exit Decision Engine: 173 post-exit learning outcomes loaded
+2025-11-16 02:07:05.64
+a47c2437
+User
+2025-11-15 18:07:05,643 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-16 02:43:17.46
+15e7532e
+User
+2025-11-15 18:43:17,465 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-16 02:59:29.54
+15e7532e
+User
+2025-11-15 18:59:29,547 - ai_exit_decision_engine - INFO - 🎓 Loaded 173 post-exit learning outcomes from files
+2025-11-16 02:59:29.80
+15e7532e
+User
+2025-11-15 18:59:29,809 - ai_exit_decision_engine - INFO - 🧠 AI Exit Decision Engine: 173 post-exit learning outcomes loaded
+2025-11-16 04:44:35.68
+864f1743
+User
+2025-11-15 20:44:35,683 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-16 08:20:44.67
+050af172
+User
+2025-11-16 00:20:44,675 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-16 17:17:00.80
+050af172
+User
+2025-11-16 09:17:00,806 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
