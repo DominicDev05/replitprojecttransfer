@@ -2977,14 +2977,18 @@
   },
   "GaXBeAKip3BvMmCBYFoAsJDUteo83L6h459msSSHV1rT": {
     "token_name": "Canary_XRPETF",
-    "attempts": 1,
-    "last_attempt_time": 1763289648.3244958,
+    "attempts": 2,
+    "last_attempt_time": 1763290602.3439028,
     "first_attempt_time": 1763289648.3244958,
-    "last_rejection_reason": "5min volume spike 546.6x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 375.9x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1763289648.3244958,
         "reason": "5min volume spike 546.6x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1763290602.3439028,
+        "reason": "5min volume spike 375.9x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
