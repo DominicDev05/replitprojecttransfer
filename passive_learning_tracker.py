@@ -388,7 +388,10 @@ class PassiveLearningTracker:
         try:
             from exit_strategy_ai_learning import exit_strategy_ai
             
-            # Build enriched outcome data
+            # 📊 Fetch exit chart patterns from database (if available)
+            chart_patterns = self._fetch_exit_chart_patterns(state.address)
+            
+            # Build enriched outcome data with chart pattern context
             outcome_data = {
                 'token_address': state.address,
                 'symbol': state.symbol,
@@ -399,11 +402,18 @@ class PassiveLearningTracker:
                 'peak_roi_after_exit': self._calculate_roi_pct(state.peak_mc_after_exit, state.exit_market_cap),
                 'learning_outcome': state.learning_outcome,
                 'exit_reason': state.exit_reason,
-                'days_tracked': (time.time() - state.learning_start_time) / 86400
+                'days_tracked': (time.time() - state.learning_start_time) / 86400,
+                # 🎯 CHART PATTERN CONTEXT: Enables AI to learn which patterns led to early/late exits
+                'exit_chart_patterns': chart_patterns
             }
             
             exit_strategy_ai.record_post_exit_learning(outcome_data)
-            logger.info(f"✅ Fed learning outcome to exit AI: {state.learning_outcome}")
+            
+            if chart_patterns:
+                pattern_name = chart_patterns.get('candlestick_pattern', 'unknown')
+                logger.info(f"✅ Fed learning outcome to exit AI: {state.learning_outcome} (pattern: {pattern_name})")
+            else:
+                logger.info(f"✅ Fed learning outcome to exit AI: {state.learning_outcome}")
             
         except Exception as e:
             logger.error(f"❌ Failed to feed learning to exit AI: {e}")
@@ -432,6 +442,47 @@ class PassiveLearningTracker:
             
         except Exception as e:
             logger.error(f"❌ Failed to feed learning to buy signal AI: {e}")
+    
+    def _fetch_exit_chart_patterns(self, token_address: str) -> dict:
+        """
+        🎯 FETCH EXIT CHART PATTERNS FROM DATABASE
+        Retrieves chart pattern context from the exit decision to enable pattern-based learning
+        
+        Returns dict with chart pattern data if available, empty dict otherwise
+        """
+        try:
+            from app import app, db
+            from models import ExitChartPatterns
+            
+            # 🔧 CRITICAL: Run query inside Flask app context to avoid RuntimeError
+            with app.app_context():
+                # Get the most recent exit pattern for this token
+                pattern = db.session.query(ExitChartPatterns).filter_by(
+                    token_address=token_address
+                ).order_by(ExitChartPatterns.exit_timestamp.desc()).first()
+                
+                if pattern:
+                    return {
+                        'candlestick_pattern': pattern.candlestick_pattern,
+                        'candlestick_signal': pattern.candlestick_signal,
+                        'candlestick_confidence': pattern.candlestick_confidence,
+                        'chart_formation': pattern.chart_formation,
+                        'rsi': pattern.rsi,
+                        'rsi_signal': pattern.rsi_signal,
+                        'trend_direction': pattern.trend_direction,
+                        'trend_strength': pattern.trend_strength,
+                        'momentum_score': pattern.momentum_score,
+                        'support_level': pattern.support_level,
+                        'resistance_level': pattern.resistance_level,
+                        'reversal_signals_count': pattern.reversal_signals_count  # Fixed typo: signals not signal
+                    }
+                else:
+                    logger.debug(f"No exit chart patterns found in database for {token_address[:8]}...")
+                    return {}
+                
+        except Exception as e:
+            logger.debug(f"Failed to fetch exit chart patterns: {e}")
+            return {}
     
     def _update_database_peak_roi(self, token_address: str, peak_roi_pct: float, peak_market_cap: float):
         """
