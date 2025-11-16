@@ -39,8 +39,28 @@
       "ai_reasoning": "AI confidence 48.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
       "market_cap": 238142.09860661725,
       "conviction_score": 0
+    },
+    {
+      "timestamp": 1763314637.6982136,
+      "token_name": "May I Meet You?",
+      "token_address": "LL2d4uyRZVjBWKZYvVxJQtWKHNM322PYKC1nm7Xpump",
+      "category": "CONVICTION_FAILURE",
+      "ai_confidence": 40.0,
+      "ai_reasoning": "AI confidence 40.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
+      "market_cap": 101837.45190611877,
+      "conviction_score": 0
+    },
+    {
+      "timestamp": 1763315014.7161112,
+      "token_name": "Same Fuck Coin",
+      "token_address": "Dowa7gXsXWt1Sv41q1ATYbmT3yUZadu2qbHpm75Ppump",
+      "category": "CONVICTION_FAILURE",
+      "ai_confidence": 35.0,
+      "ai_reasoning": "AI confidence 35.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
+      "market_cap": 105672.10322234842,
+      "conviction_score": 0
     }
   ],
-  "last_updated": 1763311664.3364239,
-  "total_signals": 4
+  "last_updated": 1763315014.7161162,
+  "total_signals": 6
 }

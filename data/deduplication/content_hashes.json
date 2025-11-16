@@ -61,5 +61,27 @@
     "metadata": {
       "blocked_reason": "Confidence 48.0% below 50% minimum for DATA_COLLECTION"
     }
+  },
+  "826e9db98c31f686": {
+    "timestamp": 1763314638.0190597,
+    "token_address": "LL2d4uyRZVjBWKZYvVxJQtWKHNM322PYKC1nm7Xpump",
+    "token_name": "May I Meet You?",
+    "signal_type": "buy",
+    "process_id": 15537,
+    "content_hash": "826e9db98c31f686",
+    "metadata": {
+      "blocked_reason": "Confidence 40.0% below 50% minimum for DATA_COLLECTION"
+    }
+  },
+  "572815544ec99bd5": {
+    "timestamp": 1763315015.0711453,
+    "token_address": "Dowa7gXsXWt1Sv41q1ATYbmT3yUZadu2qbHpm75Ppump",
+    "token_name": "Same Fuck Coin",
+    "signal_type": "buy",
+    "process_id": 15537,
+    "content_hash": "572815544ec99bd5",
+    "metadata": {
+      "blocked_reason": "Confidence 35.0% below 50% minimum for DATA_COLLECTION"
+    }
   }
 }

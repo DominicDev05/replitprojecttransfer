@@ -2715,5 +2715,27 @@
     "signal_category": "CONVICTION_FAILURE",
     "historical_sample_size": 0,
     "pattern_score": 0
+  },
+  {
+    "timestamp": 1763314637.612808,
+    "datetime": "2025-11-16 17:37:17",
+    "token_name": "May I Meet You?",
+    "ai_confidence": 40.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "CONVICTION_FAILURE",
+    "historical_sample_size": 0,
+    "pattern_score": 0
+  },
+  {
+    "timestamp": 1763315014.625593,
+    "datetime": "2025-11-16 17:43:34",
+    "token_name": "Same Fuck Coin",
+    "ai_confidence": 35.0,
+    "confidence_analyzer_score": 0,
+    "learning_ai_score": 0,
+    "signal_category": "CONVICTION_FAILURE",
+    "historical_sample_size": 0,
+    "pattern_score": 0
   }
 ]

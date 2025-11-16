@@ -2692,13 +2692,13 @@
   },
   "2025-11-16": {
     "date": "2025-11-16",
-    "total_decisions": 21,
+    "total_decisions": 23,
     "high_confidence_bullish": 0,
-    "learning_signals": 21,
-    "avg_ai_confidence": 49.0,
-    "avg_conviction_score": 4.333333333333333,
-    "confidence_sum": 1029.0,
-    "conviction_sum": 91,
+    "learning_signals": 23,
+    "avg_ai_confidence": 48.0,
+    "avg_conviction_score": 4.260869565217392,
+    "confidence_sum": 1104.0,
+    "conviction_sum": 98,
     "tokens_processed": [
       "Alternative Coin",
       "Mayhem Mode",
@@ -2720,7 +2720,9 @@
       "shit coin",
       "World Record Apple",
       "UFO COIN",
-      "jobless"
+      "jobless",
+      "May I Meet You?",
+      "Same Fuck Coin"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

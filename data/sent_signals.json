@@ -34,19 +34,6 @@
       "blocked_reason": "Confidence 35.0% below 50% minimum for DATA_COLLECTION"
     }
   },
-  "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump_sell": {
-    "timestamp": 1763310606.077689,
-    "ttl": 3600,
-    "token_address": "DoLdHPVQixK98xmDfnNh3FfF2fSFCikK7DbFDGtwpump",
-    "signal_type": "sell",
-    "level": null,
-    "metadata": {
-      "token_name": "World Record Apple",
-      "roi_percent": -18.242406037622498,
-      "reason": "Loss protection - TP 1/3, \u26a0\ufe0f ATH DUMP: -31.1% from ATH (19%), moderate reversal risk, high volatility regime. Current ROI: -18.2%",
-      "monitoring_hours": 0.22673187408182355
-    }
-  },
   "HCtTJiDYhQ7uqefTvDeDTQGgnvtNVqL5rPfNDKSQpump_buy": {
     "timestamp": 1763311664.7949524,
     "ttl": 86400,
@@ -55,6 +42,26 @@
     "level": null,
     "metadata": {
       "blocked_reason": "Confidence 48.0% below 50% minimum for DATA_COLLECTION"
+    }
+  },
+  "LL2d4uyRZVjBWKZYvVxJQtWKHNM322PYKC1nm7Xpump_buy": {
+    "timestamp": 1763314638.0190442,
+    "ttl": 86400,
+    "token_address": "LL2d4uyRZVjBWKZYvVxJQtWKHNM322PYKC1nm7Xpump",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "blocked_reason": "Confidence 40.0% below 50% minimum for DATA_COLLECTION"
+    }
+  },
+  "Dowa7gXsXWt1Sv41q1ATYbmT3yUZadu2qbHpm75Ppump_buy": {
+    "timestamp": 1763315015.0711317,
+    "ttl": 86400,
+    "token_address": "Dowa7gXsXWt1Sv41q1ATYbmT3yUZadu2qbHpm75Ppump",
+    "signal_type": "buy",
+    "level": null,
+    "metadata": {
+      "blocked_reason": "Confidence 35.0% below 50% minimum for DATA_COLLECTION"
     }
   }
 }

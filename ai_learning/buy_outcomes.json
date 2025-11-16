@@ -8426,6 +8426,12 @@
     "has_liquidity_lock": false,
     "is_mintable": true,
     "top_holder_percentage": 0,
-    "exit_reason": "SELL_SIGNAL"
+    "exit_reason": "SELL_SIGNAL",
+    "post_exit_learning": {
+      "learning_outcome": "token_delisted",
+      "peak_roi_after_exit": -100.0,
+      "exit_roi": -18.242406037622498,
+      "days_tracked": 0.13036890134491302
+    }
   }
 ]

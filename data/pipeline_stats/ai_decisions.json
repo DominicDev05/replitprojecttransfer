@@ -3456,5 +3456,33 @@
     "pattern_match_count": 274,
     "historical_win_rate": 0.28832116788321166,
     "datetime": "2025-11-16 16:47:44"
+  },
+  {
+    "token_name": "May I Meet You?",
+    "token_address": "LL2d4uyRZVjBWKZYvVxJQtWKHNM322PYKC1nm7Xpump",
+    "timestamp": 1763314637.612808,
+    "ai_confidence": 40.0,
+    "signal_category": "CONVICTION_FAILURE",
+    "signal_type": "LEARNING",
+    "conviction_score": 4,
+    "market_cap": 101837.45190611877,
+    "ai_reasoning": "AI confidence 40.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
+    "pattern_match_count": 235,
+    "historical_win_rate": 0.3276595744680851,
+    "datetime": "2025-11-16 17:37:17"
+  },
+  {
+    "token_name": "Same Fuck Coin",
+    "token_address": "Dowa7gXsXWt1Sv41q1ATYbmT3yUZadu2qbHpm75Ppump",
+    "timestamp": 1763315014.625593,
+    "ai_confidence": 35.0,
+    "signal_category": "CONVICTION_FAILURE",
+    "signal_type": "LEARNING",
+    "conviction_score": 3,
+    "market_cap": 105672.10322234842,
+    "ai_reasoning": "AI confidence 35.0% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability.",
+    "pattern_match_count": 236,
+    "historical_win_rate": 0.3220338983050847,
+    "datetime": "2025-11-16 17:43:34"
   }
 ]
