@@ -2692,13 +2692,13 @@
   },
   "2025-11-16": {
     "date": "2025-11-16",
-    "total_decisions": 13,
+    "total_decisions": 14,
     "high_confidence_bullish": 0,
-    "learning_signals": 13,
-    "avg_ai_confidence": 48.53846153846154,
-    "avg_conviction_score": 4.3076923076923075,
-    "confidence_sum": 631.0,
-    "conviction_sum": 56,
+    "learning_signals": 14,
+    "avg_ai_confidence": 49.92857142857143,
+    "avg_conviction_score": 4.428571428571429,
+    "confidence_sum": 699.0,
+    "conviction_sum": 62,
     "tokens_processed": [
       "Alternative Coin",
       "Mayhem Mode",
@@ -2712,7 +2712,8 @@
       "Player versus Environment",
       "hope",
       "Smoking Chicken Fish",
-      "Dividends"
+      "Dividends",
+      "The Privacy Mascot"
     ],
     "bullish_ratio": 0.0,
     "learning_ratio": 1.0

@@ -19066,5 +19066,33 @@
     "final_outcome_category": null,
     "last_check": null,
     "tracking_complete": false
+  },
+  "F2AbmQrzrmp5EdvXh38Bh2DkoJxCeWDaVwCwTrdDpump": {
+    "token_address": "F2AbmQrzrmp5EdvXh38Bh2DkoJxCeWDaVwCwTrdDpump",
+    "token_name": "The Privacy Mascot",
+    "token_symbol": "SHADO",
+    "signal_timestamp": "2025-11-16T10:59:56.303900",
+    "signal_type": "LEARNING",
+    "conviction_score": 6,
+    "entry_price": 0.0001147,
+    "entry_market_cap": 114047.674915603,
+    "entry_liquidity": 34326.48,
+    "entry_volume_24h": 186804.04,
+    "age_hours_at_signal": 23.73932353972222,
+    "social_score_at_signal": 85,
+    "chart_pattern": "unknown",
+    "trend_direction": "bullish",
+    "volume_trend": "unknown",
+    "outcome_checks": 0,
+    "best_price": 0.0001147,
+    "worst_price": 0.0001147,
+    "outcome_10m": null,
+    "outcome_30m": null,
+    "outcome_1h": null,
+    "outcome_4h": null,
+    "outcome_24h": null,
+    "final_outcome_category": null,
+    "last_check": null,
+    "tracking_complete": false
   }
 }

@@ -323,5 +323,30 @@
     "status": "active",
     "tracking_started": true,
     "telegram_sent": true
+  },
+  {
+    "timestamp": "2025-11-16T10:59:56.346925",
+    "token_name": "The Privacy Mascot",
+    "token_symbol": "SHADO",
+    "token_address": "F2AbmQrzrmp5EdvXh38Bh2DkoJxCeWDaVwCwTrdDpump",
+    "signal_type": "LEARNING",
+    "conviction_score": 6,
+    "confidence_percentage": 68.0,
+    "market_cap_at_signal": 114047.674915603,
+    "liquidity_at_signal": 34326.48,
+    "volume_5min_at_signal": 3455.0,
+    "volume_24h_at_signal": 186804.04,
+    "price_at_signal": 0.0001147,
+    "age_hours_at_signal": 23.73932353972222,
+    "social_score": 85,
+    "tweet_count": 16,
+    "unique_users": 10,
+    "avg_engagement": 372.0,
+    "risk_level": 0,
+    "chart_trend": "unknown",
+    "chart_stage": "unknown",
+    "status": "active",
+    "tracking_started": true,
+    "telegram_sent": true
   }
 ]

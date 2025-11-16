@@ -3344,5 +3344,19 @@
     "pattern_match_count": 237,
     "historical_win_rate": 0.32489451476793246,
     "datetime": "2025-11-16 10:37:46"
+  },
+  {
+    "token_name": "The Privacy Mascot",
+    "token_address": "F2AbmQrzrmp5EdvXh38Bh2DkoJxCeWDaVwCwTrdDpump",
+    "timestamp": 1763290796.2432868,
+    "ai_confidence": 68.0,
+    "signal_category": "DATA_COLLECTION",
+    "signal_type": "LEARNING",
+    "conviction_score": 6,
+    "market_cap": 114047.674915603,
+    "ai_reasoning": "\ud83d\udcda APPROVED FOR DATA LEARNING (68% confidence)\n\n**Why collecting data on The Privacy Mascot:**\n\u2022 Passes basic security checks (not a rug pull)\n\u2022 Has measurable social activity for tracking\n\u2022 Will help ...",
+    "pattern_match_count": 243,
+    "historical_win_rate": 0.3168724279835391,
+    "datetime": "2025-11-16 10:59:56"
   }
 ]
