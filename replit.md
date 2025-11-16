@@ -14,6 +14,15 @@ Buy Signal System LOCKED - super_ai_engine.py, adaptive_conviction_system.py, bu
 NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
 
 ## Recent Changes
+**November 16, 2025 - AI Learning System Complete Overhaul (Major Update)**
+- **Multi-Timeframe Exit Analysis**: Exit AI now analyzes 5m, 1h, 4h timeframes instead of 60-120 second charts to prevent panic sells like KB token (-8%)
+- **Database Peak ROI Tracking**: Passive learning tracker now updates `exit_signals.max_roi_pct` in real-time during 7-day tracking (fixes 41 token showing 41% instead of 100%)
+- **Comprehensive Exit Decision Logging**: Full visibility into WHY AI decides to exit/hold with all metrics, timeframes, momentum, trends, and action scores
+- **Missed Opportunity Alerts**: Logs prominent warnings when tokens pump >20% after exit with exact missed profit calculations for AI learning
+- **Chart Pattern Context**: AI now learns which chart patterns (candlestick, RSI, momentum, trend) led to "sold too early" vs "sold perfectly" outcomes
+- **Zero-Safe ROI Calculations**: Centralized helper prevents ZeroDivisionError crashes when exit_market_cap is zero
+- **Expected Impact**: Stop early exits, capture full max ROI, enable pattern-based AI learning, complete learning loop closure
+
 **November 16, 2025 - Conviction System Fix (5-Minute Fix)**
 - **Conviction Import Fixed**: Updated `adaptive_conviction_system.py` to import from correct module (`IntelligentDecisionMaker`)
 - **Quality Gate Restored**: BUY signals now require BOTH ≥65% AI confidence AND ≥9 conviction points
