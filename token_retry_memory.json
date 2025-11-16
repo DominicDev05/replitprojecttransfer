@@ -2916,5 +2916,18 @@
         "reason": "Volume/MC ratio 69.8x exceeds 50.0x limit (STANDARD, 46.3m old)"
       }
     ]
+  },
+  "2WczCw5eQ5r57Qtq2oNo9Lg1mZ2U3GBcphAVJM3X2mH5": {
+    "token_name": "Datagram Network",
+    "attempts": 1,
+    "last_attempt_time": 1763287992.7216032,
+    "first_attempt_time": 1763287992.7216032,
+    "last_rejection_reason": "5min volume spike 344.5x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1763287992.7216032,
+        "reason": "5min volume spike 344.5x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
   }
 }
