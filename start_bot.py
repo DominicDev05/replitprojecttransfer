@@ -958,32 +958,12 @@ async def main():
                                 token_data['risk_level'] = 2  # Low risk for passed tokens
                                 token_data['super_ai_result'] = super_ai_result  # Store for pattern persistence
 
-                                # CRITICAL: Check confidence before sending signal (prevent 0% confidence signals)
+                                # Prepare signal metadata for unified sender (tiered confidence checks happen there)
                                 ai_reasoning = token_data.get('ai_reasoning', 'AI analysis complete')
                                 final_confidence = token_data.get('ai_confidence', 50)
                                 signal_category = token_data.get('signal_category', 'LEARNING_SIGNAL')
 
-                                # CONFIDENCE VERIFICATION: Block low confidence signals (minimum 75%)
-                                MIN_CONFIDENCE = 75  # 🚨 URGENT: Raised to block fallback signals until pattern matching fixed
-                                if final_confidence < MIN_CONFIDENCE:
-                                    confidence_reason = f"AI confidence {final_confidence}% below minimum {MIN_CONFIDENCE}%"
-                                    logger.error(f"🚨 SIGNAL BLOCKED: {token_name} - {confidence_reason}")
-                                    rejection_tracker.log_rejection(token_data, "LOW_CONFIDENCE", confidence_reason)
-                                    
-                                    # 🚫 AI REJECTION LEARNING: Log to database for mistake review
-                                    from ai_rejection_logger import log_ai_rejection
-                                    log_ai_rejection(
-                                        token_data=token_data,
-                                        rejection_category="LOW_CONFIDENCE",
-                                        rejection_reason=f"{confidence_reason}. {ai_reasoning}",
-                                        ai_confidence=final_confidence,
-                                        ai_conviction=conviction_score if conviction_score >= 0 else 0
-                                    )
-                                    continue
-                                else:
-                                    confidence_reason = f"AI confidence {final_confidence}% meets minimum {MIN_CONFIDENCE}%"
-
-                                logger.info(f"✅ Confidence check PASSED: {token_name} - {confidence_reason}")
+                                logger.info(f"✅ Preparing signal: {token_name} - {signal_category} ({final_confidence:.1f}% confidence)")
 
                                 # Log to ratio manager before sending
                                 signal_ratio_manager.log_signal_sent(token_data, signal_category, final_confidence, ai_reasoning)

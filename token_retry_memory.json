@@ -3630,14 +3630,18 @@
   },
   "5FL9DEvEQm7GnAf664dUpUCNiBrLa8aJY6hYpWrckAne": {
     "token_name": "Memecoins Ruined People",
-    "attempts": 1,
-    "last_attempt_time": 1763305325.217163,
+    "attempts": 2,
+    "last_attempt_time": 1763306276.187213,
     "first_attempt_time": 1763305325.217163,
-    "last_rejection_reason": "5min volume spike 406.7x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 278.7x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1763305325.217163,
         "reason": "5min volume spike 406.7x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1763306276.187213,
+        "reason": "5min volume spike 278.7x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
@@ -3664,6 +3668,35 @@
       {
         "time": 1763306031.4168706,
         "reason": "5min volume spike 112.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "BoMRrxSrXgR5NS2Pc9hMkSioPGUHj8pMWGbg73WUCZVH": {
+    "token_name": "World Record Apple",
+    "attempts": 1,
+    "last_attempt_time": 1763306276.1999745,
+    "first_attempt_time": 1763306276.1999745,
+    "last_rejection_reason": "5min volume spike 804.3x exceeds 50.0x limit (STANDARD)",
+    "rejection_history": [
+      {
+        "time": 1763306276.1999745,
+        "reason": "5min volume spike 804.3x exceeds 50.0x limit (STANDARD)"
+      }
+    ]
+  },
+  "2JVZ7LF7dPj8EfmKcGe6CPjXZRLRZqe3wE66jR4Bpump": {
+    "token_name": "hope",
+    "attempts": 4,
+    "last_attempt_time": 1763306464.4165623,
+    "first_attempt_time": 1763306464.4165623,
+    "last_rejection_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 28.9x extrapolated ratio (Max for mature token: 25.0x)",
+    "permanent_block": true,
+    "permanent_block_reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 28.9x extrapolated ratio (Max for mature token: 25.0x)",
+    "rejection_history": [
+      {
+        "time": 1763306464.4165623,
+        "reason": "Volume manipulation: 5-MINUTE VOLUME SPIKE: 28.9x extrapolated ratio (Max for mature token: 25.0x)",
+        "permanent": true
       }
     ]
   }

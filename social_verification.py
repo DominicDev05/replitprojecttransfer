@@ -111,7 +111,7 @@ class SocialVerifier:
                 threshold_type = "Large-Cap (≥$750K)"
             elif market_cap <= 250000 and token_age_hours < 12:  # Fresh low-cap (RELAXED for signal volume)
                 min_tweets, min_users, min_engagement = 2, 2, 80  # Architect: Lowered from 3/2/120
-                required_score = 20  # Architect: Lowered from 30 to enable LEARNING signals
+                required_score = 30  # Architect: Keep at 30 to block synthetic fallback data
                 threshold_type = "Fresh Low-Cap (≤$250K, <12h)"
             elif market_cap < 750000:  # Mid-cap (young tokens only, since ≥24h already handled)
                 min_tweets, min_users, min_engagement = 4, 3, 150  # Architect: Relaxed from 6/4/200

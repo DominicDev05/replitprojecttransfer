@@ -1,0 +1,132 @@
+2025-11-16 09:53:54.43
+050af172
+User
+2025-11-16 01:53:54,430 - solana_tracker_discovery - INFO - ✅ Age validated: 💰SAME COIN (22.5 min old)
+2025-11-16 09:53:54.43
+050af172
+User
+2025-11-16 01:53:54,430 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 💰SAME COIN ($207761 MC)
+2025-11-16 09:53:54.44
+050af172
+User
+2025-11-16 01:53:54,441 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: 💰SAME COIN - 5min volume spike 521.7x exceeds 50.0x limit (STANDARD)
+2025-11-16 09:53:54.44
+050af172
+User
+2025-11-16 01:53:54,441 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for 💰SAME COIN (attempt 2) - allowing retry
+2025-11-16 09:56:58.93
+050af172
+User
+2025-11-16 01:56:58,930 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: 💰SAME COIN (dexId: pumpfun-amm)
+2025-11-16 09:56:58.93
+050af172
+User
+2025-11-16 01:56:58,932 - solana_tracker_discovery - INFO - ✅ Age validated: 💰SAME COIN (25.5 min old)
+2025-11-16 09:56:58.93
+050af172
+User
+2025-11-16 01:56:58,932 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 💰SAME COIN ($212044 MC)
+2025-11-16 10:03:10.63
+050af172
+User
+2025-11-16 02:03:10,631 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: 💰SAME COIN (dexId: pumpfun-amm)
+2025-11-16 10:03:10.63
+050af172
+User
+2025-11-16 02:03:10,633 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 💰SAME COIN ($219077 MC)
+2025-11-16 10:03:10.63
+050af172
+User
+2025-11-16 02:03:10,633 - solana_tracker_discovery - INFO - ✅ Age validated: 💰SAME COIN (31.7 min old)
+2025-11-16 10:06:24.63
+050af172
+User
+2025-11-16 02:06:24,635 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: 💰SAME COIN (dexId: pumpfun-amm)
+2025-11-16 10:06:24.63
+050af172
+User
+2025-11-16 02:06:24,638 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 💰SAME COIN ($222390 MC)
+2025-11-16 10:06:24.63
+050af172
+User
+2025-11-16 02:06:24,638 - solana_tracker_discovery - INFO - ✅ Age validated: 💰SAME COIN (35.0 min old)
+2025-11-16 10:09:27.98
+050af172
+User
+2025-11-16 02:09:27,981 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: 💰SAME COIN (dexId: pumpfun-amm)
+2025-11-16 10:09:27.98
+050af172
+User
+2025-11-16 02:09:27,984 - solana_tracker_discovery - INFO - ✅ Age validated: 💰SAME COIN (38.0 min old)
+2025-11-16 10:09:27.98
+050af172
+User
+2025-11-16 02:09:27,984 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 💰SAME COIN ($233374 MC)
+2025-11-16 10:12:38.69
+050af172
+User
+2025-11-16 02:12:38,698 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: 💰SAME COIN (dexId: pumpfun-amm)
+2025-11-16 10:12:38.70
+050af172
+User
+2025-11-16 02:12:38,701 - solana_tracker_discovery - INFO - ✅ Age validated: 💰SAME COIN (41.2 min old)
+2025-11-16 10:12:38.70
+050af172
+User
+2025-11-16 02:12:38,701 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 💰SAME COIN ($235159 MC)
+2025-11-16 10:15:47.36
+050af172
+User
+2025-11-16 02:15:47,360 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: 💰SAME COIN (dexId: pumpfun-amm)
+2025-11-16 10:15:47.36
+050af172
+User
+2025-11-16 02:15:47,363 - solana_tracker_discovery - INFO - ✅ Age validated: 💰SAME COIN (44.4 min old)
+2025-11-16 10:15:47.36
+050af172
+User
+2025-11-16 02:15:47,363 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 💰SAME COIN ($238047 MC)
+2025-11-16 10:18:59.82
+050af172
+User
+2025-11-16 02:18:59,824 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: 💰SAME COIN (dexId: pumpfun-amm)
+2025-11-16 10:18:59.82
+050af172
+User
+2025-11-16 02:18:59,826 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 💰SAME COIN ($239171 MC)
+2025-11-16 10:18:59.82
+050af172
+User
+2025-11-16 02:18:59,826 - solana_tracker_discovery - INFO - ✅ Age validated: 💰SAME COIN (47.6 min old)
+2025-11-16 10:22:06.62
+050af172
+User
+2025-11-16 02:22:06,628 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: 💰SAME COIN (dexId: pumpfun-amm)
+2025-11-16 10:22:06.63
+050af172
+User
+2025-11-16 02:22:06,630 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 💰SAME COIN ($241865 MC)
+2025-11-16 10:22:06.63
+050af172
+User
+2025-11-16 02:22:06,630 - solana_tracker_discovery - INFO - ✅ Age validated: 💰SAME COIN (50.7 min old)
+2025-11-16 10:25:14.49
+050af172
+User
+2025-11-16 02:25:14,497 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: 💰SAME COIN (dexId: pumpfun-amm)
+2025-11-16 10:25:14.49
+050af172
+User
+2025-11-16 02:25:14,499 - solana_tracker_discovery - INFO - ✅ Age validated: 💰SAME COIN (53.8 min old)
+2025-11-16 10:25:14.49
+050af172
+User
+2025-11-16 02:25:14,499 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: 💰SAME COIN ($253194 MC)
+2025-11-16 10:28:19.97
+050af172
+User
+2025-11-16 02:28:19,977 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: 💰SAME COIN (dexId: pumpfun-amm)
+2025-11-16 10:28:19.97
+050af172
+User
+2025-11-16 02:28:19,979 - solana_tracker_discovery - INFO - ✅ Age validated: 💰SAME COIN (56.9 min old)

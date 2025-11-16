@@ -8,9 +8,18 @@ Preferred communication style: Simple, everyday language.
 Target performance: Positive ROI with 100%+ upside potential, avoid losses over 50%.
 Priority: Quality over quantity - sustainable gains over fixed percentage targets.
 Focus: Minimize rugs and major losses through data-driven optimization.
+Signal Target: ~10 signals per day (adjusted November 16, 2025 from 1-3/day for increased volume).
 Positions MUST always send TP/SELL signals before stopping monitoring - No silent stops allowed.
 Buy Signal System LOCKED - super_ai_engine.py, adaptive_conviction_system.py, buy_signal_ai_learning.py are working and should not be modified without explicit approval.
 NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
+
+## Recent Changes
+**November 16, 2025 - Signal Volume Optimization (Architect-Approved)**
+- **AI Confidence Thresholds Relaxed**: BUY signals lowered from 75% to 65% confidence (maintaining ≥9 conviction requirement)
+- **LEARNING Signals Enabled**: 50-64% confidence signals now sent for data collection and TokenPerformance database population
+- **Social Verification Relaxed**: Fresh low-cap tokens (≤$250K, <12h) now require only 2 tweets, 2 users, 80 engagement (down from 3/2/120)
+- **Target**: Increase from 1-3 signals/day to ~10 signals/day while maintaining ROI protection
+- **Rationale**: Address 0 signals issue by relaxing thresholds while preserving ≥9 conviction quality gate
 
 ## System Architecture
 
@@ -49,7 +58,7 @@ The system processes Pump.fun tokens through a multi-stage pipeline involving:
   - **Layer 3 - HolderConcentrationAnalyzer**: Distribution analysis ensuring top holder <40% and top 5 combined <65%.
 - **Pump.fun Rug Protection**: Addresses all known Pump.fun rug scenarios.
 - **Red Flag Filtering**: Rejects known scam patterns.
-- **Signal Security Monitor**: Validates signals against quality controls and conviction scoring, enforcing minimum AI confidence (50%).
+- **Signal Security Monitor**: Validates signals against quality controls and conviction scoring, enforcing minimum AI confidence (65% for BUY, 50% for LEARNING).
 - **Post-Pump Detection**: Blocks tokens showing 4+ overextension signals.
 - **LP Lock Verification**: Ensures 100% liquidity lock guarantee via Pump.fun's bonding curve or burned LP after graduation.
 - **ATH Tracking & Anti-Dump System**: Tracks all-time high and triggers phased exits, with a hard drawdown guard for forced exits >20% from ATH.
@@ -58,7 +67,11 @@ The system processes Pump.fun tokens through a multi-stage pipeline involving:
 ### Signal Generation
 - **V2 Conviction Scoring**: Additive system with measurable factors.
 - **Dual Signal Types**: SNIPER (≥9 points) and EARLY_ENTRY (≥7 points).
-- **Quality Over Quantity**: Strict thresholds aim for 1-3 high-quality signals daily.
+- **Signal Volume Target**: ~10 signals daily (balanced thresholds as of Nov 16, 2025).
+- **AI Confidence Tiers**:
+  * BUY signals: ≥65% confidence (with ≥9 conviction for quality)
+  * LEARNING signals: 50-64% confidence (data collection for AI improvement)
+  * Rejected: <50% confidence
 - **ML Predictions**: Provides 3.5x - 8.0x multiplier predictions.
 - **4-Tier Take-Profit System**: TP_1, TP_2, TP_3, TP_4 with monitoring stopping after 3 TPs or 1 SELL signal.
 
