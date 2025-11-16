@@ -2853,10 +2853,10 @@
   },
   "HCtTJiDYhQ7uqefTvDeDTQGgnvtNVqL5rPfNDKSQpump": {
     "token_name": "jobless",
-    "attempts": 2,
-    "last_attempt_time": 1763286532.333175,
+    "attempts": 3,
+    "last_attempt_time": 1763291238.958437,
     "first_attempt_time": 1763285424.602457,
-    "last_rejection_reason": "Volume/MC ratio 173.4x exceeds 50.0x limit (STANDARD, 920.6m old)",
+    "last_rejection_reason": "Volume/MC ratio 166.0x exceeds 50.0x limit (STANDARD, 999.0m old)",
     "rejection_history": [
       {
         "time": 1763285424.602457,
@@ -2865,6 +2865,10 @@
       {
         "time": 1763286532.333175,
         "reason": "Volume/MC ratio 173.4x exceeds 50.0x limit (STANDARD, 920.6m old)"
+      },
+      {
+        "time": 1763291238.958437,
+        "reason": "Volume/MC ratio 166.0x exceeds 50.0x limit (STANDARD, 999.0m old)"
       }
     ]
   },
