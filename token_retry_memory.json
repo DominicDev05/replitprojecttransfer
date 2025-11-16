@@ -2935,14 +2935,18 @@
   },
   "2WczCw5eQ5r57Qtq2oNo9Lg1mZ2U3GBcphAVJM3X2mH5": {
     "token_name": "Datagram Network",
-    "attempts": 1,
-    "last_attempt_time": 1763287992.7216032,
+    "attempts": 2,
+    "last_attempt_time": 1763288913.6639643,
     "first_attempt_time": 1763287992.7216032,
-    "last_rejection_reason": "5min volume spike 344.5x exceeds 50.0x limit (STANDARD)",
+    "last_rejection_reason": "5min volume spike 296.6x exceeds 50.0x limit (STANDARD)",
     "rejection_history": [
       {
         "time": 1763287992.7216032,
         "reason": "5min volume spike 344.5x exceeds 50.0x limit (STANDARD)"
+      },
+      {
+        "time": 1763288913.6639643,
+        "reason": "5min volume spike 296.6x exceeds 50.0x limit (STANDARD)"
       }
     ]
   },
