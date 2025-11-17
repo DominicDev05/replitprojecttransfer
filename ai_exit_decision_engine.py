@@ -173,11 +173,16 @@ class TechnicalContextAggregator:
         drawdown = abs(tracking_state.drawdown_from_peak_pct)
         
         if drawdown < 5:
-            return 'low'
+            regime = 'LOW'
         elif drawdown < 15:
-            return 'moderate' 
+            regime = 'NORMAL'
         else:
-            return 'high'
+            regime = 'HIGH'
+        
+        # Log volatility regime detection
+        logger.debug(f"📊 VOLATILITY REGIME: {regime} (drawdown from peak: {drawdown:.1f}%)")
+        
+        return regime
     
     def _detect_reversal_signals(self, token_data: Dict[str, Any], tracking_state) -> Dict[str, Any]:
         """Detect potential trend reversal signals"""
