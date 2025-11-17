@@ -1,0 +1,53 @@
+2025-11-15 05:55:58.63
+602a0941
+User
+2025-11-14 21:55:58,632 - buy_signal_ai - INFO - 📚 AI LEARNING: Bitcoin - 📉 Loss (Clear loss: -29.3%)
+2025-11-16 01:35:26.03
+cd830daf
+User
+2025-11-15 17:35:26,034 - buy_signal_ai - INFO - 📚 AI LEARNING: epstoon - 📉 Loss (Clear loss: -21.8%)
+
+2025-11-16 03:22:54.35
+15e7532e
+User
+2025-11-15 19:22:54,356 - buy_signal_ai - INFO - 📚 AI LEARNING: PUMP2 - 📉 Loss (Clear loss: -20.8%)
+2025-11-17 04:10:27.91
+97b9aa6b
+User
+2025-11-16 20:10:27,913 - buy_signal_ai - INFO - 📚 AI LEARNING: 41 - 📈 Profitable (Profitable but below target: 10.3% ROI (target is 60%+))
+2025-11-17 05:10:28.93
+7c1d3732
+User
+2025-11-16 21:10:28,939 - buy_signal_ai - INFO - 📚 AI LEARNING: UBP - 📉 Loss (Clear loss: -37.5%)
+2025-11-17 06:08:17.11
+8cbaecac
+User
+2025-11-16 22:08:17,110 - buy_signal_ai - INFO - 📚 AI LEARNING: 93 - 📉 Loss (Clear loss: -22.4%)
+2025-11-17 07:18:59.27
+136e4bce
+User
+2025-11-16 23:18:59,272 - buy_signal_ai - INFO - 📚 AI LEARNING: BUBBA - 📈 Profitable (Profitable but below target: 11.0% ROI (target is 60%+))
+2025-11-17 12:35:18.27
+1584f33f
+User
+2025-11-17 04:35:18,277 - buy_signal_ai - INFO - 📚 AI LEARNING: vexyl - 📉 Loss (Marginal outcome: -11.8% ROI (too small to learn from))
+2025-11-17 13:07:50.71
+1584f33f
+User
+2025-11-17 05:07:50,716 - buy_signal_ai - INFO - 📚 AI LEARNING: TRUMP3 - 📉 Loss (Clear loss: -84.6%)
+2025-11-17 14:09:57.11
+1584f33f
+User
+2025-11-17 06:09:57,116 - buy_signal_ai - INFO - 📚 AI LEARNING: Kubic - 📉 Loss (Clear loss: -21.1%)
+2025-11-17 15:37:33.80
+1584f33f
+User
+2025-11-17 07:37:33,802 - buy_signal_ai - INFO - 📚 AI LEARNING: Erebus - 📉 Loss (Marginal outcome: -11.4% ROI (too small to learn from))
+2025-11-17 16:01:23.31
+1584f33f
+User
+2025-11-17 08:01:23,310 - buy_signal_ai - INFO - 📚 AI LEARNING: Ghostbird - 📈 Profitable (Profitable but below target: 32.2% ROI (target is 60%+))
+2025-11-17 21:51:50.41
+7cfba990
+User
+2025-11-17 13:51:50,417 - buy_signal_ai - INFO - 📚 AI LEARNING: ERROR - 📈 Profitable (Successful (meets target): 60.7% ROI in 15min (Worst: 0.0%))

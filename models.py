@@ -177,12 +177,19 @@ class ExitSignal(db.Model):
     # Performance category
     outcome_category = db.Column(db.String(20))  # WIN, LOSS, BREAKEVEN
     
+    # 📚 Passive Learning Tracker - Post-Exit Performance
+    roi_7d_later = db.Column(db.Float)  # ROI 7 days after exit (for missed opportunity detection)
+    missed_roi_pct = db.Column(db.Float)  # Missed profit: roi_7d_later - exit_roi_pct (negative = sold too early)
+    exit_quality_score = db.Column(db.Float)  # 0-100 quality score: was this a good exit?
+    ai_learned_at = db.Column(db.DateTime)  # When passive tracker updated this (for tracking completion)
+    
     # Indexes for AI learning queries
     __table_args__ = (
         Index('idx_exit_type', 'exit_type'),
         Index('idx_exit_timestamp', 'exit_timestamp'),
         Index('idx_outcome_category', 'outcome_category'),
         Index('idx_entry_signal_type', 'entry_signal_type'),
+        Index('idx_ai_learned', 'ai_learned_at'),
     )
 
 class PositionContext(db.Model):
@@ -223,6 +230,23 @@ class PositionContext(db.Model):
     # Consensus Results
     consensus_state = db.Column(db.String(20), nullable=False, index=True)  # approved, rejected, error
     consensus_gap = db.Column(db.Float)  # abs(entry_conf - exit_conf)
+    
+    # 🌙 Moonshot Detection - AI Learning Data
+    moonshot_confidence = db.Column(db.Float)  # 0-100 confidence score
+    moonshot_classification = db.Column(db.String(20))  # MOONSHOT, HIGH_POTENTIAL, NORMAL
+    moonshot_reasoning = db.Column(db.Text)  # Why classified as moonshot
+    buyback_depth_score = db.Column(db.Float)  # 0-100 buyback wall strength
+    volume_acceleration_score = db.Column(db.Float)  # 0-100 volume momentum
+    holder_accumulation_score = db.Column(db.Float)  # 0-100 holder behavior
+    social_velocity_score = db.Column(db.Float)  # 0-100 social engagement trend
+    momentum_persistence_score = db.Column(db.Float)  # 0-100 recovery speed
+    
+    # 📊 Volatility Regime & Real-Time Tracking
+    volatility_regime = db.Column(db.String(20))  # HIGH, NORMAL, LOW
+    current_roi = db.Column(db.Float)  # Current ROI percentage
+    max_roi_pct = db.Column(db.Float)  # Maximum ROI achieved
+    dump_from_ath_pct = db.Column(db.Float)  # Drawdown from all-time high
+    time_in_trade_minutes = db.Column(db.Float)  # Minutes since entry
     
     # Status tracking
     is_active = db.Column(db.Boolean, default=True, index=True)  # Position still being monitored
@@ -592,6 +616,59 @@ class AIRejection(db.Model):
         # Prevent excessive duplicates: limit to 10 rejections per token per day
         # (allows re-evaluation but prevents unbounded growth)
         Index('idx_ai_rej_dedup', 'token_address', 'rejection_category', 'rejection_timestamp'),
+    )
+
+class ExitStrategyAILearning(db.Model):
+    """
+    AI Exit Strategy Learning System - Pattern storage for Smart Exit AI.
+    
+    Stores historical patterns learned from exits to improve future timing decisions.
+    Enables pattern matching: which chart setups + moonshot signals led to optimal exits.
+    """
+    __tablename__ = 'exit_strategy_ai_learning'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Pattern identification
+    pattern_hash = db.Column(db.String(64), unique=True, nullable=False, index=True)  # MD5 hash of pattern features
+    pattern_description = db.Column(db.Text, nullable=False)  # Human-readable description
+    
+    # Pattern features (what makes this pattern unique)
+    chart_pattern = db.Column(db.String(50))  # Candlestick pattern at exit
+    trend_direction = db.Column(db.String(20))  # bullish, bearish, neutral
+    rsi_range = db.Column(db.String(20))  # overbought, oversold, neutral
+    momentum_state = db.Column(db.String(20))  # increasing, decreasing, stable
+    volatility_regime = db.Column(db.String(20))  # HIGH, NORMAL, LOW
+    moonshot_classification = db.Column(db.String(20))  # MOONSHOT, HIGH_POTENTIAL, NORMAL
+    
+    # Performance metrics
+    win_rate = db.Column(db.Float)  # Percentage of profitable exits using this pattern
+    avg_roi = db.Column(db.Float)  # Average ROI achieved with this pattern
+    avg_missed_roi = db.Column(db.Float)  # Average missed ROI (for "sold too early" detection)
+    max_roi_achieved = db.Column(db.Float)  # Best ROI using this pattern
+    worst_roi = db.Column(db.Float)  # Worst ROI using this pattern
+    
+    # Learning statistics
+    sample_size = db.Column(db.Integer, default=1)  # Number of times this pattern was observed
+    confidence_score = db.Column(db.Float)  # AI confidence in this pattern (0-100)
+    
+    # Exit quality analysis
+    avg_exit_quality_score = db.Column(db.Float)  # Average quality score from passive tracker
+    sold_too_early_count = db.Column(db.Integer, default=0)  # How many times we exited too early
+    sold_at_peak_count = db.Column(db.Integer, default=0)  # How many times we exited at/near peak
+    
+    # Timestamps
+    first_observed = db.Column(db.DateTime, default=datetime.utcnow)
+    last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, index=True)
+    
+    # Indexes for pattern matching queries
+    __table_args__ = (
+        Index('idx_pattern_moonshot', 'moonshot_classification'),
+        Index('idx_pattern_volatility', 'volatility_regime'),
+        Index('idx_pattern_trend', 'trend_direction'),
+        Index('idx_pattern_win_rate', 'win_rate'),
+        Index('idx_pattern_confidence', 'confidence_score'),
+        Index('idx_last_updated', 'last_updated'),
     )
 
 class ProductionLog(db.Model):
