@@ -1229,18 +1229,27 @@ class AIExitDecisionEngine:
         dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
         time_since_ath = context.get('time_since_ath_minutes', 999)
         
+        # Get multi-timeframe analysis for gating moderate dumps
+        mtf_reversal = context.get('multi_timeframe_reversal', {})
+        timeframes_bearish = mtf_reversal.get('timeframes_bearish', 0)
+        
         if dump_from_ath_pct > 60:
-            # CRITICAL RUG TERRITORY: >60% dump = likely rug pull
+            # CRITICAL RUG TERRITORY: >60% dump = likely rug pull (immediate exit, no confirmation needed)
             score += 0.6
             logger.error(f"🚨 CRITICAL RUG DUMP: {dump_from_ath_pct:.1f}% dump from ATH - likely rug pull!")
         elif dump_from_ath_pct > 40 and time_since_ath < 10:
-            # SEVERE dump from recent ATH (>40% in <10 min) = serious concern
+            # SEVERE dump from recent ATH (>40% in <10 min) = serious concern (immediate exit)
             score += 0.35
             logger.warning(f"⚠️ SEVERE ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes")
         elif dump_from_ath_pct > 30 and time_since_ath < 5:
-            # MODERATE fast dump (>30% in <5 min) = caution
-            score += 0.20
-            logger.info(f"📉 Moderate ATH dump: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes")
+            # 🎯 FIX PANIC SELLS: MODERATE fast dump (>30% in <5 min) - REQUIRE multi-timeframe bearish confirmation
+            # This prevents partial exits during healthy uptrends with normal volatility
+            if timeframes_bearish >= 2:  # At least 2 timeframes must be bearish
+                score += 0.20
+                logger.info(f"📉 Moderate ATH dump: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes + {timeframes_bearish} bearish timeframes")
+            else:
+                # Normal volatility in uptrend - HOLD and let it recover
+                logger.info(f"✅ HEALTHY DIP: {dump_from_ath_pct:.1f}% dump but only {timeframes_bearish}/3 timeframes bearish - normal correction")
         elif dump_from_ath_pct <= 25:
             # NORMAL MEMECOIN VOLATILITY: -25% or less is standard volatility
             # Research: 30-50% intraday swings are common, don't panic!
@@ -1350,13 +1359,18 @@ class AIExitDecisionEngine:
                 score += 0.6
                 logger.error(f"🚨 RUG PULL DETECTED: {dump_from_ath_pct:.1f}% dump from ATH!")
             elif dump_from_ath_pct > 40:
-                # Severe dump (>40%) - exit NOW
+                # Severe dump (>40%) - exit NOW (immediate, no multi-timeframe check needed)
                 score += 0.5
                 logger.error(f"🚨 SEVERE ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes - FULL EXIT RECOMMENDED")
             elif dump_from_ath_pct > 25:
-                # Moderate ATH dump (25-40%) - caution but not panic
-                score += 0.25
-                logger.warning(f"⚠️ MODERATE ATH DUMP: {dump_from_ath_pct:.1f}% dump - monitoring closely")
+                # 🎯 FIX PANIC SELLS: Moderate ATH dump (25-40%) - REQUIRE multi-timeframe bearish confirmation
+                # This prevents selling healthy uptrends during normal memecoin volatility (e.g., Erebus, MORA)
+                if timeframes_bearish >= 2:  # At least 2 timeframes must be bearish
+                    score += 0.25
+                    logger.warning(f"⚠️ MODERATE ATH DUMP: {dump_from_ath_pct:.1f}% dump + {timeframes_bearish} bearish timeframes - caution warranted")
+                else:
+                    # Normal volatility in uptrend - HOLD and let it recover
+                    logger.info(f"✅ HEALTHY VOLATILITY: {dump_from_ath_pct:.1f}% dip but only {timeframes_bearish}/3 timeframes bearish - normal correction in uptrend")
             # else: <25% is NORMAL memecoin volatility, no exit penalty!
         
         # Market Correlation Analysis (Improvement #5)

@@ -65,7 +65,7 @@ class PassiveLearningState:
     
     # API failure tracking (prevent premature delisting)
     consecutive_api_failures: int = 0
-    max_consecutive_failures: int = 5  # Allow 5 failures before giving up
+    max_consecutive_failures: int = 35  # 🎯 FIX: Track for full 7 days even with API issues (35 failures = ~8.75 hours of retries)
     
     # Status
     status: LearningStatus = LearningStatus.ACTIVE

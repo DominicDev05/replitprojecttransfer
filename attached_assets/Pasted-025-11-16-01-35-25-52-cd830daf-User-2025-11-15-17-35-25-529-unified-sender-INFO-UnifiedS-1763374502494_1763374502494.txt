@@ -1,0 +1,105 @@
+025-11-16 01:35:25.52
+cd830daf
+User
+2025-11-15 17:35:25,529 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: joffrey epstoon at -21.8% (Loss protection - TP 1/3, dump from ATH: -21.8%, moderate reversal risk, high volatility regime. Current ROI: -21.8%)
+2025-11-16 03:22:53.84
+15e7532e
+User
+2025-11-15 19:22:53,842 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: Pump 2 at -20.8% (Loss protection - TP 1/3, moderate reversal risk, high volatility regime. Current ROI: -20.8%)
+
+2025-11-17 04:09:19.21
+97b9aa6b
+User
+2025-11-16 20:09:19,214 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: 41 - Take 45% profits: TP 2/3, dump from ATH: -18.6%, high volatility regime. Current ROI: +15.0% (TP #2/3)
+2025-11-17 04:10:21.72
+97b9aa6b
+User
+2025-11-16 20:10:21,722 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Take 45% profits: TP 3/3, dump from ATH: -21.9%, moderate reversal risk, high volatility regime. Current ROI: +10.3%...
+2025-11-17 04:10:27.89
+97b9aa6b
+User
+2025-11-16 20:10:27,891 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: 41 - Take 45% profits: TP 3/3, dump from ATH: -21.9%, moderate reversal risk, high volatility regime. Current ROI: +10.3% (TP #3/3)
+2025-11-17 06:08:16.53
+8cbaecac
+User
+2025-11-16 22:08:16,532 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: The Official 93 Coin at -22.4% (Loss protection - TP 1/3, dump from ATH: -22.4%, moderate reversal risk, high volatility regime. Current ROI: -22.4%)
+2025-11-17 07:16:38.84
+136e4bce
+User
+2025-11-16 23:16:38,841 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: BUBBA - Take 45% profits: TP 1/3, dump from ATH: -20.4%, moderate reversal risk, high volatility regime. Current ROI: +7.3% (TP #1/3)
+2025-11-17 07:17:49.40
+136e4bce
+User
+2025-11-16 23:17:49,408 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: BUBBA - Take 45% profits: TP 2/3, dump from ATH: -24.4%, moderate reversal risk, high volatility regime. Current ROI: +1.9% (TP #2/3)
+2025-11-17 07:18:59.25
+136e4bce
+User
+2025-11-16 23:18:59,252 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: BUBBA - Take 45% profits: TP 3/3, dump from ATH: -17.7%, high volatility regime. Current ROI: +11.0% (TP #3/3)
+2025-11-17 08:01:30.40
+136e4bce
+User
+2025-11-17 00:01:30,408 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: Loss protection - TP 1/3, dump from ATH: -20.8%, moderate reversal risk, high volatility regime. Cur...
+2025-11-17 08:01:32.98
+136e4bce
+User
+2025-11-17 00:01:32,981 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: World Record Comment at -9.3% (Loss protection - TP 1/3, dump from ATH: -20.8%, moderate reversal risk, high volatility regime. Current ROI: -9.3%)
+2025-11-17 11:46:41.35
+1584f33f
+User
+2025-11-17 03:46:41,356 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Justice for Mora at -8.3% ROI, reason: Loss protection - TP 1/3, dump from ATH: -20.4%, moderate reversal risk, high volatility regime. Current ROI: -8.3% (from_active_monitoring=True) - Signal type: SELL
+2025-11-17 11:46:41.36
+1584f33f
+User
+🔻 **Reason**: Loss protection - TP 1/3, dump from ATH: -20.4%, moderate reversal risk, high volatility regime. Current ROI: -8.3%
+2025-11-17 11:46:41.76
+1584f33f
+User
+{"timestamp": "2025-11-17T03:46:41.766342", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **Justice for Mora** (Mora)\n📊 **Final ROI**: -8.3% (0.9x)\n🔻 **Reason**: Loss protection - TP 1/3, dump from ATH: -20.4%, moderate reversal risk, high volatility regime. Current ", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1917, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1763351201, "text": "🚨 SELL SIGNAL 🚨\n\n📉 Justice for Mora (Mora)\n📊 Final ROI: -8.3% (0.9x)\n🔻 Reason: Loss protection - TP 1/3, dump from ATH: -20.4%, moderate reversal risk, high volatility regime. Current ROI: -8.3%\n⏱️ Monitored: 0.2 hours\n\n🔗 Contract: 89dMvMxgtRojv5MLt4mEraZeCoFDX2rsnPm74vTGpump\n📈 Final MC: $95K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 238, "length": 44, "type": "code"}]}}}
+2025-11-17 11:51:42.00
+1584f33f
+User
+2025-11-17 03:51:42,009 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: ˢᵃᵐᵉ ᵐᵒⁿᵏᵉ at -3.8% (Loss protection - TP 1/3, ⚠️ ATH DUMP: -31.7% from ATH (41%), moderate reversal risk, high volatility regime. Current ROI: -3.8%)
+2025-11-17 12:35:17.69
+1584f33f
+User
+2025-11-17 04:35:17,695 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: Vexyl at -11.8% (Loss protection - TP 1/3, dump from ATH: -22.9%, moderate reversal risk, high volatility regime. Current ROI: -11.8%)
+2025-11-17 14:09:56.54
+1584f33f
+User
+2025-11-17 06:09:56,544 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: Kubic Os at -21.1% (Loss protection - TP 1/3, ⚠️ ATH DUMP: -26.1% from ATH (7%), moderate reversal risk, high volatility regime. Current ROI: -21.1%)
+2025-11-17 15:37:30.69
+1584f33f
+User
+{"timestamp": "2025-11-17T07:37:30.692393", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **Erebus** (Erebus)\n📊 **Final ROI**: -11.4% (0.9x)\n🔻 **Reason**: Loss protection - TP 1/3, high volatility regime. Current ROI: -11.4%\n⏱️ **Monitored**: 0.5 hours\n\n🔗 **Contract*", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1927, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1763365050, "text": "🚨 SELL SIGNAL 🚨\n\n📉 Erebus (Erebus)\n📊 Final ROI: -11.4% (0.9x)\n🔻 Reason: Loss protection - TP 1/3, high volatility regime. Current ROI: -11.4%\n⏱️ Monitored: 0.5 hours\n\n🔗 Contract: DiTbx2dRkBM5phu3WtmRHZwzjCFhdnKWgSXaoN8opump\n📈 Final MC: $346K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 185, "length": 44, "type": "code"}]}}}
+2025-11-17 15:37:30.99
+1584f33f
+User
+2025-11-17 07:37:30,990 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: Loss protection - TP 1/3, high volatility regime. Current ROI: -11.4%...
+2025-11-17 15:37:33.28
+1584f33f
+User
+2025-11-17 07:37:33,281 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: Erebus at -11.4% (Loss protection - TP 1/3, high volatility regime. Current ROI: -11.4%)
+2025-11-17 16:00:05.71
+1584f33f
+User
+2025-11-17 08:00:05,714 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: AI Partial Exit (30%): Take 30% profits: TP 2/3, dump from ATH: -18.2%, high volatility regime. Curr...
+2025-11-17 16:00:10.71
+1584f33f
+User
+2025-11-17 08:00:10,716 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: Ghostbird - Take 30% profits: TP 2/3, dump from ATH: -18.2%, high volatility regime. Current ROI: +28.8% (TP #2/3)
+2025-11-17 16:01:23.28
+1584f33f
+User
+2025-11-17 08:01:23,287 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: Ghostbird - Take 40% profits: TP 3/3, dump from ATH: -16.0%, high volatility regime. Current ROI: +32.2% (TP #3/3)
+2025-11-17 16:41:21.36
+1584f33f
+User
+2025-11-17 08:41:21,359 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for The Official 69 Coin at -27.1% ROI, reason: Loss protection - TP 1/3, ⚠️ ATH DUMP: -27.1% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -27.1% (from_active_monitoring=True) - Signal type: SELL
+2025-11-17 16:41:21.48
+1584f33f
+User
+🔻 **Reason**: Loss protection - TP 1/3, ⚠️ ATH DUMP: -27.1% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -27.1%
+2025-11-17 16:41:21.92
+1584f33f
+User
+{"timestamp": "2025-11-17T08:41:21.922517", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **The Official 69 Coin** (69)\n📊 **Final ROI**: -27.1% (0.7x)\n🔻 **Reason**: Loss protection - TP 1/3, ⚠️ ATH DUMP: -27.1% from ATH (0%), moderate reversal risk, high volatility r", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1932, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1763368881, "text": "🚨 SELL SIGNAL 🚨\n\n📉 The Official 69 Coin (69)\n📊 Final ROI: -27.1% (0.7x)\n🔻 Reason: Loss protection - TP 1/3, ⚠️ ATH DUMP: -27.1% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -27.1%\n⏱️ Monitored: 0.2 hours\n\n🔗 Contract: 9ZzPY4D2idU48AeoaHYybwHxc7AWYLpDMF8JcJ6Fpump\n📈 Final MC: $74K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 254, "length": 44, "type": "code"}]}}}

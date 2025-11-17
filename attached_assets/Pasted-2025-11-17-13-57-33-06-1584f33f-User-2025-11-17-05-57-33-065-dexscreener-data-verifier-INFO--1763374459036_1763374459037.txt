@@ -1,0 +1,113 @@
+2025-11-17 13:57:33.06
+1584f33f
+User
+2025-11-17 05:57:33,065 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Justice for Mora (missing data)
+2025-11-17 13:57:33.06
+1584f33f
+User
+2025-11-17 05:57:33,065 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $362,879 for Justice for Mora (missing data)
+2025-11-17 13:57:33.06
+1584f33f
+User
+2025-11-17 05:57:33,065 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $12,236 for Justice for Mora (missing data)
+
+2025-11-17 13:57:35.66
+1584f33f
+User
+2025-11-17 05:57:35,665 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Justice for Mora (89dMvMxg...)
+2025-11-17 14:00:36.04
+1584f33f
+User
+2025-11-17 06:00:36,046 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Justice for Mora (dexId: pumpfun-amm)
+2025-11-17 14:00:36.04
+1584f33f
+User
+2025-11-17 06:00:36,048 - solana_tracker_discovery - INFO - ✅ Age validated: Justice for Mora (244.1 min old)
+2025-11-17 14:00:36.04
+1584f33f
+User
+2025-11-17 06:00:36,048 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Justice for Mora ($114916 MC)
+2025-11-17 14:00:40.69
+1584f33f
+User
+2025-11-17 06:00:40,697 - __main__ - INFO - ✅ Security verification PASSED for Justice for Mora (Risk score: 0/10)
+2025-11-17 14:00:41.55
+1584f33f
+User
+2025-11-17 06:00:41,557 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Justice for Mora (89dMvMxg...)
+2025-11-17 14:14:28.81
+1584f33f
+User
+2025-11-17 06:14:28,817 - passive_learning - INFO - 📊 Checking Mora (interval: 15min)
+2025-11-17 14:14:28.88
+1584f33f
+User
+2025-11-17 06:14:28,885 - passive_learning - WARNING - ⚠️ No data for Mora (failure 3/5)
+2025-11-17 14:14:28.88
+1584f33f
+User
+2025-11-17 06:14:28,885 - passive_learning - INFO - ⏳ Mora: Temporary API failure, will retry next hour
+2025-11-17 14:16:27.97
+1584f33f
+User
+2025-11-17 06:16:27,970 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Justice for Mora (dexId: pumpfun-amm)
+2025-11-17 14:16:27.97
+1584f33f
+User
+2025-11-17 06:16:27,973 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Justice for Mora ($108970 MC)
+2025-11-17 14:16:27.97
+1584f33f
+User
+2025-11-17 06:16:27,973 - solana_tracker_discovery - INFO - ✅ Age validated: Justice for Mora (260.0 min old)
+2025-11-17 14:16:28.02
+1584f33f
+User
+2025-11-17 06:16:28,028 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Justice for Mora - allowing processing
+2025-11-17 14:16:37.31
+1584f33f
+User
+2025-11-17 06:16:37,311 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Justice for Mora - retry system candidate
+2025-11-17 14:16:37.31
+1584f33f
+User
+2025-11-17 06:16:37,311 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Justice for Mora
+2025-11-17 14:16:37.31
+1584f33f
+User
+2025-11-17 06:16:37,314 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Justice for Mora - allowing processing
+2025-11-17 14:16:37.31
+1584f33f
+User
+2025-11-17 06:16:37,316 - __main__ - INFO - 🔍 Verifying data with DexScreener for Justice for Mora
+2025-11-17 14:16:37.31
+1584f33f
+User
+2025-11-17 06:16:37,316 - __main__ - INFO - 💾 Saved Justice for Mora (89dMvMxg...) to memory to prevent reprocessing
+2025-11-17 14:16:37.44
+1584f33f
+User
+2025-11-17 06:16:37,441 - __main__ - INFO - ✅ Data corrected by DexScreener for Justice for Mora
+2025-11-17 14:16:37.44
+1584f33f
+User
+2025-11-17 06:16:37,440 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Justice for Mora (missing data)
+2025-11-17 14:16:37.44
+1584f33f
+User
+2025-11-17 06:16:37,441 - __main__ - INFO - 📈 Analyzing chart trends for Justice for Mora
+2025-11-17 14:16:37.44
+1584f33f
+User
+2025-11-17 06:16:37,440 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $33,394 → $33,013 for Justice for Mora (using accurate on-chain data (was $33,394))
+2025-11-17 14:16:37.44
+1584f33f
+User
+2025-11-17 06:16:37,440 - dexscreener_data_verifier - INFO - ✅ Data corrected for Justice for Mora using DexScreener
+2025-11-17 14:16:37.44
+1584f33f
+User
+2025-11-17 06:16:37,440 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $3,056 for Justice for Mora (missing data)
+2025-11-17 14:16:37.44
+1584f33f
+User
+2025-11-17 06:16:37,440 - dexscreener_data_verifier - INFO - 🔧 Corre

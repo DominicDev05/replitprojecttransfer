@@ -154,6 +154,11 @@ class ExitSignal(db.Model):
     max_roi_pct = db.Column(db.Float)  # Maximum ROI achieved
     hours_held = db.Column(db.Float)  # Time from entry to exit
     
+    # 🆕 POST-EXIT PASSIVE LEARNING: Track what happened AFTER we exited
+    peak_mc_after_exit = db.Column(db.Float)  # Highest market cap reached after exit (for missed opportunity detection)
+    peak_roi_after_exit = db.Column(db.Float)  # Highest ROI if we had held (passive learning tracker)
+    missed_upside_pct = db.Column(db.Float)  # How much profit we missed by exiting (peak_roi - exit_roi)
+    
     # 🆕 POSITION TRACKING: Track what % of position was sold at each TP
     percent_to_exit = db.Column(db.Float)  # % of position sold (e.g., 40.0 = 40%)
     weighted_avg_roi = db.Column(db.Float)  # Weighted average ROI across all exits for this token

@@ -1,0 +1,113 @@
+2025-11-17 15:14:53.54
+1584f33f
+User
+2025-11-17 07:14:53,541 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+
+2025-11-17 15:15:54.07
+1584f33f
+User
+2025-11-17 07:15:54,079 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:16:59.69
+1584f33f
+User
+2025-11-17 07:16:59,696 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:18:12.99
+1584f33f
+User
+2025-11-17 07:18:12,989 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:19:32.57
+1584f33f
+User
+2025-11-17 07:19:32,575 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:20:34.94
+1584f33f
+User
+2025-11-17 07:20:34,947 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:22:45.81
+1584f33f
+User
+2025-11-17 07:22:45,809 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:25:40.28
+1584f33f
+User
+2025-11-17 07:25:40,281 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:27:34.39
+1584f33f
+User
+2025-11-17 07:27:34,397 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:33:46.19
+1584f33f
+User
+2025-11-17 07:33:46,198 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:41:34.61
+1584f33f
+User
+2025-11-17 07:41:34,618 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:46:10.98
+1584f33f
+User
+2025-11-17 07:46:10,988 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:49:26.88
+1584f33f
+User
+2025-11-17 07:49:26,884 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:51:31.81
+1584f33f
+User
+2025-11-17 07:51:31,814 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:52:35.19
+1584f33f
+User
+2025-11-17 07:52:35,192 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:53:40.07
+1584f33f
+User
+2025-11-17 07:53:40,070 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:54:42.48
+1584f33f
+User
+2025-11-17 07:54:42,480 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:55:46.01
+1584f33f
+User
+2025-11-17 07:55:46,016 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:56:50.57
+1584f33f
+User
+2025-11-17 07:56:50,577 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 15:57:54.97
+1584f33f
+User
+2025-11-17 07:57:54,973 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 16:26:18.09
+1584f33f
+User
+2025-11-17 08:26:18,090 - ai_exit_decision_engine - ERROR - ❌ Error determining AI mode: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 16:29:03.14
+1584f33f
+User
+2025-11-17 08:29:03,144 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 16:30:46.93
+1584f33f
+User
+2025-11-17 08:30:46,932 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 16:31:47.45
+1584f33f
+User
+2025-11-17 08:31:47,454 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 16:35:28.05
+1584f33f
+User
+2025-11-17 08:35:28,056 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 16:36:55.01
+1584f33f
+User
+2025-11-17 08:36:55,012 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 16:38:31.63
+1584f33f
+User
+2025-11-17 08:38:31,631 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist
+2025-11-17 16:40:17.74
+1584f33f
+User
+2025-11-17 08:40:17,749 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column exit_chart_patterns.market_state does not exist

@@ -1,0 +1,121 @@
+2025-11-17 15:38:49.63
+1584f33f
+User
+2025-11-17 07:38:49,634 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Erebus (dexId: pumpfun-amm)
+2025-11-17 15:38:50.85
+1584f33f
+User
+2025-11-17 07:38:50,855 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Erebus - retry system candidate
+2025-11-17 15:38:50.85
+1584f33f
+User
+2025-11-17 07:38:50,855 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Erebus
+2025-11-17 15:38:50.85
+1584f33f
+User
+2025-11-17 07:38:50,859 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Erebus - allowing processing
+2025-11-17 15:38:50.86
+1584f33f
+User
+2025-11-17 07:38:50,861 - __main__ - INFO - 💾 Saved Erebus (DiTbx2dR...) to memory to prevent reprocessing
+2025-11-17 15:38:50.86
+1584f33f
+User
+2025-11-17 07:38:50,861 - __main__ - INFO - 🔍 Verifying data with DexScreener for Erebus
+2025-11-17 15:38:50.89
+1584f33f
+User
+2025-11-17 07:38:50,899 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Erebus: MC=$368,058, Liquidity=$62,537 (Ratio: 5.9x)
+2025-11-17 15:38:50.90
+1584f33f
+User
+2025-11-17 07:38:50,900 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $965,911 for Erebus (missing data)
+2025-11-17 15:38:50.90
+1584f33f
+User
+2025-11-17 07:38:50,899 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Erebus (missing data)
+2025-11-17 15:38:50.90
+1584f33f
+User
+2025-11-17 07:38:50,899 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $62,287 → $62,537 for Erebus (using accurate on-chain data (was $62,287))
+2025-11-17 15:38:50.90
+1584f33f
+User
+2025-11-17 07:38:50,900 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $73,437 for Erebus (missing data)
+
+2025-11-17 15:38:50.90
+1584f33f
+User
+2025-11-17 07:38:50,900 - __main__ - INFO - 📈 Analyzing chart trends for Erebus
+2025-11-17 15:38:50.90
+1584f33f
+User
+2025-11-17 07:38:50,900 - __main__ - INFO - ✅ Data corrected by DexScreener for Erebus
+2025-11-17 15:38:50.90
+1584f33f
+User
+2025-11-17 07:38:50,900 - dexscreener_data_verifier - INFO - ✅ Data corrected for Erebus using DexScreener
+2025-11-17 16:14:30.54
+1584f33f
+User
+2025-11-17 08:14:30,548 - passive_learning - INFO - 📊 Checking Erebus (interval: 15min)
+2025-11-17 16:14:30.62
+1584f33f
+User
+2025-11-17 08:14:30,626 - passive_learning - INFO - ⏳ Erebus: Temporary API failure, will retry next hour
+2025-11-17 16:14:30.62
+1584f33f
+User
+2025-11-17 08:14:30,626 - passive_learning - WARNING - ⚠️ No data for Erebus (failure 1/5)
+2025-11-17 16:19:42.92
+1584f33f
+User
+2025-11-17 08:19:42,924 - passive_learning - INFO - 📂 Loaded learning state for Erebus
+2025-11-17 16:19:45.50
+1584f33f
+User
+2025-11-17 08:19:45,506 - passive_learning - INFO - 📂 Loaded learning state for Erebus
+2025-11-17 16:19:45.96
+1584f33f
+User
+2025-11-17 08:19:45,964 - passive_learning - INFO - 📊 Checking Erebus (interval: 15min)
+2025-11-17 16:19:46.04
+1584f33f
+User
+2025-11-17 08:19:46,046 - passive_learning - WARNING - ⚠️ No data for Erebus (failure 2/5)
+2025-11-17 16:19:46.04
+1584f33f
+User
+2025-11-17 08:19:46,046 - passive_learning - INFO - ⏳ Erebus: Temporary API failure, will retry next hour
+2025-11-17 16:29:24.22
+1584f33f
+User
+2025-11-17 08:29:24,224 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Erebus (dexId: pumpfun-amm)
+2025-11-17 16:29:24.22
+1584f33f
+User
+2025-11-17 08:29:24,227 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Erebus ($394364 MC)
+2025-11-17 16:29:24.22
+1584f33f
+User
+2025-11-17 08:29:24,227 - solana_tracker_discovery - INFO - ✅ Age validated: Erebus (166.6 min old)
+2025-11-17 16:29:26.66
+1584f33f
+User
+2025-11-17 08:29:26,664 - __main__ - INFO - ✅ Security verification PASSED for Erebus (Risk score: 0/10)
+2025-11-17 16:29:27.49
+1584f33f
+User
+2025-11-17 08:29:27,492 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Erebus (DiTbx2dR...)
+2025-11-17 17:19:46.35
+1584f33f
+User
+2025-11-17 09:19:46,354 - passive_learning - INFO - 📊 Checking Erebus (interval: 15min)
+2025-11-17 17:19:46.43
+1584f33f
+User
+2025-11-17 09:19:46,434 - passive_learning - WARNING - ⚠️ No data for Erebus (failure 3/5)
+2025-11-17 17:19:46.43
+1584f33f
+User
+2025-11-17 09:19:46,434 - passive_learning - INFO - ⏳ Erebus: Temporary API failure, will retry next hour

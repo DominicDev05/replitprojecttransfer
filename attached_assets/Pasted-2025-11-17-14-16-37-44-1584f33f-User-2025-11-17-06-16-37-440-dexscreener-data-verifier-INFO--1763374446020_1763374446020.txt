@@ -1,0 +1,105 @@
+2025-11-17 14:16:37.44
+1584f33f
+User
+2025-11-17 06:16:37,440 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Justice for Mora (missing data)
+
+2025-11-17 14:16:37.44
+1584f33f
+User
+2025-11-17 06:16:37,441 - __main__ - INFO - 📈 Analyzing chart trends for Justice for Mora
+2025-11-17 14:16:37.44
+1584f33f
+User
+2025-11-17 06:16:37,440 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $33,394 → $33,013 for Justice for Mora (using accurate on-chain data (was $33,394))
+2025-11-17 14:16:37.44
+1584f33f
+User
+2025-11-17 06:16:37,440 - dexscreener_data_verifier - INFO - ✅ Data corrected for Justice for Mora using DexScreener
+2025-11-17 14:16:37.44
+1584f33f
+User
+2025-11-17 06:16:37,440 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $3,056 for Justice for Mora (missing data)
+2025-11-17 14:16:37.44
+1584f33f
+User
+2025-11-17 06:16:37,440 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $371,406 for Justice for Mora (missing data)
+2025-11-17 14:16:37.44
+1584f33f
+User
+2025-11-17 06:16:37,440 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Justice for Mora: MC=$106,341, Liquidity=$33,013 (Ratio: 3.2x)
+2025-11-17 14:16:37.86
+1584f33f
+User
+2025-11-17 06:16:37,866 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Justice for Mora blocked - Massive 1h drop: -44.2%
+2025-11-17 15:14:29.18
+1584f33f
+User
+2025-11-17 07:14:29,187 - passive_learning - INFO - 📊 Checking Mora (interval: 15min)
+2025-11-17 15:14:29.28
+1584f33f
+User
+2025-11-17 07:14:29,287 - passive_learning - WARNING - ⚠️ No data for Mora (failure 4/5)
+2025-11-17 15:14:29.28
+1584f33f
+User
+2025-11-17 07:14:29,287 - passive_learning - INFO - ⏳ Mora: Temporary API failure, will retry next hour
+2025-11-17 15:26:03.72
+1584f33f
+User
+2025-11-17 07:26:03,724 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Justice for Mora (dexId: pumpfun-amm)
+2025-11-17 15:26:03.72
+1584f33f
+User
+2025-11-17 07:26:03,728 - solana_tracker_discovery - INFO - ✅ Age validated: Justice for Mora (329.6 min old)
+2025-11-17 15:26:03.72
+1584f33f
+User
+2025-11-17 07:26:03,728 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Justice for Mora ($100279 MC)
+2025-11-17 15:26:11.01
+1584f33f
+User
+2025-11-17 07:26:11,015 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Justice for Mora (89dMvMxg...)
+2025-11-17 15:29:11.28
+1584f33f
+User
+2025-11-17 07:29:11,281 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Justice for Mora (dexId: pumpfun-amm)
+2025-11-17 15:29:11.32
+1584f33f
+User
+2025-11-17 07:29:11,322 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Justice for Mora - allowing processing
+2025-11-17 15:29:11.32
+1584f33f
+User
+2025-11-17 07:29:11,323 - solana_tracker_discovery - INFO - RE-EVAL Token 3: Justice for Mora (Mora) - Age: 5.5h, Market Cap: $103,824, Liquidity: $32,734
+2025-11-17 15:29:15.80
+1584f33f
+User
+2025-11-17 07:29:15,803 - __main__ - INFO - ✅ Security verification PASSED for Justice for Mora (Risk score: 0/10)
+2025-11-17 15:29:16.64
+1584f33f
+User
+2025-11-17 07:29:16,643 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Justice for Mora (89dMvMxg...)
+2025-11-17 16:14:29.62
+1584f33f
+User
+2025-11-17 08:14:29,622 - passive_learning - INFO - 📊 Checking Mora (interval: 15min)
+2025-11-17 16:14:29.71
+1584f33f
+User
+2025-11-17 08:14:29,714 - passive_learning - WARNING - 🚫 Mora failed 5 checks - marking as delisted
+2025-11-17 16:14:29.71
+1584f33f
+User
+2025-11-17 08:14:29,714 - passive_learning - WARNING - ⚠️ No data for Mora (failure 5/5)
+2025-11-17 16:14:29.96
+1584f33f
+User
+2025-11-17 08:14:29,968 - exit_strategy_ai - INFO - 📚 Post-exit learning recorded: Mora - token_delisted
+2025-11-17 16:14:29.98
+1584f33f
+User
+2025-11-17 08:14:29,984 - buy_signal_ai - WARNING - ⚠️ No matching buy outcome found for post-exit learning: Mora
+2025-11-17 16:14:29.98
+1584f33f
+User
+2025-11-17 08:14:29,984 - passive_learning - INFO - ✅ Stopped tracking delisted token Mora - data saved for AI learning
