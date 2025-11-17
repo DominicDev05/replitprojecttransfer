@@ -403,6 +403,9 @@ class PassiveLearningTracker:
         # Save final state
         self._save_state(state)
         
+        # 💾 UPDATE DATABASE: Write learning results to exit_signals table
+        self._update_exit_signals_database(state, peak_roi_after_exit)
+        
         # Feed to BOTH Exit AI and Buy Signal AI for comprehensive learning
         self._feed_to_exit_ai(state)
         self._feed_to_buy_signal_ai(state)
@@ -412,6 +415,64 @@ class PassiveLearningTracker:
             del self.learning_states[state.address]
         
         logger.info(f"✅ Stopped learning from {state.symbol}: {state.stop_reason}")
+    
+    def _update_exit_signals_database(self, state: PassiveLearningState, peak_roi_after_exit: float):
+        """
+        Update exit_signals table with passive learning results
+        
+        This writes back the 7-day tracking data to enable AI learning from post-exit performance
+        """
+        try:
+            from models import app, db, ExitSignal
+            from datetime import datetime
+            
+            with app.app_context():
+                # Find exit_signals row(s) for this token
+                # Note: There might be multiple TP signals, update the latest one
+                exit_signal = ExitSignal.query.filter_by(
+                    token_address=state.address
+                ).order_by(ExitSignal.exit_timestamp.desc()).first()
+                
+                if exit_signal:
+                    # Calculate metrics
+                    missed_roi = peak_roi_after_exit - state.exit_roi_pct  # Negative = sold too early
+                    
+                    # Calculate exit quality score (0-100)
+                    if state.learning_outcome == "sold_perfectly":
+                        exit_quality = 100.0  # Perfect - avoided crash
+                    elif state.learning_outcome == "sold_at_good_time":
+                        exit_quality = 80.0  # Good timing
+                    elif state.learning_outcome == "could_have_held_longer":
+                        exit_quality = 60.0  # Decent but missed some upside
+                    elif state.learning_outcome == "sold_too_early":
+                        exit_quality = 30.0  # Poor - missed major gains
+                    else:
+                        exit_quality = 50.0  # Unknown
+                    
+                    # Update fields
+                    exit_signal.roi_7d_later = state.exit_roi_pct + peak_roi_after_exit  # Total ROI if held
+                    exit_signal.missed_roi_pct = missed_roi
+                    exit_signal.exit_quality_score = exit_quality
+                    exit_signal.ai_learned_at = datetime.utcnow()
+                    
+                    db.session.commit()
+                    
+                    logger.info(f"💾 Updated exit_signals for {state.symbol}:")
+                    logger.info(f"   ROI 7d later: {exit_signal.roi_7d_later:+.1f}%")
+                    logger.info(f"   Missed ROI: {missed_roi:+.1f}%")
+                    logger.info(f"   Exit quality: {exit_quality:.0f}/100")
+                    
+                    # Log prominent warning for missed opportunities
+                    if missed_roi > 20:
+                        logger.warning(f"⚠️ MISSED OPPORTUNITY: {state.symbol} pumped {missed_roi:+.1f}% after our exit!")
+                        logger.warning(f"   We exited at {state.exit_roi_pct:+.1f}%, could have had {exit_signal.roi_7d_later:+.1f}%")
+                    
+                else:
+                    logger.warning(f"⚠️ No exit_signals found for {state.symbol} - skipping database update")
+                    
+        except Exception as e:
+            logger.error(f"❌ Failed to update exit_signals database: {e}", exc_info=True)
+            # Don't raise - passive learning should continue even if DB update fails
     
     def _feed_to_exit_ai(self, state: PassiveLearningState):
         """Feed learning outcome to exit AI for improved future decisions"""

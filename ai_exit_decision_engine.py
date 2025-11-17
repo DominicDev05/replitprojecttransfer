@@ -493,6 +493,52 @@ class AIExitDecisionEngine:
                 context['moonshot_signals'] = {}
                 context['moonshot_reasoning'] = f'Detection failed: {e}'
             
+            # 💾 SAVE MOONSHOT & VOLATILITY DATA TO DATABASE
+            # Update position_contexts with real-time monitoring data for AI learning
+            try:
+                from models import app, db, PositionContext
+                
+                # Get individual moonshot signal scores from moonshot_signals dict
+                moonshot_signals = context.get('moonshot_signals', {})
+                
+                # Build update dict with all monitoring data
+                update_data = {
+                    'moonshot_confidence': context.get('moonshot_confidence', 0.0),
+                    'moonshot_classification': context.get('moonshot_classification', 'NORMAL'),
+                    'moonshot_reasoning': context.get('moonshot_reasoning', ''),
+                    'buyback_depth_score': moonshot_signals.get('buyback_depth', 0.0),
+                    'volume_acceleration_score': moonshot_signals.get('volume_acceleration', 0.0),
+                    'holder_accumulation_score': moonshot_signals.get('holder_accumulation', 0.0),
+                    'social_velocity_score': moonshot_signals.get('social_velocity', 0.0),
+                    'momentum_persistence_score': moonshot_signals.get('momentum_persistence', 0.0),
+                    'volatility_regime': context.get('volatility_regime', 'NORMAL'),
+                    'current_roi': context.get('current_roi', 0.0),
+                    'max_roi_pct': getattr(tracking_state, 'all_time_high_roi', context.get('current_roi', 0.0)),
+                    'dump_from_ath_pct': context.get('dump_from_ath_pct', 0.0),
+                    'time_in_trade_minutes': context.get('time_in_trade_hours', 0.0) * 60  # Convert hours to minutes
+                }
+                
+                with app.app_context():
+                    # Find position_contexts row for this token
+                    position_ctx = PositionContext.query.filter_by(
+                        token_address=token_data.get('address'),
+                        is_active=True
+                    ).first()
+                    
+                    if position_ctx:
+                        # Update all fields
+                        for field, value in update_data.items():
+                            setattr(position_ctx, field, value)
+                        
+                        db.session.commit()
+                        logger.debug(f"💾 Updated position_contexts with moonshot data: {context.get('moonshot_classification')} ({context.get('moonshot_confidence', 0):.0%})")
+                    else:
+                        logger.warning(f"⚠️ No active position_contexts found for {token_data.get('symbol')} - skipping moonshot data save")
+                        
+            except Exception as e:
+                logger.error(f"❌ Failed to save moonshot data to position_contexts: {e}")
+                # Continue execution - don't fail exit decision if DB update fails
+            
             # 🔄 BOOTSTRAP MODE: Disabled - Let Smart Exit AI handle all decisions
             # Bootstrap mode previously used fixed ROI thresholds (40%, 80%, 150%)
             # This was WRONG - it overrode the smart exit AI's dynamic chart-based decisions
