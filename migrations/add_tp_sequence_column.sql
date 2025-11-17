@@ -62,8 +62,7 @@ SELECT
     exit_timestamp,
     exit_roi_pct,
     tp_sequence,
-    exit_type,
-    exit_reason
+    exit_type
 FROM exit_signals
 WHERE token_symbol = 'ERROR'
 ORDER BY exit_timestamp ASC;
