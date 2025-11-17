@@ -444,47 +444,27 @@ class AIExitDecisionEngine:
             # Get technical context
             context = self.context_aggregator.get_technical_context(token_data, tracking_state)
             
-            # 🚀 MOONSHOT-AWARE HARD DRAWDOWN GUARD: Dynamic exit threshold based on peak ROI
-            # CORE MISSION: Don't exit 10x tokens on normal -30% consolidations!
-            # This is a FAILSAFE that runs BEFORE AI scoring to catch SEVERE drawdowns
+            # 🔥 HARD DRAWDOWN GUARD: Deterministic exit before score evaluation
+            # Prevents scoring system from being too "patient" with major losses
+            # This is a FAILSAFE that runs BEFORE AI scoring to catch severe drawdowns
             current_roi = context.get('current_roi', 0)
             ath_roi = tracking_state.all_time_high_roi if hasattr(tracking_state, 'all_time_high_roi') else current_roi
             drawdown_from_ath = ath_roi - current_roi if ath_roi > current_roi else 0
             
-            # 🎯 DYNAMIC DRAWDOWN THRESHOLD: Scale based on peak ROI achieved
-            # This ensures we don't exit 10x tokens on normal -30% consolidations!
-            if ath_roi >= 500:
-                # EXTREME MOONSHOT (5x+): Allow -40% drawdown before forced exit
-                drawdown_threshold = 40
-                regime_name = "EXTREME MOONSHOT (5x+)"
-            elif ath_roi >= 200:
-                # STRONG MOONSHOT (2x-5x): Allow -30% drawdown
-                drawdown_threshold = 30
-                regime_name = "STRONG MOONSHOT (2x-5x)"
-            elif ath_roi >= 100:
-                # MODERATE PUMP (1x-2x): Allow -25% drawdown
-                drawdown_threshold = 25
-                regime_name = "MODERATE PUMP (1x-2x)"
-            else:
-                # EARLY STAGE (<1x): Conservative -20% tolerance
-                drawdown_threshold = 20
-                regime_name = "EARLY STAGE (<1x)"
-            
-            logger.info(f"🚀 HARD DRAWDOWN GUARD: {regime_name} (ATH: {ath_roi:.1f}%) - Threshold: {drawdown_threshold}% (Current drawdown: {drawdown_from_ath:.1f}%)")
-            
-            # CRITICAL: If we've dropped beyond regime threshold, force immediate exit
-            if drawdown_from_ath > drawdown_threshold:
+            # CRITICAL: If we've dropped >20% from ATH, force immediate exit
+            # This overrides ALL AI scoring to prevent Pochita-style +37%→-4% disasters
+            if drawdown_from_ath > 20:
                 logger.error(f"🚨 HARD DRAWDOWN GUARD TRIGGERED!")
                 logger.error(f"🚨 ATH ROI: +{ath_roi:.1f}% → Current: +{current_roi:.1f}% = {drawdown_from_ath:.1f}% drawdown")
-                logger.error(f"🚨 OVERRIDE: Forcing immediate exit - drawdown exceeds {drawdown_threshold}% threshold for {regime_name}")
+                logger.error(f"🚨 OVERRIDE: Forcing immediate exit - drawdown exceeds 20% safety limit")
                 
                 return ExitDecision(
                     action_type='sell',
                     percent_to_exit=100.0,
-                    reasoning=f'🚨 HARD DRAWDOWN GUARD ({regime_name}): Dropped {drawdown_from_ath:.1f}% from ATH ROI (+{ath_roi:.1f}% → +{current_roi:.1f}%). Exceeds {drawdown_threshold}% safety limit - forcing immediate exit to protect capital.',
+                    reasoning=f'🚨 HARD DRAWDOWN GUARD: Dropped {drawdown_from_ath:.1f}% from ATH ROI (+{ath_roi:.1f}% → +{current_roi:.1f}%). Exceeds 20% safety limit - forcing immediate exit to protect capital.',
                     pattern_analysis=pattern_analysis,
                     confidence=1.0,
-                    technical_context={'drawdown_guard': True, 'ath_roi': ath_roi, 'current_roi': current_roi, 'drawdown': drawdown_from_ath, 'threshold': drawdown_threshold, 'regime': regime_name},
+                    technical_context={'drawdown_guard': True, 'ath_roi': ath_roi, 'current_roi': current_roi, 'drawdown': drawdown_from_ath},
                     risk_assessment={'risk_level': 'CRITICAL', 'drawdown_exceeded': True},
                     potential_upside=0.0,
                     decision_timestamp=time.time(),
@@ -1242,70 +1222,38 @@ class AIExitDecisionEngine:
             # Moderate confluence = take some profit
             score += 0.15
         
-        # 🚀 MOONSHOT AWARENESS: ATH Dump Detection with Scaled Tolerance
-        # CORE MISSION: Find 10x-100x performers! Don't exit early on moonshots!
-        # 
-        # Key insight: -15% dump from a 10x pump is HEALTHY consolidation
-        #              -15% dump from a 1.2x pump is concerning
-        # 
-        # Strategy: Scale dump tolerance based on peak ROI achieved
+        # ATH Dump Detection (MEMECOIN-AWARE: -20% to -50% is NORMAL volatility!)
+        # Research shows: 30-50% intraday swings are common, only 8% of coins survive 60 days
+        # Only panic on SEVERE dumps (>50%), not normal memecoin volatility
         is_dumping_from_ath = context.get('is_dumping_from_ath', False)
         dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
         time_since_ath = context.get('time_since_ath_minutes', 999)
-        ath_roi = context.get('ath_roi', current_roi)  # Peak ROI achieved
         
         # Get multi-timeframe analysis for gating moderate dumps
         mtf_reversal = context.get('multi_timeframe_reversal', {})
         timeframes_bearish = mtf_reversal.get('timeframes_bearish', 0)
         
-        # 🎯 DYNAMIC DUMP TOLERANCE: Scale based on peak ROI achieved
-        # This ensures we don't exit 10x tokens on normal -30% consolidations!
-        if ath_roi >= 500:
-            # EXTREME MOONSHOT (5x+): Allow -40% dumps - these have massive volatility
-            # Example: $ERROR did 10x, -40% dump still means 6x from entry!
-            severe_dump_threshold = 40
-            moderate_dump_threshold = 25
-            regime_name = "EXTREME MOONSHOT (5x+)"
-        elif ath_roi >= 200:
-            # STRONG MOONSHOT (2x-5x): Allow -30% dumps
-            severe_dump_threshold = 30
-            moderate_dump_threshold = 20
-            regime_name = "STRONG MOONSHOT (2x-5x)"
-        elif ath_roi >= 100:
-            # MODERATE PUMP (1x-2x): Allow -20% dumps
-            severe_dump_threshold = 25
-            moderate_dump_threshold = 15
-            regime_name = "MODERATE PUMP (1x-2x)"
-        else:
-            # EARLY STAGE (<1x): Conservative -15% tolerance
-            severe_dump_threshold = 20
-            moderate_dump_threshold = 12
-            regime_name = "EARLY STAGE (<1x)"
-        
-        logger.info(f"🚀 MOONSHOT REGIME: {regime_name} (ATH ROI: {ath_roi:.1f}%) - Severe: {severe_dump_threshold}%, Moderate: {moderate_dump_threshold}%")
-        
-        # Apply dump logic with scaled thresholds
         if dump_from_ath_pct > 60:
             # CRITICAL RUG TERRITORY: >60% dump = likely rug pull (immediate exit, no confirmation needed)
             score += 0.6
             logger.error(f"🚨 CRITICAL RUG DUMP: {dump_from_ath_pct:.1f}% dump from ATH - likely rug pull!")
-        elif dump_from_ath_pct > severe_dump_threshold and time_since_ath < 10:
-            # SEVERE dump from recent ATH = serious concern (immediate exit)
+        elif dump_from_ath_pct > 40 and time_since_ath < 10:
+            # SEVERE dump from recent ATH (>40% in <10 min) = serious concern (immediate exit)
             score += 0.35
-            logger.warning(f"⚠️ SEVERE ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes (threshold: {severe_dump_threshold}% for {regime_name})")
-        elif dump_from_ath_pct > moderate_dump_threshold and time_since_ath < 5:
-            # 🎯 FIX PANIC SELLS: MODERATE fast dump - REQUIRE multi-timeframe bearish confirmation
+            logger.warning(f"⚠️ SEVERE ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes")
+        elif dump_from_ath_pct > 30 and time_since_ath < 5:
+            # 🎯 FIX PANIC SELLS: MODERATE fast dump (>30% in <5 min) - REQUIRE multi-timeframe bearish confirmation
             # This prevents partial exits during healthy uptrends with normal volatility
             if timeframes_bearish >= 2:  # At least 2 timeframes must be bearish
                 score += 0.20
-                logger.info(f"📉 Moderate ATH dump: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes + {timeframes_bearish} bearish timeframes (threshold: {moderate_dump_threshold}%)")
+                logger.info(f"📉 Moderate ATH dump: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes + {timeframes_bearish} bearish timeframes")
             else:
                 # Normal volatility in uptrend - HOLD and let it recover
-                logger.info(f"✅ HEALTHY DIP ({regime_name}): {dump_from_ath_pct:.1f}% dump but only {timeframes_bearish}/3 timeframes bearish - normal correction for moonshot!")
-        else:
-            # NORMAL MEMECOIN VOLATILITY: Below threshold = standard volatility
-            # Research: 30-50% intraday swings are common on big pumps!
-            logger.info(f"✅ Normal {regime_name} volatility: {dump_from_ath_pct:.1f}% dip from ATH (below {moderate_dump_threshold}% threshold)")
+                logger.info(f"✅ HEALTHY DIP: {dump_from_ath_pct:.1f}% dump but only {timeframes_bearish}/3 timeframes bearish - normal correction")
+        elif dump_from_ath_pct <= 25:
+            # NORMAL MEMECOIN VOLATILITY: -25% or less is standard volatility
+            # Research: 30-50% intraday swings are common, don't panic!
+            logger.info(f"✅ Normal volatility: {dump_from_ath_pct:.1f}% dip from ATH (within normal -20% to -50% range)")
             # No score penalty - this is expected behavior
         
         # Market Correlation Analysis (Improvement #5)
@@ -1410,58 +1358,32 @@ class AIExitDecisionEngine:
         elif confluence_strength > 0.5:
             score += 0.2
         
-        # 🚀 MOONSHOT AWARENESS: Full Exit ATH Dump Detection with Scaled Tolerance
-        # CORE MISSION: Don't exit 10x tokens on normal consolidations!
+        # ATH Dump Detection (MEMECOIN-AWARE: -20% to -50% is NORMAL!)
+        # Only panic on REAL rugs (>60%) or severe dumps (>40%), not normal volatility
         is_dumping_from_ath = context.get('is_dumping_from_ath', False)
         dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
         time_since_ath = context.get('time_since_ath_minutes', 999)
-        ath_roi = context.get('ath_roi', current_roi)  # Peak ROI achieved
-        
-        # 🎯 DYNAMIC DUMP TOLERANCE: Scale based on peak ROI achieved
-        # Use the same moonshot regimes as partial exit logic for consistency
-        if ath_roi >= 500:
-            # EXTREME MOONSHOT (5x+): Allow -40% dumps before full exit
-            severe_dump_threshold = 40
-            moderate_dump_threshold = 25
-            regime_name = "EXTREME MOONSHOT (5x+)"
-        elif ath_roi >= 200:
-            # STRONG MOONSHOT (2x-5x): Allow -30% dumps
-            severe_dump_threshold = 30
-            moderate_dump_threshold = 20
-            regime_name = "STRONG MOONSHOT (2x-5x)"
-        elif ath_roi >= 100:
-            # MODERATE PUMP (1x-2x): Allow -20% dumps
-            severe_dump_threshold = 25
-            moderate_dump_threshold = 15
-            regime_name = "MODERATE PUMP (1x-2x)"
-        else:
-            # EARLY STAGE (<1x): Conservative -15% tolerance
-            severe_dump_threshold = 20
-            moderate_dump_threshold = 12
-            regime_name = "EARLY STAGE (<1x)"
-        
-        logger.info(f"🚀 FULL EXIT - MOONSHOT REGIME: {regime_name} (ATH ROI: {ath_roi:.1f}%) - Severe: {severe_dump_threshold}%, Moderate: {moderate_dump_threshold}%")
         
         if is_dumping_from_ath:
             # Rapid dump from ATH - STRONG full exit signal ONLY on severe dumps
             if dump_from_ath_pct > 60:
-                # RUG PULL territory (>60% dump) - always exit regardless of regime
+                # RUG PULL territory (>60% dump)
                 score += 0.6
                 logger.error(f"🚨 RUG PULL DETECTED: {dump_from_ath_pct:.1f}% dump from ATH!")
-            elif dump_from_ath_pct > severe_dump_threshold:
-                # Severe dump (exceeds threshold for this regime) - exit NOW
+            elif dump_from_ath_pct > 40:
+                # Severe dump (>40%) - exit NOW (immediate, no multi-timeframe check needed)
                 score += 0.5
-                logger.error(f"🚨 SEVERE ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes - FULL EXIT (threshold: {severe_dump_threshold}% for {regime_name})")
-            elif dump_from_ath_pct > moderate_dump_threshold:
-                # 🎯 FIX PANIC SELLS: Moderate ATH dump - REQUIRE multi-timeframe bearish confirmation
-                # This prevents selling healthy uptrends during normal memecoin volatility
+                logger.error(f"🚨 SEVERE ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes - FULL EXIT RECOMMENDED")
+            elif dump_from_ath_pct > 25:
+                # 🎯 FIX PANIC SELLS: Moderate ATH dump (25-40%) - REQUIRE multi-timeframe bearish confirmation
+                # This prevents selling healthy uptrends during normal memecoin volatility (e.g., Erebus, MORA)
                 if timeframes_bearish >= 2:  # At least 2 timeframes must be bearish
                     score += 0.25
-                    logger.warning(f"⚠️ MODERATE ATH DUMP: {dump_from_ath_pct:.1f}% dump + {timeframes_bearish} bearish timeframes (threshold: {moderate_dump_threshold}% for {regime_name})")
+                    logger.warning(f"⚠️ MODERATE ATH DUMP: {dump_from_ath_pct:.1f}% dump + {timeframes_bearish} bearish timeframes - caution warranted")
                 else:
                     # Normal volatility in uptrend - HOLD and let it recover
-                    logger.info(f"✅ HEALTHY DIP ({regime_name}): {dump_from_ath_pct:.1f}% dump but only {timeframes_bearish}/3 timeframes bearish - HOLDING moonshot!")
-            # else: Below moderate threshold = NORMAL memecoin volatility, no exit penalty!
+                    logger.info(f"✅ HEALTHY VOLATILITY: {dump_from_ath_pct:.1f}% dip but only {timeframes_bearish}/3 timeframes bearish - normal correction in uptrend")
+            # else: <25% is NORMAL memecoin volatility, no exit penalty!
         
         # Market Correlation Analysis (Improvement #5)
         market_corr = context.get('market_correlation', {})
