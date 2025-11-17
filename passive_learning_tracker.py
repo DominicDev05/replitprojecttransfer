@@ -77,7 +77,7 @@ class PassiveLearningState:
     # 🌙 MOONSHOT TRACKING: Learn from missed 10x-100x opportunities
     moonshot_confidence_at_exit: float = 0.0  # What was the moonshot confidence when we exited?
     moonshot_classification_at_exit: str = "UNKNOWN"  # Was this classified as a moonshot?
-    moonshot_signals_at_exit: Dict = None  # What signals did we see at exit?
+    moonshot_signals_at_exit: Optional[Dict] = None  # What signals did we see at exit?
     missed_moonshot: bool = False  # Did token do 10x+ after we exited?
     max_roi_after_exit: float = 0.0  # Maximum ROI achieved after exit (for learning)
     
