@@ -1,0 +1,101 @@
+2025-11-17 23:00:15.72
+7cfba990
+User
+2025-11-17 15:00:15,726 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: SOOCoin (dexId: pumpfun-amm)
+
+2025-11-17 23:00:15.72
+7cfba990
+User
+2025-11-17 15:00:15,729 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: SOOCoin ($114660 MC)
+2025-11-17 23:00:15.76
+7cfba990
+User
+2025-11-17 15:00:15,762 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for SOOCoin - allowing processing
+2025-11-17 23:00:20.14
+7cfba990
+User
+2025-11-17 15:00:20,144 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating SOOCoin - retry system candidate
+2025-11-17 23:00:20.14
+7cfba990
+User
+2025-11-17 15:00:20,144 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: SOOCoin
+2025-11-17 23:00:20.14
+7cfba990
+User
+2025-11-17 15:00:20,147 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for SOOCoin - allowing processing
+2025-11-17 23:00:20.14
+7cfba990
+User
+2025-11-17 15:00:20,149 - __main__ - INFO - 💾 Saved SOOCoin (3hsN7U97...) to memory to prevent reprocessing
+2025-11-17 23:00:20.14
+7cfba990
+User
+2025-11-17 15:00:20,149 - __main__ - INFO - 🔍 Verifying data with DexScreener for SOOCoin
+2025-11-17 23:00:20.24
+7cfba990
+User
+"url": "https://x.com/SOOCoinSOL/status/1990326997193556006?s=20",
+2025-11-17 23:00:20.24
+7cfba990
+User
+2025-11-17 15:00:20,249 - __main__ - INFO - 📈 Analyzing chart trends for SOOCoin
+2025-11-17 23:00:20.24
+7cfba990
+User
+2025-11-17 15:00:20,248 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for SOOCoin: MC=$113,416, Liquidity=$36,390 (Ratio: 3.1x)
+2025-11-17 23:00:20.24
+7cfba990
+User
+2025-11-17 15:00:20,249 - __main__ - INFO - ✅ Data corrected by DexScreener for SOOCoin
+2025-11-17 23:00:20.24
+7cfba990
+User
+2025-11-17 15:00:20,249 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $8,675 for SOOCoin (missing data)
+2025-11-17 23:00:20.24
+7cfba990
+User
+2025-11-17 15:00:20,249 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $36,568 → $36,390 for SOOCoin (using accurate on-chain data (was $36,568))
+2025-11-17 23:00:20.24
+7cfba990
+User
+2025-11-17 15:00:20,249 - dexscreener_data_verifier - INFO - ✅ Data corrected for SOOCoin using DexScreener
+2025-11-17 23:00:20.24
+7cfba990
+User
+2025-11-17 15:00:20,249 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for SOOCoin (missing data)
+2025-11-17 23:00:20.24
+7cfba990
+User
+2025-11-17 15:00:20,249 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $791,742 for SOOCoin (missing data)
+2025-11-17 23:00:20.70
+7cfba990
+User
+2025-11-17 15:00:20,703 - __main__ - INFO - 📊 CHART ANALYSIS: SOOCoin - bullish trend (score: 3, stage: growth)
+2025-11-17 23:00:20.70
+7cfba990
+User
+2025-11-17 15:00:20,703 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: SOOCoin - Vol/MC: 6.9x, Liquidity: 31.7%
+2025-11-17 23:00:20.70
+7cfba990
+User
+2025-11-17 15:00:20,703 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] SOOCoin (mature, 6.9h): Volume ratio 6.91x, threshold 45.0x, all checks passed
+2025-11-17 23:00:20.70
+7cfba990
+User
+2025-11-17 15:00:20,703 - __main__ - INFO - ⚡ EARLY DETECTION: SOOCoin age 6.9h - no minimum age restriction
+2025-11-17 23:00:20.70
+7cfba990
+User
+2025-11-17 15:00:20,705 - __main__ - INFO - 🔍 Real-time market validation for SOOCoin
+2025-11-17 23:03:23.68
+7cfba990
+User
+2025-11-17 15:03:23,685 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: SOOCoin (dexId: pumpfun-amm)
+2025-11-17 23:03:31.11
+7cfba990
+User
+2025-11-17 15:03:31,115 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating SOOCoin - retry system candidate
+2025-11-17 23:03:31.11
+7cfba990
+User
+2025-11-17 15:03:31,115 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: SOOCoin

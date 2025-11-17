@@ -1,0 +1,105 @@
+2025-11-17 23:03:31.11
+7cfba990
+User
+2025-11-17 15:03:31,117 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for SOOCoin - allowing processing
+2025-11-17 23:03:31.11
+7cfba990
+User
+2025-11-17 15:03:31,119 - __main__ - INFO - 🔍 Verifying data with DexScreener for SOOCoin
+
+2025-11-17 23:03:31.11
+7cfba990
+User
+2025-11-17 15:03:31,119 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $37,463 → $36,390 for SOOCoin (using accurate on-chain data (was $37,463))
+2025-11-17 23:03:31.11
+7cfba990
+User
+2025-11-17 15:03:31,119 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for SOOCoin (missing data)
+2025-11-17 23:03:31.11
+7cfba990
+User
+2025-11-17 15:03:31,119 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $8,675 for SOOCoin (missing data)
+2025-11-17 23:03:31.11
+7cfba990
+User
+2025-11-17 15:03:31,119 - __main__ - INFO - 💾 Saved SOOCoin (3hsN7U97...) to memory to prevent reprocessing
+2025-11-17 23:03:31.12
+7cfba990
+User
+2025-11-17 15:03:31,119 - dexscreener_data_verifier - INFO - ✅ Data corrected for SOOCoin using DexScreener
+2025-11-17 23:03:31.12
+7cfba990
+User
+2025-11-17 15:03:31,120 - __main__ - INFO - 📈 Analyzing chart trends for SOOCoin
+2025-11-17 23:03:31.12
+7cfba990
+User
+2025-11-17 15:03:31,120 - __main__ - INFO - ✅ Data corrected by DexScreener for SOOCoin
+2025-11-17 23:03:31.12
+7cfba990
+User
+2025-11-17 15:03:31,122 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: SOOCoin - Vol/MC: 6.6x, Liquidity: 30.4%
+2025-11-17 23:03:31.12
+7cfba990
+User
+2025-11-17 15:03:31,121 - __main__ - INFO - ⚡ EARLY DETECTION: SOOCoin age 6.9h - no minimum age restriction
+2025-11-17 23:03:31.12
+7cfba990
+User
+2025-11-17 15:03:31,122 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] SOOCoin (mature, 6.9h): Volume ratio 6.60x, threshold 45.0x, all checks passed
+2025-11-17 23:09:39.73
+7cfba990
+User
+2025-11-17 15:09:39,737 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: SOOCoin (dexId: pumpfun-amm)
+2025-11-17 23:09:51.67
+7cfba990
+User
+2025-11-17 15:09:51,672 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating SOOCoin - retry system candidate
+2025-11-17 23:09:51.67
+7cfba990
+User
+2025-11-17 15:09:51,673 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: SOOCoin
+2025-11-17 23:09:51.67
+7cfba990
+User
+2025-11-17 15:09:51,676 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for SOOCoin - allowing processing
+2025-11-17 23:09:51.67
+7cfba990
+User
+2025-11-17 15:09:51,677 - __main__ - INFO - 💾 Saved SOOCoin (3hsN7U97...) to memory to prevent reprocessing
+2025-11-17 23:09:51.67
+7cfba990
+User
+2025-11-17 15:09:51,677 - __main__ - INFO - 🔍 Verifying data with DexScreener for SOOCoin
+2025-11-17 23:09:51.76
+7cfba990
+User
+2025-11-17 15:09:51,768 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for SOOCoin: MC=$106,710, Liquidity=$35,131 (Ratio: 3.0x)
+2025-11-17 23:09:51.76
+7cfba990
+User
+2025-11-17 15:09:51,768 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $4,442 for SOOCoin (missing data)
+2025-11-17 23:09:51.76
+7cfba990
+User
+2025-11-17 15:09:51,769 - dexscreener_data_verifier - INFO - ✅ Data corrected for SOOCoin using DexScreener
+2025-11-17 23:09:51.76
+7cfba990
+User
+2025-11-17 15:09:51,769 - __main__ - INFO - 📈 Analyzing chart trends for SOOCoin
+2025-11-17 23:34:09.79
+7cfba990
+User
+2025-11-17 15:34:09,796 - passive_learning - INFO - 📊 Checking SOO (interval: 15min)
+2025-11-17 23:34:09.90
+7cfba990
+User
+2025-11-17 15:34:09,904 - passive_learning - WARNING - ⚠️ No data for SOO (failure 4/35)
+2025-11-17 23:34:09.90
+7cfba990
+User
+2025-11-17 15:34:09,904 - passive_learning - INFO - ⏳ SOO: Temporary API failure, will retry next hour
+2025-11-18 00:34:10.00
+7cfba990
+User
+2025-11-17 16:34:10,009 - passive_learning - INFO - 📊 Checking SOO (interval: 15min)
