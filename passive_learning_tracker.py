@@ -74,6 +74,13 @@ class PassiveLearningState:
     # AI learning outcome
     learning_outcome: Optional[str] = None  # "sold_too_early", "sold_perfectly", "held_too_long"
     
+    # 🌙 MOONSHOT TRACKING: Learn from missed 10x-100x opportunities
+    moonshot_confidence_at_exit: float = 0.0  # What was the moonshot confidence when we exited?
+    moonshot_classification_at_exit: str = "UNKNOWN"  # Was this classified as a moonshot?
+    moonshot_signals_at_exit: Dict = None  # What signals did we see at exit?
+    missed_moonshot: bool = False  # Did token do 10x+ after we exited?
+    max_roi_after_exit: float = 0.0  # Maximum ROI achieved after exit (for learning)
+    
     def to_dict(self) -> dict:
         """Convert to dictionary for JSON storage"""
         data = asdict(self)
@@ -131,6 +138,11 @@ class PassiveLearningTracker:
         address = state_data['address']
         
         # Create learning state
+        # 🌙 Extract moonshot data from state_data (if available from exit context)
+        moonshot_confidence = state_data.get('moonshot_confidence', 0.0)
+        moonshot_classification = state_data.get('moonshot_classification', 'UNKNOWN')
+        moonshot_signals = state_data.get('moonshot_signals', {})
+        
         learning_state = PassiveLearningState(
             address=address,
             symbol=state_data['symbol'],
@@ -145,7 +157,11 @@ class PassiveLearningTracker:
             entry_time=state_data.get('entry_time', time.time()),
             learning_start_time=time.time(),
             last_check_time=time.time(),
-            last_significant_movement_time=time.time()
+            last_significant_movement_time=time.time(),
+            # 🌙 Moonshot tracking for learning
+            moonshot_confidence_at_exit=moonshot_confidence,
+            moonshot_classification_at_exit=moonshot_classification,
+            moonshot_signals_at_exit=moonshot_signals
         )
         
         self.learning_states[address] = learning_state
@@ -306,6 +322,20 @@ class PassiveLearningTracker:
                 logger.warning(f"🚀 MISSED OPPORTUNITY: {state.symbol} pumped to +{peak_roi_pct:.1f}% (we exited at +{state.exit_roi_pct:.1f}%)")
                 logger.warning(f"   Missed Profit: +{missed_profit:.1f}% | Exit MC: ${state.exit_market_cap:,.0f} → Peak MC: ${state.current_market_cap:,.0f}")
                 logger.warning(f"   📝 This data will be used by AI to avoid early exits in future!")
+                
+                # 🌙 MOONSHOT MISSED OPPORTUNITY: Check if we missed a 10x+ move (moonshot territory)
+                if peak_roi_pct >= 1000:  # 10x+ from exit = we missed a moonshot!
+                    state.missed_moonshot = True
+                    state.max_roi_after_exit = peak_roi_pct
+                    logger.error(f"")
+                    logger.error(f"🌙🚨 CRITICAL MOONSHOT MISSED 🚨🌙")
+                    logger.error(f"   Token: {state.symbol}")
+                    logger.error(f"   We exited at: +{state.exit_roi_pct:.1f}% ROI")
+                    logger.error(f"   Token reached: +{peak_roi_pct:.1f}% ROI (10x+ move!)")
+                    logger.error(f"   Moonshot confidence at exit: {state.moonshot_confidence_at_exit:.0%}")
+                    logger.error(f"   Classification at exit: {state.moonshot_classification_at_exit}")
+                    logger.error(f"   🎓 AI LEARNING: This is EXACTLY the pattern we need to hold longer!")
+                    logger.error(f"")
         
         # Check for significant movement
         if abs(state.current_roi_vs_exit) >= self.significant_movement_pct:

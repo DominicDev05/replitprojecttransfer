@@ -475,7 +475,26 @@ class AIExitDecisionEngine:
             if pattern_analysis:
                 context['pattern_analysis'] = pattern_analysis
             
+            # 🌙 MOONSHOT DETECTION: Calculate moonshot confidence to identify 10x-100x potential
+            # This influences exit strategy: High confidence = wider TP ladder + require stronger exit signals
+            try:
+                from moonshot_detector import moonshot_detector
+                moonshot_result = moonshot_detector.calculate_moonshot_confidence(context, token_data)
+                context['moonshot_confidence'] = moonshot_result['confidence']
+                context['moonshot_classification'] = moonshot_result['classification']
+                context['moonshot_signals'] = moonshot_result['signals']
+                context['moonshot_reasoning'] = moonshot_result['reasoning']
+                logger.info(f"🌙 Moonshot detection successful: {moonshot_result['classification']} ({moonshot_result['confidence']:.0%})")
+            except Exception as e:
+                # Fallback: If moonshot detection fails, continue with NORMAL classification
+                logger.warning(f"⚠️ Moonshot detection failed: {e} - using NORMAL classification")
+                context['moonshot_confidence'] = 0.0
+                context['moonshot_classification'] = 'NORMAL'
+                context['moonshot_signals'] = {}
+                context['moonshot_reasoning'] = f'Detection failed: {e}'
+            
             # 🔄 BOOTSTRAP MODE: Use baseline ROI thresholds if insufficient historical data
+            # NOW MOONSHOT-AWARE: Widen TP ladder for high-confidence tokens
             if self.ai_mode == 'bootstrap':
                 threshold = self._get_bootstrap_exit_threshold(context)
                 if threshold is not None:
@@ -604,12 +623,30 @@ class AIExitDecisionEngine:
         time_in_trade = context.get('time_in_trade_hours', 0)
         dump_from_ath = context.get('dump_from_ath_pct', 0)
         
-        # Baseline ROI thresholds (per architect recommendation)
+        # 🌙 MOONSHOT-AWARE TP LADDER: Adjust thresholds based on moonshot confidence
+        moonshot_confidence = context.get('moonshot_confidence', 0.0)
+        moonshot_classification = context.get('moonshot_classification', 'UNKNOWN')
+        
+        # Get moonshot-adjusted TP ladder with fallback
+        try:
+            from moonshot_detector import moonshot_detector
+            tp1_roi, tp2_roi, tp3_roi = moonshot_detector.get_adjusted_tp_ladder(moonshot_confidence)
+        except Exception as e:
+            # Fallback to standard thresholds if moonshot detection fails
+            logger.warning(f"⚠️ Moonshot TP ladder adjustment failed: {e} - using standard thresholds")
+            tp1_roi, tp2_roi, tp3_roi = 40.0, 80.0, 150.0
+        
         BASELINE_THRESHOLDS = {
-            'tp1': 40,   # First partial at +40%
-            'tp2': 80,   # Second partial at +80%
-            'tp3': 120,  # Third partial at +120%
+            'tp1': tp1_roi,   # Moonshot-adjusted (40% normal, 100% moonshot)
+            'tp2': tp2_roi,   # Moonshot-adjusted (80% normal, 300% moonshot)
+            'tp3': tp3_roi,   # Moonshot-adjusted (150% normal, 800% moonshot)
         }
+        
+        if moonshot_classification in ['MOONSHOT', 'HIGH_POTENTIAL']:
+            logger.info(f"🌙 MOONSHOT MODE: Using wider TP ladder - TP1: {tp1_roi:.0f}%, TP2: {tp2_roi:.0f}%, TP3: {tp3_roi:.0f}%")
+            logger.info(f"   Classification: {moonshot_classification} ({moonshot_confidence:.0%} confidence)")
+        else:
+            logger.info(f"📊 NORMAL MODE: Standard TP ladder - TP1: {tp1_roi:.0f}%, TP2: {tp2_roi:.0f}%, TP3: {tp3_roi:.0f}%")
         
         # Time decay: reduce thresholds after extended holding
         time_decay_factor = 1.0
@@ -1291,6 +1328,21 @@ class AIExitDecisionEngine:
                 logger.info(f"📊 MODERATE VOLATILITY: {timeframes_bearish} bearish timeframe(s) - minor exit consideration")
             else:
                 logger.info(f"✅ NORMAL VOLATILITY: Moderate regime with {timeframes_bearish} bearish timeframes - healthy trading")
+        
+        # 🌙 MOONSHOT PROTECTION: Reduce exit urgency for high-confidence moonshot tokens
+        # This prevents exiting $ERROR-style tokens at 80% when they can do 10x (1000%)
+        moonshot_confidence = context.get('moonshot_confidence', 0.0)
+        moonshot_classification = context.get('moonshot_classification', 'UNKNOWN')
+        
+        if moonshot_classification == 'MOONSHOT':
+            # MOONSHOT: Dramatically reduce exit urgency (allow -50% dips as normal)
+            score -= 0.30  # Major reduction
+            logger.info(f"🌙 MOONSHOT PROTECTION: Reduced exit urgency by 30% (confidence: {moonshot_confidence:.0%})")
+            logger.info(f"   Reasoning: {context.get('moonshot_reasoning', 'N/A')}")
+        elif moonshot_classification == 'HIGH_POTENTIAL':
+            # HIGH_POTENTIAL: Moderate reduction in exit urgency
+            score -= 0.15  # Moderate reduction
+            logger.info(f"📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: {moonshot_confidence:.0%})")
         
         return max(0, min(1, score))
     
