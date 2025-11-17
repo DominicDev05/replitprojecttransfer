@@ -1574,7 +1574,7 @@ class TokenMonitoringManager:
             # Determine if monitoring continues after this take profit
             monitoring_continues = not will_stop_monitoring
             
-            telegram_success = await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+            telegram_success = await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result, tp_number=tp_number)
             
             # Log to production logger
             prod_log.telegram_signal(

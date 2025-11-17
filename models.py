@@ -162,6 +162,7 @@ class ExitSignal(db.Model):
     # 🆕 POSITION TRACKING: Track what % of position was sold at each TP
     percent_to_exit = db.Column(db.Float)  # % of position sold (e.g., 40.0 = 40%)
     weighted_avg_roi = db.Column(db.Float)  # Weighted average ROI across all exits for this token
+    tp_sequence = db.Column(db.Integer)  # TP position (1, 2, or 3) for partial exits - fixes Telegram display bug
     
     # AI exit decision context
     ai_exit_reasoning = db.Column(db.Text)  # Why AI decided to exit

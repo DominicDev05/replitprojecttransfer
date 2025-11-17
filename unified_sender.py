@@ -560,13 +560,15 @@ def _update_token_performance(token_address: str) -> None:
 def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: float, 
                              entry_signal_type: str = "UNKNOWN", hours_held: Optional[float] = None,
                              max_roi: Optional[float] = None, pattern_analysis: Optional[Dict] = None,
-                             ai_reasoning: Optional[str] = None, exit_score_result: Optional[Dict] = None) -> bool:
+                             ai_reasoning: Optional[str] = None, exit_score_result: Optional[Dict] = None,
+                             tp_sequence: Optional[int] = None) -> bool:
     """
     🔥 DATABASE PERSISTENCE: Record exit signal to PostgreSQL for AI learning.
     This data is critical for training the exit strategy AI.
     Now also saves exit chart patterns for pattern learning.
     
     🔥 FIX: Now uses retry wrapper to handle connection timeouts.
+    🎯 FIX TP NUMBERING BUG: Accepts tp_sequence (1, 2, or 3) to fix Telegram display bug
     """
     # CRITICAL BUG FIX: Write-time validation to prevent database corruption
     # Ensure exit_type is ALWAYS populated before database write
@@ -659,6 +661,7 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                     max_roi_pct=max_roi or roi_percent,
                     hours_held=hours_held,
                     percent_to_exit=percent_to_exit,  # 🔥 FIX: Now saving percent_to_exit!
+                    tp_sequence=tp_sequence,  # 🎯 FIX: Store TP position (1, 2, 3) for correct Telegram display
                     ai_exit_reasoning=ai_reasoning,
                     outcome_category=outcome
                 )
@@ -1364,13 +1367,17 @@ class TelegramSignalService:
             log_telegram_send(token_id, decision, False, message, error=str(e), conviction=conviction)
             return False
     
-    async def send_take_profit(self, token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None, exit_score_result: Optional[Dict[str, Any]] = None) -> bool:
-        """Send take-profit signal with ATOMIC PRE-SEND LOCKING to prevent race conditions"""
+    async def send_take_profit(self, token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None, exit_score_result: Optional[Dict[str, Any]] = None, tp_number: Optional[int] = None) -> bool:
+        """Send take-profit signal with ATOMIC PRE-SEND LOCKING to prevent race conditions
+        
+        Args:
+            tp_number: The TP sequence number (1, 2, or 3) - passed directly from token_monitoring_manager (RELIABLE)
+        """
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
-        logger.info(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
-        print(f"🚀 [TRACE] send_take_profit CALLED for {token_name} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
+        logger.info(f"🚀 [TRACE] send_take_profit CALLED for {token_name} TP#{tp_number} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
+        print(f"🚀 [TRACE] send_take_profit CALLED for {token_name} TP#{tp_number} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
         
         # 🔒 ATOMIC LOCKING: Acquire per-token lock to prevent concurrent sends
         token_lock = self._token_locks[token_address]
@@ -1419,44 +1426,15 @@ class TelegramSignalService:
                 else:
                     return f"{market_cap:.0f}"
             
-            # 🔥 FIX: Count actual TAKE_PROFIT signals for THIS monitoring session
-            # Uses exit_signals table which is reliable even without monitoring_session_id stored
-            tp_number = 1  # Default for first TP
-            try:
-                from models import app, db, ExitSignal, SignalHistory
-                monitoring_session_id = token_data.get('monitoring_session_id')
-                
-                with app.app_context():
-                    if monitoring_session_id:
-                        # SESSION-AWARE: Get entry timestamp for this session to filter exits
-                        signal_history = db.session.query(SignalHistory).filter_by(
-                            token_address=token_address,
-                            monitoring_session_id=monitoring_session_id
-                        ).first()
-                        
-                        if signal_history and signal_history.signal_timestamp:
-                            # Count TPs that occurred AFTER this session started
-                            tp_count = db.session.query(ExitSignal).filter(
-                                ExitSignal.token_address == token_address,
-                                ExitSignal.exit_type == 'TAKE_PROFIT',
-                                ExitSignal.exit_timestamp >= signal_history.signal_timestamp
-                            ).count()
-                            tp_number = tp_count + 1
-                            logger.info(f"📊 [TP_COUNT] {token_name}: Session {monitoring_session_id[:8]}, TPs={tp_count}, This is TP #{tp_number}")
-                        else:
-                            # Session ID exists but no signal history found - first TP
-                            logger.info(f"📊 [TP_COUNT] {token_name}: Session {monitoring_session_id[:8]}, No history found, defaulting to TP #1")
-                    else:
-                        # NO SESSION ID: Fallback to counting all TPs for this token
-                        tp_count = db.session.query(ExitSignal).filter(
-                            ExitSignal.token_address == token_address,
-                            ExitSignal.exit_type == 'TAKE_PROFIT'
-                        ).count()
-                        tp_number = tp_count + 1
-                        logger.info(f"📊 [TP_COUNT] {token_name}: No session ID, total TPs={tp_count}, This is TP #{tp_number}")
-            except Exception as e:
-                logger.warning(f"⚠️ [TP_COUNT] Could not query exit_signals: {e} - defaulting to TP #1")
+            # 🎯 FIX TP NUMBERING BUG: Use tp_number passed directly from token_monitoring_manager
+            # This is RELIABLE because it's calculated atomically before state increment
+            # Old logic (database query) was slow, unreliable, and caused race conditions
+            if tp_number is None:
+                # Fallback for backward compatibility (shouldn't happen with new code)
+                logger.warning(f"⚠️ [TP_NUMBERING] No tp_number passed for {token_name} - defaulting to TP #1")
                 tp_number = 1
+            else:
+                logger.info(f"✅ [TP_NUMBERING] Using passed tp_number={tp_number} for {token_name} (reliable)")
             
             # Format TP position as "1/3", "2/3", etc (max 3 TPs per token)
             tp_position = f"{tp_number}/3"
@@ -1506,8 +1484,8 @@ class TelegramSignalService:
                 entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
                 hours_held = token_data.get('hours_held', None)
                 max_roi = token_data.get('max_roi', roi_percent)
-                logger.error(f"🔍 [TRACE] Calling _record_exit_to_database(exit_type='TP_{level}', roi={roi_percent:.1f}%, hours={hours_held})")
-                db_write_success = _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result)
+                logger.error(f"🔍 [TRACE] Calling _record_exit_to_database(exit_type='TP_{level}', roi={roi_percent:.1f}%, hours={hours_held}, tp_sequence={tp_number})")
+                db_write_success = _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result, tp_sequence=tp_number)
                 logger.error(f"🔍 [TRACE] _record_exit_to_database returned: {db_write_success}")
                 
                 # 🔥 FIX: Update tp_count in SignalHistory for accurate TP numbering
@@ -1694,8 +1672,8 @@ class TelegramSignalService:
                 logger.error(f"🔍 [TRACE] About to call _record_exit_to_database for {token_name}")
                 entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
                 max_roi = token_data.get('max_roi', roi_percent)
-                logger.error(f"🔍 [TRACE] Calling _record_exit_to_database(exit_type='{signal_type}', roi={roi_percent:.1f}%, hours={monitoring_hours})")
-                db_write_success = _record_exit_to_database(token_data, signal_type, roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result)
+                logger.error(f"🔍 [TRACE] Calling _record_exit_to_database(exit_type='{signal_type}', roi={roi_percent:.1f}%, hours={monitoring_hours}, tp_sequence=None)")
+                db_write_success = _record_exit_to_database(token_data, signal_type, roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result, tp_sequence=None)
                 logger.error(f"🔍 [TRACE] _record_exit_to_database returned: {db_write_success}")
                 
                 # 🔥 CRITICAL: Check if database write failed (returns False on validation/retry failure)
