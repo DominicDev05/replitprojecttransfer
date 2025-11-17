@@ -1273,12 +1273,24 @@ class AIExitDecisionEngine:
         elif reversal_risk == 'moderate':
             score += 0.15
             
-        # Volatility increases partial exit appeal
+        # 🎯 FIX PANIC SELLS: Volatility regime now REQUIRES multi-timeframe bearish confirmation
+        # This prevents "high volatility regime" alone from triggering exits during healthy uptrends
         volatility = context.get('volatility_regime', 'low')
         if volatility == 'high':
-            score += 0.2
+            # High volatility detected - REQUIRE multi-timeframe bearish confirmation
+            if timeframes_bearish >= 2:  # At least 2 timeframes must be bearish
+                score += 0.2
+                logger.info(f"⚠️ HIGH VOLATILITY: Confirmed by {timeframes_bearish} bearish timeframes - adding exit urgency")
+            else:
+                # High volatility but healthy trend - normal memecoin behavior!
+                logger.info(f"✅ HEALTHY VOLATILITY: High volatility regime but only {timeframes_bearish}/3 timeframes bearish - normal memecoin swings")
         elif volatility == 'moderate':
-            score += 0.1
+            # Moderate volatility - only add penalty if at least 1 timeframe is bearish
+            if timeframes_bearish >= 1:
+                score += 0.1
+                logger.info(f"📊 MODERATE VOLATILITY: {timeframes_bearish} bearish timeframe(s) - minor exit consideration")
+            else:
+                logger.info(f"✅ NORMAL VOLATILITY: Moderate regime with {timeframes_bearish} bearish timeframes - healthy trading")
         
         return max(0, min(1, score))
     

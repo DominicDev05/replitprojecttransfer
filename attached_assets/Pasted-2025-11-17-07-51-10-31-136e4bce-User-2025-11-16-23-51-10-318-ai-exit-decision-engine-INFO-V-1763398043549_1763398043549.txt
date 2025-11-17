@@ -1,0 +1,69 @@
+2025-11-17 07:51:10.31
+136e4bce
+User
+2025-11-16 23:51:10,318 - ai_exit_decision_engine - INFO - Volatility Regime: low
+
+2025-11-17 07:57:10.48
+136e4bce
+User
+2025-11-16 23:57:10,483 - ai_exit_decision_engine - INFO - Volatility Regime: high
+2025-11-17 07:59:30.25
+136e4bce
+User
+2025-11-16 23:59:30,257 - ai_exit_decision_engine - INFO - Volatility Regime: low
+2025-11-17 08:01:45.46
+136e4bce
+User
+2025-11-17 00:01:45,461 - ai_exit_decision_engine - INFO - Volatility Regime: moderate
+2025-11-17 08:03:50.98
+136e4bce
+User
+2025-11-17 00:03:50,988 - ai_exit_decision_engine - INFO - Volatility Regime: moderate
+2025-11-17 08:07:06.26
+136e4bce
+User
+2025-11-17 00:07:06,263 - ai_exit_decision_engine - INFO - Volatility Regime: moderate
+2025-11-17 11:42:40.52
+1584f33f
+User
+2025-11-17 03:42:40,526 - ai_exit_decision_engine - INFO - Volatility Regime: moderate
+2025-11-17 11:44:50.53
+1584f33f
+User
+2025-11-17 03:44:50,533 - ai_exit_decision_engine - INFO - Volatility Regime: moderate
+2025-11-17 13:04:41.02
+1584f33f
+User
+2025-11-17 05:04:41,024 - ai_exit_decision_engine - INFO - Volatility Regime: low
+2025-11-17 13:05:41.51
+1584f33f
+User
+2025-11-17 05:05:41,515 - ai_exit_decision_engine - INFO - Volatility Regime: low
+2025-11-17 14:08:25.69
+1584f33f
+User
+2025-11-17 06:08:25,696 - ai_exit_decision_engine - INFO - Volatility Regime: low
+2025-11-17 15:22:45.81
+1584f33f
+User
+2025-11-17 07:22:45,811 - ai_exit_decision_engine - INFO - Volatility Regime: moderate
+2025-11-17 15:33:46.20
+1584f33f
+User
+2025-11-17 07:33:46,200 - ai_exit_decision_engine - INFO - Volatility Regime: low
+2025-11-17 15:56:50.57
+1584f33f
+User
+2025-11-17 07:56:50,579 - ai_exit_decision_engine - INFO - Volatility Regime: low
+2025-11-17 19:41:25.33
+7cfba990
+User
+2025-11-17 11:41:25,331 - ai_exit_decision_engine - INFO - Volatility Regime: moderate
+2025-11-17 21:40:50.32
+7cfba990
+User
+2025-11-17 13:40:50,329 - ai_exit_decision_engine - INFO - Volatility Regime: low
+2025-11-17 21:43:00.10
+7cfba990
+User
+2025-11-17 13:43:00,102 - ai_exit_decision_engine - INFO - Volatility Regime: low

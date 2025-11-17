@@ -1,0 +1,149 @@
+2025-11-17 07:12:17.74
+136e4bce
+User
+2025-11-16 23:12:17,748 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 07:13:21.20
+136e4bce
+User
+2025-11-16 23:13:21,200 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 07:51:10.31
+136e4bce
+User
+2025-11-16 23:51:10,316 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+
+2025-11-17 07:56:08.93
+136e4bce
+User
+2025-11-16 23:56:08,931 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 07:57:10.48
+136e4bce
+User
+2025-11-16 23:57:10,482 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 07:59:30.25
+136e4bce
+User
+2025-11-16 23:59:30,256 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 08:00:24.80
+136e4bce
+User
+2025-11-17 00:00:24,804 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 08:00:42.95
+136e4bce
+User
+2025-11-17 00:00:42,954 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 08:01:45.46
+136e4bce
+User
+2025-11-17 00:01:45,460 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 08:03:50.98
+136e4bce
+User
+2025-11-17 00:03:50,986 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 08:04:58.77
+136e4bce
+User
+2025-11-17 00:04:58,771 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 08:09:46.02
+136e4bce
+User
+2025-11-17 00:09:46,022 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 08:11:30.69
+136e4bce
+User
+2025-11-17 00:11:30,698 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 11:38:22.13
+1584f33f
+User
+2025-11-17 03:38:22,130 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 11:41:32.72
+1584f33f
+User
+2025-11-17 03:41:32,723 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 11:42:40.52
+1584f33f
+User
+2025-11-17 03:42:40,525 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 11:44:07.85
+1584f33f
+User
+2025-11-17 03:44:07,855 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 11:44:50.53
+1584f33f
+User
+2025-11-17 03:44:50,532 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 11:46:39.92
+1584f33f
+User
+2025-11-17 03:46:39,929 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 11:46:53.30
+1584f33f
+User
+2025-11-17 03:46:53,304 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 11:48:26.10
+1584f33f
+User
+2025-11-17 03:48:26,101 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 12:26:18.61
+1584f33f
+User
+2025-11-17 04:26:18,611 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 12:33:51.95
+1584f33f
+User
+2025-11-17 04:33:51,957 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 13:01:30.84
+1584f33f
+User
+2025-11-17 05:01:30,844 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 13:02:57.05
+1584f33f
+User
+2025-11-17 05:02:57,058 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 13:04:41.02
+1584f33f
+User
+2025-11-17 05:04:41,022 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 13:05:41.51
+1584f33f
+User
+2025-11-17 05:05:41,514 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 14:08:25.69
+1584f33f
+User
+2025-11-17 06:08:25,695 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 15:10:31.74
+1584f33f
+User
+2025-11-17 07:10:31,743 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 15:16:59.69
+1584f33f
+User
+2025-11-17 07:16:59,697 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 15:19:32.57
+1584f33f
+User
+2025-11-17 07:19:32,576 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 15:22:45.81
+1584f33f
+User
+2025-11-17 07:22:45,811 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 15:33:46.20
+1584f33f
+User
+2025-11-17 07:33:46,199 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 15:40:14.24
+1584f33f
+User
+2025-11-17 07:40:14,247 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 15:43:01.60
+1584f33f
+User
+2025-11-17 07:43:01,607 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 15:46:10.98
+1584f33f
+User
+2025-11-17 07:46:10,989 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-11-17 15:50:29.42
+1584f33f
+User
+2025-11-17 07:50:29,419 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:

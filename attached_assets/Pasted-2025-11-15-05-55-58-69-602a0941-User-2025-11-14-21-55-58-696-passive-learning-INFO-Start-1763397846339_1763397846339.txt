@@ -1,0 +1,65 @@
+2025-11-15 05:55:58.69
+602a0941
+User
+2025-11-14 21:55:58,696 - passive_learning - INFO - 🎓 Started passive learning for Bitcoin
+
+2025-11-16 01:35:26.09
+cd830daf
+User
+2025-11-15 17:35:26,095 - passive_learning - INFO - 🎓 Started passive learning for epstoon
+2025-11-16 03:22:54.40
+15e7532e
+User
+2025-11-15 19:22:54,400 - passive_learning - INFO - 🎓 Started passive learning for PUMP2
+2025-11-17 04:10:28.01
+97b9aa6b
+User
+2025-11-16 20:10:28,011 - passive_learning - INFO - 🎓 Started passive learning for 41
+2025-11-17 05:10:28.98
+7c1d3732
+User
+2025-11-16 21:10:28,984 - passive_learning - INFO - 🎓 Started passive learning for UBP
+2025-11-17 05:45:08.89
+7c1d3732
+User
+2025-11-16 21:45:08,897 - passive_learning - INFO - 🎓 Started passive learning for KB
+2025-11-17 06:08:17.17
+8cbaecac
+User
+2025-11-16 22:08:17,174 - passive_learning - INFO - 🎓 Started passive learning for 93
+2025-11-17 07:18:59.33
+136e4bce
+User
+2025-11-16 23:18:59,332 - passive_learning - INFO - 🎓 Started passive learning for BUBBA
+2025-11-17 08:01:33.61
+136e4bce
+User
+2025-11-17 00:01:33,616 - passive_learning - INFO - 🎓 Started passive learning for COMMENT
+2025-11-17 11:51:42.60
+1584f33f
+User
+2025-11-17 03:51:42,606 - passive_learning - INFO - 🎓 Started passive learning for ᵐⁿᵏ
+2025-11-17 12:35:18.29
+1584f33f
+User
+2025-11-17 04:35:18,294 - passive_learning - INFO - 🎓 Started passive learning for vexyl
+2025-11-17 14:09:57.13
+1584f33f
+User
+2025-11-17 06:09:57,139 - passive_learning - INFO - 🎓 Started passive learning for Kubic
+2025-11-17 15:37:33.82
+1584f33f
+User
+2025-11-17 07:37:33,826 - passive_learning - INFO - 🎓 Started passive learning for Erebus
+2025-11-17 16:01:23.33
+1584f33f
+User
+2025-11-17 08:01:23,329 - passive_learning - INFO - 🎓 Started passive learning for Ghostbird
+2025-11-17 19:48:15.44
+7cfba990
+User
+2025-11-17 11:48:15,444 - passive_learning - INFO - 🎓 Started passive learning for SOO
+2025-11-17 21:51:50.44
+7cfba990
+User
+2025-11-17 13:51:50,440 - passive_learning - INFO - 🎓 Started passive learning for ERROR

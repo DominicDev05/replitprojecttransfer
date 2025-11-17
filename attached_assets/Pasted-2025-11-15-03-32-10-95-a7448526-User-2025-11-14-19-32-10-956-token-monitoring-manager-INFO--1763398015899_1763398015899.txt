@@ -1,0 +1,49 @@
+2025-11-15 03:32:10.95
+a7448526
+User
+2025-11-14 19:32:10,956 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for zOS at -33.1%, reason: Loss protection - TP 1/3, ⚠️ ATH DUMP: -33.1% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -33.1%, percent_to_exit=100.0%
+2025-11-15 03:32:15.88
+a7448526
+User
+2025-11-14 19:32:15,881 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: zOS at -33.1% (Loss protection - TP 1/3, ⚠️ ATH DUMP: -33.1% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -33.1%)
+2025-11-15 05:55:54.22
+602a0941
+User
+2025-11-14 21:55:54,221 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Bitcoin at -29.3% ROI, reason: Loss protection - TP 1/3, ⚠️ ATH DUMP: -29.3% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -29.3% (from_active_monitoring=True) - Signal type: SELL
+2025-11-15 05:55:54.24
+602a0941
+User
+🔻 **Reason**: Loss protection - TP 1/3, ⚠️ ATH DUMP: -29.3% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -29.3%
+2025-11-15 05:55:54.71
+602a0941
+User
+{"timestamp": "2025-11-14T21:55:54.711963", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **Bitcoin** (Bitcoin)\n📊 **Final ROI**: -29.3% (0.7x)\n🔻 **Reason**: Loss protection - TP 1/3, ⚠️ ATH DUMP: -29.3% from ATH (0%), moderate reversal risk, high volatility regime. C", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1889, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1763157354, "text": "🚨 SELL SIGNAL 🚨\n\n📉 Bitcoin (Bitcoin)\n📊 Final ROI: -29.3% (0.7x)\n🔻 Reason: Loss protection - TP 1/3, ⚠️ ATH DUMP: -29.3% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -29.3%\n⏱️ Monitored: 0.2 hours\n\n🔗 Contract: 22CNpFDsrCCXAjVGwcs2qfzcn8qUn4fziHEiP66dpump\n📈 Final MC: $72K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 246, "length": 44, "type": "code"}]}}}
+2025-11-15 05:55:58.01
+602a0941
+User
+2025-11-14 21:55:58,015 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: Bitcoin at -29.3% (Loss protection - TP 1/3, ⚠️ ATH DUMP: -29.3% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -29.3%)
+2025-11-16 01:35:21.29
+cd830daf
+User
+2025-11-15 17:35:21,291 - ai_exit_decision_engine - INFO - 🧠 AI Decision: partial - Take 50% profits: TP 1/3, dump from ATH: -21.8%, moderate reversal risk, high volatility regime. Current ROI: -21.8%
+2025-11-16 01:35:25.52
+cd830daf
+User
+2025-11-15 17:35:25,529 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: joffrey epstoon at -21.8% (Loss protection - TP 1/3, dump from ATH: -21.8%, moderate reversal risk, high volatility regime. Current ROI: -21.8%)
+
+2025-11-16 03:22:53.84
+15e7532e
+User
+2025-11-15 19:22:53,842 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: Pump 2 at -20.8% (Loss protection - TP 1/3, moderate reversal risk, high volatility regime. Current ROI: -20.8%)
+2025-11-17 04:09:19.21
+97b9aa6b
+User
+2025-11-16 20:09:19,214 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: 41 - Take 45% profits: TP 2/3, dump from ATH: -18.6%, high volatility regime. Current ROI: +15.0% (TP #2/3)
+2025-11-17 04:10:21.72
+97b9aa6b
+User
+2025-11-16 20:10:21,722 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Take 45% profits: TP 3/3, dump from ATH: -21.9%, moderate reversal risk, high volatility regime. Current ROI: +10.3%...
+2025-11-17 04:10:27.89
+97b9aa6b
+User
+2025-11-16 20:10:27,891 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: 41 - Take 45% profits: TP 3/3, dump from ATH: -21.9%, moderate reversal risk, high volatility regime. Current ROI: +10.3% (TP #3/3)

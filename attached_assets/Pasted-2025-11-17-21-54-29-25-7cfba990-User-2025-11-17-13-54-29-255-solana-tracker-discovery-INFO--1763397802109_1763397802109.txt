@@ -1,0 +1,101 @@
+2025-11-17 21:54:29.25
+7cfba990
+User
+2025-11-17 13:54:29,255 - solana_tracker_discovery - INFO - ✅ Age validated: SOOCoin (345.8 min old)
+2025-11-17 21:54:46.82
+7cfba990
+User
+"url": "https://x.com/SOOCoinSOL/status/1990326997193556006?s=20",
+
+2025-11-17 21:54:46.82
+7cfba990
+User
+2025-11-17 13:54:46,829 - dexscreener_data_verifier - INFO - ✅ Data corrected for SOOCoin using DexScreener
+2025-11-17 21:54:46.82
+7cfba990
+User
+2025-11-17 13:54:46,829 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $33,995 → $35,537 for SOOCoin (using accurate on-chain data (was $33,995))
+2025-11-17 21:54:46.82
+7cfba990
+User
+2025-11-17 13:54:46,829 - __main__ - INFO - ✅ Data corrected by DexScreener for SOOCoin
+2025-11-17 21:54:46.82
+7cfba990
+User
+2025-11-17 13:54:46,828 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for SOOCoin: MC=$111,272, Liquidity=$35,537 (Ratio: 3.1x)
+2025-11-17 21:54:46.82
+7cfba990
+User
+2025-11-17 13:54:46,829 - __main__ - INFO - 📈 Analyzing chart trends for SOOCoin
+2025-11-17 21:54:46.82
+7cfba990
+User
+2025-11-17 13:54:46,829 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $707,878 for SOOCoin (missing data)
+2025-11-17 21:54:46.82
+7cfba990
+User
+2025-11-17 13:54:46,829 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for SOOCoin (missing data)
+2025-11-17 21:54:46.82
+7cfba990
+User
+2025-11-17 13:54:46,829 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $5,153 for SOOCoin (missing data)
+2025-11-17 21:54:47.26
+7cfba990
+User
+2025-11-17 13:54:47,269 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: SOOCoin blocked - Massive 1h drop: -59.9%
+2025-11-17 21:57:47.68
+7cfba990
+User
+2025-11-17 13:57:47,688 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: SOOCoin (dexId: pumpfun-amm)
+2025-11-17 21:57:47.69
+7cfba990
+User
+2025-11-17 13:57:47,692 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: SOOCoin ($105988 MC)
+2025-11-17 21:57:47.69
+7cfba990
+User
+2025-11-17 13:57:47,692 - solana_tracker_discovery - INFO - ✅ Age validated: SOOCoin (349.1 min old)
+2025-11-17 21:57:47.73
+7cfba990
+User
+2025-11-17 13:57:47,734 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for SOOCoin - allowing processing
+2025-11-17 22:00:54.83
+7cfba990
+User
+2025-11-17 14:00:54,839 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: SOOCoin (dexId: pumpfun-amm)
+2025-11-17 22:34:09.60
+7cfba990
+User
+2025-11-17 14:34:09,602 - passive_learning - INFO - 📊 Checking SOO (interval: 15min)
+2025-11-17 22:34:09.69
+7cfba990
+User
+2025-11-17 14:34:09,696 - passive_learning - INFO - ⏳ SOO: Temporary API failure, will retry next hour
+2025-11-17 22:34:09.69
+7cfba990
+User
+2025-11-17 14:34:09,696 - passive_learning - WARNING - ⚠️ No data for SOO (failure 3/35)
+2025-11-17 22:47:37.85
+7cfba990
+User
+2025-11-17 14:47:37,849 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: SOOCoin (dexId: pumpfun-amm)
+2025-11-17 22:47:37.87
+7cfba990
+User
+2025-11-17 14:47:37,879 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: SOOCoin - Volume/MC: 6.5x, Liquidity/MC: 0.3%
+2025-11-17 22:47:47.58
+7cfba990
+User
+2025-11-17 14:47:47,582 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating SOOCoin - retry system candidate
+2025-11-17 22:47:47.58
+7cfba990
+User
+2025-11-17 14:47:47,586 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for SOOCoin - allowing processing
+2025-11-17 22:47:47.67
+7cfba990
+User
+"url": "https://x.com/SOOCoinSOL/status/1990326997193556006?s=20",
+2025-11-17 22:47:50.34
+7cfba990
+User
+2025-11-17 14:47:50,347 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): SOOCoin (3hsN7U97...)
