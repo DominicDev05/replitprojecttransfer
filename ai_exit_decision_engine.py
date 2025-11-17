@@ -493,29 +493,10 @@ class AIExitDecisionEngine:
                 context['moonshot_signals'] = {}
                 context['moonshot_reasoning'] = f'Detection failed: {e}'
             
-            # 🔄 BOOTSTRAP MODE: Use baseline ROI thresholds if insufficient historical data
-            # NOW MOONSHOT-AWARE: Widen TP ladder for high-confidence tokens
-            if self.ai_mode == 'bootstrap':
-                threshold = self._get_bootstrap_exit_threshold(context)
-                if threshold is not None:
-                    # Bootstrap mode triggered exit
-                    tp_number = context.get('tp_signals_sent', 0) + 1
-                    current_roi = context.get('current_roi', 0)
-                    logger.info(f"🔄 [BOOTSTRAP] Exit triggered at +{current_roi:.1f}% (threshold: +{threshold:.1f}%, TP {tp_number}/3)")
-                    
-                    return ExitDecision(
-                        action_type='partial',
-                        percent_to_exit=33.0,  # Standard 1/3 partial exit
-                        reasoning=f"Bootstrap Mode TP {tp_number}/3: Baseline threshold +{threshold:.1f}% reached at +{current_roi:.1f}% ROI",
-                        pattern_analysis=pattern_analysis,
-                        confidence=0.75,
-                        technical_context=context,
-                        risk_assessment={'risk_level': 'moderate', 'mode': 'bootstrap'},
-                        potential_upside=0.5,
-                        decision_timestamp=time.time(),
-                        exit_score_result=context.get('exit_score_result')  # Include Smart Exit AI data if available
-                    )
-                # If no threshold crossed, fall through to hold decision
+            # 🔄 BOOTSTRAP MODE: Disabled - Let Smart Exit AI handle all decisions
+            # Bootstrap mode previously used fixed ROI thresholds (40%, 80%, 150%)
+            # This was WRONG - it overrode the smart exit AI's dynamic chart-based decisions
+            # Now: Smart Exit AI runs for ALL tokens regardless of historical data size
             
             # Analyze potential actions
             potential_actions = self._evaluate_potential_actions(context, tracking_state, token_data)
@@ -615,69 +596,23 @@ class AIExitDecisionEngine:
     
     def _get_bootstrap_exit_threshold(self, context: Dict[str, Any]) -> Optional[float]:
         """
-        Bootstrap Mode Baseline Scoring (0-10 patterns)
-        Returns ROI threshold for exit, or None if should hold
-        Uses deterministic ladder with time decay and ATH drawdown
+        DEPRECATED: Bootstrap mode disabled - Smart Exit AI handles ALL exit decisions
+        
+        Previous behavior (WRONG):
+        - Used fixed ROI thresholds (40%, 80%, 150%)
+        - Overrode smart exit AI's dynamic chart-based decisions
+        - Created fixed TP ladders that ignored market conditions
+        
+        Correct behavior (NOW):
+        - Smart Exit AI analyzes charts in real-time using continuation/exhaustion framework
+        - Takes profits when charts show bearish reversal (NOT at fixed ROI levels)
+        - Uses multi-timeframe confirmation (5m, 1h, 4h) to prevent panic sells
+        - Moonshot awareness reduces exit urgency (-30% for MOONSHOT, -15% for HIGH_POTENTIAL)
+        
+        This function always returns None to let Smart Exit AI handle everything.
         """
-        current_roi = context.get('current_roi', 0)
-        time_in_trade = context.get('time_in_trade_hours', 0)
-        dump_from_ath = context.get('dump_from_ath_pct', 0)
-        
-        # 🌙 MOONSHOT-AWARE TP LADDER: Adjust thresholds based on moonshot confidence
-        moonshot_confidence = context.get('moonshot_confidence', 0.0)
-        moonshot_classification = context.get('moonshot_classification', 'UNKNOWN')
-        
-        # Get moonshot-adjusted TP ladder with fallback
-        try:
-            from moonshot_detector import moonshot_detector
-            tp1_roi, tp2_roi, tp3_roi = moonshot_detector.get_adjusted_tp_ladder(moonshot_confidence)
-        except Exception as e:
-            # Fallback to standard thresholds if moonshot detection fails
-            logger.warning(f"⚠️ Moonshot TP ladder adjustment failed: {e} - using standard thresholds")
-            tp1_roi, tp2_roi, tp3_roi = 40.0, 80.0, 150.0
-        
-        BASELINE_THRESHOLDS = {
-            'tp1': tp1_roi,   # Moonshot-adjusted (40% normal, 100% moonshot)
-            'tp2': tp2_roi,   # Moonshot-adjusted (80% normal, 300% moonshot)
-            'tp3': tp3_roi,   # Moonshot-adjusted (150% normal, 800% moonshot)
-        }
-        
-        if moonshot_classification in ['MOONSHOT', 'HIGH_POTENTIAL']:
-            logger.info(f"🌙 MOONSHOT MODE: Using wider TP ladder - TP1: {tp1_roi:.0f}%, TP2: {tp2_roi:.0f}%, TP3: {tp3_roi:.0f}%")
-            logger.info(f"   Classification: {moonshot_classification} ({moonshot_confidence:.0%} confidence)")
-        else:
-            logger.info(f"📊 NORMAL MODE: Standard TP ladder - TP1: {tp1_roi:.0f}%, TP2: {tp2_roi:.0f}%, TP3: {tp3_roi:.0f}%")
-        
-        # Time decay: reduce thresholds after extended holding
-        time_decay_factor = 1.0
-        if time_in_trade > 12:  # After 12 hours
-            time_decay_factor = 0.9  # 10% reduction
-        elif time_in_trade > 24:  # After 24 hours
-            time_decay_factor = 0.8  # 20% reduction
-        
-        # ATH drawdown protection: exit earlier if dumping from peak
-        ath_factor = 1.0
-        if dump_from_ath > 20:  # Dumped >20% from ATH
-            ath_factor = 0.85  # Lower thresholds to protect profits
-        elif dump_from_ath > 35:  # Dumped >35% from ATH
-            ath_factor = 0.75  # Much lower thresholds
-        
-        # Apply adjustments
-        adjusted_tp1 = BASELINE_THRESHOLDS['tp1'] * time_decay_factor * ath_factor
-        adjusted_tp2 = BASELINE_THRESHOLDS['tp2'] * time_decay_factor * ath_factor
-        adjusted_tp3 = BASELINE_THRESHOLDS['tp3'] * time_decay_factor * ath_factor
-        
-        # Check which threshold we've crossed
-        tp_signals_sent = context.get('tp_signals_sent', 0)
-        
-        if tp_signals_sent == 0 and current_roi >= adjusted_tp1:
-            return adjusted_tp1
-        elif tp_signals_sent == 1 and current_roi >= adjusted_tp2:
-            return adjusted_tp2
-        elif tp_signals_sent == 2 and current_roi >= adjusted_tp3:
-            return adjusted_tp3
-        
-        return None  # Hold - no threshold crossed
+        # Always return None - let Smart Exit AI make all decisions based on chart analysis
+        return None
     
     def _evaluate_potential_actions(self, context: Dict[str, Any], tracking_state, token_data: Dict[str, Any] = None) -> List[Dict[str, Any]]:
         """Evaluate all potential actions"""
