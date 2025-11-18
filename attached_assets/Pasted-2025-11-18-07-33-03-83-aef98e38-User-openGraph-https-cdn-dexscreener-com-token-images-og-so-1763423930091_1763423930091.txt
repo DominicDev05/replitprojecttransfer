@@ -1,0 +1,109 @@
+2025-11-18 07:33:03.83
+aef98e38
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump?timestamp=1763422500000",
+
+2025-11-18 07:33:03.83
+aef98e38
+User
+2025-11-17 23:33:03,835 - chart_analyzer - INFO - 🔍 Starting chart analysis for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:33:04.30
+aef98e38
+User
+2025-11-17 23:33:04,306 - chart_analyzer - INFO - Retrieved price history for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump: 4 data points
+2025-11-18 07:33:41.27
+aef98e38
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump?timestamp=1763422500000",
+2025-11-18 07:33:41.27
+aef98e38
+User
+2025-11-17 23:33:41,278 - chart_analyzer - INFO - 🔍 Starting chart analysis for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:33:41.75
+aef98e38
+User
+2025-11-17 23:33:41,754 - chart_analyzer - INFO - Retrieved price history for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump: 4 data points
+2025-11-18 07:34:13.09
+aef98e38
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump?timestamp=1763422500000",
+2025-11-18 07:34:13.09
+aef98e38
+User
+2025-11-17 23:34:13,095 - chart_analyzer - INFO - 🔍 Starting chart analysis for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:34:13.58
+aef98e38
+User
+2025-11-17 23:34:13,581 - chart_analyzer - INFO - Retrieved price history for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump: 4 data points
+2025-11-18 07:34:44.20
+aef98e38
+User
+2025-11-17 23:34:44,203 - chart_analyzer - INFO - 🔍 Starting chart analysis for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:34:44.20
+aef98e38
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump?timestamp=1763422500000",
+2025-11-18 07:34:44.69
+aef98e38
+User
+2025-11-17 23:34:44,690 - chart_analyzer - INFO - Retrieved price history for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump: 4 data points
+2025-11-18 07:35:34.76
+aef98e38
+User
+2025-11-17 23:35:34,765 - dexscreener_data_verifier - INFO - Using cached DexScreener data for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:35:34.76
+aef98e38
+User
+2025-11-17 23:35:34,766 - chart_analyzer - INFO - Using cached price history for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:35:34.76
+aef98e38
+User
+2025-11-17 23:35:34,766 - chart_analyzer - INFO - 🔍 Starting chart analysis for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:35:34.81
+aef98e38
+User
+2025-11-17 23:35:34,812 - market_validator - INFO - ✅ Market validation PASSED for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:41:47.81
+aef98e38
+User
+2025-11-17 23:41:47,810 - chart_analyzer - INFO - Using cached price history for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:41:47.81
+aef98e38
+User
+2025-11-17 23:41:47,809 - dexscreener_data_verifier - INFO - Using cached DexScreener data for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:48:00.49
+aef98e38
+User
+2025-11-17 23:48:00,496 - dexscreener_data_verifier - INFO - Using cached DexScreener data for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:48:00.49
+aef98e38
+User
+2025-11-17 23:48:00,496 - chart_analyzer - INFO - 🔍 Starting chart analysis for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:48:00.49
+aef98e38
+User
+2025-11-17 23:48:00,497 - chart_analyzer - INFO - Using cached price history for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:51:08.66
+aef98e38
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump?timestamp=1763423400000",
+2025-11-18 07:51:08.66
+aef98e38
+User
+2025-11-17 23:51:08,668 - chart_analyzer - INFO - 🔍 Starting chart analysis for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:51:09.14
+aef98e38
+User
+2025-11-17 23:51:09,144 - chart_analyzer - INFO - Retrieved price history for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump: 4 data points
+2025-11-18 07:54:14.20
+aef98e38
+User
+2025-11-17 23:54:14,205 - dexscreener_data_verifier - INFO - Using cached DexScreener data for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:54:14.20
+aef98e38
+User
+2025-11-17 23:54:14,206 - chart_analyzer - INFO - Using cached price history for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump
+2025-11-18 07:54:14.20
+aef98e38
+User
+2025-11-17 23:54:14,206 - chart_analyzer - INFO - 🔍 Starting chart analysis for nevGs9Yyuu1UvvDCZkDgBjzVVxgCMjsB8t6jLekpump

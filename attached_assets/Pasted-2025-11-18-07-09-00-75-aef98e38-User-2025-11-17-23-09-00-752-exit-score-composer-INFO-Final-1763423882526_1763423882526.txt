@@ -1,0 +1,117 @@
+2025-11-18 07:09:00.75
+aef98e38
+User
+2025-11-17 23:09:00,752 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-18 07:09:00.75
+aef98e38
+User
+2025-11-17 23:09:00,753 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-18 07:09:33.72
+aef98e38
+User
+2025-11-17 23:09:33,729 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+
+2025-11-18 07:09:33.73
+aef98e38
+User
+2025-11-17 23:09:33,730 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-18 07:10:05.52
+aef98e38
+User
+2025-11-17 23:10:05,528 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-18 07:10:40.63
+aef98e38
+User
+2025-11-17 23:10:40,637 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-18 07:11:08.41
+aef98e38
+User
+2025-11-17 23:11:08,417 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-18 07:11:08.41
+aef98e38
+User
+2025-11-17 23:11:08,418 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-18 07:11:49.77
+aef98e38
+User
+2025-11-17 23:11:49,776 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-18 07:12:11.25
+aef98e38
+User
+2025-11-17 23:12:11,252 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-18 07:13:14.17
+aef98e38
+User
+2025-11-17 23:13:14,172 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-18 07:13:14.17
+aef98e38
+User
+2025-11-17 23:13:14,173 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-18 07:14:17.02
+aef98e38
+User
+2025-11-17 23:14:17,023 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-18 07:14:17.02
+aef98e38
+User
+2025-11-17 23:14:17,023 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-18 07:15:20.85
+aef98e38
+User
+2025-11-17 23:15:20,857 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-18 07:15:20.85
+aef98e38
+User
+2025-11-17 23:15:20,858 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-18 07:16:25.66
+aef98e38
+User
+2025-11-17 23:16:25,661 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-18 07:16:25.66
+aef98e38
+User
+2025-11-17 23:16:25,661 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-18 07:17:31.19
+aef98e38
+User
+2025-11-17 23:17:31,197 - exit_score_composer - INFO - Final Score: -0.035 → Action: RIDE_VOLATILITY
+2025-11-18 07:17:31.19
+aef98e38
+User
+2025-11-17 23:17:31,198 - ai_exit_decision_engine - INFO - Exit Score: -0.04, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-18 07:33:42.26
+aef98e38
+User
+2025-11-17 23:33:42,260 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-18 07:33:42.26
+aef98e38
+User
+2025-11-17 23:33:42,261 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-18 07:34:45.08
+aef98e38
+User
+2025-11-17 23:34:45,087 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-18 07:34:45.08
+aef98e38
+User
+2025-11-17 23:34:45,087 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-18 07:55:42.58
+aef98e38
+User
+2025-11-17 23:55:42,584 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-18 07:57:09.28
+aef98e38
+User
+2025-11-17 23:57:09,281 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-18 07:57:09.28
+aef98e38
+User
+2025-11-17 23:57:09,282 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-18 07:58:53.61
+aef98e38
+User
+2025-11-17 23:58:53,616 - exit_score_composer - INFO - Final Score: -0.030 → Action: RIDE_VOLATILITY
+2025-11-18 07:58:53.61
+aef98e38
+User
+2025-11-17 23:58:53,617 - ai_exit_decision_engine - INFO - Exit Score: -0.03, Action: RIDE_VOLATILITY, Confidence: 0.40

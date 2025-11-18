@@ -1,0 +1,69 @@
+2025-11-15 03:32:10.95
+a7448526
+User
+2025-11-14 19:32:10,956 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for zOS at -33.1%, reason: Loss protection - TP 1/3, ⚠️ ATH DUMP: -33.1% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -33.1%, percent_to_exit=100.0%
+
+2025-11-15 03:32:15.88
+a7448526
+User
+2025-11-14 19:32:15,881 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: zOS at -33.1% (Loss protection - TP 1/3, ⚠️ ATH DUMP: -33.1% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -33.1%)
+2025-11-15 05:55:54.22
+602a0941
+User
+2025-11-14 21:55:54,221 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Bitcoin at -29.3% ROI, reason: Loss protection - TP 1/3, ⚠️ ATH DUMP: -29.3% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -29.3% (from_active_monitoring=True) - Signal type: SELL
+2025-11-15 05:55:54.24
+602a0941
+User
+🔻 **Reason**: Loss protection - TP 1/3, ⚠️ ATH DUMP: -29.3% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -29.3%
+2025-11-15 05:55:54.71
+602a0941
+User
+{"timestamp": "2025-11-14T21:55:54.711963", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **Bitcoin** (Bitcoin)\n📊 **Final ROI**: -29.3% (0.7x)\n🔻 **Reason**: Loss protection - TP 1/3, ⚠️ ATH DUMP: -29.3% from ATH (0%), moderate reversal risk, high volatility regime. C", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1889, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1763157354, "text": "🚨 SELL SIGNAL 🚨\n\n📉 Bitcoin (Bitcoin)\n📊 Final ROI: -29.3% (0.7x)\n🔻 Reason: Loss protection - TP 1/3, ⚠️ ATH DUMP: -29.3% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -29.3%\n⏱️ Monitored: 0.2 hours\n\n🔗 Contract: 22CNpFDsrCCXAjVGwcs2qfzcn8qUn4fziHEiP66dpump\n📈 Final MC: $72K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 246, "length": 44, "type": "code"}]}}}
+2025-11-15 05:55:58.01
+602a0941
+User
+2025-11-14 21:55:58,015 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: Bitcoin at -29.3% (Loss protection - TP 1/3, ⚠️ ATH DUMP: -29.3% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -29.3%)
+2025-11-17 11:51:42.00
+1584f33f
+User
+2025-11-17 03:51:42,009 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: ˢᵃᵐᵉ ᵐᵒⁿᵏᵉ at -3.8% (Loss protection - TP 1/3, ⚠️ ATH DUMP: -31.7% from ATH (41%), moderate reversal risk, high volatility regime. Current ROI: -3.8%)
+2025-11-17 14:09:56.54
+1584f33f
+User
+2025-11-17 06:09:56,544 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: Kubic Os at -21.1% (Loss protection - TP 1/3, ⚠️ ATH DUMP: -26.1% from ATH (7%), moderate reversal risk, high volatility regime. Current ROI: -21.1%)
+2025-11-17 16:41:21.36
+1584f33f
+User
+2025-11-17 08:41:21,359 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for The Official 69 Coin at -27.1% ROI, reason: Loss protection - TP 1/3, ⚠️ ATH DUMP: -27.1% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -27.1% (from_active_monitoring=True) - Signal type: SELL
+2025-11-17 16:41:21.48
+1584f33f
+User
+🔻 **Reason**: Loss protection - TP 1/3, ⚠️ ATH DUMP: -27.1% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -27.1%
+2025-11-17 16:41:21.92
+1584f33f
+User
+{"timestamp": "2025-11-17T08:41:21.922517", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **The Official 69 Coin** (69)\n📊 **Final ROI**: -27.1% (0.7x)\n🔻 **Reason**: Loss protection - TP 1/3, ⚠️ ATH DUMP: -27.1% from ATH (0%), moderate reversal risk, high volatility r", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 1932, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1763368881, "text": "🚨 SELL SIGNAL 🚨\n\n📉 The Official 69 Coin (69)\n📊 Final ROI: -27.1% (0.7x)\n🔻 Reason: Loss protection - TP 1/3, ⚠️ ATH DUMP: -27.1% from ATH (0%), moderate reversal risk, high volatility regime. Current ROI: -27.1%\n⏱️ Monitored: 0.2 hours\n\n🔗 Contract: 9ZzPY4D2idU48AeoaHYybwHxc7AWYLpDMF8JcJ6Fpump\n📈 Final MC: $74K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 254, "length": 44, "type": "code"}]}}}
+2025-11-18 03:20:22.84
+f3f3730a
+User
+[parameters: {'token_address': 'BrsqRPowJkdBkGKPhsb9gfxKiCkeUm7kttbBpPhrQcej', 'token_name': 'Q5', 'token_symbol': 'Q5', 'entry_timestamp': datetime.datetime(2025, 11, 17, 19, 4, 27, 561426), 'entry_price': 0.0001016, 'entry_market_cap': 101343, 'entry_liquidity': 31435, 'entry_social_score': None, 'entry_tweet_count': None, 'entry_unique_users': None, 'entry_volume_24h': None, 'entry_age_hours': None, 'entry_signal_type': 'LEARNING', 'signal_category': None, 'entry_conviction_score': 5, 'entry_ai_confidence': 58.0, 'exit_timestamp': datetime.datetime(2025, 11, 17, 19, 20, 22, 537176), 'exit_price': 0.0001058, 'exit_market_cap': 105804, 'exit_type': 'TAKE_PROFIT', 'exit_roi_pct': 4.401882715135727, 'max_roi_pct': 44.45299626022518, 'hours_held': 0.2652710442410575, 'peak_mc_after_exit': None, 'peak_roi_after_exit': None, 'missed_upside_pct': None, 'percent_to_exit': 45.0, 'weighted_avg_roi': None, 'tp_sequence': None, 'ai_exit_reasoning': 'AI Partial Exit (45%): Take 45% profits: TP 3/3, ⚠️ ATH DUMP: -27.7% from ATH (44%), moderate reversal risk, high volatility regime. Current ROI: +4.4% - Monitoring will stop', 'ai_exit_confidence': None, 'chart_pattern': None, 'trend_direction': None, 'support_level': None, 'resistance_level': None, 'outcome_category': 'BREAKEVEN'}]
+2025-11-18 03:20:23.16
+f3f3730a
+User
+2025-11-17 19:20:23,169 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: Q5 - Take 45% profits: TP 3/3, ⚠️ ATH DUMP: -27.7% from ATH (44%), moderate reversal risk, high volatility regime. Current ROI: +4.4% (TP #3/3)
+2025-11-18 05:44:23.68
+aef98e38
+User
+2025-11-17 21:44:23,683 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: bobby at -10.8% (Loss protection - TP 1/3, ⚠️ ATH DUMP: -30.2% from ATH (28%), moderate reversal risk. Current ROI: -10.8%)
+2025-11-18 07:17:33.61
+aef98e38
+User
+2025-11-17 23:17:33,615 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: Loss protection - TP 1/3, ⚠️ ATH DUMP: -28.2% from ATH (0%), moderate reversal risk. Current ROI: -2...
+2025-11-18 07:17:33.93
+aef98e38
+User
+[parameters: {'token_address': '7X2WuAQkF6ocmBvmsd6mPS36ifnTn1Xd6p7psr3Lpump', 'token_name': 'The Power of the Coming Race', 'token_symbol': 'VRIL', 'entry_timestamp': datetime.datetime(2025, 11, 17, 22, 48, 40, 818585), 'entry_price': 0.0, 'entry_market_cap': 0.0, 'entry_liquidity': 0.0, 'entry_social_score': 50, 'entry_tweet_count': 0, 'entry_unique_users': 0, 'entry_volume_24h': 0.0, 'entry_age_hours': 12.0, 'entry_signal_type': 'UNKNOWN', 'signal_category': 'UNKNOWN', 'entry_conviction_score': 0, 'entry_ai_confidence': 0.0, 'exit_timestamp': datetime.datetime(2025, 11, 17, 23, 17, 33, 616939), 'exit_price': 0.0, 'exit_market_cap': 79795, 'exit_type': 'SELL', 'exit_roi_pct': -28.18248910969507, 'max_roi_pct': -28.18248910969507, 'hours_held': 0.4813328610526191, 'peak_mc_after_exit': None, 'peak_roi_after_exit': None, 'missed_upside_pct': None, 'percent_to_exit': 100.0, 'weighted_avg_roi': None, 'tp_sequence': None, 'ai_exit_reasoning': 'Loss protection - TP 1/3, ⚠️ ATH DUMP: -28.2% from ATH (0%), moderate reversal risk. Current ROI: -28.2%', 'ai_exit_confidence': None, 'chart_pattern': None, 'trend_direction': None, 'support_level': None, 'resistance_level': None, 'outcome_category': 'LOSS', 'roi_7d_later': None, 'missed_roi_pct': None, 'exit_quality_score': None, 'ai_learned_at': None}]
+2025-11-18 07:17:33.94
+aef98e38
+User
+[parameters: {'token_address': '7X2WuAQkF6ocmBvmsd6mPS36ifnTn1Xd6p7psr3Lpump', 'token_name': 'The Power of the Coming Race', 'token_symbol': 'VRIL', 'entry_timestamp': datetime.datetime(2025, 11, 17, 22, 48, 40, 818585), 'entry_price': 0.0, 'entry_market_cap': 0.0, 'entry_liquidity': 0.0, 'entry_social_score': 50, 'entry_tweet_count': 0, 'entry_unique_users': 0, 'entry_volume_24h': 0.0, 'entry_age_hours': 12.0, 'entry_signal_type': 'UNKNOWN', 'signal_category': 'UNKNOWN', 'entry_conviction_score': 0, 'entry_ai_confidence': 0.0, 'exit_timestamp': datetime.datetime(2025, 11, 17, 23, 17, 33, 616939), 'exit_price': 0.0, 'exit_market_cap': 79795, 'exit_type': 'SELL', 'exit_roi_pct': -28.18248910969507, 'max_roi_pct': -28.18248910969507, 'hours_held': 0.4813328610526191, 'peak_mc_after_exit': None, 'peak_roi_after_exit': None, 'missed_upside_pct': None, 'percent_to_exit': 100.0, 'weighted_avg_roi': None, 'tp_sequence': None, 'ai_exit_reasoning': 'Loss protection - TP 1/3, ⚠️ ATH DUMP: -28.2% from ATH (0%), moderate reversal risk. Current ROI: -28.2%', 'ai_exit_confidence': None, 'chart_pattern': None, 'trend_direction': None, 'support_level': None, 'resistance_level': None, 'outcome_category': 'LOSS', 'roi_7d_later': None, 'missed_roi_pct': None, 'exit_quality_score': None, 'ai_learned_at': None}]
