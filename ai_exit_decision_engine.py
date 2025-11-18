@@ -180,7 +180,7 @@ class TechnicalContextAggregator:
             regime = 'HIGH'
         
         # Log volatility regime detection
-        logger.debug(f"📊 VOLATILITY REGIME: {regime} (drawdown from peak: {drawdown:.1f}%)")
+        logger.info(f"📊 VOLATILITY REGIME: {regime} (drawdown from peak: {drawdown:.1f}%)")
         
         return regime
     
