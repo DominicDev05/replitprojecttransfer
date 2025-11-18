@@ -14,6 +14,16 @@ Buy Signal System LOCKED - super_ai_engine.py, adaptive_conviction_system.py, bu
 NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
 
 ## Recent Changes
+**November 18, 2025 - Panic Selling Fix (Critical Production Fix)**
+- **Root Cause Identified**: Exit system was triggering on normal memecoin volatility (-15% to -40% pullbacks), causing massive missed opportunities (SPACECAT -15.5% exit → +276% pump missed, 67 dude -5.8% exit → huge pump missed)
+- **High Activity Detection**: New detection using `volume_profile` from context ('explosive', 'high', 'moderate' = >0.5x MC daily volume)
+- **Structure Penalty Cap**: When liquidity ≥20% AND high volume detected, cap structure penalty at -0.4 to prevent panic sells during support breaks
+- **High Activity Boost**: Add +0.25 exit score boost when high liquidity + high volume, overriding bearish signals during active pumps
+- **ATH Dump Bypass**: Ignore pullbacks up to 40% when high activity detected (30-40% pullbacks = normal memecoin volatility)
+- **Liquidity Drain Safeguard**: Exit if liquidity drops >30% from entry (though Pump.fun locked liquidity makes this rare)
+- **Pump.fun Context**: All tokens have LOCKED liquidity, so drain check never blocks legitimate pumps but catches rare rugs that bypass locks
+- **Expected Impact**: Stop panic selling during normal volatility, capture full pump cycles, maintain rug protection through liquidity monitoring
+
 **November 16, 2025 - AI Learning System Complete Overhaul (Major Update)**
 - **Multi-Timeframe Exit Analysis**: Exit AI now analyzes 5m, 1h, 4h timeframes instead of 60-120 second charts to prevent panic sells like KB token (-8%)
 - **Database Peak ROI Tracking**: Passive learning tracker now updates `exit_signals.max_roi_pct` in real-time during 7-day tracking (fixes 41 token showing 41% instead of 100%)

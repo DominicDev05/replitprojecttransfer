@@ -98,17 +98,15 @@ class ExitScoreComposer:
             
             # 🔥 ARCHITECT FIX: Cap structure penalty during high-activity pumps
             # Issue: SPACECAT & 67 dude had excellent liquidity + massive volume but got -0.9 structure penalty
-            # Fix: When liquidity >=20% AND volume >=5%, cap structure penalty to prevent panic sells
+            # Fix: When liquidity >=20% AND high volume, cap structure penalty to prevent panic sells
             # 🚨 SECURITY FIX: Use LATEST data from technical_context, not stale token_data
             liquidity = technical_context.get('liquidity', 0)
             market_cap = technical_context.get('market_cap', 1)
-            volume_24h = technical_context.get('volume_24h', 0)
-            
-            # Estimate 5m volume from 24h (conservative: 24h / 288 intervals)
-            volume_5m = volume_24h / 288 if volume_24h > 0 else 0
             
             liquidity_ratio = liquidity / max(market_cap, 1)
-            volume_5m_ratio = volume_5m / max(market_cap, 1)
+            
+            # Use volume_profile from technical context (already calculated from volume_mc_ratio)
+            volume_profile = technical_context.get('volume_profile', 'low')
             
             # 🚨 SECURITY: Verify liquidity hasn't collapsed (check entry vs current)
             entry_liquidity = tracking_state.entry_liquidity if hasattr(tracking_state, 'entry_liquidity') else liquidity
@@ -119,11 +117,11 @@ class ExitScoreComposer:
             # Liquidity must be BOTH high AND stable (not draining)
             # Pump.fun tokens: Liquidity is locked, so >30% drop = real rug
             high_liquidity = (liquidity_ratio >= 0.20) and (liquidity_drop_pct < 30)  # <30% drop from entry
-            high_volume = volume_5m_ratio >= 0.05     # >=5% 5min volume (very active)
+            high_volume = volume_profile in ['explosive', 'high', 'moderate']  # Volume >0.5x MC (50%)
             
             # Log activity detection for debugging
             if high_liquidity and high_volume:
-                logger.info(f"🚀 HIGH ACTIVITY REGIME: liq_ratio={liquidity_ratio:.1%} (drop={liquidity_drop_pct:.1f}%), vol_ratio={volume_5m_ratio:.1%}")
+                logger.info(f"🚀 HIGH ACTIVITY REGIME: liq_ratio={liquidity_ratio:.1%} (drop={liquidity_drop_pct:.1f}%), vol_profile={volume_profile}")
             
             original_structure = component_scores['structure']
             
@@ -131,7 +129,7 @@ class ExitScoreComposer:
                 # High activity + good liquidity = memecoin is still bullish despite support breaks
                 # Cap penalty at -0.4 to keep exit_score in "ride volatility" range
                 component_scores['structure'] = max(-0.4, original_structure)
-                logger.info(f"🚀 HIGH ACTIVITY DETECTED: Liquidity={liquidity_ratio:.1%}, Volume={volume_5m_ratio:.1%}")
+                logger.info(f"🚀 HIGH ACTIVITY DETECTED: Liquidity={liquidity_ratio:.1%}, Volume={volume_profile}")
                 logger.info(f"🚀 Structure penalty capped: {original_structure:.2f} → {component_scores['structure']:.2f} (volatility is normal!)")
             
             # Calculate base score
@@ -180,7 +178,7 @@ class ExitScoreComposer:
                 'boost_reason': boost_reason,
                 'high_activity_regime': (high_liquidity and high_volume),
                 'liquidity_ratio': liquidity_ratio,
-                'volume_5m_ratio': volume_5m_ratio,
+                'volume_profile': volume_profile,
                 'reasoning': reasoning,
                 'confidence': confidence,
                 'timestamp': datetime.now().isoformat()

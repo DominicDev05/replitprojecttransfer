@@ -1278,11 +1278,11 @@ class AIExitDecisionEngine:
         # 🚨 SECURITY FIX: Use LATEST data from context, not stale token_data
         liquidity = context.get('liquidity', 0)
         market_cap = context.get('market_cap', 1)
-        volume_24h = context.get('volume_24h', 0)
-        volume_5m = volume_24h / 288 if volume_24h > 0 else 0  # Conservative estimate
         
         liquidity_ratio = liquidity / max(market_cap, 1)
-        volume_5m_ratio = volume_5m / max(market_cap, 1)
+        
+        # Use volume_profile from context (already calculated from volume_mc_ratio)
+        volume_profile = context.get('volume_profile', 'low')
         
         # 🚨 SECURITY: Verify liquidity hasn't collapsed (check entry vs current)
         entry_liquidity = tracking_state.entry_liquidity if hasattr(tracking_state, 'entry_liquidity') else liquidity
@@ -1293,7 +1293,7 @@ class AIExitDecisionEngine:
         # Liquidity must be BOTH high AND stable (not draining)
         # Pump.fun tokens: Liquidity is locked, so >30% drop = real rug
         high_liquidity = (liquidity_ratio >= 0.20) and (liquidity_drop_pct < 30)  # <30% drop from entry
-        high_volume = volume_5m_ratio >= 0.05     # >=5% 5min volume (very active)
+        high_volume = volume_profile in ['explosive', 'high', 'moderate']  # Volume >0.5x MC (50%)
         
         # Get multi-timeframe analysis for gating moderate dumps
         mtf_reversal = context.get('multi_timeframe_reversal', {})
@@ -1307,7 +1307,7 @@ class AIExitDecisionEngine:
             # ARCHITECT FIX: Check if this is a high-activity pump before treating as severe dump
             if high_liquidity and high_volume:
                 # High activity + good liquidity = this is just normal memecoin volatility!
-                logger.info(f"🚀 NORMAL PUMP VOLATILITY: {dump_from_ath_pct:.1f}% pullback BUT liquidity={liquidity_ratio:.1%}, volume={volume_5m_ratio:.1%}")
+                logger.info(f"🚀 NORMAL PUMP VOLATILITY: {dump_from_ath_pct:.1f}% pullback BUT liquidity={liquidity_ratio:.1%}, volume={volume_profile}")
                 logger.info(f"🚀 High activity = healthy pump cycle, not a dump! Holding position.")
                 # NO score penalty - this is normal behavior for active memecoins
             else:
@@ -1318,7 +1318,7 @@ class AIExitDecisionEngine:
             # 🎯 ARCHITECT FIX: <=40% pullbacks within 10 min + high activity = NORMAL memecoin behavior
             if high_liquidity and high_volume:
                 # High activity regime = pullbacks are normal, don't panic!
-                logger.info(f"🚀 HEALTHY PULLBACK: {dump_from_ath_pct:.1f}% dip with excellent fundamentals (liq={liquidity_ratio:.1%}, vol={volume_5m_ratio:.1%})")
+                logger.info(f"🚀 HEALTHY PULLBACK: {dump_from_ath_pct:.1f}% dip with excellent fundamentals (liq={liquidity_ratio:.1%}, vol={volume_profile})")
                 logger.info(f"🚀 This is normal memecoin volatility in an active pump - HOLDING")
                 # NO score penalty - let the pump continue!
             elif timeframes_bearish >= 2:
@@ -1462,11 +1462,11 @@ class AIExitDecisionEngine:
         # 🚨 SECURITY FIX: Use LATEST data from context, not stale token_data
         liquidity = context.get('liquidity', 0)
         market_cap = context.get('market_cap', 1)
-        volume_24h = context.get('volume_24h', 0)
-        volume_5m = volume_24h / 288 if volume_24h > 0 else 0
         
         liquidity_ratio = liquidity / max(market_cap, 1)
-        volume_5m_ratio = volume_5m / max(market_cap, 1)
+        
+        # Use volume_profile from context (already calculated)
+        volume_profile = context.get('volume_profile', 'low')
         
         # 🚨 SECURITY: Verify liquidity hasn't collapsed
         entry_liquidity = tracking_state.entry_liquidity if hasattr(tracking_state, 'entry_liquidity') else liquidity
@@ -1477,7 +1477,7 @@ class AIExitDecisionEngine:
         # Liquidity must be BOTH high AND stable (not draining)
         # Pump.fun tokens: Liquidity is locked, so >30% drop = real rug
         high_liquidity = (liquidity_ratio >= 0.20) and (liquidity_drop_pct < 30)
-        high_volume = volume_5m_ratio >= 0.05
+        high_volume = volume_profile in ['explosive', 'high', 'moderate']  # Volume >0.5x MC
         
         if is_dumping_from_ath:
             # Rapid dump from ATH - STRONG full exit signal ONLY on severe dumps
