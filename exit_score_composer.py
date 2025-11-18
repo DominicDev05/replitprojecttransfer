@@ -111,14 +111,19 @@ class ExitScoreComposer:
             volume_5m_ratio = volume_5m / max(market_cap, 1)
             
             # 🚨 SECURITY: Verify liquidity hasn't collapsed (check entry vs current)
-            entry_liquidity = technical_context.get('entry_liquidity', liquidity)
+            entry_liquidity = tracking_state.entry_liquidity if hasattr(tracking_state, 'entry_liquidity') else liquidity
             liquidity_drop_pct = 0
             if entry_liquidity > 0:
                 liquidity_drop_pct = ((entry_liquidity - liquidity) / entry_liquidity) * 100
             
             # Liquidity must be BOTH high AND stable (not draining)
+            # Pump.fun tokens: Liquidity is locked, so >30% drop = real rug
             high_liquidity = (liquidity_ratio >= 0.20) and (liquidity_drop_pct < 30)  # <30% drop from entry
             high_volume = volume_5m_ratio >= 0.05     # >=5% 5min volume (very active)
+            
+            # Log activity detection for debugging
+            if high_liquidity and high_volume:
+                logger.info(f"🚀 HIGH ACTIVITY REGIME: liq_ratio={liquidity_ratio:.1%} (drop={liquidity_drop_pct:.1f}%), vol_ratio={volume_5m_ratio:.1%}")
             
             original_structure = component_scores['structure']
             
