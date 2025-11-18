@@ -1,0 +1,109 @@
+2025-11-18 10:19:12.16
+b1dacceb
+User
+2025-11-18 02:19:12,165 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: LOW (drawdown from peak: 4.7%)
+
+2025-11-18 10:20:38.77
+b1dacceb
+User
+2025-11-18 02:20:38,770 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: LOW (drawdown from peak: 4.8%)
+2025-11-18 10:22:23.03
+b1dacceb
+User
+2025-11-18 02:22:23,030 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: LOW (drawdown from peak: 0.0%)
+2025-11-18 10:23:23.91
+b1dacceb
+User
+2025-11-18 02:23:23,910 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: LOW (drawdown from peak: 1.5%)
+2025-11-18 10:24:30.28
+b1dacceb
+User
+2025-11-18 02:24:30,285 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: LOW (drawdown from peak: 3.2%)
+2025-11-18 10:25:45.80
+b1dacceb
+User
+2025-11-18 02:25:45,807 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: NORMAL (drawdown from peak: 14.8%)
+2025-11-18 10:26:49.28
+b1dacceb
+User
+2025-11-18 02:26:49,283 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: NORMAL (drawdown from peak: 10.7%)
+2025-11-18 10:27:58.79
+b1dacceb
+User
+2025-11-18 02:27:58,799 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: NORMAL (drawdown from peak: 5.6%)
+2025-11-18 10:29:18.41
+b1dacceb
+User
+2025-11-18 02:29:18,410 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: NORMAL (drawdown from peak: 8.1%)
+2025-11-18 10:31:43.39
+b1dacceb
+User
+2025-11-18 02:31:43,391 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: NORMAL (drawdown from peak: 10.2%)
+2025-11-18 10:32:49.24
+b1dacceb
+User
+2025-11-18 02:32:49,241 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: NORMAL (drawdown from peak: 7.6%)
+2025-11-18 10:34:08.25
+b1dacceb
+User
+2025-11-18 02:34:08,256 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: NORMAL (drawdown from peak: 7.4%)
+2025-11-18 10:35:43.41
+b1dacceb
+User
+2025-11-18 02:35:43,410 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: NORMAL (drawdown from peak: 7.2%)
+2025-11-18 10:37:38.47
+b1dacceb
+User
+2025-11-18 02:37:38,472 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: LOW (drawdown from peak: 0.0%)
+2025-11-18 10:38:44.72
+b1dacceb
+User
+2025-11-18 02:38:44,724 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: LOW (drawdown from peak: 2.4%)
+2025-11-18 10:41:21.80
+b1dacceb
+User
+2025-11-18 02:41:21,801 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: LOW (drawdown from peak: 2.6%)
+2025-11-18 10:42:52.25
+b1dacceb
+User
+2025-11-18 02:42:52,252 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: LOW (drawdown from peak: 2.7%)
+2025-11-18 10:44:31.49
+b1dacceb
+User
+2025-11-18 02:44:31,493 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: HIGH (drawdown from peak: 17.0%)
+2025-11-18 14:13:40.71
+b1dacceb
+User
+2025-11-18 06:13:40,714 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: LOW (drawdown from peak: 0.7%)
+2025-11-18 14:14:53.11
+b1dacceb
+User
+2025-11-18 06:14:53,115 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: LOW (drawdown from peak: 0.0%)
+2025-11-18 14:16:20.27
+b1dacceb
+User
+2025-11-18 06:16:20,271 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: NORMAL (drawdown from peak: 7.1%)
+2025-11-18 14:17:41.57
+b1dacceb
+User
+2025-11-18 06:17:41,578 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: NORMAL (drawdown from peak: 14.9%)
+2025-11-18 14:18:48.02
+b1dacceb
+User
+2025-11-18 06:18:48,022 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: LOW (drawdown from peak: 0.9%)
+2025-11-18 14:21:14.06
+b1dacceb
+User
+2025-11-18 06:21:14,061 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: LOW (drawdown from peak: 2.3%)
+2025-11-18 14:22:40.85
+b1dacceb
+User
+2025-11-18 06:22:40,850 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: NORMAL (drawdown from peak: 12.9%)
+2025-11-18 14:23:43.65
+b1dacceb
+User
+2025-11-18 06:23:43,654 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: NORMAL (drawdown from peak: 9.9%)
+2025-11-18 14:24:50.79
+b1dacceb
+User
+2025-11-18 06:24:50,791 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: HIGH (drawdown from peak: 15.0%)

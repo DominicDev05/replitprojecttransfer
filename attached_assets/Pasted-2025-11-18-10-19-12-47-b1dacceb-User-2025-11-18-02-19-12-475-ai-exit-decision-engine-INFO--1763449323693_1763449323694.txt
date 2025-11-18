@@ -1,0 +1,109 @@
+2025-11-18 10:19:12.47
+b1dacceb
+User
+2025-11-18 02:19:12,475 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (44%)
+2025-11-18 10:20:39.07
+b1dacceb
+User
+2025-11-18 02:20:39,079 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (44%)
+
+2025-11-18 10:22:23.84
+b1dacceb
+User
+2025-11-18 02:22:23,846 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (45%)
+2025-11-18 10:23:24.55
+b1dacceb
+User
+2025-11-18 02:23:24,551 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (45%)
+2025-11-18 10:24:30.68
+b1dacceb
+User
+2025-11-18 02:24:30,681 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (45%)
+2025-11-18 10:25:46.48
+b1dacceb
+User
+2025-11-18 02:25:46,483 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (44%)
+2025-11-18 10:26:49.58
+b1dacceb
+User
+2025-11-18 02:26:49,588 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (44%)
+2025-11-18 10:27:59.10
+b1dacceb
+User
+2025-11-18 02:27:59,105 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (44%)
+2025-11-18 10:29:18.71
+b1dacceb
+User
+2025-11-18 02:29:18,716 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (44%)
+2025-11-18 10:31:43.70
+b1dacceb
+User
+2025-11-18 02:31:43,701 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (44%)
+2025-11-18 10:32:49.54
+b1dacceb
+User
+2025-11-18 02:32:49,545 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (44%)
+2025-11-18 10:34:08.56
+b1dacceb
+User
+2025-11-18 02:34:08,562 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (44%)
+2025-11-18 10:35:43.71
+b1dacceb
+User
+2025-11-18 02:35:43,714 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (44%)
+2025-11-18 10:37:38.87
+b1dacceb
+User
+2025-11-18 02:37:38,871 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (45%)
+2025-11-18 10:38:45.03
+b1dacceb
+User
+2025-11-18 02:38:45,034 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (45%)
+2025-11-18 10:41:22.48
+b1dacceb
+User
+2025-11-18 02:41:22,485 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (45%)
+2025-11-18 10:42:52.89
+b1dacceb
+User
+2025-11-18 02:42:52,891 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: HIGH_POTENTIAL (45%)
+2025-11-18 10:44:32.34
+b1dacceb
+User
+2025-11-18 02:44:32,346 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for 789: NORMAL (29%)
+2025-11-18 14:13:41.03
+b1dacceb
+User
+2025-11-18 06:13:41,030 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for DAYJOB: HIGH_POTENTIAL (44%)
+2025-11-18 14:14:53.50
+b1dacceb
+User
+2025-11-18 06:14:53,506 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for DAYJOB: HIGH_POTENTIAL (45%)
+2025-11-18 14:16:20.57
+b1dacceb
+User
+2025-11-18 06:16:20,574 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for DAYJOB: HIGH_POTENTIAL (44%)
+2025-11-18 14:17:41.95
+b1dacceb
+User
+2025-11-18 06:17:41,959 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for DAYJOB: HIGH_POTENTIAL (44%)
+2025-11-18 14:18:48.66
+b1dacceb
+User
+2025-11-18 06:18:48,661 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for DAYJOB: HIGH_POTENTIAL (45%)
+2025-11-18 14:21:14.35
+b1dacceb
+User
+2025-11-18 06:21:14,358 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for DAYJOB: HIGH_POTENTIAL (45%)
+2025-11-18 14:22:41.15
+b1dacceb
+User
+2025-11-18 06:22:41,153 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for DAYJOB: HIGH_POTENTIAL (44%)
+2025-11-18 14:23:43.97
+b1dacceb
+User
+2025-11-18 06:23:43,969 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for DAYJOB: HIGH_POTENTIAL (44%)
+2025-11-18 14:24:51.44
+b1dacceb
+User
+2025-11-18 06:24:51,444 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for DAYJOB: NORMAL (29%)
