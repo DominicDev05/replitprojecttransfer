@@ -1,0 +1,105 @@
+2025-11-17 15:32:31.31
+1584f33f
+User
+2025-11-17 07:32:31,318 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+
+2025-11-17 16:19:37.43
+1584f33f
+User
+2025-11-17 08:19:37,430 - __main__ - INFO - 💾 [DATABASE STARTUP] Driver: postgresql
+2025-11-17 16:26:23.82
+1584f33f
+User
+2025-11-17 08:26:23,823 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-17 18:34:03.71
+7cfba990
+User
+2025-11-17 10:34:03,719 - __main__ - INFO - 💾 [DATABASE STARTUP] Driver: postgresql
+2025-11-17 19:30:39.14
+7cfba990
+User
+2025-11-17 11:30:39,147 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-17 21:36:04.22
+7cfba990
+User
+2025-11-17 13:36:04,229 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 01:01:11.68
+17ed0515
+User
+2025-11-17 17:01:11,684 - __main__ - INFO - 💾 [DATABASE STARTUP] Driver: postgresql
+2025-11-18 02:01:28.43
+f3f3730a
+User
+2025-11-17 18:01:28,438 - __main__ - INFO - 💾 [DATABASE STARTUP] Driver: postgresql
+2025-11-18 03:04:29.64
+f3f3730a
+User
+2025-11-17 19:04:29,642 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 05:10:15.39
+aef98e38
+User
+2025-11-17 21:10:15,390 - __main__ - INFO - 💾 [DATABASE STARTUP] Driver: postgresql
+2025-11-18 05:23:21.96
+aef98e38
+User
+2025-11-17 21:23:21,968 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 06:38:52.37
+aef98e38
+User
+2025-11-17 22:38:52,379 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 06:48:40.85
+aef98e38
+User
+2025-11-17 22:48:40,853 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 06:55:02.45
+aef98e38
+User
+2025-11-17 22:55:02,455 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 07:32:28.65
+aef98e38
+User
+2025-11-17 23:32:28,656 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 07:54:28.90
+aef98e38
+User
+2025-11-17 23:54:28,905 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 08:41:49.91
+a92486cb
+User
+2025-11-18 00:41:49,916 - __main__ - INFO - 💾 [DATABASE STARTUP] Driver: postgresql
+2025-11-18 08:50:16.52
+b1dacceb
+User
+2025-11-18 00:50:16,527 - __main__ - INFO - 💾 [DATABASE STARTUP] Driver: postgresql
+2025-11-18 10:17:57.36
+b1dacceb
+User
+2025-11-18 02:17:57,368 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 14:13:38.08
+b1dacceb
+User
+2025-11-18 06:13:38,087 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 15:23:27.63
+1635cf21
+User
+2025-11-18 07:23:27,639 - __main__ - INFO - 💾 [DATABASE STARTUP] Driver: postgresql
+2025-11-18 19:12:20.80
+1635cf21
+User
+2025-11-18 11:12:20,803 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-19 00:05:14.59
+1635cf21
+User
+2025-11-18 16:05:14,599 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-19 04:15:18.96
+1635cf21
+User
+2025-11-18 20:15:18,965 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-19 04:28:16.86
+1635cf21
+User
+2025-11-18 20:28:16,861 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-19 05:22:26.71
+1635cf21
+User
+2025-11-18 21:22:26,712 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...

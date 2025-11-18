@@ -1,0 +1,105 @@
+2025-11-18 06:48:39.95
+aef98e38
+User
+2025-11-17 22:48:39,957 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+
+2025-11-18 06:48:40.85
+aef98e38
+User
+2025-11-17 22:48:40,853 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 06:55:01.57
+aef98e38
+User
+2025-11-17 22:55:01,572 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-18 06:55:02.45
+aef98e38
+User
+2025-11-17 22:55:02,455 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 07:17:33.61
+aef98e38
+User
+2025-11-17 23:17:33,616 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing exit to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-18 07:32:28.65
+aef98e38
+User
+2025-11-17 23:32:28,656 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 07:54:28.90
+aef98e38
+User
+2025-11-17 23:54:28,905 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 08:41:49.91
+a92486cb
+User
+2025-11-18 00:41:49,916 - __main__ - INFO - 💾 [DATABASE STARTUP] Connected to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-18 08:50:16.52
+b1dacceb
+User
+2025-11-18 00:50:16,526 - __main__ - INFO - 💾 [DATABASE STARTUP] Connected to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-18 10:17:56.28
+b1dacceb
+User
+2025-11-18 02:17:56,281 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-18 10:17:57.36
+b1dacceb
+User
+2025-11-18 02:17:57,368 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 10:44:35.45
+b1dacceb
+User
+2025-11-18 02:44:35,457 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing exit to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-18 14:13:37.22
+b1dacceb
+User
+2025-11-18 06:13:37,219 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-18 14:13:38.08
+b1dacceb
+User
+2025-11-18 06:13:38,087 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-18 15:23:27.63
+1635cf21
+User
+2025-11-18 07:23:27,639 - __main__ - INFO - 💾 [DATABASE STARTUP] Connected to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-18 19:12:19.83
+1635cf21
+User
+2025-11-18 11:12:19,838 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-18 19:12:20.80
+1635cf21
+User
+2025-11-18 11:12:20,803 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-19 00:05:13.64
+1635cf21
+User
+2025-11-18 16:05:13,641 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-19 00:05:14.59
+1635cf21
+User
+2025-11-18 16:05:14,599 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-19 00:54:44.83
+1635cf21
+User
+2025-11-18 16:54:44,836 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing exit to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-19 04:15:18.22
+1635cf21
+User
+2025-11-18 20:15:18,225 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-19 04:15:18.96
+1635cf21
+User
+2025-11-18 20:15:18,965 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-19 04:28:16.11
+1635cf21
+User
+2025-11-18 20:28:16,116 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-19 04:28:16.86
+1635cf21
+User
+2025-11-18 20:28:16,861 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-19 05:22:25.70
+1635cf21
+User
+2025-11-18 21:22:25,709 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-19 05:22:26.71
+1635cf21
+User
+2025-11-18 21:22:26,712 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...

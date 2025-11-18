@@ -1,6 +1,7 @@
 import os
 from datetime import datetime
-from sqlalchemy import Index, UniqueConstraint
+from sqlalchemy import Index, UniqueConstraint, text
+from sqlalchemy.dialects.postgresql import JSONB
 from app import app, db
 import logging
 
@@ -182,6 +183,7 @@ class ExitSignal(db.Model):
     missed_roi_pct = db.Column(db.Float)  # Missed profit: roi_7d_later - exit_roi_pct (negative = sold too early)
     exit_quality_score = db.Column(db.Float)  # 0-100 quality score: was this a good exit?
     ai_learned_at = db.Column(db.DateTime)  # When passive tracker updated this (for tracking completion)
+    learning_outcome = db.Column(db.String(50))  # "sold_too_early", "sold_perfectly", "sold_at_good_time", "could_have_held_longer"
     
     # Indexes for AI learning queries
     __table_args__ = (
@@ -190,6 +192,7 @@ class ExitSignal(db.Model):
         Index('idx_outcome_category', 'outcome_category'),
         Index('idx_entry_signal_type', 'entry_signal_type'),
         Index('idx_ai_learned', 'ai_learned_at'),
+        Index('idx_learning_outcome', 'learning_outcome'),
     )
 
 class PositionContext(db.Model):
@@ -260,6 +263,81 @@ class PositionContext(db.Model):
         Index('idx_position_token_active', 'token_address', 'is_active'),
         Index('idx_position_consensus', 'consensus_state'),
         Index('idx_position_created', 'created_at'),
+    )
+
+class PassiveLearningState(db.Model):
+    """
+    Passive Learning Tracker - 7-Day Post-Exit Monitoring
+    
+    Tracks tokens for 7 days after we exit to learn if we sold too early or at the right time.
+    This table is the database persistence layer for the passive tracker JSON files.
+    """
+    __tablename__ = 'passive_learning_states'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Token identification
+    address = db.Column(db.String(64), unique=True, nullable=False, index=True)
+    symbol = db.Column(db.String(50), nullable=False)
+    name = db.Column(db.String(200))
+    
+    # Exit information (when we stopped active monitoring)
+    exit_time = db.Column(db.DateTime, nullable=False)
+    exit_price = db.Column(db.Float, nullable=False)
+    exit_market_cap = db.Column(db.Float, nullable=False)
+    exit_roi_pct = db.Column(db.Float, nullable=False)
+    exit_reason = db.Column(db.String(50))
+    
+    # Entry information (for reference)
+    entry_price = db.Column(db.Float)
+    entry_market_cap = db.Column(db.Float)
+    entry_time = db.Column(db.DateTime)
+    
+    # Learning tracking
+    learning_start_time = db.Column(db.DateTime, nullable=False, index=True)
+    last_check_time = db.Column(db.DateTime, index=True)
+    check_count = db.Column(db.Integer, default=0)
+    
+    # Current state (updated during 7-day tracking)
+    current_price = db.Column(db.Float, default=0.0)
+    current_market_cap = db.Column(db.Float, default=0.0)
+    current_roi_vs_exit = db.Column(db.Float, default=0.0)
+    peak_price_after_exit = db.Column(db.Float, default=0.0)
+    peak_mc_after_exit = db.Column(db.Float, default=0.0)
+    max_roi_after_exit = db.Column(db.Float, default=0.0)
+    
+    # Movement tracking for "dead" detection
+    last_significant_movement_time = db.Column(db.DateTime)
+    hours_stagnant = db.Column(db.Float, default=0.0)
+    
+    # API failure tracking
+    consecutive_api_failures = db.Column(db.Integer, default=0)
+    max_consecutive_failures = db.Column(db.Integer, default=35)
+    
+    # Status
+    status = db.Column(db.String(20), default='ACTIVE', index=True)
+    stop_reason = db.Column(db.String(200))
+    
+    # AI learning outcome
+    learning_outcome = db.Column(db.String(50), index=True)
+    
+    # Moonshot tracking
+    moonshot_confidence_at_exit = db.Column(db.Float, default=0.0)
+    moonshot_classification_at_exit = db.Column(db.String(20), default='UNKNOWN')
+    moonshot_signals_at_exit = db.Column(JSONB, nullable=False, server_default=text("'[]'::jsonb"), default=list)
+    missed_moonshot = db.Column(db.Boolean, nullable=False, server_default=text('false'), default=False)
+    
+    # Timestamps
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    
+    # Indexes for querying
+    __table_args__ = (
+        Index('idx_pls_address', 'address'),
+        Index('idx_pls_status', 'status'),
+        Index('idx_pls_learning_start', 'learning_start_time'),
+        Index('idx_pls_last_check', 'last_check_time'),
+        Index('idx_pls_outcome', 'learning_outcome'),
     )
 
 class HourlyStatistics(db.Model):
