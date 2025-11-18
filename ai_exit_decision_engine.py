@@ -1267,11 +1267,32 @@ class AIExitDecisionEngine:
             score += 0.15
         
         # ATH Dump Detection (MEMECOIN-AWARE: -20% to -50% is NORMAL volatility!)
+        # 🔥 ARCHITECT FIX: High liquidity + high volume = normal volatility even with -40% pullbacks
+        # Issue: 67 dude had -31% pullback with 31% liquidity + massive volume but got panic sold
         # Research shows: 30-50% intraday swings are common, only 8% of coins survive 60 days
-        # Only panic on SEVERE dumps (>50%), not normal memecoin volatility
         is_dumping_from_ath = context.get('is_dumping_from_ath', False)
         dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
         time_since_ath = context.get('time_since_ath_minutes', 999)
+        
+        # Get liquidity and volume ratios to detect high-activity pumps
+        # 🚨 SECURITY FIX: Use LATEST data from context, not stale token_data
+        liquidity = context.get('liquidity', 0)
+        market_cap = context.get('market_cap', 1)
+        volume_24h = context.get('volume_24h', 0)
+        volume_5m = volume_24h / 288 if volume_24h > 0 else 0  # Conservative estimate
+        
+        liquidity_ratio = liquidity / max(market_cap, 1)
+        volume_5m_ratio = volume_5m / max(market_cap, 1)
+        
+        # 🚨 SECURITY: Verify liquidity hasn't collapsed (check entry vs current)
+        entry_liquidity = context.get('entry_liquidity', liquidity)
+        liquidity_drop_pct = 0
+        if entry_liquidity > 0:
+            liquidity_drop_pct = ((entry_liquidity - liquidity) / entry_liquidity) * 100
+        
+        # Liquidity must be BOTH high AND stable (not draining)
+        high_liquidity = (liquidity_ratio >= 0.20) and (liquidity_drop_pct < 30)  # <30% drop from entry
+        high_volume = volume_5m_ratio >= 0.05     # >=5% 5min volume (very active)
         
         # Get multi-timeframe analysis for gating moderate dumps
         mtf_reversal = context.get('multi_timeframe_reversal', {})
@@ -1282,22 +1303,34 @@ class AIExitDecisionEngine:
             score += 0.6
             logger.error(f"🚨 CRITICAL RUG DUMP: {dump_from_ath_pct:.1f}% dump from ATH - likely rug pull!")
         elif dump_from_ath_pct > 40 and time_since_ath < 10:
-            # SEVERE dump from recent ATH (>40% in <10 min) = serious concern (immediate exit)
-            score += 0.35
-            logger.warning(f"⚠️ SEVERE ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes")
-        elif dump_from_ath_pct > 30 and time_since_ath < 5:
-            # 🎯 FIX PANIC SELLS: MODERATE fast dump (>30% in <5 min) - REQUIRE multi-timeframe bearish confirmation
-            # This prevents partial exits during healthy uptrends with normal volatility
-            if timeframes_bearish >= 2:  # At least 2 timeframes must be bearish
+            # ARCHITECT FIX: Check if this is a high-activity pump before treating as severe dump
+            if high_liquidity and high_volume:
+                # High activity + good liquidity = this is just normal memecoin volatility!
+                logger.info(f"🚀 NORMAL PUMP VOLATILITY: {dump_from_ath_pct:.1f}% pullback BUT liquidity={liquidity_ratio:.1%}, volume={volume_5m_ratio:.1%}")
+                logger.info(f"🚀 High activity = healthy pump cycle, not a dump! Holding position.")
+                # NO score penalty - this is normal behavior for active memecoins
+            else:
+                # Low liquidity or low volume + big pullback = genuine concern
+                score += 0.35
+                logger.warning(f"⚠️ SEVERE ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes (low liquidity/volume)")
+        elif dump_from_ath_pct > 30 and time_since_ath < 10:
+            # 🎯 ARCHITECT FIX: <=40% pullbacks within 10 min + high activity = NORMAL memecoin behavior
+            if high_liquidity and high_volume:
+                # High activity regime = pullbacks are normal, don't panic!
+                logger.info(f"🚀 HEALTHY PULLBACK: {dump_from_ath_pct:.1f}% dip with excellent fundamentals (liq={liquidity_ratio:.1%}, vol={volume_5m_ratio:.1%})")
+                logger.info(f"🚀 This is normal memecoin volatility in an active pump - HOLDING")
+                # NO score penalty - let the pump continue!
+            elif timeframes_bearish >= 2:
+                # Low activity + multiple bearish timeframes = genuine concern
                 score += 0.20
                 logger.info(f"📉 Moderate ATH dump: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes + {timeframes_bearish} bearish timeframes")
             else:
                 # Normal volatility in uptrend - HOLD and let it recover
                 logger.info(f"✅ HEALTHY DIP: {dump_from_ath_pct:.1f}% dump but only {timeframes_bearish}/3 timeframes bearish - normal correction")
-        elif dump_from_ath_pct <= 25:
-            # NORMAL MEMECOIN VOLATILITY: -25% or less is standard volatility
+        elif dump_from_ath_pct <= 30:
+            # NORMAL MEMECOIN VOLATILITY: <=30% is standard volatility
             # Research: 30-50% intraday swings are common, don't panic!
-            logger.info(f"✅ Normal volatility: {dump_from_ath_pct:.1f}% dip from ATH (within normal -20% to -50% range)")
+            logger.info(f"✅ Normal volatility: {dump_from_ath_pct:.1f}% dip from ATH (within normal range)")
             # No score penalty - this is expected behavior
         
         # Market Correlation Analysis (Improvement #5)
@@ -1418,10 +1451,31 @@ class AIExitDecisionEngine:
             score += 0.2
         
         # ATH Dump Detection (MEMECOIN-AWARE: -20% to -50% is NORMAL!)
-        # Only panic on REAL rugs (>60%) or severe dumps (>40%), not normal volatility
+        # 🔥 ARCHITECT FIX: High liquidity + high volume = normal volatility even with -40% pullbacks
+        # Only panic on REAL rugs (>60%) or severe dumps (>40% with low liquidity), not normal volatility
         is_dumping_from_ath = context.get('is_dumping_from_ath', False)
         dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
         time_since_ath = context.get('time_since_ath_minutes', 999)
+        
+        # Get liquidity and volume ratios (reuse from partial exit logic above)
+        # 🚨 SECURITY FIX: Use LATEST data from context, not stale token_data
+        liquidity = context.get('liquidity', 0)
+        market_cap = context.get('market_cap', 1)
+        volume_24h = context.get('volume_24h', 0)
+        volume_5m = volume_24h / 288 if volume_24h > 0 else 0
+        
+        liquidity_ratio = liquidity / max(market_cap, 1)
+        volume_5m_ratio = volume_5m / max(market_cap, 1)
+        
+        # 🚨 SECURITY: Verify liquidity hasn't collapsed
+        entry_liquidity = context.get('entry_liquidity', liquidity)
+        liquidity_drop_pct = 0
+        if entry_liquidity > 0:
+            liquidity_drop_pct = ((entry_liquidity - liquidity) / entry_liquidity) * 100
+        
+        # Liquidity must be BOTH high AND stable (not draining)
+        high_liquidity = (liquidity_ratio >= 0.20) and (liquidity_drop_pct < 30)
+        high_volume = volume_5m_ratio >= 0.05
         
         if is_dumping_from_ath:
             # Rapid dump from ATH - STRONG full exit signal ONLY on severe dumps
@@ -1430,13 +1484,23 @@ class AIExitDecisionEngine:
                 score += 0.6
                 logger.error(f"🚨 RUG PULL DETECTED: {dump_from_ath_pct:.1f}% dump from ATH!")
             elif dump_from_ath_pct > 40:
-                # Severe dump (>40%) - exit NOW (immediate, no multi-timeframe check needed)
-                score += 0.5
-                logger.error(f"🚨 SEVERE ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes - FULL EXIT RECOMMENDED")
+                # ARCHITECT FIX: Check liquidity + volume before treating as severe dump
+                if high_liquidity and high_volume:
+                    # High activity = this is normal volatility, not a dump!
+                    logger.info(f"🚀 NORMAL PUMP VOLATILITY (FULL EXIT): {dump_from_ath_pct:.1f}% pullback with excellent fundamentals")
+                    # NO score penalty - high activity regime protects against panic
+                else:
+                    # Low liquidity/volume + >40% dump = genuine severe dump
+                    score += 0.5
+                    logger.error(f"🚨 SEVERE ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes - FULL EXIT RECOMMENDED (low liquidity/volume)")
             elif dump_from_ath_pct > 25:
-                # 🎯 FIX PANIC SELLS: Moderate ATH dump (25-40%) - REQUIRE multi-timeframe bearish confirmation
-                # This prevents selling healthy uptrends during normal memecoin volatility (e.g., Erebus, MORA)
-                if timeframes_bearish >= 2:  # At least 2 timeframes must be bearish
+                # 🎯 ARCHITECT FIX: Check high activity regime first
+                if high_liquidity and high_volume:
+                    # High activity = pullback is normal memecoin behavior
+                    logger.info(f"🚀 HEALTHY VOLATILITY (FULL EXIT): {dump_from_ath_pct:.1f}% dip with excellent fundamentals - holding position")
+                    # NO score penalty - high activity overrides dump detection
+                elif timeframes_bearish >= 2:
+                    # Low activity + multiple bearish timeframes = caution
                     score += 0.25
                     logger.warning(f"⚠️ MODERATE ATH DUMP: {dump_from_ath_pct:.1f}% dump + {timeframes_bearish} bearish timeframes - caution warranted")
                 else:

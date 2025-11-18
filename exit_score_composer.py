@@ -96,6 +96,39 @@ class ExitScoreComposer:
                 'ml_risk': ml_score
             }
             
+            # 🔥 ARCHITECT FIX: Cap structure penalty during high-activity pumps
+            # Issue: SPACECAT & 67 dude had excellent liquidity + massive volume but got -0.9 structure penalty
+            # Fix: When liquidity >=20% AND volume >=5%, cap structure penalty to prevent panic sells
+            # 🚨 SECURITY FIX: Use LATEST data from technical_context, not stale token_data
+            liquidity = technical_context.get('liquidity', 0)
+            market_cap = technical_context.get('market_cap', 1)
+            volume_24h = technical_context.get('volume_24h', 0)
+            
+            # Estimate 5m volume from 24h (conservative: 24h / 288 intervals)
+            volume_5m = volume_24h / 288 if volume_24h > 0 else 0
+            
+            liquidity_ratio = liquidity / max(market_cap, 1)
+            volume_5m_ratio = volume_5m / max(market_cap, 1)
+            
+            # 🚨 SECURITY: Verify liquidity hasn't collapsed (check entry vs current)
+            entry_liquidity = technical_context.get('entry_liquidity', liquidity)
+            liquidity_drop_pct = 0
+            if entry_liquidity > 0:
+                liquidity_drop_pct = ((entry_liquidity - liquidity) / entry_liquidity) * 100
+            
+            # Liquidity must be BOTH high AND stable (not draining)
+            high_liquidity = (liquidity_ratio >= 0.20) and (liquidity_drop_pct < 30)  # <30% drop from entry
+            high_volume = volume_5m_ratio >= 0.05     # >=5% 5min volume (very active)
+            
+            original_structure = component_scores['structure']
+            
+            if high_liquidity and high_volume and original_structure < -0.3:
+                # High activity + good liquidity = memecoin is still bullish despite support breaks
+                # Cap penalty at -0.4 to keep exit_score in "ride volatility" range
+                component_scores['structure'] = max(-0.4, original_structure)
+                logger.info(f"🚀 HIGH ACTIVITY DETECTED: Liquidity={liquidity_ratio:.1%}, Volume={volume_5m_ratio:.1%}")
+                logger.info(f"🚀 Structure penalty capped: {original_structure:.2f} → {component_scores['structure']:.2f} (volatility is normal!)")
+            
             # Calculate base score
             exit_score = (
                 self.weights['trend'] * self._normalize_to_score(component_scores['trend']) +
@@ -105,13 +138,24 @@ class ExitScoreComposer:
                 self.weights['ml_risk'] * ml_score
             )
             
-            # 5. Apply HOLD boost if at support in uptrend
+            # 5. Apply HOLD boost if at support in uptrend OR high activity regime
             hold_boost_applied = False
+            boost_reason = None
+            
             if tech_scores['is_at_support_in_uptrend']:
-                logger.info(f"🛡️ CHART-AWARE HOLD BOOST: Price at support in uptrend - "
-                           f"adding +{self.support_uptrend_boost} to exit score")
                 exit_score += self.support_uptrend_boost
                 hold_boost_applied = True
+                boost_reason = "at support in uptrend"
+                logger.info(f"🛡️ CHART-AWARE HOLD BOOST: Price at support in uptrend - "
+                           f"adding +{self.support_uptrend_boost} to exit score")
+            elif high_liquidity and high_volume:
+                # NEW: High activity boost - even if breaking support, high volume + liquidity = still bullish
+                activity_boost = 0.25  # Smaller than support boost but still significant
+                exit_score += activity_boost
+                hold_boost_applied = True
+                boost_reason = "high activity regime"
+                logger.info(f"🚀 HIGH ACTIVITY BOOST: Excellent liquidity + massive volume - "
+                           f"adding +{activity_boost} to exit score (normal volatility)")
             
             # Clamp to [-1, 1] range
             exit_score = max(-1.0, min(1.0, exit_score))
@@ -128,6 +172,10 @@ class ExitScoreComposer:
                 'component_scores': component_scores,
                 'technical_scores': tech_scores,
                 'hold_boost_applied': hold_boost_applied,
+                'boost_reason': boost_reason,
+                'high_activity_regime': (high_liquidity and high_volume),
+                'liquidity_ratio': liquidity_ratio,
+                'volume_5m_ratio': volume_5m_ratio,
                 'reasoning': reasoning,
                 'confidence': confidence,
                 'timestamp': datetime.now().isoformat()
