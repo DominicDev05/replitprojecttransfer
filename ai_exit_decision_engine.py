@@ -450,31 +450,52 @@ class AIExitDecisionEngine:
             context = self.context_aggregator.get_technical_context(token_data, tracking_state)
             
             # 🔥 HARD DRAWDOWN GUARD: Deterministic exit before score evaluation
-            # Prevents scoring system from being too "patient" with major losses
-            # This is a FAILSAFE that runs BEFORE AI scoring to catch severe drawdowns
+            # ARCHITECT FIX: Only applies AFTER significant time/profit - prevents panic sells during entry volatility
+            # Gates: (1) time_in_trade >= 60 min AND (2) max_roi >= 50%
+            # Prevents SPACECAT/67dude style panic exits where normal -30% dips triggered guard in first 10 minutes
             current_roi = context.get('current_roi', 0)
+            time_in_trade_hours = context.get('time_in_trade_hours', 0)
+            max_roi = tracking_state.max_roi_pct if hasattr(tracking_state, 'max_roi_pct') else current_roi
             ath_roi = tracking_state.all_time_high_roi if hasattr(tracking_state, 'all_time_high_roi') else current_roi
             drawdown_from_ath = ath_roi - current_roi if ath_roi > current_roi else 0
             
-            # CRITICAL: If we've dropped >20% from ATH, force immediate exit
-            # This overrides ALL AI scoring to prevent Pochita-style +37%→-4% disasters
+            # GATED DRAWDOWN PROTECTION: Only force exit if drawdown >20% AND both safety gates are met
+            # Gate 1: Time in trade >= 60 minutes (prevent entry volatility panic)
+            # Gate 2: Max ROI >= 50% (only protect real profits, not entry noise)
             if drawdown_from_ath > 20:
-                logger.error(f"🚨 HARD DRAWDOWN GUARD TRIGGERED!")
-                logger.error(f"🚨 ATH ROI: +{ath_roi:.1f}% → Current: +{current_roi:.1f}% = {drawdown_from_ath:.1f}% drawdown")
-                logger.error(f"🚨 OVERRIDE: Forcing immediate exit - drawdown exceeds 20% safety limit")
+                time_gate_met = time_in_trade_hours >= 1.0  # 60+ minutes
+                profit_gate_met = max_roi >= 50.0  # Had real profits to protect
                 
-                return ExitDecision(
-                    action_type='sell',
-                    percent_to_exit=100.0,
-                    reasoning=f'🚨 HARD DRAWDOWN GUARD: Dropped {drawdown_from_ath:.1f}% from ATH ROI (+{ath_roi:.1f}% → +{current_roi:.1f}%). Exceeds 20% safety limit - forcing immediate exit to protect capital.',
-                    pattern_analysis=pattern_analysis,
-                    confidence=1.0,
-                    technical_context={'drawdown_guard': True, 'ath_roi': ath_roi, 'current_roi': current_roi, 'drawdown': drawdown_from_ath},
-                    risk_assessment={'risk_level': 'CRITICAL', 'drawdown_exceeded': True},
-                    potential_upside=0.0,
-                    decision_timestamp=time.time(),
-                    exit_score_result=None  # Bypassed AI scoring
-                )
+                if time_gate_met and profit_gate_met:
+                    # BOTH gates met - this is protecting real profits after significant hold time
+                    logger.error(f"🚨 HARD DRAWDOWN GUARD TRIGGERED!")
+                    logger.error(f"🚨 ATH ROI: +{ath_roi:.1f}% → Current: +{current_roi:.1f}% = {drawdown_from_ath:.1f}% drawdown")
+                    logger.error(f"🚨 Gates: Time={time_in_trade_hours:.1f}h (>=1h ✓), Max ROI={max_roi:.1f}% (>=50% ✓)")
+                    logger.error(f"🚨 OVERRIDE: Forcing immediate exit - protecting capital after major drawdown from real profits")
+                    
+                    return ExitDecision(
+                        action_type='sell',
+                        percent_to_exit=100.0,
+                        reasoning=f'🚨 HARD DRAWDOWN GUARD: Dropped {drawdown_from_ath:.1f}% from ATH ROI (+{ath_roi:.1f}% → +{current_roi:.1f}%). Time in trade: {time_in_trade_hours:.1f}h, Max ROI: {max_roi:.1f}%. Both protection gates met - forcing exit to protect capital.',
+                        pattern_analysis=pattern_analysis,
+                        confidence=1.0,
+                        technical_context={'drawdown_guard': True, 'ath_roi': ath_roi, 'current_roi': current_roi, 'drawdown': drawdown_from_ath, 'time_hours': time_in_trade_hours, 'max_roi': max_roi},
+                        risk_assessment={'risk_level': 'CRITICAL', 'drawdown_exceeded': True, 'gates_met': True},
+                        potential_upside=0.0,
+                        decision_timestamp=time.time(),
+                        exit_score_result=None  # Bypassed AI scoring
+                    )
+                elif time_gate_met or profit_gate_met:
+                    # Only ONE gate met - suggest partial exit but don't force 100%
+                    logger.warning(f"⚠️ DRAWDOWN WARNING: {drawdown_from_ath:.1f}% drawdown detected but gates not fully met")
+                    logger.warning(f"⚠️ Time={time_in_trade_hours:.1f}h ({'✓' if time_gate_met else '✗'} >=1h), Max ROI={max_roi:.1f}% ({'✓' if profit_gate_met else '✗'} >=50%)")
+                    logger.warning(f"⚠️ Allowing AI scoring to continue - will recommend partial exit if appropriate")
+                    # Continue to AI scoring - don't force exit
+                else:
+                    # NEITHER gate met - this is normal memecoin entry volatility!
+                    logger.info(f"📊 Early-trade drawdown: {drawdown_from_ath:.1f}% from ATH (Time: {time_in_trade_hours*60:.0f}min, Max ROI: {max_roi:.1f}%)")
+                    logger.info(f"📊 NORMAL MEMECOIN VOLATILITY - Gates not met, continuing with AI analysis")
+                    # Continue to AI scoring - this is expected memecoin behavior
             
             # Add cached pattern analysis to context (fetched once above)
             if pattern_analysis:
