@@ -613,6 +613,7 @@ class PassiveLearningTracker:
         try:
             with open(file_path, 'w') as f:
                 json.dump(state.to_dict(), f, indent=2)
+            logger.info(f"💾 Passive learning state saved for {state.symbol}")
         except Exception as e:
             logger.error(f"❌ Failed to save learning state for {state.symbol}: {e}")
     

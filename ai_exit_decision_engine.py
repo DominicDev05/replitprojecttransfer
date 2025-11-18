@@ -536,7 +536,7 @@ class AIExitDecisionEngine:
                             setattr(position_ctx, field, value)
                         
                         db.session.commit()
-                        logger.debug(f"💾 Updated position_contexts with moonshot data: {context.get('moonshot_classification')} ({context.get('moonshot_confidence', 0):.0%})")
+                        logger.info(f"💾 Saved moonshot data for {token_data.get('symbol')}: {context.get('moonshot_classification')} ({context.get('moonshot_confidence', 0):.0%})")
                     else:
                         logger.warning(f"⚠️ No active position_contexts found for {token_data.get('symbol')} - skipping moonshot data save")
                         
