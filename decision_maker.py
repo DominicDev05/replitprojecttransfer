@@ -50,90 +50,139 @@ class IntelligentDecisionMaker:
             self.meta_matcher = None
             logger.warning("Meta trend matcher not available")
         
-        # V2 CONVICTION SCORING - Simple additive points system (0-12 points)
-        # Sniper Mode: 9+ points, Early Entry: 7+ points (lowered to capture missed opportunities)
-        self.sniper_threshold = 9       # ≥9 points for sniper signals (was 10)
-        self.early_entry_threshold = 7  # ≥7 points for early entry signals (was 6)
+        # V2.1 CONVICTION SCORING - Momentum-weighted system (0-15 points)
+        # 🎯 ARCHITECT FIX #4: Recalibrated thresholds for 15-point scale
+        # Previous 9/12 = 75%, 7/12 = 58% → New 12/15 = 80%, 9/15 = 60%
+        self.sniper_threshold = 12      # ≥12 points for sniper signals (80% bar)
+        self.early_entry_threshold = 9  # ≥9 points for early entry signals (60% bar)
         
     def calculate_additive_conviction(self, token_data: Dict[str, Any]) -> int:
         """
-        V2 Additive Conviction Scoring (0-12 points)
+        V2 Additive Conviction Scoring (0-15 points) - REWEIGHTED FOR MOMENTUM
         
-        Awards clear points for measurable performance indicators:
-        - 2 points each: Tweet Count (20+), Unique Users (12+), Avg Engagement (400+), Volume Spike, Chart Momentum
-        - 1 point each: High Engagement Ratio/Army tag, Narrative Match
+        🎯 ARCHITECT FIX #4: Reweighted toward entry momentum, volume expansion, age freshness
+        
+        Previous system rewarded static social metrics → sob/crashout dumped, True Adam pumped but scored 2/15
+        New system rewards ACTIVE momentum → prevents buying into dumps, catches pumps early
+        
+        Point allocation (0-15 total):
+        - Entry Momentum (3 points): 5min price velocity + volume expansion
+        - Age Freshness (2 points): Prefer <4h tokens
+        - Volume Spike (2 points): 2x above 30min average
+        - Chart Momentum (2 points): Positive price slope
+        - Social Activity (3 points): Tweets/Users/Engagement (reduced from 6 points)
+        - Community Signals (2 points): Engagement ratio/Narrative
+        - Emergency Boost (1 point): Low-cap breakouts <$150K
         
         Args:
             token_data: Token data dictionary
             
         Returns:
-            Conviction score (0-12 points)
+            Conviction score (0-15 points)
         """
         try:
             score = 0
             token_name_display = token_data.get("name", "Unknown")
-            logger.info(f"🧪 Starting V2 conviction scoring for {token_name_display}")
+            logger.info(f"🧪 Starting V2.1 REWEIGHTED conviction scoring for {token_name_display}")
             
-            # Factor 1: Tweet Count (2 points)
-            tweet_count = token_data.get("tweet_count", 0)
-            if tweet_count >= 20:
-                score += 2
-                logger.info(f"Factor 1: Tweet Count {tweet_count} ≥ 20 (✅ +2 points)")
-            else:
-                logger.info(f"Factor 1: Tweet Count {tweet_count} < 20 (❌ 0 points)")
-            
-            # Factor 2: Unique Users (2 points)
-            unique_users = token_data.get("unique_users", 0)
-            if unique_users >= 12:
-                score += 2
-                logger.info(f"Factor 2: Unique Users {unique_users} ≥ 12 (✅ +2 points)")
-            else:
-                logger.info(f"Factor 2: Unique Users {unique_users} < 12 (❌ 0 points)")
-            
-            # Factor 3: Average Engagement (2 points)
-            avg_engagement = token_data.get("avg_engagement", 0)
-            if avg_engagement >= 400:
-                score += 2
-                logger.info(f"Factor 3: Avg Engagement {avg_engagement:.2f} ≥ 400 (✅ +2 points)")
-            else:
-                logger.info(f"Factor 3: Avg Engagement {avg_engagement:.2f} < 400 (❌ 0 points)")
-            
-            # Factor 4: Active Community Tag or High Engagement Ratio (1 point)
-            engagement_ratio = token_data.get("engagement_ratio", 0)
-            token_name = token_data.get("token_name", "").lower()
-            if engagement_ratio >= 0.10 or "army" in token_name:
-                score += 1
-                logger.info(f"Factor 4: Engagement Ratio {engagement_ratio:.3f} ≥ 0.10 (✅ +1 point)")
-            else:
-                logger.info(f"Factor 4: Engagement Ratio {engagement_ratio:.3f} < 0.10 (❌ 0 points)")
-            
-            # Factor 5: Volume Spike (2 points)
+            # 🎯 PRIORITY FACTOR 1: ENTRY MOMENTUM (3 points) - NEW!
+            # This catches True Adam (+78.8%) and rejects sob/crashout dumps
+            price_change_5min_pct = token_data.get("price_change_5min_pct", 0)
             volume_5min = float(token_data.get("volume_5min", 0))
+            volume_24h = token_data.get("volume_24h", 1)
+            avg_5min_volume_rate = volume_24h / 288 if volume_24h > 0 else 0
+            volume_expansion_ratio = volume_5min / avg_5min_volume_rate if avg_5min_volume_rate > 0 else 0
+            
+            momentum_points = 0
+            if price_change_5min_pct > 8 and volume_expansion_ratio > 0.5:
+                momentum_points = 3  # Perfect entry: Rising + Volume expansion
+                logger.info(f"Factor 1: ENTRY MOMENTUM +{price_change_5min_pct:.1f}% + {volume_expansion_ratio:.2f}x volume (✅ +3 points)")
+            elif price_change_5min_pct > 3 or volume_expansion_ratio > 0.8:
+                momentum_points = 2  # Good entry: Either rising OR strong volume
+                logger.info(f"Factor 1: ENTRY MOMENTUM +{price_change_5min_pct:.1f}% or {volume_expansion_ratio:.2f}x volume (✅ +2 points)")
+            elif price_change_5min_pct > 0:
+                momentum_points = 1  # Weak entry: At least not declining
+                logger.info(f"Factor 1: ENTRY MOMENTUM +{price_change_5min_pct:.1f}% (⚠️ +1 point)")
+            else:
+                logger.info(f"Factor 1: ENTRY MOMENTUM {price_change_5min_pct:.1f}% (❌ 0 points - Declining!)")
+            score += momentum_points
+            
+            # 🎯 PRIORITY FACTOR 2: AGE FRESHNESS (2 points) - NEW!
+            # Favor <4h tokens, penalize >8h tokens
+            age_hours = token_data.get("age_hours", 24)
+            if age_hours <= 2:
+                score += 2
+                logger.info(f"Factor 2: AGE FRESHNESS {age_hours:.1f}h (✅ +2 points - Very fresh)")
+            elif age_hours <= 4:
+                score += 1
+                logger.info(f"Factor 2: AGE FRESHNESS {age_hours:.1f}h (✅ +1 point - Fresh)")
+            else:
+                logger.info(f"Factor 2: AGE FRESHNESS {age_hours:.1f}h (❌ 0 points - Aging)")
+            
+            # Factor 3: Volume Spike (2 points) - KEPT
             volume_30min_avg = float(token_data.get("volume_30min_avg", 1))
             threshold_2x = 2 * volume_30min_avg
-            if volume_5min >= 30000 or (volume_5min >= threshold_2x * 0.99):  # Allow 1% tolerance for floating point precision
+            if volume_5min >= 30000 or (volume_5min >= threshold_2x * 0.99):
                 score += 2
-                logger.info(f"Factor 5: Volume Spike ${volume_5min:,.2f} ≥ 2x avg (✅ +2 points)")
+                logger.info(f"Factor 3: VOLUME SPIKE ${volume_5min:,.2f} ≥ 2x avg (✅ +2 points)")
             else:
-                logger.info(f"Factor 5: Volume Spike ${volume_5min:,.2f} < 2x avg (❌ 0 points)")
+                logger.info(f"Factor 3: VOLUME SPIKE ${volume_5min:,.2f} < 2x avg (❌ 0 points)")
             
-            # Factor 6: Chart Momentum (2 points)
+            # Factor 4: Chart Momentum (2 points) - KEPT
             price_slope = token_data.get("price_slope", 0)
             if price_slope > 0:
                 score += 2
-                logger.info(f"Factor 6: Chart Momentum {price_slope:.4f} > 0 (✅ +2 points)")
+                logger.info(f"Factor 4: CHART MOMENTUM {price_slope:.4f} > 0 (✅ +2 points)")
             else:
-                logger.info(f"Factor 6: Chart Momentum {price_slope:.4f} ≤ 0 (❌ 0 points)")
+                logger.info(f"Factor 4: CHART MOMENTUM {price_slope:.4f} ≤ 0 (❌ 0 points)")
             
-            # Factor 7: Narrative Matching (1 point)
+            # Factor 5: Social Activity (3 points) - REDUCED from 6 points
+            tweet_count = token_data.get("tweet_count", 0)
+            unique_users = token_data.get("unique_users", 0)
+            avg_engagement = token_data.get("avg_engagement", 0)
+            
+            social_points = 0
+            if tweet_count >= 20:
+                social_points += 1
+                logger.info(f"Factor 5a: Tweets {tweet_count} ≥ 20 (✅ +1 point)")
+            if unique_users >= 12:
+                social_points += 1
+                logger.info(f"Factor 5b: Users {unique_users} ≥ 12 (✅ +1 point)")
+            if avg_engagement >= 400:
+                social_points += 1
+                logger.info(f"Factor 5c: Engagement {avg_engagement:.0f} ≥ 400 (✅ +1 point)")
+            
+            if social_points == 0:
+                logger.info(f"Factor 5: SOCIAL ACTIVITY (❌ 0/3 points)")
+            score += social_points
+            
+            # Factor 6: Community Signals (2 points)
+            engagement_ratio = token_data.get("engagement_ratio", 0)
             narrative_match = token_data.get("narrative_match", False)
-            if narrative_match:
-                score += 1
-                logger.info(f"Factor 7: Narrative Match True (✅ +1 point)")
-            else:
-                logger.info(f"Factor 7: Narrative Match False (❌ 0 points)")
+            token_name = token_data.get("token_name", "").lower()
             
-            logger.info(f"🎯 Final V2 conviction score for {token_name_display}: {score}/12 points")
+            community_points = 0
+            if engagement_ratio >= 0.10 or "army" in token_name:
+                community_points += 1
+                logger.info(f"Factor 6a: ENGAGEMENT RATIO {engagement_ratio:.3f} (✅ +1 point)")
+            if narrative_match:
+                community_points += 1
+                logger.info(f"Factor 6b: NARRATIVE MATCH (✅ +1 point)")
+            
+            if community_points == 0:
+                logger.info(f"Factor 6: COMMUNITY SIGNALS (❌ 0/2 points)")
+            score += community_points
+            
+            # Factor 7: Emergency Boost for Low-Cap Breakouts (1 point) - NEW!
+            market_cap = token_data.get("market_cap", 999999)
+            if market_cap < 150000 and momentum_points >= 2:
+                score += 1
+                logger.info(f"Factor 7: LOW-CAP BREAKOUT ${market_cap:,.0f} + momentum (✅ +1 point)")
+            else:
+                logger.info(f"Factor 7: LOW-CAP BREAKOUT (❌ 0 points)")
+            
+            logger.info(f"🎯 Final V2.1 REWEIGHTED conviction score for {token_name_display}: {score}/15 points")
+            logger.info(f"📊 Breakdown: Momentum={momentum_points}/3, Age={age_hours:.1f}h, Social={social_points}/3, Community={community_points}/2")
             return score
             
         except Exception as e:

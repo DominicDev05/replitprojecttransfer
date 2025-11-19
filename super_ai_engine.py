@@ -174,9 +174,88 @@ class SuperAIEngine:
             logger.info(f"📊 [SUPER AI INPUT] MC=${market_cap:,.0f}, Liq=${liquidity:,.0f}, Social={social_score}, Age={age_hours:.1f}h")
             logger.info(f"📊 [SUPER AI INPUT] Volume24h=${volume_24h:,.0f}, Tweets={tweet_count}, Users={unique_users}")
             
+            # 🎯 ARCHITECT FIX #1: REAL-TIME ENTRY MOMENTUM GATING
+            # Prevent buying into dumps like crashout (-22.4%) and sob (-11.8%)
+            # Require ACTIVE momentum, not just static fundamentals
+            
+            price_change_5min_pct = token_data.get('price_change_5min_pct', 0)
+            volume_5min = token_data.get('volume_5min', 0)
+            
+            # 🎯 ARCHITECT REQUIREMENT: Enforce POSITIVE ROI velocity + volume expansion
+            
+            # Rule 1: HARD REJECT declining/flat momentum (must be actively rising)
+            if price_change_5min_pct <= 0:
+                logger.warning(f"❌ [MOMENTUM GATE] {token_name_display} HARD REJECTED: Non-positive 5min momentum ({price_change_5min_pct:.1f}%) - Must be actively rising!")
+                return {
+                    'signal_type': 'REJECT',
+                    'confidence': 15.0,
+                    'ai_reasoning': f"Hard reject: Token showing {price_change_5min_pct:.1f}% momentum (not rising). Only buy tokens with active positive momentum.",
+                    'category': 'NO_MOMENTUM',
+                    'pattern_match_count': 0,
+                    'historical_win_rate': 0
+                }
+            
+            # Rule 2: HARD REJECT stale tokens (>4h old regardless of volume)
+            # Architect requirement: 4-6h freshness enforcement
+            if age_hours > 4:
+                logger.warning(f"❌ [MOMENTUM GATE] {token_name_display} HARD REJECTED: Too old ({age_hours:.1f}h) - pump likely already happened")
+                return {
+                    'signal_type': 'REJECT',
+                    'confidence': 20.0,
+                    'ai_reasoning': f"Hard reject: Token {age_hours:.1f}h old exceeds 4h freshness window. Early pumps happen in first 4h.",
+                    'category': 'STALE_TOKEN',
+                    'pattern_match_count': 0,
+                    'historical_win_rate': 0
+                }
+            
+            # Rule 3: HARD REJECT insufficient volume expansion
+            # Calculate 24h volume rate per 5 minutes = (volume_24h / 288 5min periods)
+            avg_5min_volume_rate = volume_24h / 288 if volume_24h > 0 else 0
+            volume_expansion_ratio = volume_5min / avg_5min_volume_rate if avg_5min_volume_rate > 0 else 0
+            
+            # Require volume expansion ≥0.25x (25% of average 5min rate) for BUY signals
+            if volume_expansion_ratio < 0.25:
+                logger.warning(f"❌ [MOMENTUM GATE] {token_name_display} HARD REJECTED: Low volume expansion {volume_expansion_ratio:.2f}x (need ≥0.25x vs 24h rate)")
+                return {
+                    'signal_type': 'REJECT',
+                    'confidence': 18.0,
+                    'ai_reasoning': f"Hard reject: 5min volume ${volume_5min:,.0f} is only {volume_expansion_ratio:.2f}x vs 24h rate (need ≥0.25x). Insufficient buying pressure.",
+                    'category': 'LOW_VOLUME_EXPANSION',
+                    'pattern_match_count': 0,
+                    'historical_win_rate': 0
+                }
+            
             # Base confidence starts at 50% (neutral)
             confidence = 50.0
             confidence_factors = []
+            
+            # 🎯 MOMENTUM SCORING: Reward active momentum (positive 5min price change + volume)
+            if price_change_5min_pct > 5:
+                boost = 15
+                confidence += boost
+                confidence_factors.append(f"+{boost}% (strong 5min momentum +{price_change_5min_pct:.1f}%)")
+            elif price_change_5min_pct > 0:
+                boost = 8
+                confidence += boost
+                confidence_factors.append(f"+{boost}% (positive 5min momentum +{price_change_5min_pct:.1f}%)")
+            elif price_change_5min_pct < -3:
+                penalty = 12
+                confidence -= penalty
+                confidence_factors.append(f"-{penalty}% (weak 5min momentum {price_change_5min_pct:.1f}%)")
+            
+            # Age freshness bonus (favor <4h tokens)
+            if age_hours <= 2:
+                boost = 8
+                confidence += boost
+                confidence_factors.append(f"+{boost}% (very fresh token {age_hours:.1f}h)")
+            elif age_hours <= 4:
+                boost = 4
+                confidence += boost
+                confidence_factors.append(f"+{boost}% (fresh token {age_hours:.1f}h)")
+            elif age_hours > 8:
+                penalty = 8
+                confidence -= penalty
+                confidence_factors.append(f"-{penalty}% (aging token {age_hours:.1f}h)")
             
             # === SOCIAL SCORE BOOST (0-20%) ===
             if social_score >= 80:
@@ -315,9 +394,15 @@ class SuperAIEngine:
                 else:
                     confidence_factors.append(f"{age_adjustment:.0f}% (age risk)")
             
+            # 🎯 ARCHITECT FIX #3: WASH TRADING + ISOLATED SPIKE DETECTION
             # === SUSPICIOUS PATTERNS (0-20%) ===
             if market_cap > 0 and volume_24h > 0:
                 vol_mc_ratio = volume_24h / market_cap
+                
+                # Isolated spike detection: High volume but minimal price movement = wash trading
+                volume_price_efficiency = abs(price_change_5min_pct) / (volume_5min / market_cap) if volume_5min > 0 and market_cap > 0 else 0
+                is_isolated_spike = volume_5min > avg_5min_volume_rate * 5 and abs(price_change_5min_pct) < 3
+                
                 if vol_mc_ratio > 10:  # Extreme volume manipulation
                     penalty = 20
                     confidence -= penalty
@@ -326,6 +411,13 @@ class SuperAIEngine:
                     penalty = 10
                     confidence -= penalty
                     confidence_factors.append(f"-{penalty}% (suspicious volume {vol_mc_ratio:.1f}x)")
+                
+                # Wash trading: Isolated volume spikes without price movement
+                if is_isolated_spike and age_hours > 4:
+                    penalty = 15
+                    confidence -= penalty
+                    confidence_factors.append(f"-{penalty}% (isolated spike: ${volume_5min:,.0f} volume but only {price_change_5min_pct:.1f}% price move)")
+                    logger.warning(f"⚠️ [WASH TRADING] {token_name_display}: Isolated spike detected (5min vol ${volume_5min:,.0f}, price {price_change_5min_pct:.1f}%)")
             
             # === PENALTY CAP: Max -40% total from penalties ===
             total_penalties = sum(abs(float(f.split('%')[0])) for f in confidence_factors if '-' in f)

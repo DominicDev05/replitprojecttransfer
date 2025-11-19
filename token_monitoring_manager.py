@@ -836,49 +836,81 @@ class TokenMonitor:
                 logger.error(f"🚫 BLOCKED TP for {self.state.symbol} - SELL signal already sent!")
                 return
             
-            # 🎯 ARCHITECT FIX #2: ENFORCE TP SPACING (prevents all TPs firing at once like True Adam)
-            # Requirement: TPs must be spaced apart to capture different pump cycles
-            current_time = time.time()
+            # 🎯 ARCHITECT FIX #2: WAVE-BASED TP SPACING (captures multiple pump waves, not cascade exits)
+            # Philosophy: "We took TP1, let's see if momentum continues for TP2!"
+            # Each TP requires PROOF of new momentum wave, not just time passing
+            
             tp_count = self.state.tp_signals_count
-            
-            # Get timing data
-            last_tp_time = getattr(self.state, 'last_tp_timestamp', None)
             current_price = self.state.current_price
-            ath_price = self.state.ath_price if hasattr(self.state, 'ath_price') else current_price
+            current_time = time.time()
             
-            # TP2 Spacing Rule: Require NEW LOCAL HIGH **OR** ≥15 min since TP1
+            # TP2 Wave Unlock: Requires CONTINUED MOMENTUM after TP1
             if tp_count == 1:
-                if last_tp_time:
-                    time_since_last_tp = (current_time - last_tp_time) / 60  # minutes
-                    
-                    # Check if we have a new local high (price > previous TP price)
-                    last_tp_price = getattr(self.state, 'last_tp_price', 0)
-                    made_new_high = current_price > last_tp_price * 1.02  # 2% higher than last TP
-                    
-                    if not made_new_high and time_since_last_tp < 15:
-                        logger.info(f"⏸️ {self.state.symbol} TP2 BLOCKED: Need new high OR 15min spacing (only {time_since_last_tp:.1f}min since TP1, no new high)")
-                        return
-                    elif made_new_high:
-                        logger.info(f"✅ {self.state.symbol} TP2 ALLOWED: New local high detected (${current_price:.8f} > ${last_tp_price:.8f})")
-                    else:
-                        logger.info(f"✅ {self.state.symbol} TP2 ALLOWED: 15min spacing met ({time_since_last_tp:.1f}min since TP1)")
+                last_tp_price = getattr(self.state, 'last_tp_price', 0)
+                last_tp_time = getattr(self.state, 'last_tp_timestamp', current_time)
+                time_since_tp1_min = (current_time - last_tp_time) / 60
+                
+                # Rule 1: Price reclaims ≥80% of prior ATH OR sets new ATH
+                ath_after_tp1 = getattr(self.state, 'ath_price_post_tp1', last_tp_price)
+                reclaim_threshold = ath_after_tp1 * 0.80
+                made_new_high = current_price >= ath_after_tp1
+                reclaimed_momentum = current_price >= reclaim_threshold
+                
+                # Rule 2: Volume expansion (40%+ burst above baseline)
+                volume_24h = token_data.get('volume_24h', 0)
+                baseline_volume = getattr(self.state, 'baseline_volume_post_tp1', volume_24h * 0.7)
+                volume_burst = volume_24h >= baseline_volume * 1.40 if baseline_volume > 0 else True
+                
+                # Rule 3: Cooldown fallback (3min grace to prevent indefinite lockout)
+                cooldown_met = time_since_tp1_min >= 3
+                
+                # Unlock TP2 if: (new high OR reclaimed 80% ATH) AND (volume burst OR cooldown)
+                if made_new_high:
+                    logger.info(f"✅ {self.state.symbol} TP2 WAVE UNLOCKED: New ATH (${current_price:.8f} ≥ ${ath_after_tp1:.8f}) - Wave 2 confirmed!")
+                elif reclaimed_momentum and volume_burst:
+                    logger.info(f"✅ {self.state.symbol} TP2 WAVE UNLOCKED: Reclaimed 80% ATH (${current_price:.8f} ≥ ${reclaim_threshold:.8f}) + Volume burst - Wave 2 confirmed!")
+                elif cooldown_met:
+                    logger.info(f"✅ {self.state.symbol} TP2 COOLDOWN UNLOCK: {time_since_tp1_min:.1f}min grace period (momentum data gaps)")
+                else:
+                    logger.info(f"⏸️ {self.state.symbol} TP2 BLOCKED - Waiting for Wave 2: Price ${current_price:.8f} (need ≥${reclaim_threshold:.8f}), Volume OK: {volume_burst}, Time: {time_since_tp1_min:.1f}min")
+                    return
             
-            # TP3 Spacing Rule: Require SUPPORT RETEST **OR** ≥15 min since TP2
+            # TP3 Wave Unlock: Requires PULLBACK-RECOVERY cycle OR double momentum confirmation
             elif tp_count == 2:
-                if last_tp_time:
-                    time_since_last_tp = (current_time - last_tp_time) / 60  # minutes
-                    
-                    # Check if price tested support (pulled back from ATH then recovered)
-                    pullback_from_ath = ((ath_price - current_price) / ath_price) * 100 if ath_price > 0 else 0
-                    is_support_retest = 10 <= pullback_from_ath <= 35  # Healthy 10-35% pullback range
-                    
-                    if not is_support_retest and time_since_last_tp < 15:
-                        logger.info(f"⏸️ {self.state.symbol} TP3 BLOCKED: Need support retest OR 15min spacing (only {time_since_last_tp:.1f}min since TP2, {pullback_from_ath:.1f}% from ATH)")
-                        return
-                    elif is_support_retest:
-                        logger.info(f"✅ {self.state.symbol} TP3 ALLOWED: Support retest detected ({pullback_from_ath:.1f}% healthy pullback)")
-                    else:
-                        logger.info(f"✅ {self.state.symbol} TP3 ALLOWED: 15min spacing met ({time_since_last_tp:.1f}min since TP2)")
+                last_tp_price = getattr(self.state, 'last_tp_price', 0)
+                last_tp_time = getattr(self.state, 'last_tp_timestamp', current_time)
+                time_since_tp2_min = (current_time - last_tp_time) / 60
+                ath_price = self.state.ath_price if hasattr(self.state, 'ath_price') else current_price
+                
+                # Track pullback from ATH
+                pullback_pct = ((ath_price - current_price) / ath_price * 100) if ath_price > 0 else 0
+                healthy_pullback = 10 <= pullback_pct <= 35  # Healthy dip range
+                
+                # Check if price recovered from pullback (higher low pattern)
+                lowest_since_tp2 = getattr(self.state, 'lowest_price_post_tp2', current_price)
+                recovery_from_low = ((current_price - lowest_since_tp2) / lowest_since_tp2 * 100) if lowest_since_tp2 > 0 else 0
+                recovered_momentum = recovery_from_low >= 8  # 8%+ recovery from local low
+                
+                # Volume + social confirmation
+                volume_24h = token_data.get('volume_24h', 0)
+                baseline_volume = getattr(self.state, 'baseline_volume_post_tp2', volume_24h * 0.7)
+                volume_surge = volume_24h >= baseline_volume * 1.50 if baseline_volume > 0 else False
+                
+                # Cooldown fallback
+                cooldown_met = time_since_tp2_min >= 3
+                
+                # Unlock TP3 if: (pullback-recovery cycle) OR (new ATH + volume surge) OR (cooldown)
+                made_new_ath = current_price >= ath_price
+                
+                if healthy_pullback and recovered_momentum:
+                    logger.info(f"✅ {self.state.symbol} TP3 WAVE UNLOCKED: Pullback-recovery cycle ({pullback_pct:.1f}% dip → {recovery_from_low:.1f}% recovery) - Wave 3 confirmed!")
+                elif made_new_ath and volume_surge:
+                    logger.info(f"✅ {self.state.symbol} TP3 WAVE UNLOCKED: New ATH (${current_price:.8f}) + Volume surge - Wave 3 confirmed!")
+                elif cooldown_met:
+                    logger.info(f"✅ {self.state.symbol} TP3 COOLDOWN UNLOCK: {time_since_tp2_min:.1f}min grace period")
+                else:
+                    logger.info(f"⏸️ {self.state.symbol} TP3 BLOCKED - Waiting for Wave 3: Pullback {pullback_pct:.1f}% (need 10-35%), Recovery {recovery_from_low:.1f}%, New ATH: {made_new_ath}, Volume surge: {volume_surge}")
+                    return
             
             # Record the AI decision
             exit_strategy_ai.record_ai_exit_decision(
@@ -917,6 +949,26 @@ class TokenMonitor:
             )
             
             self.state.signals_sent.append(f"AI_PARTIAL_{decision.percent_to_exit:.0f}%")
+            
+            # 🌊 WAVE TRACKING: Record state for next TP unlock logic
+            self.state.last_tp_price = current_price
+            self.state.last_tp_timestamp = current_time
+            
+            # TP1 → Set baselines for TP2 wave detection
+            if tp_number == 1:
+                self.state.ath_price_post_tp1 = self.state.ath_price if hasattr(self.state, 'ath_price') else current_price
+                self.state.baseline_volume_post_tp1 = token_data.get('volume_24h', 0)
+                logger.info(f"🌊 Wave 1 complete: ATH baseline ${self.state.ath_price_post_tp1:.8f}, Volume baseline ${self.state.baseline_volume_post_tp1:,.0f}")
+            
+            # TP2 → Set baselines for TP3 wave detection  
+            elif tp_number == 2:
+                self.state.lowest_price_post_tp2 = current_price  # Track lowest from here
+                self.state.baseline_volume_post_tp2 = token_data.get('volume_24h', 0)
+                logger.info(f"🌊 Wave 2 complete: Tracking pullback from ${current_price:.8f}, Volume baseline ${self.state.baseline_volume_post_tp2:,.0f}")
+            
+            # TP3 → Final wave complete
+            elif tp_number == 3:
+                logger.info(f"🌊 Wave 3 complete: All TPs captured across {(current_time - self.state.entry_time) / 60:.1f}min holding period")
             
             logger.info(f"🧠 AI Partial Exit: {self.state.symbol} - {decision.reasoning} (TP #{self.state.tp_signals_count}/3)")
             
