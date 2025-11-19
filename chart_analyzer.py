@@ -212,6 +212,10 @@ class ChartAnalyzer:
             peak_distance = ((max_historical_price - current_price) / max_historical_price * 100) if max_historical_price > 0 else 0
             indicators['peak_distance_pct'] = peak_distance
             
+            # Support/Resistance Analysis
+            support_data = self._calculate_support_resistance(prices, current_price, price_history)
+            indicators.update(support_data)
+            
             # EXPERT: Entry timing analysis - detect if overextended (post-pump)
             entry_timing = self._analyze_entry_timing(indicators, prices, current_price)
             indicators.update(entry_timing)
@@ -220,6 +224,7 @@ class ChartAnalyzer:
                        f"slope={indicators.get('price_slope', 0):.6f}, "
                        f"peak_distance={peak_distance:.1f}%, "
                        f"h1_change={indicators.get('change_h1', 0):.1f}%, "
+                       f"support_conf={indicators.get('support_confidence', 0):.2f}, "
                        f"entry_signal={indicators.get('entry_signal', 'NEUTRAL')}")
             
         except Exception as e:
@@ -262,6 +267,126 @@ class ChartAnalyzer:
         except Exception as e:
             logger.error(f"Error calculating RSI: {e}")
             return 50.0  # Return neutral on error
+    
+    def _calculate_support_resistance(self, prices: List[float], current_price: float, price_history: List[Dict[str, Any]]) -> Dict[str, Any]:
+        """
+        Calculate dynamic support and resistance levels using multiple methods:
+        - VWAP bands (volume-weighted average price)
+        - Anchored lows (recent swing lows)
+        - Demand zones (price clustering)
+        
+        Returns support_confidence (0-1) indicating bounce vs breakdown
+        """
+        try:
+            support_data = {}
+            
+            if len(prices) < 3:
+                return {
+                    'support_level': current_price * 0.95,
+                    'resistance_level': current_price * 1.05,
+                    'support_confidence': 0.5,
+                    'support_validation': 'UNKNOWN'
+                }
+            
+            # Method 1: Anchored Lows (recent swing lows as support)
+            recent_low = min(prices[-5:]) if len(prices) >= 5 else min(prices)
+            all_time_low = min(prices)
+            
+            # Method 2: Demand Zones (price levels with high volume clusters)
+            # Group prices into bands and find high-volume zones
+            price_min = min(prices)
+            price_max = max(prices)
+            price_range = price_max - price_min
+            
+            if price_range > 0:
+                num_bands = min(10, len(prices))  # Create price bands
+                band_width = price_range / num_bands
+                
+                # Calculate volume at each price level
+                volume_by_band = {}
+                for point in price_history:
+                    price = point['price']
+                    volume = point.get('volume', 0)
+                    band_idx = int((price - price_min) / band_width) if band_width > 0 else 0
+                    band_idx = min(band_idx, num_bands - 1)
+                    volume_by_band[band_idx] = volume_by_band.get(band_idx, 0) + volume
+                
+                # Find strongest demand zone (highest volume band)
+                if volume_by_band:
+                    strongest_band = max(volume_by_band, key=volume_by_band.get)
+                    demand_zone_price = price_min + (strongest_band * band_width)
+                else:
+                    demand_zone_price = recent_low
+            else:
+                demand_zone_price = recent_low
+            
+            # Method 3: VWAP-based support (volume-weighted moving average)
+            if len(price_history) >= 3:
+                total_pv = sum(point['price'] * point.get('volume', 1) for point in price_history)
+                total_volume = sum(point.get('volume', 1) for point in price_history)
+                vwap = total_pv / total_volume if total_volume > 0 else current_price
+                
+                # VWAP bands (±10% for volatile memecoins)
+                vwap_support = vwap * 0.90
+                vwap_resistance = vwap * 1.10
+            else:
+                vwap = current_price
+                vwap_support = current_price * 0.90
+                vwap_resistance = current_price * 1.10
+            
+            # Aggregate support level (weighted average of methods)
+            support_level = (recent_low * 0.4) + (demand_zone_price * 0.3) + (vwap_support * 0.3)
+            resistance_level = max(prices) * 0.95  # Recent high as resistance
+            
+            # Calculate Support Confidence (0-1)
+            # Higher confidence = price holding well above support
+            distance_from_support = ((current_price - support_level) / support_level * 100) if support_level > 0 else 0
+            
+            if distance_from_support > 15:
+                # Price well above support - strong position
+                support_confidence = 0.9
+                support_validation = "STRONG_ABOVE_SUPPORT"
+            elif distance_from_support > 5:
+                # Price above support - healthy
+                support_confidence = 0.7
+                support_validation = "ABOVE_SUPPORT"
+            elif distance_from_support > 0:
+                # Price slightly above support - testing support
+                support_confidence = 0.5
+                support_validation = "TESTING_SUPPORT"
+            elif distance_from_support > -3:
+                # Price slightly below support - possible bounce or breakdown
+                support_confidence = 0.3
+                support_validation = "AT_SUPPORT"
+            else:
+                # Price well below support - breakdown
+                support_confidence = 0.1
+                support_validation = "SUPPORT_BREAKDOWN"
+            
+            support_data = {
+                'support_level': support_level,
+                'resistance_level': resistance_level,
+                'support_confidence': support_confidence,
+                'support_validation': support_validation,
+                'distance_from_support_pct': distance_from_support,
+                'vwap': vwap,
+                'recent_low': recent_low,
+                'demand_zone': demand_zone_price
+            }
+            
+            logger.info(f"📊 Support Analysis: level=${support_level:.8f}, confidence={support_confidence:.2f}, "
+                       f"validation={support_validation}, distance={distance_from_support:.1f}%")
+            
+            return support_data
+            
+        except Exception as e:
+            logger.error(f"Error calculating support/resistance: {e}")
+            return {
+                'support_level': current_price * 0.95,
+                'resistance_level': current_price * 1.05,
+                'support_confidence': 0.5,
+                'support_validation': 'ERROR'
+            }
     
     def _analyze_entry_timing(self, indicators: Dict[str, Any], prices: List[float], current_price: float) -> Dict[str, Any]:
         """

@@ -146,6 +146,272 @@ class SuperAIEngine:
             logger.error(f"❌ Error loading historical data: {e}", exc_info=True)
             self.historical_data = []
     
+    def calculate_fundamental_strength(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Calculate fundamental strength score (0-5) based on social, community, and liquidity metrics.
+        
+        Tiers:
+        - Low: <2.0
+        - Medium: 2.0-3.5
+        - High: ≥3.5
+        
+        Returns dict with fundamental_strength, tier, and breakdown
+        """
+        try:
+            # Social Metrics (0-2 points)
+            tweet_count = token_data.get('tweet_count', 0)
+            unique_users = token_data.get('unique_users', 0)
+            avg_engagement = token_data.get('avg_engagement', 0)
+            
+            social_score = 0.0
+            if tweet_count >= 30:
+                social_score += 0.8
+            elif tweet_count >= 20:
+                social_score += 0.5
+            elif tweet_count >= 10:
+                social_score += 0.3
+            
+            if unique_users >= 20:
+                social_score += 0.6
+            elif unique_users >= 15:
+                social_score += 0.4
+            elif unique_users >= 10:
+                social_score += 0.2
+            
+            if avg_engagement >= 500:
+                social_score += 0.6
+            elif avg_engagement >= 300:
+                social_score += 0.4
+            elif avg_engagement >= 150:
+                social_score += 0.2
+            
+            social_score = min(2.0, social_score)  # Cap at 2.0
+            
+            # Community Metrics (0-2 points)
+            holder_count = token_data.get('holder_count', 0)
+            top_holder_pct = token_data.get('top_holder_pct', 100)
+            has_narrative = bool(token_data.get('narrative_match', False))
+            engagement_ratio = token_data.get('engagement_ratio', 0)
+            
+            community_score = 0.0
+            if holder_count >= 100:
+                community_score += 0.6
+            elif holder_count >= 50:
+                community_score += 0.4
+            elif holder_count >= 25:
+                community_score += 0.2
+            
+            if top_holder_pct < 20:
+                community_score += 0.6
+            elif top_holder_pct < 30:
+                community_score += 0.4
+            elif top_holder_pct < 40:
+                community_score += 0.2
+            
+            if has_narrative:
+                community_score += 0.4
+            
+            if engagement_ratio >= 30:
+                community_score += 0.4
+            elif engagement_ratio >= 20:
+                community_score += 0.2
+            
+            community_score = min(2.0, community_score)  # Cap at 2.0
+            
+            # Liquidity Metrics (0-1 point)
+            liquidity = token_data.get('liquidity', 0)
+            market_cap = token_data.get('market_cap', 0)
+            volume_24h = token_data.get('volume_24h', 0)
+            
+            liquidity_score = 0.0
+            if liquidity >= 50000:
+                liquidity_score += 0.4
+            elif liquidity >= 30000:
+                liquidity_score += 0.3
+            elif liquidity >= 15000:
+                liquidity_score += 0.2
+            
+            if market_cap > 0:
+                liq_mc_ratio = liquidity / market_cap
+                if liq_mc_ratio >= 0.3:
+                    liquidity_score += 0.3
+                elif liq_mc_ratio >= 0.2:
+                    liquidity_score += 0.2
+                elif liq_mc_ratio >= 0.1:
+                    liquidity_score += 0.1
+            
+            if volume_24h >= 100000:
+                liquidity_score += 0.3
+            elif volume_24h >= 50000:
+                liquidity_score += 0.2
+            elif volume_24h >= 25000:
+                liquidity_score += 0.1
+            
+            liquidity_score = min(1.0, liquidity_score)  # Cap at 1.0
+            
+            # Total Fundamental Strength (0-5)
+            fundamental_strength = social_score + community_score + liquidity_score
+            
+            # Classify tier
+            if fundamental_strength >= 3.5:
+                tier = "HIGH"
+            elif fundamental_strength >= 2.0:
+                tier = "MEDIUM"
+            else:
+                tier = "LOW"
+            
+            result = {
+                'fundamental_strength': round(fundamental_strength, 2),
+                'tier': tier,
+                'social_score_component': round(social_score, 2),
+                'community_score_component': round(community_score, 2),
+                'liquidity_score_component': round(liquidity_score, 2)
+            }
+            
+            logger.info(f"💪 Fundamental Strength: {fundamental_strength:.2f}/5.0 ({tier}) - "
+                       f"Social={social_score:.2f}, Community={community_score:.2f}, Liquidity={liquidity_score:.2f}")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error calculating fundamental strength: {e}")
+            return {
+                'fundamental_strength': 2.5,
+                'tier': "MEDIUM",
+                'social_score_component': 0.0,
+                'community_score_component': 0.0,
+                'liquidity_score_component': 0.0
+            }
+    
+    def classify_momentum_recovery(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Classify momentum state using 3-sample trend analysis instead of single snapshot.
+        
+        Detects:
+        - rising: Consistent upward momentum
+        - pullback_reclaim: Dip followed by recovery (tutu pattern)
+        - flat: Sideways price action
+        - dumping: Continued decline (sob/crashout pattern)
+        
+        Returns momentum_state and supporting data
+        """
+        try:
+            # Get multi-timeframe price changes
+            price_change_m5 = token_data.get('price_change_5min_pct', 0)  # 5-minute
+            price_change_h1 = token_data.get('price_change_h1', 0)        # 1-hour
+            price_change_h4 = token_data.get('price_change_h4', 0)        # 4-hour
+            
+            # Get volume data
+            volume_5min = float(token_data.get('volume_5min', 0))
+            volume_24h = token_data.get('volume_24h', 1)
+            avg_5min_volume = volume_24h / 288 if volume_24h > 0 else 0
+            volume_pulse = volume_5min / avg_5min_volume if avg_5min_volume > 0 else 0
+            
+            # Get support context if available
+            support_confidence = token_data.get('support_confidence', 0.5)
+            support_validation = token_data.get('support_validation', 'UNKNOWN')
+            
+            # 3-Sample Trend Analysis
+            # Sample 1: Long-term (4h) - where did we come from?
+            # Sample 2: Mid-term (1h) - recent trend direction
+            # Sample 3: Short-term (5min) - current momentum
+            
+            momentum_state = None
+            confidence = 0.5
+            
+            # Pattern 1: RISING - Consistent upward momentum
+            if price_change_m5 > 3 and price_change_h1 > 0 and volume_pulse >= 0.4:
+                momentum_state = "rising"
+                confidence = 0.8
+                pattern = "Strong uptrend across timeframes with volume confirmation"
+            
+            # Pattern 2: PULLBACK_RECLAIM - Dip then recovery (TUTU PATTERN)
+            # Key: Recent dip but showing recovery signs with support holding
+            elif (price_change_m5 < 0 and price_change_h1 < -5 and  # Recent dip
+                  support_confidence >= 0.4 and  # Support holding
+                  volume_pulse >= 0.4):  # Volume on potential bounce
+                momentum_state = "pullback_reclaim"
+                confidence = 0.6
+                pattern = "Pullback to support with volume - potential bounce setup"
+            
+            # Pattern 2b: V-Shaped Recovery (short dip, quick recovery)
+            elif (price_change_m5 > 0 and price_change_h1 < -10 and price_change_h1 > -40 and
+                  volume_pulse >= 0.6):  # Strong volume on recovery
+                momentum_state = "pullback_reclaim"
+                confidence = 0.7
+                pattern = "V-shaped recovery from pullback with strong volume"
+            
+            # Pattern 3: DUMPING - Consistent downward pressure (SOB/CRASHOUT PATTERN)
+            elif (price_change_m5 <= 0 and price_change_h1 < -15 and
+                  support_validation in ["SUPPORT_BREAKDOWN", "AT_SUPPORT"] and
+                  volume_pulse < 0.3):  # Low volume = no buying interest
+                momentum_state = "dumping"
+                confidence = 0.9
+                pattern = "Continued decline with support breakdown - avoid"
+            
+            # Pattern 3b: Death Spiral
+            elif price_change_h1 < -40 or price_change_h4 < -60:
+                momentum_state = "dumping"
+                confidence = 0.95
+                pattern = "Death spiral - massive decline across timeframes"
+            
+            # Pattern 4: FLAT - Sideways consolidation
+            elif abs(price_change_m5) < 2 and abs(price_change_h1) < 10:
+                momentum_state = "flat"
+                confidence = 0.7
+                pattern = "Sideways price action - consolidation"
+            
+            # Pattern 5: Weak Bounce Attempt (classify as flat or dumping)
+            elif price_change_m5 > 0 and price_change_h1 < -20:
+                if support_confidence < 0.3:
+                    momentum_state = "dumping"
+                    confidence = 0.7
+                    pattern = "Weak bounce attempt after major decline - likely to fail"
+                else:
+                    momentum_state = "flat"
+                    confidence = 0.6
+                    pattern = "Weak bounce after decline - wait for confirmation"
+            
+            # Default: Classify based on 5-min trend if no clear pattern
+            else:
+                if price_change_m5 > 0:
+                    momentum_state = "rising"
+                    confidence = 0.5
+                    pattern = "Slight positive momentum"
+                else:
+                    momentum_state = "dumping"
+                    confidence = 0.6
+                    pattern = "Negative momentum without recovery signs"
+            
+            result = {
+                'momentum_state': momentum_state,
+                'momentum_confidence': round(confidence, 2),
+                'momentum_pattern': pattern,
+                'price_trend_5min': price_change_m5,
+                'price_trend_1h': price_change_h1,
+                'price_trend_4h': price_change_h4,
+                'volume_pulse': round(volume_pulse, 2),
+                'support_confidence': support_confidence
+            }
+            
+            logger.info(f"🎯 Momentum State: {momentum_state.upper()} (confidence={confidence:.2f}) - {pattern}")
+            logger.info(f"🎯 Trends: 5min={price_change_m5:.1f}%, 1h={price_change_h1:.1f}%, 4h={price_change_h4:.1f}%, vol_pulse={volume_pulse:.1f}x")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error classifying momentum recovery: {e}")
+            return {
+                'momentum_state': 'flat',
+                'momentum_confidence': 0.5,
+                'momentum_pattern': 'Error in classification',
+                'price_trend_5min': 0,
+                'price_trend_1h': 0,
+                'price_trend_4h': 0,
+                'volume_pulse': 0,
+                'support_confidence': 0.5
+            }
+    
     def analyze_token(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
         """
         Main analysis function - returns comprehensive AI analysis with signal type
@@ -174,56 +440,94 @@ class SuperAIEngine:
             logger.info(f"📊 [SUPER AI INPUT] MC=${market_cap:,.0f}, Liq=${liquidity:,.0f}, Social={social_score}, Age={age_hours:.1f}h")
             logger.info(f"📊 [SUPER AI INPUT] Volume24h=${volume_24h:,.0f}, Tweets={tweet_count}, Users={unique_users}")
             
-            # 🎯 ARCHITECT FIX #1: REAL-TIME ENTRY MOMENTUM GATING
-            # Prevent buying into dumps like crashout (-22.4%) and sob (-11.8%)
-            # Require ACTIVE momentum, not just static fundamentals
+            # 🎯 USER-DRIVEN CONTEXT-AWARE ENTRY SYSTEM
+            # User feedback: "Dips are normal! We need strong fundamentals so we don't bail on our thesis."
+            # "Always check for support when entering!"
             
-            price_change_5min_pct = token_data.get('price_change_5min_pct', 0)
-            volume_5min = token_data.get('volume_5min', 0)
+            # Calculate fundamental strength (social + community + liquidity)
+            fundamental_data = self.calculate_fundamental_strength(token_data)
+            fundamental_strength = fundamental_data['fundamental_strength']
+            fundamental_tier = fundamental_data['tier']
             
-            # 🎯 ARCHITECT REQUIREMENT: Enforce POSITIVE ROI velocity + volume expansion
+            # Classify momentum state (rising, pullback_reclaim, flat, dumping)
+            momentum_data = self.classify_momentum_recovery(token_data)
+            momentum_state = momentum_data['momentum_state']
+            momentum_confidence = momentum_data['momentum_confidence']
+            volume_pulse = momentum_data['volume_pulse']
             
-            # Rule 1: HARD REJECT declining/flat momentum (must be actively rising)
-            if price_change_5min_pct <= 0:
-                logger.warning(f"❌ [MOMENTUM GATE] {token_name_display} HARD REJECTED: Non-positive 5min momentum ({price_change_5min_pct:.1f}%) - Must be actively rising!")
-                return {
-                    'signal_type': 'REJECT',
-                    'confidence': 15.0,
-                    'ai_reasoning': f"Hard reject: Token showing {price_change_5min_pct:.1f}% momentum (not rising). Only buy tokens with active positive momentum.",
-                    'category': 'NO_MOMENTUM',
-                    'pattern_match_count': 0,
-                    'historical_win_rate': 0
-                }
+            # Get support analysis (from chart_analyzer)
+            support_confidence = token_data.get('support_confidence', 0.5)
+            support_validation = token_data.get('support_validation', 'UNKNOWN')
             
-            # Rule 2: HARD REJECT stale tokens (>4h old regardless of volume)
-            # Architect requirement: 4-6h freshness enforcement
-            if age_hours > 4:
-                logger.warning(f"❌ [MOMENTUM GATE] {token_name_display} HARD REJECTED: Too old ({age_hours:.1f}h) - pump likely already happened")
+            # Context-Aware Decision Logic
+            should_reject = False
+            reject_reason = ""
+            
+            # Tier-Based Momentum Requirements
+            if fundamental_tier == "LOW":
+                # Low fundamentals: STRICT - require rising momentum only
+                if momentum_state != "rising":
+                    should_reject = True
+                    reject_reason = f"Low fundamentals ({fundamental_strength:.1f}/5.0) require RISING momentum, but token is {momentum_state.upper()}"
+                    logger.warning(f"❌ [CONTEXT GATE] {token_name_display} - {reject_reason}")
+            
+            elif fundamental_tier == "MEDIUM":
+                # Medium fundamentals: BALANCED - allow pullback if support holds
+                if momentum_state == "dumping":
+                    should_reject = True
+                    reject_reason = f"Medium fundamentals ({fundamental_strength:.1f}/5.0) cannot overcome DUMPING momentum"
+                    logger.warning(f"❌ [CONTEXT GATE] {token_name_display} - {reject_reason}")
+                elif momentum_state == "pullback_reclaim" and support_confidence < 0.6:
+                    should_reject = True
+                    reject_reason = f"Medium fundamentals allow pullback ONLY with strong support (have {support_confidence:.2f}, need ≥0.6)"
+                    logger.warning(f"❌ [CONTEXT GATE] {token_name_display} - {reject_reason}")
+                elif momentum_state == "flat" and support_validation == "SUPPORT_BREAKDOWN":
+                    should_reject = True
+                    reject_reason = f"Support breakdown detected - unsafe entry even with medium fundamentals"
+                    logger.warning(f"❌ [CONTEXT GATE] {token_name_display} - {reject_reason}")
+            
+            elif fundamental_tier == "HIGH":
+                # High fundamentals: FLEXIBLE - allow dips with strong conviction
+                if momentum_state == "dumping" and support_validation == "SUPPORT_BREAKDOWN":
+                    should_reject = True
+                    reject_reason = f"Support breakdown - even high fundamentals ({fundamental_strength:.1f}/5.0) can't save it"
+                    logger.warning(f"❌ [CONTEXT GATE] {token_name_display} - {reject_reason}")
+                elif momentum_state in ["pullback_reclaim", "flat"] and volume_pulse < 0.4:
+                    should_reject = True
+                    reject_reason = f"High fundamentals allow dips BUT need volume confirmation (have {volume_pulse:.2f}x, need ≥0.4x)"
+                    logger.warning(f"❌ [CONTEXT GATE] {token_name_display} - {reject_reason}")
+            
+            # Death spiral protection (applies to all tiers)
+            price_change_h1 = token_data.get('price_change_h1', 0)
+            if price_change_h1 < -50:
+                should_reject = True
+                reject_reason = f"Death spiral detected ({price_change_h1:.1f}% in 1h) - fundamentals irrelevant"
+                logger.warning(f"❌ [CONTEXT GATE] {token_name_display} - {reject_reason}")
+            
+            # Age gate (still enforce freshness)
+            if age_hours > 6:
+                should_reject = True
+                reject_reason = f"Too old ({age_hours:.1f}h > 6h) - early pump opportunity likely missed"
+                logger.warning(f"❌ [CONTEXT GATE] {token_name_display} - {reject_reason}")
+            
+            # Execute rejection if needed
+            if should_reject:
                 return {
                     'signal_type': 'REJECT',
                     'confidence': 20.0,
-                    'ai_reasoning': f"Hard reject: Token {age_hours:.1f}h old exceeds 4h freshness window. Early pumps happen in first 4h.",
-                    'category': 'STALE_TOKEN',
+                    'ai_reasoning': reject_reason,
+                    'category': 'CONTEXT_FILTERED',
+                    'fundamental_strength': fundamental_strength,
+                    'fundamental_tier': fundamental_tier,
+                    'momentum_state': momentum_state,
+                    'support_confidence': support_confidence,
                     'pattern_match_count': 0,
                     'historical_win_rate': 0
                 }
             
-            # Rule 3: HARD REJECT insufficient volume expansion
-            # Calculate 24h volume rate per 5 minutes = (volume_24h / 288 5min periods)
-            avg_5min_volume_rate = volume_24h / 288 if volume_24h > 0 else 0
-            volume_expansion_ratio = volume_5min / avg_5min_volume_rate if avg_5min_volume_rate > 0 else 0
-            
-            # Require volume expansion ≥0.25x (25% of average 5min rate) for BUY signals
-            if volume_expansion_ratio < 0.25:
-                logger.warning(f"❌ [MOMENTUM GATE] {token_name_display} HARD REJECTED: Low volume expansion {volume_expansion_ratio:.2f}x (need ≥0.25x vs 24h rate)")
-                return {
-                    'signal_type': 'REJECT',
-                    'confidence': 18.0,
-                    'ai_reasoning': f"Hard reject: 5min volume ${volume_5min:,.0f} is only {volume_expansion_ratio:.2f}x vs 24h rate (need ≥0.25x). Insufficient buying pressure.",
-                    'category': 'LOW_VOLUME_EXPANSION',
-                    'pattern_match_count': 0,
-                    'historical_win_rate': 0
-                }
+            # Token passed context-aware gates!
+            logger.info(f"✅ [CONTEXT PASS] {token_name_display} - Fundamentals={fundamental_tier} ({fundamental_strength:.1f}/5), "
+                       f"Momentum={momentum_state.upper()}, Support={support_confidence:.2f}")
             
             # Base confidence starts at 50% (neutral)
             confidence = 50.0
