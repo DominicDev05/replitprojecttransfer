@@ -1,0 +1,105 @@
+025-11-19 18:21:53.51
+ea0fae43
+User
+2025-11-19 10:21:53,516 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating True Adam - retry system candidate
+
+2025-11-19 18:21:53.51
+ea0fae43
+User
+2025-11-19 10:21:53,517 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for True Adam - allowing processing
+2025-11-19 18:21:53.51
+ea0fae43
+User
+2025-11-19 10:21:53,519 - __main__ - INFO - 🔍 Verifying data with DexScreener for True Adam
+2025-11-19 18:21:53.51
+ea0fae43
+User
+2025-11-19 10:21:53,518 - __main__ - INFO - 💾 Saved True Adam (HN4GrnMw...) to memory to prevent reprocessing
+2025-11-19 18:21:53.59
+ea0fae43
+User
+2025-11-19 10:21:53,594 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$169,342, Liquidity=$42,078 (Ratio: 4.0x)
+2025-11-19 18:21:54.02
+ea0fae43
+User
+2025-11-19 10:21:54,023 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: True Adam blocked - Token overextended - likely post-pump blow-off top (signals=4)
+2025-11-19 18:24:54.33
+ea0fae43
+User
+2025-11-19 10:24:54,331 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 18:25:09.83
+ea0fae43
+User
+2025-11-19 10:25:09,832 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: True Adam
+2025-11-19 18:25:09.83
+ea0fae43
+User
+2025-11-19 10:25:09,832 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating True Adam - retry system candidate
+2025-11-19 18:25:09.83
+ea0fae43
+User
+2025-11-19 10:25:09,834 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for True Adam - allowing processing
+2025-11-19 18:25:09.83
+ea0fae43
+User
+2025-11-19 10:25:09,836 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for True Adam (missing data)
+2025-11-19 18:25:09.83
+ea0fae43
+User
+2025-11-19 10:25:09,836 - __main__ - INFO - 🔍 Verifying data with DexScreener for True Adam
+2025-11-19 18:25:09.83
+ea0fae43
+User
+2025-11-19 10:25:09,836 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $39,303 → $42,078 for True Adam (using accurate on-chain data (was $39,303))
+2025-11-19 18:25:09.83
+ea0fae43
+User
+2025-11-19 10:25:09,836 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $640,651 for True Adam (missing data)
+2025-11-19 18:25:09.83
+ea0fae43
+User
+2025-11-19 10:25:09,836 - __main__ - INFO - 💾 Saved True Adam (HN4GrnMw...) to memory to prevent reprocessing
+2025-11-19 18:25:09.83
+ea0fae43
+User
+2025-11-19 10:25:09,836 - __main__ - INFO - 📈 Analyzing chart trends for True Adam
+2025-11-19 18:28:10.20
+ea0fae43
+User
+2025-11-19 10:28:10,208 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 18:28:10.21
+ea0fae43
+User
+2025-11-19 10:28:10,211 - solana_tracker_discovery - INFO - ✅ Age validated: True Adam (560.4 min old)
+2025-11-19 18:37:49.82
+ea0fae43
+User
+2025-11-19 10:37:49,828 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 18:38:01.38
+ea0fae43
+User
+2025-11-19 10:38:01,386 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: True Adam
+2025-11-19 18:38:01.38
+ea0fae43
+User
+2025-11-19 10:38:01,388 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for True Adam - allowing processing
+2025-11-19 18:41:03.31
+ea0fae43
+User
+2025-11-19 10:41:03,318 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 18:41:03.32
+ea0fae43
+User
+2025-11-19 10:41:03,321 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: True Adam ($130404 MC)
+2025-11-19 18:41:03.32
+ea0fae43
+User
+2025-11-19 10:41:03,321 - solana_tracker_discovery - INFO - ✅ Age validated: True Adam (573.3 min old)
+2025-11-19 18:41:03.33
+ea0fae43
+User
+2025-11-19 10:41:03,337 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: True Adam - Volume/MC: 4.8x, Liquidity/MC: 0.3%
+2025-11-19 18:41:03.33
+ea0fae43
+User
+2025-11-19 10:41:03,338 - solana_tracker_discovery - INFO - ✅ Added token to batch: True Adam - Pipeline will handle security verification

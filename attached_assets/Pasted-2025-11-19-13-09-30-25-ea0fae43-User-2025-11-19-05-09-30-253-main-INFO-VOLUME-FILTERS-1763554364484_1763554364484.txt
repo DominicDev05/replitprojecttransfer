@@ -1,0 +1,97 @@
+2025-11-19 13:09:30.25
+ea0fae43
+User
+2025-11-19 05:09:30,253 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: True Adam - Vol/MC: 2.8x, Liquidity: 27.1%
+
+2025-11-19 13:09:30.25
+ea0fae43
+User
+2025-11-19 05:09:30,253 - __main__ - INFO - ⚡ EARLY DETECTION: True Adam age 4.0h - no minimum age restriction
+2025-11-19 13:12:32.20
+ea0fae43
+User
+2025-11-19 05:12:32,203 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 13:12:32.20
+ea0fae43
+User
+2025-11-19 05:12:32,203 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 13:12:32.20
+ea0fae43
+User
+2025-11-19 05:12:32,205 - solana_tracker_discovery - INFO - ✅ Age validated: True Adam (55.8 min old)
+2025-11-19 13:12:32.20
+ea0fae43
+User
+2025-11-19 05:12:32,205 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: True Adam ($111793 MC)
+2025-11-19 13:12:32.20
+ea0fae43
+User
+2025-11-19 05:12:32,206 - solana_tracker_discovery - INFO - ✅ Age validated: True Adam (244.8 min old)
+2025-11-19 13:12:32.20
+ea0fae43
+User
+2025-11-19 05:12:32,206 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: True Adam ($112193 MC)
+2025-11-19 13:12:32.21
+ea0fae43
+User
+2025-11-19 05:12:32,213 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for True Adam (attempt 2) - allowing retry
+2025-11-19 13:12:32.21
+ea0fae43
+User
+2025-11-19 05:12:32,214 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: True Adam - Liquidity/MC ratio 162.7% too high (max 100%)
+2025-11-19 13:12:32.21
+ea0fae43
+User
+2025-11-19 05:12:32,214 - solana_tracker_discovery - WARNING - ⚠️ [HIGH_5MIN_VOL] True Adam (VERY_YOUNG, 0.9h): 193.5x 5min spike (threshold: 120.0x) - ALLOWING (Pump.fun protected)
+2025-11-19 13:12:38.67
+ea0fae43
+User
+2025-11-19 05:12:38,676 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating True Adam - retry system candidate
+2025-11-19 13:12:38.67
+ea0fae43
+User
+2025-11-19 05:12:38,678 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for True Adam - allowing processing
+2025-11-19 13:12:38.68
+ea0fae43
+User
+2025-11-19 05:12:38,680 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $33,597 → $37,129 for True Adam (using accurate on-chain data (was $33,597))
+2025-11-19 13:12:38.68
+ea0fae43
+User
+2025-11-19 05:12:38,680 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for True Adam (missing data)
+2025-11-19 13:12:38.68
+ea0fae43
+User
+2025-11-19 05:12:38,680 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $381,473 for True Adam (missing data)
+2025-11-19 13:12:38.68
+ea0fae43
+User
+2025-11-19 05:12:38,680 - dexscreener_data_verifier - INFO - ✅ Data corrected for True Adam using DexScreener
+2025-11-19 13:12:38.68
+ea0fae43
+User
+2025-11-19 05:12:38,682 - __main__ - INFO - ⚡ EARLY DETECTION: True Adam age 4.1h - no minimum age restriction
+2025-11-19 13:15:41.53
+ea0fae43
+User
+2025-11-19 05:15:41,530 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 13:15:41.53
+ea0fae43
+User
+2025-11-19 05:15:41,530 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 13:15:41.55
+ea0fae43
+User
+2025-11-19 05:15:41,552 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for True Adam - allowing processing
+2025-11-19 13:15:41.55
+ea0fae43
+User
+2025-11-19 05:15:41,552 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: True Adam - Volume/MC: 3.0x, Liquidity/MC: 0.3%
+2025-11-19 13:15:53.98
+ea0fae43
+User
+2025-11-19 05:15:53,983 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): True Adam (HN4GrnMw...)
+2025-11-19 13:18:54.45
+ea0fae43
+User
+2025-11-19 05:18:54,453 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)

@@ -783,7 +783,7 @@ class TokenMonitor:
             await self._fallback_trailing_stop()
     
     async def _execute_partial_exit(self, decision, token_data):
-        """Execute AI-recommended partial exit"""
+        """Execute AI-recommended partial exit WITH ENFORCED TP SPACING"""
         try:
             # 🔥 CRITICAL FIX: If ROI is negative, send SELL signal instead of TAKE_PROFIT
             current_roi = self.state.current_roi_pct
@@ -835,6 +835,50 @@ class TokenMonitor:
             if "SELL" in self.state.signals_sent:
                 logger.error(f"🚫 BLOCKED TP for {self.state.symbol} - SELL signal already sent!")
                 return
+            
+            # 🎯 ARCHITECT FIX #2: ENFORCE TP SPACING (prevents all TPs firing at once like True Adam)
+            # Requirement: TPs must be spaced apart to capture different pump cycles
+            current_time = time.time()
+            tp_count = self.state.tp_signals_count
+            
+            # Get timing data
+            last_tp_time = getattr(self.state, 'last_tp_timestamp', None)
+            current_price = self.state.current_price
+            ath_price = self.state.ath_price if hasattr(self.state, 'ath_price') else current_price
+            
+            # TP2 Spacing Rule: Require NEW LOCAL HIGH **OR** ≥15 min since TP1
+            if tp_count == 1:
+                if last_tp_time:
+                    time_since_last_tp = (current_time - last_tp_time) / 60  # minutes
+                    
+                    # Check if we have a new local high (price > previous TP price)
+                    last_tp_price = getattr(self.state, 'last_tp_price', 0)
+                    made_new_high = current_price > last_tp_price * 1.02  # 2% higher than last TP
+                    
+                    if not made_new_high and time_since_last_tp < 15:
+                        logger.info(f"⏸️ {self.state.symbol} TP2 BLOCKED: Need new high OR 15min spacing (only {time_since_last_tp:.1f}min since TP1, no new high)")
+                        return
+                    elif made_new_high:
+                        logger.info(f"✅ {self.state.symbol} TP2 ALLOWED: New local high detected (${current_price:.8f} > ${last_tp_price:.8f})")
+                    else:
+                        logger.info(f"✅ {self.state.symbol} TP2 ALLOWED: 15min spacing met ({time_since_last_tp:.1f}min since TP1)")
+            
+            # TP3 Spacing Rule: Require SUPPORT RETEST **OR** ≥15 min since TP2
+            elif tp_count == 2:
+                if last_tp_time:
+                    time_since_last_tp = (current_time - last_tp_time) / 60  # minutes
+                    
+                    # Check if price tested support (pulled back from ATH then recovered)
+                    pullback_from_ath = ((ath_price - current_price) / ath_price) * 100 if ath_price > 0 else 0
+                    is_support_retest = 10 <= pullback_from_ath <= 35  # Healthy 10-35% pullback range
+                    
+                    if not is_support_retest and time_since_last_tp < 15:
+                        logger.info(f"⏸️ {self.state.symbol} TP3 BLOCKED: Need support retest OR 15min spacing (only {time_since_last_tp:.1f}min since TP2, {pullback_from_ath:.1f}% from ATH)")
+                        return
+                    elif is_support_retest:
+                        logger.info(f"✅ {self.state.symbol} TP3 ALLOWED: Support retest detected ({pullback_from_ath:.1f}% healthy pullback)")
+                    else:
+                        logger.info(f"✅ {self.state.symbol} TP3 ALLOWED: 15min spacing met ({time_since_last_tp:.1f}min since TP2)")
             
             # Record the AI decision
             exit_strategy_ai.record_ai_exit_decision(

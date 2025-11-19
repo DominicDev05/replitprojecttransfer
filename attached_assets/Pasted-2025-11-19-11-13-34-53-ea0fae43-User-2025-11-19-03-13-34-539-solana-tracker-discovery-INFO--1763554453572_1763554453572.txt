@@ -1,0 +1,113 @@
+2025-11-19 11:13:34.53
+ea0fae43
+User
+2025-11-19 03:13:34,539 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: True Adam ($138618 MC)
+2025-11-19 11:16:43.37
+ea0fae43
+User
+2025-11-19 03:16:43,379 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 11:16:43.38
+ea0fae43
+User
+2025-11-19 03:16:43,382 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: True Adam ($132783 MC)
+2025-11-19 11:16:53.52
+ea0fae43
+User
+2025-11-19 03:16:53,525 - dexscreener_data_verifier - INFO - ✅ Data corrected for True Adam using DexScreener
+2025-11-19 11:16:53.52
+ea0fae43
+User
+2025-11-19 03:16:53,525 - __main__ - INFO - 📈 Analyzing chart trends for True Adam
+2025-11-19 11:16:53.52
+ea0fae43
+User
+2025-11-19 03:16:53,524 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $16,620 for True Adam (missing data)
+2025-11-19 11:16:53.52
+ea0fae43
+User
+2025-11-19 03:16:53,525 - __main__ - INFO - ✅ Data corrected by DexScreener for True Adam
+2025-11-19 11:16:53.52
+ea0fae43
+User
+2025-11-19 03:16:53,527 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: True Adam blocked - Token overextended - likely post-pump blow-off top (signals=4)
+2025-11-19 11:19:53.86
+ea0fae43
+User
+2025-11-19 03:19:53,867 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 11:19:53.87
+ea0fae43
+User
+2025-11-19 03:19:53,870 - solana_tracker_discovery - INFO - ✅ Age validated: True Adam (132.1 min old)
+2025-11-19 11:19:53.87
+ea0fae43
+User
+2025-11-19 03:19:53,870 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: True Adam ($135636 MC)
+2025-11-19 11:19:58.15
+ea0fae43
+User
+2025-11-19 03:19:58,151 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: True Adam blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-19 11:23:03.20
+ea0fae43
+User
+2025-11-19 03:23:03,207 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating True Adam - retry system candidate
+2025-11-19 11:23:03.20
+ea0fae43
+User
+2025-11-19 03:23:03,207 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: True Adam
+2025-11-19 11:23:03.20
+ea0fae43
+User
+2025-11-19 03:23:03,209 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for True Adam - allowing processing
+2025-11-19 11:23:03.21
+ea0fae43
+User
+2025-11-19 03:23:03,210 - __main__ - INFO - ✅ Data corrected by DexScreener for True Adam
+2025-11-19 11:23:03.21
+ea0fae43
+User
+2025-11-19 03:23:03,210 - __main__ - INFO - 📈 Analyzing chart trends for True Adam
+2025-11-19 11:23:03.21
+ea0fae43
+User
+2025-11-19 03:23:03,210 - dexscreener_data_verifier - INFO - ✅ Data corrected for True Adam using DexScreener
+2025-11-19 11:23:03.21
+ea0fae43
+User
+2025-11-19 03:23:03,210 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for True Adam (missing data)
+2025-11-19 11:23:03.21
+ea0fae43
+User
+2025-11-19 03:23:03,210 - __main__ - INFO - 🔍 Verifying data with DexScreener for True Adam
+2025-11-19 11:23:03.21
+ea0fae43
+User
+2025-11-19 03:23:03,210 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $13,706 for True Adam (missing data)
+2025-11-19 11:23:03.21
+ea0fae43
+User
+2025-11-19 03:23:03,210 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $34,828 → $36,893 for True Adam (using accurate on-chain data (was $34,828))
+
+2025-11-19 11:23:03.21
+ea0fae43
+User
+2025-11-19 03:23:03,210 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $208,583 for True Adam (missing data)
+2025-11-19 11:23:03.21
+ea0fae43
+User
+2025-11-19 03:23:03,210 - __main__ - INFO - 💾 Saved True Adam (HN4GrnMw...) to memory to prevent reprocessing
+2025-11-19 11:23:03.21
+ea0fae43
+User
+2025-11-19 03:23:03,211 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: True Adam blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-19 11:29:28.20
+ea0fae43
+User
+2025-11-19 03:29:28,208 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating True Adam - retry system candidate
+2025-11-19 11:29:28.20
+ea0fae43
+User
+2025-11-19 03:29:28,208 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: True Adam
+2025-11-19 11:29:28.21
+ea0fae43
+User
+2025-11-19 03:29:28,210 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for True Adam - allowing processi

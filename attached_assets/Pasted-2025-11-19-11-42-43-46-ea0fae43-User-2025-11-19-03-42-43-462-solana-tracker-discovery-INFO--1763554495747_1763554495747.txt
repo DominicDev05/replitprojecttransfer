@@ -1,0 +1,104 @@
+2025-11-19 11:42:43.46
+ea0fae43
+User
+2025-11-19 03:42:43,462 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 11:42:48.30
+ea0fae43
+User
+2025-11-19 03:42:48,306 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] True Adam (young, 2.6h): Volume ratio 1.77x, threshold 80.0x, all checks passed
+2025-11-19 11:42:48.30
+ea0fae43
+User
+2025-11-19 03:42:48,306 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: True Adam - Vol/MC: 1.8x, Liquidity: 24.0%
+2025-11-19 11:42:48.30
+ea0fae43
+User
+2025-11-19 03:42:48,305 - __main__ - INFO - ⚡ EARLY DETECTION: True Adam age 2.6h - no minimum age restriction
+2025-11-19 11:42:48.30
+ea0fae43
+User
+2025-11-19 03:42:48,307 - __main__ - INFO - 🔍 Real-time market validation for True Adam
+2025-11-19 11:42:48.34
+ea0fae43
+User
+2025-11-19 03:42:48,341 - __main__ - INFO - 🔒 Running Pump.fun security verification for True Adam
+2025-11-19 11:42:48.86
+ea0fae43
+User
+2025-11-19 03:42:48,865 - __main__ - INFO - ✅ Security verification PASSED for True Adam (Risk score: 0/10)
+2025-11-19 11:42:49.80
+ea0fae43
+User
+2025-11-19 03:42:49,803 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): True Adam (HN4GrnMw...)
+2025-11-19 11:43:12.84
+ea0fae43
+User
+2025-11-19 03:43:12,841 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$138,476, Liquidity=$37,304 (Ratio: 3.7x)
+2025-11-19 11:43:44.61
+ea0fae43
+User
+2025-11-19 03:43:44,610 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$139,811, Liquidity=$37,479 (Ratio: 3.7x)
+2025-11-19 11:44:15.78
+ea0fae43
+User
+2025-11-19 03:44:15,786 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$139,811, Liquidity=$37,477 (Ratio: 3.7x)
+2025-11-19 11:44:47.56
+ea0fae43
+User
+2025-11-19 03:44:47,563 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$140,780, Liquidity=$37,622 (Ratio: 3.7x)
+2025-11-19 11:45:18.76
+ea0fae43
+User
+2025-11-19 03:45:18,760 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$134,870, Liquidity=$36,785 (Ratio: 3.7x)
+2025-11-19 11:45:50.54
+ea0fae43
+User
+2025-11-19 03:45:50,547 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$136,523, Liquidity=$37,012 (Ratio: 3.7x)
+2025-11-19 11:45:55.46
+ea0fae43
+User
+2025-11-19 03:45:55,467 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: True Adam
+2025-11-19 11:45:55.46
+ea0fae43
+User
+2025-11-19 03:45:55,468 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for True Adam - allowing processing
+2025-11-19 11:45:55.50
+ea0fae43
+User
+2025-11-19 03:45:55,505 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $247,563 for True Adam (missing data)
+2025-11-19 11:45:55.50
+ea0fae43
+User
+2025-11-19 03:45:55,505 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $36,991 → $37,012 for True Adam (using accurate on-chain data (was $36,991))
+2025-11-19 11:46:21.77
+ea0fae43
+User
+2025-11-19 03:46:21,772 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$134,623, Liquidity=$36,757 (Ratio: 3.7x)
+2025-11-19 11:46:53.66
+ea0fae43
+User
+2025-11-19 03:46:53,667 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$131,801, Liquidity=$36,372 (Ratio: 3.6x)
+2025-11-19 11:47:24.80
+ea0fae43
+User
+2025-11-19 03:47:24,805 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$131,550, Liquidity=$36,347 (Ratio: 3.6x)
+2025-11-19 11:47:56.67
+ea0fae43
+User
+2025-11-19 03:47:56,675 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$150,209, Liquidity=$38,825 (Ratio: 3.9x)
+2025-11-19 11:48:27.87
+ea0fae43
+User
+2025-11-19 03:48:27,870 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$158,417, Liquidity=$39,857 (Ratio: 4.0x)
+2025-11-19 11:48:59.78
+ea0fae43
+User
+2025-11-19 03:48:59,785 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$152,514, Liquidity=$39,103 (Ratio: 3.9x)
+2025-11-19 11:49:30.98
+ea0fae43
+User
+2025-11-19 03:49:30,984 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$250,482, Liquidity=$50,792 (Ratio: 4.9x)
+2025-11-19 11:49:47.78
+ea0fae43
+User
+2025-11-19 03:49:47,779 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$250,482, Liquidity=$50,792 

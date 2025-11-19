@@ -1,0 +1,117 @@
+2025-11-19 11:54:28.42
+ea0fae43
+User
+2025-11-19 03:54:28,422 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$191,000, Liquidity=$43,828 (Ratio: 4.4x)
+2025-11-19 11:54:44.43
+ea0fae43
+User
+2025-11-19 03:54:44,435 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$191,000, Liquidity=$43,828 (Ratio: 4.4x)
+
+2025-11-19 11:55:00.56
+ea0fae43
+User
+2025-11-19 03:55:00,566 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$183,014, Liquidity=$42,873 (Ratio: 4.3x)
+2025-11-19 11:55:03.30
+ea0fae43
+User
+2025-11-19 03:55:03,300 - bulletproof_dedup - INFO - ✅ GLOBAL TRACKING: True Adam marked as sent
+2025-11-19 11:55:03.30
+ea0fae43
+User
+2025-11-19 03:55:03,305 - bulletproof_dedup - INFO - ✅ CONTENT TRACKING: True Adam content hash marked as sent
+2025-11-19 11:55:03.30
+ea0fae43
+User
+2025-11-19 03:55:03,308 - bulletproof_dedup - INFO - ✅ PROCESS TRACKING: True Adam marked as sent by PID 16
+2025-11-19 11:55:03.30
+ea0fae43
+User
+2025-11-19 03:55:03,308 - unified_sender - INFO - ✅ [UnifiedSender] BULLETPROOF tracking: take_profit for True Adam marked across all processes
+2025-11-19 11:55:03.31
+ea0fae43
+User
+2025-11-19 03:55:03,313 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: True Adam, Type: TP_partial, ROI: 72.3%
+2025-11-19 11:55:03.31
+ea0fae43
+User
+2025-11-19 03:55:03,312 - unified_sender - ERROR - 🔍 [TRACE] About to call _record_exit_to_database for True Adam
+2025-11-19 11:55:03.31
+ea0fae43
+User
+2025-11-19 03:55:03,313 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for True Adam
+2025-11-19 11:55:03.31
+ea0fae43
+User
+2025-11-19 03:55:03,314 - validators.metrics - INFO - ⚠️ PLACEHOLDER MODE: Skipping validation for zero/None fields: ['price', 'entry_market_cap', 'entry_price'] - exit_signals - True Adam
+2025-11-19 11:55:03.60
+ea0fae43
+User
+[parameters: {'token_address': 'HN4GrnMwy7L6ywqewpH44vdgYtn3LBDqPDJLYS5wpump', 'token_name': 'True Adam', 'token_symbol': 'Adam', 'entry_timestamp': datetime.datetime(2025, 11, 19, 3, 55, 3, 315346), 'entry_price': 0.0, 'entry_market_cap': 0.0, 'entry_liquidity': 0.0, 'entry_social_score': 50, 'entry_tweet_count': 0, 'entry_unique_users': 0, 'entry_volume_24h': 0.0, 'entry_age_hours': 12.0, 'entry_signal_type': 'UNKNOWN', 'signal_category': 'UNKNOWN', 'entry_conviction_score': 0, 'entry_ai_confidence': 0.0, 'exit_timestamp': datetime.datetime(2025, 11, 19, 3, 55, 3, 315371), 'exit_price': 0.0, 'exit_market_cap': 183014, 'exit_type': 'TP_partial', 'exit_roi_pct': 72.3068522040409, 'max_roi_pct': 72.3068522040409, 'hours_held': None, 'peak_mc_after_exit': None, 'peak_roi_after_exit': None, 'missed_upside_pct': None, 'percent_to_exit': 100.0, 'weighted_avg_roi': None, 'tp_sequence': 1, 'ai_exit_reasoning': 'AI Partial Exit (30%): Take 30% profits: TP 1/3, ⚠️ ATH DUMP: -26.9% from ATH (136%), moderate reversal risk. Current ROI: +72.3%', 'ai_exit_confidence': None, 'chart_pattern': None, 'trend_direction': None, 'support_level': None, 'resistance_level': None, 'outcome_category': 'WIN', 'roi_7d_later': None, 'missed_roi_pct': None, 'exit_quality_score': None, 'ai_learned_at': None, 'learning_outcome': None}]
+2025-11-19 11:55:03.60
+ea0fae43
+User
+2025-11-19 03:55:03,607 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: True Adam, Error: (psycopg2.errors.UndefinedColumn) column "peak_mc_after_exit" of relation "exit_signals" does not exist
+2025-11-19 11:55:03.61
+ea0fae43
+User
+[parameters: {'token_address': 'HN4GrnMwy7L6ywqewpH44vdgYtn3LBDqPDJLYS5wpump', 'token_name': 'True Adam', 'token_symbol': 'Adam', 'entry_timestamp': datetime.datetime(2025, 11, 19, 3, 55, 3, 315346), 'entry_price': 0.0, 'entry_market_cap': 0.0, 'entry_liquidity': 0.0, 'entry_social_score': 50, 'entry_tweet_count': 0, 'entry_unique_users': 0, 'entry_volume_24h': 0.0, 'entry_age_hours': 12.0, 'entry_signal_type': 'UNKNOWN', 'signal_category': 'UNKNOWN', 'entry_conviction_score': 0, 'entry_ai_confidence': 0.0, 'exit_timestamp': datetime.datetime(2025, 11, 19, 3, 55, 3, 315371), 'exit_price': 0.0, 'exit_market_cap': 183014, 'exit_type': 'TP_partial', 'exit_roi_pct': 72.3068522040409, 'max_roi_pct': 72.3068522040409, 'hours_held': None, 'peak_mc_after_exit': None, 'peak_roi_after_exit': None, 'missed_upside_pct': None, 'percent_to_exit': 100.0, 'weighted_avg_roi': None, 'tp_sequence': 1, 'ai_exit_reasoning': 'AI Partial Exit (30%): Take 30% profits: TP 1/3, ⚠️ ATH DUMP: -26.9% from ATH (136%), moderate reversal risk. Current ROI: +72.3%', 'ai_exit_confidence': None, 'chart_pattern': None, 'trend_direction': None, 'support_level': None, 'resistance_level': None, 'outcome_category': 'WIN', 'roi_7d_later': None, 'missed_roi_pct': None, 'exit_quality_score': None, 'ai_learned_at': None, 'learning_outcome': None}]
+2025-11-19 11:55:23.70
+ea0fae43
+User
+2025-11-19 03:55:23,709 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$183,014, Liquidity=$42,873 (Ratio: 4.3x)
+2025-11-19 11:55:28.67
+ea0fae43
+User
+2025-11-19 03:55:28,676 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating True Adam - retry system candidate
+2025-11-19 11:55:28.67
+ea0fae43
+User
+2025-11-19 03:55:28,676 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: True Adam
+2025-11-19 11:55:28.68
+ea0fae43
+User
+2025-11-19 03:55:28,679 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for True Adam - allowing processing
+2025-11-19 11:55:28.68
+ea0fae43
+User
+2025-11-19 03:55:28,682 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $43,237 → $44,537 for True Adam (using accurate on-chain data (was $43,237))
+2025-11-19 11:55:28.68
+ea0fae43
+User
+2025-11-19 03:55:28,682 - __main__ - INFO - 🔍 Verifying data with DexScreener for True Adam
+2025-11-19 11:55:28.68
+ea0fae43
+User
+2025-11-19 03:55:28,681 - __main__ - INFO - 💾 Saved True Adam (HN4GrnMw...) to memory to prevent reprocessing
+2025-11-19 11:55:28.68
+ea0fae43
+User
+2025-11-19 03:55:28,682 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $265,535 for True Adam (missing data)
+2025-11-19 11:55:28.68
+ea0fae43
+User
+2025-11-19 03:55:28,682 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $15,579 for True Adam (missing data)
+2025-11-19 11:55:28.68
+ea0fae43
+User
+2025-11-19 03:55:28,682 - dexscreener_data_verifier - INFO - ✅ Data corrected for True Adam using DexScreener
+2025-11-19 11:55:28.68
+ea0fae43
+User
+2025-11-19 03:55:28,682 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for True Adam (missing data)
+2025-11-19 11:55:28.68
+ea0fae43
+User
+2025-11-19 03:55:28,682 - __main__ - INFO - 📈 Analyzing chart trends for True Adam
+2025-11-19 11:55:28.68
+ea0fae43
+User
+2025-11-19 03:55:28,682 - __main__ - INFO - ✅ Data corrected by DexScreener for True Adam
+2025-11-19 11:55:28.68
+ea0fae43
+User
+2025-11-19 03:55:28,684 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: True Adam blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-19 11:55:39.85
+ea0fae43
+User
+2025-11-19 03:55:39,855 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$186,421, Liquidity=$43,293 (Ratio: 4.3x)

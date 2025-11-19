@@ -1,0 +1,105 @@
+2025-11-19 12:14:34.49
+ea0fae43
+User
+2025-11-19 04:14:34,497 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: True Adam ($206229 MC)
+
+2025-11-19 12:14:34.49
+ea0fae43
+User
+2025-11-19 04:14:34,497 - solana_tracker_discovery - INFO - ✅ Age validated: True Adam (186.8 min old)
+2025-11-19 12:20:54.07
+ea0fae43
+User
+2025-11-19 04:20:54,070 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 12:20:54.07
+ea0fae43
+User
+2025-11-19 04:20:54,074 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: True Adam ($199572 MC)
+2025-11-19 12:20:54.07
+ea0fae43
+User
+2025-11-19 04:20:54,074 - solana_tracker_discovery - INFO - ✅ Age validated: True Adam (193.1 min old)
+2025-11-19 12:20:54.08
+ea0fae43
+User
+2025-11-19 04:20:54,087 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: True Adam - MC=$199,572, Vol/MC: 1.4x, Age: 193.1m - EXACTLY THE B2F WINDOW!
+2025-11-19 12:49:40.47
+ea0fae43
+User
+2025-11-19 04:49:40,479 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 12:49:40.48
+ea0fae43
+User
+2025-11-19 04:49:40,482 - solana_tracker_discovery - INFO - ✅ Age validated: True Adam (221.9 min old)
+2025-11-19 12:49:40.48
+ea0fae43
+User
+2025-11-19 04:49:40,482 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: True Adam ($197014 MC)
+2025-11-19 12:49:40.50
+ea0fae43
+User
+2025-11-19 04:49:40,505 - solana_tracker_discovery - INFO - ✅ Added token to batch: True Adam - Pipeline will handle security verification
+2025-11-19 12:49:53.13
+ea0fae43
+User
+2025-11-19 04:49:53,132 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): True Adam (HN4GrnMw...)
+2025-11-19 12:56:10.13
+ea0fae43
+User
+2025-11-19 04:56:10,138 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 12:56:10.13
+ea0fae43
+User
+2025-11-19 04:56:10,139 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: True Adam (dexId: pumpfun-amm)
+2025-11-19 12:56:10.14
+ea0fae43
+User
+2025-11-19 04:56:10,142 - solana_tracker_discovery - INFO - ✅ Age validated: True Adam (39.4 min old)
+2025-11-19 12:56:10.14
+ea0fae43
+User
+2025-11-19 04:56:10,143 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: True Adam ($222017 MC)
+2025-11-19 12:56:13.74
+ea0fae43
+User
+2025-11-19 04:56:13,746 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: True Adam
+2025-11-19 12:56:13.74
+ea0fae43
+User
+2025-11-19 04:56:13,745 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating True Adam - retry system candidate
+2025-11-19 12:56:13.74
+ea0fae43
+User
+2025-11-19 04:56:13,748 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for True Adam - allowing processing
+2025-11-19 12:56:13.74
+ea0fae43
+User
+2025-11-19 04:56:13,749 - __main__ - INFO - 🔍 Verifying data with DexScreener for True Adam
+2025-11-19 12:56:13.74
+ea0fae43
+User
+2025-11-19 04:56:13,749 - __main__ - INFO - 💾 Saved True Adam (HN4GrnMw...) to memory to prevent reprocessing
+2025-11-19 12:56:13.86
+ea0fae43
+User
+2025-11-19 04:56:13,861 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for True Adam (missing data)
+2025-11-19 12:56:13.86
+ea0fae43
+User
+2025-11-19 04:56:13,861 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $4,290 for True Adam (missing data)
+2025-11-19 12:56:13.86
+ea0fae43
+User
+2025-11-19 04:56:13,861 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $47,154 → $46,981 for True Adam (using accurate on-chain data (was $47,154))
+2025-11-19 12:56:13.86
+ea0fae43
+User
+2025-11-19 04:56:13,861 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $333,977 for True Adam (missing data)
+2025-11-19 12:56:13.86
+ea0fae43
+User
+2025-11-19 04:56:13,861 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for True Adam: MC=$220,262, Liquidity=$46,981 (Ratio: 4.7x)
+2025-11-19 12:56:13.86
+ea0fae43
+User
+2025-11-19 04:56:13,862 - __main__ - INFO - 📈 Analyzing chart trends for True Adam
