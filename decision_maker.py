@@ -183,6 +183,16 @@ class IntelligentDecisionMaker:
             
             logger.info(f"🎯 Final V2.1 REWEIGHTED conviction score for {token_name_display}: {score}/15 points")
             logger.info(f"📊 Breakdown: Momentum={momentum_points}/3, Age={age_hours:.1f}h, Social={social_points}/3, Community={community_points}/2")
+            
+            # 🎯 OPTION 2 ENFORCEMENT: Minimum Momentum Requirement
+            # Even with perfect social/community scores (5+2+1=8 points), still need ≥2 momentum to reach 9/15 threshold
+            # This GUARANTEES momentum-first approach and blocks static social metric dominance
+            if score >= self.early_entry_threshold and momentum_points < 2:
+                logger.warning(f"⚠️ {token_name_display} MOMENTUM GATE ENFORCEMENT: Score {score}/15 but only {momentum_points}/3 momentum (need ≥2)")
+                logger.warning(f"⚠️ Downgrading from early-entry despite high social scores - momentum is REQUIRED")
+                # Force score below threshold by capping it
+                return self.early_entry_threshold - 1  # Return 8/15 (below 9/15 threshold)
+            
             return score
             
         except Exception as e:
