@@ -112,6 +112,17 @@ class TrackingState:
     # ROI Velocity Tracking (for Exit AI improvements)
     roi_history: Optional[List[Dict[str, float]]] = None  # List of {timestamp, roi} snapshots
     
+    # Context-Aware TP Scheduler Fields (Nov 2025 - Context-driven TPs)
+    context_at_tp1: Optional[Dict[str, Any]] = None  # Chart context snapshot when TP1 fired
+    context_at_tp2: Optional[Dict[str, Any]] = None  # Chart context snapshot when TP2 fired
+    bearishness_at_tp1: int = 0  # Bearishness score (0-10) when TP1 fired
+    highest_price_since_tp1: float = 0  # Track highest price after TP1 for TP2 new-high detection
+    highest_price_since_tp2: float = 0  # Track highest price after TP2 for TP3 decisions
+    price_at_tp1: float = 0  # Price when TP1 fired (for recovery detection)
+    last_tp_time: float = 0  # Timestamp of last TP (for stagnation detection)
+    entry_volume_profile: str = "moderate"  # Volume profile at entry (for activity decline detection)
+    last_volume_profile: str = "moderate"  # Last known volume profile (for divergence detection)
+    
     def __post_init__(self):
         """Initialize default values after creation"""
         if self.monitoring_deadline == 0:
