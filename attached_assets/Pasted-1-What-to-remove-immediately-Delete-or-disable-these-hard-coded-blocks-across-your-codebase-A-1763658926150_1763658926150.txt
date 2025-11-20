@@ -1,0 +1,197 @@
+1 — What to remove (immediately)
+
+Delete or disable these hard-coded blocks across your codebase:
+
+All fixed TP checks (lines you showed in token_monitoring_manager.py that send TP1/TP2/TP3/TP4). Remove these conditionals or wrap them behind a config flag for old-mode testing.
+
+Drawdown Guard hard-blocking: remove the if drawdown >= 35%: if not allow_exit: return that unconditionally ignores AI.
+
+Fixed new-position HOLD boost (45-minute forced boost): remove fixed +0.30 boost.
+
+ROI breakpoint caps (20%/50% with fixed max_boost 0.8/0.4/0.15) — replace with adaptive gating.
+
+Any fixed base thresholds in dynamic_exit_threshold.py (base 0.55) — remove.
+
+(You already started this — continue to remove all hard-coded numeric gating.)
+
+2 — What to keep but make adaptive / learned
+
+Convert these into AI-driven or data-driven subsystems:
+
+Hold boost / new-position protection → keep the concept (to avoid immediate false sells) but make it a learned prior or a small adaptive policy based on token cohort (liquidity, volatility, historical pump patterns). Implement as a soft prior (multiplier) not a forced return.
+
+Drawdown protection concept → make it a learned decision: compute recoverability_score (features: depth under peak, historical post-peak recoveries for similar tokens, social momentum). Let AI decide.
+
+Exit threshold → learn the mapping threshold = f(context) using a small policy network/regressor rather than fixed formula.
+
+ML weight distribution → make weights meta-learned or use ensemble stacking where the meta-model learns to combine the features.
+
+3 — New architecture (recommended): Hybrid AI + Safety Guards (no hard TPs)
+
+Score & Confidence Model (primary decision maker)
+
+Model outputs: exit_confidence ∈ [0,1] and sell_action_type ∈ {partial, slice, market} and sell_fraction (e.g., 0.15–0.80).
+
+Inputs: price candles (multi-timeframe), ATR, support/resistance (S/R zones), orderbook depth, recent fills (buy/sell volumes), social momentum, token potential score, time-held, max_roi, peak_age, historical analog features.
+
+Trained target: maximize realized_pct_of_peak and realized ROI with penalty for giving back >X% after exit.
+
+Exhaustion & Top Detector (must-have)
+
+Implements volume spike + wick rejection + RSI divergence + orderbook imbalance + social cooling.
+
+Output exhaustion_score. If high and exit_confidence moderate ⇒ increase exit_confidence.
+
+Support/Resistance Aware ATH Detection
+
+Detect attempted breakouts of ATH / local ATH. When price tests/prints new highs, place layered limit sell orders around the new-high (e.g., limit at new-high, a second at +0.5–1% above) sized according to sell_fraction.
+
+Use "ATH attempt confirmation" (e.g., two consecutive candles with wick rejection) to trigger larger sells.
+
+Execution Planner
+
+Given sell_fraction, current_liquidity, orderbook_depth, and slippage_budget, decide: sliced limit orders vs market vs IOC. Never dump in illiquid orderbook — use slice or smaller fractions.
+
+Implement OCO where appropriate.
+
+Adaptive Hold Prior** (soft)
+
+If minutes_held < learned_min_hold(token_profile), multiply exit_confidence by <1 (small decay) — learned value, not fixed minutes.
+
+Safety Layer (configurable)
+
+Rug detection / immediate SELL still allowed and should be preserved.
+
+Optional hard-limits for extreme regulatory safety (e.g., manual admin stop) — configurable.
+
+Learning Loop
+
+Log every decision + outcome to DB. Retrain weekly. Use reward = realized_profit * fraction_of_peak_captured - λ * drawback_after_exit - μ * slippage.
+
+4 — How "no fixed TPs" works in practice (concrete policy)
+
+No pre-specified % TPs. Instead:
+
+The model decides sell_fraction (e.g., {15%, 30%, 50%}) based on exit_confidence and potential_score.
+
+For very high confidence + ATH attempt: sell larger slice (e.g., 40–70%) and keep remainder trailing with ATR-based trail.
+
+For moderate confidence + early pump: sell small slice (10–25%) to lock profit, keep rest to ride.
+
+Always ensure at least one slice is attempted when ATH is formed at significant volume + wick rejection.
+
+5 — Features & Signals (must include)
+
+Multi-timeframe price & momentum (1m, 5m, 15m, 1h)
+
+ATR and volatility-normalized moves
+
+Support / resistance zones: nearest S/R distance and tests count
+
+Peak age (time since max price) and drawdown from max
+
+Orderbook depth at top 3 price levels
+
+Buy/Sell volume imbalance & maker/taker ratios
+
+Social signals (mentions, tweet momentum) if available
+
+Historical analog similarity (pattern matching against labeled historical pump tops)
+
+Liquidity velocity (how fast liquidity changed last 5–15min)
+
+6 — Labeling & reward design (how model learns to value taking profit at tops)
+
+Primary reward per trade: R = realized_profit_usd - α * (peak_missed_pct * realized_profit_usd) - β * avg_slippage_usd - γ * time_in_drawdown_usd
+
+peak_missed_pct = 1 - realized / max_unrealized (penalizes missing the peak)
+
+Add negative reward if model sells and price goes back up > X% within Y minutes (penalize premature sells on continuation)
+
+For training dataset construct counterfactual replays: simulate different exit times and compute reward — label states with best action (partial sell fraction & execution type).
+
+Train with ranking loss on “which exit simulated produced best reward” per time step.
+
+7 — DB & logging (mandatory)
+
+Write one row per decision tick to exit_decisions (include action if placed). Include:
+
+token, ts, entry_price, current_price, max_price, roi_pct, minutes_held
+
+all scores: exit_confidence, exhaustion_score, support_score, orderbook_depth, potential_score
+
+decided action: none / place_limit / place_slices / market_sell / cancel
+
+planned slices: list of (price, qty) for orders
+
+execution result: filled_qty, avg_price, slippage, reason, debug_json
+File for reference: /mnt/data/AI_EXIT_STRATEGY_TECHNICAL_REPORT.md
+
+8 — Tests & rollout (practical)
+
+Unit tests for ExhaustionDetector (synthetic wicks + vol)
+
+Backtest via replay over historic memecoin samples — compute fraction_of_peak_captured and realized ROI distribution
+
+Counterfactual sims: for each historical pump, simulate model placing sells at different confidence thresholds and compute best config
+
+Canary: run live with 5–10% capital for 72h using new AI decisions (log everything)
+
+A/B: run new engine on 50% tokens while the old system runs in read-only for comparison
+
+9 — Files to edit (actionable)
+
+Remove TPs & drawdown hard blocks: token_monitoring_manager.py
+
+Replace exit composition: exit_score_composer.py → integrate exhaustion, support/resistance, dynamic meta-model combining features
+
+Add exhaustion_detector.py (new)
+
+Add/replace dynamic_threshold.py with a learned model/regressor (or small NN saved weights)
+
+Update ai_exit_decision_engine.py to accept model output exit_confidence, sell_fraction, exec_plan and call Execution Planner
+
+Add execution_planner.py (new) to handle slicing and orderbook checks
+
+Add logging hook to DB where decisions happen (create/extend exit_decisions table)
+
+(Your doc is at /mnt/data/AI_EXIT_STRATEGY_TECHNICAL_REPORT.md for exact variable names.)
+
+10 — Quick pseudocode (drop-in)
+# main decision loop (simplified)
+context = gather_context(token)
+exit_conf, sell_fraction, exec_type = exit_model.predict(context)
+
+# boost from ExhaustionDetector and ATH signals
+exhaustion = ExhaustionDetector().compute(context.candles)
+ath_attempt = detect_ath_attempt(context)
+if exhaustion > 0.5:
+    exit_conf = min(1.0, exit_conf + exhaustion * 0.25)
+if ath_attempt:
+    exit_conf = min(1.0, exit_conf + 0.35)
+
+# adaptive hold prior (learned)
+hold_prior = learned_hold_prior(token_profile, minutes_held)
+exit_conf *= (1.0 - hold_prior)  # small multiplier
+
+# final decide
+if exit_conf >= decision_threshold_for(token_profile):
+    plan = ExecutionPlanner.plan_sell(context, sell_fraction, exec_type)
+    place_orders(plan)
+    log_decision(...)
+else:
+    log_decision(...)
+
+11 — Short-term practical priorities (order to implement)
+
+Remove fixed TPs + hard drawdown block
+
+Add ExhaustionDetector + integrate with exit score (weight 0.1–0.2 to start)
+
+Replace exit threshold with confidence-based decision (model/regressor)
+
+Add ExecutionPlanner (limit slices, check orderbook depth)
+
+Full logging to exit_decisions and start collecting training labels
+
+Backtest & Canary
