@@ -1278,43 +1278,35 @@ class TokenMonitor:
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
             
-            # Major drawdown from peak - PROTECTED WITH SMART GATES
-            # Architect Fix (Nov 20): Prevent panic exits during normal entry volatility
-            # BUT allow emergency exits if high ROI achieved or severe dump detected
-            # NOTE: Removed "current_roi_pct < 0" restriction to enable profit protection path
+            # Phase 1 Redesign (Nov 20): Drawdown is now an AI signal input, not a hard block
+            # AI considers drawdown context when making exit decisions
+            # NO HARD-CODED GATES - AI makes all exit decisions based on learned patterns
             if self.state.drawdown_from_peak_pct >= 35:
                 hours_held = (time.time() - self.state.entry_time) / 3600
                 max_roi = self.state.max_roi_pct
                 current_roi = self.state.current_roi_pct
                 
-                # SMART GATE LOGIC: Three ways to allow exit
-                # Path 1: Both time AND profit gates met (protecting real profits after hold time)
-                # Path 2: High ROI achieved (≥50%) even if <30 min (fast pump protection)
-                # Path 3: Currently still in profit zone (ROI ≥10%) (allow partial profit protection)
-                time_gate_met = hours_held >= 0.5  # 30+ minutes
-                profit_gate_met = max_roi >= 30.0  # Had significant profits
-                high_roi_achieved = max_roi >= 50.0  # Fast pump to high ROI
-                in_profit_zone = current_roi >= 10.0  # Still have profits to protect
+                # Log drawdown context for AI to consider (not a hard block)
+                logger.info(f"📊 Drawdown signal: {self.state.symbol} at {current_roi:.1f}% "
+                          f"(peak dump: {self.state.drawdown_from_peak_pct:.1f}%, "
+                          f"max ROI: {max_roi:.1f}%, held: {hours_held*60:.0f}min)")
                 
-                # ALLOW EXIT if ANY of these conditions:
-                # 1. Standard: Both time + profit gates met
-                # 2. Fast pump: High ROI achieved (protect even if <30 min)
-                # 3. Profit protection: In profit zone with significant max ROI
-                allow_exit = (
-                    (time_gate_met and profit_gate_met) or  # Standard protection
-                    high_roi_achieved or  # Fast pump scenario
-                    (in_profit_zone and profit_gate_met)  # Protecting profits
-                )
+                # Phase 1: Continue to let AI make the decision
+                # Drawdown context is available via self.state.drawdown_from_peak_pct
+                # AI will consider this in its exit scoring
                 
-                if allow_exit:
-                    # Exit conditions met - allow drawdown exit
-                    exit_reason = "Standard gates" if (time_gate_met and profit_gate_met) else \
-                                  "Fast pump protection" if high_roi_achieved else \
-                                  "Profit protection"
+                # REMOVED: Hard-coded gates that blocked AI
+                # REMOVED: Fixed 30-minute minimum hold
+                # REMOVED: Fixed 30%/50% ROI thresholds
+                # AI now has full control based on learned patterns
+                
+                if True:  # Always allow AI to decide (no hard blocking)
+                    # Let AI evaluate whether this drawdown warrants an exit
+                    exit_reason = "AI-driven drawdown analysis"
                     
-                    logger.error(f"🚨 [TRACE] Major drawdown detected: {self.state.symbol} at {current_roi:.1f}% (peak dump: {self.state.drawdown_from_peak_pct:.1f}%)")
-                    logger.error(f"🚨 [TRACE] Gates: Time={hours_held*60:.0f}min ({'✓' if time_gate_met else '✗'}), Max ROI={max_roi:.1f}% ({'✓' if profit_gate_met else '✗'})")
-                    logger.error(f"🚨 [TRACE] Exit allowed: {exit_reason}")
+                    logger.info(f"🧠 [AI DECISION] Drawdown detected: {self.state.symbol} at {current_roi:.1f}% "
+                              f"(peak dump: {self.state.drawdown_from_peak_pct:.1f}%)")
+                    logger.info(f"🧠 [AI DECISION] Letting AI decide based on pattern analysis (no hard gates)")
                     logger.error(f"🚨 [TRACE] Preparing to send SELL signal...")
                     
                     # 🔧 FIX: Send Telegram FIRST (critical path), AI learning SECOND (non-critical)
