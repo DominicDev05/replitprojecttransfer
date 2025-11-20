@@ -17,6 +17,8 @@ from exit_learning_analyzer import exit_learning_analyzer
 from dump_depth_predictor import dump_depth_predictor, DumpSeverity
 from recovery_potential_scorer import recovery_potential_scorer
 from exit_score_composer import exit_score_composer
+from dynamic_exit_threshold import dynamic_exit_threshold
+from hold_time_decay import hold_time_decay
 
 logger = logging.getLogger(__name__)
 
@@ -979,26 +981,54 @@ class AIExitDecisionEngine:
                 if hold_boost_applied:
                     roi_pct = context.get('current_roi', 0)
                     tp_count = context.get('tp_signals_sent', 0)
+                    time_in_position_minutes = context.get('time_in_position_minutes', 0)
                     
-                    # GLOBAL CAP: ROI ≥50% → max +0.15 boost (always)
+                    # GLOBAL CAP: ROI ≥50% → max +0.15 boost (ALWAYS, NO DECAY)
                     # 🚨 Reduced from +0.2 to +0.15 based on validation test showing tie at 0.500
+                    # 🚨 ARCHITECT FIX: Global cap must remain absolute +0.15 regardless of time decay
                     if roi_pct >= 50:
-                        chart_boost = 0.15  # Minimal boost at +50%
-                        score += chart_boost
-                        logger.info(f"📊 HOLD BOOST CAPPED (GLOBAL): +{chart_boost:.2f} (ROI={roi_pct:.1f}% - allow TPs to fire!)")
+                        chart_boost = 0.15  # Absolute cap - NO time decay applied
+                        logger.info(f"📊 HOLD BOOST CAPPED (GLOBAL): +{chart_boost:.2f} (ROI={roi_pct:.1f}% - ABSOLUTE CAP, no decay)")
                         
                     # Full boost only when early (<25% ROI) AND no TPs fired yet
+                    # 🚨 ENHANCEMENT #3: Apply time decay to non-capped boosts only
                     elif roi_pct < 25 and tp_count == 0:
-                        chart_boost = 0.8  # Full boost for early positions
-                        score += chart_boost
-                        logger.info(f"📊 CHART-AWARE HOLD BOOST: +{chart_boost:.2f} (at support in uptrend, ROI={roi_pct:.1f}%)")
+                        original_boost = 0.8  # Full boost for early positions
+                        
+                        # Apply time decay
+                        decayed_boost, decay_factor, decay_reasoning = hold_time_decay.apply_decay_to_boost(
+                            original_boost,
+                            time_in_position_minutes,
+                            tp_count,
+                            roi_pct
+                        )
+                        
+                        chart_boost = decayed_boost
+                        logger.info(f"📊 CHART-AWARE HOLD BOOST: +{original_boost:.2f} → +{chart_boost:.2f} after decay (ROI={roi_pct:.1f}%)")
                         logger.info(f"   Support: {tech_scores.get('nearest_support')}, Trend: {tech_scores.get('trend_structure')}")
+                        
+                        if decay_factor < 1.0:
+                            logger.info(f"   ⏰ Time decay: {decay_factor:.0%} (age={time_in_position_minutes:.0f}m) - {decay_reasoning}")
                         
                     # Moderate boost for mid-range (25-50% ROI) or after TPs
                     else:
-                        chart_boost = 0.4
-                        score += chart_boost
-                        logger.info(f"📊 HOLD BOOST REDUCED: +{chart_boost:.2f} (ROI={roi_pct:.1f}%, TPs={tp_count})")
+                        original_boost = 0.4
+                        
+                        # Apply time decay
+                        decayed_boost, decay_factor, decay_reasoning = hold_time_decay.apply_decay_to_boost(
+                            original_boost,
+                            time_in_position_minutes,
+                            tp_count,
+                            roi_pct
+                        )
+                        
+                        chart_boost = decayed_boost
+                        logger.info(f"📊 HOLD BOOST REDUCED: +{original_boost:.2f} → +{chart_boost:.2f} after decay (ROI={roi_pct:.1f}%, TPs={tp_count})")
+                        
+                        if decay_factor < 1.0:
+                            logger.info(f"   ⏰ Time decay: {decay_factor:.0%} (age={time_in_position_minutes:.0f}m) - {decay_reasoning}")
+                    
+                    score += chart_boost
                 
                 # Enhance score based on exit score composer's analysis
                 # High exit score (bullish) = boost hold, low exit score (bearish) = reduce hold
@@ -1641,24 +1671,32 @@ class AIExitDecisionEngine:
         else:
             hold_score = hold_action['score']
             
+            # 🚨 ENHANCEMENT #2: Calculate dynamic exit threshold based on context
+            # Higher ROI, longer time, more TPs = lower threshold (easier to exit)
+            threshold_result = dynamic_exit_threshold.calculate_threshold(context)
+            dynamic_threshold = threshold_result['threshold']
+            
             # 🎯 EXIT THRESHOLD: Exit action must score significantly higher than hold
             # This prevents premature exits when scores are close (e.g., 0.51 vs 0.49)
+            # Now using DYNAMIC threshold instead of fixed 0.40
             valid_exits = [
                 a for a in exit_actions 
-                if a['score'] > (hold_score + self.EXIT_SCORE_MARGIN)
+                if a['score'] > (hold_score + dynamic_threshold)
             ]
             
             if valid_exits:
                 # Choose highest scoring exit that meets threshold
                 best_action = max(valid_exits, key=lambda x: x['score'])
-                logger.info(f"✅ EXIT THRESHOLD PASSED: {best_action['type']} score {best_action['score']:.3f} > hold {hold_score:.3f} + margin {self.EXIT_SCORE_MARGIN:.2f}")
+                logger.info(f"✅ EXIT THRESHOLD PASSED: {best_action['type']} score {best_action['score']:.3f} > hold {hold_score:.3f} + dynamic margin {dynamic_threshold:.2f}")
+                logger.info(f"   📍 Dynamic Threshold: {threshold_result['reasoning']}")
                 logger.info(f"   📍 Exit Reasoning: {best_action.get('reasoning', 'No reasoning')}")
             else:
                 # No exit meets threshold - default to hold
                 best_action = hold_action
                 best_exit_score = max([a['score'] for a in exit_actions]) if exit_actions else 0
                 score_gap = best_exit_score - hold_score if exit_actions else 0
-                logger.info(f"🛡️ EXIT THRESHOLD NOT MET: Best exit score {best_exit_score:.3f} vs hold {hold_score:.3f} (gap: {score_gap:.3f}, need: {self.EXIT_SCORE_MARGIN:.2f})")
+                logger.info(f"🛡️ EXIT THRESHOLD NOT MET: Best exit score {best_exit_score:.3f} vs hold {hold_score:.3f} (gap: {score_gap:.3f}, need: {dynamic_threshold:.2f})")
+                logger.info(f"   📍 Dynamic Threshold: {threshold_result['reasoning']}")
                 logger.info(f"   📍 Hold Reasoning: {hold_action.get('reasoning', 'No reasoning')}")
         
         # Add learning from similar historical situations

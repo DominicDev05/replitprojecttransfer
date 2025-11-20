@@ -1,0 +1,180 @@
+"""
+Dynamic Exit Threshold Calculator
+
+Instead of using a fixed 0.40 gap requirement between exit_score and HOLD score,
+this calculates an adaptive threshold based on:
+1. Current ROI (higher ROI = lower threshold, easier to exit)
+2. Time in position (longer time = lower threshold)
+3. TP count (more TPs fired = lower threshold for next TP)
+
+This allows earlier exits during strong pumps and prevents missing peaks.
+"""
+
+import logging
+from typing import Dict, Any
+from datetime import datetime, timedelta
+
+logger = logging.getLogger(__name__)
+
+
+class DynamicExitThreshold:
+    """
+    Calculates adaptive exit thresholds based on position context
+    """
+    
+    def __init__(self):
+        """Initialize dynamic threshold calculator"""
+        # Base threshold when no context (conservative)
+        self.base_threshold = 0.40
+        
+        # ROI-based adjustments
+        self.roi_thresholds = {
+            100: 0.05,  # At 100%+ ROI, only need 0.05 gap (very easy to exit)
+            75: 0.10,   # At 75% ROI, need 0.10 gap
+            50: 0.15,   # At 50% ROI, need 0.15 gap
+            25: 0.25,   # At 25% ROI, need 0.25 gap
+            10: 0.35,   # At 10% ROI, need 0.35 gap
+            0: 0.40     # Below 10% ROI, need full 0.40 gap (conservative)
+        }
+        
+        # Time-based adjustments (reduce threshold as position ages)
+        self.time_decay_start = 30  # Start reducing after 30 minutes
+        self.time_decay_rate = 0.05  # Reduce by 0.05 per hour
+        self.min_threshold = 0.05   # Never go below 0.05
+        
+    def calculate_threshold(self, context: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Calculate dynamic exit threshold based on position context
+        
+        Args:
+            context: Position context containing:
+                - current_roi: Current ROI percentage
+                - time_in_position_minutes: Minutes since entry
+                - tp_signals_sent: Number of TPs already sent
+                - position_age_hours: Hours since entry
+                
+        Returns:
+            {
+                'threshold': float,  # Final adaptive threshold
+                'base_threshold': float,  # Starting threshold
+                'roi_adjustment': float,  # Adjustment from ROI
+                'time_adjustment': float,  # Adjustment from time
+                'tp_adjustment': float,  # Adjustment from TP count
+                'reasoning': str  # Explanation of threshold
+            }
+        """
+        try:
+            # Extract context
+            current_roi = context.get('current_roi', 0)
+            time_in_position_minutes = context.get('time_in_position_minutes', 0)
+            tp_count = context.get('tp_signals_sent', 0)
+            
+            # Start with base threshold
+            threshold = self.base_threshold
+            roi_adjustment = 0.0
+            time_adjustment = 0.0
+            tp_adjustment = 0.0
+            
+            # 1. ROI-Based Adjustment (primary factor)
+            roi_threshold = self._get_roi_threshold(current_roi)
+            roi_adjustment = roi_threshold - self.base_threshold
+            threshold = roi_threshold
+            
+            # 2. Time-Based Adjustment (reduce threshold as position ages)
+            if time_in_position_minutes > self.time_decay_start:
+                hours_aged = time_in_position_minutes / 60.0
+                time_reduction = (hours_aged - 0.5) * self.time_decay_rate  # Start at 30 min
+                time_reduction = max(0, time_reduction)  # Don't increase threshold
+                time_adjustment = -time_reduction
+                threshold -= time_reduction
+            
+            # 3. TP Count Adjustment (easier to exit after each TP)
+            if tp_count > 0:
+                # Reduce threshold by 0.05 for each TP sent (taking profits de-risks position)
+                tp_reduction = tp_count * 0.05
+                tp_adjustment = -tp_reduction
+                threshold -= tp_reduction
+            
+            # 4. Enforce minimum threshold
+            threshold = max(self.min_threshold, threshold)
+            
+            # Build reasoning
+            reasoning = self._build_reasoning(
+                current_roi, time_in_position_minutes, tp_count,
+                threshold, roi_adjustment, time_adjustment, tp_adjustment
+            )
+            
+            result = {
+                'threshold': threshold,
+                'base_threshold': self.base_threshold,
+                'roi_adjustment': roi_adjustment,
+                'time_adjustment': time_adjustment,
+                'tp_adjustment': tp_adjustment,
+                'reasoning': reasoning
+            }
+            
+            logger.info(f"📊 Dynamic Threshold: {threshold:.2f} (ROI={current_roi:.1f}%, "
+                       f"time={time_in_position_minutes:.0f}m, TPs={tp_count})")
+            logger.debug(f"   Adjustments: ROI={roi_adjustment:+.2f}, Time={time_adjustment:+.2f}, TP={tp_adjustment:+.2f}")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error calculating dynamic threshold: {e}")
+            return {
+                'threshold': self.base_threshold,
+                'base_threshold': self.base_threshold,
+                'roi_adjustment': 0.0,
+                'time_adjustment': 0.0,
+                'tp_adjustment': 0.0,
+                'reasoning': f"Using base threshold {self.base_threshold} (calculation error)"
+            }
+    
+    def _get_roi_threshold(self, current_roi: float) -> float:
+        """
+        Get threshold based on current ROI using tiered system
+        
+        Higher ROI = Lower threshold (easier to exit and take profits)
+        """
+        # Find the appropriate tier
+        for roi_level in sorted(self.roi_thresholds.keys(), reverse=True):
+            if current_roi >= roi_level:
+                return self.roi_thresholds[roi_level]
+        
+        # Default to most conservative
+        return self.base_threshold
+    
+    def _build_reasoning(self, current_roi: float, time_minutes: float, 
+                        tp_count: int, final_threshold: float,
+                        roi_adj: float, time_adj: float, tp_adj: float) -> str:
+        """Build human-readable explanation of threshold calculation"""
+        
+        parts = []
+        
+        # ROI component
+        if current_roi >= 75:
+            parts.append(f"Very high ROI ({current_roi:.1f}%) → low threshold")
+        elif current_roi >= 50:
+            parts.append(f"High ROI ({current_roi:.1f}%) → reduced threshold")
+        elif current_roi >= 25:
+            parts.append(f"Moderate ROI ({current_roi:.1f}%) → standard threshold")
+        else:
+            parts.append(f"Low ROI ({current_roi:.1f}%) → conservative threshold")
+        
+        # Time component
+        if time_adj < -0.01:
+            hours = time_minutes / 60.0
+            parts.append(f"Position aged {hours:.1f}h → easier exit")
+        
+        # TP component
+        if tp_count > 0:
+            parts.append(f"{tp_count} TP(s) taken → de-risked, easier exit")
+        
+        reasoning = "; ".join(parts)
+        reasoning += f" = {final_threshold:.2f} gap required"
+        
+        return reasoning
+
+
+# Global singleton instance
+dynamic_exit_threshold = DynamicExitThreshold()

@@ -19,6 +19,7 @@ from typing import Dict, Any, Optional
 from datetime import datetime
 from technical_context_service import technical_context_service
 from ml_risk_manager import MLRiskManager
+from exhaustion_detector import exhaustion_detector
 
 logger = logging.getLogger(__name__)
 
@@ -153,6 +154,26 @@ class ExitScoreComposer:
                 self.weights['volatility'] * volatility_score +
                 self.weights['ml_risk'] * ml_score
             )
+            
+            # 4.5 ENHANCEMENT #1: Detect Exhaustion Signals
+            # 🚨 LIMITED FUNCTIONALITY: Full divergence detection requires price/volume history
+            # Currently only uses RSI overbought detection (>70) as fallback
+            # TODO: Wire real historical price/volume/RSI data from tracking system
+            exhaustion_result = exhaustion_detector.detect_exhaustion(
+                tech_scores=tech_scores,
+                price_history=None,  # TODO: Add price history tracking from context
+                volume_history=None,  # TODO: Add volume history tracking from context  
+                rsi_history=None     # TODO: Add RSI history tracking from context
+            )
+            
+            # Apply exhaustion boost to exit score (encourages earlier TPs during exhaustion)
+            exhaustion_boost = 0.0
+            if exhaustion_result['exhaustion_detected']:
+                # Scale boost by exhaustion score (0.4-1.0)
+                exhaustion_boost = exhaustion_result['exhaustion_score'] * 0.3  # Max +0.3 boost
+                exit_score += exhaustion_boost
+                logger.info(f"💥 EXHAUSTION BOOST: +{exhaustion_boost:.2f} to exit score")
+                logger.info(f"   Signals: {', '.join(exhaustion_result['signals'])}")
             
             # 5. Apply HOLD boost if at support in uptrend OR high activity regime
             hold_boost_applied = False
