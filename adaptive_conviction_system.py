@@ -215,44 +215,15 @@ class AdaptiveConvictionSystem:
             elif ml_risk_level == 2:  # High risk
                 ml_adjustment -= 1
             
-            # 🎯 OPTION 2 ENFORCEMENT: Check momentum BEFORE applying ML adjustments
-            # This GUARANTEES momentum requirement cannot be bypassed by ML enhancements
-            # Calculate momentum points same way as decision_maker.py
-            price_change_5min_pct = token_data.get("price_change_5min_pct", 0)
-            volume_5min = float(token_data.get("volume_5min", 0))
-            volume_24h = token_data.get("volume_24h", 1)
-            avg_5min_volume_rate = volume_24h / 288 if volume_24h > 0 else 0
-            volume_expansion_ratio = volume_5min / avg_5min_volume_rate if avg_5min_volume_rate > 0 else 0
-            
-            momentum_points = 0
-            if price_change_5min_pct > 8 and volume_expansion_ratio > 0.5:
-                momentum_points = 3
-            elif price_change_5min_pct > 3 or volume_expansion_ratio > 0.8:
-                momentum_points = 2
-            elif price_change_5min_pct > 0:
-                momentum_points = 1
-            
-            # Hard cap base_conviction if momentum insufficient (enforced BEFORE ML adjustments)
-            if base_conviction >= 9 and momentum_points < 2:
-                logger.warning(f"⚠️ MOMENTUM GATE PRE-ENFORCEMENT: Base conviction {base_conviction}/15 but only {momentum_points}/3 momentum")
-                logger.warning(f"⚠️ Capping at 8/15 BEFORE ML adjustments to enforce momentum-first approach")
-                base_conviction = 8  # Cap before ML can enhance
-            
-            # Apply adaptive weights to social factors (only after momentum check)
+            # Apply adaptive weights to social factors
             social_weight = self.adaptation_weights.get('social_metrics', 1.0)
             if social_weight > 1.1:  # Emphasize social metrics
                 if tweet_count >= 20 and unique_users >= 15:
                     ml_adjustment += 1
             
-            # Final enhanced conviction score - but capped if momentum was insufficient
+            # Final enhanced conviction score
             enhanced_conviction = base_conviction + ml_adjustment
             enhanced_conviction = max(0, min(15, enhanced_conviction))  # Clamp to 0-15
-            
-            # Safety: Re-check after ML adjustments (defense in depth)
-            if enhanced_conviction >= 9 and momentum_points < 2:
-                logger.error(f"🚨 CRITICAL: ML adjustments bypassed momentum gate! Enhanced={enhanced_conviction}, Momentum={momentum_points}")
-                logger.error(f"🚨 This should never happen - enforcing hard cap at 8/15")
-                enhanced_conviction = 8  # Final safety net
             
             # Enhanced analysis
             if isinstance(analysis, dict):
