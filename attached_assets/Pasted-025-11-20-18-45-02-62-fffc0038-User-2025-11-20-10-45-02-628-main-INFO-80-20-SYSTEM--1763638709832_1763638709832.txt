@@ -1,0 +1,105 @@
+025-11-20 18:45:02.62
+fffc0038
+User
+2025-11-20 10:45:02,628 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+
+2025-11-20 18:48:14.11
+fffc0038
+User
+2025-11-20 10:48:14,119 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 18:51:20.58
+fffc0038
+User
+2025-11-20 10:51:20,582 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 18:54:27.74
+fffc0038
+User
+2025-11-20 10:54:27,749 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 18:57:36.35
+fffc0038
+User
+2025-11-20 10:57:36,358 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:00:43.53
+fffc0038
+User
+2025-11-20 11:00:43,534 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:06:57.31
+fffc0038
+User
+2025-11-20 11:06:57,319 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:10:03.00
+fffc0038
+User
+2025-11-20 11:10:03,006 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:10:08.45
+fffc0038
+User
+2025-11-20 11:10:08,451 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:13:17.24
+fffc0038
+User
+2025-11-20 11:13:17,243 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:13:22.38
+fffc0038
+User
+2025-11-20 11:13:22,384 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:16:28.22
+fffc0038
+User
+2025-11-20 11:16:28,225 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:16:28.23
+fffc0038
+User
+2025-11-20 11:16:28,234 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:19:43.80
+fffc0038
+User
+2025-11-20 11:19:43,799 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:19:47.68
+fffc0038
+User
+2025-11-20 11:19:47,682 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:22:55.71
+fffc0038
+User
+2025-11-20 11:22:55,718 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:22:55.73
+fffc0038
+User
+2025-11-20 11:22:55,729 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:22:58.33
+fffc0038
+User
+2025-11-20 11:22:58,331 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:26:05.67
+fffc0038
+User
+2025-11-20 11:26:05,675 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:26:08.33
+fffc0038
+User
+2025-11-20 11:26:08,330 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:32:22.56
+fffc0038
+User
+2025-11-20 11:32:22,568 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:35:31.51
+fffc0038
+User
+2025-11-20 11:35:31,509 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:38:43.65
+fffc0038
+User
+2025-11-20 11:38:43,659 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:38:48.76
+fffc0038
+User
+2025-11-20 11:38:48,764 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-11-20 19:38:53.72
+fffc0038
+User
+2025-11-20 11:38:53,722 - decision_maker - INFO - 🧪 Starting V2 conviction scoring for Jem
+2025-11-20 19:39:02.02
+fffc0038
+User
+2025-11-20 11:39:02,027 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring

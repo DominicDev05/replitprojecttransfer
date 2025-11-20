@@ -1,0 +1,85 @@
+025-11-20 09:55:02.33
+fffc0038
+User
+2025-11-20 01:55:02,335 - super_ai - INFO - 🎯 [SUPER AI DECISION] Insider Coin → REJECT (35.0%)
+2025-11-20 09:55:02.33
+fffc0038
+User
+2025-11-20 01:55:02,335 - super_ai - WARNING - ❌ [THRESHOLD CHECK] Confidence 35.0% < 50% → Signal REJECTED
+
+2025-11-20 09:55:02.33
+fffc0038
+User
+2025-11-20 01:55:02,336 - __main__ - INFO - 🤖 SUPER AI DECISION: Insider Coin → REJECT (35.0%)
+2025-11-20 10:43:18.83
+fffc0038
+User
+2025-11-20 02:43:18,830 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: M4qniAFW REJECTED - top_holder_exceeds_threshold_helius (0.71s)
+2025-11-20 10:46:23.82
+fffc0038
+User
+2025-11-20 02:46:23,826 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: M4qniAFW REJECTED - top_holder_exceeds_threshold_helius (0.00s)
+2025-11-20 12:10:12.42
+fffc0038
+User
+2025-11-20 04:10:12,422 - __main__ - INFO - 🤖 SUPER AI DECISION: Ant → REJECT (35.0%)
+2025-11-20 12:10:12.42
+fffc0038
+User
+2025-11-20 04:10:12,421 - super_ai - INFO - 🎯 [SUPER AI DECISION] Ant → REJECT (35.0%)
+2025-11-20 12:10:12.42
+fffc0038
+User
+2025-11-20 04:10:12,422 - super_ai - WARNING - ❌ [THRESHOLD CHECK] Confidence 35.0% < 50% → Signal REJECTED
+2025-11-20 12:10:12.42
+fffc0038
+User
+2025-11-20 04:10:12,423 - __main__ - INFO - Reasoning: ❌ REJECTED (35% confidence - too risky)
+2025-11-20 12:29:04.26
+fffc0038
+User
+2025-11-20 04:29:04,268 - __main__ - INFO - Reasoning: ❌ REJECTED (35% confidence - too risky)
+2025-11-20 12:41:47.50
+fffc0038
+User
+2025-11-20 04:41:47,505 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 12NjNKpU REJECTED - top_holder_exceeds_threshold_helius (0.54s)
+2025-11-20 13:37:38.04
+fffc0038
+User
+2025-11-20 05:37:38,042 - __main__ - INFO - 🤖 SUPER AI DECISION: CONK → REJECT (45.0%)
+2025-11-20 13:37:38.04
+fffc0038
+User
+2025-11-20 05:37:38,042 - __main__ - INFO - Reasoning: ❌ REJECTED (45% confidence - too risky)
+2025-11-20 13:37:38.40
+fffc0038
+User
+2025-11-20 05:37:38,402 - ai_rejection_logger - INFO - 🚫 AI REJECT: CONK (A8BBV49C...), because ❌ REJECTED (45% confidence - too risky)
+2025-11-20 16:03:27.12
+fffc0038
+User
+2025-11-20 08:03:27,121 - __main__ - INFO - 🤖 SUPER AI DECISION: The Penny → REJECT (45.0%)
+2025-11-20 16:03:27.12
+fffc0038
+User
+2025-11-20 08:03:27,121 - super_ai - WARNING - ❌ [THRESHOLD CHECK] Confidence 45.0% < 50% → Signal REJECTED
+2025-11-20 16:03:27.12
+fffc0038
+User
+2025-11-20 08:03:27,121 - super_ai - INFO - 🎯 [SUPER AI DECISION] The Penny → REJECT (45.0%)
+2025-11-20 16:03:27.12
+fffc0038
+User
+2025-11-20 08:03:27,121 - __main__ - INFO - Reasoning: ❌ REJECTED (45% confidence - too risky)
+2025-11-20 16:03:27.41
+fffc0038
+User
+2025-11-20 08:03:27,418 - __main__ - WARNING - ❌ SUPER AI REJECTED: The Penny - ❌ REJECTED (45% confidence - too risky)
+2025-11-20 16:03:27.42
+fffc0038
+User
+2025-11-20 08:03:27,420 - ai_rejection_logger - INFO - 🚫 AI REJECT: The Penny (BnE47ueR...), because ❌ REJECTED (45% confidence - too risky)
+2025-11-20 19:10:14.13
+fffc0038
+User
+2025-11-20 11:10:14,132 - __main__ - WARNING - ❌ SUPER AI REJECTED: ZipShiba - ❌ REJECTED (45% confidence - too risky)

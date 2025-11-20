@@ -1,0 +1,105 @@
+2025-11-20 19:29:17.85
+fffc0038
+User
+2025-11-20 11:29:17,855 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+
+2025-11-20 19:29:17.86
+fffc0038
+User
+2025-11-20 11:29:17,863 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-20 19:32:22.05
+fffc0038
+User
+2025-11-20 11:32:22,057 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-20 19:32:22.56
+fffc0038
+User
+2025-11-20 11:32:22,567 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, decline stage, score=-1
+2025-11-20 19:32:22.56
+fffc0038
+User
+2025-11-20 11:32:22,568 - __main__ - INFO - 📊 Chart data for 80/20 system: neutral trend (score: -1), decline stage, bullish: False
+2025-11-20 19:32:22.56
+fffc0038
+User
+2025-11-20 11:32:22,568 - __main__ - INFO - 📊 CHART ANALYSIS: BLACK PIGGER - neutral trend (score: -1, stage: decline)
+2025-11-20 19:35:31.50
+fffc0038
+User
+2025-11-20 11:35:31,509 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, decline stage, score=-1
+2025-11-20 19:35:31.50
+fffc0038
+User
+2025-11-20 11:35:31,509 - __main__ - INFO - 📊 CHART ANALYSIS: 拼多多 - neutral trend (score: -1, stage: decline)
+2025-11-20 19:35:31.51
+fffc0038
+User
+2025-11-20 11:35:31,510 - __main__ - INFO - 📊 Chart data for 80/20 system: neutral trend (score: -1), decline stage, bullish: False
+2025-11-20 19:35:31.52
+fffc0038
+User
+2025-11-20 11:35:31,520 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-20 19:35:32.19
+fffc0038
+User
+2025-11-20 11:35:32,199 - __main__ - INFO - ✅ Security verification PASSED for BLACK PIGGER (Risk score: 0/10)
+2025-11-20 19:35:33.20
+fffc0038
+User
+2025-11-20 11:35:33,204 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-20 19:38:43.65
+fffc0038
+User
+2025-11-20 11:38:43,658 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, decline stage, score=-1
+2025-11-20 19:38:43.65
+fffc0038
+User
+2025-11-20 11:38:43,659 - __main__ - INFO - 📊 Chart data for 80/20 system: neutral trend (score: -1), decline stage, bullish: False
+2025-11-20 19:38:43.65
+fffc0038
+User
+2025-11-20 11:38:43,658 - __main__ - INFO - 📊 CHART ANALYSIS: 拼多多 - neutral trend (score: -1, stage: decline)
+2025-11-20 19:38:47.26
+fffc0038
+User
+2025-11-20 11:38:47,267 - __main__ - INFO - ✅ Security verification PASSED for retardcorn (Risk score: 0/10)
+2025-11-20 19:38:48.76
+fffc0038
+User
+2025-11-20 11:38:48,764 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-20 19:38:48.76
+fffc0038
+User
+2025-11-20 11:38:48,764 - __main__ - INFO - 📊 CHART ANALYSIS: Jem - bullish trend (score: 3, stage: growth)
+2025-11-20 19:38:48.76
+fffc0038
+User
+2025-11-20 11:38:48,764 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), growth stage, bullish: True
+2025-11-20 19:39:01.98
+fffc0038
+User
+[SQL: SELECT exit_chart_patterns.id AS exit_chart_patterns_id, exit_chart_patterns.token_address AS exit_chart_patterns_token_address, exit_chart_patterns.token_symbol AS exit_chart_patterns_token_symbol, exit_chart_patterns.exit_timestamp AS exit_chart_patterns_exit_timestamp, exit_chart_patterns.exit_type AS exit_chart_patterns_exit_type, exit_chart_patterns.roi_at_exit AS exit_chart_patterns_roi_at_exit, exit_chart_patterns.max_roi_before_exit AS exit_chart_patterns_max_roi_before_exit, exit_chart_patterns.drawdown_from_peak AS exit_chart_patterns_drawdown_from_peak, exit_chart_patterns.candlestick_pattern AS exit_chart_patterns_candlestick_pattern, exit_chart_patterns.candlestick_signal AS exit_chart_patterns_candlestick_signal, exit_chart_patterns.candlestick_confidence AS exit_chart_patterns_candlestick_confidence, exit_chart_patterns.chart_formation AS exit_chart_patterns_chart_formation, exit_chart_patterns.formation_signal AS exit_chart_patterns_formation_signal, exit_chart_patterns.formation_confidence AS exit_chart_patterns_formation_confidence, exit_chart_patterns.rsi AS exit_chart_patterns_rsi, exit_chart_patterns.rsi_signal AS exit_chart_patterns_rsi_signal, exit_chart_patterns.trend_direction AS exit_chart_patterns_trend_direction, exit_chart_patterns.trend_strength AS exit_chart_patterns_trend_strength, exit_chart_patterns.momentum_score AS exit_chart_patterns_momentum_score, exit_chart_patterns.support_level AS exit_chart_patterns_support_level, exit_chart_patterns.resistance_level AS exit_chart_patterns_resistance_level, exit_chart_patterns.exit_position AS exit_chart_patterns_exit_position, exit_chart_patterns.reversal_signals_count AS exit_chart_patterns_reversal_signals_count, exit_chart_patterns.reversal_risk AS exit_chart_patterns_reversal_risk, exit_chart_patterns.multi_timeframe_reversal AS exit_chart_patterns_multi_timeframe_reversal, exit_chart_patterns.volume_trend AS exit_chart_patterns_volume_trend, exit_chart_patterns.volume_spike AS exit_chart_patterns_volume_spike, exit_chart_patterns.ai_exit_reasoning AS exit_chart_patterns_ai_exit_reasoning, exit_chart_patterns.ai_exit_confidence AS exit_chart_patterns_ai_exit_confidence, exit_chart_patterns.percent_exited AS exit_chart_patterns_percent_exited, exit_chart_patterns.price_7days_later AS exit_chart_patterns_price_7days_later, exit_chart_patterns.roi_7days_later AS exit_chart_patterns_roi_7days_later, exit_chart_patterns.was_correct_exit AS exit_chart_patterns_was_correct_exit, exit_chart_patterns.was_premature AS exit_chart_patterns_was_premature, exit_chart_patterns.pattern_predicted_correctly AS exit_chart_patterns_pattern_predicted_correctly, exit_chart_patterns.market_state AS exit_chart_patterns_market_state, exit_chart_patterns.dump_severity AS exit_chart_patterns_dump_severity, exit_chart_patterns.expected_dump_pct AS exit_chart_patterns_expected_dump_pct, exit_chart_patterns.dump_prediction_confidence AS exit_chart_patterns_dump_prediction_confidence, exit_chart_patterns.recovery_potential AS exit_chart_patterns_recovery_potential, exit_chart_patterns.recovery_classification AS exit_chart_patterns_recovery_classification, exit_chart_patterns.historical_cohort_size AS exit_chart_patterns_historical_cohort_size, exit_chart_patterns.historical_recovery_rate AS exit_chart_patterns_historical_recovery_rate, exit_chart_patterns.historical_avg_drawdown AS exit_chart_patterns_historical_avg_drawdown, exit_chart_patterns.historical_missed_upside AS exit_chart_patterns_historical_missed_upside, exit_chart_patterns.historical_match_confidence AS exit_chart_patterns_historical_match_confidence, exit_chart_patterns.decision_primary_factors AS exit_chart_patterns_decision_primary_factors, exit_chart_patterns.exit_score_trend AS exit_chart_patterns_exit_score_trend, exit_chart_patterns.exit_score_structure AS exit_chart_patterns_exit_score_structure, exit_chart_patterns.exit_score_momentum AS exit_chart_patterns_exit_score_momentum, exit_chart_patterns.exit_score_volatility AS exit_chart_patterns_exit_score_volatility, exit_chart_patterns.exit_score_ml_risk AS exit_chart_patterns_exit_score_ml_risk, exit_chart_patterns.exit_score_final AS exit_chart_patterns_exit_score_final, exit_chart_patterns.is_at_support_in_uptrend AS exit_chart_patterns_is_at_support_in_uptrend, exit_chart_patterns.hold_boost_applied AS exit_chart_patterns_hold_boost_applied, exit_chart_patterns.hold_boost_amount AS exit_chart_patterns_hold_boost_amount, exit_chart_patterns.action_recommendation AS exit_chart_patterns_action_recommendation, exit_chart_patterns.action_confidence AS exit_chart_patterns_action_confidence, exit_chart_patterns.trend_structure AS exit_chart_patterns_trend_structure, exit_chart_patterns.price_at_support AS exit_chart_patterns_price_at_support, exit_chart_patterns.price_at_resistance AS exit_chart_patterns_price_at_resistance, exit_chart_patterns.momentum_strength AS exit_chart_patterns_momentum_strength, exit_chart_patterns.nearest_support_price AS exit_chart_patterns_nearest_support_price, exit_chart_patterns.nearest_resistance_price AS exit_chart_patterns_nearest_resistance_price, exit_chart_patterns.roi_1h_after_exit AS exit_chart_patterns_roi_1h_after_exit, exit_chart_patterns.roi_4h_after_exit AS exit_chart_patterns_roi_4h_after_exit, exit_chart_patterns.roi_24h_after_exit AS exit_chart_patterns_roi_24h_after_exit, exit_chart_patterns.price_1h_after_exit AS exit_chart_patterns_price_1h_after_exit, exit_chart_patterns.price_4h_after_exit AS exit_chart_patterns_price_4h_after_exit, exit_chart_patterns.price_24h_after_exit AS exit_chart_patterns_price_24h_after_exit, exit_chart_patterns.was_premature_exit AS exit_chart_patterns_was_premature_exit, exit_chart_patterns.missed_upside_pct AS exit_chart_patterns_missed_upside_pct, exit_chart_patterns.exit_quality_score AS exit_chart_patterns_exit_quality_score, exit_chart_patterns.market_cap_at_exit AS exit_chart_patterns_market_cap_at_exit, exit_chart_patterns.liquidity_at_exit AS exit_chart_patterns_liquidity_at_exit, exit_chart_patterns.volume_24h_at_exit AS exit_chart_patterns_volume_24h_at_exit
+2025-11-20 19:39:01.98
+fffc0038
+User
+2025-11-20 11:39:01,987 - recovery_potential_scorer - INFO - 🔄 RECOVERY POTENTIAL: HIGH (score: 0.75)
+2025-11-20 19:39:01.98
+fffc0038
+User
+2025-11-20 11:39:01,986 - dump_depth_predictor - INFO - 📉 DUMP PREDICTION: MINOR (score: 0.0/10, ~0% expected dump)
+2025-11-20 19:39:01.99
+fffc0038
+User
+2025-11-20 11:39:01,990 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET: Best exit score 0.050 vs hold 0.909 (gap: -0.859, need: 0.40)
+2025-11-20 19:39:02.02
+fffc0038
+User
+2025-11-20 11:39:02,026 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-20 19:39:02.02
+fffc0038
+User
+2025-11-20 11:39:02,027 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), growth stage, bullish: True
+2025-11-20 19:39:36.03
+fffc0038
+User
+2025-11-20 11:39:36,033 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3

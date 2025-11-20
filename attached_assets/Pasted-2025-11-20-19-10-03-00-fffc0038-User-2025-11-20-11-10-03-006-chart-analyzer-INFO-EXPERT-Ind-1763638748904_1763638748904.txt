@@ -1,0 +1,113 @@
+2025-11-20 19:10:03.00
+fffc0038
+User
+2025-11-20 11:10:03,006 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000056, peak_distance=21.4%, h1_change=-21.4%, entry_signal=NEUTRAL
+
+2025-11-20 19:10:08.45
+fffc0038
+User
+2025-11-20 11:10:08,450 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000012, peak_distance=-18.4%, h1_change=89.2%, entry_signal=GOOD_MOMENTUM
+2025-11-20 19:13:17.24
+fffc0038
+User
+2025-11-20 11:13:17,242 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000000, peak_distance=65.9%, h1_change=0.0%, entry_signal=NEUTRAL
+2025-11-20 19:13:17.76
+fffc0038
+User
+2025-11-20 11:13:17,764 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000058, peak_distance=20.6%, h1_change=-20.6%, entry_signal=NEUTRAL
+2025-11-20 19:13:22.37
+fffc0038
+User
+2025-11-20 11:13:22,375 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000044, peak_distance=22.6%, h1_change=427.0%, entry_signal=AVOID_OVEREXTENDED
+2025-11-20 19:13:22.38
+fffc0038
+User
+2025-11-20 11:13:22,384 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000012, peak_distance=-18.4%, h1_change=89.2%, entry_signal=GOOD_MOMENTUM
+2025-11-20 19:16:28.22
+fffc0038
+User
+2025-11-20 11:16:28,224 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000000, peak_distance=65.9%, h1_change=0.0%, entry_signal=NEUTRAL
+2025-11-20 19:16:28.23
+fffc0038
+User
+2025-11-20 11:16:28,234 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000060, peak_distance=19.6%, h1_change=-19.6%, entry_signal=NEUTRAL
+2025-11-20 19:16:33.68
+fffc0038
+User
+2025-11-20 11:16:33,681 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000011, peak_distance=-17.8%, h1_change=84.9%, entry_signal=GOOD_MOMENTUM
+2025-11-20 19:19:43.79
+fffc0038
+User
+2025-11-20 11:19:43,799 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000063, peak_distance=17.1%, h1_change=-12.7%, entry_signal=NEUTRAL
+2025-11-20 19:19:47.68
+fffc0038
+User
+2025-11-20 11:19:47,681 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000033, peak_distance=19.9%, h1_change=-11.1%, entry_signal=NEUTRAL
+2025-11-20 19:22:55.71
+fffc0038
+User
+2025-11-20 11:22:55,717 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000000, peak_distance=65.9%, h1_change=0.0%, entry_signal=NEUTRAL
+2025-11-20 19:22:55.72
+fffc0038
+User
+2025-11-20 11:22:55,729 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000066, peak_distance=13.6%, h1_change=-13.6%, entry_signal=NEUTRAL
+2025-11-20 19:22:58.33
+fffc0038
+User
+2025-11-20 11:22:58,330 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000063, peak_distance=17.1%, h1_change=-12.7%, entry_signal=NEUTRAL
+2025-11-20 19:26:05.67
+fffc0038
+User
+2025-11-20 11:26:05,675 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000000, peak_distance=65.9%, h1_change=0.0%, entry_signal=NEUTRAL
+2025-11-20 19:26:08.32
+fffc0038
+User
+2025-11-20 11:26:08,329 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000056, peak_distance=51.9%, h1_change=-7.0%, entry_signal=NEUTRAL
+2025-11-20 19:29:17.85
+fffc0038
+User
+2025-11-20 11:29:17,855 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000035, peak_distance=-14.5%, h1_change=260.0%, entry_signal=AVOID_OVEREXTENDED
+2025-11-20 19:29:17.86
+fffc0038
+User
+2025-11-20 11:29:17,862 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000013, peak_distance=-47.4%, h1_change=142.0%, entry_signal=AVOID_OVEREXTENDED
+2025-11-20 19:32:22.05
+fffc0038
+User
+2025-11-20 11:32:22,057 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000028, peak_distance=-8.8%, h1_change=167.0%, entry_signal=AVOID_OVEREXTENDED
+2025-11-20 19:32:22.56
+fffc0038
+User
+2025-11-20 11:32:22,567 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000057, peak_distance=63.6%, h1_change=-28.6%, entry_signal=NEUTRAL
+2025-11-20 19:35:31.50
+fffc0038
+User
+2025-11-20 11:35:31,509 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000000, peak_distance=65.9%, h1_change=0.0%, entry_signal=NEUTRAL
+2025-11-20 19:35:31.51
+fffc0038
+User
+2025-11-20 11:35:31,519 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000041, peak_distance=2.3%, h1_change=189.0%, entry_signal=AVOID_OVEREXTENDED
+2025-11-20 19:35:31.52
+fffc0038
+User
+2025-11-20 11:35:31,526 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000057, peak_distance=63.6%, h1_change=-28.6%, entry_signal=NEUTRAL
+2025-11-20 19:35:33.20
+fffc0038
+User
+2025-11-20 11:35:33,204 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000028, peak_distance=-8.8%, h1_change=167.0%, entry_signal=AVOID_OVEREXTENDED
+2025-11-20 19:38:43.65
+fffc0038
+User
+2025-11-20 11:38:43,658 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000000, peak_distance=65.9%, h1_change=0.0%, entry_signal=NEUTRAL
+2025-11-20 19:38:48.76
+fffc0038
+User
+2025-11-20 11:38:48,764 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000040, peak_distance=14.1%, h1_change=90.4%, entry_signal=GOOD_MOMENTUM
+2025-11-20 19:39:02.02
+fffc0038
+User
+2025-11-20 11:39:02,026 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000041, peak_distance=37.4%, h1_change=92.5%, entry_signal=GOOD_MOMENTUM
+2025-11-20 19:39:36.03
+fffc0038
+User
+2025-11-20 11:39:36,032 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000042, peak_distance=11.8%, h1_change=97.1%, entry_signal=GOOD_MOMENTUM

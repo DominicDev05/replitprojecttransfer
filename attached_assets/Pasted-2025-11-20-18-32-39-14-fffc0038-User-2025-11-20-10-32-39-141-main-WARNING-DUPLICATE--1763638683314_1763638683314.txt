@@ -1,0 +1,105 @@
+2025-11-20 18:32:39.14
+fffc0038
+User
+2025-11-20 10:32:39,141 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): BLACK PIGGER (552efyas...)
+2025-11-20 18:35:47.24
+fffc0038
+User
+2025-11-20 10:35:47,245 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): BLACK PIGGER (552efyas...)
+
+2025-11-20 18:38:47.99
+fffc0038
+User
+2025-11-20 10:38:47,998 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: jesse.base.eth - Liquidity/MC ratio 155.3% too high (max 100%)
+2025-11-20 18:38:53.67
+fffc0038
+User
+2025-11-20 10:38:53,676 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): BLACK PIGGER (552efyas...)
+2025-11-20 18:45:07.49
+fffc0038
+User
+2025-11-20 10:45:07,495 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): BLACK PIGGER (552efyas...)
+2025-11-20 18:48:13.50
+fffc0038
+User
+2025-11-20 10:48:13,509 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Pengu of the United States (AaRkm95b...)
+2025-11-20 18:51:22.91
+fffc0038
+User
+2025-11-20 10:51:22,919 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): BLACK PIGGER (552efyas...)
+2025-11-20 18:57:38.70
+fffc0038
+User
+2025-11-20 10:57:38,702 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Pengu of the United States (AaRkm95b...)
+2025-11-20 19:00:43.02
+fffc0038
+User
+2025-11-20 11:00:43,023 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Pengu of the United States (AaRkm95b...)
+2025-11-20 19:03:52.05
+fffc0038
+User
+2025-11-20 11:03:52,054 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Pengu of the United States (AaRkm95b...)
+2025-11-20 19:06:58.67
+fffc0038
+User
+2025-11-20 11:06:58,674 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Pengu of the United States (AaRkm95b...)
+2025-11-20 19:10:02.99
+fffc0038
+User
+2025-11-20 11:10:02,995 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): BLACK PIGGER (552efyas...)
+2025-11-20 19:10:05.33
+fffc0038
+User
+2025-11-20 11:10:05,339 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Pengu of the United States (AaRkm95b...)
+2025-11-20 19:10:07.97
+fffc0038
+User
+2025-11-20 11:10:07,979 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Ant (GZ52M5ZG...)
+2025-11-20 19:13:23.73
+fffc0038
+User
+2025-11-20 11:13:23,734 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): ZipShiba (BvZDR7Lm...)
+2025-11-20 19:16:24.29
+fffc0038
+User
+2025-11-20 11:16:24,292 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: The Epstein Files - Liquidity/MC ratio 146.6% too high (max 100%)
+2025-11-20 19:16:29.87
+fffc0038
+User
+2025-11-20 11:16:29,878 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): BLACK PIGGER (552efyas...)
+2025-11-20 19:16:38.55
+fffc0038
+User
+2025-11-20 11:16:38,559 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): ZipShiba (BvZDR7Lm...)
+2025-11-20 19:19:43.29
+fffc0038
+User
+2025-11-20 11:19:43,291 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Pengu of the United States (AaRkm95b...)
+2025-11-20 19:19:47.14
+fffc0038
+User
+2025-11-20 11:19:47,148 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): retardcorn (87oz6sZt...)
+2025-11-20 19:22:58.32
+fffc0038
+User
+2025-11-20 11:22:58,320 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Pengu of the United States (AaRkm95b...)
+2025-11-20 19:22:59.89
+fffc0038
+User
+2025-11-20 11:22:59,895 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): BLACK PIGGER (552efyas...)
+2025-11-20 19:26:07.81
+fffc0038
+User
+2025-11-20 11:26:07,813 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Pengu of the United States (AaRkm95b...)
+2025-11-20 19:29:17.84
+fffc0038
+User
+2025-11-20 11:29:17,847 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): BLACK PIGGER (552efyas...)
+2025-11-20 19:35:33.19
+fffc0038
+User
+2025-11-20 11:35:33,190 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): BLACK PIGGER (552efyas...)
+2025-11-20 19:38:48.28
+fffc0038
+User
+2025-11-20 11:38:48,287 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): retardcorn (87oz6sZt...)
