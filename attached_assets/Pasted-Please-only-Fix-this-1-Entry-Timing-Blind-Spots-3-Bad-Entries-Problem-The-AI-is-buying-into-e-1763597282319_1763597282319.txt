@@ -1,0 +1,37 @@
+Please only Fix this: 
+
+1. Entry Timing Blind Spots (3 Bad Entries)
+Problem: The AI is buying into exhausted tokens and active dumps
+
+crashout: Entered 1h old token at local high → immediate -23% dump
+sob: Entered 1h old declining token → immediate -11.8% loss
+AIpstein: Entered choppy sideways action → no upside
+vs.
+
+True Adam: Entered 3h old token at PERFECT bottom → +135% pump to ATH
+Root Cause: Entry AI is overweighting static security checks (rug detection, holder concentration) but ignoring momentum context. It can't tell the difference between:
+
+✅ Early-stage pump with fresh momentum (True Adam)
+❌ Late-stage exhausted chart with declining volume (crashout, sob)
+
+2. Exit Logic Regression (The True Adam Problem)
+Problem: All 3 TPs fired within 5 minutes at nearly identical ROI levels
+
+What Happened:
+
+TP1: +72.3% → TP2: +77.9% → TP3: +78.8% (all within minutes)
+Should have been: TP1 at first high ($249K), TP2 at second high (recovery), TP3 at support
+Root Cause: The ATH dump detector saw the first rejection from $249K peak and instantly triggered cascade exit mode because:
+
+dump_from_ath_pct > 25% → "moderate reversal risk" → fire all remaining TPs
+
+This bypassed the intended spaced TP cadence and is the SAME bug causing panic sells in The runner and sob.
+
+I can see the issue! The AI is being called every 60 seconds and can trigger TPs without spacing. Let me implement Fix #2 first since it directly addresses the True Adam bug where all 3 TPs fired at once. There shouldnt be a fixed spacing! More like okay we have taken advantage now and took profits let see if we can do more! understand? Ask thge architect if he understand what I mean and if he can build a logic for that!
+
+What does the AI think of this? 
+✅ TP1: First exit opportunity when AI sees profit
+✅ TP2: Only when price shows "continued momentum" - new high OR reclaims 80% of ATH + volume burst ≥40%
+✅ TP3: Only after pullback-recovery cycle (healthy dip + higher low) OR double momentum confirmation
+
+But I still belive this can be improved!
