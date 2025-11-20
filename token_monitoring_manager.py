@@ -1278,30 +1278,50 @@ class TokenMonitor:
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
             
-            # Major drawdown from peak - PROTECTED WITH GATES
-            # Architect Fix (Nov 20): Only trigger after position has time to develop
-            # Prevents panic exits during normal entry volatility (first 30 minutes)
-            if self.state.drawdown_from_peak_pct >= 35 and self.state.current_roi_pct < 0:
+            # Major drawdown from peak - PROTECTED WITH SMART GATES
+            # Architect Fix (Nov 20): Prevent panic exits during normal entry volatility
+            # BUT allow emergency exits if high ROI achieved or severe dump detected
+            # NOTE: Removed "current_roi_pct < 0" restriction to enable profit protection path
+            if self.state.drawdown_from_peak_pct >= 35:
                 hours_held = (time.time() - self.state.entry_time) / 3600
                 max_roi = self.state.max_roi_pct
+                current_roi = self.state.current_roi_pct
                 
-                # SAFETY GATES: Require both time and profit before allowing drawdown exit
-                # Gate 1: Time >= 30 minutes (prevent entry volatility panic)
-                # Gate 2: Max ROI >= 30% (only protect real profits, not noise)
+                # SMART GATE LOGIC: Three ways to allow exit
+                # Path 1: Both time AND profit gates met (protecting real profits after hold time)
+                # Path 2: High ROI achieved (≥50%) even if <30 min (fast pump protection)
+                # Path 3: Currently still in profit zone (ROI ≥10%) (allow partial profit protection)
                 time_gate_met = hours_held >= 0.5  # 30+ minutes
-                profit_gate_met = max_roi >= 30.0  # Had real profits
+                profit_gate_met = max_roi >= 30.0  # Had significant profits
+                high_roi_achieved = max_roi >= 50.0  # Fast pump to high ROI
+                in_profit_zone = current_roi >= 10.0  # Still have profits to protect
                 
-                if time_gate_met and profit_gate_met:
-                    # BOTH gates met - this is protecting real profits after reasonable hold time
-                    logger.error(f"🚨 [TRACE] Major drawdown detected: {self.state.symbol} at {self.state.current_roi_pct:.1f}% (peak dump: {self.state.drawdown_from_peak_pct:.1f}%)")
-                    logger.error(f"🚨 [TRACE] Gates: Time={hours_held*60:.0f}min (>=30min ✓), Max ROI={max_roi:.1f}% (>=30% ✓)")
+                # ALLOW EXIT if ANY of these conditions:
+                # 1. Standard: Both time + profit gates met
+                # 2. Fast pump: High ROI achieved (protect even if <30 min)
+                # 3. Profit protection: In profit zone with significant max ROI
+                allow_exit = (
+                    (time_gate_met and profit_gate_met) or  # Standard protection
+                    high_roi_achieved or  # Fast pump scenario
+                    (in_profit_zone and profit_gate_met)  # Protecting profits
+                )
+                
+                if allow_exit:
+                    # Exit conditions met - allow drawdown exit
+                    exit_reason = "Standard gates" if (time_gate_met and profit_gate_met) else \
+                                  "Fast pump protection" if high_roi_achieved else \
+                                  "Profit protection"
+                    
+                    logger.error(f"🚨 [TRACE] Major drawdown detected: {self.state.symbol} at {current_roi:.1f}% (peak dump: {self.state.drawdown_from_peak_pct:.1f}%)")
+                    logger.error(f"🚨 [TRACE] Gates: Time={hours_held*60:.0f}min ({'✓' if time_gate_met else '✗'}), Max ROI={max_roi:.1f}% ({'✓' if profit_gate_met else '✗'})")
+                    logger.error(f"🚨 [TRACE] Exit allowed: {exit_reason}")
                     logger.error(f"🚨 [TRACE] Preparing to send SELL signal...")
                     
                     # 🔧 FIX: Send Telegram FIRST (critical path), AI learning SECOND (non-critical)
                     logger.error(f"🚨 [TRACE] Calling _send_sell_signal for {self.state.symbol}...")
                     await self.manager._send_sell_signal(
                         self.state,
-                        f"Major Drawdown: {self.state.drawdown_from_peak_pct:.1f}% from peak",
+                        f"Major Drawdown: {self.state.drawdown_from_peak_pct:.1f}% from peak ({exit_reason})",
                         monitoring_hours=hours_held
                     )
                     logger.error(f"🚨 [TRACE] _send_sell_signal completed for {self.state.symbol}")
@@ -1313,16 +1333,16 @@ class TokenMonitor:
                         exit_strategy_ai.record_sell_signal_outcome(
                             token_data=token_data,
                             sell_reason="major_drawdown",
-                            roi_at_exit=self.state.current_roi_pct,
-                            max_roi_achieved=self.state.max_roi_pct,
+                            roi_at_exit=current_roi,
+                            max_roi_achieved=max_roi,
                             hours_held=hours_held
                         )
                         
                         # BUY SIGNAL AI LEARNING: Critical for AI adaptation!
                         buy_signal_ai.record_buy_signal_outcome(
                             token_data=token_data,
-                            final_roi=self.state.current_roi_pct,
-                            max_roi=self.state.max_roi_pct,
+                            final_roi=current_roi,
+                            max_roi=max_roi,
                             hours_held=hours_held,
                             conviction_score=getattr(self.state, 'conviction_score', 8),
                             exit_reason="major_drawdown"
@@ -1341,8 +1361,9 @@ class TokenMonitor:
                 else:
                     # Gates NOT met - this is normal memecoin entry volatility, HOLD position
                     logger.info(f"📊 DRAWDOWN GATE PROTECTION: {self.state.symbol} - {self.state.drawdown_from_peak_pct:.1f}% drawdown detected")
-                    logger.info(f"📊 Gates: Time={hours_held*60:.0f}min ({'✓' if time_gate_met else '✗'} >=30min), Max ROI={max_roi:.1f}% ({'✓' if profit_gate_met else '✗'} >=30%)")
-                    logger.info(f"📊 HOLDING - Normal memecoin volatility, gates not met, continuing monitoring")
+                    logger.info(f"📊 Gates: Time={hours_held*60:.0f}min ({'✓' if time_gate_met else '✗'}), Max ROI={max_roi:.1f}% ({'✓' if profit_gate_met else '✗'})")
+                    logger.info(f"📊 High ROI: {'✓' if high_roi_achieved else '✗'} (>=50%), In Profit: {'✓' if in_profit_zone else '✗'} (>=10%)")
+                    logger.info(f"📊 HOLDING - Normal memecoin volatility, continuing monitoring (AI exit system active)")
                     # Continue monitoring - let AI exit system handle this
                 
         except Exception as e:
