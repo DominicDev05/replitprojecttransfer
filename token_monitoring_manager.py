@@ -1278,55 +1278,72 @@ class TokenMonitor:
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
             
-            # Major drawdown from peak
+            # Major drawdown from peak - PROTECTED WITH GATES
+            # Architect Fix (Nov 20): Only trigger after position has time to develop
+            # Prevents panic exits during normal entry volatility (first 30 minutes)
             if self.state.drawdown_from_peak_pct >= 35 and self.state.current_roi_pct < 0:
-                # 🚨 CRITICAL TRACE LOGGING
-                logger.error(f"🚨 [TRACE] Major drawdown detected: {self.state.symbol} at {self.state.current_roi_pct:.1f}% (peak dump: {self.state.drawdown_from_peak_pct:.1f}%)")
-                logger.error(f"🚨 [TRACE] Preparing to send SELL signal...")
-                
-                # 🔧 FIX: Send Telegram FIRST (critical path), AI learning SECOND (non-critical)
                 hours_held = (time.time() - self.state.entry_time) / 3600
+                max_roi = self.state.max_roi_pct
                 
-                logger.error(f"🚨 [TRACE] Calling _send_sell_signal for {self.state.symbol}...")
-                await self.manager._send_sell_signal(
-                    self.state,
-                    f"Major Drawdown: {self.state.drawdown_from_peak_pct:.1f}% from peak",
-                    monitoring_hours=hours_held
-                )
-                logger.error(f"🚨 [TRACE] _send_sell_signal completed for {self.state.symbol}")
+                # SAFETY GATES: Require both time and profit before allowing drawdown exit
+                # Gate 1: Time >= 30 minutes (prevent entry volatility panic)
+                # Gate 2: Max ROI >= 30% (only protect real profits, not noise)
+                time_gate_met = hours_held >= 0.5  # 30+ minutes
+                profit_gate_met = max_roi >= 30.0  # Had real profits
                 
-                # AI LEARNING: Record after Telegram send (non-blocking)
-                try:
-                    token_data = build_enriched_token_data(self.state)
+                if time_gate_met and profit_gate_met:
+                    # BOTH gates met - this is protecting real profits after reasonable hold time
+                    logger.error(f"🚨 [TRACE] Major drawdown detected: {self.state.symbol} at {self.state.current_roi_pct:.1f}% (peak dump: {self.state.drawdown_from_peak_pct:.1f}%)")
+                    logger.error(f"🚨 [TRACE] Gates: Time={hours_held*60:.0f}min (>=30min ✓), Max ROI={max_roi:.1f}% (>=30% ✓)")
+                    logger.error(f"🚨 [TRACE] Preparing to send SELL signal...")
                     
-                    exit_strategy_ai.record_sell_signal_outcome(
-                        token_data=token_data,
-                        sell_reason="major_drawdown",
-                        roi_at_exit=self.state.current_roi_pct,
-                        max_roi_achieved=self.state.max_roi_pct,
-                        hours_held=hours_held
+                    # 🔧 FIX: Send Telegram FIRST (critical path), AI learning SECOND (non-critical)
+                    logger.error(f"🚨 [TRACE] Calling _send_sell_signal for {self.state.symbol}...")
+                    await self.manager._send_sell_signal(
+                        self.state,
+                        f"Major Drawdown: {self.state.drawdown_from_peak_pct:.1f}% from peak",
+                        monitoring_hours=hours_held
                     )
+                    logger.error(f"🚨 [TRACE] _send_sell_signal completed for {self.state.symbol}")
                     
-                    # BUY SIGNAL AI LEARNING: Critical for AI adaptation!
-                    buy_signal_ai.record_buy_signal_outcome(
-                        token_data=token_data,
-                        final_roi=self.state.current_roi_pct,
-                        max_roi=self.state.max_roi_pct,
-                        hours_held=hours_held,
-                        conviction_score=getattr(self.state, 'conviction_score', 8),
-                        exit_reason="major_drawdown"
-                    )
+                    # AI LEARNING: Record after Telegram send (non-blocking)
+                    try:
+                        token_data = build_enriched_token_data(self.state)
+                        
+                        exit_strategy_ai.record_sell_signal_outcome(
+                            token_data=token_data,
+                            sell_reason="major_drawdown",
+                            roi_at_exit=self.state.current_roi_pct,
+                            max_roi_achieved=self.state.max_roi_pct,
+                            hours_held=hours_held
+                        )
+                        
+                        # BUY SIGNAL AI LEARNING: Critical for AI adaptation!
+                        buy_signal_ai.record_buy_signal_outcome(
+                            token_data=token_data,
+                            final_roi=self.state.current_roi_pct,
+                            max_roi=self.state.max_roi_pct,
+                            hours_held=hours_held,
+                            conviction_score=getattr(self.state, 'conviction_score', 8),
+                            exit_reason="major_drawdown"
+                        )
+                        
+                        # Mark as recorded to prevent double-recording in stop_monitoring
+                        self._ai_outcome_recorded = True
+                        logger.error(f"✅ [TRACE] AI learning recorded for {self.state.symbol}")
+                        
+                    except Exception as e:
+                        logger.error(f"❌ Failed to record major drawdown outcome (NON-BLOCKING): {e}", exc_info=True)
+                        # Don't set flag - let stop_monitoring retry as fallback
                     
-                    # Mark as recorded to prevent double-recording in stop_monitoring
-                    self._ai_outcome_recorded = True
-                    logger.error(f"✅ [TRACE] AI learning recorded for {self.state.symbol}")
-                    
-                except Exception as e:
-                    logger.error(f"❌ Failed to record major drawdown outcome (NON-BLOCKING): {e}", exc_info=True)
-                    # Don't set flag - let stop_monitoring retry as fallback
-                
-                await self.stop_monitoring(StopReason.SELL_SIGNAL)
-                return
+                    await self.stop_monitoring(StopReason.SELL_SIGNAL)
+                    return
+                else:
+                    # Gates NOT met - this is normal memecoin entry volatility, HOLD position
+                    logger.info(f"📊 DRAWDOWN GATE PROTECTION: {self.state.symbol} - {self.state.drawdown_from_peak_pct:.1f}% drawdown detected")
+                    logger.info(f"📊 Gates: Time={hours_held*60:.0f}min ({'✓' if time_gate_met else '✗'} >=30min), Max ROI={max_roi:.1f}% ({'✓' if profit_gate_met else '✗'} >=30%)")
+                    logger.info(f"📊 HOLDING - Normal memecoin volatility, gates not met, continuing monitoring")
+                    # Continue monitoring - let AI exit system handle this
                 
         except Exception as e:
             logger.error(f"❌ Chart analysis error for sell signals: {e}")
