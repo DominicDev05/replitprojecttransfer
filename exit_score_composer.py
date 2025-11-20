@@ -182,11 +182,28 @@ class ExitScoreComposer:
             else:
                 logger.debug(f"   No exhaustion detected (RSI={exhaustion_result.get('rsi', 50):.1f})")
             
-            # 5. Apply HOLD boost if at support in uptrend OR high activity regime
+            # 5. Apply HOLD boost if at support in uptrend OR high activity regime OR NEW POSITION
             hold_boost_applied = False
             boost_reason = None
             
-            if tech_scores['is_at_support_in_uptrend']:
+            # ARCHITECT FIX (Nov 20): Add default HOLD boost for all NEW positions (first 45 min)
+            # Prevents drawdown detection from panic-selling during normal entry volatility
+            time_in_trade_hours = tech_scores.get('time_in_trade_hours', 999)  # Default to old position
+            current_roi = tech_scores.get('roi_percent', 0)
+            is_new_position = time_in_trade_hours < 0.75  # Less than 45 minutes old
+            
+            if is_new_position:
+                # Default HOLD boost for new positions - prevents premature exits
+                # Decays over time: Full boost at 0 min, zero at 45 min
+                decay_factor = 1.0 - (time_in_trade_hours / 0.75)  # 1.0 at 0min, 0.0 at 45min
+                new_position_boost = 0.30 * decay_factor  # Max +0.30, decays to 0
+                exit_score += new_position_boost
+                hold_boost_applied = True
+                boost_reason = f"new position ({time_in_trade_hours*60:.0f} min old)"
+                logger.info(f"🆕 NEW POSITION HOLD BOOST: Position only {time_in_trade_hours*60:.0f} min old - "
+                           f"adding +{new_position_boost:.3f} HOLD boost (decay factor: {decay_factor:.2f})")
+                logger.info(f"   Purpose: Prevents panic exits during normal entry volatility")
+            elif tech_scores['is_at_support_in_uptrend']:
                 exit_score += self.support_uptrend_boost
                 hold_boost_applied = True
                 boost_reason = "at support in uptrend"
