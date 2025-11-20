@@ -843,6 +843,10 @@ class TokenMonitor:
             
             tp_decision = tp_scheduler.get_tp_decision(context, self.state)
             
+            # 💾 CRITICAL: Save state immediately after TPScheduler modifies context fields
+            # This ensures context snapshots persist across restarts
+            self.manager.state_manager.save_state(self.state)
+            
             if tp_decision['override']:
                 # Rug detected - fire all remaining TPs immediately
                 logger.error(f"🚨 RUG OVERRIDE: {self.state.symbol} - {tp_decision['reason']}")
@@ -963,6 +967,37 @@ class TokenMonitor:
         # Simple trailing stop as fallback
         if (current_roi > 20 and  # Must be profitable
             self.state.drawdown_from_peak_pct >= self.state.trailing_stop_pct):
+            
+            # 🚨 CRITICAL: Check TP limit (max 3 TP signals per token)
+            if self.state.tp_signals_count >= 3:
+                logger.warning(f"⏸️ {self.state.symbol} reached max 3 TP signals - no more TP allowed (fallback)")
+                return
+            
+            # 🎯 CONTEXT-AWARE TP SCHEDULER (Even for fallback path)
+            # Build minimal context for TPScheduler decision
+            tp_scheduler = TPScheduler()
+            context = {
+                'current_roi': current_roi,
+                'timestamp': time.time(),
+                'drawdown_from_peak': self.state.drawdown_from_peak_pct,
+                'price': self.state.current_price,
+                'market_cap': self.state.current_market_cap,
+                'liquidity': getattr(self.state, 'current_liquidity', 0),
+                # Fallback context assumes bearish (trailing stop triggered)
+                'trend_direction': 'downtrend',
+                'momentum_score': 0.3,
+                'structure_score': -0.4
+            }
+            
+            tp_decision = tp_scheduler.get_tp_decision(context, self.state)
+            
+            # 💾 Save state after TPScheduler modifies context fields
+            self.manager.state_manager.save_state(self.state)
+            
+            if not tp_decision['should_fire'] and not tp_decision['override']:
+                # Context says NOT to fire TP yet
+                logger.info(f"🚫 FALLBACK TP BLOCKED: {self.state.symbol} - {tp_decision['reason']}")
+                return
             
             # 🔒 FIX: Calculate TP number BEFORE incrementing
             tp_number = self.state.tp_signals_count + 1

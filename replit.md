@@ -14,6 +14,19 @@ Buy Signal System LOCKED - super_ai_engine.py, adaptive_conviction_system.py, bu
 NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
 
 ## Recent Changes
+**November 20, 2025 - Context-Driven TP System (Cascade Prevention Fix)**
+- **Root Cause**: ATH dump detector triggered all remaining TPs when price pulled back >25%, bypassing intended staggered exits (True Adam fired TP1/TP2/TP3 within minutes)
+- **Solution**: Replaced hard-coded ROI/time thresholds with qualitative context-aware TP scheduler
+- **ContextClassifier**: Aggregates chart signals (trend, structure, momentum, volume, multi-timeframe) to classify bullish/bearish/very_bearish contexts
+- **TPScheduler**: Each TP requires NEW bearish signal or context shift
+  * TP1: Chart turns bearish while in profit
+  * TP2: MORE bearish than TP1 OR new high with reversal risk OR bullish recovery
+  * TP3: Very bearish OR activity dropping OR stagnation
+- **Context Snapshots**: Saves bearishness_at_tp1, price_at_tp1, highest_price_since_tp1/tp2 to persistent state for comparison across restarts
+- **All TP Paths Gated**: Both AI partial exits AND fallback trailing stops now check TPScheduler before firing
+- **Rug Override Preserved**: Severe cases (>45% dump in <5min, >30% liquidity drain) bypass context and cascade immediately
+- **Expected Impact**: Stop cascade TPs during normal volatility, capture full pump cycles through staged exits, maintain memecoin-aware exit timing
+
 **November 18, 2025 - Panic Selling Fix (Critical Production Fix)**
 - **Root Cause Identified**: Exit system was triggering on normal memecoin volatility (-15% to -40% pullbacks), causing massive missed opportunities (SPACECAT -15.5% exit → +276% pump missed, 67 dude -5.8% exit → huge pump missed)
 - **High Activity Detection**: New detection using `volume_profile` from context ('explosive', 'high', 'moderate' = >0.5x MC daily volume)
