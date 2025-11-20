@@ -1,0 +1,266 @@
+I’ll give you a clean, copy-pasteable plan + code for the three upgrades (ExhaustionDetector, Dynamic Exit Threshold, Time-Decay on HOLD), integration points, tests, rollout checklist, and what to log so the AI can learn.
+I’ll also point to your uploaded technical report so you and your team can cross-check details: /mnt/data/AI_EXIT_STRATEGY_TECHNICAL_REPORT.md.
+
+Plan overview (one line)
+
+Implement ExhaustionDetector → add DynamicExitThreshold → add TimeDecayToHold; integrate into exit_score_composer and ai_exit_decision_engine, log every decision to DB, backtest on replay, deploy to canary.
+
+File to reference
+
+/mnt/data/AI_EXIT_STRATEGY_TECHNICAL_REPORT.md (your full current strategy doc — use this for context and variable names).
+
+1) ExhaustionDetector — code + integration
+
+Purpose: detect topping/exhaustion patterns (volume divergence, RSI/momentum divergence, wick/rejection, sudden drop in social momentum) and expose exhaustion_score ∈ [0,1].
+
+Put in new file: exhaustion_detector.py
+
+# exhaustion_detector.py
+from typing import Dict
+import numpy as np
+
+def simple_rsi(close_prices, period=14):
+    deltas = np.diff(close_prices)
+    ups = np.where(deltas>0, deltas, 0.0)
+    downs = np.where(deltas<0, -deltas, 0.0)
+    roll_up = np.mean(ups[-period:]) if len(ups)>=period else np.mean(ups)
+    roll_down = np.mean(downs[-period:]) if len(downs)>=period else np.mean(downs)
+    rs = (roll_up / roll_down) if roll_down!=0 else 9999.0
+    return 100.0 - (100.0 / (1.0 + rs))
+
+class ExhaustionDetector:
+    def __init__(self, params=None):
+        p = params or {}
+        self.rsi_period = p.get('rsi_period', 14)
+        self.vol_divergence_window = p.get('vol_window', 20)
+        self.wick_threshold = p.get('wick_pct', 0.015)  # 1.5% wick is notable
+        self.volume_spike_multiplier = p.get('vol_spike', 2.5)
+
+    def compute(self, candles: Dict) -> float:
+        # candles expected: dict with 'close', 'high', 'low', 'open', 'volume' lists (old->new)
+        closes = np.array(candles['close'])
+        volumes = np.array(candles['volume'])
+        highs = np.array(candles['high'])
+        lows = np.array(candles['low'])
+        opens = np.array(candles['open'])
+        n = len(closes)
+        if n < max(self.rsi_period, self.vol_divergence_window, 5):
+            return 0.0
+
+        # 1) RSI divergence-ish: RSI rising while price flattening or momentum falling
+        rsi = simple_rsi(closes, self.rsi_period)
+        recent_returns = (closes[-1] - closes[-5:]) / closes[-5:]
+        price_momentum = np.nanmean(np.diff(closes[-5:]))  # small positive -> slowing
+        rsi_component = 0.0
+        if rsi > 70 and price_momentum < 0.0:
+            rsi_component = min(1.0, (rsi - 70) / 30.0)  # 0..1
+
+        # 2) volume spike at new highs followed by lower follow-through volume
+        recent_vol = volumes[-self.vol_divergence_window:]
+        vol_mean = recent_vol.mean()
+        vol_now = volumes[-1]
+        vol_comp = 0.0
+        if vol_now > vol_mean * self.volume_spike_multiplier:
+            # check price candlestick shape: big wick upper or rejection
+            body = abs(closes[-1] - opens[-1])
+            upper_wick = highs[-1] - max(closes[-1], opens[-1])
+            wick_pct = upper_wick / highs[-1]
+            if wick_pct > self.wick_threshold:
+                vol_comp = min(1.0, (vol_now / (vol_mean * self.volume_spike_multiplier)))
+
+        # 3) wide wick after steep run: compute run
+        run_pct = (closes[-1] - closes[-6]) / closes[-6] if n>=6 else 0
+        wick_comp = 0.0
+        upper_wick = highs[-1] - max(closes[-1], opens[-1])
+        if run_pct > 0.25 and (upper_wick / closes[-1]) > 0.02:
+            wick_comp = min(1.0, (run_pct - 0.25) / 1.0)
+
+        # Composite score (weights tunable)
+        score = 0.5 * rsi_component + 0.35 * vol_comp + 0.15 * wick_comp
+        return float(max(0.0, min(1.0, score)))
+
+
+Integration: in exit_score_composer.py import and call ExhaustionDetector().compute(candles) and add exhaustion_score * 0.15 into the exit_score composition (or expose it to ai_exit_decision_engine for gating).
+
+Suggested modification snippet:
+
+from exhaustion_detector import ExhaustionDetector
+detector = ExhaustionDetector()
+exhaustion_score = detector.compute(candles_dict)
+exit_score += exhaustion_score * 0.15
+
+
+Defaults: 0.15 weight; tune 0.10–0.25 via backtest.
+
+2) Dynamic Exit Threshold — code + integration
+
+Purpose: change fixed threshold (e.g., 0.40) to dynamic function of ROI, time-held, potential_score.
+
+Add helper in exit_utils.py:
+
+# exit_utils.py
+def dynamic_exit_threshold(roi_pct, minutes_held, potential_score):
+    """
+    Returns threshold in [0.2, 0.6] (lower = easier to exit).
+    - High ROI -> lower threshold (take profits)
+    - Long time held -> lower threshold
+    - High potential_score -> increase threshold slightly to allow run
+    """
+    # base 0.40
+    base = 0.40
+    # ROI effect: for every 20% ROI above 0 subtract 0.04 from base (capped)
+    roi_adj = max(-0.2, min(0.2, -0.04 * (roi_pct // 20)))
+    # time effect: after 120 minutes remove up to 0.08
+    time_adj = 0.0
+    if minutes_held > 120:
+        time_adj = -0.08 * min(1.0, (minutes_held - 120) / 240)
+    # potential: if potential_score is high, be more patient (increase)
+    pot_adj = 0.1 * (potential_score - 0.5)  # -0.05..+0.05 typical
+    threshold = base + roi_adj + time_adj + pot_adj
+    # clamp
+    return float(max(0.20, min(0.60, threshold)))
+
+
+Integration: replace where you compare gap > fixed_threshold with:
+
+threshold = dynamic_exit_threshold(roi_pct=token_data['roi_pct'],
+                                   minutes_held=(time.time()-entry_time)/60,
+                                   potential_score=token_data.get('potential_score', 0.5))
+if gap > threshold:
+    # allow exit
+
+
+Rationale: low threshold when ROI is high or held long = take profits. High potential increases patience.
+
+3) Time-Decay on HOLD — code + integration
+
+Purpose: gradually reduce HOLD confidence as trade ages (forces reconsideration).
+
+Add to ai_exit_decision_engine.py (where HOLD score computed) a decay factor:
+
+def hold_time_decay_factor(minutes_held, base=1.0):
+    # returns multiplier <=1.0
+    # fast decay in first 6 hours for memecoins
+    if minutes_held < 60:
+        return 1.0
+    # after 1h scale down linearly to 0.6 at 6h and 0.4 at 24h
+    if minutes_held < 360:
+        return 1.0 - 0.4 * ((minutes_held - 60) / (360 - 60))
+    if minutes_held < 1440:
+        return 0.6 - 0.2 * ((minutes_held - 360) / (1440 - 360))
+    return 0.4
+
+
+Apply:
+
+minutes_held = (time.time() - token_data['entry_time']) / 60.0
+decay = hold_time_decay_factor(minutes_held)
+hold_score = hold_score * decay
+
+
+Rationale: HOLD will lose 40–60% of strength over hours — forcing exits when conditions flip.
+
+4) Logging & DB changes (must do)
+
+Every decision tick, write one row to exit_decisions table. Example schema (Postgres):
+
+CREATE TABLE exit_decisions (
+  id SERIAL PRIMARY KEY,
+  ts TIMESTAMP WITH TIME ZONE DEFAULT now(),
+  token TEXT,
+  entry_price NUMERIC,
+  current_price NUMERIC,
+  roi_pct REAL,
+  minutes_held REAL,
+  exit_score REAL,
+  hold_score REAL,
+  exhaustion_score REAL,
+  dynamic_threshold REAL,
+  potential_score REAL,
+  action_taken TEXT, -- "NONE","PLACE_TP1","PLACE_TP2","PLACE_TP3","SELL_MARKET","OVERRIDE_MODEL"
+  reason TEXT,
+  debug_json JSONB
+);
+
+
+Log fields: all scores, parameters used, whether limit orders placed, order IDs, slippage on fills. This will be your training dataset.
+
+5) Tests to run (immediately)
+
+Unit tests for ExhaustionDetector compute on short synthetic candles:
+
+Test: heavy upper wick + huge volume > vol_mean*3 → exhaustion_score > 0.6
+
+Test: RSI > 75 & momentum negative → exhaustion_score > 0.4
+
+Integration replay: run historical replay on the tokens that failed (token 23, 4biz) with new logic and assert:
+
+exit_score > hold_score at the pump peak
+
+TP limit orders placed and at least one partial filled in simulation
+
+fraction_of_peak_captured >= 0.5
+
+Cache & Perf test: ensure technical context still fast with 5s TTL.
+
+A/B canary: run new logic on 5% of capital for 72 hours. Compare fraction_of_peak captured vs previous system.
+
+6) Parameter defaults & quick tuning grid
+
+Start settings (safe):
+
+ExhaustionDetector: rsi_period=14, vol_window=20, vol_spike=2.5, wick_pct=0.015
+
+Exhaustion weight in exit_score = 0.15
+
+Dynamic threshold base 0.40, clamp [0.20,0.60]
+
+Hold decay: 1.0 → 0.6 at 6h → 0.4 at 24h
+
+Backtest tune grid (run on historical memecoin sample):
+
+Exhaustion weight: [0.10,0.15,0.20]
+
+vol_spike: [2.0,2.5,3.0]
+
+wick_pct: [0.01,0.015,0.02]
+
+dynamic threshold base: [0.35,0.40,0.45]
+
+Measure metrics: realized ROI median, fraction_of_peak_captured, winrate, avg drawdown.
+
+7) Rollout checklist (safe deploy)
+
+Add ExhaustionDetector file + unit tests. Run CI.
+
+Integrate into exit_score_composer; add logging. Run replay tests.
+
+Add dynamic_threshold helper; update comparisons. Run replay.
+
+Add hold_time_decay; run replay.
+
+Run canary with 5% capital for 72 h (monitor logs).
+
+If metrics better — rollout to full.
+
+8) Quick troubleshooting tips
+
+If you see exits too early on low-liquidity tokens: enforce min_orderbook_depth before placing limits, or slice sells.
+
+If exhaustion false positives during wash trading: add social momentum check (mentions drop) or require confirmation candle (2/3 candles).
+
+If too few fills: reduce LIMIT price (step 0.5–1%) or use VWAP-sliced market sells.
+
+Final — want me to produce the actual patch files?
+
+I can now produce the exact diffs for these files:
+
+exhaustion_detector.py (new)
+
+exit_utils.py (new/updated)
+
+edits to exit_score_composer.py (composition + import)
+
+edits to ai_exit_decision_engine.py (hold time decay + logging)
+
+DB migration SQL

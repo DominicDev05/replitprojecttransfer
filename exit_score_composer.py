@@ -36,13 +36,16 @@ class ExitScoreComposer:
         # 🔥 CRITICAL FIX: Rebalanced weights to prioritize ML risk signals
         # Old weights: ML risk only 15% couldn't overcome HOLD boosts during dumps
         # New weights: ML risk 25%, momentum 20% to catch exhaustion faster
+        # 🔥 CRITICAL FIX #3: Weight rebalancing to allow exits during dumps
+        # Boost ML risk + momentum (dump predictors), reduce trend + structure (lagging)
         self.weights = {
-            'trend': 0.15,       # Reduced (lagging indicator)
-            'structure': 0.15,   # Reduced (can be stable during pump)
-            'momentum': 0.20,    # Increased (leading indicator for exhaustion)
-            'volatility': 0.05,  # Keep same
-            'ml_risk': 0.25      # 🔥 INCREASED from 0.15 to 0.25 (dump predictor more influential)
+            'trend': 0.15,       # Reduced from 0.35 (lagging indicator)
+            'structure': 0.15,   # Reduced from 0.30 (can be stable during pump)
+            'momentum': 0.20,    # Increased from 0.15 (leading indicator for exhaustion)
+            'volatility': 0.25,  # 🚨 ARCHITECT FIX: Increased from 0.05 to 0.25 (make weights sum to 1.0)
+            'ml_risk': 0.25      # Increased from 0.15 to 0.25 (dump predictor more influential)
         }
+        # Total: 0.15 + 0.15 + 0.20 + 0.25 + 0.25 = 1.00 ✓
         
         # Memecoin-aware thresholds
         self.thresholds = {
@@ -134,10 +137,18 @@ class ExitScoreComposer:
                 logger.info(f"🚀 HIGH ACTIVITY DETECTED: Liquidity={liquidity_ratio:.1%}, Volume={volume_profile}")
                 logger.info(f"🚀 Structure penalty capped: {original_structure:.2f} → {component_scores['structure']:.2f} (volatility is normal!)")
             
-            # Calculate base score
+            # 🚨 ARCHITECT FIX: Normalize structure score to prevent penalty stacking
+            # Structure is raw penalty (-0.9 to 0), must clamp to prevent overwhelming exit_score
+            # Clamp to -0.5..0 range before weighting so penalties can't suppress exit during dumps
+            normalized_structure = max(-0.5, component_scores['structure'])
+            
+            if component_scores['structure'] < -0.5:
+                logger.info(f"📊 Structure penalty clamped: {component_scores['structure']:.2f} → {normalized_structure:.2f} (prevent exit suppression)")
+            
+            # Calculate base score with structure normalized
             exit_score = (
                 self.weights['trend'] * self._normalize_to_score(component_scores['trend']) +
-                self.weights['structure'] * component_scores['structure'] +
+                self.weights['structure'] * normalized_structure +
                 self.weights['momentum'] * self._normalize_to_score(component_scores['momentum']) +
                 self.weights['volatility'] * volatility_score +
                 self.weights['ml_risk'] * ml_score

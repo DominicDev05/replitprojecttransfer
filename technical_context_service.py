@@ -25,8 +25,11 @@ class TechnicalContextService:
     def __init__(self):
         """Initialize technical context service"""
         self.analyzer = TechnicalPatternAnalyzer()
-        self.cache = {}
-        self.cache_ttl = 5  # 🔥 CRITICAL FIX: Reduced from 60s to 5s to detect context shifts during pumps
+        # 🚨 ARCHITECT FIX: Cache entries now store (scores, reference_price, timestamp)
+        # This ensures cache hits require BOTH time validity AND price proximity
+        self.cache = {}  # {token_address: (scores, reference_price, timestamp)}
+        self.cache_ttl = 5  # 5 second TTL
+        self.price_change_threshold = 3.0  # 3% price movement invalidates cache
         self.last_api_call = 0
         self.min_api_interval = 1.0  # Minimum 1 second between API calls (rate limiting)
         
@@ -45,19 +48,58 @@ class TechnicalContextService:
             - is_at_support_in_uptrend: Boolean flag for HOLD boost logic
         """
         try:
-            # 🔥 CRITICAL FIX: Cache key now includes price movement to invalidate on volatility
-            # Old key stayed same for 60s even during 100% pumps - context never updated!
-            # New key invalidates every 5s OR every 5% price move
-            cache_key = f"{token_address}_{int(current_price)}_{int(time.time() / self.cache_ttl)}"
-            if cache_key in self.cache:
-                logger.debug(f"📊 Using cached technical analysis for {token_address[:8]}...")
-                return self.cache[cache_key]
+            # 🔥 CRITICAL FIX: Cache invalidation with reference price coupling
+            # 🚨 ARCHITECT FIX: Cache hit requires BOTH conditions:
+            #    1. TTL not expired (5s)
+            #    2. Price within threshold (3%) of reference price
+            cache_entry = self.cache.get(token_address)
+            cache_reason = ""
+            
+            if cache_entry is None:
+                # First time seeing this token → must calculate
+                cache_reason = "first_calculation"
+                
+            elif current_price <= 0:
+                # Invalid price → must recalculate and evict bad cache
+                cache_reason = "invalid_price"
+                if token_address in self.cache:
+                    del self.cache[token_address]
+                    
+            else:
+                # Cache exists - check if still valid
+                cached_scores, reference_price, cached_timestamp = cache_entry
+                
+                # 🚨 ZERO-PRICE GUARD: Skip percentage math if reference price is zero/invalid
+                if reference_price <= 0:
+                    cache_reason = "invalid_reference_price"
+                    del self.cache[token_address]  # Evict bad entry
+                    
+                else:
+                    # Check both conditions:
+                    time_elapsed = time.time() - cached_timestamp
+                    price_change_pct = abs((current_price - reference_price) / reference_price) * 100
+                    
+                    if time_elapsed >= self.cache_ttl:
+                        cache_reason = f"time_expired_{time_elapsed:.1f}s"
+                        del self.cache[token_address]  # Evict expired entry
+                        
+                    elif price_change_pct >= self.price_change_threshold:
+                        cache_reason = f"price_moved_{price_change_pct:.1f}pct"
+                        del self.cache[token_address]  # Evict stale price entry
+                        
+                    else:
+                        # ✅ CACHE HIT - Both conditions met!
+                        logger.debug(f"📊 CACHE HIT for {token_address[:8]} (age={time_elapsed:.1f}s, price Δ={price_change_pct:.1f}%)")
+                        return cached_scores
             
             # Rate limiting
             time_since_last_call = time.time() - self.last_api_call
             if time_since_last_call < self.min_api_interval:
                 wait_time = self.min_api_interval - time_since_last_call
                 time.sleep(wait_time)
+            
+            # 🔥 CACHE MISS - Recalculate technical scores
+            logger.info(f"📊 CACHE MISS for {token_address[:8]} - reason: {cache_reason}")
             
             # Get raw analysis from TechnicalPatternAnalyzer
             self.last_api_call = time.time()
@@ -69,14 +111,16 @@ class TechnicalContextService:
             # Normalize to scores
             scores = self._normalize_technical_analysis(raw_analysis, current_price)
             
-            # Cache results
-            self.cache[cache_key] = scores
+            # 🚨 ARCHITECT FIX: Store (scores, reference_price, timestamp) as atomic unit
+            # This ensures future cache hits can verify both time AND price validity
+            cache_timestamp = time.time()
+            self.cache[token_address] = (scores, current_price, cache_timestamp)
             
-            # Cleanup old cache entries
+            # Cleanup old cache entries (keep only recent tokens)
             self._cleanup_cache()
             
             logger.info(f"📊 Technical scores for {token_address[:8]}: trend={scores['trend_score']:.2f}, "
-                       f"structure={scores['structure_score']:.2f}, momentum={scores['momentum_score']:.2f}")
+                       f"structure={scores['structure_score']:.2f}, momentum={scores['momentum_score']:.2f} [FRESH]")
             
             return scores
             
@@ -346,22 +390,26 @@ class TechnicalContextService:
         }
     
     def _cleanup_cache(self):
-        """Remove old cache entries (older than 5 minutes)"""
+        """Remove old cache entries to prevent memory leaks"""
         current_time = time.time()
-        keys_to_remove = []
+        keys_to_delete = []
         
-        for key in list(self.cache.keys()):
-            # Cache keys are in format: token_timestamp
-            # If timestamp is more than 5 minutes old, remove it
-            try:
-                cache_timestamp = int(key.split('_')[-1]) * self.cache_ttl
-                if current_time - cache_timestamp > 300:  # 5 minutes
-                    keys_to_remove.append(key)
-            except:
-                keys_to_remove.append(key)
+        for token_address, cache_entry in list(self.cache.items()):
+            # Cache entry format: (scores, reference_price, timestamp)
+            if isinstance(cache_entry, tuple) and len(cache_entry) >= 3:
+                _, _, cached_timestamp = cache_entry
+                # Delete entries older than 60s (12x TTL for safety margin)
+                if current_time - cached_timestamp > self.cache_ttl * 12:
+                    keys_to_delete.append(token_address)
+            else:
+                # Invalid format - delete
+                keys_to_delete.append(token_address)
         
-        for key in keys_to_remove:
+        for key in keys_to_delete:
             del self.cache[key]
+        
+        if keys_to_delete:
+            logger.debug(f"🧹 Cache cleanup: removed {len(keys_to_delete)} expired entries")
 
 
 # Global singleton instance

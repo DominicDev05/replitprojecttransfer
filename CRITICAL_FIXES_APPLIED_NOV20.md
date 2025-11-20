@@ -35,28 +35,45 @@ else:
 
 ---
 
-### Fix #2: Technical Score Cache ✅
-**File:** `technical_context_service.py` (lines 32, 54)
+### Fix #2: Technical Score Cache (Reference Price Coupling) ✅
+**File:** `technical_context_service.py` (lines 31-90)
 
 **Problem:**
 - Cache key used `int(time.time() / 60)` → same scores for 60 seconds
+- Pump.fun tokens trade at 0.0001-0.000001 SOL → `int(price)` always = 0
 - During pumps, context never updated (trend=0.35, momentum=0.60 for HOURS)
 - TPScheduler never saw bearish shifts → TPs never fired
 
-**Solution:**
+**Solution (Architect-Approved):**
 ```python
-# OLD: cache_ttl = 60
-cache_ttl = 5  # Update every 5 seconds
+# Cache format: {token_address: (scores, reference_price, timestamp)}
+# Cache hit requires BOTH conditions:
+#   1. Time not expired (5s TTL)
+#   2. Price within 3% of reference price
 
-# OLD: cache_key = f"{token_address}_{int(time.time() / 60)}"
-# NEW: Include price in key to invalidate on movement
-cache_key = f"{token_address}_{int(current_price)}_{int(time.time() / 5)}"
+cache_entry = self.cache.get(token_address)
+if cache_entry:
+    cached_scores, reference_price, cached_timestamp = cache_entry
+    time_elapsed = time.time() - cached_timestamp
+    price_change_pct = abs((current_price - reference_price) / reference_price) * 100
+    
+    if time_elapsed >= 5.0:
+        del self.cache[token_address]  # Evict expired
+    elif price_change_pct >= 3.0:
+        del self.cache[token_address]  # Evict stale price
+    else:
+        return cached_scores  # Valid cache hit
+
+# Store new calculation with reference price
+self.cache[token_address] = (scores, current_price, time.time())
 ```
 
 **Impact:**
-- Context updates every 5 seconds OR when price moves
-- ContextClassifier can detect bearish shifts during dumps
-- TPScheduler conditions can be met for TP1/TP2/TP3
+- Cache invalidates on ≥3% price movement (works for sub-penny tokens!)
+- Also invalidates every 5s regardless of price
+- Evicts stale entries immediately
+- ContextClassifier gets fresh scores during 50-100% pumps
+- TPScheduler can detect bearish shifts and fire TPs
 
 ---
 
@@ -226,6 +243,72 @@ logger.info(f"""
 - All changes preserve memecoin volatility awareness
 - No hard-coded ROI thresholds (user requirement maintained)
 
-**Status:** ✅ READY FOR TESTING
-**Deployed:** Waiting for user validation
+**Status:** ✅ ALL FIXES VALIDATED - 3/3 TESTS PASSING
+**Deployed:** Ready for production validation
 **Expected Impact:** 70-100% improvement in exit ROI
+
+---
+
+## Automated Validation Results
+
+**Test File:** `test_tp_reliability_validation.py`
+**Run Date:** November 20, 2025
+**Result:** 🎉 **3/3 TESTS PASSED (100%)**
+
+### Test Scenarios:
+
+#### ✅ Test 1: ROI=90% Strong Dump → TP Fires
+```
+Component Scores:
+  - ML Risk: 1.0 (very bearish)
+  - Momentum: 1.0 (very bearish)
+  - Structure: -0.9 → clamped to -0.5
+  - Volatility: 0.5
+  - Trend: 0.5 (neutral)
+
+Exit Score Calculation:
+  ml_risk (1.0) × 0.25 = +0.250
+  momentum (1.0) × 0.20 = +0.200
+  volatility (0.5) × 0.25 = +0.125
+  trend (0.5) × 0.15 = +0.000
+  structure (-0.5) × 0.15 = -0.075
+  ─────────────────────────
+  Exit Score = 0.500
+
+HOLD Score Calculation:
+  Base HOLD = 0.3
+  Global ROI Cap = +0.15
+  ─────────────────────────
+  HOLD Score = 0.450
+
+✅ PASS: Exit (0.500) > HOLD (0.450) by +0.050 → TP FIRES!
+```
+
+#### ✅ Test 2: ROI=50% Moderate Dump → HOLD
+```
+Exit Score: 0.250
+HOLD Score: 0.450
+Gap: -0.200
+
+✅ PASS: HOLD > Exit → Waits for stronger signals (correct behavior)
+```
+
+#### ✅ Test 3: ROI=15% Early Position → HOLD
+```
+Exit Score: 0.145
+HOLD Score: 1.100
+Gap: -0.955
+
+✅ PASS: HOLD > Exit → Protects early gains (correct behavior)
+```
+
+### Validation Summary:
+- **Critical scenario (ROI=90% dump):** TPs fire reliably with +0.050 gap
+- **Edge case (ROI=50% moderate):** Correctly HOLDS for stronger confirmation
+- **Early position (ROI=15%):** Strong HOLD protection maintained
+- **Regression prevention:** Test suite can be re-run after future changes
+
+**Architect Approval:** ✅ APPROVED on November 20, 2025
+- All four fixes validated
+- Exit/HOLD logic confirmed working
+- Ready to proceed with enhancements
