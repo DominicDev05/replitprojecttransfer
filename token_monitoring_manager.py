@@ -22,6 +22,7 @@ from exit_strategy_ai_learning import exit_strategy_ai
 from buy_signal_ai_learning import buy_signal_ai
 from market_correlation_detector import market_correlation_detector
 from production_logger import prod_log
+from tp_scheduler import TPScheduler
 
 logger = logging.getLogger(__name__)
 
@@ -830,6 +831,30 @@ class TokenMonitor:
             if self.state.tp_signals_count >= 3:
                 logger.warning(f"⏸️ {self.state.symbol} reached max 3 TP signals - no more TP allowed")
                 return
+            
+            # 🎯 CONTEXT-AWARE TP SCHEDULER (Nov 2025 - Anti-Cascade Fix)
+            # Check if chart context allows this TP to fire (prevents cascade TPs)
+            tp_scheduler = TPScheduler()
+            context = decision.technical_context if hasattr(decision, 'technical_context') else {}
+            
+            # Add current ROI to context for TP decisions
+            context['current_roi'] = current_roi
+            context['timestamp'] = time.time()
+            
+            tp_decision = tp_scheduler.get_tp_decision(context, self.state)
+            
+            if tp_decision['override']:
+                # Rug detected - fire all remaining TPs immediately
+                logger.error(f"🚨 RUG OVERRIDE: {self.state.symbol} - {tp_decision['reason']}")
+                # Continue with normal TP logic (will fire cascade)
+            elif not tp_decision['should_fire']:
+                # Context says NOT to fire TP yet (no new bearish signals)
+                logger.info(f"🚫 TP BLOCKED: {self.state.symbol} - {tp_decision['reason']}")
+                logger.info(f"   AI wanted partial exit, but context shows no new bearish shift")
+                return  # Skip this TP - wait for new context
+            else:
+                # Context allows TP to fire
+                logger.info(f"✅ TP APPROVED: {self.state.symbol} TP_{tp_decision['tp_level']} - {tp_decision['reason']}")
             
             # 🚨 CRITICAL: Check if SELL was already sent
             if "SELL" in self.state.signals_sent:
