@@ -172,8 +172,15 @@ class ExitScoreComposer:
                 # Scale boost by exhaustion score (0.4-1.0)
                 exhaustion_boost = exhaustion_result['exhaustion_score'] * 0.3  # Max +0.3 boost
                 exit_score += exhaustion_boost
-                logger.info(f"💥 EXHAUSTION BOOST: +{exhaustion_boost:.2f} to exit score")
-                logger.info(f"   Signals: {', '.join(exhaustion_result['signals'])}")
+                logger.info(f"🔥💥 EXHAUSTION DETECTED (Enhancement #1 - Nov 20, 2025)")
+                logger.info(f"   📊 Exhaustion Score: {exhaustion_result['exhaustion_score']:.2f}")
+                logger.info(f"   🚨 Signals: {', '.join(exhaustion_result['signals'])}")
+                logger.info(f"   📈 Volume Divergence: {exhaustion_result['volume_divergence']}")
+                logger.info(f"   📉 RSI Divergence: {exhaustion_result['rsi_divergence']}")
+                logger.info(f"   🎯 RSI Value: {exhaustion_result['rsi']:.1f}")
+                logger.info(f"   ✅ BOOST APPLIED: +{exhaustion_boost:.3f} (exhaustion_score × 0.3)")
+            else:
+                logger.debug(f"   No exhaustion detected (RSI={exhaustion_result.get('rsi', 50):.1f})")
             
             # 5. Apply HOLD boost if at support in uptrend OR high activity regime
             hold_boost_applied = False

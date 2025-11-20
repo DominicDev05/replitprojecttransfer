@@ -1687,16 +1687,26 @@ class AIExitDecisionEngine:
             if valid_exits:
                 # Choose highest scoring exit that meets threshold
                 best_action = max(valid_exits, key=lambda x: x['score'])
-                logger.info(f"✅ EXIT THRESHOLD PASSED: {best_action['type']} score {best_action['score']:.3f} > hold {hold_score:.3f} + dynamic margin {dynamic_threshold:.2f}")
-                logger.info(f"   📍 Dynamic Threshold: {threshold_result['reasoning']}")
+                logger.info(f"✅ EXIT THRESHOLD PASSED (Enhancement #2 - Nov 20, 2025)")
+                logger.info(f"   🎯 {best_action['type'].upper()} Score: {best_action['score']:.3f}")
+                logger.info(f"   🛡️ HOLD Score: {hold_score:.3f}")
+                logger.info(f"   📊 Dynamic Threshold: {dynamic_threshold:.3f} (vs 0.40 fixed)")
+                logger.info(f"   ✅ Gap: {(best_action['score'] - hold_score):.3f} (exceeds {dynamic_threshold:.3f} threshold)")
+                logger.info(f"   📍 Threshold Reasoning: {threshold_result['reasoning']}")
+                logger.info(f"   🎲 ROI={threshold_result['roi_pct']:.1f}%, Time={threshold_result['time_in_position_minutes']:.0f}m, TPs={threshold_result['tp_count']}")
                 logger.info(f"   📍 Exit Reasoning: {best_action.get('reasoning', 'No reasoning')}")
             else:
                 # No exit meets threshold - default to hold
                 best_action = hold_action
                 best_exit_score = max([a['score'] for a in exit_actions]) if exit_actions else 0
                 score_gap = best_exit_score - hold_score if exit_actions else 0
-                logger.info(f"🛡️ EXIT THRESHOLD NOT MET: Best exit score {best_exit_score:.3f} vs hold {hold_score:.3f} (gap: {score_gap:.3f}, need: {dynamic_threshold:.2f})")
-                logger.info(f"   📍 Dynamic Threshold: {threshold_result['reasoning']}")
+                logger.info(f"🛡️ EXIT THRESHOLD NOT MET (Enhancement #2 - Nov 20, 2025) - HOLDING")
+                logger.info(f"   📉 Best Exit Score: {best_exit_score:.3f}")
+                logger.info(f"   🛡️ HOLD Score: {hold_score:.3f}")
+                logger.info(f"   ❌ Gap: {score_gap:.3f} (need: {dynamic_threshold:.3f})")
+                logger.info(f"   📊 Dynamic Threshold: {dynamic_threshold:.3f} (vs 0.40 fixed)")
+                logger.info(f"   📍 Threshold Reasoning: {threshold_result['reasoning']}")
+                logger.info(f"   🎲 ROI={threshold_result['roi_pct']:.1f}%, Time={threshold_result['time_in_position_minutes']:.0f}m, TPs={threshold_result['tp_count']}")
                 logger.info(f"   📍 Hold Reasoning: {hold_action.get('reasoning', 'No reasoning')}")
         
         # Add learning from similar historical situations
