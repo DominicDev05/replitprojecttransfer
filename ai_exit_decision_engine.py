@@ -974,12 +974,27 @@ class AIExitDecisionEngine:
                 tech_scores = exit_score_result.get('technical_scores', {})
                 
                 # 📊 CHART-AWARE HOLD BOOST: If at support in uptrend, strongly boost HOLD
-                # This prevents PEENK-style premature exits!
+                # 🔥 CRITICAL FIX: Gate boosts based on ROI and TP count to allow exits during big pumps
                 if hold_boost_applied:
-                    chart_boost = 0.8  # Very strong boost from chart analysis
-                    score += chart_boost
-                    logger.info(f"📊 CHART-AWARE HOLD BOOST: +{chart_boost:.2f} (at support in uptrend - prevents premature exit!)")
-                    logger.info(f"   Support: {tech_scores.get('nearest_support')}, Trend: {tech_scores.get('trend_structure')}")
+                    roi_pct = context.get('current_roi', 0)
+                    tp_count = context.get('tp_signals_sent', 0)
+                    
+                    # Only apply boost when NOT in substantial profit
+                    if roi_pct < 25 and tp_count == 0:
+                        chart_boost = 0.8  # Full boost for early positions
+                        score += chart_boost
+                        logger.info(f"📊 CHART-AWARE HOLD BOOST: +{chart_boost:.2f} (at support in uptrend, ROI={roi_pct:.1f}%)")
+                        logger.info(f"   Support: {tech_scores.get('nearest_support')}, Trend: {tech_scores.get('trend_structure')}")
+                    elif roi_pct >= 50:
+                        # Cap boost severely when in big profit
+                        chart_boost = 0.2  # Minimal boost at +50%
+                        score += chart_boost
+                        logger.info(f"📊 HOLD BOOST CAPPED: +{chart_boost:.2f} (ROI={roi_pct:.1f}% - allow TPs to fire!)")
+                    else:
+                        # Moderate boost between 25-50% ROI or after TPs
+                        chart_boost = 0.4
+                        score += chart_boost
+                        logger.info(f"📊 HOLD BOOST REDUCED: +{chart_boost:.2f} (ROI={roi_pct:.1f}%, TPs={tp_count})")
                 
                 # Enhance score based on exit score composer's analysis
                 # High exit score (bullish) = boost hold, low exit score (bearish) = reduce hold

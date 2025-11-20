@@ -1,0 +1,152 @@
+Got it — I opened and read your full technical report end-to-end. I extracted the critical faults, validated the proposed fixes inside the doc, and produced a concrete, prioritized patch plan + ready-to-drop code snippets you can use right away. I used your uploaded report as source. 
+
+---
+
+# Short read-confirmation
+
+I reviewed the full **AI Exit & Take-Profit Strategy — Technical Deep Dive** (production, last updated Nov 20, 2025). It contains architecture, scoring math, caching code, TPScheduler logic, DB schema, test plan, and recommended fixes — and it already correctly identifies the three catastrophic bugs (HOLD boosts, stale caching, poor weight balance). I’ll now give a focused, actionable plan with exact code patches you can apply immediately. 
+
+---
+
+# Critical defects (summary, one-liners)
+
+1. **HOLD boosts override exits during pumps** — boosts never gated by ROI or TP state, so large winners never get sold. 
+2. **Technical scores cache too coarse / stale** — cache key uses `int(time.time()/60)` → identical scores for a minute; during 5–30s checks context never updates. 
+3. **Exit-score weights too weak vs hold boosts** — ML/dump signals are underweighted so exit_score can't beat hold_score. 
+
+These three explain why TP never fired and you missed 100%+ moves (examples in the doc). 
+
+---
+
+# Immediate fixes (apply now — low-risk, high-impact)
+
+Below are minimal code patches to drop into your codebase. They directly address the critical bugs.
+
+### 1) Fix HOLD boost gating (ai_exit_decision_engine.py / hold composer)
+
+Replace the current boost logic with this (only applies boosts when not in substantial realized profit or after partial TPs):
+
+```python
+# --- REPLACE existing hold-boost block with this ---
+roi_pct = token_data.get('roi_pct', 0.0)
+tp_count = token_data.get('tp_count', 0)
+
+total_boost = 0.0
+
+# Chart-aware boost: only when not in meaningful profit and before any TP
+if structure_score >= 0 and roi_pct < 25 and tp_count == 0:
+    total_boost += 0.5
+
+# Near-entry protection: only when truly near entry and not profitable
+minutes_since_entry = (time.time() - token_data['entry_time']) / 60.0
+if minutes_since_entry < 15 and roi_pct < 5:
+    total_boost += 0.3
+
+# Momentum continuation boost: lower after partial exits
+if momentum_score > 0.3:
+    total_boost += 0.2 if tp_count == 0 else 0.1
+
+# Cap boost aggressiveness as ROI increases
+if roi_pct > 50:
+    total_boost = min(total_boost, 0.2)  # max small cushion when up big
+
+hold_score = min(1.0, (1.0 - exit_score) + total_boost)
+# --- END REPLACEMENT ---
+```
+
+Rationale: stops +0.5/+0.3 being applied at +90% and allows exit gap to form. See doc. 
+
+---
+
+### 2) Fix caching for `TechnicalContextService.get_technical_scores` (technical_context_service.py)
+
+Either remove caching or make it fine-grained. Here's a robust small-change approach (5s TTL + price/roi bucketing):
+
+```python
+# Replace cache key generation with:
+current_price = token_data.get('current_price')
+entry_price = token_data.get('entry_price', current_price) or current_price
+roi_bucket = int(((current_price - entry_price) / entry_price) * 100 // 5)  # 5% buckets
+cache_key = f"{token_data['address']}_{roi_bucket}_{int(time.time() / 5)}"
+
+# Keep rest of caching logic but use cache_ttl = 5
+self.cache_ttl = 5
+```
+
+Or simpler: call `_analyze_charts` every monitoring tick (no cache) if you monitor at low scale. The 5s approach prevents identical minute-long scores while keeping perf. 
+
+---
+
+### 3) Rebalance exit score weights (exit_score_composer.py)
+
+Adjust weights so ML dump signals and momentum matter more:
+
+```python
+# OLD -> NEW mapping (replace the old weight block)
+exit_score = (
+    trend_score * 0.15 +
+    structure_score * 0.15 +
+    momentum_score * 0.20 +
+    volume_score * 0.15 +
+    ml_risk_score * 0.25 +   # increased
+    reversal_score * 0.10
+)
+```
+
+Rationale: makes dump predictors and momentum more influential and reduces the chance that weak technicals block exits. 
+
+---
+
+# High-priority feature adds (next deploys)
+
+These are short, testable components that substantially improve capture rate.
+
+### A) ExhaustionDetector (new module) — add to exit composition
+
+Simple implementation (volume divergence, momentum deceleration, rejection at highs). Add `exhaustion_score * 0.15` into exit score composition. (Doc includes code; implement as-is.) 
+
+### B) Dynamic exit threshold
+
+Change fixed `0.40` gap to `calculate_exit_threshold(token_state)` from the doc (lower threshold when ROI or time-held is high). This reduces conservatism on big winners. 
+
+### C) Time-decay on HOLD confidence
+
+Apply small decay to HOLD as time passes so the system becomes more willing to exit for long-held positions. Useful for stale long pumps. 
+
+---
+
+# Tests to run immediately (use your test harness from the doc)
+
+1. **Replay failed trades** (token "23", "4biz") and assert TP1/TP2 fire under patched logic. 
+2. **Cache invalidation test**: simulate price jump and ensure `get_technical_scores` returns different results in <30s. 
+3. **HOLD boost test**: pass token_data with `roi_pct=80` and verify hold_score < 0.5. 
+
+The doc already lists these tests — run them after patching. 
+
+---
+
+# Logging & telemetry you must enable immediately
+
+Add a `FRESH` flag and log the cache key per check so you can prove scores are fresh. Also log `exit_score`, `hold_score`, `gap`, `threshold`, `tp_count`, and `roi_pct` every decision tick (format shown in doc). That will let you quickly validate behavior in live pumps. 
+
+---
+
+# Quick rollout plan (safe)
+
+1. Apply the **HOLD boost gating** and **cache fix** to staging. Run tests. (These are highest-impact).
+2. Apply **weight rebalance** + add **exhaustion detector** in staging. Run replay tests (token 23/4biz).
+3. Deploy to canary (small capital) and monitor logs/metrics (fraction of peak captured).
+4. If results good, roll to production.
+
+---
+
+# Offer — next step I can do for you right now (pick one)
+
+(1) Produce a complete patch / diff for the three immediate fixes (HOLD gating + cache + weights) ready to paste into your repo.
+(2) Implement ExhaustionDetector class + integrate into exit_score composer (full code).
+(3) Build the unit/integration test scripts to replay tokens and assert TP firing (uses your existing logs/candles).
+Tell me which option and I’ll create the full code & tests now. (If you want the patch, I’ll produce file diffs for the exact files named in your report.)
+
+---
+
+If you want, I’ll start with (1) and output the diffs for `ai_exit_decision_engine.py`, `technical_context_service.py`, and `exit_score_composer.py` immediately. Which one do you want me to produce now?

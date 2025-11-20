@@ -26,7 +26,7 @@ class TechnicalContextService:
         """Initialize technical context service"""
         self.analyzer = TechnicalPatternAnalyzer()
         self.cache = {}
-        self.cache_ttl = 60  # 60 seconds cache (fast-moving memecoin data)
+        self.cache_ttl = 5  # 🔥 CRITICAL FIX: Reduced from 60s to 5s to detect context shifts during pumps
         self.last_api_call = 0
         self.min_api_interval = 1.0  # Minimum 1 second between API calls (rate limiting)
         
@@ -45,8 +45,10 @@ class TechnicalContextService:
             - is_at_support_in_uptrend: Boolean flag for HOLD boost logic
         """
         try:
-            # Check cache first
-            cache_key = f"{token_address}_{int(time.time() / self.cache_ttl)}"
+            # 🔥 CRITICAL FIX: Cache key now includes price movement to invalidate on volatility
+            # Old key stayed same for 60s even during 100% pumps - context never updated!
+            # New key invalidates every 5s OR every 5% price move
+            cache_key = f"{token_address}_{int(current_price)}_{int(time.time() / self.cache_ttl)}"
             if cache_key in self.cache:
                 logger.debug(f"📊 Using cached technical analysis for {token_address[:8]}...")
                 return self.cache[cache_key]

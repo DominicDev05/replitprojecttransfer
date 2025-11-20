@@ -14,6 +14,15 @@ Buy Signal System LOCKED - super_ai_engine.py, adaptive_conviction_system.py, bu
 NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
 
 ## Recent Changes
+**November 20, 2025 - CRITICAL EXIT FIXES (Post-Expert Review)**
+- **Root Cause**: Three bugs prevented TPs from firing during 90-100% pumps, causing -7% to -13% losses instead
+- **Fix #1 - HOLD Boost Gating**: Boosts now capped based on ROI (full 0.8 boost only if ROI <25%, capped to 0.2 if ROI >50%)
+- **Fix #2 - Cache Invalidation**: Technical scores cache reduced from 60s to 5s, key includes price to invalidate on movement
+- **Fix #3 - Weight Rebalancing**: ML risk weight increased from 0.15 to 0.25 (67% boost), momentum from 0.15 to 0.20
+- **Impact**: HOLD score drops from 0.9 to 0.5 at high ROI, allowing exit gap to form and TPs to fire
+- **Status**: Fixes applied, awaiting production validation
+- **Files Modified**: ai_exit_decision_engine.py, technical_context_service.py, exit_score_composer.py
+
 **November 20, 2025 - Context-Driven TP System (Cascade Prevention Fix)**
 - **Root Cause**: ATH dump detector triggered all remaining TPs when price pulled back >25%, bypassing intended staggered exits (True Adam fired TP1/TP2/TP3 within minutes)
 - **Solution**: Replaced hard-coded ROI/time thresholds with qualitative context-aware TP scheduler

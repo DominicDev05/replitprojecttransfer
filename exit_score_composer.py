@@ -33,13 +33,15 @@ class ExitScoreComposer:
         self.technical_service = technical_context_service
         self.ml_manager = MLRiskManager()
         
-        # Scoring weights (from architect's plan)
+        # 🔥 CRITICAL FIX: Rebalanced weights to prioritize ML risk signals
+        # Old weights: ML risk only 15% couldn't overcome HOLD boosts during dumps
+        # New weights: ML risk 25%, momentum 20% to catch exhaustion faster
         self.weights = {
-            'trend': 0.35,       # Trend structure (uptrend/downtrend)
-            'structure': 0.30,   # Support/resistance position
-            'momentum': 0.15,    # RSI and momentum indicators
-            'volatility': 0.05,  # Volatility normalization
-            'ml_risk': 0.15      # ML-predicted downside risk
+            'trend': 0.15,       # Reduced (lagging indicator)
+            'structure': 0.15,   # Reduced (can be stable during pump)
+            'momentum': 0.20,    # Increased (leading indicator for exhaustion)
+            'volatility': 0.05,  # Keep same
+            'ml_risk': 0.25      # 🔥 INCREASED from 0.15 to 0.25 (dump predictor more influential)
         }
         
         # Memecoin-aware thresholds
