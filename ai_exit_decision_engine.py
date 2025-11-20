@@ -975,58 +975,69 @@ class AIExitDecisionEngine:
                 hold_boost_applied = exit_score_result.get('hold_boost_applied', False)
                 tech_scores = exit_score_result.get('technical_scores', {})
                 
-                # 📊 CHART-AWARE HOLD BOOST: If at support in uptrend, strongly boost HOLD
-                # 🔥 CRITICAL FIX: Gate boosts based on ROI and TP count to allow exits during big pumps
-                # 🚨 ARCHITECT FIX: Global ROI ≥50% cap applies ALWAYS, regardless of TP count
+                # Phase 1 Redesign (Nov 20): LEARNED hold boost caps from 368 exit performance
+                # REMOVED: Fixed 50%/25% ROI breakpoints
+                # NOW: Data-driven caps based on optimal exit points learned from historical data
                 if hold_boost_applied:
                     roi_pct = context.get('current_roi', 0)
                     tp_count = context.get('tp_signals_sent', 0)
                     time_in_position_minutes = context.get('time_in_position_minutes', 0)
                     
-                    # GLOBAL CAP: ROI ≥50% → max +0.15 boost (ALWAYS, NO DECAY)
-                    # 🚨 Reduced from +0.2 to +0.15 based on validation test showing tie at 0.500
-                    # 🚨 ARCHITECT FIX: Global cap must remain absolute +0.15 regardless of time decay
-                    if roi_pct >= 50:
-                        chart_boost = 0.15  # Absolute cap - NO time decay applied
-                        logger.info(f"📊 HOLD BOOST CAPPED (GLOBAL): +{chart_boost:.2f} (ROI={roi_pct:.1f}% - ABSOLUTE CAP, no decay)")
+                    # Get learned ROI targets to determine boost caps
+                    try:
+                        from adaptive_thresholds import adaptive_thresholds
+                        roi_targets = adaptive_thresholds.get_roi_targets()
                         
-                    # Full boost only when early (<25% ROI) AND no TPs fired yet
-                    # 🚨 ENHANCEMENT #3: Apply time decay to non-capped boosts only
-                    elif roi_pct < 25 and tp_count == 0:
-                        original_boost = 0.8  # Full boost for early positions
+                        # Learned breakpoints (not fixed 50%/25%)
+                        high_roi_threshold = roi_targets.get('tp1_roi', 80.0)  # Learned TP1 level
+                        low_roi_threshold = roi_targets.get('tp3_roi', 25.0)   # Learned TP3 level
                         
-                        # Apply time decay
-                        decayed_boost, decay_factor, decay_reasoning = hold_time_decay.apply_decay_to_boost(
-                            original_boost,
-                            time_in_position_minutes,
-                            tp_count,
-                            roi_pct
-                        )
-                        
-                        chart_boost = decayed_boost
-                        logger.info(f"📊 CHART-AWARE HOLD BOOST: +{original_boost:.2f} → +{chart_boost:.2f} after decay (ROI={roi_pct:.1f}%)")
-                        logger.info(f"   Support: {tech_scores.get('nearest_support')}, Trend: {tech_scores.get('trend_structure')}")
-                        
-                        if decay_factor < 1.0:
-                            logger.info(f"   ⏰ Time decay: {decay_factor:.0%} (age={time_in_position_minutes:.0f}m) - {decay_reasoning}")
-                        
-                    # Moderate boost for mid-range (25-50% ROI) or after TPs
-                    else:
-                        original_boost = 0.4
-                        
-                        # Apply time decay
-                        decayed_boost, decay_factor, decay_reasoning = hold_time_decay.apply_decay_to_boost(
-                            original_boost,
-                            time_in_position_minutes,
-                            tp_count,
-                            roi_pct
-                        )
-                        
-                        chart_boost = decayed_boost
-                        logger.info(f"📊 HOLD BOOST REDUCED: +{original_boost:.2f} → +{chart_boost:.2f} after decay (ROI={roi_pct:.1f}%, TPs={tp_count})")
-                        
-                        if decay_factor < 1.0:
-                            logger.info(f"   ⏰ Time decay: {decay_factor:.0%} (age={time_in_position_minutes:.0f}m) - {decay_reasoning}")
+                        # Cap boost based on learned optimal exit points
+                        if roi_pct >= high_roi_threshold:
+                            # At learned high ROI level → Should exit, minimal boost
+                            chart_boost = 0.15  # Absolute cap - NO time decay applied
+                            logger.info(f"📊 HOLD BOOST CAPPED (LEARNED): +{chart_boost:.2f} (ROI={roi_pct:.1f}% ≥ {high_roi_threshold:.1f}% learned threshold)")
+                            
+                        # Full boost when below learned low threshold AND no TPs fired
+                        elif roi_pct < low_roi_threshold and tp_count == 0:
+                            original_boost = 0.8  # Full boost for early positions
+                            
+                            # Apply time decay
+                            decayed_boost, decay_factor, decay_reasoning = hold_time_decay.apply_decay_to_boost(
+                                original_boost,
+                                time_in_position_minutes,
+                                tp_count,
+                                roi_pct
+                            )
+                            
+                            chart_boost = decayed_boost
+                            logger.info(f"📊 CHART-AWARE HOLD BOOST: +{original_boost:.2f} → +{chart_boost:.2f} after decay (ROI={roi_pct:.1f}% < {low_roi_threshold:.1f}% learned threshold)")
+                            logger.info(f"   Support: {tech_scores.get('nearest_support')}, Trend: {tech_scores.get('trend_structure')}")
+                            
+                            if decay_factor < 1.0:
+                                logger.info(f"   ⏰ Time decay: {decay_factor:.0%} (age={time_in_position_minutes:.0f}m) - {decay_reasoning}")
+                            
+                        # Moderate boost for mid-range (between learned thresholds) or after TPs
+                        else:
+                            original_boost = 0.4
+                            
+                            # Apply time decay
+                            decayed_boost, decay_factor, decay_reasoning = hold_time_decay.apply_decay_to_boost(
+                                original_boost,
+                                time_in_position_minutes,
+                                tp_count,
+                                roi_pct
+                            )
+                            
+                            chart_boost = decayed_boost
+                            logger.info(f"📊 HOLD BOOST REDUCED: +{original_boost:.2f} → +{chart_boost:.2f} after decay (ROI={roi_pct:.1f}%, TPs={tp_count})")
+                            
+                            if decay_factor < 1.0:
+                                logger.info(f"   ⏰ Time decay: {decay_factor:.0%} (age={time_in_position_minutes:.0f}m) - {decay_reasoning}")
+                    
+                    except Exception as e:
+                        logger.error(f"❌ Failed to get learned ROI caps: {e} - using default 0.15 boost")
+                        chart_boost = 0.15
                     
                     score += chart_boost
                 

@@ -69,7 +69,8 @@ class ExitPerformanceAnalyzer:
         
         try:
             from app import db
-            result = db.session.execute(db.text(query))
+            from sqlalchemy import text
+            result = db.session.execute(text(query))
             exits = result.fetchall()
             
             if not exits:
@@ -142,7 +143,8 @@ class ExitPerformanceAnalyzer:
         
         try:
             from app import db
-            result = db.session.execute(db.text(query))
+            from sqlalchemy import text
+            result = db.session.execute(text(query))
             exits = result.fetchall()
             
             if not exits:
@@ -228,7 +230,8 @@ class ExitPerformanceAnalyzer:
         
         try:
             from app import db
-            result = db.session.execute(db.text(query))
+            from sqlalchemy import text
+            result = db.session.execute(text(query))
             exits = result.fetchall()
             
             if not exits:
@@ -291,7 +294,8 @@ class ExitPerformanceAnalyzer:
         
         try:
             from app import db
-            result = db.session.execute(db.text(query))
+            from sqlalchemy import text
+            result = db.session.execute(text(query))
             exits = result.fetchall()
             
             if not exits:
@@ -328,7 +332,8 @@ class ExitPerformanceAnalyzer:
         """Get total number of exits in database."""
         try:
             from app import db
-            result = db.session.execute(db.text("SELECT COUNT(*) FROM exit_signals"))
+            from sqlalchemy import text
+            result = db.session.execute(text("SELECT COUNT(*) FROM exit_signals"))
             count = result.fetchone()[0]
             return count
         except Exception as e:

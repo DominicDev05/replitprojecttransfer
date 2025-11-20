@@ -186,23 +186,28 @@ class ExitScoreComposer:
             hold_boost_applied = False
             boost_reason = None
             
-            # ARCHITECT FIX (Nov 20): Add default HOLD boost for all NEW positions (first 45 min)
-            # Prevents drawdown detection from panic-selling during normal entry volatility
+            # Phase 1 Redesign (Nov 20): LEARNED hold boost based on 368 exit performance
+            # REMOVED: Fixed 45-minute threshold and +0.30 boost
+            # NOW: Data-driven boost based on actual early exit performance
             time_in_trade_hours = tech_scores.get('time_in_trade_hours', 999)  # Default to old position
             current_roi = tech_scores.get('roi_percent', 0)
-            is_new_position = time_in_trade_hours < 0.75  # Less than 45 minutes old
+            minutes_held = time_in_trade_hours * 60
             
-            if is_new_position:
-                # Default HOLD boost for new positions - prevents premature exits
-                # Decays over time: Full boost at 0 min, zero at 45 min
-                decay_factor = 1.0 - (time_in_trade_hours / 0.75)  # 1.0 at 0min, 0.0 at 45min
-                new_position_boost = 0.30 * decay_factor  # Max +0.30, decays to 0
-                exit_score += new_position_boost
-                hold_boost_applied = True
-                boost_reason = f"new position ({time_in_trade_hours*60:.0f} min old)"
-                logger.info(f"🆕 NEW POSITION HOLD BOOST: Position only {time_in_trade_hours*60:.0f} min old - "
-                           f"adding +{new_position_boost:.3f} HOLD boost (decay factor: {decay_factor:.2f})")
-                logger.info(f"   Purpose: Prevents panic exits during normal entry volatility")
+            # Get learned hold boost from adaptive thresholds
+            try:
+                from adaptive_thresholds import adaptive_thresholds
+                learned_boost = adaptive_thresholds.get_hold_boost_for_age(minutes_held)
+                
+                if learned_boost > 0:
+                    # Apply learned boost (value and decay learned from data)
+                    exit_score += learned_boost
+                    hold_boost_applied = True
+                    boost_reason = f"learned new position protection ({minutes_held:.0f} min old)"
+                    logger.info(f"🆕 LEARNED HOLD BOOST: Position {minutes_held:.0f} min old - "
+                               f"adding +{learned_boost:.3f} HOLD boost (learned from 368 exits)")
+                    logger.info(f"   Purpose: Data-driven protection based on historical early exit performance")
+            except Exception as e:
+                logger.error(f"❌ Failed to get learned hold boost: {e} - using default behavior")
             elif tech_scores['is_at_support_in_uptrend']:
                 exit_score += self.support_uptrend_boost
                 hold_boost_applied = True

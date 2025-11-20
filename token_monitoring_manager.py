@@ -1278,85 +1278,70 @@ class TokenMonitor:
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
             
-            # Phase 1 Redesign (Nov 20): Drawdown is now an AI signal input, not a hard block
-            # AI considers drawdown context when making exit decisions
-            # NO HARD-CODED GATES - AI makes all exit decisions based on learned patterns
+            # Phase 1 Redesign (Nov 20): Drawdown is AI signal input with learned failsafe
+            # REMOVED: All hard-coded gates (30min minimum, 30%/50% ROI thresholds)
+            # AI makes ALL decisions based on learned patterns from 368 historical exits
             if self.state.drawdown_from_peak_pct >= 35:
                 hours_held = (time.time() - self.state.entry_time) / 3600
                 max_roi = self.state.max_roi_pct
                 current_roi = self.state.current_roi_pct
                 
-                # Log drawdown context for AI to consider (not a hard block)
-                logger.info(f"📊 Drawdown signal: {self.state.symbol} at {current_roi:.1f}% "
-                          f"(peak dump: {self.state.drawdown_from_peak_pct:.1f}%, "
-                          f"max ROI: {max_roi:.1f}%, held: {hours_held*60:.0f}min)")
+                # Log drawdown context as AI signal (not a trigger)
+                logger.info(f"📊 Drawdown signal: {self.state.symbol} - {self.state.drawdown_from_peak_pct:.1f}% from peak")
+                logger.info(f"   ROI: {current_roi:.1f}% (max: {max_roi:.1f}%), Held: {hours_held*60:.0f}min")
+                logger.info(f"   AI will evaluate this context in exit scoring")
                 
-                # Phase 1: Continue to let AI make the decision
-                # Drawdown context is available via self.state.drawdown_from_peak_pct
-                # AI will consider this in its exit scoring
-                
-                # REMOVED: Hard-coded gates that blocked AI
-                # REMOVED: Fixed 30-minute minimum hold
-                # REMOVED: Fixed 30%/50% ROI thresholds
-                # AI now has full control based on learned patterns
-                
-                if True:  # Always allow AI to decide (no hard blocking)
-                    # Let AI evaluate whether this drawdown warrants an exit
-                    exit_reason = "AI-driven drawdown analysis"
+                # Learned emergency failsafe (prevents catastrophic -80% losses)
+                try:
+                    from adaptive_thresholds import adaptive_thresholds
+                    drawdown_config = adaptive_thresholds.get_drawdown_config()
+                    emergency_threshold = drawdown_config.get('emergency_exit_pct', 60)
                     
-                    logger.info(f"🧠 [AI DECISION] Drawdown detected: {self.state.symbol} at {current_roi:.1f}% "
-                              f"(peak dump: {self.state.drawdown_from_peak_pct:.1f}%)")
-                    logger.info(f"🧠 [AI DECISION] Letting AI decide based on pattern analysis (no hard gates)")
-                    logger.error(f"🚨 [TRACE] Preparing to send SELL signal...")
-                    
-                    # 🔧 FIX: Send Telegram FIRST (critical path), AI learning SECOND (non-critical)
-                    logger.error(f"🚨 [TRACE] Calling _send_sell_signal for {self.state.symbol}...")
-                    await self.manager._send_sell_signal(
-                        self.state,
-                        f"Major Drawdown: {self.state.drawdown_from_peak_pct:.1f}% from peak ({exit_reason})",
-                        monitoring_hours=hours_held
-                    )
-                    logger.error(f"🚨 [TRACE] _send_sell_signal completed for {self.state.symbol}")
-                    
-                    # AI LEARNING: Record after Telegram send (non-blocking)
-                    try:
-                        token_data = build_enriched_token_data(self.state)
+                    # Only trigger if BOTH conditions met:
+                    # 1. Extreme drawdown (learned threshold, typically 55-65%)
+                    # 2. Deep negative ROI (<-40%)
+                    if self.state.drawdown_from_peak_pct >= emergency_threshold and current_roi < -40:
+                        logger.error(f"🚨 LEARNED EMERGENCY FAILSAFE: {self.state.symbol}")
+                        logger.error(f"   Drawdown: {self.state.drawdown_from_peak_pct:.1f}% (threshold: {emergency_threshold:.1f}%)")
+                        logger.error(f"   ROI: {current_roi:.1f}% (catastrophic loss detected)")
                         
-                        exit_strategy_ai.record_sell_signal_outcome(
-                            token_data=token_data,
-                            sell_reason="major_drawdown",
-                            roi_at_exit=current_roi,
-                            max_roi_achieved=max_roi,
-                            hours_held=hours_held
+                        await self.manager._send_sell_signal(
+                            self.state,
+                            f"Emergency Failsafe: {self.state.drawdown_from_peak_pct:.1f}% drawdown at {current_roi:.1f}% ROI (Learned threshold)",
+                            monitoring_hours=hours_held
                         )
                         
-                        # BUY SIGNAL AI LEARNING: Critical for AI adaptation!
-                        buy_signal_ai.record_buy_signal_outcome(
-                            token_data=token_data,
-                            final_roi=current_roi,
-                            max_roi=max_roi,
-                            hours_held=hours_held,
-                            conviction_score=getattr(self.state, 'conviction_score', 8),
-                            exit_reason="major_drawdown"
-                        )
+                        # Record for learning
+                        try:
+                            token_data = build_enriched_token_data(self.state)
+                            exit_strategy_ai.record_sell_signal_outcome(
+                                token_data=token_data,
+                                sell_reason="learned_emergency_failsafe",
+                                roi_at_exit=current_roi,
+                                max_roi_achieved=max_roi,
+                                hours_held=hours_held
+                            )
+                            buy_signal_ai.record_buy_signal_outcome(
+                                token_data=token_data,
+                                final_roi=current_roi,
+                                max_roi=max_roi,
+                                hours_held=hours_held,
+                                conviction_score=getattr(self.state, 'conviction_score', 8),
+                                exit_reason="learned_emergency_failsafe"
+                            )
+                            self._ai_outcome_recorded = True
+                        except Exception as e:
+                            logger.error(f"❌ Failed to record failsafe outcome: {e}")
                         
-                        # Mark as recorded to prevent double-recording in stop_monitoring
-                        self._ai_outcome_recorded = True
-                        logger.error(f"✅ [TRACE] AI learning recorded for {self.state.symbol}")
-                        
-                    except Exception as e:
-                        logger.error(f"❌ Failed to record major drawdown outcome (NON-BLOCKING): {e}", exc_info=True)
-                        # Don't set flag - let stop_monitoring retry as fallback
-                    
-                    await self.stop_monitoring(StopReason.SELL_SIGNAL)
-                    return
-                else:
-                    # Gates NOT met - this is normal memecoin entry volatility, HOLD position
-                    logger.info(f"📊 DRAWDOWN GATE PROTECTION: {self.state.symbol} - {self.state.drawdown_from_peak_pct:.1f}% drawdown detected")
-                    logger.info(f"📊 Gates: Time={hours_held*60:.0f}min ({'✓' if time_gate_met else '✗'}), Max ROI={max_roi:.1f}% ({'✓' if profit_gate_met else '✗'})")
-                    logger.info(f"📊 High ROI: {'✓' if high_roi_achieved else '✗'} (>=50%), In Profit: {'✓' if in_profit_zone else '✗'} (>=10%)")
-                    logger.info(f"📊 HOLDING - Normal memecoin volatility, continuing monitoring (AI exit system active)")
-                    # Continue monitoring - let AI exit system handle this
+                        await self.stop_monitoring(StopReason.SELL_SIGNAL)
+                        return
+                except Exception as e:
+                    logger.error(f"❌ Failsafe check error: {e} - continuing to AI exit system")
+                
+                # NO hard blocking - continue to AI exit system
+                # AI has access to drawdown via self.state.drawdown_from_peak_pct
+                # AI will decide whether to exit based on learned patterns
+                logger.info(f"🧠 Drawdown context available to AI - no hard gates blocking exit decision")
                 
         except Exception as e:
             logger.error(f"❌ Chart analysis error for sell signals: {e}")

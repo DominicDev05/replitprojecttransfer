@@ -24,8 +24,16 @@ class DynamicExitThreshold:
     
     def __init__(self):
         """Initialize dynamic threshold calculator"""
-        # Base threshold when no context (conservative)
-        self.base_threshold = 0.40
+        # Phase 1 Redesign (Nov 20): LEARNED base threshold from 368 exit performance
+        # REMOVED: Fixed 0.40 base threshold
+        # NOW: Data-driven threshold optimized based on historical exit outcomes
+        try:
+            from adaptive_thresholds import adaptive_thresholds
+            self.base_threshold = adaptive_thresholds.get_exit_threshold()
+            logger.info(f"📊 Using LEARNED base threshold: {self.base_threshold:.2f} (from 368 exits)")
+        except Exception as e:
+            logger.error(f"❌ Failed to load learned threshold: {e} - using default 0.40")
+            self.base_threshold = 0.40
         
         # ROI-based adjustments
         self.roi_thresholds = {

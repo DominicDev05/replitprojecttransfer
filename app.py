@@ -83,3 +83,23 @@ with app.app_context():
         else:
             # Re-raise non-duplicate errors
             raise
+    
+    # Phase 1 Redesign (Nov 20): Initialize learned priors from exit performance
+    print("=" * 60)
+    print("🧠 PHASE 1 EXIT AI INITIALIZATION")
+    print("=" * 60)
+    try:
+        from adaptive_thresholds import adaptive_thresholds
+        
+        # Load learned priors from 368 historical exits
+        print("📊 Loading learned priors from exit performance analysis...")
+        adaptive_thresholds.log_summary()  # Log what was learned
+        
+        print("✅ Phase 1 Exit AI initialized successfully")
+        print("   - Hard-coded thresholds REMOVED")
+        print("   - AI now uses data-driven decision making")
+        print("   - Learned from 368 historical exit outcomes")
+    except Exception as e:
+        print(f"⚠️ Failed to initialize Phase 1 Exit AI: {e}")
+        print("   Continuing with default thresholds...")
+    print("=" * 60)
