@@ -1,0 +1,639 @@
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-20 20:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 202 tokens
+    ↓
+✅ Passed Volume: 69 tokens
+    ↓
+🔒 Passed Security: 48 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 20:00 Berlin
+
+⏱️ NEXT REPORT: 21:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-20 21:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 160 tokens
+    ↓
+✅ Passed Volume: 57 tokens
+    ↓
+🔒 Passed Security: 39 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 21:00 Berlin
+
+⏱️ NEXT REPORT: 22:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-20 22:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 133 tokens
+    ↓
+✅ Passed Volume: 44 tokens
+    ↓
+🔒 Passed Security: 35 tokens
+    ↓
+🐦 Passed Social: 1 tokens
+    ↓
+🤖 AI Analyzed: 1 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 22:00 Berlin
+
+⏱️ NEXT REPORT: 23:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-20 23:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 129 tokens
+    ↓
+✅ Passed Volume: 34 tokens
+    ↓
+🔒 Passed Security: 25 tokens
+    ↓
+🐦 Passed Social: 2 tokens
+    ↓
+🤖 AI Analyzed: 2 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 23:00 Berlin
+
+⏱️ NEXT REPORT: 00:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-21 00:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 192 tokens
+    ↓
+✅ Passed Volume: 83 tokens
+    ↓
+🔒 Passed Security: 17 tokens
+    ↓
+🐦 Passed Social: 1 tokens
+    ↓
+🤖 AI Analyzed: 1 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 00:00 Berlin
+
+⏱️ NEXT REPORT: 01:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-21 01:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 191 tokens
+    ↓
+✅ Passed Volume: 50 tokens
+    ↓
+🔒 Passed Security: 36 tokens
+    ↓
+🐦 Passed Social: 1 tokens
+    ↓
+🤖 AI Analyzed: 1 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 01:00 Berlin
+
+⏱️ NEXT REPORT: 02:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-21 02:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 154 tokens
+    ↓
+✅ Passed Volume: 54 tokens
+    ↓
+🔒 Passed Security: 41 tokens
+    ↓
+🐦 Passed Social: 3 tokens
+    ↓
+🤖 AI Analyzed: 3 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 02:00 Berlin
+
+⏱️ NEXT REPORT: 03:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-21 03:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 170 tokens
+    ↓
+✅ Passed Volume: 60 tokens
+    ↓
+🔒 Passed Security: 38 tokens
+    ↓
+🐦 Passed Social: 1 tokens
+    ↓
+🤖 AI Analyzed: 1 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 03:00 Berlin
+
+⏱️ NEXT REPORT: 04:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-21 04:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 204 tokens
+    ↓
+✅ Passed Volume: 56 tokens
+    ↓
+🔒 Passed Security: 25 tokens
+    ↓
+🐦 Passed Social: 3 tokens
+    ↓
+🤖 AI Analyzed: 3 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 04:00 Berlin
+
+⏱️ NEXT REPORT: 05:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-21 05:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 168 tokens
+    ↓
+✅ Passed Volume: 55 tokens
+    ↓
+🔒 Passed Security: 25 tokens
+    ↓
+🐦 Passed Social: 1 tokens
+    ↓
+🤖 AI Analyzed: 1 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 05:00 Berlin
+
+⏱️ NEXT REPORT: 06:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-21 06:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 161 tokens
+    ↓
+✅ Passed Volume: 29 tokens
+    ↓
+🔒 Passed Security: 18 tokens
+    ↓
+🐦 Passed Social: 1 tokens
+    ↓
+🤖 AI Analyzed: 1 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 06:00 Berlin
+
+⏱️ NEXT REPORT: 07:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-21 07:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 189 tokens
+    ↓
+✅ Passed Volume: 45 tokens
+    ↓
+🔒 Passed Security: 16 tokens
+    ↓
+🐦 Passed Social: 1 tokens
+    ↓
+🤖 AI Analyzed: 1 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 07:00 Berlin
+
+⏱️ NEXT REPORT: 08:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-21 08:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 174 tokens
+    ↓
+✅ Passed Volume: 54 tokens
+    ↓
+🔒 Passed Security: 27 tokens
+    ↓
+🐦 Passed Social: 2 tokens
+    ↓
+🤖 AI Analyzed: 2 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 08:00 Berlin
+
+⏱️ NEXT REPORT: 09:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-21 09:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 195 tokens
+    ↓
+✅ Passed Volume: 39 tokens
+    ↓
+🔒 Passed Security: 27 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 09:00 Berlin
+
+⏱️ NEXT REPORT: 10:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-21 10:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 188 tokens
+    ↓
+✅ Passed Volume: 39 tokens
+    ↓
+🔒 Passed Security: 21 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 10:00 Berlin
+
+⏱️ NEXT REPORT: 11:00:00
+
+📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-21 11:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 251 tokens
+    ↓
+✅ Passed Volume: 104 tokens
+    ↓
+🔒 Passed Security: 40 tokens
+    ↓
+🐦 Passed Social: 1 tokens
+    ↓
+🤖 AI Analyzed: 1 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 11:00 Berlin
+
+⏱️ NEXT REPORT: 12:00:00

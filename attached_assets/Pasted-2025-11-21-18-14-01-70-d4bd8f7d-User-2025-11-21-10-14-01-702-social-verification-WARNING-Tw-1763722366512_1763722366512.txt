@@ -1,0 +1,125 @@
+2025-11-21 18:14:01.70
+d4bd8f7d
+User
+2025-11-21 10:14:01,702 - social_verification - WARNING - TweetScout API error 404 for '$FISHJAK' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+
+2025-11-21 18:39:32.28
+d4bd8f7d
+User
+2025-11-21 10:39:32,286 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='LOL'
+2025-11-21 18:39:32.59
+d4bd8f7d
+User
+2025-11-21 10:39:32,589 - social_verification - WARNING - TweetScout API error 403 for 'LOL' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-11-21 18:39:32.59
+d4bd8f7d
+User
+2025-11-21 10:39:32,590 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='LOL'
+2025-11-21 18:39:32.77
+d4bd8f7d
+User
+2025-11-21 10:39:32,777 - social_verification - WARNING - TweetScout API error 403 for 'LOL' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-11-21 18:39:32.77
+d4bd8f7d
+User
+2025-11-21 10:39:32,777 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='LOL'
+2025-11-21 18:39:32.96
+d4bd8f7d
+User
+2025-11-21 10:39:32,965 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='LOL'
+2025-11-21 18:39:32.96
+d4bd8f7d
+User
+2025-11-21 10:39:32,964 - social_verification - WARNING - TweetScout API error 403 for 'LOL' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-11-21 18:39:33.13
+d4bd8f7d
+User
+2025-11-21 10:39:33,133 - social_verification - WARNING - TweetScout API error 404 for 'LOL' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-11-21 18:39:33.13
+d4bd8f7d
+User
+2025-11-21 10:39:33,133 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='$LOL'
+2025-11-21 18:39:33.32
+d4bd8f7d
+User
+2025-11-21 10:39:33,321 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='$LOL'
+2025-11-21 18:39:33.32
+d4bd8f7d
+User
+2025-11-21 10:39:33,320 - social_verification - WARNING - TweetScout API error 403 for '$LOL' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-11-21 18:39:33.50
+d4bd8f7d
+User
+2025-11-21 10:39:33,502 - social_verification - WARNING - TweetScout API error 403 for '$LOL' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-11-21 18:39:33.50
+d4bd8f7d
+User
+2025-11-21 10:39:33,502 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='$LOL'
+2025-11-21 18:39:33.69
+d4bd8f7d
+User
+2025-11-21 10:39:33,692 - social_verification - WARNING - TweetScout API error 403 for '$LOL' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-11-21 18:39:33.69
+d4bd8f7d
+User
+2025-11-21 10:39:33,692 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='$LOL'
+2025-11-21 18:39:33.86
+d4bd8f7d
+User
+2025-11-21 10:39:33,859 - social_verification - WARNING - TweetScout API error 404 for '$LOL' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-11-21 18:46:05.63
+d4bd8f7d
+User
+2025-11-21 10:46:05,631 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='With What'
+2025-11-21 18:46:06.77
+d4bd8f7d
+User
+2025-11-21 10:46:06,776 - social_verification - WARNING - TweetScout API error 403 for 'WW' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-11-21 18:46:06.77
+d4bd8f7d
+User
+2025-11-21 10:46:06,777 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='WW'
+2025-11-21 18:46:06.96
+d4bd8f7d
+User
+2025-11-21 10:46:06,968 - social_verification - WARNING - TweetScout API error 403 for 'WW' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-11-21 18:46:06.96
+d4bd8f7d
+User
+2025-11-21 10:46:06,968 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='WW'
+2025-11-21 18:46:07.16
+d4bd8f7d
+User
+2025-11-21 10:46:07,163 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='$WW'
+2025-11-21 18:46:07.16
+d4bd8f7d
+User
+2025-11-21 10:46:07,163 - social_verification - WARNING - TweetScout API error 404 for 'WW' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-11-21 18:46:07.34
+d4bd8f7d
+User
+2025-11-21 10:46:07,347 - social_verification - WARNING - TweetScout API error 403 for '$WW' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-11-21 18:46:07.34
+d4bd8f7d
+User
+2025-11-21 10:46:07,348 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='$WW'
+2025-11-21 18:46:07.53
+d4bd8f7d
+User
+2025-11-21 10:46:07,533 - social_verification - WARNING - TweetScout API error 403 for '$WW' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-11-21 18:46:07.53
+d4bd8f7d
+User
+2025-11-21 10:46:07,533 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='$WW'
+2025-11-21 18:46:07.74
+d4bd8f7d
+User
+2025-11-21 10:46:07,744 - social_verification - WARNING - TweetScout API error 403 for '$WW' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-11-21 18:46:07.74
+d4bd8f7d
+User
+2025-11-21 10:46:07,744 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='$WW'
+2025-11-21 18:46:07.91
+d4bd8f7d
+User
+2025-11-21 10:46:07,912 - social_verification - WARNING - TweetScout API error 404 for '$WW' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
