@@ -457,6 +457,18 @@ async def main():
                             except Exception as e:
                                 logger.warning(f"⚠️ Retry system check failed for {token_name}: {e}")
 
+                        # 🆕 EARLY DUPLICATE CHECK (Nov 22, 2025)
+                        # Check cross-process bulletproof deduplicator BEFORE expensive operations
+                        # This filters out tokens that already have signals sent (within 24h for buy)
+                        try:
+                            from bulletproof_signal_deduplicator import bulletproof_dedup
+                            if bulletproof_dedup.is_duplicate_signal(token_data, "buy"):
+                                logger.info(f"⏭️ EARLY FILTER: {token_name} already has signal sent - skipping expensive processing")
+                                processed_tokens.add(token_address)
+                                continue
+                        except Exception as e:
+                            logger.debug(f"Early duplicate check failed (non-critical): {e}")
+                        
                         # MEMORY FIX: Save token to memory immediately when processing starts
                         # This prevents infinite reprocessing of rejected tokens
                         # 🔥 CRITICAL FIX: Store by contract address ONLY (not by name)
