@@ -1,0 +1,105 @@
+C)
+2025-11-21 20:44:16.15
+0f84d3b1
+User
+2025-11-21 12:44:16,153 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): LOL (2GGonEUV...)
+2025-11-21 20:47:16.48
+0f84d3b1
+User
+2025-11-21 12:47:16,482 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: LOL (dexId: pumpfun-amm)
+2025-11-21 20:47:16.48
+0f84d3b1
+User
+2025-11-21 12:47:16,484 - solana_tracker_discovery - INFO - ✅ Age validated: LOL (170.5 min old)
+2025-11-21 20:47:26.58
+0f84d3b1
+User
+2025-11-21 12:47:26,585 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating LOL - retry system candidate
+2025-11-21 20:47:26.58
+0f84d3b1
+User
+2025-11-21 12:47:26,585 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: LOL
+2025-11-21 20:47:26.58
+0f84d3b1
+User
+2025-11-21 12:47:26,586 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for LOL - allowing processing
+2025-11-21 20:47:26.58
+0f84d3b1
+User
+2025-11-21 12:47:26,587 - __main__ - INFO - 💾 Saved LOL (2GGonEUV...) to memory to prevent reprocessing
+2025-11-21 20:47:26.58
+0f84d3b1
+User
+2025-11-21 12:47:26,587 - __main__ - INFO - 🔍 Verifying data with DexScreener for LOL
+2025-11-21 20:47:26.61
+0f84d3b1
+User
+2025-11-21 12:47:26,619 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for LOL: MC=$111,187, Liquidity=$33,294 (Ratio: 3.3x)
+2025-11-21 20:47:26.62
+0f84d3b1
+User
+2025-11-21 12:47:26,620 - __main__ - INFO - 📈 Analyzing chart trends for LOL
+2025-11-21 20:47:26.62
+0f84d3b1
+User
+2025-11-21 12:47:26,619 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $33,626 → $33,294 for LOL (using accurate on-chain data (was $33,626))
+2025-11-21 20:47:26.62
+0f84d3b1
+User
+2025-11-21 12:47:26,620 - dexscreener_data_verifier - INFO - ✅ Data corrected for LOL using DexScreener
+2025-11-21 20:47:26.62
+0f84d3b1
+User
+2025-11-21 12:47:26,620 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $843,193 for LOL (missing data)
+2025-11-21 20:47:26.62
+0f84d3b1
+User
+2025-11-21 12:47:26,620 - __main__ - INFO - ✅ Data corrected by DexScreener for LOL
+2025-11-21 20:47:26.62
+0f84d3b1
+User
+2025-11-21 12:47:26,620 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $8,627 for LOL (missing data)
+2025-11-21 20:47:27.05
+0f84d3b1
+User
+2025-11-21 12:47:27,051 - __main__ - INFO - 🔍 Real-time market validation for LOL
+2025-11-21 20:47:27.07
+0f84d3b1
+User
+2025-11-21 12:47:27,078 - __main__ - INFO - 🔒 Running Pump.fun security verification for LOL
+2025-11-21 20:50:28.76
+0f84d3b1
+User
+2025-11-21 12:50:28,768 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: LOL (dexId: pumpfun-amm)
+2025-11-21 20:50:28.77
+0f84d3b1
+User
+2025-11-21 12:50:28,779 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for LOL - allowing processing
+2025-11-21 20:53:40.44
+0f84d3b1
+User
+2025-11-21 12:53:40,446 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: LOL (dexId: pumpfun-amm)
+2025-11-21 20:53:40.44
+0f84d3b1
+User
+2025-11-21 12:53:40,449 - solana_tracker_discovery - INFO - ✅ Age validated: LOL (176.9 min old)
+2025-11-21 20:53:40.44
+0f84d3b1
+User
+2025-11-21 12:53:40,449 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: LOL ($113975 MC)
+2025-11-21 20:53:40.46
+0f84d3b1
+User
+2025-11-21 12:53:40,462 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: LOL - Volume/MC: 7.1x, Liquidity/MC: 0.3%
+2025-11-21 20:53:40.46
+0f84d3b1
+User
+2025-11-21 12:53:40,462 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for LOL - allowing processing
+2025-11-21 20:53:40.46
+0f84d3b1
+User
+2025-11-21 12:53:40,463 - solana_tracker_discovery - INFO - ✅ Added token to batch: LOL - Pipeline will handle security verification
+2025-11-21 20:53:50.46
+0f84d3b1
+User
+2025-11-21 12:53:50,466 - __main__ - INFO - ✅ Security verification PASSED for LOL (Risk score: 0/10)

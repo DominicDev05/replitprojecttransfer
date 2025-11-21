@@ -1,0 +1,106 @@
+
+2025-11-21 18:42:35.38
+d4bd8f7d
+User
+2025-11-21 10:42:35,389 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: LOL (dexId: pumpfun-amm)
+2025-11-21 18:42:35.39
+d4bd8f7d
+User
+2025-11-21 10:42:35,391 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: LOL ($102732 MC)
+2025-11-21 18:42:35.39
+d4bd8f7d
+User
+2025-11-21 10:42:35,391 - solana_tracker_discovery - INFO - ✅ Age validated: LOL (45.8 min old)
+2025-11-21 18:55:34.80
+d4bd8f7d
+User
+2025-11-21 10:55:34,802 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: LOL ($102547 MC)
+2025-11-21 18:55:47.54
+d4bd8f7d
+User
+2025-11-21 10:55:47,549 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): LOL (2GGonEUV...)
+2025-11-21 18:58:47.98
+d4bd8f7d
+User
+2025-11-21 10:58:47,980 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: LOL (dexId: pumpfun-amm)
+2025-11-21 18:58:47.98
+d4bd8f7d
+User
+2025-11-21 10:58:47,982 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: LOL ($148397 MC)
+2025-11-21 18:58:59.46
+d4bd8f7d
+User
+2025-11-21 10:58:59,464 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for LOL - allowing processing
+2025-11-21 19:20:49.48
+d4bd8f7d
+User
+2025-11-21 11:20:49,486 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: LOL (dexId: pumpfun-amm)
+2025-11-21 19:24:13.27
+d4bd8f7d
+User
+2025-11-21 11:24:13,279 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for LOL - allowing processing
+2025-11-21 19:24:13.28
+d4bd8f7d
+User
+2025-11-21 11:24:13,281 - __main__ - INFO - 🔍 Verifying data with DexScreener for LOL
+2025-11-21 19:24:13.28
+d4bd8f7d
+User
+2025-11-21 11:24:13,283 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: LOL - Vol/MC: 4.7x, Liquidity: 29.6%
+2025-11-21 19:24:13.28
+d4bd8f7d
+User
+2025-11-21 11:24:13,283 - __main__ - INFO - 📊 CHART ANALYSIS: LOL - bullish trend (score: 3, stage: growth)
+2025-11-21 19:27:22.22
+d4bd8f7d
+User
+2025-11-21 11:27:22,225 - __main__ - INFO - ✅ Security verification PASSED for LOL (Risk score: 0/10)
+2025-11-21 19:27:23.27
+d4bd8f7d
+User
+2025-11-21 11:27:23,274 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): LOL (2GGonEUV...)
+2025-11-21 19:34:44.84
+0f84d3b1
+User
+2025-11-21 11:34:44,843 - __main__ - INFO - ✅ Security verification PASSED for LOL (Risk score: 0/10)
+2025-11-21 19:34:45.70
+0f84d3b1
+User
+2025-11-21 11:34:45,709 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): LOL (2GGonEUV...)
+2025-11-21 19:38:00.48
+0f84d3b1
+User
+2025-11-21 11:38:00,482 - __main__ - INFO - 🔒 Running Pump.fun security verification for LOL
+2025-11-21 19:38:00.97
+0f84d3b1
+User
+2025-11-21 11:38:00,974 - __main__ - INFO - ✅ Security verification PASSED for LOL (Risk score: 0/10)
+2025-11-21 19:38:01.83
+0f84d3b1
+User
+2025-11-21 11:38:01,835 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): LOL (2GGonEUV...)
+2025-11-21 19:41:12.35
+0f84d3b1
+User
+2025-11-21 11:41:12,351 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating LOL - retry system candidate
+2025-11-21 19:44:16.57
+0f84d3b1
+User
+2025-11-21 11:44:16,578 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: LOL (dexId: pumpfun-amm)
+2025-11-21 19:44:16.58
+0f84d3b1
+User
+2025-11-21 11:44:16,582 - solana_tracker_discovery - INFO - ✅ Age validated: LOL (107.5 min old)
+
+2025-11-21 19:44:16.58
+0f84d3b1
+User
+2025-11-21 11:44:16,582 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: LOL ($107700 MC)
+2025-11-21 19:44:22.63
+0f84d3b1
+User
+2025-11-21 11:44:22,631 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: LOL
+2025-11-21 19:44:22.63
+0f84d3b1
+User
+2025-11-21 11:44:22,631 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating LOL - retry system candidate

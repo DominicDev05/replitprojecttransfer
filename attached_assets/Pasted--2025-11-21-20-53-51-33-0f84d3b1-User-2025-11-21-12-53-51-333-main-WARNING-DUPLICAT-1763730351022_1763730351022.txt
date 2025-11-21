@@ -1,0 +1,89 @@
+
+2025-11-21 20:53:51.33
+0f84d3b1
+User
+2025-11-21 12:53:51,333 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): LOL (2GGonEUV...)
+2025-11-21 20:56:51.80
+0f84d3b1
+User
+2025-11-21 12:56:51,805 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: LOL (dexId: pumpfun-amm)
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,980 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: LOL
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,980 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating LOL - retry system candidate
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,982 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for LOL - allowing processing
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,983 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $10,850 for LOL (missing data)
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,983 - dexscreener_data_verifier - INFO - ✅ Data corrected for LOL using DexScreener
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,983 - __main__ - INFO - ✅ Data corrected by DexScreener for LOL
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,983 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $33,957 → $33,816 for LOL (using accurate on-chain data (was $33,957))
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,983 - __main__ - INFO - 🔍 Verifying data with DexScreener for LOL
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,983 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for LOL (missing data)
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,983 - __main__ - INFO - 📈 Analyzing chart trends for LOL
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,983 - __main__ - INFO - 💾 Saved LOL (2GGonEUV...) to memory to prevent reprocessing
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,983 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $858,381 for LOL (missing data)
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,985 - __main__ - INFO - ⚡ EARLY DETECTION: LOL age 3.0h - no minimum age restriction
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,985 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] LOL (young, 3.0h): Volume ratio 7.42x, threshold 80.0x, all checks passed
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,985 - __main__ - INFO - 📊 CHART ANALYSIS: LOL - bullish trend (score: 3, stage: growth)
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,985 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: LOL - Vol/MC: 7.4x, Liquidity: 29.2%
+2025-11-21 20:57:00.98
+0f84d3b1
+User
+2025-11-21 12:57:00,986 - __main__ - INFO - 🔍 Real-time market validation for LOL
+2025-11-21 20:57:01.09
+0f84d3b1
+User
+2025-11-21 12:57:01,096 - __main__ - INFO - 🔒 Running Pump.fun security verification for LOL
+2025-11-21 20:57:01.57
+0f84d3b1
+User
+2025-11-21 12:57:01,573 - __main__ - INFO - ✅ Security verification PASSED for LOL (Risk score: 0/10)
+2025-11-21 20:57:02.40
+0f84d3b1
+User
+2025-11-21 12:57:02,402 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): LOL (2GGonEUV...)

@@ -1,0 +1,105 @@
+
+2025-11-21 18:39:32.28
+d4bd8f7d
+User
+2025-11-21 10:39:32,286 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='LOL'
+2025-11-21 18:39:32.28
+d4bd8f7d
+User
+2025-11-21 10:39:32,286 - social_verification - INFO - 🔍 TweetScout search strategies for LOL: ['LOL', '$LOL']
+2025-11-21 18:39:32.59
+d4bd8f7d
+User
+2025-11-21 10:39:32,590 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='LOL'
+2025-11-21 18:39:32.59
+d4bd8f7d
+User
+2025-11-21 10:39:32,589 - social_verification - WARNING - TweetScout API error 403 for 'LOL' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-11-21 18:39:32.77
+d4bd8f7d
+User
+2025-11-21 10:39:32,777 - social_verification - WARNING - TweetScout API error 403 for 'LOL' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-11-21 18:39:32.77
+d4bd8f7d
+User
+2025-11-21 10:39:32,777 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='LOL'
+2025-11-21 18:39:32.96
+d4bd8f7d
+User
+2025-11-21 10:39:32,964 - social_verification - WARNING - TweetScout API error 403 for 'LOL' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-11-21 18:39:32.96
+d4bd8f7d
+User
+2025-11-21 10:39:32,965 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='LOL'
+2025-11-21 18:39:33.13
+d4bd8f7d
+User
+2025-11-21 10:39:33,133 - social_verification - WARNING - TweetScout API error 404 for 'LOL' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-11-21 18:39:33.13
+d4bd8f7d
+User
+2025-11-21 10:39:33,133 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='$LOL'
+2025-11-21 18:39:33.32
+d4bd8f7d
+User
+2025-11-21 10:39:33,320 - social_verification - WARNING - TweetScout API error 403 for '$LOL' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-11-21 18:39:33.32
+d4bd8f7d
+User
+2025-11-21 10:39:33,321 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='$LOL'
+2025-11-21 18:39:33.50
+d4bd8f7d
+User
+2025-11-21 10:39:33,502 - social_verification - WARNING - TweetScout API error 403 for '$LOL' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-11-21 18:39:33.50
+d4bd8f7d
+User
+2025-11-21 10:39:33,502 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='$LOL'
+2025-11-21 18:39:33.69
+d4bd8f7d
+User
+2025-11-21 10:39:33,692 - social_verification - WARNING - TweetScout API error 403 for '$LOL' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-11-21 18:39:33.69
+d4bd8f7d
+User
+2025-11-21 10:39:33,692 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='$LOL'
+2025-11-21 18:39:33.86
+d4bd8f7d
+User
+2025-11-21 10:39:33,859 - social_verification - WARNING - TweetScout API error 404 for '$LOL' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-11-21 18:39:33.86
+d4bd8f7d
+User
+2025-11-21 10:39:33,860 - social_verification - INFO - ❌ No TweetScout data for LOL - using intelligent fallback scoring
+2025-11-21 18:39:33.86
+d4bd8f7d
+User
+2025-11-21 10:39:33,860 - social_verification - WARNING - All TweetScout queries failed for LOL
+2025-11-21 18:39:33.86
+d4bd8f7d
+User
+2025-11-21 10:39:33,860 - social_verification - INFO - 🔧 REALISTIC Fallback scoring for LOL:
+2025-11-21 18:39:33.86
+d4bd8f7d
+User
+2025-11-21 10:39:33,861 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for LOL (TweetScout: 58 ≥ Required: 30)
+2025-11-21 18:39:33.86
+d4bd8f7d
+User
+2025-11-21 10:39:33,861 - social_verification - INFO - 📊 METRIC ANALYSIS for LOL (Fresh Low-Cap (≤$250K, <12h)):
+2025-11-21 18:39:33.86
+d4bd8f7d
+User
+2025-11-21 10:39:33,862 - social_verification - INFO - Social verification for LOL: ✅ PASS (Score: 85/100)
+2025-11-21 18:39:33.86
+d4bd8f7d
+User
+2025-11-21 10:39:33,862 - __main__ - INFO - ✅ Social verification PASSED for LOL
+2025-11-21 18:39:34.21
+d4bd8f7d
+User
+2025-11-21 10:39:34,213 - __main__ - INFO - 🧠 Analyzing historical patterns for LOL
+2025-11-21 18:39:34.21
+d4bd8f7d
+User
+2025-11-21 10:39:34,217 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: LOL

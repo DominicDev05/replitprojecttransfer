@@ -1,0 +1,81 @@
+2025-11-21 18:04:28.07
+d4bd8f7d
+User
+2025-11-21 10:04:28,078 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: LOL (dexId: pumpfun-amm)
+2025-11-21 18:04:28.08
+d4bd8f7d
+User
+2025-11-21 10:04:28,080 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: LOL ($120767 MC)
+2025-11-21 18:04:28.08
+d4bd8f7d
+User
+2025-11-21 10:04:28,080 - solana_tracker_discovery - INFO - ✅ Age validated: LOL (7.7 min old)
+2025-11-21 18:04:28.09
+d4bd8f7d
+User
+2025-11-21 10:04:28,093 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: LOL - Volume/MC: 0.1x, Liquidity/MC: 0.3%
+2025-11-21 18:04:28.09
+d4bd8f7d
+User
+2025-11-21 10:04:28,095 - solana_tracker_discovery - INFO - ✅ Added token to batch: LOL - Pipeline will handle security verification
+2025-11-21 18:10:42.90
+d4bd8f7d
+User
+2025-11-21 10:10:42,906 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: LOL (dexId: pumpfun-amm)
+2025-11-21 18:10:42.90
+d4bd8f7d
+User
+2025-11-21 10:10:42,908 - solana_tracker_discovery - INFO - ✅ Age validated: LOL (13.9 min old)
+2025-11-21 18:10:42.90
+d4bd8f7d
+User
+2025-11-21 10:10:42,908 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: LOL ($115987 MC)
+2025-11-21 18:10:51.77
+d4bd8f7d
+User
+2025-11-21 10:10:51,775 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: LOL blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-21 18:13:52.71
+d4bd8f7d
+User
+2025-11-21 10:13:52,711 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: LOL (dexId: pumpfun-amm)
+2025-11-21 18:14:06.84
+d4bd8f7d
+User
+2025-11-21 10:14:06,841 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: LOL
+2025-11-21 18:14:06.84
+d4bd8f7d
+User
+2025-11-21 10:14:06,841 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating LOL - retry system candidate
+2025-11-21 18:14:06.84
+d4bd8f7d
+User
+2025-11-21 10:14:06,843 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for LOL - allowing processing
+2025-11-21 18:14:06.84
+d4bd8f7d
+User
+2025-11-21 10:14:06,845 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $30,221 → $32,373 for LOL (using accurate on-chain data (was $30,221))
+2025-11-21 18:14:06.84
+d4bd8f7d
+User
+2025-11-21 10:14:06,845 - __main__ - INFO - 💾 Saved LOL (2GGonEUV...) to memory to prevent reprocessing
+2025-11-21 18:14:06.84
+d4bd8f7d
+User
+2025-11-21 10:14:06,845 - __main__ - INFO - 🔍 Verifying data with DexScreener for LOL
+2025-11-21 18:14:06.84
+d4bd8f7d
+User
+2025-11-21 10:14:06,846 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $31,542 for LOL (missing data)
+2025-11-21 18:14:06.84
+d4bd8f7d
+User
+2025-11-21 10:14:06,846 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $72,331 for LOL (missing data)
+2025-11-21 18:14:06.84
+d4bd8f7d
+User
+2025-11-21 10:14:06,845 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for LOL (missing data)
+
+2025-11-21 18:14:06.84
+d4bd8f7d
+User
+2025-11-21 10:14:06,846 - __main__ - INFO - 📈 Analyzing chart trends for LOL
