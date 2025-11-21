@@ -1133,10 +1133,51 @@ class TelegramSignalService:
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
-        # Check for duplicate FIRST using bulletproof cross-process protection
-        if self._is_duplicate(token_data, "buy"):
-            logger.info(f"⏭️ Duplicate blocked: {token_name} ({token_address[:8]}...)")
-            return True  # Already handled
+        # 🆕 FIX: Respect retry system before duplicate check (Nov 21, 2025)
+        # If retry system authorizes reprocessing (metrics improved), bypass duplicate cache
+        # CRITICAL: Don't call should_process_token here - it mutates state (increments attempts)
+        # Instead, just check if token is in retry memory without mutating
+        try:
+            from token_retry_system import TokenRetrySystem
+            import os
+            import json
+            
+            # Read retry memory directly without mutating state
+            retry_file = "token_retry_memory.json"
+            is_retry_candidate = False
+            
+            if os.path.exists(retry_file):
+                try:
+                    with open(retry_file, 'r') as f:
+                        retry_memory = json.load(f)
+                        if token_address in retry_memory:
+                            retry_data = retry_memory[token_address]
+                            attempts = retry_data.get('attempts', 0)
+                            last_attempt = retry_data.get('last_attempt_time', 0)
+                            current_time = time.time()
+                            
+                            # Check if this is a retry candidate (has previous attempts and cooldown passed)
+                            if attempts > 0 and (current_time - last_attempt) >= 900:  # 15 min minimum
+                                is_retry_candidate = True
+                                logger.info(f"🔄 [RETRY CANDIDATE] {token_name}: Found in retry memory (attempt {attempts+1})")
+                except Exception as e:
+                    logger.debug(f"Error reading retry file: {e}")
+            
+            # Only skip duplicate check if this is a retry candidate
+            if is_retry_candidate:
+                logger.info(f"🔄 [RETRY BYPASS] {token_name}: Bypassing duplicate check for retry candidate")
+                logger.info(f"   Metrics may have improved since last attempt - allowing fresh evaluation")
+                # Skip duplicate check entirely for retry candidates
+            elif self._is_duplicate(token_data, "buy"):
+                # Normal duplicate check for non-retry tokens
+                logger.info(f"⏭️ Duplicate blocked: {token_name} ({token_address[:8]}...)")
+                return True  # Already handled
+        except Exception as e:
+            # Fallback to normal duplicate check on error
+            logger.warning(f"⚠️ Retry bypass check failed for {token_name}: {e}")
+            if self._is_duplicate(token_data, "buy"):
+                logger.info(f"⏭️ Duplicate blocked: {token_name} ({token_address[:8]}...)")
+                return True  # Already handled
         
         # >>> TRACE LOGGING: Only log if signal will actually be sent (after duplicate check)
         print(f"\n>>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [send_buy_signal] token={token_address[:16]}... decision=BUY_REQUEST")

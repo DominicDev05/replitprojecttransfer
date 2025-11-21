@@ -355,11 +355,40 @@ class SuperAIEngine:
                 logger.error(f"   Error: {str(e)}", exc_info=True)
                 logger.error(f"   Result: Signal will be downgraded to LEARNING/REJECT to maintain quality gate")
             
-            # === DETERMINE SIGNAL TYPE ===
+            # === 🆕 INSUFFICIENT DATA BYPASS (Nov 21, 2025) ===
+            # User requirement: "We'll never get data if we don't send LEARNING signals!"
+            # Strategy: When pattern matches < 5, bypass confidence penalties and ALWAYS send as LEARNING
+            # Rationale: AI can't predict without data, so collect data instead of rejecting
+            # FIX: Return immediately to prevent later logic from overwriting LEARNING state
+            insufficient_data = pattern_result['matched_count'] < 5
+            if insufficient_data:
+                signal_type = "LEARNING"
+                category = "INSUFFICIENT_DATA_COLLECTION"
+                ai_reasoning = f"Insufficient historical patterns ({pattern_result['matched_count']} similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be {final_confidence:.1f}% but we need this data to improve future predictions. Security checks still apply."
+                logger.info(f"📊 [INSUFFICIENT DATA BYPASS] {token_data.get('name')}: Only {pattern_result['matched_count']} pattern matches → Force LEARNING for data collection")
+                logger.info(f"   Raw confidence: {final_confidence:.1f}% (before bypass)")
+                logger.info(f"   Purpose: Build pattern database to enable better predictions")
+                
+                # Return immediately - don't let other logic overwrite this
+                result = {
+                    'signal_type': signal_type,
+                    'confidence': round(final_confidence, 1),
+                    'confidence_factors': confidence_factors,
+                    'ai_reasoning': ai_reasoning,
+                    'category': category,
+                    'pattern_match_count': pattern_result['matched_count'],
+                    'historical_win_rate': pattern_result.get('win_rate', 0),
+                    'ai_engine_version': 'super_ai_v1.0',
+                    'chart_pattern_analysis': chart_patterns
+                }
+                logger.info(f"📚 [THRESHOLD CHECK] Confidence {final_confidence:.1f}% → LEARNING Signal (Insufficient Data Override)")
+                return result
+            
+            # === DETERMINE SIGNAL TYPE (Normal flow when sufficient data) ===
             # Architect-optimized: 65% confidence for BUY BUT requires ≥9 conviction for quality gate
             # LEARNING signals (50-64% OR <9 conviction OR conviction failure) populate TokenPerformance
             # CRITICAL: Conviction failure blocks BUY eligibility regardless of confidence
-            if conviction_failed:
+            elif conviction_failed:
                 # CONVICTION SYSTEM FAILURE: Always downgrade to LEARNING (never BUY)
                 signal_type = "LEARNING"
                 category = "CONVICTION_FAILURE"
@@ -414,12 +443,23 @@ class SuperAIEngine:
             return result
             
         except Exception as e:
-            logger.error(f"❌ Super AI analysis failed: {e}", exc_info=True)
+            # 🆕 ENHANCED ERROR LOGGING (Nov 21, 2025)
+            # Better crash detection with full token context
+            # FIX: Return LEARNING (not REJECT) to collect data even when analysis crashes
+            token_name = token_data.get('name', 'Unknown')
+            token_address = token_data.get('address', 'Unknown')
+            logger.error(f"❌ [SUPER AI CRASH] Analysis failed for {token_name} ({token_address[:16]}...)")
+            logger.error(f"   Error type: {type(e).__name__}")
+            logger.error(f"   Error message: {str(e)}")
+            logger.error(f"   Token data keys: {list(token_data.keys())}")
+            logger.error(f"   Market cap: ${token_data.get('market_cap', 0):,.0f}")
+            logger.error(f"   Full traceback:", exc_info=True)
+            logger.warning(f"   Returning LEARNING signal to collect outcome data despite crash")
             return {
-                'signal_type': 'REJECT',
-                'confidence': 20.0,
-                'ai_reasoning': f"Analysis failed: {str(e)}",
-                'category': 'ERROR',
+                'signal_type': 'LEARNING',  # Changed from REJECT - collect data even on crashes
+                'confidence': 50.0,  # Neutral confidence
+                'ai_reasoning': f"Analysis crashed ({type(e).__name__}: {str(e)}) but sending as LEARNING to collect outcome data and improve system reliability. Security checks still apply.",
+                'category': 'ANALYSIS_CRASH',  # Changed from ERROR
                 'pattern_match_count': 0,
                 'historical_win_rate': 0
             }
