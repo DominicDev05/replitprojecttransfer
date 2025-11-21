@@ -208,13 +208,15 @@ class ExitScoreComposer:
                     logger.info(f"   Purpose: Data-driven protection based on historical early exit performance")
             except Exception as e:
                 logger.error(f"❌ Failed to get learned hold boost: {e} - using default behavior")
-            elif tech_scores['is_at_support_in_uptrend']:
+            
+            # Check other HOLD boost conditions if learned boost wasn't applied
+            if not hold_boost_applied and tech_scores['is_at_support_in_uptrend']:
                 exit_score += self.support_uptrend_boost
                 hold_boost_applied = True
                 boost_reason = "at support in uptrend"
                 logger.info(f"🛡️ CHART-AWARE HOLD BOOST: Price at support in uptrend - "
                            f"adding +{self.support_uptrend_boost} to exit score")
-            elif high_liquidity and high_volume:
+            elif not hold_boost_applied and high_liquidity and high_volume:
                 # NEW: High activity boost - even if breaking support, high volume + liquidity = still bullish
                 activity_boost = 0.25  # Smaller than support boost but still significant
                 exit_score += activity_boost

@@ -1,0 +1,93 @@
+2025-11-22 06:47:25.52
+3b806a27
+User
+2025-11-21 22:47:25,529 - chart_analyzer - INFO - Retrieved price history for CwGpqx6zDGbFgQaz7bLP11uC5b9U2vBSCFz4ZxDdpump: 4 data points
+2025-11-22 06:47:25.53
+3b806a27
+User
+2025-11-21 22:47:25,530 - chart_analyzer - INFO - ➡️ Neutral trend detected
+
+2025-11-22 06:47:25.53
+3b806a27
+User
+2025-11-21 22:47:25,530 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000004, peak_distance=12.6%, h1_change=2.4%, entry_signal=GOOD_MOMENTUM
+2025-11-22 06:47:25.53
+3b806a27
+User
+2025-11-21 22:47:25,530 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, birth stage, score=0
+2025-11-22 06:47:25.53
+3b806a27
+User
+2025-11-21 22:47:25,530 - chart_analyzer - INFO - 📊 Trend Score: 0 (direction=neutral, stage=birth)
+2025-11-22 06:47:25.53
+3b806a27
+User
+2025-11-21 22:47:25,531 - token_monitoring_manager - INFO - 🧠 Drawdown context available to AI - no hard gates blocking exit decision
+2025-11-22 06:47:25.53
+3b806a27
+User
+2025-11-21 22:47:25,531 - token_monitoring_manager - INFO - 📊 Drawdown signal: Feels - 38.1% from peak
+2025-11-22 06:47:25.53
+3b806a27
+User
+2025-11-21 22:47:25,531 - token_monitoring_manager - INFO - ROI: -37.6% (max: 0.8%), Held: 263min
+2025-11-22 06:47:25.53
+3b806a27
+User
+2025-11-21 22:47:25,531 - token_monitoring_manager - INFO - AI will evaluate this context in exit scoring
+2025-11-22 06:47:25.56
+3b806a27
+User
+2025-11-21 22:47:25,566 - token_monitoring_manager - ERROR - ❌ AI decision error for Feels: invalid syntax (exit_score_composer.py, line 211)
+2025-11-22 06:47:25.63
+3b806a27
+User
+2025-11-21 22:47:25,638 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000020, peak_distance=31.0%, h1_change=-31.0%, entry_signal=NEUTRAL
+2025-11-22 06:47:25.63
+3b806a27
+User
+2025-11-21 22:47:25,638 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2025-11-22 06:47:25.63
+3b806a27
+User
+2025-11-21 22:47:25,637 - chart_analyzer - INFO - Retrieved price history for 7tTKc4aSsiYzQVcusCrANqNwHd6nKXqQTc4pDp84pump: 4 data points
+2025-11-22 06:47:25.63
+3b806a27
+User
+2025-11-21 22:47:25,639 - token_monitoring_manager - INFO - 📊 Drawdown signal: Jmail - 55.9% from peak
+2025-11-22 06:47:25.63
+3b806a27
+User
+2025-11-21 22:47:25,638 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, growth stage, score=1
+2025-11-22 06:47:25.63
+3b806a27
+User
+2025-11-21 22:47:25,639 - token_monitoring_manager - INFO - ROI: 3.6% (max: 134.9%), Held: 198min
+2025-11-22 06:47:25.63
+3b806a27
+User
+2025-11-21 22:47:25,638 - chart_analyzer - INFO - 📊 Trend Score: 1 (direction=neutral, stage=growth)
+2025-11-22 06:47:25.63
+3b806a27
+User
+2025-11-21 22:47:25,639 - token_monitoring_manager - INFO - 🧠 Drawdown context available to AI - no hard gates blocking exit decision
+2025-11-22 06:47:25.63
+3b806a27
+User
+2025-11-21 22:47:25,639 - token_monitoring_manager - INFO - AI will evaluate this context in exit scoring
+2025-11-22 06:47:25.67
+3b806a27
+User
+2025-11-21 22:47:25,671 - token_monitoring_manager - ERROR - ❌ AI decision error for Jmail: invalid syntax (exit_score_composer.py, line 211)
+2025-11-22 06:47:39.25
+3b806a27
+User
+2025-11-21 22:47:39,255 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-11-22 06:47:39.25
+3b806a27
+User
+2025-11-21 22:47:39,255 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info', 'boosts']
+2025-11-22 06:47:39.25
+3b806a27
+User
+2025-11-21 22:47:39,255 - dexscreener_data_verifier - INFO - Labels: []
