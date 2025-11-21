@@ -1,0 +1,97 @@
+2025-11-22 07:30:57.93
+9da797ed
+User
+2025-11-21 23:30:57,931 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-11-22 07:30:57.93
+9da797ed
+User
+2025-11-21 23:30:57,931 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-11-22 07:30:57.93
+9da797ed
+User
+2025-11-21 23:30:57,931 - __main__ - INFO - 📊 CHART ANALYSIS: Tony Stark - bullish trend (score: 3, stage: growth)
+2025-11-22 07:30:57.93
+9da797ed
+User
+2025-11-21 23:30:57,931 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+
+2025-11-22 07:30:57.93
+9da797ed
+User
+2025-11-21 23:30:57,931 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000041, peak_distance=-8.1%, h1_change=39.7%, entry_signal=CAUTION_EXTENDED
+2025-11-22 07:30:57.93
+9da797ed
+User
+2025-11-21 23:30:57,931 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-22 07:30:57.93
+9da797ed
+User
+2025-11-21 23:30:57,931 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), growth stage, bullish: True
+2025-11-22 07:30:57.93
+9da797ed
+User
+2025-11-21 23:30:57,932 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: Tony Stark - Vol/MC: 5.1x, Liquidity: 22.9%
+2025-11-22 07:30:57.93
+9da797ed
+User
+2025-11-21 23:30:57,933 - __main__ - INFO - 🔍 Real-time market validation for Tony Stark
+2025-11-22 07:30:57.99
+9da797ed
+User
+2025-11-21 23:30:57,995 - market_validator - INFO - ✅ Market validation PASSED for e3xhweqqEa5AeztiRjSkxjxThZPfCCjCNmRsbeqpump
+2025-11-22 07:30:57.99
+9da797ed
+User
+2025-11-21 23:30:57,995 - market_validator - INFO - 💧 Liquidity: $40,266.56
+2025-11-22 07:30:57.99
+9da797ed
+User
+2025-11-21 23:30:57,996 - pumpfun_security_gate - INFO - ⚠️ SECURITY GATE: e3xhweqq - GoPlus UNKNOWN but on-chain PASSED, allowing through
+2025-11-22 07:30:57.99
+9da797ed
+User
+2025-11-21 23:30:57,995 - __main__ - INFO - ✅ Market cap validation PASSED: $162,035.00
+2025-11-22 07:30:57.99
+9da797ed
+User
+2025-11-21 23:30:57,996 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: e3xhweqq PASSED all checks in 0.00s
+2025-11-22 07:30:58.54
+9da797ed
+User
+2025-11-21 23:30:58,548 - __main__ - INFO - ✅ Security verification PASSED for Tony Stark (Risk score: 0/10)
+2025-11-22 07:30:59.39
+9da797ed
+User
+2025-11-21 23:30:59,396 - utils.discovery_deduplicator - INFO - 🔄 Token e3xhweqq... already discovered 48 times (first: 2025-11-21 19:39:14.772013)
+2025-11-22 07:30:59.45
+9da797ed
+User
+2025-11-21 23:30:59,456 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Tony Stark (e3xhweqq...)
+2025-11-22 07:30:59.45
+9da797ed
+User
+2025-11-21 23:30:59,456 - __main__ - WARNING - Was signaled: True (LEARNING)
+2025-11-22 07:30:59.45
+9da797ed
+User
+2025-11-21 23:30:59,456 - __main__ - WARNING - Monitoring started: True
+2025-11-22 07:30:59.45
+9da797ed
+User
+2025-11-21 23:30:59,456 - __main__ - WARNING - ✅ Security verified, but blocking duplicate to prevent confused ROI calculations
+2025-11-22 07:30:59.45
+9da797ed
+User
+2025-11-21 23:30:59,459 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Jmail.world
+2025-11-22 07:30:59.46
+9da797ed
+User
+2025-11-21 23:30:59,461 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Jmail.world - allowing processing
+2025-11-22 07:30:59.46
+9da797ed
+User
+2025-11-21 23:30:59,463 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Jmail.world passed all deduplication layers
+2025-11-22 07:30:59.46
+9da797ed
+User
+2025-11-21 23:30:59,463 - __main__ - INFO - 🔍 Verifying data with DexScreener for Jmail.world

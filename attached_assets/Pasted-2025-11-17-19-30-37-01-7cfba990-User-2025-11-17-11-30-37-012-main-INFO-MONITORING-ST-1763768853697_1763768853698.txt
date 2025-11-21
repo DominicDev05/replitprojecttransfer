@@ -1,0 +1,105 @@
+2025-11-17 19:30:37.01
+7cfba990
+User
+2025-11-17 11:30:37,012 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for SOOCoin...
+2025-11-17 21:36:02.11
+7cfba990
+User
+2025-11-17 13:36:02,116 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for 404 COIN...
+
+2025-11-18 03:04:27.22
+f3f3730a
+User
+2025-11-17 19:04:27,221 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Q5...
+2025-11-18 05:23:19.41
+aef98e38
+User
+2025-11-17 21:23:19,418 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for bobby...
+2025-11-18 06:38:49.93
+aef98e38
+User
+2025-11-17 22:38:49,939 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for SIGMAO!...
+2025-11-18 06:54:59.99
+aef98e38
+User
+2025-11-17 22:54:59,994 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Aster Killer...
+2025-11-18 10:17:54.81
+b1dacceb
+User
+2025-11-18 02:17:54,818 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for why was 6 afraid of 7?...
+2025-11-18 14:13:35.49
+b1dacceb
+User
+2025-11-18 06:13:35,493 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for DAYJOB...
+2025-11-19 04:28:14.77
+1635cf21
+User
+2025-11-18 20:28:14,778 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for 67 dude...
+2025-11-19 05:22:23.98
+1635cf21
+User
+2025-11-18 21:22:23,986 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for SPACECAT...
+2025-11-19 09:15:49.56
+ea0fae43
+User
+2025-11-19 01:15:49,561 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for wifmas...
+2025-11-19 10:03:45.62
+ea0fae43
+User
+2025-11-19 02:03:45,621 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for AIpstein...
+2025-11-19 10:16:30.66
+ea0fae43
+User
+2025-11-19 02:16:30,664 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for sob...
+2025-11-19 11:36:09.45
+ea0fae43
+User
+2025-11-19 03:36:09,450 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for crashout...
+2025-11-19 11:39:40.05
+ea0fae43
+User
+2025-11-19 03:39:40,052 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for True Adam...
+2025-11-19 12:01:58.49
+ea0fae43
+User
+2025-11-19 04:01:58,499 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Goliath...
+2025-11-19 19:31:33.84
+ea0fae43
+User
+2025-11-19 11:31:33,841 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Thank You...
+2025-11-19 19:34:48.63
+ea0fae43
+User
+2025-11-19 11:34:48,636 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for zkRune...
+2025-11-20 11:08:08.61
+fffc0038
+User
+2025-11-20 03:08:08,611 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for 4chan /biz/raelite...
+2025-11-20 19:38:57.77
+fffc0038
+User
+2025-11-20 11:38:57,776 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Jem...
+2025-11-21 22:08:02.09
+3b806a27
+User
+2025-11-21 14:08:02,099 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Quarter Alon...
+2025-11-22 01:09:01.40
+3b806a27
+User
+2025-11-21 17:09:01,405 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for never stop clicking...
+2025-11-22 02:24:12.01
+3b806a27
+User
+2025-11-21 18:24:12,014 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for How it feels.....
+2025-11-22 03:29:48.57
+3b806a27
+User
+2025-11-21 19:29:48,577 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Jmail.world...
+2025-11-22 03:39:22.44
+3b806a27
+User
+2025-11-21 19:39:22,447 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Tony Stark...
+2025-11-22 07:24:38.31
+9da797ed
+User
+2025-11-21 23:24:38,315 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Quarter Poop...
