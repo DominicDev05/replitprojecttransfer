@@ -1139,8 +1139,12 @@ class TelegramSignalService:
         except Exception as e:
             logger.warning(f"⚠️ [UnifiedSender] Backup tracking failed (non-critical): {e}")
     
-    async def send_buy_signal(self, token_data: Dict, signal_type: str, conviction_score: int, ai_reasoning: Optional[str] = None) -> bool:
-        """Send buy signal with AI confidence and 24h deduplication"""
+    async def send_buy_signal(self, token_data: Dict, signal_type: str, conviction_score: int, ai_reasoning: Optional[str] = None, super_ai_result: Optional[Dict] = None) -> bool:
+        """
+        Send buy signal with AI confidence and 24h deduplication
+        
+        🔥 FIX (Nov 22, 2025): Now accepts super_ai_result to enable chart pattern saving
+        """
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
@@ -1323,8 +1327,29 @@ class TelegramSignalService:
                     'signal_category': signal_category
                 }
                 self._mark_as_sent(token_data, "buy", None, metadata)
-                # Store super_ai_result in token_data for later use by start_bot.py
-                token_data['super_ai_result_for_db'] = token_data.get('super_ai_result')
+                
+                # 🔥 FIX (Nov 22, 2025): Save to database AFTER successful Telegram send
+                # This enables chart pattern saving for AI learning
+                try:
+                    # Use super_ai_result parameter (passed from caller) or fallback to token_data
+                    ai_result_for_db = super_ai_result or token_data.get('super_ai_result')
+                    
+                    # Call _record_signal_to_database to save signal + chart patterns
+                    db_success = _record_signal_to_database(
+                        token_data=token_data,
+                        signal_type=signal_type,
+                        monitoring_session_id=None,  # Will be set later when monitoring starts
+                        monitoring_active=False,  # Not yet monitoring (set to True when monitoring starts)
+                        super_ai_result=ai_result_for_db
+                    )
+                    
+                    if db_success:
+                        logger.info(f"💾 [DATABASE] Signal + chart patterns saved for {token_name}")
+                    else:
+                        logger.warning(f"⚠️ [DATABASE] Failed to save signal/patterns for {token_name} (non-fatal)")
+                except Exception as db_error:
+                    logger.error(f"❌ [DATABASE] Error saving signal/patterns for {token_name}: {db_error}")
+                    # Non-fatal - don't block monitoring startup
                 
                 # Centralized tracking
                 await self._track_signal(token_data, success, "unified_sender")
@@ -1999,9 +2024,9 @@ class TelegramSignalService:
 signal_bus = TelegramSignalService()
 
 # Convenience functions for easy importing
-async def send_buy_signal(token_data: Dict, signal_type: str, conviction_score: int, ai_reasoning: Optional[str] = None) -> bool:
-    """Send buy signal through unified service"""
-    return await signal_bus.send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning)
+async def send_buy_signal(token_data: Dict, signal_type: str, conviction_score: int, ai_reasoning: Optional[str] = None, super_ai_result: Optional[Dict] = None) -> bool:
+    """Send buy signal through unified service - 🔥 FIX: Now passes super_ai_result for pattern saving"""
+    return await signal_bus.send_buy_signal(token_data, signal_type, conviction_score, ai_reasoning, super_ai_result)
 
 async def send_take_profit(token_data: Dict, level: str, roi_percent: float, reason: Optional[str] = None, monitoring_continues: bool = True, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None, exit_score_result: Optional[Dict[str, Any]] = None) -> bool:
     """Send take-profit signal through unified service"""

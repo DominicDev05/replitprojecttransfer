@@ -919,6 +919,8 @@ async def main():
                                 token_data['ml_confidence_used'] = True
                                 token_data['bullish_prediction_type'] = "BUY_SIGNAL" if decision == "BUY" else "LEARNING_SIGNAL"
                                 token_data['super_ai_engine_version'] = super_ai_result.get('ai_engine_version', 'v1.0')
+                                # 🔥 FIX (Nov 22, 2025): Store full super_ai_result for chart pattern saving
+                                token_data['super_ai_result'] = super_ai_result
 
                                 # Log AI metrics
                                 try:
@@ -1018,11 +1020,13 @@ async def main():
                                     logger.warning(f"Signal deduplication check failed for {token_name}: {e}")
 
                                 # BULLETPROOF DEDUPLICATION - Unified sender with cross-process protection
+                                # 🔥 FIX (Nov 22, 2025): Pass super_ai_result to enable chart pattern saving
                                 telegram_success = await signal_bus.send_buy_signal(
                                     token_data=token_data,
                                     signal_type=signal_type,
                                     conviction_score=conviction_score,
-                                    ai_reasoning=ai_reasoning
+                                    ai_reasoning=ai_reasoning,
+                                    super_ai_result=super_ai_result  # Enable pattern saving
                                 )
 
                                 # Mark in persistent deduplicator if Telegram success

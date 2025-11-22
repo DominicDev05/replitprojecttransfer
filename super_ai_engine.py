@@ -407,7 +407,9 @@ class SuperAIEngine:
             elif final_confidence >= 50:
                 signal_type = "LEARNING"
                 category = "DATA_COLLECTION"
-                ai_reasoning = self._generate_learning_reasoning(token_data, final_confidence, confidence_factors)
+                # 🔥 FIX (Nov 22, 2025): Unified LEARNING format - removed duplicate formatter
+                ai_reasoning = f"Moderate AI confidence ({final_confidence:.1f}%) with limited historical data. Collecting performance data to improve AI accuracy and build pattern database."
+                logger.info(f"📚 [DATA COLLECTION] {token_data.get('name')}: {final_confidence:.1f}% confidence → LEARNING (limited data)")
             else:
                 signal_type = "REJECT"
                 category = "TOO_RISKY"
