@@ -158,6 +158,17 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                 logger.info(f"💾 [DATABASE] Flushed - Record ID: {signal_record.id}")
                 
                 # Save entry chart patterns if available
+                # 🔍 DEBUG: Log super_ai_result to diagnose why chart patterns never save
+                logger.info(f"🔍 [CHART PATTERN DEBUG] super_ai_result is: {type(super_ai_result)}")
+                logger.info(f"🔍 [CHART PATTERN DEBUG] super_ai_result value: {super_ai_result is not None}")
+                if super_ai_result:
+                    has_chart = 'chart_pattern_analysis' in super_ai_result
+                    logger.info(f"🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis: {has_chart}")
+                    if has_chart:
+                        logger.info(f"🔍 [CHART PATTERN DEBUG] Chart pattern keys: {list(super_ai_result.get('chart_pattern_analysis', {}).keys())}")
+                else:
+                    logger.warning(f"⚠️ [CHART PATTERN DEBUG] super_ai_result is None! Cannot save chart patterns")
+                
                 if super_ai_result and super_ai_result.get('chart_pattern_analysis'):
                     from super_ai_engine import get_super_ai
                     try:
