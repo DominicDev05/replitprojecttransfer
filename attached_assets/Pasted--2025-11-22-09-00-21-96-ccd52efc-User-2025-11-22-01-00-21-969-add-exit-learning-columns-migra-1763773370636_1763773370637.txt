@@ -1,0 +1,114 @@
+.
+2025-11-22 09:00:21.96
+ccd52efc
+User
+2025-11-22 01:00:21,969 - add_exit_learning_columns_migration - INFO - Adding token_name column...
+2025-11-22 09:00:23.90
+ccd52efc
+User
+2025-11-22 01:00:23,908 - add_all_missing_exit_columns_migration - INFO - ✅ percent_to_exit already exists
+2025-11-22 09:00:23.90
+ccd52efc
+User
+2025-11-22 01:00:23,908 - add_all_missing_exit_columns_migration - INFO - ✅ tp_sequence already exists
+2025-11-22 09:00:23.90
+ccd52efc
+User
+2025-11-22 01:00:23,908 - add_all_missing_exit_columns_migration - INFO - ✅ chart_pattern already exists
+2025-11-22 09:00:23.90
+ccd52efc
+User
+2025-11-22 01:00:23,909 - add_all_missing_exit_columns_migration - INFO - ➕ Adding learning_outcome (VARCHAR(50))...
+2025-11-22 09:00:23.90
+ccd52efc
+User
+2025-11-22 01:00:23,909 - add_all_missing_exit_columns_migration - INFO - ✅ outcome_category already exists
+2025-11-22 09:00:23.90
+ccd52efc
+User
+2025-11-22 01:00:23,909 - add_all_missing_exit_columns_migration - INFO - ✅ missed_roi_pct already exists
+2025-11-22 09:00:23.90
+ccd52efc
+User
+2025-11-22 01:00:23,909 - add_all_missing_exit_columns_migration - INFO - ✅ resistance_level already exists
+2025-11-22 09:00:23.90
+ccd52efc
+User
+2025-11-22 01:00:23,909 - add_all_missing_exit_columns_migration - INFO - ✅ signal_category already exists
+2025-11-22 09:00:23.90
+ccd52efc
+User
+2025-11-22 01:00:23,909 - add_all_missing_exit_columns_migration - INFO - ✅ roi_7d_later already exists
+2025-11-22 09:00:23.90
+ccd52efc
+User
+2025-11-22 01:00:23,908 - add_all_missing_exit_columns_migration - INFO - ✅ trend_direction already exists
+2025-11-22 09:00:23.90
+ccd52efc
+User
+2025-11-22 01:00:23,908 - add_all_missing_exit_columns_migration - INFO - ✅ support_level already exists
+2025-11-22 09:00:24.09
+ccd52efc
+User
+2025-11-22 01:00:24,093 - add_all_missing_exit_columns_migration - INFO - ✅ learning_outcome added successfully
+2025-11-22 09:00:24.09
+ccd52efc
+User
+2025-11-22 01:00:24,093 - add_all_missing_exit_columns_migration - INFO - ✅ Migration completed! Added 2 missing columns
+2025-11-22 09:00:24.15
+ccd52efc
+User
+2025-11-22 01:00:24,155 - add_all_missing_exit_columns_migration - INFO - 🎓 Exit AI can now load all 368 historical exits from database!
+2025-11-22 09:00:24.44
+ccd52efc
+User
+2025-11-22 01:00:24,445 - super_ai - INFO - 📄 [JSON FALLBACK] Loaded 277 additional historical trades from buy_outcomes.json
+2025-11-22 09:00:24.44
+ccd52efc
+User
+2025-11-22 01:00:24,446 - super_ai - INFO - 📊 Data sources: 141 from database, 277 from JSON fallback
+2025-11-22 09:00:24.44
+ccd52efc
+User
+2025-11-22 01:00:24,446 - super_ai - INFO - 🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE
+2025-11-22 09:00:24.44
+ccd52efc
+User
+2025-11-22 01:00:24,445 - super_ai - INFO - 📊 TOTAL: 418 historical patterns loaded (141 from DB, 277 from JSON)
+2025-11-22 09:00:24.44
+ccd52efc
+User
+2025-11-22 01:00:24,446 - super_ai - INFO - 📚 Loaded 418 historical patterns from database
+2025-11-22 09:00:24.69
+ccd52efc
+User
+2025-11-22 01:00:24,697 - __main__ - INFO - ✅ [SUPER AI] AI learning system initialized with 418 historical patterns
+2025-11-22 09:00:24.69
+ccd52efc
+User
+2025-11-22 01:00:24,697 - __main__ - INFO - 📊 [SUPER AI] Database has 141 TokenPerformance records
+2025-11-22 09:00:25.24
+ccd52efc
+User
+2025-11-22 01:00:25,246 - __main__ - INFO - 📊 Token tracking system has been reset - tracking new tokens only
+2025-11-22 09:00:25.24
+ccd52efc
+User
+2025-11-22 01:00:25,246 - __main__ - INFO - 🚀 Starting Solana Token Discovery Bot
+
+2025-11-22 09:00:26.09
+ccd52efc
+User
+2025-11-22 01:00:26,094 - exit_strategy_ai - INFO - 🎯 Exit Strategy AI Learning System initialized
+2025-11-22 09:00:26.09
+ccd52efc
+User
+2025-11-22 01:00:26,094 - exit_strategy_ai - INFO - 🎓 AI Learning Ready: 368 historical exits loaded
+2025-11-22 09:00:26.11
+ccd52efc
+User
+2025-11-22 01:00:26,112 - buy_signal_ai - INFO - 📚 Loaded buy learning data: 277 outcome records
+2025-11-22 09:00:26.11
+ccd52efc
+User
+2025-11-22 01:00:26,117 - buy_signal_ai - INFO - 🎓 Applied user's practical criteria to AI learning

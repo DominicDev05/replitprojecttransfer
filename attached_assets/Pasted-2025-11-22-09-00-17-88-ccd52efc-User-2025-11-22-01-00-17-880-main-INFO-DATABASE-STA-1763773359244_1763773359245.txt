@@ -1,0 +1,89 @@
+2025-11-22 09:00:17.88
+ccd52efc
+User
+2025-11-22 01:00:17,880 - __main__ - INFO - 💾 [DATABASE STARTUP] Verifying database connection...
+2025-11-22 09:00:17.88
+ccd52efc
+User
+2025-11-22 01:00:17,879 - __main__ - INFO - ✅ Flask app context initialized for database operations
+2025-11-22 09:00:17.88
+ccd52efc
+User
+2025-11-22 01:00:17,880 - __main__ - INFO - ✅ All database models imported
+2025-11-22 09:00:17.94
+ccd52efc
+User
+2025-11-22 01:00:17,941 - __main__ - INFO - 💾 [DATABASE STARTUP] Connected to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-22 09:00:17.94
+ccd52efc
+User
+2025-11-22 01:00:17,941 - __main__ - INFO - 💾 [DATABASE STARTUP] Pool size: >
+2025-11-22 09:00:17.94
+ccd52efc
+User
+2025-11-22 01:00:17,941 - __main__ - INFO - 💾 [DATABASE STARTUP] Driver: postgresql
+2025-11-22 09:00:18.12
+ccd52efc
+User
+2025-11-22 01:00:18,124 - __main__ - INFO - 💾 [DATABASE STARTUP] Connection test PASSED ✅
+2025-11-22 09:00:20.07
+ccd52efc
+User
+2025-11-22 01:00:20,070 - __main__ - INFO - 🔥 CRITICAL: monitoring_sessions table created - exit AI can now work!
+2025-11-22 09:00:20.07
+ccd52efc
+User
+2025-11-22 01:00:20,069 - __main__ - INFO - ✅ Database schema verified/created - all tables ready
+2025-11-22 09:00:20.37
+ccd52efc
+User
+2025-11-22 01:00:20,378 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'exit_signals' exists ✅
+2025-11-22 09:00:20.37
+ccd52efc
+User
+2025-11-22 01:00:20,378 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+2025-11-22 09:00:20.37
+ccd52efc
+User
+2025-11-22 01:00:20,378 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'discovered_tokens' exists ✅
+2025-11-22 09:00:20.37
+ccd52efc
+User
+2025-11-22 01:00:20,378 - __main__ - INFO - 💾 [DATABASE STARTUP] Total tables: 18
+2025-11-22 09:00:20.37
+ccd52efc
+User
+2025-11-22 01:00:20,378 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'production_logs' exists ✅
+2025-11-22 09:00:20.63
+ccd52efc
+User
+2025-11-22 01:00:20,634 - __main__ - INFO - 🔧 [DATABASE MIGRATION] Running comprehensive schema migration...
+2025-11-22 09:00:20.64
+ccd52efc
+User
+2025-11-22 01:00:20,640 - add_exit_learning_columns_migration - INFO - 🔧 Running migration: Add Exit AI learning columns...
+2025-11-22 09:00:20.70
+ccd52efc
+User
+2025-11-22 01:00:20,701 - add_exit_learning_columns_migration - INFO - 1️⃣ Checking exit_signals table...
+2025-11-22 09:00:21.23
+ccd52efc
+User
+2025-11-22 01:00:21,235 - add_exit_learning_columns_migration - INFO - Adding peak_mc_after_exit column...
+2025-11-22 09:00:21.41
+ccd52efc
+User
+2025-11-22 01:00:21,419 - add_exit_learning_columns_migration - INFO - Adding peak_roi_after_exit column...
+2025-11-22 09:00:21.41
+ccd52efc
+User
+2025-11-22 01:00:21,419 - add_exit_learning_columns_migration - INFO - ✅ peak_mc_after_exit added
+2025-11-22 09:00:21.60
+ccd52efc
+User
+2025-11-22 01:00:21,603 - add_exit_learning_columns_migration - INFO - ✅ peak_roi_after_exit added
+
+2025-11-22 09:00:21.60
+ccd52efc
+User
+2025-11-22 01:00:21,603 - add_exit_learning_columns_migration - INFO - 2️⃣ Checking entry_chart_patterns table...
