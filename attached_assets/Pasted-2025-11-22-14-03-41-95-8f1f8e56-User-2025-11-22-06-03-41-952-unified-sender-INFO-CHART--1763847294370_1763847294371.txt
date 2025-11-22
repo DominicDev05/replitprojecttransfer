@@ -1,0 +1,89 @@
+2025-11-22 14:03:41.95
+8f1f8e56
+User
+2025-11-22 06:03:41,952 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-22 14:03:41.95
+8f1f8e56
+User
+2025-11-22 06:03:41,952 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis: True
+
+2025-11-22 14:03:41.98
+8f1f8e56
+User
+logger.info(f"🔍 [CHART PATTERN DEBUG] Chart pattern keys: {list(super_ai_result.get('chart_pattern_analysis', {}).keys())}")
+2025-11-22 17:55:07.46
+8f1f8e56
+User
+2025-11-22 09:55:07,464 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True
+2025-11-22 17:55:07.46
+8f1f8e56
+User
+2025-11-22 09:55:07,464 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-22 17:55:07.46
+8f1f8e56
+User
+2025-11-22 09:55:07,464 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis: True
+2025-11-22 19:35:40.80
+8f1f8e56
+User
+2025-11-22 11:35:40,807 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-22 19:35:40.80
+8f1f8e56
+User
+2025-11-22 11:35:40,807 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True
+2025-11-22 19:35:40.80
+8f1f8e56
+User
+2025-11-22 11:35:40,807 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis: True
+2025-11-22 19:35:40.81
+8f1f8e56
+User
+logger.info(f"🔍 [CHART PATTERN DEBUG] Chart pattern keys: {list(super_ai_result.get('chart_pattern_analysis', {}).keys())}")
+2025-11-23 00:14:54.42
+8f1f8e56
+User
+2025-11-22 16:14:54,420 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis: True
+2025-11-23 00:14:54.42
+8f1f8e56
+User
+2025-11-22 16:14:54,420 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True
+2025-11-23 00:14:54.42
+8f1f8e56
+User
+2025-11-22 16:14:54,420 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-23 00:14:54.42
+8f1f8e56
+User
+logger.info(f"🔍 [CHART PATTERN DEBUG] Chart pattern keys: {list(super_ai_result.get('chart_pattern_analysis', {}).keys())}")
+2025-11-23 00:33:25.31
+8f1f8e56
+User
+2025-11-22 16:33:25,315 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-23 00:33:25.31
+8f1f8e56
+User
+2025-11-22 16:33:25,315 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis: True
+2025-11-23 00:33:25.31
+8f1f8e56
+User
+2025-11-22 16:33:25,315 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True
+2025-11-23 00:33:25.31
+8f1f8e56
+User
+logger.info(f"🔍 [CHART PATTERN DEBUG] Chart pattern keys: {list(super_ai_result.get('chart_pattern_analysis', {}).keys())}")
+2025-11-23 02:00:22.68
+8f1f8e56
+User
+2025-11-22 18:00:22,684 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True
+2025-11-23 02:00:22.68
+8f1f8e56
+User
+2025-11-22 18:00:22,684 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-23 02:00:22.68
+8f1f8e56
+User
+2025-11-22 18:00:22,684 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis: True
+2025-11-23 02:00:22.68
+8f1f8e56
+User
+logger.info(f"🔍 [CHART PATTERN DEBUG] Chart pattern keys: {list(super_ai_result.get('chart_pattern_analysis', {}).keys())}")
