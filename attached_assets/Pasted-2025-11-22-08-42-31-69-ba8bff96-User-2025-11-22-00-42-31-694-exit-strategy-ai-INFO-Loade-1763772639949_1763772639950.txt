@@ -1,0 +1,117 @@
+2025-11-22 08:42:31.69
+ba8bff96
+User
+2025-11-22 00:42:31,694 - exit_strategy_ai - INFO - 📚 Loaded 1 exit outcomes from JSON (fallback)
+2025-11-22 08:42:31.69
+ba8bff96
+User
+2025-11-22 00:42:31,697 - exit_strategy_ai - INFO - 🎓 AI Learning Ready: 1 historical exits loaded
+2025-11-22 08:42:31.69
+ba8bff96
+User
+2025-11-22 00:42:31,697 - exit_strategy_ai - INFO - 🎯 Exit Strategy AI Learning System initialized
+2025-11-22 08:42:31.72
+ba8bff96
+User
+2025-11-22 00:42:31,720 - buy_signal_ai - INFO - 📚 Loaded buy learning data: 277 outcome records
+2025-11-22 08:42:31.72
+ba8bff96
+User
+2025-11-22 00:42:31,727 - buy_signal_ai - INFO - ✅ Focus: Profit opportunity timing (41.4% user success rate)
+2025-11-22 08:42:31.72
+ba8bff96
+User
+2025-11-22 00:42:31,727 - user_success_evaluator - INFO - 📊 Learning from user's practical profit-opportunity approach
+2025-11-22 08:42:31.72
+ba8bff96
+User
+2025-11-22 00:42:31,727 - user_success_evaluator - INFO - 🎯 User Success Criteria Evaluator initialized
+2025-11-22 08:42:31.72
+ba8bff96
+User
+2025-11-22 00:42:31,727 - buy_signal_ai - INFO - 🎓 Applied user's practical criteria to AI learning
+2025-11-22 08:42:31.72
+ba8bff96
+User
+2025-11-22 00:42:31,727 - buy_signal_ai - INFO - 🎯 AI now matches user's practical trading approach
+2025-11-22 08:42:31.72
+ba8bff96
+User
+2025-11-22 00:42:31,728 - buy_signal_ai - INFO - 🎯 Buy Signal AI Learning System initialized - USER CRITERIA FOCUSED
+
+2025-11-22 08:42:31.76
+ba8bff96
+User
+2025-11-22 00:42:31,760 - market_correlation_detector - INFO - 📊 Loaded 70 tokens for market correlation
+2025-11-22 08:42:31.77
+ba8bff96
+User
+2025-11-22 00:42:31,774 - token_monitoring_manager - INFO - 🔧 TokenMonitoringManager initialized
+2025-11-22 08:42:31.77
+ba8bff96
+User
+2025-11-22 00:42:31,774 - token_tracking_state - INFO - 📁 TrackingStateManager initialized with storage: data/token_tracking
+2025-11-22 08:42:31.77
+ba8bff96
+User
+2025-11-22 00:42:31,775 - token_monitoring_manager - INFO - 🔄 Recovering monitoring states from storage...
+2025-11-22 08:42:31.77
+ba8bff96
+User
+2025-11-22 00:42:31,775 - token_tracking_state - INFO - 🔍 Searching for active states in data/token_tracking
+2025-11-22 08:42:31.77
+ba8bff96
+User
+2025-11-22 00:42:31,776 - token_tracking_state - INFO - 🔍 Found 2 tracking files
+2025-11-22 08:42:31.77
+ba8bff96
+User
+2025-11-22 00:42:31,778 - token_tracking_state - INFO - 📊 Total active positions: 0
+2025-11-22 08:42:31.77
+ba8bff96
+User
+2025-11-22 00:42:31,778 - token_monitoring_manager - INFO - ✅ Recovered monitoring for 0 tokens
+2025-11-22 08:42:31.77
+ba8bff96
+User
+2025-11-22 00:42:31,778 - __main__ - INFO - ✅ Token monitoring system initialized successfully
+2025-11-22 08:42:32.09
+ba8bff96
+User
+2025-11-22 00:42:32,092 - __main__ - INFO - ✅ Berlin scheduler connected to monitoring state
+2025-11-22 08:42:32.09
+ba8bff96
+User
+2025-11-22 00:42:32,093 - __main__ - INFO - 🔍 Starting discovery cycle...
+2025-11-22 08:42:32.09
+ba8bff96
+User
+2025-11-22 00:42:32,095 - token_memory_utils - INFO - 📊 Token memory now contains 0 address-only entries
+2025-11-22 08:42:32.09
+ba8bff96
+User
+2025-11-22 00:42:32,095 - token_memory_utils - INFO - 🧹 Cleaned 48 expired entries from token memory
+2025-11-22 08:42:32.09
+ba8bff96
+User
+2025-11-22 00:42:32,095 - solana_tracker_discovery - INFO - 🎯 Starting Solana Tracker filtered token discovery...
+2025-11-22 08:42:32.10
+ba8bff96
+User
+2025-11-22 00:42:32,100 - solana_tracker_discovery - INFO - 🎯 Discovery Strategy: HIGH VOLUME - PAGE 1
+2025-11-22 08:42:32.10
+ba8bff96
+User
+2025-11-22 00:42:32,100 - solana_tracker_discovery - INFO - API params: {'minCreatedAt': 1763685752100, 'maxCreatedAt': 1763771852100, 'minMarketCap': 100000, 'maxMarketCap': 400000, 'minLiquidity': 5000, 'minVolume_5m': 3000, 'dexId': 'pumpfun', 'sort': 'volume_5m:desc', 'limit': 150}
+2025-11-22 08:42:32.10
+ba8bff96
+User
+2025-11-22 00:42:32,100 - solana_tracker_discovery - INFO - 🔄 Retry system: 0 ready, 0 cooling down, 88 blocked
+2025-11-22 08:42:32.10
+ba8bff96
+User
+2025-11-22 00:42:32,100 - solana_tracker_discovery - INFO - 🔍 Searching for pre-filtered tokens via Solana Tracker API...
+2025-11-22 08:42:32.10
+ba8bff96
+User
+2025-11-22 00:42:32,100 - solana_tracker_discovery - INFO - Making request to: https://data.solanatracker.io/search

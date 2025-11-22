@@ -1,0 +1,30 @@
+{
+  "priors": {
+    "roi_targets": {
+      "tp1_roi": 80.0,
+      "tp2_roi": 50.0,
+      "tp3_roi": 25.0,
+      "tp4_roi": 15.0,
+      "avg_capture_rate": 0.7,
+      "bucket_distribution": {}
+    },
+    "hold_priors": {
+      "very_early_boost": 0.3,
+      "early_boost": 0.15,
+      "decay_minutes": 30,
+      "very_early_performance": {},
+      "early_performance": {}
+    },
+    "exit_threshold": {
+      "base_threshold": 0.55,
+      "confidence": "low"
+    },
+    "drawdown_tolerance": {
+      "use_as_signal": true,
+      "block_threshold": null
+    },
+    "analysis_timestamp": "2025-11-22T00:54:22.670072",
+    "total_exits_analyzed": 0
+  },
+  "last_refresh": "2025-11-22T00:54:22.726868"
+}

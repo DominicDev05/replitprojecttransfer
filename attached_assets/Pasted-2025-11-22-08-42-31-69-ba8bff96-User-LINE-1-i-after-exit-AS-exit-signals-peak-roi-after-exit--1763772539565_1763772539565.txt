@@ -1,0 +1,25 @@
+2025-11-22 08:42:31.69
+ba8bff96
+User
+LINE 1: ...i_after_exit AS exit_signals_peak_roi_after_exit, exit_signa...
+
+2025-11-22 08:42:31.69
+ba8bff96
+User
+2025-11-22 00:42:31,693 - exit_strategy_ai - ERROR - ❌ Failed to load from database: (psycopg2.errors.UndefinedColumn) column exit_signals.missed_upside_pct does not exist
+2025-11-22 08:42:31.69
+ba8bff96
+User
+[SQL: SELECT exit_signals.id AS exit_signals_id, exit_signals.token_address AS exit_signals_token_address, exit_signals.token_name AS exit_signals_token_name, exit_signals.token_symbol AS exit_signals_token_symbol, exit_signals.entry_timestamp AS exit_signals_entry_timestamp, exit_signals.entry_price AS exit_signals_entry_price, exit_signals.entry_market_cap AS exit_signals_entry_market_cap, exit_signals.entry_liquidity AS exit_signals_entry_liquidity, exit_signals.entry_social_score AS exit_signals_entry_social_score, exit_signals.entry_tweet_count AS exit_signals_entry_tweet_count, exit_signals.entry_unique_users AS exit_signals_entry_unique_users, exit_signals.entry_volume_24h AS exit_signals_entry_volume_24h, exit_signals.entry_age_hours AS exit_signals_entry_age_hours, exit_signals.entry_signal_type AS exit_signals_entry_signal_type, exit_signals.signal_category AS exit_signals_signal_category, exit_signals.entry_conviction_score AS exit_signals_entry_conviction_score, exit_signals.entry_ai_confidence AS exit_signals_entry_ai_confidence, exit_signals.exit_timestamp AS exit_signals_exit_timestamp, exit_signals.exit_price AS exit_signals_exit_price, exit_signals.exit_market_cap AS exit_signals_exit_market_cap, exit_signals.exit_type AS exit_signals_exit_type, exit_signals.exit_roi_pct AS exit_signals_exit_roi_pct, exit_signals.max_roi_pct AS exit_signals_max_roi_pct, exit_signals.hours_held AS exit_signals_hours_held, exit_signals.peak_mc_after_exit AS exit_signals_peak_mc_after_exit, exit_signals.peak_roi_after_exit AS exit_signals_peak_roi_after_exit, exit_signals.missed_upside_pct AS exit_signals_missed_upside_pct, exit_signals.percent_to_exit AS exit_signals_percent_to_exit, exit_signals.weighted_avg_roi AS exit_signals_weighted_avg_roi, exit_signals.tp_sequence AS exit_signals_tp_sequence, exit_signals.ai_exit_reasoning AS exit_signals_ai_exit_reasoning, exit_signals.ai_exit_confidence AS exit_signals_ai_exit_confidence, exit_signals.chart_pattern AS exit_signals_chart_pattern, exit_signals.trend_direction AS exit_signals_trend_direction, exit_signals.support_level AS exit_signals_support_level, exit_signals.resistance_level AS exit_signals_resistance_level, exit_signals.outcome_category AS exit_signals_outcome_category, exit_signals.roi_7d_later AS exit_signals_roi_7d_later, exit_signals.missed_roi_pct AS exit_signals_missed_roi_pct, exit_signals.exit_quality_score AS exit_signals_exit_quality_score, exit_signals.ai_learned_at AS exit_signals_ai_learned_at, exit_signals.learning_outcome AS exit_signals_learning_outcome
+2025-11-22 08:42:31.69
+ba8bff96
+User
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-11-22 08:42:31.69
+ba8bff96
+User
+^
+2025-11-22 08:42:31.69
+ba8bff96
+User
+FROM exit_signals ORDER BY exit_signals.exit_timestamp DESC]

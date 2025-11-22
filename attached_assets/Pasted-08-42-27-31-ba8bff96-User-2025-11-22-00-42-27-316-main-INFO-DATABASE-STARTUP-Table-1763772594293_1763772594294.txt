@@ -1,0 +1,121 @@
+08:42:27.31
+ba8bff96
+User
+2025-11-22 00:42:27,316 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'discovered_tokens' exists ✅
+2025-11-22 08:42:27.57
+ba8bff96
+User
+2025-11-22 00:42:27,570 - __main__ - INFO - 🔧 [DATABASE MIGRATION] Running Exit AI learning columns migration...
+2025-11-22 08:42:27.57
+ba8bff96
+User
+2025-11-22 00:42:27,574 - add_exit_learning_columns_migration - INFO - 🔧 Running migration: Add Exit AI learning columns...
+2025-11-22 08:42:27.63
+ba8bff96
+User
+2025-11-22 00:42:27,633 - add_exit_learning_columns_migration - INFO - 1️⃣ Checking exit_signals table...
+2025-11-22 08:42:28.16
+ba8bff96
+User
+2025-11-22 00:42:28,163 - add_exit_learning_columns_migration - INFO - Adding peak_mc_after_exit column...
+2025-11-22 08:42:28.33
+ba8bff96
+User
+2025-11-22 00:42:28,339 - add_exit_learning_columns_migration - INFO - Adding peak_roi_after_exit column...
+2025-11-22 08:42:28.33
+ba8bff96
+User
+2025-11-22 00:42:28,338 - add_exit_learning_columns_migration - INFO - ✅ peak_mc_after_exit added
+2025-11-22 08:42:28.51
+ba8bff96
+User
+2025-11-22 00:42:28,514 - add_exit_learning_columns_migration - INFO - ✅ peak_roi_after_exit added
+2025-11-22 08:42:28.51
+ba8bff96
+User
+2025-11-22 00:42:28,514 - add_exit_learning_columns_migration - INFO - 2️⃣ Checking entry_chart_patterns table...
+2025-11-22 08:42:28.80
+ba8bff96
+User
+2025-11-22 00:42:28,806 - add_exit_learning_columns_migration - INFO - Adding token_name column...
+2025-11-22 08:42:28.98
+ba8bff96
+User
+2025-11-22 00:42:28,981 - add_exit_learning_columns_migration - INFO - ✅ token_name added
+2025-11-22 08:42:28.98
+ba8bff96
+User
+2025-11-22 00:42:28,981 - add_exit_learning_columns_migration - INFO - 3️⃣ Checking exit_chart_patterns table...
+2025-11-22 08:42:29.33
+ba8bff96
+User
+2025-11-22 00:42:29,331 - add_exit_learning_columns_migration - INFO - Adding token_name column...
+2025-11-22 08:42:29.50
+ba8bff96
+User
+2025-11-22 00:42:29,507 - add_exit_learning_columns_migration - INFO - ✅ token_name added
+2025-11-22 08:42:29.50
+ba8bff96
+User
+2025-11-22 00:42:29,507 - add_exit_learning_columns_migration - INFO - 4️⃣ Checking passive_learning_states table...
+2025-11-22 08:42:29.80
+ba8bff96
+User
+2025-11-22 00:42:29,800 - add_exit_learning_columns_migration - INFO - Adding token_name column...
+2025-11-22 08:42:29.97
+ba8bff96
+User
+2025-11-22 00:42:29,975 - add_exit_learning_columns_migration - INFO - ✅ Migration completed successfully!
+2025-11-22 08:42:29.97
+ba8bff96
+User
+2025-11-22 00:42:29,975 - add_exit_learning_columns_migration - INFO - 📊 Updated schema:
+
+2025-11-22 08:42:29.97
+ba8bff96
+User
+2025-11-22 00:42:29,975 - add_exit_learning_columns_migration - INFO - ✅ token_name added
+2025-11-22 08:42:29.97
+ba8bff96
+User
+2025-11-22 00:42:29,976 - __main__ - INFO - ✅ [DATABASE MIGRATION] Exit AI learning columns migration completed
+2025-11-22 08:42:29.97
+ba8bff96
+User
+2025-11-22 00:42:29,976 - add_exit_learning_columns_migration - INFO - passive_learning_states:
+2025-11-22 08:42:29.97
+ba8bff96
+User
+2025-11-22 00:42:29,975 - add_exit_learning_columns_migration - INFO - exit_signals:
+2025-11-22 08:42:29.97
+ba8bff96
+User
+2025-11-22 00:42:29,976 - add_exit_learning_columns_migration - INFO - entry_chart_patterns:
+2025-11-22 08:42:29.97
+ba8bff96
+User
+2025-11-22 00:42:29,976 - add_exit_learning_columns_migration - INFO - - token_name: VARCHAR(200)
+2025-11-22 08:42:29.97
+ba8bff96
+User
+2025-11-22 00:42:29,976 - add_exit_learning_columns_migration - INFO - exit_chart_patterns:
+2025-11-22 08:42:29.97
+ba8bff96
+User
+2025-11-22 00:42:29,976 - add_exit_learning_columns_migration - INFO - - peak_mc_after_exit: DOUBLE PRECISION
+2025-11-22 08:42:29.97
+ba8bff96
+User
+2025-11-22 00:42:29,976 - add_exit_learning_columns_migration - INFO - - token_name: VARCHAR(200)
+2025-11-22 08:42:29.97
+ba8bff96
+User
+2025-11-22 00:42:29,976 - add_exit_learning_columns_migration - INFO - - peak_roi_after_exit: DOUBLE PRECISION
+2025-11-22 08:42:29.97
+ba8bff96
+User
+2025-11-22 00:42:29,976 - add_exit_learning_columns_migration - INFO - - token_name: VARCHAR(200)
+2025-11-22 08:42:29.97
+ba8bff96
+User
+2025-11-22 00:42:29,976 - add_exit_learning_columns_migration - INFO - This enables Exit AI learning and 7-day post-exit tracking!

@@ -1,0 +1,106 @@
+025-11-22 00:42:29,976 - __main__ - INFO - 🧠 [SUPER AI] Initializing AI learning system with database...
+2025-11-22 08:42:30.23
+ba8bff96
+User
+2025-11-22 00:42:30,237 - super_ai - INFO - ✅ [DATABASE] Loaded 141 historical trades from token_performance table
+2025-11-22 08:42:30.25
+ba8bff96
+User
+2025-11-22 00:42:30,253 - super_ai - INFO - 📊 TOTAL: 418 historical patterns loaded (141 from DB, 277 from JSON)
+2025-11-22 08:42:30.25
+ba8bff96
+User
+2025-11-22 00:42:30,253 - super_ai - INFO - 📄 [JSON FALLBACK] Loaded 277 additional historical trades from buy_outcomes.json
+2025-11-22 08:42:30.25
+ba8bff96
+User
+2025-11-22 00:42:30,254 - super_ai - INFO - 📚 Loaded 418 historical patterns for analysis
+2025-11-22 08:42:30.25
+ba8bff96
+User
+2025-11-22 00:42:30,254 - super_ai - INFO - 🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE
+2025-11-22 08:42:30.25
+ba8bff96
+User
+2025-11-22 00:42:30,254 - super_ai - INFO - 📊 Data sources: 141 from database, 277 from JSON fallback
+2025-11-22 08:42:30.49
+ba8bff96
+User
+2025-11-22 00:42:30,494 - __main__ - INFO - ✅ [SUPER AI] AI learning system initialized with 418 historical patterns
+2025-11-22 08:42:30.49
+ba8bff96
+User
+2025-11-22 00:42:30,495 - __main__ - INFO - 📊 [SUPER AI] Database has 141 TokenPerformance records
+2025-11-22 08:42:31.21
+ba8bff96
+User
+2025-11-22 00:42:31,213 - __main__ - INFO - 📊 Token tracking system has been reset - tracking new tokens only
+2025-11-22 08:42:31.21
+ba8bff96
+User
+2025-11-22 00:42:31,213 - bot_reliability_monitor - INFO - 🔍 Bot reliability monitor started
+2025-11-22 08:42:31.21
+ba8bff96
+User
+2025-11-22 00:42:31,213 - bot_reliability_monitor - INFO - ⏳ Startup grace period: 120s (heartbeat checks disabled)
+2025-11-22 08:42:31.21
+ba8bff96
+User
+2025-11-22 00:42:31,212 - __main__ - INFO - 🚀 Starting Solana Token Discovery Bot
+2025-11-22 08:42:31.21
+ba8bff96
+User
+2025-11-22 00:42:31,214 - __main__ - INFO - ✅ Berlin hourly report scheduler started - reports at XX:00 only
+2025-11-22 08:42:31.21
+ba8bff96
+User
+2025-11-22 00:42:31,213 - bot_reliability_monitor - INFO - ✅ Reliability monitoring enabled
+2025-11-22 08:42:31.31
+ba8bff96
+User
+2025-11-22 00:42:31,315 - passive_learning - INFO - Adaptive check intervals: 15min (hot) → 30min (warm) → 60min (cold)
+2025-11-22 08:42:31.31
+ba8bff96
+User
+2025-11-22 00:42:31,315 - passive_learning - INFO - Stagnant timeout: 24h
+2025-11-22 08:42:31.31
+ba8bff96
+User
+2025-11-22 00:42:31,315 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+2025-11-22 08:42:31.31
+ba8bff96
+User
+2025-11-22 00:42:31,315 - passive_learning - INFO - Dead token threshold: $20,000 MC
+2025-11-22 08:42:31.31
+ba8bff96
+User
+2025-11-22 00:42:31,315 - passive_learning - INFO - 🎓 Passive Learning Tracker initialized
+2025-11-22 08:42:31.33
+ba8bff96
+User
+2025-11-22 00:42:31,339 - pumpfun_security_gate - INFO - 🛡️ Pump.fun Security Gate initialized
+
+2025-11-22 08:42:31.33
+ba8bff96
+User
+2025-11-22 00:42:31,339 - solana_tracker_discovery - INFO - Solana Tracker Discovery initialized with filters: {'min_market_cap': 100000, 'max_market_cap': 400000, 'min_liquidity': 5000, 'min_volume_5m': 3000, 'min_age_minutes': 5, 'max_age_hours': 24}
+2025-11-22 08:42:31.33
+ba8bff96
+User
+2025-11-22 00:42:31,339 - pumpfun_security_gate - INFO - Fail-closed mode: True
+2025-11-22 08:42:31.34
+ba8bff96
+User
+2025-11-22 00:42:31,339 - pumpfun_security_gate - INFO - Thresholds: Top holder ≤40%, Top 5 ≤65% (investigating bonding curve exclusion)
+2025-11-22 08:42:31.34
+ba8bff96
+User
+2025-11-22 00:42:31,339 - social_verification - INFO - 🔑 TweetScout API Key loaded: ✅ Found
+2025-11-22 08:42:31.34
+ba8bff96
+User
+2025-11-22 00:42:31,340 - social_verification - INFO - Social Verifier initialized with TweetScout API
+2025-11-22 08:42:31.34
+ba8bff96
+User
+2025-11-22 00:42:31,340 - social_verification - INFO - 🔧 TweetScout API active - real social data collection enabled

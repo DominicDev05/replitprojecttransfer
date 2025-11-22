@@ -260,11 +260,17 @@ async def main():
         
         # 🔥 RUN DATABASE MIGRATIONS: Add missing columns to existing tables
         # (db.create_all() only creates NEW tables, not new columns!)
-        logger.info("🔧 [DATABASE MIGRATION] Running Exit AI learning columns migration...")
+        logger.info("🔧 [DATABASE MIGRATION] Running comprehensive schema migration...")
         try:
-            from add_exit_learning_columns_migration import run_migration
-            run_migration()
-            logger.info("✅ [DATABASE MIGRATION] Exit AI learning columns migration completed")
+            # Run both migrations: learning columns + all missing exit_signals columns
+            from add_exit_learning_columns_migration import run_migration as run_learning_migration
+            from add_all_missing_exit_columns_migration import run_migration as run_exit_columns_migration
+            
+            run_learning_migration()
+            logger.info("✅ [DATABASE MIGRATION] Learning columns migration completed")
+            
+            run_exit_columns_migration()
+            logger.info("✅ [DATABASE MIGRATION] Exit signals columns migration completed")
         except Exception as migration_error:
             logger.error(f"⚠️ [DATABASE MIGRATION] Failed (non-fatal): {migration_error}")
             # Continue startup - migration errors shouldn't block bot
