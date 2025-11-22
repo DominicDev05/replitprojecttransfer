@@ -1727,10 +1727,8 @@ class TokenMonitoringManager:
                     )
                     
                     db.session.add(exit_signal)
-                    db.session.commit()
-                    logger.info(f"💾 Saved TAKE_PROFIT signal to database: {state.name} ({outcome})")
                     
-                    # 🆕 SAVE EXIT CHART PATTERNS FOR AI LEARNING
+                    # 🆕 SAVE EXIT CHART PATTERNS FOR AI LEARNING (BEFORE commit - same transaction)
                     if pattern_analysis:
                         try:
                             from super_ai_engine import get_super_ai
@@ -1743,23 +1741,24 @@ class TokenMonitoringManager:
                                 'exit_type': 'TAKE_PROFIT',
                                 'roi_at_exit': roi_percent,
                                 'max_roi_pct': state.max_roi_pct,
-                                'drawdown_from_peak': state.drawdown_from_peak_pct,
-                                'rsi': pattern_analysis.get('rsi', 50.0),
-                                'trend_direction': pattern_analysis.get('trend_direction', 'neutral'),
-                                'trend_score': pattern_analysis.get('trend_strength', 0.5),
-                                'momentum_score': pattern_analysis.get('momentum', 0.5)
+                                'drawdown_from_peak': state.drawdown_from_peak_pct
                             }
                             
+                            # Add to same transaction (doesn't commit)
                             ai_engine.save_exit_pattern_to_database(
                                 pattern_analysis=pattern_analysis,
                                 exit_data=exit_data,
                                 db_session=db.session
                             )
-                            logger.info(f"💾 Saved exit chart pattern to database: {state.name}")
+                            logger.info(f"💾 Added exit chart pattern to transaction: {state.name}")
                         except Exception as pattern_error:
-                            logger.warning(f"⚠️ Failed to save exit pattern (non-fatal): {pattern_error}")
+                            logger.warning(f"⚠️ Failed to add exit pattern (non-fatal): {pattern_error}")
                     else:
-                        logger.debug(f"No pattern analysis available for exit signal")
+                        logger.debug(f"No pattern analysis available for TP signal")
+                    
+                    # Commit both exit_signal AND exit_pattern in same transaction
+                    db.session.commit()
+                    logger.info(f"💾 Saved TAKE_PROFIT signal to database: {state.name} ({outcome})")
                     
                     # Log to production logger
                     prod_log.database_write(
@@ -2015,6 +2014,35 @@ class TokenMonitoringManager:
                     logger.info(f"💾 [DATABASE] Adding ExitSignal record to session...")
                     db.session.add(exit_signal)
                     
+                    # 🆕 SAVE EXIT CHART PATTERNS FOR AI LEARNING (BEFORE commit - same transaction)
+                    if pattern_analysis:
+                        try:
+                            from super_ai_engine import get_super_ai
+                            ai_engine = get_super_ai()
+                            
+                            # Prepare exit data for pattern saving
+                            exit_data = {
+                                'address': state.address,
+                                'symbol': state.symbol,
+                                'exit_type': exit_type,
+                                'roi_at_exit': roi_percent,
+                                'max_roi_pct': state.max_roi_pct,
+                                'drawdown_from_peak': getattr(state, 'drawdown_from_peak_pct', 0.0)
+                            }
+                            
+                            # Add to same transaction (doesn't commit)
+                            ai_engine.save_exit_pattern_to_database(
+                                pattern_analysis=pattern_analysis,
+                                exit_data=exit_data,
+                                db_session=db.session
+                            )
+                            logger.info(f"💾 Added exit chart pattern to transaction: {state.name} (SELL)")
+                        except Exception as pattern_error:
+                            logger.warning(f"⚠️ Failed to add exit pattern (non-fatal): {pattern_error}")
+                    else:
+                        logger.debug(f"No pattern analysis available for SELL signal")
+                    
+                    # Commit both exit_signal AND exit_pattern in same transaction
                     logger.info(f"💾 [DATABASE] Committing transaction...")
                     db.session.commit()
                     
