@@ -1,0 +1,70 @@
+💾 [DATABASE STARTUP] Table 'discovered_tokens' exists ✅
+2025-11-22 08:28:29.32
+f7abd44a
+User
+2025-11-22 00:28:29,323 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'exit_signals' exists ✅
+2025-11-22 08:28:29.32
+f7abd44a
+User
+2025-11-22 00:28:29,323 - __main__ - INFO - 💾 [DATABASE STARTUP] Total tables: 18
+2025-11-22 08:28:29.32
+f7abd44a
+User
+2025-11-22 00:28:29,323 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'production_logs' exists ✅
+2025-11-22 08:28:29.32
+f7abd44a
+User
+2025-11-22 00:28:29,323 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+2025-11-22 08:28:29.56
+f7abd44a
+User
+2025-11-22 00:28:29,569 - __main__ - INFO - 🔧 [DATABASE MIGRATION] Running Exit AI learning columns migration...
+2025-11-22 08:28:33.08
+f7abd44a
+User
+2025-11-22 00:28:33,081 - __main__ - INFO - 🚀 Starting Solana Token Discovery Bot
+2025-11-22 08:28:33.08
+f7abd44a
+User
+2025-11-22 00:28:33,082 - __main__ - INFO - ✅ Berlin hourly report scheduler started - reports at XX:00 only
+2025-11-22 08:28:33.08
+f7abd44a
+User
+2025-11-22 00:28:33,082 - bot_reliability_monitor - INFO - ⏳ Startup grace period: 120s (heartbeat checks disabled)
+2025-11-22 08:28:33.08
+f7abd44a
+User
+2025-11-22 00:28:33,082 - bot_reliability_monitor - INFO - ✅ Reliability monitoring enabled
+2025-11-22 08:28:33.08
+f7abd44a
+User
+2025-11-22 00:28:33,082 - bot_reliability_monitor - INFO - 🔍 Bot reliability monitor started
+2025-11-22 08:28:33.22
+f7abd44a
+User
+2025-11-22 00:28:33,222 - passive_learning - INFO - Adaptive check intervals: 15min (hot) → 30min (warm) → 60min (cold)
+2025-11-22 08:28:33.22
+f7abd44a
+User
+2025-11-22 00:28:33,222 - passive_learning - INFO - 🎓 Passive Learning Tracker initialized
+2025-11-22 08:28:33.22
+f7abd44a
+User
+2025-11-22 00:28:33,222 - passive_learning - INFO - Stagnant timeout: 24h
+2025-11-22 08:28:33.22
+f7abd44a
+User
+2025-11-22 00:28:33,222 - __main__ - INFO - ✅ Passive learning tracker started - hourly post-exit tracking
+
+2025-11-22 08:28:33.22
+f7abd44a
+User
+2025-11-22 00:28:33,222 - passive_learning - INFO - Dead token threshold: $20,000 MC
+2025-11-22 08:28:33.24
+f7abd44a
+User
+2025-11-22 00:28:33,244 - solana_tracker_discovery - INFO - Solana Tracker Discovery initialized with filters: {'min_market_cap': 100000, 'max_market_cap': 400000, 'min_liquidity': 5000, 'min_volume_5m': 3000, 'min_age_minutes': 5, 'max_age_hours': 24}
+2025-11-22 08:28:33.24
+f7abd44a
+User
+2025-11-22 00:28:33,244 - social_verification - INFO - Social Verifier initialized with TweetScout API
