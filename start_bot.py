@@ -258,6 +258,17 @@ async def main():
         logger.info(f"💾 [DATABASE STARTUP] Total tables: {len(tables)}")
         prod_log.info('bot_startup', '✅ Database schema verified/created - all tables ready')
         
+        # 🔥 RUN DATABASE MIGRATIONS: Add missing columns to existing tables
+        # (db.create_all() only creates NEW tables, not new columns!)
+        logger.info("🔧 [DATABASE MIGRATION] Running Exit AI learning columns migration...")
+        try:
+            from add_exit_learning_columns_migration import run_migration
+            run_migration()
+            logger.info("✅ [DATABASE MIGRATION] Exit AI learning columns migration completed")
+        except Exception as migration_error:
+            logger.error(f"⚠️ [DATABASE MIGRATION] Failed (non-fatal): {migration_error}")
+            # Continue startup - migration errors shouldn't block bot
+        
         # 🔥 CRITICAL: Initialize SuperAI with database session for AI learning
         logger.info("🧠 [SUPER AI] Initializing AI learning system with database...")
         try:
