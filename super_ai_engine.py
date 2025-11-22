@@ -811,6 +811,92 @@ class SuperAIEngine:
             logger.error(f"❌ Failed to save entry pattern to database: {e}", exc_info=True)
             db_session.rollback()
             return False
+    
+    def save_exit_pattern_to_database(self, pattern_analysis: Dict, exit_data: Dict, db_session) -> bool:
+        """
+        Save exit chart patterns to database for AI learning.
+        Enables Exit AI to learn which patterns predicted dumps vs continued pumps.
+        
+        Args:
+            pattern_analysis: Chart pattern analysis from Exit AI
+            exit_data: Exit signal data (token info, ROI, exit type, etc.)
+            db_session: SQLAlchemy database session
+            
+        Returns:
+            bool: True if saved successfully
+        """
+        try:
+            if not pattern_analysis:
+                logger.debug(f"No pattern analysis to save for exit signal")
+                return False
+            
+            # Import here to avoid circular dependency
+            from models import ExitChartPatterns
+            
+            # Get primary signal (bullish/bearish/neutral)
+            primary_signal = pattern_analysis.get('primary_signal', 'neutral')
+            
+            # Extract pattern data matching database schema
+            exit_pattern = ExitChartPatterns(
+                # Token identification
+                token_address=exit_data.get('address', ''),
+                token_symbol=exit_data.get('symbol', ''),
+                exit_timestamp=datetime.utcnow(),
+                exit_type=exit_data.get('exit_type', 'UNKNOWN'),
+                
+                # ROI context at exit
+                roi_at_exit=exit_data.get('roi_at_exit', 0.0),
+                max_roi_before_exit=exit_data.get('max_roi_pct', 0.0),
+                drawdown_from_peak=exit_data.get('drawdown_from_peak', 0.0),
+                
+                # Candlestick patterns
+                candlestick_pattern=pattern_analysis.get('primary_pattern', 'none'),
+                candlestick_signal=primary_signal,
+                candlestick_confidence=pattern_analysis.get('confidence', 0.5),
+                
+                # Chart formations (if available)
+                chart_formation=pattern_analysis.get('chart_formation', None),
+                formation_signal=primary_signal,
+                formation_confidence=pattern_analysis.get('formation_confidence', 0.5),
+                
+                # Technical indicators
+                rsi=exit_data.get('rsi', 50.0),
+                rsi_signal='oversold' if exit_data.get('rsi', 50) < 30 else ('overbought' if exit_data.get('rsi', 50) > 70 else 'neutral'),
+                trend_direction=exit_data.get('trend_direction', 'neutral'),
+                trend_strength=exit_data.get('trend_score', 0.5) / 100.0 if exit_data.get('trend_score', 0) > 1 else exit_data.get('trend_score', 0.5),
+                momentum_score=exit_data.get('momentum_score', 0.5),
+                
+                # Support/Resistance at exit
+                support_level=pattern_analysis.get('support_level', 0.0),
+                resistance_level=pattern_analysis.get('resistance_level', 0.0),
+                exit_position=pattern_analysis.get('exit_position', 'mid_range'),
+                
+                # Reversal signals
+                reversal_signals_count=pattern_analysis.get('reversal_signals_count', 0),
+                reversal_risk=pattern_analysis.get('reversal_risk', 'low'),
+                multi_timeframe_reversal=pattern_analysis.get('multi_timeframe_reversal', False),
+                
+                # Volume at exit
+                volume_trend=pattern_analysis.get('volume_trend', 'stable'),
+                volume_spike=pattern_analysis.get('volume_spike', False),
+                
+                # Outcome tracking (updated later by passive learning)
+                final_roi_7d=None,
+                max_roi_after_exit=None,
+                was_good_exit=None,
+                should_have_held_longer=None
+            )
+            
+            db_session.add(exit_pattern)
+            db_session.commit()
+            
+            logger.info(f"✅ Saved exit pattern to database: {pattern_analysis.get('primary_pattern')} ({primary_signal}, exit_type={exit_data.get('exit_type')})")
+            return True
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to save exit pattern to database: {e}", exc_info=True)
+            db_session.rollback()
+            return False
 
 # Global instance - MUST be initialized in start_bot.py after app context is ready
 super_ai = None

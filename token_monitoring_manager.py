@@ -1730,6 +1730,37 @@ class TokenMonitoringManager:
                     db.session.commit()
                     logger.info(f"💾 Saved TAKE_PROFIT signal to database: {state.name} ({outcome})")
                     
+                    # 🆕 SAVE EXIT CHART PATTERNS FOR AI LEARNING
+                    if pattern_analysis:
+                        try:
+                            from super_ai_engine import get_super_ai
+                            ai_engine = get_super_ai()
+                            
+                            # Prepare exit data for pattern saving
+                            exit_data = {
+                                'address': state.address,
+                                'symbol': state.symbol,
+                                'exit_type': 'TAKE_PROFIT',
+                                'roi_at_exit': roi_percent,
+                                'max_roi_pct': state.max_roi_pct,
+                                'drawdown_from_peak': state.drawdown_from_peak_pct,
+                                'rsi': pattern_analysis.get('rsi', 50.0),
+                                'trend_direction': pattern_analysis.get('trend_direction', 'neutral'),
+                                'trend_score': pattern_analysis.get('trend_strength', 0.5),
+                                'momentum_score': pattern_analysis.get('momentum', 0.5)
+                            }
+                            
+                            ai_engine.save_exit_pattern_to_database(
+                                pattern_analysis=pattern_analysis,
+                                exit_data=exit_data,
+                                db_session=db.session
+                            )
+                            logger.info(f"💾 Saved exit chart pattern to database: {state.name}")
+                        except Exception as pattern_error:
+                            logger.warning(f"⚠️ Failed to save exit pattern (non-fatal): {pattern_error}")
+                    else:
+                        logger.debug(f"No pattern analysis available for exit signal")
+                    
                     # Log to production logger
                     prod_log.database_write(
                         operation='save_exit_signal',
