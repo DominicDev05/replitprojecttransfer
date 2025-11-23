@@ -1219,11 +1219,48 @@ class TelegramSignalService:
         is_learning_signal = signal_type_from_ai == "LEARNING"
         
         if is_learning_signal:
+            # 🔧 FIX (Nov 23, 2025): LEARNING signals still need position contexts for monitoring/learning
+            # They bypass Exit AI consensus check (data collection, not trades) but MUST create context
             logger.info(f"📚 [LEARNING BYPASS] Skipping consensus check for {token_name} - data collection signal")
             logger.info(f"   Entry AI: {token_data.get('ai_confidence', 50):.1f}% confidence")
             logger.info(f"   Purpose: Learning & pattern database building")
-            # Skip consensus entirely for LEARNING signals
-            token_data['position_context'] = None  # No position context needed
+            
+            try:
+                from position_manager import position_manager
+                
+                # Build position context from Entry AI analysis (same as BUY signals)
+                entry_ai_result = token_data.get('super_ai_result', {})
+                if not entry_ai_result:
+                    entry_ai_result = {
+                        'signal_type': signal_type,
+                        'confidence': token_data.get('ai_confidence', 50),
+                        'ai_reasoning': ai_reasoning or "No reasoning provided"
+                    }
+                
+                position_context = position_manager.build_context(
+                    token_data=token_data,
+                    entry_ai_result=entry_ai_result,
+                    conviction_score=conviction_score
+                )
+                
+                # Mark as learning bypass (no Exit AI check needed)
+                position_context['consensus_state'] = 'learning_bypass'
+                position_context['exit_precheck_confidence'] = None
+                position_context['exit_precheck_reasoning'] = 'N/A - LEARNING signal'
+                position_context['consensus_gap'] = None
+                position_context['is_active'] = True
+                
+                # Save to database for monitoring and learning
+                position_manager.save_position_context(position_context)
+                logger.info(f"💾 [LEARNING] Saved position context for monitoring/learning")
+                
+                # Store for monitoring system
+                token_data['position_context'] = position_context
+                
+            except Exception as e:
+                logger.error(f"❌ [LEARNING ERROR] Failed to create position context: {e}", exc_info=True)
+                # Don't block LEARNING signal on position context error
+                token_data['position_context'] = None
         else:
             logger.info(f"🤝 [AI CONSENSUS] Checking Entry/Exit AI agreement for {token_name}")
             try:

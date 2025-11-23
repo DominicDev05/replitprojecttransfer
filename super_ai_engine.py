@@ -558,7 +558,10 @@ class SuperAIEngine:
                 import asyncio
                 
                 token_address = token_data.get('address', '')
+                token_name = token_data.get('name', 'Unknown')
+                
                 if not token_address:
+                    logger.warning(f"⚠️ [CHART PATTERN] No token address for {token_name} - cannot fetch price history")
                     return None
                 
                 # Fetch price history
@@ -571,10 +574,11 @@ class SuperAIEngine:
                         # Extract prices from price_data
                         prices = [p.get('price', p.get('current_price', 0)) for p in price_data]
                     else:
-                        logger.debug(f"Insufficient price history for pattern analysis: {token_address[:8]}")
+                        data_points = len(price_data) if price_data else 0
+                        logger.warning(f"⚠️ [CHART PATTERN] Insufficient price history for {token_name}: {data_points} points (need 3+)")
                         return None
                 except Exception as e:
-                    logger.debug(f"Could not fetch price history: {e}")
+                    logger.warning(f"⚠️ [CHART PATTERN] Could not fetch price history for {token_name}: {e}")
                     return None
             else:
                 # Extract price list from provided data
