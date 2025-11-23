@@ -1,0 +1,105 @@
+2025-11-23 06:53:16.41
+b35ddf04
+User
+2025-11-22 22:53:16,412 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Validate Protocol...
+2025-11-23 06:53:17.01
+b35ddf04
+User
+2025-11-22 22:53:17,019 - __main__ - INFO - 🤖 [MONITORING STARTUP] Exit AI will track: ATH, dump detection, intelligent TPs
+2025-11-23 06:53:17.01
+b35ddf04
+User
+2025-11-22 22:53:17,019 - __main__ - INFO - 📈 [MONITORING STARTUP] Watching for exit signals with 3 TP levels
+
+2025-11-23 06:53:17.01
+b35ddf04
+User
+2025-11-22 22:53:17,019 - __main__ - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for Validate Protocol
+2025-11-23 10:42:35.09
+b35ddf04
+User
+2025-11-23 02:42:35,096 - __main__ - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for Goofy Little Green Guy
+2025-11-23 10:42:35.09
+b35ddf04
+User
+2025-11-23 02:42:35,096 - __main__ - INFO - 🤖 [MONITORING STARTUP] Exit AI will track: ATH, dump detection, intelligent TPs
+2025-11-23 10:42:35.09
+b35ddf04
+User
+2025-11-23 02:42:35,097 - __main__ - INFO - 📈 [MONITORING STARTUP] Watching for exit signals with 3 TP levels
+2025-11-23 20:42:36.80
+3fd056dd
+User
+2025-11-23 12:42:36,807 - __main__ - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.0001028, MC=$100351.36998609667, symbol=CSGN
+2025-11-23 20:42:36.80
+3fd056dd
+User
+2025-11-23 12:42:36,807 - __main__ - INFO - 📚 [MONITORING STARTUP] Using CONSERVATIVE TP targets for LEARNING: [1.3, 1.5, 2.0]
+2025-11-23 20:42:36.80
+3fd056dd
+User
+2025-11-23 12:42:36,807 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for CSGN...
+2025-11-23 20:42:36.80
+3fd056dd
+User
+2025-11-23 12:42:36,806 - __main__ - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for CSGN (signal_type=LEARNING)
+2025-11-23 20:42:37.39
+3fd056dd
+User
+2025-11-23 12:42:37,399 - __main__ - INFO - 🤖 [MONITORING STARTUP] Exit AI will track: ATH, dump detection, intelligent TPs
+2025-11-23 20:42:37.39
+3fd056dd
+User
+2025-11-23 12:42:37,399 - __main__ - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for CSGN
+2025-11-23 20:42:37.39
+3fd056dd
+User
+2025-11-23 12:42:37,399 - __main__ - INFO - 📈 [MONITORING STARTUP] Watching for exit signals with 3 TP levels
+2025-11-23 21:25:47.93
+55a9aa4e
+User
+2025-11-23 13:25:47,936 - __main__ - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for Hello I'm Craig (signal_type=LEARNING)
+2025-11-23 21:25:47.93
+55a9aa4e
+User
+2025-11-23 13:25:47,936 - __main__ - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.0001068, MC=$107770.45855349948, symbol=CRAIG
+2025-11-23 21:25:47.93
+55a9aa4e
+User
+2025-11-23 13:25:47,936 - __main__ - INFO - 📚 [MONITORING STARTUP] Using CONSERVATIVE TP targets for LEARNING: [1.3, 1.5, 2.0]
+2025-11-23 21:25:48.56
+55a9aa4e
+User
+2025-11-23 13:25:48,567 - __main__ - INFO - 🤖 [MONITORING STARTUP] Exit AI will track: ATH, dump detection, intelligent TPs
+2025-11-23 21:25:48.56
+55a9aa4e
+User
+2025-11-23 13:25:48,568 - __main__ - INFO - 📈 [MONITORING STARTUP] Watching for exit signals with 3 TP levels
+2025-11-23 22:16:55.92
+1104ed8c
+User
+2025-11-23 14:16:55,924 - __main__ - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for Catholic (signal_type=LEARNING)
+2025-11-23 22:16:55.92
+1104ed8c
+User
+2025-11-23 14:16:55,924 - __main__ - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.000115, MC=$110650.70977717768, symbol=Catholic
+2025-11-23 22:16:55.92
+1104ed8c
+User
+2025-11-23 14:16:55,924 - __main__ - INFO - 📚 [MONITORING STARTUP] Using CONSERVATIVE TP targets for LEARNING: [1.3, 1.5, 2.0]
+2025-11-23 22:16:55.92
+1104ed8c
+User
+2025-11-23 14:16:55,924 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Catholic...
+2025-11-23 22:16:56.50
+1104ed8c
+User
+2025-11-23 14:16:56,509 - __main__ - INFO - 🤖 [MONITORING STARTUP] Exit AI will track: ATH, dump detection, intelligent TPs
+2025-11-23 22:16:56.50
+1104ed8c
+User
+2025-11-23 14:16:56,509 - __main__ - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for Catholic
+2025-11-23 22:16:56.50
+1104ed8c
+User
+2025-11-23 14:16:56,509 - __main__ - INFO - 📈 [MONITORING STARTUP] Watching for exit signals with 3 TP levels
