@@ -343,18 +343,27 @@ class TokenMonitor:
         # 📊 SAVE MONITORING SESSION TO DATABASE (AI Learning System)
         try:
             from chart_pattern_saver import save_monitoring_session
+            
+            # 🔥 FIX: Include ALL required parameters (was missing 7!)
             save_monitoring_session(
-                session_id=self.state.monitoring_session_id,
+                monitoring_session_id=self.state.monitoring_session_id,  # 🔥 Fixed parameter name
                 token_address=self.state.address,
-                token_symbol=self.state.symbol,
                 token_name=self.state.name,
+                token_symbol=self.state.symbol,
                 entry_price=self.state.entry_price,
-                entry_market_cap=self.state.entry_market_cap
+                entry_market_cap=self.state.entry_market_cap,
+                entry_liquidity=getattr(self.state, 'entry_liquidity', 0),  # 🔥 Added
+                signal_type=getattr(self.state, 'signal_type', 'UNKNOWN'),  # 🔥 Added
+                conviction_score=getattr(self.state, 'conviction_score', 0),  # 🔥 Added
+                ai_confidence=getattr(self.state, 'ai_confidence', 0.0),  # 🔥 Added
+                tp1_target=self.state.take_profit_levels[0] if len(self.state.take_profit_levels) > 0 else None,  # 🔥 Added
+                tp2_target=self.state.take_profit_levels[1] if len(self.state.take_profit_levels) > 1 else None,  # 🔥 Added
+                tp3_target=self.state.take_profit_levels[2] if len(self.state.take_profit_levels) > 2 else None   # 🔥 Added
             )
-            logger.info(f"💾 [MONITORING_SESSION] Session {self.state.monitoring_session_id} saved to database")
+            logger.info(f"💾 [MONITORING_SESSION] Session {self.state.monitoring_session_id[:8]}... saved to database for {self.state.symbol}")
         except Exception as e:
             # Don't fail monitoring if session save fails
-            logger.error(f"❌ [MONITORING_SESSION] Failed to save session start: {e}")
+            logger.error(f"❌ [MONITORING_SESSION] Failed to save session start: {e}", exc_info=True)  # 🔥 Added exc_info for stack trace
     
     async def stop_monitoring(self, reason: StopReason, notify: bool = True):
         """Stop monitoring and cleanup"""

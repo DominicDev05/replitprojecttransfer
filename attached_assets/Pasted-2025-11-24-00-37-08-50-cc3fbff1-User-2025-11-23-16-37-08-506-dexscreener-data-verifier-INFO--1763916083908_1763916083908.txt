@@ -1,0 +1,105 @@
+2025-11-24 00:37:08.50
+cc3fbff1
+User
+2025-11-23 16:37:08,506 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$86,627, Liquidity=$38,217 (Ratio: 2.3x)
+
+2025-11-24 00:37:39.54
+cc3fbff1
+User
+2025-11-23 16:37:39,547 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$81,332, Liquidity=$37,021 (Ratio: 2.2x)
+2025-11-24 00:37:55.57
+cc3fbff1
+User
+2025-11-23 16:37:55,572 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$81,332, Liquidity=$37,021 (Ratio: 2.2x)
+2025-11-24 00:38:12.19
+cc3fbff1
+User
+2025-11-23 16:38:12,193 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$83,126, Liquidity=$37,436 (Ratio: 2.2x)
+2025-11-24 00:38:28.20
+cc3fbff1
+User
+2025-11-23 16:38:28,207 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$83,126, Liquidity=$37,436 (Ratio: 2.2x)
+2025-11-24 00:38:44.41
+cc3fbff1
+User
+2025-11-23 16:38:44,415 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$83,950, Liquidity=$38,291 (Ratio: 2.2x)
+2025-11-24 00:39:00.42
+cc3fbff1
+User
+2025-11-23 16:39:00,421 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$83,950, Liquidity=$38,291 (Ratio: 2.2x)
+2025-11-24 00:39:17.01
+cc3fbff1
+User
+2025-11-23 16:39:17,018 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$86,651, Liquidity=$38,890 (Ratio: 2.2x)
+2025-11-24 00:39:48.07
+cc3fbff1
+User
+2025-11-23 16:39:48,072 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$85,536, Liquidity=$38,639 (Ratio: 2.2x)
+2025-11-24 00:40:19.11
+cc3fbff1
+User
+2025-11-23 16:40:19,119 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$98,560, Liquidity=$41,502 (Ratio: 2.4x)
+2025-11-24 00:40:53.75
+cc3fbff1
+User
+2025-11-23 16:40:53,753 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$98,610, Liquidity=$41,503 (Ratio: 2.4x)
+2025-11-24 00:41:31.43
+cc3fbff1
+User
+2025-11-23 16:41:31,432 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$96,582, Liquidity=$41,083 (Ratio: 2.4x)
+2025-11-24 00:42:13.63
+cc3fbff1
+User
+2025-11-23 16:42:13,638 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$103,487, Liquidity=$42,531 (Ratio: 2.4x)
+2025-11-24 00:42:26.72
+cc3fbff1
+User
+2025-11-23 16:42:26,723 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: literally me (dexId: pumpfun-amm)
+2025-11-24 00:42:26.72
+cc3fbff1
+User
+2025-11-23 16:42:26,725 - solana_tracker_discovery - INFO - ✅ Age validated: literally me (649.5 min old)
+2025-11-24 00:42:26.72
+cc3fbff1
+User
+2025-11-23 16:42:26,725 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: literally me ($104710 MC)
+2025-11-24 00:42:26.72
+cc3fbff1
+User
+2025-11-23 16:42:26,728 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for literally me - allowing processing
+2025-11-24 00:42:26.72
+cc3fbff1
+User
+2025-11-23 16:42:26,729 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: literally me - Volume/MC: 1.6x, Liquidity/MC: 0.4%
+2025-11-24 00:42:26.73
+cc3fbff1
+User
+2025-11-23 16:42:26,731 - solana_tracker_discovery - INFO - ✅ Added token to batch: literally me - Pipeline will handle security verification
+2025-11-24 00:42:29.58
+cc3fbff1
+User
+2025-11-23 16:42:29,587 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: literally me
+2025-11-24 00:42:29.58
+cc3fbff1
+User
+2025-11-23 16:42:29,587 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating literally me - retry system candidate
+2025-11-24 00:42:29.58
+cc3fbff1
+User
+2025-11-23 16:42:29,589 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: literally me buy sent 1864.8s ago (TTL: 86400s)
+2025-11-24 00:42:29.58
+cc3fbff1
+User
+2025-11-23 16:42:29,589 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for literally me - allowing processing
+2025-11-24 00:42:29.59
+cc3fbff1
+User
+2025-11-23 16:42:29,589 - __main__ - INFO - ⏭️ EARLY FILTER: literally me already has signal sent - skipping expensive processing
+2025-11-24 00:42:58.70
+cc3fbff1
+User
+2025-11-23 16:42:58,705 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$102,733, Liquidity=$42,364 (Ratio: 2.4x)
+2025-11-24 00:42:58.70
+cc3fbff1
+User
+2025-11-23 16:42:58,705 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$102,733, Liquidity=$42,364 (Ratio: 2.4x)

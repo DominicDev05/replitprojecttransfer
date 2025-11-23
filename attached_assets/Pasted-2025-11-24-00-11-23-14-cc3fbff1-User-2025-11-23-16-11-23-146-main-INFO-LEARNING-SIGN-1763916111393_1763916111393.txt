@@ -1,0 +1,101 @@
+2025-11-24 00:11:23.14
+cc3fbff1
+User
+2025-11-23 16:11:23,146 - __main__ - INFO - 🎯 LEARNING SIGNAL: literally me | LEARNING Mode | Confidence: 68.0%
+
+2025-11-24 00:11:23.29
+cc3fbff1
+User
+2025-11-23 16:11:23,298 - pipeline_metrics_logger - INFO - 📊 AI decision logged: literally me - CONVICTION_LEARNING (68.0% confidence)
+2025-11-24 00:11:23.31
+cc3fbff1
+User
+2025-11-23 16:11:23,309 - historical_memory - INFO - 💾 Stored token profile: literally me (103841 MC, unknown)
+2025-11-24 00:11:23.31
+cc3fbff1
+User
+2025-11-23 16:11:23,310 - __main__ - INFO - 💾 Stored in historical memory: literally me
+2025-11-24 00:11:23.48
+cc3fbff1
+User
+2025-11-23 16:11:23,488 - outcome_tracker - INFO - 🎯 Registered signal for tracking: literally me (LEARNING, conviction 6)
+2025-11-24 00:11:23.48
+cc3fbff1
+User
+2025-11-23 16:11:23,488 - __main__ - INFO - 📊 Registered for outcome tracking: literally me
+2025-11-24 00:11:23.52
+cc3fbff1
+User
+2025-11-23 16:11:23,527 - signal_performance_tracker - INFO - ✅ Signal logged for performance tracking: literally me
+2025-11-24 00:11:23.52
+cc3fbff1
+User
+2025-11-23 16:11:23,528 - __main__ - INFO - ✅ Signal logged for performance tracking: literally me
+2025-11-24 00:11:23.52
+cc3fbff1
+User
+2025-11-23 16:11:23,528 - __main__ - INFO - ✅ Preparing signal: literally me - CONVICTION_LEARNING (68.0% confidence)
+2025-11-24 00:11:23.53
+cc3fbff1
+User
+2025-11-23 16:11:23,532 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=literally me, signal_type=LEARNING
+2025-11-24 00:11:23.56
+cc3fbff1
+User
+2025-11-23 16:11:23,563 - unified_sender - INFO - >>> TELEGRAM SEND PATH: [send_buy_signal] signal_type=LEARNING, token=literally me
+2025-11-24 00:11:23.56
+cc3fbff1
+User
+2025-11-23 16:11:23,563 - unified_sender - INFO - 📚 [LEARNING BYPASS] Skipping consensus check for literally me - data collection signal
+2025-11-24 00:11:23.56
+cc3fbff1
+User
+2025-11-23 16:11:23,562 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: literally me passed all deduplication layers
+2025-11-24 00:11:23.86
+cc3fbff1
+User
+2025-11-23 16:11:23,862 - unified_sender - INFO - ✅ [LEARNING_APPROVED] literally me: 68.0% confidence passes 30% threshold for data collection
+2025-11-24 00:11:23.86
+cc3fbff1
+User
+2025-11-23 16:11:23,861 - position_manager - INFO - ✅ Saved PositionContext for literally me
+2025-11-24 00:11:23.86
+cc3fbff1
+User
+2025-11-23 16:11:23,862 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] literally me (mature, 10.3h): Volume ratio 1.55x, threshold 45.0x, all checks passed
+2025-11-24 00:11:23.92
+cc3fbff1
+User
+2025-11-23 16:11:23,928 - unified_sender - INFO - ✅ [SAFETY_GATE] literally me passed all safety checks (security verified, risk score acceptable)
+2025-11-24 00:11:23.92
+cc3fbff1
+User
+2025-11-23 16:11:23,928 - unified_sender - INFO - ✅ [SAFETY_GATE] Fresh liquidity verified: $39,725 for literally me
+2025-11-24 00:11:23.92
+cc3fbff1
+User
+2025-11-23 16:11:23,928 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: literally me - Confidence 68.0% meets 45% minimum for DATA_COLLECTION
+2025-11-24 00:11:24.02
+cc3fbff1
+User
+🪙 literally me ($me)
+2025-11-24 00:11:24.82
+cc3fbff1
+User
+2025-11-23 16:11:24,821 - bulletproof_dedup - INFO - ✅ PROCESS TRACKING: literally me marked as sent by PID 15
+2025-11-24 00:11:28.78
+cc3fbff1
+User
+2025-11-23 16:11:28,783 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: literally me, Type: LEARNING, Session: 63c8fbd9...
+2025-11-24 00:11:28.78
+cc3fbff1
+User
+2025-11-23 16:11:28,783 - __main__ - INFO - 💾 [DATABASE] Token: literally me (AJTxgcUP9aob...)
+2025-11-24 00:11:29.26
+cc3fbff1
+User
+2025-11-23 16:11:29,260 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] literally me (LEARNING) - Record ID: 560
+2025-11-24 00:11:29.57
+cc3fbff1
+User
+2025-11-23 16:11:29,574 - __main__ - INFO - ✅ Processed token: literally me

@@ -1,0 +1,117 @@
+2025-11-24 00:26:49.91
+cc3fbff1
+User
+2025-11-23 16:26:49,914 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$93,614, Liquidity=$38,191 (Ratio: 2.5x)
+
+2025-11-24 00:27:21.56
+cc3fbff1
+User
+2025-11-23 16:27:21,563 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$94,810, Liquidity=$38,447 (Ratio: 2.5x)
+2025-11-24 00:27:55.63
+cc3fbff1
+User
+2025-11-23 16:27:55,633 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$92,161, Liquidity=$37,868 (Ratio: 2.4x)
+2025-11-24 00:28:27.30
+cc3fbff1
+User
+2025-11-23 16:28:27,304 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$96,873, Liquidity=$39,183 (Ratio: 2.5x)
+2025-11-24 00:29:01.37
+cc3fbff1
+User
+2025-11-23 16:29:01,373 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$99,271, Liquidity=$39,678 (Ratio: 2.5x)
+2025-11-24 00:29:39.34
+cc3fbff1
+User
+2025-11-23 16:29:39,344 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$99,543, Liquidity=$39,724 (Ratio: 2.5x)
+2025-11-24 00:30:20.30
+cc3fbff1
+User
+2025-11-23 16:30:20,305 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$99,360, Liquidity=$39,689 (Ratio: 2.5x)
+2025-11-24 00:31:06.31
+cc3fbff1
+User
+2025-11-23 16:31:06,311 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$74,152, Liquidity=$34,306 (Ratio: 2.2x)
+2025-11-24 00:31:22.87
+cc3fbff1
+User
+2025-11-23 16:31:22,871 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$74,152, Liquidity=$34,306 (Ratio: 2.2x)
+2025-11-24 00:31:39.59
+cc3fbff1
+User
+2025-11-23 16:31:39,595 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$71,097, Liquidity=$33,582 (Ratio: 2.1x)
+2025-11-24 00:31:55.77
+cc3fbff1
+User
+2025-11-23 16:31:55,777 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$71,097, Liquidity=$33,582 (Ratio: 2.1x)
+2025-11-24 00:32:11.90
+cc3fbff1
+User
+2025-11-23 16:32:11,906 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$76,074, Liquidity=$34,757 (Ratio: 2.2x)
+2025-11-24 00:32:28.05
+cc3fbff1
+User
+2025-11-23 16:32:28,051 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$76,074, Liquidity=$34,757 (Ratio: 2.2x)
+2025-11-24 00:32:44.79
+cc3fbff1
+User
+2025-11-23 16:32:44,789 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$76,218, Liquidity=$34,837 (Ratio: 2.2x)
+2025-11-24 00:33:00.92
+cc3fbff1
+User
+2025-11-23 16:33:00,922 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$76,218, Liquidity=$34,837 (Ratio: 2.2x)
+2025-11-24 00:33:17.07
+cc3fbff1
+User
+2025-11-23 16:33:17,078 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$79,772, Liquidity=$35,629 (Ratio: 2.2x)
+2025-11-24 00:33:33.11
+cc3fbff1
+User
+2025-11-23 16:33:33,110 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$79,772, Liquidity=$35,629 (Ratio: 2.2x)
+2025-11-24 00:33:49.95
+cc3fbff1
+User
+2025-11-23 16:33:49,956 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$80,548, Liquidity=$35,818 (Ratio: 2.2x)
+2025-11-24 00:34:05.96
+cc3fbff1
+User
+2025-11-23 16:34:05,965 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$80,548, Liquidity=$35,818 (Ratio: 2.2x)
+2025-11-24 00:34:22.19
+cc3fbff1
+User
+2025-11-23 16:34:22,195 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$79,593, Liquidity=$35,601 (Ratio: 2.2x)
+2025-11-24 00:34:38.22
+cc3fbff1
+User
+2025-11-23 16:34:38,227 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$79,593, Liquidity=$35,601 (Ratio: 2.2x)
+2025-11-24 00:34:55.11
+cc3fbff1
+User
+2025-11-23 16:34:55,116 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$76,490, Liquidity=$34,928 (Ratio: 2.2x)
+2025-11-24 00:35:11.11
+cc3fbff1
+User
+2025-11-23 16:35:11,115 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$76,490, Liquidity=$34,928 (Ratio: 2.2x)
+2025-11-24 00:35:27.33
+cc3fbff1
+User
+2025-11-23 16:35:27,330 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$76,665, Liquidity=$35,940 (Ratio: 2.1x)
+2025-11-24 00:35:43.35
+cc3fbff1
+User
+2025-11-23 16:35:43,350 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$76,665, Liquidity=$35,940 (Ratio: 2.1x)
+2025-11-24 00:36:00.25
+cc3fbff1
+User
+2025-11-23 16:36:00,250 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$80,879, Liquidity=$36,929 (Ratio: 2.2x)
+2025-11-24 00:36:19.47
+cc3fbff1
+User
+2025-11-23 16:36:19,475 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$80,879, Liquidity=$36,929 (Ratio: 2.2x)
+2025-11-24 00:36:35.46
+cc3fbff1
+User
+2025-11-23 16:36:35,466 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$83,303, Liquidity=$37,480 (Ratio: 2.2x)
+2025-11-24 00:36:51.85
+cc3fbff1
+User
+2025-11-23 16:36:51,854 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$83,303, Liquidity=$37,480 (Ratio: 2.2x)
