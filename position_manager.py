@@ -272,13 +272,17 @@ class PositionManager:
             
             with app.app_context():
                 db.session.add(pc)
-                db.session.commit()
+                db.session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
             
             logger.info(f"✅ Saved PositionContext for {position_context['token_name']}")
             return True
             
         except Exception as e:
             logger.error(f"❌ Failed to save PositionContext: {e}", exc_info=True)
+            try:
+                db.session.rollback()
+            except:
+                pass
             return False
     
     def _log_consensus_decision(self, 

@@ -1,0 +1,79 @@
+🚨 CRITICAL MISSING DATA (0 Rows):
+1. Entry Chart Patterns - entry_chart_patterns (0 rows) ❌
+WHY CRITICAL: AI can't learn which chart setups predict wins
+MISSING:
+
+Candlestick patterns at entry (hammer, doji, engulfing)
+Chart formations (head/shoulders, triangles, flags)
+RSI, trend direction, trend strength
+Support/resistance levels at entry
+Entry position vs support/resistance
+Fibonacci levels
+Volume breakouts
+Entry quality assessment
+2. Exit Chart Patterns - exit_chart_patterns (0 rows) ❌
+WHY CRITICAL: AI can't learn optimal exit timing from chart analysis
+MISSING:
+
+Chart patterns at exit time
+Momentum reversal signals
+Support breakdown indicators
+Resistance breakout confirmations
+3. Signal History - signal_history (0 rows) ❌
+WHY CRITICAL: Central table for tracking ALL signals not populating
+LIKELY DUPLICATE OF: telegram_audit_log (which HAS data)
+VERDICT: May be redundant, need to verify schema
+
+4. Passive Learning States - passive_learning_states (0 rows) ❌
+WHY CRITICAL: AI can't track what it's learning from
+MISSING:
+
+Post-exit analysis states
+Learning progress tracking
+Pattern refinement data
+5. Exit Strategy AI Learning - exit_strategy_ai_learning (0 rows) ❌
+WHY CRITICAL: Exit AI can't improve from outcomes
+MISSING:
+
+Exit decision outcomes
+What worked vs what didn't
+Refinement of exit thresholds
+6. Monitoring Sessions - monitoring_sessions (0 rows) ❌
+WHY CRITICAL: Can't track active monitoring lifecycle
+MISSING:
+
+Session start/stop times
+TP levels hit during monitoring
+Monitoring duration
+Session outcomes
+⚠️ PARTIALLY MISSING DATA:
+From position_contexts (has moonshot columns but all NULL):
+
+❌ moonshot_confidence (always NULL)
+❌ moonshot_classification (always NULL)
+❌ moonshot_reasoning (always NULL)
+❌ buyback_depth_score (always NULL)
+❌ volume_acceleration_score (always NULL)
+❌ holder_accumulation_score (always NULL)
+❌ social_velocity_score (always NULL)
+❌ momentum_persistence_score (always NULL)
+From exit_signals (has chart columns but all NULL):
+
+❌ chart_pattern (always NULL)
+❌ trend_direction (always NULL)
+❌ support_level (always NULL)
+❌ resistance_level (always NULL)
+📊 DATA QUALITY ISSUES:
+1. Token Performance Table:
+
+✅ Has exit data BUT
+⚠️ Many rows have entry_market_cap = 0 and entry_price = 0 (bad data!)
+⚠️ Some tokens missing exit timestamps
+2. Position Contexts:
+
+✅ Creating correctly now (our fix worked!)
+⚠️ But moonshot tracking fields never populated
+3. Exit Signals:
+
+✅ Exits saving
+⚠️ But chart analysis fields always NULL

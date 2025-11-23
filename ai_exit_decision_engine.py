@@ -2551,7 +2551,7 @@ class AIExitDecisionEngine:
             )
             
             db_session.add(exit_pattern)
-            db_session.commit()
+            db_session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
             
             # Log Smart Exit AI data save
             if exit_score_result:
@@ -2565,7 +2565,10 @@ class AIExitDecisionEngine:
             
         except Exception as e:
             logger.error(f"❌ Failed to save exit pattern to database: {e}", exc_info=True)
-            db_session.rollback()
+            try:
+                db_session.rollback()
+            except:
+                pass
             return False
 
 class ExitAIPrecheck:

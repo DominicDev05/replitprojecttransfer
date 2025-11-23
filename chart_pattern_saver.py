@@ -215,7 +215,7 @@ def save_exit_chart_pattern(
             )
             
             db.session.add(pattern)
-            db.session.commit()
+            db.session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
             
             logger.info(f"✅ [EXIT_CHART_PATTERN] Saved for {token_symbol} ({token_address[:8]}...)")
             logger.info(f"   Exit Type: {exit_type} | ROI: {roi_at_exit:.1f}%")
@@ -275,7 +275,7 @@ def update_entry_pattern_outcome(
             pattern.was_rug = was_rug
             pattern.pattern_led_to_success = was_profitable and not was_rug
             
-            db.session.commit()
+            db.session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
             
             logger.info(f"✅ [ENTRY_PATTERN_UPDATE] Updated outcomes for {token_address[:8]}...")
             logger.info(f"   Final ROI: {final_roi:.1f}% | Max: {max_roi:.1f}% | Success: {pattern.pattern_led_to_success}")
@@ -350,7 +350,7 @@ def update_exit_pattern_outcome(
             pattern.exit_quality_score = exit_quality_score
             pattern.pattern_predicted_correctly = pattern_predicted_correctly
             
-            db.session.commit()
+            db.session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
             
             logger.info(f"✅ [EXIT_PATTERN_UPDATE] Updated post-exit outcomes for {token_address[:8]}...")
             logger.info(f"   ROI 1h after: {roi_1h_after:.1f}% | Premature: {was_premature_exit}")
@@ -440,7 +440,7 @@ def save_monitoring_session(
             )
             
             db.session.add(session)
-            db.session.commit()
+            db.session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
             
             logger.info(f"✅ [MONITORING_SESSION] Saved session for {token_symbol} ({token_address[:8]}...)")
             logger.info(f"   Session ID: {monitoring_session_id[:16]}...")
@@ -478,7 +478,7 @@ def update_monitoring_session_heartbeat(monitoring_session_id: str) -> bool:
                 return False
             
             session.last_heartbeat_at = datetime.utcnow()
-            db.session.commit()
+            db.session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
             
             return True
             
@@ -525,7 +525,7 @@ def stop_monitoring_session(
             session.stopped_at = datetime.utcnow()
             session.tp_count = tp_count
             
-            db.session.commit()
+            db.session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
             
             logger.info(f"✅ [MONITORING_STOP] Stopped session {monitoring_session_id[:8]}...")
             logger.info(f"   Reason: {stop_reason} | Final ROI: {final_roi:.1f}% | TPs: {tp_count}")
@@ -572,7 +572,7 @@ def update_monitoring_ath(
             session.all_time_high_timestamp = datetime.utcnow()
             session.last_heartbeat_at = datetime.utcnow()  # Also update heartbeat
             
-            db.session.commit()
+            db.session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
             
             return True
             

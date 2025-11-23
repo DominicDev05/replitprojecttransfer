@@ -339,6 +339,22 @@ class TokenMonitor:
             
         self.monitoring_task = asyncio.create_task(self._monitor_loop())
         logger.info(f"🔍 Started monitoring {self.state.symbol} ({self.state.address[:8]}...)")
+        
+        # 📊 SAVE MONITORING SESSION TO DATABASE (AI Learning System)
+        try:
+            from chart_pattern_saver import save_monitoring_session
+            save_monitoring_session(
+                session_id=self.state.monitoring_session_id,
+                token_address=self.state.address,
+                token_symbol=self.state.symbol,
+                token_name=self.state.name,
+                entry_price=self.state.entry_price,
+                entry_market_cap=self.state.entry_market_cap
+            )
+            logger.info(f"💾 [MONITORING_SESSION] Session {self.state.monitoring_session_id} saved to database")
+        except Exception as e:
+            # Don't fail monitoring if session save fails
+            logger.error(f"❌ [MONITORING_SESSION] Failed to save session start: {e}")
     
     async def stop_monitoring(self, reason: StopReason, notify: bool = True):
         """Stop monitoring and cleanup"""
@@ -422,6 +438,21 @@ class TokenMonitor:
         # No standalone monitoring stopped messages - status included in final sell/take-profit signals only
         
         logger.info(f"⏹️ Stopped monitoring {self.state.symbol}: {reason.value}")
+        
+        # 📊 STOP MONITORING SESSION IN DATABASE (AI Learning System)
+        try:
+            from chart_pattern_saver import stop_monitoring_session
+            stop_monitoring_session(
+                session_id=self.state.monitoring_session_id,
+                stop_reason=reason.value,
+                final_roi=self.state.current_roi_pct,
+                max_roi=self.state.max_roi_pct,
+                tp_count=self.state.take_profit_count
+            )
+            logger.info(f"💾 [MONITORING_SESSION] Session {self.state.monitoring_session_id} stopped in database")
+        except Exception as e:
+            # Don't fail monitoring if session save fails
+            logger.error(f"❌ [MONITORING_SESSION] Failed to save session stop: {e}")
         
         # 🔥 PRODUCTION LOGGING: Monitor session stop
         from production_logger import prod_log
