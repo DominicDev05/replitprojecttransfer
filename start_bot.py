@@ -831,8 +831,11 @@ async def main():
                             # 🚀 SUPER AI ENGINE: Unified intelligence system with dual signal types
                             try:
                                 # Prepare comprehensive token data for super AI
+                                # 🔥 FIX (Nov 23, 2025): Added 'address' field for chart pattern analysis
                                 ai_token_data = {
+                                    'address': token_data.get('address', ''),  # CRITICAL: Required for chart pattern fetching
                                     'name': token_data.get('name', 'Unknown'),
+                                    'symbol': token_data.get('symbol', ''),  # Also useful for logging
                                     'market_cap': token_data.get('market_cap', 0),
                                     'liquidity': token_data.get('liquidity', 0),
                                     'social_score': token_data.get('social_score', 50),
@@ -844,7 +847,8 @@ async def main():
                                     'trending_acceleration': token_data.get('trending_acceleration', 1.0),
                                     'risk_score': token_data.get('risk_score', 0),
                                     'trend_direction': token_data.get('trend_direction', 'neutral'),
-                                    'trend_score': token_data.get('trend_score', 0)
+                                    'trend_score': token_data.get('trend_score', 0),
+                                    'current_price': token_data.get('current_price', 0)  # Also useful for chart analysis
                                 }
 
                                 # Analyze token with super AI (use getter to access initialized singleton)
