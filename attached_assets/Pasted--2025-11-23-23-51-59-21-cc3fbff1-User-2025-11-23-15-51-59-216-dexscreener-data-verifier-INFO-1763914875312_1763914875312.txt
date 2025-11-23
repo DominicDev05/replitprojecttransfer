@@ -1,0 +1,102 @@
+
+2025-11-23 23:51:59.21
+cc3fbff1
+User
+2025-11-23 15:51:59,216 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $4,290 for literally me (missing data)
+2025-11-23 23:51:59.21
+cc3fbff1
+User
+2025-11-23 15:51:59,216 - dexscreener_data_verifier - INFO - ✅ Data corrected for literally me using DexScreener
+2025-11-23 23:51:59.21
+cc3fbff1
+User
+2025-11-23 15:51:59,216 - __main__ - INFO - 📈 Analyzing chart trends for literally me
+2025-11-23 23:51:59.21
+cc3fbff1
+User
+2025-11-23 15:51:59,215 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $141,661 for literally me (missing data)
+2025-11-23 23:55:02.98
+cc3fbff1
+User
+2025-11-23 15:55:02,987 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: literally me (dexId: pumpfun-amm)
+2025-11-23 23:55:03.00
+cc3fbff1
+User
+2025-11-23 15:55:03,002 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: literally me - Volume/MC: 1.2x, Liquidity/MC: 0.4%
+2025-11-23 23:55:03.00
+cc3fbff1
+User
+2025-11-23 15:55:03,002 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for literally me - allowing processing
+2025-11-23 23:55:03.00
+cc3fbff1
+User
+2025-11-23 15:55:03,006 - solana_tracker_discovery - INFO - ✅ Added token to batch: literally me - Pipeline will handle security verification
+2025-11-23 23:55:03.00
+cc3fbff1
+User
+2025-11-23 15:55:03,007 - solana_tracker_discovery - INFO - RE-EVAL Token 3: literally me (me) - Age: 10.0h, Market Cap: $106,416, Liquidity: $40,708
+2025-11-24 00:10:49.96
+cc3fbff1
+User
+2025-11-23 16:10:49,961 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: literally me (dexId: pumpfun-amm)
+2025-11-24 00:10:49.96
+cc3fbff1
+User
+2025-11-23 16:10:49,963 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: literally me ($103841 MC)
+2025-11-24 00:10:49.96
+cc3fbff1
+User
+2025-11-23 16:10:49,963 - solana_tracker_discovery - INFO - ✅ Age validated: literally me (617.8 min old)
+2025-11-24 00:10:49.98
+cc3fbff1
+User
+2025-11-23 16:10:49,985 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for literally me - allowing processing
+2025-11-24 00:10:54.73
+cc3fbff1
+User
+2025-11-23 16:10:54,737 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating literally me - retry system candidate
+2025-11-24 00:10:54.73
+cc3fbff1
+User
+2025-11-23 16:10:54,737 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: literally me
+2025-11-24 00:10:54.73
+cc3fbff1
+User
+2025-11-23 16:10:54,739 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for literally me - allowing processing
+2025-11-24 00:10:54.74
+cc3fbff1
+User
+2025-11-23 16:10:54,741 - __main__ - INFO - 🔍 Verifying data with DexScreener for literally me
+2025-11-24 00:10:57.99
+cc3fbff1
+User
+2025-11-23 16:10:57,999 - __main__ - INFO - ✅ FIRST TIME DISCOVERY: literally me - Entry MC $103,841
+2025-11-24 00:10:58.47
+cc3fbff1
+User
+2025-11-23 16:10:58,477 - __main__ - INFO - 📊 Running chart analysis for literally me
+2025-11-24 00:10:58.47
+cc3fbff1
+User
+2025-11-23 16:10:58,479 - social_verification - INFO - 🐦 Analyzing social activity for literally me (me)
+2025-11-24 00:10:58.47
+cc3fbff1
+User
+2025-11-23 16:10:58,479 - __main__ - INFO - 🐦 Running social verification for literally me
+2025-11-24 00:10:58.48
+cc3fbff1
+User
+2025-11-23 16:10:58,480 - social_verification - INFO - 🔍 TweetScout search strategies for literally me: ['literally me', 'me', '$me']
+2025-11-24 00:10:58.48
+cc3fbff1
+User
+2025-11-23 16:10:58,480 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='literally me'
+2025-11-24 00:10:58.78
+cc3fbff1
+User
+2025-11-23 16:10:58,789 - social_verification - WARNING - TweetScout API error 403 for 'literally me' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+
+2025-11-24 00:10:58.79
+cc3fbff1
+User
+2025-11-23 16:10:58,790 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='literally me'

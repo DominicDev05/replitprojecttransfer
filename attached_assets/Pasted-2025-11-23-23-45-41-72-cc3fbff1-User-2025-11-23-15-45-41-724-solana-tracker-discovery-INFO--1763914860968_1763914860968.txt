@@ -1,0 +1,101 @@
+2025-11-23 23:45:41.72
+cc3fbff1
+User
+2025-11-23 15:45:41,724 - solana_tracker_discovery - INFO - ✅ Age validated: literally me (592.7 min old)
+2025-11-23 23:45:41.72
+cc3fbff1
+User
+2025-11-23 15:45:41,724 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: literally me ($117022 MC)
+2025-11-23 23:48:48.22
+cc3fbff1
+User
+2025-11-23 15:48:48,224 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: literally me (dexId: pumpfun-amm)
+2025-11-23 23:48:48.22
+cc3fbff1
+User
+2025-11-23 15:48:48,226 - solana_tracker_discovery - INFO - ✅ Age validated: literally me (595.8 min old)
+2025-11-23 23:48:48.22
+cc3fbff1
+User
+2025-11-23 15:48:48,226 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: literally me ($119014 MC)
+2025-11-23 23:48:48.23
+cc3fbff1
+User
+2025-11-23 15:48:48,231 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for literally me - allowing processing
+2025-11-23 23:48:48.23
+cc3fbff1
+User
+2025-11-23 15:48:48,231 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: literally me - Volume/MC: 1.1x, Liquidity/MC: 0.3%
+2025-11-23 23:48:48.23
+cc3fbff1
+User
+2025-11-23 15:48:48,232 - solana_tracker_discovery - INFO - ✅ Added token to batch: literally me - Pipeline will handle security verification
+2025-11-23 23:48:48.23
+cc3fbff1
+User
+2025-11-23 15:48:48,233 - solana_tracker_discovery - INFO - RE-EVAL Token 2: literally me (me) - Age: 9.9h, Market Cap: $119,014, Liquidity: $39,800
+2025-11-23 23:48:53.54
+cc3fbff1
+User
+2025-11-23 15:48:53,549 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $14,229 for literally me (missing data)
+2025-11-23 23:48:53.54
+cc3fbff1
+User
+2025-11-23 15:48:53,549 - dexscreener_data_verifier - INFO - ✅ Data corrected for literally me using DexScreener
+2025-11-23 23:48:53.55
+cc3fbff1
+User
+2025-11-23 15:48:53,551 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: literally me blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-23 23:51:53.82
+cc3fbff1
+User
+2025-11-23 15:51:53,824 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: literally me (dexId: pumpfun-amm)
+2025-11-23 23:51:53.82
+cc3fbff1
+User
+2025-11-23 15:51:53,826 - solana_tracker_discovery - INFO - ✅ Age validated: literally me (598.9 min old)
+2025-11-23 23:51:53.82
+cc3fbff1
+User
+2025-11-23 15:51:53,826 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: literally me ($117938 MC)
+2025-11-23 23:51:59.07
+cc3fbff1
+User
+2025-11-23 15:51:59,073 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating literally me - retry system candidate
+2025-11-23 23:51:59.07
+cc3fbff1
+User
+2025-11-23 15:51:59,073 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: literally me
+2025-11-23 23:51:59.07
+cc3fbff1
+User
+2025-11-23 15:51:59,075 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for literally me - allowing processing
+2025-11-23 23:51:59.07
+cc3fbff1
+User
+2025-11-23 15:51:59,077 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: literally me passed all deduplication layers
+2025-11-23 23:51:59.07
+cc3fbff1
+User
+2025-11-23 15:51:59,078 - __main__ - INFO - 💾 Saved literally me (AJTxgcUP...) to memory to prevent reprocessing
+2025-11-23 23:51:59.07
+cc3fbff1
+User
+2025-11-23 15:51:59,078 - __main__ - INFO - 🔍 Verifying data with DexScreener for literally me
+
+2025-11-23 23:51:59.21
+cc3fbff1
+User
+2025-11-23 15:51:59,215 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for literally me (missing data)
+2025-11-23 23:51:59.21
+cc3fbff1
+User
+2025-11-23 15:51:59,215 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for literally me: MC=$118,160, Liquidity=$39,670 (Ratio: 3.0x)
+2025-11-23 23:51:59.21
+cc3fbff1
+User
+2025-11-23 15:51:59,215 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $39,615 → $39,670 for literally me (using accurate on-chain data (was $39,615))
+2025-11-23 23:51:59.21
+cc3fbff1
+User
+2025-11-23 15:51:59,216 - __main__ - INFO - ✅ Data corrected by DexScreener for literally me
