@@ -858,6 +858,35 @@ async def main():
                                 logger.info(f"🤖 SUPER AI DECISION: {token_name} → {signal_type_decision} ({final_confidence:.1f}%)")
                                 logger.info(f"   Category: {signal_category}")
                                 logger.info(f"   Reasoning: {ai_reasoning[:150]}...")
+                                
+                                # 🔥 CRITICAL FIX (Nov 22, 2025): Save chart patterns IMMEDIATELY after AI analysis
+                                # This guarantees patterns are saved before ANY other code path (Telegram, queue, etc.)
+                                # Architect recommendation: Decouple persistence from Telegram send to ensure execution
+                                if signal_type_decision in ["BUY", "LEARNING"]:
+                                    try:
+                                        logger.info(f"💾 [PERSISTENCE] Attempting to save chart patterns for {token_name}...")
+                                        logger.info(f"💾 [PERSISTENCE] Chart data available: {super_ai_result.get('chart_pattern_analysis') is not None}")
+                                        
+                                        # Import here to avoid circular dependencies
+                                        from unified_sender import _record_signal_to_database
+                                        
+                                        # Save signal + chart patterns BEFORE any queue/telegram operations
+                                        # This is the ONLY place patterns should be saved to avoid duplicates
+                                        persistence_success = _record_signal_to_database(
+                                            token_data=token_data,
+                                            signal_type=signal_type_decision,  # 🔥 FIX: Use decision (BUY/LEARNING), not category
+                                            monitoring_session_id=None,  # Not monitoring yet
+                                            super_ai_result=super_ai_result,  # Contains chart_pattern_analysis
+                                            monitoring_active=False  # Monitoring starts later
+                                        )
+                                        
+                                        if persistence_success:
+                                            logger.info(f"✅ [PERSISTENCE] Entry chart pattern saved to database for {token_name}")
+                                        else:
+                                            logger.error(f"❌ [PERSISTENCE] Failed to save entry chart pattern for {token_name}")
+                                    except Exception as persist_error:
+                                        # Log error but don't block signal - patterns are nice-to-have, signal is critical
+                                        logger.error(f"❌ [PERSISTENCE] Exception saving chart patterns for {token_name}: {persist_error}", exc_info=True)
 
                                 # Track AI analysis statistics
                                 berlin_scheduler.log_ai_analyzed(signal_category)
