@@ -440,7 +440,8 @@ def save_monitoring_session(
             )
             
             db.session.add(session)
-            db.session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
+            db.session.flush()  # Write to PostgreSQL buffer
+            db.session.commit()  # 🔥 CRITICAL FIX: Commit transaction to persist data!
             
             logger.info(f"✅ [MONITORING_SESSION] Saved session for {token_symbol} ({token_address[:8]}...)")
             logger.info(f"   Session ID: {monitoring_session_id[:16]}...")
