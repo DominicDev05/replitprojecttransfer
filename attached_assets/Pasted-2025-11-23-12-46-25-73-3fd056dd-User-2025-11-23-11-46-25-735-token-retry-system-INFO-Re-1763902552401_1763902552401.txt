@@ -1,0 +1,133 @@
+2025-11-23 12:46:25.73
+3fd056dd
+User
+2025-11-23 11:46:25,735 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for CSGN - allowing processing
+
+2025-11-23 12:46:25.74
+3fd056dd
+User
+2025-11-23 11:46:25,740 - __main__ - INFO - 💾 Saved CSGN (GFV7fphv...) to memory to prevent reprocessing
+2025-11-23 12:46:25.74
+3fd056dd
+User
+2025-11-23 11:46:25,739 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: CSGN passed all deduplication layers
+2025-11-23 12:46:25.74
+3fd056dd
+User
+2025-11-23 11:46:25,741 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $31,132 → $31,542 for CSGN (using accurate on-chain data (was $31,132))
+2025-11-23 12:46:25.74
+3fd056dd
+User
+2025-11-23 11:46:25,740 - __main__ - INFO - 🔍 Verifying data with DexScreener for CSGN
+2025-11-23 12:46:25.74
+3fd056dd
+User
+2025-11-23 11:46:25,741 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $59,887 for CSGN (missing data)
+2025-11-23 12:46:25.74
+3fd056dd
+User
+2025-11-23 11:46:25,741 - __main__ - INFO - ✅ Data corrected by DexScreener for CSGN
+2025-11-23 12:46:25.74
+3fd056dd
+User
+2025-11-23 11:46:25,741 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $14,512 for CSGN (missing data)
+2025-11-23 12:46:25.74
+3fd056dd
+User
+2025-11-23 11:46:25,741 - dexscreener_data_verifier - INFO - ✅ Data corrected for CSGN using DexScreener
+2025-11-23 12:46:25.74
+3fd056dd
+User
+2025-11-23 11:46:25,741 - __main__ - INFO - 📈 Analyzing chart trends for CSGN
+2025-11-23 12:46:25.74
+3fd056dd
+User
+2025-11-23 11:46:25,741 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for CSGN (missing data)
+2025-11-23 12:46:25.74
+3fd056dd
+User
+2025-11-23 11:46:25,745 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: CSGN blocked - Token overextended - likely post-pump blow-off top (signals=4)
+2025-11-23 13:41:54.91
+3fd056dd
+User
+2025-11-23 12:41:54,915 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: CSGN (dexId: pumpfun-amm)
+2025-11-23 13:41:54.91
+3fd056dd
+User
+2025-11-23 12:41:54,917 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: CSGN ($100351 MC)
+2025-11-23 13:41:54.92
+3fd056dd
+User
+2025-11-23 12:41:54,923 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: CSGN - Volume/MC: 1.1x, Liquidity/MC: 0.3%
+2025-11-23 13:41:54.92
+3fd056dd
+User
+2025-11-23 12:41:54,923 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for CSGN - allowing processing
+2025-11-23 13:41:54.92
+3fd056dd
+User
+2025-11-23 12:41:54,924 - solana_tracker_discovery - INFO - ✅ Added token to batch: CSGN - Pipeline will handle security verification
+2025-11-23 13:42:01.85
+3fd056dd
+User
+2025-11-23 12:42:01,855 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: CSGN
+2025-11-23 13:42:01.85
+3fd056dd
+User
+2025-11-23 12:42:01,855 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating CSGN - retry system candidate
+2025-11-23 13:42:01.85
+3fd056dd
+User
+2025-11-23 12:42:01,856 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for CSGN - allowing processing
+2025-11-23 13:42:01.85
+3fd056dd
+User
+2025-11-23 12:42:01,858 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: CSGN passed all deduplication layers
+2025-11-23 13:42:01.85
+3fd056dd
+User
+2025-11-23 12:42:01,859 - __main__ - INFO - 💾 Saved CSGN (GFV7fphv...) to memory to prevent reprocessing
+2025-11-23 13:42:01.85
+3fd056dd
+User
+2025-11-23 12:42:01,859 - __main__ - INFO - 🔍 Verifying data with DexScreener for CSGN
+2025-11-23 13:42:04.48
+3fd056dd
+User
+2025-11-23 12:42:04,487 - utils.discovery_deduplicator - INFO - ✅ Marked token CSGN (GFV7fphv...) as discovered at MC $100,351
+2025-11-23 13:42:04.73
+3fd056dd
+User
+2025-11-23 12:42:04,733 - __main__ - INFO - ✅ FIRST TIME DISCOVERY: CSGN - Entry MC $100,351
+2025-11-23 13:42:05.22
+3fd056dd
+User
+2025-11-23 12:42:05,223 - __main__ - INFO - 📊 Running chart analysis for CSGN
+2025-11-23 13:42:05.22
+3fd056dd
+User
+2025-11-23 12:42:05,225 - __main__ - INFO - 🐦 Running social verification for CSGN
+2025-11-23 13:42:05.22
+3fd056dd
+User
+2025-11-23 12:42:05,225 - social_verification - INFO - 🐦 Analyzing social activity for CSGN (CSGN)
+2025-11-23 13:42:05.22
+3fd056dd
+User
+2025-11-23 12:42:05,226 - social_verification - INFO - 🔍 TweetScout search strategies for CSGN: ['CSGN', '$CSGN']
+2025-11-23 13:42:05.22
+3fd056dd
+User
+2025-11-23 12:42:05,226 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='CSGN'
+2025-11-23 13:42:05.46
+3fd056dd
+User
+2025-11-23 12:42:05,460 - social_verification - WARNING - TweetScout API error 403 for 'CSGN' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-11-23 13:42:05.46
+3fd056dd
+User
+2025-11-23 12:42:05,461 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='CSGN'
+2025-11-23 13:42:05.65
+3fd056dd
+User
+2025-11-23 12:42:05,655 - social_verification - WARNING - TweetScout API error 403 for 'CSGN' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}

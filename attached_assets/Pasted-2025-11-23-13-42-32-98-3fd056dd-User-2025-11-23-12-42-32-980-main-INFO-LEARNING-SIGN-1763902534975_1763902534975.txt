@@ -1,0 +1,93 @@
+2025-11-23 13:42:32.98
+3fd056dd
+User
+2025-11-23 12:42:32,980 - __main__ - INFO - 🎯 LEARNING SIGNAL: CSGN | LEARNING Mode | Confidence: 65.0%
+2025-11-23 13:42:32.98
+3fd056dd
+User
+2025-11-23 12:42:32,979 - __main__ - INFO - 🎯 SIGNAL APPROVED: CSGN | LEARNING | Confidence: 65.0%
+
+2025-11-23 13:42:33.23
+3fd056dd
+User
+2025-11-23 12:42:33,231 - pipeline_metrics_logger - INFO - 📊 AI decision logged: CSGN - CONVICTION_LEARNING (65.0% confidence)
+2025-11-23 13:42:33.24
+3fd056dd
+User
+2025-11-23 12:42:33,242 - historical_memory - INFO - 💾 Stored token profile: CSGN (100351 MC, unknown)
+2025-11-23 13:42:33.24
+3fd056dd
+User
+2025-11-23 12:42:33,242 - __main__ - INFO - 💾 Stored in historical memory: CSGN
+2025-11-23 13:42:33.45
+3fd056dd
+User
+2025-11-23 12:42:33,454 - __main__ - INFO - 📊 Registered for outcome tracking: CSGN
+2025-11-23 13:42:33.45
+3fd056dd
+User
+2025-11-23 12:42:33,453 - outcome_tracker - INFO - 🎯 Registered signal for tracking: CSGN (LEARNING, conviction 6)
+2025-11-23 13:42:33.58
+3fd056dd
+User
+2025-11-23 12:42:33,583 - signal_performance_tracker - INFO - ✅ Signal logged for performance tracking: CSGN
+2025-11-23 13:42:33.58
+3fd056dd
+User
+2025-11-23 12:42:33,584 - __main__ - INFO - ✅ Signal logged for performance tracking: CSGN
+2025-11-23 13:42:33.58
+3fd056dd
+User
+2025-11-23 12:42:33,585 - __main__ - INFO - ✅ Preparing signal: CSGN - CONVICTION_LEARNING (65.0% confidence)
+2025-11-23 13:42:33.58
+3fd056dd
+User
+2025-11-23 12:42:33,588 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=CSGN, signal_type=LEARNING
+2025-11-23 13:42:34.34
+3fd056dd
+User
+{"timestamp": "2025-11-23T12:42:34.346973", "event": "TELEGRAM_SEND", "token_address": "GFV7fphvprMr1PYpYGPJort2QP7JJLEp3J1Buu7Zpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 CSGN ($CSGN)\n📐 GFV7fphvprMr1PYpYGPJort2QP7JJLEp3J1Buu7Zpump\n\n💎 Market Cap: $100K\n🕙 Created: 1 hour ago\n📈 5min Vol: $4K\n💧 Liquidity: $31K\n\n", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 2048, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1763901754, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 CSGN ($CSGN)\n📐 GFV7fphvprMr1PYpYGPJort2QP7JJLEp3J1Buu7Zpump\n\n💎 Market Cap: $100K\n🕙 Created: 1 hour ago\n📈 5min Vol: $4K\n💧 Liquidity: $31K\n\n🧠 AI Analysis: High AI confidence (65.0%) but conviction score 2/15 below 9-point quality threshold. Collecting data to improve conviction model.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 65%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 69, "length": 5, "type": "cashtag"}]}}}
+2025-11-23 13:42:34.63
+3fd056dd
+User
+2025-11-23 12:42:34,636 - bulletproof_dedup - INFO - ✅ GLOBAL TRACKING: CSGN marked as sent
+2025-11-23 13:42:34.63
+3fd056dd
+User
+2025-11-23 12:42:34,639 - bulletproof_dedup - INFO - ✅ CONTENT TRACKING: CSGN content hash marked as sent
+2025-11-23 13:42:34.64
+3fd056dd
+User
+2025-11-23 12:42:34,640 - unified_sender - INFO - ✅ [UnifiedSender] BULLETPROOF tracking: buy for CSGN marked across all processes
+2025-11-23 13:42:34.64
+3fd056dd
+User
+2025-11-23 12:42:34,640 - bulletproof_dedup - INFO - ✅ PROCESS TRACKING: CSGN marked as sent by PID 15
+2025-11-23 13:42:34.65
+3fd056dd
+User
+2025-11-23 12:42:34,653 - offline_resistant_tracker - INFO - 🔒 OFFLINE-SAFE TRACKING: CSGN_1763901754
+2025-11-23 13:42:34.65
+3fd056dd
+User
+2025-11-23 12:42:34,658 - offline_resistant_tracker - INFO - ✅ Persistent log tracking successful for CSGN_1763901754
+2025-11-23 13:42:34.66
+3fd056dd
+User
+2025-11-23 12:42:34,661 - offline_resistant_tracker - INFO - ✅ Atomic temp file tracking successful for CSGN_1763901754
+2025-11-23 13:42:34.67
+3fd056dd
+User
+2025-11-23 12:42:34,673 - offline_resistant_tracker - INFO - ✅ Multiple backup tracking successful for CSGN_1763901754
+2025-11-23 13:42:34.67
+3fd056dd
+User
+2025-11-23 12:42:34,678 - offline_resistant_tracker - INFO - ✅ Immediate sync successful for CSGN_1763901754
+2025-11-23 13:42:35.93
+3fd056dd
+User
+2025-11-23 12:42:35,933 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: CSGN (LEARNING, Score: 6, AI: 65.0%, Category: CONVICTION_LEARNING)
+2025-11-23 13:42:35.93
+3fd056dd
+User
+2025-11-23 12:42:35,933 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for CSGN (LEARNING)

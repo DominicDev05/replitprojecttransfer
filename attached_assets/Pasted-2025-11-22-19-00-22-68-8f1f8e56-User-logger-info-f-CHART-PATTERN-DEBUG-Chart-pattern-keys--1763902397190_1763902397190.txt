@@ -1,0 +1,93 @@
+2025-11-22 19:00:22.68
+8f1f8e56
+User
+logger.info(f"🔍 [CHART PATTERN DEBUG] Chart pattern keys: {list(super_ai_result.get('chart_pattern_analysis', {}).keys())}")
+2025-11-22 23:53:18.00
+b35ddf04
+User
+2025-11-22 22:53:18,005 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-22 23:53:18.00
+b35ddf04
+User
+2025-11-22 22:53:18,005 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: False
+2025-11-22 23:53:18.00
+b35ddf04
+User
+2025-11-22 22:53:18,005 - unified_sender - WARNING - ⚠️ [CHART PATTERN DEBUG] super_ai_result is None! Cannot save chart patterns
+
+2025-11-23 03:36:10.54
+b35ddf04
+User
+2025-11-23 02:36:10,548 - unified_sender - WARNING - ⚠️ [CHART PATTERN DEBUG] super_ai_result is None! Cannot save chart patterns
+2025-11-23 03:36:10.54
+b35ddf04
+User
+2025-11-23 02:36:10,548 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-23 03:36:10.54
+b35ddf04
+User
+2025-11-23 02:36:10,548 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: False
+2025-11-23 03:42:36.07
+b35ddf04
+User
+2025-11-23 02:42:36,071 - unified_sender - WARNING - ⚠️ [CHART PATTERN DEBUG] super_ai_result is None! Cannot save chart patterns
+2025-11-23 03:42:36.07
+b35ddf04
+User
+2025-11-23 02:42:36,071 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: False
+2025-11-23 03:42:36.07
+b35ddf04
+User
+2025-11-23 02:42:36,070 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-23 05:20:55.45
+b35ddf04
+User
+2025-11-23 04:20:55,450 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-23 05:20:55.45
+b35ddf04
+User
+2025-11-23 04:20:55,450 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: False
+2025-11-23 05:20:55.45
+b35ddf04
+User
+2025-11-23 04:20:55,450 - unified_sender - WARNING - ⚠️ [CHART PATTERN DEBUG] super_ai_result is None! Cannot save chart patterns
+2025-11-23 10:10:56.10
+b35ddf04
+User
+2025-11-23 09:10:56,109 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis: True
+2025-11-23 10:11:00.13
+b35ddf04
+User
+2025-11-23 09:11:00,131 - unified_sender - WARNING - ⚠️ [CHART PATTERN DEBUG] super_ai_result is None! Cannot save chart patterns
+2025-11-23 10:11:00.13
+b35ddf04
+User
+2025-11-23 09:11:00,131 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: False
+2025-11-23 10:11:00.13
+b35ddf04
+User
+2025-11-23 09:11:00,131 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-23 13:42:31.96
+3fd056dd
+User
+2025-11-23 12:42:31,969 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-23 13:42:31.96
+3fd056dd
+User
+2025-11-23 12:42:31,969 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis: True
+2025-11-23 13:42:31.96
+3fd056dd
+User
+2025-11-23 12:42:31,969 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True
+2025-11-23 13:42:32.01
+3fd056dd
+User
+logger.info(f"🔍 [CHART PATTERN DEBUG] Chart pattern keys: {list(super_ai_result.get('chart_pattern_analysis', {}).keys())}")
+2025-11-23 13:42:38.40
+3fd056dd
+User
+2025-11-23 12:42:38,400 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-23 13:42:38.40
+3fd056dd
+User
+2025-11-23 12:42:38,400 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: False

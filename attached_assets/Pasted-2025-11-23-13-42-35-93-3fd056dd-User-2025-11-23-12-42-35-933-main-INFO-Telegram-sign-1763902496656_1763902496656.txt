@@ -1,0 +1,112 @@
+2025-11-23 13:42:35.93
+3fd056dd
+User
+2025-11-23 12:42:35,933 - __main__ - INFO - 📤 Telegram signal sent for CSGN
+
+2025-11-23 13:42:36.80
+3fd056dd
+User
+2025-11-23 12:42:36,806 - __main__ - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for CSGN (signal_type=LEARNING)
+2025-11-23 13:42:36.80
+3fd056dd
+User
+2025-11-23 12:42:36,807 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for CSGN...
+2025-11-23 13:42:36.80
+3fd056dd
+User
+2025-11-23 12:42:36,807 - __main__ - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.0001028, MC=$100351.36998609667, symbol=CSGN
+2025-11-23 13:42:37.14
+3fd056dd
+User
+2025-11-23 12:42:37,140 - token_monitoring_manager - INFO - 🆔 Started monitoring session 06bd1604... for CSGN
+2025-11-23 13:42:37.14
+3fd056dd
+User
+2025-11-23 12:42:37,142 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for CSGN: [2.7, 4.5, 7.2]
+2025-11-23 13:42:37.14
+3fd056dd
+User
+2025-11-23 12:42:37,144 - token_monitoring_manager - INFO - 🎯 Started monitoring CSGN with 3 TP levels
+2025-11-23 13:42:37.14
+3fd056dd
+User
+2025-11-23 12:42:37,144 - token_monitoring_manager - INFO - 🔍 Started monitoring CSGN (GFV7fphv...)
+2025-11-23 13:42:37.39
+3fd056dd
+User
+2025-11-23 12:42:37,399 - __main__ - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for CSGN
+2025-11-23 13:42:38.21
+3fd056dd
+User
+2025-11-23 12:42:38,210 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: CSGN, Type: LEARNING, Session: 06bd1604...
+2025-11-23 13:42:38.64
+3fd056dd
+User
+2025-11-23 12:42:38,649 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] CSGN (LEARNING) - Record ID: 554
+2025-11-23 13:42:38.96
+3fd056dd
+User
+2025-11-23 12:42:38,966 - __main__ - INFO - ✅ Processed token: CSGN
+2025-11-23 13:42:39.56
+3fd056dd
+User
+2025-11-23 12:42:39,562 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for CSGN: MC=$100,518, Liquidity=$30,683 (Ratio: 3.3x)
+2025-11-23 13:42:39.56
+3fd056dd
+User
+2025-11-23 12:42:39,562 - token_monitoring_manager - INFO - 🏆 CSGN: NEW ATH - Price: $0.00010050, MC: $100,518
+2025-11-23 13:43:15.45
+3fd056dd
+User
+2025-11-23 12:43:15,453 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for CSGN: MC=$97,528, Liquidity=$30,231 (Ratio: 3.2x)
+2025-11-23 13:43:52.81
+3fd056dd
+User
+2025-11-23 12:43:52,810 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for CSGN: MC=$93,575, Liquidity=$29,610 (Ratio: 3.2x)
+2025-11-23 13:43:53.46
+3fd056dd
+User
+2025-11-23 12:43:53,468 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for CSGN - skipping moonshot data save
+2025-11-23 13:44:34.55
+3fd056dd
+User
+2025-11-23 12:44:34,550 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for CSGN: MC=$86,264, Liquidity=$28,442 (Ratio: 3.0x)
+2025-11-23 13:44:34.55
+3fd056dd
+User
+2025-11-23 12:44:34,550 - token_monitoring_manager - INFO - 💰 CSGN: -14.0% ROI ($0.00008626) | MC: $86,264
+2025-11-23 13:45:05.61
+3fd056dd
+User
+2025-11-23 12:45:05,613 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for CSGN: MC=$83,751, Liquidity=$28,027 (Ratio: 3.0x)
+2025-11-23 13:45:05.61
+3fd056dd
+User
+2025-11-23 12:45:05,613 - token_monitoring_manager - INFO - 💰 CSGN: -16.5% ROI ($0.00008375) | MC: $83,751
+2025-11-23 13:45:06.28
+3fd056dd
+User
+2025-11-23 12:45:06,284 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for CSGN - skipping moonshot data save
+2025-11-23 13:45:37.33
+3fd056dd
+User
+2025-11-23 12:45:37,330 - token_monitoring_manager - INFO - 💰 CSGN: -16.0% ROI ($0.00008432) | MC: $84,323
+2025-11-23 13:45:37.33
+3fd056dd
+User
+2025-11-23 12:45:37,330 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for CSGN: MC=$84,323, Liquidity=$28,124 (Ratio: 3.0x)
+2025-11-23 13:46:08.36
+3fd056dd
+User
+2025-11-23 12:46:08,361 - token_monitoring_manager - INFO - 💰 CSGN: -20.9% ROI ($0.00007935) | MC: $79,357
+2025-11-23 13:46:08.36
+3fd056dd
+User
+2025-11-23 12:46:08,361 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for CSGN: MC=$79,357, Liquidity=$27,281 (Ratio: 2.9x)
+2025-11-23 13:46:09.03
+3fd056dd
+User
+2025-11-23 12:46:09,039 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for CSGN - skipping moonshot data save
+2025-11-23 13:46:24.99
+3fd056dd
+User
