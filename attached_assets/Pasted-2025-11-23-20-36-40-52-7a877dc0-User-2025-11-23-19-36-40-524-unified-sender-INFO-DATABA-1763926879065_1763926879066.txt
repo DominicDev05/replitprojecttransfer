@@ -1,0 +1,88 @@
+2025-11-23 20:36:40.52
+7a877dc0
+User
+2025-11-23 19:36:40,524 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: Fartmas, Type: LEARNING, Session: 99a9847b...
+2025-11-23 20:36:41.00
+7a877dc0
+User
+2025-11-23 19:36:41,008 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] Fartmas (LEARNING) - Record ID: 566
+2025-11-23 20:36:41.33
+7a877dc0
+User
+2025-11-23 19:36:41,331 - __main__ - INFO - ✅ Processed token: Fartmas
+2025-11-23 20:36:46.27
+7a877dc0
+User
+2025-11-23 19:36:46,274 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for Fartmas - skipping moonshot data save
+2025-11-23 20:37:57.65
+7a877dc0
+User
+2025-11-23 19:37:57,658 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Fartmas: MC=$156,767, Liquidity=$39,420 (Ratio: 4.0x)
+2025-11-23 20:37:57.65
+7a877dc0
+User
+2025-11-23 19:37:57,658 - token_monitoring_manager - INFO - 🏆 Fartmas: NEW ATH - Price: $0.00015860, MC: $156,767
+2025-11-23 20:37:58.46
+7a877dc0
+User
+2025-11-23 19:37:58,465 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for Fartmas - skipping moonshot data save
+2025-11-23 20:38:39.46
+7a877dc0
+User
+2025-11-23 19:38:39,460 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Fartmas: MC=$169,701, Liquidity=$40,997 (Ratio: 4.1x)
+2025-11-23 20:38:39.46
+7a877dc0
+User
+2025-11-23 19:38:39,460 - token_monitoring_manager - INFO - 🏆 Fartmas: NEW ATH - Price: $0.00017170, MC: $169,701
+2025-11-23 20:39:24.48
+7a877dc0
+User
+2025-11-23 19:39:24,483 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Fartmas: MC=$162,724, Liquidity=$40,155 (Ratio: 4.1x)
+2025-11-23 20:39:25.21
+7a877dc0
+User
+2025-11-23 19:39:25,219 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for Fartmas - skipping moonshot data save
+2025-11-23 20:39:45.80
+7a877dc0
+User
+2025-11-23 19:39:45,806 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Fartmas (dexId: pumpfun-amm)
+2025-11-23 20:39:45.80
+7a877dc0
+User
+2025-11-23 19:39:45,808 - solana_tracker_discovery - INFO - ✅ Age validated: Fartmas (81.9 min old)
+2025-11-23 20:39:45.80
+7a877dc0
+User
+2025-11-23 19:39:45,808 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Fartmas ($158322 MC)
+2025-11-23 20:39:45.82
+7a877dc0
+User
+2025-11-23 19:39:45,821 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Fartmas - allowing processing
+2025-11-23 20:39:45.82
+7a877dc0
+User
+2025-11-23 19:39:45,822 - solana_tracker_discovery - INFO - ✅ Added token to batch: Fartmas - Pipeline will handle security verification
+2025-11-23 20:39:45.82
+7a877dc0
+User
+2025-11-23 19:39:45,821 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Fartmas - MC=$158,322, Vol/MC: 2.7x, Age: 81.9m - EXACTLY THE B2F WINDOW!
+2025-11-23 20:39:45.82
+7a877dc0
+User
+2025-11-23 19:39:45,822 - solana_tracker_discovery - INFO - RE-EVAL Token 1: Fartmas (Fartmas) - Age: 1.4h, Market Cap: $158,322, Liquidity: $39,631
+2025-11-23 20:39:46.53
+7a877dc0
+User
+2025-11-23 19:39:46,530 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Fartmas
+2025-11-23 20:39:46.53
+7a877dc0
+User
+2025-11-23 19:39:46,530 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Fartmas - retry system candidate
+2025-11-23 20:39:46.53
+7a877dc0
+User
+2025-11-23 19:39:46,533 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: Fartmas buy sent 190.4s ago (TTL: 86400s)
+2025-11-23 20:40:14.64
+7a877dc0
+User
+2025-11-23 19:40:14,640 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Fartmas: MC=$153,959, Liquidity=$39,073 (Ratio: 3.9x)

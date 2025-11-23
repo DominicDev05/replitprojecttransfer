@@ -1,0 +1,88 @@
+2025-11-23 20:36:36.16
+7a877dc0
+User
+2025-11-23 19:36:36,165 - offline_resistant_tracker - INFO - ✅ Immediate sync successful for Fartmas_1763926596
+2025-11-23 20:36:37.57
+7a877dc0
+User
+2025-11-23 19:36:37,579 - __main__ - INFO - 📤 Telegram signal sent for Fartmas
+2025-11-23 20:36:37.57
+7a877dc0
+User
+2025-11-23 19:36:37,578 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for Fartmas (LEARNING)
+2025-11-23 20:36:37.57
+7a877dc0
+User
+2025-11-23 19:36:37,579 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: Fartmas (LEARNING, Score: 5, AI: 55.0%, Category: DATA_COLLECTION)
+2025-11-23 20:36:38.61
+7a877dc0
+User
+2025-11-23 19:36:38,613 - __main__ - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for Fartmas (signal_type=LEARNING)
+2025-11-23 20:36:38.61
+7a877dc0
+User
+2025-11-23 19:36:38,614 - __main__ - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.0001541, MC=$156341.16244772504, symbol=Fartmas
+2025-11-23 20:36:38.61
+7a877dc0
+User
+2025-11-23 19:36:38,614 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Fartmas...
+2025-11-23 20:36:38.92
+7a877dc0
+User
+2025-11-23 19:36:38,926 - token_monitoring_manager - INFO - 🆔 Started monitoring session 99a9847b... for Fartmas
+2025-11-23 20:36:38.92
+7a877dc0
+User
+2025-11-23 19:36:38,926 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for Fartmas: [2.7, 4.5, 7.2]
+2025-11-23 20:36:38.92
+7a877dc0
+User
+2025-11-23 19:36:38,928 - token_monitoring_manager - INFO - 🔍 Started monitoring Fartmas (tdZ2FcWd...)
+2025-11-23 20:36:39.25
+7a877dc0
+User
+2025-11-23 19:36:39,251 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for Fartmas (tdZ2FcWd...)
+2025-11-23 20:36:39.33
+7a877dc0
+User
+2025-11-23 19:36:39,332 - token_monitoring_manager - INFO - 🎯 Started monitoring Fartmas with 3 TP levels
+2025-11-23 20:36:39.33
+7a877dc0
+User
+2025-11-23 19:36:39,332 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 99a9847b... saved to database for Fartmas
+2025-11-23 20:36:39.57
+7a877dc0
+User
+2025-11-23 19:36:39,574 - __main__ - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for Fartmas
+2025-11-23 20:36:40.52
+7a877dc0
+User
+2025-11-23 19:36:40,523 - __main__ - INFO - 💾 [DATABASE] Token: Fartmas (tdZ2FcWdpUte...)
+2025-11-23 20:36:40.52
+7a877dc0
+User
+2025-11-23 19:36:40,524 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: Fartmas, Type: LEARNING, Session: 99a9847b...
+2025-11-23 20:36:41.00
+7a877dc0
+User
+2025-11-23 19:36:41,008 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] Fartmas (LEARNING) - Record ID: 566
+2025-11-23 20:36:41.33
+7a877dc0
+User
+2025-11-23 19:36:41,331 - __main__ - INFO - ✅ Processed token: Fartmas
+2025-11-23 20:36:46.27
+7a877dc0
+User
+2025-11-23 19:36:46,274 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for Fartmas - skipping moonshot data save
+2025-11-23 20:37:57.65
+7a877dc0
+User
+2025-11-23 19:37:57,658 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Fartmas: MC=$156,767, Liquidity=$39,420 (Ratio: 4.0x)
+2025-11-23 20:37:57.65
+7a877dc0
+User
+2025-11-23 19:37:57,658 - token_monitoring_manager - INFO - 🏆 Fartmas: NEW ATH - Price: $0.00015860, MC: $156,767
+2025-11-23 20:37:58.46
+7a877dc0
+User
+2025-11-23 19:37:58,465 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for Fartmas - skipping moonshot data save
