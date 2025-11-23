@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""
+Chart Pattern Database Persistence
+===================================
+Helper functions to save entry and exit chart patterns to the database for AI learning.
+
+This module bridges the gap between chart analysis and database persistence,
+ensuring the AI can learn from historical chart patterns.
+"""
+
+import logging
+from datetime import datetime
+from typing import Dict, Any, Optional
+from app import app, db
+from models import EntryChartPatterns, ExitChartPatterns
+
+logger = logging.getLogger(__name__)
+
+
+def save_entry_chart_pattern(
+    token_address: str,
+    token_symbol: str,
+    signal_type: str,
+    chart_data: Dict[str, Any],
+    signal_timestamp: Optional[datetime] = None
+) -> bool:
+    """
+    Save entry chart pattern to database for AI learning.
+    
+    Args:
+        token_address: Token contract address
+        token_symbol: Token symbol
+        signal_type: Signal type (BUY, LEARNING, SNIPER)
+        chart_data: Dictionary containing chart analysis results with keys:
+            - candlestick_pattern: Pattern name (doji, hammer, etc.)
+            - candlestick_confidence: Confidence 0-1
+            - chart_formation: Formation name (head_shoulders, triangle, etc.)
+            - formation_signal: bullish, bearish, neutral
+            - formation_confidence: Confidence 0-1
+            - rsi: RSI value
+            - rsi_signal: overbought, oversold, neutral
+            - trend_direction: bullish, bearish, neutral
+            - trend_strength: Strength 0-1
+            - support_level: Support price level
+            - resistance_level: Resistance price level
+            - entry_position: at_support, at_resistance, mid_range
+            - distance_from_support_pct: % distance from support
+            - distance_from_resistance_pct: % distance from resistance
+            - fibonacci_retracement: Fibonacci level (0.236, 0.382, etc.)
+            - at_fibonacci_level: Boolean
+            - volume_trend: increasing, decreasing, stable
+            - volume_breakout: Boolean
+            - entry_quality: GOOD, FAIR, POOR
+            - overextended_signals: Count of overextension warnings
+        signal_timestamp: When the signal was generated (defaults to now)
+    
+    Returns:
+        bool: True if saved successfully, False otherwise
+    """
+    try:
+        with app.app_context():
+            # Create entry chart pattern record
+            pattern = EntryChartPatterns(
+                token_address=token_address,
+                token_symbol=token_symbol,
+                signal_timestamp=signal_timestamp or datetime.utcnow(),
+                signal_type=signal_type,
+                
+                # Candlestick patterns
+                candlestick_pattern=chart_data.get('candlestick_pattern'),
+                candlestick_confidence=chart_data.get('candlestick_confidence'),
+                
+                # Chart formations
+                chart_formation=chart_data.get('chart_formation'),
+                formation_signal=chart_data.get('formation_signal'),
+                formation_confidence=chart_data.get('formation_confidence'),
+                
+                # Technical indicators
+                rsi=chart_data.get('rsi'),
+                rsi_signal=chart_data.get('rsi_signal'),
+                trend_direction=chart_data.get('trend_direction'),
+                trend_strength=chart_data.get('trend_strength'),
+                
+                # Support/Resistance
+                support_level=chart_data.get('support_level'),
+                resistance_level=chart_data.get('resistance_level'),
+                entry_position=chart_data.get('entry_position'),
+                distance_from_support_pct=chart_data.get('distance_from_support_pct'),
+                distance_from_resistance_pct=chart_data.get('distance_from_resistance_pct'),
+                
+                # Fibonacci
+                fibonacci_retracement=chart_data.get('fibonacci_retracement'),
+                at_fibonacci_level=chart_data.get('at_fibonacci_level'),
+                
+                # Volume
+                volume_trend=chart_data.get('volume_trend'),
+                volume_breakout=chart_data.get('volume_breakout'),
+                
+                # Entry quality
+                entry_quality=chart_data.get('entry_quality'),
+                overextended_signals=chart_data.get('overextended_signals', 0)
+            )
+            
+            db.session.add(pattern)
+            db.session.commit()
+            
+            logger.info(f"✅ [ENTRY_CHART_PATTERN] Saved for {token_symbol} ({token_address[:8]}...)")
+            logger.info(f"   Pattern: {chart_data.get('candlestick_pattern')} | Formation: {chart_data.get('chart_formation')}")
+            logger.info(f"   RSI: {chart_data.get('rsi')} | Trend: {chart_data.get('trend_direction')}")
+            
+            return True
+            
+    except Exception as e:
+        logger.error(f"❌ [ENTRY_CHART_PATTERN] Failed to save for {token_symbol}: {e}")
+        if app.app_context:
+            try:
+                db.session.rollback()
+            except:
+                pass
+        return False
+
+
+def save_exit_chart_pattern(
+    token_address: str,
+    token_symbol: str,
+    exit_type: str,
+    roi_at_exit: float,
+    chart_data: Dict[str, Any],
+    exit_timestamp: Optional[datetime] = None
+) -> bool:
+    """
+    Save exit chart pattern to database for AI learning.
+    
+    Args:
+        token_address: Token contract address
+        token_symbol: Token symbol
+        exit_type: Exit type (TAKE_PROFIT, SELL, AI_PARTIAL, AI_FULL)
+        roi_at_exit: ROI percentage at exit
+        chart_data: Dictionary containing chart analysis results with keys:
+            - candlestick_pattern: Pattern at exit
+            - chart_formation: Formation at exit
+            - trend_direction: Trend at exit
+            - trend_structure: Trend structure (uptrend, downtrend, etc.)
+            - reversal_risk: High, Medium, Low
+            - momentum_direction: bullish, bearish, neutral
+            - momentum_strength: 0-1
+            - rsi: RSI value
+            - support_level: Support price
+            - resistance_level: Resistance price
+            - is_at_support_in_uptrend: Boolean
+            - nearest_support_price: Nearest support
+            - nearest_resistance_price: Nearest resistance
+            - dump_severity: None, MINOR, MODERATE, SEVERE
+            - recovery_potential: High, Medium, Low
+            - market_state: bullish_pump, bearish_dump, sideways, volatile
+            - action_recommendation: HOLD, EXIT, TAKE_PROFIT
+            - hold_boost_applied: Boolean
+            - market_cap_at_exit: Market cap at exit
+            - liquidity_at_exit: Liquidity at exit
+            - volume_24h_at_exit: 24h volume at exit
+        exit_timestamp: When the exit happened (defaults to now)
+    
+    Returns:
+        bool: True if saved successfully, False otherwise
+    """
+    try:
+        with app.app_context():
+            # Create exit chart pattern record
+            pattern = ExitChartPatterns(
+                token_address=token_address,
+                token_symbol=token_symbol,
+                exit_timestamp=exit_timestamp or datetime.utcnow(),
+                exit_type=exit_type,
+                roi_at_exit=roi_at_exit,
+                
+                # Chart patterns
+                candlestick_pattern=chart_data.get('candlestick_pattern'),
+                chart_formation=chart_data.get('chart_formation'),
+                
+                # Trend analysis
+                trend_direction=chart_data.get('trend_direction'),
+                trend_structure=chart_data.get('trend_structure'),
+                reversal_risk=chart_data.get('reversal_risk'),
+                
+                # Momentum
+                momentum_direction=chart_data.get('momentum_direction'),
+                momentum_strength=chart_data.get('momentum_strength'),
+                
+                # Technical indicators
+                rsi=chart_data.get('rsi'),
+                
+                # Support/Resistance
+                support_level=chart_data.get('support_level'),
+                resistance_level=chart_data.get('resistance_level'),
+                is_at_support_in_uptrend=chart_data.get('is_at_support_in_uptrend', False),
+                nearest_support_price=chart_data.get('nearest_support_price'),
+                nearest_resistance_price=chart_data.get('nearest_resistance_price'),
+                
+                # Market state
+                dump_severity=chart_data.get('dump_severity'),
+                recovery_potential=chart_data.get('recovery_potential'),
+                market_state=chart_data.get('market_state'),
+                
+                # AI decision
+                action_recommendation=chart_data.get('action_recommendation'),
+                hold_boost_applied=chart_data.get('hold_boost_applied', False),
+                
+                # Context
+                market_cap_at_exit=chart_data.get('market_cap_at_exit'),
+                liquidity_at_exit=chart_data.get('liquidity_at_exit'),
+                volume_24h_at_exit=chart_data.get('volume_24h_at_exit')
+            )
+            
+            db.session.add(pattern)
+            db.session.commit()
+            
+            logger.info(f"✅ [EXIT_CHART_PATTERN] Saved for {token_symbol} ({token_address[:8]}...)")
+            logger.info(f"   Exit Type: {exit_type} | ROI: {roi_at_exit:.1f}%")
+            logger.info(f"   Pattern: {chart_data.get('candlestick_pattern')} | Trend: {chart_data.get('trend_direction')}")
+            logger.info(f"   Action: {chart_data.get('action_recommendation')} | Reversal Risk: {chart_data.get('reversal_risk')}")
+            
+            return True
+            
+    except Exception as e:
+        logger.error(f"❌ [EXIT_CHART_PATTERN] Failed to save for {token_symbol}: {e}")
+        if app.app_context:
+            try:
+                db.session.rollback()
+            except:
+                pass
+        return False
+
+
+def update_entry_pattern_outcome(
+    token_address: str,
+    final_roi: float,
+    max_roi: float,
+    was_profitable: bool,
+    hit_target: bool,
+    was_rug: bool
+) -> bool:
+    """
+    Update entry chart pattern with final outcome for AI learning.
+    
+    Args:
+        token_address: Token contract address
+        final_roi: Final ROI achieved
+        max_roi: Maximum ROI hit
+        was_profitable: True if ROI > 0%
+        hit_target: True if ROI > 100%
+        was_rug: True if ROI < -50%
+    
+    Returns:
+        bool: True if updated successfully, False otherwise
+    """
+    try:
+        with app.app_context():
+            # Find the entry pattern record
+            pattern = EntryChartPatterns.query.filter_by(
+                token_address=token_address
+            ).order_by(EntryChartPatterns.signal_timestamp.desc()).first()
+            
+            if not pattern:
+                logger.warning(f"⚠️ [ENTRY_PATTERN_UPDATE] No entry pattern found for {token_address[:8]}...")
+                return False
+            
+            # Update outcome fields
+            pattern.final_roi = final_roi
+            pattern.max_roi = max_roi
+            pattern.was_profitable = was_profitable
+            pattern.hit_target = hit_target
+            pattern.was_rug = was_rug
+            pattern.pattern_led_to_success = was_profitable and not was_rug
+            
+            db.session.commit()
+            
+            logger.info(f"✅ [ENTRY_PATTERN_UPDATE] Updated outcomes for {token_address[:8]}...")
+            logger.info(f"   Final ROI: {final_roi:.1f}% | Max: {max_roi:.1f}% | Success: {pattern.pattern_led_to_success}")
+            
+            return True
+            
+    except Exception as e:
+        logger.error(f"❌ [ENTRY_PATTERN_UPDATE] Failed to update for {token_address[:8]}...: {e}")
+        if app.app_context:
+            try:
+                db.session.rollback()
+            except:
+                pass
+        return False
+
+
+def update_exit_pattern_outcome(
+    token_address: str,
+    exit_timestamp: datetime,
+    roi_1h_after: Optional[float] = None,
+    roi_4h_after: Optional[float] = None,
+    roi_24h_after: Optional[float] = None,
+    price_1h_after: Optional[float] = None,
+    price_4h_after: Optional[float] = None,
+    price_24h_after: Optional[float] = None,
+    was_premature_exit: bool = False,
+    missed_upside_pct: float = 0.0,
+    exit_quality_score: float = 0.0,
+    pattern_predicted_correctly: bool = False
+) -> bool:
+    """
+    Update exit chart pattern with post-exit outcomes for AI learning.
+    
+    Args:
+        token_address: Token contract address
+        exit_timestamp: When the exit happened
+        roi_1h_after: ROI 1h after exit
+        roi_4h_after: ROI 4h after exit
+        roi_24h_after: ROI 24h after exit
+        price_1h_after: Price 1h after exit
+        price_4h_after: Price 4h after exit
+        price_24h_after: Price 24h after exit
+        was_premature_exit: True if token pumped >20% after exit
+        missed_upside_pct: % upside missed by exiting
+        exit_quality_score: Quality score 0-1
+        pattern_predicted_correctly: True if AI's prediction was correct
+    
+    Returns:
+        bool: True if updated successfully, False otherwise
+    """
+    try:
+        with app.app_context():
+            # Find the exit pattern record
+            pattern = ExitChartPatterns.query.filter_by(
+                token_address=token_address,
+                exit_timestamp=exit_timestamp
+            ).first()
+            
+            if not pattern:
+                logger.warning(f"⚠️ [EXIT_PATTERN_UPDATE] No exit pattern found for {token_address[:8]}...")
+                return False
+            
+            # Update post-exit outcome fields
+            pattern.roi_1h_after_exit = roi_1h_after
+            pattern.roi_4h_after_exit = roi_4h_after
+            pattern.roi_24h_after_exit = roi_24h_after
+            pattern.price_1h_after_exit = price_1h_after
+            pattern.price_4h_after_exit = price_4h_after
+            pattern.price_24h_after_exit = price_24h_after
+            pattern.was_premature_exit = was_premature_exit
+            pattern.missed_upside_pct = missed_upside_pct
+            pattern.exit_quality_score = exit_quality_score
+            pattern.pattern_predicted_correctly = pattern_predicted_correctly
+            
+            db.session.commit()
+            
+            logger.info(f"✅ [EXIT_PATTERN_UPDATE] Updated post-exit outcomes for {token_address[:8]}...")
+            logger.info(f"   ROI 1h after: {roi_1h_after:.1f}% | Premature: {was_premature_exit}")
+            logger.info(f"   Quality Score: {exit_quality_score:.2f} | Prediction Correct: {pattern_predicted_correctly}")
+            
+            return True
+            
+    except Exception as e:
+        logger.error(f"❌ [EXIT_PATTERN_UPDATE] Failed to update for {token_address[:8]}...: {e}")
+        if app.app_context:
+            try:
+                db.session.rollback()
+            except:
+                pass
+        return False

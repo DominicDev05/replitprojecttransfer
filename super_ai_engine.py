@@ -442,6 +442,51 @@ class SuperAIEngine:
             else:
                 logger.warning(f"❌ [THRESHOLD CHECK] Confidence {final_confidence:.1f}% < 50% → Signal REJECTED")
             
+            # 📊 SAVE ENTRY CHART PATTERNS TO DATABASE (AI Learning System)
+            # Save chart patterns for BUY and LEARNING signals to build pattern database
+            if signal_type in ["BUY", "LEARNING"] and chart_patterns:
+                try:
+                    from chart_pattern_saver import save_entry_chart_pattern
+                    
+                    # Extract token info
+                    token_address = token_data.get('address', '')
+                    token_symbol = token_data.get('symbol', '')
+                    
+                    # Build chart data dictionary matching database schema
+                    chart_data = {
+                        'candlestick_pattern': chart_patterns.get('primary_pattern', 'none'),
+                        'candlestick_confidence': chart_patterns.get('confidence', 0.5),
+                        'chart_formation': chart_patterns.get('formation', 'unknown'),
+                        'formation_signal': chart_patterns.get('primary_signal', 'neutral'),
+                        'formation_confidence': chart_patterns.get('confidence', 0.5),
+                        'rsi': chart_patterns.get('rsi'),
+                        'rsi_signal': chart_patterns.get('rsi_signal', 'neutral'),
+                        'trend_direction': chart_patterns.get('trend_direction', 'neutral'),
+                        'trend_strength': chart_patterns.get('trend_strength', 0.5),
+                        'support_level': chart_patterns.get('support_level'),
+                        'resistance_level': chart_patterns.get('resistance_level'),
+                        'entry_position': chart_patterns.get('entry_position', 'mid_range'),
+                        'distance_from_support_pct': chart_patterns.get('distance_from_support_pct'),
+                        'distance_from_resistance_pct': chart_patterns.get('distance_from_resistance_pct'),
+                        'volume_trend': chart_patterns.get('volume_trend', 'stable'),
+                        'volume_breakout': chart_patterns.get('volume_breakout', False),
+                        'entry_quality': chart_patterns.get('entry_quality', 'FAIR'),
+                        'overextended_signals': chart_patterns.get('overextended_signals', 0)
+                    }
+                    
+                    # Save to database
+                    save_entry_chart_pattern(
+                        token_address=token_address,
+                        token_symbol=token_symbol,
+                        signal_type=signal_type,
+                        chart_data=chart_data
+                    )
+                    logger.info(f"✅ [ENTRY_CHART_PATTERN] Saved chart pattern data for {token_symbol} to entry_chart_patterns table")
+                    
+                except Exception as e:
+                    # Don't fail the signal if chart pattern saving fails
+                    logger.error(f"❌ [ENTRY_CHART_PATTERN] Failed to save chart patterns: {e}")
+            
             return result
             
         except Exception as e:
