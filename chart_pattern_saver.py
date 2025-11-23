@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """
-Chart Pattern Database Persistence
-===================================
-Helper functions to save entry and exit chart patterns to the database for AI learning.
+Chart Pattern & Monitoring Session Database Persistence
+========================================================
+Helper functions to save entry/exit chart patterns and monitoring sessions 
+to the database for AI learning.
 
 This module bridges the gap between chart analysis and database persistence,
-ensuring the AI can learn from historical chart patterns.
+ensuring the AI can learn from historical chart patterns and monitoring sessions.
 """
 
 import logging
 from datetime import datetime
 from typing import Dict, Any, Optional
 from app import app, db
-from models import EntryChartPatterns, ExitChartPatterns
+from models import EntryChartPatterns, ExitChartPatterns, MonitoringSession
 
 logger = logging.getLogger(__name__)
 
@@ -357,6 +358,224 @@ def update_exit_pattern_outcome(
             
     except Exception as e:
         logger.error(f"❌ [EXIT_PATTERN_UPDATE] Failed to update for {token_address[:8]}...: {e}")
+        if app.app_context:
+            try:
+                db.session.rollback()
+            except:
+                pass
+        return False
+
+
+def save_monitoring_session(
+    monitoring_session_id: str,
+    token_address: str,
+    token_name: str,
+    token_symbol: str,
+    entry_price: float,
+    entry_market_cap: float,
+    entry_liquidity: float,
+    signal_type: str,
+    conviction_score: int,
+    ai_confidence: float,
+    tp1_target: Optional[float] = None,
+    tp2_target: Optional[float] = None,
+    tp3_target: Optional[float] = None
+) -> bool:
+    """
+    Save monitoring session to database when monitoring starts.
+    
+    Args:
+        monitoring_session_id: Unique session ID (UUID)
+        token_address: Token contract address
+        token_name: Token name
+        token_symbol: Token symbol
+        entry_price: Entry price
+        entry_market_cap: Market cap at entry
+        entry_liquidity: Liquidity at entry
+        signal_type: Signal type (BUY, LEARNING, SNIPER)
+        conviction_score: Conviction score 0-15
+        ai_confidence: AI confidence 0-100
+        tp1_target: First take-profit target price
+        tp2_target: Second take-profit target price
+        tp3_target: Third take-profit target price
+    
+    Returns:
+        bool: True if saved successfully, False otherwise
+    """
+    try:
+        with app.app_context():
+            # Check if session already exists (prevent duplicates)
+            existing = MonitoringSession.query.filter_by(
+                monitoring_session_id=monitoring_session_id
+            ).first()
+            
+            if existing:
+                logger.warning(f"⚠️ [MONITORING_SESSION] Session {monitoring_session_id[:8]}... already exists for {token_symbol}")
+                return False
+            
+            # Create monitoring session record
+            session = MonitoringSession(
+                monitoring_session_id=monitoring_session_id,
+                token_address=token_address,
+                token_name=token_name,
+                token_symbol=token_symbol,
+                entry_price=entry_price,
+                entry_market_cap=entry_market_cap,
+                entry_liquidity=entry_liquidity,
+                entry_timestamp=datetime.utcnow(),
+                signal_type=signal_type,
+                conviction_score=conviction_score,
+                ai_confidence=ai_confidence,
+                monitoring_active=True,
+                tp_count=0,
+                tp1_target=tp1_target,
+                tp2_target=tp2_target,
+                tp3_target=tp3_target,
+                all_time_high_price=entry_price,
+                all_time_high_roi=0.0,
+                all_time_high_timestamp=datetime.utcnow(),
+                last_heartbeat_at=datetime.utcnow()
+            )
+            
+            db.session.add(session)
+            db.session.commit()
+            
+            logger.info(f"✅ [MONITORING_SESSION] Saved session for {token_symbol} ({token_address[:8]}...)")
+            logger.info(f"   Session ID: {monitoring_session_id[:16]}...")
+            logger.info(f"   Entry: ${entry_price:.8f} | MC: ${entry_market_cap:,.0f} | Signal: {signal_type}")
+            
+            return True
+            
+    except Exception as e:
+        logger.error(f"❌ [MONITORING_SESSION] Failed to save session for {token_symbol}: {e}")
+        if app.app_context:
+            try:
+                db.session.rollback()
+            except:
+                pass
+        return False
+
+
+def update_monitoring_session_heartbeat(monitoring_session_id: str) -> bool:
+    """
+    Update monitoring session heartbeat timestamp for zombie detection.
+    
+    Args:
+        monitoring_session_id: Session ID to update
+    
+    Returns:
+        bool: True if updated successfully, False otherwise
+    """
+    try:
+        with app.app_context():
+            session = MonitoringSession.query.filter_by(
+                monitoring_session_id=monitoring_session_id
+            ).first()
+            
+            if not session:
+                return False
+            
+            session.last_heartbeat_at = datetime.utcnow()
+            db.session.commit()
+            
+            return True
+            
+    except Exception as e:
+        logger.error(f"❌ [MONITORING_HEARTBEAT] Failed to update heartbeat: {e}")
+        if app.app_context:
+            try:
+                db.session.rollback()
+            except:
+                pass
+        return False
+
+
+def stop_monitoring_session(
+    monitoring_session_id: str,
+    stop_reason: str,
+    final_roi: float,
+    tp_count: int
+) -> bool:
+    """
+    Mark monitoring session as stopped with final metrics.
+    
+    Args:
+        monitoring_session_id: Session ID to stop
+        stop_reason: Reason for stopping (SELL_SIGNAL, MAX_TAKE_PROFITS, etc.)
+        final_roi: Final ROI percentage
+        tp_count: Number of TP signals sent
+    
+    Returns:
+        bool: True if updated successfully, False otherwise
+    """
+    try:
+        with app.app_context():
+            session = MonitoringSession.query.filter_by(
+                monitoring_session_id=monitoring_session_id
+            ).first()
+            
+            if not session:
+                logger.warning(f"⚠️ [MONITORING_STOP] Session {monitoring_session_id[:8]}... not found")
+                return False
+            
+            session.monitoring_active = False
+            session.stop_reason = stop_reason
+            session.stopped_at = datetime.utcnow()
+            session.tp_count = tp_count
+            
+            db.session.commit()
+            
+            logger.info(f"✅ [MONITORING_STOP] Stopped session {monitoring_session_id[:8]}...")
+            logger.info(f"   Reason: {stop_reason} | Final ROI: {final_roi:.1f}% | TPs: {tp_count}")
+            
+            return True
+            
+    except Exception as e:
+        logger.error(f"❌ [MONITORING_STOP] Failed to stop session: {e}")
+        if app.app_context:
+            try:
+                db.session.rollback()
+            except:
+                pass
+        return False
+
+
+def update_monitoring_ath(
+    monitoring_session_id: str,
+    ath_price: float,
+    ath_roi: float
+) -> bool:
+    """
+    Update monitoring session all-time high metrics.
+    
+    Args:
+        monitoring_session_id: Session ID to update
+        ath_price: New all-time high price
+        ath_roi: New all-time high ROI
+    
+    Returns:
+        bool: True if updated successfully, False otherwise
+    """
+    try:
+        with app.app_context():
+            session = MonitoringSession.query.filter_by(
+                monitoring_session_id=monitoring_session_id
+            ).first()
+            
+            if not session:
+                return False
+            
+            session.all_time_high_price = ath_price
+            session.all_time_high_roi = ath_roi
+            session.all_time_high_timestamp = datetime.utcnow()
+            session.last_heartbeat_at = datetime.utcnow()  # Also update heartbeat
+            
+            db.session.commit()
+            
+            return True
+            
+    except Exception as e:
+        logger.error(f"❌ [MONITORING_ATH] Failed to update ATH: {e}")
         if app.app_context:
             try:
                 db.session.rollback()
