@@ -1,0 +1,93 @@
+2025-11-23 14:25:48.32
+55a9aa4e
+User
+2025-11-23 13:25:48,322 - token_monitoring_manager - INFO - 🔍 Started monitoring CRAIG (9YdvrMsW...)
+
+2025-11-23 14:25:48.32
+55a9aa4e
+User
+2025-11-23 13:25:48,322 - token_monitoring_manager - INFO - 🎯 Started monitoring CRAIG with 3 TP levels
+2025-11-23 14:27:04.12
+55a9aa4e
+User
+2025-11-23 13:27:04,122 - token_monitoring_manager - INFO - 🏆 CRAIG: NEW ATH - Price: $0.00010810, MC: $108,168
+2025-11-23 14:27:45.65
+55a9aa4e
+User
+2025-11-23 13:27:45,649 - token_monitoring_manager - INFO - 🏆 CRAIG: NEW ATH - Price: $0.00011380, MC: $113,899
+2025-11-23 14:28:30.67
+55a9aa4e
+User
+2025-11-23 13:28:30,674 - token_monitoring_manager - INFO - 💰 CRAIG: +12.8% ROI ($0.00012150) | MC: $121,540
+2025-11-23 14:28:30.67
+55a9aa4e
+User
+2025-11-23 13:28:30,674 - token_monitoring_manager - INFO - 🏆 CRAIG: NEW ATH - Price: $0.00012150, MC: $121,540
+2025-11-23 14:28:31.32
+55a9aa4e
+User
+2025-11-23 13:28:31,325 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for CRAIG - skipping moonshot data save
+2025-11-23 14:29:32.28
+55a9aa4e
+User
+2025-11-23 13:29:32,281 - token_monitoring_manager - INFO - 💰 CRAIG: +20.6% ROI ($0.00012990) | MC: $129,970
+2025-11-23 14:29:32.28
+55a9aa4e
+User
+2025-11-23 13:29:32,281 - token_monitoring_manager - INFO - 🏆 CRAIG: NEW ATH - Price: $0.00012990, MC: $129,970
+2025-11-23 14:29:32.93
+55a9aa4e
+User
+2025-11-23 13:29:32,932 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for CRAIG - skipping moonshot data save
+2025-11-23 14:30:03.93
+55a9aa4e
+User
+2025-11-23 13:30:03,932 - token_monitoring_manager - INFO - 💰 CRAIG: +12.8% ROI ($0.00012150) | MC: $121,521
+2025-11-23 14:31:05.31
+55a9aa4e
+User
+2025-11-23 13:31:05,318 - token_monitoring_manager - INFO - 💰 CRAIG: +16.8% ROI ($0.00012590) | MC: $125,904
+2025-11-23 14:31:06.28
+55a9aa4e
+User
+2025-11-23 13:31:06,283 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for CRAIG - skipping moonshot data save
+2025-11-23 14:32:07.18
+55a9aa4e
+User
+2025-11-23 13:32:07,189 - token_monitoring_manager - INFO - 💰 CRAIG: +16.5% ROI ($0.00012550) | MC: $125,596
+2025-11-23 14:32:07.85
+55a9aa4e
+User
+2025-11-23 13:32:07,855 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for CRAIG - skipping moonshot data save
+2025-11-23 14:33:08.79
+55a9aa4e
+User
+2025-11-23 13:33:08,797 - token_monitoring_manager - INFO - 💰 CRAIG: +11.5% ROI ($0.00012010) | MC: $120,196
+2025-11-23 14:33:09.50
+55a9aa4e
+User
+2025-11-23 13:33:09,509 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for CRAIG - skipping moonshot data save
+2025-11-23 14:33:09.89
+55a9aa4e
+User
+2025-11-23 13:33:09,895 - token_monitoring_manager - INFO - 🧠 AI Decision for CRAIG: Error in decision making: 'roi_pct'
+2025-11-23 14:34:10.48
+55a9aa4e
+User
+2025-11-23 13:34:10,488 - token_monitoring_manager - INFO - 💰 CRAIG: +11.4% ROI ($0.00012000) | MC: $120,025
+2025-11-23 14:34:11.14
+55a9aa4e
+User
+2025-11-23 13:34:11,149 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for CRAIG - skipping moonshot data save
+2025-11-23 14:35:12.07
+55a9aa4e
+User
+2025-11-23 13:35:12,072 - token_monitoring_manager - INFO - 💰 CRAIG: +20.2% ROI ($0.00012950) | MC: $129,575
+2025-11-23 14:35:12.75
+55a9aa4e
+User
+2025-11-23 13:35:12,752 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for CRAIG - skipping moonshot data save
+2025-11-23 14:35:43.67
+55a9aa4e
+User
+2025-11-23 13:35:43,671 - token_monitoring_manager - INFO - 💰 CRAIG: +15.3% ROI ($0.00012420) | MC: $124,221

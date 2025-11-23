@@ -1,0 +1,97 @@
+2025-11-23 14:04:04.93
+3fd056dd
+User
+2025-11-23 13:04:04,933 - solana_tracker_discovery - INFO - RE-EVAL Token 2: Hello I'm Craig (CRAIG) - Age: 0.7h, Market Cap: $125,488, Liquidity: $34,185
+2025-11-23 14:25:33.37
+55a9aa4e
+User
+2025-11-23 13:25:33,372 - solana_tracker_discovery - INFO - RE-EVAL Token 1: Hello I'm Craig (CRAIG) - Age: 1.1h, Market Cap: $107,770, Liquidity: $31,710
+2025-11-23 14:25:39.81
+55a9aa4e
+User
+2025-11-23 13:25:39,819 - utils.discovery_deduplicator - INFO - ✅ Marked token CRAIG (9YdvrMsW...) as discovered at MC $107,770
+2025-11-23 14:25:40.65
+55a9aa4e
+User
+2025-11-23 13:25:40,653 - social_verification - INFO - 🐦 Analyzing social activity for Hello I'm Craig (CRAIG)
+2025-11-23 14:25:40.65
+55a9aa4e
+User
+2025-11-23 13:25:40,654 - social_verification - INFO - 🔍 TweetScout search strategies for Hello I'm Craig: ['Hello Im Craig', 'CRAIG', '$CRAIG']
+2025-11-23 14:25:41.43
+55a9aa4e
+User
+2025-11-23 13:25:41,430 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='CRAIG'
+2025-11-23 14:25:41.61
+55a9aa4e
+User
+2025-11-23 13:25:41,617 - social_verification - WARNING - TweetScout API error 403 for 'CRAIG' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-11-23 14:25:41.61
+55a9aa4e
+User
+2025-11-23 13:25:41,617 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='CRAIG'
+2025-11-23 14:25:41.80
+55a9aa4e
+User
+2025-11-23 13:25:41,801 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='CRAIG'
+2025-11-23 14:25:41.80
+55a9aa4e
+User
+2025-11-23 13:25:41,801 - social_verification - WARNING - TweetScout API error 403 for 'CRAIG' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-11-23 14:25:41.98
+55a9aa4e
+User
+2025-11-23 13:25:41,987 - social_verification - WARNING - TweetScout API error 403 for 'CRAIG' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-11-23 14:25:41.98
+55a9aa4e
+User
+2025-11-23 13:25:41,988 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='CRAIG'
+2025-11-23 14:25:42.15
+55a9aa4e
+User
+2025-11-23 13:25:42,154 - social_verification - WARNING - TweetScout API error 404 for 'CRAIG' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-11-23 14:25:42.15
+55a9aa4e
+User
+2025-11-23 13:25:42,155 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='$CRAIG'
+2025-11-23 14:25:42.33
+55a9aa4e
+User
+2025-11-23 13:25:42,337 - social_verification - WARNING - TweetScout API error 403 for '$CRAIG' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+
+2025-11-23 14:25:42.33
+55a9aa4e
+User
+2025-11-23 13:25:42,337 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='$CRAIG'
+2025-11-23 14:25:42.52
+55a9aa4e
+User
+2025-11-23 13:25:42,523 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='$CRAIG'
+2025-11-23 14:25:42.52
+55a9aa4e
+User
+2025-11-23 13:25:42,522 - social_verification - WARNING - TweetScout API error 403 for '$CRAIG' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-11-23 14:25:42.71
+55a9aa4e
+User
+2025-11-23 13:25:42,713 - social_verification - WARNING - TweetScout API error 403 for '$CRAIG' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-11-23 14:25:42.71
+55a9aa4e
+User
+2025-11-23 13:25:42,713 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='$CRAIG'
+2025-11-23 14:25:42.88
+55a9aa4e
+User
+2025-11-23 13:25:42,880 - social_verification - WARNING - TweetScout API error 404 for '$CRAIG' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-11-23 14:25:44.97
+55a9aa4e
+User
+🪙 Hello I'm Craig ($CRAIG)
+2025-11-23 14:25:45.46
+55a9aa4e
+User
+{"timestamp": "2025-11-23T13:25:45.463002", "event": "TELEGRAM_SEND", "token_address": "9YdvrMsW3qsfa2sRUEgsdMtC4wswGHNbDNWFg4wrpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Hello I'm Craig ($CRAIG)\n📐 9YdvrMsW3qsfa2sRUEgsdMtC4wswGHNbDNWFg4wrpump\n\n💎 Market Cap: $108K\n🕙 Created: 1 hour ago\n📈 5min Vol: $10K\n💧 Liqu", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 2050, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1763904345, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Hello I'm Craig ($CRAIG)\n📐 9YdvrMsW3qsfa2sRUEgsdMtC4wswGHNbDNWFg4wrpump\n\n💎 Market Cap: $108K\n🕙 Created: 1 hour ago\n📈 5min Vol: $10K\n💧 Liquidity: $32K\n\n🧠 AI Analysis: Moderate AI confidence (60.0%) with limited historical data. Collecting performance data to improve AI accuracy and build pattern database.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 60%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 80, "length": 6, "type": "cashtag"}]}}}
+2025-11-23 14:25:47.93
+55a9aa4e
+User
+2025-11-23 13:25:47,936 - __main__ - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.0001068, MC=$107770.45855349948, symbol=CRAIG
