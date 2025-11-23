@@ -1,0 +1,92 @@
+2025-11-23 20:34:48.20
+7a877dc0
+User
+2025-11-23 19:34:48,208 - token_monitoring_manager - INFO - 💰 GHOULJAK: -30.7% ROI ($0.00007663) | MC: $76,631
+2025-11-23 20:34:48.68
+7a877dc0
+User
+2025-11-23 19:34:48,687 - token_monitoring_manager - INFO - 📊 Drawdown signal: GHOULJAK - 39.8% from peak
+2025-11-23 20:35:04.45
+7a877dc0
+User
+2025-11-23 19:35:04,453 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$72,753, Liquidity=$28,128 (Ratio: 2.6x)
+2025-11-23 20:35:04.45
+7a877dc0
+User
+2025-11-23 19:35:04,453 - token_monitoring_manager - INFO - 💰 GHOULJAK: -34.2% ROI ($0.00007275) | MC: $72,753
+2025-11-23 20:35:04.94
+7a877dc0
+User
+2025-11-23 19:35:04,940 - token_monitoring_manager - INFO - 📊 Drawdown signal: GHOULJAK - 42.9% from peak
+2025-11-23 20:35:20.50
+7a877dc0
+User
+2025-11-23 19:35:20,502 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$72,753, Liquidity=$28,128 (Ratio: 2.6x)
+2025-11-23 20:35:20.50
+7a877dc0
+User
+2025-11-23 19:35:20,502 - token_monitoring_manager - INFO - 💰 GHOULJAK: -34.2% ROI ($0.00007275) | MC: $72,753
+2025-11-23 20:35:20.98
+7a877dc0
+User
+2025-11-23 19:35:20,982 - token_monitoring_manager - INFO - 📊 Drawdown signal: GHOULJAK - 42.9% from peak
+2025-11-23 20:35:37.19
+7a877dc0
+User
+2025-11-23 19:35:37,198 - token_monitoring_manager - INFO - 💰 GHOULJAK: -30.3% ROI ($0.00007713) | MC: $77,136
+2025-11-23 20:35:37.19
+7a877dc0
+User
+2025-11-23 19:35:37,198 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$77,136, Liquidity=$28,960 (Ratio: 2.7x)
+2025-11-23 20:35:37.69
+7a877dc0
+User
+2025-11-23 19:35:37,695 - token_monitoring_manager - INFO - 📊 Drawdown signal: GHOULJAK - 39.4% from peak
+2025-11-23 20:35:37.88
+7a877dc0
+User
+2025-11-23 19:35:37,883 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for GHOULJAK - skipping moonshot data save
+2025-11-23 20:35:53.90
+7a877dc0
+User
+2025-11-23 19:35:53,907 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$77,136, Liquidity=$28,960 (Ratio: 2.7x)
+2025-11-23 20:35:53.90
+7a877dc0
+User
+2025-11-23 19:35:53,908 - token_monitoring_manager - INFO - 💰 GHOULJAK: -30.3% ROI ($0.00007713) | MC: $77,136
+2025-11-23 20:35:54.41
+7a877dc0
+User
+2025-11-23 19:35:54,415 - token_monitoring_manager - INFO - 📊 Drawdown signal: GHOULJAK - 39.4% from peak
+2025-11-23 20:36:10.14
+7a877dc0
+User
+2025-11-23 19:36:10,144 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$78,000, Liquidity=$29,141 (Ratio: 2.7x)
+2025-11-23 20:36:10.14
+7a877dc0
+User
+2025-11-23 19:36:10,144 - token_monitoring_manager - INFO - 💰 GHOULJAK: -29.5% ROI ($0.00007799) | MC: $78,000
+2025-11-23 20:36:10.61
+7a877dc0
+User
+2025-11-23 19:36:10,616 - token_monitoring_manager - INFO - 📊 Drawdown signal: GHOULJAK - 38.8% from peak
+2025-11-23 20:36:26.46
+7a877dc0
+User
+2025-11-23 19:36:26,466 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$78,000, Liquidity=$29,141 (Ratio: 2.7x)
+2025-11-23 20:36:26.46
+7a877dc0
+User
+2025-11-23 19:36:26,466 - token_monitoring_manager - INFO - 💰 GHOULJAK: -29.5% ROI ($0.00007799) | MC: $78,000
+2025-11-23 20:37:03.40
+7a877dc0
+User
+2025-11-23 19:37:03,404 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$79,768, Liquidity=$29,466 (Ratio: 2.7x)
+2025-11-23 20:37:03.40
+7a877dc0
+User
+2025-11-23 19:37:03,405 - token_monitoring_manager - INFO - 💰 GHOULJAK: -27.9% ROI ($0.00007976) | MC: $79,768
+2025-11-23 20:37:03.95
+7a877dc0
+User
+2025-11-23 19:37:03,952 - token_monitoring_manager - INFO - 📊 Drawdown signal: GHOULJAK - 37.4% from peak

@@ -1,0 +1,108 @@
+2025-11-23 20:08:34.00
+7a877dc0
+User
+2025-11-23 19:08:34,007 - __main__ - INFO - ✅ Social verification PASSED for GHOULJAK
+2025-11-23 20:08:34.33
+7a877dc0
+User
+2025-11-23 19:08:34,329 - __main__ - INFO - 🧠 Analyzing historical patterns for GHOULJAK
+2025-11-23 20:08:34.33
+7a877dc0
+User
+2025-11-23 19:08:34,338 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: GHOULJAK
+2025-11-23 20:08:35.77
+7a877dc0
+User
+2025-11-23 19:08:35,770 - pipeline_metrics_logger - INFO - 📊 AI decision logged: GHOULJAK - DATA_COLLECTION (55.0% confidence)
+2025-11-23 20:08:35.78
+7a877dc0
+User
+2025-11-23 19:08:35,780 - __main__ - INFO - 💾 Stored in historical memory: GHOULJAK
+2025-11-23 20:08:35.78
+7a877dc0
+User
+2025-11-23 19:08:35,779 - historical_memory - INFO - 💾 Stored token profile: GHOULJAK (110618 MC, unknown)
+2025-11-23 20:08:35.96
+7a877dc0
+User
+2025-11-23 19:08:35,960 - __main__ - INFO - 📊 Registered for outcome tracking: GHOULJAK
+2025-11-23 20:08:35.96
+7a877dc0
+User
+2025-11-23 19:08:35,960 - outcome_tracker - INFO - 🎯 Registered signal for tracking: GHOULJAK (LEARNING, conviction 5)
+2025-11-23 20:08:37.35
+7a877dc0
+User
+2025-11-23 19:08:37,354 - offline_resistant_tracker - INFO - ✅ Persistent log tracking successful for GHOULJAK_1763924917
+2025-11-23 20:08:37.36
+7a877dc0
+User
+2025-11-23 19:08:37,365 - offline_resistant_tracker - INFO - ✅ Multiple backup tracking successful for GHOULJAK_1763924917
+2025-11-23 20:08:41.28
+7a877dc0
+User
+2025-11-23 19:08:41,285 - __main__ - INFO - 💾 [DATABASE] Token: GHOULJAK (3sxmiw1rWqwq...)
+2025-11-23 20:08:41.28
+7a877dc0
+User
+2025-11-23 19:08:41,286 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: GHOULJAK, Type: LEARNING, Session: dc9e01dc...
+2025-11-23 20:08:41.72
+7a877dc0
+User
+2025-11-23 19:08:41,719 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] GHOULJAK (LEARNING) - Record ID: 564
+2025-11-23 20:08:42.03
+7a877dc0
+User
+2025-11-23 19:08:42,032 - __main__ - INFO - ✅ Processed token: GHOULJAK
+2025-11-23 20:08:42.56
+7a877dc0
+User
+2025-11-23 19:08:42,569 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$110,026, Liquidity=$33,975 (Ratio: 3.2x)
+2025-11-23 20:09:18.66
+7a877dc0
+User
+2025-11-23 19:09:18,665 - token_monitoring_manager - INFO - 🏆 GHOULJAK: NEW ATH - Price: $0.00011930, MC: $119,393
+2025-11-23 20:09:18.66
+7a877dc0
+User
+2025-11-23 19:09:18,665 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$119,393, Liquidity=$35,418 (Ratio: 3.4x)
+2025-11-23 20:09:56.07
+7a877dc0
+User
+2025-11-23 19:09:56,073 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$126,390, Liquidity=$36,460 (Ratio: 3.5x)
+2025-11-23 20:09:56.07
+7a877dc0
+User
+2025-11-23 19:09:56,073 - token_monitoring_manager - INFO - 💰 GHOULJAK: +14.3% ROI ($0.00012630) | MC: $126,390
+2025-11-23 20:09:56.07
+7a877dc0
+User
+2025-11-23 19:09:56,073 - token_monitoring_manager - INFO - 🏆 GHOULJAK: NEW ATH - Price: $0.00012630, MC: $126,390
+2025-11-23 20:09:56.81
+7a877dc0
+User
+2025-11-23 19:09:56,812 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for GHOULJAK - skipping moonshot data save
+2025-11-23 20:10:57.77
+7a877dc0
+User
+2025-11-23 19:10:57,774 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$116,349, Liquidity=$35,017 (Ratio: 3.3x)
+2025-11-23 20:10:58.43
+7a877dc0
+User
+2025-11-23 19:10:58,433 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for GHOULJAK - skipping moonshot data save
+2025-11-23 20:11:42.33
+7a877dc0
+User
+2025-11-23 19:11:42,331 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: GHOULJAK (dexId: pumpfun-amm)
+2025-11-23 20:11:42.33
+7a877dc0
+User
+2025-11-23 19:11:42,333 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: GHOULJAK ($121271 MC)
+2025-11-23 20:11:42.33
+7a877dc0
+User
+2025-11-23 19:11:42,333 - solana_tracker_discovery - INFO - ✅ Age validated: GHOULJAK (76.3 min old)
+2025-11-23 20:11:42.34
+7a877dc0
+User
+2025-11-23 19:11:42,344 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for GHOULJAK - allowing processing
