@@ -1,0 +1,65 @@
+2025-11-23 22:16:51.08
+1104ed8c
+User
+2025-11-23 14:16:51,080 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+
+2025-11-23 22:16:51.08
+1104ed8c
+User
+2025-11-23 14:16:51,080 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis key: True
+2025-11-23 22:16:51.08
+1104ed8c
+User
+2025-11-23 14:16:51,080 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern value type:
+2025-11-23 22:16:51.08
+1104ed8c
+User
+2025-11-23 14:16:51,080 - unified_sender - WARNING - ⚠️ [CHART PATTERN DEBUG] chart_pattern_analysis exists but is (should be dict)
+2025-11-23 22:16:51.08
+1104ed8c
+User
+2025-11-23 14:16:51,080 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True
+2025-11-23 22:16:57.48
+1104ed8c
+User
+2025-11-23 14:16:57,482 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: False
+2025-11-23 22:16:57.48
+1104ed8c
+User
+2025-11-23 14:16:57,482 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-23 22:16:57.48
+1104ed8c
+User
+2025-11-23 14:16:57,482 - unified_sender - WARNING - ⚠️ [CHART PATTERN DEBUG] super_ai_result is None! Cannot save chart patterns
+2025-11-24 00:11:21.72
+cc3fbff1
+User
+2025-11-23 16:11:21,721 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-24 00:11:21.72
+cc3fbff1
+User
+2025-11-23 16:11:21,721 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True
+2025-11-24 00:11:21.72
+cc3fbff1
+User
+2025-11-23 16:11:21,721 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern value type:
+2025-11-24 00:11:21.72
+cc3fbff1
+User
+2025-11-23 16:11:21,721 - unified_sender - WARNING - ⚠️ [CHART PATTERN DEBUG] chart_pattern_analysis exists but is (should be dict)
+2025-11-24 00:11:21.72
+cc3fbff1
+User
+2025-11-23 16:11:21,721 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis key: True
+2025-11-24 00:11:28.95
+cc3fbff1
+User
+2025-11-23 16:11:28,959 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-24 00:11:28.96
+cc3fbff1
+User
+2025-11-23 16:11:28,959 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: False
+2025-11-24 00:11:28.96
+cc3fbff1
+User
+2025-11-23 16:11:28,960 - unified_sender - WARNING - ⚠️ [CHART PATTERN DEBUG] super_ai_result is None! Cannot save chart patterns

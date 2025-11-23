@@ -1,0 +1,153 @@
+2025-11-23 06:53:18.55
+b35ddf04
+User
+2025-11-22 22:53:18,559 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-23 06:53:18.55
+b35ddf04
+User
+2025-11-22 22:53:18,559 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
+2025-11-23 06:53:18.56
+b35ddf04
+User
+2025-11-22 22:53:18,559 - __main__ - INFO - 🎯 [DATABASE] ATOMIC SUCCESS: Both tables updated, monitoring active, AI learning enabled
+2025-11-23 10:36:10.36
+b35ddf04
+User
+2025-11-23 02:36:10,363 - __main__ - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: c4f0f36d-e01...
+2025-11-23 10:36:10.36
+b35ddf04
+User
+2025-11-23 02:36:10,364 - __main__ - INFO - 💾 [DATABASE] Entry price: $0.00010870, MC: $108,890
+2025-11-23 10:36:10.36
+b35ddf04
+User
+2025-11-23 02:36:10,363 - __main__ - INFO - 💾 [DATABASE] Signal type: LEARNING, Session: c4f0f36d-e01...
+2025-11-23 10:36:10.36
+b35ddf04
+User
+2025-11-23 02:36:10,363 - __main__ - INFO - 💾 [DATABASE] Token: Farmtardio (EH8YpnTU2n1D...)
+2025-11-23 10:36:10.36
+b35ddf04
+User
+2025-11-23 02:36:10,363 - __main__ - INFO - 💾 [DATABASE] [2/2] Writing entry signal to signal_history table
+2025-11-23 10:36:10.54
+b35ddf04
+User
+2025-11-23 02:36:10,548 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 544
+2025-11-23 10:36:11.09
+b35ddf04
+User
+2025-11-23 02:36:11,094 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
+2025-11-23 10:36:11.09
+b35ddf04
+User
+2025-11-23 02:36:11,095 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-23 10:36:11.09
+b35ddf04
+User
+2025-11-23 02:36:11,095 - __main__ - INFO - 🎯 [DATABASE] ATOMIC SUCCESS: Both tables updated, monitoring active, AI learning enabled
+2025-11-23 10:42:35.88
+b35ddf04
+User
+2025-11-23 02:42:35,886 - __main__ - INFO - 💾 [DATABASE] [2/2] Writing entry signal to signal_history table
+2025-11-23 10:42:35.88
+b35ddf04
+User
+2025-11-23 02:42:35,886 - __main__ - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: 9695a72c-dc8...
+2025-11-23 10:42:35.88
+b35ddf04
+User
+2025-11-23 02:42:35,886 - __main__ - INFO - 💾 [DATABASE] Token: Goofy Little Green Guy (DYnv4CjMjPgh...)
+2025-11-23 10:42:35.88
+b35ddf04
+User
+2025-11-23 02:42:35,887 - __main__ - INFO - 💾 [DATABASE] Signal type: LEARNING, Session: 9695a72c-dc8...
+2025-11-23 10:42:35.88
+b35ddf04
+User
+2025-11-23 02:42:35,887 - __main__ - INFO - 💾 [DATABASE] Entry price: $0.00011040, MC: $110,288
+2025-11-23 10:42:36.07
+b35ddf04
+User
+2025-11-23 02:42:36,070 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 546
+2025-11-23 10:42:36.61
+b35ddf04
+User
+2025-11-23 02:42:36,616 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-23 10:42:36.61
+b35ddf04
+User
+2025-11-23 02:42:36,616 - __main__ - INFO - 🎯 [DATABASE] ATOMIC SUCCESS: Both tables updated, monitoring active, AI learning enabled
+2025-11-23 10:42:36.61
+b35ddf04
+User
+2025-11-23 02:42:36,616 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
+2025-11-23 12:17:28.22
+b35ddf04
+User
+2025-11-23 04:17:28,222 - token_monitoring_manager - INFO - 💾 [DATABASE] ROI: -54.1%, Price: $0.00005066, MC: $50,664
+2025-11-23 12:17:28.22
+b35ddf04
+User
+2025-11-23 04:17:28,222 - token_monitoring_manager - INFO - 💾 [DATABASE] Token: Goofy Little Green Guy (DYnv4CjMjPgh...)
+2025-11-23 12:17:28.22
+b35ddf04
+User
+2025-11-23 04:17:28,221 - token_monitoring_manager - INFO - 💾 [DATABASE] Writing SELL to signal_history table
+2025-11-23 12:17:28.22
+b35ddf04
+User
+2025-11-23 04:17:28,222 - token_monitoring_manager - INFO - 💾 [DATABASE] Session ID: 9695a72c-dc89-4f50-b529-39480e417e67
+2025-11-23 12:17:28.22
+b35ddf04
+User
+2025-11-23 04:17:28,222 - token_monitoring_manager - INFO - 💾 [DATABASE] Session Start: 2025-11-23 02:42:34.852411
+2025-11-23 12:17:28.76
+b35ddf04
+User
+2025-11-23 04:17:28,769 - token_monitoring_manager - INFO - ✅ [DATABASE] SELL saved to signal_history table successfully
+2025-11-23 12:17:29.01
+b35ddf04
+User
+2025-11-23 04:17:29,018 - token_monitoring_manager - INFO - ✅ [DATABASE] VERIFICATION PASSED - SELL found in signal_history table
+2025-11-23 12:17:29.97
+b35ddf04
+User
+2025-11-23 04:17:29,973 - unified_sender - INFO - 💾 [DATABASE] Flushed exit - Record ID: 453, Outcome: LOSS
+2025-11-23 12:20:55.26
+b35ddf04
+User
+2025-11-23 04:20:55,269 - __main__ - INFO - 💾 [DATABASE] Entry price: $0.00012530, MC: $121,423
+2025-11-23 12:20:55.26
+b35ddf04
+User
+2025-11-23 04:20:55,269 - __main__ - INFO - 💾 [DATABASE] [2/2] Writing entry signal to signal_history table
+2025-11-23 12:20:55.26
+b35ddf04
+User
+2025-11-23 04:20:55,269 - __main__ - INFO - 💾 [DATABASE] Signal type: LEARNING, Session: 029a4f11-ac6...
+2025-11-23 12:20:55.26
+b35ddf04
+User
+2025-11-23 04:20:55,269 - __main__ - INFO - 💾 [DATABASE] Token: The nothing Lion (4oZZs7SF7pdF...)
+
+2025-11-23 12:20:55.26
+b35ddf04
+User
+2025-11-23 04:20:55,269 - __main__ - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: 029a4f11-ac6...
+2025-11-23 12:20:55.45
+b35ddf04
+User
+2025-11-23 04:20:55,450 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 549
+2025-11-23 12:20:55.99
+b35ddf04
+User
+2025-11-23 04:20:55,992 - __main__ - INFO - 🎯 [DATABASE] ATOMIC SUCCESS: Both tables updated, monitoring active, AI learning enabled
+2025-11-23 12:20:55.99
+b35ddf04
+User
+2025-11-23 04:20:55,992 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-23 12:20:55.99
+b35ddf04
+User
+2025-11-23 04:20:55,992 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully

@@ -1,0 +1,113 @@
+2025-11-23 17:10:56.10
+b35ddf04
+User
+2025-11-23 09:10:56,109 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 551
+2025-11-23 17:10:59.94
+b35ddf04
+User
+2025-11-23 09:10:59,948 - __main__ - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: b0444346-206...
+2025-11-23 17:10:59.94
+b35ddf04
+User
+2025-11-23 09:10:59,948 - __main__ - INFO - 💾 [DATABASE] [2/2] Writing entry signal to signal_history table
+
+2025-11-23 17:10:59.94
+b35ddf04
+User
+2025-11-23 09:10:59,948 - __main__ - INFO - 💾 [DATABASE] Entry price: $0.00015750, MC: $157,563
+2025-11-23 17:10:59.94
+b35ddf04
+User
+2025-11-23 09:10:59,948 - __main__ - INFO - 💾 [DATABASE] Signal type: LEARNING, Session: b0444346-206...
+2025-11-23 17:10:59.94
+b35ddf04
+User
+2025-11-23 09:10:59,948 - __main__ - INFO - 💾 [DATABASE] Token: llm-council (CgjoU3qpmXEh...)
+2025-11-23 17:11:00.13
+b35ddf04
+User
+2025-11-23 09:11:00,131 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 552
+2025-11-23 17:11:00.68
+b35ddf04
+User
+2025-11-23 09:11:00,685 - __main__ - INFO - 🎯 [DATABASE] ATOMIC SUCCESS: Both tables updated, monitoring active, AI learning enabled
+2025-11-23 17:11:00.68
+b35ddf04
+User
+2025-11-23 09:11:00,685 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-23 17:11:00.68
+b35ddf04
+User
+2025-11-23 09:11:00,685 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
+2025-11-23 20:42:31.96
+3fd056dd
+User
+2025-11-23 12:42:31,969 - unified_sender - ERROR - ❌ [DATABASE] Exception type: AttributeError
+2025-11-23 20:42:31.96
+3fd056dd
+User
+2025-11-23 12:42:31,969 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 553
+2025-11-23 20:42:32.01
+3fd056dd
+User
+2025-11-23 12:42:31,969 - unified_sender - ERROR - ❌ [DATABASE] Full error: 'NoneType' object has no attribute 'keys'
+2025-11-23 20:42:32.66
+3fd056dd
+User
+2025-11-23 12:42:32,665 - unified_sender - WARNING - ⚠️ [DATABASE] Session rolled back after signal recording error
+2025-11-23 20:42:38.20
+3fd056dd
+User
+2025-11-23 12:42:38,209 - __main__ - INFO - 💾 [DATABASE] [2/2] Writing entry signal to signal_history table
+2025-11-23 20:42:38.20
+3fd056dd
+User
+2025-11-23 12:42:38,209 - __main__ - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: 06bd1604-aa8...
+2025-11-23 20:42:38.20
+3fd056dd
+User
+2025-11-23 12:42:38,209 - __main__ - INFO - 💾 [DATABASE] Signal type: LEARNING, Session: 06bd1604-aa8...
+2025-11-23 20:42:38.21
+3fd056dd
+User
+2025-11-23 12:42:38,210 - __main__ - INFO - 💾 [DATABASE] Entry price: $0.00010280, MC: $100,351
+2025-11-23 20:42:38.40
+3fd056dd
+User
+2025-11-23 12:42:38,399 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 554
+2025-11-23 20:42:38.96
+3fd056dd
+User
+2025-11-23 12:42:38,965 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
+2025-11-23 20:42:38.96
+3fd056dd
+User
+2025-11-23 12:42:38,966 - __main__ - INFO - 🎯 [DATABASE] ATOMIC SUCCESS: Both tables updated, monitoring active, AI learning enabled
+2025-11-23 20:42:38.96
+3fd056dd
+User
+2025-11-23 12:42:38,965 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-23 21:06:40.97
+55a9aa4e
+User
+2025-11-23 13:06:40,973 - super_ai - INFO - ✅ [DATABASE] Loaded 150 historical trades from token_performance table
+2025-11-23 21:25:49.36
+55a9aa4e
+User
+2025-11-23 13:25:49,361 - __main__ - INFO - 💾 [DATABASE] Entry price: $0.00010680, MC: $107,770
+2025-11-23 21:25:49.54
+55a9aa4e
+User
+2025-11-23 13:25:49,542 - unified_sender - WARNING - ⚠️ [DATABASE] No valid chart pattern data to save (chart_data is None or not dict)
+2025-11-23 21:25:50.08
+55a9aa4e
+User
+2025-11-23 13:25:50,089 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
+2025-11-23 21:25:50.08
+55a9aa4e
+User
+2025-11-23 13:25:50,089 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-23 21:25:50.09
+55a9aa4e
+User
+2025-11-23 13:25:50,089 - __main__ - INFO - 🎯 [DATABASE] ATOMIC SUCCESS: Both tables updated, monitoring active, AI learning enabled

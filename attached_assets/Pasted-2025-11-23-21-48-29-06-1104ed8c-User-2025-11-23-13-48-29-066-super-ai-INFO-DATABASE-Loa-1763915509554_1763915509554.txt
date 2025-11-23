@@ -1,0 +1,105 @@
+2025-11-23 21:48:29.06
+1104ed8c
+User
+2025-11-23 13:48:29,066 - super_ai - INFO - ✅ [DATABASE] Loaded 150 historical trades from token_performance table
+2025-11-23 22:16:51.08
+1104ed8c
+User
+2025-11-23 14:16:51,079 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 557
+2025-11-23 22:16:51.08
+1104ed8c
+User
+2025-11-23 14:16:51,080 - unified_sender - WARNING - ⚠️ [DATABASE] No valid chart pattern data to save (chart_data is None or not dict)
+
+2025-11-23 22:16:57.29
+1104ed8c
+User
+2025-11-23 14:16:57,299 - __main__ - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: 000683b4-ec6...
+2025-11-23 22:16:57.30
+1104ed8c
+User
+2025-11-23 14:16:57,299 - __main__ - INFO - 💾 [DATABASE] [2/2] Writing entry signal to signal_history table
+2025-11-23 22:16:57.30
+1104ed8c
+User
+2025-11-23 14:16:57,300 - __main__ - INFO - 💾 [DATABASE] Signal type: LEARNING, Session: 000683b4-ec6...
+2025-11-23 22:16:57.30
+1104ed8c
+User
+2025-11-23 14:16:57,300 - __main__ - INFO - 💾 [DATABASE] Entry price: $0.00011500, MC: $110,651
+2025-11-23 22:16:57.30
+1104ed8c
+User
+2025-11-23 14:16:57,299 - __main__ - INFO - 💾 [DATABASE] Token: Catholic (AbNJGwerNNcS...)
+2025-11-23 22:16:57.48
+1104ed8c
+User
+2025-11-23 14:16:57,482 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 558
+2025-11-23 22:16:57.48
+1104ed8c
+User
+2025-11-23 14:16:57,482 - unified_sender - WARNING - ⚠️ [DATABASE] No valid chart pattern data to save (chart_data is None or not dict)
+2025-11-23 22:16:58.02
+1104ed8c
+User
+2025-11-23 14:16:58,023 - __main__ - INFO - 🎯 [DATABASE] ATOMIC SUCCESS: Both tables updated, monitoring active, AI learning enabled
+2025-11-23 22:16:58.02
+1104ed8c
+User
+2025-11-23 14:16:58,023 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
+2025-11-23 22:16:58.02
+1104ed8c
+User
+2025-11-23 14:16:58,023 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-11-23 22:37:29.24
+412b8a9a
+User
+2025-11-23 14:37:29,240 - super_ai - INFO - ✅ [DATABASE] Loaded 150 historical trades from token_performance table
+2025-11-24 00:11:21.72
+cc3fbff1
+User
+2025-11-23 16:11:21,721 - unified_sender - WARNING - ⚠️ [DATABASE] No valid chart pattern data to save (chart_data is None or not dict)
+2025-11-24 00:11:21.72
+cc3fbff1
+User
+2025-11-23 16:11:21,720 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 559
+2025-11-24 00:11:28.78
+cc3fbff1
+User
+2025-11-23 16:11:28,782 - __main__ - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: 63c8fbd9-2c9...
+2025-11-24 00:11:28.78
+cc3fbff1
+User
+2025-11-23 16:11:28,782 - __main__ - INFO - 💾 [DATABASE] [2/2] Writing entry signal to signal_history table
+2025-11-24 00:11:28.78
+cc3fbff1
+User
+2025-11-23 16:11:28,783 - __main__ - INFO - 💾 [DATABASE] Entry price: $0.00010090, MC: $103,841
+2025-11-24 00:11:28.78
+cc3fbff1
+User
+2025-11-23 16:11:28,783 - __main__ - INFO - 💾 [DATABASE] Token: literally me (AJTxgcUP9aob...)
+2025-11-24 00:11:28.78
+cc3fbff1
+User
+2025-11-23 16:11:28,783 - __main__ - INFO - 💾 [DATABASE] Signal type: LEARNING, Session: 63c8fbd9-2c9...
+2025-11-24 00:11:28.95
+cc3fbff1
+User
+2025-11-23 16:11:28,959 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 560
+2025-11-24 00:11:28.96
+cc3fbff1
+User
+2025-11-23 16:11:28,960 - unified_sender - WARNING - ⚠️ [DATABASE] No valid chart pattern data to save (chart_data is None or not dict)
+2025-11-24 00:11:29.57
+cc3fbff1
+User
+2025-11-23 16:11:29,573 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
+2025-11-24 00:11:29.57
+cc3fbff1
+User
+2025-11-23 16:11:29,574 - __main__ - INFO - 🎯 [DATABASE] ATOMIC SUCCESS: Both tables updated, monitoring active, AI learning enabled
+2025-11-24 00:11:29.57
+cc3fbff1
+User
+2025-11-23 16:11:29,573 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
