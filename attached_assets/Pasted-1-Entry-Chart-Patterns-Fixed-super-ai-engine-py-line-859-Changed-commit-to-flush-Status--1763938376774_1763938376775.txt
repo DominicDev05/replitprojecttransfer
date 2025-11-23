@@ -1,0 +1,63 @@
+1. Entry Chart Patterns ✅
+
+Fixed: super_ai_engine.py line 859 - Changed commit() to flush()
+Status: Integration already exists (unified_sender.py calls save_entry_pattern_to_database)
+Expected Impact: entry_chart_patterns table will populate on next BUY/LEARNING signal
+2. Exit Chart Patterns ✅
+
+Fixed: ai_exit_decision_engine.py line 2557 - Changed commit() to flush()
+Status: Integration already exists (unified_sender.py calls save_exit_pattern_to_database)
+Expected Impact: exit_chart_patterns table will populate on next TP/SELL signal
+3. Monitoring Sessions ✅
+
+Fixed: Added save_monitoring_session() call in token_monitoring_manager.py start_monitoring()
+Fixed: Added stop_monitoring_session() call in token_monitoring_manager.py stop_monitoring()
+Status: Fully integrated into monitoring lifecycle
+Expected Impact: monitoring_sessions table will populate when monitoring starts
+4. Chart Pattern Saver Helper Functions ✅
+
+Fixed: ALL 7 commit() calls replaced with flush() (lines 111, 221, 281, 356, 446, 484, 531, 578)
+Functions: save_entry_chart_pattern, save_exit_chart_pattern, update_entry_pattern_outcome, update_exit_pattern_outcome, save_monitoring_session, update_monitoring_session_heartbeat, stop_monitoring_session, update_monitoring_ath
+Status: All helpers follow retry-wrapper pattern (add+flush, no commit)
+5. Position Manager ✅
+
+Fixed: position_manager.py line 278 - Changed commit() to flush()
+Status: Follows retry-wrapper pattern
+Expected Impact: Position contexts will save correctly
+6. Database Session Pattern Standardization ✅
+
+Standardized: All AI learning helper functions now use add()+flush() pattern
+Documented: Clear pattern: helpers flush, orchestrators commit via retry-wrappers
+Impact: Prevents transaction conflicts and database session errors
+⏳ REMAINING WORK (6/12 Issues)
+7. Moonshot Fields in position_contexts ❌
+
+Issue: moonshot_confidence, moonshot_classification, moonshot_reasoning always NULL
+Root Cause: Moonshot data not wired from detection to PositionContext save
+Needs: Trace moonshot_detector.py → SuperAI → unified_sender → position_manager
+Action Required: Add moonshot fields to position_context dict before save
+8. Chart Fields in exit_signals ❌
+
+Issue: chart_pattern, trend_direction, support_level, resistance_level always NULL
+Status: Need to verify if integration exists or needs wiring
+Action Required: Check unified_sender.py exit signal save
+9. Passive Learning States ❌
+
+Issue: passive_learning_states table has 0 rows
+Status: System exists (passive_learning_tracker.py) but may not be persisting
+Action Required: Verify save functions exist and are called
+10. Exit Strategy AI Learning ❌
+
+Issue: exit_strategy_ai_learning table has 0 rows
+Status: System exists but may not be persisting
+Action Required: Verify save functions exist and are called
+11. Signal History ❓
+
+Issue: signal_history table has 0 rows
+Note: May be duplicate of telegram_audit_log (which HAS data)
+Action Required: Verify schema and determine if redundant
+12. Other commit() Violations ⚠️
+
+Found: 20+ commit() calls in other files (ai_rejection_logger.py, passive_learning_tracker.py, production_logger.py, rejection_tracker.py, signal_tracker.py, etc.)
+Impact: Potential transaction conflicts in non-critical systems
+Priority: Lower than AI learning tables

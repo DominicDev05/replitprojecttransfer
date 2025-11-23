@@ -1,0 +1,2 @@
+"monitoring_session_id","token_symbol","signal_type","entry_price","conviction_score","ai_confidence","tp1_target","tp2_target","tp3_target","monitoring_active","entry_timestamp"
+"d1384bfb-d0a3-44d1-90ea-32d8cfdf153e","santa","LEARNING","0.0001034","6","65","0.00027918","0.00046530000000000003","0.0007444800000000001","true","""2025-11-23T22:28:06.165Z"""
