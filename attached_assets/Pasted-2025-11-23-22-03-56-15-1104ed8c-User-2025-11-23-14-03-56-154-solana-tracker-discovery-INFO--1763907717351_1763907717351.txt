@@ -1,0 +1,104 @@
+2025-11-23 22:03:56.15
+1104ed8c
+User
+2025-11-23 14:03:56,154 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Catholic ($194812 MC)
+2025-11-23 22:03:56.15
+1104ed8c
+User
+2025-11-23 14:03:56,154 - solana_tracker_discovery - INFO - ✅ Age validated: Catholic (5.5 min old)
+2025-11-23 22:10:06.62
+1104ed8c
+User
+2025-11-23 14:10:06,623 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Catholic (dexId: pumpfun-amm)
+2025-11-23 22:10:06.62
+1104ed8c
+User
+2025-11-23 14:10:06,625 - solana_tracker_discovery - INFO - ✅ Age validated: Catholic (64.8 min old)
+2025-11-23 22:10:06.62
+1104ed8c
+User
+2025-11-23 14:10:06,625 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Catholic ($102900 MC)
+2025-11-23 22:10:06.63
+1104ed8c
+User
+2025-11-23 14:10:06,637 - solana_tracker_discovery - INFO - ✅ Added token to batch: Catholic - Pipeline will handle security verification
+2025-11-23 22:10:06.63
+1104ed8c
+User
+2025-11-23 14:10:06,636 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Catholic - allowing processing
+2025-11-23 22:10:06.63
+1104ed8c
+User
+2025-11-23 14:10:06,637 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: Catholic - Volume/MC: 1.6x, Liquidity/MC: 0.3%
+2025-11-23 22:10:10.11
+1104ed8c
+User
+2025-11-23 14:10:10,111 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Catholic blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-23 22:13:10.58
+1104ed8c
+User
+2025-11-23 14:13:10,583 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Catholic (dexId: pumpfun-amm)
+2025-11-23 22:13:10.58
+1104ed8c
+User
+2025-11-23 14:13:10,585 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Catholic ($111119 MC)
+2025-11-23 22:13:10.58
+1104ed8c
+User
+2025-11-23 14:13:10,585 - solana_tracker_discovery - INFO - ✅ Age validated: Catholic (67.9 min old)
+2025-11-23 22:13:10.59
+1104ed8c
+User
+2025-11-23 14:13:10,591 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Catholic - allowing processing
+2025-11-23 22:13:16.75
+1104ed8c
+User
+2025-11-23 14:13:16,755 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Catholic - retry system candidate
+2025-11-23 22:13:16.75
+1104ed8c
+User
+2025-11-23 14:13:16,756 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Catholic - allowing processing
+2025-11-23 22:13:16.75
+1104ed8c
+User
+2025-11-23 14:13:16,759 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Catholic passed all deduplication layers
+2025-11-23 22:13:16.76
+1104ed8c
+User
+2025-11-23 14:13:16,760 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $32,502 → $31,123 for Catholic (using accurate on-chain data (was $32,502))
+2025-11-23 22:13:16.76
+1104ed8c
+User
+2025-11-23 14:13:16,760 - __main__ - INFO - 💾 Saved Catholic (AbNJGwer...) to memory to prevent reprocessing
+2025-11-23 22:13:16.76
+1104ed8c
+User
+2025-11-23 14:13:16,760 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Catholic (missing data)
+2025-11-23 22:13:16.76
+1104ed8c
+User
+2025-11-23 14:13:16,761 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $9,555 for Catholic (missing data)
+2025-11-23 22:13:16.76
+1104ed8c
+User
+2025-11-23 14:13:16,761 - dexscreener_data_verifier - INFO - ✅ Data corrected for Catholic using DexScreener
+2025-11-23 22:13:16.76
+1104ed8c
+User
+2025-11-23 14:13:16,761 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $193,309 for Catholic (missing data)
+2025-11-23 22:13:16.76
+1104ed8c
+User
+2025-11-23 14:13:16,762 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Catholic blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-23 22:16:17.05
+1104ed8c
+User
+2025-11-23 14:16:17,056 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Catholic (dexId: pumpfun-amm)
+2025-11-23 22:16:17.05
+1104ed8c
+User
+2025-11-23 14:16:17,057 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Catholic ($110651 MC)
+2025-11-23 22:16:17.05
+1104ed8c
+User
+2025-11-23 14:16:17,057 - solana_tracker_discovery - INFO - ✅ Age validated: Catholic (71.0 min old)

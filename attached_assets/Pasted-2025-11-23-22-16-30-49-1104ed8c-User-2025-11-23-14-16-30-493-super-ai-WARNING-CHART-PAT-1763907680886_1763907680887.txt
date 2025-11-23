@@ -1,0 +1,105 @@
+2025-11-23 22:16:30.49
+1104ed8c
+User
+2025-11-23 14:16:30,493 - super_ai - WARNING - ⚠️ [CHART PATTERN] No token address for Catholic - cannot fetch price history
+2025-11-23 22:16:50.85
+1104ed8c
+User
+2025-11-23 14:16:50,857 - super_ai - INFO - 🎯 [CONVICTION] Catholic scored 2/15 points
+2025-11-23 22:16:50.85
+1104ed8c
+User
+2025-11-23 14:16:50,857 - super_ai - INFO - 🎯 [SUPER AI DECISION] Catholic → LEARNING (55.0%)
+2025-11-23 22:16:50.85
+1104ed8c
+User
+2025-11-23 14:16:50,858 - __main__ - INFO - 🤖 SUPER AI DECISION: Catholic → LEARNING (55.0%)
+
+2025-11-23 22:16:51.33
+1104ed8c
+User
+2025-11-23 14:16:51,330 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] Catholic (LEARNING) - Record ID: 557
+2025-11-23 22:16:52.28
+1104ed8c
+User
+2025-11-23 14:16:52,280 - __main__ - INFO - 📚 LEARNING SIGNAL: Catholic - Approved for data collection
+2025-11-23 22:16:52.28
+1104ed8c
+User
+2025-11-23 14:16:52,280 - __main__ - INFO - 🎯 SIGNAL APPROVED: Catholic | LEARNING | Confidence: 55.0%
+2025-11-23 22:16:52.28
+1104ed8c
+User
+2025-11-23 14:16:52,280 - __main__ - INFO - 🎯 LEARNING SIGNAL: Catholic | LEARNING Mode | Confidence: 55.0%
+2025-11-23 22:16:52.40
+1104ed8c
+User
+2025-11-23 14:16:52,404 - pipeline_metrics_logger - INFO - 📊 AI decision logged: Catholic - DATA_COLLECTION (55.0% confidence)
+2025-11-23 22:16:52.41
+1104ed8c
+User
+2025-11-23 14:16:52,416 - historical_memory - INFO - 💾 Stored token profile: Catholic (110651 MC, unknown)
+2025-11-23 22:16:52.54
+1104ed8c
+User
+2025-11-23 14:16:52,541 - outcome_tracker - INFO - 🎯 Registered signal for tracking: Catholic (LEARNING, conviction 5)
+2025-11-23 22:16:52.56
+1104ed8c
+User
+2025-11-23 14:16:52,569 - __main__ - INFO - ✅ Preparing signal: Catholic - DATA_COLLECTION (55.0% confidence)
+2025-11-23 22:16:52.61
+1104ed8c
+User
+2025-11-23 14:16:52,619 - unified_sender - INFO - 📚 [LEARNING BYPASS] Skipping consensus check for Catholic - data collection signal
+2025-11-23 22:16:52.61
+1104ed8c
+User
+2025-11-23 14:16:52,619 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Catholic passed all deduplication layers
+2025-11-23 22:16:55.08
+1104ed8c
+User
+2025-11-23 14:16:55,081 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for Catholic (LEARNING)
+2025-11-23 22:16:55.08
+1104ed8c
+User
+2025-11-23 14:16:55,081 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: Catholic (LEARNING, Score: 5, AI: 55.0%, Category: DATA_COLLECTION)
+2025-11-23 22:16:55.92
+1104ed8c
+User
+2025-11-23 14:16:55,924 - __main__ - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for Catholic (signal_type=LEARNING)
+2025-11-23 22:16:56.26
+1104ed8c
+User
+2025-11-23 14:16:56,267 - token_monitoring_manager - INFO - 🔍 Started monitoring Catholic (AbNJGwer...)
+2025-11-23 22:16:56.26
+1104ed8c
+User
+2025-11-23 14:16:56,267 - token_monitoring_manager - INFO - 🎯 Started monitoring Catholic with 3 TP levels
+2025-11-23 22:16:57.30
+1104ed8c
+User
+2025-11-23 14:16:57,299 - __main__ - INFO - 💾 [DATABASE] Token: Catholic (AbNJGwerNNcS...)
+2025-11-23 22:16:57.72
+1104ed8c
+User
+2025-11-23 14:16:57,723 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] Catholic (LEARNING) - Record ID: 558
+2025-11-23 22:19:58.38
+1104ed8c
+User
+2025-11-23 14:19:58,381 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Catholic (dexId: pumpfun-amm)
+2025-11-23 22:20:04.95
+1104ed8c
+User
+2025-11-23 14:20:04,959 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Catholic - retry system candidate
+2025-11-23 22:20:04.96
+1104ed8c
+User
+2025-11-23 14:20:04,961 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Catholic - allowing processing
+2025-11-23 22:20:04.96
+1104ed8c
+User
+2025-11-23 14:20:04,963 - __main__ - INFO - ⏭️ EARLY FILTER: Catholic already has signal sent - skipping expensive processing
+2025-11-23 22:20:04.96
+1104ed8c
+User
+2025-11-23 14:20:04,962 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: Catholic buy sent 191.1s ago (TTL: 86400s)
