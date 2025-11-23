@@ -159,23 +159,31 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                 
                 # Save entry chart patterns if available
                 # 🔍 DEBUG: Log super_ai_result to diagnose why chart patterns never save
+                # 🔥 FIX (Nov 23, 2025): Safe debug logging that won't crash if chart_pattern_analysis is None
                 logger.info(f"🔍 [CHART PATTERN DEBUG] super_ai_result is: {type(super_ai_result)}")
                 logger.info(f"🔍 [CHART PATTERN DEBUG] super_ai_result value: {super_ai_result is not None}")
                 if super_ai_result:
                     has_chart = 'chart_pattern_analysis' in super_ai_result
-                    logger.info(f"🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis: {has_chart}")
-                    if has_chart:
-                        logger.info(f"🔍 [CHART PATTERN DEBUG] Chart pattern keys: {list(super_ai_result.get('chart_pattern_analysis', {}).keys())}")
+                    chart_value = super_ai_result.get('chart_pattern_analysis')
+                    logger.info(f"🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis key: {has_chart}")
+                    logger.info(f"🔍 [CHART PATTERN DEBUG] Chart pattern value type: {type(chart_value)}")
+                    if has_chart and isinstance(chart_value, dict):
+                        logger.info(f"🔍 [CHART PATTERN DEBUG] Chart pattern keys: {list(chart_value.keys())}")
+                    elif has_chart:
+                        logger.warning(f"⚠️ [CHART PATTERN DEBUG] chart_pattern_analysis exists but is {type(chart_value)} (should be dict)")
                 else:
                     logger.warning(f"⚠️ [CHART PATTERN DEBUG] super_ai_result is None! Cannot save chart patterns")
                 
-                if super_ai_result and super_ai_result.get('chart_pattern_analysis'):
+                # 🔥 FIX (Nov 23, 2025): Check if chart_pattern_analysis is a dict, not just if key exists
+                # Bug was: chart_pattern_analysis key existed but value was None, causing .keys() crash
+                chart_data = super_ai_result.get('chart_pattern_analysis') if super_ai_result else None
+                if chart_data and isinstance(chart_data, dict):
                     from super_ai_engine import get_super_ai
                     try:
                         # Use getter to access initialized SuperAI singleton
                         ai_engine = get_super_ai()
                         ai_engine.save_entry_pattern_to_database(
-                            pattern_analysis=super_ai_result.get('chart_pattern_analysis'),
+                            pattern_analysis=chart_data,
                             token_data=token_data,
                             signal_id=signal_record.id,
                             db_session=db.session
@@ -190,6 +198,8 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                     except Exception as pattern_error:
                         # Other errors (database issues, etc.) are non-fatal
                         logger.warning(f"⚠️ [DATABASE] Failed to save entry pattern (non-fatal): {pattern_error}")
+                else:
+                    logger.warning(f"⚠️ [DATABASE] No valid chart pattern data to save (chart_data is None or not dict)")
                 
                 db.session.commit()
                 logger.info(f"✅ [DATABASE WRITE SUCCESS] {token_name} ({signal_type}) - Record ID: {signal_record.id}")
