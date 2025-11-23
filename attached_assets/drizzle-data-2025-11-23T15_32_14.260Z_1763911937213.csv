@@ -1,0 +1,5 @@
+"column_name","data_type","is_nullable"
+"support_level","double precision","YES"
+"resistance_level","double precision","YES"
+"chart_pattern","character varying","YES"
+"trend_direction","character varying","YES"

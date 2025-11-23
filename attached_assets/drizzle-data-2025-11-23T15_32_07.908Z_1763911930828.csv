@@ -1,0 +1,4 @@
+"column_name","data_type","is_nullable"
+"moonshot_confidence","double precision","YES"
+"moonshot_classification","character varying","YES"
+"moonshot_reasoning","text","YES"
