@@ -1,0 +1,105 @@
+2025-11-24 01:09:09.26
+d047cc56
+User
+2025-11-23 17:09:09,269 - __main__ - INFO - ✅ Social verification PASSED for Chog
+
+2025-11-24 01:09:09.26
+d047cc56
+User
+2025-11-23 17:09:09,268 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for Chog (TweetScout: 67 ≥ Required: 40)
+2025-11-24 01:09:09.26
+d047cc56
+User
+2025-11-23 17:09:09,269 - social_verification - INFO - Social verification for Chog: ✅ PASS (Score: 85/100)
+2025-11-24 01:09:09.57
+d047cc56
+User
+2025-11-23 17:09:09,572 - __main__ - INFO - 🧠 Analyzing historical patterns for Chog
+2025-11-24 01:09:10.26
+d047cc56
+User
+2025-11-23 17:09:10,260 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: Chog
+2025-11-24 01:09:10.26
+d047cc56
+User
+2025-11-23 17:09:10,263 - super_ai - WARNING - ⚠️ [CHART PATTERN] Could not fetch price history for Chog: asyncio.run() cannot be called from a running event loop
+2025-11-24 01:09:25.08
+d047cc56
+User
+2025-11-23 17:09:25,084 - decision_maker - INFO - 🧪 Starting V2 conviction scoring for Chog
+2025-11-24 01:09:25.08
+d047cc56
+User
+2025-11-23 17:09:25,085 - super_ai - INFO - 🎯 [SUPER AI DECISION] Chog → LEARNING (58.0%)
+2025-11-24 01:09:25.08
+d047cc56
+User
+2025-11-23 17:09:25,084 - decision_maker - INFO - 🎯 Final V2 conviction score for Chog: 2/12 points
+2025-11-24 01:09:25.08
+d047cc56
+User
+2025-11-23 17:09:25,084 - super_ai - INFO - 🎯 [CONVICTION] Chog scored 2/15 points
+2025-11-24 01:09:25.08
+d047cc56
+User
+2025-11-23 17:09:25,084 - super_ai - INFO - 📚 [DATA COLLECTION] Chog: 58.0% confidence → LEARNING (limited data)
+2025-11-24 01:09:25.08
+d047cc56
+User
+2025-11-23 17:09:25,085 - __main__ - INFO - 🤖 SUPER AI DECISION: Chog → LEARNING (58.0%)
+2025-11-24 01:09:25.08
+d047cc56
+User
+2025-11-23 17:09:25,085 - __main__ - INFO - 💾 [PERSISTENCE] Attempting to save chart patterns for Chog...
+2025-11-24 01:09:25.08
+d047cc56
+User
+2025-11-23 17:09:25,085 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: Chog, Type: LEARNING, Session: N/A...
+2025-11-24 01:09:25.55
+d047cc56
+User
+2025-11-23 17:09:25,557 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] Chog (LEARNING) - Record ID: 561
+2025-11-24 01:09:26.37
+d047cc56
+User
+2025-11-23 17:09:26,370 - __main__ - INFO - ✅ [PERSISTENCE] Entry chart pattern saved to database for Chog
+2025-11-24 01:09:26.77
+d047cc56
+User
+2025-11-23 17:09:26,775 - __main__ - INFO - 📚 LEARNING SIGNAL: Chog - Approved for data collection
+2025-11-24 01:09:26.77
+d047cc56
+User
+2025-11-23 17:09:26,775 - __main__ - INFO - 🎯 SIGNAL APPROVED: Chog | LEARNING | Confidence: 58.0%
+2025-11-24 01:09:26.77
+d047cc56
+User
+2025-11-23 17:09:26,776 - __main__ - INFO - 🎯 LEARNING SIGNAL: Chog | LEARNING Mode | Confidence: 58.0%
+2025-11-24 01:09:26.91
+d047cc56
+User
+2025-11-23 17:09:26,912 - pipeline_metrics_logger - INFO - 📊 AI decision logged: Chog - DATA_COLLECTION (58.0% confidence)
+2025-11-24 01:09:26.92
+d047cc56
+User
+2025-11-23 17:09:26,919 - __main__ - INFO - 💾 Stored in historical memory: Chog
+2025-11-24 01:09:26.92
+d047cc56
+User
+2025-11-23 17:09:26,919 - historical_memory - INFO - 💾 Stored token profile: Chog (103109 MC, unknown)
+2025-11-24 01:09:27.11
+d047cc56
+User
+2025-11-23 17:09:27,110 - outcome_tracker - INFO - 🎯 Registered signal for tracking: Chog (LEARNING, conviction 5)
+2025-11-24 01:09:27.11
+d047cc56
+User
+2025-11-23 17:09:27,111 - __main__ - INFO - 📊 Registered for outcome tracking: Chog
+2025-11-24 01:09:27.12
+d047cc56
+User
+2025-11-23 17:09:27,125 - __main__ - INFO - ✅ Signal logged for performance tracking: Chog
+2025-11-24 01:09:27.12
+d047cc56
+User
+2025-11-23 17:09:27,125 - signal_performance_tracker - INFO - ✅ Signal logged for performance tracking: Chog

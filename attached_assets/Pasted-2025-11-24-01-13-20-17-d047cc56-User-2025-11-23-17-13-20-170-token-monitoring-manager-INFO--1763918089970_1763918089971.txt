@@ -1,0 +1,105 @@
+2025-11-24 01:13:20.17
+d047cc56
+User
+2025-11-23 17:13:20,170 - token_monitoring_manager - INFO - 💰 Chog: -13.1% ROI ($0.00008974) | MC: $89,648
+2025-11-24 01:13:36.17
+d047cc56
+User
+2025-11-23 17:13:36,175 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Chog: MC=$89,648, Liquidity=$28,932 (Ratio: 3.1x)
+2025-11-24 01:13:36.17
+d047cc56
+User
+2025-11-23 17:13:36,176 - token_monitoring_manager - INFO - 💰 Chog: -13.1% ROI ($0.00008974) | MC: $89,648
+
+2025-11-24 01:13:52.22
+d047cc56
+User
+2025-11-23 17:13:52,225 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Chog: MC=$90,777, Liquidity=$29,111 (Ratio: 3.1x)
+2025-11-24 01:13:52.22
+d047cc56
+User
+2025-11-23 17:13:52,225 - token_monitoring_manager - INFO - 💰 Chog: -12.0% ROI ($0.00009087) | MC: $90,777
+2025-11-24 01:13:52.95
+d047cc56
+User
+2025-11-23 17:13:52,950 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for Chog - skipping moonshot data save
+2025-11-24 01:14:09.53
+d047cc56
+User
+2025-11-23 17:14:09,531 - token_monitoring_manager - INFO - 💰 Chog: -12.0% ROI ($0.00009087) | MC: $90,777
+2025-11-24 01:14:09.53
+d047cc56
+User
+2025-11-23 17:14:09,531 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Chog: MC=$90,777, Liquidity=$29,111 (Ratio: 3.1x)
+2025-11-24 01:14:25.74
+d047cc56
+User
+2025-11-23 17:14:25,743 - token_monitoring_manager - INFO - 💰 Chog: -13.3% ROI ($0.00008946) | MC: $89,363
+2025-11-24 01:14:25.74
+d047cc56
+User
+2025-11-23 17:14:25,742 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Chog: MC=$89,363, Liquidity=$28,889 (Ratio: 3.1x)
+2025-11-24 01:14:42.11
+d047cc56
+User
+2025-11-23 17:14:42,108 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Chog: MC=$89,363, Liquidity=$28,889 (Ratio: 3.1x)
+2025-11-24 01:14:42.11
+d047cc56
+User
+2025-11-23 17:14:42,109 - token_monitoring_manager - INFO - 💰 Chog: -13.3% ROI ($0.00008946) | MC: $89,363
+2025-11-24 01:14:58.21
+d047cc56
+User
+2025-11-23 17:14:58,218 - token_monitoring_manager - INFO - 💰 Chog: -14.5% ROI ($0.00008830) | MC: $88,204
+2025-11-24 01:14:58.21
+d047cc56
+User
+2025-11-23 17:14:58,217 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Chog: MC=$88,204, Liquidity=$28,699 (Ratio: 3.1x)
+2025-11-24 01:14:59.18
+d047cc56
+User
+2025-11-23 17:14:59,189 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for Chog - skipping moonshot data save
+2025-11-24 01:15:15.22
+d047cc56
+User
+2025-11-23 17:15:15,221 - token_monitoring_manager - INFO - 💰 Chog: -14.5% ROI ($0.00008830) | MC: $88,204
+2025-11-24 01:15:15.22
+d047cc56
+User
+2025-11-23 17:15:15,221 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Chog: MC=$88,204, Liquidity=$28,699 (Ratio: 3.1x)
+2025-11-24 01:15:31.27
+d047cc56
+User
+2025-11-23 17:15:31,274 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Chog: MC=$84,112, Liquidity=$28,013 (Ratio: 3.0x)
+2025-11-24 01:15:31.27
+d047cc56
+User
+2025-11-23 17:15:31,274 - token_monitoring_manager - INFO - 💰 Chog: -18.4% ROI ($0.00008420) | MC: $84,112
+2025-11-24 01:15:47.51
+d047cc56
+User
+2025-11-23 17:15:47,515 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Chog: MC=$84,112, Liquidity=$28,013 (Ratio: 3.0x)
+2025-11-24 01:15:47.51
+d047cc56
+User
+2025-11-23 17:15:47,515 - token_monitoring_manager - INFO - 💰 Chog: -18.4% ROI ($0.00008420) | MC: $84,112
+2025-11-24 01:16:03.56
+d047cc56
+User
+2025-11-23 17:16:03,565 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Chog: MC=$84,419, Liquidity=$28,076 (Ratio: 3.0x)
+2025-11-24 01:16:03.56
+d047cc56
+User
+2025-11-23 17:16:03,565 - token_monitoring_manager - INFO - 💰 Chog: -18.1% ROI ($0.00008451) | MC: $84,419
+2025-11-24 01:16:04.22
+d047cc56
+User
+2025-11-23 17:16:04,220 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for Chog - skipping moonshot data save
+2025-11-24 01:16:20.17
+d047cc56
+User
+2025-11-23 17:16:20,179 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Chog: MC=$84,419, Liquidity=$28,076 (Ratio: 3.0x)
+2025-11-24 01:16:20.18
+d047cc56
+User
+2025-11-23 17:16:20,179 - token_monitoring_manager - INFO - 💰 Chog: -18.1% ROI ($0.00008451) | MC: $84,419

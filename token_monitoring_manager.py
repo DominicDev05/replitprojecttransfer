@@ -356,9 +356,9 @@ class TokenMonitor:
                 signal_type=getattr(self.state, 'signal_type', 'UNKNOWN'),  # 🔥 Added
                 conviction_score=getattr(self.state, 'conviction_score', 0),  # 🔥 Added
                 ai_confidence=getattr(self.state, 'ai_confidence', 0.0),  # 🔥 Added
-                tp1_target=self.state.take_profit_levels[0] if len(self.state.take_profit_levels) > 0 else None,  # 🔥 Added
-                tp2_target=self.state.take_profit_levels[1] if len(self.state.take_profit_levels) > 1 else None,  # 🔥 Added
-                tp3_target=self.state.take_profit_levels[2] if len(self.state.take_profit_levels) > 2 else None   # 🔥 Added
+                tp1_target=self.state.take_profit_levels[0].target_price if len(self.state.take_profit_levels) > 0 else None,  # 🔥 Extract price from TakeProfitLevel object
+                tp2_target=self.state.take_profit_levels[1].target_price if len(self.state.take_profit_levels) > 1 else None,  # 🔥 Extract price from TakeProfitLevel object
+                tp3_target=self.state.take_profit_levels[2].target_price if len(self.state.take_profit_levels) > 2 else None   # 🔥 Extract price from TakeProfitLevel object
             )
             logger.info(f"💾 [MONITORING_SESSION] Session {self.state.monitoring_session_id[:8]}... saved to database for {self.state.symbol}")
         except Exception as e:

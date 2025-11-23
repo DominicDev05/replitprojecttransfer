@@ -1,0 +1,121 @@
+2025-11-23 04:00:58.20
+8f1f8e56
+User
+2025-11-22 20:00:58,201 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Chog (dexId: pumpfun-amm)
+2025-11-23 04:00:58.20
+8f1f8e56
+User
+2025-11-22 20:00:58,202 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Chog ($206716 MC)
+2025-11-23 04:00:58.20
+8f1f8e56
+User
+2025-11-22 20:00:58,205 - solana_tracker_discovery - WARNING - ⚠️ [HIGH_5MIN_VOL] Chog (VERY_YOUNG, 0.1h): 667.8x 5min spike (threshold: 120.0x) - ALLOWING (Pump.fun protected)
+2025-11-23 04:03:59.34
+8f1f8e56
+User
+2025-11-22 20:03:59,344 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"7a5VS7641cczEqTVs8xgxYuWD3wvUR2DcS4CbUJtkjDd_5fLV6jRTo9ddCp7XrrJYbDd4YG6EFhCGdeqKiSzrDhmt","name":"Chog","symbol":"Chog","mint":"7a5VS7641cczEqTVs8xgxYuWD3wvUR2DcS4CbUJtkjDd","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmaQjTRT9z6t1M1w4vdm5k7KQo4RPJ5RHTdcLPwNQCXQA7","decimals":6,"hasSocials":true,"poolAddress":"5fLV6jRTo9ddCp7XrrJYbDd4YG6EFhCGdeqKiSzrDhmt","liquidityUsd":380254.49360338855,"marketCapUsd":218233.64625059543,"
+2025-11-23 04:03:59.34
+8f1f8e56
+User
+2025-11-22 20:03:59,344 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Chog (dexId: pumpfun-amm)
+2025-11-23 04:03:59.34
+8f1f8e56
+User
+2025-11-22 20:03:59,346 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Chog ($218234 MC)
+2025-11-23 04:03:59.34
+8f1f8e56
+User
+2025-11-22 20:03:59,346 - solana_tracker_discovery - INFO - ✅ Age validated: Chog (11.0 min old)
+2025-11-23 04:07:00.21
+8f1f8e56
+User
+2025-11-22 20:07:00,211 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"7a5VS7641cczEqTVs8xgxYuWD3wvUR2DcS4CbUJtkjDd_5fLV6jRTo9ddCp7XrrJYbDd4YG6EFhCGdeqKiSzrDhmt","name":"Chog","symbol":"Chog","mint":"7a5VS7641cczEqTVs8xgxYuWD3wvUR2DcS4CbUJtkjDd","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmaQjTRT9z6t1M1w4vdm5k7KQo4RPJ5RHTdcLPwNQCXQA7","decimals":6,"hasSocials":true,"poolAddress":"5fLV6jRTo9ddCp7XrrJYbDd4YG6EFhCGdeqKiSzrDhmt","liquidityUsd":394308.48408517684,"marketCapUsd":232243.48632137678,"
+2025-11-23 04:07:00.21
+8f1f8e56
+User
+2025-11-22 20:07:00,212 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Chog (dexId: pumpfun-amm)
+2025-11-23 04:07:00.21
+8f1f8e56
+User
+2025-11-22 20:07:00,213 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Chog (dexId: pumpfun-amm)
+2025-11-23 04:07:00.21
+8f1f8e56
+User
+2025-11-22 20:07:00,214 - solana_tracker_discovery - INFO - ✅ Age validated: Chog (14.0 min old)
+2025-11-23 04:07:00.21
+8f1f8e56
+User
+2025-11-22 20:07:00,214 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Chog ($232243 MC)
+2025-11-23 04:07:00.21
+8f1f8e56
+User
+2025-11-22 20:07:00,215 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Chog ($110659 MC)
+2025-11-23 04:07:00.21
+8f1f8e56
+User
+2025-11-22 20:07:00,215 - solana_tracker_discovery - INFO - ✅ Age validated: Chog (12.6 min old)
+2025-11-23 04:07:00.22
+8f1f8e56
+User
+2025-11-22 20:07:00,220 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: Chog - Liquidity/MC ratio 102.7% too high (max 100%)
+2025-11-23 04:07:00.22
+8f1f8e56
+User
+2025-11-22 20:07:00,219 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Chog - allowing processing
+2025-11-23 04:07:00.22
+8f1f8e56
+User
+2025-11-22 20:07:00,220 - solana_tracker_discovery - WARNING - ⚠️ [HIGH_5MIN_VOL] Chog (VERY_YOUNG, 0.2h): 672.4x 5min spike (threshold: 120.0x) - ALLOWING (Pump.fun protected)
+2025-11-23 04:07:00.22
+8f1f8e56
+User
+2025-11-22 20:07:00,221 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #1 for Chog: Liquidity/MC ratio 102.7% too high (max 100%)
+2025-11-23 04:13:02.08
+8f1f8e56
+User
+2025-11-22 20:13:02,081 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"7a5VS7641cczEqTVs8xgxYuWD3wvUR2DcS4CbUJtkjDd_5fLV6jRTo9ddCp7XrrJYbDd4YG6EFhCGdeqKiSzrDhmt","name":"Chog","symbol":"Chog","mint":"7a5VS7641cczEqTVs8xgxYuWD3wvUR2DcS4CbUJtkjDd","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmaQjTRT9z6t1M1w4vdm5k7KQo4RPJ5RHTdcLPwNQCXQA7","decimals":6,"hasSocials":true,"poolAddress":"5fLV6jRTo9ddCp7XrrJYbDd4YG6EFhCGdeqKiSzrDhmt","liquidityUsd":398690.0067817755,"marketCapUsd":232757.07872316052,"p
+2025-11-23 04:13:02.08
+8f1f8e56
+User
+2025-11-22 20:13:02,082 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Chog (dexId: pumpfun-amm)
+2025-11-23 04:16:04.11
+8f1f8e56
+User
+2025-11-22 20:16:04,112 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"7a5VS7641cczEqTVs8xgxYuWD3wvUR2DcS4CbUJtkjDd_5fLV6jRTo9ddCp7XrrJYbDd4YG6EFhCGdeqKiSzrDhmt","name":"Chog","symbol":"Chog","mint":"7a5VS7641cczEqTVs8xgxYuWD3wvUR2DcS4CbUJtkjDd","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmaQjTRT9z6t1M1w4vdm5k7KQo4RPJ5RHTdcLPwNQCXQA7","decimals":6,"hasSocials":true,"poolAddress":"5fLV6jRTo9ddCp7XrrJYbDd4YG6EFhCGdeqKiSzrDhmt","liquidityUsd":412645.43202785583,"marketCapUsd":246776.41683419282,"
+2025-11-23 04:16:04.11
+8f1f8e56
+User
+2025-11-22 20:16:04,113 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Chog (dexId: pumpfun-amm)
+2025-11-23 04:16:04.11
+8f1f8e56
+User
+2025-11-22 20:16:04,115 - solana_tracker_discovery - INFO - ✅ Age validated: Chog (23.0 min old)
+2025-11-23 04:16:04.11
+8f1f8e56
+User
+2025-11-22 20:16:04,115 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Chog ($246776 MC)
+2025-11-23 04:16:04.11
+8f1f8e56
+User
+2025-11-22 20:16:04,117 - token_retry_system - INFO - ⏰ [RetrySystem] Cooldown passed for Chog (attempt 2) - allowing retry
+2025-11-23 04:16:04.11
+8f1f8e56
+User
+2025-11-22 20:16:04,117 - solana_tracker_discovery - INFO - 🚫 PRE-SCREEN BLOCK: Chog - Liquidity/MC ratio 167.2% too high (max 100%)
+2025-11-23 04:16:04.11
+8f1f8e56
+User
+2025-11-22 20:16:04,117 - solana_tracker_discovery - WARNING - ⚠️ [HIGH_5MIN_VOL] Chog (VERY_YOUNG, 0.4h): 564.0x 5min spike (threshold: 120.0x) - ALLOWING (Pump.fun protected)
+
+2025-11-23 04:16:04.11
+8f1f8e56
+User
+2025-11-22 20:16:04,119 - token_retry_system - INFO - 📝 [RetrySystem] Recorded rejection #2 for Chog: Liquidity/MC ratio 167.2% too high (max 100%)
+2025-11-23 04:19:09.41
+8f1f8e56
+User
+2025-11-22 20:19:09,413 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"7a5VS7641cczEqTVs8xgxYuWD3wvUR2DcS4CbUJtkjDd_5fLV6jRTo9ddCp7XrrJYbDd4YG6EFhCGdeqKiSzrDhmt","name":"Chog","symbol":"Chog","mint":"7a5VS7641cczEqTVs8xgxYuWD3wvUR2DcS4CbUJtkjDd","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmaQjTRT9z6t1M1w4vdm5k7KQo4RPJ5RHTdcLPwNQCXQA7","decimals":6,"hasSocials":true,"poolAddress":"5fLV6jRTo9ddCp7XrrJYbDd4YG6EFhCGdeqKiSzrDhmt","liquidityUsd":414606.6001377642,"marketCapUsd":246822.30273631265,"p
+2025-11-23 04:19:09.41
+8f1f8e56
+User
+2025-11-22 20:19:09,414 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Chog (dexId: pumpfun-amm)

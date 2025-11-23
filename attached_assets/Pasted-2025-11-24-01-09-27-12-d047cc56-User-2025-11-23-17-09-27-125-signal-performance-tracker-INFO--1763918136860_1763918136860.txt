@@ -1,0 +1,136 @@
+2025-11-24 01:09:27.12
+d047cc56
+User
+2025-11-23 17:09:27,125 - signal_performance_tracker - INFO - ✅ Signal logged for performance tracking: Chog
+2025-11-24 01:09:27.12
+d047cc56
+User
+2025-11-23 17:09:27,125 - __main__ - INFO - ✅ Preparing signal: Chog - DATA_COLLECTION (58.0% confidence)
+2025-11-24 01:09:27.17
+d047cc56
+User
+2025-11-23 17:09:27,173 - unified_sender - INFO - 📚 [LEARNING BYPASS] Skipping consensus check for Chog - data collection signal
+2025-11-24 01:09:27.17
+d047cc56
+User
+2025-11-23 17:09:27,173 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Chog passed all deduplication layers
+2025-11-24 01:09:27.53
+d047cc56
+User
+2025-11-23 17:09:27,537 - unified_sender - INFO - ✅ [SAFETY_GATE] Fresh liquidity verified: $31,114 for Chog
+2025-11-24 01:09:28.15
+d047cc56
+User
+{"timestamp": "2025-11-23T17:09:28.154836", "event": "TELEGRAM_SEND", "token_address": "FfjR46Hmq6Bz5Hni4gAFymWwFBNKD1meBdWgLvAjpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Chog ($Chog)\n📐 FfjR46Hmq6Bz5Hni4gAFymWwFBNKD1meBdWgLvAjpump\n\n💎 Market Cap: $103K\n🕙 Created: 21 hours ago\n📈 5min Vol: $9K\n💧 Liquidity: $31K", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 2056, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1763917768, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Chog ($Chog)\n📐 FfjR46Hmq6Bz5Hni4gAFymWwFBNKD1meBdWgLvAjpump\n\n💎 Market Cap: $103K\n🕙 Created: 21 hours ago\n📈 5min Vol: $9K\n💧 Liquidity: $31K\n\n🧠 AI Analysis: Moderate AI confidence (58.0%) with limited historical data. Collecting performance data to improve AI accuracy and build pattern database.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 58%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium"}}}
+2025-11-24 01:09:28.53
+d047cc56
+User
+2025-11-23 17:09:28,530 - bulletproof_dedup - INFO - ✅ GLOBAL TRACKING: Chog marked as sent
+2025-11-24 01:09:28.53
+d047cc56
+User
+2025-11-23 17:09:28,532 - bulletproof_dedup - INFO - ✅ CONTENT TRACKING: Chog content hash marked as sent
+2025-11-24 01:09:28.53
+d047cc56
+User
+2025-11-23 17:09:28,533 - bulletproof_dedup - INFO - ✅ PROCESS TRACKING: Chog marked as sent by PID 15
+2025-11-24 01:09:28.53
+d047cc56
+User
+2025-11-23 17:09:28,533 - unified_sender - INFO - ✅ [UnifiedSender] BULLETPROOF tracking: buy for Chog marked across all processes
+2025-11-24 01:09:28.54
+d047cc56
+User
+2025-11-23 17:09:28,541 - offline_resistant_tracker - INFO - 🔒 OFFLINE-SAFE TRACKING: Chog_1763917768
+2025-11-24 01:09:28.54
+d047cc56
+User
+2025-11-23 17:09:28,544 - offline_resistant_tracker - INFO - ✅ Persistent log tracking successful for Chog_1763917768
+2025-11-24 01:09:28.54
+d047cc56
+User
+2025-11-23 17:09:28,547 - offline_resistant_tracker - INFO - ✅ Atomic temp file tracking successful for Chog_1763917768
+2025-11-24 01:09:28.55
+d047cc56
+User
+2025-11-23 17:09:28,553 - offline_resistant_tracker - INFO - ✅ Multiple backup tracking successful for Chog_1763917768
+2025-11-24 01:09:28.55
+d047cc56
+User
+2025-11-23 17:09:28,556 - offline_resistant_tracker - INFO - ✅ Immediate sync successful for Chog_1763917768
+2025-11-24 01:09:29.97
+d047cc56
+User
+2025-11-23 17:09:29,975 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: Chog (LEARNING, Score: 5, AI: 58.0%, Category: DATA_COLLECTION)
+2025-11-24 01:09:29.97
+d047cc56
+User
+2025-11-23 17:09:29,975 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for Chog (LEARNING)
+2025-11-24 01:09:29.97
+d047cc56
+User
+2025-11-23 17:09:29,975 - __main__ - INFO - 📤 Telegram signal sent for Chog
+2025-11-24 01:09:30.92
+d047cc56
+User
+2025-11-23 17:09:30,925 - __main__ - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for Chog (signal_type=LEARNING)
+2025-11-24 01:09:30.92
+d047cc56
+User
+2025-11-23 17:09:30,925 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Chog...
+2025-11-24 01:09:30.92
+d047cc56
+User
+2025-11-23 17:09:30,925 - __main__ - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.0001001, MC=$103108.65954076753, symbol=Chog
+2025-11-24 01:09:31.35
+d047cc56
+User
+2025-11-23 17:09:31,351 - token_monitoring_manager - INFO - 🆔 Started monitoring session 7d84faff... for Chog
+2025-11-24 01:09:31.35
+d047cc56
+User
+2025-11-23 17:09:31,352 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for Chog: [2.7, 4.5, 7.2]
+2025-11-24 01:09:31.35
+d047cc56
+User
+2025-11-23 17:09:31,354 - token_monitoring_manager - INFO - 🔍 Started monitoring Chog (FfjR46Hm...)
+2025-11-24 01:09:31.64
+d047cc56
+User
+2025-11-23 17:09:31,645 - chart_pattern_saver - ERROR - ❌ [MONITORING_SESSION] Failed to save session for Chog: (psycopg2.ProgrammingError) can't adapt type 'TakeProfitLevel'
+2025-11-24 01:09:31.64
+d047cc56
+User
+[parameters: {'monitoring_session_id': '7d84faff-1f3e-4d3e-92be-5d6e2b1715df', 'token_address': 'FfjR46Hmq6Bz5Hni4gAFymWwFBNKD1meBdWgLvAjpump', 'token_name': 'Chog', 'token_symbol': 'Chog', 'entry_price': 0.0001001, 'entry_market_cap': 103108, 'entry_liquidity': 30541, 'entry_timestamp': datetime.datetime(2025, 11, 23, 17, 9, 31, 583614), 'signal_type': 'LEARNING', 'conviction_score': 5, 'ai_confidence': 58.0, 'monitoring_active': True, 'tp_count': 0, 'tp1_target': TakeProfitLevel(level=1, target_price=0.00027027, target_multiplier=2.7, hit=False, hit_time=None), 'tp2_target': TakeProfitLevel(level=2, target_price=0.00045044999999999997, target_multiplier=4.5, hit=False, hit_time=None), 'tp3_target': TakeProfitLevel(level=3, target_price=0.00072072, target_multiplier=7.2, hit=False, hit_time=None), 'all_time_high_price': 0.0001001, 'all_time_high_roi': 0.0, 'all_time_high_timestamp': datetime.datetime(2025, 11, 23, 17, 9, 31, 583621), 'last_heartbeat_at': datetime.datetime(2025, 11, 23, 17, 9, 31, 583621), 'stop_reason': None, 'stopped_at': None, 'created_at': datetime.datetime(2025, 11, 23, 17, 9, 31, 585438), 'updated_at': datetime.datetime(2025, 11, 23, 17, 9, 31, 585441)}]
+2025-11-24 01:09:31.64
+d047cc56
+User
+2025-11-23 17:09:31,646 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 7d84faff... saved to database for Chog
+2025-11-24 01:09:31.64
+d047cc56
+User
+2025-11-23 17:09:31,646 - token_monitoring_manager - INFO - 🎯 Started monitoring Chog with 3 TP levels
+2025-11-24 01:09:31.97
+d047cc56
+User
+2025-11-23 17:09:31,974 - __main__ - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for Chog
+2025-11-24 01:09:35.19
+d047cc56
+User
+2025-11-23 17:09:35,190 - __main__ - INFO - 💾 [DATABASE] Token: Chog (FfjR46Hmq6Bz...)
+2025-11-24 01:09:35.19
+d047cc56
+User
+2025-11-23 17:09:35,191 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: Chog, Type: LEARNING, Session: 7d84faff...
+2025-11-24 01:09:35.61
+d047cc56
+User
+2025-11-23 17:09:35,613 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] Chog (LEARNING) - Record ID: 562
+2025-11-24 01:09:36.00
+d047cc56
+User
+2025-11-23 17:09:36,000 - __main__ - INFO - ✅ Processed token: Chog
+2025-11-24 01:09:36.58
+d047cc56
+User
+2025-11-23 17:09:36,585 - token_monitoring_manager - INFO - 💰 Chog: +12.7% ROI ($0.00011630) | MC: $116,228
