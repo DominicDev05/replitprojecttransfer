@@ -59,65 +59,67 @@ def save_entry_chart_pattern(
         bool: True if saved successfully, False otherwise
     """
     try:
-        with app.app_context():
-            # Create entry chart pattern record
-            pattern = EntryChartPatterns(
-                token_address=token_address,
-                token_symbol=token_symbol,
-                signal_timestamp=signal_timestamp or datetime.utcnow(),
-                signal_type=signal_type,
-                
-                # Candlestick patterns
-                candlestick_pattern=chart_data.get('candlestick_pattern'),
-                candlestick_confidence=chart_data.get('candlestick_confidence'),
-                
-                # Chart formations
-                chart_formation=chart_data.get('chart_formation'),
-                formation_signal=chart_data.get('formation_signal'),
-                formation_confidence=chart_data.get('formation_confidence'),
-                
-                # Technical indicators
-                rsi=chart_data.get('rsi'),
-                rsi_signal=chart_data.get('rsi_signal'),
-                trend_direction=chart_data.get('trend_direction'),
-                trend_strength=chart_data.get('trend_strength'),
-                
-                # Support/Resistance
-                support_level=chart_data.get('support_level'),
-                resistance_level=chart_data.get('resistance_level'),
-                entry_position=chart_data.get('entry_position'),
-                distance_from_support_pct=chart_data.get('distance_from_support_pct'),
-                distance_from_resistance_pct=chart_data.get('distance_from_resistance_pct'),
-                
-                # Fibonacci
-                fibonacci_retracement=chart_data.get('fibonacci_retracement'),
-                at_fibonacci_level=chart_data.get('at_fibonacci_level'),
-                
-                # Volume
-                volume_trend=chart_data.get('volume_trend'),
-                volume_breakout=chart_data.get('volume_breakout'),
-                
-                # Entry quality
-                entry_quality=chart_data.get('entry_quality'),
-                overextended_signals=chart_data.get('overextended_signals', 0)
-            )
+        # Create entry chart pattern record
+        pattern = EntryChartPatterns(
+            token_address=token_address,
+            token_symbol=token_symbol,
+            signal_timestamp=signal_timestamp or datetime.utcnow(),
+            signal_type=signal_type,
             
-            db.session.add(pattern)
-            db.session.commit()
+            # Candlestick patterns
+            candlestick_pattern=chart_data.get('candlestick_pattern'),
+            candlestick_confidence=chart_data.get('candlestick_confidence'),
             
-            logger.info(f"✅ [ENTRY_CHART_PATTERN] Saved for {token_symbol} ({token_address[:8]}...)")
-            logger.info(f"   Pattern: {chart_data.get('candlestick_pattern')} | Formation: {chart_data.get('chart_formation')}")
-            logger.info(f"   RSI: {chart_data.get('rsi')} | Trend: {chart_data.get('trend_direction')}")
+            # Chart formations
+            chart_formation=chart_data.get('chart_formation'),
+            formation_signal=chart_data.get('formation_signal'),
+            formation_confidence=chart_data.get('formation_confidence'),
             
-            return True
+            # Technical indicators
+            rsi=chart_data.get('rsi'),
+            rsi_signal=chart_data.get('rsi_signal'),
+            trend_direction=chart_data.get('trend_direction'),
+            trend_strength=chart_data.get('trend_strength'),
             
+            # Support/Resistance
+            support_level=chart_data.get('support_level'),
+            resistance_level=chart_data.get('resistance_level'),
+            entry_position=chart_data.get('entry_position'),
+            distance_from_support_pct=chart_data.get('distance_from_support_pct'),
+            distance_from_resistance_pct=chart_data.get('distance_from_resistance_pct'),
+            
+            # Fibonacci
+            fibonacci_retracement=chart_data.get('fibonacci_retracement'),
+            at_fibonacci_level=chart_data.get('at_fibonacci_level'),
+            
+            # Volume
+            volume_trend=chart_data.get('volume_trend'),
+            volume_breakout=chart_data.get('volume_breakout'),
+            
+            # Entry quality
+            entry_quality=chart_data.get('entry_quality'),
+            overextended_signals=chart_data.get('overextended_signals', 0)
+        )
+        
+        # Add to session without committing - let caller handle transaction
+        # This prevents conflicts with retry-wrapped transactions
+        from app import db
+        db.session.add(pattern)
+        db.session.flush()  # Flush to get ID without committing
+        
+        logger.info(f"✅ [ENTRY_CHART_PATTERN] Saved for {token_symbol} ({token_address[:8]}...)")
+        logger.info(f"   Pattern: {chart_data.get('candlestick_pattern')} | Formation: {chart_data.get('chart_formation')}")
+        logger.info(f"   RSI: {chart_data.get('rsi')} | Trend: {chart_data.get('trend_direction')}")
+        
+        return True
+        
     except Exception as e:
         logger.error(f"❌ [ENTRY_CHART_PATTERN] Failed to save for {token_symbol}: {e}")
-        if app.app_context:
-            try:
-                db.session.rollback()
-            except:
-                pass
+        try:
+            from app import db
+            db.session.rollback()
+        except:
+            pass
         return False
 
 
