@@ -1,0 +1,84 @@
+2025-11-23 20:08:34.00
+7a877dc0
+User
+2025-11-23 19:08:34,004 - social_verification - INFO - ❌ No TweetScout data for GHOULJAK - using intelligent fallback scoring
+2025-11-23 20:08:34.00
+7a877dc0
+User
+2025-11-23 19:08:34,005 - social_verification - INFO - 🔧 REALISTIC Fallback scoring for GHOULJAK:
+2025-11-23 20:08:34.00
+7a877dc0
+User
+2025-11-23 19:08:34,006 - social_verification - INFO - 📊 METRIC ANALYSIS for GHOULJAK (Fresh Low-Cap (≤$250K, <12h)):
+2025-11-23 20:08:34.00
+7a877dc0
+User
+2025-11-23 19:08:34,006 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for GHOULJAK (TweetScout: 63 ≥ Required: 30)
+2025-11-23 20:08:34.00
+7a877dc0
+User
+2025-11-23 19:08:34,007 - __main__ - INFO - ✅ Social verification PASSED for GHOULJAK
+2025-11-23 20:08:34.33
+7a877dc0
+User
+2025-11-23 19:08:34,329 - __main__ - INFO - 🧠 Analyzing historical patterns for GHOULJAK
+2025-11-23 20:08:34.33
+7a877dc0
+User
+2025-11-23 19:08:34,338 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: GHOULJAK
+2025-11-23 20:08:35.77
+7a877dc0
+User
+2025-11-23 19:08:35,770 - pipeline_metrics_logger - INFO - 📊 AI decision logged: GHOULJAK - DATA_COLLECTION (55.0% confidence)
+2025-11-23 20:08:35.78
+7a877dc0
+User
+2025-11-23 19:08:35,780 - __main__ - INFO - 💾 Stored in historical memory: GHOULJAK
+2025-11-23 20:08:35.78
+7a877dc0
+User
+2025-11-23 19:08:35,779 - historical_memory - INFO - 💾 Stored token profile: GHOULJAK (110618 MC, unknown)
+2025-11-23 20:08:35.96
+7a877dc0
+User
+2025-11-23 19:08:35,960 - outcome_tracker - INFO - 🎯 Registered signal for tracking: GHOULJAK (LEARNING, conviction 5)
+2025-11-23 20:08:35.96
+7a877dc0
+User
+2025-11-23 19:08:35,960 - __main__ - INFO - 📊 Registered for outcome tracking: GHOULJAK
+2025-11-23 20:08:36.02
+7a877dc0
+User
+2025-11-23 19:08:36,022 - signal_performance_tracker - INFO - ✅ Signal logged for performance tracking: GHOULJAK
+2025-11-23 20:08:36.02
+7a877dc0
+User
+2025-11-23 19:08:36,023 - __main__ - INFO - ✅ Signal logged for performance tracking: GHOULJAK
+2025-11-23 20:08:36.02
+7a877dc0
+User
+2025-11-23 19:08:36,023 - __main__ - INFO - ✅ Preparing signal: GHOULJAK - DATA_COLLECTION (55.0% confidence)
+2025-11-23 20:08:36.02
+7a877dc0
+User
+2025-11-23 19:08:36,027 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=GHOULJAK, signal_type=LEARNING
+2025-11-23 20:08:36.05
+7a877dc0
+User
+2025-11-23 19:08:36,056 - unified_sender - INFO - 📚 [LEARNING BYPASS] Skipping consensus check for GHOULJAK - data collection signal
+2025-11-23 20:08:36.05
+7a877dc0
+User
+2025-11-23 19:08:36,056 - unified_sender - INFO - >>> TELEGRAM SEND PATH: [send_buy_signal] signal_type=LEARNING, token=GHOULJAK
+2025-11-23 20:08:36.05
+7a877dc0
+User
+2025-11-23 19:08:36,056 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: GHOULJAK passed all deduplication layers
+2025-11-23 20:08:36.34
+7a877dc0
+User
+2025-11-23 19:08:36,345 - position_manager - INFO - ✅ Saved PositionContext for GHOULJAK
+2025-11-23 20:08:36.34
+7a877dc0
+User
+2025-11-23 19:08:36,346 - unified_sender - INFO - ✅ [LEARNING_APPROVED] GHOULJAK: 55.0% confidence passes 30% threshold for data collection

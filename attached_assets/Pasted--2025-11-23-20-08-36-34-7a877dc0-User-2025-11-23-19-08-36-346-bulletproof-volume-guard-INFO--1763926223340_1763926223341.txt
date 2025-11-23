@@ -1,0 +1,101 @@
+
+2025-11-23 20:08:36.34
+7a877dc0
+User
+2025-11-23 19:08:36,346 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] GHOULJAK (young, 1.2h): Volume ratio 7.66x, threshold 80.0x, all checks passed
+2025-11-23 20:08:36.34
+7a877dc0
+User
+2025-11-23 19:08:36,345 - bulletproof_volume_guard - WARNING - ⚠️ [HIGH_5MIN_VOL] GHOULJAK (young, 1.2h): 90.6x 5min spike (threshold: 80.0x) - ALLOWING (Pump.fun protected)
+2025-11-23 20:08:36.44
+7a877dc0
+User
+2025-11-23 19:08:36,445 - unified_sender - INFO - ✅ [SAFETY_GATE] Fresh liquidity verified: $34,449 for GHOULJAK
+2025-11-23 20:08:36.44
+7a877dc0
+User
+2025-11-23 19:08:36,445 - unified_sender - INFO - ✅ [SAFETY_GATE] GHOULJAK passed all safety checks (security verified, risk score acceptable)
+2025-11-23 20:08:36.44
+7a877dc0
+User
+2025-11-23 19:08:36,446 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: GHOULJAK - Confidence 55.0% meets 45% minimum for DATA_COLLECTION
+2025-11-23 20:08:36.57
+7a877dc0
+User
+🪙 GHOULJAK ($GHOULJAK)
+2025-11-23 20:08:37.28
+7a877dc0
+User
+2025-11-23 19:08:37,289 - bulletproof_dedup - INFO - ✅ GLOBAL TRACKING: GHOULJAK marked as sent
+2025-11-23 20:08:37.29
+7a877dc0
+User
+2025-11-23 19:08:37,292 - unified_sender - INFO - ✅ [UnifiedSender] BULLETPROOF tracking: buy for GHOULJAK marked across all processes
+2025-11-23 20:08:37.35
+7a877dc0
+User
+2025-11-23 19:08:37,354 - offline_resistant_tracker - INFO - ✅ Persistent log tracking successful for GHOULJAK_1763924917
+2025-11-23 20:08:37.36
+7a877dc0
+User
+2025-11-23 19:08:37,365 - offline_resistant_tracker - INFO - ✅ Multiple backup tracking successful for GHOULJAK_1763924917
+2025-11-23 20:08:41.28
+7a877dc0
+User
+2025-11-23 19:08:41,285 - __main__ - INFO - 💾 [DATABASE] Token: GHOULJAK (3sxmiw1rWqwq...)
+2025-11-23 20:08:41.28
+7a877dc0
+User
+2025-11-23 19:08:41,286 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: GHOULJAK, Type: LEARNING, Session: dc9e01dc...
+2025-11-23 20:08:41.72
+7a877dc0
+User
+2025-11-23 19:08:41,719 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] GHOULJAK (LEARNING) - Record ID: 564
+2025-11-23 20:08:42.03
+7a877dc0
+User
+2025-11-23 19:08:42,032 - __main__ - INFO - ✅ Processed token: GHOULJAK
+2025-11-23 20:08:42.56
+7a877dc0
+User
+2025-11-23 19:08:42,569 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$110,026, Liquidity=$33,975 (Ratio: 3.2x)
+2025-11-23 20:09:18.66
+7a877dc0
+User
+2025-11-23 19:09:18,665 - token_monitoring_manager - INFO - 🏆 GHOULJAK: NEW ATH - Price: $0.00011930, MC: $119,393
+2025-11-23 20:09:18.66
+7a877dc0
+User
+2025-11-23 19:09:18,665 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$119,393, Liquidity=$35,418 (Ratio: 3.4x)
+2025-11-23 20:09:56.07
+7a877dc0
+User
+2025-11-23 19:09:56,073 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$126,390, Liquidity=$36,460 (Ratio: 3.5x)
+2025-11-23 20:09:56.07
+7a877dc0
+User
+2025-11-23 19:09:56,073 - token_monitoring_manager - INFO - 💰 GHOULJAK: +14.3% ROI ($0.00012630) | MC: $126,390
+2025-11-23 20:09:56.07
+7a877dc0
+User
+2025-11-23 19:09:56,073 - token_monitoring_manager - INFO - 🏆 GHOULJAK: NEW ATH - Price: $0.00012630, MC: $126,390
+2025-11-23 20:09:56.81
+7a877dc0
+User
+2025-11-23 19:09:56,812 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for GHOULJAK - skipping moonshot data save
+2025-11-23 20:10:57.77
+7a877dc0
+User
+2025-11-23 19:10:57,774 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$116,349, Liquidity=$35,017 (Ratio: 3.3x)
+2025-11-23 20:10:58.43
+7a877dc0
+User
+2025-11-23 19:10:58,433 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for GHOULJAK - skipping moonshot data save
+2025-11-23 20:11:42.33
+7a877dc0
+User
+2025-11-23 19:11:42,331 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: GHOULJAK (dexId: pumpfun-amm)
+2025-11-23 20:11:42.33
+7a877dc0
+User
+2025-11-23 19:11:42,333 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: GHOULJAK ($121271 MC)

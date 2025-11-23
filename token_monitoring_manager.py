@@ -1592,7 +1592,7 @@ class TokenMonitoringManager:
                 # Recover monitoring
                 monitor = TokenMonitor(state, self)
                 self.monitors[state.address] = monitor
-                await monitor.start_monitoring()
+                await monitor.start_monitoring()  # 🔥 This already saves session to DB (line 348)
                 recovered += 1
                 
             except Exception as e:

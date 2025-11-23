@@ -1,0 +1,101 @@
+
+2025-11-23 20:11:42.33
+7a877dc0
+User
+2025-11-23 19:11:42,333 - solana_tracker_discovery - INFO - ✅ Age validated: GHOULJAK (76.3 min old)
+2025-11-23 20:11:42.34
+7a877dc0
+User
+2025-11-23 19:11:42,344 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for GHOULJAK - allowing processing
+2025-11-23 20:12:05.48
+7a877dc0
+User
+2025-11-23 19:12:05,485 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$118,418, Liquidity=$35,347 (Ratio: 3.4x)
+2025-11-23 20:12:06.30
+7a877dc0
+User
+2025-11-23 19:12:06,302 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for GHOULJAK - skipping moonshot data save
+2025-11-23 20:13:19.98
+7a877dc0
+User
+2025-11-23 19:13:19,984 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$123,072, Liquidity=$36,089 (Ratio: 3.4x)
+2025-11-23 20:13:19.98
+7a877dc0
+User
+2025-11-23 19:13:19,985 - token_monitoring_manager - INFO - 💰 GHOULJAK: +11.3% ROI ($0.00012300) | MC: $123,072
+2025-11-23 20:13:20.64
+7a877dc0
+User
+2025-11-23 19:13:20,643 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for GHOULJAK - skipping moonshot data save
+2025-11-23 20:14:21.88
+7a877dc0
+User
+2025-11-23 19:14:21,880 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$116,555, Liquidity=$35,130 (Ratio: 3.3x)
+2025-11-23 20:14:22.86
+7a877dc0
+User
+2025-11-23 19:14:22,868 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for GHOULJAK - skipping moonshot data save
+2025-11-23 20:14:50.66
+7a877dc0
+User
+2025-11-23 19:14:50,661 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: GHOULJAK (dexId: pumpfun-amm)
+2025-11-23 20:14:50.66
+7a877dc0
+User
+2025-11-23 19:14:50,663 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: GHOULJAK ($104952 MC)
+2025-11-23 20:14:50.66
+7a877dc0
+User
+2025-11-23 19:14:50,663 - solana_tracker_discovery - INFO - ✅ Age validated: GHOULJAK (79.4 min old)
+2025-11-23 20:15:29.79
+7a877dc0
+User
+2025-11-23 19:15:29,790 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$111,520, Liquidity=$34,381 (Ratio: 3.2x)
+2025-11-23 20:15:30.46
+7a877dc0
+User
+2025-11-23 19:15:30,461 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for GHOULJAK - skipping moonshot data save
+2025-11-23 20:16:01.34
+7a877dc0
+User
+2025-11-23 19:16:01,343 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$120,362, Liquidity=$35,753 (Ratio: 3.4x)
+2025-11-23 20:16:35.46
+7a877dc0
+User
+2025-11-23 19:16:35,462 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$113,217, Liquidity=$34,691 (Ratio: 3.3x)
+2025-11-23 20:16:36.13
+7a877dc0
+User
+2025-11-23 19:16:36,131 - ai_exit_decision_engine - WARNING - ⚠️ No active position_contexts found for GHOULJAK - skipping moonshot data save
+2025-11-23 20:17:07.10
+7a877dc0
+User
+2025-11-23 19:17:07,100 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for GHOULJAK: MC=$127,359, Liquidity=$36,811 (Ratio: 3.5x)
+2025-11-23 20:17:07.10
+7a877dc0
+User
+2025-11-23 19:17:07,100 - token_monitoring_manager - INFO - 🏆 GHOULJAK: NEW ATH - Price: $0.00012730, MC: $127,359
+2025-11-23 20:17:07.10
+7a877dc0
+User
+2025-11-23 19:17:07,100 - token_monitoring_manager - INFO - 💰 GHOULJAK: +15.1% ROI ($0.00012730) | MC: $127,359
+2025-11-23 20:17:55.92
+7a877dc0
+User
+2025-11-23 19:17:55,924 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: GHOULJAK (dexId: pumpfun-amm)
+2025-11-23 20:17:55.92
+7a877dc0
+User
+2025-11-23 19:17:55,926 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: GHOULJAK ($107670 MC)
+2025-11-23 20:17:55.92
+7a877dc0
+User
+2025-11-23 19:17:55,926 - solana_tracker_discovery - INFO - ✅ Age validated: GHOULJAK (82.5 min old)
+2025-11-23 20:17:55.93
+7a877dc0
+User
+2025-11-23 19:17:55,938 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for GHOULJAK - allowing processing
+2025-11-23 20:17:55.93
+7a877dc0
+User
+2025-11-23 19:17:55,939 - solana_tracker_discovery - INFO - ✅ Added token to batch: GHOULJAK - Pipeline will handle security verification

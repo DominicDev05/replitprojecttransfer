@@ -1,0 +1,92 @@
+2025-11-23 18:09:25.08
+d047cc56
+User
+2025-11-23 17:09:25,084 - meta_matcher - INFO - Meta Trend Matcher initialized with trending keywords
+2025-11-23 18:09:26.86
+d047cc56
+User
+2025-11-23 17:09:26,864 - pipeline_metrics_logger - INFO - 📊 Pipeline Metrics Logger initialized
+2025-11-23 18:09:27.08
+d047cc56
+User
+2025-11-23 17:09:27,083 - outcome_tracker - INFO - 📊 Outcome Tracker initialized
+2025-11-23 18:09:27.18
+d047cc56
+User
+2025-11-23 17:09:27,179 - position_manager - INFO - 🤝 Position Manager initialized - AI Consensus active
+2025-11-23 18:09:28.54
+d047cc56
+User
+2025-11-23 17:09:28,541 - offline_resistant_tracker - INFO - ✅ Offline-resistant tracker initialized
+2025-11-23 18:24:40.15
+7a877dc0
+User
+2025-11-23 17:24:40,153 - market_validator - INFO - Simple Market Validator initialized
+2025-11-23 18:24:50.09
+7a877dc0
+User
+2025-11-23 17:24:50,092 - unified_sender - INFO - ✅ HourlyMetricsDB initialized in UnifiedSender
+2025-11-23 18:24:50.10
+7a877dc0
+User
+2025-11-23 17:24:50,102 - rejection_tracker - INFO - Rejection tracker initialized: rejection_data
+2025-11-23 18:24:50.86
+7a877dc0
+User
+2025-11-23 17:24:50,862 - monitoring_hooks - INFO - ✅ Monitoring hooks system initialized
+2025-11-23 18:24:50.86
+7a877dc0
+User
+2025-11-23 17:24:50,864 - roi_tracker - INFO - 🎯 Real-Time ROI Tracker initialized
+2025-11-23 18:24:50.86
+7a877dc0
+User
+2025-11-23 17:24:50,866 - signal_ratio_manager - INFO - 🎯 Signal Ratio Manager initialized - enforcing 80/20 bullish/learning ratio
+2025-11-23 18:24:51.18
+7a877dc0
+User
+2025-11-23 17:24:51,188 - berlin_hourly_scheduler - INFO - ✅ Berlin Hourly Scheduler initialized with DURABLE PostgreSQL persistence
+2025-11-23 18:24:51.19
+7a877dc0
+User
+2025-11-23 17:24:51,198 - __main__ - INFO - ✅ Flask app context initialized for database operations
+2025-11-23 18:24:57.59
+7a877dc0
+User
+2025-11-23 17:24:57,596 - super_ai - INFO - 🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE
+2025-11-23 18:24:58.49
+7a877dc0
+User
+2025-11-23 17:24:58,498 - passive_learning - INFO - 🎓 Passive Learning Tracker initialized
+2025-11-23 18:24:58.52
+7a877dc0
+User
+2025-11-23 17:24:58,525 - social_verification - INFO - Social Verifier initialized with TweetScout API
+2025-11-23 18:43:47.98
+7a877dc0
+User
+2025-11-23 17:43:47,984 - historical_memory - INFO - ✅ Historical database initialized
+2025-11-23 18:43:47.98
+7a877dc0
+User
+2025-11-23 17:43:47,984 - historical_memory - INFO - 🧠 Historical Memory System initialized
+2025-11-23 18:44:03.98
+7a877dc0
+User
+2025-11-23 17:44:03,987 - meta_matcher - INFO - Meta Trend Matcher initialized with trending keywords
+2025-11-23 20:08:35.92
+7a877dc0
+User
+2025-11-23 19:08:35,927 - outcome_tracker - INFO - 📊 Outcome Tracker initialized
+2025-11-23 20:08:36.06
+7a877dc0
+User
+2025-11-23 19:08:36,064 - position_manager - INFO - 🤝 Position Manager initialized - AI Consensus active
+2025-11-23 20:08:37.35
+7a877dc0
+User
+2025-11-23 19:08:37,350 - offline_resistant_tracker - INFO - ✅ Offline-resistant tracker initialized
+2025-11-23 20:08:43.35
+7a877dc0
+User
+2025-11-23 19:08:43,352 - exit_learning_analyzer - INFO - 🎓 ExitLearningAnalyzer initialized
