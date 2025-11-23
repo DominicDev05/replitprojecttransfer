@@ -546,7 +546,21 @@ class SuperAIEngine:
         """
         Analyze candlestick and chart patterns for entry signal
         Returns pattern analysis with bullish/bearish/neutral signal
+        
+        LEARNING MODE: Returns minimal data instead of None for data collection
         """
+        def _create_minimal_pattern(reason: str, data_points: int = 0) -> Dict[str, Any]:
+            """Return minimal pattern data for LEARNING signal data collection"""
+            return {
+                'primary_signal': 'neutral',
+                'confidence': 0.0,
+                'pattern_count': 0,
+                'patterns': [],
+                'data_status': 'INSUFFICIENT_DATA',
+                'data_points': data_points,
+                'failure_reason': reason
+            }
+        
         try:
             # Try to get price history from token_data first
             price_history = token_data.get('price_history', [])
@@ -561,8 +575,8 @@ class SuperAIEngine:
                 token_name = token_data.get('name', 'Unknown')
                 
                 if not token_address:
-                    logger.warning(f"⚠️ [CHART PATTERN] No token address for {token_name} - cannot fetch price history")
-                    return None
+                    logger.warning(f"⚠️ [CHART PATTERN] No token address for {token_name} - using minimal data for LEARNING")
+                    return _create_minimal_pattern('NO_ADDRESS', 0)
                 
                 # Fetch price history
                 analyzer = ChartAnalyzer()
@@ -575,11 +589,11 @@ class SuperAIEngine:
                         prices = [p.get('price', p.get('current_price', 0)) for p in price_data]
                     else:
                         data_points = len(price_data) if price_data else 0
-                        logger.warning(f"⚠️ [CHART PATTERN] Insufficient price history for {token_name}: {data_points} points (need 3+)")
-                        return None
+                        logger.warning(f"⚠️ [CHART PATTERN] Insufficient price history for {token_name}: {data_points} points - using minimal data for LEARNING")
+                        return _create_minimal_pattern('INSUFFICIENT_HISTORY', data_points)
                 except Exception as e:
-                    logger.warning(f"⚠️ [CHART PATTERN] Could not fetch price history for {token_name}: {e}")
-                    return None
+                    logger.warning(f"⚠️ [CHART PATTERN] Could not fetch price history for {token_name}: {e} - using minimal data for LEARNING")
+                    return _create_minimal_pattern(f'FETCH_FAILED: {str(e)}', 0)
             else:
                 # Extract price list from provided data
                 if isinstance(price_history[0], dict):
@@ -590,6 +604,10 @@ class SuperAIEngine:
             # Detect candlestick patterns
             pattern_analysis = candlestick_detector.detect_patterns(prices)
             
+            # Mark as complete data (not insufficient)
+            pattern_analysis['data_status'] = 'COMPLETE'
+            pattern_analysis['data_points'] = len(prices)
+            
             logger.info(f"📊 Chart Pattern Analysis: {pattern_analysis.get('primary_signal', 'neutral')} "
                        f"(confidence: {pattern_analysis.get('confidence', 0):.2f}, "
                        f"patterns: {pattern_analysis.get('pattern_count', 0)})")
@@ -597,8 +615,8 @@ class SuperAIEngine:
             return pattern_analysis
             
         except Exception as e:
-            logger.error(f"Error analyzing chart patterns: {e}")
-            return None
+            logger.error(f"❌ [CHART PATTERN] Error analyzing chart patterns: {e} - using minimal data for LEARNING")
+            return _create_minimal_pattern(f'ANALYSIS_ERROR: {str(e)}', 0)
     
     def _calculate_fallback_score(self, token_data: Dict[str, Any]) -> float:
         """Fallback heuristics when no historical patterns found"""

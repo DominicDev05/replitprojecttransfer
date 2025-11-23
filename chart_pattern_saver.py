@@ -101,11 +101,11 @@ def save_entry_chart_pattern(
             overextended_signals=chart_data.get('overextended_signals', 0)
         )
         
-        # Add to session without committing - let caller handle transaction
-        # This prevents conflicts with retry-wrapped transactions
+        # Add to session and commit to persist data
         from app import db
         db.session.add(pattern)
-        db.session.flush()  # Flush to get ID without committing
+        db.session.flush()  # Write to PostgreSQL buffer
+        db.session.commit()  # 🔥 CRITICAL FIX: Commit transaction to persist data!
         
         logger.info(f"✅ [ENTRY_CHART_PATTERN] Saved for {token_symbol} ({token_address[:8]}...)")
         logger.info(f"   Pattern: {chart_data.get('candlestick_pattern')} | Formation: {chart_data.get('chart_formation')}")
@@ -215,7 +215,8 @@ def save_exit_chart_pattern(
             )
             
             db.session.add(pattern)
-            db.session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
+            db.session.flush()  # Write to PostgreSQL buffer
+            db.session.commit()  # 🔥 CRITICAL FIX: Commit transaction to persist data!
             
             logger.info(f"✅ [EXIT_CHART_PATTERN] Saved for {token_symbol} ({token_address[:8]}...)")
             logger.info(f"   Exit Type: {exit_type} | ROI: {roi_at_exit:.1f}%")
