@@ -36,13 +36,20 @@ class DynamicExitThreshold:
             self.base_threshold = 0.40
         
         # ROI-based adjustments
+        # FIX (Nov 24, 2025): Added NEGATIVE ROI tiers to prevent blocking exits when losing money
+        # Root cause: bel token hit -15.8% ROI, AI wanted to exit (0.910 score) but threshold
+        # was 0.55, blocking exit → continued to -42% loss
+        # Philosophy: NEGATIVE ROI = Make exits EASIER to protect capital
         self.roi_thresholds = {
-            100: 0.05,  # At 100%+ ROI, only need 0.05 gap (very easy to exit)
-            75: 0.10,   # At 75% ROI, need 0.10 gap
-            50: 0.15,   # At 50% ROI, need 0.15 gap
-            25: 0.25,   # At 25% ROI, need 0.25 gap
-            10: 0.35,   # At 10% ROI, need 0.35 gap
-            0: 0.40     # Below 10% ROI, need full 0.40 gap (conservative)
+            100: 0.05,   # At 100%+ ROI, only need 0.05 gap (very easy to exit)
+            75: 0.10,    # At 75% ROI, need 0.10 gap
+            50: 0.15,    # At 50% ROI, need 0.15 gap
+            25: 0.25,    # At 25% ROI, need 0.25 gap
+            10: 0.35,    # At 10% ROI, need 0.35 gap
+            0: 0.40,     # 0-10% ROI, need full 0.40 gap (conservative)
+            -10: 0.30,   # 🔥 NEGATIVE: -10 to 0% → easier exit (protect capital)
+            -25: 0.20,   # 🔥 NEGATIVE: -25 to -10% → much easier exit (stop bleeding)
+            -40: 0.10    # 🔥 NEGATIVE: Below -40% → very easy exit (damage control)
         }
         
         # Time-based adjustments (reduce threshold as position ages)
@@ -166,14 +173,21 @@ class DynamicExitThreshold:
         parts = []
         
         # ROI component
+        # FIX (Nov 24, 2025): Added negative ROI messaging to show "easier exit" logic
         if current_roi >= 75:
             parts.append(f"Very high ROI ({current_roi:.1f}%) → low threshold")
         elif current_roi >= 50:
             parts.append(f"High ROI ({current_roi:.1f}%) → reduced threshold")
         elif current_roi >= 25:
             parts.append(f"Moderate ROI ({current_roi:.1f}%) → standard threshold")
-        else:
+        elif current_roi >= 0:
             parts.append(f"Low ROI ({current_roi:.1f}%) → conservative threshold")
+        elif current_roi >= -10:
+            parts.append(f"Small loss ({current_roi:.1f}%) → easier exit to protect capital")
+        elif current_roi >= -25:
+            parts.append(f"Moderate loss ({current_roi:.1f}%) → much easier exit to stop bleeding")
+        else:
+            parts.append(f"Major loss ({current_roi:.1f}%) → very easy exit for damage control")
         
         # Time component
         if time_adj < -0.01:

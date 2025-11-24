@@ -54,3 +54,45 @@ A 5-stage profit-taking pipeline utilizes chart analysis and historical learning
 - **AsyncIO**: Asynchronous processing and queue management.
 - **Requests Library**: Handles HTTP client operations.
 - **PostgreSQL**: Database for persistent storage.
+
+## Recent Critical Bug Fixes
+
+### Dynamic Exit Threshold Fix (Nov 24, 2025)
+**Problem**: bel token disaster - AI wanted to exit at -15.8% ROI (exit score 0.910) but threshold system blocked it → token dumped to -42% → went to ZERO.
+
+**Root Cause**: Dynamic threshold system lacked negative ROI tiers, defaulting to learned base threshold (0.55) which was too conservative for losing positions. The system used backwards logic: "Low ROI = be conservative" which prevented exits when LOSING MONEY.
+
+**Solution Implemented (dynamic_exit_threshold.py)**:
+Added negative ROI tiers to make exits EASIER when losing money:
+- 0 to -10% ROI: 0.30 threshold (easier exit to protect capital)
+- -10% to -25% ROI: 0.20 threshold (much easier to stop bleeding)
+- Below -25% ROI: 0.10 threshold (very easy for damage control)
+
+**Expected Impact**:
+- Negative ROI exits no longer blocked by conservative thresholds
+- Capital preservation when AI detects exhaustion signals
+- bel scenario (-15.8% ROI, 0.910 exit score): Now exits with 0.30 threshold instead of being blocked by 0.55
+
+### Chart Pattern Analysis Fix (Nov 24, 2025)
+**Problem**: exit_chart_patterns table empty (0 rows) - AI unable to learn from historical exit patterns.
+
+**Root Cause**: ChartAnalyzer not called before AI exit decisions, leaving pattern_analysis NULL → exit pattern saving code skipped.
+
+**Solution Implemented (token_monitoring_manager.py)**:
+Added async ChartAnalyzer calls before `ai_exit_engine.make_exit_decision()` to fetch both chart_result (indicators/trends) and price_history (raw candlesticks) for pattern analysis.
+
+**Expected Impact**:
+- exit_chart_patterns table now populates on every exit
+- AI can learn from historical patterns to improve future decisions
+
+### roi_pct KeyError Fix (Nov 24, 2025)
+**Problem**: AI crashed with "Error in decision making: 'roi_pct'" during exit decisions.
+
+**Root Cause**: dynamic_exit_threshold.calculate_threshold() returned dict without roi_pct field that AI logging expected.
+
+**Solution Implemented (dynamic_exit_threshold.py)**:
+Added roi_pct, time_in_position_minutes, tp_count to threshold_result dict on both success and fallback paths.
+
+**Expected Impact**:
+- AI exit decisions no longer crash
+- Complete threshold logging for debugging
