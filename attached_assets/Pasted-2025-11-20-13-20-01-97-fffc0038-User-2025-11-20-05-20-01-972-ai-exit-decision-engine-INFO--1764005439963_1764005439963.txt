@@ -1,0 +1,104 @@
+2025-11-20 13:20:01.97
+fffc0038
+User
+2025-11-20 05:20:01,972 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Hold position: strong momentum continues, early in potential move. ROI: +26.7%...
+2025-11-20 13:28:27.30
+fffc0038
+User
+2025-11-20 05:28:27,304 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Hold position: strong momentum continues, early in potential move. ROI: +27.4%...
+2025-11-20 14:54:01.95
+fffc0038
+User
+2025-11-20 06:54:01,958 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Hold position: no clear exit signals. ROI: +32.3%...
+2025-11-20 15:46:17.27
+fffc0038
+User
+2025-11-20 07:46:17,274 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Hold position: strong momentum continues. ROI: +54.1%...
+2025-11-20 15:51:47.20
+fffc0038
+User
+2025-11-20 07:51:47,206 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Hold position: strong momentum continues. ROI: +55.1%...
+2025-11-20 16:37:47.14
+fffc0038
+User
+2025-11-20 08:37:47,149 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Take 25% profits: TP 1/3, ⚠️ ATH DUMP: -36.7% from ATH (128%), moderate reversal risk. Current ROI: +44.4%...
+2025-11-20 16:47:36.99
+fffc0038
+User
+2025-11-20 08:47:36,990 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Take 50% profits: TP 1/3, 🚨 SEVERE DUMP: -40.3% from ATH (128%), moderate reversal risk. Current ROI: +36.2%...
+2025-11-20 16:48:42.05
+fffc0038
+User
+2025-11-20 08:48:42,052 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Take 50% profits: TP 1/3, 🚨 SEVERE DUMP: -40.3% from ATH (128%), moderate reversal risk. Current ROI: +36.2%...
+2025-11-20 16:49:47.15
+fffc0038
+User
+2025-11-20 08:49:47,159 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Take 45% profits: TP 1/3, ⚠️ ATH DUMP: -39.7% from ATH (128%), moderate reversal risk. Current ROI: +37.6%...
+2025-11-20 17:11:32.07
+fffc0038
+User
+2025-11-20 09:11:32,071 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Take 45% profits: TP 1/3, moderate reversal risk. Current ROI: +40.8%...
+2025-11-20 17:33:17.57
+fffc0038
+User
+2025-11-20 09:33:17,569 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Take 50% profits: TP 1/3, moderate reversal risk. Current ROI: +34.8%...
+2025-11-20 17:34:22.40
+fffc0038
+User
+2025-11-20 09:34:22,402 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Take 50% profits: TP 1/3, moderate reversal risk. Current ROI: +35.0%...
+2025-11-20 17:35:26.94
+fffc0038
+User
+2025-11-20 09:35:26,941 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Take 50% profits: TP 1/3, moderate reversal risk. Current ROI: +35.0%...
+2025-11-20 17:37:37.59
+fffc0038
+User
+2025-11-20 09:37:37,592 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Take 50% profits: TP 1/3, moderate reversal risk. Current ROI: +35.0%...
+2025-11-20 17:43:02.10
+fffc0038
+User
+2025-11-20 09:43:02,104 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Hold position: strong momentum continues, early in potential move. ROI: +0.3%...
+2025-11-20 17:44:11.99
+fffc0038
+User
+2025-11-20 09:44:11,996 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Take 50% profits: TP 1/3, moderate reversal risk. Current ROI: +28.1%...
+2025-11-20 17:52:51.96
+fffc0038
+User
+2025-11-20 09:52:51,960 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Take 25% profits: TP 1/3, moderate reversal risk. Current ROI: +43.5%...
+2025-11-20 17:54:57.76
+fffc0038
+User
+2025-11-20 09:54:57,762 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: AI Full Exit: Full exit: risk management. Final ROI: -4.3%...
+2025-11-20 19:39:01.99
+fffc0038
+User
+2025-11-20 11:39:01,992 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Hold position: strong momentum continues, early in potential move. ROI: +3.1%...
+2025-11-20 19:43:47.81
+fffc0038
+User
+2025-11-20 11:43:47,815 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: Loss protection - TP 1/3, ⚠️ ATH DUMP: -25.5% from ATH (17%), moderate reversal risk. Current ROI: -...
+2025-11-20 23:20:16.66
+6ff5185e
+User
+2025-11-20 15:20:16,667 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: Major Drawdown: 36.6% from peak...
+2025-11-22 04:09:41.59
+3b806a27
+User
+2025-11-21 20:09:41,592 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: Fallback Trailing Stop: 15.1% retracement...
+2025-11-22 07:26:22.48
+9da797ed
+User
+2025-11-21 23:26:22,484 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: Stop Loss: -52.0% loss exceeds 50.0% limit...
+2025-11-22 21:36:13.62
+8f1f8e56
+User
+2025-11-22 13:36:13,620 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: Stop Loss: -53.4% loss exceeds 50.0% limit...
+2025-11-23 12:38:35.07
+b35ddf04
+User
+2025-11-23 04:38:35,070 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: Stop Loss: -96.9% loss exceeds 50.0% limit...
+2025-11-24 14:03:33.56
+e573e24c
+User
+2025-11-24 06:03:33,562 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: Stop Loss: -56.9% loss exceeds 50.0% limit...

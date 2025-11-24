@@ -1,0 +1,105 @@
+2025-11-19 19:49:13.18
+ea0fae43
+User
+2025-11-19 11:49:13,186 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] Thank You → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.77
+2025-11-19 19:51:38.12
+ea0fae43
+User
+2025-11-19 11:51:38,125 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] Thank You → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.81
+2025-11-19 20:24:33.11
+ea0fae43
+User
+2025-11-19 12:24:33,112 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] zkRune → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.74
+2025-11-20 10:29:41.99
+fffc0038
+User
+2025-11-20 02:29:41,994 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.50
+2025-11-20 11:15:42.39
+fffc0038
+User
+2025-11-20 03:15:42,398 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 4chan /biz/raelite → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 1.00
+2025-11-20 11:29:42.14
+fffc0038
+User
+2025-11-20 03:29:42,146 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 4chan /biz/raelite → ACTION: PARTIAL, EXIT %: 45%, CONFIDENCE: 1.00
+2025-11-20 12:35:31.99
+fffc0038
+User
+2025-11-20 04:35:31,995 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 1.00
+2025-11-20 12:47:07.22
+fffc0038
+User
+2025-11-20 04:47:07,220 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.90
+2025-11-20 13:11:37.05
+fffc0038
+User
+2025-11-20 05:11:37,057 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.79
+2025-11-20 13:20:01.97
+fffc0038
+User
+2025-11-20 05:20:01,972 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.76
+2025-11-20 13:44:16.98
+fffc0038
+User
+2025-11-20 05:44:16,987 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.94
+
+2025-11-20 14:02:17.66
+fffc0038
+User
+2025-11-20 06:02:17,669 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.61
+2025-11-20 14:33:57.17
+fffc0038
+User
+2025-11-20 06:33:57,177 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.77
+2025-11-20 14:54:01.95
+fffc0038
+User
+2025-11-20 06:54:01,958 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.46
+2025-11-20 15:15:02.58
+fffc0038
+User
+2025-11-20 07:15:02,585 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.67
+2025-11-20 15:47:22.52
+fffc0038
+User
+2025-11-20 07:47:22,523 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.93
+2025-11-20 16:47:36.99
+fffc0038
+User
+2025-11-20 08:47:36,990 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: PARTIAL, EXIT %: 50%, CONFIDENCE: 1.00
+2025-11-20 16:48:42.05
+fffc0038
+User
+2025-11-20 08:48:42,052 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: PARTIAL, EXIT %: 50%, CONFIDENCE: 1.00
+2025-11-20 16:49:47.15
+fffc0038
+User
+2025-11-20 08:49:47,159 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: PARTIAL, EXIT %: 45%, CONFIDENCE: 1.00
+2025-11-20 17:11:32.07
+fffc0038
+User
+2025-11-20 09:11:32,071 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: PARTIAL, EXIT %: 45%, CONFIDENCE: 1.00
+2025-11-20 17:12:36.96
+fffc0038
+User
+2025-11-20 09:12:36,963 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: PARTIAL, EXIT %: 45%, CONFIDENCE: 1.00
+2025-11-20 17:35:26.94
+fffc0038
+User
+2025-11-20 09:35:26,941 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: PARTIAL, EXIT %: 50%, CONFIDENCE: 1.00
+2025-11-20 17:43:02.10
+fffc0038
+User
+2025-11-20 09:43:02,104 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] The Life Of A Degen → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.91
+2025-11-20 17:44:11.99
+fffc0038
+User
+2025-11-20 09:44:11,995 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: PARTIAL, EXIT %: 50%, CONFIDENCE: 1.00
+2025-11-20 17:52:51.96
+fffc0038
+User
+2025-11-20 09:52:51,960 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] 2-3 years and forget → ACTION: PARTIAL, EXIT %: 25%, CONFIDENCE: 0.76
+2025-11-20 19:39:01.99
+fffc0038
+User
+2025-11-20 11:39:01,991 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] Jem → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.91
