@@ -1,0 +1,121 @@
+
+2025-11-24 23:59:18.82
+b58b74f1
+User
+2025-11-24 15:59:18,820 - token_monitoring_manager - INFO - ROI: 26.8% (max: 201.9%), Held: 44min
+2025-11-24 23:59:34.85
+b58b74f1
+User
+2025-11-24 15:59:34,851 - token_monitoring_manager - INFO - ROI: 32.6% (max: 201.9%), Held: 45min
+2025-11-24 23:59:50.85
+b58b74f1
+User
+2025-11-24 15:59:50,858 - token_monitoring_manager - INFO - ROI: 32.6% (max: 201.9%), Held: 45min
+2025-11-25 00:00:06.96
+b58b74f1
+User
+2025-11-24 16:00:06,965 - token_monitoring_manager - INFO - ROI: 20.3% (max: 201.9%), Held: 45min
+2025-11-25 00:00:07.43
+b58b74f1
+User
+2025-11-24 16:00:07,430 - ai_exit_decision_engine - INFO - ATH ROI: 201.9%
+2025-11-25 00:00:07.43
+b58b74f1
+User
+2025-11-24 16:00:07,430 - ai_exit_decision_engine - INFO - Max ROI: 201.9%
+2025-11-25 00:00:23.50
+b58b74f1
+User
+2025-11-24 16:00:23,504 - token_monitoring_manager - INFO - ROI: 20.3% (max: 201.9%), Held: 45min
+2025-11-25 00:00:39.07
+b58b74f1
+User
+"usd": 40201.76,
+2025-11-25 00:00:39.60
+b58b74f1
+User
+2025-11-24 16:00:39,605 - token_monitoring_manager - INFO - ROI: 16.8% (max: 201.9%), Held: 46min
+2025-11-25 00:00:55.16
+b58b74f1
+User
+"usd": 40201.76,
+2025-11-25 00:00:55.65
+b58b74f1
+User
+2025-11-24 16:00:55,650 - token_monitoring_manager - INFO - ROI: 16.8% (max: 201.9%), Held: 46min
+2025-11-25 00:01:11.73
+b58b74f1
+User
+2025-11-24 16:01:11,733 - token_monitoring_manager - INFO - ROI: 21.3% (max: 201.9%), Held: 46min
+2025-11-25 00:01:12.11
+b58b74f1
+User
+2025-11-24 16:01:12,114 - ai_exit_decision_engine - INFO - Max ROI: 201.9%
+2025-11-25 00:01:28.21
+b58b74f1
+User
+2025-11-24 16:01:28,218 - token_monitoring_manager - INFO - ROI: 21.3% (max: 201.9%), Held: 46min
+2025-11-25 00:01:44.62
+b58b74f1
+User
+2025-11-24 16:01:44,622 - token_monitoring_manager - INFO - ROI: 31.6% (max: 201.9%), Held: 47min
+2025-11-25 00:02:00.66
+b58b74f1
+User
+2025-11-24 16:02:00,662 - token_monitoring_manager - INFO - ROI: 31.6% (max: 201.9%), Held: 47min
+2025-11-25 00:02:16.72
+b58b74f1
+User
+2025-11-24 16:02:16,726 - token_monitoring_manager - INFO - ROI: 30.4% (max: 201.9%), Held: 47min
+2025-11-25 00:02:17.11
+b58b74f1
+User
+2025-11-24 16:02:17,115 - ai_exit_decision_engine - INFO - Max ROI: 201.9%
+2025-11-25 00:02:33.13
+b58b74f1
+User
+2025-11-24 16:02:33,136 - token_monitoring_manager - INFO - ROI: 30.4% (max: 201.9%), Held: 47min
+2025-11-25 00:02:49.23
+b58b74f1
+User
+2025-11-24 16:02:49,231 - token_monitoring_manager - INFO - ROI: 26.9% (max: 201.9%), Held: 48min
+2025-11-25 00:03:05.26
+b58b74f1
+User
+2025-11-24 16:03:05,268 - token_monitoring_manager - INFO - ROI: 26.9% (max: 201.9%), Held: 48min
+2025-11-25 00:03:21.38
+b58b74f1
+User
+2025-11-24 16:03:21,385 - token_monitoring_manager - INFO - ROI: 11.4% (max: 201.9%), Held: 48min
+2025-11-25 00:03:21.82
+b58b74f1
+User
+2025-11-24 16:03:21,828 - ai_exit_decision_engine - INFO - ATH ROI: 201.9%
+2025-11-25 00:03:21.82
+b58b74f1
+User
+2025-11-24 16:03:21,828 - ai_exit_decision_engine - INFO - Max ROI: 201.9%
+2025-11-25 00:03:37.84
+b58b74f1
+User
+2025-11-24 16:03:37,843 - token_monitoring_manager - INFO - ROI: 11.4% (max: 201.9%), Held: 49min
+2025-11-25 00:04:01.77
+b58b74f1
+User
+2025-11-24 16:04:01,770 - token_monitoring_manager - INFO - ROI: -1.5% (max: 201.9%), Held: 49min
+2025-11-25 00:04:17.80
+b58b74f1
+User
+2025-11-24 16:04:17,806 - token_monitoring_manager - INFO - ROI: -1.5% (max: 201.9%), Held: 49min
+2025-11-25 00:04:33.86
+b58b74f1
+User
+2025-11-24 16:04:33,867 - token_monitoring_manager - INFO - ROI: 13.4% (max: 201.9%), Held: 50min
+2025-11-25 00:04:50.29
+b58b74f1
+User
+2025-11-24 16:04:50,295 - token_monitoring_manager - INFO - ROI: 13.4% (max: 201.9%), Held: 50min
+2025-11-25 00:05:06.42
+b58b74f1
+User
+2025-11-24 16:05:06,422 - token_monitoring_manager - INFO - ROI: 22.9% (max: 201.9%), Held: 50min

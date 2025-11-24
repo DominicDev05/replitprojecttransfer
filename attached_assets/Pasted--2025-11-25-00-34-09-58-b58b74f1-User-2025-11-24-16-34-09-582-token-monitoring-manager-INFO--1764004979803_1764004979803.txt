@@ -1,0 +1,81 @@
+
+2025-11-25 00:34:09.58
+b58b74f1
+User
+2025-11-24 16:34:09,582 - token_monitoring_manager - INFO - ROI: -33.3% (max: 201.9%), Held: 79min
+2025-11-25 00:34:26.73
+b58b74f1
+User
+2025-11-24 16:34:26,734 - token_monitoring_manager - INFO - ROI: -42.3% (max: 201.9%), Held: 79min
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Rizzbot (no pump.fun dexId found)
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Floofy-Sol✨ (no pump.fun dexId found)
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Monad Media (dexId: pumpfun-amm)
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Monad Media (dexId: pumpfun-amm)
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: FaceBook Coin On_Solana (dexId: pumpfun-amm)
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Monad Media (no pump.fun dexId found)
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Rizzbot (dexId: pumpfun-amm)
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: PLAY SOLANA (dexId: pumpfun-amm)
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - INFO - ✅ PUMP.FUN VALIDATION: 11 pump.fun tokens after filtering (accepted dexIds: ['pump', 'pumpswap', 'pump.fun', 'pumpfun'])
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: littlepepetoken (dexId: pumpfun-amm)
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Wrapped TRON (no pump.fun dexId found)
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Monad Media (dexId: pumpfun-amm)
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Monad Media (dexId: pumpfun-amm)
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - WARNING - 🚫 DROPPED NON-PUMP.FUN TOKEN: Yazmin Sullivan (no pump.fun dexId found)
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - INFO - 🔍 Successfully discovered 11 tokens for pipeline processing
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - INFO - 📊 PIPELINE FILTERING: TokenFilter will apply sweet spot criteria downstream
+2025-11-25 00:59:10.20
+b58b74f1
+User
+2025-11-24 16:59:10,201 - solana_tracker_discovery - WARNING - ⚠️ API server-side filters NOT reliable - need DexScreener verification for actual liquidity
+2025-11-25 01:00:09.67
+b58b74f1
+User
+"quote": 201.861

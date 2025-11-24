@@ -1,0 +1,149 @@
+2025-11-25 00:30:45.81
+b58b74f1
+User
+2025-11-24 16:30:45,814 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000069, peak_distance=5.4%, h1_change=-5.4%, entry_signal=NEUTRAL
+2025-11-25 00:30:55.02
+b58b74f1
+User
+2025-11-24 16:30:55,026 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000051, peak_distance=60.0%, h1_change=-60.0%, entry_signal=NEUTRAL
+
+2025-11-25 00:30:55.02
+b58b74f1
+User
+2025-11-24 16:30:55,026 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 68.3% from peak
+2025-11-25 00:31:11.49
+b58b74f1
+User
+2025-11-24 16:31:11,494 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000051, peak_distance=60.0%, h1_change=-60.0%, entry_signal=NEUTRAL
+2025-11-25 00:31:11.49
+b58b74f1
+User
+2025-11-24 16:31:11,495 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 68.3% from peak
+2025-11-25 00:31:16.89
+b58b74f1
+User
+2025-11-24 16:31:16,899 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000068, peak_distance=3.3%, h1_change=-0.8%, entry_signal=CAUTION_EXTENDED
+2025-11-25 00:31:16.90
+b58b74f1
+User
+2025-11-24 16:31:16,900 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: NORMAL (drawdown from peak: 14.7%)
+2025-11-25 00:31:27.49
+b58b74f1
+User
+2025-11-24 16:31:27,492 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000051, peak_distance=60.0%, h1_change=-60.0%, entry_signal=NEUTRAL
+2025-11-25 00:31:27.49
+b58b74f1
+User
+2025-11-24 16:31:27,493 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 68.3% from peak
+2025-11-25 00:31:43.53
+b58b74f1
+User
+2025-11-24 16:31:43,532 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 66.0% from peak
+2025-11-25 00:31:43.53
+b58b74f1
+User
+2025-11-24 16:31:43,532 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000050, peak_distance=62.0%, h1_change=-62.0%, entry_signal=NEUTRAL
+2025-11-25 00:31:43.53
+b58b74f1
+User
+2025-11-24 16:31:43,533 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: HIGH (drawdown from peak: 66.0%)
+2025-11-25 00:31:48.72
+b58b74f1
+User
+2025-11-24 16:31:48,720 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000068, peak_distance=5.4%, h1_change=-3.0%, entry_signal=NEUTRAL
+2025-11-25 00:31:59.91
+b58b74f1
+User
+2025-11-24 16:31:59,914 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000050, peak_distance=62.0%, h1_change=-62.0%, entry_signal=NEUTRAL
+2025-11-25 00:31:59.91
+b58b74f1
+User
+2025-11-24 16:31:59,914 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 66.0% from peak
+2025-11-25 00:32:15.99
+b58b74f1
+User
+2025-11-24 16:32:15,996 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000041, peak_distance=65.0%, h1_change=-65.0%, entry_signal=NEUTRAL
+2025-11-25 00:32:15.99
+b58b74f1
+User
+2025-11-24 16:32:15,997 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 66.3% from peak
+2025-11-25 00:32:19.78
+b58b74f1
+User
+2025-11-24 16:32:19,786 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000069, peak_distance=7.1%, h1_change=3.8%, entry_signal=GOOD_MOMENTUM
+2025-11-25 00:32:19.78
+b58b74f1
+User
+2025-11-24 16:32:19,787 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: HIGH (drawdown from peak: 16.8%)
+2025-11-25 00:32:32.11
+b58b74f1
+User
+2025-11-24 16:32:32,111 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000041, peak_distance=65.0%, h1_change=-65.0%, entry_signal=NEUTRAL
+2025-11-25 00:32:32.11
+b58b74f1
+User
+2025-11-24 16:32:32,112 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 66.3% from peak
+2025-11-25 00:32:48.50
+b58b74f1
+User
+2025-11-24 16:32:48,508 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000041, peak_distance=71.2%, h1_change=-71.2%, entry_signal=NEUTRAL
+2025-11-25 00:32:48.50
+b58b74f1
+User
+2025-11-24 16:32:48,509 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: HIGH (drawdown from peak: 72.3%)
+2025-11-25 00:32:48.50
+b58b74f1
+User
+2025-11-24 16:32:48,509 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 72.3% from peak
+2025-11-25 00:33:04.93
+b58b74f1
+User
+2025-11-24 16:33:04,937 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000041, peak_distance=71.2%, h1_change=-71.2%, entry_signal=NEUTRAL
+2025-11-25 00:33:04.93
+b58b74f1
+User
+2025-11-24 16:33:04,937 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 72.3% from peak
+2025-11-25 00:33:21.04
+b58b74f1
+User
+2025-11-24 16:33:21,040 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000031, peak_distance=70.8%, h1_change=-70.8%, entry_signal=NEUTRAL
+2025-11-25 00:33:21.04
+b58b74f1
+User
+2025-11-24 16:33:21,041 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 74.4% from peak
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,617 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000067, peak_distance=4.8%, h1_change=-4.7%, entry_signal=CAUTION_EXTENDED
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,618 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: HIGH (drawdown from peak: 17.2%)
+2025-11-25 00:33:37.05
+b58b74f1
+User
+2025-11-24 16:33:37,054 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000031, peak_distance=70.8%, h1_change=-70.8%, entry_signal=NEUTRAL
+2025-11-25 00:33:37.05
+b58b74f1
+User
+2025-11-24 16:33:37,054 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 74.4% from peak
+2025-11-25 00:33:53.15
+b58b74f1
+User
+2025-11-24 16:33:53,156 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000031, peak_distance=74.9%, h1_change=-74.9%, entry_signal=NEUTRAL
+2025-11-25 00:33:53.15
+b58b74f1
+User
+2025-11-24 16:33:53,157 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 77.9% from peak
+2025-11-25 00:33:53.15
+b58b74f1
+User
+2025-11-24 16:33:53,158 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: HIGH (drawdown from peak: 77.9%)
+2025-11-25 00:34:09.58
+b58b74f1
+User
+2025-11-24 16:34:09,581 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000031, peak_distance=74.9%, h1_change=-74.9%, entry_signal=NEUTRAL
+2025-11-25 00:34:09.58
+b58b74f1
+User
+2025-11-24 16:34:09,581 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 77.9% from peak

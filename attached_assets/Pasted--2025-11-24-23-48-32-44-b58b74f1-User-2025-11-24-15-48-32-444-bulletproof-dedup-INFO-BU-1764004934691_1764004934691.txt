@@ -1,0 +1,85 @@
+
+2025-11-24 23:48:32.44
+b58b74f1
+User
+2025-11-24 15:48:32,444 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: bel comedian buy sent 2012.0s ago (TTL: 86400s)
+2025-11-24 23:48:42.51
+b58b74f1
+User
+2025-11-24 15:48:42,511 - token_monitoring_manager - INFO - ROI: 21.5% (max: 201.9%), Held: 34min
+2025-11-24 23:48:58.50
+b58b74f1
+User
+2025-11-24 15:48:58,509 - token_monitoring_manager - INFO - ROI: 21.5% (max: 201.9%), Held: 34min
+2025-11-24 23:49:14.64
+b58b74f1
+User
+2025-11-24 15:49:14,641 - token_monitoring_manager - INFO - ROI: 37.4% (max: 201.9%), Held: 34min
+2025-11-24 23:49:31.13
+b58b74f1
+User
+2025-11-24 15:49:31,133 - token_monitoring_manager - INFO - ROI: 37.4% (max: 201.9%), Held: 34min
+2025-11-24 23:49:47.55
+b58b74f1
+User
+2025-11-24 15:49:47,555 - token_monitoring_manager - INFO - ROI: 46.2% (max: 201.9%), Held: 35min
+2025-11-24 23:50:03.63
+b58b74f1
+User
+2025-11-24 15:50:03,637 - token_monitoring_manager - INFO - ROI: 46.2% (max: 201.9%), Held: 35min
+2025-11-24 23:50:19.76
+b58b74f1
+User
+2025-11-24 15:50:19,765 - token_monitoring_manager - INFO - ROI: 42.0% (max: 201.9%), Held: 35min
+2025-11-24 23:50:36.31
+b58b74f1
+User
+2025-11-24 15:50:36,313 - token_monitoring_manager - INFO - ROI: 42.0% (max: 201.9%), Held: 36min
+2025-11-24 23:50:54.47
+b58b74f1
+User
+2025-11-24 15:50:54,470 - token_monitoring_manager - INFO - ROI: 56.2% (max: 201.9%), Held: 36min
+2025-11-24 23:51:10.50
+b58b74f1
+User
+2025-11-24 15:51:10,501 - token_monitoring_manager - INFO - ROI: 56.2% (max: 201.9%), Held: 36min
+2025-11-24 23:51:27.16
+b58b74f1
+User
+2025-11-24 15:51:27,162 - token_monitoring_manager - INFO - ROI: 66.6% (max: 201.9%), Held: 36min
+2025-11-24 23:51:43.76
+b58b74f1
+User
+2025-11-24 15:51:43,765 - token_monitoring_manager - INFO - ROI: 66.6% (max: 201.9%), Held: 37min
+2025-11-24 23:51:59.89
+b58b74f1
+User
+2025-11-24 15:51:59,896 - token_monitoring_manager - INFO - ROI: 65.6% (max: 201.9%), Held: 37min
+2025-11-24 23:52:16.03
+b58b74f1
+User
+2025-11-24 15:52:16,035 - token_monitoring_manager - INFO - ROI: 65.6% (max: 201.9%), Held: 37min
+2025-11-24 23:52:32.22
+b58b74f1
+User
+2025-11-24 15:52:32,223 - token_monitoring_manager - INFO - ROI: 66.2% (max: 201.9%), Held: 37min
+2025-11-24 23:52:32.75
+b58b74f1
+User
+2025-11-24 15:52:32,755 - ai_exit_decision_engine - INFO - Max ROI: 201.9%
+2025-11-24 23:52:32.75
+b58b74f1
+User
+2025-11-24 15:52:32,755 - ai_exit_decision_engine - INFO - ATH ROI: 201.9%
+2025-11-24 23:52:48.81
+b58b74f1
+User
+2025-11-24 15:52:48,811 - token_monitoring_manager - INFO - ROI: 66.2% (max: 201.9%), Held: 38min
+2025-11-24 23:53:05.10
+b58b74f1
+User
+2025-11-24 15:53:05,104 - token_monitoring_manager - INFO - ROI: 73.5% (max: 201.9%), Held: 38min
+2025-11-24 23:53:21.14
+b58b74f1
+User
+2025-11-24 15:53:21,149 - token_monitoring_manager - INFO - ROI: 73.5% (max: 201.9%), Held: 38min

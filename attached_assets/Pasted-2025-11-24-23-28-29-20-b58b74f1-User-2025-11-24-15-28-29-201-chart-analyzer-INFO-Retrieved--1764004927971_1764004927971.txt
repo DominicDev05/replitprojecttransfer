@@ -1,0 +1,97 @@
+2025-11-24 23:28:29.20
+b58b74f1
+User
+2025-11-24 15:28:29,201 - chart_analyzer - INFO - Retrieved price history for Csc1VF3obbFY2ug67ba2EBFn1tZoVTfA5vAeFWtLpump: 4 data points
+2025-11-24 23:32:57.78
+b58b74f1
+User
+2025-11-24 15:32:57,783 - token_monitoring_manager - INFO - 💰 bel: +201.9% ROI ($0.00040210) | MC: $402,165
+2025-11-24 23:33:14.44
+b58b74f1
+User
+2025-11-24 15:33:14,443 - token_monitoring_manager - INFO - 💰 bel: +201.9% ROI ($0.00040210) | MC: $402,165
+2025-11-24 23:37:51.57
+b58b74f1
+User
+2025-11-24 15:37:51,570 - token_monitoring_manager - INFO - ROI: 80.5% (max: 201.9%), Held: 23min
+2025-11-24 23:38:07.57
+b58b74f1
+User
+2025-11-24 15:38:07,575 - token_monitoring_manager - INFO - ROI: 80.5% (max: 201.9%), Held: 23min
+2025-11-24 23:41:39.16
+b58b74f1
+User
+2025-11-24 15:41:39,168 - ai_exit_decision_engine - INFO - Max ROI: 201.9%
+2025-11-24 23:44:54.37
+b58b74f1
+User
+2025-11-24 15:44:54,379 - token_monitoring_manager - INFO - ROI: 95.1% (max: 201.9%), Held: 30min
+2025-11-24 23:45:11.13
+b58b74f1
+User
+2025-11-24 15:45:11,138 - token_monitoring_manager - INFO - ROI: 95.1% (max: 201.9%), Held: 30min
+2025-11-24 23:45:27.22
+b58b74f1
+User
+2025-11-24 15:45:27,221 - token_monitoring_manager - INFO - ROI: 61.7% (max: 201.9%), Held: 30min
+2025-11-24 23:45:43.37
+b58b74f1
+User
+2025-11-24 15:45:43,374 - token_monitoring_manager - INFO - ROI: 61.7% (max: 201.9%), Held: 31min
+2025-11-24 23:45:58.93
+b58b74f1
+User
+2025-11-24 15:45:58,934 - token_monitoring_manager - INFO - 💰 bel: +51.6% ROI ($0.00020180) | MC: $201,885
+2025-11-24 23:45:58.93
+b58b74f1
+User
+2025-11-24 15:45:58,933 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for bel comedian: MC=$201,885, Liquidity=$45,524 (Ratio: 4.4x)
+2025-11-24 23:45:59.39
+b58b74f1
+User
+2025-11-24 15:45:59,397 - token_monitoring_manager - INFO - ROI: 51.6% (max: 201.9%), Held: 31min
+2025-11-24 23:46:15.79
+b58b74f1
+User
+2025-11-24 15:46:15,791 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for bel comedian: MC=$201,885, Liquidity=$45,524 (Ratio: 4.4x)
+2025-11-24 23:46:15.79
+b58b74f1
+User
+2025-11-24 15:46:15,791 - token_monitoring_manager - INFO - 💰 bel: +51.6% ROI ($0.00020180) | MC: $201,885
+2025-11-24 23:46:16.28
+b58b74f1
+User
+2025-11-24 15:46:16,280 - token_monitoring_manager - INFO - ROI: 51.6% (max: 201.9%), Held: 31min
+2025-11-24 23:46:32.43
+b58b74f1
+User
+2025-11-24 15:46:32,436 - token_monitoring_manager - INFO - ROI: 37.4% (max: 201.9%), Held: 31min
+2025-11-24 23:46:48.47
+b58b74f1
+User
+2025-11-24 15:46:48,473 - token_monitoring_manager - INFO - ROI: 37.4% (max: 201.9%), Held: 32min
+2025-11-24 23:47:04.85
+b58b74f1
+User
+2025-11-24 15:47:04,855 - token_monitoring_manager - INFO - ROI: 50.8% (max: 201.9%), Held: 32min
+2025-11-24 23:47:21.31
+b58b74f1
+User
+2025-11-24 15:47:21,310 - token_monitoring_manager - INFO - ROI: 50.8% (max: 201.9%), Held: 32min
+2025-11-24 23:47:37.56
+b58b74f1
+User
+2025-11-24 15:47:37,562 - token_monitoring_manager - INFO - ROI: 66.7% (max: 201.9%), Held: 33min
+2025-11-24 23:47:53.71
+b58b74f1
+User
+2025-11-24 15:47:53,714 - token_monitoring_manager - INFO - ROI: 66.7% (max: 201.9%), Held: 33min
+
+2025-11-24 23:48:09.75
+b58b74f1
+User
+2025-11-24 15:48:09,756 - token_monitoring_manager - INFO - ROI: 62.0% (max: 201.9%), Held: 33min
+2025-11-24 23:48:26.30
+b58b74f1
+User
+2025-11-24 15:48:26,309 - token_monitoring_manager - INFO - ROI: 62.0% (max: 201.9%), Held: 33min
