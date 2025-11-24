@@ -120,3 +120,47 @@ AI exit engine now passes best_exit_score to threshold calculator, enabling conf
 - bel scenario: 0.94 exit score would trigger 0.10 threshold, allowing exit at +80% instead of holding to -42%
 - Prevents threshold math from blocking high-confidence AI signals
 - Maintains threshold for low-confidence decisions (prevents noise trading)
+
+### Database Schema Fix - Missing AI Telemetry Tables (Nov 24, 2025)
+**Problem**: Critical AI decision tracking tables missing from production database, leaving us blind during incident investigations like bel disaster.
+
+**Root Cause**: 
+- Alembic migrations disabled (alembic_version table empty)
+- app.py uses db.create_all() which only creates tables present at initial deployment
+- Schema synchronizer only patches columns, doesn't add new tables
+- AIExitDecisions and TokenMonitoringEvents were never added to models.py
+
+**Tables Missing:**
+1. ❌ `ai_exit_decisions` - AI's decision audit trail (what AI thought during exits)
+2. ❌ `token_monitoring_events` - Monitoring timeline events (was bot asleep?)
+
+**Solution Implemented (models.py)**:
+Added two new SQLAlchemy models:
+
+**AIExitDecisions Table:**
+- Stores every AI exit decision for debugging and learning
+- Fields: action_type, reasoning, confidence, exit_score, hold_score, threshold_met
+- AI confidence override flag
+- Full position context (ROI, drawdown, time in trade, TPs)
+- Technical context (trend, momentum, velocity)
+- Market context (price, market cap, liquidity)
+- Indexed for fast queries by token, time, action type, ROI
+
+**TokenMonitoringEvents Table:**
+- Stores monitoring timeline (heartbeat, price_check, roi_update, ai_analysis)
+- Links to monitoring_session_id
+- Flexible JSONB event_data for event-specific details
+- Enables timeline reconstruction and "was bot asleep?" debugging
+- Indexed for fast queries by token, session, event type, timestamp
+
+**Deployment:**
+- Code changes added to models.py (lines 1033-1130)
+- Tables will auto-create on next deployment restart via db.create_all()
+- Architect approved schema as production-ready
+
+**Expected Impact**:
+- Can query AI's historical decisions via SQL (no more blind JSON file searches)
+- Can reconstruct monitoring timelines for any position
+- Can debug incidents like bel: "Did AI want to exit? What blocked it?"
+- AI can learn from historical patterns stored in database
+- Full audit trail for compliance and performance analysis
