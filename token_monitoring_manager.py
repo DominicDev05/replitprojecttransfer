@@ -26,6 +26,16 @@ from tp_scheduler import TPScheduler
 
 logger = logging.getLogger(__name__)
 
+# Database imports for monitoring event logging
+try:
+    from app import db
+    from models import TokenMonitoringEvents
+    MONITORING_DB_AVAILABLE = True
+    logger.info("✅ Database imports successful - Monitoring events will be saved to production database")
+except Exception as e:
+    logger.warning(f"⚠️ Database imports failed: {e} - Monitoring events will use production logger only")
+    MONITORING_DB_AVAILABLE = False
+
 # 🔥 CENTRALIZED DATABASE RETRY HELPER
 def _db_retry_with_engine_refresh(operation_func, operation_name: str, max_retries: int = 3, base_delay: float = 0.5):
     """
@@ -1472,6 +1482,64 @@ class TokenMonitoringManager:
         
         logger.info("🔧 TokenMonitoringManager initialized")
     
+    def _save_monitoring_event_to_database(
+        self, 
+        event_type: str,
+        token_address: str,
+        monitoring_session_id: str,
+        current_price: float = None,
+        current_roi: float = None,
+        current_market_cap: float = None,
+        max_roi_seen: float = None,
+        event_data: Dict[str, Any] = None
+    ):
+        """
+        Save monitoring event to production database (SYNCHRONOUS - simple and reliable)
+        Creates Flask app context for async monitoring (which runs outside Flask request context)
+        """
+        # Skip if database not available
+        if not MONITORING_DB_AVAILABLE:
+            logger.debug("Database not available - skipping monitoring event save")
+            return
+        
+        try:
+            # Import app for context creation (monitoring runs in async, not Flask request)
+            from app import app
+            
+            # Create Flask app context for database operations
+            with app.app_context():
+                # Create database record
+                monitoring_event = TokenMonitoringEvents(
+                    token_address=token_address,
+                    monitoring_session_id=monitoring_session_id,
+                    event_type=event_type,
+                    event_timestamp=datetime.utcnow(),
+                    current_price=current_price,
+                    current_roi=current_roi,
+                    current_market_cap=current_market_cap,
+                    max_roi_seen=max_roi_seen,
+                    event_data=event_data or {},
+                    created_at=datetime.utcnow()
+                )
+                
+                # Save to database (synchronous - simple and reliable)
+                db.session.add(monitoring_event)
+                db.session.commit()
+                
+                logger.debug(f"✅ Saved monitoring event to database: {event_type} for {token_address[:8]}...")
+            
+        except Exception as e:
+            # CRITICAL: Don't crash monitoring on database errors - fail gracefully
+            logger.warning(f"⚠️ Monitoring event database save failed (non-critical): {e}")
+            try:
+                # Create app context for rollback too
+                from app import app
+                with app.app_context():
+                    db.session.rollback()
+            except Exception as rollback_error:
+                logger.debug(f"Rollback also failed: {rollback_error}")
+                pass
+    
     async def start_monitoring_token(
         self, 
         address: str, 
@@ -1580,6 +1648,31 @@ class TokenMonitoringManager:
                     'ai_confidence': ai_confidence,
                     'tp_levels': len(final_multipliers),
                     'tp_multipliers': final_multipliers
+                }
+            )
+            
+            # 💾 SAVE TO DATABASE: Session start event
+            self._save_monitoring_event_to_database(
+                event_type='session_start',
+                token_address=address,
+                monitoring_session_id=session_id,
+                current_price=entry_price,
+                current_roi=0.0,
+                current_market_cap=float(entry_market_cap),
+                max_roi_seen=0.0,
+                event_data={
+                    'symbol': symbol,
+                    'name': name,
+                    'entry_price': entry_price,
+                    'entry_market_cap': entry_market_cap,
+                    'entry_liquidity': entry_liquidity,
+                    'signal_type': signal_type,
+                    'conviction_score': conviction_score,
+                    'ai_confidence': ai_confidence,
+                    'tp_levels': len(final_multipliers),
+                    'tp_multipliers': final_multipliers,
+                    'chart_momentum': chart_momentum,
+                    'social_strength': social_strength
                 }
             )
             
