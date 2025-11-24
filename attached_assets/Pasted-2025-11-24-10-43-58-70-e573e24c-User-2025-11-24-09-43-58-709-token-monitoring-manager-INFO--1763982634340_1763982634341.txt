@@ -1,0 +1,60 @@
+2025-11-24 10:43:58.70
+e573e24c
+User
+2025-11-24 09:43:58,709 - token_monitoring_manager - INFO - 🏆 Ecliptic: NEW ATH - Price: $0.00072200, MC: $722,057
+2025-11-24 10:43:58.70
+e573e24c
+User
+2025-11-24 09:43:58,708 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Ecliptic: MC=$722,057, Liquidity=$84,009 (Ratio: 8.6x)
+2025-11-24 10:44:00.00
+e573e24c
+User
+2025-11-24 09:44:00,005 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for Ecliptic: HIGH_POTENTIAL (50%)
+2025-11-24 10:44:16.40
+e573e24c
+User
+2025-11-24 09:44:16,409 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Ecliptic: MC=$722,057, Liquidity=$84,009 (Ratio: 8.6x)
+2025-11-24 10:44:16.41
+e573e24c
+User
+2025-11-24 09:44:16,410 - token_monitoring_manager - INFO - 💰 Ecliptic: +82.0% ROI ($0.00072200) | MC: $722,057
+2025-11-24 10:44:33.01
+e573e24c
+User
+2025-11-24 09:44:33,010 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Ecliptic: MC=$763,913, Liquidity=$86,418 (Ratio: 8.8x)
+2025-11-24 10:44:33.01
+e573e24c
+User
+2025-11-24 09:44:33,010 - token_monitoring_manager - INFO - 🏆 Ecliptic: NEW ATH - Price: $0.00076390, MC: $763,913
+2025-11-24 10:44:33.01
+e573e24c
+User
+2025-11-24 09:44:33,010 - token_monitoring_manager - INFO - 💰 Ecliptic: +92.6% ROI ($0.00076390) | MC: $763,913
+2025-11-24 10:44:49.13
+e573e24c
+User
+2025-11-24 09:44:49,133 - token_monitoring_manager - INFO - 💰 Ecliptic: +92.6% ROI ($0.00076390) | MC: $763,913
+2025-11-24 10:44:49.13
+e573e24c
+User
+2025-11-24 09:44:49,132 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Ecliptic: MC=$763,913, Liquidity=$86,418 (Ratio: 8.8x)
+2025-11-24 10:45:05.84
+e573e24c
+User
+2025-11-24 09:45:05,839 - token_monitoring_manager - INFO - 🏆 Ecliptic: NEW ATH - Price: $0.00078020, MC: $780,272
+2025-11-24 10:45:05.84
+e573e24c
+User
+2025-11-24 09:45:05,839 - token_monitoring_manager - INFO - 💰 Ecliptic: +96.7% ROI ($0.00078020) | MC: $780,272
+2025-11-24 10:45:06.72
+e573e24c
+User
+2025-11-24 09:45:06,725 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for Ecliptic: HIGH_POTENTIAL (50%)
+2025-11-24 10:45:22.56
+e573e24c
+User
+2025-11-24 09:45:22,561 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Ecliptic: MC=$780,272, Liquidity=$87,346 (Ratio: 8.9x)
+2025-11-24 10:45:22.56
+e573e24c
+User
+2025-11-24 09:45:22,561 - token_monitoring_manager - INFO - 💰 Ecliptic: +96.7% ROI ($0.00078020) | MC: $780,272

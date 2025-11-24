@@ -1,0 +1,112 @@
+2025-11-24 10:24:16.77
+e573e24c
+User
+2025-11-24 09:24:16,772 - token_monitoring_manager - INFO - 💰 MONADCHAN: +68.3% ROI ($0.00019860) | MC: $198,653
+2025-11-24 10:24:32.90
+e573e24c
+User
+2025-11-24 09:24:32,901 - token_monitoring_manager - INFO - 💰 MONADCHAN: +68.3% ROI ($0.00019860) | MC: $198,653
+2025-11-24 10:24:32.90
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 10:24:49.07
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 10:24:49.07
+e573e24c
+User
+2025-11-24 09:24:49,078 - token_monitoring_manager - INFO - 🏆 MONADCHAN: NEW ATH - Price: $0.00020430, MC: $204,366
+2025-11-24 10:24:49.07
+e573e24c
+User
+2025-11-24 09:24:49,078 - token_monitoring_manager - INFO - 💰 MONADCHAN: +73.2% ROI ($0.00020430) | MC: $204,366
+2025-11-24 10:24:49.84
+e573e24c
+User
+2025-11-24 09:24:49,843 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for MONADCHAN: HIGH_POTENTIAL (50%)
+2025-11-24 10:25:06.29
+e573e24c
+User
+2025-11-24 09:25:06,298 - token_monitoring_manager - INFO - 💰 MONADCHAN: +73.2% ROI ($0.00020430) | MC: $204,366
+2025-11-24 10:25:06.29
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 10:25:22.33
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 10:25:22.33
+e573e24c
+User
+2025-11-24 09:25:22,334 - token_monitoring_manager - INFO - 💰 MONADCHAN: +73.7% ROI ($0.00020490) | MC: $204,995
+2025-11-24 10:25:22.33
+e573e24c
+User
+2025-11-24 09:25:22,334 - token_monitoring_manager - INFO - 🏆 MONADCHAN: NEW ATH - Price: $0.00020490, MC: $204,995
+2025-11-24 10:25:55.59
+e573e24c
+User
+2025-11-24 09:25:55,595 - token_monitoring_manager - INFO - 💰 MONADCHAN: +81.4% ROI ($0.00021410) | MC: $214,104
+2025-11-24 10:25:55.59
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 10:25:55.59
+e573e24c
+User
+2025-11-24 09:25:55,595 - token_monitoring_manager - INFO - 🏆 MONADCHAN: NEW ATH - Price: $0.00021410, MC: $214,104
+2025-11-24 10:25:56.36
+e573e24c
+User
+2025-11-24 09:25:56,360 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for MONADCHAN: HIGH_POTENTIAL (50%)
+2025-11-24 10:26:12.35
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 10:26:12.36
+e573e24c
+User
+2025-11-24 09:26:12,359 - token_monitoring_manager - INFO - 💰 MONADCHAN: +81.4% ROI ($0.00021410) | MC: $214,104
+2025-11-24 10:26:28.31
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 10:26:28.31
+e573e24c
+User
+2025-11-24 09:26:28,311 - token_monitoring_manager - INFO - 🏆 MONADCHAN: NEW ATH - Price: $0.00021580, MC: $215,889
+2025-11-24 10:26:28.31
+e573e24c
+User
+2025-11-24 09:26:28,311 - token_monitoring_manager - INFO - 💰 MONADCHAN: +83.0% ROI ($0.00021580) | MC: $215,889
+2025-11-24 10:26:44.26
+e573e24c
+User
+2025-11-24 09:26:44,267 - token_monitoring_manager - INFO - 💰 MONADCHAN: +83.0% ROI ($0.00021580) | MC: $215,889
+2025-11-24 10:27:00.41
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 10:27:00.41
+e573e24c
+User
+2025-11-24 09:27:00,414 - token_monitoring_manager - INFO - 💰 MONADCHAN: +75.9% ROI ($0.00020750) | MC: $207,567
+2025-11-24 10:27:01.19
+e573e24c
+User
+2025-11-24 09:27:01,194 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for MONADCHAN: HIGH_POTENTIAL (50%)
+2025-11-24 10:27:17.26
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 10:27:17.26
+e573e24c
+User
+2025-11-24 09:27:17,265 - token_monitoring_manager - INFO - 💰 MONADCHAN: +75.9% ROI ($0.00020750) | MC: $207,567
+2025-11-24 10:27:33.66
+e573e24c
+User
+2025-11-24 09:27:33,662 - token_monitoring_manager - INFO - 💰 MONADCHAN: +63.6% ROI ($0.00019300) | MC: $193,089

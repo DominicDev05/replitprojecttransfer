@@ -1,0 +1,96 @@
+2025-11-24 12:07:33.48
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:07:33.97
+e573e24c
+User
+2025-11-24 11:07:33,969 - token_monitoring_manager - INFO - 📊 Drawdown signal: MONADCHAN - 47.9% from peak
+2025-11-24 12:07:50.08
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:08:07.33
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:08:23.96
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:08:24.44
+e573e24c
+User
+2025-11-24 11:08:24,445 - token_monitoring_manager - INFO - 📊 Drawdown signal: MONADCHAN - 46.9% from peak
+2025-11-24 12:08:40.65
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:08:41.16
+e573e24c
+User
+2025-11-24 11:08:41,160 - token_monitoring_manager - INFO - 📊 Drawdown signal: MONADCHAN - 46.9% from peak
+2025-11-24 12:08:56.70
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:09:13.62
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:09:30.12
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:09:46.92
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:09:47.40
+e573e24c
+User
+2025-11-24 11:09:47,403 - token_monitoring_manager - INFO - 📊 Drawdown signal: MONADCHAN - 52.3% from peak
+2025-11-24 12:10:03.39
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:10:19.37
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:10:20.04
+e573e24c
+User
+2025-11-24 11:10:20,047 - token_monitoring_manager - INFO - 📊 Drawdown signal: MONADCHAN - 52.2% from peak
+2025-11-24 12:10:35.99
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:10:35.99
+e573e24c
+User
+2025-11-24 11:10:35,989 - token_monitoring_manager - INFO - 💰 MONADCHAN: -12.0% ROI ($0.00010380) | MC: $103,858
+2025-11-24 12:10:53.12
+e573e24c
+User
+2025-11-24 11:10:53,129 - token_monitoring_manager - INFO - 💰 MONADCHAN: -12.0% ROI ($0.00010380) | MC: $103,858
+2025-11-24 12:10:53.12
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:11:09.61
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:11:26.62
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
+2025-11-24 12:11:27.09
+e573e24c
+User
+2025-11-24 11:11:27,090 - token_monitoring_manager - INFO - 📊 Drawdown signal: MONADCHAN - 52.2% from peak
+2025-11-24 12:11:59.87
+e573e24c
+User
+"url": "https://x.com/MONADCHANN",
