@@ -77,9 +77,10 @@ class SchemaSynchronizer:
             True if column was added, False if already exists or error
         """
         try:
-            # Generate the column definition using SQLAlchemy's CreateColumn
-            column_def = CreateColumn(column).compile(dialect=self.engine.dialect)
-            column_spec = str(column_def).replace(f'"{column.name}"', column.name).split(' ', 1)[1]
+            # Generate the full column definition using SQLAlchemy's CreateColumn
+            # This produces: column_name TYPE [constraints]
+            column_def_compiled = CreateColumn(column).compile(dialect=self.engine.dialect)
+            column_spec = str(column_def_compiled).replace(f'"{column.name}"', column.name)
             
             # Use raw SQL with IF NOT EXISTS (PostgreSQL 9.6+)
             # Note: IF NOT EXISTS is not standard SQL, but PostgreSQL supports it
@@ -107,8 +108,9 @@ class SchemaSynchronizer:
             return True
             
         except Exception as e:
-            logger.error(f"❌ Failed to add column {table_name}.{column.name}: {e}")
-            return False
+            logger.error(f"❌ CRITICAL: Failed to add column {table_name}.{column.name}: {e}")
+            logger.exception(e)  # Log full traceback for debugging
+            raise  # Re-raise to surface deployment failures immediately
     
     def sync(self) -> Tuple[int, int]:
         """
