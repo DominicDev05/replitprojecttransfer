@@ -1,0 +1,67 @@
+b58b74f1
+User
+2025-11-24 13:00:06,288 - schema_synchronizer - INFO - ✅ Schema is synchronized - no missing columns detected
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - Early (<30min): +0.15 boost
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - ============================================================
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - ⏱️ Hold Protection:
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - 📊 ROI Targets:
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - Very early (<10min): +0.30 boost
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - 🧠 LEARNED PRIORS SUMMARY
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - ============================================================
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - TP3: 25.0% ROI
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - 🕐 Last Refresh: 2025-11-24 11:54 UTC
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - TP1: 80.0% ROI
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,316 - adaptive_thresholds - INFO - 📚 Loaded learned priors from cache (age: 1.1h)
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - 📈 Total Exits Analyzed: 0
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - TP2: 50.0% ROI
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - ============================================================
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - 🎯 Exit Threshold: 0.55
+2025-11-24 14:00:06.31
+b58b74f1
+User
+2025-11-24 13:00:06,317 - adaptive_thresholds - INFO - TP4: 15.0% ROI
