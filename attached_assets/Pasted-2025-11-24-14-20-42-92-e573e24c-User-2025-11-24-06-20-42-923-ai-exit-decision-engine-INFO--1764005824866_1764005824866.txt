@@ -1,0 +1,77 @@
+2025-11-24 14:20:42.92
+e573e24c
+User
+2025-11-24 06:20:42,923 - ai_exit_decision_engine - INFO - ✅ Gap: 0.810 (exceeds 0.550 threshold)
+2025-11-24 14:23:58.11
+e573e24c
+User
+2025-11-24 06:23:58,117 - ai_exit_decision_engine - INFO - ✅ Gap: 0.810 (exceeds 0.550 threshold)
+
+2025-11-24 14:25:03.27
+e573e24c
+User
+2025-11-24 06:25:03,276 - ai_exit_decision_engine - INFO - ✅ Gap: 0.810 (exceeds 0.550 threshold)
+2025-11-24 14:27:12.95
+e573e24c
+User
+2025-11-24 06:27:12,951 - ai_exit_decision_engine - INFO - ✅ Gap: 0.810 (exceeds 0.550 threshold)
+2025-11-24 17:01:17.93
+e573e24c
+User
+2025-11-24 09:01:17,934 - ai_exit_decision_engine - INFO - ❌ Gap: -0.900 (need: 0.250)
+2025-11-24 17:10:53.09
+e573e24c
+User
+2025-11-24 09:10:53,097 - ai_exit_decision_engine - INFO - ❌ Gap: -1.000 (need: 0.350)
+2025-11-24 17:37:23.17
+e573e24c
+User
+2025-11-24 09:37:23,179 - ai_exit_decision_engine - INFO - ❌ Gap: -1.000 (need: 0.150)
+2025-11-24 18:12:58.07
+e573e24c
+User
+2025-11-24 10:12:58,077 - ai_exit_decision_engine - INFO - ✅ Gap: 1.000 (exceeds 0.250 threshold)
+2025-11-24 18:32:23.25
+e573e24c
+User
+2025-11-24 10:32:23,250 - ai_exit_decision_engine - INFO - ✅ Gap: 0.484 (exceeds 0.250 threshold)
+2025-11-24 18:47:58.07
+e573e24c
+User
+2025-11-24 10:47:58,075 - ai_exit_decision_engine - INFO - ❌ Gap: -0.091 (need: 0.150)
+2025-11-24 18:59:33.24
+e573e24c
+User
+2025-11-24 10:59:33,249 - ai_exit_decision_engine - INFO - ✅ Gap: 0.841 (exceeds 0.550 threshold)
+2025-11-24 19:13:58.13
+e573e24c
+User
+2025-11-24 11:13:58,132 - ai_exit_decision_engine - INFO - ✅ Gap: 0.839 (exceeds 0.550 threshold)
+2025-11-24 20:31:06.92
+e228af6d
+User
+2025-11-24 12:31:06,929 - ai_exit_decision_engine - INFO - ❌ Gap: -0.697 (need: 0.550)
+2025-11-24 23:43:21.70
+b58b74f1
+User
+2025-11-24 15:43:21,708 - ai_exit_decision_engine - INFO - ✅ Gap: 0.660 (exceeds 0.550 threshold)
+2025-11-25 00:03:21.83
+b58b74f1
+User
+2025-11-24 16:03:21,831 - ai_exit_decision_engine - INFO - ✅ Gap: 0.963 (exceeds 0.350 threshold)
+2025-11-25 00:07:31.94
+b58b74f1
+User
+2025-11-24 16:07:31,947 - ai_exit_decision_engine - INFO - ❌ Gap: 0.456 (need: 0.550)
+2025-11-25 00:23:51.88
+b58b74f1
+User
+2025-11-24 16:23:51,886 - ai_exit_decision_engine - INFO - ❌ Gap: 0.052 (need: 0.550)
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,727 - ai_exit_decision_engine - INFO - ❌ Gap: 0.425 (need: 0.550)
+2025-11-25 00:44:06.89
+b58b74f1
+User
+2025-11-24 16:44:06,895 - ai_exit_decision_engine - INFO - ❌ Gap: 0.052 (need: 0.550)

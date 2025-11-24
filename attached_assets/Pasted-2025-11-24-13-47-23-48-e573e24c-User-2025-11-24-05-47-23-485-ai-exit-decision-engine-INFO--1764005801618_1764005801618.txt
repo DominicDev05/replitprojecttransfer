@@ -1,0 +1,68 @@
+2025-11-24 13:47:23.48
+e573e24c
+User
+2025-11-24 05:47:23,485 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.543
+2025-11-24 14:20:42.92
+e573e24c
+User
+2025-11-24 06:20:42,923 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.190
+2025-11-24 14:22:53.08
+e573e24c
+User
+2025-11-24 06:22:53,082 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.190
+2025-11-24 17:01:17.93
+e573e24c
+User
+2025-11-24 09:01:17,934 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 1.000
+2025-11-24 17:10:53.09
+e573e24c
+User
+2025-11-24 09:10:53,097 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 1.000
+2025-11-24 17:11:57.92
+e573e24c
+User
+2025-11-24 09:11:57,925 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 1.000
+2025-11-24 17:35:43.01
+e573e24c
+User
+2025-11-24 09:35:43,011 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.349
+2025-11-24 18:15:43.10
+e573e24c
+User
+2025-11-24 10:15:43,104 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.089
+2025-11-24 18:47:58.07
+e573e24c
+User
+2025-11-24 10:47:58,075 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.561
+2025-11-24 19:13:58.13
+e573e24c
+User
+2025-11-24 11:13:58,132 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.161
+2025-11-24 20:31:06.92
+e228af6d
+User
+2025-11-24 12:31:06,928 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.777
+2025-11-24 23:16:13.59
+b58b74f1
+User
+2025-11-24 15:16:13,593 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.801
+2025-11-24 23:41:11.80
+b58b74f1
+User
+2025-11-24 15:41:11,801 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.090
+2025-11-24 23:43:21.70
+b58b74f1
+User
+2025-11-24 15:43:21,708 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.340
+2025-11-25 00:03:21.83
+b58b74f1
+User
+2025-11-24 16:03:21,831 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.037
+2025-11-25 00:07:31.94
+b58b74f1
+User
+2025-11-24 16:07:31,947 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.484
+2025-11-25 00:10:42.13
+b58b74f1
+User
+2025-11-24 16:10:42,135 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.484
