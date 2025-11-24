@@ -267,14 +267,33 @@ class PositionManager:
                 consensus_gap=position_context.get('consensus_gap'),
                 exit_precheck_confidence=position_context.get('exit_precheck_confidence'),
                 exit_precheck_reasoning=position_context.get('exit_precheck_reasoning'),
-                is_active=position_context.get('is_active', True)
+                is_active=position_context.get('is_active', True),
+                
+                # 🌙 Moonshot Detection - Initialize with defaults (will be updated during monitoring)
+                moonshot_confidence=position_context.get('moonshot_confidence', 0.0),
+                moonshot_classification=position_context.get('moonshot_classification', 'PENDING'),
+                moonshot_reasoning=position_context.get('moonshot_reasoning', 'Not yet analyzed'),
+                buyback_depth_score=position_context.get('buyback_depth_score', 0.0),
+                volume_acceleration_score=position_context.get('volume_acceleration_score', 0.0),
+                holder_accumulation_score=position_context.get('holder_accumulation_score', 0.0),
+                social_velocity_score=position_context.get('social_velocity_score', 0.0),
+                momentum_persistence_score=position_context.get('momentum_persistence_score', 0.0),
+                
+                # 📊 Volatility & Real-Time Tracking
+                volatility_regime=position_context.get('volatility_regime', 'NORMAL'),
+                current_roi=position_context.get('current_roi', 0.0),
+                max_roi_pct=position_context.get('max_roi_pct', 0.0),
+                dump_from_ath_pct=position_context.get('dump_from_ath_pct', 0.0),
+                time_in_trade_minutes=position_context.get('time_in_trade_minutes', 0.0)
             )
             
             with app.app_context():
                 db.session.add(pc)
-                db.session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
+                db.session.flush()  # Write to PostgreSQL buffer
+                db.session.commit()  # 🔥 CRITICAL FIX: Commit transaction to persist data!
             
             logger.info(f"✅ Saved PositionContext for {position_context['token_name']}")
+            logger.info(f"   Moonshot: {position_context.get('moonshot_classification', 'PENDING')} ({position_context.get('moonshot_confidence', 0.0):.0%})")
             return True
             
         except Exception as e:
