@@ -1,0 +1,105 @@
+2025-11-24 23:43:04.38
+b58b74f1
+User
+2025-11-24 15:43:04,382 - token_monitoring_manager - INFO - 💰 MONASS: -31.0% ROI ($0.00012550) | MC: $125,582
+
+2025-11-24 23:43:04.38
+b58b74f1
+User
+2025-11-24 15:43:04,382 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MONASS: MC=$125,582, Liquidity=$35,376 (Ratio: 3.5x)
+2025-11-24 23:43:04.87
+b58b74f1
+User
+2025-11-24 15:43:04,872 - token_monitoring_manager - INFO - 📊 Drawdown signal: MONASS - 38.3% from peak
+2025-11-24 23:43:20.52
+b58b74f1
+User
+2025-11-24 15:43:20,521 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MONASS: MC=$123,118, Liquidity=$35,031 (Ratio: 3.5x)
+2025-11-24 23:43:20.52
+b58b74f1
+User
+2025-11-24 15:43:20,521 - token_monitoring_manager - INFO - 💰 MONASS: -32.3% ROI ($0.00012310) | MC: $123,118
+2025-11-24 23:43:21.71
+b58b74f1
+User
+2025-11-24 15:43:21,709 - token_monitoring_manager - INFO - 🧠 AI Decision for MONASS: Error in decision making: 'roi_pct'
+2025-11-24 23:43:37.35
+b58b74f1
+User
+2025-11-24 15:43:37,351 - token_monitoring_manager - INFO - 💰 MONASS: -32.3% ROI ($0.00012310) | MC: $123,118
+2025-11-24 23:43:37.35
+b58b74f1
+User
+2025-11-24 15:43:37,351 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MONASS: MC=$123,118, Liquidity=$35,031 (Ratio: 3.5x)
+2025-11-24 23:43:37.83
+b58b74f1
+User
+2025-11-24 15:43:37,838 - token_monitoring_manager - INFO - 📊 Drawdown signal: MONASS - 39.5% from peak
+2025-11-24 23:43:53.51
+b58b74f1
+User
+2025-11-24 15:43:53,513 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MONASS: MC=$107,689, Liquidity=$32,772 (Ratio: 3.3x)
+2025-11-24 23:43:53.51
+b58b74f1
+User
+2025-11-24 15:43:53,514 - token_monitoring_manager - INFO - 💰 MONASS: -40.8% ROI ($0.00010760) | MC: $107,689
+2025-11-24 23:43:53.99
+b58b74f1
+User
+2025-11-24 15:43:53,998 - token_monitoring_manager - INFO - 📊 Drawdown signal: MONASS - 47.1% from peak
+2025-11-24 23:44:09.63
+b58b74f1
+User
+2025-11-24 15:44:09,634 - token_monitoring_manager - INFO - 💰 MONASS: -40.8% ROI ($0.00010760) | MC: $107,689
+2025-11-24 23:44:09.63
+b58b74f1
+User
+2025-11-24 15:44:09,634 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MONASS: MC=$107,689, Liquidity=$32,772 (Ratio: 3.3x)
+2025-11-24 23:44:10.12
+b58b74f1
+User
+2025-11-24 15:44:10,128 - token_monitoring_manager - INFO - 📊 Drawdown signal: MONASS - 47.1% from peak
+2025-11-24 23:44:25.81
+b58b74f1
+User
+2025-11-24 15:44:25,819 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MONASS: MC=$96,859, Liquidity=$31,102 (Ratio: 3.1x)
+2025-11-24 23:44:25.81
+b58b74f1
+User
+2025-11-24 15:44:25,819 - token_monitoring_manager - INFO - 💰 MONASS: -46.8% ROI ($0.00009686) | MC: $96,859
+2025-11-24 23:44:26.31
+b58b74f1
+User
+2025-11-24 15:44:26,315 - token_monitoring_manager - INFO - 📊 Drawdown signal: MONASS - 52.4% from peak
+2025-11-24 23:44:26.96
+b58b74f1
+User
+2025-11-24 15:44:26,959 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for MONASS: NORMAL (29%)
+2025-11-24 23:44:42.55
+b58b74f1
+User
+2025-11-24 15:44:42,559 - token_monitoring_manager - INFO - 💰 MONASS: -46.8% ROI ($0.00009686) | MC: $96,859
+2025-11-24 23:44:42.55
+b58b74f1
+User
+2025-11-24 15:44:42,559 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MONASS: MC=$96,859, Liquidity=$31,102 (Ratio: 3.1x)
+2025-11-24 23:44:43.07
+b58b74f1
+User
+2025-11-24 15:44:43,074 - token_monitoring_manager - INFO - 📊 Drawdown signal: MONASS - 52.4% from peak
+2025-11-24 23:44:58.63
+b58b74f1
+User
+2025-11-24 15:44:58,631 - token_monitoring_manager - INFO - 💰 MONASS: -54.0% ROI ($0.00008374) | MC: $83,734
+2025-11-24 23:44:58.63
+b58b74f1
+User
+2025-11-24 15:44:58,631 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MONASS: MC=$83,734, Liquidity=$28,941 (Ratio: 2.9x)
+2025-11-24 23:44:58.63
+b58b74f1
+User
+2025-11-24 15:44:58,634 - exit_strategy_ai - INFO - 📊 Sell signal outcome recorded: MONASS due to stop_loss at -54.0% ROI
+2025-11-24 23:44:59.37
+b58b74f1
+User
+2025-11-24 15:44:59,369 - buy_signal_ai - INFO - 📚 AI LEARNING: MONASS - 📉 Loss (Clear loss: -54.0%)

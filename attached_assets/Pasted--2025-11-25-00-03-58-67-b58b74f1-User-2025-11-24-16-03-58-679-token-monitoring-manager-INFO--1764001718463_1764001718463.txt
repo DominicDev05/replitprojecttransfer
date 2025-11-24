@@ -1,0 +1,137 @@
+
+2025-11-25 00:03:58.67
+b58b74f1
+User
+2025-11-24 16:03:58,679 - token_monitoring_manager - INFO - 🔍 Started monitoring RIZZ (5yop6xzj...)
+2025-11-25 00:03:58.98
+b58b74f1
+User
+2025-11-24 16:03:58,984 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for RIZZ (5yop6xzj...)
+2025-11-25 00:03:58.98
+b58b74f1
+User
+2025-11-24 16:03:58,985 - token_monitoring_manager - INFO - 🎯 Started monitoring RIZZ with 3 TP levels
+2025-11-25 00:03:58.98
+b58b74f1
+User
+2025-11-24 16:03:58,985 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 827d9595... saved to database for RIZZ
+2025-11-25 00:04:01.77
+b58b74f1
+User
+2025-11-24 16:04:01,776 - token_monitoring_manager - INFO - 🏆 RIZZ: NEW ATH - Price: $0.00028970, MC: $289,746
+2025-11-25 00:05:15.23
+b58b74f1
+User
+2025-11-24 16:05:15,238 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for RIZZ: HIGH_POTENTIAL (44%)
+2025-11-25 00:06:27.70
+b58b74f1
+User
+2025-11-24 16:06:27,708 - token_monitoring_manager - INFO - 💰 RIZZ: -14.2% ROI ($0.00024800) | MC: $248,060
+2025-11-25 00:06:59.54
+b58b74f1
+User
+2025-11-24 16:06:59,543 - token_monitoring_manager - INFO - 💰 RIZZ: -16.7% ROI ($0.00024090) | MC: $240,911
+2025-11-25 00:07:30.72
+b58b74f1
+User
+2025-11-24 16:07:30,721 - token_monitoring_manager - INFO - 💰 RIZZ: -17.2% ROI ($0.00023930) | MC: $239,395
+2025-11-25 00:07:31.53
+b58b74f1
+User
+2025-11-24 16:07:31,536 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for RIZZ: NORMAL (29%)
+2025-11-25 00:07:31.94
+b58b74f1
+User
+2025-11-24 16:07:31,947 - token_monitoring_manager - INFO - 🧠 AI Decision for RIZZ: Error in decision making: 'roi_pct'
+2025-11-25 00:08:02.72
+b58b74f1
+User
+2025-11-24 16:08:02,722 - token_monitoring_manager - INFO - 💰 RIZZ: -20.4% ROI ($0.00023000) | MC: $230,079
+2025-11-25 00:08:18.87
+b58b74f1
+User
+2025-11-24 16:08:18,871 - token_monitoring_manager - INFO - 💰 RIZZ: -20.4% ROI ($0.00023000) | MC: $230,079
+2025-11-25 00:08:35.07
+b58b74f1
+User
+2025-11-24 16:08:35,069 - token_monitoring_manager - INFO - 💰 RIZZ: -15.0% ROI ($0.00024580) | MC: $245,865
+2025-11-25 00:08:35.88
+b58b74f1
+User
+2025-11-24 16:08:35,889 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for RIZZ: NORMAL (29%)
+2025-11-25 00:09:07.03
+b58b74f1
+User
+2025-11-24 16:09:07,031 - token_monitoring_manager - INFO - 💰 RIZZ: -18.2% ROI ($0.00023640) | MC: $236,457
+2025-11-25 00:09:38.17
+b58b74f1
+User
+2025-11-24 16:09:38,170 - token_monitoring_manager - INFO - 💰 RIZZ: -17.6% ROI ($0.00023820) | MC: $238,282
+2025-11-25 00:09:39.05
+b58b74f1
+User
+2025-11-24 16:09:39,059 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for RIZZ: NORMAL (29%)
+2025-11-25 00:10:41.02
+b58b74f1
+User
+2025-11-24 16:10:41,024 - token_monitoring_manager - INFO - 💰 RIZZ: -17.3% ROI ($0.00023910) | MC: $239,190
+2025-11-25 00:10:41.81
+b58b74f1
+User
+2025-11-24 16:10:41,811 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for RIZZ: NORMAL (29%)
+2025-11-25 00:11:47.89
+b58b74f1
+User
+2025-11-24 16:11:47,896 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for RIZZ: HIGH_POTENTIAL (44%)
+2025-11-25 00:13:07.31
+b58b74f1
+User
+2025-11-24 16:13:07,312 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for RIZZ: HIGH_POTENTIAL (44%)
+2025-11-25 00:14:23.99
+b58b74f1
+User
+2025-11-24 16:14:23,996 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for RIZZ: HIGH_POTENTIAL (44%)
+2025-11-25 00:14:57.89
+b58b74f1
+User
+2025-11-24 16:14:57,892 - token_monitoring_manager - INFO - 💰 RIZZ: -10.3% ROI ($0.00025920) | MC: $259,261
+2025-11-25 00:15:28.98
+b58b74f1
+User
+2025-11-24 16:15:28,988 - token_monitoring_manager - INFO - 💰 RIZZ: -17.7% ROI ($0.00023790) | MC: $237,997
+2025-11-25 00:15:29.77
+b58b74f1
+User
+2025-11-24 16:15:29,770 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for RIZZ: NORMAL (29%)
+2025-11-25 00:16:00.65
+b58b74f1
+User
+2025-11-24 16:16:00,650 - token_monitoring_manager - INFO - 💰 RIZZ: -17.7% ROI ($0.00023810) | MC: $238,128
+2025-11-25 00:16:31.72
+b58b74f1
+User
+2025-11-24 16:16:31,725 - token_monitoring_manager - INFO - 💰 RIZZ: -18.8% ROI ($0.00023490) | MC: $234,910
+2025-11-25 00:16:32.53
+b58b74f1
+User
+2025-11-24 16:16:32,530 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for RIZZ: NORMAL (29%)
+2025-11-25 00:17:04.02
+b58b74f1
+User
+2025-11-24 16:17:04,024 - token_monitoring_manager - INFO - 💰 RIZZ: -16.8% ROI ($0.00024050) | MC: $240,539
+2025-11-25 00:18:47.36
+b58b74f1
+User
+2025-11-24 16:18:47,363 - token_monitoring_manager - INFO - 💰 RIZZ: -11.5% ROI ($0.00025590) | MC: $255,915
+2025-11-25 00:18:48.24
+b58b74f1
+User
+2025-11-24 16:18:48,245 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for RIZZ: HIGH_POTENTIAL (44%)
+2025-11-25 00:19:50.26
+b58b74f1
+User
+2025-11-24 16:19:50,266 - token_monitoring_manager - INFO - 💰 RIZZ: -14.3% ROI ($0.00024760) | MC: $247,695
+2025-11-25 00:19:51.17
+b58b74f1
+User
+2025-11-24 16:19:51,171 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for RIZZ: HIGH_POTENTIAL (44%)

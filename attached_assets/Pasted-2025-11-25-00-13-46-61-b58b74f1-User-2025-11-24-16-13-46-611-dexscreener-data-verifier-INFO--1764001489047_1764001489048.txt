@@ -1,0 +1,133 @@
+2025-11-25 00:13:46.61
+b58b74f1
+User
+2025-11-24 16:13:46,611 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-25 00:13:46.61
+b58b74f1
+User
+2025-11-24 16:13:46,611 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for bel comedian: MC=$107,502, Liquidity=$33,776 (Ratio: 3.2x)
+2025-11-25 00:13:46.61
+b58b74f1
+User
+2025-11-24 16:13:46,612 - token_monitoring_manager - INFO - 💰 bel: -19.3% ROI ($0.00010750) | MC: $107,502
+
+2025-11-25 00:13:47.08
+b58b74f1
+User
+2025-11-24 16:13:47,085 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 73.3% from peak
+2025-11-25 00:13:52.13
+b58b74f1
+User
+2025-11-24 16:13:52,137 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-25 00:13:52.13
+b58b74f1
+User
+"label": "Website"
+2025-11-25 00:14:02.62
+b58b74f1
+User
+2025-11-24 16:14:02,629 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-25 00:14:02.63
+b58b74f1
+User
+2025-11-24 16:14:02,630 - token_monitoring_manager - INFO - 💰 bel: -19.3% ROI ($0.00010750) | MC: $107,502
+2025-11-25 00:14:02.63
+b58b74f1
+User
+2025-11-24 16:14:02,629 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for bel comedian: MC=$107,502, Liquidity=$33,776 (Ratio: 3.2x)
+2025-11-25 00:14:03.10
+b58b74f1
+User
+2025-11-24 16:14:03,101 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 73.3% from peak
+2025-11-25 00:14:18.69
+b58b74f1
+User
+2025-11-24 16:14:18,693 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-25 00:14:18.69
+b58b74f1
+User
+2025-11-24 16:14:18,695 - token_monitoring_manager - INFO - 💰 bel: -15.6% ROI ($0.00011240) | MC: $112,403
+2025-11-25 00:14:18.69
+b58b74f1
+User
+2025-11-24 16:14:18,694 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for bel comedian: MC=$112,403, Liquidity=$34,536 (Ratio: 3.3x)
+2025-11-25 00:14:19.18
+b58b74f1
+User
+2025-11-24 16:14:19,184 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 72.1% from peak
+2025-11-25 00:14:19.49
+b58b74f1
+User
+2025-11-24 16:14:19,499 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for bel: NORMAL (29%)
+2025-11-25 00:14:23.20
+b58b74f1
+User
+2025-11-24 16:14:23,205 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-25 00:14:23.20
+b58b74f1
+User
+"label": "Website"
+2025-11-25 00:14:35.15
+b58b74f1
+User
+2025-11-24 16:14:35,155 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-25 00:14:35.15
+b58b74f1
+User
+2025-11-24 16:14:35,156 - token_monitoring_manager - INFO - 💰 bel: -15.6% ROI ($0.00011240) | MC: $112,403
+2025-11-25 00:14:35.15
+b58b74f1
+User
+2025-11-24 16:14:35,156 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for bel comedian: MC=$112,403, Liquidity=$34,536 (Ratio: 3.3x)
+2025-11-25 00:14:35.65
+b58b74f1
+User
+2025-11-24 16:14:35,653 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 72.1% from peak
+2025-11-25 00:14:51.77
+b58b74f1
+User
+2025-11-24 16:14:51,774 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 67.2% from peak
+2025-11-25 00:14:57.89
+b58b74f1
+User
+2025-11-24 16:14:57,891 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-25 00:14:57.89
+b58b74f1
+User
+"label": "Website"
+2025-11-25 00:15:07.29
+b58b74f1
+User
+2025-11-24 16:15:07,293 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for bel comedian: MC=$131,752, Liquidity=$37,398 (Ratio: 3.5x)
+2025-11-25 00:15:07.29
+b58b74f1
+User
+2025-11-24 16:15:07,292 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-25 00:15:07.77
+b58b74f1
+User
+2025-11-24 16:15:07,772 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 67.2% from peak
+2025-11-25 00:15:23.42
+b58b74f1
+User
+2025-11-24 16:15:23,421 - token_monitoring_manager - INFO - 💰 bel: +15.8% ROI ($0.00015420) | MC: $154,277
+2025-11-25 00:15:23.42
+b58b74f1
+User
+2025-11-24 16:15:23,421 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for bel comedian: MC=$154,277, Liquidity=$40,479 (Ratio: 3.8x)
+2025-11-25 00:15:23.42
+b58b74f1
+User
+2025-11-24 16:15:23,420 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-25 00:15:23.90
+b58b74f1
+User
+2025-11-24 16:15:23,904 - token_monitoring_manager - INFO - 📊 Drawdown signal: bel - 61.6% from peak
+2025-11-25 00:15:24.52
+b58b74f1
+User
+2025-11-24 16:15:24,525 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for bel: NORMAL (32%)
+2025-11-25 00:15:28.98
+b58b74f1
+User
+2025-11-24 16:15:28,987 - dexscreener_data_verifier - INFO - Labels: []

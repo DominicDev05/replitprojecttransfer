@@ -1,0 +1,112 @@
+2025-11-24 17:28:11.65
+e573e24c
+User
+2025-11-24 09:28:11,659 - solana_tracker_discovery - INFO - ✅ Age validated: RIZZMASCTO (49.4 min old)
+2025-11-24 17:28:11.65
+e573e24c
+User
+2025-11-24 09:28:11,659 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: RIZZMASCTO ($110188 MC)
+2025-11-24 22:33:55.17
+b58b74f1
+User
+2025-11-24 14:33:55,172 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: RIZZMASCTO (dexId: pumpfun-amm)
+2025-11-24 22:37:01.75
+b58b74f1
+User
+2025-11-24 14:37:01,752 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: RIZZMASCTO (dexId: pumpfun-amm)
+2025-11-24 22:37:01.75
+b58b74f1
+User
+2025-11-24 14:37:01,755 - solana_tracker_discovery - INFO - ✅ Age validated: RIZZMASCTO (9.8 min old)
+2025-11-24 22:37:01.75
+b58b74f1
+User
+2025-11-24 14:37:01,755 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: RIZZMASCTO ($219818 MC)
+2025-11-24 22:40:07.79
+b58b74f1
+User
+2025-11-24 14:40:07,795 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: RIZZMASCTO (dexId: pumpfun-amm)
+2025-11-24 22:43:15.04
+b58b74f1
+User
+2025-11-24 14:43:15,041 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: RIZZMASCTO (dexId: pumpfun-amm)
+2025-11-24 22:43:15.04
+b58b74f1
+User
+2025-11-24 14:43:15,043 - solana_tracker_discovery - INFO - ✅ Age validated: RIZZMASCTO (16.1 min old)
+2025-11-25 00:03:51.70
+b58b74f1
+User
+2025-11-24 16:03:51,709 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='RIZZ'
+2025-11-25 00:03:51.89
+b58b74f1
+User
+2025-11-24 16:03:51,898 - social_verification - WARNING - TweetScout API error 403 for 'RIZZ' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-11-25 00:03:51.89
+b58b74f1
+User
+2025-11-24 16:03:51,899 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='RIZZ'
+2025-11-25 00:03:52.08
+b58b74f1
+User
+2025-11-24 16:03:52,089 - social_verification - WARNING - TweetScout API error 403 for 'RIZZ' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-11-25 00:03:52.09
+b58b74f1
+User
+2025-11-24 16:03:52,089 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='RIZZ'
+2025-11-25 00:03:52.27
+b58b74f1
+User
+2025-11-24 16:03:52,279 - social_verification - WARNING - TweetScout API error 403 for 'RIZZ' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-11-25 00:03:52.28
+b58b74f1
+User
+2025-11-24 16:03:52,279 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='RIZZ'
+2025-11-25 00:03:52.45
+b58b74f1
+User
+2025-11-24 16:03:52,450 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='$RIZZ'
+2025-11-25 00:03:52.45
+b58b74f1
+User
+2025-11-24 16:03:52,449 - social_verification - WARNING - TweetScout API error 404 for 'RIZZ' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-11-25 00:03:52.64
+b58b74f1
+User
+2025-11-24 16:03:52,640 - social_verification - WARNING - TweetScout API error 403 for '$RIZZ' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-11-25 00:03:52.64
+b58b74f1
+User
+2025-11-24 16:03:52,641 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='$RIZZ'
+2025-11-25 00:03:52.82
+b58b74f1
+User
+2025-11-24 16:03:52,828 - social_verification - WARNING - TweetScout API error 403 for '$RIZZ' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-11-25 00:03:52.82
+b58b74f1
+User
+2025-11-24 16:03:52,828 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='$RIZZ'
+2025-11-25 00:03:53.39
+b58b74f1
+User
+2025-11-24 16:03:53,397 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='$RIZZ'
+2025-11-25 00:03:53.39
+b58b74f1
+User
+2025-11-24 16:03:53,396 - social_verification - WARNING - TweetScout API error 403 for '$RIZZ' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-11-25 00:03:53.56
+b58b74f1
+User
+2025-11-24 16:03:53,564 - social_verification - WARNING - TweetScout API error 404 for '$RIZZ' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-11-25 00:03:58.37
+b58b74f1
+User
+2025-11-24 16:03:58,374 - __main__ - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.0002897, MC=$289183.67238576786, symbol=RIZZ
+2025-11-25 00:03:58.67
+b58b74f1
+User
+2025-11-24 16:03:58,677 - token_monitoring_manager - INFO - 🆔 Started monitoring session 827d9595... for RIZZ
+2025-11-25 00:03:58.67
+b58b74f1
+User
+2025-11-24 16:03:58,678 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for RIZZ: [2.2, 3.6, 5.8]

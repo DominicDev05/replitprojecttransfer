@@ -1,0 +1,129 @@
+2025-11-24 23:32:15.43
+b58b74f1
+User
+"label": "Website"
+
+2025-11-24 23:32:15.43
+b58b74f1
+User
+2025-11-24 15:32:15,430 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-24 23:32:25.68
+b58b74f1
+User
+2025-11-24 15:32:25,683 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-24 23:32:25.68
+b58b74f1
+User
+2025-11-24 15:32:25,683 - token_monitoring_manager - INFO - 💰 bel: +183.6% ROI ($0.00037770) | MC: $377,728
+2025-11-24 23:32:25.68
+b58b74f1
+User
+2025-11-24 15:32:25,683 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for bel comedian: MC=$377,728, Liquidity=$61,565 (Ratio: 6.1x)
+2025-11-24 23:32:25.68
+b58b74f1
+User
+2025-11-24 15:32:25,683 - token_monitoring_manager - INFO - 🏆 bel: NEW ATH - Price: $0.00037770, MC: $377,728
+2025-11-24 23:32:31.49
+b58b74f1
+User
+2025-11-24 15:32:31,497 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-24 23:32:31.49
+b58b74f1
+User
+"label": "Website"
+2025-11-24 23:32:41.68
+b58b74f1
+User
+2025-11-24 15:32:41,685 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-24 23:32:41.68
+b58b74f1
+User
+2025-11-24 15:32:41,685 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for bel comedian: MC=$377,728, Liquidity=$61,565 (Ratio: 6.1x)
+2025-11-24 23:32:41.68
+b58b74f1
+User
+2025-11-24 15:32:41,685 - token_monitoring_manager - INFO - 💰 bel: +183.6% ROI ($0.00037770) | MC: $377,728
+2025-11-24 23:32:48.32
+b58b74f1
+User
+"label": "Website"
+2025-11-24 23:32:48.32
+b58b74f1
+User
+2025-11-24 15:32:48,325 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-24 23:32:57.78
+b58b74f1
+User
+2025-11-24 15:32:57,783 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for bel comedian: MC=$402,165, Liquidity=$63,564 (Ratio: 6.3x)
+2025-11-24 23:32:57.78
+b58b74f1
+User
+2025-11-24 15:32:57,783 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-24 23:32:57.78
+b58b74f1
+User
+2025-11-24 15:32:57,783 - token_monitoring_manager - INFO - 💰 bel: +201.9% ROI ($0.00040210) | MC: $402,165
+2025-11-24 23:32:57.78
+b58b74f1
+User
+2025-11-24 15:32:57,783 - token_monitoring_manager - INFO - 🏆 bel: NEW ATH - Price: $0.00040210, MC: $402,165
+2025-11-24 23:32:58.58
+b58b74f1
+User
+2025-11-24 15:32:58,588 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for bel: HIGH_POTENTIAL (50%)
+2025-11-24 23:33:04.34
+b58b74f1
+User
+2025-11-24 15:33:04,346 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-24 23:33:04.34
+b58b74f1
+User
+"label": "Website"
+2025-11-24 23:33:14.44
+b58b74f1
+User
+2025-11-24 15:33:14,442 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-24 23:33:14.44
+b58b74f1
+User
+2025-11-24 15:33:14,443 - token_monitoring_manager - INFO - 💰 bel: +201.9% ROI ($0.00040210) | MC: $402,165
+2025-11-24 23:33:14.44
+b58b74f1
+User
+2025-11-24 15:33:14,442 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for bel comedian: MC=$402,165, Liquidity=$63,564 (Ratio: 6.3x)
+2025-11-24 23:33:20.75
+b58b74f1
+User
+2025-11-24 15:33:20,756 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: bel comedian (dexId: pumpfun-amm)
+2025-11-24 23:33:20.75
+b58b74f1
+User
+2025-11-24 15:33:20,758 - solana_tracker_discovery - INFO - ✅ Age validated: bel comedian (86.8 min old)
+2025-11-24 23:33:20.75
+b58b74f1
+User
+2025-11-24 15:33:20,758 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: bel comedian ($360480 MC)
+2025-11-24 23:33:20.76
+b58b74f1
+User
+2025-11-24 15:33:20,766 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for bel comedian - allowing processing
+2025-11-24 23:33:20.76
+b58b74f1
+User
+2025-11-24 15:33:20,767 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: bel comedian - MC=$360,480, Vol/MC: 1.8x, Age: 86.8m - EXACTLY THE B2F WINDOW!
+2025-11-24 23:33:30.55
+b58b74f1
+User
+2025-11-24 15:33:30,559 - token_monitoring_manager - INFO - 💰 bel: +179.3% ROI ($0.00037200) | MC: $372,000
+2025-11-24 23:33:30.55
+b58b74f1
+User
+2025-11-24 15:33:30,559 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-24 23:33:30.55
+b58b74f1
+User
+2025-11-24 15:33:30,559 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for bel comedian: MC=$372,000, Liquidity=$61,151 (Ratio: 6.1x)
+2025-11-24 23:33:37.55
+b58b74f1
+User
+2025-11-24 15:33:37,554 - dexscreener_data_verifier - INFO - Labels: []

@@ -1,0 +1,113 @@
+025-11-25 00:10:00.88
+b58b74f1
+User
+2025-11-24 16:10:00,888 - exit_score_composer - INFO - HOLD Boost: NOT applied
+
+2025-11-25 00:10:41.89
+b58b74f1
+User
+2025-11-24 16:10:41,892 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:10:42.13
+b58b74f1
+User
+2025-11-24 16:10:42,135 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET (Enhancement #2 - Nov 20, 2025) - HOLDING
+2025-11-25 00:10:42.13
+b58b74f1
+User
+2025-11-24 16:10:42,135 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.484
+2025-11-25 00:12:10.43
+b58b74f1
+User
+2025-11-24 16:12:10,434 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:13:07.39
+b58b74f1
+User
+2025-11-24 16:13:07,396 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:13:14.98
+b58b74f1
+User
+2025-11-24 16:13:14,981 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:14:19.59
+b58b74f1
+User
+2025-11-24 16:14:19,595 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:16:29.39
+b58b74f1
+User
+2025-11-24 16:16:29,396 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:18:39.25
+b58b74f1
+User
+2025-11-24 16:18:39,250 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:18:48.37
+b58b74f1
+User
+2025-11-24 16:18:48,378 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:19:44.20
+b58b74f1
+User
+2025-11-24 16:19:44,206 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:20:57.38
+b58b74f1
+User
+2025-11-24 16:20:57,384 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:20:57.71
+b58b74f1
+User
+2025-11-24 16:20:57,712 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET (Enhancement #2 - Nov 20, 2025) - HOLDING
+2025-11-25 00:21:54.58
+b58b74f1
+User
+2025-11-24 16:21:54,583 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:22:16.82
+b58b74f1
+User
+2025-11-24 16:22:16,829 - ai_exit_decision_engine - INFO - HOLD : Score=1.000, Confidence=1.000
+2025-11-25 00:22:16.83
+b58b74f1
+User
+2025-11-24 16:22:16,829 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET (Enhancement #2 - Nov 20, 2025) - HOLDING
+2025-11-25 00:22:16.83
+b58b74f1
+User
+2025-11-24 16:22:16,829 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 1.000
+2025-11-25 00:23:51.88
+b58b74f1
+User
+2025-11-24 16:23:51,885 - ai_exit_decision_engine - INFO - HOLD : Score=0.558, Confidence=0.558
+2025-11-25 00:23:51.88
+b58b74f1
+User
+2025-11-24 16:23:51,885 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET (Enhancement #2 - Nov 20, 2025) - HOLDING
+2025-11-25 00:23:51.88
+b58b74f1
+User
+2025-11-24 16:23:51,885 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.558
+2025-11-25 00:24:04.76
+b58b74f1
+User
+2025-11-24 16:24:04,763 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:25:10.29
+b58b74f1
+User
+2025-11-24 16:25:10,296 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:26:01.77
+b58b74f1
+User
+2025-11-24 16:26:01,772 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:26:17.70
+b58b74f1
+User
+2025-11-24 16:26:17,705 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:27:23.47
+b58b74f1
+User
+2025-11-24 16:27:23,475 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:28:08.14
+b58b74f1
+User
+2025-11-24 16:28:08,148 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-25 00:29:33.94
+b58b74f1
+User
+2025-11-24 16:29:33,946 - exit_score_composer - INFO - HOLD Boost: NOT applied

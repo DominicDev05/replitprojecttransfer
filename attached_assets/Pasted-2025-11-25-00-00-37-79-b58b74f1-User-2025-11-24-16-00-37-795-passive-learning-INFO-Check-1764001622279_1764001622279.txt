@@ -1,0 +1,105 @@
+2025-11-25 00:00:37.79
+b58b74f1
+User
+2025-11-24 16:00:37,795 - passive_learning - INFO - 📊 Checking MONASS (interval: 15min)
+
+2025-11-25 00:00:38.02
+b58b74f1
+User
+2025-11-24 16:00:38,025 - passive_learning - WARNING - ⚠️ No data for MONASS (failure 1/35)
+2025-11-25 00:00:38.02
+b58b74f1
+User
+2025-11-24 16:00:38,025 - passive_learning - INFO - ⏳ MONASS: Temporary API failure, will retry next hour
+2025-11-25 00:00:38.02
+b58b74f1
+User
+2025-11-24 16:00:38,027 - passive_learning - INFO - 💾 Passive learning state saved for MONASS
+2025-11-25 00:10:06.94
+b58b74f1
+User
+2025-11-24 16:10:06,943 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: MONASS (dexId: pumpfun-amm)
+2025-11-25 00:10:06.94
+b58b74f1
+User
+2025-11-24 16:10:06,945 - solana_tracker_discovery - INFO - ✅ Age validated: MONASS (183.8 min old)
+2025-11-25 00:10:06.94
+b58b74f1
+User
+2025-11-24 16:10:06,945 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: MONASS ($116143 MC)
+2025-11-25 00:16:11.10
+b58b74f1
+User
+2025-11-24 16:16:11,100 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: MONASS (dexId: pumpfun-amm)
+2025-11-25 00:16:11.10
+b58b74f1
+User
+2025-11-24 16:16:11,102 - solana_tracker_discovery - INFO - ✅ Age validated: MONASS (189.9 min old)
+2025-11-25 00:16:11.10
+b58b74f1
+User
+2025-11-24 16:16:11,102 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: MONASS ($129385 MC)
+2025-11-25 00:19:13.15
+b58b74f1
+User
+2025-11-24 16:19:13,155 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: MONASS (dexId: pumpfun-amm)
+2025-11-25 00:19:13.15
+b58b74f1
+User
+2025-11-24 16:19:13,158 - solana_tracker_discovery - INFO - ✅ Age validated: MONASS (192.9 min old)
+2025-11-25 00:19:13.17
+b58b74f1
+User
+2025-11-24 16:19:13,177 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for MONASS - allowing processing
+2025-11-25 00:19:17.21
+b58b74f1
+User
+2025-11-24 16:19:17,217 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: MONASS
+2025-11-25 00:19:17.21
+b58b74f1
+User
+2025-11-24 16:19:17,217 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating MONASS - retry system candidate
+2025-11-25 00:19:17.21
+b58b74f1
+User
+2025-11-24 16:19:17,219 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for MONASS - allowing processing
+2025-11-25 00:19:17.21
+b58b74f1
+User
+2025-11-24 16:19:17,219 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: MONASS buy sent 3874.1s ago (TTL: 86400s)
+2025-11-25 00:19:17.22
+b58b74f1
+User
+2025-11-24 16:19:17,220 - __main__ - INFO - ⏭️ EARLY FILTER: MONASS already has signal sent - skipping expensive processing
+2025-11-25 00:25:21.73
+b58b74f1
+User
+2025-11-24 16:25:21,730 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: MONASS (dexId: pumpfun-amm)
+2025-11-25 00:25:26.92
+b58b74f1
+User
+2025-11-24 16:25:26,927 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating MONASS - retry system candidate
+2025-11-25 00:25:26.92
+b58b74f1
+User
+2025-11-24 16:25:26,928 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: MONASS
+2025-11-25 00:25:26.93
+b58b74f1
+User
+2025-11-24 16:25:26,929 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for MONASS - allowing processing
+2025-11-25 00:25:26.93
+b58b74f1
+User
+2025-11-24 16:25:26,930 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: MONASS buy sent 4243.8s ago (TTL: 86400s)
+2025-11-25 00:25:26.93
+b58b74f1
+User
+2025-11-24 16:25:26,931 - __main__ - INFO - ⏭️ EARLY FILTER: MONASS already has signal sent - skipping expensive processing
+2025-11-25 00:28:27.71
+b58b74f1
+User
+2025-11-24 16:28:27,719 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: MONASS (dexId: pumpfun-amm)
+2025-11-25 00:28:27.72
+b58b74f1
+User
+2025-11-24 16:28:27,723 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: MONASS ($117077 MC)

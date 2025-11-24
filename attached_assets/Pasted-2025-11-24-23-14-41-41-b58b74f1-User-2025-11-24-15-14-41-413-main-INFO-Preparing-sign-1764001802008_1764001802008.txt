@@ -1,0 +1,105 @@
+2025-11-24 23:14:41.41
+b58b74f1
+User
+2025-11-24 15:14:41,413 - __main__ - INFO - ✅ Preparing signal: MONASS - DATA_COLLECTION (55.0% confidence)
+
+2025-11-24 23:14:41.41
+b58b74f1
+User
+2025-11-24 15:14:41,413 - __main__ - INFO - 🎯 Confidence calculated: conviction=5 → confidence=25.0%
+2025-11-24 23:14:41.77
+b58b74f1
+User
+2025-11-24 15:14:41,775 - unified_sender - INFO - Entry AI: 55.0% confidence
+2025-11-24 23:14:42.13
+b58b74f1
+User
+2025-11-24 15:14:42,130 - unified_sender - INFO - ✅ [LEARNING_APPROVED] MONASS: 55.0% confidence passes 30% threshold for data collection
+2025-11-24 23:14:42.40
+b58b74f1
+User
+🧠 AI Analysis: Moderate AI confidence (55.0%) with limited historical data. Collecting perform...
+2025-11-24 23:14:42.85
+b58b74f1
+User
+{"timestamp": "2025-11-24T15:14:42.856435", "event": "TELEGRAM_SEND", "token_address": "Csc1VF3obbFY2ug67ba2EBFn1tZoVTfA5vAeFWtLpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 MONASS ($MONASS)\n📐 Csc1VF3obbFY2ug67ba2EBFn1tZoVTfA5vAeFWtLpump\n\n💎 Market Cap: $182K\n🕙 Created: 2 hours ago\n📈 5min Vol: $20K\n💧 Liquidity: ", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 2076, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1763997282, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 MONASS ($MONASS)\n📐 Csc1VF3obbFY2ug67ba2EBFn1tZoVTfA5vAeFWtLpump\n\n💎 Market Cap: $182K\n🕙 Created: 2 hours ago\n📈 5min Vol: $20K\n💧 Liquidity: $42K\n\n🧠 AI Analysis: Moderate AI confidence (55.0%) with limited historical data. Collecting performance data to improve AI accuracy and build pattern database.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 55%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 71, "length": 7, "type": "cashtag"}]}}}
+2025-11-24 23:14:57.92
+b58b74f1
+User
+2025-11-24 15:14:57,920 - historical_memory - INFO - 📊 Historical Analysis: 0.0% success, 55.3% confidence, 5 matches → avoid
+2025-11-24 23:14:57.92
+b58b74f1
+User
+2025-11-24 15:14:57,920 - __main__ - INFO - 🔍 Historical analysis: 0.0% success rate, 55.3% confidence → avoid
+2025-11-24 23:14:57.92
+b58b74f1
+User
+2025-11-24 15:14:57,922 - super_ai - WARNING - ❌ [PATTERN MATCH] Low win rate → -10% confidence penalty
+2025-11-24 23:14:57.92
+b58b74f1
+User
+2025-11-24 15:14:57,924 - super_ai - INFO - 📚 [DATA COLLECTION] bel comedian: 55.0% confidence → LEARNING (limited data)
+2025-11-24 23:15:07.16
+b58b74f1
+User
+2025-11-24 15:15:07,164 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 44%)
+2025-11-24 23:18:22.41
+b58b74f1
+User
+2025-11-24 15:18:22,411 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 44%)
+2025-11-24 23:21:02.16
+b58b74f1
+User
+2025-11-24 15:21:02,160 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 45%)
+2025-11-24 23:24:19.03
+b58b74f1
+User
+2025-11-24 15:24:19,036 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 50%)
+2025-11-24 23:25:02.37
+b58b74f1
+User
+2025-11-24 15:25:02,375 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 44%)
+2025-11-24 23:26:29.15
+b58b74f1
+User
+2025-11-24 15:26:29,151 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 50%)
+2025-11-24 23:27:33.92
+b58b74f1
+User
+2025-11-24 15:27:33,928 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 50%)
+2025-11-24 23:29:43.53
+b58b74f1
+User
+2025-11-24 15:29:43,536 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 50%)
+2025-11-24 23:30:48.76
+b58b74f1
+User
+2025-11-24 15:30:48,769 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 50%)
+2025-11-24 23:34:03.55
+b58b74f1
+User
+2025-11-24 15:34:03,558 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 50%)
+2025-11-25 00:03:54.05
+b58b74f1
+User
+2025-11-24 16:03:54,052 - __main__ - INFO - 🔍 Historical analysis: 0.0% success rate, 48.1% confidence → avoid
+2025-11-25 00:13:07.39
+b58b74f1
+User
+2025-11-24 16:13:07,398 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 44%)
+2025-11-25 00:18:48.37
+b58b74f1
+User
+2025-11-24 16:18:48,379 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 44%)
+2025-11-25 00:20:57.38
+b58b74f1
+User
+2025-11-24 16:20:57,385 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 44%)
+2025-11-25 00:26:01.77
+b58b74f1
+User
+2025-11-24 16:26:01,774 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 44%)
+2025-11-25 00:31:17.27
+b58b74f1
+User
+2025-11-24 16:31:17,278 - ai_exit_decision_engine - INFO - 📈 HIGH POTENTIAL: Reduced exit urgency by 15% (confidence: 44%)
