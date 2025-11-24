@@ -462,11 +462,21 @@ class MonitoringSession(db.Model):
     tp1_target = db.Column(db.Float)
     tp2_target = db.Column(db.Float)
     tp3_target = db.Column(db.Float)
+    tp4_target = db.Column(db.Float)  # 4-tier TP system
+    
+    # Monitoring timestamps
+    monitoring_started_at = db.Column(db.DateTime, default=datetime.utcnow)
+    monitoring_stopped_at = db.Column(db.DateTime)
+    last_check_at = db.Column(db.DateTime, default=datetime.utcnow)
     
     # ATH tracking
     all_time_high_price = db.Column(db.Float)
     all_time_high_roi = db.Column(db.Float, default=0.0)
     all_time_high_timestamp = db.Column(db.DateTime)
+    highest_roi_seen = db.Column(db.Float, default=0.0)  # Highest ROI during monitoring
+    
+    # Risk management
+    stop_loss_threshold = db.Column(db.Float, default=-50.0)  # Stop loss percentage
     
     # Heartbeat for zombie detection
     last_heartbeat_at = db.Column(db.DateTime, default=datetime.utcnow, index=True)
