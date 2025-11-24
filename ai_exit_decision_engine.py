@@ -688,7 +688,7 @@ class AIExitDecisionEngine:
         # Always return None - let Smart Exit AI make all decisions based on chart analysis
         return None
     
-    def _evaluate_potential_actions(self, context: Dict[str, Any], tracking_state, token_data: Dict[str, Any] = None) -> List[Dict[str, Any]]:
+    def _evaluate_potential_actions(self, context: Dict[str, Any], tracking_state, token_data: Optional[Dict[str, Any]] = None) -> List[Dict[str, Any]]:
         """Evaluate all potential actions"""
         actions = []
         current_roi = context.get('current_roi', 0)
@@ -1266,7 +1266,7 @@ class AIExitDecisionEngine:
             logger.error(f"Error scoring exit pattern match: {e}")
             return 0.5
     
-    def _score_partial_exit(self, context: Dict[str, Any], tracking_state, token_data: Dict[str, Any] = None) -> float:
+    def _score_partial_exit(self, context: Dict[str, Any], tracking_state, token_data: Optional[Dict[str, Any]] = None) -> float:
         """Score partial exit action using Continuation vs Exhaustion framework"""
         # Get core AI scores
         continuation_score, exhaustion_score = self._calculate_continuation_exhaustion_scores(context, tracking_state)
@@ -1447,7 +1447,7 @@ class AIExitDecisionEngine:
         
         return max(0, min(1, score))
     
-    def _score_full_exit(self, context: Dict[str, Any], tracking_state, token_data: Dict[str, Any] = None) -> float:
+    def _score_full_exit(self, context: Dict[str, Any], tracking_state, token_data: Optional[Dict[str, Any]] = None) -> float:
         """Score full exit action using Continuation vs Exhaustion framework"""
         # Get core AI scores
         continuation_score, exhaustion_score = self._calculate_continuation_exhaustion_scores(context, tracking_state)
@@ -2587,7 +2587,7 @@ class ExitAIPrecheck:
     
     def __init__(self):
         self.logger = logger
-        self.exit_engine = None  # Will be set to ai_exit_engine after initialization
+        self.exit_engine: Optional['AIExitDecisionEngine'] = None  # Will be set to ai_exit_engine after initialization
     
     def evaluate_entry_candidate(self,
                                  token_data: Dict[str, Any],
