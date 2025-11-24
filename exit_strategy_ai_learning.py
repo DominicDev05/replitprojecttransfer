@@ -203,7 +203,14 @@ class ExitStrategyAILearning:
             with open(os.path.join(self.learning_data_dir, "threshold_adjustments.json"), 'w') as f:
                 json.dump(self.threshold_adjustments, f, indent=2)
             
-            logger.info("💾 Exit strategy learning data saved")
+            logger.info("💾 Exit strategy learning data saved to JSON")
+            
+            # 🔥 NEW: Aggregate patterns to PostgreSQL database
+            if len(self.exit_outcomes) >= 2:  # Need at least 2 outcomes to aggregate
+                try:
+                    self.aggregate_patterns_to_database()
+                except Exception as agg_error:
+                    logger.error(f"⚠️ Pattern aggregation failed (non-critical): {agg_error}")
             
         except Exception as e:
             logger.error(f"Error saving exit learning data: {e}")
@@ -756,6 +763,114 @@ class ExitStrategyAILearning:
         """Update learning from complete monitoring outcomes"""
         # Implementation for learning from complete outcomes
         pass
+    
+    def aggregate_patterns_to_database(self):
+        """
+        Aggregate exit outcomes into pattern-level learning and persist to database.
+        Called periodically to update ExitStrategyAILearning table with win rates, sample sizes, etc.
+        """
+        try:
+            from models import app, db, ExitStrategyAILearning as ESALModel
+            import hashlib
+            
+            # Group outcomes by pattern features
+            pattern_groups = {}
+            
+            for outcome in self.exit_outcomes:
+                # Extract pattern features
+                chart_pattern = outcome.get('chart_pattern', 'unknown')
+                trend = outcome.get('trend_direction', 'neutral')
+                moonshot = outcome.get('moonshot_classification', 'NORMAL')
+                
+                # Create pattern key
+                pattern_key = f"{chart_pattern}_{trend}_{moonshot}"
+                
+                if pattern_key not in pattern_groups:
+                    pattern_groups[pattern_key] = []
+                pattern_groups[pattern_key].append(outcome)
+            
+            # Aggregate and save each pattern
+            with app.app_context():
+                for pattern_key, outcomes in pattern_groups.items():
+                    if len(outcomes) < 2:  # Need at least 2 samples
+                        continue
+                    
+                    # Calculate aggregated metrics
+                    wins = [o for o in outcomes if o.get('was_profitable', False)]
+                    win_rate = len(wins) / len(outcomes) if outcomes else 0
+                    
+                    rois = [o.get('roi_at_exit', 0) for o in outcomes if o.get('roi_at_exit') is not None]
+                    avg_roi = sum(rois) / len(rois) if rois else 0
+                    max_roi = max(rois) if rois else 0
+                    min_roi = min(rois) if rois else 0
+                    
+                    missed_rois = [o.get('opportunity_missed', 0) for o in outcomes]
+                    avg_missed = sum(missed_rois) / len(missed_rois) if missed_rois else 0
+                    
+                    early_exits = [o for o in outcomes if o.get('was_early_exit', False)]
+                    sold_too_early = len(early_exits)
+                    
+                    # Extract pattern components
+                    parts = pattern_key.split('_', 2)
+                    chart_pattern = parts[0] if len(parts) > 0 else 'unknown'
+                    trend_direction = parts[1] if len(parts) > 1 else 'neutral'
+                    moonshot_class = parts[2] if len(parts) > 2 else 'NORMAL'
+                    
+                    # Create pattern hash
+                    pattern_hash = hashlib.md5(pattern_key.encode()).hexdigest()
+                    
+                    # Check if pattern exists
+                    existing = ESALModel.query.filter_by(pattern_hash=pattern_hash).first()
+                    
+                    if existing:
+                        # Update existing pattern
+                        existing.sample_size = len(outcomes)
+                        existing.win_rate = win_rate * 100
+                        existing.avg_roi = avg_roi
+                        existing.max_roi_achieved = max_roi
+                        existing.worst_roi = min_roi
+                        existing.avg_missed_roi = avg_missed
+                        existing.sold_too_early_count = sold_too_early
+                        existing.avg_exit_quality_score = 75.0  # Placeholder
+                        existing.confidence_score = min(100.0, 50.0 + (len(outcomes) * 2))  # Increases with sample size
+                        existing.last_observed = datetime.utcnow()
+                    else:
+                        # Create new pattern
+                        pattern_desc = f"{chart_pattern} pattern with {trend_direction} trend and {moonshot_class} moonshot classification"
+                        
+                        new_pattern = ESALModel(
+                            pattern_hash=pattern_hash,
+                            pattern_description=pattern_desc,
+                            chart_pattern=chart_pattern,
+                            trend_direction=trend_direction,
+                            moonshot_classification=moonshot_class,
+                            rsi_range='neutral',  # Would need RSI data
+                            momentum_state='stable',  # Would need momentum data
+                            volatility_regime='NORMAL',  # Would need volatility data
+                            win_rate=win_rate * 100,
+                            avg_roi=avg_roi,
+                            avg_missed_roi=avg_missed,
+                            max_roi_achieved=max_roi,
+                            worst_roi=min_roi,
+                            sample_size=len(outcomes),
+                            confidence_score=min(100.0, 50.0 + (len(outcomes) * 2)),
+                            avg_exit_quality_score=75.0,
+                            sold_too_early_count=sold_too_early,
+                            sold_at_peak_count=len(outcomes) - sold_too_early
+                        )
+                        db.session.add(new_pattern)
+                
+                db.session.commit()
+                logger.info(f"✅ Aggregated {len(pattern_groups)} exit patterns to database")
+                return True
+                
+        except Exception as e:
+            logger.error(f"❌ Failed to aggregate patterns to database: {e}")
+            try:
+                db.session.rollback()
+            except:
+                pass
+            return False
 
 # Global instance
 exit_strategy_ai = ExitStrategyAILearning()
