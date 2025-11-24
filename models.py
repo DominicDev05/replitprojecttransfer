@@ -280,6 +280,7 @@ class PassiveLearningState(db.Model):
     address = db.Column(db.String(64), unique=True, nullable=False, index=True)
     symbol = db.Column(db.String(50), nullable=False)
     name = db.Column(db.String(200))
+    token_name = db.Column(db.String(200))  # Nullable to support existing production data
     
     # Exit information (when we stopped active monitoring)
     exit_time = db.Column(db.DateTime, nullable=False)
@@ -591,6 +592,7 @@ class EntryChartPatterns(db.Model):
     
     # Link to signal
     token_address = db.Column(db.String(64), nullable=False, index=True)
+    token_name = db.Column(db.String(200))  # Nullable to support existing production data
     token_symbol = db.Column(db.String(50))
     signal_timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
     signal_type = db.Column(db.String(50))  # BUY, LEARNING, SNIPER
@@ -884,6 +886,7 @@ class ExitChartPatterns(db.Model):
     
     # Link to exit signal
     token_address = db.Column(db.String(64), nullable=False, index=True)
+    token_name = db.Column(db.String(200))  # Nullable to support existing production data
     token_symbol = db.Column(db.String(50))
     exit_timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
     exit_type = db.Column(db.String(50))  # TP_1, TP_2, TP_3, SELL
