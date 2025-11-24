@@ -6,7 +6,7 @@ Separate module to avoid circular imports:
 - models.py imports ai_exit_decision_engine.py
 - ai_exit_decision_engine.py should NOT import app.py (circular!)
 
-Solution: This module imports app.py and provides database query functions.
+Solution: This module imports app.py and provides database query/save functions.
 ai_exit_decision_engine.py imports THIS module (no circular dependency).
 """
 
@@ -16,6 +16,101 @@ from typing import Dict, Any, List, Optional
 from datetime import datetime
 
 logger = logging.getLogger(__name__)
+
+
+def save_ai_decision_to_database(decision_data: Dict[str, Any]) -> bool:
+    """
+    Save AI exit decision to production database
+    Returns True if successful, False if failed
+    
+    This function is in a separate module to avoid circular imports.
+    """
+    try:
+        # Import database (safe here - no circular dependency)
+        from app import app, db
+        from models import AIExitDecisions
+        from flask import has_app_context
+        
+        # Ensure we have an app context
+        if not has_app_context():
+            # Create app context for background tasks
+            with app.app_context():
+                return _execute_save(db, AIExitDecisions, decision_data)
+        else:
+            # Already in app context (from Flask request)
+            return _execute_save(db, AIExitDecisions, decision_data)
+            
+    except ImportError as e:
+        # Module not found or import error
+        logger.warning(f"⚠️ Database import failed during save: {e}", exc_info=True)
+        return False
+    except Exception as e:
+        # Other database errors
+        logger.warning(f"⚠️ Database save failed: {e}", exc_info=True)
+        return False
+
+
+def _execute_save(db, AIExitDecisions, decision_data: Dict[str, Any]) -> bool:
+    """Execute the actual database save (called inside app context)"""
+    try:
+        # Create database record from decision_data
+        ai_decision = AIExitDecisions(
+            # Token identification
+            token_address=decision_data.get('token_address', ''),
+            token_symbol=decision_data.get('token_symbol', 'UNKNOWN'),
+            token_name=decision_data.get('token_name', ''),
+            
+            # Decision output
+            action_type=decision_data.get('action_type', 'UNKNOWN'),
+            percent_to_exit=decision_data.get('percent_to_exit', 0),
+            reasoning=decision_data.get('reasoning', '')[:500],  # Limit to 500 chars
+            confidence=decision_data.get('confidence', 0),
+            
+            # Scores that led to decision
+            exit_score=decision_data.get('exit_score'),
+            hold_score=decision_data.get('hold_score'),
+            score_gap=decision_data.get('score_gap'),
+            threshold_required=decision_data.get('threshold_required'),
+            threshold_met=decision_data.get('threshold_met', False),
+            ai_confidence_override=decision_data.get('ai_confidence_override', False),
+            
+            # Position context at decision time
+            current_roi=decision_data.get('current_roi', 0),
+            max_roi_achieved=decision_data.get('max_roi_achieved', 0),
+            drawdown_from_peak=decision_data.get('drawdown_from_peak', 0),
+            time_in_trade_hours=decision_data.get('time_in_trade_hours', 0),
+            tp_signals_sent=decision_data.get('tp_signals_sent', 0),
+            
+            # Technical context
+            trend_direction=decision_data.get('trend_direction', 'unknown'),
+            momentum_score=decision_data.get('momentum_score', 0.5),
+            roi_velocity_5min=decision_data.get('roi_velocity_5min', 0),
+            
+            # Market context
+            current_price=decision_data.get('current_price', 0),
+            entry_price=decision_data.get('entry_price', 0),
+            market_cap=decision_data.get('market_cap', 0),
+            liquidity=decision_data.get('liquidity', 0),
+            
+            # Decision metadata
+            decision_timestamp=datetime.utcnow(),
+            created_at=datetime.utcnow()
+        )
+        
+        # Save to database
+        db.session.add(ai_decision)
+        db.session.commit()
+        
+        logger.info(f"✅ AI decision saved to database: {decision_data.get('action_type')} for {decision_data.get('token_symbol', 'UNKNOWN')}")
+        return True
+        
+    except Exception as e:
+        logger.error(f"❌ Failed to save AI decision to database: {e}", exc_info=True)
+        try:
+            db.session.rollback()
+        except Exception as rollback_error:
+            logger.debug(f"Rollback also failed: {rollback_error}")
+        return False
 
 
 def query_recent_ai_decisions(limit: int = 100, action_type: str = None) -> List[Dict[str, Any]]:

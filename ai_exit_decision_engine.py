@@ -2439,13 +2439,13 @@ class AIExitDecisionEngine:
     
     def _save_decision_to_database(self, decision: ExitDecision, token_data: Dict[str, Any], tracking_state, context: Dict[str, Any]):
         """
-        Save AI exit decision to production database (SYNCHRONOUS - simple and reliable)
-        Imports database at runtime to avoid module-load-time failures
+        Save AI exit decision to production database
+        Uses separate module to avoid circular import (app.py → models.py → this file)
         """
         try:
-            # Import database at runtime (avoids module-load-time failures)
-            from app import db
-            from models import AIExitDecisions
+            # Import from separate module (NO CIRCULAR DEPENDENCY)
+            from ai_decision_database_queries import save_ai_decision_to_database
+            
             # Calculate time in trade
             entry_time = getattr(tracking_state, 'entry_time', time.time())
             time_in_trade_hours = (time.time() - entry_time) / 3600
@@ -2467,64 +2467,58 @@ class AIExitDecisionEngine:
                 threshold_met = decision.exit_score_result.get('should_exit', False)
                 ai_confidence_override = threshold_info.get('ai_confidence_override_triggered', False)
             
-            # Create database record
-            ai_decision = AIExitDecisions(
+            # Build decision data dict for separate module
+            decision_data = {
                 # Token identification
-                token_address=token_data.get('address', ''),
-                token_symbol=token_data.get('symbol', 'UNKNOWN'),
-                token_name=token_data.get('name', ''),
+                'token_address': token_data.get('address', ''),
+                'token_symbol': token_data.get('symbol', 'UNKNOWN'),
+                'token_name': token_data.get('name', ''),
                 
                 # Decision output
-                action_type=decision.action_type,
-                percent_to_exit=decision.percent_to_exit,
-                reasoning=decision.reasoning[:500] if decision.reasoning else '',  # Limit to 500 chars
-                confidence=decision.confidence,
+                'action_type': decision.action_type,
+                'percent_to_exit': decision.percent_to_exit,
+                'reasoning': decision.reasoning[:500] if decision.reasoning else '',
+                'confidence': decision.confidence,
                 
                 # Scores that led to decision
-                exit_score=exit_score,
-                hold_score=hold_score,
-                score_gap=score_gap,
-                threshold_required=threshold_required,
-                threshold_met=threshold_met,
-                ai_confidence_override=ai_confidence_override,
+                'exit_score': exit_score,
+                'hold_score': hold_score,
+                'score_gap': score_gap,
+                'threshold_required': threshold_required,
+                'threshold_met': threshold_met,
+                'ai_confidence_override': ai_confidence_override,
                 
                 # Position context at decision time
-                current_roi=getattr(tracking_state, 'current_roi_pct', 0),
-                max_roi_achieved=getattr(tracking_state, 'max_roi_pct', 0),
-                drawdown_from_peak=getattr(tracking_state, 'drawdown_from_peak_pct', 0),
-                time_in_trade_hours=time_in_trade_hours,
-                tp_signals_sent=getattr(tracking_state, 'tp_signals_count', 0),
+                'current_roi': getattr(tracking_state, 'current_roi_pct', 0),
+                'max_roi_achieved': getattr(tracking_state, 'max_roi_pct', 0),
+                'drawdown_from_peak': getattr(tracking_state, 'drawdown_from_peak_pct', 0),
+                'time_in_trade_hours': time_in_trade_hours,
+                'tp_signals_sent': getattr(tracking_state, 'tp_signals_count', 0),
                 
                 # Technical context
-                trend_direction=token_data.get('chart_momentum', 'unknown'),
-                momentum_score=context.get('momentum_score', 0.5),
-                roi_velocity_5min=context.get('roi_velocity_5min', 0),
+                'trend_direction': token_data.get('chart_momentum', 'unknown'),
+                'momentum_score': context.get('momentum_score', 0.5),
+                'roi_velocity_5min': context.get('roi_velocity_5min', 0),
                 
                 # Market context
-                current_price=getattr(tracking_state, 'current_price', 0),
-                entry_price=getattr(tracking_state, 'entry_price', 0),
-                market_cap=token_data.get('current_market_cap', 0),
-                liquidity=token_data.get('liquidity', 0),
-                
-                # Decision metadata
-                decision_timestamp=datetime.utcnow(),
-                created_at=datetime.utcnow()
-            )
+                'current_price': getattr(tracking_state, 'current_price', 0),
+                'entry_price': getattr(tracking_state, 'entry_price', 0),
+                'market_cap': token_data.get('current_market_cap', 0),
+                'liquidity': token_data.get('liquidity', 0),
+            }
             
-            # Save to database (synchronous - simple and reliable)
-            db.session.add(ai_decision)
-            db.session.commit()
+            # Save to database using separate module (avoids circular import)
+            success = save_ai_decision_to_database(decision_data)
             
-            logger.debug(f"✅ Saved AI decision to database: {decision.action_type} for {token_data.get('symbol', 'UNKNOWN')}")
+            if not success:
+                logger.warning(f"⚠️ Database save failed for {token_data.get('symbol', 'UNKNOWN')}")
             
+        except ImportError as e:
+            # Module not found
+            logger.warning(f"⚠️ Failed to import database save module: {e}", exc_info=True)
         except Exception as e:
-            # CRITICAL: Don't crash exit decisions on database errors - fail gracefully
-            logger.warning(f"⚠️ Database save failed (non-critical): {e}")
-            try:
-                db.session.rollback()
-            except Exception as rollback_error:
-                logger.debug(f"Rollback also failed: {rollback_error}")
-                pass
+            # Other errors
+            logger.warning(f"⚠️ Database save via module failed: {e}", exc_info=True)
     
     def _query_recent_decisions_from_database(self, limit: int = 100, action_type: str = None) -> List[Dict[str, Any]]:
         """
