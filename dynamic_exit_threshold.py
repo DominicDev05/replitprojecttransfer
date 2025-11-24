@@ -118,7 +118,10 @@ class DynamicExitThreshold:
                 'roi_adjustment': roi_adjustment,
                 'time_adjustment': time_adjustment,
                 'tp_adjustment': tp_adjustment,
-                'reasoning': reasoning
+                'reasoning': reasoning,
+                'roi_pct': current_roi,
+                'time_in_position_minutes': time_in_position_minutes,
+                'tp_count': tp_count
             }
             
             logger.info(f"📊 Dynamic Threshold: {threshold:.2f} (ROI={current_roi:.1f}%, "
@@ -135,7 +138,10 @@ class DynamicExitThreshold:
                 'roi_adjustment': 0.0,
                 'time_adjustment': 0.0,
                 'tp_adjustment': 0.0,
-                'reasoning': f"Using base threshold {self.base_threshold} (calculation error)"
+                'reasoning': f"Using base threshold {self.base_threshold} (calculation error)",
+                'roi_pct': 0.0,
+                'time_in_position_minutes': 0.0,
+                'tp_count': 0
             }
     
     def _get_roi_threshold(self, current_roi: float) -> float:

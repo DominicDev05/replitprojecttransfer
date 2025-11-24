@@ -795,6 +795,29 @@ class TokenMonitor:
             # Get enriched token data for AI analysis
             token_data = build_enriched_token_data(self.state)
             
+            # 🔥 FIX (Nov 24, 2025): Fetch fresh chart data for exit pattern analysis
+            # Without this, decision.pattern_analysis is always NULL and exit_chart_patterns table stays empty
+            try:
+                from chart_analyzer import ChartAnalyzer
+                chart_analyzer = ChartAnalyzer()
+                await chart_analyzer.ensure_session()
+                
+                # Get both chart analysis AND raw price history for pattern analysis
+                chart_result = await chart_analyzer.analyze_token_chart(self.state.address)
+                price_history = await chart_analyzer.get_price_history(self.state.address)
+                
+                await chart_analyzer.close()
+                
+                if chart_result and price_history:
+                    # Attach both chart analysis and price history for AI exit pattern analysis
+                    token_data['chart_result'] = chart_result
+                    token_data['price_history'] = price_history
+                    logger.info(f"📊 [EXIT CHART DATA] Attached chart analysis + {len(price_history)} candles for {self.state.symbol}")
+                else:
+                    logger.warning(f"⚠️ [EXIT CHART DATA] No chart data available for {self.state.symbol}")
+            except Exception as chart_error:
+                logger.error(f"❌ [EXIT CHART DATA] Failed to fetch chart data: {chart_error}")
+            
             # Let AI make the exit decision
             decision = ai_exit_engine.make_exit_decision(token_data, self.state)
             
