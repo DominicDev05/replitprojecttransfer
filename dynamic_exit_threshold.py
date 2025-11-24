@@ -156,14 +156,18 @@ class DynamicExitThreshold:
         Get threshold based on current ROI using tiered system
         
         Higher ROI = Lower threshold (easier to exit and take profits)
+        Negative ROI = LOWER threshold (easier to exit for capital protection)
         """
         # Find the appropriate tier
         for roi_level in sorted(self.roi_thresholds.keys(), reverse=True):
             if current_roi >= roi_level:
                 return self.roi_thresholds[roi_level]
         
-        # Default to most conservative
-        return self.base_threshold
+        # 🔥 FIX (Nov 24, 2025): For catastrophic losses below lowest tier (< -40%),
+        # return the LOWEST threshold (0.10) instead of base_threshold (0.55)
+        # This ensures deep losses get EASIER exits, not HARDER
+        lowest_threshold = min(self.roi_thresholds.values())
+        return lowest_threshold
     
     def _build_reasoning(self, current_roi: float, time_minutes: float, 
                         tp_count: int, final_threshold: float,
