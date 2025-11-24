@@ -22,15 +22,8 @@ from hold_time_decay import hold_time_decay
 
 logger = logging.getLogger(__name__)
 
-# Database imports for decision logging (after logger initialization)
-try:
-    from app import db
-    from models import AIExitDecisions
-    DB_AVAILABLE = True
-    logger.info("✅ Database imports successful - AI decisions will be saved to production database")
-except Exception as e:
-    logger.warning(f"⚠️ Database imports failed: {e} - AI decisions will fall back to in-memory only")
-    DB_AVAILABLE = False
+# NOTE: Database imports moved inside functions to avoid module-load-time failures
+# DB_AVAILABLE flag removed - each function checks database availability at runtime
 
 @dataclass
 class DecisionEvidence:
@@ -2128,12 +2121,15 @@ class AIExitDecisionEngine:
             logger.error(f"Error logging decision: {e}")
     
     def _get_similar_historical_contexts(self, current_context: Dict[str, Any]) -> List[Dict[str, Any]]:
-        """Find similar historical contexts for learning"""
+        """Find similar historical contexts for learning - queries database first"""
         # Simplified similarity search - can be enhanced with ML techniques
         similar = []
         current_roi = current_context.get('current_roi', 0)
         
-        for record in self.decisions_history[-20:]:  # Last 20 decisions
+        # Get recent decisions from database (with fallback to in-memory)
+        recent_decisions = self._get_decisions_for_learning(limit=20)
+        
+        for record in recent_decisions:
             historical_roi = record.get('tracking_state', {}).get('current_roi', 0)
             if abs(historical_roi - current_roi) < 30:  # Similar ROI range
                 similar.append(record)
@@ -2150,14 +2146,17 @@ class AIExitDecisionEngine:
         return action
     
     def _find_similar_hold_patterns(self, context: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-        """Find similar historical hold patterns to learn from"""
+        """Find similar historical hold patterns to learn from - queries database first"""
         try:
             current_roi = context.get('current_roi', 0)
             trend = context.get('trend_direction', 'unknown')
             
             similar_holds = []
             
-            for record in self.decisions_history[-200:]:  # Last 200 decisions
+            # Get recent hold decisions from database (with fallback to in-memory)
+            recent_holds = self._get_decisions_for_learning(limit=200, action_type='hold')
+            
+            for record in recent_holds:
                 decision = record.get('decision', {})
                 if decision.get('action_type') != 'hold':
                     continue
@@ -2200,11 +2199,14 @@ class AIExitDecisionEngine:
             return None
     
     def _find_similar_partial_exit_patterns(self, context: Dict[str, Any], current_roi: float) -> Optional[Dict[str, Any]]:
-        """Find similar successful partial exit patterns"""
+        """Find similar successful partial exit patterns - queries database first"""
         try:
             similar_exits = []
             
-            for record in self.decisions_history[-100:]:
+            # Get recent partial exit decisions from database (with fallback to in-memory)
+            recent_partials = self._get_decisions_for_learning(limit=100, action_type='partial')
+            
+            for record in recent_partials:
                 decision = record.get('decision', {})
                 if decision.get('action_type') != 'partial':
                     continue
@@ -2242,11 +2244,14 @@ class AIExitDecisionEngine:
             return None
     
     def _find_reversal_patterns_at_roi(self, current_roi: float) -> Optional[Dict[str, Any]]:
-        """Find where similar tokens reversed from current ROI level"""
+        """Find where similar tokens reversed from current ROI level - queries database first"""
         try:
             reversals = []
             
-            for record in self.decisions_history[-100:]:
+            # Get recent decisions from database (with fallback to in-memory)
+            recent_decisions = self._get_decisions_for_learning(limit=100)
+            
+            for record in recent_decisions:
                 hist_current_roi = record.get('tracking_state', {}).get('current_roi', 0)
                 hist_max_roi = record.get('tracking_state', {}).get('max_roi', 0)
                 hist_drawdown = record.get('tracking_state', {}).get('drawdown', 0)
@@ -2275,14 +2280,17 @@ class AIExitDecisionEngine:
             return None
     
     def _find_similar_full_exit_patterns(self, context: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-        """Find similar full exit patterns and their success"""
+        """Find similar full exit patterns and their success - queries database first"""
         try:
             reversal_risk = context.get('reversal_signals', {}).get('reversal_risk', 'low')
             current_roi = context.get('current_roi', 0)
             
             similar_full_exits = []
             
-            for record in self.decisions_history[-100:]:
+            # Get recent full exit decisions from database (with fallback to in-memory)
+            recent_full_exits = self._get_decisions_for_learning(limit=100, action_type='full')
+            
+            for record in recent_full_exits:
                 decision = record.get('decision', {})
                 if decision.get('action_type') != 'full':
                     continue
@@ -2316,15 +2324,29 @@ class AIExitDecisionEngine:
             return None
     
     def load_historical_decisions(self):
-        """Load historical decisions for learning"""
+        """
+        Load historical decisions for learning - queries database first
+        Maintains backwards compatibility with JSON files
+        """
         try:
+            # Try loading from database first (preferred)
+            db_decisions = self._query_recent_decisions_from_database(limit=200)
+            
+            if db_decisions:
+                self.decisions_history = db_decisions
+                logger.info(f"📚 Loaded {len(self.decisions_history)} historical exit decisions from database")
+                return
+            
+            # Fallback to JSON file (backwards compatibility)
             decisions_file = "data/ai_exit_decisions.json"
             if os.path.exists(decisions_file):
                 with open(decisions_file, 'r') as f:
                     self.decisions_history = json.load(f)
-                logger.info(f"📚 Loaded {len(self.decisions_history)} historical exit decisions")
+                logger.info(f"📚 Loaded {len(self.decisions_history)} historical exit decisions from JSON file")
             else:
                 self.decisions_history = []
+                logger.info("📚 No historical decisions found - starting fresh")
+                
         except Exception as e:
             logger.error(f"Error loading decisions history: {e}")
             self.decisions_history = []
@@ -2418,14 +2440,12 @@ class AIExitDecisionEngine:
     def _save_decision_to_database(self, decision: ExitDecision, token_data: Dict[str, Any], tracking_state, context: Dict[str, Any]):
         """
         Save AI exit decision to production database (SYNCHRONOUS - simple and reliable)
-        Runs in existing Flask app context with full error handling
+        Imports database at runtime to avoid module-load-time failures
         """
-        # Skip if database not available
-        if not DB_AVAILABLE:
-            logger.debug("Database not available - skipping decision save")
-            return
-        
         try:
+            # Import database at runtime (avoids module-load-time failures)
+            from app import db
+            from models import AIExitDecisions
             # Calculate time in trade
             entry_time = getattr(tracking_state, 'entry_time', time.time())
             time_in_trade_hours = (time.time() - entry_time) / 3600
@@ -2505,6 +2525,55 @@ class AIExitDecisionEngine:
             except Exception as rollback_error:
                 logger.debug(f"Rollback also failed: {rollback_error}")
                 pass
+    
+    def _query_recent_decisions_from_database(self, limit: int = 100, action_type: str = None) -> List[Dict[str, Any]]:
+        """
+        Query recent AI decisions from production database for learning
+        Uses separate module to avoid circular import (app.py → models.py → this file)
+        """
+        try:
+            # Import from separate module (NO CIRCULAR DEPENDENCY)
+            # ai_decision_database_queries.py can safely import app.py because it's not in the import chain
+            from ai_decision_database_queries import query_recent_ai_decisions
+            
+            # Execute query using separate module
+            decisions = query_recent_ai_decisions(limit=limit, action_type=action_type)
+            
+            if decisions:
+                logger.debug(f"📊 Queried {len(decisions)} decisions from database via separate module")
+            
+            return decisions
+                
+        except ImportError as e:
+            # Module not found
+            logger.warning(f"⚠️ Failed to import database query module: {e}", exc_info=True)
+            return []
+        except Exception as e:
+            # Other errors
+            logger.warning(f"⚠️ Database query via module failed: {e}", exc_info=True)
+            return []
+    
+    def _get_decisions_for_learning(self, limit: int = 100, action_type: str = None) -> List[Dict[str, Any]]:
+        """
+        Get recent decisions for learning - tries database first, falls back to in-memory list
+        Provides smooth migration path from in-memory to database
+        """
+        # Try database first
+        db_decisions = self._query_recent_decisions_from_database(limit=limit, action_type=action_type)
+        
+        if db_decisions:
+            logger.debug(f"📊 Using {len(db_decisions)} decisions from database for learning")
+            return db_decisions
+        
+        # Fallback to in-memory list (backwards compatibility)
+        logger.debug(f"📊 Falling back to {len(self.decisions_history)} in-memory decisions for learning")
+        
+        # Filter by action type if specified
+        if action_type:
+            filtered = [r for r in self.decisions_history if r.get('decision', {}).get('action_type') == action_type]
+            return filtered[-limit:] if len(filtered) > limit else filtered
+        
+        return self.decisions_history[-limit:] if len(self.decisions_history) > limit else self.decisions_history
     
     def save_exit_pattern_to_database(self, pattern_analysis: Optional[Dict[str, Any]], 
                                      token_data: Dict[str, Any], 
