@@ -151,6 +151,7 @@ class ExitSignal(db.Model):
     
     # Exit signal details
     exit_type = db.Column(db.String(50), nullable=False)  # TAKE_PROFIT, SELL, AI_PARTIAL, AI_FULL
+    signal_type = db.Column(db.String(50))  # TP_1, TP_2, TP_3, TP_4, SELL, RUG_DETECTED (for Telegram display)
     exit_roi_pct = db.Column(db.Float, nullable=False)  # ROI at exit
     max_roi_pct = db.Column(db.Float)  # Maximum ROI achieved
     hours_held = db.Column(db.Float)  # Time from entry to exit
