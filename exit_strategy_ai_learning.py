@@ -833,7 +833,6 @@ class ExitStrategyAILearning:
                         existing.sold_too_early_count = sold_too_early
                         existing.avg_exit_quality_score = 75.0  # Placeholder
                         existing.confidence_score = min(100.0, 50.0 + (len(outcomes) * 2))  # Increases with sample size
-                        existing.last_observed = datetime.utcnow()
                     else:
                         # Create new pattern
                         pattern_desc = f"{chart_pattern} pattern with {trend_direction} trend and {moonshot_class} moonshot classification"
