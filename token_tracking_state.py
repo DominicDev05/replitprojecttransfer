@@ -91,7 +91,7 @@ class TrackingState:
     
     # Risk management
     trailing_stop_pct: float = 15.0  # % retracement from high to trigger TP
-    hard_stop_pct: float = 50.0     # % loss to trigger sell signal (USER: Raised to -50% for memecoin volatility)
+    hard_stop_pct: float = 100.0     # % loss to trigger sell signal (DISABLED - AI makes ALL exit decisions)
     
     # Signal tracking
     last_signal_time: float = 0
