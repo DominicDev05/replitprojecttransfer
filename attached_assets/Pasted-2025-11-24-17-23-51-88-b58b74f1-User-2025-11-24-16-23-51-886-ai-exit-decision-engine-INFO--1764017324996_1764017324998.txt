@@ -1,0 +1,92 @@
+2025-11-24 17:23:51.88
+b58b74f1
+User
+2025-11-24 16:23:51,886 - ai_exit_decision_engine - INFO - ❌ Gap: 0.052 (need: 0.550)
+2025-11-24 17:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,727 - ai_exit_decision_engine - INFO - ❌ Gap: 0.425 (need: 0.550)
+2025-11-24 17:44:06.89
+b58b74f1
+User
+2025-11-24 16:44:06,895 - ai_exit_decision_engine - INFO - ❌ Gap: 0.052 (need: 0.550)
+2025-11-24 19:36:41.32
+b58b74f1
+User
+2025-11-24 18:36:41,324 - ai_exit_decision_engine - INFO - ❌ Gap: -0.607 (need: 0.550)
+2025-11-24 19:41:52.83
+b58b74f1
+User
+2025-11-24 18:41:52,839 - ai_exit_decision_engine - INFO - ❌ Gap: -0.920 (need: 0.550)
+2025-11-24 19:54:24.09
+b58b74f1
+User
+2025-11-24 18:54:24,090 - ai_exit_decision_engine - INFO - ❌ Gap: -1.000 (need: 0.400)
+2025-11-24 19:57:21.33
+b58b74f1
+User
+2025-11-24 18:57:21,334 - ai_exit_decision_engine - INFO - ❌ Gap: -1.000 (need: 0.400)
+2025-11-24 20:33:46.39
+b58b74f1
+User
+2025-11-24 19:33:46,391 - ai_exit_decision_engine - INFO - ❌ Gap: -0.540 (need: 0.400)
+2025-11-24 20:44:36.49
+b58b74f1
+User
+2025-11-24 19:44:36,493 - ai_exit_decision_engine - INFO - ❌ Gap: -0.441 (need: 0.400)
+2025-11-24 20:50:06.46
+b58b74f1
+User
+2025-11-24 19:50:06,463 - ai_exit_decision_engine - INFO - ❌ Gap: -0.806 (need: 0.350)
+2025-11-24 20:58:22.18
+b58b74f1
+User
+2025-11-24 19:58:22,180 - ai_exit_decision_engine - INFO - ❌ Gap: -0.289 (need: 0.350)
+2025-11-24 20:59:11.44
+b58b74f1
+User
+2025-11-24 19:59:11,444 - ai_exit_decision_engine - INFO - ❌ Gap: 0.474 (need: 0.550)
+2025-11-24 21:01:21.15
+b58b74f1
+User
+2025-11-24 20:01:21,156 - ai_exit_decision_engine - INFO - ✅ Gap: 0.892 (exceeds 0.550 threshold)
+2025-11-24 21:04:11.40
+b58b74f1
+User
+2025-11-24 20:04:11,402 - ai_exit_decision_engine - INFO - ❌ Gap: -0.173 (need: 0.400)
+2025-11-24 21:06:46.25
+b58b74f1
+User
+2025-11-24 20:06:46,254 - ai_exit_decision_engine - INFO - ❌ Gap: -0.196 (need: 0.400)
+2025-11-24 21:07:51.25
+b58b74f1
+User
+2025-11-24 20:07:51,250 - ai_exit_decision_engine - INFO - ✅ Gap: 0.910 (exceeds 0.550 threshold)
+2025-11-24 21:08:56.24
+b58b74f1
+User
+2025-11-24 20:08:56,241 - ai_exit_decision_engine - INFO - ✅ Gap: 0.910 (exceeds 0.550 threshold)
+2025-11-24 21:12:11.39
+b58b74f1
+User
+2025-11-24 20:12:11,390 - ai_exit_decision_engine - INFO - ✅ Gap: 0.687 (exceeds 0.550 threshold)
+2025-11-24 21:13:16.23
+b58b74f1
+User
+2025-11-24 20:13:16,235 - ai_exit_decision_engine - INFO - ✅ Gap: 0.676 (exceeds 0.550 threshold)
+2025-11-24 21:15:26.20
+b58b74f1
+User
+2025-11-24 20:15:26,208 - ai_exit_decision_engine - INFO - ✅ Gap: 0.691 (exceeds 0.550 threshold)
+2025-11-24 21:17:56.39
+b58b74f1
+User
+2025-11-24 20:17:56,389 - ai_exit_decision_engine - INFO - ❌ Gap: 0.091 (need: 0.400)
+2025-11-24 21:38:01.56
+b58b74f1
+User
+2025-11-24 20:38:01,566 - ai_exit_decision_engine - INFO - ❌ Gap: -0.481 (need: 0.400)
+2025-11-24 21:44:21.32
+b58b74f1
+User
+2025-11-24 20:44:21,322 - ai_exit_decision_engine - INFO - ❌ Gap: -0.492 (need: 0.400)

@@ -1,0 +1,92 @@
+2025-11-24 21:26:21.53
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:26:22.00
+b58b74f1
+User
+2025-11-24 20:26:22,004 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:26:38.13
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:26:38.13
+b58b74f1
+User
+2025-11-24 20:26:38,130 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump
+2025-11-24 21:26:38.65
+b58b74f1
+User
+2025-11-24 20:26:38,650 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:26:54.39
+b58b74f1
+User
+2025-11-24 20:26:54,391 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump
+2025-11-24 21:26:54.39
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:26:54.87
+b58b74f1
+User
+2025-11-24 20:26:54,871 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:27:10.41
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:27:10.41
+b58b74f1
+User
+2025-11-24 20:27:10,415 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump
+2025-11-24 21:27:10.91
+b58b74f1
+User
+2025-11-24 20:27:10,917 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:27:26.63
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:27:26.63
+b58b74f1
+User
+2025-11-24 20:27:26,629 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump
+2025-11-24 21:27:27.11
+b58b74f1
+User
+2025-11-24 20:27:27,112 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:27:43.14
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:27:43.14
+b58b74f1
+User
+2025-11-24 20:27:43,141 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump
+2025-11-24 21:27:43.61
+b58b74f1
+User
+2025-11-24 20:27:43,616 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:27:59.41
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764016200000",
+2025-11-24 21:28:00.72
+b58b74f1
+User
+{"timestamp": "2025-11-24T20:28:00.728712", "event": "DATABASE_OPERATION", "token_address": "977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump", "signal_type": "SELL", "operation": "COMMIT", "success": true, "verification_passed": null, "error": null}
+2025-11-24 21:28:00.91
+b58b74f1
+User
+{"timestamp": "2025-11-24T20:28:00.912450", "token_address": "977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump", "token_name": "We're all gonna make it", "token_symbol": "WAGMI", "signal_type": "SELL", "monitoring_session_id": "e59561c8-fff8-430a-8786-ca9f0f5fb81d", "payload": {"roi_pct": -50.94414196410567, "price": 0.0001216, "market_cap": 121634}}
+2025-11-24 21:28:00.91
+b58b74f1
+User
+{"timestamp": "2025-11-24T20:28:00.912234", "event": "DATABASE_OPERATION", "token_address": "977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump", "signal_type": "SELL", "operation": "VERIFY", "success": true, "verification_passed": true, "error": null}
+2025-11-24 21:28:01.37
+b58b74f1
+User
+🔗 **Contract**: `977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump`
+2025-11-24 21:28:01.79
+b58b74f1
+User
+{"timestamp": "2025-11-24T20:28:01.791423", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **We're all gonna make it** (WAGMI)\n📊 **Final ROI**: -50.9% (0.5x)\n🔻 **Reason**: Stop Loss: -50.9% loss exceeds 50.0% limit\n⏱️ **Monitored**: 0.5 hours\n\n🔗 **Contract**: `977RkQ3", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 2084, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1764016081, "text": "🚨 SELL SIGNAL 🚨\n\n📉 We're all gonna make it (WAGMI)\n📊 Final ROI: -50.9% (0.5x)\n🔻 Reason: Stop Loss: -50.9% loss exceeds 50.0% limit\n⏱️ Monitored: 0.5 hours\n\n🔗 Contract: 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump\n📈 Final MC: $122K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 174, "length": 44, "type": "code"}]}}}

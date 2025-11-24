@@ -1,0 +1,36 @@
+2025-11-24 07:37:34.22
+e573e24c
+User
+2025-11-24 06:37:34,223 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: Rudy at -50.9% (Stop Loss: -50.9% loss exceeds 50.0% limit)
+2025-11-24 16:44:59.39
+b58b74f1
+User
+2025-11-24 15:44:59,391 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for MONASS at -54.0%, reason: Stop Loss: -54.0% loss exceeds 50.0% limit, percent_to_exit=100.0%
+2025-11-24 16:45:00.60
+b58b74f1
+User
+2025-11-24 15:45:00,603 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for MONASS at -54.0% ROI, reason: Stop Loss: -54.0% loss exceeds 50.0% limit (from_active_monitoring=True) - Signal type: SELL
+2025-11-24 16:45:04.12
+b58b74f1
+User
+2025-11-24 15:45:04,124 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: MONASS at -54.0% (Stop Loss: -54.0% loss exceeds 50.0% limit)
+2025-11-24 21:27:59.92
+b58b74f1
+User
+2025-11-24 20:27:59,924 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for We're all gonna make it at -50.9%, reason: Stop Loss: -50.9% loss exceeds 50.0% limit, percent_to_exit=100.0%
+2025-11-24 21:28:01.28
+b58b74f1
+User
+2025-11-24 20:28:01,288 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for We're all gonna make it at -50.9% ROI, reason: Stop Loss: -50.9% loss exceeds 50.0% limit (from_active_monitoring=True) - Signal type: SELL
+2025-11-24 21:28:01.37
+b58b74f1
+User
+🔻 **Reason**: Stop Loss: -50.9% loss exceeds 50.0% limit
+2025-11-24 21:28:01.79
+b58b74f1
+User
+{"timestamp": "2025-11-24T20:28:01.791423", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **We're all gonna make it** (WAGMI)\n📊 **Final ROI**: -50.9% (0.5x)\n🔻 **Reason**: Stop Loss: -50.9% loss exceeds 50.0% limit\n⏱️ **Monitored**: 0.5 hours\n\n🔗 **Contract**: `977RkQ3", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 2084, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1764016081, "text": "🚨 SELL SIGNAL 🚨\n\n📉 We're all gonna make it (WAGMI)\n📊 Final ROI: -50.9% (0.5x)\n🔻 Reason: Stop Loss: -50.9% loss exceeds 50.0% limit\n⏱️ Monitored: 0.5 hours\n\n🔗 Contract: 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump\n📈 Final MC: $122K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 174, "length": 44, "type": "code"}]}}}
+2025-11-24 21:28:02.12
+b58b74f1
+User
+2025-11-24 20:28:02,129 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: Stop Loss: -50.9% loss exceeds 50.0% limit...

@@ -1,0 +1,116 @@
+2025-11-24 21:23:20.34
+b58b74f1
+User
+2025-11-24 20:23:20,342 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:23:36.10
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:23:36.10
+b58b74f1
+User
+2025-11-24 20:23:36,102 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump
+2025-11-24 21:23:36.58
+b58b74f1
+User
+2025-11-24 20:23:36,583 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:23:52.11
+b58b74f1
+User
+2025-11-24 20:23:52,116 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump
+2025-11-24 21:23:52.11
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:23:52.60
+b58b74f1
+User
+2025-11-24 20:23:52,601 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:24:08.18
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:24:08.18
+b58b74f1
+User
+2025-11-24 20:24:08,183 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump
+2025-11-24 21:24:08.67
+b58b74f1
+User
+2025-11-24 20:24:08,670 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:24:24.58
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:24:24.58
+b58b74f1
+User
+2025-11-24 20:24:24,581 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump
+2025-11-24 21:24:25.05
+b58b74f1
+User
+2025-11-24 20:24:25,059 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:24:40.63
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:24:40.63
+b58b74f1
+User
+2025-11-24 20:24:40,635 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump
+2025-11-24 21:24:41.11
+b58b74f1
+User
+2025-11-24 20:24:41,117 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:24:56.63
+b58b74f1
+User
+2025-11-24 20:24:56,636 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump
+2025-11-24 21:24:56.63
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:24:57.10
+b58b74f1
+User
+2025-11-24 20:24:57,107 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:25:12.72
+b58b74f1
+User
+2025-11-24 20:25:12,724 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump
+2025-11-24 21:25:12.72
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:25:13.22
+b58b74f1
+User
+2025-11-24 20:25:13,228 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:25:29.20
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:25:29.20
+b58b74f1
+User
+2025-11-24 20:25:29,207 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump
+2025-11-24 21:25:29.68
+b58b74f1
+User
+2025-11-24 20:25:29,688 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:25:45.27
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump?timestamp=1764015900000",
+2025-11-24 21:25:45.27
+b58b74f1
+User
+2025-11-24 20:25:45,270 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump
+2025-11-24 21:25:45.76
+b58b74f1
+User
+2025-11-24 20:25:45,769 - chart_analyzer - INFO - Retrieved price history for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump: 4 data points
+2025-11-24 21:26:21.53
+b58b74f1
+User
+2025-11-24 20:26:21,531 - chart_analyzer - INFO - 🔍 Starting chart analysis for 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump

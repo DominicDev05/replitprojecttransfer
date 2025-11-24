@@ -1,0 +1,96 @@
+2025-11-24 21:07:51.24
+b58b74f1
+User
+2025-11-24 20:07:51,246 - ai_exit_decision_engine - INFO - Exit Score: 0.04, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:09:55.30
+b58b74f1
+User
+2025-11-24 20:09:55,308 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:10:01.22
+b58b74f1
+User
+2025-11-24 20:10:01,228 - ai_exit_decision_engine - INFO - Exit Score: 0.04, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:11:06.23
+b58b74f1
+User
+2025-11-24 20:11:06,234 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:13:22.98
+b58b74f1
+User
+2025-11-24 20:13:22,988 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:14:57.99
+b58b74f1
+User
+2025-11-24 20:14:57,998 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:16:31.57
+b58b74f1
+User
+2025-11-24 20:16:31,577 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:17:56.39
+b58b74f1
+User
+2025-11-24 20:17:56,389 - ai_exit_decision_engine - INFO - 📉 Best Exit Score: 0.610
+2025-11-24 21:20:54.71
+b58b74f1
+User
+2025-11-24 20:20:54,711 - ai_exit_decision_engine - INFO - Exit Score: 0.04, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:21:05.04
+b58b74f1
+User
+2025-11-24 20:21:05,045 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:23:11.15
+b58b74f1
+User
+2025-11-24 20:23:11,157 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:24:14.13
+b58b74f1
+User
+2025-11-24 20:24:14,134 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:25:13.65
+b58b74f1
+User
+2025-11-24 20:25:13,651 - ai_exit_decision_engine - INFO - Exit Score: 0.04, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:25:17.03
+b58b74f1
+User
+2025-11-24 20:25:17,039 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:28:26.77
+b58b74f1
+User
+2025-11-24 20:28:26,778 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:30:33.18
+b58b74f1
+User
+2025-11-24 20:30:33,188 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:31:37.12
+b58b74f1
+User
+2025-11-24 20:31:37,127 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:32:41.79
+b58b74f1
+User
+2025-11-24 20:32:41,795 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:35:53.79
+b58b74f1
+User
+2025-11-24 20:35:53,796 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:38:01.31
+b58b74f1
+User
+2025-11-24 20:38:01,316 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:38:01.56
+b58b74f1
+User
+2025-11-24 20:38:01,566 - ai_exit_decision_engine - INFO - 📉 Best Exit Score: 0.290
+2025-11-24 21:41:10.18
+b58b74f1
+User
+2025-11-24 20:41:10,189 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:43:17.15
+b58b74f1
+User
+2025-11-24 20:43:17,156 - ai_exit_decision_engine - INFO - Exit Score: 0.07, Action: RIDE_VOLATILITY, Confidence: 0.40
+2025-11-24 21:44:21.32
+b58b74f1
+User
+2025-11-24 20:44:21,322 - ai_exit_decision_engine - INFO - 📉 Best Exit Score: 0.290

@@ -1,0 +1,92 @@
+2025-11-24 21:24:08.18
+b58b74f1
+User
+"url": "https://t.me/OfficialWAGMI_Sol",
+2025-11-24 21:24:08.18
+b58b74f1
+User
+2025-11-24 20:24:08,182 - token_monitoring_manager - INFO - 💰 WAGMI: -41.9% ROI ($0.00014390) | MC: $143,966
+2025-11-24 21:24:08.67
+b58b74f1
+User
+2025-11-24 20:24:08,671 - token_monitoring_manager - INFO - 📊 Drawdown signal: WAGMI - 48.9% from peak
+2025-11-24 21:24:24.58
+b58b74f1
+User
+"url": "https://t.me/OfficialWAGMI_Sol",
+2025-11-24 21:24:24.58
+b58b74f1
+User
+2025-11-24 20:24:24,581 - token_monitoring_manager - INFO - 💰 WAGMI: -41.9% ROI ($0.00014390) | MC: $143,966
+2025-11-24 21:24:25.06
+b58b74f1
+User
+2025-11-24 20:24:25,060 - token_monitoring_manager - INFO - 📊 Drawdown signal: WAGMI - 48.9% from peak
+2025-11-24 21:24:40.63
+b58b74f1
+User
+"url": "https://t.me/OfficialWAGMI_Sol",
+2025-11-24 21:24:40.63
+b58b74f1
+User
+2025-11-24 20:24:40,635 - token_monitoring_manager - INFO - 💰 WAGMI: -38.0% ROI ($0.00015370) | MC: $153,782
+2025-11-24 21:24:41.11
+b58b74f1
+User
+2025-11-24 20:24:41,119 - token_monitoring_manager - INFO - 📊 Drawdown signal: WAGMI - 45.4% from peak
+2025-11-24 21:24:56.63
+b58b74f1
+User
+2025-11-24 20:24:56,636 - token_monitoring_manager - INFO - 💰 WAGMI: -38.0% ROI ($0.00015370) | MC: $153,782
+2025-11-24 21:24:56.63
+b58b74f1
+User
+"url": "https://t.me/OfficialWAGMI_Sol",
+2025-11-24 21:24:57.10
+b58b74f1
+User
+2025-11-24 20:24:57,109 - token_monitoring_manager - INFO - 📊 Drawdown signal: WAGMI - 45.4% from peak
+2025-11-24 21:25:12.72
+b58b74f1
+User
+"url": "https://t.me/OfficialWAGMI_Sol",
+2025-11-24 21:25:12.72
+b58b74f1
+User
+2025-11-24 20:25:12,724 - token_monitoring_manager - INFO - 💰 WAGMI: -36.7% ROI ($0.00015700) | MC: $157,016
+2025-11-24 21:25:13.23
+b58b74f1
+User
+2025-11-24 20:25:13,230 - token_monitoring_manager - INFO - 📊 Drawdown signal: WAGMI - 44.3% from peak
+2025-11-24 21:25:13.54
+b58b74f1
+User
+2025-11-24 20:25:13,544 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for WAGMI: NORMAL (29%)
+2025-11-24 21:25:29.20
+b58b74f1
+User
+2025-11-24 20:25:29,206 - token_monitoring_manager - INFO - 💰 WAGMI: -36.7% ROI ($0.00015700) | MC: $157,016
+2025-11-24 21:25:29.20
+b58b74f1
+User
+"url": "https://t.me/OfficialWAGMI_Sol",
+2025-11-24 21:25:29.69
+b58b74f1
+User
+2025-11-24 20:25:29,690 - token_monitoring_manager - INFO - 📊 Drawdown signal: WAGMI - 44.3% from peak
+2025-11-24 21:25:45.27
+b58b74f1
+User
+2025-11-24 20:25:45,270 - token_monitoring_manager - INFO - 💰 WAGMI: -37.8% ROI ($0.00015420) | MC: $154,235
+2025-11-24 21:25:45.27
+b58b74f1
+User
+"url": "https://t.me/OfficialWAGMI_Sol",
+2025-11-24 21:25:45.77
+b58b74f1
+User
+2025-11-24 20:25:45,770 - token_monitoring_manager - INFO - 📊 Drawdown signal: WAGMI - 45.3% from peak
+2025-11-24 21:26:21.53
+b58b74f1
+User
+"url": "https://t.me/OfficialWAGMI_Sol",

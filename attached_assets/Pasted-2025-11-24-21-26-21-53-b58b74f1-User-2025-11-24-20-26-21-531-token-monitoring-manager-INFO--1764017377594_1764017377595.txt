@@ -1,0 +1,92 @@
+2025-11-24 21:26:21.53
+b58b74f1
+User
+2025-11-24 20:26:21,531 - token_monitoring_manager - INFO - 💰 WAGMI: -41.3% ROI ($0.00014550) | MC: $145,564
+2025-11-24 21:26:22.00
+b58b74f1
+User
+2025-11-24 20:26:22,006 - token_monitoring_manager - INFO - 📊 Drawdown signal: WAGMI - 48.4% from peak
+2025-11-24 21:26:38.13
+b58b74f1
+User
+"url": "https://t.me/OfficialWAGMI_Sol",
+2025-11-24 21:26:38.13
+b58b74f1
+User
+2025-11-24 20:26:38,130 - token_monitoring_manager - INFO - 💰 WAGMI: -41.3% ROI ($0.00014550) | MC: $145,564
+2025-11-24 21:26:38.65
+b58b74f1
+User
+2025-11-24 20:26:38,652 - token_monitoring_manager - INFO - 📊 Drawdown signal: WAGMI - 48.4% from peak
+2025-11-24 21:26:54.39
+b58b74f1
+User
+"url": "https://t.me/OfficialWAGMI_Sol",
+2025-11-24 21:27:10.41
+b58b74f1
+User
+"url": "https://t.me/OfficialWAGMI_Sol",
+2025-11-24 21:27:10.41
+b58b74f1
+User
+2025-11-24 20:27:10,415 - token_monitoring_manager - INFO - 💰 WAGMI: -41.8% ROI ($0.00014440) | MC: $144,422
+2025-11-24 21:27:10.91
+b58b74f1
+User
+2025-11-24 20:27:10,918 - token_monitoring_manager - INFO - 📊 Drawdown signal: WAGMI - 48.8% from peak
+2025-11-24 21:27:26.63
+b58b74f1
+User
+2025-11-24 20:27:26,629 - token_monitoring_manager - INFO - 💰 WAGMI: -43.3% ROI ($0.00014060) | MC: $140,603
+2025-11-24 21:27:26.63
+b58b74f1
+User
+"url": "https://t.me/OfficialWAGMI_Sol",
+2025-11-24 21:27:27.11
+b58b74f1
+User
+2025-11-24 20:27:27,113 - token_monitoring_manager - INFO - 📊 Drawdown signal: WAGMI - 50.1% from peak
+2025-11-24 21:27:27.51
+b58b74f1
+User
+2025-11-24 20:27:27,512 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for WAGMI: NORMAL (29%)
+2025-11-24 21:27:43.14
+b58b74f1
+User
+2025-11-24 20:27:43,141 - token_monitoring_manager - INFO - 💰 WAGMI: -43.3% ROI ($0.00014060) | MC: $140,603
+2025-11-24 21:27:43.14
+b58b74f1
+User
+"url": "https://t.me/OfficialWAGMI_Sol",
+2025-11-24 21:27:43.61
+b58b74f1
+User
+2025-11-24 20:27:43,618 - token_monitoring_manager - INFO - 📊 Drawdown signal: WAGMI - 50.1% from peak
+2025-11-24 21:27:59.41
+b58b74f1
+User
+"url": "https://t.me/OfficialWAGMI_Sol",
+2025-11-24 21:27:59.41
+b58b74f1
+User
+2025-11-24 20:27:59,419 - token_monitoring_manager - INFO - 💰 WAGMI: -50.9% ROI ($0.00012160) | MC: $121,634
+2025-11-24 21:27:59.42
+b58b74f1
+User
+2025-11-24 20:27:59,420 - exit_strategy_ai - INFO - 📊 Sell signal outcome recorded: WAGMI due to stop_loss at -50.9% ROI
+2025-11-24 21:27:59.90
+b58b74f1
+User
+2025-11-24 20:27:59,904 - buy_signal_ai - INFO - 📚 AI LEARNING: WAGMI - 📉 Loss (Clear loss: -50.9%)
+2025-11-24 21:28:00.91
+b58b74f1
+User
+{"timestamp": "2025-11-24T20:28:00.912450", "token_address": "977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump", "token_name": "We're all gonna make it", "token_symbol": "WAGMI", "signal_type": "SELL", "monitoring_session_id": "e59561c8-fff8-430a-8786-ca9f0f5fb81d", "payload": {"roi_pct": -50.94414196410567, "price": 0.0001216, "market_cap": 121634}}
+2025-11-24 21:28:01.37
+b58b74f1
+User
+📉 **We're all gonna make it** (WAGMI)
+2025-11-24 21:28:01.79
+b58b74f1
+User
+{"timestamp": "2025-11-24T20:28:01.791423", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **We're all gonna make it** (WAGMI)\n📊 **Final ROI**: -50.9% (0.5x)\n🔻 **Reason**: Stop Loss: -50.9% loss exceeds 50.0% limit\n⏱️ **Monitored**: 0.5 hours\n\n🔗 **Contract**: `977RkQ3", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 2084, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1764016081, "text": "🚨 SELL SIGNAL 🚨\n\n📉 We're all gonna make it (WAGMI)\n📊 Final ROI: -50.9% (0.5x)\n🔻 Reason: Stop Loss: -50.9% loss exceeds 50.0% limit\n⏱️ Monitored: 0.5 hours\n\n🔗 Contract: 977RkQ3GJx2JA7teNzrRt6MDBgnNhUns1BfLVjjjpump\n📈 Final MC: $122K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 174, "length": 44, "type": "code"}]}}}
