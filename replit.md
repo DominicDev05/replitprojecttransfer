@@ -15,6 +15,41 @@ NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are O
 
 ## Recent Changes
 
+### Schema Synchronizer Implementation (Nov 24, 2025)
+**Philosophy**: "Add new columns automatically, never delete existing data"
+
+**Problem**: Alembic/Flask-Migrate auto-migration system was generating destructive DROP COLUMN operations during deployment.
+- Deployment detected stale Alembic metadata → generated DROP COLUMN for "unknown" columns
+- Even with manually created migrations, deployment still showed DROP COLUMN warnings
+- Required creating Alembic migrations for every schema change (tedious and error-prone)
+
+**Root Cause**:
+1. Replit's deployment system automatically runs Flask-Migrate migrations
+2. Alembic metadata from Nov 14 was stale and didn't include new columns
+3. Alembic interpreted new columns as "extra" → generated destructive DROP operations
+4. SQLAlchemy's `db.create_all()` alone doesn't add columns to existing tables
+
+**Solution Implemented (Architect-Approved)**:
+1. **Removed Flask-Migrate**: Uninstalled flask-migrate package and removed from app.py
+2. **Created Schema Synchronizer (schema_synchronizer.py)**:
+   - Detects missing columns (present in models.py but not in database)
+   - Adds them using `ALTER TABLE ... ADD COLUMN IF NOT EXISTS`
+   - NEVER drops or modifies existing columns
+   - Runs automatically on every deployment after `db.create_all()`
+3. **No More Manual Migrations**: Just add columns to models.py and deploy!
+
+**Expected Impact**:
+- New columns automatically added on deployment (no manual migrations)
+- Existing columns NEVER deleted (no DROP COLUMN operations)
+- Clean deployment logs showing "✅ Schema synchronized: X column(s) added"
+- Simplified workflow: modify models.py → deploy → columns appear automatically
+
+**Technical Details**:
+- Schema Synchronizer uses PostgreSQL's `DO $$ ... END $$` blocks with IF NOT EXISTS checks
+- Compares SQLAlchemy metadata vs actual database schema using `inspect(engine)`
+- Generates column definitions using SQLAlchemy's CreateColumn compiler
+- Runs inside startup transaction for atomic schema updates
+
 ### Data Collection System Overhaul (Nov 21, 2025)
 **Philosophy**: "We can't improve AI without data - prioritize LEARNING signals to build pattern database"
 

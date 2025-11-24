@@ -43,4 +43,3 @@ jinja2
 werkzeug
 cloudscraper
 openpyxl
-flask-migrate

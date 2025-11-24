@@ -2,7 +2,6 @@ import os
 
 from flask import Flask
 from flask_sqlalchemy import SQLAlchemy
-from flask_migrate import Migrate
 from sqlalchemy.orm import DeclarativeBase
 from werkzeug.middleware.proxy_fix import ProxyFix
 
@@ -26,10 +25,6 @@ app.config["SQLALCHEMY_ENGINE_OPTIONS"] = {
 # initialize the app with the extension, flask-sqlalchemy >= 3.0.x
 db.init_app(app)
 
-# Initialize Flask-Migrate for proper database migrations
-# This satisfies Replit's deployment validation requirements
-migrate = Migrate(app, db)
-
 with app.app_context():
     # Import all models to ensure they're registered with SQLAlchemy
     import models  # noqa: F401
@@ -40,10 +35,23 @@ with app.app_context():
     
     schema_creation_success = False
     try:
-        # First attempt: create all schema objects
+        # First attempt: create all schema objects (tables only, not columns for existing tables)
         db.create_all()
         schema_creation_success = True
         print("✅ Database tables created/verified")
+        
+        # Synchronize schema: Add missing columns to existing tables
+        # This replaces Flask-Migrate with automatic column addition (no deletions!)
+        from schema_synchronizer import sync_schema
+        try:
+            columns_added, columns_failed = sync_schema(db)
+            if columns_added > 0:
+                print(f"✅ Schema synchronized: {columns_added} column(s) added")
+            if columns_failed > 0:
+                print(f"⚠️ Schema sync: {columns_failed} column(s) failed to add")
+        except Exception as sync_error:
+            print(f"⚠️ Schema synchronization error: {sync_error}")
+            
     except exc.ProgrammingError as e:
         # Handle duplicate index errors (common in production with existing schemas)
         if isinstance(e.orig, (pg_errors.DuplicateTable, pg_errors.DuplicateObject)):
