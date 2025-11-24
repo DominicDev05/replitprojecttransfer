@@ -1026,3 +1026,102 @@ class ExitChartPatterns(db.Model):
         Index('idx_exit_hold_boost_applied', 'hold_boost_applied'),
         Index('idx_exit_trend_structure', 'trend_structure'),
     )
+
+class AIExitDecisions(db.Model):
+    """
+    🧠 AI Exit Decision Audit Trail
+    
+    Stores every exit decision the AI makes for debugging and learning.
+    This is CRITICAL for incident investigation (like bel token disaster).
+    Previously stored in JSON files - now in database for SQL queries.
+    """
+    __tablename__ = 'ai_exit_decisions'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Token identification
+    token_address = db.Column(db.String(64), nullable=False, index=True)
+    token_symbol = db.Column(db.String(50))
+    token_name = db.Column(db.String(200))
+    
+    # Decision output
+    action_type = db.Column(db.String(50), nullable=False, index=True)  # hold, partial, full, sell
+    percent_to_exit = db.Column(db.Float, default=0.0)
+    reasoning = db.Column(db.Text)  # AI's explanation
+    confidence = db.Column(db.Float)  # 0-1.0
+    
+    # Scores that led to decision
+    exit_score = db.Column(db.Float)  # Best exit action score
+    hold_score = db.Column(db.Float)  # Hold action score
+    score_gap = db.Column(db.Float)  # exit_score - hold_score
+    threshold_required = db.Column(db.Float)  # Dynamic threshold at time of decision
+    threshold_met = db.Column(db.Boolean, index=True)  # Did exit score meet threshold?
+    ai_confidence_override = db.Column(db.Boolean, default=False)  # Was AI override triggered?
+    
+    # Position context at decision time
+    current_roi = db.Column(db.Float)
+    max_roi_achieved = db.Column(db.Float)
+    drawdown_from_peak = db.Column(db.Float)
+    time_in_trade_hours = db.Column(db.Float)
+    tp_signals_sent = db.Column(db.Integer, default=0)
+    
+    # Technical context
+    trend_direction = db.Column(db.String(20))
+    momentum_score = db.Column(db.Float)
+    roi_velocity_5min = db.Column(db.Float)
+    
+    # Market context
+    current_price = db.Column(db.Float)
+    entry_price = db.Column(db.Float)
+    market_cap = db.Column(db.Float)
+    liquidity = db.Column(db.Float)
+    
+    # Decision metadata
+    decision_timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    
+    __table_args__ = (
+        Index('idx_ai_exit_decision_token_time', 'token_address', 'decision_timestamp'),
+        Index('idx_ai_exit_decision_action', 'action_type'),
+        Index('idx_ai_exit_decision_threshold', 'threshold_met'),
+        Index('idx_ai_exit_decision_roi', 'current_roi'),
+        Index('idx_ai_exit_decision_confidence', 'confidence'),
+    )
+
+class TokenMonitoringEvents(db.Model):
+    """
+    📊 Token Monitoring Event Timeline
+    
+    Stores monitoring events (heartbeats, price checks, ROI updates) for each position.
+    Critical for debugging: "Was the bot asleep during the dump?"
+    Enables timeline reconstruction and anomaly detection.
+    """
+    __tablename__ = 'token_monitoring_events'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Token identification
+    token_address = db.Column(db.String(64), nullable=False, index=True)
+    monitoring_session_id = db.Column(db.String(64), index=True)
+    
+    # Event details
+    event_type = db.Column(db.String(50), nullable=False, index=True)  # heartbeat, price_check, roi_update, ai_analysis, exit_signal
+    event_timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
+    
+    # Monitoring state at event time
+    current_price = db.Column(db.Float)
+    current_roi = db.Column(db.Float)
+    current_market_cap = db.Column(db.Float)
+    max_roi_seen = db.Column(db.Float)
+    
+    # Event payload (JSON)
+    event_data = db.Column(JSONB)  # Flexible JSON storage for event-specific data
+    
+    # Timestamps
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    
+    __table_args__ = (
+        Index('idx_monitoring_event_token_time', 'token_address', 'event_timestamp'),
+        Index('idx_monitoring_event_session', 'monitoring_session_id'),
+        Index('idx_monitoring_event_type', 'event_type'),
+    )
