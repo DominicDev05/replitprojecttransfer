@@ -893,6 +893,9 @@ class ExitChartPatterns(db.Model):
     max_roi_before_exit = db.Column(db.Float)
     drawdown_from_peak = db.Column(db.Float)
     
+    # Consolidated chart pattern (primary field for AI learning)
+    chart_pattern = db.Column(db.String(100))  # Consolidated pattern from candlestick + formation
+    
     # Candlestick patterns at exit
     candlestick_pattern = db.Column(db.String(100))
     candlestick_signal = db.Column(db.String(20))  # bearish_reversal, bullish_continuation, etc.
