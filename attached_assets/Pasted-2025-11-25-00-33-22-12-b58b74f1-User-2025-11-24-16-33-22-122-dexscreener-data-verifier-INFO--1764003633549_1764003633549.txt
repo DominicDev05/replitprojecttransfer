@@ -1,0 +1,89 @@
+2025-11-25 00:33:22.12
+b58b74f1
+User
+2025-11-24 16:33:22,122 - dexscreener_data_verifier - INFO - Info: {
+
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,616 - chart_analyzer - INFO - Retrieved price history for 5yop6xzjtdp5FEJaXHEohawt9PaoarH9fX3mT46opump: 4 data points
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,617 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000067, peak_distance=4.8%, h1_change=-4.7%, entry_signal=CAUTION_EXTENDED
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,617 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,617 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,617 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=3
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,618 - moonshot_detector - INFO - Holder Accumulation: 40.0%
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,618 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: HIGH (drawdown from peak: 17.2%)
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,618 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,618 - moonshot_detector - INFO - Volume Acceleration: 20.0%
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,618 - moonshot_detector - INFO - 📉 FADING VOLUME: 5m rate $0/min < 1h $0/min
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,618 - moonshot_detector - INFO - Buyback Depth: 30.0%
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,618 - moonshot_detector - INFO - Momentum Persistence: 20.0%
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,618 - ai_exit_decision_engine - INFO - 🌙 Moonshot detection successful: NORMAL (29%)
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,618 - moonshot_detector - INFO - 📊 LOW CONCENTRATION: Top holder 0.0% (<10%)
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,618 - moonshot_detector - INFO - ⚠️ NO BUYBACK: 5m volume 0.0% vs 1h avg 0.0%
+2025-11-25 00:33:22.61
+b58b74f1
+User
+2025-11-24 16:33:22,618 - moonshot_detector - INFO - 🌙 MOONSHOT CONFIDENCE: 28.5% (NORMAL)
+2025-11-25 00:33:22.92
+b58b74f1
+User
+2025-11-24 16:33:22,921 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for RIZZ: NORMAL (29%)
+2025-11-25 00:33:22.92
+b58b74f1
+User
+2025-11-24 16:33:22,922 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.10, Exhaustion: 0.50
+2025-11-25 00:33:22.92
+b58b74f1
+User
+2025-11-24 16:33:22,922 - technical_context_service - INFO - 📊 CACHE MISS for 5yop6xzj - reason: time_expired_62.7s
+2025-11-25 00:33:22.92
+b58b74f1
+User
+2025-11-24 16:33:22,922 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-25 00:33:23.13
+b58b74f1
+User
+2025-11-24 16:33:23,131 - technical_context_service - INFO - 📊

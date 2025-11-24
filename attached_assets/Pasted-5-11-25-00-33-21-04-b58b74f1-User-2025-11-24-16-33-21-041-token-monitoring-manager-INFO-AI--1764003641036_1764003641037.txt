@@ -1,0 +1,126 @@
+5-11-25 00:33:21.04
+b58b74f1
+User
+2025-11-24 16:33:21,041 - token_monitoring_manager - INFO - AI will evaluate this context in exit scoring
+
+2025-11-25 00:33:21.04
+b58b74f1
+User
+2025-11-24 16:33:21,040 - chart_analyzer - INFO - 📊 Trend Score: -1 (direction=neutral, stage=decline)
+2025-11-25 00:33:21.04
+b58b74f1
+User
+2025-11-24 16:33:21,041 - token_monitoring_manager - INFO - 🧠 Drawdown context available to AI - no hard gates blocking exit decision
+2025-11-25 00:33:22.12
+b58b74f1
+User
+"base": 100464244,
+2025-11-25 00:33:22.12
+b58b74f1
+User
+2025-11-24 16:33:22,121 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-11-25 00:33:22.12
+b58b74f1
+User
+"usd": 48651.66,
+2025-11-25 00:33:22.12
+b58b74f1
+User
+"quote": 184.3512
+2025-11-25 00:33:22.12
+b58b74f1
+User
+2025-11-24 16:33:22,121 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-25 00:33:22.12
+b58b74f1
+User
+}
+2025-11-25 00:33:22.12
+b58b74f1
+User
+2025-11-24 16:33:22,121 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 5yop6xzj...
+2025-11-25 00:33:22.12
+b58b74f1
+User
+2025-11-24 16:33:22,122 - dexscreener_data_verifier - INFO - Boosts: {}
+2025-11-25 00:33:22.12
+b58b74f1
+User
+2025-11-24 16:33:22,122 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Rizzbot: MC=$241,002, Liquidity=$48,652 (Ratio: 5.0x)
+2025-11-25 00:33:22.12
+b58b74f1
+User
+"url": "https://instagram.com/rizzbot_official",
+2025-11-25 00:33:22.12
+b58b74f1
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/5yop6xzjtdp5FEJaXHEohawt9PaoarH9fX3mT46opump?timestamp=1764002100000",
+2025-11-25 00:33:22.12
+b58b74f1
+User
+"header": "https://cdn.dexscreener.com/cms/images/42849217cf9774c6375d41fe131f61d35c62d73d9dfcca4d64e00ae1d6d2f88a?width=1500&height=500&quality=90",
+2025-11-25 00:33:22.12
+b58b74f1
+User
+"websites": [
+2025-11-25 00:33:22.12
+b58b74f1
+User
+{
+2025-11-25 00:33:22.12
+b58b74f1
+User
+"url": "https://x.com/i/communities/1992958973222273285",
+2025-11-25 00:33:22.12
+b58b74f1
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/615c817f89555df21a7cfd4f21a1afb549b61df2e74e0a0059951f3e9d287778?width=800&height=800&quality=90",
+2025-11-25 00:33:22.12
+b58b74f1
+User
+}
+2025-11-25 00:33:22.12
+b58b74f1
+User
+}
+2025-11-25 00:33:22.12
+b58b74f1
+User
+}
+2025-11-25 00:33:22.12
+b58b74f1
+User
+2025-11-24 16:33:22,122 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5yop6xzjtdp5FEJaXHEohawt9PaoarH9fX3mT46opump
+2025-11-25 00:33:22.12
+b58b74f1
+User
+"type": "twitter"
+2025-11-25 00:33:22.12
+b58b74f1
+User
+{
+2025-11-25 00:33:22.12
+b58b74f1
+User
+"label": "Website"
+2025-11-25 00:33:22.12
+b58b74f1
+User
+2025-11-24 16:33:22,121 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-25 00:33:22.12
+b58b74f1
+User
+],
+2025-11-25 00:33:22.12
+b58b74f1
+User
+2025-11-24 16:33:22,122 - token_monitoring_manager - INFO - 💰 RIZZ: -16.7% ROI ($0.00024100) | MC: $241,002
+2025-11-25 00:33:22.12
+b58b74f1
+User
+]
+2025-11-25 00:33:22.12
+b58b74f1
+User
+"socials": [
+2025-

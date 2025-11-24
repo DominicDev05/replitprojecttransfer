@@ -1,0 +1,125 @@
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,726 - ai_exit_decision_engine - INFO - ROI Velocity 15m: -17.0%/hr
+
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,726 - ai_exit_decision_engine - INFO - Volume Profile: low
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,726 - ai_exit_decision_engine - INFO - Liquidity Health: excellent
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,726 - ai_exit_decision_engine - INFO - Trend Direction: bullish
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,726 - ai_exit_decision_engine - INFO - Volatility Regime: HIGH
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,726 - ai_exit_decision_engine - INFO - Reversal Confirmed: False
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,726 - ai_exit_decision_engine - INFO - ================================================================================
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,726 - ai_exit_decision_engine - INFO - HOLD : Score=0.485, Confidence=0.485
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,727 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.485
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,727 - token_monitoring_manager - INFO - 🧠 AI Decision for RIZZ: Error in decision making: 'roi_pct'
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,727 - ai_exit_decision_engine - INFO - ❌ Gap: 0.425 (need: 0.550)
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,727 - ai_exit_decision_engine - INFO - 📉 Best Exit Score: 0.910
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,727 - ai_exit_decision_engine - ERROR - Error making exit decision: 'roi_pct'
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,727 - ai_exit_decision_engine - INFO - 📍 Threshold Reasoning: Low ROI (-15.8%) → conservative threshold = 0.55 gap required
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,727 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET (Enhancement #2 - Nov 20, 2025) - HOLDING
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,727 - ai_exit_decision_engine - INFO - 📊 Dynamic Threshold: 0.550 (vs 0.40 fixed)
+2025-11-25 00:34:26.72
+b58b74f1
+User
+2025-11-24 16:34:26,726 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.55 (ROI=-15.8%, time=0m, TPs=0)
+2025-11-25 00:34:26.73
+b58b74f1
+User
+2025-11-24 16:34:26,733 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, decline stage, score=-1
+2025-11-25 00:34:26.73
+b58b74f1
+User
+2025-11-24 16:34:26,732 - chart_analyzer - INFO - Retrieved price history for Hqijz65an8cLLsGM87Fw1fK1mdY5wnqcBKkpbtagpump: 4 data points
+2025-11-25 00:34:26.73
+b58b74f1
+User
+2025-11-24 16:34:26,733 - chart_analyzer - INFO - 📊 Trend Score: -1 (direction=neutral, stage=decline)
+2025-11-25 00:34:26.73
+b58b74f1
+User
+2025-11-24 16:34:26,733 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2025-11-25 00:34:26.73
+b58b74f1
+User
+2025-11-24 16:34:26,733 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000029, peak_distance=76.3%, h1_change=-76.3%, entry_signal=NEUTRAL
+2025-11-25 00:34:26.73
+b58b74f1
+User
+2025-11-24 16:34:26,734 - token_monitoring_manager - INFO - ROI: -42.3% (max: 201.9%), Held: 79min
+2025-11-25 00:34:26.73
+b58b74f1
+User
+2025-11-24 16:34:26,735 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for bel comedian at -42.3%, reason: Emergency Failsafe: 80.9% drawdown at -42.3% ROI (Learned threshold), percent_to_exit=100.0%
+2025-11-25 00:34:26.73
+b58b74f1
+User
+2025-11-24 16:34:26,734 - token_monitoring_manager - ERROR - Drawdown: 80.9% (threshold: 60.0%)
+2025-11-25 00:34:27.04
+b58b74f1
+User
+2025-11-24 16:34:27,040 - token_monitoring_manager - INFO - 💾 [DATABASE] ROI: -42.3%, Price: $0.00007683, MC: $76,834
+2025-11-25 00:34:27.35
+b58b74f1
+User
+{"timestamp": "2025-11-24T16:34:27.353120", "event": "DATABASE_OPERATION", "token_address": "Hqijz65an8cLLsGM87Fw1fK1mdY5wnqcBKkpbtagpump", "signal_type": "SELL", "operation": "COMMIT", "success": true, "verification_passed": null, "error": null}
+2025-11-25 00:34:27.53
+b58b74f1
+User
+{"timestamp": "2025-11-24T16:34:27.535558", "event": "DATABASE_OPERATION", "token_address": "Hqijz65an8cLLsGM87Fw1fK1mdY5wnqcBKkpbtagpump", "signal_type": "SELL", "operation": "VERIFY", "success": true, "verification_passed": true, "error": null}
+2025-11-25 00:34:31.77
+b58b74f1
+User
+2025-11-24 16:34:31,770 - exit_strategy_ai - INFO - ✅ Aggregated 2 exit patterns to database
+2025-11-25 00:34:31.77
+b58b74f1
+User
+2025-11-24 16:34:31,771 - buy_signal_ai - INFO - 📚 AI LEARNING: bel - 📉 Loss (Clear loss: -42.3%)
+2025-11-25 00:34:31.77
+b58b74f1
+User
+2025-11-24 16:34:31,771 - buy_signal_ai - INFO - 📊 Updated conviction 5: 0.0% success, -48.2% avg ROI, 0 10x hits
