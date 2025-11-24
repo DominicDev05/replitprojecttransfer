@@ -1,0 +1,39 @@
+🧠 COMPLETE AI LEARNING MEMORY - ALL DATA POINTS
+ENTRY SIGNAL DATA (Foundation)
+✅ token_address - Unique identifier for tracking
+✅ token_symbol - Name for easy reference
+✅ entry_confidence - AI's initial confidence score (0-100%)
+✅ entry_signal_type - BUY vs LEARNING classification
+✅ conviction_score - Manual conviction rating (0-20)
+✅ entry_ai_reasoning - Why the AI made this decision
+✅ consensus_gap - Gap between Entry AI and Exit AI agreement
+✅ entry_market_cap - Market cap at entry (CRITICAL - establishes starting size)
+✅ entry_price - Token price at exact entry time
+✅ entry_liquidity - Available liquidity for safe exit
+CHART PATTERN DATA (Technical Memory)
+✅ candlestick_pattern - Doji, hammer, engulfing, shooting_star, etc.
+✅ candlestick_confidence - How confident in the pattern (0-1)
+✅ chart_formation - Head/shoulders, double top, triangle, flag, wedge
+✅ formation_signal - Bullish/bearish/neutral signal from formation
+✅ formation_confidence - Strength of that signal
+✅ rsi - Relative Strength Index at entry (overbought/oversold indicator)
+✅ rsi_signal - Overbought, oversold, or neutral
+✅ trend_direction - Bullish, bearish, or neutral
+✅ trend_strength - How strong is the trend (0-1)
+✅ support_level - Price support level AI identified
+✅ resistance_level - Price resistance level AI identified
+✅ entry_position - At support, at resistance, or mid-range
+✅ distance_from_support_pct - How far from support (%)
+✅ distance_from_resistance_pct - How far from resistance (%)
+✅ fibonacci_retracement - Fibonacci level if applicable
+✅ at_fibonacci_level - Whether entry was at Fib level
+✅ volume_trend - Volume increasing, decreasing, stable
+✅ volume_breakout - Whether volume broke out
+✅ entry_quality - Overall chart quality assessment
+SOCIAL SENTIMENT DATA (Community Memory)
+✅ tweet_count - Number of tweets about token
+✅ unique_users - Distinct Twitter users mentioning it
+✅ avg_engagement - Average likes/retweets per tweet
+✅ engagement_ratio - Engagement relative to followers
+✅ social_score - AI's overall social sentiment (0-100)
+✅ trending_acceleration - How fast is it trending (multiplier)

@@ -1,0 +1,89 @@
+🧠 COMPLETE AI LEARNING MEMORY - ALL DATA POINTS
+ENTRY SIGNAL DATA (Foundation)
+✅ token_address - Unique identifier for tracking
+✅ token_symbol - Name for easy reference
+✅ entry_confidence - AI's initial confidence score (0-100%)
+✅ entry_signal_type - BUY vs LEARNING classification
+✅ conviction_score - Manual conviction rating (0-20)
+✅ entry_ai_reasoning - Why the AI made this decision
+✅ consensus_gap - Gap between Entry AI and Exit AI agreement
+✅ entry_market_cap - Market cap at entry (CRITICAL - establishes starting size)
+✅ entry_price - Token price at exact entry time
+✅ entry_liquidity - Available liquidity for safe exit
+CHART PATTERN DATA (Technical Memory)
+✅ candlestick_pattern - Doji, hammer, engulfing, shooting_star, etc.
+✅ candlestick_confidence - How confident in the pattern (0-1)
+✅ chart_formation - Head/shoulders, double top, triangle, flag, wedge
+✅ formation_signal - Bullish/bearish/neutral signal from formation
+✅ formation_confidence - Strength of that signal
+✅ rsi - Relative Strength Index at entry (overbought/oversold indicator)
+✅ rsi_signal - Overbought, oversold, or neutral
+✅ trend_direction - Bullish, bearish, or neutral
+✅ trend_strength - How strong is the trend (0-1)
+✅ support_level - Price support level AI identified
+✅ resistance_level - Price resistance level AI identified
+✅ entry_position - At support, at resistance, or mid-range
+✅ distance_from_support_pct - How far from support (%)
+✅ distance_from_resistance_pct - How far from resistance (%)
+✅ fibonacci_retracement - Fibonacci level if applicable
+✅ at_fibonacci_level - Whether entry was at Fib level
+✅ volume_trend - Volume increasing, decreasing, stable
+✅ volume_breakout - Whether volume broke out
+✅ entry_quality - Overall chart quality assessment
+SOCIAL SENTIMENT DATA (Community Memory)
+✅ tweet_count - Number of tweets about token
+✅ unique_users - Distinct Twitter users mentioning it
+✅ avg_engagement - Average likes/retweets per tweet
+✅ engagement_ratio - Engagement relative to followers
+✅ social_score - AI's overall social sentiment (0-100)
+✅ trending_acceleration - How fast is it trending (multiplier)
+SECURITY & RISK DATA (Safety Memory)
+✅ risk_score - Overall security risk (-10 to 0)
+✅ mint_authority_status - Is mint authority disabled? (CRITICAL for rug prevention)
+✅ freeze_authority_status - Is freeze authority disabled?
+✅ top_holder_pct - Top holder's ownership percentage (should be <40%)
+✅ top_5_holders_pct - Combined top 5 holders (should be <65%)
+✅ is_honeypot - Detected as honeypot? (prevents loss)
+✅ liquidity_locked_pct - What % of liquidity is locked
+TIMING & AGE DATA (Context Memory)
+✅ token_age_hours - Hours since token creation
+✅ signal_timestamp - Exact time of signal
+✅ created_at - When this record was created
+PRICE ACTION DATA (Movement Memory)
+✅ entry_volume_24h - 24-hour volume at entry
+✅ entry_volume_5min - 5-minute volume at entry
+✅ volume_ratio_24h_vs_mc - Ratio for pump strength
+EXIT & OUTCOME DATA (SUCCESS/FAILURE Memory) ⭐ CRITICAL FOR LEARNING
+✅ exit_signal_type - Hold, TP1, TP2, TP3, TP4, SELL, RUG_DETECTED
+✅ exit_decision - Why AI decided to exit (chart analysis, momentum loss, etc.)
+✅ exit_confidence - AI's confidence in exit decision
+✅ exit_price - Price when exiting
+✅ exit_timestamp - Exact exit time
+✅ exit_ai_reasoning - Why it exited (chart collapse, momentum drop, etc.)
+PERFORMANCE METRICS (Learning Outcomes) ⭐ MOST CRITICAL
+✅ entry_roi - ROI at time of exit
+✅ max_roi_achieved - Highest ROI after entry (shows if we exited too early)
+✅ final_roi - ROI at final exit
+✅ was_profitable - Did it make money? (YES/NO)
+✅ hit_target - Did it hit AI's TP targets?
+✅ was_rug_pulled - Did it rug? (CRITICAL failure indicator)
+✅ time_to_exit_minutes - How long held before exit
+✅ max_drawdown_pct - Worst loss before recovery/exit
+AI DECISION TRACKING (Process Memory)
+✅ entry_ai_version - Which AI version made entry decision
+✅ exit_ai_version - Which AI version made exit decision
+✅ pattern_match_count - How many similar tokens found
+✅ historical_win_rate - Win rate of similar patterns
+✅ ai_confidence_factors - What boosted/penalized confidence
+✅ is_learning_signal - Was this a data collection signal?
+CATEGORICAL CLASSIFICATIONS (Categorization Memory)
+✅ signal_category - SNIPER, EARLY_ENTRY, LEARNING_SIGNAL
+✅ entry_quality - Poor, fair, good, excellent
+✅ chart_pattern_type - Reversal, continuation, consolidation
+✅ market_condition - Bull run, consolidation, bear
+✅ exit_reason_category - Profit, stop_loss, rug, momentum_loss, reversal
+COMPARATIVE DATA (Relative Memory)
+✅ percentile_rank - How does this token rank vs historical tokens?
+✅ similar_token_outcomes - Outcomes of similar tokens (what did winners have?)
+✅ pattern_success_rate - % of tokens with this pattern that won
+✅ entry_quality_vs_avg - How was entry quality vs average?
