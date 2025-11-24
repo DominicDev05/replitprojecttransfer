@@ -10,7 +10,6 @@ import json
 from dataclasses import dataclass, asdict
 import os
 from datetime import datetime
-from concurrent.futures import ThreadPoolExecutor
 from market_correlation_detector import market_correlation_detector
 from exit_outcome_tracker import exit_outcome_tracker
 from candlestick_pattern_detector import candlestick_detector
@@ -22,9 +21,6 @@ from dynamic_exit_threshold import dynamic_exit_threshold
 from hold_time_decay import hold_time_decay
 
 logger = logging.getLogger(__name__)
-
-# Async task pool for non-blocking database writes
-DB_WRITE_EXECUTOR = ThreadPoolExecutor(max_workers=2, thread_name_prefix="db_write")
 
 # Database imports for decision logging (after logger initialization)
 try:
@@ -2421,103 +2417,93 @@ class AIExitDecisionEngine:
     
     def _save_decision_to_database(self, decision: ExitDecision, token_data: Dict[str, Any], tracking_state, context: Dict[str, Any]):
         """
-        Save AI exit decision to production database (ASYNC - truly non-blocking)
-        Uses ThreadPoolExecutor to prevent database latency from blocking exit decisions
+        Save AI exit decision to production database (SYNCHRONOUS - simple and reliable)
+        Runs in existing Flask app context with full error handling
         """
         # Skip if database not available
         if not DB_AVAILABLE:
+            logger.debug("Database not available - skipping decision save")
             return
         
-        # Submit to async thread pool - returns immediately without blocking
-        DB_WRITE_EXECUTOR.submit(self._save_decision_to_database_worker, decision, token_data, tracking_state, context)
-    
-    def _save_decision_to_database_worker(self, decision: ExitDecision, token_data: Dict[str, Any], tracking_state, context: Dict[str, Any]):
-        """
-        Worker function for async database saves
-        Runs in background thread - Flask app context must be created here
-        """
         try:
-            from app import app
+            # Calculate time in trade
+            entry_time = getattr(tracking_state, 'entry_time', time.time())
+            time_in_trade_hours = (time.time() - entry_time) / 3600
             
-            # Create Flask app context for this background thread
-            with app.app_context():
-                # Calculate time in trade
-                entry_time = getattr(tracking_state, 'entry_time', time.time())
-                time_in_trade_hours = (time.time() - entry_time) / 3600
+            # Get scores from decision evidence if available
+            exit_score = None
+            hold_score = None
+            score_gap = None
+            threshold_required = None
+            threshold_met = False
+            ai_confidence_override = False
+            
+            if decision.exit_score_result:
+                exit_score = decision.exit_score_result.get('best_exit_score', 0)
+                hold_score = decision.exit_score_result.get('hold_score', 0)
+                score_gap = decision.exit_score_result.get('score_gap', 0)
+                threshold_info = decision.exit_score_result.get('threshold_info', {})
+                threshold_required = threshold_info.get('threshold_used', 0)
+                threshold_met = decision.exit_score_result.get('should_exit', False)
+                ai_confidence_override = threshold_info.get('ai_confidence_override_triggered', False)
+            
+            # Create database record
+            ai_decision = AIExitDecisions(
+                # Token identification
+                token_address=token_data.get('address', ''),
+                token_symbol=token_data.get('symbol', 'UNKNOWN'),
+                token_name=token_data.get('name', ''),
                 
-                # Get scores from decision evidence if available
-                exit_score = None
-                hold_score = None
-                score_gap = None
-                threshold_required = None
-                threshold_met = False
-                ai_confidence_override = False
+                # Decision output
+                action_type=decision.action_type,
+                percent_to_exit=decision.percent_to_exit,
+                reasoning=decision.reasoning[:500] if decision.reasoning else '',  # Limit to 500 chars
+                confidence=decision.confidence,
                 
-                if decision.exit_score_result:
-                    exit_score = decision.exit_score_result.get('best_exit_score', 0)
-                    hold_score = decision.exit_score_result.get('hold_score', 0)
-                    score_gap = decision.exit_score_result.get('score_gap', 0)
-                    threshold_info = decision.exit_score_result.get('threshold_info', {})
-                    threshold_required = threshold_info.get('threshold_used', 0)
-                    threshold_met = decision.exit_score_result.get('should_exit', False)
-                    ai_confidence_override = threshold_info.get('ai_confidence_override_triggered', False)
+                # Scores that led to decision
+                exit_score=exit_score,
+                hold_score=hold_score,
+                score_gap=score_gap,
+                threshold_required=threshold_required,
+                threshold_met=threshold_met,
+                ai_confidence_override=ai_confidence_override,
                 
-                # Create database record
-                ai_decision = AIExitDecisions(
-                    # Token identification
-                    token_address=token_data.get('address', ''),
-                    token_symbol=token_data.get('symbol', 'UNKNOWN'),
-                    token_name=token_data.get('name', ''),
-                    
-                    # Decision output
-                    action_type=decision.action_type,
-                    percent_to_exit=decision.percent_to_exit,
-                    reasoning=decision.reasoning[:500] if decision.reasoning else '',  # Limit to 500 chars
-                    confidence=decision.confidence,
-                    
-                    # Scores that led to decision
-                    exit_score=exit_score,
-                    hold_score=hold_score,
-                    score_gap=score_gap,
-                    threshold_required=threshold_required,
-                    threshold_met=threshold_met,
-                    ai_confidence_override=ai_confidence_override,
-                    
-                    # Position context at decision time
-                    current_roi=getattr(tracking_state, 'current_roi_pct', 0),
-                    max_roi_achieved=getattr(tracking_state, 'max_roi_pct', 0),
-                    drawdown_from_peak=getattr(tracking_state, 'drawdown_from_peak_pct', 0),
-                    time_in_trade_hours=time_in_trade_hours,
-                    tp_signals_sent=getattr(tracking_state, 'tp_signals_count', 0),
-                    
-                    # Technical context
-                    trend_direction=token_data.get('chart_momentum', 'unknown'),
-                    momentum_score=context.get('momentum_score', 0.5),
-                    roi_velocity_5min=context.get('roi_velocity_5min', 0),
-                    
-                    # Market context
-                    current_price=getattr(tracking_state, 'current_price', 0),
-                    entry_price=getattr(tracking_state, 'entry_price', 0),
-                    market_cap=token_data.get('current_market_cap', 0),
-                    liquidity=token_data.get('liquidity', 0),
-                    
-                    # Decision metadata
-                    decision_timestamp=datetime.utcnow(),
-                    created_at=datetime.utcnow()
-                )
+                # Position context at decision time
+                current_roi=getattr(tracking_state, 'current_roi_pct', 0),
+                max_roi_achieved=getattr(tracking_state, 'max_roi_pct', 0),
+                drawdown_from_peak=getattr(tracking_state, 'drawdown_from_peak_pct', 0),
+                time_in_trade_hours=time_in_trade_hours,
+                tp_signals_sent=getattr(tracking_state, 'tp_signals_count', 0),
                 
-                # Save to database (in background thread - won't block exit decisions)
-                db.session.add(ai_decision)
-                db.session.commit()
+                # Technical context
+                trend_direction=token_data.get('chart_momentum', 'unknown'),
+                momentum_score=context.get('momentum_score', 0.5),
+                roi_velocity_5min=context.get('roi_velocity_5min', 0),
                 
-                logger.debug(f"✅ [ASYNC] Saved AI decision to DB: {decision.action_type}")
+                # Market context
+                current_price=getattr(tracking_state, 'current_price', 0),
+                entry_price=getattr(tracking_state, 'entry_price', 0),
+                market_cap=token_data.get('current_market_cap', 0),
+                liquidity=token_data.get('liquidity', 0),
                 
+                # Decision metadata
+                decision_timestamp=datetime.utcnow(),
+                created_at=datetime.utcnow()
+            )
+            
+            # Save to database (synchronous - simple and reliable)
+            db.session.add(ai_decision)
+            db.session.commit()
+            
+            logger.debug(f"✅ Saved AI decision to database: {decision.action_type} for {token_data.get('symbol', 'UNKNOWN')}")
+            
         except Exception as e:
-            # Background thread error - log but don't crash
-            logger.warning(f"⚠️ [ASYNC] Database save failed: {e}")
+            # CRITICAL: Don't crash exit decisions on database errors - fail gracefully
+            logger.warning(f"⚠️ Database save failed (non-critical): {e}")
             try:
                 db.session.rollback()
-            except:
+            except Exception as rollback_error:
+                logger.debug(f"Rollback also failed: {rollback_error}")
                 pass
     
     def save_exit_pattern_to_database(self, pattern_analysis: Optional[Dict[str, Any]], 
