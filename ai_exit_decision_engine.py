@@ -1684,6 +1684,10 @@ class AIExitDecisionEngine:
             
             # 🚨 ENHANCEMENT #2: Calculate dynamic exit threshold based on context
             # Higher ROI, longer time, more TPs = lower threshold (easier to exit)
+            # 🔥 CRITICAL FIX (Nov 24, 2025): Pass exit_score to enable AI Confidence Override
+            # This fixes bel disaster where AI had 0.94 exit confidence but 0.55 threshold blocked it
+            best_exit_score = max([a['score'] for a in exit_actions], default=0.0)
+            context['exit_score'] = best_exit_score  # Add to context for threshold calculation
             threshold_result = dynamic_exit_threshold.calculate_threshold(context)
             dynamic_threshold = threshold_result['threshold']
             

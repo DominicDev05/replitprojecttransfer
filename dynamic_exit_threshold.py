@@ -67,6 +67,7 @@ class DynamicExitThreshold:
                 - time_in_position_minutes: Minutes since entry
                 - tp_signals_sent: Number of TPs already sent
                 - position_age_hours: Hours since entry
+                - exit_score: (optional) AI exit confidence score 0-1.0
                 
         Returns:
             {
@@ -75,6 +76,7 @@ class DynamicExitThreshold:
                 'roi_adjustment': float,  # Adjustment from ROI
                 'time_adjustment': float,  # Adjustment from time
                 'tp_adjustment': float,  # Adjustment from TP count
+                'ai_confidence_override': bool,  # Whether AI confidence override triggered
                 'reasoning': str  # Explanation of threshold
             }
         """
@@ -83,40 +85,59 @@ class DynamicExitThreshold:
             current_roi = context.get('current_roi', 0)
             time_in_position_minutes = context.get('time_in_position_minutes', 0)
             tp_count = context.get('tp_signals_sent', 0)
+            exit_score = context.get('exit_score', None)
             
             # Start with base threshold
             threshold = self.base_threshold
             roi_adjustment = 0.0
             time_adjustment = 0.0
             tp_adjustment = 0.0
+            ai_confidence_override = False
             
-            # 1. ROI-Based Adjustment (primary factor)
-            roi_threshold = self._get_roi_threshold(current_roi)
-            roi_adjustment = roi_threshold - self.base_threshold
-            threshold = roi_threshold
+            # 🔥 CRITICAL FIX (Nov 24, 2025): HIGH AI CONFIDENCE OVERRIDE
+            # Root Cause: bel token had exit_score=0.94 (AI 94% confident to exit!)
+            # but threshold=0.55 blocked it → token dumped from +200% to -42% ROI
+            # Solution: When AI is VERY confident, trust it and use low threshold
+            if exit_score is not None:
+                if exit_score >= 0.85:
+                    threshold = 0.10
+                    ai_confidence_override = True
+                    logger.info(f"🚨 AI CONFIDENCE OVERRIDE: exit_score={exit_score:.2f} ≥ 0.85 → threshold=0.10 (TRUST AI!)")
+                elif exit_score >= 0.75:
+                    threshold = 0.20
+                    ai_confidence_override = True
+                    logger.info(f"🎯 AI CONFIDENCE OVERRIDE: exit_score={exit_score:.2f} ≥ 0.75 → threshold=0.20 (trust AI)")
             
-            # 2. Time-Based Adjustment (reduce threshold as position ages)
-            if time_in_position_minutes > self.time_decay_start:
-                hours_aged = time_in_position_minutes / 60.0
-                time_reduction = (hours_aged - 0.5) * self.time_decay_rate  # Start at 30 min
-                time_reduction = max(0, time_reduction)  # Don't increase threshold
-                time_adjustment = -time_reduction
-                threshold -= time_reduction
+            # Only apply normal ROI/time/TP logic if AI confidence didn't override
+            if not ai_confidence_override:
+                # 1. ROI-Based Adjustment (primary factor)
+                roi_threshold = self._get_roi_threshold(current_roi)
+                roi_adjustment = roi_threshold - self.base_threshold
+                threshold = roi_threshold
             
-            # 3. TP Count Adjustment (easier to exit after each TP)
-            if tp_count > 0:
-                # Reduce threshold by 0.05 for each TP sent (taking profits de-risks position)
-                tp_reduction = tp_count * 0.05
-                tp_adjustment = -tp_reduction
-                threshold -= tp_reduction
-            
-            # 4. Enforce minimum threshold
-            threshold = max(self.min_threshold, threshold)
+                # 2. Time-Based Adjustment (reduce threshold as position ages)
+                if time_in_position_minutes > self.time_decay_start:
+                    hours_aged = time_in_position_minutes / 60.0
+                    time_reduction = (hours_aged - 0.5) * self.time_decay_rate  # Start at 30 min
+                    time_reduction = max(0, time_reduction)  # Don't increase threshold
+                    time_adjustment = -time_reduction
+                    threshold -= time_reduction
+                
+                # 3. TP Count Adjustment (easier to exit after each TP)
+                if tp_count > 0:
+                    # Reduce threshold by 0.05 for each TP sent (taking profits de-risks position)
+                    tp_reduction = tp_count * 0.05
+                    tp_adjustment = -tp_reduction
+                    threshold -= tp_reduction
+                
+                # 4. Enforce minimum threshold
+                threshold = max(self.min_threshold, threshold)
             
             # Build reasoning
             reasoning = self._build_reasoning(
                 current_roi, time_in_position_minutes, tp_count,
-                threshold, roi_adjustment, time_adjustment, tp_adjustment
+                threshold, roi_adjustment, time_adjustment, tp_adjustment,
+                ai_confidence_override, exit_score
             )
             
             result = {
@@ -125,6 +146,7 @@ class DynamicExitThreshold:
                 'roi_adjustment': roi_adjustment,
                 'time_adjustment': time_adjustment,
                 'tp_adjustment': tp_adjustment,
+                'ai_confidence_override': ai_confidence_override,
                 'reasoning': reasoning,
                 'roi_pct': current_roi,
                 'time_in_position_minutes': time_in_position_minutes,
@@ -145,6 +167,7 @@ class DynamicExitThreshold:
                 'roi_adjustment': 0.0,
                 'time_adjustment': 0.0,
                 'tp_adjustment': 0.0,
+                'ai_confidence_override': False,
                 'reasoning': f"Using base threshold {self.base_threshold} (calculation error)",
                 'roi_pct': 0.0,
                 'time_in_position_minutes': 0.0,
@@ -171,12 +194,21 @@ class DynamicExitThreshold:
     
     def _build_reasoning(self, current_roi: float, time_minutes: float, 
                         tp_count: int, final_threshold: float,
-                        roi_adj: float, time_adj: float, tp_adj: float) -> str:
+                        roi_adj: float, time_adj: float, tp_adj: float,
+                        ai_override: bool = False, exit_score: float | None = None) -> str:
         """Build human-readable explanation of threshold calculation"""
         
         parts = []
         
-        # ROI component
+        # AI Confidence Override (highest priority)
+        if ai_override and exit_score is not None:
+            if exit_score >= 0.85:
+                parts.append(f"🚨 AI VERY CONFIDENT ({exit_score:.2f}) → trust AI, low threshold")
+            elif exit_score >= 0.75:
+                parts.append(f"🎯 AI CONFIDENT ({exit_score:.2f}) → trust AI, reduced threshold")
+            return "; ".join(parts) + f" = {final_threshold:.2f} gap required"
+        
+        # ROI component (only if no AI override)
         # FIX (Nov 24, 2025): Added negative ROI messaging to show "easier exit" logic
         if current_roi >= 75:
             parts.append(f"Very high ROI ({current_roi:.1f}%) → low threshold")

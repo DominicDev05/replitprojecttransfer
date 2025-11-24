@@ -96,3 +96,27 @@ Added roi_pct, time_in_position_minutes, tp_count to threshold_result dict on bo
 **Expected Impact**:
 - AI exit decisions no longer crash
 - Complete threshold logging for debugging
+
+### AI Confidence Override Fix (Nov 24, 2025) - **CRITICAL bel Disaster Fix**
+**Problem**: bel token disaster - AI wanted to exit with 0.94 confidence (94%!) but 0.55 threshold blocked it → token dumped from +200% ROI to -42% ROI.
+
+**Root Cause**: Dynamic threshold system used ADDITIVE logic `exit_score > (hold_score + threshold)`, creating impossible math when `hold_score + threshold > 1.0`. System prioritized "conservative threshold" over high AI confidence, blocking exits even when AI was 94% certain.
+
+**Evidence from Logs**:
+- 16:07:31 - Exit Score: 0.940, Hold Score: 0.484, Gap: 0.456, Required: 0.550 → ❌ BLOCKED
+- 16:34:26 - Exit Score: 0.910, Gap: 0.425, Required: 0.550 → ❌ BLOCKED (at -42% ROI!)
+- Throughout entire dump: AI screaming "SELL!" but threshold system saying "Not good enough"
+
+**Solution Implemented (dynamic_exit_threshold.py + ai_exit_decision_engine.py)**:
+Added **High AI Confidence Override** to threshold calculation:
+- If exit_score ≥ 0.85 (85%+ confidence) → threshold = 0.10 (trust very confident AI)
+- If exit_score ≥ 0.75 (75%+ confidence) → threshold = 0.20 (trust confident AI)
+- Otherwise → use normal ROI-based thresholds
+
+AI exit engine now passes best_exit_score to threshold calculator, enabling confidence-based override.
+
+**Expected Impact**:
+- When AI is very confident (≥85%), it can exit regardless of conservative ROI-based thresholds
+- bel scenario: 0.94 exit score would trigger 0.10 threshold, allowing exit at +80% instead of holding to -42%
+- Prevents threshold math from blocking high-confidence AI signals
+- Maintains threshold for low-confidence decisions (prevents noise trading)
