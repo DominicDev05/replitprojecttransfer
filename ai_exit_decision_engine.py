@@ -10,6 +10,7 @@ import json
 from dataclasses import dataclass, asdict
 import os
 from datetime import datetime
+from concurrent.futures import ThreadPoolExecutor
 from market_correlation_detector import market_correlation_detector
 from exit_outcome_tracker import exit_outcome_tracker
 from candlestick_pattern_detector import candlestick_detector
@@ -21,6 +22,19 @@ from dynamic_exit_threshold import dynamic_exit_threshold
 from hold_time_decay import hold_time_decay
 
 logger = logging.getLogger(__name__)
+
+# Async task pool for non-blocking database writes
+DB_WRITE_EXECUTOR = ThreadPoolExecutor(max_workers=2, thread_name_prefix="db_write")
+
+# Database imports for decision logging (after logger initialization)
+try:
+    from app import db
+    from models import AIExitDecisions
+    DB_AVAILABLE = True
+    logger.info("✅ Database imports successful - AI decisions will be saved to production database")
+except Exception as e:
+    logger.warning(f"⚠️ Database imports failed: {e} - AI decisions will fall back to in-memory only")
+    DB_AVAILABLE = False
 
 @dataclass
 class DecisionEvidence:
@@ -615,8 +629,8 @@ class AIExitDecisionEngine:
                 exit_score_result=context.get('exit_score_result')  # NEW: Smart Exit AI learning data
             )
             
-            # Log decision for learning
-            self._log_decision(decision, token_data, tracking_state)
+            # Log decision for learning - save to production database
+            self._log_decision(decision, token_data, tracking_state, context)
             
             # Track exit outcome for continuous improvement (Improvement #6)
             if decision.action_type in ['partial', 'full']:
@@ -2078,10 +2092,14 @@ class AIExitDecisionEngine:
             exit_score_result=None  # No Smart Exit AI data for hold decisions
         )
     
-    def _log_decision(self, decision: ExitDecision, token_data: Dict[str, Any], tracking_state):
-        """Log decision for learning with complete context"""
+    def _log_decision(self, decision: ExitDecision, token_data: Dict[str, Any], tracking_state, context: Dict[str, Any]):
+        """Log decision for learning - saves to production database for AI learning"""
         try:
-            # Store comprehensive data for pattern learning
+            # 💾 SAVE TO PRODUCTION DATABASE (primary storage for AI learning)
+            self._save_decision_to_database(decision, token_data, tracking_state, context)
+            
+            # 🔄 BACKWARDS COMPATIBILITY: Also append to in-memory list for existing learning functions
+            # TODO: Migrate all learning functions to query database directly, then remove this
             decision_record = {
                 'decision': asdict(decision),
                 'token_context': {
@@ -2092,7 +2110,6 @@ class AIExitDecisionEngine:
                     'market_cap': token_data.get('current_market_cap', getattr(tracking_state, 'current_market_cap', 0)),
                     'entry_market_cap': token_data.get('entry_market_cap', getattr(tracking_state, 'entry_market_cap', 0)),
                     'liquidity': token_data.get('liquidity', 0),
-                    # Add chart trend for pattern learning - use chart_momentum from token_data
                     'trend_direction': token_data.get('chart_momentum', 'unknown')
                 },
                 'tracking_state': {
@@ -2101,14 +2118,15 @@ class AIExitDecisionEngine:
                     'max_roi': getattr(tracking_state, 'max_roi_pct', 0),
                     'drawdown': getattr(tracking_state, 'drawdown_from_peak_pct', 0)
                 },
-                # Store timestamp for outcome tracking later
                 'decision_timestamp': time.time()
             }
-            
             self.decisions_history.append(decision_record)
-            self._save_decisions_history()
             
-            logger.info(f"🧠 AI Decision: {decision.action_type} - {decision.reasoning}")
+            # Keep only last 100 decisions in memory (reduce memory footprint)
+            if len(self.decisions_history) > 100:
+                self.decisions_history = self.decisions_history[-100:]
+            
+            logger.info(f"🧠 AI Decision: {decision.action_type} - {decision.reasoning[:100]}")
             
         except Exception as e:
             logger.error(f"Error logging decision: {e}")
@@ -2401,16 +2419,106 @@ class AIExitDecisionEngine:
         logger.info(f"📊 Using base exit threshold: +{base_threshold:.0f}% (TP {tp_signals_sent + 1}/3)")
         return base_threshold
     
-    def _save_decisions_history(self):
-        """Save decisions history"""
+    def _save_decision_to_database(self, decision: ExitDecision, token_data: Dict[str, Any], tracking_state, context: Dict[str, Any]):
+        """
+        Save AI exit decision to production database (ASYNC - truly non-blocking)
+        Uses ThreadPoolExecutor to prevent database latency from blocking exit decisions
+        """
+        # Skip if database not available
+        if not DB_AVAILABLE:
+            return
+        
+        # Submit to async thread pool - returns immediately without blocking
+        DB_WRITE_EXECUTOR.submit(self._save_decision_to_database_worker, decision, token_data, tracking_state, context)
+    
+    def _save_decision_to_database_worker(self, decision: ExitDecision, token_data: Dict[str, Any], tracking_state, context: Dict[str, Any]):
+        """
+        Worker function for async database saves
+        Runs in background thread - Flask app context must be created here
+        """
         try:
-            os.makedirs("data", exist_ok=True)
-            with open("data/ai_exit_decisions.json", 'w') as f:
-                # Keep only last 1000 decisions to prevent file bloat
-                recent_decisions = self.decisions_history[-1000:] if len(self.decisions_history) > 1000 else self.decisions_history
-                json.dump(recent_decisions, f, indent=2)
+            from app import app
+            
+            # Create Flask app context for this background thread
+            with app.app_context():
+                # Calculate time in trade
+                entry_time = getattr(tracking_state, 'entry_time', time.time())
+                time_in_trade_hours = (time.time() - entry_time) / 3600
+                
+                # Get scores from decision evidence if available
+                exit_score = None
+                hold_score = None
+                score_gap = None
+                threshold_required = None
+                threshold_met = False
+                ai_confidence_override = False
+                
+                if decision.exit_score_result:
+                    exit_score = decision.exit_score_result.get('best_exit_score', 0)
+                    hold_score = decision.exit_score_result.get('hold_score', 0)
+                    score_gap = decision.exit_score_result.get('score_gap', 0)
+                    threshold_info = decision.exit_score_result.get('threshold_info', {})
+                    threshold_required = threshold_info.get('threshold_used', 0)
+                    threshold_met = decision.exit_score_result.get('should_exit', False)
+                    ai_confidence_override = threshold_info.get('ai_confidence_override_triggered', False)
+                
+                # Create database record
+                ai_decision = AIExitDecisions(
+                    # Token identification
+                    token_address=token_data.get('address', ''),
+                    token_symbol=token_data.get('symbol', 'UNKNOWN'),
+                    token_name=token_data.get('name', ''),
+                    
+                    # Decision output
+                    action_type=decision.action_type,
+                    percent_to_exit=decision.percent_to_exit,
+                    reasoning=decision.reasoning[:500] if decision.reasoning else '',  # Limit to 500 chars
+                    confidence=decision.confidence,
+                    
+                    # Scores that led to decision
+                    exit_score=exit_score,
+                    hold_score=hold_score,
+                    score_gap=score_gap,
+                    threshold_required=threshold_required,
+                    threshold_met=threshold_met,
+                    ai_confidence_override=ai_confidence_override,
+                    
+                    # Position context at decision time
+                    current_roi=getattr(tracking_state, 'current_roi_pct', 0),
+                    max_roi_achieved=getattr(tracking_state, 'max_roi_pct', 0),
+                    drawdown_from_peak=getattr(tracking_state, 'drawdown_from_peak_pct', 0),
+                    time_in_trade_hours=time_in_trade_hours,
+                    tp_signals_sent=getattr(tracking_state, 'tp_signals_count', 0),
+                    
+                    # Technical context
+                    trend_direction=token_data.get('chart_momentum', 'unknown'),
+                    momentum_score=context.get('momentum_score', 0.5),
+                    roi_velocity_5min=context.get('roi_velocity_5min', 0),
+                    
+                    # Market context
+                    current_price=getattr(tracking_state, 'current_price', 0),
+                    entry_price=getattr(tracking_state, 'entry_price', 0),
+                    market_cap=token_data.get('current_market_cap', 0),
+                    liquidity=token_data.get('liquidity', 0),
+                    
+                    # Decision metadata
+                    decision_timestamp=datetime.utcnow(),
+                    created_at=datetime.utcnow()
+                )
+                
+                # Save to database (in background thread - won't block exit decisions)
+                db.session.add(ai_decision)
+                db.session.commit()
+                
+                logger.debug(f"✅ [ASYNC] Saved AI decision to DB: {decision.action_type}")
+                
         except Exception as e:
-            logger.error(f"Error saving decisions history: {e}")
+            # Background thread error - log but don't crash
+            logger.warning(f"⚠️ [ASYNC] Database save failed: {e}")
+            try:
+                db.session.rollback()
+            except:
+                pass
     
     def save_exit_pattern_to_database(self, pattern_analysis: Optional[Dict[str, Any]], 
                                      token_data: Dict[str, Any], 
