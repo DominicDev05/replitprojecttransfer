@@ -2442,9 +2442,16 @@ class AIExitDecisionEngine:
         Save AI exit decision to production database
         Uses separate module to avoid circular import (app.py → models.py → this file)
         """
+        token_symbol = token_data.get('symbol', 'UNKNOWN')
+        
         try:
+            # 🔍 LOG: Attempting database save
+            logger.info(f"[DB] 📝 Attempting to save AI decision for {token_symbol} ({decision.action_type})")
+            
             # Import from separate module (NO CIRCULAR DEPENDENCY)
             from ai_decision_database_queries import save_ai_decision_to_database
+            
+            logger.info(f"[DB] ✅ Import successful - module loaded")
             
             # Calculate time in trade
             entry_time = getattr(tracking_state, 'entry_time', time.time())
@@ -2471,7 +2478,7 @@ class AIExitDecisionEngine:
             decision_data = {
                 # Token identification
                 'token_address': token_data.get('address', ''),
-                'token_symbol': token_data.get('symbol', 'UNKNOWN'),
+                'token_symbol': token_symbol,
                 'token_name': token_data.get('name', ''),
                 
                 # Decision output
@@ -2507,18 +2514,22 @@ class AIExitDecisionEngine:
                 'liquidity': token_data.get('liquidity', 0),
             }
             
+            logger.info(f"[DB] 📦 Decision data prepared - calling save function")
+            
             # Save to database using separate module (avoids circular import)
             success = save_ai_decision_to_database(decision_data)
             
-            if not success:
-                logger.warning(f"⚠️ Database save failed for {token_data.get('symbol', 'UNKNOWN')}")
+            if success:
+                logger.info(f"[DB] ✅ SAVE SUCCESSFUL for {token_symbol} - row added to ai_exit_decisions table")
+            else:
+                logger.error(f"[DB] ❌ SAVE FAILED for {token_symbol} - function returned False")
             
         except ImportError as e:
             # Module not found
-            logger.warning(f"⚠️ Failed to import database save module: {e}", exc_info=True)
+            logger.error(f"[DB] ❌ Failed to import database save module: {e}", exc_info=True)
         except Exception as e:
             # Other errors
-            logger.warning(f"⚠️ Database save via module failed: {e}", exc_info=True)
+            logger.error(f"[DB] ❌ Database save via module failed: {e}", exc_info=True)
     
     def _query_recent_decisions_from_database(self, limit: int = 100, action_type: str = None) -> List[Dict[str, Any]]:
         """
