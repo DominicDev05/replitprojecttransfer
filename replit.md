@@ -27,14 +27,32 @@ A 3-layer PumpFunSecurityGate provides unified security, integrating GoPlusAdapt
 ### Signal Generation & Exit System
 Signals are generated using a V2 Conviction Scoring system (SNIPER ≥9 points, EARLY_ENTRY ≥7 points), targeting ~10 signals daily. AI confidence tiers include BUY (≥65% confidence, ≥9 conviction), LEARNING (50-64% confidence), and Rejected (<50% confidence). ML predictions provide 3.5x - 8.0x multiplier predictions, supported by a 4-tier take-profit system. An Intelligent AI Exit System employs a 5-stage profit-taking pipeline with a Smart Exit AI and Chart-Aware HOLD Boosts to prevent premature exits. It includes Near-Entry Protection, dynamic Continuation vs Exhaustion Scoring, passive learning, adaptive check intervals, momentum confirmation, multi-timeframe reversal detection, and market correlation detection for sector-wide dumps.
 
-### Recent Critical Fixes (Nov 25, 2025) - Panic Sell Prevention
+### Recent Critical Fixes (Nov 25, 2025) - Adaptive Danger Index
 **Root cause identified**: Billy token sold at -3.6% in 6 minutes, missed 10X (971%!)
-**Fixes implemented**:
-1. **Early Trade Protection Gate** (_score_partial_exit, _score_full_exit): Blocks exit scoring for trades with ROI < 12% AND time < 20 minutes. Forces HOLD during early trade volatility.
-2. **Hold Score Clamp** (_score_hold_action): Minimum hold score of 0.50 for first 15 minutes when ROI > -10%. Prevents hold score decay from triggering panic sells.
-3. **TP Messaging Fix** (_generate_partial_exit_reasoning): Uses "Cut loss" for negative ROI instead of "TP X/3" (Take Profit on a loss made no sense).
-4. **SELL Threshold Raised** (token_monitoring_manager): Only converts to 100% SELL when ROI < -15% (was: any negative ROI).
-5. **Significant Loss Override**: Allows full exit below -15% ROI even during early trade protection (to stop bleeding on real rugs).
+**Problem with fixed gates**: User pointed out that fixed "12% ROI AND 20 min" gates are bad for volatile memecoins - need to judge exits by actual danger signals.
+
+**Solution - Adaptive Danger Index** (`_calculate_danger_index()`):
+Replaces fixed time/ROI gates with multi-signal evaluation:
+- **Velocity Danger (25%)**: Recent price movement (NOT entry ROI!) - velocity in %/hour
+- **Support Danger (20%)**: ATH dump severity + time since peak
+- **Reversal Danger (20%)**: Multi-timeframe bearish confirmation
+- **Liquidity Danger (15%)**: Liquidity drop from entry (Pump.fun has locked liquidity)
+- **Volume Danger (10%)**: Low volume during decline = no buyers
+- **Social Danger (5%)**: Social momentum drop
+- **Risk Danger (5%)**: Overall reversal risk signals
+
+**Danger Thresholds**:
+- < 0.3 = LOW → Block exit (Billy scenario - normal dip)
+- 0.3-0.5 = MODERATE → Allow exit with caution
+- 0.5-0.7 = HIGH → Allow exit
+- ≥ 0.7 = CRITICAL → Force exit (crash detected)
+
+**Force Exit Overrides**: Extreme velocity (>25%/5min crash) triggers immediate exit regardless of weighted score.
+
+**Other Fixes**:
+- TP Messaging: "Cut loss" for negative ROI instead of misleading "TP X/3"
+- SELL Threshold: Only converts to 100% SELL when ROI < -15%
+- Hold Score Clamp: Minimum 0.50 for first 15 min when ROI > -10%
 
 ## External Dependencies
 
