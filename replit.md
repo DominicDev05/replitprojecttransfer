@@ -25,7 +25,16 @@ The system uses a Flask web application and an event-driven processing architect
 A 3-layer PumpFunSecurityGate provides unified security, integrating GoPlusAdapter for API checks (mint/freeze authority, honeypots), OnChainAuthorityInspector for blockchain verification, and HolderConcentrationAnalyzer for decentralized token distribution. It includes comprehensive Pump.fun rug protection, red flag filtering, a signal security monitor, post-pump detection, LP lock verification, ATH tracking, an anti-dump system with phased exits and a hard drawdown guard, and real-time rug pull detection with a 3-strike confirmation.
 
 ### Signal Generation & Exit System
-Signals are generated using a V2 Conviction Scoring system (SNIPER ≥9 points, EARLY_ENTRY ≥7 points), targeting ~10 signals daily. AI confidence tiers include BUY (≥65% confidence, ≥9 conviction), LEARNING (50-64% confidence), and Rejected (<50% confidence). ML predictions provide 3.5x - 8.0x multiplier predictions, supported by a 4-tier take-profit system. An Intelligent AI Exit System employs a 5-stage profit-taking pipeline with a Smart Exit AI and Chart-Aware HOLD Boosts to prevent premature exits. It includes Near-Entry Protection, dynamic Continuation vs Exhaustion Scoring, passive learning, adaptive check intervals, momentum confirmation, multi-timeframe reversal detection, and market correlation detection for sector-wide dumps. Recent critical fixes include dynamic exit thresholds for negative ROI and a high AI confidence override to prevent conservative thresholds from blocking confident AI exit signals.
+Signals are generated using a V2 Conviction Scoring system (SNIPER ≥9 points, EARLY_ENTRY ≥7 points), targeting ~10 signals daily. AI confidence tiers include BUY (≥65% confidence, ≥9 conviction), LEARNING (50-64% confidence), and Rejected (<50% confidence). ML predictions provide 3.5x - 8.0x multiplier predictions, supported by a 4-tier take-profit system. An Intelligent AI Exit System employs a 5-stage profit-taking pipeline with a Smart Exit AI and Chart-Aware HOLD Boosts to prevent premature exits. It includes Near-Entry Protection, dynamic Continuation vs Exhaustion Scoring, passive learning, adaptive check intervals, momentum confirmation, multi-timeframe reversal detection, and market correlation detection for sector-wide dumps.
+
+### Recent Critical Fixes (Nov 25, 2025) - Panic Sell Prevention
+**Root cause identified**: Billy token sold at -3.6% in 6 minutes, missed 10X (971%!)
+**Fixes implemented**:
+1. **Early Trade Protection Gate** (_score_partial_exit, _score_full_exit): Blocks exit scoring for trades with ROI < 12% AND time < 20 minutes. Forces HOLD during early trade volatility.
+2. **Hold Score Clamp** (_score_hold_action): Minimum hold score of 0.50 for first 15 minutes when ROI > -10%. Prevents hold score decay from triggering panic sells.
+3. **TP Messaging Fix** (_generate_partial_exit_reasoning): Uses "Cut loss" for negative ROI instead of "TP X/3" (Take Profit on a loss made no sense).
+4. **SELL Threshold Raised** (token_monitoring_manager): Only converts to 100% SELL when ROI < -15% (was: any negative ROI).
+5. **Significant Loss Override**: Allows full exit below -15% ROI even during early trade protection (to stop bleeding on real rugs).
 
 ## External Dependencies
 

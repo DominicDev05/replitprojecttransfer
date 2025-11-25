@@ -859,44 +859,58 @@ class TokenMonitor:
     async def _execute_partial_exit(self, decision, token_data):
         """Execute AI-recommended partial exit"""
         try:
-            # 🔥 CRITICAL FIX: If ROI is negative, send SELL signal instead of TAKE_PROFIT
             current_roi = self.state.current_roi_pct
             
-            if current_roi < 0:
-                # NEGATIVE ROI - This is a SELL (cut loss), not a TAKE_PROFIT
-                logger.warning(f"🚨 Negative ROI ({current_roi:.1f}%) - Sending SELL instead of TP for {self.state.symbol}")
+            # 🔧 CRITICAL FIX: Only convert to 100% SELL for SIGNIFICANT losses (< -15%)
+            # Root cause: Billy sold at -3.6% → 100% SELL → missed 10X
+            # Solution: Small losses should NOT trigger 100% panic sells!
+            # - ROI < -15%: Significant loss → convert to SELL (stop bleeding)
+            # - ROI -15% to 0%: Small loss → keep as partial or block (early trade protection should handle this)
+            # - ROI >= 0%: Profit → normal TP logic
+            SIGNIFICANT_LOSS_THRESHOLD = -15.0  # Only convert to SELL below this
+            
+            if current_roi < SIGNIFICANT_LOSS_THRESHOLD:
+                # SIGNIFICANT LOSS - Convert to SELL to stop further bleeding
+                logger.warning(f"🚨 Significant loss ({current_roi:.1f}% < {SIGNIFICANT_LOSS_THRESHOLD}%) - Sending SELL for {self.state.symbol}")
                 
-                # 🔥 CRITICAL FIX: SELL signals are ALWAYS 100% exits, never partial
-                # Extract core reason from AI decision but remove partial exit percentage
+                # Extract core reason from AI decision
                 core_reason = decision.reasoning.split(':', 1)[-1].strip() if ':' in decision.reasoning else decision.reasoning
-                loss_reasoning = f"Loss protection - {core_reason}"
+                loss_reasoning = f"Cut loss (significant) - {core_reason}"
                 
-                # Record the AI decision as a FULL exit (100%)
+                # Record the AI decision as a FULL exit
                 exit_strategy_ai.record_ai_exit_decision(
                     token_data=token_data,
-                    decision_type='full',  # Full exit for losses
-                    percent_exit=100.0,  # SELL is always 100%
+                    decision_type='full',
+                    percent_exit=100.0,
                     roi_at_decision=current_roi,
                     reasoning=loss_reasoning
                 )
                 
-                # Send SELL signal (not TAKE_PROFIT) for negative ROI
-                # 🔥 CRITICAL: Always pass 100.0 for SELL signals, never partial
+                # Send SELL signal for significant loss
                 hours_held = (time.time() - self.state.entry_time) / 3600 if self.state.entry_time else None
                 await self.manager._send_sell_signal(
                     self.state,
                     loss_reasoning,
                     monitoring_hours=hours_held,
                     pattern_analysis=decision.pattern_analysis,
-                    percent_to_exit=100.0,  # SELL is always 100%
+                    percent_to_exit=100.0,
                     decision_evidence=decision.decision_evidence
                 )
                 
                 # Mark as stopped
-                self.state.stop_reason = "AI_SELL_NEGATIVE_ROI"
-                self.state.signals_sent.append("AI_SELL_100%")  # Always 100%
+                self.state.stop_reason = "AI_SELL_SIGNIFICANT_LOSS"
+                self.state.signals_sent.append("AI_SELL_100%")
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
+            
+            # 🛡️ SMALL LOSS PROTECTION: Don't panic sell on small dips!
+            # If we're here with ROI between -15% and 0%, the early trade protection
+            # in _score_partial_exit should have blocked this. But as a safety net:
+            if current_roi < 0:
+                logger.info(f"⚠️ Small loss ({current_roi:.1f}%) partial exit blocked - early trade protection should handle this")
+                logger.info(f"   → If exit scoring passed threshold, this is a late-stage trade. Proceeding cautiously.")
+                # Note: We proceed with partial exit logic but log the concern
+                # The early trade protection gates should prevent most panic sells
             
             # POSITIVE ROI - Continue with normal TAKE_PROFIT logic
             

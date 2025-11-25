@@ -1148,6 +1148,25 @@ class AIExitDecisionEngine:
         elif resistance == 'significant_resistance':
             score -= 0.1
         
+        # 🛡️ CRITICAL FIX: EARLY TRADE HOLD PROTECTION - Clamp minimum hold score for new trades
+        # Root cause: Hold score decayed to ~0.05 in 6 minutes on negative ROI → panic sells
+        # Solution: Enforce minimum hold score of 0.50 for first 15 minutes when ROI > -10%
+        # This prevents small dips from triggering exits in new positions
+        time_in_trade_hours = context.get('time_in_trade_hours', 0)
+        time_in_trade_minutes = time_in_trade_hours * 60
+        current_roi = context.get('current_roi', 0)
+        
+        EARLY_TRADE_PROTECTION_MINUTES = 15.0
+        EARLY_TRADE_MIN_HOLD_SCORE = 0.50
+        MAX_LOSS_FOR_EARLY_PROTECTION = -10.0  # Only protect if not deeply red
+        
+        if time_in_trade_minutes < EARLY_TRADE_PROTECTION_MINUTES and current_roi > MAX_LOSS_FOR_EARLY_PROTECTION:
+            if score < EARLY_TRADE_MIN_HOLD_SCORE:
+                logger.info(f"🛡️ EARLY TRADE HOLD BOOST: Clamping hold score {score:.2f} → {EARLY_TRADE_MIN_HOLD_SCORE:.2f} "
+                           f"(time={time_in_trade_minutes:.0f}m < {EARLY_TRADE_PROTECTION_MINUTES}m, ROI={current_roi:.1f}% > {MAX_LOSS_FOR_EARLY_PROTECTION}%)")
+                logger.info(f"   → Small dips are normal in early trades. Give position time to develop.")
+                score = EARLY_TRADE_MIN_HOLD_SCORE
+        
         return max(0, min(1, score))
     
     def _analyze_exit_chart_patterns(self, token_data: Dict[str, Any], context: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -1271,14 +1290,30 @@ class AIExitDecisionEngine:
     
     def _score_partial_exit(self, context: Dict[str, Any], tracking_state, token_data: Optional[Dict[str, Any]] = None) -> float:
         """Score partial exit action using Continuation vs Exhaustion framework"""
+        current_roi = context.get('current_roi', 0)
+        time_in_trade_hours = context.get('time_in_trade_hours', 0)
+        time_in_trade_minutes = time_in_trade_hours * 60
+        
+        # 🛡️ CRITICAL FIX: EARLY TRADE PROTECTION - Prevent panic sells on small dips
+        # Root cause: Billy sold at -3.6% in 6 minutes → missed 10X (971%!)
+        # Solution: Block exit scoring for early trades without significant profit to protect
+        # Gate: Must have EITHER (a) ROI >= 12% profit to protect, OR (b) held >= 20 min
+        MIN_PROFIT_TO_PROTECT = 12.0  # Need at least 12% profit before "loss protection" makes sense
+        MIN_TIME_FOR_PANIC_EXIT = 20.0  # At least 20 minutes before considering panic exit
+        
+        if current_roi < MIN_PROFIT_TO_PROTECT and time_in_trade_minutes < MIN_TIME_FOR_PANIC_EXIT:
+            # Early trade with no profit to protect - DO NOT allow loss-protection scoring
+            # Return very low score to prevent panic sells
+            logger.info(f"🛡️ EARLY TRADE PROTECTION: Blocking partial exit scoring (ROI={current_roi:.1f}% < {MIN_PROFIT_TO_PROTECT}%, time={time_in_trade_minutes:.0f}m < {MIN_TIME_FOR_PANIC_EXIT}m)")
+            logger.info(f"   → This prevents panic sells on small dips. Wait for profit or time to pass.")
+            return 0.05  # Very low score - force HOLD for early trades
+        
         # Get core AI scores
         continuation_score, exhaustion_score = self._calculate_continuation_exhaustion_scores(context, tracking_state)
         
         # PARTIAL score = high when scores converge (uncertainty territory)
         # Start with exhaustion as base, reduce if continuation still strong
         score = exhaustion_score - (continuation_score * 0.4)
-        
-        current_roi = context.get('current_roi', 0)
         
         # === CHART PATTERN ANALYSIS (NEW - CRITICAL) ===
         # Use cached pattern analysis from context (fetched once per decision)
@@ -1452,13 +1487,33 @@ class AIExitDecisionEngine:
     
     def _score_full_exit(self, context: Dict[str, Any], tracking_state, token_data: Optional[Dict[str, Any]] = None) -> float:
         """Score full exit action using Continuation vs Exhaustion framework"""
+        current_roi = context.get('current_roi', 0)
+        time_in_trade_hours = context.get('time_in_trade_hours', 0)
+        time_in_trade_minutes = time_in_trade_hours * 60
+        
+        # 🛡️ CRITICAL FIX: EARLY TRADE PROTECTION - Prevent full exits on small dips
+        # Same logic as partial exit: Block FULL exits for early trades without profit to protect
+        # Exception: Allow full exit if ROI < -15% (significant loss - stop bleeding)
+        MIN_PROFIT_TO_PROTECT = 12.0
+        MIN_TIME_FOR_PANIC_EXIT = 20.0
+        SIGNIFICANT_LOSS_OVERRIDE = -15.0  # Allow full exit below this to stop bleeding
+        
+        if current_roi < MIN_PROFIT_TO_PROTECT and time_in_trade_minutes < MIN_TIME_FOR_PANIC_EXIT:
+            # Check if this is a significant loss that should override protection
+            if current_roi > SIGNIFICANT_LOSS_OVERRIDE:
+                # Not a significant loss - block full exit
+                logger.info(f"🛡️ EARLY TRADE PROTECTION (FULL): Blocking full exit scoring (ROI={current_roi:.1f}% > {SIGNIFICANT_LOSS_OVERRIDE}%, time={time_in_trade_minutes:.0f}m < {MIN_TIME_FOR_PANIC_EXIT}m)")
+                logger.info(f"   → Small dips don't warrant FULL exits in early trades. Wait for more data.")
+                return 0.05  # Very low score - force HOLD for early trades
+            else:
+                # Significant loss - allow full exit to stop bleeding
+                logger.warning(f"⚠️ SIGNIFICANT LOSS OVERRIDE: Allowing full exit scoring despite early trade (ROI={current_roi:.1f}% < {SIGNIFICANT_LOSS_OVERRIDE}%)")
+        
         # Get core AI scores
         continuation_score, exhaustion_score = self._calculate_continuation_exhaustion_scores(context, tracking_state)
         
         # FULL EXIT score = high when exhaustion dominates (reversal confirmed)
         score = exhaustion_score - (continuation_score * 0.6)  # Strong continuation can override exhaustion
-        
-        current_roi = context.get('current_roi', 0)
         
         # === CHART PATTERN ANALYSIS (NEW - CRITICAL) ===
         # Use cached pattern analysis from context (fetched once per decision)
@@ -1929,12 +1984,19 @@ class AIExitDecisionEngine:
         
         reasons = []
         
-        # 🎯 TP Position Context
-        reasons.append(f"TP {tp_position}")
-        
-        # 🌙 Moon Bag Advisory (Only on 3rd TP)
-        if self._should_suggest_moon_bag(context):
-            reasons.append("💼 MOON BAG: Consider keeping remainder for potential moonshot")
+        # 🔧 CRITICAL FIX: Don't say "TP" (Take Profit) when ROI is negative!
+        # "TP X/3" on a losing position is confusing and incorrect
+        # Use "Cut loss" for negative ROI, "TP X/3" for positive ROI
+        if current_roi >= 0:
+            # Positive ROI - this is a Take Profit
+            reasons.append(f"TP {tp_position}")
+            
+            # 🌙 Moon Bag Advisory (Only on 3rd TP and when in profit)
+            if self._should_suggest_moon_bag(context):
+                reasons.append("💼 MOON BAG: Consider keeping remainder for potential moonshot")
+        else:
+            # Negative ROI - this is a Cut Loss, NOT a Take Profit!
+            reasons.append(f"Cut loss")
         
         # ATH dump detection
         # ATH dump detection - MEMECOIN-AWARE (partial exit messaging)
