@@ -189,6 +189,315 @@ class TechnicalContextAggregator:
         
         return regime
     
+    def _safe_float(self, value, default = 0.0):
+        """Safely convert any value to float, handling None, strings, etc.
+        
+        Args:
+            value: Any value to convert
+            default: Default value if conversion fails (can be None or float)
+        
+        Returns:
+            float or None (if default is None)
+        """
+        if value is None:
+            return default
+        try:
+            return float(value)
+        except (ValueError, TypeError):
+            return default
+    
+    def _calculate_danger_index(self, context: Dict[str, Any], tracking_state) -> Dict[str, Any]:
+        """
+        🛡️ ADAPTIVE DANGER INDEX - Replaces fixed time/ROI gates
+        
+        Evaluates MULTIPLE signals to determine if exit is warranted:
+        - Low Danger (< 0.3): Block exits (Billy scenario - normal dip)
+        - Moderate Danger (0.3-0.6): Allow exits with caution
+        - High Danger (> 0.6): Allow exits even in early trades (real crash)
+        
+        This is ADAPTIVE - no fixed time/ROI thresholds!
+        
+        Returns: {
+            'danger_score': 0.0-1.0,
+            'danger_level': 'LOW' | 'MODERATE' | 'HIGH' | 'CRITICAL',
+            'allow_exit': bool,
+            'components': {...}  # Breakdown of each factor
+        }
+        """
+        try:
+            components = {}
+            total_score = 0.0
+            
+            # ============================================================
+            # SIGNAL 1: RECENT PRICE VELOCITY (NOT entry-to-now ROI!)
+            # ============================================================
+            # This is the KEY fix - we look at RECENT movement, not entry ROI
+            # IMPORTANT: roi_velocity is in % per HOUR, not per minute!
+            # Example: -3.6% drop in 6 minutes = -36%/hour velocity
+            # Example: -50% drop in 5 minutes = -600%/hour velocity
+            # CRITICAL: Use _safe_float for all numeric values (handles None, strings, etc)
+            roi_velocity_5min = self._safe_float(context.get('roi_velocity_5min'), 0)
+            roi_velocity_15min = self._safe_float(context.get('roi_velocity_15min'), 0)
+            roi_acceleration = self._safe_float(context.get('roi_acceleration'), 0)
+            
+            velocity_danger = 0.0
+            # RECALIBRATED for %/hour velocity values:
+            # Billy scenario: -36%/hour = LOW danger (normal dip)
+            # Real crash: -600%/hour = CRITICAL danger
+            if roi_velocity_5min < -300:
+                velocity_danger = 0.9  # Crashing fast! (>25%/5min)
+            elif roi_velocity_5min < -150:
+                velocity_danger = 0.6  # Fast decline (>12%/5min)
+            elif roi_velocity_5min < -60:
+                velocity_danger = 0.3  # Moderate decline (>5%/5min)
+            elif roi_velocity_5min < -30:
+                velocity_danger = 0.15  # Slight decline (Billy territory: ~3%/5min)
+            elif roi_velocity_5min < 0:
+                velocity_danger = 0.05  # Minor dip, normal
+            else:
+                velocity_danger = 0.0  # Rising or flat
+            
+            # Accelerating decline is extra dangerous (also in %/hour)
+            if roi_acceleration < -200:
+                velocity_danger = min(1.0, velocity_danger + 0.3)
+            elif roi_acceleration < -100:
+                velocity_danger = min(1.0, velocity_danger + 0.15)
+            
+            components['velocity_danger'] = velocity_danger
+            total_score += velocity_danger * 0.25  # 25% weight
+            
+            # ============================================================
+            # SIGNAL 2: SUPPORT BREAK / ATH DUMP SEVERITY
+            # ============================================================
+            # CRITICAL: Use _safe_float for type-safe numeric conversions
+            dump_from_ath_pct = self._safe_float(context.get('dump_from_ath_pct'), 0)
+            time_since_ath = self._safe_float(context.get('time_since_ath_minutes'), 999)
+            
+            support_danger = 0.0
+            if dump_from_ath_pct > 60:
+                support_danger = 1.0  # Critical - likely rug
+            elif dump_from_ath_pct > 40 and time_since_ath < 15:
+                support_danger = 0.7  # Fast crash through support
+            elif dump_from_ath_pct > 30 and time_since_ath < 10:
+                support_danger = 0.5  # Significant drop
+            elif dump_from_ath_pct > 20:
+                support_danger = 0.2  # Normal volatility
+            else:
+                support_danger = 0.0  # Within normal range
+            
+            components['support_danger'] = support_danger
+            total_score += support_danger * 0.20  # 20% weight
+            
+            # ============================================================
+            # SIGNAL 3: MULTI-TIMEFRAME REVERSAL CONFIRMATION
+            # ============================================================
+            # CRITICAL: Use _safe_float for type-safe numeric conversions
+            mtf_reversal = context.get('multi_timeframe_reversal') or {}
+            timeframes_bearish = int(self._safe_float(mtf_reversal.get('timeframes_bearish'), 0))
+            confluence_strength = self._safe_float(mtf_reversal.get('confluence_strength'), 0)
+            reversal_confirmed = bool(mtf_reversal.get('reversal_confirmed', False))
+            
+            reversal_danger = 0.0
+            if reversal_confirmed and timeframes_bearish >= 2:
+                reversal_danger = 0.8  # Multiple timeframes confirm reversal
+            elif timeframes_bearish >= 2:
+                reversal_danger = 0.5
+            elif confluence_strength > 0.5:
+                reversal_danger = 0.4
+            elif timeframes_bearish == 1:
+                reversal_danger = 0.2
+            else:
+                reversal_danger = 0.0  # No reversal signals
+            
+            components['reversal_danger'] = reversal_danger
+            total_score += reversal_danger * 0.20  # 20% weight
+            
+            # ============================================================
+            # SIGNAL 4: LIQUIDITY HEALTH (Rug Detection)
+            # ============================================================
+            # Try multiple sources for liquidity data with _safe_float
+            liquidity = self._safe_float(context.get('liquidity'), 0)
+            if liquidity == 0:
+                liquidity = self._safe_float(getattr(tracking_state, 'current_liquidity', 0), 0)
+            
+            entry_liquidity = self._safe_float(getattr(tracking_state, 'entry_liquidity', 0), 0)
+            
+            # CRITICAL FIX: Do NOT copy current liquidity if entry is missing!
+            # This defeats rug detection. Instead, use absolute liquidity check.
+            # If entry_liquidity is 0/missing, we can't calculate drop%, but we CAN
+            # detect critically low liquidity as a danger signal.
+            
+            liquidity_danger = 0.0
+            
+            # CASE 1: Liquidity collapsed to $0 = RUG PULL!
+            if liquidity <= 0:
+                liquidity_danger = 1.0  # Maximum danger
+                logger.error(f"🚨 RUG DETECTED: Liquidity is $0!")
+            
+            # CASE 2: We have entry liquidity baseline - calculate drop%
+            elif entry_liquidity > 0:
+                liquidity_drop_pct = ((entry_liquidity - liquidity) / entry_liquidity) * 100
+                
+                if liquidity_drop_pct > 50:
+                    liquidity_danger = 1.0  # RUG - liquidity pulled
+                    logger.error(f"🚨 RUG: Liquidity dropped {liquidity_drop_pct:.0f}% (${entry_liquidity:,.0f} → ${liquidity:,.0f})")
+                elif liquidity_drop_pct > 30:
+                    liquidity_danger = 0.7  # Serious liquidity drain
+                elif liquidity_drop_pct > 15:
+                    liquidity_danger = 0.3
+                else:
+                    liquidity_danger = 0.0  # Liquidity stable
+            
+            # CASE 3: No entry baseline - use absolute liquidity threshold
+            else:
+                # Without baseline, check if current liquidity is critically low
+                if liquidity < 5000:  # Less than $5k = very risky
+                    liquidity_danger = 0.6
+                    logger.warning(f"⚠️ DANGER: Very low liquidity (${liquidity:,.0f}) - no baseline available")
+                elif liquidity < 20000:  # Less than $20k = somewhat risky
+                    liquidity_danger = 0.3
+                else:
+                    liquidity_danger = 0.0  # Adequate liquidity
+            
+            components['liquidity_danger'] = liquidity_danger
+            total_score += liquidity_danger * 0.15  # 15% weight
+            
+            # ============================================================
+            # SIGNAL 5: VOLUME PROFILE (Buy Pressure vs Selling)
+            # ============================================================
+            volume_profile = context.get('volume_profile', 'low')
+            
+            # Low volume during decline = no buyers = danger
+            volume_danger = 0.0
+            if volume_profile == 'low' and roi_velocity_5min < 0:
+                volume_danger = 0.6  # Declining with no buy pressure
+            elif volume_profile == 'moderate' and roi_velocity_5min < -10:
+                volume_danger = 0.4  # Moderate selling
+            elif volume_profile in ['high', 'explosive'] and roi_velocity_5min > 0:
+                volume_danger = 0.0  # High volume buying = healthy
+            elif volume_profile in ['high', 'explosive']:
+                volume_danger = 0.2  # High volume selling
+            else:
+                volume_danger = 0.1  # Normal
+            
+            components['volume_danger'] = volume_danger
+            total_score += volume_danger * 0.10  # 10% weight
+            
+            # ============================================================
+            # SIGNAL 6: SOCIAL MOMENTUM SHIFT
+            # ============================================================
+            # Try multiple sources for social data with _safe_float
+            social_momentum = self._safe_float(context.get('social_momentum'), None)
+            if social_momentum is None:
+                social_momentum = self._safe_float(context.get('social_score'), None)
+            if social_momentum is None:
+                social_momentum = self._safe_float(getattr(tracking_state, 'social_strength', None), 50)
+            # Final fallback to neutral
+            if social_momentum is None or social_momentum == 0:
+                social_momentum = 50
+            
+            social_danger = 0.0
+            if social_momentum < 20:
+                social_danger = 0.4  # Low social = dead token
+            elif social_momentum < 40:
+                social_danger = 0.2
+            else:
+                social_danger = 0.0  # Good social momentum
+            
+            components['social_danger'] = social_danger
+            total_score += social_danger * 0.05  # 5% weight
+            
+            # ============================================================
+            # SIGNAL 7: REVERSAL RISK FROM CONTEXT
+            # ============================================================
+            # CRITICAL: Use _safe_float for type-safe conversions
+            reversal_signals = context.get('reversal_signals') or {}
+            reversal_risk = str(reversal_signals.get('reversal_risk') or 'low')
+            bearish_count = int(self._safe_float(reversal_signals.get('bearish_signals'), 0))
+            
+            risk_danger = 0.0
+            if reversal_risk == 'high':
+                risk_danger = 0.7
+            elif reversal_risk == 'moderate':
+                risk_danger = 0.4
+            elif bearish_count >= 2:
+                risk_danger = 0.3
+            else:
+                risk_danger = 0.0
+            
+            components['risk_danger'] = risk_danger
+            total_score += risk_danger * 0.05  # 5% weight
+            
+            # ============================================================
+            # NORMALIZE & CLASSIFY DANGER LEVEL
+            # ============================================================
+            danger_score = min(1.0, max(0.0, total_score))
+            
+            # 🚨 CRITICAL OVERRIDE: Force exit on catastrophic signals
+            # Some signals (like liquidity = $0) should ALWAYS trigger exit
+            # regardless of weighted score. These are "kill switch" conditions.
+            force_exit = False
+            force_reason = None
+            
+            if liquidity_danger >= 1.0:
+                # LIQUIDITY GONE = RUG PULL - FORCE EXIT!
+                force_exit = True
+                force_reason = "LIQUIDITY COLLAPSED"
+                logger.error(f"🚨 FORCE EXIT: Liquidity collapsed to $0 - overriding danger score!")
+            
+            if velocity_danger >= 0.9:
+                # CRASHING >25%/5min = FORCE EXIT!
+                force_exit = True
+                force_reason = "PRICE CRASHING"
+                logger.error(f"🚨 FORCE EXIT: Price crashing (velocity={roi_velocity_5min:.0f}%/hr) - overriding danger score!")
+            
+            # Classify danger level
+            if force_exit:
+                danger_level = 'CRITICAL'
+                allow_exit = True  # FORCED override
+                danger_score = max(danger_score, 0.7)  # Ensure score reflects critical state
+            elif danger_score >= 0.7:
+                danger_level = 'CRITICAL'
+                allow_exit = True  # ALWAYS allow exit at critical danger
+            elif danger_score >= 0.5:
+                danger_level = 'HIGH'
+                allow_exit = True  # Allow exit for high danger
+            elif danger_score >= 0.3:
+                danger_level = 'MODERATE'
+                allow_exit = True  # Allow exit but with caution
+            else:
+                danger_level = 'LOW'
+                allow_exit = False  # Block exit - Billy scenario
+            
+            # ============================================================
+            # LOGGING FOR TRANSPARENCY
+            # ============================================================
+            if force_exit:
+                logger.error(f"🚨 DANGER INDEX: {danger_score:.2f} ({danger_level}) - FORCE EXIT: {force_reason}")
+            else:
+                logger.info(f"🎯 DANGER INDEX: {danger_score:.2f} ({danger_level}) - Allow Exit: {allow_exit}")
+            logger.info(f"   📊 Components: velocity={velocity_danger:.2f}, support={support_danger:.2f}, reversal={reversal_danger:.2f}")
+            logger.info(f"   📊 Components: liquidity={liquidity_danger:.2f}, volume={volume_danger:.2f}, social={social_danger:.2f}, risk={risk_danger:.2f}")
+            
+            return {
+                'danger_score': danger_score,
+                'danger_level': danger_level,
+                'allow_exit': allow_exit,
+                'force_exit': force_exit,
+                'force_reason': force_reason,
+                'components': components
+            }
+            
+        except Exception as e:
+            logger.error(f"❌ Error calculating danger index: {e}")
+            # On error, allow exits to be safe
+            return {
+                'danger_score': 0.5,
+                'danger_level': 'MODERATE',
+                'allow_exit': True,
+                'components': {'error': str(e)}
+            }
+    
     def _detect_reversal_signals(self, token_data: Dict[str, Any], tracking_state) -> Dict[str, Any]:
         """Detect potential trend reversal signals"""
         signals = {
@@ -1294,19 +1603,29 @@ class AIExitDecisionEngine:
         time_in_trade_hours = context.get('time_in_trade_hours', 0)
         time_in_trade_minutes = time_in_trade_hours * 60
         
-        # 🛡️ CRITICAL FIX: EARLY TRADE PROTECTION - Prevent panic sells on small dips
-        # Root cause: Billy sold at -3.6% in 6 minutes → missed 10X (971%!)
-        # Solution: Block exit scoring for early trades without significant profit to protect
-        # Gate: Must have EITHER (a) ROI >= 12% profit to protect, OR (b) held >= 20 min
-        MIN_PROFIT_TO_PROTECT = 12.0  # Need at least 12% profit before "loss protection" makes sense
-        MIN_TIME_FOR_PANIC_EXIT = 20.0  # At least 20 minutes before considering panic exit
+        # 🎯 ADAPTIVE DANGER INDEX - Replaces fixed time/ROI gates!
+        # Instead of "12% AND 20 min" fixed thresholds, we evaluate multiple signals:
+        # - Recent price velocity (NOT entry ROI!)
+        # - Support breaks / ATH dump severity
+        # - Multi-timeframe reversal confirmation
+        # - Liquidity health
+        # - Volume profile (buy pressure vs selling)
+        # - Social momentum
+        danger_result = self._calculate_danger_index(context, tracking_state)
         
-        if current_roi < MIN_PROFIT_TO_PROTECT and time_in_trade_minutes < MIN_TIME_FOR_PANIC_EXIT:
-            # Early trade with no profit to protect - DO NOT allow loss-protection scoring
-            # Return very low score to prevent panic sells
-            logger.info(f"🛡️ EARLY TRADE PROTECTION: Blocking partial exit scoring (ROI={current_roi:.1f}% < {MIN_PROFIT_TO_PROTECT}%, time={time_in_trade_minutes:.0f}m < {MIN_TIME_FOR_PANIC_EXIT}m)")
-            logger.info(f"   → This prevents panic sells on small dips. Wait for profit or time to pass.")
-            return 0.05  # Very low score - force HOLD for early trades
+        # 📊 TELEMETRY: Save danger index to context for learning/monitoring
+        context['danger_index'] = danger_result['danger_score']
+        context['danger_level'] = danger_result['danger_level']
+        context['danger_components'] = danger_result['components']
+        
+        if not danger_result['allow_exit']:
+            # LOW DANGER - Block exit to prevent panic sells (Billy scenario)
+            # This is ADAPTIVE: based on actual danger signals, not fixed time/ROI!
+            logger.info(f"🛡️ DANGER INDEX PROTECTION (PARTIAL): Blocking exit - danger={danger_result['danger_score']:.2f} ({danger_result['danger_level']})")
+            logger.info(f"   → No real danger signals detected. This prevents panic sells on normal dips.")
+            return 0.05  # Very low score - force HOLD when danger is low
+        else:
+            logger.info(f"⚠️ DANGER INDEX: Exit allowed - danger={danger_result['danger_score']:.2f} ({danger_result['danger_level']})")
         
         # Get core AI scores
         continuation_score, exhaustion_score = self._calculate_continuation_exhaustion_scores(context, tracking_state)
@@ -1491,23 +1810,27 @@ class AIExitDecisionEngine:
         time_in_trade_hours = context.get('time_in_trade_hours', 0)
         time_in_trade_minutes = time_in_trade_hours * 60
         
-        # 🛡️ CRITICAL FIX: EARLY TRADE PROTECTION - Prevent full exits on small dips
-        # Same logic as partial exit: Block FULL exits for early trades without profit to protect
-        # Exception: Allow full exit if ROI < -15% (significant loss - stop bleeding)
-        MIN_PROFIT_TO_PROTECT = 12.0
-        MIN_TIME_FOR_PANIC_EXIT = 20.0
-        SIGNIFICANT_LOSS_OVERRIDE = -15.0  # Allow full exit below this to stop bleeding
+        # 🎯 ADAPTIVE DANGER INDEX - Replaces fixed time/ROI gates!
+        # Instead of "12% AND 20 min" fixed thresholds, we evaluate multiple signals
+        # The danger index considers: velocity, support breaks, reversals, liquidity, volume, social
+        danger_result = self._calculate_danger_index(context, tracking_state)
         
-        if current_roi < MIN_PROFIT_TO_PROTECT and time_in_trade_minutes < MIN_TIME_FOR_PANIC_EXIT:
-            # Check if this is a significant loss that should override protection
-            if current_roi > SIGNIFICANT_LOSS_OVERRIDE:
-                # Not a significant loss - block full exit
-                logger.info(f"🛡️ EARLY TRADE PROTECTION (FULL): Blocking full exit scoring (ROI={current_roi:.1f}% > {SIGNIFICANT_LOSS_OVERRIDE}%, time={time_in_trade_minutes:.0f}m < {MIN_TIME_FOR_PANIC_EXIT}m)")
-                logger.info(f"   → Small dips don't warrant FULL exits in early trades. Wait for more data.")
-                return 0.05  # Very low score - force HOLD for early trades
-            else:
-                # Significant loss - allow full exit to stop bleeding
-                logger.warning(f"⚠️ SIGNIFICANT LOSS OVERRIDE: Allowing full exit scoring despite early trade (ROI={current_roi:.1f}% < {SIGNIFICANT_LOSS_OVERRIDE}%)")
+        # 📊 TELEMETRY: Save danger index to context for learning/monitoring
+        context['danger_index'] = danger_result['danger_score']
+        context['danger_level'] = danger_result['danger_level']
+        context['danger_components'] = danger_result['components']
+        
+        # For FULL exits, we need HIGHER danger threshold (more conservative)
+        # Full exits are more serious than partial - need stronger danger signal
+        FULL_EXIT_DANGER_THRESHOLD = 0.4  # Higher than partial (0.3)
+        
+        if danger_result['danger_score'] < FULL_EXIT_DANGER_THRESHOLD:
+            # LOW/MODERATE DANGER - Block FULL exit (partial might still be allowed)
+            logger.info(f"🛡️ DANGER INDEX PROTECTION (FULL): Blocking full exit - danger={danger_result['danger_score']:.2f} < {FULL_EXIT_DANGER_THRESHOLD}")
+            logger.info(f"   → Full exits require higher danger threshold. Consider partial exit instead.")
+            return 0.05  # Very low score - force HOLD for full exits when danger is low
+        else:
+            logger.info(f"⚠️ DANGER INDEX (FULL): Exit allowed - danger={danger_result['danger_score']:.2f} ({danger_result['danger_level']})")
         
         # Get core AI scores
         continuation_score, exhaustion_score = self._calculate_continuation_exhaustion_scores(context, tracking_state)
