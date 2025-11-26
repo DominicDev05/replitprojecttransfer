@@ -928,6 +928,11 @@ class TokenMonitor:
             context['current_roi'] = current_roi
             context['timestamp'] = time.time()
             
+            # 🔥 Nov 26, 2025: Add AI confidence so TPScheduler respects AI decisions
+            context['ai_exit_confidence'] = getattr(decision, 'confidence', 0)
+            context['market_cap'] = self.state.current_market_cap
+            context['price'] = self.state.current_price
+            
             tp_decision = tp_scheduler.get_tp_decision(context, self.state)
             
             # 💾 CRITICAL: Save state immediately after TPScheduler modifies context fields
