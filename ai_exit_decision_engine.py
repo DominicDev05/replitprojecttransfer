@@ -1666,7 +1666,7 @@ class AIExitDecisionEngine:
         # - Liquidity health
         # - Volume profile (buy pressure vs selling)
         # - Social momentum
-        danger_result = self._calculate_danger_index(context, tracking_state)
+        danger_result = self.context_aggregator._calculate_danger_index(context, tracking_state)
         
         # 📊 TELEMETRY: Save danger index to context for learning/monitoring
         context['danger_index'] = danger_result['danger_score']
@@ -1868,7 +1868,7 @@ class AIExitDecisionEngine:
         # 🎯 ADAPTIVE DANGER INDEX - Replaces fixed time/ROI gates!
         # Instead of "12% AND 20 min" fixed thresholds, we evaluate multiple signals
         # The danger index considers: velocity, support breaks, reversals, liquidity, volume, social
-        danger_result = self._calculate_danger_index(context, tracking_state)
+        danger_result = self.context_aggregator._calculate_danger_index(context, tracking_state)
         
         # 📊 TELEMETRY: Save danger index to context for learning/monitoring
         context['danger_index'] = danger_result['danger_score']
