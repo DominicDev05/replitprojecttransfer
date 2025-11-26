@@ -263,6 +263,175 @@ class ChartAnalyzer:
             logger.error(f"Error calculating RSI: {e}")
             return 50.0  # Return neutral on error
     
+    def calculate_support_resistance(self, prices: List[float], current_price: float) -> Dict[str, Any]:
+        """
+        EXPERT: Calculate explicit support and resistance levels from price history
+        
+        Uses pivot point methodology + historical price clusters to identify key levels.
+        These levels are passed to the AI Exit Engine for smarter exit decisions.
+        
+        Args:
+            prices: List of historical prices (oldest to newest)
+            current_price: Current token price
+            
+        Returns:
+            Dictionary with support/resistance levels and proximity analysis
+        """
+        try:
+            if not prices or len(prices) < 3:
+                return {
+                    'support_level': 0,
+                    'resistance_level': 0,
+                    'support_strength': 'unknown',
+                    'resistance_strength': 'unknown',
+                    'distance_to_support_pct': 0,
+                    'distance_to_resistance_pct': 0,
+                    'support_resistance_available': False
+                }
+            
+            result = {}
+            
+            # Calculate basic statistics
+            high = max(prices)
+            low = min(prices)
+            avg_price = np.mean(prices)
+            
+            # === SUPPORT LEVELS ===
+            # Method 1: Recent swing lows (local minima)
+            swing_lows = []
+            for i in range(1, len(prices) - 1):
+                if prices[i] < prices[i-1] and prices[i] < prices[i+1]:
+                    swing_lows.append(prices[i])
+            
+            # Method 2: Fibonacci retracement levels (common support zones)
+            price_range = high - low
+            fib_382 = high - (price_range * 0.382)  # 38.2% retracement
+            fib_500 = high - (price_range * 0.500)  # 50% retracement  
+            fib_618 = high - (price_range * 0.618)  # 61.8% retracement
+            
+            # Identify strongest support (closest level below current price)
+            potential_supports = [low]  # Absolute low is always support
+            if swing_lows:
+                # Filter swing lows below current price
+                valid_swing_lows = [s for s in swing_lows if s < current_price]
+                if valid_swing_lows:
+                    potential_supports.append(max(valid_swing_lows))  # Nearest swing low
+            
+            # Add Fib levels if below current price
+            for fib in [fib_382, fib_500, fib_618]:
+                if fib < current_price and fib > low:
+                    potential_supports.append(fib)
+            
+            # Primary support = closest level below current price
+            supports_below = [s for s in potential_supports if s < current_price]
+            primary_support = max(supports_below) if supports_below else low
+            
+            # Calculate support strength based on how many times price bounced near it
+            support_touches = sum(1 for p in prices if abs(p - primary_support) / primary_support < 0.05)
+            if support_touches >= 3:
+                support_strength = 'strong'
+            elif support_touches >= 2:
+                support_strength = 'moderate'
+            else:
+                support_strength = 'weak'
+            
+            result['support_level'] = primary_support
+            result['support_strength'] = support_strength
+            result['all_support_levels'] = sorted(set(potential_supports), reverse=True)[:3]  # Top 3 support levels
+            
+            # === RESISTANCE LEVELS ===
+            # Method 1: Recent swing highs (local maxima)
+            swing_highs = []
+            for i in range(1, len(prices) - 1):
+                if prices[i] > prices[i-1] and prices[i] > prices[i+1]:
+                    swing_highs.append(prices[i])
+            
+            # Identify strongest resistance (closest level above current price)
+            potential_resistances = [high]  # ATH is always resistance
+            if swing_highs:
+                # Filter swing highs above current price
+                valid_swing_highs = [s for s in swing_highs if s > current_price]
+                if valid_swing_highs:
+                    potential_resistances.append(min(valid_swing_highs))  # Nearest swing high
+            
+            # Primary resistance = closest level above current price
+            resistances_above = [r for r in potential_resistances if r > current_price]
+            primary_resistance = min(resistances_above) if resistances_above else high
+            
+            # Calculate resistance strength
+            resistance_touches = sum(1 for p in prices if abs(p - primary_resistance) / primary_resistance < 0.05)
+            if resistance_touches >= 3:
+                resistance_strength = 'strong'
+            elif resistance_touches >= 2:
+                resistance_strength = 'moderate'
+            else:
+                resistance_strength = 'weak'
+            
+            result['resistance_level'] = primary_resistance
+            result['resistance_strength'] = resistance_strength
+            result['all_resistance_levels'] = sorted(set(potential_resistances))[:3]  # Top 3 resistance levels
+            
+            # === PROXIMITY ANALYSIS ===
+            # How close is current price to support/resistance?
+            if primary_support > 0:
+                distance_to_support = ((current_price - primary_support) / current_price) * 100
+                result['distance_to_support_pct'] = round(distance_to_support, 2)
+                
+                # Classify proximity
+                if distance_to_support < 3:
+                    result['support_proximity'] = 'at_support'
+                elif distance_to_support < 10:
+                    result['support_proximity'] = 'near_support'
+                else:
+                    result['support_proximity'] = 'far_from_support'
+            else:
+                result['distance_to_support_pct'] = 0
+                result['support_proximity'] = 'unknown'
+            
+            if primary_resistance > 0 and current_price > 0:
+                distance_to_resistance = ((primary_resistance - current_price) / current_price) * 100
+                result['distance_to_resistance_pct'] = round(distance_to_resistance, 2)
+                
+                # Classify proximity
+                if distance_to_resistance < 3:
+                    result['resistance_proximity'] = 'at_resistance'
+                elif distance_to_resistance < 10:
+                    result['resistance_proximity'] = 'near_resistance'
+                else:
+                    result['resistance_proximity'] = 'far_from_resistance'
+            else:
+                result['distance_to_resistance_pct'] = 0
+                result['resistance_proximity'] = 'unknown'
+            
+            # === FIBONACCI LEVELS ===
+            result['fib_levels'] = {
+                'fib_382': round(fib_382, 8),
+                'fib_500': round(fib_500, 8),
+                'fib_618': round(fib_618, 8)
+            }
+            
+            result['support_resistance_available'] = True
+            
+            logger.info(f"📊 S/R Analysis: Support=${primary_support:.8f} ({support_strength}), "
+                       f"Resistance=${primary_resistance:.8f} ({resistance_strength})")
+            logger.info(f"   Distance to support: {result['distance_to_support_pct']:.1f}% ({result['support_proximity']})")
+            logger.info(f"   Distance to resistance: {result['distance_to_resistance_pct']:.1f}% ({result['resistance_proximity']})")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error calculating support/resistance: {e}")
+            return {
+                'support_level': 0,
+                'resistance_level': 0,
+                'support_strength': 'unknown',
+                'resistance_strength': 'unknown',
+                'distance_to_support_pct': 0,
+                'distance_to_resistance_pct': 0,
+                'support_resistance_available': False,
+                'error': str(e)
+            }
+    
     def _analyze_entry_timing(self, indicators: Dict[str, Any], prices: List[float], current_price: float) -> Dict[str, Any]:
         """
         EXPERT: Analyze if this is a good entry point or if token is overextended (post-pump)
@@ -534,6 +703,22 @@ class ChartAnalyzer:
             # Calculate final score
             trend_score = self.calculate_trend_score(trend_direction, lifecycle_stage, indicators)
             
+            # 🔥 NEW: Calculate explicit support/resistance levels (Nov 26, 2025)
+            # Extract prices from history for S/R calculation
+            prices = []
+            current_price = 0
+            for point in price_history:
+                if 'price' in point:
+                    prices.append(point['price'])
+                if 'current_price' in point and point['current_price'] > 0:
+                    current_price = point['current_price']
+            
+            if not current_price and prices:
+                current_price = prices[-1] if prices else 0
+            
+            # Calculate support/resistance
+            sr_analysis = self.calculate_support_resistance(prices, current_price)
+            
             analysis_result = {
                 'trend_direction': trend_direction,
                 'lifecycle_stage': lifecycle_stage,
@@ -543,10 +728,24 @@ class ChartAnalyzer:
                 'peak_distance_pct': indicators.get('peak_distance_pct', 0),
                 'h1_change': indicators.get('change_h1', 0),
                 'h4_change': indicators.get('change_h4', 0),
-                'h24_change': indicators.get('change_h24', 0)
+                'h24_change': indicators.get('change_h24', 0),
+                # 🔥 NEW: Explicit support/resistance data for AI Exit Engine
+                'support_level': sr_analysis.get('support_level', 0),
+                'resistance_level': sr_analysis.get('resistance_level', 0),
+                'support_strength': sr_analysis.get('support_strength', 'unknown'),
+                'resistance_strength': sr_analysis.get('resistance_strength', 'unknown'),
+                'support_proximity': sr_analysis.get('support_proximity', 'unknown'),
+                'resistance_proximity': sr_analysis.get('resistance_proximity', 'unknown'),
+                'distance_to_support_pct': sr_analysis.get('distance_to_support_pct', 0),
+                'distance_to_resistance_pct': sr_analysis.get('distance_to_resistance_pct', 0),
+                'all_support_levels': sr_analysis.get('all_support_levels', []),
+                'all_resistance_levels': sr_analysis.get('all_resistance_levels', []),
+                'fib_levels': sr_analysis.get('fib_levels', {}),
+                'support_resistance_available': sr_analysis.get('support_resistance_available', False)
             }
             
             logger.info(f"✅ Chart analysis complete: {trend_direction} trend, {lifecycle_stage} stage, score={trend_score}")
+            logger.info(f"   S/R: Support={sr_analysis.get('support_proximity', 'unknown')}, Resistance={sr_analysis.get('resistance_proximity', 'unknown')}")
             return analysis_result
             
         except Exception as e:

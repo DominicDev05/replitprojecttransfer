@@ -75,6 +75,32 @@ TPScheduler now operates with a fundamentally different philosophy:
 - Reason strings updated to reflect "AI approved" rather than "chart bearish"
 - Support break detection helper used for logging/learning only
 
+### Support/Resistance Enhancement (Nov 26, 2025)
+**Problem**: AI was "blind" to key chart levels - couldn't see explicit support/resistance.
+
+**Solution - Explicit S/R Calculation**:
+ChartAnalyzer now calculates explicit support/resistance levels using:
+- **Swing Lows/Highs**: Local minima/maxima in price history
+- **Fibonacci Levels**: 38.2%, 50%, 61.8% retracement levels
+- **Proximity Analysis**: at_support, near_support, far_from_support
+- **Strength Classification**: strong (3+ touches), moderate (2 touches), weak (1 touch)
+
+**Data Flow**:
+1. `chart_analyzer.py` → `calculate_support_resistance()` → outputs S/R fields
+2. `token_monitoring_manager.py` → merges S/R to token_data top level
+3. `ai_exit_decision_engine.py` → context includes all S/R fields
+4. `_calculate_danger_index()` → SIGNAL 2 now uses explicit support break detection
+
+**Danger Index Enhanced**:
+- If `current_price < support_level` → support break detected
+- Danger scores: strong support break = 0.8, moderate = 0.6, weak = 0.4
+- Falls back to ATH dump analysis if no S/R data available
+
+**New Log Keywords**: 
+- `📊 S/R Analysis:` - ChartAnalyzer calculating levels
+- `⚠️ SUPPORT BREAK DETECTED:` - Price broke below support
+- `📊 Support/Resistance:` - Danger Index using S/R data
+
 ## External Dependencies
 
 ### Primary APIs

@@ -822,7 +822,25 @@ class TokenMonitor:
                     # Attach both chart analysis and price history for AI exit pattern analysis
                     token_data['chart_result'] = chart_result
                     token_data['price_history'] = price_history
+                    
+                    # 🔥 NEW: Merge S/R fields to top level for AI Exit Engine (Nov 26, 2025)
+                    # The AI context aggregator expects these at token_data level, not nested
+                    token_data['support_level'] = chart_result.get('support_level', 0)
+                    token_data['resistance_level'] = chart_result.get('resistance_level', 0)
+                    token_data['support_strength'] = chart_result.get('support_strength', 'unknown')
+                    token_data['resistance_strength'] = chart_result.get('resistance_strength', 'unknown')
+                    token_data['support_proximity'] = chart_result.get('support_proximity', 'unknown')
+                    token_data['resistance_proximity'] = chart_result.get('resistance_proximity', 'unknown')
+                    token_data['distance_to_support_pct'] = chart_result.get('distance_to_support_pct', 0)
+                    token_data['distance_to_resistance_pct'] = chart_result.get('distance_to_resistance_pct', 0)
+                    token_data['all_support_levels'] = chart_result.get('all_support_levels', [])
+                    token_data['all_resistance_levels'] = chart_result.get('all_resistance_levels', [])
+                    token_data['fib_levels'] = chart_result.get('fib_levels', {})
+                    token_data['support_resistance_available'] = chart_result.get('support_resistance_available', False)
+                    
                     logger.info(f"📊 [EXIT CHART DATA] Attached chart analysis + {len(price_history)} candles for {self.state.symbol}")
+                    if chart_result.get('support_resistance_available'):
+                        logger.info(f"   📊 S/R: Support={chart_result.get('support_proximity', 'unknown')}, Resistance={chart_result.get('resistance_proximity', 'unknown')}")
                 else:
                     logger.warning(f"⚠️ [EXIT CHART DATA] No chart data available for {self.state.symbol}")
             except Exception as chart_error:

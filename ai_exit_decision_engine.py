@@ -130,7 +130,22 @@ class TechnicalContextAggregator:
                 
                 # Position context
                 'profit_velocity': self._calculate_profit_velocity(tracking_state),
-                'time_decay_factor': self._calculate_time_decay(time_in_trade)
+                'time_decay_factor': self._calculate_time_decay(time_in_trade),
+                
+                # 🔥 NEW: Explicit Support/Resistance from ChartAnalyzer (Nov 26, 2025)
+                # These feed into Danger Index and exit decisions for smarter exits
+                'support_level': token_data.get('support_level', 0),
+                'resistance_level': token_data.get('resistance_level', 0),
+                'support_strength': token_data.get('support_strength', 'unknown'),
+                'resistance_strength': token_data.get('resistance_strength', 'unknown'),
+                'support_proximity': token_data.get('support_proximity', 'unknown'),
+                'chart_resistance_proximity': token_data.get('resistance_proximity', 'unknown'),  # From chart (vs ROI-based)
+                'distance_to_support_pct': token_data.get('distance_to_support_pct', 0),
+                'distance_to_resistance_pct': token_data.get('distance_to_resistance_pct', 0),
+                'all_support_levels': token_data.get('all_support_levels', []),
+                'all_resistance_levels': token_data.get('all_resistance_levels', []),
+                'fib_levels': token_data.get('fib_levels', {}),
+                'support_resistance_available': token_data.get('support_resistance_available', False)
             }
             
             return context
@@ -267,14 +282,50 @@ class TechnicalContextAggregator:
             total_score += velocity_danger * 0.25  # 25% weight
             
             # ============================================================
-            # SIGNAL 2: SUPPORT BREAK / ATH DUMP SEVERITY
+            # SIGNAL 2: SUPPORT BREAK / ATH DUMP SEVERITY (Enhanced Nov 26, 2025)
             # ============================================================
+            # Now uses EXPLICIT support levels from ChartAnalyzer!
             # CRITICAL: Use _safe_float for type-safe numeric conversions
             dump_from_ath_pct = self._safe_float(context.get('dump_from_ath_pct'), 0)
             time_since_ath = self._safe_float(context.get('time_since_ath_minutes'), 999)
             
+            # 🔥 NEW: Check explicit support level break from ChartAnalyzer
+            support_proximity = context.get('support_proximity', 'unknown')
+            distance_to_support = self._safe_float(context.get('distance_to_support_pct'), 100)
+            support_strength = context.get('support_strength', 'unknown')
+            support_level = self._safe_float(context.get('support_level'), 0)
+            current_price = self._safe_float(context.get('current_price'), 0)
+            
+            # Detect support break: price below support level
+            support_broken = False
+            if support_level > 0 and current_price > 0 and current_price < support_level:
+                support_broken = True
+                break_percent = ((support_level - current_price) / support_level) * 100
+                logger.warning(f"⚠️ SUPPORT BREAK DETECTED: Price ${current_price:.8f} below support ${support_level:.8f} ({break_percent:.1f}% below)")
+            
             support_danger = 0.0
-            if dump_from_ath_pct > 60:
+            
+            # HIGHEST PRIORITY: Explicit support break
+            if support_broken:
+                if support_strength == 'strong':
+                    support_danger = 0.8  # Broke strong support = very bad
+                elif support_strength == 'moderate':
+                    support_danger = 0.6  # Broke moderate support
+                else:
+                    support_danger = 0.4  # Broke weak support
+                logger.info(f"📊 Support break danger: {support_danger:.2f} (strength={support_strength})")
+            
+            # AT SUPPORT: High alert - about to break?
+            elif support_proximity == 'at_support':
+                support_danger = 0.3  # At support, watching for break
+                logger.info(f"📊 At support level - high alert")
+            
+            # NEAR SUPPORT: Moderate alert
+            elif support_proximity == 'near_support':
+                support_danger = 0.15  # Near support, be cautious
+            
+            # ATH DUMP (fallback when no explicit support data)
+            elif dump_from_ath_pct > 60:
                 support_danger = 1.0  # Critical - likely rug
             elif dump_from_ath_pct > 40 and time_since_ath < 15:
                 support_danger = 0.7  # Fast crash through support
@@ -286,6 +337,8 @@ class TechnicalContextAggregator:
                 support_danger = 0.0  # Within normal range
             
             components['support_danger'] = support_danger
+            components['support_broken'] = support_broken
+            components['support_proximity'] = support_proximity
             total_score += support_danger * 0.20  # 20% weight
             
             # ============================================================
@@ -476,8 +529,10 @@ class TechnicalContextAggregator:
                 logger.error(f"🚨 DANGER INDEX: {danger_score:.2f} ({danger_level}) - FORCE EXIT: {force_reason}")
             else:
                 logger.info(f"🎯 DANGER INDEX: {danger_score:.2f} ({danger_level}) - Allow Exit: {allow_exit}")
-            logger.info(f"   📊 Components: velocity={velocity_danger:.2f}, support={support_danger:.2f}, reversal={reversal_danger:.2f}")
+            logger.info(f"   📊 Components: velocity={velocity_danger:.2f}, support={support_danger:.2f} (broken={support_broken}), reversal={reversal_danger:.2f}")
             logger.info(f"   📊 Components: liquidity={liquidity_danger:.2f}, volume={volume_danger:.2f}, social={social_danger:.2f}, risk={risk_danger:.2f}")
+            if support_level > 0:
+                logger.info(f"   📊 Support/Resistance: support=${support_level:.8f} ({support_strength}), proximity={support_proximity}")
             
             return {
                 'danger_score': danger_score,
