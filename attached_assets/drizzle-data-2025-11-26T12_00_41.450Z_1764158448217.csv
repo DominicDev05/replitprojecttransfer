@@ -1,0 +1,4 @@
+"danger_level","avg_velocity","avg_support","avg_reversal","avg_liquidity","avg_volume","count"
+"CRITICAL","1.00","0.23","0.20","0.00","0.60","2"
+"LOW","0.10","0.02","0.02","0.00","0.20","10"
+"MODERATE","0.90","0.20","0.20","0.00","0.60","1"

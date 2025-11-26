@@ -1,0 +1,92 @@
+2025-11-26 12:11:15.40
+c480aea0
+User
+2025-11-26 11:11:15,406 - ai_exit_decision_engine - INFO - 📊 Components: liquidity=0.00, volume=0.10, social=0.00, risk=0.00
+2025-11-26 12:12:18.64
+c480aea0
+User
+2025-11-26 11:12:18,646 - exit_score_composer - INFO - Components:
+2025-11-26 12:15:34.18
+c480aea0
+User
+2025-11-26 11:15:34,181 - exit_score_composer - INFO - Components:
+2025-11-26 12:15:34.41
+c480aea0
+User
+2025-11-26 11:15:34,418 - ai_exit_decision_engine - INFO - 📊 Components: velocity=0.00, support=0.00 (broken=False), reversal=0.00
+2025-11-26 12:16:38.75
+c480aea0
+User
+2025-11-26 11:16:38,752 - exit_score_composer - INFO - Components:
+2025-11-26 12:17:44.45
+c480aea0
+User
+2025-11-26 11:17:44,452 - exit_score_composer - INFO - Components:
+2025-11-26 12:18:50.04
+c480aea0
+User
+2025-11-26 11:18:50,042 - exit_score_composer - INFO - Components:
+2025-11-26 12:18:50.28
+c480aea0
+User
+2025-11-26 11:18:50,283 - ai_exit_decision_engine - INFO - 📊 Components: velocity=0.45, support=0.00 (broken=False), reversal=0.00
+2025-11-26 12:18:50.28
+c480aea0
+User
+2025-11-26 11:18:50,283 - ai_exit_decision_engine - INFO - 📊 Components: liquidity=0.00, volume=0.60, social=0.00, risk=0.00
+2025-11-26 12:18:50.51
+c480aea0
+User
+2025-11-26 11:18:50,519 - ai_exit_decision_engine - INFO - 📊 Components: liquidity=0.00, volume=0.60, social=0.00, risk=0.00
+2025-11-26 12:18:50.51
+c480aea0
+User
+2025-11-26 11:18:50,519 - ai_exit_decision_engine - INFO - 📊 Components: velocity=0.45, support=0.00 (broken=False), reversal=0.00
+2025-11-26 12:19:56.51
+c480aea0
+User
+2025-11-26 11:19:56,514 - exit_score_composer - INFO - Components:
+2025-11-26 12:21:10.35
+c480aea0
+User
+2025-11-26 11:21:10,350 - exit_score_composer - INFO - Components:
+2025-11-26 12:21:10.62
+c480aea0
+User
+2025-11-26 11:21:10,629 - ai_exit_decision_engine - INFO - 📊 Components: velocity=0.35, support=0.20 (broken=False), reversal=0.20
+2025-11-26 12:21:10.63
+c480aea0
+User
+2025-11-26 11:21:10,629 - ai_exit_decision_engine - INFO - 📊 Components: liquidity=0.00, volume=0.60, social=0.00, risk=0.40
+2025-11-26 12:21:10.94
+c480aea0
+User
+2025-11-26 11:21:10,943 - ai_exit_decision_engine - INFO - 📊 Components: velocity=0.35, support=0.20 (broken=False), reversal=0.20
+2025-11-26 12:21:10.94
+c480aea0
+User
+2025-11-26 11:21:10,943 - ai_exit_decision_engine - INFO - 📊 Components: liquidity=0.00, volume=0.60, social=0.00, risk=0.40
+2025-11-26 12:22:20.92
+c480aea0
+User
+2025-11-26 11:22:20,920 - exit_score_composer - INFO - Components:
+2025-11-26 12:22:21.23
+c480aea0
+User
+2025-11-26 11:22:21,233 - ai_exit_decision_engine - INFO - 📊 Components: liquidity=0.00, volume=0.60, social=0.00, risk=0.40
+2025-11-26 12:22:21.23
+c480aea0
+User
+2025-11-26 11:22:21,233 - ai_exit_decision_engine - INFO - 📊 Components: velocity=1.00, support=0.15 (broken=False), reversal=0.20
+2025-11-26 12:23:34.37
+c480aea0
+User
+2025-11-26 11:23:34,374 - exit_score_composer - INFO - Components:
+2025-11-26 12:23:35.14
+c480aea0
+User
+2025-11-26 11:23:35,141 - ai_exit_decision_engine - INFO - 📊 Components: velocity=1.00, support=0.30 (broken=False), reversal=0.20
+2025-11-26 12:23:35.14
+c480aea0
+User
+2025-11-26 11:23:35,141 - ai_exit_decision_engine - INFO - 📊 Components: liquidity=0.00, volume=0.60, social=0.00, risk=0.40
