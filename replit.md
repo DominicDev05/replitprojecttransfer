@@ -54,6 +54,27 @@ Replaces fixed time/ROI gates with multi-signal evaluation:
 - SELL Threshold: Only converts to 100% SELL when ROI < -15%
 - Hold Score Clamp: Minimum 0.50 for first 15 min when ROI > -10%
 
+### TPScheduler Philosophy Change (Nov 26, 2025)
+**Root cause identified**: DeepSwap missed 100% gain because TPScheduler blocked TP on bullish chart, Voxense/Pepe held through support breaks.
+
+**Problem**: TPScheduler was BLOCKING AI Exit Engine decisions by requiring additional chart signals (bearish, increased bearishness, etc.) before allowing TPs.
+
+**Solution - Trust AI Decisions**:
+TPScheduler now operates with a fundamentally different philosophy:
+- **Before**: TPScheduler checked chart conditions → blocked AI if chart wasn't bearish enough
+- **After**: TPScheduler validates prerequisites only → ALWAYS approves AI decisions
+
+**How it works now**:
+1. AI Exit Engine (with Danger Index) makes the exit decision
+2. TPScheduler only checks prerequisites: in_profit (for TP1), correct TP stage
+3. If prerequisites pass, TP ALWAYS fires - TPScheduler does NOT second-guess AI
+4. Context (support breaks, bearishness, ROI) tracked for LEARNING, not blocking
+
+**Files changed**:
+- `tp_scheduler.py`: `should_fire_tp1`, `should_fire_tp2`, `should_fire_tp3` now always return True after prerequisites
+- Reason strings updated to reflect "AI approved" rather than "chart bearish"
+- Support break detection helper used for logging/learning only
+
 ## External Dependencies
 
 ### Primary APIs
