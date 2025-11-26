@@ -2952,6 +2952,34 @@ class AIExitDecisionEngine:
                 'entry_price': getattr(tracking_state, 'entry_price', 0),
                 'market_cap': token_data.get('current_market_cap', 0),
                 'liquidity': token_data.get('liquidity', 0),
+                
+                # 🔥 NEW: Danger Index data (Nov 26, 2025) - CRITICAL for AI learning!
+                'danger_index': context.get('danger_index', 0),
+                'danger_level': context.get('danger_level', 'unknown'),
+                
+                # Danger Index component scores (for learning which signals matter)
+                'velocity_danger': context.get('danger_components', {}).get('velocity_danger', 0),
+                'support_danger': context.get('danger_components', {}).get('support_danger', 0),
+                'reversal_danger': context.get('danger_components', {}).get('reversal_danger', 0),
+                'liquidity_danger': context.get('danger_components', {}).get('liquidity_danger', 0),
+                'volume_danger': context.get('danger_components', {}).get('volume_danger', 0),
+                'social_danger': context.get('danger_components', {}).get('social_danger', 0),
+                'risk_danger': context.get('danger_components', {}).get('risk_danger', 0),
+                
+                # 🔥 NEW: Support/Resistance data (explicit chart levels)
+                'support_level': context.get('support_level', 0),
+                'resistance_level': context.get('resistance_level', 0),
+                'support_strength': context.get('support_strength', 'unknown'),
+                'support_proximity': context.get('support_proximity', 'unknown'),
+                'support_break_detected': context.get('support_break_detected', False),
+                
+                # 🔥 NEW: Extended velocity/acceleration
+                'roi_velocity_15min': context.get('roi_velocity_15min', 0),
+                'roi_acceleration': context.get('roi_acceleration', 0),
+                
+                # 🔥 NEW: ATH tracking
+                'dump_from_ath_pct': context.get('dump_from_ath_pct', 0),
+                'time_since_ath_minutes': context.get('time_since_ath_minutes', 0),
             }
             
             logger.info(f"[DB] 📦 Decision data prepared - calling save function")

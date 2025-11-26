@@ -1076,6 +1076,35 @@ class AIExitDecisions(db.Model):
     market_cap = db.Column(db.Float)
     liquidity = db.Column(db.Float)
     
+    # 🔥 NEW: Danger Index columns (Nov 26, 2025)
+    # These are CRITICAL for AI learning - was previously calculated but never saved!
+    danger_index = db.Column(db.Float)  # Overall danger score 0-1
+    danger_level = db.Column(db.String(20))  # LOW, MODERATE, HIGH, CRITICAL
+    
+    # Danger Index component scores (for learning which signals matter most)
+    velocity_danger = db.Column(db.Float)  # 25% weight - recent price velocity
+    support_danger = db.Column(db.Float)  # 20% weight - support break severity
+    reversal_danger = db.Column(db.Float)  # 20% weight - multi-timeframe reversal
+    liquidity_danger = db.Column(db.Float)  # 15% weight - liquidity drop
+    volume_danger = db.Column(db.Float)  # 10% weight - low volume during decline
+    social_danger = db.Column(db.Float)  # 5% weight - social momentum drop
+    risk_danger = db.Column(db.Float)  # 5% weight - overall reversal risk
+    
+    # 🔥 NEW: Support/Resistance columns (explicit chart levels for AI)
+    support_level = db.Column(db.Float)  # Explicit support price
+    resistance_level = db.Column(db.Float)  # Explicit resistance price
+    support_strength = db.Column(db.String(20))  # strong, moderate, weak
+    support_proximity = db.Column(db.String(30))  # at_support, near_support, far_from_support
+    support_break_detected = db.Column(db.Boolean, default=False)  # Was support broken?
+    
+    # 🔥 NEW: Extended velocity/acceleration (for pattern learning)
+    roi_velocity_15min = db.Column(db.Float)  # Longer-term velocity
+    roi_acceleration = db.Column(db.Float)  # Rate of change of velocity
+    
+    # 🔥 NEW: ATH tracking columns
+    dump_from_ath_pct = db.Column(db.Float)  # How far down from all-time high
+    time_since_ath_minutes = db.Column(db.Float)  # Minutes since ATH was reached
+    
     # Decision metadata
     decision_timestamp = db.Column(db.DateTime, default=datetime.utcnow, index=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
@@ -1086,6 +1115,9 @@ class AIExitDecisions(db.Model):
         Index('idx_ai_exit_decision_threshold', 'threshold_met'),
         Index('idx_ai_exit_decision_roi', 'current_roi'),
         Index('idx_ai_exit_decision_confidence', 'confidence'),
+        Index('idx_ai_exit_decision_danger', 'danger_index'),
+        Index('idx_ai_exit_decision_danger_level', 'danger_level'),
+        Index('idx_ai_exit_decision_support_break', 'support_break_detected'),
     )
 
 class TokenMonitoringEvents(db.Model):

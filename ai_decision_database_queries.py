@@ -92,6 +92,34 @@ def _execute_save(db, AIExitDecisions, decision_data: Dict[str, Any]) -> bool:
             market_cap=decision_data.get('market_cap', 0),
             liquidity=decision_data.get('liquidity', 0),
             
+            # 🔥 NEW: Danger Index data (Nov 26, 2025)
+            danger_index=decision_data.get('danger_index'),
+            danger_level=decision_data.get('danger_level', 'unknown'),
+            
+            # Danger Index component scores
+            velocity_danger=decision_data.get('velocity_danger'),
+            support_danger=decision_data.get('support_danger'),
+            reversal_danger=decision_data.get('reversal_danger'),
+            liquidity_danger=decision_data.get('liquidity_danger'),
+            volume_danger=decision_data.get('volume_danger'),
+            social_danger=decision_data.get('social_danger'),
+            risk_danger=decision_data.get('risk_danger'),
+            
+            # 🔥 NEW: Support/Resistance data
+            support_level=decision_data.get('support_level'),
+            resistance_level=decision_data.get('resistance_level'),
+            support_strength=decision_data.get('support_strength', 'unknown'),
+            support_proximity=decision_data.get('support_proximity', 'unknown'),
+            support_break_detected=decision_data.get('support_break_detected', False),
+            
+            # 🔥 NEW: Extended velocity/acceleration
+            roi_velocity_15min=decision_data.get('roi_velocity_15min'),
+            roi_acceleration=decision_data.get('roi_acceleration'),
+            
+            # 🔥 NEW: ATH tracking
+            dump_from_ath_pct=decision_data.get('dump_from_ath_pct'),
+            time_since_ath_minutes=decision_data.get('time_since_ath_minutes'),
+            
             # Decision metadata
             decision_timestamp=datetime.utcnow(),
             created_at=datetime.utcnow()
