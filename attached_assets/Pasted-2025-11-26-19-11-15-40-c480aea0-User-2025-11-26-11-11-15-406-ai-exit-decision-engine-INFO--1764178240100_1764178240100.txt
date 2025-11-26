@@ -1,0 +1,97 @@
+2025-11-26 19:11:15.40
+c480aea0
+User
+2025-11-26 11:11:15,406 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.01 (LOW) - Allow Exit: False
+
+2025-11-26 19:18:50.28
+c480aea0
+User
+2025-11-26 11:18:50,283 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.17 (LOW) - Allow Exit: False
+2025-11-26 19:18:50.51
+c480aea0
+User
+2025-11-26 11:18:50,519 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.17 (LOW) - Allow Exit: False
+2025-11-26 19:21:10.62
+c480aea0
+User
+2025-11-26 11:21:10,629 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.25 (LOW) - Allow Exit: False
+2025-11-26 19:21:10.94
+c480aea0
+User
+2025-11-26 11:21:10,943 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.25 (LOW) - Allow Exit: False
+2025-11-26 19:22:21.23
+c480aea0
+User
+2025-11-26 11:22:21,233 - ai_exit_decision_engine - ERROR - 🚨 DANGER INDEX: 0.70 (CRITICAL) - FORCE EXIT: PRICE CRASHING
+2025-11-26 19:22:21.23
+c480aea0
+User
+2025-11-26 11:22:21,234 - ai_exit_decision_engine - INFO - ⚠️ DANGER INDEX: Exit allowed - danger=0.70 (CRITICAL)
+2025-11-26 19:23:35.14
+c480aea0
+User
+2025-11-26 11:23:35,141 - ai_exit_decision_engine - ERROR - 🚨 DANGER INDEX: 0.70 (CRITICAL) - FORCE EXIT: PRICE CRASHING
+2025-11-26 22:46:29.69
+3b83ee0a
+User
+2025-11-26 14:46:29,698 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.01 (LOW) - Allow Exit: False
+2025-11-26 22:46:29.94
+3b83ee0a
+User
+2025-11-26 14:46:29,943 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.01 (LOW) - Allow Exit: False
+2025-11-26 22:50:44.84
+3b83ee0a
+User
+2025-11-26 14:50:44,847 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.01 (LOW) - Allow Exit: False
+2025-11-26 22:50:45.08
+3b83ee0a
+User
+2025-11-26 14:50:45,089 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.01 (LOW) - Allow Exit: False
+2025-11-26 22:53:05.29
+3b83ee0a
+User
+2025-11-26 14:53:05,289 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.14 (LOW) - Allow Exit: False
+2025-11-26 22:53:05.53
+3b83ee0a
+User
+2025-11-26 14:53:05,532 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.14 (LOW) - Allow Exit: False
+2025-11-26 22:57:45.16
+3b83ee0a
+User
+2025-11-26 14:57:45,163 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.01 (LOW) - Allow Exit: False
+2025-11-26 22:57:45.48
+3b83ee0a
+User
+2025-11-26 14:57:45,484 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.01 (LOW) - Allow Exit: False
+2025-11-26 22:58:49.54
+3b83ee0a
+User
+2025-11-26 14:58:49,545 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.01 (LOW) - Allow Exit: False
+2025-11-26 23:00:59.67
+3b83ee0a
+User
+2025-11-26 15:00:59,677 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.17 (LOW) - Allow Exit: False
+2025-11-26 23:00:59.99
+3b83ee0a
+User
+2025-11-26 15:00:59,998 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.17 (LOW) - Allow Exit: False
+2025-11-26 23:02:34.81
+3b83ee0a
+User
+2025-11-26 15:02:34,813 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.21 (LOW) - Allow Exit: False
+2025-11-26 23:02:35.05
+3b83ee0a
+User
+2025-11-26 15:02:35,055 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.21 (LOW) - Allow Exit: False
+2025-11-26 23:04:44.65
+3b83ee0a
+User
+2025-11-26 15:04:44,651 - ai_exit_decision_engine - INFO - ⚠️ DANGER INDEX: Exit allowed - danger=0.50 (MODERATE)
+2025-11-26 23:04:44.65
+3b83ee0a
+User
+2025-11-26 15:04:44,651 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.50 (MODERATE) - Allow Exit: True
+2025-11-26 23:04:45.06
+3b83ee0a
+User
+2025-11-26 15:04:45,069 - ai_exit_decision_engine - INFO - 🎯 DANGER INDEX: 0.50 (MODERATE) - Allow Exit: True
