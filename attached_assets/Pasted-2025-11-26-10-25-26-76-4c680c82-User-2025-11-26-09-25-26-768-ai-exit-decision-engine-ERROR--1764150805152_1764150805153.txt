@@ -1,0 +1,96 @@
+2025-11-26 10:25:26.76
+4c680c82
+User
+2025-11-26 09:25:26,768 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:25:51.51
+4c680c82
+User
+2025-11-26 09:25:51,510 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:26:31.37
+4c680c82
+User
+2025-11-26 09:26:31,369 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:26:56.57
+4c680c82
+User
+2025-11-26 09:26:56,573 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:28:01.64
+4c680c82
+User
+2025-11-26 09:28:01,647 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:29:41.33
+4c680c82
+User
+2025-11-26 09:29:41,330 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:30:12.51
+4c680c82
+User
+2025-11-26 09:30:12,516 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:30:45.88
+4c680c82
+User
+2025-11-26 09:30:45,884 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:33:55.84
+4c680c82
+User
+2025-11-26 09:33:55,843 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:34:35.88
+4c680c82
+User
+2025-11-26 09:34:35,881 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:35:41.26
+4c680c82
+User
+2025-11-26 09:35:41,265 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:36:46.61
+4c680c82
+User
+2025-11-26 09:36:46,618 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:37:05.66
+4c680c82
+User
+2025-11-26 09:37:05,663 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:37:52.04
+4c680c82
+User
+2025-11-26 09:37:52,046 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:40:16.99
+4c680c82
+User
+2025-11-26 09:40:16,999 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:44:31.27
+4c680c82
+User
+2025-11-26 09:44:31,272 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:45:36.24
+4c680c82
+User
+2025-11-26 09:45:36,247 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:46:41.23
+4c680c82
+User
+2025-11-26 09:46:41,232 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:47:21.59
+4c680c82
+User
+2025-11-26 09:47:21,589 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 9B8Ux6Px REJECTED - top_holder_exceeds_threshold_helius (0.00s)
+2025-11-26 10:47:41.46
+4c680c82
+User
+2025-11-26 09:47:41,465 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:47:46.22
+4c680c82
+User
+2025-11-26 09:47:46,226 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:48:46.51
+4c680c82
+User
+2025-11-26 09:48:46,514 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:48:51.22
+4c680c82
+User
+2025-11-26 09:48:51,222 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'
+2025-11-26 10:49:56.41
+4c680c82
+User
+2025-11-26 09:49:56,415 - ai_exit_decision_engine - ERROR - Error making exit decision: 'AIExitDecisionEngine' object has no attribute '_calculate_danger_index'

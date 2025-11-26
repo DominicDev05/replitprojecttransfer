@@ -1,0 +1,24 @@
+2025-11-24 22:37:22.82
+402f0904
+User
+2025-11-24 21:37:22,826 - unified_sender - INFO - Purpose: Learning & pattern database building
+2025-11-25 02:57:46.09
+0c4a3389
+User
+{"timestamp": "2025-11-25T01:57:46.097892", "event": "TELEGRAM_SEND", "token_address": "J42RjYeaLX7t7GJx6wpsVWisJ3xu2a7rRNMrRH45pump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Patrick Star ($PATRICK)\n📐 J42RjYeaLX7t7GJx6wpsVWisJ3xu2a7rRNMrRH45pump\n\n💎 Market Cap: $103K\n🕙 Created: 20 hours ago\n📈 5min Vol: $7K\n💧 Liqu", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 2090, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1764035866, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Patrick Star ($PATRICK)\n📐 J42RjYeaLX7t7GJx6wpsVWisJ3xu2a7rRNMrRH45pump\n\n💎 Market Cap: $103K\n🕙 Created: 20 hours ago\n📈 5min Vol: $7K\n💧 Liquidity: $32K\n\n🧠 AI Analysis: High AI confidence (68.0%) but conviction score 6/15 below 9-point quality threshold. Collecting data to improve conviction model.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 68%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 77, "length": 8, "type": "cashtag"}]}}}
+2025-11-25 05:27:41.28
+0c4a3389
+User
+2025-11-25 04:27:41,281 - unified_sender - INFO - Purpose: Learning & pattern database building
+2025-11-26 05:14:03.07
+4c680c82
+User
+2025-11-26 04:14:03,075 - __main__ - INFO - Reasoning: Moderate AI confidence (55.0%) with limited historical data. Collecting performance data to improve AI accuracy and build pattern database....
+2025-11-26 05:14:04.97
+4c680c82
+User
+2025-11-26 04:14:04,972 - unified_sender - INFO - Purpose: Learning & pattern database building
+2025-11-26 05:14:05.89
+4c680c82
+User
+{"timestamp": "2025-11-26T04:14:05.892654", "event": "TELEGRAM_SEND", "token_address": "EQRGXS9UNd3N4nAjkvV7CoZN6SRip94FNPmx9C69pump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 DEXTER ($DEXTER)\n📐 EQRGXS9UNd3N4nAjkvV7CoZN6SRip94FNPmx9C69pump\n\n💎 Market Cap: $399K\n🕙 Created: 1 hour ago\n📈 5min Vol: $28K\n💧 Liquidity: $", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 2109, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1764130445, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 DEXTER ($DEXTER)\n📐 EQRGXS9UNd3N4nAjkvV7CoZN6SRip94FNPmx9C69pump\n\n💎 Market Cap: $399K\n🕙 Created: 1 hour ago\n📈 5min Vol: $28K\n💧 Liquidity: $62K\n\n🧠 AI Analysis: Moderate AI confidence (55.0%) with limited historical data. Collecting performance data to improve AI accuracy and build pattern database.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 55%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 71, "length": 7, "type": "cashtag"}]}}}

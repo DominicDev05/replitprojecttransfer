@@ -1,0 +1,92 @@
+2025-11-26 03:48:58.88
+4c680c82
+User
+2025-11-26 02:48:58,881 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 03:52:05.88
+4c680c82
+User
+2025-11-26 02:52:05,882 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 03:52:06.43
+4c680c82
+User
+2025-11-26 02:52:06,435 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 03:58:26.29
+4c680c82
+User
+2025-11-26 02:58:26,292 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 04:26:32.47
+4c680c82
+User
+2025-11-26 03:26:32,479 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 04:36:10.64
+4c680c82
+User
+2025-11-26 03:36:10,649 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Wojak2: Security verification failed - Risk score: 10, Factors:
+2025-11-26 04:39:20.98
+4c680c82
+User
+2025-11-26 03:39:20,987 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Wojak2: Security verification failed - Risk score: 10, Factors:
+2025-11-26 04:57:55.66
+4c680c82
+User
+2025-11-26 03:57:55,664 - __main__ - WARNING - ❌ Market validation FAILED for Nvidia Official Meme: No Solana trading pairs found
+2025-11-26 05:07:20.79
+4c680c82
+User
+2025-11-26 04:07:20,791 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 05:13:42.92
+4c680c82
+User
+return _create_minimal_pattern(f'FETCH_FAILED: {str(e)}', 0)
+2025-11-26 05:17:16.53
+4c680c82
+User
+2025-11-26 04:17:16,534 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 05:29:50.70
+4c680c82
+User
+2025-11-26 04:29:50,706 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 05:33:01.09
+4c680c82
+User
+2025-11-26 04:33:01,090 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 05:33:06.36
+4c680c82
+User
+2025-11-26 04:33:06,369 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Winnings V.S. Losses: Security verification failed - Risk score: 10, Factors:
+2025-11-26 05:57:51.29
+4c680c82
+User
+2025-11-26 04:57:51,291 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 06:01:01.77
+4c680c82
+User
+2025-11-26 05:01:01,777 - __main__ - WARNING - ❌ Market validation FAILED for Nvidia Official Meme: No Solana trading pairs found
+2025-11-26 06:23:05.73
+4c680c82
+User
+2025-11-26 05:23:05,729 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for stoolpresidente: Security verification failed - Risk score: 10, Factors:
+2025-11-26 08:01:10.73
+4c680c82
+User
+2025-11-26 07:01:10,738 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 08:13:41.56
+4c680c82
+User
+2025-11-26 07:13:41,561 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 08:26:16.81
+4c680c82
+User
+2025-11-26 07:26:16,818 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 08:51:31.69
+4c680c82
+User
+2025-11-26 07:51:31,695 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 08:54:46.73
+4c680c82
+User
+2025-11-26 07:54:46,731 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for SUPERFORTUNE888 coin: Security verification failed - Risk score: 10, Factors:
+2025-11-26 09:07:16.17
+4c680c82
+User
+2025-11-26 08:07:16,178 - __main__ - WARNING - ❌ Market validation FAILED for Nvidia Official Meme: No Solana trading pairs found

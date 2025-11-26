@@ -1,0 +1,100 @@
+2025-11-26 09:38:40.84
+4c680c82
+User
+2025-11-26 08:38:40,849 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 09:42:56.09
+4c680c82
+User
+2025-11-26 08:42:56,099 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 09:46:01.35
+4c680c82
+User
+2025-11-26 08:46:01,353 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 09:48:36.73
+4c680c82
+User
+2025-11-26 08:48:36,739 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 09:58:01.11
+4c680c82
+User
+2025-11-26 08:58:01,109 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 09:58:23.68
+4c680c82
+User
+2025-11-26 08:58:23,685 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:05:01.09
+4c680c82
+User
+2025-11-26 09:05:01,091 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:12:45.97
+4c680c82
+User
+2025-11-26 09:12:45,977 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:13:46.52
+4c680c82
+User
+2025-11-26 09:13:46,524 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:17:00.97
+4c680c82
+User
+2025-11-26 09:17:00,978 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:25:51.34
+4c680c82
+User
+2025-11-26 09:25:51,347 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:26:31.20
+4c680c82
+User
+2025-11-26 09:26:31,208 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:26:56.41
+4c680c82
+User
+2025-11-26 09:26:56,411 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:28:01.48
+4c680c82
+User
+2025-11-26 09:28:01,487 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:29:41.16
+4c680c82
+User
+2025-11-26 09:29:41,169 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:30:12.35
+4c680c82
+User
+2025-11-26 09:30:12,355 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:30:45.72
+4c680c82
+User
+2025-11-26 09:30:45,723 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:33:55.68
+4c680c82
+User
+2025-11-26 09:33:55,682 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:34:35.72
+4c680c82
+User
+2025-11-26 09:34:35,720 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:35:41.10
+4c680c82
+User
+2025-11-26 09:35:41,103 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:36:01.97
+4c680c82
+User
+2025-11-26 09:36:01,975 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:36:46.45
+4c680c82
+User
+2025-11-26 09:36:46,457 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:37:51.88
+4c680c82
+User
+2025-11-26 09:37:51,885 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:40:16.84
+4c680c82
+User
+2025-11-26 09:40:16,840 - exit_score_composer - INFO - HOLD Boost: NOT applied
+2025-11-26 10:43:26.10
+4c680c82
+User
+2025-11-26 09:43:26,108 - exit_score_composer - INFO - HOLD Boost: NOT applied

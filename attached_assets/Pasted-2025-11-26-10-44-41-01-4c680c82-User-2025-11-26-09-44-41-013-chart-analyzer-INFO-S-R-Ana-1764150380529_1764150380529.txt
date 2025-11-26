@@ -1,0 +1,96 @@
+2025-11-26 10:44:41.01
+4c680c82
+User
+2025-11-26 09:44:41,013 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00033632 (weak), Resistance=$0.00050855 (weak)
+2025-11-26 10:44:41.01
+4c680c82
+User
+2025-11-26 09:44:41,014 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-11-26 10:44:47.21
+4c680c82
+User
+2025-11-26 09:44:47,212 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00032620 (weak), Resistance=$0.00049933 (weak)
+2025-11-26 10:44:47.21
+4c680c82
+User
+2025-11-26 09:44:47,212 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=at_resistance
+2025-11-26 10:44:57.03
+4c680c82
+User
+2025-11-26 09:44:57,030 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-11-26 10:44:57.03
+4c680c82
+User
+2025-11-26 09:44:57,030 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00033633 (weak), Resistance=$0.00050854 (weak)
+2025-11-26 10:45:03.30
+4c680c82
+User
+2025-11-26 09:45:03,300 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=at_resistance
+2025-11-26 10:45:03.30
+4c680c82
+User
+2025-11-26 09:45:03,300 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00032620 (weak), Resistance=$0.00049933 (weak)
+2025-11-26 10:45:13.00
+4c680c82
+User
+2025-11-26 09:45:13,002 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00033633 (weak), Resistance=$0.00050854 (weak)
+2025-11-26 10:45:13.00
+4c680c82
+User
+2025-11-26 09:45:13,002 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-11-26 10:45:19.24
+4c680c82
+User
+2025-11-26 09:45:19,247 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00032620 (weak), Resistance=$0.00049933 (weak)
+2025-11-26 10:45:19.24
+4c680c82
+User
+2025-11-26 09:45:19,247 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=at_resistance
+2025-11-26 10:45:29.02
+4c680c82
+User
+2025-11-26 09:45:29,020 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00033324 (weak), Resistance=$0.00050357 (weak)
+2025-11-26 10:45:29.02
+4c680c82
+User
+2025-11-26 09:45:29,021 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-11-26 10:45:29.48
+4c680c82
+User
+2025-11-26 09:45:29,480 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00033324 (weak), Resistance=$0.00050357 (weak)
+2025-11-26 10:45:29.48
+4c680c82
+User
+2025-11-26 09:45:29,481 - token_monitoring_manager - INFO - 📊 S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-11-26 10:45:35.26
+4c680c82
+User
+2025-11-26 09:45:35,269 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=at_resistance
+2025-11-26 10:45:35.26
+4c680c82
+User
+2025-11-26 09:45:35,269 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00035029 (weak), Resistance=$0.00053797 (weak)
+2025-11-26 10:45:35.73
+4c680c82
+User
+2025-11-26 09:45:35,730 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=at_resistance
+2025-11-26 10:45:35.73
+4c680c82
+User
+2025-11-26 09:45:35,729 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00035029 (weak), Resistance=$0.00053797 (weak)
+2025-11-26 10:45:35.73
+4c680c82
+User
+2025-11-26 09:45:35,730 - token_monitoring_manager - INFO - 📊 S/R: Support=far_from_support, Resistance=at_resistance
+2025-11-26 10:45:45.97
+4c680c82
+User
+2025-11-26 09:45:45,974 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-11-26 10:45:45.97
+4c680c82
+User
+2025-11-26 09:45:45,973 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00033324 (weak), Resistance=$0.00050357 (weak)
+2025-11-26 10:45:52.19
+4c680c82
+User
+2025-11-26 09:45:52,197 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00035029 (weak), Resistance=$0.00053797 (weak)
