@@ -65,11 +65,18 @@ def mark_token_discovered(
     token_symbol: str,
     entry_price: float,
     entry_market_cap: float,
-    entry_liquidity: float = 0
+    entry_liquidity: float = 0,
+    lifecycle_stage: Optional[str] = None,
+    trend_direction: Optional[str] = None,
+    trend_score: Optional[int] = None,
+    ai_confidence: Optional[float] = None,
+    conviction_score: Optional[int] = None
 ) -> bool:
     """
     Mark a token as discovered (first time entering pipeline).
     This should be called BEFORE any processing happens.
+    
+    🆕 Nov 27, 2025: Now accepts chart analysis data for AI learning audit trail.
     
     Returns:
         True if successfully marked, False otherwise
@@ -102,6 +109,11 @@ def mark_token_discovered(
                 entry_price=entry_price,
                 entry_market_cap=entry_market_cap,
                 entry_liquidity=entry_liquidity,
+                lifecycle_stage=lifecycle_stage,
+                trend_direction=trend_direction,
+                trend_score=trend_score,
+                ai_confidence=ai_confidence,
+                conviction_score=conviction_score,
                 first_discovered_at=datetime.utcnow(),
                 last_seen_at=datetime.utcnow(),
                 discovery_count=1
@@ -154,13 +166,20 @@ def update_token_signal_sent(
     token_symbol: str = "UNK",
     entry_price: float = 0,
     entry_market_cap: float = 0,
-    entry_liquidity: float = 0
+    entry_liquidity: float = 0,
+    lifecycle_stage: Optional[str] = None,
+    trend_direction: Optional[str] = None,
+    trend_score: Optional[int] = None,
+    ai_confidence: Optional[float] = None,
+    conviction_score: Optional[int] = None
 ) -> bool:
     """
     Update discovered token record when a signal is sent.
     
     🔥 BUG FIX: UPSERT - Creates token record if missing (handles manually queued/learning tokens)
     This prevents failure for tokens that didn't go through normal discovery flow.
+    
+    🆕 Nov 27, 2025: Now accepts chart analysis data for AI learning audit trail.
     
     Returns:
         True if successfully updated, False otherwise
@@ -195,6 +214,11 @@ def update_token_signal_sent(
                     entry_price=entry_price,
                     entry_market_cap=entry_market_cap,
                     entry_liquidity=entry_liquidity,
+                    lifecycle_stage=lifecycle_stage,
+                    trend_direction=trend_direction,
+                    trend_score=trend_score,
+                    ai_confidence=ai_confidence,
+                    conviction_score=conviction_score,
                     first_discovered_at=datetime.utcnow(),
                     last_seen_at=datetime.utcnow(),
                     discovery_count=1
@@ -205,6 +229,18 @@ def update_token_signal_sent(
             discovered.was_signaled = True
             discovered.signal_type = signal_type
             discovered.signal_sent_at = datetime.utcnow()
+            
+            # 🆕 Nov 27, 2025: Update chart analysis columns if provided (for AI learning)
+            if lifecycle_stage is not None:
+                discovered.lifecycle_stage = lifecycle_stage
+            if trend_direction is not None:
+                discovered.trend_direction = trend_direction
+            if trend_score is not None:
+                discovered.trend_score = trend_score
+            if ai_confidence is not None:
+                discovered.ai_confidence = ai_confidence
+            if conviction_score is not None:
+                discovered.conviction_score = conviction_score
             
             # 🔥 CRITICAL FIX: Only set monitoring_started=True if we have a valid session_id
             if monitoring_session_id:

@@ -149,9 +149,13 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                     roi_at_signal=token_data.get('current_roi', 0.0),
                     price_at_signal=token_data.get('price', 0.0),
                     market_cap_at_signal=token_data.get('market_cap', 0.0),
-                    monitoring_active=monitoring_active,  # 🔥 EXPLICIT parameter, not hardcoded
+                    monitoring_active=monitoring_active,
                     tp_count=0,
-                    monitoring_session_id=monitoring_session_id or f"session_{int(time.time())}"
+                    monitoring_session_id=monitoring_session_id or f"session_{int(time.time())}",
+                    conviction_score=token_data.get('conviction_score'),
+                    ai_confidence=token_data.get('ai_confidence'),
+                    lifecycle_stage=token_data.get('lifecycle_stage'),
+                    trend_direction=token_data.get('trend_direction')
                 )
                 db.session.add(signal_record)
                 db.session.flush()  # Get signal_id before commit
