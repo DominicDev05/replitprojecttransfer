@@ -982,6 +982,26 @@ class AIExitDecisionEngine:
                 exit_score_result=context.get('exit_score_result')  # NEW: Smart Exit AI learning data
             )
             
+            # 🔥 Nov 27, 2025 - Pnut Fix: Convert negative-ROI partial exits to 100% SELL
+            # You can't "take profit" when there's no profit - that's a STOP LOSS
+            if decision.action_type == 'partial' and current_roi < 0:
+                original_percent = decision.percent_to_exit
+                original_reason = decision.reasoning
+                
+                logger.warning(f"🔄 CONVERTING PARTIAL → FULL SELL: ROI is negative ({current_roi:.1f}%)")
+                logger.warning(f"   Original: {original_percent:.0f}% partial exit")
+                logger.warning(f"   Converted: 100% full exit (STOP LOSS)")
+                
+                # Convert to full sell
+                decision.action_type = 'full'
+                decision.percent_to_exit = 100.0
+                decision.reasoning = f"⛔ STOP LOSS (converted from partial): {original_reason}. ROI: {current_roi:.1f}% - exiting 100% to cut losses."
+                
+                # Update risk assessment
+                decision.risk_assessment['converted_from_partial'] = True
+                decision.risk_assessment['original_percent'] = original_percent
+                decision.risk_assessment['stop_loss'] = True
+            
             # Log decision for learning - save to production database
             self._log_decision(decision, token_data, tracking_state, context)
             

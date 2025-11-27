@@ -90,12 +90,21 @@ class TPScheduler:
         - TPScheduler should NOT second-guess AI decisions with thresholds
         - TPScheduler only: validates prerequisites, tracks context for learning
         
+        🔥 Nov 27, 2025 - Pnut Fix:
+        - TP signals ONLY fire when ROI > 0 (you can't "take profit" on a loss!)
+        - Negative ROI exits go through SELL path, not TP path
+        
         Returns: (should_fire, reason)
         """
         # Check prerequisites
         only_tp1_taken = tracking_state.tp_signals_count == 1
+        in_profit = tracking_state.current_roi_pct > 0  # 🔥 FIX: Must be in profit for TP!
         
         if not only_tp1_taken:
+            return False
+        
+        if not in_profit:
+            logger.warning(f"⚠️ TP2 BLOCKED: ROI is negative ({tracking_state.current_roi_pct:.1f}%) - use SELL path instead")
             return False
         
         # 🔥 AI ALREADY APPROVED TP2 - TRUST THE AI (Nov 26, 2025)
@@ -135,12 +144,21 @@ class TPScheduler:
         - TPScheduler should NOT second-guess AI decisions
         - TPScheduler only: validates prerequisites, tracks context for learning
         
+        🔥 Nov 27, 2025 - Pnut Fix:
+        - TP signals ONLY fire when ROI > 0 (you can't "take profit" on a loss!)
+        - Negative ROI exits go through SELL path, not TP path
+        
         Returns: (should_fire, reason)
         """
         # Check prerequisites
         two_tps_taken = tracking_state.tp_signals_count == 2
+        in_profit = tracking_state.current_roi_pct > 0  # 🔥 FIX: Must be in profit for TP!
         
         if not two_tps_taken:
+            return False
+        
+        if not in_profit:
+            logger.warning(f"⚠️ TP3 BLOCKED: ROI is negative ({tracking_state.current_roi_pct:.1f}%) - use SELL path instead")
             return False
         
         # 🔥 AI ALREADY APPROVED TP3 - TRUST THE AI (Nov 26, 2025)
