@@ -1,0 +1,92 @@
+2025-11-27 00:42:04.80
+3b83ee0a
+User
+2025-11-26 23:42:04,800 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Shiba Inu: MC=$91,165, Liquidity=$30,512 (Ratio: 3.0x)
+2025-11-27 00:42:41.03
+3b83ee0a
+User
+2025-11-26 23:42:41,035 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Shiba Inu: MC=$91,165, Liquidity=$30,512 (Ratio: 3.0x)
+2025-11-27 00:43:18.41
+3b83ee0a
+User
+2025-11-26 23:43:18,411 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Shiba Inu: MC=$81,535, Liquidity=$28,867 (Ratio: 2.8x)
+2025-11-27 00:43:51.20
+3b83ee0a
+User
+2025-11-26 23:43:51,203 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Shiba Inu: MC=$82,461, Liquidity=$29,032 (Ratio: 2.8x)
+2025-11-27 00:44:22.66
+3b83ee0a
+User
+2025-11-26 23:44:22,661 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Shiba Inu: MC=$81,181, Liquidity=$28,806 (Ratio: 2.8x)
+2025-11-27 00:44:24.81
+3b83ee0a
+User
+2025-11-26 23:44:24,811 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] Shiba Inu → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.44
+2025-11-27 00:44:55.70
+3b83ee0a
+User
+2025-11-26 23:44:55,701 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Shiba Inu: MC=$81,181, Liquidity=$28,806 (Ratio: 2.8x)
+2025-11-27 00:45:26.72
+3b83ee0a
+User
+2025-11-26 23:45:26,728 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Shiba Inu: MC=$73,207, Liquidity=$27,352 (Ratio: 2.7x)
+2025-11-27 00:45:44.44
+3b83ee0a
+User
+2025-11-26 23:45:44,440 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Shiba Inu: MC=$73,207, Liquidity=$27,352 (Ratio: 2.7x)
+2025-11-27 00:46:00.55
+3b83ee0a
+User
+2025-11-26 23:46:00,557 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Shiba Inu: MC=$73,610, Liquidity=$27,437 (Ratio: 2.7x)
+2025-11-27 00:46:16.54
+3b83ee0a
+User
+2025-11-26 23:46:16,548 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Shiba Inu: MC=$73,610, Liquidity=$27,437 (Ratio: 2.7x)
+2025-11-27 00:46:39.54
+3b83ee0a
+User
+2025-11-26 23:46:39,541 - unified_sender - INFO - ✅ [DATABASE EXIT WRITE SUCCESS] Shiba Inu (SELL, LOSS) - Record ID: 490
+2025-11-27 00:46:39.84
+3b83ee0a
+User
+2025-11-26 23:46:39,845 - unified_sender - INFO - ✅ [EXIT WRITE] Successfully saved exit signal for Shiba Inu
+2025-11-27 00:46:39.84
+3b83ee0a
+User
+2025-11-26 23:46:39,845 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for Shiba Inu
+2025-11-27 00:46:40.02
+3b83ee0a
+User
+2025-11-26 23:46:40,022 - validators.metrics - INFO - ⚠️ PLACEHOLDER MODE: All values are placeholders, allowing write for token_performance - Shiba Inu
+2025-11-27 00:46:40.02
+3b83ee0a
+User
+2025-11-26 23:46:40,022 - validators.metrics - INFO - ⚠️ PLACEHOLDER MODE: Skipping validation for zero/None fields: ['market_cap', 'price'] - token_performance - Shiba Inu
+2025-11-27 00:46:40.08
+3b83ee0a
+User
+2025-11-26 23:46:40,083 - unified_sender - ERROR - 📊 [TRACE] Added new TokenPerformance record for Shiba Inu
+2025-11-27 00:46:40.20
+3b83ee0a
+User
+2025-11-26 23:46:40,204 - unified_sender - INFO - ✅ [TOKEN PERFORMANCE] Successfully committed performance data for Shiba Inu
+2025-11-27 00:46:40.45
+3b83ee0a
+User
+2025-11-26 23:46:40,450 - unified_sender - ERROR - ✅✅✅ [CRITICAL TRACE] _update_token_performance COMPLETED for Shiba Inu
+2025-11-27 00:46:41.28
+3b83ee0a
+User
+2025-11-26 23:46:41,286 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: Shiba Inu at -28.4% (Cut loss (significant) - Cut loss, ⚠️ ATH DUMP: -28.4% from ATH (0%), moderate reversal risk. Current ROI: -28.4%)
+2025-11-27 00:46:41.28
+3b83ee0a
+User
+2025-11-26 23:46:41,286 - unified_sender - INFO - 📊 Metrics: Tracked SELL signal for Shiba Inu
+2025-11-27 00:46:41.75
+3b83ee0a
+User
+2025-11-26 23:46:41,758 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for Shiba Inu (from active monitoring)
+2025-11-27 00:46:41.75
+3b83ee0a
+User
+2025-11-26 23:46:41,758 - token_monitoring_manager - INFO - 🗑️ Removed Shiba Inu from active monitors

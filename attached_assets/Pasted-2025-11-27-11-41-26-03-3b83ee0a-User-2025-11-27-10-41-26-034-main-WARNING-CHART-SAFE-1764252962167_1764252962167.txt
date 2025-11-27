@@ -1,0 +1,92 @@
+2025-11-27 11:41:26.03
+3b83ee0a
+User
+2025-11-27 10:41:26,034 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Biao blocked - Token overextended - likely post-pump blow-off top (signals=4)
+2025-11-27 12:22:00.31
+3b83ee0a
+User
+2025-11-27 11:22:00,310 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Monad blocked - Massive 1h drop: -59.0%
+2025-11-27 12:25:04.40
+3b83ee0a
+User
+2025-11-27 11:25:04,408 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Zoomer blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-27 12:25:04.41
+3b83ee0a
+User
+2025-11-27 11:25:04,418 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Hajimi 哈基米 blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-27 12:28:09.63
+3b83ee0a
+User
+2025-11-27 11:28:09,633 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Hajimi 哈基米 blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-27 12:28:09.64
+3b83ee0a
+User
+2025-11-27 11:28:09,642 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Zoomer blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-27 12:31:15.17
+3b83ee0a
+User
+2025-11-27 11:31:15,173 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Hajimi 哈基米 blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-27 12:56:04.74
+3b83ee0a
+User
+2025-11-27 11:56:04,749 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Weed Wojak blocked - Token overextended - likely post-pump blow-off top (signals=4)
+2025-11-27 13:17:49.57
+3b83ee0a
+User
+2025-11-27 12:17:49,579 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Weed Wojak blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-27 13:23:54.93
+3b83ee0a
+User
+2025-11-27 12:23:54,938 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Weed Wojak blocked - Token overextended - likely post-pump blow-off top (signals=4)
+2025-11-27 13:51:55.99
+3b83ee0a
+User
+2025-11-27 12:51:55,991 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Golden Bull blocked - Token overextended - likely post-pump blow-off top (signals=4)
+2025-11-27 14:04:25.37
+3b83ee0a
+User
+2025-11-27 13:04:25,373 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Golden Bull blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-27 14:07:35.78
+3b83ee0a
+User
+2025-11-27 13:07:35,787 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Golden Bull blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-27 14:23:14.75
+3b83ee0a
+User
+2025-11-27 13:23:14,753 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: origin of memes blocked - Token crashed 87.5% from peak
+2025-11-27 14:26:24.58
+3b83ee0a
+User
+2025-11-27 13:26:24,582 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: origin of memes blocked - Token crashed 87.5% from peak
+2025-11-27 14:35:56.35
+3b83ee0a
+User
+2025-11-27 13:35:56,353 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: origin of memes blocked - Token crashed 91.0% from peak
+2025-11-27 14:39:06.24
+3b83ee0a
+User
+2025-11-27 13:39:06,248 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: origin of memes blocked - Token crashed 91.0% from peak
+2025-11-27 14:51:45.09
+3b83ee0a
+User
+2025-11-27 13:51:45,092 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Zoomer blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-27 14:51:49.59
+3b83ee0a
+User
+2025-11-27 13:51:49,595 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Crypto bros Thanksgiving Dinner blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-27 14:54:54.75
+3b83ee0a
+User
+2025-11-27 13:54:54,756 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Zoomer blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-27 14:58:26.40
+3b83ee0a
+User
+2025-11-27 13:58:26,400 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Crypto bros Thanksgiving Dinner blocked - Token overextended - likely post-pump blow-off top (signals=4)
+2025-11-27 15:04:45.86
+3b83ee0a
+User
+2025-11-27 14:04:45,861 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Crypto bros Thanksgiving Dinner blocked - Token overextended - likely post-pump blow-off top (signals=4)
+2025-11-27 15:04:49.99
+3b83ee0a
+User
+2025-11-27 14:04:49,993 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Hajimi 哈基米 blocked - Token overextended - likely post-pump blow-off top (signals=5)

@@ -1,0 +1,92 @@
+2025-11-27 11:04:20.39
+3b83ee0a
+User
+2025-11-27 10:04:20,390 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating BOBO - retry system candidate
+2025-11-27 11:04:20.39
+3b83ee0a
+User
+2025-11-27 10:04:20,390 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: BOBO
+2025-11-27 11:04:20.39
+3b83ee0a
+User
+2025-11-27 10:04:20,393 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for BOBO - allowing processing
+2025-11-27 11:04:20.39
+3b83ee0a
+User
+2025-11-27 10:04:20,394 - __main__ - INFO - ⏭️ EARLY FILTER: BOBO already has signal sent - skipping expensive processing
+2025-11-27 11:04:20.39
+3b83ee0a
+User
+2025-11-27 10:04:20,394 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: BOBO buy sent 7980.7s ago (TTL: 86400s)
+2025-11-27 11:16:45.01
+3b83ee0a
+User
+2025-11-27 10:16:45,017 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: BOBO (dexId: pumpfun-amm)
+2025-11-27 11:16:45.01
+3b83ee0a
+User
+2025-11-27 10:16:45,019 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: BOBO ($108953 MC)
+2025-11-27 11:16:45.01
+3b83ee0a
+User
+2025-11-27 10:16:45,019 - solana_tracker_discovery - INFO - ✅ Age validated: BOBO (60.6 min old)
+2025-11-27 11:19:50.97
+3b83ee0a
+User
+2025-11-27 10:19:50,977 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: BOBO (dexId: pumpfun-amm)
+2025-11-27 11:19:50.98
+3b83ee0a
+User
+2025-11-27 10:19:50,980 - solana_tracker_discovery - INFO - ✅ Age validated: BOBO (63.7 min old)
+2025-11-27 11:19:50.98
+3b83ee0a
+User
+2025-11-27 10:19:50,980 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: BOBO ($108963 MC)
+2025-11-27 11:29:36.44
+3b83ee0a
+User
+2025-11-27 10:29:36,448 - passive_learning - INFO - 📊 Checking BOBO (interval: 15min)
+2025-11-27 11:29:36.54
+3b83ee0a
+User
+2025-11-27 10:29:36,544 - passive_learning - WARNING - ⚠️ No data for BOBO (failure 3/35)
+2025-11-27 11:29:36.54
+3b83ee0a
+User
+2025-11-27 10:29:36,544 - passive_learning - INFO - ⏳ BOBO: Temporary API failure, will retry next hour
+2025-11-27 11:29:36.54
+3b83ee0a
+User
+2025-11-27 10:29:36,545 - passive_learning - INFO - 💾 Passive learning state saved for BOBO
+2025-11-27 12:29:36.97
+3b83ee0a
+User
+2025-11-27 11:29:36,979 - passive_learning - INFO - 📊 Checking BOBO (interval: 15min)
+2025-11-27 12:29:37.06
+3b83ee0a
+User
+2025-11-27 11:29:37,063 - passive_learning - INFO - ⏳ BOBO: Temporary API failure, will retry next hour
+2025-11-27 12:29:37.06
+3b83ee0a
+User
+2025-11-27 11:29:37,063 - passive_learning - INFO - 💾 Passive learning state saved for BOBO
+2025-11-27 12:29:37.06
+3b83ee0a
+User
+2025-11-27 11:29:37,063 - passive_learning - WARNING - ⚠️ No data for BOBO (failure 4/35)
+2025-11-27 13:29:37.48
+3b83ee0a
+User
+2025-11-27 12:29:37,481 - passive_learning - INFO - 📊 Checking BOBO (interval: 15min)
+2025-11-27 13:29:37.56
+3b83ee0a
+User
+2025-11-27 12:29:37,562 - passive_learning - WARNING - ⚠️ No data for BOBO (failure 5/35)
+2025-11-27 13:29:37.56
+3b83ee0a
+User
+2025-11-27 12:29:37,562 - passive_learning - INFO - ⏳ BOBO: Temporary API failure, will retry next hour
+2025-11-27 13:29:37.56
+3b83ee0a
+User
+2025-11-27 12:29:37,562 - passive_learning - INFO - 💾 Passive learning state saved for BOBO

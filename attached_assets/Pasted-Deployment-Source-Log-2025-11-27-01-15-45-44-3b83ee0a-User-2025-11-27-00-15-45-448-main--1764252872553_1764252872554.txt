@@ -1,0 +1,143 @@
+Deployment
+Source
+Log
+2025-11-27 01:15:45.44
+3b83ee0a
+User
+2025-11-27 00:15:45,448 - __main__ - INFO - 💾 Saved york (EwtrjQGq...) to memory to prevent reprocessing
+2025-11-27 02:03:34.56
+3b83ee0a
+User
+2025-11-27 01:03:34,565 - __main__ - INFO - 🔒 Running Pump.fun security verification for york
+2025-11-27 02:03:35.62
+3b83ee0a
+User
+2025-11-27 01:03:35,626 - __main__ - INFO - ✅ Security verification PASSED for york (Risk score: 0/10)
+2025-11-27 02:03:36.56
+3b83ee0a
+User
+2025-11-27 01:03:36,563 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): york (EwtrjQGq...)
+2025-11-27 02:09:54.62
+3b83ee0a
+User
+2025-11-27 01:09:54,625 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: york (dexId: pumpfun-amm)
+2025-11-27 02:13:07.03
+3b83ee0a
+User
+2025-11-27 01:13:07,033 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: york (dexId: pumpfun-amm)
+2025-11-27 02:16:21.28
+3b83ee0a
+User
+2025-11-27 01:16:21,280 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: york (dexId: pumpfun-amm)
+2025-11-27 13:05:24.25
+3b83ee0a
+User
+2025-11-27 12:05:24,250 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: york (dexId: pumpfun-amm)
+2025-11-27 13:05:24.25
+3b83ee0a
+User
+2025-11-27 12:05:24,252 - solana_tracker_discovery - INFO - ✅ Age validated: york (803.1 min old)
+2025-11-27 13:05:24.25
+3b83ee0a
+User
+2025-11-27 12:05:24,252 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: york ($111346 MC)
+2025-11-27 13:05:24.26
+3b83ee0a
+User
+2025-11-27 12:05:24,264 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for york - allowing processing
+2025-11-27 13:05:24.26
+3b83ee0a
+User
+2025-11-27 12:05:24,264 - solana_tracker_discovery - INFO - ✅ PRE-SCREEN PASS: york - Volume/MC: 3.0x, Liquidity/MC: 0.3%
+2025-11-27 13:05:29.94
+3b83ee0a
+User
+2025-11-27 12:05:29,941 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: york
+2025-11-27 13:05:29.94
+3b83ee0a
+User
+2025-11-27 12:05:29,940 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating york - retry system candidate
+2025-11-27 13:05:29.94
+3b83ee0a
+User
+2025-11-27 12:05:29,943 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for york - allowing processing
+2025-11-27 13:05:29.94
+3b83ee0a
+User
+2025-11-27 12:05:29,944 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: york passed all deduplication layers
+2025-11-27 13:05:29.94
+3b83ee0a
+User
+2025-11-27 12:05:29,947 - __main__ - INFO - 💾 Saved york (EwtrjQGq...) to memory to prevent reprocessing
+2025-11-27 13:05:29.94
+3b83ee0a
+User
+2025-11-27 12:05:29,947 - __main__ - INFO - 🔍 Verifying data with DexScreener for york
+2025-11-27 13:05:30.04
+3b83ee0a
+User
+"url": "https://x.com/yorksolami",
+2025-11-27 13:05:30.04
+3b83ee0a
+User
+2025-11-27 12:05:30,047 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $420,528 for york (missing data)
+2025-11-27 13:05:30.04
+3b83ee0a
+User
+2025-11-27 12:05:30,047 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $4,196 for york (missing data)
+2025-11-27 13:05:30.04
+3b83ee0a
+User
+2025-11-27 12:05:30,047 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for york (missing data)
+2025-11-27 13:05:30.04
+3b83ee0a
+User
+2025-11-27 12:05:30,047 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for york: MC=$111,433, Liquidity=$34,169 (Ratio: 3.3x)
+2025-11-27 13:05:30.04
+3b83ee0a
+User
+2025-11-27 12:05:30,047 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $34,155 → $34,169 for york (using accurate on-chain data (was $34,155))
+2025-11-27 13:05:30.04
+3b83ee0a
+User
+"url": "https://t.me/yorksolami",
+2025-11-27 13:05:30.04
+3b83ee0a
+User
+"url": "https://yorksolami.life/",
+2025-11-27 13:05:30.04
+3b83ee0a
+User
+2025-11-27 12:05:30,048 - __main__ - INFO - 📈 Analyzing chart trends for york
+2025-11-27 13:05:30.04
+3b83ee0a
+User
+2025-11-27 12:05:30,048 - __main__ - INFO - ✅ Data corrected by DexScreener for york
+2025-11-27 13:05:30.04
+3b83ee0a
+User
+2025-11-27 12:05:30,047 - dexscreener_data_verifier - INFO - ✅ Data corrected for york using DexScreener
+2025-11-27 13:05:30.48
+3b83ee0a
+User
+2025-11-27 12:05:30,484 - __main__ - INFO - 📊 CHART ANALYSIS: york - bullish trend (score: 3, stage: growth)
+2025-11-27 13:05:30.48
+3b83ee0a
+User
+2025-11-27 12:05:30,484 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: york - Vol/MC: 3.8x, Liquidity: 30.7%
+2025-11-27 13:05:30.48
+3b83ee0a
+User
+2025-11-27 12:05:30,486 - __main__ - INFO - 🔍 Real-time market validation for york
+2025-11-27 13:08:33.01
+3b83ee0a
+User
+2025-11-27 12:08:33,013 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: york (dexId: pumpfun-amm)
+2025-11-27 13:08:33.01
+3b83ee0a
+User
+2025-11-27 12:08:33,016 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: york ($124076 MC)
+2025-11-27 13:08:33.01
+3b83ee0a
+User
+2025-11-27 12:08:33,016 - solana_tracker_discovery - INFO - ✅ Age validated: york (806.3 min old)

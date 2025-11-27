@@ -1,0 +1,92 @@
+2025-11-27 00:40:15.31
+3b83ee0a
+User
+2025-11-26 23:40:15,313 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Bratziez: MC=$175,177, Liquidity=$42,741 (Ratio: 4.1x)
+2025-11-27 00:40:15.31
+3b83ee0a
+User
+2025-11-26 23:40:15,313 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $43,871 → $42,741 for Bratziez (using accurate on-chain data (was $43,871))
+2025-11-27 00:40:15.31
+3b83ee0a
+User
+2025-11-26 23:40:15,313 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $462,606 for Bratziez (missing data)
+2025-11-27 00:40:15.31
+3b83ee0a
+User
+2025-11-26 23:40:15,314 - __main__ - INFO - 📈 Analyzing chart trends for Bratziez
+2025-11-27 00:40:15.31
+3b83ee0a
+User
+2025-11-26 23:40:15,313 - dexscreener_data_verifier - INFO - ✅ Data corrected for Bratziez using DexScreener
+2025-11-27 00:40:15.31
+3b83ee0a
+User
+2025-11-26 23:40:15,314 - __main__ - INFO - ✅ Data corrected by DexScreener for Bratziez
+2025-11-27 00:40:15.77
+3b83ee0a
+User
+2025-11-26 23:40:15,772 - __main__ - INFO - 📊 CHART ANALYSIS: Bratziez - bullish trend (score: 3, stage: growth)
+2025-11-27 00:40:15.77
+3b83ee0a
+User
+2025-11-26 23:40:15,772 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Bratziez (mature, 23.3h): Volume ratio 2.51x, threshold 45.0x, all checks passed
+2025-11-27 00:43:29.49
+3b83ee0a
+User
+2025-11-26 23:43:29,492 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Bratziez (3q7PK6SB...)
+2025-11-27 00:49:51.67
+3b83ee0a
+User
+2025-11-26 23:49:51,672 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Bratziez (dexId: pumpfun-amm)
+2025-11-27 00:50:01.35
+3b83ee0a
+User
+2025-11-26 23:50:01,358 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Bratziez
+2025-11-27 00:50:01.35
+3b83ee0a
+User
+2025-11-26 23:50:01,358 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Bratziez - retry system candidate
+2025-11-27 00:50:01.36
+3b83ee0a
+User
+2025-11-26 23:50:01,360 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Bratziez - allowing processing
+2025-11-27 00:50:01.36
+3b83ee0a
+User
+2025-11-26 23:50:01,361 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Bratziez passed all deduplication layers
+2025-11-27 00:50:01.36
+3b83ee0a
+User
+2025-11-26 23:50:01,363 - __main__ - INFO - 🔍 Verifying data with DexScreener for Bratziez
+2025-11-27 00:50:01.36
+3b83ee0a
+User
+2025-11-26 23:50:01,363 - __main__ - INFO - 💾 Saved Bratziez (3q7PK6SB...) to memory to prevent reprocessing
+2025-11-27 00:50:01.41
+3b83ee0a
+User
+2025-11-26 23:50:01,410 - __main__ - INFO - ✅ Data corrected by DexScreener for Bratziez
+2025-11-27 00:50:01.41
+3b83ee0a
+User
+2025-11-26 23:50:01,410 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Bratziez (missing data)
+2025-11-27 00:50:01.41
+3b83ee0a
+User
+2025-11-26 23:50:01,410 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $4,837 for Bratziez (missing data)
+2025-11-27 00:56:22.48
+3b83ee0a
+User
+2025-11-26 23:56:22,484 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Bratziez (dexId: pumpfun-amm)
+2025-11-27 00:56:29.87
+3b83ee0a
+User
+2025-11-26 23:56:29,878 - __main__ - INFO - ✅ Security verification PASSED for Bratziez (Risk score: 0/10)
+2025-11-27 00:56:30.73
+3b83ee0a
+User
+2025-11-26 23:56:30,732 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Bratziez (3q7PK6SB...)
+2025-11-27 01:06:02.88
+3b83ee0a
+User
+2025-11-27 00:06:02,880 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Bratziez (dexId: pumpfun-amm)

@@ -1,0 +1,52 @@
+2025-11-25 07:32:07.12
+0c4a3389
+User
+2025-11-25 06:32:07,123 - __main__ - WARNING - 💀 DEATH SPIRAL FILTER: slow moon blocked - Death spiral blocked - death_spiral (score: -5)
+2025-11-25 07:47:57.47
+0c4a3389
+User
+2025-11-25 06:47:57,474 - __main__ - WARNING - 💀 DEATH SPIRAL FILTER: slow moon blocked - Death spiral blocked - death_spiral (score: -5)
+2025-11-25 07:51:11.86
+0c4a3389
+User
+2025-11-25 06:51:11,867 - __main__ - WARNING - 💀 DEATH SPIRAL FILTER: 吉祥马 blocked - Death spiral blocked - death_spiral (score: -5)
+2025-11-25 08:06:57.41
+0c4a3389
+User
+2025-11-25 07:06:57,417 - __main__ - WARNING - 💀 DEATH SPIRAL FILTER: Bye D.O.G.E. blocked - Death spiral blocked - death_spiral (score: -5)
+2025-11-25 11:11:21.04
+0c4a3389
+User
+2025-11-25 10:11:21,048 - __main__ - WARNING - 💀 DEATH SPIRAL FILTER: Grayscale Dogecoin Trust ETF blocked - Death spiral blocked - death_spiral (score: -5)
+2025-11-25 13:08:22.11
+0c4a3389
+User
+2025-11-25 12:08:22,118 - __main__ - WARNING - 💀 DEATH SPIRAL FILTER: Grayscale Dogecoin Trust ETF blocked - Death spiral blocked - death_spiral (score: -5)
+2025-11-25 13:23:51.70
+0c4a3389
+User
+2025-11-25 12:23:51,703 - __main__ - WARNING - 💀 DEATH SPIRAL FILTER: The Official 67 Coin blocked - Death spiral blocked - death_spiral (score: -5)
+2025-11-25 13:54:47.18
+0c4a3389
+User
+2025-11-25 12:54:47,180 - __main__ - WARNING - 💀 DEATH SPIRAL FILTER: Grayscale Dogecoin Trust ETF blocked - Death spiral blocked - death_spiral (score: -5)
+2025-11-26 01:50:56.33
+cd0ff1bf
+User
+2025-11-26 00:50:56,338 - __main__ - WARNING - 💀 DEATH SPIRAL FILTER: gary blocked - Death spiral blocked - death_spiral (score: -5)
+2025-11-26 10:00:31.58
+4c680c82
+User
+2025-11-26 09:00:31,585 - __main__ - WARNING - 💀 DEATH SPIRAL FILTER: International Financial Center blocked - Death spiral blocked - death_spiral (score: -5)
+2025-11-26 10:06:45.98
+4c680c82
+User
+2025-11-26 09:06:45,983 - __main__ - WARNING - 💀 DEATH SPIRAL FILTER: Winnings V.S. Losses blocked - Death spiral blocked - death_spiral (score: -5)
+2025-11-26 10:22:41.76
+4c680c82
+User
+2025-11-26 09:22:41,768 - __main__ - WARNING - 💀 DEATH SPIRAL FILTER: Winnings V.S. Losses blocked - Death spiral blocked - death_spiral (score: -5)
+2025-11-27 09:44:04.91
+3b83ee0a
+User
+2025-11-27 08:44:04,910 - __main__ - WARNING - 💀 DEATH SPIRAL FILTER: SotixCoinPlay blocked - Death spiral blocked - death_spiral (score: -5)

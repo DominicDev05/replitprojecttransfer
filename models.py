@@ -409,6 +409,12 @@ class SignalHistory(db.Model):
     price_at_signal = db.Column(db.Float)
     market_cap_at_signal = db.Column(db.Float)
     
+    # 🆕 Dual-gate scoring at signal (for AI learning - Nov 27, 2025)
+    conviction_score = db.Column(db.Integer)  # 0-20 conviction points at signal
+    ai_confidence = db.Column(db.Float)  # 0-100 AI confidence at signal
+    lifecycle_stage = db.Column(db.String(50))  # Chart lifecycle at signal
+    trend_direction = db.Column(db.String(50))  # Chart trend at signal
+    
     # Monitoring state
     monitoring_active = db.Column(db.Boolean, default=True)  # False after SELL or 3rd TP
     tp_count = db.Column(db.Integer, default=0)  # Running count of TP signals
@@ -422,6 +428,7 @@ class SignalHistory(db.Model):
         Index('idx_token_signal_time', 'token_address', 'signal_timestamp'),
         Index('idx_token_monitoring', 'token_address', 'monitoring_active'),
         Index('idx_session_id', 'monitoring_session_id'),
+        Index('idx_signal_conviction', 'conviction_score'),
         # Unique constraint to prevent duplicate signals (database-level enforcement)
         db.UniqueConstraint('token_address', 'monitoring_session_id', 'signal_type', 
                           name='uq_token_session_signal'),
@@ -528,6 +535,13 @@ class DiscoveredToken(db.Model):
     entry_market_cap = db.Column(db.Float)
     entry_liquidity = db.Column(db.Float)
     
+    # 🆕 Chart analysis at entry (for AI learning - Nov 27, 2025)
+    lifecycle_stage = db.Column(db.String(50))  # birth, growth, maturity, peak, decline, death
+    trend_direction = db.Column(db.String(50))  # bullish, strong_bullish, bearish, death_spiral, neutral
+    trend_score = db.Column(db.Integer)  # -5 to +5 trend strength
+    ai_confidence = db.Column(db.Float)  # 0-100 AI confidence score
+    conviction_score = db.Column(db.Integer)  # 0-20 conviction points
+    
     # Monitoring tracking
     monitoring_started = db.Column(db.Boolean, default=False)
     monitoring_session_id = db.Column(db.String(64))  # Link to SignalHistory
@@ -539,6 +553,8 @@ class DiscoveredToken(db.Model):
     __table_args__ = (
         Index('idx_discovered_at', 'first_discovered_at'),
         Index('idx_was_signaled', 'was_signaled'),
+        Index('idx_lifecycle_stage', 'lifecycle_stage'),
+        Index('idx_trend_direction', 'trend_direction'),
     )
 
 class TelegramAuditLog(db.Model):
@@ -612,6 +628,13 @@ class EntryChartPatterns(db.Model):
     rsi_signal = db.Column(db.String(20))  # overbought, oversold, neutral
     trend_direction = db.Column(db.String(20))  # bullish, bearish, neutral
     trend_strength = db.Column(db.Float)  # 0-1
+    
+    # 🆕 Chart analysis scoring (for AI learning - Nov 27, 2025)
+    trend_score = db.Column(db.Integer)  # -5 to +5 trend strength score
+    lifecycle_stage = db.Column(db.String(50))  # birth, growth, maturity, peak, decline, death
+    peak_distance_pct = db.Column(db.Float)  # % distance from ATH at entry
+    h1_change = db.Column(db.Float)  # 1-hour price change % at entry
+    h24_change = db.Column(db.Float)  # 24-hour price change % at entry
     
     # Support/Resistance levels
     support_level = db.Column(db.Float)
@@ -828,6 +851,13 @@ class TokenPerformance(db.Model):
     entry_age_hours = db.Column(db.Float)  # Token age in hours at entry
     conviction_score = db.Column(db.Integer)  # Conviction score (0-20)
     signal_category = db.Column(db.String(50))  # SNIPER, EARLY_ENTRY, etc.
+    
+    # 🆕 Dual-gate audit trail (for AI learning - Nov 27, 2025)
+    signal_type = db.Column(db.String(50))  # BUY, LEARNING - the actual dual-gate decision
+    entry_confidence = db.Column(db.Float)  # 0-100 AI confidence at entry
+    lifecycle_stage_at_entry = db.Column(db.String(50))  # Chart lifecycle at entry
+    trend_direction_at_entry = db.Column(db.String(50))  # Chart trend at entry
+    trend_score_at_entry = db.Column(db.Integer)  # -5 to +5 trend score at entry
     
     # Exit 1 (TP #1 or SELL)
     exit1_timestamp = db.Column(db.DateTime)

@@ -1,0 +1,92 @@
+2025-11-27 04:41:19.49
+3b83ee0a
+User
+2025-11-27 03:41:19,491 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: TROLLFACE2 buy sent 3339.2s ago (TTL: 86400s)
+2025-11-27 04:41:19.49
+3b83ee0a
+User
+2025-11-27 03:41:19,491 - __main__ - INFO - ⏭️ EARLY FILTER: TROLLFACE2 already has signal sent - skipping expensive processing
+2025-11-27 04:44:21.75
+3b83ee0a
+User
+2025-11-27 03:44:21,752 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: TROLLFACE2 (dexId: pumpfun-amm)
+2025-11-27 04:44:21.75
+3b83ee0a
+User
+2025-11-27 03:44:21,755 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: TROLLFACE2 ($110130 MC)
+2025-11-27 04:44:21.76
+3b83ee0a
+User
+2025-11-27 03:44:21,769 - solana_tracker_discovery - INFO - ✅ Added token to batch: TROLLFACE2 - Pipeline will handle security verification
+2025-11-27 04:44:25.24
+3b83ee0a
+User
+2025-11-27 03:44:25,244 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: TROLLFACE2
+2025-11-27 04:44:25.24
+3b83ee0a
+User
+2025-11-27 03:44:25,244 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating TROLLFACE2 - retry system candidate
+2025-11-27 04:44:25.24
+3b83ee0a
+User
+2025-11-27 03:44:25,246 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for TROLLFACE2 - allowing processing
+2025-11-27 04:44:25.24
+3b83ee0a
+User
+2025-11-27 03:44:25,247 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: TROLLFACE2 buy sent 3524.9s ago (TTL: 86400s)
+2025-11-27 04:44:25.24
+3b83ee0a
+User
+2025-11-27 03:44:25,248 - __main__ - INFO - ⏭️ EARLY FILTER: TROLLFACE2 already has signal sent - skipping expensive processing
+2025-11-27 05:33:43.89
+3b83ee0a
+User
+2025-11-27 04:33:43,899 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: TROLLFACE2 (dexId: pumpfun-amm)
+2025-11-27 05:33:43.90
+3b83ee0a
+User
+2025-11-27 04:33:43,901 - solana_tracker_discovery - INFO - ✅ Age validated: TROLLFACE2 (171.8 min old)
+2025-11-27 05:36:50.86
+3b83ee0a
+User
+2025-11-27 04:36:50,863 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: TROLLFACE2 (dexId: pumpfun-amm)
+2025-11-27 05:36:50.86
+3b83ee0a
+User
+2025-11-27 04:36:50,865 - solana_tracker_discovery - INFO - ✅ Age validated: TROLLFACE2 (174.9 min old)
+2025-11-27 05:36:50.86
+3b83ee0a
+User
+2025-11-27 04:36:50,865 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: TROLLFACE2 ($106833 MC)
+2025-11-27 05:36:50.87
+3b83ee0a
+User
+2025-11-27 04:36:50,878 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for TROLLFACE2 - allowing processing
+2025-11-27 05:36:54.98
+3b83ee0a
+User
+2025-11-27 04:36:54,986 - __main__ - INFO - ⏭️ EARLY FILTER: TROLLFACE2 already has signal sent - skipping expensive processing
+2025-11-27 05:36:54.98
+3b83ee0a
+User
+2025-11-27 04:36:54,986 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: TROLLFACE2 buy sent 6674.7s ago (TTL: 86400s)
+2025-11-27 05:39:55.37
+3b83ee0a
+User
+2025-11-27 04:39:55,374 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: TROLLFACE2 (dexId: pumpfun-amm)
+2025-11-27 05:39:55.37
+3b83ee0a
+User
+2025-11-27 04:39:55,376 - solana_tracker_discovery - INFO - ✅ Age validated: TROLLFACE2 (178.0 min old)
+2025-11-27 05:39:55.39
+3b83ee0a
+User
+2025-11-27 04:39:55,399 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for TROLLFACE2 - allowing processing
+2025-11-27 05:43:02.78
+3b83ee0a
+User
+2025-11-27 04:43:02,780 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: TROLLFACE2 (dexId: pumpfun-amm)
+2025-11-27 05:43:02.78
+3b83ee0a
+User
+2025-11-27 04:43:02,782 - solana_tracker_discovery - INFO - ✅ Age validated: TROLLFACE2 (181.1 min old)
