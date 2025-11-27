@@ -1,0 +1,77 @@
+
+2025-11-27 17:33:43.88
+42b1a57a
+User
+2025-11-27 16:33:43,881 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $59,513 → $61,243 for Nyan Cat (using accurate on-chain data (was $59,513))
+2025-11-27 17:33:43.88
+42b1a57a
+User
+2025-11-27 16:33:43,881 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $561,186 for Nyan Cat (missing data)
+2025-11-27 17:33:43.88
+42b1a57a
+User
+2025-11-27 16:33:43,881 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Nyan Cat (missing data)
+2025-11-27 17:36:59.59
+42b1a57a
+User
+2025-11-27 16:36:59,598 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Nyan Cat (dexId: pumpfun-amm)
+2025-11-27 17:36:59.60
+42b1a57a
+User
+2025-11-27 16:36:59,600 - solana_tracker_discovery - INFO - ✅ Age validated: Nyan Cat (592.9 min old)
+2025-11-27 17:36:59.60
+42b1a57a
+User
+2025-11-27 16:36:59,600 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Nyan Cat ($342307 MC)
+2025-11-27 17:37:03.64
+42b1a57a
+User
+2025-11-27 16:37:03,646 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Nyan Cat
+2025-11-27 17:37:03.65
+42b1a57a
+User
+2025-11-27 16:37:03,650 - __main__ - INFO - 💾 Saved Nyan Cat (9BVn3Y8t...) to memory to prevent reprocessing
+2025-11-27 17:43:24.39
+42b1a57a
+User
+2025-11-27 16:43:24,393 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Nyan Cat (dexId: pumpfun-amm)
+2025-11-27 17:43:24.39
+42b1a57a
+User
+2025-11-27 16:43:24,395 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Nyan Cat ($316947 MC)
+2025-11-27 17:43:24.39
+42b1a57a
+User
+2025-11-27 16:43:24,395 - solana_tracker_discovery - INFO - ✅ Age validated: Nyan Cat (599.3 min old)
+2025-11-27 17:46:34.33
+42b1a57a
+User
+2025-11-27 16:46:34,335 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Nyan Cat (dexId: pumpfun-amm)
+2025-11-27 17:46:34.33
+42b1a57a
+User
+2025-11-27 16:46:34,337 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Nyan Cat ($314359 MC)
+2025-11-27 17:46:34.34
+42b1a57a
+User
+2025-11-27 16:46:34,345 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Nyan Cat - MC=$314,359, Vol/MC: 1.8x, Age: 602.5m - EXACTLY THE B2F WINDOW!
+2025-11-27 17:49:43.39
+42b1a57a
+User
+2025-11-27 16:49:43,396 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Nyan Cat (dexId: pumpfun-amm)
+2025-11-27 17:49:46.71
+42b1a57a
+User
+2025-11-27 16:49:46,719 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Nyan Cat (9BVn3Y8t...)
+2025-11-27 19:03:13.63
+42b1a57a
+User
+2025-11-27 18:03:13,636 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Nyan Cat (dexId: pumpfun-amm)
+2025-11-27 19:03:13.63
+42b1a57a
+User
+2025-11-27 18:03:13,638 - solana_tracker_discovery - INFO - ✅ Age validated: Nyan Cat (679.1 min old)
+2025-11-27 19:03:17.23
+42b1a57a
+User
+2025-11-27 18:03:17,233 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Nyan Cat (9BVn3Y8t...)

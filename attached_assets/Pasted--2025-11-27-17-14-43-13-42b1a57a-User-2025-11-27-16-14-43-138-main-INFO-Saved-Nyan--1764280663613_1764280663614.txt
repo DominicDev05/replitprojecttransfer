@@ -1,0 +1,89 @@
+
+2025-11-27 17:14:43.13
+42b1a57a
+User
+2025-11-27 16:14:43,138 - __main__ - INFO - 💾 Saved Nyan Cat (9BVn3Y8t...) to memory to prevent reprocessing
+2025-11-27 17:14:43.13
+42b1a57a
+User
+2025-11-27 16:14:43,138 - __main__ - INFO - ✅ Data corrected by DexScreener for Nyan Cat
+2025-11-27 17:14:43.13
+42b1a57a
+User
+2025-11-27 16:14:43,138 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $488,593 for Nyan Cat (missing data)
+2025-11-27 17:14:43.13
+42b1a57a
+User
+2025-11-27 16:14:43,138 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $51,628 → $48,940 for Nyan Cat (using accurate on-chain data (was $51,628))
+2025-11-27 17:14:43.13
+42b1a57a
+User
+2025-11-27 16:14:43,138 - __main__ - INFO - 📈 Analyzing chart trends for Nyan Cat
+2025-11-27 17:14:43.13
+42b1a57a
+User
+2025-11-27 16:14:43,138 - __main__ - INFO - 🔍 Verifying data with DexScreener for Nyan Cat
+2025-11-27 17:14:43.13
+42b1a57a
+User
+2025-11-27 16:14:43,138 - dexscreener_data_verifier - INFO - ✅ Data corrected for Nyan Cat using DexScreener
+2025-11-27 17:14:43.13
+42b1a57a
+User
+2025-11-27 16:14:43,138 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Nyan Cat (missing data)
+2025-11-27 17:14:43.13
+42b1a57a
+User
+2025-11-27 16:14:43,138 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $29,174 for Nyan Cat (missing data)
+2025-11-27 17:14:43.14
+42b1a57a
+User
+2025-11-27 16:14:43,140 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Nyan Cat blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-27 17:17:46.60
+42b1a57a
+User
+2025-11-27 16:17:46,607 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Nyan Cat (dexId: pumpfun-amm)
+2025-11-27 17:17:46.60
+42b1a57a
+User
+2025-11-27 16:17:46,609 - solana_tracker_discovery - INFO - ✅ Age validated: Nyan Cat (573.7 min old)
+2025-11-27 17:24:04.63
+42b1a57a
+User
+2025-11-27 16:24:04,633 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Nyan Cat (dexId: pumpfun-amm)
+2025-11-27 17:24:08.04
+42b1a57a
+User
+2025-11-27 16:24:08,048 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Nyan Cat
+2025-11-27 17:24:08.04
+42b1a57a
+User
+2025-11-27 16:24:08,048 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Nyan Cat - retry system candidate
+2025-11-27 17:24:08.05
+42b1a57a
+User
+2025-11-27 16:24:08,050 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Nyan Cat - allowing processing
+2025-11-27 17:24:08.05
+42b1a57a
+User
+2025-11-27 16:24:08,051 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Nyan Cat passed all deduplication layers
+2025-11-27 17:24:08.05
+42b1a57a
+User
+2025-11-27 16:24:08,052 - __main__ - INFO - 🔍 Verifying data with DexScreener for Nyan Cat
+2025-11-27 17:24:08.05
+42b1a57a
+User
+2025-11-27 16:24:08,052 - __main__ - INFO - 💾 Saved Nyan Cat (9BVn3Y8t...) to memory to prevent reprocessing
+2025-11-27 17:24:08.16
+42b1a57a
+User
+2025-11-27 16:24:08,168 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $59,450 → $59,059 for Nyan Cat (using accurate on-chain data (was $59,450))
+2025-11-27 17:24:08.16
+42b1a57a
+User
+2025-11-27 16:24:08,168 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Nyan Cat: MC=$333,600, Liquidity=$59,059 (Ratio: 5.6x)
+2025-11-27 17:24:08.16
+42b1a57a
+User
+2025-11-27 16:24:08,168 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $20,288 for Nyan Cat (missing data)

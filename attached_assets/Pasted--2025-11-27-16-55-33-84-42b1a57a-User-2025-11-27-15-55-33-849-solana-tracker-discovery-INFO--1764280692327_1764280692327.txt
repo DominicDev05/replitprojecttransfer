@@ -1,0 +1,113 @@
+
+2025-11-27 16:55:33.84
+42b1a57a
+User
+2025-11-27 15:55:33,849 - solana_tracker_discovery - INFO - ✅ Age validated: Nyan Cat (551.5 min old)
+2025-11-27 16:55:33.84
+42b1a57a
+User
+2025-11-27 15:55:33,849 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Nyan Cat ($330524 MC)
+2025-11-27 16:58:41.71
+42b1a57a
+User
+2025-11-27 15:58:41,715 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Nyan Cat (dexId: pumpfun-amm)
+2025-11-27 17:01:50.77
+42b1a57a
+User
+2025-11-27 16:01:50,773 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Nyan Cat (dexId: pumpfun-amm)
+2025-11-27 17:01:50.77
+42b1a57a
+User
+2025-11-27 16:01:50,775 - solana_tracker_discovery - INFO - ✅ Age validated: Nyan Cat (557.7 min old)
+2025-11-27 17:05:02.68
+42b1a57a
+User
+2025-11-27 16:05:02,688 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Nyan Cat (dexId: pumpfun-amm)
+2025-11-27 17:05:02.69
+42b1a57a
+User
+2025-11-27 16:05:02,690 - solana_tracker_discovery - INFO - ✅ BASIC VALIDATION PASSED: Nyan Cat ($196140 MC)
+2025-11-27 17:05:02.69
+42b1a57a
+User
+2025-11-27 16:05:02,690 - solana_tracker_discovery - INFO - ✅ Age validated: Nyan Cat (560.9 min old)
+2025-11-27 17:08:13.27
+42b1a57a
+User
+2025-11-27 16:08:13,269 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Nyan Cat (dexId: pumpfun-amm)
+2025-11-27 17:08:13.27
+42b1a57a
+User
+2025-11-27 16:08:13,271 - solana_tracker_discovery - INFO - ✅ Age validated: Nyan Cat (564.1 min old)
+2025-11-27 17:11:25.41
+42b1a57a
+User
+2025-11-27 16:11:25,414 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: Nyan Cat (dexId: pumpfun-amm)
+2025-11-27 17:11:25.43
+42b1a57a
+User
+2025-11-27 16:11:25,435 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Nyan Cat - MC=$216,873, Vol/MC: 2.1x, Age: 567.3m - EXACTLY THE B2F WINDOW!
+2025-11-27 17:11:31.89
+42b1a57a
+User
+2025-11-27 16:11:31,893 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Nyan Cat
+2025-11-27 17:11:31.89
+42b1a57a
+User
+2025-11-27 16:11:31,893 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Nyan Cat - retry system candidate
+2025-11-27 17:11:31.89
+42b1a57a
+User
+2025-11-27 16:11:31,895 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Nyan Cat - allowing processing
+2025-11-27 17:11:31.89
+42b1a57a
+User
+2025-11-27 16:11:31,897 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Nyan Cat passed all deduplication layers
+2025-11-27 17:11:31.89
+42b1a57a
+User
+2025-11-27 16:11:31,898 - __main__ - INFO - 💾 Saved Nyan Cat (9BVn3Y8t...) to memory to prevent reprocessing
+2025-11-27 17:11:31.89
+42b1a57a
+User
+2025-11-27 16:11:31,898 - __main__ - INFO - 🔍 Verifying data with DexScreener for Nyan Cat
+2025-11-27 17:11:31.94
+42b1a57a
+User
+2025-11-27 16:11:31,946 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Nyan Cat (missing data)
+2025-11-27 17:11:31.94
+42b1a57a
+User
+2025-11-27 16:11:31,945 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Nyan Cat: MC=$230,801, Liquidity=$48,940 (Ratio: 4.7x)
+2025-11-27 17:11:31.94
+42b1a57a
+User
+2025-11-27 16:11:31,946 - __main__ - INFO - 📈 Analyzing chart trends for Nyan Cat
+2025-11-27 17:11:31.94
+42b1a57a
+User
+2025-11-27 16:11:31,946 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $47,448 → $48,940 for Nyan Cat (using accurate on-chain data (was $47,448))
+2025-11-27 17:11:31.94
+42b1a57a
+User
+2025-11-27 16:11:31,946 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $29,174 for Nyan Cat (missing data)
+2025-11-27 17:11:31.94
+42b1a57a
+User
+2025-11-27 16:11:31,946 - __main__ - INFO - ✅ Data corrected by DexScreener for Nyan Cat
+2025-11-27 17:11:31.94
+42b1a57a
+User
+2025-11-27 16:11:31,946 - dexscreener_data_verifier - INFO - ✅ Data corrected for Nyan Cat using DexScreener
+2025-11-27 17:11:31.94
+42b1a57a
+User
+2025-11-27 16:11:31,946 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $488,593 for Nyan Cat (missing data)
+2025-11-27 17:11:32.38
+42b1a57a
+User
+2025-11-27 16:11:32,384 - __main__ - WARNING - ⚠️ CHART SAFETY FILTER: Nyan Cat blocked - Token overextended - likely post-pump blow-off top (signals=5)
+2025-11-27 17:14:43.13
+42b1a57a
+User
+2025-11-27 16:14:43,134 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Nyan Cat
