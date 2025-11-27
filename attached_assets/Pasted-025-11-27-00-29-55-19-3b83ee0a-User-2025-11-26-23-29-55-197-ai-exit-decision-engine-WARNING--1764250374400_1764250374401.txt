@@ -1,0 +1,96 @@
+025-11-27 00:29:55.19
+3b83ee0a
+User
+2025-11-26 23:29:55,197 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 00:30:59.06
+3b83ee0a
+User
+2025-11-26 23:30:59,064 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 00:32:06.23
+3b83ee0a
+User
+2025-11-26 23:32:06,232 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 00:34:24.43
+3b83ee0a
+User
+2025-11-26 23:34:24,434 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 00:36:44.53
+3b83ee0a
+User
+2025-11-26 23:36:44,533 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 00:37:49.17
+3b83ee0a
+User
+2025-11-26 23:37:49,177 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 00:38:53.53
+3b83ee0a
+User
+2025-11-26 23:38:53,538 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 00:39:58.08
+3b83ee0a
+User
+2025-11-26 23:39:58,084 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 00:41:02.13
+3b83ee0a
+User
+2025-11-26 23:41:02,134 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 00:43:19.68
+3b83ee0a
+User
+2025-11-26 23:43:19,689 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 00:46:35.93
+3b83ee0a
+User
+2025-11-26 23:46:35,933 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 02:46:59.29
+3b83ee0a
+User
+2025-11-27 01:46:59,295 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 02:53:29.05
+3b83ee0a
+User
+2025-11-27 01:53:29,056 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 02:56:55.47
+3b83ee0a
+User
+2025-11-27 01:56:55,470 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 02:58:04.68
+3b83ee0a
+User
+2025-11-27 01:58:04,680 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 03:06:32.03
+3b83ee0a
+User
+2025-11-27 02:06:32,030 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 03:15:57.64
+3b83ee0a
+User
+2025-11-27 02:15:57,643 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 03:17:00.36
+3b83ee0a
+User
+2025-11-27 02:17:00,364 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 03:18:04.76
+3b83ee0a
+User
+2025-11-27 02:18:04,760 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 03:18:05.43
+3b83ee0a
+User
+2025-11-27 02:18:05,436 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 03:19:15.64
+3b83ee0a
+User
+2025-11-27 02:19:15,645 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 03:20:19.50
+3b83ee0a
+User
+2025-11-27 02:20:19,507 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 03:21:23.30
+3b83ee0a
+User
+2025-11-27 02:21:23,307 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-11-27 03:47:02.49
+3b83ee0a
+User
+2025-11-27 02:47:02,498 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)

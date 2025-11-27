@@ -1,0 +1,100 @@
+2025-11-27 14:20:09.68
+3b83ee0a
+User
+2025-11-27 13:20:09,688 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-11-27 14:20:09.68
+3b83ee0a
+User
+2025-11-27 13:20:09,687 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-11-27 14:20:09.68
+3b83ee0a
+User
+2025-11-27 13:20:09,688 - chart_analyzer - INFO - Distance to resistance: 16.0% (far_from_resistance)
+2025-11-27 14:20:09.68
+3b83ee0a
+User
+2025-11-27 13:20:09,688 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-27 14:20:09.68
+3b83ee0a
+User
+2025-11-27 13:20:09,688 - chart_analyzer - INFO - Distance to support: 12.7% (far_from_support)
+2025-11-27 14:20:09.68
+3b83ee0a
+User
+2025-11-27 13:20:09,687 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000036, peak_distance=13.8%, h1_change=29.7%, entry_signal=GOOD_MOMENTUM
+2025-11-27 14:20:09.68
+3b83ee0a
+User
+2025-11-27 13:20:09,688 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00012443 (weak), Resistance=$0.00016537 (weak)
+2025-11-27 14:20:09.68
+3b83ee0a
+User
+2025-11-27 13:20:09,687 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-11-27 14:23:14.75
+3b83ee0a
+User
+2025-11-27 13:23:14,752 - chart_analyzer - INFO - Retrieved price history for 6PMxgDRnbyAfi4K1kvYH5VShxtR1pZYGrTn4EqYBjjNk: 2 data points
+2025-11-27 14:23:14.75
+3b83ee0a
+User
+2025-11-27 13:23:14,753 - chart_analyzer - INFO - S/R: Support=unknown, Resistance=unknown
+2025-11-27 14:23:14.75
+3b83ee0a
+User
+2025-11-27 13:23:14,753 - chart_analyzer - INFO - 📊 Trend Score: -2 (direction=neutral, stage=death)
+2025-11-27 14:23:14.75
+3b83ee0a
+User
+2025-11-27 13:23:14,753 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, death stage, score=-2
+2025-11-27 14:23:14.75
+3b83ee0a
+User
+2025-11-27 13:23:14,753 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2025-11-27 14:23:14.75
+3b83ee0a
+User
+2025-11-27 13:23:14,753 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.001476, peak_distance=87.5%, h1_change=0.0%, entry_signal=NEUTRAL
+2025-11-27 14:23:14.76
+3b83ee0a
+User
+2025-11-27 13:23:14,762 - chart_analyzer - INFO - Using cached price history for FwUgtxHRXPjEmCcXkCQ8KZa8hdUPRuByxNQEZcFypump
+2025-11-27 14:23:14.76
+3b83ee0a
+User
+2025-11-27 13:23:14,762 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-11-27 14:23:14.76
+3b83ee0a
+User
+2025-11-27 13:23:14,762 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000036, peak_distance=-1.2%, h1_change=67.6%, entry_signal=GOOD_MOMENTUM
+2025-11-27 14:23:14.76
+3b83ee0a
+User
+2025-11-27 13:23:14,762 - chart_analyzer - INFO - 🔍 Starting chart analysis for FwUgtxHRXPjEmCcXkCQ8KZa8hdUPRuByxNQEZcFypump
+2025-11-27 14:23:14.76
+3b83ee0a
+User
+2025-11-27 13:23:14,762 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-11-27 14:23:14.76
+3b83ee0a
+User
+2025-11-27 13:23:14,763 - chart_analyzer - INFO - Distance to resistance: -1.2% (at_resistance)
+2025-11-27 14:23:14.76
+3b83ee0a
+User
+2025-11-27 13:23:14,763 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00012520 (weak), Resistance=$0.00016622 (weak)
+2025-11-27 14:23:14.76
+3b83ee0a
+User
+2025-11-27 13:23:14,763 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=at_resistance
+2025-11-27 14:23:14.76
+3b83ee0a
+User
+2025-11-27 13:23:14,763 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-27 14:23:14.76
+3b83ee0a
+User
+2025-11-27 13:23:14,763 - chart_analyzer - INFO - Distance to support: 25.6% (far_from_support)
+2025-11-27 14:26:24.58
+3b83ee0a
+User
+2025-11-27 13:26:24,581 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.001476, peak_distance=87.5%, h1_change=0.0%, entry_signal=NEUTRAL
