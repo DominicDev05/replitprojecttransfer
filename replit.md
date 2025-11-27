@@ -101,6 +101,28 @@ ChartAnalyzer now calculates explicit support/resistance levels using:
 - `⚠️ SUPPORT BREAK DETECTED:` - Price broke below support
 - `📊 Support/Resistance:` - Danger Index using S/R data
 
+### Chart Analysis Audit Columns (Nov 27, 2025)
+**Root cause identified**: Bad trades (SHIB -28%, York -42%, Bratziez -50%) entered at peaks with "bullish trend, growth stage" but chart safety filter only blocks tokens that ALREADY crashed, not tokens about to crash.
+
+**Solution - Audit Trail for AI Learning**:
+Added structured chart analysis columns to 4 database tables for AI learning:
+- `discovered_tokens`: lifecycle_stage, trend_direction, trend_score, ai_confidence, conviction_score
+- `signal_history`: conviction_score, ai_confidence, lifecycle_stage, trend_direction
+- `entry_chart_patterns`: trend_score, lifecycle_stage, peak_distance_pct, h1_change
+- `token_performance`: signal_type, entry_confidence, lifecycle_stage_at_entry, trend_direction_at_entry
+
+**Migration Required**:
+SQL migration script created at `migrations/add_missing_audit_columns.sql`. User must run on production database to add the 20 missing columns.
+
+**Code Changes**:
+- `models.py`: Added new columns to ORM models
+- `utils/discovery_deduplicator.py`: Updated mark_token_discovered() and update_token_signal_sent() to accept and save chart analysis data
+- `unified_sender.py`: Updated _record_signal_to_database() to populate chart analysis columns
+- `start_bot.py`: Updated update_token_signal_sent() calls to pass chart analysis data
+
+**Purpose**:
+These columns capture the exact chart state at entry time, enabling future AI analysis of "what did the chart look like when we entered tokens that later crashed?" - critical for building predictive peak detection.
+
 ## External Dependencies
 
 ### Primary APIs
