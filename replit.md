@@ -123,6 +123,34 @@ SQL migration script created at `migrations/add_missing_audit_columns.sql`. User
 **Purpose**:
 These columns capture the exact chart state at entry time, enabling future AI analysis of "what did the chart look like when we entered tokens that later crashed?" - critical for building predictive peak detection.
 
+### Overextended Filter Removal (Nov 27, 2025)
+**Root cause identified**: NYAN Cat token was blocked by "overextended" filter at $352K, went to $1M (3x gain missed!). The filter blocked it 5+ times with "Token overextended - likely post-pump blow-off top".
+
+**Problem**: The "overextended" detection was designed to prevent entry at vertical parabolic tops, but memecoins are SUPPOSED to be volatile. What looks like a "blow-off top" often keeps pumping.
+
+**Solution - Remove overextended blocking**:
+The `should_block_signal()` function in `chart_analyzer.py` no longer blocks tokens that appear "overextended". This includes:
+- Removed: `entry_signal == 'AVOID_OVEREXTENDED'` check
+- Removed: `overextended_signals >= 4` threshold blocking
+
+**What still blocks**:
+- Death spiral (trend_direction == 'death_spiral')
+- Extreme crashes (80%+ from peak)
+- Massive 1h drops (>40% in 1 hour)
+- Extremely bearish trend (score <= -4)
+- Death lifecycle stage
+
+**User insight**: "The overextended filter blocks more winners than losers - memecoins are volatile by nature!"
+
+### TP/SELL Logic Fix (Nov 27, 2025)
+**Problem**: TP2/TP3 signals were firing for tokens with NEGATIVE ROI (-3%, -9%). You can't "take profit" on a loss!
+
+**Solution - Profitability check at source**:
+1. `ai_exit_decision_engine.py`: When ROI < 0, partial exit is NOT offered as an option. AI only sees HOLD or FULL SELL.
+2. `tp_scheduler.py`: TP2/TP3 now require `current_roi_pct > 0` (matching TP1 behavior)
+
+**Result**: When in the red, AI only chooses between HOLD (wait for recovery) or SELL (stop loss). No more "Take Profit" signals on losing positions.
+
 ## External Dependencies
 
 ### Primary APIs

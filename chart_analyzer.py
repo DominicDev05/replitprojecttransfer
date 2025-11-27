@@ -777,6 +777,13 @@ class ChartAnalyzer:
             
         Returns:
             Tuple of (should_block, reason)
+            
+        🔥 Nov 27, 2025 - NYAN Cat Fix:
+        REMOVED "overextended" blocking - memecoins are volatile by nature!
+        NYAN looked "overextended" at $352K but went to $1M (3x).
+        User's insight: "The overextended filter blocks more winners than losers"
+        
+        Only block truly dead tokens (death spiral, crashed 80%+, death stage).
         """
         if not analysis.get('analysis_available', False):
             return False, "No chart data available"
@@ -786,29 +793,24 @@ class ChartAnalyzer:
         lifecycle_stage = analysis.get('lifecycle_stage', 'unknown')
         peak_distance = analysis.get('peak_distance_pct', 0)
         h1_change = analysis.get('h1_change', 0)
-        indicators = analysis.get('indicators', {})
         
-        # CRITICAL BUG FIX: Block tokens in blow-off top phase (post-pump detection)
-        # This prevents entry at vertical parabolic tops like joffrey epstoon at $160K peak
-        entry_signal = indicators.get('entry_signal', 'NEUTRAL')
-        overextended_signals = indicators.get('overextended_signals', 0)
+        # 🔥 REMOVED: Overextended/blow-off top detection (Nov 27, 2025)
+        # This was blocking winners like NYAN that looked "pumpy" but kept running
+        # Memecoins are SUPPOSED to be volatile - vertical moves are normal, not warning signs
         
-        if entry_signal == 'AVOID_OVEREXTENDED' or overextended_signals >= 4:
-            return True, f"Token overextended - likely post-pump blow-off top (signals={overextended_signals})"
-        
-        # Hard blocks for death spiral
+        # Hard blocks for death spiral ONLY
         if trend_direction == 'death_spiral':
             return True, f"Death spiral detected (trend_score={trend_score})"
         
-        # Block extreme crashes
+        # Block extreme crashes (80%+ from peak = truly dead)
         if peak_distance > 80:
             return True, f"Token crashed {peak_distance:.1f}% from peak"
         
-        # Block massive recent drops
+        # Block massive recent drops (40%+ in 1hr = active dump)
         if h1_change < -40:
             return True, f"Massive 1h drop: {h1_change:.1f}%"
         
-        # Block if trend score is too negative
+        # Block if trend score is extremely negative
         if trend_score <= -4:
             return True, f"Extremely bearish trend (score={trend_score})"
         
