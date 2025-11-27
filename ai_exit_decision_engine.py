@@ -982,25 +982,9 @@ class AIExitDecisionEngine:
                 exit_score_result=context.get('exit_score_result')  # NEW: Smart Exit AI learning data
             )
             
-            # 🔥 Nov 27, 2025 - Pnut Fix: Convert negative-ROI partial exits to 100% SELL
-            # You can't "take profit" when there's no profit - that's a STOP LOSS
-            if decision.action_type == 'partial' and current_roi < 0:
-                original_percent = decision.percent_to_exit
-                original_reason = decision.reasoning
-                
-                logger.warning(f"🔄 CONVERTING PARTIAL → FULL SELL: ROI is negative ({current_roi:.1f}%)")
-                logger.warning(f"   Original: {original_percent:.0f}% partial exit")
-                logger.warning(f"   Converted: 100% full exit (STOP LOSS)")
-                
-                # Convert to full sell
-                decision.action_type = 'full'
-                decision.percent_to_exit = 100.0
-                decision.reasoning = f"⛔ STOP LOSS (converted from partial): {original_reason}. ROI: {current_roi:.1f}% - exiting 100% to cut losses."
-                
-                # Update risk assessment
-                decision.risk_assessment['converted_from_partial'] = True
-                decision.risk_assessment['original_percent'] = original_percent
-                decision.risk_assessment['stop_loss'] = True
+            # 🔥 Nov 27, 2025 - Pnut Fix: Partial exits are now blocked upstream in _evaluate_potential_actions
+            # when ROI < 0. The AI only sees HOLD or FULL SELL as options when in the red.
+            # No conversion needed here - AI's decision is already correct.
             
             # Log decision for learning - save to production database
             self._log_decision(decision, token_data, tracking_state, context)
@@ -1092,20 +1076,24 @@ class AIExitDecisionEngine:
             'upside_potential': context.get('momentum_score', 0.5)
         })
         
-        # Action 2: Partial exit (20-60%)
-        # 🎯 DYNAMIC SCORING: No hardcoded ROI thresholds - AI decides based on conditions
-        # Always consider partial exits (no ROI gates) - let scoring decide
-        partial_score = self._score_partial_exit(context, tracking_state, token_data)
-        percent = self._calculate_optimal_partial_percent(context)
-        actions.append({
-            'type': 'partial',
-            'percent': percent,
-            'score': partial_score,
-            'reasoning': self._generate_partial_exit_reasoning(context, percent),
-            'confidence': partial_score,
-            'risk_assessment': self._assess_partial_exit_risk(context),
-            'upside_potential': context.get('momentum_score', 0.5) * 0.7  # Reduced after partial
-        })
+        # Action 2: Partial exit (20-60%) - ONLY when in profit!
+        # 🔥 Nov 27, 2025 - Pnut Fix: You can't "take profit" when there's no profit
+        # If ROI < 0, don't even offer partial as an option - AI only sees HOLD or FULL SELL
+        # This prevents AI confusion and ensures accurate learning data
+        if current_roi >= 0:
+            partial_score = self._score_partial_exit(context, tracking_state, token_data)
+            percent = self._calculate_optimal_partial_percent(context)
+            actions.append({
+                'type': 'partial',
+                'percent': percent,
+                'score': partial_score,
+                'reasoning': self._generate_partial_exit_reasoning(context, percent),
+                'confidence': partial_score,
+                'risk_assessment': self._assess_partial_exit_risk(context),
+                'upside_potential': context.get('momentum_score', 0.5) * 0.7  # Reduced after partial
+            })
+        else:
+            logger.debug(f"📉 Partial exit NOT offered: ROI is negative ({current_roi:.1f}%) - only HOLD or SELL available")
         
         # Action 3: Full exit
         # 🎯 DYNAMIC SCORING: Always consider full exit - let scoring decide based on exhaustion signals
