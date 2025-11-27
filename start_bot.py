@@ -1177,7 +1177,12 @@ async def main():
                                                                 token_symbol=symbol,
                                                                 entry_price=entry_price,
                                                                 entry_market_cap=entry_mc,
-                                                                entry_liquidity=safe_liquidity
+                                                                entry_liquidity=safe_liquidity,
+                                                                lifecycle_stage=token_data.get('lifecycle_stage'),
+                                                                trend_direction=token_data.get('trend_direction'),
+                                                                trend_score=token_data.get('trend_score'),
+                                                                ai_confidence=final_confidence,
+                                                                conviction_score=conviction_score
                                                             )
 
                                                             # 🔥 CRITICAL: Check return value (can be False if token not found)
@@ -1280,7 +1285,12 @@ async def main():
                                                         token_symbol=symbol,
                                                         entry_price=entry_price,
                                                         entry_market_cap=entry_mc,
-                                                        entry_liquidity=safe_liquidity
+                                                        entry_liquidity=safe_liquidity,
+                                                        lifecycle_stage=token_data.get('lifecycle_stage'),
+                                                        trend_direction=token_data.get('trend_direction'),
+                                                        trend_score=token_data.get('trend_score'),
+                                                        ai_confidence=final_confidence,
+                                                        conviction_score=conviction_score
                                                     )
                                                     logger.warning(f"⚠️ Updated discovered_tokens with monitoring=FALSE")
                                                 except Exception as e:
