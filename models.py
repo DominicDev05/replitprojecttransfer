@@ -415,6 +415,10 @@ class SignalHistory(db.Model):
     lifecycle_stage = db.Column(db.String(50))  # Chart lifecycle at signal
     trend_direction = db.Column(db.String(50))  # Chart trend at signal
     
+    # 🆕 Exhaustion metrics at entry (Nov 28, 2025 - Entry timing fix)
+    exhaustion_score = db.Column(db.Integer)  # 0-100 exhaustion score at entry
+    exhaustion_level = db.Column(db.String(20))  # SAFE, CAUTION, DANGER
+    
     # Monitoring state
     monitoring_active = db.Column(db.Boolean, default=True)  # False after SELL or 3rd TP
     tp_count = db.Column(db.Integer, default=0)  # Running count of TP signals

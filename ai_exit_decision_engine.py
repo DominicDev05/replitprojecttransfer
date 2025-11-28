@@ -543,6 +543,26 @@ class TechnicalContextAggregator:
                 prospective_danger += 0.1
                 prospective_signals.append(f"ROI {current_roi:.1f}% diverging from danger score")
             
+            # 🔥 PROSPECTIVE SIGNAL E: SUSTAINED DRAWDOWN (Nov 28, 2025 - Mirage Fix)
+            # Problem: Mirage bled for 3 hours with 61.5% drawdown before failsafe triggered
+            # Solution: If significant drawdown persists for 20+ minutes, add danger
+            # This catches slow-bleed trades BEFORE the emergency failsafe
+            drawdown_from_peak = self._safe_float(context.get('drawdown_from_peak'), 0)
+            time_since_ath = self._safe_float(context.get('time_since_ath_minutes'), 0)
+            
+            if drawdown_from_peak >= 35 and time_since_ath >= 20:
+                # Severe sustained drawdown - should have recovered by now
+                prospective_danger += 0.35
+                prospective_signals.append(f"Sustained {drawdown_from_peak:.0f}% drawdown for {time_since_ath:.0f}min")
+            elif drawdown_from_peak >= 25 and time_since_ath >= 30:
+                # Moderate but prolonged drawdown
+                prospective_danger += 0.25
+                prospective_signals.append(f"Prolonged {drawdown_from_peak:.0f}% drawdown for {time_since_ath:.0f}min")
+            elif drawdown_from_peak >= 20 and current_roi < -15:
+                # Drawdown + negative ROI = trouble
+                prospective_danger += 0.2
+                prospective_signals.append(f"{drawdown_from_peak:.0f}% drawdown with {current_roi:.0f}% ROI")
+            
             # Cap prospective danger at 0.4 (it's a supplement, not override)
             prospective_danger = min(0.4, prospective_danger)
             

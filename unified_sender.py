@@ -155,7 +155,10 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                     conviction_score=token_data.get('conviction_score'),
                     ai_confidence=token_data.get('ai_confidence'),
                     lifecycle_stage=token_data.get('lifecycle_stage'),
-                    trend_direction=token_data.get('trend_direction')
+                    trend_direction=token_data.get('trend_direction'),
+                    # 🆕 Nov 28, 2025: Exhaustion metrics at entry for AI learning
+                    exhaustion_score=token_data.get('exhaustion_score'),
+                    exhaustion_level=token_data.get('exhaustion_level')
                 )
                 db.session.add(signal_record)
                 db.session.flush()  # Get signal_id before commit
