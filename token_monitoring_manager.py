@@ -319,14 +319,20 @@ def build_enriched_token_data(state: TrackingState) -> dict:
         "symbol": state.symbol,
         "name": state.name,
         "entry_market_cap": state.entry_market_cap,
-        "current_market_cap": state.current_market_cap,  # **FIX: Add current market cap for AI**
+        "market_cap": state.current_market_cap,  # 🔥 FIX Nov 28: Add as 'market_cap' for exit signal fallback
+        "current_market_cap": state.current_market_cap,
+        "entry_price": state.entry_price,  # 🔥 FIX Nov 28: Add entry price for AI learning
+        "price": state.current_price,  # 🔥 FIX Nov 28: Add current price
         "entry_liquidity": getattr(state, 'entry_liquidity', 0),
-        "liquidity": getattr(state, 'current_liquidity', 0),  # **FIX: Add current liquidity for AI rug detection**
+        "liquidity": getattr(state, 'current_liquidity', 0),
         "chart_momentum": getattr(state, 'chart_momentum', 'neutral'),
         "social_strength": getattr(state, 'social_strength', 50),
         "conviction_score": getattr(state, 'conviction_score', 8),
-        "worst_drawdown_pct": state.worst_drawdown_pct,  # 🚨 CRITICAL: For learning classification - tokens that dip >25% are NOT successful
-        "monitoring_session_id": state.monitoring_session_id  # 🔥 FIX: Include session ID for session-aware TP numbering
+        "ai_confidence": getattr(state, 'ai_confidence', 0.0),  # 🔥 FIX Nov 28: Add AI confidence for learning
+        "max_roi_pct": state.max_roi_pct,  # 🔥 FIX Nov 28: CRITICAL - Track high-water mark for AI learning!
+        "max_roi": state.max_roi_pct,  # 🔥 FIX Nov 28: Also add as 'max_roi' for _record_exit_to_database compatibility
+        "worst_drawdown_pct": state.worst_drawdown_pct,
+        "monitoring_session_id": state.monitoring_session_id
     }
 
 class TokenMonitor:

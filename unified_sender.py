@@ -663,14 +663,25 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                     logger.warning(f"⚠️ [PERCENT_TO_EXIT] No exit_score_result provided - using 100% (emergency/manual exit)")
                     logger.warning(f"   Exit type: {exit_type}, ROI: {roi_percent:.1f}%, Token: {token_name}")
                 
+                # 🔥 FIX Nov 28, 2025: entry_market_cap was always 0 because monitoring passes 'market_cap' not 'entry_market_cap'
+                # This broke AI learning since Nov 4 - fallback to market_cap if entry_market_cap missing
+                entry_mcap = token_data.get('entry_market_cap') or token_data.get('market_cap', 0.0)
+                entry_px = token_data.get('entry_price') or token_data.get('price', 0.0)
+                entry_liq = token_data.get('entry_liquidity') or token_data.get('liquidity', 0.0)
+                
+                if entry_mcap > 0:
+                    logger.info(f"💾 [ENTRY DATA] MCap: ${entry_mcap:,.0f}, Price: ${entry_px:.10f}, Liquidity: ${entry_liq:,.0f}")
+                else:
+                    logger.warning(f"⚠️ [ENTRY DATA MISSING] No market cap found for {token_name}!")
+                
                 exit_record = ExitSignal(
                     token_address=token_address,
                     token_name=token_name,
                     token_symbol=token_data.get('symbol', 'UNK'),
                     entry_timestamp=dt.utcnow() - timedelta(hours=hours_held or 0),
-                    entry_price=token_data.get('entry_price', 0.0),
-                    entry_market_cap=token_data.get('entry_market_cap', 0.0),
-                    entry_liquidity=token_data.get('entry_liquidity', 0.0),
+                    entry_price=entry_px,
+                    entry_market_cap=entry_mcap,
+                    entry_liquidity=entry_liq,
                     # AI Learning features for pattern matching
                     entry_social_score=token_data.get('social_score', 50),
                     entry_tweet_count=token_data.get('tweet_count', 0),
