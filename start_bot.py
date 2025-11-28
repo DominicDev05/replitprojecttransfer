@@ -919,9 +919,65 @@ async def main():
 
                                 elif signal_type_decision == "BUY":
                                     logger.info(f"🚀 BUY SIGNAL: {token_name} - {signal_category}")
-                                    decision = "BUY"
-                                    signal_type = signal_category  # SNIPER, HIGH_CONVICTION, or EARLY_ENTRY
-                                    conviction_score = int(final_confidence / 10)  # Convert confidence to legacy score
+                                    
+                                    # 🔥 Nov 28, 2025 - MICRO-EXHAUSTION CHECK (Entry Timing Fix)
+                                    # Problem: Bot was buying at peaks (Boomer, MLG, Quby, Wukong)
+                                    # Solution: Check for peak exhaustion signals BEFORE approving BUY
+                                    try:
+                                        from micro_exhaustion_detector import analyze_entry_exhaustion
+                                        
+                                        exhaustion_result = analyze_entry_exhaustion(token_data, chart_analysis)
+                                        exhaustion_score = exhaustion_result.get('exhaustion_score', 0)
+                                        exhaustion_level = exhaustion_result.get('exhaustion_level', 'SAFE')
+                                        should_avoid = exhaustion_result.get('should_avoid_entry', False)
+                                        
+                                        # Store exhaustion data on token for tracking
+                                        token_data['exhaustion_score'] = exhaustion_score
+                                        token_data['exhaustion_level'] = exhaustion_level
+                                        token_data['exhaustion_reasoning'] = exhaustion_result.get('reasoning', '')
+                                        
+                                        # 📊 TELEMETRY: Log exhaustion check for production verification
+                                        # Uses existing ai_rejection_logger to persist to database
+                                        try:
+                                            from ai_rejection_logger import log_ai_rejection
+                                            log_ai_rejection(
+                                                token_data=token_data,
+                                                rejection_category="EXHAUSTION_CHECK",
+                                                rejection_reason=f"Level: {exhaustion_level}, Score: {exhaustion_score}/100, Avoided: {should_avoid}, Reason: {exhaustion_result.get('reasoning', '')[:100]}",
+                                                ai_confidence=final_confidence,
+                                                ai_conviction=conviction_score if 'conviction_score' in dir() else 0
+                                            )
+                                            logger.info(f"📊 Exhaustion telemetry logged: {token_name} - {exhaustion_level} ({exhaustion_score}/100)")
+                                        except Exception as db_err:
+                                            logger.debug(f"Exhaustion telemetry log failed: {db_err}")
+                                        
+                                        if should_avoid:
+                                            # Downgrade BUY to LEARNING when exhaustion is dangerous
+                                            logger.warning(f"🚫 EXHAUSTION BLOCK: {token_name} - {exhaustion_level} ({exhaustion_score}/100)")
+                                            logger.warning(f"   Reason: {exhaustion_result.get('reasoning', 'Peak detected')}")
+                                            logger.warning(f"   Original: BUY/{signal_category} → Downgraded to LEARNING")
+                                            
+                                            # Log rejection for learning
+                                            rejection_tracker.log_rejection(token_data, "EXHAUSTION_BLOCK", 
+                                                f"Peak exhaustion {exhaustion_level}: {exhaustion_result.get('reasoning', '')[:100]}")
+                                            
+                                            # Downgrade to LEARNING instead of full reject
+                                            # This way we still track performance to learn if exhaustion detection was correct
+                                            decision = "LEARNING"
+                                            signal_type = "LEARNING"
+                                            conviction_score = int(final_confidence / 10)
+                                            ai_reasoning = f"[EXHAUSTION DOWNGRADE] {exhaustion_result.get('reasoning', '')} | Original: {ai_reasoning}"
+                                        else:
+                                            decision = "BUY"
+                                            signal_type = signal_category  # SNIPER, HIGH_CONVICTION, or EARLY_ENTRY
+                                            conviction_score = int(final_confidence / 10)
+                                            logger.info(f"✅ Exhaustion check passed: {exhaustion_level} ({exhaustion_score}/100)")
+                                    except Exception as exh_error:
+                                        logger.error(f"Exhaustion check error for {token_name}: {exh_error}")
+                                        # On error, proceed with original BUY decision
+                                        decision = "BUY"
+                                        signal_type = signal_category
+                                        conviction_score = int(final_confidence / 10)
 
                                 else:
                                     logger.error(f"Unknown signal type: {signal_type_decision}")

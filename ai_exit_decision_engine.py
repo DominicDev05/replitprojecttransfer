@@ -279,7 +279,8 @@ class TechnicalContextAggregator:
                 velocity_danger = min(1.0, velocity_danger + 0.15)
             
             components['velocity_danger'] = velocity_danger
-            total_score += velocity_danger * 0.25  # 25% weight
+            # 🔥 Nov 28, 2025: Rebalanced weights to sum to 1.0 including prospective danger
+            total_score += velocity_danger * 0.22  # 22% weight (was 25%)
             
             # ============================================================
             # SIGNAL 2: SUPPORT BREAK / ATH DUMP SEVERITY (Enhanced Nov 26, 2025)
@@ -339,7 +340,7 @@ class TechnicalContextAggregator:
             components['support_danger'] = support_danger
             components['support_broken'] = support_broken
             components['support_proximity'] = support_proximity
-            total_score += support_danger * 0.20  # 20% weight
+            total_score += support_danger * 0.18  # 18% weight (was 20%)
             
             # ============================================================
             # SIGNAL 3: MULTI-TIMEFRAME REVERSAL CONFIRMATION
@@ -363,7 +364,7 @@ class TechnicalContextAggregator:
                 reversal_danger = 0.0  # No reversal signals
             
             components['reversal_danger'] = reversal_danger
-            total_score += reversal_danger * 0.20  # 20% weight
+            total_score += reversal_danger * 0.18  # 18% weight (was 20%)
             
             # ============================================================
             # SIGNAL 4: LIQUIDITY HEALTH (Rug Detection)
@@ -413,7 +414,7 @@ class TechnicalContextAggregator:
                     liquidity_danger = 0.0  # Adequate liquidity
             
             components['liquidity_danger'] = liquidity_danger
-            total_score += liquidity_danger * 0.15  # 15% weight
+            total_score += liquidity_danger * 0.12  # 12% weight (was 15%)
             
             # ============================================================
             # SIGNAL 5: VOLUME PROFILE (Buy Pressure vs Selling)
@@ -434,7 +435,7 @@ class TechnicalContextAggregator:
                 volume_danger = 0.1  # Normal
             
             components['volume_danger'] = volume_danger
-            total_score += volume_danger * 0.10  # 10% weight
+            total_score += volume_danger * 0.08  # 8% weight (was 10%)
             
             # ============================================================
             # SIGNAL 6: SOCIAL MOMENTUM SHIFT
@@ -458,7 +459,7 @@ class TechnicalContextAggregator:
                 social_danger = 0.0  # Good social momentum
             
             components['social_danger'] = social_danger
-            total_score += social_danger * 0.05  # 5% weight
+            total_score += social_danger * 0.04  # 4% weight (was 5%)
             
             # ============================================================
             # SIGNAL 7: REVERSAL RISK FROM CONTEXT
@@ -479,7 +480,82 @@ class TechnicalContextAggregator:
                 risk_danger = 0.0
             
             components['risk_danger'] = risk_danger
-            total_score += risk_danger * 0.05  # 5% weight
+            total_score += risk_danger * 0.04  # 4% weight (was 5%)
+            
+            # ============================================================
+            # SIGNAL 8: PROSPECTIVE DANGER (Nov 28, 2025 - Exit Timing Fix)
+            # ============================================================
+            # 🔥 NEW: Detect danger BEFORE the full dump happens
+            # Problem: Bot was selling at bottoms (MLG, Quby, Wukong)
+            # Root cause: Danger Index only triggered AFTER 20%+ dump
+            # Solution: Add early warning signals that detect dumps starting
+            
+            prospective_danger = 0.0
+            prospective_signals = []
+            
+            # PROSPECTIVE SIGNAL A: Momentum Deceleration
+            # If 5min velocity is much slower than 15min velocity = slowing down
+            if roi_velocity_5min > -100 and roi_velocity_15min < -100:
+                # Was crashing faster, now stabilizing = maybe bottom
+                pass  # Don't add danger for recovery
+            elif roi_velocity_5min < 0 and roi_velocity_5min < roi_velocity_15min:
+                # 5min dropping faster than 15min = accelerating decline
+                accel_factor = abs(roi_velocity_5min) / max(abs(roi_velocity_15min), 1)
+                if accel_factor > 2:  # Dropping 2x faster now
+                    prospective_danger += 0.3
+                    prospective_signals.append(f"Accelerating decline ({accel_factor:.1f}x)")
+                elif accel_factor > 1.5:
+                    prospective_danger += 0.2
+                    prospective_signals.append(f"Growing decline ({accel_factor:.1f}x)")
+            
+            # PROSPECTIVE SIGNAL B: Volume Collapse During Decline
+            # Low volume during price drop = no buyers = will keep dropping
+            current_volume = self._safe_float(context.get('volume_5min'), 0)
+            avg_volume = self._safe_float(context.get('avg_volume_hourly'), 0)
+            
+            if avg_volume > 0 and roi_velocity_5min < -30:  # Declining
+                volume_ratio = current_volume / (avg_volume / 12)  # Expected 5min volume
+                if volume_ratio < 0.3:
+                    prospective_danger += 0.25
+                    prospective_signals.append(f"Volume collapsed to {volume_ratio:.0%} during decline")
+                elif volume_ratio < 0.5:
+                    prospective_danger += 0.15
+                    prospective_signals.append(f"Low volume ({volume_ratio:.0%}) during decline")
+            
+            # PROSPECTIVE SIGNAL C: Near Support with Bearish Pressure
+            # At support level but with negative momentum = likely to break
+            if support_proximity == 'at_support' and roi_velocity_5min < -30:
+                prospective_danger += 0.25
+                prospective_signals.append("Bearish pressure AT support level")
+            elif support_proximity == 'near_support' and roi_velocity_5min < -60:
+                prospective_danger += 0.15
+                prospective_signals.append("Strong bearish pressure NEAR support")
+            
+            # PROSPECTIVE SIGNAL D: ROI Already Negative but Danger Low
+            # If we're in the red but danger score is low, this is a warning sign
+            current_roi = self._safe_float(context.get('current_roi'), 0)
+            if current_roi < -10 and total_score < 0.25:
+                # We're down 10%+ but danger signals haven't triggered yet
+                # This often means the dump happened too fast for signals to catch
+                prospective_danger += 0.2
+                prospective_signals.append(f"ROI {current_roi:.1f}% but danger low (lagging detection)")
+            elif current_roi < -5 and total_score < 0.2:
+                prospective_danger += 0.1
+                prospective_signals.append(f"ROI {current_roi:.1f}% diverging from danger score")
+            
+            # Cap prospective danger at 0.4 (it's a supplement, not override)
+            prospective_danger = min(0.4, prospective_danger)
+            
+            if prospective_signals:
+                logger.warning(f"⚡ PROSPECTIVE DANGER: {prospective_danger:.2f} - {'; '.join(prospective_signals[:2])}")
+            
+            components['prospective_danger'] = prospective_danger
+            components['prospective_signals'] = prospective_signals
+            # 🔥 Nov 28, 2025: Rebalanced weights to sum to 1.0
+            # Total weight budget: 0.22 + 0.18 + 0.18 + 0.12 + 0.08 + 0.04 + 0.04 + 0.14 = 1.00
+            # Prospective danger capped at 0.4, so max contribution = 0.4 * 0.14 = 0.056
+            # This is an early warning boost that can tip borderline cases without overwhelming
+            total_score += prospective_danger * 0.14  # 14% weight (max contribution 0.056)
             
             # ============================================================
             # NORMALIZE & CLASSIFY DANGER LEVEL
@@ -531,6 +607,7 @@ class TechnicalContextAggregator:
                 logger.info(f"🎯 DANGER INDEX: {danger_score:.2f} ({danger_level}) - Allow Exit: {allow_exit}")
             logger.info(f"   📊 Components: velocity={velocity_danger:.2f}, support={support_danger:.2f} (broken={support_broken}), reversal={reversal_danger:.2f}")
             logger.info(f"   📊 Components: liquidity={liquidity_danger:.2f}, volume={volume_danger:.2f}, social={social_danger:.2f}, risk={risk_danger:.2f}")
+            logger.info(f"   ⚡ Prospective: {prospective_danger:.2f} signals={len(prospective_signals)}")
             if support_level > 0:
                 logger.info(f"   📊 Support/Resistance: support=${support_level:.8f} ({support_strength}), proximity={support_proximity}")
             
