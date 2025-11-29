@@ -1,0 +1,92 @@
+2025-11-29 22:04:29.29
+1550d3a0
+User
+2025-11-29 14:04:29,292 - social_verification - INFO - 🔍 QUALITY-BASED VERIFICATION CRITERIA:
+2025-11-29 22:04:29.29
+1550d3a0
+User
+2025-11-29 14:04:29,292 - social_verification - INFO - TweetScout Score: 68/100
+2025-11-29 22:04:29.29
+1550d3a0
+User
+2025-11-29 14:04:29,292 - social_verification - INFO - Verified Boost: 0
+2025-11-29 22:04:29.29
+1550d3a0
+User
+2025-11-29 14:04:29,292 - social_verification - INFO - Tweets ≥3: 17 ✅
+2025-11-29 22:04:29.29
+1550d3a0
+User
+2025-11-29 14:04:29,292 - social_verification - INFO - Required Score: 40/100 (Mid-Cap ($250K-$750K, <24h))
+2025-11-29 22:04:29.29
+1550d3a0
+User
+2025-11-29 14:04:29,292 - social_verification - INFO - Avg Engagement ≥120: 276.0 ✅
+2025-11-29 22:04:29.29
+1550d3a0
+User
+2025-11-29 14:04:29,292 - social_verification - INFO - Social verification for Twitter/X Coin: ✅ PASS (Score: 85/100)
+2025-11-29 22:04:29.29
+1550d3a0
+User
+2025-11-29 14:04:29,292 - __main__ - INFO - ✅ Social verification PASSED for Twitter/X Coin
+2025-11-29 22:04:29.59
+1550d3a0
+User
+2025-11-29 14:04:29,599 - __main__ - INFO - 🧠 Analyzing historical patterns for Twitter/X Coin
+2025-11-29 22:04:29.96
+1550d3a0
+User
+2025-11-29 14:04:29,964 - historical_memory - INFO - 🧠 Historical Memory System initialized
+2025-11-29 22:04:29.96
+1550d3a0
+User
+2025-11-29 14:04:29,964 - historical_memory - INFO - ✅ Historical database initialized
+2025-11-29 22:04:29.96
+1550d3a0
+User
+2025-11-29 14:04:29,966 - historical_memory - INFO - 📊 Historical Analysis: 0.0% success, 48.9% confidence, 5 matches → avoid
+2025-11-29 22:04:29.96
+1550d3a0
+User
+2025-11-29 14:04:29,966 - historical_memory - INFO - 🔍 Found 5 similar tokens (best match: 51.7%)
+2025-11-29 22:04:29.96
+1550d3a0
+User
+2025-11-29 14:04:29,966 - __main__ - INFO - 🔍 Historical analysis: 0.0% success rate, 48.9% confidence → avoid
+2025-11-29 22:04:29.96
+1550d3a0
+User
+2025-11-29 14:04:29,967 - super_ai - INFO - 🔍 [PATTERN MATCH] Found 0 similar patterns, Win rate: 0.0%
+2025-11-29 22:04:29.96
+1550d3a0
+User
+2025-11-29 14:04:29,967 - super_ai - WARNING - ⚠️ [PATTERN MATCH] No similar patterns found → Using fallback scoring
+2025-11-29 22:04:29.96
+1550d3a0
+User
+2025-11-29 14:04:29,967 - super_ai - INFO - 📊 [SUPER AI INPUT] Volume24h=$736,847, Tweets=17, Users=10
+2025-11-29 22:04:29.96
+1550d3a0
+User
+2025-11-29 14:04:29,967 - super_ai - INFO - 📊 [SUPER AI INPUT] MC=$286,190, Liq=$54,378, Social=85, Age=2.4h
+2025-11-29 22:04:29.96
+1550d3a0
+User
+2025-11-29 14:04:29,967 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: Twitter/X Coin
+2025-11-29 22:04:29.96
+1550d3a0
+User
+2025-11-29 14:04:29,967 - super_ai - WARNING - ⚠️ [CHART PATTERN] Could not fetch price history for Twitter/X Coin: asyncio.run() cannot be called from a running event loop - using minimal data for LEARNING
+2025-11-29 22:04:29.97
+1550d3a0
+User
+return _create_minimal_pattern(f'FETCH_FAILED: {str(e)}', 0)
+2025-11-29 22:04:29.97
+1550d3a0
+User
+/home/runner/workspace/super_ai_engine.py:567: RuntimeWarning: coroutine 'ChartAnalyzer.get_price_history' was never awaited
+2025-11-29 22:04:29.97
+1550d3a0
+User
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback

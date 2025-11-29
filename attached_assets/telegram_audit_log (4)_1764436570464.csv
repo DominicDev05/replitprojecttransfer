@@ -1,0 +1,1017 @@
+"id","message_type","channel_id","message_text","message_length","token_address","token_name","token_symbol","status_code","success","error_message","sent_at","report_hour_slot","telegram_response","signal_type","conviction"
+"1","HOURLY_REPORT","-1002792384211","📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-29 15:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 0 tokens
+    ↓
+✅ Passed Volume: 0 tokens
+    ↓
+🔒 Passed Security: 0 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 0 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+No active positions yet
+
+Report Time: 15:00 Berlin
+
+⏱️ NEXT REPORT: 16:00:00
+","594",,,,"200","true",,"""2025-11-29T14:00:05.129Z""","""2025-11-29T14:00:00.000Z""","{""ok"":true,""result"":{""message_id"":1367,""sender_chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""date"":1764424805,""text"":""\ud83d\udcca HOURLY PIPELINE REPORT\n\u23f0 2025-11-29 15:00\n\u23f1\ufe0f Period: 1.0 hours\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\ud83d\udcc8 TOK",,
+"2","HOURLY_REPORT","-1002792384211","📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-29 15:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 0 tokens
+    ↓
+✅ Passed Volume: 0 tokens
+    ↓
+🔒 Passed Security: 0 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 1 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+🥇 DEEP -9% (0.91x)
+Entry: $108,512 --> NOW: $98,275 | Held: 91.0h
+
+
+Report Time: 15:00 Berlin
+
+⏱️ NEXT REPORT: 16:00:00
+","637",,,,"200","true",,"""2025-11-29T14:00:06.044Z""","""2025-11-29T14:00:00.000Z""","{""ok"":true,""result"":{""message_id"":1368,""sender_chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""date"":1764424805,""text"":""\ud83d\udcca HOURLY PIPELINE REPORT\n\u23f0 2025-11-29 15:00\n\u23f1\ufe0f Period: 1.0 hours\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\ud83d\udcc8 TOK",,
+"3","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 Twitter/X Coin ($X)
+📐 93iPEJj5uXNEmeKoLmNuWz6RKnx1j2FT4a9BgT64pump
+
+💎 Market Cap: $286K
+🕙 Created: 2 hours ago
+📈 5min Vol: $15K
+💧 Liquidity: $54K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 75.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 75%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","925","93iPEJj5uXNEmeKoLmNuWz6RKnx1j2FT4a9BgT64pump","Twitter/X Coin","X","200","true",,"""2025-11-29T14:04:51.395Z""",,"{""ok"": true, ""result"": {""message_id"": 2184, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764425091, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 Twitter/X Coin ($X)\n\ud83d\udcd0 93iPEJj5uXNEmeKoLmNuWz6RKnx1j2FT4a9BgT64pump\n\n\ud83d\udc8e Market Cap: $286K\n\ud83d\udd59 Created: 2 hours ago\n\ud83d\udcc8 5min Vol: $15K\n\ud83d\udca7 Liquidity: $54K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 75.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 75%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium"", ""entities"": [{""offset"": 79, ""length"": 2, ""type"": ""cashtag""}]}}","LEARNING","7"
+"4","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 Babydogwifhat ($Babydog)
+📐 7cU3GW4s86FsB3F3Gj4Kf9ks8pVc1JiYkmjoDvk3pump
+
+💎 Market Cap: $205K
+🕙 Created: 1 hour ago
+📈 5min Vol: $33K
+💧 Liquidity: $47K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 75.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 75%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","929","7cU3GW4s86FsB3F3Gj4Kf9ks8pVc1JiYkmjoDvk3pump","Babydogwifhat","Babydog","200","true",,"""2025-11-29T14:05:08.014Z""",,"{""ok"": true, ""result"": {""message_id"": 2185, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764425108, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 Babydogwifhat ($Babydog)\n\ud83d\udcd0 7cU3GW4s86FsB3F3Gj4Kf9ks8pVc1JiYkmjoDvk3pump\n\n\ud83d\udc8e Market Cap: $205K\n\ud83d\udd59 Created: 1 hour ago\n\ud83d\udcc8 5min Vol: $33K\n\ud83d\udca7 Liquidity: $47K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 75.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 75%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium""}}","LEARNING","7"
+"5","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 baby unicorn ($buni)
+📐 DVqTuYd5khSZXUApnvWPHNnJkbWNq27fF9Zh4QkMpump
+
+💎 Market Cap: $175K
+🕙 Created: 2 hours ago
+📈 5min Vol: $29K
+💧 Liquidity: $43K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 75.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 75%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","926","DVqTuYd5khSZXUApnvWPHNnJkbWNq27fF9Zh4QkMpump","baby unicorn","buni","200","true",,"""2025-11-29T14:05:22.003Z""",,"{""ok"": true, ""result"": {""message_id"": 2186, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764425122, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 baby unicorn ($buni)\n\ud83d\udcd0 DVqTuYd5khSZXUApnvWPHNnJkbWNq27fF9Zh4QkMpump\n\n\ud83d\udc8e Market Cap: $175K\n\ud83d\udd59 Created: 2 hours ago\n\ud83d\udcc8 5min Vol: $29K\n\ud83d\udca7 Liquidity: $43K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 75.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 75%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium""}}","LEARNING","7"
+"6","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 PUMP FUN COIN  ($PUMP)
+📐 5YvxuK5gEbhfMQkgtPhYTQc4vaeVCtWw47q4RyHJXSuX
+
+💎 Market Cap: $144K
+🕙 Created: 9 minutes ago
+📈 5min Vol: $55K
+💧 Liquidity: $36K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 52.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 52%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","930","5YvxuK5gEbhfMQkgtPhYTQc4vaeVCtWw47q4RyHJXSuX","PUMP FUN COIN","PUMP","200","true",,"""2025-11-29T14:05:37.819Z""",,"{""ok"": true, ""result"": {""message_id"": 2187, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764425138, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 PUMP FUN COIN  ($PUMP)\n\ud83d\udcd0 5YvxuK5gEbhfMQkgtPhYTQc4vaeVCtWw47q4RyHJXSuX\n\n\ud83d\udc8e Market Cap: $144K\n\ud83d\udd59 Created: 9 minutes ago\n\ud83d\udcc8 5min Vol: $55K\n\ud83d\udca7 Liquidity: $36K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 52.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 52%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium"", ""entities"": [{""offset"": 79, ""length"": 5, ""type"": ""cashtag""}]}}","LEARNING","5"
+"7","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 ybaB ehciN ($ybaB)
+📐 AR5RnweDWCk9GN3sRBhurqi39roRs4QCgHu36MZUpump
+
+💎 Market Cap: $130K
+🕙 Created: 1 hour ago
+📈 5min Vol: $29K
+💧 Liquidity: $41K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 85.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 85%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","923","AR5RnweDWCk9GN3sRBhurqi39roRs4QCgHu36MZUpump","ybaB ehciN","ybaB","200","true",,"""2025-11-29T14:05:52.879Z""",,"{""ok"": true, ""result"": {""message_id"": 2188, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764425152, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 ybaB ehciN ($ybaB)\n\ud83d\udcd0 AR5RnweDWCk9GN3sRBhurqi39roRs4QCgHu36MZUpump\n\n\ud83d\udc8e Market Cap: $130K\n\ud83d\udd59 Created: 1 hour ago\n\ud83d\udcc8 5min Vol: $29K\n\ud83d\udca7 Liquidity: $41K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 85.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 85%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium""}}","LEARNING","8"
+"8","UNKNOWN","-1002949350483","🚨 **SELL SIGNAL** 🚨
+
+📉 **Babydogwifhat** (Babydog)
+📊 **Final ROI**: -18.7% (0.8x)
+🔻 **Reason**: AI Full Exit: Full exit: risk management. Final ROI: -18.7%
+⏱️ **Monitored**: 0.0 hours
+
+🔗 **Contract**: `7cU3GW4s86FsB3F3Gj4Kf9ks8pVc1JiYkmjoDvk3pump`
+📈 **Final MC**: $167K
+
+⚠️ **Exit position immediately!**
+🛑 **Monitoring stopped** - No further signals for this token.","366",,,,"200","true",,"""2025-11-29T14:06:23.479Z""",,"{""ok"": true, ""result"": {""message_id"": 2189, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764425183, ""text"": ""\ud83d\udea8 SELL SIGNAL \ud83d\udea8\n\n\ud83d\udcc9 Babydogwifhat (Babydog)\n\ud83d\udcca Final ROI: -18.7% (0.8x)\n\ud83d\udd3b Reason: AI Full Exit: Full exit: risk management. Final ROI: -18.7%\n\u23f1\ufe0f Monitored: 0.0 hours\n\n\ud83d\udd17 Contract: 7cU3GW4s86FsB3F3Gj4Kf9ks8pVc1JiYkmjoDvk3pump\n\ud83d\udcc8 Final MC: $167K\n\n\u26a0\ufe0f Exit position immediately!\n\ud83d\uded1 Monitoring stopped - No further signals for this token."", ""entities"": [{""offset"": 183, ""length"": 44, ""type"": ""code""}]}}","UNKNOWN",
+"9","UNKNOWN","-1002949350483","🚨 **SELL SIGNAL** 🚨
+
+📉 **PUMP FUN COIN ** (PUMP)
+📊 **Final ROI**: -38.7% (0.6x)
+🔻 **Reason**: AI Full Exit: Full exit: ⚠️ Moderate dump: -38.7% from ATH (0%). Final ROI: -38.7%
+⏱️ **Monitored**: 0.0 hours
+
+🔗 **Contract**: `5YvxuK5gEbhfMQkgtPhYTQc4vaeVCtWw47q4RyHJXSuX`
+📈 **Final MC**: $88K
+
+⚠️ **Exit position immediately!**
+🛑 **Monitoring stopped** - No further signals for this token.","386",,,,"200","true",,"""2025-11-29T14:07:02.487Z""",,"{""ok"": true, ""result"": {""message_id"": 2190, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764425222, ""text"": ""\ud83d\udea8 SELL SIGNAL \ud83d\udea8\n\n\ud83d\udcc9 PUMP FUN COIN  (PUMP)\n\ud83d\udcca Final ROI: -38.7% (0.6x)\n\ud83d\udd3b Reason: AI Full Exit: Full exit: \u26a0\ufe0f Moderate dump: -38.7% from ATH (0%). Final ROI: -38.7%\n\u23f1\ufe0f Monitored: 0.0 hours\n\n\ud83d\udd17 Contract: 5YvxuK5gEbhfMQkgtPhYTQc4vaeVCtWw47q4RyHJXSuX\n\ud83d\udcc8 Final MC: $88K\n\n\u26a0\ufe0f Exit position immediately!\n\ud83d\uded1 Monitoring stopped - No further signals for this token."", ""entities"": [{""offset"": 204, ""length"": 44, ""type"": ""code""}]}}","UNKNOWN",
+"10","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 6ixROOMS ($6ixrooms)
+📐 EhNEwXZq89viTNhADmm5CT8GGHxF27694mzMUVjrpump
+
+💎 Market Cap: $258K
+🕙 Created: 21 hours ago
+📈 5min Vol: $4K
+💧 Liquidity: $55K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 58.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 58%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","926","EhNEwXZq89viTNhADmm5CT8GGHxF27694mzMUVjrpump","6ixROOMS","6ixrooms","200","true",,"""2025-11-29T14:09:07.697Z""",,"{""ok"": true, ""result"": {""message_id"": 2191, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764425347, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 6ixROOMS ($6ixrooms)\n\ud83d\udcd0 EhNEwXZq89viTNhADmm5CT8GGHxF27694mzMUVjrpump\n\n\ud83d\udc8e Market Cap: $258K\n\ud83d\udd59 Created: 21 hours ago\n\ud83d\udcc8 5min Vol: $4K\n\ud83d\udca7 Liquidity: $55K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 58.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 58%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium""}}","LEARNING","5"
+"11","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 Qwery ($qwery)
+📐 5xcRDXCC7CGSMyiaiL127GsLGt6vU3ChK1KWFtRhpump
+
+💎 Market Cap: $121K
+🕙 Created: 20 hours ago
+📈 5min Vol: $4K
+💧 Liquidity: $35K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 78.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 78%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","920","5xcRDXCC7CGSMyiaiL127GsLGt6vU3ChK1KWFtRhpump","Qwery","qwery","200","true",,"""2025-11-29T14:09:24.838Z""",,"{""ok"": true, ""result"": {""message_id"": 2192, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764425364, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 Qwery ($qwery)\n\ud83d\udcd0 5xcRDXCC7CGSMyiaiL127GsLGt6vU3ChK1KWFtRhpump\n\n\ud83d\udc8e Market Cap: $121K\n\ud83d\udd59 Created: 20 hours ago\n\ud83d\udcc8 5min Vol: $4K\n\ud83d\udca7 Liquidity: $35K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 78.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 78%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium""}}","LEARNING","7"
+"12","UNKNOWN","-1002949350483","🚨 **SELL SIGNAL** 🚨
+
+📉 **baby unicorn** (buni)
+📊 **Final ROI**: -16.8% (0.8x)
+🔻 **Reason**: AI Full Exit: Full exit: ⚠️ Moderate dump: -29.1% from ATH (17%). Final ROI: -16.8%
+⏱️ **Monitored**: 0.1 hours
+
+🔗 **Contract**: `DVqTuYd5khSZXUApnvWPHNnJkbWNq27fF9Zh4QkMpump`
+📈 **Final MC**: $146K
+
+⚠️ **Exit position immediately!**
+🛑 **Monitoring stopped** - No further signals for this token.","386",,,,"200","true",,"""2025-11-29T14:13:23.347Z""",,"{""ok"": true, ""result"": {""message_id"": 2193, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764425603, ""text"": ""\ud83d\udea8 SELL SIGNAL \ud83d\udea8\n\n\ud83d\udcc9 baby unicorn (buni)\n\ud83d\udcca Final ROI: -16.8% (0.8x)\n\ud83d\udd3b Reason: AI Full Exit: Full exit: \u26a0\ufe0f Moderate dump: -29.1% from ATH (17%). Final ROI: -16.8%\n\u23f1\ufe0f Monitored: 0.1 hours\n\n\ud83d\udd17 Contract: DVqTuYd5khSZXUApnvWPHNnJkbWNq27fF9Zh4QkMpump\n\ud83d\udcc8 Final MC: $146K\n\n\u26a0\ufe0f Exit position immediately!\n\ud83d\uded1 Monitoring stopped - No further signals for this token."", ""entities"": [{""offset"": 203, ""length"": 44, ""type"": ""code""}]}}","UNKNOWN",
+"13","TAKE_PROFIT","-1002949350483","🎯 **TAKE PROFIT #1** 🎯
+
+💰 **ybaB ehciN** (ybaB)
+📈 **ROI**: +65.2% (1.7x)
+🎯 **Level**: partial
+💡 **Reason**: AI Partial Exit (50%): Take 50% profits: TP 1/3, 🚨 SEVERE DUMP: -47.1% from ATH (212%), moderate reversal risk. Current ROI: +65.2%
+🔄 **Still monitoring** for additional opportunities (TP 1/3)
+
+🔗 **Contract**: `AR5RnweDWCk9GN3sRBhurqi39roRs4QCgHu36MZUpump`
+📊 **Current MC**: $214K
+
+✅ **Take partial profits now!**","421",,,,"200","true",,"""2025-11-29T14:17:06.531Z""",,"{""ok"": true, ""result"": {""message_id"": 2194, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764425826, ""text"": ""\ud83c\udfaf TAKE PROFIT #1 \ud83c\udfaf\n\n\ud83d\udcb0 ybaB ehciN (ybaB)\n\ud83d\udcc8 ROI: +65.2% (1.7x)\n\ud83c\udfaf Level: partial\n\ud83d\udca1 Reason: AI Partial Exit (50%): Take 50% profits: TP 1/3, \ud83d\udea8 SEVERE DUMP: -47.1% from ATH (212%), moderate reversal risk. Current ROI: +65.2%\n\ud83d\udd04 Still monitoring for additional opportunities (TP 1/3)\n\n\ud83d\udd17 Contract: AR5RnweDWCk9GN3sRBhurqi39roRs4QCgHu36MZUpump\n\ud83d\udcca Current MC: $214K\n\n\u2705 Take partial profits now!"", ""entities"": [{""offset"": 299, ""length"": 44, ""type"": ""code""}]}}","TAKE",
+"14","TAKE_PROFIT","-1002949350483","🎯 **TAKE PROFIT #2** 🎯
+
+💰 **ybaB ehciN** (ybaB)
+📈 **ROI**: +73.0% (1.7x)
+🎯 **Level**: partial
+💡 **Reason**: AI Partial Exit (60%): Take 60% profits: TP 2/3, 🚨 SEVERE DUMP: -44.6% from ATH (212%), moderate reversal risk. Current ROI: +73.0%
+🔄 **Still monitoring** for additional opportunities (TP 2/3)
+
+🔗 **Contract**: `AR5RnweDWCk9GN3sRBhurqi39roRs4QCgHu36MZUpump`
+📊 **Current MC**: $224K
+
+✅ **Take partial profits now!**","421",,,,"200","true",,"""2025-11-29T14:18:17.673Z""",,"{""ok"": true, ""result"": {""message_id"": 2195, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764425897, ""text"": ""\ud83c\udfaf TAKE PROFIT #2 \ud83c\udfaf\n\n\ud83d\udcb0 ybaB ehciN (ybaB)\n\ud83d\udcc8 ROI: +73.0% (1.7x)\n\ud83c\udfaf Level: partial\n\ud83d\udca1 Reason: AI Partial Exit (60%): Take 60% profits: TP 2/3, \ud83d\udea8 SEVERE DUMP: -44.6% from ATH (212%), moderate reversal risk. Current ROI: +73.0%\n\ud83d\udd04 Still monitoring for additional opportunities (TP 2/3)\n\n\ud83d\udd17 Contract: AR5RnweDWCk9GN3sRBhurqi39roRs4QCgHu36MZUpump\n\ud83d\udcca Current MC: $224K\n\n\u2705 Take partial profits now!"", ""entities"": [{""offset"": 299, ""length"": 44, ""type"": ""code""}]}}","TAKE",
+"15","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 Chito ($CHITO)
+📐 BYhskqqbXdhEydYY9NAfYopn43LsPnbb6KvcTAKypump
+
+💎 Market Cap: $207K
+🕙 Created: 8 hours ago
+📈 5min Vol: $4K
+💧 Liquidity: $44K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 78.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 78%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","919","BYhskqqbXdhEydYY9NAfYopn43LsPnbb6KvcTAKypump","Chito","CHITO","200","true",,"""2025-11-29T14:18:45.485Z""",,"{""ok"": true, ""result"": {""message_id"": 2196, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764425925, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 Chito ($CHITO)\n\ud83d\udcd0 BYhskqqbXdhEydYY9NAfYopn43LsPnbb6KvcTAKypump\n\n\ud83d\udc8e Market Cap: $207K\n\ud83d\udd59 Created: 8 hours ago\n\ud83d\udcc8 5min Vol: $4K\n\ud83d\udca7 Liquidity: $44K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 78.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 78%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium"", ""entities"": [{""offset"": 70, ""length"": 6, ""type"": ""cashtag""}]}}","LEARNING","7"
+"16","TAKE_PROFIT","-1002949350483","🎯 **TAKE PROFIT #3** 🎯
+
+💰 **ybaB ehciN** (ybaB)
+📈 **ROI**: +51.5% (1.5x)
+🎯 **Level**: partial
+💡 **Reason**: AI Partial Exit (75%): Take 75% profits: TP 3/3, 🚨 SEVERE DUMP: -51.5% from ATH (212%), moderate reversal risk. Current ROI: +51.5% - Monitoring will stop
+⚠️ **FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN**
+
+🔗 **Contract**: `AR5RnweDWCk9GN3sRBhurqi39roRs4QCgHu36MZUpump`
+📊 **Current MC**: $196K
+
+✅ **Take partial profits now!**","447",,,,"200","true",,"""2025-11-29T14:19:33.142Z""",,"{""ok"": true, ""result"": {""message_id"": 2197, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764425973, ""text"": ""\ud83c\udfaf TAKE PROFIT #3 \ud83c\udfaf\n\n\ud83d\udcb0 ybaB ehciN (ybaB)\n\ud83d\udcc8 ROI: +51.5% (1.5x)\n\ud83c\udfaf Level: partial\n\ud83d\udca1 Reason: AI Partial Exit (75%): Take 75% profits: TP 3/3, \ud83d\udea8 SEVERE DUMP: -51.5% from ATH (212%), moderate reversal risk. Current ROI: +51.5% - Monitoring will stop\n\u26a0\ufe0f FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN\n\n\ud83d\udd17 Contract: AR5RnweDWCk9GN3sRBhurqi39roRs4QCgHu36MZUpump\n\ud83d\udcca Current MC: $196K\n\n\u2705 Take partial profits now!"", ""entities"": [{""offset"": 324, ""length"": 44, ""type"": ""code""}]}}","TAKE",
+"17","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 Low Brain Activity ($LowBrain)
+📐 BBzi4VzMELsqh1N2ZFt8jT6BQ2YrgozLciZGvzsGpump
+
+💎 Market Cap: $110K
+🕙 Created: 1 hour ago
+📈 5min Vol: $9K
+💧 Liquidity: $33K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 90.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 90%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","934","BBzi4VzMELsqh1N2ZFt8jT6BQ2YrgozLciZGvzsGpump","Low Brain Activity","LowBrain","200","true",,"""2025-11-29T14:40:14.120Z""",,"{""ok"": true, ""result"": {""message_id"": 2198, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764427214, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 Low Brain Activity ($LowBrain)\n\ud83d\udcd0 BBzi4VzMELsqh1N2ZFt8jT6BQ2YrgozLciZGvzsGpump\n\n\ud83d\udc8e Market Cap: $110K\n\ud83d\udd59 Created: 1 hour ago\n\ud83d\udcc8 5min Vol: $9K\n\ud83d\udca7 Liquidity: $33K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 90.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 90%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium""}}","LEARNING","9"
+"18","TAKE_PROFIT","-1002949350483","🎯 **TAKE PROFIT #1** 🎯
+
+💰 **Twitter/X Coin** (X)
+📈 **ROI**: +3.0% (1.0x)
+🎯 **Level**: partial
+💡 **Reason**: AI Partial Exit (45%): Take 45% profits: TP 1/3, dump from ATH: -18.6%. Current ROI: +3.0%
+🔄 **Still monitoring** for additional opportunities (TP 1/3)
+
+🔗 **Contract**: `93iPEJj5uXNEmeKoLmNuWz6RKnx1j2FT4a9BgT64pump`
+📊 **Current MC**: $295K
+
+✅ **Take partial profits now!**","380",,,,"200","true",,"""2025-11-29T14:40:24.714Z""",,"{""ok"": true, ""result"": {""message_id"": 2199, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764427224, ""text"": ""\ud83c\udfaf TAKE PROFIT #1 \ud83c\udfaf\n\n\ud83d\udcb0 Twitter/X Coin (X)\n\ud83d\udcc8 ROI: +3.0% (1.0x)\n\ud83c\udfaf Level: partial\n\ud83d\udca1 Reason: AI Partial Exit (45%): Take 45% profits: TP 1/3, dump from ATH: -18.6%. Current ROI: +3.0%\n\ud83d\udd04 Still monitoring for additional opportunities (TP 1/3)\n\n\ud83d\udd17 Contract: 93iPEJj5uXNEmeKoLmNuWz6RKnx1j2FT4a9BgT64pump\n\ud83d\udcca Current MC: $295K\n\n\u2705 Take partial profits now!"", ""entities"": [{""offset"": 257, ""length"": 44, ""type"": ""code""}]}}","TAKE",
+"19","UNKNOWN","-1002949350483","🚨 **SELL SIGNAL** 🚨
+
+📉 **Twitter/X Coin** (X)
+📊 **Final ROI**: -15.8% (0.8x)
+🔻 **Reason**: AI Full Exit: Full exit: ⚠️ Moderate dump: -33.4% from ATH (27%). Final ROI: -15.8%
+⏱️ **Monitored**: 0.6 hours
+
+🔗 **Contract**: `93iPEJj5uXNEmeKoLmNuWz6RKnx1j2FT4a9BgT64pump`
+📈 **Final MC**: $241K
+
+⚠️ **Exit position immediately!**
+🛑 **Monitoring stopped** - No further signals for this token.","385",,,,"200","true",,"""2025-11-29T14:41:35.479Z""",,"{""ok"": true, ""result"": {""message_id"": 2200, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764427295, ""text"": ""\ud83d\udea8 SELL SIGNAL \ud83d\udea8\n\n\ud83d\udcc9 Twitter/X Coin (X)\n\ud83d\udcca Final ROI: -15.8% (0.8x)\n\ud83d\udd3b Reason: AI Full Exit: Full exit: \u26a0\ufe0f Moderate dump: -33.4% from ATH (27%). Final ROI: -15.8%\n\u23f1\ufe0f Monitored: 0.6 hours\n\n\ud83d\udd17 Contract: 93iPEJj5uXNEmeKoLmNuWz6RKnx1j2FT4a9BgT64pump\n\ud83d\udcc8 Final MC: $241K\n\n\u26a0\ufe0f Exit position immediately!\n\ud83d\uded1 Monitoring stopped - No further signals for this token."", ""entities"": [{""offset"": 202, ""length"": 44, ""type"": ""code""}]}}","UNKNOWN",
+"20","TAKE_PROFIT","-1002949350483","🎯 **TAKE PROFIT #1** 🎯
+
+💰 **Qwery** (qwery)
+📈 **ROI**: +17.5% (1.2x)
+🎯 **Level**: partial
+💡 **Reason**: AI Partial Exit (50%): Take 50% profits: TP 1/3, prudent risk management. Current ROI: +17.5%
+🔄 **Still monitoring** for additional opportunities (TP 1/3)
+
+🔗 **Contract**: `5xcRDXCC7CGSMyiaiL127GsLGt6vU3ChK1KWFtRhpump`
+📊 **Current MC**: $143K
+
+✅ **Take partial profits now!**","379",,,,"200","true",,"""2025-11-29T14:43:54.525Z""",,"{""ok"": true, ""result"": {""message_id"": 2201, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764427434, ""text"": ""\ud83c\udfaf TAKE PROFIT #1 \ud83c\udfaf\n\n\ud83d\udcb0 Qwery (qwery)\n\ud83d\udcc8 ROI: +17.5% (1.2x)\n\ud83c\udfaf Level: partial\n\ud83d\udca1 Reason: AI Partial Exit (50%): Take 50% profits: TP 1/3, prudent risk management. Current ROI: +17.5%\n\ud83d\udd04 Still monitoring for additional opportunities (TP 1/3)\n\n\ud83d\udd17 Contract: 5xcRDXCC7CGSMyiaiL127GsLGt6vU3ChK1KWFtRhpump\n\ud83d\udcca Current MC: $143K\n\n\u2705 Take partial profits now!"", ""entities"": [{""offset"": 256, ""length"": 44, ""type"": ""code""}]}}","TAKE",
+"21","TAKE_PROFIT","-1002949350483","🎯 **TAKE PROFIT #2** 🎯
+
+💰 **Qwery** (qwery)
+📈 **ROI**: +18.4% (1.2x)
+🎯 **Level**: partial
+💡 **Reason**: AI Partial Exit (60%): Take 60% profits: TP 2/3, prudent risk management. Current ROI: +18.4%
+🔄 **Still monitoring** for additional opportunities (TP 2/3)
+
+🔗 **Contract**: `5xcRDXCC7CGSMyiaiL127GsLGt6vU3ChK1KWFtRhpump`
+📊 **Current MC**: $144K
+
+✅ **Take partial profits now!**","379",,,,"200","true",,"""2025-11-29T14:45:03.573Z""",,"{""ok"": true, ""result"": {""message_id"": 2202, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764427503, ""text"": ""\ud83c\udfaf TAKE PROFIT #2 \ud83c\udfaf\n\n\ud83d\udcb0 Qwery (qwery)\n\ud83d\udcc8 ROI: +18.4% (1.2x)\n\ud83c\udfaf Level: partial\n\ud83d\udca1 Reason: AI Partial Exit (60%): Take 60% profits: TP 2/3, prudent risk management. Current ROI: +18.4%\n\ud83d\udd04 Still monitoring for additional opportunities (TP 2/3)\n\n\ud83d\udd17 Contract: 5xcRDXCC7CGSMyiaiL127GsLGt6vU3ChK1KWFtRhpump\n\ud83d\udcca Current MC: $144K\n\n\u2705 Take partial profits now!"", ""entities"": [{""offset"": 256, ""length"": 44, ""type"": ""code""}]}}","TAKE",
+"22","TAKE_PROFIT","-1002949350483","🎯 **TAKE PROFIT #3** 🎯
+
+💰 **Qwery** (qwery)
+📈 **ROI**: +18.4% (1.2x)
+🎯 **Level**: partial
+💡 **Reason**: AI Partial Exit (70%): Take 70% profits: TP 3/3, prudent risk management. Current ROI: +18.4% - Monitoring will stop
+⚠️ **FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN**
+
+🔗 **Contract**: `5xcRDXCC7CGSMyiaiL127GsLGt6vU3ChK1KWFtRhpump`
+📊 **Current MC**: $144K
+
+✅ **Take partial profits now!**","405",,,,"200","true",,"""2025-11-29T14:46:12.284Z""",,"{""ok"": true, ""result"": {""message_id"": 2203, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764427572, ""text"": ""\ud83c\udfaf TAKE PROFIT #3 \ud83c\udfaf\n\n\ud83d\udcb0 Qwery (qwery)\n\ud83d\udcc8 ROI: +18.4% (1.2x)\n\ud83c\udfaf Level: partial\n\ud83d\udca1 Reason: AI Partial Exit (70%): Take 70% profits: TP 3/3, prudent risk management. Current ROI: +18.4% - Monitoring will stop\n\u26a0\ufe0f FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN\n\n\ud83d\udd17 Contract: 5xcRDXCC7CGSMyiaiL127GsLGt6vU3ChK1KWFtRhpump\n\ud83d\udcca Current MC: $144K\n\n\u2705 Take partial profits now!"", ""entities"": [{""offset"": 281, ""length"": 44, ""type"": ""code""}]}}","TAKE",
+"23","HOURLY_REPORT","-1002792384211","📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-29 16:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 195 tokens
+    ↓
+✅ Passed Volume: 69 tokens
+    ↓
+🔒 Passed Security: 9 tokens
+    ↓
+🐦 Passed Social: 9 tokens
+    ↓
+🤖 AI Analyzed: 9 tokens
+    ↓
+📤 Signals Sent: 18 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 18
+
+📊 Currently Monitoring: 1 tokens
+
+• TP Signals: 14
+• Sell Signals: 4
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+🥇 DEEP -9% (0.91x)
+Entry: $108,512 --> NOW: $98,275 | Held: 92.0h
+
+
+Report Time: 16:00 Berlin
+
+⏱️ NEXT REPORT: 17:00:00
+","643",,,,"200","true",,"""2025-11-29T15:00:01.482Z""","""2025-11-29T15:00:00.000Z""","{""ok"":true,""result"":{""message_id"":1369,""sender_chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""date"":1764428401,""text"":""\ud83d\udcca HOURLY PIPELINE REPORT\n\u23f0 2025-11-29 16:00\n\u23f1\ufe0f Period: 1.0 hours\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\ud83d\udcc8 TOK",,
+"24","HOURLY_REPORT","-1002792384211","📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-29 16:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 0 tokens
+    ↓
+✅ Passed Volume: 0 tokens
+    ↓
+🔒 Passed Security: 0 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 3 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+🥇 6ixrooms +17% (1.17x)
+Entry: $257,756 --> NOW: $302,013 | Held: 50m
+
+🥈 CHITO -5% (0.95x)
+Entry: $206,923 --> NOW: $197,414 | Held: 41m
+
+🥉 LowBrain -9% (0.91x)
+Entry: $110,092 --> NOW: $100,397 | Held: 19m
+
+
+Report Time: 16:00 Berlin
+
+⏱️ NEXT REPORT: 17:00:00
+","778",,,,"200","true",,"""2025-11-29T15:00:02.581Z""","""2025-11-29T15:00:00.000Z""","{""ok"":true,""result"":{""message_id"":1370,""sender_chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""date"":1764428402,""text"":""\ud83d\udcca HOURLY PIPELINE REPORT\n\u23f0 2025-11-29 16:00\n\u23f1\ufe0f Period: 1.0 hours\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\ud83d\udcc8 TOK",,
+"25","TAKE_PROFIT","-1002949350483","🎯 **TAKE PROFIT #1** 🎯
+
+💰 **6ixROOMS** (6ixrooms)
+📈 **ROI**: +8.0% (1.1x)
+🎯 **Level**: partial
+💡 **Reason**: AI Partial Exit (50%): Take 50% profits: TP 1/3, prudent risk management. Current ROI: +8.0%
+🔄 **Still monitoring** for additional opportunities (TP 1/3)
+
+🔗 **Contract**: `EhNEwXZq89viTNhADmm5CT8GGHxF27694mzMUVjrpump`
+📊 **Current MC**: $278K
+
+✅ **Take partial profits now!**","383",,,,"200","true",,"""2025-11-29T15:01:23.116Z""",,"{""ok"": true, ""result"": {""message_id"": 2204, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764428482, ""text"": ""\ud83c\udfaf TAKE PROFIT #1 \ud83c\udfaf\n\n\ud83d\udcb0 6ixROOMS (6ixrooms)\n\ud83d\udcc8 ROI: +8.0% (1.1x)\n\ud83c\udfaf Level: partial\n\ud83d\udca1 Reason: AI Partial Exit (50%): Take 50% profits: TP 1/3, prudent risk management. Current ROI: +8.0%\n\ud83d\udd04 Still monitoring for additional opportunities (TP 1/3)\n\n\ud83d\udd17 Contract: EhNEwXZq89viTNhADmm5CT8GGHxF27694mzMUVjrpump\n\ud83d\udcca Current MC: $278K\n\n\u2705 Take partial profits now!"", ""entities"": [{""offset"": 260, ""length"": 44, ""type"": ""code""}]}}","TAKE",
+"26","TAKE_PROFIT","-1002949350483","🎯 **TAKE PROFIT #2** 🎯
+
+💰 **6ixROOMS** (6ixrooms)
+📈 **ROI**: +7.4% (1.1x)
+🎯 **Level**: partial
+💡 **Reason**: AI Partial Exit (60%): Take 60% profits: TP 2/3, prudent risk management. Current ROI: +7.4%
+🔄 **Still monitoring** for additional opportunities (TP 2/3)
+
+🔗 **Contract**: `EhNEwXZq89viTNhADmm5CT8GGHxF27694mzMUVjrpump`
+📊 **Current MC**: $277K
+
+✅ **Take partial profits now!**","383",,,,"200","true",,"""2025-11-29T15:02:33.926Z""",,"{""ok"": true, ""result"": {""message_id"": 2205, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764428553, ""text"": ""\ud83c\udfaf TAKE PROFIT #2 \ud83c\udfaf\n\n\ud83d\udcb0 6ixROOMS (6ixrooms)\n\ud83d\udcc8 ROI: +7.4% (1.1x)\n\ud83c\udfaf Level: partial\n\ud83d\udca1 Reason: AI Partial Exit (60%): Take 60% profits: TP 2/3, prudent risk management. Current ROI: +7.4%\n\ud83d\udd04 Still monitoring for additional opportunities (TP 2/3)\n\n\ud83d\udd17 Contract: EhNEwXZq89viTNhADmm5CT8GGHxF27694mzMUVjrpump\n\ud83d\udcca Current MC: $277K\n\n\u2705 Take partial profits now!"", ""entities"": [{""offset"": 260, ""length"": 44, ""type"": ""code""}]}}","TAKE",
+"27","TAKE_PROFIT","-1002949350483","🎯 **TAKE PROFIT #3** 🎯
+
+💰 **6ixROOMS** (6ixrooms)
+📈 **ROI**: +9.7% (1.1x)
+🎯 **Level**: partial
+💡 **Reason**: AI Partial Exit (60%): Take 60% profits: TP 3/3, prudent risk management. Current ROI: +9.7% - Monitoring will stop
+⚠️ **FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN**
+
+🔗 **Contract**: `EhNEwXZq89viTNhADmm5CT8GGHxF27694mzMUVjrpump`
+📊 **Current MC**: $283K
+
+✅ **Take partial profits now!**","409",,,,"200","true",,"""2025-11-29T15:03:45.172Z""",,"{""ok"": true, ""result"": {""message_id"": 2206, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764428625, ""text"": ""\ud83c\udfaf TAKE PROFIT #3 \ud83c\udfaf\n\n\ud83d\udcb0 6ixROOMS (6ixrooms)\n\ud83d\udcc8 ROI: +9.7% (1.1x)\n\ud83c\udfaf Level: partial\n\ud83d\udca1 Reason: AI Partial Exit (60%): Take 60% profits: TP 3/3, prudent risk management. Current ROI: +9.7% - Monitoring will stop\n\u26a0\ufe0f FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN\n\n\ud83d\udd17 Contract: EhNEwXZq89viTNhADmm5CT8GGHxF27694mzMUVjrpump\n\ud83d\udcca Current MC: $283K\n\n\u2705 Take partial profits now!"", ""entities"": [{""offset"": 285, ""length"": 44, ""type"": ""code""}]}}","TAKE",
+"28","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 LOAFDOG ($LOAFDOG)
+📐 5zK7r2ru8CMkSMKPtshVVFypXLMJ8dXL2d9iCGnUpump
+
+💎 Market Cap: $123K
+🕙 Created: 1 hour ago
+📈 5min Vol: $11K
+💧 Liquidity: $33K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 75.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 75%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","923","5zK7r2ru8CMkSMKPtshVVFypXLMJ8dXL2d9iCGnUpump","LOAFDOG","LOAFDOG","200","true",,"""2025-11-29T15:04:39.098Z""",,"{""ok"": true, ""result"": {""message_id"": 2207, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764428678, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 LOAFDOG ($LOAFDOG)\n\ud83d\udcd0 5zK7r2ru8CMkSMKPtshVVFypXLMJ8dXL2d9iCGnUpump\n\n\ud83d\udc8e Market Cap: $123K\n\ud83d\udd59 Created: 1 hour ago\n\ud83d\udcc8 5min Vol: $11K\n\ud83d\udca7 Liquidity: $33K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 75.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 75%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium"", ""entities"": [{""offset"": 72, ""length"": 8, ""type"": ""cashtag""}]}}","LEARNING","7"
+"29","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 #crypto ($#crypto)
+📐 AmXWr5ARBNjz9dMvAd7ZEZ6MSJdMCUiN1fh4aeK9pump
+
+💎 Market Cap: $105K
+🕙 Created: 9 hours ago
+📈 5min Vol: $4K
+💧 Liquidity: $34K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 68.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 68%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","923","AmXWr5ARBNjz9dMvAd7ZEZ6MSJdMCUiN1fh4aeK9pump","#crypto","#crypto","200","true",,"""2025-11-29T15:35:05.961Z""",,"{""ok"": true, ""result"": {""message_id"": 2208, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764430505, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 #crypto ($#crypto)\n\ud83d\udcd0 AmXWr5ARBNjz9dMvAd7ZEZ6MSJdMCUiN1fh4aeK9pump\n\n\ud83d\udc8e Market Cap: $105K\n\ud83d\udd59 Created: 9 hours ago\n\ud83d\udcc8 5min Vol: $4K\n\ud83d\udca7 Liquidity: $34K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 68.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 68%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium"", ""entities"": [{""offset"": 63, ""length"": 7, ""type"": ""hashtag""}, {""offset"": 73, ""length"": 7, ""type"": ""hashtag""}]}}","LEARNING","6"
+"30","UNKNOWN","-1002949350483","🚨 **SELL SIGNAL** 🚨
+
+📉 **Low Brain Activity** (LowBrain)
+📊 **Final ROI**: -20.3% (0.8x)
+🔻 **Reason**: AI Full Exit: Full exit: risk management. Final ROI: -20.3%
+⏱️ **Monitored**: 0.9 hours
+
+🔗 **Contract**: `BBzi4VzMELsqh1N2ZFt8jT6BQ2YrgozLciZGvzsGpump`
+📈 **Final MC**: $88K
+
+⚠️ **Exit position immediately!**
+🛑 **Monitoring stopped** - No further signals for this token.","371",,,,"200","true",,"""2025-11-29T15:35:34.356Z""",,"{""ok"": true, ""result"": {""message_id"": 2209, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764430534, ""text"": ""\ud83d\udea8 SELL SIGNAL \ud83d\udea8\n\n\ud83d\udcc9 Low Brain Activity (LowBrain)\n\ud83d\udcca Final ROI: -20.3% (0.8x)\n\ud83d\udd3b Reason: AI Full Exit: Full exit: risk management. Final ROI: -20.3%\n\u23f1\ufe0f Monitored: 0.9 hours\n\n\ud83d\udd17 Contract: BBzi4VzMELsqh1N2ZFt8jT6BQ2YrgozLciZGvzsGpump\n\ud83d\udcc8 Final MC: $88K\n\n\u26a0\ufe0f Exit position immediately!\n\ud83d\uded1 Monitoring stopped - No further signals for this token."", ""entities"": [{""offset"": 189, ""length"": 44, ""type"": ""code""}]}}","UNKNOWN",
+"31","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 Paradoxia ($PXIA)
+📐 GCzUkpznXLXQNCJTAiD15QxV23Vgdu5KbCv8RY2xpump
+
+💎 Market Cap: $152K
+🕙 Created: 2 hours ago
+📈 5min Vol: $6K
+💧 Liquidity: $37K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 75.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 75%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","922","GCzUkpznXLXQNCJTAiD15QxV23Vgdu5KbCv8RY2xpump","Paradoxia","PXIA","200","true",,"""2025-11-29T15:44:22.004Z""",,"{""ok"": true, ""result"": {""message_id"": 2210, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764431061, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 Paradoxia ($PXIA)\n\ud83d\udcd0 GCzUkpznXLXQNCJTAiD15QxV23Vgdu5KbCv8RY2xpump\n\n\ud83d\udc8e Market Cap: $152K\n\ud83d\udd59 Created: 2 hours ago\n\ud83d\udcc8 5min Vol: $6K\n\ud83d\udca7 Liquidity: $37K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 75.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 75%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium"", ""entities"": [{""offset"": 74, ""length"": 5, ""type"": ""cashtag""}]}}","LEARNING","7"
+"32","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 MOUSE UTOPIA ($MAUZ)
+📐 62m64njSeoxmppqhJkb7hAK87jcXy3kK1ygzcxaqpump
+
+💎 Market Cap: $113K
+🕙 Created: 7 minutes ago
+📈 5min Vol: $49K
+💧 Liquidity: $32K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 55.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 55%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","928","62m64njSeoxmppqhJkb7hAK87jcXy3kK1ygzcxaqpump","MOUSE UTOPIA","MAUZ","200","true",,"""2025-11-29T15:44:38.450Z""",,"{""ok"": true, ""result"": {""message_id"": 2211, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764431078, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 MOUSE UTOPIA ($MAUZ)\n\ud83d\udcd0 62m64njSeoxmppqhJkb7hAK87jcXy3kK1ygzcxaqpump\n\n\ud83d\udc8e Market Cap: $113K\n\ud83d\udd59 Created: 7 minutes ago\n\ud83d\udcc8 5min Vol: $49K\n\ud83d\udca7 Liquidity: $32K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 55.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 55%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium"", ""entities"": [{""offset"": 77, ""length"": 5, ""type"": ""cashtag""}]}}","LEARNING","5"
+"33","UNKNOWN","-1002949350483","🚨 **SELL SIGNAL** 🚨
+
+📉 **MOUSE UTOPIA** (MAUZ)
+📊 **Final ROI**: -23.1% (0.8x)
+🔻 **Reason**: AI Full Exit: Full exit: risk management. Final ROI: -23.1%
+⏱️ **Monitored**: 0.0 hours
+
+🔗 **Contract**: `62m64njSeoxmppqhJkb7hAK87jcXy3kK1ygzcxaqpump`
+📈 **Final MC**: $87K
+
+⚠️ **Exit position immediately!**
+🛑 **Monitoring stopped** - No further signals for this token.","361",,,,"200","true",,"""2025-11-29T15:45:54.276Z""",,"{""ok"": true, ""result"": {""message_id"": 2212, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764431154, ""text"": ""\ud83d\udea8 SELL SIGNAL \ud83d\udea8\n\n\ud83d\udcc9 MOUSE UTOPIA (MAUZ)\n\ud83d\udcca Final ROI: -23.1% (0.8x)\n\ud83d\udd3b Reason: AI Full Exit: Full exit: risk management. Final ROI: -23.1%\n\u23f1\ufe0f Monitored: 0.0 hours\n\n\ud83d\udd17 Contract: 62m64njSeoxmppqhJkb7hAK87jcXy3kK1ygzcxaqpump\n\ud83d\udcc8 Final MC: $87K\n\n\u26a0\ufe0f Exit position immediately!\n\ud83d\uded1 Monitoring stopped - No further signals for this token."", ""entities"": [{""offset"": 179, ""length"": 44, ""type"": ""code""}]}}","UNKNOWN",
+"34","UNKNOWN","-1002949350483","🚨 **SELL SIGNAL** 🚨
+
+📉 **#crypto** (#crypto)
+📊 **Final ROI**: -29.6% (0.7x)
+🔻 **Reason**: AI Full Exit: Full exit: ⚠️ Moderate dump: -29.6% from ATH (0%). Final ROI: -29.6%
+⏱️ **Monitored**: 0.3 hours
+
+🔗 **Contract**: `AmXWr5ARBNjz9dMvAd7ZEZ6MSJdMCUiN1fh4aeK9pump`
+📈 **Final MC**: $74K
+
+⚠️ **Exit position immediately!**
+🛑 **Monitoring stopped** - No further signals for this token.","382",,,,"200","true",,"""2025-11-29T15:52:04.219Z""",,"{""ok"": true, ""result"": {""message_id"": 2213, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764431524, ""text"": ""\ud83d\udea8 SELL SIGNAL \ud83d\udea8\n\n\ud83d\udcc9 #crypto (#crypto)\n\ud83d\udcca Final ROI: -29.6% (0.7x)\n\ud83d\udd3b Reason: AI Full Exit: Full exit: \u26a0\ufe0f Moderate dump: -29.6% from ATH (0%). Final ROI: -29.6%\n\u23f1\ufe0f Monitored: 0.3 hours\n\n\ud83d\udd17 Contract: AmXWr5ARBNjz9dMvAd7ZEZ6MSJdMCUiN1fh4aeK9pump\n\ud83d\udcc8 Final MC: $74K\n\n\u26a0\ufe0f Exit position immediately!\n\ud83d\uded1 Monitoring stopped - No further signals for this token."", ""entities"": [{""offset"": 22, ""length"": 7, ""type"": ""hashtag""}, {""offset"": 31, ""length"": 7, ""type"": ""hashtag""}, {""offset"": 200, ""length"": 44, ""type"": ""code""}]}}","UNKNOWN",
+"35","HOURLY_REPORT","-1002792384211","📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-29 17:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 187 tokens
+    ↓
+✅ Passed Volume: 62 tokens
+    ↓
+🔒 Passed Security: 4 tokens
+    ↓
+🐦 Passed Social: 4 tokens
+    ↓
+🤖 AI Analyzed: 4 tokens
+    ↓
+📤 Signals Sent: 8 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 8
+
+📊 Currently Monitoring: 3 tokens
+
+• TP Signals: 6
+• Sell Signals: 3
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+🥇 PXIA -0% (1.00x)
+Entry: $151,746 --> NOW: $151,535 | Held: 15m
+
+🥈 LOAFDOG -14% (0.86x)
+Entry: $123,006 --> NOW: $105,682 | Held: 55m
+
+🥉 CHITO -20% (0.80x)
+Entry: $206,923 --> NOW: $165,090 | Held: 1.7h
+
+
+Report Time: 17:00 Berlin
+
+⏱️ NEXT REPORT: 18:00:00
+","778",,,,"200","true",,"""2025-11-29T16:00:01.872Z""","""2025-11-29T16:00:00.000Z""","{""ok"":true,""result"":{""message_id"":1371,""sender_chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""date"":1764432001,""text"":""\ud83d\udcca HOURLY PIPELINE REPORT\n\u23f0 2025-11-29 17:00\n\u23f1\ufe0f Period: 1.0 hours\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\ud83d\udcc8 TOK",,
+"36","HOURLY_REPORT","-1002792384211","📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-29 17:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 0 tokens
+    ↓
+✅ Passed Volume: 0 tokens
+    ↓
+🔒 Passed Security: 0 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 1 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+🥇 DEEP -9% (0.91x)
+Entry: $108,512 --> NOW: $98,275 | Held: 93.0h
+
+
+Report Time: 17:00 Berlin
+
+⏱️ NEXT REPORT: 18:00:00
+","637",,,,"200","true",,"""2025-11-29T16:00:02.017Z""","""2025-11-29T16:00:00.000Z""","{""ok"":true,""result"":{""message_id"":1372,""sender_chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""date"":1764432001,""text"":""\ud83d\udcca HOURLY PIPELINE REPORT\n\u23f0 2025-11-29 17:00\n\u23f1\ufe0f Period: 1.0 hours\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\ud83d\udcc8 TOK",,
+"37","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 The United States Dollar Baby ($USDB)
+📐 4HgrkH7tQCvAXWkxkjupmLM6q21N9XeLNT3cbm23pump
+
+💎 Market Cap: $106K
+🕙 Created: 17 minutes ago
+📈 5min Vol: $40K
+💧 Liquidity: $29K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 55.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 55%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","946","4HgrkH7tQCvAXWkxkjupmLM6q21N9XeLNT3cbm23pump","The United States Dollar Baby","USDB","200","true",,"""2025-11-29T16:06:06.221Z""",,"{""ok"": true, ""result"": {""message_id"": 2214, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764432366, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 The United States Dollar Baby ($USDB)\n\ud83d\udcd0 4HgrkH7tQCvAXWkxkjupmLM6q21N9XeLNT3cbm23pump\n\n\ud83d\udc8e Market Cap: $106K\n\ud83d\udd59 Created: 17 minutes ago\n\ud83d\udcc8 5min Vol: $40K\n\ud83d\udca7 Liquidity: $29K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 55.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 55%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium"", ""entities"": [{""offset"": 94, ""length"": 5, ""type"": ""cashtag""}]}}","LEARNING","5"
+"38","UNKNOWN","-1002949350483","🚨 **SELL SIGNAL** 🚨
+
+📉 **The United States Dollar Baby** (USDB)
+📊 **Final ROI**: -20.2% (0.8x)
+🔻 **Reason**: AI Full Exit: Full exit: risk management. Final ROI: -20.2%
+⏱️ **Monitored**: 0.0 hours
+
+🔗 **Contract**: `4HgrkH7tQCvAXWkxkjupmLM6q21N9XeLNT3cbm23pump`
+📈 **Final MC**: $85K
+
+⚠️ **Exit position immediately!**
+🛑 **Monitoring stopped** - No further signals for this token.","378",,,,"200","true",,"""2025-11-29T16:07:27.206Z""",,"{""ok"": true, ""result"": {""message_id"": 2215, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764432447, ""text"": ""\ud83d\udea8 SELL SIGNAL \ud83d\udea8\n\n\ud83d\udcc9 The United States Dollar Baby (USDB)\n\ud83d\udcca Final ROI: -20.2% (0.8x)\n\ud83d\udd3b Reason: AI Full Exit: Full exit: risk management. Final ROI: -20.2%\n\u23f1\ufe0f Monitored: 0.0 hours\n\n\ud83d\udd17 Contract: 4HgrkH7tQCvAXWkxkjupmLM6q21N9XeLNT3cbm23pump\n\ud83d\udcc8 Final MC: $85K\n\n\u26a0\ufe0f Exit position immediately!\n\ud83d\uded1 Monitoring stopped - No further signals for this token."", ""entities"": [{""offset"": 196, ""length"": 44, ""type"": ""code""}]}}","UNKNOWN",
+"39","UNKNOWN","-1002949350483","🚨 **SELL SIGNAL** 🚨
+
+📉 **LOAFDOG** (LOAFDOG)
+📊 **Final ROI**: -15.1% (0.8x)
+🔻 **Reason**: AI Full Exit: Full exit: risk management. Final ROI: -15.1%
+⏱️ **Monitored**: 1.1 hours
+
+🔗 **Contract**: `5zK7r2ru8CMkSMKPtshVVFypXLMJ8dXL2d9iCGnUpump`
+📈 **Final MC**: $104K
+
+⚠️ **Exit position immediately!**
+🛑 **Monitoring stopped** - No further signals for this token.","360",,,,"200","true",,"""2025-11-29T16:12:19.614Z""",,"{""ok"": true, ""result"": {""message_id"": 2216, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764432739, ""text"": ""\ud83d\udea8 SELL SIGNAL \ud83d\udea8\n\n\ud83d\udcc9 LOAFDOG (LOAFDOG)\n\ud83d\udcca Final ROI: -15.1% (0.8x)\n\ud83d\udd3b Reason: AI Full Exit: Full exit: risk management. Final ROI: -15.1%\n\u23f1\ufe0f Monitored: 1.1 hours\n\n\ud83d\udd17 Contract: 5zK7r2ru8CMkSMKPtshVVFypXLMJ8dXL2d9iCGnUpump\n\ud83d\udcc8 Final MC: $104K\n\n\u26a0\ufe0f Exit position immediately!\n\ud83d\uded1 Monitoring stopped - No further signals for this token."", ""entities"": [{""offset"": 177, ""length"": 44, ""type"": ""code""}]}}","UNKNOWN",
+"40","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 The Last Baby ($LASTBABY)
+📐 A2GZd8ZWetPVecFEzjci2z9YvWA23TWuzxyenpRCpump
+
+💎 Market Cap: $166K
+🕙 Created: 17 minutes ago
+📈 5min Vol: $51K
+💧 Liquidity: $41K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 55.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 55%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","934","A2GZd8ZWetPVecFEzjci2z9YvWA23TWuzxyenpRCpump","The Last Baby","LASTBABY","200","true",,"""2025-11-29T16:51:42.985Z""",,"{""ok"": true, ""result"": {""message_id"": 2217, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764435102, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 The Last Baby ($LASTBABY)\n\ud83d\udcd0 A2GZd8ZWetPVecFEzjci2z9YvWA23TWuzxyenpRCpump\n\n\ud83d\udc8e Market Cap: $166K\n\ud83d\udd59 Created: 17 minutes ago\n\ud83d\udcc8 5min Vol: $51K\n\ud83d\udca7 Liquidity: $41K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 55.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 55%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium"", ""entities"": [{""offset"": 78, ""length"": 9, ""type"": ""cashtag""}]}}","LEARNING","5"
+"41","HOURLY_REPORT","-1002792384211","📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-29 18:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 143 tokens
+    ↓
+✅ Passed Volume: 50 tokens
+    ↓
+🔒 Passed Security: 2 tokens
+    ↓
+🐦 Passed Social: 2 tokens
+    ↓
+🤖 AI Analyzed: 2 tokens
+    ↓
+📤 Signals Sent: 4 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 4
+
+📊 Currently Monitoring: 3 tokens
+
+• TP Signals: 0
+• Sell Signals: 2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+🥇 LASTBABY +131% (2.31x)
+Entry: $165,726 --> NOW: $382,526 | Held: 8m
+
+🥈 PXIA -8% (0.92x)
+Entry: $151,746 --> NOW: $139,364 | Held: 1.3h
+
+🥉 CHITO -23% (0.77x)
+Entry: $206,923 --> NOW: $158,447 | Held: 2.7h
+
+
+Report Time: 18:00 Berlin
+
+⏱️ NEXT REPORT: 19:00:00
+","780",,,,"200","true",,"""2025-11-29T17:00:01.271Z""","""2025-11-29T17:00:00.000Z""","{""ok"":true,""result"":{""message_id"":1373,""sender_chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""date"":1764435601,""text"":""\ud83d\udcca HOURLY PIPELINE REPORT\n\u23f0 2025-11-29 18:00\n\u23f1\ufe0f Period: 1.0 hours\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\ud83d\udcc8 TOK",,
+"42","HOURLY_REPORT","-1002792384211","📊 HOURLY PIPELINE REPORT
+⏰ 2025-11-29 18:00
+⏱️ Period: 1.0 hours
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📈 TOKEN FUNNEL (Passing Only):
+
+🔍 Discovered: 0 tokens
+    ↓
+✅ Passed Volume: 0 tokens
+    ↓
+🔒 Passed Security: 0 tokens
+    ↓
+🐦 Passed Social: 0 tokens
+    ↓
+🤖 AI Analyzed: 0 tokens
+    ↓
+📤 Signals Sent: 0 signals
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚀 SIGNAL BREAKDOWN:
+• BUY Signals: 0
+• LEARNING Signals: 0
+
+📊 Currently Monitoring: 1 tokens
+
+• TP Signals: 0
+• Sell Signals: 0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 TOKENS:
+🥇 DEEP -9% (0.91x)
+Entry: $108,512 --> NOW: $98,275 | Held: 94.0h
+
+
+Report Time: 18:00 Berlin
+
+⏱️ NEXT REPORT: 19:00:00
+","637",,,,"200","true",,"""2025-11-29T17:00:01.415Z""","""2025-11-29T17:00:00.000Z""","{""ok"":true,""result"":{""message_id"":1374,""sender_chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""chat"":{""id"":-1002792384211,""title"":""Pump Club Admin"",""type"":""channel""},""date"":1764435601,""text"":""\ud83d\udcca HOURLY PIPELINE REPORT\n\u23f0 2025-11-29 18:00\n\u23f1\ufe0f Period: 1.0 hours\n\n\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\u2501\n\n\ud83d\udcc8 TOK",,
+"43","TAKE_PROFIT","-1002949350483","🎯 **TAKE PROFIT #1** 🎯
+
+💰 **The Last Baby** (LASTBABY)
+📈 **ROI**: +114.9% (2.1x)
+🎯 **Level**: partial
+💡 **Reason**: AI Partial Exit (30%): Take 30% profits: TP 1/3, dump from ATH: -21.8%, moderate reversal risk, approaching significant resistance, substantial gains achieved. Current ROI: +114.9%
+🔄 **Still monitoring** for additional opportunities (TP 1/3)
+
+🔗 **Contract**: `A2GZd8ZWetPVecFEzjci2z9YvWA23TWuzxyenpRCpump`
+📊 **Current MC**: $356K
+
+✅ **Take partial profits now!**","478",,,,"200","true",,"""2025-11-29T17:02:58.660Z""",,"{""ok"": true, ""result"": {""message_id"": 2218, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764435778, ""text"": ""\ud83c\udfaf TAKE PROFIT #1 \ud83c\udfaf\n\n\ud83d\udcb0 The Last Baby (LASTBABY)\n\ud83d\udcc8 ROI: +114.9% (2.1x)\n\ud83c\udfaf Level: partial\n\ud83d\udca1 Reason: AI Partial Exit (30%): Take 30% profits: TP 1/3, dump from ATH: -21.8%, moderate reversal risk, approaching significant resistance, substantial gains achieved. Current ROI: +114.9%\n\ud83d\udd04 Still monitoring for additional opportunities (TP 1/3)\n\n\ud83d\udd17 Contract: A2GZd8ZWetPVecFEzjci2z9YvWA23TWuzxyenpRCpump\n\ud83d\udcca Current MC: $356K\n\n\u2705 Take partial profits now!"", ""entities"": [{""offset"": 355, ""length"": 44, ""type"": ""code""}]}}","TAKE",
+"44","LEARNING_SIGNAL","-1002949350483","📚 LEARNING SIGNAL - DATA COLLECTION 📚
+[✅ CODE v2.0 ACTIVE]
+
+🪙 No Coin ($NO)
+📐 8PS9NzBrf3hb5Dx8kUZxt9o4LmRd41LKG3WzpFaspump
+
+💎 Market Cap: $101K
+🕙 Created: 24 minutes ago
+📈 5min Vol: $13K
+💧 Liquidity: $32K
+
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 57.0% but we need this data to improve future predictions. Security checks still apply.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 57%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium","922","8PS9NzBrf3hb5Dx8kUZxt9o4LmRd41LKG3WzpFaspump","No Coin","NO","200","true",,"""2025-11-29T17:04:08.432Z""",,"{""ok"": true, ""result"": {""message_id"": 2219, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764435848, ""text"": ""\ud83d\udcda LEARNING SIGNAL - DATA COLLECTION \ud83d\udcda\n\u2705 CODE v2.0 ACTIVE\n\n\ud83e\ude99 No Coin ($NO)\n\ud83d\udcd0 8PS9NzBrf3hb5Dx8kUZxt9o4LmRd41LKG3WzpFaspump\n\n\ud83d\udc8e Market Cap: $101K\n\ud83d\udd59 Created: 24 minutes ago\n\ud83d\udcc8 5min Vol: $13K\n\ud83d\udca7 Liquidity: $32K\n\n\ud83e\udde0 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 57.0% but we need this data to improve future predictions. Security checks still apply.\n\n\ud83d\udcca Signal Type: DATA LEARNING\n\ud83c\udfaf AI Confidence: 57%\n\u26a0\ufe0f Risk Level: \ud83d\udd34\ud83d\udd34\u26aa\u26aa\u26aa\n\n\ud83d\udcda Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n\ud83d\udd2c Purpose: Data Collection & Pattern Learning\n\ud83d\udca1 Action: Optional - Use for learning or trade at your own discretion\n\u23f0 Tracking: Will monitor performance to enhance AI accuracy\n\n\ud83d\udcb0 Available on Raydium"", ""entities"": [{""offset"": 72, ""length"": 3, ""type"": ""cashtag""}]}}","LEARNING","5"
+"45","TAKE_PROFIT","-1002949350483","🎯 **TAKE PROFIT #2** 🎯
+
+💰 **The Last Baby** (LASTBABY)
+📈 **ROI**: +84.8% (1.8x)
+🎯 **Level**: partial
+💡 **Reason**: AI Partial Exit (60%): Take 60% profits: TP 2/3, ⚠️ ATH DUMP: -32.7% from ATH (175%), moderate reversal risk, approaching significant resistance. Current ROI: +84.8%
+🔄 **Still monitoring** for additional opportunities (TP 2/3)
+
+🔗 **Contract**: `A2GZd8ZWetPVecFEzjci2z9YvWA23TWuzxyenpRCpump`
+📊 **Current MC**: $306K
+
+✅ **Take partial profits now!**","462",,,,"200","true",,"""2025-11-29T17:04:20.685Z""",,"{""ok"": true, ""result"": {""message_id"": 2220, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764435860, ""text"": ""\ud83c\udfaf TAKE PROFIT #2 \ud83c\udfaf\n\n\ud83d\udcb0 The Last Baby (LASTBABY)\n\ud83d\udcc8 ROI: +84.8% (1.8x)\n\ud83c\udfaf Level: partial\n\ud83d\udca1 Reason: AI Partial Exit (60%): Take 60% profits: TP 2/3, \u26a0\ufe0f ATH DUMP: -32.7% from ATH (175%), moderate reversal risk, approaching significant resistance. Current ROI: +84.8%\n\ud83d\udd04 Still monitoring for additional opportunities (TP 2/3)\n\n\ud83d\udd17 Contract: A2GZd8ZWetPVecFEzjci2z9YvWA23TWuzxyenpRCpump\n\ud83d\udcca Current MC: $306K\n\n\u2705 Take partial profits now!"", ""entities"": [{""offset"": 339, ""length"": 44, ""type"": ""code""}]}}","TAKE",
+"46","TAKE_PROFIT","-1002949350483","🎯 **TAKE PROFIT #3** 🎯
+
+💰 **The Last Baby** (LASTBABY)
+📈 **ROI**: +84.1% (1.8x)
+🎯 **Level**: partial
+💡 **Reason**: AI Partial Exit (45%): Take 45% profits: TP 3/3, ⚠️ ATH DUMP: -33.0% from ATH (175%), moderate reversal risk, approaching significant resistance. Current ROI: +84.1% - Monitoring will stop
+⚠️ **FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN**
+
+🔗 **Contract**: `A2GZd8ZWetPVecFEzjci2z9YvWA23TWuzxyenpRCpump`
+📊 **Current MC**: $305K
+
+✅ **Take partial profits now!**","488",,,,"200","true",,"""2025-11-29T17:05:33.909Z""",,"{""ok"": true, ""result"": {""message_id"": 2221, ""sender_chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""chat"": {""id"": -1002949350483, ""title"": ""Ultimate Pump Club"", ""type"": ""channel""}, ""date"": 1764435933, ""text"": ""\ud83c\udfaf TAKE PROFIT #3 \ud83c\udfaf\n\n\ud83d\udcb0 The Last Baby (LASTBABY)\n\ud83d\udcc8 ROI: +84.1% (1.8x)\n\ud83c\udfaf Level: partial\n\ud83d\udca1 Reason: AI Partial Exit (45%): Take 45% profits: TP 3/3, \u26a0\ufe0f ATH DUMP: -33.0% from ATH (175%), moderate reversal risk, approaching significant resistance. Current ROI: +84.1% - Monitoring will stop\n\u26a0\ufe0f FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN\n\n\ud83d\udd17 Contract: A2GZd8ZWetPVecFEzjci2z9YvWA23TWuzxyenpRCpump\n\ud83d\udcca Current MC: $305K\n\n\u2705 Take partial profits now!"", ""entities"": [{""offset"": 364, ""length"": 44, ""type"": ""code""}]}}","TAKE",

@@ -1,0 +1,120 @@
+2025-11-29 22:04:48.76
+1550d3a0
+User
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-11-29 22:04:48.76
+1550d3a0
+User
+LINE 1: ...ble, hit_target, was_rug, pattern_led_to_success, primary_pa...
+2025-11-29 22:04:48.76
+1550d3a0
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4480, in _flush
+2025-11-29 22:04:48.76
+1550d3a0
+User
+^
+2025-11-29 22:04:48.76
+1550d3a0
+User
+ret = self._execute_context(
+2025-11-29 22:04:48.76
+1550d3a0
+User
+rec.execute(self)
+2025-11-29 22:04:48.76
+1550d3a0
+User
+^^^^^^^^^^^^^^^^^^
+2025-11-29 22:04:48.76
+1550d3a0
+User
+2025-11-29 14:04:48,764 - unified_sender - INFO - 💾 [DATABASE] Chart patterns saved for signal ID 1
+2025-11-29 22:07:38.49
+1550d3a0
+User
+2025-11-29 14:07:38,490 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-29 22:07:38.49
+1550d3a0
+User
+2025-11-29 14:07:38,490 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for AR5RnweD...
+2025-11-29 22:07:38.49
+1550d3a0
+User
+"websites": [],
+2025-11-29 22:07:38.49
+1550d3a0
+User
+"socials": [
+2025-11-29 22:07:38.49
+1550d3a0
+User
+"quote": 141.7548
+2025-11-29 22:07:38.49
+1550d3a0
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/cdb25ea9abf809462611edf3009ec1bee7679bd20151e464a8be147062b0ad0c?width=800&height=800&quality=90",
+2025-11-29 22:07:38.49
+1550d3a0
+User
+}
+2025-11-29 22:07:38.49
+1550d3a0
+User
+"header": "https://cdn.dexscreener.com/cms/images/cbfd7959dbcc26bd1bfcabea6ad203d4fb731cd0bf3e3ead11ce55144ebfaeb8?width=1500&height=500&quality=90",
+2025-11-29 22:07:38.49
+1550d3a0
+User
+]
+2025-11-29 22:07:38.49
+1550d3a0
+User
+2025-11-29 14:07:38,490 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-29 22:07:38.49
+1550d3a0
+User
+}
+2025-11-29 22:07:38.49
+1550d3a0
+User
+}
+2025-11-29 22:07:38.49
+1550d3a0
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/AR5RnweDWCk9GN3sRBhurqi39roRs4QCgHu36MZUpump?timestamp=1764425400000",
+2025-11-29 22:07:38.49
+1550d3a0
+User
+2025-11-29 14:07:38,490 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-11-29 22:07:38.49
+1550d3a0
+User
+2025-11-29 14:07:38,491 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for ybaB ehciN: MC=$145,859, Liquidity=$38,970 (Ratio: 3.7x)
+2025-11-29 22:07:38.49
+1550d3a0
+User
+2025-11-29 14:07:38,491 - dexscreener_data_verifier - INFO - Info: {
+2025-11-29 22:07:38.49
+1550d3a0
+User
+"usd": 38969.58,
+2025-11-29 22:07:38.49
+1550d3a0
+User
+"url": "https://x.com/i/communities/1994743830487134557/",
+2025-11-29 22:07:38.49
+1550d3a0
+User
+{
+2025-11-29 22:07:38.49
+1550d3a0
+User
+"type": "twitter"
+2025-11-29 22:07:38.49
+1550d3a0
+User
+2025-11-29 14:07:38,491 - dexscreener_data_verifier - INFO - Boosts: {}
+2025-11-29 22:07:38.49
+1550d3a0
+User
+"base": 134261274,

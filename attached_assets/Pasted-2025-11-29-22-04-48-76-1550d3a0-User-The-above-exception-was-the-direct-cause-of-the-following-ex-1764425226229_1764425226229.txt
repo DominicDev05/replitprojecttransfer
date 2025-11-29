@@ -1,0 +1,108 @@
+2025-11-29 22:04:48.76
+1550d3a0
+User
+The above exception was the direct cause of the following exception:
+2025-11-29 22:04:48.76
+1550d3a0
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 4345, in flush
+2025-11-29 22:04:48.76
+1550d3a0
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/util/langhelpers.py", line 224, in __exit__
+2025-11-29 22:04:48.76
+1550d3a0
+User
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-11-29 22:04:48.76
+1550d3a0
+User
+with util.safe_reraise():
+2025-11-29 22:04:48.76
+1550d3a0
+User
+Traceback (most recent call last):
+2025-11-29 22:04:48.76
+1550d3a0
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1641, in _execute_clauseelement
+2025-11-29 22:04:48.76
+1550d3a0
+User
+[parameters: {'token_address': '93iPEJj5uXNEmeKoLmNuWz6RKnx1j2FT4a9BgT64pump', 'token_name': None, 'token_symbol': 'X', 'signal_timestamp': datetime.datetime(2025, 11, 29, 14, 4, 48, 481870), 'signal_type': 'LEARNING', 'candlestick_pattern': 'none', 'candlestick_confidence': 0.0, 'chart_formation': None, 'formation_signal': 'neutral', 'formation_confidence': 0.5, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'bullish', 'trend_strength': 0.03, 'trend_score': None, 'lifecycle_stage': None, 'peak_distance_pct': None, 'h1_change': None, 'h24_change': None, 'support_level': 0.0, 'resistance_level': 0.0, 'entry_position': 'mid_range', 'distance_from_support_pct': 0.0, 'distance_from_resistance_pct': 0.0, 'fibonacci_retracement': None, 'at_fibonacci_level': False, 'volume_trend': 'increasing', 'volume_breakout': True, 'entry_quality': 'FAIR', 'overextended_signals': 0, 'final_roi': None, 'max_roi': None, 'was_profitable': None, 'hit_target': None, 'was_rug': None, 'pattern_led_to_success': None, 'primary_pattern': None, 'created_at': datetime.datetime(2025, 11, 29, 14, 4, 48, 485273)}]
+2025-11-29 22:04:48.76
+1550d3a0
+User
+flush_context.execute()
+2025-11-29 22:04:48.76
+1550d3a0
+User
+psycopg2.errors.UndefinedColumn: column "primary_pattern" of relation "entry_chart_patterns" does not exist
+2025-11-29 22:04:48.76
+1550d3a0
+User
+self.dialect.do_execute(
+2025-11-29 22:04:48.76
+1550d3a0
+User
+self._flush(objects)
+2025-11-29 22:04:48.76
+1550d3a0
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 93, in save_obj
+2025-11-29 22:04:48.76
+1550d3a0
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1419, in execute
+2025-11-29 22:04:48.76
+1550d3a0
+User
+[SQL: INSERT INTO entry_chart_patterns (token_address, token_name, token_symbol, signal_timestamp, signal_type, candlestick_pattern, candlestick_confidence, chart_formation, formation_signal, formation_confidence, rsi, rsi_signal, trend_direction, trend_strength, trend_score, lifecycle_stage, peak_distance_pct, h1_change, h24_change, support_level, resistance_level, entry_position, distance_from_support_pct, distance_from_resistance_pct, fibonacci_retracement, at_fibonacci_level, volume_trend, volume_breakout, entry_quality, overextended_signals, final_roi, max_roi, was_profitable, hit_target, was_rug, pattern_led_to_success, primary_pattern, created_at) VALUES (%(token_address)s, %(token_name)s, %(token_symbol)s, %(signal_timestamp)s, %(signal_type)s, %(candlestick_pattern)s, %(candlestick_confidence)s, %(chart_formation)s, %(formation_signal)s, %(formation_confidence)s, %(rsi)s, %(rsi_signal)s, %(trend_direction)s, %(trend_strength)s, %(trend_score)s, %(lifecycle_stage)s, %(peak_distance_pct)s, %(h1_change)s, %(h24_change)s, %(support_level)s, %(resistance_level)s, %(entry_position)s, %(distance_from_support_pct)s, %(distance_from_resistance_pct)s, %(fibonacci_retracement)s, %(at_fibonacci_level)s, %(volume_trend)s, %(volume_breakout)s, %(entry_quality)s, %(overextended_signals)s, %(final_roi)s, %(max_roi)s, %(was_profitable)s, %(hit_target)s, %(was_rug)s, %(pattern_led_to_success)s, %(primary_pattern)s, %(created_at)s) RETURNING entry_chart_patterns.id]
+2025-11-29 22:04:48.76
+1550d3a0
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 2355, in _handle_dbapi_exception
+2025-11-29 22:04:48.76
+1550d3a0
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+2025-11-29 22:04:48.76
+1550d3a0
+User
+sqlalchemy.exc.ProgrammingError: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "entry_chart_patterns" does not exist
+2025-11-29 22:04:48.76
+1550d3a0
+User
+Traceback (most recent call last):
+2025-11-29 22:04:48.76
+1550d3a0
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/persistence.py", line 1233, in _emit_insert_statements
+2025-11-29 22:04:48.76
+1550d3a0
+User
+raise sqlalchemy_exception.with_traceback(exc_info[2]) from e
+2025-11-29 22:04:48.76
+1550d3a0
+User
+File "/home/runner/workspace/super_ai_engine.py", line 800, in save_entry_pattern_to_database
+2025-11-29 22:04:48.76
+1550d3a0
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/unitofwork.py", line 466, in execute
+2025-11-29 22:04:48.76
+1550d3a0
+User
+return self._proxied.flush(objects=objects)
+2025-11-29 22:04:48.76
+1550d3a0
+User
+2025-11-29 14:04:48,634 - super_ai - ERROR - ❌ Failed to save entry pattern to database: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "entry_chart_patterns" does not exist
+2025-11-29 22:04:48.76
+1550d3a0
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/scoping.py", line 938, in flush
+2025-11-29 22:04:48.76
+1550d3a0
+User
+^

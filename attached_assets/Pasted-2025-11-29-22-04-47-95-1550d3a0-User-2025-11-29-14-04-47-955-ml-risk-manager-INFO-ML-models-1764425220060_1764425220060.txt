@@ -1,0 +1,124 @@
+2025-11-29 22:04:47.95
+1550d3a0
+User
+2025-11-29 14:04:47,955 - ml_risk_manager - INFO - ML models loaded successfully
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,037 - meta_matcher - INFO - Meta Trend Matcher initialized with trending keywords
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,038 - decision_maker - INFO - Factor 3: Avg Engagement 0.00 < 400 (❌ 0 points)
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,038 - decision_maker - INFO - Factor 1: Tweet Count 17 < 20 (❌ 0 points)
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,038 - adaptive_conviction_system - INFO - Enhanced conviction: 2 → 2 (ML adjustment: +0)
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,038 - decision_maker - INFO - Factor 7: Narrative Match False (❌ 0 points)
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,037 - decision_maker - INFO - 🧪 Starting V2 conviction scoring for Twitter/X Coin
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,038 - super_ai - INFO - 📊 [INSUFFICIENT DATA BYPASS] Twitter/X Coin: Only 0 pattern matches → Force LEARNING for data collection
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,038 - decision_maker - INFO - Factor 6: Chart Momentum 0.0000 ≤ 0 (❌ 0 points)
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,038 - decision_maker - INFO - 🎯 Final V2 conviction score for Twitter/X Coin: 2/12 points
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,038 - decision_maker - INFO - Factor 2: Unique Users 10 < 12 (❌ 0 points)
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,038 - decision_maker - INFO - Factor 5: Volume Spike $15,421.00 ≥ 2x avg (✅ +2 points)
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,038 - decision_maker - INFO - Factor 4: Engagement Ratio 0.000 < 0.10 (❌ 0 points)
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,038 - super_ai - INFO - 🎯 [CONVICTION] Twitter/X Coin scored 2/15 points
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,038 - super_ai - INFO - Raw confidence: 75.0% (before bypass)
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,039 - __main__ - INFO - 🤖 SUPER AI DECISION: Twitter/X Coin → LEARNING (75.0%)
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,039 - __main__ - INFO - Category: INSUFFICIENT_DATA_COLLECTION
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,039 - super_ai - INFO - Purpose: Build pattern database to enable better predictions
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,039 - __main__ - INFO - 💾 [PERSISTENCE] Chart data available: True
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,039 - unified_sender - INFO - 💾 [DATABASE WRITE DATA] Address: 93iPEJj5uXNEmeKoLmNuWz6RKnx1j2FT4a9BgT64pump, MC: $286,190, Monitoring: False
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,039 - super_ai - INFO - 📚 [THRESHOLD CHECK] Confidence 75.0% → LEARNING Signal (Insufficient Data Override)
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,039 - __main__ - INFO - 💾 [PERSISTENCE] Attempting to save chart patterns for Twitter/X Coin...
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,039 - __main__ - INFO - Reasoning: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 75.0% but we need...
+2025-11-29 22:04:48.03
+1550d3a0
+User
+2025-11-29 14:04:48,039 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: Twitter/X Coin, Type: LEARNING, Session: N/A...
+2025-11-29 22:04:48.04
+1550d3a0
+User
+2025-11-29 14:04:48,040 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-29 22:04:48.48
+1550d3a0
+User
+2025-11-29 14:04:48,481 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern value type:
+2025-11-29 22:04:48.48
+1550d3a0
+User
+2025-11-29 14:04:48,481 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis key: True
+2025-11-29 22:04:48.48
+1550d3a0
+User
+2025-11-29 14:04:48,481 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-11-29 22:04:48.48
+1550d3a0
+User
+2025-11-29 14:04:48,481 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'patterns', 'data_status', 'data_points', 'failure_reason']
+2025-11-29 22:04:48.48
+1550d3a0
+User
+2025-11-29 14:04:48,481 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 1
+2025-11-29 22:04:48.48
+1550d3a0
+User
+2025-11-29 14:04:48,481 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True

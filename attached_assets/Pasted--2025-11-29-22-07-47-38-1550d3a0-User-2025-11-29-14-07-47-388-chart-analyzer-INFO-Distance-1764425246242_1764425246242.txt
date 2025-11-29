@@ -1,0 +1,73 @@
+
+2025-11-29 22:07:47.38
+1550d3a0
+User
+2025-11-29 14:07:47,388 - chart_analyzer - INFO - Distance to resistance: -11.8% (at_resistance)
+2025-11-29 22:07:47.38
+1550d3a0
+User
+2025-11-29 14:07:47,388 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-29 22:07:47.38
+1550d3a0
+User
+2025-11-29 14:07:47,389 - chart_analyzer - INFO - 🔍 Starting chart analysis for DVqTuYd5khSZXUApnvWPHNnJkbWNq27fF9Zh4QkMpump
+2025-11-29 22:07:47.85
+1550d3a0
+User
+2025-11-29 14:07:47,859 - chart_analyzer - INFO - Retrieved price history for DVqTuYd5khSZXUApnvWPHNnJkbWNq27fF9Zh4QkMpump: 4 data points
+2025-11-29 22:07:47.86
+1550d3a0
+User
+2025-11-29 14:07:47,860 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-11-29 22:07:47.86
+1550d3a0
+User
+2025-11-29 14:07:47,860 - chart_analyzer - INFO - Distance to support: 34.2% (far_from_support)
+2025-11-29 22:07:47.86
+1550d3a0
+User
+2025-11-29 14:07:47,860 - chart_analyzer - INFO - Distance to resistance: -11.8% (at_resistance)
+2025-11-29 22:07:47.86
+1550d3a0
+User
+2025-11-29 14:07:47,860 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-11-29 22:08:49.61
+1550d3a0
+User
+"quote": 156.1634
+2025-11-29 22:08:49.61
+1550d3a0
+User
+}
+2025-11-29 22:08:49.61
+1550d3a0
+User
+2025-11-29 14:08:49,611 - dexscreener_data_verifier - INFO - Boosts: {}
+2025-11-29 22:08:49.61
+1550d3a0
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/DVqTuYd5khSZXUApnvWPHNnJkbWNq27fF9Zh4QkMpump?timestamp=1764425400000",
+2025-11-29 22:08:49.61
+1550d3a0
+User
+}
+2025-11-29 22:08:49.61
+1550d3a0
+User
+2025-11-29 14:08:49,611 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-29 22:08:49.61
+1550d3a0
+User
+2025-11-29 14:08:49,611 - dexscreener_data_verifier - INFO - Info: {
+2025-11-29 22:08:49.61
+1550d3a0
+User
+2025-11-29 14:08:49,610 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for DVqTuYd5...
+2025-11-29 22:08:49.61
+1550d3a0
+User
+"usd": 42744.46,
+2025-11-29 22:08:49.61
+1550d3a0
+User
+"base": 124152696,

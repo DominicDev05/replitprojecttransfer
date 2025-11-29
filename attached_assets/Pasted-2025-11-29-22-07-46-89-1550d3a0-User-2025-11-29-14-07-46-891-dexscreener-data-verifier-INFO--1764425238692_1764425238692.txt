@@ -1,0 +1,120 @@
+2025-11-29 22:07:46.89
+1550d3a0
+User
+2025-11-29 14:07:46,891 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-11-29 22:07:46.89
+1550d3a0
+User
+{
+2025-11-29 22:07:46.89
+1550d3a0
+User
+2025-11-29 14:07:46,892 - token_monitoring_manager - INFO - 💰 buni: +15.3% ROI ($0.00020160) | MC: $201,603
+2025-11-29 22:07:46.89
+1550d3a0
+User
+"url": "https://x.com/i/communities/1994742460799484044/",
+2025-11-29 22:07:46.89
+1550d3a0
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/DVqTuYd5khSZXUApnvWPHNnJkbWNq27fF9Zh4QkMpump?timestamp=1764425400000",
+2025-11-29 22:07:46.89
+1550d3a0
+User
+}
+2025-11-29 22:07:46.89
+1550d3a0
+User
+]
+2025-11-29 22:07:46.89
+1550d3a0
+User
+2025-11-29 14:07:46,891 - dexscreener_data_verifier - INFO - Boosts: {}
+2025-11-29 22:07:46.89
+1550d3a0
+User
+"base": 114501179,
+2025-11-29 22:07:46.89
+1550d3a0
+User
+"type": "twitter"
+2025-11-29 22:07:46.89
+1550d3a0
+User
+2025-11-29 14:07:46,891 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-11-29 22:07:46.89
+1550d3a0
+User
+}
+2025-11-29 22:07:46.89
+1550d3a0
+User
+}
+2025-11-29 22:07:46.89
+1550d3a0
+User
+"quote": 169.1628
+2025-11-29 22:07:46.89
+1550d3a0
+User
+2025-11-29 14:07:46,892 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for baby unicorn: MC=$201,603, Liquidity=$46,213 (Ratio: 4.4x)
+2025-11-29 22:07:46.89
+1550d3a0
+User
+2025-11-29 14:07:46,892 - chart_analyzer - INFO - 🔍 Starting chart analysis for DVqTuYd5khSZXUApnvWPHNnJkbWNq27fF9Zh4QkMpump
+2025-11-29 22:07:46.89
+1550d3a0
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/d9b5fa367fe59c867ae284fa150ad4abc1293f8977ec4164a30137dbb724cca3?width=800&height=800&quality=90",
+2025-11-29 22:07:46.89
+1550d3a0
+User
+2025-11-29 14:07:46,892 - dexscreener_data_verifier - INFO - Info: {
+2025-11-29 22:07:46.89
+1550d3a0
+User
+"socials": [
+2025-11-29 22:07:46.89
+1550d3a0
+User
+2025-11-29 14:07:46,891 - dexscreener_data_verifier - INFO - Labels: []
+2025-11-29 22:07:46.89
+1550d3a0
+User
+"websites": [],
+2025-11-29 22:07:46.89
+1550d3a0
+User
+"header": "https://cdn.dexscreener.com/cms/images/aa2c22dce2699f97b624e5ad4d69853380571c83d5bfaae0fd798e2fbf2b2939?width=1500&height=500&quality=90",
+2025-11-29 22:07:46.89
+1550d3a0
+User
+"usd": 46213.41,
+2025-11-29 22:07:47.38
+1550d3a0
+User
+2025-11-29 14:07:47,387 - chart_analyzer - INFO - Retrieved price history for DVqTuYd5khSZXUApnvWPHNnJkbWNq27fF9Zh4QkMpump: 4 data points
+2025-11-29 22:07:47.38
+1550d3a0
+User
+2025-11-29 14:07:47,388 - chart_analyzer - INFO - Distance to support: 34.2% (far_from_support)
+2025-11-29 22:07:47.38
+1550d3a0
+User
+2025-11-29 14:07:47,387 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000039, peak_distance=-13.3%, h1_change=109.0%, entry_signal=AVOID_OVEREXTENDED
+2025-11-29 22:07:47.38
+1550d3a0
+User
+2025-11-29 14:07:47,388 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=at_resistance
+2025-11-29 22:07:47.38
+1550d3a0
+User
+2025-11-29 14:07:47,388 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00013272 (weak), Resistance=$0.00017789 (weak)
+2025-11-29 22:07:47.38
+1550d3a0
+User
+2025-11-29 14:07:47,388 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-11-29 22:07:47.38
+1550d3a0
+User
+2025-11-29 14:07:47,387 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
