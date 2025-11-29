@@ -56,3 +56,12 @@ The ChartAnalyzer calculates explicit support/resistance levels using swing lows
 -   **AsyncIO**: Asynchronous processing and queue management.
 -   **Requests Library**: Handles HTTP client operations.
 -   **PostgreSQL**: Database for persistent storage, including `ai_exit_decisions` and `token_monitoring_events` tables for auditing and learning.
+
+## Recent Critical Fixes
+
+### Nov 29, 2025: SELL Signal Database Persistence Fix
+**Issue**: SELL signals were being sent to Telegram but NOT recorded to `exit_signals` table or `token_performance` table. This prevented AI from learning from losses.
+**Root Cause**: `_send_take_profit_signal` and `_send_sell_signal` in `token_monitoring_manager.py` were passing minimal `token_data` dict missing critical fields (`price`, `entry_price`, `entry_market_cap`, etc.) required by `_record_exit_to_database`.
+**Fix**: Added complete `token_data` fields to both functions including: `price`, `entry_price`, `entry_market_cap`, `max_roi`, `entry_signal_type`, `conviction_score`, `ai_confidence`, `social_score`, `signal_category`.
+**Files Modified**: `token_monitoring_manager.py` (lines 1834-1853, 2103-2122)
+**Verification**: After next SELL signal, run: `SELECT exit_type, COUNT(*) FROM exit_signals GROUP BY exit_type;` - should show both TAKE_PROFIT and SELL rows.

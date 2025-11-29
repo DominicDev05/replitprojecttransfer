@@ -1829,12 +1829,24 @@ class TokenMonitoringManager:
             logger.info(f"🚨 [TRACE] About to call signal_bus.send_take_profit for {state.name}")
             
             # Convert state to token_data format
+            # 🔥 FIX Nov 29, 2025: Include ALL required fields for database persistence
+            # Missing fields caused SELL signals to fail database write (recorded only to Telegram)
             token_data = {
                 'address': state.address,
                 'name': state.name,
                 'symbol': state.symbol,
                 'market_cap': state.current_market_cap,
-                'liquidity': getattr(state, 'current_liquidity', 0)  # **FIX: Add liquidity for safety checks**
+                'liquidity': getattr(state, 'current_liquidity', 0),
+                # 🔥 CRITICAL: These fields are required for exit_signals database write
+                'price': state.current_price,
+                'entry_price': state.entry_price,
+                'entry_market_cap': state.entry_market_cap,
+                'max_roi': state.max_roi_pct,
+                'entry_signal_type': getattr(state, 'entry_signal_type', 'LEARNING'),
+                'conviction_score': getattr(state, 'conviction_score', 0),
+                'ai_confidence': getattr(state, 'ai_confidence', 50.0),
+                'social_score': getattr(state, 'social_score', 50),
+                'signal_category': getattr(state, 'signal_category', 'UNKNOWN'),
             }
             
             # Calculate ROI
@@ -2086,12 +2098,24 @@ class TokenMonitoringManager:
             logger.info(f"🚨 [TRACE] About to call signal_bus.send_full_exit for {state.name}")
             
             # Convert state to token_data format
+            # 🔥 FIX Nov 29, 2025: Include ALL required fields for database persistence
+            # Missing fields caused SELL signals to fail database write (recorded only to Telegram)
             token_data = {
                 'address': state.address,
                 'name': state.name,
                 'symbol': state.symbol,
                 'market_cap': state.current_market_cap,
-                'liquidity': getattr(state, 'current_liquidity', 0)  # **FIX: Add liquidity for safety checks**
+                'liquidity': getattr(state, 'current_liquidity', 0),
+                # 🔥 CRITICAL: These fields are required for exit_signals database write
+                'price': state.current_price,
+                'entry_price': state.entry_price,
+                'entry_market_cap': state.entry_market_cap,
+                'max_roi': state.max_roi_pct,
+                'entry_signal_type': getattr(state, 'entry_signal_type', 'LEARNING'),
+                'conviction_score': getattr(state, 'conviction_score', 0),
+                'ai_confidence': getattr(state, 'ai_confidence', 50.0),
+                'social_score': getattr(state, 'social_score', 50),
+                'signal_category': getattr(state, 'signal_category', 'UNKNOWN'),
             }
             
             # Calculate monitoring hours if not provided
