@@ -1,0 +1,93 @@
+2025-11-27 03:22:30.58
+3b83ee0a
+User
+2025-11-27 02:22:30,588 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 1777, in send_full_exit
+
+2025-11-27 03:22:30.58
+3b83ee0a
+User
+telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+2025-11-27 08:52:45.48
+3b83ee0a
+User
+2025-11-27 07:52:45,483 - token_monitoring_manager - INFO - 🚨 [TRACE] About to call signal_bus.send_full_exit for BOBO
+2025-11-27 08:52:45.48
+3b83ee0a
+User
+2025-11-27 07:52:45,483 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for BOBO at -16.2% ROI, reason: Cut loss (significant) - Cut loss, ⚠️ ATH DUMP: -33.2% from ATH (25%), moderate reversal risk. Current ROI: -16.2% (from_active_monitoring=True) - Signal type: SELL
+2025-11-27 08:52:45.48
+3b83ee0a
+User
+telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+2025-11-27 08:52:45.48
+3b83ee0a
+User
+2025-11-27 07:52:45,487 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 1777, in send_full_exit
+2025-11-28 00:14:35.60
+907b4ff0
+User
+2025-11-27 23:14:35,609 - token_monitoring_manager - INFO - 🚨 [TRACE] About to call signal_bus.send_full_exit for Boomer
+2025-11-28 00:14:35.60
+907b4ff0
+User
+2025-11-27 23:14:35,609 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Boomer at -19.2% ROI, reason: AI Full Exit: Full exit: risk management. Final ROI: -19.2% (from_active_monitoring=True) - Signal type: SELL
+2025-11-28 00:14:35.64
+907b4ff0
+User
+telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+2025-11-28 07:34:44.54
+907b4ff0
+User
+File "/home/runner/workspace/unified_sender.py", line 1781, in send_full_exit
+2025-11-28 07:34:44.54
+907b4ff0
+User
+telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+2025-11-29 15:41:34.99
+1550d3a0
+User
+2025-11-29 14:41:34,993 - token_monitoring_manager - INFO - 🚨 [TRACE] About to call signal_bus.send_full_exit for Twitter/X Coin
+2025-11-29 15:41:34.99
+1550d3a0
+User
+2025-11-29 14:41:34,993 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Twitter/X Coin at -15.8% ROI, reason: AI Full Exit: Full exit: ⚠️ Moderate dump: -33.4% from ATH (27%). Final ROI: -15.8% (from_active_monitoring=True) - Signal type: SELL
+2025-11-29 15:41:34.99
+1550d3a0
+User
+telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+2025-11-29 15:41:34.99
+1550d3a0
+User
+2025-11-29 14:41:34,998 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 1831, in send_full_exit
+2025-11-29 17:12:19.11
+1550d3a0
+User
+2025-11-29 16:12:19,110 - token_monitoring_manager - INFO - 🚨 [TRACE] About to call signal_bus.send_full_exit for LOAFDOG
+2025-11-29 17:12:19.11
+1550d3a0
+User
+2025-11-29 16:12:19,110 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for LOAFDOG at -15.1% ROI, reason: AI Full Exit: Full exit: risk management. Final ROI: -15.1% (from_active_monitoring=True) - Signal type: SELL
+2025-11-29 17:12:19.11
+1550d3a0
+User
+telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+2025-11-29 17:12:19.11
+1550d3a0
+User
+File "/home/runner/workspace/unified_sender.py", line 1831, in send_full_exit
+2025-11-29 20:33:29.55
+95f83f4d
+User
+2025-11-29 19:33:29,552 - token_monitoring_manager - INFO - 🚨 [TRACE] About to call signal_bus.send_full_exit for Researchoor
+2025-11-29 20:33:29.55
+95f83f4d
+User
+2025-11-29 19:33:29,552 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Researchoor at -16.5% ROI, reason: AI Full Exit: Full exit: risk management. Final ROI: -16.5% (from_active_monitoring=True) - Signal type: SELL
+2025-11-29 20:33:29.55
+95f83f4d
+User
+telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+2025-11-29 20:33:29.55
+95f83f4d
+User
+2025-11-29 19:33:29,556 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 1831, in send_full_exit

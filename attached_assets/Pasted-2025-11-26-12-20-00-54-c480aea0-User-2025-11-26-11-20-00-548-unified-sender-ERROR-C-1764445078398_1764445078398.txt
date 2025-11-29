@@ -1,0 +1,49 @@
+2025-11-26 12:20:00.54
+c480aea0
+User
+2025-11-26 11:20:00,548 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for Colorful Wojak
+
+2025-11-26 16:06:00.26
+3b83ee0a
+User
+2025-11-26 15:06:00,265 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for Brainlet
+2025-11-26 16:07:14.85
+3b83ee0a
+User
+2025-11-26 15:07:14,854 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for Brainlet
+2025-11-27 00:46:39.84
+3b83ee0a
+User
+2025-11-26 23:46:39,845 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for Shiba Inu
+2025-11-27 21:01:31.64
+42b1a57a
+User
+2025-11-27 20:01:31,642 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for Peanut the Squirrel
+2025-11-27 21:02:42.64
+42b1a57a
+User
+2025-11-27 20:02:42,649 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for Peanut the Squirrel
+2025-11-27 21:03:55.47
+42b1a57a
+User
+2025-11-27 20:03:55,473 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for Peanut the Squirrel
+2025-11-28 00:56:24.52
+907b4ff0
+User
+2025-11-27 23:56:24,528 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for Nyan Doge
+2025-11-28 01:27:54.89
+907b4ff0
+User
+2025-11-28 00:27:54,893 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for 360noscope420blazeit
+2025-11-29 15:06:24.22
+1550d3a0
+User
+2025-11-29 14:06:24,224 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for Babydogwifhat
+2025-11-29 15:13:24.09
+1550d3a0
+User
+2025-11-29 14:13:24,097 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for baby unicorn
+2025-11-29 16:01:24.02
+1550d3a0
+User
+2025-11-29 15:01:24,021 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for 6ixROOMS

@@ -1,0 +1,89 @@
+2025-11-29 15:13:24.34
+1550d3a0
+User
+2025-11-29 14:13:24,342 - unified_sender - ERROR - ✅✅✅ [CRITICAL TRACE] _update_token_performance COMPLETED for baby unicorn
+
+2025-11-29 15:17:10.05
+1550d3a0
+User
+2025-11-29 14:17:10,052 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for ybaB ehciN
+2025-11-29 15:17:10.05
+1550d3a0
+User
+2025-11-29 14:17:10,052 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for AR5RnweDWCk9GN3sRBhurqi39roRs4QCgHu36MZUpump
+2025-11-29 15:18:21.30
+1550d3a0
+User
+2025-11-29 14:18:21,302 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for AR5RnweDWCk9GN3sRBhurqi39roRs4QCgHu36MZUpump
+2025-11-29 15:18:21.30
+1550d3a0
+User
+2025-11-29 14:18:21,301 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for ybaB ehciN
+2025-11-29 15:19:34.42
+1550d3a0
+User
+2025-11-29 14:19:34,421 - unified_sender - ERROR - ✅✅✅ [CRITICAL TRACE] _update_token_performance COMPLETED for ybaB ehciN
+2025-11-29 15:19:37.09
+1550d3a0
+User
+2025-11-29 14:19:37,098 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for ybaB ehciN
+2025-11-29 15:19:37.09
+1550d3a0
+User
+2025-11-29 14:19:37,098 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for AR5RnweDWCk9GN3sRBhurqi39roRs4QCgHu36MZUpump
+2025-11-29 15:46:15.96
+1550d3a0
+User
+2025-11-29 14:46:15,965 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 5xcRDXCC7CGSMyiaiL127GsLGt6vU3ChK1KWFtRhpump
+2025-11-29 15:46:15.96
+1550d3a0
+User
+2025-11-29 14:46:15,964 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for Qwery
+2025-11-29 16:01:24.02
+1550d3a0
+User
+2025-11-29 15:01:24,021 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for 6ixROOMS
+2025-11-29 16:01:24.02
+1550d3a0
+User
+2025-11-29 15:01:24,021 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for EhNEwXZq89viTNhADmm5CT8GGHxF27694mzMUVjrpump
+2025-11-29 16:01:24.26
+1550d3a0
+User
+2025-11-29 15:01:24,264 - unified_sender - ERROR - ✅✅✅ [CRITICAL TRACE] _update_token_performance COMPLETED for 6ixROOMS
+2025-11-29 16:01:27.22
+1550d3a0
+User
+2025-11-29 15:01:27,224 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for 6ixROOMS
+2025-11-29 16:01:27.22
+1550d3a0
+User
+2025-11-29 15:01:27,224 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for EhNEwXZq89viTNhADmm5CT8GGHxF27694mzMUVjrpump
+2025-11-29 16:03:49.48
+1550d3a0
+User
+2025-11-29 15:03:49,479 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for 6ixROOMS
+2025-11-29 16:03:49.48
+1550d3a0
+User
+2025-11-29 15:03:49,480 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for EhNEwXZq89viTNhADmm5CT8GGHxF27694mzMUVjrpump
+2025-11-29 18:04:24.97
+1550d3a0
+User
+2025-11-29 17:04:24,978 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for The Last Baby
+2025-11-29 18:04:24.97
+1550d3a0
+User
+2025-11-29 17:04:24,978 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for A2GZd8ZWetPVecFEzjci2z9YvWA23TWuzxyenpRCpump
+2025-11-29 18:30:10.99
+1550d3a0
+User
+2025-11-29 17:30:10,996 - token_monitoring_manager - ERROR - 🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for No Coin
+2025-11-29 18:30:10.99
+1550d3a0
+User
+2025-11-29 17:30:10,996 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 8PS9NzBrf3hb5Dx8kUZxt9o4LmRd41LKG3WzpFaspump
+2025-11-29 20:18:44.30
+95f83f4d
+User
+2025-11-29 19:18:44,300 - unified_sender - ERROR - ✅✅✅ [CRITICAL TRACE] _update_token_performance COMPLETED for You Only Live Once

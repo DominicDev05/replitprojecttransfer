@@ -819,10 +819,13 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
     
     # 🔥 CRITICAL FIX: Use the NEW retry wrapper with engine disposal
     # This replaces the old deprecated _db_operation_with_retry which could silently fail
+    # 🔥 FIX Nov 29, 2025: Capture return value - was being ignored, always setting True!
     try:
-        _db_retry_with_engine_refresh(_do_exit_write, f"exit_signal_write_{token_name}", max_retries=5)
-        exit_write_success = True
-        logger.info(f"✅ [EXIT WRITE] Successfully saved exit signal for {token_name}")
+        exit_write_success = _db_retry_with_engine_refresh(_do_exit_write, f"exit_signal_write_{token_name}", max_retries=5)
+        if exit_write_success:
+            logger.info(f"✅ [EXIT WRITE] Successfully saved exit signal for {token_name}")
+        else:
+            logger.error(f"🚨 [EXIT WRITE] Write returned False for {token_name} - validation or session issue!")
     except Exception as write_error:
         exit_write_success = False
         logger.error(f"🚨 [EXIT WRITE] All retries failed for {token_name}: {write_error}")
