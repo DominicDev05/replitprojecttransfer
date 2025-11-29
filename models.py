@@ -676,12 +676,19 @@ class EntryChartPatterns(db.Model):
     # Pattern success metrics
     pattern_led_to_success = db.Column(db.Boolean)  # Did this pattern setup lead to gains?
     
+    # 🆕 Consolidated pattern field (Nov 29, 2025) - Single field for AI learning
+    primary_pattern = db.Column(db.String(100))  # Consolidated pattern from candlestick + trend
+    
+    # Timestamp
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    
     __table_args__ = (
         Index('idx_candlestick_pattern', 'candlestick_pattern'),
         Index('idx_chart_formation', 'chart_formation'),
         Index('idx_entry_quality', 'entry_quality'),
         Index('idx_pattern_success', 'pattern_led_to_success'),
         Index('idx_token_timestamp', 'token_address', 'signal_timestamp'),
+        Index('idx_primary_pattern', 'primary_pattern'),
     )
 
 class AIRejection(db.Model):
@@ -1049,6 +1056,12 @@ class ExitChartPatterns(db.Model):
     liquidity_at_exit = db.Column(db.Float)  # Liquidity at exit
     volume_24h_at_exit = db.Column(db.Float)  # 24h volume at exit
     
+    # 🆕 Consolidated pattern field (Nov 29, 2025) - Single field for AI learning
+    primary_pattern = db.Column(db.String(100))  # Consolidated pattern from candlestick + chart formation
+    
+    # Timestamp
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    
     __table_args__ = (
         Index('idx_exit_chart_type', 'exit_type'),
         Index('idx_exit_chart_roi', 'roi_at_exit'),
@@ -1066,6 +1079,7 @@ class ExitChartPatterns(db.Model):
         Index('idx_exit_quality_score', 'exit_quality_score'),
         Index('idx_exit_hold_boost_applied', 'hold_boost_applied'),
         Index('idx_exit_trend_structure', 'trend_structure'),
+        Index('idx_exit_primary_pattern', 'primary_pattern'),
     )
 
 class AIExitDecisions(db.Model):
