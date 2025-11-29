@@ -4,20 +4,27 @@ Pipeline Metrics Logger
 
 Logs AI confidence scores, signal categories, and decision metrics to data/pipeline_stats
 for comprehensive tracking and analysis.
+
+🔥 FIX (Nov 29, 2025): Now also writes to PostgreSQL processing_stats table for AI learning
 """
 
 import json
 import time
 import logging
+import threading
+import queue
+import os
 from datetime import datetime
 from pathlib import Path
-from typing import Dict, Any, List
+from typing import Dict, Any, List, Optional
 
 logger = logging.getLogger(__name__)
 
 class PipelineMetricsLogger:
     """
     Comprehensive logging of AI decisions and pipeline metrics
+    
+    🔥 FIX (Nov 29, 2025): Now writes to BOTH JSON files AND PostgreSQL database
     """
     
     def __init__(self):
@@ -28,7 +35,128 @@ class PipelineMetricsLogger:
         self.daily_metrics_file = self.stats_dir / "daily_metrics.json"
         self.confidence_history_file = self.stats_dir / "confidence_history.json"
         
-        logger.info("📊 Pipeline Metrics Logger initialized")
+        # 🔥 FIX: Initialize database worker for processing_stats table
+        self._queue_lock = threading.Lock()
+        self._db_write_queue: Optional[queue.Queue] = queue.Queue(maxsize=100)
+        self._db_worker_running = True
+        self._db_engine = None
+        self._init_db_worker()
+        
+        logger.info("📊 Pipeline Metrics Logger initialized (JSON + PostgreSQL)")
+    
+    def _init_db_worker(self):
+        """Initialize dedicated database worker thread"""
+        from sqlalchemy import create_engine
+        
+        database_url = os.environ.get('DATABASE_URL')
+        if database_url:
+            try:
+                self._db_engine = create_engine(
+                    database_url,
+                    pool_pre_ping=True,
+                    pool_recycle=300,
+                    pool_size=2,
+                    max_overflow=1
+                )
+                self._db_worker_thread = threading.Thread(target=self._db_worker_loop, daemon=True)
+                self._db_worker_thread.start()
+                logger.info("💾 Pipeline Metrics Logger: Database worker started")
+            except Exception as e:
+                logger.error(f"❌ Failed to initialize DB worker: {e}")
+        else:
+            logger.warning("⚠️ DATABASE_URL not set, pipeline stats DB writes disabled")
+    
+    def _db_worker_loop(self):
+        """Long-lived worker that processes database writes sequentially"""
+        while self._db_worker_running:
+            try:
+                daily_data = self._db_write_queue.get(timeout=1.0)
+                try:
+                    self._do_single_db_write(daily_data)
+                except Exception as write_error:
+                    logger.error(f"❌ DB worker error: {write_error}")
+                finally:
+                    self._db_write_queue.task_done()
+            except queue.Empty:
+                continue
+            except Exception as e:
+                logger.error(f"❌ DB worker loop error: {e}")
+    
+    def _do_single_db_write(self, daily_data: Dict[str, Any]):
+        """Execute a single database write for daily processing stats"""
+        from models import TokenProcessingStats
+        from sqlalchemy.orm import sessionmaker
+        from datetime import date
+        import time as time_module
+        
+        if not self._db_engine:
+            return
+        
+        max_retries = 3
+        for attempt in range(max_retries):
+            session = None
+            try:
+                Session = sessionmaker(bind=self._db_engine)
+                session = Session()
+                
+                # Parse date from daily_data
+                today_str = daily_data.get('date', datetime.now().strftime("%Y-%m-%d"))
+                today_date = datetime.strptime(today_str, "%Y-%m-%d").date()
+                
+                # Check if record exists for today
+                existing = session.query(TokenProcessingStats).filter_by(date=today_date).first()
+                
+                if existing:
+                    # Update existing record
+                    existing.total_tokens_processed = daily_data.get('total_decisions', 0)
+                    existing.passed_filters = daily_data.get('high_confidence_bullish', 0)
+                    existing.failed_filters = daily_data.get('learning_signals', 0)
+                    existing.avg_ai_confidence = daily_data.get('avg_ai_confidence', 0)
+                    existing.avg_conviction_score = daily_data.get('avg_conviction_score', 0)
+                    existing.high_conviction_count = daily_data.get('high_confidence_bullish', 0)
+                    existing.learning_signals_count = daily_data.get('learning_signals', 0)
+                else:
+                    # Create new record
+                    new_record = TokenProcessingStats(
+                        date=today_date,
+                        total_tokens_processed=daily_data.get('total_decisions', 0),
+                        passed_filters=daily_data.get('high_confidence_bullish', 0),
+                        failed_filters=daily_data.get('learning_signals', 0),
+                        avg_processing_time=0.0,
+                        avg_ai_confidence=daily_data.get('avg_ai_confidence', 0),
+                        avg_conviction_score=daily_data.get('avg_conviction_score', 0),
+                        high_conviction_count=daily_data.get('high_confidence_bullish', 0),
+                        learning_signals_count=daily_data.get('learning_signals', 0)
+                    )
+                    session.add(new_record)
+                
+                session.commit()
+                logger.debug(f"💾 Processing stats saved to DB for {today_str}")
+                return  # Success
+                
+            except Exception as e:
+                logger.warning(f"⚠️ DB write attempt {attempt + 1}/{max_retries} failed: {e}")
+                if session:
+                    try:
+                        session.rollback()
+                    except:
+                        pass
+                if attempt < max_retries - 1:
+                    time_module.sleep(0.5 * (2 ** attempt))
+            finally:
+                if session:
+                    try:
+                        session.close()
+                    except:
+                        pass
+    
+    def _enqueue_db_write(self, daily_data: Dict[str, Any]):
+        """Enqueue daily data for database persistence"""
+        if self._db_engine and self._db_write_queue:
+            try:
+                self._db_write_queue.put_nowait(daily_data.copy())
+            except queue.Full:
+                logger.warning("⚠️ Processing stats DB queue full")
     
     def log_ai_decision(self, decision_data: Dict[str, Any]):
         """
@@ -119,6 +247,9 @@ class PipelineMetricsLogger:
                 daily_metrics = {k: v for k, v in daily_metrics.items() if k >= cutoff_date}
             
             self._save_json_file(self.daily_metrics_file, daily_metrics)
+            
+            # 🔥 FIX (Nov 29, 2025): Also persist to PostgreSQL processing_stats table
+            self._enqueue_db_write(day_data)
             
         except Exception as e:
             logger.error(f"❌ Failed to update daily metrics: {e}")

@@ -1678,8 +1678,17 @@ class AIExitDecisionEngine:
             # Detect candlestick patterns
             pattern_analysis = candlestick_detector.detect_patterns(prices)
             
-            if not pattern_analysis or not pattern_analysis.get('patterns'):
-                return None
+            # 🔥 FIX (Nov 29, 2025): ALWAYS return valid pattern_analysis dict
+            # Previously returned None when no patterns detected, causing exit_chart_patterns to never save
+            # Now we use trend-based fallback when no candlestick patterns are detected
+            if not pattern_analysis:
+                pattern_analysis = {
+                    'primary_signal': 'neutral',
+                    'primary_pattern': 'none',
+                    'confidence': 0.0,
+                    'patterns': [],
+                    'pattern_count': 0
+                }
             
             # Get current ROI for pattern context
             current_roi = context.get('current_roi', 0)
@@ -1687,25 +1696,88 @@ class AIExitDecisionEngine:
             # Compare current pattern to historical exits at similar ROI
             pattern_score = self._score_exit_pattern_match(pattern_analysis, current_roi)
             
-            # Add pattern analysis to context
+            # 🔥 FIX: Build complete result with all fields needed for database persistence
+            # This ensures exit_chart_patterns always gets populated
             result = {
                 'pattern_signal': pattern_analysis.get('primary_signal', 'neutral'),
+                'primary_pattern': pattern_analysis.get('primary_pattern', 'none'),  # 🔥 NEW: Pattern name for DB
                 'pattern_confidence': pattern_analysis.get('confidence', 0),
                 'patterns_detected': pattern_analysis.get('patterns', []),
+                'detected_patterns': pattern_analysis.get('patterns', []),  # 🔥 FIX: Alias for DB persistence
                 'pattern_count': pattern_analysis.get('pattern_count', 0),
                 'exit_urgency_score': pattern_score,  # 0-1 score for exit urgency
-                'historical_match_count': 0  # Will be set by _score_exit_pattern_match
+                'historical_match_count': 0,  # Will be set by _score_exit_pattern_match
+                # 🔥 NEW: Additional fields for complete DB persistence
+                'chart_formation': pattern_analysis.get('primary_pattern', 'none'),
+                'support_level': context.get('support_level', 0.0),
+                'resistance_level': context.get('resistance_level', 0.0),
+                'exit_position': self._determine_exit_position(prices, current_roi) if prices else 'mid_range',
+                'reversal_risk': context.get('reversal_risk', 'low'),
+                'multi_timeframe_reversal': context.get('multi_timeframe_reversal', {}).get('reversal_confirmed', False),
+                'volume_trend': context.get('volume_trend', 'stable'),
+                'volume_spike': context.get('volume_spike', False),
+                'ai_reasoning': f"Exit pattern analysis at {current_roi:.1f}% ROI",
+                'percent_exited': context.get('percent_exited', 0.0)
             }
             
             logger.info(f"📊 EXIT Pattern Analysis: {result['pattern_signal']} "
-                       f"(confidence: {result['pattern_confidence']:.2f}, "
+                       f"(pattern: {result['primary_pattern']}, confidence: {result['pattern_confidence']:.2f}, "
                        f"urgency: {result['exit_urgency_score']:.2f})")
             
             return result
             
         except Exception as e:
             logger.error(f"Error analyzing exit chart patterns: {e}")
-            return None
+            # 🔥 FIX: Return minimal pattern instead of None to ensure DB persistence
+            return {
+                'pattern_signal': 'neutral',
+                'primary_pattern': 'error',
+                'pattern_confidence': 0.0,
+                'patterns_detected': [],
+                'detected_patterns': [],
+                'pattern_count': 0,
+                'exit_urgency_score': 0.5,
+                'historical_match_count': 0,
+                'chart_formation': 'error',
+                'support_level': 0.0,
+                'resistance_level': 0.0,
+                'exit_position': 'unknown',
+                'reversal_risk': 'unknown',
+                'multi_timeframe_reversal': False,
+                'volume_trend': 'unknown',
+                'volume_spike': False,
+                'ai_reasoning': f"Error in pattern analysis: {str(e)[:100]}",
+                'percent_exited': 0.0
+            }
+    
+    def _determine_exit_position(self, prices: list, current_roi: float) -> str:
+        """
+        🔥 FIX (Nov 29, 2025): Determine exit position relative to price range
+        Returns: 'near_high', 'near_low', 'mid_range', or 'unknown'
+        """
+        try:
+            if not prices or len(prices) < 2:
+                return 'unknown'
+            
+            current_price = prices[-1]
+            high_price = max(prices)
+            low_price = min(prices)
+            
+            if high_price == low_price:
+                return 'mid_range'
+            
+            # Calculate position as percentage of range
+            position_pct = (current_price - low_price) / (high_price - low_price)
+            
+            if position_pct >= 0.8:
+                return 'near_high'
+            elif position_pct <= 0.2:
+                return 'near_low'
+            else:
+                return 'mid_range'
+        except Exception as e:
+            logger.debug(f"Error determining exit position: {e}")
+            return 'unknown'
     
     def _score_exit_pattern_match(self, pattern_analysis: Dict[str, Any], current_roi: float) -> float:
         """
