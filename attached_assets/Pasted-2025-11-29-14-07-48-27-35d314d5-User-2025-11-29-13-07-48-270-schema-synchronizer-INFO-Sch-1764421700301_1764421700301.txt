@@ -1,0 +1,113 @@
+2025-11-29 14:07:48.27
+35d314d5
+User
+2025-11-29 13:07:48,270 - schema_synchronizer - INFO - ✅ Schema is synchronized - no missing columns detected
+
+2025-11-29 14:07:48.45
+35d314d5
+User
+2025-11-29 13:07:48,457 - adaptive_thresholds - INFO - 🔄 Cache stale or missing - analyzing exit performance...
+2025-11-29 14:07:48.45
+35d314d5
+User
+2025-11-29 13:07:48,458 - exit_performance_analyzer - INFO - 🧠 Starting exit performance analysis...
+2025-11-29 14:07:48.74
+35d314d5
+User
+ORDER BY timestamp DESC
+2025-11-29 14:07:48.74
+35d314d5
+User
+LINE 3: final_roi,
+2025-11-29 14:07:48.74
+35d314d5
+User
+FROM exit_signals
+2025-11-29 14:07:48.74
+35d314d5
+User
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-11-29 14:07:48.74
+35d314d5
+User
+ELSE 0
+2025-11-29 14:07:48.74
+35d314d5
+User
+AND max_roi_before_exit IS NOT NULL
+2025-11-29 14:07:48.74
+35d314d5
+User
+SELECT
+2025-11-29 14:07:48.74
+35d314d5
+User
+CASE
+2025-11-29 14:07:48.74
+35d314d5
+User
+max_roi_before_exit,
+2025-11-29 14:07:48.74
+35d314d5
+User
+WHERE final_roi IS NOT NULL
+2025-11-29 14:07:48.74
+35d314d5
+User
+[SQL:
+2025-11-29 14:07:48.74
+35d314d5
+User
+]
+2025-11-29 14:07:48.74
+35d314d5
+User
+final_roi,
+2025-11-29 14:07:48.74
+35d314d5
+User
+WHEN max_roi_before_exit > 0 THEN final_roi / max_roi_before_exit
+2025-11-29 14:07:48.74
+35d314d5
+User
+2025-11-29 13:07:48,744 - exit_performance_analyzer - ERROR - ❌ ROI analysis failed: (psycopg2.errors.UndefinedColumn) column "final_roi" does not exist
+2025-11-29 14:07:48.74
+35d314d5
+User
+LIMIT 368;
+2025-11-29 14:07:48.74
+35d314d5
+User
+^
+2025-11-29 14:07:48.74
+35d314d5
+User
+END as capture_rate
+2025-11-29 14:07:48.74
+35d314d5
+User
+AND max_roi_before_exit > 0
+2025-11-29 14:07:48.82
+35d314d5
+User
+final_roi,
+2025-11-29 14:07:48.82
+35d314d5
+User
+WHERE monitoring_duration_hours IS NOT NULL
+2025-11-29 14:07:48.82
+35d314d5
+User
+AND final_roi IS NOT NULL
+2025-11-29 14:07:48.82
+35d314d5
+User
+(max_roi_before_exit - final_roi) as missed_roi
+2025-11-29 14:07:48.82
+35d314d5
+User
+(Background on this error at: https://sqlalche.me/e/20/2j85)
+2025-11-29 14:07:48.82
+35d314d5
+User
+LIMIT 368;

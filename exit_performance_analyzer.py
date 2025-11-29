@@ -53,17 +53,17 @@ class ExitPerformanceAnalyzer:
         """
         query = """
         SELECT 
-            final_roi,
-            max_roi_before_exit,
+            exit_roi_pct,
+            max_roi_pct,
             CASE 
-                WHEN max_roi_before_exit > 0 THEN final_roi / max_roi_before_exit
+                WHEN max_roi_pct > 0 THEN exit_roi_pct / max_roi_pct
                 ELSE 0
             END as capture_rate
         FROM exit_signals
-        WHERE final_roi IS NOT NULL 
-        AND max_roi_before_exit IS NOT NULL
-        AND max_roi_before_exit > 0
-        ORDER BY timestamp DESC
+        WHERE exit_roi_pct IS NOT NULL 
+        AND max_roi_pct IS NOT NULL
+        AND max_roi_pct > 0
+        ORDER BY exit_timestamp DESC
         LIMIT 368;
         """
         
@@ -130,14 +130,14 @@ class ExitPerformanceAnalyzer:
         """
         query = """
         SELECT 
-            monitoring_duration_hours,
-            final_roi,
-            max_roi_before_exit,
-            (max_roi_before_exit - final_roi) as missed_roi
+            hours_held,
+            exit_roi_pct,
+            max_roi_pct,
+            (max_roi_pct - exit_roi_pct) as missed_roi
         FROM exit_signals
-        WHERE monitoring_duration_hours IS NOT NULL
-        AND final_roi IS NOT NULL
-        ORDER BY timestamp DESC
+        WHERE hours_held IS NOT NULL
+        AND exit_roi_pct IS NOT NULL
+        ORDER BY exit_timestamp DESC
         LIMIT 368;
         """
         
@@ -219,12 +219,12 @@ class ExitPerformanceAnalyzer:
         """
         query = """
         SELECT 
-            final_roi,
-            max_roi_before_exit,
-            monitoring_duration_hours
+            exit_roi_pct,
+            max_roi_pct,
+            hours_held
         FROM exit_signals
-        WHERE final_roi IS NOT NULL
-        ORDER BY timestamp DESC
+        WHERE exit_roi_pct IS NOT NULL
+        ORDER BY exit_timestamp DESC
         LIMIT 368;
         """
         
@@ -282,13 +282,13 @@ class ExitPerformanceAnalyzer:
         """
         query = """
         SELECT 
-            exit_reason,
-            final_roi,
-            max_roi_before_exit,
-            monitoring_duration_hours
+            ai_exit_reasoning,
+            exit_roi_pct,
+            max_roi_pct,
+            hours_held
         FROM exit_signals
-        WHERE exit_reason IS NOT NULL
-        ORDER BY timestamp DESC
+        WHERE ai_exit_reasoning IS NOT NULL
+        ORDER BY exit_timestamp DESC
         LIMIT 368;
         """
         
