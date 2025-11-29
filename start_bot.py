@@ -258,22 +258,11 @@ async def main():
         logger.info(f"💾 [DATABASE STARTUP] Total tables: {len(tables)}")
         prod_log.info('bot_startup', '✅ Database schema verified/created - all tables ready')
         
-        # 🔥 RUN DATABASE MIGRATIONS: Add missing columns to existing tables
-        # (db.create_all() only creates NEW tables, not new columns!)
-        logger.info("🔧 [DATABASE MIGRATION] Running comprehensive schema migration...")
-        try:
-            # Run both migrations: learning columns + all missing exit_signals columns
-            from add_exit_learning_columns_migration import run_migration as run_learning_migration
-            from add_all_missing_exit_columns_migration import run_migration as run_exit_columns_migration
-            
-            run_learning_migration()
-            logger.info("✅ [DATABASE MIGRATION] Learning columns migration completed")
-            
-            run_exit_columns_migration()
-            logger.info("✅ [DATABASE MIGRATION] Exit signals columns migration completed")
-        except Exception as migration_error:
-            logger.error(f"⚠️ [DATABASE MIGRATION] Failed (non-fatal): {migration_error}")
-            # Continue startup - migration errors shouldn't block bot
+        # 🔥 DATABASE SCHEMA NOTE:
+        # All columns are now defined in models.py and created by db.create_all()
+        # Legacy migrations (add_exit_learning_columns_migration, add_all_missing_exit_columns_migration)
+        # are no longer needed for fresh deployments
+        logger.info("✅ [DATABASE SCHEMA] All columns defined in models.py - no migrations needed")
         
         # 🔥 CRITICAL: Initialize SuperAI with database session for AI learning
         logger.info("🧠 [SUPER AI] Initializing AI learning system with database...")
