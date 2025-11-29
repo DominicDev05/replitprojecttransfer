@@ -650,8 +650,13 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
     token_address = token_data.get('address', '')
     
     # 🔥 ENHANCED LOGGING: Log attempt with full details
-    logger.error(f"🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for {token_name}")
+    logger.error(f"🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for {token_name}, exit_type={exit_type}")
     logger.info(f"💾 [DATABASE EXIT WRITE ATTEMPT] Token: {token_name}, Type: {exit_type}, ROI: {roi_percent:.1f}%")
+    
+    # 🔥 DEBUG: Log ALL token_data fields to diagnose SELL vs TAKE_PROFIT difference
+    logger.error(f"🔍 [SELL DEBUG] token_data fields: {list(token_data.keys())}")
+    logger.error(f"🔍 [SELL DEBUG] entry_price={token_data.get('entry_price')}, entry_market_cap={token_data.get('entry_market_cap')}, price={token_data.get('price')}")
+    logger.error(f"🔍 [SELL DEBUG] max_roi={max_roi}, hours_held={hours_held}, tp_sequence={tp_sequence}")
     
     # Format optional values safely (can't use ternary in f-string format spec)
     max_roi_display = f"{max_roi:.1f}" if max_roi is not None else "N/A"
@@ -830,8 +835,10 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
     # 🔥 CRITICAL FIX: Use the NEW retry wrapper with engine disposal
     # This replaces the old deprecated _db_operation_with_retry which could silently fail
     # 🔥 FIX Nov 29, 2025: Capture return value - was being ignored, always setting True!
+    logger.error(f"🔥 [RETRY WRAPPER] ABOUT TO CALL _db_retry_with_engine_refresh for {token_name}, exit_type={exit_type}")
     try:
         exit_write_success = _db_retry_with_engine_refresh(_do_exit_write, f"exit_signal_write_{token_name}", max_retries=5)
+        logger.error(f"🔥 [RETRY WRAPPER] RETURNED from _db_retry_with_engine_refresh: success={exit_write_success}")
         if exit_write_success:
             logger.info(f"✅ [EXIT WRITE] Successfully saved exit signal for {token_name}")
         else:
@@ -839,6 +846,11 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
     except Exception as write_error:
         exit_write_success = False
         logger.error(f"🚨 [EXIT WRITE] All retries failed for {token_name}: {write_error}")
+        logger.error(f"🚨 [EXIT WRITE] Exception type: {type(write_error).__name__}")
+        # 🔥 CRITICAL: Log the underlying error for StatementError/DBAPIError
+        underlying = getattr(write_error, 'orig', None)
+        if underlying:
+            logger.error(f"🚨 [EXIT WRITE] UNDERLYING ERROR: {underlying}")
     
     # 🔥 CRITICAL FIX: Update token_performance AFTER exit write completes
     # This prevents nested app.app_context() and session conflicts
