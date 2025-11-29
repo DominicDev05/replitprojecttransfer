@@ -98,49 +98,19 @@ class SuperAIEngine:
                     logger.info(f"✅ [DATABASE] Loaded {db_records_loaded} historical trades from token_performance table")
                     
                 except Exception as e:
-                    logger.warning(f"⚠️ Could not load from database: {e}. Falling back to JSON.")
+                    logger.warning(f"⚠️ Could not load from database: {e}")
             
-            # FALLBACK SOURCE: Load from AI learning outcomes JSON
-            outcomes_file = self.learning_data_dir / "buy_outcomes.json"
-            if outcomes_file.exists():
-                with open(outcomes_file, 'r') as f:
-                    outcomes = json.load(f)
-                    if isinstance(outcomes, list):
-                        json_loaded = 0
-                        for outcome in outcomes:
-                            # Skip if already loaded from database (check by token_address)
-                            token_addr = outcome.get('token_address', '')
-                            if token_addr and any(s.get('token_address') == token_addr for s in all_signals):
-                                continue  # Skip duplicates
-                            
-                            signal = {
-                                'token_name': outcome.get('token_name', ''),
-                                'token_symbol': outcome.get('token_symbol', ''),
-                                'token_address': token_addr,
-                                'market_cap': outcome.get('entry_market_cap', 0),
-                                'liquidity': outcome.get('entry_liquidity', 0),
-                                'social_score': outcome.get('social_score', 50),
-                                'age_hours': outcome.get('hours_held', 12),  # Use hours_held as proxy
-                                'tweet_count': 0,  # Not available in old JSON
-                                'unique_users': 0,  # Not available in old JSON
-                                'volume_24h': 0,  # Not available in old JSON
-                                'final_roi': outcome.get('final_roi', 0),
-                                'max_roi': outcome.get('max_roi', 0),
-                                'was_profitable': outcome.get('was_profitable', False),
-                                'hours_held': outcome.get('hours_held', 0),
-                                'data_source': 'json_fallback'
-                            }
-                            all_signals.append(signal)
-                            json_loaded += 1
-                        
-                        if json_loaded > 0:
-                            logger.info(f"📄 [JSON FALLBACK] Loaded {json_loaded} additional historical trades from buy_outcomes.json")
+            # 🆕 FIX (Nov 29, 2025): NO JSON FALLBACK - Database is the only source of truth
+            # During onboarding with empty database, AI will work without historical patterns
+            # It will approve tokens based on current analysis even without matching history
             
             self.historical_data = all_signals
-            logger.info(f"📊 TOTAL: {len(all_signals)} historical patterns loaded ({db_records_loaded} from DB, {len(all_signals) - db_records_loaded} from JSON)")
             
-            if db_records_loaded == 0 and len(all_signals) > 0:
-                logger.warning("⚠️ WARNING: All data loaded from JSON fallback. Database should be primary source for best AI learning.")
+            if db_records_loaded == 0:
+                logger.info("🚀 [ONBOARDING MODE] Database is empty - AI will approve tokens based on analysis without historical pattern matching")
+                logger.info("📊 First ~50 tokens will build the learning baseline for future pattern matching")
+            else:
+                logger.info(f"📊 TOTAL: {len(all_signals)} historical patterns loaded from database")
             
         except Exception as e:
             logger.error(f"❌ Error loading historical data: {e}", exc_info=True)
@@ -964,22 +934,17 @@ def initialize_super_ai():
         # Create SuperAI with database session for learning from production data  
         super_ai = SuperAIEngine(db_session=db.session)
         logger.info("✅ SuperAI initialized with database session for AI learning")
-        logger.info(f"📚 Loaded {len(super_ai.historical_data)} historical patterns from database")
         
-        # CRITICAL: Verify database loading worked
+        # 🆕 FIX (Nov 29, 2025): Support onboarding mode with empty database
         if len(super_ai.historical_data) == 0:
-            logger.warning("⚠️ WARNING: SuperAI loaded 0 historical patterns from database!")
-            logger.warning("⚠️ Check that token_performance table has data with total_roi_pct populated")
+            logger.info("🚀 [ONBOARDING MODE] Starting fresh with empty database")
+            logger.info("📊 AI will approve tokens based on analysis - first ~50 will build learning baseline")
         else:
-            # Log data source breakdown
-            db_count = sum(1 for p in super_ai.historical_data if p.get('data_source') == 'database')
-            json_count = len(super_ai.historical_data) - db_count
-            logger.info(f"📊 Data sources: {db_count} from database, {json_count} from JSON fallback")
+            logger.info(f"📚 Loaded {len(super_ai.historical_data)} historical patterns from database")
             
     except Exception as e:
         logger.error(f"❌ Could not initialize SuperAI with database session: {e}", exc_info=True)
-        logger.warning("⚠️ Falling back to JSON-only mode (degraded learning capability)")
+        logger.warning("⚠️ SuperAI initialization failed - AI learning disabled")
         super_ai = SuperAIEngine(db_session=None)
-        logger.warning(f"📚 Loaded {len(super_ai.historical_data)} historical patterns from JSON fallback")
     
     return super_ai

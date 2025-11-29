@@ -1,0 +1,141 @@
+2025-11-29 21:36:34.59
+deb48101
+User
+2025-11-29 13:36:34,590 - redis_rejection_cache - WARNING - ⚠️ Redis not installed - rejection cache disabled
+2025-11-29 21:36:34.59
+deb48101
+User
+2025-11-29 13:36:34,590 - redis_rejection_cache - INFO - ✅ Fallback in-memory rejection cache enabled with PROGRESSIVE TIMEOUTS
+2025-11-29 21:36:34.95
+deb48101
+User
+2025-11-29 13:36:34,959 - database_archiver - INFO - ✅ Database archiver enabled
+2025-11-29 21:36:34.96
+deb48101
+User
+2025-11-29 13:36:34,966 - monitoring_hooks - INFO - ✅ Monitoring hooks system initialized
+2025-11-29 21:36:34.97
+deb48101
+User
+2025-11-29 13:36:34,970 - roi_tracker - INFO - 🎯 Real-Time ROI Tracker initialized
+
+2025-11-29 21:36:34.97
+deb48101
+User
+2025-11-29 13:36:34,974 - signal_ratio_manager - INFO - 🎯 Signal Ratio Manager initialized - enforcing 80/20 bullish/learning ratio
+2025-11-29 21:36:35.16
+deb48101
+User
+2025-11-29 13:36:35,160 - berlin_hourly_scheduler - INFO - Timezone: Europe/Berlin
+2025-11-29 21:36:35.16
+deb48101
+User
+2025-11-29 13:36:35,159 - berlin_hourly_scheduler - INFO - ✅ Berlin Hourly Scheduler initialized with DURABLE PostgreSQL persistence
+2025-11-29 21:36:35.17
+deb48101
+User
+2025-11-29 13:36:35,171 - __main__ - INFO - ✅ Flask app context initialized for database operations
+2025-11-29 21:36:35.17
+deb48101
+User
+2025-11-29 13:36:35,172 - __main__ - INFO - ✅ All database models imported
+2025-11-29 21:36:35.17
+deb48101
+User
+2025-11-29 13:36:35,172 - __main__ - INFO - 💾 [DATABASE STARTUP] Verifying database connection...
+2025-11-29 21:36:35.23
+deb48101
+User
+2025-11-29 13:36:35,234 - __main__ - INFO - 💾 [DATABASE STARTUP] Driver: postgresql
+2025-11-29 21:36:35.23
+deb48101
+User
+2025-11-29 13:36:35,234 - __main__ - INFO - 💾 [DATABASE STARTUP] Connected to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-11-29 21:36:35.23
+deb48101
+User
+2025-11-29 13:36:35,235 - __main__ - INFO - 💾 [DATABASE STARTUP] Pool size: >
+2025-11-29 21:36:35.42
+deb48101
+User
+2025-11-29 13:36:35,423 - __main__ - INFO - 💾 [DATABASE STARTUP] Connection test PASSED ✅
+2025-11-29 21:36:36.81
+deb48101
+User
+2025-11-29 13:36:36,817 - __main__ - INFO - 🔥 CRITICAL: monitoring_sessions table created - exit AI can now work!
+2025-11-29 21:36:36.81
+deb48101
+User
+2025-11-29 13:36:36,817 - __main__ - INFO - ✅ Database schema verified/created - all tables ready
+2025-11-29 21:36:37.13
+deb48101
+User
+2025-11-29 13:36:37,132 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'exit_signals' exists ✅
+2025-11-29 21:36:37.13
+deb48101
+User
+2025-11-29 13:36:37,132 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'discovered_tokens' exists ✅
+2025-11-29 21:36:37.13
+deb48101
+User
+2025-11-29 13:36:37,132 - __main__ - INFO - 💾 [DATABASE STARTUP] Total tables: 20
+2025-11-29 21:36:37.13
+deb48101
+User
+2025-11-29 13:36:37,132 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'production_logs' exists ✅
+2025-11-29 21:36:37.13
+deb48101
+User
+2025-11-29 13:36:37,132 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+2025-11-29 21:36:37.40
+deb48101
+User
+2025-11-29 13:36:37,403 - __main__ - INFO - 🔧 [DATABASE MIGRATION] Running comprehensive schema migration...
+2025-11-29 21:36:37.40
+deb48101
+User
+2025-11-29 13:36:37,406 - __main__ - INFO - 🧠 [SUPER AI] Initializing AI learning system with database...
+2025-11-29 21:36:37.40
+deb48101
+User
+2025-11-29 13:36:37,406 - __main__ - ERROR - ⚠️ [DATABASE MIGRATION] Failed (non-fatal): No module named 'add_exit_learning_columns_migration'
+2025-11-29 21:36:37.62
+deb48101
+User
+2025-11-29 13:36:37,623 - super_ai - INFO - ✅ [DATABASE] Loaded 0 historical trades from token_performance table
+2025-11-29 21:36:37.63
+deb48101
+User
+2025-11-29 13:36:37,636 - super_ai - INFO - 📄 [JSON FALLBACK] Loaded 277 additional historical trades from buy_outcomes.json
+2025-11-29 21:36:37.63
+deb48101
+User
+2025-11-29 13:36:37,637 - super_ai - WARNING - ⚠️ WARNING: All data loaded from JSON fallback. Database should be primary source for best AI learning.
+2025-11-29 21:36:37.63
+deb48101
+User
+2025-11-29 13:36:37,637 - super_ai - INFO - 📊 TOTAL: 277 historical patterns loaded (0 from DB, 277 from JSON)
+2025-11-29 21:36:37.63
+deb48101
+User
+2025-11-29 13:36:37,637 - super_ai - INFO - 📚 Loaded 277 historical patterns for analysis
+2025-11-29 21:36:37.63
+deb48101
+User
+2025-11-29 13:36:37,638 - super_ai - INFO - 📊 Data sources: 0 from database, 277 from JSON fallback
+2025-11-29 21:36:37.63
+deb48101
+User
+2025-11-29 13:36:37,638 - super_ai - INFO - ✅ SuperAI initialized with database session for AI learning
+2025-11-29 21:36:37.63
+deb48101
+User
+2025-11-29 13:36:37,637 - super_ai - INFO - 🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE
+2025-11-29 21:36:37.63
+deb48101
+User
+2025-11-29 13:36:37,638 - super_ai - INFO - 📚 Loaded 277 historical patterns from database
+2025-11-29 21:36:37.89
+deb48101
+User
+2025-11-29 13:36:37,898 - __main__ - INFO - 📊 [SUPER AI] Database has 0 TokenPerformance records
