@@ -1,0 +1,105 @@
+2025-11-30 05:54:55.37
+b33fedfe
+User
+2025-11-29 21:54:55,371 - token_monitoring_manager - INFO - 🆔 Started monitoring session 7ceaf79c... for GALAXY
+
+2025-11-30 05:54:55.37
+b33fedfe
+User
+2025-11-29 21:54:55,372 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for GALAXY: [2.4, 4.0, 6.4]
+2025-11-30 05:54:55.37
+b33fedfe
+User
+2025-11-29 21:54:55,373 - token_monitoring_manager - INFO - 🔍 Started monitoring GALAXY (CpQSR9rV...)
+2025-11-30 05:54:55.70
+b33fedfe
+User
+2025-11-29 21:54:55,702 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for GALAXY (CpQSR9rV...)
+2025-11-30 05:54:55.70
+b33fedfe
+User
+2025-11-29 21:54:55,702 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 7ceaf79c... saved to database for GALAXY
+2025-11-30 05:54:55.70
+b33fedfe
+User
+2025-11-29 21:54:55,702 - token_monitoring_manager - INFO - 🎯 Started monitoring GALAXY with 3 TP levels
+2025-11-30 05:55:37.58
+b33fedfe
+User
+2025-11-29 21:55:37,589 - token_monitoring_manager - INFO - 💰 GALAXY: -14.0% ROI ($0.00020740) | MC: $207,462
+2025-11-30 05:56:08.76
+b33fedfe
+User
+2025-11-29 21:56:08,761 - token_monitoring_manager - INFO - 💰 GALAXY: -17.2% ROI ($0.00019980) | MC: $199,831
+2025-11-30 05:56:09.77
+b33fedfe
+User
+2025-11-29 21:56:09,773 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for GALAXY
+2025-11-30 05:56:10.07
+b33fedfe
+User
+2025-11-29 21:56:10,075 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for GALAXY: NORMAL (29%)
+2025-11-30 05:56:10.73
+b33fedfe
+User
+2025-11-29 21:56:10,732 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for GALAXY (full)
+2025-11-30 05:56:10.89
+b33fedfe
+User
+2025-11-29 21:56:10,892 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for GALAXY - row added to ai_exit_decisions table
+2025-11-30 05:56:10.89
+b33fedfe
+User
+2025-11-29 21:56:10,892 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: full for GALAXY
+2025-11-30 05:56:11.14
+b33fedfe
+User
+2025-11-29 21:56:11,146 - token_monitoring_manager - INFO - 🧠 AI Full Exit (Loss): GALAXY at -17.2% - Full exit: risk management. Final ROI: -17.2%
+2025-11-30 05:56:11.14
+b33fedfe
+User
+2025-11-29 21:56:11,146 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: full 100.0% for GALAXY - Full exit: risk management. Final ROI: -17.2%
+2025-11-30 05:56:12.08
+b33fedfe
+User
+{"timestamp": "2025-11-29T21:56:12.087041", "token_address": "CpQSR9rVG1THdqM9aKokeEmgKPCENVjD9868yT2zpump", "token_name": "Galaxy Mind", "token_symbol": "GALAXY", "signal_type": "SELL", "monitoring_session_id": "7ceaf79c-fd6f-40de-a963-bdd9ce8eb5a0", "payload": {"roi_pct": -17.18840651781126, "price": 0.0001998, "market_cap": 199831}}
+2025-11-30 05:56:12.40
+b33fedfe
+User
+📉 **Galaxy Mind** (GALAXY)
+2025-11-30 05:56:18.59
+b33fedfe
+User
+{"timestamp": "2025-11-29T21:56:18.589532", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **Galaxy Mind** (GALAXY)\n📊 **Final ROI**: -17.2% (0.8x)\n🔻 **Reason**: AI Full Exit: Full exit: risk management. Final ROI: -17.2%\n⏱️ **Monitored**: 0.0 hours\n\n🔗 **Contract**: `C", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 2251, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1764453375, "text": "🚨 SELL SIGNAL 🚨\n\n📉 Galaxy Mind (GALAXY)\n📊 Final ROI: -17.2% (0.8x)\n🔻 Reason: AI Full Exit: Full exit: risk management. Final ROI: -17.2%\n⏱️ Monitored: 0.0 hours\n\n🔗 Contract: CpQSR9rVG1THdqM9aKokeEmgKPCENVjD9868yT2zpump\n📈 Final MC: $200K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 180, "length": 44, "type": "code"}]}}}
+2025-11-30 05:56:19.24
+b33fedfe
+User
+[parameters: {'token_address': 'CpQSR9rVG1THdqM9aKokeEmgKPCENVjD9868yT2zpump', 'token_name': None, 'token_symbol': 'GALAXY', 'exit_timestamp': datetime.datetime(2025, 11, 29, 21, 56, 19, 114333), 'exit_type': 'SELL', 'roi_at_exit': -17.18840651781126, 'max_roi_before_exit': 0.0, 'drawdown_from_peak': 17.18840651781126, 'chart_pattern': None, 'candlestick_pattern': 'strong_downtrend', 'candlestick_signal': 'bearish', 'candlestick_confidence': 0.7, 'chart_formation': 'strong_downtrend', 'formation_signal': 'bearish', 'formation_confidence': 0.78, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'near_low', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.78, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': 0.35, 'exit_score_structure': 0.0, 'exit_score_momentum': 0.6, 'exit_score_volatility': 0.0, 'exit_score_ml_risk': 0.0, 'exit_score_final': -0.005000000000000011, 'is_at_support_in_uptrend': False, 'hold_boost_applied': False, 'hold_boost_amount': None, 'action_recommendation': 'RIDE_VOLATILITY', 'action_confidence': 0.4, 'trend_structure': 'undefined', 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': None, 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 199831, 'liquidity_at_exit': 44740, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2025, 11, 29, 21, 56, 19, 115414)}]
+2025-11-30 05:56:20.79
+b33fedfe
+User
+2025-11-29 21:56:20,798 - exit_strategy_ai - INFO - 📊 Monitoring complete: GALAXY final ROI -17.2% (max 0.0%)
+2025-11-30 05:56:21.10
+b33fedfe
+User
+2025-11-29 21:56:21,108 - buy_signal_ai - INFO - 📚 AI LEARNING: GALAXY - 📉 Loss (Marginal outcome: -17.2% ROI (too small to learn from))
+2025-11-30 05:56:21.12
+b33fedfe
+User
+2025-11-29 21:56:21,124 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for GALAXY (SELL_SIGNAL)
+2025-11-30 05:56:21.12
+b33fedfe
+User
+2025-11-29 21:56:21,125 - passive_learning - INFO - 🎓 Started passive learning for GALAXY
+2025-11-30 05:56:21.12
+b33fedfe
+User
+2025-11-29 21:56:21,125 - passive_learning - INFO - 💾 Passive learning state saved to JSON for GALAXY
+2025-11-30 05:56:21.12
+b33fedfe
+User
+2025-11-29 21:56:21,129 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring GALAXY: SELL_SIGNAL
+2025-11-30 05:56:21.72
+b33fedfe
+User
+2025-11-29 21:56:21,723 - passive_learning - INFO - 💾 [DATABASE] Passive learning state saved for GALAXY
