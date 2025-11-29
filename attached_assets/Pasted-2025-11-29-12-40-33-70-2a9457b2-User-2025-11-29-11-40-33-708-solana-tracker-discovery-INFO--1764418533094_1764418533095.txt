@@ -1,0 +1,97 @@
+2025-11-29 12:40:33.70
+2a9457b2
+User
+2025-11-29 11:40:33,708 - solana_tracker_discovery - INFO - Response content preview: {"error":"Insufficient credits for this request"}
+
+2025-11-29 12:40:33.70
+2a9457b2
+User
+2025-11-29 11:40:33,708 - solana_tracker_discovery - ERROR - Solana Tracker API error 403: {"error":"Insufficient credits for this request"}
+2025-11-29 12:43:34.74
+2a9457b2
+User
+2025-11-29 11:43:34,747 - solana_tracker_discovery - ERROR - Solana Tracker API error 403: {"error":"Insufficient credits for this request"}
+2025-11-29 12:43:34.74
+2a9457b2
+User
+2025-11-29 11:43:34,747 - solana_tracker_discovery - INFO - Response content preview: {"error":"Insufficient credits for this request"}
+2025-11-29 12:46:36.40
+2a9457b2
+User
+2025-11-29 11:46:36,400 - solana_tracker_discovery - ERROR - Solana Tracker API error 403: {"error":"Insufficient credits for this request"}
+2025-11-29 12:46:36.40
+2a9457b2
+User
+2025-11-29 11:46:36,400 - solana_tracker_discovery - INFO - Response content preview: {"error":"Insufficient credits for this request"}
+2025-11-29 12:49:40.62
+2a9457b2
+User
+2025-11-29 11:49:40,628 - solana_tracker_discovery - INFO - Response content preview: {"error":"Insufficient credits for this request"}
+2025-11-29 12:49:40.62
+2a9457b2
+User
+2025-11-29 11:49:40,628 - solana_tracker_discovery - ERROR - Solana Tracker API error 403: {"error":"Insufficient credits for this request"}
+2025-11-29 12:52:44.90
+2a9457b2
+User
+2025-11-29 11:52:44,900 - solana_tracker_discovery - ERROR - Solana Tracker API error 403: {"error":"Insufficient credits for this request"}
+2025-11-29 12:52:44.90
+2a9457b2
+User
+2025-11-29 11:52:44,899 - solana_tracker_discovery - INFO - Response content preview: {"error":"Insufficient credits for this request"}
+2025-11-29 12:55:48.95
+2a9457b2
+User
+2025-11-29 11:55:48,959 - solana_tracker_discovery - ERROR - Solana Tracker API error 403: {"error":"Insufficient credits for this request"}
+2025-11-29 12:55:48.95
+2a9457b2
+User
+2025-11-29 11:55:48,959 - solana_tracker_discovery - INFO - Response content preview: {"error":"Insufficient credits for this request"}
+2025-11-29 12:58:49.83
+2a9457b2
+User
+2025-11-29 11:58:49,834 - solana_tracker_discovery - INFO - Response content preview: {"error":"Insufficient credits for this request"}
+2025-11-29 12:58:49.83
+2a9457b2
+User
+2025-11-29 11:58:49,834 - solana_tracker_discovery - ERROR - Solana Tracker API error 403: {"error":"Insufficient credits for this request"}
+2025-11-29 13:01:51.35
+2a9457b2
+User
+2025-11-29 12:01:51,351 - solana_tracker_discovery - INFO - Response content preview: {"error":"Insufficient credits for this request"}
+2025-11-29 13:01:51.35
+2a9457b2
+User
+2025-11-29 12:01:51,352 - solana_tracker_discovery - ERROR - Solana Tracker API error 403: {"error":"Insufficient credits for this request"}
+2025-11-29 13:04:55.78
+2a9457b2
+User
+2025-11-29 12:04:55,786 - solana_tracker_discovery - INFO - Response content preview: {"error":"Insufficient credits for this request"}
+2025-11-29 13:04:55.78
+2a9457b2
+User
+2025-11-29 12:04:55,786 - solana_tracker_discovery - ERROR - Solana Tracker API error 403: {"error":"Insufficient credits for this request"}
+2025-11-29 13:07:59.47
+2a9457b2
+User
+2025-11-29 12:07:59,476 - solana_tracker_discovery - ERROR - Solana Tracker API error 403: {"error":"Insufficient credits for this request"}
+2025-11-29 13:07:59.47
+2a9457b2
+User
+2025-11-29 12:07:59,476 - solana_tracker_discovery - INFO - Response content preview: {"error":"Insufficient credits for this request"}
+2025-11-29 13:11:05.10
+2a9457b2
+User
+2025-11-29 12:11:05,102 - solana_tracker_discovery - INFO - Response content preview: {"error":"Insufficient credits for this request"}
+2025-11-29 13:11:05.10
+2a9457b2
+User
+2025-11-29 12:11:05,102 - solana_tracker_discovery - ERROR - Solana Tracker API error 403: {"error":"Insufficient credits for this request"}
+2025-11-29 13:14:08.77
+2a9457b2
+User
+2025-11-29 12:14:08,777 - solana_tracker_discovery - ERROR - Solana Tracker API error 403: {"error":"Insufficient credits for this request"}
+2025-11-29 13:14:08.77
+2a9457b2
+User
+2025-11-29 12:14:08,777 - solana_tracker_discovery - INFO - Response content preview: {"error":"Insufficient credits for this request"}

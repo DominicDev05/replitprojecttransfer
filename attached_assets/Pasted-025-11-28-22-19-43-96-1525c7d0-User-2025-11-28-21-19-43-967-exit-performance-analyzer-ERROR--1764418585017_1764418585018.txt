@@ -1,0 +1,77 @@
+025-11-28 22:19:43.96
+1525c7d0
+User
+2025-11-28 21:19:43,967 - exit_performance_analyzer - ERROR - ❌ Drawdown analysis failed: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+
+2025-11-28 22:39:19.62
+1525c7d0
+User
+**Why DEGEN failed:**
+2025-11-28 22:39:19.62
+1525c7d0
+User
+1. similar patterns failed 36%
+2025-11-28 22:39:19.62
+1525c7d0
+User
+2025-11-28 21:39:19,628 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +20% (viral social activity), +10% (good liquidity 32.0%), -10% (similar patterns failed 36%), -10% (minor security concerns), -15% (age risk)
+2025-11-28 22:39:19.93
+1525c7d0
+User
+**Why DEGEN failed:**
+2025-11-28 22:39:19.93
+1525c7d0
+User
+1. similar patterns failed 36%
+2025-11-28 22:39:20.07
+1525c7d0
+User
+**Why DEGEN failed:**
+2025-11-28 22:39:20.07
+1525c7d0
+User
+1. similar patterns failed 36%
+2025-11-28 22:42:44.80
+2a9457b2
+User
+2025-11-28 21:42:44,802 - exit_performance_analyzer - ERROR - ❌ ROI analysis failed: (psycopg2.errors.UndefinedColumn) column "final_roi" does not exist
+2025-11-28 22:42:44.86
+2a9457b2
+User
+2025-11-28 21:42:44,862 - exit_performance_analyzer - ERROR - ❌ Hold time analysis failed: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+2025-11-28 22:42:44.92
+2a9457b2
+User
+2025-11-28 21:42:44,923 - exit_performance_analyzer - ERROR - ❌ Threshold optimization failed: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+2025-11-28 22:42:44.98
+2a9457b2
+User
+2025-11-28 21:42:44,984 - exit_performance_analyzer - ERROR - ❌ Drawdown analysis failed: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+2025-11-28 22:46:06.79
+2a9457b2
+User
+2025-11-28 21:46:06,795 - social_verification - WARNING - All TweetScout queries failed for Classover Academy
+2025-11-28 22:46:23.94
+2a9457b2
+User
+**Why Classover Academy failed:**
+2025-11-28 22:46:23.94
+2a9457b2
+User
+1. similar patterns failed 36%
+2025-11-28 22:46:23.94
+2a9457b2
+User
+2025-11-28 21:46:23,945 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +20% (viral social activity), -10% (similar patterns failed 36%), -10% (minor security concerns), -15% (age risk)
+2025-11-28 22:46:24.24
+2a9457b2
+User
+1. similar patterns failed 36%
+2025-11-28 22:46:24.24
+2a9457b2
+User
+**Why Classover Academy failed:**
+2025-11-28 22:46:24.30
+2a9457b2
+User
+**Why Classover Academy failed:**
