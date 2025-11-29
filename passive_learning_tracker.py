@@ -99,6 +99,10 @@ class PassiveLearningTracker:
     """Manages passive learning tracking for post-exit tokens"""
     
     def __init__(self, storage_dir: str = "data/passive_learning"):
+        import threading
+        import queue
+        import os
+        
         self.storage_dir = Path(storage_dir)
         self.storage_dir.mkdir(parents=True, exist_ok=True)
         
@@ -117,6 +121,16 @@ class PassiveLearningTracker:
         self.significant_movement_pct = 10.0  # 10% move = significant
         self.max_learning_days = 7      # Track for max 7 days
         
+        # 🔥 FIX (Nov 29, 2025): Instance-level lock and queue for thread-safe DB writes
+        self._queue_lock = threading.Lock()
+        self._db_write_queue = queue.Queue(maxsize=100)
+        self._db_worker_running = True
+        self._db_worker_thread = None
+        self._db_engine = None  # Dedicated engine for this tracker
+        
+        # Initialize the worker thread
+        self._init_db_worker()
+        
         # Load existing states from disk
         self._load_states()
         
@@ -127,6 +141,31 @@ class PassiveLearningTracker:
         
         if self.learning_states:
             logger.info(f"   📂 Loaded {len(self.learning_states)} active learning states from storage")
+    
+    def _init_db_worker(self):
+        """Initialize the dedicated database worker thread - called once at startup"""
+        import threading
+        import os
+        from sqlalchemy import create_engine
+        
+        # Create dedicated engine for this tracker (not shared with Flask)
+        database_url = os.environ.get('DATABASE_URL')
+        if database_url:
+            self._db_engine = create_engine(
+                database_url, 
+                pool_pre_ping=True, 
+                pool_recycle=300,
+                pool_size=2,  # Small pool for this worker
+                max_overflow=1
+            )
+            logger.info("💾 Passive Learning Tracker: Dedicated database engine created")
+        else:
+            logger.warning("⚠️ DATABASE_URL not set, passive learning DB writes will be disabled")
+        
+        # Start the worker thread
+        self._db_worker_thread = threading.Thread(target=self._db_worker_loop, daemon=True)
+        self._db_worker_thread.start()
+        logger.info("💾 Passive Learning Tracker: Database worker thread started")
     
     def start_learning(self, state_data: dict):
         """
@@ -608,14 +647,169 @@ class PassiveLearningTracker:
                 pass
     
     def _save_state(self, state: PassiveLearningState):
-        """Save learning state to disk"""
+        """Save learning state to disk AND database (Nov 29, 2025 fix)"""
+        # Save to JSON for backwards compatibility
         file_path = self.storage_dir / f"{state.address}.json"
         try:
             with open(file_path, 'w') as f:
                 json.dump(state.to_dict(), f, indent=2)
-            logger.info(f"💾 Passive learning state saved for {state.symbol}")
+            logger.info(f"💾 Passive learning state saved to JSON for {state.symbol}")
         except Exception as e:
-            logger.error(f"❌ Failed to save learning state for {state.symbol}: {e}")
+            logger.error(f"❌ Failed to save learning state to JSON for {state.symbol}: {e}")
+        
+        # 🔥 FIX (Nov 29, 2025): Also save to database for AI learning
+        self._save_state_to_database(state)
+    
+    def _save_state_to_database(self, state: PassiveLearningState):
+        """
+        🔥 NEW (Nov 29, 2025): Save learning state to PostgreSQL database
+        This fixes the issue where passive_learning_states table was always empty.
+        
+        🔥 FIX v2: Queue write request instead of per-save thread spawn
+        """
+        # Enqueue the state for batch processing (avoids thread flooding)
+        self._enqueue_db_write(state)
+    
+    def _enqueue_db_write(self, state: PassiveLearningState):
+        """Queue database write for batch processing - avoids thread flooding and deadlock"""
+        # 🔥 FIX: Use instance-level lock (already initialized in __init__)
+        with self._queue_lock:
+            try:
+                # Non-blocking put with timeout to avoid deadlock
+                self._db_write_queue.put_nowait(state)
+            except:
+                logger.warning(f"⚠️ DB write queue full, dropping save for {state.symbol}")
+    
+    def _db_worker_loop(self):
+        """Long-lived worker that processes database writes sequentially"""
+        import time as time_module
+        import queue as queue_module
+        
+        while self._db_worker_running:
+            try:
+                # Block with timeout to check if we should stop
+                state = self._db_write_queue.get(timeout=1.0)
+                try:
+                    self._do_single_db_write(state)
+                except Exception as write_error:
+                    # 🔥 FIX: Surface worker exceptions instead of silently swallowing
+                    logger.error(f"❌ DB worker error for {state.symbol}: {write_error}")
+                finally:
+                    self._db_write_queue.task_done()
+            except queue_module.Empty:
+                continue  # Queue empty, just loop
+            except Exception as loop_error:
+                logger.error(f"❌ DB worker loop error: {loop_error}")
+    
+    def _do_single_db_write(self, state: PassiveLearningState):
+        """Execute a single database write with proper session management"""
+        from models import PassiveLearningState as PassiveLearningStateModel
+        from datetime import datetime
+        from sqlalchemy.orm import sessionmaker
+        import time as time_module
+        
+        # 🔥 FIX: Use dedicated engine owned by this tracker (not Flask's global engine)
+        if not self._db_engine:
+            logger.error("❌ No database engine available for passive learning writes")
+            return
+        
+        max_retries = 3
+        base_delay = 0.5
+        
+        for attempt in range(max_retries):
+            session = None
+            try:
+                # 🔥 FIX: Create fresh session from dedicated engine (not shared with Flask)
+                Session = sessionmaker(bind=self._db_engine)
+                session = Session()
+                
+                # Rebuild model object FRESH on each retry to avoid DetachedInstanceError
+                moonshot_signals = state.moonshot_signals_at_exit
+                if moonshot_signals is None:
+                    moonshot_signals = []
+                elif isinstance(moonshot_signals, dict):
+                    moonshot_signals = list(moonshot_signals.items()) if moonshot_signals else []
+                elif not isinstance(moonshot_signals, list):
+                    moonshot_signals = []
+                
+                # Create fresh model object on EACH retry attempt
+                db_record = PassiveLearningStateModel(
+                    address=state.address,
+                    symbol=state.symbol,
+                    name=state.name,
+                    token_name=state.name,
+                    exit_time=datetime.fromtimestamp(state.exit_time) if state.exit_time else None,
+                    exit_price=float(state.exit_price) if state.exit_price else 0.0,
+                    exit_market_cap=float(state.exit_market_cap) if state.exit_market_cap else 0.0,
+                    exit_roi_pct=float(state.exit_roi_pct) if state.exit_roi_pct else 0.0,
+                    exit_reason=str(state.exit_reason) if state.exit_reason else None,
+                    entry_price=float(state.entry_price) if state.entry_price else 0.0,
+                    entry_market_cap=float(state.entry_market_cap) if state.entry_market_cap else 0.0,
+                    entry_time=datetime.fromtimestamp(state.entry_time) if state.entry_time else None,
+                    learning_start_time=datetime.fromtimestamp(state.learning_start_time) if state.learning_start_time else datetime.utcnow(),
+                    last_check_time=datetime.fromtimestamp(state.last_check_time) if state.last_check_time else datetime.utcnow(),
+                    check_count=int(state.check_count) if state.check_count else 0,
+                    current_price=float(state.current_price) if state.current_price else 0.0,
+                    current_market_cap=float(state.current_market_cap) if state.current_market_cap else 0.0,
+                    current_roi_vs_exit=float(state.current_roi_vs_exit) if state.current_roi_vs_exit else 0.0,
+                    peak_price_after_exit=float(state.peak_price_after_exit) if state.peak_price_after_exit else 0.0,
+                    peak_mc_after_exit=float(state.peak_mc_after_exit) if state.peak_mc_after_exit else 0.0,
+                    max_roi_after_exit=float(state.max_roi_after_exit) if state.max_roi_after_exit else 0.0,
+                    last_significant_movement_time=datetime.fromtimestamp(state.last_significant_movement_time) if state.last_significant_movement_time else None,
+                    hours_stagnant=float(state.hours_stagnant) if state.hours_stagnant else 0.0,
+                    consecutive_api_failures=int(state.consecutive_api_failures) if state.consecutive_api_failures else 0,
+                    max_consecutive_failures=int(state.max_consecutive_failures) if state.max_consecutive_failures else 35,
+                    status=state.status.value if hasattr(state.status, 'value') else str(state.status),
+                    stop_reason=str(state.stop_reason) if state.stop_reason else None,
+                    learning_outcome=str(state.learning_outcome) if state.learning_outcome else None,
+                    moonshot_confidence_at_exit=float(state.moonshot_confidence_at_exit) if state.moonshot_confidence_at_exit else 0.0,
+                    moonshot_classification_at_exit=str(state.moonshot_classification_at_exit) if state.moonshot_classification_at_exit else 'UNKNOWN',
+                    moonshot_signals_at_exit=moonshot_signals,
+                    missed_moonshot=bool(state.missed_moonshot) if state.missed_moonshot else False
+                )
+                
+                # Use merge() for upsert and commit with fresh session
+                session.merge(db_record)
+                session.commit()
+                logger.info(f"💾 [DATABASE] Passive learning state saved for {state.symbol}")
+                return  # Success
+                    
+            except Exception as retry_error:
+                logger.warning(f"⚠️ DB write attempt {attempt + 1}/{max_retries} failed for {state.symbol}: {retry_error}")
+                if session:
+                    try:
+                        session.rollback()
+                    except:
+                        pass
+                
+                # 🔥 FIX: Dispose engine and recreate on failure to avoid poisoned connections
+                if attempt < max_retries - 1:
+                    time_module.sleep(base_delay * (2 ** attempt))
+                    # Try to recreate engine on retry
+                    try:
+                        import os
+                        from sqlalchemy import create_engine
+                        database_url = os.environ.get('DATABASE_URL')
+                        if database_url:
+                            self._db_engine.dispose()
+                            self._db_engine = create_engine(
+                                database_url, 
+                                pool_pre_ping=True, 
+                                pool_recycle=300,
+                                pool_size=2,
+                                max_overflow=1
+                            )
+                    except:
+                        pass
+                else:
+                    logger.error(f"❌ Failed to save learning state to database for {state.symbol} after {max_retries} attempts")
+            finally:
+                # 🔥 FIX: Always close session after each job
+                if session:
+                    try:
+                        session.close()
+                    except:
+                        pass
     
     def _load_states(self):
         """Load all learning states from disk on startup"""

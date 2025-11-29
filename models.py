@@ -419,6 +419,13 @@ class SignalHistory(db.Model):
     exhaustion_score = db.Column(db.Integer)  # 0-100 exhaustion score at entry
     exhaustion_level = db.Column(db.String(20))  # SAFE, CAUTION, DANGER
     
+    # 🆕 Final ROI tracking (Nov 29, 2025 - Fix for performance_evaluator.py)
+    final_roi = db.Column(db.Float)  # Final ROI when position closed (for win/loss calculation)
+    pnl_percentage = db.Column(db.Float)  # PnL percentage (alias for final_roi)
+    max_multiplier = db.Column(db.Float, default=1.0)  # Maximum price multiplier achieved
+    is_profitable = db.Column(db.Boolean)  # True if signal resulted in profit
+    confidence_score = db.Column(db.Float)  # Overall confidence score (0-100)
+    
     # Monitoring state
     monitoring_active = db.Column(db.Boolean, default=True)  # False after SELL or 3rd TP
     tp_count = db.Column(db.Integer, default=0)  # Running count of TP signals

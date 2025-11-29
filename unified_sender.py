@@ -141,24 +141,60 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                 db_url_masked = str(db_engine.url).split('@')[1] if '@' in str(db_engine.url) else 'unknown'
                 logger.info(f"💾 [DATABASE CONNECTION] Writing to: {db_url_masked}")
                 
+                # 🔥 FIX (Nov 29, 2025): Extract conviction_score and ai_confidence from super_ai_result
+                # These were nested inside super_ai_result and never promoted to token_data
+                conviction_score = token_data.get('conviction_score')
+                ai_confidence = token_data.get('ai_confidence')
+                if super_ai_result and not conviction_score:
+                    conviction_score = super_ai_result.get('conviction_score')
+                if super_ai_result and not ai_confidence:
+                    ai_confidence = super_ai_result.get('confidence')
+                
+                # 🔥 FIX (Nov 29, 2025): Handle field name mismatch (price_usd vs price, market_cap_usd vs market_cap)
+                # Try all possible field names and coerce to float
+                price_at_signal = float(token_data.get('price_usd') or token_data.get('price') or token_data.get('priceUsd') or 0.0)
+                market_cap_at_signal = float(token_data.get('market_cap_usd') or token_data.get('market_cap') or token_data.get('marketCap') or token_data.get('fdv') or 0.0)
+                
+                # 🔥 VALIDATION: Reject writes when price/market_cap is still 0 (data corruption prevention)
+                if price_at_signal <= 0 or market_cap_at_signal <= 0:
+                    logger.warning(f"⚠️ [DATA VALIDATION] Zero or missing price/market_cap for {token_name}!")
+                    logger.warning(f"   price_at_signal={price_at_signal}, market_cap_at_signal={market_cap_at_signal}")
+                    logger.warning(f"   Token data keys: {list(token_data.keys())[:10]}...")
+                    # Try one more extraction attempt from nested structures
+                    if 'pair' in token_data:
+                        pair = token_data.get('pair', {})
+                        if price_at_signal <= 0:
+                            price_at_signal = float(pair.get('priceUsd') or pair.get('price') or 0.0)
+                        if market_cap_at_signal <= 0:
+                            market_cap_at_signal = float(pair.get('marketCap') or pair.get('fdv') or 0.0)
+                    
+                    # 🔥 FIX: If STILL zero after all extraction attempts, REJECT the write
+                    if price_at_signal <= 0 or market_cap_at_signal <= 0:
+                        logger.error(f"❌ [DATA INTEGRITY] REJECTING signal for {token_name} - cannot persist with zero price/market_cap")
+                        logger.error(f"   Final values: price={price_at_signal}, market_cap={market_cap_at_signal}")
+                        logger.error(f"   Token data sample: {str(token_data)[:500]}...")
+                        raise ValueError(f"Cannot persist signal with zero price ({price_at_signal}) or market_cap ({market_cap_at_signal})")
+                
                 signal_record = SignalHistory(
                     token_address=token_address,
                     token_name=token_name,
                     token_symbol=token_data.get('symbol', 'UNK'),
                     signal_type=signal_type,
                     roi_at_signal=token_data.get('current_roi', 0.0),
-                    price_at_signal=token_data.get('price', 0.0),
-                    market_cap_at_signal=token_data.get('market_cap', 0.0),
+                    price_at_signal=price_at_signal,
+                    market_cap_at_signal=market_cap_at_signal,
                     monitoring_active=monitoring_active,
                     tp_count=0,
                     monitoring_session_id=monitoring_session_id or f"session_{int(time.time())}",
-                    conviction_score=token_data.get('conviction_score'),
-                    ai_confidence=token_data.get('ai_confidence'),
+                    conviction_score=conviction_score,
+                    ai_confidence=ai_confidence,
                     lifecycle_stage=token_data.get('lifecycle_stage'),
                     trend_direction=token_data.get('trend_direction'),
                     # 🆕 Nov 28, 2025: Exhaustion metrics at entry for AI learning
                     exhaustion_score=token_data.get('exhaustion_score'),
-                    exhaustion_level=token_data.get('exhaustion_level')
+                    exhaustion_level=token_data.get('exhaustion_level'),
+                    # 🆕 Nov 29, 2025: Confidence score for performance evaluation
+                    confidence_score=ai_confidence
                 )
                 db.session.add(signal_record)
                 db.session.flush()  # Get signal_id before commit

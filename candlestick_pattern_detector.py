@@ -91,16 +91,35 @@ class CandlestickPatternDetector:
             if three_crows:
                 detected_patterns.append(three_crows)
         
-        # Determine primary signal
+        # 🔥 FIX (Nov 29, 2025): Add trend-based patterns ONLY when no candlestick patterns detected
+        # This ensures we get meaningful data even with limited price history
+        # Trend patterns have lower priority than candlestick patterns
+        trend_pattern = None
+        if len(prices) >= 3:
+            trend_pattern = self._detect_trend_pattern(prices)
+        
+        # Determine primary signal - prioritize candlestick patterns over trend patterns
         if detected_patterns:
             primary_signal, confidence = self._aggregate_signals(detected_patterns)
+            # 🔥 FIX (Nov 29, 2025): Set primary_pattern to most confident candlestick pattern name
+            # Sort by confidence and get the best CANDLESTICK pattern (trend patterns are secondary)
+            sorted_patterns = sorted(detected_patterns, key=lambda x: x.get('confidence', 0), reverse=True)
+            primary_pattern = sorted_patterns[0].get('pattern', 'unknown') if sorted_patterns else 'none'
+        elif trend_pattern:
+            # Only use trend pattern if no candlestick patterns found
+            primary_signal = trend_pattern.get('signal', 'neutral')
+            confidence = trend_pattern.get('confidence', 0)
+            primary_pattern = trend_pattern.get('pattern', 'none')
+            detected_patterns = [trend_pattern]  # Include for pattern_count
         else:
             primary_signal = 'neutral'
             confidence = 0
+            primary_pattern = 'none'
         
         return {
             'patterns': detected_patterns,
             'primary_signal': primary_signal,  # bullish, bearish, neutral
+            'primary_pattern': primary_pattern,  # 🔥 FIX: Pattern name for database (hammer, doji, etc.)
             'confidence': confidence,  # 0-1
             'pattern_count': len(detected_patterns)
         }
@@ -376,6 +395,92 @@ class CandlestickPatternDetector:
                 'confidence': 0.9,
                 'description': 'Very strong bearish momentum - continuation likely'
             }
+        return None
+    
+    def _detect_trend_pattern(self, prices: List[float]) -> Optional[Dict[str, Any]]:
+        """
+        🔥 FIX (Nov 29, 2025): Detect trend-based patterns when candlestick detection fails
+        This provides meaningful pattern data even with limited OHLC data
+        
+        Args:
+            prices: List of prices (oldest to newest)
+            
+        Returns:
+            Trend pattern dict or None
+        """
+        if len(prices) < 3:
+            return None
+        
+        # Calculate price changes
+        first_price = prices[0]
+        last_price = prices[-1]
+        mid_price = prices[len(prices) // 2]
+        
+        if first_price <= 0:
+            return None
+            
+        total_change_pct = ((last_price - first_price) / first_price) * 100
+        first_half_change = ((mid_price - first_price) / first_price) * 100 if first_price > 0 else 0
+        second_half_change = ((last_price - mid_price) / mid_price) * 100 if mid_price > 0 else 0
+        
+        # Detect trend patterns based on price movement
+        if total_change_pct > 50:
+            # Strong uptrend
+            return {
+                'pattern': 'strong_uptrend',
+                'signal': 'bullish',
+                'confidence': min(0.7, 0.5 + total_change_pct / 200),
+                'description': f'Strong uptrend: +{total_change_pct:.1f}% price increase'
+            }
+        elif total_change_pct > 20:
+            # Moderate uptrend
+            return {
+                'pattern': 'uptrend',
+                'signal': 'bullish',
+                'confidence': 0.6,
+                'description': f'Uptrend: +{total_change_pct:.1f}% price increase'
+            }
+        elif total_change_pct < -50:
+            # Strong downtrend
+            return {
+                'pattern': 'strong_downtrend',
+                'signal': 'bearish',
+                'confidence': min(0.7, 0.5 + abs(total_change_pct) / 200),
+                'description': f'Strong downtrend: {total_change_pct:.1f}% price decrease'
+            }
+        elif total_change_pct < -20:
+            # Moderate downtrend
+            return {
+                'pattern': 'downtrend',
+                'signal': 'bearish',
+                'confidence': 0.6,
+                'description': f'Downtrend: {total_change_pct:.1f}% price decrease'
+            }
+        elif first_half_change > 10 and second_half_change < -10:
+            # V-top reversal (pumped then dumped)
+            return {
+                'pattern': 'v_top_reversal',
+                'signal': 'bearish',
+                'confidence': 0.65,
+                'description': 'V-top reversal: price pumped then dumped'
+            }
+        elif first_half_change < -10 and second_half_change > 10:
+            # V-bottom reversal (dumped then recovered)
+            return {
+                'pattern': 'v_bottom_reversal',
+                'signal': 'bullish',
+                'confidence': 0.65,
+                'description': 'V-bottom reversal: price dumped then recovered'
+            }
+        elif abs(total_change_pct) < 5:
+            # Consolidation/ranging
+            return {
+                'pattern': 'consolidation',
+                'signal': 'neutral',
+                'confidence': 0.5,
+                'description': 'Consolidation: price moving sideways'
+            }
+        
         return None
     
     def _aggregate_signals(self, patterns: List[Dict[str, Any]]) -> Tuple[str, float]:

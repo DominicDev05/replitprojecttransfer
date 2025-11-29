@@ -553,6 +553,7 @@ class SuperAIEngine:
             """Return minimal pattern data for LEARNING signal data collection"""
             return {
                 'primary_signal': 'neutral',
+                'primary_pattern': 'none',  # 🔥 FIX (Nov 29, 2025): Include primary_pattern for database
                 'confidence': 0.0,
                 'pattern_count': 0,
                 'patterns': [],
