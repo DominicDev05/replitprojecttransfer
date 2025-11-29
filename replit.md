@@ -59,6 +59,17 @@ The ChartAnalyzer calculates explicit support/resistance levels using swing lows
 
 ## Recent Critical Fixes
 
+### Nov 29, 2025 (Fix #3): Neon Serverless Database Persistence Issue
+**Issue**: `_record_exit_to_database` logged "Database save_exit_signal succeeded" with record IDs, but `_update_token_performance` immediately after found "No exits found" - exit_signals table remained empty.
+**Root Cause**: Neon serverless PostgreSQL + Flask-SQLAlchemy separate `app.app_context()` blocks. Each context creates a NEW database connection. With Neon's connection pooling, newly committed data may not be immediately visible on new connections.
+**Evidence**: Logs showed "Writing exit to: [database]" → "succeeded" → then "No exits found" for same token within milliseconds.
+**Fix**: 
+1. Added post-commit verification query to confirm data actually persisted before returning success
+2. If verification fails, forces connection refresh and retries
+3. Added 500ms delay before `_update_token_performance` to allow Neon to propagate writes
+**Files Modified**: `unified_sender.py` (lines 770-791, lines 864-867)
+**Verification**: After next exit signal, check logs for "[DATABASE VERIFY] ExitSignal ID confirmed in database!" message. Then: `SELECT exit_type, COUNT(*) FROM exit_signals GROUP BY exit_type;`
+
 ### Nov 29, 2025 (Fix #2): SELL Signal SQLAlchemy Rollback Fix
 **Issue**: SELL signals showed "Database save_exit_signal succeeded" in production logs with record_ids, but records were NOT in exit_signals table. Production logs showed record_ids 25, 26, 27 for SELL signals, but table only had 14 TAKE_PROFIT rows.
 **Root Cause**: DUPLICATE DATABASE WRITE in `_send_sell_signal`. Code was writing to exit_signals TWICE:

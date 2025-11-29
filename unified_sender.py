@@ -764,6 +764,29 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 db.session.commit()
                 logger.info(f"✅ [DATABASE EXIT WRITE SUCCESS] {token_name} ({exit_type}, {outcome}) - Record ID: {exit_record.id}")
                 
+                # 🔥 CRITICAL FIX Nov 29, 2025: VERIFY the record actually persisted!
+                # Neon serverless + Flask-SQLAlchemy scoped sessions can cause commit to appear successful
+                # but data not actually persisting due to connection pooling issues
+                from sqlalchemy import text
+                verify_query = text("SELECT id FROM exit_signals WHERE id = :id")
+                verify_result = db.session.execute(verify_query, {"id": exit_record.id}).fetchone()
+                
+                if verify_result:
+                    logger.info(f"✅ [DATABASE VERIFY] ExitSignal ID {exit_record.id} confirmed in database!")
+                else:
+                    logger.error(f"🚨 [DATABASE VERIFY FAILED] ExitSignal ID {exit_record.id} NOT FOUND after commit!")
+                    logger.error(f"🚨 [DATABASE] This indicates a Neon/PostgreSQL persistence issue!")
+                    # Try to force a new connection and re-verify
+                    db.session.close()
+                    db.engine.dispose()
+                    # Re-query with fresh connection
+                    verify_result2 = db.session.execute(verify_query, {"id": exit_record.id}).fetchone()
+                    if verify_result2:
+                        logger.info(f"✅ [DATABASE VERIFY RETRY] ExitSignal ID {exit_record.id} found after connection refresh!")
+                    else:
+                        logger.error(f"❌ [DATABASE CRITICAL] ExitSignal ID {exit_record.id} STILL NOT FOUND - DATA LOSS!")
+                        return False  # Return failure so we can retry
+                
                 # Production logger call - wrapped to prevent failures
                 try:
                     from production_logger import prod_log
@@ -835,6 +858,10 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
     logger.error(f"🔍 [TRACE] exit_write_success = {exit_write_success}")
     if exit_write_success:
         try:
+            # 🔥 FIX Nov 29, 2025: Add small delay to allow Neon serverless to sync
+            # Neon's connection pooling can cause newly committed data to not be immediately visible
+            import time
+            time.sleep(0.5)  # 500ms delay for Neon to propagate
             logger.error(f"🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for {token_name}")
             _update_token_performance(token_address)
             logger.error(f"✅✅✅ [CRITICAL TRACE] _update_token_performance COMPLETED for {token_name}")
