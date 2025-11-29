@@ -1,0 +1,41 @@
+2025-11-25 12:12:52.26
+0c4a3389
+User
+2025-11-25 04:12:52,260 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for INFINITY at 14.0% ROI, reason: AI Full Exit (100%): Full exit: risk management. Final ROI: +14.0%. Final ROI: +14.0% (from_active_monitoring=True) - Signal type: TAKE_PROFIT
+2025-11-25 12:35:26.95
+0c4a3389
+User
+2025-11-25 04:35:26,957 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Shibetoshi Nakamoto at -3.6% ROI, reason: Loss protection - TP 1/3, prudent risk management. Current ROI: -3.6% (from_active_monitoring=True) - Signal type: SELL
+
+2025-11-27 05:03:25.21
+3b83ee0a
+User
+2025-11-26 21:03:25,212 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for NyanCat at -20.8% ROI, reason: AI Full Exit: Full exit: risk management. Final ROI: -20.8% (from_active_monitoring=True) - Signal type: SELL
+2025-11-27 10:22:30.58
+3b83ee0a
+User
+2025-11-27 02:22:30,584 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Dancing Baby at -17.2% ROI, reason: Cut loss (significant) - Cut loss, ⚠️ ATH DUMP: -32.7% from ATH (23%), moderate reversal risk. Current ROI: -17.2% (from_active_monitoring=True) - Signal type: SELL
+2025-11-27 15:52:45.48
+3b83ee0a
+User
+2025-11-27 07:52:45,483 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for BOBO at -16.2% ROI, reason: Cut loss (significant) - Cut loss, ⚠️ ATH DUMP: -33.2% from ATH (25%), moderate reversal risk. Current ROI: -16.2% (from_active_monitoring=True) - Signal type: SELL
+2025-11-28 07:14:35.60
+907b4ff0
+User
+2025-11-27 23:14:35,609 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Boomer at -19.2% ROI, reason: AI Full Exit: Full exit: risk management. Final ROI: -19.2% (from_active_monitoring=True) - Signal type: SELL
+2025-11-29 22:41:34.99
+1550d3a0
+User
+2025-11-29 14:41:34,993 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Twitter/X Coin at -15.8% ROI, reason: AI Full Exit: Full exit: ⚠️ Moderate dump: -33.4% from ATH (27%). Final ROI: -15.8% (from_active_monitoring=True) - Signal type: SELL
+2025-11-30 00:12:19.11
+1550d3a0
+User
+2025-11-29 16:12:19,110 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for LOAFDOG at -15.1% ROI, reason: AI Full Exit: Full exit: risk management. Final ROI: -15.1% (from_active_monitoring=True) - Signal type: SELL
+2025-11-30 03:33:29.55
+95f83f4d
+User
+2025-11-29 19:33:29,552 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Researchoor at -16.5% ROI, reason: AI Full Exit: Full exit: risk management. Final ROI: -16.5% (from_active_monitoring=True) - Signal type: SELL
+2025-11-30 05:56:12.40
+b33fedfe
+User
+2025-11-29 21:56:12,405 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Galaxy Mind at -17.2% ROI, reason: AI Full Exit: Full exit: risk management. Final ROI: -17.2% (from_active_monitoring=True) - Signal type: SELL

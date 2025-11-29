@@ -59,6 +59,17 @@ The ChartAnalyzer calculates explicit support/resistance levels using swing lows
 
 ## Recent Critical Fixes
 
+### Nov 29, 2025 (Fix #5): StatementError Not Being Caught by Retry Wrapper
+**Issue**: SELL signals showed `send_full_exit CALLED` and `About to call _record_exit_to_database` in logs, but then threw SQLAlchemy f405 StatementError that was NOT caught or retried. TAKE_PROFIT worked but SELL failed silently.
+**Root Cause**: The `_db_retry_with_engine_refresh` function only caught `InterfaceError, OperationalError, psycopg2.InterfaceError, InvalidRequestError`. It did NOT catch `StatementError` or `DBAPIError`, causing these exceptions to bypass retry logic entirely.
+**Evidence**: Production logs showed `f405` error codes at exact timestamp when GALAXY SELL failed (05:56:19.24), with "The above exception was the direct cause of the following exception" message.
+**Fix**: 
+1. Added `StatementError` and `DBAPIError` to the exception tuple at line 72
+2. Added logging of `.orig` attribute to capture underlying database error
+3. Now ALL database errors will be retried and logged properly
+**Files Modified**: `unified_sender.py` (lines 52, 72-81)
+**Verification**: After next SELL signal, check logs for `[DATABASE RETRY]` messages and `UNDERLYING ERROR (.orig)` details. Then: `SELECT exit_type, COUNT(*) FROM exit_signals GROUP BY exit_type;` should show SELL entries.
+
 ### Nov 29, 2025 (Fix #4): Nested App Context Session Teardown 
 **Issue**: Exit signals showed "Database save_exit_signal succeeded" but data still not in table. Fix #3's verification also failed.
 **Root Cause**: NESTED `with app.app_context():` blocks inside `_do_exit_write` and `_do_update` functions. The retry wrapper's `db.engine.dispose()` on retry attempts was tearing down sessions BEFORE Neon could persist commits. When the inner context exited, `db.session.remove()` auto-rolled back uncommitted/pooled state.
@@ -69,7 +80,7 @@ The ChartAnalyzer calculates explicit support/resistance levels using swing lows
 3. Removed preemptive `db.session.remove()` and `db.engine.dispose()` from hot path
 4. Added post-commit verification in SAME session (no new context)
 **Files Modified**: `unified_sender.py` (lines 31-93, 324-611, 660-826)
-**Verification**: After next exit signal, check logs for "[DATABASE VERIFY] ExitSignal ID confirmed in database!" message. Then: `SELECT exit_type, COUNT(*) FROM exit_signals GROUP BY exit_type;`
+**Verification**: After next exit signal, check logs for "[DATABASE VERIFY] ExitSignal ID confirmed in database!" message.
 
 ### Nov 29, 2025 (Fix #3): Neon Serverless Database Visibility Issue (superseded by Fix #4)
 **Note**: This fix was superseded by Fix #4 which addressed the actual root cause (nested app contexts).

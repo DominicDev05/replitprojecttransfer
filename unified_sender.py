@@ -34,6 +34,9 @@ def _db_retry_with_engine_refresh(operation_func, operation_name: str, max_retri
     These were causing Neon serverless to lose committed transactions.
     Now only disposes engine on ACTUAL connection failures, not preemptively.
     
+    **CRITICAL FIX Nov 29 #2**: Added StatementError and DBAPIError to exception list!
+    These were NOT being caught, causing SELL signals to fail without retry.
+    
     Args:
         operation_func: Function to retry (should accept no arguments)
         operation_name: Name for logging
@@ -43,7 +46,7 @@ def _db_retry_with_engine_refresh(operation_func, operation_name: str, max_retri
     Returns:
         Result from operation_func, or raises exception on failure
     """
-    from sqlalchemy.exc import InterfaceError, OperationalError, InvalidRequestError
+    from sqlalchemy.exc import InterfaceError, OperationalError, InvalidRequestError, StatementError, DBAPIError
     
     last_error = None
     
@@ -63,9 +66,16 @@ def _db_retry_with_engine_refresh(operation_func, operation_name: str, max_retri
             # Execute the operation
             return operation_func()
             
-        except (InterfaceError, OperationalError, psycopg2.InterfaceError, InvalidRequestError) as db_error:
+        except (InterfaceError, OperationalError, psycopg2.InterfaceError, InvalidRequestError, StatementError, DBAPIError) as db_error:
             last_error = db_error
-            logger.error(f"❌ Database error in {operation_name} (attempt {attempt + 1}/{max_retries}): {db_error}", exc_info=True)
+            # 🔥 FIX Nov 29 #2: Log the UNDERLYING error for StatementError (f405)
+            underlying_error = getattr(db_error, 'orig', None)
+            if underlying_error:
+                logger.error(f"❌ Database error in {operation_name} (attempt {attempt + 1}/{max_retries}): {db_error}")
+                logger.error(f"❌ UNDERLYING ERROR (.orig): {underlying_error}")
+                logger.error(f"❌ UNDERLYING ERROR TYPE: {type(underlying_error).__name__}")
+            else:
+                logger.error(f"❌ Database error in {operation_name} (attempt {attempt + 1}/{max_retries}): {db_error}", exc_info=True)
             
             # 🔥 FIX Nov 29: NOW we dispose engine - only on actual connection failure
             try:
