@@ -27,10 +27,12 @@ logger = logging.getLogger(__name__)
 
 def _db_retry_with_engine_refresh(operation_func, operation_name: str, max_retries: int = 3, base_delay: float = 0.5):
     """
-    🔥 CENTRALIZED DATABASE RETRY HELPER
+    🔥 CENTRALIZED DATABASE RETRY HELPER (FIXED Nov 29, 2025)
     Centralized retry helper that properly handles stale database connections.
     
-    **KEY FIX**: Disposes of SQLAlchemy engine to clear poisoned connection pool.
+    **CRITICAL FIX Nov 29**: Removed db.engine.dispose() and db.session.remove() from hot path!
+    These were causing Neon serverless to lose committed transactions.
+    Now only disposes engine on ACTUAL connection failures, not preemptively.
     
     Args:
         operation_func: Function to retry (should accept no arguments)
@@ -47,18 +49,16 @@ def _db_retry_with_engine_refresh(operation_func, operation_name: str, max_retri
     
     for attempt in range(max_retries):
         try:
-            # On retry attempts, aggressively refresh database state
+            # On retry attempts, ONLY do minimal cleanup - NO engine.dispose() on hot path!
             if attempt > 0:
+                logger.info(f"🔄 [DATABASE RETRY] Attempt {attempt + 1}/{max_retries} for {operation_name}")
                 try:
-                    logger.info(f"🔄 [DATABASE RETRY] Attempt {attempt + 1}/{max_retries} for {operation_name}")
-                    # 🔥 CRITICAL FIX: Wrap in app context for Flask-SQLAlchemy
-                    with app.app_context():
-                        db.session.rollback()  # Clear any bad transaction state
-                        db.session.remove()  # Remove stale session from registry
-                        db.engine.dispose()  # 🔥 CRITICAL: Dispose entire connection pool to clear poisoned connections
-                    logger.info(f"✅ [DATABASE REFRESH] Engine disposed, pool cleared")
+                    # 🔥 FIX Nov 29: Only rollback, don't dispose engine or remove session!
+                    # dispose() was killing connections before Neon could persist commits
+                    db.session.rollback()
+                    logger.info(f"✅ [DATABASE REFRESH] Session rolled back for retry")
                 except Exception as refresh_error:
-                    logger.warning(f"⚠️ Session/engine refresh error: {refresh_error}")
+                    logger.warning(f"⚠️ Session rollback error: {refresh_error}")
             
             # Execute the operation
             return operation_func()
@@ -67,11 +67,14 @@ def _db_retry_with_engine_refresh(operation_func, operation_name: str, max_retri
             last_error = db_error
             logger.error(f"❌ Database error in {operation_name} (attempt {attempt + 1}/{max_retries}): {db_error}", exc_info=True)
             
-            # Try to rollback on error
+            # 🔥 FIX Nov 29: NOW we dispose engine - only on actual connection failure
             try:
                 db.session.rollback()
-            except:
-                pass
+                db.session.remove()
+                db.engine.dispose()
+                logger.info(f"✅ [DATABASE RECOVERY] Engine disposed after connection failure")
+            except Exception as dispose_error:
+                logger.warning(f"⚠️ Engine dispose error: {dispose_error}")
             
             # If not the last attempt, wait with exponential backoff
             if attempt < max_retries - 1:
@@ -318,103 +321,98 @@ def _update_token_performance(token_address: str) -> None:
     from sqlalchemy import text
     from production_logger import prod_log
     
+    # 🔥 FIX Nov 29, 2025: REMOVED nested app.app_context()!
+    # The nested context was causing Neon serverless to lose data.
     def _do_update():
-        with app.app_context():
-            logger.error(f"📊 [TRACE] _update_token_performance CALLED for {token_address}")
-            logger.info(f"📊 [TOKEN PERFORMANCE] Starting auto-update for {token_address}")
-            
-            # Get all exits for this token (including AI learning fields)
-            exits_query = text("""
-                SELECT 
-                    token_name,
-                    token_symbol,
-                    entry_timestamp,
-                    entry_price,
-                    entry_market_cap,
-                    entry_liquidity,
-                    entry_social_score,
-                    entry_tweet_count,
-                    entry_unique_users,
-                    entry_volume_24h,
-                    entry_age_hours,
-                    entry_conviction_score,
-                    signal_category,
-                    exit_timestamp,
-                    exit_price,
-                    exit_market_cap,
-                    exit_roi_pct,
-                    exit_type,
-                    ai_exit_reasoning,
-                    percent_to_exit,
-                    hours_held,
-                    max_roi_pct
-                FROM exit_signals
-                WHERE token_address = :addr
-                    ORDER BY exit_timestamp ASC
-                """)
-            
-            exits = db.session.execute(exits_query, {"addr": token_address}).fetchall()
-            
-            if not exits:
-                logger.warning(f"⚠️ [TOKEN PERFORMANCE] No exits found for {token_address}")
-                return
-            
-            logger.info(f"📊 [TOKEN PERFORMANCE] Found {len(exits)} exit(s) for {token_address}")
-            
-            # Get token info from first exit (with AI learning fields)
-            first_exit = exits[0]
-            token_name = first_exit[0]
-            token_symbol = first_exit[1]
-            entry_timestamp = first_exit[2]
-            entry_price = first_exit[3]
-            entry_market_cap = first_exit[4]
-            entry_liquidity = first_exit[5]
-            entry_social_score = first_exit[6]
-            entry_tweet_count = first_exit[7]
-            entry_unique_users = first_exit[8]
-            entry_volume_24h = first_exit[9]
-            entry_age_hours = first_exit[10]
-            entry_conviction_score = first_exit[11]
-            signal_category = first_exit[12]
-            
-            # 🔥 VALIDATION LAYER: Validate entry metrics before using them
-            # 🔥 FIX: Allow placeholders (0/None) for entry data that may be missing
-            # This happens when monitoring system sends sell signals without original entry data
-            from validators.metrics import validate_before_db_write
-            
-            entry_metrics = {
-                'market_cap': entry_market_cap,
-                'price': entry_price,
-            }
-            
-            if not validate_before_db_write(entry_metrics, 'token_performance', token_name, allow_placeholders=True):
-                logger.error(f"🚫 VALIDATION FAILED - Skipping token_performance update for {token_name} (corrupted entry metrics)")
-                return  # Skip the update
-            
-            # Calculate max ROI across all exits (index adjusted for new AI learning fields)
-            # Old indices: max_roi was [13] or roi_pct [8]
-            # New indices: max_roi is [21], roi_pct is [16]
-            max_roi_pct = max((e[21] or e[16] or 0) for e in exits)
-            
-            # Calculate total time held (entry to last exit)
-            # Old index: exit_timestamp was [5]
-            # New index: exit_timestamp is [13] (after 8 AI learning fields)
-            last_exit_timestamp = exits[-1][13]
-            total_time_held_hours = (last_exit_timestamp - entry_timestamp).total_seconds() / 3600
-            
-            # Prepare ALL exit data (including final SELL if exists)
-            all_exits = []
-            for idx, exit_row in enumerate(exits):
-                all_exits.append({
-                    'timestamp': exit_row[13],  # exit_timestamp
-                    'price': exit_row[14],  # exit_price
-                    'market_cap': exit_row[15],  # exit_market_cap
-                    'roi_pct': exit_row[16],  # exit_roi_pct
-                    'type': exit_row[17],  # exit_type
-                    'reason': exit_row[18],  # ai_exit_reasoning
-                    'percent_sold': exit_row[19],  # percent_to_exit
-                    'hours_held': exit_row[20]  # hours_held
-                })
+        logger.error(f"📊 [TRACE] _update_token_performance CALLED for {token_address}")
+        logger.info(f"📊 [TOKEN PERFORMANCE] Starting auto-update for {token_address}")
+        
+        # Get all exits for this token (including AI learning fields)
+        exits_query = text("""
+            SELECT 
+                token_name,
+                token_symbol,
+                entry_timestamp,
+                entry_price,
+                entry_market_cap,
+                entry_liquidity,
+                entry_social_score,
+                entry_tweet_count,
+                entry_unique_users,
+                entry_volume_24h,
+                entry_age_hours,
+                entry_conviction_score,
+                signal_category,
+                exit_timestamp,
+                exit_price,
+                exit_market_cap,
+                exit_roi_pct,
+                exit_type,
+                ai_exit_reasoning,
+                percent_to_exit,
+                hours_held,
+                max_roi_pct
+            FROM exit_signals
+            WHERE token_address = :addr
+                ORDER BY exit_timestamp ASC
+            """)
+        
+        exits = db.session.execute(exits_query, {"addr": token_address}).fetchall()
+        
+        if not exits:
+            logger.warning(f"⚠️ [TOKEN PERFORMANCE] No exits found for {token_address}")
+            return
+        
+        logger.info(f"📊 [TOKEN PERFORMANCE] Found {len(exits)} exit(s) for {token_address}")
+        
+        # Get token info from first exit (with AI learning fields)
+        first_exit = exits[0]
+        token_name = first_exit[0]
+        token_symbol = first_exit[1]
+        entry_timestamp = first_exit[2]
+        entry_price = first_exit[3]
+        entry_market_cap = first_exit[4]
+        entry_liquidity = first_exit[5]
+        entry_social_score = first_exit[6]
+        entry_tweet_count = first_exit[7]
+        entry_unique_users = first_exit[8]
+        entry_volume_24h = first_exit[9]
+        entry_age_hours = first_exit[10]
+        entry_conviction_score = first_exit[11]
+        signal_category = first_exit[12]
+        
+        # 🔥 VALIDATION LAYER: Validate entry metrics before using them
+        from validators.metrics import validate_before_db_write
+        
+        entry_metrics = {
+            'market_cap': entry_market_cap,
+            'price': entry_price,
+        }
+        
+        if not validate_before_db_write(entry_metrics, 'token_performance', token_name, allow_placeholders=True):
+            logger.error(f"🚫 VALIDATION FAILED - Skipping token_performance update for {token_name}")
+            return
+        
+        # Calculate max ROI across all exits
+        max_roi_pct = max((e[21] or e[16] or 0) for e in exits)
+        
+        # Calculate total time held (entry to last exit)
+        last_exit_timestamp = exits[-1][13]
+        total_time_held_hours = (last_exit_timestamp - entry_timestamp).total_seconds() / 3600
+        
+        # Prepare ALL exit data (including final SELL if exists)
+        all_exits = []
+        for idx, exit_row in enumerate(exits):
+            all_exits.append({
+                'timestamp': exit_row[13],
+                'price': exit_row[14],
+                'market_cap': exit_row[15],
+                'roi_pct': exit_row[16],
+                'type': exit_row[17],
+                'reason': exit_row[18],
+                'percent_sold': exit_row[19],
+                'hours_held': exit_row[20]
+            })
             
             # Calculate weighted ROI and $10 investment return
             # 🔥 CRITICAL FIX: percent_to_exit is % of REMAINING position, not original!
@@ -651,194 +649,173 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
     logger.info(f"💾 [DATABASE EXIT DATA] Address: {token_address}, Max ROI: {max_roi_display}%, Hours: {hours_held_display}h")
     logger.info(f"💾 [DATABASE EXIT REASONING] AI Reasoning: {ai_reasoning[:100] if ai_reasoning else 'N/A'}...")
     
-    # 🔥 WRAP WITH RETRY: Define inner function to be retried
+    # 🔥 FIX Nov 29, 2025: REMOVED nested app.app_context()!
+    # The nested context was causing Neon serverless to lose commits.
+    # Now the SINGLE app context is created by the caller, and we just use the session.
     def _do_exit_write():
-        with app.app_context():
+        try:
+            # Log database connection info
+            db_engine = db.engine
+            db_url_masked = str(db_engine.url).split('@')[1] if '@' in str(db_engine.url) else 'unknown'
+            logger.info(f"💾 [DATABASE CONNECTION] Writing exit to: {db_url_masked}")
+            
+            # 🔥 VALIDATION LAYER: Validate metrics before database write
+            from validators.metrics import validate_before_db_write
+            
+            metrics_to_validate = {
+                'market_cap': token_data.get('market_cap'),
+                'price': token_data.get('price'),
+                'entry_market_cap': token_data.get('entry_market_cap'),
+                'entry_price': token_data.get('entry_price'),
+                'roi_pct': roi_percent,
+            }
+            
+            if not validate_before_db_write(metrics_to_validate, 'exit_signals', token_name, allow_placeholders=True):
+                logger.error(f"🚫 VALIDATION FAILED - Blocking exit signal write for {token_name}")
+                return False
+            
+            # Determine outcome category
+            if roi_percent >= 30:
+                outcome = "WIN"
+            elif roi_percent >= -10:
+                outcome = "BREAKEVEN"
+            else:
+                outcome = "LOSS"
+            
+            # Extract percent_to_exit from exit_score_result
+            percent_to_exit = 100.0
+            if exit_score_result and isinstance(exit_score_result, dict):
+                percent_to_exit = exit_score_result.get('percent_to_exit', 100.0)
+                logger.info(f"📊 [PERCENT_TO_EXIT] Extracted from exit_score_result: {percent_to_exit}%")
+                if not (0 <= percent_to_exit <= 100):
+                    logger.error(f"🚨 [PERCENT_TO_EXIT] Invalid value {percent_to_exit}%, clamping to 0-100 range")
+                    percent_to_exit = max(0, min(100, percent_to_exit))
+            else:
+                logger.warning(f"⚠️ [PERCENT_TO_EXIT] No exit_score_result provided - using 100%")
+            
+            # Get entry data with fallbacks
+            entry_mcap = token_data.get('entry_market_cap') or token_data.get('market_cap', 0.0)
+            entry_px = token_data.get('entry_price') or token_data.get('price', 0.0)
+            entry_liq = token_data.get('entry_liquidity') or token_data.get('liquidity', 0.0)
+            
+            if entry_mcap > 0:
+                logger.info(f"💾 [ENTRY DATA] MCap: ${entry_mcap:,.0f}, Price: ${entry_px:.10f}, Liquidity: ${entry_liq:,.0f}")
+            else:
+                logger.warning(f"⚠️ [ENTRY DATA MISSING] No market cap found for {token_name}!")
+            
+            exit_record = ExitSignal(
+                token_address=token_address,
+                token_name=token_name,
+                token_symbol=token_data.get('symbol', 'UNK'),
+                entry_timestamp=dt.utcnow() - timedelta(hours=hours_held or 0),
+                entry_price=entry_px,
+                entry_market_cap=entry_mcap,
+                entry_liquidity=entry_liq,
+                entry_social_score=token_data.get('social_score', 50),
+                entry_tweet_count=token_data.get('tweet_count', 0),
+                entry_unique_users=token_data.get('unique_users', 0),
+                entry_volume_24h=token_data.get('volume_24h', 0.0),
+                entry_age_hours=token_data.get('age_hours', 12.0),
+                entry_signal_type=entry_signal_type,
+                signal_category=token_data.get('signal_category', 'UNKNOWN'),
+                entry_conviction_score=token_data.get('conviction_score', 0),
+                entry_ai_confidence=token_data.get('ai_confidence', 0.0),
+                exit_timestamp=dt.utcnow(),
+                exit_price=token_data.get('price', 0.0),
+                exit_market_cap=token_data.get('market_cap', 0.0),
+                exit_type=exit_type,
+                exit_roi_pct=roi_percent,
+                max_roi_pct=max_roi or roi_percent,
+                hours_held=hours_held,
+                percent_to_exit=percent_to_exit,
+                tp_sequence=tp_sequence,
+                ai_exit_reasoning=ai_reasoning,
+                outcome_category=outcome
+            )
+            db.session.add(exit_record)
+            db.session.flush()
+            logger.info(f"💾 [DATABASE] Flushed exit - Record ID: {exit_record.id}, Outcome: {outcome}")
+            
+            # Save exit chart patterns if available
+            if pattern_analysis:
+                from ai_exit_decision_engine import ai_exit_engine
+                try:
+                    ai_exit_engine.save_exit_pattern_to_database(
+                        pattern_analysis=pattern_analysis,
+                        token_data=token_data,
+                        exit_signal_id=exit_record.id,
+                        exit_type=exit_type,
+                        roi_at_exit=roi_percent,
+                        db_session=db.session,
+                        exit_score_result=exit_score_result
+                    )
+                    logger.info(f"💾 [DATABASE] Chart patterns saved for exit ID {exit_record.id}")
+                except Exception as pattern_error:
+                    logger.warning(f"⚠️ [DATABASE] Failed to save exit pattern (non-fatal): {pattern_error}")
+            
+            db.session.commit()
+            record_id = exit_record.id
+            logger.info(f"✅ [DATABASE EXIT WRITE SUCCESS] {token_name} ({exit_type}, {outcome}) - Record ID: {record_id}")
+            
+            # 🔥 CRITICAL FIX Nov 29: Verify record persisted in SAME session (no new context!)
+            from sqlalchemy import text
+            verify_query = text("SELECT id FROM exit_signals WHERE id = :id")
+            verify_result = db.session.execute(verify_query, {"id": record_id}).fetchone()
+            
+            if verify_result:
+                logger.info(f"✅ [DATABASE VERIFY] ExitSignal ID {record_id} confirmed in database!")
+            else:
+                logger.error(f"🚨 [DATABASE VERIFY FAILED] ExitSignal ID {record_id} NOT FOUND after commit!")
+                return False
+            
+            # Production logger call
             try:
-                # Log database connection info
-                db_engine = db.engine
-                db_url_masked = str(db_engine.url).split('@')[1] if '@' in str(db_engine.url) else 'unknown'
-                logger.info(f"💾 [DATABASE CONNECTION] Writing exit to: {db_url_masked}")
-                
-                # 🔥 VALIDATION LAYER: Validate metrics before database write
-                # 🔥 FIX: Allow placeholders for entry data that may be missing in SELL signals
-                from validators.metrics import validate_before_db_write
-                
-                metrics_to_validate = {
-                    'market_cap': token_data.get('market_cap'),
-                    'price': token_data.get('price'),
-                    'entry_market_cap': token_data.get('entry_market_cap'),
-                    'entry_price': token_data.get('entry_price'),
-                    'roi_pct': roi_percent,
-                }
-                
-                if not validate_before_db_write(metrics_to_validate, 'exit_signals', token_name, allow_placeholders=True):
-                    logger.error(f"🚫 VALIDATION FAILED - Blocking exit signal write for {token_name}")
-                    return False  # Block the write
-                
-                # Determine outcome category
-                if roi_percent >= 30:
-                    outcome = "WIN"
-                elif roi_percent >= -10:
-                    outcome = "BREAKEVEN"
-                else:
-                    outcome = "LOSS"
-                
-                # 🔥 FIX: Extract percent_to_exit from exit_score_result (AI decision)
-                # NOTE: If exit_score_result is missing, this is likely an emergency/manual exit
-                # that should exit 100% of the position (watchdog, liquidity failure, etc.)
-                percent_to_exit = 100.0  # Safe default for emergency exits
-                if exit_score_result and isinstance(exit_score_result, dict):
-                    percent_to_exit = exit_score_result.get('percent_to_exit', 100.0)
-                    logger.info(f"📊 [PERCENT_TO_EXIT] Extracted from exit_score_result: {percent_to_exit}%")
-                    # Sanity check: percent_to_exit should be 0-100
-                    if not (0 <= percent_to_exit <= 100):
-                        logger.error(f"🚨 [PERCENT_TO_EXIT] Invalid value {percent_to_exit}%, clamping to 0-100 range")
-                        percent_to_exit = max(0, min(100, percent_to_exit))
-                else:
-                    logger.warning(f"⚠️ [PERCENT_TO_EXIT] No exit_score_result provided - using 100% (emergency/manual exit)")
-                    logger.warning(f"   Exit type: {exit_type}, ROI: {roi_percent:.1f}%, Token: {token_name}")
-                
-                # 🔥 FIX Nov 28, 2025: entry_market_cap was always 0 because monitoring passes 'market_cap' not 'entry_market_cap'
-                # This broke AI learning since Nov 4 - fallback to market_cap if entry_market_cap missing
-                entry_mcap = token_data.get('entry_market_cap') or token_data.get('market_cap', 0.0)
-                entry_px = token_data.get('entry_price') or token_data.get('price', 0.0)
-                entry_liq = token_data.get('entry_liquidity') or token_data.get('liquidity', 0.0)
-                
-                if entry_mcap > 0:
-                    logger.info(f"💾 [ENTRY DATA] MCap: ${entry_mcap:,.0f}, Price: ${entry_px:.10f}, Liquidity: ${entry_liq:,.0f}")
-                else:
-                    logger.warning(f"⚠️ [ENTRY DATA MISSING] No market cap found for {token_name}!")
-                
-                exit_record = ExitSignal(
+                from production_logger import prod_log
+                prod_log.database_write(
+                    operation='save_exit_signal',
                     token_address=token_address,
-                    token_name=token_name,
-                    token_symbol=token_data.get('symbol', 'UNK'),
-                    entry_timestamp=dt.utcnow() - timedelta(hours=hours_held or 0),
-                    entry_price=entry_px,
-                    entry_market_cap=entry_mcap,
-                    entry_liquidity=entry_liq,
-                    # AI Learning features for pattern matching
-                    entry_social_score=token_data.get('social_score', 50),
-                    entry_tweet_count=token_data.get('tweet_count', 0),
-                    entry_unique_users=token_data.get('unique_users', 0),
-                    entry_volume_24h=token_data.get('volume_24h', 0.0),
-                    entry_age_hours=token_data.get('age_hours', 12.0),
-                    entry_signal_type=entry_signal_type,
-                    signal_category=token_data.get('signal_category', 'UNKNOWN'),
-                    entry_conviction_score=token_data.get('conviction_score', 0),
-                    entry_ai_confidence=token_data.get('ai_confidence', 0.0),
-                    exit_timestamp=dt.utcnow(),
-                    exit_price=token_data.get('price', 0.0),
-                    exit_market_cap=token_data.get('market_cap', 0.0),
-                    exit_type=exit_type,
-                    exit_roi_pct=roi_percent,
-                    max_roi_pct=max_roi or roi_percent,
-                    hours_held=hours_held,
-                    percent_to_exit=percent_to_exit,  # 🔥 FIX: Now saving percent_to_exit!
-                    tp_sequence=tp_sequence,  # 🎯 FIX: Store TP position (1, 2, 3) for correct Telegram display
-                    ai_exit_reasoning=ai_reasoning,
-                    outcome_category=outcome
+                    success=True,
+                    details={
+                        'token_name': token_name,
+                        'exit_type': exit_type,
+                        'roi_pct': roi_percent,
+                        'max_roi_pct': max_roi,
+                        'outcome': outcome,
+                        'record_id': record_id
+                    }
                 )
-                db.session.add(exit_record)
-                db.session.flush()  # Get exit_record.id before commit
-                logger.info(f"💾 [DATABASE] Flushed exit - Record ID: {exit_record.id}, Outcome: {outcome}")
-                
-                # Save exit chart patterns if available
-                if pattern_analysis:
-                    from ai_exit_decision_engine import ai_exit_engine
-                    try:
-                        ai_exit_engine.save_exit_pattern_to_database(
-                            pattern_analysis=pattern_analysis,
-                            token_data=token_data,
-                            exit_signal_id=exit_record.id,
-                            exit_type=exit_type,
-                            roi_at_exit=roi_percent,
-                            db_session=db.session,
-                            exit_score_result=exit_score_result  # Pass Smart Exit AI learning data
-                        )
-                        logger.info(f"💾 [DATABASE] Chart patterns saved for exit ID {exit_record.id}")
-                    except Exception as pattern_error:
-                        logger.warning(f"⚠️ [DATABASE] Failed to save exit pattern (non-fatal): {pattern_error}")
-                
-                db.session.commit()
-                logger.info(f"✅ [DATABASE EXIT WRITE SUCCESS] {token_name} ({exit_type}, {outcome}) - Record ID: {exit_record.id}")
-                
-                # 🔥 CRITICAL FIX Nov 29, 2025: VERIFY the record actually persisted!
-                # Neon serverless + Flask-SQLAlchemy scoped sessions can cause commit to appear successful
-                # but data not actually persisting due to connection pooling issues
-                from sqlalchemy import text
-                verify_query = text("SELECT id FROM exit_signals WHERE id = :id")
-                verify_result = db.session.execute(verify_query, {"id": exit_record.id}).fetchone()
-                
-                if verify_result:
-                    logger.info(f"✅ [DATABASE VERIFY] ExitSignal ID {exit_record.id} confirmed in database!")
-                else:
-                    logger.error(f"🚨 [DATABASE VERIFY FAILED] ExitSignal ID {exit_record.id} NOT FOUND after commit!")
-                    logger.error(f"🚨 [DATABASE] This indicates a Neon/PostgreSQL persistence issue!")
-                    # Try to force a new connection and re-verify
-                    db.session.close()
-                    db.engine.dispose()
-                    # Re-query with fresh connection
-                    verify_result2 = db.session.execute(verify_query, {"id": exit_record.id}).fetchone()
-                    if verify_result2:
-                        logger.info(f"✅ [DATABASE VERIFY RETRY] ExitSignal ID {exit_record.id} found after connection refresh!")
-                    else:
-                        logger.error(f"❌ [DATABASE CRITICAL] ExitSignal ID {exit_record.id} STILL NOT FOUND - DATA LOSS!")
-                        return False  # Return failure so we can retry
-                
-                # Production logger call - wrapped to prevent failures
-                try:
-                    from production_logger import prod_log
-                    prod_log.database_write(
-                        operation='save_exit_signal',
-                        token_address=token_address,
-                        success=True,
-                        details={
-                            'token_name': token_name,
-                            'exit_type': exit_type,
-                            'roi_pct': roi_percent,
-                            'max_roi_pct': max_roi,
-                            'outcome': outcome,
-                            'record_id': exit_record.id
-                        }
-                    )
-                except Exception as log_error:
-                    # Don't let logging failures break the exit write
-                    logger.warning(f"⚠️ Production logger failed (non-fatal): {log_error}")
-                
-                # 🔥 CRITICAL FIX: Return success WITHOUT calling _update_token_performance here
-                # Performance table update happens OUTSIDE this transaction to avoid session conflicts
-                return True
-            except Exception as e:
-                logger.error(f"❌ [DATABASE EXIT WRITE FAILED] Token: {token_name}, Error: {e}")
-                logger.error(f"❌ [DATABASE] Exception type: {type(e).__name__}")
-                logger.error(f"❌ [DATABASE] Full error: {str(e)}", exc_info=True)
-                
-                # Production logger call for failure - wrapped to prevent secondary failures
-                try:
-                    from production_logger import prod_log
-                    prod_log.database_write(
-                        operation='save_exit_signal',
-                        token_address=token_address,
-                        success=False,
-                        error=e,
-                        details={
-                            'token_name': token_name,
-                            'exit_type': exit_type,
-                            'roi_pct': roi_percent,
-                            'error_type': type(e).__name__
-                        }
-                    )
-                except Exception as log_error:
-                    logger.warning(f"⚠️ Production logger failed (non-fatal): {log_error}")
-                
-                try:
-                    db.session.rollback()
-                    logger.warning(f"⚠️ [DATABASE] Session rolled back after exit signal recording error")
-                except Exception as rollback_error:
-                    logger.error(f"🔥 [DATABASE] Rollback failed: {rollback_error}")
-                raise  # Re-raise to trigger retry
+            except Exception as log_error:
+                logger.warning(f"⚠️ Production logger failed (non-fatal): {log_error}")
+            
+            return True
+        except Exception as e:
+            logger.error(f"❌ [DATABASE EXIT WRITE FAILED] Token: {token_name}, Error: {e}")
+            logger.error(f"❌ [DATABASE] Exception type: {type(e).__name__}")
+            logger.error(f"❌ [DATABASE] Full error: {str(e)}", exc_info=True)
+            
+            try:
+                from production_logger import prod_log
+                prod_log.database_write(
+                    operation='save_exit_signal',
+                    token_address=token_address,
+                    success=False,
+                    error=e,
+                    details={
+                        'token_name': token_name,
+                        'exit_type': exit_type,
+                        'roi_pct': roi_percent,
+                        'error_type': type(e).__name__
+                    }
+                )
+            except Exception as log_error:
+                logger.warning(f"⚠️ Production logger failed (non-fatal): {log_error}")
+            
+            try:
+                db.session.rollback()
+                logger.warning(f"⚠️ [DATABASE] Session rolled back after exit signal recording error")
+            except Exception as rollback_error:
+                logger.error(f"🔥 [DATABASE] Rollback failed: {rollback_error}")
+            raise
     
     # 🔥 CRITICAL FIX: Use the NEW retry wrapper with engine disposal
     # This replaces the old deprecated _db_operation_with_retry which could silently fail

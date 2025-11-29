@@ -59,16 +59,20 @@ The ChartAnalyzer calculates explicit support/resistance levels using swing lows
 
 ## Recent Critical Fixes
 
-### Nov 29, 2025 (Fix #3): Neon Serverless Database Persistence Issue
-**Issue**: `_record_exit_to_database` logged "Database save_exit_signal succeeded" with record IDs, but `_update_token_performance` immediately after found "No exits found" - exit_signals table remained empty.
-**Root Cause**: Neon serverless PostgreSQL + Flask-SQLAlchemy separate `app.app_context()` blocks. Each context creates a NEW database connection. With Neon's connection pooling, newly committed data may not be immediately visible on new connections.
-**Evidence**: Logs showed "Writing exit to: [database]" → "succeeded" → then "No exits found" for same token within milliseconds.
+### Nov 29, 2025 (Fix #4): Nested App Context Session Teardown 
+**Issue**: Exit signals showed "Database save_exit_signal succeeded" but data still not in table. Fix #3's verification also failed.
+**Root Cause**: NESTED `with app.app_context():` blocks inside `_do_exit_write` and `_do_update` functions. The retry wrapper's `db.engine.dispose()` on retry attempts was tearing down sessions BEFORE Neon could persist commits. When the inner context exited, `db.session.remove()` auto-rolled back uncommitted/pooled state.
+**Evidence**: Post-commit verification in same session returned None because session was already torn down.
 **Fix**: 
-1. Added post-commit verification query to confirm data actually persisted before returning success
-2. If verification fails, forces connection refresh and retries
-3. Added 500ms delay before `_update_token_performance` to allow Neon to propagate writes
-**Files Modified**: `unified_sender.py` (lines 770-791, lines 864-867)
+1. REMOVED nested `with app.app_context():` from `_do_exit_write()` and `_do_update()`
+2. Changed retry wrapper to ONLY dispose engine on actual connection failures (not on retry)
+3. Removed preemptive `db.session.remove()` and `db.engine.dispose()` from hot path
+4. Added post-commit verification in SAME session (no new context)
+**Files Modified**: `unified_sender.py` (lines 31-93, 324-611, 660-826)
 **Verification**: After next exit signal, check logs for "[DATABASE VERIFY] ExitSignal ID confirmed in database!" message. Then: `SELECT exit_type, COUNT(*) FROM exit_signals GROUP BY exit_type;`
+
+### Nov 29, 2025 (Fix #3): Neon Serverless Database Visibility Issue (superseded by Fix #4)
+**Note**: This fix was superseded by Fix #4 which addressed the actual root cause (nested app contexts).
 
 ### Nov 29, 2025 (Fix #2): SELL Signal SQLAlchemy Rollback Fix
 **Issue**: SELL signals showed "Database save_exit_signal succeeded" in production logs with record_ids, but records were NOT in exit_signals table. Production logs showed record_ids 25, 26, 27 for SELL signals, but table only had 14 TAKE_PROFIT rows.
