@@ -2185,188 +2185,29 @@ class TokenMonitoringManager:
             except Exception as stats_error:
                 logger.error(f"❌ Failed to log SELL signal to stats: {stats_error}")
             
-            # 💾 SAVE EXIT SIGNAL TO DATABASE FOR AI LEARNING
-            logger.info(f"💾 [DATABASE] Saving SELL to exit_signals table for AI learning")
-            logger.info(f"💾 [DATABASE] Entry: ${state.entry_price:.8f} @ ${state.entry_market_cap:,.0f} MC, {datetime.fromtimestamp(state.entry_time)}")
-            logger.info(f"💾 [DATABASE] Exit: ${state.current_price:.8f} @ ${state.current_market_cap:,.0f} MC, ROI: {roi_percent:.1f}%")
-            logger.info(f"💾 [DATABASE] Max ROI: {state.max_roi_pct:.1f}%, Hours held: {monitoring_hours:.1f}h")
+            # 🔥 FIX Nov 29, 2025: REMOVED DUPLICATE DATABASE WRITE
+            # The exit_signals database write is now handled EXCLUSIVELY by send_full_exit → _record_exit_to_database
+            # Having a second write here was causing SQLAlchemy scoped session collision + implicit rollback
+            # that was DELETING the committed SELL records from the first write
+            # See: unified_sender.py lines 1844-1851 for the correct write path
+            logger.info(f"💾 [DATABASE] SELL exit_signals write handled by send_full_exit (no duplicate write)")
             
+            # 🧠 RELOAD AI LEARNING DATA - CRITICAL FOR CONTINUOUS IMPROVEMENT
+            logger.info(f"🔄 Reloading AI learning data after {state.name} exit...")
             try:
-                from models import app, db, ExitSignal
+                # Reload exit strategy AI (already imported at top)
+                if exit_strategy_ai:
+                    exit_strategy_ai.reload_learning_data()
+                    logger.info("✅ Exit Strategy AI learning data reloaded")
                 
-                with app.app_context():
-                    # Determine outcome category
-                    if roi_percent >= 20:
-                        outcome = 'WIN'
-                    elif roi_percent > 0:
-                        outcome = 'BREAKEVEN'
-                    else:
-                        outcome = 'LOSS'
-                    
-                    # 🔥 FIX: Determine exit_type based on ROI (TAKE_PROFIT for profit, SELL for loss)
-                    exit_type = 'TAKE_PROFIT' if roi_percent > 0 else 'SELL'
-                    
-                    logger.info(f"💾 [DATABASE] Outcome category: {outcome}, Exit type: {exit_type}")
-                    logger.info(f"💾 [DATABASE] AI reasoning: {reason[:100]}...")
-                    
-                    exit_signal = ExitSignal(
-                        token_address=state.address,
-                        token_name=state.name,
-                        token_symbol=state.symbol,
-                        entry_timestamp=datetime.fromtimestamp(state.entry_time),
-                        entry_price=state.entry_price,
-                        entry_market_cap=state.entry_market_cap,
-                        entry_liquidity=state.entry_liquidity,
-                        entry_signal_type=state.signal_type,
-                        entry_conviction_score=state.conviction_score,
-                        entry_ai_confidence=state.ai_confidence,
-                        exit_timestamp=datetime.now(),
-                        exit_price=state.current_price,
-                        exit_market_cap=state.current_market_cap,
-                        exit_type=exit_type,
-                        exit_roi_pct=roi_percent,
-                        max_roi_pct=state.max_roi_pct,
-                        hours_held=monitoring_hours,
-                        percent_to_exit=percent_to_exit,
-                        ai_exit_reasoning=reason,
-                        chart_pattern=getattr(state, 'chart_pattern', None),
-                        trend_direction=getattr(state, 'trend_direction', None),
-                        outcome_category=outcome
-                    )
-                    
-                    logger.info(f"💾 [DATABASE] Adding ExitSignal record to session...")
-                    db.session.add(exit_signal)
-                    
-                    # 🆕 SAVE EXIT CHART PATTERNS FOR AI LEARNING (BEFORE commit - same transaction)
-                    if pattern_analysis:
-                        try:
-                            from super_ai_engine import get_super_ai
-                            ai_engine = get_super_ai()
-                            
-                            # Prepare exit data for pattern saving
-                            exit_data = {
-                                'address': state.address,
-                                'symbol': state.symbol,
-                                'exit_type': exit_type,
-                                'roi_at_exit': roi_percent,
-                                'max_roi_pct': state.max_roi_pct,
-                                'drawdown_from_peak': getattr(state, 'drawdown_from_peak_pct', 0.0)
-                            }
-                            
-                            # Add to same transaction (doesn't commit)
-                            ai_engine.save_exit_pattern_to_database(
-                                pattern_analysis=pattern_analysis,
-                                exit_data=exit_data,
-                                db_session=db.session
-                            )
-                            logger.info(f"💾 Added exit chart pattern to transaction: {state.name} (SELL)")
-                        except Exception as pattern_error:
-                            logger.warning(f"⚠️ Failed to add exit pattern (non-fatal): {pattern_error}")
-                    else:
-                        logger.debug(f"No pattern analysis available for SELL signal")
-                    
-                    # Commit both exit_signal AND exit_pattern in same transaction
-                    logger.info(f"💾 [DATABASE] Committing transaction...")
-                    db.session.commit()
-                    
-                    # Get the ID of the saved record
-                    record_id = exit_signal.id
-                    logger.info(f"✅ [DATABASE] SELL saved to exit_signals table successfully (ID: {record_id})")
-                    
-                    # VERIFY the write
-                    verify = ExitSignal.query.filter_by(id=record_id).first()
-                    if verify:
-                        logger.info(f"✅ [DATABASE] VERIFICATION PASSED - ExitSignal record found (ID: {record_id})")
-                    else:
-                        logger.error(f"❌ [DATABASE] VERIFICATION FAILED - ExitSignal record NOT found after commit!")
-                    
-                    # Log to production logger
-                    prod_log.database_write(
-                        operation='save_exit_signal',
-                        token_address=state.address,
-                        success=True,
-                        details={
-                            'token_name': state.name,
-                            'exit_type': exit_type,
-                            'roi_pct': roi_percent,
-                            'max_roi_pct': state.max_roi_pct,
-                            'outcome': outcome,
-                            'hours_held': monitoring_hours,
-                            'ai_reasoning': reason[:200],
-                            'record_id': record_id
-                        }
-                    )
+                # Reload buy signal AI (already imported at top)
+                if buy_signal_ai:
+                    buy_signal_ai.reload_learning_data()
+                    logger.info("✅ Buy Signal AI learning data reloaded")
                 
-                # 🧠 RELOAD AI LEARNING DATA - CRITICAL FOR CONTINUOUS IMPROVEMENT
-                logger.info(f"🔄 Reloading AI learning data after {state.name} exit...")
-                try:
-                    # Reload exit strategy AI (already imported at top)
-                    if exit_strategy_ai:
-                        exit_strategy_ai.reload_learning_data()
-                        logger.info("✅ Exit Strategy AI learning data reloaded")
-                    
-                    # Reload buy signal AI (already imported at top)
-                    if buy_signal_ai:
-                        buy_signal_ai.reload_learning_data()
-                        logger.info("✅ Buy Signal AI learning data reloaded")
-                    
-                    logger.info(f"🎓 AI systems updated - next signal will use {state.name} outcome data")
-                except Exception as reload_error:
-                    logger.error(f"❌ Failed to reload AI learning data: {reload_error}")
-            
-            except Exception as db_error:
-                logger.error(f"❌ [DATABASE] CRITICAL ERROR saving {exit_type} to exit_signals table: {db_error}")
-                logger.error(f"❌ [DATABASE] Error type: {type(db_error).__name__}")
-                logger.error(f"❌ [DATABASE] Full traceback:", exc_info=True)
-                
-                # Check if signal_history entry exists (prerequisite)
-                try:
-                    from models import app, SignalHistory
-                    with app.app_context():
-                        entry_signal = SignalHistory.query.filter_by(
-                            token_address=state.address,
-                            monitoring_session_id=state.monitoring_session_id
-                        ).filter(
-                            SignalHistory.signal_type.in_(['BUY', 'SNIPER', 'EARLY_ENTRY', 'LEARNING'])
-                        ).first()
-                        
-                        if entry_signal:
-                            logger.info(f"✅ [DATABASE] Entry signal found in signal_history: {entry_signal.signal_type} at {entry_signal.signal_timestamp}")
-                        else:
-                            logger.error(f"❌ [DATABASE] NO ENTRY SIGNAL FOUND in signal_history for session {state.monitoring_session_id}")
-                            logger.error(f"❌ [DATABASE] This is why exit signals can't be saved - missing entry record!")
-                            
-                            # Query for ANY signals for this token
-                            any_signals = SignalHistory.query.filter_by(token_address=state.address).all()
-                            if any_signals:
-                                logger.warning(f"⚠️ [DATABASE] Found {len(any_signals)} total signals for this token:")
-                                for sig in any_signals:
-                                    logger.warning(f"   - {sig.signal_type} at {sig.signal_timestamp} (session: {sig.monitoring_session_id[:12] if sig.monitoring_session_id else 'None'}...)")
-                            else:
-                                logger.error(f"❌ [DATABASE] ZERO signal_history records found for token {state.address[:12]}...")
-                
-                except Exception as check_error:
-                    logger.error(f"❌ [DATABASE] Error checking entry signal: {check_error}")
-                
-                # Log database write failure to production logger with FULL AI learning data
-                outcome = 'WIN' if roi_percent >= 20 else 'BREAKEVEN' if roi_percent > 0 else 'LOSS'
-                exit_type_fallback = 'TAKE_PROFIT' if roi_percent > 0 else 'SELL'
-                prod_log.database_write(
-                    operation='save_exit_signal',
-                    token_address=state.address,
-                    success=False,
-                    error=db_error,
-                    details={
-                        'token_name': state.name,
-                        'exit_type': exit_type_fallback,
-                        'roi_pct': roi_percent,
-                        'max_roi_pct': state.max_roi_pct,
-                        'outcome': outcome,
-                        'hours_held': monitoring_hours,
-                        'ai_reasoning': reason[:200],
-                        'monitoring_session_id': state.monitoring_session_id
-                    }
-                )
+                logger.info(f"🎓 AI systems updated - next signal will use {state.name} outcome data")
+            except Exception as reload_error:
+                logger.error(f"❌ Failed to reload AI learning data: {reload_error}")
             
         except Exception as e:
             logger.error(f"❌ Failed to send sell signal: {e}")

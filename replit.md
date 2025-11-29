@@ -59,9 +59,18 @@ The ChartAnalyzer calculates explicit support/resistance levels using swing lows
 
 ## Recent Critical Fixes
 
-### Nov 29, 2025: SELL Signal Database Persistence Fix
+### Nov 29, 2025 (Fix #2): SELL Signal SQLAlchemy Rollback Fix
+**Issue**: SELL signals showed "Database save_exit_signal succeeded" in production logs with record_ids, but records were NOT in exit_signals table. Production logs showed record_ids 25, 26, 27 for SELL signals, but table only had 14 TAKE_PROFIT rows.
+**Root Cause**: DUPLICATE DATABASE WRITE in `_send_sell_signal`. Code was writing to exit_signals TWICE:
+1. First: via `send_full_exit()` → `_record_exit_to_database()` (line 2127) - this committed successfully
+2. Second: Direct ExitSignal insert (lines 2194-2369) - this caused SQLAlchemy scoped session collision
+The second insert using the same Flask-SQLAlchemy scoped session triggered an ORM identity map collision, causing an implicit rollback that DELETED the first committed SELL record.
+**Fix**: Removed the duplicate ExitSignal insert block from `_send_sell_signal`. Now exit_signals writes are handled EXCLUSIVELY by `send_full_exit` → `_record_exit_to_database` path.
+**Files Modified**: `token_monitoring_manager.py` (removed lines 2188-2369, now lines 2191-2213)
+**Verification**: After next SELL signal, run: `SELECT exit_type, COUNT(*) FROM exit_signals GROUP BY exit_type;` - should show both TAKE_PROFIT and SELL rows.
+
+### Nov 29, 2025 (Fix #1): SELL Signal Token Data Fields Fix
 **Issue**: SELL signals were being sent to Telegram but NOT recorded to `exit_signals` table or `token_performance` table. This prevented AI from learning from losses.
 **Root Cause**: `_send_take_profit_signal` and `_send_sell_signal` in `token_monitoring_manager.py` were passing minimal `token_data` dict missing critical fields (`price`, `entry_price`, `entry_market_cap`, etc.) required by `_record_exit_to_database`.
 **Fix**: Added complete `token_data` fields to both functions including: `price`, `entry_price`, `entry_market_cap`, `max_roi`, `entry_signal_type`, `conviction_score`, `ai_confidence`, `social_score`, `signal_category`.
 **Files Modified**: `token_monitoring_manager.py` (lines 1834-1853, 2103-2122)
-**Verification**: After next SELL signal, run: `SELECT exit_type, COUNT(*) FROM exit_signals GROUP BY exit_type;` - should show both TAKE_PROFIT and SELL rows.
