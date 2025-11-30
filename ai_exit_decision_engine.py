@@ -25,6 +25,16 @@ logger = logging.getLogger(__name__)
 # NOTE: Database imports moved inside functions to avoid module-load-time failures
 # DB_AVAILABLE flag removed - each function checks database availability at runtime
 
+# 🔥 FIX Nov 30: Pre-import ExitChartPatterns to avoid circular import deadlock during runtime
+# This import happens once at module load, not during function calls
+try:
+    from models import ExitChartPatterns
+    EXIT_CHART_PATTERNS_AVAILABLE = True
+except ImportError as e:
+    logger.warning(f"ExitChartPatterns not available at module load: {e}")
+    EXIT_CHART_PATTERNS_AVAILABLE = False
+    ExitChartPatterns = None
+
 @dataclass
 class DecisionEvidence:
     """Evidence and reasoning behind exit decision for traceability and learning"""
@@ -3253,11 +3263,12 @@ class AIExitDecisionEngine:
                 logger.debug(f"No exit pattern analysis to save for signal {exit_signal_id}")
                 return False
             
-            # Import here to avoid circular dependency
-            logger.error(f"🔥 [PATTERN-TRACE-2] Importing ExitChartPatterns...")
-            from models import ExitChartPatterns
-            from datetime import datetime
-            logger.error(f"🔥 [PATTERN-TRACE-3] Imports completed")
+            # 🔥 FIX Nov 30: Use pre-imported ExitChartPatterns to avoid circular import deadlock
+            logger.error(f"🔥 [PATTERN-TRACE-2] Checking ExitChartPatterns availability...")
+            if not EXIT_CHART_PATTERNS_AVAILABLE or ExitChartPatterns is None:
+                logger.error(f"❌ ExitChartPatterns not available - cannot save exit pattern")
+                return False
+            logger.error(f"🔥 [PATTERN-TRACE-3] ExitChartPatterns is available, proceeding...")
             
             # Extract detected patterns
             detected_patterns = pattern_analysis.get('detected_patterns', [])

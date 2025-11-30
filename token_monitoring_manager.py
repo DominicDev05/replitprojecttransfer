@@ -1940,26 +1940,29 @@ class TokenMonitoringManager:
                     db.session.add(exit_signal)
                     
                     # 🆕 SAVE EXIT CHART PATTERNS FOR AI LEARNING (BEFORE commit - same transaction)
+                    # 🔥 FIX Nov 30: Use unified ai_exit_engine instead of super_ai (consolidate to one implementation)
                     if pattern_analysis:
                         try:
-                            from super_ai_engine import get_super_ai
-                            ai_engine = get_super_ai()
+                            from ai_exit_decision_engine import ai_exit_engine
                             
-                            # Prepare exit data for pattern saving
-                            exit_data = {
+                            # Prepare token_data for ai_exit_engine (different field names)
+                            token_data = {
                                 'address': state.address,
                                 'symbol': state.symbol,
-                                'exit_type': 'TAKE_PROFIT',
-                                'roi_at_exit': roi_percent,
-                                'max_roi_pct': state.max_roi_pct,
-                                'drawdown_from_peak': state.drawdown_from_peak_pct
+                                'market_cap': state.current_market_cap,
+                                'liquidity': getattr(state, 'liquidity', 0.0),
+                                'volume_24h': getattr(state, 'volume_24h', 0.0)
                             }
                             
                             # Add to same transaction (doesn't commit)
-                            ai_engine.save_exit_pattern_to_database(
+                            ai_exit_engine.save_exit_pattern_to_database(
                                 pattern_analysis=pattern_analysis,
-                                exit_data=exit_data,
-                                db_session=db.session
+                                token_data=token_data,
+                                exit_signal_id=exit_signal.id if hasattr(exit_signal, 'id') else None,
+                                exit_type='TAKE_PROFIT',
+                                roi_at_exit=roi_percent,
+                                db_session=db.session,
+                                exit_score_result=None
                             )
                             logger.info(f"💾 Added exit chart pattern to transaction: {state.name}")
                         except Exception as pattern_error:

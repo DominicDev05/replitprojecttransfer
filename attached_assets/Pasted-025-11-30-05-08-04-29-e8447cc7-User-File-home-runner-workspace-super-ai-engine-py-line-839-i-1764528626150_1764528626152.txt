@@ -1,0 +1,97 @@
+025-11-30 05:08:04.29
+e8447cc7
+User
+File "/home/runner/workspace/super_ai_engine.py", line 839, in save_exit_pattern_to_database
+
+2025-11-30 05:09:14.62
+e8447cc7
+User
+File "/home/runner/workspace/super_ai_engine.py", line 839, in save_exit_pattern_to_database
+2025-11-30 05:27:30.85
+e8447cc7
+User
+File "/home/runner/workspace/super_ai_engine.py", line 839, in save_exit_pattern_to_database
+2025-11-30 06:06:39.30
+e8447cc7
+User
+File "/home/runner/workspace/ai_exit_decision_engine.py", line 3371, in save_exit_pattern_to_database
+2025-11-30 06:07:41.33
+e8447cc7
+User
+File "/home/runner/workspace/super_ai_engine.py", line 839, in save_exit_pattern_to_database
+2025-11-30 06:10:04.37
+e8447cc7
+User
+File "/home/runner/workspace/super_ai_engine.py", line 839, in save_exit_pattern_to_database
+2025-11-30 06:41:49.93
+e8447cc7
+User
+File "/home/runner/workspace/ai_exit_decision_engine.py", line 3371, in save_exit_pattern_to_database
+2025-11-30 10:06:04.70
+e8447cc7
+User
+File "/home/runner/workspace/ai_exit_decision_engine.py", line 3371, in save_exit_pattern_to_database
+2025-11-30 10:06:25.37
+e8447cc7
+User
+File "/home/runner/workspace/super_ai_engine.py", line 839, in save_exit_pattern_to_database
+2025-11-30 10:07:34.64
+e8447cc7
+User
+File "/home/runner/workspace/super_ai_engine.py", line 839, in save_exit_pattern_to_database
+2025-11-30 12:30:09.54
+e8447cc7
+User
+File "/home/runner/workspace/ai_exit_decision_engine.py", line 3371, in save_exit_pattern_to_database
+2025-11-30 14:59:45.63
+e8447cc7
+User
+File "/home/runner/workspace/super_ai_engine.py", line 839, in save_exit_pattern_to_database
+2025-11-30 15:00:54.55
+e8447cc7
+User
+File "/home/runner/workspace/ai_exit_decision_engine.py", line 3371, in save_exit_pattern_to_database
+2025-11-30 15:02:09.47
+e8447cc7
+User
+File "/home/runner/workspace/super_ai_engine.py", line 839, in save_exit_pattern_to_database
+2025-11-30 16:24:29.72
+e8447cc7
+User
+File "/home/runner/workspace/super_ai_engine.py", line 839, in save_exit_pattern_to_database
+2025-11-30 19:17:40.61
+1cf26860
+User
+File "/home/runner/workspace/super_ai_engine.py", line 839, in save_exit_pattern_to_database
+2025-11-30 19:18:05.13
+1cf26860
+User
+File "/home/runner/workspace/super_ai_engine.py", line 839, in save_exit_pattern_to_database
+2025-11-30 19:18:50.09
+1cf26860
+User
+File "/home/runner/workspace/super_ai_engine.py", line 839, in save_exit_pattern_to_database
+2025-11-30 19:19:20.68
+1cf26860
+User
+File "/home/runner/workspace/super_ai_engine.py", line 839, in save_exit_pattern_to_database
+2025-11-30 19:26:44.26
+1cf26860
+User
+2025-11-30 18:26:44,268 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-1] ENTERED save_exit_pattern_to_database for signal 140
+2025-11-30 19:26:44.26
+1cf26860
+User
+2025-11-30 18:26:44,268 - unified_sender - ERROR - 🔥 [TRACE-4] CALLING save_exit_pattern_to_database...
+2025-11-30 19:26:44.39
+1cf26860
+User
+File "/home/runner/workspace/ai_exit_decision_engine.py", line 3378, in save_exit_pattern_to_database
+2025-11-30 19:36:04.72
+1cf26860
+User
+2025-11-30 18:36:04,723 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-1] ENTERED save_exit_pattern_to_database for signal 143
+2025-11-30 19:36:04.72
+1cf26860
+User
+2025-11-30 18:36:04,723 - unified_sender - ERROR - 🔥 [TRACE-4] CALLING save_exit_pattern_to_database...
