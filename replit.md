@@ -59,6 +59,22 @@ The ChartAnalyzer calculates explicit support/resistance levels using swing lows
 
 ## Recent Critical Fixes
 
+### Nov 30, 2025 (Fix #6 - IN PROGRESS): SELL Signal Retry Wrapper Hang Investigation
+**Issue**: SELL signals show `[RETRY WRAPPER] ABOUT TO CALL` but NO `RETURNED` log - function is HANGING, not throwing exception.
+**Evidence from Logs**:
+- Pumpfun The Anime (SELL, -71.5%): ABOUT TO CALL → 0.7s → RETURNED success=True ✅
+- Bird Game Studios (SELL): ABOUT TO CALL → NO RETURNED ever ❌
+- LazyCoin, Be Honest, POPSEAL, etc. - same pattern
+**Key Finding**: Entry data IS populated correctly (not None). Validation passes. But something causes the function to hang AFTER entering `_do_exit_write()`.
+**Hypothesis**: The difference is `pattern_analysis` parameter:
+- Emergency Failsafe (-71.5% ROI): NO pattern_analysis passed → WORKS
+- Normal AI Exit SELL: pattern_analysis PASSED → HANGS in `save_exit_pattern_to_database`
+**Fix Deployed**:
+1. Added 11 trace log points to pinpoint exact hang location
+2. Fixed potential TypeError when formatting None values with `.3f` in save_exit_pattern_to_database
+**Files Modified**: `unified_sender.py` (lines 750-780), `ai_exit_decision_engine.py` (lines 3253-3395)
+**Verification**: After next SELL signal, search for `[TRACE-1]` through `[TRACE-6]` and `[PATTERN-TRACE-1]` through `[PATTERN-TRACE-7]` to identify which step hangs.
+
 ### Nov 29, 2025 (Fix #5): StatementError Not Being Caught by Retry Wrapper
 **Issue**: SELL signals showed `send_full_exit CALLED` and `About to call _record_exit_to_database` in logs, but then threw SQLAlchemy f405 StatementError that was NOT caught or retried. TAKE_PROFIT worked but SELL failed silently.
 **Root Cause**: The `_db_retry_with_engine_refresh` function only caught `InterfaceError, OperationalError, psycopg2.InterfaceError, InvalidRequestError`. It did NOT catch `StatementError` or `DBAPIError`, causing these exceptions to bypass retry logic entirely.

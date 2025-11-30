@@ -748,13 +748,16 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 outcome_category=outcome
             )
             db.session.add(exit_record)
+            logger.error(f"🔥 [TRACE-1] ABOUT TO FLUSH ExitSignal for {token_name}")
             db.session.flush()
-            logger.info(f"💾 [DATABASE] Flushed exit - Record ID: {exit_record.id}, Outcome: {outcome}")
+            logger.error(f"🔥 [TRACE-2] FLUSH COMPLETED - Record ID: {exit_record.id}, Outcome: {outcome}")
             
             # Save exit chart patterns if available
             if pattern_analysis:
+                logger.error(f"🔥 [TRACE-3] ABOUT TO SAVE PATTERN for {token_name} (has pattern_analysis)")
                 from ai_exit_decision_engine import ai_exit_engine
                 try:
+                    logger.error(f"🔥 [TRACE-4] CALLING save_exit_pattern_to_database...")
                     ai_exit_engine.save_exit_pattern_to_database(
                         pattern_analysis=pattern_analysis,
                         token_data=token_data,
@@ -764,10 +767,14 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                         db_session=db.session,
                         exit_score_result=exit_score_result
                     )
-                    logger.info(f"💾 [DATABASE] Chart patterns saved for exit ID {exit_record.id}")
+                    logger.error(f"🔥 [TRACE-5] PATTERN SAVE COMPLETED for exit ID {exit_record.id}")
                 except Exception as pattern_error:
+                    logger.error(f"🔥 [TRACE-5-ERROR] Pattern save FAILED: {pattern_error}")
                     logger.warning(f"⚠️ [DATABASE] Failed to save exit pattern (non-fatal): {pattern_error}")
+            else:
+                logger.error(f"🔥 [TRACE-3] NO pattern_analysis - SKIPPING pattern save for {token_name}")
             
+            logger.error(f"🔥 [TRACE-6] ABOUT TO COMMIT for {token_name}")
             db.session.commit()
             record_id = exit_record.id
             logger.info(f"✅ [DATABASE EXIT WRITE SUCCESS] {token_name} ({exit_type}, {outcome}) - Record ID: {record_id}")

@@ -3248,13 +3248,16 @@ class AIExitDecisionEngine:
             True if saved successfully, False otherwise
         """
         try:
+            logger.error(f"🔥 [PATTERN-TRACE-1] ENTERED save_exit_pattern_to_database for signal {exit_signal_id}")
             if not pattern_analysis:
                 logger.debug(f"No exit pattern analysis to save for signal {exit_signal_id}")
                 return False
             
             # Import here to avoid circular dependency
+            logger.error(f"🔥 [PATTERN-TRACE-2] Importing ExitChartPatterns...")
             from models import ExitChartPatterns
             from datetime import datetime
+            logger.error(f"🔥 [PATTERN-TRACE-3] Imports completed")
             
             # Extract detected patterns
             detected_patterns = pattern_analysis.get('detected_patterns', [])
@@ -3262,6 +3265,8 @@ class AIExitDecisionEngine:
             
             # Get pattern signal (bearish_reversal, bullish_continuation, etc.)
             pattern_signal = pattern_analysis.get('pattern_signal', 'neutral')
+            
+            logger.error(f"🔥 [PATTERN-TRACE-3.5] About to create ExitChartPatterns object (pattern_signal={pattern_signal})")
             
             # Extract pattern data matching database schema
             exit_pattern = ExitChartPatterns(
@@ -3367,17 +3372,25 @@ class AIExitDecisionEngine:
                 volume_24h_at_exit=token_data.get('volume_24h', 0.0)
             )
             
+            logger.error(f"🔥 [PATTERN-TRACE-4] ExitChartPatterns object created, about to add to session")
             db_session.add(exit_pattern)
+            logger.error(f"🔥 [PATTERN-TRACE-5] Added to session, about to flush")
             db_session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
+            logger.error(f"🔥 [PATTERN-TRACE-6] Flush completed successfully")
             
-            # Log Smart Exit AI data save
+            # Log Smart Exit AI data save - FIX: Handle None values safely
             if exit_score_result:
+                # 🔥 FIX: Safe formatting to prevent TypeError on None values
+                trend_val = exit_pattern.exit_score_trend if exit_pattern.exit_score_trend is not None else 0.0
+                struct_val = exit_pattern.exit_score_structure if exit_pattern.exit_score_structure is not None else 0.0
+                final_val = exit_pattern.exit_score_final if exit_pattern.exit_score_final is not None else 0.0
                 logger.info(f"🧠 SMART EXIT AI: Saved exit pattern with 29 learning columns (exit_type={exit_type}, ROI={roi_at_exit:.1f}%)")
-                logger.info(f"📊 Exit Scores: trend={exit_pattern.exit_score_trend:.3f}, structure={exit_pattern.exit_score_structure:.3f}, final={exit_pattern.exit_score_final:.3f}")
+                logger.info(f"📊 Exit Scores: trend={trend_val:.3f}, structure={struct_val:.3f}, final={final_val:.3f}")
                 logger.info(f"🎯 Action: {exit_pattern.action_recommendation}, HOLD boost={exit_pattern.hold_boost_applied}, at_support_uptrend={exit_pattern.is_at_support_in_uptrend}")
             else:
                 logger.info(f"✅ Saved exit pattern to database: {pattern_signal} (exit_type={exit_type}, ROI={roi_at_exit:.1f}%)")
             
+            logger.error(f"🔥 [PATTERN-TRACE-7] RETURNING TRUE from save_exit_pattern_to_database")
             return True
             
         except Exception as e:
