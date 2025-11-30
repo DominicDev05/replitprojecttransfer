@@ -1,0 +1,101 @@
+2025-12-01 04:58:28.16
+8db69281
+User
+2025-11-30 20:58:28,164 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+
+2025-12-01 04:58:36.73
+8db69281
+User
+2025-11-30 20:58:36,730 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 04:59:33.80
+8db69281
+User
+2025-11-30 20:59:33,800 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "created_at" of relation "exit_chart_patterns" does not exist
+2025-12-01 04:59:39.22
+8db69281
+User
+2025-11-30 20:59:39,226 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "created_at" of relation "exit_chart_patterns" does not exist
+2025-12-01 04:59:44.66
+8db69281
+User
+2025-11-30 20:59:44,666 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "created_at" of relation "exit_chart_patterns" does not exist
+2025-12-01 05:00:43.75
+8db69281
+User
+2025-11-30 21:00:43,751 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "created_at" of relation "exit_chart_patterns" does not exist
+2025-12-01 05:00:49.51
+8db69281
+User
+2025-11-30 21:00:49,517 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "created_at" of relation "exit_chart_patterns" does not exist
+2025-12-01 05:00:54.89
+8db69281
+User
+2025-11-30 21:00:54,892 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "created_at" of relation "exit_chart_patterns" does not exist
+2025-12-01 05:13:25.10
+21f8685f
+User
+2025-11-30 21:13:25,102 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: FLIP IT, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 05:13:30.43
+21f8685f
+User
+2025-11-30 21:13:30,434 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: FLIP IT, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 05:13:35.62
+21f8685f
+User
+2025-11-30 21:13:35,624 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: FLIP IT, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 06:12:48.82
+968bfd8b
+User
+2025-11-30 22:12:48,827 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: PayLink403, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 06:12:54.20
+968bfd8b
+User
+2025-11-30 22:12:54,208 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: PayLink403, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 06:12:59.56
+968bfd8b
+User
+2025-11-30 22:12:59,564 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: PayLink403, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 06:16:23.44
+968bfd8b
+User
+2025-11-30 22:16:23,445 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Pupsey Healthy Card, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 06:16:28.97
+968bfd8b
+User
+2025-11-30 22:16:28,975 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Pupsey Healthy Card, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 06:16:34.14
+968bfd8b
+User
+2025-11-30 22:16:34,139 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Pupsey Healthy Card, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 06:22:13.00
+968bfd8b
+User
+2025-11-30 22:22:13,001 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Pikachu, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 06:22:21.35
+968bfd8b
+User
+2025-11-30 22:22:21,354 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Pikachu, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 06:23:18.94
+968bfd8b
+User
+2025-11-30 22:23:18,946 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Pikachu, Type: TP_partial, ROI: 38.6%
+2025-12-01 06:23:22.91
+968bfd8b
+User
+2025-11-30 22:23:22,916 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Pikachu, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 06:23:31.47
+968bfd8b
+User
+2025-11-30 22:23:31,478 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Pikachu, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 06:48:23.99
+aa623f59
+User
+2025-11-30 22:48:23,995 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Jigglypuff Kingdom, Type: SELL, ROI: -20.4%
+2025-12-01 06:48:28.10
+aa623f59
+User
+2025-11-30 22:48:28,108 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Jigglypuff Kingdom, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-12-01 06:48:36.85
+aa623f59
+User
+2025-11-30 22:48:36,853 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Jigglypuff Kingdom, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
