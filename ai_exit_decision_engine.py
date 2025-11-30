@@ -3385,9 +3385,10 @@ class AIExitDecisionEngine:
             
             logger.error(f"🔥 [PATTERN-TRACE-4] ExitChartPatterns object created, about to add to session")
             db_session.add(exit_pattern)
-            logger.error(f"🔥 [PATTERN-TRACE-5] Added to session, about to flush")
-            db_session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
-            logger.error(f"🔥 [PATTERN-TRACE-6] Flush completed successfully")
+            logger.error(f"🔥 [PATTERN-TRACE-5] Added to session (no flush - caller will commit)")
+            # 🔥 FIX Nov 30: REMOVED flush() - it was BLOCKING because unified_sender already has
+            # pending ExitSignal in session. Let caller's commit() handle both inserts together.
+            logger.error(f"🔥 [PATTERN-TRACE-6] Pattern added to transaction, returning True")
             
             # Log Smart Exit AI data save - FIX: Handle None values safely
             if exit_score_result:

@@ -59,23 +59,22 @@ The ChartAnalyzer calculates explicit support/resistance levels using swing lows
 
 ## Recent Critical Fixes
 
-### Nov 30, 2025 (Fix #6 - DEPLOYED): Circular Import Deadlock in save_exit_pattern_to_database
-**Issue**: SELL signals hang at `save_exit_pattern_to_database()` - logs show PATTERN-TRACE-1 but never PATTERN-TRACE-2.
-**Root Cause**: CIRCULAR IMPORT DEADLOCK caused by:
-1. `from models import ExitChartPatterns` called INSIDE the function at runtime
-2. TWO DUPLICATE implementations: ai_exit_decision_engine.py AND super_ai_engine.py
-3. token_monitoring_manager.py was calling super_ai.save_exit_pattern_to_database() while unified_sender.py called ai_exit_engine.save_exit_pattern_to_database()
+### Nov 30, 2025 (Fix #6 - DEPLOYED): Circular Import Deadlock + Nested Flush Blocking
+**Issue**: SELL signals hang at `save_exit_pattern_to_database()`:
+- Phase 1: Logs showed PATTERN-TRACE-1 but never PATTERN-TRACE-2 (import deadlock)
+- Phase 2: After import fix, logs showed TRACE-1 through TRACE-5, but never TRACE-6 (flush blocking)
+**Root Cause (TWO ISSUES)**:
+1. CIRCULAR IMPORT: `from models import ExitChartPatterns` called at runtime inside function
+2. NESTED FLUSH BLOCKING: `db_session.flush()` blocked because caller (unified_sender) already had pending ExitSignal in session
 **Evidence**: 
-- PATTERN-TRACE-1 appears, but NO PATTERN-TRACE-2 (import hangs)
-- Stack traces show BOTH `super_ai_engine.py line 839` AND `ai_exit_decision_engine.py line 3378`
-- Emergency Failsafe SELLs (no pattern_analysis) work because they skip the import
+- Emergency Failsafe SELLs (no pattern_analysis) → SAVED ✅
+- AI Full Exit SELLs (with pattern_analysis) → HUNG at flush → NOT SAVED ❌
 **Fix**:
-1. Pre-import `ExitChartPatterns` at module load time in ai_exit_decision_engine.py (lines 31-39)
-2. Remove runtime import that caused deadlock
-3. Consolidate token_monitoring_manager.py to use ai_exit_engine instead of super_ai (lines 1945-1972)
-4. All pattern saves now go through ONE implementation
-**Files Modified**: `ai_exit_decision_engine.py` (lines 31-39, 3263-3274), `token_monitoring_manager.py` (lines 1945-1972)
-**Verification**: After next SELL signal, search for `[PATTERN-TRACE-1]` through `[PATTERN-TRACE-7]` - ALL should appear. Then: `SELECT exit_type, COUNT(*) FROM exit_signals GROUP BY exit_type;`
+1. Pre-import `ExitChartPatterns` at module load time (lines 31-39)
+2. Consolidate token_monitoring_manager.py to use ai_exit_engine (lines 1945-1972)
+3. REMOVED db_session.flush() from save_exit_pattern_to_database - let caller's commit() handle both inserts
+**Files Modified**: `ai_exit_decision_engine.py` (lines 31-39, 3263-3274, 3389-3394), `token_monitoring_manager.py` (lines 1945-1972)
+**Verification**: After next AI Full Exit SELL signal, search for `[PATTERN-TRACE-1]` through `[PATTERN-TRACE-7]` - ALL should appear. Then: `SELECT exit_type, COUNT(*) FROM exit_signals GROUP BY exit_type;`
 
 ### Nov 29, 2025 (Fix #5): StatementError Not Being Caught by Retry Wrapper
 **Issue**: SELL signals showed `send_full_exit CALLED` and `About to call _record_exit_to_database` in logs, but then threw SQLAlchemy f405 StatementError that was NOT caught or retried. TAKE_PROFIT worked but SELL failed silently.
