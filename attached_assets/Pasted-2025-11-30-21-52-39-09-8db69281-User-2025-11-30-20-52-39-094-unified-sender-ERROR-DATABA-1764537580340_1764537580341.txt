@@ -1,0 +1,53 @@
+2025-11-30 21:52:39.09
+8db69281
+User
+2025-11-30 20:52:39,094 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Crypto Cuck, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+
+2025-11-30 21:52:44.31
+8db69281
+User
+2025-11-30 20:52:44,313 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Crypto Cuck, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-11-30 21:58:28.16
+8db69281
+User
+2025-11-30 20:58:28,164 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-11-30 21:58:36.73
+8db69281
+User
+2025-11-30 20:58:36,730 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-11-30 21:59:33.80
+8db69281
+User
+2025-11-30 20:59:33,800 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "created_at" of relation "exit_chart_patterns" does not exist
+2025-11-30 21:59:39.22
+8db69281
+User
+2025-11-30 20:59:39,226 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "created_at" of relation "exit_chart_patterns" does not exist
+2025-11-30 21:59:44.66
+8db69281
+User
+2025-11-30 20:59:44,666 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "created_at" of relation "exit_chart_patterns" does not exist
+2025-11-30 22:00:43.75
+8db69281
+User
+2025-11-30 21:00:43,751 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "created_at" of relation "exit_chart_patterns" does not exist
+2025-11-30 22:00:49.51
+8db69281
+User
+2025-11-30 21:00:49,517 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "created_at" of relation "exit_chart_patterns" does not exist
+2025-11-30 22:00:54.89
+8db69281
+User
+2025-11-30 21:00:54,892 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tokabu, Error: (psycopg2.errors.UndefinedColumn) column "created_at" of relation "exit_chart_patterns" does not exist
+2025-11-30 22:13:25.10
+21f8685f
+User
+2025-11-30 21:13:25,102 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: FLIP IT, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-11-30 22:13:30.43
+21f8685f
+User
+2025-11-30 21:13:30,434 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: FLIP IT, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-11-30 22:13:35.62
+21f8685f
+User
+2025-11-30 21:13:35,624 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: FLIP IT, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist

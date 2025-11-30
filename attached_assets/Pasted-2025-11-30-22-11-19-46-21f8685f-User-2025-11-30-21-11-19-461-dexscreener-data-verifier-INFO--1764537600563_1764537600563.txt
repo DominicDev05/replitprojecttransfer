@@ -1,0 +1,77 @@
+2025-11-30 22:11:19.46
+21f8685f
+User
+2025-11-30 21:11:19,461 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for FLIP IT: MC=$94,396, Liquidity=$30,544 (Ratio: 3.1x)
+
+2025-11-30 22:11:35.56
+21f8685f
+User
+2025-11-30 21:11:35,565 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for FLIP IT: MC=$97,040, Liquidity=$30,969 (Ratio: 3.1x)
+2025-11-30 22:11:51.62
+21f8685f
+User
+2025-11-30 21:11:51,619 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for FLIP IT: MC=$97,040, Liquidity=$30,969 (Ratio: 3.1x)
+2025-11-30 22:12:07.76
+21f8685f
+User
+2025-11-30 21:12:07,759 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for FLIP IT: MC=$107,734, Liquidity=$32,634 (Ratio: 3.3x)
+2025-11-30 22:12:09.94
+21f8685f
+User
+2025-11-30 21:12:09,941 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] FLIP IT → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.50
+2025-11-30 22:12:25.46
+21f8685f
+User
+2025-11-30 21:12:25,461 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for FLIP IT: MC=$107,734, Liquidity=$32,634 (Ratio: 3.3x)
+2025-11-30 22:12:42.79
+21f8685f
+User
+2025-11-30 21:12:42,797 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for FLIP IT: MC=$106,302, Liquidity=$32,419 (Ratio: 3.3x)
+2025-11-30 22:13:18.57
+21f8685f
+User
+2025-11-30 21:13:18,572 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for FLIP IT: MC=$96,074, Liquidity=$30,818 (Ratio: 3.1x)
+2025-11-30 22:13:24.98
+21f8685f
+User
+2025-11-30 21:13:24,982 - unified_sender - ERROR - 🔥 [TRACE-3] ABOUT TO SAVE PATTERN for FLIP IT (has pattern_analysis)
+2025-11-30 22:13:24.98
+21f8685f
+User
+2025-11-30 21:13:24,984 - unified_sender - ERROR - 🔥 [TRACE-6] ABOUT TO COMMIT for FLIP IT
+2025-11-30 22:13:25.10
+21f8685f
+User
+2025-11-30 21:13:25,102 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: FLIP IT, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-11-30 22:13:30.31
+21f8685f
+User
+2025-11-30 21:13:30,311 - unified_sender - ERROR - 🔥 [TRACE-3] ABOUT TO SAVE PATTERN for FLIP IT (has pattern_analysis)
+2025-11-30 22:13:30.31
+21f8685f
+User
+2025-11-30 21:13:30,313 - unified_sender - ERROR - 🔥 [TRACE-6] ABOUT TO COMMIT for FLIP IT
+2025-11-30 22:13:30.43
+21f8685f
+User
+2025-11-30 21:13:30,434 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: FLIP IT, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-11-30 22:13:35.00
+21f8685f
+User
+2025-11-30 21:13:35,009 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 5/5 for exit_signal_write_FLIP IT
+2025-11-30 22:13:35.01
+21f8685f
+User
+2025-11-30 21:13:35,010 - unified_sender - ERROR - 🔥 [TRACE-1] ABOUT TO FLUSH ExitSignal for FLIP IT
+2025-11-30 22:13:35.50
+21f8685f
+User
+2025-11-30 21:13:35,502 - unified_sender - ERROR - 🔥 [TRACE-3] ABOUT TO SAVE PATTERN for FLIP IT (has pattern_analysis)
+2025-11-30 22:13:35.50
+21f8685f
+User
+2025-11-30 21:13:35,503 - unified_sender - ERROR - 🔥 [TRACE-6] ABOUT TO COMMIT for FLIP IT
+2025-11-30 22:13:35.62
+21f8685f
+User
+2025-11-30 21:13:35,624 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: FLIP IT, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
