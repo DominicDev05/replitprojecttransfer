@@ -1,0 +1,92 @@
+2025-11-30 21:52:33.02
+8db69281
+User
+2025-11-30 20:52:33,028 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-2] Checking ExitChartPatterns availability...
+2025-11-30 21:52:33.02
+8db69281
+User
+2025-11-30 20:52:33,029 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-3] ExitChartPatterns is available, proceeding...
+2025-11-30 21:52:33.02
+8db69281
+User
+2025-11-30 20:52:33,028 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-1] ENTERED save_exit_pattern_to_database for signal 148
+2025-11-30 21:52:33.03
+8db69281
+User
+2025-11-30 20:52:33,030 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-5] Added to session (no flush - caller will commit)
+2025-11-30 21:52:33.03
+8db69281
+User
+2025-11-30 20:52:33,030 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-6] Pattern added to transaction, returning True
+2025-11-30 21:52:33.03
+8db69281
+User
+2025-11-30 20:52:33,030 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-4] ExitChartPatterns object created, about to add to session
+2025-11-30 21:52:33.03
+8db69281
+User
+2025-11-30 20:52:33,031 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-7] RETURNING TRUE from save_exit_pattern_to_database
+2025-11-30 21:52:38.93
+8db69281
+User
+2025-11-30 20:52:38,935 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-2] Checking ExitChartPatterns availability...
+2025-11-30 21:52:38.93
+8db69281
+User
+2025-11-30 20:52:38,935 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-1] ENTERED save_exit_pattern_to_database for signal 150
+2025-11-30 21:52:38.93
+8db69281
+User
+2025-11-30 20:52:38,935 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-3.5] About to create ExitChartPatterns object (pattern_signal=bearish)
+2025-11-30 21:52:38.93
+8db69281
+User
+2025-11-30 20:52:38,935 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-3] ExitChartPatterns is available, proceeding...
+2025-11-30 21:52:38.93
+8db69281
+User
+2025-11-30 20:52:38,936 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-5] Added to session (no flush - caller will commit)
+2025-11-30 21:52:38.93
+8db69281
+User
+2025-11-30 20:52:38,936 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-6] Pattern added to transaction, returning True
+2025-11-30 21:52:38.93
+8db69281
+User
+2025-11-30 20:52:38,936 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-4] ExitChartPatterns object created, about to add to session
+2025-11-30 21:52:38.93
+8db69281
+User
+2025-11-30 20:52:38,937 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-7] RETURNING TRUE from save_exit_pattern_to_database
+2025-11-30 21:52:44.18
+8db69281
+User
+2025-11-30 20:52:44,186 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-3] ExitChartPatterns is available, proceeding...
+2025-11-30 21:52:44.18
+8db69281
+User
+2025-11-30 20:52:44,186 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-1] ENTERED save_exit_pattern_to_database for signal 151
+2025-11-30 21:52:44.18
+8db69281
+User
+2025-11-30 20:52:44,187 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-3.5] About to create ExitChartPatterns object (pattern_signal=bearish)
+2025-11-30 21:52:44.18
+8db69281
+User
+2025-11-30 20:52:44,186 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-2] Checking ExitChartPatterns availability...
+2025-11-30 21:52:44.18
+8db69281
+User
+2025-11-30 20:52:44,188 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-6] Pattern added to transaction, returning True
+2025-11-30 21:52:44.18
+8db69281
+User
+2025-11-30 20:52:44,188 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-5] Added to session (no flush - caller will commit)
+2025-11-30 21:52:44.18
+8db69281
+User
+2025-11-30 20:52:44,187 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-4] ExitChartPatterns object created, about to add to session
+2025-11-30 21:52:44.18
+8db69281
+User
+2025-11-30 20:52:44,188 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-7] RETURNING TRUE from save_exit_pattern_to_database
