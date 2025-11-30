@@ -1,0 +1,89 @@
+2025-11-30 01:35:49.83
+e8447cc7
+User
+2025-11-30 00:35:49,833 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: pog cult, Type: TP_partial, ROI: 33.9%
+
+2025-11-30 01:37:04.71
+e8447cc7
+User
+2025-11-30 00:37:04,716 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Pumpfun The Anime, Type: SELL, ROI: -71.5%
+2025-11-30 01:37:05.15
+e8447cc7
+User
+2025-11-30 00:37:05,149 - unified_sender - INFO - ✅ [DATABASE EXIT WRITE SUCCESS] Pumpfun The Anime (SELL, LOSS) - Record ID: 70
+2025-11-30 02:36:44.31
+e8447cc7
+User
+2025-11-30 01:36:44,310 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Twitter/X Coin, Type: TP_partial, ROI: 26.6%
+2025-11-30 04:08:50.37
+e8447cc7
+User
+2025-11-30 03:08:50,370 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Bird Game Studios, Type: SELL, ROI: -51.0%
+2025-11-30 06:08:50.23
+e8447cc7
+User
+2025-11-30 05:08:50,238 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: MOUSE UTOPIA, Type: TP_partial, ROI: 62.1%
+2025-11-30 06:41:49.60
+e8447cc7
+User
+2025-11-30 05:41:49,600 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: LazyCoin, Type: SELL, ROI: -18.6%
+2025-11-30 08:45:30.30
+e8447cc7
+User
+2025-11-30 07:45:30,302 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: a slightly reused meme, Type: TP_partial, ROI: 29.6%
+2025-11-30 09:20:29.99
+e8447cc7
+User
+2025-11-30 08:20:29,992 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: comedian, Type: SELL, ROI: -13.4%
+2025-11-30 10:06:04.36
+e8447cc7
+User
+2025-11-30 09:06:04,360 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Be Honest, Type: SELL, ROI: -41.5%
+2025-11-30 12:30:09.54
+e8447cc7
+User
+2025-11-30 11:30:09,543 - unified_sender - INFO - ✅ [DATABASE EXIT WRITE SUCCESS] Wojak Coin (SELL, LOSS) - Record ID: 115
+2025-11-30 14:25:46.45
+e8447cc7
+User
+2025-11-30 13:25:46,458 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: spirit coin, Type: SELL, ROI: -9.7%
+2025-11-30 15:02:06.31
+e8447cc7
+User
+2025-11-30 14:02:06,311 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Energy Coin, Type: TP_partial, ROI: 12.4%
+2025-11-30 19:16:50.76
+1cf26860
+User
+2025-11-30 18:16:50,763 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Wojakemon, Type: TP_partial, ROI: 8.0%
+2025-11-30 19:26:44.09
+1cf26860
+User
+2025-11-30 18:26:44,090 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Energy Coin, Type: TP_partial, ROI: 0.1%
+2025-11-30 19:36:04.48
+1cf26860
+User
+2025-11-30 18:36:04,487 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: BRAIN 🧠 by Polysol, Type: SELL, ROI: -7.2%
+2025-11-30 20:15:08.44
+e2a94a30
+User
+2025-11-30 19:15:08,440 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Pumpill, Type: SELL, ROI: -64.0%
+2025-11-30 20:15:08.96
+e2a94a30
+User
+2025-11-30 19:15:08,959 - unified_sender - INFO - ✅ [DATABASE EXIT WRITE SUCCESS] Pumpill (SELL, LOSS) - Record ID: 144
+2025-11-30 20:53:08.73
+e2a94a30
+User
+2025-11-30 19:53:08,733 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Gengar, Type: SELL, ROI: -15.6%
+2025-11-30 21:52:33.18
+8db69281
+User
+2025-11-30 20:52:33,189 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Crypto Cuck, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-11-30 21:52:39.09
+8db69281
+User
+2025-11-30 20:52:39,094 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Crypto Cuck, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
+2025-11-30 21:52:44.31
+8db69281
+User
+2025-11-30 20:52:44,313 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Crypto Cuck, Error: (psycopg2.errors.UndefinedColumn) column "primary_pattern" of relation "exit_chart_patterns" does not exist
