@@ -397,6 +397,7 @@ class HolderConcentrationAnalyzer:
     Checks:
     - Top holder percentage (max 30%)
     - Top 5 holders combined (max 55%)
+    - 🆕 Wallet cluster detection (linked wallets controlled by same entity)
     - Prevents insider dump scenarios
     """
     
@@ -411,6 +412,10 @@ class HolderConcentrationAnalyzer:
         # is being counted as top holder (should be excluded from concentration analysis)
         self.max_top_holder_pct = 0.40  # 40% (was 30%)
         self.max_top5_combined_pct = 0.65  # 65% (was 55%)
+        
+        # 🆕 Wallet cluster detection thresholds
+        self.cluster_min_wallets = 3  # Min wallets sharing same source to flag cluster
+        self.cluster_max_allowed_pct = 0.50  # Block if clustered wallets hold >50%
         
     def _get_from_cache(self, token_address: str) -> Optional[SecurityCheckResponse]:
         """Get cached holder data"""
@@ -617,19 +622,296 @@ class HolderConcentrationAnalyzer:
             self._add_to_cache(token_address, result)
             return result
         
-        # ✅ HOLDER DISTRIBUTION PASSED
-        logger.info(f"✅ Holders: {token_address[:8]} PASSED via Helius (top1: {top_holder_pct:.1%}, top5: {top5_combined:.1%})")
+        # ✅ HOLDER DISTRIBUTION PASSED - now check for wallet clusters
+        logger.info(f"✅ Holders: {token_address[:8]} passed distribution check, running cluster detection...")
+        
+        # 🆕 Run wallet cluster detection
+        cluster_result = await self._detect_wallet_clusters(token_address, largest_accounts, total_supply)
+        if cluster_result.result == CheckResult.BLOCK:
+            self._add_to_cache(token_address, cluster_result)
+            return cluster_result
+        
+        # ✅ ALL HOLDER CHECKS PASSED
+        logger.info(f"✅ Holders: {token_address[:8]} PASSED all holder checks (distribution + clusters)")
         result = SecurityCheckResponse(
             result=CheckResult.PASS,
             reason="holder_distribution_healthy_helius",
             details={
                 'top_holder_pct': top_holder_pct,
                 'top5_combined_pct': top5_combined,
-                'account_count': len(largest_accounts)
+                'account_count': len(largest_accounts),
+                'cluster_check': cluster_result.details
             }
         )
         self._add_to_cache(token_address, result)
         return result
+    
+    async def _detect_wallet_clusters(self, token_address: str, largest_accounts: List[Dict], total_supply: float) -> SecurityCheckResponse:
+        """
+        🆕 Dec 2025: Detect wallet clusters (multiple wallets controlled by same entity)
+        
+        Algorithm:
+        1. Get top 15 holder wallet addresses (resolve token accounts to owners)
+        2. For each wallet, trace recent transactions to find token sources
+        3. Group wallets by their funding source
+        4. If 3+ wallets share same source AND hold significant % → BLOCK
+        
+        This catches "Bubblemaps-style" coordinated wallet attacks.
+        """
+        try:
+            logger.info(f"🔍 Cluster Detection: Analyzing top holders for {token_address[:8]}...")
+            
+            # Get wallet OWNER addresses from token accounts (largest_accounts gives token accounts, not owners)
+            holder_addresses = []
+            holder_amounts = {}  # Aggregated by owner (owner may have multiple token accounts)
+            
+            for account in largest_accounts[:15]:
+                token_account_address = account.get('address', '')
+                amount = float(account.get('amount', 0))
+                
+                if not token_account_address or len(token_account_address) < 20:
+                    continue
+                
+                # Resolve token account to get owner wallet address
+                owner_address = await self._get_token_account_owner(token_account_address)
+                
+                if owner_address and len(owner_address) > 20:
+                    # Aggregate amounts per owner (same owner may have multiple token accounts)
+                    if owner_address not in holder_addresses:
+                        holder_addresses.append(owner_address)
+                    holder_amounts[owner_address] = holder_amounts.get(owner_address, 0) + amount
+            
+            if len(holder_addresses) < 3:
+                logger.debug(f"🔍 Cluster Detection: Not enough holders to analyze ({len(holder_addresses)})")
+                return SecurityCheckResponse(
+                    result=CheckResult.PASS,
+                    reason="insufficient_holders_for_cluster_analysis",
+                    details={'holder_count': len(holder_addresses)}
+                )
+            
+            # Trace funding sources for ALL resolved holders (up to 15)
+            funding_sources = {}  # wallet -> source wallet
+            
+            logger.info(f"🔍 Cluster Detection: Tracing {len(holder_addresses)} holder funding sources...")
+            for wallet in holder_addresses:  # Trace all resolved holders, not just 10
+                source = await self._trace_token_source(token_address, wallet)
+                if source:
+                    funding_sources[wallet] = source
+            
+            if not funding_sources:
+                logger.debug(f"🔍 Cluster Detection: Could not trace funding sources")
+                return SecurityCheckResponse(
+                    result=CheckResult.PASS,
+                    reason="no_funding_sources_traced",
+                    details={'traced_count': 0}
+                )
+            
+            # Group wallets by their funding source
+            source_clusters = {}  # source -> list of wallets funded by it
+            for wallet, source in funding_sources.items():
+                if source not in source_clusters:
+                    source_clusters[source] = []
+                source_clusters[source].append(wallet)
+            
+            # Check for suspicious clusters
+            for source, wallets in source_clusters.items():
+                if len(wallets) >= self.cluster_min_wallets:
+                    # Calculate total % held by this cluster
+                    cluster_amount = sum(holder_amounts.get(w, 0) for w in wallets)
+                    cluster_pct = cluster_amount / total_supply if total_supply > 0 else 0
+                    
+                    logger.warning(f"🔍 Cluster Detection: Found cluster of {len(wallets)} wallets from source {source[:8]}... holding {cluster_pct:.1%}")
+                    
+                    if cluster_pct >= self.cluster_max_allowed_pct:
+                        logger.error(f"🚨 WALLET CLUSTER DETECTED: {token_address[:8]} - {len(wallets)} wallets from same source control {cluster_pct:.1%}")
+                        logger.error(f"🚨 Source wallet: {source}")
+                        logger.error(f"🚨 Clustered wallets: {wallets}")
+                        
+                        # 🆕 Production logging for verification
+                        try:
+                            from production_logger import prod_log
+                            prod_log.security_check(
+                                token_address=token_address,
+                                token_name=f"Cluster_{token_address[:8]}",
+                                security_score=0,
+                                flags=['wallet_cluster_detected'],
+                                passed=False,
+                                rejection_reason=f"Wallet cluster: {len(wallets)} wallets from same source control {cluster_pct:.1%}",
+                                metrics={
+                                    'cluster_size': len(wallets),
+                                    'cluster_percentage': cluster_pct,
+                                    'source_wallet': source[:16] + '...' if source else 'unknown'
+                                }
+                            )
+                        except Exception as log_error:
+                            logger.warning(f"Failed to log cluster rejection: {log_error}")
+                        
+                        return SecurityCheckResponse(
+                            result=CheckResult.BLOCK,
+                            reason="wallet_cluster_detected",
+                            details={
+                                'cluster_size': len(wallets),
+                                'cluster_percentage': cluster_pct,
+                                'source_wallet': source,
+                                'clustered_wallets': wallets,
+                                'risk': 'Multiple wallets controlled by same entity - likely coordinated dump'
+                            }
+                        )
+            
+            # Check if ANY cluster has 3+ wallets (even with lower %)
+            suspicious_clusters = [(src, wlts) for src, wlts in source_clusters.items() if len(wlts) >= 3]
+            if suspicious_clusters:
+                for source, wallets in suspicious_clusters:
+                    cluster_amount = sum(holder_amounts.get(w, 0) for w in wallets)
+                    cluster_pct = cluster_amount / total_supply if total_supply > 0 else 0
+                    logger.warning(f"⚠️ Suspicious cluster: {len(wallets)} wallets from {source[:8]}... hold {cluster_pct:.1%} (below {self.cluster_max_allowed_pct:.0%} threshold)")
+            
+            logger.info(f"✅ Cluster Detection: {token_address[:8]} PASSED (no dangerous clusters found)")
+            return SecurityCheckResponse(
+                result=CheckResult.PASS,
+                reason="no_dangerous_clusters",
+                details={
+                    'clusters_found': len([c for c in source_clusters.values() if len(c) >= 2]),
+                    'largest_cluster': max(len(c) for c in source_clusters.values()) if source_clusters else 0,
+                    'traced_wallets': len(funding_sources)
+                }
+            )
+            
+        except Exception as e:
+            logger.error(f"❌ Cluster detection error for {token_address[:8]}: {e}")
+            # Don't block on cluster detection errors - let other checks handle security
+            return SecurityCheckResponse(
+                result=CheckResult.PASS,
+                reason=f"cluster_detection_error_{type(e).__name__}",
+                details={'error': str(e)}
+            )
+    
+    async def _get_token_account_owner(self, token_account_address: str) -> Optional[str]:
+        """
+        Resolve a token account address to its owner wallet address.
+        
+        Token accounts are SPL token holding accounts that belong to a wallet.
+        This method looks up the owner of the token account.
+        """
+        try:
+            payload = {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "getAccountInfo",
+                "params": [
+                    token_account_address,
+                    {"encoding": "jsonParsed"}
+                ]
+            }
+            
+            response = requests.post(self.rpc_url, json=payload, timeout=3)
+            
+            if response.status_code != 200:
+                return None
+            
+            data = response.json()
+            result = data.get('result', {})
+            
+            if not result or not result.get('value'):
+                return None
+            
+            # Parse the token account data to get owner
+            account_data = result['value'].get('data', {})
+            if isinstance(account_data, dict):
+                parsed = account_data.get('parsed', {})
+                info = parsed.get('info', {})
+                owner = info.get('owner')
+                return owner
+            
+            return None
+            
+        except Exception as e:
+            logger.debug(f"Error getting token account owner for {token_account_address[:8]}: {e}")
+            return None
+    
+    async def _trace_token_source(self, token_address: str, wallet_address: str) -> Optional[str]:
+        """
+        Trace where a wallet received their tokens from (1 hop back)
+        
+        Uses Helius getSignaturesForAddress + getTransaction to find
+        the source of the token transfer.
+        
+        Returns: Source wallet address, or None if can't trace
+        """
+        try:
+            # Get recent signatures for this wallet
+            payload = {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "getSignaturesForAddress",
+                "params": [
+                    wallet_address,
+                    {"limit": 10}  # Last 10 transactions
+                ]
+            }
+            
+            response = requests.post(self.rpc_url, json=payload, timeout=3)
+            
+            if response.status_code != 200:
+                return None
+            
+            data = response.json()
+            signatures = data.get('result', [])
+            
+            if not signatures:
+                return None
+            
+            # Check each transaction to find token transfers for our specific token
+            for sig_info in signatures[:5]:  # Check up to 5 recent transactions
+                signature = sig_info.get('signature', '')
+                if not signature:
+                    continue
+                
+                # Get transaction details
+                tx_payload = {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "getTransaction",
+                    "params": [
+                        signature,
+                        {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}
+                    ]
+                }
+                
+                tx_response = requests.post(self.rpc_url, json=tx_payload, timeout=3)
+                
+                if tx_response.status_code != 200:
+                    continue
+                
+                tx_data = tx_response.json()
+                tx_result = tx_data.get('result', {})
+                
+                if not tx_result:
+                    continue
+                
+                # Parse transaction to find token transfers
+                meta = tx_result.get('meta', {})
+                pre_token_balances = meta.get('preTokenBalances', [])
+                post_token_balances = meta.get('postTokenBalances', [])
+                
+                # Look for this token in the transaction
+                for post_bal in post_token_balances:
+                    if post_bal.get('mint') == token_address:
+                        owner = post_bal.get('owner', '')
+                        if owner == wallet_address:
+                            # Found a transaction involving this wallet and our token
+                            # Now find who sent it (pre-balance owner with decreasing balance)
+                            for pre_bal in pre_token_balances:
+                                if pre_bal.get('mint') == token_address:
+                                    sender = pre_bal.get('owner', '')
+                                    if sender and sender != wallet_address:
+                                        return sender
+            
+            return None
+            
+        except Exception as e:
+            logger.debug(f"Error tracing token source for {wallet_address[:8]}: {e}")
+            return None
 
 
 class PumpFunSecurityGate:
@@ -661,7 +943,8 @@ class PumpFunSecurityGate:
         
         logger.info("🛡️ Pump.fun Security Gate initialized")
         logger.info(f"   Fail-closed mode: {fail_closed}")
-        logger.info(f"   Thresholds: Top holder ≤40%, Top 5 ≤65% (investigating bonding curve exclusion)")
+        logger.info(f"   Thresholds: Top holder ≤40%, Top 5 ≤65%")
+        logger.info(f"   🆕 Wallet Cluster Detection: Block if 3+ wallets from same source hold >50%")
     
     async def verify_token(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None) -> Tuple[bool, Dict[str, Any]]:
         """

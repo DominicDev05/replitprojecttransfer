@@ -24,6 +24,8 @@ Built on a Flask web application with an event-driven, queue-based architecture.
 ### Security & Risk Management
 A 3-layer PumpFunSecurityGate integrates GoPlusAdapter, OnChainAuthorityInspector, and HolderConcentrationAnalyzer for unified security. Features include comprehensive Pump.fun rug protection, red flag filtering, a signal security monitor, post-pump detection, LP lock verification, ATH tracking, an anti-dump system with phased exits and a hard drawdown guard, and real-time rug pull detection with a 3-strike confirmation.
 
+🆕 **Wallet Cluster Detection** (Dec 2025): Detects "Bubblemaps-style" coordinated wallet attacks where one entity controls multiple wallets. Traces top 10 holder funding sources - if 3+ wallets received tokens from the same source AND hold >50% of supply, the token is BLOCKED. Logs: "🚨 WALLET CLUSTER DETECTED"
+
 ### Signal Generation & Exit System
 Signals are generated using a V2 Conviction Scoring system (SNIPER ≥9 points, EARLY_ENTRY ≥7 points), targeting ~10 signals daily. AI confidence tiers are BUY (≥65% confidence, ≥9 conviction), LEARNING (50-64% confidence), and Rejected (<50% confidence). ML predictions provide 3.5x - 8.0x multiplier predictions, supported by a 4-tier take-profit system. An Intelligent AI Exit System employs a 5-stage profit-taking pipeline with a Smart Exit AI and Chart-Aware HOLD Boosts, Near-Entry Protection, dynamic Continuation vs Exhaustion Scoring, passive learning, adaptive check intervals, momentum confirmation, multi-timeframe reversal detection, and market correlation detection. It incorporates an Adaptive Danger Index (evaluating Velocity, Support, Reversal, Liquidity, Volume, Social, and Risk Danger) and a Micro-Exhaustion Detector for precise entry timing.
 
