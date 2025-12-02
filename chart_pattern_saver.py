@@ -60,6 +60,21 @@ def save_entry_chart_pattern(
     """
     try:
         # Create entry chart pattern record
+        # 🔥 FIX (Dec 2, 2025): Generate primary_pattern from candlestick + trend for AI learning
+        candlestick = chart_data.get('candlestick_pattern', '')
+        trend = chart_data.get('trend_direction', '')
+        formation = chart_data.get('chart_formation', '')
+        
+        # Build consolidated primary_pattern string for AI learning
+        pattern_parts = []
+        if candlestick:
+            pattern_parts.append(candlestick)
+        if trend:
+            pattern_parts.append(f"trend_{trend}")
+        if formation:
+            pattern_parts.append(formation)
+        primary_pattern = "_".join(pattern_parts) if pattern_parts else None
+        
         pattern = EntryChartPatterns(
             token_address=token_address,
             token_symbol=token_symbol,
@@ -98,7 +113,19 @@ def save_entry_chart_pattern(
             
             # Entry quality
             entry_quality=chart_data.get('entry_quality'),
-            overextended_signals=chart_data.get('overextended_signals', 0)
+            overextended_signals=chart_data.get('overextended_signals', 0),
+            
+            # 🔥 NEW (Dec 2, 2025): Missing AI learning fields
+            primary_pattern=primary_pattern,
+            ai_confidence=chart_data.get('ai_confidence'),
+            conviction_score=chart_data.get('conviction_score'),
+            entry_confidence=chart_data.get('entry_confidence'),
+            momentum_score=chart_data.get('momentum_score'),
+            volatility=chart_data.get('volatility'),
+            lifecycle_stage=chart_data.get('lifecycle_stage'),
+            peak_distance_pct=chart_data.get('peak_distance_pct'),
+            h1_change=chart_data.get('h1_change'),
+            volume_profile=chart_data.get('volume_profile')
         )
         
         # Add to session and commit to persist data

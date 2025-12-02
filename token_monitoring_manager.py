@@ -329,6 +329,8 @@ def build_enriched_token_data(state: TrackingState) -> dict:
         "social_strength": getattr(state, 'social_strength', 50),
         "conviction_score": getattr(state, 'conviction_score', 8),
         "ai_confidence": getattr(state, 'ai_confidence', 0.0),  # 🔥 FIX Nov 28: Add AI confidence for learning
+        "signal_category": getattr(state, 'signal_category', 'UNKNOWN'),  # 🔥 FIX Dec 2: Add signal_category for AI learning
+        "signal_type": getattr(state, 'signal_type', 'UNKNOWN'),  # 🔥 FIX Dec 2: Add signal_type for consistency
         "max_roi_pct": state.max_roi_pct,  # 🔥 FIX Nov 28: CRITICAL - Track high-water mark for AI learning!
         "max_roi": state.max_roi_pct,  # 🔥 FIX Nov 28: Also add as 'max_roi' for _record_exit_to_database compatibility
         "worst_drawdown_pct": state.worst_drawdown_pct,
@@ -1595,6 +1597,7 @@ class TokenMonitoringManager:
         social_strength: int = 50,
         conviction_score: int = 8,
         signal_type: str = "UNKNOWN",
+        signal_category: str = "UNKNOWN",  # 🔥 Dec 2, 2025: Add signal_category for AI learning
         ai_confidence: float = 0
     ) -> bool:
         """Start monitoring a new token after buy signal"""
@@ -1632,6 +1635,7 @@ class TokenMonitoringManager:
                 social_strength=social_strength,
                 conviction_score=conviction_score,
                 signal_type=signal_type,
+                signal_category=signal_category,  # 🔥 Dec 2, 2025: Pass signal_category for AI learning
                 ai_confidence=ai_confidence,
                 monitoring_session_id=session_id,
                 monitoring_session_start_time=session_start_time

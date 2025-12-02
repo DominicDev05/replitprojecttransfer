@@ -1189,6 +1189,7 @@ async def main():
                                             social_strength=token_data.get('social_score', 50),
                                             conviction_score=conviction_score,
                                             signal_type=signal_type,
+                                            signal_category=signal_category,  # 🔥 Dec 2, 2025: Pass signal_category for AI learning
                                             ai_confidence=final_confidence
                                         )
 

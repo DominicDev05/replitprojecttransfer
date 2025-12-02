@@ -58,6 +58,7 @@ class TrackingState:
     social_strength: int = 50  # 0-100 score
     conviction_score: int = 8  # conviction score used for signal
     signal_type: str = "UNKNOWN"  # SNIPER, EARLY_ENTRY, LEARNING, etc.
+    signal_category: str = "UNKNOWN"  # 🔥 Dec 2, 2025: DATA_COLLECTION, CONVICTION_LEARNING, INSUFFICIENT_DATA_COLLECTION, etc.
     ai_confidence: float = 0  # AI confidence percentage (0-100)
     
     # Monitoring state
