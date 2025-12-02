@@ -468,10 +468,9 @@ class TokenMonitor:
         try:
             from chart_pattern_saver import stop_monitoring_session
             stop_monitoring_session(
-                session_id=self.state.monitoring_session_id,
+                monitoring_session_id=self.state.monitoring_session_id,
                 stop_reason=reason.value,
                 final_roi=self.state.current_roi_pct,
-                max_roi=self.state.max_roi_pct,
                 tp_count=self.state.take_profit_count
             )
             logger.info(f"💾 [MONITORING_SESSION] Session {self.state.monitoring_session_id} stopped in database")
@@ -2164,16 +2163,18 @@ class TokenMonitoringManager:
             state.status = MonitoringStatus.STOPPED
             state.stop_reason = StopReason.SELL_SIGNAL
             
-            # Remove from active monitors IMMEDIATELY
-            # CRITICAL FIX: self.manager doesn't exist - use self.monitors directly
+            # Cancel monitoring task BEFORE removing from monitors
+            # NOTE: monitoring_task is in TokenMonitoringContext, not TokenMonitoringManager
+            if state.address in self.monitors:
+                context = self.monitors.get(state.address)
+                if context and hasattr(context, 'monitoring_task') and context.monitoring_task and not context.monitoring_task.done():
+                    context.monitoring_task.cancel()
+                    logger.info(f"⏹️ Cancelled monitoring task for {state.name}")
+            
+            # Remove from active monitors IMMEDIATELY (after cancelling task)
             if state.address in self.monitors:
                 del self.monitors[state.address]
                 logger.info(f"🗑️ Removed {state.name} from active monitors")
-            
-            # Cancel monitoring task if it exists
-            if self.monitoring_task and not self.monitoring_task.done():
-                self.monitoring_task.cancel()
-                logger.info(f"⏹️ Cancelled monitoring task for {state.name}")
             
             # Save state to disk
             # CRITICAL FIX: self.manager doesn't exist - use self.state_manager directly

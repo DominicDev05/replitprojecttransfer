@@ -1067,7 +1067,7 @@ class AIExitDecisionEngine:
                     historical_recovery_rate=historical_profile.recovery_rate if historical_profile else 0.5,
                     historical_avg_drawdown=historical_profile.average_drawdown if historical_profile else 0,
                     historical_missed_upside=historical_profile.missed_upside_avg if historical_profile else 0,
-                    primary_factors=evidence_data.get('dump_details', {}).get('factors', {}).keys() if evidence_data.get('dump_details') else [],
+                    primary_factors=list(evidence_data.get('dump_details', {}).get('factors', {}).keys()) if evidence_data.get('dump_details') else [],
                     confidence_breakdown={
                         'dump_prediction': evidence_data.get('dump_confidence', 0.5),
                         'historical_match': historical_profile.confidence if historical_profile else 0
