@@ -54,3 +54,20 @@ The ChartAnalyzer calculates explicit support/resistance using swing lows/highs 
 -   **AsyncIO**: Asynchronous processing and queue management.
 -   **Requests Library**: Handles HTTP client operations.
 -   **PostgreSQL**: Database for persistent storage, including `ai_exit_decisions` and `token_monitoring_events` tables.
+
+## Recent Critical Fixes
+
+### Dec 2, 2025 (Fix #8): AI Learning Data Quality - primary_pattern and signal_category NULL
+**Issue**: Two major data quality issues blocking AI learning:
+1. `entry_chart_patterns.primary_pattern` always NULL (164 rows)
+2. `token_performance.signal_category` mostly "UNKNOWN" (74/88 rows)
+**Root Cause (TWO ISSUES)**:
+1. `save_entry_pattern_to_database()` in super_ai_engine.py was NOT saving to `primary_pattern` column or other AI learning fields
+2. signal_category data flow was broken: Super AI sets it → start_bot.py stores it → BUT TrackingState didn't have the field, build_enriched_token_data didn't include it, and start_monitoring_token didn't accept it as parameter
+**Fix**:
+1. super_ai_engine.py: Add primary_pattern generation from candlestick + trend + formation, add 10 missing AI learning fields (ai_confidence, conviction_score, entry_confidence, momentum_score, volatility, lifecycle_stage, peak_distance_pct, h1_change, volume_profile)
+2. token_tracking_state.py: Add signal_category field to TrackingState dataclass
+3. token_monitoring_manager.py: Add signal_category to build_enriched_token_data() and start_monitoring_token() parameter/usage
+4. start_bot.py: Pass signal_category to start_monitoring_token()
+**Files Modified**: `super_ai_engine.py`, `token_tracking_state.py`, `token_monitoring_manager.py`, `start_bot.py`
+**Verification**: After next signal, run: `SELECT id, primary_pattern, ai_confidence FROM entry_chart_patterns ORDER BY id DESC LIMIT 5;` and `SELECT signal_category, COUNT(*) FROM token_performance GROUP BY signal_category;`
