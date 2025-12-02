@@ -746,6 +746,20 @@ class SuperAIEngine:
             # Get primary signal (bullish/bearish/neutral)
             primary_signal = pattern_analysis.get('primary_signal', 'neutral')
             
+            # 🔥 FIX Dec 2, 2025: Build primary_pattern from components for AI learning
+            candlestick = pattern_analysis.get('primary_pattern', '') or pattern_analysis.get('candlestick', '')
+            trend_dir = token_data.get('trend_direction', '')
+            chart_form = pattern_analysis.get('chart_formation', '')
+            
+            pattern_parts = []
+            if candlestick:
+                pattern_parts.append(str(candlestick))
+            if trend_dir:
+                pattern_parts.append(f"trend_{trend_dir}")
+            if chart_form:
+                pattern_parts.append(str(chart_form))
+            primary_pattern_value = "_".join(pattern_parts) if pattern_parts else None
+            
             # Extract pattern data matching database schema
             entry_pattern = EntryChartPatterns(
                 # Token identification
@@ -787,6 +801,18 @@ class SuperAIEngine:
                 # Entry quality
                 entry_quality='GOOD' if primary_signal == 'bullish' else ('POOR' if primary_signal == 'bearish' else 'FAIR'),
                 overextended_signals=token_data.get('overextension_count', 0),
+                
+                # 🔥 FIX Dec 2, 2025: Add missing AI learning fields
+                primary_pattern=primary_pattern_value,
+                ai_confidence=token_data.get('ai_confidence'),
+                conviction_score=token_data.get('conviction_score'),
+                entry_confidence=token_data.get('entry_confidence'),
+                momentum_score=token_data.get('momentum_score') or token_data.get('price_momentum'),
+                volatility=token_data.get('volatility'),
+                lifecycle_stage=token_data.get('lifecycle_stage'),
+                peak_distance_pct=token_data.get('peak_distance_pct'),
+                h1_change=token_data.get('h1_change') or token_data.get('price_change_1h'),
+                volume_profile=token_data.get('volume_profile') or token_data.get('volume_trend'),
                 
                 # Outcome tracking (updated later by exit system)
                 final_roi=None,
