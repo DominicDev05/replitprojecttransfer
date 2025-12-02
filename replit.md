@@ -59,13 +59,24 @@ The ChartAnalyzer calculates explicit support/resistance using swing lows/highs 
 
 ## Recent Critical Fixes
 
+### Dec 2, 2025 (Fix #10): entry_chart_patterns STILL NULL - Wrong Code Location + Missing DB Columns
+**Issue**: Fix #9 was in wrong location - AI learning fields were added AFTER database save instead of BEFORE
+**Root Cause (THREE ISSUES)**:
+1. Fields were added to token_data at line 1013 (AFTER `_record_signal_to_database` at line 908)
+2. Database table `entry_chart_patterns` was missing columns: ai_confidence, conviction_score, entry_confidence, momentum_score, volatility, volume_profile, signal_category
+3. `save_entry_pattern_to_database` wasn't mapping signal_category or token_name
+**Fix**:
+1. start_bot.py: Moved field additions to lines 855-893 (BEFORE database save at line 908)
+2. models.py: Added 7 new columns to EntryChartPatterns model
+3. super_ai_engine.py: Added signal_category and token_name to EntryChartPatterns ORM mapping
+**Database Migration**: `ALTER TABLE entry_chart_patterns ADD COLUMN IF NOT EXISTS ai_confidence FLOAT, ADD COLUMN IF NOT EXISTS conviction_score INTEGER...`
+**Verification**: After next signal, run: `SELECT id, token_name, primary_pattern, ai_confidence, conviction_score, lifecycle_stage, signal_category FROM entry_chart_patterns ORDER BY created_at DESC LIMIT 5;`
+
 ### Dec 2, 2025 (Fix #9): entry_chart_patterns ALL NULL - Missing token_data Fields
 **Issue**: SQL verification showed entry_chart_patterns still had ALL NULL for id 2-6 even after Fix #8
 **Root Cause**: `save_entry_pattern_to_database()` extracts AI learning fields from `token_data`, but those fields were NEVER added to token_data in start_bot.py before passing to unified_sender
-**Fix**: start_bot.py lines 1013-1026: Add all AI learning fields to token_data before send_buy_signal:
-- conviction_score, entry_confidence (from local variables)
-- lifecycle_stage, peak_distance_pct, h1_change, volume_profile, momentum_score, volatility, trend_direction, trend_score (from chart_analysis)
-**Verification**: After next signal, run: `SELECT id, primary_pattern, ai_confidence, conviction_score FROM entry_chart_patterns ORDER BY id DESC LIMIT 5;`
+**Fix**: start_bot.py lines 1013-1026: Add all AI learning fields to token_data before send_buy_signal (SUPERSEDED BY FIX #10)
+**Note**: This fix was in the wrong location and didn't work. See Fix #10 above.
 
 ### Dec 2, 2025 (Fix #8): AI Learning Data Quality - primary_pattern and signal_category NULL
 **Issue**: Two major data quality issues blocking AI learning:
