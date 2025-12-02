@@ -679,6 +679,15 @@ class EntryChartPatterns(db.Model):
     # 🆕 Consolidated pattern field (Nov 29, 2025) - Single field for AI learning
     primary_pattern = db.Column(db.String(100))  # Consolidated pattern from candlestick + trend
     
+    # 🆕 AI Learning fields (Dec 2, 2025) - For conviction model training
+    ai_confidence = db.Column(db.Float)  # AI confidence percentage at entry (0-100)
+    conviction_score = db.Column(db.Integer)  # Conviction score at entry (0-15)
+    entry_confidence = db.Column(db.Float)  # Same as ai_confidence, for compatibility
+    momentum_score = db.Column(db.Float)  # Price momentum at entry
+    volatility = db.Column(db.Float)  # Price volatility at entry
+    volume_profile = db.Column(db.String(50))  # increasing, decreasing, stable
+    signal_category = db.Column(db.String(50))  # SNIPER, HIGH_CONVICTION, EARLY_ENTRY, DATA_COLLECTION
+    
     # Timestamp
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     
