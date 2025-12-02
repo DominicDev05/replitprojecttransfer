@@ -1006,6 +1006,24 @@ async def main():
                                 token_data['super_ai_engine_version'] = super_ai_result.get('ai_engine_version', 'v1.0')
                                 # 🔥 FIX (Nov 22, 2025): Store full super_ai_result for chart pattern saving
                                 token_data['super_ai_result'] = super_ai_result
+                                
+                                # 🔥 FIX (Dec 2, 2025): Add AI learning fields for entry_chart_patterns database
+                                # These fields were missing, causing entry_chart_patterns to have all NULL values
+                                token_data['conviction_score'] = conviction_score
+                                token_data['entry_confidence'] = final_confidence
+                                # Get additional fields from chart_analysis if available and has data
+                                if chart_analysis and chart_analysis.get('analysis_available', False):
+                                    token_data['lifecycle_stage'] = chart_analysis.get('lifecycle_stage')
+                                    token_data['peak_distance_pct'] = chart_analysis.get('peak_distance_pct')
+                                    token_data['h1_change'] = chart_analysis.get('h1_change') or chart_analysis.get('price_change_1h') or chart_analysis.get('change_h1')
+                                    token_data['volume_profile'] = chart_analysis.get('volume_profile') or chart_analysis.get('volume_trend')
+                                    token_data['momentum_score'] = chart_analysis.get('momentum_score') or chart_analysis.get('price_momentum')
+                                    token_data['volatility'] = chart_analysis.get('volatility') or chart_analysis.get('indicators', {}).get('volatility')
+                                    token_data['trend_direction'] = chart_analysis.get('trend_direction')
+                                    token_data['trend_score'] = chart_analysis.get('trend_score')
+                                    logger.info(f"📊 Added chart_analysis fields to token_data: lifecycle={chart_analysis.get('lifecycle_stage')}, trend={chart_analysis.get('trend_direction')}")
+                                else:
+                                    logger.warning(f"⚠️ Chart analysis not available for {token_name} - AI learning fields from chart will be NULL")
 
                                 # Log AI metrics
                                 try:

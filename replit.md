@@ -59,6 +59,14 @@ The ChartAnalyzer calculates explicit support/resistance using swing lows/highs 
 
 ## Recent Critical Fixes
 
+### Dec 2, 2025 (Fix #9): entry_chart_patterns ALL NULL - Missing token_data Fields
+**Issue**: SQL verification showed entry_chart_patterns still had ALL NULL for id 2-6 even after Fix #8
+**Root Cause**: `save_entry_pattern_to_database()` extracts AI learning fields from `token_data`, but those fields were NEVER added to token_data in start_bot.py before passing to unified_sender
+**Fix**: start_bot.py lines 1013-1026: Add all AI learning fields to token_data before send_buy_signal:
+- conviction_score, entry_confidence (from local variables)
+- lifecycle_stage, peak_distance_pct, h1_change, volume_profile, momentum_score, volatility, trend_direction, trend_score (from chart_analysis)
+**Verification**: After next signal, run: `SELECT id, primary_pattern, ai_confidence, conviction_score FROM entry_chart_patterns ORDER BY id DESC LIMIT 5;`
+
 ### Dec 2, 2025 (Fix #8): AI Learning Data Quality - primary_pattern and signal_category NULL
 **Issue**: Two major data quality issues blocking AI learning:
 1. `entry_chart_patterns.primary_pattern` always NULL (164 rows)
