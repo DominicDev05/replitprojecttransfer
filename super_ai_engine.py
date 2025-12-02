@@ -813,6 +813,10 @@ class SuperAIEngine:
                 peak_distance_pct=token_data.get('peak_distance_pct'),
                 h1_change=token_data.get('h1_change') or token_data.get('price_change_1h'),
                 volume_profile=token_data.get('volume_profile') or token_data.get('volume_trend'),
+                signal_category=token_data.get('signal_category'),
+                
+                # Also add token_name
+                token_name=token_data.get('name', ''),
                 
                 # Outcome tracking (updated later by exit system)
                 final_roi=None,
