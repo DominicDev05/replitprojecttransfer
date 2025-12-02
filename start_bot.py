@@ -852,6 +852,46 @@ async def main():
                                 logger.info(f"   Category: {signal_category}")
                                 logger.info(f"   Reasoning: {ai_reasoning[:150]}...")
                                 
+                                # 🔥 FIX (Dec 2, 2025): Add AI learning fields to token_data BEFORE database save
+                                # Previous fix was in wrong location - fields must be set BEFORE _record_signal_to_database
+                                if signal_type_decision in ["BUY", "LEARNING"]:
+                                    # Calculate conviction_score NOW (before database save)
+                                    early_conviction_score = int(final_confidence / 10)
+                                    
+                                    # Add all AI learning fields to token_data for database persistence
+                                    token_data['conviction_score'] = early_conviction_score
+                                    token_data['entry_confidence'] = final_confidence
+                                    token_data['ai_confidence'] = final_confidence
+                                    token_data['signal_category'] = signal_category
+                                    
+                                    # Get chart analysis fields from super_ai_result
+                                    chart_pattern_analysis = super_ai_result.get('chart_pattern_analysis', {})
+                                    if chart_pattern_analysis:
+                                        token_data['lifecycle_stage'] = chart_pattern_analysis.get('lifecycle_stage')
+                                        token_data['peak_distance_pct'] = chart_pattern_analysis.get('peak_distance_pct')
+                                        token_data['h1_change'] = chart_pattern_analysis.get('h1_change') or chart_pattern_analysis.get('change_h1')
+                                        token_data['volume_profile'] = chart_pattern_analysis.get('volume_profile') or chart_pattern_analysis.get('volume_trend')
+                                        token_data['momentum_score'] = chart_pattern_analysis.get('momentum_score') or chart_pattern_analysis.get('price_momentum')
+                                        token_data['volatility'] = chart_pattern_analysis.get('volatility')
+                                        token_data['trend_direction'] = chart_pattern_analysis.get('trend_direction')
+                                        token_data['trend_score'] = chart_pattern_analysis.get('trend_score')
+                                        logger.info(f"📊 AI learning fields added: conviction={early_conviction_score}, lifecycle={chart_pattern_analysis.get('lifecycle_stage')}")
+                                    
+                                    # Also try to get from chart_analysis if available
+                                    if chart_analysis and chart_analysis.get('analysis_available', False):
+                                        if not token_data.get('lifecycle_stage'):
+                                            token_data['lifecycle_stage'] = chart_analysis.get('lifecycle_stage')
+                                        if not token_data.get('peak_distance_pct'):
+                                            token_data['peak_distance_pct'] = chart_analysis.get('peak_distance_pct')
+                                        if not token_data.get('h1_change'):
+                                            token_data['h1_change'] = chart_analysis.get('h1_change') or chart_analysis.get('change_h1')
+                                        if not token_data.get('volatility'):
+                                            token_data['volatility'] = chart_analysis.get('volatility') or chart_analysis.get('indicators', {}).get('volatility')
+                                        if not token_data.get('trend_direction'):
+                                            token_data['trend_direction'] = chart_analysis.get('trend_direction')
+                                        if not token_data.get('trend_score'):
+                                            token_data['trend_score'] = chart_analysis.get('trend_score')
+                                
                                 # 🔥 CRITICAL FIX (Nov 22, 2025): Save chart patterns IMMEDIATELY after AI analysis
                                 # This guarantees patterns are saved before ANY other code path (Telegram, queue, etc.)
                                 # Architect recommendation: Decouple persistence from Telegram send to ensure execution
