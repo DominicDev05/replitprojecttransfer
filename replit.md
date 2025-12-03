@@ -61,6 +61,23 @@ The ChartAnalyzer calculates explicit support/resistance using swing lows/highs 
 
 ## Recent Critical Fixes
 
+### Dec 3, 2025 (Fix #11): super_ai_result_for_db NEVER SET - Chart Patterns Not Saved
+**Issue**: Production database verification showed entry_chart_patterns table had NO ROWS for HUH token, and token_performance had ai_confidence=NULL, entry_confidence=NULL
+**Root Cause**: The second `_record_signal_to_database` call at line 1318 (with `monitoring_active=True`) tried to get `super_ai_result` from `token_data.get('super_ai_result_for_db')`, but this key was **NEVER WRITTEN** to token_data anywhere in the codebase!
+**Evidence**:
+- Production log showed `Monitoring: True` (second call executing)
+- No `🔍 [CHART PATTERN DEBUG]` logs appeared
+- `super_ai_result` was `None` in the second call → chart patterns never saved
+**Fix**: start_bot.py lines 898-902: Added `token_data['super_ai_result_for_db'] = super_ai_result` inside the BUY/LEARNING block, right after AI learning fields are set
+**Verification**: After next signal, search logs for `💾 [FIX] Stored super_ai_result_for_db` and `🔍 [CHART PATTERN DEBUG]`
+
+### Dec 3, 2025: Production Bug Fixes (SSL + NoneType Crashes)
+**Fixes Applied**:
+1. **ai_exit_decision_engine.py**: Fixed NoneType format string crash - all numeric fields now use `(value or 0)` pattern
+2. **exit_score_composer.py**: Fixed `abs(None)` crash in volatility scoring - guards with `or 0`
+3. **ai_rejection_logger.py**: Added SSL connection retry with `_db_retry_wrapper()` and exponential backoff
+4. **hourly_metrics_db.py**: Refactored ALL database methods to use `_execute_with_retry()` - ensures hourly reports survive SSL disconnections
+
 ### Dec 2, 2025 (Fix #10): entry_chart_patterns STILL NULL - Wrong Code Location + Missing DB Columns
 **Issue**: Fix #9 was in wrong location - AI learning fields were added AFTER database save instead of BEFORE
 **Root Cause (THREE ISSUES)**:
