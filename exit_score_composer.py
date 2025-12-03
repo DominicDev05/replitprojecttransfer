@@ -335,10 +335,13 @@ class ExitScoreComposer:
         Calculate volatility normalization score
         
         Memecoin-aware: ±20% ROI swings are NORMAL - don't treat them as danger
+        
+        🔥 FIX (Dec 3, 2025): Handle None values to prevent abs() TypeError
         """
-        current_roi = tracking_state.current_roi_pct
-        roi_velocity_5min = technical_context.get('roi_velocity_5min', 0)
-        volatility_regime = technical_context.get('volatility_regime', 'normal')
+        # 🔥 FIX: Use getattr with default and fallback with 'or' for None values
+        current_roi = getattr(tracking_state, 'current_roi_pct', None) or 0
+        roi_velocity_5min = technical_context.get('roi_velocity_5min') or 0
+        volatility_regime = technical_context.get('volatility_regime') or 'normal'
         
         # For memecoins, volatility within ±20% is normal noise
         if abs(current_roi) < 20:

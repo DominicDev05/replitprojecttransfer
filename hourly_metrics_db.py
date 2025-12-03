@@ -2,21 +2,34 @@
 Durable PostgreSQL persistence layer for hourly metrics.
 Ensures all statistics survive deployments and restarts.
 Also provides Telegram audit logging for historical queries.
+
+🔥 FIX (Dec 3, 2025): Added retry logic for SSL connection failures
 """
 import json
 import logging
+import time
 from datetime import datetime
 from typing import Dict, List, Optional
 from contextlib import contextmanager
 from sqlalchemy.orm import Session
+from sqlalchemy.exc import InterfaceError, OperationalError, InvalidRequestError, StatementError, DBAPIError
 from models import db, HourlyStatistics, TelegramAuditLog, app
 
 logger = logging.getLogger(__name__)
+
+
+def _is_ssl_connection_error(error: Exception) -> bool:
+    """Check if error is an SSL/connection error that should be retried."""
+    error_str = str(error).lower()
+    return 'ssl' in error_str or 'connection' in error_str or 'closed' in error_str
+
 
 class HourlyMetricsDB:
     """
     Thread-safe database persistence for hourly pipeline metrics.
     All metrics accumulate in PostgreSQL throughout the hour.
+    
+    🔥 FIX (Dec 3, 2025): Added retry logic for SSL connection failures
     """
     
     def __init__(self):
@@ -26,7 +39,12 @@ class HourlyMetricsDB:
     
     @contextmanager
     def _get_session(self):
-        """Context manager for database sessions with Flask app context."""
+        """
+        Context manager for database sessions with Flask app context.
+        
+        Note: Retry logic is handled in the calling methods, not here.
+        This keeps the context manager simple and single-yield compliant.
+        """
         with app.app_context():
             session = db.session
             try:
@@ -36,6 +54,54 @@ class HourlyMetricsDB:
                 session.rollback()
                 logger.error(f"Database session error: {e}")
                 raise
+    
+    def _execute_with_retry(self, operation_func, operation_name: str, max_retries: int = 3):
+        """
+        🔥 FIX (Dec 3, 2025): Execute database operation with SSL retry logic.
+        
+        This is a separate method from _get_session because context managers
+        with yield cannot support retry loops properly.
+        """
+        last_error = None
+        
+        for attempt in range(max_retries):
+            try:
+                if attempt > 0:
+                    logger.info(f"🔄 [METRICS DB RETRY] Attempt {attempt + 1}/{max_retries} for {operation_name}")
+                    try:
+                        db.session.rollback()
+                        db.session.remove()
+                    except Exception:
+                        pass
+                    time.sleep(0.5 * (2 ** attempt))  # Exponential backoff
+                
+                with app.app_context():
+                    result = operation_func()
+                    db.session.commit()
+                    return result
+                    
+            except (InterfaceError, OperationalError, InvalidRequestError, StatementError, DBAPIError) as db_error:
+                last_error = db_error
+                if _is_ssl_connection_error(db_error) and attempt < max_retries - 1:
+                    logger.warning(f"⚠️ [METRICS DB] SSL/Connection error on attempt {attempt + 1}: {db_error}")
+                    try:
+                        db.session.rollback()
+                        db.session.remove()
+                        db.engine.dispose()
+                    except Exception:
+                        pass
+                else:
+                    logger.error(f"❌ [METRICS DB] Database error: {db_error}")
+                    raise
+                    
+            except Exception as e:
+                logger.error(f"❌ [METRICS DB] Unexpected error: {e}")
+                raise
+        
+        logger.error(f"❌ [METRICS DB] All {max_retries} retries failed for {operation_name}")
+        if last_error:
+            raise last_error
+        raise RuntimeError(f"All {max_retries} retries failed for {operation_name}")
     
     def _ensure_stats_row(self):
         """Ensure exactly one row exists in hourly_statistics table."""

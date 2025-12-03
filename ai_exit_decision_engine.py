@@ -2226,63 +2226,66 @@ class AIExitDecisionEngine:
         """
         📊 COMPREHENSIVE EXIT DECISION LOGGING
         Logs all factors influencing the exit decision for production debugging
+        
+        🔥 FIX (Dec 3, 2025): Use `or 0` pattern instead of dict.get() defaults
+        because .get('key', 0) returns None if key exists with None value!
         """
         try:
             logger.info("=" * 80)
             logger.info("🧠 AI EXIT DECISION ANALYSIS")
             logger.info("=" * 80)
             
-            # Performance Metrics
+            # Performance Metrics - Use (x or 0) to handle None values
             logger.info(f"📈 PERFORMANCE:")
-            logger.info(f"   Current ROI: {context.get('current_roi', 0):.1f}%")
-            logger.info(f"   Max ROI: {context.get('max_roi_achieved', 0):.1f}%")
-            logger.info(f"   Drawdown from Peak: {context.get('drawdown_from_peak', 0):.1f}%")
-            logger.info(f"   ATH ROI: {context.get('ath_roi', 0):.1f}%")
-            logger.info(f"   Dump from ATH: {context.get('dump_from_ath_pct', 0):.1f}%")
-            logger.info(f"   Time in Trade: {context.get('time_in_trade_hours', 0):.2f}h")
+            logger.info(f"   Current ROI: {(context.get('current_roi') or 0):.1f}%")
+            logger.info(f"   Max ROI: {(context.get('max_roi_achieved') or 0):.1f}%")
+            logger.info(f"   Drawdown from Peak: {(context.get('drawdown_from_peak') or 0):.1f}%")
+            logger.info(f"   ATH ROI: {(context.get('ath_roi') or 0):.1f}%")
+            logger.info(f"   Dump from ATH: {(context.get('dump_from_ath_pct') or 0):.1f}%")
+            logger.info(f"   Time in Trade: {(context.get('time_in_trade_hours') or 0):.2f}h")
             
             # Multi-Timeframe Analysis (CRITICAL - This is what's missing!)
             logger.info(f"⏰ MULTI-TIMEFRAME ANALYSIS:")
-            price_history = context.get('price_history', [])
+            price_history = context.get('price_history') or []
             if price_history:
                 for tf_data in price_history:
-                    tf = tf_data.get('timeframe', '')
-                    change = tf_data.get('change_pct', 0)
-                    volume = tf_data.get('volume', 0)
+                    tf = tf_data.get('timeframe') or ''
+                    change = tf_data.get('change_pct') or 0
+                    volume = tf_data.get('volume') or 0
                     signal = "🟢 UP" if change > 2 else ("🔴 DOWN" if change < -2 else "⚪ FLAT")
                     logger.info(f"   {tf.upper():6s}: {signal} {change:+.1f}% | Vol: ${volume:,.0f}")
             else:
                 logger.info(f"   ⚠️ No multi-timeframe data available")
             
             # Multi-Timeframe Reversal Signals
-            mtf_reversal = context.get('multi_timeframe_reversal', {})
+            mtf_reversal = context.get('multi_timeframe_reversal') or {}
             if mtf_reversal:
                 logger.info(f"🔄 MULTI-TIMEFRAME REVERSAL:")
-                logger.info(f"   Bearish TFs: {mtf_reversal.get('timeframes_bearish', 0)}")
-                logger.info(f"   Bullish TFs: {mtf_reversal.get('timeframes_bullish', 0)}")
-                logger.info(f"   Confluence Strength: {mtf_reversal.get('confluence_strength', 0):.2f}")
-                logger.info(f"   Reversal Confirmed: {mtf_reversal.get('reversal_confirmed', False)}")
+                logger.info(f"   Bearish TFs: {mtf_reversal.get('timeframes_bearish') or 0}")
+                logger.info(f"   Bullish TFs: {mtf_reversal.get('timeframes_bullish') or 0}")
+                logger.info(f"   Confluence Strength: {(mtf_reversal.get('confluence_strength') or 0):.2f}")
+                logger.info(f"   Reversal Confirmed: {mtf_reversal.get('reversal_confirmed') or False}")
             
-            # Momentum & Trend
+            # Momentum & Trend - Use (x or 0) pattern
             logger.info(f"📊 MOMENTUM & TREND:")
-            logger.info(f"   Trend Direction: {context.get('trend_direction', 'unknown')}")
-            logger.info(f"   Trend Strength: {context.get('trend_strength', 0):.2f}")
-            logger.info(f"   Momentum Score: {context.get('momentum_score', 0):.2f}")
-            logger.info(f"   ROI Velocity 5m: {context.get('roi_velocity_5min', 0):.1f}%/hr")
-            logger.info(f"   ROI Velocity 15m: {context.get('roi_velocity_15min', 0):.1f}%/hr")
+            logger.info(f"   Trend Direction: {context.get('trend_direction') or 'unknown'}")
+            logger.info(f"   Trend Strength: {(context.get('trend_strength') or 0):.2f}")
+            logger.info(f"   Momentum Score: {(context.get('momentum_score') or 0):.2f}")
+            logger.info(f"   ROI Velocity 5m: {(context.get('roi_velocity_5min') or 0):.1f}%/hr")
+            logger.info(f"   ROI Velocity 15m: {(context.get('roi_velocity_15min') or 0):.1f}%/hr")
             
             # Market Conditions
             logger.info(f"🌐 MARKET CONDITIONS:")
-            logger.info(f"   Volume Profile: {context.get('volume_profile', 'unknown')}")
-            logger.info(f"   Liquidity Health: {context.get('liquidity_health', 'unknown')}")
-            logger.info(f"   Volatility Regime: {context.get('volatility_regime', 'unknown')}")
+            logger.info(f"   Volume Profile: {context.get('volume_profile') or 'unknown'}")
+            logger.info(f"   Liquidity Health: {context.get('liquidity_health') or 'unknown'}")
+            logger.info(f"   Volatility Regime: {context.get('volatility_regime') or 'unknown'}")
             
-            # Action Scores
+            # Action Scores - Use (x or 0) pattern
             logger.info(f"🎯 ACTION SCORES:")
             for action in actions:
-                action_type = action.get('type', 'unknown').upper()
-                score = action.get('score', 0)
-                confidence = action.get('confidence', 0)
+                action_type = (action.get('type') or 'unknown').upper()
+                score = action.get('score') or 0
+                confidence = action.get('confidence') or 0
                 logger.info(f"   {action_type:8s}: Score={score:.3f}, Confidence={confidence:.3f}")
             
             logger.info("=" * 80)

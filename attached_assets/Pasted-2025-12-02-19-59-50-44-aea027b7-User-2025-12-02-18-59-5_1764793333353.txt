@@ -1,0 +1,93 @@
+2025-12-02 19:59:50.44
+aea027b7
+User
+2025-12-02 18:59:50,445 - ai_rejection_logger - ERROR - ❌ Failed to log AI rejection for Justice For Buddy: (psycopg2.OperationalError) SSL connection has been closed unexpectedly
+
+2025-12-02 20:06:44.21
+aea027b7
+User
+raise TypeError(
+2025-12-02 20:06:59.71
+aea027b7
+User
+2025-12-02 19:06:59,715 - ai_exit_decision_engine - ERROR - Error logging exit decision context: unsupported format string passed to NoneType.__format__
+2025-12-02 20:52:17.59
+e8c52a69
+User
+raise TypeError(
+2025-12-02 20:52:18.30
+e8c52a69
+User
+2025-12-02 19:52:18,301 - ai_rejection_logger - ERROR - ❌ Failed to log AI rejection for Trenches Wrapped: (psycopg2.OperationalError) SSL connection has been closed unexpectedly
+2025-12-02 20:52:48.47
+e8c52a69
+User
+2025-12-02 19:52:48,473 - chart_analyzer - ERROR - Error getting price history for DnBv6WXmLAiyFAAfyjG7zPMqJhkjAz1qs15Q1bHapump:
+2025-12-02 20:52:51.03
+e8c52a69
+User
+2025-12-02 19:52:51,032 - exit_score_composer - ERROR - Error calculating exit score: bad operand type for abs(): 'NoneType'
+2025-12-02 20:53:05.44
+e8c52a69
+User
+2025-12-02 19:53:05,446 - ai_exit_decision_engine - ERROR - Error logging exit decision context: unsupported format string passed to NoneType.__format__
+2025-12-02 21:30:25.68
+e8c52a69
+User
+2025-12-02 20:30:25,681 - ai_exit_decision_engine - ERROR - Error logging exit decision context: unsupported format string passed to NoneType.__format__
+2025-12-02 21:40:07.47
+e8c52a69
+User
+2025-12-02 20:40:07,476 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 6pgxk6mwCPsMBaXFkog1TDiw7bQx5zhFHyP4RtTJpump:
+2025-12-02 21:54:53.70
+5e003f3d
+User
+2025-12-02 20:54:53,704 - ai_rejection_logger - ERROR - ❌ Failed to log AI rejection for SydneySweeneyLabubu67Milkers: (psycopg2.OperationalError) SSL connection has been closed unexpectedly
+2025-12-03 07:18:48.24
+5e003f3d
+User
+2025-12-03 06:18:48,249 - ai_exit_decision_engine - ERROR - Error logging exit decision context: unsupported format string passed to NoneType.__format__
+2025-12-03 07:25:35.43
+5e003f3d
+User
+2025-12-03 06:25:35,437 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 4gmvi8Kg2bVchKAziV1j2yDtHXj268AtSYYyMToBpump:
+2025-12-03 08:34:21.88
+5e003f3d
+User
+2025-12-03 07:34:21,882 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for 3QhKLc9fkY7GkfpyZYRgoCFjavsiYvrjTYgGjK89pump:
+2025-12-03 12:50:38.27
+5e003f3d
+User
+2025-12-03 11:50:38,269 - ai_exit_decision_engine - ERROR - Error logging exit decision context: unsupported format string passed to NoneType.__format__
+2025-12-03 13:47:10.43
+c9bf399a
+User
+2025-12-03 12:47:10,436 - ai_rejection_logger - ERROR - ❌ Failed to log AI rejection for Ed Bambas: (psycopg2.OperationalError) SSL connection has been closed unexpectedly
+2025-12-03 18:50:20.21
+06bc08d2
+User
+2025-12-03 17:50:20,218 - chart_analyzer - ERROR - Error getting price history for AiHjbx27y4HZeYRtxuHEVKkxcqZUhPu6FzSdmxCZSEu2:
+2025-12-03 19:21:09.31
+06bc08d2
+User
+2025-12-03 18:21:09,317 - dexscreener_data_verifier - ERROR - Error fetching DexScreener data for AiHjbx27y4HZeYRtxuHEVKkxcqZUhPu6FzSdmxCZSEu2:
+2025-12-03 19:53:20.85
+06bc08d2
+User
+2025-12-03 18:53:20,859 - __main__ - ERROR - 🚫 SECURITY SYSTEM FAILURE BLOCK: KITTENGATE - Security verification failed with error: (psycopg2.OperationalError) SSL connection has been closed unexpectedly
+2025-12-03 19:53:20.85
+06bc08d2
+User
+2025-12-03 18:53:20,859 - __main__ - ERROR - ❌ Security verification error for KITTENGATE: (psycopg2.OperationalError) SSL connection has been closed unexpectedly
+2025-12-03 19:53:20.85
+06bc08d2
+User
+2025-12-03 18:53:20,859 - hourly_metrics_db - ERROR - Database session error: (psycopg2.OperationalError) SSL connection has been closed unexpectedly
+2025-12-03 20:38:32.29
+06bc08d2
+User
+2025-12-03 19:38:32,296 - chart_analyzer - ERROR - Error getting price history for AiHjbx27y4HZeYRtxuHEVKkxcqZUhPu6FzSdmxCZSEu2:
+2025-12-03 21:02:53.38
+f9d877db
+User
+2025-12-03 20:02:53,382 - ai_rejection_logger - ERROR - ❌ Failed to log AI rejection for concho: (psycopg2.OperationalError) SSL connection has been closed unexpectedly
