@@ -1,0 +1,56 @@
+025-12-03 17:13:58.50
+c9bf399a
+User
+2025-12-03 16:13:58,505 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 8 wallets from source 73feikFa... holding 27.4%
+2025-12-03 17:13:58.50
+c9bf399a
+User
+2025-12-03 16:13:58,506 - pumpfun_security_gate - INFO - ✅ Cluster Detection: BYTLpMjP PASSED (no dangerous clusters found)
+2025-12-03 17:13:58.50
+c9bf399a
+User
+2025-12-03 16:13:58,506 - pumpfun_security_gate - INFO - ✅ Holders: BYTLpMjP PASSED all holder checks (distribution + clusters)
+2025-12-03 17:13:58.50
+c9bf399a
+User
+2025-12-03 16:13:58,506 - pumpfun_security_gate - WARNING - ⚠️ Suspicious cluster: 8 wallets from 73feikFa... hold 27.4% (below 50% threshold)
+2025-12-03 17:13:58.50
+c9bf399a
+User
+2025-12-03 16:13:58,506 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: BYTLpMjP PASSED all checks in 12.09s
+2025-12-03 17:13:58.50
+c9bf399a
+User
+2025-12-03 16:13:58,506 - pumpfun_security_gate - INFO - ⚠️ SECURITY GATE: BYTLpMjP - GoPlus UNKNOWN but on-chain PASSED, allowing through
+2025-12-03 17:13:58.99
+c9bf399a
+User
+2025-12-03 16:13:58,995 - __main__ - INFO - ✅ Security verification PASSED for XIAOXIAO (Risk score: 0/10)
+2025-12-03 17:13:59.79
+c9bf399a
+User
+2025-12-03 16:13:59,789 - utils.discovery_deduplicator - INFO - 🔄 Token BYTLpMjP... already discovered 7 times (first: 2025-12-03 15:51:45.117982)
+2025-12-03 17:13:59.85
+c9bf399a
+User
+2025-12-03 16:13:59,851 - __main__ - WARNING - First discovered: 2025-12-03 15:51:45.117982
+2025-12-03 17:13:59.85
+c9bf399a
+User
+2025-12-03 16:13:59,851 - __main__ - WARNING - Discovery count: 7
+2025-12-03 17:13:59.85
+c9bf399a
+User
+2025-12-03 16:13:59,851 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): XIAOXIAO (BYTLpMjP...)
+2025-12-03 17:13:59.85
+c9bf399a
+User
+2025-12-03 16:13:59,852 - __main__ - WARNING - ✅ Security verified, but blocking duplicate to prevent confused ROI calculations
+2025-12-03 17:13:59.85
+c9bf399a
+User
+2025-12-03 16:13:59,852 - __main__ - WARNING - Monitoring started: False
+2025-12-03 17:13:59.85
+c9bf399a
+User
+2025-12-03 16:13:59,851 - __main__ - WARNING - Was signaled: False (None)
