@@ -1,0 +1,81 @@
+2025-12-03 22:22:50.04
+e0fc2b34
+User
+2025-12-03 21:22:50,049 - chart_analyzer - INFO - 🔍 Starting chart analysis for 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS
+
+2025-12-03 22:22:50.49
+e0fc2b34
+User
+2025-12-03 21:22:50,490 - chart_analyzer - INFO - Retrieved price history for 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS: 4 data points
+2025-12-03 22:23:05.06
+e0fc2b34
+User
+2025-12-03 21:23:05,069 - chart_analyzer - INFO - 🔍 Starting chart analysis for 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS
+2025-12-03 22:23:05.06
+e0fc2b34
+User
+2025-12-03 21:23:05,069 - chart_analyzer - INFO - Using cached price history for 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS
+2025-12-03 22:23:11.04
+e0fc2b34
+User
+2025-12-03 21:23:11,044 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS decision=LEARNING_SIGNAL
+2025-12-03 22:23:11.05
+e0fc2b34
+User
+📐 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS
+2025-12-03 22:23:11.47
+e0fc2b34
+User
+{"timestamp": "2025-12-03T21:23:11.469916", "event": "TELEGRAM_SEND", "token_address": "4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Verne The Shocked Turtle ($HUH)\n📐 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS\n\n💎 Market Cap: $102K\n🕙 Created: 1 hour ago\n📈 5min Vol: $16K", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 2637, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1764796991, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Verne The Shocked Turtle ($HUH)\n📐 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS\n\n💎 Market Cap: $102K\n🕙 Created: 1 hour ago\n📈 5min Vol: $16K\n💧 Liquidity: $32K\n\n🧠 AI Analysis: High AI confidence (65.0%) but conviction score 2/15 below 5-point quality threshold. Collecting data to improve conviction model.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 65%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 89, "length": 4, "type": "cashtag"}]}}}
+2025-12-03 22:23:15.89
+e0fc2b34
+User
+2025-12-03 21:23:15,893 - unified_sender - INFO - 💾 [DATABASE WRITE DATA] Address: 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS, MC: $101,821, Monitoring: True
+2025-12-03 22:23:19.39
+e0fc2b34
+User
+2025-12-03 21:23:19,392 - chart_analyzer - INFO - 🔍 Starting chart analysis for 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS
+2025-12-03 22:23:19.86
+e0fc2b34
+User
+2025-12-03 21:23:19,866 - chart_analyzer - INFO - Retrieved price history for 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS: 4 data points
+2025-12-03 22:23:19.86
+e0fc2b34
+User
+2025-12-03 21:23:19,868 - chart_analyzer - INFO - Using cached price history for 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS
+2025-12-03 22:23:54.26
+e0fc2b34
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS?timestamp=1764797100000",
+2025-12-03 22:23:54.26
+e0fc2b34
+User
+2025-12-03 21:23:54,262 - chart_analyzer - INFO - 🔍 Starting chart analysis for 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS
+2025-12-03 22:23:54.74
+e0fc2b34
+User
+2025-12-03 21:23:54,744 - chart_analyzer - INFO - Retrieved price history for 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS: 4 data points
+2025-12-03 22:24:31.65
+e0fc2b34
+User
+2025-12-03 21:24:31,657 - chart_analyzer - INFO - 🔍 Starting chart analysis for 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS
+2025-12-03 22:24:31.65
+e0fc2b34
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS?timestamp=1764797100000",
+2025-12-03 22:24:32.16
+e0fc2b34
+User
+2025-12-03 21:24:32,167 - chart_analyzer - INFO - Retrieved price history for 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS: 4 data points
+2025-12-03 22:24:32.16
+e0fc2b34
+User
+2025-12-03 21:24:32,169 - chart_analyzer - INFO - 🔍 Starting chart analysis for 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS
+2025-12-03 22:24:32.76
+e0fc2b34
+User
+2025-12-03 21:24:32,769 - chart_analyzer - INFO - Retrieved price history for 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS: 4 data points
+2025-12-03 22:24:32.77
+e0fc2b34
+User
+2025-12-03 21:24:32,771 - chart_analyzer - INFO - Using cached price history for 4cUjAyayza8r7fo4VoR71DNSsiVgw6zQdEdeYQG7RDvS
