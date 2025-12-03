@@ -61,13 +61,15 @@ The ChartAnalyzer calculates explicit support/resistance using swing lows/highs 
 
 ## Recent Critical Fixes
 
+### Dec 3, 2025 (Fix #12): numpy float64 causes "schema 'np' does not exist" PostgreSQL error
+**Issue**: Production logs showed `❌ Failed to save entry pattern to database: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist`
+**Root Cause**: numpy float64 values (like `np.float64(0.5)`) were passed directly to PostgreSQL. When psycopg2 tried to serialize them, it created strings like `np.float64(...)` which PostgreSQL interpreted as schema references.
+**Fix**: super_ai_engine.py `save_entry_pattern_to_database()`: Added `to_native()` helper function that converts numpy scalars/arrays to native Python types using `.item()` method. Applied to ALL numeric fields in EntryChartPatterns object.
+**Verification**: After next signal, search logs for `✅ Saved entry pattern to database` and verify `entry_chart_patterns` has new rows
+
 ### Dec 3, 2025 (Fix #11): super_ai_result_for_db NEVER SET - Chart Patterns Not Saved
 **Issue**: Production database verification showed entry_chart_patterns table had NO ROWS for HUH token, and token_performance had ai_confidence=NULL, entry_confidence=NULL
 **Root Cause**: The second `_record_signal_to_database` call at line 1318 (with `monitoring_active=True`) tried to get `super_ai_result` from `token_data.get('super_ai_result_for_db')`, but this key was **NEVER WRITTEN** to token_data anywhere in the codebase!
-**Evidence**:
-- Production log showed `Monitoring: True` (second call executing)
-- No `🔍 [CHART PATTERN DEBUG]` logs appeared
-- `super_ai_result` was `None` in the second call → chart patterns never saved
 **Fix**: start_bot.py lines 898-902: Added `token_data['super_ai_result_for_db'] = super_ai_result` inside the BUY/LEARNING block, right after AI learning fields are set
 **Verification**: After next signal, search logs for `💾 [FIX] Stored super_ai_result_for_db` and `🔍 [CHART PATTERN DEBUG]`
 
