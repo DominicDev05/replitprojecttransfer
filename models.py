@@ -688,6 +688,9 @@ class EntryChartPatterns(db.Model):
     volume_profile = db.Column(db.String(50))  # increasing, decreasing, stable
     signal_category = db.Column(db.String(50))  # SNIPER, HIGH_CONVICTION, EARLY_ENTRY, DATA_COLLECTION
     
+    # 🆕 Data quality flag (Dec 3, 2025) - For onboarding mode
+    training_excluded = db.Column(db.Boolean, default=False)  # True = exclude from AI training (corrupted/incomplete data)
+    
     # Timestamp
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     
@@ -923,6 +926,9 @@ class TokenPerformance(db.Model):
     
     # Performance category
     outcome_category = db.Column(db.String(20))  # FAILURE (<0%), LOW_PERFORMER (0-60%), SUCCESSFUL (60%+)
+    
+    # 🆕 Data quality flag (Dec 3, 2025) - For onboarding mode
+    training_excluded = db.Column(db.Boolean, default=False)  # True = exclude from AI training (corrupted/incomplete data)
     
     # Metadata
     last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)

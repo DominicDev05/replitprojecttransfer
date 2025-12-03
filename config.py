@@ -45,3 +45,30 @@ VOLUME_RATIO_WEIGHT = 0.205  # 20.5% importance weight
 # File paths
 DATABASE_PATH = "memecoin_signals.db"
 MODEL_SAVE_PATH = "ml_model.pkl"
+
+# ============================================================================
+# 🆕 ONBOARDING MODE (Dec 3, 2025)
+# Purpose: Collect clean training data by relaxing conviction/duplicate gates
+# Security checks remain strict - only AI thresholds are relaxed
+# ============================================================================
+
+# Master switch for onboarding mode
+ONBOARDING_MODE_ENABLED = True  # Set to False after collecting enough clean data
+
+# Target: How many clean signals to collect before disabling onboarding
+ONBOARDING_TARGET_SIGNALS = 40  # Architect recommendation: 40 signals with complete data
+ONBOARDING_TARGET_EXITS = 10    # Need at least 10 exits with ROI labels
+
+# Relaxed thresholds during onboarding (only affects conviction, NOT security)
+ONBOARDING_MIN_CONFIDENCE = 50   # Lower from 65% to 50% (allows LEARNING signals through)
+ONBOARDING_MIN_CONVICTION = 5    # Lower from 9 to 5 points (captures more opportunities)
+
+# Normal thresholds (used when onboarding is disabled)
+NORMAL_MIN_CONFIDENCE = 65       # Dual-gate: ≥65% AI confidence for BUY
+NORMAL_MIN_CONVICTION = 9        # Dual-gate: ≥9 conviction for BUY
+
+# Per-day caps during onboarding (prevent flooding)
+ONBOARDING_MAX_SIGNALS_PER_DAY = 15  # Allow more signals during data collection
+
+# Track progress file (stores current counts)
+ONBOARDING_PROGRESS_FILE = "onboarding_progress.json"
