@@ -141,21 +141,30 @@ class HourlyMetricsDB:
         """
         Atomically increment a counter in the database.
         Uses SELECT FOR UPDATE to prevent race conditions.
+        
+        🔥 FIX (Dec 3, 2025): Now uses retry wrapper for SSL connection failures
         """
-        with self._get_session() as session:
-            # Use SELECT FOR UPDATE to lock the row for this transaction
-            stats = session.query(HourlyStatistics).with_for_update().first()
+        def _do_increment():
+            stats = db.session.query(HourlyStatistics).with_for_update().first()
             if stats:
-                current_value = getattr(stats, counter_name, 0)
+                current_value = getattr(stats, counter_name, 0) or 0
                 setattr(stats, counter_name, current_value + amount)
                 stats.updated_at = datetime.utcnow()
                 logger.debug(f"Incremented {counter_name}: {current_value} -> {current_value + amount}")
+        
+        try:
+            self._execute_with_retry(_do_increment, f"increment_{counter_name}")
+        except Exception as e:
+            logger.error(f"Failed to increment {counter_name}: {e}")
     
     def add_unique_token(self, token_address: str):
-        """Add a token to the unique tokens list with row locking."""
-        with self._get_session() as session:
-            # Lock row to prevent concurrent JSON updates
-            stats = session.query(HourlyStatistics).with_for_update().first()
+        """
+        Add a token to the unique tokens list with row locking.
+        
+        🔥 FIX (Dec 3, 2025): Now uses retry wrapper for SSL connection failures
+        """
+        def _do_add_token():
+            stats = db.session.query(HourlyStatistics).with_for_update().first()
             if stats:
                 try:
                     unique_tokens = json.loads(stats.unique_tokens)
@@ -167,12 +176,20 @@ class HourlyMetricsDB:
                     stats.unique_tokens = json.dumps(unique_tokens)
                     stats.updated_at = datetime.utcnow()
                     logger.debug(f"Added unique token: {token_address}")
+        
+        try:
+            self._execute_with_retry(_do_add_token, f"add_token_{token_address[:8]}")
+        except Exception as e:
+            logger.error(f"Failed to add unique token: {e}")
     
     def add_rejection_reason(self, reason: str):
-        """Track rejection reasons with row locking."""
-        with self._get_session() as session:
-            # Lock row to prevent concurrent JSON updates
-            stats = session.query(HourlyStatistics).with_for_update().first()
+        """
+        Track rejection reasons with row locking.
+        
+        🔥 FIX (Dec 3, 2025): Now uses retry wrapper for SSL connection failures
+        """
+        def _do_add_reason():
+            stats = db.session.query(HourlyStatistics).with_for_update().first()
             if stats:
                 try:
                     rejected_reasons = json.loads(stats.rejected_reasons)
@@ -182,12 +199,20 @@ class HourlyMetricsDB:
                 rejected_reasons[reason] = rejected_reasons.get(reason, 0) + 1
                 stats.rejected_reasons = json.dumps(rejected_reasons)
                 stats.updated_at = datetime.utcnow()
+        
+        try:
+            self._execute_with_retry(_do_add_reason, f"add_rejection_{reason[:20]}")
+        except Exception as e:
+            logger.error(f"Failed to add rejection reason: {e}")
     
     def add_top_performer(self, token_data: Dict):
-        """Add a token to the top performers list with row locking."""
-        with self._get_session() as session:
-            # Lock row to prevent concurrent JSON updates
-            stats = session.query(HourlyStatistics).with_for_update().first()
+        """
+        Add a token to the top performers list with row locking.
+        
+        🔥 FIX (Dec 3, 2025): Now uses retry wrapper for SSL connection failures
+        """
+        def _do_add_performer():
+            stats = db.session.query(HourlyStatistics).with_for_update().first()
             if stats:
                 try:
                     top_performers = json.loads(stats.top_performers)
@@ -200,6 +225,11 @@ class HourlyMetricsDB:
                                       reverse=True)[:10]
                 stats.top_performers = json.dumps(top_performers)
                 stats.updated_at = datetime.utcnow()
+        
+        try:
+            self._execute_with_retry(_do_add_performer, "add_top_performer")
+        except Exception as e:
+            logger.error(f"Failed to add top performer: {e}")
     
     def log_exit_roi(self, token_name: str, roi_percent: float):
         """Log exit ROI for performance tracking (TP/SELL signals)."""
@@ -214,9 +244,11 @@ class HourlyMetricsDB:
         """
         Get current accumulated statistics from database.
         Returns a dictionary with all counters and metadata.
+        
+        🔥 FIX (Dec 3, 2025): Now uses retry wrapper for SSL connection failures
         """
-        with self._get_session() as session:
-            stats = session.query(HourlyStatistics).first()
+        def _do_get_stats():
+            stats = db.session.query(HourlyStatistics).first()
             if not stats:
                 return self._empty_stats()
             
@@ -261,6 +293,12 @@ class HourlyMetricsDB:
                 'start_time': stats.start_time,
                 'updated_at': stats.updated_at
             }
+        
+        try:
+            return self._execute_with_retry(_do_get_stats, "get_current_stats")
+        except Exception as e:
+            logger.error(f"Failed to get current stats: {e}")
+            return self._empty_stats()
     
     def get_and_reset_stats(self) -> Dict:
         """
@@ -268,10 +306,12 @@ class HourlyMetricsDB:
         Prevents race condition where discovery thread increments counters between read and reset.
         Uses SELECT FOR UPDATE to lock the row during the entire operation.
         Returns: Dictionary with snapshot of stats before reset.
+        
+        🔥 FIX (Dec 3, 2025): Now uses retry wrapper for SSL connection failures
         """
-        with self._get_session() as session:
+        def _do_get_and_reset():
             # Lock row for exclusive access during this transaction
-            stats = session.query(HourlyStatistics).with_for_update().first()
+            stats = db.session.query(HourlyStatistics).with_for_update().first()
             if not stats:
                 return self._empty_stats()
             
@@ -347,9 +387,13 @@ class HourlyMetricsDB:
             
             logger.info(f"🔒 ATOMIC snapshot+reset: captured {snapshot['discovered']} discovered tokens, reset to 0")
             
-            # Transaction commits here (session.commit() called by context manager)
-            # Row lock released after commit
             return snapshot
+        
+        try:
+            return self._execute_with_retry(_do_get_and_reset, "get_and_reset_stats")
+        except Exception as e:
+            logger.error(f"Failed to get and reset stats: {e}")
+            return self._empty_stats()
     
     def _empty_stats(self) -> Dict:
         """Return empty statistics structure."""
@@ -384,9 +428,11 @@ class HourlyMetricsDB:
         """
         Reset all counters after hourly report is generated.
         Preserves database row but zeros all metrics.
+        
+        🔥 FIX (Dec 3, 2025): Now uses retry wrapper for SSL connection failures
         """
-        with self._get_session() as session:
-            stats = session.query(HourlyStatistics).first()
+        def _do_reset():
+            stats = db.session.query(HourlyStatistics).first()
             if stats:
                 stats.discovered = 0
                 stats.validation_passed = 0
@@ -413,28 +459,50 @@ class HourlyMetricsDB:
                 stats.start_time = datetime.utcnow()
                 stats.updated_at = datetime.utcnow()
                 logger.info("Reset hourly statistics in database")
+        
+        try:
+            self._execute_with_retry(_do_reset, "reset_hourly_stats")
+        except Exception as e:
+            logger.error(f"Failed to reset hourly stats: {e}")
     
     def update_last_report_time(self, report_slot: datetime):
-        """Update the last report timestamp for deduplication with row locking."""
-        with self._get_session() as session:
-            # Use SELECT FOR UPDATE to prevent race conditions
-            stats = session.query(HourlyStatistics).with_for_update().first()
+        """
+        Update the last report timestamp for deduplication with row locking.
+        
+        🔥 FIX (Dec 3, 2025): Now uses retry wrapper for SSL connection failures
+        """
+        def _do_update():
+            stats = db.session.query(HourlyStatistics).with_for_update().first()
             if stats:
                 stats.last_report_time = datetime.utcnow()
                 stats.last_report_slot = report_slot
                 stats.updated_at = datetime.utcnow()
                 logger.info(f"✅ Updated last report time to {report_slot} with DB lock")
+        
+        try:
+            self._execute_with_retry(_do_update, "update_last_report_time")
+        except Exception as e:
+            logger.error(f"Failed to update last report time: {e}")
     
     def get_last_report_slot(self) -> Optional[datetime]:
-        """Get the last hourly report slot to prevent duplicates with row locking."""
-        with self._get_session() as session:
-            # Use SELECT FOR UPDATE to ensure consistent reads during report checks
-            stats = session.query(HourlyStatistics).with_for_update().first()
+        """
+        Get the last hourly report slot to prevent duplicates with row locking.
+        
+        🔥 FIX (Dec 3, 2025): Now uses retry wrapper for SSL connection failures
+        """
+        def _do_get():
+            stats = db.session.query(HourlyStatistics).with_for_update().first()
             if stats:
                 slot = stats.last_report_slot
                 logger.debug(f"🔍 Retrieved last report slot: {slot} (with DB lock)")
                 return slot
-        return None
+            return None
+        
+        try:
+            return self._execute_with_retry(_do_get, "get_last_report_slot")
+        except Exception as e:
+            logger.error(f"Failed to get last report slot: {e}")
+            return None
     
     def check_and_set_report_slot(self, report_slot: datetime) -> bool:
         """
@@ -442,10 +510,12 @@ class HourlyMetricsDB:
         Returns True if report should be sent (slot was not previously set).
         Returns False if report was already sent for this slot.
         Uses database-level locking to prevent race conditions.
+        
+        🔥 FIX (Dec 3, 2025): Now uses retry wrapper for SSL connection failures
         """
-        with self._get_session() as session:
+        def _do_check_and_set():
             # Lock the row for this entire transaction
-            stats = session.query(HourlyStatistics).with_for_update().first()
+            stats = db.session.query(HourlyStatistics).with_for_update().first()
             if stats:
                 last_slot = stats.last_report_slot
                 
@@ -463,6 +533,12 @@ class HourlyMetricsDB:
             
             # No stats row - something is wrong
             logger.error("❌ No hourly_statistics row found during check_and_set")
+            return False
+        
+        try:
+            return self._execute_with_retry(_do_check_and_set, "check_and_set_report_slot")
+        except Exception as e:
+            logger.error(f"Failed to check and set report slot: {e}")
             return False
     
     def log_telegram_send(
@@ -482,8 +558,10 @@ class HourlyMetricsDB:
         """
         Log all Telegram message sends to audit table for historical queries.
         This creates a permanent record of what was sent when.
+        
+        🔥 FIX (Dec 3, 2025): Now uses retry wrapper for SSL connection failures
         """
-        with self._get_session() as session:
+        def _do_log():
             audit_log = TelegramAuditLog(
                 message_type=message_type,
                 channel_id=channel_id,
@@ -499,13 +577,22 @@ class HourlyMetricsDB:
                 report_hour_slot=report_hour_slot,
                 telegram_response=telegram_response
             )
-            session.add(audit_log)
+            db.session.add(audit_log)
             logger.info(f"Logged Telegram send to audit: {message_type} to {channel_id} (success={success})")
+        
+        try:
+            self._execute_with_retry(_do_log, f"log_telegram_{message_type}")
+        except Exception as e:
+            logger.error(f"Failed to log Telegram send: {e}")
     
     def get_hourly_reports_for_slot(self, hour_slot: datetime) -> List[Dict]:
-        """Query all hourly reports sent for a specific hour slot."""
-        with self._get_session() as session:
-            reports = session.query(TelegramAuditLog).filter(
+        """
+        Query all hourly reports sent for a specific hour slot.
+        
+        🔥 FIX (Dec 3, 2025): Now uses retry wrapper for SSL connection failures
+        """
+        def _do_get():
+            reports = db.session.query(TelegramAuditLog).filter(
                 TelegramAuditLog.message_type == 'HOURLY_REPORT',
                 TelegramAuditLog.report_hour_slot == hour_slot
             ).order_by(TelegramAuditLog.sent_at).all()
@@ -518,5 +605,11 @@ class HourlyMetricsDB:
                 'message_length': r.message_length,
                 'message_text': r.message_text
             } for r in reports]
+        
+        try:
+            return self._execute_with_retry(_do_get, "get_hourly_reports")
+        except Exception as e:
+            logger.error(f"Failed to get hourly reports: {e}")
+            return []
 
 metrics_db = HourlyMetricsDB()
