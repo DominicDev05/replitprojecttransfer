@@ -1,0 +1,93 @@
+2025-12-03 23:05:55.38
+887b0353
+User
+2025-12-03 22:05:55,386 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+
+2025-12-03 23:05:55.38
+887b0353
+User
+2025-12-03 22:05:55,386 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'production_logs' exists ✅
+2025-12-03 23:05:55.68
+887b0353
+User
+2025-12-03 22:05:55,682 - __main__ - INFO - ✅ [DATABASE SCHEMA] All columns defined in models.py - no migrations needed
+2025-12-03 23:05:56.04
+887b0353
+User
+2025-12-03 22:05:56,046 - super_ai - INFO - ✅ [DATABASE] Loaded 110 historical trades from token_performance table
+2025-12-03 23:05:57.56
+887b0353
+User
+2025-12-03 22:05:57,566 - exit_strategy_ai - INFO - 📚 Loaded 244 exit outcomes from DATABASE (real-time AI learning)
+2025-12-04 00:12:50.84
+887b0353
+User
+2025-12-03 23:12:50,847 - __main__ - INFO - 💾 [DATABASE] [2/2] Writing entry signal to signal_history table
+2025-12-04 00:12:50.84
+887b0353
+User
+2025-12-03 23:12:50,846 - __main__ - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: 482d261d-730...
+2025-12-04 00:12:50.84
+887b0353
+User
+2025-12-03 23:12:50,847 - __main__ - INFO - 💾 [DATABASE] Signal type: LEARNING, Session: 482d261d-730...
+2025-12-04 00:12:50.84
+887b0353
+User
+2025-12-03 23:12:50,847 - __main__ - INFO - 💾 [DATABASE] Token: Mr Methane (AAidRBdTAvpz...)
+2025-12-04 00:12:50.84
+887b0353
+User
+2025-12-03 23:12:50,847 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: Mr Methane, Type: LEARNING, Session: 482d261d...
+2025-12-04 00:12:50.84
+887b0353
+User
+2025-12-03 23:12:50,847 - unified_sender - INFO - 💾 [DATABASE WRITE DATA] Address: AAidRBdTAvpztJHYeuEctjBoFRfkmngvhCcxRBNKpump, MC: $115,359, Monitoring: True
+2025-12-04 00:12:50.84
+887b0353
+User
+2025-12-03 23:12:50,847 - __main__ - INFO - 💾 [DATABASE] Entry price: $0.00010030, MC: $115,359
+2025-12-04 00:12:50.84
+887b0353
+User
+2025-12-03 23:12:50,847 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-12-04 00:12:51.08
+887b0353
+User
+2025-12-03 23:12:51,089 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 494
+2025-12-04 00:16:38.05
+887b0353
+User
+{"timestamp": "2025-12-03T23:16:38.059165", "event": "DATABASE_OPERATION", "token_address": "AAidRBdTAvpztJHYeuEctjBoFRfkmngvhCcxRBNKpump", "signal_type": "SELL", "operation": "COMMIT", "success": true, "verification_passed": null, "error": null}
+2025-12-04 00:16:38.29
+887b0353
+User
+{"timestamp": "2025-12-03T23:16:38.298170", "event": "DATABASE_OPERATION", "token_address": "AAidRBdTAvpztJHYeuEctjBoFRfkmngvhCcxRBNKpump", "signal_type": "SELL", "operation": "VERIFY", "success": true, "verification_passed": true, "error": null}
+2025-12-04 00:16:38.37
+887b0353
+User
+2025-12-03 23:16:38,377 - token_monitoring_manager - INFO - ✅ [DATABASE] SELL saved to signal_history table successfully
+2025-12-04 00:16:38.60
+887b0353
+User
+2025-12-03 23:16:38,608 - token_monitoring_manager - INFO - ✅ [DATABASE] VERIFICATION PASSED - SELL found in signal_history table
+2025-12-04 00:16:39.42
+887b0353
+User
+2025-12-03 23:16:39,426 - unified_sender - INFO - 💾 [DATABASE EXIT DATA] Address: AAidRBdTAvpztJHYeuEctjBoFRfkmngvhCcxRBNKpump, Max ROI: 0.0%, Hours: 0.1h
+2025-12-04 00:16:39.42
+887b0353
+User
+2025-12-03 23:16:39,426 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing exit to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-12-04 00:16:43.38
+887b0353
+User
+2025-12-03 23:16:43,388 - token_monitoring_manager - INFO - 💾 [DATABASE] SELL exit_signals write handled by send_full_exit (no duplicate write)
+2025-12-04 00:16:43.84
+887b0353
+User
+2025-12-03 23:16:43,843 - exit_strategy_ai - INFO - 📚 Loaded 245 exit outcomes from DATABASE (real-time AI learning)
+2025-12-04 00:16:45.77
+887b0353
+User
+2025-12-03 23:16:45,776 - passive_learning - INFO - 💾 [DATABASE] Passive learning state saved for METHANE
