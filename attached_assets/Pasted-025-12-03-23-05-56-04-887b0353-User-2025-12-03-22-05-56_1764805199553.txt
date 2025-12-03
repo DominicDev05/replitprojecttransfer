@@ -1,0 +1,73 @@
+025-12-03 23:05:56.04
+887b0353
+User
+2025-12-03 22:05:56,047 - super_ai - INFO - 📊 TOTAL: 110 historical patterns loaded from database
+
+2025-12-03 23:05:56.04
+887b0353
+User
+2025-12-03 22:05:56,047 - super_ai - INFO - ✅ SuperAI initialized with database session for AI learning
+2025-12-03 23:05:56.04
+887b0353
+User
+2025-12-03 22:05:56,047 - super_ai - INFO - 📚 Loaded 110 historical patterns from database
+2025-12-03 23:05:56.95
+887b0353
+User
+2025-12-03 22:05:56,953 - passive_learning - INFO - 💾 Passive Learning Tracker: Dedicated database engine created
+2025-12-03 23:05:57.65
+887b0353
+User
+2025-12-03 22:05:57,652 - token_monitoring_manager - INFO - ✅ Database imports successful - Monitoring events will be saved to production database
+2025-12-04 00:12:44.06
+887b0353
+User
+2025-12-03 23:12:44,061 - unified_sender - INFO - Purpose: Learning & pattern database building
+2025-12-04 00:12:49.13
+887b0353
+User
+2025-12-03 23:12:49,138 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 482d261d... saved to database for METHANE
+2025-12-04 00:12:51.25
+887b0353
+User
+2025-12-03 23:12:51,249 - super_ai - ERROR - ❌ Failed to save entry pattern to database: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2025-12-04 00:12:53.42
+887b0353
+User
+File "/home/runner/workspace/ai_decision_database_queries.py", line 164, in query_recent_ai_decisions
+2025-12-04 00:12:53.42
+887b0353
+User
+2025-12-03 23:12:53,320 - ai_decision_database_queries - WARNING - ⚠️ Database query failed: (psycopg2.OperationalError) SSL connection has been closed unexpectedly
+2025-12-04 00:12:53.42
+887b0353
+User
+File "/home/runner/workspace/ai_decision_database_queries.py", line 189, in _execute_query
+2025-12-04 00:15:23.11
+887b0353
+User
+2025-12-03 23:15:23,118 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for METHANE
+2025-12-04 00:16:39.42
+887b0353
+User
+2025-12-03 23:16:39,425 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for Mr Methane, exit_type=SELL
+2025-12-04 00:16:39.62
+887b0353
+User
+2025-12-03 23:16:39,620 - unified_sender - ERROR - 🔥 [TRACE-4] CALLING save_exit_pattern_to_database...
+2025-12-04 00:16:39.62
+887b0353
+User
+2025-12-03 23:16:39,620 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-1] ENTERED save_exit_pattern_to_database for signal 432
+2025-12-04 00:16:43.77
+887b0353
+User
+2025-12-03 23:16:43,771 - exit_strategy_ai - INFO - ✅ Loaded 245 exit signals from database
+2025-12-04 00:16:44.26
+887b0353
+User
+2025-12-03 23:16:44,261 - exit_strategy_ai - INFO - ✅ Aggregated 2 exit patterns to database
+2025-12-04 00:16:44.61
+887b0353
+User
+2025-12-03 23:16:44,609 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 482d261d-730b-4f2e-80b4-eea20b44e91c stopped in database

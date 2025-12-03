@@ -762,6 +762,25 @@ class SuperAIEngine:
             # Import here to avoid circular dependency
             from models import EntryChartPatterns
             
+            # 🔥 FIX Dec 3, 2025: Helper to convert numpy types to native Python types
+            # Bug: numpy.float64 values cause "schema 'np' does not exist" PostgreSQL error
+            def to_native(value, default=None):
+                """Convert numpy types to native Python types for database storage"""
+                if value is None:
+                    return default
+                try:
+                    # Handle numpy types by converting to Python native
+                    if hasattr(value, 'item'):  # numpy scalar
+                        return value.item()
+                    elif hasattr(value, 'tolist'):  # numpy array
+                        return value.tolist()
+                    elif isinstance(value, (int, float, str, bool)):
+                        return value
+                    else:
+                        return float(value) if isinstance(value, (int, float)) else str(value)
+                except (TypeError, ValueError):
+                    return default
+            
             # Get primary signal (bullish/bearish/neutral)
             primary_signal = pattern_analysis.get('primary_signal', 'neutral')
             
@@ -779,63 +798,69 @@ class SuperAIEngine:
                 pattern_parts.append(str(chart_form))
             primary_pattern_value = "_".join(pattern_parts) if pattern_parts else None
             
+            # 🔥 FIX Dec 3, 2025: Pre-compute all numeric values with to_native() to avoid numpy errors
+            rsi_val = to_native(token_data.get('rsi'), 50.0)
+            trend_score_val = to_native(token_data.get('trend_score'), 0.5)
+            vol_5min = to_native(token_data.get('volume_5min'), 0)
+            vol_24h = to_native(token_data.get('volume_24h'), 0)
+            
             # Extract pattern data matching database schema
             entry_pattern = EntryChartPatterns(
                 # Token identification
-                token_address=token_data.get('address', ''),
-                token_symbol=token_data.get('symbol', ''),
+                token_address=str(token_data.get('address', '')),
+                token_symbol=str(token_data.get('symbol', '')),
                 signal_timestamp=datetime.utcnow(),
-                signal_type=token_data.get('signal_type', 'LEARNING'),
+                signal_type=str(token_data.get('signal_type', 'LEARNING')),
                 
-                # Candlestick patterns
-                candlestick_pattern=pattern_analysis.get('primary_pattern', 'none'),
-                candlestick_confidence=pattern_analysis.get('confidence', 0.5),
+                # Candlestick patterns - convert floats to native Python types
+                candlestick_pattern=str(pattern_analysis.get('primary_pattern', 'none')),
+                candlestick_confidence=to_native(pattern_analysis.get('confidence'), 0.5),
                 
                 # Chart formations (if available)
-                chart_formation=pattern_analysis.get('chart_formation', None),
-                formation_signal=primary_signal,
-                formation_confidence=pattern_analysis.get('formation_confidence', 0.5),
+                chart_formation=str(pattern_analysis.get('chart_formation')) if pattern_analysis.get('chart_formation') else None,
+                formation_signal=str(primary_signal),
+                formation_confidence=to_native(pattern_analysis.get('formation_confidence'), 0.5),
                 
-                # Technical indicators
-                rsi=token_data.get('rsi', 50.0),
-                rsi_signal='oversold' if token_data.get('rsi', 50) < 30 else ('overbought' if token_data.get('rsi', 50) > 70 else 'neutral'),
-                trend_direction=token_data.get('trend_direction', 'neutral'),
-                trend_strength=token_data.get('trend_score', 0.5) / 100.0 if token_data.get('trend_score', 0) > 1 else token_data.get('trend_score', 0.5),
+                # Technical indicators - all converted to native Python types
+                rsi=rsi_val,
+                rsi_signal='oversold' if rsi_val < 30 else ('overbought' if rsi_val > 70 else 'neutral'),
+                trend_direction=str(token_data.get('trend_direction', 'neutral')),
+                trend_strength=trend_score_val / 100.0 if trend_score_val > 1 else trend_score_val,
                 
-                # Support/Resistance levels
-                support_level=pattern_analysis.get('support_level', 0.0),
-                resistance_level=pattern_analysis.get('resistance_level', 0.0),
-                entry_position=pattern_analysis.get('entry_position', 'mid_range'),
-                distance_from_support_pct=pattern_analysis.get('distance_from_support_pct', 0.0),
-                distance_from_resistance_pct=pattern_analysis.get('distance_from_resistance_pct', 0.0),
+                # Support/Resistance levels - all converted to native Python types
+                support_level=to_native(pattern_analysis.get('support_level'), 0.0),
+                resistance_level=to_native(pattern_analysis.get('resistance_level'), 0.0),
+                entry_position=str(pattern_analysis.get('entry_position', 'mid_range')),
+                distance_from_support_pct=to_native(pattern_analysis.get('distance_from_support_pct'), 0.0),
+                distance_from_resistance_pct=to_native(pattern_analysis.get('distance_from_resistance_pct'), 0.0),
                 
                 # Fibonacci levels
-                fibonacci_retracement=pattern_analysis.get('fibonacci_level', None),
-                at_fibonacci_level=pattern_analysis.get('is_bounce_zone', False),
+                fibonacci_retracement=to_native(pattern_analysis.get('fibonacci_level')),
+                at_fibonacci_level=bool(pattern_analysis.get('is_bounce_zone', False)),
                 
                 # Volume analysis
-                volume_trend='increasing' if token_data.get('volume_5min', 0) > token_data.get('volume_24h', 0) / 288 else 'stable',
-                volume_breakout=token_data.get('volume_5min', 0) > token_data.get('volume_24h', 0) / 100,
+                volume_trend='increasing' if vol_5min > vol_24h / 288 else 'stable',
+                volume_breakout=vol_5min > vol_24h / 100,
                 
                 # Entry quality
                 entry_quality='GOOD' if primary_signal == 'bullish' else ('POOR' if primary_signal == 'bearish' else 'FAIR'),
-                overextended_signals=token_data.get('overextension_count', 0),
+                overextended_signals=int(to_native(token_data.get('overextension_count'), 0)),
                 
-                # 🔥 FIX Dec 2, 2025: Add missing AI learning fields
+                # 🔥 FIX Dec 2 + Dec 3, 2025: Add missing AI learning fields WITH to_native() conversion
                 primary_pattern=primary_pattern_value,
-                ai_confidence=token_data.get('ai_confidence'),
-                conviction_score=token_data.get('conviction_score'),
-                entry_confidence=token_data.get('entry_confidence'),
-                momentum_score=token_data.get('momentum_score') or token_data.get('price_momentum'),
-                volatility=token_data.get('volatility'),
-                lifecycle_stage=token_data.get('lifecycle_stage'),
-                peak_distance_pct=token_data.get('peak_distance_pct'),
-                h1_change=token_data.get('h1_change') or token_data.get('price_change_1h'),
-                volume_profile=token_data.get('volume_profile') or token_data.get('volume_trend'),
-                signal_category=token_data.get('signal_category'),
+                ai_confidence=to_native(token_data.get('ai_confidence')),
+                conviction_score=int(to_native(token_data.get('conviction_score'), 0)) if token_data.get('conviction_score') is not None else None,
+                entry_confidence=to_native(token_data.get('entry_confidence')),
+                momentum_score=to_native(token_data.get('momentum_score') or token_data.get('price_momentum')),
+                volatility=to_native(token_data.get('volatility')),
+                lifecycle_stage=str(token_data.get('lifecycle_stage')) if token_data.get('lifecycle_stage') else None,
+                peak_distance_pct=to_native(token_data.get('peak_distance_pct')),
+                h1_change=to_native(token_data.get('h1_change') or token_data.get('price_change_1h')),
+                volume_profile=str(token_data.get('volume_profile') or token_data.get('volume_trend', '')) if token_data.get('volume_profile') or token_data.get('volume_trend') else None,
+                signal_category=str(token_data.get('signal_category')) if token_data.get('signal_category') else None,
                 
                 # Also add token_name
-                token_name=token_data.get('name', ''),
+                token_name=str(token_data.get('name', '')),
                 
                 # Outcome tracking (updated later by exit system)
                 final_roi=None,
