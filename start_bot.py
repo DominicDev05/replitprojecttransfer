@@ -891,6 +891,12 @@ async def main():
                                             token_data['trend_direction'] = chart_analysis.get('trend_direction')
                                         if not token_data.get('trend_score'):
                                             token_data['trend_score'] = chart_analysis.get('trend_score')
+                                    
+                                    # 🔥 FIX (Dec 3, 2025): Store super_ai_result in token_data for later database calls
+                                    # Bug: _record_signal_to_database at line 1312 tried to get 'super_ai_result_for_db'
+                                    # but this key was NEVER SET, causing chart patterns to never be saved!
+                                    token_data['super_ai_result_for_db'] = super_ai_result
+                                    logger.info(f"💾 [FIX] Stored super_ai_result_for_db in token_data for {token_name}")
                                 
                                 # 🔥 CRITICAL FIX (Nov 22, 2025): Save chart patterns IMMEDIATELY after AI analysis
                                 # This guarantees patterns are saved before ANY other code path (Telegram, queue, etc.)
