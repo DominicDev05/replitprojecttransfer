@@ -1,0 +1,113 @@
+2025-12-05 04:33:46.78
+4efad411
+User
+2025-12-04 20:33:46,785 - social_verification - WARNING - TweetScout API error 403 for 'WET' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+
+2025-12-05 04:33:47.17
+4efad411
+User
+2025-12-04 20:33:47,170 - social_verification - WARNING - TweetScout API error 403 for '$WET' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-12-05 04:33:47.36
+4efad411
+User
+2025-12-04 20:33:47,368 - social_verification - WARNING - TweetScout API error 403 for '$WET' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-12-05 04:33:47.56
+4efad411
+User
+2025-12-04 20:33:47,566 - social_verification - WARNING - TweetScout API error 403 for '$WET' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-12-05 04:53:51.14
+4efad411
+User
+2025-12-04 20:53:51,143 - social_verification - WARNING - TweetScout API error 403 for 'I have degentia' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-12-05 04:53:51.34
+4efad411
+User
+2025-12-04 20:53:51,342 - social_verification - WARNING - TweetScout API error 403 for 'I have degentia' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-12-05 04:53:51.54
+4efad411
+User
+2025-12-04 20:53:51,544 - social_verification - WARNING - TweetScout API error 403 for 'I have degentia' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-12-05 04:53:51.92
+4efad411
+User
+2025-12-04 20:53:51,927 - social_verification - WARNING - TweetScout API error 403 for 'degentia' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-12-05 04:53:52.12
+4efad411
+User
+2025-12-04 20:53:52,124 - social_verification - WARNING - TweetScout API error 403 for 'degentia' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-12-05 04:53:52.32
+4efad411
+User
+2025-12-04 20:53:52,323 - social_verification - WARNING - TweetScout API error 403 for 'degentia' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-12-05 04:53:52.70
+4efad411
+User
+2025-12-04 20:53:52,707 - social_verification - WARNING - TweetScout API error 403 for '$degentia' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-12-05 04:53:52.90
+4efad411
+User
+2025-12-04 20:53:52,906 - social_verification - WARNING - TweetScout API error 403 for '$degentia' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-12-05 04:57:50.72
+4efad411
+User
+2025-12-04 20:57:50,724 - social_verification - WARNING - TweetScout API error 403 for 'Micro402' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-12-05 04:57:50.92
+4efad411
+User
+2025-12-04 20:57:50,925 - social_verification - WARNING - TweetScout API error 403 for 'Micro402' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-12-05 04:57:51.12
+4efad411
+User
+2025-12-04 20:57:51,123 - social_verification - WARNING - TweetScout API error 403 for 'Micro402' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-12-05 04:57:51.50
+4efad411
+User
+2025-12-04 20:57:51,505 - social_verification - WARNING - TweetScout API error 403 for '$Micro402' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-12-05 04:57:51.70
+4efad411
+User
+2025-12-04 20:57:51,702 - social_verification - WARNING - TweetScout API error 403 for '$Micro402' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-12-05 04:57:51.90
+4efad411
+User
+2025-12-04 20:57:51,903 - social_verification - WARNING - TweetScout API error 403 for '$Micro402' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-12-05 06:39:17.57
+4efad411
+User
+2025-12-04 22:39:17,572 - social_verification - WARNING - TweetScout API error 403 for 'Humidifi' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-12-05 06:39:17.77
+4efad411
+User
+2025-12-04 22:39:17,770 - social_verification - WARNING - TweetScout API error 403 for 'Humidifi' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-12-05 06:39:17.97
+4efad411
+User
+2025-12-04 22:39:17,972 - social_verification - WARNING - TweetScout API error 403 for 'Humidifi' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-12-05 06:39:18.35
+4efad411
+User
+2025-12-04 22:39:18,355 - social_verification - WARNING - TweetScout API error 403 for 'WET' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-12-05 06:39:18.55
+4efad411
+User
+2025-12-04 22:39:18,554 - social_verification - WARNING - TweetScout API error 403 for 'WET' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-12-05 06:39:18.75
+4efad411
+User
+2025-12-04 22:39:18,752 - social_verification - WARNING - TweetScout API error 403 for 'WET' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-12-05 06:39:19.13
+4efad411
+User
+2025-12-04 22:39:19,133 - social_verification - WARNING - TweetScout API error 403 for '$WET' on https://api.tweetscout.io/v2/search-tweets: {'message': 'request limit exceeded'}
+2025-12-05 06:39:19.33
+4efad411
+User
+2025-12-04 22:39:19,333 - social_verification - WARNING - TweetScout API error 403 for '$WET' on https://api.tweetscout.io/v2/tweets/search: {'message': 'request limit exceeded'}
+2025-12-05 06:39:19.52
+4efad411
+User
+2025-12-04 22:39:19,524 - social_verification - WARNING - TweetScout API error 403 for '$WET' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
+2025-12-05 06:39:19.52
+4efad411
+User
+2025-12-04 22:39:19,524 - social_verification - WARNING - TweetScout API error 403 for '$WET' on https://api.tweetscout.io/v2/twitter/search: {'message': 'request limit exceeded'}
