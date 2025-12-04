@@ -415,7 +415,7 @@ class HolderConcentrationAnalyzer:
         
         # 🆕 Wallet cluster detection thresholds
         self.cluster_min_wallets = 3  # Min wallets sharing same source to flag cluster
-        self.cluster_max_allowed_pct = 0.50  # Block if clustered wallets hold >50%
+        self.cluster_max_allowed_pct = 0.25  # Block if clustered wallets hold >25% (lowered Dec 4, 2025)
         
     def _get_from_cache(self, token_address: str) -> Optional[SecurityCheckResponse]:
         """Get cached holder data"""
