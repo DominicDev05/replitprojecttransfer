@@ -1,0 +1,93 @@
+
+2025-12-05 07:39:17.43
+3371a468
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump?timestamp=1764891600000",
+2025-12-05 07:39:17.43
+3371a468
+User
+2025-12-04 23:39:17,437 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump
+2025-12-05 07:39:17.91
+3371a468
+User
+2025-12-04 23:39:17,909 - chart_analyzer - INFO - Retrieved price history for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump: 4 data points
+2025-12-05 07:39:54.81
+3371a468
+User
+2025-12-04 23:39:54,816 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 8uCdddfx...
+2025-12-05 07:39:54.81
+3371a468
+User
+2025-12-04 23:39:54,817 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump
+2025-12-05 07:39:54.81
+3371a468
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump?timestamp=1764891600000",
+2025-12-05 07:39:55.30
+3371a468
+User
+2025-12-04 23:39:55,307 - chart_analyzer - INFO - Retrieved price history for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump: 4 data points
+2025-12-05 07:39:55.31
+3371a468
+User
+2025-12-04 23:39:55,310 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump
+2025-12-05 07:39:55.78
+3371a468
+User
+2025-12-04 23:39:55,780 - chart_analyzer - INFO - Retrieved price history for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump: 4 data points
+2025-12-05 07:39:55.78
+3371a468
+User
+2025-12-04 23:39:55,782 - chart_analyzer - INFO - Using cached price history for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump
+2025-12-05 07:39:56.08
+3371a468
+User
+2025-12-04 23:39:56,086 - technical_context_service - INFO - 📊 CACHE MISS for 8uCdddfx - reason: time_expired_73.1s
+2025-12-05 07:39:56.15
+3371a468
+User
+2025-12-04 23:39:56,157 - technical_context_service - INFO - 📊 Technical scores for 8uCdddfx: trend=0.35, structure=0.00, momentum=0.60 [FRESH]
+2025-12-05 07:40:37.23
+3371a468
+User
+2025-12-04 23:40:37,236 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 8uCdddfx...
+2025-12-05 07:40:37.23
+3371a468
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump?timestamp=1764891600000",
+2025-12-05 07:40:37.23
+3371a468
+User
+2025-12-04 23:40:37,237 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump
+2025-12-05 07:40:37.70
+3371a468
+User
+2025-12-04 23:40:37,705 - chart_analyzer - INFO - Retrieved price history for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump: 4 data points
+2025-12-05 07:41:22.19
+3371a468
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump?timestamp=1764891600000",
+2025-12-05 07:41:22.19
+3371a468
+User
+2025-12-04 23:41:22,189 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 8uCdddfx...
+2025-12-05 07:41:22.19
+3371a468
+User
+2025-12-04 23:41:22,191 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump
+2025-12-05 07:41:22.66
+3371a468
+User
+2025-12-04 23:41:22,662 - chart_analyzer - INFO - Retrieved price history for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump: 4 data points
+2025-12-05 07:41:22.66
+3371a468
+User
+2025-12-04 23:41:22,664 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump
+2025-12-05 07:41:23.14
+3371a468
+User
+2025-12-04 23:41:23,144 - chart_analyzer - INFO - Retrieved price history for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump: 4 data points
+2025-12-05 07:41:23.14
+3371a468
+User
+2025-12-04 23:41:23,145 - chart_analyzer - INFO - Using cached price history for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump

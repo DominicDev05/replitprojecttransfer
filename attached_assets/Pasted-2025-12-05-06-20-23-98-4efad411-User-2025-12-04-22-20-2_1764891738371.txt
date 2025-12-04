@@ -1,0 +1,89 @@
+2025-12-05 06:20:23.98
+4efad411
+User
+2025-12-04 22:20:23,981 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for AcCJyQLU
+2025-12-05 06:27:44.23
+4efad411
+User
+2025-12-04 22:27:44,233 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for Dt4EGQDU
+2025-12-05 06:31:11.21
+4efad411
+User
+2025-12-04 22:31:11,210 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for AcCJyQLU
+2025-12-05 06:31:39.83
+4efad411
+User
+2025-12-04 22:31:39,831 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for HfArm31R
+2025-12-05 06:39:05.83
+4efad411
+User
+2025-12-04 22:39:05,830 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for 6iKF2vci
+2025-12-05 06:42:45.11
+4efad411
+User
+2025-12-04 22:42:45,115 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for Ath1bYuD
+2025-12-05 06:46:19.11
+4efad411
+User
+2025-12-04 22:46:19,113 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for 46xkeTGs
+
+2025-12-05 06:50:54.06
+4efad411
+User
+2025-12-04 22:50:54,061 - pumpfun_security_gate - INFO - 🔍 GoPlus: Checking 8XSPib6Q...
+2025-12-05 06:50:54.48
+4efad411
+User
+2025-12-04 22:50:54,487 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for 8XSPib6Q
+2025-12-05 06:56:02.06
+3371a468
+User
+2025-12-04 22:56:02,061 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for Ch1Nk69Q
+2025-12-05 06:56:16.48
+3371a468
+User
+2025-12-04 22:56:16,481 - pumpfun_security_gate - INFO - 🔍 GoPlus: Checking rUrkrVYy...
+2025-12-05 06:56:16.75
+3371a468
+User
+2025-12-04 22:56:16,750 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for rUrkrVYy
+2025-12-05 07:07:51.80
+3371a468
+User
+2025-12-04 23:07:51,801 - pumpfun_security_gate - INFO - 🔍 GoPlus: Checking rUrkrVYy...
+2025-12-05 07:07:52.08
+3371a468
+User
+2025-12-04 23:07:52,088 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for rUrkrVYy
+2025-12-05 07:12:05.60
+3371a468
+User
+2025-12-04 23:12:05,607 - pumpfun_security_gate - INFO - 🔍 GoPlus: Checking 6iKF2vci...
+2025-12-05 07:12:05.86
+3371a468
+User
+2025-12-04 23:12:05,865 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for 6iKF2vci
+2025-12-05 07:12:41.88
+3371a468
+User
+2025-12-04 23:12:41,889 - pumpfun_security_gate - INFO - 🔍 GoPlus: Checking AzTwfM1B...
+2025-12-05 07:12:42.15
+3371a468
+User
+2025-12-04 23:12:42,157 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for AzTwfM1B
+2025-12-05 07:30:36.79
+3371a468
+User
+2025-12-04 23:30:36,789 - pumpfun_security_gate - INFO - 🔍 GoPlus: Checking 6iKF2vci...
+2025-12-05 07:30:37.10
+3371a468
+User
+2025-12-04 23:30:37,107 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for 6iKF2vci
+2025-12-05 07:34:23.64
+3371a468
+User
+2025-12-04 23:34:23,644 - pumpfun_security_gate - INFO - 🔍 GoPlus: Checking KuqqDWWp...
+2025-12-05 07:34:23.92
+3371a468
+User
+2025-12-04 23:34:23,928 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for KuqqDWWp

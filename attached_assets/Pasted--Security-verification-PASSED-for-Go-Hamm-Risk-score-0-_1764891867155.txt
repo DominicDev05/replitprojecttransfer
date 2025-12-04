@@ -1,0 +1,93 @@
+ ✅ Security verification PASSED for Go Hamm (Risk score: 0/10)
+2025-12-05 07:38:27.31
+3371a468
+User
+2025-12-04 23:38:27,318 - utils.discovery_deduplicator - INFO - ✅ Marked token HAMM (8uCdddfx...) as discovered at MC $108,240
+2025-12-05 07:38:27.55
+3371a468
+User
+2025-12-04 23:38:27,554 - __main__ - INFO - ✅ FIRST TIME DISCOVERY: Go Hamm - Entry MC $108,240
+2025-12-05 07:38:29.60
+3371a468
+User
+2025-12-04 23:38:29,604 - moonshot_detector - INFO - 📉 FADING VOLUME: 5m rate $0/min < 1h $0/min
+2025-12-05 07:38:29.60
+3371a468
+User
+2025-12-04 23:38:29,604 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:38:29.60
+3371a468
+User
+2025-12-04 23:38:29,604 - moonshot_detector - INFO - Momentum Persistence: 40.0%
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,415 - exit_learning_analyzer - INFO - 🎓 Found 12 similar exits: recovery_rate=50.0%, avg_drawdown=0.7%, missed_upside=11.7%
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,415 - dump_depth_predictor - INFO - 📉 DUMP PREDICTION: MINOR (score: 0.0/10, ~0% expected dump)
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,417 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,417 - ai_exit_decision_engine - INFO - Bullish TFs: 1
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,417 - ai_exit_decision_engine - INFO - Dump from ATH: 0.0%
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,417 - ai_exit_decision_engine - INFO - 📊 MOMENTUM & TREND:
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,417 - ai_exit_decision_engine - INFO - Confluence Strength: 0.00
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,417 - ai_exit_decision_engine - INFO - 🔄 MULTI-TIMEFRAME REVERSAL:
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,416 - ai_exit_decision_engine - INFO - 📊 Components: velocity=0.00, support=0.00 (broken=False), reversal=0.00
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,417 - ai_exit_decision_engine - INFO - Max ROI: 3.9%
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,416 - ai_exit_decision_engine - INFO - ⚡ Prospective: 0.00 signals=0
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,417 - ai_exit_decision_engine - INFO - → Full exits require higher danger threshold. Consider partial exit instead.
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,417 - ai_exit_decision_engine - INFO - 🧠 AI EXIT DECISION ANALYSIS
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,417 - ai_exit_decision_engine - INFO - ATH ROI: 3.9%
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,417 - ai_exit_decision_engine - INFO - ⏰ MULTI-TIMEFRAME ANALYSIS:
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,416 - ai_exit_decision_engine - INFO - 🛡️ DANGER INDEX PROTECTION (FULL): Blocking full exit - danger=0.01 < 0.4
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,416 - ai_exit_decision_engine - INFO - 📊 Components: liquidity=0.00, volume=0.10, social=0.00, risk=0.00
+2025-12-05 07:38:31.41
+3371a468
+User
+2025-12-04 23:38:31,417 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available

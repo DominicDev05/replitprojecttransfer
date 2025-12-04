@@ -1,0 +1,105 @@
+2025-12-05 07:38:36.37
+3371a468
+User
+2025-12-04 23:38:36,379 - offline_resistant_tracker - INFO - 🔒 OFFLINE-SAFE TRACKING: Go Hamm_1764891516
+2025-12-05 07:38:36.38
+3371a468
+User
+2025-12-04 23:38:36,383 - offline_resistant_tracker - INFO - ✅ Persistent log tracking successful for Go Hamm_1764891516
+2025-12-05 07:38:36.38
+3371a468
+User
+2025-12-04 23:38:36,387 - offline_resistant_tracker - INFO - ✅ Atomic temp file tracking successful for Go Hamm_1764891516
+2025-12-05 07:38:36.39
+3371a468
+User
+2025-12-04 23:38:36,398 - offline_resistant_tracker - INFO - ✅ Multiple backup tracking successful for Go Hamm_1764891516
+
+2025-12-05 07:38:36.40
+3371a468
+User
+2025-12-04 23:38:36,403 - offline_resistant_tracker - INFO - ✅ Immediate sync successful for Go Hamm_1764891516
+2025-12-05 07:38:36.40
+3371a468
+User
+2025-12-04 23:38:36,404 - offline_resistant_tracker - INFO - 📊 Offline-safe tracking success: 100.0% (4/4)
+2025-12-05 07:38:36.40
+3371a468
+User
+2025-12-04 23:38:36,404 - unified_sender - INFO - ✅ [UnifiedSender] Signal tracked via offline_resistant_tracker
+2025-12-05 07:38:36.82
+3371a468
+User
+2025-12-04 23:38:36,826 - pipeline_metrics_logger - WARNING - ⚠️ DB write attempt 2/3 failed: 'total_tokens_processed' is an invalid keyword argument for TokenProcessingStats
+2025-12-05 07:38:37.59
+3371a468
+User
+2025-12-04 23:38:37,593 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: Go Hamm (LEARNING, Score: 6, AI: 65.0%, Category: CONVICTION_LEARNING)
+2025-12-05 07:38:37.59
+3371a468
+User
+2025-12-04 23:38:37,593 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for Go Hamm (LEARNING)
+2025-12-05 07:38:37.59
+3371a468
+User
+2025-12-04 23:38:37,593 - __main__ - INFO - 📤 Telegram signal sent for Go Hamm
+2025-12-05 07:38:38.14
+3371a468
+User
+2025-12-04 23:38:38,140 - pipeline_metrics_logger - WARNING - ⚠️ DB write attempt 3/3 failed: 'total_tokens_processed' is an invalid keyword argument for TokenProcessingStats
+2025-12-05 07:38:38.43
+3371a468
+User
+2025-12-04 23:38:38,430 - __main__ - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2025-12-05 07:38:38.43
+3371a468
+User
+2025-12-04 23:38:38,431 - __main__ - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.0001087, MC=$108239.76429697937, symbol=HAMM
+2025-12-05 07:38:38.43
+3371a468
+User
+2025-12-04 23:38:38,431 - __main__ - INFO - 📚 [MONITORING STARTUP] Using CONSERVATIVE TP targets for LEARNING: [1.3, 1.5, 2.0]
+2025-12-05 07:38:38.43
+3371a468
+User
+2025-12-04 23:38:38,431 - __main__ - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for Go Hamm (signal_type=LEARNING)
+2025-12-05 07:38:38.43
+3371a468
+User
+2025-12-04 23:38:38,432 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Go Hamm...
+2025-12-05 07:38:38.73
+3371a468
+User
+2025-12-04 23:38:38,730 - token_monitoring_manager - INFO - 🆔 Started monitoring session 85dcd0b4... for HAMM
+2025-12-05 07:38:38.73
+3371a468
+User
+2025-12-04 23:38:38,731 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for HAMM: [2.7, 4.5, 7.2]
+2025-12-05 07:38:38.73
+3371a468
+User
+2025-12-04 23:38:38,731 - exit_strategy_ai - INFO - 🎯 AI-adjusted TP levels: [2.7, 4.5, 7.2] (opportunity: 0.40, timing: 0.30)
+2025-12-05 07:38:38.73
+3371a468
+User
+2025-12-04 23:38:38,732 - token_monitoring_manager - INFO - 🔍 Started monitoring HAMM (8uCdddfx...)
+2025-12-05 07:38:39.05
+3371a468
+User
+2025-12-04 23:38:39,058 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 85dcd0b4... saved to database for HAMM
+2025-12-05 07:38:39.05
+3371a468
+User
+2025-12-04 23:38:39,058 - chart_pattern_saver - INFO - Session ID: 85dcd0b4-5a54-4d...
+2025-12-05 07:38:39.05
+3371a468
+User
+2025-12-04 23:38:39,058 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for HAMM (8uCdddfx...)
+2025-12-05 07:38:39.05
+3371a468
+User
+2025-12-04 23:38:39,058 - chart_pattern_saver - INFO - Entry: $0.00010870 | MC: $108,239 | Signal: LEARNING
+2025-12-05 07:38:39.05
+3371a468
+User
+2025-12-04 23:38:39,058 - token_monitoring_manager - INFO - 🎯 Started monitoring HAMM with 3 TP levels

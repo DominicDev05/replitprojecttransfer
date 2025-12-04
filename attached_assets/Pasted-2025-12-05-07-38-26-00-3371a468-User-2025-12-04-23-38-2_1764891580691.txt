@@ -1,0 +1,80 @@
+2025-12-05 07:38:26.00
+3371a468
+User
+2025-12-04 23:38:26,001 - pumpfun_security_gate - INFO - ✅ Holders: 8uCdddfx PASSED all holder checks (distribution + clusters)
+2025-12-05 07:38:26.00
+3371a468
+User
+2025-12-04 23:38:26,001 - pumpfun_security_gate - INFO - ⚠️ SECURITY GATE: 8uCdddfx - GoPlus UNKNOWN but on-chain PASSED, allowing through
+2025-12-05 07:38:26.00
+3371a468
+User
+2025-12-04 23:38:26,001 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: 8uCdddfx PASSED all checks in 15.98s
+2025-12-05 07:38:27.31
+3371a468
+User
+2025-12-04 23:38:27,318 - utils.discovery_deduplicator - INFO - ✅ Marked token HAMM (8uCdddfx...) as discovered at MC $108,240
+2025-12-05 07:38:28.04
+3371a468
+User
+2025-12-04 23:38:28,047 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump
+2025-12-05 07:38:28.04
+3371a468
+User
+2025-12-04 23:38:28,047 - chart_analyzer - INFO - Using cached price history for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump
+2025-12-05 07:38:36.11
+3371a468
+User
+{"timestamp": "2025-12-04T23:38:36.114054", "event": "TELEGRAM_SEND", "token_address": "8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Go Hamm ($HAMM)\n📐 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump\n\n💎 Market Cap: $108K\n🕙 Created: 3 hours ago\n📈 5min Vol: $3K\n💧 Liquidity: $3", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 2663, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1764891516, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Go Hamm ($HAMM)\n📐 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump\n\n💎 Market Cap: $108K\n🕙 Created: 3 hours ago\n📈 5min Vol: $3K\n💧 Liquidity: $33K\n\n🧠 AI Analysis: High AI confidence (65.0%) but conviction score 4/15 below 5-point quality threshold. Collecting data to improve conviction model.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 65%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 72, "length": 5, "type": "cashtag"}]}}}
+2025-12-05 07:38:36.37
+3371a468
+User
+2025-12-04 23:38:36,378 - unified_sender - INFO - ✅ [UnifiedSender] BACKUP tracking updated: buy for 8uCdddfx...
+2025-12-05 07:38:38.73
+3371a468
+User
+2025-12-04 23:38:38,732 - token_monitoring_manager - INFO - 🔍 Started monitoring HAMM (8uCdddfx...)
+2025-12-05 07:38:39.05
+3371a468
+User
+2025-12-04 23:38:39,058 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for HAMM (8uCdddfx...)
+2025-12-05 07:38:39.96
+3371a468
+User
+2025-12-04 23:38:39,966 - utils.discovery_deduplicator - INFO - ✅ Updated discovered token 8uCdddfx... - signal_type=LEARNING, monitoring=TRUE, session_id=85dcd0b4-5a5...
+2025-12-05 07:38:40.32
+3371a468
+User
+2025-12-04 23:38:40,324 - __main__ - INFO - 💾 [DATABASE] Token: Go Hamm (8uCdddfxYNqx...)
+2025-12-05 07:38:40.32
+3371a468
+User
+2025-12-04 23:38:40,325 - unified_sender - INFO - 💾 [DATABASE WRITE DATA] Address: 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump, MC: $108,240, Monitoring: True
+2025-12-05 07:38:40.56
+3371a468
+User
+2025-12-04 23:38:40,561 - super_ai - INFO - ⏭️ Skipping duplicate entry_chart_patterns for 8uCdddfxYNqx... (already saved 21)
+2025-12-05 07:38:41.68
+3371a468
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump?timestamp=1764891600000",
+2025-12-05 07:38:41.68
+3371a468
+User
+2025-12-04 23:38:41,680 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 8uCdddfx...
+2025-12-05 07:38:41.68
+3371a468
+User
+2025-12-04 23:38:41,681 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump
+2025-12-05 07:38:42.14
+3371a468
+User
+2025-12-04 23:38:42,145 - chart_analyzer - INFO - Retrieved price history for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump: 4 data points
+2025-12-05 07:38:42.61
+3371a468
+User
+2025-12-04 23:38:42,618 - chart_analyzer - INFO - Retrieved price history for 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump: 4 data points
+2025-12-05 07:39:17.43
+3371a468
+User
+2025-12-04 23:39:17,436 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 8uCdddfx...
