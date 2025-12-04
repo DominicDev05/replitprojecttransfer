@@ -1834,6 +1834,10 @@ class TokenMonitoringManager:
             # Convert state to token_data format
             # 🔥 FIX Nov 29, 2025: Include ALL required fields for database persistence
             # Missing fields caused SELL signals to fail database write (recorded only to Telegram)
+            actual_ai_confidence = getattr(state, 'ai_confidence', 0)
+            # 🔥 FIX Dec 4, 2025: Log ai_confidence to verify it's being captured
+            logger.info(f"📊 [AI_CONFIDENCE DEBUG] {state.name} TP signal: ai_confidence from state = {actual_ai_confidence}")
+            
             token_data = {
                 'address': state.address,
                 'name': state.name,
@@ -1847,7 +1851,7 @@ class TokenMonitoringManager:
                 'max_roi': state.max_roi_pct,
                 'entry_signal_type': getattr(state, 'entry_signal_type', 'LEARNING'),
                 'conviction_score': getattr(state, 'conviction_score', 0),
-                'ai_confidence': getattr(state, 'ai_confidence', 50.0),
+                'ai_confidence': actual_ai_confidence,  # 🔥 Use actual value (no default override)
                 'social_score': getattr(state, 'social_score', 50),
                 'signal_category': getattr(state, 'signal_category', 'UNKNOWN'),
             }
@@ -2106,6 +2110,10 @@ class TokenMonitoringManager:
             # Convert state to token_data format
             # 🔥 FIX Nov 29, 2025: Include ALL required fields for database persistence
             # Missing fields caused SELL signals to fail database write (recorded only to Telegram)
+            actual_ai_confidence = getattr(state, 'ai_confidence', 0)
+            # 🔥 FIX Dec 4, 2025: Log ai_confidence to verify it's being captured
+            logger.info(f"📊 [AI_CONFIDENCE DEBUG] {state.name} SELL signal: ai_confidence from state = {actual_ai_confidence}")
+            
             token_data = {
                 'address': state.address,
                 'name': state.name,
@@ -2119,7 +2127,7 @@ class TokenMonitoringManager:
                 'max_roi': state.max_roi_pct,
                 'entry_signal_type': getattr(state, 'entry_signal_type', 'LEARNING'),
                 'conviction_score': getattr(state, 'conviction_score', 0),
-                'ai_confidence': getattr(state, 'ai_confidence', 50.0),
+                'ai_confidence': actual_ai_confidence,  # 🔥 Use actual value (no default override)
                 'social_score': getattr(state, 'social_score', 50),
                 'signal_category': getattr(state, 'signal_category', 'UNKNOWN'),
             }

@@ -891,6 +891,13 @@ async def main():
                                             token_data['trend_direction'] = chart_analysis.get('trend_direction')
                                         if not token_data.get('trend_score'):
                                             token_data['trend_score'] = chart_analysis.get('trend_score')
+                                        # 🔥 FIX Dec 4, 2025: momentum_score was NOT being extracted from chart_analysis
+                                        # chart_pattern_analysis doesn't have it - only chart_analysis does (from chart_analyzer.analyze_token_trend)
+                                        if not token_data.get('momentum_score') or token_data.get('momentum_score', 0) < 1:
+                                            scaled_momentum = chart_analysis.get('momentum_score')
+                                            if scaled_momentum and scaled_momentum >= 1:  # Scaled value is 0-100, not raw 0.0001
+                                                token_data['momentum_score'] = scaled_momentum
+                                                logger.info(f"📊 [FIX] Got scaled momentum_score from chart_analysis: {scaled_momentum}")
                                     
                                     # 🔥 FIX (Dec 3, 2025): Store super_ai_result in token_data for later database calls
                                     # Bug: _record_signal_to_database at line 1312 tried to get 'super_ai_result_for_db'
