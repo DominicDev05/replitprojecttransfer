@@ -762,6 +762,21 @@ class SuperAIEngine:
             # Import here to avoid circular dependency
             from models import EntryChartPatterns
             
+            # 🔥 FIX Dec 4, 2025: Prevent duplicate entry_chart_patterns for same token
+            # The save is called twice (monitoring_active=False then True), causing duplicates
+            token_address = token_data.get('address', '')
+            if token_address:
+                # Check if a record for this token was created in the last 2 minutes
+                from datetime import timedelta
+                two_minutes_ago = datetime.utcnow() - timedelta(minutes=2)
+                existing = db_session.query(EntryChartPatterns).filter(
+                    EntryChartPatterns.token_address == token_address,
+                    EntryChartPatterns.signal_timestamp > two_minutes_ago
+                ).first()
+                if existing:
+                    logger.info(f"⏭️ Skipping duplicate entry_chart_patterns for {token_address[:12]}... (already saved {existing.id})")
+                    return True  # Return True since data already exists
+            
             # 🔥 FIX Dec 3, 2025: Helper to convert numpy types to native Python types
             # Bug: numpy.float64 values cause "schema 'np' does not exist" PostgreSQL error
             def to_native(value, default=None):

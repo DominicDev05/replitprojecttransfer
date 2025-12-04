@@ -338,6 +338,7 @@ def _update_token_performance(token_address: str) -> None:
         logger.info(f"📊 [TOKEN PERFORMANCE] Starting auto-update for {token_address}")
         
         # Get all exits for this token (including AI learning fields)
+        # 🔥 FIX Dec 4, 2025: Added entry_ai_confidence to query for AI learning in token_performance
         exits_query = text("""
             SELECT 
                 token_name,
@@ -361,7 +362,8 @@ def _update_token_performance(token_address: str) -> None:
                 ai_exit_reasoning,
                 percent_to_exit,
                 hours_held,
-                max_roi_pct
+                max_roi_pct,
+                entry_ai_confidence
             FROM exit_signals
             WHERE token_address = :addr
                 ORDER BY exit_timestamp ASC
@@ -390,6 +392,8 @@ def _update_token_performance(token_address: str) -> None:
         entry_age_hours = first_exit[10]
         entry_conviction_score = first_exit[11]
         signal_category = first_exit[12]
+        # 🔥 FIX Dec 4, 2025: Extract entry_ai_confidence for token_performance AI learning
+        entry_ai_confidence = first_exit[22] if len(first_exit) > 22 else None
         
         # 🔥 VALIDATION LAYER: Validate entry metrics before using them
         from validators.metrics import validate_before_db_write
@@ -512,6 +516,9 @@ def _update_token_performance(token_address: str) -> None:
                 existing.signal_category = signal_category
                 existing.total_time_held_hours = total_time_held_hours
                 existing.total_roi_pct = total_roi_pct
+                # 🔥 FIX Dec 4, 2025: Add AI learning fields to token_performance
+                existing.ai_confidence = entry_ai_confidence
+                existing.entry_confidence = entry_ai_confidence  # Same value at entry
                 existing.max_roi_pct = max_roi_pct
                 existing.investment_10_return = investment_10_return
                 existing.outcome_category = outcome_category
@@ -544,6 +551,7 @@ def _update_token_performance(token_address: str) -> None:
                         existing.exit3_percent_sold = ed.get('percent_sold')
             else:
                 # Create new record (including AI learning fields)
+                # 🔥 FIX Dec 4, 2025: Added ai_confidence and entry_confidence for AI learning
                 new_record = TokenPerformance(
                     token_address=token_address,
                     token_name=token_name,
@@ -563,7 +571,9 @@ def _update_token_performance(token_address: str) -> None:
                     total_roi_pct=total_roi_pct,
                     max_roi_pct=max_roi_pct,
                     investment_10_return=investment_10_return,
-                    outcome_category=outcome_category
+                    outcome_category=outcome_category,
+                    ai_confidence=entry_ai_confidence,
+                    entry_confidence=entry_ai_confidence
                 )
                 
                 # Add exits

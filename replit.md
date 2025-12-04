@@ -61,6 +61,24 @@ The ChartAnalyzer calculates explicit support/resistance using swing lows/highs 
 
 ## Recent Critical Fixes
 
+### Dec 4, 2025 (Fix #15): Duplicate entry_chart_patterns (same token saved twice)
+**Issue**: Each signal created 2 entry_chart_patterns rows (e.g., ids 7-8, 9-10, 11-12)
+**Root Cause**: `_record_signal_to_database` called twice: once with `monitoring_active=False`, once with `True`
+**Fix**: super_ai_engine.py: Added deduplication check - if a record for same token_address exists within last 2 minutes, skip the save
+**Verification**: After next signal, check `entry_chart_patterns` has only ONE row per token
+
+### Dec 4, 2025 (Fix #14): token_performance missing ai_confidence and entry_confidence
+**Issue**: `token_performance` table had NULL for `ai_confidence` and `entry_confidence` - exit learning lacked entry context
+**Root Cause**: `_update_token_performance` query didn't SELECT `entry_ai_confidence` from `exit_signals`, and didn't populate these fields in TokenPerformance
+**Fix**: unified_sender.py: Added `entry_ai_confidence` to SQL query, extract it, and add to both new record creation and existing record update
+**Verification**: After next exit, check `token_performance` has `ai_confidence` populated
+
+### Dec 4, 2025 (Fix #13): momentum_score always NULL in entry_chart_patterns
+**Issue**: 0/5 rows had `momentum_score` - AI couldn't learn momentum patterns
+**Root Cause**: chart_analyzer.py calculated `short_momentum` but stored it in nested `indicators` dict, not top-level `analysis_result`
+**Fix**: chart_analyzer.py: Added `momentum_score`, `price_momentum`, `price_slope` to top-level `analysis_result` dict (lines 725-745)
+**Verification**: After next signal, check `entry_chart_patterns.momentum_score` is NOT NULL
+
 ### Dec 3, 2025 (Fix #12): numpy float64 causes "schema 'np' does not exist" PostgreSQL error
 **Issue**: Production logs showed `❌ Failed to save entry pattern to database: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist`
 **Root Cause**: numpy float64 values (like `np.float64(0.5)`) were passed directly to PostgreSQL. When psycopg2 tried to serialize them, it created strings like `np.float64(...)` which PostgreSQL interpreted as schema references.

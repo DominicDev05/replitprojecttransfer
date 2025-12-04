@@ -719,6 +719,13 @@ class ChartAnalyzer:
             # Calculate support/resistance
             sr_analysis = self.calculate_support_resistance(prices, current_price)
             
+            # 🔥 FIX Dec 4, 2025: Calculate momentum_score from short_momentum for AI learning
+            # short_momentum is a slope value, normalize to 0-100 scale
+            short_momentum = indicators.get('short_momentum', 0)
+            price_slope = indicators.get('price_slope', 0)
+            # Momentum score: positive momentum = higher score (50 = neutral, 100 = strong up, 0 = strong down)
+            momentum_score = 50 + min(50, max(-50, short_momentum * 1000))  # Scale small floats to meaningful range
+            
             analysis_result = {
                 'trend_direction': trend_direction,
                 'lifecycle_stage': lifecycle_stage,
@@ -729,6 +736,10 @@ class ChartAnalyzer:
                 'h1_change': indicators.get('change_h1', 0),
                 'h4_change': indicators.get('change_h4', 0),
                 'h24_change': indicators.get('change_h24', 0),
+                # 🔥 FIX Dec 4, 2025: Add momentum fields for AI learning
+                'momentum_score': momentum_score,
+                'price_momentum': short_momentum,
+                'price_slope': price_slope,
                 # 🔥 NEW: Explicit support/resistance data for AI Exit Engine
                 'support_level': sr_analysis.get('support_level', 0),
                 'resistance_level': sr_analysis.get('resistance_level', 0),
