@@ -107,26 +107,15 @@ class PipelineMetricsLogger:
                 existing = session.query(TokenProcessingStats).filter_by(date=today_date).first()
                 
                 if existing:
-                    # Update existing record
-                    existing.total_tokens_processed = daily_data.get('total_decisions', 0)
-                    existing.passed_filters = daily_data.get('high_confidence_bullish', 0)
-                    existing.failed_filters = daily_data.get('learning_signals', 0)
-                    existing.avg_ai_confidence = daily_data.get('avg_ai_confidence', 0)
-                    existing.avg_conviction_score = daily_data.get('avg_conviction_score', 0)
-                    existing.high_conviction_count = daily_data.get('high_confidence_bullish', 0)
-                    existing.learning_signals_count = daily_data.get('learning_signals', 0)
+                    # Update existing record - use correct column names from model
+                    existing.tokens_processed = daily_data.get('total_decisions', 0)
+                    existing.signals_generated = daily_data.get('high_confidence_bullish', 0) + daily_data.get('learning_signals', 0)
                 else:
-                    # Create new record
+                    # Create new record - use only columns that exist in TokenProcessingStats model
                     new_record = TokenProcessingStats(
                         date=today_date,
-                        total_tokens_processed=daily_data.get('total_decisions', 0),
-                        passed_filters=daily_data.get('high_confidence_bullish', 0),
-                        failed_filters=daily_data.get('learning_signals', 0),
-                        avg_processing_time=0.0,
-                        avg_ai_confidence=daily_data.get('avg_ai_confidence', 0),
-                        avg_conviction_score=daily_data.get('avg_conviction_score', 0),
-                        high_conviction_count=daily_data.get('high_confidence_bullish', 0),
-                        learning_signals_count=daily_data.get('learning_signals', 0)
+                        tokens_processed=daily_data.get('total_decisions', 0),
+                        signals_generated=daily_data.get('high_confidence_bullish', 0) + daily_data.get('learning_signals', 0)
                     )
                     session.add(new_record)
                 
