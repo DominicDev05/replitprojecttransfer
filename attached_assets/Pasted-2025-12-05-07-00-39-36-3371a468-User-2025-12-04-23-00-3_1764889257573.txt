@@ -1,0 +1,141 @@
+2025-12-05 07:00:39.36
+3371a468
+User
+2025-12-04 23:00:39,364 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: KuqqDWWp PASSED all checks in 14.32s
+2025-12-05 07:00:39.36
+3371a468
+User
+2025-12-04 23:00:39,364 - pumpfun_security_gate - INFO - ✅ Holders: KuqqDWWp PASSED all holder checks (distribution + clusters)
+
+2025-12-05 07:00:39.36
+3371a468
+User
+2025-12-04 23:00:39,364 - pumpfun_security_gate - INFO - ⚠️ SECURITY GATE: KuqqDWWp - GoPlus UNKNOWN but on-chain PASSED, allowing through
+2025-12-05 07:00:39.86
+3371a468
+User
+2025-12-04 23:00:39,862 - __main__ - INFO - ✅ Security verification PASSED for Emerald (Risk score: 0/10)
+2025-12-05 07:00:40.65
+3371a468
+User
+2025-12-04 23:00:40,656 - utils.discovery_deduplicator - INFO - 🔄 Token KuqqDWWp... already discovered 2 times (first: 2025-12-04 22:51:28.189232)
+2025-12-05 07:00:40.71
+3371a468
+User
+2025-12-04 23:00:40,716 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Emerald (KuqqDWWp...)
+2025-12-05 07:00:40.71
+3371a468
+User
+2025-12-04 23:00:40,716 - __main__ - WARNING - First discovered: 2025-12-04 22:51:28.189232
+2025-12-05 07:00:40.71
+3371a468
+User
+2025-12-04 23:00:40,717 - __main__ - WARNING - ✅ Security verified, but blocking duplicate to prevent confused ROI calculations
+2025-12-05 07:00:40.71
+3371a468
+User
+2025-12-04 23:00:40,716 - __main__ - WARNING - Discovery count: 2
+2025-12-05 07:00:40.71
+3371a468
+User
+2025-12-04 23:00:40,717 - __main__ - WARNING - Monitoring started: False
+2025-12-05 07:00:40.71
+3371a468
+User
+2025-12-04 23:00:40,717 - __main__ - WARNING - Was signaled: False (None)
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,720 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Marcus the sealion - retry system candidate
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,720 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Marcus the sealion
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,721 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Marcus the sealion - allowing processing
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,724 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Marcus the sealion passed all deduplication layers
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,725 - __main__ - INFO - 💾 Saved Marcus the sealion (A73eJNCt...) to memory to prevent reprocessing
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,725 - dexscreener_data_verifier - INFO - Using cached DexScreener data for A73eJNCtVmWG87FA2maixSkBnG6gEhgiHAE8RYAfpump
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,725 - __main__ - INFO - 🔍 Verifying data with DexScreener for Marcus the sealion
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,725 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $39,273 → $42,973 for Marcus the sealion (using accurate on-chain data (was $39,273))
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,726 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $1,413,801 for Marcus the sealion (missing data)
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,726 - chart_analyzer - INFO - 🔍 Starting chart analysis for A73eJNCtVmWG87FA2maixSkBnG6gEhgiHAE8RYAfpump
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,726 - __main__ - INFO - 📈 Analyzing chart trends for Marcus the sealion
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,726 - dexscreener_data_verifier - INFO - ✅ Data corrected for Marcus the sealion using DexScreener
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,726 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Marcus the sealion (missing data)
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,726 - __main__ - INFO - ✅ Data corrected by DexScreener for Marcus the sealion
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,726 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $5,698 for Marcus the sealion (missing data)
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,727 - chart_analyzer - INFO - Using cached price history for A73eJNCtVmWG87FA2maixSkBnG6gEhgiHAE8RYAfpump
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,728 - chart_analyzer - INFO - Distance to support: 18.1% (far_from_support)
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,728 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00013531 (weak), Resistance=$0.00018248 (weak)
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,728 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=3
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,728 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000025, peak_distance=9.5%, h1_change=47.1%, entry_signal=GOOD_MOMENTUM
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,728 - chart_analyzer - INFO - Distance to resistance: 10.5% (far_from_resistance)
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,728 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,729 - __main__ - INFO - 📊 CHART ANALYSIS: Marcus the sealion - bullish trend (score: 3, stage: growth)
+2025-12-05 07:00:40.72
+3371a468
+User
+2025-12-04 23:00:40,729 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
