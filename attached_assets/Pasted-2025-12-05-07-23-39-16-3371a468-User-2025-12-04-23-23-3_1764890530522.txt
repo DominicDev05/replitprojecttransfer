@@ -1,0 +1,145 @@
+2025-12-05 07:23:39.16
+3371a468
+User
+2025-12-04 23:23:39,164 - pumpfun_security_gate - INFO - ✅ Cluster Detection: A73eJNCt PASSED (no dangerous clusters found)
+2025-12-05 07:23:39.16
+3371a468
+User
+2025-12-04 23:23:39,165 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: A73eJNCt PASSED all checks in 14.66s
+
+2025-12-05 07:23:39.16
+3371a468
+User
+2025-12-04 23:23:39,165 - pumpfun_security_gate - INFO - ⚠️ SECURITY GATE: A73eJNCt - GoPlus UNKNOWN but on-chain PASSED, allowing through
+2025-12-05 07:23:39.81
+3371a468
+User
+2025-12-04 23:23:39,817 - __main__ - INFO - ✅ Security verification PASSED for Marcus the sealion (Risk score: 0/10)
+2025-12-05 07:23:40.87
+3371a468
+User
+2025-12-04 23:23:40,872 - utils.discovery_deduplicator - INFO - 🔄 Token A73eJNCt... already discovered 101 times (first: 2025-12-04 14:40:46.813208)
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,953 - __main__ - WARNING - First discovered: 2025-12-04 14:40:46.813208
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,953 - __main__ - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Marcus the sealion (A73eJNCt...)
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,953 - __main__ - WARNING - Discovery count: 101
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,953 - __main__ - WARNING - Was signaled: False (None)
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,953 - __main__ - WARNING - Monitoring started: False
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,954 - __main__ - WARNING - ✅ Security verified, but blocking duplicate to prevent confused ROI calculations
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,955 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,955 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,955 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-12-05 07:23:40.95
+3371a468
+User
+2025-12-04 23:23:40,956 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
