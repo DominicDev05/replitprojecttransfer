@@ -1,0 +1,105 @@
+2025-12-05 07:23:20.15
+3371a468
+User
+2025-12-04 23:23:20,158 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 7 wallets from source 49x4rcuH... holding 26.9%
+
+2025-12-05 07:23:20.15
+3371a468
+User
+2025-12-04 23:23:20,159 - pumpfun_security_gate - INFO - ✅ Cluster Detection: KuqqDWWp PASSED (no dangerous clusters found)
+2025-12-05 07:23:27.33
+3371a468
+User
+2025-12-04 23:23:27,337 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 15 holder funding sources...
+2025-12-05 07:23:39.16
+3371a468
+User
+2025-12-04 23:23:39,164 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 5 wallets from source 94zawhkg... holding 19.4%
+2025-12-05 07:23:39.16
+3371a468
+User
+2025-12-04 23:23:39,164 - pumpfun_security_gate - INFO - ✅ Cluster Detection: A73eJNCt PASSED (no dangerous clusters found)
+2025-12-05 07:26:51.36
+3371a468
+User
+2025-12-04 23:26:51,367 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Analyzing top holders for 4zXXrn3V...
+2025-12-05 07:26:53.55
+3371a468
+User
+2025-12-04 23:26:53,556 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 15 holder funding sources...
+2025-12-05 07:27:01.29
+3371a468
+User
+2025-12-04 23:27:01,290 - pumpfun_security_gate - INFO - ✅ Cluster Detection: 4zXXrn3V PASSED (no dangerous clusters found)
+2025-12-05 07:27:01.29
+3371a468
+User
+2025-12-04 23:27:01,290 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 8 wallets from source E7wHJrrY... holding 32.3%
+2025-12-05 07:30:27.21
+3371a468
+User
+2025-12-04 23:30:27,218 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 15 holder funding sources...
+2025-12-05 07:30:34.57
+3371a468
+User
+2025-12-04 23:30:34,577 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 7 wallets from source 4UZSBgvs... holding 29.5%
+2025-12-05 07:30:34.57
+3371a468
+User
+2025-12-04 23:30:34,577 - pumpfun_security_gate - INFO - ✅ Cluster Detection: Ch1Nk69Q PASSED (no dangerous clusters found)
+2025-12-05 07:30:49.53
+3371a468
+User
+2025-12-04 23:30:49,532 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 9 wallets from source CofcT8ys... holding 41.2%
+2025-12-05 07:30:49.53
+3371a468
+User
+2025-12-04 23:30:49,532 - pumpfun_security_gate - INFO - ✅ Cluster Detection: 6iKF2vci PASSED (no dangerous clusters found)
+2025-12-05 07:33:56.92
+3371a468
+User
+2025-12-04 23:33:56,929 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 15 holder funding sources...
+2025-12-05 07:34:07.22
+3371a468
+User
+2025-12-04 23:34:07,229 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 3 wallets from source HV1KXxWF... holding 11.2%
+2025-12-05 07:34:07.22
+3371a468
+User
+2025-12-04 23:34:07,229 - pumpfun_security_gate - INFO - ✅ Cluster Detection: Ath1bYuD PASSED (no dangerous clusters found)
+2025-12-05 07:34:22.03
+3371a468
+User
+2025-12-04 23:34:22,036 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 4 wallets from source 5x5cNQNc... holding 17.5%
+2025-12-05 07:34:22.03
+3371a468
+User
+2025-12-04 23:34:22,037 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 6 wallets from source 4KTfNCsd... holding 21.6%
+2025-12-05 07:34:22.03
+3371a468
+User
+2025-12-04 23:34:22,037 - pumpfun_security_gate - INFO - ✅ Cluster Detection: 46xkeTGs PASSED (no dangerous clusters found)
+2025-12-05 07:34:26.81
+3371a468
+User
+2025-12-04 23:34:26,818 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 15 holder funding sources...
+2025-12-05 07:34:39.03
+3371a468
+User
+2025-12-04 23:34:39,039 - pumpfun_security_gate - INFO - ✅ Cluster Detection: KuqqDWWp PASSED (no dangerous clusters found)
+2025-12-05 07:34:39.03
+3371a468
+User
+2025-12-04 23:34:39,039 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 6 wallets from source 49x4rcuH... holding 25.5%
+2025-12-05 07:34:46.67
+3371a468
+User
+2025-12-04 23:34:46,676 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 15 holder funding sources...
+2025-12-05 07:34:59.57
+3371a468
+User
+2025-12-04 23:34:59,573 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 4 wallets from source 2E3WcGwg... holding 16.8%
+2025-12-05 07:34:59.57
+3371a468
+User
+2025-12-04 23:34:59,574 - pumpfun_security_gate - INFO - ✅ Cluster Detection: EUSVu9SK PASSED (no dangerous clusters found)
