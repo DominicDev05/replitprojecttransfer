@@ -143,6 +143,8 @@ class SuperAIEngine:
             market_cap = token_data.get('market_cap', 0)
             liquidity = token_data.get('liquidity', 0)
             social_score = token_data.get('social_score', 50)
+            social_available = token_data.get('social_available', True)  # Assume available for legacy data
+            social_boost = token_data.get('social_boost', 0)  # Pre-calculated boost from social assessment
             age_hours = token_data.get('age_hours', 24)
             token_name = token_data.get('name', '').lower()
             volume_24h = token_data.get('volume_24h', 0)
@@ -152,28 +154,33 @@ class SuperAIEngine:
             # 🔥 CRITICAL LOGGING: Input features for pattern matching verification
             logger.info(f"📊 [SUPER AI INPUT] MC=${market_cap:,.0f}, Liq=${liquidity:,.0f}, Social={social_score}, Age={age_hours:.1f}h")
             logger.info(f"📊 [SUPER AI INPUT] Volume24h=${volume_24h:,.0f}, Tweets={tweet_count}, Users={unique_users}")
+            logger.info(f"📊 [SOCIAL AS BONUS] Available={social_available}, Boost=+{social_boost}%")
             
             # Base confidence starts at 50% (neutral)
             confidence = 50.0
             confidence_factors = []
             
-            # === SOCIAL SCORE BOOST (0-20%) ===
-            if social_score >= 80:
-                boost = 20
-                confidence += boost
-                confidence_factors.append(f"+{boost}% (viral social activity)")
-            elif social_score >= 60:
-                boost = 12
-                confidence += boost
-                confidence_factors.append(f"+{boost}% (strong social presence)")
-            elif social_score >= 40:
-                boost = 5
-                confidence += boost
-                confidence_factors.append(f"+{boost}% (moderate social activity)")
-            elif social_score < 25:
-                penalty = 15
-                confidence -= penalty
-                confidence_factors.append(f"-{penalty}% (weak social engagement)")
+            # === SOCIAL AS BONUS (Dec 5, 2025) ===
+            # Social data is a BONUS, not a rejection gate
+            # - If social data available: apply the pre-calculated social_boost
+            # - If social data NOT available: apply neutral (no boost, no penalty)
+            if social_available:
+                # Apply the pre-calculated social_boost from social_verification.py
+                # social_boost is already calculated: 15 for strong, 10 for moderate, 5 for weak, 0 for minimal
+                if social_boost > 0:
+                    confidence += social_boost
+                    confidence_factors.append(f"+{social_boost}% (social bonus: {social_score}/100)")
+                    logger.info(f"✅ [SOCIAL BONUS APPLIED] +{social_boost}% confidence from social score {social_score}")
+                else:
+                    # Social data available but very weak - no boost, no penalty
+                    confidence_factors.append(f"+0% (social present but minimal)")
+                # NOTE: No penalty for weak social - it's a bonus system now!
+                # Tokens with weak social still get evaluated by chart patterns and historical data
+            else:
+                # No social data available - NEUTRAL (no penalty, no boost)
+                # Token will be judged by chart patterns and historical similarity
+                confidence_factors.append(f"+0% (social data pending - neutral)")
+                logger.info(f"📊 [SOCIAL AS BONUS] No social data - AI will judge by chart patterns and history")
             
             # === LIQUIDITY SAFETY (0-15%) ===
             if liquidity > 0 and market_cap > 0:

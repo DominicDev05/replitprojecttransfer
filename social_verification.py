@@ -81,9 +81,29 @@ class SocialVerifier:
         
         return cleaned
     
+    async def assess_social(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Assess token social presence - returns bonus scoring, NOT pass/fail gate.
+        (Dec 5, 2025) Social is now a BONUS, not a rejection reason.
+        No social data = neutral (token proceeds to AI with baseline confidence)
+        Social data available = positive boost to AI confidence
+        """
+        return await self._assess_social_internal(token_data)
+    
     async def verify_token_social(self, token_data: Dict[str, Any]) -> Tuple[bool, Dict[str, Any]]:
         """
-        Verify token social viability using TweetScout API with DYNAMIC MARKET CAP THRESHOLDS
+        DEPRECATED: Use assess_social() instead.
+        This now returns (True, assessment) always to allow all tokens through.
+        Social is a BONUS, not a gate.
+        """
+        assessment = await self._assess_social_internal(token_data)
+        # Always return True - social doesn't block anymore
+        return True, assessment
+    
+    async def _assess_social_internal(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
+        """
+        Internal social assessment - returns metrics and bonus, never blocks.
+        (Dec 5, 2025) SOCIAL AS BONUS system - no rejection on missing data.
         """
         try:
             token_name = token_data.get("name", "Unknown")
@@ -139,20 +159,28 @@ class SocialVerifier:
             social_metrics = await self._get_social_metrics(token_symbol, token_name)
             
             if not social_metrics:
-                logger.info(f"❌ No TweetScout data for {token_name} - using intelligent fallback scoring")
+                logger.info(f"📊 No TweetScout data for {token_name} - SOCIAL AS BONUS: proceeding with neutral score")
                 # Intelligent fallback based on token characteristics
                 social_metrics = self._generate_fallback_social_score(token_data, token_name, token_symbol)
                 if not social_metrics:
-                    return False, {
-                        "social_score": 0,
+                    # 🆕 SOCIAL AS BONUS (Dec 5, 2025): No data = neutral, NOT rejection
+                    logger.info(f"✅ [SOCIAL_NEUTRAL] {token_name}: No social data - proceeding to AI with baseline confidence")
+                    return {
+                        "social_score": 50,  # Neutral baseline (not 0!)
+                        "social_available": False,  # Flag for AI to know social is missing
+                        "social_boost": 0,  # No bonus, but no penalty either
+                        "social_status": "no_data",
                         "mention_count_24h": 0,
                         "engagement_24h": 0,
-                        "sentiment_score": 0,
+                        "sentiment_score": 50,  # Neutral
                         "momentum_score": 0,
                         "viral_score": 0,
                         "unique_users": 0,
-                        "api_source": "Fallback",
-                        "social_verification_status": "no_data"
+                        "tweet_count": 0,
+                        "avg_engagement": 0,
+                        "engagement_ratio": 0,
+                        "api_source": "NoData",
+                        "social_verification_status": "neutral_no_data"
                     }
             
             # Use the social score calculated in _analyze_tweets (no re-calculation)
@@ -223,6 +251,7 @@ class SocialVerifier:
                 
             else:
                 # Fallback to simplified scoring using ORIGINAL TweetScout score
+                verified_boost = 0  # No verified boost in fallback mode
                 social_score = original_social_score + verified_boost
                 is_viable = (
                     original_social_score >= 20 or  # BALANCED: 50→20 for new tokens
@@ -242,8 +271,24 @@ class SocialVerifier:
             real_volume_5min = token_data.get('vol_5min', 0) or token_data.get('volume_5min', 0)
             real_volume_30min = token_data.get('volume_30min_avg', 0) or (real_volume_5min * 0.5 if real_volume_5min > 0 else 1)
             
+            # 🆕 SOCIAL AS BONUS (Dec 5, 2025): Calculate social_boost based on metrics
+            # Strong social = positive boost (up to +15% AI confidence)
+            # Weak social = small boost or neutral (0-5%)
+            # No social = already handled above (returns neutral)
+            if is_viable and social_score >= 70:
+                social_boost = 15  # Strong social presence = big confidence boost
+            elif is_viable and social_score >= 50:
+                social_boost = 10  # Good social presence = moderate boost
+            elif social_score >= 30:
+                social_boost = 5   # Some social presence = small boost
+            else:
+                social_boost = 0   # Minimal social = no boost, but no penalty either
+            
             social_details = {
                 "social_score": social_score,
+                "social_available": True,  # We have social data
+                "social_boost": social_boost,  # Confidence boost for AI
+                "social_status": "strong" if social_score >= 70 else ("moderate" if social_score >= 50 else "weak"),
                 "mention_count_24h": mention_count,
                 "engagement_24h": social_metrics.get('engagement_24h', 0),
                 "sentiment_score": social_metrics.get('sentiment_score', 50),
@@ -251,7 +296,7 @@ class SocialVerifier:
                 "viral_score": social_metrics.get('viral_score', 0),
                 "unique_users": unique_users,
                 "api_source": "TweetScout",
-                "social_verification_status": "passed" if is_viable else "rejected",
+                "social_verification_status": "available",  # Always "available" when we have data
                 
                 # V2 Conviction Scoring Fields
                 "tweet_count": mention_count,  # Map mention_count to tweet_count for V2 scoring
@@ -261,27 +306,33 @@ class SocialVerifier:
                 "volume_30min_avg": real_volume_30min
             }
             
-            # 🔥 EXPLICIT PASS/FAIL LOGGING for easy production debugging (Dec 5, 2025)
-            if is_viable:
-                logger.info(f"✅ [SOCIAL_PASS] {token_name}: Score={social_score}/100, Tweets={mention_count}, Users={unique_users}, AvgEng={avg_engagement:.1f}")
-            else:
-                logger.info(f"❌ [SOCIAL_FAIL] {token_name}: Score={social_score}/100, Tweets={mention_count}, Users={unique_users}, AvgEng={avg_engagement:.1f}")
+            # 🔥 SOCIAL AS BONUS LOGGING (Dec 5, 2025)
+            logger.info(f"✅ [SOCIAL_BONUS] {token_name}: Score={social_score}/100, Boost=+{social_boost}%, Tweets={mention_count}, Users={unique_users}")
+            logger.info(f"   Social status: {social_details['social_status']} → Token proceeds to AI analysis")
             
-            return is_viable, social_details
+            return social_details
             
         except Exception as e:
             logger.error(f"Error in social verification for {token_data.get('name', 'Unknown')}: {e}")
-            # Return failure on error - no fallback
-            return False, {
-                "social_score": 0,
+            # 🆕 SOCIAL AS BONUS (Dec 5, 2025): Error = neutral, NOT rejection
+            # Token still proceeds to AI analysis with baseline confidence
+            logger.info(f"✅ [SOCIAL_ERROR_NEUTRAL] {token_data.get('name', 'Unknown')}: API error - proceeding to AI with baseline")
+            return {
+                "social_score": 50,  # Neutral baseline
+                "social_available": False,
+                "social_boost": 0,  # No boost, but no penalty
+                "social_status": "error",
                 "mention_count_24h": 0,
                 "engagement_24h": 0,
-                "sentiment_score": 0,
+                "sentiment_score": 50,
                 "momentum_score": 0,
                 "viral_score": 0,
                 "unique_users": 0,
+                "tweet_count": 0,
+                "avg_engagement": 0,
+                "engagement_ratio": 0,
                 "api_source": "Error",
-                "social_verification_status": "failed_error"
+                "social_verification_status": "neutral_error"
             }
     
     @retry(

@@ -786,109 +786,122 @@ async def main():
                                 'volatility': 0
                             })
 
-                        # Social verification
-                        logger.info(f"🐦 Running social verification for {token_name}")
-                        is_socially_viable, social_details = await social_verifier.verify_token_social(token_data)
+                        # 🆕 SOCIAL AS BONUS (Dec 5, 2025): Social assessment, NOT gate
+                        # Social data is a BONUS to AI confidence, not a rejection reason
+                        logger.info(f"🐦 Running social assessment for {token_name}")
+                        social_details = await social_verifier.assess_social(token_data)
+                        
+                        social_available = social_details.get("social_available", False)
+                        social_boost = social_details.get("social_boost", 0)
+                        social_status = social_details.get("social_status", "unknown")
+                        
+                        if social_available:
+                            logger.info(f"✅ Social data AVAILABLE for {token_name}: {social_status} (+{social_boost}% boost)")
+                        else:
+                            logger.info(f"📊 No social data for {token_name} - proceeding to AI with baseline confidence")
+                        
+                        # Track social assessment for metrics (always passes now)
+                        rejection_tracker.log_success(token_data, "SOCIAL_ASSESSMENT")
+                        berlin_scheduler.log_social_passed()
 
-                        if is_socially_viable:
-                            logger.info(f"✅ Social verification PASSED for {token_name}")
-                            rejection_tracker.log_success(token_data, "SOCIAL_VERIFICATION")
+                        # Map social data for AI scoring (includes social_available and social_boost)
+                        token_data.update({
+                            "social_score": social_details.get("social_score", 50),  # Neutral baseline if no data
+                            "social_available": social_available,
+                            "social_boost": social_boost,
+                            "social_status": social_status,
+                            "tweet_count": social_details.get("tweet_count", 0),
+                            "unique_users": social_details.get("unique_users", 0),
+                            "avg_engagement": social_details.get("avg_engagement", 0),
+                            "engagement_ratio": social_details.get("engagement_ratio", 0),
+                            "volume_5min": social_details.get("volume_5min", 0),
+                            "volume_30min_avg": social_details.get("volume_30min_avg", 1),
+                            "price_slope": 1,  # Positive momentum assumed
+                            "narrative_match": True
+                        })
 
-                            # Track social pass for hourly metrics
-                            berlin_scheduler.log_social_passed()
+                        # HISTORICAL MEMORY ANALYSIS
+                        logger.info(f"🧠 Analyzing historical patterns for {token_name}")
+                        try:
+                            from historical_memory import historical_memory
+                            similar_tokens = historical_memory.find_similar_tokens(token_data)
 
-                            # Map data for conviction scoring
-                            token_data.update({
-                                "social_score": social_details.get("social_score", 0),
-                                "tweet_count": social_details.get("tweet_count", 0),
-                                "unique_users": social_details.get("unique_users", 0),
-                                "avg_engagement": social_details.get("avg_engagement", 0),
-                                "engagement_ratio": social_details.get("engagement_ratio", 0),
-                                "volume_5min": social_details.get("volume_5min", 0),
-                                "volume_30min_avg": social_details.get("volume_30min_avg", 1),
-                                "price_slope": 1,  # Positive momentum assumed
-                                "narrative_match": True
-                            })
+                            if similar_tokens:
+                                historical_analysis = historical_memory.analyze_historical_outcomes(similar_tokens)
+                                token_data['historical_analysis'] = historical_analysis
 
-                            # HISTORICAL MEMORY ANALYSIS
-                            logger.info(f"🧠 Analyzing historical patterns for {token_name}")
-                            try:
-                                from historical_memory import historical_memory
-                                similar_tokens = historical_memory.find_similar_tokens(token_data)
+                                logger.info(f"🔍 Historical analysis: {historical_analysis['success_rate']}% success rate, "
+                                          f"{historical_analysis['confidence']}% confidence → {historical_analysis['prediction']}")
+                            else:
+                                logger.info(f"📊 No similar historical patterns found for {token_name}")
+                                token_data['historical_analysis'] = {'success_rate': 50, 'confidence': 30, 'prediction': 'insufficient_data'}
 
-                                if similar_tokens:
-                                    historical_analysis = historical_memory.analyze_historical_outcomes(similar_tokens)
-                                    token_data['historical_analysis'] = historical_analysis
+                        except Exception as e:
+                            logger.warning(f"Historical analysis failed for {token_name}: {e}")
+                            token_data['historical_analysis'] = {'success_rate': 50, 'confidence': 30, 'prediction': 'error'}
 
-                                    logger.info(f"🔍 Historical analysis: {historical_analysis['success_rate']}% success rate, "
-                                              f"{historical_analysis['confidence']}% confidence → {historical_analysis['prediction']}")
-                                else:
-                                    logger.info(f"📊 No similar historical patterns found for {token_name}")
-                                    token_data['historical_analysis'] = {'success_rate': 50, 'confidence': 30, 'prediction': 'insufficient_data'}
+                        # 🚀 SUPER AI ENGINE: Unified intelligence system with dual signal types
+                        try:
+                            # Prepare comprehensive token data for super AI
+                            # 🔥 FIX (Nov 23, 2025): Added 'address' field for chart pattern analysis
+                            # 🆕 Dec 5, 2025: Added social_available and social_boost for SOCIAL AS BONUS system
+                            ai_token_data = {
+                                'address': token_data.get('address', ''),  # CRITICAL: Required for chart pattern fetching
+                                'name': token_data.get('name', 'Unknown'),
+                                'symbol': token_data.get('symbol', ''),  # Also useful for logging
+                                'market_cap': token_data.get('market_cap', 0),
+                                'liquidity': token_data.get('liquidity', 0),
+                                'social_score': token_data.get('social_score', 50),
+                                'social_available': token_data.get('social_available', False),  # New field
+                                'social_boost': token_data.get('social_boost', 0),  # New field
+                                'age_hours': token_data.get('age_hours', 24),
+                                'volume_24h': token_data.get('volume_24h', 0),
+                                'volume_5min': token_data.get('volume_5min', 0),
+                                'tweet_count': token_data.get('tweet_count', 0),
+                                'unique_users': token_data.get('unique_users', 0),
+                                'trending_acceleration': token_data.get('trending_acceleration', 1.0),
+                                'risk_score': token_data.get('risk_score', 0),
+                                'trend_direction': token_data.get('trend_direction', 'neutral'),
+                                'trend_score': token_data.get('trend_score', 0),
+                                'current_price': token_data.get('current_price', 0)  # Also useful for chart analysis
+                            }
 
-                            except Exception as e:
-                                logger.warning(f"Historical analysis failed for {token_name}: {e}")
-                                token_data['historical_analysis'] = {'success_rate': 50, 'confidence': 30, 'prediction': 'error'}
+                            # Analyze token with super AI (use getter to access initialized singleton)
+                            super_ai_result = get_super_ai().analyze_token(ai_token_data)
 
-                            # 🚀 SUPER AI ENGINE: Unified intelligence system with dual signal types
-                            try:
-                                # Prepare comprehensive token data for super AI
-                                # 🔥 FIX (Nov 23, 2025): Added 'address' field for chart pattern analysis
-                                ai_token_data = {
-                                    'address': token_data.get('address', ''),  # CRITICAL: Required for chart pattern fetching
-                                    'name': token_data.get('name', 'Unknown'),
-                                    'symbol': token_data.get('symbol', ''),  # Also useful for logging
-                                    'market_cap': token_data.get('market_cap', 0),
-                                    'liquidity': token_data.get('liquidity', 0),
-                                    'social_score': token_data.get('social_score', 50),
-                                    'age_hours': token_data.get('age_hours', 24),
-                                    'volume_24h': token_data.get('volume_24h', 0),
-                                    'volume_5min': token_data.get('volume_5min', 0),
-                                    'tweet_count': token_data.get('tweet_count', 0),
-                                    'unique_users': token_data.get('unique_users', 0),
-                                    'trending_acceleration': token_data.get('trending_acceleration', 1.0),
-                                    'risk_score': token_data.get('risk_score', 0),
-                                    'trend_direction': token_data.get('trend_direction', 'neutral'),
-                                    'trend_score': token_data.get('trend_score', 0),
-                                    'current_price': token_data.get('current_price', 0)  # Also useful for chart analysis
-                                }
+                            signal_type_decision = super_ai_result.get('signal_type', 'REJECT')
+                            final_confidence = super_ai_result.get('confidence', 0)
+                            ai_reasoning = super_ai_result.get('ai_reasoning', 'AI analysis completed')
+                            signal_category = super_ai_result.get('category', 'UNKNOWN')
 
-                                # Analyze token with super AI (use getter to access initialized singleton)
-                                super_ai_result = get_super_ai().analyze_token(ai_token_data)
-
-                                signal_type_decision = super_ai_result.get('signal_type', 'REJECT')
-                                final_confidence = super_ai_result.get('confidence', 0)
-                                ai_reasoning = super_ai_result.get('ai_reasoning', 'AI analysis completed')
-                                signal_category = super_ai_result.get('category', 'UNKNOWN')
-
-                                logger.info(f"🤖 SUPER AI DECISION: {token_name} → {signal_type_decision} ({final_confidence:.1f}%)")
-                                logger.info(f"   Category: {signal_category}")
-                                logger.info(f"   Reasoning: {ai_reasoning[:150]}...")
+                            logger.info(f"🤖 SUPER AI DECISION: {token_name} → {signal_type_decision} ({final_confidence:.1f}%)")
+                            logger.info(f"   Category: {signal_category}")
+                            logger.info(f"   Reasoning: {ai_reasoning[:150]}...")
+                            
+                            # 🔥 FIX (Dec 2, 2025): Add AI learning fields to token_data BEFORE database save
+                            # Previous fix was in wrong location - fields must be set BEFORE _record_signal_to_database
+                            if signal_type_decision in ["BUY", "LEARNING"]:
+                                # Calculate conviction_score NOW (before database save)
+                                early_conviction_score = int(final_confidence / 10)
                                 
-                                # 🔥 FIX (Dec 2, 2025): Add AI learning fields to token_data BEFORE database save
-                                # Previous fix was in wrong location - fields must be set BEFORE _record_signal_to_database
-                                if signal_type_decision in ["BUY", "LEARNING"]:
-                                    # Calculate conviction_score NOW (before database save)
-                                    early_conviction_score = int(final_confidence / 10)
-                                    
-                                    # Add all AI learning fields to token_data for database persistence
-                                    token_data['conviction_score'] = early_conviction_score
-                                    token_data['entry_confidence'] = final_confidence
-                                    token_data['ai_confidence'] = final_confidence
-                                    token_data['signal_category'] = signal_category
-                                    
-                                    # Get chart analysis fields from super_ai_result
-                                    chart_pattern_analysis = super_ai_result.get('chart_pattern_analysis', {})
-                                    if chart_pattern_analysis:
-                                        token_data['lifecycle_stage'] = chart_pattern_analysis.get('lifecycle_stage')
-                                        token_data['peak_distance_pct'] = chart_pattern_analysis.get('peak_distance_pct')
-                                        token_data['h1_change'] = chart_pattern_analysis.get('h1_change') or chart_pattern_analysis.get('change_h1')
-                                        token_data['volume_profile'] = chart_pattern_analysis.get('volume_profile') or chart_pattern_analysis.get('volume_trend')
-                                        token_data['momentum_score'] = chart_pattern_analysis.get('momentum_score') or chart_pattern_analysis.get('price_momentum')
-                                        token_data['volatility'] = chart_pattern_analysis.get('volatility')
-                                        token_data['trend_direction'] = chart_pattern_analysis.get('trend_direction')
-                                        token_data['trend_score'] = chart_pattern_analysis.get('trend_score')
-                                        logger.info(f"📊 AI learning fields added: conviction={early_conviction_score}, lifecycle={chart_pattern_analysis.get('lifecycle_stage')}")
+                                # Add all AI learning fields to token_data for database persistence
+                                token_data['conviction_score'] = early_conviction_score
+                                token_data['entry_confidence'] = final_confidence
+                                token_data['ai_confidence'] = final_confidence
+                                token_data['signal_category'] = signal_category
+                                
+                                # Get chart analysis fields from super_ai_result
+                                chart_pattern_analysis = super_ai_result.get('chart_pattern_analysis', {})
+                                if chart_pattern_analysis:
+                                    token_data['lifecycle_stage'] = chart_pattern_analysis.get('lifecycle_stage')
+                                    token_data['peak_distance_pct'] = chart_pattern_analysis.get('peak_distance_pct')
+                                    token_data['h1_change'] = chart_pattern_analysis.get('h1_change') or chart_pattern_analysis.get('change_h1')
+                                    token_data['volume_profile'] = chart_pattern_analysis.get('volume_profile') or chart_pattern_analysis.get('volume_trend')
+                                    token_data['momentum_score'] = chart_pattern_analysis.get('momentum_score') or chart_pattern_analysis.get('price_momentum')
+                                    token_data['volatility'] = chart_pattern_analysis.get('volatility')
+                                    token_data['trend_direction'] = chart_pattern_analysis.get('trend_direction')
+                                    token_data['trend_score'] = chart_pattern_analysis.get('trend_score')
+                                    logger.info(f"📊 AI learning fields added: conviction={early_conviction_score}, lifecycle={chart_pattern_analysis.get('lifecycle_stage')}")
                                     
                                     # Also try to get from chart_analysis if available
                                     if chart_analysis and chart_analysis.get('analysis_available', False):
@@ -1045,15 +1058,15 @@ async def main():
                                     logger.error(f"Unknown signal type: {signal_type_decision}")
                                     continue
 
-                                logger.info(f"🎯 SIGNAL APPROVED: {token_name} | {signal_type} | Confidence: {final_confidence:.1f}%")
+                            logger.info(f"🎯 SIGNAL APPROVED: {token_name} | {signal_type} | Confidence: {final_confidence:.1f}%")
 
-                            except Exception as e:
-                                logger.error(f"Super AI analysis failed for {token_name}: {e}", exc_info=True)
-                                # Reject on AI failure for safety
-                                rejection_tracker.log_rejection(token_data, "SUPER_AI_ERROR", str(e))
-                                continue
+                        except Exception as e:
+                            logger.error(f"Super AI analysis failed for {token_name}: {e}", exc_info=True)
+                            # Reject on AI failure for safety
+                            rejection_tracker.log_rejection(token_data, "SUPER_AI_ERROR", str(e))
+                            continue
 
-                            if decision in ["BUY", "LEARNING"]:
+                        if decision in ["BUY", "LEARNING"]:
                                 logger.info(f"🎯 {decision} SIGNAL: {token_name} | {signal_type} Mode | Confidence: {final_confidence:.1f}%")
 
                                 token_address = token_data.get('address', '')
@@ -1460,10 +1473,6 @@ async def main():
                                 logger.info(f"❌ No buy signal for {token_name} | Conviction: {conviction_score}/12")
                                 rejection_tracker.log_rejection(token_data, "CONVICTION", rejection_reason)
                                 processed_tokens.add(token_address)  # Mark as processed - don't retry low conviction
-                        else:
-                            logger.info(f"❌ Social verification FAILED for {token_name}")
-                            rejection_tracker.log_rejection(token_data, "SOCIAL", "Social verification requirements not met")
-                            processed_tokens.add(token_address)  # Mark as processed - don't retry failed social
 
                         logger.info(f"✅ Processed token: {token_name}")
 
