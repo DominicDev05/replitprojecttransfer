@@ -1,0 +1,80 @@
+2025-12-05 10:15:12.08
+e09cacf2
+User
+2025-12-05 09:15:12,086 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 85wiEiRV...
+2025-12-05 10:15:12.08
+e09cacf2
+User
+2025-12-05 09:15:12,086 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-12-05 10:15:12.08
+e09cacf2
+User
+2025-12-05 09:15:12,086 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info', 'boosts']
+2025-12-05 10:15:12.08
+e09cacf2
+User
+"usd": 56589.83,
+2025-12-05 10:15:12.08
+e09cacf2
+User
+"quote": 204.9937
+2025-12-05 10:15:12.08
+e09cacf2
+User
+}
+2025-12-05 10:15:12.08
+e09cacf2
+User
+{
+2025-12-05 10:15:12.08
+e09cacf2
+User
+"websites": [
+2025-12-05 10:15:12.08
+e09cacf2
+User
+"url": "https://kabosudoge.fun/",
+2025-12-05 10:15:12.08
+e09cacf2
+User
+"label": "Website"
+2025-12-05 10:15:12.08
+e09cacf2
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/85wiEiRVoBKcLWvn7sUJQ5dNndddC1rYsZAn21p3pump?timestamp=1764926100000",
+2025-12-05 10:15:12.08
+e09cacf2
+User
+2025-12-05 09:15:12,086 - dexscreener_data_verifier - INFO - Boosts: {'active': 110}
+2025-12-05 10:15:12.08
+e09cacf2
+User
+2025-12-05 09:15:12,087 - dexscreener_data_verifier - INFO - Info: {
+2025-12-05 10:15:12.08
+e09cacf2
+User
+}
+2025-12-05 10:15:12.08
+e09cacf2
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/0331c2d372e880c8a808304fb080aebb302a7ef922ac28030ee9df12f17458d6?width=800&height=800&quality=90",
+2025-12-05 10:15:12.08
+e09cacf2
+User
+"header": "https://cdn.dexscreener.com/cms/images/74e31c1353a91da7d968c74861b143f40c1a661e7c18a1a11b119e46a3598f5b?width=1500&height=500&quality=90",
+2025-12-05 10:15:22.98
+e09cacf2
+User
+2025-12-05 09:15:22,984 - __main__ - WARNING - Was signaled: False (None)
+2025-12-05 10:15:22.98
+e09cacf2
+User
+2025-12-05 09:15:22,984 - __main__ - WARNING - Discovery count: 26
+2025-12-05 10:15:22.98
+e09cacf2
+User
+2025-12-05 09:15:22,984 - __main__ - WARNING - Monitoring started: False
+2025-12-05 10:15:22.98
+e09cacf2
+User
+2025-12-05 09:15:22,985 - __main__ - WARNING - ✅ Security verified, but blocking duplicate to prevent confused ROI calculations

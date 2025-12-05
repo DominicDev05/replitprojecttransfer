@@ -732,46 +732,57 @@ class PassiveLearningTracker:
                 elif not isinstance(moonshot_signals, list):
                     moonshot_signals = []
                 
-                # Create fresh model object on EACH retry attempt
-                db_record = PassiveLearningStateModel(
-                    address=state.address,
-                    symbol=state.symbol,
-                    name=state.name,
-                    token_name=state.name,
-                    exit_time=datetime.fromtimestamp(state.exit_time) if state.exit_time else None,
-                    exit_price=float(state.exit_price) if state.exit_price else 0.0,
-                    exit_market_cap=float(state.exit_market_cap) if state.exit_market_cap else 0.0,
-                    exit_roi_pct=float(state.exit_roi_pct) if state.exit_roi_pct else 0.0,
-                    exit_reason=str(state.exit_reason) if state.exit_reason else None,
-                    entry_price=float(state.entry_price) if state.entry_price else 0.0,
-                    entry_market_cap=float(state.entry_market_cap) if state.entry_market_cap else 0.0,
-                    entry_time=datetime.fromtimestamp(state.entry_time) if state.entry_time else None,
-                    learning_start_time=datetime.fromtimestamp(state.learning_start_time) if state.learning_start_time else datetime.utcnow(),
-                    last_check_time=datetime.fromtimestamp(state.last_check_time) if state.last_check_time else datetime.utcnow(),
-                    check_count=int(state.check_count) if state.check_count else 0,
-                    current_price=float(state.current_price) if state.current_price else 0.0,
-                    current_market_cap=float(state.current_market_cap) if state.current_market_cap else 0.0,
-                    current_roi_vs_exit=float(state.current_roi_vs_exit) if state.current_roi_vs_exit else 0.0,
-                    peak_price_after_exit=float(state.peak_price_after_exit) if state.peak_price_after_exit else 0.0,
-                    peak_mc_after_exit=float(state.peak_mc_after_exit) if state.peak_mc_after_exit else 0.0,
-                    max_roi_after_exit=float(state.max_roi_after_exit) if state.max_roi_after_exit else 0.0,
-                    last_significant_movement_time=datetime.fromtimestamp(state.last_significant_movement_time) if state.last_significant_movement_time else None,
-                    hours_stagnant=float(state.hours_stagnant) if state.hours_stagnant else 0.0,
-                    consecutive_api_failures=int(state.consecutive_api_failures) if state.consecutive_api_failures else 0,
-                    max_consecutive_failures=int(state.max_consecutive_failures) if state.max_consecutive_failures else 35,
-                    status=state.status.value if hasattr(state.status, 'value') else str(state.status),
-                    stop_reason=str(state.stop_reason) if state.stop_reason else None,
-                    learning_outcome=str(state.learning_outcome) if state.learning_outcome else None,
-                    moonshot_confidence_at_exit=float(state.moonshot_confidence_at_exit) if state.moonshot_confidence_at_exit else 0.0,
-                    moonshot_classification_at_exit=str(state.moonshot_classification_at_exit) if state.moonshot_classification_at_exit else 'UNKNOWN',
-                    moonshot_signals_at_exit=moonshot_signals,
-                    missed_moonshot=bool(state.missed_moonshot) if state.missed_moonshot else False
-                )
+                # 🔥 FIX (Dec 5, 2025): Proper UPSERT by address (not primary key)
+                # Check if record exists by address first
+                existing = session.query(PassiveLearningStateModel).filter_by(address=state.address).first()
                 
-                # Use merge() for upsert and commit with fresh session
-                session.merge(db_record)
-                session.commit()
-                logger.info(f"💾 [DATABASE] Passive learning state saved for {state.symbol}")
+                # Prepare field values
+                field_values = {
+                    'symbol': state.symbol,
+                    'name': state.name,
+                    'token_name': state.name,
+                    'exit_time': datetime.fromtimestamp(state.exit_time) if state.exit_time else None,
+                    'exit_price': float(state.exit_price) if state.exit_price else 0.0,
+                    'exit_market_cap': float(state.exit_market_cap) if state.exit_market_cap else 0.0,
+                    'exit_roi_pct': float(state.exit_roi_pct) if state.exit_roi_pct else 0.0,
+                    'exit_reason': str(state.exit_reason) if state.exit_reason else None,
+                    'entry_price': float(state.entry_price) if state.entry_price else 0.0,
+                    'entry_market_cap': float(state.entry_market_cap) if state.entry_market_cap else 0.0,
+                    'entry_time': datetime.fromtimestamp(state.entry_time) if state.entry_time else None,
+                    'learning_start_time': datetime.fromtimestamp(state.learning_start_time) if state.learning_start_time else datetime.utcnow(),
+                    'last_check_time': datetime.fromtimestamp(state.last_check_time) if state.last_check_time else datetime.utcnow(),
+                    'check_count': int(state.check_count) if state.check_count else 0,
+                    'current_price': float(state.current_price) if state.current_price else 0.0,
+                    'current_market_cap': float(state.current_market_cap) if state.current_market_cap else 0.0,
+                    'current_roi_vs_exit': float(state.current_roi_vs_exit) if state.current_roi_vs_exit else 0.0,
+                    'peak_price_after_exit': float(state.peak_price_after_exit) if state.peak_price_after_exit else 0.0,
+                    'peak_mc_after_exit': float(state.peak_mc_after_exit) if state.peak_mc_after_exit else 0.0,
+                    'max_roi_after_exit': float(state.max_roi_after_exit) if state.max_roi_after_exit else 0.0,
+                    'last_significant_movement_time': datetime.fromtimestamp(state.last_significant_movement_time) if state.last_significant_movement_time else None,
+                    'hours_stagnant': float(state.hours_stagnant) if state.hours_stagnant else 0.0,
+                    'consecutive_api_failures': int(state.consecutive_api_failures) if state.consecutive_api_failures else 0,
+                    'max_consecutive_failures': int(state.max_consecutive_failures) if state.max_consecutive_failures else 35,
+                    'status': state.status.value if hasattr(state.status, 'value') else str(state.status),
+                    'stop_reason': str(state.stop_reason) if state.stop_reason else None,
+                    'learning_outcome': str(state.learning_outcome) if state.learning_outcome else None,
+                    'moonshot_confidence_at_exit': float(state.moonshot_confidence_at_exit) if state.moonshot_confidence_at_exit else 0.0,
+                    'moonshot_classification_at_exit': str(state.moonshot_classification_at_exit) if state.moonshot_classification_at_exit else 'UNKNOWN',
+                    'moonshot_signals_at_exit': moonshot_signals,
+                    'missed_moonshot': bool(state.missed_moonshot) if state.missed_moonshot else False
+                }
+                
+                if existing:
+                    # UPDATE existing record
+                    for key, value in field_values.items():
+                        setattr(existing, key, value)
+                    session.commit()
+                    logger.info(f"💾 [DATABASE] Passive learning state UPDATED for {state.symbol}")
+                else:
+                    # INSERT new record
+                    db_record = PassiveLearningStateModel(address=state.address, **field_values)
+                    session.add(db_record)
+                    session.commit()
+                    logger.info(f"💾 [DATABASE] Passive learning state INSERTED for {state.symbol}")
                 return  # Success
                     
             except Exception as retry_error:

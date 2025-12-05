@@ -1,0 +1,100 @@
+2025-12-05 10:15:59.05
+e09cacf2
+User
+2025-12-05 09:15:59,057 - passive_learning - INFO - 💾 Passive learning state saved to JSON for GAZAFUND
+2025-12-05 10:15:59.57
+e09cacf2
+User
+2025-12-05 09:15:59,574 - passive_learning - WARNING - ⚠️ DB write attempt 1/3 failed for real: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "ix_passive_learning_states_address"
+2025-12-05 10:15:59.57
+e09cacf2
+User
+[parameters: {'address': 'FFBmwqt8ScPuDFvaKDYxsLL98v46LB6b3iupXTEXpump', 'symbol': 'real', 'name': 'real', 'token_name': 'real', 'exit_time': datetime.datetime(2025, 12, 5, 2, 58, 7, 944176), 'exit_price': 0.000233, 'exit_market_cap': 233092.0, 'exit_roi_pct': -27.439694433116774, 'exit_reason': 'SELL_SIGNAL', 'entry_price': 0.0003467, 'entry_market_cap': 321239.0, 'entry_time': datetime.datetime(2025, 12, 5, 2, 37, 40, 35428), 'learning_start_time': datetime.datetime(2025, 12, 5, 2, 58, 7, 944182), 'last_check_time': datetime.datetime(2025, 12, 5, 2, 58, 7, 944183), 'check_count': 0, 'current_price': 0.0, 'current_market_cap': 0.0, 'current_roi_vs_exit': 0.0, 'peak_price_after_exit': 0.0, 'peak_mc_after_exit': 0.0, 'max_roi_after_exit': 0.0, 'last_significant_movement_time': datetime.datetime(2025, 12, 5, 2, 58, 7, 944183), 'hours_stagnant': 0.0, 'consecutive_api_failures': 7, 'max_consecutive_failures': 35, 'status': 'active', 'stop_reason': None, 'learning_outcome': None, 'moonshot_confidence_at_exit': 0.0, 'moonshot_classification_at_exit': 'UNKNOWN', 'moonshot_signals_at_exit': '[]', 'missed_moonshot': False, 'created_at': datetime.datetime(2025, 12, 5, 9, 15, 59, 365099), 'updated_at': datetime.datetime(2025, 12, 5, 9, 15, 59, 365117)}]
+2025-12-05 10:15:59.57
+e09cacf2
+User
+[SQL: INSERT INTO passive_learning_states (address, symbol, name, token_name, exit_time, exit_price, exit_market_cap, exit_roi_pct, exit_reason, entry_price, entry_market_cap, entry_time, learning_start_time, last_check_time, check_count, current_price, current_market_cap, current_roi_vs_exit, peak_price_after_exit, peak_mc_after_exit, max_roi_after_exit, last_significant_movement_time, hours_stagnant, consecutive_api_failures, max_consecutive_failures, status, stop_reason, learning_outcome, moonshot_confidence_at_exit, moonshot_classification_at_exit, moonshot_signals_at_exit, missed_moonshot, created_at, updated_at) VALUES (%(address)s, %(symbol)s, %(name)s, %(token_name)s, %(exit_time)s, %(exit_price)s, %(exit_market_cap)s, %(exit_roi_pct)s, %(exit_reason)s, %(entry_price)s, %(entry_market_cap)s, %(entry_time)s, %(learning_start_time)s, %(last_check_time)s, %(check_count)s, %(current_price)s, %(current_market_cap)s, %(current_roi_vs_exit)s, %(peak_price_after_exit)s, %(peak_mc_after_exit)s, %(max_roi_after_exit)s, %(last_significant_movement_time)s, %(hours_stagnant)s, %(consecutive_api_failures)s, %(max_consecutive_failures)s, %(status)s, %(stop_reason)s, %(learning_outcome)s, %(moonshot_confidence_at_exit)s, %(moonshot_classification_at_exit)s, %(moonshot_signals_at_exit)s::JSONB, %(missed_moonshot)s, %(created_at)s, %(updated_at)s) RETURNING passive_learning_states.id]
+2025-12-05 10:15:59.57
+e09cacf2
+User
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-12-05 10:15:59.57
+e09cacf2
+User
+DETAIL: Key (address)=(FFBmwqt8ScPuDFvaKDYxsLL98v46LB6b3iupXTEXpump) already exists.
+2025-12-05 10:16:01.54
+e09cacf2
+User
+[SQL: INSERT INTO passive_learning_states (address, symbol, name, token_name, exit_time, exit_price, exit_market_cap, exit_roi_pct, exit_reason, entry_price, entry_market_cap, entry_time, learning_start_time, last_check_time, check_count, current_price, current_market_cap, current_roi_vs_exit, peak_price_after_exit, peak_mc_after_exit, max_roi_after_exit, last_significant_movement_time, hours_stagnant, consecutive_api_failures, max_consecutive_failures, status, stop_reason, learning_outcome, moonshot_confidence_at_exit, moonshot_classification_at_exit, moonshot_signals_at_exit, missed_moonshot, created_at, updated_at) VALUES (%(address)s, %(symbol)s, %(name)s, %(token_name)s, %(exit_time)s, %(exit_price)s, %(exit_market_cap)s, %(exit_roi_pct)s, %(exit_reason)s, %(entry_price)s, %(entry_market_cap)s, %(entry_time)s, %(learning_start_time)s, %(last_check_time)s, %(check_count)s, %(current_price)s, %(current_market_cap)s, %(current_roi_vs_exit)s, %(peak_price_after_exit)s, %(peak_mc_after_exit)s, %(max_roi_after_exit)s, %(last_significant_movement_time)s, %(hours_stagnant)s, %(consecutive_api_failures)s, %(max_consecutive_failures)s, %(status)s, %(stop_reason)s, %(learning_outcome)s, %(moonshot_confidence_at_exit)s, %(moonshot_classification_at_exit)s, %(moonshot_signals_at_exit)s::JSONB, %(missed_moonshot)s, %(created_at)s, %(updated_at)s) RETURNING passive_learning_states.id]
+2025-12-05 10:16:01.54
+e09cacf2
+User
+DETAIL: Key (address)=(FFBmwqt8ScPuDFvaKDYxsLL98v46LB6b3iupXTEXpump) already exists.
+2025-12-05 10:16:01.54
+e09cacf2
+User
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-12-05 10:16:01.54
+e09cacf2
+User
+2025-12-05 09:16:01,540 - passive_learning - WARNING - ⚠️ DB write attempt 2/3 failed for real: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "ix_passive_learning_states_address"
+2025-12-05 10:16:01.54
+e09cacf2
+User
+[parameters: {'address': 'FFBmwqt8ScPuDFvaKDYxsLL98v46LB6b3iupXTEXpump', 'symbol': 'real', 'name': 'real', 'token_name': 'real', 'exit_time': datetime.datetime(2025, 12, 5, 2, 58, 7, 944176), 'exit_price': 0.000233, 'exit_market_cap': 233092.0, 'exit_roi_pct': -27.439694433116774, 'exit_reason': 'SELL_SIGNAL', 'entry_price': 0.0003467, 'entry_market_cap': 321239.0, 'entry_time': datetime.datetime(2025, 12, 5, 2, 37, 40, 35428), 'learning_start_time': datetime.datetime(2025, 12, 5, 2, 58, 7, 944182), 'last_check_time': datetime.datetime(2025, 12, 5, 2, 58, 7, 944183), 'check_count': 0, 'current_price': 0.0, 'current_market_cap': 0.0, 'current_roi_vs_exit': 0.0, 'peak_price_after_exit': 0.0, 'peak_mc_after_exit': 0.0, 'max_roi_after_exit': 0.0, 'last_significant_movement_time': datetime.datetime(2025, 12, 5, 2, 58, 7, 944183), 'hours_stagnant': 0.0, 'consecutive_api_failures': 7, 'max_consecutive_failures': 35, 'status': 'active', 'stop_reason': None, 'learning_outcome': None, 'moonshot_confidence_at_exit': 0.0, 'moonshot_classification_at_exit': 'UNKNOWN', 'moonshot_signals_at_exit': '[]', 'missed_moonshot': False, 'created_at': datetime.datetime(2025, 12, 5, 9, 16, 1, 305607), 'updated_at': datetime.datetime(2025, 12, 5, 9, 16, 1, 305613)}]
+2025-12-05 10:16:04.03
+e09cacf2
+User
+[parameters: {'address': 'FFBmwqt8ScPuDFvaKDYxsLL98v46LB6b3iupXTEXpump', 'symbol': 'real', 'name': 'real', 'token_name': 'real', 'exit_time': datetime.datetime(2025, 12, 5, 2, 58, 7, 944176), 'exit_price': 0.000233, 'exit_market_cap': 233092.0, 'exit_roi_pct': -27.439694433116774, 'exit_reason': 'SELL_SIGNAL', 'entry_price': 0.0003467, 'entry_market_cap': 321239.0, 'entry_time': datetime.datetime(2025, 12, 5, 2, 37, 40, 35428), 'learning_start_time': datetime.datetime(2025, 12, 5, 2, 58, 7, 944182), 'last_check_time': datetime.datetime(2025, 12, 5, 2, 58, 7, 944183), 'check_count': 0, 'current_price': 0.0, 'current_market_cap': 0.0, 'current_roi_vs_exit': 0.0, 'peak_price_after_exit': 0.0, 'peak_mc_after_exit': 0.0, 'max_roi_after_exit': 0.0, 'last_significant_movement_time': datetime.datetime(2025, 12, 5, 2, 58, 7, 944183), 'hours_stagnant': 0.0, 'consecutive_api_failures': 7, 'max_consecutive_failures': 35, 'status': 'active', 'stop_reason': None, 'learning_outcome': None, 'moonshot_confidence_at_exit': 0.0, 'moonshot_classification_at_exit': 'UNKNOWN', 'moonshot_signals_at_exit': '[]', 'missed_moonshot': False, 'created_at': datetime.datetime(2025, 12, 5, 9, 16, 3, 783799), 'updated_at': datetime.datetime(2025, 12, 5, 9, 16, 3, 783805)}]
+2025-12-05 10:16:04.03
+e09cacf2
+User
+[SQL: INSERT INTO passive_learning_states (address, symbol, name, token_name, exit_time, exit_price, exit_market_cap, exit_roi_pct, exit_reason, entry_price, entry_market_cap, entry_time, learning_start_time, last_check_time, check_count, current_price, current_market_cap, current_roi_vs_exit, peak_price_after_exit, peak_mc_after_exit, max_roi_after_exit, last_significant_movement_time, hours_stagnant, consecutive_api_failures, max_consecutive_failures, status, stop_reason, learning_outcome, moonshot_confidence_at_exit, moonshot_classification_at_exit, moonshot_signals_at_exit, missed_moonshot, created_at, updated_at) VALUES (%(address)s, %(symbol)s, %(name)s, %(token_name)s, %(exit_time)s, %(exit_price)s, %(exit_market_cap)s, %(exit_roi_pct)s, %(exit_reason)s, %(entry_price)s, %(entry_market_cap)s, %(entry_time)s, %(learning_start_time)s, %(last_check_time)s, %(check_count)s, %(current_price)s, %(current_market_cap)s, %(current_roi_vs_exit)s, %(peak_price_after_exit)s, %(peak_mc_after_exit)s, %(max_roi_after_exit)s, %(last_significant_movement_time)s, %(hours_stagnant)s, %(consecutive_api_failures)s, %(max_consecutive_failures)s, %(status)s, %(stop_reason)s, %(learning_outcome)s, %(moonshot_confidence_at_exit)s, %(moonshot_classification_at_exit)s, %(moonshot_signals_at_exit)s::JSONB, %(missed_moonshot)s, %(created_at)s, %(updated_at)s) RETURNING passive_learning_states.id]
+2025-12-05 10:16:04.03
+e09cacf2
+User
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-12-05 10:16:04.03
+e09cacf2
+User
+2025-12-05 09:16:04,033 - passive_learning - WARNING - ⚠️ DB write attempt 3/3 failed for real: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "ix_passive_learning_states_address"
+2025-12-05 10:16:04.03
+e09cacf2
+User
+DETAIL: Key (address)=(FFBmwqt8ScPuDFvaKDYxsLL98v46LB6b3iupXTEXpump) already exists.
+2025-12-05 10:16:04.03
+e09cacf2
+User
+2025-12-05 09:16:04,033 - passive_learning - ERROR - ❌ Failed to save learning state to database for real after 3 attempts
+2025-12-05 10:16:04.36
+e09cacf2
+User
+DETAIL: Key (address)=(AEM6KLk5BPLLn58fgGq42NHgbZKxwrP9gYxEW712pump) already exists.
+2025-12-05 10:16:04.36
+e09cacf2
+User
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-12-05 10:16:04.36
+e09cacf2
+User
+[parameters: {'address': 'AEM6KLk5BPLLn58fgGq42NHgbZKxwrP9gYxEW712pump', 'symbol': 'GAZAFUND', 'name': 'Gaza Fund', 'token_name': 'Gaza Fund', 'exit_time': datetime.datetime(2025, 12, 5, 7, 32, 58, 732102), 'exit_price': 8.658e-05, 'exit_market_cap': 86583.0, 'exit_roi_pct': -18.64105768598303, 'exit_reason': 'SELL_SIGNAL', 'entry_price': 0.0001111, 'entry_market_cap': 106421.0, 'entry_time': datetime.datetime(2025, 12, 5, 6, 51, 54, 633686), 'learning_start_time': datetime.datetime(2025, 12, 5, 7, 32, 58, 732114), 'last_check_time': datetime.datetime(2025, 12, 5, 7, 32, 58, 732115), 'check_count': 0, 'current_price': 0.0, 'current_market_cap': 0.0, 'current_roi_vs_exit': 0.0, 'peak_price_after_exit': 0.0, 'peak_mc_after_exit': 0.0, 'max_roi_after_exit': 0.0, 'last_significant_movement_time': datetime.datetime(2025, 12, 5, 7, 32, 58, 732116), 'hours_stagnant': 0.0, 'consecutive_api_failures': 2, 'max_consecutive_failures': 35, 'status': 'active', 'stop_reason': None, 'learning_outcome': None, 'moonshot_confidence_at_exit': 0.0, 'moonshot_classification_at_exit': 'UNKNOWN', 'moonshot_signals_at_exit': '[]', 'missed_moonshot': False, 'created_at': datetime.datetime(2025, 12, 5, 9, 16, 4, 118013), 'updated_at': datetime.datetime(2025, 12, 5, 9, 16, 4, 118019)}]
+2025-12-05 10:16:04.36
+e09cacf2
+User
+[SQL: INSERT INTO passive_learning_states (address, symbol, name, token_name, exit_time, exit_price, exit_market_cap, exit_roi_pct, exit_reason, entry_price, entry_market_cap, entry_time, learning_start_time, last_check_time, check_count, current_price, current_market_cap, current_roi_vs_exit, peak_price_after_exit, peak_mc_after_exit, max_roi_after_exit, last_significant_movement_time, hours_stagnant, consecutive_api_failures, max_consecutive_failures, status, stop_reason, learning_outcome, moonshot_confidence_at_exit, moonshot_classification_at_exit, moonshot_signals_at_exit, missed_moonshot, created_at, updated_at) VALUES (%(address)s, %(symbol)s, %(name)s, %(token_name)s, %(exit_time)s, %(exit_price)s, %(exit_market_cap)s, %(exit_roi_pct)s, %(exit_reason)s, %(entry_price)s, %(entry_market_cap)s, %(entry_time)s, %(learning_start_time)s, %(last_check_time)s, %(check_count)s, %(current_price)s, %(current_market_cap)s, %(current_roi_vs_exit)s, %(peak_price_after_exit)s, %(peak_mc_after_exit)s, %(max_roi_after_exit)s, %(last_significant_movement_time)s, %(hours_stagnant)s, %(consecutive_api_failures)s, %(max_consecutive_failures)s, %(status)s, %(stop_reason)s, %(learning_outcome)s, %(moonshot_confidence_at_exit)s, %(moonshot_classification_at_exit)s, %(moonshot_signals_at_exit)s::JSONB, %(missed_moonshot)s, %(created_at)s, %(updated_at)s) RETURNING passive_learning_states.id]
+2025-12-05 10:16:04.36
+e09cacf2
+User
+2025-12-05 09:16:04,361 - passive_learning - WARNING - ⚠️ DB write attempt 1/3 failed for GAZAFUND: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "ix_passive_learning_states_address"
+2025-12-05 10:16:06.30
+e09cacf2
+User
+(Background on this error at: https://sqlalche.me/e/20/gkpj)
+2025-12-05 10:16:06.30
+e09cacf2
+User
+[parameters: {'address': 'AEM6KLk5BPLLn58fgGq42NHgbZKxwrP9gYxEW712pump', 'symbol': 'GAZAFUND', 'name': 'Gaza Fund', 'token_name': 'Gaza Fund', 'exit_time': datetime.datetime(2025, 12, 5, 7, 32, 58, 732102), 'exit_price': 8.658e-05, 'exit_market_cap': 86583.0, 'exit_roi_pct': -18.64105768598303, 'exit_reason': 'SELL_SIGNAL', 'entry_price': 0.0001111, 'entry_market_cap': 106421.0, 'entry_time': datetime.datetime(2025, 12, 5, 6, 51, 54, 633686), 'learning_start_time': datetime.datetime(2025, 12, 5, 7, 32, 58, 732114), 'last_check_time': datetime.datetime(2025, 12, 5, 7, 32, 58, 732115), 'check_count': 0, 'current_price': 0.0, 'current_market_cap': 0.0, 'current_roi_vs_exit': 0.0, 'peak_price_after_exit': 0.0, 'peak_mc_after_exit': 0.0, 'max_roi_after_exit': 0.0, 'last_significant_movement_time': datetime.datetime(2025, 12, 5, 7, 32, 58, 732116), 'hours_stagnant': 0.0, 'consecutive_api_failures': 2, 'max_consecutive_failures': 35, 'status': 'active', 'stop_reason': None, 'learning_outcome': None, 'moonshot_confidence_at_exit': 0.0, 'moonshot_classification_at_exit': 'UNKNOWN', 'moonshot_signals_at_exit': '[]', 'missed_moonshot': False, 'created_at': datetime.datetime(2025, 12, 5, 9, 16, 6, 69547), 'updated_at': datetime.datetime(2025, 12, 5, 9, 16, 6, 69553)}]
+2025-12-05 10:16:06.30
+e09cacf2
+User
+2025-12-05 09:16:06,307 - passive_learning - WARNING - ⚠️ DB write attempt 2/3 failed for GAZAFUND: (psycopg2.errors.UniqueViolation) duplicate key value violates unique constraint "ix_passive_learning_states_address"
