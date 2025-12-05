@@ -1,0 +1,96 @@
+2025-12-05 12:10:39.83
+490f42bf
+User
+2025-12-05 11:10:39,834 - chart_analyzer - INFO - Retrieved price history for 9v9P7eYgKnQGcsvB1CuKXW91253Gn2wimnRtraLUpump: 1 data points
+2025-12-05 12:10:40.35
+490f42bf
+User
+2025-12-05 11:10:40,353 - chart_analyzer - INFO - Retrieved price history for 2csdngc7obtaDrYEH1fHHzraPtJXT2MLigqLap3upump: 1 data points
+2025-12-05 12:10:40.88
+490f42bf
+User
+2025-12-05 11:10:40,881 - chart_analyzer - INFO - Retrieved price history for F3rNYaP6YxePA3gKnu6dnpcoKn64T6K8ZEi1D6Hcpump: 2 data points
+2025-12-05 12:10:45.51
+490f42bf
+User
+2025-12-05 11:10:45,519 - chart_analyzer - INFO - Retrieved price history for FKMdhDBjirErUMQbffsZiuvjptSwNnFW7kf6fvpTpump: 4 data points
+2025-12-05 12:13:56.27
+490f42bf
+User
+2025-12-05 11:13:56,276 - chart_analyzer - INFO - Retrieved price history for Ch1Nk69Q82HQeVkTsERPjYETuomgZbpVpK3mCiKEpump: 4 data points
+2025-12-05 12:14:07.85
+490f42bf
+User
+2025-12-05 11:14:07,853 - chart_analyzer - INFO - Using cached price history for 9v9P7eYgKnQGcsvB1CuKXW91253Gn2wimnRtraLUpump
+2025-12-05 12:14:07.86
+490f42bf
+User
+2025-12-05 11:14:07,861 - chart_analyzer - INFO - Using cached price history for 2csdngc7obtaDrYEH1fHHzraPtJXT2MLigqLap3upump
+2025-12-05 12:14:10.55
+490f42bf
+User
+2025-12-05 11:14:10,555 - chart_analyzer - INFO - Using cached price history for FKMdhDBjirErUMQbffsZiuvjptSwNnFW7kf6fvpTpump
+2025-12-05 12:14:20.99
+490f42bf
+User
+2025-12-05 11:14:20,997 - chart_analyzer - INFO - Using cached price history for 99woN1sJXGp2MDzywkvH4aHTWKB4aFJFeBeSSeMPpump
+2025-12-05 12:17:27.02
+490f42bf
+User
+2025-12-05 11:17:27,028 - chart_analyzer - INFO - Using cached price history for CXH8tv2YjpshqGCwmyWE6S6v5y9XLZjDcWpGFd2pump
+2025-12-05 12:17:27.66
+490f42bf
+User
+2025-12-05 11:17:27,668 - chart_analyzer - INFO - Retrieved price history for 9v9P7eYgKnQGcsvB1CuKXW91253Gn2wimnRtraLUpump: 1 data points
+2025-12-05 12:17:30.00
+490f42bf
+User
+2025-12-05 11:17:30,004 - chart_analyzer - INFO - Retrieved price history for 9nuSwAm2GkbsH3ctdsMj4r256y5UG28QxnQ7SSXUpump: 1 data points
+2025-12-05 12:17:30.53
+490f42bf
+User
+2025-12-05 11:17:30,530 - chart_analyzer - INFO - Retrieved price history for EQxcgLg6eRJQ8tVhHKnQHh4rqkaxTS4PXQZAPizwpump: 1 data points
+2025-12-05 12:20:48.68
+490f42bf
+User
+2025-12-05 11:20:48,682 - chart_analyzer - INFO - Using cached price history for 9v9P7eYgKnQGcsvB1CuKXW91253Gn2wimnRtraLUpump
+2025-12-05 12:20:48.69
+490f42bf
+User
+2025-12-05 11:20:48,690 - chart_analyzer - INFO - Using cached price history for 2csdngc7obtaDrYEH1fHHzraPtJXT2MLigqLap3upump
+2025-12-05 12:20:56.62
+490f42bf
+User
+2025-12-05 11:20:56,622 - chart_analyzer - INFO - Using cached price history for EQxcgLg6eRJQ8tVhHKnQHh4rqkaxTS4PXQZAPizwpump
+2025-12-05 12:24:05.75
+490f42bf
+User
+2025-12-05 11:24:05,758 - chart_analyzer - INFO - Retrieved price history for F3rNYaP6YxePA3gKnu6dnpcoKn64T6K8ZEi1D6Hcpump: 2 data points
+2025-12-05 12:24:19.68
+490f42bf
+User
+2025-12-05 11:24:19,687 - chart_analyzer - INFO - Retrieved price history for FuF4ig2YYgmNSsYSrx88aPyiQSGuv8zhpuzUXsFUpump: 1 data points
+2025-12-05 12:24:20.15
+490f42bf
+User
+2025-12-05 11:24:20,152 - chart_analyzer - INFO - Retrieved price history for 99woN1sJXGp2MDzywkvH4aHTWKB4aFJFeBeSSeMPpump: 4 data points
+2025-12-05 12:27:25.89
+490f42bf
+User
+2025-12-05 11:27:25,894 - chart_analyzer - INFO - Using cached price history for 9v9P7eYgKnQGcsvB1CuKXW91253Gn2wimnRtraLUpump
+2025-12-05 12:27:25.90
+490f42bf
+User
+2025-12-05 11:27:25,902 - chart_analyzer - INFO - Using cached price history for 2csdngc7obtaDrYEH1fHHzraPtJXT2MLigqLap3upump
+2025-12-05 12:27:37.54
+490f42bf
+User
+2025-12-05 11:27:37,541 - chart_analyzer - INFO - Using cached price history for F3rNYaP6YxePA3gKnu6dnpcoKn64T6K8ZEi1D6Hcpump
+2025-12-05 12:27:40.90
+490f42bf
+User
+2025-12-05 11:27:40,902 - chart_analyzer - INFO - Retrieved price history for CXH8tv2YjpshqGCwmyWE6S6v5y9XLZjDcWpGFd2pump: 4 data points
+2025-12-05 12:27:50.15
+490f42bf
+User
+2025-12-05 11:27:50,151 - chart_analyzer - INFO - Retrieved price history for BkXtJm3xNtWY1VfDqfTPtABMkwx9iL1ZsQvoHo3epump: 4 data points

@@ -1,0 +1,105 @@
+
+2025-12-05 05:12:56.68
+e09cacf2
+User
+2025-12-05 04:12:56,684 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Lumos (very_young, 0.3h): Volume ratio 0.95x, threshold 120.0x, all checks passed
+2025-12-05 05:12:56.68
+e09cacf2
+User
+2025-12-05 04:12:56,685 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: Lumos - Vol/MC: 1.0x, Liquidity: 26.9%
+2025-12-05 05:12:56.68
+e09cacf2
+User
+2025-12-05 04:12:56,686 - __main__ - INFO - 🔍 Real-time market validation for Lumos
+2025-12-05 05:12:56.80
+e09cacf2
+User
+2025-12-05 04:12:56,808 - __main__ - INFO - 🔒 Running Pump.fun security verification for Lumos
+2025-12-05 05:13:05.64
+e09cacf2
+User
+2025-12-05 04:13:05,644 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Lumos: Security verification failed - Risk score: 10, Factors:
+2025-12-05 05:49:56.80
+e09cacf2
+User
+2025-12-05 04:49:56,807 - __main__ - INFO - ⚡ EARLY DETECTION: Lumos age 0.1h - no minimum age restriction
+2025-12-05 05:49:56.80
+e09cacf2
+User
+2025-12-05 04:49:56,807 - __main__ - INFO - 📊 CHART ANALYSIS: Lumos - neutral trend (score: -1, stage: decline)
+2025-12-05 05:49:56.80
+e09cacf2
+User
+2025-12-05 04:49:56,808 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: Lumos - Vol/MC: 0.4x, Liquidity: 21.2%
+2025-12-05 05:49:56.80
+e09cacf2
+User
+2025-12-05 04:49:56,807 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Lumos (very_young, 0.1h): Volume ratio 0.38x, threshold 120.0x, all checks passed
+2025-12-05 05:49:56.80
+e09cacf2
+User
+2025-12-05 04:49:56,809 - __main__ - INFO - 🔍 Real-time market validation for Lumos
+2025-12-05 05:49:56.84
+e09cacf2
+User
+2025-12-05 04:49:56,846 - __main__ - INFO - 🔒 Running Pump.fun security verification for Lumos
+2025-12-05 05:50:06.76
+e09cacf2
+User
+2025-12-05 04:50:06,761 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Lumos: Security verification failed - Risk score: 10, Factors:
+2025-12-05 06:59:15.30
+e09cacf2
+User
+2025-12-05 05:59:15,307 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Lumos: Security verification failed - Risk score: 10, Factors:
+2025-12-05 07:02:48.69
+e09cacf2
+User
+2025-12-05 06:02:48,689 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Lumos - retry system candidate
+2025-12-05 07:02:48.69
+e09cacf2
+User
+2025-12-05 06:02:48,697 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Lumos passed all deduplication layers
+2025-12-05 07:02:48.70
+e09cacf2
+User
+2025-12-05 06:02:48,701 - __main__ - INFO - 💾 Saved Lumos (D1AkMogX...) to memory to prevent reprocessing
+2025-12-05 07:02:48.70
+e09cacf2
+User
+2025-12-05 06:02:48,701 - __main__ - INFO - 🔍 Verifying data with DexScreener for Lumos
+2025-12-05 07:02:48.70
+e09cacf2
+User
+2025-12-05 06:02:48,702 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $46,539 → $56,017 for Lumos (using accurate on-chain data (was $46,539))
+2025-12-05 07:02:48.70
+e09cacf2
+User
+2025-12-05 06:02:48,702 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $29,512 for Lumos (missing data)
+2025-12-05 07:02:48.70
+e09cacf2
+User
+2025-12-05 06:02:48,702 - __main__ - INFO - ✅ Data corrected by DexScreener for Lumos
+2025-12-05 07:10:03.83
+e09cacf2
+User
+2025-12-05 06:10:03,837 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Lumos (very_young, 0.3h): Volume ratio 0.91x, threshold 120.0x, all checks passed
+2025-12-05 07:10:03.83
+e09cacf2
+User
+2025-12-05 06:10:03,837 - __main__ - INFO - ⚡ EARLY DETECTION: Lumos age 0.3h - no minimum age restriction
+2025-12-05 07:10:03.83
+e09cacf2
+User
+2025-12-05 06:10:03,836 - __main__ - INFO - 📊 CHART ANALYSIS: Lumos - bullish trend (score: 3, stage: growth)
+2025-12-05 07:10:03.83
+e09cacf2
+User
+2025-12-05 06:10:03,837 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: Lumos - Vol/MC: 0.9x, Liquidity: 29.1%
+2025-12-05 07:10:03.83
+e09cacf2
+User
+2025-12-05 06:10:03,838 - __main__ - INFO - 🔍 Real-time market validation for Lumos
+2025-12-05 07:10:03.87
+e09cacf2
+User
+2025-12-05 06:10:03,872 - __main__ - INFO - 🔒 Running Pump.fun security verification for Lumos

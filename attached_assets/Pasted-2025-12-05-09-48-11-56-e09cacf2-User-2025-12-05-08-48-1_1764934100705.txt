@@ -1,0 +1,140 @@
+2025-12-05 09:48:11.56
+e09cacf2
+User
+2025-12-05 08:48:11,566 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Lumos (very_young, 0.8h): Volume ratio 1.56x, threshold 120.0x, all checks passed
+2025-12-05 09:48:11.56
+e09cacf2
+User
+2025-12-05 08:48:11,566 - __main__ - INFO - ⚡ EARLY DETECTION: Lumos age 0.8h - no minimum age restriction
+2025-12-05 09:48:11.56
+e09cacf2
+User
+2025-12-05 08:48:11,566 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: Lumos - Vol/MC: 1.6x, Liquidity: 16.5%
+2025-12-05 09:48:11.56
+e09cacf2
+User
+2025-12-05 08:48:11,568 - __main__ - INFO - 🔍 Real-time market validation for Lumos
+2025-12-05 09:48:11.61
+e09cacf2
+User
+2025-12-05 08:48:11,612 - __main__ - INFO - 🔒 Running Pump.fun security verification for Lumos
+2025-12-05 09:48:22.42
+e09cacf2
+User
+2025-12-05 08:48:22,422 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Lumos: Security verification failed - Risk score: 10, Factors:
+2025-12-05 10:05:03.98
+e09cacf2
+User
+2025-12-05 09:05:03,986 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Lumos
+2025-12-05 10:05:03.98
+e09cacf2
+User
+2025-12-05 09:05:03,986 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Lumos - retry system candidate
+2025-12-05 10:05:03.98
+e09cacf2
+User
+2025-12-05 09:05:03,988 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Lumos - allowing processing
+2025-12-05 10:05:03.99
+e09cacf2
+User
+2025-12-05 09:05:03,990 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Lumos passed all deduplication layers
+2025-12-05 10:05:03.99
+e09cacf2
+User
+2025-12-05 09:05:03,992 - __main__ - INFO - 🔍 Verifying data with DexScreener for Lumos
+2025-12-05 10:05:03.99
+e09cacf2
+User
+2025-12-05 09:05:03,992 - __main__ - INFO - 💾 Saved Lumos (CkA9XCVL...) to memory to prevent reprocessing
+2025-12-05 10:05:04.13
+e09cacf2
+User
+2025-12-05 09:05:04,130 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $63,230 → $61,790 for Lumos (using accurate on-chain data (was $63,230))
+2025-12-05 10:05:04.13
+e09cacf2
+User
+2025-12-05 09:05:04,130 - __main__ - INFO - ✅ Data corrected by DexScreener for Lumos
+2025-12-05 10:05:04.13
+e09cacf2
+User
+2025-12-05 09:05:04,130 - __main__ - INFO - 📈 Analyzing chart trends for Lumos
+2025-12-05 10:05:04.13
+e09cacf2
+User
+2025-12-05 09:05:04,130 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $58,682 for Lumos (missing data)
+2025-12-05 10:05:04.13
+e09cacf2
+User
+2025-12-05 09:05:04,130 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Lumos (missing data)
+2025-12-05 10:05:04.13
+e09cacf2
+User
+2025-12-05 09:05:04,130 - dexscreener_data_verifier - INFO - ✅ Data corrected for Lumos using DexScreener
+2025-12-05 10:05:04.13
+e09cacf2
+User
+2025-12-05 09:05:04,130 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $729,756 for Lumos (missing data)
+2025-12-05 10:05:04.13
+e09cacf2
+User
+2025-12-05 09:05:04,129 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Lumos: MC=$377,957, Liquidity=$61,790 (Ratio: 6.1x)
+2025-12-05 10:05:04.59
+e09cacf2
+User
+2025-12-05 09:05:04,596 - __main__ - INFO - ⚡ EARLY DETECTION: Lumos age 1.1h - no minimum age restriction
+2025-12-05 10:05:04.59
+e09cacf2
+User
+2025-12-05 09:05:04,596 - __main__ - INFO - 📊 CHART ANALYSIS: Lumos - neutral trend (score: 1, stage: growth)
+2025-12-05 10:05:15.28
+e09cacf2
+User
+2025-12-05 09:05:15,287 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Lumos: Security verification failed - Risk score: 10, Factors:
+2025-12-05 10:14:47.84
+e09cacf2
+User
+2025-12-05 09:14:47,846 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Lumos - retry system candidate
+2025-12-05 10:18:43.43
+e09cacf2
+User
+2025-12-05 09:18:43,432 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Lumos: Security verification failed - Risk score: 10, Factors:
+2025-12-05 10:22:07.06
+e09cacf2
+User
+2025-12-05 09:22:07,066 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Lumos - retry system candidate
+2025-12-05 10:22:07.06
+e09cacf2
+User
+2025-12-05 09:22:07,066 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Lumos
+2025-12-05 10:22:07.06
+e09cacf2
+User
+2025-12-05 09:22:07,068 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Lumos - allowing processing
+2025-12-05 10:22:07.07
+e09cacf2
+User
+2025-12-05 09:22:07,070 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Lumos passed all deduplication layers
+2025-12-05 10:22:07.07
+e09cacf2
+User
+2025-12-05 09:22:07,072 - __main__ - INFO - 💾 Saved Lumos (CkA9XCVL...) to memory to prevent reprocessing
+2025-12-05 10:22:07.07
+e09cacf2
+User
+2025-12-05 09:22:07,072 - __main__ - INFO - 🔍 Verifying data with DexScreener for Lumos
+2025-12-05 10:22:07.09
+e09cacf2
+User
+2025-12-05 09:22:07,096 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Lumos: MC=$290,388, Liquidity=$54,338 (Ratio: 5.3x)
+2025-12-05 10:22:07.09
+e09cacf2
+User
+2025-12-05 09:22:07,096 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Lumos (missing data)
+2025-12-05 10:22:07.09
+e09cacf2
+User
+2025-12-05 09:22:07,097 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $47,414 for Lumos (missing data)
+2025-12-05 10:22:07.09
+e09cacf2
+User
+2025-12-05 09:22:07,097 - __main__ - INFO - ✅ Data corrected by DexScreener for Lumos

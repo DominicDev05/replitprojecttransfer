@@ -571,8 +571,24 @@ class SuperAIEngine:
                 # Fetch price history
                 analyzer = ChartAnalyzer()
                 try:
-                    # Use asyncio.run() to avoid event loop issues
-                    price_data = asyncio.run(analyzer.get_price_history(token_address))
+                    # 🔥 FIX (Dec 5, 2025): Handle nested event loop properly
+                    # asyncio.run() fails when called from an already running event loop
+                    import concurrent.futures
+                    
+                    def fetch_price_history_sync(addr):
+                        """Wrapper to run async function in new event loop"""
+                        return asyncio.run(analyzer.get_price_history(addr))
+                    
+                    try:
+                        # Check if we're in an async context
+                        loop = asyncio.get_running_loop()
+                        # We're in an async context - run in thread pool to avoid nested loop error
+                        with concurrent.futures.ThreadPoolExecutor(max_workers=1) as pool:
+                            future = pool.submit(fetch_price_history_sync, token_address)
+                            price_data = future.result(timeout=15)
+                    except RuntimeError:
+                        # No running loop - safe to use asyncio.run() directly
+                        price_data = asyncio.run(analyzer.get_price_history(token_address))
                     
                     if price_data and len(price_data) >= 3:
                         # Extract prices from price_data

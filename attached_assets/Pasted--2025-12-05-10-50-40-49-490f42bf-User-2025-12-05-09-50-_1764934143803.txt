@@ -1,0 +1,89 @@
+
+2025-12-05 10:50:40.49
+490f42bf
+User
+2025-12-05 09:50:40,498 - super_ai - INFO - 🎯 [SUPER AI DECISION] Lumos → LEARNING (80.0%)
+2025-12-05 10:50:40.49
+490f42bf
+User
+2025-12-05 09:50:40,498 - super_ai - INFO - ⬇️ [CONVICTION DOWNGRADE] Lumos: 80.0% confidence but only 4/15 conviction → LEARNING
+2025-12-05 10:50:40.49
+490f42bf
+User
+2025-12-05 09:50:40,498 - __main__ - INFO - 🤖 SUPER AI DECISION: Lumos → LEARNING (80.0%)
+2025-12-05 10:50:40.49
+490f42bf
+User
+2025-12-05 09:50:40,499 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: Lumos, Type: LEARNING, Session: N/A...
+2025-12-05 10:50:40.49
+490f42bf
+User
+2025-12-05 09:50:40,499 - __main__ - INFO - 💾 [PERSISTENCE] Attempting to save chart patterns for Lumos...
+2025-12-05 10:50:40.49
+490f42bf
+User
+2025-12-05 09:50:40,499 - __main__ - INFO - 💾 [FIX] Stored super_ai_result_for_db in token_data for Lumos
+2025-12-05 10:50:41.13
+490f42bf
+User
+2025-12-05 09:50:41,139 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] Lumos (LEARNING) - Record ID: 527
+2025-12-05 10:50:41.79
+490f42bf
+User
+2025-12-05 09:50:41,797 - __main__ - INFO - ✅ [PERSISTENCE] Entry chart pattern saved to database for Lumos
+2025-12-05 10:50:42.09
+490f42bf
+User
+2025-12-05 09:50:42,092 - __main__ - INFO - 📚 LEARNING SIGNAL: Lumos - Approved for data collection
+2025-12-05 10:50:42.17
+490f42bf
+User
+2025-12-05 09:50:42,177 - ai_rejection_logger - INFO - 🚫 AI REJECT: Lumos (CkA9XCVL...), because Signal: LEARNING, Level: SAFE, Score: 0/100, Avoided: False, Reason: Exhaustion Score 0/100: No sign
+2025-12-05 10:50:42.55
+490f42bf
+User
+2025-12-05 09:50:42,557 - __main__ - INFO - 🎯 SIGNAL APPROVED: Lumos | LEARNING | Confidence: 80.0%
+2025-12-05 10:50:42.55
+490f42bf
+User
+2025-12-05 09:50:42,557 - __main__ - INFO - 📊 Exhaustion telemetry logged: Lumos - SAFE (0/100)
+2025-12-05 10:50:42.55
+490f42bf
+User
+2025-12-05 09:50:42,557 - __main__ - INFO - 🎯 LEARNING SIGNAL: Lumos | LEARNING Mode | Confidence: 80.0%
+2025-12-05 10:50:42.69
+490f42bf
+User
+2025-12-05 09:50:42,692 - pipeline_metrics_logger - INFO - 📊 AI decision logged: Lumos - CONVICTION_LEARNING (80.0% confidence)
+2025-12-05 10:50:42.70
+490f42bf
+User
+2025-12-05 09:50:42,701 - historical_memory - INFO - 💾 Stored token profile: Lumos (296085 MC, unknown)
+2025-12-05 10:50:42.85
+490f42bf
+User
+2025-12-05 09:50:42,857 - __main__ - INFO - 📊 Registered for outcome tracking: Lumos
+2025-12-05 10:50:42.91
+490f42bf
+User
+2025-12-05 09:50:42,910 - __main__ - INFO - ✅ Preparing signal: Lumos - CONVICTION_LEARNING (80.0% confidence)
+2025-12-05 10:50:42.91
+490f42bf
+User
+2025-12-05 09:50:42,910 - __main__ - INFO - ✅ Signal logged for performance tracking: Lumos
+2025-12-05 10:50:42.91
+490f42bf
+User
+2025-12-05 09:50:42,913 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=Lumos, signal_type=LEARNING
+2025-12-05 10:50:46.47
+490f42bf
+User
+2025-12-05 09:50:46,477 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for Lumos: [2.2, 3.6, 5.8]
+2025-12-05 10:50:46.48
+490f42bf
+User
+2025-12-05 09:50:46,480 - token_monitoring_manager - INFO - 🔍 Started monitoring Lumos (CkA9XCVL...)
+2025-12-05 10:50:46.86
+490f42bf
+User
+2025-12-05 09:50:46,869 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for Lumos (CkA9XCVL...)
