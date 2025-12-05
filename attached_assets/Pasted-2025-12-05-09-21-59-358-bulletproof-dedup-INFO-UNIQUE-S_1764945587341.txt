@@ -1,0 +1,73 @@
+2025-12-05 09:21:59,358 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Soyjak passed all deduplication layers
+2025-12-05 17:21:59.36
+e09cacf2
+User
+2025-12-05 09:21:59,360 - __main__ - INFO - 💾 Saved Soyjak (AkwneToX...) to memory to prevent reprocessing
+2025-12-05 17:21:59.36
+e09cacf2
+User
+2025-12-05 09:21:59,360 - __main__ - INFO - 🔍 Verifying data with DexScreener for Soyjak
+2025-12-05 17:21:59.52
+e09cacf2
+User
+2025-12-05 09:21:59,528 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Soyjak: MC=$395,672, Liquidity=$63,060 (Ratio: 6.3x)
+2025-12-05 17:21:59.52
+e09cacf2
+User
+2025-12-05 09:21:59,528 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $63,103 → $63,060 for Soyjak (using accurate on-chain data (was $63,103))
+2025-12-05 17:21:59.52
+e09cacf2
+User
+2025-12-05 09:21:59,528 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $41,771 for Soyjak (missing data)
+2025-12-05 17:21:59.52
+e09cacf2
+User
+2025-12-05 09:21:59,528 - __main__ - INFO - ✅ Data corrected by DexScreener for Soyjak
+2025-12-05 17:21:59.52
+e09cacf2
+User
+2025-12-05 09:21:59,528 - __main__ - INFO - 📈 Analyzing chart trends for Soyjak
+2025-12-05 17:21:59.52
+e09cacf2
+User
+2025-12-05 09:21:59,528 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $602,301 for Soyjak (missing data)
+2025-12-05 17:21:59.52
+e09cacf2
+User
+2025-12-05 09:21:59,528 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Soyjak (missing data)
+2025-12-05 17:21:59.52
+e09cacf2
+User
+2025-12-05 09:21:59,528 - dexscreener_data_verifier - INFO - ✅ Data corrected for Soyjak using DexScreener
+2025-12-05 17:21:59.99
+e09cacf2
+User
+2025-12-05 09:21:59,995 - __main__ - INFO - 📊 CHART ANALYSIS: Soyjak - bullish trend (score: 3, stage: growth)
+2025-12-05 17:21:59.99
+e09cacf2
+User
+2025-12-05 09:21:59,995 - __main__ - INFO - ⚡ EARLY DETECTION: Soyjak age 0.8h - no minimum age restriction
+2025-12-05 17:21:59.99
+e09cacf2
+User
+2025-12-05 09:21:59,995 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Soyjak (very_young, 0.8h): Volume ratio 1.52x, threshold 120.0x, all checks passed
+2025-12-05 17:21:59.99
+e09cacf2
+User
+2025-12-05 09:21:59,995 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: Soyjak - Vol/MC: 1.5x, Liquidity: 15.9%
+2025-12-05 17:21:59.99
+e09cacf2
+User
+2025-12-05 09:21:59,997 - __main__ - INFO - 🔍 Real-time market validation for Soyjak
+2025-12-05 17:22:00.03
+e09cacf2
+User
+2025-12-05 09:22:00,032 - __main__ - INFO - 🔒 Running Pump.fun security verification for Soyjak
+2025-12-05 17:22:01.13
+e09cacf2
+User
+2025-12-05 09:22:01,134 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Soyjak: Security verification failed - Risk score: 10, Factors:
+2025-12-05 17:49:55.46
+490f42bf
+User
+2025-12-05 09:49:55,467 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Soyjak: Security verification failed - Risk score: 10, Factors:

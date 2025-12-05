@@ -668,10 +668,20 @@ async def main():
                                 prod_log.error('pumpfun_security_gate_block', f'❌ Token {token_name} BLOCKED: {rejection_reason}', token_address=token_address, details=security_details)
 
                             if not is_safe:
-                                risk_score = security_details.get("risk_score", 10)
-                                risk_factors = security_details.get("risk_factors", [])
-                                rejection_reason = f"Security verification failed - Risk score: {risk_score}, Factors: {', '.join(risk_factors[:3])}"
+                                # 🔧 FIX (Dec 5, 2025): Use actual rejection reason, not generic message
+                                actual_rejection = security_details.get('rejection_reason', 'Unknown')
+                                blocking_check = security_details.get('blocking_check', 'unknown')
+                                blocking_details = security_details.get('blocking_details', {})
+                                
+                                # Build informative rejection message
+                                rejection_reason = f"Security BLOCKED by {blocking_check}: {actual_rejection}"
+                                if blocking_details:
+                                    detail_str = ', '.join([f"{k}={v}" for k, v in list(blocking_details.items())[:3]])
+                                    rejection_reason += f" ({detail_str})"
+                                
                                 logger.warning(f"❌ SECURITY VERIFICATION FAILED for {token_name}: {rejection_reason}")
+                                logger.warning(f"   🔍 Blocking check: {blocking_check}")
+                                logger.warning(f"   📋 Details: {blocking_details}")
                                 rejection_tracker.log_rejection(token_data, "SECURITY", rejection_reason)
                                 continue
 

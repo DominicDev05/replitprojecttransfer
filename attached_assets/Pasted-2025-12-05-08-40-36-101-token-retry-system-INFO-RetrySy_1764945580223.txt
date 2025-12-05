@@ -1,0 +1,101 @@
+2025-12-05 08:40:36,101 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Soyjak - allowing processing
+2025-12-05 16:40:36.10
+e09cacf2
+User
+2025-12-05 08:40:36,103 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Soyjak passed all deduplication layers
+2025-12-05 16:40:36.10
+e09cacf2
+User
+2025-12-05 08:40:36,105 - __main__ - INFO - 🔍 Verifying data with DexScreener for Soyjak
+2025-12-05 16:40:36.10
+e09cacf2
+User
+2025-12-05 08:40:36,105 - __main__ - INFO - 💾 Saved Soyjak (AkwneToX...) to memory to prevent reprocessing
+2025-12-05 16:40:36.19
+e09cacf2
+User
+2025-12-05 08:40:36,198 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $50,712 → $50,449 for Soyjak (using accurate on-chain data (was $50,712))
+2025-12-05 16:40:36.62
+e09cacf2
+User
+2025-12-05 08:40:36,629 - __main__ - INFO - 📊 CHART ANALYSIS: Soyjak - bullish trend (score: 3, stage: unknown)
+2025-12-05 16:40:36.62
+e09cacf2
+User
+2025-12-05 08:40:36,629 - __main__ - INFO - ⚡ EARLY DETECTION: Soyjak age 0.1h - no minimum age restriction
+2025-12-05 16:40:36.63
+e09cacf2
+User
+2025-12-05 08:40:36,629 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: Soyjak - Vol/MC: 0.1x, Liquidity: 19.1%
+2025-12-05 16:40:36.63
+e09cacf2
+User
+2025-12-05 08:40:36,629 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Soyjak (very_young, 0.1h): Volume ratio 0.10x, threshold 120.0x, all checks passed
+2025-12-05 16:40:36.63
+e09cacf2
+User
+2025-12-05 08:40:36,631 - __main__ - INFO - 🔍 Real-time market validation for Soyjak
+2025-12-05 16:40:36.66
+e09cacf2
+User
+2025-12-05 08:40:36,665 - __main__ - INFO - 🔒 Running Pump.fun security verification for Soyjak
+2025-12-05 16:40:37.62
+e09cacf2
+User
+2025-12-05 08:40:37,624 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Soyjak: Security verification failed - Risk score: 10, Factors:
+2025-12-05 16:48:38.20
+e09cacf2
+User
+2025-12-05 08:48:38,200 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Soyjak - retry system candidate
+2025-12-05 16:48:38.20
+e09cacf2
+User
+2025-12-05 08:48:38,202 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Soyjak - allowing processing
+2025-12-05 16:48:38.20
+e09cacf2
+User
+2025-12-05 08:48:38,203 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Soyjak passed all deduplication layers
+2025-12-05 16:51:58.20
+e09cacf2
+User
+2025-12-05 08:51:58,208 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Soyjak - allowing processing
+2025-12-05 17:08:26.61
+e09cacf2
+User
+2025-12-05 09:08:26,610 - __main__ - INFO - 📊 CHART ANALYSIS: Soyjak - bullish trend (score: 3, stage: growth)
+2025-12-05 17:08:26.61
+e09cacf2
+User
+2025-12-05 09:08:26,611 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Soyjak (very_young, 0.6h): Volume ratio 1.19x, threshold 120.0x, all checks passed
+2025-12-05 17:08:26.61
+e09cacf2
+User
+2025-12-05 09:08:26,611 - __main__ - INFO - ✅ VOLUME FILTERS PASSED: Soyjak - Vol/MC: 1.2x, Liquidity: 17.0%
+2025-12-05 17:08:26.61
+e09cacf2
+User
+2025-12-05 09:08:26,610 - __main__ - INFO - ⚡ EARLY DETECTION: Soyjak age 0.6h - no minimum age restriction
+2025-12-05 17:08:26.61
+e09cacf2
+User
+2025-12-05 09:08:26,613 - __main__ - INFO - 🔍 Real-time market validation for Soyjak
+2025-12-05 17:08:26.64
+e09cacf2
+User
+2025-12-05 09:08:26,649 - __main__ - INFO - 🔒 Running Pump.fun security verification for Soyjak
+2025-12-05 17:08:27.26
+e09cacf2
+User
+2025-12-05 09:08:27,263 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Soyjak: Security verification failed - Risk score: 10, Factors:
+2025-12-05 17:21:59.35
+e09cacf2
+User
+2025-12-05 09:21:59,353 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Soyjak - retry system candidate
+2025-12-05 17:21:59.35
+e09cacf2
+User
+2025-12-05 09:21:59,353 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Soyjak
+2025-12-05 17:21:59.35
+e09cacf2
+User
+2025-12-05 09:21:59,356 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Soyjak - allowing processing
