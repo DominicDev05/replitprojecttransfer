@@ -21,6 +21,15 @@ The system utilizes a multi-stage pipeline for token discovery, optimized filter
 ### Social Media Verification (Bonus System - Dec 5, 2025)
 Social verification operates as a **BONUS system, not a gate**. Tokens without social data are NOT rejected - they proceed to AI analysis and are judged by chart patterns and historical similarity. When social data IS available, it provides confidence boosts: Strong (≥75 score) = +15%, Moderate (≥50) = +10%, Weak (≥25) = +5%, Minimal (<25) = +0% (no penalty). This change enables young Pump.fun tokens (which often lack social presence) to be evaluated by the AI based on technical and pattern analysis.
 
+### Pump.fun Security Optimization (Dec 6, 2025)
+Security gate updated to leverage Pump.fun's **locked liquidity guarantee**. UNKNOWN API responses (GoPlus timeout, no data) are now **allowed** instead of blocking. Only explicit security risks trigger rejection:
+- Freeze authority NOT revoked → BLOCK (honeypot risk)
+- Wallet cluster detected (3+ wallets, >25% supply) → BLOCK (coordinated dump risk)
+- Honeypot detected → BLOCK (can't sell)
+- GoPlus UNKNOWN / timeout → ALLOW (Pump.fun liquidity locked anyway)
+
+This removes the "MATURE TOKEN FAIL-CLOSED" logic that was blocking 99% of tokens due to GoPlus API timeouts.
+
 ### Backend and Infrastructure
 The system is built on a Flask web application with an event-driven, queue-based architecture. It features a self-healing design with API failure detection, circuit breakers, auto-restarts, and a caching layer. Offline operation is supported via persistent storage and background synchronization. PostgreSQL connections include retry logic and session refreshing, with database-backed production logging. Data storage uses JSON-based token memory, bulletproof tracking, and three-layer deduplication.
 

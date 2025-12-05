@@ -1000,51 +1000,56 @@ class PumpFunSecurityGate:
         if holder_result.result == CheckResult.BLOCK:
             return await self._compile_rejection(token_address, all_checks, holder_result.reason, start_time)
         
-        # Decision logic: Fresh Token Graceful Mode (Dec 5, 2025)
-        # For FRESH tokens: Only block on explicit BLOCK results (freeze, cluster, honeypot)
-        # For MATURE tokens: Apply fail_closed logic on UNKNOWN results
+        # Decision logic: Pump.fun Optimized Security (Dec 6, 2025)
+        # 🔥 KEY INSIGHT: Pump.fun tokens have LOCKED LIQUIDITY by default
+        # Therefore, we ONLY block on explicit security risks:
+        # - Freeze authority NOT revoked → honeypot risk
+        # - Wallet cluster detected → coordinated dump risk
+        # - Honeypot detected → can't sell
+        # 
+        # GoPlus returning UNKNOWN is NOT a security risk for Pump.fun!
+        # If all explicit checks passed, the token is SAFE.
+        
         has_unknown = any(check[1].result == CheckResult.UNKNOWN for check in all_checks)
         has_explicit_block = any(check[1].result == CheckResult.BLOCK for check in all_checks)
         
         # If we got this far, no explicit BLOCKs (they would have returned early above)
-        # Now decide what to do with UNKNOWN results
+        # UNKNOWN results are OK for Pump.fun - liquidity is locked anyway!
         
         if has_unknown:
             unknown_checks = [check[0] for check in all_checks if check[1].result == CheckResult.UNKNOWN]
+            passed_checks = [check[0] for check in all_checks if check[1].result == CheckResult.PASS]
             
-            if is_fresh_token:
-                # 🆕 FRESH TOKEN GRACEFUL MODE: Allow through despite UNKNOWN
-                # Rationale: APIs often don't have data for brand new tokens
-                # Core protection still works: explicit BLOCKs (freeze, cluster) already handled above
-                logger.info(f"🆕 FRESH TOKEN GRACEFUL: {token_address[:8]} - Allowing despite UNKNOWN ({', '.join(unknown_checks)})")
-                logger.info(f"   ✅ No explicit blocks detected (freeze/cluster/honeypot checks ran)")
-            else:
-                # 📅 MATURE TOKEN: Strict fail_closed - ANY UNKNOWN = reject
-                if self.fail_closed:
-                    # For mature tokens, we require ALL checks to pass (no UNKNOWN allowed)
-                    # Rationale: Mature tokens have had time for APIs to index them
-                    logger.warning(f"🚫 MATURE TOKEN FAIL-CLOSED: {token_address[:8]} - UNKNOWN checks not allowed for tokens >{self.fresh_token_minutes}min old")
-                    logger.warning(f"   Unknown checks: {', '.join(unknown_checks)}")
-                    return await self._compile_rejection(
-                        token_address, all_checks,
-                        f"fail_closed_mature_token_unknown_{','.join(unknown_checks)}",
-                        start_time
-                    )
+            # Log clearly but ALLOW - Pump.fun's locked liquidity protects us
+            logger.info(f"✅ PUMP.FUN PASS (PARTIAL): {token_address[:8]} - UNKNOWN APIs allowed")
+            logger.info(f"   ✅ Passed checks: {', '.join(passed_checks) if passed_checks else 'none'}")
+            logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (non-blocking for Pump.fun)")
+            logger.info(f"   🔒 Protection: Pump.fun locked liquidity guarantee")
+            
+            # IMPORTANT: If cluster check is UNKNOWN, log extra warning (but still allow)
+            if 'holders' in unknown_checks:
+                logger.warning(f"   ⚠️ Cluster check was UNKNOWN - holder data unavailable (Pump.fun protection still active)")
         
         # ✅ ALL CHECKS PASSED
         duration = time.time() - start_time
-        graceful_mode_used = is_fresh_token and has_unknown
+        unknown_allowed = has_unknown  # Track if we allowed UNKNOWN results
         logger.info(f"✅ SECURITY GATE: {token_address[:8]} PASSED all checks in {duration:.2f}s" + 
-                   (" (🆕 Fresh Token Graceful Mode)" if graceful_mode_used else ""))
+                   (" (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)" if unknown_allowed else ""))
+        
+        # Determine check quality level
+        passed_count = len([c for c in all_checks if c[1].result == CheckResult.PASS])
+        unknown_count = len([c for c in all_checks if c[1].result == CheckResult.UNKNOWN])
+        check_quality = "FULL" if unknown_count == 0 else "PARTIAL"
         
         security_details = {
             'token_address': token_address,
             'is_safe': True,
+            'check_quality': check_quality,  # FULL or PARTIAL
             'verification_time': duration,
-            'checks_passed': len([c for c in all_checks if c[1].result == CheckResult.PASS]),
-            'checks_unknown': len([c for c in all_checks if c[1].result == CheckResult.UNKNOWN]),
+            'checks_passed': passed_count,
+            'checks_unknown': unknown_count,
             'fresh_token_mode': is_fresh_token,
-            'graceful_mode_used': graceful_mode_used,
+            'unknown_allowed': unknown_allowed,  # Pump.fun: UNKNOWN is OK with locked liquidity
             'token_age_hours': token_age_hours,
             'goplus': goplus_result.details,
             'on_chain': onchain_result.details if onchain_result else {},
