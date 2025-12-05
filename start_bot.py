@@ -1468,11 +1468,11 @@ async def main():
                                     )
                                     rejection_tracker.log_rejection(token_data, "TELEGRAM_FAILED", "Telegram delivery failed")
                                     # NOTE: Do NOT add to processed_tokens - allow retry if Telegram recovers
-                            else:
-                                rejection_reason = f"Conviction score {conviction_score}/12 insufficient for signal generation"
-                                logger.info(f"❌ No buy signal for {token_name} | Conviction: {conviction_score}/12")
-                                rejection_tracker.log_rejection(token_data, "CONVICTION", rejection_reason)
-                                processed_tokens.add(token_address)  # Mark as processed - don't retry low conviction
+                        else:
+                            rejection_reason = f"Conviction score {conviction_score}/12 insufficient for signal generation"
+                            logger.info(f"❌ No buy signal for {token_name} | Conviction: {conviction_score}/12")
+                            rejection_tracker.log_rejection(token_data, "CONVICTION", rejection_reason)
+                            processed_tokens.add(token_address)  # Mark as processed - don't retry low conviction
 
                         logger.info(f"✅ Processed token: {token_name}")
 

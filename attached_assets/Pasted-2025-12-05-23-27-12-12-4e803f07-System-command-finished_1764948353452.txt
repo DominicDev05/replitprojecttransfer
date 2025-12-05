@@ -1,0 +1,136 @@
+2025-12-05 23:27:12.12
+4e803f07
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-12-05 23:27:12.54
+4e803f07
+System
+initializing deployment without listening for application ports
+2025-12-05 23:27:16.36
+4e803f07
+User
+^
+2025-12-05 23:27:16.36
+4e803f07
+User
+File "/home/runner/workspace/start_bot.py", line 1471
+2025-12-05 23:27:16.36
+4e803f07
+User
+IndentationError: unindent does not match any outer indentation level
+2025-12-05 23:27:16.36
+4e803f07
+User
+else:
+2025-12-05 23:27:16.36
+4e803f07
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-12-05 23:27:17.00
+4e803f07
+User
+^
+2025-12-05 23:27:17.00
+4e803f07
+User
+File "/home/runner/workspace/start_bot.py", line 1471
+2025-12-05 23:27:17.00
+4e803f07
+User
+else:
+2025-12-05 23:27:17.00
+4e803f07
+User
+IndentationError: unindent does not match any outer indentation level
+2025-12-05 23:27:17.01
+4e803f07
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-12-05 23:27:19.14
+4e803f07
+System
+crash loop detected
+2025-12-05 23:27:24.12
+4e803f07
+System
+starting up user application
+2025-12-05 23:27:24.12
+4e803f07
+System
+metasidecar: loaded enterprise status from environment is_enterprise=false
+2025-12-05 23:27:24.27
+4e803f07
+User
+else:
+2025-12-05 23:27:24.27
+4e803f07
+User
+IndentationError: unindent does not match any outer indentation level
+2025-12-05 23:27:24.27
+4e803f07
+User
+^
+2025-12-05 23:27:24.27
+4e803f07
+User
+File "/home/runner/workspace/start_bot.py", line 1471
+2025-12-05 23:27:24.28
+4e803f07
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-12-05 23:27:24.38
+4e803f07
+User
+else:
+2025-12-05 23:27:24.38
+4e803f07
+User
+IndentationError: unindent does not match any outer indentation level
+2025-12-05 23:27:24.38
+4e803f07
+User
+^
+2025-12-05 23:27:24.38
+4e803f07
+User
+File "/home/runner/workspace/start_bot.py", line 1471
+2025-12-05 23:27:24.38
+4e803f07
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-12-05 23:27:24.64
+4e803f07
+User
+File "/home/runner/workspace/start_bot.py", line 1471
+2025-12-05 23:27:24.64
+4e803f07
+User
+else:
+2025-12-05 23:27:24.64
+4e803f07
+User
+^
+2025-12-05 23:27:24.64
+4e803f07
+User
+IndentationError: unindent does not match any outer indentation level
+2025-12-05 23:27:24.64
+4e803f07
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-12-05 23:27:24.77
+4e803f07
+User
+File "/home/runner/workspace/start_bot.py", line 1471
+2025-12-05 23:27:24.77
+4e803f07
+User
+else:
+2025-12-05 23:27:24.77
+4e803f07
+User
+IndentationError: unindent does not match any outer indentation level
+2025-12-05 23:27:24.77
+4e803f07
+User
+^
