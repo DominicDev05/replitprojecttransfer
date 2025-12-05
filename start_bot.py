@@ -650,15 +650,18 @@ async def main():
 
                             logger.info(f"✅ Market cap validation PASSED: ${current_market_cap:,.2f}")
 
-                        # 🔒 NEW PUMP.FUN SECURITY GATE - 3-layer verification system
-                        logger.info(f"🔒 Running Pump.fun security verification for {token_name}")
-                        logger.info(f"   Layer 1: GoPlus API (mint/freeze authority, honeypot)")
-                        logger.info(f"   Layer 2: On-chain verification (blockchain confirmation)")
-                        logger.info(f"   Layer 3: Holder concentration (prevent dev dumps)")
+                        # 🔒 PUMP.FUN SECURITY GATE - Fresh Token Graceful Mode (Dec 5, 2025)
+                        token_age_hours = token_data.get('age_hours', 24.0)  # Default to 24h if not available
+                        is_fresh = token_age_hours < 1.0  # Less than 60 minutes
+                        mode_label = "🆕 Fresh Token Mode" if is_fresh else "📅 Standard Mode"
+                        
+                        logger.info(f"🔒 Running Pump.fun security verification for {token_name} ({mode_label})")
+                        logger.info(f"   Token age: {token_age_hours:.2f}h - {'UNKNOWN blocks will be skipped' if is_fresh else 'full fail-closed checks'}")
+                        logger.info(f"   Core checks: Freeze authority, Wallet clusters, Honeypot")
 
                         try:
-                            # Pass DexScreener data for holder concentration analysis
-                            is_safe, security_details = await security_verifier.verify_token(token_address, token_data)
+                            # Pass DexScreener data AND token age for graceful mode
+                            is_safe, security_details = await security_verifier.verify_token(token_address, token_data, token_age_hours)
                             
                             # 📊 PRODUCTION LOGGING: Log security verification result
                             if is_safe:

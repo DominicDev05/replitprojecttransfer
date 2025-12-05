@@ -921,43 +921,57 @@ class PumpFunSecurityGate:
     Runs three-layer security checks in sequence:
     1. GoPlusAdapter - First-line API check
     2. OnChainAuthorityInspector - Blockchain verification
-    3. HolderConcentrationAnalyzer - Distribution analysis
+    3. HolderConcentrationAnalyzer - Distribution analysis (includes cluster detection)
     
-    Decision Logic:
-    - ALL checks must PASS → Token is SAFE
-    - ANY check BLOCKS → Token is REJECTED
-    - ANY check UNKNOWN + fail-closed mode → Token is REJECTED
+    Decision Logic (Dec 5, 2025 - Fresh Token Graceful Mode):
+    - ANY explicit BLOCK (freeze, cluster, honeypot) → Token is REJECTED
+    - For FRESH tokens (<60min): UNKNOWN results are ALLOWED (APIs may not have data)
+    - For MATURE tokens (>60min): UNKNOWN + fail-closed → Token is REJECTED
+    
+    Core Pump.fun Security (ALWAYS enforced):
+    - Freeze authority check (on-chain) - honeypot protection
+    - Wallet cluster detection - coordinated dump protection
+    - Mint authority check (on-chain) - cheap insurance
     """
     
-    def __init__(self, fail_closed: bool = True):
+    def __init__(self, fail_closed: bool = True, fresh_token_minutes: int = 60):
         """
         Initialize Pump.fun Security Gate
         
         Args:
-            fail_closed: If True, UNKNOWN results are treated as BLOCK (security > uptime)
+            fail_closed: If True, UNKNOWN results are treated as BLOCK for mature tokens
+            fresh_token_minutes: Tokens younger than this get graceful mode (skip UNKNOWN blocks)
         """
         self.fail_closed = fail_closed
+        self.fresh_token_minutes = fresh_token_minutes
         self.goplus = GoPlusAdapter()
         self.on_chain = OnChainAuthorityInspector()
         self.holders = HolderConcentrationAnalyzer()
         
         logger.info("🛡️ Pump.fun Security Gate initialized")
-        logger.info(f"   Fail-closed mode: {fail_closed}")
+        logger.info(f"   Fail-closed mode: {fail_closed} (only for tokens >{fresh_token_minutes}min old)")
+        logger.info(f"   🆕 Fresh Token Graceful Mode: <{fresh_token_minutes}min = skip UNKNOWN blocks")
         logger.info(f"   Thresholds: Top holder ≤40%, Top 5 ≤65%")
-        logger.info(f"   🆕 Wallet Cluster Detection: Block if 3+ wallets from same source hold >50%")
+        logger.info(f"   🛡️ Wallet Cluster Detection: Block if 3+ wallets from same source hold >25%")
     
-    async def verify_token(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None) -> Tuple[bool, Dict[str, Any]]:
+    async def verify_token(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None, token_age_hours: float = 24.0) -> Tuple[bool, Dict[str, Any]]:
         """
         Verify Pump.fun token against all 4 rug scenarios
         
         Args:
             token_address: Solana token address
             dexscreener_data: Optional DexScreener data for cross-checking
+            token_age_hours: Age of token in hours (for fresh token graceful mode)
             
         Returns:
             Tuple of (is_safe, security_details)
         """
-        logger.info(f"🛡️ SECURITY GATE: Verifying {token_address[:8]}...")
+        # Determine if this is a fresh token (graceful mode)
+        token_age_minutes = token_age_hours * 60
+        is_fresh_token = token_age_minutes < self.fresh_token_minutes
+        mode_label = "🆕 FRESH" if is_fresh_token else "📅 MATURE"
+        
+        logger.info(f"🛡️ SECURITY GATE: Verifying {token_address[:8]}... ({mode_label} - {token_age_hours:.1f}h old)")
         
         start_time = time.time()
         all_checks = []
@@ -986,35 +1000,42 @@ class PumpFunSecurityGate:
         if holder_result.result == CheckResult.BLOCK:
             return await self._compile_rejection(token_address, all_checks, holder_result.reason, start_time)
         
-        # Decision logic: Smart fail-closed for pump.fun tokens
-        # GRACEFUL DEGRADATION: If GoPlus is UNKNOWN but on-chain PASSES, allow token through
-        # Only fail-closed if critical checks (on-chain authority) are also UNKNOWN
+        # Decision logic: Fresh Token Graceful Mode (Dec 5, 2025)
+        # For FRESH tokens: Only block on explicit BLOCK results (freeze, cluster, honeypot)
+        # For MATURE tokens: Apply fail_closed logic on UNKNOWN results
         has_unknown = any(check[1].result == CheckResult.UNKNOWN for check in all_checks)
+        has_explicit_block = any(check[1].result == CheckResult.BLOCK for check in all_checks)
         
-        if has_unknown and self.fail_closed:
-            # Check if on-chain verification passed (most critical for pump.fun)
-            onchain_passed = any(
-                check[0] == 'on_chain' and check[1].result == CheckResult.PASS 
-                for check in all_checks
-            )
+        # If we got this far, no explicit BLOCKs (they would have returned early above)
+        # Now decide what to do with UNKNOWN results
+        
+        if has_unknown:
+            unknown_checks = [check[0] for check in all_checks if check[1].result == CheckResult.UNKNOWN]
             
-            # If on-chain verification PASSED, treat as safe even if GoPlus is UNKNOWN
-            # Rationale: Pump.fun tokens are new, GoPlus may not have data yet
-            # On-chain authority verification is the definitive source for mint/freeze
-            if not onchain_passed:
-                # Fail-closed: Only reject if critical on-chain checks are UNKNOWN
-                unknown_checks = [check[0] for check in all_checks if check[1].result == CheckResult.UNKNOWN]
-                return await self._compile_rejection(
-                    token_address, all_checks,
-                    f"fail_closed_unknown_checks_{','.join(unknown_checks)}",
-                    start_time
-                )
+            if is_fresh_token:
+                # 🆕 FRESH TOKEN GRACEFUL MODE: Allow through despite UNKNOWN
+                # Rationale: APIs often don't have data for brand new tokens
+                # Core protection still works: explicit BLOCKs (freeze, cluster) already handled above
+                logger.info(f"🆕 FRESH TOKEN GRACEFUL: {token_address[:8]} - Allowing despite UNKNOWN ({', '.join(unknown_checks)})")
+                logger.info(f"   ✅ No explicit blocks detected (freeze/cluster/honeypot checks ran)")
             else:
-                logger.info(f"⚠️ SECURITY GATE: {token_address[:8]} - GoPlus UNKNOWN but on-chain PASSED, allowing through")
+                # 📅 MATURE TOKEN: Strict fail_closed - ANY UNKNOWN = reject
+                if self.fail_closed:
+                    # For mature tokens, we require ALL checks to pass (no UNKNOWN allowed)
+                    # Rationale: Mature tokens have had time for APIs to index them
+                    logger.warning(f"🚫 MATURE TOKEN FAIL-CLOSED: {token_address[:8]} - UNKNOWN checks not allowed for tokens >{self.fresh_token_minutes}min old")
+                    logger.warning(f"   Unknown checks: {', '.join(unknown_checks)}")
+                    return await self._compile_rejection(
+                        token_address, all_checks,
+                        f"fail_closed_mature_token_unknown_{','.join(unknown_checks)}",
+                        start_time
+                    )
         
         # ✅ ALL CHECKS PASSED
         duration = time.time() - start_time
-        logger.info(f"✅ SECURITY GATE: {token_address[:8]} PASSED all checks in {duration:.2f}s")
+        graceful_mode_used = is_fresh_token and has_unknown
+        logger.info(f"✅ SECURITY GATE: {token_address[:8]} PASSED all checks in {duration:.2f}s" + 
+                   (" (🆕 Fresh Token Graceful Mode)" if graceful_mode_used else ""))
         
         security_details = {
             'token_address': token_address,
@@ -1022,14 +1043,17 @@ class PumpFunSecurityGate:
             'verification_time': duration,
             'checks_passed': len([c for c in all_checks if c[1].result == CheckResult.PASS]),
             'checks_unknown': len([c for c in all_checks if c[1].result == CheckResult.UNKNOWN]),
+            'fresh_token_mode': is_fresh_token,
+            'graceful_mode_used': graceful_mode_used,
+            'token_age_hours': token_age_hours,
             'goplus': goplus_result.details,
             'on_chain': onchain_result.details if onchain_result else {},
             'holders': holder_result.details,
             'rug_scenarios_blocked': [
-                'mint_authority_revoked',
-                'freeze_authority_revoked',
-                'no_honeypot',
-                'healthy_holder_distribution'
+                'freeze_authority_checked',
+                'cluster_detection_checked',
+                'honeypot_checked',
+                'holder_concentration_checked'
             ]
         }
         
