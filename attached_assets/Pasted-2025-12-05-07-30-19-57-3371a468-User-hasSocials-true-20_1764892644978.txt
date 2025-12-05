@@ -1,0 +1,145 @@
+2025-12-05 07:30:19.57
+3371a468
+User
+"hasSocials": true,
+2025-12-05 07:31:49.19
+3371a468
+User
+2025-12-04 23:31:49,196 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:32:51.26
+3371a468
+User
+2025-12-04 23:32:51,269 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:33:51.39
+3371a468
+User
+2025-12-04 23:33:51,396 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"CHHJCFHwNYxkzNR3RZMJ2CnEjQA38SyjUTTWHTwCKUrG_GTAHTquAQpk1c3Ms6SGgU8aD5XvK8Zcs9SraXJdDN4kT","name":"Quark 夸克AI","symbol":"Quark-AI","mint":"CHHJCFHwNYxkzNR3RZMJ2CnEjQA38SyjUTTWHTwCKUrG","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2Fbafkreid3ufqkq5c7cowve23g4jpag4dqu65uuiart3t4anfxoblyhw2ciy","decimals":6,"hasSocials":true,"poolAddress":"GTAHTquAQpk1c3Ms6SGgU8aD5XvK8Zcs9SraXJdDN4kT","liquidityUsd":13117071639.622143,"marketCapUs
+2025-12-05 07:33:51.39
+3371a468
+User
+"hasSocials": true,
+2025-12-05 07:35:24.57
+3371a468
+User
+2025-12-04 23:35:24,579 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:36:47.18
+3371a468
+User
+2025-12-04 23:36:47,183 - moonshot_detector - INFO - Social Velocity: 30.0%
+
+2025-12-05 07:38:01.58
+3371a468
+User
+2025-12-04 23:38:01,589 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"3UksaAhG6oBjnr7jqD6WFqXsMJXmd6noPsfCUiDrwcfL_2Nc1pXYS9XhqxfAm2eDEuTRdnLHP9xT3rurBCT3ALdkP","name":"Stable","symbol":"STABLE","mint":"3UksaAhG6oBjnr7jqD6WFqXsMJXmd6noPsfCUiDrwcfL","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2Fbafkreif3sxtmz72jlxmcsss2atc57fi4q6zmy6dz74tcwrt3vlw4ujkm3i","decimals":6,"hasSocials":true,"poolAddress":"2Nc1pXYS9XhqxfAm2eDEuTRdnLHP9xT3rurBCT3ALdkP","liquidityUsd":1566915410.3239748,"marketCapUsd":252
+2025-12-05 07:38:01.59
+3371a468
+User
+"hasSocials": true,
+2025-12-05 07:38:29.60
+3371a468
+User
+2025-12-04 23:38:29,604 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:38:42.62
+3371a468
+User
+2025-12-04 23:38:42,621 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:40:07.42
+3371a468
+User
+2025-12-04 23:40:07,428 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:41:41.45
+3371a468
+User
+2025-12-04 23:41:41,454 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"3UksaAhG6oBjnr7jqD6WFqXsMJXmd6noPsfCUiDrwcfL_2Nc1pXYS9XhqxfAm2eDEuTRdnLHP9xT3rurBCT3ALdkP","name":"Stable","symbol":"STABLE","mint":"3UksaAhG6oBjnr7jqD6WFqXsMJXmd6noPsfCUiDrwcfL","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2Fbafkreif3sxtmz72jlxmcsss2atc57fi4q6zmy6dz74tcwrt3vlw4ujkm3i","decimals":6,"hasSocials":true,"poolAddress":"2Nc1pXYS9XhqxfAm2eDEuTRdnLHP9xT3rurBCT3ALdkP","liquidityUsd":1566915410.3239748,"marketCapUsd":252
+2025-12-05 07:41:41.45
+3371a468
+User
+"hasSocials": true,
+2025-12-05 07:45:00.52
+3371a468
+User
+2025-12-04 23:45:00,526 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:45:23.92
+3371a468
+User
+2025-12-04 23:45:23,926 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"3UksaAhG6oBjnr7jqD6WFqXsMJXmd6noPsfCUiDrwcfL_2Nc1pXYS9XhqxfAm2eDEuTRdnLHP9xT3rurBCT3ALdkP","name":"Stable","symbol":"STABLE","mint":"3UksaAhG6oBjnr7jqD6WFqXsMJXmd6noPsfCUiDrwcfL","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2Fbafkreif3sxtmz72jlxmcsss2atc57fi4q6zmy6dz74tcwrt3vlw4ujkm3i","decimals":6,"hasSocials":true,"poolAddress":"2Nc1pXYS9XhqxfAm2eDEuTRdnLHP9xT3rurBCT3ALdkP","liquidityUsd":1566915410.3239748,"marketCapUsd":252
+2025-12-05 07:45:23.92
+3371a468
+User
+"hasSocials": true,
+2025-12-05 07:47:28.98
+3371a468
+User
+2025-12-04 23:47:28,984 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:47:54.68
+3371a468
+User
+2025-12-04 23:47:54,685 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:48:50.01
+3371a468
+User
+2025-12-04 23:48:50,013 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:49:15.52
+3371a468
+User
+2025-12-04 23:49:15,527 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"3UksaAhG6oBjnr7jqD6WFqXsMJXmd6noPsfCUiDrwcfL_2Nc1pXYS9XhqxfAm2eDEuTRdnLHP9xT3rurBCT3ALdkP","name":"Stable","symbol":"STABLE","mint":"3UksaAhG6oBjnr7jqD6WFqXsMJXmd6noPsfCUiDrwcfL","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2Fbafkreif3sxtmz72jlxmcsss2atc57fi4q6zmy6dz74tcwrt3vlw4ujkm3i","decimals":6,"hasSocials":true,"poolAddress":"2Nc1pXYS9XhqxfAm2eDEuTRdnLHP9xT3rurBCT3ALdkP","liquidityUsd":1566915410.3239748,"marketCapUsd":252
+2025-12-05 07:49:15.52
+3371a468
+User
+"hasSocials": true,
+2025-12-05 07:50:18.32
+3371a468
+User
+2025-12-04 23:50:18,327 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:51:06.08
+3371a468
+User
+2025-12-04 23:51:06,082 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:51:55.14
+3371a468
+User
+2025-12-04 23:51:55,147 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:52:20.81
+3371a468
+User
+2025-12-04 23:52:20,812 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"3UksaAhG6oBjnr7jqD6WFqXsMJXmd6noPsfCUiDrwcfL_2Nc1pXYS9XhqxfAm2eDEuTRdnLHP9xT3rurBCT3ALdkP","name":"Stable","symbol":"STABLE","mint":"3UksaAhG6oBjnr7jqD6WFqXsMJXmd6noPsfCUiDrwcfL","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2Fbafkreif3sxtmz72jlxmcsss2atc57fi4q6zmy6dz74tcwrt3vlw4ujkm3i","decimals":6,"hasSocials":true,"poolAddress":"2Nc1pXYS9XhqxfAm2eDEuTRdnLHP9xT3rurBCT3ALdkP","liquidityUsd":1566915410.3239748,"marketCapUsd":252
+2025-12-05 07:52:20.81
+3371a468
+User
+"hasSocials": true,
+2025-12-05 07:52:59.09
+3371a468
+User
+2025-12-04 23:52:59,090 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:54:04.99
+3371a468
+User
+2025-12-04 23:54:04,994 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:54:36.11
+3371a468
+User
+2025-12-04 23:54:36,111 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:55:11.45
+3371a468
+User
+2025-12-04 23:55:11,458 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:55:27.48
+3371a468
+User
+2025-12-04 23:55:27,485 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"GyMTonMK9pNn7vrPEAw7qXrV8ix1YXhJsncH333xbEo7_14Jr6ED5MQRHhdv4jqVUnHXsdmLEMj4p9QXxdw5DKBz7","name":"@PredictWithBold","symbol":"Bold","mint":"GyMTonMK9pNn7vrPEAw7qXrV8ix1YXhJsncH333xbEo7","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmU8EWfonEWP4K8MTFPdnGNs6zVaJbm9pcfn6ckJ5RsJMF","decimals":6,"hasSocials":true,"poolAddress":"14Jr6ED5MQRHhdv4jqVUnHXsdmLEMj4p9QXxdw5DKBz7","liquidityUsd":498247.06988431036,"marketCapUsd":371962.1
+2025-12-05 07:56:18.09
+3371a468
+User
+2025-12-04 23:56:18,090 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:58:27.35
+3371a468
+User
+2025-12-04 23:58:27,355 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-05 07:58:36.83
+3371a468
+User
+2025-12-04 23:58:36,834 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"GsusbXamY8BHeq6Q9Xs1pDS7imatKbCSJktZstvrDAiv_293wwFBwqMcWfd8CekZpehgykZWAy1Y6WMmGviGQXhnE","name":"idOS","symbol":"IDOS","mint":"GsusbXamY8BHeq6Q9Xs1pDS7imatKbCSJktZstvrDAiv","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2Fbafkreiarlpgdzxrpfwsm7vgeqoc3vwyetnli5j3r4onh4vmmwo7xp7pqx4","decimals":6,"hasSocials":true,"poolAddress":"293wwFBwqMcWfd8CekZpehgykZWAy1Y6WMmGviGQXhnE","liquidityUsd":76359365085.6155,"marketCapUsd":239318.15
+2025-12-05 07:58:36.83
+3371a468
+User
+"hasSocials": true,
