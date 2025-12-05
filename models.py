@@ -691,6 +691,11 @@ class EntryChartPatterns(db.Model):
     # 🆕 Data quality flag (Dec 3, 2025) - For onboarding mode
     training_excluded = db.Column(db.Boolean, default=False)  # True = exclude from AI training (corrupted/incomplete data)
     
+    # 🆕 Social metrics (Dec 5, 2025) - For AI learning correlation analysis
+    social_score = db.Column(db.Float)  # TweetScout social score (0-100) at entry
+    tweet_count = db.Column(db.Integer)  # Number of tweets found at entry
+    unique_users = db.Column(db.Integer)  # Number of unique users at entry
+    
     # Timestamp
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     

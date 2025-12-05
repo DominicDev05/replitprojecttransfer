@@ -877,6 +877,11 @@ class SuperAIEngine:
                 # Also add token_name
                 token_name=str(token_data.get('name', '')),
                 
+                # 🆕 Social metrics (Dec 5, 2025) - For AI learning
+                social_score=to_native(token_data.get('social_score')),
+                tweet_count=int(to_native(token_data.get('tweet_count'), 0)) if token_data.get('tweet_count') is not None else None,
+                unique_users=int(to_native(token_data.get('unique_users'), 0)) if token_data.get('unique_users') is not None else None,
+                
                 # Outcome tracking (updated later by exit system)
                 final_roi=None,
                 max_roi=None,

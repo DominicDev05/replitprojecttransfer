@@ -1,0 +1,100 @@
+2025-12-05 07:38:27.55
+3371a468
+User
+2025-12-04 23:38:27,554 - __main__ - INFO - ✅ FIRST TIME DISCOVERY: Go Hamm - Entry MC $108,240
+2025-12-05 07:38:28.04
+3371a468
+User
+2025-12-04 23:38:28,046 - __main__ - INFO - 📊 Running chart analysis for Go Hamm
+2025-12-05 07:38:28.04
+3371a468
+User
+2025-12-04 23:38:28,048 - __main__ - INFO - 🐦 Running social verification for Go Hamm
+2025-12-05 07:38:28.04
+3371a468
+User
+2025-12-04 23:38:28,049 - social_verification - INFO - 🔍 TweetScout search strategies for Go Hamm: ['Go Hamm', 'HAMM', '$HAMM']
+2025-12-05 07:38:28.04
+3371a468
+User
+2025-12-04 23:38:28,049 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='Go Hamm'
+2025-12-05 07:38:28.04
+3371a468
+User
+2025-12-04 23:38:28,048 - social_verification - INFO - 🐦 Analyzing social activity for Go Hamm (HAMM)
+2025-12-05 07:38:36.11
+3371a468
+User
+{"timestamp": "2025-12-04T23:38:36.114054", "event": "TELEGRAM_SEND", "token_address": "8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Go Hamm ($HAMM)\n📐 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump\n\n💎 Market Cap: $108K\n🕙 Created: 3 hours ago\n📈 5min Vol: $3K\n💧 Liquidity: $3", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 2663, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1764891516, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Go Hamm ($HAMM)\n📐 8uCdddfxYNqxYPQGEzqrSmpKkVyMHnKvFTahp4Yopump\n\n💎 Market Cap: $108K\n🕙 Created: 3 hours ago\n📈 5min Vol: $3K\n💧 Liquidity: $33K\n\n🧠 AI Analysis: High AI confidence (65.0%) but conviction score 4/15 below 5-point quality threshold. Collecting data to improve conviction model.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 65%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 72, "length": 5, "type": "cashtag"}]}}}
+2025-12-05 07:38:36.37
+3371a468
+User
+2025-12-04 23:38:36,374 - bulletproof_dedup - INFO - ✅ GLOBAL TRACKING: Go Hamm marked as sent
+2025-12-05 07:38:36.37
+3371a468
+User
+2025-12-04 23:38:36,376 - bulletproof_dedup - INFO - ✅ CONTENT TRACKING: Go Hamm content hash marked as sent
+2025-12-05 07:38:36.37
+3371a468
+User
+2025-12-04 23:38:36,377 - unified_sender - INFO - ✅ [UnifiedSender] BULLETPROOF tracking: buy for Go Hamm marked across all processes
+2025-12-05 07:38:36.37
+3371a468
+User
+2025-12-04 23:38:36,377 - bulletproof_dedup - INFO - ✅ PROCESS TRACKING: Go Hamm marked as sent by PID 15
+2025-12-05 07:38:36.37
+3371a468
+User
+2025-12-04 23:38:36,379 - offline_resistant_tracker - INFO - 🔒 OFFLINE-SAFE TRACKING: Go Hamm_1764891516
+2025-12-05 07:38:36.38
+3371a468
+User
+2025-12-04 23:38:36,383 - offline_resistant_tracker - INFO - ✅ Persistent log tracking successful for Go Hamm_1764891516
+2025-12-05 07:38:36.38
+3371a468
+User
+2025-12-04 23:38:36,387 - offline_resistant_tracker - INFO - ✅ Atomic temp file tracking successful for Go Hamm_1764891516
+2025-12-05 07:38:36.39
+3371a468
+User
+2025-12-04 23:38:36,398 - offline_resistant_tracker - INFO - ✅ Multiple backup tracking successful for Go Hamm_1764891516
+2025-12-05 07:38:36.40
+3371a468
+User
+2025-12-04 23:38:36,403 - offline_resistant_tracker - INFO - ✅ Immediate sync successful for Go Hamm_1764891516
+2025-12-05 07:38:37.59
+3371a468
+User
+2025-12-04 23:38:37,593 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: Go Hamm (LEARNING, Score: 6, AI: 65.0%, Category: CONVICTION_LEARNING)
+2025-12-05 07:38:37.59
+3371a468
+User
+2025-12-04 23:38:37,593 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for Go Hamm (LEARNING)
+2025-12-05 07:38:37.59
+3371a468
+User
+2025-12-04 23:38:37,593 - __main__ - INFO - 📤 Telegram signal sent for Go Hamm
+2025-12-05 07:38:38.43
+3371a468
+User
+2025-12-04 23:38:38,431 - __main__ - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for Go Hamm (signal_type=LEARNING)
+2025-12-05 07:38:38.43
+3371a468
+User
+2025-12-04 23:38:38,432 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Go Hamm...
+2025-12-05 07:38:39.54
+3371a468
+User
+2025-12-04 23:38:39,548 - __main__ - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for Go Hamm
+2025-12-05 07:38:40.32
+3371a468
+User
+2025-12-04 23:38:40,324 - __main__ - INFO - 💾 [DATABASE] Token: Go Hamm (8uCdddfxYNqx...)
+2025-12-05 07:38:40.32
+3371a468
+User
+2025-12-04 23:38:40,325 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: Go Hamm, Type: LEARNING, Session: 85dcd0b4...
+2025-12-05 07:38:40.79
+3371a468
+User
+2025-12-04 23:38:40,799 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] Go Hamm (LEARNING) - Record ID: 519

@@ -250,7 +250,11 @@ class SocialVerifier:
                 "volume_30min_avg": real_volume_30min
             }
             
-            logger.info(f"Social verification for {token_name}: {'✅ PASS' if is_viable else '❌ FAIL'} (Score: {social_score}/100)")
+            # 🔥 EXPLICIT PASS/FAIL LOGGING for easy production debugging (Dec 5, 2025)
+            if is_viable:
+                logger.info(f"✅ [SOCIAL_PASS] {token_name}: Score={social_score}/100, Tweets={mention_count}, Users={unique_users}, AvgEng={avg_engagement:.1f}")
+            else:
+                logger.info(f"❌ [SOCIAL_FAIL] {token_name}: Score={social_score}/100, Tweets={mention_count}, Users={unique_users}, AvgEng={avg_engagement:.1f}")
             
             return is_viable, social_details
             

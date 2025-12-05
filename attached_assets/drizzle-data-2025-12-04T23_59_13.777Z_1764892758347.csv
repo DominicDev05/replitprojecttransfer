@@ -1,0 +1,4 @@
+"token_name","token_symbol","signal_type","conviction_score","ai_confidence","lifecycle_stage","trend_direction","monitoring_active"
+"Go Hamm","HAMM","SELL",,,,,"false"
+"Go Hamm","HAMM","LEARNING","6","65","growth","bullish","true"
+"Go Hamm","HAMM","LEARNING","6","65","growth","bullish","false"
