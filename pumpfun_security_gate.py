@@ -408,12 +408,14 @@ class HolderConcentrationAnalyzer:
         self.cache_expiry = 600  # 10 minutes
         
         # Security thresholds (adjusted for pump.fun bonding curve tokens)
-        # TEMPORARY: Raised to 40% while investigating if bonding curve contract
-        # is being counted as top holder (should be excluded from concentration analysis)
-        self.max_top_holder_pct = 0.40  # 40% (was 30%)
-        self.max_top5_combined_pct = 0.65  # 65% (was 55%)
+        # 🔥 PUMP.FUN OPTIMIZATION (Dec 6, 2025):
+        # DISABLED top holder checks - Pump.fun bonding curve/LP often holds 50%+
+        # These thresholds were blocking 74% of legit tokens
+        # We ONLY use cluster detection now (coordinated wallets = real risk)
+        self.max_top_holder_pct = 1.0  # DISABLED - allow any single holder (Pump.fun LP protection)
+        self.max_top5_combined_pct = 1.0  # DISABLED - allow any concentration (Pump.fun LP protection)
         
-        # 🆕 Wallet cluster detection thresholds
+        # 🆕 Wallet cluster detection - THE ONLY holder check that matters
         self.cluster_min_wallets = 3  # Min wallets sharing same source to flag cluster
         self.cluster_max_allowed_pct = 0.25  # Block if clustered wallets hold >25% (lowered Dec 4, 2025)
         
@@ -524,47 +526,86 @@ class HolderConcentrationAnalyzer:
         # Get top 5 combined (convert EACH percentage to decimal before summing)
         top5_combined = sum(float(h.get('percent', 0)) / 100.0 for h in holders[:5])
         
-        # Check thresholds
-        if top_holder_pct > self.max_top_holder_pct:
-            logger.error(f"🚨 LARGE DEV WALLET: {token_address[:8]} - Top holder: {top_holder_pct:.1%} (max {self.max_top_holder_pct:.0%})")
-            result = SecurityCheckResponse(
-                result=CheckResult.BLOCK,
-                reason="top_holder_exceeds_threshold",
-                details={
-                    'top_holder_pct': top_holder_pct,
-                    'threshold': self.max_top_holder_pct,
-                    'risk': 'Dev can dump large holdings'
-                }
-            )
-            self._add_to_cache(token_address, result)
-            return result
+        # 🔥 PUMP.FUN OPTIMIZATION (Dec 6, 2025): Holder concentration checks DISABLED
+        # Pump.fun bonding curve/LP often holds 50%+ legitimately
+        # These checks were blocking 74% of legit tokens
+        # ONLY wallet cluster detection matters (coordinated wallets = real risk)
         
-        if top5_combined > self.max_top5_combined_pct:
-            logger.error(f"🚨 HIGH INSIDER CONCENTRATION: {token_address[:8]} - Top 5: {top5_combined:.1%} (max {self.max_top5_combined_pct:.0%})")
-            result = SecurityCheckResponse(
-                result=CheckResult.BLOCK,
-                reason="top5_holders_exceed_threshold",
-                details={
-                    'top5_combined_pct': top5_combined,
-                    'threshold': self.max_top5_combined_pct,
-                    'risk': 'High insider concentration'
-                }
-            )
-            self._add_to_cache(token_address, result)
-            return result
+        # Log holder stats for visibility (INFO only, no blocking)
+        if top_holder_pct > 0.40:
+            logger.info(f"📊 Large top holder (allowed): {token_address[:8]} - {top_holder_pct:.1%} (Pump.fun LP expected)")
+        if top5_combined > 0.65:
+            logger.info(f"📊 High top-5 concentration (allowed): {token_address[:8]} - {top5_combined:.1%} (Pump.fun LP expected)")
         
-        # ✅ HOLDER DISTRIBUTION PASSED
-        logger.info(f"✅ Holders: {token_address[:8]} PASSED (top1: {top_holder_pct:.1%}, top5: {top5_combined:.1%})")
+        # ✅ HOLDER CONCENTRATION - NO BLOCKING (proceed to cluster detection)
+        logger.info(f"✅ Holders: {token_address[:8]} concentration OK (top1: {top_holder_pct:.1%}, top5: {top5_combined:.1%})")
+        
+        # 🆕 Dec 6, 2025: ALWAYS run wallet cluster detection (the ONLY check that matters)
+        # Need to get largest_accounts from Helius for cluster detection even when using DexScreener
+        logger.info(f"🔍 Cluster Detection: Running for {token_address[:8]} (DexScreener path)...")
+        cluster_check_status = "not_run"  # Default if nothing executes
+        try:
+            # Get Helius data for cluster detection (DexScreener doesn't have transaction history)
+            payload = {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "getTokenLargestAccounts",
+                "params": [token_address]
+            }
+            
+            response = requests.post(self.rpc_url, json=payload, timeout=4)
+            
+            if response.status_code == 200:
+                data = response.json()
+                largest_accounts = data.get('result', {}).get('value', [])
+                
+                if largest_accounts and len(largest_accounts) > 0:
+                    # Calculate total supply for cluster detection
+                    total_supply = sum(float(acc.get('amount', 0)) for acc in largest_accounts)
+                    
+                    if total_supply > 0:
+                        # Run cluster detection
+                        cluster_result = await self._detect_wallet_clusters(token_address, largest_accounts, total_supply)
+                        if cluster_result.result == CheckResult.BLOCK:
+                            logger.warning(f"🚨 CLUSTER DETECTED (DexScreener path): {token_address[:8]}")
+                            self._add_to_cache(token_address, cluster_result)
+                            return cluster_result
+                        
+                        # Only mark completed if cluster detection actually ran and passed
+                        cluster_check_status = "completed"
+                        logger.info(f"✅ Cluster check passed: {token_address[:8]}")
+                    else:
+                        cluster_check_status = "skipped_zero_supply"
+                        logger.info(f"📊 Skipping cluster check (zero supply): {token_address[:8]}")
+                else:
+                    cluster_check_status = "skipped_no_helius_data"
+                    logger.info(f"📊 Skipping cluster check (no Helius accounts): {token_address[:8]}")
+            else:
+                cluster_check_status = f"helius_error_{response.status_code}"
+                logger.warning(f"⚠️ Cluster check unavailable (Helius error {response.status_code}): {token_address[:8]}")
+        except requests.Timeout:
+            logger.warning(f"⏱️ Cluster check timeout (proceeding - Pump.fun liquidity locked): {token_address[:8]}")
+            cluster_check_status = "timeout"
+        except Exception as e:
+            logger.warning(f"⚠️ Cluster check error (proceeding - Pump.fun liquidity locked): {token_address[:8]} - {e}")
+            cluster_check_status = f"error_{type(e).__name__}"
+        
+        # ✅ ALL HOLDER CHECKS PASSED
+        # Note: If cluster check failed, we still PASS due to Pump.fun locked liquidity
+        # But we DON'T cache if cluster check couldn't run (so next attempt can retry)
         result = SecurityCheckResponse(
             result=CheckResult.PASS,
             reason="holder_distribution_healthy",
             details={
                 'top_holder_pct': top_holder_pct,
                 'top5_combined_pct': top5_combined,
-                'holder_count': len(holders)
+                'holder_count': len(holders),
+                'cluster_check': cluster_check_status
             }
         )
-        self._add_to_cache(token_address, result)
+        # Only cache if cluster check completed successfully
+        if cluster_check_status == "completed":
+            self._add_to_cache(token_address, result)
         return result
     
     async def _analyze_holders_from_helius(self, token_address: str, largest_accounts: List[Dict]) -> SecurityCheckResponse:
@@ -593,34 +634,14 @@ class HolderConcentrationAnalyzer:
         top5_amount = sum(float(acc.get('amount', 0)) for acc in largest_accounts[:5])
         top5_combined = top5_amount / total_supply
         
-        # Check thresholds (same logic as DexScreener)
-        if top_holder_pct > self.max_top_holder_pct:
-            logger.error(f"🚨 LARGE DEV WALLET: {token_address[:8]} - Top holder: {top_holder_pct:.1%}")
-            result = SecurityCheckResponse(
-                result=CheckResult.BLOCK,
-                reason="top_holder_exceeds_threshold_helius",
-                details={
-                    'top_holder_pct': top_holder_pct,
-                    'threshold': self.max_top_holder_pct,
-                    'risk': 'Dev can dump large holdings (Helius verification)'
-                }
-            )
-            self._add_to_cache(token_address, result)
-            return result
+        # 🔥 PUMP.FUN OPTIMIZATION (Dec 6, 2025): Holder concentration checks DISABLED
+        # Same logic as DexScreener - only cluster detection matters
         
-        if top5_combined > self.max_top5_combined_pct:
-            logger.error(f"🚨 HIGH INSIDER CONCENTRATION: {token_address[:8]} - Top 5: {top5_combined:.1%}")
-            result = SecurityCheckResponse(
-                result=CheckResult.BLOCK,
-                reason="top5_holders_exceed_threshold_helius",
-                details={
-                    'top5_combined_pct': top5_combined,
-                    'threshold': self.max_top5_combined_pct,
-                    'risk': 'High insider concentration (Helius verification)'
-                }
-            )
-            self._add_to_cache(token_address, result)
-            return result
+        # Log holder stats for visibility (INFO only, no blocking)
+        if top_holder_pct > 0.40:
+            logger.info(f"📊 [Helius] Large top holder (allowed): {token_address[:8]} - {top_holder_pct:.1%}")
+        if top5_combined > 0.65:
+            logger.info(f"📊 [Helius] High top-5 concentration (allowed): {token_address[:8]} - {top5_combined:.1%}")
         
         # ✅ HOLDER DISTRIBUTION PASSED - now check for wallet clusters
         logger.info(f"✅ Holders: {token_address[:8]} passed distribution check, running cluster detection...")

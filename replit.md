@@ -22,13 +22,13 @@ The system utilizes a multi-stage pipeline for token discovery, optimized filter
 Social verification operates as a **BONUS system, not a gate**. Tokens without social data are NOT rejected - they proceed to AI analysis and are judged by chart patterns and historical similarity. When social data IS available, it provides confidence boosts: Strong (≥75 score) = +15%, Moderate (≥50) = +10%, Weak (≥25) = +5%, Minimal (<25) = +0% (no penalty). This change enables young Pump.fun tokens (which often lack social presence) to be evaluated by the AI based on technical and pattern analysis.
 
 ### Pump.fun Security Optimization (Dec 6, 2025)
-Security gate updated to leverage Pump.fun's **locked liquidity guarantee**. UNKNOWN API responses (GoPlus timeout, no data) are now **allowed** instead of blocking. Only explicit security risks trigger rejection:
-- Freeze authority NOT revoked → BLOCK (honeypot risk)
-- Wallet cluster detected (3+ wallets, >25% supply) → BLOCK (coordinated dump risk)
-- Honeypot detected → BLOCK (can't sell)
-- GoPlus UNKNOWN / timeout → ALLOW (Pump.fun liquidity locked anyway)
-
-This removes the "MATURE TOKEN FAIL-CLOSED" logic that was blocking 99% of tokens due to GoPlus API timeouts.
+Security gate updated to leverage Pump.fun's **locked liquidity guarantee**. Major changes:
+1. **Holder concentration thresholds DISABLED** - Top-holder (40%) and top-5 (65%) checks removed. Pump.fun LP/bonding curve legitimately holds 50%+. These were blocking 74% of tokens.
+2. **UNKNOWN API responses ALLOWED** - GoPlus timeout/no-data proceeds (not blocked). Pump.fun liquidity is locked anyway.
+3. **Only these checks block tokens:**
+   - Freeze authority NOT revoked → BLOCK (honeypot risk)
+   - Wallet cluster detected (3+ wallets from same source, >25% supply) → BLOCK (coordinated dump risk)
+   - Honeypot detected → BLOCK (can't sell)
 
 ### Backend and Infrastructure
 The system is built on a Flask web application with an event-driven, queue-based architecture. It features a self-healing design with API failure detection, circuit breakers, auto-restarts, and a caching layer. Offline operation is supported via persistent storage and background synchronization. PostgreSQL connections include retry logic and session refreshing, with database-backed production logging. Data storage uses JSON-based token memory, bulletproof tracking, and three-layer deduplication.
