@@ -1,0 +1,88 @@
+2025-12-06 23:33:23.74
+cb44fd51
+User
+2025-12-06 22:33:23,744 - market_validator - INFO - ✅ Market validation PASSED for 8QW23aW9W1qZC8WB1qFKuhmsgdVmmMWhpUwx4Cu4pump
+2025-12-06 23:33:23.74
+cb44fd51
+User
+2025-12-06 22:33:23,744 - __main__ - INFO - ✅ Market validation PASSED: $120,968
+2025-12-06 23:36:29.34
+cb44fd51
+User
+2025-12-06 22:36:29,341 - __main__ - INFO - ✅ Market validation PASSED: $131,439
+2025-12-06 23:36:29.34
+cb44fd51
+User
+2025-12-06 22:36:29,341 - market_validator - INFO - ✅ Market validation PASSED for 7rpusxyjaNBFdgm5qsXHsbLRgg63YYYhxgnxkG1jisqz
+2025-12-06 23:39:45.40
+cb44fd51
+User
+2025-12-06 22:39:45,401 - __main__ - WARNING - ❌ Market validation FAILED: π.fun - No Solana trading pairs found
+2025-12-06 23:40:00.73
+cb44fd51
+User
+2025-12-06 22:40:00,735 - __main__ - WARNING - ❌ Market validation FAILED: Poor - No Solana trading pairs found
+2025-12-06 23:43:03.73
+cb44fd51
+User
+2025-12-06 22:43:03,731 - market_validator - INFO - ✅ Market validation PASSED for usXs9QaJGKu6oZ383Jp33XeYk4wwFE2Ao43iNdYZbig
+2025-12-06 23:43:03.73
+cb44fd51
+User
+2025-12-06 22:43:03,732 - __main__ - INFO - ✅ Market validation PASSED: $283,570
+2025-12-06 23:43:15.22
+cb44fd51
+User
+2025-12-06 22:43:15,228 - market_validator - INFO - ✅ Market validation PASSED for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-06 23:43:29.59
+cb44fd51
+User
+2025-12-06 22:43:29,593 - market_validator - INFO - ✅ Market validation PASSED for 2FJXVf9CpdbajjeaDRNhnvuuuacgZ8SnxaTrPWr3pump
+2025-12-06 23:43:29.59
+cb44fd51
+User
+2025-12-06 22:43:29,593 - __main__ - INFO - ✅ Market validation PASSED: $118,342
+2025-12-06 23:43:42.23
+cb44fd51
+User
+2025-12-06 22:43:42,231 - __main__ - INFO - ✅ Market validation PASSED: $101,187
+2025-12-06 23:43:42.23
+cb44fd51
+User
+2025-12-06 22:43:42,230 - market_validator - INFO - ✅ Market validation PASSED for 7rpusxyjaNBFdgm5qsXHsbLRgg63YYYhxgnxkG1jisqz
+2025-12-06 23:46:59.40
+cb44fd51
+User
+2025-12-06 22:46:59,400 - market_validator - INFO - ✅ Market validation PASSED for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-06 23:46:59.40
+cb44fd51
+User
+2025-12-06 22:46:59,401 - __main__ - INFO - ✅ Market validation PASSED: $125,204
+2025-12-06 23:50:04.42
+cb44fd51
+User
+2025-12-06 22:50:04,429 - __main__ - INFO - ✅ Market validation PASSED: $178,439
+2025-12-06 23:50:30.00
+cb44fd51
+User
+2025-12-06 22:50:30,006 - __main__ - INFO - ✅ Market validation PASSED: $111,431
+2025-12-06 23:50:30.00
+cb44fd51
+User
+2025-12-06 22:50:30,006 - market_validator - INFO - ✅ Market validation PASSED for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-06 23:53:34.58
+cb44fd51
+User
+2025-12-06 22:53:34,586 - market_validator - INFO - ✅ Market validation PASSED for usXs9QaJGKu6oZ383Jp33XeYk4wwFE2Ao43iNdYZbig
+2025-12-06 23:53:34.58
+cb44fd51
+User
+2025-12-06 22:53:34,586 - __main__ - INFO - ✅ Market validation PASSED: $265,455
+2025-12-06 23:56:48.94
+cb44fd51
+User
+2025-12-06 22:56:48,947 - __main__ - INFO - ✅ Market validation PASSED: $117,221
+2025-12-06 23:56:48.94
+cb44fd51
+User
+2025-12-06 22:56:48,947 - market_validator - INFO - ✅ Market validation PASSED for 8eec1aDNuWwekviLKbHfnqHNCLvm3n5KSWL3oxPupump

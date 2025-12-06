@@ -1,0 +1,88 @@
+2025-12-06 23:29:44.37
+cb44fd51
+User
+2025-12-06 22:29:44,371 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Saved by Grok: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=8, cluster_percentage=0.28779582311044194, source_wallet=yFqVe4bPw53i9UcZpM9puhWBbMySZwegyQeMhAgsxsk)
+2025-12-06 23:32:59.09
+cb44fd51
+User
+2025-12-06 22:32:59,092 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Trump's Big Coin: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=12, cluster_percentage=0.4724225036613737, source_wallet=4BUwx3sT83SE3T1fcoU8ygyCatMDxVtYuhKEC3n7kdK7)
+2025-12-06 23:33:00.28
+cb44fd51
+User
+2025-12-06 22:33:00,282 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for 1Node: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=9, cluster_percentage=0.3684147837183264, source_wallet=9BTDSrJsMb73hE2zNuaFiw7qg6R4cm9ZDp6rrCg9dMdV)
+2025-12-06 23:33:13.28
+cb44fd51
+User
+2025-12-06 22:33:13,282 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for 67Sigma41SkibidiOhio: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-06 23:33:23.60
+cb44fd51
+User
+2025-12-06 22:33:23,601 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Ibrl: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-06 23:33:24.67
+cb44fd51
+User
+2025-12-06 22:33:24,674 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Saved by Grok: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=8, cluster_percentage=0.28779582311044194, source_wallet=yFqVe4bPw53i9UcZpM9puhWBbMySZwegyQeMhAgsxsk)
+2025-12-06 23:36:29.29
+cb44fd51
+User
+2025-12-06 22:36:29,293 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for 67Sigma41SkibidiOhio: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-06 23:36:43.04
+cb44fd51
+User
+2025-12-06 22:36:43,044 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for 1Node: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=8, cluster_percentage=0.33164355855570116, source_wallet=9BTDSrJsMb73hE2zNuaFiw7qg6R4cm9ZDp6rrCg9dMdV)
+2025-12-06 23:40:00.55
+cb44fd51
+User
+2025-12-06 22:40:00,550 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for 800B: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=10, cluster_percentage=0.40904373589727344, source_wallet=Fro7HdhtnzMFfbCDkghavqzRhs34cpy73Bdvm7e3Qf9v)
+2025-12-06 23:43:15.15
+cb44fd51
+User
+2025-12-06 22:43:15,151 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Trump's Big Coin: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=12, cluster_percentage=0.4749299377769794, source_wallet=4BUwx3sT83SE3T1fcoU8ygyCatMDxVtYuhKEC3n7kdK7)
+2025-12-06 23:43:29.55
+cb44fd51
+User
+2025-12-06 22:43:29,551 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for 67Sigma41SkibidiOhio: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=6, cluster_percentage=0.28409706216689146, source_wallet=AgnXfqY1gLEw7sqqgYPAdvuQooTbTjUvGraJmnBuBrMi)
+2025-12-06 23:43:42.15
+cb44fd51
+User
+2025-12-06 22:43:42,158 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Saved by Grok: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=9, cluster_percentage=0.31662332320336634, source_wallet=yFqVe4bPw53i9UcZpM9puhWBbMySZwegyQeMhAgsxsk)
+2025-12-06 23:43:54.64
+cb44fd51
+User
+2025-12-06 22:43:54,642 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Ibrl: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-06 23:46:59.34
+cb44fd51
+User
+2025-12-06 22:46:59,345 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Trump's Big Coin: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=12, cluster_percentage=0.4749299377769794, source_wallet=4BUwx3sT83SE3T1fcoU8ygyCatMDxVtYuhKEC3n7kdK7)
+2025-12-06 23:46:59.90
+cb44fd51
+User
+2025-12-06 22:46:59,906 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for 67Sigma41SkibidiOhio: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=6, cluster_percentage=0.28409706216689146, source_wallet=AgnXfqY1gLEw7sqqgYPAdvuQooTbTjUvGraJmnBuBrMi)
+2025-12-06 23:50:04.22
+cb44fd51
+User
+2025-12-06 22:50:04,220 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Trump's Big Coin: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=12, cluster_percentage=0.4749299377769794, source_wallet=4BUwx3sT83SE3T1fcoU8ygyCatMDxVtYuhKEC3n7kdK7)
+2025-12-06 23:50:17.58
+cb44fd51
+User
+2025-12-06 22:50:17,588 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Dogcoin: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=6, cluster_percentage=0.2546276626919977, source_wallet=4R5xf6XR9obxpxtDhYVWx77asS6vBwSyXEW4LWd6kRE4)
+2025-12-06 23:50:29.87
+cb44fd51
+User
+2025-12-06 22:50:29,877 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for 1Node: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=6, cluster_percentage=0.2662900134438489, source_wallet=9BTDSrJsMb73hE2zNuaFiw7qg6R4cm9ZDp6rrCg9dMdV)
+2025-12-06 23:50:30.91
+cb44fd51
+User
+2025-12-06 22:50:30,919 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for 67Sigma41SkibidiOhio: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=6, cluster_percentage=0.28409706216689146, source_wallet=AgnXfqY1gLEw7sqqgYPAdvuQooTbTjUvGraJmnBuBrMi)
+2025-12-06 23:53:44.84
+cb44fd51
+User
+2025-12-06 22:53:44,844 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Trump's Big Coin: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=12, cluster_percentage=0.4616989148258973, source_wallet=4BUwx3sT83SE3T1fcoU8ygyCatMDxVtYuhKEC3n7kdK7)
+2025-12-06 23:56:48.79
+cb44fd51
+User
+2025-12-06 22:56:48,790 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Dogcoin: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=6, cluster_percentage=0.2546276626919977, source_wallet=4R5xf6XR9obxpxtDhYVWx77asS6vBwSyXEW4LWd6kRE4)
+2025-12-06 23:57:05.56
+cb44fd51
+User
+2025-12-06 22:57:05,561 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Panic Dog: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus

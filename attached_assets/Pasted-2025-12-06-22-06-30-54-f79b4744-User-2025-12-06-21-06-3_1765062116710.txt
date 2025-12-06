@@ -1,0 +1,88 @@
+2025-12-06 22:06:30.54
+f79b4744
+User
+2025-12-06 21:06:30,545 - __main__ - WARNING - ❌ LIQUIDITY FILTER: π.fun rejected - insufficient liquidity backing 12.6% ($44,643/$355,135)
+2025-12-06 22:06:31.64
+f79b4744
+User
+2025-12-06 21:06:31,648 - __main__ - WARNING - ❌ LIQUIDITY FILTER: DegeCoin rejected - insufficient liquidity backing 13.1% ($42,805/$326,281)
+2025-12-06 22:23:37.97
+f79b4744
+User
+2025-12-06 21:23:37,973 - __main__ - WARNING - ❌ LIQUIDITY FILTER: Ari rejected - insufficient liquidity backing 12.8% ($43,977/$343,230)
+2025-12-06 22:30:36.51
+f79b4744
+User
+2025-12-06 21:30:36,516 - __main__ - WARNING - ❌ LIQUIDITY FILTER: DegeCoin rejected - insufficient liquidity backing 13.1% ($42,805/$326,281)
+2025-12-06 22:33:09.48
+0750eb01
+User
+2025-12-06 21:33:09,485 - __main__ - WARNING - ❌ LIQUIDITY FILTER: π.fun rejected - insufficient liquidity backing 12.6% ($44,643/$355,135)
+2025-12-06 22:33:10.01
+0750eb01
+User
+2025-12-06 21:33:10,017 - __main__ - WARNING - ❌ LIQUIDITY FILTER: Ari rejected - insufficient liquidity backing 12.8% ($43,977/$343,230)
+2025-12-06 22:33:10.54
+0750eb01
+User
+2025-12-06 21:33:10,542 - __main__ - WARNING - ❌ LIQUIDITY FILTER: DegeCoin rejected - insufficient liquidity backing 13.1% ($42,805/$326,281)
+2025-12-06 22:37:05.51
+0750eb01
+User
+2025-12-06 21:37:05,512 - __main__ - WARNING - ❌ LIQUIDITY FILTER: π.fun rejected - insufficient liquidity backing 12.6% ($44,643/$355,135)
+2025-12-06 22:37:05.52
+0750eb01
+User
+2025-12-06 21:37:05,520 - __main__ - WARNING - ❌ LIQUIDITY FILTER: Ari rejected - insufficient liquidity backing 12.8% ($43,977/$343,230)
+2025-12-06 22:40:10.42
+0750eb01
+User
+2025-12-06 21:40:10,423 - __main__ - WARNING - ❌ LIQUIDITY FILTER: π.fun rejected - insufficient liquidity backing 12.6% ($44,643/$355,135)
+2025-12-06 22:43:21.32
+0750eb01
+User
+2025-12-06 21:43:21,322 - __main__ - WARNING - ❌ LIQUIDITY FILTER: π.fun rejected - insufficient liquidity backing 12.6% ($44,643/$355,135)
+2025-12-06 22:43:21.32
+0750eb01
+User
+2025-12-06 21:43:21,328 - __main__ - WARNING - ❌ LIQUIDITY FILTER: Ari rejected - insufficient liquidity backing 12.8% ($43,977/$343,230)
+2025-12-06 22:43:36.09
+0750eb01
+User
+2025-12-06 21:43:36,096 - __main__ - WARNING - ❌ LIQUIDITY FILTER: DegeCoin rejected - insufficient liquidity backing 13.1% ($42,805/$326,281)
+2025-12-06 22:47:26.35
+0750eb01
+User
+2025-12-06 21:47:26,354 - __main__ - WARNING - ❌ LIQUIDITY FILTER: π.fun rejected - insufficient liquidity backing 12.6% ($44,643/$355,135)
+2025-12-06 22:54:02.50
+0750eb01
+User
+2025-12-06 21:54:02,502 - __main__ - WARNING - ❌ LIQUIDITY FILTER: π.fun rejected - insufficient liquidity backing 12.6% ($44,643/$355,135)
+2025-12-06 23:01:36.08
+0750eb01
+User
+2025-12-06 22:01:36,080 - __main__ - WARNING - ❌ LIQUIDITY FILTER: π.fun rejected - insufficient liquidity backing 12.6% ($44,643/$355,135)
+2025-12-06 23:05:24.01
+0750eb01
+User
+2025-12-06 22:05:24,019 - __main__ - WARNING - ❌ LIQUIDITY FILTER: Ari rejected - insufficient liquidity backing 12.8% ($43,977/$343,230)
+2025-12-06 23:05:24.02
+0750eb01
+User
+2025-12-06 22:05:24,027 - __main__ - WARNING - ❌ LIQUIDITY FILTER: DegeCoin rejected - insufficient liquidity backing 13.1% ($42,805/$326,281)
+2025-12-06 23:09:09.44
+40f1eeed
+User
+2025-12-06 22:09:09,441 - __main__ - WARNING - ❌ LIQUIDITY FILTER: π.fun rejected - insufficient liquidity backing 12.6% ($44,643/$355,135)
+2025-12-06 23:09:10.01
+40f1eeed
+User
+2025-12-06 22:09:10,011 - __main__ - WARNING - ❌ LIQUIDITY FILTER: Ari rejected - insufficient liquidity backing 12.8% ($43,977/$343,230)
+2025-12-06 23:19:34.79
+40f1eeed
+User
+2025-12-06 22:19:34,794 - __main__ - WARNING - ❌ LIQUIDITY FILTER: π.fun rejected - insufficient liquidity backing 12.6% ($44,643/$355,135)
+2025-12-06 23:19:34.80
+40f1eeed
+User
+2025-12-06 22:19:34,801 - __main__ - WARNING - ❌ LIQUIDITY FILTER: Ari rejected - insufficient liquidity backing 12.8% ($43,977/$343,230)

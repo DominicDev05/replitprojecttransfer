@@ -1,0 +1,88 @@
+2025-12-06 23:33:13.88
+cb44fd51
+User
+2025-12-06 22:33:13,882 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 7rpusxyj... (📅 MATURE - 1.6h old)
+2025-12-06 23:33:24.18
+cb44fd51
+User
+2025-12-06 22:33:24,182 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 8QW23aW9... (📅 MATURE - 2.1h old)
+2025-12-06 23:33:24.18
+cb44fd51
+User
+2025-12-06 22:33:24,182 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 8QW23aW9 REJECTED - wallet_cluster_detected (0.00s)
+2025-12-06 23:36:29.05
+cb44fd51
+User
+2025-12-06 22:36:29,058 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying E58m3WsE... (📅 MATURE - 2.6h old)
+2025-12-06 23:36:42.57
+cb44fd51
+User
+2025-12-06 22:36:42,578 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 8eec1aDN REJECTED - wallet_cluster_detected (12.93s)
+2025-12-06 23:39:48.96
+cb44fd51
+User
+2025-12-06 22:39:48,960 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 2FJXVf9C... (📅 MATURE - 2.2h old)
+2025-12-06 23:39:59.92
+cb44fd51
+User
+2025-12-06 22:39:59,926 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 2FJXVf9C REJECTED - wallet_cluster_detected (10.97s)
+2025-12-06 23:43:04.17
+cb44fd51
+User
+2025-12-06 22:43:04,173 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying usXs9QaJ... (📅 MATURE - 3.2h old)
+2025-12-06 23:43:14.66
+cb44fd51
+User
+2025-12-06 22:43:14,669 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: usXs9QaJ REJECTED - wallet_cluster_detected (10.50s)
+2025-12-06 23:43:29.07
+cb44fd51
+User
+2025-12-06 22:43:29,078 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: E58m3WsE REJECTED - wallet_cluster_detected (13.42s)
+2025-12-06 23:43:29.59
+cb44fd51
+User
+2025-12-06 22:43:29,596 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 2FJXVf9C REJECTED - wallet_cluster_detected (0.00s)
+2025-12-06 23:43:29.59
+cb44fd51
+User
+2025-12-06 22:43:29,596 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 2FJXVf9C... (📅 MATURE - 2.2h old)
+2025-12-06 23:43:41.68
+cb44fd51
+User
+2025-12-06 22:43:41,685 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 8QW23aW9 REJECTED - wallet_cluster_detected (11.05s)
+2025-12-06 23:43:42.23
+cb44fd51
+User
+2025-12-06 22:43:42,233 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 7rpusxyj... (📅 MATURE - 1.8h old)
+2025-12-06 23:46:59.40
+cb44fd51
+User
+2025-12-06 22:46:59,403 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying E58m3WsE... (📅 MATURE - 2.8h old)
+2025-12-06 23:46:59.40
+cb44fd51
+User
+2025-12-06 22:46:59,404 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: E58m3WsE REJECTED - wallet_cluster_detected (0.00s)
+2025-12-06 23:50:03.70
+cb44fd51
+User
+2025-12-06 22:50:03,707 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: usXs9QaJ REJECTED - wallet_cluster_detected (0.00s)
+2025-12-06 23:50:04.86
+cb44fd51
+User
+2025-12-06 22:50:04,863 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying Bm75utdg... (📅 MATURE - 17.1h old)
+2025-12-06 23:50:17.11
+cb44fd51
+User
+2025-12-06 22:50:17,117 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: Bm75utdg REJECTED - wallet_cluster_detected (12.25s)
+2025-12-06 23:50:29.40
+cb44fd51
+User
+2025-12-06 22:50:29,408 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 8eec1aDN REJECTED - wallet_cluster_detected (11.30s)
+2025-12-06 23:53:34.58
+cb44fd51
+User
+2025-12-06 22:53:34,588 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying usXs9QaJ... (📅 MATURE - 3.4h old)
+2025-12-06 23:53:44.36
+cb44fd51
+User
+2025-12-06 22:53:44,361 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: usXs9QaJ REJECTED - wallet_cluster_detected (9.77s)
