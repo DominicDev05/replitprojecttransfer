@@ -1,0 +1,88 @@
+2025-12-06 12:16:23.82
+27ad36f7
+User
+2025-12-06 11:16:23,826 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): Ahsa7P2c - UNKNOWN APIs allowed
+2025-12-06 12:19:30.31
+27ad36f7
+User
+2025-12-06 11:19:30,319 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 9sjuHgbW - UNKNOWN APIs allowed
+2025-12-06 12:19:43.61
+27ad36f7
+User
+2025-12-06 11:19:43,615 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 79biYcFc - UNKNOWN APIs allowed
+2025-12-06 12:19:53.39
+27ad36f7
+User
+2025-12-06 11:19:53,396 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 7fojV66m - UNKNOWN APIs allowed
+2025-12-06 12:23:14.96
+27ad36f7
+User
+2025-12-06 11:23:14,962 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 79biYcFc - UNKNOWN APIs allowed
+2025-12-06 12:26:34.92
+27ad36f7
+User
+2025-12-06 11:26:34,927 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 7fojV66m - UNKNOWN APIs allowed
+2025-12-06 12:29:55.42
+27ad36f7
+User
+2025-12-06 11:29:55,419 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 9NyeEdqo - UNKNOWN APIs allowed
+2025-12-06 12:33:09.11
+27ad36f7
+User
+2025-12-06 11:33:09,117 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): Ahsa7P2c - UNKNOWN APIs allowed
+2025-12-06 12:33:19.31
+27ad36f7
+User
+2025-12-06 11:33:19,314 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 7fojV66m - UNKNOWN APIs allowed
+2025-12-06 12:36:36.47
+27ad36f7
+User
+2025-12-06 11:36:36,472 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): Bm75utdg - UNKNOWN APIs allowed
+2025-12-06 12:36:37.95
+27ad36f7
+User
+2025-12-06 11:36:37,954 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 7fojV66m - UNKNOWN APIs allowed
+2025-12-06 12:43:09.69
+27ad36f7
+User
+2025-12-06 11:43:09,699 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 2bAkGKDU - UNKNOWN APIs allowed
+2025-12-06 13:02:12.25
+27ad36f7
+User
+2025-12-06 12:02:12,251 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 2pX4WeZR - UNKNOWN APIs allowed
+2025-12-06 13:24:33.39
+27ad36f7
+User
+2025-12-06 12:24:33,394 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 9NyeEdqo - UNKNOWN APIs allowed
+2025-12-06 13:24:43.20
+27ad36f7
+User
+2025-12-06 12:24:43,207 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 7fojV66m - UNKNOWN APIs allowed
+2025-12-06 13:27:58.43
+27ad36f7
+User
+2025-12-06 12:27:58,431 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 2pX4WeZR - UNKNOWN APIs allowed
+2025-12-06 13:34:16.34
+27ad36f7
+User
+2025-12-06 12:34:16,347 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 7fojV66m - UNKNOWN APIs allowed
+2025-12-06 13:37:35.61
+27ad36f7
+User
+2025-12-06 12:37:35,613 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 7fojV66m - UNKNOWN APIs allowed
+2025-12-06 13:41:00.64
+27ad36f7
+User
+2025-12-06 12:41:00,643 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 79biYcFc - UNKNOWN APIs allowed
+2025-12-06 13:41:21.18
+27ad36f7
+User
+2025-12-06 12:41:21,181 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 73dhRjSB - UNKNOWN APIs allowed
+2025-12-06 13:44:47.24
+601514ab
+User
+2025-12-06 12:44:47,248 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 7fojV66m - UNKNOWN APIs allowed
+2025-12-06 13:44:57.75
+601514ab
+User
+2025-12-06 12:44:57,756 - pumpfun_security_gate - INFO - ✅ PUMP.FUN PASS (PARTIAL): 9NyeEdqo - UNKNOWN APIs allowed

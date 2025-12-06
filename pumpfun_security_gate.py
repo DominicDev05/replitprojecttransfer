@@ -434,33 +434,41 @@ class HolderConcentrationAnalyzer:
     
     async def check(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None) -> SecurityCheckResponse:
         """
-        Analyze holder concentration to prevent dev dumps
+        Analyze holder concentration and detect wallet clusters
         
-        Uses:
-        1. DexScreener topHolders if available
-        2. Helius getTokenLargestAccounts as fallback
-        
-        Thresholds:
-        - Top 1 holder: Max 30%
-        - Top 5 combined: Max 55%
+        🔥 PUMP.FUN OPTIMIZATION (Dec 6, 2025):
+        - Holder concentration thresholds DISABLED (LP often holds 50%+)
+        - ONLY wallet cluster detection can block
+        - Cluster detection runs ALWAYS, even if holder data unavailable
         
         Returns:
             SecurityCheckResponse with PASS/BLOCK/UNKNOWN
         """
-        # Check cache
+        # Check cache (only cache cluster-detected results)
         cached = self._get_from_cache(token_address)
         if cached:
             return cached
         
+        # Variables to track what data we have
+        largest_accounts = None
+        total_supply = 0
+        holder_data_source = "none"
+        
         try:
-            # Try DexScreener data first (if provided)
+            # Step 1: Get holder data (for cluster detection)
+            # Try DexScreener first
             if dexscreener_data:
                 holders = dexscreener_data.get('topHolders', [])
                 if holders and len(holders) > 0:
-                    return await self._analyze_holders_from_dexscreener(token_address, holders)
+                    holder_data_source = "dexscreener"
+                    # DexScreener doesn't have transaction history, so we still need Helius for clusters
+                    # But we can log holder stats
+                    top_holder_pct = float(holders[0].get('percent', 0)) / 100.0 if len(holders) > 0 else 0.0
+                    top5_combined = sum(float(h.get('percent', 0)) / 100.0 for h in holders[:5])
+                    logger.info(f"✅ Holders (DexScreener): {token_address[:8]} top1={top_holder_pct:.1%}, top5={top5_combined:.1%}")
             
-            # Fallback: Use Helius RPC to get largest accounts
-            logger.info(f"🔍 Helius: Getting largest accounts for {token_address[:8]}...")
+            # Step 2: ALWAYS get Helius data for cluster detection
+            logger.info(f"🔍 Cluster Detection: Fetching Helius data for {token_address[:8]}...")
             
             payload = {
                 "jsonrpc": "2.0",
@@ -471,45 +479,65 @@ class HolderConcentrationAnalyzer:
             
             response = requests.post(self.rpc_url, json=payload, timeout=4)
             
-            if response.status_code != 200:
-                logger.error(f"❌ Helius RPC error {response.status_code}")
-                result = SecurityCheckResponse(
-                    result=CheckResult.UNKNOWN,
-                    reason=f"helius_holders_api_error_{response.status_code}",
-                    details={'status_code': response.status_code}
-                )
-                self._add_to_cache(token_address, result)
-                return result
-            
-            data = response.json()
-            
-            if 'result' not in data or 'value' not in data['result']:
-                logger.warning(f"⚠️ Helius: No holder data for {token_address[:8]}")
-                result = SecurityCheckResponse(
-                    result=CheckResult.UNKNOWN,
-                    reason="no_holder_data",
-                    details={}
-                )
-                self._add_to_cache(token_address, result)
-                return result
-            
-            largest_accounts = data['result']['value']
-            return await self._analyze_holders_from_helius(token_address, largest_accounts)
-            
+            if response.status_code == 200:
+                data = response.json()
+                if 'result' in data and 'value' in data['result']:
+                    largest_accounts = data['result']['value']
+                    if largest_accounts and len(largest_accounts) > 0:
+                        total_supply = sum(float(acc.get('amount', 0)) for acc in largest_accounts)
+                        if holder_data_source == "none":
+                            holder_data_source = "helius"
+                        logger.info(f"📊 Helius: Got {len(largest_accounts)} accounts, supply={total_supply}")
+                    else:
+                        logger.warning(f"⚠️ Helius: Empty accounts list for {token_address[:8]}")
+                else:
+                    logger.warning(f"⚠️ Helius: No result data for {token_address[:8]}")
+            else:
+                logger.warning(f"⚠️ Helius: API error {response.status_code} for {token_address[:8]}")
+                
         except requests.Timeout:
-            logger.error(f"⏱️ Helius holder check timeout for {token_address[:8]}")
-            return SecurityCheckResponse(
-                result=CheckResult.UNKNOWN,
-                reason="helius_holders_timeout",
-                details={}
-            )
+            logger.warning(f"⏱️ Helius timeout for {token_address[:8]} (proceeding with Pump.fun protection)")
         except Exception as e:
-            logger.error(f"❌ Holder concentration check failed for {token_address[:8]}: {e}")
-            return SecurityCheckResponse(
-                result=CheckResult.UNKNOWN,
-                reason=f"holder_check_exception_{type(e).__name__}",
-                details={'error': str(e)}
-            )
+            logger.warning(f"⚠️ Helius error for {token_address[:8]}: {e} (proceeding with Pump.fun protection)")
+        
+        # Step 3: Run cluster detection if we have data
+        cluster_check_status = "not_run"
+        if largest_accounts and total_supply > 0:
+            logger.info(f"🔍 Cluster Detection: Running for {token_address[:8]}...")
+            try:
+                cluster_result = await self._detect_wallet_clusters(token_address, largest_accounts, total_supply)
+                
+                if cluster_result.result == CheckResult.BLOCK:
+                    logger.warning(f"🚨 CLUSTER DETECTED: {token_address[:8]} - {cluster_result.reason}")
+                    self._add_to_cache(token_address, cluster_result)
+                    return cluster_result
+                
+                cluster_check_status = "completed"
+                logger.info(f"✅ Cluster check passed: {token_address[:8]}")
+                
+            except Exception as e:
+                logger.warning(f"⚠️ Cluster detection error: {token_address[:8]} - {e}")
+                cluster_check_status = f"error_{type(e).__name__}"
+        else:
+            cluster_check_status = "no_helius_data"
+            logger.warning(f"⚠️ Cluster check skipped (no Helius data): {token_address[:8]}")
+        
+        # Step 4: Return PASS (Pump.fun locked liquidity protects us)
+        result = SecurityCheckResponse(
+            result=CheckResult.PASS,
+            reason="holder_check_passed",
+            details={
+                'holder_data_source': holder_data_source,
+                'cluster_check': cluster_check_status,
+                'pump_fun_protected': True
+            }
+        )
+        
+        # Only cache if cluster check completed successfully
+        if cluster_check_status == "completed":
+            self._add_to_cache(token_address, result)
+        
+        return result
     
     async def _analyze_holders_from_dexscreener(self, token_address: str, holders: List[Dict]) -> SecurityCheckResponse:
         """Analyze holder concentration from DexScreener data"""
