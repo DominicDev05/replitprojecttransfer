@@ -1,0 +1,105 @@
+2025-12-05 18:46:40.07
+490f42bf
+User
+2025-12-05 10:46:40,079 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +20% (viral social activity), +15% (moderate pattern match 47%), -10% (minor security concerns), -15% (age risk)
+2025-12-05 21:25:15.16
+10dd6a29
+User
+2025-12-05 13:25:15,169 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +20% (viral social activity), +10% (good liquidity 30.0%), -10% (similar patterns failed 39%), -12% (moderate bearish patterns: downtrend), -10% (minor security concerns), -15% (age risk), +7% (penalty cap applied)
+
+2025-12-05 21:49:14.01
+10dd6a29
+User
+2025-12-05 13:49:14,016 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +20% (viral social activity), +15% (moderate pattern match 45%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), -15% (age risk), +5% (penalty cap applied)
+2025-12-06 03:54:16.19
+0813af61
+User
+2025-12-05 19:54:16,196 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 70/100), +10% (good liquidity 31.1%), -10% (similar patterns failed 39%), -12% (moderate bearish patterns: downtrend), -10% (minor security concerns), -15% (age risk), +7% (penalty cap applied)
+2025-12-06 05:40:04.40
+27ad36f7
+User
+2025-12-05 21:40:04,405 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), +5% (proven resilience)
+2025-12-06 06:38:04.90
+27ad36f7
+User
+2025-12-05 22:38:04,905 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), +10% (good liquidity 39.7%), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), -15% (age risk), +15% (penalty cap applied)
+2025-12-06 06:59:40.44
+27ad36f7
+User
+2025-12-05 22:59:40,440 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), +5% (proven resilience)
+2025-12-06 07:47:25.16
+27ad36f7
+User
+2025-12-05 23:47:25,168 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 70/100), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), +5% (proven resilience), -10% (suspicious volume 9.0x), +10% (penalty cap applied)
+2025-12-06 08:59:05.12
+27ad36f7
+User
+2025-12-06 00:59:05,127 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), +10% (good liquidity 39.5%), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), -15% (age risk), +15% (penalty cap applied)
+2025-12-06 09:52:30.77
+27ad36f7
+User
+2025-12-06 01:52:30,777 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), -10% (similar patterns failed 39%), -12% (moderate bearish patterns: downtrend), -10% (minor security concerns), -15% (age risk), +7% (penalty cap applied)
+2025-12-06 10:43:57.59
+27ad36f7
+User
+2025-12-06 02:43:57,599 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), +5% (proven resilience)
+2025-12-06 13:05:45.13
+27ad36f7
+User
+2025-12-06 05:05:45,136 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), +10% (good liquidity 39.3%), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), -15% (age risk), +15% (penalty cap applied)
+2025-12-06 13:26:01.16
+27ad36f7
+User
+2025-12-06 05:26:01,168 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), -10% (similar patterns failed 39%), -10% (minor security concerns), -15% (age risk)
+2025-12-06 13:36:20.49
+27ad36f7
+User
+2025-12-06 05:36:20,495 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), -10% (similar patterns failed 38%), -12% (moderate bearish patterns: downtrend), -10% (minor security concerns), +5% (proven resilience)
+2025-12-06 14:21:25.43
+27ad36f7
+User
+2025-12-06 06:21:25,436 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 70/100), +10% (good liquidity 31.5%), -10% (similar patterns failed 39%), -12% (moderate bearish patterns: downtrend), -10% (minor security concerns), -15% (age risk), +7% (penalty cap applied)
+2025-12-06 15:44:58.67
+27ad36f7
+User
+2025-12-06 07:44:58,673 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), -15% (age risk), +15% (penalty cap applied)
+2025-12-06 19:09:42.93
+27ad36f7
+User
+2025-12-06 11:09:42,934 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), +10% (good liquidity 30.7%), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), -15% (age risk), -10% (suspicious volume 6.0x), +25% (penalty cap applied)
+2025-12-06 20:02:20.39
+27ad36f7
+User
+2025-12-06 12:02:20,391 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), +10% (good liquidity 32.2%), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), -15% (age risk), +15% (penalty cap applied)
+2025-12-06 20:57:01.68
+38356d16
+User
+2025-12-06 12:57:01,681 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), +15% (excellent liquidity 101.9%), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), -15% (age risk), -20% (volume manipulation 23.7x), +35% (penalty cap applied)
+2025-12-06 20:57:32.76
+38356d16
+User
+2025-12-06 12:57:32,763 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), -15% (age risk), +15% (penalty cap applied)
+2025-12-06 21:27:54.81
+38356d16
+User
+2025-12-06 13:27:54,813 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), +10% (good liquidity 39.9%), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), -15% (age risk), +15% (penalty cap applied)
+2025-12-06 21:31:44.61
+38356d16
+User
+2025-12-06 13:31:44,611 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), -15% (age risk), +15% (penalty cap applied)
+2025-12-06 23:05:04.93
+38356d16
+User
+2025-12-06 15:05:04,932 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), -15% (age risk), +15% (penalty cap applied)
+2025-12-06 23:19:36.80
+38356d16
+User
+2025-12-06 15:19:36,803 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), +10% (good liquidity 30.6%), -10% (similar patterns failed 39%), -12% (moderate bearish patterns: downtrend), -10% (minor security concerns), +5% (proven resilience)
+2025-12-06 23:35:07.24
+ca2c1e10
+User
+2025-12-06 15:35:07,244 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), +15% (excellent liquidity 100.6%), -10% (similar patterns failed 39%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), -15% (age risk), -20% (volume manipulation 18.9x), +35% (penalty cap applied)
+2025-12-06 23:42:13.86
+ca2c1e10
+User
+2025-12-06 15:42:13,868 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), +15% (excellent liquidity 98.7%), -10% (similar patterns failed 40%), -20% (bearish chart patterns: strong_downtrend), -10% (minor security concerns), -15% (age risk), -20% (volume manipulation 36.1x), +35% (penalty cap applied)

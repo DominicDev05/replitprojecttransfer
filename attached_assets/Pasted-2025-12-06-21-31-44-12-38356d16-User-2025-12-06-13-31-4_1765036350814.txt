@@ -1,0 +1,105 @@
+2025-12-06 21:31:44.12
+38356d16
+User
+2025-12-06 13:31:44,121 - super_ai - WARNING - ❌ [PATTERN MATCH] Low win rate → -10% confidence penalty
+
+2025-12-06 21:31:44.12
+38356d16
+User
+2025-12-06 13:31:44,120 - super_ai - INFO - 📊 PATTERN MATCH: Found 114 similar tokens
+2025-12-06 21:32:22.54
+38356d16
+User
+2025-12-06 13:32:22,549 - super_ai - INFO - 📊 PATTERN MATCH: Found 106 similar tokens
+2025-12-06 21:32:22.54
+38356d16
+User
+2025-12-06 13:32:22,549 - super_ai - WARNING - ❌ [PATTERN MATCH] Low win rate → -10% confidence penalty
+2025-12-06 21:32:22.54
+38356d16
+User
+2025-12-06 13:32:22,549 - super_ai - INFO - 🔍 [PATTERN MATCH] Found 106 similar patterns, Win rate: 38.7%
+2025-12-06 21:46:21.30
+38356d16
+User
+2025-12-06 13:46:21,302 - super_ai - INFO - 📊 PATTERN MATCH: Found 114 similar tokens
+2025-12-06 21:46:21.30
+38356d16
+User
+2025-12-06 13:46:21,303 - super_ai - WARNING - ❌ [PATTERN MATCH] Low win rate → -10% confidence penalty
+2025-12-06 21:46:21.30
+38356d16
+User
+2025-12-06 13:46:21,303 - super_ai - INFO - 🔍 [PATTERN MATCH] Found 114 similar patterns, Win rate: 38.6%
+2025-12-06 23:05:04.44
+38356d16
+User
+2025-12-06 15:05:04,447 - super_ai - INFO - 🔍 [PATTERN MATCH] Found 114 similar patterns, Win rate: 38.6%
+2025-12-06 23:05:04.44
+38356d16
+User
+2025-12-06 15:05:04,447 - super_ai - INFO - 📊 PATTERN MATCH: Found 114 similar tokens
+2025-12-06 23:05:04.44
+38356d16
+User
+2025-12-06 15:05:04,447 - super_ai - WARNING - ❌ [PATTERN MATCH] Low win rate → -10% confidence penalty
+2025-12-06 23:11:45.10
+38356d16
+User
+2025-12-06 15:11:45,105 - super_ai - INFO - 📊 PATTERN MATCH: Found 114 similar tokens
+2025-12-06 23:11:45.10
+38356d16
+User
+2025-12-06 15:11:45,105 - super_ai - INFO - 🔍 [PATTERN MATCH] Found 114 similar patterns, Win rate: 38.6%
+2025-12-06 23:11:45.10
+38356d16
+User
+2025-12-06 15:11:45,105 - super_ai - WARNING - ❌ [PATTERN MATCH] Low win rate → -10% confidence penalty
+2025-12-06 23:12:07.54
+38356d16
+User
+2025-12-06 15:12:07,540 - super_ai - INFO - 🔍 [PATTERN MATCH] Found 114 similar patterns, Win rate: 38.6%
+2025-12-06 23:19:36.30
+38356d16
+User
+2025-12-06 15:19:36,301 - super_ai - INFO - 📊 PATTERN MATCH: Found 106 similar tokens
+2025-12-06 23:19:36.30
+38356d16
+User
+2025-12-06 15:19:36,302 - super_ai - WARNING - ❌ [PATTERN MATCH] Low win rate → -10% confidence penalty
+2025-12-06 23:19:36.30
+38356d16
+User
+2025-12-06 15:19:36,302 - super_ai - INFO - 🔍 [PATTERN MATCH] Found 106 similar patterns, Win rate: 38.7%
+2025-12-06 23:22:57.66
+38356d16
+User
+2025-12-06 15:22:57,668 - super_ai - INFO - 📊 PATTERN MATCH: Found 114 similar tokens
+2025-12-06 23:22:57.66
+38356d16
+User
+2025-12-06 15:22:57,669 - super_ai - INFO - 🔍 [PATTERN MATCH] Found 114 similar patterns, Win rate: 38.6%
+2025-12-06 23:34:50.62
+ca2c1e10
+User
+2025-12-06 15:34:50,627 - super_ai - INFO - 🔍 [PATTERN MATCH] Found 114 similar patterns, Win rate: 38.6%
+2025-12-06 23:34:50.62
+ca2c1e10
+User
+2025-12-06 15:34:50,627 - super_ai - WARNING - ❌ [PATTERN MATCH] Low win rate → -10% confidence penalty
+2025-12-06 23:34:50.62
+ca2c1e10
+User
+2025-12-06 15:34:50,627 - super_ai - INFO - 📊 PATTERN MATCH: Found 114 similar tokens
+2025-12-06 23:42:13.38
+ca2c1e10
+User
+2025-12-06 15:42:13,386 - super_ai - WARNING - ❌ [PATTERN MATCH] Low win rate → -10% confidence penalty
+2025-12-06 23:42:13.38
+ca2c1e10
+User
+2025-12-06 15:42:13,386 - super_ai - INFO - 🔍 [PATTERN MATCH] Found 108 similar patterns, Win rate: 39.8%
+2025-12-06 23:42:13.38
+ca2c1e10
+User
+2025-12-06 15:42:13,386 - super_ai - INFO - 📊 PATTERN MATCH: Found 108 similar tokens
