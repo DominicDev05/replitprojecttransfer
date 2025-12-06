@@ -90,7 +90,12 @@ class SuperAIEngine:
                         age_hours = trade.entry_age_hours if trade.entry_age_hours else 12.0  # Default if missing
                         
                         # 🔥 FIX Dec 6, 2025: Use best available ROI (total > exit3 > exit2 > exit1)
-                        final_roi = trade.total_roi_pct or trade.exit3_roi_pct or trade.exit2_roi_pct or trade.exit1_roi_pct or 0
+                        # CRITICAL: Use 'is not None' checks to preserve 0% ROI values (0 is falsy in Python)
+                        final_roi = 0
+                        for roi_field in [trade.total_roi_pct, trade.exit3_roi_pct, trade.exit2_roi_pct, trade.exit1_roi_pct]:
+                            if roi_field is not None:
+                                final_roi = roi_field
+                                break
                         
                         signal = {
                             'token_name': trade.token_name,
