@@ -1451,14 +1451,15 @@ class TelegramSignalService:
         learning_ai_score = token_data.get('learning_ai_confidence', ai_confidence)
         
         # 🚨 CRITICAL CONFIDENCE BYPASS PROTECTION 🚨
-        # Architect-optimized: Different thresholds for BUY (65%) vs LEARNING (45%) signals
-        # 🔧 FIX: Lowered LEARNING minimum from 50% to 45% (Nov 21, 2025)
-        # Reason: Borderline LEARNING signals at 50-55% were being rejected due to rounding
+        # Architect-optimized: Different thresholds for BUY (65%) vs LEARNING (20%) signals
+        # 🔧 FIX Dec 6, 2025: Lowered LEARNING minimum from 45% to 20% for ONBOARDING MODE
+        # Reason: Need to collect historical data - signals at 28-40% were being blocked
+        # Once 5+ trades complete, similarity matching will filter properly
         final_confidence = token_data.get('ai_confidence', 50)
         
         # Determine threshold based on signal type (already checked earlier)
         if is_learning_signal:
-            MIN_CONFIDENCE = 45  # LEARNING signals for data collection (lowered from 50%)
+            MIN_CONFIDENCE = 20  # LEARNING signals for data collection (lowered from 45% for onboarding)
             signal_purpose = "DATA_COLLECTION"
         else:
             MIN_CONFIDENCE = 65  # BUY signals (lowered from 75% for 10/day target)
