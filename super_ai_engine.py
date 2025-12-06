@@ -492,12 +492,18 @@ class SuperAIEngine:
         from similarity_scorer import similarity_scorer
         
         if not self.historical_data or len(self.historical_data) < 5:
-            logger.info(f"⚠️ [PATTERN MATCH] Insufficient historical data ({len(self.historical_data) if self.historical_data else 0} records) - need 5+ for similarity scoring")
+            current_count = len(self.historical_data) if self.historical_data else 0
+            logger.info(f"🚀 [ONBOARDING MODE] Building baseline data ({current_count}/5 completed trades)")
+            logger.info(f"   → Signal will proceed as LEARNING to collect outcome data")
+            logger.info(f"   → Similarity matching activates after 5 completed trades")
             return {
                 'matched_count': 0, 
                 'win_rate': 0,
                 'learning_mode': True,
-                'routing_reason': 'Insufficient historical data - collecting samples'
+                'routing_reason': f'ONBOARDING MODE - collecting baseline trades ({current_count}/5)',
+                'avg_similarity_score': 0,
+                'onboarding_mode': True,
+                'onboarding_progress': f'{current_count}/5'
             }
         
         # Use tight similarity matching
