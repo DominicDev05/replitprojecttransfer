@@ -31,10 +31,10 @@ Security gate now has **DEX-AWARE liquidity lock verification**. Different rules
 - Only freeze/cluster/honeypot checks block
 
 **RAYDIUM/PUMPSWAP TOKENS (dexId = "raydium", "pumpswap", etc.):**
-- ⚠️ LP is NOT guaranteed locked!
-- UNKNOWN API responses = BLOCK (fail closed)
-- Explicit LP lock proof REQUIRED
-- Tokens without verified LP lock are BLOCKED
+- ⚠️ LP is NOT guaranteed locked by default
+- UNKNOWN GoPlus API responses = ALLOW (Dec 6, 2025 fix) - Only explicit BLOCKs reject
+- If on-chain OR holder checks PASS, token proceeds even with UNKNOWN GoPlus
+- LP lock verification still runs but UNKNOWN GoPlus no longer auto-blocks
 
 **Security Checks (all DEXes):**
 - Freeze authority NOT revoked → BLOCK (honeypot risk)

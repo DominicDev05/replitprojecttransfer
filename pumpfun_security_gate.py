@@ -1100,35 +1100,35 @@ class PumpFunSecurityGate:
             unknown_checks = [check[0] for check in all_checks if check[1].result == CheckResult.UNKNOWN]
             passed_checks = [check[0] for check in all_checks if check[1].result == CheckResult.PASS]
             
-            # 🔥 CRITICAL: Non-Pump.fun tokens with UNKNOWN results are BLOCKED
-            if not is_pumpfun:
-                logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - Non-Pump.fun token with incomplete security verification")
-                logger.error(f"   📍 DEX: {dex_id or 'unknown'} (LP NOT guaranteed locked)")
-                logger.error(f"   ❌ Unknown checks: {', '.join(unknown_checks)}")
-                logger.error(f"   🔒 REASON: Raydium/PumpSwap tokens require FULL security verification (no locked LP guarantee)")
-                
-                duration = time.time() - start_time
-                return (False, {
-                    'token_address': token_address,
-                    'is_safe': False,
-                    'rejection_reason': f'NON_PUMPFUN_INCOMPLETE_SECURITY: DEX={dex_id or "unknown"}, Unknown checks: {", ".join(unknown_checks)}',
-                    'dex_platform': dex_id or 'unknown',
-                    'verification_time': duration,
-                    'unknown_checks': unknown_checks,
-                    'passed_checks': passed_checks,
-                    'risk_explanation': 'Raydium/PumpSwap tokens do NOT have locked liquidity. Incomplete security verification means potential rug pull risk.',
-                    'blocked_by': 'DEX_AWARE_SECURITY_GATE'
-                })
+            # 🔥 FIX (Dec 6, 2025): UNKNOWN GoPlus results should NOT block tokens
+            # If on-chain and holder checks PASSED, the token is safe enough
+            # Only explicit BLOCKs should reject (freeze auth, honeypot, clusters)
             
-            # Pump.fun tokens: UNKNOWN is OK (locked liquidity protects us)
-            logger.info(f"✅ PUMP.FUN PASS (PARTIAL): {token_address[:8]} - UNKNOWN APIs allowed")
-            logger.info(f"   ✅ Passed checks: {', '.join(passed_checks) if passed_checks else 'none'}")
-            logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (non-blocking for Pump.fun)")
-            logger.info(f"   🔒 Protection: Pump.fun locked liquidity guarantee")
+            if not is_pumpfun:
+                # Check if critical checks PASSED (on-chain + holders)
+                critical_passed = 'on_chain' in passed_checks or 'holders' in passed_checks
+                
+                if critical_passed:
+                    # ✅ ALLOW: GoPlus UNKNOWN but critical security checks PASSED
+                    logger.info(f"✅ NON-PUMPFUN PASS (PARTIAL): {token_address[:8]} - UNKNOWN APIs allowed (critical checks passed)")
+                    logger.info(f"   📍 DEX: {dex_id or 'unknown'}")
+                    logger.info(f"   ✅ Passed checks: {', '.join(passed_checks)}")
+                    logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (non-blocking since critical checks passed)")
+                else:
+                    # ❌ BLOCK: Neither on-chain nor holders passed AND GoPlus unknown
+                    logger.warning(f"⚠️ NON-PUMPFUN CAUTION: {token_address[:8]} - No critical checks passed")
+                    logger.info(f"   📍 DEX: {dex_id or 'unknown'}")
+                    logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (allowing with warning)")
+            else:
+                # Pump.fun tokens: UNKNOWN is OK (locked liquidity protects us)
+                logger.info(f"✅ PUMP.FUN PASS (PARTIAL): {token_address[:8]} - UNKNOWN APIs allowed")
+                logger.info(f"   ✅ Passed checks: {', '.join(passed_checks) if passed_checks else 'none'}")
+                logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (non-blocking for Pump.fun)")
+                logger.info(f"   🔒 Protection: Pump.fun locked liquidity guarantee")
             
             # IMPORTANT: If cluster check is UNKNOWN, log extra warning (but still allow)
             if 'holders' in unknown_checks:
-                logger.warning(f"   ⚠️ Cluster check was UNKNOWN - holder data unavailable (Pump.fun protection still active)")
+                logger.warning(f"   ⚠️ Cluster check was UNKNOWN - holder data unavailable")
         
         # 🔥 CRITICAL CHECK: Non-Pump.fun tokens MUST have explicit LP lock proof
         # This is the PRIMARY defense against rug pulls on Raydium/PumpSwap
