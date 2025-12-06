@@ -490,6 +490,66 @@ async def main():
                             logger.info(f"✅ Data corrected by DexScreener for {token_name}")
                             token_data = verified_data
 
+                        # 🔥 MOVED (Dec 6, 2025): Volume checks moved to EARLY stage (Passed Volume)
+                        # Extract age for volume thresholds
+                        project_age_hours = token_data.get("project_age_hours", 0)
+                        age_hours = token_data.get("age_hours", project_age_hours)
+                        token_data['age_hours'] = age_hours
+                        
+                        volume_24h = token_data.get("volume_24h", 0)
+                        market_cap = token_data.get("market_cap", 1)
+                        liquidity = token_data.get("liquidity", 0)
+                        
+                        # 🚨 BULLETPROOF VOLUME MANIPULATION GUARD (EARLY STAGE)
+                        from bulletproof_volume_guard import check_token_manipulation
+                        is_manipulated, manipulation_reason = check_token_manipulation(token_data)
+                        if is_manipulated:
+                            logger.error(f"🚫 VOLUME MANIPULATION BLOCK: {token_name} - {manipulation_reason}")
+                            rejection_tracker.log_rejection(token_data, "VOLUME_MANIPULATION", manipulation_reason)
+                            if retry_system is not None:
+                                try:
+                                    retry_system.record_permanent_block(token_data, f"Volume manipulation: {manipulation_reason}")
+                                except Exception as e:
+                                    logger.warning(f"⚠️ Retry system failed: {e}")
+                            processed_tokens.add(token_address)
+                            continue
+                        
+                        # 🔍 REAL-TIME MARKET VALIDATION (EARLY STAGE)
+                        logger.info(f"🔍 Real-time market validation for {token_name}")
+                        is_valid, market_data, rejection_reason = validate_token_market_cap(token_address)
+                        if not is_valid:
+                            logger.warning(f"❌ Market validation FAILED: {token_name} - {rejection_reason}")
+                            rejection_tracker.log_rejection(token_data, "MARKET_VALIDATION", rejection_reason)
+                            if retry_system is not None:
+                                try:
+                                    retry_system.record_rejection(token_data, rejection_reason)
+                                except Exception as e:
+                                    logger.warning(f"⚠️ Retry system failed: {e}")
+                            processed_tokens.add(token_address)
+                            continue
+                        
+                        # Check market cap range from real-time data
+                        if market_data:
+                            current_market_cap = market_data.get('market_cap', 0)
+                            if current_market_cap < 25000:
+                                rejection_reason = f"Market cap ${current_market_cap:,.0f} below $25K minimum"
+                                logger.warning(f"❌ REJECTED {token_name}: {rejection_reason}")
+                                rejection_tracker.log_rejection(token_data, "MARKET_VALIDATION", rejection_reason)
+                                processed_tokens.add(token_address)
+                                continue
+                            elif current_market_cap > 5000000:
+                                rejection_reason = f"Market cap ${current_market_cap:,.0f} above $5M maximum"
+                                logger.warning(f"❌ REJECTED {token_name}: {rejection_reason}")
+                                rejection_tracker.log_rejection(token_data, "MARKET_VALIDATION", rejection_reason)
+                                processed_tokens.add(token_address)
+                                continue
+                            logger.info(f"✅ Market validation PASSED: ${current_market_cap:,.0f}")
+                        
+                        # Log volume metrics
+                        liquidity_mc_ratio = liquidity / market_cap if market_cap > 0 else 0
+                        vol_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
+                        logger.info(f"✅ VOLUME STAGE PASSED: {token_name} - Vol/MC: {vol_mc_ratio:.1f}x, Liq/MC: {liquidity_mc_ratio:.1%}")
+
                         # 80/20 BULLISH SYSTEM: Enhanced chart analysis for quality signals
                         logger.info(f"📈 Analyzing chart trends for {token_name}")
                         chart_analysis = await analyze_token_trend(token_address)
@@ -531,104 +591,6 @@ async def main():
                         })
 
                         logger.info(f"📊 Chart data for 80/20 system: {trend_direction} trend (score: {trend_score}), {lifecycle_stage} stage, bullish: {is_bullish_trend}")
-
-                        # 🔥 REMOVED (Dec 6, 2025): Redundant liquidity $20k minimum filter
-                        # Security gate already validates liquidity - this was blocking good tokens
-                        
-                        # Check market cap range
-                        if token_data.get("market_cap", 0) > 5000000:
-                            rejection_reason = f"market cap ${token_data.get('market_cap', 0):,.0f} > $5M (too late stage)"
-                            logger.info(f"❌ HARD FILTER: {token_name} rejected - {rejection_reason}")
-                            rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
-                            # Record retry for market cap rejection
-                            if retry_system is not None:
-                                try:
-                                    retry_system.record_rejection(token_data, rejection_reason)
-                                except Exception as e:
-                                    logger.warning(f"⚠️ Retry system record_rejection failed: {e}")
-                            processed_tokens.add(token_address)
-                            continue
-
-                        # EARLY DETECTION: Allow 0+ minute tokens to catch before first pump
-                        # Removed age filter - rely on discovery stage filtering instead
-                        # User specifically requested 0 minute minimum for early opportunities
-                        project_age_hours = token_data.get("project_age_hours", 0)
-                        age_hours = token_data.get("age_hours", project_age_hours)
-                        logger.info(f"⚡ EARLY DETECTION: {token_name} age {age_hours:.1f}h - no minimum age restriction")
-
-                        # NEW: Bot volume manipulation protection
-                        volume_24h = token_data.get("volume_24h", 0)
-                        market_cap = token_data.get("market_cap", 1)
-                        liquidity = token_data.get("liquidity", 0)
-
-                        # CRITICAL: Add age_hours to token_data for dynamic volume thresholds
-                        token_data['age_hours'] = age_hours
-
-                        # 🚨 BULLETPROOF VOLUME MANIPULATION GUARD (DYNAMIC AGE-BASED THRESHOLDS) 🚨
-                        from bulletproof_volume_guard import check_token_manipulation
-
-                        is_manipulated, manipulation_reason = check_token_manipulation(token_data)
-                        if is_manipulated:
-                            logger.error(f"🚫 BULLETPROOF VOLUME BLOCK: {token_name} - {manipulation_reason}")
-                            rejection_tracker.log_rejection(token_data, "VOLUME_MANIPULATION", manipulation_reason)
-
-                            # PERMANENT BLOCK: Volume manipulation tokens should NOT be retried
-                            if retry_system is not None:
-                                try:
-                                    retry_system.record_permanent_block(token_data, f"Volume manipulation: {manipulation_reason}")
-                                except Exception as e:
-                                    logger.warning(f"⚠️ Retry system record_permanent_block failed: {e}")
-
-                            processed_tokens.add(token_address)
-                            continue
-
-                        # 🔥 REMOVED (Dec 6, 2025): Redundant liquidity/MC ratio 15% filter
-                        # Security gate already validates liquidity - this was blocking good Pump.fun tokens
-                        
-                        # Calculate ratios for logging
-                        liquidity_mc_ratio = liquidity / market_cap if market_cap > 0 else 0
-                        vol_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
-
-                        # Volume filters passed - log success
-                        logger.info(f"✅ VOLUME FILTERS PASSED: {token_name} - Vol/MC: {vol_mc_ratio:.1f}x, Liquidity: {liquidity_mc_ratio:.1%}")
-
-                        # Add to memory after passing hard filters
-                        # 🔥 CRITICAL FIX: Store by contract address ONLY (not by name)
-                        discovered_token_memory[token_address] = current_time
-                        save_discovered_token_memory(discovered_token_memory)
-                        processed_tokens.add(token_address)
-
-                        # Real-time market validation
-                        logger.info(f"🔍 Real-time market validation for {token_name}")
-                        is_valid, market_data, rejection_reason = validate_token_market_cap(token_address)
-
-                        if not is_valid:
-                            logger.warning(f"❌ Market validation FAILED for {token_name}: {rejection_reason}")
-                            rejection_tracker.log_rejection(token_data, "MARKET_VALIDATION", rejection_reason)
-                            # Record retry for market validation rejection
-                            if retry_system is not None:
-                                try:
-                                    retry_system.record_rejection(token_data, rejection_reason)
-                                except Exception as e:
-                                    logger.warning(f"⚠️ Retry system record_rejection failed: {e}")
-                            continue
-
-                        # Check market cap range in real-time
-                        if market_data:
-                            current_market_cap = market_data.get('market_cap', 0)
-
-                            if current_market_cap < 25000:
-                                rejection_reason = f"Current market cap ${current_market_cap:,.0f} below 25K minimum"
-                                logger.warning(f"❌ REJECTED {token_name}: {rejection_reason}")
-                                rejection_tracker.log_rejection(token_data, "MARKET_VALIDATION", rejection_reason)
-                                continue
-                            elif current_market_cap > 5000000:
-                                rejection_reason = f"Current market cap ${current_market_cap:,.0f} above $5M maximum"
-                                logger.warning(f"❌ REJECTED {token_name}: {rejection_reason}")
-                                rejection_tracker.log_rejection(token_data, "MARKET_VALIDATION", rejection_reason)
-                                continue
-
-                            logger.info(f"✅ Market cap validation PASSED: ${current_market_cap:,.2f}")
 
                         # 🔒 PUMP.FUN SECURITY GATE - Fresh Token Graceful Mode (Dec 5, 2025)
                         token_age_hours = token_data.get('age_hours', 24.0)  # Default to 24h if not available
