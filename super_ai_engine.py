@@ -199,36 +199,38 @@ class SuperAIEngine:
                     confidence_factors.append(f"-{penalty}% (low liquidity {liq_ratio:.1%})")
             
             # === HISTORICAL PATTERN MATCH (0-25%) ===
+            # 🆕 TIGHT SIMILARITY MATCHING (Dec 6, 2025)
+            # Uses 5-category weighted scoring instead of loose matching
             pattern_result = self._find_similar_patterns(token_data)
             
-            # 🔥 CRITICAL LOGGING: Pattern matching results for verification
+            # Extract results from tight matching
             matched_count = pattern_result.get('matched_count', 0)
             win_rate = pattern_result.get('win_rate', 0)
-            logger.info(f"🔍 [PATTERN MATCH] Found {matched_count} similar patterns, Win rate: {win_rate:.1%}")
+            learning_mode = pattern_result.get('learning_mode', False)
+            signal_routing = pattern_result.get('signal_routing', 'LEARNING')
             
-            if matched_count > 0:
-                if win_rate >= 0.6:  # 60%+ win rate
-                    boost = 25
-                    confidence += boost
-                    confidence_factors.append(f"+{boost}% (similar patterns won {win_rate:.0%})")
-                    logger.info(f"✅ [PATTERN MATCH] High win rate → +{boost}% confidence boost")
-                elif win_rate >= 0.4:
-                    boost = 15
-                    confidence += boost
-                    confidence_factors.append(f"+{boost}% (moderate pattern match {win_rate:.0%})")
-                    logger.info(f"⚠️ [PATTERN MATCH] Moderate win rate → +{boost}% confidence boost")
-                else:
-                    penalty = 10
-                    confidence -= penalty
-                    confidence_factors.append(f"-{penalty}% (similar patterns failed {win_rate:.0%})")
-                    logger.warning(f"❌ [PATTERN MATCH] Low win rate → -{penalty}% confidence penalty")
+            # 🆕 NEW LOGIC: No penalties - only boosts or neutral
+            # Route to LEARNING when insufficient data instead of penalizing
+            if matched_count >= 5 and win_rate >= 0.6:
+                # Strong historical backing - BOOST confidence
+                boost = 25
+                confidence += boost
+                confidence_factors.append(f"+{boost}% (similar patterns won {win_rate:.0%} from {matched_count} matches)")
+                logger.info(f"✅ [PATTERN MATCH] High win rate from tight matches → +{boost}% confidence boost")
+            elif matched_count >= 5 and win_rate >= 0.4:
+                # Moderate backing - smaller boost
+                boost = 10
+                confidence += boost
+                confidence_factors.append(f"+{boost}% (moderate pattern match {win_rate:.0%} from {matched_count} matches)")
+                logger.info(f"⚠️ [PATTERN MATCH] Moderate win rate → +{boost}% boost (no penalty)")
+            elif matched_count < 5:
+                # Insufficient similar tokens - NEUTRAL (route to LEARNING, no penalty)
+                confidence_factors.append(f"+0% (insufficient similar patterns: {matched_count}/5 - collecting data)")
+                logger.info(f"📊 [PATTERN MATCH] Only {matched_count} similar tokens - LEARNING mode (no penalty)")
             else:
-                # No historical patterns - use fallback heuristics
-                logger.warning(f"⚠️ [PATTERN MATCH] No similar patterns found → Using fallback scoring")
-                fallback_score = self._calculate_fallback_score(token_data)
-                if fallback_score > 0:
-                    confidence += fallback_score
-                    confidence_factors.append(f"+{fallback_score:.0f}% (fallback heuristics - no pattern data)")
+                # Low win rate but enough matches - still no penalty, route to LEARNING
+                confidence_factors.append(f"+0% (low pattern win rate {win_rate:.0%} - collecting more data)")
+                logger.info(f"📊 [PATTERN MATCH] Low win rate {win_rate:.0%} - LEARNING mode (no penalty applied)")
             
             # === CHART PATTERN ANALYSIS (0-20%) ===
             chart_patterns = self._analyze_chart_patterns(token_data)
@@ -470,79 +472,75 @@ class SuperAIEngine:
             }
     
     def _find_similar_patterns(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
-        """Find similar historical patterns with smart matching"""
+        """
+        🆕 TIGHT SIMILARITY MATCHING (Dec 6, 2025)
+        
+        Find truly similar historical patterns using 5-category weighted scoring:
+        1. Market Metrics (25%): Market cap, liquidity, volume
+        2. Technical Patterns (30%): Candlestick, trend, RSI, S/R
+        3. Social Metrics (20%): Social score, tweets, users
+        4. Lifecycle/Timing (15%): Age, lifecycle stage, peak distance
+        5. Security Profile (10%): LP lock, holder concentration
+        
+        Requirements for a "similar" match:
+        - Composite score >= 50
+        - At least 3 categories matched
+        - At least 1 technical + 1 market match
+        """
+        from similarity_scorer import similarity_scorer
+        
         if not self.historical_data or len(self.historical_data) < 5:
-            logger.debug(f"⚠️ PATTERN MATCH: Insufficient data ({len(self.historical_data) if self.historical_data else 0} records)")
-            return {'matched_count': 0, 'win_rate': 0}
+            logger.debug(f"⚠️ PATTERN MATCH: Insufficient historical data ({len(self.historical_data) if self.historical_data else 0} records)")
+            return {
+                'matched_count': 0, 
+                'win_rate': 0,
+                'learning_mode': True,
+                'routing_reason': 'Insufficient historical data - collecting samples'
+            }
         
-        target_mc = token_data.get('market_cap', 0)
-        target_social = token_data.get('social_score', 50)
-        target_liquidity = token_data.get('liquidity', 0)
+        # Use tight similarity matching
+        result = similarity_scorer.find_similar_tokens(token_data, self.historical_data)
         
-        similar_tokens = []
+        # Log results with breakdown
+        logger.info(f"📊 TIGHT PATTERN MATCH: {result['similar_count']}/{result['total_compared']} truly similar tokens")
+        logger.info(f"🔍 [PATTERN MATCH] Found {result['similar_count']} similar patterns, Win rate: {result['win_rate']:.1%}")
         
-        for hist in self.historical_data:
-            hist_mc = hist.get('market_cap', 0)
-            hist_social = hist.get('social_score', 50)
-            hist_liq = hist.get('liquidity', 0)
-            
-            similarity_score = 0
-            factors = 0
-            
-            # Market cap similarity (within 3x range) - HIGHEST WEIGHT
-            if target_mc > 0 and hist_mc > 0:
-                mc_ratio = min(target_mc, hist_mc) / max(target_mc, hist_mc)
-                if mc_ratio > 0.33:  # Within 3x
-                    similarity_score += mc_ratio * 2  # Double weight for MC
-                    factors += 2
-            
-            # Social similarity (within 30 points)
-            social_diff = abs(target_social - hist_social)
-            if social_diff < 30:
-                social_sim = 1 - (social_diff / 100)
-                similarity_score += social_sim
-                factors += 1
-            
-            # Liquidity similarity (within 3x) - OPTIONAL (many old records have 0)
-            if target_liquidity > 0 and hist_liq > 0:
-                liq_ratio = min(target_liquidity, hist_liq) / max(target_liquidity, hist_liq)
-                if liq_ratio > 0.33:
-                    similarity_score += liq_ratio
-                    factors += 1
-            # IMPORTANT: Don't penalize if liquidity data is missing from historical record
-            # This allows matching old data that didn't track liquidity
-            
-            # Average similarity - require at least 2 factors matched
-            if factors >= 2:
-                avg_sim = similarity_score / factors
-                if avg_sim > 0.4:  # 40%+ similarity (lowered from 50% for better matching)
-                    hist['similarity'] = avg_sim
-                    similar_tokens.append(hist)
+        if result['similar_count'] > 0:
+            logger.info(f"   Average similarity score: {result['avg_score']:.1f}/100")
+            logger.info(f"   Signal routing: {result['signal_routing']}")
+            logger.info(f"   Reason: {result['routing_reason']}")
+        else:
+            logger.info(f"   No truly similar tokens found - will route to LEARNING")
         
-        if not similar_tokens:
-            logger.debug(f"⚠️ PATTERN MATCH: No similar tokens found for MC=${target_mc:,.0f}, Social={target_social}")
-            return {'matched_count': 0, 'win_rate': 0}
+        # Log top 3 similar tokens for debugging
+        for i, match in enumerate(result.get('similar_tokens', [])[:3], 1):
+            token = match['token']
+            sim = match['similarity']
+            roi = token.get('total_roi_pct', token.get('final_roi', 0)) or 0
+            logger.debug(f"   #{i}: {token.get('token_name', 'Unknown')} (Score: {sim.total_score}/100, Categories: {sim.category_matches}/5, ROI: {roi:+.1f}%)")
         
-        # Calculate win rate from similar tokens
-        winners = [t for t in similar_tokens if t.get('was_profitable', t.get('final_roi', 0) > 0)]
-        win_rate = len(winners) / len(similar_tokens) if similar_tokens else 0
+        # Determine if penalty should apply
+        # NEW LOGIC: No penalties for insufficient data - route to LEARNING instead
+        apply_penalty = False
+        learning_mode = result['similar_count'] < 5 or result['win_rate'] < 0.6
         
-        # 📊 PROOF OF LEARNING: Log pattern matches
-        logger.info(f"📊 PATTERN MATCH: Found {len(similar_tokens)} similar tokens")
-        logger.info(f"   Win Rate: {win_rate:.1%} ({len(winners)} wins, {len(similar_tokens) - len(winners)} losses)")
-        logger.info(f"   Target: MC=${target_mc:,.0f}, Social={target_social}")
-        
-        # Log top 3 most similar for debugging
-        top_matches = sorted(similar_tokens, key=lambda x: x.get('similarity', 0), reverse=True)[:3]
-        for i, match in enumerate(top_matches, 1):
-            roi = match.get('final_roi', 0)
-            logger.debug(f"   #{i}: {match.get('token_name', 'Unknown')} (ROI: {roi:+.1f}%, Sim: {match.get('similarity', 0):.1%})")
+        if result['similar_count'] < 5:
+            logger.warning(f"❌ [PATTERN MATCH] Insufficient similar tokens ({result['similar_count']}/5) → LEARNING signal")
+        elif result['win_rate'] < 0.4:
+            logger.warning(f"❌ [PATTERN MATCH] Low win rate {result['win_rate']:.1%} → LEARNING signal (no penalty)")
+        elif result['win_rate'] >= 0.6:
+            logger.info(f"✅ [PATTERN MATCH] High win rate {result['win_rate']:.1%} → BUY candidate boost")
         
         return {
-            'matched_count': len(similar_tokens),
-            'win_rate': win_rate,
-            'winners': len(winners),
-            'losers': len(similar_tokens) - len(winners)
+            'matched_count': result['similar_count'],
+            'win_rate': result['win_rate'],
+            'winners': int(result['win_rate'] * result['similar_count']),
+            'losers': result['similar_count'] - int(result['win_rate'] * result['similar_count']),
+            'avg_similarity_score': result['avg_score'],
+            'signal_routing': result['signal_routing'],
+            'routing_reason': result['routing_reason'],
+            'learning_mode': learning_mode,
+            'apply_penalty': apply_penalty
         }
     
     def _analyze_chart_patterns(self, token_data: Dict[str, Any]) -> Optional[Dict[str, Any]]:

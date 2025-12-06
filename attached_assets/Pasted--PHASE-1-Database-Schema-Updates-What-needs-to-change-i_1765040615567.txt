@@ -1,0 +1,96 @@
+🗄️ PHASE 1: Database Schema Updates
+What needs to change in production database:
+
+Table	Change	SQL Command
+entry_chart_patterns	Add primary_signal column (VARCHAR 50)	ALTER TABLE entry_chart_patterns ADD COLUMN IF NOT EXISTS primary_signal VARCHAR(50);
+token_performance	Add similarity_category_matches (INTEGER)	ALTER TABLE token_performance ADD COLUMN IF NOT EXISTS similarity_category_matches INTEGER;
+token_performance	Add similarity_score (FLOAT)	ALTER TABLE token_performance ADD COLUMN IF NOT EXISTS similarity_score FLOAT;
+No new tables needed - we'll enhance existing ones.
+
+🔧 PHASE 2: Create Similarity Scoring Module
+New file: similarity_scorer.py
+
+This module will:
+
+Define all 5 category matching functions
+Calculate weighted similarity scores
+Return match diagnostics for debugging
+Determine if a match is "truly similar" (score ≥50, ≥3 categories)
+Key functions:
+
+calculate_market_similarity(token_a, token_b) → 0-25 points
+calculate_technical_similarity(token_a, token_b) → 0-30 points
+calculate_social_similarity(token_a, token_b) → 0-20 points
+calculate_lifecycle_similarity(token_a, token_b) → 0-15 points
+calculate_security_similarity(token_a, token_b) → 0-10 points
+calculate_total_similarity(token_a, token_b) → 0-100 points + category count
+🔄 PHASE 3: Update Historical Pattern Matching
+File: super_ai_engine.py
+
+Changes needed:
+
+Replace loose _find_similar_patterns() with tight matching
+Import and use new SimilarityScorer class
+Update matching logic to require:
+Similarity score ≥50
+≥3 category matches
+At least 1 technical + 1 market match
+⚖️ PHASE 4: Update Penalty/Boost Logic
+File: super_ai_engine.py
+
+New logic:
+
+IF similar_matches < 5:
+    → NO PENALTY, route to LEARNING
+    → Log: "Insufficient similar patterns - collecting data"
+    
+ELIF similar_matches >= 5 AND win_rate < 40%:
+    → NO PENALTY, route to LEARNING
+    → Log: "Low win rate but collecting data for pattern refinement"
+    
+ELIF similar_matches >= 5 AND win_rate 40-59%:
+    → NEUTRAL (no penalty, no boost)
+    → Route to LEARNING
+    
+ELIF similar_matches >= 5 AND win_rate >= 60%:
+    → BOOST confidence (+15% to +25%)
+    → Allow BUY signal candidate
+
+📝 PHASE 5: Update Chart Pattern Storage
+File: candlestick_pattern_detector.py (already fixed)
+
+File: Chart data ingestion (wherever patterns are saved)
+
+Ensure these fields are always populated:
+
+primary_signal (bullish/bearish/neutral)
+candlestick_pattern
+trend_direction
+lifecycle_stage
+social_score, tweet_count, unique_users
+🔌 PHASE 6: Connect Everything
+Integration points:
+
+Signal Generation Flow:
+
+Token discovered → Security Gate → Social Verification 
+→ Chart Analysis → Similarity Scoring (NEW) → AI Engine → Signal
+
+Data Storage Flow:
+
+Signal generated → Save to entry_chart_patterns (with ALL fields)
+→ Outcome tracked → Update token_performance
+→ Future tokens use this for similarity matching
+
+✅ PHASE 7: Testing & Validation
+Add logging to show similarity breakdown for each token
+Test with known good/bad tokens from history
+Verify LEARNING signals are being generated (not REJECTs)
+Confirm BUY signals only appear with 60%+ win rate from tight matches
+📊 Success Metrics
+Metric	Before	After (Target)
+Tokens matching 100+ "similar" patterns	100%	<10%
+Average similarity score	~38% (global avg)	Varies 20-80%
+LEARNING signals generated	~0	60%+ of tokens
+False REJECT rate	High	Low
+BUY signal quality	Low confidence	High confidence with 60%+ backing

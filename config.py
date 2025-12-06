@@ -72,3 +72,32 @@ ONBOARDING_MAX_SIGNALS_PER_DAY = 15  # Allow more signals during data collection
 
 # Track progress file (stores current counts)
 ONBOARDING_PROGRESS_FILE = "onboarding_progress.json"
+
+# ============================================================================
+# 🆕 TIGHT SIMILARITY MATCHING (Dec 6, 2025)
+# Purpose: Replace loose "everything matches everything" with precision matching
+# Only tokens with TRULY similar characteristics are considered matches
+# ============================================================================
+
+# Similarity thresholds
+SIMILARITY_MIN_SCORE = 50           # Minimum composite score (0-100) to be "similar"
+SIMILARITY_MIN_CATEGORIES = 3       # Minimum categories that must match (out of 5)
+SIMILARITY_MIN_MATCHES = 5          # Minimum similar tokens needed for confidence boost
+
+# Win rate thresholds for signal routing
+SIMILARITY_WIN_RATE_BUY = 0.60      # 60%+ win rate from similar tokens → BUY candidate
+SIMILARITY_WIN_RATE_NEUTRAL = 0.40  # 40-60% win rate → LEARNING (neutral)
+# Below 40% → LEARNING (no penalty, collect data)
+
+# Category weights (must sum to 100)
+SIMILARITY_WEIGHT_MARKET = 25       # Market cap, liquidity, volume
+SIMILARITY_WEIGHT_TECHNICAL = 30    # Candlestick, trend, RSI, S/R
+SIMILARITY_WEIGHT_SOCIAL = 20       # Social score, tweets, users
+SIMILARITY_WEIGHT_LIFECYCLE = 15    # Age, lifecycle stage, peak distance
+SIMILARITY_WEIGHT_SECURITY = 10     # Holder concentration, LP lock
+
+# Market matching thresholds
+SIMILARITY_MC_RATIO_MAX = 2.0       # Market cap within 2x (0.5x to 2x)
+SIMILARITY_LIQ_DIFF_MAX = 15        # Liquidity ratio difference ±15%
+SIMILARITY_VOL_RATIO_MAX = 3.0      # Volume within 3x
+SIMILARITY_AGE_DIFF_MAX = 6         # Age within ±6 hours

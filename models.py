@@ -679,6 +679,9 @@ class EntryChartPatterns(db.Model):
     # 🆕 Consolidated pattern field (Nov 29, 2025) - Single field for AI learning
     primary_pattern = db.Column(db.String(100))  # Consolidated pattern from candlestick + trend
     
+    # 🆕 Primary signal for similarity matching (Dec 6, 2025)
+    primary_signal = db.Column(db.String(50))  # bullish, bearish, neutral - derived from formation_signal + trend
+    
     # 🆕 AI Learning fields (Dec 2, 2025) - For conviction model training
     ai_confidence = db.Column(db.Float)  # AI confidence percentage at entry (0-100)
     conviction_score = db.Column(db.Integer)  # Conviction score at entry (0-15)
@@ -934,6 +937,15 @@ class TokenPerformance(db.Model):
     
     # 🆕 Data quality flag (Dec 3, 2025) - For onboarding mode
     training_excluded = db.Column(db.Boolean, default=False)  # True = exclude from AI training (corrupted/incomplete data)
+    
+    # 🆕 Similarity matching fields (Dec 6, 2025) - For tight pattern matching
+    similarity_score = db.Column(db.Float)  # 0-100 composite similarity score
+    similarity_category_matches = db.Column(db.Integer)  # Number of categories matched (0-5)
+    entry_candlestick_pattern = db.Column(db.String(100))  # Candlestick pattern at entry
+    entry_chart_formation = db.Column(db.String(100))  # Chart formation at entry
+    entry_rsi_signal = db.Column(db.String(20))  # RSI signal at entry (overbought/oversold/neutral)
+    entry_position = db.Column(db.String(50))  # Position relative to support/resistance
+    entry_primary_signal = db.Column(db.String(50))  # Primary signal at entry (bullish/bearish/neutral)
     
     # Metadata
     last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
