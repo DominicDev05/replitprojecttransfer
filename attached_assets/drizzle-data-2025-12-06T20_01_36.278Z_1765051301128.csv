@@ -1,0 +1,6 @@
+"token_name","signal_type","ai_confidence","similarity_score","pattern_match_count","monitoring_active","signal_timestamp"
+"SafeMarsCoin","SELL",,,,"false","""2025-12-06T19:14:23.975Z"""
+"SafeMarsCoin","LEARNING","60",,"0","true","""2025-12-06T19:13:10.030Z"""
+"SafeMarsCoin","LEARNING","60",,"0","false","""2025-12-06T19:13:01.315Z"""
+"Poor","LEARNING","35",,"0","false","""2025-12-06T18:59:11.307Z"""
+"NVIDIA coin NVAI","LEARNING","40",,"0","false","""2025-12-06T18:25:03.355Z"""
