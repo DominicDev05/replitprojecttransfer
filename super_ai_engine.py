@@ -871,6 +871,7 @@ class SuperAIEngine:
                 chart_formation=str(pattern_analysis.get('chart_formation')) if pattern_analysis.get('chart_formation') else None,
                 formation_signal=str(primary_signal),
                 formation_confidence=to_native(pattern_analysis.get('formation_confidence'), 0.5),
+                primary_signal=str(primary_signal),  # 🔥 FIX Dec 6: Add primary_signal for AI learning
                 
                 # Technical indicators - all converted to native Python types
                 rsi=rsi_val,
