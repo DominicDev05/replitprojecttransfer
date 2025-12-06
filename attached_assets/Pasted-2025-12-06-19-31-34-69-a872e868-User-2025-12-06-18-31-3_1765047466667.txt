@@ -1,0 +1,76 @@
+2025-12-06 19:31:34.69
+a872e868
+User
+2025-12-06 18:31:34,695 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: 7yULhE7x PASSED all checks in 12.51s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2025-12-06 19:31:36.97
+a872e868
+User
+2025-12-06 18:31:36,978 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying pC3KHh4x... (📅 MATURE - 1.0h old)
+2025-12-06 19:31:47.99
+a872e868
+User
+2025-12-06 18:31:47,998 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: pC3KHh4x PASSED all checks in 11.02s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2025-12-06 19:35:11.59
+a872e868
+User
+2025-12-06 18:35:11,590 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: 7fojV66m PASSED all checks in 14.45s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2025-12-06 19:41:39.19
+a872e868
+User
+2025-12-06 18:41:39,196 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: 8NnTZLob PASSED all checks in 15.71s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2025-12-06 19:41:41.56
+a872e868
+User
+2025-12-06 18:41:41,561 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 7yULhE7x... (🆕 FRESH - 0.5h old)
+2025-12-06 19:41:52.31
+a872e868
+User
+2025-12-06 18:41:52,310 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 7yULhE7x REJECTED - wallet_cluster_detected (10.75s)
+2025-12-06 19:45:18.17
+a872e868
+User
+2025-12-06 18:45:18,170 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: 2bAkGKDU PASSED all checks in 14.45s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2025-12-06 19:45:19.99
+a872e868
+User
+2025-12-06 18:45:19,991 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 8NnTZLob... (📅 MATURE - 18.6h old)
+2025-12-06 19:45:21.66
+a872e868
+User
+2025-12-06 18:45:21,663 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 7yULhE7x... (🆕 FRESH - 0.5h old)
+2025-12-06 19:45:21.66
+a872e868
+User
+2025-12-06 18:45:21,663 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 7yULhE7x REJECTED - wallet_cluster_detected (0.00s)
+2025-12-06 19:45:34.14
+a872e868
+User
+2025-12-06 18:45:34,143 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 69sUgofm REJECTED - wallet_cluster_detected (11.33s)
+2025-12-06 19:48:53.55
+a872e868
+User
+2025-12-06 18:48:53,557 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: 7fojV66m PASSED all checks in 12.77s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2025-12-06 19:52:15.18
+a872e868
+User
+2025-12-06 18:52:15,181 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: 8NnTZLob PASSED all checks in 15.77s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2025-12-06 19:52:16.94
+a872e868
+User
+2025-12-06 18:52:16,943 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 7yULhE7x... (🆕 FRESH - 0.6h old)
+2025-12-06 19:52:28.50
+a872e868
+User
+2025-12-06 18:52:28,503 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 7yULhE7x REJECTED - wallet_cluster_detected (11.56s)
+2025-12-06 19:55:36.56
+a872e868
+User
+2025-12-06 18:55:36,560 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 7yULhE7x... (🆕 FRESH - 0.7h old)
+2025-12-06 19:55:36.56
+a872e868
+User
+2025-12-06 18:55:36,560 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 7yULhE7x REJECTED - wallet_cluster_detected (0.00s)
+2025-12-06 19:55:46.35
+a872e868
+User
+2025-12-06 18:55:46,355 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: B7Fvyk3Q REJECTED - wallet_cluster_detected (8.70s)
