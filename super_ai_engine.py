@@ -419,13 +419,13 @@ class SuperAIEngine:
                 # 🔥 FIX (Nov 22, 2025): Unified LEARNING format - removed duplicate formatter
                 ai_reasoning = f"Moderate AI confidence ({final_confidence:.1f}%) with limited historical data. Collecting performance data to improve AI accuracy and build pattern database."
                 logger.info(f"📚 [DATA COLLECTION] {token_data.get('name')}: {final_confidence:.1f}% confidence → LEARNING (limited data)")
-            elif ONBOARDING_AVAILABLE and is_onboarding_mode_active() and final_confidence >= 30:
-                # 🆕 ONBOARDING DATA COLLECTION (Dec 6, 2025): Lower threshold during onboarding
+            elif ONBOARDING_AVAILABLE and is_onboarding_mode_active() and final_confidence >= 20:
+                # 🔥 FIX Dec 6, 2025: Lowered from 30% to 20% for onboarding data collection
                 # Collect more data during onboarding phase to train the AI
                 signal_type = "LEARNING"
                 category = "ONBOARDING_DATA_COLLECTION"
-                ai_reasoning = f"Low AI confidence ({final_confidence:.1f}%) but collecting data during onboarding phase to build pattern database. Security checks still apply."
-                logger.info(f"📊 [ONBOARDING DATA COLLECTION] {token_data.get('name')}: {final_confidence:.1f}% confidence → LEARNING (onboarding mode)")
+                ai_reasoning = f"AI confidence ({final_confidence:.1f}%) meets 20% minimum for DATA_COLLECTION. Security checks still apply."
+                logger.info(f"📊 [ONBOARDING DATA COLLECTION] {token_data.get('name')}: {final_confidence:.1f}% confidence → LEARNING (onboarding mode, 20% threshold)")
             else:
                 signal_type = "REJECT"
                 category = "TOO_RISKY"

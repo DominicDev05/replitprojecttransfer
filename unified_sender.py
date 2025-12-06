@@ -2056,8 +2056,9 @@ class TelegramSignalService:
         
         # Different thresholds for different purposes
         if signal_category == 'DATA_COLLECTION' or signal_category == 'LEARNING_SIGNAL' or signal_type == 'LEARNING':
-            # LEARNING signals designed for 30-59% confidence range
-            min_confidence = 30
+            # 🔥 FIX Dec 6, 2025: Lowered from 30% to 20% for onboarding data collection
+            # LEARNING signals designed for 20-59% confidence range during onboarding
+            min_confidence = 20
             if ai_confidence < min_confidence:
                 logger.error(f"🚫 [CONFIDENCE_BLOCKED] {token_name}: {ai_confidence:.1f}% confidence below {min_confidence}% minimum for LEARNING signals")
                 return {
