@@ -1005,7 +1005,14 @@ class PumpFunSecurityGate:
     
     async def verify_token(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None, token_age_hours: float = 24.0) -> Tuple[bool, Dict[str, Any]]:
         """
-        Verify Pump.fun token against all 4 rug scenarios
+        Verify token security - with DEX-AWARE liquidity lock verification
+        
+        🔥 CRITICAL FIX (Dec 6, 2025): Detect DEX platform and only apply
+        Pump.fun lenient rules for ACTUAL Pump.fun tokens.
+        
+        - Pump.fun tokens: Locked liquidity guaranteed, allow UNKNOWN API responses
+        - Raydium/PumpSwap: BLOCK unless explicit LP lock proof exists
+        - Unknown DEX: BLOCK (fail closed)
         
         Args:
             token_address: Solana token address
@@ -1020,7 +1027,35 @@ class PumpFunSecurityGate:
         is_fresh_token = token_age_minutes < self.fresh_token_minutes
         mode_label = "🆕 FRESH" if is_fresh_token else "📅 MATURE"
         
+        # 🔥 CRITICAL: Detect actual DEX platform from DexScreener data
+        dex_id = None
+        if dexscreener_data:
+            dex_id = dexscreener_data.get('dex_id') or dexscreener_data.get('dexId')
+            if not dex_id and 'pairs' in dexscreener_data:
+                pairs = dexscreener_data.get('pairs', [])
+                if pairs:
+                    dex_id = pairs[0].get('dexId')
+        
+        # Normalize dex_id for comparison - handle all variants
+        dex_id_lower = (dex_id or '').lower()
+        
+        # 🔥 CRITICAL: Pump.fun is the ONLY DEX with locked liquidity guarantee
+        is_pumpfun = dex_id_lower == 'pumpfun'
+        
+        # All other DEXes require LP lock verification
+        # Include all variants: raydium-amm, raydium-clmm, pumpswap, etc.
+        raydium_variants = ['raydium', 'raydium-amm', 'raydium-clmm', 'pumpswap', 'orca', 'meteora', 'meteora-dynamic', 'meteora-dlmm', 'jupiter', 'jupiter-swap']
+        is_raydium = any(variant in dex_id_lower for variant in ['raydium', 'pumpswap', 'orca', 'meteora', 'jupiter']) or dex_id_lower in raydium_variants
+        
+        if is_pumpfun:
+            dex_label = "🎯 PUMP.FUN (locked LP)"
+        elif is_raydium:
+            dex_label = f"⚠️ {(dex_id or 'unknown').upper()} (LP NOT guaranteed locked)"
+        else:
+            dex_label = f"❓ UNKNOWN DEX ({dex_id or 'not detected'})"
+        
         logger.info(f"🛡️ SECURITY GATE: Verifying {token_address[:8]}... ({mode_label} - {token_age_hours:.1f}h old)")
+        logger.info(f"   📍 DEX Platform: {dex_label}")
         
         start_time = time.time()
         all_checks = []
@@ -1049,27 +1084,43 @@ class PumpFunSecurityGate:
         if holder_result.result == CheckResult.BLOCK:
             return await self._compile_rejection(token_address, all_checks, holder_result.reason, start_time)
         
-        # Decision logic: Pump.fun Optimized Security (Dec 6, 2025)
-        # 🔥 KEY INSIGHT: Pump.fun tokens have LOCKED LIQUIDITY by default
-        # Therefore, we ONLY block on explicit security risks:
-        # - Freeze authority NOT revoked → honeypot risk
-        # - Wallet cluster detected → coordinated dump risk
-        # - Honeypot detected → can't sell
+        # Decision logic: DEX-AWARE Security (Dec 6, 2025)
         # 
-        # GoPlus returning UNKNOWN is NOT a security risk for Pump.fun!
-        # If all explicit checks passed, the token is SAFE.
+        # 🔥 CRITICAL FIX: Only apply lenient rules for ACTUAL Pump.fun tokens!
+        # - Pump.fun: UNKNOWN is OK (locked liquidity guarantee)
+        # - Raydium/PumpSwap: UNKNOWN = BLOCK (LP NOT guaranteed locked)
+        # - Unknown DEX: UNKNOWN = BLOCK (fail closed)
         
         has_unknown = any(check[1].result == CheckResult.UNKNOWN for check in all_checks)
         has_explicit_block = any(check[1].result == CheckResult.BLOCK for check in all_checks)
         
         # If we got this far, no explicit BLOCKs (they would have returned early above)
-        # UNKNOWN results are OK for Pump.fun - liquidity is locked anyway!
         
         if has_unknown:
             unknown_checks = [check[0] for check in all_checks if check[1].result == CheckResult.UNKNOWN]
             passed_checks = [check[0] for check in all_checks if check[1].result == CheckResult.PASS]
             
-            # Log clearly but ALLOW - Pump.fun's locked liquidity protects us
+            # 🔥 CRITICAL: Non-Pump.fun tokens with UNKNOWN results are BLOCKED
+            if not is_pumpfun:
+                logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - Non-Pump.fun token with incomplete security verification")
+                logger.error(f"   📍 DEX: {dex_id or 'unknown'} (LP NOT guaranteed locked)")
+                logger.error(f"   ❌ Unknown checks: {', '.join(unknown_checks)}")
+                logger.error(f"   🔒 REASON: Raydium/PumpSwap tokens require FULL security verification (no locked LP guarantee)")
+                
+                duration = time.time() - start_time
+                return (False, {
+                    'token_address': token_address,
+                    'is_safe': False,
+                    'rejection_reason': f'NON_PUMPFUN_INCOMPLETE_SECURITY: DEX={dex_id or "unknown"}, Unknown checks: {", ".join(unknown_checks)}',
+                    'dex_platform': dex_id or 'unknown',
+                    'verification_time': duration,
+                    'unknown_checks': unknown_checks,
+                    'passed_checks': passed_checks,
+                    'risk_explanation': 'Raydium/PumpSwap tokens do NOT have locked liquidity. Incomplete security verification means potential rug pull risk.',
+                    'blocked_by': 'DEX_AWARE_SECURITY_GATE'
+                })
+            
+            # Pump.fun tokens: UNKNOWN is OK (locked liquidity protects us)
             logger.info(f"✅ PUMP.FUN PASS (PARTIAL): {token_address[:8]} - UNKNOWN APIs allowed")
             logger.info(f"   ✅ Passed checks: {', '.join(passed_checks) if passed_checks else 'none'}")
             logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (non-blocking for Pump.fun)")
@@ -1078,6 +1129,61 @@ class PumpFunSecurityGate:
             # IMPORTANT: If cluster check is UNKNOWN, log extra warning (but still allow)
             if 'holders' in unknown_checks:
                 logger.warning(f"   ⚠️ Cluster check was UNKNOWN - holder data unavailable (Pump.fun protection still active)")
+        
+        # 🔥 CRITICAL CHECK: Non-Pump.fun tokens MUST have explicit LP lock proof
+        # This is the PRIMARY defense against rug pulls on Raydium/PumpSwap
+        if not is_pumpfun:
+            # For non-Pump.fun tokens, we need explicit LP lock proof
+            # Check ALL possible LP lock indicators from DexScreener
+            lp_locked = False
+            lp_lock_source = "none"
+            
+            if dexscreener_data:
+                # Check multiple LP lock indicators
+                if dexscreener_data.get('is_liquidity_locked'):
+                    lp_locked = True
+                    lp_lock_source = "dexscreener.is_liquidity_locked"
+                
+                if not lp_locked and 'pairs' in dexscreener_data:
+                    pairs = dexscreener_data.get('pairs', [])
+                    if pairs:
+                        pair = pairs[0]
+                        # Check liquidity.locked flag
+                        if pair.get('liquidity', {}).get('locked'):
+                            lp_locked = True
+                            lp_lock_source = "pair.liquidity.locked"
+                        # Check info.locked field (some tokens use this)
+                        if not lp_locked and pair.get('info', {}).get('locked'):
+                            lp_locked = True
+                            lp_lock_source = "pair.info.locked"
+                        # Check for LP burn (burned LP = effectively locked)
+                        if not lp_locked:
+                            lp_burn_pct = pair.get('info', {}).get('lpBurnedPercent', 0)
+                            if lp_burn_pct >= 95:  # 95%+ burned = safe
+                                lp_locked = True
+                                lp_lock_source = f"LP burned {lp_burn_pct:.1f}%"
+            
+            if not lp_locked:
+                logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - Non-Pump.fun token without LP lock verification")
+                logger.error(f"   📍 DEX: {dex_id or 'unknown'} - LP lock NOT confirmed")
+                logger.error(f"   🔒 REASON: Raydium/PumpSwap tokens can rug at any time without locked LP")
+                logger.error(f"   ❌ Checked indicators: is_liquidity_locked, liquidity.locked, info.locked, lpBurnedPercent")
+                logger.error(f"   ⚠️ ACTION: This token was correctly BLOCKED to prevent potential rug pull")
+                
+                duration = time.time() - start_time
+                return (False, {
+                    'token_address': token_address,
+                    'is_safe': False,
+                    'rejection_reason': f'NON_PUMPFUN_UNLOCKED_LP: DEX={dex_id or "unknown"}, LP lock NOT verified',
+                    'dex_platform': dex_id or 'unknown',
+                    'verification_time': duration,
+                    'lp_locked': False,
+                    'lp_lock_source': lp_lock_source,
+                    'risk_explanation': 'Raydium/PumpSwap tokens without verified LP lock can be rugged at any time. The dev can pull liquidity and dump.',
+                    'blocked_by': 'LP_LOCK_VERIFICATION'
+                })
+            else:
+                logger.info(f"✅ LP LOCK VERIFIED: {token_address[:8]} - {lp_lock_source}")
         
         # ✅ ALL CHECKS PASSED
         duration = time.time() - start_time
