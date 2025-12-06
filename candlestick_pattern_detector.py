@@ -423,8 +423,20 @@ class CandlestickPatternDetector:
         first_half_change = ((mid_price - first_price) / first_price) * 100 if first_price > 0 else 0
         second_half_change = ((last_price - mid_price) / mid_price) * 100 if mid_price > 0 else 0
         
+        # 🔥 FIX (Dec 6, 2025): Adjusted thresholds for Pump.fun volatility
+        # Pump.fun tokens are HIGHLY volatile - 30-50% swings are NORMAL
+        # Old thresholds were designed for stable assets and penalized normal pullbacks
+        
         # Detect trend patterns based on price movement
-        if total_change_pct > 50:
+        if total_change_pct > 100:
+            # Explosive pump - very bullish
+            return {
+                'pattern': 'explosive_pump',
+                'signal': 'bullish',
+                'confidence': min(0.8, 0.6 + total_change_pct / 500),
+                'description': f'Explosive pump: +{total_change_pct:.1f}% price increase'
+            }
+        elif total_change_pct > 50:
             # Strong uptrend
             return {
                 'pattern': 'strong_uptrend',
@@ -440,21 +452,37 @@ class CandlestickPatternDetector:
                 'confidence': 0.6,
                 'description': f'Uptrend: +{total_change_pct:.1f}% price increase'
             }
+        elif total_change_pct < -75:
+            # Catastrophic dump (likely rug) - strong bearish
+            return {
+                'pattern': 'catastrophic_dump',
+                'signal': 'bearish',
+                'confidence': 0.8,
+                'description': f'Catastrophic dump: {total_change_pct:.1f}% - likely rug pull'
+            }
         elif total_change_pct < -50:
-            # Strong downtrend
+            # Strong downtrend - but only moderate penalty for Pump.fun
             return {
                 'pattern': 'strong_downtrend',
                 'signal': 'bearish',
-                'confidence': min(0.7, 0.5 + abs(total_change_pct) / 200),
+                'confidence': 0.6,  # Reduced from 0.7
                 'description': f'Strong downtrend: {total_change_pct:.1f}% price decrease'
             }
-        elif total_change_pct < -20:
-            # Moderate downtrend
+        elif total_change_pct < -30:
+            # Moderate downtrend - NEUTRAL for Pump.fun (normal volatility)
             return {
-                'pattern': 'downtrend',
-                'signal': 'bearish',
-                'confidence': 0.6,
-                'description': f'Downtrend: {total_change_pct:.1f}% price decrease'
+                'pattern': 'pullback',
+                'signal': 'neutral',  # Changed from bearish to neutral
+                'confidence': 0.5,
+                'description': f'Normal pullback: {total_change_pct:.1f}% - typical Pump.fun volatility'
+            }
+        elif total_change_pct < -10:
+            # Minor pullback - also neutral
+            return {
+                'pattern': 'minor_pullback',
+                'signal': 'neutral',
+                'confidence': 0.4,
+                'description': f'Minor pullback: {total_change_pct:.1f}%'
             }
         elif first_half_change > 10 and second_half_change < -10:
             # V-top reversal (pumped then dumped)
