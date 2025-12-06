@@ -532,24 +532,9 @@ async def main():
 
                         logger.info(f"📊 Chart data for 80/20 system: {trend_direction} trend (score: {trend_score}), {lifecycle_stage} stage, bullish: {is_bullish_trend}")
 
-                        # NEW: Hard rejection filters BEFORE any processing (quality over quantity)
-                        # LEGACY DYNAMIC FILTER DISABLED: dynamic_filter_adjustment deleted as part of cleanup
-                        # Static liquidity requirement
-                        liquidity_threshold = 20000  # Static threshold (was dynamic)
-
-                        if token_data.get("liquidity", 0) < liquidity_threshold:
-                            rejection_reason = f"liquidity ${token_data.get('liquidity', 0):,.0f} < ${liquidity_threshold:,.0f} minimum"
-                            logger.info(f"❌ HARD FILTER: {token_name} rejected - {rejection_reason}")
-                            rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
-                            # Record retry for liquidity rejection
-                            if retry_system is not None:
-                                try:
-                                    retry_system.record_rejection(token_data, rejection_reason)
-                                except Exception as e:
-                                    logger.warning(f"⚠️ Retry system record_rejection failed: {e}")
-                            processed_tokens.add(token_address)
-                            continue
-
+                        # 🔥 REMOVED (Dec 6, 2025): Redundant liquidity $20k minimum filter
+                        # Security gate already validates liquidity - this was blocking good tokens
+                        
                         # Check market cap range
                         if token_data.get("market_cap", 0) > 5000000:
                             rejection_reason = f"market cap ${token_data.get('market_cap', 0):,.0f} > $5M (too late stage)"
@@ -597,16 +582,11 @@ async def main():
                             processed_tokens.add(token_address)
                             continue
 
-                        # Filter 2: Liquidity depth validation (ensure real backing)
+                        # 🔥 REMOVED (Dec 6, 2025): Redundant liquidity/MC ratio 15% filter
+                        # Security gate already validates liquidity - this was blocking good Pump.fun tokens
+                        
+                        # Calculate ratios for logging
                         liquidity_mc_ratio = liquidity / market_cap if market_cap > 0 else 0
-                        if liquidity_mc_ratio < 0.15:  # Less than 15% liquidity backing
-                            rejection_reason = f"insufficient liquidity backing {liquidity_mc_ratio:.1%} (${liquidity:,.0f}/${market_cap:,.0f})"
-                            logger.warning(f"❌ LIQUIDITY FILTER: {token_name} rejected - {rejection_reason}")
-                            rejection_tracker.log_rejection(token_data, "HARD_FILTER", rejection_reason)
-                            processed_tokens.add(token_address)
-                            continue
-
-                        # Calculate volume/market cap ratio for logging
                         vol_mc_ratio = volume_24h / market_cap if market_cap > 0 else 0
 
                         # Volume filters passed - log success
