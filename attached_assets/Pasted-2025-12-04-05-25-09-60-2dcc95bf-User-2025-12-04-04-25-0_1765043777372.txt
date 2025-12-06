@@ -1,0 +1,64 @@
+2025-12-04 05:25:09.60
+2dcc95bf
+User
+2025-12-04 04:25:09,607 - ai_exit_decision_engine - INFO - 🪙 MEMECOIN VOLATILITY BOOST: +0.50 (ROI: -7.3%, ATH dip: 7.3% - normal dip with bullish structure)
+2025-12-04 05:31:15.42
+2dcc95bf
+User
+2025-12-04 04:31:15,426 - ai_exit_decision_engine - INFO - 🪙 MEMECOIN VOLATILITY BOOST: +0.50 (ROI: -14.2%, ATH dip: 14.2% - normal dip with bullish structure)
+2025-12-04 05:32:19.52
+2dcc95bf
+User
+2025-12-04 04:32:19,520 - ai_exit_decision_engine - INFO - 🪙 MEMECOIN VOLATILITY BOOST: +0.50 (ROI: -7.3%, ATH dip: 7.3% - normal dip with bullish structure)
+2025-12-04 11:37:09.37
+2dcc95bf
+User
+2025-12-04 10:37:09,372 - ai_exit_decision_engine - INFO - 🪙 MEMECOIN VOLATILITY BOOST: +0.50 (ROI: -8.2%, ATH dip: 8.2% - normal dip with bullish structure)
+2025-12-04 20:49:49.38
+ac5e81ae
+User
+2025-12-04 19:49:49,383 - ai_exit_decision_engine - INFO - 🛡️ EARLY TRADE HOLD BOOST: Clamping hold score -0.22 → 0.50 (time=4m < 15.0m, ROI=-7.0% > -10.0%)
+2025-12-04 20:54:56.12
+ac5e81ae
+User
+2025-12-04 19:54:56,122 - ai_exit_decision_engine - INFO - 🛡️ EARLY TRADE HOLD BOOST: Clamping hold score 0.48 → 0.50 (time=9m < 15.0m, ROI=21.6% > -10.0%)
+2025-12-05 00:39:56.52
+3371a468
+User
+2025-12-04 23:39:56,522 - ai_exit_decision_engine - INFO - 🛡️ EARLY TRADE HOLD BOOST: Clamping hold score 0.27 → 0.50 (time=1m < 15.0m, ROI=-1.5% > -10.0%)
+2025-12-05 00:44:21.35
+3371a468
+User
+2025-12-04 23:44:21,358 - ai_exit_decision_engine - INFO - 🛡️ EARLY TRADE HOLD BOOST: Clamping hold score 0.26 → 0.50 (time=6m < 15.0m, ROI=-2.8% > -10.0%)
+2025-12-05 03:37:47.73
+e09cacf2
+User
+2025-12-05 02:37:47,738 - ai_exit_decision_engine - INFO - 🪙 MEMECOIN VOLATILITY BOOST: +0.50 (ROI: -5.6%, ATH dip: 5.6% - normal dip with bullish structure)
+2025-12-05 03:47:56.94
+e09cacf2
+User
+2025-12-05 02:47:56,948 - ai_exit_decision_engine - INFO - 🛡️ EARLY TRADE HOLD BOOST: Clamping hold score 0.30 → 0.50 (time=10m < 15.0m, ROI=7.5% > -10.0%)
+2025-12-05 03:49:07.01
+e09cacf2
+User
+2025-12-05 02:49:07,017 - ai_exit_decision_engine - INFO - 🛡️ EARLY TRADE HOLD BOOST: Clamping hold score 0.22 → 0.50 (time=11m < 15.0m, ROI=7.0% > -10.0%)
+2025-12-05 03:50:22.80
+e09cacf2
+User
+2025-12-05 02:50:22,806 - ai_exit_decision_engine - INFO - 🛡️ EARLY TRADE HOLD BOOST: Clamping hold score 0.21 → 0.50 (time=13m < 15.0m, ROI=5.4% > -10.0%)
+2025-12-05 03:51:28.03
+e09cacf2
+User
+2025-12-05 02:51:28,039 - ai_exit_decision_engine - INFO - 🛡️ EARLY TRADE HOLD BOOST: Clamping hold score 0.42 → 0.50 (time=14m < 15.0m, ROI=11.6% > -10.0%)
+2025-12-05 03:52:32.10
+e09cacf2
+User
+2025-12-05 02:52:32,104 - ai_exit_decision_engine - INFO - 🛡️ EARLY TRADE HOLD BOOST: Clamping hold score 0.43 → 0.50 (time=15m < 15.0m, ROI=12.5% > -10.0%)
+2025-12-05 08:01:53.69
+e09cacf2
+User
+2025-12-05 07:01:53,695 - ai_exit_decision_engine - INFO - 🛡️ EARLY TRADE HOLD BOOST: Clamping hold score 0.23 → 0.50 (time=10m < 15.0m, ROI=4.8% > -10.0%)
+2025-12-05 08:03:17.44
+e09cacf2
+User
+2025-12-05 07:03:17,441 - ai_exit_decision_engine - INFO - 🛡️ EARLY TRADE HOLD BOOST: Clamping hold score 0.26 → 0.50 (time=11m < 15.0m, ROI=1.9% > -10.0%)

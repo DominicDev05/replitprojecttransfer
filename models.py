@@ -426,6 +426,12 @@ class SignalHistory(db.Model):
     is_profitable = db.Column(db.Boolean)  # True if signal resulted in profit
     confidence_score = db.Column(db.Float)  # Overall confidence score (0-100)
     
+    # 🆕 Similarity matching fields (Dec 6, 2025) - For tight pattern matching
+    similarity_score = db.Column(db.Float)  # 0-100 composite similarity score
+    similarity_category_matches = db.Column(db.Integer)  # Number of categories matched (0-5)
+    pattern_match_count = db.Column(db.Integer)  # Number of truly similar historical patterns
+    historical_win_rate = db.Column(db.Float)  # Win rate of similar patterns (0-1)
+    
     # Monitoring state
     monitoring_active = db.Column(db.Boolean, default=True)  # False after SELL or 3rd TP
     tp_count = db.Column(db.Integer, default=0)  # Running count of TP signals

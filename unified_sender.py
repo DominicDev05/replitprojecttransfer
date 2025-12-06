@@ -188,6 +188,18 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                         logger.error(f"   Token data sample: {str(token_data)[:500]}...")
                         raise ValueError(f"Cannot persist signal with zero price ({price_at_signal}) or market_cap ({market_cap_at_signal})")
                 
+                # 🆕 Dec 6, 2025: Extract similarity matching data from super_ai_result
+                pattern_match_count = None
+                historical_win_rate = None
+                similarity_score = None
+                similarity_category_matches = None
+                if super_ai_result:
+                    pattern_match_count = super_ai_result.get('pattern_match_count')
+                    historical_win_rate = super_ai_result.get('historical_win_rate')
+                    # Get from avg_similarity_score if available
+                    similarity_score = super_ai_result.get('avg_similarity_score') or super_ai_result.get('similarity_score')
+                    similarity_category_matches = super_ai_result.get('similarity_category_matches')
+                
                 signal_record = SignalHistory(
                     token_address=token_address,
                     token_name=token_name,
@@ -207,7 +219,12 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                     exhaustion_score=token_data.get('exhaustion_score'),
                     exhaustion_level=token_data.get('exhaustion_level'),
                     # 🆕 Nov 29, 2025: Confidence score for performance evaluation
-                    confidence_score=ai_confidence
+                    confidence_score=ai_confidence,
+                    # 🆕 Dec 6, 2025: Similarity matching data for AI learning
+                    pattern_match_count=pattern_match_count,
+                    historical_win_rate=historical_win_rate,
+                    similarity_score=similarity_score,
+                    similarity_category_matches=similarity_category_matches
                 )
                 db.session.add(signal_record)
                 db.session.flush()  # Get signal_id before commit

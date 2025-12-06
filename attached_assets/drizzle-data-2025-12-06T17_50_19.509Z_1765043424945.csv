@@ -1,0 +1,3 @@
+"column_name","data_type"
+"similarity_category_matches","integer"
+"similarity_score","double precision"

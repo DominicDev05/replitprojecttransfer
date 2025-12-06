@@ -553,6 +553,10 @@ class SimilarityScorer:
         similar_tokens = []
         all_scores = []
         
+        # Log entry into similarity scoring
+        token_name = new_token.get('name', 'Unknown')
+        logger.info(f"🔍 [SimilarityScorer] Starting analysis for {token_name} against {len(historical_tokens)} historical tokens")
+        
         for hist_token in historical_tokens:
             result = self.calculate_similarity(new_token, hist_token)
             all_scores.append(result.total_score)
@@ -590,11 +594,30 @@ class SimilarityScorer:
             routing_reason = f'Strong win rate ({win_rate:.1%}) from {match_count} similar tokens'
             apply_penalty = False  # Actually apply boost
         
+        avg_score = sum(all_scores) / len(all_scores) if all_scores else 0
+        
+        # Log comprehensive results
+        logger.info(f"📊 [SimilarityScorer] Results for {token_name}:")
+        logger.info(f"   Similar tokens found: {match_count}/{len(historical_tokens)}")
+        logger.info(f"   Average similarity score: {avg_score:.1f}/100")
+        logger.info(f"   Win rate: {win_rate:.1%}")
+        logger.info(f"   Signal routing: {signal_routing}")
+        logger.info(f"   Reason: {routing_reason}")
+        
+        # Log top 3 matches for debugging
+        if similar_tokens:
+            logger.info(f"   Top similar matches:")
+            for i, match in enumerate(similar_tokens[:3], 1):
+                t = match['token']
+                s = match['similarity']
+                roi = t.get('total_roi_pct', t.get('final_roi', 0)) or 0
+                logger.info(f"     #{i}: {t.get('token_name', 'Unknown')} | Score: {s.total_score:.0f} | Categories: {s.category_matches}/5 | ROI: {roi:+.1f}%")
+        
         return {
             'similar_count': match_count,
             'total_compared': len(historical_tokens),
             'win_rate': win_rate,
-            'avg_score': sum(all_scores) / len(all_scores) if all_scores else 0,
+            'avg_score': avg_score,
             'signal_routing': signal_routing,
             'routing_reason': routing_reason,
             'apply_penalty': apply_penalty,

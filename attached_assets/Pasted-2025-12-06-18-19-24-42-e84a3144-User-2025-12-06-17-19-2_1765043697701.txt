@@ -1,0 +1,80 @@
+2025-12-06 18:19:24.42
+e84a3144
+User
+2025-12-06 17:19:24,421 - super_ai - INFO - 📊 [PATTERN MATCH] Only 0 similar tokens - LEARNING mode (no penalty)
+2025-12-06 18:19:39.05
+e84a3144
+User
+2025-12-06 17:19:39,058 - super_ai - INFO - 📚 [THRESHOLD CHECK] Confidence 40.0% → LEARNING Signal (Insufficient Data Override)
+2025-12-06 18:19:39.05
+e84a3144
+User
+2025-12-06 17:19:39,058 - super_ai - INFO - 📊 [INSUFFICIENT DATA BYPASS] Sydney's Sweenies: Only 0 pattern matches → Force LEARNING for data collection
+2025-12-06 18:19:39.05
+e84a3144
+User
+2025-12-06 17:19:39,058 - __main__ - INFO - 🤖 SUPER AI DECISION: Sydney's Sweenies → LEARNING (40.0%)
+2025-12-06 18:19:39.05
+e84a3144
+User
+2025-12-06 17:19:39,059 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: Sydney's Sweenies, Type: LEARNING, Session: N/A...
+2025-12-06 18:19:39.72
+e84a3144
+User
+2025-12-06 17:19:39,727 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] Sydney's Sweenies (LEARNING) - Record ID: 531
+2025-12-06 18:19:40.65
+e84a3144
+User
+2025-12-06 17:19:40,653 - __main__ - INFO - 📚 LEARNING SIGNAL: Sydney's Sweenies - Approved for data collection
+2025-12-06 18:19:40.71
+e84a3144
+User
+2025-12-06 17:19:40,719 - ai_rejection_logger - INFO - 🚫 AI REJECT: Sydney's Sweenies (3NSt8eCW...), because Signal: LEARNING, Level: SAFE, Score: 35/100, Avoided: False, Reason: Exhaustion Score 35/100: Parab
+2025-12-06 18:19:41.08
+e84a3144
+User
+2025-12-06 17:19:41,086 - __main__ - INFO - 🎯 LEARNING SIGNAL: Sydney's Sweenies | LEARNING Mode | Confidence: 40.0%
+2025-12-06 18:19:41.08
+e84a3144
+User
+2025-12-06 17:19:41,086 - __main__ - INFO - 🎯 SIGNAL APPROVED: Sydney's Sweenies | LEARNING | Confidence: 40.0%
+2025-12-06 18:19:41.27
+e84a3144
+User
+2025-12-06 17:19:41,278 - outcome_tracker - INFO - 🎯 Registered signal for tracking: Sydney's Sweenies (LEARNING, conviction 4)
+2025-12-06 18:19:41.52
+e84a3144
+User
+2025-12-06 17:19:41,525 - unified_sender - INFO - >>> TELEGRAM SEND PATH: [send_buy_signal] signal_type=LEARNING, token=Sydney's Sweenies
+2025-12-06 18:19:41.52
+e84a3144
+User
+2025-12-06 17:19:41,526 - unified_sender - INFO - 📚 [LEARNING BYPASS] Skipping consensus check for Sydney's Sweenies - data collection signal
+2025-12-06 18:19:41.83
+e84a3144
+User
+2025-12-06 17:19:41,838 - unified_sender - INFO - ✅ [LEARNING_APPROVED] Sydney's Sweenies: 40.0% confidence passes 30% threshold for data collection
+2025-12-06 18:19:41.83
+e84a3144
+User
+2025-12-06 17:19:41,838 - unified_sender - INFO - 💾 [LEARNING] Saved position context for monitoring/learning
+2025-12-06 18:19:58.88
+e84a3144
+User
+2025-12-06 17:19:58,883 - super_ai - INFO - 📊 [PATTERN MATCH] Only 0 similar tokens - LEARNING mode (no penalty)
+2025-12-06 18:19:59.36
+e84a3144
+User
+2025-12-06 17:19:59,364 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: Sydney Sweenies, Type: LEARNING, Session: N/A...
+2025-12-06 18:48:03.31
+e84a3144
+User
+2025-12-06 17:48:03,315 - super_ai - INFO - 📊 [PATTERN MATCH] Only 0 similar tokens - LEARNING mode (no penalty)
+2025-12-06 18:48:03.79
+e84a3144
+User
+2025-12-06 17:48:03,792 - super_ai - INFO - 📊 [INSUFFICIENT DATA BYPASS] Fastest Things On Earth: Only 0 pattern matches → Force LEARNING for data collection
+2025-12-06 18:48:03.79
+e84a3144
+User
+2025-12-06 17:48:03,793 - super_ai - INFO - 📚 [THRESHOLD CHECK] Confidence 28.0% → LEARNING Signal (Insufficient Data Override)
