@@ -697,6 +697,11 @@ async def main():
                             # Track security pass for hourly metrics
                             berlin_scheduler.log_security_passed()
                             
+                            # 🆕 Dec 6, 2025: Track social as passed IMMEDIATELY after security
+                            # Social is a BONUS system, not a gate - all tokens that pass security also "pass" social
+                            # This ensures funnel metrics accurately reflect the non-blocking social stage
+                            berlin_scheduler.log_social_passed()
+                            
                             # 🛡️ DISCOVERY PIPELINE DEDUPLICATION (MOVED AFTER SECURITY)
                             # CRITICAL: Now runs AFTER security verification, ensuring ALL tokens get security checked
                             # Prevents duplicate monitoring sessions while guaranteeing security validation
@@ -800,9 +805,9 @@ async def main():
                         else:
                             logger.info(f"📊 No social data for {token_name} - proceeding to AI with baseline confidence")
                         
-                        # Track social assessment for metrics (always passes now)
+                        # Track social assessment for metrics
                         rejection_tracker.log_success(token_data, "SOCIAL_ASSESSMENT")
-                        berlin_scheduler.log_social_passed()
+                        # Note: log_social_passed() already called after security pass (social is a bonus, not gate)
 
                         # Map social data for AI scoring (includes social_available and social_boost)
                         token_data.update({
