@@ -382,6 +382,7 @@ class SuperAIEngine:
                     'pattern_match_count': pattern_result['matched_count'],
                     'historical_win_rate': pattern_result.get('win_rate', 0),
                     'avg_similarity_score': pattern_result.get('avg_similarity_score', 0),
+                    'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0)),  # 🔥 NEW
                     'ai_engine_version': 'super_ai_v1.0',
                     'chart_pattern_analysis': chart_patterns
                 }
@@ -445,6 +446,7 @@ class SuperAIEngine:
                 'pattern_match_count': pattern_result['matched_count'],
                 'historical_win_rate': pattern_result.get('win_rate', 0),
                 'avg_similarity_score': pattern_result.get('avg_similarity_score', 0),
+                'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0)),  # 🔥 NEW
                 'ai_engine_version': 'super_ai_v1.0',
                 'chart_pattern_analysis': chart_patterns  # For database persistence
             }
@@ -560,6 +562,7 @@ class SuperAIEngine:
             'winners': int(result['win_rate'] * result['similar_count']),
             'losers': result['similar_count'] - int(result['win_rate'] * result['similar_count']),
             'avg_similarity_score': result['avg_score'],
+            'avg_category_matches': result.get('avg_category_matches', 0),  # 🔥 NEW: For database
             'signal_routing': result['signal_routing'],
             'routing_reason': result['routing_reason'],
             'learning_mode': learning_mode,

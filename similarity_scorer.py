@@ -596,6 +596,12 @@ class SimilarityScorer:
         
         avg_score = sum(all_scores) / len(all_scores) if all_scores else 0
         
+        # Calculate average category matches from similar tokens
+        avg_category_matches = 0
+        if similar_tokens:
+            total_categories = sum(m['similarity'].category_matches for m in similar_tokens)
+            avg_category_matches = total_categories / len(similar_tokens)
+        
         # Log comprehensive results
         logger.info(f"📊 [SimilarityScorer] Results for {token_name}:")
         logger.info(f"   Similar tokens found: {match_count}/{len(historical_tokens)}")
@@ -618,6 +624,7 @@ class SimilarityScorer:
             'total_compared': len(historical_tokens),
             'win_rate': win_rate,
             'avg_score': avg_score,
+            'avg_category_matches': avg_category_matches,  # 🔥 NEW: For database persistence
             'signal_routing': signal_routing,
             'routing_reason': routing_reason,
             'apply_penalty': apply_penalty,
