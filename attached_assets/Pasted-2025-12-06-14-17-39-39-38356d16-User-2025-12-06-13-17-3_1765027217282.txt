@@ -1,0 +1,36 @@
+2025-12-06 14:17:39.39
+38356d16
+User
+2025-12-06 13:17:39,390 - pumpfun_security_gate - ERROR - 🚨 WALLET CLUSTER DETECTED: NjZSQBMf - 12 wallets from same source control 49.9%
+2025-12-06 14:17:39.39
+38356d16
+User
+2025-12-06 13:17:39,391 - pumpfun_security_gate - ERROR - 🚨 Source wallet: 33KJmT83iPmF9ijxqmg97mdMjNTFHgaDQRrVcnP1VxVo
+2025-12-06 14:17:39.39
+38356d16
+User
+2025-12-06 13:17:39,391 - pumpfun_security_gate - ERROR - 🚨 Clustered wallets: ['8RKgMQHpnNrqEA8uSaW5EeCYzQEXWaLzeTgAKrm8LnJ4', 'BSa2i5C87VrT8yvwQhC24EZiYBSFvHv95oYfK3WY9SYv', '8CiFNsCTwU9GgRXzdpQwEr2tRjpryNinx1RjCcvAbVpx', '6mUpHUHZHH7twd9eFdLpzq6UkQsLMHtY9BrogDZGjaAs', '2jn9w3UMKsMqhk6uzg26fZjybZBz4wX6LSR2bxko41bq', '2STMc3fhBLwqWXuPU5LF9i8id9745STMFSq5yKXivg1N', 'CDFLCj2HFkXb627HQixftmrw1R2B3JRikpU4wtnJpQoy', 'gHYAHrjYW7Kej8tMwVsNWNRuK5gninFCKNkkoJaytLB', 'HWvoUbUj4mS6eBQTfWi6d74nGqPngXSr3utoNuznVy5Y', '9tWcFZ2GcDhCkibuh4L5WDzy5SZZ2Jr1Ujd1yAZobo7L', 'Fh6Qx5jzqQeJDYXhURT7NBQsAAALDGPuYNwHeHVAoc3B', 'ASqkSkhoVDLjRFVXJ3xjZkrEkfTsZre5qUNCEEYQ3ZSe']
+2025-12-06 14:17:39.39
+38356d16
+User
+2025-12-06 13:17:39,390 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 12 wallets from source 33KJmT83... holding 49.9%
+2025-12-06 14:17:39.63
+38356d16
+User
+2025-12-06 13:17:39,632 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: NjZSQBMf - wallet_cluster_detected
+2025-12-06 14:17:39.63
+38356d16
+User
+2025-12-06 13:17:39,633 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: NjZSQBMf REJECTED - wallet_cluster_detected (10.56s)
+2025-12-06 14:17:40.11
+38356d16
+User
+2025-12-06 13:17:40,117 - __main__ - WARNING - 🔍 Blocking check: holders
+2025-12-06 14:17:40.11
+38356d16
+User
+2025-12-06 13:17:40,117 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for The World Needs Free Speech: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=12, cluster_percentage=0.49891155559595823, source_wallet=33KJmT83iPmF9ijxqmg97mdMjNTFHgaDQRrVcnP1VxVo)
+2025-12-06 14:17:40.11
+38356d16
+User
+2025-12-06 13:17:40,117 - __main__ - WARNING - 📋 Details: {'cluster_size': 12, 'cluster_percentage': 0.49891155559595823, 'source_wallet': '33KJmT83iPmF9ijxqmg97mdMjNTFHgaDQRrVcnP1VxVo', 'clustered_wallets': ['8RKgMQHpnNrqEA8uSaW5EeCYzQEXWaLzeTgAKrm8LnJ4', 'BSa2i5C87VrT8yvwQhC24EZiYBSFvHv95oYfK3WY9SYv', '8CiFNsCTwU9GgRXzdpQwEr2tRjpryNinx1RjCcvAbVpx', '6mUpHUHZHH7twd9eFdLpzq6UkQsLMHtY9BrogDZGjaAs', '2jn9w3UMKsMqhk6uzg26fZjybZBz4wX6LSR2bxko41bq', '2STMc3fhBLwqWXuPU5LF9i8id9745STMFSq5yKXivg1N', 'CDFLCj2HFkXb627HQixftmrw1R2B3JRikpU4wtnJpQoy', 'gHYAHrjYW7Kej8tMwVsNWNRuK5gninFCKNkkoJaytLB', 'HWvoUbUj4mS6eBQTfWi6d74nGqPngXSr3utoNuznVy5Y', '9tWcFZ2GcDhCkibuh4L5WDzy5SZZ2Jr1Ujd1yAZobo7L', 'Fh6Qx5jzqQeJDYXhURT7NBQsAAALDGPuYNwHeHVAoc3B', 'ASqkSkhoVDLjRFVXJ3xjZkrEkfTsZre5qUNCEEYQ3ZSe'], 'risk': 'Multiple wallets controlled by same entity - likely coordinated dump'}

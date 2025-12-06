@@ -1,0 +1,80 @@
+2025-12-06 14:04:20.14
+38356d16
+User
+"usd": 33059.95,
+2025-12-06 14:04:20.14
+38356d16
+User
+2025-12-06 13:04:20,148 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $32,831 → $33,060 for EU Chain (using accurate on-chain data (was $32,831))
+2025-12-06 14:04:20.14
+38356d16
+User
+2025-12-06 13:04:20,148 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for EU Chain: MC=$108,353, Liquidity=$33,060 (Ratio: 3.3x)
+2025-12-06 14:04:20.14
+38356d16
+User
+2025-12-06 13:04:20,147 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 73dhRjSB...
+2025-12-06 14:04:20.14
+38356d16
+User
+}
+2025-12-06 14:04:20.14
+38356d16
+User
+"websites": [],
+2025-12-06 14:04:20.14
+38356d16
+User
+}
+2025-12-06 14:04:20.14
+38356d16
+User
+"socials": [
+2025-12-06 14:04:20.14
+38356d16
+User
+"quote": 124.2568
+2025-12-06 14:04:20.14
+38356d16
+User
+{
+2025-12-06 14:04:20.14
+38356d16
+User
+"type": "twitter"
+2025-12-06 14:04:27.95
+38356d16
+User
+2025-12-06 13:04:27,953 - pumpfun_security_gate - ERROR - 🚨 WALLET CLUSTER DETECTED: 73dhRjSB - 7 wallets from same source control 26.9%
+2025-12-06 14:04:27.95
+38356d16
+User
+2025-12-06 13:04:27,953 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 7 wallets from source GDHMS4Lg... holding 26.9%
+2025-12-06 14:04:27.95
+38356d16
+User
+2025-12-06 13:04:27,953 - pumpfun_security_gate - ERROR - 🚨 Source wallet: GDHMS4LgbFMXFFM3mtUoR3gQqqMic4D5f7F93oHkFSPV
+2025-12-06 14:04:27.95
+38356d16
+User
+2025-12-06 13:04:27,953 - pumpfun_security_gate - ERROR - 🚨 Clustered wallets: ['6qLTMKJgbSNwAswYmWndG6mXHakSVmHRWuqGRYCMfftY', 'AdVQcC21fgShauo3t68eF3e5akrPWnZM2fgu5RcSKNAB', 'Kkd5D48QtH3ditf3THcnMtL4Pwv6jxPaW4upAdpGaax', 'J7cspxkKM5F88biddEYhdfgmPRr2gi95q1DmF31DZfWS', 'CNWqVLVJVm7T7R36srXYsPpDompr8LPC4ZXS8oJnQxuq', '6h1oh1TEowT1RznFPKCfqqxa7dRVxxuMKUgwm3Cwfexu', 'DzboQe5f53CqfQ8wTwpHMW6Y5oYjmHJKo4taGwvj5xTY']
+2025-12-06 14:04:28.27
+38356d16
+User
+2025-12-06 13:04:28,274 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: 73dhRjSB - wallet_cluster_detected
+2025-12-06 14:04:28.27
+38356d16
+User
+2025-12-06 13:04:28,274 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 73dhRjSB REJECTED - wallet_cluster_detected (7.66s)
+2025-12-06 14:04:28.90
+38356d16
+User
+2025-12-06 13:04:28,908 - __main__ - WARNING - 🔍 Blocking check: holders
+2025-12-06 14:04:28.90
+38356d16
+User
+2025-12-06 13:04:28,908 - __main__ - WARNING - 📋 Details: {'cluster_size': 7, 'cluster_percentage': 0.26923454298753563, 'source_wallet': 'GDHMS4LgbFMXFFM3mtUoR3gQqqMic4D5f7F93oHkFSPV', 'clustered_wallets': ['6qLTMKJgbSNwAswYmWndG6mXHakSVmHRWuqGRYCMfftY', 'AdVQcC21fgShauo3t68eF3e5akrPWnZM2fgu5RcSKNAB', 'Kkd5D48QtH3ditf3THcnMtL4Pwv6jxPaW4upAdpGaax', 'J7cspxkKM5F88biddEYhdfgmPRr2gi95q1DmF31DZfWS', 'CNWqVLVJVm7T7R36srXYsPpDompr8LPC4ZXS8oJnQxuq', '6h1oh1TEowT1RznFPKCfqqxa7dRVxxuMKUgwm3Cwfexu', 'DzboQe5f53CqfQ8wTwpHMW6Y5oYjmHJKo4taGwvj5xTY'], 'risk': 'Multiple wallets controlled by same entity - likely coordinated dump'}
+2025-12-06 14:04:28.90
+38356d16
+User
+2025-12-06 13:04:28,907 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for EU Chain: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=7, cluster_percentage=0.26923454298753563, source_wallet=GDHMS4LgbFMXFFM3mtUoR3gQqqMic4D5f7F93oHkFSPV)
