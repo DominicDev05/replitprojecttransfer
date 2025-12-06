@@ -73,14 +73,24 @@ class SuperAIEngine:
                 try:
                     from models import TokenPerformance
                     
-                    # Query all completed trades from token_performance
+                    # 🔥 FIX Dec 6, 2025: Load ALL records, not just those with total_roi_pct
+                    # Many records have exit1_roi_pct but not total_roi_pct, causing "empty database"
+                    # We'll use any available ROI data (exit1, exit2, exit3, or total)
+                    from sqlalchemy import or_
                     completed_trades = self.db_session.query(TokenPerformance).filter(
-                        TokenPerformance.total_roi_pct.isnot(None)  # Has completed ROI calculation
+                        or_(
+                            TokenPerformance.total_roi_pct.isnot(None),
+                            TokenPerformance.exit1_roi_pct.isnot(None),
+                            TokenPerformance.outcome_category.isnot(None)
+                        )
                     ).all()
                     
                     for trade in completed_trades:
                         # Calculate age at entry from timestamp
                         age_hours = trade.entry_age_hours if trade.entry_age_hours else 12.0  # Default if missing
+                        
+                        # 🔥 FIX Dec 6, 2025: Use best available ROI (total > exit3 > exit2 > exit1)
+                        final_roi = trade.total_roi_pct or trade.exit3_roi_pct or trade.exit2_roi_pct or trade.exit1_roi_pct or 0
                         
                         signal = {
                             'token_name': trade.token_name,
@@ -94,9 +104,9 @@ class SuperAIEngine:
                             'unique_users': trade.entry_unique_users or 0,
                             'volume_24h': trade.entry_volume_24h or 0,
                             'conviction_score': trade.conviction_score or 0,
-                            'final_roi': trade.total_roi_pct or 0,
+                            'final_roi': final_roi,
                             'max_roi': trade.max_roi_pct or 0,
-                            'was_profitable': (trade.total_roi_pct or 0) > 0,
+                            'was_profitable': final_roi > 0,
                             'hours_held': trade.total_time_held_hours or 0,
                             'outcome_category': trade.outcome_category,
                             'data_source': 'database'
