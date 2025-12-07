@@ -417,7 +417,21 @@ class HolderConcentrationAnalyzer:
         
         # 🆕 Wallet cluster detection - THE ONLY holder check that matters
         self.cluster_min_wallets = 3  # Min wallets sharing same source to flag cluster
-        self.cluster_max_allowed_pct = 0.25  # Block if clustered wallets hold >25% (lowered Dec 4, 2025)
+        
+        # 🔥 DEX-AWARE CLUSTER THRESHOLDS (Dec 7, 2025):
+        # Pump.fun graduation distributes to multiple wallets from same source - this is NORMAL
+        # Only pure Raydium tokens need strict 25% threshold
+        self.cluster_max_allowed_pct_pumpfun = 0.45  # 45% for pump.fun/pumpswap (relaxed - graduation creates clusters)
+        self.cluster_max_allowed_pct_raydium = 0.25  # 25% for Raydium (strict - no graduation protection)
+        self.cluster_max_allowed_pct = 0.25  # Default fallback (strict)
+        
+        # 🆕 Known pump.fun distributor addresses (whitelisted from cluster detection)
+        # These addresses legitimately distribute tokens during graduation
+        self.pumpfun_whitelisted_sources = {
+            '39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg',  # Pump.fun program authority
+            'Ce6TQqeHC9p8KetsN6JsjHK7UTZk7nasjjnr7XxXp9F1',  # Pump.fun fee account
+            '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P',   # PumpSwap authority
+        }
         
     def _get_from_cache(self, token_address: str) -> Optional[SecurityCheckResponse]:
         """Get cached holder data"""
@@ -441,6 +455,10 @@ class HolderConcentrationAnalyzer:
         - ONLY wallet cluster detection can block
         - Cluster detection runs ALWAYS, even if holder data unavailable
         
+        🔥 DEX-AWARE CLUSTER DETECTION (Dec 7, 2025):
+        - Pump.fun/PumpSwap: 45% cluster threshold (graduation creates normal clusters)
+        - Raydium: 25% cluster threshold (strict - no graduation protection)
+        
         Returns:
             SecurityCheckResponse with PASS/BLOCK/UNKNOWN
         """
@@ -448,6 +466,18 @@ class HolderConcentrationAnalyzer:
         cached = self._get_from_cache(token_address)
         if cached:
             return cached
+        
+        # 🔥 DEX-AWARE: Extract DEX info for cluster threshold decision
+        dex_id = None
+        if dexscreener_data:
+            dex_id = dexscreener_data.get('dex_id') or dexscreener_data.get('dexId')
+            if not dex_id and 'pairs' in dexscreener_data:
+                pairs = dexscreener_data.get('pairs', [])
+                if pairs and len(pairs) > 0:
+                    dex_id = pairs[0].get('dexId')
+        
+        dex_id_lower = (dex_id or '').lower()
+        is_pumpfun_origin = dex_id_lower in ['pumpfun', 'pumpswap'] or 'pumpswap' in dex_id_lower
         
         # Variables to track what data we have
         largest_accounts = None
@@ -503,9 +533,11 @@ class HolderConcentrationAnalyzer:
         # Step 3: Run cluster detection if we have data
         cluster_check_status = "not_run"
         if largest_accounts and total_supply > 0:
-            logger.info(f"🔍 Cluster Detection: Running for {token_address[:8]}...")
+            # 🔥 DEX-AWARE: Pass DEX info for threshold decision
+            threshold_used = self.cluster_max_allowed_pct_pumpfun if is_pumpfun_origin else self.cluster_max_allowed_pct_raydium
+            logger.info(f"🔍 Cluster Detection: Running for {token_address[:8]} (DEX={dex_id or 'unknown'}, threshold={threshold_used:.0%})")
             try:
-                cluster_result = await self._detect_wallet_clusters(token_address, largest_accounts, total_supply)
+                cluster_result = await self._detect_wallet_clusters(token_address, largest_accounts, total_supply, is_pumpfun_origin)
                 
                 if cluster_result.result == CheckResult.BLOCK:
                     logger.warning(f"🚨 CLUSTER DETECTED: {token_address[:8]} - {cluster_result.reason}")
@@ -513,7 +545,7 @@ class HolderConcentrationAnalyzer:
                     return cluster_result
                 
                 cluster_check_status = "completed"
-                logger.info(f"✅ Cluster check passed: {token_address[:8]}")
+                logger.info(f"✅ Cluster check passed: {token_address[:8]} (DEX={dex_id or 'unknown'})")
                 
             except Exception as e:
                 logger.warning(f"⚠️ Cluster detection error: {token_address[:8]} - {e}")
@@ -695,7 +727,7 @@ class HolderConcentrationAnalyzer:
         self._add_to_cache(token_address, result)
         return result
     
-    async def _detect_wallet_clusters(self, token_address: str, largest_accounts: List[Dict], total_supply: float) -> SecurityCheckResponse:
+    async def _detect_wallet_clusters(self, token_address: str, largest_accounts: List[Dict], total_supply: float, is_pumpfun_origin: bool = False) -> SecurityCheckResponse:
         """
         🆕 Dec 2025: Detect wallet clusters (multiple wallets controlled by same entity)
         
@@ -705,10 +737,18 @@ class HolderConcentrationAnalyzer:
         3. Group wallets by their funding source
         4. If 3+ wallets share same source AND hold significant % → BLOCK
         
+        🔥 DEX-AWARE THRESHOLDS (Dec 7, 2025):
+        - Pump.fun/PumpSwap: 45% threshold (graduation creates normal distribution clusters)
+        - Raydium: 25% threshold (strict - no graduation protection)
+        - Whitelisted pump.fun distributor addresses are ignored
+        
         This catches "Bubblemaps-style" coordinated wallet attacks.
         """
+        # 🔥 DEX-AWARE: Select threshold based on DEX origin
+        effective_threshold = self.cluster_max_allowed_pct_pumpfun if is_pumpfun_origin else self.cluster_max_allowed_pct_raydium
+        
         try:
-            logger.info(f"🔍 Cluster Detection: Analyzing top holders for {token_address[:8]}...")
+            logger.info(f"🔍 Cluster Detection: Analyzing top holders for {token_address[:8]}... (threshold={effective_threshold:.0%}, pumpfun_origin={is_pumpfun_origin})")
             
             # Get wallet OWNER addresses from token accounts (largest_accounts gives token accounts, not owners)
             holder_addresses = []
@@ -765,14 +805,20 @@ class HolderConcentrationAnalyzer:
             # Check for suspicious clusters
             for source, wallets in source_clusters.items():
                 if len(wallets) >= self.cluster_min_wallets:
+                    # 🔥 WHITELIST CHECK: Skip known pump.fun distributor addresses
+                    if source in self.pumpfun_whitelisted_sources:
+                        logger.info(f"✅ Cluster Detection: Skipping whitelisted pump.fun source {source[:8]}... ({len(wallets)} wallets)")
+                        continue
+                    
                     # Calculate total % held by this cluster
                     cluster_amount = sum(holder_amounts.get(w, 0) for w in wallets)
                     cluster_pct = cluster_amount / total_supply if total_supply > 0 else 0
                     
-                    logger.warning(f"🔍 Cluster Detection: Found cluster of {len(wallets)} wallets from source {source[:8]}... holding {cluster_pct:.1%}")
+                    logger.warning(f"🔍 Cluster Detection: Found cluster of {len(wallets)} wallets from source {source[:8]}... holding {cluster_pct:.1%} (threshold={effective_threshold:.0%})")
                     
-                    if cluster_pct >= self.cluster_max_allowed_pct:
-                        logger.error(f"🚨 WALLET CLUSTER DETECTED: {token_address[:8]} - {len(wallets)} wallets from same source control {cluster_pct:.1%}")
+                    # 🔥 DEX-AWARE: Use effective_threshold based on DEX origin
+                    if cluster_pct >= effective_threshold:
+                        logger.error(f"🚨 WALLET CLUSTER DETECTED: {token_address[:8]} - {len(wallets)} wallets from same source control {cluster_pct:.1%} (threshold={effective_threshold:.0%})")
                         logger.error(f"🚨 Source wallet: {source}")
                         logger.error(f"🚨 Clustered wallets: {wallets}")
                         
@@ -808,12 +854,12 @@ class HolderConcentrationAnalyzer:
                         )
             
             # Check if ANY cluster has 3+ wallets (even with lower %)
-            suspicious_clusters = [(src, wlts) for src, wlts in source_clusters.items() if len(wlts) >= 3]
+            suspicious_clusters = [(src, wlts) for src, wlts in source_clusters.items() if len(wlts) >= 3 and src not in self.pumpfun_whitelisted_sources]
             if suspicious_clusters:
                 for source, wallets in suspicious_clusters:
                     cluster_amount = sum(holder_amounts.get(w, 0) for w in wallets)
                     cluster_pct = cluster_amount / total_supply if total_supply > 0 else 0
-                    logger.warning(f"⚠️ Suspicious cluster: {len(wallets)} wallets from {source[:8]}... hold {cluster_pct:.1%} (below {self.cluster_max_allowed_pct:.0%} threshold)")
+                    logger.warning(f"⚠️ Suspicious cluster: {len(wallets)} wallets from {source[:8]}... hold {cluster_pct:.1%} (below {effective_threshold:.0%} threshold)")
             
             logger.info(f"✅ Cluster Detection: {token_address[:8]} PASSED (no dangerous clusters found)")
             return SecurityCheckResponse(

@@ -43,8 +43,13 @@ Security gate now has **DEX-AWARE liquidity lock verification**. Different rules
 
 **Security Checks (all DEXes):**
 - Freeze authority NOT revoked → BLOCK (honeypot risk)
-- Wallet cluster detected (3+ wallets, >25% supply) → BLOCK (coordinated dump)
 - Honeypot detected → BLOCK (can't sell)
+
+**DEX-AWARE Cluster Detection (Dec 7, 2025 - CRITICAL FIX):**
+- Pump.fun/PumpSwap: 45% cluster threshold (graduation naturally creates distribution clusters)
+- Raydium: 25% cluster threshold (strict - no graduation protection)
+- Known pump.fun distributor addresses are whitelisted (not flagged as clusters)
+- This fixed the low security pass rate (~2%) caused by the Dec 4 25% threshold blocking normal pump.fun graduates
 
 **INCIDENT Dec 6, 2025:** A Raydium/PumpSwap token with UNLOCKED liquidity passed through as a LEARNING signal. Root cause: security gate assumed ALL tokens were Pump.fun. Fixed by adding DEX detection and requiring LP lock proof for non-Pump.fun tokens.
 
