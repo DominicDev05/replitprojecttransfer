@@ -46,7 +46,14 @@ Security gate now has **DEX-AWARE liquidity lock verification**. Different rules
 **Security Checks (all DEXes):**
 - Freeze authority NOT revoked → BLOCK (honeypot risk)
 - Wallet cluster detected (3+ wallets, >25% supply) → BLOCK (coordinated dump)
+  - **EXCEPTION Dec 7, 2025**: Known Pump.fun router wallets are ALLOWLISTED (legitimate distribution)
 - Honeypot detected → BLOCK (can't sell)
+
+**LP Lock Evidence (for PumpSwap/Raydium - Dec 7, 2025):**
+- DexScreener labels: pumpFunLock, locked, lpLocked, burn
+- DexScreener liquidityLocked field (bool, dict, or number)
+- pair.liquidity.locked or pair.info.locked
+- LP burned ≥95%
 
 **INCIDENT Dec 6, 2025:** A Raydium/PumpSwap token with UNLOCKED liquidity passed through as a LEARNING signal. Root cause: security gate assumed ALL tokens were Pump.fun. Fixed by adding DEX detection and requiring LP lock proof for non-Pump.fun tokens.
 

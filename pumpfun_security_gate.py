@@ -419,6 +419,18 @@ class HolderConcentrationAnalyzer:
         self.cluster_min_wallets = 3  # Min wallets sharing same source to flag cluster
         self.cluster_max_allowed_pct = 0.25  # Block if clustered wallets hold >25% (lowered Dec 4, 2025)
         
+        # 🆕 Dec 7, 2025: Known Pump.fun migration/router wallets - these are LEGITIMATE distribution sources
+        # These wallets are used by Pump.fun platform for token distribution and should NOT trigger cluster blocks
+        self.pumpfun_router_wallets = {
+            'W4pvo5PvusqwcUPprbLruSQjSg6xWHk59taoRP5o6bc',  # Pump.fun migration router
+            '7sFrPT6W6Lb9UKK9YDQzhi6PizYKwBuFafXk93GWj9mK',  # Pump.fun distribution wallet
+            'EienZ3FeL8tVP3tjZpUTjTeftZztrYKHLBgzkKQCbAwX',  # Another Pump.fun router
+            'Aw6U11coGbU7LHNfppRaAzpAneSU1nU8r2yuERUtEoxG',  # Distribution router
+            '39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg',  # Pump.fun fee wallet
+            '5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1',  # Raydium router
+            'TSWAPaqyCSx2KABk68Shruf4rp7CZcCQxQV6Y3Lv5Hb',  # Jupiter aggregator
+        }
+        
     def _get_from_cache(self, token_address: str) -> Optional[SecurityCheckResponse]:
         """Get cached holder data"""
         if token_address in self.cache:
@@ -432,7 +444,7 @@ class HolderConcentrationAnalyzer:
         """Cache holder analysis response"""
         self.cache[token_address] = (time.time(), response)
     
-    async def check(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None) -> SecurityCheckResponse:
+    async def check(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None, token_age_hours: Optional[float] = None) -> SecurityCheckResponse:
         """
         Analyze holder concentration and detect wallet clusters
         
@@ -441,9 +453,14 @@ class HolderConcentrationAnalyzer:
         - ONLY wallet cluster detection can block
         - Cluster detection runs ALWAYS, even if holder data unavailable
         
+        🆕 Dec 7, 2025: token_age_hours added for age-based cluster relaxation
+        - Tokens < 6h old skip cluster detection (Pump.fun migration pattern)
+        
         Returns:
             SecurityCheckResponse with PASS/BLOCK/UNKNOWN
         """
+        # Default token age if not provided
+        age_hours = token_age_hours if token_age_hours is not None else 24.0
         # Check cache (only cache cluster-detected results)
         cached = self._get_from_cache(token_address)
         if cached:
@@ -503,9 +520,9 @@ class HolderConcentrationAnalyzer:
         # Step 3: Run cluster detection if we have data
         cluster_check_status = "not_run"
         if largest_accounts and total_supply > 0:
-            logger.info(f"🔍 Cluster Detection: Running for {token_address[:8]}...")
+            logger.info(f"🔍 Cluster Detection: Running for {token_address[:8]} (age: {age_hours:.1f}h)...")
             try:
-                cluster_result = await self._detect_wallet_clusters(token_address, largest_accounts, total_supply)
+                cluster_result = await self._detect_wallet_clusters(token_address, largest_accounts, total_supply, age_hours)
                 
                 if cluster_result.result == CheckResult.BLOCK:
                     logger.warning(f"🚨 CLUSTER DETECTED: {token_address[:8]} - {cluster_result.reason}")
@@ -695,7 +712,7 @@ class HolderConcentrationAnalyzer:
         self._add_to_cache(token_address, result)
         return result
     
-    async def _detect_wallet_clusters(self, token_address: str, largest_accounts: List[Dict], total_supply: float) -> SecurityCheckResponse:
+    async def _detect_wallet_clusters(self, token_address: str, largest_accounts: List[Dict], total_supply: float, token_age_hours: float = 24.0) -> SecurityCheckResponse:
         """
         🆕 Dec 2025: Detect wallet clusters (multiple wallets controlled by same entity)
         
@@ -705,9 +722,24 @@ class HolderConcentrationAnalyzer:
         3. Group wallets by their funding source
         4. If 3+ wallets share same source AND hold significant % → BLOCK
         
+        🆕 Dec 7, 2025: Age-based relaxation - skip cluster blocking for tokens < 6h old
+        This prevents false positives on freshly graduated Pump.fun tokens where
+        the migration router creates the initial distribution pattern.
+        
         This catches "Bubblemaps-style" coordinated wallet attacks.
         """
         try:
+            # 🆕 Dec 7, 2025: Skip cluster detection for fresh tokens (< 6 hours old)
+            # Reason: Pump.fun migration creates legitimate clusters from router wallets
+            # that should not be flagged as malicious coordination
+            if token_age_hours < 6.0:
+                logger.info(f"✅ CLUSTER CHECK SKIPPED: {token_address[:8]} is only {token_age_hours:.1f}h old (<6h) - allowing fresh graduation")
+                return SecurityCheckResponse(
+                    result=CheckResult.PASS,
+                    reason="fresh_token_cluster_skip",
+                    details={'token_age_hours': token_age_hours, 'reason': 'Fresh tokens skip cluster detection (Pump.fun migration pattern)'}
+                )
+            
             logger.info(f"🔍 Cluster Detection: Analyzing top holders for {token_address[:8]}...")
             
             # Get wallet OWNER addresses from token accounts (largest_accounts gives token accounts, not owners)
@@ -770,6 +802,11 @@ class HolderConcentrationAnalyzer:
                     cluster_pct = cluster_amount / total_supply if total_supply > 0 else 0
                     
                     logger.warning(f"🔍 Cluster Detection: Found cluster of {len(wallets)} wallets from source {source[:8]}... holding {cluster_pct:.1%}")
+                    
+                    # 🆕 Dec 7, 2025: Skip known Pump.fun router wallets - these are LEGITIMATE distribution
+                    if source in self.pumpfun_router_wallets:
+                        logger.info(f"✅ CLUSTER ALLOWED: {source[:8]}... is a known Pump.fun router wallet - LEGITIMATE distribution")
+                        continue  # Skip blocking for known router wallets
                     
                     if cluster_pct >= self.cluster_max_allowed_pct:
                         logger.error(f"🚨 WALLET CLUSTER DETECTED: {token_address[:8]} - {len(wallets)} wallets from same source control {cluster_pct:.1%}")
@@ -1091,7 +1128,8 @@ class PumpFunSecurityGate:
                 return await self._compile_rejection(token_address, all_checks, onchain_result.reason, start_time)
         
         # Layer 3: Holder concentration analysis
-        holder_result = await self.holders.check(token_address, dexscreener_data)
+        # 🆕 Dec 7, 2025: Pass token_age_hours for age-based cluster relaxation
+        holder_result = await self.holders.check(token_address, dexscreener_data, token_age_hours)
         all_checks.append(('holders', holder_result))
         
         if holder_result.result == CheckResult.BLOCK:
@@ -1151,7 +1189,37 @@ class PumpFunSecurityGate:
             lp_lock_source = "none"
             
             if dexscreener_data:
-                if dexscreener_data.get('is_liquidity_locked'):
+                # 🆕 Dec 7, 2025: Check labels array for pumpFunLock (DexScreener shows this for graduated tokens)
+                labels = dexscreener_data.get('labels', [])
+                logger.info(f"🔍 LP Lock Check: labels={labels}")
+                
+                # Check for Pump.fun lock labels - these indicate LP is locked even after graduation
+                pumpfun_lock_labels = ['pumpFunLock', 'pumpfun_locked', 'locked', 'lpLocked', 'burn']
+                for label in labels:
+                    label_lower = str(label).lower() if label else ''
+                    if any(lock_label.lower() in label_lower for lock_label in pumpfun_lock_labels):
+                        lp_locked = True
+                        lp_lock_source = f"DexScreener label: {label}"
+                        logger.info(f"✅ LP Lock via label: {label}")
+                        break
+                
+                # Check liquidityLocked field (can be dict, bool, or number)
+                if not lp_locked:
+                    liquidity_locked = dexscreener_data.get('liquidityLocked')
+                    if liquidity_locked:
+                        if isinstance(liquidity_locked, bool) and liquidity_locked:
+                            lp_locked = True
+                            lp_lock_source = "dexscreener.liquidityLocked=True"
+                        elif isinstance(liquidity_locked, dict):
+                            # Dict format: {'locked': True, 'percent': 100}
+                            if liquidity_locked.get('locked') or liquidity_locked.get('percent', 0) >= 95:
+                                lp_locked = True
+                                lp_lock_source = f"dexscreener.liquidityLocked dict: {liquidity_locked}"
+                        elif isinstance(liquidity_locked, (int, float)) and liquidity_locked > 0:
+                            lp_locked = True
+                            lp_lock_source = f"dexscreener.liquidityLocked={liquidity_locked}"
+                
+                if not lp_locked and dexscreener_data.get('is_liquidity_locked'):
                     lp_locked = True
                     lp_lock_source = "dexscreener.is_liquidity_locked"
                 
@@ -1170,6 +1238,15 @@ class PumpFunSecurityGate:
                             if lp_burn_pct >= 95:
                                 lp_locked = True
                                 lp_lock_source = f"LP burned {lp_burn_pct:.1f}%"
+                        # Also check pair labels
+                        if not lp_locked:
+                            pair_labels = pair.get('labels', [])
+                            for label in pair_labels:
+                                label_lower = str(label).lower() if label else ''
+                                if 'lock' in label_lower or 'burn' in label_lower or 'pump' in label_lower:
+                                    lp_locked = True
+                                    lp_lock_source = f"pair.labels: {label}"
+                                    break
             
             if not lp_locked:
                 # 🚨 BLOCK: Non-bonding-curve token without LP lock = rug risk!

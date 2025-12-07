@@ -1,0 +1,85 @@
+2025-12-07 16:18:01.05
+6e6e3cf7
+User
+2025-12-07 15:18:01,056 - pumpfun_security_gate - ERROR - 🚨 WALLET CLUSTER DETECTED: Ep4jkFsc - 6 wallets from same source control 28.4%
+
+2025-12-07 16:18:01.05
+6e6e3cf7
+User
+2025-12-07 15:18:01,056 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 6 wallets from source EienZ3Fe... holding 28.4%
+2025-12-07 16:18:01.05
+6e6e3cf7
+User
+2025-12-07 15:18:01,056 - pumpfun_security_gate - ERROR - 🚨 Clustered wallets: ['wKnTPCM8AZfVTo6rwKnb44t7EhRDeHTxfd8fxDZgfhQ', '2z9u16p5CnySwZy3n3Acg7RftkMiC8xGPWTqgHWj6azK', 'EcYRfUpADcLYpof6CUDP4AHTQDXgP7RZQcEGC6AC94dQ', '7iuX63HVJohu55eYNjGnukSebe5KFyHdvEEKKYSEmVUz', '6GNWyaij1TgzfY2kwRN7eievBKrCYfgGfZb5QE3NP1EM', 'Dfa98M4P6m6c7AWJ1KFiz7cPA7M6uLW4wVm8GJv4K4QN']
+2025-12-07 16:18:01.05
+6e6e3cf7
+User
+2025-12-07 15:18:01,056 - pumpfun_security_gate - ERROR - 🚨 Source wallet: EienZ3FeL8tVP3tjZpUTjTeftZztrYKHLBgzkKQCbAwX
+2025-12-07 16:18:01.37
+6e6e3cf7
+User
+2025-12-07 15:18:01,375 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: Ep4jkFsc - wallet_cluster_detected
+2025-12-07 16:18:01.37
+6e6e3cf7
+User
+2025-12-07 15:18:01,375 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: Ep4jkFsc REJECTED - wallet_cluster_detected (15.12s)
+2025-12-07 16:18:02.10
+6e6e3cf7
+User
+2025-12-07 15:18:02,109 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: FHTv3vL4 REJECTED - wallet_cluster_detected (0.00s)
+2025-12-07 16:18:02.10
+6e6e3cf7
+User
+2025-12-07 15:18:02,109 - pumpfun_security_gate - INFO - 📍 DEX Platform: ⚠️ PUMPSWAP (graduated - LP lock verification REQUIRED)
+2025-12-07 16:18:06.72
+6e6e3cf7
+User
+2025-12-07 15:18:06,724 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 15 holder funding sources...
+2025-12-07 16:18:16.73
+6e6e3cf7
+User
+2025-12-07 15:18:16,737 - pumpfun_security_gate - INFO - ✅ Cluster Detection: WHZGBteK PASSED (no dangerous clusters found)
+2025-12-07 16:18:16.73
+6e6e3cf7
+User
+2025-12-07 15:18:16,737 - pumpfun_security_gate - WARNING - ⚠️ Suspicious cluster: 12 wallets from W4pvo5Pv... hold 18.3% (below 25% threshold)
+2025-12-07 16:18:16.73
+6e6e3cf7
+User
+2025-12-07 15:18:16,737 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 12 wallets from source W4pvo5Pv... holding 18.3%
+2025-12-07 16:18:16.73
+6e6e3cf7
+User
+2025-12-07 15:18:16,737 - pumpfun_security_gate - INFO - ✅ Cluster check passed: WHZGBteK
+2025-12-07 16:18:16.73
+6e6e3cf7
+User
+2025-12-07 15:18:16,738 - pumpfun_security_gate - INFO - ⚠️ NOTE: Still requires LP lock verification below!
+2025-12-07 16:18:16.73
+6e6e3cf7
+User
+2025-12-07 15:18:16,738 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: WHZGBteK - PUMPSWAP token without LP lock verification
+2025-12-07 16:18:16.73
+6e6e3cf7
+User
+2025-12-07 15:18:16,738 - pumpfun_security_gate - INFO - 📍 DEX: pumpswap
+2025-12-07 16:18:16.73
+6e6e3cf7
+User
+2025-12-07 15:18:16,738 - pumpfun_security_gate - ERROR - 📍 DEX: PUMPSWAP - LP lock NOT confirmed
+2025-12-07 16:18:16.73
+6e6e3cf7
+User
+2025-12-07 15:18:16,738 - pumpfun_security_gate - INFO - ✅ SECURITY CHECK PASS (PARTIAL): WHZGBteK - UNKNOWN APIs allowed (critical checks passed)
+2025-12-07 16:18:16.73
+6e6e3cf7
+User
+2025-12-07 15:18:16,738 - pumpfun_security_gate - INFO - ✅ Passed checks: on_chain, holders
+2025-12-07 16:18:16.73
+6e6e3cf7
+User
+2025-12-07 15:18:16,738 - pumpfun_security_gate - ERROR - 🔒 REASON: Graduated/non-bonding-curve tokens can rug without locked LP
+2025-12-07 16:18:16.73
+6e6e3cf7
+User
+2025-12-07 15:18:16,738 - pumpfun_security_gate - INFO - 📊 Unknown APIs: goplus (non-blocking)
