@@ -1,21 +1,31 @@
 #!/usr/bin/env python3
 """
-PUMP.FUN SECURITY GATE - ZERO RUG GUARANTEE
-============================================
+PUMP.FUN SECURITY GATE - EXPERT-OPTIMIZED (Dec 7, 2025)
+========================================================
 
-Since we only discover Pump.fun tokens with guaranteed locked liquidity,
-this module prevents the ONLY 4 remaining rug scenarios:
+Security architecture optimized per expert review:
+- 3-state outcomes: PASS / UNKNOWN (penalty) / BLOCK
+- UNKNOWN applies confidence penalty instead of blocking for non-critical checks
+- SELL-aware clustering: only BLOCK if wallets have actually sold
+- DEX detection enforced before any security checks
+- Raw security snapshots stored for AI learning
 
-1. Mint authority not revoked → dev can mint infinite tokens and dump
-2. Freeze authority not revoked → dev can freeze wallets (honeypot)
-3. Upgrade authority not revoked → dev can change token program logic
-4. Large dev wallet allocation → dev dumps their own supply
+HARD BLOCKS (always enforced, any DEX):
+1. Mint authority not revoked → BLOCK (dev can mint infinite tokens)
+2. Freeze authority not revoked → BLOCK (honeypot)
+3. Honeypot detected → BLOCK (can't sell)
+4. Cluster with sells detected → BLOCK (coordinated dump in progress)
+
+SOFT CHECKS (UNKNOWN = confidence penalty, not blocking):
+- GoPlus API failures (for pump.fun)
+- Holder concentration (context-dependent)
+- LP lock metadata (for pump.fun ecosystem)
 
 Architecture:
 - Three-layer defense: GoPlus → Helius RPC → Holder Analysis
-- Fail-closed: API failures = token BLOCKED
-- Cached results (10 min) for performance
-- Structured logging for every block reason
+- DEX-aware thresholds: pump.fun/pumpswap relaxed, Raydium strict
+- SELL-aware clustering: distribution vs dumping differentiation
+- Security snapshots for AI learning
 """
 
 import os
@@ -40,10 +50,15 @@ class CheckResult(Enum):
 
 @dataclass
 class SecurityCheckResponse:
-    """Response from a security check component"""
+    """Response from a security check component
+    
+    🔥 EXPERT OPTIMIZATION (Dec 7, 2025):
+    Added confidence_penalty for 3-state system where UNKNOWN = penalty, not block
+    """
     result: CheckResult
     reason: str
     details: Dict[str, Any]
+    confidence_penalty: float = 0.0  # 0-1 penalty to apply to AI confidence for UNKNOWN results
 
 
 class GoPlusAdapter:
@@ -83,7 +98,9 @@ class GoPlusAdapter:
         1. mint_authority must be null (revoked)
         2. freeze_authority must be null (revoked)
         3. is_honeypot must be '0' (not a honeypot)
-        4. Top holder must be <30% (prevent dev dumps)
+        
+        NOTE: Top holder % checks DISABLED for pump.fun (LP often holds 50%+)
+        Cluster detection handles coordinated dump risk instead
         
         Returns:
             SecurityCheckResponse with PASS/BLOCK/UNKNOWN
@@ -735,14 +752,20 @@ class HolderConcentrationAnalyzer:
         1. Get top 15 holder wallet addresses (resolve token accounts to owners)
         2. For each wallet, trace recent transactions to find token sources
         3. Group wallets by their funding source
-        4. If 3+ wallets share same source AND hold significant % → BLOCK
+        4. If 3+ wallets share same source AND hold significant % → CHECK FOR SELLS
         
         🔥 DEX-AWARE THRESHOLDS (Dec 7, 2025):
         - Pump.fun/PumpSwap: 45% threshold (graduation creates normal distribution clusters)
         - Raydium: 25% threshold (strict - no graduation protection)
         - Whitelisted pump.fun distributor addresses are ignored
         
-        This catches "Bubblemaps-style" coordinated wallet attacks.
+        🔥 SELL-AWARE CLUSTERING (Dec 7, 2025 - Expert Optimization):
+        - Distribution = same source, no sells yet → FLAG (penalty), not BLOCK
+        - Coordination = same source + selling → BLOCK (coordinated dump)
+        - Only BLOCK if at least one wallet in cluster has SOLD
+        
+        This catches "Bubblemaps-style" coordinated wallet attacks while allowing
+        legitimate graduation distribution patterns.
         """
         # 🔥 DEX-AWARE: Select threshold based on DEX origin
         effective_threshold = self.cluster_max_allowed_pct_pumpfun if is_pumpfun_origin else self.cluster_max_allowed_pct_raydium
@@ -818,40 +841,69 @@ class HolderConcentrationAnalyzer:
                     
                     # 🔥 DEX-AWARE: Use effective_threshold based on DEX origin
                     if cluster_pct >= effective_threshold:
-                        logger.error(f"🚨 WALLET CLUSTER DETECTED: {token_address[:8]} - {len(wallets)} wallets from same source control {cluster_pct:.1%} (threshold={effective_threshold:.0%})")
-                        logger.error(f"🚨 Source wallet: {source}")
-                        logger.error(f"🚨 Clustered wallets: {wallets}")
+                        # 🔥 SELL-AWARE CHECK (Dec 7, 2025 - Expert Optimization):
+                        # Only BLOCK if at least one wallet in cluster has SOLD
+                        # Distribution without sells = FLAG (penalty), not BLOCK
+                        cluster_has_sold = await self._check_cluster_has_sold(token_address, wallets)
                         
-                        # 🆕 Production logging for verification
-                        try:
-                            from production_logger import prod_log
-                            prod_log.security_check(
-                                token_address=token_address,
-                                token_name=f"Cluster_{token_address[:8]}",
-                                security_score=0,
-                                flags=['wallet_cluster_detected'],
-                                passed=False,
-                                rejection_reason=f"Wallet cluster: {len(wallets)} wallets from same source control {cluster_pct:.1%}",
-                                metrics={
+                        if cluster_has_sold:
+                            # BLOCK: Cluster with sells = coordinated dump in progress
+                            logger.error(f"🚨 WALLET CLUSTER DETECTED (SELLS CONFIRMED): {token_address[:8]} - {len(wallets)} wallets from same source control {cluster_pct:.1%}")
+                            logger.error(f"🚨 Source wallet: {source}")
+                            logger.error(f"🚨 Clustered wallets: {wallets}")
+                            logger.error(f"🚨 BLOCKING: At least one wallet in cluster has SOLD tokens")
+                            
+                            # 🆕 Production logging for verification
+                            try:
+                                from production_logger import prod_log
+                                prod_log.security_check(
+                                    token_address=token_address,
+                                    token_name=f"Cluster_{token_address[:8]}",
+                                    security_score=0,
+                                    flags=['wallet_cluster_detected', 'cluster_has_sold'],
+                                    passed=False,
+                                    rejection_reason=f"Wallet cluster with sells: {len(wallets)} wallets from same source control {cluster_pct:.1%}",
+                                    metrics={
+                                        'cluster_size': len(wallets),
+                                        'cluster_percentage': cluster_pct,
+                                        'source_wallet': source[:16] + '...' if source else 'unknown',
+                                        'cluster_has_sold': True
+                                    }
+                                )
+                            except Exception as log_error:
+                                logger.warning(f"Failed to log cluster rejection: {log_error}")
+                            
+                            return SecurityCheckResponse(
+                                result=CheckResult.BLOCK,
+                                reason="wallet_cluster_with_sells",
+                                details={
                                     'cluster_size': len(wallets),
                                     'cluster_percentage': cluster_pct,
-                                    'source_wallet': source[:16] + '...' if source else 'unknown'
+                                    'source_wallet': source,
+                                    'clustered_wallets': wallets,
+                                    'cluster_has_sold': True,
+                                    'risk': 'Coordinated dump in progress - cluster wallets are selling'
                                 }
                             )
-                        except Exception as log_error:
-                            logger.warning(f"Failed to log cluster rejection: {log_error}")
-                        
-                        return SecurityCheckResponse(
-                            result=CheckResult.BLOCK,
-                            reason="wallet_cluster_detected",
-                            details={
-                                'cluster_size': len(wallets),
-                                'cluster_percentage': cluster_pct,
-                                'source_wallet': source,
-                                'clustered_wallets': wallets,
-                                'risk': 'Multiple wallets controlled by same entity - likely coordinated dump'
-                            }
-                        )
+                        else:
+                            # FLAG (penalty) but not BLOCK: Distribution without sells
+                            logger.warning(f"⚠️ CLUSTER FLAGGED (NO SELLS YET): {token_address[:8]} - {len(wallets)} wallets from source {source[:8]}... holding {cluster_pct:.1%}")
+                            logger.warning(f"⚠️ No sells detected - applying confidence penalty instead of blocking")
+                            
+                            # Return UNKNOWN with confidence penalty instead of BLOCK
+                            return SecurityCheckResponse(
+                                result=CheckResult.UNKNOWN,
+                                reason="cluster_flagged_no_sells",
+                                details={
+                                    'cluster_size': len(wallets),
+                                    'cluster_percentage': cluster_pct,
+                                    'source_wallet': source,
+                                    'clustered_wallets': wallets,
+                                    'cluster_has_sold': False,
+                                    'risk': 'Potential coordinated wallets detected but no sells yet'
+                                },
+                                confidence_penalty=0.15  # 15% confidence penalty for flagged clusters
+                            )
             
             # Check if ANY cluster has 3+ wallets (even with lower %)
             suspicious_clusters = [(src, wlts) for src, wlts in source_clusters.items() if len(wlts) >= 3 and src not in self.pumpfun_whitelisted_sources]
@@ -1007,6 +1059,118 @@ class HolderConcentrationAnalyzer:
         except Exception as e:
             logger.debug(f"Error tracing token source for {wallet_address[:8]}: {e}")
             return None
+    
+    async def _check_cluster_has_sold(self, token_address: str, cluster_wallets: List[str]) -> bool:
+        """
+        🔥 SELL-AWARE CLUSTERING (Dec 7, 2025 - Expert Optimization)
+        
+        Check if any wallet in the cluster has SOLD tokens (transfer out or DEX swap).
+        
+        Logic:
+        - Distribution = same source, no sells yet → just holding, may be legitimate
+        - Coordination = same source + selling → coordinated dump in progress
+        
+        Returns:
+            True if at least one wallet in cluster has sold, False otherwise
+        """
+        try:
+            for wallet in cluster_wallets[:5]:  # Check up to 5 wallets in cluster
+                has_sold = await self._check_wallet_has_sold(token_address, wallet)
+                if has_sold:
+                    logger.warning(f"🔍 Sell Check: Wallet {wallet[:8]}... has SOLD tokens")
+                    return True
+            
+            logger.info(f"🔍 Sell Check: No sells detected in cluster (checked {min(5, len(cluster_wallets))} wallets)")
+            return False
+            
+        except Exception as e:
+            logger.debug(f"Error checking cluster sells: {e}")
+            # On error, assume no sells (don't block without evidence)
+            return False
+    
+    async def _check_wallet_has_sold(self, token_address: str, wallet_address: str) -> bool:
+        """
+        Check if a specific wallet has sold (transferred out) tokens.
+        
+        Looks for transactions where this wallet's token balance DECREASED.
+        """
+        try:
+            # Get recent signatures for this wallet
+            payload = {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "getSignaturesForAddress",
+                "params": [
+                    wallet_address,
+                    {"limit": 10}
+                ]
+            }
+            
+            response = requests.post(self.rpc_url, json=payload, timeout=3)
+            
+            if response.status_code != 200:
+                return False
+            
+            data = response.json()
+            signatures = data.get('result', [])
+            
+            if not signatures:
+                return False
+            
+            # Check transactions for outgoing token transfers
+            for sig_info in signatures[:5]:
+                signature = sig_info.get('signature', '')
+                if not signature:
+                    continue
+                
+                tx_payload = {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "getTransaction",
+                    "params": [
+                        signature,
+                        {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}
+                    ]
+                }
+                
+                tx_response = requests.post(self.rpc_url, json=tx_payload, timeout=3)
+                
+                if tx_response.status_code != 200:
+                    continue
+                
+                tx_data = tx_response.json()
+                tx_result = tx_data.get('result', {})
+                
+                if not tx_result:
+                    continue
+                
+                # Check token balance changes
+                meta = tx_result.get('meta', {})
+                pre_token_balances = meta.get('preTokenBalances', [])
+                post_token_balances = meta.get('postTokenBalances', [])
+                
+                # Find this wallet's token balance changes
+                for pre_bal in pre_token_balances:
+                    if pre_bal.get('mint') == token_address and pre_bal.get('owner') == wallet_address:
+                        pre_amount = float(pre_bal.get('uiTokenAmount', {}).get('uiAmount', 0) or 0)
+                        
+                        # Find corresponding post balance
+                        post_amount = 0
+                        for post_bal in post_token_balances:
+                            if post_bal.get('mint') == token_address and post_bal.get('owner') == wallet_address:
+                                post_amount = float(post_bal.get('uiTokenAmount', {}).get('uiAmount', 0) or 0)
+                                break
+                        
+                        # If balance DECREASED, this wallet SOLD (or transferred out)
+                        if pre_amount > post_amount and pre_amount - post_amount > 0.01:  # Minimum threshold
+                            logger.debug(f"Wallet {wallet_address[:8]}... sold: {pre_amount:.2f} → {post_amount:.2f}")
+                            return True
+            
+            return False
+            
+        except Exception as e:
+            logger.debug(f"Error checking wallet sells for {wallet_address[:8]}: {e}")
+            return False
 
 
 class PumpFunSecurityGate:
@@ -1242,6 +1406,35 @@ class PumpFunSecurityGate:
         unknown_count = len([c for c in all_checks if c[1].result == CheckResult.UNKNOWN])
         check_quality = "FULL" if unknown_count == 0 else "PARTIAL"
         
+        # 🔥 EXPERT OPTIMIZATION (Dec 7, 2025): Calculate total confidence penalty from UNKNOWN results
+        total_confidence_penalty = sum(
+            check[1].confidence_penalty for check in all_checks 
+            if check[1].result == CheckResult.UNKNOWN
+        )
+        
+        # 🔥 SECURITY SNAPSHOT (Dec 7, 2025 - Change #4): Store raw security data for AI learning
+        security_snapshot = {
+            'timestamp': time.time(),
+            'token_address': token_address,
+            'dex_id': dex_id,
+            'is_pumpfun': is_pumpfun,
+            'is_pumpswap': is_pumpswap,
+            'goplus_result': goplus_result.result.value,
+            'goplus_details': goplus_result.details,
+            'onchain_result': onchain_result.result.value if onchain_result else 'not_run',
+            'onchain_details': onchain_result.details if onchain_result else {},
+            'holder_result': holder_result.result.value,
+            'holder_details': holder_result.details,
+            'checks_summary': {
+                check_name: {
+                    'result': check_result.result.value,
+                    'reason': check_result.reason,
+                    'penalty': check_result.confidence_penalty
+                }
+                for check_name, check_result in all_checks
+            }
+        }
+        
         security_details = {
             'token_address': token_address,
             'is_safe': True,
@@ -1260,7 +1453,11 @@ class PumpFunSecurityGate:
                 'cluster_detection_checked',
                 'honeypot_checked',
                 'holder_concentration_checked'
-            ]
+            ],
+            # 🔥 EXPERT OPTIMIZATION: Add confidence penalty and snapshot
+            'confidence_penalty': total_confidence_penalty,  # 0-1 penalty to apply to AI confidence
+            'security_snapshot': security_snapshot,  # Raw data for AI learning
+            'dex_platform': dex_id or 'unknown'
         }
         
         # Log to production logger

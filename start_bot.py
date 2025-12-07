@@ -634,7 +634,15 @@ async def main():
                             token_data['security_verification'] = security_details
                             token_data['security_verified'] = True  # Flag required by emergency safety gate
                             risk_score = security_details.get("risk_score", 0)
-                            logger.info(f"✅ Security verification PASSED for {token_name} (Risk score: {risk_score}/10)")
+                            
+                            # 🔥 EXPERT OPTIMIZATION (Dec 7, 2025): Apply confidence penalty from security UNKNOWN results
+                            # UNKNOWN = penalty (10-20%), not blocking
+                            security_confidence_penalty = security_details.get("confidence_penalty", 0)
+                            if security_confidence_penalty > 0:
+                                logger.warning(f"⚠️ Security confidence penalty: -{security_confidence_penalty*100:.0f}% (UNKNOWN results detected)")
+                            token_data['security_confidence_penalty'] = security_confidence_penalty
+                            
+                            logger.info(f"✅ Security verification PASSED for {token_name} (Risk score: {risk_score}/10, penalty: {security_confidence_penalty*100:.0f}%)")
 
                             # Track security pass for hourly metrics
                             berlin_scheduler.log_security_passed()
@@ -817,9 +825,26 @@ async def main():
                             super_ai_result = get_super_ai().analyze_token(ai_token_data)
 
                             signal_type_decision = super_ai_result.get('signal_type', 'REJECT')
-                            final_confidence = super_ai_result.get('confidence', 0)
+                            raw_ai_confidence = super_ai_result.get('confidence', 0)
                             ai_reasoning = super_ai_result.get('ai_reasoning', 'AI analysis completed')
                             signal_category = super_ai_result.get('category', 'UNKNOWN')
+                            
+                            # 🔥 EXPERT OPTIMIZATION (Dec 7, 2025): Apply security confidence penalty
+                            # UNKNOWN security results = 10-20% confidence reduction instead of blocking
+                            # CHANGE #6: LEARNING signals bypass most penalties to enable data collection
+                            security_penalty = token_data.get('security_confidence_penalty', 0)
+                            penalty_points = security_penalty * 100  # Convert 0.15 to 15%
+                            
+                            # Learning signals only get 25% of the penalty (still penalized but more lenient)
+                            if signal_type_decision == "LEARNING":
+                                reduced_penalty = penalty_points * 0.25
+                                final_confidence = max(0, raw_ai_confidence - reduced_penalty)
+                                if penalty_points > 0:
+                                    logger.info(f"🔧 LEARNING penalty (reduced 75%): {raw_ai_confidence:.1f}% - {reduced_penalty:.0f}% = {final_confidence:.1f}%")
+                            else:
+                                final_confidence = max(0, raw_ai_confidence - penalty_points)
+                                if penalty_points > 0:
+                                    logger.info(f"🔧 Applying security penalty: {raw_ai_confidence:.1f}% - {penalty_points:.0f}% = {final_confidence:.1f}%")
 
                             logger.info(f"🤖 SUPER AI DECISION: {token_name} → {signal_type_decision} ({final_confidence:.1f}%)")
                             logger.info(f"   Category: {signal_category}")
