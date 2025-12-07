@@ -24,11 +24,12 @@ Social verification operates as a **BONUS system, not a gate**. Tokens without s
 ### DEX-Aware Security Gate (Dec 6, 2025 - CRITICAL FIX)
 Security gate now has **DEX-AWARE liquidity lock verification**. Different rules for different DEXes:
 
-**PUMP.FUN TOKENS (dexId = "pumpfun"):**
-- Locked liquidity GUARANTEED by bonding curve
+**PUMP.FUN BONDING CURVE TOKENS (dexId in ['pump', 'pumpfun', 'pump.fun']):**
+- Locked liquidity GUARANTEED by bonding curve mechanism
 - UNKNOWN API responses allowed (LP is locked anyway)
 - Holder concentration checks DISABLED (LP holds 50%+)
 - Only freeze/cluster/honeypot checks block
+- All valid bonding curve dex_id variants accepted: 'pump', 'pumpfun', 'pump.fun'
 
 **PUMPSWAP TOKENS (dexId = "pumpswap"):**
 - ⚠️ PumpSwap = tokens GRADUATED from bonding curve = LP CAN BE RUGGED!

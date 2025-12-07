@@ -1040,7 +1040,9 @@ class PumpFunSecurityGate:
         dex_id_lower = (dex_id or '').lower()
         
         # 🔥 CRITICAL: Pump.fun BONDING CURVE is the ONLY state with locked liquidity guarantee
-        is_pumpfun = dex_id_lower == 'pumpfun'
+        # Accept all valid pump.fun variants: 'pump', 'pumpfun', 'pump.fun'
+        PUMPFUN_BONDING_CURVE_IDS = ['pump', 'pumpfun', 'pump.fun']
+        is_pumpfun = dex_id_lower in PUMPFUN_BONDING_CURVE_IDS
         
         # 🚨 CRITICAL FIX Dec 7, 2025: PumpSwap = GRADUATED tokens = LP CAN BE RUGGED!
         # PumpSwap is where tokens GO AFTER completing bonding curve
