@@ -1,0 +1,84 @@
+2025-12-07 01:42:36.30
+ecc84b0b
+User
+2025-12-07 00:42:36,300 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for 67Sigma41SkibidiOhio: Security BLOCKED by unknown: NON_PUMPFUN_UNLOCKED_LP: DEX=pumpswap, LP lock NOT verified
+2025-12-07 01:52:10.83
+2fa981f7
+User
+2025-12-07 00:52:10,835 - __main__ - INFO - 🔒 Running Pump.fun security verification for 67Sigma41SkibidiOhio (📅 Standard Mode)
+2025-12-07 01:52:10.83
+2fa981f7
+User
+2025-12-07 00:52:10,835 - __main__ - INFO - 📊 CHART ANALYSIS: 67Sigma41SkibidiOhio - bullish trend (score: 3, stage: growth)
+2025-12-07 01:52:25.02
+2fa981f7
+User
+2025-12-07 00:52:25,027 - __main__ - INFO - ✅ Security verification PASSED for 67Sigma41SkibidiOhio (Risk score: 0/10)
+2025-12-07 01:52:26.82
+2fa981f7
+User
+2025-12-07 00:52:26,828 - __main__ - INFO - ✅ FIRST TIME DISCOVERY: 67Sigma41SkibidiOhio - Entry MC $111,911
+2025-12-07 01:52:27.31
+2fa981f7
+User
+2025-12-07 00:52:27,316 - __main__ - INFO - 📊 Running chart analysis for 67Sigma41SkibidiOhio
+2025-12-07 01:52:27.31
+2fa981f7
+User
+2025-12-07 00:52:27,319 - social_verification - INFO - 🔍 TweetScout search strategies for 67Sigma41SkibidiOhio: ['67Sigma41SkibidiOhio', 'BRAINROT', '$BRAINROT']
+2025-12-07 01:52:27.31
+2fa981f7
+User
+2025-12-07 00:52:27,318 - __main__ - INFO - 🐦 Running social assessment for 67Sigma41SkibidiOhio
+2025-12-07 01:52:27.31
+2fa981f7
+User
+2025-12-07 00:52:27,319 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='67Sigma41SkibidiOhio'
+2025-12-07 01:52:27.31
+2fa981f7
+User
+2025-12-07 00:52:27,318 - social_verification - INFO - 🐦 Analyzing social activity for 67Sigma41SkibidiOhio (BRAINROT)
+2025-12-07 01:52:29.49
+2fa981f7
+User
+2025-12-07 00:52:29,497 - social_verification - INFO - ✅ TweetScout success for query '67Sigma41SkibidiOhio': 20 tweets found
+2025-12-07 01:52:30.03
+2fa981f7
+User
+2025-12-07 00:52:30,039 - social_verification - INFO - 📊 METRIC ANALYSIS for 67Sigma41SkibidiOhio (🚀 Fresh Launch (≤$150K, <6h)):
+2025-12-07 01:52:30.03
+2fa981f7
+User
+2025-12-07 00:52:30,039 - social_verification - INFO - ✅ TIER 2 (2/3 metrics) PASSED for 67Sigma41SkibidiOhio (TweetScout: 42.0 ≥ Required: 15, Need: 1/3)
+2025-12-07 01:52:30.04
+2fa981f7
+User
+2025-12-07 00:52:30,040 - social_verification - INFO - ✅ [SOCIAL_BONUS] 67Sigma41SkibidiOhio: Score=70/100, Boost=+15%, Tweets=20, Users=16
+2025-12-07 01:52:30.04
+2fa981f7
+User
+2025-12-07 00:52:30,040 - __main__ - INFO - ✅ Social data AVAILABLE for 67Sigma41SkibidiOhio: strong (+15% boost)
+2025-12-07 01:52:30.04
+2fa981f7
+User
+2025-12-07 00:52:30,041 - __main__ - INFO - 🧠 Analyzing historical patterns for 67Sigma41SkibidiOhio
+2025-12-07 01:52:30.57
+2fa981f7
+User
+2025-12-07 00:52:30,573 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: 67Sigma41SkibidiOhio
+2025-12-07 01:52:41.78
+2fa981f7
+User
+2025-12-07 00:52:41,782 - decision_maker - INFO - 🧪 Starting V2 conviction scoring for 67Sigma41SkibidiOhio
+2025-12-07 01:52:41.78
+2fa981f7
+User
+2025-12-07 00:52:41,784 - __main__ - INFO - 🤖 SUPER AI DECISION: 67Sigma41SkibidiOhio → LEARNING (40.0%)
+2025-12-07 01:52:41.78
+2fa981f7
+User
+2025-12-07 00:52:41,784 - super_ai - INFO - 📊 [INSUFFICIENT DATA BYPASS] 67Sigma41SkibidiOhio: Only 0 pattern matches → Force LEARNING for data collection
+2025-12-07 01:52:41.78
+2fa981f7
+User
+2025-12-07 00:52:41,784 - super_ai - INFO - 🎯 [CONVICTION] 67Sigma41SkibidiOhio scored 6/15 points

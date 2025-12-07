@@ -1,0 +1,6 @@
+"token_name","signal_type","conviction_score","ai_confidence","similarity_score","pattern_match_count","historical_win_rate","monitoring_active","created_at","market_cap_at_signal","price_at_signal"
+"67Sigma41SkibidiOhio","SELL",,,,,,"false","""2025-12-07T00:54:08.369Z""","104242","0.0001042"
+"67Sigma41SkibidiOhio","LEARNING","4","40",,"0","0","true","""2025-12-07T00:52:49.947Z""","111911.03061155492","0.000112"
+"67Sigma41SkibidiOhio","LEARNING","4","40",,"0","0","false","""2025-12-07T00:52:41.851Z""","111911.03061155492","0.000112"
+"67Sigma41SkibidiOhio","LEARNING","4","40",,"0","0","true","""2025-12-06T20:20:16.139Z""","125668.64850676118","0.0001286"
+"67Sigma41SkibidiOhio","LEARNING","4","40",,"0","0","false","""2025-12-06T20:20:09.128Z""","125668.64850676118","0.0001286"

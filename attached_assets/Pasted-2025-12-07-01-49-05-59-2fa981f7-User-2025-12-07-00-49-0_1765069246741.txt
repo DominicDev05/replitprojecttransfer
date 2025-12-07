@@ -1,0 +1,40 @@
+2025-12-07 01:49:05.59
+2fa981f7
+User
+2025-12-07 00:49:05,598 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Trump's Big Coin: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=9, cluster_percentage=0.4009470640498538, source_wallet=4BUwx3sT83SE3T1fcoU8ygyCatMDxVtYuhKEC3n7kdK7)
+2025-12-07 01:52:10.83
+2fa981f7
+User
+2025-12-07 00:52:10,835 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying E58m3WsE... (📅 MATURE - 4.8h old)
+2025-12-07 01:52:24.53
+2fa981f7
+User
+2025-12-07 00:52:24,531 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: E58m3WsE PASSED all checks in 13.70s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2025-12-07 01:55:55.78
+2fa981f7
+User
+2025-12-07 00:55:55,784 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Doctor Grok: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=8, cluster_percentage=0.3213063802017776, source_wallet=Awuqq3NHoA2qAP6Pmt7kCqcWq5GSZvUwQbYi7YAW1CQD)
+2025-12-07 01:55:56.36
+2fa981f7
+User
+2025-12-07 00:55:56,365 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying AqQ9LtkR... (🆕 FRESH - 0.1h old)
+2025-12-07 01:56:06.86
+2fa981f7
+User
+2025-12-07 00:56:06,859 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: AqQ9LtkR REJECTED - wallet_cluster_detected (10.49s)
+2025-12-07 01:56:07.35
+2fa981f7
+User
+2025-12-07 00:56:07,351 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for The Poke Kid: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=14, cluster_percentage=0.27579971960469546, source_wallet=8N3GDaZ2iwN65oxVatKTLPNooAVUJTbfiVJ1ahyqwjSk)
+2025-12-07 01:59:18.73
+2fa981f7
+User
+2025-12-07 00:59:18,735 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 9Q3UUxiS REJECTED - wallet_cluster_detected (9.54s)
+2025-12-07 01:59:19.36
+2fa981f7
+User
+2025-12-07 00:59:19,361 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Doctor Grok: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=8, cluster_percentage=0.29508904593760543, source_wallet=Awuqq3NHoA2qAP6Pmt7kCqcWq5GSZvUwQbYi7YAW1CQD)
+2025-12-07 01:59:32.39
+2fa981f7
+User
+2025-12-07 00:59:32,392 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: Bm75utdg PASSED all checks in 12.39s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
