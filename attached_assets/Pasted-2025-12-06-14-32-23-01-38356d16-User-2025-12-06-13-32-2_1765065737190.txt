@@ -1,0 +1,88 @@
+2025-12-06 14:32:23.01
+38356d16
+User
+2025-12-06 13:32:23,017 - super_ai - INFO - 📊 [ONBOARDING MODE] Using relaxed thresholds: 50% confidence, 5 conviction
+2025-12-06 16:05:04.93
+38356d16
+User
+2025-12-06 15:05:04,932 - super_ai - INFO - 📊 [ONBOARDING MODE] Using relaxed thresholds: 50% confidence, 5 conviction
+2025-12-06 16:11:45.58
+38356d16
+User
+2025-12-06 15:11:45,580 - super_ai - INFO - 📊 [ONBOARDING MODE] Using relaxed thresholds: 50% confidence, 5 conviction
+2025-12-06 16:35:07.24
+ca2c1e10
+User
+2025-12-06 15:35:07,243 - super_ai - INFO - 📊 [ONBOARDING MODE] Using relaxed thresholds: 50% confidence, 5 conviction
+2025-12-06 18:12:42.89
+ca2c1e10
+User
+2025-12-06 17:12:42,898 - super_ai - INFO - 📊 [ONBOARDING MODE] Using relaxed thresholds: 50% confidence, 5 conviction
+2025-12-06 18:15:01.47
+e84a3144
+User
+2025-12-06 17:15:01,475 - super_ai - INFO - 🚀 [ONBOARDING MODE] Database is empty - AI will approve tokens based on analysis without historical pattern matching
+2025-12-06 18:15:01.47
+e84a3144
+User
+2025-12-06 17:15:01,476 - super_ai - INFO - 🚀 [ONBOARDING MODE] Starting fresh with empty database
+2025-12-06 19:15:57.85
+a872e868
+User
+2025-12-06 18:15:57,851 - super_ai - INFO - 🚀 [ONBOARDING MODE] Database is empty - AI will approve tokens based on analysis without historical pattern matching
+2025-12-06 19:15:57.85
+a872e868
+User
+2025-12-06 18:15:57,851 - super_ai - INFO - 🚀 [ONBOARDING MODE] Starting fresh with empty database
+2025-12-06 20:22:09.63
+a85b6148
+User
+2025-12-06 19:22:09,639 - super_ai - INFO - 🚀 [ONBOARDING MODE] Database is empty - AI will approve tokens based on analysis without historical pattern matching
+2025-12-06 20:22:09.64
+a85b6148
+User
+2025-12-06 19:22:09,639 - super_ai - INFO - 🚀 [ONBOARDING MODE] Starting fresh with empty database
+2025-12-06 21:20:08.58
+a85b6148
+User
+2025-12-06 20:20:08,580 - super_ai - INFO - 🚀 [ONBOARDING MODE] Building baseline data (0/5 completed trades)
+2025-12-06 21:22:29.49
+f79b4744
+User
+2025-12-06 20:22:29,497 - super_ai - INFO - 🚀 [ONBOARDING MODE] Starting fresh with empty database
+2025-12-06 21:22:29.49
+f79b4744
+User
+2025-12-06 20:22:29,497 - super_ai - INFO - 🚀 [ONBOARDING MODE] Database is empty - AI will approve tokens based on analysis without historical pattern matching
+2025-12-06 21:30:25.43
+f79b4744
+User
+2025-12-06 20:30:25,430 - super_ai - INFO - 🚀 [ONBOARDING MODE] Building baseline data (0/5 completed trades)
+2025-12-06 22:03:05.82
+f79b4744
+User
+2025-12-06 21:03:05,822 - super_ai - INFO - 🚀 [ONBOARDING MODE] Building baseline data (0/5 completed trades)
+2025-12-06 22:32:55.14
+0750eb01
+User
+2025-12-06 21:32:55,140 - super_ai - INFO - 🚀 [ONBOARDING MODE] Database is empty - AI will approve tokens based on analysis without historical pattern matching
+2025-12-06 22:32:55.14
+0750eb01
+User
+2025-12-06 21:32:55,140 - super_ai - INFO - 🚀 [ONBOARDING MODE] Starting fresh with empty database
+2025-12-06 23:21:20.33
+cb44fd51
+User
+2025-12-06 22:21:20,336 - super_ai - INFO - 🚀 [ONBOARDING MODE] Database is empty - AI will approve tokens based on analysis without historical pattern matching
+2025-12-06 23:21:20.33
+cb44fd51
+User
+2025-12-06 22:21:20,337 - super_ai - INFO - 🚀 [ONBOARDING MODE] Starting fresh with empty database
+2025-12-07 00:19:50.05
+ecc84b0b
+User
+2025-12-06 23:19:50,059 - super_ai - INFO - 🚀 [ONBOARDING MODE] Starting fresh with empty database
+2025-12-07 00:19:50.05
+ecc84b0b
+User
+2025-12-06 23:19:50,058 - super_ai - INFO - 🚀 [ONBOARDING MODE] Database is empty - AI will approve tokens based on analysis without historical pattern matching

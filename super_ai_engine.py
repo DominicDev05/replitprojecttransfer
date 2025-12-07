@@ -122,19 +122,64 @@ class SuperAIEngine:
                     logger.info(f"✅ [DATABASE] Loaded {db_records_loaded} historical trades from token_performance table")
                     
                 except Exception as e:
-                    logger.warning(f"⚠️ Could not load from database: {e}")
-            
-            # 🆕 FIX (Nov 29, 2025): NO JSON FALLBACK - Database is the only source of truth
-            # During onboarding with empty database, AI will work without historical patterns
-            # It will approve tokens based on current analysis even without matching history
+                    logger.warning(f"⚠️ Could not load from token_performance: {e}")
+                
+                # 🔥 FIX Dec 7, 2025: ALSO load from signal_history as secondary source
+                # token_performance may not have ROI data yet, but signal_history has entry data
+                # This allows similarity matching on entry characteristics even without outcomes
+                if db_records_loaded < 10:  # Need more data
+                    try:
+                        from models import SignalHistory
+                        signal_records = self.db_session.query(SignalHistory).filter(
+                            SignalHistory.signal_type.in_(['LEARNING', 'BUY'])
+                        ).order_by(SignalHistory.created_at.desc()).limit(200).all()
+                        
+                        signal_history_loaded = 0
+                        seen_addresses = {s.get('token_address') for s in all_signals}
+                        
+                        for record in signal_records:
+                            # Skip duplicates (already loaded from token_performance)
+                            if record.token_address in seen_addresses:
+                                continue
+                            
+                            signal = {
+                                'token_name': record.token_name,
+                                'token_symbol': record.token_symbol,
+                                'token_address': record.token_address,
+                                'market_cap': record.market_cap_at_signal or 0,
+                                'liquidity': 0,  # Not stored in signal_history
+                                'social_score': record.social_score or 50,
+                                'age_hours': 12.0,  # Default
+                                'tweet_count': record.tweet_count or 0,
+                                'unique_users': record.unique_users or 0,
+                                'volume_24h': 0,
+                                'conviction_score': record.conviction_score or 0,
+                                'final_roi': record.final_roi or 0,
+                                'max_roi': record.max_multiplier or 0,
+                                'was_profitable': (record.final_roi or 0) > 0,
+                                'hours_held': 0,
+                                'outcome_category': 'LEARNING_DATA',
+                                'data_source': 'signal_history'
+                            }
+                            all_signals.append(signal)
+                            seen_addresses.add(record.token_address)
+                            signal_history_loaded += 1
+                        
+                        if signal_history_loaded > 0:
+                            logger.info(f"✅ [DATABASE] Also loaded {signal_history_loaded} records from signal_history (total: {len(all_signals)})")
+                    except Exception as e:
+                        logger.warning(f"⚠️ Could not load from signal_history: {e}")
             
             self.historical_data = all_signals
             
-            if db_records_loaded == 0:
+            if len(all_signals) == 0:
                 logger.info("🚀 [ONBOARDING MODE] Database is empty - AI will approve tokens based on analysis without historical pattern matching")
                 logger.info("📊 First ~50 tokens will build the learning baseline for future pattern matching")
+            elif len(all_signals) < 5:
+                logger.info(f"🚀 [ONBOARDING MODE] Building baseline data ({len(all_signals)}/5 completed trades)")
+                logger.info("📊 AI will approve tokens to collect outcome data for pattern learning")
             else:
-                logger.info(f"📊 TOTAL: {len(all_signals)} historical patterns loaded from database")
+                logger.info(f"📊 TOTAL: {len(all_signals)} historical patterns loaded - SIMILARITY MATCHING ACTIVE")
             
         except Exception as e:
             logger.error(f"❌ Error loading historical data: {e}", exc_info=True)
