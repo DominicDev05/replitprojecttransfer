@@ -1039,23 +1039,29 @@ class PumpFunSecurityGate:
         # Normalize dex_id for comparison - handle all variants
         dex_id_lower = (dex_id or '').lower()
         
-        # 🔥 CRITICAL: Pump.fun is the ONLY DEX with locked liquidity guarantee
+        # 🔥 CRITICAL: Pump.fun BONDING CURVE is the ONLY state with locked liquidity guarantee
         is_pumpfun = dex_id_lower == 'pumpfun'
         
-        # 🔥 FIX Dec 7, 2025: PumpSwap = Pump.fun graduated tokens, NOT Raydium!
-        # PumpSwap is Pump.fun's own AMM for tokens that completed bonding curve
+        # 🚨 CRITICAL FIX Dec 7, 2025: PumpSwap = GRADUATED tokens = LP CAN BE RUGGED!
+        # PumpSwap is where tokens GO AFTER completing bonding curve
+        # Once graduated, the LP lock from bonding curve is GONE - creator can rug!
+        # PumpSwap tokens MUST require LP lock verification just like Raydium!
         is_pumpswap = dex_id_lower == 'pumpswap'
         
-        # All other DEXes require LP lock verification (NOT including PumpSwap!)
+        # All DEXes except Pump.fun bonding curve require LP lock verification
+        # This INCLUDES PumpSwap - graduated tokens can rug!
         raydium_variants = ['raydium', 'raydium-amm', 'raydium-clmm', 'orca', 'meteora', 'meteora-dynamic', 'meteora-dlmm', 'jupiter', 'jupiter-swap']
         is_raydium = any(variant in dex_id_lower for variant in ['raydium', 'orca', 'meteora', 'jupiter']) or dex_id_lower in raydium_variants
         
+        # 🔥 NEW: Tokens requiring LP lock verification (NOT on Pump.fun bonding curve)
+        requires_lp_verification = is_pumpswap or is_raydium or (not is_pumpfun and dex_id)
+        
         if is_pumpfun:
-            dex_label = "🎯 PUMP.FUN (locked LP)"
+            dex_label = "🎯 PUMP.FUN BONDING CURVE (locked LP)"
         elif is_pumpswap:
-            dex_label = "🎯 PUMPSWAP (Pump.fun graduated - LP trusted)"
+            dex_label = "⚠️ PUMPSWAP (graduated - LP lock verification REQUIRED)"
         elif is_raydium:
-            dex_label = f"⚠️ {(dex_id or 'unknown').upper()} (LP NOT guaranteed locked)"
+            dex_label = f"⚠️ {(dex_id or 'unknown').upper()} (LP lock verification REQUIRED)"
         else:
             dex_label = f"❓ UNKNOWN DEX ({dex_id or 'not detected'})"
         
@@ -1089,54 +1095,55 @@ class PumpFunSecurityGate:
         if holder_result.result == CheckResult.BLOCK:
             return await self._compile_rejection(token_address, all_checks, holder_result.reason, start_time)
         
-        # Decision logic: DEX-AWARE Security (Dec 6, 2025)
+        # Decision logic: DEX-AWARE Security (Dec 7, 2025 - CORRECTED)
         # 
-        # 🔥 CRITICAL FIX Dec 7, 2025: Pump.fun AND PumpSwap are trusted!
-        # - Pump.fun: UNKNOWN is OK (locked liquidity guarantee)
-        # - PumpSwap: UNKNOWN is OK (graduated from Pump.fun, LP trusted)
-        # - Raydium/Other: UNKNOWN allowed if critical checks pass
-        # - Unknown DEX: UNKNOWN allowed with warning
+        # 🚨 CRITICAL: Only Pump.fun BONDING CURVE has locked LP guarantee!
+        # - Pump.fun bonding curve: UNKNOWN is OK (LP locked by mechanism)
+        # - PumpSwap (graduated): LP NOT locked! Require LP lock verification
+        # - Raydium/Other: LP NOT locked! Require LP lock verification
         
         has_unknown = any(check[1].result == CheckResult.UNKNOWN for check in all_checks)
         has_explicit_block = any(check[1].result == CheckResult.BLOCK for check in all_checks)
         
         # If we got this far, no explicit BLOCKs (they would have returned early above)
-        # 🔥 FIX: is_pumpswap now defined earlier at line 1050
         
         if has_unknown:
             unknown_checks = [check[0] for check in all_checks if check[1].result == CheckResult.UNKNOWN]
             passed_checks = [check[0] for check in all_checks if check[1].result == CheckResult.PASS]
             
-            # 🔥 FIX Dec 7, 2025: Both Pump.fun AND PumpSwap are trusted with UNKNOWN
-            if is_pumpfun or is_pumpswap:
-                # Pump.fun ecosystem tokens: UNKNOWN is OK (locked liquidity protects us)
-                dex_name = "PUMP.FUN" if is_pumpfun else "PUMPSWAP"
-                logger.info(f"✅ {dex_name} PASS (PARTIAL): {token_address[:8]} - UNKNOWN APIs allowed")
+            # 🔥 CORRECTED: Only Pump.fun BONDING CURVE is trusted with UNKNOWN
+            if is_pumpfun:
+                # Pump.fun bonding curve: UNKNOWN is OK (locked liquidity protects us)
+                logger.info(f"✅ PUMP.FUN BONDING CURVE PASS (PARTIAL): {token_address[:8]} - UNKNOWN APIs allowed")
                 logger.info(f"   ✅ Passed checks: {', '.join(passed_checks) if passed_checks else 'none'}")
-                logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (non-blocking for Pump.fun ecosystem)")
-                logger.info(f"   🔒 Protection: {'Pump.fun bonding curve' if is_pumpfun else 'PumpSwap graduated from Pump.fun'} - LP trusted")
+                logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (non-blocking for bonding curve)")
+                logger.info(f"   🔒 Protection: Pump.fun bonding curve - LP is locked by mechanism")
             else:
-                # Non-Pump.fun tokens: Check if critical checks PASSED
+                # Non-bonding-curve tokens (including PumpSwap): Check if critical checks PASSED
                 critical_passed = 'on_chain' in passed_checks or 'holders' in passed_checks
                 
                 if critical_passed:
-                    # ✅ ALLOW: GoPlus UNKNOWN but critical security checks PASSED
-                    logger.info(f"✅ NON-PUMPFUN PASS (PARTIAL): {token_address[:8]} - UNKNOWN APIs allowed (critical checks passed)")
+                    # ✅ ALLOW security check to continue: GoPlus UNKNOWN but critical checks PASSED
+                    # Still need LP lock verification below!
+                    logger.info(f"✅ SECURITY CHECK PASS (PARTIAL): {token_address[:8]} - UNKNOWN APIs allowed (critical checks passed)")
                     logger.info(f"   📍 DEX: {dex_id or 'unknown'}")
                     logger.info(f"   ✅ Passed checks: {', '.join(passed_checks)}")
-                    logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (non-blocking since critical checks passed)")
+                    logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (non-blocking)")
+                    logger.info(f"   ⚠️ NOTE: Still requires LP lock verification below!")
                 else:
-                    # ⚠️ CAUTION but ALLOW: Log warning but don't block
-                    logger.warning(f"⚠️ NON-PUMPFUN CAUTION: {token_address[:8]} - No critical checks passed")
+                    # ⚠️ CAUTION but ALLOW security check to continue
+                    logger.warning(f"⚠️ SECURITY CAUTION: {token_address[:8]} - No critical checks passed")
                     logger.info(f"   📍 DEX: {dex_id or 'unknown'}")
                     logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (allowing with warning)")
+                    logger.info(f"   ⚠️ NOTE: Still requires LP lock verification below!")
             
             # IMPORTANT: If cluster check is UNKNOWN, log extra warning (but still allow)
             if 'holders' in unknown_checks:
                 logger.warning(f"   ⚠️ Cluster check was UNKNOWN - holder data unavailable")
         
-        # Only require LP lock verification for pure Raydium tokens (not Pump.fun ecosystem)
-        if not is_pumpfun and not is_pumpswap:
+        # 🚨 LP LOCK VERIFICATION - Required for ALL tokens except Pump.fun bonding curve
+        # PumpSwap, Raydium, Meteora, etc. - ALL require LP lock verification!
+        if requires_lp_verification:
             # For Raydium tokens, we need explicit LP lock proof
             lp_locked = False
             lp_lock_source = "none"
@@ -1163,27 +1170,26 @@ class PumpFunSecurityGate:
                                 lp_lock_source = f"LP burned {lp_burn_pct:.1f}%"
             
             if not lp_locked:
-                logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - Raydium token without LP lock verification")
-                logger.error(f"   📍 DEX: {dex_id or 'unknown'} - LP lock NOT confirmed")
-                logger.error(f"   🔒 REASON: Raydium tokens can rug without locked LP")
+                # 🚨 BLOCK: Non-bonding-curve token without LP lock = rug risk!
+                dex_name = (dex_id or 'unknown').upper()
+                logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - {dex_name} token without LP lock verification")
+                logger.error(f"   📍 DEX: {dex_name} - LP lock NOT confirmed")
+                logger.error(f"   🔒 REASON: Graduated/non-bonding-curve tokens can rug without locked LP")
                 
                 duration = time.time() - start_time
                 return (False, {
                     'token_address': token_address,
                     'is_safe': False,
-                    'rejection_reason': f'RAYDIUM_UNLOCKED_LP: DEX={dex_id or "unknown"}, LP lock NOT verified',
+                    'rejection_reason': f'UNLOCKED_LP: DEX={dex_name}, LP lock NOT verified',
                     'dex_platform': dex_id or 'unknown',
                     'verification_time': duration,
                     'lp_locked': False,
                     'lp_lock_source': lp_lock_source,
-                    'risk_explanation': 'Raydium tokens without verified LP lock can be rugged.',
+                    'risk_explanation': f'{dex_name} tokens without verified LP lock can be rugged.',
                     'blocked_by': 'LP_LOCK_VERIFICATION'
                 })
             else:
                 logger.info(f"✅ LP LOCK VERIFIED: {token_address[:8]} - {lp_lock_source}")
-        elif is_pumpswap:
-            # PumpSwap = Pump.fun graduated tokens, LP lock not required
-            logger.info(f"✅ PUMPSWAP PASS: {token_address[:8]} - Pump.fun graduated token (LP lock inherited)")
         
         # ✅ ALL CHECKS PASSED
         duration = time.time() - start_time

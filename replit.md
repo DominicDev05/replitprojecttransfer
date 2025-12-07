@@ -31,10 +31,11 @@ Security gate now has **DEX-AWARE liquidity lock verification**. Different rules
 - Only freeze/cluster/honeypot checks block
 
 **PUMPSWAP TOKENS (dexId = "pumpswap"):**
-- ✅ PumpSwap is Pump.fun's own AMM - tokens graduated from bonding curve
-- Treated like Pump.fun tokens (LP lock inherited from graduation)
-- UNKNOWN GoPlus API responses = ALLOW
-- No additional LP lock verification required
+- ⚠️ PumpSwap = tokens GRADUATED from bonding curve = LP CAN BE RUGGED!
+- Once graduated, the bonding curve LP lock is GONE
+- LP lock verification REQUIRED just like Raydium
+- UNKNOWN GoPlus API responses = ALLOW if critical checks pass
+- Must have explicit LP lock proof from DexScreener
 
 **RAYDIUM TOKENS (dexId = "raydium"):**
 - ⚠️ Pure Raydium tokens still require LP lock verification
@@ -48,7 +49,7 @@ Security gate now has **DEX-AWARE liquidity lock verification**. Different rules
 
 **INCIDENT Dec 6, 2025:** A Raydium/PumpSwap token with UNLOCKED liquidity passed through as a LEARNING signal. Root cause: security gate assumed ALL tokens were Pump.fun. Fixed by adding DEX detection and requiring LP lock proof for non-Pump.fun tokens.
 
-**FIX Dec 7, 2025:** PumpSwap tokens were incorrectly included in `raydium_variants` list, causing them to be blocked for "LP NOT guaranteed locked" despite being Pump.fun graduated tokens. Fixed by: (1) Moving PumpSwap detection before Raydium detection, (2) Removing 'pumpswap' from raydium_variants, (3) Treating PumpSwap like Pump.fun in UNKNOWN API response handling.
+**FIX Dec 7, 2025 (v2 - CORRECTED):** PumpSwap tokens were INCORRECTLY trusted as having locked LP. Reality: PumpSwap = GRADUATED from bonding curve = LP CAN BE RUGGED. Fixed by: (1) Adding `requires_lp_verification` flag for ALL non-Pump.fun bonding curve tokens, (2) PumpSwap now requires LP lock proof just like Raydium, (3) Only Pump.fun bonding curve tokens (dexId="pumpfun") are trusted without LP verification.
 
 ### Backend and Infrastructure
 The system is built on a Flask web application with an event-driven, queue-based architecture. It features a self-healing design with API failure detection, circuit breakers, auto-restarts, and a caching layer. Offline operation is supported via persistent storage and background synchronization. PostgreSQL connections include retry logic and session refreshing, with database-backed production logging. Data storage uses JSON-based token memory, bulletproof tracking, and three-layer deduplication.
