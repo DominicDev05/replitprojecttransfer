@@ -1,0 +1,88 @@
+2025-12-06 23:19:52.73
+40f1eeed
+User
+2025-12-06 22:19:52,737 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Where You Going Hemmy?: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-06 23:20:08.60
+40f1eeed
+User
+2025-12-06 22:20:08,607 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for 67Sigma41SkibidiOhio: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-06 23:21:36.73
+cb44fd51
+User
+2025-12-06 22:21:36,736 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Safemooncoin: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-06 23:22:03.87
+cb44fd51
+User
+2025-12-06 22:22:03,873 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Where You Going Hemmy?: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-06 23:22:17.13
+cb44fd51
+User
+2025-12-06 22:22:17,134 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for 67Sigma41SkibidiOhio: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-06 23:29:42.46
+cb44fd51
+User
+2025-12-06 22:29:42,460 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Dogcoin: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-06 23:33:13.28
+cb44fd51
+User
+2025-12-06 22:33:13,282 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for 67Sigma41SkibidiOhio: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-06 23:33:23.60
+cb44fd51
+User
+2025-12-06 22:33:23,601 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Ibrl: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-06 23:36:29.29
+cb44fd51
+User
+2025-12-06 22:36:29,293 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for 67Sigma41SkibidiOhio: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-06 23:43:54.64
+cb44fd51
+User
+2025-12-06 22:43:54,642 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Ibrl: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-06 23:57:05.56
+cb44fd51
+User
+2025-12-06 22:57:05,561 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Panic Dog: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-07 00:06:39.00
+cb44fd51
+User
+2025-12-06 23:06:39,006 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Panic Dog: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-07 00:10:20.38
+cb44fd51
+User
+2025-12-06 23:10:20,382 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Dogcoin: Security BLOCKED by unknown: NON_PUMPFUN_INCOMPLETE_SECURITY: DEX=pumpswap, Unknown checks: goplus
+2025-12-07 00:26:34.55
+ecc84b0b
+User
+2025-12-06 23:26:34,555 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Where You Going Hemmy?: Security BLOCKED by unknown: NON_PUMPFUN_UNLOCKED_LP: DEX=pumpswap, LP lock NOT verified
+2025-12-07 00:33:44.22
+ecc84b0b
+User
+2025-12-06 23:33:44,227 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Dogcoin: Security BLOCKED by unknown: NON_PUMPFUN_UNLOCKED_LP: DEX=pumpswap, LP lock NOT verified
+2025-12-07 00:40:12.49
+ecc84b0b
+User
+2025-12-06 23:40:12,493 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Where You Going Hemmy?: Security BLOCKED by unknown: NON_PUMPFUN_UNLOCKED_LP: DEX=pumpswap, LP lock NOT verified
+2025-12-07 00:43:39.40
+ecc84b0b
+User
+2025-12-06 23:43:39,405 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Where You Going Hemmy?: Security BLOCKED by unknown: NON_PUMPFUN_UNLOCKED_LP: DEX=pumpswap, LP lock NOT verified
+2025-12-07 00:46:54.42
+ecc84b0b
+User
+2025-12-06 23:46:54,429 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Where You Going Hemmy?: Security BLOCKED by unknown: NON_PUMPFUN_UNLOCKED_LP: DEX=pumpswap, LP lock NOT verified
+2025-12-07 00:47:13.24
+ecc84b0b
+User
+2025-12-06 23:47:13,240 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Dogcoin: Security BLOCKED by unknown: NON_PUMPFUN_UNLOCKED_LP: DEX=pumpswap, LP lock NOT verified
+2025-12-07 00:53:43.32
+ecc84b0b
+User
+2025-12-06 23:53:43,329 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for NVIDIA coin AI+: Security BLOCKED by unknown: NON_PUMPFUN_UNLOCKED_LP: DEX=pumpswap, LP lock NOT verified
+2025-12-07 01:00:23.77
+ecc84b0b
+User
+2025-12-07 00:00:23,775 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Where You Going Hemmy?: Security BLOCKED by unknown: NON_PUMPFUN_UNLOCKED_LP: DEX=pumpswap, LP lock NOT verified
+2025-12-07 01:00:38.59
+ecc84b0b
+User
+2025-12-07 00:00:38,594 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Dogcoin: Security BLOCKED by unknown: NON_PUMPFUN_UNLOCKED_LP: DEX=pumpswap, LP lock NOT verified

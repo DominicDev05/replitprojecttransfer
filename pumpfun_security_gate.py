@@ -1130,16 +1130,18 @@ class PumpFunSecurityGate:
             if 'holders' in unknown_checks:
                 logger.warning(f"   ⚠️ Cluster check was UNKNOWN - holder data unavailable")
         
-        # 🔥 CRITICAL CHECK: Non-Pump.fun tokens MUST have explicit LP lock proof
-        # This is the PRIMARY defense against rug pulls on Raydium/PumpSwap
-        if not is_pumpfun:
-            # For non-Pump.fun tokens, we need explicit LP lock proof
-            # Check ALL possible LP lock indicators from DexScreener
+        # 🔥 FIX Dec 7, 2025: PumpSwap tokens are Pump.fun GRADUATED tokens
+        # PumpSwap is Pump.fun's own AMM - tokens migrate here after completing bonding curve
+        # These tokens have already proven commitment, treat them like Pump.fun tokens
+        is_pumpswap = dex_id and dex_id.lower() == 'pumpswap'
+        
+        # Only require LP lock verification for pure Raydium tokens (not Pump.fun ecosystem)
+        if not is_pumpfun and not is_pumpswap:
+            # For Raydium tokens, we need explicit LP lock proof
             lp_locked = False
             lp_lock_source = "none"
             
             if dexscreener_data:
-                # Check multiple LP lock indicators
                 if dexscreener_data.get('is_liquidity_locked'):
                     lp_locked = True
                     lp_lock_source = "dexscreener.is_liquidity_locked"
@@ -1148,42 +1150,40 @@ class PumpFunSecurityGate:
                     pairs = dexscreener_data.get('pairs', [])
                     if pairs:
                         pair = pairs[0]
-                        # Check liquidity.locked flag
                         if pair.get('liquidity', {}).get('locked'):
                             lp_locked = True
                             lp_lock_source = "pair.liquidity.locked"
-                        # Check info.locked field (some tokens use this)
                         if not lp_locked and pair.get('info', {}).get('locked'):
                             lp_locked = True
                             lp_lock_source = "pair.info.locked"
-                        # Check for LP burn (burned LP = effectively locked)
                         if not lp_locked:
                             lp_burn_pct = pair.get('info', {}).get('lpBurnedPercent', 0)
-                            if lp_burn_pct >= 95:  # 95%+ burned = safe
+                            if lp_burn_pct >= 95:
                                 lp_locked = True
                                 lp_lock_source = f"LP burned {lp_burn_pct:.1f}%"
             
             if not lp_locked:
-                logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - Non-Pump.fun token without LP lock verification")
+                logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - Raydium token without LP lock verification")
                 logger.error(f"   📍 DEX: {dex_id or 'unknown'} - LP lock NOT confirmed")
-                logger.error(f"   🔒 REASON: Raydium/PumpSwap tokens can rug at any time without locked LP")
-                logger.error(f"   ❌ Checked indicators: is_liquidity_locked, liquidity.locked, info.locked, lpBurnedPercent")
-                logger.error(f"   ⚠️ ACTION: This token was correctly BLOCKED to prevent potential rug pull")
+                logger.error(f"   🔒 REASON: Raydium tokens can rug without locked LP")
                 
                 duration = time.time() - start_time
                 return (False, {
                     'token_address': token_address,
                     'is_safe': False,
-                    'rejection_reason': f'NON_PUMPFUN_UNLOCKED_LP: DEX={dex_id or "unknown"}, LP lock NOT verified',
+                    'rejection_reason': f'RAYDIUM_UNLOCKED_LP: DEX={dex_id or "unknown"}, LP lock NOT verified',
                     'dex_platform': dex_id or 'unknown',
                     'verification_time': duration,
                     'lp_locked': False,
                     'lp_lock_source': lp_lock_source,
-                    'risk_explanation': 'Raydium/PumpSwap tokens without verified LP lock can be rugged at any time. The dev can pull liquidity and dump.',
+                    'risk_explanation': 'Raydium tokens without verified LP lock can be rugged.',
                     'blocked_by': 'LP_LOCK_VERIFICATION'
                 })
             else:
                 logger.info(f"✅ LP LOCK VERIFIED: {token_address[:8]} - {lp_lock_source}")
+        elif is_pumpswap:
+            # PumpSwap = Pump.fun graduated tokens, LP lock not required
+            logger.info(f"✅ PUMPSWAP PASS: {token_address[:8]} - Pump.fun graduated token (LP lock inherited)")
         
         # ✅ ALL CHECKS PASSED
         duration = time.time() - start_time

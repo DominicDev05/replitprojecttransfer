@@ -1,0 +1,88 @@
+2025-12-07 00:50:26.41
+ecc84b0b
+User
+2025-12-06 23:50:26,415 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: FggxVN8y REJECTED - wallet_cluster_detected (8.95s)
+2025-12-07 00:50:27.04
+ecc84b0b
+User
+2025-12-06 23:50:27,040 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Good Friday: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=15, cluster_percentage=0.9854081456468083, source_wallet=8N3GDaZ2iwN65oxVatKTLPNooAVUJTbfiVJ1ahyqwjSk)
+2025-12-07 00:56:58.04
+ecc84b0b
+User
+2025-12-06 23:56:58,040 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: GCYR7joJ - wallet_cluster_detected
+2025-12-07 00:56:58.04
+ecc84b0b
+User
+2025-12-06 23:56:58,040 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: GCYR7joJ REJECTED - wallet_cluster_detected (9.19s)
+2025-12-07 00:56:58.52
+ecc84b0b
+User
+2025-12-06 23:56:58,525 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Antscoin: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=14, cluster_percentage=0.6494875834425653, source_wallet=2yVyVvPHFGzLLtAutvbkey8cSvvmv1SzpkWDTLRCiMYn)
+2025-12-07 01:03:54.83
+ecc84b0b
+User
+2025-12-07 00:03:54,839 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: 5aoVXvJW - wallet_cluster_detected
+2025-12-07 01:03:54.84
+ecc84b0b
+User
+2025-12-07 00:03:54,839 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 5aoVXvJW REJECTED - wallet_cluster_detected (12.25s)
+2025-12-07 01:03:55.33
+ecc84b0b
+User
+2025-12-07 00:03:55,333 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for NVIDIA coin AI+: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=8, cluster_percentage=0.33993344745675386, source_wallet=GTJG91f2MSXaVuKP9qsH6qFinVR6StZo34Dqz8HAZ4Ri)
+2025-12-07 01:06:58.78
+ecc84b0b
+User
+2025-12-07 00:06:58,781 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 5aoVXvJW REJECTED - wallet_cluster_detected (0.00s)
+2025-12-07 01:06:59.28
+ecc84b0b
+User
+2025-12-07 00:06:59,288 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for NVIDIA coin AI+: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=8, cluster_percentage=0.33993344745675386, source_wallet=GTJG91f2MSXaVuKP9qsH6qFinVR6StZo34Dqz8HAZ4Ri)
+2025-12-07 01:07:13.07
+ecc84b0b
+User
+2025-12-07 00:07:13,071 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: usXs9QaJ - wallet_cluster_detected
+2025-12-07 01:07:13.07
+ecc84b0b
+User
+2025-12-07 00:07:13,071 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: usXs9QaJ REJECTED - wallet_cluster_detected (13.21s)
+2025-12-07 01:07:13.53
+ecc84b0b
+User
+2025-12-07 00:07:13,539 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Trump's Big Coin: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=11, cluster_percentage=0.40094345652236557, source_wallet=4BUwx3sT83SE3T1fcoU8ygyCatMDxVtYuhKEC3n7kdK7)
+2025-12-07 01:07:29.31
+ecc84b0b
+User
+2025-12-07 00:07:29,319 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: 9N9GvUED - wallet_cluster_detected
+2025-12-07 01:07:29.32
+ecc84b0b
+User
+2025-12-07 00:07:29,319 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 9N9GvUED REJECTED - wallet_cluster_detected (14.28s)
+2025-12-07 01:07:29.78
+ecc84b0b
+User
+2025-12-07 00:07:29,786 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for MINERMOLE: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=11, cluster_percentage=0.9591012967295716, source_wallet=8N3GDaZ2iwN65oxVatKTLPNooAVUJTbfiVJ1ahyqwjSk)
+2025-12-07 01:10:33.88
+ecc84b0b
+User
+2025-12-07 00:10:33,885 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 5aoVXvJW REJECTED - wallet_cluster_detected (0.00s)
+2025-12-07 01:10:34.39
+ecc84b0b
+User
+2025-12-07 00:10:34,399 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for NVIDIA coin AI+: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=8, cluster_percentage=0.33993344745675386, source_wallet=GTJG91f2MSXaVuKP9qsH6qFinVR6StZo34Dqz8HAZ4Ri)
+2025-12-07 01:13:49.74
+ecc84b0b
+User
+2025-12-07 00:13:49,744 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: 6YBNYSMc - wallet_cluster_detected
+2025-12-07 01:13:49.74
+ecc84b0b
+User
+2025-12-07 00:13:49,745 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 6YBNYSMc REJECTED - wallet_cluster_detected (11.58s)
+2025-12-07 01:13:50.21
+ecc84b0b
+User
+2025-12-07 00:13:50,219 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for NVIDIA: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=13, cluster_percentage=0.9625430398609376, source_wallet=62qc2CNXwrYqQScmEdiZFFAnJR262PxWEuNQtxfafNgV)
+2025-12-07 01:13:51.28
+ecc84b0b
+User
+2025-12-07 00:13:51,281 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for MINERMOLE: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=11, cluster_percentage=0.9591012967295716, source_wallet=8N3GDaZ2iwN65oxVatKTLPNooAVUJTbfiVJ1ahyqwjSk)

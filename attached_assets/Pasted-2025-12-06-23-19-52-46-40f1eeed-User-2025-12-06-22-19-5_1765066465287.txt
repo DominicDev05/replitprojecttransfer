@@ -1,0 +1,88 @@
+2025-12-06 23:19:52.46
+40f1eeed
+User
+2025-12-06 22:19:52,468 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: 8NnTZLob - Non-Pump.fun token with incomplete security verification
+2025-12-06 23:20:08.35
+40f1eeed
+User
+2025-12-06 22:20:08,358 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: E58m3WsE - Non-Pump.fun token with incomplete security verification
+2025-12-06 23:21:36.49
+cb44fd51
+User
+2025-12-06 22:21:36,490 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: 79biYcFc - Non-Pump.fun token with incomplete security verification
+2025-12-06 23:22:03.63
+cb44fd51
+User
+2025-12-06 22:22:03,630 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: 8NnTZLob - Non-Pump.fun token with incomplete security verification
+2025-12-06 23:22:16.89
+cb44fd51
+User
+2025-12-06 22:22:16,891 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: E58m3WsE - Non-Pump.fun token with incomplete security verification
+2025-12-06 23:29:42.21
+cb44fd51
+User
+2025-12-06 22:29:42,216 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: Bm75utdg - Non-Pump.fun token with incomplete security verification
+2025-12-06 23:33:13.03
+cb44fd51
+User
+2025-12-06 22:33:13,034 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: E58m3WsE - Non-Pump.fun token with incomplete security verification
+2025-12-06 23:33:23.34
+cb44fd51
+User
+2025-12-06 22:33:23,348 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: 7rpusxyj - Non-Pump.fun token with incomplete security verification
+2025-12-06 23:36:29.05
+cb44fd51
+User
+2025-12-06 22:36:29,058 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: E58m3WsE - Non-Pump.fun token with incomplete security verification
+2025-12-06 23:43:54.40
+cb44fd51
+User
+2025-12-06 22:43:54,402 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: 7rpusxyj - Non-Pump.fun token with incomplete security verification
+2025-12-06 23:57:05.31
+cb44fd51
+User
+2025-12-06 22:57:05,316 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: 7bU5YHcv - Non-Pump.fun token with incomplete security verification
+2025-12-07 00:06:38.76
+cb44fd51
+User
+2025-12-06 23:06:38,765 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: 7bU5YHcv - Non-Pump.fun token with incomplete security verification
+2025-12-07 00:10:20.14
+cb44fd51
+User
+2025-12-06 23:10:20,141 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: Bm75utdg - Non-Pump.fun token with incomplete security verification
+2025-12-07 00:26:34.28
+ecc84b0b
+User
+2025-12-06 23:26:34,284 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: 8NnTZLob - Non-Pump.fun token without LP lock verification
+2025-12-07 00:33:43.98
+ecc84b0b
+User
+2025-12-06 23:33:43,980 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: Bm75utdg - Non-Pump.fun token without LP lock verification
+2025-12-07 00:40:12.21
+ecc84b0b
+User
+2025-12-06 23:40:12,211 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: 8NnTZLob - Non-Pump.fun token without LP lock verification
+2025-12-07 00:43:39.13
+ecc84b0b
+User
+2025-12-06 23:43:39,133 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: 8NnTZLob - Non-Pump.fun token without LP lock verification
+2025-12-07 00:46:54.08
+ecc84b0b
+User
+2025-12-06 23:46:54,083 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: 8NnTZLob - Non-Pump.fun token without LP lock verification
+2025-12-07 00:47:12.92
+ecc84b0b
+User
+2025-12-06 23:47:12,928 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: Bm75utdg - Non-Pump.fun token without LP lock verification
+2025-12-07 00:53:43.03
+ecc84b0b
+User
+2025-12-06 23:53:43,037 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: 5aoVXvJW - Non-Pump.fun token without LP lock verification
+2025-12-07 01:00:23.52
+ecc84b0b
+User
+2025-12-07 00:00:23,527 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: 8NnTZLob - Non-Pump.fun token without LP lock verification
+2025-12-07 01:00:38.34
+ecc84b0b
+User
+2025-12-07 00:00:38,345 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: Bm75utdg - Non-Pump.fun token without LP lock verification
