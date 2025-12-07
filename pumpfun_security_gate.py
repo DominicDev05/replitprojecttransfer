@@ -1042,13 +1042,18 @@ class PumpFunSecurityGate:
         # 🔥 CRITICAL: Pump.fun is the ONLY DEX with locked liquidity guarantee
         is_pumpfun = dex_id_lower == 'pumpfun'
         
-        # All other DEXes require LP lock verification
-        # Include all variants: raydium-amm, raydium-clmm, pumpswap, etc.
-        raydium_variants = ['raydium', 'raydium-amm', 'raydium-clmm', 'pumpswap', 'orca', 'meteora', 'meteora-dynamic', 'meteora-dlmm', 'jupiter', 'jupiter-swap']
-        is_raydium = any(variant in dex_id_lower for variant in ['raydium', 'pumpswap', 'orca', 'meteora', 'jupiter']) or dex_id_lower in raydium_variants
+        # 🔥 FIX Dec 7, 2025: PumpSwap = Pump.fun graduated tokens, NOT Raydium!
+        # PumpSwap is Pump.fun's own AMM for tokens that completed bonding curve
+        is_pumpswap = dex_id_lower == 'pumpswap'
+        
+        # All other DEXes require LP lock verification (NOT including PumpSwap!)
+        raydium_variants = ['raydium', 'raydium-amm', 'raydium-clmm', 'orca', 'meteora', 'meteora-dynamic', 'meteora-dlmm', 'jupiter', 'jupiter-swap']
+        is_raydium = any(variant in dex_id_lower for variant in ['raydium', 'orca', 'meteora', 'jupiter']) or dex_id_lower in raydium_variants
         
         if is_pumpfun:
             dex_label = "🎯 PUMP.FUN (locked LP)"
+        elif is_pumpswap:
+            dex_label = "🎯 PUMPSWAP (Pump.fun graduated - LP trusted)"
         elif is_raydium:
             dex_label = f"⚠️ {(dex_id or 'unknown').upper()} (LP NOT guaranteed locked)"
         else:
@@ -1086,26 +1091,32 @@ class PumpFunSecurityGate:
         
         # Decision logic: DEX-AWARE Security (Dec 6, 2025)
         # 
-        # 🔥 CRITICAL FIX: Only apply lenient rules for ACTUAL Pump.fun tokens!
+        # 🔥 CRITICAL FIX Dec 7, 2025: Pump.fun AND PumpSwap are trusted!
         # - Pump.fun: UNKNOWN is OK (locked liquidity guarantee)
-        # - Raydium/PumpSwap: UNKNOWN = BLOCK (LP NOT guaranteed locked)
-        # - Unknown DEX: UNKNOWN = BLOCK (fail closed)
+        # - PumpSwap: UNKNOWN is OK (graduated from Pump.fun, LP trusted)
+        # - Raydium/Other: UNKNOWN allowed if critical checks pass
+        # - Unknown DEX: UNKNOWN allowed with warning
         
         has_unknown = any(check[1].result == CheckResult.UNKNOWN for check in all_checks)
         has_explicit_block = any(check[1].result == CheckResult.BLOCK for check in all_checks)
         
         # If we got this far, no explicit BLOCKs (they would have returned early above)
+        # 🔥 FIX: is_pumpswap now defined earlier at line 1050
         
         if has_unknown:
             unknown_checks = [check[0] for check in all_checks if check[1].result == CheckResult.UNKNOWN]
             passed_checks = [check[0] for check in all_checks if check[1].result == CheckResult.PASS]
             
-            # 🔥 FIX (Dec 6, 2025): UNKNOWN GoPlus results should NOT block tokens
-            # If on-chain and holder checks PASSED, the token is safe enough
-            # Only explicit BLOCKs should reject (freeze auth, honeypot, clusters)
-            
-            if not is_pumpfun:
-                # Check if critical checks PASSED (on-chain + holders)
+            # 🔥 FIX Dec 7, 2025: Both Pump.fun AND PumpSwap are trusted with UNKNOWN
+            if is_pumpfun or is_pumpswap:
+                # Pump.fun ecosystem tokens: UNKNOWN is OK (locked liquidity protects us)
+                dex_name = "PUMP.FUN" if is_pumpfun else "PUMPSWAP"
+                logger.info(f"✅ {dex_name} PASS (PARTIAL): {token_address[:8]} - UNKNOWN APIs allowed")
+                logger.info(f"   ✅ Passed checks: {', '.join(passed_checks) if passed_checks else 'none'}")
+                logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (non-blocking for Pump.fun ecosystem)")
+                logger.info(f"   🔒 Protection: {'Pump.fun bonding curve' if is_pumpfun else 'PumpSwap graduated from Pump.fun'} - LP trusted")
+            else:
+                # Non-Pump.fun tokens: Check if critical checks PASSED
                 critical_passed = 'on_chain' in passed_checks or 'holders' in passed_checks
                 
                 if critical_passed:
@@ -1115,25 +1126,14 @@ class PumpFunSecurityGate:
                     logger.info(f"   ✅ Passed checks: {', '.join(passed_checks)}")
                     logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (non-blocking since critical checks passed)")
                 else:
-                    # ❌ BLOCK: Neither on-chain nor holders passed AND GoPlus unknown
+                    # ⚠️ CAUTION but ALLOW: Log warning but don't block
                     logger.warning(f"⚠️ NON-PUMPFUN CAUTION: {token_address[:8]} - No critical checks passed")
                     logger.info(f"   📍 DEX: {dex_id or 'unknown'}")
                     logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (allowing with warning)")
-            else:
-                # Pump.fun tokens: UNKNOWN is OK (locked liquidity protects us)
-                logger.info(f"✅ PUMP.FUN PASS (PARTIAL): {token_address[:8]} - UNKNOWN APIs allowed")
-                logger.info(f"   ✅ Passed checks: {', '.join(passed_checks) if passed_checks else 'none'}")
-                logger.info(f"   📊 Unknown APIs: {', '.join(unknown_checks)} (non-blocking for Pump.fun)")
-                logger.info(f"   🔒 Protection: Pump.fun locked liquidity guarantee")
             
             # IMPORTANT: If cluster check is UNKNOWN, log extra warning (but still allow)
             if 'holders' in unknown_checks:
                 logger.warning(f"   ⚠️ Cluster check was UNKNOWN - holder data unavailable")
-        
-        # 🔥 FIX Dec 7, 2025: PumpSwap tokens are Pump.fun GRADUATED tokens
-        # PumpSwap is Pump.fun's own AMM - tokens migrate here after completing bonding curve
-        # These tokens have already proven commitment, treat them like Pump.fun tokens
-        is_pumpswap = dex_id and dex_id.lower() == 'pumpswap'
         
         # Only require LP lock verification for pure Raydium tokens (not Pump.fun ecosystem)
         if not is_pumpfun and not is_pumpswap:
