@@ -47,6 +47,7 @@ Security gate now has **DEX-AWARE liquidity lock verification**. Different rules
 - Freeze authority NOT revoked → BLOCK (honeypot risk)
 - Wallet cluster detected (3+ wallets, >25% supply) → BLOCK (coordinated dump)
   - **EXCEPTION Dec 7, 2025**: Known Pump.fun router wallets are ALLOWLISTED (legitimate distribution)
+  - **EXCEPTION Dec 7, 2025**: Fresh tokens (<6 hours old) skip cluster detection entirely (fresh graduations have legitimate clusters)
 - Honeypot detected → BLOCK (can't sell)
 
 **LP Lock Evidence (for PumpSwap/Raydium - Dec 7, 2025):**
