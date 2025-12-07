@@ -24,19 +24,17 @@ Social verification operates as a **BONUS system, not a gate**. Tokens without s
 ### DEX-Aware Security Gate (Dec 6, 2025 - CRITICAL FIX)
 Security gate now has **DEX-AWARE liquidity lock verification**. Different rules for different DEXes:
 
-**PUMP.FUN BONDING CURVE TOKENS (dexId in ['pump', 'pumpfun', 'pump.fun']):**
-- Locked liquidity GUARANTEED by bonding curve mechanism
+**PUMP.FUN TOKENS (dexId = "pumpfun"):**
+- Locked liquidity GUARANTEED by bonding curve
 - UNKNOWN API responses allowed (LP is locked anyway)
 - Holder concentration checks DISABLED (LP holds 50%+)
 - Only freeze/cluster/honeypot checks block
-- All valid bonding curve dex_id variants accepted: 'pump', 'pumpfun', 'pump.fun'
 
 **PUMPSWAP TOKENS (dexId = "pumpswap"):**
-- ⚠️ PumpSwap = tokens GRADUATED from bonding curve = LP CAN BE RUGGED!
-- Once graduated, the bonding curve LP lock is GONE
-- LP lock verification REQUIRED just like Raydium
-- UNKNOWN GoPlus API responses = ALLOW if critical checks pass
-- Must have explicit LP lock proof from DexScreener
+- ✅ PumpSwap is Pump.fun's own AMM - tokens graduated from bonding curve
+- Treated like Pump.fun tokens (LP lock inherited from graduation)
+- UNKNOWN GoPlus API responses = ALLOW
+- No additional LP lock verification required
 
 **RAYDIUM TOKENS (dexId = "raydium"):**
 - ⚠️ Pure Raydium tokens still require LP lock verification
@@ -46,19 +44,9 @@ Security gate now has **DEX-AWARE liquidity lock verification**. Different rules
 **Security Checks (all DEXes):**
 - Freeze authority NOT revoked → BLOCK (honeypot risk)
 - Wallet cluster detected (3+ wallets, >25% supply) → BLOCK (coordinated dump)
-  - **EXCEPTION Dec 7, 2025**: Known Pump.fun router wallets are ALLOWLISTED (legitimate distribution)
-  - **EXCEPTION Dec 7, 2025**: Fresh tokens (<6 hours old) skip cluster detection entirely (fresh graduations have legitimate clusters)
 - Honeypot detected → BLOCK (can't sell)
 
-**LP Lock Evidence (for PumpSwap/Raydium - Dec 7, 2025):**
-- DexScreener labels: pumpFunLock, locked, lpLocked, burn
-- DexScreener liquidityLocked field (bool, dict, or number)
-- pair.liquidity.locked or pair.info.locked
-- LP burned ≥95%
-
 **INCIDENT Dec 6, 2025:** A Raydium/PumpSwap token with UNLOCKED liquidity passed through as a LEARNING signal. Root cause: security gate assumed ALL tokens were Pump.fun. Fixed by adding DEX detection and requiring LP lock proof for non-Pump.fun tokens.
-
-**FIX Dec 7, 2025 (v2 - CORRECTED):** PumpSwap tokens were INCORRECTLY trusted as having locked LP. Reality: PumpSwap = GRADUATED from bonding curve = LP CAN BE RUGGED. Fixed by: (1) Adding `requires_lp_verification` flag for ALL non-Pump.fun bonding curve tokens, (2) PumpSwap now requires LP lock proof just like Raydium, (3) Only Pump.fun bonding curve tokens (dexId="pumpfun") are trusted without LP verification.
 
 ### Backend and Infrastructure
 The system is built on a Flask web application with an event-driven, queue-based architecture. It features a self-healing design with API failure detection, circuit breakers, auto-restarts, and a caching layer. Offline operation is supported via persistent storage and background synchronization. PostgreSQL connections include retry logic and session refreshing, with database-backed production logging. Data storage uses JSON-based token memory, bulletproof tracking, and three-layer deduplication.
