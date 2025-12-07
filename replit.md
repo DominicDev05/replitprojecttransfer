@@ -57,7 +57,27 @@ Security gate now has **DEX-AWARE liquidity lock verification**. Different rules
 The system is built on a Flask web application with an event-driven, queue-based architecture. It features a self-healing design with API failure detection, circuit breakers, auto-restarts, and a caching layer. Offline operation is supported via persistent storage and background synchronization. PostgreSQL connections include retry logic and session refreshing, with database-backed production logging. Data storage uses JSON-based token memory, bulletproof tracking, and three-layer deduplication.
 
 ### Security & Risk Management
-A 3-layer PumpFunSecurityGate integrates GoPlusAdapter, OnChainAuthorityInspector, and HolderConcentrationAnalyzer for unified security. Features include comprehensive Pump.fun rug protection, red flag filtering, a signal security monitor, post-pump detection, LP lock verification, ATH tracking, an anti-dump system with phased exits and a hard drawdown guard, and real-time rug pull detection. A Wallet Cluster Detection mechanism identifies "Bubblemaps-style" coordinated wallet attacks and blocks tokens if 3+ top 15 holders received tokens from the same source and hold >25% of supply (threshold lowered Dec 4, 2025).
+A 3-layer PumpFunSecurityGate integrates GoPlusAdapter, OnChainAuthorityInspector, and HolderConcentrationAnalyzer for unified security. Features include comprehensive Pump.fun rug protection, red flag filtering, a signal security monitor, post-pump detection, LP lock verification, ATH tracking, an anti-dump system with phased exits and a hard drawdown guard, and real-time rug pull detection.
+
+**3-State Security System (Dec 7, 2025 - EXPERT OPTIMIZATION):**
+Security checks now return 3 states instead of 2:
+- **PASS**: No issues detected (0% penalty)
+- **UNKNOWN**: API timeout/error or inconclusive (10-20% confidence penalty instead of blocking)
+- **BLOCK**: Critical issue detected (hard reject)
+
+This reduces false positives from API failures while maintaining safety. UNKNOWN results apply confidence penalties:
+- GoPlus API timeout: 10% penalty
+- Holder data unavailable: 10% penalty
+- Flagged cluster without sells: 15% penalty
+
+**SELL-Aware Cluster Detection (Dec 7, 2025):**
+Wallet clusters now only BLOCK if at least one clustered wallet has actually sold/transferred to DEX. If flagged wallets are just holding, the token receives a 15% confidence penalty instead of blocking. This recognizes that coordinated buying is only dangerous if followed by coordinated selling.
+
+**Learning Signal Penalty Bypass (Dec 7, 2025):**
+LEARNING signals (50-64% confidence) receive only 25% of security penalties to enable more data collection. This allows the AI to learn from borderline cases while still protecting BUY signals with full penalties.
+
+**Security Snapshots for AI Learning (Dec 7, 2025):**
+All successful security verifications now include a `security_snapshot` with raw check results for future AI training and pattern analysis.
 
 ### Signal Generation & Exit System
 Signals are generated using a V2 Conviction Scoring system (SNIPER ≥9 points, EARLY_ENTRY ≥7 points), targeting ~10 signals daily. AI confidence tiers are BUY (≥65% confidence, ≥9 conviction), LEARNING (50-64% confidence), and Rejected (<50% confidence). ML predicts 3.5x - 8.0x multipliers, supported by a 4-tier take-profit system. An Intelligent AI Exit System employs a 5-stage profit-taking pipeline with a Smart Exit AI and Chart-Aware HOLD Boosts, Near-Entry Protection, dynamic Continuation vs Exhaustion Scoring, passive learning, adaptive check intervals, momentum confirmation, multi-timeframe reversal detection, and market correlation detection. It incorporates an Adaptive Danger Index and a Micro-Exhaustion Detector. An "Onboarding Mode" temporarily relaxes conviction/confidence thresholds (50% confidence, 5 conviction) to collect clean training data for the AI, without affecting security checks.
