@@ -486,9 +486,13 @@ async def main():
                         logger.info(f"🔍 Verifying data with DexScreener for {token_name}")
                         verified_data, was_corrected = await verify_token_data(token_data)
 
+                        # 🔥 CRITICAL FIX Dec 7, 2025: ALWAYS use verified_data, not just when corrected!
+                        # DexScreener adds dex_id, labels, liquidityLocked even without numerical corrections
+                        # Security gate NEEDS these fields to properly identify Pump.fun tokens!
+                        token_data = verified_data
                         if was_corrected:
                             logger.info(f"✅ Data corrected by DexScreener for {token_name}")
-                            token_data = verified_data
+                        logger.info(f"📋 DexScreener enriched: dex_id={token_data.get('dex_id', 'NONE')}, labels={token_data.get('labels', [])}")
 
                         # 🔥 MOVED (Dec 6, 2025): Volume checks moved to EARLY stage (Passed Volume)
                         # Extract age for volume thresholds
