@@ -533,9 +533,8 @@ def _update_token_performance(token_address: str) -> None:
                 existing.signal_category = signal_category
                 existing.total_time_held_hours = total_time_held_hours
                 existing.total_roi_pct = total_roi_pct
-                # 🔥 FIX Dec 4, 2025: Add AI learning fields to token_performance
-                existing.ai_confidence = entry_ai_confidence
-                existing.entry_confidence = entry_ai_confidence  # Same value at entry
+                # 🔥 FIX Dec 7, 2025: Removed ai_confidence (doesn't exist in model) - use entry_confidence only
+                existing.entry_confidence = entry_ai_confidence
                 existing.max_roi_pct = max_roi_pct
                 existing.investment_10_return = investment_10_return
                 existing.outcome_category = outcome_category
@@ -568,7 +567,7 @@ def _update_token_performance(token_address: str) -> None:
                         existing.exit3_percent_sold = ed.get('percent_sold')
             else:
                 # Create new record (including AI learning fields)
-                # 🔥 FIX Dec 4, 2025: Added ai_confidence and entry_confidence for AI learning
+                # 🔥 FIX Dec 7, 2025: Removed ai_confidence (doesn't exist in model) - use entry_confidence only
                 new_record = TokenPerformance(
                     token_address=token_address,
                     token_name=token_name,
@@ -589,7 +588,6 @@ def _update_token_performance(token_address: str) -> None:
                     max_roi_pct=max_roi_pct,
                     investment_10_return=investment_10_return,
                     outcome_category=outcome_category,
-                    ai_confidence=entry_ai_confidence,
                     entry_confidence=entry_ai_confidence
                 )
                 
