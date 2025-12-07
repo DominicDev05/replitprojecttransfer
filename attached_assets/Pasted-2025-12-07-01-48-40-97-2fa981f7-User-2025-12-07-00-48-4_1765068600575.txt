@@ -1,0 +1,36 @@
+2025-12-07 01:48:40.97
+2fa981f7
+User
+2025-12-07 00:48:40,978 - pumpfun_security_gate - ERROR - 🚨 Source wallet: GTJG91f2MSXaVuKP9qsH6qFinVR6StZo34Dqz8HAZ4Ri
+2025-12-07 01:48:40.97
+2fa981f7
+User
+2025-12-07 00:48:40,978 - pumpfun_security_gate - ERROR - 🚨 Clustered wallets: ['8is2p3wCEMHNDJbBXMtFWVnNJtUBJGLmKbV4h1wHzpeR', 'AvRXwy68XtEHgSRRET5odcicGev4P5eoA3QVFmvsTaq5', 'AgLNvjbT2RzEnHp6zuj1zU97tuSynf5ninDSVDnkYKMd', '4RypVP9yUZSrnzgr4jv7b1z53rCS4Tz9aBseHi6BPmUE', '3KjjosmECzyixDahw59YhM9ZjeqMdWcpTbkFFSwox5aq', '2MPXvHpMt7KEoYDB1rWv2Kk5o1TKHHmCEwq5QYnDTYkX']
+2025-12-07 01:48:40.97
+2fa981f7
+User
+2025-12-07 00:48:40,978 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 6 wallets from source GTJG91f2... holding 29.8%
+2025-12-07 01:48:40.97
+2fa981f7
+User
+2025-12-07 00:48:40,978 - pumpfun_security_gate - ERROR - 🚨 WALLET CLUSTER DETECTED: 5aoVXvJW - 6 wallets from same source control 29.8%
+2025-12-07 01:48:41.21
+2fa981f7
+User
+2025-12-07 00:48:41,218 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: 5aoVXvJW - wallet_cluster_detected
+2025-12-07 01:48:41.21
+2fa981f7
+User
+2025-12-07 00:48:41,219 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 5aoVXvJW REJECTED - wallet_cluster_detected (8.71s)
+2025-12-07 01:48:41.69
+2fa981f7
+User
+2025-12-07 00:48:41,694 - __main__ - WARNING - 🔍 Blocking check: holders
+2025-12-07 01:48:41.69
+2fa981f7
+User
+2025-12-07 00:48:41,694 - __main__ - WARNING - 📋 Details: {'cluster_size': 6, 'cluster_percentage': 0.2978625656013642, 'source_wallet': 'GTJG91f2MSXaVuKP9qsH6qFinVR6StZo34Dqz8HAZ4Ri', 'clustered_wallets': ['8is2p3wCEMHNDJbBXMtFWVnNJtUBJGLmKbV4h1wHzpeR', 'AvRXwy68XtEHgSRRET5odcicGev4P5eoA3QVFmvsTaq5', 'AgLNvjbT2RzEnHp6zuj1zU97tuSynf5ninDSVDnkYKMd', '4RypVP9yUZSrnzgr4jv7b1z53rCS4Tz9aBseHi6BPmUE', '3KjjosmECzyixDahw59YhM9ZjeqMdWcpTbkFFSwox5aq', '2MPXvHpMt7KEoYDB1rWv2Kk5o1TKHHmCEwq5QYnDTYkX'], 'risk': 'Multiple wallets controlled by same entity - likely coordinated dump'}
+2025-12-07 01:48:41.69
+2fa981f7
+User
+2025-12-07 00:48:41,694 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for NVIDIA coin AI+: Security BLOCKED by holders: wallet_cluster_detected (cluster_size=6, cluster_percentage=0.2978625656013642, source_wallet=GTJG91f2MSXaVuKP9qsH6qFinVR6StZo34Dqz8HAZ4Ri)
