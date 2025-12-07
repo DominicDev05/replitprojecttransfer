@@ -1,0 +1,88 @@
+2025-12-07 01:54:11.05
+2fa981f7
+User
+2025-12-07 00:54:11,055 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 01:54:11.68
+2fa981f7
+User
+2025-12-07 00:54:11,684 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 01:54:12.18
+2fa981f7
+User
+2025-12-07 00:54:12,185 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 01:54:13.30
+2fa981f7
+User
+2025-12-07 00:54:13,306 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 01:54:13.94
+2fa981f7
+User
+2025-12-07 00:54:13,941 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 01:54:16.09
+2fa981f7
+User
+2025-12-07 00:54:16,099 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 01:54:16.57
+2fa981f7
+User
+2025-12-07 00:54:16,578 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 01:54:20.69
+2fa981f7
+User
+2025-12-07 00:54:20,698 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 01:54:21.18
+2fa981f7
+User
+2025-12-07 00:54:21,188 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 01:54:21.31
+2fa981f7
+User
+2025-12-07 00:54:21,310 - unified_sender - ERROR - 🚨 [TOKEN PERFORMANCE] All retries exhausted for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump: (psycopg2.errors.UndefinedColumn) column token_performance.entry_candlestick_pattern does not exist
+2025-12-07 01:54:21.85
+2fa981f7
+User
+2025-12-07 00:54:21,853 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Continuing despite failure - data loss for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 02:10:51.58
+2fa981f7
+User
+2025-12-07 01:10:51,580 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump
+2025-12-07 02:10:51.64
+2fa981f7
+User
+2025-12-07 01:10:51,639 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump
+2025-12-07 02:10:52.26
+2fa981f7
+User
+2025-12-07 01:10:52,261 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump
+2025-12-07 02:10:52.76
+2fa981f7
+User
+2025-12-07 01:10:52,761 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump
+2025-12-07 02:10:53.88
+2fa981f7
+User
+2025-12-07 01:10:53,883 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump
+2025-12-07 02:10:56.67
+2fa981f7
+User
+2025-12-07 01:10:56,678 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump
+2025-12-07 02:10:57.16
+2fa981f7
+User
+2025-12-07 01:10:57,163 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump
+2025-12-07 02:11:01.28
+2fa981f7
+User
+2025-12-07 01:11:01,284 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump
+2025-12-07 02:11:01.77
+2fa981f7
+User
+2025-12-07 01:11:01,774 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump
+2025-12-07 02:11:01.89
+2fa981f7
+User
+2025-12-07 01:11:01,895 - unified_sender - ERROR - 🚨 [TOKEN PERFORMANCE] All retries exhausted for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump: (psycopg2.errors.UndefinedColumn) column token_performance.entry_candlestick_pattern does not exist
+2025-12-07 02:11:02.43
+2fa981f7
+User
+2025-12-07 01:11:02,438 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Continuing despite failure - data loss for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump

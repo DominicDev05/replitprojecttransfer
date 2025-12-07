@@ -1,0 +1,52 @@
+2025-12-07 01:54:10.99
+2fa981f7
+User
+2025-12-07 00:54:10,994 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 01:54:11.68
+2fa981f7
+User
+2025-12-07 00:54:11,684 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 01:54:13.30
+2fa981f7
+User
+2025-12-07 00:54:13,306 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 01:54:16.09
+2fa981f7
+User
+2025-12-07 00:54:16,099 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 01:54:20.69
+2fa981f7
+User
+2025-12-07 00:54:20,698 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for E58m3WsEmGcKVeiKL8bqnMAT9BsB6RvNHCiiz6aLpump
+2025-12-07 01:54:21.85
+2fa981f7
+User
+2025-12-07 00:54:21,853 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: True
+2025-12-07 02:10:51.07
+2fa981f7
+User
+2025-12-07 01:10:51,079 - unified_sender - ERROR - 🔍 [TRACE] exit_write_success = True
+2025-12-07 02:10:51.58
+2fa981f7
+User
+2025-12-07 01:10:51,580 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump
+2025-12-07 02:10:52.26
+2fa981f7
+User
+2025-12-07 01:10:52,260 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump
+2025-12-07 02:10:53.88
+2fa981f7
+User
+2025-12-07 01:10:53,883 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump
+2025-12-07 02:10:56.67
+2fa981f7
+User
+2025-12-07 01:10:56,677 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump
+2025-12-07 02:11:01.28
+2fa981f7
+User
+2025-12-07 01:11:01,284 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 9ePUETyzEXRPfrzXUn5JDP6d2Utuj88MVyYj5sw7pump
+2025-12-07 02:11:02.43
+2fa981f7
+User
+2025-12-07 01:11:02,439 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: True
