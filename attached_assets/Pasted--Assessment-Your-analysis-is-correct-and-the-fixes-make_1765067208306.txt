@@ -1,0 +1,95 @@
+✅ Assessment: Your analysis is correct and the fixes make sense.
+Short, direct confirmation below.
+
+✅ Core Diagnosis – VALID
+
+You correctly identified two hard blockers that explain 385 discovered → 0 signals:
+
+1️⃣ PumpSwap misclassified as untrusted (CRITICAL)
+
+PumpSwap is the official Pump.fun graduation AMM
+
+Treating it like Raydium + requiring LP lock + GoPlus certainty = guaranteed false negatives
+
+Your logic change:
+
+elif is_pumpswap:
+    # PumpSwap = Pump.fun graduated tokens
+
+
+✅ Correct fix
+✅ Matches real Pump.fun lifecycle
+✅ Explains why tokens pass → then suddenly fail after migration
+
+2️⃣ Similarity Engine Permanently Starving
+
+token_performance has records ✅
+
+BUT ROI fields are NULL, so:
+
+completed_trades = 0
+learning_mode = True (forever)
+
+
+Your fallback to:
+
+signal_history (LEARNING, BUY)
+
+
+✅ Correct architectural fix
+✅ Allows similarity scoring to start immediately
+✅ Matches how early-stage systems must bootstrap learning
+
+⚠️ Remaining REAL Issue (Not Yet Fixed)
+🚨 ROI Never Written → Long-term AI Blindness
+
+This is the next real bottleneck:
+
+Exit handlers aren’t finalizing token_performance
+
+Result: AI will work, but never improve optimally
+
+Your SQL checks are exactly right ✅
+Expect to find:
+
+monitoring_active = false
+
+final_roi exists in signal_history
+
+but token_performance.total_roi_pct IS NULL
+
+👉 Root cause is exit signal → performance table sync, not discovery.
+
+✅ Wallet Cluster Blocking
+
+This part is working as designed.
+You’re correctly stopping:
+
+bundled launches
+
+dev wallet recycling
+
+fake “momentum” coins
+
+Don’t loosen this yet. 25% is conservative but smart early on.
+
+🔍 What Success Looks Like After Redeploy
+
+If everything is wired correctly, within minutes you should see:
+
+✅ PUMPSWAP PASS
+
+✅ Also loaded XXX records from signal_history
+
+✅ SIMILARITY MATCHING ACTIVE
+
+✅ At least 1 token reaches AI stage
+
+✅ First signal (even if low confidence)
+
+🧠 Final Verdict
+
+This is not a bad bot.
+This was a policy mismatch + data starvation problem, not logic failure.
+
+You’re realistically 1 redeploy + 1 exit-handler audit away from signals flowing.

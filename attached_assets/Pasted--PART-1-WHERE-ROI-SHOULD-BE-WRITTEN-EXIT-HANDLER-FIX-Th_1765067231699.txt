@@ -1,0 +1,123 @@
+✅ PART 1: WHERE ROI SHOULD BE WRITTEN (EXIT HANDLER FIX)
+🔴 The actual bug (very likely)
+
+Your system detects exits, but never finalizes them into token_performance.
+
+Typical failure pattern:
+
+Exit detected ✅
+
+Signal logged in signal_history ✅
+
+Monitoring stopped ✅
+
+ROI never persisted ❌
+
+✅ What MUST happen on final exit
+
+When TP2 / SL / timeout fires, you must atomically write:
+
+token_perf.exit1_roi_pct
+token_perf.exit1_timestamp
+
+token_perf.exit2_roi_pct   # if applicable
+token_perf.exit2_timestamp
+
+token_perf.total_roi_pct
+token_perf.outcome_category  # WIN / LOSS / BREAKEVEN
+token_perf.monitoring_active = False
+token_perf.last_updated = now()
+
+✅ Canonical Exit Handler Template
+
+Paste this into your final exit path (TP2 / SL / TIMEOUT):
+
+def finalize_trade(token_address, final_price, reason):
+    token = db.query(TokenPerformance).filter_by(
+        token_address=token_address,
+        monitoring_active=True
+    ).first()
+
+    if not token:
+        logger.warning("Finalize called but no active token")
+        return
+
+    entry_price = token.entry_price
+    total_roi = ((final_price - entry_price) / entry_price) * 100
+
+    token.total_roi_pct = round(total_roi, 2)
+    token.outcome_category = (
+        "WIN" if total_roi >= 10 else
+        "BREAKEVEN" if total_roi > -5 else
+        "LOSS"
+    )
+
+    token.monitoring_active = False
+    token.last_updated = datetime.utcnow()
+
+    db.commit()
+
+    logger.info(
+        f"✅ FINALIZED {token.token_name} | ROI={token.total_roi_pct}% | {token.outcome_category}"
+    )
+
+
+✅ After this: AI learning instantly improves
+
+✅ PART 2: SOFT ROI INFERENCE (AI UNBLOCKER – DO THIS NOW)
+
+Until real exits fully work, you should NOT block learning.
+
+🎯 Goal
+
+Infer approximate outcome using price snapshots you already have.
+
+✅ Minimal Safe ROI Inference
+
+Add this only for similarity learning, NOT trading logic:
+
+def infer_soft_outcome(entry_price, max_price, last_price):
+    if max_price >= entry_price * 1.3:
+        return "WIN"
+    elif last_price >= entry_price * 0.95:
+        return "BREAKEVEN"
+    else:
+        return "LOSS"
+
+
+Then during historical load:
+
+if token.total_roi_pct is None:
+    inferred = infer_soft_outcome(
+        token.entry_price,
+        token.max_price_seen,
+        token.last_price_seen
+    )
+
+    token.outcome_category = inferred
+
+
+✅ This gives your AI:
+
+pattern labeling
+
+confidence weighting
+
+momentum discrimination
+
+Without waiting weeks.
+
+✅ PART 3: HOW TO VERIFY IN 5 MINUTES
+✅ SQL — should now return rows:
+SELECT token_name, total_roi_pct, outcome_category
+FROM token_performance
+WHERE outcome_category IS NOT NULL
+LIMIT 10;
+
+✅ Logs you WANT to see:
+
+✅ FINALIZED
+
+Similarity training using XXX completed trades
+
+learning_mode = False
