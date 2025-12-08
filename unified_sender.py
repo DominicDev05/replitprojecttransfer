@@ -591,8 +591,38 @@ def _update_token_performance(token_address: str) -> None:
                         conviction_breakdown = json.loads(signal_record.conviction_breakdown) if isinstance(signal_record.conviction_breakdown, str) else signal_record.conviction_breakdown
                     except (json.JSONDecodeError, TypeError):
                         conviction_breakdown = None
+                        
+                # 🆕 Dec 8, 2025: Extract additional AI learning fields from SignalHistory
+                entry_signal_type = getattr(signal_record, 'signal_type', None)
+                entry_lifecycle_stage = getattr(signal_record, 'lifecycle_stage', None)
+                entry_trend_direction = getattr(signal_record, 'trend_direction', None)
+                entry_trend_score = getattr(signal_record, 'trend_score', None)
+                entry_chart_pattern = getattr(signal_record, 'entry_chart_pattern', None)
+                entry_chart_formation = getattr(signal_record, 'entry_chart_formation', None)
+                entry_rsi_signal_val = getattr(signal_record, 'entry_rsi_signal', None)
+                entry_position_val = getattr(signal_record, 'entry_position', None)
+                entry_primary_signal_val = getattr(signal_record, 'entry_primary_signal', None)
+                
+                # Pattern matching data
+                similarity_score_val = getattr(signal_record, 'similarity_score', None)
+                pattern_match_count_val = getattr(signal_record, 'pattern_match_count', None)
+                historical_win_rate_val = getattr(signal_record, 'historical_win_rate', None)
         except Exception as e:
             logger.warning(f"⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: {e}")
+        
+        # Set defaults for fields not found in SignalHistory
+        entry_signal_type = locals().get('entry_signal_type')
+        entry_lifecycle_stage = locals().get('entry_lifecycle_stage')
+        entry_trend_direction = locals().get('entry_trend_direction')
+        entry_trend_score = locals().get('entry_trend_score')
+        entry_chart_pattern = locals().get('entry_chart_pattern')
+        entry_chart_formation = locals().get('entry_chart_formation')
+        entry_rsi_signal_val = locals().get('entry_rsi_signal_val')
+        entry_position_val = locals().get('entry_position_val')
+        entry_primary_signal_val = locals().get('entry_primary_signal_val')
+        similarity_score_val = locals().get('similarity_score_val')
+        pattern_match_count_val = locals().get('pattern_match_count_val')
+        historical_win_rate_val = locals().get('historical_win_rate_val')
         
         # 🔥 VALIDATION LAYER: Validate entry metrics before using them
         from validators.metrics import validate_before_db_write
@@ -726,6 +756,32 @@ def _update_token_performance(token_address: str) -> None:
                 if conviction_breakdown is not None:
                     existing.conviction_breakdown = json.dumps(conviction_breakdown) if isinstance(conviction_breakdown, dict) else conviction_breakdown
                 
+                # 🆕 Dec 8, 2025: Add missing AI learning fields from SignalHistory
+                if entry_signal_type:
+                    existing.signal_type = entry_signal_type
+                if entry_lifecycle_stage:
+                    existing.lifecycle_stage_at_entry = entry_lifecycle_stage
+                if entry_trend_direction:
+                    existing.trend_direction_at_entry = entry_trend_direction
+                if entry_trend_score is not None:
+                    existing.trend_score_at_entry = entry_trend_score
+                if entry_chart_pattern:
+                    existing.entry_candlestick_pattern = entry_chart_pattern
+                if entry_chart_formation:
+                    existing.entry_chart_formation = entry_chart_formation
+                if entry_rsi_signal_val:
+                    existing.entry_rsi_signal = entry_rsi_signal_val
+                if entry_position_val:
+                    existing.entry_position = entry_position_val
+                if entry_primary_signal_val:
+                    existing.entry_primary_signal = entry_primary_signal_val
+                if similarity_score_val is not None:
+                    existing.similarity_score = similarity_score_val
+                if pattern_match_count_val is not None:
+                    existing.pattern_match_count = pattern_match_count_val
+                if historical_win_rate_val is not None:
+                    existing.historical_win_rate = historical_win_rate_val
+                
                 # Update exits
                 for idx, ed in enumerate(exit_data, 1):
                     if idx == 1:
@@ -778,7 +834,20 @@ def _update_token_performance(token_address: str) -> None:
                     entry_confidence=entry_ai_confidence,
                     # 🆕 Dec 8, 2025: AI learning breakdown data (serialize dicts to JSON strings)
                     similarity_breakdown=json.dumps(similarity_breakdown) if isinstance(similarity_breakdown, dict) else similarity_breakdown,
-                    conviction_breakdown=json.dumps(conviction_breakdown) if isinstance(conviction_breakdown, dict) else conviction_breakdown
+                    conviction_breakdown=json.dumps(conviction_breakdown) if isinstance(conviction_breakdown, dict) else conviction_breakdown,
+                    # 🆕 Dec 8, 2025: Additional AI learning fields from SignalHistory
+                    signal_type=entry_signal_type,
+                    lifecycle_stage_at_entry=entry_lifecycle_stage,
+                    trend_direction_at_entry=entry_trend_direction,
+                    trend_score_at_entry=entry_trend_score,
+                    entry_candlestick_pattern=entry_chart_pattern,
+                    entry_chart_formation=entry_chart_formation,
+                    entry_rsi_signal=entry_rsi_signal_val,
+                    entry_position=entry_position_val,
+                    entry_primary_signal=entry_primary_signal_val,
+                    similarity_score=similarity_score_val,
+                    pattern_match_count=pattern_match_count_val,
+                    historical_win_rate=historical_win_rate_val
                 )
                 
                 # Add exits
