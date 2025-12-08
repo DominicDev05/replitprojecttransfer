@@ -1,0 +1,104 @@
+2025-12-08 23:11:33.94
+e9a9f6a0
+User
+2025-12-08 22:11:33,943 - pumpfun_security_gate - INFO - ✅ Cluster Detection: 4jFG8ki8 PASSED (no dangerous clusters found)
+2025-12-08 23:11:33.94
+e9a9f6a0
+User
+2025-12-08 22:11:33,944 - pumpfun_security_gate - INFO - 📊 Unknown APIs: goplus (non-blocking since critical checks passed)
+2025-12-08 23:11:33.94
+e9a9f6a0
+User
+2025-12-08 22:11:33,944 - pumpfun_security_gate - INFO - ✅ NON-PUMPFUN PASS (PARTIAL): 4jFG8ki8 - UNKNOWN APIs allowed (critical checks passed)
+2025-12-08 23:11:33.94
+e9a9f6a0
+User
+2025-12-08 22:11:33,944 - pumpfun_security_gate - INFO - ✅ Passed checks: on_chain, holders
+2025-12-08 23:11:33.94
+e9a9f6a0
+User
+2025-12-08 22:11:33,944 - pumpfun_security_gate - INFO - 📍 DEX: pumpswap
+2025-12-08 23:11:33.94
+e9a9f6a0
+User
+2025-12-08 22:11:33,943 - pumpfun_security_gate - INFO - ✅ Cluster check passed: 4jFG8ki8 (DEX=pumpswap)
+2025-12-08 23:11:33.94
+e9a9f6a0
+User
+2025-12-08 22:11:33,945 - rugcheck_adapter - INFO - 🔍 RugCheck API: Checking 4jFG8ki8...
+2025-12-08 23:11:34.05
+e9a9f6a0
+User
+2025-12-08 22:11:34,052 - rugcheck_adapter - INFO - ❌ RugCheck: 4jFG8ki8 - LP: LP burned 100.0%, Risk: Unknown
+2025-12-08 23:11:34.05
+e9a9f6a0
+User
+2025-12-08 22:11:34,052 - rugcheck_adapter - WARNING - ⚠️ RugCheck RISK: Large Amount of LP Unlocked = 100.00%
+2025-12-08 23:11:34.05
+e9a9f6a0
+User
+2025-12-08 22:11:34,052 - rugcheck_adapter - WARNING - 🚫 RugCheck: LP UNLOCKED risk detected for 4jFG8ki8
+2025-12-08 23:11:34.05
+e9a9f6a0
+User
+2025-12-08 22:11:34,052 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: 4jFG8ki8 - PUMPSWAP UNLOCKED LP (RugCheck)
+2025-12-08 23:11:34.05
+e9a9f6a0
+User
+2025-12-08 22:11:34,053 - pumpfun_security_gate - ERROR - 🔒 Risk Score: 18654, Level: Unknown
+2025-12-08 23:11:34.05
+e9a9f6a0
+User
+2025-12-08 22:11:34,053 - pumpfun_security_gate - ERROR - 💀 LP Burned: 100.0%, LP Locked: 0.0%
+2025-12-08 23:11:34.05
+e9a9f6a0
+User
+2025-12-08 22:11:34,053 - pumpfun_security_gate - ERROR - 📍 DEX: pumpswap - RugCheck: LP burned 100.0%
+2025-12-08 23:11:34.29
+e9a9f6a0
+User
+2025-12-08 22:11:34,293 - __main__ - WARNING - 📋 Details: {}
+2025-12-08 23:11:34.29
+e9a9f6a0
+User
+2025-12-08 22:11:34,293 - __main__ - WARNING - 🔍 Blocking check: unknown
+2025-12-08 23:11:34.29
+e9a9f6a0
+User
+2025-12-08 22:11:34,292 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for PEPO: Security BLOCKED by unknown: PUMPSWAP_UNLOCKED_LP: RugCheck: LP burned 100.0%
+2025-12-08 23:11:34.29
+e9a9f6a0
+User
+2025-12-08 22:11:34,295 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-12-08 23:11:34.29
+e9a9f6a0
+User
+2025-12-08 22:11:34,295 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-12-08 23:11:34.29
+e9a9f6a0
+User
+2025-12-08 22:11:34,295 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2025-12-08 23:11:34.29
+e9a9f6a0
+User
+2025-12-08 22:11:34,295 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+2025-12-08 23:11:34.29
+e9a9f6a0
+User
+2025-12-08 22:11:34,295 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-12-08 23:11:34.29
+e9a9f6a0
+User
+2025-12-08 22:11:34,295 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-12-08 23:11:34.29
+e9a9f6a0
+User
+2025-12-08 22:11:34,295 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-12-08 23:11:34.29
+e9a9f6a0
+User
+2025-12-08 22:11:34,295 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-12-08 23:11:34.29
+e9a9f6a0
+User
+2025-12-08 22:11:34,295 - monitoring_hooks - INFO - ⚠️ False rejects: 0
