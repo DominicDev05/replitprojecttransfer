@@ -1,0 +1,92 @@
+2025-12-08 23:34:17.59
+f78f3bc6
+User
+2025-12-08 22:34:17,598 - super_ai - INFO - → Similarity matching activates after 5 completed trades
+2025-12-08 23:34:17.59
+f78f3bc6
+User
+2025-12-08 22:34:17,598 - super_ai - INFO - 📊 [PATTERN MATCH] Only 0 similar tokens - LEARNING mode (no penalty)
+2025-12-08 23:34:17.59
+f78f3bc6
+User
+2025-12-08 22:34:17,598 - super_ai - INFO - → Signal will proceed as LEARNING to collect outcome data
+2025-12-08 23:34:17.59
+f78f3bc6
+User
+2025-12-08 22:34:17,597 - super_ai - INFO - 🚀 [ONBOARDING MODE] Building baseline data (0/5 completed trades)
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,130 - chart_analyzer - INFO - Retrieved price history for 7t4iECAYuh9qpfZGqqvRsVnXbvnH1U125K3JoorRpump: 4 data points
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,132 - asyncio - ERROR - Unclosed connector
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,132 - super_ai - INFO - 📊 Chart Pattern Analysis: bearish (confidence: 0.60, patterns: 1)
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,132 - asyncio - ERROR - Unclosed client session
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+connections: ['deque([(, 117.146480558)])']
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+connector:
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+client_session:
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,133 - decision_maker - INFO - Factor 4: Engagement Ratio 0.000 < 0.10 (❌ 0 points)
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,132 - decision_maker - INFO - Factor 2: Unique Users 17 ≥ 12 (✅ +2 points)
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,133 - decision_maker - INFO - Factor 6: Chart Momentum 0.0000 ≤ 0 (❌ 0 points)
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,133 - super_ai - INFO - Purpose: Build pattern database to enable better predictions
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,132 - decision_maker - INFO - 🧪 Starting V2 conviction scoring for Clifford The Big MAGA Dog
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,133 - decision_maker - INFO - Factor 7: Narrative Match False (❌ 0 points)
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,132 - decision_maker - INFO - Factor 1: Tweet Count 19 < 20 (❌ 0 points)
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,133 - adaptive_conviction_system - INFO - Enhanced conviction: 4 → 4 (ML adjustment: +0)
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,133 - decision_maker - INFO - Factor 5: Volume Spike $3,017.00 ≥ 2x avg (✅ +2 points)
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,133 - decision_maker - INFO - Factor 3: Avg Engagement 0.00 < 400 (❌ 0 points)
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,134 - __main__ - INFO - 🤖 SUPER AI DECISION: Clifford The Big MAGA Dog → LEARNING (48.0%)
+2025-12-08 23:34:18.13
+f78f3bc6
+User
+2025-12-08 22:34:18,134 - __main__ - INFO - Category: INSUFFICIENT_DATA_COLLECTION

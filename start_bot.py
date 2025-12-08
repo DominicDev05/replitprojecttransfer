@@ -1439,7 +1439,21 @@ async def main():
 
         except Exception as e:
             logger.error(f"❌ CRITICAL ERROR in discovery loop: {e}")
+            import traceback
+            logger.error(f"📋 Traceback: {traceback.format_exc()}")
             await asyncio.sleep(10)
+        except (KeyboardInterrupt, SystemExit):
+            # 🔥 FIX Dec 8, 2025: Proper cleanup on shutdown
+            logger.info("🛑 Shutdown signal received - cleaning up...")
+            break
+    
+    # 🔥 FIX Dec 8, 2025: Close aiohttp sessions to prevent "Unclosed connector" warnings
+    logger.info("🧹 Closing chart analyzer session...")
+    try:
+        await chart_analyzer.close()
+        logger.info("✅ Chart analyzer session closed")
+    except Exception as e:
+        logger.warning(f"⚠️ Error closing chart analyzer: {e}")
 
 if __name__ == "__main__":
     try:
