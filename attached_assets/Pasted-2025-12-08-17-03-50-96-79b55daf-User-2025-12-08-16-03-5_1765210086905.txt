@@ -1,0 +1,104 @@
+2025-12-08 17:03:50.96
+79b55daf
+User
+2025-12-08 16:03:50,967 - pumpfun_security_gate - INFO - ✅ Helius: 8SJkxD9D PASSED on-chain verification (authorities revoked)
+2025-12-08 17:03:51.13
+79b55daf
+User
+2025-12-08 16:03:51,135 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Running for 8SJkxD9D (DEX=pumpswap, threshold=45%)
+2025-12-08 17:03:53.70
+79b55daf
+User
+2025-12-08 16:03:53,701 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 15 holder funding sources...
+2025-12-08 17:04:01.59
+79b55daf
+User
+2025-12-08 16:04:01,593 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 14 wallets from source 3h8po8Yy... holding 72.9% (threshold=45%)
+2025-12-08 17:04:02.30
+79b55daf
+User
+2025-12-08 16:04:02,304 - pumpfun_security_gate - WARNING - 🔍 Sell Check: Wallet tc4UeRco... has SOLD tokens
+2025-12-08 17:04:02.30
+79b55daf
+User
+2025-12-08 16:04:02,304 - pumpfun_security_gate - ERROR - 🚨 Clustered wallets: ['tc4UeRcod78Z2RhTvhLLTvmd88DoGvZ63BNTfsPrJCN', 'ADKh7Fb2nPGFUJ12rsQW5wGd3KorB8AUzrt6ZZPq8bpr', '4hByaE2a5JM1ySmo9L84Wdwt6H3x8c6LbGxFFYUtouHs', 'eQgieitNck5PYACFTKQFGYt2TaE4jj9JXgz2QGjkBWQ', 'B2jULdgGboBkaCyqHENX8mxvGJpUnCJRSg4Eq3SX7bu5', 'GNS9CTtJwKVdG4FVBUwsb5gmVEd2n3ByECCVC2gSRERb', '51vBM4uqtna31UfTgpD4BUojPGDXG9vDUDMksBGBZr8w', 'jkjRKPsv3a8SQjckREaP6tPRTWPzmdhxNttyEtNf8zT', 'D8VUsEe9pcWFecDAZxrygRxZ9EwUVzmRm9oQtSGKuEHP', '2wweKPiPMSDLs5TM16rFZ3QAb6whvjoWhFRbDykGQFpQ', '3UUiXgTh98pMVnqxKfsrEiWT88Mu5TFtc4qrTanLcWot', '8r7VgWRuqYhgjszeyuPDxuYWBiXh62VTWectmnB4uhG3', 'C5MZ9pisCvsCxQfNunjFPiHG6SCcb7uvu2CCTtHkWpgr', '4An8fqqguB1keRPB4eXT3G2Y49Dz2isZt46Ppia6UM2r']
+2025-12-08 17:04:02.30
+79b55daf
+User
+2025-12-08 16:04:02,304 - pumpfun_security_gate - ERROR - 🚨 WALLET CLUSTER DETECTED (SELLS CONFIRMED): 8SJkxD9D - 14 wallets from same source control 72.9%
+2025-12-08 17:04:02.30
+79b55daf
+User
+2025-12-08 16:04:02,304 - pumpfun_security_gate - ERROR - 🚨 Source wallet: 3h8po8YyjmgeejzWvkaFoCteLFtxtcA2noqMMpa8fQbs
+2025-12-08 17:04:02.30
+79b55daf
+User
+2025-12-08 16:04:02,304 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: At least one wallet in cluster has SOLD tokens
+2025-12-08 17:04:02.62
+79b55daf
+User
+2025-12-08 16:04:02,622 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: 8SJkxD9D - wallet_cluster_with_sells
+2025-12-08 17:04:02.62
+79b55daf
+User
+2025-12-08 16:04:02,623 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 8SJkxD9D REJECTED - wallet_cluster_with_sells (12.05s)
+2025-12-08 17:04:03.25
+79b55daf
+User
+2025-12-08 16:04:03,259 - __main__ - WARNING - 📋 Details: {'cluster_size': 14, 'cluster_percentage': 0.729111136342603, 'source_wallet': '3h8po8YyjmgeejzWvkaFoCteLFtxtcA2noqMMpa8fQbs', 'clustered_wallets': ['tc4UeRcod78Z2RhTvhLLTvmd88DoGvZ63BNTfsPrJCN', 'ADKh7Fb2nPGFUJ12rsQW5wGd3KorB8AUzrt6ZZPq8bpr', '4hByaE2a5JM1ySmo9L84Wdwt6H3x8c6LbGxFFYUtouHs', 'eQgieitNck5PYACFTKQFGYt2TaE4jj9JXgz2QGjkBWQ', 'B2jULdgGboBkaCyqHENX8mxvGJpUnCJRSg4Eq3SX7bu5', 'GNS9CTtJwKVdG4FVBUwsb5gmVEd2n3ByECCVC2gSRERb', '51vBM4uqtna31UfTgpD4BUojPGDXG9vDUDMksBGBZr8w', 'jkjRKPsv3a8SQjckREaP6tPRTWPzmdhxNttyEtNf8zT', 'D8VUsEe9pcWFecDAZxrygRxZ9EwUVzmRm9oQtSGKuEHP', '2wweKPiPMSDLs5TM16rFZ3QAb6whvjoWhFRbDykGQFpQ', '3UUiXgTh98pMVnqxKfsrEiWT88Mu5TFtc4qrTanLcWot', '8r7VgWRuqYhgjszeyuPDxuYWBiXh62VTWectmnB4uhG3', 'C5MZ9pisCvsCxQfNunjFPiHG6SCcb7uvu2CCTtHkWpgr', '4An8fqqguB1keRPB4eXT3G2Y49Dz2isZt46Ppia6UM2r'], 'cluster_has_sold': True, 'risk': 'Coordinated dump in progress - cluster wallets are selling'}
+2025-12-08 17:04:03.25
+79b55daf
+User
+2025-12-08 16:04:03,258 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for MAGIC INTERNET MONEY: Security BLOCKED by holders: wallet_cluster_with_sells (cluster_size=14, cluster_percentage=0.729111136342603, source_wallet=3h8po8YyjmgeejzWvkaFoCteLFtxtcA2noqMMpa8fQbs)
+2025-12-08 17:04:03.25
+79b55daf
+User
+2025-12-08 16:04:03,259 - __main__ - WARNING - 🔍 Blocking check: holders
+2025-12-08 17:04:03.26
+79b55daf
+User
+2025-12-08 16:04:03,262 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-12-08 17:04:03.26
+79b55daf
+User
+2025-12-08 16:04:03,264 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-12-08 17:04:03.26
+79b55daf
+User
+2025-12-08 16:04:03,264 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-12-08 17:04:03.26
+79b55daf
+User
+2025-12-08 16:04:03,264 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-12-08 17:04:03.26
+79b55daf
+User
+2025-12-08 16:04:03,264 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-12-08 17:04:03.26
+79b55daf
+User
+2025-12-08 16:04:03,263 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-12-08 17:04:03.26
+79b55daf
+User
+2025-12-08 16:04:03,264 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-12-08 17:04:03.26
+79b55daf
+User
+2025-12-08 16:04:03,264 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+2025-12-08 17:04:03.26
+79b55daf
+User
+2025-12-08 16:04:03,264 - __main__ - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2025-12-08 17:06:54.82
+79b55daf
+User
+2025-12-08 16:06:54,821 - bot_reliability_monitor - INFO - 🔄 Restarting bot due to heartbeat failure...
+2025-12-08 17:06:54.82
+79b55daf
+User
+2025-12-08 16:06:54,821 - bot_reliability_monitor - WARNING - 💀 Bot heartbeat lost - attempting restart...
+2025-12-08 17:06:59.51
+79b55daf
+System
+command finished with error [sh -c python start_bot.py]: signal: terminated

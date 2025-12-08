@@ -1460,8 +1460,13 @@ async def main():
             # NOTE: Hourly reports handled by Berlin scheduler running in background (sends at XX:00 only)
 
             # OPTIMIZED: Wait 3 minutes for high-frequency discovery (20 cycles/hour for 50+ tokens)
+            # 🔥 FIX Dec 8, 2025: Send heartbeats during wait to prevent reliability monitor restart
             logger.info("⏱️ Waiting 3 minutes before next discovery...")
-            await asyncio.sleep(180)
+            wait_seconds = 180
+            heartbeat_interval = 30  # Send heartbeat every 30 seconds
+            for _ in range(wait_seconds // heartbeat_interval):
+                heartbeat()  # Keep reliability monitor happy
+                await asyncio.sleep(heartbeat_interval)
 
         except Exception as e:
             logger.error(f"❌ CRITICAL ERROR in discovery loop: {e}")
