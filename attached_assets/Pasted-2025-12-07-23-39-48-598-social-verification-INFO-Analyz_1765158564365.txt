@@ -1,0 +1,85 @@
+2025-12-07 23:39:48,598 - social_verification - INFO - 🐦 Analyzing social activity for Spesh (SPESH)
+2025-12-08 00:39:48.59
+99fd1ea5
+User
+2025-12-07 23:39:48,599 - social_verification - INFO - 🔍 TweetScout search strategies for Spesh: ['Spesh', 'SPESH', '$SPESH']
+2025-12-08 00:40:17.94
+99fd1ea5
+User
+2025-12-07 23:40:17,942 - __main__ - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.0001024, MC=$103934.95994148208, symbol=SPESH
+2025-12-08 00:40:18.25
+99fd1ea5
+User
+2025-12-07 23:40:18,256 - token_monitoring_manager - INFO - 🆔 Started monitoring session 2da25206... for SPESH
+2025-12-08 00:40:18.25
+99fd1ea5
+User
+2025-12-07 23:40:18,257 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for SPESH: [2.7, 4.5, 7.2]
+2025-12-08 00:40:18.27
+99fd1ea5
+User
+2025-12-07 23:40:18,276 - token_monitoring_manager - INFO - 🔍 Started monitoring SPESH (2CfPSEj8...)
+2025-12-08 00:40:18.62
+99fd1ea5
+User
+2025-12-07 23:40:18,628 - token_monitoring_manager - INFO - 🎯 Started monitoring SPESH with 3 TP levels
+2025-12-08 00:40:18.62
+99fd1ea5
+User
+2025-12-07 23:40:18,627 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for SPESH (2CfPSEj8...)
+2025-12-08 00:40:18.62
+99fd1ea5
+User
+2025-12-07 23:40:18,628 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 2da25206... saved to database for SPESH
+2025-12-08 00:40:21.23
+99fd1ea5
+User
+2025-12-07 23:40:21,232 - token_monitoring_manager - INFO - 💰 SPESH: -18.1% ROI ($0.00008509) | MC: $85,092
+2025-12-08 00:40:54.88
+99fd1ea5
+User
+2025-12-07 23:40:54,881 - token_monitoring_manager - INFO - 🏆 SPESH: NEW ATH - Price: $0.00011300, MC: $113,037
+2025-12-08 00:41:29.97
+99fd1ea5
+User
+2025-12-07 23:41:29,974 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for SPESH
+2025-12-08 00:41:30.27
+99fd1ea5
+User
+2025-12-07 23:41:30,274 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for SPESH: NORMAL (40%)
+2025-12-08 00:41:31.75
+99fd1ea5
+User
+2025-12-07 23:41:31,759 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for SPESH - row added to ai_exit_decisions table
+2025-12-08 00:41:31.75
+99fd1ea5
+User
+2025-12-07 23:41:31,759 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for SPESH
+2025-12-08 00:42:50.72
+99fd1ea5
+User
+2025-12-07 23:42:50,720 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for SPESH
+2025-12-08 00:42:51.02
+99fd1ea5
+User
+2025-12-07 23:42:51,028 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for SPESH: HIGH_POTENTIAL (44%)
+2025-12-08 00:42:51.60
+99fd1ea5
+User
+2025-12-07 23:42:51,602 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for SPESH (hold)
+2025-12-08 00:43:59.64
+99fd1ea5
+User
+2025-12-07 23:43:59,646 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for SPESH
+2025-12-08 00:43:59.94
+99fd1ea5
+User
+2025-12-07 23:43:59,946 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for SPESH: HIGH_POTENTIAL (44%)
+2025-12-08 00:44:31.54
+99fd1ea5
+User
+2025-12-07 23:44:31,543 - token_monitoring_manager - INFO - 💰 SPESH: -10.0% ROI ($0.00009350) | MC: $93,507
+2025-12-08 00:45:02.68
+99fd1ea5
+User
+2025-12-07 23:45:02,688 - token_monitoring_manager - INFO - 💰 SPESH: -14.6% ROI ($0.00008874) | MC: $88,742

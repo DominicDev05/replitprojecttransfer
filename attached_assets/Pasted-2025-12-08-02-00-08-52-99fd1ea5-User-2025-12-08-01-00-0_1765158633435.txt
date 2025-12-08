@@ -1,0 +1,93 @@
+2025-12-08 02:00:08.52
+99fd1ea5
+User
+2025-12-08 01:00:08,522 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+
+2025-12-08 02:03:38.50
+99fd1ea5
+User
+2025-12-08 01:03:38,507 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:03:54.79
+99fd1ea5
+User
+2025-12-08 01:03:54,796 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:04:46.73
+99fd1ea5
+User
+2025-12-08 01:04:46,736 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:07:51.38
+99fd1ea5
+User
+2025-12-08 01:07:51,389 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:11:03.56
+99fd1ea5
+User
+2025-12-08 01:11:03,562 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:14:36.10
+99fd1ea5
+User
+2025-12-08 01:14:36,103 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:18:14.35
+99fd1ea5
+User
+2025-12-08 01:18:14,359 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:18:18.65
+99fd1ea5
+User
+2025-12-08 01:18:18,651 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:21:25.21
+99fd1ea5
+User
+2025-12-08 01:21:25,210 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:24:35.92
+99fd1ea5
+User
+2025-12-08 01:24:35,923 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:24:49.12
+99fd1ea5
+User
+2025-12-08 01:24:49,128 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:24:51.62
+99fd1ea5
+User
+2025-12-08 01:24:51,625 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:28:09.16
+99fd1ea5
+User
+2025-12-08 01:28:09,167 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:28:51.38
+99fd1ea5
+User
+2025-12-08 01:28:51,385 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:32:23.38
+99fd1ea5
+User
+2025-12-08 01:32:23,389 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:35:31.40
+99fd1ea5
+User
+2025-12-08 01:35:31,405 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:35:36.25
+99fd1ea5
+User
+2025-12-08 01:35:36,256 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:38:59.23
+99fd1ea5
+User
+2025-12-08 01:38:59,230 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:39:02.45
+99fd1ea5
+User
+2025-12-08 01:39:02,452 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:42:24.11
+99fd1ea5
+User
+2025-12-08 01:42:24,110 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:46:11.01
+99fd1ea5
+User
+2025-12-08 01:46:11,011 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 02:46:17.08
+99fd1ea5
+User
+2025-12-08 01:46:17,081 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring

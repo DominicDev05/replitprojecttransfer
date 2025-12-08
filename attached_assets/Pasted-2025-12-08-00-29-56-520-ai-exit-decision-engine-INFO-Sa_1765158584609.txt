@@ -1,0 +1,85 @@
+2025-12-08 00:29:56,520 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for LORB: NORMAL (31%)
+2025-12-08 01:30:28.81
+99fd1ea5
+User
+2025-12-08 00:30:28,816 - token_monitoring_manager - INFO - 💰 LORB: +10.1% ROI ($0.00012080) | MC: $120,851
+2025-12-08 01:30:59.93
+99fd1ea5
+User
+2025-12-08 00:30:59,930 - token_monitoring_manager - INFO - 💰 LORB: +12.2% ROI ($0.00012310) | MC: $123,101
+2025-12-08 01:31:00.96
+99fd1ea5
+User
+2025-12-08 00:31:00,963 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for LORB
+2025-12-08 01:31:01.26
+99fd1ea5
+User
+2025-12-08 00:31:01,266 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for LORB: NORMAL (40%)
+2025-12-08 01:31:33.85
+99fd1ea5
+User
+2025-12-08 00:31:33,849 - token_monitoring_manager - INFO - 💰 LORB: +11.2% ROI ($0.00012190) | MC: $121,998
+2025-12-08 01:32:09.10
+99fd1ea5
+User
+2025-12-08 00:32:09,105 - token_monitoring_manager - INFO - 💰 LORB: +11.3% ROI ($0.00012210) | MC: $122,169
+2025-12-08 01:32:11.68
+99fd1ea5
+User
+2025-12-08 00:32:11,680 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for LORB
+2025-12-08 01:32:12.00
+99fd1ea5
+User
+2025-12-08 00:32:12,000 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for LORB: NORMAL (40%)
+2025-12-08 01:32:44.57
+99fd1ea5
+User
+2025-12-08 00:32:44,570 - token_monitoring_manager - INFO - 💰 LORB: +10.7% ROI ($0.00012140) | MC: $121,485
+2025-12-08 01:33:16.12
+99fd1ea5
+User
+2025-12-08 00:33:16,121 - token_monitoring_manager - INFO - 💰 LORB: +18.6% ROI ($0.00013010) | MC: $130,179
+2025-12-08 01:33:17.12
+99fd1ea5
+User
+2025-12-08 00:33:17,125 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for LORB
+2025-12-08 01:34:20.86
+99fd1ea5
+User
+2025-12-08 00:34:20,862 - token_monitoring_manager - INFO - 💰 LORB: +19.7% ROI ($0.00013130) | MC: $131,312
+2025-12-08 01:34:21.88
+99fd1ea5
+User
+2025-12-08 00:34:21,885 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for LORB
+2025-12-08 01:34:22.18
+99fd1ea5
+User
+2025-12-08 00:34:22,187 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for LORB: NORMAL (40%)
+2025-12-08 01:35:36.52
+99fd1ea5
+User
+2025-12-08 00:35:36,522 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for LORB (hold)
+2025-12-08 01:35:36.66
+99fd1ea5
+User
+2025-12-08 00:35:36,663 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for LORB
+2025-12-08 01:35:36.66
+99fd1ea5
+User
+2025-12-08 00:35:36,666 - token_monitoring_manager - INFO - 🧠 AI Decision for LORB: Hold position: early in potential move. ROI: +20.1%
+2025-12-08 01:36:07.23
+99fd1ea5
+User
+2025-12-08 00:36:07,232 - token_monitoring_manager - INFO - 💰 LORB: +20.1% ROI ($0.00013170) | MC: $131,797
+2025-12-08 01:36:38.35
+99fd1ea5
+User
+2025-12-08 00:36:38,356 - token_monitoring_manager - INFO - 💰 LORB: +16.1% ROI ($0.00012730) | MC: $127,360
+2025-12-08 01:36:39.33
+99fd1ea5
+User
+2025-12-08 00:36:39,337 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for LORB
+2025-12-08 01:36:39.64
+99fd1ea5
+User
+2025-12-08 00:36:39,642 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for LORB: NORMAL (40%)
