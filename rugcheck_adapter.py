@@ -1,0 +1,369 @@
+"""
+RugCheck API Adapter
+
+Provides LP lock verification and token security analysis using the free RugCheck API.
+This replaces the need to penalize tokens for missing LP data - we now get definitive status.
+
+API Endpoint: https://api.rugcheck.xyz/v1/tokens/{token_address}/report
+Documentation: https://api.rugcheck.xyz/swagger/index.html
+
+Created: Dec 8, 2025
+"""
+
+import requests
+import logging
+import time
+from typing import Dict, Any, Optional, Tuple
+from dataclasses import dataclass
+from enum import Enum
+from functools import lru_cache
+import threading
+
+logging.basicConfig(level=logging.INFO)
+logger = logging.getLogger(__name__)
+
+
+class LPLockStatus(Enum):
+    """Definitive LP lock status from RugCheck"""
+    LOCKED = "locked"       # LP is locked or burned - SAFE
+    UNLOCKED = "unlocked"   # LP is NOT locked - HIGH RUG RISK
+    UNKNOWN = "unknown"     # Could not determine (API error)
+
+
+@dataclass
+class RugCheckResult:
+    """Result from RugCheck API analysis"""
+    token_address: str
+    lp_status: LPLockStatus
+    lp_burned_pct: float          # 0-100 percentage of LP burned
+    lp_locked_pct: float          # 0-100 percentage of LP locked
+    mint_authority_disabled: bool  # True = can't mint more tokens
+    freeze_authority_disabled: bool  # True = can't freeze wallets
+    top_holder_pct: float         # Percentage held by top holder
+    risk_score: int               # 0-100 risk score (lower = safer)
+    risk_level: str               # "Good", "Warn", "Danger"
+    is_safe: bool                 # Overall safety assessment
+    raw_data: Dict[str, Any]      # Full API response for debugging
+    error: Optional[str] = None   # Error message if failed
+    
+    def is_lp_safe(self) -> bool:
+        """Returns True if LP is locked/burned (safe from rug)"""
+        return self.lp_status == LPLockStatus.LOCKED
+    
+    def get_lp_lock_source(self) -> str:
+        """Returns human-readable LP lock source"""
+        if self.lp_burned_pct >= 95:
+            return f"LP burned {self.lp_burned_pct:.1f}%"
+        elif self.lp_locked_pct >= 95:
+            return f"LP locked {self.lp_locked_pct:.1f}%"
+        elif self.lp_burned_pct + self.lp_locked_pct >= 95:
+            return f"LP {self.lp_burned_pct:.1f}% burned + {self.lp_locked_pct:.1f}% locked"
+        elif self.lp_status == LPLockStatus.UNLOCKED:
+            return "LP NOT locked (rug risk)"
+        else:
+            return "LP status unknown"
+
+
+class RugCheckAdapter:
+    """
+    Adapter for RugCheck API - provides LP lock verification for Solana tokens.
+    
+    Features:
+    - Free API (no key required)
+    - Caching to reduce API calls
+    - Rate limiting to avoid blocks
+    - Comprehensive security analysis
+    """
+    
+    BASE_URL = "https://api.rugcheck.xyz/v1"
+    
+    # Rate limiting: max 10 requests per second
+    _rate_limit_lock = threading.Lock()
+    _last_request_time = 0
+    _min_request_interval = 0.1  # 100ms between requests
+    
+    # Cache for results (token_address -> (result, timestamp))
+    _cache: Dict[str, Tuple[RugCheckResult, float]] = {}
+    _cache_ttl = 300  # 5 minutes cache
+    _cache_lock = threading.Lock()
+    
+    def __init__(self):
+        self.session = requests.Session()
+        self.session.headers.update({
+            'User-Agent': 'PumpFunBot/1.0',
+            'Accept': 'application/json'
+        })
+    
+    def _rate_limit(self):
+        """Enforce rate limiting"""
+        with self._rate_limit_lock:
+            now = time.time()
+            elapsed = now - self._last_request_time
+            if elapsed < self._min_request_interval:
+                time.sleep(self._min_request_interval - elapsed)
+            self._last_request_time = time.time()
+    
+    def _get_cached(self, token_address: str) -> Optional[RugCheckResult]:
+        """Get cached result if still valid"""
+        with self._cache_lock:
+            if token_address in self._cache:
+                result, timestamp = self._cache[token_address]
+                if time.time() - timestamp < self._cache_ttl:
+                    logger.debug(f"RugCheck cache hit for {token_address[:8]}")
+                    return result
+                else:
+                    del self._cache[token_address]
+        return None
+    
+    def _set_cache(self, token_address: str, result: RugCheckResult):
+        """Cache a result"""
+        with self._cache_lock:
+            self._cache[token_address] = (result, time.time())
+    
+    def get_token_report(self, token_address: str, use_cache: bool = True) -> RugCheckResult:
+        """
+        Get comprehensive security report for a token from RugCheck API.
+        
+        Args:
+            token_address: Solana token mint address
+            use_cache: Whether to use cached results (default True)
+            
+        Returns:
+            RugCheckResult with LP lock status and security info
+        """
+        # Check cache first
+        if use_cache:
+            cached = self._get_cached(token_address)
+            if cached:
+                return cached
+        
+        # Rate limit
+        self._rate_limit()
+        
+        try:
+            url = f"{self.BASE_URL}/tokens/{token_address}/report"
+            logger.info(f"🔍 RugCheck API: Checking {token_address[:8]}...")
+            
+            response = self.session.get(url, timeout=10)
+            
+            if response.status_code == 404:
+                # Token not found in RugCheck - return UNKNOWN
+                logger.warning(f"RugCheck: Token {token_address[:8]} not found (404)")
+                return self._create_unknown_result(token_address, "Token not found in RugCheck database")
+            
+            if response.status_code == 429:
+                # Rate limited
+                logger.warning(f"RugCheck: Rate limited, waiting...")
+                time.sleep(2)
+                return self._create_unknown_result(token_address, "Rate limited by RugCheck API")
+            
+            if response.status_code != 200:
+                logger.error(f"RugCheck API error: {response.status_code}")
+                return self._create_unknown_result(token_address, f"API error: {response.status_code}")
+            
+            data = response.json()
+            result = self._parse_report(token_address, data)
+            
+            # Cache successful result
+            self._set_cache(token_address, result)
+            
+            return result
+            
+        except requests.exceptions.Timeout:
+            logger.warning(f"RugCheck API timeout for {token_address[:8]}")
+            return self._create_unknown_result(token_address, "API timeout")
+        except requests.exceptions.RequestException as e:
+            logger.error(f"RugCheck API request error: {e}")
+            return self._create_unknown_result(token_address, f"Request error: {str(e)}")
+        except Exception as e:
+            logger.error(f"RugCheck unexpected error: {e}")
+            return self._create_unknown_result(token_address, f"Unexpected error: {str(e)}")
+    
+    def _parse_report(self, token_address: str, data: Dict[str, Any]) -> RugCheckResult:
+        """Parse RugCheck API response into structured result"""
+        try:
+            # Extract LP information
+            # RugCheck uses different field names depending on version
+            markets = data.get('markets', [])
+            
+            lp_burned_pct = 0.0
+            lp_locked_pct = 0.0
+            
+            # Check markets for LP info
+            for market in markets:
+                lp = market.get('lp', {})
+                burned = lp.get('lpBurned', 0) or 0
+                locked = lp.get('lpLocked', 0) or 0
+                
+                # Use the highest values found
+                if burned > lp_burned_pct:
+                    lp_burned_pct = burned * 100 if burned <= 1 else burned
+                if locked > lp_locked_pct:
+                    lp_locked_pct = locked * 100 if locked <= 1 else locked
+            
+            # Also check top-level fields
+            if 'lpLockedPct' in data:
+                lp_locked_pct = max(lp_locked_pct, data.get('lpLockedPct', 0))
+            if 'lpBurnedPct' in data:
+                lp_burned_pct = max(lp_burned_pct, data.get('lpBurnedPct', 0))
+            
+            # Determine LP lock status
+            total_secured = lp_burned_pct + lp_locked_pct
+            if total_secured >= 95:
+                lp_status = LPLockStatus.LOCKED
+            elif total_secured <= 20:
+                lp_status = LPLockStatus.UNLOCKED
+            else:
+                # Partial lock - treat as risky but not blocked
+                lp_status = LPLockStatus.UNKNOWN
+            
+            # Extract authority info
+            token_meta = data.get('tokenMeta', {}) or data.get('token', {}) or {}
+            
+            # Check for mint/freeze authority in various locations
+            mint_authority = data.get('mintAuthority')
+            freeze_authority = data.get('freezeAuthority')
+            
+            # Also check risks array for authority issues
+            risks = data.get('risks', [])
+            mint_authority_disabled = mint_authority is None or mint_authority == ""
+            freeze_authority_disabled = freeze_authority is None or freeze_authority == ""
+            
+            # Check risks for authority warnings
+            for risk in risks:
+                risk_name = risk.get('name', '').lower()
+                if 'mint' in risk_name and 'authority' in risk_name:
+                    mint_authority_disabled = False
+                if 'freeze' in risk_name and 'authority' in risk_name:
+                    freeze_authority_disabled = False
+            
+            # Get top holders info
+            top_holders = data.get('topHolders', [])
+            top_holder_pct = 0.0
+            if top_holders:
+                top_holder_pct = top_holders[0].get('pct', 0) * 100 if top_holders[0].get('pct', 0) <= 1 else top_holders[0].get('pct', 0)
+            
+            # Get overall risk assessment
+            risk_score = data.get('score', 50)  # Default to medium risk
+            risk_level = data.get('riskLevel', 'unknown')
+            
+            # Normalize risk level
+            if isinstance(risk_level, str):
+                risk_level = risk_level.capitalize()
+            
+            # Determine overall safety
+            is_safe = (
+                lp_status == LPLockStatus.LOCKED and
+                freeze_authority_disabled and
+                risk_score <= 50
+            )
+            
+            result = RugCheckResult(
+                token_address=token_address,
+                lp_status=lp_status,
+                lp_burned_pct=lp_burned_pct,
+                lp_locked_pct=lp_locked_pct,
+                mint_authority_disabled=mint_authority_disabled,
+                freeze_authority_disabled=freeze_authority_disabled,
+                top_holder_pct=top_holder_pct,
+                risk_score=risk_score,
+                risk_level=risk_level,
+                is_safe=is_safe,
+                raw_data=data
+            )
+            
+            # Log result
+            status_emoji = "✅" if lp_status == LPLockStatus.LOCKED else ("❌" if lp_status == LPLockStatus.UNLOCKED else "⚠️")
+            logger.info(f"{status_emoji} RugCheck: {token_address[:8]} - LP: {result.get_lp_lock_source()}, Risk: {risk_level}")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error parsing RugCheck response: {e}")
+            return self._create_unknown_result(token_address, f"Parse error: {str(e)}")
+    
+    def _create_unknown_result(self, token_address: str, error: str) -> RugCheckResult:
+        """Create a result for when we can't determine status"""
+        return RugCheckResult(
+            token_address=token_address,
+            lp_status=LPLockStatus.UNKNOWN,
+            lp_burned_pct=0.0,
+            lp_locked_pct=0.0,
+            mint_authority_disabled=True,  # Assume safe to avoid false blocks
+            freeze_authority_disabled=True,
+            top_holder_pct=0.0,
+            risk_score=50,
+            risk_level="Unknown",
+            is_safe=False,
+            raw_data={},
+            error=error
+        )
+    
+    def check_lp_lock(self, token_address: str) -> Tuple[LPLockStatus, str, float]:
+        """
+        Quick LP lock check - returns status, source description, and confidence penalty.
+        
+        Returns:
+            Tuple of (LPLockStatus, source_description, confidence_penalty)
+            - LOCKED: (LOCKED, "LP burned 99%", 0.0)
+            - UNLOCKED: (UNLOCKED, "LP NOT locked", 0.0)  
+            - UNKNOWN: (UNKNOWN, "API error", 0.15)
+        """
+        result = self.get_token_report(token_address)
+        
+        penalty = 0.0
+        if result.lp_status == LPLockStatus.UNKNOWN:
+            penalty = 0.15  # 15% confidence penalty for unknown
+        
+        return (result.lp_status, result.get_lp_lock_source(), penalty)
+    
+    def clear_cache(self):
+        """Clear all cached results"""
+        with self._cache_lock:
+            self._cache.clear()
+        logger.info("RugCheck cache cleared")
+
+
+# Global instance for reuse
+_rugcheck_adapter: Optional[RugCheckAdapter] = None
+
+
+def get_rugcheck_adapter() -> RugCheckAdapter:
+    """Get or create the global RugCheck adapter instance"""
+    global _rugcheck_adapter
+    if _rugcheck_adapter is None:
+        _rugcheck_adapter = RugCheckAdapter()
+    return _rugcheck_adapter
+
+
+def check_lp_lock_status(token_address: str) -> Tuple[LPLockStatus, str, float]:
+    """
+    Convenience function to check LP lock status for a token.
+    
+    Returns:
+        Tuple of (LPLockStatus, source_description, confidence_penalty)
+    """
+    adapter = get_rugcheck_adapter()
+    return adapter.check_lp_lock(token_address)
+
+
+# For testing
+if __name__ == "__main__":
+    # Test with a known token
+    test_address = "DvD2LH2Z5JYRuPuTp83HMRcsB1n5vXeCMUakW69Kpump"  # floor796
+    
+    adapter = RugCheckAdapter()
+    result = adapter.get_token_report(test_address)
+    
+    print(f"\n=== RugCheck Result for {test_address[:8]} ===")
+    print(f"LP Status: {result.lp_status.value}")
+    print(f"LP Burned: {result.lp_burned_pct:.1f}%")
+    print(f"LP Locked: {result.lp_locked_pct:.1f}%")
+    print(f"LP Source: {result.get_lp_lock_source()}")
+    print(f"Mint Auth Disabled: {result.mint_authority_disabled}")
+    print(f"Freeze Auth Disabled: {result.freeze_authority_disabled}")
+    print(f"Risk Score: {result.risk_score}")
+    print(f"Risk Level: {result.risk_level}")
+    print(f"Is Safe: {result.is_safe}")
+    if result.error:
+        print(f"Error: {result.error}")
