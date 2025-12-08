@@ -1,0 +1,60 @@
+2025-12-09 00:14:13.21
+9ea76025
+User
+2025-12-08 23:14:13,210 - exit_score_composer - INFO - momentum: 0.600 (weight: 0.20)
+2025-12-09 00:14:13.21
+9ea76025
+User
+2025-12-08 23:14:13,210 - ai_exit_decision_engine - WARNING - ⚠️ TECHNICAL BREAKDOWN: Exhaustion 0.70 > Continuation 0.20 - volatility boost blocked, allowing exit
+2025-12-09 00:14:13.21
+9ea76025
+User
+2025-12-08 23:14:13,210 - exit_score_composer - INFO - Components:
+2025-12-09 00:14:15.51
+9ea76025
+User
+2025-12-08 23:14:15,518 - unified_sender - INFO - ✅ [DATABASE EXIT WRITE SUCCESS] Franklin's Best Friend (SELL, LOSS) - Record ID: 3
+2025-12-09 00:14:15.57
+9ea76025
+User
+2025-12-08 23:14:15,579 - unified_sender - INFO - ✅ [DATABASE VERIFY] ExitSignal ID 3 confirmed in database!
+2025-12-09 00:14:15.81
+9ea76025
+User
+2025-12-08 23:14:15,817 - unified_sender - ERROR - 🔍 [TRACE] exit_write_success = True
+2025-12-09 00:14:15.81
+9ea76025
+User
+2025-12-08 23:14:15,817 - unified_sender - INFO - ✅ [EXIT WRITE] Successfully saved exit signal for Franklin's Best Friend
+2025-12-09 00:14:15.81
+9ea76025
+User
+2025-12-08 23:14:15,817 - unified_sender - ERROR - 🔥 [RETRY WRAPPER] RETURNED from _db_retry_with_engine_refresh: success=True
+2025-12-09 00:14:16.31
+9ea76025
+User
+2025-12-08 23:14:16,318 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for LUxTiUYo7YN2LyPNchoZkx6PEd2y8xZukEZfZWZpump
+2025-12-09 00:14:16.31
+9ea76025
+User
+2025-12-08 23:14:16,318 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for LUxTiUYo7YN2LyPNchoZkx6PEd2y8xZukEZfZWZpump
+2025-12-09 00:14:16.31
+9ea76025
+User
+2025-12-08 23:14:16,317 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for Franklin's Best Friend
+2025-12-09 00:14:16.38
+9ea76025
+User
+2025-12-08 23:14:16,379 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for LUxTiUYo7YN2LyPNchoZkx6PEd2y8xZukEZfZWZpump
+2025-12-09 00:14:16.63
+9ea76025
+User
+2025-12-08 23:14:16,636 - unified_sender - ERROR - 🚨 [TOKEN PERFORMANCE] All retries exhausted for LUxTiUYo7YN2LyPNchoZkx6PEd2y8xZukEZfZWZpump: 'pattern_match_count' is an invalid keyword argument for TokenPerformance
+2025-12-09 00:14:16.87
+9ea76025
+User
+2025-12-08 23:14:16,877 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Continuing despite failure - data loss for LUxTiUYo7YN2LyPNchoZkx6PEd2y8xZukEZfZWZpump
+2025-12-09 00:14:16.87
+9ea76025
+User
+2025-12-08 23:14:16,878 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: True

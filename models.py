@@ -969,6 +969,10 @@ class TokenPerformance(db.Model):
     similarity_breakdown = db.Column(db.Text)  # JSON: {market: %, chart: %, social: %, lifecycle: %, security: %}
     conviction_breakdown = db.Column(db.Text)  # JSON: {factors: {}, penalties: {}, boosts: {}, final_score: N}
     
+    # 🆕 Pattern matching metrics (Dec 8, 2025) - For AI pattern gate learning
+    pattern_match_count = db.Column(db.Integer)  # Number of similar historical tokens matched
+    historical_win_rate = db.Column(db.Float)  # Win rate of similar tokens (0.0-1.0)
+    
     # Metadata
     last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
     
