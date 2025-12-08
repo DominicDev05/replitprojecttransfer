@@ -104,10 +104,20 @@ AI confidence tiers are BUY (≥65% confidence, ≥9 conviction, pattern gate pa
 ### Chart Analysis and AI Learning
 The ChartAnalyzer calculates explicit support/resistance using swing lows/highs and Fibonacci levels. Structured chart analysis columns (`lifecycle_stage`, `trend_direction`, `trend_score`, `ai_confidence`, `conviction_score`, `peak_distance_pct`, `h1_change`, `entry_confidence`) are added to database tables (`discovered_tokens`, `signal_history`, `entry_chart_patterns`, `token_performance`) to facilitate AI learning and predictive peak detection.
 
-**5-Category Similarity Breakdown (Dec 8, 2025):**
+**5-Category Similarity Breakdown with Sub-Factor Detail Matrix (Dec 8, 2025):**
 SignalHistory and TokenPerformance tables now store detailed breakdown data for AI learning:
 - `similarity_breakdown`: Per-category scores (market, technical, social, lifecycle, security) showing which factors contributed to pattern matches
 - `conviction_breakdown`: Detailed conviction factor analysis (ML predictions, adaptive weights, base/enhanced scores)
+
+**Sub-Factor Detail Matrix (Dec 8, 2025 - GRANULAR AI LEARNING):**
+The similarity_breakdown now includes a `detail_matrix` with 19 individual sub-factors tracked across all 5 categories:
+- **Market** (4): market_cap, liquidity_ratio, volume, vol_mc_ratio
+- **Technical** (5): candlestick, trend, sr_position, rsi, fibonacci
+- **Social** (4): social_score, tweets, users, influencers
+- **Lifecycle** (4): age, lifecycle, peak_distance, timing
+- **Security** (3): security_tier, lp_lock, cluster_risk
+
+Each sub-factor tracks: `avg_score` (average across similar matches), `match_count` (how many matched), `match_rate` (% that matched). This enables AI to learn which exact indicators correlate with wins vs losses, not just category-level patterns.
 
 This enables post-outcome analysis to understand which specific categories predict successful trades. Data integrity is ensured via:
 - Primary matching: Uses `monitoring_session_id` to link exits to correct entry signals
