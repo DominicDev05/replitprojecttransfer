@@ -9,22 +9,33 @@
       "bucket_distribution": {}
     },
     "hold_priors": {
-      "very_early_boost": 0.3,
-      "early_boost": 0.15,
+      "very_early_boost": 0.4,
+      "early_boost": 0.3,
       "decay_minutes": 30,
       "very_early_performance": {},
-      "early_performance": {}
+      "early_performance": {
+        "avg_roi": -18.242406037622498,
+        "avg_missed_roi": 0.0,
+        "count": 1,
+        "mistake_rate": 1.0
+      }
     },
     "exit_threshold": {
-      "base_threshold": 0.55,
+      "base_threshold": 0.6,
+      "profit_rate": 0.0,
+      "avg_roi": -18.242406037622498,
+      "total_exits": 1,
       "confidence": "low"
     },
     "drawdown_tolerance": {
       "use_as_signal": true,
-      "block_threshold": null
+      "block_threshold": null,
+      "avg_drawdown_exit_roi": -18.242406037622498,
+      "drawdown_exit_count": 1,
+      "recommendation": "Use drawdown as AI input signal, not hard gate"
     },
-    "analysis_timestamp": "2025-11-24T11:54:43.708871",
-    "total_exits_analyzed": 0
+    "analysis_timestamp": "2025-12-08T14:07:29.706387",
+    "total_exits_analyzed": 1
   },
-  "last_refresh": "2025-11-24T11:54:43.768338"
+  "last_refresh": "2025-12-08T14:07:29.769506"
 }
