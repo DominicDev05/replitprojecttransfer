@@ -1,0 +1,73 @@
+2025-12-08 11:01:24.62
+2b39c404
+User
+2025-12-08 10:01:24,621 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for BCaBbYYkB2kCrYFReJZmRJu33ykdnHQC6KCsxQiApump
+
+2025-12-08 11:01:24.68
+2b39c404
+User
+2025-12-08 10:01:24,682 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 11:01:24.80
+2b39c404
+User
+2025-12-08 10:01:24,804 - unified_sender - ERROR - 🚨 [TOKEN PERFORMANCE] All retries exhausted for BCaBbYYkB2kCrYFReJZmRJu33ykdnHQC6KCsxQiApump: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+2025-12-08 11:01:25.33
+2b39c404
+User
+2025-12-08 10:01:25,337 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Continuing despite failure - data loss for BCaBbYYkB2kCrYFReJZmRJu33ykdnHQC6KCsxQiApump
+2025-12-08 12:57:18.51
+2b39c404
+User
+2025-12-08 11:57:18,510 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 551gXhyQpN8N6EVScD12oRgT2WRyxBkY8Zm4tzuzpump
+2025-12-08 12:57:19.00
+2b39c404
+User
+2025-12-08 11:57:19,005 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for 551gXhyQpN8N6EVScD12oRgT2WRyxBkY8Zm4tzuzpump
+2025-12-08 12:57:19.06
+2b39c404
+User
+2025-12-08 11:57:19,064 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 12:57:20.18
+2b39c404
+User
+2025-12-08 11:57:20,184 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 551gXhyQpN8N6EVScD12oRgT2WRyxBkY8Zm4tzuzpump
+2025-12-08 12:57:20.67
+2b39c404
+User
+2025-12-08 11:57:20,673 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for 551gXhyQpN8N6EVScD12oRgT2WRyxBkY8Zm4tzuzpump
+2025-12-08 12:57:20.73
+2b39c404
+User
+2025-12-08 11:57:20,734 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 12:57:22.85
+2b39c404
+User
+2025-12-08 11:57:22,856 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 551gXhyQpN8N6EVScD12oRgT2WRyxBkY8Zm4tzuzpump
+2025-12-08 12:57:23.35
+2b39c404
+User
+2025-12-08 11:57:23,356 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for 551gXhyQpN8N6EVScD12oRgT2WRyxBkY8Zm4tzuzpump
+2025-12-08 12:57:23.41
+2b39c404
+User
+2025-12-08 11:57:23,416 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 12:57:27.53
+2b39c404
+User
+2025-12-08 11:57:27,538 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 551gXhyQpN8N6EVScD12oRgT2WRyxBkY8Zm4tzuzpump
+2025-12-08 12:57:28.18
+2b39c404
+User
+2025-12-08 11:57:28,182 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for 551gXhyQpN8N6EVScD12oRgT2WRyxBkY8Zm4tzuzpump
+2025-12-08 12:57:28.26
+2b39c404
+User
+2025-12-08 11:57:28,262 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 12:57:28.42
+2b39c404
+User
+2025-12-08 11:57:28,423 - unified_sender - ERROR - 🚨 [TOKEN PERFORMANCE] All retries exhausted for 551gXhyQpN8N6EVScD12oRgT2WRyxBkY8Zm4tzuzpump: (psycopg2.errors.InFailedSqlTransaction) current transaction is aborted, commands ignored until end of transaction block
+2025-12-08 12:57:28.96
+2b39c404
+User
+2025-12-08 11:57:28,964 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Continuing despite failure - data loss for 551gXhyQpN8N6EVScD12oRgT2WRyxBkY8Zm4tzuzpump

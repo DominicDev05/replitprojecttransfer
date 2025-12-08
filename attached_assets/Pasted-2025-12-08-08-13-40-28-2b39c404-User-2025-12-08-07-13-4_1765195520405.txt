@@ -1,0 +1,81 @@
+2025-12-08 08:13:40.28
+2b39c404
+User
+2025-12-08 07:13:40,289 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+
+2025-12-08 08:13:41.46
+2b39c404
+User
+2025-12-08 07:13:41,462 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 08:13:45.81
+2b39c404
+User
+2025-12-08 07:13:45,810 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 08:13:50.47
+2b39c404
+User
+2025-12-08 07:13:50,473 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 08:14:29.33
+2b39c404
+User
+2025-12-08 07:14:29,339 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 08:14:31.00
+2b39c404
+User
+2025-12-08 07:14:31,000 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 08:14:33.66
+2b39c404
+User
+2025-12-08 07:14:33,663 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 08:14:38.50
+2b39c404
+User
+2025-12-08 07:14:38,506 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 10:28:43.94
+2b39c404
+User
+2025-12-08 09:28:43,942 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 10:28:45.62
+2b39c404
+User
+2025-12-08 09:28:45,623 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 10:28:48.47
+2b39c404
+User
+2025-12-08 09:28:48,472 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 10:28:53.19
+2b39c404
+User
+2025-12-08 09:28:53,193 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 11:01:14.25
+2b39c404
+User
+2025-12-08 10:01:14,254 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 11:01:15.45
+2b39c404
+User
+2025-12-08 10:01:15,452 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 11:01:19.95
+2b39c404
+User
+2025-12-08 10:01:19,952 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 11:01:24.68
+2b39c404
+User
+2025-12-08 10:01:24,682 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 12:57:19.06
+2b39c404
+User
+2025-12-08 11:57:19,064 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 12:57:20.73
+2b39c404
+User
+2025-12-08 11:57:20,734 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 12:57:23.41
+2b39c404
+User
+2025-12-08 11:57:23,416 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 12:57:28.26
+2b39c404
+User
+2025-12-08 11:57:28,262 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
