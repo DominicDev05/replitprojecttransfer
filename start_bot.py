@@ -853,8 +853,10 @@ async def main():
                             # 🔥 FIX (Dec 2, 2025): Add AI learning fields to token_data BEFORE database save
                             # Previous fix was in wrong location - fields must be set BEFORE _record_signal_to_database
                             if signal_type_decision in ["BUY", "LEARNING"]:
-                                # Calculate conviction_score NOW (before database save)
-                                early_conviction_score = int(final_confidence / 10)
+                                # 🔥 FIX Dec 8, 2025: Use REAL conviction from super_ai_result, not simplified calculation
+                                # Bug: Was using int(final_confidence / 10) which gave 5 for 51% confidence
+                                # But super_ai_result already has the REAL conviction from AdaptiveConvictionSystem
+                                early_conviction_score = super_ai_result.get('conviction_score', int(final_confidence / 10))
                                 
                                 # Add all AI learning fields to token_data for database persistence
                                 token_data['conviction_score'] = early_conviction_score
@@ -957,13 +959,15 @@ async def main():
                                     # This prevents entering at peaks for any monitored position
                                     decision = "LEARNING"
                                     signal_type = "LEARNING"
-                                    conviction_score = int(final_confidence / 10)
+                                    # 🔥 FIX Dec 8, 2025: Use REAL conviction from super_ai_result
+                                    conviction_score = super_ai_result.get('conviction_score', int(final_confidence / 10))
 
                                 elif signal_type_decision == "BUY":
                                     logger.info(f"🚀 BUY SIGNAL: {token_name} - {signal_category}")
                                     decision = "BUY"
                                     signal_type = signal_category  # SNIPER, HIGH_CONVICTION, or EARLY_ENTRY
-                                    conviction_score = int(final_confidence / 10)
+                                    # 🔥 FIX Dec 8, 2025: Use REAL conviction from super_ai_result
+                                    conviction_score = super_ai_result.get('conviction_score', int(final_confidence / 10))
                                 
                                 # 🔥 Nov 28, 2025 - MICRO-EXHAUSTION CHECK FOR ALL SIGNALS (Entry Timing Fix)
                                 # Problem: Bot was buying at peaks (Boomer, MLG, Quby, Wukong, Mirage)
@@ -1280,10 +1284,9 @@ async def main():
                                                     if monitor and hasattr(monitor, 'state'):
                                                         session_id = monitor.state.monitoring_session_id
 
-                                                        # 🔥 CRITICAL ATOMIC UPDATE: Update discovered_tokens FIRST, then create SignalHistory
+                                                        # 🔥 CRITICAL ATOMIC UPDATE: Update discovered_tokens FIRST, then UPDATE SignalHistory
                                                         # This ensures if process crashes, discovered_tokens has the truth
                                                         # SignalHistory is less critical (can be missing) but discovered_tokens MUST be correct
-                                                        from unified_sender import _record_signal_to_database
                                                         from utils.discovery_deduplicator import update_token_signal_sent
 
                                                         try:
@@ -1313,19 +1316,18 @@ async def main():
 
                                                             logger.info(f"✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: {session_id[:12]}...")
 
-                                                            # STEP 2: Create SignalHistory (for historical tracking and AI learning)
-                                                            logger.info(f"💾 [DATABASE] [2/2] Writing entry signal to signal_history table")
+                                                            # STEP 2: UPDATE existing SignalHistory record to activate monitoring
+                                                            # 🔥 FIX Dec 8, 2025: Use UPDATE instead of INSERT to prevent duplicate signals
+                                                            # The signal was already saved at line ~920 with monitoring_active=False
+                                                            # Now we just update that record to set monitoring_active=True
+                                                            logger.info(f"💾 [DATABASE] [2/2] Activating monitoring on existing signal_history record")
                                                             logger.info(f"💾 [DATABASE] Token: {token_name} ({token_address[:12]}...)")
-                                                            logger.info(f"💾 [DATABASE] Signal type: {signal_type}, Session: {session_id[:12]}...")
-                                                            logger.info(f"💾 [DATABASE] Entry price: ${entry_price:.8f}, MC: ${entry_mc:,.0f}")
+                                                            logger.info(f"💾 [DATABASE] Session: {session_id[:12]}...")
                                                             
-                                                            super_ai_result = token_data.get('super_ai_result_for_db')
-                                                            db_success = _record_signal_to_database(
-                                                                token_data, 
-                                                                signal_type, 
-                                                                session_id,  # REAL session_id from monitor
-                                                                super_ai_result, 
-                                                                monitoring_active=True  # Monitoring IS active now
+                                                            from unified_sender import _activate_monitoring_on_signal
+                                                            db_success = _activate_monitoring_on_signal(
+                                                                token_address=token_address,
+                                                                monitoring_session_id=session_id
                                                             )
 
                                                             if db_success:
@@ -1379,44 +1381,11 @@ async def main():
                                                     details={'signal_type': signal_type, 'reason': 'monitoring_started returned False'}
                                                 )
 
-                                                # 🔥 CLEANUP: Record monitoring failure to database
-                                                try:
-                                                    # 1. CREATE SignalHistory record with monitoring_active=FALSE (monitoring failed)
-                                                    from unified_sender import _record_signal_to_database
-                                                    super_ai_result = token_data.get('super_ai_result_for_db')
-                                                    placeholder_session_id = f"FAILED_{token_address[:8]}_{int(time.time())}"
-                                                    _record_signal_to_database(
-                                                        token_data, 
-                                                        signal_type, 
-                                                        placeholder_session_id,
-                                                        super_ai_result, 
-                                                        monitoring_active=False  # Monitoring FAILED
-                                                    )
-                                                    logger.warning(f"⚠️ Created SignalHistory with monitoring_active=FALSE (failed to start)")
-
-                                                    # 2. Update discovered_tokens to mark signal was sent but monitoring=FALSE
-                                                    from utils.discovery_deduplicator import update_token_signal_sent
-                                                    # 🔥 SAFETY: Safe cast liquidity to avoid TypeError on non-numeric values
-                                                    safe_liquidity = int(float(token_data.get('liquidity', 0)))
-                                                    
-                                                    update_token_signal_sent(
-                                                        token_address=token_address,
-                                                        signal_type=signal_type,
-                                                        monitoring_session_id=None,
-                                                        token_name=token_name,
-                                                        token_symbol=symbol,
-                                                        entry_price=entry_price,
-                                                        entry_market_cap=entry_mc,
-                                                        entry_liquidity=safe_liquidity,
-                                                        lifecycle_stage=token_data.get('lifecycle_stage'),
-                                                        trend_direction=token_data.get('trend_direction'),
-                                                        trend_score=token_data.get('trend_score'),
-                                                        ai_confidence=final_confidence,
-                                                        conviction_score=conviction_score
-                                                    )
-                                                    logger.warning(f"⚠️ Updated discovered_tokens with monitoring=FALSE")
-                                                except Exception as e:
-                                                    logger.error(f"❌ Failed to record monitoring failure to database: {e}")
+                                                # 🔥 FIX Dec 8, 2025: Signal already saved at line 921 with monitoring_active=False
+                                                # DO NOT INSERT again here - that created duplicate SignalHistory records!
+                                                # The existing record with monitoring_active=False is the correct final state
+                                                logger.warning(f"⚠️ SignalHistory already exists with monitoring_active=FALSE (from line 921)")
+                                                logger.warning(f"⚠️ No duplicate INSERT needed - signal is already recorded correctly")
 
                                         except Exception as monitor_error:
                                             logger.error(f"❌ Error starting token monitoring for {token_name}: {monitor_error}")

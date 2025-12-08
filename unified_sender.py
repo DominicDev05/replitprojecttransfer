@@ -198,8 +198,21 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                 if super_ai_result:
                     pattern_match_count = super_ai_result.get('pattern_match_count')
                     historical_win_rate = super_ai_result.get('historical_win_rate')
-                    # Get from avg_similarity_score if available
-                    similarity_score = super_ai_result.get('avg_similarity_score') or super_ai_result.get('similarity_score')
+                    
+                    # 🔥 FIX Dec 8, 2025: Prefer avg_similarity_score, but calculate from breakdown if missing
+                    # The avg_similarity_score is the average total_score across all similar tokens (~50)
+                    similarity_score = super_ai_result.get('avg_similarity_score')
+                    
+                    # Fallback: Calculate composite from breakdown if avg_similarity_score is missing/zero
+                    raw_breakdown = super_ai_result.get('similarity_breakdown', {})
+                    if (not similarity_score or similarity_score < 1) and isinstance(raw_breakdown, dict):
+                        # Sum the category scores from breakdown (market + technical + social + lifecycle + security)
+                        category_scores = ['market', 'technical', 'social', 'lifecycle', 'security']
+                        composite_score = sum(raw_breakdown.get(cat, 0) for cat in category_scores if isinstance(raw_breakdown.get(cat), (int, float)))
+                        if composite_score > 0:
+                            similarity_score = composite_score
+                            logger.info(f"📊 [SIMILARITY FIX] Calculated composite score from breakdown: {similarity_score:.1f}")
+                    
                     similarity_category_matches = super_ai_result.get('similarity_category_matches')
                     
                     # 🆕 Dec 7, 2025: Extract detailed breakdowns for AI learning
@@ -355,6 +368,63 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
     except Exception as write_error:
         logger.error(f"🚨 [SIGNAL WRITE] All retries failed for {token_name}: {write_error}")
         return False
+
+
+def _activate_monitoring_on_signal(token_address: str, monitoring_session_id: str) -> bool:
+    """
+    🔥 FIX Dec 8, 2025: Update existing SignalHistory record when monitoring activates.
+    This prevents duplicate signal records (ID 709 + 710 for same token).
+    
+    Instead of inserting a NEW record with monitoring_active=True,
+    we UPDATE the existing record (monitoring_active=False) to set:
+    - monitoring_active = True
+    - monitoring_session_id = actual session ID
+    
+    Args:
+        token_address: Token address to update
+        monitoring_session_id: Real monitoring session ID
+        
+    Returns:
+        True if updated successfully, False otherwise
+    """
+    from datetime import datetime, timedelta
+    
+    def _do_update():
+        with app.app_context():
+            try:
+                two_minutes_ago = datetime.utcnow() - timedelta(minutes=2)
+                
+                existing_signal = db.session.query(SignalHistory).filter(
+                    SignalHistory.token_address == token_address,
+                    SignalHistory.signal_timestamp > two_minutes_ago,
+                    SignalHistory.monitoring_active == False
+                ).order_by(SignalHistory.signal_timestamp.desc()).first()
+                
+                if existing_signal:
+                    old_session = existing_signal.monitoring_session_id
+                    existing_signal.monitoring_active = True
+                    existing_signal.monitoring_session_id = monitoring_session_id
+                    db.session.commit()
+                    
+                    logger.info(f"✅ [DATABASE UPDATE] Activated monitoring for signal ID {existing_signal.id}")
+                    logger.info(f"   Token: {existing_signal.token_name}, Session: {monitoring_session_id[:12]}...")
+                    logger.info(f"   Previous session: {old_session}")
+                    return True
+                else:
+                    logger.warning(f"⚠️ [DATABASE UPDATE] No pending signal found for {token_address[:12]}... to activate")
+                    return False
+                    
+            except Exception as e:
+                logger.error(f"❌ [DATABASE UPDATE] Failed to activate monitoring: {e}")
+                db.session.rollback()
+                raise
+    
+    try:
+        return _db_retry_with_engine_refresh(_do_update, f"activate_monitoring_{token_address[:12]}", max_retries=3)
+    except Exception as e:
+        logger.error(f"🚨 [DATABASE UPDATE] All retries failed for monitoring activation: {e}")
+        return False
+
 
 def _update_token_performance(token_address: str) -> None:
     """
