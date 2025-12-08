@@ -1,0 +1,92 @@
+2025-12-08 22:06:32.20
+0803a424
+User
+2025-12-08 21:06:32,207 - __main__ - INFO - 📊 CHART ANALYSIS: CIENTRO - bullish trend (score: 3, stage: growth)
+2025-12-08 22:06:32.20
+0803a424
+User
+2025-12-08 21:06:32,206 - chart_analyzer - INFO - Distance to support: 17.0% (far_from_support)
+2025-12-08 22:06:32.20
+0803a424
+User
+2025-12-08 21:06:32,207 - pumpfun_security_gate - INFO - 🔍 GoPlus: Checking 7aEwv3tR...
+2025-12-08 22:06:32.20
+0803a424
+User
+2025-12-08 21:06:32,207 - pumpfun_security_gate - INFO - 📍 DEX Platform: ⚠️ PUMPSWAP (LP NOT guaranteed locked)
+2025-12-08 22:06:32.20
+0803a424
+User
+2025-12-08 21:06:32,207 - __main__ - INFO - Core checks: Freeze authority, Wallet clusters, Honeypot
+2025-12-08 22:06:32.20
+0803a424
+User
+2025-12-08 21:06:32,207 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 7aEwv3tR... (📅 MATURE - 13.3h old)
+2025-12-08 22:06:32.48
+0803a424
+User
+2025-12-08 21:06:32,480 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for 7aEwv3tR
+2025-12-08 22:06:32.48
+0803a424
+User
+2025-12-08 21:06:32,480 - pumpfun_security_gate - INFO - 🔍 Helius: Checking on-chain authorities for 7aEwv3tR...
+2025-12-08 22:06:32.69
+0803a424
+User
+2025-12-08 21:06:32,698 - pumpfun_security_gate - INFO - ✅ Helius: 7aEwv3tR PASSED on-chain verification (authorities revoked)
+2025-12-08 22:06:32.69
+0803a424
+User
+2025-12-08 21:06:32,699 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Fetching Helius data for 7aEwv3tR...
+2025-12-08 22:06:33.22
+0803a424
+User
+2025-12-08 21:06:33,227 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=368800457594484.0
+2025-12-08 22:06:33.22
+0803a424
+User
+2025-12-08 21:06:33,227 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Running for 7aEwv3tR (DEX=pumpswap, threshold=45%)
+2025-12-08 22:06:33.22
+0803a424
+User
+2025-12-08 21:06:33,227 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Analyzing top holders for 7aEwv3tR... (threshold=45%, pumpfun_origin=True)
+2025-12-08 22:06:35.88
+0803a424
+User
+2025-12-08 21:06:35,883 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 8 holder funding sources (max 8)...
+2025-12-08 22:06:36.91
+0803a424
+User
+2025-12-08 21:06:36,914 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 6 wallets from source 6MVqirMf... holding 25.5% (threshold=45%)
+2025-12-08 22:06:36.91
+0803a424
+User
+2025-12-08 21:06:36,914 - pumpfun_security_gate - WARNING - ⚠️ Suspicious cluster: 6 wallets from 6MVqirMf... hold 25.5% (below 45% threshold)
+2025-12-08 22:06:36.91
+0803a424
+User
+2025-12-08 21:06:36,915 - pumpfun_security_gate - INFO - 📍 DEX: pumpswap
+2025-12-08 22:06:36.91
+0803a424
+User
+2025-12-08 21:06:36,915 - pumpfun_security_gate - INFO - 📊 Unknown APIs: goplus (non-blocking since critical checks passed)
+2025-12-08 22:06:36.91
+0803a424
+User
+2025-12-08 21:06:36,914 - pumpfun_security_gate - INFO - ✅ Cluster Detection: 7aEwv3tR PASSED (no dangerous clusters found)
+2025-12-08 22:06:36.91
+0803a424
+User
+2025-12-08 21:06:36,915 - pumpfun_security_gate - INFO - ✅ NON-PUMPFUN PASS (PARTIAL): 7aEwv3tR - UNKNOWN APIs allowed (critical checks passed)
+2025-12-08 22:06:36.91
+0803a424
+User
+2025-12-08 21:06:36,915 - pumpfun_security_gate - INFO - ✅ Passed checks: on_chain, holders
+2025-12-08 22:06:36.91
+0803a424
+User
+2025-12-08 21:06:36,915 - pumpfun_security_gate - INFO - ✅ Cluster check passed: 7aEwv3tR (DEX=pumpswap)
+2025-12-08 22:06:36.91
+0803a424
+User
+2025-12-08 21:06:36,916 - rugcheck_adapter - INFO - 🔍 RugCheck API: Checking 7aEwv3tR...

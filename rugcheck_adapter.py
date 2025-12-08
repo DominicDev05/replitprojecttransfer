@@ -93,6 +93,16 @@ class RugCheckAdapter:
             'User-Agent': 'PumpFunBot/1.0',
             'Accept': 'application/json'
         })
+        # Configure connection pool for faster failover
+        from requests.adapters import HTTPAdapter
+        from urllib3.util.retry import Retry
+        retry_strategy = Retry(
+            total=2,
+            backoff_factor=0.5,
+            status_forcelist=[500, 502, 503, 504]
+        )
+        adapter = HTTPAdapter(max_retries=retry_strategy, pool_connections=5, pool_maxsize=5)
+        self.session.mount("https://", adapter)
     
     def _rate_limit(self):
         """Enforce rate limiting"""
@@ -140,44 +150,68 @@ class RugCheckAdapter:
         # Rate limit
         self._rate_limit()
         
-        try:
-            url = f"{self.BASE_URL}/tokens/{token_address}/report"
-            logger.info(f"🔍 RugCheck API: Checking {token_address[:8]}...")
-            
-            response = self.session.get(url, timeout=10)
-            
-            if response.status_code == 404:
-                # Token not found in RugCheck - return UNKNOWN
-                logger.warning(f"RugCheck: Token {token_address[:8]} not found (404)")
-                return self._create_unknown_result(token_address, "Token not found in RugCheck database")
-            
-            if response.status_code == 429:
-                # Rate limited
-                logger.warning(f"RugCheck: Rate limited, waiting...")
-                time.sleep(2)
-                return self._create_unknown_result(token_address, "Rate limited by RugCheck API")
-            
-            if response.status_code != 200:
-                logger.error(f"RugCheck API error: {response.status_code}")
-                return self._create_unknown_result(token_address, f"API error: {response.status_code}")
-            
-            data = response.json()
-            result = self._parse_report(token_address, data)
-            
-            # Cache successful result
-            self._set_cache(token_address, result)
-            
-            return result
-            
-        except requests.exceptions.Timeout:
-            logger.warning(f"RugCheck API timeout for {token_address[:8]}")
-            return self._create_unknown_result(token_address, "API timeout")
-        except requests.exceptions.RequestException as e:
-            logger.error(f"RugCheck API request error: {e}")
-            return self._create_unknown_result(token_address, f"Request error: {str(e)}")
-        except Exception as e:
-            logger.error(f"RugCheck unexpected error: {e}")
-            return self._create_unknown_result(token_address, f"Unexpected error: {str(e)}")
+        # Use a thread-based watchdog timeout as extra safety
+        # This ensures even if requests library hangs, we don't block forever
+        result_container = [None]
+        error_container = [None]
+        
+        def do_request():
+            try:
+                url = f"{self.BASE_URL}/tokens/{token_address}/report"
+                logger.info(f"🔍 RugCheck API: Checking {token_address[:8]}...")
+                
+                # Tuple timeout: (connect_timeout, read_timeout)
+                # This ensures both DNS/SSL handshake AND response reading are bounded
+                response = self.session.get(url, timeout=(5, 10))
+                
+                if response.status_code == 404:
+                    logger.warning(f"RugCheck: Token {token_address[:8]} not found (404)")
+                    result_container[0] = self._create_unknown_result(token_address, "Token not found in RugCheck database")
+                    return
+                
+                if response.status_code == 429:
+                    logger.warning(f"RugCheck: Rate limited, waiting...")
+                    result_container[0] = self._create_unknown_result(token_address, "Rate limited by RugCheck API")
+                    return
+                
+                if response.status_code != 200:
+                    logger.error(f"RugCheck API error: {response.status_code}")
+                    result_container[0] = self._create_unknown_result(token_address, f"API error: {response.status_code}")
+                    return
+                
+                data = response.json()
+                result = self._parse_report(token_address, data)
+                
+                # Cache successful result
+                self._set_cache(token_address, result)
+                result_container[0] = result
+                
+            except requests.exceptions.Timeout:
+                logger.warning(f"RugCheck API timeout for {token_address[:8]}")
+                result_container[0] = self._create_unknown_result(token_address, "API timeout")
+            except requests.exceptions.RequestException as e:
+                logger.error(f"RugCheck API request error: {e}")
+                result_container[0] = self._create_unknown_result(token_address, f"Request error: {str(e)}")
+            except Exception as e:
+                logger.error(f"RugCheck unexpected error: {e}")
+                error_container[0] = str(e)
+        
+        # Run in thread with 20-second hard timeout (extra safety beyond requests timeout)
+        request_thread = threading.Thread(target=do_request, daemon=True)
+        request_thread.start()
+        request_thread.join(timeout=20)  # Hard watchdog timeout
+        
+        if request_thread.is_alive():
+            logger.error(f"🚨 RugCheck WATCHDOG TIMEOUT for {token_address[:8]} - request thread stuck!")
+            return self._create_unknown_result(token_address, "Watchdog timeout - request hung")
+        
+        if error_container[0]:
+            return self._create_unknown_result(token_address, f"Unexpected error: {error_container[0]}")
+        
+        if result_container[0]:
+            return result_container[0]
+        
+        return self._create_unknown_result(token_address, "No result from request")
     
     def _parse_report(self, token_address: str, data: Dict[str, Any]) -> RugCheckResult:
         """Parse RugCheck API response into structured result"""
