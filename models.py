@@ -436,6 +436,14 @@ class SignalHistory(db.Model):
     similarity_breakdown = db.Column(db.Text)  # JSON: {market: %, chart: %, social: %, lifecycle: %, security: %}
     conviction_breakdown = db.Column(db.Text)  # JSON: {factors: {}, penalties: {}, boosts: {}, final_score: N}
     
+    # 🆕 Entry metrics for AI learning (Dec 8, 2025) - Preserved for TokenPerformance chain
+    entry_liquidity = db.Column(db.Float)  # Liquidity at entry
+    entry_social_score = db.Column(db.Float)  # Social score (0-100) at entry
+    entry_tweet_count = db.Column(db.Integer)  # Number of tweets at entry
+    entry_unique_users = db.Column(db.Integer)  # Unique Twitter users at entry
+    entry_volume_24h = db.Column(db.Float)  # 24h volume at entry
+    entry_age_hours = db.Column(db.Float)  # Token age in hours at entry
+    
     # Monitoring state
     monitoring_active = db.Column(db.Boolean, default=True)  # False after SELL or 3rd TP
     tp_count = db.Column(db.Integer, default=0)  # Running count of TP signals

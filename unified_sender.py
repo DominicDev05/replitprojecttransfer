@@ -230,6 +230,17 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                         if raw_conviction:  # Only log if non-empty
                             logger.info(f"📊 [AI LEARNING] Saving conviction breakdown: {list(raw_conviction.keys())}")
                 
+                # 🆕 Dec 8, 2025: Extract entry metrics for AI learning chain
+                # These are captured at entry time and passed through to ExitSignal → TokenPerformance
+                entry_liquidity = float(token_data.get('liquidity') or token_data.get('liquidity_usd') or 0.0)
+                entry_social_score = float(token_data.get('social_score') or 50.0)
+                entry_tweet_count = int(token_data.get('tweet_count') or token_data.get('tweets') or 0)
+                entry_unique_users = int(token_data.get('unique_users') or token_data.get('twitter_users') or 0)
+                entry_volume_24h = float(token_data.get('volume_24h') or token_data.get('volume') or 0.0)
+                entry_age_hours = float(token_data.get('age_hours') or token_data.get('token_age_hours') or 12.0)
+                
+                logger.info(f"📊 [ENTRY METRICS] Capturing for AI learning: liq=${entry_liquidity:,.0f}, social={entry_social_score:.0f}, tweets={entry_tweet_count}, users={entry_unique_users}, vol=${entry_volume_24h:,.0f}, age={entry_age_hours:.1f}h")
+                
                 signal_record = SignalHistory(
                     token_address=token_address,
                     token_name=token_name,
@@ -257,7 +268,14 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                     similarity_category_matches=similarity_category_matches,
                     # 🆕 Dec 7, 2025: Full breakdowns for AI learning
                     similarity_breakdown=similarity_breakdown,
-                    conviction_breakdown=conviction_breakdown
+                    conviction_breakdown=conviction_breakdown,
+                    # 🆕 Dec 8, 2025: Entry metrics for AI learning chain (→ ExitSignal → TokenPerformance)
+                    entry_liquidity=entry_liquidity,
+                    entry_social_score=entry_social_score,
+                    entry_tweet_count=entry_tweet_count,
+                    entry_unique_users=entry_unique_users,
+                    entry_volume_24h=entry_volume_24h,
+                    entry_age_hours=entry_age_hours
                 )
                 db.session.add(signal_record)
                 db.session.flush()  # Get signal_id before commit
@@ -905,10 +923,56 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
             else:
                 logger.warning(f"⚠️ [PERCENT_TO_EXIT] No exit_score_result provided - using 100%")
             
-            # Get entry data with fallbacks
-            entry_mcap = token_data.get('entry_market_cap') or token_data.get('market_cap', 0.0)
-            entry_px = token_data.get('entry_price') or token_data.get('price', 0.0)
-            entry_liq = token_data.get('entry_liquidity') or token_data.get('liquidity', 0.0)
+            # 🆕 Dec 8, 2025: Fetch original entry metrics from SignalHistory
+            # This ensures AI learning gets accurate entry data, not current values
+            entry_signal = None
+            monitoring_session_id = token_data.get('monitoring_session_id')
+            
+            if monitoring_session_id:
+                entry_signal = SignalHistory.query.filter_by(
+                    token_address=token_address,
+                    monitoring_session_id=monitoring_session_id
+                ).filter(
+                    SignalHistory.signal_type.in_(['BUY', 'LEARNING'])
+                ).first()
+            
+            # Fallback: Find by token address if session ID not available
+            if not entry_signal:
+                entry_signal = SignalHistory.query.filter_by(
+                    token_address=token_address
+                ).filter(
+                    SignalHistory.signal_type.in_(['BUY', 'LEARNING'])
+                ).order_by(SignalHistory.created_at.desc()).first()
+            
+            # Get entry data: prefer SignalHistory (original entry), fallback to token_data
+            if entry_signal:
+                entry_mcap = entry_signal.market_cap_at_signal or token_data.get('entry_market_cap', 0.0)
+                entry_px = entry_signal.price_at_signal or token_data.get('entry_price', 0.0)
+                entry_liq = entry_signal.entry_liquidity or token_data.get('entry_liquidity', 0.0)
+                entry_social = entry_signal.entry_social_score or token_data.get('social_score', 50)
+                entry_tweets = entry_signal.entry_tweet_count or token_data.get('tweet_count', 0)
+                entry_users = entry_signal.entry_unique_users or token_data.get('unique_users', 0)
+                entry_vol = entry_signal.entry_volume_24h or token_data.get('volume_24h', 0.0)
+                entry_age = entry_signal.entry_age_hours or token_data.get('age_hours', 12.0)
+                entry_conviction = entry_signal.conviction_score or token_data.get('conviction_score', 0)
+                entry_confidence = entry_signal.ai_confidence or token_data.get('ai_confidence', 0.0)
+                signal_category = token_data.get('signal_category') or 'UNKNOWN'
+                logger.info(f"✅ [ENTRY DATA FROM DB] Found SignalHistory - using original entry metrics")
+                logger.info(f"📊 [ENTRY METRICS] liq=${entry_liq:,.0f}, social={entry_social:.0f}, tweets={entry_tweets}, users={entry_users}, vol=${entry_vol:,.0f}, age={entry_age:.1f}h")
+            else:
+                # Fallback to token_data (will likely have defaults)
+                entry_mcap = token_data.get('entry_market_cap') or token_data.get('market_cap', 0.0)
+                entry_px = token_data.get('entry_price') or token_data.get('price', 0.0)
+                entry_liq = token_data.get('entry_liquidity') or token_data.get('liquidity', 0.0)
+                entry_social = token_data.get('social_score', 50)
+                entry_tweets = token_data.get('tweet_count', 0)
+                entry_users = token_data.get('unique_users', 0)
+                entry_vol = token_data.get('volume_24h', 0.0)
+                entry_age = token_data.get('age_hours', 12.0)
+                entry_conviction = token_data.get('conviction_score', 0)
+                entry_confidence = token_data.get('ai_confidence', 0.0)
+                signal_category = token_data.get('signal_category', 'UNKNOWN')
+                logger.warning(f"⚠️ [ENTRY DATA FALLBACK] No SignalHistory found - using token_data (may have defaults)")
             
             if entry_mcap > 0:
                 logger.info(f"💾 [ENTRY DATA] MCap: ${entry_mcap:,.0f}, Price: ${entry_px:.10f}, Liquidity: ${entry_liq:,.0f}")
@@ -923,15 +987,15 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 entry_price=entry_px,
                 entry_market_cap=entry_mcap,
                 entry_liquidity=entry_liq,
-                entry_social_score=token_data.get('social_score', 50),
-                entry_tweet_count=token_data.get('tweet_count', 0),
-                entry_unique_users=token_data.get('unique_users', 0),
-                entry_volume_24h=token_data.get('volume_24h', 0.0),
-                entry_age_hours=token_data.get('age_hours', 12.0),
+                entry_social_score=entry_social,
+                entry_tweet_count=entry_tweets,
+                entry_unique_users=entry_users,
+                entry_volume_24h=entry_vol,
+                entry_age_hours=entry_age,
                 entry_signal_type=entry_signal_type,
-                signal_category=token_data.get('signal_category', 'UNKNOWN'),
-                entry_conviction_score=token_data.get('conviction_score', 0),
-                entry_ai_confidence=token_data.get('ai_confidence', 0.0),
+                signal_category=signal_category,
+                entry_conviction_score=entry_conviction,
+                entry_ai_confidence=entry_confidence,
                 exit_timestamp=dt.utcnow(),
                 exit_price=token_data.get('price', 0.0),
                 exit_market_cap=token_data.get('market_cap', 0.0),

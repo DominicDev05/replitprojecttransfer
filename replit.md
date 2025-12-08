@@ -124,6 +124,15 @@ This enables post-outcome analysis to understand which specific categories predi
 - Fallback: Time window matching only when exactly 1 entry signal exists (prevents multi-cycle contamination)
 - Safe default: If no match found, breakdowns are left null rather than using potentially incorrect data
 
+**Entry Metrics Persistence Fix (Dec 8, 2025 - DATA QUALITY):**
+Fixed NULL values in TokenPerformance entry_* columns that were breaking AI learning:
+- **Root Cause**: Entry metrics (liquidity, social_score, tweet_count, etc.) were captured at signal creation but not stored in SignalHistory. Exit code tried to read them from token_data which only had current values (or defaults).
+- **Fix**: 
+  1. Added 6 entry_* columns to SignalHistory model (entry_liquidity, entry_social_score, entry_tweet_count, entry_unique_users, entry_volume_24h, entry_age_hours)
+  2. _record_signal_to_database now captures and stores these metrics at entry time
+  3. _record_exit_to_database now fetches original entry metrics from SignalHistory instead of relying on token_data
+- **Result**: Complete data chain: SignalHistory → ExitSignal → TokenPerformance with real entry values (not defaults)
+
 ## External Dependencies
 
 ### Primary APIs
