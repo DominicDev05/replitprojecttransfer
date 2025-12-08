@@ -1,0 +1,4 @@
+"id","token_name","signal_type","ai_confidence","conviction_score","similarity_score","pattern_match_count","historical_win_rate","has_similarity_breakdown","has_conviction_breakdown","monitoring_session_id","created_at"
+"705","589","SELL",,,,,,"false","false","1c9c4a39-ffa4-4566-90dc-5a488c04634b","""2025-12-08T16:28:03.064Z"""
+"704","589","LEARNING","40","4","50.32692307692305","51","0","true","true","1c9c4a39-ffa4-4566-90dc-5a488c04634b","""2025-12-08T16:26:32.853Z"""
+"703","589","LEARNING","40","4","50.32692307692305","51","0","true","true","session_1765211180","""2025-12-08T16:26:20.526Z"""
