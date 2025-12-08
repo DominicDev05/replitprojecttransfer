@@ -1,0 +1,7 @@
+"column_name","data_type"
+"entry_age_hours","double precision"
+"entry_liquidity","double precision"
+"entry_social_score","double precision"
+"entry_tweet_count","integer"
+"entry_unique_users","integer"
+"entry_volume_24h","double precision"
