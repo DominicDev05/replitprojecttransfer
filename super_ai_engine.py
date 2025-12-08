@@ -451,6 +451,10 @@ class SuperAIEngine:
                 min_confidence = 65  # Default dual-gate threshold
                 min_conviction = 9   # Default conviction threshold
             
+            # 🆕 Dec 8, 2025: Extract learning_mode from pattern matching
+            # CRITICAL: BUY requires BOTH high confidence/conviction AND good historical pattern performance
+            learning_mode_from_patterns = pattern_result.get('learning_mode', False)
+            
             # CRITICAL: Conviction failure blocks BUY eligibility regardless of confidence
             if conviction_failed:
                 # CONVICTION SYSTEM FAILURE: Always downgrade to LEARNING (never BUY)
@@ -458,6 +462,14 @@ class SuperAIEngine:
                 category = "CONVICTION_FAILURE"
                 ai_reasoning = f"AI confidence {final_confidence:.1f}% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability."
                 logger.warning(f"⚠️ [CONVICTION FAILURE DOWNGRADE] {token_data.get('name')}: Conviction system error → Forced LEARNING")
+            elif learning_mode_from_patterns:
+                # 🆕 Dec 8, 2025: PATTERN MATCH GATE - Blocks BUY when <5 matches or <60% win rate
+                # Even with high confidence + conviction, poor historical patterns → LEARNING
+                signal_type = "LEARNING"
+                category = "PATTERN_LEARNING"
+                pattern_reason = pattern_result.get('routing_reason', 'insufficient similar patterns')
+                ai_reasoning = f"AI confidence {final_confidence:.1f}% and conviction {conviction_score}/15 meet thresholds, but pattern matching gate not met: {pattern_reason}. Collecting outcome data to build pattern database."
+                logger.info(f"⬇️ [PATTERN GATE DOWNGRADE] {token_data.get('name')}: {pattern_reason} → Forced LEARNING despite {final_confidence:.1f}% confidence")
             elif final_confidence >= min_confidence and conviction_score >= min_conviction:
                 signal_type = "BUY"
                 category = self._determine_buy_category(final_confidence, token_data)
