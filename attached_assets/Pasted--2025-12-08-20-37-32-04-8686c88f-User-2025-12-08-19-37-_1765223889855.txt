@@ -1,0 +1,73 @@
+
+2025-12-08 20:37:32.04
+8686c88f
+User
+2025-12-08 19:37:32,044 - unified_sender - ERROR - 🔥 [TRACE-3] ABOUT TO SAVE PATTERN for White Whale Cigarettes (has pattern_analysis)
+2025-12-08 20:37:32.04
+8686c88f
+User
+2025-12-08 19:37:32,046 - unified_sender - ERROR - 🔥 [TRACE-6] ABOUT TO COMMIT for White Whale Cigarettes
+2025-12-08 20:37:32.43
+8686c88f
+User
+2025-12-08 19:37:32,430 - unified_sender - INFO - ✅ [DATABASE EXIT WRITE SUCCESS] White Whale Cigarettes (SELL, LOSS) - Record ID: 497
+2025-12-08 20:37:32.75
+8686c88f
+User
+2025-12-08 19:37:32,752 - unified_sender - INFO - ✅ [EXIT WRITE] Successfully saved exit signal for White Whale Cigarettes
+2025-12-08 20:37:33.25
+8686c88f
+User
+2025-12-08 19:37:33,252 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for White Whale Cigarettes
+2025-12-08 20:37:33.65
+8686c88f
+User
+2025-12-08 19:37:33,658 - unified_sender - ERROR - 📊 [TRACE] Added new TokenPerformance record for White Whale Cigarettes
+2025-12-08 20:37:33.83
+8686c88f
+User
+2025-12-08 19:37:33,830 - unified_sender - INFO - ✅ [TOKEN PERFORMANCE] Successfully committed performance data for White Whale Cigarettes
+2025-12-08 20:37:34.07
+8686c88f
+User
+2025-12-08 19:37:34,079 - unified_sender - ERROR - ✅✅✅ [CRITICAL TRACE] _update_token_performance COMPLETED for White Whale Cigarettes
+2025-12-08 20:37:35.01
+8686c88f
+User
+2025-12-08 19:37:35,013 - unified_sender - INFO - 📊 Metrics: Tracked SELL signal for White Whale Cigarettes
+2025-12-08 20:37:35.01
+8686c88f
+User
+2025-12-08 19:37:35,013 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: White Whale Cigarettes at -11.5% (AI Full Exit: Full exit: ⚠️ Moderate dump: -33.7% from ATH (34%). Final ROI: -11.5%)
+2025-12-08 20:37:35.58
+8686c88f
+User
+2025-12-08 19:37:35,582 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for White Whale Cigarettes (from active monitoring)
+2025-12-08 20:37:35.58
+8686c88f
+User
+2025-12-08 19:37:35,582 - token_monitoring_manager - INFO - 🗑️ Removed White Whale Cigarettes from active monitors
+2025-12-08 20:37:35.58
+8686c88f
+User
+2025-12-08 19:37:35,582 - token_monitoring_manager - INFO - ⏹️ Cancelled monitoring task for White Whale Cigarettes
+2025-12-08 20:37:35.58
+8686c88f
+User
+2025-12-08 19:37:35,587 - token_monitoring_manager - INFO - 🛑 MONITORING TERMINATED IMMEDIATELY: White Whale Cigarettes
+2025-12-08 20:37:36.32
+8686c88f
+User
+2025-12-08 19:37:36,323 - token_monitoring_manager - INFO - 🎓 AI systems updated - next signal will use White Whale Cigarettes outcome data
+2025-12-08 20:39:29.19
+8686c88f
+User
+2025-12-08 19:39:29,197 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for White Whale Cigarettes - allowing processing
+2025-12-08 20:39:29.20
+8686c88f
+User
+2025-12-08 19:39:29,200 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: White Whale Cigarettes buy sent 194.8s ago (TTL: 86400s)
+2025-12-08 20:39:29.20
+8686c88f
+User
+2025-12-08 19:39:29,200 - __main__ - INFO - ⏭️ EARLY FILTER: White Whale Cigarettes already has signal sent - skipping expensive processing

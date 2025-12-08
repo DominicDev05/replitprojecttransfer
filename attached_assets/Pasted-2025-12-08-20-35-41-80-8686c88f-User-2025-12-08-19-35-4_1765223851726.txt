@@ -1,0 +1,88 @@
+2025-12-08 20:35:41.80
+8686c88f
+User
+2025-12-08 19:35:41,807 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for White Whale Cigarettes: MC=$123,130, Liquidity=$34,983 (Ratio: 3.5x)
+2025-12-08 20:35:41.80
+8686c88f
+User
+2025-12-08 19:35:41,808 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] White Whale Cigarettes (very_young, 0.5h): Volume ratio 3.72x, threshold 120.0x, all checks passed
+2025-12-08 20:35:41.80
+8686c88f
+User
+2025-12-08 19:35:41,807 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $33,174 → $34,983 for White Whale Cigarettes (using accurate on-chain data (was $33,174))
+2025-12-08 20:35:41.80
+8686c88f
+User
+2025-12-08 19:35:41,808 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for White Whale Cigarettes (missing data)
+2025-12-08 20:35:41.80
+8686c88f
+User
+2025-12-08 19:35:41,808 - bulletproof_volume_guard - WARNING - ⚠️ [HIGH_5MIN_VOL] White Whale Cigarettes (very_young, 0.5h): 129.6x 5min spike (threshold: 120.0x) - ALLOWING (Pump.fun protected)
+2025-12-08 20:35:41.80
+8686c88f
+User
+2025-12-08 19:35:41,808 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $412,253 for White Whale Cigarettes (missing data)
+2025-12-08 20:35:41.80
+8686c88f
+User
+2025-12-08 19:35:41,808 - __main__ - INFO - 🔍 Real-time market validation for White Whale Cigarettes
+2025-12-08 20:35:41.80
+8686c88f
+User
+2025-12-08 19:35:41,808 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $49,820 for White Whale Cigarettes (missing data)
+2025-12-08 20:35:41.80
+8686c88f
+User
+2025-12-08 19:35:41,808 - dexscreener_data_verifier - INFO - ✅ Data corrected for White Whale Cigarettes using DexScreener
+2025-12-08 20:35:41.80
+8686c88f
+User
+2025-12-08 19:35:41,808 - __main__ - INFO - ✅ Data corrected by DexScreener for White Whale Cigarettes
+2025-12-08 20:35:41.84
+8686c88f
+User
+2025-12-08 19:35:41,848 - __main__ - INFO - ✅ VOLUME STAGE PASSED: White Whale Cigarettes - Vol/MC: 3.7x, Liq/MC: 31.6%
+2025-12-08 20:35:41.84
+8686c88f
+User
+2025-12-08 19:35:41,848 - __main__ - INFO - 📈 Analyzing chart trends for White Whale Cigarettes
+2025-12-08 20:35:42.29
+8686c88f
+User
+2025-12-08 19:35:42,292 - __main__ - INFO - 🔒 Running Pump.fun security verification for White Whale Cigarettes (🆕 Fresh Token Mode)
+2025-12-08 20:35:42.29
+8686c88f
+User
+2025-12-08 19:35:42,292 - __main__ - INFO - 📊 CHART ANALYSIS: White Whale Cigarettes - bullish trend (score: 3, stage: growth)
+2025-12-08 20:35:46.96
+8686c88f
+User
+2025-12-08 19:35:46,964 - __main__ - INFO - ✅ Security verification PASSED for White Whale Cigarettes (Risk score: 0/10, penalty: 0%)
+2025-12-08 20:35:48.58
+8686c88f
+User
+2025-12-08 19:35:48,579 - __main__ - INFO - ✅ FIRST TIME DISCOVERY: White Whale Cigarettes - Entry MC $110,689
+2025-12-08 20:35:49.04
+8686c88f
+User
+2025-12-08 19:35:49,048 - __main__ - INFO - 📊 Running chart analysis for White Whale Cigarettes
+2025-12-08 20:35:49.05
+8686c88f
+User
+2025-12-08 19:35:49,050 - social_verification - INFO - 🔍 TweetScout search strategies for White Whale Cigarettes: ['White Whale Cigarettes', 'WWC', '$WWC']
+2025-12-08 20:35:49.05
+8686c88f
+User
+2025-12-08 19:35:49,050 - social_verification - INFO - 🐦 Analyzing social activity for White Whale Cigarettes (WWC)
+2025-12-08 20:35:49.05
+8686c88f
+User
+2025-12-08 19:35:49,050 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='White Whale Cigarettes'
+2025-12-08 20:35:49.05
+8686c88f
+User
+2025-12-08 19:35:49,050 - __main__ - INFO - 🐦 Running social assessment for White Whale Cigarettes
+2025-12-08 20:35:51.83
+8686c88f
+User
+2025-12-08 19:35:51,834 - social_verification - INFO - ✅ TweetScout success for query 'White Whale Cigarettes': 20 tweets found

@@ -1,0 +1,85 @@
+
+2025-12-08 20:36:10.30
+8686c88f
+User
+2025-12-08 19:36:10,304 - __main__ - INFO - 💾 [PERSISTENCE] Attempting to save chart patterns for White Whale Cigarettes...
+2025-12-08 20:36:10.30
+8686c88f
+User
+2025-12-08 19:36:10,304 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: White Whale Cigarettes, Type: LEARNING, Session: N/A...
+2025-12-08 20:36:11.25
+8686c88f
+User
+2025-12-08 19:36:11,251 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] White Whale Cigarettes (LEARNING) - Record ID: 718
+2025-12-08 20:36:11.87
+8686c88f
+User
+2025-12-08 19:36:11,875 - __main__ - INFO - ✅ [PERSISTENCE] Entry chart pattern saved to database for White Whale Cigarettes
+2025-12-08 20:36:12.18
+8686c88f
+User
+2025-12-08 19:36:12,183 - __main__ - INFO - 📚 LEARNING SIGNAL: White Whale Cigarettes - Approved for data collection
+2025-12-08 20:36:12.27
+8686c88f
+User
+2025-12-08 19:36:12,273 - ai_rejection_logger - INFO - 🚫 AI REJECT: White Whale Cigarettes (5kZ79bLT...), because Signal: LEARNING, Level: SAFE, Score: 10/100, Avoided: False, Reason: Exhaustion Score 10/100: At al
+2025-12-08 20:36:12.61
+8686c88f
+User
+2025-12-08 19:36:12,612 - __main__ - INFO - 🎯 SIGNAL APPROVED: White Whale Cigarettes | LEARNING | Confidence: 50.0%
+2025-12-08 20:36:12.61
+8686c88f
+User
+2025-12-08 19:36:12,612 - __main__ - INFO - 📊 Exhaustion telemetry logged: White Whale Cigarettes - SAFE (10/100)
+2025-12-08 20:36:12.61
+8686c88f
+User
+2025-12-08 19:36:12,612 - __main__ - INFO - 🎯 LEARNING SIGNAL: White Whale Cigarettes | LEARNING Mode | Confidence: 50.0%
+2025-12-08 20:36:12.91
+8686c88f
+User
+2025-12-08 19:36:12,919 - pipeline_metrics_logger - INFO - 📊 AI decision logged: White Whale Cigarettes - PATTERN_LEARNING (50.0% confidence)
+2025-12-08 20:36:12.93
+8686c88f
+User
+2025-12-08 19:36:12,931 - __main__ - INFO - 💾 Stored in historical memory: White Whale Cigarettes
+2025-12-08 20:36:12.93
+8686c88f
+User
+2025-12-08 19:36:12,931 - historical_memory - INFO - 💾 Stored token profile: White Whale Cigarettes (110689 MC, unknown)
+2025-12-08 20:36:13.13
+8686c88f
+User
+2025-12-08 19:36:13,136 - outcome_tracker - INFO - 🎯 Registered signal for tracking: White Whale Cigarettes (LEARNING, conviction 6)
+2025-12-08 20:36:13.13
+8686c88f
+User
+2025-12-08 19:36:13,136 - __main__ - INFO - 📊 Registered for outcome tracking: White Whale Cigarettes
+2025-12-08 20:36:13.20
+8686c88f
+User
+2025-12-08 19:36:13,207 - signal_performance_tracker - INFO - ✅ Signal logged for performance tracking: White Whale Cigarettes
+2025-12-08 20:36:13.20
+8686c88f
+User
+2025-12-08 19:36:13,208 - __main__ - INFO - ✅ Signal logged for performance tracking: White Whale Cigarettes
+2025-12-08 20:36:13.20
+8686c88f
+User
+2025-12-08 19:36:13,209 - __main__ - INFO - ✅ Preparing signal: White Whale Cigarettes - PATTERN_LEARNING (50.0% confidence)
+2025-12-08 20:36:13.21
+8686c88f
+User
+2025-12-08 19:36:13,213 - __main__ - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=White Whale Cigarettes, signal_type=LEARNING
+2025-12-08 20:36:13.22
+8686c88f
+User
+2025-12-08 19:36:13,224 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: White Whale Cigarettes passed all deduplication layers
+2025-12-08 20:36:13.22
+8686c88f
+User
+2025-12-08 19:36:13,225 - unified_sender - INFO - >>> TELEGRAM SEND PATH: [send_buy_signal] signal_type=LEARNING, token=White Whale Cigarettes
+2025-12-08 20:36:13.22
+8686c88f
+User
+2025-12-08 19:36:13,225 - unified_sender - INFO - 📚 [LEARNING BYPASS] Skipping consensus check for White Whale Cigarettes - data collection signal

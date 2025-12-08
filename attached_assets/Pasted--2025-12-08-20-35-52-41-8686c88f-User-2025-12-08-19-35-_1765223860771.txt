@@ -1,0 +1,93 @@
+
+2025-12-08 20:35:52.41
+8686c88f
+User
+2025-12-08 19:35:52,412 - social_verification - INFO - 📊 METRIC ANALYSIS for White Whale Cigarettes (🚀 Fresh Launch (≤$150K, <6h)):
+2025-12-08 20:35:52.41
+8686c88f
+User
+2025-12-08 19:35:52,412 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for White Whale Cigarettes (TweetScout: 58.0 ≥ Required: 15, Need: 1/3)
+2025-12-08 20:35:52.41
+8686c88f
+User
+2025-12-08 19:35:52,413 - social_verification - INFO - ✅ [SOCIAL_BONUS] White Whale Cigarettes: Score=85/100, Boost=+15%, Tweets=20, Users=20
+2025-12-08 20:35:52.41
+8686c88f
+User
+2025-12-08 19:35:52,413 - __main__ - INFO - ✅ Social data AVAILABLE for White Whale Cigarettes: strong (+15% boost)
+2025-12-08 20:35:52.41
+8686c88f
+User
+2025-12-08 19:35:52,414 - __main__ - INFO - 🧠 Analyzing historical patterns for White Whale Cigarettes
+2025-12-08 20:35:53.03
+8686c88f
+User
+2025-12-08 19:35:53,039 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: White Whale Cigarettes
+2025-12-08 20:35:53.09
+8686c88f
+User
+2025-12-08 19:35:53,094 - similarity_scorer - INFO - 🔍 [SimilarityScorer] Starting analysis for White Whale Cigarettes against 135 historical tokens
+2025-12-08 20:35:53.10
+8686c88f
+User
+2025-12-08 19:35:53,101 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for White Whale Cigarettes:
+2025-12-08 20:36:10.30
+8686c88f
+User
+2025-12-08 19:36:10,300 - decision_maker - INFO - 🧪 Starting V2 conviction scoring for White Whale Cigarettes
+2025-12-08 20:36:10.30
+8686c88f
+User
+2025-12-08 19:36:10,301 - super_ai - INFO - 🎯 [CONVICTION] White Whale Cigarettes scored 6/15 points
+2025-12-08 20:36:10.30
+8686c88f
+User
+2025-12-08 19:36:10,301 - decision_maker - INFO - 🎯 Final V2 conviction score for White Whale Cigarettes: 6/12 points
+2025-12-08 20:36:10.30
+8686c88f
+User
+2025-12-08 19:36:10,302 - super_ai - INFO - ⬇️ [PATTERN GATE DOWNGRADE] White Whale Cigarettes: Low win rate (0.0%) - collecting more data → Forced LEARNING despite 50.0% confidence
+2025-12-08 20:36:10.30
+8686c88f
+User
+2025-12-08 19:36:10,302 - super_ai - INFO - 🎯 [SUPER AI DECISION] White Whale Cigarettes → LEARNING (50.0%)
+2025-12-08 20:36:10.30
+8686c88f
+User
+2025-12-08 19:36:10,303 - __main__ - INFO - 💾 [FIX] Stored super_ai_result_for_db in token_data for White Whale Cigarettes
+2025-12-08 20:36:10.30
+8686c88f
+User
+2025-12-08 19:36:10,303 - __main__ - INFO - 🤖 SUPER AI DECISION: White Whale Cigarettes → LEARNING (50.0%)
+2025-12-08 20:36:10.30
+8686c88f
+User
+2025-12-08 19:36:10,304 - __main__ - INFO - 💾 [PERSISTENCE] Attempting to save chart patterns for White Whale Cigarettes...
+2025-12-08 20:36:10.30
+8686c88f
+User
+2025-12-08 19:36:10,304 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: White Whale Cigarettes, Type: LEARNING, Session: N/A...
+2025-12-08 20:36:11.25
+8686c88f
+User
+2025-12-08 19:36:11,251 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] White Whale Cigarettes (LEARNING) - Record ID: 718
+2025-12-08 20:36:11.87
+8686c88f
+User
+2025-12-08 19:36:11,875 - __main__ - INFO - ✅ [PERSISTENCE] Entry chart pattern saved to database for White Whale Cigarettes
+2025-12-08 20:36:12.18
+8686c88f
+User
+2025-12-08 19:36:12,183 - __main__ - INFO - 📚 LEARNING SIGNAL: White Whale Cigarettes - Approved for data collection
+2025-12-08 20:36:12.27
+8686c88f
+User
+2025-12-08 19:36:12,273 - ai_rejection_logger - INFO - 🚫 AI REJECT: White Whale Cigarettes (5kZ79bLT...), because Signal: LEARNING, Level: SAFE, Score: 10/100, Avoided: False, Reason: Exhaustion Score 10/100: At al
+2025-12-08 20:36:12.61
+8686c88f
+User
+2025-12-08 19:36:12,612 - __main__ - INFO - 🎯 SIGNAL APPROVED: White Whale Cigarettes | LEARNING | Confidence: 50.0%
+2025-12-08 20:36:12.61
+8686c88f
+User
+2025-12-08 19:36:12,612 - __main__ - INFO - 📊 Exhaustion telemetry logged: White Whale Cigarettes - SAFE (10/100)

@@ -1,0 +1,112 @@
+2025-12-08 20:36:17.14
+8686c88f
+User
+2025-12-08 19:36:17,148 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for WWC (5kZ79bLT...)
+2025-12-08 20:36:18.07
+8686c88f
+User
+2025-12-08 19:36:18,071 - utils.discovery_deduplicator - INFO - ✅ Updated discovered token 5kZ79bLT... - signal_type=LEARNING, monitoring=TRUE, session_id=b1388951-0b3...
+2025-12-08 20:36:18.43
+8686c88f
+User
+2025-12-08 19:36:18,433 - __main__ - INFO - 💾 [DATABASE] Token: White Whale Cigarettes (5kZ79bLTUaJi...)
+2025-12-08 20:36:19.58
+8686c88f
+User
+2025-12-08 19:36:19,583 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 5kZ79bLT...
+2025-12-08 20:36:19.58
+8686c88f
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump?timestamp=1765222500000",
+2025-12-08 20:36:21.85
+8686c88f
+User
+2025-12-08 19:36:21,859 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump
+2025-12-08 20:36:22.34
+8686c88f
+User
+2025-12-08 19:36:22,343 - chart_analyzer - INFO - Retrieved price history for 5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump: 4 data points
+2025-12-08 20:36:22.34
+8686c88f
+User
+2025-12-08 19:36:22,344 - chart_analyzer - INFO - Using cached price history for 5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump
+2025-12-08 20:36:22.97
+8686c88f
+User
+2025-12-08 19:36:22,978 - technical_context_service - INFO - 📊 CACHE MISS for 5kZ79bLT - reason: first_calculation
+2025-12-08 20:36:23.05
+8686c88f
+User
+2025-12-08 19:36:23,050 - technical_context_service - INFO - 📊 Technical scores for 5kZ79bLT: trend=0.35, structure=0.00, momentum=0.60 [FRESH]
+2025-12-08 20:36:56.69
+8686c88f
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump?timestamp=1765222500000",
+2025-12-08 20:36:56.69
+8686c88f
+User
+2025-12-08 19:36:56,691 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 5kZ79bLT...
+2025-12-08 20:36:56.69
+8686c88f
+User
+2025-12-08 19:36:56,692 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump
+2025-12-08 20:36:57.24
+8686c88f
+User
+2025-12-08 19:36:57,244 - chart_analyzer - INFO - Retrieved price history for 5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump: 4 data points
+2025-12-08 20:37:27.78
+8686c88f
+User
+2025-12-08 19:37:27,785 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump
+2025-12-08 20:37:27.78
+8686c88f
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump?timestamp=1765222500000",
+2025-12-08 20:37:27.78
+8686c88f
+User
+2025-12-08 19:37:27,784 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 5kZ79bLT...
+2025-12-08 20:37:28.34
+8686c88f
+User
+2025-12-08 19:37:28,348 - chart_analyzer - INFO - Retrieved price history for 5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump: 4 data points
+2025-12-08 20:37:28.35
+8686c88f
+User
+2025-12-08 19:37:28,350 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump
+2025-12-08 20:37:28.85
+8686c88f
+User
+2025-12-08 19:37:28,850 - chart_analyzer - INFO - Retrieved price history for 5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump: 4 data points
+2025-12-08 20:37:28.85
+8686c88f
+User
+2025-12-08 19:37:28,851 - chart_analyzer - INFO - Using cached price history for 5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump
+2025-12-08 20:37:29.15
+8686c88f
+User
+2025-12-08 19:37:29,157 - technical_context_service - INFO - 📊 CACHE MISS for 5kZ79bLT - reason: time_expired_66.1s
+2025-12-08 20:37:29.22
+8686c88f
+User
+2025-12-08 19:37:29,224 - technical_context_service - INFO - 📊 Technical scores for 5kZ79bLT: trend=0.35, structure=0.00, momentum=0.60 [FRESH]
+2025-12-08 20:37:31.85
+8686c88f
+User
+2025-12-08 19:37:31,852 - unified_sender - INFO - ✅ [UnifiedSender] BACKUP tracking updated: sell for 5kZ79bLT...
+2025-12-08 20:37:31.85
+8686c88f
+User
+2025-12-08 19:37:31,853 - unified_sender - INFO - 💾 [DATABASE EXIT DATA] Address: 5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump, Max ROI: 33.5%, Hours: 0.0h
+2025-12-08 20:37:33.25
+8686c88f
+User
+2025-12-08 19:37:33,253 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump
+2025-12-08 20:37:33.25
+8686c88f
+User
+2025-12-08 19:37:33,252 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump
+2025-12-08 20:37:33.33
+8686c88f
+User
+2025-12-08 19:37:33,333 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for 5kZ79bLTUaJi1xqoCwsAmzRTW1j1vR3BWtYwHAi9pump

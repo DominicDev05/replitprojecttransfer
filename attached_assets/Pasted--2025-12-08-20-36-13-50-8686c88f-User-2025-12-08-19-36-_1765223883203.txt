@@ -1,0 +1,97 @@
+
+2025-12-08 20:36:13.50
+8686c88f
+User
+2025-12-08 19:36:13,506 - bulletproof_volume_guard - WARNING - ⚠️ [HIGH_5MIN_VOL] White Whale Cigarettes (very_young, 0.5h): 129.6x 5min spike (threshold: 120.0x) - ALLOWING (Pump.fun protected)
+2025-12-08 20:36:13.50
+8686c88f
+User
+2025-12-08 19:36:13,506 - unified_sender - INFO - ✅ [LEARNING_APPROVED] White Whale Cigarettes: 50.0% confidence passes 20% threshold for data collection
+2025-12-08 20:36:13.50
+8686c88f
+User
+2025-12-08 19:36:13,506 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] White Whale Cigarettes (very_young, 0.5h): Volume ratio 3.72x, threshold 120.0x, all checks passed
+2025-12-08 20:36:13.50
+8686c88f
+User
+2025-12-08 19:36:13,506 - position_manager - INFO - ✅ Saved PositionContext for White Whale Cigarettes
+2025-12-08 20:36:13.58
+8686c88f
+User
+2025-12-08 19:36:13,585 - unified_sender - INFO - ✅ [SAFETY_GATE] Fresh liquidity verified: $36,122 for White Whale Cigarettes
+2025-12-08 20:36:13.58
+8686c88f
+User
+2025-12-08 19:36:13,585 - unified_sender - INFO - ✅ [SAFETY_GATE] White Whale Cigarettes passed all safety checks (security verified, risk score acceptable)
+2025-12-08 20:36:13.58
+8686c88f
+User
+2025-12-08 19:36:13,586 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: White Whale Cigarettes - Confidence 50.0% meets 20% minimum for DATA_COLLECTION
+2025-12-08 20:36:14.36
+8686c88f
+User
+2025-12-08 19:36:14,365 - bulletproof_dedup - INFO - ✅ CONTENT TRACKING: White Whale Cigarettes content hash marked as sent
+2025-12-08 20:36:17.64
+8686c88f
+User
+2025-12-08 19:36:17,649 - __main__ - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for White Whale Cigarettes
+2025-12-08 20:36:18.43
+8686c88f
+User
+2025-12-08 19:36:18,433 - __main__ - INFO - 💾 [DATABASE] Token: White Whale Cigarettes (5kZ79bLTUaJi...)
+2025-12-08 20:36:18.92
+8686c88f
+User
+2025-12-08 19:36:18,923 - unified_sender - INFO - Token: White Whale Cigarettes, Session: b1388951-0b3...
+2025-12-08 20:36:18.98
+8686c88f
+User
+2025-12-08 19:36:18,983 - __main__ - INFO - ✅ Processed token: White Whale Cigarettes
+2025-12-08 20:36:19.58
+8686c88f
+User
+2025-12-08 19:36:19,584 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for White Whale Cigarettes: MC=$147,792, Liquidity=$38,352 (Ratio: 3.9x)
+2025-12-08 20:36:56.69
+8686c88f
+User
+2025-12-08 19:36:56,691 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for White Whale Cigarettes: MC=$118,568, Liquidity=$34,351 (Ratio: 3.5x)
+2025-12-08 20:37:27.78
+8686c88f
+User
+2025-12-08 19:37:27,785 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for White Whale Cigarettes: MC=$97,996, Liquidity=$31,270 (Ratio: 3.1x)
+2025-12-08 20:37:31.84
+8686c88f
+User
+2025-12-08 19:37:31,848 - bulletproof_dedup - INFO - ✅ GLOBAL TRACKING: White Whale Cigarettes marked as sent
+2025-12-08 20:37:31.85
+8686c88f
+User
+2025-12-08 19:37:31,850 - bulletproof_dedup - INFO - ✅ CONTENT TRACKING: White Whale Cigarettes content hash marked as sent
+2025-12-08 20:37:31.85
+8686c88f
+User
+2025-12-08 19:37:31,851 - bulletproof_dedup - INFO - ✅ PROCESS TRACKING: White Whale Cigarettes marked as sent by PID 15
+2025-12-08 20:37:31.85
+8686c88f
+User
+2025-12-08 19:37:31,851 - unified_sender - INFO - ✅ [UnifiedSender] BULLETPROOF tracking: sell for White Whale Cigarettes marked across all processes
+2025-12-08 20:37:31.85
+8686c88f
+User
+2025-12-08 19:37:31,852 - unified_sender - ERROR - 🔍 [TRACE] About to call _record_exit_to_database for White Whale Cigarettes
+2025-12-08 20:37:31.85
+8686c88f
+User
+2025-12-08 19:37:31,853 - unified_sender - ERROR - 🔥 [RETRY WRAPPER] ABOUT TO CALL _db_retry_with_engine_refresh for White Whale Cigarettes, exit_type=SELL
+2025-12-08 20:37:31.85
+8686c88f
+User
+2025-12-08 19:37:31,852 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for White Whale Cigarettes, exit_type=SELL
+2025-12-08 20:37:31.85
+8686c88f
+User
+2025-12-08 19:37:31,852 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: White Whale Cigarettes, Type: SELL, ROI: -11.5%
+2025-12-08 20:37:31.85
+8686c88f
+User
+2025-12-08 19:37:31,854 - unified_sender - ERROR - 🔥 [TRACE-1] ABOUT TO FLUSH ExitSignal for White Whale Cigarettes
