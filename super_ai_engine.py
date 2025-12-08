@@ -389,6 +389,7 @@ class SuperAIEngine:
             # Calculate actual conviction score using adaptive conviction system
             # CRITICAL: No fallback allowed - if conviction fails, signal becomes LEARNING/REJECT
             conviction_score = 0
+            conviction_details = {}  # 🆕 Dec 7, 2025: Initialize for AI learning persistence
             conviction_failed = False
             try:
                 from adaptive_conviction_system import AdaptiveConvictionSystem
@@ -428,6 +429,9 @@ class SuperAIEngine:
                     'historical_win_rate': pattern_result.get('win_rate', 0),
                     'avg_similarity_score': pattern_result.get('avg_similarity_score', 0),
                     'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0)),  # 🔥 NEW
+                    'similarity_breakdown': pattern_result.get('avg_breakdown', {}),  # 🆕 Dec 7, 2025: Per-category scores
+                    'conviction_score': conviction_score,  # 🆕 Dec 7, 2025
+                    'conviction_breakdown': conviction_details,  # 🆕 Dec 7, 2025: Factor breakdown for AI learning
                     'ai_engine_version': 'super_ai_v1.0',
                     'chart_pattern_analysis': chart_patterns
                 }
@@ -492,6 +496,9 @@ class SuperAIEngine:
                 'historical_win_rate': pattern_result.get('win_rate', 0),
                 'avg_similarity_score': pattern_result.get('avg_similarity_score', 0),
                 'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0)),  # 🔥 NEW
+                'similarity_breakdown': pattern_result.get('avg_breakdown', {}),  # 🆕 Dec 7, 2025: Per-category scores
+                'conviction_score': conviction_score,  # 🆕 Dec 7, 2025: Include for persistence
+                'conviction_breakdown': conviction_details,  # 🆕 Dec 7, 2025: Factor breakdown for AI learning
                 'ai_engine_version': 'super_ai_v1.0',
                 'chart_pattern_analysis': chart_patterns  # For database persistence
             }

@@ -193,12 +193,26 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                 historical_win_rate = None
                 similarity_score = None
                 similarity_category_matches = None
+                similarity_breakdown = None  # 🆕 Dec 7, 2025: Full 5-category breakdown
+                conviction_breakdown = None  # 🆕 Dec 7, 2025: Conviction factor breakdown
                 if super_ai_result:
                     pattern_match_count = super_ai_result.get('pattern_match_count')
                     historical_win_rate = super_ai_result.get('historical_win_rate')
                     # Get from avg_similarity_score if available
                     similarity_score = super_ai_result.get('avg_similarity_score') or super_ai_result.get('similarity_score')
                     similarity_category_matches = super_ai_result.get('similarity_category_matches')
+                    
+                    # 🆕 Dec 7, 2025: Extract detailed breakdowns for AI learning
+                    import json
+                    raw_breakdown = super_ai_result.get('similarity_breakdown')
+                    if raw_breakdown and isinstance(raw_breakdown, dict):
+                        similarity_breakdown = json.dumps(raw_breakdown)
+                        logger.info(f"📊 [AI LEARNING] Saving similarity breakdown: {list(raw_breakdown.keys())}")
+                    
+                    raw_conviction = super_ai_result.get('conviction_breakdown')
+                    if raw_conviction and isinstance(raw_conviction, dict):
+                        conviction_breakdown = json.dumps(raw_conviction)
+                        logger.info(f"📊 [AI LEARNING] Saving conviction breakdown: {list(raw_conviction.keys())}")
                 
                 signal_record = SignalHistory(
                     token_address=token_address,
@@ -224,7 +238,10 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                     pattern_match_count=pattern_match_count,
                     historical_win_rate=historical_win_rate,
                     similarity_score=similarity_score,
-                    similarity_category_matches=similarity_category_matches
+                    similarity_category_matches=similarity_category_matches,
+                    # 🆕 Dec 7, 2025: Full breakdowns for AI learning
+                    similarity_breakdown=similarity_breakdown,
+                    conviction_breakdown=conviction_breakdown
                 )
                 db.session.add(signal_record)
                 db.session.flush()  # Get signal_id before commit
@@ -412,6 +429,80 @@ def _update_token_performance(token_address: str) -> None:
         # 🔥 FIX Dec 4, 2025: Extract entry_ai_confidence for token_performance AI learning
         entry_ai_confidence = first_exit[22] if len(first_exit) > 22 else None
         
+        # 🆕 Dec 8, 2025: Fetch breakdown data from SignalHistory for AI learning persistence
+        # 🔥 FIX Dec 8, 2025: Use monitoring_session_id to link exit to correct entry signal
+        similarity_breakdown = None
+        conviction_breakdown = None
+        try:
+            import json
+            from datetime import timedelta
+            
+            # STRATEGY 1: Get monitoring_session_id from first exit's linked SignalHistory
+            # This is the most reliable method - uses the session ID from the exit record
+            first_exit_session_id = None
+            exit_signal_query = text("""
+                SELECT monitoring_session_id FROM exit_signals 
+                WHERE token_address = :addr 
+                ORDER BY exit_timestamp ASC LIMIT 1
+            """)
+            exit_result = db.session.execute(exit_signal_query, {"addr": token_address}).fetchone()
+            if exit_result and exit_result[0]:
+                first_exit_session_id = exit_result[0]
+            
+            signal_record = None
+            
+            # Try to find by monitoring_session_id first (most reliable)
+            if first_exit_session_id:
+                signal_record = SignalHistory.query.filter_by(
+                    token_address=token_address,
+                    monitoring_session_id=first_exit_session_id
+                ).filter(
+                    SignalHistory.signal_type.in_(['BUY', 'LEARNING'])
+                ).first()
+            
+            # Fallback: Time window match ONLY if we have exactly 1 BUY/LEARNING signal for this token
+            # This prevents cross-session contamination for multi-cycle tokens
+            if not signal_record:
+                # Count how many entry signals exist for this token
+                entry_count = SignalHistory.query.filter_by(
+                    token_address=token_address
+                ).filter(
+                    SignalHistory.signal_type.in_(['BUY', 'LEARNING'])
+                ).count()
+                
+                if entry_count == 1:
+                    # Single entry - safe to use time window fallback
+                    time_window = timedelta(minutes=10)
+                    signal_record = SignalHistory.query.filter_by(
+                        token_address=token_address
+                    ).filter(
+                        SignalHistory.signal_type.in_(['BUY', 'LEARNING']),
+                        SignalHistory.created_at >= entry_timestamp - time_window,
+                        SignalHistory.created_at <= entry_timestamp + time_window
+                    ).first()
+                elif entry_count > 1:
+                    # Multiple entry cycles - skip fallback to prevent cross-session contamination
+                    logger.warning(f"⚠️ [TOKEN PERFORMANCE] Token {token_address} has {entry_count} entry cycles - skipping fallback to prevent cross-session contamination")
+            
+            # Final log if no match
+            if not signal_record:
+                logger.warning(f"⚠️ [TOKEN PERFORMANCE] No matching SignalHistory for {token_address} - breakdowns will be null")
+            
+            if signal_record:
+                # Deserialize JSON strings to dicts for downstream use
+                if signal_record.similarity_breakdown:
+                    try:
+                        similarity_breakdown = json.loads(signal_record.similarity_breakdown) if isinstance(signal_record.similarity_breakdown, str) else signal_record.similarity_breakdown
+                    except (json.JSONDecodeError, TypeError):
+                        similarity_breakdown = None
+                if signal_record.conviction_breakdown:
+                    try:
+                        conviction_breakdown = json.loads(signal_record.conviction_breakdown) if isinstance(signal_record.conviction_breakdown, str) else signal_record.conviction_breakdown
+                    except (json.JSONDecodeError, TypeError):
+                        conviction_breakdown = None
+        except Exception as e:
+            logger.warning(f"⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: {e}")
+        
         # 🔥 VALIDATION LAYER: Validate entry metrics before using them
         from validators.metrics import validate_before_db_write
         
@@ -538,6 +629,11 @@ def _update_token_performance(token_address: str) -> None:
                 existing.max_roi_pct = max_roi_pct
                 existing.investment_10_return = investment_10_return
                 existing.outcome_category = outcome_category
+                # 🆕 Dec 8, 2025: Persist AI learning breakdown data (re-serialize dicts to JSON strings)
+                if similarity_breakdown is not None:
+                    existing.similarity_breakdown = json.dumps(similarity_breakdown) if isinstance(similarity_breakdown, dict) else similarity_breakdown
+                if conviction_breakdown is not None:
+                    existing.conviction_breakdown = json.dumps(conviction_breakdown) if isinstance(conviction_breakdown, dict) else conviction_breakdown
                 
                 # Update exits
                 for idx, ed in enumerate(exit_data, 1):
@@ -588,7 +684,10 @@ def _update_token_performance(token_address: str) -> None:
                     max_roi_pct=max_roi_pct,
                     investment_10_return=investment_10_return,
                     outcome_category=outcome_category,
-                    entry_confidence=entry_ai_confidence
+                    entry_confidence=entry_ai_confidence,
+                    # 🆕 Dec 8, 2025: AI learning breakdown data (serialize dicts to JSON strings)
+                    similarity_breakdown=json.dumps(similarity_breakdown) if isinstance(similarity_breakdown, dict) else similarity_breakdown,
+                    conviction_breakdown=json.dumps(conviction_breakdown) if isinstance(conviction_breakdown, dict) else conviction_breakdown
                 )
                 
                 # Add exits

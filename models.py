@@ -432,6 +432,10 @@ class SignalHistory(db.Model):
     pattern_match_count = db.Column(db.Integer)  # Number of truly similar historical patterns
     historical_win_rate = db.Column(db.Float)  # Win rate of similar patterns (0-1)
     
+    # 🆕 AI Learning Persistence (Dec 7, 2025) - Full 5-category breakdown for AI learning
+    similarity_breakdown = db.Column(db.Text)  # JSON: {market: %, chart: %, social: %, lifecycle: %, security: %}
+    conviction_breakdown = db.Column(db.Text)  # JSON: {factors: {}, penalties: {}, boosts: {}, final_score: N}
+    
     # Monitoring state
     monitoring_active = db.Column(db.Boolean, default=True)  # False after SELL or 3rd TP
     tp_count = db.Column(db.Integer, default=0)  # Running count of TP signals
@@ -952,6 +956,10 @@ class TokenPerformance(db.Model):
     entry_rsi_signal = db.Column(db.String(20))  # RSI signal at entry (overbought/oversold/neutral)
     entry_position = db.Column(db.String(50))  # Position relative to support/resistance
     entry_primary_signal = db.Column(db.String(50))  # Primary signal at entry (bullish/bearish/neutral)
+    
+    # 🆕 AI Learning Persistence (Dec 7, 2025) - Full 5-category breakdown for AI learning
+    similarity_breakdown = db.Column(db.Text)  # JSON: {market: %, chart: %, social: %, lifecycle: %, security: %}
+    conviction_breakdown = db.Column(db.Text)  # JSON: {factors: {}, penalties: {}, boosts: {}, final_score: N}
     
     # Metadata
     last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)

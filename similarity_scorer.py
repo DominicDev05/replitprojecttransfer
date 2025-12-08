@@ -598,9 +598,42 @@ class SimilarityScorer:
         
         # Calculate average category matches from similar tokens
         avg_category_matches = 0
+        avg_breakdown = {}  # 🆕 Dec 7, 2025: Per-category score averages for AI learning
         if similar_tokens:
-            total_categories = sum(m['similarity'].category_matches for m in similar_tokens)
+            # 🔥 FIX Dec 8, 2025: Guard against missing similarity or category_matches
+            total_categories = sum(
+                getattr(m.get('similarity'), 'category_matches', 0) or 0 
+                for m in similar_tokens
+            )
             avg_category_matches = total_categories / len(similar_tokens)
+            
+            # 🆕 Dec 7, 2025: Calculate average per-category scores for AI learning
+            category_totals = {'market': 0, 'technical': 0, 'social': 0, 'lifecycle': 0, 'security': 0}
+            matched_category_counts = {'market': 0, 'technical': 0, 'social': 0, 'lifecycle': 0, 'security': 0}
+            for m in similar_tokens:
+                # 🔥 FIX Dec 8, 2025: Guard against matches missing breakdown/matched_categories
+                sim = m.get('similarity')
+                if sim is None:
+                    continue
+                breakdown = getattr(sim, 'breakdown', None) or {}
+                matched_cats = getattr(sim, 'matched_categories', None) or []
+                for cat in category_totals:
+                    category_totals[cat] += breakdown.get(cat, 0)
+                for cat in matched_cats:
+                    if cat in matched_category_counts:
+                        matched_category_counts[cat] += 1
+            
+            num_similar = len(similar_tokens)
+            avg_breakdown = {
+                'market': round(category_totals['market'] / num_similar, 1),
+                'technical': round(category_totals['technical'] / num_similar, 1),
+                'social': round(category_totals['social'] / num_similar, 1),
+                'lifecycle': round(category_totals['lifecycle'] / num_similar, 1),
+                'security': round(category_totals['security'] / num_similar, 1),
+                'matched_category_counts': matched_category_counts,
+                'num_similar_tokens': num_similar
+            }
+            logger.info(f"📊 [BREAKDOWN] Avg per category: M={avg_breakdown['market']:.1f} T={avg_breakdown['technical']:.1f} S={avg_breakdown['social']:.1f} L={avg_breakdown['lifecycle']:.1f} Sec={avg_breakdown['security']:.1f}")
         
         # Log comprehensive results
         logger.info(f"📊 [SimilarityScorer] Results for {token_name}:")
@@ -625,6 +658,7 @@ class SimilarityScorer:
             'win_rate': win_rate,
             'avg_score': avg_score,
             'avg_category_matches': avg_category_matches,  # 🔥 NEW: For database persistence
+            'avg_breakdown': avg_breakdown,  # 🆕 Dec 7, 2025: Per-category scores for AI learning
             'signal_routing': signal_routing,
             'routing_reason': routing_reason,
             'apply_penalty': apply_penalty,
