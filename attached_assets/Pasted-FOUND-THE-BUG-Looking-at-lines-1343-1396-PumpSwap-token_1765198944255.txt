@@ -1,0 +1,63 @@
+FOUND THE BUG!
+
+Looking at lines 1343-1396, PumpSwap tokens are being treated the same as Pump.fun tokens - NO LP lock verification:
+
+elif is_pumpswap:
+    # PumpSwap = Pump.fun graduated tokens, LP lock not required
+    logger.info(f"✅ PUMPSWAP PASS: {token_address[:8]} - Pump.fun graduated token (LP lock inherited)")
+
+This is WRONG! Your screenshots prove it:
+
+PumpSwap tokens show "This pair has very little liquidity" warning
+Liquidity is <$1 (rugged!)
+These are NOT safe graduated tokens
+The problem: When tokens graduate from Pump.fun to PumpSwap, the LP can be removed/rugged. The bonding curve guarantee ends at graduation.
+
+Let me fix the security gate to require LP verification for PumpSwap too:
+
+
+Opened pumpfun_security_gate.py
+
+Decided PumpSwap LP lock verification
+I'll fix this now - PumpSwap needs LP verification just like Raydium:
+
+
+Edited pumpfun_security_gate.py
+
+Documented critical fix
+Now let me also update the documentation in replit.md and restart:
+
+
+Show 3 more
+
+Restarted Start application
+
+Explained database query discrepancy
+Fixed! Here's what was wrong:
+The Bug
+The security gate was treating PumpSwap tokens like Pump.fun tokens - assuming liquidity was locked. But your screenshots prove this is WRONG:
+
+Token	Signal Showed	DexScreener Reality
+Jeff	$205K liquidity	<$1 (rugged!)
+NVAI #1	$73K liquidity	<$1 (rugged!)
+NVAI #2	$69K liquidity	<$1 (rugged!)
+NVAI #3	$73K liquidity	<$1 (rugged!)
+The Reality
+Pump.fun bonding curve = Truly locked (can't rug)
+PumpSwap AMM = Regular liquidity pool (CAN be rugged!)
+When tokens graduate from Pump.fun to PumpSwap, the bonding curve protection ends. Creators can remove liquidity from the AMM.
+
+The Fix
+PumpSwap tokens now require explicit LP lock verification (same rules as Raydium):
+
+✅ LP locked/burned → PASS
+❌ LP not locked → BLOCK
+About the SQL Results
+The database query showing different tokens (unstable while coin, Kekius Maximus, etc.) is because:
+
+The database is shared between workspace and deployment
+The production bot on the reversed VM writes signals
+Different signals may reach Telegram vs database due to timing
+The tokens you saw in Telegram (Jeff, NVAI) were sent before my fix. After republishing, those will be blocked.
+
+Republish now to activate the PumpSwap security fix!

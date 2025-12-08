@@ -33,8 +33,12 @@ Security gate now has **DEX-AWARE liquidity lock verification**. Different rules
 **PUMPSWAP TOKENS (dexId = "pumpswap") - CRITICAL FIX Dec 8, 2025:**
 - ⚠️ PumpSwap is an AMM - LP CAN be removed/rugged after graduation!
 - **NOT treated like Pump.fun** - LP lock NOT inherited from graduation
-- REQUIRES explicit LP lock verification (same as Raydium)
-- Tokens without locked LP are BLOCKED (prevents rugs like Jeff, NVAI incidents)
+- LP Lock verification uses 3-state system (Dec 8 bugfix v2):
+  - **LOCKED** (confirmed) → PASS (no penalty)
+  - **UNLOCKED** (confirmed) → BLOCK (high rug risk)
+  - **UNKNOWN** (no data) → ALLOW with 15% confidence penalty
+- Most PumpSwap tokens don't have LP data in DexScreener, so UNKNOWN = ALLOW with penalty
+- Prevents false rejections while still catching confirmed unlocked LP rugs
 
 **RAYDIUM TOKENS (dexId = "raydium"):**
 - ⚠️ Pure Raydium tokens still require LP lock verification

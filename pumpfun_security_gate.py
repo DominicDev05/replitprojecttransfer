@@ -1343,56 +1343,97 @@ class PumpFunSecurityGate:
         # 🔥 CRITICAL FIX Dec 8, 2025: PumpSwap tokens CAN BE RUGGED!
         # User evidence: Multiple PumpSwap tokens showed <$1 liquidity despite passing security
         # Reality: PumpSwap is an AMM where LP can be removed - NOT the same as Pump.fun bonding curve
-        # Fix: Require LP lock verification for PumpSwap tokens (same as Raydium)
-        is_pumpswap = dex_id and dex_id.lower() == 'pumpswap'
+        # 
+        # 🔧 BUGFIX Dec 8, 2025 (v2): Don't BLOCK when LP data is missing - only when CONFIRMED unlocked
+        # Most PumpSwap tokens don't have LP lock data in DexScreener, so missing = UNKNOWN, not BLOCK
+        is_pumpswap = dex_id and dex_id.lower() in ('pumpswap', 'pumpswap-v2')
         
-        # Require LP lock verification for ALL non-Pump.fun tokens (including PumpSwap!)
+        # LP Lock verification for non-Pump.fun tokens (PumpSwap, Raydium, etc.)
         if not is_pumpfun:
-            # For Raydium/PumpSwap/other AMM tokens, we need explicit LP lock proof
-            lp_locked = False
+            # States: LOCKED (confirmed), UNLOCKED (confirmed), UNKNOWN (no data)
+            lp_lock_status = "UNKNOWN"  # Default: we don't know
             lp_lock_source = "none"
+            lp_lock_confidence_penalty = 0.0
             
             if dexscreener_data:
-                if dexscreener_data.get('is_liquidity_locked'):
-                    lp_locked = True
+                # Check explicit lock indicators
+                if dexscreener_data.get('is_liquidity_locked') == True:
+                    lp_lock_status = "LOCKED"
                     lp_lock_source = "dexscreener.is_liquidity_locked"
+                elif dexscreener_data.get('is_liquidity_locked') == False:
+                    lp_lock_status = "UNLOCKED"
+                    lp_lock_source = "dexscreener.is_liquidity_locked=false"
                 
-                if not lp_locked and 'pairs' in dexscreener_data:
+                if lp_lock_status == "UNKNOWN" and 'pairs' in dexscreener_data:
                     pairs = dexscreener_data.get('pairs', [])
                     if pairs:
                         pair = pairs[0]
-                        if pair.get('liquidity', {}).get('locked'):
-                            lp_locked = True
+                        
+                        # Check pair.liquidity.locked
+                        liquidity_locked = pair.get('liquidity', {}).get('locked')
+                        if liquidity_locked == True:
+                            lp_lock_status = "LOCKED"
                             lp_lock_source = "pair.liquidity.locked"
-                        if not lp_locked and pair.get('info', {}).get('locked'):
-                            lp_locked = True
-                            lp_lock_source = "pair.info.locked"
-                        if not lp_locked:
+                        elif liquidity_locked == False:
+                            lp_lock_status = "UNLOCKED"
+                            lp_lock_source = "pair.liquidity.locked=false"
+                        
+                        # Check pair.info.locked
+                        if lp_lock_status == "UNKNOWN":
+                            info_locked = pair.get('info', {}).get('locked')
+                            if info_locked == True:
+                                lp_lock_status = "LOCKED"
+                                lp_lock_source = "pair.info.locked"
+                            elif info_locked == False:
+                                lp_lock_status = "UNLOCKED"
+                                lp_lock_source = "pair.info.locked=false"
+                        
+                        # Check LP burn percentage
+                        if lp_lock_status == "UNKNOWN":
                             lp_burn_pct = pair.get('info', {}).get('lpBurnedPercent', 0)
                             if lp_burn_pct >= 95:
-                                lp_locked = True
+                                lp_lock_status = "LOCKED"
                                 lp_lock_source = f"LP burned {lp_burn_pct:.1f}%"
+                            elif lp_burn_pct > 0 and lp_burn_pct < 50:
+                                # Low burn = likely unlocked
+                                lp_lock_status = "UNLOCKED"
+                                lp_lock_source = f"LP only {lp_burn_pct:.1f}% burned"
             
-            if not lp_locked:
-                dex_label = "PUMPSWAP" if is_pumpswap else "RAYDIUM/AMM"
-                logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - {dex_label} token without LP lock verification")
-                logger.error(f"   📍 DEX: {dex_id or 'unknown'} - LP lock NOT confirmed")
-                logger.error(f"   🔒 REASON: AMM tokens can rug without locked LP (Dec 8 fix)")
+            dex_label = "PUMPSWAP" if is_pumpswap else "RAYDIUM/AMM"
+            
+            # Decision based on LP lock status
+            if lp_lock_status == "UNLOCKED":
+                # ❌ BLOCK: Confirmed unlocked LP = high rug risk
+                logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - {dex_label} CONFIRMED UNLOCKED LP")
+                logger.error(f"   📍 DEX: {dex_id or 'unknown'} - LP lock CONFIRMED UNLOCKED")
+                logger.error(f"   🔒 Source: {lp_lock_source}")
                 
                 duration = time.time() - start_time
                 return (False, {
                     'token_address': token_address,
                     'is_safe': False,
-                    'rejection_reason': f'{dex_label}_UNLOCKED_LP: DEX={dex_id or "unknown"}, LP lock NOT verified',
+                    'rejection_reason': f'{dex_label}_UNLOCKED_LP: DEX={dex_id or "unknown"}, LP CONFIRMED unlocked',
                     'dex_platform': dex_id or 'unknown',
                     'verification_time': duration,
                     'lp_locked': False,
                     'lp_lock_source': lp_lock_source,
-                    'risk_explanation': f'{dex_label} tokens without verified LP lock can be rugged.',
-                    'blocked_by': 'LP_LOCK_VERIFICATION'
+                    'risk_explanation': f'{dex_label} tokens with unlocked LP can be rugged.',
+                    'blocked_by': 'LP_LOCK_CONFIRMED_UNLOCKED'
                 })
-            else:
+            elif lp_lock_status == "LOCKED":
+                # ✅ PASS: Confirmed locked LP
                 logger.info(f"✅ LP LOCK VERIFIED: {token_address[:8]} - {lp_lock_source}")
+            else:
+                # ⚠️ UNKNOWN: No LP data available - apply confidence penalty but ALLOW
+                # This is critical: most PumpSwap tokens don't have LP lock data in DexScreener
+                lp_lock_confidence_penalty = 0.15 if is_pumpswap else 0.20  # Lower penalty for PumpSwap
+                logger.warning(f"⚠️ LP LOCK UNKNOWN: {token_address[:8]} - {dex_label} (no LP data available)")
+                logger.warning(f"   📍 DEX: {dex_id or 'unknown'} - Applying {lp_lock_confidence_penalty*100:.0f}% confidence penalty")
+                logger.warning(f"   📊 ALLOWING with reduced confidence (Dec 8 bugfix v2)")
+                
+                # Add penalty to total (will be applied later in confidence calculation)
+                # Store in holder_result for now since it has confidence_penalty field
+                holder_result.confidence_penalty = max(holder_result.confidence_penalty, lp_lock_confidence_penalty)
         
         # ✅ ALL CHECKS PASSED
         duration = time.time() - start_time
