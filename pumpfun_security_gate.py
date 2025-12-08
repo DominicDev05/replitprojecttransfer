@@ -1340,14 +1340,15 @@ class PumpFunSecurityGate:
             if 'holders' in unknown_checks:
                 logger.warning(f"   ⚠️ Cluster check was UNKNOWN - holder data unavailable")
         
-        # 🔥 FIX Dec 7, 2025: PumpSwap tokens are Pump.fun GRADUATED tokens
-        # PumpSwap is Pump.fun's own AMM - tokens migrate here after completing bonding curve
-        # These tokens have already proven commitment, treat them like Pump.fun tokens
+        # 🔥 CRITICAL FIX Dec 8, 2025: PumpSwap tokens CAN BE RUGGED!
+        # User evidence: Multiple PumpSwap tokens showed <$1 liquidity despite passing security
+        # Reality: PumpSwap is an AMM where LP can be removed - NOT the same as Pump.fun bonding curve
+        # Fix: Require LP lock verification for PumpSwap tokens (same as Raydium)
         is_pumpswap = dex_id and dex_id.lower() == 'pumpswap'
         
-        # Only require LP lock verification for pure Raydium tokens (not Pump.fun ecosystem)
-        if not is_pumpfun and not is_pumpswap:
-            # For Raydium tokens, we need explicit LP lock proof
+        # Require LP lock verification for ALL non-Pump.fun tokens (including PumpSwap!)
+        if not is_pumpfun:
+            # For Raydium/PumpSwap/other AMM tokens, we need explicit LP lock proof
             lp_locked = False
             lp_lock_source = "none"
             
@@ -1373,27 +1374,25 @@ class PumpFunSecurityGate:
                                 lp_lock_source = f"LP burned {lp_burn_pct:.1f}%"
             
             if not lp_locked:
-                logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - Raydium token without LP lock verification")
+                dex_label = "PUMPSWAP" if is_pumpswap else "RAYDIUM/AMM"
+                logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - {dex_label} token without LP lock verification")
                 logger.error(f"   📍 DEX: {dex_id or 'unknown'} - LP lock NOT confirmed")
-                logger.error(f"   🔒 REASON: Raydium tokens can rug without locked LP")
+                logger.error(f"   🔒 REASON: AMM tokens can rug without locked LP (Dec 8 fix)")
                 
                 duration = time.time() - start_time
                 return (False, {
                     'token_address': token_address,
                     'is_safe': False,
-                    'rejection_reason': f'RAYDIUM_UNLOCKED_LP: DEX={dex_id or "unknown"}, LP lock NOT verified',
+                    'rejection_reason': f'{dex_label}_UNLOCKED_LP: DEX={dex_id or "unknown"}, LP lock NOT verified',
                     'dex_platform': dex_id or 'unknown',
                     'verification_time': duration,
                     'lp_locked': False,
                     'lp_lock_source': lp_lock_source,
-                    'risk_explanation': 'Raydium tokens without verified LP lock can be rugged.',
+                    'risk_explanation': f'{dex_label} tokens without verified LP lock can be rugged.',
                     'blocked_by': 'LP_LOCK_VERIFICATION'
                 })
             else:
                 logger.info(f"✅ LP LOCK VERIFIED: {token_address[:8]} - {lp_lock_source}")
-        elif is_pumpswap:
-            # PumpSwap = Pump.fun graduated tokens, LP lock not required
-            logger.info(f"✅ PUMPSWAP PASS: {token_address[:8]} - Pump.fun graduated token (LP lock inherited)")
         
         # ✅ ALL CHECKS PASSED
         duration = time.time() - start_time

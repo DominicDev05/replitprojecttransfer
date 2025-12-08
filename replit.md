@@ -30,11 +30,11 @@ Security gate now has **DEX-AWARE liquidity lock verification**. Different rules
 - Holder concentration checks DISABLED (LP holds 50%+)
 - Only freeze/cluster/honeypot checks block
 
-**PUMPSWAP TOKENS (dexId = "pumpswap"):**
-- ✅ PumpSwap is Pump.fun's own AMM - tokens graduated from bonding curve
-- Treated like Pump.fun tokens (LP lock inherited from graduation)
-- UNKNOWN GoPlus API responses = ALLOW
-- No additional LP lock verification required
+**PUMPSWAP TOKENS (dexId = "pumpswap") - CRITICAL FIX Dec 8, 2025:**
+- ⚠️ PumpSwap is an AMM - LP CAN be removed/rugged after graduation!
+- **NOT treated like Pump.fun** - LP lock NOT inherited from graduation
+- REQUIRES explicit LP lock verification (same as Raydium)
+- Tokens without locked LP are BLOCKED (prevents rugs like Jeff, NVAI incidents)
 
 **RAYDIUM TOKENS (dexId = "raydium"):**
 - ⚠️ Pure Raydium tokens still require LP lock verification
