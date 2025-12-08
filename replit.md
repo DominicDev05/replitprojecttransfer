@@ -89,7 +89,17 @@ LEARNING signals (50-64% confidence) receive only 25% of security penalties to e
 All successful security verifications now include a `security_snapshot` with raw check results for future AI training and pattern analysis.
 
 ### Signal Generation & Exit System
-Signals are generated using a V2 Conviction Scoring system (SNIPER ≥9 points, EARLY_ENTRY ≥7 points), targeting ~10 signals daily. AI confidence tiers are BUY (≥65% confidence, ≥9 conviction), LEARNING (50-64% confidence), and Rejected (<50% confidence). ML predicts 3.5x - 8.0x multipliers, supported by a 4-tier take-profit system. An Intelligent AI Exit System employs a 5-stage profit-taking pipeline with a Smart Exit AI and Chart-Aware HOLD Boosts, Near-Entry Protection, dynamic Continuation vs Exhaustion Scoring, passive learning, adaptive check intervals, momentum confirmation, multi-timeframe reversal detection, and market correlation detection. It incorporates an Adaptive Danger Index and a Micro-Exhaustion Detector. An "Onboarding Mode" temporarily relaxes conviction/confidence thresholds (50% confidence, 5 conviction) to collect clean training data for the AI, without affecting security checks.
+Signals are generated using a V2 Conviction Scoring system (SNIPER ≥9 points, EARLY_ENTRY ≥7 points), targeting ~10 signals daily. 
+
+**Triple Gate BUY Requirements (Dec 8, 2025 - CRITICAL FIX):**
+BUY signals now require ALL THREE gates to pass:
+1. **Confidence Gate**: ≥65% AI confidence
+2. **Conviction Gate**: ≥9 points conviction score
+3. **Pattern Gate**: ≥5 similar historical matches AND ≥60% win rate
+
+Previously, the Pattern Gate wasn't enforced in the final decision - a token could get BUY with high confidence/conviction but poor historical patterns. Now fixed: `learning_mode_from_patterns` check forces LEARNING when pattern gate fails.
+
+AI confidence tiers are BUY (≥65% confidence, ≥9 conviction, pattern gate pass), LEARNING (50-64% confidence OR pattern gate fail), and Rejected (<50% confidence). ML predicts 3.5x - 8.0x multipliers, supported by a 4-tier take-profit system. An Intelligent AI Exit System employs a 5-stage profit-taking pipeline with a Smart Exit AI and Chart-Aware HOLD Boosts, Near-Entry Protection, dynamic Continuation vs Exhaustion Scoring, passive learning, adaptive check intervals, momentum confirmation, multi-timeframe reversal detection, and market correlation detection. It incorporates an Adaptive Danger Index and a Micro-Exhaustion Detector. An "Onboarding Mode" temporarily relaxes conviction/confidence thresholds (50% confidence, 5 conviction) to collect clean training data for the AI, without affecting security checks.
 
 ### Chart Analysis and AI Learning
 The ChartAnalyzer calculates explicit support/resistance using swing lows/highs and Fibonacci levels. Structured chart analysis columns (`lifecycle_stage`, `trend_direction`, `trend_score`, `ai_confidence`, `conviction_score`, `peak_distance_pct`, `h1_change`, `entry_confidence`) are added to database tables (`discovered_tokens`, `signal_history`, `entry_chart_patterns`, `token_performance`) to facilitate AI learning and predictive peak detection.
