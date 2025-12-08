@@ -1,0 +1,64 @@
+2025-12-08 23:10:14.76
+e9a9f6a0
+User
+2025-12-08 22:10:14,765 - database_archiver - INFO - ✅ Database archiver enabled
+2025-12-08 23:10:14.98
+e9a9f6a0
+User
+2025-12-08 22:10:14,980 - __main__ - INFO - ✅ All database models imported
+2025-12-08 23:10:14.98
+e9a9f6a0
+User
+2025-12-08 22:10:14,980 - __main__ - INFO - 💾 [DATABASE STARTUP] Verifying database connection...
+2025-12-08 23:10:14.98
+e9a9f6a0
+User
+2025-12-08 22:10:14,980 - __main__ - INFO - ✅ Flask app context initialized for database operations
+2025-12-08 23:10:17.75
+e9a9f6a0
+User
+2025-12-08 22:10:17,755 - __main__ - INFO - 🧠 [SUPER AI] Initializing AI learning system with database...
+2025-12-08 23:10:18.08
+e9a9f6a0
+User
+2025-12-08 22:10:18,080 - super_ai - INFO - 📚 Loaded 10 historical patterns from database
+2025-12-08 23:10:18.08
+e9a9f6a0
+User
+2025-12-08 22:10:18,080 - super_ai - INFO - ✅ SuperAI initialized with database session for AI learning
+2025-12-08 23:10:52.27
+e9a9f6a0
+User
+2025-12-08 22:10:52,277 - database_archiver - INFO - ✅ Database archiver enabled
+2025-12-08 23:10:52.45
+e9a9f6a0
+User
+2025-12-08 22:10:52,450 - __main__ - INFO - ✅ Flask app context initialized for database operations
+2025-12-08 23:10:52.45
+e9a9f6a0
+User
+2025-12-08 22:10:52,450 - __main__ - INFO - 💾 [DATABASE STARTUP] Verifying database connection...
+2025-12-08 23:10:52.45
+e9a9f6a0
+User
+2025-12-08 22:10:52,450 - __main__ - INFO - ✅ All database models imported
+2025-12-08 23:10:54.52
+e9a9f6a0
+User
+2025-12-08 22:10:54,527 - __main__ - INFO - 🧠 [SUPER AI] Initializing AI learning system with database...
+2025-12-08 23:10:54.77
+e9a9f6a0
+User
+2025-12-08 22:10:54,770 - super_ai - INFO - ✅ SuperAI initialized with database session for AI learning
+2025-12-08 23:10:54.77
+e9a9f6a0
+User
+2025-12-08 22:10:54,770 - super_ai - INFO - 📚 Loaded 10 historical patterns from database
+2025-12-08 23:10:55.58
+e9a9f6a0
+User
+2025-12-08 22:10:55,581 - passive_learning - INFO - 💾 Passive Learning Tracker: Dedicated database engine created
+2025-12-08 23:10:55.97
+e9a9f6a0
+User
+2025-12-08 22:10:55,979 - exit_strategy_ai - INFO - ✅ Loaded 25 exit signals from database
