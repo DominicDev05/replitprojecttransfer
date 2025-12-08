@@ -203,16 +203,19 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                     similarity_category_matches = super_ai_result.get('similarity_category_matches')
                     
                     # 🆕 Dec 7, 2025: Extract detailed breakdowns for AI learning
+                    # 🔥 FIX Dec 8, 2025: Save even empty breakdowns (dict check, not truthy check)
                     import json
                     raw_breakdown = super_ai_result.get('similarity_breakdown')
-                    if raw_breakdown and isinstance(raw_breakdown, dict):
+                    if isinstance(raw_breakdown, dict):  # Save even empty dict, not "if raw_breakdown"
                         similarity_breakdown = json.dumps(raw_breakdown)
-                        logger.info(f"📊 [AI LEARNING] Saving similarity breakdown: {list(raw_breakdown.keys())}")
+                        if raw_breakdown:  # Only log if non-empty
+                            logger.info(f"📊 [AI LEARNING] Saving similarity breakdown: {list(raw_breakdown.keys())}")
                     
                     raw_conviction = super_ai_result.get('conviction_breakdown')
-                    if raw_conviction and isinstance(raw_conviction, dict):
+                    if isinstance(raw_conviction, dict):  # Save even empty dict
                         conviction_breakdown = json.dumps(raw_conviction)
-                        logger.info(f"📊 [AI LEARNING] Saving conviction breakdown: {list(raw_conviction.keys())}")
+                        if raw_conviction:  # Only log if non-empty
+                            logger.info(f"📊 [AI LEARNING] Saving conviction breakdown: {list(raw_conviction.keys())}")
                 
                 signal_record = SignalHistory(
                     token_address=token_address,
