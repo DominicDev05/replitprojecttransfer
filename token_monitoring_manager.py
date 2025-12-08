@@ -2051,7 +2051,26 @@ class TokenMonitoringManager:
         print(f"🚨 [TRACE] _send_sell_signal CALLED for {state.name} at {state.current_roi_pct:.1f}%, reason: {reason}, percent_to_exit={percent_to_exit}%")
         try:
             # 🔒 DATABASE DUPLICATE PREVENTION (Restart-proof)
-            if check_signal_already_sent(state.address, 'SELL', state.monitoring_session_id):
+            # 🔥 FIX Dec 8, 2025: Check if exit already recorded by looking at monitoring_active=false
+            # We no longer create SELL rows, so we check the entry signal's monitoring_active flag
+            from models import app, db, SignalHistory
+            
+            exit_already_sent = False
+            try:
+                with app.app_context():
+                    entry_signal = SignalHistory.query.filter_by(
+                        token_address=state.address,
+                        monitoring_session_id=state.monitoring_session_id
+                    ).filter(SignalHistory.signal_type != 'SELL').first()
+                    
+                    if entry_signal and not entry_signal.monitoring_active:
+                        exit_already_sent = True
+                        logger.warning(f"🚫 DATABASE BLOCK: Exit already recorded for {state.name} (monitoring_active=false)")
+            except Exception as e:
+                logger.error(f"❌ Error checking exit status: {e}")
+                exit_already_sent = True  # Fail closed
+            
+            if exit_already_sent:
                 logger.warning(f"🚫 DATABASE BLOCK: SELL already sent for {state.name}")
                 return
             
@@ -2059,28 +2078,46 @@ class TokenMonitoringManager:
             # This prevents duplicate signals if Telegram succeeds but DB write fails
             session_start_dt = datetime.fromtimestamp(state.monitoring_session_start_time) if state.monitoring_session_start_time else None
             
-            logger.info(f"💾 [DATABASE] Writing SELL to signal_history table")
+            # 🔥 FIX Dec 8, 2025: Don't INSERT new SELL row - UPDATE existing entry row instead
+            # Exit signals are already saved to exit_signals table by unified_sender
+            # Previously this was creating duplicate rows (entry + sell = 2 rows)
+            # Now we just update the existing entry row to mark monitoring_active=false
+            logger.info(f"💾 [DATABASE] Updating existing signal_history entry for SELL")
             logger.info(f"💾 [DATABASE] Token: {state.name} ({state.address[:12]}...)")
             logger.info(f"💾 [DATABASE] ROI: {state.current_roi_pct:.1f}%, Price: ${state.current_price:.8f}, MC: ${state.current_market_cap:,.0f}")
             logger.info(f"💾 [DATABASE] Session ID: {state.monitoring_session_id}")
-            logger.info(f"💾 [DATABASE] Session Start: {session_start_dt}")
             
             try:
-                record_signal_sent(
-                    state.address, state.name, state.symbol,
-                    'SELL', state.current_roi_pct, state.current_price, state.current_market_cap,
-                    session_id=state.monitoring_session_id,
-                    session_start=session_start_dt
-                )
-                logger.info(f"✅ [DATABASE] SELL saved to signal_history table successfully")
+                # UPDATE existing entry row to mark exit - don't create new row!
+                from models import app, db, SignalHistory
+                from sqlalchemy import text
                 
-                # VERIFY database write succeeded
-                if not check_signal_already_sent(state.address, 'SELL', state.monitoring_session_id):
-                    logger.error(f"❌ [DATABASE] VERIFICATION FAILED - SELL not found in signal_history after write!")
-                    logger.error(f"❌ [DATABASE] Queried for: address={state.address[:12]}..., signal_type=SELL, session_id={state.monitoring_session_id}")
-                    raise RuntimeError(f"Database write verification failed for SELL - record not found!")
+                with app.app_context():
+                    # Find and update the existing entry signal for this session
+                    result = db.session.execute(
+                        text("""
+                            UPDATE signal_history 
+                            SET monitoring_active = false,
+                                final_roi = :roi,
+                                pnl_percentage = :roi
+                            WHERE token_address = :address 
+                            AND monitoring_session_id = :session_id
+                            AND signal_type != 'SELL'
+                        """),
+                        {
+                            'address': state.address,
+                            'session_id': state.monitoring_session_id,
+                            'roi': state.current_roi_pct
+                        }
+                    )
+                    db.session.commit()
+                    
+                    if result.rowcount > 0:
+                        logger.info(f"✅ [DATABASE] Updated existing entry signal with final ROI: {state.current_roi_pct:.1f}%")
+                    else:
+                        logger.warning(f"⚠️ [DATABASE] No entry signal found to update for session {state.monitoring_session_id}")
                 
-                logger.info(f"✅ [DATABASE] VERIFICATION PASSED - SELL found in signal_history table")
+                logger.info(f"✅ [DATABASE] Entry signal updated for exit (no duplicate row created)")
                 
             except Exception as db_write_error:
                 logger.error(f"❌ [DATABASE] CRITICAL ERROR writing SELL to signal_history: {db_write_error}")
