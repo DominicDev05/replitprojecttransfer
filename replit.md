@@ -85,6 +85,16 @@ Signals are generated using a V2 Conviction Scoring system (SNIPER ≥9 points, 
 ### Chart Analysis and AI Learning
 The ChartAnalyzer calculates explicit support/resistance using swing lows/highs and Fibonacci levels. Structured chart analysis columns (`lifecycle_stage`, `trend_direction`, `trend_score`, `ai_confidence`, `conviction_score`, `peak_distance_pct`, `h1_change`, `entry_confidence`) are added to database tables (`discovered_tokens`, `signal_history`, `entry_chart_patterns`, `token_performance`) to facilitate AI learning and predictive peak detection.
 
+**5-Category Similarity Breakdown (Dec 8, 2025):**
+SignalHistory and TokenPerformance tables now store detailed breakdown data for AI learning:
+- `similarity_breakdown`: Per-category scores (market, technical, social, lifecycle, security) showing which factors contributed to pattern matches
+- `conviction_breakdown`: Detailed conviction factor analysis (ML predictions, adaptive weights, base/enhanced scores)
+
+This enables post-outcome analysis to understand which specific categories predict successful trades. Data integrity is ensured via:
+- Primary matching: Uses `monitoring_session_id` to link exits to correct entry signals
+- Fallback: Time window matching only when exactly 1 entry signal exists (prevents multi-cycle contamination)
+- Safe default: If no match found, breakdowns are left null rather than using potentially incorrect data
+
 ## External Dependencies
 
 ### Primary APIs
