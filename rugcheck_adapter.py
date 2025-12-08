@@ -187,6 +187,7 @@ class RugCheckAdapter:
             
             lp_burned_pct = 0.0
             lp_locked_pct = 0.0
+            has_market_data = False  # Track if we actually have LP data to analyze
             
             # Check markets for LP info
             for market in markets:
@@ -196,6 +197,10 @@ class RugCheckAdapter:
                 # If currentSupply = 0 and reserveSupply > 0, LP is 100% burned
                 reserve_supply = lp.get('reserveSupply', 0) or 0
                 current_supply = lp.get('currentSupply', 0) or 0
+                
+                # Mark that we have actual LP data to analyze
+                if reserve_supply > 0 or current_supply > 0:
+                    has_market_data = True
                 
                 if reserve_supply > 0:
                     if current_supply == 0:
@@ -217,14 +222,21 @@ class RugCheckAdapter:
                         lp_locked_pct = max(lp_locked_pct, (total_locked / reserve_supply) * 100)
             
             # Determine LP lock status
-            total_secured = lp_burned_pct + lp_locked_pct
-            if total_secured >= 95:
-                lp_status = LPLockStatus.LOCKED
-            elif total_secured <= 20:
-                lp_status = LPLockStatus.UNLOCKED
-            else:
-                # Partial lock - treat as risky but not blocked
+            # CRITICAL: If no market data exists, return UNKNOWN (not UNLOCKED)
+            # This prevents false blocks on tokens that just graduated and don't have LP data yet
+            if not has_market_data:
+                logger.warning(f"⚠️ RugCheck: No market data for {token_address[:8]} - returning UNKNOWN (not UNLOCKED)")
                 lp_status = LPLockStatus.UNKNOWN
+            else:
+                total_secured = lp_burned_pct + lp_locked_pct
+                if total_secured >= 95:
+                    lp_status = LPLockStatus.LOCKED
+                elif total_secured <= 20:
+                    # We have data showing LP is NOT secured - this is a confirmed UNLOCKED
+                    lp_status = LPLockStatus.UNLOCKED
+                else:
+                    # Partial lock - treat as risky but not blocked
+                    lp_status = LPLockStatus.UNKNOWN
             
             # Extract authority info
             token_meta = data.get('tokenMeta', {}) or data.get('token', {}) or {}

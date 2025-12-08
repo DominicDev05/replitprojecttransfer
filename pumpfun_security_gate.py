@@ -1366,57 +1366,34 @@ class PumpFunSecurityGate:
                     logger.info(f"✅ RUGCHECK LP VERIFIED: {token_address[:8]} - {lp_lock_source}")
                     
                 elif rugcheck_result.lp_status == LPLockStatus.UNLOCKED:
-                    # Check if this is a confirmed unlocked LP or just missing data
-                    # RugCheck may say "UNLOCKED" for newly graduated tokens before LP is burned
+                    # CONFIRMED UNLOCKED: RugCheck has market data showing LP is NOT secured
+                    # This is a definitive "LP is unlocked" - ALWAYS BLOCK regardless of token age
+                    # The fresh-token safeguard only applies to UNKNOWN status (no data)
                     
-                    # CRITICAL: Only BLOCK if RugCheck explicitly says LP is NOT burned/locked
-                    # For PumpSwap: Many tokens have LP burned at graduation (100% burned is normal)
-                    # If burned_pct = 0 AND locked_pct = 0, that's suspicious
+                    lp_lock_status = "UNLOCKED"
+                    lp_lock_source = f"RugCheck: {rugcheck_result.get_lp_lock_source()}"
                     
-                    if rugcheck_result.lp_burned_pct == 0 and rugcheck_result.lp_locked_pct == 0:
-                        # No LP protection at all - this is suspicious
-                        # But for PumpSwap, check if it might be a fresh graduation
-                        # NOTE: token_age_hours can be 0.0 for brand new tokens, so use "is not None" check
-                        if is_pumpswap and (token_age_hours is None or token_age_hours < 1):
-                            # Very fresh PumpSwap token - might not have LP data yet
-                            # Apply penalty instead of blocking
-                            lp_lock_status = "UNKNOWN"
-                            lp_lock_source = "RugCheck: Fresh graduation, LP data pending"
-                            lp_lock_confidence_penalty = 0.10
-                            logger.warning(f"⚠️ FRESH PUMPSWAP: {token_address[:8]} - LP data may be pending")
-                            logger.warning(f"   📊 Applying 10% penalty, ALLOWING token (fresh graduation)")
-                            holder_result.confidence_penalty = max(holder_result.confidence_penalty, lp_lock_confidence_penalty)
-                        else:
-                            # Not fresh, genuinely unlocked - BLOCK
-                            lp_lock_status = "UNLOCKED"
-                            lp_lock_source = f"RugCheck: {rugcheck_result.get_lp_lock_source()}"
-                            
-                            logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - {dex_label} UNLOCKED LP (RugCheck)")
-                            logger.error(f"   📍 DEX: {dex_id or 'unknown'} - {lp_lock_source}")
-                            logger.error(f"   🔒 Risk Score: {rugcheck_result.risk_score}, Level: {rugcheck_result.risk_level}")
-                            
-                            duration = time.time() - start_time
-                            return (False, {
-                                'token_address': token_address,
-                                'is_safe': False,
-                                'rejection_reason': f'{dex_label}_UNLOCKED_LP: {lp_lock_source}',
-                                'dex_platform': dex_id or 'unknown',
-                                'verification_time': duration,
-                                'lp_locked': False,
-                                'lp_lock_source': lp_lock_source,
-                                'rugcheck_risk_score': rugcheck_result.risk_score,
-                                'rugcheck_risk_level': rugcheck_result.risk_level,
-                                'risk_explanation': f'{dex_label} tokens with unlocked LP can be rugged.',
-                                'blocked_by': 'RUGCHECK_UNLOCKED_LP'
-                            })
-                    else:
-                        # Has some LP protection but under threshold - treat as UNKNOWN with penalty
-                        lp_lock_status = "UNKNOWN"
-                        lp_lock_source = f"RugCheck: Partial LP protection ({rugcheck_result.lp_burned_pct:.0f}% burned, {rugcheck_result.lp_locked_pct:.0f}% locked)"
-                        lp_lock_confidence_penalty = 0.10
-                        logger.warning(f"⚠️ PARTIAL LP: {token_address[:8]} - {lp_lock_source}")
-                        logger.warning(f"   📊 Applying 10% penalty, ALLOWING token")
-                        holder_result.confidence_penalty = max(holder_result.confidence_penalty, lp_lock_confidence_penalty)
+                    logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - {dex_label} UNLOCKED LP (RugCheck)")
+                    logger.error(f"   📍 DEX: {dex_id or 'unknown'} - {lp_lock_source}")
+                    logger.error(f"   🔒 Risk Score: {rugcheck_result.risk_score}, Level: {rugcheck_result.risk_level}")
+                    logger.error(f"   💀 LP Burned: {rugcheck_result.lp_burned_pct:.1f}%, LP Locked: {rugcheck_result.lp_locked_pct:.1f}%")
+                    
+                    duration = time.time() - start_time
+                    return (False, {
+                        'token_address': token_address,
+                        'is_safe': False,
+                        'rejection_reason': f'{dex_label}_UNLOCKED_LP: {lp_lock_source}',
+                        'dex_platform': dex_id or 'unknown',
+                        'verification_time': duration,
+                        'lp_locked': False,
+                        'lp_lock_source': lp_lock_source,
+                        'rugcheck_risk_score': rugcheck_result.risk_score,
+                        'rugcheck_risk_level': rugcheck_result.risk_level,
+                        'lp_burned_pct': rugcheck_result.lp_burned_pct,
+                        'lp_locked_pct': rugcheck_result.lp_locked_pct,
+                        'risk_explanation': f'{dex_label} tokens with unlocked LP can be rugged.',
+                        'blocked_by': 'RUGCHECK_UNLOCKED_LP'
+                    })
                     
                 else:
                     # UNKNOWN from RugCheck - apply small penalty but allow
