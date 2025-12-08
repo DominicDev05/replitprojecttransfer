@@ -610,6 +610,24 @@ class SimilarityScorer:
             # 🆕 Dec 7, 2025: Calculate average per-category scores for AI learning
             category_totals = {'market': 0, 'technical': 0, 'social': 0, 'lifecycle': 0, 'security': 0}
             matched_category_counts = {'market': 0, 'technical': 0, 'social': 0, 'lifecycle': 0, 'security': 0}
+            
+            # 🆕 Dec 8, 2025: Aggregate sub-factor details for full AI learning
+            # Define all sub-factors per category (must match keys in _calculate_*_similarity methods)
+            subfactor_keys = {
+                'market': ['market_cap', 'liquidity_ratio', 'volume', 'vol_mc_ratio'],
+                'technical': ['candlestick', 'trend', 'sr_position', 'rsi', 'fibonacci'],
+                'social': ['social_score', 'tweets', 'users', 'influencers'],
+                'lifecycle': ['age', 'lifecycle', 'peak_distance', 'timing'],
+                'security': ['security_tier', 'lp_lock', 'cluster_risk']
+            }
+            
+            # Initialize sub-factor aggregation
+            subfactor_totals = {}
+            subfactor_match_counts = {}
+            for cat, subfactors in subfactor_keys.items():
+                subfactor_totals[cat] = {sf: 0.0 for sf in subfactors}
+                subfactor_match_counts[cat] = {sf: 0 for sf in subfactors}
+            
             for m in similar_tokens:
                 # 🔥 FIX Dec 8, 2025: Guard against matches missing breakdown/matched_categories
                 sim = m.get('similarity')
@@ -617,13 +635,47 @@ class SimilarityScorer:
                     continue
                 breakdown = getattr(sim, 'breakdown', None) or {}
                 matched_cats = getattr(sim, 'matched_categories', None) or []
+                details = getattr(sim, 'details', None) or {}
+                
                 for cat in category_totals:
                     category_totals[cat] += breakdown.get(cat, 0)
                 for cat in matched_cats:
                     if cat in matched_category_counts:
                         matched_category_counts[cat] += 1
+                
+                # 🆕 Dec 8, 2025: Aggregate sub-factor details
+                for cat, cat_details in details.items():
+                    if cat not in subfactor_keys:
+                        continue
+                    if not isinstance(cat_details, dict):
+                        continue
+                    for sf, sf_data in cat_details.items():
+                        if sf not in subfactor_totals.get(cat, {}):
+                            continue
+                        if isinstance(sf_data, dict):
+                            # Extract score and match status
+                            sf_score = sf_data.get('score', 0) or 0
+                            sf_matched = sf_data.get('match', False)
+                            subfactor_totals[cat][sf] += sf_score
+                            if sf_matched and sf_matched != False and sf_matched != 'no_data':
+                                subfactor_match_counts[cat][sf] += 1
             
             num_similar = len(similar_tokens)
+            
+            # 🆕 Dec 8, 2025: Build detail_matrix with average scores and match rates per sub-factor
+            detail_matrix = {}
+            for cat, subfactors in subfactor_keys.items():
+                detail_matrix[cat] = {}
+                for sf in subfactors:
+                    avg_score = round(subfactor_totals[cat][sf] / num_similar, 2) if num_similar > 0 else 0
+                    match_count = subfactor_match_counts[cat][sf]
+                    match_rate = round(match_count / num_similar * 100, 1) if num_similar > 0 else 0
+                    detail_matrix[cat][sf] = {
+                        'avg_score': avg_score,
+                        'match_count': match_count,
+                        'match_rate': match_rate
+                    }
+            
             avg_breakdown = {
                 'market': round(category_totals['market'] / num_similar, 1),
                 'technical': round(category_totals['technical'] / num_similar, 1),
@@ -631,9 +683,11 @@ class SimilarityScorer:
                 'lifecycle': round(category_totals['lifecycle'] / num_similar, 1),
                 'security': round(category_totals['security'] / num_similar, 1),
                 'matched_category_counts': matched_category_counts,
-                'num_similar_tokens': num_similar
+                'num_similar_tokens': num_similar,
+                'detail_matrix': detail_matrix  # 🆕 Dec 8, 2025: Full sub-factor breakdown for AI learning
             }
             logger.info(f"📊 [BREAKDOWN] Avg per category: M={avg_breakdown['market']:.1f} T={avg_breakdown['technical']:.1f} S={avg_breakdown['social']:.1f} L={avg_breakdown['lifecycle']:.1f} Sec={avg_breakdown['security']:.1f}")
+            logger.info(f"📊 [DETAIL_MATRIX] Sub-factors captured for AI learning: {sum(len(v) for v in detail_matrix.values())} indicators across 5 categories")
         
         # Log comprehensive results
         logger.info(f"📊 [SimilarityScorer] Results for {token_name}:")
