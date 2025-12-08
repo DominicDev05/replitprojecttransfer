@@ -1,0 +1,92 @@
+2025-12-08 19:24:31.84
+f1b5d6a1
+User
+2025-12-08 18:24:31,848 - chart_analyzer - INFO - Retrieved price history for 5yx18EGDe4ZbUpu42V7VC6ZpR5C2JMJXh3GsKC7Vpump: 4 data points
+2025-12-08 19:24:31.85
+f1b5d6a1
+User
+2025-12-08 18:24:31,850 - __main__ - INFO - 🔒 Running Pump.fun security verification for PINK PEPE (📅 Standard Mode)
+2025-12-08 19:24:31.85
+f1b5d6a1
+User
+2025-12-08 18:24:31,850 - chart_analyzer - INFO - Distance to support: 18.8% (far_from_support)
+2025-12-08 19:24:31.85
+f1b5d6a1
+User
+2025-12-08 18:24:31,850 - __main__ - INFO - 📊 CHART ANALYSIS: PINK PEPE - neutral trend (score: 1, stage: growth)
+2025-12-08 19:24:31.85
+f1b5d6a1
+User
+2025-12-08 18:24:31,850 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=at_resistance
+2025-12-08 19:24:31.85
+f1b5d6a1
+User
+2025-12-08 18:24:31,850 - __main__ - INFO - Token age: 9.48h - full fail-closed checks
+2025-12-08 19:24:31.85
+f1b5d6a1
+User
+2025-12-08 18:24:31,850 - __main__ - INFO - 📊 Chart data for 80/20 system: neutral trend (score: 1), growth stage, bullish: False
+2025-12-08 19:24:31.85
+f1b5d6a1
+User
+2025-12-08 18:24:31,850 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, growth stage, score=1
+2025-12-08 19:24:31.85
+f1b5d6a1
+User
+2025-12-08 18:24:31,850 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-12-08 19:24:31.85
+f1b5d6a1
+User
+2025-12-08 18:24:31,849 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00010262 (weak), Resistance=$0.00012401 (strong)
+2025-12-08 19:24:31.85
+f1b5d6a1
+User
+2025-12-08 18:24:31,850 - chart_analyzer - INFO - Distance to resistance: -1.8% (at_resistance)
+2025-12-08 19:24:31.85
+f1b5d6a1
+User
+2025-12-08 18:24:31,850 - __main__ - INFO - Core checks: Freeze authority, Wallet clusters, Honeypot
+2025-12-08 19:24:31.85
+f1b5d6a1
+User
+2025-12-08 18:24:31,850 - pumpfun_security_gate - INFO - 📍 DEX Platform: ⚠️ PUMPSWAP (LP NOT guaranteed locked)
+2025-12-08 19:24:31.85
+f1b5d6a1
+User
+2025-12-08 18:24:31,850 - pumpfun_security_gate - INFO - 🔍 GoPlus: Checking 5yx18EGD...
+2025-12-08 19:24:31.85
+f1b5d6a1
+User
+2025-12-08 18:24:31,850 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 5yx18EGD... (📅 MATURE - 9.5h old)
+2025-12-08 19:24:32.10
+f1b5d6a1
+User
+2025-12-08 18:24:32,106 - pumpfun_security_gate - WARNING - ⚠️ GoPlus: No data for 5yx18EGD
+2025-12-08 19:24:32.10
+f1b5d6a1
+User
+2025-12-08 18:24:32,106 - pumpfun_security_gate - INFO - 🔍 Helius: Checking on-chain authorities for 5yx18EGD...
+2025-12-08 19:24:32.24
+f1b5d6a1
+User
+2025-12-08 18:24:32,246 - pumpfun_security_gate - INFO - ✅ Helius: 5yx18EGD PASSED on-chain verification (authorities revoked)
+2025-12-08 19:24:32.24
+f1b5d6a1
+User
+2025-12-08 18:24:32,246 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Fetching Helius data for 5yx18EGD...
+2025-12-08 19:24:32.49
+f1b5d6a1
+User
+2025-12-08 18:24:32,491 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Running for 5yx18EGD (DEX=pumpswap, threshold=45%)
+2025-12-08 19:24:32.49
+f1b5d6a1
+User
+2025-12-08 18:24:32,491 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Analyzing top holders for 5yx18EGD... (threshold=45%, pumpfun_origin=True)
+2025-12-08 19:24:32.49
+f1b5d6a1
+User
+2025-12-08 18:24:32,491 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=428353874644044.0
+2025-12-08 19:24:34.80
+f1b5d6a1
+User
+2025-12-08 18:24:34,805 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 15 holder funding sources...

@@ -804,11 +804,38 @@ class HolderConcentrationAnalyzer:
             # Trace funding sources for ALL resolved holders (up to 15)
             funding_sources = {}  # wallet -> source wallet
             
-            logger.info(f"🔍 Cluster Detection: Tracing {len(holder_addresses)} holder funding sources...")
-            for wallet in holder_addresses:  # Trace all resolved holders, not just 10
-                source = await self._trace_token_source(token_address, wallet)
-                if source:
-                    funding_sources[wallet] = source
+            # 🔥 FIX Dec 8, 2025: Limit wallets and add timeout to prevent event loop blocking
+            # Previous bug: 15 wallets × 5 tx × 3s timeout = 225s potential blocking
+            max_wallets_to_trace = 8  # Reduced from 15
+            wallets_to_trace = holder_addresses[:max_wallets_to_trace]
+            logger.info(f"🔍 Cluster Detection: Tracing {len(wallets_to_trace)} holder funding sources (max {max_wallets_to_trace})...")
+            
+            # Use asyncio.to_thread to prevent blocking the event loop
+            async def trace_with_timeout(wallet):
+                try:
+                    return wallet, await asyncio.wait_for(
+                        asyncio.to_thread(self._trace_token_source_sync, token_address, wallet),
+                        timeout=5.0  # 5 second timeout per wallet
+                    )
+                except asyncio.TimeoutError:
+                    logger.debug(f"⏱️ Timeout tracing funding for {wallet[:8]}...")
+                    return wallet, None
+                except Exception as e:
+                    logger.debug(f"Error tracing {wallet[:8]}: {e}")
+                    return wallet, None
+            
+            # Run all traces concurrently (much faster than sequential)
+            try:
+                results = await asyncio.wait_for(
+                    asyncio.gather(*[trace_with_timeout(w) for w in wallets_to_trace]),
+                    timeout=30.0  # 30 second total timeout for all traces
+                )
+                for wallet, source in results:
+                    if source:
+                        funding_sources[wallet] = source
+            except asyncio.TimeoutError:
+                logger.warning(f"⏱️ Cluster detection global timeout - proceeding with partial data")
+                # Continue with whatever we have so far
             
             if not funding_sources:
                 logger.debug(f"🔍 Cluster Detection: Could not trace funding sources")
@@ -1060,9 +1087,95 @@ class HolderConcentrationAnalyzer:
             logger.debug(f"Error tracing token source for {wallet_address[:8]}: {e}")
             return None
     
+    def _trace_token_source_sync(self, token_address: str, wallet_address: str) -> Optional[str]:
+        """
+        🔥 SYNC VERSION (Dec 8, 2025) - For use with asyncio.to_thread()
+        
+        Trace where a wallet received their tokens from (1 hop back)
+        Uses Helius getSignaturesForAddress + getTransaction to find
+        the source of the token transfer.
+        
+        Returns: Source wallet address, or None if can't trace
+        """
+        try:
+            # Get recent signatures for this wallet
+            payload = {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "getSignaturesForAddress",
+                "params": [
+                    wallet_address,
+                    {"limit": 5}  # Reduced from 10 for speed
+                ]
+            }
+            
+            response = requests.post(self.rpc_url, json=payload, timeout=3)
+            
+            if response.status_code != 200:
+                return None
+            
+            data = response.json()
+            signatures = data.get('result', [])
+            
+            if not signatures:
+                return None
+            
+            # Check each transaction to find token transfers for our specific token
+            for sig_info in signatures[:3]:  # Reduced from 5 for speed
+                signature = sig_info.get('signature', '')
+                if not signature:
+                    continue
+                
+                # Get transaction details
+                tx_payload = {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "getTransaction",
+                    "params": [
+                        signature,
+                        {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}
+                    ]
+                }
+                
+                tx_response = requests.post(self.rpc_url, json=tx_payload, timeout=3)
+                
+                if tx_response.status_code != 200:
+                    continue
+                
+                tx_data = tx_response.json()
+                tx_result = tx_data.get('result', {})
+                
+                if not tx_result:
+                    continue
+                
+                # Parse transaction to find token transfers
+                meta = tx_result.get('meta', {})
+                pre_token_balances = meta.get('preTokenBalances', [])
+                post_token_balances = meta.get('postTokenBalances', [])
+                
+                # Look for this token in the transaction
+                for post_bal in post_token_balances:
+                    if post_bal.get('mint') == token_address:
+                        owner = post_bal.get('owner', '')
+                        if owner == wallet_address:
+                            # Found a transaction involving this wallet and our token
+                            # Now find who sent it (pre-balance owner with decreasing balance)
+                            for pre_bal in pre_token_balances:
+                                if pre_bal.get('mint') == token_address:
+                                    sender = pre_bal.get('owner', '')
+                                    if sender and sender != wallet_address:
+                                        return sender
+            
+            return None
+            
+        except Exception as e:
+            logger.debug(f"Error tracing token source (sync) for {wallet_address[:8]}: {e}")
+            return None
+    
     async def _check_cluster_has_sold(self, token_address: str, cluster_wallets: List[str]) -> bool:
         """
         🔥 SELL-AWARE CLUSTERING (Dec 7, 2025 - Expert Optimization)
+        🔥 ASYNC FIX (Dec 8, 2025) - Run checks concurrently with timeout
         
         Check if any wallet in the cluster has SOLD tokens (transfer out or DEX swap).
         
@@ -1074,13 +1187,36 @@ class HolderConcentrationAnalyzer:
             True if at least one wallet in cluster has sold, False otherwise
         """
         try:
-            for wallet in cluster_wallets[:5]:  # Check up to 5 wallets in cluster
-                has_sold = await self._check_wallet_has_sold(token_address, wallet)
-                if has_sold:
-                    logger.warning(f"🔍 Sell Check: Wallet {wallet[:8]}... has SOLD tokens")
-                    return True
+            wallets_to_check = cluster_wallets[:5]  # Check up to 5 wallets in cluster
             
-            logger.info(f"🔍 Sell Check: No sells detected in cluster (checked {min(5, len(cluster_wallets))} wallets)")
+            # 🔥 FIX Dec 8, 2025: Run all checks concurrently with timeout
+            async def check_with_timeout(wallet):
+                try:
+                    return await asyncio.wait_for(
+                        asyncio.to_thread(self._check_wallet_has_sold_sync, token_address, wallet),
+                        timeout=5.0
+                    )
+                except asyncio.TimeoutError:
+                    return False
+                except Exception:
+                    return False
+            
+            try:
+                results = await asyncio.wait_for(
+                    asyncio.gather(*[check_with_timeout(w) for w in wallets_to_check]),
+                    timeout=20.0  # 20 second total timeout
+                )
+                
+                for i, has_sold in enumerate(results):
+                    if has_sold:
+                        logger.warning(f"🔍 Sell Check: Wallet {wallets_to_check[i][:8]}... has SOLD tokens")
+                        return True
+                        
+            except asyncio.TimeoutError:
+                logger.warning(f"⏱️ Sell check global timeout - assuming no sells")
+                return False
+            
+            logger.info(f"🔍 Sell Check: No sells detected in cluster (checked {len(wallets_to_check)} wallets)")
             return False
             
         except Exception as e:
@@ -1170,6 +1306,91 @@ class HolderConcentrationAnalyzer:
             
         except Exception as e:
             logger.debug(f"Error checking wallet sells for {wallet_address[:8]}: {e}")
+            return False
+    
+    def _check_wallet_has_sold_sync(self, token_address: str, wallet_address: str) -> bool:
+        """
+        🔥 SYNC VERSION (Dec 8, 2025) - For use with asyncio.to_thread()
+        
+        Check if a specific wallet has sold (transferred out) tokens.
+        Looks for transactions where this wallet's token balance DECREASED.
+        """
+        try:
+            # Get recent signatures for this wallet
+            payload = {
+                "jsonrpc": "2.0",
+                "id": 1,
+                "method": "getSignaturesForAddress",
+                "params": [
+                    wallet_address,
+                    {"limit": 5}  # Reduced from 10 for speed
+                ]
+            }
+            
+            response = requests.post(self.rpc_url, json=payload, timeout=3)
+            
+            if response.status_code != 200:
+                return False
+            
+            data = response.json()
+            signatures = data.get('result', [])
+            
+            if not signatures:
+                return False
+            
+            # Check transactions for outgoing token transfers
+            for sig_info in signatures[:3]:  # Reduced from 5 for speed
+                signature = sig_info.get('signature', '')
+                if not signature:
+                    continue
+                
+                tx_payload = {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "getTransaction",
+                    "params": [
+                        signature,
+                        {"encoding": "jsonParsed", "maxSupportedTransactionVersion": 0}
+                    ]
+                }
+                
+                tx_response = requests.post(self.rpc_url, json=tx_payload, timeout=3)
+                
+                if tx_response.status_code != 200:
+                    continue
+                
+                tx_data = tx_response.json()
+                tx_result = tx_data.get('result', {})
+                
+                if not tx_result:
+                    continue
+                
+                # Check token balance changes
+                meta = tx_result.get('meta', {})
+                pre_token_balances = meta.get('preTokenBalances', [])
+                post_token_balances = meta.get('postTokenBalances', [])
+                
+                # Find this wallet's token balance changes
+                for pre_bal in pre_token_balances:
+                    if pre_bal.get('mint') == token_address and pre_bal.get('owner') == wallet_address:
+                        pre_amount = float(pre_bal.get('uiTokenAmount', {}).get('uiAmount', 0) or 0)
+                        
+                        # Find corresponding post balance
+                        post_amount = 0
+                        for post_bal in post_token_balances:
+                            if post_bal.get('mint') == token_address and post_bal.get('owner') == wallet_address:
+                                post_amount = float(post_bal.get('uiTokenAmount', {}).get('uiAmount', 0) or 0)
+                                break
+                        
+                        # If balance DECREASED, this wallet SOLD (or transferred out)
+                        if pre_amount > post_amount and pre_amount - post_amount > 0.01:
+                            logger.debug(f"Wallet {wallet_address[:8]}... sold: {pre_amount:.2f} → {post_amount:.2f}")
+                            return True
+            
+            return False
+            
+        except Exception as e:
+            logger.debug(f"Error checking wallet sells (sync) for {wallet_address[:8]}: {e}")
             return False
 
 
