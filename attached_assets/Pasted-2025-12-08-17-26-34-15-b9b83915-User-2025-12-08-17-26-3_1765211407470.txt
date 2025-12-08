@@ -1,0 +1,124 @@
+2025-12-08 17:26:34.15
+b9b83915
+User
+}
+2025-12-08 17:26:34.15
+b9b83915
+User
+2025-12-08 16:26:34,150 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info', 'boosts']
+2025-12-08 17:26:34.15
+b9b83915
+User
+"usd": 39653.76,
+2025-12-08 17:26:34.15
+b9b83915
+User
+2025-12-08 16:26:34,150 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 5v2DtFAe...
+2025-12-08 17:26:34.15
+b9b83915
+User
+2025-12-08 16:26:34,150 - dexscreener_data_verifier - INFO - Labels: []
+2025-12-08 17:26:34.15
+b9b83915
+User
+"quote": 145.5998
+2025-12-08 17:26:34.15
+b9b83915
+User
+2025-12-08 16:26:34,150 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-12-08 17:26:34.15
+b9b83915
+User
+2025-12-08 16:26:34,150 - dexscreener_data_verifier - INFO - Boosts: {'active': 30}
+2025-12-08 17:26:34.15
+b9b83915
+User
+"header": "https://cdn.dexscreener.com/cms/images/9dd61296bc21e0a544eb382b52adf1713f2c92f4e0ba2d4ee794c679bd42ac52?width=1500&height=500&quality=90",
+2025-12-08 17:26:34.15
+b9b83915
+User
+}
+2025-12-08 17:26:34.15
+b9b83915
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/5v2DtFAeNaY2zzYtY6AhPaSZHTKmKpbsUSnyyFdGpump?timestamp=1765211100000",
+2025-12-08 17:26:34.15
+b9b83915
+User
+"socials": [
+2025-12-08 17:26:34.15
+b9b83915
+User
+]
+2025-12-08 17:26:34.15
+b9b83915
+User
+"type": "twitter"
+2025-12-08 17:26:34.15
+b9b83915
+User
+"websites": [],
+2025-12-08 17:26:34.15
+b9b83915
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/71618976208223ee0fad4db08ec8eeb21f9ed2d91c3384879280ac0b83982861?width=800&height=800&quality=90",
+2025-12-08 17:26:34.15
+b9b83915
+User
+2025-12-08 16:26:34,151 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $39,580 → $39,654 for Jeff The Pig (using accurate on-chain data (was $39,580))
+2025-12-08 17:26:34.15
+b9b83915
+User
+2025-12-08 16:26:34,151 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Jeff The Pig (missing data)
+2025-12-08 17:26:34.15
+b9b83915
+User
+2025-12-08 16:26:34,151 - dexscreener_data_verifier - INFO - Info: {
+2025-12-08 17:26:34.15
+b9b83915
+User
+}
+2025-12-08 17:26:34.15
+b9b83915
+User
+{
+2025-12-08 17:26:34.15
+b9b83915
+User
+2025-12-08 16:26:34,151 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Jeff The Pig: MC=$146,729, Liquidity=$39,654 (Ratio: 3.7x)
+2025-12-08 17:26:34.15
+b9b83915
+User
+"url": "https://x.com/i/communities/1997757978313650667",
+2025-12-08 17:26:34.15
+b9b83915
+User
+2025-12-08 16:26:34,152 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $8,022 for Jeff The Pig (missing data)
+2025-12-08 17:26:34.15
+b9b83915
+User
+2025-12-08 16:26:34,151 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $1,054,265 for Jeff The Pig (missing data)
+2025-12-08 17:26:34.15
+b9b83915
+User
+2025-12-08 16:26:34,152 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Jeff The Pig (mature, 12.0h): Volume ratio 7.22x, threshold 45.0x, all checks passed
+2025-12-08 17:26:34.15
+b9b83915
+User
+2025-12-08 16:26:34,152 - __main__ - INFO - 🔍 Real-time market validation for Jeff The Pig
+2025-12-08 17:26:34.15
+b9b83915
+User
+2025-12-08 16:26:34,152 - dexscreener_data_verifier - INFO - ✅ Data corrected for Jeff The Pig using DexScreener
+2025-12-08 17:26:34.21
+b9b83915
+User
+2025-12-08 16:26:34,217 - __main__ - INFO - ✅ VOLUME STAGE PASSED: Jeff The Pig - Vol/MC: 7.2x, Liq/MC: 27.2%
+2025-12-08 17:26:34.21
+b9b83915
+User
+2025-12-08 16:26:34,217 - market_validator - INFO - ✅ Market validation PASSED for 5v2DtFAeNaY2zzYtY6AhPaSZHTKmKpbsUSnyyFdGpump
+2025-12-08 17:26:37.74
+b9b83915
+User
+2025-12-08 16:26:37,749 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 15 holder funding sources...

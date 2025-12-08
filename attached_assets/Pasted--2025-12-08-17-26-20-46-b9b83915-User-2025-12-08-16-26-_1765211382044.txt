@@ -1,0 +1,97 @@
+
+2025-12-08 17:26:20.46
+b9b83915
+User
+2025-12-08 16:26:20,461 - unified_sender - INFO - 📊 [AI LEARNING] Saving conviction breakdown: ['original_analysis', 'ml_prediction', 'ml_adjustment', 'adaptive_weights', 'base_conviction', 'enhanced_conviction']
+2025-12-08 17:26:20.46
+b9b83915
+User
+2025-12-08 16:26:20,460 - unified_sender - INFO - 💾 [DATABASE WRITE DATA] Address: G5PEWvPr2FguheuY9YsHbPLGpehf2ccEfkgoDEmFpump, MC: $147,627, Monitoring: False
+2025-12-08 17:26:20.46
+b9b83915
+User
+2025-12-08 16:26:20,461 - unified_sender - INFO - 📊 [AI LEARNING] Saving similarity breakdown: ['market', 'technical', 'social', 'lifecycle', 'security', 'matched_category_counts', 'num_similar_tokens']
+2025-12-08 17:26:20.68
+b9b83915
+User
+2025-12-08 16:26:20,686 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern value type:
+2025-12-08 17:26:20.68
+b9b83915
+User
+2025-12-08 16:26:20,686 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis key: True
+2025-12-08 17:26:20.68
+b9b83915
+User
+2025-12-08 16:26:20,686 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-12-08 17:26:20.68
+b9b83915
+User
+2025-12-08 16:26:20,685 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 703
+2025-12-08 17:26:20.68
+b9b83915
+User
+2025-12-08 16:26:20,686 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points']
+2025-12-08 17:26:20.68
+b9b83915
+User
+2025-12-08 16:26:20,686 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True
+2025-12-08 17:26:20.88
+b9b83915
+User
+2025-12-08 16:26:20,880 - super_ai - INFO - ✅ Saved entry pattern to database: pullback (neutral, signal_id=703)
+2025-12-08 17:26:20.88
+b9b83915
+User
+2025-12-08 16:26:20,880 - unified_sender - INFO - 💾 [DATABASE] Chart patterns saved for signal ID 703
+2025-12-08 17:26:21.15
+b9b83915
+User
+2025-12-08 16:26:21,156 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] 589 (LEARNING) - Record ID: 703
+2025-12-08 17:26:21.80
+b9b83915
+User
+2025-12-08 16:26:21,801 - __main__ - INFO - ✅ [PERSISTENCE] Entry chart pattern saved to database for 589
+2025-12-08 17:26:23.35
+b9b83915
+User
+success = await self._send_telegram_message(message, conviction=conviction_score)
+2025-12-08 17:26:23.35
+b9b83915
+User
+telegram_success = await signal_bus.send_buy_signal(
+2025-12-08 17:26:23.35
+b9b83915
+User
+response = requests.post(url, data=data, timeout=30)
+2025-12-08 17:26:23.35
+b9b83915
+User
+2025-12-08 16:26:23,358 - telegram_interceptor - INFO - File "/home/runner/workspace/start_bot.py", line 1477, in
+2025-12-08 17:26:23.35
+b9b83915
+User
+2025-12-08 16:26:23,358 - telegram_interceptor - INFO - File "/home/runner/workspace/start_bot.py", line 1178, in main
+2025-12-08 17:26:23.35
+b9b83915
+User
+2025-12-08 16:26:23,358 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 1582, in send_buy_signal
+2025-12-08 17:26:23.35
+b9b83915
+User
+asyncio.run(main())
+2025-12-08 17:26:24.10
+b9b83915
+User
+2025-12-08 16:26:24,102 - unified_sender - INFO - ✅ [UnifiedSender] BULLETPROOF tracking: buy for 589 marked across all processes
+2025-12-08 17:26:24.11
+b9b83915
+User
+2025-12-08 16:26:24,112 - offline_resistant_tracker - INFO - 🔄 Background sync thread started
+2025-12-08 17:26:24.11
+b9b83915
+User
+2025-12-08 16:26:24,116 - offline_resistant_tracker - INFO - ✅ Persistent log tracking successful for 589_1765211184
+2025-12-08 17:26:24.12
+b9b83915
+User
+2025-12-08 16:26:24,120 - offline_resistant_tracker - INFO - ✅ Atomic temp file tracking successful for 589_1765211184

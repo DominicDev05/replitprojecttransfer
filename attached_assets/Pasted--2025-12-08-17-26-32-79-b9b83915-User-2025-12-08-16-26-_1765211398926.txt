@@ -1,0 +1,89 @@
+
+2025-12-08 17:26:32.79
+b9b83915
+User
+2025-12-08 16:26:32,792 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: 589, Type: LEARNING, Session: 1c9c4a39...
+2025-12-08 17:26:32.79
+b9b83915
+User
+2025-12-08 16:26:32,793 - unified_sender - INFO - 📊 [AI LEARNING] Saving conviction breakdown: ['original_analysis', 'ml_prediction', 'ml_adjustment', 'adaptive_weights', 'base_conviction', 'enhanced_conviction']
+2025-12-08 17:26:32.79
+b9b83915
+User
+2025-12-08 16:26:32,792 - __main__ - INFO - 💾 [DATABASE] Signal type: LEARNING, Session: 1c9c4a39-ffa...
+2025-12-08 17:26:32.79
+b9b83915
+User
+2025-12-08 16:26:32,793 - unified_sender - INFO - 📊 [AI LEARNING] Saving similarity breakdown: ['market', 'technical', 'social', 'lifecycle', 'security', 'matched_category_counts', 'num_similar_tokens']
+2025-12-08 17:26:32.79
+b9b83915
+User
+2025-12-08 16:26:32,792 - __main__ - INFO - 💾 [DATABASE] Entry price: $0.00012460, MC: $147,627
+2025-12-08 17:26:32.97
+b9b83915
+User
+2025-12-08 16:26:32,975 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 704
+2025-12-08 17:26:32.97
+b9b83915
+User
+2025-12-08 16:26:32,975 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-12-08 17:26:32.97
+b9b83915
+User
+2025-12-08 16:26:32,975 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True
+2025-12-08 17:26:32.97
+b9b83915
+User
+2025-12-08 16:26:32,975 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis key: True
+2025-12-08 17:26:32.97
+b9b83915
+User
+2025-12-08 16:26:32,975 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern value type:
+2025-12-08 17:26:32.97
+b9b83915
+User
+2025-12-08 16:26:32,975 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points']
+2025-12-08 17:26:33.03
+b9b83915
+User
+2025-12-08 16:26:33,038 - super_ai - INFO - ⏭️ Skipping duplicate entry_chart_patterns for G5PEWvPr2Fgu... (already saved 132)
+2025-12-08 17:26:33.03
+b9b83915
+User
+2025-12-08 16:26:33,039 - unified_sender - INFO - 💾 [DATABASE] Chart patterns saved for signal ID 704
+2025-12-08 17:26:33.28
+b9b83915
+User
+2025-12-08 16:26:33,286 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] 589 (LEARNING) - Record ID: 704
+2025-12-08 17:26:33.58
+b9b83915
+User
+2025-12-08 16:26:33,583 - __main__ - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-12-08 17:26:33.58
+b9b83915
+User
+2025-12-08 16:26:33,583 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
+2025-12-08 17:26:33.58
+b9b83915
+User
+2025-12-08 16:26:33,584 - __main__ - INFO - 🔄 RETRY: Processing retry candidate: Jeff The Pig
+2025-12-08 17:26:33.58
+b9b83915
+User
+2025-12-08 16:26:33,583 - __main__ - INFO - 🎯 [DATABASE] ATOMIC SUCCESS: Both tables updated, monitoring active, AI learning enabled
+2025-12-08 17:26:33.58
+b9b83915
+User
+2025-12-08 16:26:33,584 - __main__ - INFO - ✅ Processed token: 589
+2025-12-08 17:26:33.58
+b9b83915
+User
+2025-12-08 16:26:33,584 - __main__ - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Jeff The Pig - retry system candidate
+2025-12-08 17:26:33.58
+b9b83915
+User
+2025-12-08 16:26:33,585 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Jeff The Pig - allowing processing
+2025-12-08 17:26:33.58
+b9b83915
+User
+2025-12-08 16:26:33,587 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Jeff The Pig passed all deduplication layers

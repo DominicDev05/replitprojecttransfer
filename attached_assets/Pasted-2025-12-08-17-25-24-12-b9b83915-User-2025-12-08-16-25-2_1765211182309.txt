@@ -1,0 +1,104 @@
+2025-12-08 17:25:24.12
+b9b83915
+User
+2025-12-08 16:25:24,128 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Froge - allowing processing
+2025-12-08 17:25:24.13
+b9b83915
+User
+2025-12-08 16:25:24,131 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Froge passed all deduplication layers
+2025-12-08 17:25:24.13
+b9b83915
+User
+2025-12-08 16:25:24,132 - __main__ - INFO - 💾 Saved Froge (AMCHpR1F...) to memory to prevent reprocessing
+2025-12-08 17:25:24.13
+b9b83915
+User
+2025-12-08 16:25:24,132 - __main__ - INFO - 🔍 Verifying data with DexScreener for Froge
+2025-12-08 17:25:24.32
+b9b83915
+User
+"websites": [
+2025-12-08 17:25:24.32
+b9b83915
+User
+"header": "https://cdn.dexscreener.com/cms/images/4551a6f0386f988256eaaa557e19c09d97de4ab7d50e0115dc924402a0e470a1?width=1500&height=500&quality=90",
+2025-12-08 17:25:24.32
+b9b83915
+User
+"usd": 52757.95,
+2025-12-08 17:25:24.32
+b9b83915
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/AMCHpR1F5gKt6msk9j9aDBjKUSmgyAxhymbZhjkypump?timestamp=1765211100000",
+2025-12-08 17:25:24.32
+b9b83915
+User
+}
+2025-12-08 17:25:24.32
+b9b83915
+User
+"url": "https://x.com/FrogeWorldOrder",
+2025-12-08 17:25:24.32
+b9b83915
+User
+"socials": [
+2025-12-08 17:25:24.32
+b9b83915
+User
+2025-12-08 16:25:24,323 - dexscreener_data_verifier - INFO - Labels: []
+2025-12-08 17:25:24.32
+b9b83915
+User
+],
+2025-12-08 17:25:24.32
+b9b83915
+User
+2025-12-08 16:25:24,322 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info', 'boosts']
+2025-12-08 17:25:24.32
+b9b83915
+User
+"type": "twitter"
+2025-12-08 17:25:24.32
+b9b83915
+User
+2025-12-08 16:25:24,323 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-12-08 17:25:24.32
+b9b83915
+User
+]
+2025-12-08 17:25:24.32
+b9b83915
+User
+"base": 97905188,
+2025-12-08 17:25:24.32
+b9b83915
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/5452be7d8080ce9a673737194aa84553a6247363d47183260504284e8fc5bdb5?width=800&height=800&quality=90",
+2025-12-08 17:25:24.32
+b9b83915
+User
+2025-12-08 16:25:24,323 - dexscreener_data_verifier - INFO - Boosts: {'active': 90}
+2025-12-08 17:25:24.32
+b9b83915
+User
+{
+2025-12-08 17:25:24.32
+b9b83915
+User
+2025-12-08 16:25:24,322 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for AMCHpR1F...
+2025-12-08 17:25:24.32
+b9b83915
+User
+"quote": 194.3326
+2025-12-08 17:25:24.32
+b9b83915
+User
+}
+2025-12-08 17:25:24.32
+b9b83915
+User
+}
+2025-12-08 17:25:24.32
+b9b83915
+User
+"url": "https://knowyourmeme.com/memes/froge-worry-frog",

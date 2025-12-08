@@ -1,0 +1,96 @@
+2025-12-08 17:27:11.88
+b9b83915
+User
+"websites": [],
+2025-12-08 17:27:11.88
+b9b83915
+User
+2025-12-08 16:27:11,880 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-12-08 17:27:11.88
+b9b83915
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/G5PEWvPr2FguheuY9YsHbPLGpehf2ccEfkgoDEmFpump?timestamp=1765211100000",
+2025-12-08 17:27:11.88
+b9b83915
+User
+2025-12-08 16:27:11,880 - dexscreener_data_verifier - INFO - Info: {
+2025-12-08 17:27:11.88
+b9b83915
+User
+2025-12-08 16:27:11,880 - dexscreener_data_verifier - INFO - Boosts: {}
+2025-12-08 17:27:11.88
+b9b83915
+User
+2025-12-08 16:27:11,880 - dexscreener_data_verifier - INFO - Labels: []
+2025-12-08 17:27:11.88
+b9b83915
+User
+"quote": 125.007793
+2025-12-08 17:27:11.88
+b9b83915
+User
+"type": "twitter"
+2025-12-08 17:27:11.88
+b9b83915
+User
+]
+2025-12-08 17:27:11.88
+b9b83915
+User
+2025-12-08 16:27:11,880 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for 589: MC=$116,451, Liquidity=$33,792 (Ratio: 3.4x)
+2025-12-08 17:27:11.88
+b9b83915
+User
+2025-12-08 16:27:11,880 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-12-08 17:27:11.88
+b9b83915
+User
+2025-12-08 16:27:11,881 - chart_analyzer - INFO - 🔍 Starting chart analysis for G5PEWvPr2FguheuY9YsHbPLGpehf2ccEfkgoDEmFpump
+2025-12-08 17:27:11.88
+b9b83915
+User
+2025-12-08 16:27:11,881 - token_monitoring_manager - INFO - 💰 589: -21.1% ROI ($0.00011640) | MC: $116,451
+2025-12-08 17:27:12.38
+b9b83915
+User
+2025-12-08 16:27:12,383 - chart_analyzer - INFO - Retrieved price history for G5PEWvPr2FguheuY9YsHbPLGpehf2ccEfkgoDEmFpump: 4 data points
+2025-12-08 17:27:12.38
+b9b83915
+User
+2025-12-08 16:27:12,385 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-12-08 17:27:12.38
+b9b83915
+User
+2025-12-08 16:27:12,385 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00007551 (weak), Resistance=$0.00008017 (weak)
+2025-12-08 17:27:12.38
+b9b83915
+User
+2025-12-08 16:27:12,385 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-12-08 17:27:12.38
+b9b83915
+User
+2025-12-08 16:27:12,385 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-08 17:27:12.38
+b9b83915
+User
+2025-12-08 16:27:12,385 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=at_resistance
+2025-12-08 17:27:12.38
+b9b83915
+User
+2025-12-08 16:27:12,385 - chart_analyzer - INFO - Distance to resistance: -31.1% (at_resistance)
+2025-12-08 17:27:12.38
+b9b83915
+User
+2025-12-08 16:27:12,385 - chart_analyzer - INFO - Distance to support: 35.1% (far_from_support)
+2025-12-08 17:27:12.38
+b9b83915
+User
+2025-12-08 16:27:12,384 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000004, peak_distance=-45.2%, h1_change=71.3%, entry_signal=GOOD_MOMENTUM
+2025-12-08 17:27:27.91
+b9b83915
+User
+"base": 144064934,
+2025-12-08 17:27:27.91
+b9b83915
+User
+{

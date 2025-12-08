@@ -1,0 +1,105 @@
+
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,740 - social_verification - INFO - ⭐ Influencer Score: 42.1/100 (0 verified, 8 high-follower)
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,739 - social_verification - INFO - 🔥 Avg Engagement: 514.4 → Engagement Score: 40/100
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,740 - social_verification - INFO - 🎯 Trending Status: NORMAL
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,740 - social_verification - INFO - 🧮 Base Score: 54.0
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,740 - social_verification - INFO - ⚡ Quality Multiplier: 1.0
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,740 - social_verification - INFO - 💭 Sentiment: 70.0/100
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,740 - social_verification - INFO - 🎯 Final Score: 54.0/100
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,741 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for 589 (TweetScout: 54.0 ≥ Required: 15, Need: 1/3)
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,742 - social_verification - INFO - Avg Engagement ≥120: 514.4 ✅
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,742 - social_verification - INFO - 🔍 QUALITY-BASED VERIFICATION CRITERIA:
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,742 - social_verification - INFO - Users ≥1: 18 ✅
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,742 - social_verification - INFO - Tweets ≥3: 19 ✅
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,742 - social_verification - INFO - Social status: strong → Token proceeds to AI analysis
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,742 - __main__ - INFO - ✅ Social data AVAILABLE for 589: strong (+15% boost)
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,742 - social_verification - INFO - ✅ [SOCIAL_BONUS] 589: Score=85/100, Boost=+15%, Tweets=19, Users=18
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,741 - social_verification - INFO - 📊 METRIC ANALYSIS for 589 (🚀 Fresh Launch (≤$150K, <6h)):
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,742 - social_verification - INFO - Metrics Passed: 3/3 (need 1/3)
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,742 - social_verification - INFO - Users ≥2: 18 ✅
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,741 - social_verification - INFO - Tweets ≥1: 19 ✅
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,742 - social_verification - INFO - Required Score: 15/100 (🚀 Fresh Launch (≤$150K, <6h))
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,742 - social_verification - INFO - Avg Engagement ≥30: 514.4 ✅
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,742 - social_verification - INFO - Verified Boost: 0
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,742 - social_verification - INFO - TweetScout Score: 54.0/100
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,743 - __main__ - INFO - 🧠 Analyzing historical patterns for 589
+2025-12-08 17:25:59.54
+b9b83915
+User
+2025-12-08 16:25:59,548 - historical_memory - INFO - ✅ Historical database initialized
+2025-12-08 17:25:59.54
+b9b83915
+User
+2025-12-08 16:25:59,548 - historical_memory - INFO - 🧠 Historical Memory System initialized

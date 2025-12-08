@@ -1,0 +1,97 @@
+
+2025-12-08 17:26:50.76
+b9b83915
+User
+2025-12-08 16:26:50,767 - pumpfun_security_gate - WARNING - ⚠️ Suspicious cluster: 3 wallets from 6WVShqUK... hold 14.0% (below 45% threshold)
+2025-12-08 17:26:50.76
+b9b83915
+User
+2025-12-08 16:26:50,767 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 3 wallets from source 6WVShqUK... holding 14.0% (threshold=45%)
+2025-12-08 17:26:50.76
+b9b83915
+User
+2025-12-08 16:26:50,768 - pumpfun_security_gate - INFO - ✅ NON-PUMPFUN PASS (PARTIAL): 5v2DtFAe - UNKNOWN APIs allowed (critical checks passed)
+2025-12-08 17:26:50.76
+b9b83915
+User
+2025-12-08 16:26:50,768 - pumpfun_security_gate - INFO - ✅ Passed checks: on_chain, holders
+2025-12-08 17:26:50.76
+b9b83915
+User
+2025-12-08 16:26:50,768 - pumpfun_security_gate - INFO - 📊 Unknown APIs: goplus (non-blocking since critical checks passed)
+2025-12-08 17:26:50.76
+b9b83915
+User
+2025-12-08 16:26:50,767 - pumpfun_security_gate - INFO - ✅ Cluster check passed: 5v2DtFAe (DEX=pumpswap)
+2025-12-08 17:26:50.76
+b9b83915
+User
+2025-12-08 16:26:50,768 - pumpfun_security_gate - INFO - 📍 DEX: pumpswap
+2025-12-08 17:26:50.76
+b9b83915
+User
+2025-12-08 16:26:50,767 - pumpfun_security_gate - INFO - ✅ Cluster Detection: 5v2DtFAe PASSED (no dangerous clusters found)
+2025-12-08 17:26:50.76
+b9b83915
+User
+2025-12-08 16:26:50,768 - rugcheck_adapter - INFO - 🔍 RugCheck API: Checking 5v2DtFAe...
+2025-12-08 17:26:51.19
+b9b83915
+User
+2025-12-08 16:26:51,197 - pumpfun_security_gate - INFO - ✅ RUGCHECK LP VERIFIED: 5v2DtFAe - RugCheck: LP burned 100.0%
+2025-12-08 17:26:51.19
+b9b83915
+User
+2025-12-08 16:26:51,197 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: 5v2DtFAe PASSED all checks in 16.51s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2025-12-08 17:26:51.19
+b9b83915
+User
+2025-12-08 16:26:51,197 - rugcheck_adapter - INFO - ✅ RugCheck: 5v2DtFAe - LP: LP burned 100.0%, Risk: Unknown
+2025-12-08 17:26:51.68
+b9b83915
+User
+2025-12-08 16:26:51,685 - __main__ - INFO - ✅ Security verification PASSED for Jeff The Pig (Risk score: 0/10, penalty: 0%)
+2025-12-08 17:26:53.56
+b9b83915
+User
+File "/home/runner/workspace/ai_decision_database_queries.py", line 164, in query_recent_ai_decisions
+2025-12-08 17:26:53.56
+b9b83915
+User
+Traceback (most recent call last):
+2025-12-08 17:26:53.56
+b9b83915
+User
+return _execute_query(db, AIExitDecisions, limit, action_type)
+2025-12-08 17:26:53.56
+b9b83915
+User
+^^^^^^^^^^^^^^^^^^^^^
+2025-12-08 17:26:53.56
+b9b83915
+User
+db_decisions = query.all()
+2025-12-08 17:26:53.56
+b9b83915
+User
+^^^^^^^^^^^^^
+2025-12-08 17:26:53.56
+b9b83915
+User
+[parameters: {'param_1': 200}]
+2025-12-08 17:26:53.56
+b9b83915
+User
+return meth(
+2025-12-08 17:26:53.56
+b9b83915
+User
+return self._iter().all() # type: ignore
+2025-12-08 17:26:53.56
+b9b83915
+User
+result: Union[ScalarResult[_T], Result[_T]] = self.session.execute(
+2025-12-08 17:26:53.56
+b9b83915
+User
+result: Result[Any] = compile_state_cls.orm_execute_statement(

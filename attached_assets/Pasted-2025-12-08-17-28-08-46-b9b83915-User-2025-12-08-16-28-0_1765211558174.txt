@@ -1,0 +1,116 @@
+2025-12-08 17:28:08.46
+b9b83915
+User
+2025-12-08 16:28:08,465 - token_monitoring_manager - INFO - 🎓 AI systems updated - next signal will use 589 outcome data
+2025-12-08 17:28:08.46
+b9b83915
+User
+2025-12-08 16:28:08,465 - exit_strategy_ai - INFO - 📊 Monitoring complete: 589 final ROI -38.1% (max 0.0%)
+2025-12-08 17:28:08.48
+b9b83915
+User
+2025-12-08 16:28:08,482 - exit_strategy_ai - INFO - 💾 Exit strategy learning data saved to JSON
+2025-12-08 17:28:08.79
+b9b83915
+User
+2025-12-08 16:28:08,799 - buy_signal_ai - INFO - 📚 AI LEARNING: 589 - 📉 Loss (Clear loss: -38.1%)
+2025-12-08 17:28:08.79
+b9b83915
+User
+2025-12-08 16:28:08,798 - exit_strategy_ai - INFO - ✅ Aggregated 2 exit patterns to database
+2025-12-08 17:28:08.79
+b9b83915
+User
+2025-12-08 16:28:08,799 - buy_signal_ai - INFO - 📊 Updated conviction 4: 0.0% success, -38.1% avg ROI, 0 10x hits
+2025-12-08 17:28:08.81
+b9b83915
+User
+2025-12-08 16:28:08,815 - buy_signal_ai - INFO - 💾 Buy learning data saved
+2025-12-08 17:28:08.81
+b9b83915
+User
+2025-12-08 16:28:08,815 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for 589 (SELL_SIGNAL)
+2025-12-08 17:28:08.83
+b9b83915
+User
+2025-12-08 16:28:08,833 - passive_learning - INFO - 💾 Passive learning state saved to JSON for 589
+2025-12-08 17:28:08.83
+b9b83915
+User
+2025-12-08 16:28:08,833 - passive_learning - INFO - 🎓 Started passive learning for 589
+2025-12-08 17:28:08.83
+b9b83915
+User
+2025-12-08 16:28:08,833 - passive_learning - INFO - Will track every 15min (adaptive) to learn if we exited too early/late
+2025-12-08 17:28:08.83
+b9b83915
+User
+2025-12-08 16:28:08,833 - passive_learning - INFO - Exit: $91,427 MC at -38.1% ROI
+2025-12-08 17:28:08.83
+b9b83915
+User
+2025-12-08 16:28:08,836 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring 589: SELL_SIGNAL
+2025-12-08 17:28:09.07
+b9b83915
+User
+2025-12-08 16:28:09,072 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -38.1% | TPs: 0
+2025-12-08 17:28:09.07
+b9b83915
+User
+2025-12-08 16:28:09,072 - chart_pattern_saver - INFO - ✅ [MONITORING_STOP] Stopped session 1c9c4a39...
+2025-12-08 17:28:09.13
+b9b83915
+User
+2025-12-08 16:28:09,137 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 1c9c4a39-ffa4-4566-90dc-5a488c04634b stopped in database
+2025-12-08 17:28:10.42
+b9b83915
+User
+2025-12-08 16:28:10,429 - passive_learning - INFO - 💾 [DATABASE] Passive learning state INSERTED for 589
+2025-12-08 17:30:11.77
+b9b83915
+User
+2025-12-08 16:30:11,770 - solana_tracker_discovery - WARNING - 🔍 FULL_TOKEN_JSON_START for Solana Breakpoint
+2025-12-08 17:30:11.77
+b9b83915
+User
+"lpBurn": 0,
+2025-12-08 17:30:11.77
+b9b83915
+User
+"lastUpdated": 1765211409313,
+2025-12-08 17:30:11.77
+b9b83915
+User
+"status": "default",
+2025-12-08 17:30:11.77
+b9b83915
+User
+"hasSocials": true,
+2025-12-08 17:30:11.77
+b9b83915
+User
+"volume": 544679.3965164474,
+2025-12-08 17:30:11.77
+b9b83915
+User
+"id": "JCSGr2VHWNBdLjab9gU6vvmz8Nnt9TdWmruWj686msqY_3WzQ9HyerMKoWZgkRNhJwfTHoaq8Zkx11JZXhmGkKaqy",
+2025-12-08 17:30:11.77
+b9b83915
+User
+"holders": 242,
+2025-12-08 17:30:11.77
+b9b83915
+User
+"dev": 0,
+2025-12-08 17:30:11.77
+b9b83915
+User
+"creator": "H8yr48sv4fo6Squby1FsR4L8VUnazCX9CbUm2PtVBAF9",
+2025-12-08 17:30:11.77
+b9b83915
+User
+"market": "meteora-dyn-v2",
+2025-12-08 17:30:17.48
+b9b83915
+User
+2025-12-08 16:30:17,486 - __main__ - INFO - 📊 METRICS: 8 discovered → 5 passed volume → 5 for processing

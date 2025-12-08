@@ -1,0 +1,88 @@
+2025-12-08 17:25:41.18
+b9b83915
+User
+2025-12-08 16:25:41,186 - __main__ - INFO - 🔍 Real-time market validation for 589
+2025-12-08 17:25:41.18
+b9b83915
+User
+2025-12-08 16:25:41,185 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] 589 (very_young, 0.1h): Volume ratio 1.08x, threshold 120.0x, all checks passed
+2025-12-08 17:25:41.23
+b9b83915
+User
+2025-12-08 16:25:41,237 - __main__ - INFO - ✅ VOLUME STAGE PASSED: 589 - Vol/MC: 1.1x, Liq/MC: 23.6%
+2025-12-08 17:25:41.23
+b9b83915
+User
+2025-12-08 16:25:41,237 - market_validator - INFO - 💰 Market Cap: $135,155.00
+2025-12-08 17:25:41.23
+b9b83915
+User
+2025-12-08 16:25:41,237 - __main__ - INFO - ✅ Market validation PASSED: $135,155
+2025-12-08 17:25:41.23
+b9b83915
+User
+2025-12-08 16:25:41,237 - __main__ - INFO - 📈 Analyzing chart trends for 589
+2025-12-08 17:25:41.23
+b9b83915
+User
+2025-12-08 16:25:41,237 - chart_analyzer - INFO - 🔍 Starting chart analysis for G5PEWvPr2FguheuY9YsHbPLGpehf2ccEfkgoDEmFpump
+2025-12-08 17:25:41.23
+b9b83915
+User
+2025-12-08 16:25:41,236 - market_validator - INFO - ✅ Market validation PASSED for G5PEWvPr2FguheuY9YsHbPLGpehf2ccEfkgoDEmFpump
+2025-12-08 17:25:41.72
+b9b83915
+User
+2025-12-08 16:25:41,720 - chart_analyzer - INFO - Retrieved price history for G5PEWvPr2FguheuY9YsHbPLGpehf2ccEfkgoDEmFpump: 4 data points
+2025-12-08 17:25:41.72
+b9b83915
+User
+2025-12-08 16:25:41,721 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000017, peak_distance=-4.9%, h1_change=83.3%, entry_signal=GOOD_MOMENTUM
+2025-12-08 17:25:41.72
+b9b83915
+User
+2025-12-08 16:25:41,721 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-12-08 17:25:41.72
+b9b83915
+User
+2025-12-08 16:25:41,721 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-12-08 17:25:41.72
+b9b83915
+User
+2025-12-08 16:25:41,722 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-08 17:25:41.72
+b9b83915
+User
+2025-12-08 16:25:41,722 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-08 17:25:41.72
+b9b83915
+User
+2025-12-08 16:25:41,721 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00009939 (weak), Resistance=$0.00011881 (weak)
+2025-12-08 17:25:41.72
+b9b83915
+User
+2025-12-08 16:25:41,722 - chart_analyzer - INFO - Distance to resistance: -4.6% (at_resistance)
+2025-12-08 17:25:41.72
+b9b83915
+User
+2025-12-08 16:25:41,722 - __main__ - INFO - 📊 CHART ANALYSIS: 589 - bullish trend (score: 3, stage: growth)
+2025-12-08 17:25:44.65
+b9b83915
+User
+2025-12-08 16:25:44,658 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 15 holder funding sources...
+2025-12-08 17:25:51.57
+b9b83915
+User
+2025-12-08 16:25:51,574 - pumpfun_security_gate - INFO - 📍 DEX: pumpswap
+2025-12-08 17:25:51.57
+b9b83915
+User
+2025-12-08 16:25:51,574 - pumpfun_security_gate - INFO - ✅ Cluster Detection: G5PEWvPr PASSED (no dangerous clusters found)
+2025-12-08 17:25:51.57
+b9b83915
+User
+2025-12-08 16:25:51,574 - pumpfun_security_gate - WARNING - ⚠️ Suspicious cluster: 12 wallets from 5mZot3mY... hold 41.6% (below 45% threshold)
+2025-12-08 17:25:51.57
+b9b83915
+User
+2025-12-08 16:25:51,573 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 12 wallets from source 5mZot3mY... holding 41.6% (threshold=45%)

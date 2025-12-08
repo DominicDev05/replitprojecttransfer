@@ -1,0 +1,97 @@
+
+2025-12-08 17:25:59.55
+b9b83915
+User
+2025-12-08 16:25:59,550 - historical_memory - INFO - 📊 Historical Analysis: 0.0% success, 53.7% confidence, 5 matches → avoid
+2025-12-08 17:25:59.55
+b9b83915
+User
+2025-12-08 16:25:59,550 - historical_memory - INFO - 🔍 Found 5 similar tokens (best match: 66.6%)
+2025-12-08 17:25:59.55
+b9b83915
+User
+2025-12-08 16:25:59,550 - __main__ - INFO - 🔍 Historical analysis: 0.0% success rate, 53.7% confidence → avoid
+2025-12-08 17:25:59.55
+b9b83915
+User
+2025-12-08 16:25:59,551 - super_ai - INFO - ✅ [SOCIAL BONUS APPLIED] +15% confidence from social score 85
+2025-12-08 17:25:59.55
+b9b83915
+User
+2025-12-08 16:25:59,551 - super_ai - INFO - 📊 [SOCIAL AS BONUS] Available=True, Boost=+15%
+2025-12-08 17:25:59.55
+b9b83915
+User
+2025-12-08 16:25:59,551 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: 589
+2025-12-08 17:25:59.64
+b9b83915
+User
+2025-12-08 16:25:59,640 - similarity_scorer - INFO - Signal routing: LEARNING
+2025-12-08 17:25:59.64
+b9b83915
+User
+2025-12-08 16:25:59,640 - similarity_scorer - INFO - Win rate: 0.0%
+2025-12-08 17:25:59.64
+b9b83915
+User
+2025-12-08 16:25:59,640 - similarity_scorer - INFO - #2: Spesh | Score: 53 | Categories: 3/5 | ROI: -37.0%
+2025-12-08 17:25:59.64
+b9b83915
+User
+2025-12-08 16:25:59,640 - similarity_scorer - INFO - #1: Mr Methane | Score: 53 | Categories: 3/5 | ROI: -28.1%
+2025-12-08 17:25:59.64
+b9b83915
+User
+2025-12-08 16:25:59,640 - similarity_scorer - INFO - Top similar matches:
+2025-12-08 17:25:59.64
+b9b83915
+User
+2025-12-08 16:25:59,641 - super_ai - INFO - Signal routing: LEARNING
+2025-12-08 17:25:59.64
+b9b83915
+User
+2025-12-08 16:25:59,641 - super_ai - INFO - 📊 TIGHT PATTERN MATCH: 51/130 truly similar tokens
+2025-12-08 17:25:59.64
+b9b83915
+User
+2025-12-08 16:25:59,641 - super_ai - INFO - Reason: Low win rate (0.0%) - collecting more data
+2025-12-08 17:26:00.12
+b9b83915
+User
+2025-12-08 16:26:00,127 - super_ai - INFO - 📊 Chart Pattern Analysis: neutral (confidence: 0.50, patterns: 1)
+2025-12-08 17:26:00.12
+b9b83915
+User
+connections: ['deque([(, 800.245940865)])']
+2025-12-08 17:26:00.12
+b9b83915
+User
+2025-12-08 16:26:00,127 - asyncio - ERROR - Unclosed connector
+2025-12-08 17:26:00.12
+b9b83915
+User
+connector:
+2025-12-08 17:26:20.32
+b9b83915
+User
+2025-12-08 16:26:20,320 - ml_risk_manager - INFO - ML models loaded successfully
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,456 - decision_maker - INFO - Factor 2: Unique Users 18 ≥ 12 (✅ +2 points)
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,456 - decision_maker - INFO - 🧪 Starting V2 conviction scoring for 589
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,456 - decision_maker - INFO - Factor 5: Volume Spike $63,809.00 ≥ 2x avg (✅ +2 points)
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,456 - decision_maker - INFO - Factor 1: Tweet Count 19 < 20 (❌ 0 points)
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,456 - meta_matcher - INFO - Meta Trend Matcher initialized with trending keywords

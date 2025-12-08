@@ -1,0 +1,93 @@
+
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,456 - decision_maker - INFO - Factor 3: Avg Engagement 0.00 < 400 (❌ 0 points)
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,456 - decision_maker - INFO - Factor 4: Engagement Ratio 0.000 < 0.10 (❌ 0 points)
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,456 - decision_maker - INFO - Factor 6: Chart Momentum 0.0000 ≤ 0 (❌ 0 points)
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,457 - adaptive_conviction_system - INFO - Enhanced conviction: 4 → 4 (ML adjustment: +0)
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,457 - decision_maker - INFO - 🎯 Final V2 conviction score for 589: 4/12 points
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,457 - decision_maker - INFO - Factor 7: Narrative Match False (❌ 0 points)
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,457 - super_ai - INFO - 🎯 [CONVICTION] 589 scored 4/15 points
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,458 - super_ai - INFO - ⬇️ [PATTERN GATE DOWNGRADE] 589: Low win rate (0.0%) - collecting more data → Forced LEARNING despite 40.0% confidence
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,458 - super_ai - INFO - 🎯 [SUPER AI DECISION] 589 → LEARNING (40.0%)
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,458 - super_ai - INFO - 📋 [DECISION DETAILS] Category: PATTERN_LEARNING, Pattern Matches: 51, Historical Win Rate: 0.0%
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,458 - super_ai - INFO - 📚 [THRESHOLD CHECK] Confidence 40.0% (50%-49%) → LEARNING Signal for Data Collection
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,458 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), +0% (low pattern win rate 0% - collecting more data), -10% (minor security concerns), -15% (age risk)
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,457 - super_ai - INFO - 📊 [ONBOARDING MODE] Using relaxed thresholds: 50% confidence, 5 conviction
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,458 - __main__ - INFO - 🤖 SUPER AI DECISION: 589 → LEARNING (40.0%)
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,459 - __main__ - INFO - Reasoning: AI confidence 40.0% and conviction 4/15 meet thresholds, but pattern matching gate not met: Low win rate (0.0%) - collecting more data. Collecting out...
+2025-12-08 17:26:20.45
+b9b83915
+User
+2025-12-08 16:26:20,459 - __main__ - INFO - Category: PATTERN_LEARNING
+2025-12-08 17:26:20.46
+b9b83915
+User
+2025-12-08 16:26:20,460 - __main__ - INFO - 💾 [PERSISTENCE] Chart data available: True
+2025-12-08 17:26:20.46
+b9b83915
+User
+2025-12-08 16:26:20,459 - __main__ - INFO - 📊 AI learning fields added: conviction=4, lifecycle=None
+2025-12-08 17:26:20.46
+b9b83915
+User
+2025-12-08 16:26:20,460 - __main__ - INFO - 📊 [FIX] Got scaled momentum_score from chart_analysis: 50.025420741023396
+2025-12-08 17:26:20.46
+b9b83915
+User
+2025-12-08 16:26:20,460 - __main__ - INFO - 💾 [PERSISTENCE] Attempting to save chart patterns for 589...
+2025-12-08 17:26:20.46
+b9b83915
+User
+2025-12-08 16:26:20,460 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: 589, Type: LEARNING, Session: N/A...
+2025-12-08 17:26:20.46
+b9b83915
+User
+2025-12-08 16:26:20,460 - __main__ - INFO - 💾 [FIX] Stored super_ai_result_for_db in token_data for 589
+2025-12-08 17:26:20.46
+b9b83915
+User
+2025-12-08 16:26:20,461 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require

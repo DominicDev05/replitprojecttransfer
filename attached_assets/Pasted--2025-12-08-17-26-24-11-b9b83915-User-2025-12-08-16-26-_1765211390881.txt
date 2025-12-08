@@ -1,0 +1,85 @@
+
+2025-12-08 17:26:24.11
+b9b83915
+User
+2025-12-08 16:26:24,116 - offline_resistant_tracker - INFO - ✅ Persistent log tracking successful for 589_1765211184
+2025-12-08 17:26:24.12
+b9b83915
+User
+2025-12-08 16:26:24,120 - offline_resistant_tracker - INFO - ✅ Atomic temp file tracking successful for 589_1765211184
+2025-12-08 17:26:24.13
+b9b83915
+User
+2025-12-08 16:26:24,134 - offline_resistant_tracker - INFO - ✅ Immediate sync successful for 589_1765211184
+2025-12-08 17:26:31.06
+b9b83915
+User
+2025-12-08 16:26:31,061 - token_monitoring_manager - INFO - 🆔 Started monitoring session 1c9c4a39... for 589
+2025-12-08 17:26:31.06
+b9b83915
+User
+2025-12-08 16:26:31,062 - exit_strategy_ai - INFO - 🎯 AI-adjusted TP levels: [2.7, 4.5, 7.2] (opportunity: 0.40, timing: 0.30)
+2025-12-08 17:26:31.06
+b9b83915
+User
+2025-12-08 16:26:31,063 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for 589: [2.7, 4.5, 7.2]
+2025-12-08 17:26:31.08
+b9b83915
+User
+2025-12-08 16:26:31,080 - token_monitoring_manager - INFO - 🔍 Started monitoring 589 (G5PEWvPr...)
+2025-12-08 17:26:31.49
+b9b83915
+User
+2025-12-08 16:26:31,497 - chart_pattern_saver - INFO - Session ID: 1c9c4a39-ffa4-45...
+2025-12-08 17:26:31.49
+b9b83915
+User
+2025-12-08 16:26:31,497 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 1c9c4a39... saved to database for 589
+2025-12-08 17:26:31.49
+b9b83915
+User
+2025-12-08 16:26:31,497 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for 589 (G5PEWvPr...)
+2025-12-08 17:26:31.49
+b9b83915
+User
+2025-12-08 16:26:31,497 - chart_pattern_saver - INFO - Entry: $0.00012460 | MC: $147,626 | Signal: LEARNING
+2025-12-08 17:26:31.49
+b9b83915
+User
+2025-12-08 16:26:31,497 - token_monitoring_manager - INFO - 🎯 Started monitoring 589 with 3 TP levels
+2025-12-08 17:26:32.00
+b9b83915
+User
+2025-12-08 16:26:32,001 - __main__ - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for 589
+2025-12-08 17:26:32.00
+b9b83915
+User
+2025-12-08 16:26:32,001 - __main__ - INFO - 🤖 [MONITORING STARTUP] Exit AI will track: ATH, dump detection, intelligent TPs
+2025-12-08 17:26:32.00
+b9b83915
+User
+2025-12-08 16:26:32,001 - __main__ - INFO - 📈 [MONITORING STARTUP] Watching for exit signals with 3 TP levels
+2025-12-08 17:26:32.42
+b9b83915
+User
+2025-12-08 16:26:32,426 - utils.discovery_deduplicator - INFO - ✅ Updated discovered token G5PEWvPr... - signal_type=LEARNING, monitoring=TRUE, session_id=1c9c4a39-ffa...
+2025-12-08 17:26:32.79
+b9b83915
+User
+2025-12-08 16:26:32,792 - __main__ - INFO - 💾 [DATABASE] [2/2] Writing entry signal to signal_history table
+2025-12-08 17:26:32.79
+b9b83915
+User
+2025-12-08 16:26:32,792 - __main__ - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: 1c9c4a39-ffa...
+2025-12-08 17:26:32.79
+b9b83915
+User
+2025-12-08 16:26:32,792 - __main__ - INFO - 💾 [DATABASE] Token: 589 (G5PEWvPr2Fgu...)
+2025-12-08 17:26:32.79
+b9b83915
+User
+2025-12-08 16:26:32,793 - unified_sender - INFO - 💾 [DATABASE WRITE DATA] Address: G5PEWvPr2FguheuY9YsHbPLGpehf2ccEfkgoDEmFpump, MC: $147,627, Monitoring: True
+2025-12-08 17:26:32.79
+b9b83915
+User
+2025-12-08 16:26:32,793 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require

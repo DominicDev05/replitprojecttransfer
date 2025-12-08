@@ -1,0 +1,112 @@
+2025-12-08 17:28:03.35
+b9b83915
+User
+{"timestamp": "2025-12-08T16:28:03.359591", "token_address": "G5PEWvPr2FguheuY9YsHbPLGpehf2ccEfkgoDEmFpump", "token_name": "589", "token_symbol": "589", "signal_type": "SELL", "monitoring_session_id": "1c9c4a39-ffa4-4566-90dc-5a488c04634b", "payload": {"roi_pct": -38.06849741915381, "price": 9.142e-05, "market_cap": 91427}}
+2025-12-08 17:28:03.41
+b9b83915
+User
+2025-12-08 16:28:03,418 - token_monitoring_manager - INFO - ✅ [DATABASE] SELL saved to signal_history table successfully
+2025-12-08 17:28:03.60
+b9b83915
+User
+2025-12-08 16:28:03,602 - token_monitoring_manager - WARNING - 🚫 DUPLICATE BLOCKED (CURRENT SESSION): SELL for G5PEWvPr... sent 1s ago
+2025-12-08 17:28:03.66
+b9b83915
+User
+2025-12-08 16:28:03,663 - token_monitoring_manager - INFO - 📊 [AI_CONFIDENCE DEBUG] 589 SELL signal: ai_confidence from state = 40.0
+2025-12-08 17:28:03.66
+b9b83915
+User
+2025-12-08 16:28:03,663 - unified_sender - INFO - ✅ [ACTIVE_POSITION] Bypassing safety checks for 589 - already monitoring
+2025-12-08 17:28:03.66
+b9b83915
+User
+2025-12-08 16:28:03,663 - token_monitoring_manager - INFO - 🚨 [TRACE] About to call signal_bus.send_full_exit for 589
+2025-12-08 17:28:03.66
+b9b83915
+User
+2025-12-08 16:28:03,663 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for 589 at -38.1% ROI, reason: AI Full Exit: Full exit: ⚠️ Moderate dump: -38.1% from ATH (0%). Final ROI: -38.1% (from_active_monitoring=True) - Signal type: SELL
+2025-12-08 17:28:03.66
+b9b83915
+User
+2025-12-08 16:28:03,663 - token_monitoring_manager - INFO - ✅ [DATABASE] VERIFICATION PASSED - SELL found in signal_history table
+2025-12-08 17:28:03.66
+b9b83915
+User
+2025-12-08 16:28:03,663 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=UNKNOWN decision=UNKNOWN
+2025-12-08 17:28:03.70
+b9b83915
+User
+2025-12-08 16:28:03,705 - telegram_interceptor - INFO - 📍 Channel: -1002949350483
+2025-12-08 17:28:03.70
+b9b83915
+User
+📋 CALL STACK:
+2025-12-08 17:28:03.70
+b9b83915
+User
+2025-12-08 16:28:03,705 - telegram_interceptor - INFO - 🚨 TELEGRAM SEND INTERCEPTED at 2025-12-08 16:28:03.705463
+2025-12-08 17:28:03.70
+b9b83915
+User
+🔗 **Contract**: `G5PEWvPr2FguheuY9YsHbPLGpehf2ccEfkgoDEmFpump`
+2025-12-08 17:28:03.70
+b9b83915
+User
+🔻 **Reason**: AI Full Exit: Full exit: ⚠️ Moderate dump: -38.1% from ATH (0%). Final ROI: -38.1%
+2025-12-08 17:28:03.70
+b9b83915
+User
+📈 **Final MC**: $91K
+2025-12-08 17:28:03.70
+b9b83915
+User
+2025-12-08 16:28:03,705 - telegram_interceptor - INFO -
+2025-12-08 17:28:03.70
+b9b83915
+User
+2025-12-08 16:28:03,705 - telegram_interceptor - INFO -
+2025-12-08 17:28:03.70
+b9b83915
+User
+🚨 **SELL SIGNAL** 🚨
+2025-12-08 17:28:03.70
+b9b83915
+User
+⏱️ **Monitored**: 0.0 hours
+2025-12-08 17:28:03.70
+b9b83915
+User
+⚠️ **Exit position im...
+2025-12-08 17:28:03.70
+b9b83915
+User
+📉 **589** (589)
+2025-12-08 17:28:03.70
+b9b83915
+User
+📊 **Final ROI**: -38.1% (0.6x)
+2025-12-08 17:28:03.70
+b9b83915
+User
+2025-12-08 16:28:03,705 - telegram_interceptor - INFO - 📝 Message (first 300 chars):
+2025-12-08 17:28:03.70
+b9b83915
+User
+================================================================================
+2025-12-08 17:28:03.70
+b9b83915
+User
+await self._analyze_signals()
+2025-12-08 17:28:03.70
+b9b83915
+User
+2025-12-08 16:28:03,707 - telegram_interceptor - INFO - File "/home/runner/workspace/start_bot.py", line 1477, in
+2025-12-08 17:28:03.70
+b9b83915
+User
+2025-12-08 16:28:03,707 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 1995, in send_full_exit
+2025-12-08 17:28:03.70
+b9b83915
+User
+await self._check_take_profit_signals()

@@ -1,0 +1,100 @@
+2025-12-08 17:28:03.70
+b9b83915
+User
+await self._check_take_profit_signals()
+2025-12-08 17:28:03.70
+b9b83915
+User
+await self._execute_full_exit(decision, token_data)
+2025-12-08 17:28:03.70
+b9b83915
+User
+telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+2025-12-08 17:28:03.70
+b9b83915
+User
+2025-12-08 16:28:03,707 - telegram_interceptor - INFO - ================================================================================
+2025-12-08 17:28:03.70
+b9b83915
+User
+2025-12-08 16:28:03,707 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 707, in _analyze_signals
+2025-12-08 17:28:03.70
+b9b83915
+User
+2025-12-08 16:28:03,707 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 1690, in _send_telegram_message
+2025-12-08 17:28:03.70
+b9b83915
+User
+2025-12-08 16:28:03,707 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 532, in _monitor_loop
+2025-12-08 17:28:03.70
+b9b83915
+User
+response = requests.post(url, data=data, timeout=30)
+2025-12-08 17:28:03.70
+b9b83915
+User
+2025-12-08 16:28:03,707 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 873, in _check_take_profit_signals
+2025-12-08 17:28:03.70
+b9b83915
+User
+2025-12-08 16:28:03,707 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 2141, in _send_sell_signal
+2025-12-08 17:28:03.70
+b9b83915
+User
+asyncio.run(main())
+2025-12-08 17:28:03.70
+b9b83915
+User
+await self.manager._send_sell_signal(
+2025-12-08 17:28:03.70
+b9b83915
+User
+2025-12-08 16:28:03,707 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 1053, in _execute_full_exit
+2025-12-08 17:28:03.70
+b9b83915
+User
+success = await self._send_telegram_message(message)
+2025-12-08 17:28:04.14
+b9b83915
+User
+2025-12-08 16:28:04,142 - unified_sender - INFO - ✅ [UnifiedSender] Message sent successfully via Telegram API
+2025-12-08 17:28:04.38
+b9b83915
+User
+2025-12-08 16:28:04,388 - bulletproof_dedup - INFO - ✅ GLOBAL TRACKING: 589 marked as sent
+2025-12-08 17:28:04.39
+b9b83915
+User
+2025-12-08 16:28:04,390 - bulletproof_dedup - INFO - ✅ CONTENT TRACKING: 589 content hash marked as sent
+2025-12-08 17:28:04.39
+b9b83915
+User
+2025-12-08 16:28:04,391 - bulletproof_dedup - INFO - ✅ PROCESS TRACKING: 589 marked as sent by PID 15
+2025-12-08 17:28:04.39
+b9b83915
+User
+2025-12-08 16:28:04,393 - unified_sender - INFO - ✅ [UnifiedSender] BACKUP tracking updated: sell for G5PEWvPr...
+2025-12-08 17:28:04.39
+b9b83915
+User
+2025-12-08 16:28:04,393 - unified_sender - ERROR - 🔍 [TRACE] Calling _record_exit_to_database(exit_type='SELL', roi=-38.1%, hours=0.025419085688061185, tp_sequence=None)
+2025-12-08 17:28:04.39
+b9b83915
+User
+2025-12-08 16:28:04,394 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: AI Full Exit: Full exit: ⚠️ Moderate dump: -38.1% from ATH (0%). Final ROI: -38.1%...
+2025-12-08 17:28:04.39
+b9b83915
+User
+2025-12-08 16:28:04,395 - unified_sender - INFO - 📊 [PERCENT_TO_EXIT] Extracted from exit_score_result: 100.0%
+2025-12-08 17:28:07.72
+b9b83915
+User
+2025-12-08 16:28:07,728 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for 589 (from active monitoring)
+2025-12-08 17:28:07.72
+b9b83915
+User
+2025-12-08 16:28:07,728 - token_monitoring_manager - INFO - ⏹️ Cancelled monitoring task for 589
+2025-12-08 17:28:07.72
+b9b83915
+User
+2025-12-08 16:28:07,728 - token_monitoring_manager - INFO - 🗑️ Removed 589 from active monitors

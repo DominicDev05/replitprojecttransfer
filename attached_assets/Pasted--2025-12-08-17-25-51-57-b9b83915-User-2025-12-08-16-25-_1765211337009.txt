@@ -1,0 +1,93 @@
+
+2025-12-08 17:25:51.57
+b9b83915
+User
+2025-12-08 16:25:51,574 - pumpfun_security_gate - INFO - ✅ Cluster check passed: G5PEWvPr (DEX=pumpswap)
+2025-12-08 17:25:51.57
+b9b83915
+User
+2025-12-08 16:25:51,574 - pumpfun_security_gate - INFO - ✅ NON-PUMPFUN PASS (PARTIAL): G5PEWvPr - UNKNOWN APIs allowed (critical checks passed)
+2025-12-08 17:25:51.57
+b9b83915
+User
+2025-12-08 16:25:51,574 - pumpfun_security_gate - INFO - ✅ Passed checks: on_chain, holders
+2025-12-08 17:25:51.57
+b9b83915
+User
+2025-12-08 16:25:51,574 - pumpfun_security_gate - INFO - 📊 Unknown APIs: goplus (non-blocking since critical checks passed)
+2025-12-08 17:25:51.57
+b9b83915
+User
+2025-12-08 16:25:51,575 - rugcheck_adapter - INFO - 🔍 RugCheck API: Checking G5PEWvPr...
+2025-12-08 17:25:51.68
+b9b83915
+User
+2025-12-08 16:25:51,684 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: G5PEWvPr PASSED all checks in 9.96s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2025-12-08 17:25:51.68
+b9b83915
+User
+2025-12-08 16:25:51,684 - rugcheck_adapter - INFO - ✅ RugCheck: G5PEWvPr - LP: LP burned 100.0%, Risk: Unknown
+2025-12-08 17:25:51.68
+b9b83915
+User
+2025-12-08 16:25:51,684 - pumpfun_security_gate - INFO - ✅ RUGCHECK LP VERIFIED: G5PEWvPr - RugCheck: LP burned 100.0%
+2025-12-08 17:25:52.18
+b9b83915
+User
+2025-12-08 16:25:52,181 - __main__ - INFO - ✅ Security verification PASSED for 589 (Risk score: 0/10, penalty: 0%)
+2025-12-08 17:25:54.30
+b9b83915
+User
+2025-12-08 16:25:54,306 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000017, peak_distance=-4.9%, h1_change=83.3%, entry_signal=GOOD_MOMENTUM
+2025-12-08 17:25:54.30
+b9b83915
+User
+2025-12-08 16:25:54,307 - chart_analyzer - INFO - Distance to resistance: -4.6% (at_resistance)
+2025-12-08 17:25:54.30
+b9b83915
+User
+2025-12-08 16:25:54,307 - __main__ - INFO - ✅ Chart analysis complete: bullish trend, unknown pattern
+2025-12-08 17:25:54.30
+b9b83915
+User
+2025-12-08 16:25:54,307 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-08 17:25:54.30
+b9b83915
+User
+2025-12-08 16:25:54,307 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00009939 (weak), Resistance=$0.00011881 (weak)
+2025-12-08 17:25:54.30
+b9b83915
+User
+2025-12-08 16:25:54,306 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-12-08 17:25:54.30
+b9b83915
+User
+2025-12-08 16:25:54,308 - social_verification - INFO - 🔍 TweetScout search strategies for 589: ['589', '$589']
+2025-12-08 17:25:54.30
+b9b83915
+User
+2025-12-08 16:25:54,308 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='589'
+2025-12-08 17:25:54.30
+b9b83915
+User
+2025-12-08 16:25:54,307 - social_verification - INFO - 💰 Market Cap: $147,626.69 → 🚀 Fresh Launch (≤$150K, <6h) → Score needed: 15
+2025-12-08 17:25:57.95
+b9b83915
+User
+2025-12-08 16:25:57,958 - social_verification - INFO - ✅ TweetScout success for query '589': 19 tweets found
+2025-12-08 17:25:58.73
+b9b83915
+User
+2025-12-08 16:25:58,739 - social_verification - INFO - 📊 Mentions: 19 → Volume Score: 60/100
+2025-12-08 17:25:58.73
+b9b83915
+User
+2025-12-08 16:25:58,739 - social_verification - INFO - 🔍 EXPERT PROGRESSIVE SOCIAL SCORE:
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,740 - social_verification - INFO - 📈 Trending Acceleration: 1.50x
+2025-12-08 17:25:58.74
+b9b83915
+User
+2025-12-08 16:25:58,740 - social_verification - INFO - 👥 Unique Users: 18 (Multiplier: 1.0)

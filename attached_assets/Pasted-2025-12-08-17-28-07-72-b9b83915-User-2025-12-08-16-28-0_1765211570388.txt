@@ -1,0 +1,88 @@
+2025-12-08 17:28:07.72
+b9b83915
+User
+2025-12-08 16:28:07,728 - token_monitoring_manager - INFO - 🗑️ Removed 589 from active monitors
+2025-12-08 17:28:07.73
+b9b83915
+User
+2025-12-08 16:28:07,730 - token_monitoring_manager - INFO - 🛑 MONITORING TERMINATED IMMEDIATELY: 589
+2025-12-08 17:28:08.02
+b9b83915
+User
+2025-12-08 16:28:08,027 - token_monitoring_manager - INFO - 💾 [DATABASE] SELL exit_signals write handled by send_full_exit (no duplicate write)
+2025-12-08 17:28:08.02
+b9b83915
+User
+2025-12-08 16:28:08,027 - exit_strategy_ai - INFO - 🔄 Reloading exit strategy learning data...
+2025-12-08 17:28:08.02
+b9b83915
+User
+2025-12-08 16:28:08,027 - hourly_metrics_db - INFO - 📊 Logging exit ROI: 589 at -38.1%
+2025-12-08 17:28:08.02
+b9b83915
+User
+2025-12-08 16:28:08,027 - token_monitoring_manager - INFO - 🔄 Reloading AI learning data after 589 exit...
+2025-12-08 17:28:08.02
+b9b83915
+User
+2025-12-08 16:28:08,027 - berlin_hourly_scheduler - INFO - 📊 Recording ROI: 589 at -38.1%
+2025-12-08 17:28:08.39
+b9b83915
+User
+2025-12-08 16:28:08,392 - exit_strategy_ai - INFO - ✅ Loaded 304 exit signals from database
+2025-12-08 17:28:08.45
+b9b83915
+User
+2025-12-08 16:28:08,453 - exit_strategy_ai - INFO - 📚 Loaded 304 exit outcomes from DATABASE (real-time AI learning)
+2025-12-08 17:28:08.45
+b9b83915
+User
+2025-12-08 16:28:08,455 - exit_strategy_ai - INFO - ✅ Exit strategy learning data reloaded - AI will use latest outcomes
+2025-12-08 17:28:08.45
+b9b83915
+User
+2025-12-08 16:28:08,455 - buy_signal_ai - INFO - 🔄 Reloading buy signal learning data...
+2025-12-08 17:28:08.45
+b9b83915
+User
+2025-12-08 16:28:08,455 - token_monitoring_manager - INFO - ✅ Exit Strategy AI learning data reloaded
+2025-12-08 17:28:08.45
+b9b83915
+User
+2025-12-08 16:28:08,455 - exit_strategy_ai - INFO - 🎓 AI Learning Ready: 304 historical exits loaded
+2025-12-08 17:28:08.46
+b9b83915
+User
+2025-12-08 16:28:08,464 - buy_signal_ai - INFO - 🎓 Applied user's practical criteria to AI learning
+2025-12-08 17:28:08.46
+b9b83915
+User
+2025-12-08 16:28:08,464 - token_monitoring_manager - INFO - ✅ Buy Signal AI learning data reloaded
+2025-12-08 17:28:08.46
+b9b83915
+User
+2025-12-08 16:28:08,464 - buy_signal_ai - INFO - 📚 Loaded buy learning data: 277 outcome records
+2025-12-08 17:28:08.46
+b9b83915
+User
+2025-12-08 16:28:08,464 - buy_signal_ai - INFO - ✅ Buy signal learning data reloaded - AI will use latest outcomes
+2025-12-08 17:28:08.46
+b9b83915
+User
+2025-12-08 16:28:08,464 - buy_signal_ai - INFO - ✅ Focus: Profit opportunity timing (41.4% user success rate)
+2025-12-08 17:28:08.46
+b9b83915
+User
+2025-12-08 16:28:08,464 - buy_signal_ai - INFO - 🎯 AI now matches user's practical trading approach
+2025-12-08 17:28:08.46
+b9b83915
+User
+2025-12-08 16:28:08,465 - token_monitoring_manager - INFO - 🎓 AI systems updated - next signal will use 589 outcome data
+2025-12-08 17:28:08.46
+b9b83915
+User
+2025-12-08 16:28:08,465 - exit_strategy_ai - INFO - 📊 Monitoring complete: 589 final ROI -38.1% (max 0.0%)
+2025-12-08 17:28:08.48
+b9b83915
+User
+2025-12-08 16:28:08,482 - exit_strategy_ai - INFO - 💾 Exit strategy learning data saved to JSON
