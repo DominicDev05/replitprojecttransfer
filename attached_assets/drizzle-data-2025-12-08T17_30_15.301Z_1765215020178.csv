@@ -1,0 +1,7 @@
+"column_name","data_type"
+"conviction_breakdown","text"
+"historical_win_rate","double precision"
+"pattern_match_count","integer"
+"similarity_breakdown","text"
+"similarity_category_matches","integer"
+"similarity_score","double precision"

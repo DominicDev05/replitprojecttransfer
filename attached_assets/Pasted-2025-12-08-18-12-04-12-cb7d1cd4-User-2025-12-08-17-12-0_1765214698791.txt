@@ -1,0 +1,136 @@
+2025-12-08 18:12:04.12
+cb7d1cd4
+User
+2025-12-08 17:12:04,125 - social_verification - INFO - 🐦 Analyzing social activity for America First Arthur (ARTHUR)
+2025-12-08 18:12:04.12
+cb7d1cd4
+User
+2025-12-08 17:12:04,125 - social_verification - INFO - 🔍 TweetScout search strategies for America First Arthur: ['America First Arthur', 'ARTHUR', '$ARTHUR']
+2025-12-08 18:12:34.84
+cb7d1cd4
+User
+🪙 America First Arthur ($ARTHUR)
+2025-12-08 18:12:37.83
+cb7d1cd4
+User
+2025-12-08 17:12:37,833 - __main__ - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.0001166, MC=$113069.67834305196, symbol=ARTHUR
+2025-12-08 18:12:38.14
+cb7d1cd4
+User
+2025-12-08 17:12:38,146 - token_monitoring_manager - INFO - 🆔 Started monitoring session 3db83c01... for ARTHUR
+2025-12-08 18:12:38.14
+cb7d1cd4
+User
+2025-12-08 17:12:38,147 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for ARTHUR: [2.7, 4.5, 7.2]
+2025-12-08 18:12:38.15
+cb7d1cd4
+User
+2025-12-08 17:12:38,150 - token_monitoring_manager - INFO - 🔍 Started monitoring ARTHUR (71AxkVSr...)
+2025-12-08 18:12:38.53
+cb7d1cd4
+User
+2025-12-08 17:12:38,532 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for ARTHUR (71AxkVSr...)
+2025-12-08 18:12:38.53
+cb7d1cd4
+User
+2025-12-08 17:12:38,532 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 3db83c01... saved to database for ARTHUR
+2025-12-08 18:12:38.53
+cb7d1cd4
+User
+2025-12-08 17:12:38,533 - token_monitoring_manager - INFO - 🎯 Started monitoring ARTHUR with 3 TP levels
+2025-12-08 18:13:05.84
+cb7d1cd4
+User
+2025-12-08 17:13:05,840 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ARTHUR
+2025-12-08 18:14:12.65
+cb7d1cd4
+User
+2025-12-08 17:14:12,651 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ARTHUR
+2025-12-08 18:14:13.05
+cb7d1cd4
+User
+2025-12-08 17:14:13,056 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for ARTHUR: HIGH_POTENTIAL (44%)
+2025-12-08 18:15:32.12
+cb7d1cd4
+User
+2025-12-08 17:15:32,121 - token_monitoring_manager - INFO - 🏆 ARTHUR: NEW ATH - Price: $0.00011930, MC: $119,302
+2025-12-08 18:15:33.75
+cb7d1cd4
+User
+2025-12-08 17:15:33,750 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for ARTHUR: NORMAL (40%)
+2025-12-08 18:16:19.77
+cb7d1cd4
+User
+2025-12-08 17:16:19,775 - token_monitoring_manager - INFO - 🏆 ARTHUR: NEW ATH - Price: $0.00012320, MC: $123,229
+2025-12-08 18:17:10.25
+cb7d1cd4
+User
+2025-12-08 17:17:10,254 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ARTHUR
+2025-12-08 18:17:10.56
+cb7d1cd4
+User
+2025-12-08 17:17:10,562 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for ARTHUR: NORMAL (40%)
+2025-12-08 18:19:06.27
+cb7d1cd4
+User
+2025-12-08 17:19:06,275 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ARTHUR
+2025-12-08 18:19:06.93
+cb7d1cd4
+User
+2025-12-08 17:19:06,933 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for ARTHUR: HIGH_POTENTIAL (44%)
+2025-12-08 18:19:07.45
+cb7d1cd4
+User
+2025-12-08 17:19:07,452 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ARTHUR (hold)
+2025-12-08 18:19:07.57
+cb7d1cd4
+User
+2025-12-08 17:19:07,579 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for ARTHUR - row added to ai_exit_decisions table
+2025-12-08 18:19:07.57
+cb7d1cd4
+User
+2025-12-08 17:19:07,579 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for ARTHUR
+2025-12-08 18:19:07.58
+cb7d1cd4
+User
+2025-12-08 17:19:07,580 - token_monitoring_manager - INFO - 🧠 AI Decision for ARTHUR: Hold position: early in potential move. ROI: +-3.3%
+2025-12-08 18:21:16.39
+cb7d1cd4
+User
+2025-12-08 17:21:16,394 - token_monitoring_manager - INFO - 💰 ARTHUR: -10.2% ROI ($0.00010160) | MC: $101,589
+2025-12-08 18:21:17.34
+cb7d1cd4
+User
+2025-12-08 17:21:17,345 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ARTHUR
+2025-12-08 18:21:17.96
+cb7d1cd4
+User
+2025-12-08 17:21:17,963 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for ARTHUR: NORMAL (29%)
+2025-12-08 18:22:21.32
+cb7d1cd4
+User
+2025-12-08 17:22:21,328 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ARTHUR
+2025-12-08 18:22:22.19
+cb7d1cd4
+User
+2025-12-08 17:22:22,194 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ARTHUR (hold)
+2025-12-08 18:22:22.32
+cb7d1cd4
+User
+2025-12-08 17:22:22,320 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for ARTHUR - row added to ai_exit_decisions table
+2025-12-08 18:22:22.32
+cb7d1cd4
+User
+2025-12-08 17:22:22,321 - token_monitoring_manager - INFO - 🧠 AI Decision for ARTHUR: Hold position: early in potential move. ROI: +-3.0%
+2025-12-08 18:24:00.14
+cb7d1cd4
+User
+2025-12-08 17:24:00,146 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ARTHUR
+2025-12-08 18:24:32.16
+cb7d1cd4
+User
+2025-12-08 17:24:32,162 - token_monitoring_manager - INFO - 💰 ARTHUR: -20.9% ROI ($0.00008950) | MC: $89,494
+
+Wrap
+
+Colors

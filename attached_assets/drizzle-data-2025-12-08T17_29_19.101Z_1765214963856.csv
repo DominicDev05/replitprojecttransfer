@@ -1,0 +1,3 @@
+"id","token_name","token_symbol","signal_type","signal_timestamp","ai_confidence","conviction_score","pattern_match_count","historical_win_rate","similarity_score","similarity_category_matches","monitoring_session_id","monitoring_active"
+"710","America First Arthur","ARTHUR","LEARNING","""2025-12-08T17:12:39.928Z""","51","5","28","0","2","3","3db83c01-cf3b-4bd7-a7a1-4e29d50a8b7d","true"
+"709","America First Arthur","ARTHUR","LEARNING","""2025-12-08T17:12:31.952Z""","51","5","28","0","2","3","session_1765213951","false"

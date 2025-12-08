@@ -1,0 +1,92 @@
+2025-12-08 18:11:40.19
+cb7d1cd4
+User
+2025-12-08 17:11:40,194 - market_validator - INFO - ✅ Market validation PASSED for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump
+2025-12-08 18:11:40.19
+cb7d1cd4
+User
+2025-12-08 17:11:40,196 - chart_analyzer - INFO - 🔍 Starting chart analysis for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump
+2025-12-08 18:11:40.69
+cb7d1cd4
+User
+2025-12-08 17:11:40,692 - chart_analyzer - INFO - Retrieved price history for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump: 4 data points
+2025-12-08 18:12:04.12
+cb7d1cd4
+User
+2025-12-08 17:12:04,123 - chart_analyzer - INFO - Using cached price history for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump
+2025-12-08 18:12:04.12
+cb7d1cd4
+User
+2025-12-08 17:12:04,123 - chart_analyzer - INFO - 🔍 Starting chart analysis for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump
+2025-12-08 18:12:31.88
+cb7d1cd4
+User
+2025-12-08 17:12:31,886 - unified_sender - INFO - 💾 [DATABASE WRITE DATA] Address: 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump, MC: $113,070, Monitoring: False
+2025-12-08 18:12:34.82
+cb7d1cd4
+User
+2025-12-08 17:12:34,827 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump decision=LEARNING_SIGNAL
+2025-12-08 18:12:39.86
+cb7d1cd4
+User
+2025-12-08 17:12:39,865 - unified_sender - INFO - 💾 [DATABASE WRITE DATA] Address: 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump, MC: $113,070, Monitoring: True
+2025-12-08 18:13:03.87
+cb7d1cd4
+User
+2025-12-08 17:13:03,875 - chart_analyzer - WARNING - No price history available for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump
+2025-12-08 18:13:03.87
+cb7d1cd4
+User
+2025-12-08 17:13:03,875 - chart_analyzer - ERROR - Error getting price history for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump:
+2025-12-08 18:13:05.35
+cb7d1cd4
+User
+2025-12-08 17:13:05,350 - chart_analyzer - INFO - 🔍 Starting chart analysis for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump
+2025-12-08 18:13:05.83
+cb7d1cd4
+User
+2025-12-08 17:13:05,838 - chart_analyzer - INFO - Retrieved price history for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump: 4 data points
+2025-12-08 18:13:05.84
+cb7d1cd4
+User
+2025-12-08 17:13:05,840 - chart_analyzer - INFO - Using cached price history for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump
+2025-12-08 18:13:37.50
+cb7d1cd4
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump?timestamp=1765214100000",
+2025-12-08 18:13:37.50
+cb7d1cd4
+User
+2025-12-08 17:13:37,504 - chart_analyzer - INFO - 🔍 Starting chart analysis for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump
+2025-12-08 18:13:38.00
+cb7d1cd4
+User
+2025-12-08 17:13:38,006 - chart_analyzer - INFO - Retrieved price history for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump: 4 data points
+2025-12-08 18:14:11.64
+cb7d1cd4
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump?timestamp=1765214100000",
+2025-12-08 18:14:11.64
+cb7d1cd4
+User
+2025-12-08 17:14:11,644 - chart_analyzer - INFO - 🔍 Starting chart analysis for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump
+2025-12-08 18:14:12.14
+cb7d1cd4
+User
+2025-12-08 17:14:12,140 - chart_analyzer - INFO - Retrieved price history for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump: 4 data points
+2025-12-08 18:14:12.14
+cb7d1cd4
+User
+2025-12-08 17:14:12,142 - chart_analyzer - INFO - 🔍 Starting chart analysis for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump
+2025-12-08 18:14:12.64
+cb7d1cd4
+User
+2025-12-08 17:14:12,648 - chart_analyzer - INFO - Retrieved price history for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump: 4 data points
+2025-12-08 18:14:12.65
+cb7d1cd4
+User
+2025-12-08 17:14:12,650 - chart_analyzer - INFO - Using cached price history for 71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump
+2025-12-08 18:14:50.77
+cb7d1cd4
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/71AxkVSryR4CsfFJN6NFTwVXfgGZAiAGKjCRtzgDpump?timestamp=1765214100000",
