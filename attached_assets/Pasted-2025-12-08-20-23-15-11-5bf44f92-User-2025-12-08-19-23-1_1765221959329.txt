@@ -1,0 +1,92 @@
+2025-12-08 20:23:15.11
+5bf44f92
+User
+2025-12-08 19:23:15,110 - super_ai - INFO - 📊 [SUPER AI INPUT] MC=$137,376, Liq=$37,335, Social=85, Age=0.2h
+2025-12-08 20:23:15.11
+5bf44f92
+User
+2025-12-08 19:23:15,110 - __main__ - INFO - 🔍 Historical analysis: 0.0% success rate, 53.7% confidence → avoid
+2025-12-08 20:23:15.11
+5bf44f92
+User
+2025-12-08 19:23:15,110 - historical_memory - INFO - 📊 Historical Analysis: 0.0% success, 53.7% confidence, 5 matches → avoid
+2025-12-08 20:23:15.11
+5bf44f92
+User
+2025-12-08 19:23:15,110 - super_ai - INFO - 📊 [SOCIAL AS BONUS] Available=True, Boost=+15%
+2025-12-08 20:23:15.11
+5bf44f92
+User
+2025-12-08 19:23:15,110 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: PROJECT XMAS
+2025-12-08 20:23:15.11
+5bf44f92
+User
+2025-12-08 19:23:15,110 - historical_memory - INFO - 🔍 Found 5 similar tokens (best match: 62.3%)
+2025-12-08 20:23:15.13
+5bf44f92
+User
+2025-12-08 19:23:15,130 - similarity_scorer - INFO - Win rate: 0.0%
+2025-12-08 20:23:15.13
+5bf44f92
+User
+2025-12-08 19:23:15,130 - similarity_scorer - INFO - Top similar matches:
+2025-12-08 20:23:15.13
+5bf44f92
+User
+2025-12-08 19:23:15,130 - similarity_scorer - INFO - 📊 [PATTERN_STATS] Candlestick patterns: 0, Chart formations: 0
+2025-12-08 20:23:15.13
+5bf44f92
+User
+2025-12-08 19:23:15,130 - super_ai - INFO - 📊 TIGHT PATTERN MATCH: 6/135 truly similar tokens
+2025-12-08 20:23:15.13
+5bf44f92
+User
+2025-12-08 19:23:15,130 - similarity_scorer - INFO - Average similarity score: 2.0/100
+2025-12-08 20:23:15.13
+5bf44f92
+User
+2025-12-08 19:23:15,130 - super_ai - INFO - Reason: Low win rate (0.0%) - collecting more data
+2025-12-08 20:23:15.13
+5bf44f92
+User
+2025-12-08 19:23:15,130 - similarity_scorer - INFO - Reason: Low win rate (0.0%) - collecting more data
+2025-12-08 20:23:15.13
+5bf44f92
+User
+2025-12-08 19:23:15,130 - similarity_scorer - INFO - #3: GPT plays Pokemon | Score: 51 | Categories: 3/5 | ROI: -8.0%
+2025-12-08 20:23:15.13
+5bf44f92
+User
+2025-12-08 19:23:15,130 - super_ai - INFO - Average similarity score: 2.0/100
+2025-12-08 20:23:15.13
+5bf44f92
+User
+2025-12-08 19:23:15,130 - similarity_scorer - INFO - #2: Elon Nigga Son | Score: 50 | Categories: 3/5 | ROI: -17.6%
+2025-12-08 20:23:15.13
+5bf44f92
+User
+2025-12-08 19:23:15,130 - similarity_scorer - INFO - 📊 [DETAIL_MATRIX] Sub-factors captured: 21 indicators across 5 categories
+2025-12-08 20:23:15.13
+5bf44f92
+User
+2025-12-08 19:23:15,130 - similarity_scorer - INFO - Signal routing: LEARNING
+2025-12-08 20:23:15.60
+5bf44f92
+User
+2025-12-08 19:23:15,603 - chart_analyzer - INFO - Retrieved price history for EJswXefrdaHkAvve9kYmU4CAg9ojMDmEpadKkGXrpump: 4 data points
+2025-12-08 20:23:15.60
+5bf44f92
+User
+connections: ['deque([(, 115.432750435)])']
+2025-12-08 20:23:15.60
+5bf44f92
+User
+connector:
+2025-12-08 20:23:15.60
+5bf44f92
+User
+2025-12-08 19:23:15,605 - asyncio - ERROR - Unclosed connector
+2025-12-08 20:23:15.60
+5bf44f92
+User
+2025-12-08 19:23:15,605 - asyncio - ERROR - Unclosed client session
