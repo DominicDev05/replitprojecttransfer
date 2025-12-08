@@ -6,7 +6,7 @@ packages = ["cairo", "ffmpeg-full", "freetype", "ghostscript", "glibcLocales", "
 
 [deployment]
 deploymentTarget = "gce"
-run = ["sh", "-c", "nohup ./run_bot_forever.sh > bot_watchdog.log 2>&1 &"]
+run = ["sh", "-c", "python start_bot.py"]
 ignorePorts = true
 
 [workflows]
