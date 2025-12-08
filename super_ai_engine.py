@@ -614,7 +614,8 @@ class SuperAIEngine:
             'winners': int(result['win_rate'] * result['similar_count']),
             'losers': result['similar_count'] - int(result['win_rate'] * result['similar_count']),
             'avg_similarity_score': result['avg_score'],
-            'avg_category_matches': result.get('avg_category_matches', 0),  # 🔥 NEW: For database
+            'avg_category_matches': result.get('avg_category_matches', 0),
+            'avg_breakdown': result.get('avg_breakdown', {}),  # 🆕 Dec 8, 2025: Per-category scores for AI learning
             'signal_routing': result['signal_routing'],
             'routing_reason': result['routing_reason'],
             'learning_mode': learning_mode,
