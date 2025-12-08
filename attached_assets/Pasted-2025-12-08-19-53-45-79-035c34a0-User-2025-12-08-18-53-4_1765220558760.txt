@@ -1,0 +1,92 @@
+2025-12-08 19:53:45.79
+035c34a0
+User
+2025-12-08 18:53:45,798 - unified_sender - INFO - ✅ [UnifiedSender] BULLETPROOF tracking: sell for Pump Wrapped marked across all processes
+2025-12-08 19:53:45.79
+035c34a0
+User
+2025-12-08 18:53:45,798 - bulletproof_dedup - INFO - ✅ PROCESS TRACKING: Pump Wrapped marked as sent by PID 16
+2025-12-08 19:53:45.80
+035c34a0
+User
+2025-12-08 18:53:45,800 - unified_sender - ERROR - 🔍 [TRACE] About to call _record_exit_to_database for Pump Wrapped
+2025-12-08 19:53:45.80
+035c34a0
+User
+2025-12-08 18:53:45,800 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Pump Wrapped, Type: SELL, ROI: -41.9%
+2025-12-08 19:53:45.80
+035c34a0
+User
+2025-12-08 18:53:45,800 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for Pump Wrapped, exit_type=SELL
+2025-12-08 19:53:45.80
+035c34a0
+User
+2025-12-08 18:53:45,801 - unified_sender - ERROR - 🔥 [RETRY WRAPPER] ABOUT TO CALL _db_retry_with_engine_refresh for Pump Wrapped, exit_type=SELL
+2025-12-08 19:53:45.80
+035c34a0
+User
+2025-12-08 18:53:45,802 - unified_sender - ERROR - 🔥 [TRACE-1] ABOUT TO FLUSH ExitSignal for Pump Wrapped
+2025-12-08 19:53:46.00
+035c34a0
+User
+2025-12-08 18:53:46,000 - unified_sender - ERROR - 🔥 [TRACE-3] ABOUT TO SAVE PATTERN for Pump Wrapped (has pattern_analysis)
+2025-12-08 19:53:46.00
+035c34a0
+User
+2025-12-08 18:53:46,003 - unified_sender - ERROR - 🔥 [TRACE-6] ABOUT TO COMMIT for Pump Wrapped
+2025-12-08 19:53:46.33
+035c34a0
+User
+2025-12-08 18:53:46,333 - unified_sender - INFO - ✅ [DATABASE EXIT WRITE SUCCESS] Pump Wrapped (SELL, LOSS) - Record ID: 496
+2025-12-08 19:53:46.72
+035c34a0
+User
+2025-12-08 18:53:46,720 - unified_sender - INFO - ✅ [EXIT WRITE] Successfully saved exit signal for Pump Wrapped
+2025-12-08 19:53:47.22
+035c34a0
+User
+2025-12-08 18:53:47,220 - unified_sender - ERROR - 🔥🔥🔥 [CRITICAL TRACE] NOW CALLING _update_token_performance for Pump Wrapped
+2025-12-08 19:53:47.55
+035c34a0
+User
+2025-12-08 18:53:47,555 - unified_sender - ERROR - 📊 [TRACE] Added new TokenPerformance record for Pump Wrapped
+2025-12-08 19:53:47.69
+035c34a0
+User
+2025-12-08 18:53:47,692 - unified_sender - INFO - ✅ [TOKEN PERFORMANCE] Successfully committed performance data for Pump Wrapped
+2025-12-08 19:53:47.93
+035c34a0
+User
+2025-12-08 18:53:47,931 - unified_sender - ERROR - ✅✅✅ [CRITICAL TRACE] _update_token_performance COMPLETED for Pump Wrapped
+2025-12-08 19:53:48.90
+035c34a0
+User
+2025-12-08 18:53:48,904 - unified_sender - INFO - 📊 Metrics: Tracked SELL signal for Pump Wrapped
+2025-12-08 19:53:48.90
+035c34a0
+User
+2025-12-08 18:53:48,904 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: Pump Wrapped at -41.9% (AI Full Exit: Full exit: 🚨 SEVERE ATH DUMP: -41.9% from ATH (0%). Final ROI: -41.9%)
+2025-12-08 19:53:49.47
+035c34a0
+User
+2025-12-08 18:53:49,470 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for Pump Wrapped (from active monitoring)
+2025-12-08 19:53:49.47
+035c34a0
+User
+2025-12-08 18:53:49,470 - token_monitoring_manager - INFO - ⏹️ Cancelled monitoring task for Pump Wrapped
+2025-12-08 19:53:49.47
+035c34a0
+User
+2025-12-08 18:53:49,470 - token_monitoring_manager - INFO - 🗑️ Removed Pump Wrapped from active monitors
+2025-12-08 19:53:49.47
+035c34a0
+User
+2025-12-08 18:53:49,473 - token_monitoring_manager - INFO - 🛑 MONITORING TERMINATED IMMEDIATELY: Pump Wrapped
+2025-12-08 19:53:49.78
+035c34a0
+User
+2025-12-08 18:53:49,782 - berlin_hourly_scheduler - INFO - 📊 Recording ROI: Pump Wrapped at -41.9%
+2025-12-08 19:53:50.36
+035c34a0
+User
+2025-12-08 18:53:50,363 - token_monitoring_manager - INFO - 🎓 AI systems updated - next signal will use Pump Wrapped outcome data

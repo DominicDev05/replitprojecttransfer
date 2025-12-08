@@ -1,0 +1,97 @@
+2025-12-08 19:51:51.17
+035c34a0
+User
+2025-12-08 18:51:51,171 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Pump Wrapped (missing data)
+2025-12-08 19:51:51.17
+035c34a0
+User
+2025-12-08 18:51:51,172 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $776,872 for Pump Wrapped (missing data)
+2025-12-08 19:51:51.17
+035c34a0
+User
+2025-12-08 18:51:51,172 - __main__ - INFO - ✅ Data corrected by DexScreener for Pump Wrapped
+2025-12-08 19:51:51.17
+035c34a0
+User
+2025-12-08 18:51:51,172 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $26,396 for Pump Wrapped (missing data)
+2025-12-08 19:51:51.74
+035c34a0
+User
+2025-12-08 18:51:51,743 - __main__ - INFO - 📊 CHART ANALYSIS: Pump Wrapped - bullish trend (score: 3, stage: growth)
+2025-12-08 19:51:51.74
+035c34a0
+User
+2025-12-08 18:51:51,744 - __main__ - INFO - 🔒 Running Pump.fun security verification for Pump Wrapped (🆕 Fresh Token Mode)
+2025-12-08 19:51:57.35
+035c34a0
+User
+2025-12-08 18:51:57,354 - __main__ - INFO - ✅ Security verification PASSED for Pump Wrapped (Risk score: 0/10, penalty: 0%)
+2025-12-08 19:51:59.43
+035c34a0
+User
+2025-12-08 18:51:59,437 - __main__ - INFO - ✅ FIRST TIME DISCOVERY: Pump Wrapped - Entry MC $117,145
+2025-12-08 19:52:00.07
+035c34a0
+User
+2025-12-08 18:52:00,077 - __main__ - INFO - 📊 Running chart analysis for Pump Wrapped
+2025-12-08 19:52:00.08
+035c34a0
+User
+2025-12-08 18:52:00,079 - __main__ - INFO - 🐦 Running social assessment for Pump Wrapped
+2025-12-08 19:52:00.08
+035c34a0
+User
+2025-12-08 18:52:00,080 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='Pump Wrapped'
+2025-12-08 19:52:00.08
+035c34a0
+User
+2025-12-08 18:52:00,080 - social_verification - INFO - 🔍 TweetScout search strategies for Pump Wrapped: ['Pump Wrapped', 'wpump', '$wpump']
+2025-12-08 19:52:00.08
+035c34a0
+User
+2025-12-08 18:52:00,079 - social_verification - INFO - 🐦 Analyzing social activity for Pump Wrapped (wpump)
+2025-12-08 19:52:03.61
+035c34a0
+User
+2025-12-08 18:52:03,612 - social_verification - INFO - ✅ TweetScout success for query 'Pump Wrapped': 19 tweets found
+2025-12-08 19:52:04.28
+035c34a0
+User
+2025-12-08 18:52:04,283 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for Pump Wrapped (TweetScout: 54.0 ≥ Required: 15, Need: 1/3)
+2025-12-08 19:52:04.28
+035c34a0
+User
+2025-12-08 18:52:04,283 - social_verification - INFO - 📊 METRIC ANALYSIS for Pump Wrapped (🚀 Fresh Launch (≤$150K, <6h)):
+2025-12-08 19:52:04.28
+035c34a0
+User
+2025-12-08 18:52:04,284 - __main__ - INFO - ✅ Social data AVAILABLE for Pump Wrapped: strong (+15% boost)
+2025-12-08 19:52:04.28
+035c34a0
+User
+2025-12-08 18:52:04,284 - social_verification - INFO - ✅ [SOCIAL_BONUS] Pump Wrapped: Score=85/100, Boost=+15%, Tweets=19, Users=19
+2025-12-08 19:52:04.28
+035c34a0
+User
+2025-12-08 18:52:04,285 - __main__ - INFO - 🧠 Analyzing historical patterns for Pump Wrapped
+2025-12-08 19:52:04.84
+035c34a0
+User
+2025-12-08 18:52:04,841 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: Pump Wrapped
+2025-12-08 19:52:04.92
+035c34a0
+User
+2025-12-08 18:52:04,922 - similarity_scorer - INFO - 🔍 [SimilarityScorer] Starting analysis for Pump Wrapped against 134 historical tokens
+2025-12-08 19:52:04.92
+035c34a0
+User
+2025-12-08 18:52:04,928 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for Pump Wrapped:
+2025-12-08 19:52:24.96
+035c34a0
+User
+2025-12-08 18:52:24,967 - decision_maker - INFO - 🧪 Starting V2 conviction scoring for Pump Wrapped
+2025-12-08 19:52:24.96
+035c34a0
+User
+2025-12-08 18:52:24,968 - decision_maker - INFO - 🎯 Final V2 conviction score for Pump Wrapped: 4/12 points
+2025-12-08 19:52:24.96

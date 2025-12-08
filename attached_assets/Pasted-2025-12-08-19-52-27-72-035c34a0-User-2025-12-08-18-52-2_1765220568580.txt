@@ -1,0 +1,101 @@
+2025-12-08 19:52:27.72
+035c34a0
+User
+2025-12-08 18:52:27,724 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Pump Wrapped passed all deduplication layers
+2025-12-08 19:52:27.72
+035c34a0
+User
+2025-12-08 18:52:27,724 - unified_sender - INFO - 📚 [LEARNING BYPASS] Skipping consensus check for Pump Wrapped - data collection signal
+2025-12-08 19:52:27.72
+035c34a0
+User
+2025-12-08 18:52:27,724 - unified_sender - INFO - >>> TELEGRAM SEND PATH: [send_buy_signal] signal_type=LEARNING, token=Pump Wrapped
+2025-12-08 19:52:28.00
+035c34a0
+User
+2025-12-08 18:52:28,006 - position_manager - INFO - ✅ Saved PositionContext for Pump Wrapped
+2025-12-08 19:52:28.00
+035c34a0
+User
+2025-12-08 18:52:28,007 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Pump Wrapped (very_young, 0.5h): Volume ratio 6.63x, threshold 120.0x, all checks passed
+2025-12-08 19:52:28.00
+035c34a0
+User
+2025-12-08 18:52:28,007 - unified_sender - INFO - ✅ [LEARNING_APPROVED] Pump Wrapped: 27.0% confidence passes 20% threshold for data collection
+2025-12-08 19:52:28.11
+035c34a0
+User
+2025-12-08 18:52:28,115 - unified_sender - INFO - ✅ [SAFETY_GATE] Fresh liquidity verified: $33,536 for Pump Wrapped
+2025-12-08 19:52:29.15
+035c34a0
+User
+2025-12-08 18:52:29,152 - unified_sender - INFO - ✅ [UnifiedSender] BULLETPROOF tracking: buy for Pump Wrapped marked across all processes
+2025-12-08 19:52:30.62
+035c34a0
+User
+2025-12-08 18:52:30,627 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for Pump Wrapped (LEARNING)
+2025-12-08 19:52:30.62
+035c34a0
+User
+2025-12-08 18:52:30,628 - __main__ - INFO - 📤 Telegram signal sent for Pump Wrapped
+2025-12-08 19:52:30.62
+035c34a0
+User
+2025-12-08 18:52:30,627 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: Pump Wrapped (LEARNING, Score: 4, AI: 27.0%, Category: PATTERN_LEARNING)
+2025-12-08 19:52:31.56
+035c34a0
+User
+2025-12-08 18:52:31,565 - __main__ - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Pump Wrapped...
+2025-12-08 19:52:31.56
+035c34a0
+User
+2025-12-08 18:52:31,565 - __main__ - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for Pump Wrapped (signal_type=LEARNING)
+2025-12-08 19:52:32.97
+035c34a0
+User
+2025-12-08 18:52:32,978 - __main__ - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for Pump Wrapped
+2025-12-08 19:52:33.94
+035c34a0
+User
+2025-12-08 18:52:33,940 - __main__ - INFO - 💾 [DATABASE] Token: Pump Wrapped (XZrznuPYujxn...)
+2025-12-08 19:52:34.48
+035c34a0
+User
+2025-12-08 18:52:34,483 - unified_sender - INFO - Token: Pump Wrapped, Session: 3c891371-3b1...
+2025-12-08 19:52:34.56
+035c34a0
+User
+2025-12-08 18:52:34,565 - __main__ - INFO - ✅ Processed token: Pump Wrapped
+2025-12-08 19:52:35.10
+035c34a0
+User
+2025-12-08 18:52:35,099 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pump Wrapped: MC=$99,258, Liquidity=$32,263 (Ratio: 3.1x)
+2025-12-08 19:53:08.76
+035c34a0
+User
+2025-12-08 18:53:08,763 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pump Wrapped: MC=$79,308, Liquidity=$28,832 (Ratio: 2.8x)
+2025-12-08 19:53:24.93
+035c34a0
+User
+2025-12-08 18:53:24,932 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pump Wrapped: MC=$79,308, Liquidity=$28,832 (Ratio: 2.8x)
+2025-12-08 19:53:40.93
+035c34a0
+User
+2025-12-08 18:53:40,932 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pump Wrapped: MC=$68,067, Liquidity=$26,712 (Ratio: 2.5x)
+2025-12-08 19:53:45.47
+035c34a0
+User
+{"timestamp": "2025-12-08T18:53:45.472068", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **Pump Wrapped** (wpump)\n📊 **Final ROI**: -41.9% (0.6x)\n🔻 **Reason**: AI Full Exit: Full exit: 🚨 SEVERE ATH DUMP: -41.9% from ATH (0%). Final ROI: -41.9%\n⏱️ **Monitored**: 0.0 h", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 2770, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1765220025, "text": "🚨 SELL SIGNAL 🚨\n\n📉 Pump Wrapped (wpump)\n📊 Final ROI: -41.9% (0.6x)\n🔻 Reason: AI Full Exit: Full exit: 🚨 SEVERE ATH DUMP: -41.9% from ATH (0%). Final ROI: -41.9%\n⏱️ Monitored: 0.0 hours\n\n🔗 Contract: XZrznuPYujxnC5TXVSQxpmcmeWzXpmqFa1a7TAyaqom\n📈 Final MC: $68K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 205, "length": 43, "type": "code"}]}}}
+2025-12-08 19:53:45.79
+035c34a0
+User
+2025-12-08 18:53:45,795 - bulletproof_dedup - INFO - ✅ GLOBAL TRACKING: Pump Wrapped marked as sent
+2025-12-08 19:53:45.79
+035c34a0
+User
+2025-12-08 18:53:45,797 - bulletproof_dedup - INFO - ✅ CONTENT TRACKING: Pump Wrapped content hash marked as sent
+2025-12-08 19:53:45.79
+035c34a0
+User
+2025-12-08 18:53:45,798 - unified_sender - INFO - ✅ [UnifiedSender] BULLETPROOF tracking: sell for Pump Wrapped marked across all processes
+2025-12-08

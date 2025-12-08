@@ -1,0 +1,97 @@
+2025-12-08 19:52:24.96
+035c34a0
+User
+2025-12-08 18:52:24,967 - decision_maker - INFO - 🧪 Starting V2 conviction scoring for Pump Wrapped
+2025-12-08 19:52:24.96
+035c34a0
+User
+2025-12-08 18:52:24,968 - decision_maker - INFO - 🎯 Final V2 conviction score for Pump Wrapped: 4/12 points
+2025-12-08 19:52:24.96
+035c34a0
+User
+2025-12-08 18:52:24,968 - super_ai - INFO - 🎯 [CONVICTION] Pump Wrapped scored 4/15 points
+2025-12-08 19:52:24.96
+035c34a0
+User
+2025-12-08 18:52:24,969 - super_ai - INFO - 🎯 [SUPER AI DECISION] Pump Wrapped → LEARNING (27.0%)
+2025-12-08 19:52:24.96
+035c34a0
+User
+2025-12-08 18:52:24,969 - super_ai - INFO - ⬇️ [PATTERN GATE DOWNGRADE] Pump Wrapped: Low win rate (0.0%) - collecting more data → Forced LEARNING despite 27.0% confidence
+2025-12-08 19:52:24.96
+035c34a0
+User
+2025-12-08 18:52:24,969 - __main__ - INFO - 🤖 SUPER AI DECISION: Pump Wrapped → LEARNING (27.0%)
+2025-12-08 19:52:24.97
+035c34a0
+User
+2025-12-08 18:52:24,970 - __main__ - INFO - 💾 [PERSISTENCE] Attempting to save chart patterns for Pump Wrapped...
+2025-12-08 19:52:24.97
+035c34a0
+User
+2025-12-08 18:52:24,970 - __main__ - INFO - 💾 [FIX] Stored super_ai_result_for_db in token_data for Pump Wrapped
+2025-12-08 19:52:24.97
+035c34a0
+User
+2025-12-08 18:52:24,970 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: Pump Wrapped, Type: LEARNING, Session: N/A...
+2025-12-08 19:52:25.84
+035c34a0
+User
+2025-12-08 18:52:25,841 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] Pump Wrapped (LEARNING) - Record ID: 714
+2025-12-08 19:52:26.48
+035c34a0
+User
+2025-12-08 18:52:26,489 - __main__ - INFO - ✅ [PERSISTENCE] Entry chart pattern saved to database for Pump Wrapped
+2025-12-08 19:52:26.78
+035c34a0
+User
+2025-12-08 18:52:26,789 - __main__ - INFO - 📚 LEARNING SIGNAL: Pump Wrapped - Approved for data collection
+2025-12-08 19:52:26.87
+035c34a0
+User
+2025-12-08 18:52:26,876 - ai_rejection_logger - INFO - 🚫 AI REJECT: Pump Wrapped (XZrznuPY...), because Signal: LEARNING, Level: SAFE, Score: 10/100, Avoided: False, Reason: Exhaustion Score 10/100: At al
+2025-12-08 19:52:27.32
+035c34a0
+User
+2025-12-08 18:52:27,321 - __main__ - INFO - 🎯 SIGNAL APPROVED: Pump Wrapped | LEARNING | Confidence: 27.0%
+2025-12-08 19:52:27.32
+035c34a0
+User
+2025-12-08 18:52:27,321 - __main__ - INFO - 📊 Exhaustion telemetry logged: Pump Wrapped - SAFE (10/100)
+2025-12-08 19:52:27.32
+035c34a0
+User
+2025-12-08 18:52:27,321 - __main__ - INFO - 🎯 LEARNING SIGNAL: Pump Wrapped | LEARNING Mode | Confidence: 27.0%
+2025-12-08 19:52:27.44
+035c34a0
+User
+2025-12-08 18:52:27,449 - pipeline_metrics_logger - INFO - 📊 AI decision logged: Pump Wrapped - PATTERN_LEARNING (27.0% confidence)
+2025-12-08 19:52:27.46
+035c34a0
+User
+2025-12-08 18:52:27,463 - historical_memory - INFO - 💾 Stored token profile: Pump Wrapped (117145 MC, unknown)
+2025-12-08 19:52:27.46
+035c34a0
+User
+2025-12-08 18:52:27,463 - __main__ - INFO - 💾 Stored in historical memory: Pump Wrapped
+2025-12-08 19:52:27.60
+035c34a0
+User
+2025-12-08 18:52:27,608 - __main__ - INFO - 📊 Registered for outcome tracking: Pump Wrapped
+2025-12-08 19:52:27.60
+035c34a0
+User
+2025-12-08 18:52:27,608 - outcome_tracker - INFO - 🎯 Registered signal for tracking: Pump Wrapped (LEARNING, conviction 4)
+2025-12-08 19:52:27.71
+035c34a0
+User
+2025-12-08 18:52:27,710 - signal_performance_tracker - INFO - ✅ Signal logged for performance tracking: Pump Wrapped
+2025-12-08 19:52:27.71
+035c34a0
+User
+2025-12-08 18:52:27,711 - __main__ - INFO - ✅ Preparing signal: Pump Wrapped - PATTERN_LEARNING (27.0% confidence)
+2025-12-08 19:52:27.71
+035c34a0
+User
+2025-12-08 18:52:27,710 - __main__ - INFO - ✅ Signal logged for performance tracking: Pump Wrapped
+2025-12-08 

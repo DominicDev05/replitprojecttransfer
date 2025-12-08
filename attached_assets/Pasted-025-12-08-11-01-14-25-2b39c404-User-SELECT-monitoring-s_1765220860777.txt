@@ -1,0 +1,96 @@
+025-12-08 11:01:14.25
+2b39c404
+User
+SELECT monitoring_session_id FROM exit_signals
+2025-12-08 11:01:14.25
+2b39c404
+User
+LINE 2: SELECT monitoring_session_id FROM exit_signa...
+2025-12-08 11:01:15.45
+2b39c404
+User
+2025-12-08 10:01:15,452 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 11:01:15.45
+2b39c404
+User
+SELECT monitoring_session_id FROM exit_signals
+2025-12-08 11:01:15.45
+2b39c404
+User
+LINE 2: SELECT monitoring_session_id FROM exit_signa...
+2025-12-08 11:01:19.95
+2b39c404
+User
+2025-12-08 10:01:19,952 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 11:01:19.95
+2b39c404
+User
+SELECT monitoring_session_id FROM exit_signals
+2025-12-08 11:01:19.95
+2b39c404
+User
+LINE 2: SELECT monitoring_session_id FROM exit_signa...
+2025-12-08 11:01:24.68
+2b39c404
+User
+LINE 2: SELECT monitoring_session_id FROM exit_signa...
+2025-12-08 11:01:24.68
+2b39c404
+User
+2025-12-08 10:01:24,682 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 11:01:24.68
+2b39c404
+User
+SELECT monitoring_session_id FROM exit_signals
+2025-12-08 12:57:19.06
+2b39c404
+User
+LINE 2: SELECT monitoring_session_id FROM exit_signa...
+2025-12-08 12:57:19.06
+2b39c404
+User
+2025-12-08 11:57:19,064 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 12:57:19.06
+2b39c404
+User
+SELECT monitoring_session_id FROM exit_signals
+2025-12-08 12:57:20.73
+2b39c404
+User
+2025-12-08 11:57:20,734 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 12:57:20.73
+2b39c404
+User
+LINE 2: SELECT monitoring_session_id FROM exit_signa...
+2025-12-08 12:57:20.73
+2b39c404
+User
+SELECT monitoring_session_id FROM exit_signals
+2025-12-08 12:57:23.41
+2b39c404
+User
+2025-12-08 11:57:23,416 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 12:57:23.41
+2b39c404
+User
+SELECT monitoring_session_id FROM exit_signals
+2025-12-08 12:57:23.41
+2b39c404
+User
+LINE 2: SELECT monitoring_session_id FROM exit_signa...
+2025-12-08 12:57:28.26
+2b39c404
+User
+SELECT monitoring_session_id FROM exit_signals
+2025-12-08 12:57:28.26
+2b39c404
+User
+2025-12-08 11:57:28,262 - unified_sender - WARNING - ⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: (psycopg2.errors.UndefinedColumn) column "monitoring_session_id" does not exist
+2025-12-08 12:57:28.26
+2b39c404
+User
+LINE 2: SELECT monitoring_session_id FROM exit_signa...
+2025-12-08 17:28:03.35
+b9b83915
+User
+{"timestamp": "2025-12-08T16:28:03.359591", "token_address": "G5PEWvPr2FguheuY9YsHbPLGpehf2ccEfkgoDEmFpump", "token_name": "589", "token_symbol": "589", "signal_type": "SELL", "monitoring_session_id": "1c9c4a39-ffa4-4566-90dc-5a488c04634b", "payload": {"roi_pct": -38.06849741915381, "price": 9.142e-05, "market_cap": 91427}}

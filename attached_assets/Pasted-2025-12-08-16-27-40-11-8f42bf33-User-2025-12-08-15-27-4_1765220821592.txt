@@ -1,0 +1,92 @@
+2025-12-08 16:27:40.11
+8f42bf33
+User
+2025-12-08 15:27:40,114 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+2025-12-08 16:28:25.33
+8f42bf33
+User
+2025-12-08 15:28:25,334 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+2025-12-08 17:00:53.07
+79b55daf
+User
+2025-12-08 16:00:53,077 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+2025-12-08 17:07:15.15
+79b55daf
+User
+2025-12-08 16:07:15,151 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+2025-12-08 17:13:34.70
+b9b83915
+User
+2025-12-08 16:13:34,704 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+2025-12-08 17:26:32.79
+b9b83915
+User
+2025-12-08 16:26:32,792 - __main__ - INFO - 💾 [DATABASE] [2/2] Writing entry signal to signal_history table
+2025-12-08 17:26:33.58
+b9b83915
+User
+2025-12-08 16:26:33,583 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
+2025-12-08 17:28:02.87
+b9b83915
+User
+2025-12-08 16:28:02,879 - token_monitoring_manager - INFO - 💾 [DATABASE] Writing SELL to signal_history table
+2025-12-08 17:28:03.41
+b9b83915
+User
+2025-12-08 16:28:03,418 - token_monitoring_manager - INFO - ✅ [DATABASE] SELL saved to signal_history table successfully
+2025-12-08 17:28:03.66
+b9b83915
+User
+2025-12-08 16:28:03,663 - token_monitoring_manager - INFO - ✅ [DATABASE] VERIFICATION PASSED - SELL found in signal_history table
+2025-12-08 17:57:54.66
+b9b83915
+User
+2025-12-08 16:57:54,662 - __main__ - INFO - 💾 [DATABASE] [2/2] Writing entry signal to signal_history table
+2025-12-08 17:57:55.45
+b9b83915
+User
+2025-12-08 16:57:55,451 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
+2025-12-08 18:10:04.15
+cb7d1cd4
+User
+2025-12-08 17:10:04,150 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+2025-12-08 18:12:39.86
+cb7d1cd4
+User
+2025-12-08 17:12:39,864 - __main__ - INFO - 💾 [DATABASE] [2/2] Writing entry signal to signal_history table
+2025-12-08 18:12:40.67
+cb7d1cd4
+User
+2025-12-08 17:12:40,678 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
+2025-12-08 18:39:37.21
+cb7d1cd4
+User
+2025-12-08 17:39:37,214 - __main__ - INFO - 💾 [DATABASE] [2/2] Writing entry signal to signal_history table
+2025-12-08 18:39:38.11
+cb7d1cd4
+User
+2025-12-08 17:39:38,110 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
+2025-12-08 18:54:26.10
+10fe7ad9
+User
+2025-12-08 17:54:26,103 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+2025-12-08 18:55:07.19
+10fe7ad9
+User
+2025-12-08 17:55:07,195 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+2025-12-08 19:22:49.11
+f1b5d6a1
+User
+2025-12-08 18:22:49,109 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+2025-12-08 19:23:29.41
+f1b5d6a1
+User
+2025-12-08 18:23:29,419 - __main__ - INFO - 💾 [DATABASE STARTUP] Table 'signal_history' exists ✅
+2025-12-08 19:52:33.94
+035c34a0
+User
+2025-12-08 18:52:33,940 - __main__ - INFO - 💾 [DATABASE] [2/2] Activating monitoring on existing signal_history record
+2025-12-08 19:52:34.56
+035c34a0
+User
+2025-12-08 18:52:34,564 - __main__ - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
