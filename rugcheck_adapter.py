@@ -184,58 +184,76 @@ class RugCheckAdapter:
         try:
             # Extract LP information from markets
             markets = data.get('markets', [])
+            risks = data.get('risks', [])
             
             lp_burned_pct = 0.0
             lp_locked_pct = 0.0
-            has_market_data = False  # Track if we actually have LP data to analyze
+            has_market_data = False
+            lp_unlocked_risk = False  # Flag if risks array warns about unlocked LP
             
-            # Check markets for LP info
+            # FIRST: Check risks array for explicit "LP Unlocked" warnings
+            # This is the most reliable indicator from RugCheck
+            for risk in risks:
+                risk_name = risk.get('name', '').lower()
+                risk_level = risk.get('level', '')
+                if 'lp unlocked' in risk_name or 'liquidity unlocked' in risk_name:
+                    if risk_level == 'danger':
+                        lp_unlocked_risk = True
+                        logger.warning(f"⚠️ RugCheck RISK: {risk.get('name')} = {risk.get('value')}")
+            
+            # Check markets for LP info - use lpLockedPct directly from RugCheck
             for market in markets:
                 lp = market.get('lp', {})
                 
-                # Primary method: Compare reserveSupply vs currentSupply
-                # If currentSupply = 0 and reserveSupply > 0, LP is 100% burned
+                # Check if market has meaningful data
+                lp_total_supply = lp.get('lpTotalSupply', 0) or 0
                 reserve_supply = lp.get('reserveSupply', 0) or 0
-                current_supply = lp.get('currentSupply', 0) or 0
                 
-                # Mark that we have actual LP data to analyze
-                if reserve_supply > 0 or current_supply > 0:
+                if lp_total_supply > 0 or reserve_supply > 0:
                     has_market_data = True
                 
-                if reserve_supply > 0:
-                    if current_supply == 0:
-                        lp_burned_pct = 100.0
-                    else:
-                        burned_amount = reserve_supply - current_supply
-                        lp_burned_pct = max(lp_burned_pct, (burned_amount / reserve_supply) * 100)
+                # PRIMARY METHOD: Read lpLockedPct directly from RugCheck (already calculated correctly)
+                # This is the percentage of LP tokens that are LOCKED (burned or in locker)
+                market_lp_locked_pct = lp.get('lpLockedPct', 0) or 0
+                lp_locked_pct = max(lp_locked_pct, market_lp_locked_pct)
                 
-                # Also check mintLPAccount.supply = 0 (confirms burn)
-                mint_lp_account = market.get('mintLPAccount', {})
-                if mint_lp_account.get('supply', -1) == 0:
+                # Also check lpUnlocked vs lpLocked ratio
+                lp_locked = lp.get('lpLocked', 0) or 0
+                lp_unlocked = lp.get('lpUnlocked', 0) or 0
+                total_lp = lp_locked + lp_unlocked
+                
+                if total_lp > 0:
+                    has_market_data = True
+                    # Calculate what percentage is actually locked
+                    calc_locked_pct = (lp_locked / total_lp) * 100
+                    lp_locked_pct = max(lp_locked_pct, calc_locked_pct)
+                    
+                    # If almost all LP is unlocked, flag it
+                    if lp_unlocked > 0 and lp_locked < lp_unlocked * 0.05:  # Less than 5% locked
+                        lp_unlocked_risk = True
+                
+                # Check if LP supply is 0 (meaning burned)
+                lp_current_supply = lp.get('lpCurrentSupply', 0)
+                lp_max_supply = lp.get('lpMaxSupply', 0)
+                if lp_current_supply == 0 and lp_max_supply == 0 and lp_total_supply > 0:
+                    # All LP tokens burned
                     lp_burned_pct = 100.0
-                
-                # Check lockers info if available
-                lockers = data.get('lockers', [])
-                if lockers:
-                    total_locked = sum(l.get('amount', 0) for l in lockers)
-                    if reserve_supply > 0 and total_locked > 0:
-                        lp_locked_pct = max(lp_locked_pct, (total_locked / reserve_supply) * 100)
             
             # Determine LP lock status
-            # CRITICAL: If no market data exists, return UNKNOWN (not UNLOCKED)
-            # This prevents false blocks on tokens that just graduated and don't have LP data yet
             if not has_market_data:
-                logger.warning(f"⚠️ RugCheck: No market data for {token_address[:8]} - returning UNKNOWN (not UNLOCKED)")
+                logger.warning(f"⚠️ RugCheck: No market data for {token_address[:8]} - returning UNKNOWN")
                 lp_status = LPLockStatus.UNKNOWN
+            elif lp_unlocked_risk:
+                # Risks array explicitly warns about unlocked LP - this is authoritative
+                logger.warning(f"🚫 RugCheck: LP UNLOCKED risk detected for {token_address[:8]}")
+                lp_status = LPLockStatus.UNLOCKED
             else:
                 total_secured = lp_burned_pct + lp_locked_pct
                 if total_secured >= 95:
                     lp_status = LPLockStatus.LOCKED
                 elif total_secured <= 20:
-                    # We have data showing LP is NOT secured - this is a confirmed UNLOCKED
                     lp_status = LPLockStatus.UNLOCKED
                 else:
-                    # Partial lock - treat as risky but not blocked
                     lp_status = LPLockStatus.UNKNOWN
             
             # Extract authority info
