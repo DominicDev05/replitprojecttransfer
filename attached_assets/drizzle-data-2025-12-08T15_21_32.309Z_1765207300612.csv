@@ -1,0 +1,7 @@
+"check_type","table_name","status"
+"TABLES CHECK","discovered_tokens","✅ EXISTS"
+"TABLES CHECK","entry_chart_patterns","✅ EXISTS"
+"TABLES CHECK","exit_chart_patterns","✅ EXISTS"
+"TABLES CHECK","exit_signals","✅ EXISTS"
+"TABLES CHECK","signal_history","✅ EXISTS"
+"TABLES CHECK","token_performance","✅ EXISTS"

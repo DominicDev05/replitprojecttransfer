@@ -1,0 +1,4 @@
+"table_name","column_name","data_type","status"
+"exit_signals","entry_ai_confidence","double precision","✅"
+"exit_signals","entry_conviction_score","integer","✅"
+"exit_signals","monitoring_session_id","character varying","✅"

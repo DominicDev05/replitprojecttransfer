@@ -1,0 +1,6 @@
+"table_name","column_name","data_type","status"
+"token_performance","conviction_breakdown","text","✅"
+"token_performance","conviction_score","integer","✅"
+"token_performance","entry_confidence","double precision","✅"
+"token_performance","signal_type","character varying","✅"
+"token_performance","similarity_breakdown","text","✅"
