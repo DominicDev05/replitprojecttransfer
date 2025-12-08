@@ -151,17 +151,20 @@ class SimilarityScorer:
         
         if new_mc > 0 and hist_mc > 0:
             mc_ratio = new_mc / hist_mc
-            # Within 2x range (0.5x to 2x)
-            if 0.5 <= mc_ratio <= 2.0:
-                # Scale score based on how close
-                closeness = 1 - abs(1 - mc_ratio)  # 1.0 = perfect match, 0 = edge of range
-                mc_score = 10 * closeness
+            # 🔥 FIX Dec 8, 2025: Tighten to spec: -35% to +75% (0.65x to 1.75x)
+            if 0.65 <= mc_ratio <= 1.75:
+                # Scale score based on how close (1.0 = perfect, edges = 0.55/0.43 closeness)
+                if mc_ratio >= 1.0:
+                    closeness = 1 - ((mc_ratio - 1.0) / 0.75)  # 1.0=1, 1.75=0
+                else:
+                    closeness = 1 - ((1.0 - mc_ratio) / 0.35)  # 1.0=1, 0.65=0
+                mc_score = 10 * max(0, closeness)
                 score += mc_score
-                details['market_cap'] = {'match': True, 'ratio': mc_ratio, 'score': mc_score}
+                details['market_cap'] = {'match': True, 'ratio': round(mc_ratio, 3), 'new_mc': new_mc, 'hist_mc': hist_mc, 'score': round(mc_score, 2)}
             else:
-                details['market_cap'] = {'match': False, 'ratio': mc_ratio, 'score': 0}
+                details['market_cap'] = {'match': False, 'ratio': round(mc_ratio, 3), 'new_mc': new_mc, 'hist_mc': hist_mc, 'score': 0}
         else:
-            details['market_cap'] = {'match': False, 'reason': 'missing_data', 'score': 0}
+            details['market_cap'] = {'match': 'no_data', 'score': 0}
         
         # Liquidity Ratio (8%)
         new_liq = new_token.get('liquidity') or new_token.get('entry_liquidity', 0)
@@ -224,11 +227,12 @@ class SimilarityScorer:
     ) -> Tuple[float, Dict[str, Any]]:
         """
         Technical Pattern Similarity (30% weight)
-        - Candlestick pattern exact match: 10%
+        - Candlestick pattern exact match: 8%
+        - Chart formation match: 4%
         - Trend direction exact match: 8%
-        - Support/resistance position match: 6%
+        - Support/resistance position match: 5%
         - RSI signal match: 3%
-        - Fibonacci level within ±0.1: 3%
+        - Fibonacci level within ±0.1: 2%
         """
         score = 0
         details = {}
@@ -236,27 +240,48 @@ class SimilarityScorer:
         # Get chart pattern data from new token
         chart_patterns = new_token.get('chart_patterns', {})
         
-        # Candlestick Pattern (10%)
+        # Candlestick Pattern (8%)
         # Note: Historical data may not have chart patterns yet - give partial credit
         new_pattern = chart_patterns.get('primary_pattern') or new_token.get('candlestick_pattern', '')
         hist_pattern = historical.get('candlestick_pattern') or historical.get('entry_candlestick_pattern', '')
         
         if new_pattern and hist_pattern and new_pattern.lower() == hist_pattern.lower():
-            score += 10
-            details['candlestick'] = {'match': True, 'pattern': new_pattern, 'score': 10}
+            score += 8
+            details['candlestick'] = {'match': True, 'pattern': new_pattern, 'new_pattern': new_pattern, 'hist_pattern': hist_pattern, 'score': 8}
         elif new_pattern and hist_pattern:
             # Partial match for pattern families
             pattern_family_score = self._get_pattern_family_score(new_pattern, hist_pattern)
             if pattern_family_score > 0:
-                score += pattern_family_score
-                details['candlestick'] = {'match': 'partial', 'new': new_pattern, 'hist': hist_pattern, 'score': pattern_family_score}
+                score += min(pattern_family_score, 4)  # Cap family match at 4 points
+                details['candlestick'] = {'match': 'partial', 'new_pattern': new_pattern, 'hist_pattern': hist_pattern, 'score': min(pattern_family_score, 4)}
             else:
-                details['candlestick'] = {'match': False, 'new': new_pattern, 'hist': hist_pattern, 'score': 0}
+                details['candlestick'] = {'match': False, 'new_pattern': new_pattern, 'hist_pattern': hist_pattern, 'score': 0}
         else:
             # Missing chart pattern data - give partial credit (don't penalize missing data)
-            # Give 6/10 points so technical category can still match with legacy data
-            score += 6
-            details['candlestick'] = {'match': 'no_data', 'score': 6}
+            score += 4
+            details['candlestick'] = {'match': 'no_data', 'new_pattern': new_pattern or 'unknown', 'hist_pattern': hist_pattern or 'unknown', 'score': 4}
+        
+        # Chart Formation (4%) - NEW Dec 8, 2025
+        # Formations: double_bottom, double_top, ascending_triangle, descending_triangle, 
+        # head_shoulders, inverse_head_shoulders, flag, pennant, wedge
+        new_formation = chart_patterns.get('chart_formation') or new_token.get('chart_formation', '')
+        hist_formation = historical.get('chart_formation') or historical.get('entry_chart_formation', '')
+        
+        if new_formation and hist_formation and new_formation.lower() == hist_formation.lower():
+            score += 4
+            details['chart_formation'] = {'match': True, 'formation': new_formation, 'new_formation': new_formation, 'hist_formation': hist_formation, 'score': 4}
+        elif new_formation and hist_formation:
+            # Partial match for formation families (bullish vs bearish)
+            formation_family_score = self._get_formation_family_score(new_formation, hist_formation)
+            if formation_family_score > 0:
+                score += formation_family_score
+                details['chart_formation'] = {'match': 'partial', 'new_formation': new_formation, 'hist_formation': hist_formation, 'score': formation_family_score}
+            else:
+                details['chart_formation'] = {'match': False, 'new_formation': new_formation, 'hist_formation': hist_formation, 'score': 0}
+        else:
+            # Missing formation data - give partial credit
+            score += 2
+            details['chart_formation'] = {'match': 'no_data', 'new_formation': new_formation or 'none', 'hist_formation': hist_formation or 'none', 'score': 2}
         
         # Trend Direction (8%)
         new_trend = chart_patterns.get('primary_signal') or new_token.get('trend_direction', '')
@@ -271,30 +296,28 @@ class SimilarityScorer:
                 details['trend'] = {'match': True, 'trend': new_trend, 'score': 8}
             elif (new_trend_lower in ['bullish', 'uptrend'] and hist_trend_lower in ['bullish', 'uptrend']) or \
                  (new_trend_lower in ['bearish', 'downtrend'] and hist_trend_lower in ['bearish', 'downtrend']):
-                score += 6  # Same direction, different name
-                details['trend'] = {'match': 'partial', 'new': new_trend, 'hist': hist_trend, 'score': 6}
+                score += 5  # Same direction, different name
+                details['trend'] = {'match': 'partial', 'new': new_trend, 'hist': hist_trend, 'score': 5}
             else:
                 details['trend'] = {'match': False, 'new': new_trend, 'hist': hist_trend, 'score': 0}
         else:
             # Missing trend data - give partial credit
-            # Give 5/8 points so technical category can still match with legacy data
-            score += 5
-            details['trend'] = {'match': 'no_data', 'score': 5}
+            score += 4
+            details['trend'] = {'match': 'no_data', 'score': 4}
         
-        # Support/Resistance Position (6%)
+        # Support/Resistance Position (5%)
         new_position = new_token.get('entry_position', '')
         hist_position = historical.get('entry_position', '')
         
         if new_position and hist_position and new_position.lower() == hist_position.lower():
-            score += 6
-            details['sr_position'] = {'match': True, 'position': new_position, 'score': 6}
+            score += 5
+            details['entry_position'] = {'match': True, 'position': new_position, 'score': 5}
         elif not new_position or not hist_position:
             # Missing S/R data - give partial credit
-            # Give 4/6 points so technical category can still match with legacy data
-            score += 4
-            details['sr_position'] = {'match': 'no_data', 'score': 4}
+            score += 3
+            details['entry_position'] = {'match': 'no_data', 'score': 3}
         else:
-            details['sr_position'] = {'match': False, 'new': new_position, 'hist': hist_position, 'score': 0}
+            details['entry_position'] = {'match': False, 'new': new_position, 'hist': hist_position, 'score': 0}
         
         # RSI Signal (3%)
         new_rsi = new_token.get('rsi_signal', '')
@@ -302,16 +325,15 @@ class SimilarityScorer:
         
         if new_rsi and hist_rsi and new_rsi.lower() == hist_rsi.lower():
             score += 3
-            details['rsi'] = {'match': True, 'signal': new_rsi, 'score': 3}
+            details['rsi_signal'] = {'match': True, 'signal': new_rsi, 'score': 3}
         elif not new_rsi or not hist_rsi:
             # Missing RSI data - give partial credit
-            # Give 2/3 points so technical category can still match with legacy data
             score += 2
-            details['rsi'] = {'match': 'no_data', 'score': 2}
+            details['rsi_signal'] = {'match': 'no_data', 'score': 2}
         else:
-            details['rsi'] = {'match': False, 'new': new_rsi, 'hist': hist_rsi, 'score': 0}
+            details['rsi_signal'] = {'match': False, 'new': new_rsi, 'hist': hist_rsi, 'score': 0}
         
-        # Fibonacci Level (3%)
+        # Fibonacci Level (2%)
         new_fib = new_token.get('fibonacci_level', 0)
         hist_fib = historical.get('fibonacci_retracement', 0)
         
@@ -319,7 +341,7 @@ class SimilarityScorer:
             fib_diff = abs(new_fib - hist_fib)
             if fib_diff <= 0.1:
                 closeness = 1 - (fib_diff / 0.1)
-                fib_score = 3 * closeness
+                fib_score = 2 * closeness
                 score += fib_score
                 details['fibonacci'] = {'match': True, 'diff': fib_diff, 'score': fib_score}
             else:
@@ -330,7 +352,7 @@ class SimilarityScorer:
     def _get_pattern_family_score(self, pattern1: str, pattern2: str) -> float:
         """
         Get partial score if patterns are in the same family.
-        Returns 5 for same family, 0 for different families.
+        Returns 4 for same family, 0 for different families.
         """
         if not pattern1 or not pattern2:
             return 0
@@ -339,11 +361,11 @@ class SimilarityScorer:
         p2 = pattern2.lower()
         
         # Define pattern families
-        bullish_patterns = {'hammer', 'inverted_hammer', 'bullish_engulfing', 'morning_star', 
+        bullish_patterns = {'hammer', 'inverted_hammer', 'bullish_engulfing', 'engulfing_bullish', 'morning_star', 
                           'three_white_soldiers', 'piercing', 'doji', 'dragonfly_doji',
                           'strong_uptrend', 'uptrend', 'v_bottom_reversal', 'explosive_pump'}
         
-        bearish_patterns = {'shooting_star', 'bearish_engulfing', 'evening_star', 
+        bearish_patterns = {'shooting_star', 'bearish_engulfing', 'engulfing_bearish', 'evening_star', 
                           'three_black_crows', 'gravestone_doji', 'hanging_man',
                           'strong_downtrend', 'downtrend', 'catastrophic_dump', 'v_top_reversal'}
         
@@ -357,9 +379,41 @@ class SimilarityScorer:
         p2_bearish = any(bp in p2 for bp in bearish_patterns)
         
         if p1_bullish and p2_bullish:
-            return 5
+            return 4
         elif p1_bearish and p2_bearish:
-            return 5
+            return 4
+        
+        return 0
+    
+    def _get_formation_family_score(self, formation1: str, formation2: str) -> float:
+        """
+        Get partial score if chart formations are in the same family.
+        Returns 2 for same family (bullish/bearish), 0 for different families.
+        """
+        if not formation1 or not formation2:
+            return 0
+        
+        f1 = formation1.lower()
+        f2 = formation2.lower()
+        
+        # Define formation families
+        bullish_formations = {'double_bottom', 'ascending_triangle', 'inverse_head_shoulders', 
+                             'flag', 'pennant', 'wedge_bullish', 'cup_and_handle'}
+        
+        bearish_formations = {'double_top', 'descending_triangle', 'head_shoulders', 
+                             'head_and_shoulders', 'wedge_bearish', 'rising_wedge'}
+        
+        # Check if both in same family
+        f1_bullish = any(bf in f1 for bf in bullish_formations)
+        f2_bullish = any(bf in f2 for bf in bullish_formations)
+        
+        f1_bearish = any(bf in f1 for bf in bearish_formations)
+        f2_bearish = any(bf in f2 for bf in bearish_formations)
+        
+        if f1_bullish and f2_bullish:
+            return 2
+        elif f1_bearish and f2_bearish:
+            return 2
         
         return 0
     
@@ -438,9 +492,30 @@ class SimilarityScorer:
             score += 2
             details['users'] = {'match': 'no_data', 'score': 2}
         
-        # Influencer presence (2%) - simplified
-        score += 2  # Give baseline credit
-        details['influencers'] = {'match': 'baseline', 'score': 2}
+        # Influencer Presence (2%) - Compare brackets: none, some, many
+        new_influencers = new_token.get('influencer_count', 0) or new_token.get('entry_influencer_count', 0) or 0
+        hist_influencers = historical.get('influencer_count', 0) or historical.get('entry_influencer_count', 0) or 0
+        
+        def get_influencer_bracket(count):
+            if count is None or count == 0:
+                return 'none'
+            elif count <= 3:
+                return 'some'
+            else:
+                return 'many'
+        
+        new_bracket = get_influencer_bracket(new_influencers)
+        hist_bracket = get_influencer_bracket(hist_influencers)
+        
+        if new_bracket == hist_bracket:
+            score += 2
+            details['influencer_presence'] = {'match': True, 'bracket': new_bracket, 'new_count': new_influencers, 'hist_count': hist_influencers, 'score': 2}
+        elif (new_bracket in ['none', 'some'] and hist_bracket in ['none', 'some']):
+            # Adjacent brackets - partial match
+            score += 1
+            details['influencer_presence'] = {'match': 'partial', 'new_bracket': new_bracket, 'hist_bracket': hist_bracket, 'score': 1}
+        else:
+            details['influencer_presence'] = {'match': False, 'new_bracket': new_bracket, 'hist_bracket': hist_bracket, 'score': 0}
         
         return score, details
     
@@ -454,7 +529,7 @@ class SimilarityScorer:
         - Token age within ±6 hours: 5%
         - Lifecycle stage exact match: 5%
         - Peak distance within ±15%: 3%
-        - Entry position match: 2%
+        - Distance from support within ±20%: 2%
         """
         score = 0
         details = {}
@@ -463,45 +538,69 @@ class SimilarityScorer:
         new_age = new_token.get('age_hours') or new_token.get('entry_age_hours', 0)
         hist_age = historical.get('age_hours') or historical.get('entry_age_hours', 0)
         
-        if new_age is not None and hist_age is not None:
+        if new_age is not None and hist_age is not None and new_age > 0 and hist_age > 0:
             age_diff = abs(new_age - hist_age)
             if age_diff <= 6:
                 closeness = 1 - (age_diff / 6)
                 age_score = 5 * closeness
                 score += age_score
-                details['age'] = {'match': True, 'diff_hours': age_diff, 'score': age_score}
+                details['token_age'] = {'match': True, 'diff_hours': age_diff, 'new_age': new_age, 'hist_age': hist_age, 'score': age_score}
             else:
-                details['age'] = {'match': False, 'diff_hours': age_diff, 'score': 0}
+                details['token_age'] = {'match': False, 'diff_hours': age_diff, 'new_age': new_age, 'hist_age': hist_age, 'score': 0}
         else:
-            details['age'] = {'match': False, 'reason': 'missing_data', 'score': 0}
+            # Missing age data - give partial credit
+            score += 2
+            details['token_age'] = {'match': 'no_data', 'score': 2}
         
         # Lifecycle Stage (5%)
         new_stage = new_token.get('lifecycle_stage', '')
-        hist_stage = historical.get('lifecycle_stage_at_entry', '')
+        hist_stage = historical.get('lifecycle_stage_at_entry', '') or historical.get('lifecycle_stage', '')
         
         if new_stage and hist_stage and new_stage.lower() == hist_stage.lower():
             score += 5
-            details['lifecycle'] = {'match': True, 'stage': new_stage, 'score': 5}
+            details['lifecycle_stage'] = {'match': True, 'stage': new_stage, 'score': 5}
+        elif not new_stage or not hist_stage:
+            # Missing lifecycle data - give partial credit
+            score += 2
+            details['lifecycle_stage'] = {'match': 'no_data', 'score': 2}
         else:
-            details['lifecycle'] = {'match': False, 'new': new_stage, 'hist': hist_stage, 'score': 0}
+            details['lifecycle_stage'] = {'match': False, 'new': new_stage, 'hist': hist_stage, 'score': 0}
         
         # Peak Distance (3%)
         new_peak = new_token.get('peak_distance_pct', 0)
         hist_peak = historical.get('peak_distance_pct', 0)
         
-        if new_peak is not None and hist_peak is not None:
-            peak_diff = abs(new_peak - hist_peak)
+        if new_peak is not None and hist_peak is not None and (new_peak > 0 or hist_peak > 0):
+            peak_diff = abs((new_peak or 0) - (hist_peak or 0))
             if peak_diff <= 15:
                 closeness = 1 - (peak_diff / 15)
                 peak_score = 3 * closeness
                 score += peak_score
-                details['peak_distance'] = {'match': True, 'diff': peak_diff, 'score': peak_score}
+                details['peak_distance_pct'] = {'match': True, 'diff': peak_diff, 'new_peak': new_peak, 'hist_peak': hist_peak, 'score': peak_score}
             else:
-                details['peak_distance'] = {'match': False, 'diff': peak_diff, 'score': 0}
+                details['peak_distance_pct'] = {'match': False, 'diff': peak_diff, 'new_peak': new_peak, 'hist_peak': hist_peak, 'score': 0}
+        else:
+            # Missing peak data - give partial credit
+            score += 1
+            details['peak_distance_pct'] = {'match': 'no_data', 'score': 1}
         
-        # Entry timing quality (2%) - baseline
-        score += 2
-        details['timing'] = {'match': 'baseline', 'score': 2}
+        # Distance from Support (2%) - NEW Dec 8, 2025
+        new_dist_support = new_token.get('distance_from_support_pct', 0)
+        hist_dist_support = historical.get('distance_from_support_pct', 0)
+        
+        if new_dist_support is not None and hist_dist_support is not None and (new_dist_support > 0 or hist_dist_support > 0):
+            dist_diff = abs((new_dist_support or 0) - (hist_dist_support or 0))
+            if dist_diff <= 20:
+                closeness = 1 - (dist_diff / 20)
+                dist_score = 2 * closeness
+                score += dist_score
+                details['distance_from_support_pct'] = {'match': True, 'diff': dist_diff, 'new_dist': new_dist_support, 'hist_dist': hist_dist_support, 'score': dist_score}
+            else:
+                details['distance_from_support_pct'] = {'match': False, 'diff': dist_diff, 'new_dist': new_dist_support, 'hist_dist': hist_dist_support, 'score': 0}
+        else:
+            # Missing support distance data - give partial credit
+            score += 1
+            details['distance_from_support_pct'] = {'match': 'no_data', 'score': 1}
         
         return score, details
     
@@ -519,17 +618,61 @@ class SimilarityScorer:
         score = 0
         details = {}
         
-        # For Pump.fun tokens, LP is always locked
-        # Give baseline security score since all passed security gate
-        score += 8
-        details['lp_lock'] = {'match': True, 'score': 3}
-        details['security_tier'] = {'match': 'baseline', 'score': 5}
+        # Holder Concentration Tier (5%)
+        # Tiers: low (0-25%), medium (25-50%), high (>50%)
+        new_concentration = new_token.get('holder_concentration', 0) or new_token.get('top_holder_pct', 0)
+        hist_concentration = historical.get('holder_concentration', 0) or historical.get('top_holder_pct', 0)
         
-        # Wallet cluster risk (2%)
-        # Both tokens passed security gate, so they have similar risk profiles
-        # Give partial credit
-        score += 2
-        details['cluster_risk'] = {'match': 'baseline', 'score': 2}
+        def get_concentration_tier(pct):
+            if pct is None or pct == 0:
+                return 'unknown'
+            elif pct <= 25:
+                return 'low'
+            elif pct <= 50:
+                return 'medium'
+            else:
+                return 'high'
+        
+        new_tier = get_concentration_tier(new_concentration)
+        hist_tier = get_concentration_tier(hist_concentration)
+        
+        if new_tier == hist_tier and new_tier != 'unknown':
+            score += 5
+            details['holder_concentration'] = {'match': True, 'tier': new_tier, 'new_pct': new_concentration, 'hist_pct': hist_concentration, 'score': 5}
+        elif new_tier == 'unknown' or hist_tier == 'unknown':
+            # Missing concentration data - give partial credit
+            score += 3
+            details['holder_concentration'] = {'match': 'no_data', 'new_tier': new_tier, 'hist_tier': hist_tier, 'score': 3}
+        else:
+            # Different tiers
+            details['holder_concentration'] = {'match': False, 'new_tier': new_tier, 'hist_tier': hist_tier, 'new_pct': new_concentration, 'hist_pct': hist_concentration, 'score': 0}
+        
+        # LP Lock Status (3%)
+        new_lp_locked = new_token.get('lp_locked', True)  # Pump.fun tokens default to locked
+        hist_lp_locked = historical.get('lp_locked', True)
+        
+        if new_lp_locked == hist_lp_locked:
+            score += 3
+            details['lp_lock_status'] = {'match': True, 'status': 'locked' if new_lp_locked else 'unlocked', 'score': 3}
+        else:
+            details['lp_lock_status'] = {'match': False, 'new_status': 'locked' if new_lp_locked else 'unlocked', 
+                                         'hist_status': 'locked' if hist_lp_locked else 'unlocked', 'score': 0}
+        
+        # Wallet Cluster Risk (2%)
+        # Risk levels: none, low, medium, high
+        new_cluster_risk = new_token.get('cluster_risk', 'none') or 'none'
+        hist_cluster_risk = historical.get('cluster_risk', 'none') or 'none'
+        
+        if new_cluster_risk == hist_cluster_risk:
+            score += 2
+            details['wallet_cluster_risk'] = {'match': True, 'risk': new_cluster_risk, 'score': 2}
+        else:
+            # Different risk levels - give partial if both are low-none
+            if new_cluster_risk in ['none', 'low'] and hist_cluster_risk in ['none', 'low']:
+                score += 1
+                details['wallet_cluster_risk'] = {'match': 'partial', 'new_risk': new_cluster_risk, 'hist_risk': hist_cluster_risk, 'score': 1}
+            else:
+                details['wallet_cluster_risk'] = {'match': False, 'new_risk': new_cluster_risk, 'hist_risk': hist_cluster_risk, 'score': 0}
         
         return score, details
     
@@ -613,12 +756,13 @@ class SimilarityScorer:
             
             # 🆕 Dec 8, 2025: Aggregate sub-factor details for full AI learning
             # Define all sub-factors per category (must match keys in _calculate_*_similarity methods)
+            # UPDATED Dec 8, 2025: Expanded to 21 sub-factors: market(4) + technical(6) + social(4) + lifecycle(4) + security(3)
             subfactor_keys = {
                 'market': ['market_cap', 'liquidity_ratio', 'volume', 'vol_mc_ratio'],
-                'technical': ['candlestick', 'trend', 'sr_position', 'rsi', 'fibonacci'],
-                'social': ['social_score', 'tweets', 'users', 'influencers'],
-                'lifecycle': ['age', 'lifecycle', 'peak_distance', 'timing'],
-                'security': ['security_tier', 'lp_lock', 'cluster_risk']
+                'technical': ['candlestick', 'chart_formation', 'trend', 'entry_position', 'rsi_signal', 'fibonacci'],
+                'social': ['social_score', 'tweets', 'users', 'influencer_presence'],
+                'lifecycle': ['token_age', 'lifecycle_stage', 'peak_distance_pct', 'distance_from_support_pct'],
+                'security': ['holder_concentration', 'lp_lock_status', 'wallet_cluster_risk']
             }
             
             # Initialize sub-factor aggregation
@@ -627,6 +771,13 @@ class SimilarityScorer:
             for cat, subfactors in subfactor_keys.items():
                 subfactor_totals[cat] = {sf: 0.0 for sf in subfactors}
                 subfactor_match_counts[cat] = {sf: 0 for sf in subfactors}
+            
+            # 🆕 Dec 8, 2025: Track pattern statistics for AI learning
+            # This tracks which specific candlestick patterns and chart formations appear in similar winning/losing tokens
+            pattern_stats = {
+                'candlestick_patterns': {},  # {pattern_name: {count, win_count, win_rate}}
+                'chart_formations': {}  # {formation_name: {count, win_count, win_rate}}
+            }
             
             for m in similar_tokens:
                 # 🔥 FIX Dec 8, 2025: Guard against matches missing breakdown/matched_categories
@@ -644,6 +795,9 @@ class SimilarityScorer:
                         matched_category_counts[cat] += 1
                 
                 # 🆕 Dec 8, 2025: Aggregate sub-factor details
+                token_roi = m['token'].get('total_roi_pct', 0) or 0
+                is_winner = token_roi > 0
+                
                 for cat, cat_details in details.items():
                     if cat not in subfactor_keys:
                         continue
@@ -659,6 +813,25 @@ class SimilarityScorer:
                             subfactor_totals[cat][sf] += sf_score
                             if sf_matched and sf_matched != False and sf_matched != 'no_data':
                                 subfactor_match_counts[cat][sf] += 1
+                            
+                            # 🆕 Dec 8, 2025: Track specific pattern names for pattern_stats
+                            if sf == 'candlestick':
+                                pattern_name = sf_data.get('hist_pattern') or sf_data.get('pattern', '')
+                                if pattern_name and pattern_name != 'unknown':
+                                    if pattern_name not in pattern_stats['candlestick_patterns']:
+                                        pattern_stats['candlestick_patterns'][pattern_name] = {'count': 0, 'win_count': 0}
+                                    pattern_stats['candlestick_patterns'][pattern_name]['count'] += 1
+                                    if is_winner:
+                                        pattern_stats['candlestick_patterns'][pattern_name]['win_count'] += 1
+                            
+                            elif sf == 'chart_formation':
+                                formation_name = sf_data.get('hist_formation') or sf_data.get('formation', '')
+                                if formation_name and formation_name != 'none':
+                                    if formation_name not in pattern_stats['chart_formations']:
+                                        pattern_stats['chart_formations'][formation_name] = {'count': 0, 'win_count': 0}
+                                    pattern_stats['chart_formations'][formation_name]['count'] += 1
+                                    if is_winner:
+                                        pattern_stats['chart_formations'][formation_name]['win_count'] += 1
             
             num_similar = len(similar_tokens)
             
@@ -676,6 +849,19 @@ class SimilarityScorer:
                         'match_rate': match_rate
                     }
             
+            # 🆕 Dec 8, 2025: Calculate win rates for pattern_stats
+            for pattern_name, stats in pattern_stats['candlestick_patterns'].items():
+                if stats['count'] > 0:
+                    stats['win_rate'] = round(stats['win_count'] / stats['count'] * 100, 1)
+                else:
+                    stats['win_rate'] = 0
+            
+            for formation_name, stats in pattern_stats['chart_formations'].items():
+                if stats['count'] > 0:
+                    stats['win_rate'] = round(stats['win_count'] / stats['count'] * 100, 1)
+                else:
+                    stats['win_rate'] = 0
+            
             avg_breakdown = {
                 'market': round(category_totals['market'] / num_similar, 1),
                 'technical': round(category_totals['technical'] / num_similar, 1),
@@ -684,10 +870,12 @@ class SimilarityScorer:
                 'security': round(category_totals['security'] / num_similar, 1),
                 'matched_category_counts': matched_category_counts,
                 'num_similar_tokens': num_similar,
-                'detail_matrix': detail_matrix  # 🆕 Dec 8, 2025: Full sub-factor breakdown for AI learning
+                'detail_matrix': detail_matrix,  # 🆕 Dec 8, 2025: Full sub-factor breakdown for AI learning
+                'pattern_stats': pattern_stats  # 🆕 Dec 8, 2025: Pattern-level win rate tracking
             }
             logger.info(f"📊 [BREAKDOWN] Avg per category: M={avg_breakdown['market']:.1f} T={avg_breakdown['technical']:.1f} S={avg_breakdown['social']:.1f} L={avg_breakdown['lifecycle']:.1f} Sec={avg_breakdown['security']:.1f}")
-            logger.info(f"📊 [DETAIL_MATRIX] Sub-factors captured for AI learning: {sum(len(v) for v in detail_matrix.values())} indicators across 5 categories")
+            logger.info(f"📊 [DETAIL_MATRIX] Sub-factors captured: {sum(len(v) for v in detail_matrix.values())} indicators across 5 categories")
+            logger.info(f"📊 [PATTERN_STATS] Candlestick patterns: {len(pattern_stats['candlestick_patterns'])}, Chart formations: {len(pattern_stats['chart_formations'])}")
         
         # Log comprehensive results
         logger.info(f"📊 [SimilarityScorer] Results for {token_name}:")

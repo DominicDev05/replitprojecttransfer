@@ -110,14 +110,14 @@ SignalHistory and TokenPerformance tables now store detailed breakdown data for 
 - `conviction_breakdown`: Detailed conviction factor analysis (ML predictions, adaptive weights, base/enhanced scores)
 
 **Sub-Factor Detail Matrix (Dec 8, 2025 - GRANULAR AI LEARNING):**
-The similarity_breakdown now includes a `detail_matrix` with 19 individual sub-factors tracked across all 5 categories:
-- **Market** (4): market_cap, liquidity_ratio, volume, vol_mc_ratio
-- **Technical** (5): candlestick, trend, sr_position, rsi, fibonacci
-- **Social** (4): social_score, tweets, users, influencers
-- **Lifecycle** (4): age, lifecycle, peak_distance, timing
-- **Security** (3): security_tier, lp_lock, cluster_risk
+The similarity_breakdown now includes a `detail_matrix` with 21 individual sub-factors tracked across all 5 categories:
+- **Market** (4): market_cap (-35% to +75%), liquidity_ratio (±15%), volume (3x), vol_mc_ratio (±50%)
+- **Technical** (6): candlestick (exact pattern match), chart_formation (formation match), trend (direction), entry_position (at_support/at_resistance/mid_range), rsi_signal (overbought/oversold/neutral), fibonacci (±0.1)
+- **Social** (4): social_score (±15 pts), tweets (±30%), users (±30%), influencer_presence (none/some/many brackets)
+- **Lifecycle** (4): token_age (±6 hours), lifecycle_stage (birth/growth/maturity/peak/decline), peak_distance_pct (±15%), distance_from_support_pct (±20%)
+- **Security** (3): holder_concentration (low/medium/high tiers), lp_lock_status (locked/unlocked), wallet_cluster_risk (risk level)
 
-Each sub-factor tracks: `avg_score` (average across similar matches), `match_count` (how many matched), `match_rate` (% that matched). This enables AI to learn which exact indicators correlate with wins vs losses, not just category-level patterns.
+Each sub-factor tracks: `avg_score` (average across similar matches), `match_count` (how many matched), `match_rate` (% that matched). Additionally, `pattern_stats` tracks specific candlestick patterns and chart formations with their individual win rates across similar tokens. This enables AI to learn which exact indicators and patterns correlate with wins vs losses.
 
 This enables post-outcome analysis to understand which specific categories predict successful trades. Data integrity is ensured via:
 - Primary matching: Uses `monitoring_session_id` to link exits to correct entry signals
