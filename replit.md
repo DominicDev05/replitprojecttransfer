@@ -30,15 +30,15 @@ Security gate now has **DEX-AWARE liquidity lock verification**. Different rules
 - Holder concentration checks DISABLED (LP holds 50%+)
 - Only freeze/cluster/honeypot checks block
 
-**PUMPSWAP TOKENS (dexId = "pumpswap") - CRITICAL FIX Dec 8, 2025:**
+**PUMPSWAP TOKENS (dexId = "pumpswap") - RUGCHECK INTEGRATION Dec 8, 2025:**
 - ⚠️ PumpSwap is an AMM - LP CAN be removed/rugged after graduation!
 - **NOT treated like Pump.fun** - LP lock NOT inherited from graduation
-- LP Lock verification uses 3-state system (Dec 8 bugfix v2):
-  - **LOCKED** (confirmed) → PASS (no penalty)
-  - **UNLOCKED** (confirmed) → BLOCK (high rug risk)
-  - **UNKNOWN** (no data) → ALLOW with 15% confidence penalty
-- Most PumpSwap tokens don't have LP data in DexScreener, so UNKNOWN = ALLOW with penalty
-- Prevents false rejections while still catching confirmed unlocked LP rugs
+- Uses **RugCheck API** (free, no key required) for definitive LP verification:
+  - **LOCKED** (RugCheck confirms burned/locked) → PASS (no penalty)
+  - **UNLOCKED** (RugCheck confirms NOT locked) → BLOCK (high rug risk)
+  - **UNKNOWN** (API error/no data) → ALLOW with 10% confidence penalty
+- Falls back to DexScreener if RugCheck fails (15% penalty for unknown)
+- No more false penalties on legitimate tokens with locked LP!
 
 **RAYDIUM TOKENS (dexId = "raydium"):**
 - ⚠️ Pure Raydium tokens still require LP lock verification

@@ -1340,100 +1340,92 @@ class PumpFunSecurityGate:
             if 'holders' in unknown_checks:
                 logger.warning(f"   ⚠️ Cluster check was UNKNOWN - holder data unavailable")
         
-        # 🔥 CRITICAL FIX Dec 8, 2025: PumpSwap tokens CAN BE RUGGED!
-        # User evidence: Multiple PumpSwap tokens showed <$1 liquidity despite passing security
-        # Reality: PumpSwap is an AMM where LP can be removed - NOT the same as Pump.fun bonding curve
-        # 
-        # 🔧 BUGFIX Dec 8, 2025 (v2): Don't BLOCK when LP data is missing - only when CONFIRMED unlocked
-        # Most PumpSwap tokens don't have LP lock data in DexScreener, so missing = UNKNOWN, not BLOCK
+        # 🔥 RUGCHECK INTEGRATION Dec 8, 2025: Definitive LP lock verification
+        # Uses free RugCheck API to get actual LP burn/lock status instead of guessing
+        # Replaces DexScreener-based checks which often have missing data
         is_pumpswap = dex_id and dex_id.lower() in ('pumpswap', 'pumpswap-v2')
         
         # LP Lock verification for non-Pump.fun tokens (PumpSwap, Raydium, etc.)
         if not is_pumpfun:
-            # States: LOCKED (confirmed), UNLOCKED (confirmed), UNKNOWN (no data)
-            lp_lock_status = "UNKNOWN"  # Default: we don't know
+            from rugcheck_adapter import get_rugcheck_adapter, LPLockStatus
+            
+            dex_label = "PUMPSWAP" if is_pumpswap else "RAYDIUM/AMM"
+            lp_lock_status = "UNKNOWN"
             lp_lock_source = "none"
             lp_lock_confidence_penalty = 0.0
             
-            if dexscreener_data:
-                # Check explicit lock indicators
-                if dexscreener_data.get('is_liquidity_locked') == True:
-                    lp_lock_status = "LOCKED"
-                    lp_lock_source = "dexscreener.is_liquidity_locked"
-                elif dexscreener_data.get('is_liquidity_locked') == False:
-                    lp_lock_status = "UNLOCKED"
-                    lp_lock_source = "dexscreener.is_liquidity_locked=false"
+            try:
+                # Use RugCheck API for definitive LP status
+                rugcheck = get_rugcheck_adapter()
+                rugcheck_result = rugcheck.get_token_report(token_address)
                 
-                if lp_lock_status == "UNKNOWN" and 'pairs' in dexscreener_data:
+                if rugcheck_result.lp_status == LPLockStatus.LOCKED:
+                    lp_lock_status = "LOCKED"
+                    lp_lock_source = f"RugCheck: {rugcheck_result.get_lp_lock_source()}"
+                    logger.info(f"✅ RUGCHECK LP VERIFIED: {token_address[:8]} - {lp_lock_source}")
+                    
+                elif rugcheck_result.lp_status == LPLockStatus.UNLOCKED:
+                    lp_lock_status = "UNLOCKED"
+                    lp_lock_source = f"RugCheck: {rugcheck_result.get_lp_lock_source()}"
+                    
+                    # ❌ BLOCK: Confirmed unlocked LP = high rug risk
+                    logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - {dex_label} UNLOCKED LP (RugCheck)")
+                    logger.error(f"   📍 DEX: {dex_id or 'unknown'} - {lp_lock_source}")
+                    logger.error(f"   🔒 Risk Score: {rugcheck_result.risk_score}, Level: {rugcheck_result.risk_level}")
+                    
+                    duration = time.time() - start_time
+                    return (False, {
+                        'token_address': token_address,
+                        'is_safe': False,
+                        'rejection_reason': f'{dex_label}_UNLOCKED_LP: {lp_lock_source}',
+                        'dex_platform': dex_id or 'unknown',
+                        'verification_time': duration,
+                        'lp_locked': False,
+                        'lp_lock_source': lp_lock_source,
+                        'rugcheck_risk_score': rugcheck_result.risk_score,
+                        'rugcheck_risk_level': rugcheck_result.risk_level,
+                        'risk_explanation': f'{dex_label} tokens with unlocked LP can be rugged.',
+                        'blocked_by': 'RUGCHECK_UNLOCKED_LP'
+                    })
+                    
+                else:
+                    # UNKNOWN from RugCheck - apply small penalty but allow
+                    lp_lock_status = "UNKNOWN"
+                    lp_lock_source = f"RugCheck: {rugcheck_result.error or 'No definitive LP data'}"
+                    lp_lock_confidence_penalty = 0.10  # 10% penalty for unknown
+                    
+                    logger.warning(f"⚠️ RUGCHECK LP UNKNOWN: {token_address[:8]} - {dex_label}")
+                    logger.warning(f"   📍 Source: {lp_lock_source}")
+                    logger.warning(f"   📊 Applying 10% confidence penalty, ALLOWING token")
+                    
+                    holder_result.confidence_penalty = max(holder_result.confidence_penalty, lp_lock_confidence_penalty)
+                    
+            except Exception as e:
+                # RugCheck failed - fall back to DexScreener data with penalty
+                logger.warning(f"⚠️ RugCheck API failed for {token_address[:8]}: {e}")
+                
+                # Try DexScreener as fallback
+                if dexscreener_data:
                     pairs = dexscreener_data.get('pairs', [])
                     if pairs:
                         pair = pairs[0]
-                        
-                        # Check pair.liquidity.locked
-                        liquidity_locked = pair.get('liquidity', {}).get('locked')
-                        if liquidity_locked == True:
+                        lp_burn_pct = pair.get('info', {}).get('lpBurnedPercent', 0)
+                        if lp_burn_pct >= 95:
                             lp_lock_status = "LOCKED"
-                            lp_lock_source = "pair.liquidity.locked"
-                        elif liquidity_locked == False:
-                            lp_lock_status = "UNLOCKED"
-                            lp_lock_source = "pair.liquidity.locked=false"
-                        
-                        # Check pair.info.locked
-                        if lp_lock_status == "UNKNOWN":
-                            info_locked = pair.get('info', {}).get('locked')
-                            if info_locked == True:
-                                lp_lock_status = "LOCKED"
-                                lp_lock_source = "pair.info.locked"
-                            elif info_locked == False:
-                                lp_lock_status = "UNLOCKED"
-                                lp_lock_source = "pair.info.locked=false"
-                        
-                        # Check LP burn percentage
-                        if lp_lock_status == "UNKNOWN":
-                            lp_burn_pct = pair.get('info', {}).get('lpBurnedPercent', 0)
-                            if lp_burn_pct >= 95:
-                                lp_lock_status = "LOCKED"
-                                lp_lock_source = f"LP burned {lp_burn_pct:.1f}%"
-                            elif lp_burn_pct > 0 and lp_burn_pct < 50:
-                                # Low burn = likely unlocked
-                                lp_lock_status = "UNLOCKED"
-                                lp_lock_source = f"LP only {lp_burn_pct:.1f}% burned"
-            
-            dex_label = "PUMPSWAP" if is_pumpswap else "RAYDIUM/AMM"
-            
-            # Decision based on LP lock status
-            if lp_lock_status == "UNLOCKED":
-                # ❌ BLOCK: Confirmed unlocked LP = high rug risk
-                logger.error(f"🚫 SECURITY BLOCK: {token_address[:8]} - {dex_label} CONFIRMED UNLOCKED LP")
-                logger.error(f"   📍 DEX: {dex_id or 'unknown'} - LP lock CONFIRMED UNLOCKED")
-                logger.error(f"   🔒 Source: {lp_lock_source}")
-                
-                duration = time.time() - start_time
-                return (False, {
-                    'token_address': token_address,
-                    'is_safe': False,
-                    'rejection_reason': f'{dex_label}_UNLOCKED_LP: DEX={dex_id or "unknown"}, LP CONFIRMED unlocked',
-                    'dex_platform': dex_id or 'unknown',
-                    'verification_time': duration,
-                    'lp_locked': False,
-                    'lp_lock_source': lp_lock_source,
-                    'risk_explanation': f'{dex_label} tokens with unlocked LP can be rugged.',
-                    'blocked_by': 'LP_LOCK_CONFIRMED_UNLOCKED'
-                })
-            elif lp_lock_status == "LOCKED":
-                # ✅ PASS: Confirmed locked LP
-                logger.info(f"✅ LP LOCK VERIFIED: {token_address[:8]} - {lp_lock_source}")
-            else:
-                # ⚠️ UNKNOWN: No LP data available - apply confidence penalty but ALLOW
-                # This is critical: most PumpSwap tokens don't have LP lock data in DexScreener
-                lp_lock_confidence_penalty = 0.15 if is_pumpswap else 0.20  # Lower penalty for PumpSwap
-                logger.warning(f"⚠️ LP LOCK UNKNOWN: {token_address[:8]} - {dex_label} (no LP data available)")
-                logger.warning(f"   📍 DEX: {dex_id or 'unknown'} - Applying {lp_lock_confidence_penalty*100:.0f}% confidence penalty")
-                logger.warning(f"   📊 ALLOWING with reduced confidence (Dec 8 bugfix v2)")
-                
-                # Add penalty to total (will be applied later in confidence calculation)
-                # Store in holder_result for now since it has confidence_penalty field
-                holder_result.confidence_penalty = max(holder_result.confidence_penalty, lp_lock_confidence_penalty)
+                            lp_lock_source = f"DexScreener fallback: LP burned {lp_burn_pct:.1f}%"
+                            logger.info(f"✅ LP LOCK (DexScreener fallback): {token_address[:8]} - {lp_lock_source}")
+                        else:
+                            lp_lock_status = "UNKNOWN"
+                            lp_lock_source = "RugCheck failed, DexScreener no lock data"
+                            lp_lock_confidence_penalty = 0.15  # 15% penalty for fallback unknown
+                            holder_result.confidence_penalty = max(holder_result.confidence_penalty, lp_lock_confidence_penalty)
+                            logger.warning(f"⚠️ LP UNKNOWN (fallback): {token_address[:8]} - Applying 15% penalty")
+                else:
+                    lp_lock_status = "UNKNOWN"
+                    lp_lock_source = "RugCheck failed, no DexScreener data"
+                    lp_lock_confidence_penalty = 0.15
+                    holder_result.confidence_penalty = max(holder_result.confidence_penalty, lp_lock_confidence_penalty)
+                    logger.warning(f"⚠️ LP UNKNOWN (no data): {token_address[:8]} - Applying 15% penalty")
         
         # ✅ ALL CHECKS PASSED
         duration = time.time() - start_time

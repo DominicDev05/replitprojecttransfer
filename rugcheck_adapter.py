@@ -182,8 +182,7 @@ class RugCheckAdapter:
     def _parse_report(self, token_address: str, data: Dict[str, Any]) -> RugCheckResult:
         """Parse RugCheck API response into structured result"""
         try:
-            # Extract LP information
-            # RugCheck uses different field names depending on version
+            # Extract LP information from markets
             markets = data.get('markets', [])
             
             lp_burned_pct = 0.0
@@ -192,20 +191,30 @@ class RugCheckAdapter:
             # Check markets for LP info
             for market in markets:
                 lp = market.get('lp', {})
-                burned = lp.get('lpBurned', 0) or 0
-                locked = lp.get('lpLocked', 0) or 0
                 
-                # Use the highest values found
-                if burned > lp_burned_pct:
-                    lp_burned_pct = burned * 100 if burned <= 1 else burned
-                if locked > lp_locked_pct:
-                    lp_locked_pct = locked * 100 if locked <= 1 else locked
-            
-            # Also check top-level fields
-            if 'lpLockedPct' in data:
-                lp_locked_pct = max(lp_locked_pct, data.get('lpLockedPct', 0))
-            if 'lpBurnedPct' in data:
-                lp_burned_pct = max(lp_burned_pct, data.get('lpBurnedPct', 0))
+                # Primary method: Compare reserveSupply vs currentSupply
+                # If currentSupply = 0 and reserveSupply > 0, LP is 100% burned
+                reserve_supply = lp.get('reserveSupply', 0) or 0
+                current_supply = lp.get('currentSupply', 0) or 0
+                
+                if reserve_supply > 0:
+                    if current_supply == 0:
+                        lp_burned_pct = 100.0
+                    else:
+                        burned_amount = reserve_supply - current_supply
+                        lp_burned_pct = max(lp_burned_pct, (burned_amount / reserve_supply) * 100)
+                
+                # Also check mintLPAccount.supply = 0 (confirms burn)
+                mint_lp_account = market.get('mintLPAccount', {})
+                if mint_lp_account.get('supply', -1) == 0:
+                    lp_burned_pct = 100.0
+                
+                # Check lockers info if available
+                lockers = data.get('lockers', [])
+                if lockers:
+                    total_locked = sum(l.get('amount', 0) for l in lockers)
+                    if reserve_supply > 0 and total_locked > 0:
+                        lp_locked_pct = max(lp_locked_pct, (total_locked / reserve_supply) * 100)
             
             # Determine LP lock status
             total_secured = lp_burned_pct + lp_locked_pct
@@ -237,11 +246,12 @@ class RugCheckAdapter:
                 if 'freeze' in risk_name and 'authority' in risk_name:
                     freeze_authority_disabled = False
             
-            # Get top holders info
+            # Get top holders info (pct is already in percentage format, not decimal)
             top_holders = data.get('topHolders', [])
             top_holder_pct = 0.0
             if top_holders:
-                top_holder_pct = top_holders[0].get('pct', 0) * 100 if top_holders[0].get('pct', 0) <= 1 else top_holders[0].get('pct', 0)
+                # RugCheck returns pct as percentage (e.g., 16.11 = 16.11%)
+                top_holder_pct = top_holders[0].get('pct', 0) or 0.0
             
             # Get overall risk assessment
             risk_score = data.get('score', 50)  # Default to medium risk
