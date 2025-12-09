@@ -596,17 +596,42 @@ def _update_token_performance(token_address: str) -> None:
                 entry_signal_type = getattr(signal_record, 'signal_type', None)
                 entry_lifecycle_stage = getattr(signal_record, 'lifecycle_stage', None)
                 entry_trend_direction = getattr(signal_record, 'trend_direction', None)
-                entry_trend_score = getattr(signal_record, 'trend_score', None)
-                entry_chart_pattern = getattr(signal_record, 'entry_chart_pattern', None)
-                entry_chart_formation = getattr(signal_record, 'entry_chart_formation', None)
-                entry_rsi_signal_val = getattr(signal_record, 'entry_rsi_signal', None)
-                entry_position_val = getattr(signal_record, 'entry_position', None)
-                entry_primary_signal_val = getattr(signal_record, 'entry_primary_signal', None)
                 
-                # Pattern matching data
+                # Pattern matching data from SignalHistory
                 similarity_score_val = getattr(signal_record, 'similarity_score', None)
                 pattern_match_count_val = getattr(signal_record, 'pattern_match_count', None)
                 historical_win_rate_val = getattr(signal_record, 'historical_win_rate', None)
+                
+                # 🔥 FIX Dec 9, 2025: Fetch chart pattern data from EntryChartPatterns table
+                # These fields are NOT stored in SignalHistory - they're in EntryChartPatterns!
+                entry_trend_score = None
+                entry_chart_pattern = None
+                entry_chart_formation = None
+                entry_rsi_signal_val = None
+                entry_position_val = None
+                entry_primary_signal_val = None
+                
+                try:
+                    from models import EntryChartPatterns
+                    # Find the entry chart pattern record for this token around the signal time
+                    entry_pattern = EntryChartPatterns.query.filter_by(
+                        token_address=token_address
+                    ).filter(
+                        EntryChartPatterns.signal_type.in_(['BUY', 'LEARNING'])
+                    ).order_by(EntryChartPatterns.signal_timestamp.desc()).first()
+                    
+                    if entry_pattern:
+                        entry_trend_score = getattr(entry_pattern, 'trend_score', None)
+                        entry_chart_pattern = getattr(entry_pattern, 'candlestick_pattern', None)
+                        entry_chart_formation = getattr(entry_pattern, 'chart_formation', None)
+                        entry_rsi_signal_val = getattr(entry_pattern, 'rsi_signal', None)
+                        entry_position_val = getattr(entry_pattern, 'entry_position', None)
+                        entry_primary_signal_val = getattr(entry_pattern, 'formation_signal', None)
+                        logger.info(f"✅ [TOKEN PERFORMANCE] Found EntryChartPatterns data for {token_address}")
+                    else:
+                        logger.warning(f"⚠️ [TOKEN PERFORMANCE] No EntryChartPatterns found for {token_address}")
+                except Exception as ecp_error:
+                    logger.warning(f"⚠️ [TOKEN PERFORMANCE] Could not fetch EntryChartPatterns: {ecp_error}")
         except Exception as e:
             logger.warning(f"⚠️ [TOKEN PERFORMANCE] Could not fetch breakdown data: {e}")
         
