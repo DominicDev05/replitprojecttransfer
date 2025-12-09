@@ -224,6 +224,8 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                             logger.info(f"📊 [SIMILARITY FIX] Calculated composite score from breakdown: {similarity_score:.1f}")
                     
                     similarity_category_matches = super_ai_result.get('similarity_category_matches')
+                    # 🔍 DEBUG Dec 9, 2025: Log similarity_category_matches for diagnosis
+                    logger.info(f"🔍 [DEBUG] similarity_category_matches value: {similarity_category_matches} (type: {type(similarity_category_matches).__name__})")
                     
                     # 🆕 Dec 7, 2025: Extract detailed breakdowns for AI learning
                     # 🔥 FIX Dec 8, 2025: Save even empty breakdowns (dict check, not truthy check)
