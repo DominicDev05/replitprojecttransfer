@@ -216,10 +216,22 @@ class ChartAnalyzer:
             entry_timing = self._analyze_entry_timing(indicators, prices, current_price)
             indicators.update(entry_timing)
             
+            # 🆕 Dec 9, 2025: Calculate price velocity (rate of change per hour)
+            # Price velocity = % change / hours elapsed
+            h1_change = indicators.get('change_h1', 0)
+            h6_change = indicators.get('change_h6', 0)
+            
+            # Velocity H1: 1-hour rate of price change
+            indicators['price_velocity_h1'] = h1_change  # % change in 1 hour
+            
+            # Velocity H6: Average hourly rate over 6 hours
+            indicators['price_velocity_h6'] = h6_change / 6.0 if h6_change else 0
+            
             logger.info(f"EXPERT Indicators: RSI={indicators.get('rsi', 'N/A')}, "
                        f"slope={indicators.get('price_slope', 0):.6f}, "
                        f"peak_distance={peak_distance:.1f}%, "
                        f"h1_change={indicators.get('change_h1', 0):.1f}%, "
+                       f"velocity_h1={indicators.get('price_velocity_h1', 0):.2f}%/hr, "
                        f"entry_signal={indicators.get('entry_signal', 'NEUTRAL')}")
             
         except Exception as e:
@@ -740,6 +752,9 @@ class ChartAnalyzer:
                 'momentum_score': momentum_score,
                 'price_momentum': short_momentum,
                 'price_slope': price_slope,
+                # 🆕 Dec 9, 2025: Price velocity for AI learning (rate of change)
+                'price_velocity_h1': indicators.get('price_velocity_h1', 0),
+                'price_velocity_h6': indicators.get('price_velocity_h6', 0),
                 # 🔥 NEW: Explicit support/resistance data for AI Exit Engine
                 'support_level': sr_analysis.get('support_level', 0),
                 'resistance_level': sr_analysis.get('resistance_level', 0),
