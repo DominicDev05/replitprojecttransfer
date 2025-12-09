@@ -602,6 +602,24 @@ class SimilarityScorer:
             score += 1
             details['distance_from_support_pct'] = {'match': 'no_data', 'score': 1}
         
+        # 🆕 Dec 9, 2025: Distance from Resistance (2%) - Was missing from AI learning!
+        new_dist_resistance = new_token.get('distance_from_resistance_pct', 0)
+        hist_dist_resistance = historical.get('distance_from_resistance_pct', 0)
+        
+        if new_dist_resistance is not None and hist_dist_resistance is not None and (new_dist_resistance > 0 or hist_dist_resistance > 0):
+            dist_diff = abs((new_dist_resistance or 0) - (hist_dist_resistance or 0))
+            if dist_diff <= 20:
+                closeness = 1 - (dist_diff / 20)
+                dist_score = 2 * closeness
+                score += dist_score
+                details['distance_from_resistance_pct'] = {'match': True, 'diff': dist_diff, 'new_dist': new_dist_resistance, 'hist_dist': hist_dist_resistance, 'score': dist_score}
+            else:
+                details['distance_from_resistance_pct'] = {'match': False, 'diff': dist_diff, 'new_dist': new_dist_resistance, 'hist_dist': hist_dist_resistance, 'score': 0}
+        else:
+            # Missing resistance distance data - give partial credit
+            score += 1
+            details['distance_from_resistance_pct'] = {'match': 'no_data', 'score': 1}
+        
         return score, details
     
     def _calculate_security_similarity(
@@ -756,12 +774,13 @@ class SimilarityScorer:
             
             # 🆕 Dec 8, 2025: Aggregate sub-factor details for full AI learning
             # Define all sub-factors per category (must match keys in _calculate_*_similarity methods)
-            # UPDATED Dec 8, 2025: Expanded to 21 sub-factors: market(4) + technical(6) + social(4) + lifecycle(4) + security(3)
+            # 🔥 UPDATED Dec 9, 2025: Expanded to 22 sub-factors - Added distance_from_resistance_pct
+            # market(4) + technical(6) + social(4) + lifecycle(5) + security(3) = 22 total
             subfactor_keys = {
                 'market': ['market_cap', 'liquidity_ratio', 'volume', 'vol_mc_ratio'],
                 'technical': ['candlestick', 'chart_formation', 'trend', 'entry_position', 'rsi_signal', 'fibonacci'],
                 'social': ['social_score', 'tweets', 'users', 'influencer_presence'],
-                'lifecycle': ['token_age', 'lifecycle_stage', 'peak_distance_pct', 'distance_from_support_pct'],
+                'lifecycle': ['token_age', 'lifecycle_stage', 'peak_distance_pct', 'distance_from_support_pct', 'distance_from_resistance_pct'],
                 'security': ['holder_concentration', 'lp_lock_status', 'wallet_cluster_risk']
             }
             
