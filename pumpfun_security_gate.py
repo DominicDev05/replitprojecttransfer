@@ -670,6 +670,19 @@ class HolderConcentrationAnalyzer:
         # ✅ ALL HOLDER CHECKS PASSED
         # Note: If cluster check failed, we still PASS due to Pump.fun locked liquidity
         # But we DON'T cache if cluster check couldn't run (so next attempt can retry)
+        
+        # 🆕 Dec 9, 2025: Derive whale_activity_tier for AI learning
+        # Based on holder concentration: low = accumulation, mid = neutral, high = distribution
+        if top_holder_pct <= 0.20 and top5_combined <= 0.40:
+            whale_activity_tier = 'accumulation'
+            whale_buy_ratio = 0.7
+        elif top_holder_pct <= 0.35 and top5_combined <= 0.60:
+            whale_activity_tier = 'neutral'
+            whale_buy_ratio = 0.5
+        else:
+            whale_activity_tier = 'distribution'
+            whale_buy_ratio = 0.3
+        
         result = SecurityCheckResponse(
             result=CheckResult.PASS,
             reason="holder_distribution_healthy",
@@ -677,7 +690,10 @@ class HolderConcentrationAnalyzer:
                 'top_holder_pct': top_holder_pct,
                 'top5_combined_pct': top5_combined,
                 'holder_count': len(holders),
-                'cluster_check': cluster_check_status
+                'cluster_check': cluster_check_status,
+                # 🆕 Dec 9, 2025: AI learning sub-factors
+                'whale_activity_tier': whale_activity_tier,
+                'whale_buy_ratio': whale_buy_ratio
             }
         )
         # Only cache if cluster check completed successfully
@@ -731,6 +747,18 @@ class HolderConcentrationAnalyzer:
         
         # ✅ ALL HOLDER CHECKS PASSED
         logger.info(f"✅ Holders: {token_address[:8]} PASSED all holder checks (distribution + clusters)")
+        
+        # 🆕 Dec 9, 2025: Derive whale_activity_tier for AI learning
+        if top_holder_pct <= 0.20 and top5_combined <= 0.40:
+            whale_activity_tier = 'accumulation'
+            whale_buy_ratio = 0.7
+        elif top_holder_pct <= 0.35 and top5_combined <= 0.60:
+            whale_activity_tier = 'neutral'
+            whale_buy_ratio = 0.5
+        else:
+            whale_activity_tier = 'distribution'
+            whale_buy_ratio = 0.3
+        
         result = SecurityCheckResponse(
             result=CheckResult.PASS,
             reason="holder_distribution_healthy_helius",
@@ -738,7 +766,10 @@ class HolderConcentrationAnalyzer:
                 'top_holder_pct': top_holder_pct,
                 'top5_combined_pct': top5_combined,
                 'account_count': len(largest_accounts),
-                'cluster_check': cluster_result.details
+                'cluster_check': cluster_result.details,
+                # 🆕 Dec 9, 2025: AI learning sub-factors
+                'whale_activity_tier': whale_activity_tier,
+                'whale_buy_ratio': whale_buy_ratio
             }
         )
         self._add_to_cache(token_address, result)

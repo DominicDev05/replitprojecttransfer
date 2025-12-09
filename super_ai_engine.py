@@ -1018,6 +1018,14 @@ class SuperAIEngine:
                 tweet_count=int(to_native(token_data.get('tweet_count'), 0)) if token_data.get('tweet_count') is not None else None,
                 unique_users=int(to_native(token_data.get('unique_users'), 0)) if token_data.get('unique_users') is not None else None,
                 
+                # 🆕 Dec 9, 2025: NEW AI learning sub-factors (expanding from 22 to 25)
+                # Note: Check both token_data AND pattern_analysis since values may come from different sources
+                whale_activity_tier=str(token_data.get('whale_activity_tier') or pattern_analysis.get('whale_activity_tier')) if (token_data.get('whale_activity_tier') or pattern_analysis.get('whale_activity_tier')) else None,
+                whale_buy_ratio=to_native(token_data.get('whale_buy_ratio') or pattern_analysis.get('whale_buy_ratio')),
+                dex_pair_count=int(to_native(token_data.get('dex_pair_count') or pattern_analysis.get('dex_pair_count'), 0)) if (token_data.get('dex_pair_count') or pattern_analysis.get('dex_pair_count')) is not None else None,
+                price_velocity_h1=to_native(token_data.get('price_velocity_h1') or pattern_analysis.get('price_velocity_h1')),
+                price_velocity_h6=to_native(token_data.get('price_velocity_h6') or pattern_analysis.get('price_velocity_h6')),
+                
                 # Outcome tracking (updated later by exit system)
                 final_roi=None,
                 max_roi=None,

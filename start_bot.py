@@ -642,6 +642,16 @@ async def main():
                                 logger.warning(f"⚠️ Security confidence penalty: -{security_confidence_penalty*100:.0f}% (UNKNOWN results detected)")
                             token_data['security_confidence_penalty'] = security_confidence_penalty
                             
+                            # 🆕 Dec 9, 2025: Extract whale_activity_tier from security details for AI learning
+                            holders_details = security_details.get('holders', {})
+                            if holders_details and isinstance(holders_details, dict):
+                                token_data['whale_activity_tier'] = holders_details.get('whale_activity_tier')
+                                token_data['whale_buy_ratio'] = holders_details.get('whale_buy_ratio')
+                                token_data['top_holder_pct'] = holders_details.get('top_holder_pct', 0)
+                                token_data['top5_combined_pct'] = holders_details.get('top5_combined_pct', 0)
+                                if token_data.get('whale_activity_tier'):
+                                    logger.info(f"🐋 Whale activity: {token_data['whale_activity_tier']} (top1={token_data['top_holder_pct']*100:.1f}%, top5={token_data['top5_combined_pct']*100:.1f}%)")
+                            
                             logger.info(f"✅ Security verification PASSED for {token_name} (Risk score: {risk_score}/10, penalty: {security_confidence_penalty*100:.0f}%)")
 
                             # Track security pass for hourly metrics
