@@ -964,8 +964,8 @@ class SuperAIEngine:
                 candlestick_pattern=str(pattern_analysis.get('primary_pattern', 'none')),
                 candlestick_confidence=to_native(pattern_analysis.get('confidence'), 0.5),
                 
-                # Chart formations (if available)
-                chart_formation=str(pattern_analysis.get('chart_formation')) if pattern_analysis.get('chart_formation') else None,
+                # Chart formations (if available) - 🔥 FIX Dec 9: Use primary_pattern since chart_formation doesn't exist
+                chart_formation=str(pattern_analysis.get('primary_pattern', 'none')) if pattern_analysis.get('primary_pattern') else None,
                 formation_signal=str(primary_signal),
                 formation_confidence=to_native(pattern_analysis.get('formation_confidence'), 0.5),
                 primary_signal=str(primary_signal),  # 🔥 FIX Dec 6: Add primary_signal for AI learning
