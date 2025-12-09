@@ -450,11 +450,22 @@ class HolderConcentrationAnalyzer:
             '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P',   # PumpSwap authority
         }
         
+    def clear_cache(self):
+        """Clear all cached holder data - call after code changes to force fresh calculations"""
+        cache_size = len(self.cache)
+        self.cache.clear()
+        logger.info(f"🗑️ Holder cache cleared ({cache_size} entries removed)")
+    
     def _get_from_cache(self, token_address: str) -> Optional[SecurityCheckResponse]:
         """Get cached holder data"""
         if token_address in self.cache:
             timestamp, response = self.cache[token_address]
             if time.time() - timestamp < self.cache_expiry:
+                # 🆕 Dec 9, 2025: Check if cached response has whale data - if not, skip cache
+                if 'whale_activity_tier' not in response.details:
+                    logger.info(f"🔄 Cache invalidated for {token_address[:8]} (missing whale_activity_tier)")
+                    del self.cache[token_address]
+                    return None
                 logger.debug(f"Holder cache hit for {token_address[:8]}...")
                 return response
         return None

@@ -644,6 +644,7 @@ async def main():
                             
                             # 🆕 Dec 9, 2025: Extract whale_activity_tier from security details for AI learning
                             holders_details = security_details.get('holders', {})
+                            logger.info(f"🐋 DEBUG: holders_details keys = {list(holders_details.keys()) if holders_details else 'NONE'}")
                             if holders_details and isinstance(holders_details, dict):
                                 token_data['whale_activity_tier'] = holders_details.get('whale_activity_tier')
                                 token_data['whale_buy_ratio'] = holders_details.get('whale_buy_ratio')
@@ -651,6 +652,8 @@ async def main():
                                 token_data['top5_combined_pct'] = holders_details.get('top5_combined_pct', 0)
                                 if token_data.get('whale_activity_tier'):
                                     logger.info(f"🐋 Whale activity: {token_data['whale_activity_tier']} (top1={token_data['top_holder_pct']*100:.1f}%, top5={token_data['top5_combined_pct']*100:.1f}%)")
+                                else:
+                                    logger.warning(f"⚠️ DEBUG: whale_activity_tier NOT in holders_details: {holders_details}")
                             
                             logger.info(f"✅ Security verification PASSED for {token_name} (Risk score: {risk_score}/10, penalty: {security_confidence_penalty*100:.0f}%)")
 

@@ -1,15 +1,22 @@
 """
-Tight Pattern Similarity Scoring System (Dec 6, 2025)
+Enhanced Pattern Similarity Scoring System (Dec 9, 2025)
 
-This module provides precision similarity matching between tokens.
-Only tokens with TRULY similar characteristics are considered matches.
+This module provides precision similarity matching between tokens using
+ALL 25 sub-factors across 5 weighted categories for maximum AI learning precision.
 
-Categories:
-1. Market Metrics (25%): Market cap, liquidity ratio, volume
-2. Technical Patterns (30%): Candlestick, trend, RSI, support/resistance
-3. Social Metrics (20%): Social score, tweets, users
-4. Lifecycle/Timing (15%): Age, lifecycle stage, peak distance
-5. Security Profile (10%): Holder concentration, LP lock
+Categories (100% total):
+1. Market Metrics (20%): Market cap, liquidity ratio, volume, vol_mc_ratio, dex_pair_count
+2. Technical Patterns (30%): Candlestick, chart_formation, trend, entry_position, rsi_signal, fibonacci, price_velocity_h1, price_velocity_h6
+3. Social Metrics (15%): Social score, tweets, users, influencer_presence
+4. Lifecycle/Timing (20%): Age, lifecycle stage, peak_distance, distance_from_support, distance_from_resistance
+5. Security Profile (15%): Holder concentration, LP lock, wallet_cluster_risk, whale_activity_tier
+
+25 Sub-Factors:
+- Market (5): market_cap, liquidity_ratio, volume, vol_mc_ratio, dex_pair_count
+- Technical (8): candlestick, chart_formation, trend, entry_position, rsi_signal, fibonacci, price_velocity_h1, price_velocity_h6
+- Social (4): social_score, tweets, users, influencer_presence
+- Lifecycle (5): token_age, lifecycle_stage, peak_distance_pct, distance_from_support_pct, distance_from_resistance_pct
+- Security (4): holder_concentration, lp_lock_status, wallet_cluster_risk, whale_activity_tier
 
 Matching rules:
 - Similarity score >= 50 required
@@ -41,12 +48,13 @@ class SimilarityScorer:
     """
     
     # Category weights (must sum to 100)
+    # 🆕 Dec 9, 2025: Rebalanced for 25 sub-factors
     WEIGHTS = {
-        'market': 25,
-        'technical': 30,
-        'social': 20,
-        'lifecycle': 15,
-        'security': 10
+        'market': 20,      # 5 sub-factors: mc, liq_ratio, vol, vol_mc, dex_pair_count
+        'technical': 30,   # 8 sub-factors: candlestick, formation, trend, entry, rsi, fib, velocity_h1, velocity_h6
+        'social': 15,      # 4 sub-factors: social_score, tweets, users, influencer
+        'lifecycle': 20,   # 5 sub-factors: age, stage, peak_dist, support_dist, resistance_dist
+        'security': 15     # 4 sub-factors: holder_conc, lp_lock, cluster_risk, whale_tier
     }
     
     # Thresholds for a "match"
@@ -135,30 +143,29 @@ class SimilarityScorer:
         historical: Dict[str, Any]
     ) -> Tuple[float, Dict[str, Any]]:
         """
-        Market Metrics Similarity (25% weight)
-        - Market cap within 2x range: 10%
-        - Liquidity ratio within ±15%: 8%
+        Market Metrics Similarity (20% weight) - 5 sub-factors
+        🆕 Dec 9, 2025: Rebalanced for 25 sub-factor system
+        - Market cap within 2x range: 6%
+        - Liquidity ratio within ±15%: 5%
         - 24h Volume within 3x: 4%
-        - Volume/MC ratio within ±50%: 3%
+        - Volume/MC ratio within ±50%: 2%
+        - DEX pair count within ±1: 3%
         """
         score = 0
         details = {}
         
-        # Market Cap (10%)
-        # Support both new token keys AND historical database keys
+        # Market Cap (6%)
         new_mc = new_token.get('market_cap') or new_token.get('entry_market_cap', 0)
         hist_mc = historical.get('market_cap') or historical.get('entry_market_cap', 0)
         
         if new_mc > 0 and hist_mc > 0:
             mc_ratio = new_mc / hist_mc
-            # 🔥 FIX Dec 8, 2025: Tighten to spec: -35% to +75% (0.65x to 1.75x)
             if 0.65 <= mc_ratio <= 1.75:
-                # Scale score based on how close (1.0 = perfect, edges = 0.55/0.43 closeness)
                 if mc_ratio >= 1.0:
-                    closeness = 1 - ((mc_ratio - 1.0) / 0.75)  # 1.0=1, 1.75=0
+                    closeness = 1 - ((mc_ratio - 1.0) / 0.75)
                 else:
-                    closeness = 1 - ((1.0 - mc_ratio) / 0.35)  # 1.0=1, 0.65=0
-                mc_score = 10 * max(0, closeness)
+                    closeness = 1 - ((1.0 - mc_ratio) / 0.35)
+                mc_score = 6 * max(0, closeness)
                 score += mc_score
                 details['market_cap'] = {'match': True, 'ratio': round(mc_ratio, 3), 'new_mc': new_mc, 'hist_mc': hist_mc, 'score': round(mc_score, 2)}
             else:
@@ -166,7 +173,7 @@ class SimilarityScorer:
         else:
             details['market_cap'] = {'match': 'no_data', 'score': 0}
         
-        # Liquidity Ratio (8%)
+        # Liquidity Ratio (5%)
         new_liq = new_token.get('liquidity') or new_token.get('entry_liquidity', 0)
         hist_liq = historical.get('liquidity') or historical.get('entry_liquidity', 0)
         
@@ -175,10 +182,9 @@ class SimilarityScorer:
             hist_liq_ratio = (hist_liq / hist_mc) * 100
             liq_diff = abs(new_liq_ratio - hist_liq_ratio)
             
-            # Within ±15%
             if liq_diff <= 15:
                 closeness = 1 - (liq_diff / 15)
-                liq_score = 8 * closeness
+                liq_score = 5 * closeness
                 score += liq_score
                 details['liquidity_ratio'] = {'match': True, 'diff': liq_diff, 'score': liq_score}
             else:
@@ -192,9 +198,8 @@ class SimilarityScorer:
         
         if new_vol > 0 and hist_vol > 0:
             vol_ratio = max(new_vol, hist_vol) / min(new_vol, hist_vol)
-            # Within 3x
             if vol_ratio <= 3.0:
-                closeness = 1 - ((vol_ratio - 1) / 2)  # 1x = 1.0, 3x = 0
+                closeness = 1 - ((vol_ratio - 1) / 2)
                 vol_score = 4 * max(0, closeness)
                 score += vol_score
                 details['volume'] = {'match': True, 'ratio': vol_ratio, 'score': vol_score}
@@ -203,20 +208,33 @@ class SimilarityScorer:
         else:
             details['volume'] = {'match': False, 'reason': 'missing_data', 'score': 0}
         
-        # Volume/MC Ratio (3%)
+        # Volume/MC Ratio (2%)
         if new_mc > 0 and hist_mc > 0 and new_vol > 0 and hist_vol > 0:
             new_vol_mc = new_vol / new_mc
             hist_vol_mc = hist_vol / hist_mc
             if hist_vol_mc > 0:
                 vol_mc_ratio = new_vol_mc / hist_vol_mc
-                # Within 0.5x to 1.5x
                 if 0.5 <= vol_mc_ratio <= 1.5:
                     closeness = 1 - abs(1 - vol_mc_ratio)
-                    vol_mc_score = 3 * closeness
+                    vol_mc_score = 2 * closeness
                     score += vol_mc_score
                     details['vol_mc_ratio'] = {'match': True, 'ratio': vol_mc_ratio, 'score': vol_mc_score}
                 else:
                     details['vol_mc_ratio'] = {'match': False, 'ratio': vol_mc_ratio, 'score': 0}
+        
+        # 🆕 Dec 9, 2025: DEX Pair Count (3%) - More pairs = more liquidity routes
+        new_pair_count = new_token.get('dex_pair_count', 1) or 1
+        hist_pair_count = historical.get('dex_pair_count', 1) or 1
+        
+        pair_diff = abs(new_pair_count - hist_pair_count)
+        if pair_diff <= 1:
+            score += 3
+            details['dex_pair_count'] = {'match': True, 'diff': pair_diff, 'new_count': new_pair_count, 'hist_count': hist_pair_count, 'score': 3}
+        elif pair_diff <= 3:
+            score += 1.5
+            details['dex_pair_count'] = {'match': 'partial', 'diff': pair_diff, 'new_count': new_pair_count, 'hist_count': hist_pair_count, 'score': 1.5}
+        else:
+            details['dex_pair_count'] = {'match': False, 'diff': pair_diff, 'new_count': new_pair_count, 'hist_count': hist_pair_count, 'score': 0}
         
         return score, details
     
@@ -226,13 +244,16 @@ class SimilarityScorer:
         historical: Dict[str, Any]
     ) -> Tuple[float, Dict[str, Any]]:
         """
-        Technical Pattern Similarity (30% weight)
-        - Candlestick pattern exact match: 8%
+        Technical Pattern Similarity (30% weight) - 8 sub-factors
+        🆕 Dec 9, 2025: Rebalanced to include price velocity
+        - Candlestick pattern exact match: 6%
         - Chart formation match: 4%
-        - Trend direction exact match: 8%
-        - Support/resistance position match: 5%
+        - Trend direction exact match: 6%
+        - Support/resistance position match: 4%
         - RSI signal match: 3%
         - Fibonacci level within ±0.1: 2%
+        - Price velocity h1: 3%
+        - Price velocity h6: 2%
         """
         score = 0
         details = {}
@@ -240,26 +261,24 @@ class SimilarityScorer:
         # Get chart pattern data from new token
         chart_patterns = new_token.get('chart_patterns', {})
         
-        # Candlestick Pattern (8%)
+        # Candlestick Pattern (6%)
         # Note: Historical data may not have chart patterns yet - give partial credit
         new_pattern = chart_patterns.get('primary_pattern') or new_token.get('candlestick_pattern', '')
         hist_pattern = historical.get('candlestick_pattern') or historical.get('entry_candlestick_pattern', '')
         
         if new_pattern and hist_pattern and new_pattern.lower() == hist_pattern.lower():
-            score += 8
-            details['candlestick'] = {'match': True, 'pattern': new_pattern, 'new_pattern': new_pattern, 'hist_pattern': hist_pattern, 'score': 8}
+            score += 6
+            details['candlestick'] = {'match': True, 'pattern': new_pattern, 'new_pattern': new_pattern, 'hist_pattern': hist_pattern, 'score': 6}
         elif new_pattern and hist_pattern:
-            # Partial match for pattern families
             pattern_family_score = self._get_pattern_family_score(new_pattern, hist_pattern)
             if pattern_family_score > 0:
-                score += min(pattern_family_score, 4)  # Cap family match at 4 points
-                details['candlestick'] = {'match': 'partial', 'new_pattern': new_pattern, 'hist_pattern': hist_pattern, 'score': min(pattern_family_score, 4)}
+                score += min(pattern_family_score, 3)
+                details['candlestick'] = {'match': 'partial', 'new_pattern': new_pattern, 'hist_pattern': hist_pattern, 'score': min(pattern_family_score, 3)}
             else:
                 details['candlestick'] = {'match': False, 'new_pattern': new_pattern, 'hist_pattern': hist_pattern, 'score': 0}
         else:
-            # Missing chart pattern data - give partial credit (don't penalize missing data)
-            score += 4
-            details['candlestick'] = {'match': 'no_data', 'new_pattern': new_pattern or 'unknown', 'hist_pattern': hist_pattern or 'unknown', 'score': 4}
+            score += 3
+            details['candlestick'] = {'match': 'no_data', 'new_pattern': new_pattern or 'unknown', 'hist_pattern': hist_pattern or 'unknown', 'score': 3}
         
         # Chart Formation (4%) - NEW Dec 8, 2025
         # Formations: double_bottom, double_top, ascending_triangle, descending_triangle, 
@@ -283,7 +302,7 @@ class SimilarityScorer:
             score += 2
             details['chart_formation'] = {'match': 'no_data', 'new_formation': new_formation or 'none', 'hist_formation': hist_formation or 'none', 'score': 2}
         
-        # Trend Direction (8%)
+        # Trend Direction (6%)
         new_trend = chart_patterns.get('primary_signal') or new_token.get('trend_direction', '')
         hist_trend = historical.get('trend_direction') or historical.get('trend_direction_at_entry', '')
         
@@ -292,30 +311,28 @@ class SimilarityScorer:
             hist_trend_lower = hist_trend.lower()
             
             if new_trend_lower == hist_trend_lower:
-                score += 8
-                details['trend'] = {'match': True, 'trend': new_trend, 'score': 8}
+                score += 6
+                details['trend'] = {'match': True, 'trend': new_trend, 'score': 6}
             elif (new_trend_lower in ['bullish', 'uptrend'] and hist_trend_lower in ['bullish', 'uptrend']) or \
                  (new_trend_lower in ['bearish', 'downtrend'] and hist_trend_lower in ['bearish', 'downtrend']):
-                score += 5  # Same direction, different name
-                details['trend'] = {'match': 'partial', 'new': new_trend, 'hist': hist_trend, 'score': 5}
+                score += 4
+                details['trend'] = {'match': 'partial', 'new': new_trend, 'hist': hist_trend, 'score': 4}
             else:
                 details['trend'] = {'match': False, 'new': new_trend, 'hist': hist_trend, 'score': 0}
         else:
-            # Missing trend data - give partial credit
-            score += 4
-            details['trend'] = {'match': 'no_data', 'score': 4}
+            score += 3
+            details['trend'] = {'match': 'no_data', 'score': 3}
         
-        # Support/Resistance Position (5%)
+        # Support/Resistance Position (4%)
         new_position = new_token.get('entry_position', '')
         hist_position = historical.get('entry_position', '')
         
         if new_position and hist_position and new_position.lower() == hist_position.lower():
-            score += 5
-            details['entry_position'] = {'match': True, 'position': new_position, 'score': 5}
+            score += 4
+            details['entry_position'] = {'match': True, 'position': new_position, 'score': 4}
         elif not new_position or not hist_position:
-            # Missing S/R data - give partial credit
-            score += 3
-            details['entry_position'] = {'match': 'no_data', 'score': 3}
+            score += 2
+            details['entry_position'] = {'match': 'no_data', 'score': 2}
         else:
             details['entry_position'] = {'match': False, 'new': new_position, 'hist': hist_position, 'score': 0}
         
@@ -346,6 +363,46 @@ class SimilarityScorer:
                 details['fibonacci'] = {'match': True, 'diff': fib_diff, 'score': fib_score}
             else:
                 details['fibonacci'] = {'match': False, 'diff': fib_diff, 'score': 0}
+        
+        # 🆕 Dec 9, 2025: Price Velocity h1 (3%) - Momentum indicator
+        new_velocity_h1 = new_token.get('price_velocity_h1', 0) or 0
+        hist_velocity_h1 = historical.get('price_velocity_h1', 0) or 0
+        
+        if new_velocity_h1 > 0 and hist_velocity_h1 > 0:
+            velocity_diff = abs(new_velocity_h1 - hist_velocity_h1)
+            max_velocity = max(new_velocity_h1, hist_velocity_h1)
+            velocity_ratio = velocity_diff / max_velocity if max_velocity > 0 else 1
+            
+            if velocity_ratio <= 0.3:  # Within 30% of each other
+                closeness = 1 - (velocity_ratio / 0.3)
+                velocity_score = 3 * closeness
+                score += velocity_score
+                details['price_velocity_h1'] = {'match': True, 'diff_pct': velocity_ratio * 100, 'new': new_velocity_h1, 'hist': hist_velocity_h1, 'score': velocity_score}
+            else:
+                details['price_velocity_h1'] = {'match': False, 'diff_pct': velocity_ratio * 100, 'new': new_velocity_h1, 'hist': hist_velocity_h1, 'score': 0}
+        else:
+            score += 1.5
+            details['price_velocity_h1'] = {'match': 'no_data', 'score': 1.5}
+        
+        # 🆕 Dec 9, 2025: Price Velocity h6 (2%) - Longer-term momentum
+        new_velocity_h6 = new_token.get('price_velocity_h6', 0) or 0
+        hist_velocity_h6 = historical.get('price_velocity_h6', 0) or 0
+        
+        if new_velocity_h6 > 0 and hist_velocity_h6 > 0:
+            velocity_diff = abs(new_velocity_h6 - hist_velocity_h6)
+            max_velocity = max(new_velocity_h6, hist_velocity_h6)
+            velocity_ratio = velocity_diff / max_velocity if max_velocity > 0 else 1
+            
+            if velocity_ratio <= 0.3:
+                closeness = 1 - (velocity_ratio / 0.3)
+                velocity_score = 2 * closeness
+                score += velocity_score
+                details['price_velocity_h6'] = {'match': True, 'diff_pct': velocity_ratio * 100, 'new': new_velocity_h6, 'hist': hist_velocity_h6, 'score': velocity_score}
+            else:
+                details['price_velocity_h6'] = {'match': False, 'diff_pct': velocity_ratio * 100, 'new': new_velocity_h6, 'hist': hist_velocity_h6, 'score': 0}
+        else:
+            score += 1
+            details['price_velocity_h6'] = {'match': 'no_data', 'score': 1}
         
         return score, details
     
@@ -423,16 +480,17 @@ class SimilarityScorer:
         historical: Dict[str, Any]
     ) -> Tuple[float, Dict[str, Any]]:
         """
-        Social Metrics Similarity (20% weight)
-        - Social score within ±15 points: 8%
-        - Tweet count within ±30%: 6%
-        - Unique users within ±30%: 4%
+        Social Metrics Similarity (15% weight) - 4 sub-factors
+        🆕 Dec 9, 2025: Reduced from 20% to 15%
+        - Social score within ±15 points: 6%
+        - Tweet count within ±30%: 4%
+        - Unique users within ±30%: 3%
         - Influencer presence same bracket: 2%
         """
         score = 0
         details = {}
         
-        # Social Score (8%)
+        # Social Score (6%)
         new_social = new_token.get('social_score') or new_token.get('entry_social_score', 0)
         hist_social = historical.get('social_score') or historical.get('entry_social_score', 0)
         
@@ -440,17 +498,16 @@ class SimilarityScorer:
             social_diff = abs(new_social - hist_social)
             if social_diff <= 15:
                 closeness = 1 - (social_diff / 15)
-                social_score_pts = 8 * closeness
+                social_score_pts = 6 * closeness
                 score += social_score_pts
                 details['social_score'] = {'match': True, 'diff': social_diff, 'score': social_score_pts}
             else:
                 details['social_score'] = {'match': False, 'diff': social_diff, 'score': 0}
         else:
-            # No social data - give partial credit (don't penalize young tokens)
-            score += 4
-            details['social_score'] = {'match': 'no_data', 'score': 4}
+            score += 3
+            details['social_score'] = {'match': 'no_data', 'score': 3}
         
-        # Tweet Count (6%)
+        # Tweet Count (4%)
         new_tweets = new_token.get('tweet_count') or new_token.get('entry_tweet_count', 0)
         hist_tweets = historical.get('tweet_count') or historical.get('entry_tweet_count', 0)
         
@@ -459,20 +516,18 @@ class SimilarityScorer:
             min_tweets = min(new_tweets, hist_tweets)
             tweet_ratio = min_tweets / max_tweets if max_tweets > 0 else 0
             
-            # Within 30% (ratio >= 0.7)
             if tweet_ratio >= 0.7:
                 closeness = (tweet_ratio - 0.7) / 0.3
-                tweet_score = 6 * closeness
+                tweet_score = 4 * closeness
                 score += tweet_score
                 details['tweets'] = {'match': True, 'ratio': tweet_ratio, 'score': tweet_score}
             else:
                 details['tweets'] = {'match': False, 'ratio': tweet_ratio, 'score': 0}
         else:
-            # No tweet data - give partial credit
-            score += 3
-            details['tweets'] = {'match': 'no_data', 'score': 3}
+            score += 2
+            details['tweets'] = {'match': 'no_data', 'score': 2}
         
-        # Unique Users (4%)
+        # Unique Users (3%)
         new_users = new_token.get('unique_users') or new_token.get('entry_unique_users', 0)
         hist_users = historical.get('unique_users') or historical.get('entry_unique_users', 0)
         
@@ -483,14 +538,14 @@ class SimilarityScorer:
             
             if user_ratio >= 0.7:
                 closeness = (user_ratio - 0.7) / 0.3
-                user_score = 4 * closeness
+                user_score = 3 * closeness
                 score += user_score
                 details['users'] = {'match': True, 'ratio': user_ratio, 'score': user_score}
             else:
                 details['users'] = {'match': False, 'ratio': user_ratio, 'score': 0}
         else:
-            score += 2
-            details['users'] = {'match': 'no_data', 'score': 2}
+            score += 1.5
+            details['users'] = {'match': 'no_data', 'score': 1.5}
         
         # Influencer Presence (2%) - Compare brackets: none, some, many
         new_influencers = new_token.get('influencer_count', 0) or new_token.get('entry_influencer_count', 0) or 0
@@ -525,11 +580,13 @@ class SimilarityScorer:
         historical: Dict[str, Any]
     ) -> Tuple[float, Dict[str, Any]]:
         """
-        Lifecycle/Timing Similarity (15% weight)
+        Lifecycle/Timing Similarity (20% weight) - 5 sub-factors
+        🆕 Dec 9, 2025: Increased from 15% to 20%
         - Token age within ±6 hours: 5%
         - Lifecycle stage exact match: 5%
-        - Peak distance within ±15%: 3%
-        - Distance from support within ±20%: 2%
+        - Peak distance within ±15%: 4%
+        - Distance from support within ±20%: 3%
+        - Distance from resistance within ±20%: 3%
         """
         score = 0
         details = {}
@@ -548,9 +605,8 @@ class SimilarityScorer:
             else:
                 details['token_age'] = {'match': False, 'diff_hours': age_diff, 'new_age': new_age, 'hist_age': hist_age, 'score': 0}
         else:
-            # Missing age data - give partial credit
-            score += 2
-            details['token_age'] = {'match': 'no_data', 'score': 2}
+            score += 2.5
+            details['token_age'] = {'match': 'no_data', 'score': 2.5}
         
         # Lifecycle Stage (5%)
         new_stage = new_token.get('lifecycle_stage', '')
@@ -560,13 +616,12 @@ class SimilarityScorer:
             score += 5
             details['lifecycle_stage'] = {'match': True, 'stage': new_stage, 'score': 5}
         elif not new_stage or not hist_stage:
-            # Missing lifecycle data - give partial credit
-            score += 2
-            details['lifecycle_stage'] = {'match': 'no_data', 'score': 2}
+            score += 2.5
+            details['lifecycle_stage'] = {'match': 'no_data', 'score': 2.5}
         else:
             details['lifecycle_stage'] = {'match': False, 'new': new_stage, 'hist': hist_stage, 'score': 0}
         
-        # Peak Distance (3%)
+        # Peak Distance (4%)
         new_peak = new_token.get('peak_distance_pct', 0)
         hist_peak = historical.get('peak_distance_pct', 0)
         
@@ -574,17 +629,16 @@ class SimilarityScorer:
             peak_diff = abs((new_peak or 0) - (hist_peak or 0))
             if peak_diff <= 15:
                 closeness = 1 - (peak_diff / 15)
-                peak_score = 3 * closeness
+                peak_score = 4 * closeness
                 score += peak_score
                 details['peak_distance_pct'] = {'match': True, 'diff': peak_diff, 'new_peak': new_peak, 'hist_peak': hist_peak, 'score': peak_score}
             else:
                 details['peak_distance_pct'] = {'match': False, 'diff': peak_diff, 'new_peak': new_peak, 'hist_peak': hist_peak, 'score': 0}
         else:
-            # Missing peak data - give partial credit
-            score += 1
-            details['peak_distance_pct'] = {'match': 'no_data', 'score': 1}
+            score += 2
+            details['peak_distance_pct'] = {'match': 'no_data', 'score': 2}
         
-        # Distance from Support (2%) - NEW Dec 8, 2025
+        # Distance from Support (3%)
         new_dist_support = new_token.get('distance_from_support_pct', 0)
         hist_dist_support = historical.get('distance_from_support_pct', 0)
         
@@ -592,17 +646,16 @@ class SimilarityScorer:
             dist_diff = abs((new_dist_support or 0) - (hist_dist_support or 0))
             if dist_diff <= 20:
                 closeness = 1 - (dist_diff / 20)
-                dist_score = 2 * closeness
+                dist_score = 3 * closeness
                 score += dist_score
                 details['distance_from_support_pct'] = {'match': True, 'diff': dist_diff, 'new_dist': new_dist_support, 'hist_dist': hist_dist_support, 'score': dist_score}
             else:
                 details['distance_from_support_pct'] = {'match': False, 'diff': dist_diff, 'new_dist': new_dist_support, 'hist_dist': hist_dist_support, 'score': 0}
         else:
-            # Missing support distance data - give partial credit
-            score += 1
-            details['distance_from_support_pct'] = {'match': 'no_data', 'score': 1}
+            score += 1.5
+            details['distance_from_support_pct'] = {'match': 'no_data', 'score': 1.5}
         
-        # 🆕 Dec 9, 2025: Distance from Resistance (2%) - Was missing from AI learning!
+        # Distance from Resistance (3%)
         new_dist_resistance = new_token.get('distance_from_resistance_pct', 0)
         hist_dist_resistance = historical.get('distance_from_resistance_pct', 0)
         
@@ -610,15 +663,14 @@ class SimilarityScorer:
             dist_diff = abs((new_dist_resistance or 0) - (hist_dist_resistance or 0))
             if dist_diff <= 20:
                 closeness = 1 - (dist_diff / 20)
-                dist_score = 2 * closeness
+                dist_score = 3 * closeness
                 score += dist_score
                 details['distance_from_resistance_pct'] = {'match': True, 'diff': dist_diff, 'new_dist': new_dist_resistance, 'hist_dist': hist_dist_resistance, 'score': dist_score}
             else:
                 details['distance_from_resistance_pct'] = {'match': False, 'diff': dist_diff, 'new_dist': new_dist_resistance, 'hist_dist': hist_dist_resistance, 'score': 0}
         else:
-            # Missing resistance distance data - give partial credit
-            score += 1
-            details['distance_from_resistance_pct'] = {'match': 'no_data', 'score': 1}
+            score += 1.5
+            details['distance_from_resistance_pct'] = {'match': 'no_data', 'score': 1.5}
         
         return score, details
     
@@ -628,16 +680,17 @@ class SimilarityScorer:
         historical: Dict[str, Any]
     ) -> Tuple[float, Dict[str, Any]]:
         """
-        Security Profile Similarity (10% weight)
+        Security Profile Similarity (15% weight) - 4 sub-factors
+        🆕 Dec 9, 2025: Increased from 10% to 15%, removed duplicates
         - Holder concentration same tier: 5%
-        - LP lock status match: 3%
-        - Wallet cluster risk match: 2%
+        - LP lock status match: 4%
+        - Wallet cluster risk match: 3%
+        - Whale activity tier match: 3%
         """
         score = 0
         details = {}
         
         # Holder Concentration Tier (5%)
-        # Tiers: low (0-25%), medium (25-50%), high (>50%)
         new_concentration = new_token.get('holder_concentration', 0) or new_token.get('top_holder_pct', 0)
         hist_concentration = historical.get('holder_concentration', 0) or historical.get('top_holder_pct', 0)
         
@@ -658,79 +711,48 @@ class SimilarityScorer:
             score += 5
             details['holder_concentration'] = {'match': True, 'tier': new_tier, 'new_pct': new_concentration, 'hist_pct': hist_concentration, 'score': 5}
         elif new_tier == 'unknown' or hist_tier == 'unknown':
-            # Missing concentration data - give partial credit
-            score += 3
-            details['holder_concentration'] = {'match': 'no_data', 'new_tier': new_tier, 'hist_tier': hist_tier, 'score': 3}
+            score += 2.5
+            details['holder_concentration'] = {'match': 'no_data', 'new_tier': new_tier, 'hist_tier': hist_tier, 'score': 2.5}
         else:
-            # Different tiers
             details['holder_concentration'] = {'match': False, 'new_tier': new_tier, 'hist_tier': hist_tier, 'new_pct': new_concentration, 'hist_pct': hist_concentration, 'score': 0}
         
-        # LP Lock Status (3%)
-        new_lp_locked = new_token.get('lp_locked', True)  # Pump.fun tokens default to locked
+        # LP Lock Status (4%)
+        new_lp_locked = new_token.get('lp_locked', True)
         hist_lp_locked = historical.get('lp_locked', True)
         
         if new_lp_locked == hist_lp_locked:
-            score += 3
-            details['lp_lock_status'] = {'match': True, 'status': 'locked' if new_lp_locked else 'unlocked', 'score': 3}
+            score += 4
+            details['lp_lock_status'] = {'match': True, 'status': 'locked' if new_lp_locked else 'unlocked', 'score': 4}
         else:
             details['lp_lock_status'] = {'match': False, 'new_status': 'locked' if new_lp_locked else 'unlocked', 
                                          'hist_status': 'locked' if hist_lp_locked else 'unlocked', 'score': 0}
         
-        # Wallet Cluster Risk (2%)
-        # Risk levels: none, low, medium, high
+        # Wallet Cluster Risk (3%)
         new_cluster_risk = new_token.get('cluster_risk', 'none') or 'none'
         hist_cluster_risk = historical.get('cluster_risk', 'none') or 'none'
         
         if new_cluster_risk == hist_cluster_risk:
-            score += 2
-            details['wallet_cluster_risk'] = {'match': True, 'risk': new_cluster_risk, 'score': 2}
+            score += 3
+            details['wallet_cluster_risk'] = {'match': True, 'risk': new_cluster_risk, 'score': 3}
         else:
-            # Different risk levels - give partial if both are low-none
             if new_cluster_risk in ['none', 'low'] and hist_cluster_risk in ['none', 'low']:
-                score += 1
-                details['wallet_cluster_risk'] = {'match': 'partial', 'new_risk': new_cluster_risk, 'hist_risk': hist_cluster_risk, 'score': 1}
+                score += 1.5
+                details['wallet_cluster_risk'] = {'match': 'partial', 'new_risk': new_cluster_risk, 'hist_risk': hist_cluster_risk, 'score': 1.5}
             else:
                 details['wallet_cluster_risk'] = {'match': False, 'new_risk': new_cluster_risk, 'hist_risk': hist_cluster_risk, 'score': 0}
         
-        # 🆕 Dec 9, 2025: Whale Activity Tier (2%) - NEW sub-factor #23
-        # Tiers: accumulation, neutral, distribution
+        # Whale Activity Tier (3%) - Critical for understanding large holder behavior
         new_whale_tier = new_token.get('whale_activity_tier', 'neutral') or 'neutral'
         hist_whale_tier = historical.get('whale_activity_tier', 'neutral') or 'neutral'
         
         if new_whale_tier == hist_whale_tier:
-            score += 2
-            details['whale_activity_tier'] = {'match': True, 'tier': new_whale_tier, 'score': 2}
+            score += 3
+            details['whale_activity_tier'] = {'match': True, 'tier': new_whale_tier, 'score': 3}
+        elif new_whale_tier == 'neutral' or hist_whale_tier == 'neutral':
+            score += 1.5
+            details['whale_activity_tier'] = {'match': 'no_data', 'new_tier': new_whale_tier, 'hist_tier': hist_whale_tier, 'score': 1.5}
         else:
             details['whale_activity_tier'] = {'match': False, 'new_tier': new_whale_tier, 'hist_tier': hist_whale_tier, 'score': 0}
-        
-        # 🆕 Dec 9, 2025: DEX Pair Count (2%) - NEW sub-factor #24
-        # More pairs = more liquidity routes
-        new_pair_count = new_token.get('dex_pair_count', 1) or 1
-        hist_pair_count = historical.get('dex_pair_count', 1) or 1
-        
-        pair_diff = abs(new_pair_count - hist_pair_count)
-        if pair_diff <= 1:  # Exact or +/-1 pair
-            score += 2
-            details['dex_pair_count'] = {'match': True, 'diff': pair_diff, 'new_count': new_pair_count, 'hist_count': hist_pair_count, 'score': 2}
-        elif pair_diff <= 3:  # Within 3 pairs
-            score += 1
-            details['dex_pair_count'] = {'match': 'partial', 'diff': pair_diff, 'new_count': new_pair_count, 'hist_count': hist_pair_count, 'score': 1}
-        else:
-            details['dex_pair_count'] = {'match': False, 'diff': pair_diff, 'new_count': new_pair_count, 'hist_count': hist_pair_count, 'score': 0}
-        
-        # 🆕 Dec 9, 2025: Price Velocity (2%) - NEW sub-factor #25
-        # Rate of price change per hour
-        new_velocity = new_token.get('price_velocity_h1', 0) or 0
-        hist_velocity = historical.get('price_velocity_h1', 0) or 0
-        
-        velocity_diff = abs(new_velocity - hist_velocity)
-        if velocity_diff <= 10:  # Within 10% per hour
-            closeness = 1 - (velocity_diff / 10)
-            velocity_score = 2 * closeness
-            score += velocity_score
-            details['price_velocity'] = {'match': True, 'diff': velocity_diff, 'new_velocity': new_velocity, 'hist_velocity': hist_velocity, 'score': velocity_score}
-        else:
-            details['price_velocity'] = {'match': False, 'diff': velocity_diff, 'new_velocity': new_velocity, 'hist_velocity': hist_velocity, 'score': 0}
         
         return score, details
     
