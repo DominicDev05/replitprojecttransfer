@@ -1,0 +1,47 @@
+Here's the full breakdown of what we can use to define a "similar match":
+
+📊 CATEGORY 1: Market Metrics (Weight: 25%)
+Indicator Data Source Matching Rule Weight
+Market Cap token_performance.entry_market_cap Within 2x range (-35% to +75%) 10%
+Liquidity Ratio entry_liquidity / entry_market_cap Within ±15% 8%
+24h Volume discovered_tokens.entry_volume_24h Within 3x range 4%
+Volume/MC Ratio Calculated Within ±50% 3%
+📈 CATEGORY 2: Chart & Technical Patterns (Weight: 30%)
+Indicator Data Source Matching Rule Weight
+Candlestick Pattern entry_chart_patterns.candlestick_pattern Exact match (hammer, doji, engulfing, shooting_star, morning_star, etc.) 10%
+Trend Direction entry_chart_patterns.trend_direction Exact match (bullish/bearish/neutral) 8%
+Support/Resistance Position entry_chart_patterns.entry_position Exact match (at_support, at_resistance, mid_range) 6%
+RSI Signal entry_chart_patterns.rsi_signal Exact match (overbought, oversold, neutral) 3%
+Fibonacci Level entry_chart_patterns.fibonacci_retracement Within ±0.1 (e.g., 0.5 matches 0.4-0.6) 3%
+Available Candlestick Patterns:
+
+hammer, inverted_hammer
+doji, dragonfly_doji, gravestone_doji
+engulfing_bullish, engulfing_bearish
+shooting_star, morning_star, evening_star
+three_white_soldiers, three_black_crows
+Available Chart Formations:
+
+double_bottom, double_top
+ascending_triangle, descending_triangle
+head_shoulders, inverse_head_shoulders
+flag, pennant, wedge
+🐦 CATEGORY 3: Social Metrics (Weight: 20%)
+Indicator Data Source Matching Rule Weight
+Social Score entry_chart_patterns.social_score Within ±15 points 8%
+Tweet Count entry_chart_patterns.tweet_count Within ±30% 6%
+Unique Users entry_chart_patterns.unique_users Within ±30% 4%
+Influencer Presence Social verification Same bracket (none/some/many) 2%
+⏰ CATEGORY 4: Lifecycle & Timing (Weight: 15%)
+Indicator Data Source Matching Rule Weight
+Token Age discovered_tokens.first_discovered_at Within ±6 hours 5%
+Lifecycle Stage entry_chart_patterns.lifecycle_stage Exact match (birth, growth, maturity, peak, decline) 5%
+Peak Distance % entry_chart_patterns.peak_distance_pct Within ±15% 3%
+Entry Position entry_chart_patterns.distance_from_support_pct Within ±20% 2%
+🔒 CATEGORY 5: Security Profile (Weight: 10%)
+Indicator Data Source Matching Rule Weight
+Holder Concentration Security gate data Same risk tier (low/medium/high) 5%
+LP Lock Status Security verification Exact match (locked/unlocked) 3%
+Wallet Cluster Risk pumpfun_security_gate Same risk level 2%
+Matching Rules Summary
+For a token to be a TRUE SIMILAR MATCH, it must:
