@@ -382,6 +382,8 @@ class DexScreenerDataVerifier:
                         'liquidityLocked': best_pair.get('liquidityLocked'),  # Can be dict, bool, number, or None
                         'boosts': best_pair.get('boosts', {}),
                         'info': best_pair.get('info', {}),
+                        # 🆕 Dec 9, 2025: DEX pair count for AI learning
+                        'dex_pair_count': len(solana_pairs),
                     }
                     
                     # Cache the result
@@ -504,6 +506,9 @@ class DexScreenerDataVerifier:
         corrected_data['boosts'] = dex_data.get('boosts', {})
         corrected_data['info'] = dex_data.get('info', {})
         corrected_data['dex_id'] = dex_data.get('dex_id', '')
+        
+        # 🆕 Dec 9, 2025: Add dex_pair_count for AI learning
+        corrected_data['dex_pair_count'] = dex_data.get('dex_pair_count')
         
         # 🎯 CRITICAL METADATA PRESERVATION: Ensure Pump.fun detection metadata survives data correction
         # These flags are added by discovery and must NOT be lost during DexScreener verification

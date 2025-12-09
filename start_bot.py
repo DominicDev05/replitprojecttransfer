@@ -828,7 +828,13 @@ async def main():
                                 'risk_score': token_data.get('risk_score', 0),
                                 'trend_direction': token_data.get('trend_direction', 'neutral'),
                                 'trend_score': token_data.get('trend_score', 0),
-                                'current_price': token_data.get('current_price', 0)  # Also useful for chart analysis
+                                'current_price': token_data.get('current_price', 0),  # Also useful for chart analysis
+                                # 🆕 Dec 9, 2025: New AI learning sub-factors
+                                'dex_pair_count': token_data.get('dex_pair_count'),
+                                'whale_activity_tier': token_data.get('whale_activity_tier'),
+                                'whale_buy_ratio': token_data.get('whale_buy_ratio'),
+                                'top_holder_pct': token_data.get('top_holder_pct'),
+                                'top5_combined_pct': token_data.get('top5_combined_pct')
                             }
 
                             # Analyze token with super AI (use getter to access initialized singleton)
