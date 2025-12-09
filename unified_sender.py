@@ -550,6 +550,9 @@ def _update_token_performance(token_address: str) -> None:
             if exit_result and exit_result[0]:
                 first_exit_session_id = exit_result[0]
             
+            # 🔍 DEBUG Dec 9: Log session ID lookup result
+            logger.error(f"🔍 [AI LINK DEBUG] Token: {token_name}, first_exit_session_id: {first_exit_session_id}")
+            
             signal_record = None
             
             # Try to find by monitoring_session_id first (most reliable)
@@ -560,6 +563,8 @@ def _update_token_performance(token_address: str) -> None:
                 ).filter(
                     SignalHistory.signal_type.in_(['BUY', 'LEARNING'])
                 ).first()
+                # 🔍 DEBUG Dec 9: Log if signal found via session ID
+                logger.error(f"🔍 [AI LINK DEBUG] Signal via session_id: {'FOUND' if signal_record else 'NOT FOUND'}")
             
             # Fallback: Time window match ONLY if we have exactly 1 BUY/LEARNING signal for this token
             # This prevents cross-session contamination for multi-cycle tokens
@@ -588,6 +593,9 @@ def _update_token_performance(token_address: str) -> None:
             # Final log if no match
             if not signal_record:
                 logger.warning(f"⚠️ [TOKEN PERFORMANCE] No matching SignalHistory for {token_address} - breakdowns will be null")
+            else:
+                # 🔍 DEBUG Dec 9: Log what we found
+                logger.error(f"🔍 [AI LINK DEBUG] Found SignalHistory ID={signal_record.id}, has similarity_breakdown: {signal_record.similarity_breakdown is not None}")
             
             if signal_record:
                 # Deserialize JSON strings to dicts for downstream use
@@ -846,6 +854,11 @@ def _update_token_performance(token_address: str) -> None:
             else:
                 # Create new record (including AI learning fields)
                 # 🔥 FIX Dec 7, 2025: Removed ai_confidence (doesn't exist in model) - use entry_confidence only
+                # 🔍 DEBUG Dec 9: Log what AI learning data we're about to save
+                logger.error(f"🔍 [AI SAVE DEBUG] Creating TokenPerformance for {token_name}")
+                logger.error(f"🔍 [AI SAVE DEBUG] similarity_breakdown: {type(similarity_breakdown)}, is_none: {similarity_breakdown is None}")
+                logger.error(f"🔍 [AI SAVE DEBUG] pattern_match_count: {pattern_match_count_val}, similarity_score: {similarity_score_val}")
+                logger.error(f"🔍 [AI SAVE DEBUG] entry_confidence: {entry_ai_confidence}, conviction: {entry_conviction_score}")
                 new_record = TokenPerformance(
                     token_address=token_address,
                     token_name=token_name,
