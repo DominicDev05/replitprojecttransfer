@@ -1,0 +1,2 @@
+"id","token_name","signal_type","has_session_id","ai_confidence","conviction_score","similarity_score","pattern_match_count","historical_win_rate","has_similarity_breakdown","breakdown_length","has_conviction_breakdown","lifecycle_stage","trend_direction"
+"42","Just a Rocky Guy","LEARNING","true","40","4","2","16","0","true","1961","true","unknown","bullish"

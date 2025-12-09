@@ -1,0 +1,88 @@
+2025-12-09 12:42:58.92
+9314d02b
+User
+2025-12-09 11:42:58,920 - social_verification - INFO - 🐦 Analyzing social activity for Just a Rocky Guy (ROCKYGUY)
+2025-12-09 12:42:58.92
+9314d02b
+User
+2025-12-09 11:42:58,921 - social_verification - INFO - 🔍 TweetScout search strategies for Just a Rocky Guy: ['Just a Rocky Guy', 'ROCKYGUY', '$ROCKYGUY']
+2025-12-09 12:43:26.72
+9314d02b
+User
+🪙 Just a Rocky Guy ($ROCKYGUY)
+2025-12-09 12:43:29.92
+9314d02b
+User
+2025-12-09 11:43:29,927 - __main__ - INFO - 📊 [MONITORING STARTUP] Entry data: price=$9.75e-05, MC=$101914.00444685789, symbol=ROCKYGUY
+2025-12-09 12:43:30.24
+9314d02b
+User
+2025-12-09 11:43:30,242 - token_monitoring_manager - INFO - 🆔 Started monitoring session 940c2355... for ROCKYGUY
+2025-12-09 12:43:30.24
+9314d02b
+User
+2025-12-09 11:43:30,243 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for ROCKYGUY: [2.7, 4.5, 7.2]
+2025-12-09 12:43:30.24
+9314d02b
+User
+2025-12-09 11:43:30,246 - token_monitoring_manager - INFO - 🔍 Started monitoring ROCKYGUY (GYPkvQug...)
+2025-12-09 12:43:30.71
+9314d02b
+User
+2025-12-09 11:43:30,716 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for ROCKYGUY (GYPkvQug...)
+2025-12-09 12:43:30.71
+9314d02b
+User
+2025-12-09 11:43:30,717 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 940c2355... saved to database for ROCKYGUY
+2025-12-09 12:43:30.71
+9314d02b
+User
+2025-12-09 11:43:30,717 - token_monitoring_manager - INFO - 🎯 Started monitoring ROCKYGUY with 3 TP levels
+2025-12-09 12:44:48.35
+9314d02b
+User
+2025-12-09 11:44:48,354 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ROCKYGUY
+2025-12-09 12:44:48.76
+9314d02b
+User
+2025-12-09 11:44:48,761 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for ROCKYGUY: HIGH_POTENTIAL (44%)
+2025-12-09 12:44:49.35
+9314d02b
+User
+2025-12-09 11:44:49,353 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ROCKYGUY (hold)
+2025-12-09 12:46:15.08
+9314d02b
+User
+2025-12-09 11:46:15,088 - token_monitoring_manager - INFO - 💰 ROCKYGUY: -13.2% ROI ($0.00008846) | MC: $88,469
+2025-12-09 12:46:16.02
+9314d02b
+User
+2025-12-09 11:46:16,021 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ROCKYGUY
+2025-12-09 12:47:13.56
+9314d02b
+User
+2025-12-09 11:47:13,565 - token_monitoring_manager - INFO - 💰 ROCKYGUY: -22.9% ROI ($0.00007861) | MC: $78,612
+2025-12-09 12:47:29.59
+9314d02b
+User
+2025-12-09 11:47:29,590 - token_monitoring_manager - INFO - 💰 ROCKYGUY: -23.7% ROI ($0.00007771) | MC: $77,718
+2025-12-09 12:47:30.53
+9314d02b
+User
+2025-12-09 11:47:30,531 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ROCKYGUY
+2025-12-09 12:47:30.83
+9314d02b
+User
+2025-12-09 11:47:30,837 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for ROCKYGUY: NORMAL (29%)
+2025-12-09 12:47:36.25
+9314d02b
+User
+2025-12-09 11:47:36,257 - exit_strategy_ai - INFO - 📊 Monitoring complete: ROCKYGUY final ROI -23.7% (max 0.0%)
+2025-12-09 12:47:36.58
+9314d02b
+User
+2025-12-09 11:47:36,583 - buy_signal_ai - INFO - 📚 AI LEARNING: ROCKYGUY - 📉 Loss (Clear loss: -23.7%)
+2025-12-09 12:47:36.60
+9314d02b
+User
+2025-12-09 11:47:36,600 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for ROCKYGUY (SELL_SIGNAL)
