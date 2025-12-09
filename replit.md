@@ -49,14 +49,19 @@ AI confidence tiers are BUY, LEARNING, and Rejected. An Intelligent AI Exit Syst
 ### Chart Analysis and AI Learning
 The ChartAnalyzer calculates explicit support/resistance and Fibonacci levels. Structured chart analysis columns (`lifecycle_stage`, `trend_direction`, `trend_score`, `ai_confidence`, `conviction_score`, `peak_distance_pct`, `h1_change`, `entry_confidence`) are added to database tables (`discovered_tokens`, `signal_history`, `entry_chart_patterns`, `token_performance`) for AI learning. Detailed `similarity_breakdown` (per-category scores) and `conviction_breakdown` are stored.
 
-**22 AI Learning Sub-Factors (Updated Dec 9, 2025):**
-- **Market (4)**: market_cap, liquidity_ratio, volume, vol_mc_ratio
-- **Technical (6)**: candlestick, chart_formation, trend, entry_position, rsi_signal, fibonacci
+**25 AI Learning Sub-Factors (Updated Dec 9, 2025):**
+- **Market (5)**: market_cap, liquidity_ratio, volume, vol_mc_ratio, dex_pair_count
+- **Technical (7)**: candlestick, chart_formation, trend, entry_position, rsi_signal, fibonacci, price_velocity
 - **Social (4)**: social_score, tweets, users, influencer_presence
 - **Lifecycle (5)**: token_age, lifecycle_stage, peak_distance_pct, distance_from_support_pct, distance_from_resistance_pct
-- **Security (3)**: holder_concentration, lp_lock_status, wallet_cluster_risk
+- **Security (4)**: holder_concentration, lp_lock_status, wallet_cluster_risk, whale_activity_tier
 
-A `detail_matrix` tracks these 22 sub-factors across 5 categories for granular AI learning, including `pattern_stats` for candlestick and chart formations. Entry metrics are persistently stored in `SignalHistory` to ensure accurate AI training data. Exit signals are correctly linked to entry signals via `monitoring_session_id`.
+**New Sub-Factors (Dec 9, 2025):**
+- **dex_pair_count**: Number of DEX trading pairs from DexScreener (more pairs = better liquidity routes)
+- **price_velocity**: Rate of price change per hour (price_velocity_h1, price_velocity_h6) for momentum analysis
+- **whale_activity_tier**: Large holder behavior pattern (accumulation/neutral/distribution) derived from holder concentration
+
+A `detail_matrix` tracks these 25 sub-factors across 5 categories for granular AI learning, including `pattern_stats` for candlestick and chart formations. Entry metrics are persistently stored in `SignalHistory` to ensure accurate AI training data. Exit signals are correctly linked to entry signals via `monitoring_session_id`.
 
 ## External Dependencies
 
