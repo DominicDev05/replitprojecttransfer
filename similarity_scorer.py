@@ -692,6 +692,46 @@ class SimilarityScorer:
             else:
                 details['wallet_cluster_risk'] = {'match': False, 'new_risk': new_cluster_risk, 'hist_risk': hist_cluster_risk, 'score': 0}
         
+        # 🆕 Dec 9, 2025: Whale Activity Tier (2%) - NEW sub-factor #23
+        # Tiers: accumulation, neutral, distribution
+        new_whale_tier = new_token.get('whale_activity_tier', 'neutral') or 'neutral'
+        hist_whale_tier = historical.get('whale_activity_tier', 'neutral') or 'neutral'
+        
+        if new_whale_tier == hist_whale_tier:
+            score += 2
+            details['whale_activity_tier'] = {'match': True, 'tier': new_whale_tier, 'score': 2}
+        else:
+            details['whale_activity_tier'] = {'match': False, 'new_tier': new_whale_tier, 'hist_tier': hist_whale_tier, 'score': 0}
+        
+        # 🆕 Dec 9, 2025: DEX Pair Count (2%) - NEW sub-factor #24
+        # More pairs = more liquidity routes
+        new_pair_count = new_token.get('dex_pair_count', 1) or 1
+        hist_pair_count = historical.get('dex_pair_count', 1) or 1
+        
+        pair_diff = abs(new_pair_count - hist_pair_count)
+        if pair_diff <= 1:  # Exact or +/-1 pair
+            score += 2
+            details['dex_pair_count'] = {'match': True, 'diff': pair_diff, 'new_count': new_pair_count, 'hist_count': hist_pair_count, 'score': 2}
+        elif pair_diff <= 3:  # Within 3 pairs
+            score += 1
+            details['dex_pair_count'] = {'match': 'partial', 'diff': pair_diff, 'new_count': new_pair_count, 'hist_count': hist_pair_count, 'score': 1}
+        else:
+            details['dex_pair_count'] = {'match': False, 'diff': pair_diff, 'new_count': new_pair_count, 'hist_count': hist_pair_count, 'score': 0}
+        
+        # 🆕 Dec 9, 2025: Price Velocity (2%) - NEW sub-factor #25
+        # Rate of price change per hour
+        new_velocity = new_token.get('price_velocity_h1', 0) or 0
+        hist_velocity = historical.get('price_velocity_h1', 0) or 0
+        
+        velocity_diff = abs(new_velocity - hist_velocity)
+        if velocity_diff <= 10:  # Within 10% per hour
+            closeness = 1 - (velocity_diff / 10)
+            velocity_score = 2 * closeness
+            score += velocity_score
+            details['price_velocity'] = {'match': True, 'diff': velocity_diff, 'new_velocity': new_velocity, 'hist_velocity': hist_velocity, 'score': velocity_score}
+        else:
+            details['price_velocity'] = {'match': False, 'diff': velocity_diff, 'new_velocity': new_velocity, 'hist_velocity': hist_velocity, 'score': 0}
+        
         return score, details
     
     def find_similar_tokens(
@@ -774,14 +814,15 @@ class SimilarityScorer:
             
             # 🆕 Dec 8, 2025: Aggregate sub-factor details for full AI learning
             # Define all sub-factors per category (must match keys in _calculate_*_similarity methods)
-            # 🔥 UPDATED Dec 9, 2025: Expanded to 22 sub-factors - Added distance_from_resistance_pct
-            # market(4) + technical(6) + social(4) + lifecycle(5) + security(3) = 22 total
+            # 🔥 UPDATED Dec 9, 2025: Expanded to 25 sub-factors - Added 3 new indicators
+            # market(5) + technical(7) + social(4) + lifecycle(5) + security(4) = 25 total
+            # NEW: dex_pair_count (market), price_velocity (technical), whale_activity_tier (security)
             subfactor_keys = {
-                'market': ['market_cap', 'liquidity_ratio', 'volume', 'vol_mc_ratio'],
-                'technical': ['candlestick', 'chart_formation', 'trend', 'entry_position', 'rsi_signal', 'fibonacci'],
+                'market': ['market_cap', 'liquidity_ratio', 'volume', 'vol_mc_ratio', 'dex_pair_count'],
+                'technical': ['candlestick', 'chart_formation', 'trend', 'entry_position', 'rsi_signal', 'fibonacci', 'price_velocity'],
                 'social': ['social_score', 'tweets', 'users', 'influencer_presence'],
                 'lifecycle': ['token_age', 'lifecycle_stage', 'peak_distance_pct', 'distance_from_support_pct', 'distance_from_resistance_pct'],
-                'security': ['holder_concentration', 'lp_lock_status', 'wallet_cluster_risk']
+                'security': ['holder_concentration', 'lp_lock_status', 'wallet_cluster_risk', 'whale_activity_tier']
             }
             
             # Initialize sub-factor aggregation
