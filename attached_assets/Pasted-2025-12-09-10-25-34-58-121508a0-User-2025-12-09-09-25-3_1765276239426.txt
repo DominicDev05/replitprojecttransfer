@@ -1,0 +1,88 @@
+2025-12-09 10:25:34.58
+121508a0
+User
+2025-12-09 09:25:34,588 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-12-09 10:25:34.58
+121508a0
+User
+2025-12-09 09:25:34,588 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True
+2025-12-09 10:25:34.58
+121508a0
+User
+2025-12-09 09:25:34,588 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis key: True
+2025-12-09 10:25:34.58
+121508a0
+User
+2025-12-09 09:25:34,588 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern value type:
+2025-12-09 10:25:34.58
+121508a0
+User
+2025-12-09 09:25:34,588 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points']
+2025-12-09 10:30:24.66
+121508a0
+User
+2025-12-09 09:30:24,666 - unified_sender - ERROR - 🔍 [SELL DEBUG] max_roi=5.87985421950799, hours_held=0.022741898629400466, tp_sequence=None
+2025-12-09 10:30:24.66
+121508a0
+User
+2025-12-09 09:30:24,666 - unified_sender - ERROR - 🔍 [SELL DEBUG] token_data fields: ['address', 'name', 'symbol', 'market_cap', 'liquidity', 'price', 'entry_price', 'entry_market_cap', 'max_roi', 'entry_signal_type', 'conviction_score', 'ai_confidence', 'social_score', 'signal_category']
+2025-12-09 10:30:24.66
+121508a0
+User
+2025-12-09 09:30:24,666 - unified_sender - ERROR - 🔍 [SELL DEBUG] entry_price=0.0001578, entry_market_cap=162436, price=0.0001493
+2025-12-09 10:51:19.47
+121508a0
+User
+2025-12-09 09:51:19,476 - token_monitoring_manager - INFO - 📊 [AI_CONFIDENCE DEBUG] Two Jobs TP signal: ai_confidence from state = 25.0
+2025-12-09 10:51:20.17
+121508a0
+User
+2025-12-09 09:51:20,170 - unified_sender - ERROR - 🔍 [SELL DEBUG] token_data fields: ['address', 'name', 'symbol', 'market_cap', 'liquidity', 'price', 'entry_price', 'entry_market_cap', 'max_roi', 'entry_signal_type', 'conviction_score', 'ai_confidence', 'social_score', 'signal_category']
+2025-12-09 10:51:20.17
+121508a0
+User
+2025-12-09 09:51:20,170 - unified_sender - ERROR - 🔍 [SELL DEBUG] max_roi=432.24478106398954, hours_held=None, tp_sequence=3
+2025-12-09 11:09:24.14
+121508a0
+User
+2025-12-09 10:09:24,142 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis key: True
+2025-12-09 11:09:24.14
+121508a0
+User
+2025-12-09 10:09:24,142 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True
+2025-12-09 11:09:24.14
+121508a0
+User
+2025-12-09 10:09:24,142 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern value type:
+2025-12-09 11:09:24.14
+121508a0
+User
+2025-12-09 10:09:24,142 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points']
+2025-12-09 11:09:24.14
+121508a0
+User
+2025-12-09 10:09:24,142 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-12-09 11:16:19.52
+121508a0
+User
+2025-12-09 10:16:19,528 - unified_sender - ERROR - 🔍 [SELL DEBUG] entry_price=0.0001473, entry_market_cap=151966, price=0.0001718
+2025-12-09 11:16:19.52
+121508a0
+User
+2025-12-09 10:16:19,528 - unified_sender - ERROR - 🔍 [SELL DEBUG] token_data fields: ['address', 'name', 'symbol', 'market_cap', 'liquidity', 'price', 'entry_price', 'entry_market_cap', 'max_roi', 'entry_signal_type', 'conviction_score', 'ai_confidence', 'social_score', 'signal_category']
+2025-12-09 11:16:19.52
+121508a0
+User
+2025-12-09 10:16:19,529 - unified_sender - ERROR - 🔍 [SELL DEBUG] max_roi=217.7756866667544, hours_held=None, tp_sequence=1
+2025-12-09 11:18:34.52
+121508a0
+User
+2025-12-09 10:18:34,523 - unified_sender - ERROR - 🔍 [SELL DEBUG] token_data fields: ['address', 'name', 'symbol', 'market_cap', 'liquidity', 'price', 'entry_price', 'entry_market_cap', 'max_roi', 'entry_signal_type', 'conviction_score', 'ai_confidence', 'social_score', 'signal_category']
+2025-12-09 11:18:34.52
+121508a0
+User
+2025-12-09 10:18:34,523 - unified_sender - ERROR - 🔍 [SELL DEBUG] entry_price=0.0001473, entry_market_cap=151966, price=0.0002611
+2025-12-09 11:18:34.52
+121508a0
+User
+2025-12-09 10:18:34,523 - unified_sender - ERROR - 🔍 [SELL DEBUG] max_roi=217.7756866667544, hours_held=None, tp_sequence=3

@@ -1,0 +1,64 @@
+2025-12-09 09:43:39.28
+121508a0
+User
+2025-12-09 08:43:39,285 - unified_sender - INFO - 🔍 [DEBUG] super_ai_result keys: ['signal_type', 'confidence', 'confidence_factors', 'ai_reasoning', 'category', 'pattern_match_count', 'historical_win_rate', 'avg_similarity_score', 'similarity_category_matches', 'similarity_breakdown', 'conviction_score', 'conviction_breakdown', 'ai_engine_version', 'chart_pattern_analysis']
+2025-12-09 09:43:39.46
+121508a0
+User
+2025-12-09 08:43:39,468 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points']
+2025-12-09 09:43:39.46
+121508a0
+User
+2025-12-09 08:43:39,468 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis key: True
+2025-12-09 09:43:39.46
+121508a0
+User
+2025-12-09 08:43:39,468 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-12-09 09:43:39.46
+121508a0
+User
+2025-12-09 08:43:39,468 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern value type:
+2025-12-09 09:43:39.46
+121508a0
+User
+2025-12-09 08:43:39,468 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True
+2025-12-09 09:51:14.42
+121508a0
+User
+2025-12-09 08:51:14,423 - token_monitoring_manager - INFO - 📊 [AI_CONFIDENCE DEBUG] Gloving Community TP signal: ai_confidence from state = 63.0
+2025-12-09 10:05:39.43
+121508a0
+User
+2025-12-09 09:05:39,436 - unified_sender - ERROR - 🔍 [SELL DEBUG] token_data fields: ['address', 'name', 'symbol', 'market_cap', 'liquidity', 'price', 'entry_price', 'entry_market_cap', 'max_roi', 'entry_signal_type', 'conviction_score', 'ai_confidence', 'social_score', 'signal_category']
+2025-12-09 10:05:39.43
+121508a0
+User
+2025-12-09 09:05:39,436 - unified_sender - ERROR - 🔍 [SELL DEBUG] max_roi=54.385885750383544, hours_held=None, tp_sequence=2
+2025-12-09 10:05:39.43
+121508a0
+User
+2025-12-09 09:05:39,436 - unified_sender - ERROR - 🔍 [SELL DEBUG] entry_price=0.0001113, entry_market_cap=110810, price=0.0001464
+2025-12-09 10:06:54.37
+121508a0
+User
+2025-12-09 09:06:54,376 - unified_sender - ERROR - 🔍 [SELL DEBUG] entry_price=0.0001113, entry_market_cap=110810, price=0.0001363
+2025-12-09 10:06:54.37
+121508a0
+User
+2025-12-09 09:06:54,376 - unified_sender - ERROR - 🔍 [SELL DEBUG] max_roi=54.385885750383544, hours_held=None, tp_sequence=3
+2025-12-09 10:06:54.37
+121508a0
+User
+2025-12-09 09:06:54,376 - unified_sender - ERROR - 🔍 [SELL DEBUG] token_data fields: ['address', 'name', 'symbol', 'market_cap', 'liquidity', 'price', 'entry_price', 'entry_market_cap', 'max_roi', 'entry_signal_type', 'conviction_score', 'ai_confidence', 'social_score', 'signal_category']
+2025-12-09 10:25:34.40
+121508a0
+User
+2025-12-09 09:25:34,402 - unified_sender - INFO - 🔍 [DEBUG] super_ai_result received: True
+2025-12-09 10:25:34.40
+121508a0
+User
+2025-12-09 09:25:34,402 - unified_sender - INFO - 🔍 [DEBUG] super_ai_result keys: ['signal_type', 'confidence', 'confidence_factors', 'ai_reasoning', 'category', 'pattern_match_count', 'historical_win_rate', 'avg_similarity_score', 'similarity_category_matches', 'similarity_breakdown', 'conviction_score', 'conviction_breakdown', 'ai_engine_version', 'chart_pattern_analysis']
+2025-12-09 10:25:34.40
+121508a0
+User
+2025-12-09 09:25:34,402 - unified_sender - INFO - 🔍 [DEBUG] pattern_match_count in result: 5
