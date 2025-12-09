@@ -572,13 +572,36 @@ class HolderConcentrationAnalyzer:
             logger.warning(f"⚠️ Cluster check skipped (no Helius data): {token_address[:8]}")
         
         # Step 4: Return PASS (Pump.fun locked liquidity protects us)
+        # Calculate holder concentration for whale_activity_tier
+        top_holder_pct = 0.0
+        top5_combined = 0.0
+        if largest_accounts and total_supply > 0:
+            top_holder_pct = float(largest_accounts[0].get('amount', 0)) / total_supply if len(largest_accounts) > 0 else 0.0
+            top5_combined = sum(float(acc.get('amount', 0)) for acc in largest_accounts[:5]) / total_supply
+        
+        # 🆕 Dec 9, 2025: Derive whale_activity_tier for AI learning
+        if top_holder_pct <= 0.20 and top5_combined <= 0.40:
+            whale_activity_tier = 'accumulation'
+            whale_buy_ratio = 0.7
+        elif top_holder_pct <= 0.35 and top5_combined <= 0.60:
+            whale_activity_tier = 'neutral'
+            whale_buy_ratio = 0.5
+        else:
+            whale_activity_tier = 'distribution'
+            whale_buy_ratio = 0.3
+        
         result = SecurityCheckResponse(
             result=CheckResult.PASS,
             reason="holder_check_passed",
             details={
                 'holder_data_source': holder_data_source,
                 'cluster_check': cluster_check_status,
-                'pump_fun_protected': True
+                'pump_fun_protected': True,
+                # 🆕 Dec 9, 2025: AI learning sub-factors
+                'top_holder_pct': top_holder_pct,
+                'top5_combined_pct': top5_combined,
+                'whale_activity_tier': whale_activity_tier,
+                'whale_buy_ratio': whale_buy_ratio
             }
         )
         
