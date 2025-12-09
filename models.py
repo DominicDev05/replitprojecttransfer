@@ -721,6 +721,18 @@ class EntryChartPatterns(db.Model):
     tweet_count = db.Column(db.Integer)  # Number of tweets found at entry
     unique_users = db.Column(db.Integer)  # Number of unique users at entry
     
+    # 🆕 Dec 9, 2025: New AI learning sub-factors (expanding from 22 to 25)
+    # Whale activity indicator - Track large holder buy/sell activity
+    whale_activity_tier = db.Column(db.String(20))  # accumulation, neutral, distribution
+    whale_buy_ratio = db.Column(db.Float)  # Ratio of whale buys vs sells (0-1, 0.5 = balanced)
+    
+    # DEX trading pair count - More pairs = more liquidity routes
+    dex_pair_count = db.Column(db.Integer)  # Number of DEX trading pairs
+    
+    # Price velocity - Rate of price change (not just direction)
+    price_velocity_h1 = db.Column(db.Float)  # % change per hour (last 1 hour)
+    price_velocity_h6 = db.Column(db.Float)  # % change per hour (last 6 hours avg)
+    
     # Timestamp
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     
@@ -976,6 +988,11 @@ class TokenPerformance(db.Model):
     # 🆕 Pattern matching metrics (Dec 8, 2025) - For AI pattern gate learning
     pattern_match_count = db.Column(db.Integer)  # Number of similar historical tokens matched
     historical_win_rate = db.Column(db.Float)  # Win rate of similar tokens (0.0-1.0)
+    
+    # 🆕 Dec 9, 2025: New AI learning sub-factors (expanding from 22 to 25)
+    whale_activity_tier = db.Column(db.String(20))  # accumulation, neutral, distribution
+    dex_pair_count = db.Column(db.Integer)  # Number of DEX trading pairs
+    price_velocity_h1 = db.Column(db.Float)  # % change per hour (last 1 hour)
     
     # Metadata
     last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
