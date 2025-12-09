@@ -216,6 +216,9 @@ class DexScreenerClient:
             pairs = sorted(data["pairs"], key=lambda x: x.get("liquidity", {}).get("usd", 0) or 0, reverse=True)
             pair = pairs[0]
             
+            # 🆕 Dec 9, 2025: Count total DEX pairs for this token (AI learning sub-factor)
+            dex_pair_count = len(data["pairs"])
+            
             if pair.get("baseToken", {}).get("address") == address:
                 token = pair.get("baseToken", {})
             else:
@@ -233,6 +236,7 @@ class DexScreenerClient:
                 "created_at": pair.get("createAt"),
                 "dex_id": pair.get("dexId"),
                 "pair_address": pair.get("pairAddress"),
+                "dex_pair_count": dex_pair_count,  # 🆕 Dec 9, 2025: Number of trading pairs
                 "source": "dexscreener"
             }
         

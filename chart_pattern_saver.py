@@ -18,6 +18,46 @@ from models import EntryChartPatterns, ExitChartPatterns, MonitoringSession
 logger = logging.getLogger(__name__)
 
 
+def derive_whale_activity_tier(holder_concentration: float, top5_concentration: float = 0) -> tuple:
+    """
+    🆕 Dec 9, 2025: Derive whale activity tier from holder concentration data.
+    
+    Whale activity tiers indicate large holder behavior patterns:
+    - 'accumulation': Whales are accumulating (low concentration, healthy distribution)
+    - 'neutral': Normal whale activity (moderate concentration)
+    - 'distribution': Whales are distributing/selling (high concentration in few hands)
+    
+    Args:
+        holder_concentration: Top holder concentration percentage (0-100)
+        top5_concentration: Top 5 holders combined concentration (0-100)
+        
+    Returns:
+        tuple: (whale_activity_tier: str, whale_buy_ratio: float)
+               whale_buy_ratio: 0-1 where 0.5=balanced, >0.5=more buys, <0.5=more sells
+    """
+    # Normalize to 0-100 scale if provided as 0-1
+    if holder_concentration <= 1:
+        holder_concentration = holder_concentration * 100
+    if top5_concentration <= 1:
+        top5_concentration = top5_concentration * 100
+    
+    # Determine tier based on concentration levels
+    # Low concentration = whales are accumulating (healthy)
+    # High concentration = whales might be distributing (risky)
+    if holder_concentration <= 20 and top5_concentration <= 40:
+        tier = 'accumulation'
+        buy_ratio = 0.7  # High buy ratio indicates accumulation
+    elif holder_concentration <= 35 and top5_concentration <= 60:
+        tier = 'neutral'
+        buy_ratio = 0.5  # Balanced
+    else:
+        tier = 'distribution'
+        buy_ratio = 0.3  # Low buy ratio indicates distribution
+    
+    logger.debug(f"🐋 Whale tier: {tier} (top1={holder_concentration:.1f}%, top5={top5_concentration:.1f}%)")
+    return tier, buy_ratio
+
+
 def save_entry_chart_pattern(
     token_address: str,
     token_symbol: str,
@@ -125,7 +165,14 @@ def save_entry_chart_pattern(
             lifecycle_stage=chart_data.get('lifecycle_stage'),
             peak_distance_pct=chart_data.get('peak_distance_pct'),
             h1_change=chart_data.get('h1_change'),
-            volume_profile=chart_data.get('volume_profile')
+            volume_profile=chart_data.get('volume_profile'),
+            
+            # 🆕 Dec 9, 2025: New AI learning sub-factors (expanding from 22 to 25)
+            whale_activity_tier=chart_data.get('whale_activity_tier'),
+            whale_buy_ratio=chart_data.get('whale_buy_ratio'),
+            dex_pair_count=chart_data.get('dex_pair_count'),
+            price_velocity_h1=chart_data.get('price_velocity_h1'),
+            price_velocity_h6=chart_data.get('price_velocity_h6')
         )
         
         # Add to session and commit to persist data
