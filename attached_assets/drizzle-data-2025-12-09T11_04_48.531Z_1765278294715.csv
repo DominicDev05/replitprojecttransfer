@@ -1,0 +1,6 @@
+"id","token_name","monitoring_session_id","exit_type","exit_timestamp"
+"65","Rocky The Squirrel",,"SELL","""2025-12-09T11:02:52.245Z"""
+"64","Rocky The Flying Squirrel ",,"TAKE_PROFIT","""2025-12-09T10:18:41.011Z"""
+"63","Rocky The Flying Squirrel ",,"TP_partial","""2025-12-09T10:18:34.700Z"""
+"62","Rocky The Flying Squirrel ",,"TAKE_PROFIT","""2025-12-09T10:17:39.529Z"""
+"61","Rocky The Flying Squirrel ",,"TP_partial","""2025-12-09T10:17:34.135Z"""

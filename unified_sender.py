@@ -601,8 +601,12 @@ def _update_token_performance(token_address: str) -> None:
                 # Deserialize JSON strings to dicts for downstream use
                 if signal_record.similarity_breakdown:
                     try:
-                        similarity_breakdown = json.loads(signal_record.similarity_breakdown) if isinstance(signal_record.similarity_breakdown, str) else signal_record.similarity_breakdown
-                    except (json.JSONDecodeError, TypeError):
+                        raw_breakdown = signal_record.similarity_breakdown
+                        logger.error(f"🔍 [JSON DEBUG] similarity_breakdown raw type: {type(raw_breakdown).__name__}, len: {len(raw_breakdown) if isinstance(raw_breakdown, str) else 'N/A'}")
+                        similarity_breakdown = json.loads(raw_breakdown) if isinstance(raw_breakdown, str) else raw_breakdown
+                        logger.error(f"🔍 [JSON DEBUG] After json.loads: type={type(similarity_breakdown).__name__}, keys={list(similarity_breakdown.keys())[:3] if isinstance(similarity_breakdown, dict) else 'not_dict'}")
+                    except (json.JSONDecodeError, TypeError) as json_err:
+                        logger.error(f"🔍 [JSON DEBUG] json.loads FAILED: {json_err}")
                         similarity_breakdown = None
                 if signal_record.conviction_breakdown:
                     try:
@@ -1074,6 +1078,9 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 entry_conviction = entry_signal.conviction_score or token_data.get('conviction_score', 0)
                 entry_confidence = entry_signal.ai_confidence or token_data.get('ai_confidence', 0.0)
                 signal_category = token_data.get('signal_category') or 'UNKNOWN'
+                # 🔥 FIX Dec 9, 2025: Get monitoring_session_id from entry_signal if not in token_data
+                if not monitoring_session_id:
+                    monitoring_session_id = entry_signal.monitoring_session_id
                 logger.info(f"✅ [ENTRY DATA FROM DB] Found SignalHistory - using original entry metrics")
                 logger.info(f"📊 [ENTRY METRICS] liq=${entry_liq:,.0f}, social={entry_social:.0f}, tweets={entry_tweets}, users={entry_users}, vol=${entry_vol:,.0f}, age={entry_age:.1f}h")
             else:
@@ -1113,6 +1120,8 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 signal_category=signal_category,
                 entry_conviction_score=entry_conviction,
                 entry_ai_confidence=entry_confidence,
+                # 🔥 FIX Dec 9, 2025: Add monitoring_session_id to link exit to entry signal
+                monitoring_session_id=monitoring_session_id,
                 exit_timestamp=dt.utcnow(),
                 exit_price=token_data.get('price', 0.0),
                 exit_market_cap=token_data.get('market_cap', 0.0),
