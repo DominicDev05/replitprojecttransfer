@@ -961,6 +961,8 @@ class SuperAIEngine:
                 rsi_signal='oversold' if rsi_val < 30 else ('overbought' if rsi_val > 70 else 'neutral'),
                 trend_direction=str(token_data.get('trend_direction', 'neutral')),
                 trend_strength=trend_score_val / 100.0 if trend_score_val > 1 else trend_score_val,
+                # 🔥 FIX Dec 9, 2025: Add trend_score - was missing from database save!
+                trend_score=int(to_native(token_data.get('trend_score'), 0)) if token_data.get('trend_score') is not None else None,
                 
                 # Support/Resistance levels - all converted to native Python types
                 support_level=to_native(pattern_analysis.get('support_level'), 0.0),
