@@ -195,6 +195,16 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                 similarity_category_matches = None
                 similarity_breakdown = None  # 🆕 Dec 7, 2025: Full 5-category breakdown
                 conviction_breakdown = None  # 🆕 Dec 7, 2025: Conviction factor breakdown
+                
+                # 🔍 DEBUG Dec 9, 2025: Log super_ai_result to diagnose NULL fields
+                logger.info(f"🔍 [DEBUG] super_ai_result received: {super_ai_result is not None}")
+                if super_ai_result:
+                    logger.info(f"🔍 [DEBUG] super_ai_result keys: {list(super_ai_result.keys())}")
+                    logger.info(f"🔍 [DEBUG] pattern_match_count in result: {super_ai_result.get('pattern_match_count')}")
+                    logger.info(f"🔍 [DEBUG] similarity_breakdown in result: {type(super_ai_result.get('similarity_breakdown'))}")
+                else:
+                    logger.warning(f"⚠️ [DEBUG] super_ai_result is None! AI learning fields will be NULL")
+                
                 if super_ai_result:
                     pattern_match_count = super_ai_result.get('pattern_match_count')
                     historical_win_rate = super_ai_result.get('historical_win_rate')
