@@ -199,6 +199,14 @@ class SuperAIEngine:
             token_name_display = token_data.get('name', 'Unknown')
             logger.info(f"🧠 [SUPER AI START] Analyzing: {token_name_display}")
             
+            # 🔥 FIX Dec 9, 2025: Initialize all AI learning variables early so they're available in crash handler
+            # Any values computed before a crash will be preserved in the error response
+            chart_patterns = None
+            pattern_result = {'matched_count': 0, 'win_rate': 0, 'avg_category_matches': 0, 'avg_breakdown': {}}
+            conviction_score = 0
+            conviction_details = {}
+            final_confidence = 50.0
+            
             # Extract features
             market_cap = token_data.get('market_cap', 0)
             liquidity = token_data.get('liquidity', 0)
@@ -547,11 +555,17 @@ class SuperAIEngine:
             logger.warning(f"   Returning LEARNING signal to collect outcome data despite crash")
             return {
                 'signal_type': 'LEARNING',  # Changed from REJECT - collect data even on crashes
-                'confidence': 50.0,  # Neutral confidence
+                'confidence': final_confidence,  # Use whatever was computed before crash
                 'ai_reasoning': f"Analysis crashed ({type(e).__name__}: {str(e)}) but sending as LEARNING to collect outcome data and improve system reliability. Security checks still apply.",
                 'category': 'ANALYSIS_CRASH',  # Changed from ERROR
-                'pattern_match_count': 0,
-                'historical_win_rate': 0
+                'pattern_match_count': pattern_result.get('matched_count', 0),
+                'historical_win_rate': pattern_result.get('win_rate', 0),
+                # 🔥 FIX Dec 9, 2025: Use actual computed values for AI learning persistence
+                'chart_pattern_analysis': chart_patterns,  # May be None if crash before chart analysis
+                'similarity_breakdown': pattern_result.get('avg_breakdown', {}),  # Use computed value
+                'conviction_breakdown': conviction_details,  # Use computed value
+                'conviction_score': conviction_score,  # Use computed value
+                'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0))
             }
     
     def _find_similar_patterns(self, token_data: Dict[str, Any]) -> Dict[str, Any]:

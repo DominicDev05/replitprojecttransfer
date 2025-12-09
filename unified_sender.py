@@ -623,6 +623,8 @@ def _update_token_performance(token_address: str) -> None:
                 similarity_score_val = getattr(signal_record, 'similarity_score', None)
                 pattern_match_count_val = getattr(signal_record, 'pattern_match_count', None)
                 historical_win_rate_val = getattr(signal_record, 'historical_win_rate', None)
+                # 🔥 FIX Dec 9, 2025: Add similarity_category_matches for 100% data persistence
+                similarity_category_matches_val = getattr(signal_record, 'similarity_category_matches', None)
                 
                 # 🔥 FIX Dec 9, 2025: Fetch chart pattern data from EntryChartPatterns table
                 # These fields are NOT stored in SignalHistory - they're in EntryChartPatterns!
@@ -670,6 +672,8 @@ def _update_token_performance(token_address: str) -> None:
         similarity_score_val = locals().get('similarity_score_val')
         pattern_match_count_val = locals().get('pattern_match_count_val')
         historical_win_rate_val = locals().get('historical_win_rate_val')
+        # 🔥 FIX Dec 9, 2025: Add similarity_category_matches for 100% data persistence
+        similarity_category_matches_val = locals().get('similarity_category_matches_val')
         
         # 🔥 VALIDATION LAYER: Validate entry metrics before using them
         from validators.metrics import validate_before_db_write
@@ -899,7 +903,9 @@ def _update_token_performance(token_address: str) -> None:
                     entry_primary_signal=entry_primary_signal_val,
                     similarity_score=similarity_score_val,
                     pattern_match_count=pattern_match_count_val,
-                    historical_win_rate=historical_win_rate_val
+                    historical_win_rate=historical_win_rate_val,
+                    # 🔥 FIX Dec 9, 2025: Add similarity_category_matches for 100% data persistence
+                    similarity_category_matches=similarity_category_matches_val
                 )
                 
                 # Add exits
