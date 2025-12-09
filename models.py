@@ -144,6 +144,9 @@ class ExitSignal(db.Model):
     entry_conviction_score = db.Column(db.Integer)
     entry_ai_confidence = db.Column(db.Float)
     
+    # 🔥 FIX Dec 9, 2025: Link to SignalHistory for AI learning data retrieval
+    monitoring_session_id = db.Column(db.String(64), index=True)  # Links exit to entry signal
+    
     # Exit metrics
     exit_timestamp = db.Column(db.DateTime, nullable=False)
     exit_price = db.Column(db.Float, nullable=False)
@@ -194,6 +197,7 @@ class ExitSignal(db.Model):
         Index('idx_entry_signal_type', 'entry_signal_type'),
         Index('idx_ai_learned', 'ai_learned_at'),
         Index('idx_learning_outcome', 'learning_outcome'),
+        Index('idx_exit_monitoring_session', 'monitoring_session_id'),
     )
 
 class PositionContext(db.Model):
