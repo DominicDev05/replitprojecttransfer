@@ -1,0 +1,93 @@
+2025-12-10 15:11:15.95
+9a6b3111
+User
+2025-12-10 14:11:15,952 - super_ai - INFO - 📊 [PATTERN MATCH] Only 0 similar tokens - LEARNING mode (no penalty)
+
+2025-12-10 15:11:31.32
+9a6b3111
+User
+>>> AI_REASONING: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outc...
+2025-12-10 15:11:31.32
+9a6b3111
+User
+>>> AI REASONING: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outc...
+2025-12-10 15:11:31.32
+9a6b3111
+User
+>>> FORMATTER INPUT: ai_reasoning[:100]='Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outc...'
+2025-12-10 15:18:20.38
+9a6b3111
+User
+{"timestamp": "2025-12-10T14:18:20.384107", "event": "TELEGRAM_SEND", "token_address": "BWKu7x8yMES68nnFL5dCUVtMWq4swLpzd45mxKW7pump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 wigger turtle ($witu)\n📐 BWKu7x8yMES68nnFL5dCUVtMWq4swLpzd45mxKW7pump\n\n💎 Market Cap: $109K\n🕙 Created: 41 minutes ago\n📈 5min Vol: $41K\n💧 Liq", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 3085, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1765376300, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 wigger turtle ($witu)\n📐 BWKu7x8yMES68nnFL5dCUVtMWq4swLpzd45mxKW7pump\n\n💎 Market Cap: $109K\n🕙 Created: 41 minutes ago\n📈 5min Vol: $41K\n💧 Liquidity: $34K\n\n🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 40.0% but we need this data to improve future predictions. Security checks still apply.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 40%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium"}}}
+2025-12-10 15:18:36.13
+9a6b3111
+User
+2025-12-10 14:18:36,131 - super_ai - INFO - 📊 [PATTERN MATCH] Only 0 similar tokens - LEARNING mode (no penalty)
+2025-12-10 15:26:00.65
+9a6b3111
+User
+>>> FORMATTER INPUT: ai_reasoning[:100]='Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outc...'
+2025-12-10 15:26:00.65
+9a6b3111
+User
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing conf
+2025-12-10 16:23:47.16
+9a6b3111
+User
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - byp...
+2025-12-10 16:24:05.75
+9a6b3111
+User
+>>> AI_REASONING: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outc...
+2025-12-10 16:58:15.54
+9a6b3111
+User
+2025-12-10 15:58:15,543 - super_ai - INFO - 📊 [PATTERN MATCH] Only 0 similar tokens - LEARNING mode (no penalty)
+2025-12-10 16:58:30.21
+9a6b3111
+User
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - byp...
+2025-12-10 16:58:30.67
+9a6b3111
+User
+{"timestamp": "2025-12-10T15:58:30.671984", "event": "TELEGRAM_SEND", "token_address": "7RGmNz6eND2AGt4dqmnf4M8rFH8dioddEymFNMzCpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Degen Economy Index 6900 ($DEI6900)\n📐 7RGmNz6eND2AGt4dqmnf4M8rFH8dioddEymFNMzCpump\n\n💎 Market Cap: $115K\n🕙 Created: 19 minutes ago\n📈 5min V", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 3099, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1765382310, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Degen Economy Index 6900 ($DEI6900)\n📐 7RGmNz6eND2AGt4dqmnf4M8rFH8dioddEymFNMzCpump\n\n💎 Market Cap: $115K\n🕙 Created: 19 minutes ago\n📈 5min Vol: $25K\n💧 Liquidity: $35K\n\n🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 50.0% but we need this data to improve future predictions. Security checks still apply.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 50%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium"}}}
+2025-12-10 17:33:31.10
+9a6b3111
+User
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing conf...
+2025-12-10 17:33:31.65
+9a6b3111
+User
+{"timestamp": "2025-12-10T16:33:31.650903", "event": "TELEGRAM_SEND", "token_address": "EcQmBHdPEfj4j8ar4Yhz19f2NP8KeFYy6HdZR3MbEzko", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Cheeseburger ($Cheeseburger)\n📐 EcQmBHdPEfj4j8ar4Yhz19f2NP8KeFYy6HdZR3MbEzko\n\n💎 Market Cap: $106K\n🕙 Created: 1 hour ago\n📈 5min Vol: $30K\n💧 ", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 3103, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1765384411, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Cheeseburger ($Cheeseburger)\n📐 EcQmBHdPEfj4j8ar4Yhz19f2NP8KeFYy6HdZR3MbEzko\n\n💎 Market Cap: $106K\n🕙 Created: 1 hour ago\n📈 5min Vol: $30K\n💧 Liquidity: $32K\n\n🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 50.0% but we need this data to improve future predictions. Security checks still apply.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 50%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium"}}}
+2025-12-10 18:02:05.58
+9a6b3111
+User
+2025-12-10 17:02:05,582 - super_ai - INFO - 📊 [PATTERN MATCH] Only 0 similar tokens - LEARNING mode (no penalty)
+2025-12-10 18:02:10.05
+9a6b3111
+User
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confi...
+2025-12-10 18:02:10.51
+9a6b3111
+User
+{"timestamp": "2025-12-10T17:02:10.514150", "event": "TELEGRAM_SEND", "token_address": "6HJhy51xdmUzid63L3PDSRmVe3EXiHJCKJy7c6Mpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 whalestable coin ($USDWC)\n📐 6HJhy51xdmUzid63L3PDSRmVe3EXiHJCKJy7c6Mpump\n\n💎 Market Cap: $198K\n🕙 Created: 6 minutes ago\n📈 5min Vol: $49K\n💧 L", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 3106, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1765386130, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 whalestable coin ($USDWC)\n📐 6HJhy51xdmUzid63L3PDSRmVe3EXiHJCKJy7c6Mpump\n\n💎 Market Cap: $198K\n🕙 Created: 6 minutes ago\n📈 5min Vol: $49K\n💧 Liquidity: $45K\n\n🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 40.0% but we need this data to improve future predictions. Security checks still apply.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 40%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 81, "length": 6, "type": "cashtag"}]}}}
+2025-12-10 18:27:15.32
+9a6b3111
+User
+>>> AI_REASONING: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outc...
+2025-12-10 18:27:15.32
+9a6b3111
+User
+🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confi
+2025-12-10 18:27:15.32
+9a6b3111
+User
+>>> AI REASONING: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outc...
+2025-12-10 18:27:15.32
+9a6b3111
+User
+>>> FORMATTER INPUT: ai_reasoning[:100]='Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outc...'
+2025-12-10 18:28:23.79
+9a6b3111
+User
+2025-12-10 17:28:23,795 - super_ai - INFO - 📊 [PATTERN MATCH] Only 0 similar tokens - LEARNING mode (no penalty)

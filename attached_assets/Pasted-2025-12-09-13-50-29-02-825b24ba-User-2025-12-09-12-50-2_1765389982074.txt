@@ -1,0 +1,93 @@
+2025-12-09 13:50:29.02
+825b24ba
+User
+2025-12-09 12:50:29,021 - similarity_scorer - INFO - 🔍 [SimilarityScorer] Starting analysis for Rocky The Squirrel against 30 historical tokens
+
+2025-12-09 13:50:29.02
+825b24ba
+User
+2025-12-09 12:50:29,024 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for Rocky The Squirrel:
+2025-12-09 14:14:07.47
+825b24ba
+User
+2025-12-09 13:14:07,476 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for Sydney Sweeney:
+2025-12-09 14:21:14.00
+825b24ba
+User
+2025-12-09 13:21:14,009 - similarity_scorer - INFO - 🔍 [SimilarityScorer] Starting analysis for hoeflation against 30 historical tokens
+2025-12-09 14:21:14.01
+825b24ba
+User
+2025-12-09 13:21:14,013 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for hoeflation:
+2025-12-09 14:53:58.67
+825b24ba
+User
+2025-12-09 13:53:58,672 - similarity_scorer - INFO - 🔍 [SimilarityScorer] Starting analysis for Natural Beauty against 30 historical tokens
+2025-12-09 14:53:58.67
+825b24ba
+User
+2025-12-09 13:53:58,674 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for Natural Beauty:
+2025-12-09 14:54:18.75
+825b24ba
+User
+2025-12-09 13:54:18,755 - similarity_scorer - INFO - 🔍 [SimilarityScorer] Starting analysis for Mewtwo against 30 historical tokens
+2025-12-09 14:54:18.75
+825b24ba
+User
+2025-12-09 13:54:18,757 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for Mewtwo:
+2025-12-09 14:54:37.59
+825b24ba
+User
+2025-12-09 13:54:37,590 - similarity_scorer - INFO - 🔍 [SimilarityScorer] Starting analysis for QUITTING MY JOB AT 1M against 30 historical tokens
+2025-12-09 14:54:37.59
+825b24ba
+User
+2025-12-09 13:54:37,591 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for QUITTING MY JOB AT 1M:
+2025-12-09 16:09:23.06
+878965e4
+User
+2025-12-09 15:09:23,061 - similarity_scorer - INFO - 🔍 [SimilarityScorer] Starting analysis for The Space Dog against 38 historical tokens
+2025-12-09 16:09:23.06
+878965e4
+User
+2025-12-09 15:09:23,064 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for The Space Dog:
+2025-12-09 16:23:25.91
+878965e4
+User
+2025-12-09 15:23:25,914 - similarity_scorer - INFO - 🔍 [SimilarityScorer] Starting analysis for NPC against 38 historical tokens
+2025-12-09 16:23:25.91
+878965e4
+User
+2025-12-09 15:23:25,916 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for NPC:
+2025-12-09 16:27:20.24
+878965e4
+User
+2025-12-09 15:27:20,243 - similarity_scorer - INFO - 🔍 [SimilarityScorer] Starting analysis for Sollo against 38 historical tokens
+2025-12-09 16:27:20.24
+878965e4
+User
+2025-12-09 15:27:20,246 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for Sollo:
+2025-12-09 16:34:06.97
+878965e4
+User
+2025-12-09 15:34:06,979 - similarity_scorer - INFO - 🔍 [SimilarityScorer] Starting analysis for Wart The Frog against 38 historical tokens
+2025-12-09 16:34:06.98
+878965e4
+User
+2025-12-09 15:34:06,981 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for Wart The Frog:
+2025-12-09 17:01:06.66
+c1ba93cb
+User
+2025-12-09 16:01:06,665 - similarity_scorer - INFO - 🔍 [SimilarityScorer] Starting analysis for Lost Penguin against 40 historical tokens
+2025-12-09 17:01:06.66
+c1ba93cb
+User
+2025-12-09 16:01:06,667 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for Lost Penguin:
+2025-12-09 17:02:06.36
+c1ba93cb
+User
+2025-12-09 16:02:06,367 - similarity_scorer - INFO - 🔍 [SimilarityScorer] Starting analysis for Kirk against 40 historical tokens
+2025-12-09 17:02:06.37
+c1ba93cb
+User
+2025-12-09 16:02:06,372 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for Kirk:

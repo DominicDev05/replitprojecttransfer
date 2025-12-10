@@ -1,0 +1,93 @@
+2025-12-10 17:34:58.60
+9a6b3111
+User
+2025-12-10 16:34:58,603 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 4/5 for token_performance_update_EcQmBHdP
+
+2025-12-10 17:35:03.23
+9a6b3111
+User
+2025-12-10 16:35:03,234 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 5/5 for token_performance_update_EcQmBHdP
+2025-12-10 17:42:50.36
+9a6b3111
+User
+2025-12-10 16:42:50,362 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 2/5 for token_performance_update_VD1kNyqV
+2025-12-10 17:42:51.96
+9a6b3111
+User
+2025-12-10 16:42:51,964 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 3/5 for token_performance_update_VD1kNyqV
+2025-12-10 17:42:54.57
+9a6b3111
+User
+2025-12-10 16:42:54,577 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 4/5 for token_performance_update_VD1kNyqV
+2025-12-10 17:42:59.20
+9a6b3111
+User
+2025-12-10 16:42:59,203 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 5/5 for token_performance_update_VD1kNyqV
+2025-12-10 18:25:01.10
+9a6b3111
+User
+2025-12-10 17:25:01,107 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 2/5 for token_performance_update_6HJhy51x
+2025-12-10 18:25:05.37
+9a6b3111
+User
+2025-12-10 17:25:05,376 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 4/5 for token_performance_update_6HJhy51x
+2025-12-10 18:25:09.98
+9a6b3111
+User
+2025-12-10 17:25:09,980 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 5/5 for token_performance_update_6HJhy51x
+2025-12-10 18:25:15.40
+9a6b3111
+User
+2025-12-10 17:25:15,404 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 3/5 for token_performance_update_6HJhy51x
+2025-12-10 18:25:18.03
+9a6b3111
+User
+2025-12-10 17:25:18,030 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 4/5 for token_performance_update_6HJhy51x
+2025-12-10 18:25:22.64
+9a6b3111
+User
+2025-12-10 17:25:22,640 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 5/5 for token_performance_update_6HJhy51x
+2025-12-10 18:26:21.96
+9a6b3111
+User
+2025-12-10 17:26:21,962 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 4/5 for token_performance_update_6HJhy51x
+2025-12-10 18:26:26.60
+9a6b3111
+User
+2025-12-10 17:26:26,600 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 5/5 for token_performance_update_6HJhy51x
+2025-12-10 18:26:30.40
+9a6b3111
+User
+2025-12-10 17:26:30,403 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 2/5 for token_performance_update_6HJhy51x
+2025-12-10 18:26:32.00
+9a6b3111
+User
+2025-12-10 17:26:32,009 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 3/5 for token_performance_update_6HJhy51x
+2025-12-10 18:26:34.61
+9a6b3111
+User
+2025-12-10 17:26:34,613 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 4/5 for token_performance_update_6HJhy51x
+2025-12-10 18:26:39.29
+9a6b3111
+User
+2025-12-10 17:26:39,290 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 5/5 for token_performance_update_6HJhy51x
+2025-12-10 18:27:22.18
+9a6b3111
+User
+2025-12-10 17:27:22,183 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 4/5 for token_performance_update_6HJhy51x
+2025-12-10 18:27:26.78
+9a6b3111
+User
+2025-12-10 17:27:26,788 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 5/5 for token_performance_update_6HJhy51x
+2025-12-10 18:27:30.60
+9a6b3111
+User
+2025-12-10 17:27:30,608 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 2/5 for token_performance_update_6HJhy51x
+2025-12-10 18:27:32.21
+9a6b3111
+User
+2025-12-10 17:27:32,216 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 3/5 for token_performance_update_6HJhy51x
+2025-12-10 18:27:39.43
+9a6b3111
+User
+2025-12-10 17:27:39,439 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 5/5 for token_performance_update_6HJhy51x

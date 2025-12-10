@@ -1,0 +1,93 @@
+2025-12-09 09:12:24.75
+121508a0
+User
+2025-12-09 08:12:24,751 - super_ai - INFO - ✅ Saved entry pattern to database: minor_pullback (neutral, signal_id=30)
+
+2025-12-09 09:43:39.59
+121508a0
+User
+2025-12-09 08:43:39,593 - super_ai - INFO - ✅ Saved entry pattern to database: pullback (neutral, signal_id=32)
+2025-12-09 10:25:34.71
+121508a0
+User
+2025-12-09 09:25:34,716 - super_ai - INFO - ✅ Saved entry pattern to database: strong_downtrend (bearish, signal_id=37)
+2025-12-09 11:09:24.30
+121508a0
+User
+2025-12-09 10:09:24,303 - super_ai - INFO - ✅ Saved entry pattern to database: minor_pullback (neutral, signal_id=40)
+2025-12-09 12:01:33.45
+22d60c62
+User
+2025-12-09 11:01:33,453 - super_ai - INFO - ✅ Saved entry pattern to database: pullback (neutral, signal_id=41)
+2025-12-09 12:43:23.65
+9314d02b
+User
+2025-12-09 11:43:23,657 - super_ai - INFO - ✅ Saved entry pattern to database: minor_pullback (neutral, signal_id=42)
+2025-12-09 13:43:21.33
+825b24ba
+User
+2025-12-09 12:43:21,330 - super_ai - INFO - ✅ Saved entry pattern to database: minor_pullback (neutral, signal_id=46)
+2025-12-09 14:44:08.30
+825b24ba
+User
+2025-12-09 13:44:08,305 - super_ai - INFO - ✅ Saved entry pattern to database: none (neutral, signal_id=51)
+2025-12-09 15:10:48.20
+825b24ba
+User
+2025-12-09 14:10:48,204 - super_ai - INFO - ✅ Saved entry pattern to database: strong_downtrend (bearish, signal_id=55)
+2025-12-09 16:09:41.45
+878965e4
+User
+2025-12-09 15:09:41,454 - super_ai - INFO - ✅ Saved entry pattern to database: pullback (neutral, signal_id=56)
+2025-12-09 17:01:27.03
+c1ba93cb
+User
+2025-12-09 16:01:27,035 - super_ai - INFO - ✅ Saved entry pattern to database: strong_downtrend (bearish, signal_id=60)
+2025-12-09 18:07:39.18
+4274471f
+User
+2025-12-09 17:07:39,184 - super_ai - INFO - ✅ Saved entry pattern to database: minor_pullback (neutral, signal_id=65)
+2025-12-09 18:57:34.99
+1e896a76
+User
+2025-12-09 17:57:34,999 - super_ai - INFO - ✅ Saved entry pattern to database: minor_pullback (neutral, signal_id=69)
+2025-12-09 19:31:32.33
+dbd8e1c5
+User
+2025-12-09 18:31:32,336 - super_ai - INFO - ✅ Saved entry pattern to database: consolidation (neutral, signal_id=70)
+2025-12-09 22:46:18.54
+ee068049
+User
+2025-12-09 21:46:18,547 - super_ai - INFO - ✅ Saved entry pattern to database: strong_downtrend (bearish, signal_id=77)
+2025-12-10 02:43:57.71
+ee068049
+User
+2025-12-10 01:43:57,715 - super_ai - INFO - ✅ Saved entry pattern to database: strong_downtrend (bearish, signal_id=88)
+2025-12-10 03:22:17.88
+ee068049
+User
+2025-12-10 02:22:17,889 - super_ai - INFO - ✅ Saved entry pattern to database: minor_pullback (neutral, signal_id=90)
+2025-12-10 10:59:42.73
+ee068049
+User
+2025-12-10 09:59:42,736 - super_ai - INFO - ✅ Saved entry pattern to database: strong_downtrend (bearish, signal_id=102)
+2025-12-10 12:22:20.56
+9a6b3111
+User
+2025-12-10 11:22:20,569 - super_ai - INFO - ✅ Saved entry pattern to database: pullback (neutral, signal_id=104)
+2025-12-10 13:33:25.33
+9a6b3111
+User
+2025-12-10 12:33:25,338 - super_ai - INFO - ✅ Saved entry pattern to database: strong_downtrend (bearish, signal_id=107)
+2025-12-10 15:00:45.29
+9a6b3111
+User
+2025-12-10 14:00:45,292 - super_ai - INFO - ✅ Saved entry pattern to database: consolidation (neutral, signal_id=110)
+2025-12-10 15:11:30.05
+9a6b3111
+User
+2025-12-10 14:11:30,054 - super_ai - INFO - ✅ Saved entry pattern to database: catastrophic_dump (bearish, signal_id=113)
+2025-12-10 16:23:45.13
+9a6b3111
+User
+2025-12-10 15:23:45,134 - super_ai - INFO - ✅ Saved entry pattern to database: pullback (neutral, signal_id=117)
