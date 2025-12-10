@@ -40,6 +40,8 @@ class SimilarityResult:
     breakdown: Dict[str, float]  # Score per category
     matched_categories: List[str]  # List of matched category names
     details: Dict[str, Any]  # Detailed match information
+    has_market: bool = False  # 🔥 FIX Dec 11, 2025: Added missing attribute
+    has_technical: bool = False  # 🔥 FIX Dec 11, 2025: Added missing attribute
 
 
 class SimilarityScorer:
@@ -134,7 +136,9 @@ class SimilarityScorer:
             is_similar=is_similar,
             breakdown=breakdown,
             matched_categories=matched_categories,
-            details=details
+            details=details,
+            has_market=has_market,  # 🔥 FIX Dec 11, 2025: Include in result
+            has_technical=has_technical  # 🔥 FIX Dec 11, 2025: Include in result
         )
     
     def _calculate_market_similarity(
