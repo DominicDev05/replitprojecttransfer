@@ -1,0 +1,97 @@
+2025-12-10 21:03:46.68
+d4de1feb
+User
+2025-12-10 20:03:46,684 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column token_performance.whale_activity_tier does not exist
+
+2025-12-10 21:04:50.77
+d4de1feb
+User
+2025-12-10 20:04:50,773 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column token_performance.whale_activity_tier does not exist
+2025-12-10 21:05:54.91
+d4de1feb
+User
+2025-12-10 20:05:54,918 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column token_performance.whale_activity_tier does not exist
+2025-12-10 21:08:10.11
+d4de1feb
+User
+2025-12-10 20:08:10,112 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column token_performance.whale_activity_tier does not exist
+2025-12-10 21:09:14.70
+d4de1feb
+User
+2025-12-10 20:09:14,705 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column token_performance.whale_activity_tier does not exist
+2025-12-10 21:11:25.15
+d4de1feb
+User
+2025-12-10 20:11:25,156 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column token_performance.whale_activity_tier does not exist
+2025-12-10 21:12:26.36
+d4de1feb
+User
+2025-12-10 20:12:26,369 - exit_learning_analyzer - ERROR - Error querying database for patterns: (psycopg2.errors.UndefinedColumn) column token_performance.whale_activity_tier does not exist
+2025-12-10 21:28:36.56
+d4de1feb
+User
+2025-12-10 20:28:36,568 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/EcQmBHdPEfj4j8ar4Yhz19f2NP8KeFYy6HdZR3MbEzko/report
+2025-12-10 21:38:34.89
+40720875
+User
+2025-12-10 20:38:34,899 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/EcQmBHdPEfj4j8ar4Yhz19f2NP8KeFYy6HdZR3MbEzko/report
+2025-12-10 21:42:00.94
+40720875
+User
+2025-12-10 20:42:00,947 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/3N8WSNyCqosL26dftn7Mysma4K3ZmmZGDNpzjNSLpump/report
+2025-12-10 23:19:57.82
+40720875
+User
+2025-12-10 22:19:57,824 - __main__ - INFO - Reasoning: Analysis crashed (AttributeError: 'SimilarityResult' object has no attribute 'has_market') but sending as LEARNING to collect outcome data and improve...
+2025-12-10 23:20:01.07
+40720875
+User
+🧠 AI Analysis: Analysis crashed (AttributeError: 'SimilarityResult' object has no attribut...
+2025-12-10 23:55:16.95
+40720875
+User
+2025-12-10 22:55:16,959 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/6iokum82NZ3s6TcdeQf6Z2Ey6zN1Z7NPYTx8b9HPpump/report
+2025-12-11 00:08:36.04
+40720875
+User
+2025-12-10 23:08:36,046 - super_ai - ERROR - Error type: AttributeError
+2025-12-11 00:08:36.04
+40720875
+User
+2025-12-10 23:08:36,046 - super_ai - ERROR - Error message: 'SimilarityResult' object has no attribute 'has_market'
+2025-12-11 00:08:36.04
+40720875
+User
+2025-12-10 23:08:36,049 - __main__ - INFO - Reasoning: Analysis crashed (AttributeError: 'SimilarityResult' object has no attribute 'has_market') but sending as LEARNING to collect outcome data and improve...
+2025-12-11 00:15:25.53
+40720875
+User
+2025-12-10 23:15:25,538 - super_ai - ERROR - Error type: AttributeError
+2025-12-11 00:15:25.53
+40720875
+User
+2025-12-10 23:15:25,538 - super_ai - ERROR - Error message: 'SimilarityResult' object has no attribute 'has_market'
+2025-12-11 00:15:25.54
+40720875
+User
+AttributeError: 'SimilarityResult' object has no attribute 'has_market'
+2025-12-11 00:25:17.30
+40720875
+User
+2025-12-10 23:25:17,300 - super_ai - ERROR - Error type: AttributeError
+2025-12-11 00:25:17.30
+40720875
+User
+2025-12-10 23:25:17,300 - super_ai - ERROR - Error message: 'SimilarityResult' object has no attribute 'has_market'
+2025-12-11 00:25:19.34
+40720875
+User
+🧠 AI Analysis: Analysis crashed (AttributeError: 'SimilarityResult' object ha
+2025-12-11 00:25:19.34
+40720875
+User
+>>> AI_REASONING: Analysis crashed (AttributeError: 'SimilarityResult' object has no attribute 'has_market') but sendi...
+2025-12-11 00:25:42.14
+40720875
+User
+2025-12-10 23:25:42,145 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/EcQmBHdPEfj4j8ar4Yhz19f2NP8KeFYy6HdZR3MbEzko/report

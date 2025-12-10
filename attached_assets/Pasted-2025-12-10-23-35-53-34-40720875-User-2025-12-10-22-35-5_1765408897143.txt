@@ -1,0 +1,89 @@
+2025-12-10 23:35:53.34
+40720875
+User
+2025-12-10 22:35:53,341 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), growth stage, bullish: True
+
+2025-12-10 23:39:06.05
+40720875
+User
+2025-12-10 22:39:06,050 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-10 23:39:12.42
+40720875
+User
+2025-12-10 22:39:12,420 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), growth stage, bullish: True
+2025-12-10 23:39:14.62
+40720875
+User
+2025-12-10 22:39:14,626 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-10 23:42:23.66
+40720875
+User
+2025-12-10 22:42:23,669 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), growth stage, bullish: True
+2025-12-10 23:42:23.66
+40720875
+User
+2025-12-10 22:42:23,669 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-10 23:48:44.06
+40720875
+User
+2025-12-10 22:48:44,066 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-10 23:48:53.67
+40720875
+User
+2025-12-10 22:48:53,675 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-12-10 23:48:53.67
+40720875
+User
+2025-12-10 22:48:53,675 - __main__ - INFO - 📊 Chart data for 80/20 system: neutral trend (score: 1), growth stage, bullish: False
+2025-12-10 23:58:32.03
+40720875
+User
+2025-12-10 22:58:32,033 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-11 00:01:53.18
+40720875
+User
+2025-12-10 23:01:53,187 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), growth stage, bullish: True
+2025-12-11 00:01:53.18
+40720875
+User
+2025-12-10 23:01:53,187 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-11 00:02:04.38
+40720875
+User
+2025-12-10 23:02:04,380 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-11 00:02:04.38
+40720875
+User
+2025-12-10 23:02:04,380 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), unknown stage, bullish: True
+2025-12-11 00:05:09.33
+40720875
+User
+2025-12-10 23:05:09,330 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-12-11 00:05:09.33
+40720875
+User
+2025-12-10 23:05:09,330 - __main__ - INFO - 📊 Chart data for 80/20 system: neutral trend (score: -1), decline stage, bullish: False
+2025-12-11 00:08:18.62
+40720875
+User
+2025-12-10 23:08:18,620 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-12-11 00:08:18.62
+40720875
+User
+2025-12-10 23:08:18,620 - __main__ - INFO - 📊 Chart data for 80/20 system: neutral trend (score: 1), growth stage, bullish: False
+2025-12-11 00:11:45.46
+40720875
+User
+2025-12-10 23:11:45,462 - __main__ - INFO - 📊 Chart data for 80/20 system: neutral trend (score: 1), growth stage, bullish: False
+2025-12-11 00:11:45.46
+40720875
+User
+2025-12-10 23:11:45,462 - __main__ - INFO - 🎯 80/20 SYSTEM: ⚠️ NON-BULLISH trend detected - passing to conviction scoring
+2025-12-11 00:15:12.71
+40720875
+User
+2025-12-10 23:15:12,714 - __main__ - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-11 00:15:12.71
+40720875
+User
+2025-12-10 23:15:12,714 - __main__ - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), growth stage, bullish: True
