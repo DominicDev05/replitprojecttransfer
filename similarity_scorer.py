@@ -171,7 +171,10 @@ class SimilarityScorer:
             else:
                 details['market_cap'] = {'match': False, 'ratio': round(mc_ratio, 3), 'new_mc': new_mc, 'hist_mc': hist_mc, 'score': 0}
         else:
-            details['market_cap'] = {'match': 'no_data', 'score': 0}
+            # 🔥 Dec 10, 2025: Give partial credit for missing market cap data
+            # This enables matching during data collection phase when historical data is sparse
+            score += 4
+            details['market_cap'] = {'match': 'no_data', 'score': 4}
         
         # Liquidity Ratio (5%)
         new_liq = new_token.get('liquidity') or new_token.get('entry_liquidity', 0)
@@ -190,7 +193,9 @@ class SimilarityScorer:
             else:
                 details['liquidity_ratio'] = {'match': False, 'diff': liq_diff, 'score': 0}
         else:
-            details['liquidity_ratio'] = {'match': False, 'reason': 'missing_data', 'score': 0}
+            # 🔥 Dec 10, 2025: Partial credit for missing liquidity data
+            score += 3
+            details['liquidity_ratio'] = {'match': 'no_data', 'reason': 'missing_data', 'score': 3}
         
         # 24h Volume (4%)
         new_vol = new_token.get('volume_24h') or new_token.get('entry_volume_24h', 0)
@@ -206,7 +211,9 @@ class SimilarityScorer:
             else:
                 details['volume'] = {'match': False, 'ratio': vol_ratio, 'score': 0}
         else:
-            details['volume'] = {'match': False, 'reason': 'missing_data', 'score': 0}
+            # 🔥 Dec 10, 2025: Partial credit for missing volume data
+            score += 2.5
+            details['volume'] = {'match': 'no_data', 'reason': 'missing_data', 'score': 2.5}
         
         # Volume/MC Ratio (2%)
         if new_mc > 0 and hist_mc > 0 and new_vol > 0 and hist_vol > 0:
@@ -221,6 +228,10 @@ class SimilarityScorer:
                     details['vol_mc_ratio'] = {'match': True, 'ratio': vol_mc_ratio, 'score': vol_mc_score}
                 else:
                     details['vol_mc_ratio'] = {'match': False, 'ratio': vol_mc_ratio, 'score': 0}
+        else:
+            # 🔥 Dec 10, 2025: Partial credit for missing vol/mc data
+            score += 1.5
+            details['vol_mc_ratio'] = {'match': 'no_data', 'reason': 'missing_data', 'score': 1.5}
         
         # 🆕 Dec 9, 2025: DEX Pair Count (3%) - More pairs = more liquidity routes
         new_pair_count = new_token.get('dex_pair_count', 1) or 1
@@ -246,6 +257,7 @@ class SimilarityScorer:
         """
         Technical Pattern Similarity (30% weight) - 8 sub-factors
         🆕 Dec 9, 2025: Rebalanced to include price velocity
+        🔥 Dec 10, 2025: Increased no_data credits to ensure category can match when historical lacks tech data
         - Candlestick pattern exact match: 6%
         - Chart formation match: 4%
         - Trend direction exact match: 6%
@@ -254,6 +266,10 @@ class SimilarityScorer:
         - Fibonacci level within ±0.1: 2%
         - Price velocity h1: 3%
         - Price velocity h6: 2%
+        
+        Note: When historical data lacks technical fields, we give ~55% partial credit
+        to ensure the category can still be "matched" (threshold is 50%).
+        This allows similarity matching to work even during the data collection phase.
         """
         score = 0
         details = {}
@@ -262,7 +278,7 @@ class SimilarityScorer:
         chart_patterns = new_token.get('chart_patterns', {})
         
         # Candlestick Pattern (6%)
-        # Note: Historical data may not have chart patterns yet - give partial credit
+        # 🔥 Dec 10, 2025: Increased no_data credit from 3 to 4 to help category match
         new_pattern = chart_patterns.get('primary_pattern') or new_token.get('candlestick_pattern', '')
         hist_pattern = historical.get('candlestick_pattern') or historical.get('entry_candlestick_pattern', '')
         
@@ -277,8 +293,8 @@ class SimilarityScorer:
             else:
                 details['candlestick'] = {'match': False, 'new_pattern': new_pattern, 'hist_pattern': hist_pattern, 'score': 0}
         else:
-            score += 3
-            details['candlestick'] = {'match': 'no_data', 'new_pattern': new_pattern or 'unknown', 'hist_pattern': hist_pattern or 'unknown', 'score': 3}
+            score += 4  # Increased from 3 to 4
+            details['candlestick'] = {'match': 'no_data', 'new_pattern': new_pattern or 'unknown', 'hist_pattern': hist_pattern or 'unknown', 'score': 4}
         
         # Chart Formation (4%) - NEW Dec 8, 2025
         # Formations: double_bottom, double_top, ascending_triangle, descending_triangle, 
@@ -298,9 +314,9 @@ class SimilarityScorer:
             else:
                 details['chart_formation'] = {'match': False, 'new_formation': new_formation, 'hist_formation': hist_formation, 'score': 0}
         else:
-            # Missing formation data - give partial credit
-            score += 2
-            details['chart_formation'] = {'match': 'no_data', 'new_formation': new_formation or 'none', 'hist_formation': hist_formation or 'none', 'score': 2}
+            # Missing formation data - give increased partial credit
+            score += 2.5  # Increased from 2 to 2.5
+            details['chart_formation'] = {'match': 'no_data', 'new_formation': new_formation or 'none', 'hist_formation': hist_formation or 'none', 'score': 2.5}
         
         # Trend Direction (6%)
         new_trend = chart_patterns.get('primary_signal') or new_token.get('trend_direction', '')
@@ -320,8 +336,8 @@ class SimilarityScorer:
             else:
                 details['trend'] = {'match': False, 'new': new_trend, 'hist': hist_trend, 'score': 0}
         else:
-            score += 3
-            details['trend'] = {'match': 'no_data', 'score': 3}
+            score += 4  # Increased from 3 to 4
+            details['trend'] = {'match': 'no_data', 'score': 4}
         
         # Support/Resistance Position (4%)
         new_position = new_token.get('entry_position', '')
@@ -331,8 +347,8 @@ class SimilarityScorer:
             score += 4
             details['entry_position'] = {'match': True, 'position': new_position, 'score': 4}
         elif not new_position or not hist_position:
-            score += 2
-            details['entry_position'] = {'match': 'no_data', 'score': 2}
+            score += 2.5  # Increased from 2 to 2.5
+            details['entry_position'] = {'match': 'no_data', 'score': 2.5}
         else:
             details['entry_position'] = {'match': False, 'new': new_position, 'hist': hist_position, 'score': 0}
         
@@ -345,7 +361,7 @@ class SimilarityScorer:
             details['rsi_signal'] = {'match': True, 'signal': new_rsi, 'score': 3}
         elif not new_rsi or not hist_rsi:
             # Missing RSI data - give partial credit
-            score += 2
+            score += 2  # Keep at 2
             details['rsi_signal'] = {'match': 'no_data', 'score': 2}
         else:
             details['rsi_signal'] = {'match': False, 'new': new_rsi, 'hist': hist_rsi, 'score': 0}
@@ -363,6 +379,9 @@ class SimilarityScorer:
                 details['fibonacci'] = {'match': True, 'diff': fib_diff, 'score': fib_score}
             else:
                 details['fibonacci'] = {'match': False, 'diff': fib_diff, 'score': 0}
+        else:
+            score += 1  # No data partial credit for fib
+            details['fibonacci'] = {'match': 'no_data', 'score': 1}
         
         # 🆕 Dec 9, 2025: Price Velocity h1 (3%) - Momentum indicator
         new_velocity_h1 = new_token.get('price_velocity_h1', 0) or 0
@@ -381,8 +400,8 @@ class SimilarityScorer:
             else:
                 details['price_velocity_h1'] = {'match': False, 'diff_pct': velocity_ratio * 100, 'new': new_velocity_h1, 'hist': hist_velocity_h1, 'score': 0}
         else:
-            score += 1.5
-            details['price_velocity_h1'] = {'match': 'no_data', 'score': 1.5}
+            score += 2  # Increased from 1.5 to 2
+            details['price_velocity_h1'] = {'match': 'no_data', 'score': 2}
         
         # 🆕 Dec 9, 2025: Price Velocity h6 (2%) - Longer-term momentum
         new_velocity_h6 = new_token.get('price_velocity_h6', 0) or 0
@@ -401,8 +420,11 @@ class SimilarityScorer:
             else:
                 details['price_velocity_h6'] = {'match': False, 'diff_pct': velocity_ratio * 100, 'new': new_velocity_h6, 'hist': hist_velocity_h6, 'score': 0}
         else:
-            score += 1
+            score += 1  # Keep at 1
             details['price_velocity_h6'] = {'match': 'no_data', 'score': 1}
+        
+        # 🔥 Dec 10, 2025: Total no_data credits = 4+2.5+4+2.5+2+1+2+1 = 19 out of 30 = 63%
+        # This ensures technical category can match even when historical data lacks tech fields
         
         return score, details
     
@@ -780,6 +802,11 @@ class SimilarityScorer:
         token_name = new_token.get('name', 'Unknown')
         logger.info(f"🔍 [SimilarityScorer] Starting analysis for {token_name} against {len(historical_tokens)} historical tokens")
         
+        # 🔥 Dec 10, 2025: Enhanced debug logging to diagnose 0-match issues
+        near_miss_count = 0
+        best_near_miss = None
+        best_near_miss_score = 0
+        
         for hist_token in historical_tokens:
             result = self.calculate_similarity(new_token, hist_token)
             all_scores.append(result.total_score)
@@ -789,6 +816,25 @@ class SimilarityScorer:
                     'token': hist_token,
                     'similarity': result
                 })
+            elif result.total_score >= 40:
+                # Track near-misses (score >= 40 but failed other criteria)
+                near_miss_count += 1
+                if result.total_score > best_near_miss_score:
+                    best_near_miss = {
+                        'token_name': hist_token.get('token_name', 'Unknown'),
+                        'score': result.total_score,
+                        'category_matches': result.category_matches,
+                        'has_market': result.has_market,
+                        'has_technical': result.has_technical,
+                        'reason': f'score={result.total_score:.1f}, cats={result.category_matches}, market={result.has_market}, tech={result.has_technical}'
+                    }
+                    best_near_miss_score = result.total_score
+        
+        # 🔥 Log summary with near-miss diagnostics
+        if near_miss_count > 0 and len(similar_tokens) == 0:
+            logger.warning(f"⚠️ [SimilarityScorer] {token_name}: 0 matches but {near_miss_count} near-misses found!")
+            if best_near_miss:
+                logger.warning(f"   Best near-miss: {best_near_miss['token_name']} - {best_near_miss['reason']}")
         
         # Calculate win rate from similar tokens
         if similar_tokens:

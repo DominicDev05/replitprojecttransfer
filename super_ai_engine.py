@@ -63,20 +63,146 @@ class SuperAIEngine:
         logger.info(f"📚 Loaded {len(self.historical_data)} historical patterns for analysis")
     
     def _load_all_historical_data(self):
-        """Load all available historical data from database (preferred) and JSON (fallback)"""
+        """
+        Load all available historical data from database for similarity matching.
+        
+        🔥 FIX Dec 10, 2025: JOIN with entry_chart_patterns to get all 25 sub-factors.
+        Previous bug: Loaded from token_performance/signal_history which lack technical indicators,
+        causing similarity_scorer to get NULL values → 0 matches for all signals.
+        
+        Data sources (in priority order):
+        1. entry_chart_patterns (has 25 sub-factors for AI learning)
+        2. token_performance (has ROI outcomes)  
+        3. signal_history (fallback for entry metrics if above tables are sparse)
+        """
         all_signals = []
         db_records_loaded = 0
+        entry_patterns_count = 0
         
         try:
-            # PRIMARY SOURCE: Load from token_performance database table
             if self.db_session:
+                # 🆕 PRIMARY SOURCE: Load from entry_chart_patterns (has ALL 25 sub-factors)
+                # This table stores the rich entry metrics needed for similarity matching
+                try:
+                    from models import EntryChartPatterns, TokenPerformance, SignalHistory
+                    from sqlalchemy import or_
+                    
+                    # Build a lookup of token_address → ROI from token_performance
+                    roi_lookup = {}
+                    try:
+                        completed_trades = self.db_session.query(TokenPerformance).filter(
+                            or_(
+                                TokenPerformance.total_roi_pct.isnot(None),
+                                TokenPerformance.exit1_roi_pct.isnot(None),
+                                TokenPerformance.outcome_category.isnot(None)
+                            )
+                        ).all()
+                        
+                        for trade in completed_trades:
+                            final_roi = 0
+                            for roi_field in [trade.total_roi_pct, trade.exit3_roi_pct, trade.exit2_roi_pct, trade.exit1_roi_pct]:
+                                if roi_field is not None:
+                                    final_roi = roi_field
+                                    break
+                            roi_lookup[trade.token_address] = {
+                                'final_roi': final_roi,
+                                'max_roi': trade.max_roi_pct or 0,
+                                'outcome_category': trade.outcome_category,
+                                'hours_held': trade.total_time_held_hours or 0
+                            }
+                        logger.info(f"📊 [ROI LOOKUP] Built lookup with {len(roi_lookup)} completed trades")
+                    except Exception as e:
+                        logger.warning(f"⚠️ Could not build ROI lookup: {e}")
+                    
+                    # Also build ROI lookup from signal_history (has final_roi for recent exits)
+                    try:
+                        signal_records = self.db_session.query(SignalHistory).filter(
+                            SignalHistory.final_roi.isnot(None)
+                        ).all()
+                        for record in signal_records:
+                            if record.token_address not in roi_lookup:
+                                roi_lookup[record.token_address] = {
+                                    'final_roi': record.final_roi or 0,
+                                    'max_roi': record.max_multiplier or 0,
+                                    'outcome_category': 'SIGNAL_HISTORY',
+                                    'hours_held': 0
+                                }
+                        logger.info(f"📊 [ROI LOOKUP] Added signal_history ROIs (total: {len(roi_lookup)})")
+                    except Exception as e:
+                        logger.warning(f"⚠️ Could not add signal_history to ROI lookup: {e}")
+                    
+                    # Load from entry_chart_patterns with full 25 sub-factors
+                    entry_patterns = self.db_session.query(EntryChartPatterns).order_by(
+                        EntryChartPatterns.created_at.desc()
+                    ).limit(500).all()
+                    
+                    seen_addresses = set()
+                    for pattern in entry_patterns:
+                        if pattern.token_address in seen_addresses:
+                            continue
+                        seen_addresses.add(pattern.token_address)
+                        
+                        # Get ROI data from lookup
+                        roi_data = roi_lookup.get(pattern.token_address, {})
+                        final_roi = roi_data.get('final_roi', 0)
+                        
+                        signal = {
+                            'token_name': pattern.token_name or '',
+                            'token_symbol': pattern.token_symbol or '',
+                            'token_address': pattern.token_address,
+                            'market_cap': 0,  # Will be enriched if available
+                            'liquidity': 0,
+                            'social_score': pattern.social_score or 50,
+                            'age_hours': 12.0,
+                            'tweet_count': pattern.tweet_count or 0,
+                            'unique_users': pattern.unique_users or 0,
+                            'volume_24h': 0,
+                            'conviction_score': pattern.conviction_score or 0,
+                            'final_roi': final_roi,
+                            'max_roi': roi_data.get('max_roi', 0),
+                            'was_profitable': final_roi > 0,
+                            'hours_held': roi_data.get('hours_held', 0),
+                            'outcome_category': roi_data.get('outcome_category', 'PENDING'),
+                            'data_source': 'entry_chart_patterns',
+                            'candlestick_pattern': pattern.candlestick_pattern,
+                            'chart_formation': pattern.chart_formation,
+                            'trend_direction': pattern.trend_direction,
+                            'trend_strength': pattern.trend_strength,
+                            'trend_score': pattern.trend_score,
+                            'rsi': pattern.rsi,
+                            'rsi_signal': pattern.rsi_signal,
+                            'entry_position': pattern.entry_position,
+                            'distance_from_support_pct': pattern.distance_from_support_pct,
+                            'distance_from_resistance_pct': pattern.distance_from_resistance_pct,
+                            'fibonacci_retracement': pattern.fibonacci_retracement,
+                            'lifecycle_stage': pattern.lifecycle_stage,
+                            'peak_distance_pct': pattern.peak_distance_pct,
+                            'h1_change': pattern.h1_change,
+                            'whale_activity_tier': pattern.whale_activity_tier,
+                            'whale_buy_ratio': pattern.whale_buy_ratio,
+                            'dex_pair_count': pattern.dex_pair_count,
+                            'price_velocity_h1': pattern.price_velocity_h1,
+                            'price_velocity_h6': pattern.price_velocity_h6,
+                            'primary_pattern': pattern.primary_pattern,
+                            'primary_signal': pattern.primary_signal,
+                            'ai_confidence': pattern.ai_confidence,
+                            'entry_confidence': pattern.entry_confidence,
+                        }
+                        all_signals.append(signal)
+                        entry_patterns_count += 1
+                    
+                    if entry_patterns_count > 0:
+                        logger.info(f"✅ [DATABASE] Loaded {entry_patterns_count} patterns from entry_chart_patterns (full 25 sub-factors)")
+                    
+                except Exception as e:
+                    logger.warning(f"⚠️ Could not load from entry_chart_patterns: {e}")
+                
+                # SECONDARY SOURCE: token_performance (for market data + ROI)
+                # Enrich existing signals or add new ones
                 try:
                     from models import TokenPerformance
-                    
-                    # 🔥 FIX Dec 6, 2025: Load ALL records, not just those with total_roi_pct
-                    # Many records have exit1_roi_pct but not total_roi_pct, causing "empty database"
-                    # We'll use any available ROI data (exit1, exit2, exit3, or total)
                     from sqlalchemy import or_
+                    
                     completed_trades = self.db_session.query(TokenPerformance).filter(
                         or_(
                             TokenPerformance.total_roi_pct.isnot(None),
@@ -85,49 +211,73 @@ class SuperAIEngine:
                         )
                     ).all()
                     
+                    existing_addresses = {s.get('token_address') for s in all_signals}
+                    
                     for trade in completed_trades:
-                        # Calculate age at entry from timestamp
-                        age_hours = trade.entry_age_hours if trade.entry_age_hours else 12.0  # Default if missing
+                        age_hours = trade.entry_age_hours if trade.entry_age_hours else 12.0
                         
-                        # 🔥 FIX Dec 6, 2025: Use best available ROI (total > exit3 > exit2 > exit1)
-                        # CRITICAL: Use 'is not None' checks to preserve 0% ROI values (0 is falsy in Python)
                         final_roi = 0
                         for roi_field in [trade.total_roi_pct, trade.exit3_roi_pct, trade.exit2_roi_pct, trade.exit1_roi_pct]:
                             if roi_field is not None:
                                 final_roi = roi_field
                                 break
                         
-                        signal = {
-                            'token_name': trade.token_name,
-                            'token_symbol': trade.token_symbol,
-                            'token_address': trade.token_address,
-                            'market_cap': trade.entry_market_cap or 0,
-                            'liquidity': trade.entry_liquidity or 0,
-                            'social_score': trade.entry_social_score or 50,
-                            'age_hours': age_hours,
-                            'tweet_count': trade.entry_tweet_count or 0,
-                            'unique_users': trade.entry_unique_users or 0,
-                            'volume_24h': trade.entry_volume_24h or 0,
-                            'conviction_score': trade.conviction_score or 0,
-                            'final_roi': final_roi,
-                            'max_roi': trade.max_roi_pct or 0,
-                            'was_profitable': final_roi > 0,
-                            'hours_held': trade.total_time_held_hours or 0,
-                            'outcome_category': trade.outcome_category,
-                            'data_source': 'database'
-                        }
-                        all_signals.append(signal)
-                        db_records_loaded += 1
+                        if trade.token_address in existing_addresses:
+                            # Enrich existing signal with market data
+                            for sig in all_signals:
+                                if sig.get('token_address') == trade.token_address:
+                                    sig['market_cap'] = trade.entry_market_cap or sig.get('market_cap', 0)
+                                    sig['liquidity'] = trade.entry_liquidity or sig.get('liquidity', 0)
+                                    sig['volume_24h'] = trade.entry_volume_24h or sig.get('volume_24h', 0)
+                                    sig['final_roi'] = final_roi
+                                    sig['max_roi'] = trade.max_roi_pct or 0
+                                    sig['was_profitable'] = final_roi > 0
+                                    sig['hours_held'] = trade.total_time_held_hours or 0
+                                    sig['outcome_category'] = trade.outcome_category
+                                    break
+                        else:
+                            # Add new signal with defaults for technical fields
+                            signal = {
+                                'token_name': trade.token_name,
+                                'token_symbol': trade.token_symbol,
+                                'token_address': trade.token_address,
+                                'market_cap': trade.entry_market_cap or 0,
+                                'liquidity': trade.entry_liquidity or 0,
+                                'social_score': trade.entry_social_score or 50,
+                                'age_hours': age_hours,
+                                'tweet_count': trade.entry_tweet_count or 0,
+                                'unique_users': trade.entry_unique_users or 0,
+                                'volume_24h': trade.entry_volume_24h or 0,
+                                'conviction_score': trade.conviction_score or 0,
+                                'final_roi': final_roi,
+                                'max_roi': trade.max_roi_pct or 0,
+                                'was_profitable': final_roi > 0,
+                                'hours_held': trade.total_time_held_hours or 0,
+                                'outcome_category': trade.outcome_category,
+                                'data_source': 'token_performance',
+                                'candlestick_pattern': None,
+                                'chart_formation': None,
+                                'trend_direction': 'neutral',
+                                'rsi': 50,
+                                'entry_position': 'mid_range',
+                                'lifecycle_stage': 'unknown',
+                                'whale_activity_tier': 'neutral',
+                                'dex_pair_count': 1,
+                                'price_velocity_h1': 0,
+                                'price_velocity_h6': 0,
+                            }
+                            all_signals.append(signal)
+                            existing_addresses.add(trade.token_address)
+                            db_records_loaded += 1
                     
-                    logger.info(f"✅ [DATABASE] Loaded {db_records_loaded} historical trades from token_performance table")
+                    if db_records_loaded > 0:
+                        logger.info(f"✅ [DATABASE] Added {db_records_loaded} trades from token_performance (market data + ROI)")
                     
                 except Exception as e:
                     logger.warning(f"⚠️ Could not load from token_performance: {e}")
                 
-                # 🔥 FIX Dec 7, 2025: ALSO load from signal_history as secondary source
-                # token_performance may not have ROI data yet, but signal_history has entry data
-                # This allows similarity matching on entry characteristics even without outcomes
-                if db_records_loaded < 10:  # Need more data
+                # TERTIARY SOURCE: signal_history (fallback when both above are sparse)
+                if len(all_signals) < 10:
                     try:
                         from models import SignalHistory
                         signal_records = self.db_session.query(SignalHistory).filter(
@@ -135,11 +285,10 @@ class SuperAIEngine:
                         ).order_by(SignalHistory.created_at.desc()).limit(200).all()
                         
                         signal_history_loaded = 0
-                        seen_addresses = {s.get('token_address') for s in all_signals}
+                        existing_addresses = {s.get('token_address') for s in all_signals}
                         
                         for record in signal_records:
-                            # Skip duplicates (already loaded from token_performance)
-                            if record.token_address in seen_addresses:
+                            if record.token_address in existing_addresses:
                                 continue
                             
                             signal = {
@@ -147,9 +296,9 @@ class SuperAIEngine:
                                 'token_symbol': record.token_symbol,
                                 'token_address': record.token_address,
                                 'market_cap': record.market_cap_at_signal or 0,
-                                'liquidity': 0,  # Not stored in signal_history
+                                'liquidity': 0,
                                 'social_score': record.social_score or 50,
-                                'age_hours': 12.0,  # Default
+                                'age_hours': 12.0,
                                 'tweet_count': record.tweet_count or 0,
                                 'unique_users': record.unique_users or 0,
                                 'volume_24h': 0,
@@ -159,19 +308,30 @@ class SuperAIEngine:
                                 'was_profitable': (record.final_roi or 0) > 0,
                                 'hours_held': 0,
                                 'outcome_category': 'LEARNING_DATA',
-                                'data_source': 'signal_history'
+                                'data_source': 'signal_history',
+                                'candlestick_pattern': None,
+                                'chart_formation': None,
+                                'trend_direction': 'neutral',
+                                'rsi': 50,
+                                'entry_position': 'mid_range',
+                                'lifecycle_stage': 'unknown',
+                                'whale_activity_tier': 'neutral',
+                                'dex_pair_count': 1,
+                                'price_velocity_h1': 0,
+                                'price_velocity_h6': 0,
                             }
                             all_signals.append(signal)
-                            seen_addresses.add(record.token_address)
+                            existing_addresses.add(record.token_address)
                             signal_history_loaded += 1
                         
                         if signal_history_loaded > 0:
-                            logger.info(f"✅ [DATABASE] Also loaded {signal_history_loaded} records from signal_history (total: {len(all_signals)})")
+                            logger.info(f"✅ [DATABASE] Added {signal_history_loaded} from signal_history (total: {len(all_signals)})")
                     except Exception as e:
                         logger.warning(f"⚠️ Could not load from signal_history: {e}")
             
             self.historical_data = all_signals
             
+            # Summary logging
             if len(all_signals) == 0:
                 logger.info("🚀 [ONBOARDING MODE] Database is empty - AI will approve tokens based on analysis without historical pattern matching")
                 logger.info("📊 First ~50 tokens will build the learning baseline for future pattern matching")
@@ -179,7 +339,9 @@ class SuperAIEngine:
                 logger.info(f"🚀 [ONBOARDING MODE] Building baseline data ({len(all_signals)}/5 completed trades)")
                 logger.info("📊 AI will approve tokens to collect outcome data for pattern learning")
             else:
+                patterns_with_tech = sum(1 for s in all_signals if s.get('candlestick_pattern') or s.get('trend_direction'))
                 logger.info(f"📊 TOTAL: {len(all_signals)} historical patterns loaded - SIMILARITY MATCHING ACTIVE")
+                logger.info(f"   📈 {patterns_with_tech}/{len(all_signals)} have technical indicators for matching")
             
         except Exception as e:
             logger.error(f"❌ Error loading historical data: {e}", exc_info=True)
