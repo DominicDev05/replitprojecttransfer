@@ -81,6 +81,13 @@ class SuperAIEngine:
         
         try:
             if self.db_session:
+                # 🔥 FIX Dec 10, 2025: Clear any poisoned transaction state BEFORE querying
+                # PostgreSQL transactions become "poisoned" after any error - all subsequent
+                # queries fail with "current transaction is aborted" until rollback()
+                try:
+                    self.db_session.rollback()
+                except Exception:
+                    pass  # Ignore if no transaction to rollback
                 # 🆕 PRIMARY SOURCE: Load from entry_chart_patterns (has ALL 25 sub-factors)
                 # This table stores the rich entry metrics needed for similarity matching
                 try:
@@ -113,6 +120,10 @@ class SuperAIEngine:
                         logger.info(f"📊 [ROI LOOKUP] Built lookup with {len(roi_lookup)} completed trades")
                     except Exception as e:
                         logger.warning(f"⚠️ Could not build ROI lookup: {e}")
+                        try:
+                            self.db_session.rollback()  # 🔥 Clear poisoned transaction
+                        except Exception:
+                            pass
                     
                     # Also build ROI lookup from signal_history (has final_roi for recent exits)
                     try:
@@ -130,6 +141,10 @@ class SuperAIEngine:
                         logger.info(f"📊 [ROI LOOKUP] Added signal_history ROIs (total: {len(roi_lookup)})")
                     except Exception as e:
                         logger.warning(f"⚠️ Could not add signal_history to ROI lookup: {e}")
+                        try:
+                            self.db_session.rollback()  # 🔥 Clear poisoned transaction
+                        except Exception:
+                            pass
                     
                     # Load from entry_chart_patterns with full 25 sub-factors
                     entry_patterns = self.db_session.query(EntryChartPatterns).order_by(
@@ -196,6 +211,10 @@ class SuperAIEngine:
                     
                 except Exception as e:
                     logger.warning(f"⚠️ Could not load from entry_chart_patterns: {e}")
+                    try:
+                        self.db_session.rollback()  # 🔥 Clear poisoned transaction
+                    except Exception:
+                        pass
                 
                 # SECONDARY SOURCE: token_performance (for market data + ROI)
                 # Enrich existing signals or add new ones
@@ -275,6 +294,10 @@ class SuperAIEngine:
                     
                 except Exception as e:
                     logger.warning(f"⚠️ Could not load from token_performance: {e}")
+                    try:
+                        self.db_session.rollback()  # 🔥 Clear poisoned transaction
+                    except Exception:
+                        pass
                 
                 # TERTIARY SOURCE: signal_history (fallback when both above are sparse)
                 if len(all_signals) < 10:
@@ -328,6 +351,10 @@ class SuperAIEngine:
                             logger.info(f"✅ [DATABASE] Added {signal_history_loaded} from signal_history (total: {len(all_signals)})")
                     except Exception as e:
                         logger.warning(f"⚠️ Could not load from signal_history: {e}")
+                        try:
+                            self.db_session.rollback()  # 🔥 Clear poisoned transaction
+                        except Exception:
+                            pass
             
             self.historical_data = all_signals
             

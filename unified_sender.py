@@ -471,6 +471,14 @@ def _update_token_performance(token_address: str) -> None:
     # 🔥 FIX Nov 29, 2025: REMOVED nested app.app_context()!
     # The nested context was causing Neon serverless to lose data.
     def _do_update():
+        # 🔥 FIX Dec 10, 2025: Clear any poisoned transaction state BEFORE querying
+        # PostgreSQL transactions become "poisoned" after any error - all subsequent
+        # queries fail with "current transaction is aborted" until rollback()
+        try:
+            db.session.rollback()
+        except Exception:
+            pass  # Ignore if no transaction to rollback
+            
         logger.error(f"📊 [TRACE] _update_token_performance CALLED for {token_address}")
         logger.info(f"📊 [TOKEN PERFORMANCE] Starting auto-update for {token_address}")
         
