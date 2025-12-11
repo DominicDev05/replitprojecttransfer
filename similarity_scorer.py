@@ -789,7 +789,13 @@ class SimilarityScorer:
         min_matches: int = 5
     ) -> Dict[str, Any]:
         """
-        Find truly similar tokens from historical database.
+        Find truly similar tokens from historical database using WINNER-BIASED matching.
+        
+        🆕 Dec 11, 2025: WINNER-BIASED PATTERN MATCHING
+        - Splits historical tokens into PROFITABLE and EXPLORATORY pools
+        - Tracks matches from each pool separately
+        - Uses Bayesian-weighted win rate: (profitable*3+2)/(profitable*3+exploratory+4)
+        - Routes signals based on winner match count, not just overall win rate
         
         Args:
             new_token: Current token data
@@ -802,26 +808,45 @@ class SimilarityScorer:
         similar_tokens = []
         all_scores = []
         
-        # Log entry into similarity scoring
         token_name = new_token.get('name', 'Unknown')
-        logger.info(f"🔍 [SimilarityScorer] Starting analysis for {token_name} against {len(historical_tokens)} historical tokens")
         
-        # 🔥 Dec 10, 2025: Enhanced debug logging to diagnose 0-match issues
+        # 🆕 Dec 11, 2025: WINNER-BIASED MATCHING - Split historical tokens into pools FIRST
+        def is_profitable(token: Dict[str, Any]) -> bool:
+            """Check if historical token was profitable"""
+            was_profitable = token.get('was_profitable', False)
+            final_roi = token.get('final_roi', 0) or 0
+            total_roi = token.get('total_roi_pct', 0) or 0
+            return was_profitable or final_roi > 0 or total_roi > 0
+        
+        profitable_pool = [t for t in historical_tokens if is_profitable(t)]
+        exploratory_pool = [t for t in historical_tokens if not is_profitable(t)]
+        
+        logger.info(f"🔍 [WINNER-BIASED] Starting analysis for {token_name}")
+        logger.info(f"   Historical pool: {len(profitable_pool)} profitable + {len(exploratory_pool)} exploratory = {len(historical_tokens)} total")
+        
         near_miss_count = 0
         best_near_miss = None
         best_near_miss_score = 0
+        
+        profitable_matches = []
+        exploratory_matches = []
         
         for hist_token in historical_tokens:
             result = self.calculate_similarity(new_token, hist_token)
             all_scores.append(result.total_score)
             
             if result.is_similar:
-                similar_tokens.append({
+                match_entry = {
                     'token': hist_token,
                     'similarity': result
-                })
+                }
+                similar_tokens.append(match_entry)
+                
+                if is_profitable(hist_token):
+                    profitable_matches.append(match_entry)
+                else:
+                    exploratory_matches.append(match_entry)
             elif result.total_score >= 40:
-                # Track near-misses (score >= 40 but failed other criteria)
                 near_miss_count += 1
                 if result.total_score > best_near_miss_score:
                     best_near_miss = {
@@ -834,40 +859,61 @@ class SimilarityScorer:
                     }
                     best_near_miss_score = result.total_score
         
-        # 🔥 Log summary with near-miss diagnostics
         if near_miss_count > 0 and len(similar_tokens) == 0:
             logger.warning(f"⚠️ [SimilarityScorer] {token_name}: 0 matches but {near_miss_count} near-misses found!")
             if best_near_miss:
                 logger.warning(f"   Best near-miss: {best_near_miss['token_name']} - {best_near_miss['reason']}")
         
-        # Calculate win rate from similar tokens
-        # 🔥 FIX Dec 11, 2025: Use 'was_profitable' or 'final_roi' instead of 'total_roi_pct'
-        # Historical data is loaded with 'final_roi' and 'was_profitable' fields, NOT 'total_roi_pct'
-        if similar_tokens:
-            winners = sum(1 for t in similar_tokens 
-                         if t['token'].get('was_profitable', False) or (t['token'].get('final_roi', 0) or 0) > 0)
-            win_rate = winners / len(similar_tokens)
-        else:
-            win_rate = 0
+        profitable_match_count = len(profitable_matches)
+        exploratory_match_count = len(exploratory_matches)
+        total_match_count = len(similar_tokens)
         
-        # Determine signal routing
-        match_count = len(similar_tokens)
-        if match_count < min_matches:
-            signal_routing = 'LEARNING'
-            routing_reason = f'Insufficient similar matches ({match_count}/{min_matches})'
-            apply_penalty = False
-        elif win_rate < 0.4:
-            signal_routing = 'LEARNING'
-            routing_reason = f'Low win rate ({win_rate:.1%}) - collecting more data'
-            apply_penalty = False
-        elif win_rate < 0.6:
-            signal_routing = 'LEARNING'
-            routing_reason = f'Moderate win rate ({win_rate:.1%}) - needs more data'
-            apply_penalty = False
+        if total_match_count > 0:
+            raw_win_rate = profitable_match_count / total_match_count
+            weighted_win_rate = (profitable_match_count * 3 + 2) / (profitable_match_count * 3 + exploratory_match_count + 4)
         else:
+            raw_win_rate = 0
+            weighted_win_rate = 0
+        
+        logger.info(f"📊 [WINNER-BIASED] Match results:")
+        logger.info(f"   Profitable matches: {profitable_match_count}")
+        logger.info(f"   Exploratory matches: {exploratory_match_count}")
+        logger.info(f"   Raw win rate: {raw_win_rate:.1%}")
+        logger.info(f"   Weighted win rate: {weighted_win_rate:.1%}")
+        
+        apply_penalty = False
+        learning_mode = False
+        
+        if total_match_count == 0:
+            signal_routing = 'LEARNING'
+            routing_reason = 'No historical analogs - collecting data for new pattern'
+            learning_mode = True
+            logger.info(f"🆕 [NOVEL PATTERN] {token_name}: No similar historical tokens → LEARNING to collect data")
+        elif total_match_count < min_matches:
+            signal_routing = 'LEARNING'
+            routing_reason = f'Insufficient data ({total_match_count}/{min_matches} matches) - collecting more'
+            learning_mode = True
+            logger.info(f"📚 [INSUFFICIENT DATA] {token_name}: Only {total_match_count} matches → LEARNING")
+        elif profitable_match_count == 0 and exploratory_match_count > 0:
+            signal_routing = 'LEARNING'
+            routing_reason = f'Similar to losing patterns (0 winners, {exploratory_match_count} losers)'
+            learning_mode = True
+            logger.warning(f"⚠️ [LOSER PATTERN] {token_name}: Matches {exploratory_match_count} losers, 0 winners → LEARNING")
+        elif profitable_match_count > 0 and profitable_match_count < 3:
+            signal_routing = 'LEARNING'
+            routing_reason = f'Building winner profile ({profitable_match_count} winners, need 3+)'
+            learning_mode = True
+            logger.info(f"📈 [BUILDING PROFILE] {token_name}: {profitable_match_count} winner matches (need 3+) → LEARNING")
+        elif profitable_match_count >= 3 and weighted_win_rate >= 0.6:
             signal_routing = 'BUY_CANDIDATE'
-            routing_reason = f'Strong win rate ({win_rate:.1%}) from {match_count} similar tokens'
-            apply_penalty = False  # Actually apply boost
+            routing_reason = f'Strong winner match: {profitable_match_count} winners ({weighted_win_rate:.0%} weighted win rate)'
+            learning_mode = False
+            logger.info(f"✅ [BUY CANDIDATE] {token_name}: {profitable_match_count} winner matches, {weighted_win_rate:.0%} weighted WR → BUY")
+        else:
+            signal_routing = 'LEARNING'
+            routing_reason = f'Moderate pattern ({profitable_match_count} winners, {weighted_win_rate:.0%} weighted WR)'
+            learning_mode = True
+            logger.info(f"📊 [MODERATE] {token_name}: {profitable_match_count} winners but {weighted_win_rate:.0%} WR → LEARNING")
         
         avg_score = sum(all_scores) / len(all_scores) if all_scores else 0
         
@@ -1013,9 +1059,9 @@ class SimilarityScorer:
         
         # Log comprehensive results
         logger.info(f"📊 [SimilarityScorer] Results for {token_name}:")
-        logger.info(f"   Similar tokens found: {match_count}/{len(historical_tokens)}")
-        logger.info(f"   Average similarity score: {avg_score:.1f}/100")
-        logger.info(f"   Win rate: {win_rate:.1%}")
+        logger.info(f"   Similar tokens found: {total_match_count}/{len(historical_tokens)}")
+        logger.info(f"   Profitable matches: {profitable_match_count}, Exploratory: {exploratory_match_count}")
+        logger.info(f"   Raw win rate: {raw_win_rate:.1%}, Weighted: {weighted_win_rate:.1%}")
         logger.info(f"   Signal routing: {signal_routing}")
         logger.info(f"   Reason: {routing_reason}")
         
@@ -1026,19 +1072,26 @@ class SimilarityScorer:
                 t = match['token']
                 s = match['similarity']
                 roi = t.get('total_roi_pct', t.get('final_roi', 0)) or 0
-                logger.info(f"     #{i}: {t.get('token_name', 'Unknown')} | Score: {s.total_score:.0f} | Categories: {s.category_matches}/5 | ROI: {roi:+.1f}%")
+                is_winner = "✅" if roi > 0 else "❌"
+                logger.info(f"     #{i}: {t.get('token_name', 'Unknown')} | Score: {s.total_score:.0f} | ROI: {roi:+.1f}% {is_winner}")
         
         return {
-            'similar_count': match_count,
+            'similar_count': total_match_count,
             'total_compared': len(historical_tokens),
-            'win_rate': win_rate,
+            'win_rate': weighted_win_rate,
+            'raw_win_rate': raw_win_rate,
+            'profitable_match_count': profitable_match_count,
+            'exploratory_match_count': exploratory_match_count,
+            'profitable_pool_size': len(profitable_pool),
+            'exploratory_pool_size': len(exploratory_pool),
             'avg_score': avg_score,
-            'avg_category_matches': avg_category_matches,  # 🔥 NEW: For database persistence
-            'avg_breakdown': avg_breakdown,  # 🆕 Dec 7, 2025: Per-category scores for AI learning
+            'avg_category_matches': avg_category_matches,
+            'avg_breakdown': avg_breakdown,
             'signal_routing': signal_routing,
             'routing_reason': routing_reason,
             'apply_penalty': apply_penalty,
-            'similar_tokens': similar_tokens[:10]  # Top 10 most similar
+            'learning_mode': learning_mode,
+            'similar_tokens': similar_tokens[:10]
         }
 
 

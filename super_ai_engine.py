@@ -466,33 +466,34 @@ class SuperAIEngine:
             pattern_result = self._find_similar_patterns(token_data)
             
             # Extract results from tight matching
-            matched_count = pattern_result.get('matched_count', 0)
+            matched_count = pattern_result.get('similar_count', 0)
             win_rate = pattern_result.get('win_rate', 0)
+            profitable_matches = pattern_result.get('profitable_match_count', 0)
+            exploratory_matches = pattern_result.get('exploratory_match_count', 0)
             learning_mode = pattern_result.get('learning_mode', False)
             signal_routing = pattern_result.get('signal_routing', 'LEARNING')
             
-            # 🆕 NEW LOGIC: No penalties - only boosts or neutral
-            # Route to LEARNING when insufficient data instead of penalizing
-            if matched_count >= 5 and win_rate >= 0.6:
-                # Strong historical backing - BOOST confidence
+            # 🆕 Dec 11, 2025: WINNER-BIASED PATTERN MATCHING
+            # Uses new routing logic based on profitable_matches count
+            if signal_routing == 'BUY_CANDIDATE' and profitable_matches >= 3:
                 boost = 25
                 confidence += boost
-                confidence_factors.append(f"+{boost}% (similar patterns won {win_rate:.0%} from {matched_count} matches)")
-                logger.info(f"✅ [PATTERN MATCH] High win rate from tight matches → +{boost}% confidence boost")
-            elif matched_count >= 5 and win_rate >= 0.4:
-                # Moderate backing - smaller boost
+                confidence_factors.append(f"+{boost}% (winner-biased: {profitable_matches} profitable matches, {win_rate:.0%} weighted WR)")
+                logger.info(f"✅ [WINNER-BIASED] {profitable_matches} profitable matches → +{boost}% confidence boost")
+            elif profitable_matches > 0 and profitable_matches < 3:
                 boost = 10
                 confidence += boost
-                confidence_factors.append(f"+{boost}% (moderate pattern match {win_rate:.0%} from {matched_count} matches)")
-                logger.info(f"⚠️ [PATTERN MATCH] Moderate win rate → +{boost}% boost (no penalty)")
+                confidence_factors.append(f"+{boost}% (building winner profile: {profitable_matches} winners found)")
+                logger.info(f"📈 [WINNER-BIASED] {profitable_matches} winners (need 3+) → +{boost}% boost, LEARNING mode")
             elif matched_count < 5:
-                # Insufficient similar tokens - NEUTRAL (route to LEARNING, no penalty)
-                confidence_factors.append(f"+0% (insufficient similar patterns: {matched_count}/5 - collecting data)")
-                logger.info(f"📊 [PATTERN MATCH] Only {matched_count} similar tokens - LEARNING mode (no penalty)")
+                confidence_factors.append(f"+0% (insufficient data: {matched_count}/5 matches - collecting)")
+                logger.info(f"📊 [WINNER-BIASED] Only {matched_count} similar tokens → LEARNING mode")
+            elif profitable_matches == 0 and exploratory_matches > 0:
+                confidence_factors.append(f"+0% (similar to losers: 0 winners, {exploratory_matches} losers)")
+                logger.warning(f"⚠️ [WINNER-BIASED] Matches {exploratory_matches} losers, 0 winners → LEARNING mode")
             else:
-                # Low win rate but enough matches - still no penalty, route to LEARNING
-                confidence_factors.append(f"+0% (low pattern win rate {win_rate:.0%} - collecting more data)")
-                logger.info(f"📊 [PATTERN MATCH] Low win rate {win_rate:.0%} - LEARNING mode (no penalty applied)")
+                confidence_factors.append(f"+0% ({pattern_result.get('routing_reason', 'collecting data')})")
+                logger.info(f"📊 [WINNER-BIASED] {pattern_result.get('routing_reason', 'unknown')} → LEARNING mode")
             
             # === CHART PATTERN ANALYSIS (0-20%) ===
             chart_patterns = self._analyze_chart_patterns(token_data)
@@ -611,12 +612,12 @@ class SuperAIEngine:
             # Strategy: When pattern matches < 5, bypass confidence penalties and ALWAYS send as LEARNING
             # Rationale: AI can't predict without data, so collect data instead of rejecting
             # FIX: Return immediately to prevent later logic from overwriting LEARNING state
-            insufficient_data = pattern_result['matched_count'] < 5
+            insufficient_data = pattern_result.get('similar_count', 0) < 5
             if insufficient_data:
                 signal_type = "LEARNING"
                 category = "INSUFFICIENT_DATA_COLLECTION"
-                ai_reasoning = f"Insufficient historical patterns ({pattern_result['matched_count']} similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be {final_confidence:.1f}% but we need this data to improve future predictions. Security checks still apply."
-                logger.info(f"📊 [INSUFFICIENT DATA BYPASS] {token_data.get('name')}: Only {pattern_result['matched_count']} pattern matches → Force LEARNING for data collection")
+                ai_reasoning = f"Insufficient historical patterns ({matched_count} similar tokens, {profitable_matches} profitable) - collecting outcome data. AI confidence would be {final_confidence:.1f}% but we need more data."
+                logger.info(f"📊 [INSUFFICIENT DATA BYPASS] {token_data.get('name')}: Only {matched_count} pattern matches ({profitable_matches} winners) → Force LEARNING")
                 logger.info(f"   Raw confidence: {final_confidence:.1f}% (before bypass)")
                 logger.info(f"   Purpose: Build pattern database to enable better predictions")
                 
@@ -627,17 +628,19 @@ class SuperAIEngine:
                     'confidence_factors': confidence_factors,
                     'ai_reasoning': ai_reasoning,
                     'category': category,
-                    'pattern_match_count': pattern_result['matched_count'],
+                    'pattern_match_count': matched_count,
+                    'profitable_match_count': profitable_matches,
+                    'exploratory_match_count': exploratory_matches,
                     'historical_win_rate': pattern_result.get('win_rate', 0),
-                    'avg_similarity_score': pattern_result.get('avg_similarity_score', 0),
-                    'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0)),  # 🔥 NEW
-                    'similarity_breakdown': pattern_result.get('avg_breakdown', {}),  # 🆕 Dec 7, 2025: Per-category scores
-                    'conviction_score': conviction_score,  # 🆕 Dec 7, 2025
-                    'conviction_breakdown': conviction_details,  # 🆕 Dec 7, 2025: Factor breakdown for AI learning
+                    'avg_similarity_score': pattern_result.get('avg_score', 0),
+                    'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0)),
+                    'similarity_breakdown': pattern_result.get('avg_breakdown', {}),
+                    'conviction_score': conviction_score,
+                    'conviction_breakdown': conviction_details,
                     'ai_engine_version': 'super_ai_v1.0',
                     'chart_pattern_analysis': chart_patterns
                 }
-                logger.info(f"📚 [THRESHOLD CHECK] Confidence {final_confidence:.1f}% → LEARNING Signal (Insufficient Data Override)")
+                logger.info(f"📚 [THRESHOLD CHECK] Confidence {final_confidence:.1f}% → LEARNING Signal (Insufficient Data: {matched_count} matches, {profitable_matches} winners)")
                 return result
             
             # === DETERMINE SIGNAL TYPE (Normal flow when sufficient data) ===
@@ -653,25 +656,26 @@ class SuperAIEngine:
                 min_confidence = 65  # Default dual-gate threshold
                 min_conviction = 9   # Default conviction threshold
             
-            # 🆕 Dec 8, 2025: Extract learning_mode from pattern matching
-            # CRITICAL: BUY requires BOTH high confidence/conviction AND good historical pattern performance
-            learning_mode_from_patterns = pattern_result.get('learning_mode', False)
+            # 🆕 Dec 11, 2025: WINNER-BIASED PATTERN GATE
+            # BUY requires BOTH signal_routing == 'BUY_CANDIDATE' AND confidence/conviction thresholds
+            # This ensures tokens only match against profitable historical patterns before becoming BUY
+            pattern_routing = pattern_result.get('signal_routing', 'LEARNING')
+            pattern_allows_buy = pattern_routing == 'BUY_CANDIDATE'
             
             # CRITICAL: Conviction failure blocks BUY eligibility regardless of confidence
             if conviction_failed:
-                # CONVICTION SYSTEM FAILURE: Always downgrade to LEARNING (never BUY)
                 signal_type = "LEARNING"
                 category = "CONVICTION_FAILURE"
-                ai_reasoning = f"AI confidence {final_confidence:.1f}% but conviction system unavailable. Downgraded to LEARNING to maintain quality gate. This signal will help improve conviction model reliability."
+                ai_reasoning = f"AI confidence {final_confidence:.1f}% but conviction system unavailable. Downgraded to LEARNING."
                 logger.warning(f"⚠️ [CONVICTION FAILURE DOWNGRADE] {token_data.get('name')}: Conviction system error → Forced LEARNING")
-            elif learning_mode_from_patterns:
-                # 🆕 Dec 8, 2025: PATTERN MATCH GATE - Blocks BUY when <5 matches or <60% win rate
-                # Even with high confidence + conviction, poor historical patterns → LEARNING
+            elif not pattern_allows_buy:
+                # 🆕 Dec 11, 2025: WINNER-BIASED PATTERN GATE - Only BUY_CANDIDATE routing allows BUY signals
+                # This ensures we have ≥3 profitable matches with ≥60% weighted win rate
                 signal_type = "LEARNING"
                 category = "PATTERN_LEARNING"
-                pattern_reason = pattern_result.get('routing_reason', 'insufficient similar patterns')
-                ai_reasoning = f"AI confidence {final_confidence:.1f}% and conviction {conviction_score}/15 meet thresholds, but pattern matching gate not met: {pattern_reason}. Collecting outcome data to build pattern database."
-                logger.info(f"⬇️ [PATTERN GATE DOWNGRADE] {token_data.get('name')}: {pattern_reason} → Forced LEARNING despite {final_confidence:.1f}% confidence")
+                pattern_reason = pattern_result.get('routing_reason', 'insufficient winner matches')
+                ai_reasoning = f"AI confidence {final_confidence:.1f}% and conviction {conviction_score}/15 meet thresholds, but winner-biased pattern gate not met: {pattern_reason}. Collecting outcome data."
+                logger.info(f"⬇️ [WINNER-BIASED GATE] {token_data.get('name')}: {pattern_reason} → Forced LEARNING (need 3+ winners)")
             elif final_confidence >= min_confidence and conviction_score >= min_conviction:
                 signal_type = "BUY"
                 category = self._determine_buy_category(final_confidence, token_data)
@@ -706,20 +710,22 @@ class SuperAIEngine:
                 'confidence_factors': confidence_factors,
                 'ai_reasoning': ai_reasoning,
                 'category': category,
-                'pattern_match_count': pattern_result['matched_count'],
+                'pattern_match_count': matched_count,
+                'profitable_match_count': profitable_matches,
+                'exploratory_match_count': exploratory_matches,
                 'historical_win_rate': pattern_result.get('win_rate', 0),
-                'avg_similarity_score': pattern_result.get('avg_similarity_score', 0),
-                'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0)),  # 🔥 NEW
-                'similarity_breakdown': pattern_result.get('avg_breakdown', {}),  # 🆕 Dec 7, 2025: Per-category scores
-                'conviction_score': conviction_score,  # 🆕 Dec 7, 2025: Include for persistence
-                'conviction_breakdown': conviction_details,  # 🆕 Dec 7, 2025: Factor breakdown for AI learning
+                'avg_similarity_score': pattern_result.get('avg_score', 0),
+                'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0)),
+                'similarity_breakdown': pattern_result.get('avg_breakdown', {}),
+                'conviction_score': conviction_score,
+                'conviction_breakdown': conviction_details,
                 'ai_engine_version': 'super_ai_v1.0',
-                'chart_pattern_analysis': chart_patterns  # For database persistence
+                'chart_pattern_analysis': chart_patterns
             }
             
             # 🔥 CRITICAL LOGGING: Final decision breakdown for verification
             logger.info(f"🎯 [SUPER AI DECISION] {token_data.get('name')} → {signal_type} ({final_confidence:.1f}%)")
-            logger.info(f"📋 [DECISION DETAILS] Category: {category}, Pattern Matches: {pattern_result['matched_count']}, Historical Win Rate: {pattern_result.get('win_rate', 0):.1%}")
+            logger.info(f"📋 [DECISION DETAILS] Category: {category}, Matches: {matched_count} ({profitable_matches} winners, {exploratory_matches} losers), Win Rate: {pattern_result.get('win_rate', 0):.1%}")
             logger.info(f"🔧 [CONFIDENCE BREAKDOWN] All factors: {', '.join(confidence_factors)}")
             
             # Log threshold check result (using dynamic thresholds)
@@ -748,17 +754,18 @@ class SuperAIEngine:
             logger.error(f"   Full traceback:", exc_info=True)
             logger.warning(f"   Returning LEARNING signal to collect outcome data despite crash")
             return {
-                'signal_type': 'LEARNING',  # Changed from REJECT - collect data even on crashes
-                'confidence': final_confidence,  # Use whatever was computed before crash
-                'ai_reasoning': f"Analysis crashed ({type(e).__name__}: {str(e)}) but sending as LEARNING to collect outcome data and improve system reliability. Security checks still apply.",
-                'category': 'ANALYSIS_CRASH',  # Changed from ERROR
-                'pattern_match_count': pattern_result.get('matched_count', 0),
+                'signal_type': 'LEARNING',
+                'confidence': final_confidence,
+                'ai_reasoning': f"Analysis crashed ({type(e).__name__}: {str(e)}) but sending as LEARNING to collect outcome data.",
+                'category': 'ANALYSIS_CRASH',
+                'pattern_match_count': pattern_result.get('similar_count', 0),
+                'profitable_match_count': pattern_result.get('profitable_match_count', 0),
+                'exploratory_match_count': pattern_result.get('exploratory_match_count', 0),
                 'historical_win_rate': pattern_result.get('win_rate', 0),
-                # 🔥 FIX Dec 9, 2025: Use actual computed values for AI learning persistence
-                'chart_pattern_analysis': chart_patterns,  # May be None if crash before chart analysis
-                'similarity_breakdown': pattern_result.get('avg_breakdown', {}),  # Use computed value
-                'conviction_breakdown': conviction_details,  # Use computed value
-                'conviction_score': conviction_score,  # Use computed value
+                'chart_pattern_analysis': chart_patterns,
+                'similarity_breakdown': pattern_result.get('avg_breakdown', {}),
+                'conviction_breakdown': conviction_details,
+                'conviction_score': conviction_score,
                 'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0))
             }
     
@@ -786,11 +793,16 @@ class SuperAIEngine:
             logger.info(f"   → Signal will proceed as LEARNING to collect outcome data")
             logger.info(f"   → Similarity matching activates after 5 completed trades")
             return {
-                'matched_count': 0, 
+                'similar_count': 0,
                 'win_rate': 0,
+                'profitable_match_count': 0,
+                'exploratory_match_count': 0,
                 'learning_mode': True,
+                'signal_routing': 'LEARNING',
                 'routing_reason': f'ONBOARDING MODE - collecting baseline trades ({current_count}/5)',
-                'avg_similarity_score': 0,
+                'avg_score': 0,
+                'avg_category_matches': 0,
+                'avg_breakdown': {},
                 'onboarding_mode': True,
                 'onboarding_progress': f'{current_count}/5'
             }
@@ -816,30 +828,28 @@ class SuperAIEngine:
             roi = token.get('total_roi_pct', token.get('final_roi', 0)) or 0
             logger.debug(f"   #{i}: {token.get('token_name', 'Unknown')} (Score: {sim.total_score}/100, Categories: {sim.category_matches}/5, ROI: {roi:+.1f}%)")
         
-        # Determine if penalty should apply
-        # NEW LOGIC: No penalties for insufficient data - route to LEARNING instead
-        apply_penalty = False
-        learning_mode = result['similar_count'] < 5 or result['win_rate'] < 0.6
+        profitable_matches = result.get('profitable_match_count', 0)
+        exploratory_matches = result.get('exploratory_match_count', 0)
+        learning_mode = result.get('learning_mode', True)
         
-        if result['similar_count'] < 5:
-            logger.warning(f"❌ [PATTERN MATCH] Insufficient similar tokens ({result['similar_count']}/5) → LEARNING signal")
-        elif result['win_rate'] < 0.4:
-            logger.warning(f"❌ [PATTERN MATCH] Low win rate {result['win_rate']:.1%} → LEARNING signal (no penalty)")
-        elif result['win_rate'] >= 0.6:
-            logger.info(f"✅ [PATTERN MATCH] High win rate {result['win_rate']:.1%} → BUY candidate boost")
+        logger.info(f"📊 [WINNER-BIASED SUMMARY] {profitable_matches} profitable + {exploratory_matches} exploratory matches")
+        logger.info(f"   Signal routing: {result['signal_routing']} - {result['routing_reason']}")
         
         return {
-            'matched_count': result['similar_count'],
+            'similar_count': result['similar_count'],
             'win_rate': result['win_rate'],
-            'winners': int(result['win_rate'] * result['similar_count']),
-            'losers': result['similar_count'] - int(result['win_rate'] * result['similar_count']),
-            'avg_similarity_score': result['avg_score'],
+            'raw_win_rate': result.get('raw_win_rate', 0),
+            'profitable_match_count': profitable_matches,
+            'exploratory_match_count': exploratory_matches,
+            'profitable_pool_size': result.get('profitable_pool_size', 0),
+            'exploratory_pool_size': result.get('exploratory_pool_size', 0),
+            'avg_score': result['avg_score'],
             'avg_category_matches': result.get('avg_category_matches', 0),
-            'avg_breakdown': result.get('avg_breakdown', {}),  # 🆕 Dec 8, 2025: Per-category scores for AI learning
+            'avg_breakdown': result.get('avg_breakdown', {}),
             'signal_routing': result['signal_routing'],
             'routing_reason': result['routing_reason'],
             'learning_mode': learning_mode,
-            'apply_penalty': apply_penalty
+            'apply_penalty': False
         }
     
     def _analyze_chart_patterns(self, token_data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
