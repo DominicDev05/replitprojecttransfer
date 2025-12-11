@@ -1,0 +1,3 @@
+"outcome","count","avg_ai_confidence","avg_conviction","avg_market_cap","avg_liquidity","avg_volume_24h","avg_social_score","avg_tweets","avg_unique_users","avg_age_hours","avg_similarity_score","avg_pattern_matches","avg_historical_wr"
+"WINNER","5","39.6","4.8","167494","38655","184644","85.0","19.2","17.6","0.14","1.4","39.4","0.014"
+"LOSER","120","43.4","4.3","141714","36212","331128","82.5","18.5","16.3","0.94","2.2","29.2","0.035"
