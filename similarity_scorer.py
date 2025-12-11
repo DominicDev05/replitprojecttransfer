@@ -841,9 +841,11 @@ class SimilarityScorer:
                 logger.warning(f"   Best near-miss: {best_near_miss['token_name']} - {best_near_miss['reason']}")
         
         # Calculate win rate from similar tokens
+        # 🔥 FIX Dec 11, 2025: Use 'was_profitable' or 'final_roi' instead of 'total_roi_pct'
+        # Historical data is loaded with 'final_roi' and 'was_profitable' fields, NOT 'total_roi_pct'
         if similar_tokens:
             winners = sum(1 for t in similar_tokens 
-                         if (t['token'].get('total_roi_pct', 0) or 0) > 0)
+                         if t['token'].get('was_profitable', False) or (t['token'].get('final_roi', 0) or 0) > 0)
             win_rate = winners / len(similar_tokens)
         else:
             win_rate = 0

@@ -367,8 +367,13 @@ class SuperAIEngine:
                 logger.info("📊 AI will approve tokens to collect outcome data for pattern learning")
             else:
                 patterns_with_tech = sum(1 for s in all_signals if s.get('candlestick_pattern') or s.get('trend_direction'))
+                # 🔥 FIX Dec 11, 2025: Add diagnostic to confirm ROI data is loaded correctly
+                profitable_count = sum(1 for s in all_signals if s.get('was_profitable', False) or (s.get('final_roi', 0) or 0) > 0)
+                with_roi_data = sum(1 for s in all_signals if s.get('final_roi') is not None and s.get('final_roi') != 0)
                 logger.info(f"📊 TOTAL: {len(all_signals)} historical patterns loaded - SIMILARITY MATCHING ACTIVE")
                 logger.info(f"   📈 {patterns_with_tech}/{len(all_signals)} have technical indicators for matching")
+                logger.info(f"   💰 {profitable_count}/{len(all_signals)} are profitable (was_profitable=True or final_roi>0)")
+                logger.info(f"   📉 {with_roi_data}/{len(all_signals)} have ROI data for win rate calculation")
             
         except Exception as e:
             logger.error(f"❌ Error loading historical data: {e}", exc_info=True)
