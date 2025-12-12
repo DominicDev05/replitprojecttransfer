@@ -935,6 +935,88 @@ class SuperAIEngine:
             pattern_analysis['data_status'] = 'COMPLETE'
             pattern_analysis['data_points'] = len(prices)
             
+            # 🔥 FIX Dec 12, 2025: Calculate REAL technical indicators for AI learning
+            # Previously RSI was always 50, entry_position always mid_range - useless for AI!
+            try:
+                # 🔥 FIX Dec 12: Always create ChartAnalyzer instance unconditionally
+                # Previous bug: analyzer was only defined in some code paths, causing UnboundLocalError
+                from chart_analyzer import ChartAnalyzer
+                analyzer = ChartAnalyzer()
+                
+                # Get price_data for indicator calculation (need the full dict format)
+                if price_history and isinstance(price_history[0], dict):
+                    price_data_for_indicators = price_history
+                elif 'price_data' in dir() and price_data:
+                    price_data_for_indicators = price_data
+                else:
+                    # Reconstruct minimal price_data format
+                    current_price = prices[-1] if prices else 0
+                    price_data_for_indicators = [{'price': p, 'current_price': current_price} for p in prices]
+                
+                # Calculate real trend indicators (RSI, momentum, peak_distance, etc.)
+                indicators = analyzer.calculate_trend_indicators(price_data_for_indicators)
+                real_rsi = indicators.get('rsi', 50)
+                
+                # Get current price for support/resistance calculation
+                current_price = prices[-1] if prices else 0
+                
+                # Calculate real support/resistance levels
+                sr_analysis = analyzer.calculate_support_resistance(prices, current_price)
+                
+                # Determine REAL entry_position based on support/resistance distances
+                dist_to_support = sr_analysis.get('distance_to_support_pct', 0)
+                dist_to_resistance = sr_analysis.get('distance_to_resistance_pct', 0)
+                
+                # Classify entry position based on proximity to levels
+                if dist_to_support is not None and dist_to_support < 5:
+                    entry_position = 'at_support'
+                elif dist_to_resistance is not None and dist_to_resistance < 5:
+                    entry_position = 'at_resistance'
+                elif dist_to_support is not None and dist_to_support < 15:
+                    entry_position = 'near_support'
+                elif dist_to_resistance is not None and dist_to_resistance < 15:
+                    entry_position = 'near_resistance'
+                else:
+                    entry_position = 'mid_range'
+                
+                # RSI signal classification
+                if real_rsi < 30:
+                    rsi_signal = 'oversold'
+                elif real_rsi > 70:
+                    rsi_signal = 'overbought'
+                else:
+                    rsi_signal = 'neutral'
+                
+                # Add ALL technical values to pattern_analysis for database saving
+                pattern_analysis['rsi'] = real_rsi
+                pattern_analysis['rsi_signal'] = rsi_signal
+                pattern_analysis['support_level'] = sr_analysis.get('support_level', 0)
+                pattern_analysis['resistance_level'] = sr_analysis.get('resistance_level', 0)
+                pattern_analysis['distance_from_support_pct'] = dist_to_support or 0
+                pattern_analysis['distance_from_resistance_pct'] = dist_to_resistance or 0
+                pattern_analysis['entry_position'] = entry_position
+                pattern_analysis['support_strength'] = sr_analysis.get('support_strength', 'unknown')
+                pattern_analysis['resistance_strength'] = sr_analysis.get('resistance_strength', 'unknown')
+                
+                # Also add indicators that were calculated
+                pattern_analysis['peak_distance_pct'] = indicators.get('peak_distance_pct', 0)
+                pattern_analysis['price_velocity_h1'] = indicators.get('price_velocity_h1', 0)
+                pattern_analysis['price_velocity_h6'] = indicators.get('price_velocity_h6', 0)
+                pattern_analysis['volatility'] = indicators.get('volatility', 0)
+                
+                logger.info(f"📊 [REAL TECHNICALS] RSI={real_rsi:.1f} ({rsi_signal}), "
+                           f"entry_position={entry_position}, "
+                           f"support_dist={dist_to_support:.1f}%, resistance_dist={dist_to_resistance:.1f}%")
+                
+            except Exception as e:
+                logger.warning(f"⚠️ [TECHNICALS] Could not calculate real indicators: {e} - using defaults")
+                # Set defaults if calculation fails
+                pattern_analysis['rsi'] = 50
+                pattern_analysis['rsi_signal'] = 'neutral'
+                pattern_analysis['entry_position'] = 'mid_range'
+                pattern_analysis['distance_from_support_pct'] = 0
+                pattern_analysis['distance_from_resistance_pct'] = 0
+            
             logger.info(f"📊 Chart Pattern Analysis: {pattern_analysis.get('primary_signal', 'neutral')} "
                        f"(confidence: {pattern_analysis.get('confidence', 0):.2f}, "
                        f"patterns: {pattern_analysis.get('pattern_count', 0)})")
@@ -1150,11 +1232,18 @@ class SuperAIEngine:
                 pattern_parts.append(str(chart_form))
             primary_pattern_value = "_".join(pattern_parts) if pattern_parts else None
             
-            # 🔥 FIX Dec 3, 2025: Pre-compute all numeric values with to_native() to avoid numpy errors
-            rsi_val = to_native(token_data.get('rsi'), 50.0)
+            # 🔥 FIX Dec 12, 2025: Pre-compute all numeric values with to_native() to avoid numpy errors
+            # CRITICAL: Get RSI from pattern_analysis (real calculated value) NOT token_data (was always defaulting to 50!)
+            rsi_val = to_native(pattern_analysis.get('rsi'), to_native(token_data.get('rsi'), 50.0))
             trend_score_val = to_native(token_data.get('trend_score'), 0.5)
             vol_5min = to_native(token_data.get('volume_5min'), 0)
             vol_24h = to_native(token_data.get('volume_24h'), 0)
+            
+            # 🔥 FIX Dec 12, 2025: Also get peak_distance and velocities from pattern_analysis if available
+            peak_dist_val = to_native(pattern_analysis.get('peak_distance_pct'), to_native(token_data.get('peak_distance_pct'), 0))
+            velocity_h1_val = to_native(pattern_analysis.get('price_velocity_h1'), to_native(token_data.get('price_velocity_h1'), 0))
+            velocity_h6_val = to_native(pattern_analysis.get('price_velocity_h6'), to_native(token_data.get('price_velocity_h6'), 0))
+            volatility_val = to_native(pattern_analysis.get('volatility'), to_native(token_data.get('volatility'), 0))
             
             # Extract pattern data matching database schema
             entry_pattern = EntryChartPatterns(
@@ -1207,9 +1296,9 @@ class SuperAIEngine:
                 conviction_score=int(to_native(token_data.get('conviction_score'), 0)) if token_data.get('conviction_score') is not None else None,
                 entry_confidence=to_native(token_data.get('entry_confidence')),
                 momentum_score=to_native(token_data.get('momentum_score') or token_data.get('price_momentum')),
-                volatility=to_native(token_data.get('volatility')),
+                volatility=volatility_val,  # 🔥 FIX Dec 12: Use real volatility from pattern_analysis
                 lifecycle_stage=str(token_data.get('lifecycle_stage')) if token_data.get('lifecycle_stage') else None,
-                peak_distance_pct=to_native(token_data.get('peak_distance_pct')),
+                peak_distance_pct=peak_dist_val,  # 🔥 FIX Dec 12: Use real peak_distance from pattern_analysis
                 h1_change=to_native(token_data.get('h1_change') or token_data.get('price_change_1h')),
                 volume_profile=str(token_data.get('volume_profile') or token_data.get('volume_trend', '')) if token_data.get('volume_profile') or token_data.get('volume_trend') else None,
                 signal_category=str(token_data.get('signal_category')) if token_data.get('signal_category') else None,
@@ -1227,8 +1316,8 @@ class SuperAIEngine:
                 whale_activity_tier=str(token_data.get('whale_activity_tier') or pattern_analysis.get('whale_activity_tier')) if (token_data.get('whale_activity_tier') or pattern_analysis.get('whale_activity_tier')) else None,
                 whale_buy_ratio=to_native(token_data.get('whale_buy_ratio') or pattern_analysis.get('whale_buy_ratio')),
                 dex_pair_count=int(to_native(token_data.get('dex_pair_count') or pattern_analysis.get('dex_pair_count'), 0)) if (token_data.get('dex_pair_count') or pattern_analysis.get('dex_pair_count')) is not None else None,
-                price_velocity_h1=to_native(token_data.get('price_velocity_h1') or pattern_analysis.get('price_velocity_h1')),
-                price_velocity_h6=to_native(token_data.get('price_velocity_h6') or pattern_analysis.get('price_velocity_h6')),
+                price_velocity_h1=velocity_h1_val,  # 🔥 FIX Dec 12: Use real velocity from pattern_analysis
+                price_velocity_h6=velocity_h6_val,  # 🔥 FIX Dec 12: Use real velocity from pattern_analysis
                 
                 # Outcome tracking (updated later by exit system)
                 final_roi=None,
@@ -1241,7 +1330,11 @@ class SuperAIEngine:
             db_session.add(entry_pattern)
             db_session.flush()  # 🔥 FIX: Use flush() not commit() to prevent retry-wrapper conflicts
             
+            # 🔥 FIX Dec 12, 2025: Enhanced logging to verify REAL technical values are being saved
             logger.info(f"✅ Saved entry pattern to database: {pattern_analysis.get('primary_pattern')} ({primary_signal}, signal_id={signal_id})")
+            logger.info(f"   📊 REAL TECHNICALS: RSI={rsi_val:.1f}, entry_position={pattern_analysis.get('entry_position', 'mid_range')}")
+            logger.info(f"   📊 S/R distances: support={pattern_analysis.get('distance_from_support_pct', 0):.1f}%, resistance={pattern_analysis.get('distance_from_resistance_pct', 0):.1f}%")
+            logger.info(f"   📊 Peak/Velocity: peak_dist={peak_dist_val:.1f}%, velocity_h1={velocity_h1_val:.2f}%")
             return True
             
         except Exception as e:
