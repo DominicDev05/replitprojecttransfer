@@ -676,23 +676,49 @@ class HolderConcentrationAnalyzer:
             logger.warning(f"⚠️ Cluster check skipped (no Helius data): {token_address[:8]}")
         
         # Step 4: Calculate holder concentration metrics
+        # 🔥 FIX Dec 12, 2025: EXCLUDE LP/POOL ADDRESSES from concentration calculation
+        # LP addresses hold tokens for trading liquidity - they can't dump on you
+        # We only want to count REAL holders who could potentially rug
+        
         top_holder_pct = 0.0
         top5_combined = 0.0
         top10_combined = 0.0
+        excluded_lp_info = {'excluded_count': 0, 'excluded_pct': 0.0, 'excluded_addresses': []}
+        
+        # Calculate raw (unfiltered) metrics for logging
+        raw_top10_combined = 0.0
+        
         if largest_accounts and total_supply > 0:
-            top_holder_pct = float(largest_accounts[0].get('amount', 0)) / total_supply if len(largest_accounts) > 0 else 0.0
-            top5_combined = sum(float(acc.get('amount', 0)) for acc in largest_accounts[:5]) / total_supply
-            top10_combined = sum(float(acc.get('amount', 0)) for acc in largest_accounts[:10]) / total_supply
+            # Calculate RAW concentration first (for comparison logging)
+            raw_top10_combined = sum(float(acc.get('amount', 0)) for acc in largest_accounts[:10]) / total_supply
+            
+            # Filter out LP/pool addresses
+            filtered_accounts, excluded_lp_info = self._filter_lp_addresses(largest_accounts, total_supply)
+            
+            # Log LP exclusion
+            if excluded_lp_info['excluded_count'] > 0:
+                logger.info(f"💧 LP EXCLUDED: {token_address[:8]} - Removed {excluded_lp_info['excluded_count']} LP addresses holding {excluded_lp_info['excluded_pct']:.1%}")
+                logger.info(f"💧 LP addresses: {', '.join(excluded_lp_info['excluded_addresses'])}")
+            
+            # Calculate concentration from FILTERED (real holders only)
+            if len(filtered_accounts) > 0:
+                top_holder_pct = float(filtered_accounts[0].get('amount', 0)) / total_supply if len(filtered_accounts) > 0 else 0.0
+                top5_combined = sum(float(acc.get('amount', 0)) for acc in filtered_accounts[:5]) / total_supply
+                top10_combined = sum(float(acc.get('amount', 0)) for acc in filtered_accounts[:10]) / total_supply
+                
+                logger.info(f"📊 HOLDER CONCENTRATION (LP excluded): {token_address[:8]} - Top10={top10_combined:.1%} (raw was {raw_top10_combined:.1%})")
+            else:
+                logger.warning(f"⚠️ All accounts were LP addresses for {token_address[:8]} - skipping concentration check")
         
         # 🔥 FIX Dec 12, 2025: STRICT HOLDER CONCENTRATION BLOCK
-        # User preference: Better safe than sorry - block if top 10 holders control 50%+
+        # User preference: Better safe than sorry - block if top 10 REAL holders control 50%+
         # This will block more tokens but significantly reduce rug pull losses
-        STRICT_TOP10_THRESHOLD = 0.50   # If top 10 holders control 50%+, BLOCK
+        STRICT_TOP10_THRESHOLD = 0.50   # If top 10 REAL holders control 50%+, BLOCK
         
         if top10_combined >= STRICT_TOP10_THRESHOLD:
-            logger.error(f"🚨 HIGH HOLDER CONCENTRATION BLOCKED: {token_address[:8]} - Top 10 control {top10_combined:.1%} (>= 50%)")
+            logger.error(f"🚨 HIGH HOLDER CONCENTRATION BLOCKED: {token_address[:8]} - Top 10 REAL holders control {top10_combined:.1%} (>= 50%)")
             logger.error(f"🚨 BLOCKING: Too few wallets control too much supply - rug risk")
-            logger.error(f"🚨 Breakdown: Top1={top_holder_pct:.1%}, Top5={top5_combined:.1%}, Top10={top10_combined:.1%}")
+            logger.error(f"🚨 Breakdown: Top1={top_holder_pct:.1%}, Top5={top5_combined:.1%}, Top10={top10_combined:.1%} (LP excluded: {excluded_lp_info['excluded_pct']:.1%})")
             return SecurityCheckResponse(
                 result=CheckResult.BLOCK,
                 reason="high_holder_concentration",
@@ -700,8 +726,11 @@ class HolderConcentrationAnalyzer:
                     'top_holder_pct': top_holder_pct,
                     'top5_combined_pct': top5_combined,
                     'top10_combined_pct': top10_combined,
+                    'raw_top10_combined_pct': raw_top10_combined,
+                    'lp_excluded_pct': excluded_lp_info['excluded_pct'],
+                    'lp_excluded_count': excluded_lp_info['excluded_count'],
                     'threshold': STRICT_TOP10_THRESHOLD,
-                    'risk': f'High concentration: Top 10 wallets control {top10_combined:.1%} (threshold: 50%)'
+                    'risk': f'High concentration: Top 10 REAL wallets control {top10_combined:.1%} (threshold: 50%, LP excluded: {excluded_lp_info["excluded_pct"]:.1%})'
                 }
             )
         
