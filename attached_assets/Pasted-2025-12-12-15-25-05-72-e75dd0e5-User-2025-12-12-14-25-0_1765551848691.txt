@@ -1,0 +1,93 @@
+2025-12-12 15:25:05.72
+e75dd0e5
+User
+2025-12-12 14:25:05,726 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+
+2025-12-12 15:28:12.53
+e75dd0e5
+User
+2025-12-12 14:28:12,530 - pumpfun_security_gate - ERROR - 🚨 BLOCKING IMMEDIATELY - No sell check needed for extreme concentration
+2025-12-12 15:28:16.64
+e75dd0e5
+User
+2025-12-12 14:28:16,646 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:28:23.81
+e75dd0e5
+User
+2025-12-12 14:28:23,812 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:31:30.21
+e75dd0e5
+User
+2025-12-12 14:31:30,210 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:31:34.95
+e75dd0e5
+User
+2025-12-12 14:31:34,957 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:37:55.57
+e75dd0e5
+User
+2025-12-12 14:37:55,574 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:41:02.08
+e75dd0e5
+User
+2025-12-12 14:41:02,086 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:41:06.35
+e75dd0e5
+User
+2025-12-12 14:41:06,355 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:44:15.61
+e75dd0e5
+User
+2025-12-12 14:44:15,614 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:44:20.01
+e75dd0e5
+User
+2025-12-12 14:44:20,017 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:47:30.74
+e75dd0e5
+User
+2025-12-12 14:47:30,742 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:50:46.57
+e75dd0e5
+User
+2025-12-12 14:50:46,575 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:53:53.41
+e75dd0e5
+User
+2025-12-12 14:53:53,413 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:53:57.24
+e75dd0e5
+User
+2025-12-12 14:53:57,245 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:57:02.94
+e75dd0e5
+User
+2025-12-12 14:57:02,943 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:57:06.60
+e75dd0e5
+User
+2025-12-12 14:57:06,607 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:57:12.10
+e75dd0e5
+User
+2025-12-12 14:57:12,102 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 15:57:16.15
+e75dd0e5
+User
+2025-12-12 14:57:16,158 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 16:00:23.50
+e75dd0e5
+User
+2025-12-12 15:00:23,506 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 16:00:27.90
+e75dd0e5
+User
+2025-12-12 15:00:27,908 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 16:00:31.24
+e75dd0e5
+User
+2025-12-12 15:00:31,242 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
+2025-12-12 16:00:34.99
+e75dd0e5
+User
+2025-12-12 15:00:34,990 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Too few wallets control too much supply - rug risk
