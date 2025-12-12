@@ -589,13 +589,50 @@ class HolderConcentrationAnalyzer:
             cluster_check_status = "no_helius_data"
             logger.warning(f"⚠️ Cluster check skipped (no Helius data): {token_address[:8]}")
         
-        # Step 4: Return PASS (Pump.fun locked liquidity protects us)
-        # Calculate holder concentration for whale_activity_tier
+        # Step 4: Calculate holder concentration metrics
         top_holder_pct = 0.0
         top5_combined = 0.0
+        top10_combined = 0.0
         if largest_accounts and total_supply > 0:
             top_holder_pct = float(largest_accounts[0].get('amount', 0)) / total_supply if len(largest_accounts) > 0 else 0.0
             top5_combined = sum(float(acc.get('amount', 0)) for acc in largest_accounts[:5]) / total_supply
+            top10_combined = sum(float(acc.get('amount', 0)) for acc in largest_accounts[:10]) / total_supply
+        
+        # 🔥 FIX Dec 12, 2025: EXTREME HOLDER CONCENTRATION BLOCK
+        # Even if cluster detection can't trace all connections, block if concentration is insanely high
+        # This catches the Bubblemaps cases where wallets are connected but we can't trace them
+        EXTREME_TOP5_THRESHOLD = 0.70   # If top 5 holders control 70%+, BLOCK
+        EXTREME_TOP10_THRESHOLD = 0.85  # If top 10 holders control 85%+, BLOCK
+        
+        if top5_combined >= EXTREME_TOP5_THRESHOLD:
+            logger.error(f"🚨 EXTREME HOLDER CONCENTRATION (TOP 5): {token_address[:8]} - Top 5 control {top5_combined:.1%} (>= 70%)")
+            logger.error(f"🚨 BLOCKING: Too few wallets control too much supply - rug risk")
+            return SecurityCheckResponse(
+                result=CheckResult.BLOCK,
+                reason="extreme_top5_concentration",
+                details={
+                    'top5_combined_pct': top5_combined,
+                    'top_holder_pct': top_holder_pct,
+                    'top10_combined_pct': top10_combined,
+                    'risk': f'EXTREME: Top 5 wallets control {top5_combined:.1%} - instant rug risk'
+                }
+            )
+        
+        if top10_combined >= EXTREME_TOP10_THRESHOLD:
+            logger.error(f"🚨 EXTREME HOLDER CONCENTRATION (TOP 10): {token_address[:8]} - Top 10 control {top10_combined:.1%} (>= 85%)")
+            logger.error(f"🚨 BLOCKING: Too few wallets control too much supply - rug risk")
+            return SecurityCheckResponse(
+                result=CheckResult.BLOCK,
+                reason="extreme_top10_concentration",
+                details={
+                    'top5_combined_pct': top5_combined,
+                    'top_holder_pct': top_holder_pct,
+                    'top10_combined_pct': top10_combined,
+                    'risk': f'EXTREME: Top 10 wallets control {top10_combined:.1%} - instant rug risk'
+                }
+            )
+        
+        # Step 5: Return PASS (Pump.fun locked liquidity protects us)
         
         # 🆕 Dec 9, 2025: Derive whale_activity_tier for AI learning
         if top_holder_pct <= 0.20 and top5_combined <= 0.40:

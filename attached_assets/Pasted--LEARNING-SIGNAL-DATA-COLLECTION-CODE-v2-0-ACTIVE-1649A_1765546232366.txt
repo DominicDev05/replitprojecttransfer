@@ -1,0 +1,77 @@
+📚 LEARNING SIGNAL - DATA COLLECTION 📚
+✅ CODE v2.0 ACTIVE
+
+🪙 1649AC WHALE ($WHAC)
+📐 DjQz5V5K73abGnZoLCMqNDTYni3AiqCP9QXBAe14pump
+
+💎 Market Cap: $112K
+🕙 Created: 43 minutes ago
+📈 5min Vol: $32K
+💧 Liquidity: $34K
+
+🧠 AI Analysis: AI confidence 40.0% and conviction 6/15 meet thresholds, but winner-biased pattern gate not met: Moderate pattern (32 winners, 40% weighted WR). Collecting outcome data.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 40%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium
+
+🚨 SELL SIGNAL 🚨
+
+📉 1649AC WHALE (WHAC)
+📊 Final ROI: -25.6% (0.7x)
+🔻 Reason: AI Full Exit: Full exit: ⚠️ Moderate dump: -25.6% from ATH (0%). Final ROI: -25.6%
+⏱️ Monitored: 0.1 hours
+
+🔗 Contract: DjQz5V5K73abGnZoLCMqNDTYni3AiqCP9QXBAe14pump
+📈 Final MC: $83K
+
+⚠️ Exit position immediately!
+🛑 Monitoring stopped - No further signals for this token.
+
+📚 LEARNING SIGNAL - DATA COLLECTION 📚
+✅ CODE v2.0 ACTIVE
+
+🪙 Where are we at right now ($BACK)
+📐 beykiAAEE9iCm4uwWKnJ2ys9cL8yaXCTniuJt1apump
+
+💎 Market Cap: $126K
+🕙 Created: 7 minutes ago
+📈 5min Vol: $64K
+💧 Liquidity: $36K
+
+🧠 AI Analysis: AI confidence 28.0% and conviction 4/15 meet thresholds, but winner-biased pattern gate not met: Moderate pattern (39 winners, 43% weighted WR). Collecting outcome data.
+
+📊 Signal Type: DATA LEARNING
+🎯 AI Confidence: 28%
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+
+📚 Why This Signal?
+This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
+
+🔬 Purpose: Data Collection & Pattern Learning
+💡 Action: Optional - Use for learning or trade at your own discretion
+⏰ Tracking: Will monitor performance to enhance AI accuracy
+
+💰 Available on Raydium
+
+🚨 SELL SIGNAL 🚨
+
+📉 Where are we at right now (BACK)
+📊 Final ROI: -75.9% (0.2x)
+🔻 Reason: Emergency Failsafe: 79.4% drawdown at -75.9% ROI (Learned threshold)
+⏱️ Monitored: 0.1 hours
+
+🔗 Contract: beykiAAEE9iCm4uwWKnJ2ys9cL8yaXCTniuJt1apump
+📈 Final MC: $30K
+
+⚠️ Exit position immediately!
+🛑 Monitoring stopped - No further signals for this token.
