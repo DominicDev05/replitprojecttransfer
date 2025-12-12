@@ -1005,6 +1005,67 @@ class HolderConcentrationAnalyzer:
                     cluster_pct = cluster_amount / total_supply if total_supply > 0 else 0
                     logger.warning(f"⚠️ Suspicious cluster: {len(wallets)} wallets from {source[:8]}... hold {cluster_pct:.1%} (below {effective_threshold:.0%} threshold)")
             
+            # 🔥 FIX Dec 12, 2025: AGGREGATE ALL suspicious clusters - catch mega-clusters split across sources
+            # The Bubblemaps case: One entity creates 100 wallets through different intermediate sources
+            # We only see small clusters (14%, 18%) but COMBINED they control 60%+
+            if suspicious_clusters:
+                total_suspicious_wallets = sum(len(wlts) for _, wlts in suspicious_clusters)
+                all_suspicious_wallet_list = [w for _, wlts in suspicious_clusters for w in wlts]
+                combined_cluster_amount = sum(holder_amounts.get(w, 0) for w in all_suspicious_wallet_list)
+                combined_cluster_pct = combined_cluster_amount / total_supply if total_supply > 0 else 0
+                
+                # 🚨 MEGA-CLUSTER CHECK: If multiple small clusters COMBINED control ≥60%, this is ONE entity
+                # Using 60% threshold because: if 3+ separate "small" clusters add up to majority control,
+                # they are almost certainly connected (as Bubblemaps would show)
+                COMBINED_CLUSTER_THRESHOLD = 0.60  # 60% combined = BLOCK
+                
+                if combined_cluster_pct >= COMBINED_CLUSTER_THRESHOLD and len(suspicious_clusters) >= 2:
+                    logger.error(f"🚨 MEGA-CLUSTER DETECTED: {len(suspicious_clusters)} separate clusters COMBINED control {combined_cluster_pct:.1%} of supply!")
+                    logger.error(f"🚨 Total suspicious wallets: {total_suspicious_wallets} across {len(suspicious_clusters)} source clusters")
+                    logger.error(f"🚨 BLOCKING: Combined cluster concentration exceeds {COMBINED_CLUSTER_THRESHOLD:.0%} threshold")
+                    
+                    # Check if any cluster has sold
+                    cluster_has_sold = await self._check_cluster_has_sold(token_address, all_suspicious_wallet_list[:10])
+                    
+                    if cluster_has_sold:
+                        return SecurityCheckResponse(
+                            result=CheckResult.BLOCK,
+                            reason="mega_cluster_with_sells",
+                            details={
+                                'cluster_count': len(suspicious_clusters),
+                                'total_wallets': total_suspicious_wallets,
+                                'combined_percentage': combined_cluster_pct,
+                                'cluster_has_sold': True,
+                                'risk': f'{len(suspicious_clusters)} connected clusters control {combined_cluster_pct:.1%} - coordinated dump risk'
+                            }
+                        )
+                    else:
+                        # Even without sells, BLOCK mega-clusters at 60%+ (too risky for LEARNING signals)
+                        return SecurityCheckResponse(
+                            result=CheckResult.BLOCK,
+                            reason="mega_cluster_high_concentration",
+                            details={
+                                'cluster_count': len(suspicious_clusters),
+                                'total_wallets': total_suspicious_wallets,
+                                'combined_percentage': combined_cluster_pct,
+                                'cluster_has_sold': False,
+                                'risk': f'{len(suspicious_clusters)} connected clusters control {combined_cluster_pct:.1%} - extreme rug risk'
+                            }
+                        )
+                elif combined_cluster_pct >= 0.40 and len(suspicious_clusters) >= 2:
+                    # 40-60% combined: Apply significant penalty but don't block
+                    logger.warning(f"⚠️ MULTI-CLUSTER WARNING: {len(suspicious_clusters)} clusters combined control {combined_cluster_pct:.1%}")
+                    return SecurityCheckResponse(
+                        result=CheckResult.UNKNOWN,
+                        reason="multi_cluster_warning",
+                        details={
+                            'cluster_count': len(suspicious_clusters),
+                            'combined_percentage': combined_cluster_pct,
+                            'risk': 'Multiple connected clusters detected - applying penalty'
+                        },
+                        confidence_penalty=0.25  # 25% penalty for multi-cluster concentration
+                    )
+            
             logger.info(f"✅ Cluster Detection: {token_address[:8]} PASSED (no dangerous clusters found)")
             return SecurityCheckResponse(
                 result=CheckResult.PASS,

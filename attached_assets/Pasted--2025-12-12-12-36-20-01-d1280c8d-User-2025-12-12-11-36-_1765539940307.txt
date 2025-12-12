@@ -1,0 +1,65 @@
+
+2025-12-12 12:36:20.01
+d1280c8d
+User
+2025-12-12 11:36:20,015 - pumpfun_security_gate - WARNING - ⚠️ Suspicious cluster: 3 wallets from Df2utmh6... hold 19.6% (below 45% threshold)
+2025-12-12 12:36:20.01
+d1280c8d
+User
+2025-12-12 11:36:20,015 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 3 wallets from source Df2utmh6... holding 19.6% (threshold=45%)
+2025-12-12 12:36:20.01
+d1280c8d
+User
+2025-12-12 11:36:20,015 - pumpfun_security_gate - INFO - ✅ Cluster Detection: D7sTr4WX PASSED (no dangerous clusters found)
+2025-12-12 12:36:20.01
+d1280c8d
+User
+2025-12-12 11:36:20,015 - pumpfun_security_gate - WARNING - ⚠️ Suspicious cluster: 4 wallets from 33pw2HJU... hold 19.6% (below 45% threshold)
+2025-12-12 12:36:20.57
+d1280c8d
+User
+2025-12-12 11:36:20,575 - __main__ - INFO - 🐋 DEBUG: holders_details keys = ['holder_data_source', 'cluster_check', 'pump_fun_protected', 'top_holder_pct', 'top5_combined_pct', 'whale_activity_tier', 'whale_buy_ratio']
+2025-12-12 12:36:33.67
+d1280c8d
+User
+2025-12-12 11:36:33,676 - __main__ - INFO - 🐋 DEBUG: holders_details keys = ['holder_data_source', 'cluster_check', 'pump_fun_protected', 'top_holder_pct', 'top5_combined_pct', 'whale_activity_tier', 'whale_buy_ratio']
+2025-12-12 12:39:43.72
+d1280c8d
+User
+2025-12-12 11:39:43,724 - __main__ - INFO - 🐋 DEBUG: holders_details keys = ['holder_data_source', 'cluster_check', 'pump_fun_protected', 'top_holder_pct', 'top5_combined_pct', 'whale_activity_tier', 'whale_buy_ratio']
+2025-12-12 12:39:44.91
+d1280c8d
+User
+2025-12-12 11:39:44,915 - __main__ - INFO - Core checks: Freeze authority, Wallet clusters, Honeypot
+2025-12-12 12:39:45.40
+d1280c8d
+User
+2025-12-12 11:39:45,406 - __main__ - INFO - 🐋 DEBUG: holders_details keys = ['holder_data_source', 'cluster_check', 'pump_fun_protected', 'top_holder_pct', 'top5_combined_pct', 'whale_activity_tier', 'whale_buy_ratio']
+2025-12-12 12:42:55.09
+d1280c8d
+User
+2025-12-12 11:42:55,091 - pumpfun_security_gate - WARNING - ⚠️ Suspicious cluster: 5 wallets from ERnrdsx9... hold 23.8% (below 45% threshold)
+2025-12-12 12:42:55.09
+d1280c8d
+User
+2025-12-12 11:42:55,091 - pumpfun_security_gate - INFO - ✅ Cluster Detection: 8maoRaiR PASSED (no dangerous clusters found)
+2025-12-12 12:42:55.09
+d1280c8d
+User
+2025-12-12 11:42:55,090 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 5 wallets from source ERnrdsx9... holding 23.8% (threshold=45%)
+2025-12-12 12:42:56.04
+d1280c8d
+User
+2025-12-12 11:42:56,045 - __main__ - INFO - 🐋 DEBUG: holders_details keys = ['holder_data_source', 'cluster_check', 'pump_fun_protected', 'top_holder_pct', 'top5_combined_pct', 'whale_activity_tier', 'whale_buy_ratio']
+2025-12-12 12:42:58.55
+d1280c8d
+User
+2025-12-12 11:42:58,553 - __main__ - INFO - Core checks: Freeze authority, Wallet clusters, Honeypot
+2025-12-12 12:43:01.85
+d1280c8d
+User
+2025-12-12 11:43:01,850 - pumpfun_security_gate - INFO - ✅ Cluster Detection: 9GJKDBcy PASSED (no dangerous clusters found)
+2025-12-12 12:43:02.52
+d1280c8d
+User
+2025-12-12 11:43:02,520 - __main__ - INFO - 🐋 DEBUG: holders_details keys = ['holder_data_source', 'cluster_check', 'pump_fun_protected', 'top_holder_pct', 'top5_combined_pct', 'whale_activity_tier', 'whale_buy_ratio']

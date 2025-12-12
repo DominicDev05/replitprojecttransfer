@@ -1,0 +1,92 @@
+2025-12-12 12:25:43.22
+d1280c8d
+User
+2025-12-12 11:25:43,226 - market_validator - INFO - ✅ Market validation PASSED for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump
+2025-12-12 12:25:56.36
+d1280c8d
+User
+2025-12-12 11:25:56,363 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump/report
+2025-12-12 12:25:59.03
+d1280c8d
+User
+2025-12-12 11:25:59,035 - chart_analyzer - INFO - 🔍 Starting chart analysis for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump
+2025-12-12 12:25:59.03
+d1280c8d
+User
+2025-12-12 11:25:59,036 - chart_analyzer - INFO - Using cached price history for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump
+2025-12-12 12:26:22.87
+d1280c8d
+User
+2025-12-12 11:26:22,873 - unified_sender - INFO - 💾 [DATABASE WRITE DATA] Address: DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump, MC: $131,892, Monitoring: False
+2025-12-12 12:26:30.98
+d1280c8d
+User
+2025-12-12 11:26:30,988 - __main__ - INFO - 💾 [DATABASE] Token: BLAZE (DczUDUEZftdz...)
+2025-12-12 12:26:33.59
+d1280c8d
+User
+2025-12-12 11:26:33,597 - chart_analyzer - INFO - 🔍 Starting chart analysis for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump
+2025-12-12 12:26:36.62
+d1280c8d
+User
+2025-12-12 11:26:36,628 - chart_analyzer - INFO - Retrieved price history for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump: 4 data points
+2025-12-12 12:26:36.63
+d1280c8d
+User
+2025-12-12 11:26:36,630 - chart_analyzer - INFO - Using cached price history for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump
+2025-12-12 12:27:13.37
+d1280c8d
+User
+2025-12-12 11:27:13,376 - chart_analyzer - INFO - 🔍 Starting chart analysis for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump
+2025-12-12 12:27:13.83
+d1280c8d
+User
+2025-12-12 11:27:13,838 - chart_analyzer - INFO - Retrieved price history for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump: 4 data points
+2025-12-12 12:27:44.41
+d1280c8d
+User
+2025-12-12 11:27:44,414 - chart_analyzer - INFO - 🔍 Starting chart analysis for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump
+2025-12-12 12:27:44.89
+d1280c8d
+User
+2025-12-12 11:27:44,898 - chart_analyzer - INFO - Retrieved price history for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump: 4 data points
+2025-12-12 12:27:44.90
+d1280c8d
+User
+2025-12-12 11:27:44,900 - chart_analyzer - INFO - 🔍 Starting chart analysis for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump
+2025-12-12 12:27:45.36
+d1280c8d
+User
+2025-12-12 11:27:45,364 - chart_analyzer - INFO - Retrieved price history for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump: 4 data points
+2025-12-12 12:27:45.36
+d1280c8d
+User
+2025-12-12 11:27:45,366 - chart_analyzer - INFO - Using cached price history for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump
+2025-12-12 12:28:22.16
+d1280c8d
+User
+2025-12-12 11:28:22,159 - chart_analyzer - INFO - 🔍 Starting chart analysis for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump
+2025-12-12 12:28:22.62
+d1280c8d
+User
+2025-12-12 11:28:22,624 - chart_analyzer - INFO - Retrieved price history for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump: 4 data points
+2025-12-12 12:28:53.17
+d1280c8d
+User
+2025-12-12 11:28:53,170 - chart_analyzer - INFO - 🔍 Starting chart analysis for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump
+2025-12-12 12:28:53.63
+d1280c8d
+User
+2025-12-12 11:28:53,633 - chart_analyzer - INFO - Retrieved price history for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump: 4 data points
+2025-12-12 12:28:53.63
+d1280c8d
+User
+2025-12-12 11:28:53,634 - chart_analyzer - INFO - 🔍 Starting chart analysis for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump
+2025-12-12 12:28:54.10
+d1280c8d
+User
+2025-12-12 11:28:54,100 - chart_analyzer - INFO - Retrieved price history for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump: 4 data points
+2025-12-12 12:28:54.10
+d1280c8d
+User
+2025-12-12 11:28:54,101 - chart_analyzer - INFO - Using cached price history for DczUDUEZftdz6z8btDL4jVaNEWskTGteZXuX7CFPpump

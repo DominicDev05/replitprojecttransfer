@@ -1,0 +1,88 @@
+2025-12-12 12:11:00.48
+ecbf3f98
+User
+2025-12-12 11:11:00,483 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for BLAZE - allowing processing
+2025-12-12 12:11:00.48
+ecbf3f98
+User
+2025-12-12 11:11:00,488 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: BLAZE passed all deduplication layers
+2025-12-12 12:11:00.49
+ecbf3f98
+User
+2025-12-12 11:11:00,490 - __main__ - INFO - 🔍 Verifying data with DexScreener for BLAZE
+2025-12-12 12:11:00.49
+ecbf3f98
+User
+2025-12-12 11:11:00,489 - __main__ - INFO - 💾 Saved BLAZE (DczUDUEZ...) to memory to prevent reprocessing
+2025-12-12 12:11:00.63
+ecbf3f98
+User
+2025-12-12 11:11:00,637 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for BLAZE: MC=$119,606, Liquidity=$34,192 (Ratio: 3.5x)
+2025-12-12 12:11:00.63
+ecbf3f98
+User
+2025-12-12 11:11:00,637 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $33,040 → $34,192 for BLAZE (using accurate on-chain data (was $33,040))
+2025-12-12 12:11:00.63
+ecbf3f98
+User
+2025-12-12 11:11:00,637 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for BLAZE (missing data)
+2025-12-12 12:11:00.63
+ecbf3f98
+User
+2025-12-12 11:11:00,638 - dexscreener_data_verifier - INFO - ✅ Data corrected for BLAZE using DexScreener
+2025-12-12 12:11:00.63
+ecbf3f98
+User
+2025-12-12 11:11:00,638 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $18,465 for BLAZE (missing data)
+2025-12-12 12:11:00.63
+ecbf3f98
+User
+2025-12-12 11:11:00,638 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $50,499 for BLAZE (missing data)
+2025-12-12 12:11:00.63
+ecbf3f98
+User
+2025-12-12 11:11:00,639 - __main__ - INFO - 🔍 Real-time market validation for BLAZE
+2025-12-12 12:11:00.63
+ecbf3f98
+User
+2025-12-12 11:11:00,639 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] BLAZE (very_young, 0.2h): Volume ratio 0.45x, threshold 120.0x, all checks passed
+2025-12-12 12:11:00.63
+ecbf3f98
+User
+2025-12-12 11:11:00,639 - __main__ - INFO - ✅ Data corrected by DexScreener for BLAZE
+2025-12-12 12:11:00.71
+ecbf3f98
+User
+2025-12-12 11:11:00,712 - __main__ - INFO - ✅ VOLUME STAGE PASSED: BLAZE - Vol/MC: 0.5x, Liq/MC: 30.6%
+2025-12-12 12:11:00.71
+ecbf3f98
+User
+2025-12-12 11:11:00,712 - __main__ - INFO - 📈 Analyzing chart trends for BLAZE
+2025-12-12 12:11:06.48
+ecbf3f98
+User
+2025-12-12 11:11:06,488 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for BLAZE: Security BLOCKED by holders: wallet_cluster_with_sells (cluster_size=7, cluster_percentage=0.48008711741102333, source_wallet=DJi2j8f4P5ofPcXNReZ8QpmzH1Spqi8ZyAVDfoLSDp8n)
+2025-12-12 12:25:43.08
+d1280c8d
+User
+2025-12-12 11:25:43,079 - __main__ - INFO - 🆕 FIRST-TIME: Processing new token: BLAZE
+2025-12-12 12:25:43.08
+d1280c8d
+User
+2025-12-12 11:25:43,080 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for BLAZE - allowing processing
+2025-12-12 12:25:43.08
+d1280c8d
+User
+2025-12-12 11:25:43,082 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: BLAZE passed all deduplication layers
+2025-12-12 12:25:43.08
+d1280c8d
+User
+2025-12-12 11:25:43,083 - __main__ - INFO - 🔍 Verifying data with DexScreener for BLAZE
+2025-12-12 12:25:43.08
+d1280c8d
+User
+2025-12-12 11:25:43,083 - __main__ - INFO - 💾 Saved BLAZE (DczUDUEZ...) to memory to prevent reprocessing
+2025-12-12 12:25:43.19
+d1280c8d
+User
+2025-12-12 11:25:43,192 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $16,326 for BLAZE (missing data)

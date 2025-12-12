@@ -1,0 +1,89 @@
+
+2025-12-12 12:25:43.19
+d1280c8d
+User
+2025-12-12 11:25:43,192 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for BLAZE: MC=$130,394, Liquidity=$35,855 (Ratio: 3.6x)
+2025-12-12 12:25:43.19
+d1280c8d
+User
+2025-12-12 11:25:43,192 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $107,042 for BLAZE (missing data)
+2025-12-12 12:25:43.19
+d1280c8d
+User
+2025-12-12 11:25:43,192 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for BLAZE (missing data)
+2025-12-12 12:25:43.19
+d1280c8d
+User
+2025-12-12 11:25:43,192 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $36,053 → $35,855 for BLAZE (using accurate on-chain data (was $36,053))
+2025-12-12 12:25:43.19
+d1280c8d
+User
+2025-12-12 11:25:43,193 - __main__ - INFO - 🔍 Real-time market validation for BLAZE
+2025-12-12 12:25:43.22
+d1280c8d
+User
+2025-12-12 11:25:43,226 - __main__ - INFO - ✅ VOLUME STAGE PASSED: BLAZE - Vol/MC: 0.8x, Liq/MC: 27.2%
+2025-12-12 12:25:57.17
+d1280c8d
+User
+2025-12-12 11:25:57,174 - __main__ - INFO - ✅ Security verification PASSED for BLAZE (Risk score: 0/10, penalty: 0%)
+2025-12-12 12:25:58.31
+d1280c8d
+User
+2025-12-12 11:25:58,316 - utils.discovery_deduplicator - INFO - ✅ Marked token BLAZE (DczUDUEZ...) as discovered at MC $131,892
+2025-12-12 12:25:58.55
+d1280c8d
+User
+2025-12-12 11:25:58,556 - __main__ - INFO - ✅ FIRST TIME DISCOVERY: BLAZE - Entry MC $131,892
+2025-12-12 12:25:59.03
+d1280c8d
+User
+2025-12-12 11:25:59,035 - __main__ - INFO - 📊 Running chart analysis for BLAZE
+2025-12-12 12:25:59.03
+d1280c8d
+User
+2025-12-12 11:25:59,037 - __main__ - INFO - 🐦 Running social assessment for BLAZE
+2025-12-12 12:25:59.03
+d1280c8d
+User
+2025-12-12 11:25:59,037 - social_verification - INFO - 🐦 Analyzing social activity for BLAZE (BLAZE)
+2025-12-12 12:25:59.03
+d1280c8d
+User
+2025-12-12 11:25:59,038 - social_verification - INFO - 🔍 TweetScout search strategies for BLAZE: ['BLAZE', '$BLAZE']
+2025-12-12 12:25:59.03
+d1280c8d
+User
+2025-12-12 11:25:59,038 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='BLAZE'
+2025-12-12 12:26:02.58
+d1280c8d
+User
+2025-12-12 11:26:02,586 - social_verification - INFO - ✅ TweetScout success for query 'BLAZE': 19 tweets found
+2025-12-12 12:26:02.84
+d1280c8d
+User
+2025-12-12 11:26:02,839 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for BLAZE (TweetScout: 70.0 ≥ Required: 15, Need: 1/3)
+2025-12-12 12:26:02.84
+d1280c8d
+User
+2025-12-12 11:26:02,840 - social_verification - INFO - ✅ [SOCIAL_BONUS] BLAZE: Score=85/100, Boost=+15%, Tweets=19, Users=14
+2025-12-12 12:26:02.84
+d1280c8d
+User
+2025-12-12 11:26:02,840 - __main__ - INFO - ✅ Social data AVAILABLE for BLAZE: strong (+15% boost)
+2025-12-12 12:26:02.84
+d1280c8d
+User
+2025-12-12 11:26:02,839 - social_verification - INFO - 📊 METRIC ANALYSIS for BLAZE (🚀 Fresh Launch (≤$150K, <6h)):
+2025-12-12 12:26:02.84
+d1280c8d
+User
+2025-12-12 11:26:02,841 - __main__ - INFO - 🧠 Analyzing historical patterns for BLAZE
+2025-12-12 12:26:03.04
+d1280c8d
+User
+2025-12-12 11:26:03,044 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: BLAZE
+2025-12-12 12:26:03.08
+d1280c8d
+User
+2025-12-12 11:26:03,079 - similarity_scorer - INFO - 🔍 [WINNER-BIASED] Starting analysis for BLAZE
