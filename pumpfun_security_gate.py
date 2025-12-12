@@ -598,37 +598,24 @@ class HolderConcentrationAnalyzer:
             top5_combined = sum(float(acc.get('amount', 0)) for acc in largest_accounts[:5]) / total_supply
             top10_combined = sum(float(acc.get('amount', 0)) for acc in largest_accounts[:10]) / total_supply
         
-        # 🔥 FIX Dec 12, 2025: EXTREME HOLDER CONCENTRATION BLOCK
-        # Even if cluster detection can't trace all connections, block if concentration is insanely high
-        # This catches the Bubblemaps cases where wallets are connected but we can't trace them
-        EXTREME_TOP5_THRESHOLD = 0.70   # If top 5 holders control 70%+, BLOCK
-        EXTREME_TOP10_THRESHOLD = 0.85  # If top 10 holders control 85%+, BLOCK
+        # 🔥 FIX Dec 12, 2025: STRICT HOLDER CONCENTRATION BLOCK
+        # User preference: Better safe than sorry - block if top 10 holders control 50%+
+        # This will block more tokens but significantly reduce rug pull losses
+        STRICT_TOP10_THRESHOLD = 0.50   # If top 10 holders control 50%+, BLOCK
         
-        if top5_combined >= EXTREME_TOP5_THRESHOLD:
-            logger.error(f"🚨 EXTREME HOLDER CONCENTRATION (TOP 5): {token_address[:8]} - Top 5 control {top5_combined:.1%} (>= 70%)")
+        if top10_combined >= STRICT_TOP10_THRESHOLD:
+            logger.error(f"🚨 HIGH HOLDER CONCENTRATION BLOCKED: {token_address[:8]} - Top 10 control {top10_combined:.1%} (>= 50%)")
             logger.error(f"🚨 BLOCKING: Too few wallets control too much supply - rug risk")
+            logger.error(f"🚨 Breakdown: Top1={top_holder_pct:.1%}, Top5={top5_combined:.1%}, Top10={top10_combined:.1%}")
             return SecurityCheckResponse(
                 result=CheckResult.BLOCK,
-                reason="extreme_top5_concentration",
+                reason="high_holder_concentration",
                 details={
-                    'top5_combined_pct': top5_combined,
                     'top_holder_pct': top_holder_pct,
-                    'top10_combined_pct': top10_combined,
-                    'risk': f'EXTREME: Top 5 wallets control {top5_combined:.1%} - instant rug risk'
-                }
-            )
-        
-        if top10_combined >= EXTREME_TOP10_THRESHOLD:
-            logger.error(f"🚨 EXTREME HOLDER CONCENTRATION (TOP 10): {token_address[:8]} - Top 10 control {top10_combined:.1%} (>= 85%)")
-            logger.error(f"🚨 BLOCKING: Too few wallets control too much supply - rug risk")
-            return SecurityCheckResponse(
-                result=CheckResult.BLOCK,
-                reason="extreme_top10_concentration",
-                details={
                     'top5_combined_pct': top5_combined,
-                    'top_holder_pct': top_holder_pct,
                     'top10_combined_pct': top10_combined,
-                    'risk': f'EXTREME: Top 10 wallets control {top10_combined:.1%} - instant rug risk'
+                    'threshold': STRICT_TOP10_THRESHOLD,
+                    'risk': f'High concentration: Top 10 wallets control {top10_combined:.1%} (threshold: 50%)'
                 }
             )
         
