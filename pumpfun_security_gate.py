@@ -1908,34 +1908,12 @@ class PumpFunSecurityGate:
                     return True, origin_details
                 
                 # No pumpfun/pumpswap pairs at all
-                # Check if ONLY has raydium - this could be:
-                # 1. Raydium-native token (never went through Pump.fun) - BLOCK
-                # 2. Old Pump.fun graduate that migrated to Raydium before PumpSwap existed
-                # We need to be careful here - for now, allow if we got a 404 from Pump.fun API
-                # (old graduates) but block if we never tried the API
-                
-                if origin_details.get('error') == 'api_404_checking_graduation':
-                    # Pump.fun API returned 404 and no pumpswap pairs
-                    # This could be an old graduate OR a Raydium-native token
-                    # Check if it has raydium pairs - if so, it might be legitimate
-                    has_raydium = any(
-                        'raydium' in (pair.get('dexId') or '').lower() 
-                        for pair in pairs
-                    )
-                    
-                    if has_raydium and len(pairs) > 0:
-                        # Has Raydium pairs but no PumpSwap - could be old graduate
-                        # Allow with warning for now, other security checks will catch rugs
-                        origin_details['is_pumpfun_origin'] = True
-                        origin_details['check_source'] = 'DexScreener (raydium only - assumed old Pump.fun graduate)'
-                        origin_details['graduation_status'] = 'assumed_pumpfun_graduate'
-                        
-                        logger.warning(f"⚠️ PUMPFUN ORIGIN ASSUMED: {token_address[:8]} - Raydium only, assuming old graduate")
-                        logger.warning(f"   DEXes: {dex_ids_found} - Other security checks will validate")
-                        
-                        # Cache with shorter expiry (30 min instead of 1 hour)
-                        self._origin_cache[token_address] = (time.time(), True, origin_details)
-                        return True, origin_details
+                # 🔥 STRICT SECURITY: Without pumpfun or pumpswap pairs, we have NO PROOF
+                # of Pump.fun origin. Even if Pump.fun API returned 404, that just means
+                # the token is not on bonding curve - it doesn't prove it ever was.
+                # 
+                # Raydium-only tokens with no Pump.fun evidence = BLOCK (like TAYLOR rug)
+                # This is the "better safe than sorry" approach the user requested.
                 
                 # Definitely no Pump.fun/PumpSwap pairs and no evidence of graduation
                 origin_details['is_pumpfun_origin'] = False
