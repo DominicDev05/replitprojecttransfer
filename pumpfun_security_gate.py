@@ -1704,7 +1704,8 @@ class PumpFunSecurityGate:
     """
     Master orchestrator for Pump.fun token security verification
     
-    Runs three-layer security checks in sequence:
+    Runs four-layer security checks in sequence:
+    0. Pump.fun Origin Verification - BLOCK if token didn't originate from Pump.fun
     1. GoPlusAdapter - First-line API check
     2. OnChainAuthorityInspector - Blockchain verification
     3. HolderConcentrationAnalyzer - Distribution analysis (includes cluster detection)
@@ -1715,10 +1716,14 @@ class PumpFunSecurityGate:
     - For MATURE tokens (>60min): UNKNOWN + fail-closed → Token is REJECTED
     
     Core Pump.fun Security (ALWAYS enforced):
+    - 🔥 NEW: Pump.fun origin verification - tokens must have originated on Pump.fun
     - Freeze authority check (on-chain) - honeypot protection
     - Wallet cluster detection - coordinated dump protection
     - Mint authority check (on-chain) - cheap insurance
     """
+    
+    # Pump.fun program ID for origin verification
+    PUMPFUN_PROGRAM_ID = "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P"
     
     def __init__(self, fail_closed: bool = True, fresh_token_minutes: int = 60):
         """
@@ -1733,12 +1738,205 @@ class PumpFunSecurityGate:
         self.goplus = GoPlusAdapter()
         self.on_chain = OnChainAuthorityInspector()
         self.holders = HolderConcentrationAnalyzer()
+        self.rpc_url = os.environ.get('HELIUS_API_URL', 'https://mainnet.helius-rpc.com/?api-key=' + os.environ.get('HELIUS_API_KEY', ''))
+        
+        # Cache for origin verification (token_address -> (timestamp, is_pumpfun_origin, graduation_data))
+        self._origin_cache = {}
+        self._origin_cache_expiry = 3600  # 1 hour cache for origin checks
         
         logger.info("🛡️ Pump.fun Security Gate initialized")
         logger.info(f"   Fail-closed mode: {fail_closed} (only for tokens >{fresh_token_minutes}min old)")
         logger.info(f"   🆕 Fresh Token Graceful Mode: <{fresh_token_minutes}min = skip UNKNOWN blocks")
+        logger.info(f"   🔥 NEW: Pump.fun Origin Verification ENABLED - blocks Raydium-native tokens")
         logger.info(f"   Thresholds: Top holder ≤40%, Top 5 ≤65%")
         logger.info(f"   🛡️ Wallet Cluster Detection: Block if 3+ wallets from same source hold >25%")
+    
+    async def verify_pumpfun_origin(self, token_address: str) -> Tuple[bool, Dict[str, Any]]:
+        """
+        🔥 NEW Dec 12, 2025: Verify token originated from Pump.fun bonding curve
+        
+        This is the CRITICAL gate that blocks tokens like TAYLOR that never went through
+        Pump.fun but are trading on Raydium/PumpSwap.
+        
+        Checks:
+        1. Query Pump.fun's public API for bonding curve data
+        2. If token exists in Pump.fun → it's a legitimate Pump.fun origin token
+        3. If token NOT found → it's a Raydium-native token → BLOCK
+        
+        For graduated tokens:
+        - bondingCurve.complete = true means it graduated and LP is locked
+        - bondingCurve.complete = false means still on bonding curve (also safe)
+        
+        Returns:
+            Tuple of (is_pumpfun_origin, origin_details)
+        """
+        # Check cache first
+        if token_address in self._origin_cache:
+            timestamp, is_origin, details = self._origin_cache[token_address]
+            if time.time() - timestamp < self._origin_cache_expiry:
+                logger.debug(f"🔍 Origin cache hit for {token_address[:8]}: is_pumpfun={is_origin}")
+                return is_origin, details
+        
+        origin_details = {
+            'token_address': token_address,
+            'is_pumpfun_origin': False,
+            'bonding_curve_complete': None,
+            'graduation_status': 'unknown',
+            'check_source': None,
+            'error': None
+        }
+        
+        try:
+            # Method 1: Query Pump.fun's public frontend API
+            # This API returns token data if it was created via Pump.fun
+            pumpfun_api_url = f"https://frontend-api.pump.fun/coins/{token_address}"
+            
+            logger.info(f"🔍 ORIGIN CHECK: Verifying {token_address[:8]} was created on Pump.fun...")
+            
+            response = requests.get(pumpfun_api_url, timeout=5, headers={
+                'User-Agent': 'Mozilla/5.0 (compatible; SolanaBot/1.0)',
+                'Accept': 'application/json'
+            })
+            
+            if response.status_code == 200:
+                data = response.json()
+                
+                # If we get valid data, this token exists in Pump.fun's database
+                # This means it was created via Pump.fun bonding curve
+                if data and isinstance(data, dict):
+                    origin_details['is_pumpfun_origin'] = True
+                    origin_details['check_source'] = 'pump.fun API'
+                    
+                    # Check graduation status
+                    if 'complete' in data:
+                        is_complete = data.get('complete', False)
+                        origin_details['bonding_curve_complete'] = is_complete
+                        origin_details['graduation_status'] = 'graduated' if is_complete else 'active_bonding_curve'
+                        
+                        if is_complete:
+                            logger.info(f"✅ PUMPFUN ORIGIN VERIFIED: {token_address[:8]} - GRADUATED (LP locked)")
+                        else:
+                            logger.info(f"✅ PUMPFUN ORIGIN VERIFIED: {token_address[:8]} - Active bonding curve")
+                    else:
+                        # No 'complete' field but token exists - assume valid
+                        origin_details['graduation_status'] = 'verified_pumpfun'
+                        logger.info(f"✅ PUMPFUN ORIGIN VERIFIED: {token_address[:8]} - Found in Pump.fun database")
+                    
+                    # Extract additional metadata if available
+                    if 'name' in data:
+                        origin_details['token_name'] = data.get('name')
+                    if 'symbol' in data:
+                        origin_details['token_symbol'] = data.get('symbol')
+                    if 'raydium_pool' in data:
+                        origin_details['raydium_pool'] = data.get('raydium_pool')
+                    if 'king_of_the_hill_timestamp' in data:
+                        origin_details['koth_timestamp'] = data.get('king_of_the_hill_timestamp')
+                    
+                    # Cache the result
+                    self._origin_cache[token_address] = (time.time(), True, origin_details)
+                    return True, origin_details
+                    
+            elif response.status_code == 404:
+                # Token NOT found in Pump.fun database
+                # This means it was NOT created via Pump.fun bonding curve
+                origin_details['is_pumpfun_origin'] = False
+                origin_details['check_source'] = 'pump.fun API (404)'
+                origin_details['graduation_status'] = 'NOT_PUMPFUN_ORIGIN'
+                
+                logger.error(f"🚨 NOT PUMPFUN ORIGIN: {token_address[:8]} - Token NOT found in Pump.fun database!")
+                logger.error(f"   ⚠️ This token was likely created directly on Raydium (rug risk)")
+                
+                # Cache the negative result
+                self._origin_cache[token_address] = (time.time(), False, origin_details)
+                return False, origin_details
+            else:
+                # API error - don't cache, try fallback
+                logger.warning(f"⚠️ Pump.fun API returned {response.status_code} for {token_address[:8]}")
+                origin_details['error'] = f"API status {response.status_code}"
+                
+        except requests.Timeout:
+            logger.warning(f"⏱️ Pump.fun API timeout for {token_address[:8]} - trying fallback...")
+            origin_details['error'] = 'timeout'
+        except Exception as e:
+            logger.warning(f"⚠️ Pump.fun API error for {token_address[:8]}: {e}")
+            origin_details['error'] = str(e)
+        
+        # 🔥 STRICT FALLBACK: DexScreener alone is NOT sufficient proof of Pump.fun origin
+        # An attacker could spoof a Pump.fun pair in DexScreener data
+        # We only use DexScreener as a NEGATIVE signal (no pumpfun pairs = definitely not Pump.fun)
+        try:
+            dexscreener_url = f"https://api.dexscreener.com/latest/dex/tokens/{token_address}"
+            response = requests.get(dexscreener_url, timeout=3)
+            
+            if response.status_code == 200:
+                data = response.json()
+                pairs = data.get('pairs', [])
+                
+                # Check DEX IDs present
+                dex_ids_found = list(set([pair.get('dexId', 'unknown') for pair in pairs[:10]]))
+                origin_details['dex_ids_found'] = dex_ids_found
+                
+                # Check if the ONLY dexId is 'pumpfun' (still on bonding curve)
+                # This is the ONLY case where DexScreener can prove origin
+                all_pumpfun = all(
+                    (pair.get('dexId') or '').lower() == 'pumpfun' 
+                    for pair in pairs if pair.get('dexId')
+                )
+                
+                if all_pumpfun and len(pairs) > 0:
+                    # Token is ONLY on Pump.fun bonding curve - this is proof of origin
+                    origin_details['is_pumpfun_origin'] = True
+                    origin_details['check_source'] = 'DexScreener (only pumpfun pairs - bonding curve active)'
+                    origin_details['graduation_status'] = 'active_bonding_curve'
+                    
+                    logger.info(f"✅ PUMPFUN ORIGIN (CONFIRMED): {token_address[:8]} - Only has Pump.fun pairs (still on bonding curve)")
+                    
+                    # Cache the result
+                    self._origin_cache[token_address] = (time.time(), True, origin_details)
+                    return True, origin_details
+                
+                # If there are NO pumpfun/pumpswap pairs at all - definitely not Pump.fun origin
+                has_any_pumpfun = any(
+                    (pair.get('dexId') or '').lower() in ['pumpfun', 'pumpswap'] 
+                    for pair in pairs
+                )
+                
+                if not has_any_pumpfun:
+                    # No Pump.fun pairs - this is a Raydium-native token
+                    origin_details['check_source'] = 'DexScreener (no pumpfun pairs ever)'
+                    origin_details['graduation_status'] = 'NOT_PUMPFUN_ORIGIN'
+                    
+                    logger.error(f"🚨 NOT PUMPFUN ORIGIN: {token_address[:8]} - Only has DEXes: {dex_ids_found}")
+                    logger.error(f"   ⚠️ No Pump.fun/PumpSwap pairs found - this token never went through Pump.fun")
+                    
+                    # Cache the negative result
+                    self._origin_cache[token_address] = (time.time(), False, origin_details)
+                    return False, origin_details
+                
+                # Has some pumpfun pairs but also other DEXes - could be graduated token
+                # BUT Pump.fun API failed, so we can't confirm - BLOCK to be safe
+                origin_details['check_source'] = 'DexScreener (has pumpfun pairs but API failed - cannot confirm)'
+                origin_details['graduation_status'] = 'UNVERIFIED_PUMPFUN'
+                
+                logger.warning(f"⚠️ UNVERIFIED ORIGIN: {token_address[:8]} - Has Pump.fun pairs but API failed")
+                logger.warning(f"   DEXes found: {dex_ids_found}")
+                logger.warning(f"   🔒 BLOCKING due to fail-closed policy (cannot verify graduation)")
+                
+                # Don't cache - retry on next check
+                return False, origin_details
+                    
+        except Exception as e:
+            logger.warning(f"⚠️ DexScreener fallback failed for {token_address[:8]}: {e}")
+        
+        # If all checks fail, we can't verify origin - this is UNKNOWN
+        # For safety, we treat UNKNOWN origin as NOT from Pump.fun (fail-closed)
+        origin_details['check_source'] = 'all_checks_failed'
+        origin_details['graduation_status'] = 'UNKNOWN_ORIGIN'
+        
+        logger.warning(f"⚠️ ORIGIN UNKNOWN: {token_address[:8]} - Could not verify Pump.fun origin (fail-closed: BLOCK)")
+        
+        # Don't cache failed checks - try again next time
+        return False, origin_details
     
     async def verify_token(self, token_address: str, dexscreener_data: Optional[Dict[str, Any]] = None, token_age_hours: float = 24.0) -> Tuple[bool, Dict[str, Any]]:
         """
@@ -1796,6 +1994,42 @@ class PumpFunSecurityGate:
         
         start_time = time.time()
         all_checks = []
+        
+        # 🔥 Layer 0: PUMP.FUN ORIGIN VERIFICATION (Dec 12, 2025)
+        # This is the CRITICAL gate that blocks tokens like TAYLOR that never went through Pump.fun
+        # ALL tokens must have originated on Pump.fun bonding curve - no exceptions!
+        is_pumpfun_origin, origin_details = await self.verify_pumpfun_origin(token_address)
+        
+        if not is_pumpfun_origin:
+            # Token did NOT originate from Pump.fun - BLOCK immediately
+            logger.error(f"🚨 ORIGIN GATE BLOCKED: {token_address[:8]} - Not a Pump.fun origin token!")
+            logger.error(f"   ⚠️ This token was NOT created via Pump.fun bonding curve")
+            logger.error(f"   📍 Current DEX: {dex_id or 'unknown'}, but origin is NOT Pump.fun")
+            logger.error(f"   🔒 Only tokens that started on Pump.fun are allowed")
+            
+            origin_block_result = SecurityCheckResponse(
+                result=CheckResult.BLOCK,
+                reason="not_pumpfun_origin",
+                details={
+                    'is_pumpfun_origin': False,
+                    'origin_details': origin_details,
+                    'dex_id': dex_id,
+                    'rejection_reason': f'Token did not originate from Pump.fun bonding curve. Found: {origin_details.get("check_source", "unknown")}'
+                }
+            )
+            all_checks.append(('origin', origin_block_result))
+            return await self._compile_rejection(token_address, all_checks, "not_pumpfun_origin", start_time)
+        
+        # Token is a verified Pump.fun origin - log and continue
+        logger.info(f"✅ ORIGIN GATE PASSED: {token_address[:8]} - Verified Pump.fun origin")
+        logger.info(f"   📍 Graduation status: {origin_details.get('graduation_status', 'unknown')}")
+        
+        origin_pass_result = SecurityCheckResponse(
+            result=CheckResult.PASS,
+            reason="pumpfun_origin_verified",
+            details=origin_details
+        )
+        all_checks.append(('origin', origin_pass_result))
         
         # Layer 1: GoPlus API check
         goplus_result = await self.goplus.check(token_address)
