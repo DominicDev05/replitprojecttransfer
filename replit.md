@@ -22,10 +22,19 @@ The system employs a multi-stage pipeline encompassing token discovery, optimize
 Social media verification acts as a bonus system, not a strict gate. Tokens lacking social data are still evaluated by AI based on chart patterns and historical similarity. Available social data provides confidence boosts: Strong (≥75 score) = +15%, Moderate (≥50) = +10%, Weak (≥25) = +5%, Minimal (<25) = +0%.
 
 ### DEX-Aware Security Gate
-The security gate features DEX-specific liquidity lock verification:
--   **PUMP.FUN TOKENS**: Liquidity is guaranteed locked by the bonding curve. Holder concentration checks are disabled.
+The security gate features a 4-layer verification system:
+
+**Layer 0: Pump.fun Origin Verification (Dec 12, 2025)**
+- **CRITICAL**: ALL tokens must have originated on Pump.fun bonding curve
+- Queries `frontend-api.pump.fun/coins/{address}` to verify token exists in Pump.fun database
+- Blocks tokens that were created directly on Raydium (like TAYLOR rug)
+- Only tokens that went through Pump.fun's bonding curve are allowed
+- Graduated tokens (now on PumpSwap/Raydium) are allowed if they passed through Pump.fun first
+
+**DEX-specific liquidity lock verification:**
+-   **PUMP.FUN TOKENS**: Liquidity is guaranteed locked by the bonding curve. Holder concentration checks use LP exclusion (skip top 2 holders).
 -   **PUMPSWAP TOKENS**: Utilizes RugCheck API for LP verification. Requires `lpLockedPct >= 95%` to pass. Unlocked or unknown states incur penalties or blocks.
--   **RAYDIUM TOKENS**: Requires explicit LP lock proof and may allow UNKNOWN GoPlus API responses if on-chain or holder checks pass.
+-   **RAYDIUM TOKENS**: Must have Pump.fun origin AND explicit LP lock proof. Blocks Raydium-native tokens entirely.
 All DEXes apply security checks for freeze authority revocation and honeypot detection.
 
 ### DEX-Aware Cluster Detection
