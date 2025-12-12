@@ -939,23 +939,78 @@ class SuperAIEngine:
             # Previously RSI was always 50, entry_position always mid_range - useless for AI!
             try:
                 # 🔥 FIX Dec 12: Always create ChartAnalyzer instance unconditionally
-                # Previous bug: analyzer was only defined in some code paths, causing UnboundLocalError
                 from chart_analyzer import ChartAnalyzer
                 analyzer = ChartAnalyzer()
                 
-                # Get price_data for indicator calculation (need the full dict format)
-                if price_history and isinstance(price_history[0], dict):
+                # Get current price FIRST
+                current_price = prices[-1] if prices else 0
+                
+                # 🔥 FIX Dec 12: Build PROPER price_data format with ALL required keys
+                # ChartAnalyzer.calculate_trend_indicators() requires: timeframe, price, current_price, change_pct, volume
+                # Previous bug: Our dicts only had 'price' and 'current_price' → KeyError on 'timeframe' → empty {} → RSI=50
+                
+                if price_history and isinstance(price_history[0], dict) and 'timeframe' in price_history[0]:
+                    # Already proper DexScreener format - use directly
                     price_data_for_indicators = price_history
-                elif 'price_data' in dir() and price_data:
+                elif 'price_data' in dir() and price_data and isinstance(price_data[0], dict) and 'timeframe' in price_data[0]:
                     price_data_for_indicators = price_data
                 else:
-                    # Reconstruct minimal price_data format
-                    current_price = prices[-1] if prices else 0
-                    price_data_for_indicators = [{'price': p, 'current_price': current_price} for p in prices]
+                    # 🔥 FIX: Build properly formatted dicts from raw prices
+                    # We need to simulate timeframe-based data for RSI calculation
+                    # Use actual price variance to calculate realistic change_pct
+                    price_data_for_indicators = []
+                    
+                    # Assign synthetic timeframes based on price list position
+                    # Assuming prices are roughly ordered from newest to oldest OR just sequential
+                    timeframes = ['m5', 'h1', 'h4', 'h6', 'h24']
+                    
+                    # Take evenly spaced samples for each timeframe
+                    num_prices = len(prices)
+                    for i, tf in enumerate(timeframes):
+                        if num_prices > 0:
+                            # Calculate index to sample from price list
+                            idx = min(int(i * num_prices / len(timeframes)), num_prices - 1)
+                            historical_price = prices[idx]
+                            
+                            # Calculate change_pct from historical to current
+                            change_pct = ((current_price - historical_price) / historical_price * 100) if historical_price > 0 else 0
+                            
+                            price_data_for_indicators.append({
+                                'timeframe': tf,
+                                'price': historical_price,
+                                'current_price': current_price,
+                                'change_pct': change_pct,
+                                'volume': 0  # Volume not available from raw prices
+                            })
+                    
+                    logger.debug(f"📊 [RSI FIX] Built {len(price_data_for_indicators)} timeframe dicts from {num_prices} raw prices")
                 
-                # Calculate real trend indicators (RSI, momentum, peak_distance, etc.)
-                indicators = analyzer.calculate_trend_indicators(price_data_for_indicators)
-                real_rsi = indicators.get('rsi', 50)
+                # 🔥 FIX Dec 12 v2: ALWAYS calculate RSI directly from raw prices first (most reliable)
+                # Previous approach using synthetic timeframe buckets was failing silently
+                real_rsi = 50  # Default
+                rsi_source = 'default'
+                
+                # PRIMARY: Calculate RSI directly from raw price list (most reliable)
+                if len(prices) >= 6:
+                    try:
+                        real_rsi = analyzer._calculate_rsi(prices, period=min(14, len(prices)))
+                        rsi_source = 'direct'
+                        logger.debug(f"📊 [RSI DIRECT] Calculated from {len(prices)} raw prices: {real_rsi:.1f}")
+                    except Exception as e:
+                        logger.warning(f"⚠️ Direct RSI calculation failed: {e}")
+                
+                # SECONDARY: Try calculate_trend_indicators for other metrics (momentum, peak_distance)
+                try:
+                    indicators = analyzer.calculate_trend_indicators(price_data_for_indicators)
+                    # Only use RSI from indicators if direct calculation failed and indicators has it
+                    if rsi_source == 'default' and indicators.get('rsi'):
+                        real_rsi = indicators.get('rsi', 50)
+                        rsi_source = 'indicators'
+                except Exception as e:
+                    logger.debug(f"⚠️ calculate_trend_indicators failed: {e}")
+                    indicators = {}  # Use empty dict so we can still get defaults
+                
+                logger.debug(f"📊 [RSI RESULT] RSI={real_rsi:.1f} (source: {rsi_source})")
                 
                 # Get current price for support/resistance calculation
                 current_price = prices[-1] if prices else 0
@@ -964,20 +1019,50 @@ class SuperAIEngine:
                 sr_analysis = analyzer.calculate_support_resistance(prices, current_price)
                 
                 # Determine REAL entry_position based on support/resistance distances
-                dist_to_support = sr_analysis.get('distance_to_support_pct', 0)
-                dist_to_resistance = sr_analysis.get('distance_to_resistance_pct', 0)
+                dist_to_support = sr_analysis.get('distance_to_support_pct', 0) or 0
+                dist_to_resistance = sr_analysis.get('distance_to_resistance_pct', 0) or 0
                 
-                # Classify entry position based on proximity to levels
-                if dist_to_support is not None and dist_to_support < 5:
+                # 🔥 FIX Dec 12: Improved entry_position classification with more granularity
+                # Previous bug: 87% were mid_range because thresholds were too tight
+                # Now use RELATIVE position within the price range for better AI learning
+                
+                # Calculate relative position (0 = at support, 100 = at resistance)
+                total_range = dist_to_support + dist_to_resistance
+                if total_range > 0:
+                    relative_position = (dist_to_support / total_range) * 100
+                else:
+                    relative_position = 50  # Default to middle if no range
+                
+                # 🔥 New classification based on relative position AND absolute distances
+                # This gives AI more discriminative power:
+                # - at_support (0-15%): Great entry, buying at lows
+                # - near_support (15-30%): Good entry, close to support
+                # - lower_mid (30-45%): Slightly below midpoint
+                # - mid_range (45-55%): True middle of range
+                # - upper_mid (55-70%): Slightly above midpoint
+                # - near_resistance (70-85%): Approaching resistance, caution
+                # - at_resistance (85-100%): At highs, risky entry
+                # - breakout (special): Price above all known resistance
+                
+                if dist_to_resistance == 0 and dist_to_support > 20:
+                    entry_position = 'breakout'  # New high, above resistance
+                elif relative_position <= 15:
                     entry_position = 'at_support'
-                elif dist_to_resistance is not None and dist_to_resistance < 5:
-                    entry_position = 'at_resistance'
-                elif dist_to_support is not None and dist_to_support < 15:
+                elif relative_position <= 30:
                     entry_position = 'near_support'
-                elif dist_to_resistance is not None and dist_to_resistance < 15:
+                elif relative_position <= 45:
+                    entry_position = 'lower_mid'
+                elif relative_position <= 55:
+                    entry_position = 'mid_range'
+                elif relative_position <= 70:
+                    entry_position = 'upper_mid'
+                elif relative_position <= 85:
                     entry_position = 'near_resistance'
                 else:
-                    entry_position = 'mid_range'
+                    entry_position = 'at_resistance'
+                
+                logger.debug(f"📊 Entry position: relative={relative_position:.1f}% → {entry_position} "
+                            f"(support_dist={dist_to_support:.1f}%, resistance_dist={dist_to_resistance:.1f}%)")
                 
                 # RSI signal classification
                 if real_rsi < 30:
@@ -1004,9 +1089,76 @@ class SuperAIEngine:
                 pattern_analysis['price_velocity_h6'] = indicators.get('price_velocity_h6', 0)
                 pattern_analysis['volatility'] = indicators.get('volatility', 0)
                 
-                logger.info(f"📊 [REAL TECHNICALS] RSI={real_rsi:.1f} ({rsi_signal}), "
-                           f"entry_position={entry_position}, "
-                           f"support_dist={dist_to_support:.1f}%, resistance_dist={dist_to_resistance:.1f}%")
+                # 🔥 FIX Dec 12: Calculate and save fibonacci_retracement level
+                # Get Fibonacci levels from S/R analysis
+                fib_levels = sr_analysis.get('fib_levels', {})
+                fib_382 = fib_levels.get('fib_382', 0)
+                fib_500 = fib_levels.get('fib_500', 0)
+                fib_618 = fib_levels.get('fib_618', 0)
+                
+                # Determine which Fibonacci level current price is closest to
+                fib_retracement = None
+                if current_price > 0 and fib_382 > 0:
+                    # Calculate distances to each Fib level
+                    fib_distances = {
+                        0.236: abs(current_price - (sr_analysis.get('resistance_level', 0) * 0.764)),  # Approx
+                        0.382: abs(current_price - fib_382),
+                        0.500: abs(current_price - fib_500),
+                        0.618: abs(current_price - fib_618),
+                        0.786: abs(current_price - (sr_analysis.get('support_level', 0) * 1.2)),  # Approx
+                    }
+                    # Find closest Fib level (within 5% of current price)
+                    for fib_level, distance in sorted(fib_distances.items(), key=lambda x: x[1]):
+                        if current_price > 0 and (distance / current_price) < 0.05:
+                            fib_retracement = fib_level
+                            break
+                
+                pattern_analysis['fibonacci_retracement'] = fib_retracement
+                pattern_analysis['at_fibonacci_level'] = fib_retracement is not None
+                
+                # 🔥 FIX Dec 12: Add granular trend_direction sub-classification
+                # Instead of just "bullish", classify as early_bullish, strong_bullish, etc.
+                h1_change = indicators.get('change_h1', 0)
+                h4_change = indicators.get('change_h4', 0) 
+                peak_dist = indicators.get('peak_distance_pct', 0)
+                
+                # Determine trend strength within bullish/bearish
+                if h1_change > 100:
+                    trend_sub = 'explosive'  # >100% in 1 hour
+                elif h1_change > 50:
+                    trend_sub = 'strong'  # 50-100% in 1 hour
+                elif h1_change > 20:
+                    trend_sub = 'moderate'  # 20-50% in 1 hour
+                elif h1_change > 0:
+                    trend_sub = 'early'  # 0-20% in 1 hour
+                elif h1_change > -20:
+                    trend_sub = 'consolidating'  # -20 to 0%
+                elif h1_change > -50:
+                    trend_sub = 'pullback'  # -50 to -20%
+                else:
+                    trend_sub = 'dumping'  # <-50%
+                
+                pattern_analysis['trend_sub'] = trend_sub  # New field for AI learning
+                
+                # 🔥 FIX Dec 12: Add granular lifecycle_stage sub-classification  
+                # Use peak_distance + h1_change to determine lifecycle position
+                if peak_dist < 5:
+                    lifecycle_sub = 'at_ath'  # At or near all-time high
+                elif peak_dist < 20:
+                    lifecycle_sub = 'near_ath'  # Within 20% of ATH
+                elif peak_dist < 40:
+                    lifecycle_sub = 'mid_decline'  # 20-40% from ATH
+                elif peak_dist < 60:
+                    lifecycle_sub = 'significant_decline'  # 40-60% from ATH
+                else:
+                    lifecycle_sub = 'deep_decline'  # >60% from ATH
+                
+                pattern_analysis['lifecycle_sub'] = lifecycle_sub  # New field for AI learning
+                
+                logger.info(f"📊 [REAL TECHNICALS] RSI={real_rsi:.1f} ({rsi_signal}, src={rsi_source}), "
+                           f"entry_position={entry_position}, fib={fib_retracement}")
+                logger.info(f"   📈 trend_sub={trend_sub}, lifecycle_sub={lifecycle_sub}")
+                logger.info(f"   📊 S/R: support_dist={dist_to_support:.1f}%, resistance_dist={dist_to_resistance:.1f}%")
                 
             except Exception as e:
                 logger.warning(f"⚠️ [TECHNICALS] Could not calculate real indicators: {e} - using defaults")
@@ -1318,6 +1470,24 @@ class SuperAIEngine:
                 dex_pair_count=int(to_native(token_data.get('dex_pair_count') or pattern_analysis.get('dex_pair_count'), 0)) if (token_data.get('dex_pair_count') or pattern_analysis.get('dex_pair_count')) is not None else None,
                 price_velocity_h1=velocity_h1_val,  # 🔥 FIX Dec 12: Use real velocity from pattern_analysis
                 price_velocity_h6=velocity_h6_val,  # 🔥 FIX Dec 12: Use real velocity from pattern_analysis
+                
+                # 🆕 Dec 12, 2025: NEW Market category columns for full 25-factor AI learning
+                entry_market_cap=to_native(token_data.get('market_cap')),
+                entry_liquidity=to_native(token_data.get('liquidity')),
+                entry_volume_5m=to_native(token_data.get('volume_5min') or token_data.get('volume_5m')),
+                
+                # 🆕 Dec 12, 2025: NEW Security category columns for full 25-factor AI learning
+                holder_concentration=to_native(token_data.get('holder_concentration') or token_data.get('top_holder_pct')),
+                lp_lock_pct=to_native(token_data.get('lp_lock_pct') or token_data.get('liquidity_locked_pct')),
+                wallet_cluster_risk=str(token_data.get('wallet_cluster_risk') or token_data.get('cluster_risk')) if (token_data.get('wallet_cluster_risk') or token_data.get('cluster_risk')) else None,
+                
+                # 🆕 Dec 12, 2025: NEW granular sub-classifications for better AI discrimination
+                trend_sub=str(pattern_analysis.get('trend_sub')) if pattern_analysis.get('trend_sub') else None,
+                lifecycle_sub=str(pattern_analysis.get('lifecycle_sub')) if pattern_analysis.get('lifecycle_sub') else None,
+                
+                # 🔥 FIX Dec 12: Also save fibonacci_retracement from pattern_analysis
+                fibonacci_retracement=to_native(pattern_analysis.get('fibonacci_retracement')),
+                at_fibonacci_level=bool(pattern_analysis.get('at_fibonacci_level', False)),
                 
                 # Outcome tracking (updated later by exit system)
                 final_roi=None,

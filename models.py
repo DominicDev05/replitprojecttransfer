@@ -733,6 +733,20 @@ class EntryChartPatterns(db.Model):
     price_velocity_h1 = db.Column(db.Float)  # % change per hour (last 1 hour)
     price_velocity_h6 = db.Column(db.Float)  # % change per hour (last 6 hours avg)
     
+    # 🆕 Dec 12, 2025: Missing Market category columns for AI learning
+    entry_market_cap = db.Column(db.Float)  # Market cap at entry signal
+    entry_liquidity = db.Column(db.Float)  # Liquidity at entry signal
+    entry_volume_5m = db.Column(db.Float)  # 5-minute volume at entry signal
+    
+    # 🆕 Dec 12, 2025: Missing Security category columns for AI learning  
+    holder_concentration = db.Column(db.Float)  # Top holder concentration % (0-100)
+    lp_lock_pct = db.Column(db.Float)  # LP lock percentage (0-100)
+    wallet_cluster_risk = db.Column(db.String(20))  # low, medium, high, critical
+    
+    # 🆕 Dec 12, 2025: Granular sub-classifications for better AI discrimination
+    trend_sub = db.Column(db.String(30))  # explosive, strong, moderate, early, consolidating, pullback, dumping
+    lifecycle_sub = db.Column(db.String(30))  # at_ath, near_ath, mid_decline, significant_decline, deep_decline
+    
     # Timestamp
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     
