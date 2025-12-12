@@ -37,6 +37,15 @@ The security gate features a 4-layer verification system:
 -   **RAYDIUM TOKENS**: Must have Pump.fun origin AND explicit LP lock proof. Blocks Raydium-native tokens entirely.
 All DEXes apply security checks for freeze authority revocation and honeypot detection.
 
+### Holder Concentration Gate (Dec 12, 2025 - RIPALON Fix)
+**CRITICAL**: Blocks tokens where too few wallets control too much supply, preventing insider dump rugs.
+- **LP Exclusion**: Top 2 holders (Pump.fun) or top 1 holder (Raydium) excluded as LP/bonding curve
+- **Thresholds (after LP exclusion)**:
+  - Top 1 REAL holder > 35% → BLOCK
+  - Top 3 REAL holders > 55% → BLOCK
+  - Top 5 REAL holders > 65% → BLOCK
+- **Log Keywords**: `HOLDER CONCENTRATION BLOCKED`, `CONCENTRATION PASSED`
+
 ### DEX-Aware Cluster Detection
 -   Pump.fun/PumpSwap: 45% cluster threshold.
 -   Raydium: 25% cluster threshold.
