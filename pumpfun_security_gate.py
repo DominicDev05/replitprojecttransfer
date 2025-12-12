@@ -450,6 +450,30 @@ class HolderConcentrationAnalyzer:
             '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P',   # PumpSwap authority
         }
         
+        # 🔥 FIX Dec 12, 2025: Known LP/Pool addresses to EXCLUDE from holder concentration
+        # These hold tokens for trading liquidity - they can't dump on you
+        self.known_lp_pool_addresses = {
+            # Pump.fun Bonding Curve / AMM
+            '39azUYFWPz3VHgKCf3VChUwbpURdCHRxjWVowf5jUJjg',  # Pump.fun program authority
+            'Ce6TQqeHC9p8KetsN6JsjHK7UTZk7nasjjnr7XxXp9F1',  # Pump.fun fee account
+            # PumpSwap LP
+            '6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P',   # PumpSwap authority
+            'PSwapMdSai8tjrEXcxFeQth87xC4rRsa4VA5mhGhXkP',   # PumpSwap program
+            # Raydium AMM
+            '5Q544fKrFoe6tsEbD7S8EmxGTJYAKtTVhAW5Q5pge4j1',  # Raydium AMM V4
+            '675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8',  # Raydium AMM
+            'CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK',  # Raydium CLMM
+            # Jupiter
+            'JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4',   # Jupiter v6
+        }
+        
+        # LP address prefixes/patterns (for dynamic LP detection)
+        self.lp_address_prefixes = [
+            'Pump',    # PumpSwap LP addresses often start with this
+            '5Q544',   # Raydium
+            '675kPX',  # Raydium AMM
+        ]
+        
     def clear_cache(self):
         """Clear all cached holder data - call after code changes to force fresh calculations"""
         cache_size = len(self.cache)
