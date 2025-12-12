@@ -474,6 +474,68 @@ class HolderConcentrationAnalyzer:
             '675kPX',  # Raydium AMM
         ]
         
+    def _is_lp_or_pool_address(self, address: str) -> bool:
+        """
+        Check if an address is a known LP/pool address that should be excluded from holder concentration.
+        
+        🔥 FIX Dec 12, 2025: LP addresses hold tokens for trading liquidity - they can't dump on you.
+        We need to exclude these from the holder concentration calculation.
+        
+        Args:
+            address: The wallet/account address to check
+            
+        Returns:
+            True if this is an LP/pool address that should be excluded
+        """
+        # Check exact match in known LP addresses
+        if address in self.known_lp_pool_addresses:
+            return True
+        
+        # Check prefix patterns (some LP addresses follow patterns)
+        for prefix in self.lp_address_prefixes:
+            if address.startswith(prefix):
+                return True
+        
+        return False
+    
+    def _filter_lp_addresses(self, accounts: List[Dict], total_supply: float) -> tuple:
+        """
+        Filter out LP/pool addresses from holder list and return filtered accounts.
+        
+        Args:
+            accounts: List of account dicts with 'address' and 'amount' keys
+            total_supply: Total token supply for percentage calculations
+            
+        Returns:
+            Tuple of (filtered_accounts, excluded_lp_info)
+        """
+        filtered_accounts = []
+        excluded_lp_pct = 0.0
+        excluded_lp_count = 0
+        excluded_lp_addresses = []
+        
+        for account in accounts:
+            address = account.get('address', '')
+            amount = float(account.get('amount', 0))
+            
+            if self._is_lp_or_pool_address(address):
+                # This is an LP - exclude from concentration calculation
+                pct = amount / total_supply if total_supply > 0 else 0
+                excluded_lp_pct += pct
+                excluded_lp_count += 1
+                excluded_lp_addresses.append(f"{address[:8]}...({pct:.1%})")
+            else:
+                # This is a real holder - include in calculation
+                filtered_accounts.append(account)
+        
+        excluded_info = {
+            'excluded_count': excluded_lp_count,
+            'excluded_pct': excluded_lp_pct,
+            'excluded_addresses': excluded_lp_addresses
+        }
+        
+        return filtered_accounts, excluded_info
+    
     def clear_cache(self):
         """Clear all cached holder data - call after code changes to force fresh calculations"""
         cache_size = len(self.cache)
