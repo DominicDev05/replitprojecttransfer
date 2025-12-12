@@ -1,0 +1,49 @@
+2025-12-12 13:06:56.32
+102fc49e
+User
+2025-12-12 12:06:56,320 - pumpfun_security_gate - INFO - ✅ Cluster Detection: D7sTr4WX PASSED (no dangerous clusters found)
+2025-12-12 13:16:22.05
+102fc49e
+User
+2025-12-12 12:16:22,052 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 8 holder funding sources (max 8)...
+2025-12-12 13:16:22.74
+102fc49e
+User
+2025-12-12 12:16:22,746 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 7 wallets from source DvGgMAdh... holding 80.8% (threshold=45%)
+2025-12-12 13:16:26.75
+102fc49e
+User
+2025-12-12 12:16:26,752 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 8 holder funding sources (max 8)...
+2025-12-12 13:20:05.92
+102fc49e
+User
+2025-12-12 12:20:05,923 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Fetching Helius data for D7sTr4WX...
+2025-12-12 13:20:06.08
+102fc49e
+User
+2025-12-12 12:20:06,081 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Running for D7sTr4WX (DEX=pumpswap, threshold=45%)
+
+2025-12-12 13:20:06.08
+102fc49e
+User
+2025-12-12 12:20:06,081 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Analyzing top holders for D7sTr4WX... (threshold=45%, pumpfun_origin=True)
+2025-12-12 13:20:07.69
+102fc49e
+User
+2025-12-12 12:20:07,691 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 8 holder funding sources (max 8)...
+2025-12-12 13:20:08.93
+102fc49e
+User
+2025-12-12 12:20:08,931 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 3 wallets from source 33pw2HJU... holding 15.8% (threshold=45%)
+2025-12-12 13:20:08.93
+102fc49e
+User
+2025-12-12 12:20:08,930 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 3 wallets from source Df2utmh6... holding 19.8% (threshold=45%)
+2025-12-12 13:20:08.93
+102fc49e
+User
+2025-12-12 12:20:08,931 - pumpfun_security_gate - INFO - ✅ Cluster Detection: D7sTr4WX PASSED (no dangerous clusters found)
+2025-12-12 13:20:16.25
+102fc49e
+User
+2025-12-12 12:20:16,254 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Fetching Helius data for SKjmX5XJ...

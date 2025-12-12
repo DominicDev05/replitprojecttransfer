@@ -1,0 +1,32 @@
+2025-12-10 19:12:39.76
+9a6b3111
+User
+2025-12-10 18:12:39,764 - social_verification - INFO - 🔍 TweetScout search strategies for Samuel the Baby Turtle: ['Samuel the Baby Turtle', 'SAMUEL', '$SAMUEL']
+2025-12-10 19:12:39.76
+9a6b3111
+User
+2025-12-10 18:12:39,764 - social_verification - INFO - 🐦 Analyzing social activity for Samuel the Baby Turtle (SAMUEL)
+2025-12-10 19:12:45.20
+9a6b3111
+User
+🪙 Samuel the Baby Turtle ($SAMUEL)
+2025-12-10 19:12:45.69
+9a6b3111
+User
+{"timestamp": "2025-12-10T18:12:45.694129", "event": "TELEGRAM_SEND", "token_address": "3c4Q8GuJ87KuEX1n5WWp89MCHwzQjZeehvnZTRQNpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Samuel the Baby Turtle ($SAMUEL)\n📐 3c4Q8GuJ87KuEX1n5WWp89MCHwzQjZeehvnZTRQNpump\n\n💎 Market Cap: $148K\n🕙 Created: 5 minutes ago\n📈 5min Vol: ", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 3112, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1765390365, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Samuel the Baby Turtle ($SAMUEL)\n📐 3c4Q8GuJ87KuEX1n5WWp89MCHwzQjZeehvnZTRQNpump\n\n💎 Market Cap: $148K\n🕙 Created: 5 minutes ago\n📈 5min Vol: $43K\n💧 Liquidity: $37K\n\n🧠 AI Analysis: Insufficient historical patterns (0 similar tokens) - bypassing confidence penalties to collect outcome data. AI confidence would be 40.0% but we need this data to improve future predictions. Security checks still apply.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 40%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 87, "length": 7, "type": "cashtag"}]}}}
+2025-12-10 19:12:47.78
+9a6b3111
+User
+2025-12-10 18:12:47,785 - token_monitoring_manager - INFO - 🆔 Started monitoring session 8984a8ef... for SAMUEL
+2025-12-10 19:12:47.78
+9a6b3111
+User
+2025-12-10 18:12:47,785 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for SAMUEL: [2.7, 4.5, 7.2]
+2025-12-10 19:12:48.06
+9a6b3111
+User
+2025-12-10 18:12:48,067 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for SAMUEL (3c4Q8GuJ...)
+2025-12-10 19:12:56.29
+9a6b3111
+User
+2025-12-10 18:12:56,291 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for SAMUEL

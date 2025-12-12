@@ -1,0 +1,89 @@
+2025-12-12 12:57:22.55
+102fc49e
+User
+2025-12-12 11:57:22,555 - pumpfun_security_gate - INFO - ✅ Helius: 7NAARyNR PASSED on-chain verification (authorities revoked)
+
+2025-12-12 13:20:05.75
+102fc49e
+User
+2025-12-12 12:20:05,751 - pumpfun_security_gate - INFO - 🔍 Helius: Checking on-chain authorities for D7sTr4WX...
+2025-12-12 13:20:05.92
+102fc49e
+User
+2025-12-12 12:20:05,922 - pumpfun_security_gate - INFO - ✅ Helius: D7sTr4WX PASSED on-chain verification (authorities revoked)
+2025-12-12 13:20:06.08
+102fc49e
+User
+2025-12-12 12:20:06,081 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=330152774550774.0
+2025-12-12 13:20:16.37
+102fc49e
+User
+2025-12-12 12:20:16,376 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=364074538084415.0
+2025-12-12 13:26:58.10
+102fc49e
+User
+2025-12-12 12:26:58,104 - pumpfun_security_gate - INFO - 🔍 Helius: Checking on-chain authorities for AhWnt5zm...
+2025-12-12 13:26:58.48
+102fc49e
+User
+2025-12-12 12:26:58,482 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=1999953314269682.0
+2025-12-12 13:33:51.35
+102fc49e
+User
+2025-12-12 12:33:51,354 - pumpfun_security_gate - INFO - 🔍 Helius: Checking on-chain authorities for CyxGdY2R...
+2025-12-12 13:33:51.56
+102fc49e
+User
+2025-12-12 12:33:51,564 - pumpfun_security_gate - INFO - ✅ Helius: CyxGdY2R PASSED on-chain verification (authorities revoked)
+2025-12-12 13:33:51.73
+102fc49e
+User
+2025-12-12 12:33:51,733 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=431323971781154.0
+2025-12-12 13:40:30.72
+102fc49e
+User
+2025-12-12 12:40:30,720 - pumpfun_security_gate - INFO - ✅ Helius: 8maoRaiR PASSED on-chain verification (authorities revoked)
+2025-12-12 13:40:30.89
+102fc49e
+User
+2025-12-12 12:40:30,891 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=370257207025456.0
+2025-12-12 13:46:51.24
+102fc49e
+User
+2025-12-12 12:46:51,247 - pumpfun_security_gate - INFO - 🔍 Helius: Checking on-chain authorities for 5q9bwAWb...
+2025-12-12 13:46:51.47
+102fc49e
+User
+2025-12-12 12:46:51,474 - pumpfun_security_gate - INFO - ✅ Helius: 5q9bwAWb PASSED on-chain verification (authorities revoked)
+2025-12-12 13:46:51.66
+102fc49e
+User
+2025-12-12 12:46:51,662 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=411758221941285.0
+2025-12-12 13:46:57.20
+102fc49e
+User
+2025-12-12 12:46:57,208 - pumpfun_security_gate - INFO - ✅ Helius: CyxGdY2R PASSED on-chain verification (authorities revoked)
+2025-12-12 13:53:11.16
+102fc49e
+User
+2025-12-12 12:53:11,162 - pumpfun_security_gate - INFO - 🔍 Helius: Checking on-chain authorities for 8maoRaiR...
+2025-12-12 13:53:11.37
+102fc49e
+User
+2025-12-12 12:53:11,378 - pumpfun_security_gate - INFO - ✅ Helius: 8maoRaiR PASSED on-chain verification (authorities revoked)
+2025-12-12 13:53:11.54
+102fc49e
+User
+2025-12-12 12:53:11,547 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=373979073954736.0
+2025-12-12 14:00:25.86
+102fc49e
+User
+2025-12-12 13:00:25,866 - pumpfun_security_gate - INFO - 🔍 Helius: Checking on-chain authorities for HymFBtPc...
+2025-12-12 14:00:26.05
+102fc49e
+User
+2025-12-12 13:00:26,050 - pumpfun_security_gate - INFO - ✅ Helius: HymFBtPc PASSED on-chain verification (authorities revoked)
+2025-12-12 14:00:26.20
+102fc49e
+User
+2025-12-12 13:00:26,207 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=422065823697509.0

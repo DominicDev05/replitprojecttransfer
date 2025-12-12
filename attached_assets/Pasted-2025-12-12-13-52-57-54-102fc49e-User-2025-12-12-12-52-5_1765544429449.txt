@@ -1,0 +1,76 @@
+2025-12-12 13:52:57.54
+102fc49e
+User
+2025-12-12 12:52:57,546 - chart_analyzer - INFO - 🔍 Starting chart analysis for 4GXLXjy34w7DUGJbeGGWNyytaiDNtk7W6XbyG2hGpump
+2025-12-12 13:52:58.00
+102fc49e
+User
+2025-12-12 12:52:58,008 - chart_analyzer - INFO - Retrieved price history for 4GXLXjy34w7DUGJbeGGWNyytaiDNtk7W6XbyG2hGpump: 4 data points
+2025-12-12 13:52:58.01
+102fc49e
+User
+2025-12-12 12:52:58,011 - chart_analyzer - INFO - 🔍 Starting chart analysis for 4GXLXjy34w7DUGJbeGGWNyytaiDNtk7W6XbyG2hGpump
+2025-12-12 13:52:58.48
+102fc49e
+User
+2025-12-12 12:52:58,481 - chart_analyzer - INFO - Retrieved price history for 4GXLXjy34w7DUGJbeGGWNyytaiDNtk7W6XbyG2hGpump: 4 data points
+2025-12-12 13:52:58.48
+102fc49e
+User
+2025-12-12 12:52:58,483 - chart_analyzer - INFO - Using cached price history for 4GXLXjy34w7DUGJbeGGWNyytaiDNtk7W6XbyG2hGpump
+2025-12-12 13:52:59.10
+102fc49e
+User
+2025-12-12 12:52:59,102 - technical_context_service - INFO - 📊 CACHE MISS for 4GXLXjy3 - reason: time_expired_67.9s
+2025-12-12 13:52:59.16
+102fc49e
+User
+2025-12-12 12:52:59,163 - technical_context_service - INFO - 📊 Technical scores for 4GXLXjy3: trend=0.35, structure=0.00, momentum=0.60 [FRESH]
+2025-12-12 13:53:21.59
+102fc49e
+User
+2025-12-12 12:53:21,597 - chart_analyzer - INFO - Retrieved price history for 4GXLXjy34w7DUGJbeGGWNyytaiDNtk7W6XbyG2hGpump: 4 data points
+2025-12-12 13:53:43.15
+102fc49e
+User
+2025-12-12 12:53:43,157 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 4GXLXjy3...
+2025-12-12 13:53:43.15
+102fc49e
+User
+2025-12-12 12:53:43,159 - chart_analyzer - INFO - 🔍 Starting chart analysis for 4GXLXjy34w7DUGJbeGGWNyytaiDNtk7W6XbyG2hGpump
+2025-12-12 13:53:43.66
+102fc49e
+User
+2025-12-12 12:53:43,661 - chart_analyzer - INFO - Retrieved price history for 4GXLXjy34w7DUGJbeGGWNyytaiDNtk7W6XbyG2hGpump: 4 data points
+2025-12-12 13:53:59.16
+102fc49e
+User
+2025-12-12 12:53:59,160 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 4GXLXjy3...
+2025-12-12 13:53:59.16
+102fc49e
+User
+2025-12-12 12:53:59,161 - chart_analyzer - INFO - 🔍 Starting chart analysis for 4GXLXjy34w7DUGJbeGGWNyytaiDNtk7W6XbyG2hGpump
+2025-12-12 13:53:59.63
+102fc49e
+User
+2025-12-12 12:53:59,634 - chart_analyzer - INFO - Retrieved price history for 4GXLXjy34w7DUGJbeGGWNyytaiDNtk7W6XbyG2hGpump: 4 data points
+2025-12-12 13:53:59.63
+102fc49e
+User
+2025-12-12 12:53:59,636 - chart_analyzer - INFO - 🔍 Starting chart analysis for 4GXLXjy34w7DUGJbeGGWNyytaiDNtk7W6XbyG2hGpump
+2025-12-12 13:54:00.09
+102fc49e
+User
+2025-12-12 12:54:00,098 - chart_analyzer - INFO - Retrieved price history for 4GXLXjy34w7DUGJbeGGWNyytaiDNtk7W6XbyG2hGpump: 4 data points
+2025-12-12 13:54:00.10
+102fc49e
+User
+2025-12-12 12:54:00,100 - chart_analyzer - INFO - Using cached price history for 4GXLXjy34w7DUGJbeGGWNyytaiDNtk7W6XbyG2hGpump
+2025-12-12 13:54:18.65
+102fc49e
+User
+2025-12-12 12:54:18,653 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 4GXLXjy3...
+2025-12-12 13:54:18.65
+102fc49e
+User
+2025-12-12 12:54:18,654 - chart_analyzer - INFO - 🔍 Starting chart analysis for 4GXLXjy34w7DUGJbeGGWNyytaiDNtk7W6XbyG2hGpump

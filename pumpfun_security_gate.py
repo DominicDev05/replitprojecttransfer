@@ -487,13 +487,20 @@ class HolderConcentrationAnalyzer:
         - Pump.fun/PumpSwap: 45% cluster threshold (graduation creates normal clusters)
         - Raydium: 25% cluster threshold (strict - no graduation protection)
         
+        🔥 FIX Dec 12, 2025: DISABLED CACHING for cluster detection
+        - Caching was returning stale PASS results without running live cluster analysis
+        - This caused mega-clusters to slip through on subsequent checks
+        
         Returns:
             SecurityCheckResponse with PASS/BLOCK/UNKNOWN
         """
-        # Check cache (only cache cluster-detected results)
-        cached = self._get_from_cache(token_address)
-        if cached:
-            return cached
+        # 🔥 FIX Dec 12: DISABLED CACHE - cluster detection must run fresh every time
+        # Previous caching was causing stale PASS results to be returned without
+        # running live cluster analysis, allowing mega-clusters to slip through
+        # cached = self._get_from_cache(token_address)
+        # if cached:
+        #     return cached
+        logger.info(f"🔍 Cluster Detection: Running FRESH analysis for {token_address[:8]}... (cache disabled)")
         
         # 🔥 DEX-AWARE: Extract DEX info for cluster threshold decision
         dex_id = None
@@ -933,6 +940,26 @@ class HolderConcentrationAnalyzer:
                     
                     # 🔥 DEX-AWARE: Use effective_threshold based on DEX origin
                     if cluster_pct >= effective_threshold:
+                        # 🔥 FIX Dec 12, 2025: EXTREME CONCENTRATION = ALWAYS BLOCK
+                        # If a single cluster controls ≥70% of supply, BLOCK regardless of sells
+                        # This catches the Bubblemaps mega-cluster case where one entity controls everything
+                        EXTREME_CONCENTRATION_THRESHOLD = 0.70  # 70% = instant block
+                        
+                        if cluster_pct >= EXTREME_CONCENTRATION_THRESHOLD:
+                            logger.error(f"🚨 EXTREME CLUSTER CONCENTRATION: {token_address[:8]} - {len(wallets)} wallets control {cluster_pct:.1%} (>= 70%)")
+                            logger.error(f"🚨 BLOCKING IMMEDIATELY - No sell check needed for extreme concentration")
+                            return SecurityCheckResponse(
+                                result=CheckResult.BLOCK,
+                                reason="extreme_cluster_concentration",
+                                details={
+                                    'cluster_size': len(wallets),
+                                    'cluster_percentage': cluster_pct,
+                                    'source_wallet': source,
+                                    'clustered_wallets': wallets,
+                                    'risk': f'EXTREME: Single cluster controls {cluster_pct:.1%} - instant rug risk'
+                                }
+                            )
+                        
                         # 🔥 SELL-AWARE CHECK (Dec 7, 2025 - Expert Optimization):
                         # Only BLOCK if at least one wallet in cluster has SOLD
                         # Distribution without sells = FLAG (penalty), not BLOCK
