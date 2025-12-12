@@ -1,0 +1,93 @@
+2025-12-12 22:47:09.95
+4e1a85a9
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump?timestamp=1765575900000",
+
+2025-12-12 22:47:10.46
+4e1a85a9
+User
+2025-12-12 21:47:10,466 - chart_analyzer - INFO - Retrieved price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump: 4 data points
+2025-12-12 22:47:10.46
+4e1a85a9
+User
+2025-12-12 21:47:10,469 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:47:10.95
+4e1a85a9
+User
+2025-12-12 21:47:10,955 - chart_analyzer - INFO - Retrieved price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump: 4 data points
+2025-12-12 22:47:10.95
+4e1a85a9
+User
+2025-12-12 21:47:10,957 - chart_analyzer - INFO - Using cached price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:48:15.48
+4e1a85a9
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump?timestamp=1765576200000",
+2025-12-12 22:48:15.48
+4e1a85a9
+User
+2025-12-12 21:48:15,488 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:48:15.95
+4e1a85a9
+User
+2025-12-12 21:48:15,954 - chart_analyzer - INFO - Retrieved price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump: 4 data points
+2025-12-12 22:48:15.95
+4e1a85a9
+User
+2025-12-12 21:48:15,956 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:48:16.41
+4e1a85a9
+User
+2025-12-12 21:48:16,419 - chart_analyzer - INFO - Retrieved price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump: 4 data points
+2025-12-12 22:48:16.42
+4e1a85a9
+User
+2025-12-12 21:48:16,420 - chart_analyzer - INFO - Using cached price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:49:22.49
+4e1a85a9
+User
+2025-12-12 21:49:22,492 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:49:22.49
+4e1a85a9
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump?timestamp=1765576200000",
+2025-12-12 22:49:22.96
+4e1a85a9
+User
+2025-12-12 21:49:22,969 - chart_analyzer - INFO - Retrieved price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump: 4 data points
+2025-12-12 22:49:22.97
+4e1a85a9
+User
+2025-12-12 21:49:22,971 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:49:23.43
+4e1a85a9
+User
+2025-12-12 21:49:23,439 - chart_analyzer - INFO - Retrieved price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump: 4 data points
+2025-12-12 22:49:23.44
+4e1a85a9
+User
+2025-12-12 21:49:23,441 - chart_analyzer - INFO - Using cached price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:49:26.83
+4e1a85a9
+User
+2025-12-12 21:49:26,837 - unified_sender - INFO - 💾 [DATABASE EXIT DATA] Address: 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump, Max ROI: 16.5%, Hours: 0.3h
+2025-12-12 22:49:28.26
+4e1a85a9
+User
+2025-12-12 21:49:28,266 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:49:28.26
+4e1a85a9
+User
+2025-12-12 21:49:28,266 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:49:28.45
+4e1a85a9
+User
+2025-12-12 21:49:28,452 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 1 exit(s) for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:49:28.64
+4e1a85a9
+User
+2025-12-12 21:49:28,643 - unified_sender - INFO - ✅ [TOKEN PERFORMANCE] Found EntryChartPatterns data for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 23:23:46.39
+4e1a85a9
+User
+2025-12-12 22:23:46,397 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump

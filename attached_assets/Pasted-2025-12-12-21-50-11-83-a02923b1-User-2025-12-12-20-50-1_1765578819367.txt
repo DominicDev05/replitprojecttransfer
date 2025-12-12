@@ -1,0 +1,85 @@
+2025-12-12 21:50:11.83
+a02923b1
+User
+2025-12-12 20:50:11,834 - market_validator - INFO - ✅ Market validation PASSED for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 21:50:11.83
+a02923b1
+User
+2025-12-12 20:50:11,835 - chart_analyzer - INFO - Using cached price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 21:50:11.83
+a02923b1
+User
+2025-12-12 20:50:11,835 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 21:50:12.48
+a02923b1
+User
+2025-12-12 20:50:12,487 - __main__ - WARNING - 📋 Details: {'is_pumpfun_origin': False, 'origin_details': {'token_address': '8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_PUMPFUN', 'check_source': 'DexScreener (has pumpfun pairs but API failed - cannot confirm)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'pumpfun']}, 'dex_id': 'pumpswap', 'rejection_reason': 'Token did not originate from Pump.fun bonding curve. Found: DexScreener (has pumpfun pairs but API failed - cannot confirm)'}
+2025-12-12 21:53:26.54
+a02923b1
+User
+2025-12-12 20:53:26,542 - chart_analyzer - INFO - Retrieved price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump: 4 data points
+2025-12-12 21:53:27.33
+a02923b1
+User
+2025-12-12 20:53:27,337 - __main__ - WARNING - 📋 Details: {'is_pumpfun_origin': False, 'origin_details': {'token_address': '8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_PUMPFUN', 'check_source': 'DexScreener (has pumpfun pairs but API failed - cannot confirm)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'pumpfun']}, 'dex_id': 'pumpswap', 'rejection_reason': 'Token did not originate from Pump.fun bonding curve. Found: DexScreener (has pumpfun pairs but API failed - cannot confirm)'}
+2025-12-12 21:53:27.33
+a02923b1
+User
+2025-12-12 20:53:27,337 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Rip Alon : Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': '8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_PUMPFUN', 'check_source': 'DexScreener (has pumpfun pairs but API failed - cannot confirm)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'pumpfun']}, dex_id=pumpswap)
+2025-12-12 21:59:46.70
+a02923b1
+User
+2025-12-12 20:59:46,700 - chart_analyzer - INFO - Retrieved price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump: 4 data points
+2025-12-12 21:59:47.42
+a02923b1
+User
+2025-12-12 20:59:47,423 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Rip Alon : Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': '8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_PUMPFUN', 'check_source': 'DexScreener (has pumpfun pairs but API failed - cannot confirm)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'pumpfun']}, dex_id=pumpswap)
+
+2025-12-12 21:59:47.42
+a02923b1
+User
+2025-12-12 20:59:47,424 - __main__ - WARNING - 📋 Details: {'is_pumpfun_origin': False, 'origin_details': {'token_address': '8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_PUMPFUN', 'check_source': 'DexScreener (has pumpfun pairs but API failed - cannot confirm)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'pumpfun']}, 'dex_id': 'pumpswap', 'rejection_reason': 'Token did not originate from Pump.fun bonding curve. Found: DexScreener (has pumpfun pairs but API failed - cannot confirm)'}
+2025-12-12 22:03:01.43
+a02923b1
+User
+2025-12-12 21:03:01,439 - dexscreener_data_verifier - INFO - Using cached DexScreener data for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:03:01.48
+a02923b1
+User
+2025-12-12 21:03:01,488 - market_validator - INFO - ✅ Market validation PASSED for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:03:01.48
+a02923b1
+User
+2025-12-12 21:03:01,489 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:03:01.48
+a02923b1
+User
+2025-12-12 21:03:01,489 - chart_analyzer - INFO - Using cached price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:32:36.08
+4e1a85a9
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump?timestamp=1765575000000",
+2025-12-12 22:32:36.60
+4e1a85a9
+User
+2025-12-12 21:32:36,605 - chart_analyzer - INFO - Retrieved price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump: 4 data points
+2025-12-12 22:32:52.03
+4e1a85a9
+User
+2025-12-12 21:32:52,036 - chart_analyzer - INFO - Using cached price history for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:32:52.03
+4e1a85a9
+User
+2025-12-12 21:32:52,036 - chart_analyzer - INFO - 🔍 Starting chart analysis for 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:33:01.83
+4e1a85a9
+User
+2025-12-12 21:33:01,839 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump decision=LEARNING_SIGNAL
+2025-12-12 22:33:01.84
+4e1a85a9
+User
+📐 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump
+2025-12-12 22:33:02.27
+4e1a85a9
+User
+{"timestamp": "2025-12-12T21:33:02.271284", "event": "TELEGRAM_SEND", "token_address": "8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Rip Alon ($RIPALON )\n📐 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump\n\n💎 Market Cap: $120K\n🕙 Created: 1 hour ago\n📈 5min Vol: $9K\n💧 Liquidit", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 3401, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1765575182, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Rip Alon ($RIPALON )\n📐 8ga4765u8jnokuR5SFhuB5vwYavjezbEFX51czUPpump\n\n💎 Market Cap: $120K\n🕙 Created: 1 hour ago\n📈 5min Vol: $9K\n💧 Liquidity: $34K\n\n🧠 AI Analysis: AI confidence 60.0% and conviction 4/15 meet thresholds, but winner-biased pattern gate not met: Moderate pattern (36 winners, 41% weighted WR). Collecting outcome data.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 60%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 74, "length": 8, "type": "cashtag"}]}}}

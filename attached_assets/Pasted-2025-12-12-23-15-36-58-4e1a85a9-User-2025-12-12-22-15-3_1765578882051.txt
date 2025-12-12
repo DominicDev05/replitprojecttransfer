@@ -1,0 +1,93 @@
+2025-12-12 23:15:36.58
+4e1a85a9
+User
+2025-12-12 22:15:36,588 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Running FRESH analysis for CyxGdY2R... (cache disabled)
+
+2025-12-12 23:15:36.75
+4e1a85a9
+User
+2025-12-12 22:15:36,752 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Running for CyxGdY2R (DEX=pumpswap, threshold=45%)
+2025-12-12 23:15:36.75
+4e1a85a9
+User
+2025-12-12 22:15:36,752 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Analyzing top holders for CyxGdY2R... (threshold=45%, pumpfun_origin=True)
+2025-12-12 23:15:39.20
+4e1a85a9
+User
+2025-12-12 22:15:39,207 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 8 holder funding sources (max 8)...
+2025-12-12 23:15:40.26
+4e1a85a9
+User
+2025-12-12 22:15:40,265 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 3 wallets from source FgkW692f... holding 14.3% (threshold=45%)
+2025-12-12 23:15:40.26
+4e1a85a9
+User
+2025-12-12 22:15:40,265 - pumpfun_security_gate - INFO - ✅ Cluster Detection: CyxGdY2R PASSED (no dangerous clusters found)
+2025-12-12 23:18:47.05
+4e1a85a9
+User
+2025-12-12 22:18:47,050 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 8 holder funding sources (max 8)...
+2025-12-12 23:18:48.08
+4e1a85a9
+User
+2025-12-12 22:18:48,081 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 3 wallets from source 33pw2HJU... holding 12.7% (threshold=45%)
+2025-12-12 23:18:48.08
+4e1a85a9
+User
+2025-12-12 22:18:48,081 - pumpfun_security_gate - INFO - ✅ Cluster Detection: D7sTr4WX PASSED (no dangerous clusters found)
+2025-12-12 23:18:50.49
+4e1a85a9
+User
+2025-12-12 22:18:50,492 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Running FRESH analysis for CyxGdY2R... (cache disabled)
+2025-12-12 23:18:53.09
+4e1a85a9
+User
+2025-12-12 22:18:53,099 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 8 holder funding sources (max 8)...
+2025-12-12 23:18:54.02
+4e1a85a9
+User
+2025-12-12 22:18:54,022 - pumpfun_security_gate - INFO - ✅ Cluster Detection: CyxGdY2R PASSED (no dangerous clusters found)
+2025-12-12 23:22:16.77
+4e1a85a9
+User
+2025-12-12 22:22:16,775 - pumpfun_security_gate - INFO - ✅ Cluster Detection: CyxGdY2R PASSED (no dangerous clusters found)
+2025-12-12 23:22:16.77
+4e1a85a9
+User
+2025-12-12 22:22:16,774 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 3 wallets from source FgkW692f... holding 14.5% (threshold=45%)
+2025-12-12 23:22:32.58
+4e1a85a9
+User
+2025-12-12 22:22:32,589 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 8 holder funding sources (max 8)...
+2025-12-12 23:22:34.08
+4e1a85a9
+User
+2025-12-12 22:22:34,084 - pumpfun_security_gate - INFO - ✅ Cluster Detection: D3C3djZ9 PASSED (no dangerous clusters found)
+2025-12-12 23:25:41.93
+4e1a85a9
+User
+2025-12-12 22:25:41,931 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 4 wallets from source 33pw2HJU... holding 18.6% (threshold=45%)
+2025-12-12 23:25:41.93
+4e1a85a9
+User
+2025-12-12 22:25:41,931 - pumpfun_security_gate - INFO - ✅ Cluster Detection: D7sTr4WX PASSED (no dangerous clusters found)
+2025-12-12 23:25:47.41
+4e1a85a9
+User
+2025-12-12 22:25:47,417 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 8 holder funding sources (max 8)...
+2025-12-12 23:25:48.44
+4e1a85a9
+User
+2025-12-12 22:25:48,445 - pumpfun_security_gate - INFO - ✅ Cluster Detection: CyxGdY2R PASSED (no dangerous clusters found)
+2025-12-12 23:25:52.37
+4e1a85a9
+User
+2025-12-12 22:25:52,377 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 8 holder funding sources (max 8)...
+2025-12-12 23:25:53.02
+4e1a85a9
+User
+2025-12-12 22:25:53,024 - pumpfun_security_gate - INFO - ✅ Cluster Detection: D3C3djZ9 PASSED (no dangerous clusters found)
+2025-12-12 23:29:03.62
+4e1a85a9
+User
+2025-12-12 22:29:03,621 - pumpfun_security_gate - INFO - ✅ Cluster Detection: D3C3djZ9 PASSED (no dangerous clusters found)
