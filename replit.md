@@ -64,6 +64,14 @@ Signals are generated using a V2 Conviction Scoring system (SNIPER ≥9 points, 
 3.  **Pattern Gate**: ≥5 similar historical matches AND ≥60% win rate.
 AI confidence tiers are BUY, LEARNING, and Rejected. An Intelligent AI Exit System employs a 5-stage profit-taking pipeline with a Smart Exit AI and Chart-Aware HOLD Boosts, Near-Entry Protection, dynamic scoring, adaptive check intervals, and multi-timeframe analysis.
 
+**Support-Aware Exit Logic (Dec 12, 2025 - PEPELVIN Fix)**
+- Exit decisions now respect support/resistance levels before triggering
+- **ABOVE SUPPORT**: Don't exit on -25% ATH dump if price is still above support → Wait for support test
+- **AT SUPPORT**: High alert, small exit penalty, watching for break
+- **SUPPORT BROKEN**: Add exit penalty, exit recommended
+- This prevents premature exits before support tests and allows bounce opportunities
+- Log keywords: `ABOVE SUPPORT`, `AT SUPPORT`, `SUPPORT BROKEN`
+
 ### Chart Analysis and AI Learning
 The ChartAnalyzer calculates explicit support/resistance and Fibonacci levels. Structured chart analysis columns (`lifecycle_stage`, `trend_direction`, `trend_score`, `ai_confidence`, `conviction_score`, `peak_distance_pct`, `h1_change`, `entry_confidence`) are added to database tables (`discovered_tokens`, `signal_history`, `entry_chart_patterns`, `token_performance`) for AI learning. Detailed `similarity_breakdown` (per-category scores) and `conviction_breakdown` are stored.
 

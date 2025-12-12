@@ -2162,10 +2162,29 @@ class AIExitDecisionEngine:
         high_liquidity = (liquidity_ratio >= 0.20) and (liquidity_drop_pct < 30)
         high_volume = volume_profile in ['explosive', 'high', 'moderate']  # Volume >0.5x MC
         
+        # 🔥 FIX Dec 12, 2025 (PEPELVIN): Support-aware exit logic
+        # Don't exit at -25% ATH if price is ABOVE support - wait for support test!
+        # Only add exit penalty AFTER support breaks
+        support_level = context.get('support_level', 0)
+        current_price = context.get('current_price', 0)
+        support_proximity = context.get('support_proximity', 'unknown')
+        support_strength = context.get('support_strength', 'unknown')
+        
+        # Determine if price is still above support (potential bounce zone)
+        price_above_support = False
+        if support_level > 0 and current_price > 0:
+            price_above_support = current_price > support_level
+            distance_above_support = ((current_price - support_level) / support_level) * 100 if support_level > 0 else 0
+        else:
+            distance_above_support = 0
+        
+        # Detect support break: price below support level
+        support_broken = support_level > 0 and current_price > 0 and current_price < support_level
+        
         if is_dumping_from_ath:
             # Rapid dump from ATH - STRONG full exit signal ONLY on severe dumps
             if dump_from_ath_pct > 60:
-                # RUG PULL territory (>60% dump)
+                # RUG PULL territory (>60% dump) - EXIT IMMEDIATELY regardless of support
                 score += 0.6
                 logger.error(f"🚨 RUG PULL DETECTED: {dump_from_ath_pct:.1f}% dump from ATH!")
             elif dump_from_ath_pct > 40:
@@ -2174,8 +2193,20 @@ class AIExitDecisionEngine:
                     # High activity = this is normal volatility, not a dump!
                     logger.info(f"🚀 NORMAL PUMP VOLATILITY (FULL EXIT): {dump_from_ath_pct:.1f}% pullback with excellent fundamentals")
                     # NO score penalty - high activity regime protects against panic
+                elif support_broken:
+                    # 🔥 Support BROKEN + severe dump = genuine exit signal
+                    score += 0.5
+                    logger.error(f"🚨 SEVERE ATH DUMP + SUPPORT BROKEN: {dump_from_ath_pct:.1f}% dump, support ${support_level:.8f} broken - FULL EXIT RECOMMENDED")
+                elif price_above_support:
+                    # 🔥 FIX Dec 12: Price still ABOVE support - HOLD and wait for support test
+                    # NO penalty - user feedback: "Don't sell BEFORE hitting support"
+                    logger.info(f"✅ ABOVE SUPPORT (SEVERE): {dump_from_ath_pct:.1f}% dump from ATH, but price ${current_price:.8f} still above support ${support_level:.8f} ({distance_above_support:.1f}% buffer) - HOLDING for support test")
+                elif support_proximity == 'at_support':
+                    # At support - high alert, small penalty
+                    score += 0.15
+                    logger.warning(f"⚠️ AT SUPPORT (SEVERE): {dump_from_ath_pct:.1f}% dump, price at support ${support_level:.8f} - watching for break")
                 else:
-                    # Low liquidity/volume + >40% dump = genuine severe dump
+                    # Low liquidity/volume + >40% dump = genuine severe dump (no support data)
                     score += 0.5
                     logger.error(f"🚨 SEVERE ATH DUMP: {dump_from_ath_pct:.1f}% dump in {time_since_ath:.1f} minutes - FULL EXIT RECOMMENDED (low liquidity/volume)")
             elif dump_from_ath_pct > 25:
@@ -2184,8 +2215,21 @@ class AIExitDecisionEngine:
                     # High activity = pullback is normal memecoin behavior
                     logger.info(f"🚀 HEALTHY VOLATILITY (FULL EXIT): {dump_from_ath_pct:.1f}% dip with excellent fundamentals - holding position")
                     # NO score penalty - high activity overrides dump detection
+                elif support_broken:
+                    # 🔥 FIX Dec 12: Support BROKEN - now we exit!
+                    score += 0.35  # Stronger penalty when support breaks
+                    logger.warning(f"⚠️ SUPPORT BROKEN: {dump_from_ath_pct:.1f}% dump from ATH, price ${current_price:.8f} below support ${support_level:.8f} - EXIT RECOMMENDED")
+                elif price_above_support:
+                    # 🔥 FIX Dec 12: Price still ABOVE support - HOLD and let it test!
+                    # User feedback: "Don't sell BEFORE hitting support - only AFTER breaking it"
+                    logger.info(f"✅ ABOVE SUPPORT: {dump_from_ath_pct:.1f}% dump from ATH, but price ${current_price:.8f} still above support ${support_level:.8f} ({distance_above_support:.1f}% buffer) - HOLDING for support test")
+                    # NO exit penalty - let price test support first
+                elif support_proximity == 'at_support':
+                    # At support - high alert, watching for break
+                    score += 0.1  # Small penalty, prepare for potential exit
+                    logger.warning(f"⚠️ AT SUPPORT: {dump_from_ath_pct:.1f}% dump, price at support ${support_level:.8f} - watching for break")
                 elif timeframes_bearish >= 2:
-                    # Low activity + multiple bearish timeframes = caution
+                    # Low activity + multiple bearish timeframes = caution (fallback when no support data)
                     score += 0.25
                     logger.warning(f"⚠️ MODERATE ATH DUMP: {dump_from_ath_pct:.1f}% dump + {timeframes_bearish} bearish timeframes - caution warranted")
                 else:
