@@ -1,0 +1,57 @@
+2025-12-12 01:26:41.46
+ecbf3f98
+User
+2025-12-12 00:26:41,463 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility']
+
+2025-12-12 01:26:41.64
+ecbf3f98
+User
+2025-12-12 00:26:41,642 - super_ai - INFO - 📊 REAL TECHNICALS: RSI=50.0, entry_position=at_support
+2025-12-12 04:43:12.58
+ecbf3f98
+User
+2025-12-12 03:43:12,582 - super_ai - INFO - 📊 [REAL TECHNICALS] RSI=50.0 (neutral), entry_position=at_support, support_dist=0.0%, resistance_dist=196.7%
+2025-12-12 04:43:19.06
+ecbf3f98
+User
+2025-12-12 03:43:19,069 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility']
+2025-12-12 07:24:47.20
+ecbf3f98
+User
+2025-12-12 06:24:47,207 - super_ai - INFO - 📊 [REAL TECHNICALS] RSI=50.0 (neutral), entry_position=at_support, support_dist=4.2%, resistance_dist=24.1%
+2025-12-12 07:24:47.48
+ecbf3f98
+User
+2025-12-12 06:24:47,482 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility']
+2025-12-12 07:24:47.68
+ecbf3f98
+User
+2025-12-12 06:24:47,687 - super_ai - INFO - 📊 REAL TECHNICALS: RSI=50.0, entry_position=at_support
+2025-12-12 08:33:19.32
+ecbf3f98
+User
+2025-12-12 07:33:19,323 - super_ai - INFO - 📊 [REAL TECHNICALS] RSI=50.0 (neutral), entry_position=at_support, support_dist=0.0%, resistance_dist=3.0%
+2025-12-12 11:30:02.50
+ecbf3f98
+User
+2025-12-12 10:30:02,504 - super_ai - INFO - 📊 [REAL TECHNICALS] RSI=50.0 (neutral), entry_position=at_support, support_dist=0.0%, resistance_dist=242.4%
+2025-12-12 11:30:02.72
+ecbf3f98
+User
+2025-12-12 10:30:02,724 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility']
+2025-12-12 11:30:02.89
+ecbf3f98
+User
+2025-12-12 10:30:02,899 - super_ai - INFO - 📊 REAL TECHNICALS: RSI=50.0, entry_position=at_support
+2025-12-12 11:30:27.22
+ecbf3f98
+User
+2025-12-12 10:30:27,222 - super_ai - INFO - 📊 [REAL TECHNICALS] RSI=50.0 (neutral), entry_position=at_support, support_dist=0.0%, resistance_dist=201.8%
+2025-12-12 11:30:27.41
+ecbf3f98
+User
+2025-12-12 10:30:27,409 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility']
+2025-12-12 11:30:27.53
+ecbf3f98
+User
+2025-12-12 10:30:27,533 - super_ai - INFO - 📊 REAL TECHNICALS: RSI=50.0, entry_position=at_support
