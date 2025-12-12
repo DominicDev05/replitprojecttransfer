@@ -1485,10 +1485,6 @@ class SuperAIEngine:
                 trend_sub=str(pattern_analysis.get('trend_sub')) if pattern_analysis.get('trend_sub') else None,
                 lifecycle_sub=str(pattern_analysis.get('lifecycle_sub')) if pattern_analysis.get('lifecycle_sub') else None,
                 
-                # 🔥 FIX Dec 12: Also save fibonacci_retracement from pattern_analysis
-                fibonacci_retracement=to_native(pattern_analysis.get('fibonacci_retracement')),
-                at_fibonacci_level=bool(pattern_analysis.get('at_fibonacci_level', False)),
-                
                 # Outcome tracking (updated later by exit system)
                 final_roi=None,
                 max_roi=None,
