@@ -72,6 +72,16 @@ AI confidence tiers are BUY, LEARNING, and Rejected. An Intelligent AI Exit Syst
 - This prevents premature exits before support tests and allows bounce opportunities
 - Log keywords: `ABOVE SUPPORT`, `AT SUPPORT`, `SUPPORT BROKEN`
 
+**20-Minute Age + Velocity Gate (Dec 13, 2025 - Pump Top Fix)**
+- Problem: Bot was buying at the TOP of pump and dumps (LIGHTSOFF, Headache, Barbie67)
+- Solution: Two-layer protection against pump tops:
+  - **Minimum Age Filter**: Tokens must be ≥20 minutes old before entry (was 5 minutes)
+  - **Velocity Gate**: Block BUY when h1_change > +250% AND age < 25 minutes
+- Velocity gate also blocks BUY when age is UNKNOWN and h1_change > 250% (safety precaution)
+- LEARNING signals get warnings but continue for data collection
+- **Files**: `solana_tracker_filtered_discovery.py` (min_age_minutes=20), `start_bot.py` (velocity gate)
+- **Log Keywords**: `VELOCITY GATE BLOCKED`, `VELOCITY_GATE_BUY_BLOCKED`, `VELOCITY_GATE_AGE_UNKNOWN`
+
 ### Chart Analysis and AI Learning
 The ChartAnalyzer calculates explicit support/resistance and Fibonacci levels. Structured chart analysis columns (`lifecycle_stage`, `trend_direction`, `trend_score`, `ai_confidence`, `conviction_score`, `peak_distance_pct`, `h1_change`, `entry_confidence`) are added to database tables (`discovered_tokens`, `signal_history`, `entry_chart_patterns`, `token_performance`) for AI learning. Detailed `similarity_breakdown` (per-category scores) and `conviction_breakdown` are stored.
 
