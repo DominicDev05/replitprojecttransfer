@@ -3,8 +3,11 @@
   "volume_mc_ratio_max": 35.0,
   "chart_score_min": -4,
   "conviction_threshold": 6,
-  "age_min_hours": 1.5,
+  "age_min_hours": 0.33,
+  "age_min_minutes": 20,
   "age_max_hours": 24,
   "social_score_min": 65,
-  "risk_level_max": 3
+  "risk_level_max": 3,
+  "velocity_block_threshold_pct": 250,
+  "velocity_block_max_age_min": 25
 }

@@ -61,7 +61,7 @@ class SolanaTrackerFilteredDiscovery:
             "max_market_cap": 400000,   # USER: Keep 400k upper limit
             "min_liquidity": 5000,      # USER: Lowered to 5k minimum (most legit launches start here)
             "min_volume_5m": 3000,      # USER: Keep 3K volume requirement
-            "min_age_minutes": 5,       # USER: Minimum 5 minutes age
+            "min_age_minutes": 20,      # USER: Minimum 20 minutes age (avoid buying at pump tops)
             "max_age_hours": 24,        # USER: Extended to 24 hours maximum
         }
         
@@ -460,7 +460,7 @@ class SolanaTrackerFilteredDiscovery:
         """
         filtered_tokens = []
         current_time = int(time.time())
-        min_age_seconds = 300  # USER: Set to 5 minutes (300 seconds) minimum
+        min_age_seconds = 1200  # USER: Set to 20 minutes (1200 seconds) minimum - avoid pump tops
         max_age_seconds = self.filters["max_age_hours"] * 3600  # Use dynamic setting
         
         for token in tokens:

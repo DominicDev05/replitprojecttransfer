@@ -1048,6 +1048,44 @@ async def main():
                                     except Exception as exh_error:
                                         logger.error(f"Exhaustion check error for {token_name}: {exh_error}")
                                         # On error, proceed with original decision
+                                    
+                                    # 🔥 Dec 13, 2025 - VELOCITY GATE: Block entries during extreme pump spikes
+                                    # Problem: Bot was buying at the TOP of pump and dumps (LIGHTSOFF, Headache, Barbie67)
+                                    # Solution: Block when h1_change > +250% AND token is younger than 25 minutes
+                                    try:
+                                        h1_change = token_data.get('h1_change') or chart_analysis.get('h1_change') or chart_analysis.get('price_change_1h') or chart_analysis.get('change_h1') or 0
+                                        age_hours = token_data.get('age_hours', 24)
+                                        age_minutes = age_hours * 60
+                                        
+                                        # VELOCITY GATE THRESHOLDS (configurable from JSON)
+                                        velocity_threshold = 250  # Block if > +250% in 1 hour
+                                        velocity_age_limit = 25   # Only apply to tokens < 25 minutes old
+                                        
+                                        if h1_change > velocity_threshold and age_minutes < velocity_age_limit:
+                                            logger.warning(f"🚀⛔ VELOCITY GATE BLOCKED: {token_name}")
+                                            logger.warning(f"   h1_change: +{h1_change:.1f}% > {velocity_threshold}% threshold")
+                                            logger.warning(f"   Age: {age_minutes:.1f}min < {velocity_age_limit}min limit")
+                                            logger.warning(f"   This is likely a pump top - waiting for consolidation")
+                                            
+                                            if decision == "BUY":
+                                                # Downgrade BUY to LEARNING
+                                                decision = "LEARNING"
+                                                signal_type = "LEARNING"
+                                                ai_reasoning = f"[VELOCITY GATE] +{h1_change:.1f}%/1h at {age_minutes:.1f}min old - pump top risk | Original: {ai_reasoning}"
+                                                logger.warning(f"   BUY → Downgraded to LEARNING (velocity gate)")
+                                            else:
+                                                # LEARNING signal at velocity spike - warn but track
+                                                logger.warning(f"   LEARNING maintained at velocity spike - tracking with caution")
+                                                ai_reasoning = f"[VELOCITY WARNING] +{h1_change:.1f}%/1h at {age_minutes:.1f}min | {ai_reasoning}"
+                                            
+                                            rejection_tracker.log_rejection(token_data, "VELOCITY_GATE",
+                                                f"Pump top: +{h1_change:.1f}%/1h at {age_minutes:.1f}min old")
+                                        elif h1_change > 100:
+                                            # Log high velocity tokens that passed (for monitoring)
+                                            logger.info(f"⚡ High velocity passed: {token_name} +{h1_change:.1f}%/1h at {age_minutes:.1f}min (threshold: {velocity_threshold}% at <{velocity_age_limit}min)")
+                                    except Exception as vel_error:
+                                        logger.error(f"Velocity gate error for {token_name}: {vel_error}")
+                                        # On error, proceed with original decision
                                 
                                 elif signal_type_decision not in ["REJECT", "BUY", "LEARNING"]:
                                     logger.error(f"Unknown signal type: {signal_type_decision}")
