@@ -1048,44 +1048,6 @@ async def main():
                                     except Exception as exh_error:
                                         logger.error(f"Exhaustion check error for {token_name}: {exh_error}")
                                         # On error, proceed with original decision
-                                    
-                                    # 🔥 Dec 13, 2025 - VELOCITY GATE: Block entries during extreme pump spikes
-                                    # Problem: Bot was buying at the TOP of pump and dumps (LIGHTSOFF, Headache, Barbie67)
-                                    # Solution: Block when h1_change > +250% AND token is younger than 25 minutes
-                                    try:
-                                        h1_change = token_data.get('h1_change') or chart_analysis.get('h1_change') or chart_analysis.get('price_change_1h') or chart_analysis.get('change_h1') or 0
-                                        age_hours = token_data.get('age_hours', 24)
-                                        age_minutes = age_hours * 60
-                                        
-                                        # VELOCITY GATE THRESHOLDS (configurable from JSON)
-                                        velocity_threshold = 250  # Block if > +250% in 1 hour
-                                        velocity_age_limit = 25   # Only apply to tokens < 25 minutes old
-                                        
-                                        if h1_change > velocity_threshold and age_minutes < velocity_age_limit:
-                                            logger.warning(f"🚀⛔ VELOCITY GATE BLOCKED: {token_name}")
-                                            logger.warning(f"   h1_change: +{h1_change:.1f}% > {velocity_threshold}% threshold")
-                                            logger.warning(f"   Age: {age_minutes:.1f}min < {velocity_age_limit}min limit")
-                                            logger.warning(f"   This is likely a pump top - waiting for consolidation")
-                                            
-                                            if decision == "BUY":
-                                                # Downgrade BUY to LEARNING
-                                                decision = "LEARNING"
-                                                signal_type = "LEARNING"
-                                                ai_reasoning = f"[VELOCITY GATE] +{h1_change:.1f}%/1h at {age_minutes:.1f}min old - pump top risk | Original: {ai_reasoning}"
-                                                logger.warning(f"   BUY → Downgraded to LEARNING (velocity gate)")
-                                            else:
-                                                # LEARNING signal at velocity spike - warn but track
-                                                logger.warning(f"   LEARNING maintained at velocity spike - tracking with caution")
-                                                ai_reasoning = f"[VELOCITY WARNING] +{h1_change:.1f}%/1h at {age_minutes:.1f}min | {ai_reasoning}"
-                                            
-                                            rejection_tracker.log_rejection(token_data, "VELOCITY_GATE",
-                                                f"Pump top: +{h1_change:.1f}%/1h at {age_minutes:.1f}min old")
-                                        elif h1_change > 100:
-                                            # Log high velocity tokens that passed (for monitoring)
-                                            logger.info(f"⚡ High velocity passed: {token_name} +{h1_change:.1f}%/1h at {age_minutes:.1f}min (threshold: {velocity_threshold}% at <{velocity_age_limit}min)")
-                                    except Exception as vel_error:
-                                        logger.error(f"Velocity gate error for {token_name}: {vel_error}")
-                                        # On error, proceed with original decision
                                 
                                 elif signal_type_decision not in ["REJECT", "BUY", "LEARNING"]:
                                     logger.error(f"Unknown signal type: {signal_type_decision}")
@@ -1136,6 +1098,75 @@ async def main():
                                     logger.info(f"📊 Added chart_analysis fields to token_data: lifecycle={chart_analysis.get('lifecycle_stage')}, trend={chart_analysis.get('trend_direction')}")
                                 else:
                                     logger.warning(f"⚠️ Chart analysis not available for {token_name} - AI learning fields from chart will be NULL")
+
+                                # 🔥 Dec 13, 2025 - VELOCITY GATE: Block BUY signals during extreme pump spikes
+                                # Problem: Bot was buying at the TOP of pump and dumps (LIGHTSOFF, Headache, Barbie67)
+                                # Solution: Block BUY when h1_change > +250% AND token is younger than 25 minutes
+                                # This gate runs AFTER h1_change is populated from chart_analysis
+                                try:
+                                    h1_change = token_data.get('h1_change') or 0
+                                    
+                                    # Calculate age from multiple sources for reliability
+                                    # Priority: createdAt timestamp > age_hours > UNKNOWN (triggers safety block)
+                                    age_minutes = None  # Start as unknown
+                                    age_source = "unknown"
+                                    
+                                    # Try to get age from createdAt timestamp (most reliable)
+                                    created_at = token_data.get('createdAt') or token_data.get('created_at') or token_data.get('pairCreatedAt')
+                                    if created_at:
+                                        # Convert to seconds if in milliseconds
+                                        if created_at > 1e12:
+                                            created_at = created_at / 1000
+                                        age_minutes = (time.time() - created_at) / 60
+                                        age_source = "createdAt"
+                                    else:
+                                        # Fallback to age_hours if createdAt not available
+                                        age_hours = token_data.get('age_hours') or token_data.get('project_age_hours')
+                                        if age_hours is not None and age_hours > 0:
+                                            age_minutes = age_hours * 60
+                                            age_source = "age_hours"
+                                    
+                                    # VELOCITY GATE THRESHOLDS
+                                    velocity_threshold = 250  # Block if > +250% in 1 hour
+                                    velocity_age_limit = 25   # Only apply to tokens < 25 minutes old
+                                    
+                                    # SAFETY: If age is unknown AND velocity is high, block BUY as precaution
+                                    if age_minutes is None and h1_change > velocity_threshold:
+                                        if decision == "BUY":
+                                            logger.warning(f"🚀⛔ VELOCITY GATE BLOCKED (AGE UNKNOWN): {token_name}")
+                                            logger.warning(f"   h1_change: +{h1_change:.1f}% > {velocity_threshold}% threshold")
+                                            logger.warning(f"   Age: UNKNOWN - cannot verify safety, blocking BUY as precaution")
+                                            rejection_tracker.log_rejection(token_data, "VELOCITY_GATE_AGE_UNKNOWN",
+                                                f"BUY blocked: +{h1_change:.1f}%/1h, age unknown - cannot verify pump safety")
+                                            continue  # Skip this token - can't verify it's safe
+                                        else:
+                                            logger.warning(f"⚠️ VELOCITY WARNING (AGE UNKNOWN): {token_name} +{h1_change:.1f}%/1h - LEARNING continues with caution")
+                                            token_data['velocity_gate_warning'] = True
+                                    
+                                    # Normal velocity gate when age is known
+                                    if age_minutes is not None and h1_change > velocity_threshold and age_minutes < velocity_age_limit:
+                                        logger.warning(f"🚀⛔ VELOCITY GATE BLOCKED: {token_name}")
+                                        logger.warning(f"   h1_change: +{h1_change:.1f}% > {velocity_threshold}% threshold")
+                                        logger.warning(f"   Age: {age_minutes:.1f}min < {velocity_age_limit}min limit")
+                                        logger.warning(f"   This is likely a pump top - waiting for consolidation")
+                                        
+                                        if decision == "BUY":
+                                            # Block BUY signal entirely - don't even track as LEARNING during pump
+                                            logger.warning(f"   🛑 BUY SIGNAL BLOCKED - not sending (pump top risk)")
+                                            rejection_tracker.log_rejection(token_data, "VELOCITY_GATE_BUY_BLOCKED",
+                                                f"BUY blocked: +{h1_change:.1f}%/1h at {age_minutes:.1f}min old - pump top")
+                                            continue  # Skip this token entirely - don't send BUY during pump
+                                        else:
+                                            # LEARNING signal - warn but continue tracking for data collection
+                                            logger.warning(f"   ⚠️ LEARNING signal at velocity spike - tracking with caution")
+                                            token_data['velocity_gate_warning'] = True
+                                            token_data['ai_reasoning'] = f"[VELOCITY WARNING] +{h1_change:.1f}%/1h at {age_minutes:.1f}min | {token_data.get('ai_reasoning', '')}"
+                                    elif h1_change > 100:
+                                        # Log high velocity tokens that passed (for monitoring)
+                                        logger.info(f"⚡ High velocity passed: {token_name} +{h1_change:.1f}%/1h at {age_minutes:.1f}min (threshold: {velocity_threshold}% at <{velocity_age_limit}min)")
+                                except Exception as vel_error:
+                                    logger.error(f"Velocity gate error for {token_name}: {vel_error}")
+                                    # On error, proceed with original decision
 
                                 # Log AI metrics
                                 try:
