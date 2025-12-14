@@ -189,9 +189,9 @@ class ExitScoreComposer:
             # Phase 1 Redesign (Nov 20): LEARNED hold boost based on 368 exit performance
             # REMOVED: Fixed 45-minute threshold and +0.30 boost
             # NOW: Data-driven boost based on actual early exit performance
-            time_in_trade_hours = tech_scores.get('time_in_trade_hours', 999)  # Default to old position
-            current_roi = tech_scores.get('roi_percent', 0)
-            minutes_held = time_in_trade_hours * 60
+            time_in_trade_seconds = datetime.now().timestamp() - tracking_state.entry_time
+            minutes_held = time_in_trade_seconds / 60
+            current_roi = tracking_state.current_roi_pct
             
             # Get learned hold boost from adaptive thresholds
             try:
@@ -225,6 +225,47 @@ class ExitScoreComposer:
                 logger.info(f"🚀 HIGH ACTIVITY BOOST: Excellent liquidity + massive volume - "
                            f"adding +{activity_boost} to exit score (normal volatility)")
             
+            # 🆕 Dec 14, 2025: STABLE GROWER BOOST - Let winners run!
+            # Detect stable growers: positive ROI + healthy structure + held for a while
+            # This encourages holding longer on winning positions with steady growth
+            stable_grower_boost = 0.0
+            max_roi = tracking_state.max_roi_pct
+            drawdown_from_peak = tracking_state.drawdown_from_peak_pct
+            
+            # Stable grower criteria:
+            # 1. Currently profitable (ROI > 15%)
+            # 2. Not far from peak (drawdown < 20%)
+            # 3. Has been held for at least 15 minutes
+            is_stable_grower = (
+                current_roi >= 15 and  # Currently in profit
+                max_roi >= 20 and  # Has shown potential (hit at least 20%)
+                drawdown_from_peak < 20 and  # Not dumping from peak
+                minutes_held >= 15  # Not a brand new position
+            )
+            
+            if is_stable_grower:
+                # Scale boost based on profit level (higher profit = more protection)
+                if current_roi >= 50:
+                    stable_grower_boost = 0.35  # Strong winner - max protection
+                elif current_roi >= 30:
+                    stable_grower_boost = 0.25  # Good winner
+                else:
+                    stable_grower_boost = 0.15  # Early winner
+                
+                # Additional boost for low drawdown (very stable)
+                if drawdown_from_peak < 10:
+                    stable_grower_boost += 0.10  # Near peak = extra hold
+                
+                exit_score += stable_grower_boost
+                logger.info(f"🌱 STABLE GROWER BOOST: ROI={current_roi:.1f}%, MaxROI={max_roi:.1f}%, "
+                           f"Drawdown={drawdown_from_peak:.1f}% - adding +{stable_grower_boost:.2f} to HOLD")
+                logger.info(f"   Purpose: Let winners run - stable growth pattern detected")
+                
+                # Mark boost if not already marked
+                if not hold_boost_applied:
+                    hold_boost_applied = True
+                    boost_reason = f"stable grower ({current_roi:.0f}% ROI, {drawdown_from_peak:.0f}% from peak)"
+            
             # Clamp to [-1, 1] range
             exit_score = max(-1.0, min(1.0, exit_score))
             
@@ -241,6 +282,8 @@ class ExitScoreComposer:
                 'technical_scores': tech_scores,
                 'hold_boost_applied': hold_boost_applied,
                 'boost_reason': boost_reason,
+                'stable_grower_boost': stable_grower_boost,  # Dec 14, 2025: Track stable grower boost
+                'is_stable_grower': is_stable_grower,  # Dec 14, 2025: Flag for stable growers
                 'high_activity_regime': (high_liquidity and high_volume),
                 'liquidity_ratio': liquidity_ratio,
                 'volume_profile': volume_profile,
