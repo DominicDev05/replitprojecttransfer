@@ -202,6 +202,10 @@ class SuperAIEngine:
                             'primary_signal': pattern.primary_signal,
                             'ai_confidence': pattern.ai_confidence,
                             'entry_confidence': pattern.entry_confidence,
+                            # 🔥 FIX Dec 14, 2025: Add granular sub-factors for AI learning
+                            # These enable natural learning: at_ath entries → poor ROI → lower matches
+                            'lifecycle_sub': pattern.lifecycle_sub,  # at_ath, near_ath, mid_decline, etc.
+                            'trend_sub': pattern.trend_sub,  # explosive, strong, consolidating, etc.
                         }
                         all_signals.append(signal)
                         entry_patterns_count += 1

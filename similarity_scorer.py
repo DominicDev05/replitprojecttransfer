@@ -4,18 +4,18 @@ Enhanced Pattern Similarity Scoring System (Dec 9, 2025)
 This module provides precision similarity matching between tokens using
 ALL 25 sub-factors across 5 weighted categories for maximum AI learning precision.
 
-Categories (100% total):
+Categories (100% total weight, rebalanced Dec 14, 2025):
 1. Market Metrics (20%): Market cap, liquidity ratio, volume, vol_mc_ratio, dex_pair_count
-2. Technical Patterns (30%): Candlestick, chart_formation, trend, entry_position, rsi_signal, fibonacci, price_velocity_h1, price_velocity_h6
+2. Technical Patterns (30%): Candlestick, chart_formation, trend, entry_position, rsi_signal, fibonacci, price_velocity_h1, price_velocity_h6, trend_sub
 3. Social Metrics (15%): Social score, tweets, users, influencer_presence
-4. Lifecycle/Timing (20%): Age, lifecycle stage, peak_distance, distance_from_support, distance_from_resistance
+4. Lifecycle/Timing (20%): Age, lifecycle stage, peak_distance, distance_from_support, distance_from_resistance, lifecycle_sub
 5. Security Profile (15%): Holder concentration, LP lock, wallet_cluster_risk, whale_activity_tier
 
-25 Sub-Factors:
+27 Sub-Factors (Dec 14, 2025 - includes lifecycle_sub and trend_sub for AI learning):
 - Market (5): market_cap, liquidity_ratio, volume, vol_mc_ratio, dex_pair_count
-- Technical (8): candlestick, chart_formation, trend, entry_position, rsi_signal, fibonacci, price_velocity_h1, price_velocity_h6
+- Technical (9): candlestick(5%), chart_formation(4%), trend(5%), entry_position(4%), rsi_signal(3%), fibonacci(2%), velocity_h1(2.5%), velocity_h6(1.5%), trend_sub(3%)
 - Social (4): social_score, tweets, users, influencer_presence
-- Lifecycle (5): token_age, lifecycle_stage, peak_distance_pct, distance_from_support_pct, distance_from_resistance_pct
+- Lifecycle (6): token_age, lifecycle_stage, peak_distance_pct, distance_from_support_pct, distance_from_resistance_pct, lifecycle_sub
 - Security (4): holder_concentration, lp_lock_status, wallet_cluster_risk, whale_activity_tier
 
 Matching rules:
@@ -259,21 +259,24 @@ class SimilarityScorer:
         historical: Dict[str, Any]
     ) -> Tuple[float, Dict[str, Any]]:
         """
-        Technical Pattern Similarity (30% weight) - 8 sub-factors
+        Technical Pattern Similarity (30% weight) - 9 sub-factors
         🆕 Dec 9, 2025: Rebalanced to include price velocity
         🔥 Dec 10, 2025: Increased no_data credits to ensure category can match when historical lacks tech data
-        - Candlestick pattern exact match: 6%
+        🆕 Dec 14, 2025: Added trend_sub (3%) for AI learning of explosive vs consolidating patterns
+        - Candlestick pattern exact match: 5%
         - Chart formation match: 4%
-        - Trend direction exact match: 6%
+        - Trend direction exact match: 5%
         - Support/resistance position match: 4%
         - RSI signal match: 3%
         - Fibonacci level within ±0.1: 2%
-        - Price velocity h1: 3%
-        - Price velocity h6: 2%
+        - Price velocity h1: 2.5%
+        - Price velocity h6: 1.5%
+        - Trend sub (granular): 3% (NO credit for missing data)
+        Total: 5+4+5+4+3+2+2.5+1.5+3 = 30%
         
-        Note: When historical data lacks technical fields, we give ~55% partial credit
-        to ensure the category can still be "matched" (threshold is 50%).
-        This allows similarity matching to work even during the data collection phase.
+        Note: When historical data lacks technical fields, we give ~57% partial credit
+        (3.5+2.5+3.5+2.5+2+1+1.5+1+0 = 17.5 out of 30) to ensure the category can 
+        still be "matched" (threshold is 50%). trend_sub gets 0 credit to force real AI learning.
         """
         score = 0
         details = {}
@@ -281,24 +284,24 @@ class SimilarityScorer:
         # Get chart pattern data from new token
         chart_patterns = new_token.get('chart_patterns', {})
         
-        # Candlestick Pattern (6%)
-        # 🔥 Dec 10, 2025: Increased no_data credit from 3 to 4 to help category match
+        # Candlestick Pattern (5%) - Reduced from 6% to make room for trend_sub
+        # 🔥 Dec 10, 2025: Increased no_data credit from 3 to 3.5 to help category match
         new_pattern = chart_patterns.get('primary_pattern') or new_token.get('candlestick_pattern', '')
         hist_pattern = historical.get('candlestick_pattern') or historical.get('entry_candlestick_pattern', '')
         
         if new_pattern and hist_pattern and new_pattern.lower() == hist_pattern.lower():
-            score += 6
-            details['candlestick'] = {'match': True, 'pattern': new_pattern, 'new_pattern': new_pattern, 'hist_pattern': hist_pattern, 'score': 6}
+            score += 5
+            details['candlestick'] = {'match': True, 'pattern': new_pattern, 'new_pattern': new_pattern, 'hist_pattern': hist_pattern, 'score': 5}
         elif new_pattern and hist_pattern:
             pattern_family_score = self._get_pattern_family_score(new_pattern, hist_pattern)
             if pattern_family_score > 0:
-                score += min(pattern_family_score, 3)
-                details['candlestick'] = {'match': 'partial', 'new_pattern': new_pattern, 'hist_pattern': hist_pattern, 'score': min(pattern_family_score, 3)}
+                score += min(pattern_family_score, 2.5)
+                details['candlestick'] = {'match': 'partial', 'new_pattern': new_pattern, 'hist_pattern': hist_pattern, 'score': min(pattern_family_score, 2.5)}
             else:
                 details['candlestick'] = {'match': False, 'new_pattern': new_pattern, 'hist_pattern': hist_pattern, 'score': 0}
         else:
-            score += 4  # Increased from 3 to 4
-            details['candlestick'] = {'match': 'no_data', 'new_pattern': new_pattern or 'unknown', 'hist_pattern': hist_pattern or 'unknown', 'score': 4}
+            score += 3.5  # no_data credit
+            details['candlestick'] = {'match': 'no_data', 'new_pattern': new_pattern or 'unknown', 'hist_pattern': hist_pattern or 'unknown', 'score': 3.5}
         
         # Chart Formation (4%) - NEW Dec 8, 2025
         # Formations: double_bottom, double_top, ascending_triangle, descending_triangle, 
@@ -322,7 +325,7 @@ class SimilarityScorer:
             score += 2.5  # Increased from 2 to 2.5
             details['chart_formation'] = {'match': 'no_data', 'new_formation': new_formation or 'none', 'hist_formation': hist_formation or 'none', 'score': 2.5}
         
-        # Trend Direction (6%)
+        # Trend Direction (5%) - Reduced from 6% to make room for trend_sub
         new_trend = chart_patterns.get('primary_signal') or new_token.get('trend_direction', '')
         hist_trend = historical.get('trend_direction') or historical.get('trend_direction_at_entry', '')
         
@@ -331,17 +334,17 @@ class SimilarityScorer:
             hist_trend_lower = hist_trend.lower()
             
             if new_trend_lower == hist_trend_lower:
-                score += 6
-                details['trend'] = {'match': True, 'trend': new_trend, 'score': 6}
+                score += 5
+                details['trend'] = {'match': True, 'trend': new_trend, 'score': 5}
             elif (new_trend_lower in ['bullish', 'uptrend'] and hist_trend_lower in ['bullish', 'uptrend']) or \
                  (new_trend_lower in ['bearish', 'downtrend'] and hist_trend_lower in ['bearish', 'downtrend']):
-                score += 4
-                details['trend'] = {'match': 'partial', 'new': new_trend, 'hist': hist_trend, 'score': 4}
+                score += 3
+                details['trend'] = {'match': 'partial', 'new': new_trend, 'hist': hist_trend, 'score': 3}
             else:
                 details['trend'] = {'match': False, 'new': new_trend, 'hist': hist_trend, 'score': 0}
         else:
-            score += 4  # Increased from 3 to 4
-            details['trend'] = {'match': 'no_data', 'score': 4}
+            score += 3.5  # no_data credit
+            details['trend'] = {'match': 'no_data', 'score': 3.5}
         
         # Support/Resistance Position (4%)
         new_position = new_token.get('entry_position', '')
@@ -387,7 +390,7 @@ class SimilarityScorer:
             score += 1  # No data partial credit for fib
             details['fibonacci'] = {'match': 'no_data', 'score': 1}
         
-        # 🆕 Dec 9, 2025: Price Velocity h1 (3%) - Momentum indicator
+        # 🆕 Dec 9, 2025: Price Velocity h1 (2.5%) - Momentum indicator - Reduced from 3%
         new_velocity_h1 = new_token.get('price_velocity_h1', 0) or 0
         hist_velocity_h1 = historical.get('price_velocity_h1', 0) or 0
         
@@ -398,16 +401,16 @@ class SimilarityScorer:
             
             if velocity_ratio <= 0.3:  # Within 30% of each other
                 closeness = 1 - (velocity_ratio / 0.3)
-                velocity_score = 3 * closeness
+                velocity_score = 2.5 * closeness
                 score += velocity_score
                 details['price_velocity_h1'] = {'match': True, 'diff_pct': velocity_ratio * 100, 'new': new_velocity_h1, 'hist': hist_velocity_h1, 'score': velocity_score}
             else:
                 details['price_velocity_h1'] = {'match': False, 'diff_pct': velocity_ratio * 100, 'new': new_velocity_h1, 'hist': hist_velocity_h1, 'score': 0}
         else:
-            score += 2  # Increased from 1.5 to 2
-            details['price_velocity_h1'] = {'match': 'no_data', 'score': 2}
+            score += 1.5  # no_data credit
+            details['price_velocity_h1'] = {'match': 'no_data', 'score': 1.5}
         
-        # 🆕 Dec 9, 2025: Price Velocity h6 (2%) - Longer-term momentum
+        # 🆕 Dec 9, 2025: Price Velocity h6 (1.5%) - Longer-term momentum - Reduced from 2%
         new_velocity_h6 = new_token.get('price_velocity_h6', 0) or 0
         hist_velocity_h6 = historical.get('price_velocity_h6', 0) or 0
         
@@ -418,16 +421,56 @@ class SimilarityScorer:
             
             if velocity_ratio <= 0.3:
                 closeness = 1 - (velocity_ratio / 0.3)
-                velocity_score = 2 * closeness
+                velocity_score = 1.5 * closeness
                 score += velocity_score
                 details['price_velocity_h6'] = {'match': True, 'diff_pct': velocity_ratio * 100, 'new': new_velocity_h6, 'hist': hist_velocity_h6, 'score': velocity_score}
             else:
                 details['price_velocity_h6'] = {'match': False, 'diff_pct': velocity_ratio * 100, 'new': new_velocity_h6, 'hist': hist_velocity_h6, 'score': 0}
         else:
-            score += 1  # Keep at 1
+            score += 1  # no_data credit
             details['price_velocity_h6'] = {'match': 'no_data', 'score': 1}
         
-        # 🔥 Dec 10, 2025: Total no_data credits = 4+2.5+4+2.5+2+1+2+1 = 19 out of 30 = 63%
+        # 🆕 Dec 14, 2025: Trend Sub (3%) - Granular trend classification for AI learning
+        # Values: explosive, strong, consolidating, weak, declining
+        # Enables natural learning: explosive entries with poor ROI → lower win rate → avoid
+        new_trend_sub = new_token.get('trend_sub', '') or ''
+        hist_trend_sub = historical.get('trend_sub', '') or ''
+        
+        if new_trend_sub and hist_trend_sub:
+            new_trend_sub_lower = new_trend_sub.lower()
+            hist_trend_sub_lower = hist_trend_sub.lower()
+            
+            if new_trend_sub_lower == hist_trend_sub_lower:
+                # Exact match - full credit
+                score += 3
+                details['trend_sub'] = {'match': True, 'new': new_trend_sub, 'hist': hist_trend_sub, 'score': 3}
+            else:
+                # Partial matching for similar trend intensities
+                # Group 1: explosive, strong (high momentum)
+                # Group 2: consolidating (stable)
+                # Group 3: weak, declining (low momentum)
+                high_momentum = {'explosive', 'strong'}
+                stable = {'consolidating', 'stable', 'ranging'}
+                low_momentum = {'weak', 'declining', 'bearish'}
+                
+                in_same_group = (
+                    (new_trend_sub_lower in high_momentum and hist_trend_sub_lower in high_momentum) or
+                    (new_trend_sub_lower in stable and hist_trend_sub_lower in stable) or
+                    (new_trend_sub_lower in low_momentum and hist_trend_sub_lower in low_momentum)
+                )
+                
+                if in_same_group:
+                    score += 1.5  # Same group partial credit
+                    details['trend_sub'] = {'match': 'partial', 'new': new_trend_sub, 'hist': hist_trend_sub, 'score': 1.5}
+                else:
+                    # NO credit for different trend groups - force real matching
+                    details['trend_sub'] = {'match': False, 'new': new_trend_sub, 'hist': hist_trend_sub, 'score': 0}
+        else:
+            # NO credit for missing data - force real matching
+            details['trend_sub'] = {'match': 'no_data', 'new': new_trend_sub or 'unknown', 'hist': hist_trend_sub or 'unknown', 'score': 0}
+        
+        # 🔥 Dec 14, 2025: Total no_data credits = 3.5+2.5+3.5+2.5+2+1+1.5+1+0 = 17.5 out of 30 = 58%
+        # trend_sub gets 0 no_data credit to force real matching for AI learning
         # This ensures technical category can match even when historical data lacks tech fields
         
         return score, details
@@ -606,18 +649,23 @@ class SimilarityScorer:
         historical: Dict[str, Any]
     ) -> Tuple[float, Dict[str, Any]]:
         """
-        Lifecycle/Timing Similarity (20% weight) - 5 sub-factors
-        🆕 Dec 9, 2025: Increased from 15% to 20%
-        - Token age within ±6 hours: 5%
-        - Lifecycle stage exact match: 5%
-        - Peak distance within ±15%: 4%
+        Lifecycle/Timing Similarity (20% weight) - 6 sub-factors
+        🔥 Dec 14, 2025: Added lifecycle_sub for natural AI learning
+        - Token age within ±6 hours: 4%
+        - Lifecycle stage exact match: 3%
+        - Lifecycle sub (at_ath/at_support etc) match: 4%  ← NEW for AI learning
+        - Peak distance within ±15%: 3%
         - Distance from support within ±20%: 3%
         - Distance from resistance within ±20%: 3%
+        
+        🎯 AI LEARNING: lifecycle_sub enables natural pattern learning:
+        - at_ath entries → match with historical at_ath (poor ROI) → lower win rate → avoid
+        - at_support entries → match with historical at_support (better ROI) → higher win rate → favor
         """
         score = 0
         details = {}
         
-        # Token Age (5%)
+        # Token Age (4%) - Reduced from 5% to make room for lifecycle_sub
         new_age = new_token.get('age_hours') or new_token.get('entry_age_hours', 0)
         hist_age = historical.get('age_hours') or historical.get('entry_age_hours', 0)
         
@@ -625,29 +673,56 @@ class SimilarityScorer:
             age_diff = abs(new_age - hist_age)
             if age_diff <= 6:
                 closeness = 1 - (age_diff / 6)
-                age_score = 5 * closeness
+                age_score = 4 * closeness
                 score += age_score
                 details['token_age'] = {'match': True, 'diff_hours': age_diff, 'new_age': new_age, 'hist_age': hist_age, 'score': age_score}
             else:
                 details['token_age'] = {'match': False, 'diff_hours': age_diff, 'new_age': new_age, 'hist_age': hist_age, 'score': 0}
         else:
-            score += 2.5
-            details['token_age'] = {'match': 'no_data', 'score': 2.5}
+            score += 1  # 🔥 Reduced partial credit to prevent auto-match
+            details['token_age'] = {'match': 'no_data', 'score': 1}
         
-        # Lifecycle Stage (5%)
+        # Lifecycle Stage (3%)
         new_stage = new_token.get('lifecycle_stage', '')
         hist_stage = historical.get('lifecycle_stage_at_entry', '') or historical.get('lifecycle_stage', '')
         
         if new_stage and hist_stage and new_stage.lower() == hist_stage.lower():
-            score += 5
-            details['lifecycle_stage'] = {'match': True, 'stage': new_stage, 'score': 5}
+            score += 3
+            details['lifecycle_stage'] = {'match': True, 'stage': new_stage, 'score': 3}
         elif not new_stage or not hist_stage:
-            score += 2.5
-            details['lifecycle_stage'] = {'match': 'no_data', 'score': 2.5}
+            score += 0.5  # 🔥 Reduced partial credit
+            details['lifecycle_stage'] = {'match': 'no_data', 'score': 0.5}
         else:
             details['lifecycle_stage'] = {'match': False, 'new': new_stage, 'hist': hist_stage, 'score': 0}
         
-        # Peak Distance (4%)
+        # 🔥 NEW Dec 14, 2025: Lifecycle Sub (4%) - CRITICAL for AI learning
+        # This enables natural learning: at_ath entries with poor historical ROI get matched together
+        # Values: at_ath, near_ath, mid_decline, significant_decline, deep_decline
+        new_lifecycle_sub = new_token.get('lifecycle_sub', '')
+        hist_lifecycle_sub = historical.get('lifecycle_sub', '')
+        
+        if new_lifecycle_sub and hist_lifecycle_sub and new_lifecycle_sub.lower() == hist_lifecycle_sub.lower():
+            score += 4  # Exact match - enables ROI correlation learning
+            details['lifecycle_sub'] = {'match': True, 'sub': new_lifecycle_sub, 'score': 4}
+        elif not new_lifecycle_sub or not hist_lifecycle_sub:
+            score += 0  # 🔥 NO credit when data missing - forces real matching
+            details['lifecycle_sub'] = {'match': 'no_data', 'score': 0}
+        else:
+            # Check for similar categories (at_ath/near_ath are similar, deep_decline/significant_decline are similar)
+            ath_group = ['at_ath', 'near_ath']
+            decline_group = ['mid_decline', 'significant_decline', 'deep_decline']
+            
+            new_lower = new_lifecycle_sub.lower()
+            hist_lower = hist_lifecycle_sub.lower()
+            
+            if (new_lower in ath_group and hist_lower in ath_group) or \
+               (new_lower in decline_group and hist_lower in decline_group):
+                score += 2  # Partial match - same group
+                details['lifecycle_sub'] = {'match': 'partial', 'new': new_lifecycle_sub, 'hist': hist_lifecycle_sub, 'score': 2}
+            else:
+                details['lifecycle_sub'] = {'match': False, 'new': new_lifecycle_sub, 'hist': hist_lifecycle_sub, 'score': 0}
+        
+        # Peak Distance (3%)
         new_peak = new_token.get('peak_distance_pct', 0)
         hist_peak = historical.get('peak_distance_pct', 0)
         
@@ -655,14 +730,14 @@ class SimilarityScorer:
             peak_diff = abs((new_peak or 0) - (hist_peak or 0))
             if peak_diff <= 15:
                 closeness = 1 - (peak_diff / 15)
-                peak_score = 4 * closeness
+                peak_score = 3 * closeness
                 score += peak_score
                 details['peak_distance_pct'] = {'match': True, 'diff': peak_diff, 'new_peak': new_peak, 'hist_peak': hist_peak, 'score': peak_score}
             else:
                 details['peak_distance_pct'] = {'match': False, 'diff': peak_diff, 'new_peak': new_peak, 'hist_peak': hist_peak, 'score': 0}
         else:
-            score += 2
-            details['peak_distance_pct'] = {'match': 'no_data', 'score': 2}
+            score += 1  # 🔥 Reduced partial credit
+            details['peak_distance_pct'] = {'match': 'no_data', 'score': 1}
         
         # Distance from Support (3%)
         new_dist_support = new_token.get('distance_from_support_pct', 0)
@@ -678,8 +753,8 @@ class SimilarityScorer:
             else:
                 details['distance_from_support_pct'] = {'match': False, 'diff': dist_diff, 'new_dist': new_dist_support, 'hist_dist': hist_dist_support, 'score': 0}
         else:
-            score += 1.5
-            details['distance_from_support_pct'] = {'match': 'no_data', 'score': 1.5}
+            score += 1  # 🔥 Reduced partial credit
+            details['distance_from_support_pct'] = {'match': 'no_data', 'score': 1}
         
         # Distance from Resistance (3%)
         new_dist_resistance = new_token.get('distance_from_resistance_pct', 0)
@@ -695,8 +770,8 @@ class SimilarityScorer:
             else:
                 details['distance_from_resistance_pct'] = {'match': False, 'diff': dist_diff, 'new_dist': new_dist_resistance, 'hist_dist': hist_dist_resistance, 'score': 0}
         else:
-            score += 1.5
-            details['distance_from_resistance_pct'] = {'match': 'no_data', 'score': 1.5}
+            score += 1  # 🔥 Reduced partial credit
+            details['distance_from_resistance_pct'] = {'match': 'no_data', 'score': 1}
         
         return score, details
     
