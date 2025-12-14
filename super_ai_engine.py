@@ -1431,8 +1431,8 @@ class SuperAIEngine:
                 distance_from_resistance_pct=to_native(pattern_analysis.get('distance_from_resistance_pct'), 0.0),
                 
                 # Fibonacci levels
-                fibonacci_retracement=to_native(pattern_analysis.get('fibonacci_level')),
-                at_fibonacci_level=bool(pattern_analysis.get('is_bounce_zone', False)),
+                fibonacci_retracement=to_native(pattern_analysis.get('fibonacci_retracement')),
+                at_fibonacci_level=bool(pattern_analysis.get('at_fibonacci_level', False)),
                 
                 # Volume analysis
                 volume_trend='increasing' if vol_5min > vol_24h / 288 else 'stable',

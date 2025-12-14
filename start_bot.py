@@ -650,10 +650,45 @@ async def main():
                                 token_data['whale_buy_ratio'] = holders_details.get('whale_buy_ratio')
                                 token_data['top_holder_pct'] = holders_details.get('top_holder_pct', 0)
                                 token_data['top5_combined_pct'] = holders_details.get('top5_combined_pct', 0)
+                                # 🔥 FIX Dec 14, 2025: Map top_holder_pct to holder_concentration for AI database save
+                                # Keep as 0-1 ratio to match downstream expectations
+                                token_data['holder_concentration'] = holders_details.get('top_holder_pct', 0)
+                                # 🔥 FIX Dec 14, 2025: Extract wallet_cluster_risk from cluster_check
+                                # cluster_check can be a status string OR a dict with cluster_result.details
+                                # Map to risk tier: completed/passed = low, otherwise extract from dict or leave unset
+                                cluster_check = holders_details.get('cluster_check')
+                                if isinstance(cluster_check, dict):
+                                    # Dict case: extract risk tier from cluster_result.details
+                                    risk_level = cluster_check.get('risk_level') or cluster_check.get('risk') or cluster_check.get('cluster_risk')
+                                    if risk_level and isinstance(risk_level, str):
+                                        token_data['wallet_cluster_risk'] = risk_level.lower()
+                                    elif cluster_check.get('passed', True):  # Default to low if passed
+                                        token_data['wallet_cluster_risk'] = 'low'
+                                elif isinstance(cluster_check, str):
+                                    # String case: status string ("completed", "not_run", "skipped_*")
+                                    if cluster_check == 'completed' or cluster_check.startswith('skipped'):
+                                        token_data['wallet_cluster_risk'] = 'low'  # Passed or skipped = low risk
+                                # 🔥 FIX Dec 14, 2025: Also check holders for lp_lock_pct (common path for Pump.fun)
+                                if holders_details.get('lp_lock_pct') is not None:
+                                    token_data['lp_lock_pct'] = float(holders_details.get('lp_lock_pct'))
                                 if token_data.get('whale_activity_tier'):
                                     logger.info(f"🐋 Whale activity: {token_data['whale_activity_tier']} (top1={token_data['top_holder_pct']*100:.1f}%, top5={token_data['top5_combined_pct']*100:.1f}%)")
                                 else:
                                     logger.warning(f"⚠️ DEBUG: whale_activity_tier NOT in holders_details: {holders_details}")
+                            
+                            # 🔥 FIX Dec 14, 2025: Extract lp_lock_pct from security details
+                            # LP lock comes from RugCheck or is assumed 100% for Pump.fun bonding curve tokens
+                            if token_data.get('lp_lock_pct') is None:
+                                lp_lock_details = security_details.get('lp_lock', {}) or security_details.get('rugcheck', {})
+                                if lp_lock_details and isinstance(lp_lock_details, dict):
+                                    lp_lock_pct = lp_lock_details.get('lpLockedPct') or lp_lock_details.get('lp_lock_pct') or lp_lock_details.get('locked_pct')
+                                    if lp_lock_pct is not None:
+                                        token_data['lp_lock_pct'] = float(lp_lock_pct)
+                                        logger.info(f"🔒 LP Lock: {lp_lock_pct:.1f}%")
+                            # Default to 100% for Pump.fun tokens (bonding curve = locked by design)
+                            if token_data.get('lp_lock_pct') is None and security_details.get('dex_platform', '').lower() in ['pumpfun', 'pump.fun', 'pumpswap', 'pumpfun-amm']:
+                                token_data['lp_lock_pct'] = 100.0
+                                logger.info(f"🔒 LP Lock: 100% (Pump.fun bonding curve = locked by design)")
                             
                             logger.info(f"✅ Security verification PASSED for {token_name} (Risk score: {risk_score}/10, penalty: {security_confidence_penalty*100:.0f}%)")
 

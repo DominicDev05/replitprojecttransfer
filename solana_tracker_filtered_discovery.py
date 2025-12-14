@@ -52,16 +52,16 @@ class SolanaTrackerFilteredDiscovery:
             "Accept": "application/json"
         }
         
-        # SUCCESS PATTERN OPTIMIZATION: Based on analysis of 62 user-tracked tokens
-        # BREAKTHROUGH FINDINGS: Tokens <$100K MC have ~60% failure rate (higher rug risk)
-        # PROVEN PERFORMANCE: Median winner achieves 141% ROI (2.4x), average 242% ROI (3.4x)
-        # USER-OPTIMIZED: Raised MC minimum to $100K based on performance data analysis
+        # 🔥 STRATEGY PIVOT Dec 14, 2025: Focus on STABLE GROWTH tokens
+        # User vision: 100K-400K MC → 1M+ potential, NOT chasing pump-and-dumps
+        # Best case: 200K MC → 20M MC (hold for big gains)
+        # Tokens should show stability, not volatility - minimum 1 HOUR age
         self.filters = {
-            "min_market_cap": 100000,    # USER: Raised to 100k - tokens <100k perform poorly (60% fail rate)
+            "min_market_cap": 150000,   # PIVOT: Raised to 150k - stable growers, not pump-and-dumps
             "max_market_cap": 400000,   # USER: Keep 400k upper limit
             "min_liquidity": 5000,      # USER: Lowered to 5k minimum (most legit launches start here)
             "min_volume_5m": 3000,      # USER: Keep 3K volume requirement
-            "min_age_minutes": 20,      # USER: Minimum 20 minutes age (avoid buying at pump tops)
+            "min_age_minutes": 60,      # 🔥 PIVOT: 1 HOUR minimum (was 20 min) - stable tokens only
             "max_age_hours": 24,        # USER: Extended to 24 hours maximum
         }
         
@@ -460,7 +460,7 @@ class SolanaTrackerFilteredDiscovery:
         """
         filtered_tokens = []
         current_time = int(time.time())
-        min_age_seconds = 1200  # USER: Set to 20 minutes (1200 seconds) minimum - avoid pump tops
+        min_age_seconds = self.filters["min_age_minutes"] * 60  # 🔥 PIVOT: Use dynamic setting (60 min = 3600 seconds)
         max_age_seconds = self.filters["max_age_hours"] * 3600  # Use dynamic setting
         
         for token in tokens:
