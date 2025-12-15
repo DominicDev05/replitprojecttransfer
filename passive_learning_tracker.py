@@ -745,18 +745,35 @@ class PassiveLearningTracker:
                     hours_to_ath = (state.ath_timestamp_after_exit - state.exit_time) / 3600
                 
                 # Determine checkpoint outcome classification
-                # MISSED_UPSIDE: ATH since exit is significantly higher than current
-                # OPTIMAL_EXIT: Token dropped or stayed flat after exit
-                # AVOIDED_DUMP: Token crashed significantly after exit
-                if ath_roi_since_exit >= 50:  # Token went up 50%+ since we exited
+                # 🎓 Dec 15, 2025: Adjusted thresholds for memecoin volatility
+                # Memecoins regularly drop 50% then pump 10x - need aggressive thresholds
+                #
+                # MISSED_UPSIDE: ATH since exit is SIGNIFICANTLY higher (we left money on table)
+                #   - Must be +100% or more to count as "sold too early"
+                #   - 50% gains are normal volatility, not missed opportunity
+                #
+                # OPTIMAL_EXIT: Token peaked near exit and didn't go much higher
+                #   - ATH was less than +100% higher
+                #   - Current price not crashed beyond -60%
+                #
+                # AVOIDED_DUMP: Token crashed hard and STAYED down
+                #   - Must be -60%+ AND ATH after exit was low (didn't recover)
+                #   - If it dropped 50% but then pumped 500%, that's MISSED_UPSIDE not avoided dump
+                
+                # Key insight: ATH is what matters - even if token dropped 50% first, 
+                # if it later went to +500%, we DEFINITELY sold too early
+                
+                if ath_roi_since_exit >= 100:  # Token went up 100%+ (2x) since we exited
                     checkpoint_outcome = "MISSED_UPSIDE"
                     missed_upside_pct = ath_roi_since_exit
                     avoided_dump_pct = None
-                elif roi_vs_exit <= -30:  # Token crashed 30%+ since we exited
+                elif roi_vs_exit <= -60 and ath_roi_since_exit < 50:
+                    # Token crashed 60%+ AND never recovered significantly (ATH was < +50%)
+                    # This means it was a genuine dump we avoided, not just volatility
                     checkpoint_outcome = "AVOIDED_DUMP"
                     missed_upside_pct = None
                     avoided_dump_pct = abs(state.max_drawdown_since_exit) if state.max_drawdown_since_exit < 0 else abs(roi_vs_exit)
-                else:  # Token stayed relatively flat
+                else:  # Token stayed in normal range or had moderate moves
                     checkpoint_outcome = "OPTIMAL_EXIT"
                     missed_upside_pct = ath_roi_since_exit if ath_roi_since_exit > 0 else None
                     avoided_dump_pct = abs(state.max_drawdown_since_exit) if state.max_drawdown_since_exit < 0 else None
