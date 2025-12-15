@@ -359,6 +359,74 @@ class SuperAIEngine:
                             self.db_session.rollback()  # 🔥 Clear poisoned transaction
                         except Exception:
                             pass
+                
+                # 🆕 PASSIVE LEARNING INTEGRATION (Dec 15, 2025)
+                # Load post-exit performance data to learn from "sold too early" mistakes
+                # This enables the AI to see: "I sold at +100% but token went to +250%"
+                try:
+                    from models import PassiveLearningState
+                    
+                    # Build lookup of token_address → passive learning outcomes
+                    passive_learning_lookup = {}
+                    passive_records = self.db_session.query(PassiveLearningState).filter(
+                        PassiveLearningState.max_roi_after_exit.isnot(None)
+                    ).all()
+                    
+                    sold_too_early_count = 0
+                    sold_correctly_count = 0
+                    
+                    for record in passive_records:
+                        exit_roi = record.exit_roi_pct or 0
+                        max_roi_after = record.max_roi_after_exit or 0
+                        missed_upside = max_roi_after - exit_roi if max_roi_after > exit_roi else 0
+                        
+                        # Classify exit quality based on missed upside
+                        # If we could have made 50%+ more by holding, we sold too early
+                        if missed_upside >= 50:
+                            exit_quality = 'sold_too_early'
+                            sold_too_early_count += 1
+                        elif missed_upside >= 20:
+                            exit_quality = 'sold_slightly_early'
+                        elif max_roi_after < exit_roi * 0.5:
+                            exit_quality = 'sold_perfectly'  # Token dumped after we sold
+                            sold_correctly_count += 1
+                        else:
+                            exit_quality = 'sold_ok'
+                        
+                        passive_learning_lookup[record.address] = {
+                            'exit_roi': exit_roi,
+                            'max_roi_after_exit': max_roi_after,
+                            'missed_upside_pct': missed_upside,
+                            'exit_quality': exit_quality,
+                            'learning_outcome': record.learning_outcome,
+                            'peak_mc_after_exit': record.peak_mc_after_exit or 0,
+                        }
+                    
+                    # Enrich existing signals with passive learning data
+                    enriched_count = 0
+                    for sig in all_signals:
+                        token_addr = sig.get('token_address')
+                        if token_addr and token_addr in passive_learning_lookup:
+                            passive_data = passive_learning_lookup[token_addr]
+                            sig['max_roi_after_exit'] = passive_data['max_roi_after_exit']
+                            sig['missed_upside_pct'] = passive_data['missed_upside_pct']
+                            sig['exit_quality'] = passive_data['exit_quality']
+                            sig['passive_learning_outcome'] = passive_data['learning_outcome']
+                            sig['peak_mc_after_exit'] = passive_data['peak_mc_after_exit']
+                            enriched_count += 1
+                    
+                    if len(passive_records) > 0:
+                        logger.info(f"🔬 [PASSIVE LEARNING] Loaded {len(passive_records)} post-exit records")
+                        logger.info(f"   📈 Enriched {enriched_count}/{len(all_signals)} signals with exit quality data")
+                        logger.info(f"   ⚠️ {sold_too_early_count} times sold too early (missed 50%+ upside)")
+                        logger.info(f"   ✅ {sold_correctly_count} times sold correctly (token dumped after)")
+                    
+                except Exception as e:
+                    logger.warning(f"⚠️ Could not load passive learning data: {e}")
+                    try:
+                        self.db_session.rollback()
+                    except Exception:
+                        pass
             
             self.historical_data = all_signals
             

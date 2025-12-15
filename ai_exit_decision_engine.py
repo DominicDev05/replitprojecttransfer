@@ -1074,6 +1074,15 @@ class AIExitDecisionEngine:
                     }
                 )
             
+            # 🔥 FIX Dec 15, 2025: Add percent_to_exit to exit_score_result BEFORE creating ExitDecision
+            # This ensures unified_sender.py can extract percent_to_exit from exit_score_result
+            # for accurate partial exit tracking in token_performance table
+            exit_score_result = context.get('exit_score_result', {})
+            if exit_score_result is None:
+                exit_score_result = {}
+            exit_score_result['percent_to_exit'] = best_action['percent']
+            context['exit_score_result'] = exit_score_result
+            
             # Create decision
             decision = ExitDecision(
                 action_type=best_action['type'],
@@ -1086,7 +1095,7 @@ class AIExitDecisionEngine:
                 potential_upside=best_action['upside_potential'],
                 decision_timestamp=time.time(),
                 decision_evidence=decision_evidence,  # NEW: Include full evidence trail
-                exit_score_result=context.get('exit_score_result')  # NEW: Smart Exit AI learning data
+                exit_score_result=exit_score_result  # 🔥 FIX: Now includes percent_to_exit
             )
             
             # 🔥 Nov 27, 2025 - Pnut Fix: Partial exits are now blocked upstream in _evaluate_potential_actions
@@ -3027,13 +3036,74 @@ class AIExitDecisionEngine:
     
     def _load_passive_learning_data(self) -> List[Dict[str, Any]]:
         """
-        Load post-exit learning data from passive learning tracker.
+        Load post-exit learning data from database AND passive learning tracker.
         This data shows what happened to tokens AFTER we exited - crucial for learning if exits were too early/late.
+        
+        🆕 Dec 15, 2025: Added database loading for passive_learning_states table.
+        The AI now learns from "sold too early" mistakes like Dumplings (+100% exit → +250% potential).
         """
         learning_outcomes = []
+        db_loaded_count = 0
+        
         try:
-            # Load from passive learning directory (JSON files for each token)
+            # 🆕 PRIMARY: Load from database (passive_learning_states table)
+            try:
+                from models import app, db, PassiveLearningState
+                
+                with app.app_context():
+                    # Query all passive learning records with exit data
+                    passive_records = db.session.query(PassiveLearningState).filter(
+                        PassiveLearningState.max_roi_after_exit.isnot(None)
+                    ).all()
+                    
+                    for record in passive_records:
+                        exit_roi = record.exit_roi_pct or 0
+                        max_roi_after = record.max_roi_after_exit or 0
+                        missed_upside = max_roi_after - exit_roi if max_roi_after > exit_roi else 0
+                        
+                        # 🎯 Classify exit quality based on missed upside
+                        # If we could have made 50%+ more by holding, we sold too early
+                        if missed_upside >= 50:
+                            exit_quality = 'sold_too_early'
+                        elif missed_upside >= 20:
+                            exit_quality = 'sold_slightly_early'
+                        elif max_roi_after < exit_roi * 0.5:
+                            exit_quality = 'sold_perfectly'  # Token dumped after we sold
+                        else:
+                            exit_quality = 'sold_ok'
+                        
+                        outcome = {
+                            'address': record.address,
+                            'symbol': record.symbol,
+                            'name': record.name,
+                            'exit_roi_pct': exit_roi,
+                            'exit_market_cap': record.exit_market_cap,
+                            'peak_mc_after_exit': record.peak_mc_after_exit or 0,
+                            'max_roi_after_exit': max_roi_after,
+                            'missed_upside_pct': missed_upside,
+                            'exit_quality': exit_quality,
+                            'learning_outcome': record.learning_outcome or exit_quality,
+                            'exit_reason': record.exit_reason,
+                            'data_source': 'database'
+                        }
+                        learning_outcomes.append(outcome)
+                        db_loaded_count += 1
+                    
+                    if db_loaded_count > 0:
+                        sold_too_early = sum(1 for o in learning_outcomes if o.get('exit_quality') == 'sold_too_early')
+                        sold_perfectly = sum(1 for o in learning_outcomes if o.get('exit_quality') == 'sold_perfectly')
+                        logger.info(f"🎓 [DATABASE] Loaded {db_loaded_count} passive learning records")
+                        logger.info(f"   ⚠️ Sold too early: {sold_too_early} times (missed 50%+ upside)")
+                        logger.info(f"   ✅ Sold perfectly: {sold_perfectly} times (token dumped after)")
+                        
+            except Exception as e:
+                logger.warning(f"⚠️ Could not load passive learning from database: {e}")
+            
+            # FALLBACK: Load from passive learning directory (JSON files for each token)
             learning_dir = "data/passive_learning"
+            json_loaded_count = 0
+            seen_addresses = {o.get('address') for o in learning_outcomes}
+            
             if os.path.exists(learning_dir):
                 for filename in os.listdir(learning_dir):
                     if filename.endswith('.json'):
@@ -3041,14 +3111,18 @@ class AIExitDecisionEngine:
                         try:
                             with open(filepath, 'r') as f:
                                 outcome = json.load(f)
-                                learning_outcomes.append(outcome)
+                                # Only add if not already loaded from database
+                                if outcome.get('address') not in seen_addresses:
+                                    outcome['data_source'] = 'json_file'
+                                    learning_outcomes.append(outcome)
+                                    json_loaded_count += 1
                         except Exception as e:
                             logger.error(f"Error loading {filename}: {e}")
                 
-                logger.info(f"🎓 Loaded {len(learning_outcomes)} post-exit learning outcomes from files")
-            else:
-                logger.info("📁 No passive learning directory found yet - will create on first exit")
+                if json_loaded_count > 0:
+                    logger.info(f"🎓 [FILES] Added {json_loaded_count} passive learning outcomes from JSON files")
             
+            logger.info(f"🎓 TOTAL: {len(learning_outcomes)} passive learning outcomes loaded for exit AI")
             return learning_outcomes
             
         except Exception as e:
