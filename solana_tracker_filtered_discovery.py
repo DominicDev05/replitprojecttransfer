@@ -57,7 +57,7 @@ class SolanaTrackerFilteredDiscovery:
         # Best case: 200K MC → 20M MC (hold for big gains)
         # Tokens should show stability, not volatility - minimum 1 HOUR age
         self.filters = {
-            "min_market_cap": 150000,   # PIVOT: Raised to 150k - stable growers, not pump-and-dumps
+            "min_market_cap": 80000,    # USER REQUEST Dec 15: Lowered to 80k - catch early but stable (combined with 1hr age)
             "max_market_cap": 400000,   # USER: Keep 400k upper limit
             "min_liquidity": 5000,      # USER: Lowered to 5k minimum (most legit launches start here)
             "min_volume_5m": 3000,      # USER: Keep 3K volume requirement
