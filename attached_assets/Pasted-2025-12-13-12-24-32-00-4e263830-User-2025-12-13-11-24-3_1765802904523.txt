@@ -1,0 +1,88 @@
+2025-12-13 12:24:32.00
+4e263830
+User
+2025-12-13 11:24:32,004 - super_ai - INFO - 📈 trend_sub=explosive, lifecycle_sub=at_ath
+2025-12-13 13:06:22.03
+4e263830
+User
+2025-12-13 12:06:22,035 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility', 'fibonacci_retracement', 'at_fibonacci_level', 'trend_sub', 'lifecycle_sub']
+2025-12-13 13:53:07.20
+4e263830
+User
+2025-12-13 12:53:07,209 - super_ai - INFO - 📈 trend_sub=strong, lifecycle_sub=at_ath
+2025-12-13 13:53:07.41
+4e263830
+User
+2025-12-13 12:53:07,418 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility', 'fibonacci_retracement', 'at_fibonacci_level', 'trend_sub', 'lifecycle_sub']
+2025-12-13 14:54:22.00
+4e263830
+User
+2025-12-13 13:54:22,009 - super_ai - INFO - 📈 trend_sub=explosive, lifecycle_sub=mid_decline
+2025-12-13 14:54:22.19
+4e263830
+User
+2025-12-13 13:54:22,197 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility', 'fibonacci_retracement', 'at_fibonacci_level', 'trend_sub', 'lifecycle_sub']
+2025-12-13 15:46:02.17
+4e263830
+User
+2025-12-13 14:46:02,170 - super_ai - INFO - 📈 trend_sub=explosive, lifecycle_sub=mid_decline
+2025-12-13 16:09:27.21
+4e263830
+User
+2025-12-13 15:09:27,216 - super_ai - INFO - 📈 trend_sub=explosive, lifecycle_sub=at_ath
+2025-12-13 16:09:27.40
+4e263830
+User
+2025-12-13 15:09:27,401 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility', 'fibonacci_retracement', 'at_fibonacci_level', 'trend_sub', 'lifecycle_sub']
+2025-12-13 19:48:47.41
+4e263830
+User
+2025-12-13 18:48:47,417 - super_ai - INFO - 📈 trend_sub=strong, lifecycle_sub=at_ath
+2025-12-13 23:33:28.30
+16ae8391
+User
+2025-12-13 22:33:28,305 - super_ai - INFO - 📈 trend_sub=explosive, lifecycle_sub=at_ath
+2025-12-13 23:33:43.80
+16ae8391
+User
+2025-12-13 22:33:43,805 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility', 'fibonacci_retracement', 'at_fibonacci_level', 'trend_sub', 'lifecycle_sub']
+2025-12-14 04:15:18.29
+16ae8391
+User
+2025-12-14 03:15:18,289 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility', 'fibonacci_retracement', 'at_fibonacci_level', 'trend_sub', 'lifecycle_sub']
+2025-12-14 06:47:03.48
+16ae8391
+User
+2025-12-14 05:47:03,485 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility', 'fibonacci_retracement', 'at_fibonacci_level', 'trend_sub', 'lifecycle_sub']
+2025-12-14 13:25:03.55
+16ae8391
+User
+2025-12-14 12:25:03,559 - super_ai - INFO - 📈 trend_sub=explosive, lifecycle_sub=at_ath
+2025-12-14 13:25:03.77
+16ae8391
+User
+2025-12-14 12:25:03,778 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility', 'fibonacci_retracement', 'at_fibonacci_level', 'trend_sub', 'lifecycle_sub']
+2025-12-14 13:28:24.78
+16ae8391
+User
+2025-12-14 12:28:24,782 - super_ai - INFO - 📈 trend_sub=explosive, lifecycle_sub=at_ath
+2025-12-14 13:32:18.32
+16ae8391
+User
+2025-12-14 12:32:18,326 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility', 'fibonacci_retracement', 'at_fibonacci_level', 'trend_sub', 'lifecycle_sub']
+2025-12-14 18:42:16.14
+16ae8391
+User
+2025-12-14 17:42:16,140 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility', 'fibonacci_retracement', 'at_fibonacci_level', 'trend_sub', 'lifecycle_sub']
+2025-12-15 05:26:53.24
+11f0b319
+User
+2025-12-15 04:26:53,242 - super_ai - INFO - 📈 trend_sub=explosive, lifecycle_sub=at_ath
+2025-12-15 05:26:53.46
+11f0b319
+User
+2025-12-15 04:26:53,468 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility', 'fibonacci_retracement', 'at_fibonacci_level', 'trend_sub', 'lifecycle_sub']
+2025-12-15 09:43:07.87
+11f0b319
+User
+2025-12-15 08:43:07,873 - super_ai - INFO - 📈 trend_sub=explosive, lifecycle_sub=mid_decline

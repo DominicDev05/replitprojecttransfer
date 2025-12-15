@@ -1,0 +1,89 @@
+2025-12-12 16:14:00.16
+e75dd0e5
+User
+2025-12-12 15:14:00,160 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for TiKZ unicorn in Sparks of AGI: Security BLOCKED by holders: high_holder_concentration (top_holder_pct=0.3426699688745496, top5_combined_pct=0.5382159867532612, top10_combined_pct=0.7311365383389286)
+
+2025-12-12 16:14:03.20
+e75dd0e5
+User
+2025-12-12 15:14:03,205 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: Ay5hK93c REJECTED - high_holder_concentration (2.99s)
+2025-12-12 16:14:03.83
+e75dd0e5
+User
+2025-12-12 15:14:03,835 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Brother Merry Christmas: Security BLOCKED by holders: high_holder_concentration (top_holder_pct=0.2573306065875292, top5_combined_pct=0.4794644639857154, top10_combined_pct=0.696025174274389)
+2025-12-12 16:17:10.74
+e75dd0e5
+User
+2025-12-12 15:17:10,743 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: D7sTr4WX REJECTED - high_holder_concentration (4.36s)
+2025-12-12 16:17:11.28
+e75dd0e5
+User
+2025-12-12 15:17:11,281 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Disneyfication: Security BLOCKED by holders: high_holder_concentration (top_holder_pct=0.254365458351802, top5_combined_pct=0.546037413781004, top10_combined_pct=0.7379452638884347)
+2025-12-12 16:17:15.11
+e75dd0e5
+User
+2025-12-12 15:17:15,112 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: CyxGdY2R REJECTED - high_holder_concentration (3.23s)
+2025-12-12 16:17:15.63
+e75dd0e5
+User
+2025-12-12 15:17:15,634 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for TiKZ unicorn in Sparks of AGI: Security BLOCKED by holders: high_holder_concentration (top_holder_pct=0.3259631174220067, top5_combined_pct=0.540596088670155, top10_combined_pct=0.737102029799466)
+2025-12-12 16:17:23.14
+e75dd0e5
+User
+2025-12-12 15:17:23,144 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: Ay5hK93c REJECTED - high_holder_concentration (2.95s)
+2025-12-12 16:17:23.63
+e75dd0e5
+User
+2025-12-12 15:17:23,636 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Brother Merry Christmas: Security BLOCKED by holders: high_holder_concentration (top_holder_pct=0.2552832619737488, top5_combined_pct=0.47802948412065954, top10_combined_pct=0.6951871954540763)
+2025-12-12 16:20:32.56
+e75dd0e5
+User
+2025-12-12 15:20:32,561 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: CyxGdY2R REJECTED - high_holder_concentration (4.23s)
+2025-12-12 16:20:33.09
+e75dd0e5
+User
+2025-12-12 15:20:33,099 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for TiKZ unicorn in Sparks of AGI: Security BLOCKED by holders: high_holder_concentration (top_holder_pct=0.32712803610732794, top5_combined_pct=0.5479801694618025, top10_combined_pct=0.7428250250452705)
+2025-12-12 16:20:36.83
+e75dd0e5
+User
+2025-12-12 15:20:36,837 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 8maoRaiR REJECTED - high_holder_concentration (3.63s)
+2025-12-12 16:20:37.32
+e75dd0e5
+User
+2025-12-12 15:20:37,320 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Bloomed Terminal: Security BLOCKED by holders: high_holder_concentration (top_holder_pct=0.3716590791853095, top5_combined_pct=0.6114801777888008, top10_combined_pct=0.7710567659248737)
+2025-12-12 16:20:41.12
+e75dd0e5
+User
+2025-12-12 15:20:41,128 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: Efgn9PCL REJECTED - high_holder_concentration (3.25s)
+2025-12-12 16:20:41.60
+e75dd0e5
+User
+2025-12-12 15:20:41,608 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Imagine The Smell: Security BLOCKED by holders: high_holder_concentration (top_holder_pct=0.28465568976990824, top5_combined_pct=0.49264723782702047, top10_combined_pct=0.7096615291062727)
+2025-12-12 17:00:13.15
+eab0d24d
+User
+2025-12-12 16:00:13,149 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 4GXLXjy3 REJECTED - high_holder_concentration (4.11s)
+2025-12-12 17:00:13.69
+eab0d24d
+User
+2025-12-12 16:00:13,696 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Samuel the Baby Turtle: Security BLOCKED by holders: high_holder_concentration (top_holder_pct=0.10238609772685604, top5_combined_pct=0.31230425256208455, top10_combined_pct=0.5018361755768574)
+2025-12-12 17:03:27.60
+eab0d24d
+User
+2025-12-12 16:03:27,608 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 4GXLXjy3 REJECTED - high_holder_concentration (4.21s)
+2025-12-12 17:03:28.48
+eab0d24d
+User
+2025-12-12 16:03:28,489 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Samuel the Baby Turtle: Security BLOCKED by holders: high_holder_concentration (top_holder_pct=0.10221878254212242, top5_combined_pct=0.31440089419810274, top10_combined_pct=0.5052893375184668)
+2025-12-12 22:36:14.07
+4e1a85a9
+User
+2025-12-12 21:36:14,070 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: HHqKgGHc REJECTED - high_holder_concentration (4.10s)
+2025-12-12 22:36:14.56
+4e1a85a9
+User
+2025-12-12 21:36:14,566 - __main__ - WARNING - ❌ SECURITY VERIFICATION FAILED for Official Groyper: Security BLOCKED by holders: high_holder_concentration (top_holder_pct=0.08402970042187503, top5_combined_pct=0.3170183686963842, top10_combined_pct=0.5397090272559046)
+2025-12-15 12:19:28.39
+11f0b319
+User
+>>> TOKEN DATA KEYS: ['name', 'symbol', 'address', 'market_cap', 'liquidity', 'price', 'created_at', 'source', 'age_hours', 'vol_5min', 'volume_5min', 'volume_30min_avg', 'is_reevaluation', 'volume_24h', 'volume_5m', 'dex_verified', 'verification_source', 'pair_address', 'labels', 'liquidityLocked', 'boosts', 'info', 'dex_id', 'dex_pair_count', 'trend_direction', 'trend_score', 'lifecycle_stage', 'chart_analysis_available', 'is_bullish_trend', 'chart_confidence', 'security_verification', 'security_verified', 'security_confidence_penalty', 'whale_activity_tier', 'whale_buy_ratio', 'top_holder_pct', 'top5_combined_pct', 'holder_concentration', 'wallet_cluster_risk', 'lp_lock_pct', 'indicators', 'analysis_available', 'peak_distance_pct', 'h1_change', 'h4_change', 'h24_change', 'momentum_score', 'price_momentum', 'price_slope', 'price_velocity_h1', 'price_velocity_h6', 'support_level', 'resistance_level', 'support_strength', 'resistance_strength', 'support_proximity', 'resistance_proximity', 'distance_to_support_pct', 'distance_to_resistance_pct', 'all_support_levels', 'all_resistance_levels', 'fib_levels', 'support_resistance_available', 'social_score', 'social_available', 'social_boost', 'social_status', 'tweet_count', 'unique_users', 'avg_engagement', 'engagement_ratio', 'narrative_match', 'historical_analysis', 'conviction_score', 'entry_confidence', 'ai_confidence', 'signal_category', 'volume_profile', 'volatility', 'super_ai_result_for_db', 'exhaustion_score', 'exhaustion_level', 'exhaustion_reasoning', 'ai_reasoning', 'confidence_percentage', 'ml_confidence_used', 'bullish_prediction_type', 'super_ai_engine_version', 'super_ai_result', 'confidence_score', 'signal_type', 'risk_level']
