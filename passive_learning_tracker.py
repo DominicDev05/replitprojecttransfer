@@ -81,6 +81,19 @@ class PassiveLearningState:
     missed_moonshot: bool = False  # Did token do 10x+ after we exited?
     max_roi_after_exit: float = 0.0  # Maximum ROI achieved after exit (for learning)
     
+    # 🎓 Dec 15, 2025: Multi-Timeframe Checkpoint Tracking
+    # Track completed checkpoints: {checkpoint_type: timestamp_completed}
+    completed_checkpoints: Optional[Dict] = None
+    # ATH tracking with timestamp for learning
+    ath_timestamp_after_exit: float = 0.0  # When did ATH occur after exit?
+    # Support/resistance at exit for S/R interaction tracking
+    support_at_exit: float = 0.0
+    resistance_at_exit: float = 0.0
+    # Exit signal ID for database linking
+    exit_signal_id: Optional[int] = None
+    # Max drawdown since exit (for "avoided dump" classification)
+    max_drawdown_since_exit: float = 0.0
+    
     def to_dict(self) -> dict:
         """Convert to dictionary for JSON storage"""
         data = asdict(self)
@@ -120,6 +133,18 @@ class PassiveLearningTracker:
         self.dead_stagnant_hours = 24   # No movement for 24h = dead
         self.significant_movement_pct = 10.0  # 10% move = significant
         self.max_learning_days = 7      # Track for max 7 days
+        
+        # 🎓 Dec 15, 2025: Multi-timeframe checkpoint configuration
+        # Checkpoints to record: (name, hours_after_exit)
+        self.checkpoint_schedule = [
+            ('30min', 0.5),
+            ('1h', 1.0),
+            ('4h', 4.0),
+            ('8h', 8.0),
+            ('24h', 24.0),
+            ('72h', 72.0),
+            ('7d', 168.0),
+        ]
         
         # 🔥 FIX (Nov 29, 2025): Instance-level lock and queue for thread-safe DB writes
         self._queue_lock = threading.Lock()
@@ -350,6 +375,8 @@ class PassiveLearningTracker:
             old_peak_mc = state.peak_mc_after_exit
             state.peak_mc_after_exit = state.current_market_cap
             state.peak_price_after_exit = state.current_price
+            # 🎓 Dec 15, 2025: Track WHEN ATH occurred for learning
+            state.ath_timestamp_after_exit = time.time()
             
             # 🎯 DATABASE UPDATE: Update max_roi_pct in exit_signals table (using zero-safe helper)
             peak_roi_pct = self._calculate_roi_pct(state.peak_mc_after_exit, state.exit_market_cap)
@@ -387,6 +414,13 @@ class PassiveLearningTracker:
         # Calculate peak ROI safely using helper
         peak_roi_pct = self._calculate_roi_pct(state.peak_mc_after_exit, state.exit_market_cap)
         logger.info(f"📊 {state.symbol}: ${state.current_market_cap:,.0f} MC ({state.current_roi_vs_exit:+.1f}% vs exit) | Peak: +{peak_roi_pct:.1f}%")
+        
+        # 🎓 Dec 15, 2025: Track max drawdown since exit (for "avoided dump" classification)
+        if state.current_roi_vs_exit < state.max_drawdown_since_exit:
+            state.max_drawdown_since_exit = state.current_roi_vs_exit
+        
+        # 🎓 Dec 15, 2025: Record multi-timeframe checkpoints
+        self._record_checkpoint_if_due(state)
         
         # Check if we should stop learning
         should_stop, reason = self._should_stop_learning(state)
@@ -640,6 +674,154 @@ class PassiveLearningTracker:
                 
         except Exception as e:
             logger.error(f"   ❌ Failed to update database peak ROI: {e}")
+            try:
+                from app import db as db_instance
+                db_instance.session.rollback()
+            except:
+                pass
+    
+    def _record_checkpoint_if_due(self, state: PassiveLearningState):
+        """
+        🎓 Dec 15, 2025: Record multi-timeframe checkpoints to database
+        
+        Checks if any checkpoint is due based on time since exit, and records it.
+        Checkpoints: 30min, 1h, 4h, 8h, 24h, 72h, 7days
+        """
+        if state.completed_checkpoints is None:
+            state.completed_checkpoints = {}
+        
+        hours_since_exit = (time.time() - state.exit_time) / 3600
+        
+        for checkpoint_type, checkpoint_hours in self.checkpoint_schedule:
+            # Skip if already completed
+            if checkpoint_type in state.completed_checkpoints:
+                continue
+            
+            # Check if this checkpoint is due (with 10% tolerance)
+            if hours_since_exit >= checkpoint_hours * 0.9:
+                self._record_single_checkpoint(state, checkpoint_type, checkpoint_hours)
+                state.completed_checkpoints[checkpoint_type] = time.time()
+                logger.info(f"🎯 Recorded {checkpoint_type} checkpoint for {state.symbol}")
+    
+    def _record_single_checkpoint(self, state: PassiveLearningState, checkpoint_type: str, checkpoint_hours: float):
+        """
+        Record a single checkpoint to exit_learning_checkpoints table
+        
+        Captures:
+        - Current price/MC at checkpoint
+        - ATH since exit (and when it happened)
+        - Support/resistance interaction
+        - Learning classification for this checkpoint
+        """
+        try:
+            from models import ExitLearningCheckpoints, ExitSignal
+            from app import app, db
+            from datetime import datetime
+            
+            with app.app_context():
+                # Find the exit signal ID if not already cached
+                if not state.exit_signal_id:
+                    exit_signal = ExitSignal.query.filter_by(
+                        token_address=state.address
+                    ).order_by(ExitSignal.exit_timestamp.desc()).first()
+                    
+                    if exit_signal:
+                        state.exit_signal_id = exit_signal.id
+                        # Also capture support/resistance at exit if available
+                        state.support_at_exit = exit_signal.support_level or 0.0
+                        state.resistance_at_exit = exit_signal.resistance_level or 0.0
+                    else:
+                        logger.warning(f"⚠️ No exit_signal found for {state.symbol} - skipping checkpoint")
+                        return
+                
+                # Calculate ROI metrics
+                roi_vs_exit = self._calculate_roi_pct(state.current_market_cap, state.exit_market_cap)
+                roi_vs_entry = self._calculate_roi_pct(state.current_market_cap, state.entry_market_cap)
+                ath_roi_since_exit = self._calculate_roi_pct(state.peak_mc_after_exit, state.exit_market_cap)
+                
+                # Calculate hours to ATH
+                hours_to_ath = None
+                if state.ath_timestamp_after_exit > 0:
+                    hours_to_ath = (state.ath_timestamp_after_exit - state.exit_time) / 3600
+                
+                # Determine checkpoint outcome classification
+                # MISSED_UPSIDE: ATH since exit is significantly higher than current
+                # OPTIMAL_EXIT: Token dropped or stayed flat after exit
+                # AVOIDED_DUMP: Token crashed significantly after exit
+                if ath_roi_since_exit >= 50:  # Token went up 50%+ since we exited
+                    checkpoint_outcome = "MISSED_UPSIDE"
+                    missed_upside_pct = ath_roi_since_exit
+                    avoided_dump_pct = None
+                elif roi_vs_exit <= -30:  # Token crashed 30%+ since we exited
+                    checkpoint_outcome = "AVOIDED_DUMP"
+                    missed_upside_pct = None
+                    avoided_dump_pct = abs(state.max_drawdown_since_exit) if state.max_drawdown_since_exit < 0 else abs(roi_vs_exit)
+                else:  # Token stayed relatively flat
+                    checkpoint_outcome = "OPTIMAL_EXIT"
+                    missed_upside_pct = ath_roi_since_exit if ath_roi_since_exit > 0 else None
+                    avoided_dump_pct = abs(state.max_drawdown_since_exit) if state.max_drawdown_since_exit < 0 else None
+                
+                # Check support/resistance interaction
+                support_touched = False
+                support_broken = False
+                resistance_touched = False
+                resistance_broken = False
+                
+                if state.support_at_exit > 0 and state.current_price > 0:
+                    support_distance_pct = ((state.current_price - state.support_at_exit) / state.support_at_exit) * 100
+                    if support_distance_pct <= 5:  # Within 5% of support
+                        support_touched = True
+                    if support_distance_pct < -5:  # Below support by more than 5%
+                        support_broken = True
+                
+                if state.resistance_at_exit > 0 and state.current_price > 0:
+                    resistance_distance_pct = ((state.current_price - state.resistance_at_exit) / state.resistance_at_exit) * 100
+                    if resistance_distance_pct >= -5:  # Within 5% of resistance
+                        resistance_touched = True
+                    if resistance_distance_pct > 5:  # Above resistance by more than 5%
+                        resistance_broken = True
+                
+                # Create checkpoint record
+                checkpoint = ExitLearningCheckpoints(
+                    exit_signal_id=state.exit_signal_id,
+                    monitoring_session_id=None,  # Can be added later if needed
+                    token_address=state.address,
+                    token_symbol=state.symbol,
+                    exit_timestamp=datetime.fromtimestamp(state.exit_time),
+                    exit_price=state.exit_price,
+                    exit_market_cap=state.exit_market_cap,
+                    exit_roi_pct=state.exit_roi_pct,
+                    checkpoint_type=checkpoint_type,
+                    checkpoint_hours=checkpoint_hours,
+                    checkpoint_timestamp=datetime.utcnow(),
+                    current_price=state.current_price,
+                    current_market_cap=state.current_market_cap,
+                    current_roi_vs_entry=roi_vs_entry,
+                    roi_vs_exit=roi_vs_exit,
+                    ath_price_since_exit=state.peak_price_after_exit,
+                    ath_roi_since_exit=ath_roi_since_exit,
+                    ath_timestamp=datetime.fromtimestamp(state.ath_timestamp_after_exit) if state.ath_timestamp_after_exit > 0 else None,
+                    hours_to_ath=hours_to_ath,
+                    support_level_at_exit=state.support_at_exit if state.support_at_exit > 0 else None,
+                    support_touched=support_touched,
+                    support_broken=support_broken,
+                    resistance_level_at_exit=state.resistance_at_exit if state.resistance_at_exit > 0 else None,
+                    resistance_touched=resistance_touched,
+                    resistance_broken=resistance_broken,
+                    max_drawdown_since_exit=state.max_drawdown_since_exit if state.max_drawdown_since_exit < 0 else None,
+                    checkpoint_outcome=checkpoint_outcome,
+                    missed_upside_pct=missed_upside_pct,
+                    avoided_dump_pct=avoided_dump_pct
+                )
+                
+                db.session.add(checkpoint)
+                db.session.commit()
+                
+                logger.info(f"💾 Checkpoint {checkpoint_type} saved: {state.symbol} → {checkpoint_outcome}")
+                logger.info(f"   ROI vs exit: {roi_vs_exit:+.1f}%, ATH since exit: {ath_roi_since_exit:+.1f}%")
+                
+        except Exception as e:
+            logger.error(f"❌ Failed to record checkpoint {checkpoint_type} for {state.symbol}: {e}")
             try:
                 from app import db as db_instance
                 db_instance.session.rollback()

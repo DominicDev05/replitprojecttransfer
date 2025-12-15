@@ -1026,7 +1026,8 @@ class ExitChartPatterns(db.Model):
     
     id = db.Column(db.Integer, primary_key=True)
     
-    # Link to exit signal
+    # Link to exit signal - Dec 15, 2025: Added exit_signal_id for proper checkpoint linkage
+    exit_signal_id = db.Column(db.Integer, db.ForeignKey('exit_signals.id'), nullable=True, index=True)
     token_address = db.Column(db.String(64), nullable=False, index=True)
     token_name = db.Column(db.String(200))  # Nullable to support existing production data
     token_symbol = db.Column(db.String(50))
@@ -1304,4 +1305,150 @@ class TokenMonitoringEvents(db.Model):
         Index('idx_monitoring_event_token_time', 'token_address', 'event_timestamp'),
         Index('idx_monitoring_event_session', 'monitoring_session_id'),
         Index('idx_monitoring_event_type', 'event_type'),
+    )
+
+
+class ExitLearningCheckpoints(db.Model):
+    """
+    🎓 Exit Learning Checkpoints - Multi-Timeframe Post-Exit Tracking
+    
+    Records token performance at multiple intervals AFTER we exit:
+    30min, 1h, 4h, 8h, 24h, 72h, 7days
+    
+    This allows AI to learn:
+    - Did we sell too early? (token pumped after exit)
+    - Did we sell at the right time? (token stayed flat or dropped)
+    - What was the ATH after exit and when did it happen?
+    - Was the exit pattern a good predictor of future movement?
+    
+    Dec 15, 2025 - Created for Exit Pattern Learning System
+    """
+    __tablename__ = 'exit_learning_checkpoints'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Link to exit signal
+    exit_signal_id = db.Column(db.Integer, db.ForeignKey('exit_signals.id'), nullable=False, index=True)
+    monitoring_session_id = db.Column(db.String(64), index=True)
+    token_address = db.Column(db.String(64), nullable=False, index=True)
+    token_symbol = db.Column(db.String(50))
+    
+    # Exit reference data (snapshot at exit time)
+    exit_timestamp = db.Column(db.DateTime, nullable=False)
+    exit_price = db.Column(db.Float, nullable=False)
+    exit_market_cap = db.Column(db.Float)
+    exit_roi_pct = db.Column(db.Float, nullable=False)
+    
+    # Checkpoint timing
+    checkpoint_type = db.Column(db.String(20), nullable=False)  # 30min, 1h, 4h, 8h, 24h, 72h, 7d
+    checkpoint_hours = db.Column(db.Float, nullable=False)  # 0.5, 1, 4, 8, 24, 72, 168
+    checkpoint_timestamp = db.Column(db.DateTime, nullable=False)
+    
+    # Current state at checkpoint
+    current_price = db.Column(db.Float)
+    current_market_cap = db.Column(db.Float)
+    current_roi_vs_entry = db.Column(db.Float)  # ROI from our entry to checkpoint time
+    roi_vs_exit = db.Column(db.Float)  # How much price moved SINCE we exited
+    
+    # ATH tracking (from exit to this checkpoint)
+    ath_price_since_exit = db.Column(db.Float)  # Highest price reached between exit and checkpoint
+    ath_roi_since_exit = db.Column(db.Float)  # ROI if we had held to ATH
+    ath_timestamp = db.Column(db.DateTime)  # When ATH occurred
+    hours_to_ath = db.Column(db.Float)  # Hours from exit to ATH
+    
+    # Support/Resistance interaction tracking
+    support_level_at_exit = db.Column(db.Float)  # Support level when we exited
+    support_touched = db.Column(db.Boolean)  # Did price touch support after exit?
+    support_broken = db.Column(db.Boolean)  # Did price break below support?
+    resistance_level_at_exit = db.Column(db.Float)  # Resistance when we exited
+    resistance_touched = db.Column(db.Boolean)  # Did price touch resistance after exit?
+    resistance_broken = db.Column(db.Boolean)  # Did price break above resistance?
+    
+    # Drawdown tracking
+    max_drawdown_since_exit = db.Column(db.Float)  # Worst drawdown after exit (negative = down)
+    
+    # Learning classification at this checkpoint
+    checkpoint_outcome = db.Column(db.String(30))  # MISSED_UPSIDE, OPTIMAL_EXIT, AVOIDED_DUMP
+    missed_upside_pct = db.Column(db.Float)  # If MISSED_UPSIDE: how much we missed
+    avoided_dump_pct = db.Column(db.Float)  # If AVOIDED_DUMP: how much dump we avoided
+    
+    # Metadata
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    
+    __table_args__ = (
+        Index('idx_exit_checkpoint_signal', 'exit_signal_id'),
+        Index('idx_exit_checkpoint_type', 'checkpoint_type'),
+        Index('idx_exit_checkpoint_token', 'token_address'),
+        Index('idx_exit_checkpoint_outcome', 'checkpoint_outcome'),
+        UniqueConstraint('exit_signal_id', 'checkpoint_type', name='uq_exit_checkpoint_type'),
+    )
+
+
+class ExitCohortPenalties(db.Model):
+    """
+    🎯 Exit Cohort Penalties - Aggregated Learning from Similar Exit Patterns
+    
+    Groups similar exit patterns and calculates penalty weights based on outcomes.
+    When AI sees a similar exit pattern in the future, it applies these penalties
+    to raise exit thresholds if this pattern historically led to "sold too early".
+    
+    Cohort grouping by:
+    - Exit pattern fingerprint (RSI zone, momentum state, trend, support proximity)
+    - Market cap band at exit
+    - Exit trigger type (TP, SELL, AI_FULL)
+    - Hold time bucket
+    
+    Dec 15, 2025 - Created for Exit Pattern Learning System
+    """
+    __tablename__ = 'exit_cohort_penalties'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    
+    # Cohort identification (fingerprint)
+    cohort_hash = db.Column(db.String(128), nullable=False, unique=True, index=True)
+    
+    # Cohort defining features
+    rsi_zone = db.Column(db.String(20))  # oversold, neutral, overbought
+    momentum_state = db.Column(db.String(20))  # strong_up, weak_up, neutral, weak_down, strong_down
+    trend_direction = db.Column(db.String(20))  # uptrend, downtrend, sideways
+    support_proximity = db.Column(db.String(20))  # at_support, near_support, mid_range, near_resistance, at_resistance
+    market_cap_band = db.Column(db.String(20))  # tiny(<100K), small(100-500K), medium(500K-2M), large(>2M)
+    exit_trigger_type = db.Column(db.String(20))  # TP_1, TP_2, TP_3, SELL, AI_FULL
+    hold_time_bucket = db.Column(db.String(20))  # flash(<1h), short(1-4h), medium(4-24h), long(>24h)
+    
+    # Aggregated statistics
+    sample_size = db.Column(db.Integer, default=0)  # Number of exits in this cohort
+    
+    # Early exit rate and penalty
+    early_exit_count = db.Column(db.Integer, default=0)  # Exits classified as SOLD_TOO_EARLY
+    early_exit_rate = db.Column(db.Float, default=0.0)  # % of exits that were too early
+    avg_missed_upside = db.Column(db.Float, default=0.0)  # Average % upside missed
+    max_missed_upside = db.Column(db.Float, default=0.0)  # Worst case missed upside
+    
+    # Late exit tracking
+    late_exit_count = db.Column(db.Integer, default=0)  # Exits classified as SOLD_TOO_LATE
+    late_exit_rate = db.Column(db.Float, default=0.0)
+    
+    # Optimal exit tracking
+    optimal_exit_count = db.Column(db.Integer, default=0)  # Exits classified as OPTIMAL
+    optimal_exit_rate = db.Column(db.Float, default=0.0)
+    
+    # Penalty weights (applied to future exits matching this cohort)
+    penalty_weight = db.Column(db.Float, default=0.0)  # 0.0 = no penalty, 1.0 = max penalty
+    confidence = db.Column(db.Float, default=0.0)  # Confidence in penalty (based on sample size)
+    threshold_boost_pct = db.Column(db.Float, default=0.0)  # How much to raise exit thresholds (e.g., +20%)
+    
+    # Support-specific learning
+    avg_time_to_support_after_exit = db.Column(db.Float)  # Avg hours until support touched after exit
+    support_held_rate = db.Column(db.Float)  # % of times support held after exit
+    
+    # Decay and freshness
+    last_updated = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+    decay_weight = db.Column(db.Float, default=1.0)  # Decay older data (0.0-1.0)
+    
+    __table_args__ = (
+        Index('idx_cohort_penalty_weight', 'penalty_weight'),
+        Index('idx_cohort_early_exit_rate', 'early_exit_rate'),
+        Index('idx_cohort_sample_size', 'sample_size'),
+        Index('idx_cohort_rsi_momentum', 'rsi_zone', 'momentum_state'),
     )

@@ -2351,6 +2351,9 @@ class AIExitDecisionEngine:
         # 📊 LOG COMPREHENSIVE DECISION CONTEXT
         self._log_exit_decision_context(context, actions)
         
+        # 🎓 Dec 15, 2025: Apply cohort penalties from exit pattern learning
+        cohort_penalty = self._apply_cohort_penalty(context, actions)
+        
         # Find hold and exit actions
         hold_action = next((a for a in actions if a['type'] == 'hold'), None)
         exit_actions = [a for a in actions if a['type'] in ['partial', 'full']]
@@ -2367,6 +2370,11 @@ class AIExitDecisionEngine:
             # This fixes bel disaster where AI had 0.94 exit confidence but 0.55 threshold blocked it
             best_exit_score = max([a['score'] for a in exit_actions], default=0.0)
             context['exit_score'] = best_exit_score  # Add to context for threshold calculation
+            
+            # 🎓 Dec 15, 2025: Add cohort penalty data to context for threshold adjustment
+            if cohort_penalty:
+                context['cohort_penalty'] = cohort_penalty
+            
             threshold_result = dynamic_exit_threshold.calculate_threshold(context)
             dynamic_threshold = threshold_result['threshold']
             
@@ -2409,6 +2417,85 @@ class AIExitDecisionEngine:
             best_action = self._adjust_action_with_historical_learning(best_action, historical_context)
         
         return best_action
+    
+    def _apply_cohort_penalty(self, context: Dict[str, Any], actions: List[Dict[str, Any]]) -> Optional[Dict[str, Any]]:
+        """
+        🎓 Dec 15, 2025: Apply cohort penalties from exit pattern learning
+        
+        Looks up the current exit pattern in the cohort penalty database and applies
+        adjustments if this pattern historically led to "sold too early".
+        
+        Effects:
+        - Boosts HOLD score if cohort has high early_exit_rate
+        - Reduces exit scores proportionally to penalty_weight
+        - Logs the applied penalty for transparency
+        
+        Returns cohort penalty data if found, None otherwise
+        """
+        try:
+            from exit_cohort_aggregator import exit_cohort_aggregator
+            
+            # Build pattern data from context
+            # 🔧 Dec 15, 2025 FIX: Align context keys - check both naming conventions
+            pattern_data = {
+                'rsi': context.get('rsi'),
+                'momentum_score': context.get('momentum_score'),
+                'trend_direction': context.get('trend_direction'),
+                # Handle both naming conventions: distance_from_support_pct and distance_to_support_pct
+                'distance_to_support_pct': context.get('distance_from_support_pct') or context.get('distance_to_support_pct'),
+                'distance_to_resistance_pct': context.get('distance_from_resistance_pct') or context.get('distance_to_resistance_pct'),
+                'market_cap': context.get('current_market_cap') or context.get('market_cap'),
+                'exit_type': context.get('pending_exit_type', 'UNKNOWN'),  # What type of exit we're considering
+                'hours_held': context.get('time_in_position_minutes', 0) / 60 if context.get('time_in_position_minutes') else None,
+            }
+            
+            # Look up cohort penalty
+            cohort_penalty = exit_cohort_aggregator.get_penalty_for_pattern(pattern_data)
+            
+            if not cohort_penalty:
+                return None
+            
+            # Check if penalty is significant enough to apply
+            if cohort_penalty['penalty_weight'] < 0.1:
+                logger.debug(f"🎓 Cohort penalty too small ({cohort_penalty['penalty_weight']:.2f}) - not applying")
+                return cohort_penalty
+            
+            # Apply penalty to actions
+            penalty_weight = cohort_penalty['penalty_weight']
+            early_exit_rate = cohort_penalty['early_exit_rate']
+            avg_missed_upside = cohort_penalty['avg_missed_upside']
+            threshold_boost = cohort_penalty['threshold_boost_pct']
+            
+            logger.info(f"🎓 COHORT PENALTY APPLIED (Exit Pattern Learning)")
+            logger.info(f"   Cohort: {cohort_penalty['cohort_hash'][:8]}... ({cohort_penalty['sample_size']} samples)")
+            logger.info(f"   Early Exit Rate: {early_exit_rate:.0%}")
+            logger.info(f"   Avg Missed Upside: {avg_missed_upside:.1f}%")
+            logger.info(f"   Penalty Weight: {penalty_weight:.2f}")
+            logger.info(f"   Threshold Boost: +{threshold_boost:.0f}%")
+            
+            # Boost HOLD action score
+            for action in actions:
+                if action['type'] == 'hold':
+                    old_score = action['score']
+                    # Boost hold score by penalty weight (max +0.3)
+                    hold_boost = min(0.3, penalty_weight * 0.5)
+                    action['score'] += hold_boost
+                    action['reasoning'] = f"{action.get('reasoning', '')} [COHORT PENALTY: +{hold_boost:.2f} hold boost - {early_exit_rate:.0%} early exits in similar patterns]"
+                    logger.info(f"   🛡️ HOLD score boosted: {old_score:.3f} → {action['score']:.3f} (+{hold_boost:.2f})")
+                
+                elif action['type'] in ['partial', 'full']:
+                    old_score = action['score']
+                    # Reduce exit score by penalty weight (max -0.2)
+                    exit_penalty = min(0.2, penalty_weight * 0.3)
+                    action['score'] -= exit_penalty
+                    action['reasoning'] = f"{action.get('reasoning', '')} [COHORT PENALTY: -{exit_penalty:.2f} - learned from {early_exit_rate:.0%} early exits]"
+                    logger.info(f"   📉 {action['type'].upper()} score reduced: {old_score:.3f} → {action['score']:.3f} (-{exit_penalty:.2f})")
+            
+            return cohort_penalty
+            
+        except Exception as e:
+            logger.error(f"❌ Failed to apply cohort penalty: {e}")
+            return None
     
     def _calculate_optimal_partial_percent(self, context: Dict[str, Any]) -> float:
         """
@@ -3402,6 +3489,8 @@ class AIExitDecisionEngine:
             
             # Extract pattern data matching database schema
             exit_pattern = ExitChartPatterns(
+                # 🔗 Dec 15, 2025: Link to exit signal for proper checkpoint aggregation
+                exit_signal_id=exit_signal_id,
                 # Token identification
                 token_address=token_data.get('address', ''),
                 token_symbol=token_data.get('symbol', ''),
