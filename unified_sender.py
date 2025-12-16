@@ -1191,7 +1191,7 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 logger.info(f"✅ [DATABASE VERIFY] ExitSignal ID {record_id} confirmed in database!")
             else:
                 logger.error(f"🚨 [DATABASE VERIFY FAILED] ExitSignal ID {record_id} NOT FOUND after commit!")
-                return False
+                return None  # 🎓 Return None instead of False for exit_signal_id tracking
             
             # Production logger call
             try:
@@ -1212,7 +1212,8 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
             except Exception as log_error:
                 logger.warning(f"⚠️ Production logger failed (non-fatal): {log_error}")
             
-            return True
+            # 🎓 Dec 16, 2025: Return record_id for passive learning checkpoint linkage
+            return record_id
         except Exception as e:
             logger.error(f"❌ [DATABASE EXIT WRITE FAILED] Token: {token_name}, Error: {e}")
             logger.error(f"❌ [DATABASE] Exception type: {type(e).__name__}")
@@ -1244,23 +1245,27 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
     
     # 🔥 CRITICAL FIX: Use the NEW retry wrapper with engine disposal
     # This replaces the old deprecated _db_operation_with_retry which could silently fail
-    # 🔥 FIX Nov 29, 2025: Capture return value - was being ignored, always setting True!
+    # 🎓 Dec 16, 2025: Now returns record_id (int) instead of True/False for passive learning
     logger.error(f"🔥 [RETRY WRAPPER] ABOUT TO CALL _db_retry_with_engine_refresh for {token_name}, exit_type={exit_type}")
+    exit_signal_id = None
     try:
-        exit_write_success = _db_retry_with_engine_refresh(_do_exit_write, f"exit_signal_write_{token_name}", max_retries=5)
-        logger.error(f"🔥 [RETRY WRAPPER] RETURNED from _db_retry_with_engine_refresh: success={exit_write_success}")
-        if exit_write_success:
-            logger.info(f"✅ [EXIT WRITE] Successfully saved exit signal for {token_name}")
+        exit_signal_id = _db_retry_with_engine_refresh(_do_exit_write, f"exit_signal_write_{token_name}", max_retries=5)
+        logger.error(f"🔥 [RETRY WRAPPER] RETURNED from _db_retry_with_engine_refresh: exit_signal_id={exit_signal_id}")
+        if exit_signal_id:
+            logger.info(f"✅ [EXIT WRITE] Successfully saved exit signal for {token_name} (ID: {exit_signal_id})")
         else:
-            logger.error(f"🚨 [EXIT WRITE] Write returned False for {token_name} - validation or session issue!")
+            logger.error(f"🚨 [EXIT WRITE] Write returned None for {token_name} - validation or session issue!")
     except Exception as write_error:
-        exit_write_success = False
+        exit_signal_id = None
         logger.error(f"🚨 [EXIT WRITE] All retries failed for {token_name}: {write_error}")
         logger.error(f"🚨 [EXIT WRITE] Exception type: {type(write_error).__name__}")
         # 🔥 CRITICAL: Log the underlying error for StatementError/DBAPIError
         underlying = getattr(write_error, 'orig', None)
         if underlying:
             logger.error(f"🚨 [EXIT WRITE] UNDERLYING ERROR: {underlying}")
+    
+    # 🎓 For backward compatibility, exit_write_success is True if we got a record ID
+    exit_write_success = exit_signal_id is not None
     
     # 🔥 CRITICAL FIX: Update token_performance AFTER exit write completes
     # This prevents nested app.app_context() and session conflicts
@@ -1293,7 +1298,8 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
             except Exception as log_error:
                 logger.warning(f"⚠️ Production logger failed (non-fatal): {log_error}")
     
-    return exit_write_success
+    # 🎓 Dec 16, 2025: Return tuple (success, exit_signal_id) for passive learning
+    return exit_write_success, exit_signal_id
 
 def format_enhanced_signal_message(token_data: Dict, signal_type: str, conviction_score: int, ai_reasoning: str) -> str:
     """Create properly formatted signal message with clean numbers and AI confidence"""
@@ -2099,8 +2105,11 @@ class TelegramSignalService:
                 hours_held = token_data.get('hours_held', None)
                 max_roi = token_data.get('max_roi', roi_percent)
                 logger.error(f"🔍 [TRACE] Calling _record_exit_to_database(exit_type='TP_{level}', roi={roi_percent:.1f}%, hours={hours_held}, tp_sequence={tp_number})")
-                db_write_success = _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result, tp_sequence=tp_number)
-                logger.error(f"🔍 [TRACE] _record_exit_to_database returned: {db_write_success}")
+                db_write_success, exit_signal_id = _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result, tp_sequence=tp_number)
+                logger.error(f"🔍 [TRACE] _record_exit_to_database returned: success={db_write_success}, exit_signal_id={exit_signal_id}")
+                # 🎓 Dec 16, 2025: Store exit_signal_id in token_data for passive learning
+                if exit_signal_id:
+                    token_data['exit_signal_id'] = exit_signal_id
                 
                 # 🔥 FIX: Update tp_count in SignalHistory for accurate TP numbering
                 try:
@@ -2287,8 +2296,11 @@ class TelegramSignalService:
                 entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
                 max_roi = token_data.get('max_roi', roi_percent)
                 logger.error(f"🔍 [TRACE] Calling _record_exit_to_database(exit_type='{signal_type}', roi={roi_percent:.1f}%, hours={monitoring_hours}, tp_sequence=None)")
-                db_write_success = _record_exit_to_database(token_data, signal_type, roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result, tp_sequence=None)
-                logger.error(f"🔍 [TRACE] _record_exit_to_database returned: {db_write_success}")
+                db_write_success, exit_signal_id = _record_exit_to_database(token_data, signal_type, roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result, tp_sequence=None)
+                logger.error(f"🔍 [TRACE] _record_exit_to_database returned: success={db_write_success}, exit_signal_id={exit_signal_id}")
+                # 🎓 Dec 16, 2025: Store exit_signal_id in token_data for passive learning
+                if exit_signal_id:
+                    token_data['exit_signal_id'] = exit_signal_id
                 
                 # 🔥 CRITICAL: Check if database write failed (returns False on validation/retry failure)
                 if not db_write_success:

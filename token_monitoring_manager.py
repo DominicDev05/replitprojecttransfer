@@ -434,6 +434,7 @@ class TokenMonitor:
             from passive_learning_tracker import passive_learning_tracker
             
             # Build state data for passive learning
+            # 🎓 Dec 16, 2025: Include exit_signal_id for checkpoint linkage
             passive_state_data = {
                 'address': self.state.address,
                 'symbol': self.state.symbol,
@@ -446,10 +447,13 @@ class TokenMonitor:
                 'stop_reason': reason.value,
                 'entry_price': self.state.entry_price,
                 'entry_market_cap': self.state.entry_market_cap,
-                'entry_time': self.state.entry_time
+                'entry_time': self.state.entry_time,
+                # 🎓 Pass exit_signal_id if available (from TP/SELL signal saving)
+                'exit_signal_id': getattr(self.state, 'last_exit_signal_id', None)
             }
             
             passive_learning_tracker.start_learning(passive_state_data)
+            logger.info(f"🎓 Started passive learning with exit_signal_id={passive_state_data.get('exit_signal_id')}")
             
         except Exception as e:
             logger.error(f"❌ Failed to start passive learning: {e}")
@@ -1980,6 +1984,11 @@ class TokenMonitoringManager:
                     # Commit both exit_signal AND exit_pattern in same transaction
                     db.session.commit()
                     logger.info(f"💾 Saved TAKE_PROFIT signal to database: {state.name} ({outcome})")
+                    
+                    # 🎓 Dec 16, 2025: Store exit_signal_id for passive learning checkpoints
+                    # This enables the exit pattern learning system to link checkpoints to exit patterns
+                    state.last_exit_signal_id = exit_signal.id
+                    logger.info(f"🎓 Stored exit_signal_id={exit_signal.id} for passive learning")
                     
                     # Log to production logger
                     prod_log.database_write(

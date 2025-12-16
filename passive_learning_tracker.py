@@ -225,7 +225,9 @@ class PassiveLearningTracker:
             # 🌙 Moonshot tracking for learning
             moonshot_confidence_at_exit=moonshot_confidence,
             moonshot_classification_at_exit=moonshot_classification,
-            moonshot_signals_at_exit=moonshot_signals
+            moonshot_signals_at_exit=moonshot_signals,
+            # 🎓 Dec 16, 2025: Link to exit signal for checkpoint database records
+            exit_signal_id=state_data.get('exit_signal_id')
         )
         
         self.learning_states[address] = learning_state
