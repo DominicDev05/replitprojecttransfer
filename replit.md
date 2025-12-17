@@ -139,7 +139,7 @@ Performance data showed REVERSE correlation between AI confidence and outcomes:
 
 **Root Causes Fixed:**
 1. **Loose Winner Classification (FIXED)**: Raised threshold from 10% to 30% ROI. Now only meaningful profits are classified as "winners" for pattern matching. 10-29% ROI is now "marginal profit" and excluded from winner pool.
-2. **Penalty Cap Backfire (FIXED)**: Removed the logic that added excess penalties back to confidence. Now just logs the cap without artificially boosting risky tokens.
+2. **Penalty Cap Backfire (FIXED)**: Still enforces -40% cap internally, but removed the visible "+X% (penalty cap applied)" factor that made risky tokens appear to have positive factors. Cap is logged internally only.
 3. **Winner-Biased Boost (FIXED)**: Added win rate filter - now requires ≥50% win rate for full +25% boost. Poor win rate (<50%) only gets +8% reduced boost.
 
 **Files Modified**: super_ai_engine.py, buy_signal_ai_learning.py
