@@ -1,0 +1,101 @@
+2025-12-18 07:13:34.82
+bce1a422
+User
+Traceback (most recent call last):
+
+2025-12-18 07:13:34.82
+bce1a422
+User
+================================================================================
+2025-12-18 07:13:34.82
+bce1a422
+User
+✅ Database tables created/verified
+2025-12-18 07:13:34.82
+bce1a422
+User
+- Hard-coded thresholds REMOVED
+2025-12-18 07:13:34.82
+bce1a422
+User
+🛡️ Installing Telegram Network Guard...
+2025-12-18 07:13:34.82
+bce1a422
+User
+📊 Loading learned priors from exit performance analysis...
+2025-12-18 07:13:34.82
+bce1a422
+User
+🚫 TELEGRAM UNIVERSAL BLOCKER ACTIVE
+2025-12-18 07:13:34.82
+bce1a422
+User
+🤖 Starting Solana memecoin trading bot...
+2025-12-18 07:13:34.82
+bce1a422
+User
+================================================================================
+2025-12-18 07:13:34.82
+bce1a422
+User
+✅ Phase 1 Exit AI initialized successfully
+2025-12-18 07:13:34.82
+bce1a422
+User
+✅ Blocking old format reports with 'CONVERSION RATES' across ALL libraries
+2025-12-18 07:13:34.82
+bce1a422
+User
+- Learned from 368 historical exit outcomes
+2025-12-18 07:13:34.82
+bce1a422
+User
+============================================================
+2025-12-18 07:13:34.82
+bce1a422
+User
+✅ Web dashboard handled by deployment - skipping local verification
+2025-12-18 07:13:34.82
+bce1a422
+User
+============================================================
+2025-12-18 07:13:34.82
+bce1a422
+User
+✅ Telegram Network Guard active - all unauthorized sends will be blocked
+2025-12-18 07:13:34.82
+bce1a422
+User
+============================================================
+2025-12-18 07:13:34.82
+bce1a422
+User
+from unified_sender import signal_bus # BULLETPROOF DEDUPLICATION
+2025-12-18 07:13:34.82
+bce1a422
+User
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+2025-12-18 07:13:34.82
+bce1a422
+User
+File "/home/runner/workspace/unified_sender.py", line 988, in
+2025-12-18 07:13:34.82
+bce1a422
+User
+NameError: name 'Tuple' is not defined. Did you mean: 'tuple'?
+2025-12-18 07:13:34.82
+bce1a422
+User
+^^^^^
+2025-12-18 07:13:34.82
+bce1a422
+User
+tp_sequence: Optional[int] = None) -> Tuple[bool, Optional[int]]:
+2025-12-18 07:13:35.08
+bce1a422
+System
+command finished with error [sh -c python start_bot.py]: exit status 1
+2025-12-18 07:13:40.93
+bce1a422
+System
+crash loop detected

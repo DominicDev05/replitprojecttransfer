@@ -14,7 +14,7 @@ import logging
 import fcntl
 from collections import defaultdict
 from datetime import datetime, timedelta
-from typing import Dict, Any, Optional, Literal
+from typing import Dict, Any, Optional, Literal, Tuple
 from pathlib import Path
 from utils.debug_trace import debug_trace
 from hourly_metrics_db import HourlyMetricsDB
