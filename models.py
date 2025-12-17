@@ -333,6 +333,13 @@ class PassiveLearningState(db.Model):
     moonshot_signals_at_exit = db.Column(JSONB, nullable=False, server_default=text("'[]'::jsonb"), default=list)
     missed_moonshot = db.Column(db.Boolean, nullable=False, server_default=text('false'), default=False)
     
+    # 🎓 Dec 17, 2025: Checkpoint tracking for multi-timeframe learning
+    # Stores {checkpoint_type: timestamp} e.g. {"30min": 1702828800, "1h": 1702830600}
+    completed_checkpoints = db.Column(JSONB, nullable=False, server_default=text("'{}'::jsonb"), default=dict)
+    
+    # 🎓 Dec 17, 2025: Exit signal ID for checkpoint database linkage
+    exit_signal_id = db.Column(db.Integer, db.ForeignKey('exit_signals.id'), nullable=True, index=True)
+    
     # Timestamps
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)

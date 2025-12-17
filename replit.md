@@ -124,3 +124,34 @@ A `detail_matrix` tracks these 25 sub-factors across 5 categories for granular A
 -   **AsyncIO**: Asynchronous processing.
 -   **Requests Library**: HTTP client operations.
 -   **PostgreSQL**: Persistent data storage.
+
+## Known Issues & Bug Fixes
+
+### AI Confidence Reverse Correlation (Dec 17, 2025 - CRITICAL)
+**STATUS: DIAGNOSED, PENDING FIX APPROVAL**
+
+Performance data shows REVERSE correlation between AI confidence and outcomes:
+| Confidence Tier | Trades | Win Rate | Avg ROI |
+|-----------------|--------|----------|---------|
+| High (80%+)     | 10     | 30.0%    | -1.0%   |
+| Medium (65-79%) | 4      | 50.0%    | -4.2%   |
+| Low (<65%)      | 32     | 53.1%    | +0.6%   |
+
+**Root Causes Identified:**
+1. **Loose Winner Classification**: Tokens with final ROI >= 10% are classified as "winners" in pattern matching. This includes marginal trades that barely crossed the threshold but still create high-confidence matches.
+2. **Penalty Cap Backfire (super_ai_engine.py lines 653-658)**: When penalties exceed -40%, the excess is ADDED BACK to confidence. This artificially boosts confidence for genuinely risky tokens.
+3. **Winner-Biased Boost Without Win Rate Filter**: The +25% confidence boost for 3+ "profitable" matches doesn't verify the actual win rate of those historical patterns.
+
+**Files Involved**: super_ai_engine.py, buy_signal_ai_learning.py, adaptive_conviction_system.py
+
+### Exit Signal ID Propagation Fix (Dec 17, 2025)
+**STATUS: FIXED**
+- `send_full_exit()` now returns tuple `(success, exit_signal_id)` instead of just `bool`
+- `token_monitoring_manager.py` now captures and stores exit_signal_id on state for passive learning
+- Enables checkpoint recording to link to exit signals properly
+
+### Passive Learning Schema Update (Dec 17, 2025)
+**STATUS: FIXED - REQUIRES DB MIGRATION**
+- Added `completed_checkpoints` (JSONB) column to PassiveLearningState model
+- Added `exit_signal_id` column to PassiveLearningState model
+- User needs to add these columns to production database

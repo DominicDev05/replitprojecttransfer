@@ -2184,7 +2184,17 @@ class TokenMonitoringManager:
             
             # Send full exit signal with monitoring info
             roi_percent = state.current_roi_pct
-            telegram_success = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+            # 🎓 Dec 17, 2025: Capture both telegram success AND exit_signal_id for passive learning
+            exit_result = await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring=True, pattern_analysis=pattern_analysis, exit_score_result=exit_score_result)
+            
+            # Handle both tuple return (new) and bool return (legacy compatibility)
+            if isinstance(exit_result, tuple):
+                telegram_success, exit_signal_id = exit_result
+                if exit_signal_id:
+                    state.last_exit_signal_id = exit_signal_id
+                    logger.info(f"🎓 Stored exit_signal_id={exit_signal_id} from send_full_exit for passive learning")
+            else:
+                telegram_success = exit_result
             
             # Log to production logger
             prod_log.telegram_signal(

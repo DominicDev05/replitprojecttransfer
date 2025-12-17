@@ -985,7 +985,7 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                              entry_signal_type: str = "UNKNOWN", hours_held: Optional[float] = None,
                              max_roi: Optional[float] = None, pattern_analysis: Optional[Dict] = None,
                              ai_reasoning: Optional[str] = None, exit_score_result: Optional[Dict] = None,
-                             tp_sequence: Optional[int] = None) -> bool:
+                             tp_sequence: Optional[int] = None) -> Tuple[bool, Optional[int]]:
     """
     🔥 DATABASE PERSISTENCE: Record exit signal to PostgreSQL for AI learning.
     This data is critical for training the exit strategy AI.
@@ -2184,7 +2184,7 @@ class TelegramSignalService:
             logger.error(f"❌ [UnifiedSender] Error sending take-profit for {token_name}: {e}")
             return False
     
-    async def send_full_exit(self, token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None, exit_score_result: Optional[Dict[str, Any]] = None) -> bool:
+    async def send_full_exit(self, token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None, exit_score_result: Optional[Dict[str, Any]] = None) -> Tuple[bool, Optional[int]]:
         """Send full exit signal with ATOMIC PRE-SEND LOCKING to prevent race conditions"""
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
@@ -2208,7 +2208,7 @@ class TelegramSignalService:
                     time_since = current_time - last_send_time
                     logger.warning(f"🚫 [ATOMIC_DUPLICATE_BLOCKED] {signal_type} signal for {token_name} at {roi_percent:.1f}% sent {time_since:.1f}s ago (cooldown: 30s)")
                     logger.info(f"📊 [DEDUP_STATS] Dedup key: {dedup_key}, Last send: {last_send_time}, Current: {current_time}")
-                    return True
+                    return (True, None)  # 🎓 Return tuple: (success, exit_signal_id)
             
             # ✅ PRE-MARK as sent BEFORE sending (prevents race condition)
             self._memory_signals[dedup_key] = current_time
@@ -2229,7 +2229,10 @@ class TelegramSignalService:
             if not safety_check['safe']:
                 logger.error(f"🚫 [SAFETY_GUARD_BLOCKED] {token_name} exit: {safety_check['reason']}")
                 logger.error(f"🚫 CRITICAL: Blocking potentially dangerous exit signal to protect users")
-                return False  # Block signal completely
+                return (False, None)  # 🎓 Return tuple: (success, exit_signal_id)
+        
+        # 🎓 Dec 17, 2025: Initialize exit_signal_id for proper return
+        exit_signal_id = None
         
         try:
             # Use local formatting functions (bypassing blocked reliable_telegram_sender)
@@ -2346,7 +2349,8 @@ class TelegramSignalService:
                     except Exception as e:
                         logger.error(f"⚠️ Failed to track telegram failure: {e}")
             
-            return success
+            # 🎓 Dec 17, 2025: Return tuple (success, exit_signal_id) for passive learning
+            return (success, exit_signal_id if success else None)
             
         except Exception as e:
             # 🔒 ATOMIC CLEANUP: Remove pre-mark on exception (allow retry)
@@ -2368,7 +2372,7 @@ class TelegramSignalService:
                 logger.error(f"⚠️ Failed to cleanup pre-mark: {cleanup_error}")
             
             logger.error(f"❌ [UnifiedSender] Error sending exit signal for {token_name}: {e}")
-            return False
+            return (False, None)  # 🎓 Return tuple: (success, exit_signal_id)
     
     async def send_status(self, token_data: Dict, message: str) -> bool:
         """Status updates disabled per user request - only buy/take-profit/sell signals"""
@@ -2568,8 +2572,8 @@ async def send_take_profit(token_data: Dict, level: str, roi_percent: float, rea
     """Send take-profit signal through unified service"""
     return await signal_bus.send_take_profit(token_data, level, roi_percent, reason, monitoring_continues, from_active_monitoring, pattern_analysis, exit_score_result)
 
-async def send_full_exit(token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None, exit_score_result: Optional[Dict[str, Any]] = None) -> bool:
-    """Send full exit signal through unified service"""
+async def send_full_exit(token_data: Dict, roi_percent: float, reason: str, monitoring_hours: Optional[float] = None, from_active_monitoring: bool = False, pattern_analysis: Optional[Dict[str, Any]] = None, exit_score_result: Optional[Dict[str, Any]] = None) -> Tuple[bool, Optional[int]]:
+    """Send full exit signal through unified service. Returns (success, exit_signal_id)."""
     return await signal_bus.send_full_exit(token_data, roi_percent, reason, monitoring_hours, from_active_monitoring, pattern_analysis, exit_score_result)
 
 async def send_status(token_data: Dict, message: str) -> bool:
