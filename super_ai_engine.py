@@ -546,12 +546,19 @@ class SuperAIEngine:
             signal_routing = pattern_result.get('signal_routing', 'LEARNING')
             
             # 🆕 Dec 11, 2025: WINNER-BIASED PATTERN MATCHING
-            # Uses new routing logic based on profitable_matches count
-            if signal_routing == 'BUY_CANDIDATE' and profitable_matches >= 3:
+            # 🔧 FIX Dec 17, 2025: Added win rate filter - must have ≥50% win rate for full boost
+            # Uses new routing logic based on profitable_matches count AND win rate
+            if signal_routing == 'BUY_CANDIDATE' and profitable_matches >= 3 and win_rate >= 0.50:
                 boost = 25
                 confidence += boost
                 confidence_factors.append(f"+{boost}% (winner-biased: {profitable_matches} profitable matches, {win_rate:.0%} weighted WR)")
-                logger.info(f"✅ [WINNER-BIASED] {profitable_matches} profitable matches → +{boost}% confidence boost")
+                logger.info(f"✅ [WINNER-BIASED] {profitable_matches} profitable matches with {win_rate:.0%} WR → +{boost}% confidence boost")
+            elif signal_routing == 'BUY_CANDIDATE' and profitable_matches >= 3 and win_rate < 0.50:
+                # Has 3+ matches but win rate is poor - reduced boost
+                boost = 8
+                confidence += boost
+                confidence_factors.append(f"+{boost}% (mixed pattern: {profitable_matches} winners but {win_rate:.0%} WR < 50%)")
+                logger.warning(f"⚠️ [WINNER-BIASED] {profitable_matches} profitable matches BUT {win_rate:.0%} WR is below 50% → reduced +{boost}% boost")
             elif profitable_matches > 0 and profitable_matches < 3:
                 boost = 10
                 confidence += boost
@@ -651,11 +658,18 @@ class SuperAIEngine:
                     confidence_factors.append(f"-{penalty}% (suspicious volume {vol_mc_ratio:.1f}x)")
             
             # === PENALTY CAP: Max -40% total from penalties ===
+            # 🔧 FIX Dec 17, 2025: Properly clamp penalties WITHOUT adding a visible boost
+            # OLD BUG: When penalties > 40%, excess was added back AND shown as "+X% (penalty cap applied)"
+            #          This made risky tokens look BETTER than they were (high confidence = high penalties capped = bad tokens!)
+            # NEW: Restore confidence to the -40% level internally, but don't show it as a positive factor
             total_penalties = sum(abs(float(f.split('%')[0])) for f in confidence_factors if '-' in f)
             if total_penalties > 40:
                 excess = total_penalties - 40
+                # Restore the excess internally so net penalty is exactly -40%
                 confidence += excess
-                confidence_factors.append(f"+{excess:.0f}% (penalty cap applied)")
+                # Log as informational note, NOT as a positive confidence factor
+                # This prevents the "high penalties = high confidence boost" reverse correlation
+                logger.info(f"📊 [PENALTY CAP] Total penalties {total_penalties:.0f}% exceed cap, clamped to -40% (internal adjustment +{excess:.0f}%)")
             
             # Final confidence clamped to 0-100%
             final_confidence = max(0, min(100, confidence))

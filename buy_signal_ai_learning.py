@@ -171,13 +171,26 @@ class BuySignalAILearning:
                 "reason": f"Successful (meets target): {final_roi:.1f}% ROI in {holding_time_minutes:.0f}min (Worst: {worst_drawdown:.1f}%)"
             }
         
-        # ✅ PROFITABLE BUT BELOW TARGET: 10-59% ROI = Still learn from these!
+        # ✅ PROFITABLE BUT BELOW TARGET: 30-59% ROI = Still learn from these!
+        # 🔧 FIX Dec 17, 2025: Raised threshold from 10% to 30%
+        # OLD BUG: 10%+ = "winner" included marginal trades that created high-confidence matches but led to losses
+        # NEW: Only trades with meaningful profit (30%+) are classified as "winners" for pattern matching
+        if final_roi >= 30:
+            return {
+                "sustainable": False,
+                "clear_failure": False,
+                "is_profitable": True,  # ✅ Meaningfully profitable, used for pattern matching
+                "reason": f"Profitable but below target: {final_roi:.1f}% ROI (target is 60%+)"
+            }
+        
+        # MARGINAL PROFIT: 10-29% ROI = Don't use as "winner" for pattern matching
+        # These are too close to break-even to be reliable patterns
         if final_roi >= 10:
             return {
                 "sustainable": False,
                 "clear_failure": False,
-                "is_profitable": True,  # ✅ Still profitable, just below 60% target
-                "reason": f"Profitable but below target: {final_roi:.1f}% ROI (target is 60%+)"
+                "is_profitable": False,  # 🔧 NOT counted as winner - too marginal
+                "reason": f"Marginal profit: {final_roi:.1f}% ROI (below 30% winner threshold)"
             }
         
         # Clear losses: -20% or worse = UNPROFITABLE
