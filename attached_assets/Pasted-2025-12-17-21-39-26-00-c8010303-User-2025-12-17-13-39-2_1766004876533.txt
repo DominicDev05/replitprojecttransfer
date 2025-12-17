@@ -1,0 +1,105 @@
+2025-12-17 21:39:26.00
+c8010303
+User
+2025-12-17 13:39:26,004 - token_monitoring_manager - INFO - 🎓 Started passive learning with exit_signal_id=None
+
+2025-12-17 22:15:53.29
+c8010303
+User
+2025-12-17 14:15:53,295 - token_monitoring_manager - INFO - 🎓 Started passive learning with exit_signal_id=None
+2025-12-17 22:22:08.54
+c8010303
+User
+2025-12-17 14:22:08,542 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=282
+2025-12-17 22:22:10.98
+c8010303
+User
+2025-12-17 14:22:10,986 - token_monitoring_manager - INFO - 🎓 Stored exit_signal_id=283 for passive learning
+2025-12-17 23:25:54.20
+c8010303
+User
+2025-12-17 15:25:54,208 - unified_sender - ERROR - 🔥 [RETRY WRAPPER] RETURNED from _db_retry_with_engine_refresh: exit_signal_id=285
+2025-12-17 23:25:57.91
+c8010303
+User
+2025-12-17 15:25:57,919 - token_monitoring_manager - INFO - 🎓 Started passive learning with exit_signal_id=None
+2025-12-18 00:44:24.06
+c8010303
+User
+2025-12-17 16:44:24,061 - token_monitoring_manager - INFO - 🎓 Started passive learning with exit_signal_id=None
+2025-12-18 01:31:14.02
+c8010303
+User
+2025-12-17 17:31:14,027 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=287
+2025-12-18 01:31:16.90
+c8010303
+User
+2025-12-17 17:31:16,907 - token_monitoring_manager - INFO - 🎓 Stored exit_signal_id=288 for passive learning
+2025-12-18 01:42:43.76
+c8010303
+User
+2025-12-17 17:42:43,766 - token_monitoring_manager - INFO - 🎓 Stored exit_signal_id=290 for passive learning
+2025-12-18 01:58:28.29
+c8010303
+User
+2025-12-17 17:58:28,294 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=291
+2025-12-18 01:58:31.01
+c8010303
+User
+2025-12-17 17:58:31,013 - token_monitoring_manager - INFO - 🎓 Started passive learning with exit_signal_id=288
+2025-12-18 02:19:07.82
+c8010303
+User
+2025-12-17 18:19:07,822 - unified_sender - ERROR - 🔥 [RETRY WRAPPER] RETURNED from _db_retry_with_engine_refresh: exit_signal_id=292
+2025-12-18 02:19:10.54
+c8010303
+User
+2025-12-17 18:19:10,548 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=292
+2025-12-18 02:19:13.32
+c8010303
+User
+2025-12-17 18:19:13,329 - token_monitoring_manager - INFO - 🎓 Started passive learning with exit_signal_id=290
+2025-12-18 02:40:02.77
+c8010303
+User
+2025-12-17 18:40:02,773 - unified_sender - ERROR - 🔥 [RETRY WRAPPER] RETURNED from _db_retry_with_engine_refresh: exit_signal_id=293
+2025-12-18 02:40:04.17
+c8010303
+User
+2025-12-17 18:40:04,170 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=293
+2025-12-18 03:22:14.01
+c8010303
+User
+2025-12-17 19:22:14,012 - token_monitoring_manager - INFO - 🎓 Started passive learning with exit_signal_id=None
+2025-12-18 03:41:53.42
+c8010303
+User
+2025-12-17 19:41:53,423 - unified_sender - ERROR - 🔥 [RETRY WRAPPER] RETURNED from _db_retry_with_engine_refresh: exit_signal_id=295
+2025-12-18 03:41:54.80
+c8010303
+User
+2025-12-17 19:41:54,807 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=295
+2025-12-18 03:42:29.61
+c8010303
+User
+2025-12-17 19:42:29,614 - token_monitoring_manager - INFO - 🎓 Stored exit_signal_id=297 for passive learning
+2025-12-18 03:43:34.56
+c8010303
+User
+2025-12-17 19:43:34,560 - token_monitoring_manager - INFO - 🎓 Stored exit_signal_id=299 for passive learning
+2025-12-18 03:44:39.40
+c8010303
+User
+2025-12-17 19:44:39,404 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=300
+2025-12-18 03:44:41.83
+c8010303
+User
+2025-12-17 19:44:41,836 - token_monitoring_manager - INFO - 🎓 Stored exit_signal_id=301 for passive learning
+2025-12-18 03:44:45.94
+c8010303
+User
+2025-12-17 19:44:45,949 - token_monitoring_manager - INFO - 🎓 Started passive learning with exit_signal_id=301
+2025-12-18 03:52:24.61
+c8010303
+User
+2025-12-17 19:52:24,614 - token_monitoring_manager - INFO - 🎓 Started passive learning with exit_signal_id=None

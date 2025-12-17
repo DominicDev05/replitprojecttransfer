@@ -1,0 +1,105 @@
+2025-12-16 04:04:50.93
+1831b557
+User
+2025-12-15 20:04:50,934 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: True
+
+2025-12-16 04:29:04.67
+1831b557
+User
+2025-12-15 20:29:04,671 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: True
+2025-12-16 04:30:10.72
+1831b557
+User
+2025-12-15 20:30:10,726 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: True
+2025-12-16 05:17:29.19
+1831b557
+User
+2025-12-15 21:17:29,191 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: True
+2025-12-16 05:18:50.08
+1831b557
+User
+2025-12-15 21:18:50,085 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: True
+2025-12-16 05:20:12.59
+1831b557
+User
+2025-12-15 21:20:12,590 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: True
+2025-12-16 06:31:16.15
+6ddc55bd
+User
+2025-12-15 22:31:16,158 - unified_sender - ERROR - 🔍 [TRACE] Calling _record_exit_to_database(exit_type='TP_partial', roi=22.0%, hours=None, tp_sequence=1)
+2025-12-16 06:31:16.15
+6ddc55bd
+User
+2025-12-15 22:31:16,158 - unified_sender - ERROR - 🔍 [TRACE] About to call _record_exit_to_database for polydictions
+2025-12-16 06:31:16.15
+6ddc55bd
+User
+2025-12-15 22:31:16,158 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for polydictions, exit_type=TP_partial
+2025-12-16 08:23:10.47
+6ddc55bd
+User
+2025-12-16 00:23:10,475 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: False
+2025-12-16 09:31:35.17
+6ddc55bd
+User
+2025-12-16 01:31:35,177 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: False
+2025-12-16 11:58:56.42
+6ddc55bd
+User
+2025-12-16 03:58:56,421 - unified_sender - ERROR - 🔍 [TRACE] About to call _record_exit_to_database for WOOFLY
+2025-12-16 11:58:56.42
+6ddc55bd
+User
+2025-12-16 03:58:56,421 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for WOOFLY, exit_type=TP_partial
+2025-12-16 11:58:56.42
+6ddc55bd
+User
+2025-12-16 03:58:56,421 - unified_sender - ERROR - 🔍 [TRACE] Calling _record_exit_to_database(exit_type='TP_partial', roi=36.3%, hours=None, tp_sequence=1)
+2025-12-16 11:59:10.08
+6ddc55bd
+User
+2025-12-16 03:59:10,081 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: False
+2025-12-16 16:01:20.58
+6ddc55bd
+User
+2025-12-16 08:01:20,584 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: False
+2025-12-16 17:41:01.86
+6ddc55bd
+User
+2025-12-16 09:41:01,865 - unified_sender - ERROR - 🔍 [TRACE] About to call _record_exit_to_database for Avengers: Memeverse
+2025-12-16 17:41:15.43
+6ddc55bd
+User
+2025-12-16 09:41:15,433 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: False
+2025-12-16 17:50:00.73
+6ddc55bd
+User
+2025-12-16 09:50:00,733 - unified_sender - ERROR - 🔍 [TRACE] About to call _record_exit_to_database for Avengers: Memeverse
+2025-12-16 17:50:00.73
+6ddc55bd
+User
+2025-12-16 09:50:00,733 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for Avengers: Memeverse, exit_type=TP_partial
+2025-12-16 17:50:00.73
+6ddc55bd
+User
+2025-12-16 09:50:00,733 - unified_sender - ERROR - 🔍 [TRACE] Calling _record_exit_to_database(exit_type='TP_partial', roi=23.2%, hours=None, tp_sequence=3)
+2025-12-16 19:35:11.42
+6ddc55bd
+User
+2025-12-16 11:35:11,422 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for peppin, exit_type=SELL
+2025-12-16 19:35:25.25
+6ddc55bd
+User
+2025-12-16 11:35:25,253 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: False
+2025-12-16 21:21:45.04
+6ddc55bd
+User
+2025-12-16 13:21:45,040 - unified_sender - ERROR - 🔍 [TRACE] Calling _record_exit_to_database(exit_type='SELL', roi=-7.2%, hours=0.6219455149438646, tp_sequence=None)
+2025-12-16 21:21:45.04
+6ddc55bd
+User
+2025-12-16 13:21:45,040 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for Team Memes, exit_type=SELL
+2025-12-16 21:21:45.04
+6ddc55bd
+User
+2025-12-16 13:21:45,040 - unified_sender - ERROR - 🔍 [TRACE] About to call _record_exit_to_database for Team Memes

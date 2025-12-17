@@ -1,0 +1,104 @@
+2025-12-16 18:25:57.13
+6ddc55bd
+User
+2025-12-16 10:25:57,132 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Pet Card Generator, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 19:16:46.31
+6ddc55bd
+User
+2025-12-16 11:16:46,314 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tutto Passa Grandpa, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 19:16:55.63
+6ddc55bd
+User
+2025-12-16 11:16:55,629 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Tutto Passa Grandpa, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 19:35:15.58
+6ddc55bd
+User
+2025-12-16 11:35:15,587 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: peppin, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 19:35:24.68
+6ddc55bd
+User
+2025-12-16 11:35:24,689 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: peppin, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 20:51:21.59
+6ddc55bd
+User
+2025-12-16 12:51:21,597 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Forever, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 20:51:30.10
+6ddc55bd
+User
+2025-12-16 12:51:30,107 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Forever, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 21:21:45.44
+6ddc55bd
+User
+2025-12-16 13:21:45,440 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Team Memes, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 21:21:52.86
+6ddc55bd
+User
+2025-12-16 13:21:52,863 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Team Memes, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 21:21:58.11
+6ddc55bd
+User
+2025-12-16 13:21:58,110 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Team Memes, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 22:05:45.30
+6ddc55bd
+User
+2025-12-16 14:05:45,302 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Fears, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 22:05:52.68
+6ddc55bd
+User
+2025-12-16 14:05:52,688 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Fears, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 22:05:58.10
+6ddc55bd
+User
+2025-12-16 14:05:58,106 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Fears, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 22:28:12.03
+6ddc55bd
+User
+2025-12-16 14:28:12,031 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Pippin Phantom, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 22:28:15.31
+6ddc55bd
+User
+2025-12-16 14:28:15,313 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Pippin Phantom, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 22:28:20.77
+6ddc55bd
+User
+2025-12-16 14:28:20,771 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Pippin Phantom, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 22:40:01.41
+6ddc55bd
+User
+2025-12-16 14:40:01,417 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Pooppin, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 22:40:09.92
+6ddc55bd
+User
+2025-12-16 14:40:09,927 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Pooppin, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 23:23:18.75
+c8010303
+User
+2025-12-16 15:23:18,755 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: The Cycle Survivor, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-16 23:23:27.68
+c8010303
+User
+2025-12-16 15:23:27,688 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: The Cycle Survivor, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-17 00:30:28.62
+c8010303
+User
+2025-12-16 16:30:28,621 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: The Predictooorrr, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-17 00:30:34.35
+c8010303
+User
+2025-12-16 16:30:34,359 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: The Predictooorrr, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-17 00:30:39.61
+c8010303
+User
+2025-12-16 16:30:39,619 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: The Predictooorrr, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-17 02:03:09.69
+c8010303
+User
+2025-12-16 18:03:09,694 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: JEET, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-17 02:03:12.95
+c8010303
+User
+2025-12-16 18:03:12,951 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: JEET, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
+2025-12-17 02:03:18.20
+c8010303
+User
+2025-12-16 18:03:18,203 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: JEET, Error: (psycopg2.errors.UndefinedColumn) column "exit_signal_id" of relation "exit_chart_patterns" does not exist
