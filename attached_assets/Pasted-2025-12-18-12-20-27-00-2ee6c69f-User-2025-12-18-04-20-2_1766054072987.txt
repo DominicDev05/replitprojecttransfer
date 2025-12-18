@@ -1,0 +1,109 @@
+2025-12-18 12:20:27.00
+2ee6c69f
+User
+2025-12-18 04:20:27,001 - chart_pattern_saver - INFO - Session ID: e5e4492e-4cfd-4c...
+
+2025-12-18 13:09:34.92
+2ee6c69f
+User
+2025-12-18 05:09:34,929 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for asdf (Gz6eMFr4...)
+2025-12-18 13:09:34.92
+2ee6c69f
+User
+2025-12-18 05:09:34,929 - chart_pattern_saver - INFO - Session ID: f0d286d8-d9c3-41...
+2025-12-18 13:09:34.92
+2ee6c69f
+User
+2025-12-18 05:09:34,929 - chart_pattern_saver - INFO - Entry: $0.00010890 | MC: $104,319 | Signal: LEARNING
+2025-12-18 13:14:26.35
+2ee6c69f
+User
+2025-12-18 05:14:26,354 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -32.5% | TPs: 0
+2025-12-18 13:14:26.35
+2ee6c69f
+User
+2025-12-18 05:14:26,354 - chart_pattern_saver - INFO - ✅ [MONITORING_STOP] Stopped session e5e4492e...
+2025-12-18 13:37:32.63
+2ee6c69f
+User
+2025-12-18 05:37:32,634 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -39.0% | TPs: 0
+2025-12-18 13:37:32.63
+2ee6c69f
+User
+2025-12-18 05:37:32,634 - chart_pattern_saver - INFO - ✅ [MONITORING_STOP] Stopped session f0d286d8...
+2025-12-18 14:19:50.66
+2ee6c69f
+User
+2025-12-18 06:19:50,664 - chart_pattern_saver - INFO - Entry: $0.00011470 | MC: $108,955 | Signal: LEARNING
+2025-12-18 14:19:50.66
+2ee6c69f
+User
+2025-12-18 06:19:50,664 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for Splitr (8Km58dLf...)
+2025-12-18 14:19:50.66
+2ee6c69f
+User
+2025-12-18 06:19:50,664 - chart_pattern_saver - INFO - Session ID: 98ff676b-0b62-41...
+2025-12-18 14:46:36.58
+2ee6c69f
+User
+2025-12-18 06:46:36,585 - chart_pattern_saver - INFO - ✅ [MONITORING_STOP] Stopped session 98ff676b...
+2025-12-18 14:46:36.58
+2ee6c69f
+User
+2025-12-18 06:46:36,585 - chart_pattern_saver - INFO - Reason: MAX_TAKE_PROFITS | Final ROI: 24.1% | TPs: 3
+2025-12-18 14:57:35.27
+2ee6c69f
+User
+2025-12-18 06:57:35,275 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for DiscoHamm (52K5nyJu...)
+2025-12-18 14:57:35.27
+2ee6c69f
+User
+2025-12-18 06:57:35,276 - chart_pattern_saver - INFO - Entry: $0.00031000 | MC: $315,037 | Signal: LEARNING
+2025-12-18 14:57:35.27
+2ee6c69f
+User
+2025-12-18 06:57:35,275 - chart_pattern_saver - INFO - Session ID: 402d5db6-24d0-4e...
+2025-12-18 15:09:00.67
+2ee6c69f
+User
+2025-12-18 07:09:00,675 - chart_pattern_saver - INFO - Reason: MAX_TAKE_PROFITS | Final ROI: 26.8% | TPs: 3
+2025-12-18 15:09:00.67
+2ee6c69f
+User
+2025-12-18 07:09:00,675 - chart_pattern_saver - INFO - ✅ [MONITORING_STOP] Stopped session 52d01e1f...
+2025-12-18 15:11:56.81
+2ee6c69f
+User
+2025-12-18 07:11:56,813 - chart_pattern_saver - INFO - ✅ [MONITORING_STOP] Stopped session 402d5db6...
+2025-12-18 15:11:56.81
+2ee6c69f
+User
+2025-12-18 07:11:56,813 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -31.8% | TPs: 0
+2025-12-18 17:17:39.54
+2ee6c69f
+User
+2025-12-18 09:17:39,545 - unified_sender - INFO - 🔍 [DEBUG] super_ai_result keys: ['signal_type', 'confidence', 'confidence_factors', 'ai_reasoning', 'category', 'pattern_match_count', 'profitable_match_count', 'exploratory_match_count', 'historical_win_rate', 'avg_similarity_score', 'similarity_category_matches', 'similarity_breakdown', 'conviction_score', 'conviction_breakdown', 'ai_engine_version', 'chart_pattern_analysis']
+2025-12-18 17:17:39.76
+2ee6c69f
+User
+2025-12-18 09:17:39,764 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis key: True
+2025-12-18 17:17:45.10
+2ee6c69f
+User
+2025-12-18 09:17:45,109 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for WOJAKEXE (9FZchFgN...)
+2025-12-18 17:17:45.10
+2ee6c69f
+User
+2025-12-18 09:17:45,109 - chart_pattern_saver - INFO - Session ID: be4e0a16-ae11-48...
+2025-12-18 17:17:45.10
+2ee6c69f
+User
+2025-12-18 09:17:45,109 - chart_pattern_saver - INFO - Entry: $0.00017350 | MC: $166,334 | Signal: LEARNING
+2025-12-18 17:27:21.55
+2ee6c69f
+User
+2025-12-18 09:27:21,552 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -98.0% | TPs: 0
+2025-12-18 17:27:21.55
+2ee6c69f
+User
+2025-12-18 09:27:21,552 - chart_pattern_saver - INFO - ✅ [MONITORING_STOP] Stopped session be4e0a16...

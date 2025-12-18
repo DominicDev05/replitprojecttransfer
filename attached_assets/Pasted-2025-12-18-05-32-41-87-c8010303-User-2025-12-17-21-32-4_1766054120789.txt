@@ -1,0 +1,105 @@
+2025-12-18 05:32:41.87
+c8010303
+User
+2025-12-17 21:32:41,874 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=308
+
+2025-12-18 07:32:51.54
+2ee6c69f
+User
+2025-12-17 23:32:51,544 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=310
+2025-12-18 09:06:39.59
+2ee6c69f
+User
+2025-12-18 01:06:39,590 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=312
+2025-12-18 09:06:59.49
+2ee6c69f
+User
+2025-12-18 01:06:59,495 - unified_sender - ERROR - 🔍 [TRACE] About to call _record_exit_to_database for Mass Extraction
+2025-12-18 09:06:59.49
+2ee6c69f
+User
+2025-12-18 01:06:59,495 - unified_sender - ERROR - 🔍 [TRACE] Calling _record_exit_to_database(exit_type='TP_partial', roi=0.8%, hours=None, tp_sequence=1)
+2025-12-18 09:06:59.49
+2ee6c69f
+User
+2025-12-18 01:06:59,496 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for Mass Extraction, exit_type=TP_partial
+2025-12-18 09:30:51.94
+2ee6c69f
+User
+2025-12-18 01:30:51,940 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=318
+2025-12-18 09:50:25.35
+2ee6c69f
+User
+2025-12-18 01:50:25,353 - unified_sender - ERROR - 🔍 [TRACE] About to call _record_exit_to_database for Charlie Brown
+2025-12-18 09:50:25.35
+2ee6c69f
+User
+2025-12-18 01:50:25,353 - unified_sender - ERROR - 🔍 [TRACE] Calling _record_exit_to_database(exit_type='SELL', roi=-17.1%, hours=0.04656878862116072, tp_sequence=None)
+2025-12-18 09:50:25.35
+2ee6c69f
+User
+2025-12-18 01:50:25,353 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for Charlie Brown, exit_type=SELL
+2025-12-18 10:05:22.53
+2ee6c69f
+User
+2025-12-18 02:05:22,537 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=320
+2025-12-18 10:12:19.01
+2ee6c69f
+User
+2025-12-18 02:12:19,016 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=322
+2025-12-18 10:30:50.04
+2ee6c69f
+User
+2025-12-18 02:30:50,046 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=323
+2025-12-18 12:18:46.67
+2ee6c69f
+User
+2025-12-18 04:18:46,677 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=324
+2025-12-18 13:37:29.92
+2ee6c69f
+User
+2025-12-18 05:37:29,924 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=326
+2025-12-18 14:28:40.38
+2ee6c69f
+User
+2025-12-18 06:28:40,379 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=327
+2025-12-18 14:35:31.04
+2ee6c69f
+User
+2025-12-18 06:35:31,046 - unified_sender - ERROR - 🔍 [TRACE] Calling _record_exit_to_database(exit_type='TP_partial', roi=31.6%, hours=None, tp_sequence=1)
+2025-12-18 14:35:31.04
+2ee6c69f
+User
+2025-12-18 06:35:31,046 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for Share Creator Rewards, exit_type=TP_partial
+2025-12-18 14:35:31.04
+2ee6c69f
+User
+2025-12-18 06:35:31,046 - unified_sender - ERROR - 🔍 [TRACE] About to call _record_exit_to_database for Share Creator Rewards
+2025-12-18 14:45:22.18
+2ee6c69f
+User
+2025-12-18 06:45:22,187 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=331
+2025-12-18 14:46:25.36
+2ee6c69f
+User
+2025-12-18 06:46:25,363 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for Share Creator Rewards, exit_type=TP_partial
+2025-12-18 14:46:25.36
+2ee6c69f
+User
+2025-12-18 06:46:25,363 - unified_sender - ERROR - 🔍 [TRACE] Calling _record_exit_to_database(exit_type='TP_partial', roi=24.1%, hours=None, tp_sequence=3)
+2025-12-18 14:46:25.36
+2ee6c69f
+User
+2025-12-18 06:46:25,363 - unified_sender - ERROR - 🔍 [TRACE] About to call _record_exit_to_database for Share Creator Rewards
+2025-12-18 14:46:29.72
+2ee6c69f
+User
+2025-12-18 06:46:29,723 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=333
+2025-12-18 15:07:41.48
+2ee6c69f
+User
+2025-12-18 07:07:41,487 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=335
+2025-12-18 15:08:53.02
+2ee6c69f
+User
+2025-12-18 07:08:53,021 - unified_sender - ERROR - 🔍 [TRACE] _record_exit_to_database returned: success=True, exit_signal_id=337
