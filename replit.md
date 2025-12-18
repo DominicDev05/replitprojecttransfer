@@ -155,3 +155,25 @@ Performance data showed REVERSE correlation between AI confidence and outcomes:
 - Added `completed_checkpoints` (JSONB) column to PassiveLearningState model
 - Added `exit_signal_id` column to PassiveLearningState model
 - User needs to add these columns to production database
+
+### Exit Learning Pipeline Broken - Chart Pattern NULL (Dec 18, 2025)
+**STATUS: FIXED**
+
+**Problem**: Exit learning pipeline was completely broken:
+- `exit_signals.chart_pattern` and `exit_signals.trend_direction` columns were NULL
+- Data existed in `exit_chart_patterns` table but wasn't linked to `exit_signals`
+- `exit_strategy_ai_learning` table only had 2 rows with "None" pattern descriptions
+- `exit_learning_checkpoints` = 0 rows, `exit_cohort_penalties` = 0 rows
+
+**Root Cause**: `_record_exit_to_database()` in `unified_sender.py` was creating `ExitSignal` records without populating `chart_pattern`, `trend_direction`, `support_level`, `resistance_level` fields from `pattern_analysis`.
+
+**Fix Applied**:
+1. Modified `_record_exit_to_database()` to extract chart pattern data from `pattern_analysis` dict
+2. Now populates: `chart_pattern`, `trend_direction`, `support_level`, `resistance_level` on ExitSignal
+3. Created `backfill_exit_chart_data.py` script to fix historical records
+
+**Files Modified**: unified_sender.py, backfill_exit_chart_data.py (new)
+
+**To Backfill Historical Data**: Run `python backfill_exit_chart_data.py` on production to copy chart data from `exit_chart_patterns` to `exit_signals` for existing records.
+
+**Log Keywords**: `CHART PATTERN EXTRACTED`

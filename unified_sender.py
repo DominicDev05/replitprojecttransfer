@@ -1119,6 +1119,46 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
             else:
                 logger.warning(f"⚠️ [ENTRY DATA MISSING] No market cap found for {token_name}!")
             
+            # 🔥 FIX Dec 18, 2025: Extract chart_pattern and trend_direction from pattern_analysis
+            # These fields were NULL causing exit learning pipeline to break
+            exit_chart_pattern = None
+            exit_trend_direction = None
+            exit_support_level = None
+            exit_resistance_level = None
+            
+            if pattern_analysis:
+                # Extract candlestick pattern - check multiple possible field names
+                # 🔥 FIX: detected_patterns dicts use 'candlestick_pattern', NOT 'pattern'
+                detected_patterns = pattern_analysis.get('detected_patterns', [])
+                if detected_patterns and len(detected_patterns) > 0:
+                    primary_pattern = detected_patterns[0]
+                    if isinstance(primary_pattern, dict):
+                        # Try 'candlestick_pattern' first (actual key used), then 'pattern' as fallback
+                        exit_chart_pattern = primary_pattern.get('candlestick_pattern') or primary_pattern.get('pattern')
+                
+                # Fallback: check top-level pattern fields
+                if not exit_chart_pattern:
+                    exit_chart_pattern = (
+                        pattern_analysis.get('candlestick_pattern') or
+                        pattern_analysis.get('primary_pattern') or
+                        pattern_analysis.get('chart_formation')
+                    )
+                
+                # Extract trend direction - check multiple possible field names
+                exit_trend_direction = (
+                    pattern_analysis.get('trend_direction') or 
+                    pattern_analysis.get('pattern_signal') or 
+                    pattern_analysis.get('formation_signal') or
+                    pattern_analysis.get('candlestick_signal') or
+                    'neutral'
+                )
+                
+                # Extract support/resistance levels
+                exit_support_level = pattern_analysis.get('support_level')
+                exit_resistance_level = pattern_analysis.get('resistance_level')
+                
+                logger.info(f"📊 [CHART PATTERN EXTRACTED] pattern={exit_chart_pattern}, trend={exit_trend_direction}")
+            
             exit_record = ExitSignal(
                 token_address=token_address,
                 token_name=token_name,
@@ -1148,7 +1188,12 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 percent_to_exit=percent_to_exit,
                 tp_sequence=tp_sequence,
                 ai_exit_reasoning=ai_reasoning,
-                outcome_category=outcome
+                outcome_category=outcome,
+                # 🔥 FIX Dec 18, 2025: Populate chart pattern fields for AI learning
+                chart_pattern=exit_chart_pattern,
+                trend_direction=exit_trend_direction,
+                support_level=exit_support_level,
+                resistance_level=exit_resistance_level
             )
             db.session.add(exit_record)
             logger.error(f"🔥 [TRACE-1] ABOUT TO FLUSH ExitSignal for {token_name}")
