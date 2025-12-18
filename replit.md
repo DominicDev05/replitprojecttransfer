@@ -96,3 +96,30 @@ The system is built on Flask with an event-driven, queue-based architecture, fea
 **Files Modified**: unified_sender.py
 
 **Log Keywords**: `CHART PATTERN EXTRACTED`
+
+### Sold at Support - BEARCOIN Issue (Dec 18, 2025)
+**STATUS: FIXED**
+
+**Problem**: Bot sold bearcoin ($bearcoin) at -21.6% ROI right at support level in a bullish trend. Price immediately bounced after the sell. The issue was that being "at_support" was treated as DANGEROUS (added 0.3 to danger score) instead of protective.
+
+**Root Cause**:
+1. Support danger logic was backwards: at_support added 0.3 danger (more likely to sell)
+2. Support level kept shifting down as price dropped, changing "at_support" to "near_support"  
+3. No explicit block for FULL exits when price is at support in uptrend
+
+**Fix Applied**:
+1. Changed support_danger logic for bullish trends: at_support + bullish + low velocity = ZERO danger (was 0.3)
+2. near_support + bullish + low velocity = zero danger (potential bounce zone)
+3. Added explicit block in `_score_full_exit()`: No FULL exits when at/near support in bullish trend
+4. Added safety bypass: Extreme velocity (<-150%/hr) or liquidity crisis (>50% drop) overrides protection
+5. Added `support_bounce_protection` component for logging/learning
+
+**Files Modified**: ai_exit_decision_engine.py
+
+**Log Keywords**: `SUPPORT BOUNCE PROTECTION`, `SUPPORT BOUNCE BLOCK`, `SUPPORT PROTECTION BYPASSED`, `Near support in bullish trend`
+
+**New Behavior**:
+- At support + bullish trend → HOLD (wait for bounce or support break)
+- Near support + bullish trend → HOLD (approaching bounce zone)
+- UNLESS: Liquidity crisis or extreme velocity crash → protection bypassed, exit allowed
+- Only explicit SUPPORT BREAK triggers normal exit in bullish trend

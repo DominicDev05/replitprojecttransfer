@@ -1,0 +1,7 @@
+"token_symbol","decision_timestamp","action_type","current_roi","reasoning","support_level","support_proximity","support_strength","support_break_detected","trend_direction","danger_index","support_danger","exit_score","hold_score","confidence"
+"bearcoin","""2025-12-18T19:38:02.425Z""","full","-21.621106570394055","Full exit: risk management. Final ROI: -21.6%","0.00007046319228491132","near_support","weak","false","bullish","0.416","0.15","0","0","1"
+"bearcoin","""2025-12-18T19:36:57.512Z""","hold","-18.857856734495098","Hold position: early in potential move. ROI: +-18.9%","0.00007464213107488346","at_support","weak","false","bullish","0.4129999999999999","0.3","0","0","1"
+"bearcoin","""2025-12-18T19:35:53.250Z""","hold","-18.407902259300823","Hold position: early in potential move. ROI: +-18.4%","0.00007189840985909468","near_support","weak","false","bullish","0.372","0.15","0","0","1"
+"bearcoin","""2025-12-18T19:34:44.569Z""","hold","-12.916340229106233","Hold position: early in potential move. ROI: +-12.9%","0.00007011629994347162","far_from_support","weak","false","bullish","0.208","0","0","0","1"
+"bearcoin","""2025-12-18T19:33:16.915Z""","hold","-3.782793740868571","Hold position: early in potential move. ROI: +-3.8%","0.00006250259338612042","far_from_support","weak","false","bullish","0.18","0","0","0","1"
+"bearcoin","""2025-12-18T19:32:03.643Z""","hold","-4.274038156139497","Hold position: early in potential move. ROI: +-4.3%","0.00005346140431544289","far_from_support","weak","false","bullish","0.008","0","0","0","1"

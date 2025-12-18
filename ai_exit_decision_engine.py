@@ -307,6 +307,9 @@ class TechnicalContextAggregator:
             support_level = self._safe_float(context.get('support_level'), 0)
             current_price = self._safe_float(context.get('current_price'), 0)
             
+            # 🔥 Dec 18, 2025 FIX (BEARCOIN): Get trend direction for support-aware logic
+            trend_direction = context.get('trend_direction', 'neutral')
+            
             # Detect support break: price below support level
             support_broken = False
             if support_level > 0 and current_price > 0 and current_price < support_level:
@@ -326,14 +329,31 @@ class TechnicalContextAggregator:
                     support_danger = 0.4  # Broke weak support
                 logger.info(f"📊 Support break danger: {support_danger:.2f} (strength={support_strength})")
             
-            # AT SUPPORT: High alert - about to break?
+            # 🔥 Dec 18, 2025 FIX (BEARCOIN): AT SUPPORT + BULLISH = PROTECT, NOT DANGER!
+            # When price is at support AND trend is bullish, we expect a BOUNCE, not a breakdown
+            # Old logic treated at_support as dangerous (0.3) which caused premature sells
+            # SAFETY: Still allow exits if velocity is extreme (real crash) - see velocity_danger check
             elif support_proximity == 'at_support':
-                support_danger = 0.3  # At support, watching for break
-                logger.info(f"📊 At support level - high alert")
+                if trend_direction == 'bullish' and velocity_danger < 0.6:
+                    # BULLISH at support + no extreme velocity = bounce expected, ZERO danger
+                    support_danger = 0.0  # Zero danger (not negative to avoid skewing)
+                    logger.info(f"🛡️ SUPPORT BOUNCE PROTECTION: At support + bullish trend = HOLD (danger=0)")
+                    components['support_bounce_protection'] = True
+                else:
+                    # BEARISH/NEUTRAL at support OR extreme velocity = breakdown risk
+                    support_danger = 0.3  # At support, watching for break
+                    reason = f"trend={trend_direction}" if velocity_danger < 0.6 else f"extreme velocity {velocity_danger:.2f}"
+                    logger.info(f"📊 At support level - high alert ({reason})")
+                    components['support_bounce_protection'] = False
             
-            # NEAR SUPPORT: Moderate alert
+            # 🔥 Dec 18, 2025 FIX: NEAR SUPPORT + BULLISH = Reduced danger
             elif support_proximity == 'near_support':
-                support_danger = 0.15  # Near support, be cautious
+                if trend_direction == 'bullish' and velocity_danger < 0.6:
+                    # Approaching support in uptrend = potential bounce zone
+                    support_danger = 0.0  # No danger - bounce zone
+                    logger.info(f"🛡️ Near support in bullish trend - potential bounce zone")
+                else:
+                    support_danger = 0.15  # Near support, be cautious
             
             # ATH DUMP (fallback when no explicit support data)
             elif dump_from_ath_pct > 60:
@@ -2082,6 +2102,32 @@ class AIExitDecisionEngine:
             return 0.05  # Very low score - force HOLD for full exits when danger is low
         else:
             logger.info(f"⚠️ DANGER INDEX (FULL): Exit allowed - danger={danger_result['danger_score']:.2f} ({danger_result['danger_level']})")
+        
+        # 🔥 Dec 18, 2025 FIX (BEARCOIN): SUPPORT PROTECTION - Block full exits at support in bullish trend
+        # This check comes AFTER danger calculation so we can respect high danger signals
+        support_proximity = context.get('support_proximity', 'unknown')
+        trend_direction = context.get('trend_direction', 'neutral')
+        support_broken = danger_result['components'].get('support_broken', False)
+        velocity_danger = danger_result['components'].get('velocity_danger', 0)
+        liquidity_danger = danger_result['components'].get('liquidity_danger', 0)
+        
+        # Only apply protection if: at/near support + bullish + no critical danger signals
+        if support_proximity in ['at_support', 'near_support'] and trend_direction == 'bullish':
+            # Check for critical danger signals that bypass protection
+            if support_broken:
+                logger.warning(f"⚠️ SUPPORT PROTECTION BYPASSED: Support broken - allowing exit")
+            elif liquidity_danger >= 0.7:
+                logger.warning(f"⚠️ SUPPORT PROTECTION BYPASSED: Liquidity crisis ({liquidity_danger:.2f}) - allowing exit")
+            elif velocity_danger >= 0.6:
+                logger.warning(f"⚠️ SUPPORT PROTECTION BYPASSED: Extreme velocity ({velocity_danger:.2f}) - allowing exit")
+            elif danger_result['danger_score'] >= 0.6:
+                logger.warning(f"⚠️ SUPPORT PROTECTION BYPASSED: High danger ({danger_result['danger_score']:.2f}) - allowing exit")
+            else:
+                # APPLY PROTECTION: Moderate danger at support in uptrend = wait for bounce
+                logger.info(f"🛡️ SUPPORT BOUNCE BLOCK: Blocking FULL exit - {support_proximity} in {trend_direction} trend")
+                logger.info(f"   → Danger {danger_result['danger_score']:.2f} is moderate. Waiting to see if support holds.")
+                logger.info(f"   → Only SUPPORT BREAK or HIGH DANGER (>=0.6) will trigger exit!")
+                return 0.05  # Low score = force HOLD at support in uptrend
         
         # Get core AI scores
         continuation_score, exhaustion_score = self._calculate_continuation_exhaustion_scores(context, tracking_state)

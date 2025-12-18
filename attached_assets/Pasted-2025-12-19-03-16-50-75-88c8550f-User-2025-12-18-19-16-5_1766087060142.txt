@@ -1,0 +1,105 @@
+2025-12-19 03:16:50.75
+88c8550f
+User
+2025-12-18 19:16:50,755 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=5.4% < 30.4% learned threshold)
+
+2025-12-19 03:17:05.20
+88c8550f
+User
+2025-12-18 19:17:05,206 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=28.8% < 30.4% learned threshold)
+2025-12-19 03:18:00.22
+88c8550f
+User
+2025-12-18 19:18:00,228 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 4 min old - adding +0.310 HOLD boost (learned from 368 exits)
+2025-12-19 03:18:00.22
+88c8550f
+User
+2025-12-18 19:18:00,228 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=-7.3% < 30.4% learned threshold)
+2025-12-19 03:18:06.24
+88c8550f
+User
+2025-12-18 19:18:06,246 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 14 min old - adding +0.142 HOLD boost (learned from 368 exits)
+2025-12-19 03:18:06.24
+88c8550f
+User
+2025-12-18 19:18:06,247 - ai_exit_decision_engine - INFO - 📊 HOLD BOOST REDUCED: +0.40 → +0.40 after decay (ROI=13.4%, TPs=1)
+2025-12-19 03:19:20.52
+88c8550f
+User
+2025-12-18 19:19:20,521 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 5 min old - adding +0.244 HOLD boost (learned from 368 exits)
+2025-12-19 03:19:20.52
+88c8550f
+User
+2025-12-18 19:19:20,522 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=-13.3% < 30.4% learned threshold)
+2025-12-19 03:19:40.09
+88c8550f
+User
+2025-12-18 19:19:40,099 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=27.7% < 30.4% learned threshold)
+2025-12-19 03:21:45.41
+88c8550f
+User
+2025-12-18 19:21:45,419 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 8 min old - adding +0.123 HOLD boost (learned from 368 exits)
+2025-12-19 03:21:45.42
+88c8550f
+User
+2025-12-18 19:21:45,420 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=-12.4% < 30.4% learned threshold)
+2025-12-19 03:22:15.35
+88c8550f
+User
+2025-12-18 19:22:15,355 - ai_exit_decision_engine - INFO - 📊 HOLD BOOST REDUCED: +0.40 → +0.40 after decay (ROI=31.1%, TPs=0)
+2025-12-19 03:22:30.81
+88c8550f
+User
+2025-12-18 19:22:30,816 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 22 min old - adding +0.073 HOLD boost (learned from 368 exits)
+2025-12-19 03:22:30.81
+88c8550f
+User
+2025-12-18 19:22:30,817 - ai_exit_decision_engine - INFO - 📊 HOLD BOOST REDUCED: +0.40 → +0.40 after decay (ROI=7.8%, TPs=2)
+2025-12-19 03:22:56.15
+88c8550f
+User
+2025-12-18 19:22:56,158 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 9 min old - adding +0.064 HOLD boost (learned from 368 exits)
+2025-12-19 03:22:56.15
+88c8550f
+User
+2025-12-18 19:22:56,159 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=-15.4% < 30.4% learned threshold)
+2025-12-19 03:23:25.98
+88c8550f
+User
+2025-12-18 19:23:25,984 - ai_exit_decision_engine - INFO - 📊 HOLD BOOST REDUCED: +0.40 → +0.40 after decay (ROI=36.4%, TPs=0)
+2025-12-19 03:24:06.25
+88c8550f
+User
+2025-12-18 19:24:06,254 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 10 min old - adding +0.005 HOLD boost (learned from 368 exits)
+2025-12-19 03:24:06.25
+88c8550f
+User
+2025-12-18 19:24:06,255 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=-15.3% < 30.4% learned threshold)
+2025-12-19 03:24:10.36
+88c8550f
+User
+2025-12-18 19:24:10,368 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 20 min old - adding +0.089 HOLD boost (learned from 368 exits)
+2025-12-19 03:24:10.36
+88c8550f
+User
+2025-12-18 19:24:10,369 - ai_exit_decision_engine - INFO - 📊 HOLD BOOST REDUCED: +0.40 → +0.40 after decay (ROI=0.9%, TPs=2)
+2025-12-19 03:28:11.16
+88c8550f
+User
+2025-12-18 19:28:11,163 - ai_exit_decision_engine - INFO - 📊 HOLD BOOST REDUCED: +0.40 → +0.40 after decay (ROI=49.8%, TPs=0)
+2025-12-19 03:28:57.80
+88c8550f
+User
+2025-12-18 19:28:57,808 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 15 min old - adding +0.134 HOLD boost (learned from 368 exits)
+2025-12-19 03:30:06.77
+88c8550f
+User
+2025-12-18 19:30:06,772 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 16 min old - adding +0.124 HOLD boost (learned from 368 exits)
+2025-12-19 03:34:43.86
+c6b5836b
+User
+2025-12-18 19:34:43,861 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 3 min old - adding +0.361 HOLD boost (learned from 368 exits)
+2025-12-19 03:34:43.86
+c6b5836b
+User
+2025-12-18 19:34:43,863 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=-12.9% < 30.4% learned threshold)

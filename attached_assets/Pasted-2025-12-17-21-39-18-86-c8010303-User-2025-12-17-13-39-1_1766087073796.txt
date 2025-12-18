@@ -1,0 +1,105 @@
+2025-12-17 21:39:18.86
+c8010303
+User
+2025-12-17 13:39:18,865 - ai_exit_decision_engine - INFO - ✅ ABOVE SUPPORT: 25.3% dump from ATH, but price $0.00010070 still above support $0.00009531 (5.7% buffer) - HOLDING for support test
+2025-12-17 23:23:33.34
+c8010303
+User
+2025-12-17 15:23:33,341 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
+
+2025-12-18 02:28:38.23
+c8010303
+User
+2025-12-17 18:28:38,231 - ai_exit_decision_engine - WARNING - ⚡ PROSPECTIVE DANGER: 0.25 - Bearish pressure AT support level
+2025-12-18 02:28:38.23
+c8010303
+User
+2025-12-17 18:28:38,230 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
+2025-12-18 03:41:50.52
+c8010303
+User
+2025-12-17 19:41:50,520 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
+2025-12-18 03:42:22.79
+c8010303
+User
+2025-12-17 19:42:22,798 - ai_exit_decision_engine - INFO - ✅ ABOVE SUPPORT: 26.7% dump from ATH, but price $0.00026680 still above support $0.00021398 (24.7% buffer) - HOLDING for support test
+2025-12-18 03:43:26.69
+c8010303
+User
+2025-12-17 19:43:26,690 - ai_exit_decision_engine - INFO - ✅ ABOVE SUPPORT: 31.9% dump from ATH, but price $0.00024790 still above support $0.00020896 (18.6% buffer) - HOLDING for support test
+2025-12-18 03:44:32.83
+c8010303
+User
+2025-12-17 19:44:32,836 - ai_exit_decision_engine - INFO - ✅ ABOVE SUPPORT: 34.7% dump from ATH, but price $0.00023800 still above support $0.00018171 (31.0% buffer) - HOLDING for support test
+2025-12-18 03:48:23.45
+c8010303
+User
+2025-12-17 19:48:23,457 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
+2025-12-18 03:52:18.18
+c8010303
+User
+2025-12-17 19:52:18,185 - ai_exit_decision_engine - INFO - ✅ ABOVE SUPPORT (SEVERE): 44.1% dump from ATH, but price $0.00006098 still above support $0.00005075 (20.2% buffer) - HOLDING for support test
+2025-12-18 05:32:34.53
+c8010303
+User
+2025-12-17 21:32:34,538 - ai_exit_decision_engine - INFO - ✅ ABOVE SUPPORT: 32.6% dump from ATH, but price $0.00011030 still above support $0.00010105 (9.2% buffer) - HOLDING for support test
+2025-12-18 08:26:20.66
+2ee6c69f
+User
+2025-12-18 00:26:20,666 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
+2025-12-18 09:36:55.27
+2ee6c69f
+User
+2025-12-18 01:36:55,275 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
+2025-12-18 09:36:59.15
+2ee6c69f
+User
+2025-12-18 01:36:59,155 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
+2025-12-18 13:08:44.98
+2ee6c69f
+User
+2025-12-18 05:08:44,984 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
+2025-12-18 21:01:04.03
+88c8550f
+User
+2025-12-18 13:01:04,031 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
+2025-12-18 21:03:23.80
+88c8550f
+User
+2025-12-18 13:03:23,803 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
+2025-12-18 21:04:35.30
+88c8550f
+User
+2025-12-18 13:04:35,302 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
+2025-12-18 21:04:41.79
+88c8550f
+User
+2025-12-18 13:04:41,796 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
+2025-12-18 23:51:05.79
+88c8550f
+User
+2025-12-18 15:51:05,798 - ai_exit_decision_engine - INFO - ✅ ABOVE SUPPORT: 38.0% dump from ATH, but price $0.00005179 still above support $0.00003476 (49.0% buffer) - HOLDING for support test
+2025-12-19 03:22:31.18
+88c8550f
+User
+2025-12-18 19:22:31,184 - ai_exit_decision_engine - WARNING - ⚡ PROSPECTIVE DANGER: 0.40 - Accelerating decline (5.2x); Bearish pressure AT support level
+2025-12-19 03:22:31.18
+88c8550f
+User
+2025-12-18 19:22:31,184 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
+2025-12-19 03:22:35.14
+88c8550f
+User
+2025-12-18 19:22:35,139 - ai_exit_decision_engine - WARNING - ⚡ PROSPECTIVE DANGER: 0.40 - Accelerating decline (5.2x); Bearish pressure AT support level
+2025-12-19 03:22:35.14
+88c8550f
+User
+2025-12-18 19:22:35,139 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
+2025-12-19 03:22:35.32
+88c8550f
+User
+2025-12-18 19:22:35,320 - ai_exit_decision_engine - INFO - ✅ ABOVE SUPPORT: 28.6% dump from ATH, but price $0.00012250 still above support $0.00012012 (2.0% buffer) - HOLDING for support test
+2025-12-19 03:30:07.13
+88c8550f
+User
+2025-12-18 19:30:07,139 - ai_exit_decision_engine - INFO - 📊 At support level - high alert
