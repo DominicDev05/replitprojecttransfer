@@ -974,12 +974,14 @@ class SimilarityScorer:
             routing_reason = f'Similar to losing patterns (0 winners, {exploratory_match_count} losers)'
             learning_mode = True
             logger.warning(f"⚠️ [LOSER PATTERN] {token_name}: Matches {exploratory_match_count} losers, 0 winners → LEARNING")
-        elif profitable_match_count > 0 and profitable_match_count < 3:
+        elif profitable_match_count > 0 and profitable_match_count < 2:
+            # 🔧 FIX Dec 18, 2025: Reduced from 3 to 2 winners needed
             signal_routing = 'LEARNING'
-            routing_reason = f'Building winner profile ({profitable_match_count} winners, need 3+)'
+            routing_reason = f'Building winner profile ({profitable_match_count} winners, need 2+)'
             learning_mode = True
-            logger.info(f"📈 [BUILDING PROFILE] {token_name}: {profitable_match_count} winner matches (need 3+) → LEARNING")
-        elif profitable_match_count >= 3 and weighted_win_rate >= 0.6:
+            logger.info(f"📈 [BUILDING PROFILE] {token_name}: {profitable_match_count} winner matches (need 2+) → LEARNING")
+        elif profitable_match_count >= 2 and weighted_win_rate >= 0.45:
+            # 🔧 FIX Dec 18, 2025: Reduced from 3+ at 60% WR to 2+ at 45% WR
             signal_routing = 'BUY_CANDIDATE'
             routing_reason = f'Strong winner match: {profitable_match_count} winners ({weighted_win_rate:.0%} weighted win rate)'
             learning_mode = False

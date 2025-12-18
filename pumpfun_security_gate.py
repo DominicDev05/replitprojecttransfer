@@ -1046,7 +1046,8 @@ class HolderConcentrationAnalyzer:
             holder_addresses = []
             holder_amounts = {}  # Aggregated by owner (owner may have multiple token accounts)
             
-            for account in largest_accounts[:15]:
+            # 🔥 FIX Dec 18, 2025: Increased from 15 to 25 to analyze more holders for cluster patterns
+            for account in largest_accounts[:25]:
                 token_account_address = account.get('address', '')
                 amount = float(account.get('amount', 0))
                 
@@ -1073,9 +1074,10 @@ class HolderConcentrationAnalyzer:
             # Trace funding sources for ALL resolved holders (up to 15)
             funding_sources = {}  # wallet -> source wallet
             
-            # 🔥 FIX Dec 8, 2025: Limit wallets and add timeout to prevent event loop blocking
-            # Previous bug: 15 wallets × 5 tx × 3s timeout = 225s potential blocking
-            max_wallets_to_trace = 8  # Reduced from 15
+            # 🔥 FIX Dec 18, 2025: Increased from 8 to 20 to catch distributed scam patterns
+            # Previous setting of 8 missed scam tokens like NEWYEAR where clusters were spread across many wallets
+            # With 5s per wallet timeout and 45s total timeout, 20 wallets is still safe (parallel execution)
+            max_wallets_to_trace = 20  # Increased from 8 to catch more distributed scams
             wallets_to_trace = holder_addresses[:max_wallets_to_trace]
             logger.info(f"🔍 Cluster Detection: Tracing {len(wallets_to_trace)} holder funding sources (max {max_wallets_to_trace})...")
             
@@ -1097,7 +1099,7 @@ class HolderConcentrationAnalyzer:
             try:
                 results = await asyncio.wait_for(
                     asyncio.gather(*[trace_with_timeout(w) for w in wallets_to_trace]),
-                    timeout=30.0  # 30 second total timeout for all traces
+                    timeout=45.0  # 🔥 FIX Dec 18: Increased from 30s to 45s to allow tracing 20 wallets
                 )
                 for wallet, source in results:
                     if source:
@@ -1135,7 +1137,30 @@ class HolderConcentrationAnalyzer:
                     
                     logger.warning(f"🔍 Cluster Detection: Found cluster of {len(wallets)} wallets from source {source[:8]}... holding {cluster_pct:.1%} (threshold={effective_threshold:.0%})")
                     
-                    # 🔥 DEX-AWARE: Use effective_threshold based on DEX origin
+                    # 🔥 FIX Dec 18, 2025: AGGRESSIVE CLUSTER BLOCK - Block ≥18% clusters regardless of sells
+                    # The NEWYEAR scam passed because a 19.7% cluster wasn't blocked (below 45% threshold)
+                    # New rule: Any single cluster ≥18% = BLOCK (insider accumulation pattern)
+                    # Using 18% to catch the 19.7% NEWYEAR-type clusters with some margin
+                    AGGRESSIVE_CLUSTER_THRESHOLD = 0.18  # 18% = block immediately
+                    
+                    if cluster_pct >= AGGRESSIVE_CLUSTER_THRESHOLD:
+                        logger.error(f"🚨 INSIDER CLUSTER BLOCKED: {token_address[:8]} - {len(wallets)} wallets from same source hold {cluster_pct:.1%} (≥18%)")
+                        logger.error(f"🚨 Source wallet: {source}")
+                        logger.error(f"🚨 BLOCKING: Cluster ≥18% = insider accumulation pattern (no sell check needed)")
+                        return SecurityCheckResponse(
+                            result=CheckResult.BLOCK,
+                            reason="insider_cluster_blocked",
+                            details={
+                                'cluster_size': len(wallets),
+                                'cluster_percentage': cluster_pct,
+                                'source_wallet': source,
+                                'clustered_wallets': wallets,
+                                'threshold_used': AGGRESSIVE_CLUSTER_THRESHOLD,
+                                'risk': f'Insider cluster: {len(wallets)} wallets from same source control {cluster_pct:.1%}'
+                            }
+                        )
+                    
+                    # 🔥 DEX-AWARE: Use effective_threshold based on DEX origin (for legacy fallback)
                     if cluster_pct >= effective_threshold:
                         # 🔥 FIX Dec 12, 2025: EXTREME CONCENTRATION = ALWAYS BLOCK
                         # If a single cluster controls ≥70% of supply, BLOCK regardless of sells

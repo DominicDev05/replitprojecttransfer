@@ -547,23 +547,26 @@ class SuperAIEngine:
             
             # 🆕 Dec 11, 2025: WINNER-BIASED PATTERN MATCHING
             # 🔧 FIX Dec 17, 2025: Added win rate filter - must have ≥50% win rate for full boost
+            # 🔧 FIX Dec 18, 2025: Relaxed to 2+ winners at ≥45% win rate (was 3+ at ≥50%)
+            #    Reason: With winner threshold raised to 30% ROI, we have fewer winners in the pool
+            #    This was causing ALL signals to be LEARNING instead of BUY
             # Uses new routing logic based on profitable_matches count AND win rate
-            if signal_routing == 'BUY_CANDIDATE' and profitable_matches >= 3 and win_rate >= 0.50:
+            if signal_routing == 'BUY_CANDIDATE' and profitable_matches >= 2 and win_rate >= 0.45:
                 boost = 25
                 confidence += boost
                 confidence_factors.append(f"+{boost}% (winner-biased: {profitable_matches} profitable matches, {win_rate:.0%} weighted WR)")
                 logger.info(f"✅ [WINNER-BIASED] {profitable_matches} profitable matches with {win_rate:.0%} WR → +{boost}% confidence boost")
-            elif signal_routing == 'BUY_CANDIDATE' and profitable_matches >= 3 and win_rate < 0.50:
-                # Has 3+ matches but win rate is poor - reduced boost
+            elif signal_routing == 'BUY_CANDIDATE' and profitable_matches >= 2 and win_rate < 0.45:
+                # Has 2+ matches but win rate is poor - reduced boost
                 boost = 8
                 confidence += boost
-                confidence_factors.append(f"+{boost}% (mixed pattern: {profitable_matches} winners but {win_rate:.0%} WR < 50%)")
-                logger.warning(f"⚠️ [WINNER-BIASED] {profitable_matches} profitable matches BUT {win_rate:.0%} WR is below 50% → reduced +{boost}% boost")
-            elif profitable_matches > 0 and profitable_matches < 3:
+                confidence_factors.append(f"+{boost}% (mixed pattern: {profitable_matches} winners but {win_rate:.0%} WR < 45%)")
+                logger.warning(f"⚠️ [WINNER-BIASED] {profitable_matches} profitable matches BUT {win_rate:.0%} WR is below 45% → reduced +{boost}% boost")
+            elif profitable_matches > 0 and profitable_matches < 2:
                 boost = 10
                 confidence += boost
                 confidence_factors.append(f"+{boost}% (building winner profile: {profitable_matches} winners found)")
-                logger.info(f"📈 [WINNER-BIASED] {profitable_matches} winners (need 3+) → +{boost}% boost, LEARNING mode")
+                logger.info(f"📈 [WINNER-BIASED] {profitable_matches} winners (need 2+) → +{boost}% boost, LEARNING mode")
             elif matched_count < 5:
                 confidence_factors.append(f"+0% (insufficient data: {matched_count}/5 matches - collecting)")
                 logger.info(f"📊 [WINNER-BIASED] Only {matched_count} similar tokens → LEARNING mode")
@@ -761,7 +764,7 @@ class SuperAIEngine:
                 category = "PATTERN_LEARNING"
                 pattern_reason = pattern_result.get('routing_reason', 'insufficient winner matches')
                 ai_reasoning = f"AI confidence {final_confidence:.1f}% and conviction {conviction_score}/15 meet thresholds, but winner-biased pattern gate not met: {pattern_reason}. Collecting outcome data."
-                logger.info(f"⬇️ [WINNER-BIASED GATE] {token_data.get('name')}: {pattern_reason} → Forced LEARNING (need 3+ winners)")
+                logger.info(f"⬇️ [WINNER-BIASED GATE] {token_data.get('name')}: {pattern_reason} → Forced LEARNING (need 2+ winners)")
             elif final_confidence >= min_confidence and conviction_score >= min_conviction:
                 signal_type = "BUY"
                 category = self._determine_buy_category(final_confidence, token_data)
