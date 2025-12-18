@@ -1,0 +1,72 @@
+2025-12-19 02:16:11.29
+88c8550f
+User
+2025-12-18 18:16:11,297 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 8 holder funding sources (max 8)...
+2025-12-19 02:16:12.60
+88c8550f
+User
+2025-12-18 18:16:12,601 - pumpfun_security_gate - INFO - ✅ Cluster Detection: Gz6eMFr4 PASSED (no dangerous clusters found)
+2025-12-19 02:25:40.20
+88c8550f
+User
+2025-12-18 18:25:40,204 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Fetching Helius data for Fr9gmykd...
+2025-12-19 02:25:40.20
+88c8550f
+User
+2025-12-18 18:25:40,204 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Running FRESH analysis for Fr9gmykd... (cache disabled)
+2025-12-19 02:25:40.35
+88c8550f
+User
+2025-12-18 18:25:40,353 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Running for Fr9gmykd (DEX=pumpswap, threshold=45%)
+2025-12-19 02:25:40.35
+88c8550f
+User
+2025-12-18 18:25:40,353 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Analyzing top holders for Fr9gmykd... (threshold=45%, pumpfun_origin=True)
+2025-12-19 02:25:42.44
+88c8550f
+User
+2025-12-18 18:25:42,441 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 8 holder funding sources (max 8)...
+2025-12-19 02:25:43.81
+88c8550f
+User
+2025-12-18 18:25:43,813 - pumpfun_security_gate - INFO - ✅ Cluster Detection: Fr9gmykd PASSED (no dangerous clusters found)
+2025-12-19 02:29:00.25
+88c8550f
+User
+2025-12-18 18:29:00,257 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Analyzing top holders for 5qfTzRkH... (threshold=45%, pumpfun_origin=True)
+2025-12-19 02:29:00.25
+88c8550f
+User
+2025-12-18 18:29:00,257 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Running for 5qfTzRkH (DEX=pumpswap, threshold=45%)
+2025-12-19 02:29:02.54
+88c8550f
+User
+2025-12-18 18:29:02,546 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 8 holder funding sources (max 8)...
+2025-12-19 02:29:03.46
+88c8550f
+User
+2025-12-18 18:29:03,467 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 5 wallets from source 6ufynF73... holding 19.7% (threshold=45%)
+2025-12-19 02:29:03.46
+88c8550f
+User
+2025-12-18 18:29:03,467 - pumpfun_security_gate - INFO - ✅ Cluster Detection: 5qfTzRkH PASSED (no dangerous clusters found)
+2025-12-19 02:29:20.96
+88c8550f
+User
+2025-12-18 18:29:20,960 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Fetching Helius data for EhR8t2Hd...
+2025-12-19 02:29:20.96
+88c8550f
+User
+2025-12-18 18:29:20,960 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Running FRESH analysis for EhR8t2Hd... (cache disabled)
+2025-12-19 02:29:21.18
+88c8550f
+User
+2025-12-18 18:29:21,186 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Analyzing top holders for EhR8t2Hd... (threshold=45%, pumpfun_origin=True)
+2025-12-19 02:29:21.18
+88c8550f
+User
+2025-12-18 18:29:21,186 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Running for EhR8t2Hd (DEX=pumpswap, threshold=45%)
+2025-12-19 02:29:23.33
+88c8550f
+User
+2025-12-18 18:29:23,339 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 8 holder funding sources (max 8)...
