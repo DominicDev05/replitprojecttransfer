@@ -1,0 +1,96 @@
+2025-12-19 08:38:37.42
+ce77e9db
+User
+2025-12-19 07:38:37,425 - chart_analyzer - INFO - Distance to support: 4.9% (near_support)
+2025-12-19 08:38:54.72
+ce77e9db
+User
+2025-12-19 07:38:54,724 - ai_exit_decision_engine - INFO - 📊 Support/Resistance: support=$0.00012307 (weak), proximity=near_support
+2025-12-19 09:14:19.78
+ce77e9db
+User
+2025-12-19 08:14:19,782 - chart_analyzer - INFO - Distance to support: 5.6% (near_support)
+2025-12-19 09:14:19.78
+ce77e9db
+User
+2025-12-19 08:14:19,782 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-19 09:24:35.19
+ce77e9db
+User
+2025-12-19 08:24:35,193 - chart_analyzer - INFO - Distance to support: 7.5% (near_support)
+2025-12-19 09:24:35.19
+ce77e9db
+User
+2025-12-19 08:24:35,193 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-19 09:34:34.85
+ce77e9db
+User
+2025-12-19 08:34:34,852 - chart_analyzer - INFO - Distance to support: 5.0% (near_support)
+2025-12-19 10:05:38.70
+ce77e9db
+User
+2025-12-19 09:05:38,705 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-19 10:05:38.70
+ce77e9db
+User
+2025-12-19 09:05:38,705 - chart_analyzer - INFO - Distance to support: 9.5% (near_support)
+2025-12-19 10:05:54.85
+ce77e9db
+User
+2025-12-19 09:05:54,859 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-19 10:05:54.85
+ce77e9db
+User
+2025-12-19 09:05:54,859 - chart_analyzer - INFO - Distance to support: 9.5% (near_support)
+2025-12-19 10:05:55.32
+ce77e9db
+User
+2025-12-19 09:05:55,327 - chart_analyzer - INFO - Distance to support: 9.5% (near_support)
+2025-12-19 10:05:55.32
+ce77e9db
+User
+2025-12-19 09:05:55,328 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-19 10:05:55.32
+ce77e9db
+User
+2025-12-19 09:05:55,329 - token_monitoring_manager - INFO - 📊 S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-19 10:18:24.28
+ce77e9db
+User
+2025-12-19 09:18:24,284 - chart_analyzer - INFO - Distance to support: 8.4% (near_support)
+2025-12-19 10:18:24.28
+ce77e9db
+User
+2025-12-19 09:18:24,285 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-19 11:15:42.42
+ce77e9db
+User
+2025-12-19 10:15:42,423 - chart_analyzer - INFO - Distance to support: 10.0% (near_support)
+2025-12-19 11:15:42.42
+ce77e9db
+User
+2025-12-19 10:15:42,424 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-19 11:15:42.89
+ce77e9db
+User
+2025-12-19 10:15:42,896 - chart_analyzer - INFO - Distance to support: 10.0% (near_support)
+2025-12-19 11:15:42.89
+ce77e9db
+User
+2025-12-19 10:15:42,896 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-19 11:15:42.89
+ce77e9db
+User
+2025-12-19 10:15:42,897 - token_monitoring_manager - INFO - 📊 S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-19 11:26:40.18
+ce77e9db
+User
+2025-12-19 10:26:40,185 - chart_analyzer - INFO - Distance to support: 6.2% (near_support)
+2025-12-19 11:26:40.18
+ce77e9db
+User
+2025-12-19 10:26:40,185 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-19 11:26:40.64
+ce77e9db
+User
+2025-12-19 10:26:40,649 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
