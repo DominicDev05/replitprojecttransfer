@@ -351,37 +351,93 @@ class ChartAnalyzer:
             result['support_strength'] = support_strength
             result['all_support_levels'] = sorted(set(potential_supports), reverse=True)[:3]  # Top 3 support levels
             
-            # === RESISTANCE LEVELS ===
-            # Method 1: Recent swing highs (local maxima)
+            # === RESISTANCE LEVELS (ENHANCED Dec 19, 2025) ===
+            # Problem: When price is pumping, there are no swing highs above it!
+            # Solution: Use Fibonacci EXTENSIONS + psychological levels for forward-looking resistance
+            
+            # Method 1: Recent swing highs (local maxima) - historical resistance
             swing_highs = []
             for i in range(1, len(prices) - 1):
                 if prices[i] > prices[i-1] and prices[i] > prices[i+1]:
                     swing_highs.append(prices[i])
             
+            # Method 2: Fibonacci EXTENSIONS (above ATH for forward-looking resistance)
+            # These project where price MIGHT find resistance when pumping into new highs
+            fib_ext_1272 = low + (price_range * 1.272)  # 127.2% extension
+            fib_ext_1618 = low + (price_range * 1.618)  # 161.8% extension (golden ratio)
+            fib_ext_2000 = low + (price_range * 2.000)  # 200% extension (2x move)
+            fib_ext_2618 = low + (price_range * 2.618)  # 261.8% extension (mega pump)
+            
+            # Method 3: Psychological round number resistance
+            # Memecoins respect round market cap levels: $100K, $150K, $200K, $250K, $300K, $500K, $1M
+            psychological_levels = []
+            if current_price > 0:
+                for multiplier in [1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0]:
+                    psych_level = current_price * multiplier
+                    if psych_level > current_price:
+                        psychological_levels.append(psych_level)
+            
             # Identify strongest resistance (closest level above current price)
             potential_resistances = [high]  # ATH is always resistance
+            
+            # Add swing highs above current price
             if swing_highs:
-                # Filter swing highs above current price
                 valid_swing_highs = [s for s in swing_highs if s > current_price]
-                if valid_swing_highs:
-                    potential_resistances.append(min(valid_swing_highs))  # Nearest swing high
+                for sh in valid_swing_highs[:3]:  # Top 3 nearest swing highs
+                    potential_resistances.append(sh)
+            
+            # Add Fibonacci extensions if above current price
+            for fib_ext in [fib_ext_1272, fib_ext_1618, fib_ext_2000, fib_ext_2618]:
+                if fib_ext > current_price:
+                    potential_resistances.append(fib_ext)
+            
+            # Add closest psychological levels
+            for psych in psychological_levels[:2]:  # Top 2 nearest
+                potential_resistances.append(psych)
             
             # Primary resistance = closest level above current price
             resistances_above = [r for r in potential_resistances if r > current_price]
             primary_resistance = min(resistances_above) if resistances_above else high
             
-            # Calculate resistance strength
+            # Calculate resistance strength based on multiple factors
             resistance_touches = sum(1 for p in prices if abs(p - primary_resistance) / primary_resistance < 0.05)
-            if resistance_touches >= 3:
-                resistance_strength = 'strong'
-            elif resistance_touches >= 2:
-                resistance_strength = 'moderate'
+            
+            # Determine resistance type for smarter strength assessment
+            is_historical = primary_resistance in swing_highs or primary_resistance == high
+            is_fib_extension = primary_resistance in [fib_ext_1272, fib_ext_1618, fib_ext_2000, fib_ext_2618]
+            is_psychological = primary_resistance in psychological_levels
+            
+            # Strength scoring (historical levels are stronger than projections)
+            if is_historical:
+                if resistance_touches >= 3:
+                    resistance_strength = 'strong'
+                elif resistance_touches >= 2:
+                    resistance_strength = 'moderate'
+                else:
+                    resistance_strength = 'weak'
+            elif is_fib_extension:
+                # Fib extensions are projected, not proven - start weaker
+                if primary_resistance == fib_ext_1618:
+                    resistance_strength = 'moderate'  # Golden ratio is respected
+                else:
+                    resistance_strength = 'weak'
+            elif is_psychological:
+                resistance_strength = 'moderate'  # Round numbers often hold
             else:
                 resistance_strength = 'weak'
             
             result['resistance_level'] = primary_resistance
             result['resistance_strength'] = resistance_strength
-            result['all_resistance_levels'] = sorted(set(potential_resistances))[:3]  # Top 3 resistance levels
+            result['resistance_type'] = 'historical' if is_historical else ('fib_extension' if is_fib_extension else ('psychological' if is_psychological else 'unknown'))
+            result['all_resistance_levels'] = sorted(set(resistances_above))[:5]  # Top 5 resistance levels
+            
+            # Store Fib extensions for reference
+            result['fib_extensions'] = {
+                'ext_1272': round(fib_ext_1272, 8),
+                'ext_1618': round(fib_ext_1618, 8),
+                'ext_2000': round(fib_ext_2000, 8),
+                'ext_2618': round(fib_ext_2618, 8)
+            }
             
             # === PROXIMITY ANALYSIS ===
             # How close is current price to support/resistance?
@@ -424,10 +480,17 @@ class ChartAnalyzer:
             
             result['support_resistance_available'] = True
             
+            # Enhanced logging with resistance type
+            resistance_type = result.get('resistance_type', 'unknown')
             logger.info(f"📊 S/R Analysis: Support=${primary_support:.8f} ({support_strength}), "
-                       f"Resistance=${primary_resistance:.8f} ({resistance_strength})")
+                       f"Resistance=${primary_resistance:.8f} ({resistance_strength}, {resistance_type})")
             logger.info(f"   Distance to support: {result['distance_to_support_pct']:.1f}% ({result['support_proximity']})")
             logger.info(f"   Distance to resistance: {result['distance_to_resistance_pct']:.1f}% ({result['resistance_proximity']})")
+            
+            # Log all resistance levels for visibility
+            if len(result.get('all_resistance_levels', [])) > 1:
+                levels_str = ', '.join([f"${r:.8f}" for r in result['all_resistance_levels'][:3]])
+                logger.info(f"   📈 Resistance levels ahead: {levels_str}")
             
             return result
             
@@ -443,6 +506,161 @@ class ChartAnalyzer:
                 'support_resistance_available': False,
                 'error': str(e)
             }
+    
+    def calculate_sr_level_score(self, level_price: float, prices: List[float], 
+                                  volumes: Optional[List[float]] = None,
+                                  trend_direction: str = 'neutral',
+                                  level_type: str = 'historical') -> Dict[str, Any]:
+        """
+        Calculate multi-factor strength score for a S/R level.
+        
+        Score = touches × volume_factor × freshness × trend_alignment × confluence
+        
+        Args:
+            level_price: The support or resistance price level
+            prices: Historical price data
+            volumes: Optional volume data at each price point
+            trend_direction: 'bullish', 'bearish', or 'neutral'
+            level_type: 'historical', 'fib_extension', 'psychological'
+            
+        Returns:
+            Dictionary with score breakdown and total score
+        """
+        try:
+            if not prices or level_price <= 0:
+                return {'total_score': 0, 'components': {}}
+            
+            # Component 1: Touch count (0.0 - 1.0)
+            # More touches = stronger level (up to 5 touches)
+            tolerance = 0.05  # 5% tolerance for "touching" the level
+            touches = sum(1 for p in prices if abs(p - level_price) / level_price < tolerance)
+            touch_score = min(touches / 5.0, 1.0)  # Cap at 5 touches = 1.0
+            
+            # Component 2: Volume factor (0.5 - 1.5)
+            # Higher volume at tests = stronger level
+            volume_factor = 1.0
+            if volumes and len(volumes) == len(prices):
+                avg_volume = sum(volumes) / len(volumes) if volumes else 1
+                # Find average volume when price was near this level
+                level_volumes = [volumes[i] for i, p in enumerate(prices) 
+                                if abs(p - level_price) / level_price < tolerance]
+                if level_volumes:
+                    level_avg_volume = sum(level_volumes) / len(level_volumes)
+                    if avg_volume > 0:
+                        volume_ratio = level_avg_volume / avg_volume
+                        volume_factor = max(0.5, min(1.5, volume_ratio))  # Clamp 0.5-1.5
+            
+            # Component 3: Freshness (0.5 - 1.0)
+            # Recent levels are more relevant
+            freshness_score = 1.0
+            if touches > 0:
+                # Find most recent touch
+                for i in range(len(prices) - 1, -1, -1):
+                    if abs(prices[i] - level_price) / level_price < tolerance:
+                        recency = (i + 1) / len(prices)  # How recent (0=old, 1=new)
+                        freshness_score = 0.5 + (recency * 0.5)  # 0.5-1.0 range
+                        break
+            
+            # Component 4: Trend alignment (0.7 - 1.3)
+            # Support in uptrend = stronger, Resistance in downtrend = stronger
+            trend_alignment = 1.0
+            is_support = level_price < prices[-1] if prices else True
+            if trend_direction == 'bullish':
+                trend_alignment = 1.2 if is_support else 0.8  # Support stronger in uptrend
+            elif trend_direction == 'bearish':
+                trend_alignment = 0.8 if is_support else 1.2  # Resistance stronger in downtrend
+            
+            # Component 5: Level type confidence (0.5 - 1.0)
+            # Historical levels > Fib extensions > Psychological
+            type_confidence = {
+                'historical': 1.0,
+                'fib_extension': 0.7,
+                'psychological': 0.8
+            }.get(level_type, 0.6)
+            
+            # Calculate total score (0-10 scale)
+            raw_score = touch_score * volume_factor * freshness_score * trend_alignment * type_confidence
+            total_score = round(raw_score * 10, 2)  # Scale to 0-10
+            
+            return {
+                'total_score': total_score,
+                'components': {
+                    'touches': touches,
+                    'touch_score': round(touch_score, 3),
+                    'volume_factor': round(volume_factor, 3),
+                    'freshness_score': round(freshness_score, 3),
+                    'trend_alignment': round(trend_alignment, 3),
+                    'type_confidence': round(type_confidence, 3)
+                },
+                'strength_label': 'strong' if total_score >= 5 else ('moderate' if total_score >= 2.5 else 'weak')
+            }
+            
+        except Exception as e:
+            logger.error(f"Error calculating S/R level score: {e}")
+            return {'total_score': 0, 'components': {}, 'error': str(e)}
+    
+    async def save_sr_level_to_db(self, token_address: str, level_price: float,
+                                   level_type: str, score_data: Dict[str, Any],
+                                   role_state: str = 'active') -> bool:
+        """
+        Save S/R level to database for learning.
+        
+        Args:
+            token_address: Token contract address
+            level_price: The price level
+            level_type: 'support', 'resistance', or 'trendline'
+            score_data: Output from calculate_sr_level_score
+            role_state: 'active', 'broken', or 'flipped'
+            
+        Returns:
+            True if saved successfully
+        """
+        try:
+            from app import db
+            from sqlalchemy import text
+            import json
+            
+            components = score_data.get('components', {})
+            
+            query = text("""
+                INSERT INTO sr_levels (
+                    token_address, level_type, price, timeframe, 
+                    score_components, touch_count, avg_volume_at_tests,
+                    freshness_score, confluence_flags, role_state,
+                    first_observed_at, last_updated_at
+                ) VALUES (
+                    :token_address, :level_type, :price, :timeframe,
+                    :score_components, :touch_count, :avg_volume,
+                    :freshness, :confluence, :role_state,
+                    NOW(), NOW()
+                )
+                ON CONFLICT (token_address, level_type, price) 
+                DO UPDATE SET
+                    touch_count = sr_levels.touch_count + 1,
+                    score_components = :score_components,
+                    last_updated_at = NOW()
+            """)
+            
+            db.session.execute(query, {
+                'token_address': token_address,
+                'level_type': level_type,
+                'price': level_price,
+                'timeframe': '1m',
+                'score_components': json.dumps(components),
+                'touch_count': components.get('touches', 1),
+                'avg_volume': components.get('volume_factor', 1.0),
+                'freshness': components.get('freshness_score', 1.0),
+                'confluence': json.dumps({}),
+                'role_state': role_state
+            })
+            db.session.commit()
+            
+            logger.debug(f"📊 Saved S/R level to DB: {level_type}=${level_price:.8f}")
+            return True
+            
+        except Exception as e:
+            logger.error(f"Error saving S/R level to DB: {e}")
+            return False
     
     def _analyze_entry_timing(self, indicators: Dict[str, Any], prices: List[float], current_price: float) -> Dict[str, Any]:
         """

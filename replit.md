@@ -123,3 +123,41 @@ The system is built on Flask with an event-driven, queue-based architecture, fea
 - Near support + bullish trend → HOLD (approaching bounce zone)
 - UNLESS: Liquidity crisis or extreme velocity crash → protection bypassed, exit allowed
 - Only explicit SUPPORT BREAK triggers normal exit in bullish trend
+
+### Enhanced S/R System with Forward-Looking Resistance (Dec 19, 2025)
+**STATUS: IMPLEMENTED**
+
+**Problem**: System only detected historical swing high resistance (above current price), but for pumping tokens at new ATH, all prices are above history - no resistance detected. Result: "far_from_resistance" even at 100%+ gains.
+
+**Solution Implemented**:
+1. **Forward-Looking Resistance Types**:
+   - Fibonacci Extensions (127.2%, 161.8%, 200%, 261.8%) from recent swing low→high
+   - Psychological Levels (round numbers: 0.0001, 0.001, 0.01)
+   - Percentage-based targets (entry price × 1.5x, 2x, 3x)
+
+2. **Multi-Factor S/R Scoring**:
+   - `calculate_sr_level_score()`: Score = touches × volume_factor × freshness × trend_alignment × type_confidence
+   - Strong (≥5), Moderate (2.5-5), Weak (<2.5) classifications
+   - Database storage in `sr_levels` table for learning
+
+3. **Resistance-Based Exit Decision Matrix**:
+   - `evaluate_resistance_exit_decision()`: Professional trading logic
+   - At resistance + weak momentum + 2+ rejections → PARTIAL_TP (boost +0.4)
+   - At resistance + explosive volume + rising momentum → HOLD_BREAKOUT (boost -0.3)
+   - Near resistance + first test → WAIT for confirmation
+   - Approaching strong resistance + not bullish → CAUTION (+0.15)
+
+4. **Proximity Detection Improvements**:
+   - at_resistance: Within 3% of level
+   - near_resistance: Within 10% of level
+   - approaching_resistance: Within 25% of level
+   - All resistance levels sorted and returned for multi-level analysis
+
+**Files Modified**: chart_analyzer.py, ai_exit_decision_engine.py
+
+**Log Keywords**: `RESISTANCE TP TRIGGER`, `RESISTANCE TP BOOST`, `BREAKOUT HOLD`, `RESISTANCE CAUTION`, `RESISTANCE APPROACH`, `Fib extension`, `Psychological level`
+
+**Database Tables**:
+- `sr_levels`: Stores S/R levels with multi-factor scores for learning
+- `sr_flip_events`: (Future) Records when support becomes resistance and vice versa
+- `exit_sr_feedback`: (Future) Links exits to S/R levels for performance tracking

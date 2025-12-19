@@ -732,6 +732,113 @@ class TechnicalContextAggregator:
         else:
             return 'clear'
     
+    def evaluate_resistance_exit_decision(self, context: Dict[str, Any], tracking_state) -> Dict[str, Any]:
+        """
+        🎯 RESISTANCE-BASED EXIT DECISION MATRIX (Dec 19, 2025)
+        
+        Implements the professional trading decision framework:
+        - At resistance + weak momentum + 2+ rejections → TP
+        - At resistance + strong volume + rising momentum → HOLD for breakout
+        - Near resistance + first test → WAIT (need confirmation)
+        - Resistance broken + retest holds → ADD/HOLD
+        
+        Returns:
+            Dictionary with action recommendation and reasoning
+        """
+        try:
+            # Get resistance data from context
+            chart_resistance_proximity = context.get('chart_resistance_proximity', 'unknown')
+            resistance_strength = context.get('resistance_strength', 'unknown')
+            resistance_level = context.get('resistance_level', 0)
+            resistance_type = context.get('resistance_type', 'unknown')
+            distance_to_resistance = context.get('distance_to_resistance_pct', 100)
+            
+            # Get momentum/volume data
+            momentum_score = context.get('momentum_score', 0.5)
+            volume_profile = context.get('volume_profile', 'stable')
+            roi_velocity_5min = context.get('roi_velocity_5min', 0)
+            trend_direction = context.get('trend_direction', 'neutral')
+            
+            # Track rejection count for this level (from tracking_state if available)
+            rejection_count = getattr(tracking_state, 'resistance_rejection_count', 0)
+            
+            # Default response
+            result = {
+                'action': 'NONE',
+                'confidence': 0.0,
+                'reasoning': '',
+                'tp_boost': 0.0,
+                'hold_boost': 0.0,
+                'resistance_proximity': chart_resistance_proximity,
+                'resistance_type': resistance_type
+            }
+            
+            # Skip if not near resistance
+            if chart_resistance_proximity not in ['at_resistance', 'near_resistance']:
+                result['reasoning'] = f"Not near resistance ({chart_resistance_proximity})"
+                return result
+            
+            # === DECISION MATRIX ===
+            
+            # Case 1: At resistance + weak momentum + multiple rejections → TP
+            is_weak_momentum = momentum_score < 0.4 or roi_velocity_5min < 0
+            is_multiple_rejections = rejection_count >= 2
+            is_low_volume = volume_profile in ['low', 'declining']
+            
+            if chart_resistance_proximity == 'at_resistance':
+                if is_weak_momentum and (is_multiple_rejections or is_low_volume):
+                    # Strong TP signal - resistance rejection confirmed
+                    result['action'] = 'PARTIAL_TP'
+                    result['confidence'] = 0.8
+                    result['tp_boost'] = 0.4
+                    result['reasoning'] = (f"📉 RESISTANCE REJECTION: at_resistance ({resistance_type}), "
+                                          f"weak momentum ({momentum_score:.2f}), "
+                                          f"{rejection_count} rejections, volume={volume_profile}")
+                    logger.warning(f"🎯 RESISTANCE TP TRIGGER: {result['reasoning']}")
+                    
+                elif volume_profile in ['explosive', 'high'] and roi_velocity_5min > 10:
+                    # Potential breakout - HOLD
+                    result['action'] = 'HOLD_BREAKOUT'
+                    result['confidence'] = 0.7
+                    result['hold_boost'] = 0.3
+                    result['reasoning'] = (f"📈 POTENTIAL BREAKOUT: at_resistance but "
+                                          f"explosive volume + rising momentum ({roi_velocity_5min:.1f}%/hr)")
+                    logger.info(f"🚀 RESISTANCE BREAKOUT WATCH: {result['reasoning']}")
+                    
+                else:
+                    # First test or uncertain - WAIT
+                    result['action'] = 'WAIT'
+                    result['confidence'] = 0.5
+                    result['reasoning'] = (f"⏳ AT RESISTANCE (first test): Waiting for "
+                                          f"rejection confirmation or breakout volume")
+                    logger.info(f"⏳ RESISTANCE WAIT: {result['reasoning']}")
+            
+            # Case 2: Near resistance - approaching zone
+            elif chart_resistance_proximity == 'near_resistance':
+                if resistance_strength == 'strong' and trend_direction != 'bullish':
+                    # Strong historical resistance + not in uptrend = cautious
+                    result['action'] = 'CAUTION'
+                    result['confidence'] = 0.6
+                    result['tp_boost'] = 0.15
+                    result['reasoning'] = (f"⚠️ APPROACHING STRONG RESISTANCE: "
+                                          f"{distance_to_resistance:.1f}% away, strength={resistance_strength}")
+                    logger.info(f"⚠️ RESISTANCE APPROACH: {result['reasoning']}")
+                else:
+                    result['action'] = 'MONITOR'
+                    result['reasoning'] = f"📊 Near resistance ({distance_to_resistance:.1f}% away) - monitoring"
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error in resistance exit decision: {e}")
+            return {
+                'action': 'NONE',
+                'confidence': 0.0,
+                'reasoning': f'Error: {e}',
+                'tp_boost': 0.0,
+                'hold_boost': 0.0
+            }
+    
     def _analyze_volume_profile(self, token_data: Dict[str, Any]) -> str:
         """Analyze volume profile"""
         volume_mc_ratio = token_data.get('volume_mc_ratio', 0)
@@ -1928,6 +2035,26 @@ class AIExitDecisionEngine:
         reversal_patterns = self._find_reversal_patterns_at_roi(current_roi)
         if reversal_patterns:
             score += 0.2 * reversal_patterns.get('reversal_likelihood', 0)
+        
+        # 🎯 RESISTANCE-BASED EXIT DECISION (Dec 19, 2025)
+        # Professional trading: TP at resistance + weak momentum, HOLD for breakout
+        resistance_decision = self.context_aggregator.evaluate_resistance_exit_decision(context, tracking_state)
+        
+        if resistance_decision['action'] == 'PARTIAL_TP':
+            # Resistance rejection confirmed - boost TP score
+            score += resistance_decision['tp_boost']
+            logger.warning(f"🎯 RESISTANCE TP BOOST: +{resistance_decision['tp_boost']:.2f} - {resistance_decision['reasoning']}")
+        elif resistance_decision['action'] == 'HOLD_BREAKOUT':
+            # Potential breakout - reduce TP score (hold for bigger move)
+            score -= resistance_decision['hold_boost']
+            logger.info(f"🚀 BREAKOUT HOLD: -{resistance_decision['hold_boost']:.2f} - {resistance_decision['reasoning']}")
+        elif resistance_decision['action'] == 'CAUTION':
+            # Approaching resistance - mild TP consideration
+            score += resistance_decision['tp_boost']
+            logger.info(f"⚠️ RESISTANCE CAUTION: +{resistance_decision['tp_boost']:.2f} - {resistance_decision['reasoning']}")
+        
+        # Store resistance decision in context for logging/learning
+        context['resistance_decision'] = resistance_decision
         
         # ROI Velocity Analysis (Improvement #2)
         roi_velocity_5min = context.get('roi_velocity_5min')
