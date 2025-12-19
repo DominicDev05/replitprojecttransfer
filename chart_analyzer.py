@@ -427,9 +427,36 @@ class ChartAnalyzer:
                 resistance_strength = 'weak'
             
             result['resistance_level'] = primary_resistance
+            resistance_type_str = 'historical' if is_historical else ('fib_extension' if is_fib_extension else ('psychological' if is_psychological else 'unknown'))
             result['resistance_strength'] = resistance_strength
-            result['resistance_type'] = 'historical' if is_historical else ('fib_extension' if is_fib_extension else ('psychological' if is_psychological else 'unknown'))
+            result['resistance_type'] = resistance_type_str
             result['all_resistance_levels'] = sorted(set(resistances_above))[:5]  # Top 5 resistance levels
+            
+            # 🎯 MULTI-FACTOR SCORING (Dec 19, 2025)
+            # Calculate strength scores for primary support and resistance
+            support_score_data = self.calculate_sr_level_score(
+                level_price=primary_support,
+                prices=prices,
+                volumes=None,  # Volume data not available in this context
+                trend_direction='neutral',  # Will be overridden by exit engine
+                level_type='historical'
+            )
+            result['support_score'] = support_score_data.get('total_score', 0)
+            result['support_strength_label'] = support_score_data.get('strength_label', 'unknown')
+            
+            resistance_score_data = self.calculate_sr_level_score(
+                level_price=primary_resistance,
+                prices=prices,
+                volumes=None,
+                trend_direction='neutral',
+                level_type=resistance_type_str
+            )
+            result['resistance_score'] = resistance_score_data.get('total_score', 0)
+            result['resistance_strength_label'] = resistance_score_data.get('strength_label', 'unknown')
+            
+            # Log multi-factor scores
+            logger.debug(f"   S/R Scores: Support={support_score_data.get('total_score', 0):.1f} ({support_score_data.get('strength_label', 'unknown')}), "
+                        f"Resistance={resistance_score_data.get('total_score', 0):.1f} ({resistance_score_data.get('strength_label', 'unknown')})")
             
             # Store Fib extensions for reference
             result['fib_extensions'] = {
@@ -530,11 +557,20 @@ class ChartAnalyzer:
             if not prices or level_price <= 0:
                 return {'total_score': 0, 'components': {}}
             
-            # Component 1: Touch count (0.0 - 1.0)
+            # Component 1: Touch count (0.2 - 1.0)
             # More touches = stronger level (up to 5 touches)
+            # Minimum 0.2 for forward-looking levels that haven't been tested
             tolerance = 0.05  # 5% tolerance for "touching" the level
             touches = sum(1 for p in prices if abs(p - level_price) / level_price < tolerance)
-            touch_score = min(touches / 5.0, 1.0)  # Cap at 5 touches = 1.0
+            if touches > 0:
+                touch_score = min(touches / 5.0, 1.0)  # Cap at 5 touches = 1.0
+            else:
+                # No historical touches - provide base score based on level type
+                # Fib extensions and psychological levels are theoretical but respected
+                if level_type in ['fib_extension', 'psychological']:
+                    touch_score = 0.3  # Base score for untested theoretical levels
+                else:
+                    touch_score = 0.2  # Historical levels with no touches = weak
             
             # Component 2: Volume factor (0.5 - 1.5)
             # Higher volume at tests = stronger level
@@ -978,6 +1014,7 @@ class ChartAnalyzer:
                 'resistance_level': sr_analysis.get('resistance_level', 0),
                 'support_strength': sr_analysis.get('support_strength', 'unknown'),
                 'resistance_strength': sr_analysis.get('resistance_strength', 'unknown'),
+                'resistance_type': sr_analysis.get('resistance_type', 'unknown'),  # historical/fib_extension/psychological
                 'support_proximity': sr_analysis.get('support_proximity', 'unknown'),
                 'resistance_proximity': sr_analysis.get('resistance_proximity', 'unknown'),
                 'distance_to_support_pct': sr_analysis.get('distance_to_support_pct', 0),
@@ -985,6 +1022,11 @@ class ChartAnalyzer:
                 'all_support_levels': sr_analysis.get('all_support_levels', []),
                 'all_resistance_levels': sr_analysis.get('all_resistance_levels', []),
                 'fib_levels': sr_analysis.get('fib_levels', {}),
+                'fib_extensions': sr_analysis.get('fib_extensions', {}),  # Forward-looking resistance
+                'support_score': sr_analysis.get('support_score', 0),  # Multi-factor score (0-10)
+                'resistance_score': sr_analysis.get('resistance_score', 0),  # Multi-factor score (0-10)
+                'support_strength_label': sr_analysis.get('support_strength_label', 'unknown'),
+                'resistance_strength_label': sr_analysis.get('resistance_strength_label', 'unknown'),
                 'support_resistance_available': sr_analysis.get('support_resistance_available', False)
             }
             

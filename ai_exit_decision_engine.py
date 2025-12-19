@@ -148,6 +148,7 @@ class TechnicalContextAggregator:
                 'resistance_level': token_data.get('resistance_level', 0),
                 'support_strength': token_data.get('support_strength', 'unknown'),
                 'resistance_strength': token_data.get('resistance_strength', 'unknown'),
+                'resistance_type': token_data.get('resistance_type', 'unknown'),  # historical/fib_extension/psychological
                 'support_proximity': token_data.get('support_proximity', 'unknown'),
                 'chart_resistance_proximity': token_data.get('resistance_proximity', 'unknown'),  # From chart (vs ROI-based)
                 'distance_to_support_pct': token_data.get('distance_to_support_pct', 0),
@@ -155,6 +156,11 @@ class TechnicalContextAggregator:
                 'all_support_levels': token_data.get('all_support_levels', []),
                 'all_resistance_levels': token_data.get('all_resistance_levels', []),
                 'fib_levels': token_data.get('fib_levels', {}),
+                'fib_extensions': token_data.get('fib_extensions', {}),  # Forward-looking resistance levels
+                'support_score': token_data.get('support_score', 0),  # Multi-factor score (0-10)
+                'resistance_score': token_data.get('resistance_score', 0),  # Multi-factor score (0-10)
+                'support_strength_label': token_data.get('support_strength_label', 'unknown'),
+                'resistance_strength_label': token_data.get('resistance_strength_label', 'unknown'),
                 'support_resistance_available': token_data.get('support_resistance_available', False)
             }
             
@@ -753,6 +759,10 @@ class TechnicalContextAggregator:
             resistance_type = context.get('resistance_type', 'unknown')
             distance_to_resistance = context.get('distance_to_resistance_pct', 100)
             
+            # 🎯 NEW: Multi-factor resistance score (0-10 scale)
+            resistance_score = context.get('resistance_score', 0)
+            resistance_strength_label = context.get('resistance_strength_label', 'unknown')
+            
             # Get momentum/volume data
             momentum_score = context.get('momentum_score', 0.5)
             volume_profile = context.get('volume_profile', 'stable')
@@ -770,7 +780,8 @@ class TechnicalContextAggregator:
                 'tp_boost': 0.0,
                 'hold_boost': 0.0,
                 'resistance_proximity': chart_resistance_proximity,
-                'resistance_type': resistance_type
+                'resistance_type': resistance_type,
+                'resistance_score': resistance_score
             }
             
             # Skip if not near resistance
@@ -779,6 +790,10 @@ class TechnicalContextAggregator:
                 return result
             
             # === DECISION MATRIX ===
+            # Use multi-factor resistance score for smarter decisions
+            # Score >= 5 = strong level, 2.5-5 = moderate, < 2.5 = weak
+            is_strong_resistance = resistance_score >= 5 or resistance_strength_label == 'strong'
+            is_moderate_resistance = resistance_score >= 2.5 or resistance_strength_label == 'moderate'
             
             # Case 1: At resistance + weak momentum + multiple rejections → TP
             is_weak_momentum = momentum_score < 0.4 or roi_velocity_5min < 0
@@ -786,42 +801,52 @@ class TechnicalContextAggregator:
             is_low_volume = volume_profile in ['low', 'declining']
             
             if chart_resistance_proximity == 'at_resistance':
-                if is_weak_momentum and (is_multiple_rejections or is_low_volume):
+                # Use resistance score to adjust TP boost intensity
+                base_tp_boost = 0.25 if is_moderate_resistance else 0.15
+                if is_strong_resistance:
+                    base_tp_boost = 0.4
+                
+                if is_weak_momentum and (is_multiple_rejections or is_low_volume or is_strong_resistance):
                     # Strong TP signal - resistance rejection confirmed
                     result['action'] = 'PARTIAL_TP'
                     result['confidence'] = 0.8
-                    result['tp_boost'] = 0.4
+                    result['tp_boost'] = base_tp_boost
                     result['reasoning'] = (f"📉 RESISTANCE REJECTION: at_resistance ({resistance_type}), "
-                                          f"weak momentum ({momentum_score:.2f}), "
-                                          f"{rejection_count} rejections, volume={volume_profile}")
+                                          f"score={resistance_score:.1f} ({resistance_strength_label}), "
+                                          f"momentum={momentum_score:.2f}, volume={volume_profile}")
                     logger.warning(f"🎯 RESISTANCE TP TRIGGER: {result['reasoning']}")
                     
                 elif volume_profile in ['explosive', 'high'] and roi_velocity_5min > 10:
-                    # Potential breakout - HOLD
+                    # Potential breakout - HOLD (but less confident if strong resistance)
+                    hold_boost = 0.2 if is_strong_resistance else 0.3
                     result['action'] = 'HOLD_BREAKOUT'
-                    result['confidence'] = 0.7
-                    result['hold_boost'] = 0.3
-                    result['reasoning'] = (f"📈 POTENTIAL BREAKOUT: at_resistance but "
-                                          f"explosive volume + rising momentum ({roi_velocity_5min:.1f}%/hr)")
+                    result['confidence'] = 0.6 if is_strong_resistance else 0.7
+                    result['hold_boost'] = hold_boost
+                    result['reasoning'] = (f"📈 POTENTIAL BREAKOUT: at_resistance ({resistance_type}), "
+                                          f"score={resistance_score:.1f}, explosive volume + momentum ({roi_velocity_5min:.1f}%/hr)")
                     logger.info(f"🚀 RESISTANCE BREAKOUT WATCH: {result['reasoning']}")
                     
                 else:
-                    # First test or uncertain - WAIT
+                    # First test or uncertain - WAIT (but with mild TP hint for strong resistance)
                     result['action'] = 'WAIT'
                     result['confidence'] = 0.5
-                    result['reasoning'] = (f"⏳ AT RESISTANCE (first test): Waiting for "
-                                          f"rejection confirmation or breakout volume")
+                    if is_strong_resistance:
+                        result['tp_boost'] = 0.1  # Mild TP consideration for strong resistance
+                    result['reasoning'] = (f"⏳ AT RESISTANCE (first test): score={resistance_score:.1f}, "
+                                          f"waiting for confirmation")
                     logger.info(f"⏳ RESISTANCE WAIT: {result['reasoning']}")
             
             # Case 2: Near resistance - approaching zone
             elif chart_resistance_proximity == 'near_resistance':
-                if resistance_strength == 'strong' and trend_direction != 'bullish':
-                    # Strong historical resistance + not in uptrend = cautious
+                # Use resistance score to determine caution level
+                if (is_strong_resistance or is_moderate_resistance) and trend_direction != 'bullish':
+                    # Strong/moderate resistance + not in uptrend = cautious
+                    tp_boost = 0.2 if is_strong_resistance else 0.1
                     result['action'] = 'CAUTION'
                     result['confidence'] = 0.6
-                    result['tp_boost'] = 0.15
-                    result['reasoning'] = (f"⚠️ APPROACHING STRONG RESISTANCE: "
-                                          f"{distance_to_resistance:.1f}% away, strength={resistance_strength}")
+                    result['tp_boost'] = tp_boost
+                    result['reasoning'] = (f"⚠️ APPROACHING RESISTANCE: {distance_to_resistance:.1f}% away, "
+                                          f"score={resistance_score:.1f} ({resistance_strength_label})")
                     logger.info(f"⚠️ RESISTANCE APPROACH: {result['reasoning']}")
                 else:
                     result['action'] = 'MONITOR'
