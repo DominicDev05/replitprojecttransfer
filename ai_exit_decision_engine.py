@@ -754,6 +754,11 @@ class TechnicalContextAggregator:
         try:
             # Get resistance data from context
             chart_resistance_proximity = context.get('chart_resistance_proximity', 'unknown')
+            
+            # 🔍 DEBUG LOG (Dec 20, 2025): Verify S/R fields are flowing through
+            res_score = context.get('resistance_score', 0)
+            res_type = context.get('resistance_type', 'unknown')
+            logger.debug(f"📊 RESISTANCE EVAL: proximity={chart_resistance_proximity}, type={res_type}, score={res_score:.1f}")
             resistance_strength = context.get('resistance_strength', 'unknown')
             resistance_level = context.get('resistance_level', 0)
             resistance_type = context.get('resistance_type', 'unknown')
