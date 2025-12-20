@@ -1,0 +1,104 @@
+2025-12-21 04:48:07.34
+d7e999ea
+User
+2025-12-20 20:48:07,348 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00024458 (weak), Resistance=$0.00041657 (moderate, psychological)
+2025-12-21 04:48:10.95
+d7e999ea
+User
+2025-12-20 20:48:10,951 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00025058 (weak), Resistance=$0.00042075 (moderate, psychological)
+2025-12-21 04:51:21.68
+d7e999ea
+User
+2025-12-20 20:51:21,689 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00025591 (weak), Resistance=$0.00043703 (moderate, psychological)
+2025-12-21 05:10:04.31
+d7e999ea
+User
+2025-12-20 21:10:04,316 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00008195 (weak), Resistance=$0.00009489 (moderate, psychological)
+2025-12-21 06:05:36.96
+d7e999ea
+User
+2025-12-20 22:05:36,967 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00015341 (weak), Resistance=$0.00025553 (moderate, psychological)
+2025-12-21 06:08:47.51
+d7e999ea
+User
+2025-12-20 22:08:47,517 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00015341 (weak), Resistance=$0.00025553 (moderate, psychological)
+2025-12-21 06:18:25.46
+d7e999ea
+User
+2025-12-20 22:18:25,461 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00015419 (weak), Resistance=$0.00026230 (weak, fib_extension)
+2025-12-21 06:21:38.98
+d7e999ea
+User
+2025-12-20 22:21:38,981 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00015419 (weak), Resistance=$0.00026230 (weak, fib_extension)
+2025-12-21 06:24:51.32
+d7e999ea
+User
+2025-12-20 22:24:51,328 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00015362 (weak), Resistance=$0.00021639 (weak, historical)
+2025-12-21 06:24:58.36
+d7e999ea
+User
+2025-12-20 22:24:58,362 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00015362 (weak), Resistance=$0.00021639 (weak, historical)
+2025-12-21 06:25:02.58
+d7e999ea
+User
+2025-12-20 22:25:02,583 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00005206 (moderate), Resistance=$0.00005727 (moderate, psychological)
+2025-12-21 06:25:10.97
+d7e999ea
+User
+2025-12-20 22:25:10,975 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00015362 (weak), Resistance=$0.00021639 (weak, historical)
+2025-12-21 06:25:46.85
+d7e999ea
+User
+2025-12-20 22:25:46,852 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00014051 (weak), Resistance=$0.00023276 (moderate, psychological)
+2025-12-21 06:26:24.20
+d7e999ea
+User
+2025-12-20 22:26:24,201 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00013772 (weak), Resistance=$0.00022198 (moderate, psychological)
+2025-12-21 06:26:24.66
+d7e999ea
+User
+2025-12-20 22:26:24,667 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00013772 (weak), Resistance=$0.00022198 (moderate, psychological)
+2025-12-21 06:27:06.85
+d7e999ea
+User
+2025-12-20 22:27:06,855 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00013775 (weak), Resistance=$0.00021934 (moderate, psychological)
+2025-12-21 06:27:51.86
+d7e999ea
+User
+2025-12-20 22:27:51,860 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00014296 (weak), Resistance=$0.00019096 (moderate, psychological)
+2025-12-21 06:27:52.33
+d7e999ea
+User
+2025-12-20 22:27:52,338 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00014296 (weak), Resistance=$0.00019096 (moderate, psychological)
+2025-12-21 06:28:24.73
+d7e999ea
+User
+2025-12-20 22:28:24,738 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00013049 (weak), Resistance=$0.00015664 (moderate, psychological)
+2025-12-21 06:28:40.75
+d7e999ea
+User
+2025-12-20 22:28:40,752 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00013049 (weak), Resistance=$0.00015664 (moderate, psychological)
+2025-12-21 06:28:56.76
+d7e999ea
+User
+2025-12-20 22:28:56,769 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00014907 (weak), Resistance=$0.00017050 (moderate, psychological)
+2025-12-21 06:28:57.24
+d7e999ea
+User
+2025-12-20 22:28:57,248 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00014907 (weak), Resistance=$0.00017050 (moderate, psychological)
+2025-12-21 07:08:09.29
+d7e999ea
+User
+2025-12-20 23:08:09,298 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00016358 (weak), Resistance=$0.00023265 (weak, historical)
+2025-12-21 07:11:22.81
+d7e999ea
+User
+2025-12-20 23:11:22,818 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00016358 (weak), Resistance=$0.00023265 (weak, historical)
+2025-12-21 07:14:35.02
+d7e999ea
+User
+2025-12-20 23:14:35,024 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00013622 (weak), Resistance=$0.00019187 (weak, historical)
+2025-12-21 07:20:51.59
+d7e999ea
+User
+2025-12-20 23:20:51,599 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00014450 (weak), Resistance=$0.00020168 (weak, historical)

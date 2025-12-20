@@ -1,0 +1,104 @@
+2025-12-21 04:41:24.93
+d7e999ea
+User
+2025-12-20 20:41:24,938 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 04:44:39.16
+d7e999ea
+User
+2025-12-20 20:44:39,168 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 04:44:50.95
+d7e999ea
+User
+2025-12-20 20:44:50,955 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 04:48:01.86
+d7e999ea
+User
+2025-12-20 20:48:01,862 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 04:48:07.34
+d7e999ea
+User
+2025-12-20 20:48:07,349 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 04:51:21.68
+d7e999ea
+User
+2025-12-20 20:51:21,689 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 05:10:04.31
+d7e999ea
+User
+2025-12-20 21:10:04,317 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:05:36.96
+d7e999ea
+User
+2025-12-20 22:05:36,967 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:08:47.51
+d7e999ea
+User
+2025-12-20 22:08:47,517 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:21:38.98
+d7e999ea
+User
+2025-12-20 22:21:38,981 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:24:58.36
+d7e999ea
+User
+2025-12-20 22:24:58,363 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:24:58.36
+d7e999ea
+User
+2025-12-20 22:24:58,363 - __main__ - INFO - ✅ Chart analysis complete: bullish trend, unknown pattern
+2025-12-21 06:25:10.97
+d7e999ea
+User
+2025-12-20 22:25:10,975 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:25:46.85
+d7e999ea
+User
+2025-12-20 22:25:46,853 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:26:24.20
+d7e999ea
+User
+2025-12-20 22:26:24,202 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:26:24.66
+d7e999ea
+User
+2025-12-20 22:26:24,668 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:27:06.85
+d7e999ea
+User
+2025-12-20 22:27:06,855 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:27:51.86
+d7e999ea
+User
+2025-12-20 22:27:51,860 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:27:52.33
+d7e999ea
+User
+2025-12-20 22:27:52,339 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:28:24.73
+d7e999ea
+User
+2025-12-20 22:28:24,739 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:28:40.75
+d7e999ea
+User
+2025-12-20 22:28:40,752 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:28:56.77
+d7e999ea
+User
+2025-12-20 22:28:56,770 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 06:28:57.24
+d7e999ea
+User
+2025-12-20 22:28:57,249 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 07:08:09.29
+d7e999ea
+User
+2025-12-20 23:08:09,299 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 07:11:22.81
+d7e999ea
+User
+2025-12-20 23:11:22,818 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-21 07:20:51.60
+d7e999ea
+User
+2025-12-20 23:20:51,599 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
