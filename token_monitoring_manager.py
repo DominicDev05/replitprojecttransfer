@@ -864,6 +864,49 @@ class TokenMonitor:
                         res_score = chart_result.get('resistance_score', 0)
                         res_prox = chart_result.get('resistance_proximity', 'unknown')
                         logger.info(f"   📊 S/R CONTEXT: Resistance={res_prox} ({res_type}, score={res_score:.1f}), Support={chart_result.get('support_proximity', 'unknown')}")
+                        
+                        # 🔥 FIX (Dec 21, 2025): Save S/R levels to database for learning
+                        # This populates the sr_levels table which was previously empty
+                        try:
+                            resistance_level = chart_result.get('resistance_level', 0)
+                            support_level = chart_result.get('support_level', 0)
+                            
+                            if resistance_level > 0:
+                                resistance_score_data = {
+                                    'total_score': chart_result.get('resistance_score', 0),
+                                    'components': {
+                                        'touches': 1,
+                                        'volume_factor': 1.0,
+                                        'freshness_score': 1.0,
+                                        'type': res_type
+                                    },
+                                    'strength_label': chart_result.get('resistance_strength_label', 'unknown')
+                                }
+                                await chart_analyzer.save_sr_level_to_db(
+                                    self.state.address, 
+                                    resistance_level,
+                                    'resistance',
+                                    resistance_score_data
+                                )
+                            
+                            if support_level > 0:
+                                support_score_data = {
+                                    'total_score': chart_result.get('support_score', 0),
+                                    'components': {
+                                        'touches': 1,
+                                        'volume_factor': 1.0,
+                                        'freshness_score': 1.0
+                                    },
+                                    'strength_label': chart_result.get('support_strength_label', 'unknown')
+                                }
+                                await chart_analyzer.save_sr_level_to_db(
+                                    self.state.address,
+                                    support_level,
+                                    'support',
+                                    support_score_data
+                                )
+                        except Exception as sr_save_error:
+                            logger.warning(f"⚠️ Failed to save S/R levels to DB: {sr_save_error}")
                 else:
                     logger.warning(f"⚠️ [EXIT CHART DATA] No chart data available for {self.state.symbol}")
             except Exception as chart_error:

@@ -755,10 +755,10 @@ class TechnicalContextAggregator:
             # Get resistance data from context
             chart_resistance_proximity = context.get('chart_resistance_proximity', 'unknown')
             
-            # 🔍 DEBUG LOG (Dec 20, 2025): Verify S/R fields are flowing through
+            # 🔍 INFO LOG (Dec 21, 2025): Verify S/R fields are flowing through (changed from debug)
             res_score = context.get('resistance_score', 0)
             res_type = context.get('resistance_type', 'unknown')
-            logger.debug(f"📊 RESISTANCE EVAL: proximity={chart_resistance_proximity}, type={res_type}, score={res_score:.1f}")
+            logger.info(f"📊 RESISTANCE EVAL: proximity={chart_resistance_proximity}, type={res_type}, score={res_score:.1f}")
             resistance_strength = context.get('resistance_strength', 'unknown')
             resistance_level = context.get('resistance_level', 0)
             resistance_type = context.get('resistance_type', 'unknown')
@@ -796,9 +796,10 @@ class TechnicalContextAggregator:
             
             # === DECISION MATRIX ===
             # Use multi-factor resistance score for smarter decisions
-            # Score >= 5 = strong level, 2.5-5 = moderate, < 2.5 = weak
-            is_strong_resistance = resistance_score >= 5 or resistance_strength_label == 'strong'
-            is_moderate_resistance = resistance_score >= 2.5 or resistance_strength_label == 'moderate'
+            # 🔧 FIX (Dec 21, 2025): Lowered thresholds for memecoins - historical scores are typically 1-3
+            # Score >= 3 = strong level, 1.5-3 = moderate, < 1.5 = weak (was 5/2.5)
+            is_strong_resistance = resistance_score >= 3.0 or resistance_strength_label == 'strong'
+            is_moderate_resistance = resistance_score >= 1.5 or resistance_strength_label == 'moderate'
             
             # Case 1: At resistance + weak momentum + multiple rejections → TP
             is_weak_momentum = momentum_score < 0.4 or roi_velocity_5min < 0
@@ -856,6 +857,7 @@ class TechnicalContextAggregator:
                 else:
                     result['action'] = 'MONITOR'
                     result['reasoning'] = f"📊 Near resistance ({distance_to_resistance:.1f}% away) - monitoring"
+                    logger.info(f"📊 RESISTANCE MONITOR: {result['reasoning']}")
             
             return result
             
