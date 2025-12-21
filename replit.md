@@ -137,8 +137,8 @@ The system is built on Flask with an event-driven, queue-based architecture, fea
 
 2. **Multi-Factor S/R Scoring**:
    - `calculate_sr_level_score()`: Score = touches × volume_factor × freshness × trend_alignment × type_confidence
-   - Strong (≥5), Moderate (2.5-5), Weak (<2.5) classifications
-   - Database storage in `sr_levels` table for learning
+   - 🔧 FIX (Dec 21, 2025): Lowered thresholds for memecoins - Strong (≥3), Moderate (1.5-3), Weak (<1.5) (was 5/2.5)
+   - Database storage in `sr_levels` table for learning - NOW ACTIVE (was missing save call)
 
 3. **Resistance-Based Exit Decision Matrix**:
    - `evaluate_resistance_exit_decision()`: Professional trading logic
@@ -155,7 +155,23 @@ The system is built on Flask with an event-driven, queue-based architecture, fea
 
 **Files Modified**: chart_analyzer.py, ai_exit_decision_engine.py
 
-**Log Keywords**: `RESISTANCE TP TRIGGER`, `RESISTANCE TP BOOST`, `BREAKOUT HOLD`, `RESISTANCE CAUTION`, `RESISTANCE APPROACH`, `Fib extension`, `Psychological level`
+**Log Keywords**: `RESISTANCE EVAL`, `RESISTANCE TP TRIGGER`, `RESISTANCE TP BOOST`, `BREAKOUT HOLD`, `RESISTANCE WAIT`, `RESISTANCE MONITOR`, `RESISTANCE CAUTION`, `RESISTANCE APPROACH`, `Fib extension`, `Psychological level`
+
+### S/R Logging & Database Fix (Dec 21, 2025)
+**STATUS: FIXED**
+
+**Problems**:
+1. RESISTANCE EVAL log was at DEBUG level (not showing in production)
+2. save_sr_level_to_db() was never called - sr_levels table always empty
+3. Resistance score thresholds (5/2.5) were too high for memecoins (typical scores 1-3)
+
+**Fixes Applied**:
+1. Changed RESISTANCE EVAL from DEBUG to INFO level
+2. Added save_sr_level_to_db() calls in token_monitoring_manager.py after chart analysis
+3. Lowered thresholds: strong ≥3.0 (was 5), moderate ≥1.5 (was 2.5)
+4. Added RESISTANCE MONITOR logging for near_resistance cases
+
+**Files Modified**: ai_exit_decision_engine.py, token_monitoring_manager.py
 
 **Database Tables**:
 - `sr_levels`: Stores S/R levels with multi-factor scores for learning
