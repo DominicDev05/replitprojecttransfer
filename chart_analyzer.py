@@ -370,9 +370,13 @@ class ChartAnalyzer:
             
             # Method 3: Psychological round number resistance
             # Memecoins respect round market cap levels: $100K, $150K, $200K, $250K, $300K, $500K, $1M
+            # 🔧 FIX (Dec 22, 2025): Add closer levels (1.02-1.08) so "near_resistance" can trigger
+            # Old levels (1.1+) always resulted in "far_from_resistance" (>10% away)
             psychological_levels = []
             if current_price > 0:
-                for multiplier in [1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0]:
+                # Include close levels for near_resistance detection (2-8% above)
+                # AND traditional round number levels (10%+)
+                for multiplier in [1.02, 1.05, 1.08, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0]:
                     psych_level = current_price * multiplier
                     if psych_level > current_price:
                         psychological_levels.append(psych_level)

@@ -177,3 +177,26 @@ The system is built on Flask with an event-driven, queue-based architecture, fea
 - `sr_levels`: Stores S/R levels with multi-factor scores for learning
 - `sr_flip_events`: (Future) Records when support becomes resistance and vice versa
 - `exit_sr_feedback`: (Future) Links exits to S/R levels for performance tracking
+
+### Resistance Proximity & ATH Guardrail Fix (Dec 22, 2025)
+**STATUS: FIXED**
+
+**Problems Identified**:
+1. Resistance proximity was ALWAYS "far_from_resistance" (100% of logs)
+2. Root cause: Psychological levels started at 1.1x (10% above), guaranteeing >10% distance
+3. When token pumps to ATH, no historical swing highs above → only forward projections
+4. Bot waited for 40%+ ATH dumps before acting → -25% to -37% losses
+
+**Fixes Applied**:
+1. Added closer psychological levels (1.02x, 1.05x, 1.08x) so "at_resistance" and "near_resistance" can trigger
+2. Added ATH GUARDRAIL: When dump_from_ath >20% AND resistance unknown AND ROI >5% → +0.35 partial exit boost
+3. Added LOSS PREVENTION GUARDRAIL: When dump_from_ath >15% AND resistance unknown AND ROI <0% → +0.30 partial exit boost
+
+**Files Modified**: chart_analyzer.py, ai_exit_decision_engine.py
+
+**Log Keywords**: `ATH GUARDRAIL`, `LOSS PREVENTION GUARDRAIL`
+
+**Expected Behavior**:
+- Resistance proximity should now show "at_resistance" or "near_resistance" for pumping tokens
+- Earlier partial exits at 15-20% ATH dumps instead of waiting for 40%+
+- Maximum losses should reduce from -35% to hopefully -15% to -20%
