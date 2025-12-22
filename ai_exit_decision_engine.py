@@ -2088,6 +2088,31 @@ class AIExitDecisionEngine:
         # Store resistance decision in context for logging/learning
         context['resistance_decision'] = resistance_decision
         
+        # 🚨 INTERIM GUARDRAIL (Dec 22, 2025): Force partial TP when dump_from_ath > 20%
+        # Root cause: Resistance system returns "far_from_resistance" 100% of time (uses % data, not candles)
+        # Result: Bot waits for 40%+ ATH dumps, causing -25% to -37% exits
+        # Fix: If resistance is unknown/far AND dump > 20%, force partial exit consideration
+        dump_from_ath_pct = context.get('dump_from_ath_pct', 0)
+        resistance_proximity = context.get('chart_resistance_proximity', 'unknown')
+        
+        # Only apply guardrail if resistance system is not providing useful data
+        resistance_unknown = resistance_proximity in ['far_from_resistance', 'unknown', None]
+        
+        if resistance_unknown and dump_from_ath_pct > 20 and current_roi > 5:
+            # 20%+ dump from ATH with profit = take partial profits (resistance system broken)
+            guardrail_boost = 0.35
+            score += guardrail_boost
+            logger.warning(f"🛡️ ATH GUARDRAIL (Resistance Unknown): +{guardrail_boost:.2f} - "
+                          f"dump_from_ath={dump_from_ath_pct:.1f}%, ROI={current_roi:.1f}%, "
+                          f"resistance={resistance_proximity} → Forcing partial TP consideration")
+        elif resistance_unknown and dump_from_ath_pct > 15 and current_roi < 0:
+            # 15%+ dump and in negative ROI = urgent exit consideration
+            guardrail_boost = 0.30
+            score += guardrail_boost
+            logger.warning(f"🛡️ LOSS PREVENTION GUARDRAIL: +{guardrail_boost:.2f} - "
+                          f"dump_from_ath={dump_from_ath_pct:.1f}%, ROI={current_roi:.1f}% (loss), "
+                          f"resistance={resistance_proximity} → Early exit consideration")
+        
         # ROI Velocity Analysis (Improvement #2)
         roi_velocity_5min = context.get('roi_velocity_5min')
         roi_velocity_15min = context.get('roi_velocity_15min')
