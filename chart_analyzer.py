@@ -436,6 +436,12 @@ class ChartAnalyzer:
             result['resistance_type'] = resistance_type_str
             result['all_resistance_levels'] = sorted(set(resistances_above))[:5]  # Top 5 resistance levels
             
+            # Log resistance detection for debugging
+            if is_fib_extension:
+                logger.info(f"📏 Fib extension resistance: {primary_resistance:.8f} ({resistance_strength})")
+            elif is_psychological:
+                logger.info(f"🎯 Psychological resistance: {primary_resistance:.8f} ({resistance_strength})")
+            
             # 🎯 MULTI-FACTOR SCORING (Dec 19, 2025)
             # Calculate strength scores for primary support and resistance
             support_score_data = self.calculate_sr_level_score(
