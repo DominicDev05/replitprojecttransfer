@@ -981,6 +981,82 @@ def _update_token_performance(token_address: str) -> None:
         # Don't raise - log error but allow program to continue
         logger.warning(f"⚠️ [TOKEN PERFORMANCE] Continuing despite failure - data loss for {token_address}")
 
+
+def _save_exit_sr_feedback(token_data: Dict, exit_signal_id: int, exit_type: str, roi_percent: float) -> bool:
+    """
+    📊 S/R LEARNING: Save exit decision with resistance/support context to exit_sr_feedback table.
+    This enables AI learning from S/R-based exit decisions.
+    
+    Dec 24, 2025: Created to fix empty exit_sr_feedback table issue.
+    """
+    try:
+        from models import app, db
+        import json
+        
+        token_name = token_data.get('name', 'Unknown')
+        token_address = token_data.get('address', '')
+        
+        # Get resistance decision from token_data (set by ai_exit_decision_engine.py)
+        resistance_decision = token_data.get('resistance_decision', {})
+        
+        # Get resistance level and proximity
+        resistance_level = token_data.get('resistance_level', 0)
+        resistance_proximity = token_data.get('resistance_proximity', 'unknown')
+        resistance_type = token_data.get('resistance_type', 'unknown')
+        resistance_score = token_data.get('resistance_score', 0)
+        
+        # Build decision_taken string
+        sr_action = resistance_decision.get('action', 'NONE')
+        decision_taken = f"{exit_type}_{sr_action}"  # e.g., "TP_partial_PARTIAL_TP" or "SELL_NONE"
+        
+        # Build notes JSONB with full context
+        notes = {
+            'token_address': token_address,
+            'token_name': token_name,
+            'exit_type': exit_type,
+            'roi_at_exit': roi_percent,
+            'resistance_decision': resistance_decision,
+            'resistance_proximity': resistance_proximity,
+            'resistance_type': resistance_type,
+            'resistance_score': resistance_score,
+            'support_proximity': token_data.get('support_proximity', 'unknown'),
+            'support_level': token_data.get('support_level', 0),
+            'dump_from_ath_pct': token_data.get('dump_from_ath_pct', 0),
+            'trend_direction': token_data.get('trend_direction', 'unknown'),
+            'momentum': resistance_decision.get('momentum', 0),
+            'volume_profile': token_data.get('volume_profile', 'unknown')
+        }
+        
+        def _do_sr_feedback_write():
+            with app.app_context():
+                from sqlalchemy import text
+                
+                insert_sql = text("""
+                    INSERT INTO exit_sr_feedback 
+                    (exit_signal_id, level_price, decision_taken, notes, created_at)
+                    VALUES (:exit_signal_id, :level_price, :decision_taken, :notes, NOW())
+                """)
+                
+                db.session.execute(insert_sql, {
+                    'exit_signal_id': exit_signal_id,
+                    'level_price': float(resistance_level) if resistance_level else 0,
+                    'decision_taken': decision_taken[:30],  # VARCHAR(30) limit
+                    'notes': json.dumps(notes)
+                })
+                db.session.commit()
+                
+                logger.info(f"📊 [SR FEEDBACK] Saved S/R exit feedback for {token_name}: "
+                           f"action={sr_action}, proximity={resistance_proximity}, "
+                           f"exit_signal_id={exit_signal_id}")
+        
+        _db_retry_with_engine_refresh(_do_sr_feedback_write, f"sr_feedback_{exit_signal_id}", max_retries=3)
+        return True
+        
+    except Exception as e:
+        logger.error(f"⚠️ [SR FEEDBACK] Failed to save S/R feedback for {token_data.get('name', 'Unknown')}: {e}")
+        return False
+
+
 def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: float, 
                              entry_signal_type: str = "UNKNOWN", hours_held: Optional[float] = None,
                              max_roi: Optional[float] = None, pattern_analysis: Optional[Dict] = None,
@@ -2155,6 +2231,8 @@ class TelegramSignalService:
                 # 🎓 Dec 16, 2025: Store exit_signal_id in token_data for passive learning
                 if exit_signal_id:
                     token_data['exit_signal_id'] = exit_signal_id
+                    # 📊 Dec 24, 2025: Save S/R feedback for learning
+                    _save_exit_sr_feedback(token_data, exit_signal_id, f"TP_{level}", roi_percent)
                 
                 # 🔥 FIX: Update tp_count in SignalHistory for accurate TP numbering
                 try:
@@ -2349,6 +2427,8 @@ class TelegramSignalService:
                 # 🎓 Dec 16, 2025: Store exit_signal_id in token_data for passive learning
                 if exit_signal_id:
                     token_data['exit_signal_id'] = exit_signal_id
+                    # 📊 Dec 24, 2025: Save S/R feedback for learning
+                    _save_exit_sr_feedback(token_data, exit_signal_id, signal_type, roi_percent)
                 
                 # 🔥 CRITICAL: Check if database write failed (returns False on validation/retry failure)
                 if not db_write_success:

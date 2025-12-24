@@ -632,7 +632,9 @@ class ChartAnalyzer:
                     'trend_alignment': round(trend_alignment, 3),
                     'type_confidence': round(type_confidence, 3)
                 },
-                'strength_label': 'strong' if total_score >= 5 else ('moderate' if total_score >= 2.5 else 'weak')
+                # 🔧 FIX (Dec 24, 2025): Aligned thresholds with ai_exit_decision_engine.py
+                # Lowered thresholds for memecoins - typical scores are 1-3
+                'strength_label': 'strong' if total_score >= 3.0 else ('moderate' if total_score >= 1.5 else 'weak')
             }
             
         except Exception as e:
