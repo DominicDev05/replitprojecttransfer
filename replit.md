@@ -200,3 +200,29 @@ The system is built on Flask with an event-driven, queue-based architecture, fea
 - Resistance proximity should now show "at_resistance" or "near_resistance" for pumping tokens
 - Earlier partial exits at 15-20% ATH dumps instead of waiting for 40%+
 - Maximum losses should reduce from -35% to hopefully -15% to -20%
+
+### API Key Fallback System (Dec 24, 2025)
+**STATUS: IMPLEMENTED**
+
+**Problem**: Bot stopped discovering tokens when Solana Tracker API credits ran out (403 error).
+
+**Solution**: Centralized API key manager with automatic fallback:
+- **Primary key**: `SOLANA_TRACKER_API_KEY` (environment secret)
+- **Backup key**: `SOLANA_TRACKER_API_KEY_BACKUP` (environment secret)
+
+**How it works**:
+1. Bot uses primary key for all requests
+2. On 403 "insufficient credits" error, automatically switches to backup key
+3. Retries the failed request immediately with backup key
+4. Logs the switch for monitoring
+
+**Files Created/Modified**:
+- `solana_tracker_key_manager.py` (NEW) - Singleton key manager
+- `solana_tracker_filtered_discovery.py` - Updated to use key manager
+- `solana_tracker_client.py` - Updated to use key manager
+
+**Log Keywords**: `API KEY FALLBACK`, `Retrying with backup API key`, `Backup key successful`, `All API keys exhausted`
+
+**Behavior**:
+- When primary exhausted + backup available → Automatic switch, no downtime
+- When both exhausted → Error logged, bot waits for more credits

@@ -22,8 +22,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger("solana_tracker")
 
-# API key from environment
-SOLANA_TRACKER_API_KEY = os.environ.get("SOLANA_TRACKER_API_KEY")
+# Import key manager for automatic API key fallback
+from solana_tracker_key_manager import get_key_manager
+
 API_BASE_URL = "https://data.solanatracker.io/v1"
 
 # Cache settings
@@ -39,7 +40,9 @@ class SolanaTrackerAPIClient:
     
     def __init__(self):
         """Initialize the Solana Tracker API client"""
-        self.api_key = SOLANA_TRACKER_API_KEY
+        # 🔑 Use centralized key manager with automatic fallback
+        self.key_manager = get_key_manager()
+        self.api_key = self.key_manager.get_active_key()
         self.cache = {}
         self.session = None
         self.last_request_time = 0
@@ -50,6 +53,10 @@ class SolanaTrackerAPIClient:
         self.failure_count = 0
         self.failure_threshold = 5
         self._load_cache()
+    
+    def _refresh_api_key(self):
+        """Refresh API key from key manager after a fallback"""
+        self.api_key = self.key_manager.get_active_key()
     
     def _load_cache(self):
         """Load cache from file"""
@@ -205,6 +212,33 @@ class SolanaTrackerAPIClient:
                     else:
                         response_text = await response.text()
                         logger.warning(f"Solana Tracker API returned status code {response.status} for {endpoint}: {response_text[:200]}")
+                        
+                        # 🔑 Handle 403 with API key fallback
+                        if response.status == 403:
+                            if self.key_manager.report_key_failure(403, response_text):
+                                self._refresh_api_key()
+                                logger.info("🔄 Retrying with backup API key...")
+                                # Update headers with new key
+                                retry_headers = {
+                                    "x-api-key": self.api_key,
+                                    "X-API-KEY": self.api_key,
+                                    "Authorization": f"Bearer {self.api_key}",
+                                    "Accept": "application/json",
+                                    "User-Agent": "SolanaTokenScanner/2.0"
+                                }
+                                async with self.session.get(url, headers=retry_headers, params=params, timeout=10) as retry_response:
+                                    if retry_response.status == 200:
+                                        result = await retry_response.json()
+                                        logger.info("✅ Backup key successful!")
+                                        self.failure_count = 0
+                                        return result
+                                    else:
+                                        retry_text = await retry_response.text()
+                                        logger.error(f"❌ Backup key also failed: {retry_response.status}")
+                                        self.key_manager.report_key_failure(retry_response.status, retry_text)
+                            else:
+                                logger.error("❌ All API keys exhausted - please add more credits")
+                            return None
                         
                         # Increment failure counter
                         self.failure_count += 1

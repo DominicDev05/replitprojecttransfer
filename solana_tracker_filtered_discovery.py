@@ -24,6 +24,9 @@ logging.basicConfig(
 )
 logger = logging.getLogger("solana_tracker_discovery")
 
+# Import key manager for automatic API key fallback
+from solana_tracker_key_manager import get_key_manager
+
 # Import hourly statistics reporter
 try:
     STATS_AVAILABLE = True
@@ -41,16 +44,12 @@ class SolanaTrackerFilteredDiscovery:
     
     def __init__(self, api_key: Optional[str] = None):
         """Initialize the Solana Tracker discovery system"""
-        # SECURITY: Use environment variable for secure API key management only
-        self.api_key = os.environ.get("SOLANA_TRACKER_API_KEY")
-        
-        if not self.api_key:
-            raise ValueError("CRITICAL: SOLANA_TRACKER_API_KEY environment variable must be set - hard-coded keys removed for security")
+        # 🔑 Use centralized key manager with automatic fallback
+        self.key_manager = get_key_manager()
         self.base_url = "https://data.solanatracker.io"
-        self.headers = {
-            "x-api-key": self.api_key,
-            "Accept": "application/json"
-        }
+        
+        # Headers are now dynamic - use get_headers() method for requests
+        self._update_headers()
         
         # 🔥 STRATEGY PIVOT Dec 14, 2025: Focus on STABLE GROWTH tokens
         # User vision: 100K-400K MC → 1M+ potential, NOT chasing pump-and-dumps
@@ -103,6 +102,10 @@ class SolanaTrackerFilteredDiscovery:
         self.last_volume_passed_count = 0  # Tokens that passed volume screening
         
         logger.info(f"Solana Tracker Discovery initialized with filters: {self.filters}")
+    
+    def _update_headers(self):
+        """Update headers with current API key from key manager"""
+        self.headers = self.key_manager.get_headers()
     
     def get_timestamp_72h_ago(self) -> int:
         """Get timestamp in milliseconds for 72 hours ago"""
@@ -214,23 +217,35 @@ class SolanaTrackerFilteredDiscovery:
             if response.status_code != 200:
                 logger.error(f"Solana Tracker API error {response.status_code}: {response.text}")
                 
-                # 🔒 PUMP.FUN-ONLY STRATEGY: NO FALLBACKS - Security over uptime
-                # All fallback discovery methods are DISABLED to ensure only Pump.fun tokens with
-                # guaranteed locked liquidity are discovered. If Solana Tracker fails, bot WAITS.
+                # 🔒 PUMP.FUN-ONLY STRATEGY: NO FALLBACKS to other discovery sources
+                # Only fallback is between API KEYS (not other APIs)
                 if response.status_code == 429:
-                    logger.warning("🚨 RATE LIMIT HIT - Bot will wait and retry (NO FALLBACKS)")
-                    logger.info("🔒 SECURITY: Fallbacks disabled - only Pump.fun tokens allowed")
+                    logger.warning("🚨 RATE LIMIT HIT - Bot will wait and retry")
                     return []  # Return empty and retry in next cycle
                 
                 if response.status_code == 403:
-                    logger.warning("🚨 SOLANA TRACKER CREDITS EXHAUSTED - Bot will wait (NO FALLBACKS)")
-                    logger.info("🔒 SECURITY: Fallbacks disabled - only Pump.fun tokens allowed")
+                    # 🔑 API KEY FALLBACK: Try switching to backup key
+                    error_text = response.text
+                    if self.key_manager.report_key_failure(403, error_text):
+                        # Successfully switched to backup key - retry immediately
+                        self._update_headers()
+                        logger.info("🔄 Retrying with backup API key...")
+                        retry_response = requests.get(url, headers=self.headers, params=params, timeout=30)
+                        if retry_response.status_code == 200:
+                            logger.info("✅ Backup key successful!")
+                            response = retry_response  # Continue with backup key response
+                        else:
+                            logger.error(f"❌ Backup key also failed: {retry_response.status_code}")
+                            self.key_manager.report_key_failure(retry_response.status_code, retry_response.text)
+                            return []
+                    else:
+                        # No backup available or also exhausted
+                        logger.error("❌ All API keys exhausted - please add more credits")
+                        return []
+                else:
+                    # Any other error
+                    logger.warning("⚠️ Solana Tracker API temporarily unavailable - Bot will wait")
                     return []
-                
-                # Any other error
-                logger.warning("⚠️ Solana Tracker API temporarily unavailable - Bot will wait (NO FALLBACKS)")
-                logger.info("🔒 SECURITY: Fallbacks disabled - only Pump.fun tokens allowed") 
-                return []
             
             # Parse response according to Solana Tracker API format
             response_data = response.json()
@@ -416,6 +431,15 @@ class SolanaTrackerFilteredDiscovery:
             
             if response.status_code == 200:
                 return response.json()
+            elif response.status_code == 403:
+                # Try fallback to backup key
+                if self.key_manager.report_key_failure(403, response.text):
+                    self._update_headers()
+                    retry_response = requests.get(url, headers=self.headers, timeout=15)
+                    if retry_response.status_code == 200:
+                        return retry_response.json()
+                logger.warning(f"Failed to fetch detailed data for {token_address}: {response.status_code}")
+                return None
             else:
                 logger.warning(f"Failed to fetch detailed data for {token_address}: {response.status_code}")
                 return None
