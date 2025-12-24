@@ -1,0 +1,96 @@
+2025-12-24 17:01:52.93
+38123ca5
+User
+2025-12-24 16:01:52,931 - chart_analyzer - INFO - Distance to resistance: 2.0% (at_resistance)
+2025-12-24 17:01:52.93
+38123ca5
+User
+2025-12-24 16:01:52,932 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=at_resistance
+2025-12-24 17:01:53.42
+38123ca5
+User
+2025-12-24 16:01:53,429 - chart_analyzer - INFO - Distance to resistance: 2.0% (at_resistance)
+2025-12-24 17:01:53.43
+38123ca5
+User
+2025-12-24 16:01:53,429 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=at_resistance
+2025-12-24 17:01:53.43
+38123ca5
+User
+2025-12-24 16:01:53,430 - token_monitoring_manager - INFO - 📊 S/R CONTEXT: Resistance=at_resistance (psychological, score=2.8), Support=near_support
+2025-12-24 17:02:07.30
+38123ca5
+User
+2025-12-24 16:02:07,305 - chart_analyzer - INFO - S/R: Support=at_support, Resistance=at_resistance
+2025-12-24 17:02:07.30
+38123ca5
+User
+2025-12-24 16:02:07,304 - chart_analyzer - INFO - Distance to resistance: 2.0% (at_resistance)
+2025-12-24 17:02:07.30
+38123ca5
+User
+2025-12-24 16:02:07,306 - token_monitoring_manager - INFO - 📊 S/R CONTEXT: Resistance=at_resistance (psychological, score=2.4), Support=at_support
+2025-12-24 17:02:33.13
+38123ca5
+User
+2025-12-24 16:02:33,132 - chart_analyzer - INFO - Distance to resistance: 2.0% (at_resistance)
+2025-12-24 17:02:33.13
+38123ca5
+User
+2025-12-24 16:02:33,132 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=at_resistance
+2025-12-24 17:03:04.19
+38123ca5
+User
+2025-12-24 16:03:04,199 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=at_resistance
+2025-12-24 17:03:04.19
+38123ca5
+User
+2025-12-24 16:03:04,199 - chart_analyzer - INFO - Distance to resistance: 2.0% (at_resistance)
+2025-12-24 17:03:04.67
+38123ca5
+User
+2025-12-24 16:03:04,670 - chart_analyzer - INFO - Distance to resistance: 2.0% (at_resistance)
+2025-12-24 17:03:04.67
+38123ca5
+User
+2025-12-24 16:03:04,670 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=at_resistance
+2025-12-24 17:03:04.67
+38123ca5
+User
+2025-12-24 16:03:04,672 - token_monitoring_manager - INFO - 📊 S/R CONTEXT: Resistance=at_resistance (psychological, score=2.8), Support=near_support
+2025-12-24 17:03:43.94
+38123ca5
+User
+2025-12-24 16:03:43,940 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=at_resistance
+2025-12-24 17:03:43.94
+38123ca5
+User
+2025-12-24 16:03:43,940 - chart_analyzer - INFO - Distance to resistance: 2.0% (at_resistance)
+2025-12-24 17:04:15.00
+38123ca5
+User
+2025-12-24 16:04:15,008 - chart_analyzer - INFO - Distance to resistance: 0.9% (at_resistance)
+2025-12-24 17:04:15.00
+38123ca5
+User
+2025-12-24 16:04:15,009 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=at_resistance
+2025-12-24 17:04:15.47
+38123ca5
+User
+2025-12-24 16:04:15,478 - chart_analyzer - INFO - Distance to resistance: 0.9% (at_resistance)
+2025-12-24 17:04:15.47
+38123ca5
+User
+2025-12-24 16:04:15,478 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=at_resistance
+2025-12-24 17:04:15.47
+38123ca5
+User
+2025-12-24 16:04:15,479 - token_monitoring_manager - INFO - 📊 S/R CONTEXT: Resistance=at_resistance (historical, score=3.5), Support=near_support
+2025-12-24 17:04:54.29
+38123ca5
+User
+2025-12-24 16:04:54,299 - chart_analyzer - INFO - Distance to resistance: 2.0% (at_resistance)
+2025-12-24 17:04:54.30
+38123ca5
+User
+2025-12-24 16:04:54,300 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=at_resistance
