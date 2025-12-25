@@ -370,13 +370,12 @@ class ChartAnalyzer:
             
             # Method 3: Psychological round number resistance
             # Memecoins respect round market cap levels: $100K, $150K, $200K, $250K, $300K, $500K, $1M
-            # 🔧 FIX (Dec 22, 2025): Add closer levels (1.02-1.08) so "near_resistance" can trigger
-            # Old levels (1.1+) always resulted in "far_from_resistance" (>10% away)
+            # 🔧 FIX (Dec 25, 2025): Start at 5% not 2% - artificial 2% level always triggered "at_resistance"
+            # Psychological levels are FALLBACK only, not primary resistance indicators
             psychological_levels = []
             if current_price > 0:
-                # Include close levels for near_resistance detection (2-8% above)
-                # AND traditional round number levels (10%+)
-                for multiplier in [1.02, 1.05, 1.08, 1.1, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0]:
+                # Start at 5% to avoid artificial "at_resistance" - real resistance should come from historical/fib
+                for multiplier in [1.05, 1.10, 1.25, 1.5, 1.75, 2.0, 2.5, 3.0]:
                     psych_level = current_price * multiplier
                     if psych_level > current_price:
                         psychological_levels.append(psych_level)
@@ -384,20 +383,26 @@ class ChartAnalyzer:
             # Identify strongest resistance (closest level above current price)
             potential_resistances = [high]  # ATH is always resistance
             
-            # Add swing highs above current price
+            # Add swing highs above current price (PRIORITY - these are real tested levels)
+            valid_swing_highs = []
             if swing_highs:
                 valid_swing_highs = [s for s in swing_highs if s > current_price]
                 for sh in valid_swing_highs[:3]:  # Top 3 nearest swing highs
                     potential_resistances.append(sh)
             
             # Add Fibonacci extensions if above current price
-            for fib_ext in [fib_ext_1272, fib_ext_1618, fib_ext_2000, fib_ext_2618]:
-                if fib_ext > current_price:
-                    potential_resistances.append(fib_ext)
+            valid_fib_extensions = [f for f in [fib_ext_1272, fib_ext_1618, fib_ext_2000, fib_ext_2618] if f > current_price]
+            for fib_ext in valid_fib_extensions:
+                potential_resistances.append(fib_ext)
             
-            # Add closest psychological levels
-            for psych in psychological_levels[:2]:  # Top 2 nearest
-                potential_resistances.append(psych)
+            # 🔧 FIX (Dec 25, 2025): Only add psychological levels as FALLBACK
+            # If we have real resistance (swing highs or fib extensions), don't pollute with artificial levels
+            has_real_resistance = len(valid_swing_highs) > 0 or len(valid_fib_extensions) > 0
+            if not has_real_resistance:
+                # No real resistance found - use psychological levels as fallback
+                for psych in psychological_levels[:2]:
+                    potential_resistances.append(psych)
+                logger.debug(f"📊 Using psychological fallback resistance (no swing highs/fib above price)")
             
             # Primary resistance = closest level above current price
             resistances_above = [r for r in potential_resistances if r > current_price]
