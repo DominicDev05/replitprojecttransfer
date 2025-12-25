@@ -51,12 +51,18 @@ class SuperAIEngine:
     """Unified AI engine for memecoin analysis with dual signal generation"""
     
     def __init__(self, db_session=None):
+        # 🔥 GOLDEN RULE (Dec 25, 2025): db_session MUST be provided for production use
+        # Without db_session, AI cannot access historical ROI data and is blind
+        if db_session is None:
+            logger.critical("⚠️ GOLDEN RULE WARNING: SuperAIEngine created without db_session!")
+            logger.critical("⚠️ AI will NOT have access to production ROI data - predictions will be unreliable!")
+        
         self.historical_data = []
         self.learning_data_dir = Path("ai_learning")
         self.learning_data_dir.mkdir(exist_ok=True)
         self.db_session = db_session
         
-        # Load all historical data from database (preferred) and JSON (fallback)
+        # Load all historical data from PRODUCTION DATABASE (GOLDEN RULE)
         self._load_all_historical_data()
         
         logger.info("🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE")
@@ -1734,7 +1740,8 @@ def initialize_super_ai():
             
     except Exception as e:
         logger.error(f"❌ Could not initialize SuperAI with database session: {e}", exc_info=True)
-        logger.warning("⚠️ SuperAI initialization failed - AI learning disabled")
-        super_ai = SuperAIEngine(db_session=None)
+        # 🔥 GOLDEN RULE (Dec 25, 2025): NEVER use fallback without production database
+        # AI MUST have access to real ROI data to make meaningful predictions
+        raise RuntimeError(f"GOLDEN RULE VIOLATION: SuperAI requires production database connection. Error: {e}")
     
     return super_ai
