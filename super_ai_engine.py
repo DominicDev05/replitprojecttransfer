@@ -50,13 +50,26 @@ except ImportError:
 class SuperAIEngine:
     """Unified AI engine for memecoin analysis with dual signal generation"""
     
-    def __init__(self, db_session=None):
+    def __init__(self, db_session):
+        """
+        Initialize SuperAIEngine with REQUIRED production database session.
+        
+        🔒 GOLDEN RULE (Dec 25, 2025): ALL AI data MUST come from production database ONLY.
+        - No JSON snapshots
+        - No fallbacks to db_session=None
+        - If no database, raise error - the AI cannot function blind to real outcomes
+        
+        Args:
+            db_session: SQLAlchemy database session (REQUIRED, cannot be None)
+        """
+        if db_session is None:
+            raise ValueError("🔒 GOLDEN RULE VIOLATION: SuperAIEngine REQUIRES db_session. "
+                           "AI cannot learn without access to production ROI outcomes in token_performance table.")
+        
         self.historical_data = []
-        self.learning_data_dir = Path("ai_learning")
-        self.learning_data_dir.mkdir(exist_ok=True)
         self.db_session = db_session
         
-        # Load all historical data from database (preferred) and JSON (fallback)
+        # 🔒 GOLDEN RULE: Load all historical data from PRODUCTION DATABASE ONLY
         self._load_all_historical_data()
         
         logger.info("🚀 Super AI Engine initialized - UNIFIED INTELLIGENCE ACTIVE")
@@ -64,163 +77,176 @@ class SuperAIEngine:
     
     def _load_all_historical_data(self):
         """
-        Load all available historical data from database for similarity matching.
+        Load all available historical data from PRODUCTION DATABASE for similarity matching.
+        
+        🔒 GOLDEN RULE (Dec 25, 2025): ALL data MUST come from production database ONLY.
+        - No JSON snapshots
+        - No fallbacks
+        - This data is used to predict profitability by comparing current token to historical outcomes
         
         🔥 FIX Dec 10, 2025: JOIN with entry_chart_patterns to get all 25 sub-factors.
         Previous bug: Loaded from token_performance/signal_history which lack technical indicators,
         causing similarity_scorer to get NULL values → 0 matches for all signals.
         
-        Data sources (in priority order):
+        Data sources (in priority order, ALL from production database):
         1. entry_chart_patterns (has 25 sub-factors for AI learning)
-        2. token_performance (has ROI outcomes)  
+        2. token_performance (has ROI outcomes - CRITICAL for confidence calibration)
         3. signal_history (fallback for entry metrics if above tables are sparse)
         """
         all_signals = []
         db_records_loaded = 0
         entry_patterns_count = 0
         
+        # 🔒 GOLDEN RULE: Database session is REQUIRED (enforced in __init__)
+        logger.info("🔒 [GOLDEN RULE] Loading historical data from PRODUCTION DATABASE ONLY...")
+        
         try:
-            if self.db_session:
-                # 🔥 FIX Dec 10, 2025: Clear any poisoned transaction state BEFORE querying
-                # PostgreSQL transactions become "poisoned" after any error - all subsequent
-                # queries fail with "current transaction is aborted" until rollback()
+            # 🔥 FIX Dec 10, 2025: Clear any poisoned transaction state BEFORE querying
+            # PostgreSQL transactions become "poisoned" after any error - all subsequent
+            # queries fail with "current transaction is aborted" until rollback()
+            try:
+                self.db_session.rollback()
+            except Exception:
+                pass  # Ignore if no transaction to rollback
+            # 🆕 PRIMARY SOURCE: Load from entry_chart_patterns (has ALL 25 sub-factors)
+            # This table stores the rich entry metrics needed for similarity matching
+            try:
+                from models import EntryChartPatterns, TokenPerformance, SignalHistory
+                from sqlalchemy import or_
+                
+                # Build a lookup of token_address → ROI from token_performance
+                roi_lookup = {}
                 try:
-                    self.db_session.rollback()
-                except Exception:
-                    pass  # Ignore if no transaction to rollback
-                # 🆕 PRIMARY SOURCE: Load from entry_chart_patterns (has ALL 25 sub-factors)
-                # This table stores the rich entry metrics needed for similarity matching
-                try:
-                    from models import EntryChartPatterns, TokenPerformance, SignalHistory
-                    from sqlalchemy import or_
+                    completed_trades = self.db_session.query(TokenPerformance).filter(
+                        or_(
+                            TokenPerformance.total_roi_pct.isnot(None),
+                            TokenPerformance.exit1_roi_pct.isnot(None),
+                            TokenPerformance.outcome_category.isnot(None)
+                        )
+                    ).all()
                     
-                    # Build a lookup of token_address → ROI from token_performance
-                    roi_lookup = {}
-                    try:
-                        completed_trades = self.db_session.query(TokenPerformance).filter(
-                            or_(
-                                TokenPerformance.total_roi_pct.isnot(None),
-                                TokenPerformance.exit1_roi_pct.isnot(None),
-                                TokenPerformance.outcome_category.isnot(None)
-                            )
-                        ).all()
-                        
-                        for trade in completed_trades:
-                            final_roi = 0
-                            for roi_field in [trade.total_roi_pct, trade.exit3_roi_pct, trade.exit2_roi_pct, trade.exit1_roi_pct]:
-                                if roi_field is not None:
-                                    final_roi = roi_field
-                                    break
-                            roi_lookup[trade.token_address] = {
-                                'final_roi': final_roi,
-                                'max_roi': trade.max_roi_pct or 0,
-                                'outcome_category': trade.outcome_category,
-                                'hours_held': trade.total_time_held_hours or 0
-                            }
-                        logger.info(f"📊 [ROI LOOKUP] Built lookup with {len(roi_lookup)} completed trades")
-                    except Exception as e:
-                        logger.warning(f"⚠️ Could not build ROI lookup: {e}")
-                        try:
-                            self.db_session.rollback()  # 🔥 Clear poisoned transaction
-                        except Exception:
-                            pass
-                    
-                    # Also build ROI lookup from signal_history (has final_roi for recent exits)
-                    try:
-                        signal_records = self.db_session.query(SignalHistory).filter(
-                            SignalHistory.final_roi.isnot(None)
-                        ).all()
-                        for record in signal_records:
-                            if record.token_address not in roi_lookup:
-                                roi_lookup[record.token_address] = {
-                                    'final_roi': record.final_roi or 0,
-                                    'max_roi': record.max_multiplier or 0,
-                                    'outcome_category': 'SIGNAL_HISTORY',
-                                    'hours_held': 0
-                                }
-                        logger.info(f"📊 [ROI LOOKUP] Added signal_history ROIs (total: {len(roi_lookup)})")
-                    except Exception as e:
-                        logger.warning(f"⚠️ Could not add signal_history to ROI lookup: {e}")
-                        try:
-                            self.db_session.rollback()  # 🔥 Clear poisoned transaction
-                        except Exception:
-                            pass
-                    
-                    # Load from entry_chart_patterns with full 25 sub-factors
-                    entry_patterns = self.db_session.query(EntryChartPatterns).order_by(
-                        EntryChartPatterns.created_at.desc()
-                    ).limit(500).all()
-                    
-                    seen_addresses = set()
-                    for pattern in entry_patterns:
-                        if pattern.token_address in seen_addresses:
-                            continue
-                        seen_addresses.add(pattern.token_address)
-                        
-                        # Get ROI data from lookup
-                        roi_data = roi_lookup.get(pattern.token_address, {})
-                        final_roi = roi_data.get('final_roi', 0)
-                        
-                        signal = {
-                            'token_name': pattern.token_name or '',
-                            'token_symbol': pattern.token_symbol or '',
-                            'token_address': pattern.token_address,
-                            'market_cap': 0,  # Will be enriched if available
-                            'liquidity': 0,
-                            'social_score': pattern.social_score or 50,
-                            'age_hours': 12.0,
-                            'tweet_count': pattern.tweet_count or 0,
-                            'unique_users': pattern.unique_users or 0,
-                            'volume_24h': 0,
-                            'conviction_score': pattern.conviction_score or 0,
+                    for trade in completed_trades:
+                        final_roi = 0
+                        for roi_field in [trade.total_roi_pct, trade.exit3_roi_pct, trade.exit2_roi_pct, trade.exit1_roi_pct]:
+                            if roi_field is not None:
+                                final_roi = roi_field
+                                break
+                        roi_lookup[trade.token_address] = {
                             'final_roi': final_roi,
-                            'max_roi': roi_data.get('max_roi', 0),
-                            'was_profitable': final_roi > 0,
-                            'hours_held': roi_data.get('hours_held', 0),
-                            'outcome_category': roi_data.get('outcome_category', 'PENDING'),
-                            'data_source': 'entry_chart_patterns',
-                            'candlestick_pattern': pattern.candlestick_pattern,
-                            'chart_formation': pattern.chart_formation,
-                            'trend_direction': pattern.trend_direction,
-                            'trend_strength': pattern.trend_strength,
-                            'trend_score': pattern.trend_score,
-                            'rsi': pattern.rsi,
-                            'rsi_signal': pattern.rsi_signal,
-                            'entry_position': pattern.entry_position,
-                            'distance_from_support_pct': pattern.distance_from_support_pct,
-                            'distance_from_resistance_pct': pattern.distance_from_resistance_pct,
-                            'fibonacci_retracement': pattern.fibonacci_retracement,
-                            'lifecycle_stage': pattern.lifecycle_stage,
-                            'peak_distance_pct': pattern.peak_distance_pct,
-                            'h1_change': pattern.h1_change,
-                            'whale_activity_tier': pattern.whale_activity_tier,
-                            'whale_buy_ratio': pattern.whale_buy_ratio,
-                            'dex_pair_count': pattern.dex_pair_count,
-                            'price_velocity_h1': pattern.price_velocity_h1,
-                            'price_velocity_h6': pattern.price_velocity_h6,
-                            'primary_pattern': pattern.primary_pattern,
-                            'primary_signal': pattern.primary_signal,
-                            'ai_confidence': pattern.ai_confidence,
-                            'entry_confidence': pattern.entry_confidence,
-                            # 🔥 FIX Dec 14, 2025: Add granular sub-factors for AI learning
-                            # These enable natural learning: at_ath entries → poor ROI → lower matches
-                            'lifecycle_sub': pattern.lifecycle_sub,  # at_ath, near_ath, mid_decline, etc.
-                            'trend_sub': pattern.trend_sub,  # explosive, strong, consolidating, etc.
+                            'max_roi': trade.max_roi_pct or 0,
+                            'outcome_category': trade.outcome_category,
+                            'hours_held': trade.total_time_held_hours or 0
                         }
-                        all_signals.append(signal)
-                        entry_patterns_count += 1
                     
-                    if entry_patterns_count > 0:
-                        logger.info(f"✅ [DATABASE] Loaded {entry_patterns_count} patterns from entry_chart_patterns (full 25 sub-factors)")
-                    
+                    # 🔒 GOLDEN RULE (Dec 25): Log ROI distribution for visibility
+                    positive_roi = sum(1 for r in roi_lookup.values() if r['final_roi'] > 0)
+                    negative_roi = sum(1 for r in roi_lookup.values() if r['final_roi'] < 0)
+                    avg_roi = sum(r['final_roi'] for r in roi_lookup.values()) / len(roi_lookup) if roi_lookup else 0
+                    logger.info(f"📊 [ROI LOOKUP] Built lookup with {len(roi_lookup)} completed trades")
+                    logger.info(f"   📈 Positive ROI: {positive_roi}, Negative ROI: {negative_roi}, Avg ROI: {avg_roi:.1f}%")
                 except Exception as e:
-                    logger.warning(f"⚠️ Could not load from entry_chart_patterns: {e}")
+                    logger.warning(f"⚠️ Could not build ROI lookup: {e}")
                     try:
                         self.db_session.rollback()  # 🔥 Clear poisoned transaction
                     except Exception:
                         pass
                 
-                # SECONDARY SOURCE: token_performance (for market data + ROI)
+                # Also build ROI lookup from signal_history (has final_roi for recent exits)
+                try:
+                    signal_records = self.db_session.query(SignalHistory).filter(
+                        SignalHistory.final_roi.isnot(None)
+                    ).all()
+                    for record in signal_records:
+                        if record.token_address not in roi_lookup:
+                            roi_lookup[record.token_address] = {
+                                'final_roi': record.final_roi or 0,
+                                'max_roi': record.max_multiplier or 0,
+                                'outcome_category': 'SIGNAL_HISTORY',
+                                'hours_held': 0
+                            }
+                    logger.info(f"📊 [ROI LOOKUP] Added signal_history ROIs (total: {len(roi_lookup)})")
+                except Exception as e:
+                    logger.warning(f"⚠️ Could not add signal_history to ROI lookup: {e}")
+                    try:
+                        self.db_session.rollback()  # 🔥 Clear poisoned transaction
+                    except Exception:
+                        pass
+                
+                # Load from entry_chart_patterns with full 25 sub-factors
+                entry_patterns = self.db_session.query(EntryChartPatterns).order_by(
+                    EntryChartPatterns.created_at.desc()
+                ).limit(500).all()
+                
+                seen_addresses = set()
+                for pattern in entry_patterns:
+                    if pattern.token_address in seen_addresses:
+                        continue
+                    seen_addresses.add(pattern.token_address)
+                    
+                    # Get ROI data from lookup
+                    roi_data = roi_lookup.get(pattern.token_address, {})
+                    final_roi = roi_data.get('final_roi', 0)
+                    
+                    signal = {
+                        'token_name': pattern.token_name or '',
+                        'token_symbol': pattern.token_symbol or '',
+                        'token_address': pattern.token_address,
+                        'market_cap': 0,  # Will be enriched if available
+                        'liquidity': 0,
+                        'social_score': pattern.social_score or 50,
+                        'age_hours': 12.0,
+                        'tweet_count': pattern.tweet_count or 0,
+                        'unique_users': pattern.unique_users or 0,
+                        'volume_24h': 0,
+                        'conviction_score': pattern.conviction_score or 0,
+                        'final_roi': final_roi,
+                        'max_roi': roi_data.get('max_roi', 0),
+                        'was_profitable': final_roi > 0,
+                        'hours_held': roi_data.get('hours_held', 0),
+                        'outcome_category': roi_data.get('outcome_category', 'PENDING'),
+                        'data_source': 'entry_chart_patterns',
+                        'candlestick_pattern': pattern.candlestick_pattern,
+                        'chart_formation': pattern.chart_formation,
+                        'trend_direction': pattern.trend_direction,
+                        'trend_strength': pattern.trend_strength,
+                        'trend_score': pattern.trend_score,
+                        'rsi': pattern.rsi,
+                        'rsi_signal': pattern.rsi_signal,
+                        'entry_position': pattern.entry_position,
+                        'distance_from_support_pct': pattern.distance_from_support_pct,
+                        'distance_from_resistance_pct': pattern.distance_from_resistance_pct,
+                        'fibonacci_retracement': pattern.fibonacci_retracement,
+                        'lifecycle_stage': pattern.lifecycle_stage,
+                        'peak_distance_pct': pattern.peak_distance_pct,
+                        'h1_change': pattern.h1_change,
+                        'whale_activity_tier': pattern.whale_activity_tier,
+                        'whale_buy_ratio': pattern.whale_buy_ratio,
+                        'dex_pair_count': pattern.dex_pair_count,
+                        'price_velocity_h1': pattern.price_velocity_h1,
+                        'price_velocity_h6': pattern.price_velocity_h6,
+                        'primary_pattern': pattern.primary_pattern,
+                        'primary_signal': pattern.primary_signal,
+                        'ai_confidence': pattern.ai_confidence,
+                        'entry_confidence': pattern.entry_confidence,
+                        # 🔥 FIX Dec 14, 2025: Add granular sub-factors for AI learning
+                        # These enable natural learning: at_ath entries → poor ROI → lower matches
+                        'lifecycle_sub': pattern.lifecycle_sub,  # at_ath, near_ath, mid_decline, etc.
+                        'trend_sub': pattern.trend_sub,  # explosive, strong, consolidating, etc.
+                    }
+                    all_signals.append(signal)
+                    entry_patterns_count += 1
+                
+                if entry_patterns_count > 0:
+                    logger.info(f"✅ [DATABASE] Loaded {entry_patterns_count} patterns from entry_chart_patterns (full 25 sub-factors)")
+                    
+            except Exception as e:
+                logger.warning(f"⚠️ Could not load from entry_chart_patterns: {e}")
+                try:
+                    self.db_session.rollback()  # 🔥 Clear poisoned transaction
+                except Exception:
+                    pass
+            
+            # SECONDARY SOURCE: token_performance (for market data + ROI)
                 # Enrich existing signals or add new ones
                 try:
                     from models import TokenPerformance
@@ -1733,8 +1759,10 @@ def initialize_super_ai():
             logger.info(f"📚 Loaded {len(super_ai.historical_data)} historical patterns from database")
             
     except Exception as e:
-        logger.error(f"❌ Could not initialize SuperAI with database session: {e}", exc_info=True)
-        logger.warning("⚠️ SuperAI initialization failed - AI learning disabled")
-        super_ai = SuperAIEngine(db_session=None)
+        # 🔒 GOLDEN RULE (Dec 25, 2025): ALL AI data MUST come from production database
+        # NEVER fall back to db_session=None - this makes the AI blind to real outcomes
+        logger.critical(f"🚨 FATAL: Cannot initialize SuperAI without production database: {e}", exc_info=True)
+        logger.critical("🔒 GOLDEN RULE VIOLATION: AI MUST have database access to learn from real ROI outcomes")
+        raise RuntimeError(f"SuperAI REQUIRES production database connection. Cannot proceed without db.session. Error: {e}")
     
     return super_ai
