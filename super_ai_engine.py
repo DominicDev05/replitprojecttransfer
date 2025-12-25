@@ -687,17 +687,29 @@ class SuperAIEngine:
             # Calculate actual conviction score using adaptive conviction system
             # CRITICAL: No fallback allowed - if conviction fails, signal becomes LEARNING/REJECT
             conviction_score = 0
+            conviction_score_legacy = 0  # 🔥 Dec 25, 2025: Legacy 0-15 score for backward compatibility
+            conviction_confidence = 0.0  # 🔥 Dec 25, 2025: New 0-100 weighted confidence
             conviction_details = {}  # 🆕 Dec 7, 2025: Initialize for AI learning persistence
             conviction_failed = False
             try:
                 from adaptive_conviction_system import AdaptiveConvictionSystem
                 conviction_system = AdaptiveConvictionSystem()
-                conviction_score, conviction_details = conviction_system.enhanced_conviction_scoring(token_data)
-                logger.info(f"🎯 [CONVICTION] {token_data.get('name')} scored {conviction_score}/15 points")
+                # 🔥 Dec 25, 2025: Now returns (0-100 confidence, analysis_dict)
+                conviction_confidence, conviction_details = conviction_system.enhanced_conviction_scoring(token_data)
+                # Extract legacy 0-15 score from analysis for threshold comparisons
+                conviction_score_legacy = conviction_details.get('legacy_conviction', int(conviction_confidence / 6.67))
+                conviction_score = conviction_score_legacy  # Use legacy for threshold comparisons
+                
+                logger.info(f"🎯 [WEIGHTED CONVICTION] {token_data.get('name')}: {conviction_confidence:.1f}% confidence (legacy: {conviction_score_legacy}/15)")
+                if conviction_details.get('factor_breakdown'):
+                    fb = conviction_details['factor_breakdown']
+                    logger.info(f"   📊 Factors: ROI={fb.get('historical_roi_score', 0):.0f}%, Security={fb.get('security_score', 0):.0f}%, S/R={fb.get('sr_score', 0):.0f}%, Liq={fb.get('liquidity_score', 0):.0f}%, Social={fb.get('social_score', 0):.0f}%")
             except Exception as e:
                 # NO FALLBACK - conviction failure blocks BUY signals (downgrades to LEARNING)
                 conviction_failed = True
                 conviction_score = 0  # Force failure
+                conviction_score_legacy = 0
+                conviction_confidence = 0.0
                 logger.error(f"🚨 [CONVICTION FAILURE] {token_data.get('name')} - Conviction system error, blocking BUY eligibility")
                 logger.error(f"   Error: {str(e)}", exc_info=True)
                 logger.error(f"   Result: Signal will be downgraded to LEARNING/REJECT to maintain quality gate")
@@ -730,7 +742,8 @@ class SuperAIEngine:
                     'avg_similarity_score': pattern_result.get('avg_score', 0),
                     'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0)),
                     'similarity_breakdown': pattern_result.get('avg_breakdown', {}),
-                    'conviction_score': conviction_score,
+                    'conviction_score': conviction_score,  # Legacy 0-15 for backward compat
+                    'conviction_confidence': conviction_confidence,  # 🔥 New 0-100 weighted score
                     'conviction_breakdown': conviction_details,
                     'ai_engine_version': 'super_ai_v1.0',
                     'chart_pattern_analysis': chart_patterns
@@ -740,16 +753,19 @@ class SuperAIEngine:
             
             # === DETERMINE SIGNAL TYPE (Normal flow when sufficient data) ===
             # 🆕 ONBOARDING MODE (Dec 3, 2025): Dynamic thresholds during data collection
-            # Normal: 65% confidence + ≥9 conviction for BUY
+            # 🔥 Dec 25, 2025: ALL thresholds now in 0-100% scale (not legacy /15)
+            # Normal: 65% confidence + ≥60% conviction for BUY
             # Onboarding: Relaxed thresholds to collect clean training data
             if ONBOARDING_AVAILABLE and is_onboarding_mode_active():
                 thresholds = get_active_thresholds()
                 min_confidence = thresholds['min_confidence']
-                min_conviction = thresholds['min_conviction']
-                logger.info(f"📊 [ONBOARDING MODE] Using relaxed thresholds: {min_confidence}% confidence, {min_conviction} conviction")
+                # 🔥 Convert legacy /15 threshold to 0-100% if still stored in old format
+                min_conviction_legacy = thresholds.get('min_conviction', 9)
+                min_conviction_pct = min_conviction_legacy * 6.67 if min_conviction_legacy <= 15 else min_conviction_legacy
+                logger.info(f"📊 [ONBOARDING MODE] Using relaxed thresholds: {min_confidence}% confidence, {min_conviction_pct:.0f}% conviction")
             else:
                 min_confidence = 65  # Default dual-gate threshold
-                min_conviction = 9   # Default conviction threshold
+                min_conviction_pct = 60.0  # Default conviction threshold (was 9/15 = 60%)
             
             # 🆕 Dec 11, 2025: WINNER-BIASED PATTERN GATE
             # BUY requires BOTH signal_routing == 'BUY_CANDIDATE' AND confidence/conviction thresholds
@@ -769,18 +785,20 @@ class SuperAIEngine:
                 signal_type = "LEARNING"
                 category = "PATTERN_LEARNING"
                 pattern_reason = pattern_result.get('routing_reason', 'insufficient winner matches')
-                ai_reasoning = f"AI confidence {final_confidence:.1f}% and conviction {conviction_score}/15 meet thresholds, but winner-biased pattern gate not met: {pattern_reason}. Collecting outcome data."
+                ai_reasoning = f"AI confidence {final_confidence:.1f}% and conviction {conviction_confidence:.1f}% meet thresholds, but winner-biased pattern gate not met: {pattern_reason}. Collecting outcome data."
                 logger.info(f"⬇️ [WINNER-BIASED GATE] {token_data.get('name')}: {pattern_reason} → Forced LEARNING (need 2+ winners)")
-            elif final_confidence >= min_confidence and conviction_score >= min_conviction:
+            elif final_confidence >= min_confidence and conviction_confidence >= min_conviction_pct:
+                # 🔥 Dec 25, 2025: Now using 0-100% conviction_confidence for gating (not legacy /15)
                 signal_type = "BUY"
                 category = self._determine_buy_category(final_confidence, token_data)
                 ai_reasoning = self._generate_buy_reasoning(token_data, final_confidence, confidence_factors)
-            elif final_confidence >= min_confidence and conviction_score < min_conviction:
+            elif final_confidence >= min_confidence and conviction_confidence < min_conviction_pct:
                 # CONVICTION DOWNGRADE: High confidence but low conviction → LEARNING for data collection
+                # 🔥 Dec 25, 2025: Now using 0-100% conviction_confidence for gating (not legacy /15)
                 signal_type = "LEARNING"
                 category = "CONVICTION_LEARNING"  # Special category for high-confidence low-conviction
-                ai_reasoning = f"High AI confidence ({final_confidence:.1f}%) but conviction score {conviction_score}/15 below {min_conviction}-point quality threshold. Collecting data to improve conviction model."
-                logger.info(f"⬇️ [CONVICTION DOWNGRADE] {token_data.get('name')}: {final_confidence:.1f}% confidence but only {conviction_score}/15 conviction → LEARNING")
+                ai_reasoning = f"High AI confidence ({final_confidence:.1f}%) but conviction {conviction_confidence:.1f}% below {min_conviction_pct:.0f}% quality threshold. Collecting data to improve conviction model."
+                logger.info(f"⬇️ [CONVICTION DOWNGRADE] {token_data.get('name')}: {final_confidence:.1f}% confidence but only {conviction_confidence:.1f}% conviction → LEARNING")
             elif final_confidence >= 50:
                 signal_type = "LEARNING"
                 category = "DATA_COLLECTION"
@@ -812,22 +830,23 @@ class SuperAIEngine:
                 'avg_similarity_score': pattern_result.get('avg_score', 0),
                 'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0)),
                 'similarity_breakdown': pattern_result.get('avg_breakdown', {}),
-                'conviction_score': conviction_score,
+                'conviction_score': conviction_score,  # Legacy 0-15 for backward compat
+                'conviction_confidence': conviction_confidence,  # 🔥 New 0-100 weighted score
                 'conviction_breakdown': conviction_details,
                 'ai_engine_version': 'super_ai_v1.0',
                 'chart_pattern_analysis': chart_patterns
             }
             
             # 🔥 CRITICAL LOGGING: Final decision breakdown for verification
-            logger.info(f"🎯 [SUPER AI DECISION] {token_data.get('name')} → {signal_type} ({final_confidence:.1f}%)")
+            logger.info(f"🎯 [SUPER AI DECISION] {token_data.get('name')} → {signal_type} ({final_confidence:.1f}% conf, {conviction_confidence:.1f}% conv)")
             logger.info(f"📋 [DECISION DETAILS] Category: {category}, Matches: {matched_count} ({profitable_matches} winners, {exploratory_matches} losers), Win Rate: {pattern_result.get('win_rate', 0):.1%}")
             logger.info(f"🔧 [CONFIDENCE BREAKDOWN] All factors: {', '.join(confidence_factors)}")
             
-            # Log threshold check result (using dynamic thresholds)
+            # Log threshold check result (using 0-100% thresholds)
             if signal_type == "BUY":
-                logger.info(f"✅ [THRESHOLD CHECK] Confidence {final_confidence:.1f}% ≥ {min_confidence}% AND Conviction {conviction_score}/15 ≥ {min_conviction} → BUY Signal APPROVED")
+                logger.info(f"✅ [THRESHOLD CHECK] Confidence {final_confidence:.1f}% ≥ {min_confidence}% AND Conviction {conviction_confidence:.1f}% ≥ {min_conviction_pct:.0f}% → BUY Signal APPROVED")
             elif signal_type == "LEARNING" and category == "CONVICTION_LEARNING":
-                logger.info(f"⬇️ [CONVICTION DOWNGRADE] Confidence {final_confidence:.1f}% ≥ {min_confidence}% BUT Conviction {conviction_score}/15 < {min_conviction} → LEARNING Signal")
+                logger.info(f"⬇️ [CONVICTION DOWNGRADE] Confidence {final_confidence:.1f}% ≥ {min_confidence}% BUT Conviction {conviction_confidence:.1f}% < {min_conviction_pct:.0f}% → LEARNING Signal")
             elif signal_type == "LEARNING":
                 logger.info(f"📚 [THRESHOLD CHECK] Confidence {final_confidence:.1f}% (50%-{min_confidence-1}%) → LEARNING Signal for Data Collection")
             else:
@@ -860,7 +879,8 @@ class SuperAIEngine:
                 'chart_pattern_analysis': chart_patterns,
                 'similarity_breakdown': pattern_result.get('avg_breakdown', {}),
                 'conviction_breakdown': conviction_details,
-                'conviction_score': conviction_score,
+                'conviction_score': conviction_score,  # Legacy 0-15
+                'conviction_confidence': conviction_confidence,  # 🔥 New 0-100 weighted score
                 'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0))
             }
     

@@ -111,6 +111,19 @@ class RejectionAnalytics(db.Model):
     trend_direction = db.Column(db.String(20))  # increasing, decreasing, stable
     impact_score = db.Column(db.Float)  # How much this pattern affects overall processing
 
+class SystemConfig(db.Model):
+    """
+    Key-value store for system configuration and state.
+    🔥 GOLDEN RULE: Used for storing adaptive conviction state instead of JSON files.
+    """
+    __tablename__ = 'system_config'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    key = db.Column(db.String(100), unique=True, nullable=False, index=True)
+    value = db.Column(db.Text)  # JSON-serialized data
+    created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+
 class ExitSignal(db.Model):
     """
     Stores all exit/take-profit/sell signals for AI learning.
