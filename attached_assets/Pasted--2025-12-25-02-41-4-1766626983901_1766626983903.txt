@@ -1,0 +1,69 @@
+================================================================================
+2025-12-25 02:41:40.94
+cc3286a5
+User
+2025-12-25 01:41:40,942 - ai_exit_decision_engine - INFO - PARTIAL : Score=0.050, Confidence=0.050
+2025-12-25 02:41:40.94
+cc3286a5
+User
+2025-12-25 01:41:40,942 - ai_exit_decision_engine - INFO - FULL : Score=0.050, Confidence=0.050
+2025-12-25 02:41:40.94
+cc3286a5
+User
+2025-12-25 01:41:40,942 - ai_exit_decision_engine - INFO - 🎯 ACTION SCORES:
+2025-12-25 02:41:41.18
+cc3286a5
+User
+2025-12-25 01:41:41,180 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.40 (ROI=1.9%, time=0m, TPs=0)
+2025-12-25 02:41:41.18
+cc3286a5
+User
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-12-25 02:41:41.18
+cc3286a5
+User
+FROM exit_cohort_penalties
+2025-12-25 02:41:41.18
+cc3286a5
+User
+2025-12-25 01:41:41,180 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET (Enhancement #2 - Nov 20, 2025) - HOLDING
+2025-12-25 02:41:41.18
+cc3286a5
+User
+LIMIT %(param_1)s]
+2025-12-25 02:41:41.18
+cc3286a5
+User
+WHERE exit_cohort_penalties.cohort_hash = %(cohort_hash_1)s
+2025-12-25 02:41:41.18
+cc3286a5
+User
+[SQL: SELECT exit_cohort_penalties.id AS exit_cohort_penalties_id, exit_cohort_penalties.cohort_hash AS exit_cohort_penalties_cohort_hash, exit_cohort_penalties.rsi_zone AS exit_cohort_penalties_rsi_zone, exit_cohort_penalties.momentum_state AS exit_cohort_penalties_momentum_state, exit_cohort_penalties.trend_direction AS exit_cohort_penalties_trend_direction, exit_cohort_penalties.support_proximity AS exit_cohort_penalties_support_proximity, exit_cohort_penalties.market_cap_band AS exit_cohort_penalties_market_cap_band, exit_cohort_penalties.exit_trigger_type AS exit_cohort_penalties_exit_trigger_type, exit_cohort_penalties.hold_time_bucket AS exit_cohort_penalties_hold_time_bucket, exit_cohort_penalties.sample_size AS exit_cohort_penalties_sample_size, exit_cohort_penalties.early_exit_count AS exit_cohort_penalties_early_exit_count, exit_cohort_penalties.early_exit_rate AS exit_cohort_penalties_early_exit_rate, exit_cohort_penalties.avg_missed_upside AS exit_cohort_penalties_avg_missed_upside, exit_cohort_penalties.max_missed_upside AS exit_cohort_penalties_max_missed_upside, exit_cohort_penalties.late_exit_count AS exit_cohort_penalties_late_exit_count, exit_cohort_penalties.late_exit_rate AS exit_cohort_penalties_late_exit_rate, exit_cohort_penalties.optimal_exit_count AS exit_cohort_penalties_optimal_exit_count, exit_cohort_penalties.optimal_exit_rate AS exit_cohort_penalties_optimal_exit_rate, exit_cohort_penalties.penalty_weight AS exit_cohort_penalties_penalty_weight, exit_cohort_penalties.confidence AS exit_cohort_penalties_confidence, exit_cohort_penalties.threshold_boost_pct AS exit_cohort_penalties_threshold_boost_pct, exit_cohort_penalties.avg_time_to_support_after_exit AS exit_cohort_penalties_avg_time_to_support_after_exit, exit_cohort_penalties.support_held_rate AS exit_cohort_penalties_support_held_rate, exit_cohort_penalties.last_updated AS exit_cohort_penalties_last_updated, exit_cohort_penalties.decay_weight AS exit_cohort_penalties_decay_weight
+2025-12-25 02:41:41.18
+cc3286a5
+User
+2025-12-25 01:41:41,180 - ai_exit_decision_engine - INFO - 📊 Dynamic Threshold: 0.400 (vs 0.40 fixed)
+2025-12-25 02:41:41.18
+cc3286a5
+User
+2025-12-25 01:41:41,181 - ai_exit_decision_engine - INFO - 📍 Threshold Reasoning: Low ROI (1.9%) → conservative threshold = 0.40 gap required
+2025-12-25 02:41:41.18
+cc3286a5
+User
+2025-12-25 01:41:41,180 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 1.000
+2025-12-25 02:41:41.30
+cc3286a5
+User
+2025-12-25 01:41:41,309 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for Speed (hold)
+2025-12-25 02:41:41.43
+cc3286a5
+User
+2025-12-25 01:41:41,434 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for Speed
+2025-12-25 02:41:41.43
+cc3286a5
+User
+2025-12-25 01:41:41,435 - token_monitoring_manager - INFO - 🧠 AI Decision for Speed: Hold position: strong momentum continues, early in potential move. ROI: +1.9%
+2025-12-25 02:41:41.43
+cc3286a5
+User
+2025-12-25 01:41:41,435 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: strong momentum continues, early in potential move. ROI: +1.9%
