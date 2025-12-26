@@ -767,6 +767,17 @@ class EntryChartPatterns(db.Model):
     trend_sub = db.Column(db.String(30))  # explosive, strong, moderate, early, consolidating, pullback, dumping
     lifecycle_sub = db.Column(db.String(30))  # at_ath, near_ath, mid_decline, significant_decline, deep_decline
     
+    # 🆕 Dec 26, 2025: Diagonal trendline analysis for AI learning
+    # Enables learning which diagonal setups led to wins vs losses
+    diagonal_pressure = db.Column(db.Float)  # -1 to +1: negative=bearish, positive=bullish
+    descending_resistance = db.Column(db.Boolean)  # Is there a descending resistance trendline?
+    descending_resistance_slope = db.Column(db.Float)  # Slope of descending resistance
+    ascending_support = db.Column(db.Boolean)  # Is there an ascending support trendline?
+    ascending_support_slope = db.Column(db.Float)  # Slope of ascending support
+    diagonal_breakout_type = db.Column(db.String(30))  # bullish_breakout, bearish_breakdown, None
+    resistance_proximity = db.Column(db.String(30))  # near, far, at_resistance
+    support_proximity = db.Column(db.String(30))  # near, far, at_support
+    
     # Timestamp
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
     

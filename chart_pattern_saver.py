@@ -172,7 +172,17 @@ def save_entry_chart_pattern(
             whale_buy_ratio=chart_data.get('whale_buy_ratio'),
             dex_pair_count=chart_data.get('dex_pair_count'),
             price_velocity_h1=chart_data.get('price_velocity_h1'),
-            price_velocity_h6=chart_data.get('price_velocity_h6')
+            price_velocity_h6=chart_data.get('price_velocity_h6'),
+            
+            # 🆕 Dec 26, 2025: Diagonal trendline analysis for AI learning
+            diagonal_pressure=chart_data.get('diagonal_pressure'),
+            descending_resistance=chart_data.get('descending_resistance'),
+            descending_resistance_slope=chart_data.get('descending_resistance_slope'),
+            ascending_support=chart_data.get('ascending_support'),
+            ascending_support_slope=chart_data.get('ascending_support_slope'),
+            diagonal_breakout_type=chart_data.get('diagonal_breakout_type'),
+            resistance_proximity=chart_data.get('resistance_proximity'),
+            support_proximity=chart_data.get('support_proximity')
         )
         
         # Add to session and commit to persist data
@@ -184,6 +194,11 @@ def save_entry_chart_pattern(
         logger.info(f"✅ [ENTRY_CHART_PATTERN] Saved for {token_symbol} ({token_address[:8]}...)")
         logger.info(f"   Pattern: {chart_data.get('candlestick_pattern')} | Formation: {chart_data.get('chart_formation')}")
         logger.info(f"   RSI: {chart_data.get('rsi')} | Trend: {chart_data.get('trend_direction')}")
+        
+        # 🆕 Dec 26, 2025: Log diagonal trendline data
+        diagonal_pressure = chart_data.get('diagonal_pressure')
+        if diagonal_pressure is not None:
+            logger.info(f"   📐 Diagonal: pressure={diagonal_pressure:.2f} | desc_res={chart_data.get('descending_resistance')} | asc_sup={chart_data.get('ascending_support')}")
         
         return True
         

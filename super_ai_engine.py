@@ -1600,6 +1600,17 @@ class SuperAIEngine:
                 trend_sub=str(pattern_analysis.get('trend_sub')) if pattern_analysis.get('trend_sub') else None,
                 lifecycle_sub=str(pattern_analysis.get('lifecycle_sub')) if pattern_analysis.get('lifecycle_sub') else None,
                 
+                # 🆕 Dec 26, 2025: Diagonal trendline analysis for AI learning
+                # These fields come from chart_analyzer.analyze_diagonal_trendlines() via token_data or pattern_analysis
+                diagonal_pressure=to_native(token_data.get('diagonal_pressure') or pattern_analysis.get('diagonal_pressure')),
+                descending_resistance=bool(token_data.get('descending_resistance') or pattern_analysis.get('descending_resistance')) if (token_data.get('descending_resistance') is not None or pattern_analysis.get('descending_resistance') is not None) else None,
+                descending_resistance_slope=to_native(token_data.get('descending_resistance_slope') or pattern_analysis.get('descending_resistance_slope')),
+                ascending_support=bool(token_data.get('ascending_support') or pattern_analysis.get('ascending_support')) if (token_data.get('ascending_support') is not None or pattern_analysis.get('ascending_support') is not None) else None,
+                ascending_support_slope=to_native(token_data.get('ascending_support_slope') or pattern_analysis.get('ascending_support_slope')),
+                diagonal_breakout_type=str(token_data.get('diagonal_breakout_type') or pattern_analysis.get('diagonal_breakout_type')) if (token_data.get('diagonal_breakout_type') or pattern_analysis.get('diagonal_breakout_type')) else None,
+                resistance_proximity=str(token_data.get('resistance_proximity') or pattern_analysis.get('resistance_proximity')) if (token_data.get('resistance_proximity') or pattern_analysis.get('resistance_proximity')) else None,
+                support_proximity=str(token_data.get('support_proximity') or pattern_analysis.get('support_proximity')) if (token_data.get('support_proximity') or pattern_analysis.get('support_proximity')) else None,
+                
                 # Outcome tracking (updated later by exit system)
                 final_roi=None,
                 max_roi=None,
@@ -1616,6 +1627,11 @@ class SuperAIEngine:
             logger.info(f"   📊 REAL TECHNICALS: RSI={rsi_val:.1f}, entry_position={pattern_analysis.get('entry_position', 'mid_range')}")
             logger.info(f"   📊 S/R distances: support={pattern_analysis.get('distance_from_support_pct', 0):.1f}%, resistance={pattern_analysis.get('distance_from_resistance_pct', 0):.1f}%")
             logger.info(f"   📊 Peak/Velocity: peak_dist={peak_dist_val:.1f}%, velocity_h1={velocity_h1_val:.2f}%")
+            
+            # 🆕 Dec 26, 2025: Log diagonal trendline data for AI learning verification
+            diagonal_pressure_val = token_data.get('diagonal_pressure') or pattern_analysis.get('diagonal_pressure')
+            if diagonal_pressure_val is not None:
+                logger.info(f"   📐 Diagonal: pressure={diagonal_pressure_val:.2f}, desc_res={token_data.get('descending_resistance')}, asc_sup={token_data.get('ascending_support')}")
             return True
             
         except Exception as e:

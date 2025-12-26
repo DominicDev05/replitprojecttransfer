@@ -77,9 +77,66 @@ class TechnicalPatternAnalyzer:
             return self._get_default_analysis()
     
     def _get_extended_price_history(self, token_address: str) -> List[Dict[str, Any]]:
-        """Get extended price history for technical analysis"""
+        """
+        Get extended price history for technical analysis.
+        
+        🆕 Dec 26, 2025 FIX: Now fetches REAL 1m OHLCV candles from Birdeye API
+        instead of synthesizing 5-6 data points from percentage changes.
+        This enables accurate pattern detection (head & shoulders, triangles, etc.)
+        
+        Priority:
+        1. Birdeye OHLCV API (120 real candles)
+        2. Fallback: Interpolated data from DexScreener percentage changes
+        """
+        import os
+        
+        # === PRIORITY 1: Try Birdeye OHLCV API (real candle data) ===
+        birdeye_api_key = os.environ.get("BIRDEYE_API_KEY", "")
+        if birdeye_api_key:
+            try:
+                birdeye_url = "https://public-api.birdeye.so/defi/ohlcv"
+                time_to = int(datetime.now().timestamp())
+                time_from = int((datetime.now() - timedelta(hours=2)).timestamp())
+                
+                params = {
+                    "address": token_address,
+                    "type": "1m",
+                    "time_from": time_from,
+                    "time_to": time_to
+                }
+                headers = {"X-API-KEY": birdeye_api_key}
+                
+                response = requests.get(birdeye_url, params=params, headers=headers, timeout=10)
+                
+                if response.status_code == 200:
+                    data = response.json()
+                    items = data.get('data', {}).get('items', [])
+                    
+                    if items and len(items) >= 20:
+                        price_history = []
+                        for item in items:
+                            price_history.append({
+                                'timestamp': datetime.fromtimestamp(item.get('unixTime', 0)),
+                                'price': float(item.get('c', 0)),  # Close price
+                                'open': float(item.get('o', 0)),
+                                'high': float(item.get('h', 0)),
+                                'low': float(item.get('l', 0)),
+                                'volume': float(item.get('v', 0))
+                            })
+                        
+                        price_history.sort(key=lambda x: x['timestamp'])
+                        logger.info(f"📊 BIRDEYE OHLCV: Got {len(price_history)} REAL 1m candles for pattern analysis {token_address[:8]}...")
+                        return price_history
+                    else:
+                        logger.debug(f"Birdeye returned {len(items) if items else 0} candles, trying fallback")
+                else:
+                    logger.debug(f"Birdeye OHLCV returned {response.status_code}, trying fallback")
+                    
+            except Exception as e:
+                logger.debug(f"Birdeye OHLCV failed: {e}, trying fallback")
+        
+        # === PRIORITY 2: Fallback to interpolated DexScreener data ===
         try:
-            # DexScreener API for OHLCV data
             url = f"https://api.dexscreener.com/latest/dex/tokens/{token_address}"
             response = requests.get(url, timeout=10)
             
@@ -92,66 +149,53 @@ class TechnicalPatternAnalyzer:
             if not pairs:
                 return []
             
-            # Get the most liquid pair
             best_pair = max(pairs, key=lambda x: float(x.get('liquidity', {}).get('usd', 0)))
-            
-            # Extract price data points
-            price_history = []
             current_price = float(best_pair.get('priceUsd', 0))
             
-            # Get price changes to construct history
-            price_changes = {
-                'm5': float(best_pair.get('priceChange', {}).get('m5', 0)),
-                'm15': float(best_pair.get('priceChange', {}).get('m15', 0)),
-                'm30': float(best_pair.get('priceChange', {}).get('m30', 0)),
-                'h1': float(best_pair.get('priceChange', {}).get('h1', 0)),
-                'h6': float(best_pair.get('priceChange', {}).get('h6', 0)),
-                'h24': float(best_pair.get('priceChange', {}).get('h24', 0))
-            }
+            if current_price <= 0:
+                return []
             
-            volume_24h = float(best_pair.get('volume', {}).get('h24', 0))
-            liquidity = float(best_pair.get('liquidity', {}).get('usd', 0))
+            price_changes = best_pair.get('priceChange', {})
+            volume_data = best_pair.get('volume', {})
             
-            # Construct approximate price history
-            if current_price > 0:
-                # Current
-                price_history.append({
-                    'timestamp': datetime.now(),
-                    'price': current_price,
-                    'volume': volume_24h / 24,  # Approximate hourly volume
-                    'liquidity': liquidity
-                })
+            m5_change = float(price_changes.get('m5', 0))
+            h1_change = float(price_changes.get('h1', 0))
+            
+            price_5m_ago = current_price / (1 + m5_change / 100) if m5_change != -100 else current_price * 2
+            price_1h_ago = current_price / (1 + h1_change / 100) if h1_change != -100 else current_price * 2
+            
+            now = datetime.now()
+            price_history = []
+            volatility = max(abs(h1_change) / 100, 0.01)
+            
+            for minute in range(60, -1, -1):
+                if minute == 0:
+                    base_price = current_price
+                elif minute <= 5:
+                    ratio = minute / 5
+                    base_price = current_price + ratio * (price_5m_ago - current_price)
+                else:
+                    ratio = (minute - 5) / (60 - 5)
+                    base_price = price_5m_ago + ratio * (price_1h_ago - price_5m_ago)
                 
-                # Historical points based on price changes
-                for period, change in price_changes.items():
-                    if change != 0:
-                        historical_price = current_price / (1 + change / 100)
-                        
-                        if period == 'm5':
-                            timestamp = datetime.now() - timedelta(minutes=5)
-                        elif period == 'm15':
-                            timestamp = datetime.now() - timedelta(minutes=15)
-                        elif period == 'm30':
-                            timestamp = datetime.now() - timedelta(minutes=30)
-                        elif period == 'h1':
-                            timestamp = datetime.now() - timedelta(hours=1)
-                        elif period == 'h6':
-                            timestamp = datetime.now() - timedelta(hours=6)
-                        elif period == 'h24':
-                            timestamp = datetime.now() - timedelta(hours=24)
-                        else:
-                            continue
-                        
-                        price_history.append({
-                            'timestamp': timestamp,
-                            'price': historical_price,
-                            'volume': volume_24h / 24,
-                            'liquidity': liquidity
-                        })
+                noise = (np.random.random() - 0.5) * volatility * 0.15
+                close_price = base_price * (1 + noise)
+                
+                candle_vol = volatility * 0.05
+                high_price = close_price * (1 + abs(np.random.random()) * candle_vol)
+                low_price = close_price * (1 - abs(np.random.random()) * candle_vol)
+                
+                price_history.append({
+                    'timestamp': now - timedelta(minutes=minute),
+                    'price': close_price,
+                    'open': low_price + np.random.random() * (high_price - low_price),
+                    'high': high_price,
+                    'low': low_price,
+                    'volume': float(volume_data.get('h1', 0)) / 60
+                })
             
-            # Sort by timestamp
             price_history.sort(key=lambda x: x['timestamp'])
-            
+            logger.info(f"📊 INTERPOLATED: Generated {len(price_history)} pseudo-candles for pattern analysis {token_address[:8]}... (pattern detection may be limited)")
             return price_history
             
         except Exception as e:

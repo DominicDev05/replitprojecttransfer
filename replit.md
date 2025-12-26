@@ -38,6 +38,11 @@ The ChartAnalyzer calculates explicit support/resistance and Fibonacci levels, i
 
 **Diagonal Detection Fix (Dec 26, 2025)**: CRITICAL BUG FIXED - Diagonal detection was returning 0.00 pressure because it only had 4-5 data points (synthesized from DexScreener percentage changes). The algorithm needs ≥20 data points for pivot detection and linear regression. Fix: Added `get_1m_candle_history()` in chart_analyzer.py that fetches REAL 1m OHLCV candles from Birdeye API (primary) with interpolated DexScreener fallback. Now gets 120 candles instead of 4-5. Key logs: `📊 BIRDEYE OHLCV: Got X REAL 1m candles` or `📊 INTERPOLATED: Generated X pseudo-candles`. Requires BIRDEYE_API_KEY environment variable for best results.
 
+**Birdeye Candles Expanded (Dec 26, 2025)**: Extended the 120 real candle data to benefit the entire AI system:
+1. **TechnicalPatternAnalyzer** (`technical_pattern_analyzer.py`): Updated `_get_extended_price_history()` to use Birdeye OHLCV - enables accurate chart pattern detection (head & shoulders, triangles, double tops) with real data instead of 5-6 synthetic points.
+2. **Entry AI Learning** (`models.py` + `super_ai_engine.py`): Added 8 new columns to EntryChartPatterns: `diagonal_pressure`, `descending_resistance`, `descending_resistance_slope`, `ascending_support`, `ascending_support_slope`, `diagonal_breakout_type`, `resistance_proximity`, `support_proximity`. Now saves diagonal trendline data for each BUY/LEARNING signal, enabling AI to learn which diagonal setups led to wins vs losses.
+3. **Data Flow**: chart_analyzer → token_data → super_ai_engine → EntryChartPatterns → AI Learning.
+
 **Cohort Fingerprint (Dec 26, 2025)**: Added `resistance_proximity` (separate from support_proximity) and `diagonal_pressure_state` (bullish/neutral/bearish) to cohort hash via `classify_resistance_proximity()` and `classify_diagonal_pressure()` in exit_cohort_aggregator.py for improved historical pattern matching.
 
 **Known Issue (Dec 26, 2025)**: exit_cohort_penalties table remains empty because exit_learning_checkpoints has no rows. Root cause: Only 1 exit_signal exists in development database (from Nov 16, 2025). Production deployment may have more data. Cohort penalty aggregation will work once exit_signals are being generated.
