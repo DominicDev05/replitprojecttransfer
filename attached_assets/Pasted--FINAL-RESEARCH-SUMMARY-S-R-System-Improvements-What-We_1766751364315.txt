@@ -1,0 +1,146 @@
+📋 FINAL RESEARCH SUMMARY: S/R System Improvements
+What We Currently Have
+Feature	Status	Implementation
+Support level detection	✅ Working	Swing lows + Fibonacci (38.2%, 50%, 61.8%)
+Resistance level detection	⚠️ Broken	Only sees swing highs ABOVE price (fails when pumping)
+Multiple levels	✅ Stored	Top 3 supports/resistances saved
+Strength scoring	⚠️ Basic	Touch count only (3+ = strong, 2 = moderate, 1 = weak)
+Proximity detection	✅ Working	at/near/far classifications
+Diagonal trendlines	❌ Missing	No ascending/descending trendlines
+S/R flip detection	❌ Missing	No memory of level role changes
+Volume analysis at S/R	❌ Missing	No volume confirmation
+Resistance-based TPs	❌ Missing	Never triggers (always "far_from_resistance")
+Learning storage	❌ Broken	exit_learning_checkpoints = 0 rows!
+What Professional Trading Requires
+At Resistance - Decision Framework:
+
+Signal	Action
+High volume + close above	HOLD (breakout confirmed)
+Low volume + weak candles	WAIT (no conviction)
+High volume + quick reversal	TP (rejection confirmed)
+Multiple tests + declining volume	HOLD (breakout building)
+First rejection ever	HOLD (needs 2-3 tests to confirm strength)
+Key Insight: Single rejection ≠ sell! Resistance needs 2-3 rejections to be confirmed strong.
+
+Best Practice - Hybrid Approach:
+
+Take 50% profit at resistance
+Hold 50% with trailing stop for breakout
+If breakout + retest holds → add back position
+What We Need to Build
+Phase 1: Fix Core S/R Detection
+Forward-looking resistance - Use Fibonacci EXTENSIONS (127.2%, 161.8%, 200%) for levels ABOVE price
+Multiple level priority scoring - Rank levels by: touches × volume × freshness × confluence
+Store all levels with metadata - For AI learning
+Phase 2: Resistance-Based Exit Logic
+At resistance + weak momentum = Consider partial TP
+At resistance + strong volume = Hold for breakout
+Rejection confirmed (2+ tests) = TP trigger
+Breakout confirmed = Boost HOLD confidence
+Phase 3: S/R Flip Tracking
+Memory of old levels - Track resistance levels that were broken
+Retest detection - When price returns to old resistance (now support)
+Flip confirmation - If holds as support = bullish, if rejects = bearish reversal
+Phase 4: Diagonal Trendlines (Future)
+Ascending trendlines - Connect higher lows
+Descending trendlines - Connect lower highs
+Trendline breaks - Danger signal for directional change
+Phase 5: Learning Infrastructure
+Store S/R decisions with outcomes - Did TP at resistance work?
+Track post-exit performance - Did it breakout after we sold?
+AI feedback loop - Adjust thresholds based on historical data
+Database Requirements (You'll Need to Run)
+New columns/tables needed for learning:
+
+-- Add to token_performance or new table:
+-- resistance_at_exit (level we were at)
+-- resistance_action (TP/HOLD)
+-- post_exit_outcome (did it break out or dump?)
+-- was_correct_decision (calculated after 1h/4h)
+Let me ask the architect for their thoughts on this plan:
+
+✅ Architect Approved with Enhancements!
+The architect reviewed and approved the plan with valuable additions:
+
+📊 Architect's Key Additions
+1. Enhanced Scoring Formula:
+
+Level Score = touches × volume_spike_factor × trend_alignment × freshness × confluence
+2. Decision Matrix for Resistance:
+
+Condition	Action
+At resistance + weakening momentum + falling volume + 2+ failed retests	Partial TP
+Breakout volume >120% baseline + momentum rising	HOLD/ADD
+Breakout + retest bounce confirmed	Treat flip as valid
+3. Suggested Database Schema:
+
+-- New table: Track S/R levels with full metadata
+CREATE TABLE sr_levels (
+    id SERIAL PRIMARY KEY,
+    token_address VARCHAR(64),
+    level_type VARCHAR(20), -- support/resistance/trendline
+    price DECIMAL(20,10),
+    timeframe VARCHAR(10),
+    score_components JSONB,
+    touch_count INTEGER,
+    avg_volume_at_tests DECIMAL,
+    freshness_score DECIMAL,
+    confluence_flags JSONB,
+    role_state VARCHAR(20), -- active/broken/flipped
+    first_observed_at TIMESTAMP,
+    last_updated_at TIMESTAMP
+);
+-- New table: Track S/R flips
+CREATE TABLE sr_flip_events (
+    id SERIAL PRIMARY KEY,
+    token_address VARCHAR(64),
+    level_price DECIMAL(20,10),
+    from_role VARCHAR(20),
+    to_role VARCHAR(20),
+    confirmation_status VARCHAR(20),
+    volume_confirmed BOOLEAN,
+    rejection_count_before_flip INTEGER,
+    retest_result VARCHAR(20),
+    recorded_at TIMESTAMP
+);
+-- New table: Exit decision feedback for learning
+CREATE TABLE exit_sr_feedback (
+    id SERIAL PRIMARY KEY,
+    exit_signal_id INTEGER,
+    level_price DECIMAL(20,10),
+    decision_taken VARCHAR(30),
+    outcome_roi_delta DECIMAL,
+    breakout_happened BOOLEAN,
+    flip_success BOOLEAN,
+    notes JSONB,
+    created_at TIMESTAMP DEFAULT NOW()
+);
+🎯 Final Build Plan (5 Phases)
+Phase 1: Fix Core S/R Detection
+
+Add Fibonacci EXTENSIONS (127.2%, 161.8%, 200%) for forward-looking resistance
+Implement multi-factor scoring (not just touch count)
+Store level metadata (type, timeframe, first_seen, role_history)
+Phase 2: Resistance-Based Exit Logic
+
+Implement decision matrix (TP vs HOLD based on volume + momentum + rejection count)
+Add confirmation candle requirement
+Log resistance decisions for learning
+Phase 3: S/R Flip Tracking
+
+State machine per level (role transitions, rejection counts)
+Detect broken supports/resistances
+Track retest outcomes
+Phase 4: Diagonal Trendlines (Future)
+
+Regression on pivot points for channel detection
+Trendline break severity as danger input
+Phase 5: Learning Infrastructure
+
+Write S/R snapshots to new tables
+Track post-exit outcomes (did breakout happen after we sold?)
+Feed back into AI thresholds
+📋 What You Need to Prepare
+Since you have access to the production database, please run the SQL above to create the new tables when ready. I'll give you the exact SQL when we start building.
+
+Would you like me to create a detailed task list to start building Phase 1 & 2?
