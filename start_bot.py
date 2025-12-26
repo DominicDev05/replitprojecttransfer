@@ -864,22 +864,23 @@ async def main():
                             )
                             
                             if not gates_passed:
-                                # Log rejection but allow LEARNING signals through
+                                # Log gate failure but CONTINUE to SuperAI for LEARNING signals
                                 rejection_reason = f"Entry gates failed: {', '.join(gate_rejections)}"
-                                logger.warning(f"🚫 ENTRY GATE BLOCK: {token_name} - {rejection_reason}")
+                                logger.warning(f"🚫 ENTRY GATE: {token_name} - {rejection_reason}")
+                                logger.info(f"📊 Continuing to SuperAI for LEARNING collection (BUY blocked)")
                                 
-                                # Track the rejection
+                                # Track the rejection for metrics
                                 rejection_tracker.log_rejection(token_data, "ENTRY_GATE", rejection_reason)
                                 
-                                # Store gate rejection details on token_data for potential LEARNING signal
+                                # Flag token so SuperAI can downgrade BUY → LEARNING if needed
                                 token_data['entry_gate_failed'] = True
                                 token_data['entry_gate_reasons'] = gate_rejections
                                 
-                                # Skip to next token (gate failure = no BUY signal)
-                                continue
+                                # DON'T continue - let SuperAI run so we collect LEARNING data
                             else:
                                 logger.info(f"✅ Entry gates PASSED for {token_name} - proceeding to AI analysis")
                                 token_data['entry_gate_failed'] = False
+                                token_data['entry_gate_reasons'] = []
                                 
                         except Exception as gate_error:
                             logger.error(f"❌ Entry gate evaluation error for {token_name}: {gate_error}")
@@ -946,6 +947,26 @@ async def main():
                             logger.info(f"🤖 SUPER AI DECISION: {token_name} → {signal_type_decision} ({final_confidence:.1f}%)")
                             logger.info(f"   Category: {signal_category}")
                             logger.info(f"   Reasoning: {ai_reasoning[:150]}...")
+                            
+                            # 🚪 Dec 26, 2025: Entry gate downgrade BEFORE persistence
+                            # If SuperAI says BUY but gates failed, downgrade to LEARNING NOW
+                            # This ensures persistence saves LEARNING, not BUY
+                            if signal_type_decision == "BUY" and token_data.get('entry_gate_failed', False):
+                                gate_reasons = token_data.get('entry_gate_reasons', [])
+                                logger.warning(f"🚫 ENTRY GATE DOWNGRADE: {token_name} BUY → LEARNING (before persistence)")
+                                logger.warning(f"   Gate failures: {', '.join(gate_reasons)}")
+                                
+                                # Downgrade all relevant fields BEFORE persistence
+                                signal_type_decision = "LEARNING"
+                                signal_category = "LEARNING"
+                                super_ai_result['signal_type_decision'] = "LEARNING"
+                                super_ai_result['signal_type'] = "LEARNING"  # This is what persistence reads
+                                super_ai_result['signal_category'] = "LEARNING"
+                                super_ai_result['category'] = "LEARNING"
+                                super_ai_result['entry_gate_downgrade'] = True
+                                super_ai_result['entry_gate_reasons'] = gate_reasons
+                                
+                                logger.info(f"📚 LEARNING SIGNAL (gate downgrade): {token_name} - proceeding with LEARNING persistence")
                             
                             # 🔥 FIX (Dec 2, 2025): Add AI learning fields to token_data BEFORE database save
                             # Previous fix was in wrong location - fields must be set BEFORE _record_signal_to_database
@@ -1060,6 +1081,8 @@ async def main():
                                     conviction_score = super_ai_result.get('conviction_score', int(final_confidence / 10))
 
                                 elif signal_type_decision == "BUY":
+                                    # Note: Gate downgrade already handled above before persistence
+                                    # If we reach here with BUY, gates passed
                                     logger.info(f"🚀 BUY SIGNAL: {token_name} - {signal_category}")
                                     decision = "BUY"
                                     signal_type = signal_category  # SNIPER, HIGH_CONVICTION, or EARLY_ENTRY
