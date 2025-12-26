@@ -27,6 +27,10 @@ A multi-layer security gate (`PumpFunSecurityGate`) integrates various adapters 
 ### AI Learning & Chart Analysis
 The ChartAnalyzer calculates explicit support/resistance and Fibonacci levels, including forward-looking resistance (Fibonacci Extensions, Psychological Levels, Percentage-based targets). Structured chart analysis data (e.g., `lifecycle_stage`, `trend_direction`, `ai_confidence`) is stored for AI learning. The AI leverages 25 sub-factors across 5 categories (Market, Technical, Social, Lifecycle, Security), including `dex_pair_count`, `price_velocity`, and `whale_activity_tier`. Entry metrics are persistently stored in `SignalHistory`, and exit signals are linked for accurate AI training. An ATH Guardrail and Loss Prevention Guardrail assist in earlier partial exits during significant dumps.
 
+**Diagonal Trendline Analysis (Dec 26, 2025)**: Phase 1 implementation detects descending resistance and ascending support trendlines via pivot high/low extraction and linear regression. Breakout detection identifies bullish (resistance break) and bearish (support break) diagonal patterns. Diagonal pressure (-1 to +1) is integrated into the danger index (10% weight) and stored in ExitChartPatterns for AI learning. Key log: `DIAGONAL_RESISTANCE_DETECTED`.
+
+**Cohort Fingerprint (Dec 26, 2025)**: Added `resistance_proximity` (separate from support_proximity) and `diagonal_pressure_state` to cohort hash for improved historical pattern matching in exit learning.
+
 ### Backend and Infrastructure
 The system is built on Flask with an event-driven, queue-based architecture, featuring self-healing design with API failure detection, circuit breakers, auto-restarts, and caching. It supports offline operation via persistent storage. PostgreSQL is used for data storage, including database-backed logging and JSON-based token memory with three-layer deduplication.
 

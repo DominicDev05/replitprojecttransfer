@@ -715,6 +715,245 @@ class ChartAnalyzer:
             logger.error(f"Error saving S/R level to DB: {e}")
             return False
     
+    def detect_diagonal_trendlines(self, prices: List[float], current_price: float, 
+                                    lookback: int = 5, min_touches: int = 2) -> Dict[str, Any]:
+        """
+        🆕 PHASE 1: Diagonal Trendline Detection (Dec 26, 2025)
+        
+        Detects ascending/descending trendlines by fitting regression lines through
+        pivot highs (for resistance) and pivot lows (for support).
+        
+        This is CRITICAL for detecting patterns like:
+        - COLLA: Descending diagonal resistance (price compressed under falling ceiling)
+        - Krill: Diagonal trendline flip (break above = pump signal)
+        
+        Args:
+            prices: List of historical prices (oldest to newest)
+            current_price: Current token price
+            lookback: Number of candles to look back for pivot detection
+            min_touches: Minimum touches required to validate a trendline
+            
+        Returns:
+            Dictionary with diagonal trendline analysis:
+            - descending_resistance: Detected falling resistance line
+            - ascending_support: Detected rising support line
+            - diagonal_pressure: Overall pressure from diagonals (-1 to +1)
+            - breakout_detected: True if price broke above/below diagonal
+        """
+        try:
+            if not prices or len(prices) < 5:
+                return {
+                    'descending_resistance': None,
+                    'ascending_support': None,
+                    'diagonal_pressure': 0,
+                    'breakout_detected': False,
+                    'trendlines_available': False
+                }
+            
+            result = {
+                'descending_resistance': None,
+                'ascending_support': None,
+                'diagonal_pressure': 0,
+                'breakout_detected': False,
+                'breakout_type': None,
+                'trendlines_available': True
+            }
+            
+            # === STEP 1: Extract Pivot Highs and Lows ===
+            pivot_highs = self._extract_pivot_points(prices, 'high', lookback=min(lookback, len(prices)//3))
+            pivot_lows = self._extract_pivot_points(prices, 'low', lookback=min(lookback, len(prices)//3))
+            
+            # === STEP 2: Fit Descending Resistance (through pivot highs) ===
+            if len(pivot_highs) >= min_touches:
+                desc_resistance = self._fit_trendline(pivot_highs, 'descending')
+                if desc_resistance and desc_resistance['slope'] < 0:
+                    result['descending_resistance'] = desc_resistance
+                    
+                    # Calculate current distance to descending resistance
+                    current_idx = len(prices) - 1
+                    expected_resistance = desc_resistance['intercept'] + desc_resistance['slope'] * current_idx
+                    distance_pct = ((expected_resistance - current_price) / current_price) * 100 if current_price > 0 else 0
+                    
+                    result['descending_resistance']['expected_level'] = expected_resistance
+                    result['descending_resistance']['distance_pct'] = distance_pct
+                    
+                    # Breakout detection: Price broke ABOVE descending resistance
+                    if current_price > expected_resistance * 1.02:  # 2% margin for confirmation
+                        result['breakout_detected'] = True
+                        result['breakout_type'] = 'bullish_diagonal_break'
+                        logger.info(f"🚀 DIAGONAL_RESISTANCE_DETECTED: BULLISH BREAKOUT! "
+                                   f"Price ${current_price:.8f} > Diagonal ${expected_resistance:.8f}")
+                    elif distance_pct < 3:
+                        logger.info(f"⚠️ DIAGONAL_RESISTANCE_DETECTED: AT diagonal resistance "
+                                   f"(distance: {distance_pct:.1f}%, slope: {desc_resistance['slope']:.6f})")
+            
+            # === STEP 3: Fit Ascending Support (through pivot lows) ===
+            if len(pivot_lows) >= min_touches:
+                asc_support = self._fit_trendline(pivot_lows, 'ascending')
+                if asc_support and asc_support['slope'] > 0:
+                    result['ascending_support'] = asc_support
+                    
+                    # Calculate current distance to ascending support
+                    current_idx = len(prices) - 1
+                    expected_support = asc_support['intercept'] + asc_support['slope'] * current_idx
+                    distance_pct = ((current_price - expected_support) / current_price) * 100 if current_price > 0 else 0
+                    
+                    result['ascending_support']['expected_level'] = expected_support
+                    result['ascending_support']['distance_pct'] = distance_pct
+                    
+                    # Breakout detection: Price broke BELOW ascending support
+                    if current_price < expected_support * 0.98:  # 2% margin for confirmation
+                        result['breakout_detected'] = True
+                        result['breakout_type'] = 'bearish_diagonal_break'
+                        logger.info(f"⚠️ DIAGONAL_RESISTANCE_DETECTED: BEARISH BREAKDOWN! "
+                                   f"Price ${current_price:.8f} < Diagonal Support ${expected_support:.8f}")
+                    elif distance_pct < 3:
+                        logger.info(f"🛡️ DIAGONAL_RESISTANCE_DETECTED: AT diagonal support "
+                                   f"(distance: {distance_pct:.1f}%, slope: {asc_support['slope']:.6f})")
+            
+            # === STEP 4: Calculate Diagonal Pressure ===
+            # Pressure ranges from -1 (bearish) to +1 (bullish)
+            pressure = 0
+            
+            if result['descending_resistance']:
+                desc_dist = result['descending_resistance'].get('distance_pct', 100)
+                # Near descending resistance = bearish pressure (unless breaking out)
+                if result['breakout_type'] == 'bullish_diagonal_break':
+                    pressure += 0.5  # Breakout is bullish
+                elif desc_dist < 5:
+                    pressure -= 0.4  # At resistance = bearish pressure
+                elif desc_dist < 10:
+                    pressure -= 0.2  # Near resistance = mild bearish
+            
+            if result['ascending_support']:
+                asc_dist = result['ascending_support'].get('distance_pct', 100)
+                # Near ascending support = bullish (it's holding)
+                if result['breakout_type'] == 'bearish_diagonal_break':
+                    pressure -= 0.5  # Breakdown is bearish
+                elif asc_dist < 5:
+                    pressure += 0.3  # At support = bullish (holding)
+                elif asc_dist < 10:
+                    pressure += 0.15  # Near support = mild bullish
+            
+            result['diagonal_pressure'] = round(max(-1, min(1, pressure)), 2)
+            
+            # Log summary
+            if result['descending_resistance'] or result['ascending_support']:
+                logger.info(f"📐 Diagonal Analysis: pressure={result['diagonal_pressure']}, "
+                           f"desc_res={result['descending_resistance'] is not None}, "
+                           f"asc_sup={result['ascending_support'] is not None}, "
+                           f"breakout={result['breakout_type']}")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error detecting diagonal trendlines: {e}")
+            return {
+                'descending_resistance': None,
+                'ascending_support': None,
+                'diagonal_pressure': 0,
+                'breakout_detected': False,
+                'trendlines_available': False,
+                'error': str(e)
+            }
+    
+    def _extract_pivot_points(self, prices: List[float], pivot_type: str = 'high', 
+                               lookback: int = 3) -> List[Tuple[int, float]]:
+        """
+        Extract pivot highs or lows from price data.
+        
+        A pivot high is a local maximum (higher than neighbors).
+        A pivot low is a local minimum (lower than neighbors).
+        
+        Args:
+            prices: List of prices
+            pivot_type: 'high' for pivot highs, 'low' for pivot lows
+            lookback: Number of candles on each side to compare
+            
+        Returns:
+            List of (index, price) tuples for each pivot point
+        """
+        pivots = []
+        if len(prices) < (2 * lookback + 1):
+            return pivots
+        
+        for i in range(lookback, len(prices) - lookback):
+            is_pivot = True
+            current = prices[i]
+            
+            # Check if this is a local extremum
+            for j in range(1, lookback + 1):
+                if pivot_type == 'high':
+                    # Pivot high: must be >= neighbors
+                    if prices[i - j] > current or prices[i + j] > current:
+                        is_pivot = False
+                        break
+                else:  # 'low'
+                    # Pivot low: must be <= neighbors
+                    if prices[i - j] < current or prices[i + j] < current:
+                        is_pivot = False
+                        break
+            
+            if is_pivot:
+                pivots.append((i, current))
+        
+        return pivots
+    
+    def _fit_trendline(self, pivots: List[Tuple[int, float]], expected_direction: str = 'any') -> Optional[Dict[str, Any]]:
+        """
+        Fit a regression line through pivot points.
+        
+        Args:
+            pivots: List of (index, price) tuples
+            expected_direction: 'ascending', 'descending', or 'any'
+            
+        Returns:
+            Dictionary with slope, intercept, R², and touch count, or None if invalid
+        """
+        if len(pivots) < 2:
+            return None
+        
+        try:
+            # Extract x (indices) and y (prices)
+            x = np.array([p[0] for p in pivots])
+            y = np.array([p[1] for p in pivots])
+            
+            # Fit linear regression: y = slope * x + intercept
+            # Using numpy's polyfit for simplicity
+            coefficients = np.polyfit(x, y, 1)
+            slope = coefficients[0]
+            intercept = coefficients[1]
+            
+            # Check direction matches expected
+            if expected_direction == 'ascending' and slope <= 0:
+                return None
+            if expected_direction == 'descending' and slope >= 0:
+                return None
+            
+            # Calculate R² (coefficient of determination)
+            y_pred = slope * x + intercept
+            ss_res = np.sum((y - y_pred) ** 2)
+            ss_tot = np.sum((y - np.mean(y)) ** 2)
+            r_squared = 1 - (ss_res / ss_tot) if ss_tot > 0 else 0
+            
+            # Count how many pivots are "touched" by the trendline (within 3% tolerance)
+            tolerance = 0.03
+            touches = sum(1 for px, py in pivots 
+                         if abs(py - (slope * px + intercept)) / py < tolerance if py > 0)
+            
+            return {
+                'slope': round(slope, 10),
+                'intercept': round(intercept, 10),
+                'r_squared': round(r_squared, 4),
+                'touch_count': touches,
+                'pivot_count': len(pivots),
+                'direction': 'ascending' if slope > 0 else 'descending'
+            }
+            
+        except Exception as e:
+            logger.error(f"Error fitting trendline: {e}")
+            return None
+    
     def _analyze_entry_timing(self, indicators: Dict[str, Any], prices: List[float], current_price: float) -> Dict[str, Any]:
         """
         EXPERT: Analyze if this is a good entry point or if token is overextended (post-pump)
@@ -1002,6 +1241,9 @@ class ChartAnalyzer:
             # Calculate support/resistance
             sr_analysis = self.calculate_support_resistance(prices, current_price)
             
+            # 🆕 PHASE 1 (Dec 26, 2025): Detect diagonal trendlines
+            diagonal_analysis = self.detect_diagonal_trendlines(prices, current_price)
+            
             # 🔥 FIX Dec 4, 2025: Calculate momentum_score from short_momentum for AI learning
             # short_momentum is a slope value, normalize to 0-100 scale
             short_momentum = indicators.get('short_momentum', 0)
@@ -1044,7 +1286,14 @@ class ChartAnalyzer:
                 'resistance_score': sr_analysis.get('resistance_score', 0),  # Multi-factor score (0-10)
                 'support_strength_label': sr_analysis.get('support_strength_label', 'unknown'),
                 'resistance_strength_label': sr_analysis.get('resistance_strength_label', 'unknown'),
-                'support_resistance_available': sr_analysis.get('support_resistance_available', False)
+                'support_resistance_available': sr_analysis.get('support_resistance_available', False),
+                # 🆕 PHASE 1 (Dec 26, 2025): Diagonal trendline analysis
+                'diagonal_pressure': diagonal_analysis.get('diagonal_pressure', 0),
+                'descending_resistance': diagonal_analysis.get('descending_resistance'),
+                'ascending_support': diagonal_analysis.get('ascending_support'),
+                'diagonal_breakout': diagonal_analysis.get('breakout_detected', False),
+                'diagonal_breakout_type': diagonal_analysis.get('breakout_type'),
+                'trendlines_available': diagonal_analysis.get('trendlines_available', False)
             }
             
             logger.info(f"✅ Chart analysis complete: {trend_direction} trend, {lifecycle_stage} stage, score={trend_score}")

@@ -75,7 +75,7 @@ class ExitCohortAggregator:
     
     def classify_support_proximity(self, distance_to_support_pct: Optional[float], 
                                    distance_to_resistance_pct: Optional[float]) -> str:
-        """Classify support/resistance proximity for cohort grouping"""
+        """Classify support/resistance proximity for cohort grouping (LEGACY - uses support only)"""
         if distance_to_support_pct is not None:
             if distance_to_support_pct <= 5:
                 return "at_support"
@@ -89,6 +89,41 @@ class ExitCohortAggregator:
                 return "near_resistance"
         
         return "mid_range"
+    
+    def classify_resistance_proximity(self, distance_to_resistance_pct: Optional[float]) -> str:
+        """
+        🆕 Phase 2A (Dec 26, 2025): Classify resistance proximity SEPARATELY for cohort grouping
+        
+        This was missing from the original cohort fingerprint, causing the AI to ignore
+        resistance levels when matching historical patterns.
+        """
+        if distance_to_resistance_pct is None:
+            return "unknown"
+        if distance_to_resistance_pct <= 3:
+            return "at_resistance"
+        elif distance_to_resistance_pct <= 10:
+            return "near_resistance"
+        elif distance_to_resistance_pct <= 25:
+            return "approaching_resistance"
+        return "far_from_resistance"
+    
+    def classify_diagonal_pressure(self, diagonal_pressure: Optional[float]) -> str:
+        """
+        🆕 Phase 2C (Dec 26, 2025): Classify diagonal trendline pressure for cohort grouping
+        
+        Diagonal pressure: -1 (strong bearish) to +1 (strong bullish)
+        """
+        if diagonal_pressure is None:
+            return "neutral"
+        if diagonal_pressure <= -0.4:
+            return "strong_bearish"
+        elif diagonal_pressure <= -0.15:
+            return "mild_bearish"
+        elif diagonal_pressure >= 0.4:
+            return "strong_bullish"
+        elif diagonal_pressure >= 0.15:
+            return "mild_bullish"
+        return "neutral"
     
     def classify_market_cap_band(self, market_cap: Optional[float]) -> str:
         """Classify market cap into bands for cohort grouping"""
@@ -116,9 +151,14 @@ class ExitCohortAggregator:
     
     def generate_cohort_hash(self, rsi_zone: str, momentum_state: str, trend_direction: str,
                              support_proximity: str, market_cap_band: str, exit_trigger_type: str,
-                             hold_time_bucket: str) -> str:
-        """Generate unique hash for cohort identification"""
-        cohort_key = f"{rsi_zone}|{momentum_state}|{trend_direction}|{support_proximity}|{market_cap_band}|{exit_trigger_type}|{hold_time_bucket}"
+                             hold_time_bucket: str, resistance_proximity: str = "unknown",
+                             diagonal_pressure_state: str = "neutral") -> str:
+        """
+        Generate unique hash for cohort identification
+        
+        🆕 Dec 26, 2025: Added resistance_proximity and diagonal_pressure_state to fingerprint
+        """
+        cohort_key = f"{rsi_zone}|{momentum_state}|{trend_direction}|{support_proximity}|{resistance_proximity}|{diagonal_pressure_state}|{market_cap_band}|{exit_trigger_type}|{hold_time_bucket}"
         return hashlib.md5(cohort_key.encode()).hexdigest()
     
     def aggregate_checkpoints(self) -> Dict[str, Dict]:
@@ -172,6 +212,15 @@ class ExitCohortAggregator:
                         distance_to_resistance = ((pattern.resistance_level - checkpoint.exit_price) / pattern.resistance_level) * 100
                     
                     support_proximity = self.classify_support_proximity(distance_to_support, distance_to_resistance)
+                    
+                    # 🆕 Phase 2A (Dec 26, 2025): Add resistance_proximity separately
+                    resistance_proximity = self.classify_resistance_proximity(distance_to_resistance)
+                    
+                    # 🆕 Phase 2C (Dec 26, 2025): Get diagonal pressure from pattern
+                    # Note: ExitChartPatterns may not have diagonal_pressure yet (added in this release)
+                    diagonal_pressure = getattr(pattern, 'diagonal_pressure', None) if pattern else None
+                    diagonal_pressure_state = self.classify_diagonal_pressure(diagonal_pressure)
+                    
                     market_cap_band = self.classify_market_cap_band(checkpoint.exit_market_cap)
                     exit_trigger_type = pattern.exit_type if pattern else "UNKNOWN"
                     
@@ -186,11 +235,11 @@ class ExitCohortAggregator:
                     
                     hold_time_bucket = self.classify_hold_time_bucket(hours_held)
                     
-                    # Generate cohort hash
+                    # Generate cohort hash (now includes resistance_proximity and diagonal_pressure)
                     cohort_hash = self.generate_cohort_hash(
                         rsi_zone, momentum_state, trend_direction or "unknown",
                         support_proximity, market_cap_band, exit_trigger_type or "UNKNOWN",
-                        hold_time_bucket
+                        hold_time_bucket, resistance_proximity, diagonal_pressure_state
                     )
                     
                     # Initialize cohort if needed
@@ -200,6 +249,8 @@ class ExitCohortAggregator:
                             'momentum_state': momentum_state,
                             'trend_direction': trend_direction or "unknown",
                             'support_proximity': support_proximity,
+                            'resistance_proximity': resistance_proximity,  # 🆕 Dec 26, 2025
+                            'diagonal_pressure_state': diagonal_pressure_state,  # 🆕 Dec 26, 2025
                             'market_cap_band': market_cap_band,
                             'exit_trigger_type': exit_trigger_type or "UNKNOWN",
                             'hold_time_bucket': hold_time_bucket,

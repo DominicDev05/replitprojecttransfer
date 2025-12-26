@@ -161,7 +161,16 @@ class TechnicalContextAggregator:
                 'resistance_score': token_data.get('resistance_score', 0),  # Multi-factor score (0-10)
                 'support_strength_label': token_data.get('support_strength_label', 'unknown'),
                 'resistance_strength_label': token_data.get('resistance_strength_label', 'unknown'),
-                'support_resistance_available': token_data.get('support_resistance_available', False)
+                'support_resistance_available': token_data.get('support_resistance_available', False),
+                
+                # 🆕 PHASE 1 (Dec 26, 2025): Diagonal Trendline Analysis
+                # Critical for detecting descending resistance (like COLLA) and trendline flips (like Krill)
+                'diagonal_pressure': token_data.get('diagonal_pressure', 0),  # -1 (bearish) to +1 (bullish)
+                'descending_resistance': token_data.get('descending_resistance'),  # Dict with slope, distance, etc.
+                'ascending_support': token_data.get('ascending_support'),  # Dict with slope, distance, etc.
+                'diagonal_breakout': token_data.get('diagonal_breakout', False),  # True if broke above/below diagonal
+                'diagonal_breakout_type': token_data.get('diagonal_breakout_type'),  # 'bullish_diagonal_break' or 'bearish_diagonal_break'
+                'trendlines_available': token_data.get('trendlines_available', False)
             }
             
             return context
@@ -295,8 +304,9 @@ class TechnicalContextAggregator:
                 velocity_danger = min(1.0, velocity_danger + 0.15)
             
             components['velocity_danger'] = velocity_danger
-            # 🔥 Nov 28, 2025: Rebalanced weights to sum to 1.0 including prospective danger
-            total_score += velocity_danger * 0.22  # 22% weight (was 25%)
+            # 🔥 Dec 26, 2025: Rebalanced weights to sum to 1.0 including prospective and diagonal danger
+            # Weights: velocity=0.20, support=0.17, reversal=0.17, liquidity=0.11, volume=0.08, social=0.04, risk=0.04, prospective=0.10, diagonal=0.09
+            total_score += velocity_danger * 0.20  # 20% weight (was 22%)
             
             # ============================================================
             # SIGNAL 2: SUPPORT BREAK / ATH DUMP SEVERITY (Enhanced Nov 26, 2025)
@@ -376,7 +386,7 @@ class TechnicalContextAggregator:
             components['support_danger'] = support_danger
             components['support_broken'] = support_broken
             components['support_proximity'] = support_proximity
-            total_score += support_danger * 0.18  # 18% weight (was 20%)
+            total_score += support_danger * 0.17  # 17% weight (was 18%)
             
             # ============================================================
             # SIGNAL 3: MULTI-TIMEFRAME REVERSAL CONFIRMATION
@@ -400,7 +410,7 @@ class TechnicalContextAggregator:
                 reversal_danger = 0.0  # No reversal signals
             
             components['reversal_danger'] = reversal_danger
-            total_score += reversal_danger * 0.18  # 18% weight (was 20%)
+            total_score += reversal_danger * 0.17  # 17% weight (was 18%)
             
             # ============================================================
             # SIGNAL 4: LIQUIDITY HEALTH (Rug Detection)
@@ -450,7 +460,7 @@ class TechnicalContextAggregator:
                     liquidity_danger = 0.0  # Adequate liquidity
             
             components['liquidity_danger'] = liquidity_danger
-            total_score += liquidity_danger * 0.12  # 12% weight (was 15%)
+            total_score += liquidity_danger * 0.11  # 11% weight (was 12%)
             
             # ============================================================
             # SIGNAL 5: VOLUME PROFILE (Buy Pressure vs Selling)
@@ -607,11 +617,63 @@ class TechnicalContextAggregator:
             
             components['prospective_danger'] = prospective_danger
             components['prospective_signals'] = prospective_signals
-            # 🔥 Nov 28, 2025: Rebalanced weights to sum to 1.0
-            # Total weight budget: 0.22 + 0.18 + 0.18 + 0.12 + 0.08 + 0.04 + 0.04 + 0.14 = 1.00
-            # Prospective danger capped at 0.4, so max contribution = 0.4 * 0.14 = 0.056
+            # 🔥 Dec 26, 2025: Rebalanced weights to sum to 1.0 with diagonal trendlines
+            # Total weight budget: 0.20 + 0.17 + 0.17 + 0.11 + 0.08 + 0.04 + 0.04 + 0.10 + 0.09 = 1.00
+            # Prospective danger capped at 0.4, so max contribution = 0.4 * 0.10 = 0.04
             # This is an early warning boost that can tip borderline cases without overwhelming
-            total_score += prospective_danger * 0.14  # 14% weight (max contribution 0.056)
+            total_score += prospective_danger * 0.10  # 10% weight (was 13%)
+            
+            # ============================================================
+            # SIGNAL 9: DIAGONAL TRENDLINE PRESSURE (Dec 26, 2025)
+            # ============================================================
+            # 🆕 PHASE 1: Detect danger from diagonal trendlines
+            # - Descending resistance compressing price (like COLLA)
+            # - Failed breakout attempts
+            # - Near diagonal resistance without breakout = bearish pressure
+            
+            diagonal_danger = 0.0
+            diagonal_signals = []
+            
+            diagonal_pressure = self._safe_float(context.get('diagonal_pressure'), 0)
+            diagonal_breakout = context.get('diagonal_breakout', False)
+            diagonal_breakout_type = context.get('diagonal_breakout_type')
+            descending_resistance = context.get('descending_resistance')
+            ascending_support = context.get('ascending_support')
+            
+            # BEARISH: Price compressed under descending resistance
+            if descending_resistance:
+                desc_distance = self._safe_float(descending_resistance.get('distance_pct'), 100)
+                if desc_distance < 3 and not diagonal_breakout:
+                    # At descending resistance without breakout = very bearish
+                    diagonal_danger = 0.4
+                    diagonal_signals.append(f"AT descending resistance ({desc_distance:.1f}% away)")
+                elif desc_distance < 8:
+                    # Near descending resistance = bearish pressure
+                    diagonal_danger = 0.2
+                    diagonal_signals.append(f"NEAR descending resistance ({desc_distance:.1f}% away)")
+            
+            # BEARISH: Broke below ascending support (trendline breakdown)
+            if diagonal_breakout_type == 'bearish_diagonal_break':
+                diagonal_danger = max(diagonal_danger, 0.5)
+                diagonal_signals.append("BROKE BELOW ascending support trendline!")
+            
+            # BULLISH: Breakout above descending resistance = REDUCE danger
+            if diagonal_breakout_type == 'bullish_diagonal_break':
+                diagonal_danger = 0.0  # Bullish breakout = no danger from diagonals
+                diagonal_signals.append("BULLISH breakout above descending resistance")
+            
+            # Combine with overall diagonal_pressure signal
+            if diagonal_pressure < -0.3 and diagonal_danger < 0.3:
+                diagonal_danger = max(diagonal_danger, 0.25)
+                diagonal_signals.append(f"Diagonal pressure bearish ({diagonal_pressure:.2f})")
+            
+            if diagonal_signals:
+                logger.info(f"📐 DIAGONAL DANGER: {diagonal_danger:.2f} - {'; '.join(diagonal_signals)}")
+            
+            components['diagonal_danger'] = diagonal_danger
+            components['diagonal_signals'] = diagonal_signals
+            components['diagonal_pressure'] = diagonal_pressure
+            total_score += diagonal_danger * 0.09  # 9% weight for diagonal trendlines
             
             # ============================================================
             # NORMALIZE & CLASSIFY DANGER LEVEL
@@ -664,6 +726,7 @@ class TechnicalContextAggregator:
             logger.info(f"   📊 Components: velocity={velocity_danger:.2f}, support={support_danger:.2f} (broken={support_broken}), reversal={reversal_danger:.2f}")
             logger.info(f"   📊 Components: liquidity={liquidity_danger:.2f}, volume={volume_danger:.2f}, social={social_danger:.2f}, risk={risk_danger:.2f}")
             logger.info(f"   ⚡ Prospective: {prospective_danger:.2f} signals={len(prospective_signals)}")
+            logger.info(f"   📐 Diagonal: {diagonal_danger:.2f} pressure={diagonal_pressure:.2f} breakout={diagonal_breakout_type or 'none'}")
             if support_level > 0:
                 logger.info(f"   📊 Support/Resistance: support=${support_level:.8f} ({support_strength}), proximity={support_proximity}")
             
@@ -3805,6 +3868,13 @@ class AIExitDecisionEngine:
                 momentum_strength=exit_score_result.get('technical_scores', {}).get('momentum_strength') if exit_score_result else None,
                 nearest_support_price=exit_score_result.get('technical_scores', {}).get('nearest_support') if exit_score_result else None,
                 nearest_resistance_price=exit_score_result.get('technical_scores', {}).get('nearest_resistance') if exit_score_result else None,
+                
+                # 🆕 Phase 1 (Dec 26, 2025): Diagonal Trendline Analysis
+                # Try exit_score_result first, fallback to token_data (from token_monitoring_manager)
+                diagonal_pressure=(exit_score_result.get('technical_scores', {}).get('diagonal_pressure') if exit_score_result else None) or token_data.get('diagonal_pressure'),
+                diagonal_breakout_type=(exit_score_result.get('technical_scores', {}).get('diagonal_breakout_type') if exit_score_result else None) or token_data.get('diagonal_breakout_type'),
+                descending_resistance_slope=(exit_score_result.get('technical_scores', {}).get('descending_resistance_slope') if exit_score_result else None) or (token_data.get('descending_resistance', {}) or {}).get('slope'),
+                ascending_support_slope=(exit_score_result.get('technical_scores', {}).get('ascending_support_slope') if exit_score_result else None) or (token_data.get('ascending_support', {}) or {}).get('slope'),
                 
                 # Part 4: Post-Exit Outcome Tracking (will be filled by background tracker)
                 roi_1h_after_exit=None,  # Filled by post_exit_outcome_tracker.py

@@ -1154,6 +1154,12 @@ class ExitChartPatterns(db.Model):
     nearest_support_price = db.Column(db.Float)  # Closest support level
     nearest_resistance_price = db.Column(db.Float)  # Closest resistance level
     
+    # 🆕 Phase 1 (Dec 26, 2025): Diagonal Trendline Analysis
+    diagonal_pressure = db.Column(db.Float)  # -1 (bearish) to +1 (bullish) from diagonal trendlines
+    diagonal_breakout_type = db.Column(db.String(50))  # 'bullish_diagonal_break', 'bearish_diagonal_break', or NULL
+    descending_resistance_slope = db.Column(db.Float)  # Slope of descending resistance trendline
+    ascending_support_slope = db.Column(db.Float)  # Slope of ascending support trendline
+    
     # PART 4: Post-Exit Outcome Tracking (CRITICAL FOR LEARNING)
     roi_1h_after_exit = db.Column(db.Float)  # ROI 1h after exit (identifies premature exits)
     roi_4h_after_exit = db.Column(db.Float)  # ROI 4h after exit

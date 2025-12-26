@@ -161,6 +161,17 @@ class TechnicalContextService:
                 position_analysis, trend_analysis
             )
             
+            # 🆕 Phase 1 (Dec 26, 2025): Extract diagonal trendline data
+            # Note: TechnicalPatternAnalyzer.analyze_technical_patterns returns diagonal data as:
+            # raw_analysis['diagonal_trendlines'] = {diagonal_pressure, descending_resistance, ascending_support, ...}
+            diagonal_analysis = raw_analysis.get('diagonal_trendlines', {})
+            diagonal_pressure = diagonal_analysis.get('diagonal_pressure', 0.0)  # -1 to +1 (was incorrectly 'net_pressure')
+            diagonal_breakout_type = diagonal_analysis.get('breakout_type')  # 'bullish_diagonal_break', 'bearish_diagonal_break', or None
+            descending_resistance = diagonal_analysis.get('descending_resistance')  # Dict with slope, distance, etc.
+            ascending_support = diagonal_analysis.get('ascending_support')  # Dict with slope, distance, etc.
+            descending_resistance_slope = descending_resistance.get('slope') if descending_resistance else None
+            ascending_support_slope = ascending_support.get('slope') if ascending_support else None
+            
             return {
                 # Main scoring components (for ExitScoreComposer)
                 'trend_score': trend_score,
@@ -177,6 +188,12 @@ class TechnicalContextService:
                 'nearest_support': position_analysis.get('nearest_support'),
                 'nearest_resistance': position_analysis.get('nearest_resistance'),
                 'rsi': momentum_signals.get('rsi', 50),
+                
+                # 🆕 Phase 1 (Dec 26, 2025): Diagonal trendline analysis
+                'diagonal_pressure': diagonal_pressure,  # -1 (bearish) to +1 (bullish)
+                'diagonal_breakout_type': diagonal_breakout_type,  # Breakout signal type
+                'descending_resistance_slope': descending_resistance_slope,  # Slope of descending resistance
+                'ascending_support_slope': ascending_support_slope,  # Slope of ascending support
                 
                 # Quality metrics
                 'data_quality': self._assess_data_quality(raw_analysis),
@@ -385,6 +402,11 @@ class TechnicalContextService:
             'nearest_support': None,
             'nearest_resistance': None,
             'rsi': 50,
+            # 🆕 Phase 1 (Dec 26, 2025): Diagonal trendline fallbacks
+            'diagonal_pressure': 0.0,  # Neutral
+            'diagonal_breakout_type': None,
+            'descending_resistance_slope': None,
+            'ascending_support_slope': None,
             'data_quality': 'fallback',
             'analysis_timestamp': datetime.now().isoformat()
         }

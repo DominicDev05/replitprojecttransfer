@@ -858,7 +858,36 @@ class TokenMonitor:
                     token_data['support_strength_label'] = chart_result.get('support_strength_label', 'unknown')
                     token_data['fib_extensions'] = chart_result.get('fib_extensions', {})  # {ext_1272, ext_1618, ext_2000, ext_2618}
                     
+                    # 🆕 PHASE 1 (Dec 26, 2025): Merge diagonal trendline data for AI exit decisions
+                    # These are REQUIRED for diagonal-aware danger index and cohort fingerprinting
+                    token_data['diagonal_pressure'] = chart_result.get('diagonal_pressure', 0)  # -1 (bearish) to +1 (bullish)
+                    token_data['descending_resistance'] = chart_result.get('descending_resistance')  # Dict with slope, distance, etc.
+                    token_data['ascending_support'] = chart_result.get('ascending_support')  # Dict with slope, distance, etc.
+                    token_data['diagonal_breakout'] = chart_result.get('diagonal_breakout', False)  # True if broke above/below diagonal
+                    token_data['diagonal_breakout_type'] = chart_result.get('diagonal_breakout_type')  # 'bullish_diagonal_break' or 'bearish_diagonal_break'
+                    token_data['trendlines_available'] = chart_result.get('trendlines_available', False)
+                    
+                    # 🆕 Dec 26, 2025: Also store on state for persistence across DB save calls
+                    self.state.diagonal_pressure = token_data['diagonal_pressure']
+                    self.state.descending_resistance = token_data['descending_resistance']
+                    self.state.ascending_support = token_data['ascending_support']
+                    self.state.diagonal_breakout = token_data['diagonal_breakout']  # Boolean
+                    self.state.diagonal_breakout_type = token_data['diagonal_breakout_type']
+                    self.state.trendlines_available = token_data['trendlines_available']
+                    
                     logger.info(f"📊 [EXIT CHART DATA] Attached chart analysis + {len(price_history)} candles for {self.state.symbol}")
+                    
+                    # 🆕 Dec 26, 2025: Log diagonal trendline data
+                    if chart_result.get('trendlines_available'):
+                        diag_pressure = chart_result.get('diagonal_pressure', 0)
+                        diag_breakout = chart_result.get('diagonal_breakout_type')
+                        desc_res = chart_result.get('descending_resistance')
+                        asc_sup = chart_result.get('ascending_support')
+                        logger.info(f"   📐 DIAGONAL_TRENDLINES: pressure={diag_pressure:.2f}, breakout={diag_breakout or 'none'}, "
+                                   f"desc_res={'detected' if desc_res else 'none'}, asc_sup={'detected' if asc_sup else 'none'}")
+                        if desc_res and diag_pressure < -0.3:
+                            logger.info(f"   ⚠️ DIAGONAL_RESISTANCE_DETECTED: slope={desc_res.get('slope', 0):.6f}, dist={desc_res.get('distance_pct', 0):.2f}%")
+                    
                     if chart_result.get('support_resistance_available'):
                         res_type = chart_result.get('resistance_type', 'unknown')
                         res_score = chart_result.get('resistance_score', 0)
@@ -1913,6 +1942,13 @@ class TokenMonitoringManager:
                 'ai_confidence': actual_ai_confidence,  # 🔥 Use actual value (no default override)
                 'social_score': getattr(state, 'social_score', 50),
                 'signal_category': getattr(state, 'signal_category', 'UNKNOWN'),
+                # 🆕 Dec 26, 2025: Diagonal trendline data for AI learning
+                'diagonal_pressure': getattr(state, 'diagonal_pressure', 0),
+                'diagonal_breakout': getattr(state, 'diagonal_breakout', False),
+                'diagonal_breakout_type': getattr(state, 'diagonal_breakout_type', None),
+                'descending_resistance': getattr(state, 'descending_resistance', None),
+                'ascending_support': getattr(state, 'ascending_support', None),
+                'trendlines_available': getattr(state, 'trendlines_available', False),
             }
             
             # Calculate ROI
@@ -2012,12 +2048,20 @@ class TokenMonitoringManager:
                             from ai_exit_decision_engine import ai_exit_engine
                             
                             # Prepare token_data for ai_exit_engine (different field names)
+                            # 🆕 Dec 26, 2025: Include diagonal trendline data for AI learning
                             token_data = {
                                 'address': state.address,
                                 'symbol': state.symbol,
                                 'market_cap': state.current_market_cap,
                                 'liquidity': getattr(state, 'liquidity', 0.0),
-                                'volume_24h': getattr(state, 'volume_24h', 0.0)
+                                'volume_24h': getattr(state, 'volume_24h', 0.0),
+                                # Diagonal trendline data (from state, which was populated from chart_result)
+                                'diagonal_pressure': getattr(state, 'diagonal_pressure', 0),
+                                'diagonal_breakout': getattr(state, 'diagonal_breakout', False),
+                                'diagonal_breakout_type': getattr(state, 'diagonal_breakout_type', None),
+                                'descending_resistance': getattr(state, 'descending_resistance', None),
+                                'ascending_support': getattr(state, 'ascending_support', None),
+                                'trendlines_available': getattr(state, 'trendlines_available', False)
                             }
                             
                             # Add to same transaction (doesn't commit)
@@ -2231,6 +2275,13 @@ class TokenMonitoringManager:
                 'ai_confidence': actual_ai_confidence,  # 🔥 Use actual value (no default override)
                 'social_score': getattr(state, 'social_score', 50),
                 'signal_category': getattr(state, 'signal_category', 'UNKNOWN'),
+                # 🆕 Dec 26, 2025: Diagonal trendline data for AI learning
+                'diagonal_pressure': getattr(state, 'diagonal_pressure', 0),
+                'diagonal_breakout': getattr(state, 'diagonal_breakout', False),
+                'diagonal_breakout_type': getattr(state, 'diagonal_breakout_type', None),
+                'descending_resistance': getattr(state, 'descending_resistance', None),
+                'ascending_support': getattr(state, 'ascending_support', None),
+                'trendlines_available': getattr(state, 'trendlines_available', False),
             }
             
             # Calculate monitoring hours if not provided
