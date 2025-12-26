@@ -1,0 +1,92 @@
+2025-12-25 18:20:08.76
+5143de23
+User
+2025-12-25 17:20:08,766 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-25 18:21:43.48
+5143de23
+User
+2025-12-25 17:21:43,481 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-25 18:23:36.97
+5143de23
+User
+2025-12-25 17:23:36,978 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-25 18:24:45.34
+5143de23
+User
+2025-12-25 17:24:45,342 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-25 18:25:52.73
+5143de23
+User
+2025-12-25 17:25:52,737 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-25 18:28:08.48
+5143de23
+User
+2025-12-25 17:28:08,483 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-25 18:29:22.14
+5143de23
+User
+2025-12-25 17:29:22,149 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-25 18:31:05.25
+5143de23
+User
+2025-12-25 17:31:05,251 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-25 18:32:08.60
+5143de23
+User
+2025-12-25 17:32:08,607 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 12:49:45.31
+5143de23
+User
+2025-12-26 11:49:45,311 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 12:50:36.38
+5143de23
+User
+2025-12-26 11:50:36,385 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 12:52:06.13
+5143de23
+User
+2025-12-26 11:52:06,137 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 12:52:32.30
+5143de23
+User
+2025-12-26 11:52:32,302 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 12:55:24.56
+5143de23
+User
+2025-12-26 11:55:24,563 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 12:56:38.59
+5143de23
+User
+2025-12-26 11:56:38,589 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 12:57:22.10
+5143de23
+User
+2025-12-26 11:57:22,106 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 12:57:41.78
+5143de23
+User
+2025-12-26 11:57:41,780 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 13:02:16.03
+5143de23
+User
+2025-12-26 12:02:16,030 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 13:05:40.40
+5143de23
+User
+2025-12-26 12:05:40,402 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 13:06:45.64
+5143de23
+User
+2025-12-26 12:06:45,649 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 13:11:10.84
+5143de23
+User
+2025-12-26 12:11:10,844 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 13:16:45.00
+5143de23
+User
+2025-12-26 12:16:45,009 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 13:18:08.12
+5143de23
+User
+2025-12-26 12:18:08,124 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available

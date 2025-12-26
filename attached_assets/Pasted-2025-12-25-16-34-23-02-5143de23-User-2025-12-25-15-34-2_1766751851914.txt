@@ -1,0 +1,88 @@
+2025-12-25 16:34:23.02
+5143de23
+User
+2025-12-25 15:34:23,025 - ai_exit_decision_engine - INFO - 🧠 Considering 16 similar historical contexts
+2025-12-25 16:44:37.85
+5143de23
+User
+2025-12-25 15:44:37,859 - ai_exit_decision_engine - INFO - 🧠 Considering 13 similar historical contexts
+2025-12-25 16:46:10.71
+5143de23
+User
+2025-12-25 15:46:10,718 - ai_exit_decision_engine - INFO - 🧠 Considering 15 similar historical contexts
+2025-12-25 16:48:10.87
+5143de23
+User
+2025-12-25 15:48:10,875 - ai_exit_decision_engine - INFO - 🧠 Considering 12 similar historical contexts
+2025-12-25 16:49:21.58
+5143de23
+User
+2025-12-25 15:49:21,582 - ai_exit_decision_engine - INFO - 🧠 Considering 14 similar historical contexts
+2025-12-25 16:50:31.44
+5143de23
+User
+2025-12-25 15:50:31,444 - ai_exit_decision_engine - INFO - 🧠 Considering 14 similar historical contexts
+2025-12-25 16:53:48.16
+5143de23
+User
+2025-12-25 15:53:48,161 - ai_exit_decision_engine - INFO - 🧠 Considering 12 similar historical contexts
+2025-12-25 17:54:27.89
+5143de23
+User
+2025-12-25 16:54:27,894 - ai_exit_decision_engine - INFO - 🧠 Considering 18 similar historical contexts
+2025-12-25 18:20:09.13
+5143de23
+User
+2025-12-25 17:20:09,133 - ai_exit_decision_engine - INFO - 🧠 Considering 18 similar historical contexts
+2025-12-25 18:23:37.34
+5143de23
+User
+2025-12-25 17:23:37,347 - ai_exit_decision_engine - INFO - 🧠 Considering 17 similar historical contexts
+2025-12-25 18:25:53.05
+5143de23
+User
+2025-12-25 17:25:53,056 - ai_exit_decision_engine - INFO - 🧠 Considering 19 similar historical contexts
+2025-12-25 18:26:57.77
+5143de23
+User
+2025-12-25 17:26:57,777 - ai_exit_decision_engine - INFO - 🧠 Considering 19 similar historical contexts
+2025-12-25 18:31:05.61
+5143de23
+User
+2025-12-25 17:31:05,613 - ai_exit_decision_engine - INFO - 🧠 Considering 17 similar historical contexts
+2025-12-26 12:49:45.62
+5143de23
+User
+2025-12-26 11:49:45,620 - ai_exit_decision_engine - INFO - 🧠 Considering 19 similar historical contexts
+2025-12-26 12:52:06.50
+5143de23
+User
+2025-12-26 11:52:06,506 - ai_exit_decision_engine - INFO - 🧠 Considering 19 similar historical contexts
+2025-12-26 12:52:32.67
+5143de23
+User
+2025-12-26 11:52:32,671 - ai_exit_decision_engine - INFO - 🧠 Considering 19 similar historical contexts
+2025-12-26 12:55:24.93
+5143de23
+User
+2025-12-26 11:55:24,933 - ai_exit_decision_engine - INFO - 🧠 Considering 20 similar historical contexts
+2025-12-26 12:56:38.96
+5143de23
+User
+2025-12-26 11:56:38,960 - ai_exit_decision_engine - INFO - 🧠 Considering 20 similar historical contexts
+2025-12-26 12:58:50.26
+5143de23
+User
+2025-12-26 11:58:50,265 - ai_exit_decision_engine - INFO - 🧠 Considering 20 similar historical contexts
+2025-12-26 13:05:40.71
+5143de23
+User
+2025-12-26 12:05:40,715 - ai_exit_decision_engine - INFO - 🧠 Considering 20 similar historical contexts
+2025-12-26 13:16:45.38
+5143de23
+User
+2025-12-26 12:16:45,389 - ai_exit_decision_engine - INFO - 🧠 Considering 20 similar historical contexts
+2025-12-26 13:23:25.29
+5143de23
+User
+2025-12-26 12:23:25,293 - ai_exit_decision_engine - INFO - 🧠 Considering 20 similar historical contexts

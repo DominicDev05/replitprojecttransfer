@@ -1,0 +1,88 @@
+2025-12-25 18:31:05.48
+5143de23
+User
+2025-12-25 17:31:05,485 - ai_exit_decision_engine - INFO - 📊 Dynamic Threshold: 0.350 (vs 0.40 fixed)
+2025-12-26 12:49:45.55
+5143de23
+User
+2025-12-26 11:49:45,551 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.30 (ROI=-3.9%, time=0m, TPs=0)
+2025-12-26 12:49:45.55
+5143de23
+User
+2025-12-26 11:49:45,552 - ai_exit_decision_engine - INFO - 📊 Dynamic Threshold: 0.300 (vs 0.40 fixed)
+2025-12-26 12:52:06.37
+5143de23
+User
+2025-12-26 11:52:06,378 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.40 (ROI=1.3%, time=0m, TPs=0)
+2025-12-26 12:52:32.54
+5143de23
+User
+2025-12-26 11:52:32,543 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.40 (ROI=7.2%, time=0m, TPs=0)
+2025-12-26 12:52:32.54
+5143de23
+User
+2025-12-26 11:52:32,543 - ai_exit_decision_engine - INFO - 📊 Dynamic Threshold: 0.400 (vs 0.40 fixed)
+2025-12-26 12:55:24.80
+5143de23
+User
+2025-12-26 11:55:24,804 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.40 (ROI=5.6%, time=0m, TPs=0)
+2025-12-26 12:55:24.80
+5143de23
+User
+2025-12-26 11:55:24,805 - ai_exit_decision_engine - INFO - 📊 Dynamic Threshold: 0.400 (vs 0.40 fixed)
+2025-12-26 12:56:38.83
+5143de23
+User
+2025-12-26 11:56:38,830 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.35 (ROI=12.2%, time=0m, TPs=0)
+2025-12-26 12:56:38.83
+5143de23
+User
+2025-12-26 11:56:38,831 - ai_exit_decision_engine - INFO - 📊 Dynamic Threshold: 0.350 (vs 0.40 fixed)
+2025-12-26 12:58:50.13
+5143de23
+User
+2025-12-26 11:58:50,139 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.40 (ROI=4.9%, time=0m, TPs=0)
+2025-12-26 12:58:50.14
+5143de23
+User
+2025-12-26 11:58:50,139 - ai_exit_decision_engine - INFO - 📊 Dynamic Threshold: 0.400 (vs 0.40 fixed)
+2025-12-26 13:05:40.64
+5143de23
+User
+2025-12-26 12:05:40,643 - ai_exit_decision_engine - INFO - 📊 Dynamic Threshold: 0.300 (vs 0.40 fixed)
+2025-12-26 13:06:45.89
+5143de23
+User
+2025-12-26 12:06:45,897 - ai_exit_decision_engine - INFO - 📊 Dynamic Threshold: 0.300 (vs 0.40 fixed)
+2025-12-26 13:11:11.09
+5143de23
+User
+2025-12-26 12:11:11,091 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.20 (ROI=-18.4%, time=0m, TPs=0)
+2025-12-26 13:16:45.26
+5143de23
+User
+2025-12-26 12:16:45,260 - ai_exit_decision_engine - INFO - 📊 Dynamic Threshold: 0.400 (vs 0.40 fixed)
+2025-12-26 13:16:45.26
+5143de23
+User
+2025-12-26 12:16:45,260 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.40 (ROI=5.1%, time=0m, TPs=0)
+2025-12-26 13:20:07.31
+5143de23
+User
+2025-12-26 12:20:07,317 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.40 (ROI=7.6%, time=0m, TPs=0)
+2025-12-26 13:20:07.31
+5143de23
+User
+2025-12-26 12:20:07,317 - ai_exit_decision_engine - INFO - 📊 Dynamic Threshold: 0.400 (vs 0.40 fixed)
+2025-12-26 13:21:16.36
+5143de23
+User
+2025-12-26 12:21:16,368 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.30 (ROI=-2.8%, time=0m, TPs=0)
+2025-12-26 13:23:25.22
+5143de23
+User
+2025-12-26 12:23:25,224 - ai_exit_decision_engine - INFO - 📊 Dynamic Threshold: 0.300 (vs 0.40 fixed)
+2025-12-26 13:23:25.22
+5143de23
+User
+2025-12-26 12:23:25,224 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.30 (ROI=-3.8%, time=0m, TPs=0)
