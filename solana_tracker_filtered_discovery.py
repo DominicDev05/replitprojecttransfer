@@ -54,13 +54,13 @@ class SolanaTrackerFilteredDiscovery:
         # 🔥 STRATEGY PIVOT Dec 14, 2025: Focus on STABLE GROWTH tokens
         # User vision: 100K-400K MC → 1M+ potential, NOT chasing pump-and-dumps
         # Best case: 200K MC → 20M MC (hold for big gains)
-        # Tokens should show stability, not volatility - minimum 1 HOUR age
+        # Tokens should show stability, not volatility - minimum 30 MINUTES age
         self.filters = {
             "min_market_cap": 80000,    # USER REQUEST Dec 15: Lowered to 80k - catch early but stable (combined with 1hr age)
             "max_market_cap": 400000,   # USER: Keep 400k upper limit
             "min_liquidity": 5000,      # USER: Lowered to 5k minimum (most legit launches start here)
             "min_volume_5m": 3000,      # USER: Keep 3K volume requirement
-            "min_age_minutes": 60,      # 🔥 PIVOT: 1 HOUR minimum (was 20 min) - stable tokens only
+            "min_age_minutes": 30,      # 🔥 USER REQUEST Dec 26: 30 minutes minimum (was 60 min)
             "max_age_hours": 24,        # USER: Extended to 24 hours maximum
         }
         
