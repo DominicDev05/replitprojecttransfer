@@ -1,0 +1,92 @@
+2025-12-26 18:20:58.51
+30ef5594
+User
+2025-12-26 17:20:58,513 - unified_sender - INFO - ✅ [ENTRY DATA FROM DB] Found SignalHistory - using original entry metrics
+2025-12-26 18:20:58.51
+30ef5594
+User
+2025-12-26 17:20:58,513 - unified_sender - INFO - 📊 [ENTRY METRICS] liq=$25,747, social=85, tweets=12, users=6, vol=$295,690, age=1.1h
+2025-12-26 18:20:58.51
+30ef5594
+User
+2025-12-26 17:20:58,513 - unified_sender - INFO - 💾 [ENTRY DATA] MCap: $81,795, Price: $0.0000741600, Liquidity: $25,747
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,575 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-2] Checking ExitChartPatterns availability...
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,575 - unified_sender - ERROR - 🔥 [TRACE-2] FLUSH COMPLETED - Record ID: 725, Outcome: LOSS
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,575 - unified_sender - ERROR - 🔥 [TRACE-4] CALLING save_exit_pattern_to_database...
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,575 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-1] ENTERED save_exit_pattern_to_database for signal 725
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,575 - unified_sender - ERROR - 🔥 [TRACE-3] ABOUT TO SAVE PATTERN for Straw hat (has pattern_analysis)
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,575 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-3.5] About to create ExitChartPatterns object (pattern_signal=neutral)
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,575 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-3] ExitChartPatterns is available, proceeding...
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,576 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-7] RETURNING TRUE from save_exit_pattern_to_database
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,576 - ai_exit_decision_engine - INFO - 🎯 Action: STRONG_HOLD, HOLD boost=True, at_support_uptrend=False
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,576 - ai_exit_decision_engine - INFO - 🧠 SMART EXIT AI: Saved exit pattern with 29 learning columns (exit_type=SELL, ROI=-29.3%)
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,576 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-4] ExitChartPatterns object created, about to add to session
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,576 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-5] Added to session (no flush - caller will commit)
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,576 - unified_sender - ERROR - 🔥 [TRACE-6] ABOUT TO COMMIT for Straw hat
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,576 - unified_sender - ERROR - 🔥 [TRACE-5] PATTERN SAVE COMPLETED for exit ID 725
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,576 - ai_exit_decision_engine - INFO - 📊 Exit Scores: trend=0.350, structure=0.000, final=0.366
+2025-12-26 18:20:58.57
+30ef5594
+User
+2025-12-26 17:20:58,576 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-6] Pattern added to transaction, returning True
+2025-12-26 18:20:58.69
+30ef5594
+User
+2025-12-26 17:20:58,697 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: Straw hat, Error: (psycopg2.errors.UndefinedColumn) column "diagonal_pressure" of relation "exit_chart_patterns" does not exist
+2025-12-26 18:20:58.69
+30ef5594
+User
+[SQL: INSERT INTO exit_chart_patterns (exit_signal_id, token_address, token_name, token_symbol, exit_timestamp, exit_type, roi_at_exit, max_roi_before_exit, drawdown_from_peak, chart_pattern, candlestick_pattern, candlestick_signal, candlestick_confidence, chart_formation, formation_signal, formation_confidence, rsi, rsi_signal, trend_direction, trend_strength, momentum_score, support_level, resistance_level, exit_position, reversal_signals_count, reversal_risk, multi_timeframe_reversal, volume_trend, volume_spike, ai_exit_reasoning, ai_exit_confidence, percent_exited, price_7days_later, roi_7days_later, was_correct_exit, was_premature, pattern_predicted_correctly, market_state, dump_severity, expected_dump_pct, dump_prediction_confidence, recovery_potential, recovery_classification, historical_cohort_size, historical_recovery_rate, historical_avg_drawdown, historical_missed_upside, historical_match_confidence, decision_primary_factors, exit_score_trend, exit_score_structure, exit_score_momentum, exit_score_volatility, exit_score_ml_risk, exit_score_final, is_at_support_in_uptrend, hold_boost_applied, hold_boost_amount, action_recommendation, action_confidence, trend_structure, price_at_support, price_at_resistance, momentum_strength, nearest_support_price, nearest_resistance_price, diagonal_pressure, diagonal_breakout_type, descending_resistance_slope, ascending_support_slope, roi_1h_after_exit, roi_4h_after_exit, roi_24h_after_exit, price_1h_after_exit, price_4h_after_exit, price_24h_after_exit, was_premature_exit, missed_upside_pct, exit_quality_score, market_cap_at_exit, liquidity_at_exit, volume_24h_at_exit, primary_pattern, created_at) VALUES (%(exit_signal_id)s, %(token_address)s, %(token_name)s, %(token_symbol)s, %(exit_timestamp)s, %(exit_type)s, %(roi_at_exit)s, %(max_roi_before_exit)s, %(drawdown_from_peak)s, %(chart_pattern)s, %(candlestick_pattern)s, %(candlestick_signal)s, %(candlestick_confidence)s, %(chart_formation)s, %(formation_signal)s, %(formation_confidence)s, %(rsi)s, %(rsi_signal)s, %(trend_direction)s, %(trend_strength)s, %(momentum_score)s, %(support_level)s, %(resistance_level)s, %(exit_position)s, %(reversal_signals_count)s, %(reversal_risk)s, %(multi_timeframe_reversal)s, %(volume_trend)s, %(volume_spike)s, %(ai_exit_reasoning)s, %(ai_exit_confidence)s, %(percent_exited)s, %(price_7days_later)s, %(roi_7days_later)s, %(was_correct_exit)s, %(was_premature)s, %(pattern_predicted_correctly)s, %(market_state)s, %(dump_severity)s, %(expected_dump_pct)s, %(dump_prediction_confidence)s, %(recovery_potential)s, %(recovery_classification)s, %(historical_cohort_size)s, %(historical_recovery_rate)s, %(historical_avg_drawdown)s, %(historical_missed_upside)s, %(historical_match_confidence)s, %(decision_primary_factors)s, %(exit_score_trend)s, %(exit_score_structure)s, %(exit_score_momentum)s, %(exit_score_volatility)s, %(exit_score_ml_risk)s, %(exit_score_final)s, %(is_at_support_in_uptrend)s, %(hold_boost_applied)s, %(hold_boost_amount)s, %(action_recommendation)s, %(action_confidence)s, %(trend_structure)s, %(price_at_support)s, %(price_at_resistance)s, %(momentum_strength)s, %(nearest_support_price)s, %(nearest_resistance_price)s, %(diagonal_pressure)s, %(diagonal_breakout_type)s, %(descending_resistance_slope)s, %(ascending_support_slope)s, %(roi_1h_after_exit)s, %(roi_4h_after_exit)s, %(roi_24h_after_exit)s, %(price_1h_after_exit)s, %(price_4h_after_exit)s, %(price_24h_after_exit)s, %(was_premature_exit)s, %(missed_upside_pct)s, %(exit_quality_score)s, %(market_cap_at_exit)s, %(liquidity_at_exit)s, %(volume_24h_at_exit)s, %(primary_pattern)s, %(created_at)s) RETURNING exit_chart_patterns.id]
+2025-12-26 18:20:58.69
+30ef5594
+User
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-12-26 18:20:58.69
+30ef5594
+User
+LINE 1: ... nearest_support_price, nearest_resistance_price, diagonal_p...

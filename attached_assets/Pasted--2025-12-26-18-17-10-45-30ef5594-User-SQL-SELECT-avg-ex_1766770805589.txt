@@ -1,0 +1,97 @@
+
+2025-12-26 18:17:10.45
+30ef5594
+User
+[SQL: SELECT avg(exit_signals.exit_roi_pct) AS avg_roi, count(exit_signals.id) AS total_count
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,457 - super_ai - INFO - 📊 Factors: ROI=50%, Security=0%, S/R=81%, Liq=90%, Social=100%
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,457 - adaptive_conviction_system - INFO - 🔒 FACTOR [Security 18%]: 0.0/100
+2025-12-26 18:17:10.45
+30ef5594
+User
+LIMIT %(param_1)s]
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,457 - adaptive_conviction_system - INFO - 💧 FACTOR [Liquidity 12%]: 90.0/100
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,457 - adaptive_conviction_system - INFO - 🎯 WEIGHTED CONFIDENCE: 57.4% + ML(+0) = 57.4%
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,457 - adaptive_conviction_system - ERROR - Error calculating historical ROI score: (psycopg2.OperationalError) SSL connection has been closed unexpectedly
+2025-12-26 18:17:10.45
+30ef5594
+User
+[parameters: {'entry_market_cap_1': 40897.65406634105, 'entry_market_cap_2': 163590.6162653642, 'exit_timestamp_1': datetime.datetime(2025, 11, 26, 17, 17, 10, 453336), 'param_1': 1}]
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,457 - adaptive_conviction_system - INFO - 📊 FACTOR [Historical ROI 40%]: 50.0/100
+2025-12-26 18:17:10.45
+30ef5594
+User
+(Background on this error at: https://sqlalche.me/e/20/e3q8)
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,457 - super_ai - INFO - 🎯 [WEIGHTED CONVICTION] Straw hat: 57.4% confidence (legacy: 9/15)
+2025-12-26 18:17:10.45
+30ef5594
+User
+WHERE exit_signals.entry_market_cap >= %(entry_market_cap_1)s AND exit_signals.entry_market_cap <= %(entry_market_cap_2)s AND exit_signals.exit_timestamp >= %(exit_timestamp_1)s AND exit_signals.exit_roi_pct IS NOT NULL
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,457 - adaptive_conviction_system - INFO - 🐦 FACTOR [Social 12%]: 100.0/100
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,457 - adaptive_conviction_system - INFO - 📈 FACTOR [S/R 18%]: 81.0/100
+2025-12-26 18:17:10.45
+30ef5594
+User
+FROM exit_signals
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,458 - super_ai - INFO - 📚 [THRESHOLD CHECK] Confidence 70.0% (50%-49%) → LEARNING Signal for Data Collection
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,458 - super_ai - INFO - 📋 [DECISION DETAILS] Category: PATTERN_LEARNING, Matches: 142 (42 winners, 100 losers), Win Rate: 55.7%
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,458 - super_ai - INFO - 🎯 [SUPER AI DECISION] Straw hat → LEARNING (70.0% conf, 57.4% conv)
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,458 - super_ai - INFO - ⬇️ [WINNER-BIASED GATE] Straw hat: Moderate win rate (56% < 60% required for BUY) → Forced LEARNING (need 2+ winners)
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,458 - super_ai - INFO - 📊 [ONBOARDING MODE] Using relaxed thresholds: 50% confidence, 33% conviction
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,458 - super_ai - INFO - 🔧 [CONFIDENCE BREAKDOWN] All factors: +15% (social bonus: 85/100), +10% (good liquidity 31.5%), +0% (Moderate win rate (56% < 60% required for BUY)), -10% (minor security concerns), +5% (proven resilience)
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,459 - start_bot - INFO - 💾 [PERSISTENCE] Attempting to save chart patterns for Straw hat...
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,459 - start_bot - INFO - Reasoning: AI confidence 70.0% and conviction 57.4% meet thresholds, but winner-biased pattern gate not met: Moderate win rate (56% < 60% required for BUY). Coll...
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,459 - start_bot - INFO - 📊 AI learning fields added: conviction=9, lifecycle=None

@@ -1,0 +1,97 @@
+
+2025-12-26 18:17:13.71
+30ef5594
+User
+2025-12-26 17:17:13,711 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Straw hat - Confidence 70.0% meets 20% minimum for DATA_COLLECTION
+2025-12-26 18:17:13.75
+30ef5594
+User
+2025-12-26 17:17:13,754 - unified_sender - INFO - >>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token=EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump decision=LEARNING_SIGNAL
+2025-12-26 18:17:13.79
+30ef5594
+User
+📚 LEARNING SIGNAL - DATA COLLECTION 📚
+2025-12-26 18:17:13.79
+30ef5594
+User
+2025-12-26 17:17:13,795 - telegram_interceptor - INFO -
+2025-12-26 18:17:13.79
+30ef5594
+User
+2025-12-26 17:17:13,795 - telegram_interceptor - INFO -
+2025-12-26 18:17:13.79
+30ef5594
+User
+2025-12-26 17:17:13,795 - telegram_interceptor - INFO - 📍 Channel: -1002949350483
+2025-12-26 18:17:13.79
+30ef5594
+User
+🧠 AI Analysis: AI confidence 70.0% and conviction 57.4% meet thresholds, but winner-biased p...
+2025-12-26 18:17:13.79
+30ef5594
+User
+================================================================================
+2025-12-26 18:17:13.79
+30ef5594
+User
+💧 Liquidity: $26K
+2025-12-26 18:17:13.79
+30ef5594
+User
+📈 5min Vol: $6K
+2025-12-26 18:17:13.79
+30ef5594
+User
+2025-12-26 17:17:13,795 - telegram_interceptor - INFO - 🚨 TELEGRAM SEND INTERCEPTED at 2025-12-26 17:17:13.795307
+2025-12-26 18:17:13.79
+30ef5594
+User
+2025-12-26 17:17:13,795 - telegram_interceptor - INFO - 📝 Message (first 300 chars):
+2025-12-26 18:17:13.79
+30ef5594
+User
+telegram_success = await signal_bus.send_buy_signal(
+2025-12-26 18:17:13.79
+30ef5594
+User
+2025-12-26 17:17:13,796 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 1985, in send_buy_signal
+2025-12-26 18:17:13.79
+30ef5594
+User
+2025-12-26 17:17:13,797 - telegram_interceptor - INFO - ================================================================================
+2025-12-26 18:17:13.79
+30ef5594
+User
+success = await self._send_telegram_message(message, conviction=conviction_score)
+2025-12-26 18:17:14.24
+30ef5594
+User
+2025-12-26 17:17:14,239 - unified_sender - INFO - ✅ [UnifiedSender] Message sent successfully via Telegram API
+2025-12-26 18:17:14.51
+30ef5594
+User
+2025-12-26 17:17:14,514 - bulletproof_dedup - INFO - ✅ CONTENT TRACKING: Straw hat content hash marked as sent
+2025-12-26 18:17:16.93
+30ef5594
+User
+2025-12-26 17:17:16,936 - token_monitoring_manager - INFO - 🆔 Started monitoring session 9a624172... for Strawhat
+2025-12-26 18:17:16.93
+30ef5594
+User
+2025-12-26 17:17:16,937 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for Strawhat: [2.7, 4.5, 7.2]
+2025-12-26 18:17:16.93
+30ef5594
+User
+2025-12-26 17:17:16,937 - exit_strategy_ai - INFO - 🎯 AI-adjusted TP levels: [2.7, 4.5, 7.2] (opportunity: 0.40, timing: 0.30)
+2025-12-26 18:17:16.94
+30ef5594
+User
+2025-12-26 17:17:16,942 - token_monitoring_manager - INFO - 🔍 Started monitoring Strawhat (EC1g71oV...)
+2025-12-26 18:17:17.33
+30ef5594
+User
+2025-12-26 17:17:17,331 - chart_pattern_saver - INFO - Entry: $0.00007416 | MC: $81,795 | Signal: LEARNING
+2025-12-26 18:17:17.33
+30ef5594
+User
+2025-12-26 17:17:17,331 - token_monitoring_manager - INFO - 🎯 Started monitoring Strawhat with 3 TP levels

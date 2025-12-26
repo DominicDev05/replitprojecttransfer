@@ -1,0 +1,93 @@
+
+2025-12-26 18:19:39.01
+30ef5594
+User
+"url": "https://x.com/i/communities/2004569369074958825",
+2025-12-26 18:19:39.01
+30ef5594
+User
+]
+2025-12-26 18:19:39.01
+30ef5594
+User
+2025-12-26 17:19:39,013 - chart_analyzer - INFO - 🔍 Starting chart analysis for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump
+2025-12-26 18:19:39.01
+30ef5594
+User
+2025-12-26 17:19:39,012 - token_monitoring_manager - INFO - 💰 Strawhat: -19.8% ROI ($0.00006559) | MC: $65,591
+2025-12-26 18:19:39.48
+30ef5594
+User
+2025-12-26 17:19:39,484 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=3
+2025-12-26 18:19:39.48
+30ef5594
+User
+2025-12-26 17:19:39,484 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000006, peak_distance=3.8%, h1_change=-3.8%, velocity_h1=-3.77%/hr, entry_signal=NEUTRAL
+2025-12-26 18:19:39.48
+30ef5594
+User
+2025-12-26 17:19:39,483 - chart_analyzer - INFO - Retrieved price history for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump: 4 data points
+2025-12-26 18:19:39.48
+30ef5594
+User
+2025-12-26 17:19:39,485 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00006098 (weak), Resistance=$0.00006816 (moderate, historical)
+2025-12-26 18:19:39.48
+30ef5594
+User
+2025-12-26 17:19:39,485 - chart_analyzer - INFO - Distance to resistance: 3.9% (near_resistance)
+2025-12-26 18:19:39.48
+30ef5594
+User
+2025-12-26 17:19:39,485 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, birth stage, score=3
+2025-12-26 18:19:39.48
+30ef5594
+User
+2025-12-26 17:19:39,485 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=near_resistance
+2025-12-26 18:19:39.48
+30ef5594
+User
+2025-12-26 17:19:39,485 - chart_analyzer - INFO - Distance to support: 7.0% (near_support)
+2025-12-26 18:19:39.48
+30ef5594
+User
+2025-12-26 17:19:39,485 - chart_analyzer - INFO - 📈 Resistance levels ahead: $0.00006816, $0.00007327, $0.00007978
+2025-12-26 18:19:39.48
+30ef5594
+User
+2025-12-26 17:19:39,484 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=birth)
+2025-12-26 18:19:39.48
+30ef5594
+User
+2025-12-26 17:19:39,486 - chart_analyzer - INFO - 🔍 Starting chart analysis for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump
+2025-12-26 18:19:39.95
+30ef5594
+User
+2025-12-26 17:19:39,957 - chart_analyzer - INFO - Retrieved price history for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump: 4 data points
+2025-12-26 18:19:39.95
+30ef5594
+User
+2025-12-26 17:19:39,958 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=birth)
+2025-12-26 18:19:39.95
+30ef5594
+User
+2025-12-26 17:19:39,958 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00006098 (weak), Resistance=$0.00006816 (moderate, historical)
+2025-12-26 18:19:39.95
+30ef5594
+User
+2025-12-26 17:19:39,958 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000006, peak_distance=3.8%, h1_change=-3.8%, velocity_h1=-3.77%/hr, entry_signal=NEUTRAL
+2025-12-26 18:19:39.95
+30ef5594
+User
+2025-12-26 17:19:39,958 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=3
+2025-12-26 18:19:39.95
+30ef5594
+User
+2025-12-26 17:19:39,959 - chart_analyzer - INFO - Distance to resistance: 3.9% (near_resistance)
+2025-12-26 18:19:39.95
+30ef5594
+User
+2025-12-26 17:19:39,958 - chart_analyzer - INFO - Distance to support: 7.0% (near_support)
+2025-12-26 18:19:39.95
+30ef5594
+User
+2025-12-26 17:19:39,959 - chart_analyzer - INFO - 📈 Resistance levels ahead: $0.00006816, $0.00007327, $0.00007978

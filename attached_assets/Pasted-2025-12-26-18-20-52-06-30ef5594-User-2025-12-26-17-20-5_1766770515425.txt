@@ -1,0 +1,111 @@
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,067 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,067 - ai_exit_decision_engine - INFO - ✅ ABOVE SUPPORT: 29.3% dump from ATH, but price $0.00005779 still above support $0.00004936 (17.1% buffer) - HOLDING for support test
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,067 - ai_exit_decision_engine - INFO - 🧠 AI EXIT DECISION ANALYSIS
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,067 - ai_exit_decision_engine - INFO - ================================================================================
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,067 - ai_exit_decision_engine - INFO - ================================================================================
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,067 - ai_exit_decision_engine - INFO - Current ROI: -29.3%
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - Trend Strength: 0.50
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - ⚠️ No multi-timeframe data available
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - Bullish TFs: 0
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - 📊 MOMENTUM & TREND:
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - ATH ROI: 0.0%
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - ⏰ MULTI-TIMEFRAME ANALYSIS:
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - Time in Trade: 0.06h
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - Bearish TFs: 2
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - Reversal Confirmed: True
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - 🔄 MULTI-TIMEFRAME REVERSAL:
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - Confluence Strength: 0.99
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - Trend Direction: bullish
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - Drawdown from Peak: 29.3%
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - Dump from ATH: 29.3%
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,068 - ai_exit_decision_engine - INFO - Max ROI: 0.0%
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,069 - ai_exit_decision_engine - INFO - FULL : Score=1.000, Confidence=1.000
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,069 - ai_exit_decision_engine - INFO - ================================================================================
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,069 - ai_exit_decision_engine - INFO - ROI Velocity 15m: -499.6%/hr
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,069 - ai_exit_decision_engine - INFO - ROI Velocity 5m: -499.6%/hr
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,069 - ai_exit_decision_engine - INFO - HOLD : Score=0.650, Confidence=0.650
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,069 - ai_exit_decision_engine - INFO - Volume Profile: low
+2025-12-26 18:20:52.06
+30ef5594
+User

@@ -1,0 +1,88 @@
+2025-12-26 18:20:40.39
+30ef5594
+User
+"url": "https://x.com/i/communities/2004524176334614643",
+2025-12-26 18:20:40.40
+30ef5594
+User
+2025-12-26 17:20:40,400 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $27,683 for kinton the frog (missing data)
+2025-12-26 18:20:40.40
+30ef5594
+User
+2025-12-26 17:20:40,400 - dexscreener_data_verifier - INFO - ✅ Data corrected for kinton the frog using DexScreener
+2025-12-26 18:20:40.40
+30ef5594
+User
+2025-12-26 17:20:40,400 - start_bot - INFO - ✅ Data corrected by DexScreener for kinton the frog
+2025-12-26 18:20:40.40
+30ef5594
+User
+2025-12-26 17:20:40,400 - start_bot - INFO - 🔍 Real-time market validation for kinton the frog
+2025-12-26 18:20:40.87
+30ef5594
+User
+2025-12-26 17:20:40,873 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00004966 (moderate), Resistance=$0.00026930 (weak, historical)
+2025-12-26 18:20:49.72
+30ef5594
+User
+"url": "https://x.com/i/communities/2004569369074958825",
+2025-12-26 18:20:49.72
+30ef5594
+User
+"websites": [],
+2025-12-26 18:20:49.72
+30ef5594
+User
+2025-12-26 17:20:49,726 - chart_analyzer - INFO - 🔍 Starting chart analysis for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump
+2025-12-26 18:20:49.72
+30ef5594
+User
+2025-12-26 17:20:49,726 - token_monitoring_manager - INFO - 💰 Strawhat: -29.3% ROI ($0.00005779) | MC: $57,793
+2025-12-26 18:20:50.21
+30ef5594
+User
+2025-12-26 17:20:50,210 - chart_analyzer - INFO - Retrieved price history for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump: 4 data points
+2025-12-26 18:20:50.21
+30ef5594
+User
+2025-12-26 17:20:50,211 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2025-12-26 18:20:50.21
+30ef5594
+User
+2025-12-26 17:20:50,211 - chart_analyzer - INFO - 📈 Resistance levels ahead: $0.00008194, $0.00009080, $0.00010207
+2025-12-26 18:20:50.21
+30ef5594
+User
+2025-12-26 17:20:50,211 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00004936 (moderate), Resistance=$0.00008194 (weak, historical)
+2025-12-26 18:20:50.21
+30ef5594
+User
+2025-12-26 17:20:50,211 - chart_analyzer - INFO - Distance to support: 14.6% (far_from_support)
+2025-12-26 18:20:50.21
+30ef5594
+User
+2025-12-26 17:20:50,211 - chart_analyzer - INFO - 📊 Trend Score: 0 (direction=neutral, stage=birth)
+2025-12-26 18:20:50.21
+30ef5594
+User
+2025-12-26 17:20:50,211 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000011, peak_distance=29.5%, h1_change=-9.8%, velocity_h1=-9.76%/hr, entry_signal=NEUTRAL
+2025-12-26 18:20:50.21
+30ef5594
+User
+2025-12-26 17:20:50,211 - chart_analyzer - INFO - Distance to resistance: 41.8% (far_from_resistance)
+2025-12-26 18:20:50.21
+30ef5594
+User
+2025-12-26 17:20:50,211 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, birth stage, score=0
+2025-12-26 18:20:50.21
+30ef5594
+User
+2025-12-26 17:20:50,212 - chart_analyzer - INFO - 🔍 Starting chart analysis for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump
+2025-12-26 18:20:50.21
+30ef5594
+User
+2025-12-26 17:20:50,212 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-12-26 18:20:50.68
+30ef5594
+User
+2025-12-26 17:20:50,686 - chart_analyzer - INFO -

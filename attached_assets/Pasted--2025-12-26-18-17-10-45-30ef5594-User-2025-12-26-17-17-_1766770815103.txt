@@ -1,0 +1,93 @@
+
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,459 - start_bot - INFO - Category: PATTERN_LEARNING
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,459 - start_bot - INFO - 💾 [FIX] Stored super_ai_result_for_db in token_data for Straw hat
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,458 - start_bot - INFO - 🤖 SUPER AI DECISION: Straw hat → LEARNING (70.0%)
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,459 - start_bot - INFO - 📊 [FIX] Got scaled momentum_score from chart_analysis: 50.00171587512584
+2025-12-26 18:17:10.46
+30ef5594
+User
+2025-12-26 17:17:10,460 - unified_sender - INFO - 🔍 [DEBUG] super_ai_result received: True
+2025-12-26 18:17:10.46
+30ef5594
+User
+2025-12-26 17:17:10,460 - unified_sender - INFO - 🔍 [DEBUG] super_ai_result keys: ['signal_type', 'confidence', 'confidence_factors', 'ai_reasoning', 'category', 'pattern_match_count', 'profitable_match_count', 'exploratory_match_count', 'historical_win_rate', 'avg_similarity_score', 'similarity_category_matches', 'similarity_breakdown', 'conviction_score', 'conviction_confidence', 'conviction_breakdown', 'ai_engine_version', 'chart_pattern_analysis']
+2025-12-26 18:17:10.46
+30ef5594
+User
+2025-12-26 17:17:10,460 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2025-12-26 18:17:10.46
+30ef5594
+User
+2025-12-26 17:17:10,460 - unified_sender - INFO - 💾 [DATABASE WRITE DATA] Address: EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump, MC: $81,795, Monitoring: False
+2025-12-26 18:17:10.46
+30ef5594
+User
+2025-12-26 17:17:10,460 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: Straw hat, Type: LEARNING, Session: N/A...
+2025-12-26 18:17:10.46
+30ef5594
+User
+2025-12-26 17:17:10,460 - start_bot - INFO - 💾 [PERSISTENCE] Chart data available: True
+2025-12-26 18:17:10.46
+30ef5594
+User
+2025-12-26 17:17:10,461 - unified_sender - INFO - 🔍 [DEBUG] similarity_breakdown in result:
+2025-12-26 18:17:10.46
+30ef5594
+User
+2025-12-26 17:17:10,461 - unified_sender - INFO - 📊 [AI LEARNING] Saving similarity breakdown: ['market', 'technical', 'social', 'lifecycle', 'security', 'matched_category_counts', 'num_similar_tokens', 'detail_matrix', 'pattern_stats']
+2025-12-26 18:17:10.46
+30ef5594
+User
+2025-12-26 17:17:10,461 - unified_sender - INFO - 🔍 [DEBUG] similarity_category_matches value: 3 (type: int)
+2025-12-26 18:17:10.46
+30ef5594
+User
+2025-12-26 17:17:10,461 - unified_sender - INFO - 📊 [AI LEARNING] Saving conviction breakdown: ['factor_breakdown', 'weighted_confidence', 'ml_prediction', 'ml_adjustment', 'final_confidence', 'scoring_model', 'legacy_conviction']
+2025-12-26 18:17:10.46
+30ef5594
+User
+2025-12-26 17:17:10,461 - unified_sender - INFO - 📊 [ENTRY METRICS] Capturing for AI learning: liq=$25,747, social=85, tweets=12, users=6, vol=$295,690, age=1.1h
+2025-12-26 18:17:10.46
+30ef5594
+User
+2025-12-26 17:17:10,460 - unified_sender - INFO - 🔍 [DEBUG] pattern_match_count in result: 142
+2025-12-26 18:17:10.67
+30ef5594
+User
+2025-12-26 17:17:10,678 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result is:
+2025-12-26 18:17:10.67
+30ef5594
+User
+2025-12-26 17:17:10,679 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] super_ai_result value: True
+2025-12-26 18:17:10.67
+30ef5594
+User
+2025-12-26 17:17:10,678 - unified_sender - INFO - 💾 [DATABASE] Flushed - Record ID: 267
+2025-12-26 18:17:10.67
+30ef5594
+User
+2025-12-26 17:17:10,679 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Chart pattern keys: ['patterns', 'primary_signal', 'primary_pattern', 'confidence', 'pattern_count', 'data_status', 'data_points', 'rsi', 'rsi_signal', 'support_level', 'resistance_level', 'distance_from_support_pct', 'distance_from_resistance_pct', 'entry_position', 'support_strength', 'resistance_strength', 'peak_distance_pct', 'price_velocity_h1', 'price_velocity_h6', 'volatility', 'fibonacci_retracement', 'at_fibonacci_level', 'trend_sub', 'lifecycle_sub']
+2025-12-26 18:17:10.67
+30ef5594
+User
+2025-12-26 17:17:10,679 - unified_sender - INFO - 🔍 [CHART PATTERN DEBUG] Has chart_pattern_analysis key: True
+2025-12-26 18:17:10.85
+30ef5594
+User
+2025-12-26 17:17:10,851 - super_ai - INFO - 📊 Peak/Velocity: peak_dist=-18.4%, velocity_h1=18.41%
+2025-12-26 18:17:10.85
+30ef5594
+User
+2025-12-26 17:17:10,851 - unified_sender - INFO - 💾 [DATABASE] Chart patterns saved for signal ID 267

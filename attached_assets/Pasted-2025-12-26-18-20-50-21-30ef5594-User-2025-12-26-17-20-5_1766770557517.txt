@@ -1,0 +1,104 @@
+2025-12-26 18:20:50.21
+30ef5594
+User
+2025-12-26 17:20:50,212 - chart_analyzer - INFO - 🔍 Starting chart analysis for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump
+2025-12-26 18:20:50.21
+30ef5594
+User
+2025-12-26 17:20:50,212 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-12-26 18:20:50.68
+30ef5594
+User
+2025-12-26 17:20:50,686 - chart_analyzer - INFO - Retrieved price history for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump: 4 data points
+2025-12-26 18:20:50.68
+30ef5594
+User
+2025-12-26 17:20:50,686 - chart_analyzer - INFO - 📊 Trend Score: 0 (direction=neutral, stage=birth)
+2025-12-26 18:20:50.68
+30ef5594
+User
+2025-12-26 17:20:50,687 - chart_analyzer - INFO - Using cached price history for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump
+2025-12-26 18:20:50.68
+30ef5594
+User
+2025-12-26 17:20:50,687 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, birth stage, score=0
+2025-12-26 18:20:50.68
+30ef5594
+User
+2025-12-26 17:20:50,686 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000011, peak_distance=29.5%, h1_change=-9.8%, velocity_h1=-9.76%/hr, entry_signal=NEUTRAL
+2025-12-26 18:20:50.68
+30ef5594
+User
+2025-12-26 17:20:50,686 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2025-12-26 18:20:50.68
+30ef5594
+User
+2025-12-26 17:20:50,687 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-12-26 18:20:50.68
+30ef5594
+User
+2025-12-26 17:20:50,687 - chart_analyzer - INFO - Distance to support: 14.6% (far_from_support)
+2025-12-26 18:20:50.68
+30ef5594
+User
+2025-12-26 17:20:50,687 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00004936 (moderate), Resistance=$0.00008194 (weak, historical)
+2025-12-26 18:20:50.68
+30ef5594
+User
+2025-12-26 17:20:50,687 - chart_analyzer - INFO - Distance to resistance: 41.8% (far_from_resistance)
+2025-12-26 18:20:50.68
+30ef5594
+User
+2025-12-26 17:20:50,687 - chart_analyzer - INFO - 📈 Resistance levels ahead: $0.00008194, $0.00009080, $0.00010207
+2025-12-26 18:20:50.68
+30ef5594
+User
+2025-12-26 17:20:50,688 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for Strawhat
+2025-12-26 18:20:50.68
+30ef5594
+User
+2025-12-26 17:20:50,688 - token_monitoring_manager - INFO - 📊 S/R CONTEXT: Resistance=far_from_resistance (historical, score=1.2), Support=far_from_support
+2025-12-26 18:20:51.16
+30ef5594
+User
+2025-12-26 17:20:51,168 - ai_exit_decision_engine - INFO - 📊 EXIT Pattern Analysis: neutral (pattern: pullback, confidence: 0.50, urgency: 0.50)
+2025-12-26 18:20:51.16
+30ef5594
+User
+2025-12-26 17:20:51,168 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: HIGH (drawdown from peak: 29.3%)
+2025-12-26 18:20:51.16
+30ef5594
+User
+2025-12-26 17:20:51,169 - moonshot_detector - INFO - 📊 LOW CONCENTRATION: Top holder 0.0% (<10%)
+2025-12-26 18:20:51.16
+30ef5594
+User
+2025-12-26 17:20:51,169 - moonshot_detector - INFO - 🌙 MOONSHOT CONFIDENCE: 28.5% (NORMAL)
+2025-12-26 18:20:51.16
+30ef5594
+User
+2025-12-26 17:20:51,169 - moonshot_detector - INFO - ⚠️ NO BUYBACK: 5m volume 0.0% vs 1h avg 0.0%
+2025-12-26 18:20:51.17
+30ef5594
+User
+2025-12-26 17:20:51,170 - moonshot_detector - INFO - Momentum Persistence: 20.0%
+2025-12-26 18:20:51.17
+30ef5594
+User
+2025-12-26 17:20:51,169 - moonshot_detector - INFO - Volume Acceleration: 20.0%
+2025-12-26 18:20:51.17
+30ef5594
+User
+2025-12-26 17:20:51,170 - moonshot_detector - INFO - Holder Accumulation: 40.0%
+2025-12-26 18:20:51.46
+30ef5594
+User
+2025-12-26 17:20:51,469 - technical_context_service - INFO - 📊 CACHE MISS for EC1g71oV - reason: time_expired_70.6s
+2025-12-26 18:20:51.56
+30ef5594
+User
+2025-12-26 17:20:51,560 - technical_context_service - INFO - 📊 Technical scores for EC1g71oV: trend=0.35, structure=0.00, momentum=0.60 [FRESH]
+2025-12-26 18:20:51.56
+30ef5594
+User
+2025-12-26 17:20:51,561 - exit_score_composer - INFO - momentum: 0.600 (weight: 0.20)

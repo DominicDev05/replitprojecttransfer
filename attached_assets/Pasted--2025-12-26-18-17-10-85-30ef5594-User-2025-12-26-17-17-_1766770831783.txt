@@ -1,0 +1,93 @@
+
+2025-12-26 18:17:10.85
+30ef5594
+User
+2025-12-26 17:17:10,850 - super_ai - INFO - ✅ Saved entry pattern to database: none (neutral, signal_id=267)
+2025-12-26 18:17:10.85
+30ef5594
+User
+2025-12-26 17:17:10,851 - super_ai - INFO - 📊 REAL TECHNICALS: RSI=50.0, entry_position=at_support
+2025-12-26 18:17:10.85
+30ef5594
+User
+2025-12-26 17:17:10,851 - super_ai - INFO - 📊 S/R distances: support=0.0%, resistance=26.9%
+2025-12-26 18:17:12.86
+30ef5594
+User
+2025-12-26 17:17:12,867 - start_bot - INFO - ✅ Preparing signal: Straw hat - PATTERN_LEARNING (70.0% confidence)
+2025-12-26 18:17:12.86
+30ef5594
+User
+2025-12-26 17:17:12,867 - start_bot - INFO - ✅ Signal logged for performance tracking: Straw hat
+2025-12-26 18:17:12.87
+30ef5594
+User
+2025-12-26 17:17:12,870 - signal_ratio_manager - INFO - 📊 RATIO TRACKING: PATTERN_LEARNING signal sent
+2025-12-26 18:17:12.87
+30ef5594
+User
+2025-12-26 17:17:12,870 - signal_ratio_manager - INFO - Daily quotas: 0/20 bullish, 0/8 learning
+2025-12-26 18:17:12.87
+30ef5594
+User
+2025-12-26 17:17:12,870 - signal_ratio_manager - INFO - 🧹 Cleaned 6 expired signals from 24h window
+2025-12-26 18:17:12.87
+30ef5594
+User
+2025-12-26 17:17:12,870 - signal_ratio_manager - INFO - Current ratios: 0.0% bullish, 0.0% learning
+2025-12-26 18:17:12.87
+30ef5594
+User
+2025-12-26 17:17:12,873 - start_bot - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=Straw hat, signal_type=LEARNING
+2025-12-26 18:17:13.25
+30ef5594
+User
+2025-12-26 17:17:13,257 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Straw hat passed all deduplication layers
+2025-12-26 18:17:13.25
+30ef5594
+User
+2025-12-26 17:17:13,258 - unified_sender - INFO - Purpose: Learning & pattern database building
+2025-12-26 18:17:13.25
+30ef5594
+User
+2025-12-26 17:17:13,258 - unified_sender - INFO - 📚 [LEARNING BYPASS] Skipping consensus check for Straw hat - data collection signal
+2025-12-26 18:17:13.25
+30ef5594
+User
+2025-12-26 17:17:13,257 - unified_sender - INFO - >>> TELEGRAM SEND PATH: [send_buy_signal] signal_type=LEARNING, token=Straw hat
+2025-12-26 18:17:13.25
+30ef5594
+User
+2025-12-26 17:17:13,258 - unified_sender - INFO - Entry AI: 70.0% confidence
+2025-12-26 18:17:13.29
+30ef5594
+User
+2025-12-26 17:17:13,293 - position_manager - INFO - 🤝 Position Manager initialized - AI Consensus active
+2025-12-26 18:17:13.56
+30ef5594
+User
+2025-12-26 17:17:13,568 - position_manager - INFO - Moonshot: PENDING (0%)
+2025-12-26 18:17:13.56
+30ef5594
+User
+2025-12-26 17:17:13,568 - position_manager - INFO - ✅ Saved PositionContext for Straw hat
+2025-12-26 18:17:13.56
+30ef5594
+User
+2025-12-26 17:17:13,568 - unified_sender - INFO - 💾 [LEARNING] Saved position context for monitoring/learning
+2025-12-26 18:17:13.56
+30ef5594
+User
+2025-12-26 17:17:13,569 - unified_sender - INFO - ✅ [LEARNING_APPROVED] Straw hat: 70.0% confidence passes 20% threshold for data collection
+2025-12-26 18:17:13.56
+30ef5594
+User
+2025-12-26 17:17:13,569 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Straw hat (young, 1.1h): Volume ratio 3.61x, threshold 80.0x, all checks passed
+2025-12-26 18:17:13.71
+30ef5594
+User
+2025-12-26 17:17:13,711 - unified_sender - INFO - ✅ [SAFETY_GATE] Straw hat passed all safety checks (security verified, risk score acceptable)
+2025-12-26 18:17:13.71
+30ef5594
+User
+2025-12-26 17:17:13,710 - unified_sender - INFO - ✅ [SAFETY_GATE] Fresh liquidity verified: $25,673 for Straw hat

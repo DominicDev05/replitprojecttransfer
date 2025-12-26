@@ -1,0 +1,101 @@
+
+2025-12-26 18:19:39.95
+30ef5594
+User
+2025-12-26 17:19:39,959 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=near_resistance
+2025-12-26 18:19:39.95
+30ef5594
+User
+2025-12-26 17:19:39,959 - chart_analyzer - INFO - Using cached price history for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump
+2025-12-26 18:19:39.95
+30ef5594
+User
+2025-12-26 17:19:39,959 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, birth stage, score=3
+2025-12-26 18:19:39.96
+30ef5594
+User
+2025-12-26 17:19:39,960 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for Strawhat
+2025-12-26 18:19:39.96
+30ef5594
+User
+2025-12-26 17:19:39,960 - token_monitoring_manager - INFO - 📊 S/R CONTEXT: Resistance=near_resistance (historical, score=3.0), Support=near_support
+2025-12-26 18:19:40.44
+30ef5594
+User
+2025-12-26 17:19:40,444 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: HIGH (drawdown from peak: 19.8%)
+2025-12-26 18:19:40.44
+30ef5594
+User
+2025-12-26 17:19:40,444 - ai_exit_decision_engine - INFO - 📊 EXIT Pattern Analysis: neutral (pattern: minor_pullback, confidence: 0.40, urgency: 0.50)
+2025-12-26 18:19:40.44
+30ef5594
+User
+2025-12-26 17:19:40,445 - moonshot_detector - INFO - 📉 FADING VOLUME: 5m rate $0/min < 1h $0/min
+2025-12-26 18:19:40.44
+30ef5594
+User
+2025-12-26 17:19:40,445 - moonshot_detector - INFO - ⚠️ NO BUYBACK: 5m volume 0.0% vs 1h avg 0.0%
+2025-12-26 18:19:40.44
+30ef5594
+User
+2025-12-26 17:19:40,445 - moonshot_detector - INFO - 📊 LOW CONCENTRATION: Top holder 0.0% (<10%)
+2025-12-26 18:19:40.44
+30ef5594
+User
+2025-12-26 17:19:40,446 - moonshot_detector - INFO - Holder Accumulation: 40.0%
+2025-12-26 18:19:40.44
+30ef5594
+User
+2025-12-26 17:19:40,446 - moonshot_detector - INFO - Momentum Persistence: 20.0%
+2025-12-26 18:19:40.82
+30ef5594
+User
+2025-12-26 17:19:40,822 - exit_score_composer - INFO - structure: 0.000 (weight: 0.15)
+2025-12-26 18:19:40.82
+30ef5594
+User
+2025-12-26 17:19:40,822 - exit_score_composer - INFO - Final Score: 0.450 → Action: STRONG_HOLD
+2025-12-26 18:19:40.82
+30ef5594
+User
+2025-12-26 17:19:40,822 - exit_score_composer - INFO - 📊 EXIT SCORE BREAKDOWN:
+2025-12-26 18:19:40.82
+30ef5594
+User
+2025-12-26 17:19:40,822 - exit_score_composer - INFO - HOLD Boost: +applied
+2025-12-26 18:19:40.82
+30ef5594
+User
+2025-12-26 17:19:40,823 - exit_score_composer - INFO - Reasoning: Exit score 0.45 indicates strong bullish conditions
+2025-12-26 18:19:41.76
+30ef5594
+User
+2025-12-26 17:19:41,762 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for Strawhat - row added to ai_exit_decisions table
+2025-12-26 18:19:41.76
+30ef5594
+User
+2025-12-26 17:19:41,762 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for Strawhat
+2025-12-26 18:19:41.76
+30ef5594
+User
+2025-12-26 17:19:41,764 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Hold position: early in potential move. ROI: +-19.8%...
+2025-12-26 18:19:41.76
+30ef5594
+User
+2025-12-26 17:19:41,764 - token_monitoring_manager - INFO - 🧠 AI Decision for Strawhat: Hold position: early in potential move. ROI: +-19.8%
+2025-12-26 18:19:41.76
+30ef5594
+User
+2025-12-26 17:19:41,764 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] Straw hat → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 1.00
+2025-12-26 18:19:41.76
+30ef5594
+User
+2025-12-26 17:19:41,764 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: early in potential move. ROI: +-19.8%
+2025-12-26 18:20:12.36
+30ef5594
+User
+2025-12-26 17:20:12,366 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-12-26 18:20:12.36
+30ef5594
+User
+2025-12-26 17:20:12,366 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for EC1g71oV...

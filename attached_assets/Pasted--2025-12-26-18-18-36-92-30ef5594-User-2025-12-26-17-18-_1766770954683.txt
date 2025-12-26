@@ -1,0 +1,97 @@
+
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,924 - ai_exit_decision_engine - INFO - Liquidity Health: excellent
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,923 - ai_exit_decision_engine - INFO - ⏰ MULTI-TIMEFRAME ANALYSIS:
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,924 - ai_exit_decision_engine - INFO - 🎯 ACTION SCORES:
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,923 - ai_exit_decision_engine - INFO - Time in Trade: 0.02h
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,923 - ai_exit_decision_engine - INFO - Dump from ATH: 12.1%
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,923 - ai_exit_decision_engine - INFO - 🔄 MULTI-TIMEFRAME REVERSAL:
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,924 - ai_exit_decision_engine - INFO - Trend Direction: bullish
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,924 - ai_exit_decision_engine - INFO - Volume Profile: low
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,923 - ai_exit_decision_engine - INFO - Bearish TFs: 0
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,924 - ai_exit_decision_engine - INFO - Reversal Confirmed: False
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,923 - ai_exit_decision_engine - INFO - Bullish TFs: 2
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,924 - ai_exit_decision_engine - INFO - 🌐 MARKET CONDITIONS:
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,924 - ai_exit_decision_engine - INFO - ROI Velocity 5m: -573.4%/hr
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,924 - ai_exit_decision_engine - INFO - 📊 MOMENTUM & TREND:
+2025-12-26 18:18:36.92
+30ef5594
+User
+2025-12-26 17:18:36,924 - ai_exit_decision_engine - INFO - ROI Velocity 15m: -573.4%/hr
+2025-12-26 18:18:37.16
+30ef5594
+User
+2025-12-26 17:18:37,160 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.20 (ROI=-12.1%, time=0m, TPs=0)
+2025-12-26 18:18:37.16
+30ef5594
+User
+2025-12-26 17:18:37,160 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET (Enhancement #2 - Nov 20, 2025) - HOLDING
+2025-12-26 18:18:37.16
+30ef5594
+User
+2025-12-26 17:18:37,161 - ai_exit_decision_engine - INFO - ❌ Gap: -0.420 (need: 0.200)
+2025-12-26 18:18:37.16
+30ef5594
+User
+2025-12-26 17:18:37,161 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 1.000
+2025-12-26 18:18:37.16
+30ef5594
+User
+2025-12-26 17:18:37,161 - ai_exit_decision_engine - INFO - 📍 Threshold Reasoning: Moderate loss (-12.1%) → much easier exit to stop bleeding = 0.20 gap required
+2025-12-26 18:18:37.16
+30ef5594
+User
+2025-12-26 17:18:37,161 - ai_exit_decision_engine - INFO - 🎲 ROI=-12.1%, Time=0m, TPs=0
+2025-12-26 18:18:37.16
+30ef5594
+User
+2025-12-26 17:18:37,161 - ai_exit_decision_engine - INFO - 📍 Hold Reasoning: Hold position: early in potential move. ROI: +-12.1%
+2025-12-26 18:18:37.16
+30ef5594
+User
+2025-12-26 17:18:37,161 - ai_exit_decision_engine - INFO - 📊 Dynamic Threshold: 0.200 (vs 0.40 fixed)
+2025-12-26 18:18:37.16
+30ef5594
+User
+2025-12-26 17:18:37,160 - ai_exit_decision_engine - INFO - 📉 Best Exit Score: 0.580

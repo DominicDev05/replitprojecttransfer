@@ -1,0 +1,93 @@
+
+2025-12-26 18:16:53.06
+30ef5594
+User
+2025-12-26 17:16:53,063 - entry_gates - INFO - 🚪 Evaluating entry gates for Straw hat...
+2025-12-26 18:16:53.06
+30ef5594
+User
+2025-12-26 17:16:53,063 - entry_gates - INFO - ✅ Volume Gate: $5,543 (≥$5,000)
+2025-12-26 18:16:53.06
+30ef5594
+User
+2025-12-26 17:16:53,063 - entry_gates - INFO - 🚪 Entry Gates initialized with smart entry filtering
+2025-12-26 18:16:53.06
+30ef5594
+User
+2025-12-26 17:16:53,063 - entry_gates - INFO - ✅ All entry gates PASSED for Straw hat
+2025-12-26 18:16:53.06
+30ef5594
+User
+2025-12-26 17:16:53,063 - start_bot - INFO - ✅ Entry gates PASSED for Straw hat - proceeding to AI analysis
+2025-12-26 18:16:53.06
+30ef5594
+User
+2025-12-26 17:16:53,064 - super_ai - INFO - ✅ [SOCIAL BONUS APPLIED] +15% confidence from social score 85
+2025-12-26 18:16:53.06
+30ef5594
+User
+2025-12-26 17:16:53,064 - super_ai - INFO - 📊 [SUPER AI INPUT] Volume24h=$295,690, Tweets=12, Users=6
+2025-12-26 18:16:53.06
+30ef5594
+User
+2025-12-26 17:16:53,064 - super_ai - INFO - 📊 [SOCIAL AS BONUS] Available=True, Boost=+15%
+2025-12-26 18:16:53.11
+30ef5594
+User
+2025-12-26 17:16:53,117 - similarity_scorer - INFO - 🔍 [WINNER-BIASED] Starting analysis for Straw hat
+2025-12-26 18:16:53.11
+30ef5594
+User
+2025-12-26 17:16:53,117 - similarity_scorer - INFO - Historical pool: 78 profitable + 188 exploratory = 266 total
+2025-12-26 18:16:53.12
+30ef5594
+User
+2025-12-26 17:16:53,128 - similarity_scorer - INFO - Profitable matches: 42
+2025-12-26 18:16:53.12
+30ef5594
+User
+2025-12-26 17:16:53,128 - similarity_scorer - INFO - 📊 [WINNER-BIASED] Match results:
+2025-12-26 18:16:53.12
+30ef5594
+User
+2025-12-26 17:16:53,128 - similarity_scorer - INFO - Exploratory matches: 100
+2025-12-26 18:16:53.13
+30ef5594
+User
+2025-12-26 17:16:53,132 - similarity_scorer - INFO - Reason: Moderate win rate (56% < 60% required for BUY)
+2025-12-26 18:16:53.13
+30ef5594
+User
+2025-12-26 17:16:53,132 - similarity_scorer - INFO - 📊 [BREAKDOWN] Avg per category: M=14.3 T=19.0 S=7.7 L=3.7 Sec=12.5
+2025-12-26 18:16:53.13
+30ef5594
+User
+2025-12-26 17:16:53,132 - similarity_scorer - INFO - 📊 [DETAIL_MATRIX] Sub-factors captured: 25 indicators across 5 categories
+2025-12-26 18:16:53.13
+30ef5594
+User
+2025-12-26 17:16:53,132 - similarity_scorer - INFO - Top similar matches:
+2025-12-26 18:16:53.13
+30ef5594
+User
+2025-12-26 17:16:53,132 - similarity_scorer - INFO - 📊 [PATTERN_STATS] Candlestick patterns: 7, Chart formations: 6
+2025-12-26 18:16:53.13
+30ef5594
+User
+2025-12-26 17:16:53,133 - similarity_scorer - INFO - #2: FaZe Holdings Inc | Score: 58 | ROI: +11.4% ✅
+2025-12-26 18:16:53.13
+30ef5594
+User
+2025-12-26 17:16:53,134 - super_ai - INFO - Reason: Moderate win rate (56% < 60% required for BUY)
+2025-12-26 18:16:53.13
+30ef5594
+User
+2025-12-26 17:16:53,133 - super_ai - INFO - Average similarity score: 3.0/100
+2025-12-26 18:16:53.13
+30ef5594
+User
+2025-12-26 17:16:53,133 - super_ai - INFO - 📊 TIGHT PATTERN MATCH: 142/266 truly similar tokens
+2025-12-26 18:17:10.45
+30ef5594
+User
+2025-12-26 17:17:10,453 - ml_risk_manager - INFO - ML models loaded successfully

@@ -1,0 +1,128 @@
+2025-12-26 18:19:08.40
+30ef5594
+User
+2025-12-26 17:19:08,401 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00006097 (weak), Resistance=$0.00007326 (weak, fib_extension)
+2025-12-26 18:19:08.40
+30ef5594
+User
+2025-12-26 17:19:08,401 - chart_analyzer - INFO - Distance to support: 15.4% (far_from_support)
+2025-12-26 18:19:08.40
+30ef5594
+User
+2025-12-26 17:19:08,401 - chart_analyzer - INFO - 📏 Fib extension resistance: 0.00007326 (weak)
+2025-12-26 18:19:08.40
+30ef5594
+User
+2025-12-26 17:19:08,402 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=at_resistance
+2025-12-26 18:19:08.40
+30ef5594
+User
+2025-12-26 17:19:08,401 - chart_analyzer - INFO - Distance to resistance: 1.7% (at_resistance)
+2025-12-26 18:19:08.40
+30ef5594
+User
+2025-12-26 17:19:08,402 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, birth stage, score=3
+2025-12-26 18:19:08.40
+30ef5594
+User
+2025-12-26 17:19:08,402 - chart_analyzer - INFO - 📈 Resistance levels ahead: $0.00007326, $0.00007976, $0.00008694
+2025-12-26 18:19:39.01
+30ef5594
+User
+2025-12-26 17:19:39,011 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for EC1g71oV...
+2025-12-26 18:19:39.01
+30ef5594
+User
+2025-12-26 17:19:39,011 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-12-26 18:19:39.01
+30ef5594
+User
+"quote": 99.3425
+2025-12-26 18:19:39.01
+30ef5594
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump?timestamp=1766769600000",
+2025-12-26 18:19:39.01
+30ef5594
+User
+}
+2025-12-26 18:19:39.01
+30ef5594
+User
+{
+2025-12-26 18:19:39.01
+30ef5594
+User
+2025-12-26 17:19:39,012 - dexscreener_data_verifier - INFO - Labels: []
+2025-12-26 18:19:39.01
+30ef5594
+User
+2025-12-26 17:19:39,012 - dexscreener_data_verifier - INFO - Info: {
+2025-12-26 18:19:39.01
+30ef5594
+User
+"base": 184748291,
+2025-12-26 18:19:39.01
+30ef5594
+User
+"socials": [
+2025-12-26 18:19:39.01
+30ef5594
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/13ba53106389014f9551dc2068a70adb1409c85e2a825ce92e0db0c3ad3f2449?width=800&height=800&quality=90",
+2025-12-26 18:19:39.01
+30ef5594
+User
+"header": "https://cdn.dexscreener.com/cms/images/01414596a0640b5ef41f64a90f4d3d081be230ba5343a9196d82491089bc7fa4?width=1500&height=500&quality=90",
+2025-12-26 18:19:39.01
+30ef5594
+User
+2025-12-26 17:19:39,012 - dexscreener_data_verifier - INFO - Boosts: {}
+2025-12-26 18:19:39.01
+30ef5594
+User
+2025-12-26 17:19:39,012 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Straw hat: MC=$65,591, Liquidity=$24,220 (Ratio: 2.7x)
+2025-12-26 18:19:39.01
+30ef5594
+User
+}
+2025-12-26 18:19:39.01
+30ef5594
+User
+}
+2025-12-26 18:19:39.01
+30ef5594
+User
+"websites": [],
+2025-12-26 18:19:39.01
+30ef5594
+User
+"type": "twitter"
+2025-12-26 18:19:39.01
+30ef5594
+User
+2025-12-26 17:19:39,011 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-12-26 18:19:39.01
+30ef5594
+User
+"usd": 24219.67,
+2025-12-26 18:19:39.01
+30ef5594
+User
+"url": "https://x.com/i/communities/2004569369074958825",
+2025-12-26 18:19:39.01
+30ef5594
+User
+]
+2025-12-26 18:19:39.01
+30ef5594
+User
+2025-12-26 17:19:39,013 - chart_analyzer - INFO - 🔍 Starting chart analysis for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump
+2025-12-26 18:19:39.01
+30ef5594
+User
+2025-12-26 17:19:39,012 - token_monitoring_manager - INFO - 💰 Strawhat: -19.8% ROI ($0.00006559) | MC: $65,591
+2025-12-26 18:19:39.48
+30ef5594
+User
+2025-12-26 17:19:39,484 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=3

@@ -1,0 +1,97 @@
+
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,053 - exit_score_composer - INFO - Confidence: 0.40
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,053 - exit_score_composer - INFO - structure: 0.000 (weight: 0.15)
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,052 - exit_score_composer - INFO - trend: 0.350 (weight: 0.15)
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,053 - exit_score_composer - INFO - HOLD Boost: +applied
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,053 - exit_score_composer - INFO - volatility: 0.000 (weight: 0.25)
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,053 - exit_score_composer - INFO - momentum: 0.600 (weight: 0.20)
+2025-12-26 18:17:57.08
+30ef5594
+User
+}
+2025-12-26 18:17:57.08
+30ef5594
+User
+}
+2025-12-26 18:17:57.08
+30ef5594
+User
+"quote": 107.7949
+2025-12-26 18:17:57.08
+30ef5594
+User
+}
+2025-12-26 18:17:57.08
+30ef5594
+User
+2025-12-26 17:17:57,088 - dexscreener_data_verifier - INFO - Info: {
+2025-12-26 18:17:57.08
+30ef5594
+User
+"socials": [
+2025-12-26 18:17:57.08
+30ef5594
+User
+2025-12-26 17:17:57,088 - dexscreener_data_verifier - INFO - Boosts: {}
+2025-12-26 18:17:57.08
+30ef5594
+User
+"usd": 26148.3,
+2025-12-26 18:17:57.08
+30ef5594
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump?timestamp=1766769600000",
+2025-12-26 18:17:57.08
+30ef5594
+User
+"type": "twitter"
+2025-12-26 18:17:57.08
+30ef5594
+User
+2025-12-26 17:17:57,088 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-12-26 18:17:57.08
+30ef5594
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/13ba53106389014f9551dc2068a70adb1409c85e2a825ce92e0db0c3ad3f2449?width=800&height=800&quality=90",
+2025-12-26 18:17:57.08
+30ef5594
+User
+"websites": [],
+2025-12-26 18:17:57.08
+30ef5594
+User
+"url": "https://x.com/i/communities/2004569369074958825",
+2025-12-26 18:17:57.08
+30ef5594
+User
+2025-12-26 17:17:57,088 - dexscreener_data_verifier - INFO - Labels: []
+2025-12-26 18:17:57.08
+30ef5594
+User
+"base": 170229164,
+2025-12-26 18:17:57.08
+30ef5594
+User
+{
+2025-12-26 18:17:57.08
+30ef5594
+User
+2025-12-26 17:17:57,087 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for EC1g71oV...

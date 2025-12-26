@@ -1,0 +1,103 @@
+2025-12-26 18:20:51.16
+30ef5594
+User
+2025-12-26 17:20:51,169 - moonshot_detector - INFO - ⚠️ NO BUYBACK: 5m volume 0.0% vs 1h avg 0.0%
+2025-12-26 18:20:51.17
+30ef5594
+User
+2025-12-26 17:20:51,170 - moonshot_detector - INFO - Momentum Persistence: 20.0%
+2025-12-26 18:20:51.17
+30ef5594
+User
+2025-12-26 17:20:51,169 - moonshot_detector - INFO - Volume Acceleration: 20.0%
+2025-12-26 18:20:51.17
+30ef5594
+User
+2025-12-26 17:20:51,170 - moonshot_detector - INFO - Holder Accumulation: 40.0%
+2025-12-26 18:20:51.46
+30ef5594
+User
+2025-12-26 17:20:51,469 - technical_context_service - INFO - 📊 CACHE MISS for EC1g71oV - reason: time_expired_70.6s
+2025-12-26 18:20:51.56
+30ef5594
+User
+2025-12-26 17:20:51,560 - technical_context_service - INFO - 📊 Technical scores for EC1g71oV: trend=0.35, structure=0.00, momentum=0.60 [FRESH]
+2025-12-26 18:20:51.56
+30ef5594
+User
+2025-12-26 17:20:51,561 - exit_score_composer - INFO - momentum: 0.600 (weight: 0.20)
+2025-12-26 18:20:51.56
+30ef5594
+User
+2025-12-26 17:20:51,562 - exit_score_composer - INFO - Reasoning: Exit score 0.37 indicates strong bullish conditions
+2025-12-26 18:20:51.94
+30ef5594
+User
+2025-12-26 17:20:51,940 - ai_exit_decision_engine - ERROR - 🚨 DANGER INDEX: 0.70 (CRITICAL) - FORCE EXIT: PRICE CRASHING
+2025-12-26 18:20:51.94
+30ef5594
+User
+2025-12-26 17:20:51,939 - ai_exit_decision_engine - INFO - 🧠 Found 58 similar hold patterns, success rate: 100.0%
+2025-12-26 18:20:51.94
+30ef5594
+User
+2025-12-26 17:20:51,940 - ai_exit_decision_engine - ERROR - 🚨 FORCE EXIT: Price crashing (velocity=-500%/hr) - overriding danger score!
+2025-12-26 18:20:51.94
+30ef5594
+User
+2025-12-26 17:20:51,940 - ai_exit_decision_engine - WARNING - ⚡ PROSPECTIVE DANGER: 0.20 - 29% drawdown with -29% ROI
+2025-12-26 18:20:51.94
+30ef5594
+User
+2025-12-26 17:20:51,940 - ai_exit_decision_engine - INFO - 📊 Components: velocity=0.90, support=0.20 (broken=False), reversal=0.80
+2025-12-26 18:20:51.94
+30ef5594
+User
+2025-12-26 17:20:51,941 - ai_exit_decision_engine - INFO - ⚠️ DANGER INDEX (FULL): Exit allowed - danger=0.70 (CRITICAL)
+2025-12-26 18:20:51.94
+30ef5594
+User
+2025-12-26 17:20:51,940 - ai_exit_decision_engine - INFO - 📊 Components: liquidity=0.00, volume=0.60, social=0.00, risk=0.40
+2025-12-26 18:20:51.94
+30ef5594
+User
+2025-12-26 17:20:51,941 - ai_exit_decision_engine - INFO - 📊 Support/Resistance: support=$0.00004936 (moderate), proximity=far_from_support
+2025-12-26 18:20:51.94
+30ef5594
+User
+2025-12-26 17:20:51,940 - ai_exit_decision_engine - INFO - ⚡ Prospective: 0.20 signals=1
+2025-12-26 18:20:51.94
+30ef5594
+User
+2025-12-26 17:20:51,941 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.20, Exhaustion: 0.80
+2025-12-26 18:20:51.94
+30ef5594
+User
+2025-12-26 17:20:51,941 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-12-26 18:20:51.94
+30ef5594
+User
+2025-12-26 17:20:51,941 - ai_exit_decision_engine - INFO - 📐 Diagonal: 0.00 pressure=0.00 breakout=none
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,067 - ai_exit_decision_engine - ERROR - 🚨 CATASTROPHIC VELOCITY: -499.6%/hr - probable liquidity crisis!
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,067 - ai_exit_decision_engine - INFO - 📈 PERFORMANCE:
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,067 - ai_exit_decision_engine - INFO - ✅ ABOVE SUPPORT: 29.3% dump from ATH, but price $0.00005779 still above support $0.00004936 (17.1% buffer) - HOLDING for support test
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,067 - ai_exit_decision_engine - INFO - 🧠 AI EXIT DECISION ANALYSIS
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,067 - ai_exit_decision_engine - INFO - ================================================================================
+2025-12-26 18:20:52.06
+30ef5594
+User

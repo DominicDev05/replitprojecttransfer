@@ -1,0 +1,77 @@
+
+2025-12-26 18:16:49.93
+30ef5594
+User
+2025-12-26 17:16:49,939 - chart_analyzer - INFO - Distance to support: 22.4% (far_from_support)
+2025-12-26 18:16:49.93
+30ef5594
+User
+2025-12-26 17:16:49,939 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00005756 (weak), Resistance=$0.00007591 (weak, fib_extension)
+2025-12-26 18:16:49.93
+30ef5594
+User
+2025-12-26 17:16:49,939 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=at_resistance
+2025-12-26 18:16:49.93
+30ef5594
+User
+2025-12-26 17:16:49,939 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-26 18:16:49.93
+30ef5594
+User
+2025-12-26 17:16:49,939 - chart_analyzer - INFO - Distance to resistance: 2.4% (at_resistance)
+2025-12-26 18:16:49.93
+30ef5594
+User
+2025-12-26 17:16:49,939 - chart_analyzer - INFO - 📈 Resistance levels ahead: $0.00007591, $0.00008411
+2025-12-26 18:16:49.93
+30ef5594
+User
+2025-12-26 17:16:49,939 - start_bot - INFO - ✅ Chart analysis complete: bullish trend, unknown pattern
+2025-12-26 18:16:49.94
+30ef5594
+User
+2025-12-26 17:16:49,940 - social_verification - INFO - 🐦 Analyzing social activity for Straw hat (Strawhat)
+2025-12-26 18:16:49.94
+30ef5594
+User
+2025-12-26 17:16:49,940 - social_verification - INFO - 💰 Market Cap: $81,795.31 → 🚀 Fresh Launch (≤$150K, <6h) → Score needed: 15
+2025-12-26 18:16:49.94
+30ef5594
+User
+2025-12-26 17:16:49,939 - start_bot - INFO - 🐦 Running social assessment for Straw hat
+2025-12-26 18:16:49.94
+30ef5594
+User
+2025-12-26 17:16:49,940 - social_verification - INFO - 🔍 TweetScout search strategies for Straw hat: ['Straw hat', 'Strawhat', '$Strawhat']
+2025-12-26 18:16:49.94
+30ef5594
+User
+2025-12-26 17:16:49,941 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='Straw hat'
+2025-12-26 18:16:50.23
+30ef5594
+User
+2025-12-26 17:16:50,236 - social_verification - WARNING - TweetScout API error 401 for 'Straw hat' on https://api.tweetscout.io/v2/search-tweets: {'message': 'ApiKey required'}
+2025-12-26 18:16:50.23
+30ef5594
+User
+2025-12-26 17:16:50,236 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='Straw hat'
+2025-12-26 18:16:50.41
+30ef5594
+User
+2025-12-26 17:16:50,418 - social_verification - WARNING - TweetScout API error 401 for 'Straw hat' on https://api.tweetscout.io/v2/tweets/search: {'message': 'ApiKey required'}
+2025-12-26 18:16:50.41
+30ef5594
+User
+2025-12-26 17:16:50,419 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='Straw hat'
+2025-12-26 18:16:50.59
+30ef5594
+User
+2025-12-26 17:16:50,598 - social_verification - WARNING - TweetScout API error 401 for 'Straw hat' on https://api.tweetscout.io/v2/twitter/search: {'message': 'ApiKey required'}
+2025-12-26 18:16:50.59
+30ef5594
+User
+2025-12-26 17:16:50,598 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='Straw hat'
+2025-12-26 18:16:50.76
+30ef5594
+User
+2025-12-26 17:16:50,763 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='Strawhat'

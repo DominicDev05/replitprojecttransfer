@@ -1,0 +1,87 @@
+2025-12-26 18:20:34.03
+30ef5594
+User
+2025-12-26 17:20:34,033 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating silver coin - retry system candidate
+2025-12-26 18:20:34.03
+30ef5594
+User
+2025-12-26 17:20:34,036 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: silver coin passed all deduplication layers
+2025-12-26 18:20:34.07
+30ef5594
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/a3c7a0aa2b4e47ef0b9d9c7bd3de470a2038af8a3f273aa46b815b78e6a78fd9?width=800&height=800&quality=90",
+2025-12-26 18:20:34.07
+30ef5594
+User
+2025-12-26 17:20:34,072 - dexscreener_data_verifier - INFO - Info: {
+2025-12-26 18:20:34.07
+30ef5594
+User
+}
+2025-12-26 18:20:34.07
+30ef5594
+User
+2025-12-26 17:20:34,072 - dexscreener_data_verifier - INFO - Labels: []
+2025-12-26 18:20:34.07
+30ef5594
+User
+}
+2025-12-26 18:20:34.07
+30ef5594
+User
+2025-12-26 17:20:34,072 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info', 'boosts']
+2025-12-26 18:20:34.07
+30ef5594
+User
+"header": "https://cdn.dexscreener.com/cms/images/82dbeac807839229feba3597c78f5d44ba67630c9e11e0a2f9e2a0ba6a9a73f4?width=1500&height=500&quality=90",
+2025-12-26 18:20:34.07
+30ef5594
+User
+2025-12-26 17:20:34,073 - start_bot - INFO - ✅ Data corrected by DexScreener for silver coin
+2025-12-26 18:20:34.11
+30ef5594
+User
+2025-12-26 17:20:34,113 - start_bot - INFO - ✅ VOLUME STAGE PASSED: silver coin - Vol/MC: 12.6x, Liq/MC: 27.3%
+2025-12-26 18:20:34.11
+30ef5594
+User
+2025-12-26 17:20:34,113 - start_bot - INFO - ✅ Market validation PASSED: $144,587
+2025-12-26 18:20:34.11
+30ef5594
+User
+2025-12-26 17:20:34,113 - market_validator - INFO - ✅ Market validation PASSED for DVguBpgnixDwVcM654YiaLCMNiY2cdUYJXJK3u9Gpump
+2025-12-26 18:20:37.25
+30ef5594
+User
+2025-12-26 17:20:37,258 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 20 holder funding sources (max 20)...
+2025-12-26 18:20:38.62
+30ef5594
+User
+2025-12-26 17:20:38,628 - pumpfun_security_gate - INFO - ✅ Cluster Detection: DVguBpgn PASSED (no dangerous clusters found)
+2025-12-26 18:20:38.62
+30ef5594
+User
+2025-12-26 17:20:38,628 - pumpfun_security_gate - INFO - 💧 LP EXCLUDED (heuristic): DVguBpgn - Skipped top 2 holders (41.5%) as likely LP/bonding curve
+2025-12-26 18:20:38.62
+30ef5594
+User
+2025-12-26 17:20:38,628 - pumpfun_security_gate - INFO - ✅ Cluster check passed: DVguBpgn (DEX=pumpswap)
+2025-12-26 18:20:38.62
+30ef5594
+User
+2025-12-26 17:20:38,628 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): DVguBpgn - Top1=9.3%, Top5=29.5%, Top10=44.0%
+2025-12-26 18:20:38.62
+30ef5594
+User
+2025-12-26 17:20:38,629 - pumpfun_security_gate - INFO - ✅ Passed checks: origin, on_chain, holders
+2025-12-26 18:20:38.62
+30ef5594
+User
+2025-12-26 17:20:38,629 - pumpfun_security_gate - INFO - 📊 Unknown APIs: goplus (non-blocking since critical checks passed)
+2025-12-26 18:20:38.62
+30ef5594
+User
+2025-12-26 17:20:38,628 - pumpfun_security_gate - INFO - ✅ CONCENTRATION PASSED: DVguBpgn - Top1=9.3% (≤35%), Top3=21.4% (≤55%), Top5=29.5% (≤65%)
+2025-12-26 18:20:38.62
+30ef5594
+User

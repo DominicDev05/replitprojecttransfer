@@ -1,0 +1,97 @@
+🎲 Randomness Applied: 0.91x
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,187 - social_verification - INFO - Tweets ≥1: 12 ✅
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,187 - social_verification - INFO - Age: 1.1h → -10 points
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,187 - social_verification - INFO - 🎯 FINAL SCORE: 42/100 (Range: 15-95)
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,186 - social_verification - INFO - 📊 No TweetScout data for Straw hat - SOCIAL AS BONUS: proceeding with neutral score
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,187 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for Straw hat (TweetScout: 42 ≥ Required: 15, Need: 1/3)
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,187 - social_verification - INFO - Name Quality: → 2 points
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,188 - social_verification - INFO - Verified Boost: 0
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,188 - social_verification - INFO - Required Score: 15/100 (🚀 Fresh Launch (≤$150K, <6h))
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,188 - social_verification - INFO - TweetScout Score: 42/100
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,188 - social_verification - INFO - 🔍 QUALITY-BASED VERIFICATION CRITERIA:
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,188 - social_verification - INFO - Tweets ≥3: 12 ✅
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,188 - social_verification - INFO - Metrics Passed: 3/3 (need 1/3)
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,188 - social_verification - INFO - Avg Engagement ≥120: 250.0 ✅
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,188 - social_verification - INFO - Social status: strong → Token proceeds to AI analysis
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,188 - social_verification - INFO - Users ≥2: 6 ✅
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,188 - start_bot - INFO - ✅ Social data AVAILABLE for Straw hat: strong (+15% boost)
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,188 - social_verification - INFO - Avg Engagement ≥30: 250.0 ✅
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,188 - social_verification - INFO - ✅ [SOCIAL_BONUS] Straw hat: Score=85/100, Boost=+15%, Tweets=12, Users=6
+2025-12-26 18:16:52.18
+30ef5594
+User
+2025-12-26 17:16:52,189 - start_bot - INFO - 🧠 Analyzing historical patterns for Straw hat
+2025-12-26 18:16:53.02
+30ef5594
+User
+2025-12-26 17:16:53,023 - historical_memory - INFO - ✅ Historical database initialized
+2025-12-26 18:16:53.02
+30ef5594
+User
+2025-12-26 17:16:53,023 - historical_memory - INFO - 🧠 Historical Memory System initialized
+2025-12-26 18:16:53.02
+30ef5594
+User
+2025-12-26 17:16:53,025 - historical_memory - INFO - 📊 Historical Analysis: 0.0% success, 52.2% confidence, 5 matches → avoid
+2025-12-26 18:16:53.02
+30ef5594
+User
+2025-12-26 17:16:53,025 - start_bot - INFO - 🔍 Historical analysis: 0.0% success rate, 52.2% confidence → avoid
+2025-12-26 18:16:53.02
+30ef5594
+User
+2025-12-26 17:16:53,025 - historical_memory - INFO - 🔍 Found 5 similar tokens (best match: 60.5%)

@@ -1,0 +1,97 @@
+
+2025-12-26 18:17:17.33
+30ef5594
+User
+2025-12-26 17:17:17,330 - chart_pattern_saver - INFO - Session ID: 9a624172-7b4a-4b...
+2025-12-26 18:17:17.33
+30ef5594
+User
+2025-12-26 17:17:17,330 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for Strawhat (EC1g71oV...)
+2025-12-26 18:17:17.33
+30ef5594
+User
+2025-12-26 17:17:17,331 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 9a624172... saved to database for Strawhat
+2025-12-26 18:17:17.83
+30ef5594
+User
+2025-12-26 17:17:17,829 - start_bot - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for Straw hat
+2025-12-26 18:17:17.83
+30ef5594
+User
+2025-12-26 17:17:17,830 - start_bot - INFO - 🤖 [MONITORING STARTUP] Exit AI will track: ATH, dump detection, intelligent TPs
+2025-12-26 18:17:17.83
+30ef5594
+User
+2025-12-26 17:17:17,830 - start_bot - INFO - 📈 [MONITORING STARTUP] Watching for exit signals with 3 TP levels
+2025-12-26 18:17:18.25
+30ef5594
+User
+2025-12-26 17:17:18,251 - utils.discovery_deduplicator - INFO - ✅ Updated discovered token EC1g71oV... - signal_type=LEARNING, monitoring=TRUE, session_id=9a624172-7b4...
+2025-12-26 18:17:18.61
+30ef5594
+User
+2025-12-26 17:17:18,618 - start_bot - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: 9a624172-7b4...
+2025-12-26 18:17:18.61
+30ef5594
+User
+2025-12-26 17:17:18,619 - start_bot - INFO - 💾 [DATABASE] Session: 9a624172-7b4...
+2025-12-26 18:17:18.61
+30ef5594
+User
+2025-12-26 17:17:18,619 - start_bot - INFO - 💾 [DATABASE] Token: Straw hat (EC1g71oV2UsN...)
+2025-12-26 18:17:18.61
+30ef5594
+User
+2025-12-26 17:17:18,618 - start_bot - INFO - 💾 [DATABASE] [2/2] Activating monitoring on existing signal_history record
+2025-12-26 18:17:19.12
+30ef5594
+User
+2025-12-26 17:17:19,121 - unified_sender - INFO - Token: Straw hat, Session: 9a624172-7b4...
+2025-12-26 18:17:19.12
+30ef5594
+User
+2025-12-26 17:17:19,121 - unified_sender - INFO - Previous session: session_1766769430
+2025-12-26 18:17:19.12
+30ef5594
+User
+2025-12-26 17:17:19,121 - unified_sender - INFO - ✅ [DATABASE UPDATE] Activated monitoring for signal ID 267
+2025-12-26 18:17:19.18
+30ef5594
+User
+2025-12-26 17:17:19,180 - start_bot - INFO - ✅ [DATABASE] [2/2] Entry signal saved to signal_history table successfully
+2025-12-26 18:17:19.18
+30ef5594
+User
+2025-12-26 17:17:19,180 - start_bot - INFO - ✅ [DATABASE] Database connection: postgresql://neondb_owner:npg_ZEzqbts75IVg@ep-oran...
+2025-12-26 18:17:19.18
+30ef5594
+User
+2025-12-26 17:17:19,181 - start_bot - INFO - 🎯 [DATABASE] ATOMIC SUCCESS: Both tables updated, monitoring active, AI learning enabled
+2025-12-26 18:17:19.18
+30ef5594
+User
+2025-12-26 17:17:19,181 - start_bot - INFO - ✅ Processed token: Straw hat
+2025-12-26 18:17:19.18
+30ef5594
+User
+2025-12-26 17:17:19,181 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2025-12-26 18:17:19.18
+30ef5594
+User
+2025-12-26 17:17:19,181 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2025-12-26 18:17:19.18
+30ef5594
+User
+2025-12-26 17:17:19,182 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2025-12-26 18:17:19.18
+30ef5594
+User
+2025-12-26 17:17:19,181 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2025-12-26 18:17:19.18
+30ef5594
+User
+2025-12-26 17:17:19,182 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2025-12-26 18:17:19.18
+30ef5594
+User
+2025-12-26 17:17:19,182 - monitoring_hooks - INFO - 🔍 Total discoveries: 0

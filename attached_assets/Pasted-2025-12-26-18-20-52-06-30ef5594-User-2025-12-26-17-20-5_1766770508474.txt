@@ -1,0 +1,91 @@
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,069 - ai_exit_decision_engine - INFO - 🎯 ACTION SCORES:
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,069 - ai_exit_decision_engine - INFO - Volatility Regime: HIGH
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,069 - ai_exit_decision_engine - INFO - 🌐 MARKET CONDITIONS:
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,069 - ai_exit_decision_engine - INFO - Liquidity Health: excellent
+2025-12-26 18:20:52.06
+30ef5594
+User
+2025-12-26 17:20:52,069 - ai_exit_decision_engine - INFO - Momentum Score: 0.40
+2025-12-26 18:20:52.30
+30ef5594
+User
+2025-12-26 17:20:52,306 - ai_exit_decision_engine - INFO - 🎯 FULL Score: 1.000
+2025-12-26 18:20:52.30
+30ef5594
+User
+2025-12-26 17:20:52,306 - ai_exit_decision_engine - INFO - ✅ Gap: 0.350 (exceeds 0.100 threshold)
+2025-12-26 18:20:52.30
+30ef5594
+User
+2025-12-26 17:20:52,306 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.650
+2025-12-26 18:20:52.30
+30ef5594
+User
+2025-12-26 17:20:52,305 - dynamic_exit_threshold - INFO - 📊 Dynamic Threshold: 0.10 (ROI=-29.3%, time=0m, TPs=0)
+2025-12-26 18:20:52.30
+30ef5594
+User
+2025-12-26 17:20:52,306 - ai_exit_decision_engine - INFO - 📍 Threshold Reasoning: 🚨 AI VERY CONFIDENT (1.00) → trust AI, low threshold = 0.10 gap required
+2025-12-26 18:20:52.37
+30ef5594
+User
+2025-12-26 17:20:52,377 - ai_exit_decision_engine - INFO - [DB] ✅ Import successful - module loaded
+2025-12-26 18:20:52.50
+30ef5594
+User
+2025-12-26 17:20:52,502 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: full for Strawhat
+2025-12-26 18:20:52.50
+30ef5594
+User
+2025-12-26 17:20:52,503 - ai_exit_decision_engine - INFO - 🧠 AI Decision: full - Full exit: ⚠️ Moderate dump: -29.3% from ATH (0%). Final ROI: -29.3%
+2025-12-26 18:20:52.50
+30ef5594
+User
+2025-12-26 17:20:52,503 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] Full exit: ⚠️ Moderate dump: -29.3% from ATH (0%). Final ROI: -29.3%...
+2025-12-26 18:20:52.50
+30ef5594
+User
+2025-12-26 17:20:52,503 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] Straw hat → ACTION: FULL, EXIT %: 100%, CONFIDENCE: 1.00
+2025-12-26 18:20:52.50
+30ef5594
+User
+2025-12-26 17:20:52,505 - exit_strategy_ai - WARNING - 🚫 Filtered out 1 invalid outcomes before saving
+2025-12-26 18:20:52.50
+30ef5594
+User
+2025-12-26 17:20:52,504 - exit_strategy_ai - WARNING - 🚫 INVALID OUTCOME: Missing exit type for EC1g71oV...
+2025-12-26 18:20:52.68
+30ef5594
+User
+2025-12-26 17:20:52,682 - exit_strategy_ai - INFO - 💾 Exit strategy learning data saved to JSON
+2025-12-26 18:20:53.32
+30ef5594
+User
+2025-12-26 17:20:53,320 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for Straw hat at -29.3%, reason: AI Full Exit: Full exit: ⚠️ Moderate dump: -29.3% from ATH (0%). Final ROI: -29.3%, percent_to_exit=100.0%
+2025-12-26 18:20:53.32
+30ef5594
+User
+2025-12-26 17:20:53,320 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: full 100.0% for Strawhat - Full exit: ⚠️ Moderate dump: -29.3% from ATH (0%). Final ROI: -29.3%
+2025-12-26 18:20:58.51
+30ef5594
+User
+2025-12-26 17:20:58,513 - unified_sender - INFO - 📊 [CHART PATTERN EXTRACTED] pattern=pullback, trend=neutral
+2025-12-26 18:20:58.51
+30ef5594
+User
+2025-12-26 17:20:58,513 - unified_sender - INFO - ✅ [ENTRY DATA FROM DB] Found SignalHistory - using original entry metrics
+2025-12-26 18:20:58.51
+30ef5594
+User

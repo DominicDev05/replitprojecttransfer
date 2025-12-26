@@ -1,0 +1,104 @@
+2025-12-26 18:21:01.93
+30ef5594
+User
+Traceback (most recent call last):
+2025-12-26 18:21:01.93
+30ef5594
+User
+psycopg2.errors.UndefinedColumn: column "diagonal_pressure" of relation "exit_chart_patterns" does not exist
+2025-12-26 18:21:01.93
+30ef5594
+User
+LINE 1: ... nearest_support_price, nearest_resistance_price, diagonal_p...
+2025-12-26 18:21:01.93
+30ef5594
+User
+cursor.execute(statement, parameters)
+2025-12-26 18:21:01.93
+30ef5594
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 1313, in commit
+2025-12-26 18:21:01.93
+30ef5594
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+2025-12-26 18:21:01.93
+30ef5594
+User
+^
+2025-12-26 18:21:01.93
+30ef5594
+User
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2025-12-26 18:21:01.93
+30ef5594
+User
+2025-12-26 17:21:01,928 - unified_sender - ERROR - ❌ [DATABASE] Full error: (psycopg2.errors.UndefinedColumn) column "diagonal_pressure" of relation "exit_chart_patterns" does not exist
+2025-12-26 18:21:01.93
+30ef5594
+User
+Traceback (most recent call last):
+2025-12-26 18:21:01.93
+30ef5594
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+2025-12-26 18:21:01.93
+30ef5594
+User
+^^^^^^^^^^^^^^^^^^^^^^
+2025-12-26 18:21:01.93
+30ef5594
+User
+File "/home/runner/workspace/unified_sender.py", line 1302, in _do_exit_write
+2025-12-26 18:21:01.93
+30ef5594
+User
+LINE 1: ... nearest_support_price, nearest_resistance_price, diagonal_p...
+2025-12-26 18:21:01.93
+30ef5594
+User
+return self._proxied.commit()
+2025-12-26 18:21:01.93
+30ef5594
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/scoping.py", line 599, in commit
+2025-12-26 18:21:01.93
+30ef5594
+User
+trans.commit(_to_root=True)
+2025-12-26 18:21:01.93
+30ef5594
+User
+ret_value = fn(self, *arg, **kw)
+2025-12-26 18:21:01.93
+30ef5594
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2032, in commit
+2025-12-26 18:21:01.93
+30ef5594
+User
+The above exception was the direct cause of the following exception:
+2025-12-26 18:21:07.13
+30ef5594
+User
+self._flush(objects)
+2025-12-26 18:21:07.13
+30ef5594
+User
+psycopg2.errors.UndefinedColumn: column "diagonal_pressure" of relation "exit_chart_patterns" does not exist
+2025-12-26 18:21:07.13
+30ef5594
+User
+^
+2025-12-26 18:21:07.13
+30ef5594
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+2025-12-26 18:21:07.13
+30ef5594
+User
+LINE 1: ... nearest_support_price, nearest_resistance_price, diagonal_p...
+2025-12-26 18:21:12.11
+30ef5594
+User
+2025-12-26 17:21:12,115 - passive_learning - INFO - 💾 [DATABASE] Passive learning state INSERTED for Strawhat

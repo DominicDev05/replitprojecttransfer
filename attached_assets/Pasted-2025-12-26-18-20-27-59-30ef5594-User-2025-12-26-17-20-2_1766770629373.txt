@@ -1,0 +1,87 @@
+2025-12-26 18:20:27.59
+30ef5594
+User
+2025-12-26 17:20:27,593 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=near_resistance
+2025-12-26 18:20:27.59
+30ef5594
+User
+2025-12-26 17:20:27,593 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-26 18:20:27.59
+30ef5594
+User
+2025-12-26 17:20:27,593 - chart_analyzer - INFO - 📈 Resistance levels ahead: $0.00018302, $0.00019173
+2025-12-26 18:20:27.59
+30ef5594
+User
+2025-12-26 17:20:27,593 - chart_analyzer - INFO - Distance to support: 73.2% (far_from_support)
+2025-12-26 18:20:27.59
+30ef5594
+User
+2025-12-26 17:20:27,593 - chart_analyzer - INFO - Distance to resistance: 5.0% (near_resistance)
+2025-12-26 18:20:27.59
+30ef5594
+User
+2025-12-26 17:20:27,594 - start_bot - INFO - Token age: 1.04h - full fail-closed checks
+2025-12-26 18:20:27.59
+30ef5594
+User
+2025-12-26 17:20:27,594 - pumpfun_security_gate - INFO - 📍 DEX Platform: ⚠️ PUMPSWAP (LP NOT guaranteed locked)
+2025-12-26 18:20:27.59
+30ef5594
+User
+2025-12-26 17:20:27,594 - start_bot - INFO - 📊 Chart data for 80/20 system: bullish trend (score: 3), growth stage, bullish: True
+2025-12-26 18:20:27.59
+30ef5594
+User
+2025-12-26 17:20:27,594 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-26 18:20:27.59
+30ef5594
+User
+2025-12-26 17:20:27,594 - start_bot - INFO - 🔒 Running Pump.fun security verification for Arc Raiders Map App (📅 Standard Mode)
+2025-12-26 18:20:27.59
+30ef5594
+User
+2025-12-26 17:20:27,593 - start_bot - INFO - 📊 CHART ANALYSIS: Arc Raiders Map App - bullish trend (score: 3, stage: growth)
+2025-12-26 18:20:27.74
+30ef5594
+User
+2025-12-26 17:20:27,746 - pumpfun_security_gate - INFO - ✅ PUMPFUN ORIGIN VERIFIED: 4BZWT3UE - Has PumpSwap pair (graduated with locked LP)
+2025-12-26 18:20:28.17
+30ef5594
+User
+2025-12-26 17:20:28,175 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Fetching Helius data for 4BZWT3UE...
+2025-12-26 18:20:28.37
+30ef5594
+User
+2025-12-26 17:20:28,372 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Running for 4BZWT3UE (DEX=pumpswap, threshold=45%)
+2025-12-26 18:20:28.37
+30ef5594
+User
+2025-12-26 17:20:28,371 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=350775428665273.0
+2025-12-26 18:20:32.08
+30ef5594
+User
+"quote": 99.1241
+2025-12-26 18:20:32.08
+30ef5594
+User
+2025-12-26 17:20:32,088 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Straw hat: MC=$64,559, Liquidity=$24,030 (Ratio: 2.7x)
+2025-12-26 18:20:32.08
+30ef5594
+User
+2025-12-26 17:20:32,089 - token_monitoring_manager - INFO - 💰 Strawhat: -21.1% ROI ($0.00006455) | MC: $64,559
+2025-12-26 18:20:32.08
+30ef5594
+User
+2025-12-26 17:20:32,089 - chart_analyzer - INFO - 🔍 Starting chart analysis for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump
+2025-12-26 18:20:32.42
+30ef5594
+User
+2025-12-26 17:20:32,422 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): 4BZWT3UE - Top1=1.9%, Top5=8.3%, Top10=15.4%
+2025-12-26 18:20:32.42
+30ef5594
+User
+2025-12-26 17:20:32,421 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 3 wallets from source 3V63Co11... holding 4.9% (threshold=45%)
+2025-12-26 18:20:32.42
+30ef5594
+User

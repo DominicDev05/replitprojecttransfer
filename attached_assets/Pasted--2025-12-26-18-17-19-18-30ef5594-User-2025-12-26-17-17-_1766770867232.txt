@@ -1,0 +1,121 @@
+
+2025-12-26 18:17:19.18
+30ef5594
+User
+2025-12-26 17:17:19,182 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2025-12-26 18:17:19.18
+30ef5594
+User
+2025-12-26 17:17:19,182 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2025-12-26 18:17:19.18
+30ef5594
+User
+2025-12-26 17:17:19,183 - start_bot - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2025-12-26 18:17:19.73
+30ef5594
+User
+2025-12-26 17:17:19,738 - dexscreener_data_verifier - INFO - Labels: []
+2025-12-26 18:17:19.73
+30ef5594
+User
+"usd": 25928.43,
+2025-12-26 18:17:19.73
+30ef5594
+User
+"quote": 106.4462
+2025-12-26 18:17:19.73
+30ef5594
+User
+}
+2025-12-26 18:17:19.73
+30ef5594
+User
+2025-12-26 17:17:19,738 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-12-26 18:17:19.73
+30ef5594
+User
+"base": 172369119,
+2025-12-26 18:17:19.73
+30ef5594
+User
+2025-12-26 17:17:19,738 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-12-26 18:17:19.73
+30ef5594
+User
+2025-12-26 17:17:19,738 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for EC1g71oV...
+2025-12-26 18:17:19.73
+30ef5594
+User
+"url": "https://x.com/i/communities/2004569369074958825",
+2025-12-26 18:17:19.73
+30ef5594
+User
+"type": "twitter"
+2025-12-26 18:17:19.73
+30ef5594
+User
+2025-12-26 17:17:19,739 - dexscreener_data_verifier - INFO - Info: {
+2025-12-26 18:17:19.73
+30ef5594
+User
+"header": "https://cdn.dexscreener.com/cms/images/01414596a0640b5ef41f64a90f4d3d081be230ba5343a9196d82491089bc7fa4?width=1500&height=500&quality=90",
+2025-12-26 18:17:19.73
+30ef5594
+User
+2025-12-26 17:17:19,739 - chart_analyzer - INFO - 🔍 Starting chart analysis for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump
+2025-12-26 18:17:19.73
+30ef5594
+User
+{
+2025-12-26 18:17:19.73
+30ef5594
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump?timestamp=1766769300000",
+2025-12-26 18:17:19.73
+30ef5594
+User
+}
+2025-12-26 18:17:19.73
+30ef5594
+User
+}
+2025-12-26 18:17:19.73
+30ef5594
+User
+"websites": [],
+2025-12-26 18:17:19.73
+30ef5594
+User
+"socials": [
+2025-12-26 18:17:19.73
+30ef5594
+User
+2025-12-26 17:17:19,738 - dexscreener_data_verifier - INFO - Boosts: {}
+2025-12-26 18:17:19.73
+30ef5594
+User
+]
+2025-12-26 18:17:19.73
+30ef5594
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/13ba53106389014f9551dc2068a70adb1409c85e2a825ce92e0db0c3ad3f2449?width=800&height=800&quality=90",
+2025-12-26 18:17:20.20
+30ef5594
+User
+2025-12-26 17:17:20,207 - chart_analyzer - INFO - Retrieved price history for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump: 4 data points
+2025-12-26 18:17:20.20
+30ef5594
+User
+2025-12-26 17:17:20,208 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000001, peak_distance=-29.1%, h1_change=29.1%, velocity_h1=29.06%/hr, entry_signal=GOOD_MOMENTUM
+2025-12-26 18:17:20.20
+30ef5594
+User
+2025-12-26 17:17:20,208 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00005489 (weak), Resistance=$0.00007901 (moderate, psychological)
+2025-12-26 18:17:20.20
+30ef5594
+User
+2025-12-26 17:17:20,208 - chart_analyzer - INFO - Distance to support: 27.1% (far_from_support)
+2025-12-26 18:17:20.46
+30ef5594
+User
+2025-12-26 17:17:20,468 - exit_learning_analyzer - INFO - 📈 0 passive learning states loaded

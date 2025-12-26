@@ -1,0 +1,93 @@
+2025-12-26 17:16:42,606 - dexscreener_data_verifier - INFO - ✅ Data corrected for Straw hat using DexScreener
+2025-12-26 18:16:42.60
+30ef5594
+User
+2025-12-26 17:16:42,606 - start_bot - INFO - 🔍 Real-time market validation for Straw hat
+2025-12-26 18:16:42.60
+30ef5594
+User
+2025-12-26 17:16:42,606 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $7,999 for Straw hat (missing data)
+2025-12-26 18:16:42.60
+30ef5594
+User
+2025-12-26 17:16:42,606 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Straw hat (young, 1.1h): Volume ratio 3.61x, threshold 80.0x, all checks passed
+2025-12-26 18:16:42.60
+30ef5594
+User
+2025-12-26 17:16:42,606 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $295,690 for Straw hat (missing data)
+2025-12-26 18:16:42.60
+30ef5594
+User
+2025-12-26 17:16:42,606 - start_bot - INFO - ✅ Data corrected by DexScreener for Straw hat
+2025-12-26 18:16:42.66
+30ef5594
+User
+2025-12-26 17:16:42,660 - start_bot - INFO - ✅ VOLUME STAGE PASSED: Straw hat - Vol/MC: 3.6x, Liq/MC: 31.5%
+2025-12-26 18:16:42.66
+30ef5594
+User
+2025-12-26 17:16:42,660 - start_bot - INFO - ✅ Market validation PASSED: $84,705
+2025-12-26 18:16:42.66
+30ef5594
+User
+2025-12-26 17:16:42,660 - market_validator - INFO - 💧 Liquidity: $27,515.54
+2025-12-26 18:16:42.66
+30ef5594
+User
+2025-12-26 17:16:42,660 - market_validator - INFO - ✅ Market validation PASSED for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump
+2025-12-26 18:16:42.66
+30ef5594
+User
+2025-12-26 17:16:42,660 - market_validator - INFO - 💰 Market Cap: $84,705.00
+2025-12-26 18:16:42.66
+30ef5594
+User
+2025-12-26 17:16:42,660 - chart_analyzer - INFO - 🔍 Starting chart analysis for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump
+2025-12-26 18:16:42.66
+30ef5594
+User
+2025-12-26 17:16:42,660 - start_bot - INFO - 📈 Analyzing chart trends for Straw hat
+2025-12-26 18:16:43.13
+30ef5594
+User
+2025-12-26 17:16:43,130 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2025-12-26 18:16:43.13
+30ef5594
+User
+2025-12-26 17:16:43,130 - chart_analyzer - INFO - Retrieved price history for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump: 4 data points
+2025-12-26 18:16:43.13
+30ef5594
+User
+2025-12-26 17:16:43,131 - chart_analyzer - INFO - 📏 Fib extension resistance: 0.00007591 (weak)
+2025-12-26 18:16:43.13
+30ef5594
+User
+2025-12-26 17:16:43,131 - chart_analyzer - INFO - Distance to support: 22.4% (far_from_support)
+2025-12-26 18:16:43.13
+30ef5594
+User
+2025-12-26 17:16:43,131 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00005756 (weak), Resistance=$0.00007591 (weak, fib_extension)
+2025-12-26 18:16:43.13
+30ef5594
+User
+2025-12-26 17:16:43,131 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-26 18:16:43.13
+30ef5594
+User
+2025-12-26 17:16:43,130 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2025-12-26 18:16:43.13
+30ef5594
+User
+2025-12-26 17:16:43,132 - start_bot - INFO - 🔒 Running Pump.fun security verification for Straw hat (📅 Standard Mode)
+2025-12-26 18:16:43.13
+30ef5594
+User
+2025-12-26 17:16:43,131 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=at_resistance
+2025-12-26 18:16:43.13
+30ef5594
+User
+2025-12-26 17:16:43,132 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2025-12-26 18:16:43.13
+30ef5594
+User
+2025-12-26 17:16:43,132 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying EC1g71oV... (📅 MATURE - 1.1h old)

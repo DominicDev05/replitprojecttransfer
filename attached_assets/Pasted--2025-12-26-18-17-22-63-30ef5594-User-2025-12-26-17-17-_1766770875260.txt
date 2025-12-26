@@ -1,0 +1,101 @@
+
+2025-12-26 18:17:22.63
+30ef5594
+User
+2025-12-26 17:17:22,630 - chart_analyzer - ERROR - Error saving S/R level to DB: Can't reconnect until invalid transaction is rolled back. Please rollback() fully before proceeding (Background on this error at: https://sqlalche.me/e/20/8s2b)
+2025-12-26 18:17:22.63
+30ef5594
+User
+2025-12-26 17:17:22,630 - ai_exit_decision_engine - INFO - 📊 EXIT Pattern Analysis: neutral (pattern: none, confidence: 0.00, urgency: 0.50)
+2025-12-26 18:17:22.63
+30ef5594
+User
+2025-12-26 17:17:22,631 - ai_exit_decision_engine - INFO - 📊 VOLATILITY REGIME: NORMAL (drawdown from peak: 8.0%)
+2025-12-26 18:17:22.66
+30ef5594
+User
+2025-12-26 17:17:22,665 - moonshot_detector - INFO - Momentum Persistence: 20.0%
+2025-12-26 18:17:22.66
+30ef5594
+User
+2025-12-26 17:17:22,665 - ai_exit_decision_engine - INFO - 🌙 Moonshot detection successful: HIGH_POTENTIAL (44%)
+2025-12-26 18:17:22.66
+30ef5594
+User
+2025-12-26 17:17:22,665 - moonshot_detector - INFO - 🌙 MOONSHOT CONFIDENCE: 43.5% (HIGH_POTENTIAL)
+2025-12-26 18:17:22.66
+30ef5594
+User
+2025-12-26 17:17:22,665 - moonshot_detector - INFO - Holder Accumulation: 40.0%
+2025-12-26 18:17:22.66
+30ef5594
+User
+2025-12-26 17:17:22,665 - moonshot_detector - INFO - 📊 LOW CONCENTRATION: Top holder 0.0% (<10%)
+2025-12-26 18:17:22.66
+30ef5594
+User
+2025-12-26 17:17:22,665 - moonshot_detector - INFO - Buyback Depth: 80.0%
+2025-12-26 18:17:22.66
+30ef5594
+User
+2025-12-26 17:17:22,665 - moonshot_detector - INFO - 📉 FADING VOLUME: 5m rate $0/min < 1h $0/min
+2025-12-26 18:17:22.66
+30ef5594
+User
+2025-12-26 17:17:22,665 - moonshot_detector - INFO - Social Velocity: 30.0%
+2025-12-26 18:17:22.66
+30ef5594
+User
+2025-12-26 17:17:22,665 - moonshot_detector - INFO - Volume Acceleration: 20.0%
+2025-12-26 18:17:22.97
+30ef5594
+User
+2025-12-26 17:17:22,974 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for Strawhat: HIGH_POTENTIAL (44%)
+2025-12-26 18:17:22.97
+30ef5594
+User
+2025-12-26 17:17:22,974 - ai_exit_decision_engine - INFO - 📊 AI Scores - Continuation: 0.20, Exhaustion: 0.20
+2025-12-26 18:17:22.97
+30ef5594
+User
+2025-12-26 17:17:22,975 - technical_context_service - INFO - 📊 CACHE MISS for EC1g71oV - reason: first_calculation
+2025-12-26 18:17:22.97
+30ef5594
+User
+2025-12-26 17:17:22,974 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,052 - technical_context_service - INFO - 📊 Technical scores for EC1g71oV: trend=0.35, structure=0.00, momentum=0.60 [FRESH]
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,052 - exit_score_composer - INFO - 📊 EXIT SCORE BREAKDOWN:
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,052 - exit_score_composer - INFO - Purpose: Data-driven protection based on historical early exit performance
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,052 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 0 min old - adding +0.495 HOLD boost (learned from 368 exits)
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,052 - exit_score_composer - INFO - Components:
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,052 - exit_score_composer - INFO - Final Score: 0.565 → Action: STRONG_HOLD
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,053 - exit_score_composer - INFO - ml_risk: 0.300 (weight: 0.25)
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,053 - ai_exit_decision_engine - INFO - Support: None, Trend: undefined
+2025-12-26 18:17:23.05
+30ef5594
+User
+2025-12-26 17:17:23,053 - exit_score_composer - INFO - Confidence: 0.40

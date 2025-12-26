@@ -1,0 +1,101 @@
+
+2025-12-26 18:20:12.36
+30ef5594
+User
+2025-12-26 17:20:12,366 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-12-26 18:20:12.36
+30ef5594
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/13ba53106389014f9551dc2068a70adb1409c85e2a825ce92e0db0c3ad3f2449?width=800&height=800&quality=90",
+2025-12-26 18:20:12.36
+30ef5594
+User
+"quote": 99.1241
+2025-12-26 18:20:12.36
+30ef5594
+User
+"socials": [
+2025-12-26 18:20:12.36
+30ef5594
+User
+{
+2025-12-26 18:20:12.36
+30ef5594
+User
+"websites": [],
+2025-12-26 18:20:12.36
+30ef5594
+User
+2025-12-26 17:20:12,367 - dexscreener_data_verifier - INFO - Info: {
+2025-12-26 18:20:12.36
+30ef5594
+User
+2025-12-26 17:20:12,367 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Straw hat: MC=$64,559, Liquidity=$24,030 (Ratio: 2.7x)
+2025-12-26 18:20:12.36
+30ef5594
+User
+2025-12-26 17:20:12,366 - dexscreener_data_verifier - INFO - Labels: []
+2025-12-26 18:20:12.36
+30ef5594
+User
+2025-12-26 17:20:12,367 - dexscreener_data_verifier - INFO - Boosts: {}
+2025-12-26 18:20:12.36
+30ef5594
+User
+}
+2025-12-26 18:20:12.36
+30ef5594
+User
+}
+2025-12-26 18:20:12.36
+30ef5594
+User
+"header": "https://cdn.dexscreener.com/cms/images/01414596a0640b5ef41f64a90f4d3d081be230ba5343a9196d82491089bc7fa4?width=1500&height=500&quality=90",
+2025-12-26 18:20:12.36
+30ef5594
+User
+}
+2025-12-26 18:20:12.36
+30ef5594
+User
+]
+2025-12-26 18:20:12.36
+30ef5594
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump?timestamp=1766769600000",
+2025-12-26 18:20:12.36
+30ef5594
+User
+"url": "https://x.com/i/communities/2004569369074958825",
+2025-12-26 18:20:12.36
+30ef5594
+User
+"base": 185167707,
+2025-12-26 18:20:12.36
+30ef5594
+User
+"usd": 24029.5,
+2025-12-26 18:20:12.36
+30ef5594
+User
+2025-12-26 17:20:12,367 - token_monitoring_manager - INFO - 💰 Strawhat: -21.1% ROI ($0.00006455) | MC: $64,559
+2025-12-26 18:20:12.36
+30ef5594
+User
+"type": "twitter"
+2025-12-26 18:20:12.36
+30ef5594
+User
+2025-12-26 17:20:12,368 - chart_analyzer - INFO - 🔍 Starting chart analysis for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump
+2025-12-26 18:20:12.84
+30ef5594
+User
+2025-12-26 17:20:12,845 - chart_analyzer - INFO - Retrieved price history for EC1g71oV2UsN3kX57RCzPsuzVt7CVShauFeJJN69pump: 4 data points
+2025-12-26 18:20:12.84
+30ef5594
+User
+2025-12-26 17:20:12,846 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2025-12-26 18:20:12.84
+30ef5594
+User
+2025-12-26 17:20:12,846 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000011, peak_distance=

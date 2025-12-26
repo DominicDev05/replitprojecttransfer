@@ -1,0 +1,93 @@
+
+2025-12-26 18:20:12.84
+30ef5594
+User
+2025-12-26 17:20:12,846 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000011, peak_distance=21.2%, h1_change=0.8%, velocity_h1=0.81%/hr, entry_signal=GOOD_MOMENTUM
+2025-12-26 18:20:12.84
+30ef5594
+User
+2025-12-26 17:20:12,847 - chart_analyzer - INFO - Distance to resistance: 26.9% (far_from_resistance)
+2025-12-26 18:20:12.84
+30ef5594
+User
+2025-12-26 17:20:12,847 - chart_analyzer - INFO - Distance to support: 4.3% (near_support)
+2025-12-26 18:20:12.84
+30ef5594
+User
+2025-12-26 17:20:12,846 - chart_analyzer - INFO - 📊 Trend Score: 0 (direction=neutral, stage=birth)
+2025-12-26 18:20:12.84
+30ef5594
+User
+2025-12-26 17:20:12,847 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00006179 (weak), Resistance=$0.00008193 (weak, historical)
+2025-12-26 18:20:12.84
+30ef5594
+User
+2025-12-26 17:20:12,847 - chart_analyzer - INFO - 📈 Resistance levels ahead: $0.00008193, $0.00009079, $0.00010206
+2025-12-26 18:20:12.84
+30ef5594
+User
+2025-12-26 17:20:12,848 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-26 18:20:12.84
+30ef5594
+User
+2025-12-26 17:20:12,847 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, birth stage, score=0
+2025-12-26 18:20:20.02
+30ef5594
+User
+"deployer": "s1iFDcnbPcbGYyjpDPY2xYYabzmpKkzP8CwtrT9hir7",
+2025-12-26 18:20:20.02
+30ef5594
+User
+"launchpad": null,
+2025-12-26 18:20:20.02
+30ef5594
+User
+"market": "meteora-dyn-v2",
+2025-12-26 18:20:20.02
+30ef5594
+User
+"marketCapUsd": 81317.08028108132,
+2025-12-26 18:20:20.02
+30ef5594
+User
+"totalTips": 5e-06,
+2025-12-26 18:20:20.02
+30ef5594
+User
+"socials": {
+2025-12-26 18:20:20.02
+30ef5594
+User
+"name": "Trump's Big Coin",
+2025-12-26 18:20:20.02
+30ef5594
+User
+"top10": 5.8795,
+2025-12-26 18:20:20.02
+30ef5594
+User
+"creator": "s1iFDcnbPcbGYyjpDPY2xYYabzmpKkzP8CwtrT9hir7",
+2025-12-26 18:20:20.02
+30ef5594
+User
+"tx": "5dKEHnMuBPqkjkyv94oZNvQXzzbj7rKRVis7DSKQpaZ3riCbfqLNEYaHghSjGyGnKkB2cyRySVkCnaobzHRMwqAJ"
+2025-12-26 18:20:20.02
+30ef5594
+User
+"liquidityUsd": 22823863596.685436,
+2025-12-26 18:20:20.02
+30ef5594
+User
+"decimals": 6,
+2025-12-26 18:20:20.02
+30ef5594
+User
+"total": 0.000205,
+2025-12-26 18:20:20.02
+30ef5594
+User
+"id": "FWWhWXRSQQLUKMdrJvHzY91o1FBLAET3wGBTudZnSy9o_DnqrumoxPjdjrqpdntFc7shbbngKhBLqztHmiQdJxthe",
+2025-12-26 18:20:20.02
+30ef5594
+User
+"mintAuthority": null,

@@ -1,0 +1,99 @@
+2025-12-26 18:20:40.36
+30ef5594
+User
+2025-12-26 17:20:40,369 - start_bot - INFO - 💾 Saved kinton the frog (GZxrdsiX...) to memory to prevent reprocessing
+2025-12-26 18:20:40.39
+30ef5594
+User
+2025-12-26 17:20:40,398 - dexscreener_data_verifier - INFO - Labels: []
+2025-12-26 18:20:40.39
+30ef5594
+User
+2025-12-26 17:20:40,398 - dexscreener_data_verifier - INFO - Boosts: {}
+2025-12-26 18:20:40.39
+30ef5594
+User
+2025-12-26 17:20:40,398 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-12-26 18:20:40.39
+30ef5594
+User
+"usd": 32952.94,
+2025-12-26 18:20:40.39
+30ef5594
+User
+2025-12-26 17:20:40,398 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for GZxrdsiX...
+2025-12-26 18:20:40.39
+30ef5594
+User
+}
+2025-12-26 18:20:40.39
+30ef5594
+User
+"quote": 136.02118
+2025-12-26 18:20:40.39
+30ef5594
+User
+"base": 139740568,
+2025-12-26 18:20:40.39
+30ef5594
+User
+2025-12-26 17:20:40,398 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info']
+2025-12-26 18:20:40.39
+30ef5594
+User
+2025-12-26 17:20:40,399 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $32,731 → $32,953 for kinton the frog (using accurate on-chain data (was $32,731))
+2025-12-26 18:20:40.39
+30ef5594
+User
+"websites": [],
+2025-12-26 18:20:40.39
+30ef5594
+User
+}
+2025-12-26 18:20:40.39
+30ef5594
+User
+]
+2025-12-26 18:20:40.39
+30ef5594
+User
+"header": "https://cdn.dexscreener.com/cms/images/cae6c1252149c2e79530720362b0bfb758a013aa4d128be9bd5143305c5e51df?width=1500&height=500&quality=90",
+2025-12-26 18:20:40.39
+30ef5594
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/1625c98464ac56a1e029cf105180770c95592c4f74f13bbbcb55c1e9eca1be3d?width=800&height=800&quality=90",
+2025-12-26 18:20:40.39
+30ef5594
+User
+2025-12-26 17:20:40,399 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for kinton the frog: MC=$117,247, Liquidity=$32,953 (Ratio: 3.6x)
+2025-12-26 18:20:40.39
+30ef5594
+User
+}
+2025-12-26 18:20:40.39
+30ef5594
+User
+"type": "twitter"
+2025-12-26 18:20:40.39
+30ef5594
+User
+2025-12-26 17:20:40,398 - dexscreener_data_verifier - INFO - Info: {
+2025-12-26 18:20:40.39
+30ef5594
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/GZxrdsiXEuGBkUbhAov394489CtiF9LMA7g5HsdVpump?timestamp=1766769600000",
+2025-12-26 18:20:40.39
+30ef5594
+User
+2025-12-26 17:20:40,399 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $755,234 for kinton the frog (missing data)
+2025-12-26 18:20:40.39
+30ef5594
+User
+{
+2025-12-26 18:20:40.39
+30ef5594
+User
+"socials": [
+2025-12-26 18:20:40.39
+30ef5594
+User

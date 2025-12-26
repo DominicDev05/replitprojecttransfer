@@ -1,0 +1,105 @@
+
+2025-12-26 18:20:25.80
+30ef5594
+User
+2025-12-26 17:20:25,804 - start_bot - INFO - 🐋 DEBUG: holders_details keys = ['holder_data_source', 'cluster_check', 'pump_fun_protected', 'top_holder_pct', 'top3_combined_pct', 'top5_combined_pct', 'whale_activity_tier', 'whale_buy_ratio']
+2025-12-26 18:20:26.88
+30ef5594
+User
+2025-12-26 17:20:26,888 - utils.discovery_deduplicator - INFO - 🔄 Token DSpWuqbx... already discovered 9 times (first: 2025-12-26 15:00:38.999270)
+2025-12-26 18:20:26.94
+30ef5594
+User
+2025-12-26 17:20:26,947 - start_bot - WARNING - First discovered: 2025-12-26 15:00:38.999270
+2025-12-26 18:20:26.94
+30ef5594
+User
+2025-12-26 17:20:26,947 - start_bot - WARNING - Discovery count: 9
+2025-12-26 18:20:26.94
+30ef5594
+User
+2025-12-26 17:20:26,947 - start_bot - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): FaZe Holdings Inc (DSpWuqbx...)
+2025-12-26 18:20:26.94
+30ef5594
+User
+2025-12-26 17:20:26,948 - start_bot - WARNING - ✅ Security verified, but blocking duplicate to prevent confused ROI calculations
+2025-12-26 18:20:26.94
+30ef5594
+User
+2025-12-26 17:20:26,948 - start_bot - WARNING - Monitoring started: True
+2025-12-26 18:20:26.94
+30ef5594
+User
+2025-12-26 17:20:26,948 - start_bot - WARNING - Was signaled: True (SNIPER)
+2025-12-26 18:20:26.95
+30ef5594
+User
+2025-12-26 17:20:26,950 - start_bot - INFO - 🆕 FIRST-TIME: Processing new token: Arc Raiders Map App
+2025-12-26 18:20:26.95
+30ef5594
+User
+2025-12-26 17:20:26,952 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Arc Raiders Map App - allowing processing
+2025-12-26 18:20:26.95
+30ef5594
+User
+2025-12-26 17:20:26,953 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Arc Raiders Map App passed all deduplication layers
+2025-12-26 18:20:26.95
+30ef5594
+User
+2025-12-26 17:20:26,954 - start_bot - INFO - 🔍 Verifying data with DexScreener for Arc Raiders Map App
+2025-12-26 18:20:26.95
+30ef5594
+User
+2025-12-26 17:20:26,954 - start_bot - INFO - 💾 Saved Arc Raiders Map App (4BZWT3UE...) to memory to prevent reprocessing
+2025-12-26 18:20:27.09
+30ef5594
+User
+"usd": 88041.9,
+2025-12-26 18:20:27.09
+30ef5594
+User
+2025-12-26 17:20:27,091 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt']
+2025-12-26 18:20:27.09
+30ef5594
+User
+}
+2025-12-26 18:20:27.09
+30ef5594
+User
+2025-12-26 17:20:27,091 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2025-12-26 18:20:27.09
+30ef5594
+User
+"quote": 361.08198
+2025-12-26 18:20:27.09
+30ef5594
+User
+"base": 252819340,
+2025-12-26 18:20:27.09
+30ef5594
+User
+2025-12-26 17:20:27,091 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for 4BZWT3UE...
+2025-12-26 18:20:27.09
+30ef5594
+User
+2025-12-26 17:20:27,091 - dexscreener_data_verifier - INFO - Boosts: {}
+2025-12-26 18:20:27.09
+30ef5594
+User
+2025-12-26 17:20:27,092 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Arc Raiders Map App (missing data)
+2025-12-26 18:20:27.09
+30ef5594
+User
+2025-12-26 17:20:27,091 - dexscreener_data_verifier - INFO - Labels: []
+2025-12-26 18:20:27.09
+30ef5594
+User
+2025-12-26 17:20:27,092 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $714,570 for Arc Raiders Map App (missing data)
+2025-12-26 18:20:27.09
+30ef5594
+User
+2025-12-26 17:20:27,092 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $87,863 → $88,042 for Arc Raiders Map App (using accurate on-chain data (was $87,863))
+2025-12-26 18:20:27.09
+30ef5594
+User
+2025-12-26 17:20:27,092 - dexscreener_data_verifier - INFO - Info: {}
