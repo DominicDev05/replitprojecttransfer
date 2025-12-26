@@ -980,12 +980,18 @@ class SimilarityScorer:
             routing_reason = f'Building winner profile ({profitable_match_count} winners, need 2+)'
             learning_mode = True
             logger.info(f"📈 [BUILDING PROFILE] {token_name}: {profitable_match_count} winner matches (need 2+) → LEARNING")
-        elif profitable_match_count >= 2 and weighted_win_rate >= 0.45:
-            # 🔧 FIX Dec 18, 2025: Reduced from 3+ at 60% WR to 2+ at 45% WR
+        elif profitable_match_count >= 2 and weighted_win_rate >= 0.60:
+            # 🔧 FIX Dec 26, 2025: Raised from 45% to 60% WR for stricter signal quality
             signal_routing = 'BUY_CANDIDATE'
             routing_reason = f'Strong winner match: {profitable_match_count} winners ({weighted_win_rate:.0%} weighted win rate)'
             learning_mode = False
             logger.info(f"✅ [BUY CANDIDATE] {token_name}: {profitable_match_count} winner matches, {weighted_win_rate:.0%} weighted WR → BUY")
+        elif profitable_match_count >= 2 and weighted_win_rate >= 0.45:
+            # 🆕 Dec 26, 2025: 45-59% win rate = LEARNING (was BUY before)
+            signal_routing = 'LEARNING'
+            routing_reason = f'Moderate win rate ({weighted_win_rate:.0%} < 60% required for BUY)'
+            learning_mode = True
+            logger.info(f"📊 [MODERATE WR] {token_name}: {weighted_win_rate:.0%} win rate < 60% threshold → LEARNING")
         else:
             signal_routing = 'LEARNING'
             routing_reason = f'Moderate pattern ({profitable_match_count} winners, {weighted_win_rate:.0%} weighted WR)'

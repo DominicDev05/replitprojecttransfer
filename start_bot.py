@@ -843,6 +843,49 @@ async def main():
                             logger.warning(f"Historical analysis failed for {token_name}: {e}")
                             token_data['historical_analysis'] = {'success_rate': 50, 'confidence': 30, 'prediction': 'error'}
 
+                        # 🚪 ENTRY GATES: Smart entry filtering (Dec 26, 2025)
+                        # Block tokens that have already pumped, low volume, poor win rates, or bearish setups
+                        try:
+                            from entry_gates import evaluate_entry
+                            
+                            # Prepare pattern match data from historical analysis for win rate check
+                            pattern_match_data = None
+                            if 'weighted_win_rate' in token_data or 'historical_analysis' in token_data:
+                                hist_analysis = token_data.get('historical_analysis', {})
+                                pattern_match_data = {
+                                    'weighted_win_rate': token_data.get('weighted_win_rate', hist_analysis.get('success_rate', 0))
+                                }
+                            
+                            # Evaluate all entry gates
+                            gates_passed, gate_rejections = evaluate_entry(
+                                token_data=token_data,
+                                chart_data=chart_analysis,
+                                pattern_match_data=pattern_match_data
+                            )
+                            
+                            if not gates_passed:
+                                # Log rejection but allow LEARNING signals through
+                                rejection_reason = f"Entry gates failed: {', '.join(gate_rejections)}"
+                                logger.warning(f"🚫 ENTRY GATE BLOCK: {token_name} - {rejection_reason}")
+                                
+                                # Track the rejection
+                                rejection_tracker.log_rejection(token_data, "ENTRY_GATE", rejection_reason)
+                                
+                                # Store gate rejection details on token_data for potential LEARNING signal
+                                token_data['entry_gate_failed'] = True
+                                token_data['entry_gate_reasons'] = gate_rejections
+                                
+                                # Skip to next token (gate failure = no BUY signal)
+                                continue
+                            else:
+                                logger.info(f"✅ Entry gates PASSED for {token_name} - proceeding to AI analysis")
+                                token_data['entry_gate_failed'] = False
+                                
+                        except Exception as gate_error:
+                            logger.error(f"❌ Entry gate evaluation error for {token_name}: {gate_error}")
+                            # On error, be lenient and continue (don't block due to gate code errors)
+                            token_data['entry_gate_failed'] = False
+
                         # 🚀 SUPER AI ENGINE: Unified intelligence system with dual signal types
                         try:
                             # Prepare comprehensive token data for super AI
