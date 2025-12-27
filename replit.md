@@ -47,6 +47,25 @@ The ChartAnalyzer calculates explicit support/resistance and Fibonacci levels, i
 
 **Known Issue (Dec 26, 2025)**: exit_cohort_penalties table remains empty because exit_learning_checkpoints has no rows. Root cause: Only 1 exit_signal exists in development database (from Nov 16, 2025). Production deployment may have more data. Cohort penalty aggregation will work once exit_signals are being generated.
 
+**TechnicalExitGuard (Dec 27, 2025)**: Pattern-aware exit protection system (`technical_exit_guard.py`) that prevents premature exits by checking technical analysis BEFORE allowing TP/SELL signals.
+
+Core Philosophy: "Nobody exits just because it dumped X% - they check the CHART first."
+
+Key Features:
+1. **Support Zone Protection**: At/near support = DEFAULT BLOCK exit unless bearish evidence exists (H&S, double top, descending triangle, support break, bearish trendline)
+2. **Consecutive TP Prevention**: Blocks stacking TPs at same support zone (min 5 min spacing required) - prevents situations like PIMP where TP2+TP3 fired 1 min apart at support then token 3x'd
+3. **Pattern-Aware Decisions**: Uses TechnicalPatternAnalyzer to detect triangles, H&S, double tops/bottoms and classify as bullish/bearish/consolidating
+4. **Historical Learning**: Queries ExitSignal.post_exit_performance to see if similar exits were premature (>20% pump after exit = bad exit)
+
+Integration: Called from ai_exit_decision_engine._select_best_action() BEFORE finalizing partial/full exits. If TechnicalExitGuard blocks, action is overridden to HOLD.
+
+Key Logs: `🛡️ TECHNICAL GUARD OVERRIDE`, `🛡️ TECHNICAL GUARD [BLOCK/ALLOW]`
+
+**Technical Structure Entry Gate (Dec 27, 2025)**: Added Gate 5 to entry_gates.py requiring visible technical structure before allowing entries:
+- Tokens need at least ONE of: support level, ascending trendline, or chart pattern
+- Blocks pure pump-and-dump entries with no structure (examples: Mochi, Bean, Candy, SAFU)
+- Key log: `NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)`
+
 ### Backend and Infrastructure
 The system is built on Flask with an event-driven, queue-based architecture, featuring self-healing design with API failure detection, circuit breakers, auto-restarts, and caching. It supports offline operation via persistent storage. PostgreSQL is used for data storage, including database-backed logging and JSON-based token memory with three-layer deduplication.
 

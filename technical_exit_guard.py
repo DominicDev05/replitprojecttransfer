@@ -374,16 +374,30 @@ class TechnicalExitGuard:
         """
         Make the final verdict based on all technical factors.
         
-        Core logic:
+        CORE PHILOSOPHY (Dec 27, 2025):
+        "Nobody exits just because it dumped X% - they check the CHART first."
+        
+        At support = BLOCK unless we have BEARISH EVIDENCE:
+        - Support broken (price below support)
+        - Bearish pattern confirmed (H&S, double top, descending triangle)
+        - Bearish trendline breakdown
+        
+        Logic flow:
         1. If consecutive TP blocked -> BLOCK
-        2. If at support + bullish pattern/trendline -> BLOCK (expect bounce)
-        3. If bearish pattern confirmed -> ALLOW
-        4. If historical data suggests exit was premature -> BLOCK
-        5. Default: ALLOW with appropriate confidence
+        2. If at/near support -> DEFAULT BLOCK unless bearish evidence
+        3. If above support (far) -> Allow but check patterns
+        4. Support broken -> ALLOW exit
         """
         reasons = []
         confidence = 0.5
-        allow_exit = True
+        
+        # Define bearish evidence criteria
+        bearish_patterns = ['head_and_shoulders', 'double_top', 'descending_triangle', 
+                           'bearish_breakout', 'support_break']
+        has_bearish_pattern = (pattern_signal == 'bearish' and 
+                               pattern_detected in bearish_patterns)
+        has_bearish_trendline = trendline_signal == 'bearish'
+        support_broken = support_status == 'below_support'
         
         # Check 1: Consecutive TP block
         if consecutive_blocked:
@@ -399,54 +413,103 @@ class TechnicalExitGuard:
                 historical_match=historical_match
             )
         
-        # Check 2: At support with bullish structure
+        # Check 2: Support broken -> ALLOW exit immediately
+        if support_broken:
+            reasons.append("Support BROKEN - exit recommended")
+            return TechnicalVerdict(
+                allow_exit=True,
+                confidence=0.85,
+                reason="; ".join(reasons),
+                pattern_detected=pattern_detected,
+                pattern_signal=pattern_signal,
+                support_status=support_status,
+                trendline_signal=trendline_signal,
+                consecutive_tp_blocked=False,
+                historical_match=historical_match
+            )
+        
+        # Check 3: At or near support -> BLOCK unless bearish evidence
         if support_status in ['at_support', 'near_support']:
-            if trendline_signal == 'bullish':
-                reasons.append(f"At {support_status} with bullish trendline - expect bounce")
-                allow_exit = False
+            # Default: BLOCK exit at support
+            allow_exit = False
+            confidence = 0.7
+            
+            if has_bearish_pattern:
+                # Bearish pattern overrides support protection
+                reasons.append(f"At {support_status} BUT bearish {pattern_detected} detected - exit allowed")
+                allow_exit = True
                 confidence = 0.75
-            elif pattern_signal == 'bullish':
-                reasons.append(f"At {support_status} with bullish pattern ({pattern_detected}) - expect bounce")
-                allow_exit = False
+            elif has_bearish_trendline:
+                # Bearish trendline overrides support protection
+                reasons.append(f"At {support_status} BUT bearish trendline breakdown - exit allowed")
+                allow_exit = True
                 confidence = 0.7
-            elif trendline_signal == 'consolidating':
-                reasons.append(f"At {support_status} in consolidation - wait for breakout direction")
-                allow_exit = False
-                confidence = 0.6
-        
-        # Check 3: Bearish pattern overrides support protection
-        if pattern_signal == 'bearish' and pattern_detected:
-            bearish_patterns = ['head_and_shoulders', 'double_top', 'descending_triangle']
-            if pattern_detected in bearish_patterns:
-                reasons.append(f"Bearish {pattern_detected} pattern - exit recommended")
-                allow_exit = True
-                confidence = 0.8
-        
-        # Check 4: Historical data suggests holding
-        if historical_match and not allow_exit:
-            if historical_match.get('bad_exit_rate', 0) > 0.5:
-                reasons.append(
-                    f"Historical data: {historical_match['bad_exit_rate']:.0%} of similar exits were premature"
-                )
-                confidence = min(0.9, confidence + 0.1)
-        elif historical_match:
-            if historical_match.get('good_exit_rate', 0) > 0.7:
-                reasons.append(f"Historical data supports exit ({historical_match['good_exit_rate']:.0%} success rate)")
-                allow_exit = True
-                confidence = max(confidence, 0.7)
-        
-        # Check 5: Support broken -> allow exit
-        if support_status == 'below_support':
-            reasons.append("Support broken - exit recommended")
-            allow_exit = True
-            confidence = 0.85
-        
-        # Build final reason
-        if not reasons:
-            if allow_exit:
-                reasons.append("No technical objection to exit")
             else:
-                reasons.append("Technical structure suggests holding")
+                # No bearish evidence -> protect the position
+                if trendline_signal == 'bullish':
+                    reasons.append(f"At {support_status} with bullish trendline - expect bounce")
+                    confidence = 0.8
+                elif pattern_signal == 'bullish':
+                    reasons.append(f"At {support_status} with bullish {pattern_detected} - expect bounce")
+                    confidence = 0.75
+                elif pattern_signal == 'consolidating':
+                    reasons.append(f"At {support_status} in consolidation - wait for breakout direction")
+                    confidence = 0.65
+                else:
+                    # Even without bullish signal, at support = wait
+                    reasons.append(f"At {support_status} - need bearish evidence to exit (none found)")
+                    confidence = 0.6
+            
+            # Historical data can reinforce the decision
+            if historical_match and not allow_exit:
+                if historical_match.get('bad_exit_rate', 0) > 0.4:
+                    reasons.append(f"Historical: {historical_match['bad_exit_rate']:.0%} of similar exits were premature")
+                    confidence = min(0.9, confidence + 0.1)
+            
+            return TechnicalVerdict(
+                allow_exit=allow_exit,
+                confidence=confidence,
+                reason="; ".join(reasons),
+                pattern_detected=pattern_detected,
+                pattern_signal=pattern_signal,
+                support_status=support_status,
+                trendline_signal=trendline_signal,
+                consecutive_tp_blocked=False,
+                historical_match=historical_match
+            )
+        
+        # Check 4: Far from support - more lenient, but still check patterns
+        # Default: Allow exit (not protected by support)
+        allow_exit = True
+        confidence = 0.6
+        
+        if pattern_signal == 'bearish':
+            reasons.append(f"Bearish pattern ({pattern_detected}) - exit recommended")
+            confidence = 0.75
+        elif has_bearish_trendline:
+            reasons.append("Bearish trendline - exit recommended")
+            confidence = 0.7
+        elif pattern_signal == 'bullish':
+            # Bullish pattern far from support - consider holding
+            reasons.append(f"Bullish {pattern_detected} pattern - consider holding for upside")
+            allow_exit = False
+            confidence = 0.55
+        elif trendline_signal == 'bullish':
+            reasons.append("Bullish trendline intact - consider holding")
+            allow_exit = False
+            confidence = 0.5
+        else:
+            reasons.append("No strong technical signal - exit permitted")
+        
+        # Historical data can adjust the decision
+        if historical_match:
+            if allow_exit and historical_match.get('bad_exit_rate', 0) > 0.6:
+                reasons.append(f"Historical caution: {historical_match['bad_exit_rate']:.0%} similar exits were premature")
+                # Don't block, just note it
+            elif not allow_exit and historical_match.get('good_exit_rate', 0) > 0.7:
+                reasons.append(f"Historical supports exit ({historical_match['good_exit_rate']:.0%} success)")
+                allow_exit = True
+                confidence = 0.65
         
         return TechnicalVerdict(
             allow_exit=allow_exit,
