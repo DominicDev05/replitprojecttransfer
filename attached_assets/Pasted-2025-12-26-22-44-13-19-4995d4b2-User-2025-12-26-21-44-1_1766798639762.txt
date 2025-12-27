@@ -1,0 +1,92 @@
+2025-12-26 22:44:13.19
+4995d4b2
+User
+2025-12-26 21:44:13,183 - unified_sender - ERROR - ❌ [DATABASE] Full error: (psycopg2.errors.UndefinedColumn) column "diagonal_pressure" of relation "exit_chart_patterns" does not exist
+2025-12-26 22:44:15.77
+4995d4b2
+User
+2025-12-26 21:44:15,772 - token_monitoring_manager - INFO - 💾 [DATABASE] SELL exit_signals write handled by send_full_exit (no duplicate write)
+2025-12-26 22:44:17.50
+4995d4b2
+User
+2025-12-26 21:44:17,507 - passive_learning - INFO - 💾 [DATABASE] Passive learning state INSERTED for DEVSCAN
+2025-12-26 23:23:32.30
+4995d4b2
+User
+2025-12-26 22:23:32,307 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for BLIND
+2025-12-26 23:23:32.61
+4995d4b2
+User
+2025-12-26 22:23:32,619 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for DEVSCAN
+2025-12-27 00:23:32.50
+4995d4b2
+User
+2025-12-26 23:23:32,504 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for BLIND
+2025-12-27 00:23:32.81
+4995d4b2
+User
+2025-12-26 23:23:32,816 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for DEVSCAN
+2025-12-27 01:23:32.66
+4995d4b2
+User
+2025-12-27 00:23:32,665 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for BLIND
+2025-12-27 01:23:32.96
+4995d4b2
+User
+2025-12-27 00:23:32,965 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for DEVSCAN
+2025-12-27 02:08:39.59
+4995d4b2
+User
+2025-12-27 01:08:39,596 - start_bot - INFO - 💾 [DATABASE] Token: Yin and Yang (AfCViJjXY52T...)
+2025-12-27 02:08:39.59
+4995d4b2
+User
+2025-12-27 01:08:39,596 - start_bot - INFO - 💾 [DATABASE] [2/2] Activating monitoring on existing signal_history record
+2025-12-27 02:08:39.59
+4995d4b2
+User
+2025-12-27 01:08:39,595 - start_bot - INFO - ✅ [DATABASE] [1/2] Updated discovered_tokens with monitoring session: d7c495c0-5cb...
+2025-12-27 02:08:39.59
+4995d4b2
+User
+2025-12-27 01:08:39,596 - start_bot - INFO - 💾 [DATABASE] Session: d7c495c0-5cb...
+2025-12-27 02:08:39.84
+4995d4b2
+User
+2025-12-27 01:08:39,840 - start_bot - ERROR - ⚠️ [DATABASE] Monitoring continues but AI learning DISABLED for this token
+2025-12-27 02:08:39.84
+4995d4b2
+User
+2025-12-27 01:08:39,840 - start_bot - ERROR - ❌ [DATABASE] CRITICAL: signal_history write failed but discovered_tokens succeeded
+2025-12-27 02:14:45.17
+4995d4b2
+User
+2025-12-27 01:14:45,174 - unified_sender - WARNING - ⚠️ [DATABASE] Session rolled back after exit signal recording error
+2025-12-27 02:14:46.36
+4995d4b2
+User
+2025-12-27 01:14:46,367 - unified_sender - ERROR - ❌ [DATABASE] Exception type: ProgrammingError
+2025-12-27 02:14:46.37
+4995d4b2
+User
+2025-12-27 01:14:46,368 - unified_sender - ERROR - ❌ [DATABASE] Full error: (psycopg2.errors.UndefinedColumn) column "diagonal_pressure" of relation "exit_chart_patterns" does not exist
+2025-12-27 02:14:51.87
+4995d4b2
+User
+2025-12-27 01:14:51,876 - unified_sender - ERROR - ❌ [DATABASE] Exception type: ProgrammingError
+2025-12-27 02:14:51.88
+4995d4b2
+User
+2025-12-27 01:14:51,876 - unified_sender - ERROR - ❌ [DATABASE] Full error: (psycopg2.errors.UndefinedColumn) column "diagonal_pressure" of relation "exit_chart_patterns" does not exist
+2025-12-27 02:14:57.14
+4995d4b2
+User
+2025-12-27 01:14:57,148 - unified_sender - ERROR - ❌ [DATABASE] Exception type: ProgrammingError
+2025-12-27 02:14:57.15
+4995d4b2
+User
+2025-12-27 01:14:57,148 - unified_sender - ERROR - ❌ [DATABASE] Full error: (psycopg2.errors.UndefinedColumn) column "diagonal_pressure" of relation "exit_chart_patterns" does not exist
+2025-12-27 02:23:32.51
+4995d4b2
+User
+2025-12-27 01:23:32,512 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for BLIND
