@@ -33,6 +33,12 @@ GATE_CONFIG = {
     # Diagonal Resistance Gate
     'max_diagonal_pressure': -0.3,  # Block if diagonal pressure below this (bearish)
     'block_descending_resistance': True,  # Block when descending resistance detected
+    
+    # Technical Structure Gate (Dec 27, 2025)
+    # Require visible technical structure (support OR trendline) before allowing entry
+    # Tokens with no structure look like pump-and-dumps: went up for no reason, will crash for no reason
+    'require_technical_structure': True,  # Require at least support OR trendline
+    'min_support_touches': 1,  # Minimum number of support level touches to consider valid
 }
 
 
@@ -89,6 +95,12 @@ class EntryGates:
         technical_result = self._check_technical_setup(token_data, chart_data)
         if not technical_result[0]:
             rejection_reasons.append(technical_result[1])
+        
+        # Gate 5: Technical Structure Required (Dec 27, 2025)
+        # Tokens with no support/trendlines look like pump-and-dumps
+        structure_result = self._check_technical_structure(token_data, chart_data)
+        if not structure_result[0]:
+            rejection_reasons.append(structure_result[1])
         
         # Determine final result
         passed = len(rejection_reasons) == 0
@@ -278,6 +290,89 @@ class EntryGates:
             logger.info(f"   ✅ Technical Gate: Acceptable setup")
         
         return True, ""
+    
+    def _check_technical_structure(self, token_data: Dict[str, Any],
+                                    chart_data: Dict[str, Any] = None) -> Tuple[bool, str]:
+        """
+        Gate 5: Technical Structure Required (Dec 27, 2025)
+        
+        Tokens need at least ONE of:
+        - Visible support level (price has bounced there before)
+        - Visible ascending trendline (uptrend structure)
+        - Visible horizontal consolidation pattern
+        
+        Tokens with NO structure = pure pump, no reason to hold, will crash randomly.
+        Examples of structureless tokens: Mochi, Bean, Candy, SAFU
+        
+        This is different from Gate 4 which blocks bearish setups.
+        This gate requires PRESENCE of structure, not absence of bearish.
+        """
+        if not self.config.get('require_technical_structure', True):
+            return True, ""
+        
+        has_support = False
+        has_trendline = False
+        has_pattern = False
+        
+        # Check for support levels
+        support_levels = (
+            (chart_data.get('support_levels') if chart_data else None) or
+            token_data.get('support_levels') or []
+        )
+        support_proximity = (
+            (chart_data.get('support_proximity', 'unknown') if chart_data else 'unknown') or
+            token_data.get('support_proximity', 'unknown')
+        )
+        
+        if support_levels and len(support_levels) >= self.config.get('min_support_touches', 1):
+            has_support = True
+        elif support_proximity in ['near', 'at_support']:
+            has_support = True  # Proximity indicates support exists
+        
+        # Check for ascending trendline
+        ascending_support = (
+            (chart_data.get('ascending_support') if chart_data else None) or
+            token_data.get('ascending_support') or False
+        )
+        diagonal_pressure = (
+            (chart_data.get('diagonal_pressure', 0) if chart_data else 0) or
+            token_data.get('diagonal_pressure', 0)
+        )
+        
+        # Ascending trendline = bullish structure
+        if ascending_support or diagonal_pressure > 0.3:
+            has_trendline = True
+        
+        # Check for chart patterns (triangle, channel, consolidation)
+        patterns = (
+            (chart_data.get('patterns') if chart_data else None) or
+            token_data.get('chart_patterns') or []
+        )
+        pattern_detected = (
+            (chart_data.get('pattern_detected') if chart_data else None) or
+            token_data.get('pattern_detected')
+        )
+        
+        if patterns or pattern_detected:
+            has_pattern = True
+        
+        # Need at least ONE form of structure
+        if has_support or has_trendline or has_pattern:
+            structure_type = []
+            if has_support:
+                structure_type.append("support")
+            if has_trendline:
+                structure_type.append("trendline")
+            if has_pattern:
+                structure_type.append("pattern")
+            
+            logger.info(f"   ✅ Structure Gate: Has {', '.join(structure_type)}")
+            return True, ""
+        
+        # No structure detected - this looks like a pure pump
+        reason = "NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)"
+        logger.warning(f"   🚫 {reason}")
+        return False, reason
 
 
 # Singleton instance

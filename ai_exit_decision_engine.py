@@ -19,6 +19,7 @@ from recovery_potential_scorer import recovery_potential_scorer
 from exit_score_composer import exit_score_composer
 from dynamic_exit_threshold import dynamic_exit_threshold
 from hold_time_decay import hold_time_decay
+from technical_exit_guard import technical_exit_guard
 
 logger = logging.getLogger(__name__)
 
@@ -2708,6 +2709,50 @@ class AIExitDecisionEngine:
         historical_context = self._get_similar_historical_contexts(context)
         if historical_context:
             best_action = self._adjust_action_with_historical_learning(best_action, historical_context)
+        
+        # 🛡️ TECHNICAL EXIT GUARD (Dec 27, 2025)
+        # Before finalizing exit, consult the TechnicalExitGuard to check:
+        # 1. Support/resistance position
+        # 2. Chart patterns (triangles, H&S, etc.)
+        # 3. Trendline direction
+        # 4. Consecutive TP prevention at support zones
+        # 5. Historical pattern matching
+        if best_action['type'] in ['partial', 'full']:
+            token_address = context.get('token_address', '')
+            tp_number = context.get('tp_signals_sent', 0) + 1
+            
+            verdict = technical_exit_guard.evaluate_exit(
+                token_address=token_address,
+                context=context,
+                tracking_state=None,  # Will use context data
+                exit_type=best_action['type'],
+                tp_number=tp_number
+            )
+            
+            # Store verdict in context for logging
+            context['technical_verdict'] = verdict.to_dict()
+            
+            if not verdict.allow_exit:
+                # Technical analysis blocks exit - override to HOLD
+                logger.warning(f"🛡️ TECHNICAL GUARD OVERRIDE: {best_action['type'].upper()} → HOLD")
+                logger.warning(f"   Reason: {verdict.reason}")
+                
+                # Switch to hold action with enhanced reasoning
+                if hold_action:
+                    blocked_action = best_action['type']
+                    hold_action['reasoning'] = (
+                        f"🛡️ TECHNICAL GUARD: {blocked_action.upper()} blocked - {verdict.reason}. "
+                        f"Pattern: {verdict.pattern_detected or 'none'} ({verdict.pattern_signal}), "
+                        f"Support: {verdict.support_status}, Trendline: {verdict.trendline_signal}"
+                    )
+                    best_action = hold_action
+            else:
+                # Exit allowed - record TP taken for consecutive TP tracking
+                if best_action['type'] == 'partial':
+                    technical_exit_guard.record_tp_taken(token_address, tp_number)
+                
+                logger.info(f"✅ TECHNICAL GUARD APPROVED: {best_action['type'].upper()}")
+                logger.info(f"   Reason: {verdict.reason}")
         
         return best_action
     
