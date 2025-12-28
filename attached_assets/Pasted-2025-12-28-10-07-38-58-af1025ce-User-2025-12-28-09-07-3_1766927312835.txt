@@ -1,0 +1,88 @@
+2025-12-28 10:07:38.58
+af1025ce
+User
+2025-12-28 09:07:38,586 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] 🛡️ TECHNICAL GUARD: PARTIAL blocked - Bullish trendline intact - consider holding. Pattern: none (neutral), Support: above_support, Trendline: bullish...
+2025-12-28 10:08:38.36
+af1025ce
+User
+2025-12-28 09:08:38,362 - technical_exit_guard - INFO - 🛡️ TECHNICAL GUARD [BLOCK] 9V7jznWg... | Pattern: none (neutral) | Support: above_support | Trendline: bullish | Confidence: 50%
+2025-12-28 10:08:38.36
+af1025ce
+User
+2025-12-28 09:08:38,362 - ai_exit_decision_engine - WARNING - 🛡️ TECHNICAL GUARD OVERRIDE: PARTIAL → HOLD
+2025-12-28 10:14:10.37
+af1025ce
+User
+2025-12-28 09:14:10,370 - ai_exit_decision_engine - INFO - ✅ TECHNICAL GUARD APPROVED: PARTIAL
+2025-12-28 10:14:10.37
+af1025ce
+User
+2025-12-28 09:14:10,370 - technical_exit_guard - INFO - ✅ TECHNICAL GUARD [ALLOW] 9V7jznWg... | Pattern: none (neutral) | Support: above_support | Trendline: neutral | Confidence: 60%
+2025-12-28 11:46:14.47
+af1025ce
+User
+2025-12-28 10:46:14,476 - ai_exit_decision_engine - INFO - ✅ TECHNICAL GUARD APPROVED: PARTIAL
+2025-12-28 12:02:22.69
+af1025ce
+User
+2025-12-28 11:02:22,694 - technical_exit_guard - INFO - 🛡️ TECHNICAL GUARD [BLOCK] 2jkMKiuK... | Pattern: none (neutral) | Support: above_support | Trendline: bullish | Confidence: 50%
+2025-12-28 12:02:22.82
+af1025ce
+User
+2025-12-28 11:02:22,822 - token_monitoring_manager - INFO - 🧠 AI Decision for EXARION: 🛡️ TECHNICAL GUARD: PARTIAL blocked - Bullish trendline intact - consider holding. Pattern: none (neutral), Support: above_support, Trendline: bullish
+2025-12-28 12:11:46.26
+af1025ce
+User
+2025-12-28 11:11:46,268 - ai_exit_decision_engine - INFO - ✅ TECHNICAL GUARD APPROVED: FULL
+2025-12-28 12:39:51.55
+af1025ce
+User
+2025-12-28 11:39:51,559 - ai_exit_decision_engine - WARNING - 🛡️ TECHNICAL GUARD OVERRIDE: PARTIAL → HOLD
+2025-12-28 12:39:51.55
+af1025ce
+User
+2025-12-28 11:39:51,558 - technical_exit_guard - INFO - 🛡️ TECHNICAL GUARD [BLOCK] BDFWVv81... | Pattern: none (neutral) | Support: above_support | Trendline: bullish | Confidence: 50%
+2025-12-28 12:40:49.64
+af1025ce
+User
+2025-12-28 11:40:49,642 - ai_exit_decision_engine - WARNING - 🛡️ TECHNICAL GUARD OVERRIDE: FULL → HOLD
+2025-12-28 12:50:10.15
+af1025ce
+User
+2025-12-28 11:50:10,153 - ai_exit_decision_engine - WARNING - 🛡️ TECHNICAL GUARD OVERRIDE: PARTIAL → HOLD
+2025-12-28 12:50:10.15
+af1025ce
+User
+2025-12-28 11:50:10,153 - technical_exit_guard - INFO - 🛡️ TECHNICAL GUARD [BLOCK] BDFWVv81... | Pattern: none (neutral) | Support: above_support | Trendline: bullish | Confidence: 50%
+2025-12-28 12:50:10.27
+af1025ce
+User
+2025-12-28 11:50:10,277 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - 🛡️ TECHNICAL GUARD: PARTIAL blocked - Bullish trendline intact - consider holding. Pattern: none (ne
+2025-12-28 12:50:10.27
+af1025ce
+User
+2025-12-28 11:50:10,277 - token_monitoring_manager - INFO - 🧠 AI Decision for DO: 🛡️ TECHNICAL GUARD: PARTIAL blocked - Bullish trendline intact - consider holding. Pattern: none (neutral), Support: above_support, Trendline: bullish
+2025-12-28 12:50:10.27
+af1025ce
+User
+2025-12-28 11:50:10,277 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] 🛡️ TECHNICAL GUARD: PARTIAL blocked - Bullish trendline intact - consider holding. Pattern: none (neutral), Support: above_support, Trendline: bullish...
+2025-12-28 13:57:19.94
+af1025ce
+User
+2025-12-28 12:57:19,947 - ai_exit_decision_engine - INFO - ✅ TECHNICAL GUARD APPROVED: FULL
+2025-12-28 13:57:19.94
+af1025ce
+User
+2025-12-28 12:57:19,947 - technical_exit_guard - INFO - ✅ TECHNICAL GUARD [ALLOW] tg7jBMRU... | Pattern: none (neutral) | Support: above_support | Trendline: neutral | Confidence: 60%
+2025-12-28 14:04:56.52
+af1025ce
+User
+2025-12-28 13:04:56,521 - ai_exit_decision_engine - WARNING - 🛡️ TECHNICAL GUARD OVERRIDE: PARTIAL → HOLD
+2025-12-28 14:04:56.52
+af1025ce
+User
+2025-12-28 13:04:56,520 - technical_exit_guard - INFO - 🛡️ TECHNICAL GUARD [BLOCK] JEHoVK5w... | Pattern: none (neutral) | Support: above_support | Trendline: bullish | Confidence: 50%
+2025-12-28 14:04:56.64
+af1025ce
+User
+2025-12-28 13:04:56,645 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - 🛡️ TECHNICAL GUARD: PARTIAL blocked - Bullish trendline intact - consider holding. Pattern: none (ne

@@ -1,0 +1,92 @@
+2025-12-28 12:55:56.90
+af1025ce
+User
+2025-12-28 11:55:56,909 - chart_analyzer - INFO - 🔍 Starting chart analysis for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:55:57.65
+af1025ce
+User
+2025-12-28 11:55:57,657 - chart_analyzer - INFO - Retrieved price history for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump: 4 data points
+2025-12-28 12:55:59.96
+af1025ce
+User
+2025-12-28 11:55:59,962 - chart_analyzer - INFO - Using cached price history for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:56:17.63
+af1025ce
+User
+2025-12-28 11:56:17,637 - chart_analyzer - INFO - 🔍 Starting chart analysis for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:56:18.09
+af1025ce
+User
+2025-12-28 11:56:18,098 - chart_analyzer - INFO - Retrieved price history for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump: 4 data points
+2025-12-28 12:56:34.39
+af1025ce
+User
+2025-12-28 11:56:34,391 - chart_analyzer - INFO - 🔍 Starting chart analysis for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:56:34.85
+af1025ce
+User
+2025-12-28 11:56:34,852 - chart_analyzer - INFO - Retrieved price history for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump: 4 data points
+2025-12-28 12:56:51.12
+af1025ce
+User
+2025-12-28 11:56:51,122 - chart_analyzer - INFO - 🔍 Starting chart analysis for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:56:51.59
+af1025ce
+User
+2025-12-28 11:56:51,595 - chart_analyzer - INFO - Retrieved price history for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump: 4 data points
+2025-12-28 12:57:07.97
+af1025ce
+User
+2025-12-28 11:57:07,978 - chart_analyzer - INFO - 🔍 Starting chart analysis for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:57:08.44
+af1025ce
+User
+2025-12-28 11:57:08,447 - chart_analyzer - INFO - Retrieved price history for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump: 4 data points
+2025-12-28 12:57:09.06
+af1025ce
+User
+2025-12-28 11:57:09,061 - chart_analyzer - INFO - 🔍 Starting chart analysis for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:57:09.52
+af1025ce
+User
+2025-12-28 11:57:09,524 - chart_analyzer - INFO - Retrieved price history for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump: 4 data points
+2025-12-28 12:57:10.13
+af1025ce
+User
+2025-12-28 11:57:10,135 - chart_analyzer - INFO - Using cached price history for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:57:15.02
+af1025ce
+User
+2025-12-28 11:57:15,022 - unified_sender - INFO - 💾 [DATABASE EXIT DATA] Address: BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump, Max ROI: 180.9%, Hours: N/Ah
+2025-12-28 12:57:16.50
+af1025ce
+User
+2025-12-28 11:57:16,501 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:57:16.50
+af1025ce
+User
+2025-12-28 11:57:16,501 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:57:16.71
+af1025ce
+User
+2025-12-28 11:57:16,709 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 5 exit(s) for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:57:16.92
+af1025ce
+User
+2025-12-28 11:57:16,924 - unified_sender - INFO - ✅ [TOKEN PERFORMANCE] Found EntryChartPatterns data for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:57:22.82
+af1025ce
+User
+2025-12-28 11:57:22,822 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Starting auto-update for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:57:22.82
+af1025ce
+User
+2025-12-28 11:57:22,822 - unified_sender - ERROR - 📊 [TRACE] _update_token_performance CALLED for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:57:23.03
+af1025ce
+User
+2025-12-28 11:57:23,031 - unified_sender - INFO - 📊 [TOKEN PERFORMANCE] Found 6 exit(s) for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump
+2025-12-28 12:57:23.24
+af1025ce
+User
+2025-12-28 11:57:23,246 - unified_sender - INFO - ✅ [TOKEN PERFORMANCE] Found EntryChartPatterns data for BDFWVv81cXMRS4qru3gDTtseJJFwZDKfH3GRotVpump

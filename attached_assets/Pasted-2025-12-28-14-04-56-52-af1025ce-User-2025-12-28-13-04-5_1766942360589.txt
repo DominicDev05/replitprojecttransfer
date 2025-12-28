@@ -1,0 +1,100 @@
+2025-12-28 14:04:56.52
+af1025ce
+User
+2025-12-28 13:04:56,521 - ai_exit_decision_engine - WARNING - 🛡️ TECHNICAL GUARD OVERRIDE: PARTIAL → HOLD
+2025-12-28 14:04:56.52
+af1025ce
+User
+2025-12-28 13:04:56,520 - technical_exit_guard - INFO - 🛡️ TECHNICAL GUARD [BLOCK] JEHoVK5w... | Pattern: none (neutral) | Support: above_support | Trendline: bullish | Confidence: 50%
+2025-12-28 14:04:56.64
+af1025ce
+User
+2025-12-28 13:04:56,645 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - 🛡️ TECHNICAL GUARD: PARTIAL blocked - Bullish trendline intact - consider holding. Pattern: none (ne
+2025-12-28 15:12:45.09
+af1025ce
+User
+2025-12-28 14:12:45,099 - technical_exit_guard - INFO - 🛡️ TECHNICAL GUARD [BLOCK] 2BzesQaE... | Pattern: none (neutral) | Support: above_support | Trendline: bullish | Confidence: 50%
+2025-12-28 15:12:45.09
+af1025ce
+User
+2025-12-28 14:12:45,099 - ai_exit_decision_engine - WARNING - 🛡️ TECHNICAL GUARD OVERRIDE: PARTIAL → HOLD
+2025-12-28 15:12:45.24
+af1025ce
+User
+2025-12-28 14:12:45,245 - token_monitoring_manager - INFO - 🧠 AI Decision for BabyShark: 🛡️ TECHNICAL GUARD: PARTIAL blocked - Bullish trendline intact - consider holding. Pattern: none (neutral), Support: above_support, Trendline: bullish
+2025-12-28 15:12:45.24
+af1025ce
+User
+2025-12-28 14:12:45,244 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - 🛡️ TECHNICAL GUARD: PARTIAL blocked - Bullish trendline intact - consider holding. Pattern: none (ne
+2025-12-28 15:12:45.24
+af1025ce
+User
+2025-12-28 14:12:45,245 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] 🛡️ TECHNICAL GUARD: PARTIAL blocked - Bullish trendline intact - consider holding. Pattern: none (neutral), Support: above_support, Trendline: bullish...
+2025-12-28 15:14:00.29
+af1025ce
+User
+2025-12-28 14:14:00,291 - technical_exit_guard - INFO - 🛡️ TECHNICAL GUARD [BLOCK] 2BzesQaE... | Pattern: none (neutral) | Support: near_support | Trendline: bullish | Confidence: 80%
+2025-12-28 15:14:00.29
+af1025ce
+User
+2025-12-28 14:14:00,291 - ai_exit_decision_engine - WARNING - 🛡️ TECHNICAL GUARD OVERRIDE: PARTIAL → HOLD
+2025-12-28 15:14:00.43
+af1025ce
+User
+2025-12-28 14:14:00,435 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] 🛡️ TECHNICAL GUARD: PARTIAL blocked - At near_support with bullish trendline - expect bounce. Pattern: none (neutral), Support: near_support, Trendline: bullish...
+2025-12-28 15:15:58.70
+af1025ce
+User
+2025-12-28 14:15:58,709 - technical_exit_guard - INFO - 🛡️ TECHNICAL GUARD [BLOCK] 2BzesQaE... | Pattern: none (neutral) | Support: near_support | Trendline: neutral | Confidence: 60%
+2025-12-28 15:17:17.89
+af1025ce
+User
+2025-12-28 14:17:17,899 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] 🛡️ TECHNICAL GUARD: PARTIAL blocked - Bullish trendline intact - consider holding. Pattern: none (neutral), Support: above_support, Trendline: bullish...
+2025-12-28 15:17:17.89
+af1025ce
+User
+2025-12-28 14:17:17,899 - token_monitoring_manager - INFO - 🧠 AI Decision for BabyShark: 🛡️ TECHNICAL GUARD: PARTIAL blocked - Bullish trendline intact - consider holding. Pattern: none (neutral), Support: above_support, Trendline: bullish
+2025-12-28 15:24:16.76
+af1025ce
+User
+2025-12-28 14:24:16,765 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - 🛡️ TECHNICAL GUARD: PARTIAL blocked - At near_support - need bearish evidence to exit (none found).
+2025-12-28 15:26:17.37
+af1025ce
+User
+2025-12-28 14:26:17,372 - technical_exit_guard - INFO - ✅ TECHNICAL GUARD [ALLOW] 2BzesQaE... | Pattern: none (neutral) | Support: above_support | Trendline: neutral | Confidence: 60%
+2025-12-28 15:41:01.14
+af1025ce
+User
+2025-12-28 14:41:01,144 - technical_exit_guard - INFO - 🛡️ TECHNICAL GUARD [BLOCK] 2BzesQaE... | Pattern: none (neutral) | Support: at_support | Trendline: neutral | Confidence: 60%
+2025-12-28 16:22:43.84
+af1025ce
+User
+2025-12-28 15:22:43,841 - token_monitoring_manager - INFO - 🧠 AI Decision for FISH: 🛡️ TECHNICAL GUARD: PARTIAL blocked - At near_support with bullish trendline - expect bounce. Pattern: none (neutral), Support: near_support, Trendline: bullish
+2025-12-28 16:22:43.84
+af1025ce
+User
+2025-12-28 15:22:43,841 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] 🛡️ TECHNICAL GUARD: PARTIAL blocked - At near_support with bullish trendline - expect bounce. Pattern: none (neutral), Support: near_support, Trendline: bullish...
+2025-12-28 16:24:00.53
+af1025ce
+User
+2025-12-28 15:24:00,537 - ai_exit_decision_engine - INFO - ✅ TECHNICAL GUARD APPROVED: PARTIAL
+2025-12-28 16:24:00.53
+af1025ce
+User
+2025-12-28 15:24:00,537 - technical_exit_guard - INFO - ✅ TECHNICAL GUARD [ALLOW] 8F1pUgQD... | Pattern: none (neutral) | Support: above_support | Trendline: neutral | Confidence: 60%
+2025-12-28 16:25:09.20
+af1025ce
+User
+2025-12-28 15:25:09,208 - technical_exit_guard - INFO - ✅ TECHNICAL GUARD [ALLOW] 8F1pUgQD... | Pattern: none (neutral) | Support: above_support | Trendline: neutral | Confidence: 60%
+2025-12-28 16:38:25.22
+af1025ce
+User
+2025-12-28 15:38:25,227 - technical_exit_guard - INFO - ✅ TECHNICAL GUARD [ALLOW] 8F1pUgQD... | Pattern: none (neutral) | Support: above_support | Trendline: neutral | Confidence: 60%
+2025-12-28 16:38:25.22
+af1025ce
+User
+2025-12-28 15:38:25,227 - ai_exit_decision_engine - INFO - ✅ TECHNICAL GUARD APPROVED: PARTIAL
+2025-12-28 16:49:35.53
+af1025ce
+User
+2025-12-28 15:49:35,536 - ai_exit_decision_engine - INFO - ✅ TECHNICAL GUARD APPROVED: FULL

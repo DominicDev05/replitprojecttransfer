@@ -1,0 +1,96 @@
+2025-12-28 12:09:35.28
+af1025ce
+User
+2025-12-28 11:09:35,286 - chart_analyzer - INFO - Retrieved price history for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump: 4 data points
+2025-12-28 12:09:51.51
+af1025ce
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump?timestamp=1766920200000",
+2025-12-28 12:09:51.51
+af1025ce
+User
+2025-12-28 11:09:51,511 - chart_analyzer - INFO - 🔍 Starting chart analysis for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump
+2025-12-28 12:09:51.99
+af1025ce
+User
+2025-12-28 11:09:51,994 - chart_analyzer - INFO - Retrieved price history for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump: 4 data points
+2025-12-28 12:10:08.24
+af1025ce
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump?timestamp=1766920200000",
+2025-12-28 12:10:08.24
+af1025ce
+User
+2025-12-28 11:10:08,248 - chart_analyzer - INFO - 🔍 Starting chart analysis for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump
+2025-12-28 12:10:08.70
+af1025ce
+User
+2025-12-28 11:10:08,706 - chart_analyzer - INFO - Retrieved price history for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump: 4 data points
+2025-12-28 12:10:29.80
+af1025ce
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump?timestamp=1766920200000",
+2025-12-28 12:10:30.28
+af1025ce
+User
+2025-12-28 11:10:30,286 - chart_analyzer - INFO - Retrieved price history for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump: 4 data points
+2025-12-28 12:10:30.97
+af1025ce
+User
+2025-12-28 11:10:30,976 - chart_analyzer - INFO - 🔍 Starting chart analysis for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump
+2025-12-28 12:10:31.44
+af1025ce
+User
+2025-12-28 11:10:31,439 - chart_analyzer - INFO - Retrieved price history for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump: 4 data points
+2025-12-28 12:10:32.05
+af1025ce
+User
+2025-12-28 11:10:32,053 - chart_analyzer - INFO - Using cached price history for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump
+2025-12-28 12:10:51.76
+af1025ce
+User
+2025-12-28 11:10:51,764 - chart_analyzer - INFO - 🔍 Starting chart analysis for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump
+2025-12-28 12:10:51.76
+af1025ce
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump?timestamp=1766920200000",
+2025-12-28 12:10:52.23
+af1025ce
+User
+2025-12-28 11:10:52,232 - chart_analyzer - INFO - Retrieved price history for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump: 4 data points
+2025-12-28 12:11:25.19
+af1025ce
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump?timestamp=1766920200000",
+2025-12-28 12:11:25.19
+af1025ce
+User
+2025-12-28 11:11:25,195 - chart_analyzer - INFO - 🔍 Starting chart analysis for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump
+2025-12-28 12:11:25.65
+af1025ce
+User
+2025-12-28 11:11:25,655 - chart_analyzer - INFO - Retrieved price history for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump: 4 data points
+2025-12-28 12:11:41.99
+af1025ce
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump?timestamp=1766920200000",
+2025-12-28 12:11:41.99
+af1025ce
+User
+2025-12-28 11:11:41,994 - chart_analyzer - INFO - 🔍 Starting chart analysis for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump
+2025-12-28 12:11:42.46
+af1025ce
+User
+2025-12-28 11:11:42,466 - chart_analyzer - INFO - Retrieved price history for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump: 4 data points
+2025-12-28 12:11:43.07
+af1025ce
+User
+2025-12-28 11:11:43,077 - chart_analyzer - INFO - 🔍 Starting chart analysis for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump
+2025-12-28 12:11:43.53
+af1025ce
+User
+2025-12-28 11:11:43,539 - chart_analyzer - INFO - Retrieved price history for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump: 4 data points
+2025-12-28 14:53:25.81
+af1025ce
+User
+2025-12-28 13:53:25,814 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for 2jkMKiuKmcuQUa9pdRqSByhGGSwDwLuKuCZUppR1pump

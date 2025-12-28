@@ -1,0 +1,48 @@
+2025-12-27 17:31:00.25
+af1025ce
+User
+2025-12-27 16:31:00,251 - entry_gates - WARNING - 🚫 Entry gates FAILED for Revenger: NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2025-12-27 17:31:00.25
+af1025ce
+User
+2025-12-27 16:31:00,250 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2025-12-28 00:21:06.80
+af1025ce
+User
+2025-12-27 23:21:06,808 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2025-12-28 00:21:06.80
+af1025ce
+User
+2025-12-27 23:21:06,808 - entry_gates - WARNING - 🚫 Entry gates FAILED for Zoria by ElizaOS: NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2025-12-28 03:10:10.44
+af1025ce
+User
+2025-12-28 02:10:10,441 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2025-12-28 03:10:10.44
+af1025ce
+User
+2025-12-28 02:10:10,442 - entry_gates - WARNING - 🚫 Entry gates FAILED for Official Nick Shirley support : NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2025-12-28 03:10:10.44
+af1025ce
+User
+2025-12-28 02:10:10,442 - start_bot - WARNING - 🚫 ENTRY GATE: Official Nick Shirley support - Entry gates failed: NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2025-12-28 07:48:26.44
+af1025ce
+User
+2025-12-28 06:48:26,441 - start_bot - WARNING - 🚫 ENTRY GATE: PAWN.FUN - Entry gates failed: NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2025-12-28 07:48:26.44
+af1025ce
+User
+2025-12-28 06:48:26,440 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2025-12-28 10:59:20.64
+af1025ce
+User
+2025-12-28 09:59:20,646 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2025-12-28 10:59:20.64
+af1025ce
+User
+2025-12-28 09:59:20,646 - start_bot - WARNING - 🚫 ENTRY GATE: Moby Dih - Entry gates failed: NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2025-12-28 10:59:20.64
+af1025ce
+User
+2025-12-28 09:59:20,646 - entry_gates - WARNING - 🚫 Entry gates FAILED for Moby Dih: NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)

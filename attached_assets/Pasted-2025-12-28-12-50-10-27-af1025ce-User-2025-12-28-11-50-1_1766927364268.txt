@@ -1,0 +1,96 @@
+2025-12-28 12:50:10.27
+af1025ce
+User
+2025-12-28 11:50:10,277 - token_monitoring_manager - INFO - 🧠 AI Decision for DO: 🛡️ TECHNICAL GUARD: PARTIAL blocked - Bullish trendline intact - consider holding. Pattern: none (neutral), Support: above_support, Trendline: bullish
+2025-12-28 12:50:10.27
+af1025ce
+User
+2025-12-28 11:50:10,277 - ai_exit_decision_engine - INFO - 💬 [EXIT REASONING] 🛡️ TECHNICAL GUARD: PARTIAL blocked - Bullish trendline intact - consider holding. Pattern: none (neutral), Support: above_support, Trendline: bullish...
+2025-12-28 13:47:20.70
+af1025ce
+User
+2025-12-28 12:47:20,705 - ai_exit_decision_engine - INFO - Support: 7.301191176399401e-05, Trend: uptrend
+2025-12-28 13:48:56.34
+af1025ce
+User
+2025-12-28 12:48:56,349 - ai_exit_decision_engine - INFO - Support: 0.00010778241995930776, Trend: uptrend
+2025-12-28 13:52:32.03
+af1025ce
+User
+2025-12-28 12:52:32,033 - ai_exit_decision_engine - INFO - Support: 0.0002511909640737809, Trend: uptrend
+2025-12-28 13:52:56.13
+af1025ce
+User
+2025-12-28 12:52:56,136 - ai_exit_decision_engine - INFO - Support: 8.335901334598773e-05, Trend: uptrend
+2025-12-28 13:53:25.96
+af1025ce
+User
+2025-12-28 12:53:25,969 - ai_exit_decision_engine - INFO - Support: 6.785840225067947e-05, Trend: uptrend
+2025-12-28 13:54:11.44
+af1025ce
+User
+2025-12-28 12:54:11,445 - ai_exit_decision_engine - INFO - Support: 9.46338452408007e-05, Trend: uptrend
+2025-12-28 13:55:34.97
+af1025ce
+User
+2025-12-28 12:55:34,973 - ai_exit_decision_engine - INFO - Support: 9.965606408568695e-05, Trend: uptrend
+2025-12-28 13:57:07.93
+af1025ce
+User
+2025-12-28 12:57:07,932 - ai_exit_decision_engine - INFO - Support: 9.301970894662669e-05, Trend: uptrend
+2025-12-28 13:57:19.94
+af1025ce
+User
+2025-12-28 12:57:19,947 - technical_exit_guard - INFO - ✅ TECHNICAL GUARD [ALLOW] tg7jBMRU... | Pattern: none (neutral) | Support: above_support | Trendline: neutral | Confidence: 60%
+2025-12-28 13:59:10.13
+af1025ce
+User
+2025-12-28 12:59:10,133 - ai_exit_decision_engine - INFO - Support: 6.745975450791003e-05, Trend: uptrend
+2025-12-28 14:00:06.74
+af1025ce
+User
+2025-12-28 13:00:06,746 - ai_exit_decision_engine - INFO - Support: 9.92360452607312e-05, Trend: uptrend
+2025-12-28 14:01:30.29
+af1025ce
+User
+2025-12-28 13:01:30,290 - ai_exit_decision_engine - INFO - Support: 6.66178921931109e-05, Trend: uptrend
+2025-12-28 14:02:32.80
+af1025ce
+User
+2025-12-28 13:02:32,804 - ai_exit_decision_engine - INFO - Support: 0.00011429839039815286, Trend: uptrend
+2025-12-28 14:02:40.86
+af1025ce
+User
+2025-12-28 13:02:40,863 - ai_exit_decision_engine - INFO - Support: 6.486028486214861e-05, Trend: uptrend
+2025-12-28 14:03:42.46
+af1025ce
+User
+2025-12-28 13:03:42,461 - ai_exit_decision_engine - INFO - Support: 8.996733737321244e-05, Trend: uptrend
+2025-12-28 14:03:50.70
+af1025ce
+User
+2025-12-28 13:03:50,705 - ai_exit_decision_engine - INFO - Support: 6.479868784935576e-05, Trend: uptrend
+2025-12-28 14:04:52.44
+af1025ce
+User
+2025-12-28 13:04:52,440 - ai_exit_decision_engine - INFO - Support: 9.641288018094211e-05, Trend: uptrend
+2025-12-28 14:04:56.52
+af1025ce
+User
+2025-12-28 13:04:56,520 - technical_exit_guard - INFO - 🛡️ TECHNICAL GUARD [BLOCK] JEHoVK5w... | Pattern: none (neutral) | Support: above_support | Trendline: bullish | Confidence: 50%
+2025-12-28 14:05:00.57
+af1025ce
+User
+2025-12-28 13:05:00,575 - ai_exit_decision_engine - INFO - Support: 6.280712329413797e-05, Trend: uptrend
+2025-12-28 14:06:10.82
+af1025ce
+User
+2025-12-28 13:06:10,825 - ai_exit_decision_engine - INFO - Support: 6.347542267100717e-05, Trend: uptrend
+2025-12-28 14:07:20.77
+af1025ce
+User
+2025-12-28 13:07:20,779 - ai_exit_decision_engine - INFO - Support: 6.049548199522565e-05, Trend: uptrend
+2025-12-28 14:08:30.53
+af1025ce
+User
+2025-12-28 13:08:30,535 - ai_exit_decision_engine - INFO - Support: 6.121469824018034e-05, Trend: uptrend

@@ -1,0 +1,96 @@
+2025-12-28 17:58:45.38
+af1025ce
+User
+2025-12-28 16:58:45,389 - pumpfun_security_gate - ERROR - 💀 LP Burned: 100.0%, LP Locked: 0.0%
+2025-12-28 17:58:45.38
+af1025ce
+User
+2025-12-28 16:58:45,388 - pumpfun_security_gate - ERROR - 📍 DEX: pumpswap - RugCheck: LP burned 100.0%
+2025-12-28 17:58:45.38
+af1025ce
+User
+2025-12-28 16:58:45,389 - pumpfun_security_gate - ERROR - 🔒 Risk Score: 11500, Level: Unknown
+2025-12-28 18:01:51.02
+af1025ce
+User
+2025-12-28 17:01:51,027 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 20 holder funding sources (max 20)...
+2025-12-28 18:01:52.36
+af1025ce
+User
+2025-12-28 17:01:52,365 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: PGgi75bZ REJECTED - insider_cluster_blocked (4.07s)
+2025-12-28 18:01:52.36
+af1025ce
+User
+2025-12-28 17:01:52,365 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: Cluster ≥18% = insider accumulation pattern (no sell check needed)
+2025-12-28 18:01:52.36
+af1025ce
+User
+2025-12-28 17:01:52,365 - pumpfun_security_gate - ERROR - 🚨 Source wallet: Evaw1ooD4unjDjQBPEJ6x1ReetsoUNHeC9xmJN3ktnuu
+2025-12-28 18:01:52.36
+af1025ce
+User
+2025-12-28 17:01:52,365 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 11 wallets from source Evaw1ooD... holding 23.8% (threshold=45%)
+2025-12-28 18:01:52.36
+af1025ce
+User
+2025-12-28 17:01:52,365 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: PGgi75bZ - insider_cluster_blocked
+2025-12-28 18:01:52.36
+af1025ce
+User
+2025-12-28 17:01:52,365 - pumpfun_security_gate - ERROR - 🚨 INSIDER CLUSTER BLOCKED: PGgi75bZ - 11 wallets from same source hold 23.8% (≥18%)
+2025-12-28 18:01:52.91
+af1025ce
+User
+2025-12-28 17:01:52,919 - pumpfun_security_gate - INFO - 📍 Graduation status: graduated_to_pumpswap
+2025-12-28 18:01:55.36
+af1025ce
+User
+2025-12-28 17:01:55,366 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 13 holder funding sources (max 20)...
+2025-12-28 18:01:55.85
+af1025ce
+User
+2025-12-28 17:01:55,852 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): BwuiJYdi - Top1=1.3%, Top5=6.3%, Top10=12.2%
+2025-12-28 18:01:55.85
+af1025ce
+User
+2025-12-28 17:01:55,852 - pumpfun_security_gate - INFO - ✅ Cluster check passed: BwuiJYdi (DEX=pumpswap)
+2025-12-28 18:01:55.85
+af1025ce
+User
+2025-12-28 17:01:55,852 - pumpfun_security_gate - INFO - ✅ CONCENTRATION PASSED: BwuiJYdi - Top1=1.3% (≤35%), Top3=3.8% (≤55%), Top5=6.3% (≤65%)
+2025-12-28 18:01:55.85
+af1025ce
+User
+2025-12-28 17:01:55,852 - pumpfun_security_gate - INFO - 💧 LP EXCLUDED (heuristic): BwuiJYdi - Skipped top 2 holders (79.3%) as likely LP/bonding curve
+2025-12-28 18:01:55.85
+af1025ce
+User
+2025-12-28 17:01:55,853 - pumpfun_security_gate - INFO - 📊 Unknown APIs: goplus (non-blocking since critical checks passed)
+2025-12-28 18:01:55.85
+af1025ce
+User
+2025-12-28 17:01:55,853 - pumpfun_security_gate - INFO - 📍 DEX: pumpswap
+2025-12-28 18:01:55.85
+af1025ce
+User
+2025-12-28 17:01:55,853 - pumpfun_security_gate - INFO - ✅ Passed checks: origin, on_chain, holders
+2025-12-28 18:01:55.85
+af1025ce
+User
+2025-12-28 17:01:55,853 - pumpfun_security_gate - INFO - ✅ NON-PUMPFUN PASS (PARTIAL): BwuiJYdi - UNKNOWN APIs allowed (critical checks passed)
+2025-12-28 18:01:55.85
+af1025ce
+User
+2025-12-28 17:01:55,854 - pumpfun_security_gate - ERROR - 📍 DEX: pumpswap - RugCheck: LP burned 100.0%
+2025-12-28 18:01:55.85
+af1025ce
+User
+2025-12-28 17:01:55,854 - pumpfun_security_gate - ERROR - 💀 LP Burned: 100.0%, LP Locked: 0.0%
+2025-12-28 18:01:55.85
+af1025ce
+User
+2025-12-28 17:01:55,853 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: BwuiJYdi - PUMPSWAP UNLOCKED LP (RugCheck)
+2025-12-28 18:01:55.85
+af1025ce
+User
+2025-12-28 17:01:55,854 - pumpfun_security_gate - ERROR - 🔒 Risk Score: 11500, Level: Unknown
