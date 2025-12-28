@@ -648,12 +648,17 @@ class HolderConcentrationAnalyzer:
                 logger.warning(f"⚠️ Helius: API error {response.status_code} for {token_address[:8]}")
                 
         except requests.Timeout:
-            logger.warning(f"⏱️ Helius timeout for {token_address[:8]} (proceeding with Pump.fun protection)")
+            logger.error(f"⏱️ HELIUS TIMEOUT: {token_address[:8]} - Cluster detection UNAVAILABLE!")
+            logger.error(f"   🚨 This token will proceed WITHOUT cluster verification - higher rug risk")
         except Exception as e:
-            logger.warning(f"⚠️ Helius error for {token_address[:8]}: {e} (proceeding with Pump.fun protection)")
+            logger.error(f"⚠️ HELIUS ERROR: {token_address[:8]} - {e}")
+            logger.error(f"   🚨 Cluster detection UNAVAILABLE - higher rug risk")
         
         # Step 3: Run cluster detection if we have data
+        # 🔥 FIX Dec 28, 2025: Track cluster detection failure for penalty/blocking
         cluster_check_status = "not_run"
+        cluster_detection_failed = False
+        
         if largest_accounts and total_supply > 0:
             # 🔥 DEX-AWARE: Pass DEX info for threshold decision
             threshold_used = self.cluster_max_allowed_pct_pumpfun if is_pumpfun_origin else self.cluster_max_allowed_pct_raydium
@@ -670,11 +675,15 @@ class HolderConcentrationAnalyzer:
                 logger.info(f"✅ Cluster check passed: {token_address[:8]} (DEX={dex_id or 'unknown'})")
                 
             except Exception as e:
-                logger.warning(f"⚠️ Cluster detection error: {token_address[:8]} - {e}")
+                logger.error(f"🚨 CLUSTER DETECTION ERROR: {token_address[:8]} - {e}")
                 cluster_check_status = f"error_{type(e).__name__}"
+                cluster_detection_failed = True
         else:
             cluster_check_status = "no_helius_data"
-            logger.warning(f"⚠️ Cluster check skipped (no Helius data): {token_address[:8]}")
+            cluster_detection_failed = True
+            logger.error(f"🚨 CLUSTER CHECK SKIPPED: {token_address[:8]} - No Helius data available!")
+            logger.error(f"   ⚠️ This token is proceeding WITHOUT cluster verification")
+            logger.error(f"   ⚠️ If this is a coordinated wallet rug, we won't catch it")
         
         # Step 4: Calculate holder concentration metrics
         # 🔥 FIX Dec 12, 2025: EXCLUDE LP/POOL ADDRESSES from concentration calculation
@@ -804,12 +813,21 @@ class HolderConcentrationAnalyzer:
             whale_activity_tier = 'distribution'
             whale_buy_ratio = 0.3
         
+        # 🔥 FIX Dec 28, 2025: Flag cluster detection failure for confidence penalty
+        # If cluster detection failed, the token is higher risk (can't verify no coordinated wallets)
+        cluster_confidence_penalty = 0.15 if cluster_detection_failed else 0.0  # 15% penalty when cluster check fails
+        
+        if cluster_detection_failed:
+            logger.warning(f"⚠️ CLUSTER DETECTION PENALTY: {token_address[:8]} gets -15% confidence (cluster check failed)")
+        
         result = SecurityCheckResponse(
             result=CheckResult.PASS,
             reason="holder_check_passed",
             details={
                 'holder_data_source': holder_data_source,
                 'cluster_check': cluster_check_status,
+                'cluster_detection_failed': cluster_detection_failed,  # 🆕 Dec 28: For downstream penalty
+                'cluster_confidence_penalty': cluster_confidence_penalty,  # 🆕 Dec 28: 15% penalty if failed
                 'pump_fun_protected': True,
                 # 🆕 Dec 9/12, 2025: AI learning sub-factors with top3
                 'top_holder_pct': top_holder_pct,
