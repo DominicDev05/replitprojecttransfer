@@ -1859,6 +1859,192 @@ class AIExitDecisionEngine:
         elif resistance == 'significant_resistance':
             score -= 0.1
         
+        # 🆕 Dec 28, 2025: SMART TECHNICAL ANALYSIS INTEGRATION
+        # Integrate accumulation zone, RSI divergence, and volume trend analysis
+        # These prevent premature exits (Blue Whale/Duve) and catch tops (Daycare Owners)
+        try:
+            token_address = context.get('token_address', '')
+            current_price = context.get('current_price', 0)
+            support_level = context.get('support_level', 0)
+            resistance_level = context.get('resistance_level', 0)
+            price_history = context.get('price_history', [])
+            volume_history = context.get('volume_history', [])
+            
+            if token_address and current_price > 0:
+                # Import detection functions (these are synchronous and don't use async sessions)
+                from chart_analyzer import ChartAnalyzer
+                analyzer = ChartAnalyzer()  # Session is lazy-loaded, not created in __init__
+                
+                # === ACCUMULATION ZONE DETECTION ===
+                # Boost hold score when in accumulation pattern (higher lows between S/R)
+                if support_level > 0 and resistance_level > 0 and price_history:
+                    accumulation_result = analyzer.detect_accumulation_zone(
+                        prices=price_history,
+                        current_price=current_price,
+                        support_level=support_level,
+                        resistance_level=resistance_level
+                    )
+                    
+                    context['accumulation_analysis'] = accumulation_result
+                    
+                    if accumulation_result.get('is_accumulating'):
+                        # In accumulation zone - STRONG HOLD signal
+                        accum_confidence = accumulation_result.get('confidence', 0)
+                        accum_boost = 0.35 * accum_confidence  # Up to +0.35 boost
+                        score += accum_boost
+                        
+                        trend_type = accumulation_result.get('trend_within_range', 'consolidation')
+                        logger.info(f"📈 ACCUMULATION ZONE HOLD BOOST: +{accum_boost:.2f}")
+                        logger.info(f"   Pattern: {trend_type}, Higher lows: {accumulation_result.get('higher_lows_count', 0)}")
+                        logger.info(f"   Confidence: {accum_confidence:.0%}, Range: {accumulation_result.get('range_width_pct', 0):.1f}%")
+                        
+                        if accumulation_result.get('breakout_imminent'):
+                            logger.info(f"   ⚡ BREAKOUT IMMINENT: Price near resistance after accumulation - HOLD for breakout!")
+                            score += 0.15  # Extra boost for potential breakout
+                
+                # === RSI DIVERGENCE DETECTION ===
+                # Bearish divergence = reduce hold (momentum weakening despite price increase)
+                # Bullish divergence = boost hold (selling pressure weakening)
+                if price_history and len(price_history) >= 14:
+                    rsi_result = analyzer.detect_rsi_divergence(prices=price_history)
+                    context['rsi_divergence'] = rsi_result
+                    
+                    if rsi_result.get('has_bearish_divergence'):
+                        # BEARISH DIVERGENCE: Price up but momentum fading - prepare for exit
+                        strength = rsi_result.get('divergence_strength', 'weak')
+                        if strength == 'strong':
+                            score -= 0.40
+                            logger.warning(f"⚠️ STRONG BEARISH RSI DIVERGENCE: -{0.40:.2f} hold penalty")
+                        elif strength == 'moderate':
+                            score -= 0.25
+                            logger.warning(f"⚠️ MODERATE BEARISH RSI DIVERGENCE: -{0.25:.2f} hold penalty")
+                        else:
+                            score -= 0.10
+                            logger.warning(f"⚠️ WEAK BEARISH RSI DIVERGENCE: -{0.10:.2f} hold penalty")
+                        logger.warning(f"   Momentum fading despite price increase - consider partial exit")
+                        
+                    elif rsi_result.get('has_bullish_divergence'):
+                        # BULLISH DIVERGENCE: Selling pressure weakening - hold for reversal
+                        strength = rsi_result.get('divergence_strength', 'weak')
+                        if strength == 'strong':
+                            score += 0.30
+                            logger.info(f"📈 STRONG BULLISH RSI DIVERGENCE: +{0.30:.2f} hold boost")
+                        elif strength == 'moderate':
+                            score += 0.20
+                            logger.info(f"📈 MODERATE BULLISH RSI DIVERGENCE: +{0.20:.2f} hold boost")
+                        else:
+                            score += 0.10
+                            logger.info(f"📈 WEAK BULLISH RSI DIVERGENCE: +{0.10:.2f} hold boost")
+                        logger.info(f"   Selling pressure weakening - hold for potential reversal")
+                
+                # === VOLUME TREND ANALYSIS ===
+                # Distribution warning: Price up + volume down = weak trend, exit
+                # Healthy rally: Price up + volume up = strong trend, hold
+                if volume_history and price_history and len(volume_history) >= 5:
+                    volume_result = analyzer.analyze_volume_trend(
+                        volumes=volume_history,
+                        prices=price_history
+                    )
+                    context['volume_analysis'] = volume_result
+                    
+                    if volume_result.get('distribution_warning'):
+                        # DISTRIBUTION: Price rising but volume falling = sellers exiting
+                        score -= 0.30
+                        logger.warning(f"⚠️ DISTRIBUTION WARNING: -{0.30:.2f} hold penalty")
+                        logger.warning(f"   Price rising but volume declining ({volume_result.get('volume_change_pct', 0):.1f}%) - weak trend")
+                        
+                    elif volume_result.get('accumulation_signal'):
+                        # HEALTHY RALLY: Price and volume both rising
+                        score += 0.20
+                        logger.info(f"📈 HEALTHY RALLY: +{0.20:.2f} hold boost")
+                        logger.info(f"   Price and volume both rising - strong trend confirmation")
+                
+                # === SMART TP AT RESISTANCE WITH CONFLUENCE ===
+                # Only suggest exit at resistance if combined with bearish signals
+                distance_to_resistance = context.get('distance_to_resistance_pct', 100)
+                at_resistance = distance_to_resistance < 5  # Within 5% of resistance
+                
+                if at_resistance:
+                    confluence_signals = 0
+                    confluence_reasons = []
+                    
+                    # Check for confluence of bearish signals
+                    if context.get('rsi_divergence', {}).get('has_bearish_divergence'):
+                        confluence_signals += 1
+                        confluence_reasons.append('RSI divergence')
+                    
+                    if context.get('volume_analysis', {}).get('distribution_warning'):
+                        confluence_signals += 1
+                        confluence_reasons.append('declining volume')
+                    
+                    # Check RSI overbought (>70)
+                    current_rsi = context.get('rsi', 50)
+                    if current_rsi > 70:
+                        confluence_signals += 1
+                        confluence_reasons.append(f'RSI overbought ({current_rsi:.0f})')
+                    
+                    # 🆕 WYCKOFF UPTHRUST DETECTION
+                    # False breakout above resistance that quickly reverses = distribution top
+                    ath_roi = context.get('ath_roi', 0)
+                    dump_from_ath = context.get('dump_from_ath_pct', 0)
+                    if ath_roi > 50 and dump_from_ath > 10:
+                        # Had significant gains, now dumping from ATH = potential upthrust
+                        confluence_signals += 1
+                        confluence_reasons.append(f'Wyckoff upthrust (ATH {ath_roi:.0f}%, now -{dump_from_ath:.0f}%)')
+                    
+                    # 🆕 PATTERN COMPLETION DETECTION
+                    # Double top, head & shoulders, rising wedge = bearish reversal patterns
+                    try:
+                        from technical_pattern_analyzer import TechnicalPatternAnalyzer
+                        pattern_analyzer = TechnicalPatternAnalyzer()
+                        
+                        if price_history and len(price_history) >= 10:
+                            # Convert price_history to expected format if needed
+                            if isinstance(price_history[0], (int, float)):
+                                price_data = [{'price': p} for p in price_history]
+                            else:
+                                price_data = price_history
+                            
+                            pattern_result = pattern_analyzer._detect_chart_patterns(price_data)
+                            patterns = pattern_result.get('patterns', [])
+                            
+                            for pattern in patterns:
+                                pattern_type = pattern.get('pattern', '')
+                                confidence = pattern.get('confidence', 0)
+                                signal = pattern.get('signal', '')
+                                
+                                # Strong bearish patterns with high confidence count as exit signals
+                                if signal == 'bearish' and confidence >= 0.6:
+                                    if pattern_type in ['double_top', 'head_and_shoulders', 'descending_triangle', 'rising_wedge']:
+                                        confluence_signals += 1
+                                        confluence_reasons.append(f'{pattern_type.replace("_", " ")} ({confidence:.0%} conf)')
+                                        logger.warning(f"⚠️ BEARISH PATTERN: {pattern_type} detected ({confidence:.0%} confidence)")
+                                        break  # Only count one pattern
+                    except Exception as e:
+                        logger.debug(f"Pattern detection failed: {e}")
+                    
+                    # Apply confluence-based exit pressure
+                    if confluence_signals >= 3:
+                        # STRONG CONFLUENCE: Multiple bearish signals at resistance = reduce hold significantly
+                        score -= 0.50
+                        logger.warning(f"🎯 STRONG EXIT CONFLUENCE AT RESISTANCE: -{0.50:.2f} hold penalty")
+                        logger.warning(f"   {confluence_signals} signals: {', '.join(confluence_reasons)}")
+                        logger.warning(f"   Consider partial profit-taking at resistance!")
+                    elif confluence_signals >= 2:
+                        score -= 0.30
+                        logger.warning(f"⚠️ MODERATE EXIT CONFLUENCE AT RESISTANCE: -{0.30:.2f}")
+                        logger.warning(f"   {confluence_signals} signals: {', '.join(confluence_reasons)}")
+                    elif confluence_signals >= 1:
+                        score -= 0.15
+                        logger.info(f"📊 WEAK EXIT CONFLUENCE AT RESISTANCE: -{0.15:.2f}")
+                        logger.info(f"   {confluence_signals} signals: {', '.join(confluence_reasons)}")
+                    else:
+                        # At resistance but no bearish confluence - hold for potential breakout
+                        logger.info(f"📈 AT RESISTANCE BUT NO BEARISH CONFLUENCE - holding for potential breakout")
+                
+        except Exception as e:
+            logger.warning(f"Smart technical analysis integration failed: {e}")
+        
         # 🛡️ CRITICAL FIX: EARLY TRADE HOLD PROTECTION - Clamp minimum hold score for new trades
         # Root cause: Hold score decayed to ~0.05 in 6 minutes on negative ROI → panic sells
         # Solution: Enforce minimum hold score of 0.50 for first 15 minutes when ROI > -10%

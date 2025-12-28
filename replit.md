@@ -66,6 +66,29 @@ Key Logs: `🛡️ TECHNICAL GUARD OVERRIDE`, `🛡️ TECHNICAL GUARD [BLOCK/AL
 - Blocks pure pump-and-dump entries with no structure (examples: Mochi, Bean, Candy, SAFU)
 - Key log: `NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)`
 
+**Smart Confluence-Based Profit Taking (Dec 28, 2025)**: Advanced technical analysis integration in `ai_exit_decision_engine._score_hold_action()` that uses confluence of signals rather than arbitrary percentage targets.
+
+Key Exit Signals:
+1. **RSI Bearish Divergence**: Price makes higher highs but RSI makes lower highs = momentum fading. Strong (-0.40), Moderate (-0.25), Weak (-0.10) hold penalties.
+2. **Volume Declining on Rallies**: Price rising but volume decreasing = distribution/weak trend. -0.30 hold penalty when detected.
+3. **Accumulation Zone Detection**: Range-bound price action with higher lows = hold for breakout. Up to +0.35 hold boost, extra +0.15 when breakout imminent.
+4. **Pattern Completion**: Double tops, head & shoulders, descending triangles, rising wedges detected via TechnicalPatternAnalyzer. Adds to confluence count.
+5. **Wyckoff Upthrust Detection**: False breakout above resistance (ATH ROI >50% followed by >10% dump) = distribution top signal.
+
+Confluence-Based Exit Logic at Resistance:
+- At resistance (<5% away) with 3+ bearish signals = STRONG exit pressure (-0.50 hold penalty)
+- At resistance with 2 bearish signals = MODERATE exit pressure (-0.30)
+- At resistance with 1 bearish signal = WEAK exit pressure (-0.15)
+- At resistance with NO bearish confluence = HOLD for potential breakout
+
+Key Logs: `📈 ACCUMULATION ZONE HOLD BOOST`, `⚠️ STRONG BEARISH RSI DIVERGENCE`, `⚠️ DISTRIBUTION WARNING`, `🎯 STRONG EXIT CONFLUENCE AT RESISTANCE`, `⚠️ BEARISH PATTERN`
+
+New Methods Added:
+- `chart_analyzer.detect_accumulation_zone()` - Detects range-bound consolidation with higher lows
+- `chart_analyzer.detect_rsi_divergence()` - Detects bearish/bullish RSI divergence
+- `chart_analyzer.analyze_volume_trend()` - Detects distribution warnings vs healthy rallies
+- `technical_pattern_analyzer._detect_wedge_pattern()` - Detects rising wedge (bearish) and falling wedge (bullish)
+
 ### Backend and Infrastructure
 The system is built on Flask with an event-driven, queue-based architecture, featuring self-healing design with API failure detection, circuit breakers, auto-restarts, and caching. It supports offline operation via persistent storage. PostgreSQL is used for data storage, including database-backed logging and JSON-based token memory with three-layer deduplication.
 

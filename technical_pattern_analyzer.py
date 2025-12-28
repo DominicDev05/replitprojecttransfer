@@ -346,6 +346,11 @@ class TechnicalPatternAnalyzer:
             if double_pattern:
                 patterns.append(double_pattern)
             
+            # Wedge patterns (rising wedge = bearish, falling wedge = bullish)
+            wedge_pattern = self._detect_wedge_pattern(prices)
+            if wedge_pattern:
+                patterns.append(wedge_pattern)
+            
             # Trend analysis
             trend = self._analyze_price_trend(prices)
             
@@ -466,6 +471,98 @@ class TechnicalPatternAnalyzer:
                 }
         except:
             pass
+        
+        return None
+    
+    def _detect_wedge_pattern(self, prices: List[float]) -> Optional[Dict[str, Any]]:
+        """
+        Detect wedge patterns (rising wedge = bearish, falling wedge = bullish)
+        
+        Rising Wedge: Both highs and lows trending up, but highs rising slower
+        (converging trendlines) - signals bearish reversal
+        
+        Falling Wedge: Both highs and lows trending down, but lows falling slower
+        (converging trendlines) - signals bullish reversal
+        
+        STRICT CRITERIA to avoid false positives on normal uptrends:
+        - Requires minimum 3 pivot points for each trendline
+        - Requires clear convergence (slopes must differ significantly)
+        - Range must be narrowing measurably
+        """
+        if len(prices) < 15:  # Need more data for reliable wedge detection
+            return None
+        
+        try:
+            # Use more data for wedge detection
+            recent_prices = prices[-20:] if len(prices) >= 20 else prices
+            n = len(recent_prices)
+            
+            # Find pivot highs (local maxima) - require clearer peaks
+            highs = []
+            for i in range(2, n - 2):
+                if (recent_prices[i] > recent_prices[i-1] and 
+                    recent_prices[i] > recent_prices[i-2] and
+                    recent_prices[i] > recent_prices[i+1] and
+                    recent_prices[i] > recent_prices[i+2]):
+                    highs.append((i, recent_prices[i]))
+            
+            # Find pivot lows (local minima) - require clearer troughs
+            lows = []
+            for i in range(2, n - 2):
+                if (recent_prices[i] < recent_prices[i-1] and 
+                    recent_prices[i] < recent_prices[i-2] and
+                    recent_prices[i] < recent_prices[i+1] and
+                    recent_prices[i] < recent_prices[i+2]):
+                    lows.append((i, recent_prices[i]))
+            
+            # STRICT: Require minimum 3 pivot points for reliable trendline
+            if len(highs) < 3 or len(lows) < 3:
+                return None
+            
+            # Calculate slopes using linear regression-like approach (first and last pivots)
+            high_slope = (highs[-1][1] - highs[0][1]) / max(highs[-1][0] - highs[0][0], 1)
+            low_slope = (lows[-1][1] - lows[0][1]) / max(lows[-1][0] - lows[0][0], 1)
+            
+            # Normalize slopes relative to price
+            avg_price = sum(recent_prices) / n
+            high_slope_norm = high_slope / avg_price
+            low_slope_norm = low_slope / avg_price
+            
+            # Calculate range convergence (range should be narrowing)
+            first_range = highs[0][1] - lows[0][1]
+            last_range = highs[-1][1] - lows[-1][1]
+            range_ratio = last_range / first_range if first_range > 0 else 1.0
+            
+            # STRICT RISING WEDGE CRITERIA:
+            # 1. Both slopes positive (uptrend)
+            # 2. High slope CLEARLY less than low slope (converging)
+            # 3. Range is narrowing (ratio < 0.7 = 30% narrower)
+            if (high_slope_norm > 0.003 and low_slope_norm > 0.005 and
+                low_slope_norm > high_slope_norm * 1.3 and  # Low slope at least 30% steeper
+                range_ratio < 0.7):  # Range at least 30% narrower
+                confidence = min(0.7, 0.5 + (1 - range_ratio) * 0.3)
+                return {
+                    'pattern': 'rising_wedge',
+                    'signal': 'bearish',
+                    'confidence': confidence
+                }
+            
+            # STRICT FALLING WEDGE CRITERIA:
+            # 1. Both slopes negative (downtrend)
+            # 2. High slope CLEARLY more negative than low slope (converging)
+            # 3. Range is narrowing
+            if (high_slope_norm < -0.005 and low_slope_norm < -0.003 and
+                high_slope_norm < low_slope_norm * 1.3 and  # High slope at least 30% steeper down
+                range_ratio < 0.7):
+                confidence = min(0.7, 0.5 + (1 - range_ratio) * 0.3)
+                return {
+                    'pattern': 'falling_wedge',
+                    'signal': 'bullish',
+                    'confidence': confidence
+                }
+                    
+        except Exception as e:
+            logger.debug(f"Wedge detection error: {e}")
         
         return None
     
