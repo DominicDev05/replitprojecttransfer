@@ -897,6 +897,434 @@ class ChartAnalyzer:
             logger.error(f"Error saving S/R level to DB: {e}")
             return False
     
+    def detect_accumulation_zone(self, prices: List[float], current_price: float,
+                                  support_level: float, resistance_level: float) -> Dict[str, Any]:
+        """
+        🆕 Dec 28, 2025: Accumulation Zone Detection
+        
+        Detects when price is range-bound between support and resistance with higher lows
+        forming - a classic accumulation pattern that precedes breakouts.
+        
+        Key indicators of accumulation:
+        1. Price oscillating between defined S/R levels (range-bound)
+        2. Higher lows forming (buyers stepping in earlier each dip)
+        3. Volume declining during consolidation (coiling before breakout)
+        4. RSI divergence (price flat but RSI making higher lows)
+        
+        This is CRITICAL to avoid premature TPs like Blue Whale/Duve where the AI
+        sold during healthy consolidation instead of waiting for the breakout.
+        
+        Args:
+            prices: List of historical prices (oldest to newest)
+            current_price: Current token price
+            support_level: Identified support price
+            resistance_level: Identified resistance price
+            
+        Returns:
+            Dictionary with accumulation analysis:
+            - is_accumulating: bool - True if in accumulation zone
+            - confidence: float - 0-1 confidence in pattern
+            - higher_lows_count: int - Number of higher lows detected
+            - range_width_pct: float - Width of range as % of price
+            - breakout_imminent: bool - Price near resistance after higher lows
+        """
+        try:
+            result = {
+                'is_accumulating': False,
+                'confidence': 0.0,
+                'higher_lows_count': 0,
+                'range_width_pct': 0.0,
+                'breakout_imminent': False,
+                'trend_within_range': 'unknown',
+                'analysis_available': False
+            }
+            
+            if not prices or len(prices) < 5:
+                return result
+            
+            if support_level <= 0 or resistance_level <= 0 or resistance_level <= support_level:
+                return result
+            
+            result['analysis_available'] = True
+            
+            # Calculate range width
+            range_width = resistance_level - support_level
+            range_width_pct = (range_width / support_level) * 100
+            result['range_width_pct'] = round(range_width_pct, 2)
+            
+            # Check if current price is within the range (with 5% tolerance)
+            tolerance = range_width * 0.1  # 10% tolerance outside range
+            is_in_range = (current_price >= support_level - tolerance and 
+                          current_price <= resistance_level + tolerance)
+            
+            if not is_in_range:
+                # Price is outside the range - not accumulating
+                if current_price > resistance_level + tolerance:
+                    result['trend_within_range'] = 'breakout_above'
+                else:
+                    result['trend_within_range'] = 'breakdown_below'
+                return result
+            
+            # Detect swing lows (local minima)
+            swing_lows = []
+            swing_low_indices = []
+            for i in range(1, len(prices) - 1):
+                if prices[i] < prices[i-1] and prices[i] < prices[i+1]:
+                    swing_lows.append(prices[i])
+                    swing_low_indices.append(i)
+            
+            # Check for higher lows pattern (each swing low higher than the previous)
+            higher_lows_count = 0
+            if len(swing_lows) >= 2:
+                for i in range(1, len(swing_lows)):
+                    if swing_lows[i] > swing_lows[i-1]:
+                        higher_lows_count += 1
+            
+            result['higher_lows_count'] = higher_lows_count
+            
+            # Detect swing highs (local maxima)
+            swing_highs = []
+            for i in range(1, len(prices) - 1):
+                if prices[i] > prices[i-1] and prices[i] > prices[i+1]:
+                    swing_highs.append(prices[i])
+            
+            # Check for lower highs (distribution) vs flat highs (consolidation)
+            lower_highs_count = 0
+            if len(swing_highs) >= 2:
+                for i in range(1, len(swing_highs)):
+                    if swing_highs[i] < swing_highs[i-1]:
+                        lower_highs_count += 1
+            
+            # Determine trend within range
+            if higher_lows_count >= 2 and lower_highs_count == 0:
+                result['trend_within_range'] = 'accumulation'  # Higher lows, flat highs = bullish
+            elif higher_lows_count >= 2 and lower_highs_count >= 2:
+                result['trend_within_range'] = 'ascending_triangle'  # Higher lows + lower highs = compression
+            elif lower_highs_count >= 2 and higher_lows_count == 0:
+                result['trend_within_range'] = 'distribution'  # Lower highs, flat lows = bearish
+            else:
+                result['trend_within_range'] = 'consolidation'  # Flat range
+            
+            # Calculate accumulation confidence
+            confidence = 0.0
+            
+            # Factor 1: Higher lows (+30% max)
+            if higher_lows_count >= 3:
+                confidence += 0.30
+            elif higher_lows_count >= 2:
+                confidence += 0.20
+            elif higher_lows_count >= 1:
+                confidence += 0.10
+            
+            # Factor 2: Range width - tighter range = stronger pattern (+20% max)
+            # Ideal range: 10-30% width - too tight or too wide is weaker
+            if 10 <= range_width_pct <= 30:
+                confidence += 0.20
+            elif 5 <= range_width_pct < 10 or 30 < range_width_pct <= 50:
+                confidence += 0.10
+            
+            # Factor 3: Current position in range (+20% max)
+            # Near support = accumulation opportunity, near resistance = breakout imminent
+            range_position = (current_price - support_level) / range_width if range_width > 0 else 0.5
+            if range_position > 0.8:
+                confidence += 0.15  # Near resistance - potential breakout
+                result['breakout_imminent'] = True
+            elif range_position < 0.3:
+                confidence += 0.20  # Near support - good accumulation zone
+            else:
+                confidence += 0.10  # Mid-range
+            
+            # Factor 4: Pattern type bonus (+20% max)
+            if result['trend_within_range'] == 'accumulation':
+                confidence += 0.20  # Classic accumulation
+            elif result['trend_within_range'] == 'ascending_triangle':
+                confidence += 0.15  # Compression pattern (can break either way but often bullish)
+            elif result['trend_within_range'] == 'consolidation':
+                confidence += 0.10  # Neutral consolidation
+            # distribution gets no bonus
+            
+            result['confidence'] = round(min(confidence, 1.0), 2)
+            
+            # Is accumulating if confidence > 50% and in bullish pattern
+            result['is_accumulating'] = (confidence >= 0.50 and 
+                                         result['trend_within_range'] in ['accumulation', 'ascending_triangle', 'consolidation'])
+            
+            # Log detection
+            if result['is_accumulating']:
+                logger.info(f"📈 ACCUMULATION ZONE DETECTED: {result['trend_within_range']} pattern")
+                logger.info(f"   Higher lows: {higher_lows_count}, Range: {range_width_pct:.1f}%, Confidence: {confidence:.0%}")
+                if result['breakout_imminent']:
+                    logger.info(f"   ⚡ BREAKOUT IMMINENT: Price near resistance after accumulation")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error detecting accumulation zone: {e}")
+            return {
+                'is_accumulating': False,
+                'confidence': 0.0,
+                'higher_lows_count': 0,
+                'range_width_pct': 0.0,
+                'breakout_imminent': False,
+                'trend_within_range': 'error',
+                'analysis_available': False,
+                'error': str(e)
+            }
+    
+    def detect_rsi_divergence(self, prices: List[float], rsi_values: Optional[List[float]] = None) -> Dict[str, Any]:
+        """
+        🆕 Dec 28, 2025: RSI Divergence Detection
+        
+        Detects bearish and bullish RSI divergence - powerful early warning signals
+        for momentum weakening or strengthening.
+        
+        Bearish divergence: Price makes higher high, RSI makes lower high
+        - Early warning that momentum is fading despite price increase
+        - Often precedes dumps - good signal for partial profit-taking
+        
+        Bullish divergence: Price makes lower low, RSI makes higher low  
+        - Early warning that selling pressure is weakening
+        - Often precedes pumps - good signal to HOLD
+        
+        Args:
+            prices: List of historical prices (oldest to newest)
+            rsi_values: Optional pre-calculated RSI values (if None, will calculate)
+            
+        Returns:
+            Dictionary with divergence analysis:
+            - has_bearish_divergence: bool - Momentum weakening
+            - has_bullish_divergence: bool - Selling pressure weakening  
+            - divergence_strength: str - 'weak', 'moderate', 'strong'
+            - divergence_type: str - 'bearish', 'bullish', 'none'
+        """
+        try:
+            result = {
+                'has_bearish_divergence': False,
+                'has_bullish_divergence': False,
+                'divergence_strength': 'none',
+                'divergence_type': 'none',
+                'price_trend': 'unknown',
+                'rsi_trend': 'unknown',
+                'analysis_available': False
+            }
+            
+            if not prices or len(prices) < 14:  # Need minimum data for RSI calculation
+                return result
+            
+            # Calculate RSI if not provided
+            if rsi_values is None or len(rsi_values) < 5:
+                # Calculate rolling RSI for each window
+                rsi_values = []
+                for i in range(14, len(prices) + 1):
+                    window = prices[:i]
+                    rsi = self._calculate_rsi(window, period=14)
+                    rsi_values.append(rsi)
+            
+            if len(rsi_values) < 5:
+                return result
+            
+            result['analysis_available'] = True
+            
+            # Find recent swing highs and lows in PRICE
+            price_swing_highs = []
+            price_swing_highs_idx = []
+            price_swing_lows = []
+            price_swing_lows_idx = []
+            
+            recent_prices = prices[-min(len(prices), 20):]  # Last 20 candles
+            
+            for i in range(1, len(recent_prices) - 1):
+                if recent_prices[i] > recent_prices[i-1] and recent_prices[i] > recent_prices[i+1]:
+                    price_swing_highs.append(recent_prices[i])
+                    price_swing_highs_idx.append(i)
+                if recent_prices[i] < recent_prices[i-1] and recent_prices[i] < recent_prices[i+1]:
+                    price_swing_lows.append(recent_prices[i])
+                    price_swing_lows_idx.append(i)
+            
+            # Find corresponding RSI values at those swing points
+            # Adjust index for RSI array which starts at position 14
+            rsi_offset = len(prices) - len(rsi_values)
+            recent_rsi = rsi_values[-min(len(rsi_values), 20):]
+            
+            # Check for BEARISH divergence (price higher high, RSI lower high)
+            if len(price_swing_highs) >= 2 and len(recent_rsi) >= max(price_swing_highs_idx[-1], price_swing_highs_idx[-2]) + 1:
+                # Compare last two swing highs
+                if price_swing_highs[-1] > price_swing_highs[-2]:  # Price made higher high
+                    idx1 = min(price_swing_highs_idx[-2], len(recent_rsi) - 1)
+                    idx2 = min(price_swing_highs_idx[-1], len(recent_rsi) - 1)
+                    if idx2 < len(recent_rsi) and idx1 < len(recent_rsi):
+                        rsi_at_first = recent_rsi[idx1]
+                        rsi_at_second = recent_rsi[idx2]
+                        if rsi_at_second < rsi_at_first:  # RSI made lower high
+                            result['has_bearish_divergence'] = True
+                            result['divergence_type'] = 'bearish'
+                            result['price_trend'] = 'higher_high'
+                            result['rsi_trend'] = 'lower_high'
+                            
+                            # Calculate strength based on RSI difference
+                            rsi_diff = rsi_at_first - rsi_at_second
+                            if rsi_diff >= 15:
+                                result['divergence_strength'] = 'strong'
+                            elif rsi_diff >= 8:
+                                result['divergence_strength'] = 'moderate'
+                            else:
+                                result['divergence_strength'] = 'weak'
+            
+            # Check for BULLISH divergence (price lower low, RSI higher low)
+            if len(price_swing_lows) >= 2 and not result['has_bearish_divergence']:
+                if len(recent_rsi) >= max(price_swing_lows_idx[-1], price_swing_lows_idx[-2]) + 1:
+                    # Compare last two swing lows
+                    if price_swing_lows[-1] < price_swing_lows[-2]:  # Price made lower low
+                        idx1 = min(price_swing_lows_idx[-2], len(recent_rsi) - 1)
+                        idx2 = min(price_swing_lows_idx[-1], len(recent_rsi) - 1)
+                        if idx2 < len(recent_rsi) and idx1 < len(recent_rsi):
+                            rsi_at_first = recent_rsi[idx1]
+                            rsi_at_second = recent_rsi[idx2]
+                            if rsi_at_second > rsi_at_first:  # RSI made higher low
+                                result['has_bullish_divergence'] = True
+                                result['divergence_type'] = 'bullish'
+                                result['price_trend'] = 'lower_low'
+                                result['rsi_trend'] = 'higher_low'
+                                
+                                # Calculate strength based on RSI difference
+                                rsi_diff = rsi_at_second - rsi_at_first
+                                if rsi_diff >= 15:
+                                    result['divergence_strength'] = 'strong'
+                                elif rsi_diff >= 8:
+                                    result['divergence_strength'] = 'moderate'
+                                else:
+                                    result['divergence_strength'] = 'weak'
+            
+            # Log detection
+            if result['has_bearish_divergence']:
+                logger.warning(f"⚠️ BEARISH RSI DIVERGENCE: Price {result['price_trend']}, RSI {result['rsi_trend']} ({result['divergence_strength']})")
+            elif result['has_bullish_divergence']:
+                logger.info(f"📈 BULLISH RSI DIVERGENCE: Price {result['price_trend']}, RSI {result['rsi_trend']} ({result['divergence_strength']})")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error detecting RSI divergence: {e}")
+            return {
+                'has_bearish_divergence': False,
+                'has_bullish_divergence': False,
+                'divergence_strength': 'none',
+                'divergence_type': 'none',
+                'analysis_available': False,
+                'error': str(e)
+            }
+    
+    def analyze_volume_trend(self, volumes: List[float], prices: List[float]) -> Dict[str, Any]:
+        """
+        🆕 Dec 28, 2025: Volume Trend Analysis for Distribution Detection
+        
+        Detects declining volume during price rallies - a classic distribution signal
+        indicating that buying pressure is weakening and a reversal may be imminent.
+        
+        Key patterns:
+        1. Rising price + falling volume = Distribution (bearish)
+        2. Falling price + falling volume = Consolidation (neutral)
+        3. Rising price + rising volume = Accumulation (bullish)
+        4. Falling price + rising volume = Capitulation/Panic (bearish)
+        
+        Args:
+            volumes: List of volume data (oldest to newest)
+            prices: List of corresponding prices
+            
+        Returns:
+            Dictionary with volume analysis:
+            - volume_trend: 'increasing', 'decreasing', 'flat'
+            - price_volume_divergence: bool - Price up but volume down
+            - distribution_warning: bool - Classic distribution pattern
+            - accumulation_signal: bool - Classic accumulation pattern
+        """
+        try:
+            result = {
+                'volume_trend': 'unknown',
+                'price_trend': 'unknown',
+                'price_volume_divergence': False,
+                'distribution_warning': False,
+                'accumulation_signal': False,
+                'volume_change_pct': 0.0,
+                'analysis_available': False
+            }
+            
+            if not volumes or not prices or len(volumes) < 5 or len(prices) < 5:
+                return result
+            
+            # Ensure same length
+            min_len = min(len(volumes), len(prices))
+            volumes = volumes[-min_len:]
+            prices = prices[-min_len:]
+            
+            result['analysis_available'] = True
+            
+            # Calculate price trend (using last 5 vs previous 5)
+            if len(prices) >= 10:
+                recent_price_avg = sum(prices[-5:]) / 5
+                previous_price_avg = sum(prices[-10:-5]) / 5
+                price_change_pct = ((recent_price_avg - previous_price_avg) / previous_price_avg) * 100
+            else:
+                price_change_pct = ((prices[-1] - prices[0]) / prices[0]) * 100 if prices[0] > 0 else 0
+            
+            result['price_change_pct'] = round(price_change_pct, 2)
+            
+            if price_change_pct > 5:
+                result['price_trend'] = 'rising'
+            elif price_change_pct < -5:
+                result['price_trend'] = 'falling'
+            else:
+                result['price_trend'] = 'flat'
+            
+            # Calculate volume trend (using last 5 vs previous 5)
+            if len(volumes) >= 10:
+                recent_vol_avg = sum(volumes[-5:]) / 5
+                previous_vol_avg = sum(volumes[-10:-5]) / 5
+                vol_change_pct = ((recent_vol_avg - previous_vol_avg) / previous_vol_avg) * 100 if previous_vol_avg > 0 else 0
+            else:
+                vol_change_pct = ((volumes[-1] - volumes[0]) / volumes[0]) * 100 if volumes[0] > 0 else 0
+            
+            result['volume_change_pct'] = round(vol_change_pct, 2)
+            
+            if vol_change_pct > 20:
+                result['volume_trend'] = 'increasing'
+            elif vol_change_pct < -20:
+                result['volume_trend'] = 'decreasing'
+            else:
+                result['volume_trend'] = 'flat'
+            
+            # Detect price-volume divergence patterns
+            # Distribution: Price rising but volume falling (sellers stepping out)
+            if result['price_trend'] == 'rising' and result['volume_trend'] == 'decreasing':
+                result['price_volume_divergence'] = True
+                result['distribution_warning'] = True
+                logger.warning(f"⚠️ DISTRIBUTION WARNING: Price rising but volume declining ({vol_change_pct:.1f}%)")
+            
+            # Accumulation: Price falling but volume also falling (sellers exhausted)
+            # Or price rising with rising volume (healthy rally)
+            elif result['price_trend'] == 'rising' and result['volume_trend'] == 'increasing':
+                result['accumulation_signal'] = True
+                logger.info(f"📈 HEALTHY RALLY: Price and volume both rising ({vol_change_pct:.1f}%)")
+            
+            # Panic selling: Price falling with rising volume
+            elif result['price_trend'] == 'falling' and result['volume_trend'] == 'increasing':
+                result['price_volume_divergence'] = True
+                logger.warning(f"📉 CAPITULATION: Price falling with increasing volume - potential bottom forming")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error analyzing volume trend: {e}")
+            return {
+                'volume_trend': 'unknown',
+                'price_trend': 'unknown',
+                'price_volume_divergence': False,
+                'distribution_warning': False,
+                'accumulation_signal': False,
+                'analysis_available': False,
+                'error': str(e)
+            }
+    
     def detect_diagonal_trendlines(self, prices: List[float], current_price: float, 
                                     lookback: int = 5, min_touches: int = 2) -> Dict[str, Any]:
         """
