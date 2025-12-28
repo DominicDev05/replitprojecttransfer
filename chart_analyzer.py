@@ -182,14 +182,21 @@ class ChartAnalyzer:
             try:
                 await asyncio.sleep(0.2)  # Throttle
                 
-                birdeye_url = f"https://public-api.birdeye.so/defi/ohlcv"
+                # 🔧 Dec 28, 2025 FIX: Use correct Birdeye V1 endpoint with required x-chain header
+                birdeye_url = "https://public-api.birdeye.so/defi/ohlcv"
                 params = {
                     "address": token_address,
                     "type": "1m",
                     "time_from": int((datetime.utcnow() - timedelta(hours=2)).timestamp()),
                     "time_to": int(datetime.utcnow().timestamp())
                 }
-                headers = {"X-API-KEY": birdeye_api_key}
+                # FIX: Must include x-chain header for Birdeye API
+                headers = {
+                    "X-API-KEY": birdeye_api_key,
+                    "x-chain": "solana"
+                }
+                
+                logger.info(f"📊 BIRDEYE: Fetching 1m OHLCV for {token_address[:8]}...")
                 
                 async with self.session.get(birdeye_url, params=params, headers=headers) as response:
                     if response.status == 200:
@@ -217,12 +224,15 @@ class ChartAnalyzer:
                             logger.info(f"📊 BIRDEYE OHLCV: Got {len(candles)} REAL 1m candles for {token_address[:8]}...")
                             return candles
                         else:
-                            logger.debug(f"Birdeye returned {len(items) if items else 0} candles, trying fallback")
+                            logger.warning(f"📊 BIRDEYE: Only {len(items) if items else 0} candles returned, trying fallback")
                     else:
-                        logger.debug(f"Birdeye OHLCV returned {response.status}, trying fallback")
+                        resp_text = await response.text()
+                        logger.warning(f"📊 BIRDEYE OHLCV returned {response.status}: {resp_text[:200]}, trying fallback")
                         
             except Exception as e:
-                logger.debug(f"Birdeye OHLCV failed: {e}, trying fallback")
+                logger.warning(f"📊 BIRDEYE OHLCV failed: {e}, trying fallback")
+        else:
+            logger.warning(f"📊 BIRDEYE: No API key found, using fallback interpolation")
         
         # === PRIORITY 2: Fallback to interpolated DexScreener data ===
         try:
