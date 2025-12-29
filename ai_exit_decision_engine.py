@@ -20,6 +20,7 @@ from exit_score_composer import exit_score_composer
 from dynamic_exit_threshold import dynamic_exit_threshold
 from hold_time_decay import hold_time_decay
 from technical_exit_guard import technical_exit_guard
+from confluence_exit_scorer import confluence_exit_scorer
 
 logger = logging.getLogger(__name__)
 
@@ -2337,6 +2338,119 @@ class AIExitDecisionEngine:
         
         # Store resistance decision in context for logging/learning
         context['resistance_decision'] = resistance_decision
+        
+        # 🆕 Dec 29, 2025: CONFLUENCE EXIT SCORING - Proactive TP at Technical Levels
+        # This REPLACES reactive ATH DUMP exits with PROACTIVE Fib-level exits
+        # TrashWhale Fix: Instead of waiting for 30%+ dump, TP at Fib 1.618 + RSI divergence + volume exhaustion
+        try:
+            # Build chart_analysis from context fields (populated from token_data)
+            chart_analysis = {
+                'resistance_level': context.get('resistance_level', 0),
+                'support_level': context.get('support_level', 0),
+                'fib_extensions': context.get('fib_extensions', {}),
+                'fib_levels': context.get('fib_levels', {}),
+                'distance_to_resistance_pct': context.get('distance_to_resistance_pct', 0),
+                'distance_to_support_pct': context.get('distance_to_support_pct', 0),
+                'trend_direction': context.get('trend_direction', 'neutral'),
+                'momentum_score': context.get('momentum_score', 50),
+                'diagonal_pressure': context.get('diagonal_pressure', 0),
+                'support_resistance_available': context.get('support_resistance_available', False),
+                'indicators': {},  # Will be populated if available
+                # RSI divergence and volume exhaustion from ChartAnalyzer new methods
+                'has_bearish_divergence': context.get('rsi_divergence', {}).get('has_bearish_divergence', False),
+                'divergence_strength': context.get('rsi_divergence', {}).get('divergence_strength', 'none'),
+                'rsi_divergence': context.get('rsi_divergence', {}),
+                'volume_exhaustion': context.get('volume_exhaustion', {}),
+                'volume_exhaustion_score': context.get('volume_exhaustion', {}).get('exhaustion_score', 0),
+                'is_volume_exhausted': context.get('volume_exhaustion', {}).get('is_exhausted', False),
+                'pattern_detection': context.get('pattern_detection', {}),
+                'continuation_pattern_type': context.get('pattern_detection', {}).get('pattern_type', 'none'),
+                'continuation_pattern_forming': context.get('pattern_detection', {}).get('is_forming', False),
+                'continuation_pattern_bullish': context.get('pattern_detection', {}).get('is_bullish', False),
+            }
+            
+            from confluence_exit_scorer import ExitAction
+            
+            confluence_result = confluence_exit_scorer.calculate_score(
+                tracking_state=tracking_state,
+                chart_analysis=chart_analysis,
+                current_price=context.get('current_price', 0),
+                current_roi=current_roi
+            )
+            
+            # Store for learning/debugging (convert dataclass to dict for serialization)
+            from dataclasses import asdict
+            confluence_dict = asdict(confluence_result)
+            # Convert enum to string for JSON serialization
+            confluence_dict['action'] = confluence_result.action.value
+            context['confluence_exit_result'] = confluence_dict
+            
+            # Check if confluence scorer recommends partial or full TP (not HOLD)
+            action = confluence_result.action
+            confluence_score_val = confluence_result.total_score
+            confluence_confidence = confluence_result.confidence
+            reasoning = confluence_result.reasoning
+            
+            # === EMERGENCY EXIT: Bypass scoring, force maximum exit pressure ===
+            if action == ExitAction.EMERGENCY_EXIT:
+                # Support break with high confluence = CRITICAL, set score very high
+                score = 2.0  # Override all other scoring - guarantee exit
+                logger.error(f"🚨 CONFLUENCE EMERGENCY EXIT: Score override to 2.0 - {reasoning}")
+                context['confluence_emergency_exit'] = True
+                
+            # === FULL EXIT: Strong proactive TP signal ===
+            elif action == ExitAction.FULL_EXIT:
+                # Strong confluence for full exit - set score high to exceed thresholds
+                score = max(score + 1.0, 1.5)  # Ensure it wins over hold
+                logger.warning(f"🎯 CONFLUENCE FULL EXIT: Score boosted to {score:.2f} - {reasoning}")
+                
+            # === PARTIAL TPs: Graduated boosts based on confluence strength ===
+            elif action in [ExitAction.PARTIAL_25, ExitAction.PARTIAL_50, ExitAction.PARTIAL_75]:
+                # Map partial action to TP boost
+                partial_boosts = {
+                    ExitAction.PARTIAL_25: (0.20, 0.35),  # (low_conf, high_conf)
+                    ExitAction.PARTIAL_50: (0.30, 0.50),
+                    ExitAction.PARTIAL_75: (0.40, 0.65),
+                }
+                low_boost, high_boost = partial_boosts.get(action, (0.20, 0.35))
+                
+                # Scale by confidence
+                if confluence_confidence >= 0.7:
+                    tp_boost = high_boost
+                    logger.warning(f"🎯 CONFLUENCE {action.value} (HIGH): +{tp_boost:.2f} - {reasoning}")
+                elif confluence_confidence >= 0.5:
+                    tp_boost = (low_boost + high_boost) / 2
+                    logger.warning(f"🎯 CONFLUENCE {action.value} (MOD): +{tp_boost:.2f} - {reasoning}")
+                else:
+                    tp_boost = low_boost
+                    logger.info(f"🎯 CONFLUENCE {action.value} (LOW): +{tp_boost:.2f} - {reasoning}")
+                
+                score += tp_boost
+                
+                # Store recommended exit percentage in context for downstream use
+                exit_pct_map = {
+                    ExitAction.PARTIAL_25: 25,
+                    ExitAction.PARTIAL_50: 50,
+                    ExitAction.PARTIAL_75: 75,
+                }
+                context['confluence_recommended_exit_pct'] = exit_pct_map.get(action, 25)
+                
+                # Log contributing signals
+                signal_breakdown = confluence_result.signal_breakdown
+                active_signals = [s for s, v in signal_breakdown.items() if v > 0]
+                if active_signals:
+                    logger.info(f"   Confluence signals: {', '.join(active_signals)}")
+                    
+            elif action == ExitAction.HOLD and confluence_result.hold_override_active:
+                # Hold override from bullish continuation pattern
+                hold_reason = confluence_result.hold_override_reason
+                if hold_reason:
+                    score -= 0.25  # Reduce exit pressure when bullish pattern forming
+                    logger.info(f"📐 CONFLUENCE HOLD: -{0.25:.2f} - {hold_reason}")
+                    context['confluence_hold_override'] = True
+                    
+        except Exception as e:
+            logger.warning(f"Confluence exit scoring failed: {e}", exc_info=True)
         
         # 🚨 INTERIM GUARDRAIL (Dec 22, 2025): Force partial TP when dump_from_ath > 20%
         # Root cause: Resistance system returns "far_from_resistance" 100% of time (uses % data, not candles)

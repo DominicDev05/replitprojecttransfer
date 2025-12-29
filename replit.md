@@ -26,6 +26,14 @@ The system employs a multi-stage pipeline for token discovery, filtering, liquid
 
 **Intelligent AI Exit System**: The `ai_exit_decision_engine` integrates advanced technical analysis for confluence-based profit-taking. It detects RSI bearish divergence, declining volume on rallies, accumulation zones, pattern completions (double tops, H&S, descending triangles, rising wedges), and Wyckoff Upthrusts. Exit logic uses these signals to generate hold boosts or penalties, preventing premature exits at support zones (`TechnicalExitGuard`).
 
+**Confluence Exit Scorer (Dec 29, 2025)**: A new proactive exit system (`confluence_exit_scorer.py`) replaces reactive ATH DUMP exits with technical-level exits. Key features:
+- **Fibonacci Extension Targets**: TP at 1.618/2.618/3.618 Fib extension levels instead of waiting for ATH dumps
+- **Multi-Signal Confluence**: Scores 6 signals: Fib proximity (25pts), RSI divergence (20pts), volume exhaustion (20pts), resistance zone (15pts), trendline break (15pts), bearish pattern (5pts)
+- **TP Cooldown Logic**: Prevents consecutive TPs until price makes NEW high above last TP level
+- **HOLD Override**: Bullish continuation patterns (pennants, flags, ascending triangles) subtract 30pts from exit score
+- **Memecoin Adjustments**: RSI threshold 80 (not 70), wider Fib tolerance (±8%)
+- **Integration**: Runs in `_score_partial_exit()` after resistance decision, provides +0.15 to +0.45 TP boost based on confluence confidence
+
 ### UI/UX
 The system utilizes a Flask-based web interface for managing API endpoints.
 

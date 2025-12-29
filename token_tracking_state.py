@@ -124,6 +124,19 @@ class TrackingState:
     entry_volume_profile: str = "moderate"  # Volume profile at entry (for activity decline detection)
     last_volume_profile: str = "moderate"  # Last known volume profile (for divergence detection)
     
+    # ============================================================
+    # CONFLUENCE EXIT SYSTEM (Dec 29, 2025)
+    # Proactive TA-based exits instead of reactive ATH dump
+    # ============================================================
+    fib_targets: Optional[Dict[str, float]] = None  # {ext_127: price, ext_161: price, ext_261: price} set at entry
+    last_confluence_score: float = 0  # Last calculated confluence exit score (0-100)
+    last_confluence_breakdown: Optional[Dict[str, Any]] = None  # Detailed signal breakdown
+    pattern_state: str = "none"  # none, pennant_forming, flag_forming, triangle_forming, breakout
+    pattern_measured_target: float = 0  # TP target calculated from pattern (flagpole projection)
+    tp_cooldown_until: float = 0  # Unix timestamp - prevent rapid-fire TPs
+    last_tp_roi: float = 0  # ROI when last TP was taken (prevent taking next TP at lower price)
+    last_tp_market_cap: float = 0  # Market cap when last TP was taken
+    
     def __post_init__(self):
         """Initialize default values after creation"""
         if self.monitoring_deadline == 0:
@@ -162,6 +175,12 @@ class TrackingState:
             
         if self.roi_history is None:
             self.roi_history = []
+        
+        # Initialize confluence exit system fields
+        if self.fib_targets is None:
+            self.fib_targets = {}
+        if self.last_confluence_breakdown is None:
+            self.last_confluence_breakdown = {}
     
     @property
     def current_roi_pct(self) -> float:

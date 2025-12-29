@@ -1325,6 +1325,261 @@ class ChartAnalyzer:
                 'error': str(e)
             }
     
+    def detect_volume_exhaustion(self, volumes: List[float], prices: List[float], 
+                                  current_price: float, resistance_level: float = 0) -> Dict[str, Any]:
+        """
+        🆕 Dec 29, 2025: Volume Exhaustion Detection for Confluence Exit Scorer
+        
+        Detects when volume is declining during a rally approaching resistance.
+        This is a key warning sign that the move is losing steam and a reversal is likely.
+        
+        Args:
+            volumes: List of volume data (oldest to newest)
+            prices: List of corresponding prices
+            current_price: Current token price
+            resistance_level: Nearby resistance level (if known)
+            
+        Returns:
+            Dictionary with exhaustion analysis:
+            - exhaustion_score: 0-1 score (higher = more exhausted)
+            - is_exhausted: bool - True if significant exhaustion detected
+            - rally_avg_volume: Average volume during the rally
+            - current_volume_ratio: Current volume / rally average
+        """
+        try:
+            result = {
+                'exhaustion_score': 0.0,
+                'is_exhausted': False,
+                'rally_avg_volume': 0,
+                'current_volume_ratio': 1.0,
+                'approaching_resistance': False,
+                'analysis_available': False
+            }
+            
+            if not volumes or not prices or len(volumes) < 5:
+                return result
+            
+            # Ensure same length
+            min_len = min(len(volumes), len(prices))
+            volumes = volumes[-min_len:]
+            prices = prices[-min_len:]
+            
+            result['analysis_available'] = True
+            
+            # Find rally start (where price started going up)
+            rally_start_idx = 0
+            for i in range(len(prices) - 2, -1, -1):
+                if prices[i] < prices[i + 1]:
+                    rally_start_idx = i
+                else:
+                    break
+            
+            # Calculate rally volume average
+            rally_volumes = volumes[rally_start_idx:]
+            if not rally_volumes:
+                return result
+            
+            rally_avg = sum(rally_volumes) / len(rally_volumes)
+            result['rally_avg_volume'] = rally_avg
+            
+            # Current volume (last 2-3 bars average)
+            recent_volumes = volumes[-3:] if len(volumes) >= 3 else volumes
+            current_avg = sum(recent_volumes) / len(recent_volumes)
+            
+            # Calculate volume ratio
+            if rally_avg > 0:
+                volume_ratio = current_avg / rally_avg
+                result['current_volume_ratio'] = round(volume_ratio, 2)
+                
+                # Exhaustion scoring:
+                # Volume < 60% of rally avg = moderate exhaustion
+                # Volume < 40% of rally avg = severe exhaustion
+                if volume_ratio < 0.40:
+                    exhaustion_score = 1.0
+                elif volume_ratio < 0.60:
+                    exhaustion_score = 0.7
+                elif volume_ratio < 0.80:
+                    exhaustion_score = 0.4
+                else:
+                    exhaustion_score = 0.0
+                
+                result['exhaustion_score'] = exhaustion_score
+                result['is_exhausted'] = exhaustion_score >= 0.4
+            
+            # Check if approaching resistance
+            if resistance_level > 0 and current_price > 0:
+                distance_to_resistance = abs(current_price - resistance_level) / resistance_level * 100
+                if distance_to_resistance <= 5:  # Within 5% of resistance
+                    result['approaching_resistance'] = True
+                    # Boost exhaustion score if approaching resistance with low volume
+                    if result['is_exhausted']:
+                        result['exhaustion_score'] = min(1.0, result['exhaustion_score'] * 1.3)
+            
+            if result['is_exhausted']:
+                logger.warning(f"⚠️ VOLUME EXHAUSTION: ratio={result['current_volume_ratio']:.2f}, "
+                             f"score={result['exhaustion_score']:.2f}, at_resistance={result['approaching_resistance']}")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error detecting volume exhaustion: {e}")
+            return {
+                'exhaustion_score': 0.0,
+                'is_exhausted': False,
+                'analysis_available': False,
+                'error': str(e)
+            }
+    
+    def detect_continuation_pattern(self, prices: List[float], volumes: Optional[List[float]] = None) -> Dict[str, Any]:
+        """
+        🆕 Dec 29, 2025: Continuation Pattern Detection (Pennants, Flags, Triangles)
+        
+        Detects bullish continuation patterns that signal HOLD during consolidation.
+        These patterns often precede breakouts and should NOT trigger exit signals.
+        
+        Pattern types:
+        - Bullish Pennant: Converging trendlines after strong move (flagpole)
+        - Bull Flag: Parallel channel sloping against trend after strong move
+        - Ascending Triangle: Flat top, rising bottoms (bullish)
+        
+        Args:
+            prices: List of historical prices (oldest to newest)
+            volumes: Optional volume data
+            
+        Returns:
+            Dictionary with pattern analysis:
+            - pattern_type: 'pennant', 'flag', 'ascending_triangle', 'none'
+            - is_forming: bool - True if pattern is currently forming
+            - is_bullish: bool - True if pattern suggests continuation up
+            - measured_move_target: Price target after breakout (flagpole projection)
+            - pattern_confidence: 0-1 confidence in pattern detection
+        """
+        try:
+            result = {
+                'pattern_type': 'none',
+                'is_forming': False,
+                'is_bullish': False,
+                'breakout_detected': False,
+                'measured_move_target': 0.0,
+                'flagpole_height': 0.0,
+                'pattern_confidence': 0.0,
+                'analysis_available': False
+            }
+            
+            if not prices or len(prices) < 15:
+                return result
+            
+            result['analysis_available'] = True
+            
+            # === STEP 1: Detect Flagpole (Strong move before consolidation) ===
+            # Look for a sharp move in the first 1/3 of the data
+            lookback = len(prices)
+            flagpole_end = lookback // 3
+            
+            if flagpole_end < 3:
+                return result
+            
+            # Find the flagpole (strong upward move)
+            flagpole_start_price = prices[0]
+            flagpole_end_price = max(prices[:flagpole_end + 1])
+            flagpole_end_idx = prices[:flagpole_end + 1].index(flagpole_end_price)
+            
+            if flagpole_start_price <= 0:
+                return result
+            
+            flagpole_change_pct = (flagpole_end_price - flagpole_start_price) / flagpole_start_price * 100
+            
+            # Need at least 20% move for a valid flagpole
+            if flagpole_change_pct < 20:
+                return result
+            
+            flagpole_height = flagpole_end_price - flagpole_start_price
+            result['flagpole_height'] = flagpole_height
+            
+            # === STEP 2: Analyze Consolidation Phase ===
+            consolidation_prices = prices[flagpole_end_idx:]
+            
+            if len(consolidation_prices) < 5:
+                return result
+            
+            # Find swing highs and lows in consolidation
+            highs = []
+            lows = []
+            highs_idx = []
+            lows_idx = []
+            
+            for i in range(1, len(consolidation_prices) - 1):
+                if consolidation_prices[i] > consolidation_prices[i-1] and consolidation_prices[i] > consolidation_prices[i+1]:
+                    highs.append(consolidation_prices[i])
+                    highs_idx.append(i)
+                if consolidation_prices[i] < consolidation_prices[i-1] and consolidation_prices[i] < consolidation_prices[i+1]:
+                    lows.append(consolidation_prices[i])
+                    lows_idx.append(i)
+            
+            if len(highs) < 2 or len(lows) < 2:
+                return result
+            
+            # === STEP 3: Classify Pattern Type ===
+            # Calculate trendlines through highs and lows
+            highs_slope = (highs[-1] - highs[0]) / max(1, highs_idx[-1] - highs_idx[0]) if len(highs) >= 2 else 0
+            lows_slope = (lows[-1] - lows[0]) / max(1, lows_idx[-1] - lows_idx[0]) if len(lows) >= 2 else 0
+            
+            # Pennant: Both slopes converging (highs falling, lows rising)
+            if highs_slope < 0 and lows_slope > 0:
+                result['pattern_type'] = 'pennant'
+                result['is_bullish'] = True
+                result['is_forming'] = True
+                result['pattern_confidence'] = 0.7
+                logger.info(f"📐 BULLISH PENNANT detected: highs_slope={highs_slope:.4f}, lows_slope={lows_slope:.4f}")
+            
+            # Flag: Both slopes parallel and slightly down (against uptrend)
+            elif highs_slope < 0 and lows_slope < 0 and abs(highs_slope - lows_slope) < abs(highs_slope) * 0.5:
+                result['pattern_type'] = 'flag'
+                result['is_bullish'] = True
+                result['is_forming'] = True
+                result['pattern_confidence'] = 0.6
+                logger.info(f"🚩 BULL FLAG detected: parallel declining channel")
+            
+            # Ascending Triangle: Flat highs, rising lows
+            elif abs(highs_slope) < 0.0001 and lows_slope > 0:
+                result['pattern_type'] = 'ascending_triangle'
+                result['is_bullish'] = True
+                result['is_forming'] = True
+                result['pattern_confidence'] = 0.65
+                logger.info(f"📈 ASCENDING TRIANGLE detected: flat top, rising lows")
+            
+            # Check for breakout (price above last high)
+            current_price = prices[-1]
+            if result['is_forming'] and highs:
+                last_high = highs[-1]
+                if current_price > last_high * 1.02:  # 2% above last swing high
+                    result['breakout_detected'] = True
+                    result['is_forming'] = False
+                    result['pattern_confidence'] = min(1.0, result['pattern_confidence'] + 0.2)
+                    logger.info(f"🚀 BREAKOUT DETECTED: Price ${current_price:.8f} > last high ${last_high:.8f}")
+            
+            # === STEP 4: Calculate Measured Move Target ===
+            if result['pattern_type'] != 'none' and flagpole_height > 0:
+                # Measured move = flagpole height projected from breakout point
+                breakout_level = flagpole_end_price  # Conservative: from flagpole top
+                result['measured_move_target'] = breakout_level + flagpole_height
+                logger.info(f"🎯 Measured move target: ${result['measured_move_target']:.8f}")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error detecting continuation pattern: {e}")
+            return {
+                'pattern_type': 'none',
+                'is_forming': False,
+                'is_bullish': False,
+                'breakout_detected': False,
+                'measured_move_target': 0.0,
+                'pattern_confidence': 0.0,
+                'analysis_available': False,
+                'error': str(e)
+            }
+    
     def detect_diagonal_trendlines(self, prices: List[float], current_price: float, 
                                     lookback: int = 5, min_touches: int = 2) -> Dict[str, Any]:
         """
@@ -1855,6 +2110,7 @@ class ChartAnalyzer:
             # The old 'prices' list only has 4-5 synthesized points which is INSUFFICIENT
             # for diagonal trendline detection (needs ≥20 data points for pivot detection)
             candle_data = await self.get_1m_candle_history(token_address)
+            candle_prices = []  # Initialize to empty list
             
             if candle_data and len(candle_data) >= 20:
                 # Use 1m candle close prices for diagonal detection
@@ -1881,6 +2137,31 @@ class ChartAnalyzer:
             logger.info(f"📐 Diagonal: pressure={diagonal_analysis.get('diagonal_pressure', 0):.2f} "
                        f"desc_res={desc_res} asc_sup={asc_sup} "
                        f"breakout={diagonal_analysis.get('breakout_type', 'none')}")
+            
+            # 🆕 Dec 29, 2025: RSI Divergence Detection for Confluence Exit Scorer
+            rsi_divergence = {}
+            if candle_data and len(candle_prices) >= 14:
+                rsi_divergence = self.detect_rsi_divergence(candle_prices)
+                if rsi_divergence.get('has_bearish_divergence'):
+                    logger.info(f"⚠️ RSI Divergence: BEARISH {rsi_divergence.get('divergence_strength', 'unknown')}")
+            
+            # 🆕 Dec 29, 2025: Volume Exhaustion Detection for Confluence Exit Scorer
+            volume_exhaustion = {}
+            if candle_data:
+                candle_volumes = [c.get('volume', 0) for c in candle_data if c.get('volume', 0) > 0]
+                resistance_level = sr_analysis.get('resistance_level', 0)
+                if len(candle_volumes) >= 5:
+                    volume_exhaustion = self.detect_volume_exhaustion(
+                        candle_volumes, candle_prices, current_price, resistance_level
+                    )
+            
+            # 🆕 Dec 29, 2025: Continuation Pattern Detection (Pennants, Flags, Triangles)
+            pattern_detection = {}
+            if candle_data and len(candle_prices) >= 15:
+                pattern_detection = self.detect_continuation_pattern(candle_prices)
+                if pattern_detection.get('is_forming'):
+                    logger.info(f"📐 Pattern: {pattern_detection.get('pattern_type', 'unknown')} forming "
+                               f"(confidence: {pattern_detection.get('pattern_confidence', 0):.0%})")
             
             # 🔥 FIX Dec 4, 2025: Calculate momentum_score from short_momentum for AI learning
             # short_momentum is a slope value, normalize to 0-100 scale
@@ -1931,7 +2212,21 @@ class ChartAnalyzer:
                 'ascending_support': diagonal_analysis.get('ascending_support'),
                 'diagonal_breakout': diagonal_analysis.get('breakout_detected', False),
                 'diagonal_breakout_type': diagonal_analysis.get('breakout_type'),
-                'trendlines_available': diagonal_analysis.get('trendlines_available', False)
+                'trendlines_available': diagonal_analysis.get('trendlines_available', False),
+                # 🆕 Dec 29, 2025: Confluence Exit Scorer Data
+                'rsi_divergence': rsi_divergence,
+                'volume_exhaustion': volume_exhaustion,
+                'pattern_detection': pattern_detection,
+                'diagonal_analysis': diagonal_analysis,
+                # Quick access fields for confluence scoring
+                'has_bearish_divergence': rsi_divergence.get('has_bearish_divergence', False),
+                'divergence_strength': rsi_divergence.get('divergence_strength', 'none'),
+                'volume_exhaustion_score': volume_exhaustion.get('exhaustion_score', 0),
+                'is_volume_exhausted': volume_exhaustion.get('is_exhausted', False),
+                'continuation_pattern_type': pattern_detection.get('pattern_type', 'none'),
+                'continuation_pattern_forming': pattern_detection.get('is_forming', False),
+                'continuation_pattern_bullish': pattern_detection.get('is_bullish', False),
+                'measured_move_target': pattern_detection.get('measured_move_target', 0),
             }
             
             logger.info(f"✅ Chart analysis complete: {trend_direction} trend, {lifecycle_stage} stage, score={trend_score}")
