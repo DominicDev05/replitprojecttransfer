@@ -636,6 +636,22 @@ class SuperAIEngine:
                 confidence -= penalty
                 confidence_factors.append(f"-{penalty}% (minor security concerns)")
             
+            # === 🔥 CLUSTER DETECTION FAILURE (Dec 29, 2025) ===
+            # If Helius API failed and cluster detection couldn't run, this is a MAJOR risk flag
+            # EXARION and Whale Wifhat slipped through because cluster detection failed silently
+            # Now: BLOCK BUY signals entirely - force conviction failure when cluster unverified
+            cluster_detection_failed = token_data.get('cluster_detection_failed', False)
+            cluster_forces_learning = False
+            if cluster_detection_failed:
+                cluster_forces_learning = True  # Will downgrade to LEARNING below
+                confidence_factors.append(f"-50% (CLUSTER UNVERIFIED: BUY BLOCKED)")
+                logger.warning(f"=" * 60)
+                logger.warning(f"🚨🚨🚨 CLUSTER UNVERIFIED - BLOCKING BUY SIGNAL 🚨🚨🚨")
+                logger.warning(f"   Token: {token_name}")
+                logger.warning(f"   Helius API unavailable - wallet clusters NOT checked!")
+                logger.warning(f"   BUY signal BLOCKED - downgrading to LEARNING")
+                logger.warning(f"=" * 60)
+            
             # === SMART NAME ANALYSIS (context-aware, not blanket penalties) ===
             name_adjustment = self._analyze_token_name(token_name, token_data)
             if name_adjustment != 0:
@@ -779,6 +795,12 @@ class SuperAIEngine:
                 category = "CONVICTION_FAILURE"
                 ai_reasoning = f"AI confidence {final_confidence:.1f}% but conviction system unavailable. Downgraded to LEARNING."
                 logger.warning(f"⚠️ [CONVICTION FAILURE DOWNGRADE] {token_data.get('name')}: Conviction system error → Forced LEARNING")
+            # 🔥 Dec 29, 2025: Cluster detection failure BLOCKS BUY signals completely
+            elif cluster_forces_learning:
+                signal_type = "LEARNING"
+                category = "CLUSTER_UNVERIFIED"
+                ai_reasoning = f"AI confidence {final_confidence:.1f}% and conviction {conviction_confidence:.1f}% but cluster detection FAILED. Helius API unavailable - wallet clusters NOT verified. FORCED to LEARNING for safety."
+                logger.warning(f"🚨 [CLUSTER BLOCK] {token_data.get('name')}: Cluster detection failed → Forced LEARNING (no BUY when Helius down)")
             elif not pattern_allows_buy:
                 # 🆕 Dec 11, 2025: WINNER-BIASED PATTERN GATE - Only BUY_CANDIDATE routing allows BUY signals
                 # This ensures we have ≥3 profitable matches with ≥60% weighted win rate

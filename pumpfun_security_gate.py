@@ -815,10 +815,19 @@ class HolderConcentrationAnalyzer:
         
         # 🔥 FIX Dec 28, 2025: Flag cluster detection failure for confidence penalty
         # If cluster detection failed, the token is higher risk (can't verify no coordinated wallets)
-        cluster_confidence_penalty = 0.15 if cluster_detection_failed else 0.0  # 15% penalty when cluster check fails
+        # 🔥 UPDATE Dec 29, 2025: Increased penalty from 15% to 25% - EXARION and Whale Wifhat showed
+        # that 15% wasn't enough to prevent rugs when cluster detection failed
+        cluster_confidence_penalty = 0.25 if cluster_detection_failed else 0.0  # 25% penalty when cluster check fails
         
         if cluster_detection_failed:
-            logger.warning(f"⚠️ CLUSTER DETECTION PENALTY: {token_address[:8]} gets -15% confidence (cluster check failed)")
+            # 🚨 VERY PROMINENT WARNING - These must show in deployment logs!
+            logger.warning(f"=" * 60)
+            logger.warning(f"🚨🚨🚨 CLUSTER DETECTION FAILED for {token_address[:8]}! 🚨🚨🚨")
+            logger.warning(f"   ⚠️ Helius API unavailable - CANNOT verify wallet clusters")
+            logger.warning(f"   ⚠️ Token proceeding with UNVERIFIED holder structure")
+            logger.warning(f"   ⚠️ -25% confidence penalty applied (higher rug risk)")
+            logger.warning(f"   📋 Status: {cluster_check_status}")
+            logger.warning(f"=" * 60)
         
         result = SecurityCheckResponse(
             result=CheckResult.PASS,

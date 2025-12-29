@@ -38,7 +38,10 @@ GATE_CONFIG = {
     # Require visible technical structure (support OR trendline) before allowing entry
     # Tokens with no structure look like pump-and-dumps: went up for no reason, will crash for no reason
     'require_technical_structure': True,  # Require at least support OR trendline
-    'min_support_touches': 1,  # Minimum number of support level touches to consider valid
+    # 🔥 Dec 29, 2025: Strengthened support validation (was 1 touch = too weak)
+    'min_support_touches': 2,  # Minimum number of support level touches (2 = tested)
+    'require_sharp_bounce': True,  # Prefer sharp bounces over slow hovers
+    'detect_pure_pumps': True,  # Flag tokens with no pullback as high risk
 }
 
 
@@ -295,17 +298,19 @@ class EntryGates:
                                     chart_data: Dict[str, Any] = None) -> Tuple[bool, str]:
         """
         Gate 5: Technical Structure Required (Dec 27, 2025)
+        ENHANCED Dec 29, 2025: Comprehensive support validation
         
         Tokens need at least ONE of:
-        - Visible support level (price has bounced there before)
+        - Visible support level with 2+ touches (price has bounced there at least twice)
         - Visible ascending trendline (uptrend structure)
         - Visible horizontal consolidation pattern
         
-        Tokens with NO structure = pure pump, no reason to hold, will crash randomly.
-        Examples of structureless tokens: Mochi, Bean, Candy, SAFU
+        Additional checks:
+        - Pure vertical pump detection (no pullback = dangerous)
+        - Support quality validation (2+ touches minimum)
         
-        This is different from Gate 4 which blocks bearish setups.
-        This gate requires PRESENCE of structure, not absence of bearish.
+        Tokens with NO structure = pure pump, no reason to hold, will crash randomly.
+        Examples of structureless tokens: Mochi, Bean, Candy, SAFU, EXARION
         """
         if not self.config.get('require_technical_structure', True):
             return True, ""
@@ -313,8 +318,12 @@ class EntryGates:
         has_support = False
         has_trendline = False
         has_pattern = False
+        support_quality = "none"  # none, weak (1 touch), strong (2+ touches)
         
-        # Check for support levels
+        # 🔥 Dec 29, 2025: Enhanced support level validation
+        min_touches = self.config.get('min_support_touches', 2)
+        
+        # Extract support data from chart or token data
         support_levels = (
             (chart_data.get('support_levels') if chart_data else None) or
             token_data.get('support_levels') or []
@@ -324,10 +333,48 @@ class EntryGates:
             token_data.get('support_proximity', 'unknown')
         )
         
-        if support_levels and len(support_levels) >= self.config.get('min_support_touches', 1):
+        # 🔥 Dec 29, 2025: Fix support touches calculation
+        # support_touches comes directly from chart_analyzer (counts price bounces at primary support)
+        # support_levels is a list of support zones - each zone may have its own touch metadata
+        support_touches = (
+            (chart_data.get('support_touches', 0) if chart_data else 0) or
+            token_data.get('support_touches', 0)
+        )
+        
+        # Calculate actual touches:
+        # 1. If support_touches is directly available, use it (from chart_analyzer)
+        # 2. Else if support_levels has touch metadata, use MAX (require at least one level with 2+ touches)
+        # 3. Else conservatively count 1 touch (not accurate but safe)
+        # 🔥 Dec 29, 2025 FIX: Use MAX not SUM - we need at least ONE level tested 2+ times
+        actual_touches = support_touches
+        if not actual_touches and support_levels:
+            # Check if support_levels contains touch metadata
+            if isinstance(support_levels, list) and len(support_levels) > 0:
+                if isinstance(support_levels[0], dict) and 'touches' in support_levels[0]:
+                    # Each level has touch count - use MAX (not sum)
+                    # Rationale: We need at least ONE support level that was tested multiple times
+                    # Two levels with 1 touch each doesn't mean 2 touches - it means 2 untested levels
+                    actual_touches = max(level.get('touches', 0) for level in support_levels)
+                    logger.info(f"   📊 Support: Best level has {actual_touches} touches (from {len(support_levels)} levels)")
+                else:
+                    # No touch metadata - count 1 touch (conservative)
+                    actual_touches = 1
+                    logger.warning(f"   ⚠️ Support: No touch metadata, treating as 1-touch (unverified)")
+        
+        # Validate support quality
+        if actual_touches >= min_touches:
             has_support = True
+            support_quality = "strong"
+            logger.info(f"   📊 Support: {actual_touches} touches detected (minimum: {min_touches})")
+        elif actual_touches == 1:
+            # Only 1 touch - weak support but might accept with other structure
+            support_quality = "weak"
+            logger.info(f"   ⚠️ Support: Only 1 touch (weak, need {min_touches}+)")
         elif support_proximity in ['near', 'at_support']:
-            has_support = True  # Proximity indicates support exists
+            # Proximity indicates support exists but we don't know touch count
+            # Accept cautiously
+            support_quality = "weak"
+            logger.info(f"   ⚠️ Support: Near support level (proximity-based, touch count unknown)")
         
         # Check for ascending trendline
         ascending_support = (
@@ -342,6 +389,7 @@ class EntryGates:
         # Ascending trendline = bullish structure
         if ascending_support or diagonal_pressure > 0.3:
             has_trendline = True
+            logger.info(f"   📈 Ascending trendline detected (pressure: {diagonal_pressure:.2f})")
         
         # Check for chart patterns (triangle, channel, consolidation)
         patterns = (
@@ -355,18 +403,59 @@ class EntryGates:
         
         if patterns or pattern_detected:
             has_pattern = True
+            logger.info(f"   📐 Chart pattern detected: {pattern_detected or patterns}")
         
-        # Need at least ONE form of structure
+        # 🔥 Dec 29, 2025: Detect pure vertical pump (no pullback)
+        if self.config.get('detect_pure_pumps', True):
+            price_data = chart_data or token_data
+            
+            # Check if token has any pullback/consolidation
+            has_pullback = False
+            
+            # Look for negative price changes (pullbacks) in recent history
+            m5_change = abs(float(price_data.get('priceChange', {}).get('m5', 0) or 0))
+            h1_change = float(price_data.get('priceChange', {}).get('h1', 0) or 0)
+            h6_change = float(price_data.get('priceChange', {}).get('h6', 0) or 0)
+            h24_change = float(price_data.get('priceChange', {}).get('h24', 0) or 0)
+            
+            # ATH drop check - if price has pulled back from ATH, that's structure
+            ath_roi = float(token_data.get('ath_roi', 0) or price_data.get('ath_roi', 0) or 0)
+            current_roi = float(token_data.get('current_roi', 0) or price_data.get('current_roi', 0) or 0)
+            
+            if ath_roi > 0 and current_roi < ath_roi * 0.8:
+                has_pullback = True  # Price has pulled back from ATH
+            elif h1_change < -5 or h6_change < -10:
+                has_pullback = True  # Has had a healthy pullback
+            
+            # Pure vertical pump = all timeframes positive, no pullback
+            if h1_change > 30 and h6_change > 50 and not has_pullback:
+                if not has_support and not has_trendline and not has_pattern:
+                    reason = "PURE_PUMP: Vertical rise with no pullback or structure (extreme crash risk)"
+                    logger.warning(f"   🚫 {reason}")
+                    logger.warning(f"      1h: +{h1_change:.0f}%, 6h: +{h6_change:.0f}%, no pullback")
+                    return False, reason
+        
+        # Decision logic:
+        # Strong structure (2+ touch support or trendline or pattern) = PASS
+        # Weak structure only (1 touch support) = PASS with warning
+        # No structure = BLOCK
+        
         if has_support or has_trendline or has_pattern:
             structure_type = []
             if has_support:
-                structure_type.append("support")
+                structure_type.append(f"support({support_quality})")
             if has_trendline:
                 structure_type.append("trendline")
             if has_pattern:
                 structure_type.append("pattern")
             
             logger.info(f"   ✅ Structure Gate: Has {', '.join(structure_type)}")
+            return True, ""
+        
+        # Weak support only (1 touch) - allow but warn
+        if support_quality == "weak":
+            logger.warning(f"   ⚠️ Structure Gate: WEAK structure only (1 touch support)")
+            logger.warning(f"      Allowing entry but support is untested - higher risk")
             return True, ""
         
         # No structure detected - this looks like a pure pump

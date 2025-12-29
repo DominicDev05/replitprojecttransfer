@@ -647,15 +647,25 @@ async def main():
                             logger.info(f"🐋 DEBUG: holders_details keys = {list(holders_details.keys()) if holders_details else 'NONE'}")
                             
                             if holders_details and isinstance(holders_details, dict):
-                                # 🔥 FIX Dec 28, 2025: Extract cluster detection penalty from holders
-                                # When cluster detection fails (no Helius data), apply 15% penalty
+                                # 🔥 FIX Dec 28/29, 2025: Extract cluster detection penalty from holders
+                                # When cluster detection fails (no Helius data), apply 25% penalty (was 15%)
                                 cluster_confidence_penalty = holders_details.get('cluster_confidence_penalty', 0)
+                                cluster_detection_failed = holders_details.get('cluster_detection_failed', False)
+                                token_data['cluster_detection_failed'] = cluster_detection_failed
+                                
+                                if cluster_detection_failed:
+                                    # 🚨 VERY PROMINENT WARNING for deployment logs
+                                    logger.warning(f"=" * 50)
+                                    logger.warning(f"🚨 CLUSTER CHECK FAILED: {token_name} ({token_address[:8]})")
+                                    logger.warning(f"   Helius API unavailable - wallet clusters UNVERIFIED")
+                                    logger.warning(f"   This token has HIGHER RUG RISK!")
+                                    logger.warning(f"=" * 50)
+                                
                                 if cluster_confidence_penalty > 0:
                                     logger.warning(f"⚠️ CLUSTER DETECTION PENALTY: -{cluster_confidence_penalty*100:.0f}% (cluster check failed/skipped)")
                                     # Add to total security penalty
                                     security_confidence_penalty += cluster_confidence_penalty
                                     token_data['security_confidence_penalty'] = security_confidence_penalty
-                                token_data['cluster_detection_failed'] = holders_details.get('cluster_detection_failed', False)
                                 
                                 # Extract whale data for AI learning
                                 token_data['whale_activity_tier'] = holders_details.get('whale_activity_tier')
