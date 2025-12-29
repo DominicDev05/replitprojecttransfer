@@ -14,9 +14,16 @@ they only block actual BUY signals to avoid bad entries.
 """
 
 import logging
-from typing import Dict, Any, Tuple, List
+from typing import Dict, Any, Tuple, List, Optional
 
 logger = logging.getLogger("entry_gates")
+
+try:
+    from structure_gate import structure_gate, StructureQuality
+    STRUCTURE_GATE_AVAILABLE = True
+except ImportError:
+    STRUCTURE_GATE_AVAILABLE = False
+    logger.warning("⚠️ structure_gate not available - Wyckoff-lite detection disabled")
 
 # Gate Configuration
 GATE_CONFIG = {
@@ -42,6 +49,13 @@ GATE_CONFIG = {
     'min_support_touches': 2,  # Minimum number of support level touches (2 = tested)
     'require_sharp_bounce': True,  # Prefer sharp bounces over slow hovers
     'detect_pure_pumps': True,  # Flag tokens with no pullback as high risk
+    
+    # 🔥 Wyckoff-Lite Structure Gate (Dec 29, 2025) - NEW
+    # Deep analysis of price structure to detect pure pump-and-dumps
+    # Uses consolidation ratio, pump speed, support touches, base width
+    'enable_wyckoff_gate': True,  # Enable Wyckoff-lite structure analysis
+    'wyckoff_block_threshold': 25,  # Score 0-25 = block (pure pump-dump)
+    'wyckoff_learning_only_threshold': 50,  # Score 26-50 = learning only, no BUY
 }
 
 
@@ -104,6 +118,13 @@ class EntryGates:
         structure_result = self._check_technical_structure(token_data, chart_data)
         if not structure_result[0]:
             rejection_reasons.append(structure_result[1])
+        
+        # Gate 6: Wyckoff-Lite Structure Gate (Dec 29, 2025) - NEW
+        # Deep candle-level analysis for pump-dump detection
+        candle_data = token_data.get('candle_data') or (chart_data.get('candle_data') if chart_data else None)
+        wyckoff_result = self._check_wyckoff_structure(candle_data, token_data)
+        if not wyckoff_result[0]:
+            rejection_reasons.append(wyckoff_result[1])
         
         # Determine final result
         passed = len(rejection_reasons) == 0
@@ -462,6 +483,73 @@ class EntryGates:
         reason = "NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)"
         logger.warning(f"   🚫 {reason}")
         return False, reason
+    
+    def _check_wyckoff_structure(self, candle_data: Optional[List[Dict[str, Any]]],
+                                  token_data: Dict[str, Any]) -> Tuple[bool, str]:
+        """
+        Gate 6: Wyckoff-Lite Structure Gate (Dec 29, 2025)
+        
+        Deep candle-level analysis to detect pure pump-and-dump patterns.
+        Uses the structure_gate module for detailed analysis of:
+        - Consolidation ratio (sideways time vs total)
+        - Pump speed (% gain per minute)
+        - Support touches (price testing levels)
+        - Base width (candles of consolidation)
+        
+        Score Interpretation:
+        - 0-25: Pure pump-dump → BLOCK
+        - 26-50: Weak structure → LEARNING only
+        - 51-75: Moderate structure → Normal processing
+        - 76-100: Strong structure → Priority signal
+        """
+        if not self.config.get('enable_wyckoff_gate', True):
+            return True, ""
+        
+        if not STRUCTURE_GATE_AVAILABLE:
+            logger.debug("   ⚠️ Wyckoff gate: structure_gate module not available")
+            return True, ""  # Skip if not available
+        
+        if not candle_data or len(candle_data) < 5:
+            logger.debug("   ⚠️ Wyckoff gate: Insufficient candle data, skipping")
+            return True, ""  # Skip if no candle data
+        
+        token_name = token_data.get('name', 'Unknown')
+        
+        try:
+            # Run structure analysis
+            result = structure_gate.analyze_structure(candle_data)
+            
+            block_threshold = self.config.get('wyckoff_block_threshold', 25)
+            learning_threshold = self.config.get('wyckoff_learning_only_threshold', 50)
+            
+            # Log the analysis
+            logger.info(f"   🏗️ Wyckoff Gate [{token_name}]: Score={result.score:.0f}/100, "
+                       f"Quality={result.quality.value}, Consolidation={result.consolidation_ratio:.0%}, "
+                       f"PumpSpeed={result.pump_speed_pct_per_min:.0f}%/min, Base={result.base_width_candles} candles")
+            
+            # Decision based on score
+            if result.is_blocked or result.score < block_threshold:
+                reason = f"WYCKOFF_BLOCK: {result.block_reason or result.reasoning}"
+                logger.warning(f"   🚫 {reason}")
+                return False, reason
+            
+            if result.score < learning_threshold:
+                # Don't block, but warn - this will be downgraded to LEARNING
+                logger.warning(f"   ⚠️ Wyckoff Gate: Weak structure (score={result.score:.0f}) - LEARNING only recommended")
+                # Store the flag in token_data for downstream use
+                token_data['wyckoff_learning_only'] = True
+                token_data['wyckoff_score'] = result.score
+                return True, ""  # Pass but flagged
+            
+            # Good structure
+            logger.info(f"   ✅ Wyckoff Gate: {result.quality.value} (score={result.score:.0f})")
+            token_data['wyckoff_score'] = result.score
+            token_data['wyckoff_quality'] = result.quality.value
+            return True, ""
+            
+        except Exception as e:
+            logger.error(f"   ❌ Wyckoff gate error: {e}")
+            return True, ""  # Don't block on errors
 
 
 # Singleton instance

@@ -20,6 +20,14 @@ The system employs a multi-stage pipeline for token discovery, filtering, liquid
 
 **Smart Entry Gates**: A pre-SuperAI filtering system prevents bad entries by blocking tokens within 25% of 24h ATH, requiring minimum volume ($5K 5min volume OR 3% volume/MC ratio), and blocking tokens with descending resistance pressure or price near resistance with far support. A "Technical Structure Entry Gate" requires at least one of: support level, ascending trendline, or chart pattern. Entry gates also validate support quality (minimum 2 touches per level). When gates fail, SuperAI still runs for LEARNING data collection, but BUY signals are downgraded to LEARNING.
 
+**Wyckoff-Lite Structure Gate (Dec 29, 2025)**: A new pump-and-dump detection system (`structure_gate.py`) that uses Wyckoff accumulation principles adapted for memecoin volatility. Key features:
+- **Consolidation Ratio**: Measures sideways price action vs vertical movement (minimum 15% consolidation required)
+- **Pump Speed Detection**: Flags tokens with extreme pump speed (>100%/min = pure pump-dump)
+- **Support Touch Counter**: Requires price to test support levels at least 2 times before pump
+- **Base Width Analysis**: Measures the accumulation phase width (minimum 3 candles)
+- **Score-Based System**: 0-25 = BLOCK (pure pump-dump), 26-50 = LEARNING only, 51-75 = normal, 76-100 = priority
+- **Key Question**: "Did this token build ANY base before pumping, or did it just spike vertically?"
+
 **AI Learning & Chart Analysis**: The ChartAnalyzer calculates support/resistance and Fibonacci levels. Structured chart analysis data (e.g., `lifecycle_stage`, `trend_direction`, `ai_confidence`) is stored for AI learning. The AI leverages 25 sub-factors across 5 categories. Entry metrics are stored in `SignalHistory`, and exit signals are linked for AI training. Diagonal trendline analysis detects descending resistance and ascending support, integrated into the danger index and stored for AI learning. Birdeye API provides real 1m OHLCV candles for accurate chart pattern detection and AI learning.
 
 **Security & Risk Management**: A multi-layer security gate integrates various adapters for rug protection, red flag filtering, LP lock verification, and real-time rug pull detection. Key features include Pump.fun origin verification, DEX-aware liquidity lock checks, and a Holder Concentration Gate that blocks tokens with excessive supply concentration. DEX-aware cluster detection identifies potential insider accumulation. If Helius API fails and cluster detection cannot verify wallet clusters, BUY signals are now entirely BLOCKED (not just penalized).
