@@ -6,7 +6,7 @@ packages = ["cairo", "ffmpeg-full", "freetype", "ghostscript", "glibcLocales", "
 
 [deployment]
 deploymentTarget = "gce"
-run = ["sh", "-c", "gunicorn --bind 0.0.0.0:5000 --workers 1 --timeout 120 main:app"]
+run = ["sh", "-c", "gunicorn --bind 0.0.0.0:5000 --workers 1 --timeout 300 --preload main:app"]
 ignorePorts = true
 
 [workflows]
