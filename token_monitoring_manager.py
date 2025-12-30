@@ -875,6 +875,28 @@ class TokenMonitor:
                     self.state.diagonal_breakout_type = token_data['diagonal_breakout_type']
                     self.state.trendlines_available = token_data['trendlines_available']
                     
+                    # 🆕 Dec 30, 2025: Merge Confluence Exit Scorer data for TP detection
+                    # CRITICAL FIX: These fields were calculated but NOT passed to ai_exit_decision_engine!
+                    # This caused confluence_score to always be 0.0 (no RSI divergence, no volume exhaustion)
+                    token_data['rsi_divergence'] = chart_result.get('rsi_divergence', {})
+                    token_data['volume_exhaustion'] = chart_result.get('volume_exhaustion', {})
+                    token_data['pattern_detection'] = chart_result.get('pattern_detection', {})
+                    token_data['diagonal_analysis'] = chart_result.get('diagonal_analysis', {})
+                    # Quick access fields for confluence scoring
+                    token_data['has_bearish_divergence'] = chart_result.get('has_bearish_divergence', False)
+                    token_data['divergence_strength'] = chart_result.get('divergence_strength', 'none')
+                    token_data['volume_exhaustion_score'] = chart_result.get('volume_exhaustion_score', 0)
+                    token_data['is_volume_exhausted'] = chart_result.get('is_volume_exhausted', False)
+                    token_data['continuation_pattern_type'] = chart_result.get('continuation_pattern_type', 'none')
+                    token_data['continuation_pattern_forming'] = chart_result.get('continuation_pattern_forming', False)
+                    token_data['continuation_pattern_bullish'] = chart_result.get('continuation_pattern_bullish', False)
+                    
+                    # Log confluence data for debugging
+                    if chart_result.get('has_bearish_divergence'):
+                        logger.warning(f"   ⚠️ RSI DIVERGENCE: {chart_result.get('divergence_strength', 'unknown')} bearish")
+                    if chart_result.get('is_volume_exhausted'):
+                        logger.warning(f"   📉 VOLUME EXHAUSTION: score={chart_result.get('volume_exhaustion_score', 0):.2f}")
+                    
                     logger.info(f"📊 [EXIT CHART DATA] Attached chart analysis + {len(price_history)} candles for {self.state.symbol}")
                     
                     # 🆕 Dec 26, 2025: Log diagonal trendline data
