@@ -1,0 +1,72 @@
+2025-12-30 10:49:57.82
+9fb605f7
+User
+2025-12-30 09:49:57,828 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 12:11:43.66
+9fb605f7
+User
+2025-12-30 11:11:43,664 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 7.5/100 → HOLD
+2025-12-30 12:17:38.14
+9fb605f7
+User
+2025-12-30 11:17:38,146 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 12:18:49.46
+9fb605f7
+User
+2025-12-30 11:18:49,460 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 12:21:05.14
+9fb605f7
+User
+2025-12-30 11:21:05,144 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 12:33:22.96
+9fb605f7
+User
+2025-12-30 11:33:22,962 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 13:02:03.25
+9fb605f7
+User
+2025-12-30 12:02:03,254 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 13:07:43.74
+9fb605f7
+User
+2025-12-30 12:07:43,748 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 13:29:18.20
+9fb605f7
+User
+2025-12-30 12:29:18,207 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 13:30:18.35
+9fb605f7
+User
+2025-12-30 12:30:18,349 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 13:32:38.28
+9fb605f7
+User
+2025-12-30 12:32:38,282 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 14:10:08.70
+9fb605f7
+User
+2025-12-30 13:10:08,704 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 14:55:08.94
+9fb605f7
+User
+2025-12-30 13:55:08,947 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 14:58:12.94
+9fb605f7
+User
+2025-12-30 13:58:12,948 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 15:12:08.77
+9fb605f7
+User
+2025-12-30 14:12:08,770 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 15:20:23.00
+9fb605f7
+User
+2025-12-30 14:20:23,006 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 15:26:13.41
+9fb605f7
+User
+2025-12-30 14:26:13,410 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
+2025-12-30 15:29:32.52
+9fb605f7
+User
+2025-12-30 14:29:32,527 - confluence_exit_scorer - INFO - 📊 CONFLUENCE SCORE: 0.0/100 → HOLD
