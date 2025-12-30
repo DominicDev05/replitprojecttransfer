@@ -112,6 +112,12 @@ class ConfluenceExitScorer:
         hold_override_active = False
         hold_override_reason = ""
         
+        # 🆕 Dec 30, 2025: Debug logging to verify data is flowing
+        logger.debug(f"📊 CONFLUENCE INPUT: ROI={current_roi:.1f}%, price={current_price:.8f}")
+        logger.debug(f"   has_bearish_divergence={chart_analysis.get('has_bearish_divergence', False)}")
+        logger.debug(f"   volume_exhaustion_score={chart_analysis.get('volume_exhaustion_score', 0)}")
+        logger.debug(f"   fib_extensions={bool(chart_analysis.get('fib_extensions', {}))}")
+        
         # ============================================================
         # SIGNAL 1: Fibonacci Extension Proximity (15 pts max)
         # ============================================================

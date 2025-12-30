@@ -2344,9 +2344,13 @@ class AIExitDecisionEngine:
         # TrashWhale Fix: Instead of waiting for 30%+ dump, TP at Fib 1.618 + RSI divergence + volume exhaustion
         try:
             # Build chart_analysis from context fields (populated from token_data)
+            # 🆕 Dec 30, 2025: Added primary_resistance, resistance_strength for confluence scorer
             chart_analysis = {
                 'resistance_level': context.get('resistance_level', 0),
                 'support_level': context.get('support_level', 0),
+                # CRITICAL: Confluence scorer expects 'primary_resistance' not 'resistance_level'
+                'primary_resistance': context.get('resistance_level', 0),
+                'resistance_strength': context.get('resistance_strength', 'weak'),
                 'fib_extensions': context.get('fib_extensions', {}),
                 'fib_levels': context.get('fib_levels', {}),
                 'distance_to_resistance_pct': context.get('distance_to_resistance_pct', 0),
@@ -2355,18 +2359,21 @@ class AIExitDecisionEngine:
                 'momentum_score': context.get('momentum_score', 50),
                 'diagonal_pressure': context.get('diagonal_pressure', 0),
                 'support_resistance_available': context.get('support_resistance_available', False),
-                'indicators': {},  # Will be populated if available
-                # RSI divergence and volume exhaustion from ChartAnalyzer new methods
-                'has_bearish_divergence': context.get('rsi_divergence', {}).get('has_bearish_divergence', False),
-                'divergence_strength': context.get('rsi_divergence', {}).get('divergence_strength', 'none'),
+                'indicators': context.get('indicators', {}),
+                # 🆕 Dec 30, 2025: RSI divergence - use quick-access fields from token_data (merged in monitoring manager)
+                'has_bearish_divergence': context.get('has_bearish_divergence', False),
+                'divergence_strength': context.get('divergence_strength', 'none'),
                 'rsi_divergence': context.get('rsi_divergence', {}),
+                # 🆕 Dec 30, 2025: Volume exhaustion - use quick-access fields
                 'volume_exhaustion': context.get('volume_exhaustion', {}),
-                'volume_exhaustion_score': context.get('volume_exhaustion', {}).get('exhaustion_score', 0),
-                'is_volume_exhausted': context.get('volume_exhaustion', {}).get('is_exhausted', False),
+                'volume_exhaustion_score': context.get('volume_exhaustion_score', 0),
+                'is_volume_exhausted': context.get('is_volume_exhausted', False),
+                # 🆕 Dec 30, 2025: Pattern detection and diagonal analysis
                 'pattern_detection': context.get('pattern_detection', {}),
-                'continuation_pattern_type': context.get('pattern_detection', {}).get('pattern_type', 'none'),
-                'continuation_pattern_forming': context.get('pattern_detection', {}).get('is_forming', False),
-                'continuation_pattern_bullish': context.get('pattern_detection', {}).get('is_bullish', False),
+                'diagonal_analysis': context.get('diagonal_analysis', {}),
+                'continuation_pattern_type': context.get('continuation_pattern_type', 'none'),
+                'continuation_pattern_forming': context.get('continuation_pattern_forming', False),
+                'continuation_pattern_bullish': context.get('continuation_pattern_bullish', False),
             }
             
             from confluence_exit_scorer import ExitAction
