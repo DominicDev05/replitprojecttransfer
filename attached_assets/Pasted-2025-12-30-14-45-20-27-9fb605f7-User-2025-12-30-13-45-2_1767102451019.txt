@@ -1,0 +1,96 @@
+2025-12-30 14:45:20.27
+9fb605f7
+User
+2025-12-30 13:45:20,271 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=near_resistance
+2025-12-30 14:45:31.30
+9fb605f7
+User
+2025-12-30 13:45:31,306 - chart_analyzer - INFO - Distance to support: 20.0% (far_from_support)
+2025-12-30 14:45:31.99
+9fb605f7
+User
+2025-12-30 13:45:31,991 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-12-30 14:45:32.46
+9fb605f7
+User
+2025-12-30 13:45:32,460 - chart_analyzer - INFO - Distance to support: 20.0% (far_from_support)
+2025-12-30 14:45:33.07
+9fb605f7
+User
+2025-12-30 13:45:33,075 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-12-30 14:45:33.07
+9fb605f7
+User
+2025-12-30 13:45:33,076 - token_monitoring_manager - INFO - 📊 S/R CONTEXT: Resistance=far_from_resistance (historical, score=1.2), Support=far_from_support
+2025-12-30 14:45:42.16
+9fb605f7
+User
+2025-12-30 13:45:42,161 - ai_exit_decision_engine - INFO - 📊 Support/Resistance: support=$0.00013932 (weak), proximity=far_from_support
+2025-12-30 14:45:42.16
+9fb605f7
+User
+2025-12-30 13:45:42,161 - ai_exit_decision_engine - INFO - 📊 Components: velocity=0.30, support=0.00 (broken=False), reversal=0.20
+2025-12-30 14:46:03.63
+9fb605f7
+User
+2025-12-30 13:46:03,630 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-12-30 14:46:19.62
+9fb605f7
+User
+2025-12-30 13:46:19,623 - chart_analyzer - INFO - Distance to support: 35.5% (far_from_support)
+2025-12-30 14:46:20.32
+9fb605f7
+User
+2025-12-30 13:46:20,325 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-12-30 14:46:22.73
+9fb605f7
+User
+2025-12-30 13:46:22,730 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-30 14:46:36.39
+9fb605f7
+User
+2025-12-30 13:46:36,393 - chart_analyzer - INFO - Distance to support: 36.3% (far_from_support)
+2025-12-30 14:46:37.59
+9fb605f7
+User
+2025-12-30 13:46:37,589 - chart_analyzer - INFO - Distance to support: 36.3% (far_from_support)
+2025-12-30 14:46:38.58
+9fb605f7
+User
+2025-12-30 13:46:38,586 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-12-30 14:46:46.32
+9fb605f7
+User
+2025-12-30 13:46:46,324 - ai_exit_decision_engine - INFO - 📊 Support/Resistance: support=$0.00012869 (weak), proximity=far_from_support
+2025-12-30 14:46:46.32
+9fb605f7
+User
+2025-12-30 13:46:46,324 - ai_exit_decision_engine - INFO - 📊 Components: velocity=0.60, support=0.00 (broken=False), reversal=0.00
+2025-12-30 14:46:47.80
+9fb605f7
+User
+2025-12-30 13:46:47,804 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-30 14:46:48.27
+9fb605f7
+User
+2025-12-30 13:46:48,274 - chart_analyzer - INFO - Distance to support: 7.1% (near_support)
+2025-12-30 14:46:48.96
+9fb605f7
+User
+2025-12-30 13:46:48,963 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
+2025-12-30 14:46:48.96
+9fb605f7
+User
+2025-12-30 13:46:48,964 - token_monitoring_manager - INFO - 📊 S/R CONTEXT: Resistance=far_from_resistance (historical, score=3.0), Support=near_support
+2025-12-30 14:47:02.83
+9fb605f7
+User
+2025-12-30 13:47:02,838 - chart_analyzer - INFO - Distance to support: 36.3% (far_from_support)
+2025-12-30 14:47:03.48
+9fb605f7
+User
+2025-12-30 13:47:03,488 - chart_analyzer - INFO - S/R: Support=far_from_support, Resistance=far_from_resistance
+2025-12-30 14:47:07.36
+9fb605f7
+User
+2025-12-30 13:47:07,369 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance

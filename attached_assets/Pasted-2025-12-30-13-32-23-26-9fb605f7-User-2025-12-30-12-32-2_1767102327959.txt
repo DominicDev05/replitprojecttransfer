@@ -1,0 +1,92 @@
+2025-12-30 13:32:23.26
+9fb605f7
+User
+2025-12-30 12:32:23,267 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: DUCK buy sent 2596.1s ago (TTL: 86400s)
+2025-12-30 13:32:23.26
+9fb605f7
+User
+2025-12-30 12:32:23,267 - start_bot - INFO - ⏭️ EARLY FILTER: DUCK already has signal sent - skipping expensive processing
+2025-12-30 13:42:28.31
+9fb605f7
+User
+2025-12-30 12:42:28,319 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating DUCK - retry system candidate
+2025-12-30 13:42:28.31
+9fb605f7
+User
+2025-12-30 12:42:28,319 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: DUCK
+2025-12-30 13:42:28.32
+9fb605f7
+User
+2025-12-30 12:42:28,321 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for DUCK - allowing processing
+2025-12-30 13:42:28.32
+9fb605f7
+User
+2025-12-30 12:42:28,322 - start_bot - INFO - ⏭️ EARLY FILTER: DUCK already has signal sent - skipping expensive processing
+2025-12-30 13:42:28.32
+9fb605f7
+User
+2025-12-30 12:42:28,321 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: DUCK buy sent 3201.2s ago (TTL: 86400s)
+2025-12-30 13:48:50.83
+9fb605f7
+User
+2025-12-30 12:48:50,836 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating DUCK - retry system candidate
+2025-12-30 13:48:50.83
+9fb605f7
+User
+2025-12-30 12:48:50,836 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: DUCK
+2025-12-30 13:48:50.83
+9fb605f7
+User
+2025-12-30 12:48:50,837 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for DUCK - allowing processing
+2025-12-30 13:48:50.83
+9fb605f7
+User
+2025-12-30 12:48:50,839 - start_bot - INFO - ⏭️ EARLY FILTER: DUCK already has signal sent - skipping expensive processing
+2025-12-30 13:48:50.83
+9fb605f7
+User
+2025-12-30 12:48:50,838 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: DUCK buy sent 3583.7s ago (TTL: 86400s)
+2025-12-30 14:08:17.71
+9fb605f7
+User
+2025-12-30 13:08:17,716 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for DUCK: Security BLOCKED by unknown: PUMPSWAP_UNLOCKED_LP: RugCheck: LP burned 100.0%
+2025-12-30 14:08:17.72
+9fb605f7
+User
+2025-12-30 13:08:17,727 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: DUCK
+2025-12-30 14:08:17.72
+9fb605f7
+User
+2025-12-30 13:08:17,727 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating DUCK - retry system candidate
+2025-12-30 14:08:17.72
+9fb605f7
+User
+2025-12-30 13:08:17,729 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for DUCK - allowing processing
+2025-12-30 14:08:17.73
+9fb605f7
+User
+2025-12-30 13:08:17,730 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: DUCK buy sent 4750.6s ago (TTL: 86400s)
+2025-12-30 14:08:17.73
+9fb605f7
+User
+2025-12-30 13:08:17,730 - start_bot - INFO - ⏭️ EARLY FILTER: DUCK already has signal sent - skipping expensive processing
+2025-12-30 14:11:48.75
+9fb605f7
+User
+2025-12-30 13:11:48,757 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating DUCK - retry system candidate
+2025-12-30 14:11:48.75
+9fb605f7
+User
+2025-12-30 13:11:48,758 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: DUCK
+2025-12-30 14:11:48.76
+9fb605f7
+User
+2025-12-30 13:11:48,760 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for DUCK - allowing processing
+2025-12-30 14:11:48.76
+9fb605f7
+User
+2025-12-30 13:11:48,762 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: DUCK buy sent 4961.6s ago (TTL: 86400s)
+2025-12-30 14:11:48.76
+9fb605f7
+User
+2025-12-30 13:11:48,763 - start_bot - INFO - ⏭️ EARLY FILTER: DUCK already has signal sent - skipping expensive processing

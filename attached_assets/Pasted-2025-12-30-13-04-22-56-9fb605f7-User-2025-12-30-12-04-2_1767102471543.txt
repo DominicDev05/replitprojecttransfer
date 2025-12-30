@@ -1,0 +1,92 @@
+2025-12-30 13:04:22.56
+9fb605f7
+User
+2025-12-30 12:04:22,566 - unified_sender - INFO - 📊 Metrics: Tracked SELL signal for ElizaOS
+2025-12-30 13:04:23.03
+9fb605f7
+User
+2025-12-30 12:04:23,038 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for ElizaOS (from active monitoring)
+2025-12-30 13:04:23.33
+9fb605f7
+User
+2025-12-30 12:04:23,335 - token_monitoring_manager - INFO - 💾 [DATABASE] SELL exit_signals write handled by send_full_exit (no duplicate write)
+2025-12-30 13:04:24.50
+9fb605f7
+User
+2025-12-30 12:04:24,500 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for ElizaOS (SELL_SIGNAL)
+2025-12-30 13:04:24.50
+9fb605f7
+User
+2025-12-30 12:04:24,506 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring ElizaOS: SELL_SIGNAL
+2025-12-30 13:04:24.74
+9fb605f7
+User
+2025-12-30 12:04:24,740 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -1.7% | TPs: 0
+2025-12-30 13:07:53.97
+9fb605f7
+User
+2025-12-30 12:07:53,972 - unified_sender - ERROR - 🔍 [SELL DEBUG] max_roi=52.809948230773344, hours_held=None, tp_sequence=2
+2025-12-30 13:07:53.97
+9fb605f7
+User
+2025-12-30 12:07:53,972 - unified_sender - ERROR - 🔍 [SELL DEBUG] entry_price=0.0001112, entry_market_cap=112422, price=0.0001378
+2025-12-30 14:10:19.16
+9fb605f7
+User
+2025-12-30 13:10:19,160 - unified_sender - ERROR - 🔍 [SELL DEBUG] entry_price=0.0001159, entry_market_cap=118629, price=0.0001307
+2025-12-30 14:10:19.16
+9fb605f7
+User
+2025-12-30 13:10:19,160 - unified_sender - ERROR - 🔍 [SELL DEBUG] token_data fields: ['address', 'name', 'symbol', 'market_cap', 'liquidity', 'price', 'entry_price', 'entry_market_cap', 'max_roi', 'entry_signal_type', 'conviction_score', 'ai_confidence', 'social_score', 'signal_category', 'diagonal_pressure', 'diagonal_breakout', 'diagonal_breakout_type', 'descending_resistance', 'ascending_support', 'trendlines_available']
+2025-12-30 14:10:19.16
+9fb605f7
+User
+2025-12-30 13:10:19,160 - unified_sender - ERROR - 🔍 [SELL DEBUG] max_roi=38.3295821426464, hours_held=None, tp_sequence=1
+2025-12-30 14:13:43.61
+9fb605f7
+User
+2025-12-30 13:13:43,610 - token_monitoring_manager - INFO - 💾 [DATABASE] Updating existing signal_history entry for SELL
+2025-12-30 14:13:43.85
+9fb605f7
+User
+2025-12-30 13:13:43,855 - token_monitoring_manager - INFO - 📊 [AI_CONFIDENCE DEBUG] Cool Dude by Jason Furie SELL signal: ai_confidence from state = 40.0
+2025-12-30 14:13:43.85
+9fb605f7
+User
+2025-12-30 13:13:43,855 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Cool Dude by Jason Furie at -2.1% ROI, reason: AI Full Exit: Full exit: ⚠️ Moderate dump: -29.3% from ATH (38%). Final ROI: -2.1% (from_active_monitoring=True) - Signal type: SELL
+2025-12-30 14:13:43.85
+9fb605f7
+User
+🚨 **SELL SIGNAL** 🚨
+2025-12-30 14:13:49.41
+9fb605f7
+User
+2025-12-30 13:13:49,418 - unified_sender - INFO - 📊 Metrics: Tracked SELL signal for Cool Dude by Jason Furie
+2025-12-30 14:13:49.95
+9fb605f7
+User
+2025-12-30 13:13:49,950 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for Cool Dude by Jason Furie (from active monitoring)
+2025-12-30 14:13:50.31
+9fb605f7
+User
+2025-12-30 13:13:50,312 - token_monitoring_manager - INFO - 💾 [DATABASE] SELL exit_signals write handled by send_full_exit (no duplicate write)
+2025-12-30 14:13:51.67
+9fb605f7
+User
+2025-12-30 13:13:51,670 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for COOLDUDE (SELL_SIGNAL)
+2025-12-30 14:13:51.67
+9fb605f7
+User
+2025-12-30 13:13:51,677 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring COOLDUDE: SELL_SIGNAL
+2025-12-30 14:13:51.96
+9fb605f7
+User
+2025-12-30 13:13:51,964 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -2.1% | TPs: 1
+2025-12-30 14:40:34.07
+9fb605f7
+User
+2025-12-30 13:40:34,079 - unified_sender - INFO - 📊 Metrics: Tracked SELL signal for Degen the Otter
+2025-12-30 14:40:34.55
+9fb605f7
+User
+2025-12-30 13:40:34,558 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for Degen the Otter (from active monitoring)

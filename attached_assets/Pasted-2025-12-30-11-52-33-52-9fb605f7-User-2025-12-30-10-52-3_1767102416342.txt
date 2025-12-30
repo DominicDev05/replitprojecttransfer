@@ -1,0 +1,96 @@
+2025-12-30 11:52:33.52
+9fb605f7
+User
+2025-12-30 10:52:33,525 - chart_analyzer - INFO - 🔍 Starting chart analysis for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump
+2025-12-30 11:52:33.98
+9fb605f7
+User
+2025-12-30 10:52:33,987 - chart_analyzer - INFO - Retrieved price history for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump: 4 data points
+2025-12-30 11:53:52.58
+9fb605f7
+User
+2025-12-30 10:53:52,585 - chart_analyzer - INFO - Retrieved price history for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump: 4 data points
+2025-12-30 11:53:53.26
+9fb605f7
+User
+2025-12-30 10:53:53,265 - chart_analyzer - INFO - 🔍 Starting chart analysis for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump
+2025-12-30 11:55:24.34
+9fb605f7
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump?timestamp=1767092100000",
+2025-12-30 11:56:37.52
+9fb605f7
+User
+2025-12-30 10:56:37,525 - chart_analyzer - INFO - Retrieved price history for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump: 4 data points
+2025-12-30 11:56:38.15
+9fb605f7
+User
+2025-12-30 10:56:38,155 - chart_analyzer - INFO - Using cached price history for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump
+2025-12-30 11:57:53.01
+9fb605f7
+User
+2025-12-30 10:57:53,019 - chart_analyzer - INFO - 🔍 Starting chart analysis for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump
+2025-12-30 11:57:53.01
+9fb605f7
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump?timestamp=1767092400000",
+2025-12-30 11:57:53.48
+9fb605f7
+User
+2025-12-30 10:57:53,484 - chart_analyzer - INFO - Retrieved price history for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump: 4 data points
+2025-12-30 11:57:54.12
+9fb605f7
+User
+2025-12-30 10:57:54,129 - chart_analyzer - INFO - 🔍 Starting chart analysis for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump
+2025-12-30 11:57:54.59
+9fb605f7
+User
+2025-12-30 10:57:54,590 - chart_analyzer - INFO - Retrieved price history for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump: 4 data points
+2025-12-30 11:58:17.63
+9fb605f7
+User
+2025-12-30 10:58:17,632 - chart_analyzer - INFO - 🔍 Starting chart analysis for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump
+2025-12-30 11:58:17.63
+9fb605f7
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump?timestamp=1767092400000",
+2025-12-30 11:58:18.09
+9fb605f7
+User
+2025-12-30 10:58:18,095 - chart_analyzer - INFO - Retrieved price history for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump: 4 data points
+2025-12-30 11:58:34.24
+9fb605f7
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump?timestamp=1767092400000",
+2025-12-30 11:58:34.24
+9fb605f7
+User
+2025-12-30 10:58:34,247 - chart_analyzer - INFO - 🔍 Starting chart analysis for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump
+2025-12-30 11:58:34.72
+9fb605f7
+User
+2025-12-30 10:58:34,721 - chart_analyzer - INFO - Retrieved price history for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump: 4 data points
+2025-12-30 11:59:07.52
+9fb605f7
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump?timestamp=1767092400000",
+2025-12-30 11:59:07.52
+9fb605f7
+User
+2025-12-30 10:59:07,525 - chart_analyzer - INFO - 🔍 Starting chart analysis for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump
+2025-12-30 11:59:07.98
+9fb605f7
+User
+2025-12-30 10:59:07,988 - chart_analyzer - INFO - Retrieved price history for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump: 4 data points
+2025-12-30 11:59:13.18
+9fb605f7
+User
+🔗 **Contract**: `HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump`
+2025-12-30 11:59:13.61
+9fb605f7
+User
+{"timestamp": "2025-12-30T10:59:13.615992", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **FWACK** (FW4KK)\n📊 **Final ROI**: -23.0% (0.8x)\n🔻 **Reason**: AI Full Exit: Full exit: ⚠️ Moderate dump: -34.9% from ATH (18%). Final ROI: -23.0%\n⏱️ **Monitored**: 0.2 hours\n\n🔗", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 4725, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767092353, "text": "🚨 SELL SIGNAL 🚨\n\n📉 FWACK (FW4KK)\n📊 Final ROI: -23.0% (0.8x)\n🔻 Reason: AI Full Exit: Full exit: ⚠️ Moderate dump: -34.9% from ATH (18%). Final ROI: -23.0%\n⏱️ Monitored: 0.2 hours\n\n🔗 Contract: HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump\n📈 Final MC: $67K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 197, "length": 44, "type": "code"}]}}}
+2025-12-30 12:29:47.65
+9fb605f7
+User
+2025-12-30 11:29:47,649 - dexscreener_data_verifier - WARNING - DexScreener returned 404 for HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump

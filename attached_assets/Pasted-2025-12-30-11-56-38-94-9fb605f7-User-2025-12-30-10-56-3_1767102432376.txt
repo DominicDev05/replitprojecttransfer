@@ -1,0 +1,92 @@
+2025-12-30 11:56:38.94
+9fb605f7
+User
+2025-12-30 10:56:38,946 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for FW4KK: HIGH_POTENTIAL (45%)
+2025-12-30 11:56:46.37
+9fb605f7
+User
+2025-12-30 10:56:46,377 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for FW4KK (hold)
+2025-12-30 11:56:46.49
+9fb605f7
+User
+2025-12-30 10:56:46,497 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for FW4KK - row added to ai_exit_decisions table
+2025-12-30 11:58:34.24
+9fb605f7
+User
+2025-12-30 10:58:34,247 - token_monitoring_manager - INFO - 💰 FW4KK: -21.2% ROI ($0.00006900) | MC: $69,002
+2025-12-30 11:59:07.52
+9fb605f7
+User
+2025-12-30 10:59:07,525 - token_monitoring_manager - INFO - 💰 FW4KK: -23.0% ROI ($0.00006736) | MC: $67,366
+2025-12-30 11:59:09.74
+9fb605f7
+User
+2025-12-30 10:59:09,745 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for FW4KK
+2025-12-30 11:59:12.68
+9fb605f7
+User
+2025-12-30 10:59:12,685 - token_monitoring_manager - INFO - 🧠 AI Full Exit (Loss): FW4KK at -23.0% - Full exit: ⚠️ Moderate dump: -34.9% from ATH (18%). Final ROI: -23.0%
+2025-12-30 11:59:12.68
+9fb605f7
+User
+2025-12-30 10:59:12,685 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: full 100.0% for FW4KK - Full exit: ⚠️ Moderate dump: -34.9% from ATH (18%). Final ROI: -23.0%
+2025-12-30 11:59:13.18
+9fb605f7
+User
+📉 **FWACK** (FW4KK)
+2025-12-30 11:59:13.61
+9fb605f7
+User
+{"timestamp": "2025-12-30T10:59:13.615992", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **FWACK** (FW4KK)\n📊 **Final ROI**: -23.0% (0.8x)\n🔻 **Reason**: AI Full Exit: Full exit: ⚠️ Moderate dump: -34.9% from ATH (18%). Final ROI: -23.0%\n⏱️ **Monitored**: 0.2 hours\n\n🔗", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 4725, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767092353, "text": "🚨 SELL SIGNAL 🚨\n\n📉 FWACK (FW4KK)\n📊 Final ROI: -23.0% (0.8x)\n🔻 Reason: AI Full Exit: Full exit: ⚠️ Moderate dump: -34.9% from ATH (18%). Final ROI: -23.0%\n⏱️ Monitored: 0.2 hours\n\n🔗 Contract: HS8jzVUWCwUYi3JQFjtGyWn9ehtQ6M1yWoH1Ni59pump\n📈 Final MC: $67K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 197, "length": 44, "type": "code"}]}}}
+2025-12-30 11:59:18.62
+9fb605f7
+User
+2025-12-30 10:59:18,621 - exit_strategy_ai - INFO - 📊 Monitoring complete: FW4KK final ROI -23.0% (max 18.3%)
+2025-12-30 11:59:19.20
+9fb605f7
+User
+2025-12-30 10:59:19,207 - buy_signal_ai - INFO - 📚 AI LEARNING: FW4KK - 📉 Loss (Clear loss: -23.0%)
+2025-12-30 11:59:19.22
+9fb605f7
+User
+2025-12-30 10:59:19,222 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for FW4KK (SELL_SIGNAL)
+2025-12-30 11:59:19.22
+9fb605f7
+User
+2025-12-30 10:59:19,225 - passive_learning - INFO - 💾 Passive learning state saved to JSON for FW4KK
+2025-12-30 11:59:19.22
+9fb605f7
+User
+2025-12-30 10:59:19,225 - passive_learning - INFO - 🎓 Started passive learning for FW4KK
+2025-12-30 11:59:19.23
+9fb605f7
+User
+2025-12-30 10:59:19,230 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring FW4KK: SELL_SIGNAL
+2025-12-30 11:59:19.85
+9fb605f7
+User
+2025-12-30 10:59:19,858 - passive_learning - INFO - 💾 [DATABASE] Passive learning state INSERTED for FW4KK
+2025-12-30 12:29:47.57
+9fb605f7
+User
+2025-12-30 11:29:47,579 - passive_learning - INFO - 📊 Checking FW4KK (interval: 15min)
+2025-12-30 12:29:47.65
+9fb605f7
+User
+2025-12-30 11:29:47,650 - passive_learning - INFO - ⏳ FW4KK: Temporary API failure, will retry next hour
+2025-12-30 12:29:47.65
+9fb605f7
+User
+2025-12-30 11:29:47,650 - passive_learning - WARNING - ⚠️ No data for FW4KK (failure 1/35)
+2025-12-30 12:29:47.65
+9fb605f7
+User
+2025-12-30 11:29:47,651 - passive_learning - INFO - 💾 Passive learning state saved to JSON for FW4KK
+2025-12-30 12:29:51.79
+9fb605f7
+User
+2025-12-30 11:29:51,790 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for FW4KK
+2025-12-30 13:29:58.14
+9fb605f7
+User
+2025-12-30 12:29:58,146 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for FW4KK

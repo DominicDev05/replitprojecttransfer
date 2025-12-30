@@ -1,0 +1,39 @@
+1. FIBONACCI TOOL - For Setting Take Profit Targets
+What Experts Do	How It Helps Timing Exits
+Calculate extension levels: 127.2%, 161.8%, 261.8%	These are pre-set targets where price often reverses
+Deep retracement (61.8%) → target 161.8% extension	Know BEFORE price gets there where to take profits
+Shallow retracement (38.2%) → target 127.2% extension	Weaker move = lower target
+Scale out: 50% at 127.2%, rest at 161.8%	Don't exit all at once
+KEY INSIGHT: Fib levels tell you WHERE to take profits BEFORE price arrives there.
+
+2. TRENDLINES - For Exit Signals
+What Experts Do	How It Helps Timing Exits
+Draw ascending support through higher lows	As long as price stays ABOVE this line = HOLD
+Price closes BELOW trendline = EXIT signal	Don't wait for dump, exit when structure breaks
+Wait for candle CLOSE, not just wick touch	Avoids false signals
+Retest of broken trendline = confirmation to exit	Trendline becomes resistance after break
+KEY INSIGHT: Trendline break is a PROACTIVE exit - you exit when structure breaks, not after 30% dump.
+
+3. RSI DIVERGENCE - For Detecting Exhaustion at Highs
+What Experts Do	How It Helps Timing Exits
+Price makes higher high, RSI makes LOWER high = bearish divergence	Momentum is weakening even though price is rising
+RSI > 70 at resistance = take 50% profit	Overbought at resistance = high probability reversal
+RSI > 80 = exit remaining position	Extremely overbought = don't wait
+RSI crosses back below 70 = final exit confirmation	Momentum shift confirmed
+KEY INSIGHT: RSI divergence warns you AT THE TOP before the dump happens.
+
+4. VOLUME ANALYSIS - Warning Signs
+What Experts Do	How It Helps Timing Exits
+Declining volume on rally to resistance = EXIT	Buyers exhausted, can't push through
+Volume 40-50% below rally average at resistance = RED FLAG	Take profits immediately
+No volume spike on breakout = false breakout	Don't hold expecting continuation
+Climactic volume spike with no price advance = blow-off top	Exit immediately
+KEY INSIGHT: Volume tells you if the move has fuel left or is exhausted.
+
+5. CHART PATTERNS - Hold vs Exit Decisions
+What Experts Do	How It Helps Timing Exits
+Bullish pennant forming = HOLD (continuation pattern)	Expect breakout, don't panic sell
+Calculate measured move: flagpole height = breakout target	Know where to take profit after breakout
+Descending triangle = bearish, prepare to exit	Pattern completion = exit signal
+Wait for pattern COMPLETION before acting	Don't exit mid-pattern
+KEY INSIGHT: Patterns tell you whether to HOLD or prepare to EXIT.

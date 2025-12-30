@@ -1,0 +1,96 @@
+2025-12-30 14:58:54.50
+9fb605f7
+User
+2025-12-30 13:58:54,509 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-30 14:58:59.29
+9fb605f7
+User
+2025-12-30 13:58:59,294 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, growth stage, score=1
+2025-12-30 14:59:11.53
+9fb605f7
+User
+2025-12-30 13:59:11,537 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-30 14:59:12.64
+9fb605f7
+User
+2025-12-30 13:59:12,647 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-30 14:59:12.64
+9fb605f7
+User
+2025-12-30 13:59:12,649 - token_monitoring_manager - INFO - 📊 S/R CONTEXT: Resistance=far_from_resistance (fib_extension, score=2.1), Support=far_from_support
+2025-12-30 14:59:13.71
+9fb605f7
+User
+2025-12-30 13:59:13,716 - exit_score_composer - INFO - 🌱 STABLE GROWER BOOST: ROI=132.6%, MaxROI=171.0%, Drawdown=14.2% - adding +0.35 to HOLD
+2025-12-30 14:59:13.71
+9fb605f7
+User
+2025-12-30 13:59:13,716 - technical_context_service - INFO - 📊 Technical scores for 46aGsRSs: trend=0.80, structure=0.40, momentum=0.60 [FRESH]
+2025-12-30 14:59:13.71
+9fb605f7
+User
+2025-12-30 13:59:13,717 - exit_score_composer - INFO - structure: 0.400 (weight: 0.15)
+2025-12-30 14:59:13.71
+9fb605f7
+User
+2025-12-30 13:59:13,717 - exit_score_composer - INFO - Confidence: 0.80
+2025-12-30 14:59:13.71
+9fb605f7
+User
+2025-12-30 13:59:13,717 - exit_score_composer - INFO - trend: 0.800 (weight: 0.15)
+2025-12-30 14:59:13.71
+9fb605f7
+User
+2025-12-30 13:59:13,717 - exit_score_composer - INFO - HOLD Boost: +applied
+2025-12-30 14:59:13.71
+9fb605f7
+User
+2025-12-30 13:59:13,717 - exit_score_composer - INFO - volatility: -0.200 (weight: 0.25)
+2025-12-30 14:59:13.71
+9fb605f7
+User
+2025-12-30 13:59:13,717 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.80); Exit score 0.49 indicates strong bullish conditions
+2025-12-30 14:59:13.71
+9fb605f7
+User
+2025-12-30 13:59:13,717 - exit_score_composer - INFO - 📊 EXIT SCORE BREAKDOWN:
+2025-12-30 14:59:13.71
+9fb605f7
+User
+2025-12-30 13:59:13,717 - exit_score_composer - INFO - Components:
+2025-12-30 14:59:13.71
+9fb605f7
+User
+2025-12-30 13:59:13,716 - exit_score_composer - INFO - Purpose: Let winners run - stable growth pattern detected
+2025-12-30 14:59:13.71
+9fb605f7
+User
+2025-12-30 13:59:13,717 - exit_score_composer - INFO - Final Score: 0.490 → Action: STRONG_HOLD
+2025-12-30 14:59:13.71
+9fb605f7
+User
+2025-12-30 13:59:13,717 - exit_score_composer - INFO - momentum: 0.600 (weight: 0.20)
+2025-12-30 14:59:13.71
+9fb605f7
+User
+2025-12-30 13:59:13,717 - exit_score_composer - INFO - ml_risk: 0.000 (weight: 0.25)
+2025-12-30 14:59:20.30
+9fb605f7
+User
+2025-12-30 13:59:20,300 - dump_depth_predictor - INFO - 📉 DUMP PREDICTION: MEDIUM (score: 6.0/10, ~30% expected dump)
+2025-12-30 14:59:20.30
+9fb605f7
+User
+2025-12-30 13:59:20,301 - recovery_potential_scorer - INFO - 🔄 RECOVERY POTENTIAL: HIGH (score: 0.73)
+2025-12-30 14:59:22.51
+9fb605f7
+User
+2025-12-30 13:59:22,518 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, growth stage, score=1
+2025-12-30 14:59:37.98
+9fb605f7
+User
+2025-12-30 13:59:37,988 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2025-12-30 14:59:39.09
+9fb605f7
+User
+2025-12-30 13:59:39,091 - chart_analyzer - INFO - ✅ Chart analysis complete: neutral trend, growth stage, score=1
