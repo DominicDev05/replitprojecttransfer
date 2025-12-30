@@ -2378,6 +2378,13 @@ class AIExitDecisionEngine:
             
             from confluence_exit_scorer import ExitAction
             
+            # 🆕 Dec 30, 2025: Log confluence evaluation with data quality info
+            price_history = context.get('price_history', [])
+            candle_count = len(price_history) if price_history else 0
+            has_fib = bool(chart_analysis.get('fib_extensions'))
+            has_sr = chart_analysis.get('support_resistance_available', False)
+            logger.info(f"🔄 CONFLUENCE EVAL: {context.get('symbol', 'UNK')} | candles={candle_count}, fib={has_fib}, sr={has_sr}")
+            
             confluence_result = confluence_exit_scorer.calculate_score(
                 tracking_state=tracking_state,
                 chart_analysis=chart_analysis,

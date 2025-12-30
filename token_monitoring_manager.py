@@ -825,7 +825,10 @@ class TokenMonitor:
                 
                 # Get both chart analysis AND raw price history for pattern analysis
                 chart_result = await chart_analyzer.analyze_token_chart(self.state.address)
-                price_history = await chart_analyzer.get_price_history(self.state.address)
+                # 🆕 Dec 30, 2025 FIX: Use get_1m_candle_history (Birdeye 120 candles) 
+                # instead of get_price_history (DexScreener 4 synthetic points)
+                # This was causing confluence scorer to never run (only 4 candles = bad data)
+                price_history = await chart_analyzer.get_1m_candle_history(self.state.address)
                 
                 await chart_analyzer.close()
                 
