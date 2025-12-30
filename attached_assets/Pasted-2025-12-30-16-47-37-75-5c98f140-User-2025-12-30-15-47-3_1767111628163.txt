@@ -1,0 +1,81 @@
+2025-12-30 16:47:37.75
+5c98f140
+User
+2025-12-30 15:47:37,758 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 5b178a94... saved to database for ELON
+2025-12-30 16:47:49.56
+5c98f140
+User
+2025-12-30 15:47:49,563 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ELON
+2025-12-30 16:47:50.26
+5c98f140
+User
+2025-12-30 15:47:50,266 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for ELON: NORMAL (34%)
+2025-12-30 16:47:57.03
+5c98f140
+User
+2025-12-30 15:47:57,032 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ELON (hold)
+2025-12-30 16:49:08.62
+5c98f140
+User
+2025-12-30 15:49:08,625 - token_monitoring_manager - INFO - 🏆 ELON: NEW ATH - Price: $0.00038950, MC: $389,562
+2025-12-30 16:49:10.46
+5c98f140
+User
+2025-12-30 15:49:10,464 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ELON
+2025-12-30 16:49:18.80
+5c98f140
+User
+2025-12-30 15:49:18,809 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ELON (hold)
+2025-12-30 16:49:18.93
+5c98f140
+User
+2025-12-30 15:49:18,938 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for ELON
+2025-12-30 16:49:18.93
+5c98f140
+User
+2025-12-30 15:49:18,938 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for ELON - row added to ai_exit_decisions table
+2025-12-30 16:49:18.94
+5c98f140
+User
+2025-12-30 15:49:18,940 - token_monitoring_manager - INFO - 🧠 AI Decision for ELON: Hold position: strong momentum continues, early in potential move. ROI: +9.9%
+2025-12-30 16:50:45.02
+5c98f140
+User
+2025-12-30 15:50:45,025 - token_monitoring_manager - INFO - 💰 ELON: +10.4% ROI ($0.00039120) | MC: $391,242
+2025-12-30 16:50:45.02
+5c98f140
+User
+2025-12-30 15:50:45,024 - token_monitoring_manager - INFO - 🏆 ELON: NEW ATH - Price: $0.00039120, MC: $391,242
+2025-12-30 16:50:55.29
+5c98f140
+User
+2025-12-30 15:50:55,299 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ELON (hold)
+2025-12-30 16:51:55.93
+5c98f140
+User
+2025-12-30 15:51:55,935 - token_monitoring_manager - INFO - 💰 ELON: +15.0% ROI ($0.00040760) | MC: $407,625
+2025-12-30 16:51:55.93
+5c98f140
+User
+2025-12-30 15:51:55,935 - token_monitoring_manager - INFO - 🏆 ELON: NEW ATH - Price: $0.00040760, MC: $407,625
+2025-12-30 16:52:06.35
+5c98f140
+User
+2025-12-30 15:52:06,356 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for ELON
+2025-12-30 16:52:06.35
+5c98f140
+User
+2025-12-30 15:52:06,356 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for ELON - row added to ai_exit_decisions table
+2025-12-30 16:53:07.37
+5c98f140
+User
+2025-12-30 15:53:07,376 - token_monitoring_manager - INFO - 💰 ELON: +10.7% ROI ($0.00039230) | MC: $392,398
+2025-12-30 16:53:09.65
+5c98f140
+User
+2025-12-30 15:53:09,657 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ELON
+2025-12-30 16:53:11.15
+5c98f140
+User
+2025-12-30 15:53:11,156 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for ELON: NORMAL (34%)
+2025-12-30

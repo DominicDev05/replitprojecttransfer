@@ -1,0 +1,92 @@
+025-12-30 16:53:18.84
+5c98f140
+User
+2025-12-30 15:53:18,847 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ELON (hold)
+2025-12-30 16:53:18.97
+5c98f140
+User
+2025-12-30 15:53:18,970 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for ELON - row added to ai_exit_decisions table
+2025-12-30 16:53:18.97
+5c98f140
+User
+2025-12-30 15:53:18,970 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for ELON
+2025-12-30 16:53:18.97
+5c98f140
+User
+2025-12-30 15:53:18,971 - token_monitoring_manager - INFO - 🧠 AI Decision for ELON: Hold position: early in potential move. ROI: +10.7%
+2025-12-30 16:54:19.54
+5c98f140
+User
+2025-12-30 15:54:19,544 - token_monitoring_manager - INFO - 💰 ELON: +18.2% ROI ($0.00041910) | MC: $419,123
+2025-12-30 16:54:19.54
+5c98f140
+User
+2025-12-30 15:54:19,544 - token_monitoring_manager - INFO - 🏆 ELON: NEW ATH - Price: $0.00041910, MC: $419,123
+2025-12-30 16:54:29.93
+5c98f140
+User
+2025-12-30 15:54:29,934 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ELON (hold)
+2025-12-30 16:55:34.84
+5c98f140
+User
+🪙 Elon Stocks ($ELON)
+2025-12-30 16:55:41.55
+5c98f140
+User
+2025-12-30 15:55:41,551 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ELON
+2025-12-30 16:55:51.17
+5c98f140
+User
+2025-12-30 15:55:51,177 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ELON (hold)
+2025-12-30 16:55:51.30
+5c98f140
+User
+2025-12-30 15:55:51,302 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for ELON - row added to ai_exit_decisions table
+2025-12-30 16:55:51.30
+5c98f140
+User
+2025-12-30 15:55:51,302 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for ELON
+2025-12-30 16:55:51.30
+5c98f140
+User
+2025-12-30 15:55:51,303 - token_monitoring_manager - INFO - 🧠 AI Decision for ELON: Hold position: early in potential move. ROI: +9.0%
+2025-12-30 16:56:59.97
+5c98f140
+User
+2025-12-30 15:56:59,977 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ELON
+2025-12-30 16:58:09.79
+5c98f140
+User
+2025-12-30 15:58:09,797 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for ELON: NORMAL (29%)
+2025-12-30 16:59:27.61
+5c98f140
+User
+2025-12-30 15:59:27,618 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for ELON
+2025-12-30 16:59:28.51
+5c98f140
+User
+2025-12-30 15:59:28,518 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for ELON: NORMAL (29%)
+2025-12-30 16:59:29.92
+5c98f140
+User
+2025-12-30 15:59:29,920 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: full for ELON
+2025-12-30 16:59:34.37
+5c98f140
+User
+[parameters: {'exit_signal_id': 1254, 'token_address': 'HmDkJvms7igTe8MCmQA2dYNSZzRJtSRJZcDdPU12pump', 'token_name': None, 'token_symbol': 'ELON', 'exit_timestamp': datetime.datetime(2025, 12, 30, 15, 59, 33, 679146), 'exit_type': 'SELL', 'roi_at_exit': -5.9560146918602355, 'max_roi_before_exit': 18.235340581468172, 'drawdown_from_peak': 24.19135527332841, 'chart_pattern': None, 'candlestick_pattern': 'catastrophic_dump', 'candlestick_signal': 'bearish', 'candlestick_confidence': 0.8, 'chart_formation': 'catastrophic_dump', 'formation_signal': 'bearish', 'formation_confidence': 0.8200000000000001, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'near_low', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.8200000000000001, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': 0.2, 'exit_score_structure': -0.5, 'exit_score_momentum': 0.7, 'exit_score_volatility': 0.0, 'exit_score_ml_risk': 0.0, 'exit_score_final': 0.1509840454371659, 'is_at_support_in_uptrend': False, 'hold_boost_applied': True, 'hold_boost_amount': 0.8, 'action_recommendation': 'RIDE_VOLATILITY', 'action_confidence': 0.8, 'trend_structure': 'downtrend', 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': 0.00041560095843783606, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': np.float64(-7.1519e-06), 'ascending_support_slope': None, 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 333369, 'liquidity_at_exit': 59952, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2025, 12, 30, 15, 59, 33, 681251)}]
+2025-12-30 16:59:36.17
+5c98f140
+User
+[parameters: {'exit_signal_id': 1255, 'token_address': 'HmDkJvms7igTe8MCmQA2dYNSZzRJtSRJZcDdPU12pump', 'token_name': None, 'token_symbol': 'ELON', 'exit_timestamp': datetime.datetime(2025, 12, 30, 15, 59, 36, 32715), 'exit_type': 'SELL', 'roi_at_exit': -5.9560146918602355, 'max_roi_before_exit': 18.235340581468172, 'drawdown_from_peak': 24.19135527332841, 'chart_pattern': None, 'candlestick_pattern': 'catastrophic_dump', 'candlestick_signal': 'bearish', 'candlestick_confidence': 0.8, 'chart_formation': 'catastrophic_dump', 'formation_signal': 'bearish', 'formation_confidence': 0.8200000000000001, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'near_low', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.8200000000000001, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': 0.2, 'exit_score_structure': -0.5, 'exit_score_momentum': 0.7, 'exit_score_volatility': 0.0, 'exit_score_ml_risk': 0.0, 'exit_score_final': 0.1509840454371659, 'is_at_support_in_uptrend': False, 'hold_boost_applied': True, 'hold_boost_amount': 0.8, 'action_recommendation': 'RIDE_VOLATILITY', 'action_confidence': 0.8, 'trend_structure': 'downtrend', 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': 0.00041560095843783606, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': np.float64(-7.1519e-06), 'ascending_support_slope': None, 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 333369, 'liquidity_at_exit': 59952, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2025, 12, 30, 15, 59, 36, 35451)}]
+2025-12-30 16:59:39.41
+5c98f140
+User
+[parameters: {'exit_signal_id': 1256, 'token_address': 'HmDkJvms7igTe8MCmQA2dYNSZzRJtSRJZcDdPU12pump', 'token_name': None, 'token_symbol': 'ELON', 'exit_timestamp': datetime.datetime(2025, 12, 30, 15, 59, 39, 291382), 'exit_type': 'SELL', 'roi_at_exit': -5.9560146918602355, 'max_roi_before_exit': 18.235340581468172, 'drawdown_from_peak': 24.19135527332841, 'chart_pattern': None, 'candlestick_pattern': 'catastrophic_dump', 'candlestick_signal': 'bearish', 'candlestick_confidence': 0.8, 'chart_formation': 'catastrophic_dump', 'formation_signal': 'bearish', 'formation_confidence': 0.8200000000000001, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'near_low', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.8200000000000001, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': 0.2, 'exit_score_structure': -0.5, 'exit_score_momentum': 0.7, 'exit_score_volatility': 0.0, 'exit_score_ml_risk': 0.0, 'exit_score_final': 0.1509840454371659, 'is_at_support_in_uptrend': False, 'hold_boost_applied': True, 'hold_boost_amount': 0.8, 'action_recommendation': 'RIDE_VOLATILITY', 'action_confidence': 0.8, 'trend_structure': 'downtrend', 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': 0.00041560095843783606, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': np.float64(-7.1519e-06), 'ascending_support_slope': None, 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 333369, 'liquidity_at_exit': 59952, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2025, 12, 30, 15, 59, 39, 294714)}]
+2025-12-30 16:59:39.41
+5c98f140
+User
+[parameters: {'exit_signal_id': 1256, 'token_address': 'HmDkJvms7igTe8MCmQA2dYNSZzRJtSRJZcDdPU12pump', 'token_name': None, 'token_symbol': 'ELON', 'exit_timestamp': datetime.datetime(2025, 12, 30, 15, 59, 39, 291382), 'exit_type': 'SELL', 'roi_at_exit': -5.9560146918602355, 'max_roi_before_exit': 18.235340581468172, 'drawdown_from_peak': 24.19135527332841, 'chart_pattern': None, 'candlestick_pattern': 'catastrophic_dump', 'candlestick_signal': 'bearish', 'candlestick_confidence': 0.8, 'chart_formation': 'catastrophic_dump', 'formation_signal': 'bearish', 'formation_confidence': 0.8200000000000001, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'near_low', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.8200000000000001, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': 0.2, 'exit_score_structure': -0.5, 'exit_score_momentum': 0.7, 'exit_score_volatility': 0.0, 'exit_score_ml_risk': 0.0, 'exit_score_final': 0.1509840454371659, 'is_at_support_in_uptrend': False, 'hold_boost_applied': True, 'hold_boost_amount': 0.8, 'action_recommendation': 'RIDE_VOLATILITY', 'action_confidence': 0.8, 'trend_structure': 'downtrend', 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': 0.00041560095843783606, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': np.float64(-7.1519e-06), 'ascending_support_slope': None, 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 333369, 'liquidity_at_exit': 59952, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2025, 12, 30, 15, 59, 39, 294714)}]
+2025-12-30 16:59:44.70
+5c98f140
+User
+[parameters: {'exit_signal_id': 1257, 'token_address': 'HmDkJvms7igTe8MCmQA2dYNSZzRJtSRJZcDdPU12pump', 'token_name': None, 'token_symbol': 'ELON', 'exit_timestamp': datetime.datetime(2025, 12, 30, 15, 59, 44, 585655), 'exit_type': 'SELL', 'roi_at_exit': -5.9560146918602355, 'max_roi_before_exit': 18.235340581468172, 'drawdown_from_peak': 24.19135527332841, 'chart_pattern': None, 'candlestick_pattern': 'catastrophic_dump', 'candlestick_signal': 'bearish', 'candlestick_confidence': 0.8, 'chart_formation': 'catastrophic_dump', 'formation_signal': 'bearish', 'formation_confidence': 0.8200000000000001, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'near_low', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.8200000000000001, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': 0.2, 'exit_score_structure': -0.5, 'exit_score_momentum': 0.7, 'exit_score_volatility': 0.0, 'exit_score_ml_risk': 0.0, 'exit_score_final': 0.1509840454371659, 'is_at_support_in_uptrend': False, 'hold_boost_applied': True, 'hold_boost_amount': 0.8, 'action_recommendation': 'RIDE_VOLATILITY', 'action_confidence': 0.8, 'trend_structure': 'downtrend', 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': 0.00041560095843783606, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': np.float64(-7.1519e-06), 'ascending_support_slope': None, 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 333369, 'liquidity_at_exit': 59952, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2025, 12, 30, 15, 59, 44, 587879)}]

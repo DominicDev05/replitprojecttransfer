@@ -1,0 +1,95 @@
+2025-12-30 17:01:30.49
+5c98f140
+User
+2025-12-30 16:01:30,497 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for Pepe : NORMAL (40%)
+2025-12-30 17:01:38.23
+5c98f140
+User
+2025-12-30 16:01:38,231 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for Pepe - row added to ai_exit_decisions table
+2025-12-30 17:01:38.23
+5c98f140
+User
+2025-12-30 16:01:38,233 - token_monitoring_manager - INFO - 🧠 AI Decision for Pepe : Hold position: early in potential move. ROI: +9.4%
+2025-12-30 17:02:11.81
+5c98f140
+User
+2025-12-30 16:02:11,816 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$104,693, Liquidity=$30,553 (Ratio: 3.4x)
+2025-12-30 17:02:11.81
+5c98f140
+User
+2025-12-30 16:02:11,816 - token_monitoring_manager - INFO - 💰 Pepe : +15.4% ROI ($0.00010480) | MC: $104,693
+2025-12-30 17:02:11.81
+5c98f140
+User
+2025-12-30 16:02:11,816 - token_monitoring_manager - INFO - 🏆 Pepe : NEW ATH - Price: $0.00010480, MC: $104,693
+2025-12-30 17:02:57.10
+5c98f140
+User
+2025-12-30 16:02:57,108 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: Pepe by Jason Furie
+2025-12-30 17:02:57.10
+5c98f140
+User
+2025-12-30 16:02:57,108 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Pepe by Jason Furie - retry system candidate
+2025-12-30 17:02:57.11
+5c98f140
+User
+2025-12-30 16:02:57,110 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Pepe by Jason Furie - allowing processing
+2025-12-30 17:02:57.11
+5c98f140
+User
+2025-12-30 16:02:57,111 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: Pepe by Jason Furie buy sent 441.5s ago (TTL: 86400s)
+2025-12-30 17:02:57.11
+5c98f140
+User
+2025-12-30 16:02:57,111 - start_bot - INFO - ⏭️ EARLY FILTER: Pepe by Jason Furie already has signal sent - skipping expensive processing
+2025-12-30 17:03:13.59
+5c98f140
+User
+2025-12-30 16:03:13,597 - token_monitoring_manager - INFO - 💰 Pepe : +23.7% ROI ($0.00011240) | MC: $112,288
+2025-12-30 17:03:13.59
+5c98f140
+User
+2025-12-30 16:03:13,596 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$112,288, Liquidity=$31,646 (Ratio: 3.5x)
+2025-12-30 17:03:13.59
+5c98f140
+User
+2025-12-30 16:03:13,597 - token_monitoring_manager - INFO - 🏆 Pepe : NEW ATH - Price: $0.00011240, MC: $112,288
+2025-12-30 17:03:15.48
+5c98f140
+User
+2025-12-30 16:03:15,482 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for Pepe
+2025-12-30 17:03:16.28
+5c98f140
+User
+2025-12-30 16:03:16,286 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for Pepe : HIGH_POTENTIAL (42%)
+2025-12-30 17:03:23.89
+5c98f140
+User
+2025-12-30 16:03:23,899 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for Pepe (hold)
+2025-12-30 17:03:24.02
+5c98f140
+User
+2025-12-30 16:03:24,022 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for Pepe
+2025-12-30 17:03:24.02
+5c98f140
+User
+2025-12-30 16:03:24,023 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for Pepe - row added to ai_exit_decisions table
+2025-12-30 17:03:24.02
+5c98f140
+User
+2025-12-30 16:03:24,024 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] Pepe by Jason Furie → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 1.00
+2025-12-30 17:03:24.02
+5c98f140
+User
+2025-12-30 16:03:24,025 - token_monitoring_manager - INFO - 🧠 AI Decision for Pepe : Hold position: strong momentum continues, early in potential move. ROI: +23.7%
+2025-12-30 17:03:54.64
+5c98f140
+User
+2025-12-30 16:03:54,640 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$106,133, Liquidity=$30,758 (Ratio: 3.5x)
+2025-12-30 17:03:54.64
+5c98f140
+User
+2025-12-30 16:03:54,640 - token_monitoring_manager - INFO - 💰 Pepe : +16.9% ROI ($0.00010620) | MC: $106,133
+2025-12-30 17:04:56.53
+5c98f140
+User

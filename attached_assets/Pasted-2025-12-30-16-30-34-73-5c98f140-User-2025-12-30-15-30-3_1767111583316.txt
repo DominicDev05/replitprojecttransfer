@@ -1,0 +1,92 @@
+2025-12-30 16:30:34.73
+5c98f140
+User
+2025-12-30 15:30:34,738 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for HSB: NORMAL (29%)
+2025-12-30 16:30:51.76
+5c98f140
+User
+2025-12-30 15:30:51,768 - token_monitoring_manager - INFO - 💰 HSB: -47.7% ROI ($0.00005779) | MC: $57,791
+2025-12-30 16:30:52.61
+5c98f140
+User
+2025-12-30 15:30:52,613 - token_monitoring_manager - INFO - 📊 Drawdown signal: HSB - 47.7% from peak
+2025-12-30 16:31:08.25
+5c98f140
+User
+2025-12-30 15:31:08,251 - token_monitoring_manager - INFO - 💰 HSB: -27.7% ROI ($0.00007982) | MC: $79,820
+2025-12-30 16:31:24.83
+5c98f140
+User
+2025-12-30 15:31:24,834 - token_monitoring_manager - INFO - 💰 HSB: -27.7% ROI ($0.00007982) | MC: $79,820
+2025-12-30 16:31:41.29
+5c98f140
+User
+2025-12-30 15:31:41,290 - token_monitoring_manager - INFO - 💰 HSB: -30.0% ROI ($0.00007732) | MC: $77,324
+2025-12-30 16:31:43.97
+5c98f140
+User
+2025-12-30 15:31:43,974 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for HSB: NORMAL (29%)
+2025-12-30 16:31:49.11
+5c98f140
+User
+[parameters: {'exit_signal_id': 1249, 'token_address': 'UModsD2hK17eBEYDFygSGhkqpfe3RvvkevPpLyppump', 'token_name': None, 'token_symbol': 'HSB', 'exit_timestamp': datetime.datetime(2025, 12, 30, 15, 31, 48, 957032), 'exit_type': 'SELL', 'roi_at_exit': -30.000090528050116, 'max_roi_before_exit': 0.0, 'drawdown_from_peak': 30.000090528050116, 'chart_pattern': None, 'candlestick_pattern': 'strong_downtrend', 'candlestick_signal': 'bearish', 'candlestick_confidence': 0.6, 'chart_formation': 'strong_downtrend', 'formation_signal': 'bearish', 'formation_confidence': 0.74, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'near_low', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.74, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': 0.2, 'exit_score_structure': -0.5, 'exit_score_momentum': 0.6, 'exit_score_volatility': -0.1, 'exit_score_ml_risk': 0.3, 'exit_score_final': 0.3001013547182083, 'is_at_support_in_uptrend': False, 'hold_boost_applied': True, 'hold_boost_amount': 0.8, 'action_recommendation': 'STRONG_HOLD', 'action_confidence': 0.8, 'trend_structure': 'downtrend', 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': 0.00014197493581103308, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': np.float64(-6.7373e-06), 'ascending_support_slope': None, 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 77324, 'liquidity_at_exit': 27798, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2025, 12, 30, 15, 31, 48, 959750)}]
+2025-12-30 16:31:49.11
+5c98f140
+User
+[parameters: {'exit_signal_id': 1249, 'token_address': 'UModsD2hK17eBEYDFygSGhkqpfe3RvvkevPpLyppump', 'token_name': None, 'token_symbol': 'HSB', 'exit_timestamp': datetime.datetime(2025, 12, 30, 15, 31, 48, 957032), 'exit_type': 'SELL', 'roi_at_exit': -30.000090528050116, 'max_roi_before_exit': 0.0, 'drawdown_from_peak': 30.000090528050116, 'chart_pattern': None, 'candlestick_pattern': 'strong_downtrend', 'candlestick_signal': 'bearish', 'candlestick_confidence': 0.6, 'chart_formation': 'strong_downtrend', 'formation_signal': 'bearish', 'formation_confidence': 0.74, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'near_low', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.74, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': 0.2, 'exit_score_structure': -0.5, 'exit_score_momentum': 0.6, 'exit_score_volatility': -0.1, 'exit_score_ml_risk': 0.3, 'exit_score_final': 0.3001013547182083, 'is_at_support_in_uptrend': False, 'hold_boost_applied': True, 'hold_boost_amount': 0.8, 'action_recommendation': 'STRONG_HOLD', 'action_confidence': 0.8, 'trend_structure': 'downtrend', 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': 0.00014197493581103308, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': np.float64(-6.7373e-06), 'ascending_support_slope': None, 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 77324, 'liquidity_at_exit': 27798, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2025, 12, 30, 15, 31, 48, 959750)}]
+2025-12-30 16:31:54.75
+5c98f140
+User
+[parameters: {'exit_signal_id': 1251, 'token_address': 'UModsD2hK17eBEYDFygSGhkqpfe3RvvkevPpLyppump', 'token_name': None, 'token_symbol': 'HSB', 'exit_timestamp': datetime.datetime(2025, 12, 30, 15, 31, 54, 612596), 'exit_type': 'SELL', 'roi_at_exit': -30.000090528050116, 'max_roi_before_exit': 0.0, 'drawdown_from_peak': 30.000090528050116, 'chart_pattern': None, 'candlestick_pattern': 'strong_downtrend', 'candlestick_signal': 'bearish', 'candlestick_confidence': 0.6, 'chart_formation': 'strong_downtrend', 'formation_signal': 'bearish', 'formation_confidence': 0.74, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'near_low', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.74, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': 0.2, 'exit_score_structure': -0.5, 'exit_score_momentum': 0.6, 'exit_score_volatility': -0.1, 'exit_score_ml_risk': 0.3, 'exit_score_final': 0.3001013547182083, 'is_at_support_in_uptrend': False, 'hold_boost_applied': True, 'hold_boost_amount': 0.8, 'action_recommendation': 'STRONG_HOLD', 'action_confidence': 0.8, 'trend_structure': 'downtrend', 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': 0.00014197493581103308, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': np.float64(-6.7373e-06), 'ascending_support_slope': None, 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 77324, 'liquidity_at_exit': 27798, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2025, 12, 30, 15, 31, 54, 615482)}]
+2025-12-30 16:31:54.76
+5c98f140
+User
+[parameters: {'exit_signal_id': 1251, 'token_address': 'UModsD2hK17eBEYDFygSGhkqpfe3RvvkevPpLyppump', 'token_name': None, 'token_symbol': 'HSB', 'exit_timestamp': datetime.datetime(2025, 12, 30, 15, 31, 54, 612596), 'exit_type': 'SELL', 'roi_at_exit': -30.000090528050116, 'max_roi_before_exit': 0.0, 'drawdown_from_peak': 30.000090528050116, 'chart_pattern': None, 'candlestick_pattern': 'strong_downtrend', 'candlestick_signal': 'bearish', 'candlestick_confidence': 0.6, 'chart_formation': 'strong_downtrend', 'formation_signal': 'bearish', 'formation_confidence': 0.74, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'near_low', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.74, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': 0.2, 'exit_score_structure': -0.5, 'exit_score_momentum': 0.6, 'exit_score_volatility': -0.1, 'exit_score_ml_risk': 0.3, 'exit_score_final': 0.3001013547182083, 'is_at_support_in_uptrend': False, 'hold_boost_applied': True, 'hold_boost_amount': 0.8, 'action_recommendation': 'STRONG_HOLD', 'action_confidence': 0.8, 'trend_structure': 'downtrend', 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': 0.00014197493581103308, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': np.float64(-6.7373e-06), 'ascending_support_slope': None, 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 77324, 'liquidity_at_exit': 27798, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2025, 12, 30, 15, 31, 54, 615482)}]
+2025-12-30 16:32:00.03
+5c98f140
+User
+[parameters: {'exit_signal_id': 1252, 'token_address': 'UModsD2hK17eBEYDFygSGhkqpfe3RvvkevPpLyppump', 'token_name': None, 'token_symbol': 'HSB', 'exit_timestamp': datetime.datetime(2025, 12, 30, 15, 31, 59, 909477), 'exit_type': 'SELL', 'roi_at_exit': -30.000090528050116, 'max_roi_before_exit': 0.0, 'drawdown_from_peak': 30.000090528050116, 'chart_pattern': None, 'candlestick_pattern': 'strong_downtrend', 'candlestick_signal': 'bearish', 'candlestick_confidence': 0.6, 'chart_formation': 'strong_downtrend', 'formation_signal': 'bearish', 'formation_confidence': 0.74, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'near_low', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.74, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': 0.2, 'exit_score_structure': -0.5, 'exit_score_momentum': 0.6, 'exit_score_volatility': -0.1, 'exit_score_ml_risk': 0.3, 'exit_score_final': 0.3001013547182083, 'is_at_support_in_uptrend': False, 'hold_boost_applied': True, 'hold_boost_amount': 0.8, 'action_recommendation': 'STRONG_HOLD', 'action_confidence': 0.8, 'trend_structure': 'downtrend', 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': 0.00014197493581103308, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': np.float64(-6.7373e-06), 'ascending_support_slope': None, 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 77324, 'liquidity_at_exit': 27798, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2025, 12, 30, 15, 31, 59, 911667)}]
+2025-12-30 16:32:00.04
+5c98f140
+User
+[parameters: {'exit_signal_id': 1252, 'token_address': 'UModsD2hK17eBEYDFygSGhkqpfe3RvvkevPpLyppump', 'token_name': None, 'token_symbol': 'HSB', 'exit_timestamp': datetime.datetime(2025, 12, 30, 15, 31, 59, 909477), 'exit_type': 'SELL', 'roi_at_exit': -30.000090528050116, 'max_roi_before_exit': 0.0, 'drawdown_from_peak': 30.000090528050116, 'chart_pattern': None, 'candlestick_pattern': 'strong_downtrend', 'candlestick_signal': 'bearish', 'candlestick_confidence': 0.6, 'chart_formation': 'strong_downtrend', 'formation_signal': 'bearish', 'formation_confidence': 0.74, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'near_low', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.74, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': 0.2, 'exit_score_structure': -0.5, 'exit_score_momentum': 0.6, 'exit_score_volatility': -0.1, 'exit_score_ml_risk': 0.3, 'exit_score_final': 0.3001013547182083, 'is_at_support_in_uptrend': False, 'hold_boost_applied': True, 'hold_boost_amount': 0.8, 'action_recommendation': 'STRONG_HOLD', 'action_confidence': 0.8, 'trend_structure': 'downtrend', 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': 0.00014197493581103308, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': np.float64(-6.7373e-06), 'ascending_support_slope': None, 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 77324, 'liquidity_at_exit': 27798, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2025, 12, 30, 15, 31, 59, 911667)}]
+2025-12-30 16:32:04.03
+5c98f140
+User
+2025-12-30 15:32:04,035 - buy_signal_ai - INFO - 📚 AI LEARNING: HSB - 📉 Loss (Clear loss: -30.0%)
+2025-12-30 16:32:04.05
+5c98f140
+User
+2025-12-30 15:32:04,059 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for HSB (SELL_SIGNAL)
+2025-12-30 16:32:04.11
+5c98f140
+User
+2025-12-30 15:32:04,115 - passive_learning - INFO - 🎓 Started passive learning for HSB
+2025-12-30 16:32:04.11
+5c98f140
+User
+2025-12-30 15:32:04,114 - passive_learning - INFO - 💾 Passive learning state saved to JSON for HSB
+2025-12-30 16:32:04.11
+5c98f140
+User
+2025-12-30 15:32:04,118 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring HSB: SELL_SIGNAL
+2025-12-30 16:32:05.29
+5c98f140
+User
+2025-12-30 15:32:05,292 - passive_learning - INFO - 💾 [DATABASE] Passive learning state INSERTED for HSB
+2025-12-30 17:06:35.26
+5c98f140
+User
+2025-12-30 16:06:35,260 - passive_learning - INFO - 📊 Checking HSB (interval: 15min)
+2025-12-30 17:06:35.38
+5c98f140
+User
+2025-12-30 16:06:35,389 - passive_learning - WARNING - ⚠️ No data for HSB (failure 1/35)
+2025-12-30 17:06:35.38
+5c98f140
+User
+2025-12-30 16:06:35,389 - passive_learning - INFO - ⏳ HSB: Temporary API failure, will retry next hour
+2025-12-30 17:06:35.39
+5c98f140
+User
+2025-12-30 16:06:35,390 - passive_learning - INFO - 💾 Passive learning state saved to JSON for HSB

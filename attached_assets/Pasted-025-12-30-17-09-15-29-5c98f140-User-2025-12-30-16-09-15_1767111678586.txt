@@ -1,0 +1,93 @@
+025-12-30 17:09:15.29
+5c98f140
+User
+2025-12-30 16:09:15,290 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for Pepe (hold)
+2025-12-30 17:09:15.41
+5c98f140
+User
+2025-12-30 16:09:15,416 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for Pepe - row added to ai_exit_decisions table
+2025-12-30 17:09:15.41
+5c98f140
+User
+2025-12-30 16:09:15,418 - token_monitoring_manager - INFO - 🧠 AI Decision for Pepe : Hold position: strong momentum continues, early in potential move. ROI: +23.1%
+2025-12-30 17:09:15.41
+5c98f140
+User
+2025-12-30 16:09:15,418 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] Pepe by Jason Furie → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.92
+2025-12-30 17:09:46.34
+5c98f140
+User
+2025-12-30 16:09:46,339 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Pepe by Jason Furie - retry system candidate
+2025-12-30 17:09:46.34
+5c98f140
+User
+2025-12-30 16:09:46,339 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: Pepe by Jason Furie
+2025-12-30 17:09:46.34
+5c98f140
+User
+2025-12-30 16:09:46,341 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Pepe by Jason Furie - allowing processing
+2025-12-30 17:09:46.34
+5c98f140
+User
+2025-12-30 16:09:46,342 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: Pepe by Jason Furie buy sent 850.8s ago (TTL: 86400s)
+2025-12-30 17:09:46.34
+5c98f140
+User
+2025-12-30 16:09:46,343 - start_bot - INFO - ⏭️ EARLY FILTER: Pepe by Jason Furie already has signal sent - skipping expensive processing
+2025-12-30 17:10:23.38
+5c98f140
+User
+2025-12-30 16:10:23,381 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$82,484, Liquidity=$27,144 (Ratio: 3.0x)
+2025-12-30 17:10:25.49
+5c98f140
+User
+2025-12-30 16:10:25,492 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for Pepe
+2025-12-30 17:10:43.28
+5c98f140
+User
+2025-12-30 16:10:43,283 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$82,484, Liquidity=$27,144 (Ratio: 3.0x)
+2025-12-30 17:10:59.81
+5c98f140
+User
+2025-12-30 16:10:59,818 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$81,727, Liquidity=$27,040 (Ratio: 3.0x)
+2025-12-30 17:11:16.31
+5c98f140
+User
+2025-12-30 16:11:16,318 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$81,727, Liquidity=$27,040 (Ratio: 3.0x)
+2025-12-30 17:11:33.07
+5c98f140
+User
+2025-12-30 16:11:33,070 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$82,225, Liquidity=$27,113 (Ratio: 3.0x)
+2025-12-30 17:11:34.89
+5c98f140
+User
+2025-12-30 16:11:34,898 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for Pepe
+2025-12-30 17:11:35.69
+5c98f140
+User
+2025-12-30 16:11:35,697 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for Pepe : NORMAL (29%)
+2025-12-30 17:11:52.36
+5c98f140
+User
+2025-12-30 16:11:52,368 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$82,225, Liquidity=$27,113 (Ratio: 3.0x)
+2025-12-30 17:12:08.90
+5c98f140
+User
+2025-12-30 16:12:08,906 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$91,147, Liquidity=$28,554 (Ratio: 3.2x)
+2025-12-30 17:12:40.40
+5c98f140
+User
+2025-12-30 16:12:40,409 - token_monitoring_manager - INFO - 💰 Pepe : -10.2% ROI ($0.00008156) | MC: $81,464
+2025-12-30 17:12:40.40
+5c98f140
+User
+2025-12-30 16:12:40,408 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$81,464, Liquidity=$26,993 (Ratio: 3.0x)
+2025-12-30 17:12:44.47
+5c98f140
+User
+2025-12-30 16:12:44,476 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for Pepe (hold)
+2025-12-30 17:13:00.10
+5c98f140
+User
+2025-12-30 16:13:00,107 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$81,464, Liquidity=$26,993 (Ratio: 3.0x)
+2025-12-30 

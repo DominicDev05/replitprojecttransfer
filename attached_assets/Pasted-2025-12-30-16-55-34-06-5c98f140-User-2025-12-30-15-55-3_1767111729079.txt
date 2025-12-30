@@ -1,0 +1,108 @@
+2025-12-30 16:55:34.06
+5c98f140
+User
+2025-12-30 15:55:34,061 - start_bot - INFO - 📚 LEARNING SIGNAL: Pepe by Jason Furie - Approved for data collection
+2025-12-30 16:55:34.06
+5c98f140
+User
+2025-12-30 15:55:34,062 - ai_rejection_logger - INFO - 🚫 AI REJECT: Pepe by Jason Furie (2B2JGTqF...), because Signal: LEARNING, Level: SAFE, Score: 10/100, Avoided: False, Reason: Exhaustion Score 10/100: At al
+2025-12-30 16:55:34.43
+5c98f140
+User
+2025-12-30 15:55:34,438 - start_bot - INFO - 📊 Exhaustion telemetry logged: Pepe by Jason Furie - SAFE (10/100)
+2025-12-30 16:55:34.43
+5c98f140
+User
+2025-12-30 15:55:34,438 - start_bot - INFO - 🎯 SIGNAL APPROVED: Pepe by Jason Furie | LEARNING | Confidence: 50.0%
+2025-12-30 16:55:34.43
+5c98f140
+User
+2025-12-30 15:55:34,439 - start_bot - INFO - 🎯 LEARNING SIGNAL: Pepe by Jason Furie | LEARNING Mode | Confidence: 50.0%
+2025-12-30 16:55:34.46
+5c98f140
+User
+2025-12-30 15:55:34,465 - pipeline_metrics_logger - INFO - 📊 AI decision logged: Pepe by Jason Furie - PATTERN_LEARNING (50.0% confidence)
+2025-12-30 16:55:34.47
+5c98f140
+User
+2025-12-30 15:55:34,474 - start_bot - INFO - 💾 Stored in historical memory: Pepe by Jason Furie
+2025-12-30 16:55:34.47
+5c98f140
+User
+2025-12-30 15:55:34,474 - historical_memory - INFO - 💾 Stored token profile: Pepe by Jason Furie (90755 MC, unknown)
+2025-12-30 16:55:34.50
+5c98f140
+User
+2025-12-30 15:55:34,502 - start_bot - INFO - 📊 Registered for outcome tracking: Pepe by Jason Furie
+2025-12-30 16:55:34.50
+5c98f140
+User
+2025-12-30 15:55:34,502 - outcome_tracker - INFO - 🎯 Registered signal for tracking: Pepe by Jason Furie (LEARNING, conviction 11)
+2025-12-30 16:55:34.50
+5c98f140
+User
+2025-12-30 15:55:34,504 - start_bot - INFO - ✅ Signal logged for performance tracking: Pepe by Jason Furie
+2025-12-30 16:55:34.50
+5c98f140
+User
+2025-12-30 15:55:34,504 - signal_performance_tracker - INFO - ✅ Signal logged for performance tracking: Pepe by Jason Furie
+2025-12-30 16:55:34.50
+5c98f140
+User
+2025-12-30 15:55:34,505 - start_bot - INFO - ✅ Preparing signal: Pepe by Jason Furie - PATTERN_LEARNING (50.0% confidence)
+2025-12-30 16:55:34.50
+5c98f140
+User
+2025-12-30 15:55:34,506 - start_bot - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=Pepe by Jason Furie, signal_type=LEARNING
+2025-12-30 16:55:34.50
+5c98f140
+User
+2025-12-30 15:55:34,509 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Pepe by Jason Furie passed all deduplication layers
+2025-12-30 16:55:34.51
+5c98f140
+User
+2025-12-30 15:55:34,510 - unified_sender - INFO - 📚 [LEARNING BYPASS] Skipping consensus check for Pepe by Jason Furie - data collection signal
+2025-12-30 16:55:34.51
+5c98f140
+User
+2025-12-30 15:55:34,510 - unified_sender - INFO - >>> TELEGRAM SEND PATH: [send_buy_signal] signal_type=LEARNING, token=Pepe by Jason Furie
+2025-12-30 16:55:34.75
+5c98f140
+User
+2025-12-30 15:55:34,759 - unified_sender - INFO - ✅ [LEARNING_APPROVED] Pepe by Jason Furie: 50.0% confidence passes 20% threshold for data collection
+2025-12-30 16:55:34.75
+5c98f140
+User
+2025-12-30 15:55:34,759 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Pepe by Jason Furie (very_young, 0.7h): Volume ratio 1.14x, threshold 120.0x, all checks passed
+2025-12-30 16:55:34.75
+5c98f140
+User
+2025-12-30 15:55:34,758 - position_manager - INFO - ✅ Saved PositionContext for Pepe by Jason Furie
+2025-12-30 16:55:34.84
+5c98f140
+User
+2025-12-30 15:55:34,843 - unified_sender - INFO - ✅ [SAFETY_GATE] Fresh liquidity verified: $28,435 for Pepe by Jason Furie
+2025-12-30 16:55:34.84
+5c98f140
+User
+2025-12-30 15:55:34,843 - unified_sender - INFO - ✅ [SAFETY_GATE] Pepe by Jason Furie passed all safety checks (security verified, risk score acceptable)
+2025-12-30 16:55:34.84
+5c98f140
+User
+2025-12-30 15:55:34,843 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Pepe by Jason Furie - Confidence 50.0% meets 20% minimum for DATA_COLLECTION
+2025-12-30 16:55:39.04
+5c98f140
+User
+2025-12-30 15:55:39,043 - start_bot - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for Pepe by Jason Furie
+2025-12-30 16:55:39.92
+5c98f140
+User
+2025-12-30 15:55:39,926 - start_bot - INFO - 💾 [DATABASE] Token: Pepe by Jason Furie (2B2JGTqF6Zab...)
+2025-12-30 16:55:40.44
+5c98f140
+User
+2025-12-30 15:55:40,445 - unified_sender - INFO - Token: Pepe by Jason Furie, Session: 1217c130-4d0...
+2025-12-30 16:55:40.51
+5c98f140
+User
+2025-12-30 15:55:40,518 - start_bot - INFO - ✅ Processed token: Pepe by Jason Furie

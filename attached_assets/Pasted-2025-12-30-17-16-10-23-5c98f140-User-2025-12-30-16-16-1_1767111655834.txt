@@ -1,0 +1,92 @@
+2025-12-30 17:16:10.23
+5c98f140
+User
+2025-12-30 16:16:10,229 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for Pepe : NORMAL (29%)
+2025-12-30 17:16:26.95
+5c98f140
+User
+2025-12-30 16:16:26,953 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$94,044, Liquidity=$28,993 (Ratio: 3.2x)
+2025-12-30 17:17:34.43
+5c98f140
+User
+2025-12-30 16:17:34,437 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: Pepe by Jason Furie
+2025-12-30 17:17:34.43
+5c98f140
+User
+2025-12-30 16:17:34,437 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Pepe by Jason Furie - retry system candidate
+2025-12-30 17:17:34.43
+5c98f140
+User
+2025-12-30 16:17:34,438 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Pepe by Jason Furie - allowing processing
+2025-12-30 17:17:34.44
+5c98f140
+User
+2025-12-30 16:17:34,439 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: Pepe by Jason Furie buy sent 1318.9s ago (TTL: 86400s)
+2025-12-30 17:17:34.44
+5c98f140
+User
+2025-12-30 16:17:34,439 - start_bot - INFO - ⏭️ EARLY FILTER: Pepe by Jason Furie already has signal sent - skipping expensive processing
+2025-12-30 17:17:34.44
+5c98f140
+User
+2025-12-30 16:17:34,442 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$96,220, Liquidity=$29,351 (Ratio: 3.3x)
+2025-12-30 17:17:43.27
+5c98f140
+User
+2025-12-30 16:17:43,275 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for Pepe - row added to ai_exit_decisions table
+2025-12-30 17:18:13.85
+5c98f140
+User
+2025-12-30 16:18:13,853 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$84,527, Liquidity=$27,509 (Ratio: 3.1x)
+2025-12-30 17:18:30.20
+5c98f140
+User
+2025-12-30 16:18:30,209 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$84,527, Liquidity=$27,509 (Ratio: 3.1x)
+2025-12-30 17:18:46.74
+5c98f140
+User
+2025-12-30 16:18:46,747 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$83,575, Liquidity=$27,367 (Ratio: 3.1x)
+2025-12-30 17:18:48.97
+5c98f140
+User
+2025-12-30 16:18:48,971 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for Pepe
+2025-12-30 17:18:50.10
+5c98f140
+User
+2025-12-30 16:18:50,109 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for Pepe : NORMAL (29%)
+2025-12-30 17:19:06.87
+5c98f140
+User
+2025-12-30 16:19:06,869 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$83,575, Liquidity=$27,367 (Ratio: 3.1x)
+2025-12-30 17:19:39.87
+5c98f140
+User
+2025-12-30 16:19:39,871 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$77,453, Liquidity=$26,366 (Ratio: 2.9x)
+2025-12-30 17:19:39.87
+5c98f140
+User
+2025-12-30 16:19:39,871 - token_monitoring_manager - INFO - 💰 Pepe : -14.7% ROI ($0.00007755) | MC: $77,453
+2025-12-30 17:19:56.29
+5c98f140
+User
+2025-12-30 16:19:56,292 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$76,765, Liquidity=$26,310 (Ratio: 2.9x)
+2025-12-30 17:19:56.29
+5c98f140
+User
+2025-12-30 16:19:56,293 - token_monitoring_manager - INFO - 💰 Pepe : -15.4% ROI ($0.00007686) | MC: $76,765
+2025-12-30 17:20:15.67
+5c98f140
+User
+2025-12-30 16:20:15,675 - token_monitoring_manager - INFO - 💰 Pepe : -15.4% ROI ($0.00007686) | MC: $76,765
+2025-12-30 17:20:15.67
+5c98f140
+User
+2025-12-30 16:20:15,674 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$76,765, Liquidity=$26,310 (Ratio: 2.9x)
+2025-12-30 17:20:32.08
+5c98f140
+User
+2025-12-30 16:20:32,081 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Pepe by Jason Furie: MC=$79,109, Liquidity=$26,720 (Ratio: 3.0x)
+2025-12-30 17:20:32.08
+5c98f140
+User
+2025-12-30 16:20:32,081 - token_monitoring_manager - INFO - 💰 Pepe : -12.8% ROI ($0.00007921) | MC: $79,109

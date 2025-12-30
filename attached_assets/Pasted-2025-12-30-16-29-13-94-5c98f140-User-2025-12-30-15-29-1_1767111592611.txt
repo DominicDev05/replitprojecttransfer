@@ -1,0 +1,52 @@
+2025-12-30 16:29:13.94
+5c98f140
+User
+2025-12-30 15:29:13,945 - start_bot - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.0001278, MC=$110463.39147493115, symbol=HSB
+2025-12-30 16:29:14.28
+5c98f140
+User
+2025-12-30 15:29:14,283 - token_monitoring_manager - INFO - 🆔 Started monitoring session 7377c412... for HSB
+2025-12-30 16:29:14.28
+5c98f140
+User
+2025-12-30 15:29:14,285 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for HSB: [2.7, 4.5, 7.2]
+2025-12-30 16:29:14.29
+5c98f140
+User
+2025-12-30 15:29:14,290 - token_monitoring_manager - INFO - 🔍 Started monitoring HSB (UModsD2h...)
+2025-12-30 16:29:14.67
+5c98f140
+User
+2025-12-30 15:29:14,678 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 7377c412... saved to database for HSB
+2025-12-30 16:29:14.67
+5c98f140
+User
+2025-12-30 15:29:14,678 - token_monitoring_manager - INFO - 🎯 Started monitoring HSB with 3 TP levels
+2025-12-30 16:29:14.67
+5c98f140
+User
+2025-12-30 15:29:14,678 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for HSB (UModsD2h...)
+2025-12-30 16:29:25.54
+5c98f140
+User
+2025-12-30 15:29:25,545 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for HSB
+2025-12-30 16:29:25.91
+5c98f140
+User
+2025-12-30 15:29:25,917 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for HSB: HIGH_POTENTIAL (44%)
+2025-12-30 16:30:00.30
+5c98f140
+User
+2025-12-30 15:30:00,300 - token_monitoring_manager - INFO - 💰 HSB: -15.0% ROI ($0.00009387) | MC: $93,879
+2025-12-30 16:30:31.88
+5c98f140
+User
+2025-12-30 15:30:31,884 - token_monitoring_manager - INFO - 💰 HSB: -47.7% ROI ($0.00005779) | MC: $57,791
+2025-12-30 16:30:33.04
+5c98f140
+User
+2025-12-30 15:30:33,039 - token_monitoring_manager - INFO - 📊 Drawdown signal: HSB - 47.7% from peak
+2025-12-30 16:30:33.92
+5c98f140
+User
+2025-12-30 15:30:33,927 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 4 candles for HSB

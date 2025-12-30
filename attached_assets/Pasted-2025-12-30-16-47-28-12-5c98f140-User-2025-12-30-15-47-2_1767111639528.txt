@@ -1,0 +1,103 @@
+2025-12-30 16:47:28.12
+5c98f140
+User
+2025-12-30 15:47:28,128 - social_verification - INFO - 🔍 TweetScout search strategies for Elon Stocks: ['Elon Stocks', 'ELON', '$ELON']
+2025-12-30 16:47:28.12
+5c98f140
+User
+2025-12-30 15:47:28,128 - social_verification - INFO - 🐦 Analyzing social activity for Elon Stocks (ELON)
+2025-12-30 16:47:28.87
+5c98f140
+User
+2025-12-30 15:47:28,871 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='ELON'
+2025-12-30 16:47:29.05
+5c98f140
+User
+2025-12-30 15:47:29,050 - social_verification - WARNING - TweetScout API error 401 for 'ELON' on https://api.tweetscout.io/v2/search-tweets: {'message': 'ApiKey required'}
+2025-12-30 16:47:29.05
+5c98f140
+User
+2025-12-30 15:47:29,051 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='ELON'
+2025-12-30 16:47:29.22
+5c98f140
+User
+2025-12-30 15:47:29,228 - social_verification - WARNING - TweetScout API error 401 for 'ELON' on https://api.tweetscout.io/v2/tweets/search: {'message': 'ApiKey required'}
+2025-12-30 16:47:29.22
+5c98f140
+User
+2025-12-30 15:47:29,229 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='ELON'
+2025-12-30 16:47:29.40
+5c98f140
+User
+2025-12-30 15:47:29,408 - social_verification - WARNING - TweetScout API error 401 for 'ELON' on https://api.tweetscout.io/v2/twitter/search: {'message': 'ApiKey required'}
+2025-12-30 16:47:29.40
+5c98f140
+User
+2025-12-30 15:47:29,409 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='ELON'
+2025-12-30 16:47:29.57
+5c98f140
+User
+2025-12-30 15:47:29,575 - social_verification - WARNING - TweetScout API error 404 for 'ELON' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-12-30 16:47:29.57
+5c98f140
+User
+2025-12-30 15:47:29,575 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='$ELON'
+2025-12-30 16:47:29.75
+5c98f140
+User
+2025-12-30 15:47:29,754 - social_verification - WARNING - TweetScout API error 401 for '$ELON' on https://api.tweetscout.io/v2/search-tweets: {'message': 'ApiKey required'}
+2025-12-30 16:47:29.75
+5c98f140
+User
+2025-12-30 15:47:29,755 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='$ELON'
+2025-12-30 16:47:29.93
+5c98f140
+User
+2025-12-30 15:47:29,935 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='$ELON'
+2025-12-30 16:47:29.93
+5c98f140
+User
+2025-12-30 15:47:29,935 - social_verification - WARNING - TweetScout API error 401 for '$ELON' on https://api.tweetscout.io/v2/tweets/search: {'message': 'ApiKey required'}
+2025-12-30 16:47:30.11
+5c98f140
+User
+2025-12-30 15:47:30,115 - social_verification - WARNING - TweetScout API error 401 for '$ELON' on https://api.tweetscout.io/v2/twitter/search: {'message': 'ApiKey required'}
+2025-12-30 16:47:30.11
+5c98f140
+User
+2025-12-30 15:47:30,116 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='$ELON'
+2025-12-30 16:47:30.28
+5c98f140
+User
+2025-12-30 15:47:30,284 - social_verification - WARNING - TweetScout API error 404 for '$ELON' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2025-12-30 16:47:34.70
+5c98f140
+User
+{"timestamp": "2025-12-30T15:47:34.705919", "event": "TELEGRAM_SEND", "token_address": "HmDkJvms7igTe8MCmQA2dYNSZzRJtSRJZcDdPU12pump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Elon Stocks ($ELON)\n📐 HmDkJvms7igTe8MCmQA2dYNSZzRJtSRJZcDdPU12pump\n\n💎 Market Cap: $354K\n🕙 Created: 57 minutes ago\n📈 5min Vol: $96K\n💧 Liqui", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 4753, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767109654, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 Elon Stocks ($ELON)\n📐 HmDkJvms7igTe8MCmQA2dYNSZzRJtSRJZcDdPU12pump\n\n💎 Market Cap: $354K\n🕙 Created: 57 minutes ago\n📈 5min Vol: $96K\n💧 Liquidity: $63K\n\n🧠 AI Analysis: AI confidence 25.0% and conviction 65.7% meet thresholds, but winner-biased pattern gate not met: Moderate pattern (11 winners, 28% weighted WR). Collecting outcome data.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 25%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 76, "length": 5, "type": "cashtag"}]}}}
+2025-12-30 16:47:37.10
+5c98f140
+User
+2025-12-30 15:47:37,104 - start_bot - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.0003809, MC=$354482.3005538508, symbol=ELON
+2025-12-30 16:47:37.42
+5c98f140
+User
+2025-12-30 15:47:37,421 - token_monitoring_manager - INFO - 🆔 Started monitoring session 5b178a94... for ELON
+2025-12-30 16:47:37.42
+5c98f140
+User
+2025-12-30 15:47:37,423 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for ELON: [2.2, 3.6, 5.8]
+2025-12-30 16:47:37.42
+5c98f140
+User
+2025-12-30 15:47:37,424 - token_monitoring_manager - INFO - 🔍 Started monitoring ELON (HmDkJvms...)
+2025-12-30 16:47:37.75
+5c98f140
+User
+2025-12-30 15:47:37,757 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for ELON (HmDkJvms...)
+2025-12-30 16:47:37.75
+5c98f140
+User
+2025-12-30 15:47:37,758 - token_monitoring_manager - INFO - 🎯 Started monitoring ELON with 3 TP levels
+2025-12-30 16:47:37.75
+5c98f140
+User

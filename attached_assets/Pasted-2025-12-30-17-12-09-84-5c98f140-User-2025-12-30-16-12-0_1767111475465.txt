@@ -1,0 +1,96 @@
+2025-12-30 17:12:09.84
+5c98f140
+User
+2025-12-30 16:12:09,849 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:12:41.67
+5c98f140
+User
+2025-12-30 16:12:41,679 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:13:01.07
+5c98f140
+User
+2025-12-30 16:13:01,071 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 121 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:13:14.21
+5c98f140
+User
+2025-12-30 16:13:14,212 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 73 REAL 1m candles for 4AxhCD4Z...
+2025-12-30 17:13:44.22
+5c98f140
+User
+2025-12-30 16:13:44,223 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 36 REAL 1m candles for 2f5AErx1...
+2025-12-30 17:13:51.79
+5c98f140
+User
+2025-12-30 16:13:51,792 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:13:52.72
+5c98f140
+User
+2025-12-30 16:13:52,721 - technical_pattern_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for pattern analysis 2B2JGTqF...
+2025-12-30 17:14:09.93
+5c98f140
+User
+2025-12-30 16:14:09,938 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:14:21.40
+5c98f140
+User
+2025-12-30 16:14:21,406 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 37 REAL 1m candles for 2f5AErx1...
+2025-12-30 17:14:26.40
+5c98f140
+User
+2025-12-30 16:14:26,409 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:14:43.22
+5c98f140
+User
+2025-12-30 16:14:43,227 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:14:59.56
+5c98f140
+User
+2025-12-30 16:14:59,559 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:14:59.68
+5c98f140
+User
+2025-12-30 16:14:59,689 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 37 REAL 1m candles for 2f5AErx1...
+2025-12-30 17:15:00.36
+5c98f140
+User
+2025-12-30 16:15:00,367 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 121 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:15:18.91
+5c98f140
+User
+2025-12-30 16:15:18,918 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:15:35.32
+5c98f140
+User
+2025-12-30 16:15:35,320 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:15:43.01
+5c98f140
+User
+2025-12-30 16:15:43,010 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 38 REAL 1m candles for 2f5AErx1...
+2025-12-30 17:15:51.67
+5c98f140
+User
+2025-12-30 16:15:51,672 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:16:08.28
+5c98f140
+User
+2025-12-30 16:16:08,281 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:16:09.06
+5c98f140
+User
+2025-12-30 16:16:09,067 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:16:10.48
+5c98f140
+User
+2025-12-30 16:16:10,482 - technical_pattern_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for pattern analysis 2B2JGTqF...
+2025-12-30 17:16:27.73
+5c98f140
+User
+2025-12-30 16:16:27,734 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 120 REAL 1m candles for 2B2JGTqF...
+2025-12-30 17:16:44.75
+5c98f140
+User
+2025-12-30 16:16:44,750 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 39 REAL 1m candles for 2f5AErx1...
+2025-12-30 17:16:45.69
+5c98f140
+User
+2025-12-30 16:16:45,689 - chart_analyzer - INFO - 📊 BIRDEYE OHLCV: Got 39 REAL 1m candles for 2f5AErx1...
