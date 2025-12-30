@@ -2379,11 +2379,13 @@ class AIExitDecisionEngine:
             from confluence_exit_scorer import ExitAction
             
             # 🆕 Dec 30, 2025: Log confluence evaluation with data quality info
-            price_history = context.get('price_history', [])
-            candle_count = len(price_history) if price_history else 0
+            # Note: Confluence scorer uses chart_analysis data (RSI divergence, volume, etc.)
+            # which is derived from Birdeye's 120 OHLCV candles in chart_analyzer
             has_fib = bool(chart_analysis.get('fib_extensions'))
             has_sr = chart_analysis.get('support_resistance_available', False)
-            logger.info(f"🔄 CONFLUENCE EVAL: {context.get('symbol', 'UNK')} | candles={candle_count}, fib={has_fib}, sr={has_sr}")
+            has_divergence = chart_analysis.get('has_bearish_divergence', False)
+            vol_exhaust = chart_analysis.get('volume_exhaustion_score', 0)
+            logger.info(f"🔄 CONFLUENCE EVAL: {context.get('symbol', 'UNK')} | fib={has_fib}, sr={has_sr}, divergence={has_divergence}, vol_exhaust={vol_exhaust:.1f}")
             
             confluence_result = confluence_exit_scorer.calculate_score(
                 tracking_state=tracking_state,
