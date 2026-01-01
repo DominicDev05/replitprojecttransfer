@@ -476,6 +476,9 @@ class SignalHistory(db.Model):
     monitoring_session_id = db.Column(db.String(64), index=True)  # UUID for each monitoring session
     monitoring_session_start = db.Column(db.DateTime)  # When monitoring session started
     
+    # 🆕 Exit confluence data (Dec 29, 2025) - JSON data for confluence exit scoring
+    exit_confluence_data = db.Column(db.Text)  # JSON: confluence exit scorer results
+    
     # Indexes and constraints for fast lookups and duplicate prevention
     __table_args__ = (
         Index('idx_token_signal_time', 'token_address', 'signal_timestamp'),
