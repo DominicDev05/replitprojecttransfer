@@ -152,11 +152,12 @@ class ChartAnalyzer:
     
     async def get_1m_candle_history(self, token_address: str, limit: int = 120) -> Optional[List[Dict[str, Any]]]:
         """
-        🆕 Dec 26, 2025 FIX: Fetch REAL 1-minute OHLCV candle data
+        🆕 Jan 2, 2026 UPDATE: Fetch REAL 1-minute OHLCV candle data
         
-        Priority:
-        1. Birdeye OHLCV API (real candle data with actual OHLCV)
-        2. Fallback: Interpolated data from DexScreener percentage changes
+        Priority (updated for cost savings):
+        1. DexPaprika OHLCV API (100% FREE - no API key needed!)
+        2. Birdeye OHLCV API (paid fallback if DexPaprika fails)
+        3. Fallback: Interpolated data from DexScreener percentage changes
         
         Args:
             token_address: Token contract address
@@ -167,7 +168,6 @@ class ChartAnalyzer:
         """
         import os
         
-        # Check cache first
         cache_key = f"candles_1m_{token_address}"
         cached_data = self._get_from_cache(cache_key)
         if cached_data:
@@ -176,13 +176,32 @@ class ChartAnalyzer:
         
         await self.ensure_session()
         
-        # === PRIORITY 1: Try Birdeye OHLCV API (real candle data) ===
+        # === PRIORITY 1: DexPaprika OHLCV API (100% FREE) ===
+        try:
+            from dexpaprika_adapter import dexpaprika
+            
+            logger.info(f"📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for {token_address[:8]}...")
+            candles = await dexpaprika.get_ohlcv(token_address, "1m", limit)
+            
+            if candles and len(candles) >= 20:
+                self._add_to_cache(cache_key, candles)
+                logger.info(f"📊 DEXPAPRIKA SUCCESS: Got {len(candles)} REAL 1m candles for {token_address[:8]}... (FREE)")
+                return candles
+            else:
+                candle_count = len(candles) if candles else 0
+                logger.warning(f"📊 DEXPAPRIKA: Only {candle_count} candles returned, trying Birdeye fallback")
+                
+        except ImportError:
+            logger.warning(f"📊 DEXPAPRIKA: Module not available, trying Birdeye fallback")
+        except Exception as e:
+            logger.warning(f"📊 DEXPAPRIKA failed: {e}, trying Birdeye fallback")
+        
+        # === PRIORITY 2: Birdeye OHLCV API (paid fallback) ===
         birdeye_api_key = os.environ.get("BIRDEYE_API_KEY", "")
         if birdeye_api_key:
             try:
-                await asyncio.sleep(0.2)  # Throttle
+                await asyncio.sleep(0.2)
                 
-                # 🔧 Dec 28, 2025 FIX: Use correct Birdeye V1 endpoint with required x-chain header
                 birdeye_url = "https://public-api.birdeye.so/defi/ohlcv"
                 params = {
                     "address": token_address,
@@ -190,13 +209,12 @@ class ChartAnalyzer:
                     "time_from": int((datetime.utcnow() - timedelta(hours=2)).timestamp()),
                     "time_to": int(datetime.utcnow().timestamp())
                 }
-                # FIX: Must include x-chain header for Birdeye API
                 headers = {
                     "X-API-KEY": birdeye_api_key,
                     "x-chain": "solana"
                 }
                 
-                logger.info(f"📊 BIRDEYE: Fetching 1m OHLCV for {token_address[:8]}...")
+                logger.info(f"📊 BIRDEYE (fallback): Fetching 1m OHLCV for {token_address[:8]}...")
                 
                 async with self.session.get(birdeye_url, params=params, headers=headers) as response:
                     if response.status == 200:
@@ -204,7 +222,6 @@ class ChartAnalyzer:
                         items = data.get('data', {}).get('items', [])
                         
                         if items and len(items) >= 20:
-                            # Convert Birdeye format to our format
                             candles = []
                             for item in items:
                                 candles.append({
@@ -216,25 +233,22 @@ class ChartAnalyzer:
                                     'volume': float(item.get('v', 0))
                                 })
                             
-                            # Sort oldest to newest
                             candles = sorted(candles, key=lambda x: x['timestamp'])
-                            
-                            # Cache the result
                             self._add_to_cache(cache_key, candles)
                             logger.info(f"📊 BIRDEYE OHLCV: Got {len(candles)} REAL 1m candles for {token_address[:8]}...")
                             return candles
                         else:
-                            logger.warning(f"📊 BIRDEYE: Only {len(items) if items else 0} candles returned, trying fallback")
+                            logger.warning(f"📊 BIRDEYE: Only {len(items) if items else 0} candles returned, trying DexScreener fallback")
                     else:
                         resp_text = await response.text()
-                        logger.warning(f"📊 BIRDEYE OHLCV returned {response.status}: {resp_text[:200]}, trying fallback")
+                        logger.warning(f"📊 BIRDEYE OHLCV returned {response.status}: {resp_text[:200]}, trying DexScreener fallback")
                         
             except Exception as e:
-                logger.warning(f"📊 BIRDEYE OHLCV failed: {e}, trying fallback")
+                logger.warning(f"📊 BIRDEYE OHLCV failed: {e}, trying DexScreener fallback")
         else:
-            logger.warning(f"📊 BIRDEYE: No API key found, using fallback interpolation")
+            logger.warning(f"📊 BIRDEYE: No API key found, using DexScreener fallback")
         
-        # === PRIORITY 2: Fallback to interpolated DexScreener data ===
+        # === PRIORITY 3: Fallback to interpolated DexScreener data ===
         try:
             await asyncio.sleep(0.3)
             

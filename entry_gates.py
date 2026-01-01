@@ -521,9 +521,16 @@ class EntryGates:
             logger.debug("   ⚠️ Wyckoff gate: structure_gate module not available")
             return True, ""  # Skip if not available
         
+        # 🆕 Jan 2, 2026: FAIL-CLOSED - Block when candle data unavailable
+        # Without candle data, we cannot assess structure/pump-dump risk, so we BLOCK
         if not candle_data or len(candle_data) < 5:
-            logger.debug("   ⚠️ Wyckoff gate: Insufficient candle data, skipping")
-            return True, ""  # Skip if no candle data
+            token_name = token_data.get('name', 'Unknown')
+            reason = "WYCKOFF_NO_DATA: Cannot assess structure without candle data - BLOCKED for safety"
+            logger.warning(f"   🚫 Wyckoff Gate [{token_name}]: {reason}")
+            token_data['wyckoff_blocked_no_data'] = True
+            token_data['wyckoff_score'] = None
+            token_data['wyckoff_quality'] = None
+            return False, reason
         
         token_name = token_data.get('name', 'Unknown')
         
@@ -606,12 +613,15 @@ class EntryGates:
         if rsi is None:
             rsi = token_data.get('rsi') or token_data.get('entry_rsi')
         
-        # If still no RSI data, log warning and PASS (fail-open for missing data)
+        # 🆕 Jan 2, 2026: FAIL-CLOSED - Block when RSI data unavailable
+        # Without RSI data, we cannot assess overbought risk, so we BLOCK
         if rsi is None:
-            logger.warning(f"   ⚠️ RSI Gate [{token_name}]: RSI data UNAVAILABLE - passing (no data to block)")
+            reason = "RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety"
+            logger.warning(f"   🚫 RSI Gate [{token_name}]: {reason}")
             token_data['entry_rsi'] = None
             token_data['entry_rsi_overbought'] = None
-            return True, ""
+            token_data['rsi_gate_blocked_no_data'] = True
+            return False, reason
         
         # Store RSI in token_data for AI learning
         token_data['entry_rsi'] = rsi

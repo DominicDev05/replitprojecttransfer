@@ -20,7 +20,7 @@ The system employs a multi-stage pipeline for token discovery, filtering, liquid
 
 **Smart Entry Gates**: A pre-SuperAI filtering system prevents bad entries by blocking tokens within 25% of 24h ATH, requiring minimum volume ($5K 5min volume OR 3% volume/MC ratio), and blocking tokens with descending resistance pressure or price near resistance with far support. A "Technical Structure Entry Gate" requires at least one of: support level, ascending trendline, or chart pattern. Entry gates also validate support quality (minimum 2 touches per level). When gates fail, SuperAI still runs for LEARNING data collection, but BUY signals are downgraded to LEARNING.
 
-**RSI Overbought Entry Gate (Jan 1, 2026)**: CRITICAL filter to prevent entering at pump peaks. Blocks entry when RSI > 80 (extremely overbought = high dump risk). For memecoins, RSI 80 is used instead of the traditional 70 threshold due to higher volatility. This catches pump-and-dumps at their peak before the crash.
+**RSI Overbought Entry Gate (Jan 1, 2026)**: CRITICAL filter to prevent entering at pump peaks. Blocks entry when RSI > 80 (extremely overbought = high dump risk). For memecoins, RSI 80 is used instead of the traditional 70 threshold due to higher volatility. This catches pump-and-dumps at their peak before the crash. **Jan 2, 2026 CRITICAL**: FAIL-CLOSED mode - now blocks entry when RSI data is unavailable (previously failed open, allowing bad entries like FISHFEES).
 
 **Wyckoff-Lite Structure Gate (Dec 29, 2025, Fixed Jan 1, 2026)**: A pump-and-dump detection system (`structure_gate.py`) that uses Wyckoff accumulation principles adapted for memecoin volatility. Now properly wired into the entry pipeline via `chart_analyzer.py` passing candle_data. Key features:
 - **Consolidation Ratio**: Measures sideways price action vs vertical movement (minimum 15% consolidation required) - NO SIDEWAYS = BLOCK
@@ -29,7 +29,8 @@ The system employs a multi-stage pipeline for token discovery, filtering, liquid
 - **Base Width Analysis**: Measures the accumulation phase width (minimum 3 candles) - NO BASE = BLOCK
 - **Score-Based System**: 0-25 = BLOCK (pure pump-dump), 26-50 = LEARNING only, 51-75 = normal, 76-100 = priority
 - **Key Question**: "Did this token build ANY base before pumping, or did it just spike vertically?"
-- **Jan 1, 2026 Fix**: Now receives 120 real 1-minute OHLCV candles from Birdeye via chart_analyzer
+- **Jan 1, 2026 Fix**: Now receives 120 real 1-minute OHLCV candles via chart_analyzer
+- **Jan 2, 2026 CRITICAL**: FAIL-CLOSED mode - blocks entry when candle data unavailable (previously failed open)
 
 **AI Learning & Chart Analysis**: The ChartAnalyzer calculates support/resistance and Fibonacci levels. Structured chart analysis data (e.g., `lifecycle_stage`, `trend_direction`, `ai_confidence`) is stored for AI learning. The AI leverages 25 sub-factors across 5 categories. Entry metrics are stored in `SignalHistory`, and exit signals are linked for AI training. Diagonal trendline analysis detects descending resistance and ascending support, integrated into the danger index and stored for AI learning. Birdeye API provides real 1m OHLCV candles for accurate chart pattern detection and AI learning.
 
@@ -61,7 +62,8 @@ The system is built on Flask with an event-driven, queue-based architecture, fea
 -   **RugCheck API**: LP verification (specific to PumpSwap).
 
 ### Secondary APIs & Fallbacks
--   **BirdEye API**: Fallback for token price and metadata, primary for OHLCV data.
+-   **DexPaprika API** (Jan 2, 2026): PRIMARY for OHLCV candle data - 100% FREE, no API key required!
+-   **BirdEye API**: Fallback for OHLCV data (paid, used only if DexPaprika fails).
 -   **Jupiter API**: Fallback for token lists and price.
 -   **Helius API**: Solana RPC methods and on-chain data.
 -   **SolScan API**: Fallback for token security verification.
