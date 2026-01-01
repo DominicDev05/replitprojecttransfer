@@ -2227,6 +2227,12 @@ class ChartAnalyzer:
                 'continuation_pattern_forming': pattern_detection.get('is_forming', False),
                 'continuation_pattern_bullish': pattern_detection.get('is_bullish', False),
                 'measured_move_target': pattern_detection.get('measured_move_target', 0),
+                # 🆕 Jan 1, 2026: Pass candle_data for Structure Gate (Wyckoff-lite pump-dump detection)
+                'candle_data': candle_data if candle_data else [],
+                # 🆕 Jan 1, 2026: Pass RSI for entry gate overbought check
+                'rsi': indicators.get('rsi', 50),
+                'rsi_overbought': indicators.get('rsi_overbought', False),
+                'rsi_oversold': indicators.get('rsi_oversold', False),
             }
             
             logger.info(f"✅ Chart analysis complete: {trend_direction} trend, {lifecycle_stage} stage, score={trend_score}")

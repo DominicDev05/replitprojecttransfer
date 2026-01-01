@@ -56,6 +56,12 @@ GATE_CONFIG = {
     'enable_wyckoff_gate': True,  # Enable Wyckoff-lite structure analysis
     'wyckoff_block_threshold': 25,  # Score 0-25 = block (pure pump-dump)
     'wyckoff_learning_only_threshold': 50,  # Score 26-50 = learning only, no BUY
+    
+    # 🆕 RSI Overbought Gate (Jan 1, 2026) - CRITICAL for pump-dump detection
+    # Block entry when RSI > 80 (extremely overbought = high dump risk)
+    # For memecoins, RSI > 80 is the threshold (not 70) due to volatility
+    'enable_rsi_gate': True,  # Enable RSI overbought check
+    'rsi_overbought_threshold': 80,  # Block if RSI > 80
 }
 
 
@@ -125,6 +131,12 @@ class EntryGates:
         wyckoff_result = self._check_wyckoff_structure(candle_data, token_data)
         if not wyckoff_result[0]:
             rejection_reasons.append(wyckoff_result[1])
+        
+        # Gate 7: RSI Overbought Gate (Jan 1, 2026) - CRITICAL for pump-dump detection
+        # Block entry when RSI > 80 (extremely overbought = high dump risk)
+        rsi_result = self._check_rsi_overbought(chart_data, token_data)
+        if not rsi_result[0]:
+            rejection_reasons.append(rsi_result[1])
         
         # Determine final result
         passed = len(rejection_reasons) == 0
@@ -522,6 +534,16 @@ class EntryGates:
             block_threshold = self.config.get('wyckoff_block_threshold', 25)
             learning_threshold = self.config.get('wyckoff_learning_only_threshold', 50)
             
+            # 🆕 Jan 1, 2026: ALWAYS store structure data in token_data for AI learning
+            # This must happen BEFORE any return statements
+            token_data['wyckoff_score'] = result.score
+            token_data['wyckoff_quality'] = result.quality.value
+            token_data['wyckoff_consolidation_ratio'] = result.consolidation_ratio
+            token_data['wyckoff_pump_speed'] = result.pump_speed_pct_per_min
+            token_data['wyckoff_base_candles'] = result.base_width_candles
+            token_data['wyckoff_support_touches'] = result.support_touches
+            token_data['wyckoff_has_base'] = result.has_base
+            
             # Log the analysis
             logger.info(f"   🏗️ Wyckoff Gate [{token_name}]: Score={result.score:.0f}/100, "
                        f"Quality={result.quality.value}, Consolidation={result.consolidation_ratio:.0%}, "
@@ -531,6 +553,7 @@ class EntryGates:
             if result.is_blocked or result.score < block_threshold:
                 reason = f"WYCKOFF_BLOCK: {result.block_reason or result.reasoning}"
                 logger.warning(f"   🚫 {reason}")
+                token_data['wyckoff_blocked'] = True
                 return False, reason
             
             if result.score < learning_threshold:
@@ -538,18 +561,78 @@ class EntryGates:
                 logger.warning(f"   ⚠️ Wyckoff Gate: Weak structure (score={result.score:.0f}) - LEARNING only recommended")
                 # Store the flag in token_data for downstream use
                 token_data['wyckoff_learning_only'] = True
-                token_data['wyckoff_score'] = result.score
+                token_data['wyckoff_blocked'] = False
                 return True, ""  # Pass but flagged
             
             # Good structure
             logger.info(f"   ✅ Wyckoff Gate: {result.quality.value} (score={result.score:.0f})")
-            token_data['wyckoff_score'] = result.score
-            token_data['wyckoff_quality'] = result.quality.value
+            token_data['wyckoff_blocked'] = False
             return True, ""
             
         except Exception as e:
             logger.error(f"   ❌ Wyckoff gate error: {e}")
             return True, ""  # Don't block on errors
+    
+    def _check_rsi_overbought(self, chart_data: Optional[Dict[str, Any]],
+                               token_data: Dict[str, Any]) -> Tuple[bool, str]:
+        """
+        Gate 7: RSI Overbought Gate (Jan 1, 2026) - CRITICAL
+        
+        Block entry when RSI > 80 (extremely overbought).
+        For memecoins, RSI > 80 is the threshold (not 70) due to volatility.
+        
+        RSI > 80 = Token is EXTREMELY overbought and likely to dump
+        This catches pump-and-dumps at their peak before the crash.
+        
+        FAIL-SAFE: If RSI data is unavailable, we PASS (don't block) but log warning.
+        
+        Returns:
+            Tuple of (passed: bool, rejection_reason: str)
+        """
+        if not self.config.get('enable_rsi_gate', True):
+            return True, ""
+        
+        token_name = token_data.get('name', 'Unknown')
+        threshold = self.config.get('rsi_overbought_threshold', 80)
+        
+        # Get RSI from chart_data or token_data (multiple sources for reliability)
+        rsi = None
+        if chart_data:
+            rsi = chart_data.get('rsi')
+            if rsi is None and chart_data.get('indicators'):
+                rsi = chart_data.get('indicators', {}).get('rsi')
+        
+        # Fallback to token_data if chart_data doesn't have it
+        if rsi is None:
+            rsi = token_data.get('rsi') or token_data.get('entry_rsi')
+        
+        # If still no RSI data, log warning and PASS (fail-open for missing data)
+        if rsi is None:
+            logger.warning(f"   ⚠️ RSI Gate [{token_name}]: RSI data UNAVAILABLE - passing (no data to block)")
+            token_data['entry_rsi'] = None
+            token_data['entry_rsi_overbought'] = None
+            return True, ""
+        
+        # Store RSI in token_data for AI learning
+        token_data['entry_rsi'] = rsi
+        
+        # Log RSI value for visibility (INFO level for production)
+        if rsi > threshold:
+            # BLOCK - extremely overbought
+            reason = f"RSI_OVERBOUGHT: RSI {rsi:.1f} > {threshold} (extremely overbought, high dump risk)"
+            logger.warning(f"   🚫 RSI Gate [{token_name}]: {reason}")
+            token_data['entry_rsi_overbought'] = True
+            return False, reason
+        elif rsi > 70:
+            # WARNING but pass - overbought but not extreme
+            logger.warning(f"   ⚠️ RSI Gate [{token_name}]: RSI={rsi:.1f} (overbought warning, threshold={threshold})")
+            token_data['entry_rsi_overbought'] = False
+            return True, ""
+        else:
+            # HEALTHY RSI
+            logger.info(f"   ✅ RSI Gate [{token_name}]: RSI={rsi:.1f} (healthy)")
+            token_data['entry_rsi_overbought'] = False
+            return True, ""
 
 
 # Singleton instance

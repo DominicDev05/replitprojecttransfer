@@ -1218,7 +1218,12 @@ async def main():
                                     token_data['volatility'] = chart_analysis.get('volatility') or chart_analysis.get('indicators', {}).get('volatility')
                                     token_data['trend_direction'] = chart_analysis.get('trend_direction')
                                     token_data['trend_score'] = chart_analysis.get('trend_score')
-                                    logger.info(f"📊 Added chart_analysis fields to token_data: lifecycle={chart_analysis.get('lifecycle_stage')}, trend={chart_analysis.get('trend_direction')}")
+                                    # 🆕 Jan 1, 2026: Structure Gate data is now set directly by entry_gates
+                                    # Entry_gates stores: wyckoff_score, wyckoff_quality, entry_rsi, entry_rsi_overbought
+                                    # Log what we have for AI learning visibility
+                                    wyckoff_score = token_data.get('wyckoff_score', 'N/A')
+                                    entry_rsi = token_data.get('entry_rsi', 'N/A')
+                                    logger.info(f"📊 Added chart_analysis fields to token_data: lifecycle={chart_analysis.get('lifecycle_stage')}, trend={chart_analysis.get('trend_direction')}, RSI={entry_rsi}, Wyckoff={wyckoff_score}")
                                 else:
                                     logger.warning(f"⚠️ Chart analysis not available for {token_name} - AI learning fields from chart will be NULL")
 
