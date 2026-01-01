@@ -825,10 +825,10 @@ class TokenMonitor:
                 
                 # Get both chart analysis AND raw price history for pattern analysis
                 chart_result = await chart_analyzer.analyze_token_chart(self.state.address)
-                # 🆕 Dec 30, 2025 FIX: Use get_1m_candle_history (Birdeye 120 candles) 
-                # instead of get_price_history (DexScreener 4 synthetic points)
-                # This was causing confluence scorer to never run (only 4 candles = bad data)
-                price_history = await chart_analyzer.get_1m_candle_history(self.state.address)
+                # 🆕 Dec 30, 2025 FIX: Use get_1m_candle_history for real OHLCV data
+                # 🆕 Jan 2, 2026: Request 90 candles for exit analysis (more than entry's 60)
+                # Fair use: Only fetching when actively monitoring, not on every discovery
+                price_history = await chart_analyzer.get_1m_candle_history(self.state.address, limit=90)
                 
                 await chart_analyzer.close()
                 

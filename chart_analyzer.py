@@ -150,7 +150,7 @@ class ChartAnalyzer:
             logger.error(f"Error getting price history for {token_address}: {e}")
             return None
     
-    async def get_1m_candle_history(self, token_address: str, limit: int = 120) -> Optional[List[Dict[str, Any]]]:
+    async def get_1m_candle_history(self, token_address: str, limit: int = 60) -> Optional[List[Dict[str, Any]]]:
         """
         🆕 Jan 2, 2026 UPDATE: Fetch REAL 1-minute OHLCV candle data
         
@@ -161,7 +161,13 @@ class ChartAnalyzer:
         
         Args:
             token_address: Token contract address
-            limit: Number of candles to fetch (default 120 = 2 hours of 1m data)
+            limit: Number of candles to fetch (default 60 = 1 hour of 1m data)
+                   Optimized for fair use: 60 candles is sufficient for:
+                   - RSI calculation (needs 14)
+                   - Wyckoff structure (needs 5+)
+                   - Pattern detection (needs 15+)
+                   - Diagonal trendlines (needs 20+)
+                   Exit monitoring can request 120 for deeper analysis.
             
         Returns:
             List of OHLCV candle data or None if not available

@@ -36,6 +36,8 @@ class DexPaprikaAdapter:
         self.cache_duration = 120
         self.pool_cache = {}
         self.pool_cache_duration = 600
+        self.last_request_time = 0
+        self.min_request_interval = 0.5
         
     async def ensure_session(self) -> None:
         """Ensure we have an active session"""
@@ -66,6 +68,14 @@ class DexPaprikaAdapter:
         """Add data to cache"""
         self.cache[key] = (data, time.time())
     
+    async def _respect_rate_limit(self) -> None:
+        """Ensure we don't make requests too frequently (fair use)"""
+        now = time.time()
+        elapsed = now - self.last_request_time
+        if elapsed < self.min_request_interval:
+            await asyncio.sleep(self.min_request_interval - elapsed)
+        self.last_request_time = time.time()
+    
     async def get_pool_for_token(self, token_address: str) -> Optional[str]:
         """
         Get the best liquidity pool address for a token.
@@ -84,6 +94,7 @@ class DexPaprikaAdapter:
             return cached_pool
         
         await self.ensure_session()
+        await self._respect_rate_limit()
         
         try:
             url = f"{self.base_url}/networks/solana/tokens/{token_address}/pools"
@@ -142,6 +153,7 @@ class DexPaprikaAdapter:
             return None
         
         await self.ensure_session()
+        await self._respect_rate_limit()
         
         try:
             if interval == "1m":
