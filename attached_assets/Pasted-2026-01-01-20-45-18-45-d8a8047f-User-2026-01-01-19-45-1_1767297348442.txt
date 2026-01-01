@@ -1,0 +1,92 @@
+2026-01-01 20:45:18.45
+d8a8047f
+User
+2026-01-01 19:45:18,450 - chart_analyzer - WARNING - ⚠️ BEARISH RSI DIVERGENCE: Price higher_high, RSI lower_high (weak)
+2026-01-01 20:45:18.45
+d8a8047f
+User
+2026-01-01 19:45:18,450 - chart_analyzer - INFO - ⚠️ RSI Divergence: BEARISH weak
+2026-01-01 20:45:35.20
+d8a8047f
+User
+2026-01-01 19:45:35,202 - chart_analyzer - WARNING - ⚠️ BEARISH RSI DIVERGENCE: Price higher_high, RSI lower_high (weak)
+2026-01-01 20:45:35.20
+d8a8047f
+User
+2026-01-01 19:45:35,203 - chart_analyzer - INFO - ⚠️ RSI Divergence: BEARISH weak
+2026-01-01 20:45:36.39
+d8a8047f
+User
+2026-01-01 19:45:36,392 - token_monitoring_manager - WARNING - ⚠️ RSI DIVERGENCE: weak bearish
+2026-01-01 20:46:17.22
+d8a8047f
+User
+2026-01-01 19:46:17,225 - chart_analyzer - INFO - ⚠️ RSI Divergence: BEARISH weak
+2026-01-01 20:46:17.22
+d8a8047f
+User
+2026-01-01 19:46:17,225 - chart_analyzer - WARNING - ⚠️ BEARISH RSI DIVERGENCE: Price higher_high, RSI lower_high (weak)
+2026-01-01 20:46:34.17
+d8a8047f
+User
+2026-01-01 19:46:34,178 - chart_analyzer - INFO - ⚠️ RSI Divergence: BEARISH weak
+2026-01-01 20:46:34.17
+d8a8047f
+User
+2026-01-01 19:46:34,178 - chart_analyzer - WARNING - ⚠️ BEARISH RSI DIVERGENCE: Price higher_high, RSI lower_high (weak)
+2026-01-01 20:46:51.99
+d8a8047f
+User
+2026-01-01 19:46:51,998 - chart_analyzer - WARNING - ⚠️ BEARISH RSI DIVERGENCE: Price higher_high, RSI lower_high (weak)
+2026-01-01 20:47:10.49
+d8a8047f
+User
+2026-01-01 19:47:10,495 - chart_analyzer - WARNING - ⚠️ BEARISH RSI DIVERGENCE: Price higher_high, RSI lower_high (weak)
+2026-01-01 20:47:10.49
+d8a8047f
+User
+2026-01-01 19:47:10,495 - chart_analyzer - INFO - ⚠️ RSI Divergence: BEARISH weak
+2026-01-01 20:47:27.42
+d8a8047f
+User
+2026-01-01 19:47:27,423 - chart_analyzer - INFO - ⚠️ RSI Divergence: BEARISH weak
+2026-01-01 20:47:27.42
+d8a8047f
+User
+2026-01-01 19:47:27,423 - chart_analyzer - WARNING - ⚠️ BEARISH RSI DIVERGENCE: Price higher_high, RSI lower_high (weak)
+2026-01-01 20:47:44.08
+d8a8047f
+User
+2026-01-01 19:47:44,087 - chart_analyzer - WARNING - ⚠️ BEARISH RSI DIVERGENCE: Price higher_high, RSI lower_high (weak)
+2026-01-01 20:47:44.08
+d8a8047f
+User
+2026-01-01 19:47:44,087 - chart_analyzer - INFO - ⚠️ RSI Divergence: BEARISH weak
+2026-01-01 20:48:02.38
+d8a8047f
+User
+2026-01-01 19:48:02,383 - chart_analyzer - WARNING - ⚠️ BEARISH RSI DIVERGENCE: Price higher_high, RSI lower_high (weak)
+2026-01-01 20:48:02.38
+d8a8047f
+User
+2026-01-01 19:48:02,384 - chart_analyzer - INFO - ⚠️ RSI Divergence: BEARISH weak
+2026-01-01 20:48:02.38
+d8a8047f
+User
+2026-01-01 19:48:02,384 - token_monitoring_manager - WARNING - ⚠️ RSI DIVERGENCE: weak bearish
+2026-01-01 20:49:11.54
+d8a8047f
+User
+2026-01-01 19:49:11,543 - chart_analyzer - WARNING - ⚠️ BEARISH RSI DIVERGENCE: Price higher_high, RSI lower_high (weak)
+2026-01-01 20:49:11.54
+d8a8047f
+User
+2026-01-01 19:49:11,543 - chart_analyzer - INFO - ⚠️ RSI Divergence: BEARISH weak
+2026-01-01 20:50:45.85
+d8a8047f
+User
+2026-01-01 19:50:45,857 - chart_analyzer - INFO - 📈 BULLISH RSI DIVERGENCE: Price lower_low, RSI higher_low (weak)
+2026-01-01 20:51:35.95
+d8a8047f
+User
+2026-01-01 19:51:35,951 - chart_analyzer - INFO - 📈 BULLISH RSI DIVERGENCE: Price lower_low, RSI higher_low (weak)
