@@ -551,7 +551,81 @@ class ChartAnalyzer:
             
             result['support_level'] = primary_support
             result['support_strength'] = support_strength
-            result['all_support_levels'] = sorted(set(potential_supports), reverse=True)[:3]  # Top 3 support levels
+            
+            # 🆕 Jan 2, 2026: Build comprehensive SUPPORT LADDER with classifications
+            # Sort all supports from nearest (highest) to farthest (lowest)
+            all_supports_sorted = sorted(set(supports_below), reverse=True)[:5]  # Up to 5 support levels
+            
+            # Add ALL swing lows below current price (not just nearest)
+            all_valid_swing_lows = sorted([s for s in swing_lows if s < current_price], reverse=True)
+            for sl in all_valid_swing_lows:
+                if sl not in all_supports_sorted and len(all_supports_sorted) < 5:
+                    all_supports_sorted.append(sl)
+            all_supports_sorted = sorted(set(all_supports_sorted), reverse=True)[:5]
+            
+            # Build support ladder with distance classification and strength scoring
+            support_ladder = []
+            for i, sup_price in enumerate(all_supports_sorted):
+                if sup_price <= 0:
+                    continue
+                    
+                # Calculate distance from current price
+                distance_pct = ((current_price - sup_price) / current_price) * 100 if current_price > 0 else 0
+                
+                # Classify distance: near (<5%), mid (5-15%), far (>15%)
+                if distance_pct < 5:
+                    distance_class = 'near'
+                elif distance_pct < 15:
+                    distance_class = 'mid'
+                else:
+                    distance_class = 'far'
+                
+                # Calculate touch count for this level
+                touches = sum(1 for p in prices if abs(p - sup_price) / sup_price < 0.05)
+                
+                # Determine source type
+                is_swing_low = sup_price in swing_lows
+                is_fib = sup_price in [fib_382, fib_500, fib_618]
+                is_absolute_low = sup_price == low
+                
+                if is_absolute_low:
+                    source = 'absolute_low'
+                elif is_swing_low:
+                    source = 'swing_low'
+                elif is_fib:
+                    source = 'fibonacci'
+                else:
+                    source = 'unknown'
+                
+                # Strength scoring: touches + source bonus
+                strength_score = touches * 2  # 2 points per touch
+                if is_absolute_low:
+                    strength_score += 3  # Absolute low is always important
+                if is_swing_low:
+                    strength_score += 2  # Swing lows are proven
+                if is_fib:
+                    strength_score += 1  # Fib levels add confluence
+                
+                # Strength label
+                if strength_score >= 6:
+                    strength_label = 'strong'
+                elif strength_score >= 3:
+                    strength_label = 'moderate'
+                else:
+                    strength_label = 'weak'
+                
+                support_ladder.append({
+                    'price': sup_price,
+                    'distance_pct': round(distance_pct, 2),
+                    'distance_class': distance_class,
+                    'touches': touches,
+                    'source': source,
+                    'strength_score': strength_score,
+                    'strength_label': strength_label
+                })
+            
+            result['support_ladder'] = support_ladder
+            result['all_support_levels'] = all_supports_sorted
             
             # === RESISTANCE LEVELS (ENHANCED Dec 19, 2025) ===
             # Problem: When price is pumping, there are no swing highs above it!
@@ -641,13 +715,79 @@ class ChartAnalyzer:
             resistance_type_str = 'historical' if is_historical else ('fib_extension' if is_fib_extension else ('psychological' if is_psychological else 'unknown'))
             result['resistance_strength'] = resistance_strength
             result['resistance_type'] = resistance_type_str
-            result['all_resistance_levels'] = sorted(set(resistances_above))[:5]  # Top 5 resistance levels
             
-            # Log resistance detection for debugging
-            if is_fib_extension:
-                logger.info(f"📏 Fib extension resistance: {primary_resistance:.8f} ({resistance_strength})")
-            elif is_psychological:
-                logger.info(f"🎯 Psychological resistance: {primary_resistance:.8f} ({resistance_strength})")
+            # 🆕 Jan 2, 2026: Build comprehensive RESISTANCE LADDER with classifications
+            all_resistances_sorted = sorted(set(resistances_above))[:5]  # Up to 5 levels, nearest first
+            
+            resistance_ladder = []
+            for res_price in all_resistances_sorted:
+                if res_price <= 0:
+                    continue
+                    
+                # Calculate distance from current price
+                distance_pct = ((res_price - current_price) / current_price) * 100 if current_price > 0 else 0
+                
+                # Classify distance: near (<5%), mid (5-15%), far (>15%)
+                if distance_pct < 5:
+                    distance_class = 'near'
+                elif distance_pct < 15:
+                    distance_class = 'mid'
+                else:
+                    distance_class = 'far'
+                
+                # Calculate touch count for this level
+                touches = sum(1 for p in prices if abs(p - res_price) / res_price < 0.05)
+                
+                # Determine source type
+                is_swing_high = res_price in swing_highs
+                is_fib_ext = res_price in [fib_ext_1272, fib_ext_1618, fib_ext_2000, fib_ext_2618]
+                is_ath = res_price == high
+                is_psych = res_price in psychological_levels
+                
+                if is_ath:
+                    source = 'ath'
+                elif is_swing_high:
+                    source = 'swing_high'
+                elif is_fib_ext:
+                    if res_price == fib_ext_1618:
+                        source = 'fib_golden'  # 1.618 is special
+                    else:
+                        source = 'fib_extension'
+                elif is_psych:
+                    source = 'psychological'
+                else:
+                    source = 'unknown'
+                
+                # Strength scoring
+                strength_score = touches * 2
+                if is_ath:
+                    strength_score += 3
+                if is_swing_high:
+                    strength_score += 2
+                if is_fib_ext and res_price == fib_ext_1618:
+                    strength_score += 2  # Golden ratio is respected
+                if is_fib_ext:
+                    strength_score += 1
+                
+                if strength_score >= 6:
+                    strength_label = 'strong'
+                elif strength_score >= 3:
+                    strength_label = 'moderate'
+                else:
+                    strength_label = 'weak'
+                
+                resistance_ladder.append({
+                    'price': res_price,
+                    'distance_pct': round(distance_pct, 2),
+                    'distance_class': distance_class,
+                    'touches': touches,
+                    'source': source,
+                    'strength_score': strength_score,
+                    'strength_label': strength_label
+                })
+            
+            result['resistance_ladder'] = resistance_ladder
+            result['all_resistance_levels'] = all_resistances_sorted
             
             # 🎯 MULTI-FACTOR SCORING (Dec 19, 2025)
             # Calculate strength scores for primary support and resistance
@@ -724,17 +864,30 @@ class ChartAnalyzer:
             
             result['support_resistance_available'] = True
             
-            # Enhanced logging with resistance type
+            # 🆕 Jan 2, 2026: Enhanced logging showing ALL support/resistance levels with classifications
             resistance_type = result.get('resistance_type', 'unknown')
-            logger.info(f"📊 S/R Analysis: Support=${primary_support:.8f} ({support_strength}), "
-                       f"Resistance=${primary_resistance:.8f} ({resistance_strength}, {resistance_type})")
-            logger.info(f"   Distance to support: {result['distance_to_support_pct']:.1f}% ({result['support_proximity']})")
-            logger.info(f"   Distance to resistance: {result['distance_to_resistance_pct']:.1f}% ({result['resistance_proximity']})")
+            logger.info(f"📊 S/R Analysis: Primary Support=${primary_support:.8f} ({support_strength}), "
+                       f"Primary Resistance=${primary_resistance:.8f} ({resistance_strength}, {resistance_type})")
             
-            # Log all resistance levels for visibility
-            if len(result.get('all_resistance_levels', [])) > 1:
-                levels_str = ', '.join([f"${r:.8f}" for r in result['all_resistance_levels'][:3]])
-                logger.info(f"   📈 Resistance levels ahead: {levels_str}")
+            # Log SUPPORT LADDER with classifications
+            if support_ladder:
+                sup_parts = []
+                for sup in support_ladder[:4]:  # Show up to 4 levels
+                    dist_emoji = '🟢' if sup['distance_class'] == 'near' else ('🟡' if sup['distance_class'] == 'mid' else '🔴')
+                    sup_parts.append(f"{dist_emoji}${sup['price']:.8f} ({sup['distance_class']}, {sup['strength_label']}, {sup['distance_pct']:.1f}%)")
+                logger.info(f"   📉 Support Ladder: {len(support_ladder)} levels")
+                for part in sup_parts:
+                    logger.info(f"      {part}")
+            
+            # Log RESISTANCE LADDER with classifications
+            if resistance_ladder:
+                res_parts = []
+                for res in resistance_ladder[:4]:  # Show up to 4 levels
+                    dist_emoji = '🟢' if res['distance_class'] == 'near' else ('🟡' if res['distance_class'] == 'mid' else '🔴')
+                    res_parts.append(f"{dist_emoji}${res['price']:.8f} ({res['distance_class']}, {res['strength_label']}, +{res['distance_pct']:.1f}%)")
+                logger.info(f"   📈 Resistance Ladder: {len(resistance_ladder)} levels")
+                for part in res_parts:
+                    logger.info(f"      {part}")
             
             return result
             
@@ -2123,14 +2276,26 @@ class ChartAnalyzer:
             if not current_price and prices:
                 current_price = prices[-1] if prices else 0
             
-            # Calculate support/resistance
-            sr_analysis = self.calculate_support_resistance(prices, current_price)
-            
-            # 🆕 PHASE 1 FIX (Dec 26, 2025): Fetch 1m candle data for diagonal detection
+            # 🆕 PHASE 1 FIX (Dec 26, 2025): Fetch 1m candle data for diagonal detection AND S/R analysis
             # The old 'prices' list only has 4-5 synthesized points which is INSUFFICIENT
-            # for diagonal trendline detection (needs ≥20 data points for pivot detection)
+            # for proper S/R ladder detection (needs many data points for swing highs/lows)
             candle_data = await self.get_1m_candle_history(token_address)
             candle_prices = []  # Initialize to empty list
+            
+            # 🆕 Jan 2, 2026: Use candle data for S/R calculation if available (more accurate!)
+            if candle_data and len(candle_data) >= 20:
+                candle_prices = [c.get('close', 0) for c in candle_data if c.get('close', 0) > 0]
+                if not current_price and candle_prices:
+                    current_price = candle_prices[-1]
+                # Use candle prices for S/R - much better for detecting swing levels!
+                sr_analysis = self.calculate_support_resistance(candle_prices, current_price)
+                logger.info(f"📊 S/R Analysis: Using {len(candle_prices)} 1m candles for accurate S/R detection")
+            else:
+                # Fallback to synthetic prices
+                sr_analysis = self.calculate_support_resistance(prices, current_price)
+            
+            # Now proceed with diagonal detection using same candle data
+            # (candle_data and candle_prices already set above)
             
             if candle_data and len(candle_data) >= 20:
                 # Use 1m candle close prices for diagonal detection
@@ -2219,6 +2384,9 @@ class ChartAnalyzer:
                 'distance_to_resistance_pct': sr_analysis.get('distance_to_resistance_pct', 0),
                 'all_support_levels': sr_analysis.get('all_support_levels', []),
                 'all_resistance_levels': sr_analysis.get('all_resistance_levels', []),
+                # 🆕 Jan 2, 2026: Support/Resistance ladders with full classification
+                'support_ladder': sr_analysis.get('support_ladder', []),
+                'resistance_ladder': sr_analysis.get('resistance_ladder', []),
                 'fib_levels': sr_analysis.get('fib_levels', {}),
                 'fib_extensions': sr_analysis.get('fib_extensions', {}),  # Forward-looking resistance
                 'support_score': sr_analysis.get('support_score', 0),  # Multi-factor score (0-10)

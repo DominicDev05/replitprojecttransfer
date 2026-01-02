@@ -850,6 +850,10 @@ class TokenMonitor:
                     token_data['all_support_levels'] = chart_result.get('all_support_levels', [])
                     token_data['all_resistance_levels'] = chart_result.get('all_resistance_levels', [])
                     token_data['fib_levels'] = chart_result.get('fib_levels', {})
+                    
+                    # 🆕 Jan 2, 2026: Pass support/resistance ladders with full classification data
+                    token_data['support_ladder'] = chart_result.get('support_ladder', [])
+                    token_data['resistance_ladder'] = chart_result.get('resistance_ladder', [])
                     token_data['support_resistance_available'] = chart_result.get('support_resistance_available', False)
                     
                     # 🔥 PHASE 2 FIX (Dec 20, 2025): Merge Enhanced S/R fields for resistance-based exit decisions
