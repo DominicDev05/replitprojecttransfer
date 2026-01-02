@@ -2125,6 +2125,9 @@ class TelegramSignalService:
         dedup_key = f"{token_address}:TP:{level}:{roi_percent:.1f}"
         current_time = time.time()
         
+        # 🔥 FIX Jan 2, 2026: Track if this is a duplicate Telegram send (but still need DB write)
+        is_duplicate_tp_send = False
+        
         async with token_lock:
             # 🚨 CRITICAL: Check duplicates INSIDE lock to prevent race conditions
             if dedup_key in self._memory_signals:
@@ -2133,11 +2136,15 @@ class TelegramSignalService:
                     time_since = current_time - last_send_time
                     logger.warning(f"🚫 [ATOMIC_DUPLICATE_BLOCKED] TP signal ({level}) for {token_name} at {roi_percent:.1f}% sent {time_since:.1f}s ago (cooldown: 30s)")
                     logger.info(f"📊 [DEDUP_STATS] Dedup key: {dedup_key}, Last send: {last_send_time}, Current: {current_time}")
-                    return True
+                    # 🔥 FIX Jan 2, 2026: DON'T return early! Mark as duplicate but continue to ensure DB write happens
+                    # Previously this returned True which caused token_performance table to be empty!
+                    is_duplicate_tp_send = True
+                    logger.warning(f"🔥 [DB_SAFETY] Duplicate TP Telegram blocked but continuing to ensure DB write for {token_name}")
             
             # ✅ PRE-MARK as sent BEFORE sending (prevents race condition)
-            self._memory_signals[dedup_key] = current_time
-            logger.debug(f"🔒 [PRE_MARK] TP signal pre-marked for {token_name} at {roi_percent:.1f}% level {level} (dedup_key: {dedup_key})")
+            if not is_duplicate_tp_send:
+                self._memory_signals[dedup_key] = current_time
+                logger.debug(f"🔒 [PRE_MARK] TP signal pre-marked for {token_name} at {roi_percent:.1f}% level {level} (dedup_key: {dedup_key})")
         
         # Lock released here - other tokens can proceed while this one sends
         
@@ -2207,20 +2214,27 @@ class TelegramSignalService:
 ✅ **Take {level} profits now!**"""
             
             # Send message using internal method (bypassing blocked reliable_telegram_sender)
-            success = await self._send_telegram_message(message)
+            # 🔥 FIX Jan 2, 2026: Skip Telegram send for duplicates but still write to DB
+            if is_duplicate_tp_send:
+                success = True  # Treat as success since Telegram was already sent
+                logger.info(f"📨 [DUPLICATE_SKIP] Skipping Telegram send for {token_name} TP (already sent)")
+            else:
+                success = await self._send_telegram_message(message)
             
             if success:
-                # Mark as sent for this level (persistent tracking)
-                metadata = {
-                    'token_name': token_name,
-                    'level': level,
-                    'roi_percent': roi_percent,
-                    'reason': reason,
-                    'monitoring_continues': monitoring_continues
-                }
-                self._mark_as_sent(token_data, "take_profit", level, metadata)
+                # Mark as sent for this level (persistent tracking) - only for non-duplicates
+                if not is_duplicate_tp_send:
+                    metadata = {
+                        'token_name': token_name,
+                        'level': level,
+                        'roi_percent': roi_percent,
+                        'reason': reason,
+                        'monitoring_continues': monitoring_continues
+                    }
+                    self._mark_as_sent(token_data, "take_profit", level, metadata)
                 
                 # 🔥 DATABASE PERSISTENCE: Record exit to PostgreSQL for AI learning
+                # 🔥 FIX Jan 2, 2026: This ALWAYS runs, even for duplicate Telegram sends!
                 logger.error(f"🔍 [TRACE] About to call _record_exit_to_database for {token_name}")
                 entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
                 hours_held = token_data.get('hours_held', None)
@@ -2249,8 +2263,9 @@ class TelegramSignalService:
                 except Exception as tp_update_error:
                     logger.warning(f"⚠️ [TP_COUNT] Could not update tp_count: {tp_update_error}")
                 
-                # Track in hourly metrics for accurate reporting
-                if self.metrics_db:
+                # Track in hourly metrics for accurate reporting - only for non-duplicates
+                # 🔥 FIX Jan 2, 2026: Skip metrics for duplicates to avoid inflation
+                if self.metrics_db and not is_duplicate_tp_send:
                     try:
                         self.metrics_db.increment_counter('tp_signals')
                         # Note: total_signals only counts BUY+LEARNING signals, not TP
@@ -2323,6 +2338,9 @@ class TelegramSignalService:
         dedup_key = f"{token_address}:{signal_type}:{roi_percent:.1f}"
         current_time = time.time()
         
+        # 🔥 FIX Jan 2, 2026: Track if this is a duplicate Telegram send (but still need DB write)
+        is_duplicate_telegram_send = False
+        
         async with token_lock:
             # 🚨 CRITICAL: Check duplicates INSIDE lock to prevent race conditions
             if dedup_key in self._memory_signals:
@@ -2331,11 +2349,15 @@ class TelegramSignalService:
                     time_since = current_time - last_send_time
                     logger.warning(f"🚫 [ATOMIC_DUPLICATE_BLOCKED] {signal_type} signal for {token_name} at {roi_percent:.1f}% sent {time_since:.1f}s ago (cooldown: 30s)")
                     logger.info(f"📊 [DEDUP_STATS] Dedup key: {dedup_key}, Last send: {last_send_time}, Current: {current_time}")
-                    return (True, None)  # 🎓 Return tuple: (success, exit_signal_id)
+                    # 🔥 FIX Jan 2, 2026: DON'T return early! Mark as duplicate but continue to ensure DB write happens
+                    # Previously this returned (True, None) which caused token_performance table to be empty!
+                    is_duplicate_telegram_send = True
+                    logger.warning(f"🔥 [DB_SAFETY] Duplicate Telegram blocked but continuing to ensure DB write for {token_name}")
             
             # ✅ PRE-MARK as sent BEFORE sending (prevents race condition)
-            self._memory_signals[dedup_key] = current_time
-            logger.debug(f"🔒 [PRE_MARK] {signal_type} signal pre-marked for {token_name} at {roi_percent:.1f}% (dedup_key: {dedup_key})")
+            if not is_duplicate_telegram_send:
+                self._memory_signals[dedup_key] = current_time
+                logger.debug(f"🔒 [PRE_MARK] {signal_type} signal pre-marked for {token_name} at {roi_percent:.1f}% (dedup_key: {dedup_key})")
         
         # Lock released here - other tokens can proceed while this one sends
         
@@ -2403,20 +2425,27 @@ class TelegramSignalService:
 🛑 **Monitoring stopped** - No further signals for this token."""
             
             # Send message using internal method (bypassing blocked reliable_telegram_sender)
-            success = await self._send_telegram_message(message)
+            # 🔥 FIX Jan 2, 2026: Skip Telegram send for duplicates but still write to DB
+            if is_duplicate_telegram_send:
+                success = True  # Treat as success since Telegram was already sent
+                logger.info(f"📨 [DUPLICATE_SKIP] Skipping Telegram send for {token_name} (already sent)")
+            else:
+                success = await self._send_telegram_message(message)
             
             if success:
-                # Mark as sent (persistent tracking)
+                # Mark as sent (persistent tracking) - only for non-duplicates
                 # 🔥 FIX: Use correct signal type for tracking
-                metadata = {
-                    'token_name': token_name,
-                    'roi_percent': roi_percent,
-                    'reason': reason,
-                    'monitoring_hours': monitoring_hours
-                }
-                self._mark_as_sent(token_data, signal_type.lower(), None, metadata)
+                if not is_duplicate_telegram_send:
+                    metadata = {
+                        'token_name': token_name,
+                        'roi_percent': roi_percent,
+                        'reason': reason,
+                        'monitoring_hours': monitoring_hours
+                    }
+                    self._mark_as_sent(token_data, signal_type.lower(), None, metadata)
                 
                 # 🔥 DATABASE PERSISTENCE: Record exit to PostgreSQL for AI learning
+                # 🔥 FIX Jan 2, 2026: This ALWAYS runs, even for duplicate Telegram sends!
                 # 🔥 FIX: Pass correct signal_type to database (TAKE_PROFIT vs SELL)
                 logger.error(f"🔍 [TRACE] About to call _record_exit_to_database for {token_name}")
                 entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
@@ -2437,9 +2466,9 @@ class TelegramSignalService:
                     # Telegram message was sent - don't fail the whole operation
                     # But log prominently for debugging
                 
-                # Track in hourly metrics for accurate reporting
-                # 🔥 FIX: Track sell_signals counter for both SELL and TAKE_PROFIT (exit metrics)
-                if self.metrics_db:
+                # Track in hourly metrics for accurate reporting - only for non-duplicates
+                # 🔥 FIX Jan 2, 2026: Skip metrics for duplicates to avoid inflation
+                if self.metrics_db and not is_duplicate_telegram_send:
                     try:
                         self.metrics_db.increment_counter('sell_signals')
                         # Note: total_signals only counts BUY+LEARNING signals, not exits
