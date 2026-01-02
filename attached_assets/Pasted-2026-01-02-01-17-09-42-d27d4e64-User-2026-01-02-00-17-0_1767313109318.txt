@@ -1,0 +1,56 @@
+2026-01-02 01:17:09.42
+d27d4e64
+User
+2026-01-02 00:17:09,425 - chart_analyzer - INFO - 🔍 Starting chart analysis for 5vYT3cvESzQTwQ9u8EfnZhLn48WNinWfxCpDGUYjn57T
+2026-01-02 01:17:09.42
+d27d4e64
+User
+2026-01-02 00:17:09,425 - token_monitoring_manager - INFO - 💰 ORDX: +16.2% ROI ($0.00009413) | MC: $94,135
+2026-01-02 01:17:09.91
+d27d4e64
+User
+2026-01-02 00:17:09,914 - chart_analyzer - INFO - Retrieved price history for 5vYT3cvESzQTwQ9u8EfnZhLn48WNinWfxCpDGUYjn57T: 4 data points
+2026-01-02 01:17:09.91
+d27d4e64
+User
+2026-01-02 00:17:09,915 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2026-01-02 01:17:09.91
+d27d4e64
+User
+2026-01-02 00:17:09,915 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000015, peak_distance=3.2%, h1_change=101.0%, velocity_h1=101.00%/hr, entry_signal=AVOID_OVEREXTENDED
+2026-01-02 01:17:09.91
+d27d4e64
+User
+2026-01-02 00:17:09,915 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2026-01-02 01:17:09.91
+d27d4e64
+User
+2026-01-02 00:17:09,916 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for 5vYT3cvE...
+2026-01-02 01:17:09.91
+d27d4e64
+User
+2026-01-02 00:17:09,916 - chart_analyzer - INFO - 📈 Resistance levels ahead: $0.00009722, $0.00011093, $0.00012836
+2026-01-02 01:17:09.91
+d27d4e64
+User
+2026-01-02 00:17:09,916 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for 5vYT3cvE... (59 candles)
+2026-01-02 01:17:09.91
+d27d4e64
+User
+2026-01-02 00:17:09,915 - chart_analyzer - INFO - 📊 S/R Analysis: Support=$0.00007797 (weak), Resistance=$0.00009722 (weak, historical)
+2026-01-02 01:17:09.91
+d27d4e64
+User
+2026-01-02 00:17:09,916 - chart_analyzer - INFO - 📐 Diagonal: Using 59 1m candles for trendline detection
+2026-01-02 01:17:09.91
+d27d4e64
+User
+2026-01-02 00:17:09,916 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 59 REAL 1m candles for 5vYT3cvE... (FREE)
+2026-01-02 01:17:09.91
+d27d4e64
+User
+2026-01-02 00:17:09,915 - chart_analyzer - INFO - Distance to support: 17.2% (far_from_support)
+2026-01-02 01:17:09.91
+d27d4e64
+User
+2026-01-02 00:17:09,916 - chart_analyzer - INFO - Distance to resistance: 3.3% (near_resistance)
