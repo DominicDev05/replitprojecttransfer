@@ -172,7 +172,33 @@ class TechnicalContextAggregator:
                 'ascending_support': token_data.get('ascending_support'),  # Dict with slope, distance, etc.
                 'diagonal_breakout': token_data.get('diagonal_breakout', False),  # True if broke above/below diagonal
                 'diagonal_breakout_type': token_data.get('diagonal_breakout_type'),  # 'bullish_diagonal_break' or 'bearish_diagonal_break'
-                'trendlines_available': token_data.get('trendlines_available', False)
+                'trendlines_available': token_data.get('trendlines_available', False),
+                
+                # 🔥 Jan 2, 2026 FIX: Confluence Exit Scorer Data - These were MISSING!
+                # Required for TP decisions based on RSI divergence, volume exhaustion, patterns
+                'symbol': token_data.get('symbol', tracking_state.symbol if hasattr(tracking_state, 'symbol') else 'UNK'),
+                'name': token_data.get('name', tracking_state.name if hasattr(tracking_state, 'name') else 'Unknown'),
+                
+                # RSI Divergence (bearish warning signal)
+                'rsi_divergence': token_data.get('rsi_divergence', {}),
+                'has_bearish_divergence': token_data.get('has_bearish_divergence', False),
+                'divergence_strength': token_data.get('divergence_strength', 'none'),
+                
+                # Volume Exhaustion (buyers running out signal)
+                'volume_exhaustion': token_data.get('volume_exhaustion', {}),
+                'volume_exhaustion_score': token_data.get('volume_exhaustion_score', 0),
+                'is_volume_exhausted': token_data.get('is_volume_exhausted', False),
+                
+                # Pattern Detection (continuation/reversal patterns)
+                'pattern_detection': token_data.get('pattern_detection', {}),
+                'diagonal_analysis': token_data.get('diagonal_analysis', {}),
+                'continuation_pattern_type': token_data.get('continuation_pattern_type', 'none'),
+                'continuation_pattern_forming': token_data.get('continuation_pattern_forming', False),
+                'continuation_pattern_bullish': token_data.get('continuation_pattern_bullish', False),
+                
+                # Technical indicators (RSI for overbought check)
+                'indicators': token_data.get('indicators', {}),
+                'rsi': token_data.get('rsi', 50),
             }
             
             return context
