@@ -224,6 +224,7 @@ class RugCheckAdapter:
             lp_locked_pct = 0.0
             has_market_data = False
             lp_unlocked_risk = False  # Flag if risks array warns about unlocked LP
+            max_lp_unlocked = 0  # Track max unlocked LP across all markets for deterministic check
             
             # FIRST: Check risks array for explicit "LP Unlocked" warnings
             # This is the most reliable indicator from RugCheck
@@ -256,6 +257,9 @@ class RugCheckAdapter:
                 lp_unlocked = lp.get('lpUnlocked', 0) or 0
                 total_lp = lp_locked + lp_unlocked
                 
+                # Track max unlocked LP for deterministic threshold check
+                max_lp_unlocked = max(max_lp_unlocked, lp_unlocked)
+                
                 if total_lp > 0:
                     has_market_data = True
                     # Calculate what percentage is actually locked
@@ -266,36 +270,51 @@ class RugCheckAdapter:
                     if lp_unlocked > 0 and lp_locked < lp_unlocked * 0.05:  # Less than 5% locked
                         lp_unlocked_risk = True
                 
-                # Check if LP supply is 0 (meaning burned)
-                lp_current_supply = lp.get('lpCurrentSupply', 0)
-                lp_max_supply = lp.get('lpMaxSupply', 0)
-                if lp_current_supply == 0 and lp_max_supply == 0 and lp_total_supply > 0:
-                    # All LP tokens burned
-                    lp_burned_pct = 100.0
+                # 🔥 Jan 3, 2026 FIX: REMOVED incorrect "burned" detection
+                # The old logic wrongly assumed lpCurrentSupply=0 && lpMaxSupply=0 means LP is burned
+                # But this is FALSE for PumpSwap tokens - they show 0 supply but have actual lpUnlocked values
+                # Example: KALshi had lpCurrentSupply=0 but lpUnlocked=2.3 TRILLION = NOT BURNED
+                # The lpBurnedPct field from RugCheck API is the ONLY reliable burned indicator
+                market_lp_burned_pct = lp.get('lpBurnedPct', 0) or 0
+                lp_burned_pct = max(lp_burned_pct, market_lp_burned_pct)
             
             # Determine LP lock status
-            # 🔥 Jan 3, 2026 FIX: Check burned/locked FIRST before checking unlocked risk
-            # If LP is 100% burned, it's SAFE even if the API shows "unlocked" LP tokens
-            # Burned LP cannot be rugged - the tokens are destroyed forever
+            # 🔥 Jan 3, 2026 FIX v2: PRIORITIZE risks array "LP Unlocked" danger warning
+            # This is RugCheck's most authoritative indicator - if they say LP is unlocked, BLOCK IT
+            # The lpLockedPct/lpBurnedPct can be misleading for newer AMM types
             total_secured = lp_burned_pct + lp_locked_pct
+            
+            logger.info(f"📊 RugCheck LP Analysis for {token_address[:8]}:")
+            logger.info(f"   lp_burned_pct: {lp_burned_pct:.4f}%, lp_locked_pct: {lp_locked_pct:.6f}%")
+            logger.info(f"   total_secured: {total_secured:.4f}%, lp_unlocked_risk: {lp_unlocked_risk}")
             
             if not has_market_data:
                 logger.warning(f"⚠️ RugCheck: No market data for {token_address[:8]} - returning UNKNOWN")
                 lp_status = LPLockStatus.UNKNOWN
+            elif lp_unlocked_risk:
+                # 🚨 CRITICAL: "Large Amount of LP Unlocked: danger" from risks array = ALWAYS BLOCK
+                # This is RugCheck's authoritative analysis - trust it over calculated percentages
+                # The risks array explicitly warns about rug pull risk
+                logger.error(f"🚫 RugCheck: LP UNLOCKED DANGER for {token_address[:8]} - BLOCKING")
+                logger.error(f"   ⚠️ Risks array contains 'LP Unlocked: danger' - authoritative rug risk indicator")
+                lp_status = LPLockStatus.UNLOCKED
+            elif total_secured < 5 and max_lp_unlocked > 0:
+                # 🚨 DETERMINISTIC THRESHOLD: If <5% secured AND unlocked LP exists, BLOCK IT
+                # This catches tokens where RugCheck risks array is missing but data clearly shows unlocked LP
+                # Example: lp_locked=101 vs lp_unlocked=2,358,879,152,210 = BLOCK regardless of risk array
+                logger.error(f"🚫 RugCheck: MINIMAL LP SECURED for {token_address[:8]} - BLOCKING")
+                logger.error(f"   ⚠️ Only {total_secured:.4f}% secured with active unlocked LP = HIGH RUG RISK")
+                lp_status = LPLockStatus.UNLOCKED
             elif total_secured >= 95:
-                # PRIORITY: If 95%+ LP is burned or locked, it's SAFE regardless of unlocked risk flag
-                # This fixes false blocks on tokens with "LP burned 100%" that were marked UNLOCKED
+                # High secured percentage AND no unlocked risk = SAFE
                 lp_status = LPLockStatus.LOCKED
                 logger.info(f"✅ RugCheck LP SECURED: {token_address[:8]} - {lp_burned_pct:.1f}% burned, {lp_locked_pct:.1f}% locked")
-            elif lp_unlocked_risk:
-                # Risks array explicitly warns about unlocked LP - this is authoritative
-                # But only if we don't have high burned/locked percentage
-                logger.warning(f"🚫 RugCheck: LP UNLOCKED risk detected for {token_address[:8]}")
-                lp_status = LPLockStatus.UNLOCKED
             elif total_secured <= 20:
                 lp_status = LPLockStatus.UNLOCKED
+                logger.warning(f"🚫 RugCheck: Low LP secured ({total_secured:.1f}%) for {token_address[:8]}")
             else:
                 lp_status = LPLockStatus.UNKNOWN
+                logger.warning(f"⚠️ RugCheck: Uncertain LP status ({total_secured:.1f}% secured) for {token_address[:8]}")
             
             # Extract authority info
             token_meta = data.get('tokenMeta', {}) or data.get('token', {}) or {}
