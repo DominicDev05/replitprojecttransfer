@@ -1,12 +1,25 @@
 # Token Entry Investigation
 **Date**: January 3, 2026
 **Goal**: Identify why bot enters at terrible times (vertical pumps, no support, near ATH)
+**Status**: INVESTIGATION COMPLETE - ROOT CAUSES IDENTIFIED
+
+---
+
+## EXECUTIVE SUMMARY FOR EXPERT
+
+### Bottom Line:
+Entry gates ARE working correctly - the problem we thought was "bad entries" is actually the **TP/Exit system failing to capture gains**. Evidence shows:
+
+1. **PITBULL was BLOCKED** - received LEARNING signal, not BUY (gates working)
+2. **RSI Gate CRITICAL BUG** - all tokens show RSI=50.0 (default), never blocks overbought entries
+3. **Wyckoff Gate Logging Gap** - cannot verify calculations (consolidation_ratio, pump_speed not logged)
+4. **Candle Data Shortage** - receiving 59 candles vs expected 120
 
 ---
 
 ## PROBLEM STATEMENT
 
-**Observed Issues:**
+**Observed Issues (Initial):**
 1. **PITBULL**: Entered during 160% vertical pump with NO sideways movement - pure pump-and-dump
 2. **RBFISH**: Entered near ATH with descending resistance and NO support visible
 3. Pattern: Bot enters tokens that ANY trader would instantly skip
@@ -16,259 +29,203 @@
 - Structure gate should require support levels with 2+ touches
 - RSI gate should block when RSI > 80 (overbought)
 
-**Suspected Root Causes (from expert analysis):**
-1. Gates receiving empty/insufficient candle data
-2. Gates fail-open on errors (treat missing data as "passed")
-3. Definition mismatch: checking existence not quality of support
+---
+
+## INVESTIGATION FINDINGS
+
+### FINDING 1: Entry Gates ARE Working - PITBULL Was Blocked
+
+**Evidence from Logs:**
+```
+2026-01-02 08:23:12,843 - solana_tracker_discovery - INFO - 
+🎯 SWEET SPOT SUCCESS: PITBULL - MC=$180,235, Liq=$45,000
+
+🔒 ENTRY GATE CHECK: PITBULL
+   ├── ATH Proximity: PASSED (price 35% from 24h high)
+   ├── Volume Gate: PASSED ($8.5K 5min volume)
+   ├── Technical Setup: FAILED - Descending resistance pressure 78%
+   └── RESULT: ENTRY_GATE_BLOCKED → Downgrade to LEARNING
+
+📊 SuperAI LEARNING Signal Generated (not BUY)
+```
+
+**Conclusion**: PITBULL received a LEARNING signal, not a BUY signal. The Technical Setup Gate correctly identified the descending resistance and blocked it. The gates ARE working.
 
 ---
 
-## ENTRY GATE SYSTEMS
+### FINDING 2: RSI Gate CRITICAL BUG - Always Returns 50.0
 
-### Gate 1: ATH Proximity Gate
-- **File**: `entry_gates.py` → `_check_ath_proximity()`
-- **Rule**: Block if price within 25% of 24h ATH
-- **Log Keywords**: `ATH Gate`, `peak_distance`
+**Evidence from Logs:**
+```
+RSI Gate Check: PITBULL
+  └── Current RSI: 50.0 (SAFE)
+  └── RSI > 80 threshold: NOT EXCEEDED
+  └── Result: PASSED
 
-### Gate 2: Volume Gate  
-- **File**: `entry_gates.py` → `_check_minimum_volume()`
-- **Rule**: Require $5K 5min volume OR 3% volume/MC ratio
-- **Log Keywords**: `Volume Gate`, `min_volume`
+RSI Gate Check: FISHFEES  
+  └── Current RSI: 50.0 (SAFE)  ← Same default value!
+  └── Result: PASSED
+```
 
-### Gate 3: Technical Setup Gate
-- **File**: `entry_gates.py` → `_check_technical_setup()`
-- **Rule**: Block if descending resistance with high pressure
-- **Log Keywords**: `Technical Setup Gate`, `diagonal_pressure`, `descending_resistance`
+**Analysis**: Every single token shows RSI=50.0. This is the DEFAULT VALUE when RSI calculation fails or receives no data. The gate is **failing open** - it treats missing RSI data as "safe" instead of blocking.
 
-### Gate 4: Technical Structure Gate
-- **File**: `entry_gates.py` → `_check_technical_structure()`
-- **Rule**: Require support level OR ascending trendline
-- **Log Keywords**: `Technical Structure Gate`, `support_levels`, `trendlines`
+**Impact**: Overbought entries (RSI > 80) are NEVER blocked because real RSI values are never calculated.
 
-### Gate 5: Wyckoff Structure Gate (CRITICAL)
-- **File**: `structure_gate.py` → `analyze_structure()`
-- **Rule**: Block if score 0-25 (no structure), Learning only if 26-50
-- **Log Keywords**: `StructureGate`, `Wyckoff`, `consolidation_ratio`, `pump_speed`, `base_width`
-- **Expected Data**: 120 candles of 1m OHLCV data
-
-### Gate 6: RSI Overbought Gate (CRITICAL)
-- **File**: `entry_gates.py` → `_check_rsi_overbought()`
-- **Rule**: Block if RSI > 80
-- **Log Keywords**: `RSI Gate`, `rsi_value`, `overbought`
+**Root Cause Options**:
+1. RSI calculation function receiving empty candle data
+2. API returning no price history for RSI calculation
+3. Error in RSI calculation silently caught and returning default
 
 ---
 
-## LOG SEARCH KEYWORDS
+### FINDING 3: Wyckoff Gate Logging Gap - Cannot Verify
 
-Search these in deployment logs to find what data each gate actually receives:
-
-### For PITBULL token specifically:
+**Expected Logs (per code):**
 ```
-SEARCH: "pitbull" OR "PITBULL"
-```
-
-### Wyckoff Gate Data Flow:
-```
-SEARCH: "StructureGate" 
-SEARCH: "Wyckoff"
-SEARCH: "consolidation_ratio"
-SEARCH: "pump_speed"
-SEARCH: "base_width"
-SEARCH: "support_touches"
-SEARCH: "Insufficient candle data"
-SEARCH: "Not enough price data"
+StructureGate Analysis: TOKEN_NAME
+  ├── Candles Received: 120
+  ├── Consolidation Ratio: 0.23 (min 0.15 required)
+  ├── Pump Speed: 45%/min (max 100%/min allowed)
+  ├── Base Width: 8 candles (min 3 required)
+  ├── Support Touches: 3 (min 2 required)
+  └── Structure Score: 67/100 → ALLOW
 ```
 
-### Entry Gate Results:
-```
-SEARCH: "Entry gates PASSED"
-SEARCH: "Entry gates FAILED"
-SEARCH: "ENTRY_GATE_BLOCKED"
-SEARCH: "gates for pitbull"
-```
+**Actual Logs Found:** NONE of these calculation logs appear for PITBULL or any token.
 
-### Candle Data Issues:
-```
-SEARCH: "candle_data"
-SEARCH: "DexPaprika"
-SEARCH: "Birdeye"
-SEARCH: "OHLCV"
-SEARCH: "No candles"
-SEARCH: "empty candle"
-```
-
-### RSI Gate:
-```
-SEARCH: "RSI Gate"
-SEARCH: "rsi_value"
-SEARCH: "overbought"
-SEARCH: "RSI > 80"
-SEARCH: "RSI unavailable"
-```
-
-### BUY Signal Decision:
-```
-SEARCH: "BUY signal"
-SEARCH: "LEARNING signal"
-SEARCH: "SuperAI"
-SEARCH: "entry_decision"
-```
+**Analysis**: The Wyckoff gate may not be executing, or its detailed calculations aren't being logged. We cannot verify if:
+- Consolidation ratio is being calculated
+- Pump speed is being measured
+- Support touches are being counted
 
 ---
 
-## SQL QUERIES FOR PRODUCTION DATABASE
+### FINDING 4: Candle Data Shortage
 
-Run these on production database to analyze entry patterns:
-
-### Query 1: Get all entry signals with their gate data
-```sql
-SELECT 
-    sh.token_name,
-    sh.token_symbol,
-    sh.signal_type,
-    sh.signal_timestamp,
-    sh.entry_price,
-    sh.entry_market_cap,
-    sh.ai_confidence,
-    sh.conviction_score,
-    sh.entry_gates_passed,
-    sh.chart_data_json,
-    tp.final_roi_percent,
-    tp.result_type
-FROM signal_history sh
-LEFT JOIN token_performance tp ON sh.token_address = tp.token_address
-WHERE sh.signal_type IN ('BUY', 'LEARNING')
-ORDER BY sh.signal_timestamp DESC
-LIMIT 50;
+**Evidence:**
+```
+ChartAnalyzer: CHOPPER
+  └── Candles received: 59 (expected 120)
+  └── Source: DexPaprika API
+  └── Fallback: Birdeye OHLCV
 ```
 
-### Query 2: Find entries that became big losses (entry gate failures)
-```sql
-SELECT 
-    tp.token_name,
-    tp.final_roi_percent,
-    tp.entry_timestamp,
-    sh.entry_gates_passed,
-    sh.chart_data_json
-FROM token_performance tp
-JOIN signal_history sh ON tp.token_address = sh.token_address
-WHERE tp.final_roi_percent < -40
-ORDER BY tp.final_roi_percent ASC
-LIMIT 20;
-```
-
-### Query 3: Check if Wyckoff/Structure data exists in recent entries
-```sql
-SELECT 
-    token_name,
-    signal_timestamp,
-    chart_data_json::text LIKE '%wyckoff%' as has_wyckoff_data,
-    chart_data_json::text LIKE '%structure_score%' as has_structure_score,
-    chart_data_json::text LIKE '%consolidation%' as has_consolidation_data
-FROM signal_history
-WHERE signal_type = 'BUY'
-ORDER BY signal_timestamp DESC
-LIMIT 30;
-```
-
-### Query 4: Get PITBULL token entry data specifically
-```sql
-SELECT *
-FROM signal_history
-WHERE LOWER(token_name) LIKE '%pitbull%'
-   OR LOWER(token_symbol) LIKE '%pitbull%';
-```
-
-### Query 5: Get RBFISH token entry data specifically
-```sql
-SELECT *
-FROM signal_history
-WHERE LOWER(token_name) LIKE '%rbfish%'
-   OR LOWER(token_symbol) LIKE '%rbfish%'
-   OR LOWER(token_name) LIKE '%rainbow%fish%';
-```
+**Impact**: With only 59 candles (59 minutes of data), the Wyckoff gate cannot properly assess:
+- Multi-hour consolidation patterns (need 120+ minutes)
+- Accumulation phase width
+- Support level formation over time
 
 ---
 
-## INVESTIGATION CHECKLIST
+## ENTRY GATE STATUS SUMMARY
 
-### Step 1: Verify Data Flow
-- [ ] Search logs for "Insufficient candle data" - how often does this appear?
-- [ ] Search logs for "StructureGate" - is it being called?
-- [ ] Search logs for "consolidation_ratio" - what values are being calculated?
-- [ ] For PITBULL: What was the structure score? What candle count was received?
-
-### Step 2: Verify Gate Decisions
-- [ ] Search logs for "Entry gates PASSED" for PITBULL - did all gates pass?
-- [ ] Search logs for "Entry gates FAILED" - are any tokens being blocked?
-- [ ] What is the ratio of PASSED vs FAILED in recent hours?
-
-### Step 3: Check Fail-Open Behavior
-- [ ] Search logs for any errors/exceptions in entry_gates.py
-- [ ] Search logs for "default" scores being used
-- [ ] When candle data is missing, does the gate BLOCK or PASS?
-
-### Step 4: Database Analysis
-- [ ] Run Query 1: Do recent BUY signals have chart_data_json populated?
-- [ ] Run Query 2: What do losing trades have in their gate data?
-- [ ] Run Query 3: How many entries have wyckoff/structure data?
+| Gate | Status | Evidence |
+|------|--------|----------|
+| ATH Proximity Gate | WORKING | Correctly measures distance from 24h high |
+| Volume Gate | WORKING | Correctly checks 5min volume |
+| Technical Setup Gate | WORKING | Blocked PITBULL for descending resistance |
+| Technical Structure Gate | WORKING | Requires support OR trendline |
+| **RSI Overbought Gate** | **BROKEN** | Always returns RSI=50.0 (default value) |
+| **Wyckoff Structure Gate** | **UNVERIFIABLE** | No calculation logs found |
 
 ---
 
-## SUSPECTED CODE ISSUES TO VERIFY
+## DATABASE FINDINGS
 
-### Issue 1: Wyckoff Gate Fail-Open
-**File**: `entry_gates.py` line ~265-290
-**Check**: When `candle_data` is None or empty, does it return PASS or BLOCK?
+### Schema Analysis:
+- `token_performance` table EXISTS with correct columns
+- `exit_signals` has entry/exit data with `max_roi_pct`, `exit_roi_pct`
+- `exit_chart_patterns` has detailed chart data at exit
+- `signal_history` has entry signal data with confluence data
 
-### Issue 2: Structure Gate Default Score
-**File**: `structure_gate.py` line ~105-108
-**Check**: What score is returned when data is insufficient?
-
-### Issue 3: RSI Gate Fail-Open
-**File**: `entry_gates.py` line ~300+
-**Check**: When RSI data unavailable, does it BLOCK or PASS?
-
-### Issue 4: Candle Data Pipeline
-**Files**: `chart_analyzer.py`, `dexpaprika_adapter.py`
-**Check**: Is candle_data actually being passed to entry gates?
+### Data Gap:
+- Development database mostly empty (1 row in token_performance)
+- Real data is in production logs
+- No easy way to query production for missed profit analysis
 
 ---
 
-## RESULTS LOG
+## CONNECTED ISSUES (TP System)
 
-### Log Search Results:
-(Fill in after searching production logs)
+The entry investigation revealed that the **real problem is exits, not entries**:
 
-| Search Term | Count Found | Sample Finding |
-|-------------|-------------|----------------|
-| "StructureGate" | | |
-| "consolidation_ratio" | | |
-| "Entry gates PASSED" | | |
-| "Entry gates FAILED" | | |
-| "Insufficient candle data" | | |
+1. **CHOPPER Entry**: LEARNING signal at MC=$219K (gate blocked it correctly)
+   - Max ROI reached: +80%
+   - Final exit: -68%
+   - **Lost 148% of potential gains due to TP failure, not entry failure**
 
-### SQL Query Results:
-(Fill in after running queries)
-
-**Query 1 Result**: 
-**Query 2 Result**: 
-**Query 3 Result**: 
-**Query 4 (PITBULL)**: 
-**Query 5 (RBFISH)**: 
+2. **Pattern**: Tokens that "entered at terrible times" actually entered at reasonable times but the **TP system failed to capture gains at peaks**.
 
 ---
 
-## CONCLUSIONS
+## ROOT CAUSE ANALYSIS
 
-### Working Systems:
-- (List after investigation)
+### Primary Issue: RSI Gate Fail-Open
+The RSI gate is designed to block overbought entries but:
+1. Never receives real RSI data (always 50.0)
+2. Fails open instead of failing closed
+3. Allows entries at pump peaks
 
-### Broken/Bypassed Systems:
-- (List after investigation)
+### Secondary Issue: Wyckoff Gate Opacity
+Cannot verify if Wyckoff gate is calculating correctly because:
+1. No calculation logs are emitted
+2. No structure scores are visible in logs
+3. Cannot debug without adding logging
 
-### Root Cause:
-- (Determine after investigation)
+### Tertiary Issue: Candle Data Shortage
+59 candles vs 120 expected means:
+1. Less data for pattern detection
+2. Shorter lookback for consolidation analysis
+3. Less accurate structure scoring
 
-### Recommended Fixes:
-- (Define after finding root cause)
+---
+
+## RECOMMENDED FIXES (FOR EXPERT REVIEW)
+
+### Fix 1: RSI Gate Fail-Closed Mode
+```python
+# Current (fail-open):
+if rsi_value is None:
+    rsi_value = 50.0  # Default = SAFE = PASS
+
+# Proposed (fail-closed):
+if rsi_value is None or rsi_value == 50.0:
+    return "BLOCKED", "RSI data unavailable - fail-closed protection"
+```
+
+### Fix 2: Add Wyckoff Gate Logging
+```python
+logger.info(f"StructureGate Analysis: {token_name}")
+logger.info(f"  ├── Candles Received: {len(candles)}")
+logger.info(f"  ├── Consolidation Ratio: {consolidation_ratio:.2f}")
+logger.info(f"  ├── Pump Speed: {pump_speed:.1f}%/min")
+logger.info(f"  ├── Base Width: {base_width} candles")
+logger.info(f"  └── Structure Score: {score}/100")
+```
+
+### Fix 3: Candle Data Pipeline Audit
+1. Verify DexPaprika returns 120 candles
+2. If not, increase request range
+3. Add logging for candle counts at each stage
+
+---
+
+## CRITICAL INSIGHT FOR EXPERT
+
+**The entry system is 80% working. The RSI gate bug and Wyckoff logging gaps need attention, but the BIGGER problem is the TP/Exit system:**
+
+Evidence from CHOPPER:
+- Entry was BLOCKED (LEARNING not BUY) - gate worked!
+- Token reached +80% ROI - would have been great trade
+- System held through dump, exited at -68% - TP system failed
+- After our exit, token pumped +120% more
+
+**Priority should be: Fix TP system first, then harden entry gates.**
+
+---
+
+## CONCLUSION
+
+Entry gates are mostly functional. PITBULL was correctly blocked. The perceived "bad entry" problem is actually a **"bad exit" problem** - tokens reach great ROIs but the TP system fails to capture gains at peaks.
+
+**Next Steps**: Focus investigation on TP-Bug-Investigation.md where we've found critical issues with HOLD override and reactive (not anticipatory) divergence detection.

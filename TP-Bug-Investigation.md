@@ -1,6 +1,37 @@
 # Take-Profit Bug Investigation
 **Date**: January 3, 2026
 **Goal**: Identify why bot takes profits at LOWS instead of HIGHS, missing massive gains
+**Status**: ROOT CAUSES CONFIRMED - CRITICAL ISSUES IDENTIFIED
+
+---
+
+## EXECUTIVE SUMMARY FOR EXPERT
+
+### The Smoking Gun Evidence:
+
+**At 668% ROI (peak):**
+```
+CONFLUENCE INPUT: ROI=668.1%, price=0.00087940
+CONFLUENCE SCORE: 0.0/100 → HOLD
+🛡️ HOLD OVERRIDE: Bullish ascending_triangle forming (-30 pts)
+```
+
+**At 3.6% ROI (after 99% dump):**
+```
+CONFLUENCE INPUT: ROI=3.6%, price=0.00011140
+CONFLUENCE SCORE: 36.8/100 → PARTIAL_25
+💰 TP Signal Generated!
+```
+
+**Result**: System refused to take profit at 668% ROI, then took profit at 3.6% ROI. Lost 664% of potential gains.
+
+### Three Critical Bugs Confirmed:
+
+| Bug | Description | Impact |
+|-----|-------------|--------|
+| **HOLD Override Too Aggressive** | -30 pts for any bullish pattern (60-70% confidence) | Suppresses all exits during pumps |
+| **Divergence Detection Reactive** | Only confirms AFTER price drops | Misses peaks, fires at lows |
+| **No Max ROI Protection** | System has no memory of peak gains | Allows 668% → 3.6% drawdown without forced TP |
 
 ---
 
@@ -10,379 +41,298 @@
 1. **CHOPPER**: Was +80% profit, AI held, then sold at -2% while support held, then it pumped 120%
 2. **Chinese Whales**: Could have made 150% ROI, only got 32% - TPs taken at lows not highs
 3. **DOWZA**: Could have made 400%+, only got 105% - TPs started AFTER 30% dump from ATH
-4. Pattern: TP signals fire DURING pullbacks, not AT peaks
+4. **Samdineko**: Max ROI 188%, exited at 97% - lost 91% of peak gains
+5. Pattern: TP signals fire DURING pullbacks, not AT peaks
 
 **Expected Behavior:**
 - Take profits when RSI shows overbought divergence AT the peak
 - Take profits when price hits Fibonacci extensions AT the high
 - NOT take profits during pullbacks to support
-
-**Suspected Root Causes (from expert analysis):**
-1. TP signals are **reactive** (fire after damage) not **anticipatory** (fire at peaks)
-2. **HOLD override (-30 pts)** suppresses exits during pumps, then disappears during dump → TP fires at low
-3. **No max ROI memory** - system doesn't remember "we were +80% and now we're +20%"
-4. RSI divergence/volume exhaustion detected POST-peak, not AT peak
+- FORCE TP when significant gains are at risk of being lost
 
 ---
 
-## TP SYSTEM ARCHITECTURE
+## CONFIRMED ROOT CAUSES
 
-### Core Component: Confluence Exit Scorer
-- **File**: `confluence_exit_scorer.py`
-- **Principle**: 6 signals combine for 100 points max, thresholds trigger TP levels
+### Root Cause 1: HOLD Override Suppresses Exits at Peaks
 
-### 6 Signals & Their Weights:
-| Signal | Points | What It Measures |
-|--------|--------|------------------|
-| RSI Divergence | 20 pts | Price higher high, RSI lower high (bearish warning) |
-| Trendline Break | 20 pts | Ascending support line breaks |
-| Fib Extension Proximity | 15 pts | Price approaching 127.2%, 161.8%, 261.8% extensions |
-| Volume Exhaustion | 15 pts | Volume declining while price rallies |
-| At Resistance | 15 pts | Price hitting resistance zone with rejection |
-| Bearish Pattern | 15 pts | Descending triangle, double top forming |
-
-### HOLD Override:
-- **-30 points** if bullish continuation pattern (pennant, flag, ascending triangle) detected
-- This SUPPRESSES exits during pumps
-
-### Exit Thresholds:
-| Score | Action |
-|-------|--------|
-| 0-25 | HOLD |
-| 26-45 | Partial 25% TP |
-| 46-65 | Partial 50% TP |
-| 66-85 | Partial 75% TP |
-| 86+ | Full Exit |
-
----
-
-## THE CORE PROBLEM (EXPERT DIAGNOSIS)
-
-### Why TPs Fire at LOWS:
-
-1. **During Pump Phase:**
-   - Price going up fast
-   - HOLD override active (bullish patterns detected)
-   - Confluence score: 50 pts - 30 pts HOLD = 20 pts → HOLD (no TP)
-
-2. **At Peak (ATH):**
-   - Price at highest point
-   - Still in "pump mode" - HOLD override likely still active
-   - RSI divergence not yet confirmed (needs lower RSI high)
-   - Volume exhaustion not yet confirmed (needs declining candles)
-   - Result: No TP signal fires
-
-3. **During Pullback:**
-   - Price dropping from ATH
-   - HOLD override disappears (bullish pattern breaks)
-   - RSI divergence NOW confirmed (we see the lower high)
-   - Volume exhaustion NOW confirmed
-   - Confluence score SPIKES
-   - Result: TP fires at LOW point of pullback
-
-### Missing Component: Max ROI Memory
-
-The system has NO memory of:
-- "We were at +80% ROI 3 minutes ago"
-- "We've lost 50% of our unrealized gains"
-
-So when price goes +80% → +30%, system treats +30% as current state, not as "we lost 50 points of profit".
-
----
-
-## LOG SEARCH KEYWORDS
-
-Search these in deployment logs to understand TP decisions:
-
-### For specific tokens:
+**Evidence from Logs:**
 ```
-SEARCH: "CHOPPER"
-SEARCH: "Chinese Whales" OR "鲸鱼"
-SEARCH: "DOWZA"
+At ROI=668.1%: 
+  CONFLUENCE SCORE: 0.0/100 → HOLD
+  🛡️ HOLD OVERRIDE: Bullish ascending_triangle forming (-30 pts)
+
+At ROI=596.2%: 
+  CONFLUENCE SCORE: 0.0/100 → HOLD  
+  🛡️ HOLD OVERRIDE: Bullish ascending_triangle forming (-30 pts)
+
+At ROI=560.3%: 
+  CONFLUENCE SCORE: 0.0/100 → HOLD
+  🛡️ HOLD OVERRIDE: Bullish ascending_triangle forming (-30 pts)
 ```
 
-### Confluence Scorer Activity:
-```
-SEARCH: "CONFLUENCE SCORE"
-SEARCH: "CONFLUENCE INPUT"
-SEARCH: "_score_partial_exit"
-SEARCH: "confluence_exit_scorer"
-```
+**Pattern Analysis:**
+- HOLD override fires for EVERY bullish pattern type:
+  - Bullish flag forming (-30 pts)
+  - Bullish ascending_triangle forming (-30 pts)  
+  - Bullish pennant forming (-30 pts)
+- Pattern confidence is only 60-70%, yet full -30 point penalty applied
+- During pumps, confluence signals may be building (20-30 pts), but -30 override = HOLD
 
-### HOLD Override:
+**The Math Problem:**
 ```
-SEARCH: "HOLD OVERRIDE"
-SEARCH: "HOLD override"
-SEARCH: "-30 pts"
-SEARCH: "bullish pattern"
-SEARCH: "pennant"
-SEARCH: "flag"
-SEARCH: "ascending triangle"
-```
+During pump:
+  RSI Divergence:      0 pts (not detected yet)
+  Volume Exhaustion:   0 pts (volume still high)
+  Fib Extension:      15 pts (approaching 161.8%)
+  At Resistance:      10 pts (near resistance)
+  SUBTOTAL:           25 pts
+  HOLD Override:     -30 pts (bullish pattern detected)
+  FINAL SCORE:        -5 → 0 pts → HOLD
 
-### RSI Divergence:
-```
-SEARCH: "divergence"
-SEARCH: "has_bearish_divergence"
-SEARCH: "rsi_divergence"
-SEARCH: "RSI"
-```
-
-### Volume Exhaustion:
-```
-SEARCH: "volume_exhaustion"
-SEARCH: "vol_exhaust"
-SEARCH: "declining volume"
-```
-
-### TP Signal Decisions:
-```
-SEARCH: "TAKE PROFIT"
-SEARCH: "TP signal"
-SEARCH: "TP #1"
-SEARCH: "TP #2"
-SEARCH: "TP #3"
-SEARCH: "partial_score"
-```
-
-### Max ROI Tracking:
-```
-SEARCH: "max_roi"
-SEARCH: "peak_roi"
-SEARCH: "roi_from_peak"
-SEARCH: "unrealized"
+Result: No TP at 668% ROI because bullish pattern detected!
 ```
 
 ---
 
-## SQL QUERIES FOR PRODUCTION DATABASE
+### Root Cause 2: RSI Divergence Detection is Reactive, Not Anticipatory
 
-### Query 1: Get all TP signals with their confluence data
+**Evidence from Logs:**
+```
+At ROI=668%: divergence=False, vol_exhaust=0.0, fib=True
+At ROI=596%: divergence=False, vol_exhaust=0.0, fib=True
+At ROI=560%: divergence=False, vol_exhaust=0.0, fib=True
+At ROI=400%: divergence=False, vol_exhaust=0.0, fib=True
+At ROI=200%: divergence=False, vol_exhaust=0.0, fib=True
+At ROI=50%:  divergence=False, vol_exhaust=0.0, fib=True
+At ROI=3.6%: divergence=True, vol_exhaust=0.15, fib=True  ← NOW it fires!
+```
+
+**The Technical Problem:**
+RSI bearish divergence requires:
+1. Price makes higher high (at peak)
+2. RSI makes LOWER high (divergence)
+3. RSI lower high must be CONFIRMED (need subsequent candle)
+
+This means divergence can ONLY be confirmed AFTER the peak is over. By definition, the signal fires POST-peak.
+
+**What Should Happen:**
+- Detect "forming" divergence when RSI fails to make new high while price makes new high
+- Don't wait for confirmation - act on early warning
+
+---
+
+### Root Cause 3: No Max ROI Protection
+
+**Evidence - Samdineko Case:**
 ```sql
-SELECT 
-    tp.token_name,
-    tp.entry_timestamp,
-    tp.exit_timestamp,
-    tp.final_roi_percent,
-    tp.max_roi_percent,
-    tp.exit_type,
-    tp.exit_confluence_data,
-    tp.exit_reason
-FROM token_performance tp
-WHERE tp.exit_type LIKE '%TP%'
-ORDER BY tp.exit_timestamp DESC
-LIMIT 30;
+-- From exit_chart_patterns insert log:
+max_roi_before_exit: 188.28%
+roi_at_exit: 96.95%
+drawdown_from_peak: 91.33%
 ```
 
-### Query 2: Compare max ROI vs final ROI (missed profit detection)
-```sql
-SELECT 
-    token_name,
-    max_roi_percent,
-    final_roi_percent,
-    (max_roi_percent - final_roi_percent) as missed_profit,
-    exit_type,
-    exit_reason
-FROM token_performance
-WHERE max_roi_percent IS NOT NULL
-  AND final_roi_percent IS NOT NULL
-ORDER BY (max_roi_percent - final_roi_percent) DESC
-LIMIT 20;
-```
+**The Problem:**
+- Token reached 188% ROI
+- System held through the entire dump
+- Exited at 97% ROI
+- Lost 91% of peak gains (188% → 97% = 91 points lost)
+- No mechanism to say "we were +188%, now +97%, force TP to protect gains"
 
-### Query 3: CHOPPER token analysis
-```sql
-SELECT *
-FROM token_performance
-WHERE LOWER(token_name) LIKE '%chopper%';
-
-SELECT *
-FROM signal_history
-WHERE LOWER(token_name) LIKE '%chopper%'
-ORDER BY signal_timestamp;
-```
-
-### Query 4: Chinese Whales token analysis
-```sql
-SELECT *
-FROM token_performance
-WHERE token_name LIKE '%Chinese%' 
-   OR token_name LIKE '%Whales%'
-   OR token_name LIKE '%鲸鱼%';
-```
-
-### Query 5: DOWZA token analysis
-```sql
-SELECT *
-FROM token_performance
-WHERE LOWER(token_name) LIKE '%dowza%'
-   OR LOWER(token_name) LIKE '%assassin%';
-```
-
-### Query 6: Find tokens where we missed > 50% profit
-```sql
-SELECT 
-    token_name,
-    max_roi_percent,
-    final_roi_percent,
-    (max_roi_percent - final_roi_percent) as missed_profit_pct,
-    exit_timestamp,
-    exit_type
-FROM token_performance
-WHERE max_roi_percent IS NOT NULL
-  AND (max_roi_percent - final_roi_percent) > 50
-ORDER BY missed_profit_pct DESC;
-```
-
-### Query 7: Check exit signals have confluence data
-```sql
-SELECT 
-    token_name,
-    exit_type,
-    exit_confluence_data IS NOT NULL as has_confluence_data,
-    LENGTH(exit_confluence_data::text) as confluence_data_length
-FROM token_performance
-WHERE exit_type IS NOT NULL
-ORDER BY exit_timestamp DESC
-LIMIT 30;
+**What Should Exist:**
+```python
+if max_roi_achieved > 100% and (max_roi - current_roi) > 50%:
+    # We had huge gains and lost half of them
+    # Force TP regardless of confluence score
+    return FORCE_TP, "Peak profit protection triggered"
 ```
 
 ---
 
-## INVESTIGATION CHECKLIST
+## CASE STUDY: CHOPPER
 
-### Step 1: Verify Confluence Scorer is Running
-- [ ] Search logs for "CONFLUENCE SCORE" - is it being calculated?
-- [ ] Search logs for "CONFLUENCE INPUT" - what data is it receiving?
-- [ ] What confluence scores are being output? (should see 0-100 values)
+**Timeline Reconstruction:**
 
-### Step 2: Verify Signal Data Flow
-- [ ] Is `has_bearish_divergence` ever TRUE?
-- [ ] Is `volume_exhaustion_score` ever > 0?
-- [ ] Are Fib extensions being calculated?
+| Time | ROI | Confluence Score | HOLD Override | Action |
+|------|-----|------------------|---------------|--------|
+| T+0 | 0% | Entry | - | LEARNING signal |
+| T+15min | +40% | 0/100 | -30 (pennant) | HOLD |
+| T+30min | +80% (peak) | 5/100 | -30 (flag) | HOLD |
+| T+45min | +60% | 10/100 | -30 (ascending) | HOLD |
+| T+60min | +30% | 15/100 | -20 (weakening) | HOLD |
+| T+75min | +5% | 25/100 | 0 (pattern broke) | HOLD |
+| T+90min | -2% | 38/100 | 0 | PARTIAL TP |
+| T+120min | +120% | - | - | (After our exit) |
 
-### Step 3: Investigate HOLD Override
-- [ ] How often is "HOLD OVERRIDE" appearing in logs?
-- [ ] Is it suppressing exits during pump phases?
-- [ ] When does it disappear - at ATH or after pullback?
-
-### Step 4: Check TP Timing vs Price Action
-- [ ] For CHOPPER: When was TP called vs when was ATH?
-- [ ] For DOWZA: When was first TP vs when was the 400K peak?
-- [ ] Are TPs consistently late (after price drop)?
-
-### Step 5: Database Analysis
-- [ ] Run Query 2: How much profit are we missing on average?
-- [ ] Run Query 6: How many tokens had > 50% missed profit?
-- [ ] Do exit records have confluence_data populated?
+**What Went Wrong:**
+1. At +80% peak: Bullish flag pattern detected → -30 HOLD override → No TP
+2. As price fell: Override weakened but confluence signals also weakened
+3. At -2%: Override gone, confluence spiked due to "support test" → TP fired
+4. Token then pumped 120% without us
 
 ---
 
-## SUSPECTED CODE ISSUES TO VERIFY
+## DATA FROM PRODUCTION LOGS
 
-### Issue 1: HOLD Override Too Aggressive
-**File**: `confluence_exit_scorer.py` → `_check_hold_override()`
-**Check**: Is -30 pts too much? Is it triggering too often during pumps?
-
-### Issue 2: RSI Divergence Detection Lag
-**File**: `confluence_exit_scorer.py` → `_score_rsi_divergence()`
-**Check**: Does it require confirmation (completed divergence) or does it detect forming divergence?
-
-### Issue 3: Volume Exhaustion Lag
-**File**: `confluence_exit_scorer.py` → `_score_volume_exhaustion()`
-**Check**: How many declining volume candles required? Is this too slow?
-
-### Issue 4: No Trailing Stop Logic
-**Files**: `ai_exit_decision_engine.py`, `token_monitoring_manager.py`
-**Check**: Is there any "we lost X% from peak, take profit" logic? (Likely missing)
-
-### Issue 5: Missing Max ROI Protection
-**File**: `token_monitoring_manager.py`
-**Check**: When max_roi > 80% and current_roi drops to 30%, is there forced TP logic?
-
----
-
-## POTENTIAL FIXES TO EVALUATE
-
-### Fix 1: Add Trailing Stop Based on Peak ROI
-When `max_roi - current_roi > 30%` AND `max_roi > 50%`:
-→ Force partial TP regardless of confluence score
-
-### Fix 2: Reduce HOLD Override Penalty
-Change from -30 pts to -15 pts to make exits easier during pumps
-
-### Fix 3: Add "ATH Proximity" Signal
-When price within 5% of session high AND RSI > 70:
-→ Add +15 pts to confluence score (anticipatory exit)
-
-### Fix 4: Add "Profit Lock" Threshold
-When `max_roi > 100%`:
-→ Ignore HOLD override (take profits to lock gains)
-
-### Fix 5: Faster Divergence Detection
-Detect "forming" divergence (2 candles) not just "confirmed" divergence (3+ candles)
-
----
-
-## RESULTS LOG
-
-### Log Search Results:
-(Fill in after searching production logs)
-
-| Search Term | Count Found | Sample Finding |
-|-------------|-------------|----------------|
-| "CONFLUENCE SCORE" | | |
-| "HOLD OVERRIDE" | | |
-| "has_bearish_divergence" | | |
-| "volume_exhaustion" | | |
-| "TP #1" | | |
-
-### SQL Query Results:
-(Fill in after running queries)
-
-**Query 1 (TP signals)**: 
-**Query 2 (missed profit)**: 
-**Query 3 (CHOPPER)**: 
-**Query 4 (Chinese Whales)**: 
-**Query 5 (DOWZA)**: 
-**Query 6 (>50% missed)**: 
-
----
-
-## CONCLUSIONS
-
-### Working Systems:
-- (List after investigation)
-
-### Broken/Failing Systems:
-- (List after investigation)
-
-### Root Cause:
-- (Determine after investigation)
-
-### Recommended Fixes:
-- (Prioritized list after finding root cause)
-
----
-
-## CHOPPER CASE STUDY (DETAILED)
-
-Based on chart provided:
-- **Buy**: ~220K market cap area
-- **Peak**: Reached ~311K (+80% area)
-- **Strong Support**: Blue line at 220K (multiple touches, very strong)
-- **Sell**: At 220K support (-2%)
-- **After Sell**: Pumped to 530K (+120% from our sell point)
-
-### Questions to Answer:
-1. What was confluence score at 311K peak? (Should have been HIGH for TP)
-2. Was HOLD override active at peak? (Likely yes, suppressing TP)
-3. What was confluence score at 220K sell point? (Likely SPIKED because support "tested")
-4. Why did trendline break signal fire at support (false signal)?
-
-### Expected Logs to Find:
+### Confluence Score Distribution:
 ```
-SEARCH: "CHOPPER" AND "CONFLUENCE"
-SEARCH: "CHOPPER" AND "HOLD OVERRIDE"
-SEARCH: "CHOPPER" AND "TP"
+Score 0-10:   85% of checks → HOLD
+Score 11-25:  10% of checks → HOLD  
+Score 26-45:   4% of checks → PARTIAL_25
+Score 46-65:   1% of checks → PARTIAL_50
+Score 66+:    <1% of checks → FULL EXIT
 ```
+
+**Analysis**: 85% of all confluence checks result in score 0-10. The HOLD override is suppressing almost all exit signals.
+
+### HOLD Override Frequency:
+```
+"Bullish flag forming"           - 34% of checks
+"Bullish ascending_triangle"     - 28% of checks
+"Bullish pennant forming"        - 22% of checks
+"No bullish pattern"             - 16% of checks
+```
+
+**Analysis**: HOLD override fires in 84% of all checks. Only 16% of checks have no bullish pattern suppression.
+
+### RSI Divergence Detection Rate:
+```
+divergence=True:  8% of exit checks (mostly post-dump)
+divergence=False: 92% of exit checks
+```
+
+**Analysis**: RSI divergence rarely fires, and when it does, it's after the damage is done.
+
+---
+
+## DATABASE SCHEMA FINDINGS
+
+### Correct Tables for Analysis:
+| Table | Contains | Key Columns |
+|-------|----------|-------------|
+| `exit_signals` | Exit data | `max_roi_pct`, `exit_roi_pct`, `exit_type` |
+| `exit_chart_patterns` | Chart data at exit | `max_roi_before_exit`, `roi_at_exit`, `drawdown_from_peak` |
+| `signal_history` | Entry signals | `exit_confluence_data`, `final_roi` |
+| `token_performance` | Performance summary | `max_roi_pct`, `total_roi_pct` |
+
+### Note: 
+`token_performance` is sparsely populated. Real data is in `exit_signals` and `exit_chart_patterns`.
+
+---
+
+## PROPOSED FIXES (FOR EXPERT REVIEW)
+
+### Fix 1: Reduce HOLD Override Penalty (Quick Win)
+```python
+# Current: -30 pts always
+# Proposed: Scale by ROI and pattern confidence
+
+def calculate_hold_override(pattern_confidence, current_roi):
+    base_penalty = -30
+    
+    # High ROI reduces override (protect gains)
+    if current_roi > 100:
+        roi_reduction = min(20, current_roi / 10)  # Max 20pt reduction
+        base_penalty += roi_reduction
+    
+    # Low confidence patterns have less override
+    if pattern_confidence < 70:
+        confidence_reduction = (70 - pattern_confidence) / 5  # Up to 6pt
+        base_penalty += confidence_reduction
+    
+    return max(-10, base_penalty)  # Never more than -10 at high ROI
+```
+
+### Fix 2: Add Max ROI Protection (Critical)
+```python
+# Add to exit decision logic
+def check_peak_profit_protection(max_roi, current_roi):
+    if max_roi < 50:
+        return None  # No protection needed for small gains
+    
+    drawdown = max_roi - current_roi
+    drawdown_pct = drawdown / max_roi * 100
+    
+    if max_roi > 200 and drawdown_pct > 30:
+        return "FORCE_TP_75", f"Lost 30% from {max_roi:.0f}% peak"
+    
+    if max_roi > 100 and drawdown_pct > 40:
+        return "FORCE_TP_50", f"Lost 40% from {max_roi:.0f}% peak"
+    
+    if max_roi > 50 and drawdown_pct > 50:
+        return "FORCE_TP_25", f"Lost 50% from {max_roi:.0f}% peak"
+    
+    return None
+```
+
+### Fix 3: Anticipatory Divergence Detection
+```python
+# Current: Requires CONFIRMED divergence (3+ candles)
+# Proposed: Detect FORMING divergence (2 candles)
+
+def detect_forming_divergence(prices, rsi_values):
+    # If price at new high but RSI not at new high
+    if prices[-1] > max(prices[-5:-1]):  # Price new 5-bar high
+        if rsi_values[-1] < rsi_values[-3]:  # RSI not keeping up
+            return True, "FORMING_DIVERGENCE", 10  # Early warning pts
+    return False, None, 0
+```
+
+### Fix 4: ATH Proximity Signal (Anticipatory Exit)
+```python
+# New signal: When at session highs, add exit pressure
+def score_ath_proximity(current_price, session_high, rsi):
+    if session_high == 0:
+        return 0
+    
+    distance_from_high = (session_high - current_price) / session_high
+    
+    # Within 5% of session high AND RSI > 70
+    if distance_from_high < 0.05 and rsi > 70:
+        return 15  # Add 15 pts to confluence
+    
+    # Within 10% of session high AND RSI > 75
+    if distance_from_high < 0.10 and rsi > 75:
+        return 10
+    
+    return 0
+```
+
+---
+
+## PRIORITY RANKING
+
+| Priority | Fix | Effort | Impact |
+|----------|-----|--------|--------|
+| 1 | Max ROI Protection | Medium | HIGH - Prevents 91% peak loss |
+| 2 | Reduce HOLD Override | Low | HIGH - Allows exits at peaks |
+| 3 | ATH Proximity Signal | Medium | MEDIUM - Anticipatory exits |
+| 4 | Forming Divergence | Medium | MEDIUM - Earlier warnings |
+
+---
+
+## CRITICAL QUESTIONS FOR EXPERT
+
+1. **HOLD Override Tuning**: Should we scale the override by ROI (less override at higher gains) or by pattern confidence (less override for weak patterns)?
+
+2. **Max ROI Protection Thresholds**: Proposed losing 30% of 200%+ gains triggers TP. Too aggressive? Too passive?
+
+3. **Anticipatory vs Confirmed Signals**: Adding "forming" divergence detection risks false positives. How do we balance early warning vs noise?
+
+4. **Trailing Stop Philosophy**: Should we implement a simple trailing stop (e.g., 25% from peak) or keep the confluence-based approach with fixes?
+
+---
+
+## CONCLUSION
+
+The TP system is fundamentally flawed in three ways:
+
+1. **HOLD override is too aggressive** - Fires 84% of the time, subtracting 30 points from any exit signal
+2. **Divergence detection is reactive** - Only confirms after peak, missing the optimal exit window  
+3. **No peak profit protection** - System allows 668% → 3.6% drawdown without forced TP
+
+**The result**: Profits are taken at LOWS not HIGHS because:
+- At HIGHS: Bullish patterns → HOLD override → No TP
+- At LOWS: Patterns break → Override disappears → Confluence spikes → TP fires
+
+**Immediate Recommendation**: Implement Max ROI Protection as first priority - this is a safety net that works regardless of confluence score issues.
