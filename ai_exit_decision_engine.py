@@ -1140,6 +1140,34 @@ class AIExitDecisionEngine:
         logger.info(f"🧠 AI Exit Decision Engine: {len(self.passive_learning_outcomes)} post-exit learning outcomes loaded")
         logger.info(f"🎯 EXIT_SCORE_MARGIN: {self.EXIT_SCORE_MARGIN} (exit must score {self.EXIT_SCORE_MARGIN:.2f} higher than hold)")
         logger.info(f"🪙 MEMECOIN MODE: Velocity-based exits disabled. Using technical analysis (support/resistance/exhaustion) for exit decisions")
+    
+    def _log_tp_decision(
+        self,
+        token_name: str,
+        current_roi: float,
+        max_roi: float,
+        confluence_score: float,
+        signals_active: list,
+        hold_penalty: float,
+        final_action: str,
+        trigger_reason: str
+    ):
+        """
+        🔥 EXPERT SUGGESTION #3: Structured TP Decision Logging
+        
+        Log the "WHY" for every TP decision in a structured format.
+        This ensures we never debug blind again and makes future tuning trivial.
+        """
+        logger.info("=" * 60)
+        logger.info(f"📊 TP_DECISION [{token_name}]:")
+        logger.info(f"   ROI={current_roi:.1f}%")
+        logger.info(f"   MaxROI={max_roi:.1f}%")
+        logger.info(f"   Score={confluence_score:.0f}")
+        logger.info(f"   Signals={signals_active}")
+        logger.info(f"   HoldPenalty=-{hold_penalty:.0f}")
+        logger.info(f"   FinalAction={final_action}")
+        logger.info(f"   Trigger={trigger_reason}")
+        logger.info("=" * 60)
         
     def make_exit_decision(self, token_data: Dict[str, Any], tracking_state) -> ExitDecision:
         """Make intelligent exit decision based on current context"""
@@ -1237,6 +1265,19 @@ class AIExitDecisionEngine:
             
             if peak_protection_result:
                 return peak_protection_result
+            
+            # 🔥 EXPERT SUGGESTION #1: HARD TRAILING FLOOR (Safety Net)
+            # After +100% ROI, NEVER allow more than 40% giveback
+            # This is UNCONDITIONAL survival logic - a seatbelt, not a strategy
+            hard_floor_result = self._check_hard_trailing_floor(
+                max_roi=max_roi,
+                current_roi=current_roi,
+                token_name=token_data.get('name', 'Unknown'),
+                pattern_analysis=pattern_analysis
+            )
+            
+            if hard_floor_result:
+                return hard_floor_result
             
             # Add cached pattern analysis to context (fetched once above)
             if pattern_analysis:
@@ -2154,6 +2195,18 @@ class AIExitDecisionEngine:
             logger.warning(f"🚨 PEAK PROTECTION TRIGGERED [{token_name}]: Lost {profit_lost_pct:.0f}% of {max_roi:.0f}% peak!")
             logger.warning(f"🚨 ACTION: Force 75% TP to protect remaining gains")
             
+            # 🔥 EXPERT SUGGESTION #3: Structured TP Decision Logging
+            self._log_tp_decision(
+                token_name=token_name,
+                current_roi=current_roi,
+                max_roi=max_roi,
+                confluence_score=0,  # N/A for peak protection
+                signals_active=['PEAK_PROTECTION_TIER1'],
+                hold_penalty=0,
+                final_action='PARTIAL_75',
+                trigger_reason=f'Lost {profit_lost_pct:.0f}% of {max_roi:.0f}% peak gains'
+            )
+            
             return ExitDecision(
                 action_type='partial',
                 percent_to_exit=75.0,
@@ -2177,6 +2230,17 @@ class AIExitDecisionEngine:
         if max_roi >= 100 and profit_lost_pct >= 40:
             logger.warning(f"⚠️ PEAK PROTECTION TRIGGERED [{token_name}]: Lost {profit_lost_pct:.0f}% of {max_roi:.0f}% peak!")
             logger.warning(f"⚠️ ACTION: Force 50% TP to protect remaining gains")
+            
+            self._log_tp_decision(
+                token_name=token_name,
+                current_roi=current_roi,
+                max_roi=max_roi,
+                confluence_score=0,
+                signals_active=['PEAK_PROTECTION_TIER2'],
+                hold_penalty=0,
+                final_action='PARTIAL_50',
+                trigger_reason=f'Lost {profit_lost_pct:.0f}% of {max_roi:.0f}% peak gains'
+            )
             
             return ExitDecision(
                 action_type='partial',
@@ -2202,6 +2266,17 @@ class AIExitDecisionEngine:
             logger.warning(f"⚠️ PEAK PROTECTION TRIGGERED [{token_name}]: Lost {profit_lost_pct:.0f}% of {max_roi:.0f}% peak!")
             logger.warning(f"⚠️ ACTION: Force 25% TP to protect remaining gains")
             
+            self._log_tp_decision(
+                token_name=token_name,
+                current_roi=current_roi,
+                max_roi=max_roi,
+                confluence_score=0,
+                signals_active=['PEAK_PROTECTION_TIER3'],
+                hold_penalty=0,
+                final_action='PARTIAL_25',
+                trigger_reason=f'Lost {profit_lost_pct:.0f}% of {max_roi:.0f}% peak gains'
+            )
+            
             return ExitDecision(
                 action_type='partial',
                 percent_to_exit=25.0,
@@ -2223,6 +2298,83 @@ class AIExitDecisionEngine:
             )
         
         logger.info(f"   → Peak protection NOT triggered (thresholds not met)")
+        return None
+    
+    def _check_hard_trailing_floor(
+        self,
+        max_roi: float,
+        current_roi: float,
+        token_name: str,
+        pattern_analysis: Optional[Dict[str, Any]] = None
+    ) -> Optional[ExitDecision]:
+        """
+        🔥 EXPERT SUGGESTION #1: Hard Trailing Floor (Safety Net)
+        
+        After +100% ROI, NEVER allow more than 40% giveback.
+        This is UNCONDITIONAL survival logic - a seatbelt, not a strategy.
+        
+        Unlike peak protection which has conditional tiers, this is an 
+        ABSOLUTE RULE that protects against edge cases, bugs, and timing gaps.
+        
+        Rules:
+        - max_roi >= 100%: min_allowed_roi = max_roi * 0.6 (40% max drawdown)
+        - max_roi >= 50%: min_allowed_roi = max_roi * 0.5 (50% max drawdown)
+        
+        Returns:
+            ExitDecision if floor breached, None otherwise
+        """
+        if max_roi < 50:
+            return None  # No floor for small gains
+        
+        if current_roi < 0:
+            return None  # Handled by other logic
+        
+        # Calculate minimum allowed ROI based on peak
+        if max_roi >= 100:
+            min_allowed_roi = max_roi * 0.60  # Keep at least 60% of gains
+            max_drawdown_pct = 40
+        else:  # max_roi >= 50
+            min_allowed_roi = max_roi * 0.50  # Keep at least 50% of gains
+            max_drawdown_pct = 50
+        
+        if current_roi < min_allowed_roi:
+            actual_drawdown_pct = ((max_roi - current_roi) / max_roi * 100) if max_roi > 0 else 0
+            
+            logger.warning(f"🛑 HARD TRAILING FLOOR [{token_name}]: ROI {current_roi:.1f}% breached floor {min_allowed_roi:.1f}%")
+            logger.warning(f"🛑 Max ROI was {max_roi:.1f}%, current is {current_roi:.1f}% ({actual_drawdown_pct:.0f}% drawdown > {max_drawdown_pct}% limit)")
+            logger.warning(f"🛑 ACTION: Force 100% EXIT to preserve remaining gains")
+            
+            self._log_tp_decision(
+                token_name=token_name,
+                current_roi=current_roi,
+                max_roi=max_roi,
+                confluence_score=0,
+                signals_active=['HARD_TRAILING_FLOOR'],
+                hold_penalty=0,
+                final_action='FULL_EXIT',
+                trigger_reason=f'Breached floor {min_allowed_roi:.0f}% (max drawdown {max_drawdown_pct}%)'
+            )
+            
+            return ExitDecision(
+                action_type='full',
+                percent_to_exit=100.0,
+                reasoning=f"🛑 HARD TRAILING FLOOR: Max ROI was +{max_roi:.0f}%, floor is +{min_allowed_roi:.0f}%. Current +{current_roi:.0f}% breached floor. Unconditional exit to preserve capital.",
+                pattern_analysis=pattern_analysis,
+                confidence=0.99,
+                technical_context={
+                    'hard_floor_triggered': True,
+                    'max_roi': max_roi,
+                    'current_roi': current_roi,
+                    'min_allowed_roi': min_allowed_roi,
+                    'floor_type': 'TRAILING_40PCT' if max_roi >= 100 else 'TRAILING_50PCT'
+                },
+                risk_assessment={'risk_level': 'CRITICAL', 'floor_breached': True},
+                potential_upside=0,
+                decision_timestamp=time.time(),
+                exit_score_result=None
+            )
+        
+        logger.debug(f"   → Hard floor check: ROI {current_roi:.1f}% above floor {min_allowed_roi:.1f}%")
         return None
     
     def _analyze_exit_chart_patterns(self, token_data: Dict[str, Any], context: Dict[str, Any]) -> Optional[Dict[str, Any]]:
@@ -2622,6 +2774,25 @@ class AIExitDecisionEngine:
                     score -= 0.25  # Reduce exit pressure when bullish pattern forming
                     logger.info(f"📐 CONFLUENCE HOLD: -{0.25:.2f} - {hold_reason}")
                     context['confluence_hold_override'] = True
+            
+            # 🔥 EXPERT SUGGESTION #3: Structured TP Logging for ALL confluence decisions
+            if action != ExitAction.HOLD:
+                signal_breakdown = confluence_result.signal_breakdown
+                active_signals = [s for s, v in signal_breakdown.items() if v > 0]
+                
+                # 🔥 Jan 3, 2026: Use actual penalty from result (not estimated)
+                actual_hold_penalty = confluence_result.hold_override_penalty
+                
+                self._log_tp_decision(
+                    token_name=context.get('symbol', 'Unknown'),
+                    current_roi=current_roi,
+                    max_roi=context.get('max_roi_achieved', current_roi),
+                    confluence_score=confluence_score_val,
+                    signals_active=active_signals,
+                    hold_penalty=actual_hold_penalty,
+                    final_action=action.value,
+                    trigger_reason=reasoning[:100] if reasoning else 'Confluence exit'
+                )
                     
         except Exception as e:
             logger.warning(f"Confluence exit scoring failed: {e}", exc_info=True)

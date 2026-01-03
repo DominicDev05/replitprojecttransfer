@@ -40,12 +40,14 @@ The system employs a multi-stage pipeline for token discovery, filtering, liquid
 
 **Confluence Exit Scorer (Dec 29, 2025, Major Fix Jan 3, 2026)**: A proactive exit system (`confluence_exit_scorer.py`) replaces reactive ATH DUMP exits with technical-level exits. Key features:
 - **Fibonacci Extension Targets**: TP at 1.618/2.618/3.618 Fib extension levels instead of waiting for ATH dumps
-- **Multi-Signal Confluence**: Now scores 7 signals (115 pts max): Fib proximity (15pts), RSI divergence (20pts), volume exhaustion (15pts), resistance zone (15pts), trendline break (20pts), bearish pattern (15pts), **ATH proximity (15pts - NEW)**
+- **Multi-Signal Confluence**: Now scores 7 signals (110 pts max): Fib proximity (15pts), RSI divergence (20pts), volume exhaustion (15pts), resistance zone (15pts), trendline break (20pts), bearish pattern (15pts), **time pressure (10pts - NEW)**
 - **TP Cooldown Logic**: Prevents consecutive TPs until price makes NEW high above last TP level
 - **HOLD Override**: Bullish continuation patterns subtract points, BUT now **ROI-scaled** (Jan 3, 2026 fix): -30pts at low ROI, only -5pts at 200%+ ROI to allow profit-taking
 - **Memecoin Adjustments**: RSI threshold 80 (not 70), wider Fib tolerance (±8%)
-- **ATH Proximity Signal (Jan 3, 2026)**: Anticipatory exit signal when near session highs + overbought RSI - catches peaks BEFORE RSI divergence confirms
+- **Time-Based Exit Pressure (Jan 3, 2026)**: Memecoins are time-sensitive - adds +5-10 pts exit pressure for positions >30min in profit
 - **Peak Profit Protection (Jan 3, 2026)**: Forces TP when giving back significant gains (30%+ loss from 200%+ peak = immediate TP)
+- **Hard Trailing Floor (Jan 3, 2026)**: UNCONDITIONAL safety net - after +100% ROI, never allows more than 40% giveback. Forces full exit if breached.
+- **Structured TP Logging (Jan 3, 2026)**: Every exit decision logs ROI, MaxROI, Score, Signals, HoldPenalty, FinalAction, Trigger for debugging
 
 ### UI/UX
 The system utilizes a Flask-based web interface for managing API endpoints.

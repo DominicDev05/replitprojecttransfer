@@ -53,6 +53,7 @@ class ConfluenceResult:
     signal_breakdown: Dict[str, float]  # Individual signal scores
     hold_override_active: bool  # True if bullish pattern overriding exit
     hold_override_reason: str  # Why we're holding
+    hold_override_penalty: float  # 🔥 Jan 3, 2026: Actual penalty applied (0-30)
     confidence: float  # 0-1 confidence in the recommendation
     reasoning: str  # Human-readable explanation
 
@@ -64,8 +65,8 @@ class ConfluenceExitScorer:
     This replaces the reactive "ATH DUMP" logic with proactive technical analysis.
     """
     
-    # Signal weights (total potential: 115 points)
-    # 🔥 PHASE 4 (Jan 3, 2026): Added ATH proximity signal for anticipatory exits
+    # Signal weights (total potential: 110 points)
+    # 🔥 Jan 3, 2026: Added time_pressure for time-based exit pressure
     WEIGHTS = {
         'fib_proximity': 15,      # Approaching Fibonacci extension
         'rsi_divergence': 20,     # Bearish RSI divergence
@@ -73,7 +74,7 @@ class ConfluenceExitScorer:
         'at_resistance': 15,      # At resistance zone
         'trendline_break': 20,    # Ascending support broken
         'bearish_pattern': 15,    # Bearish chart pattern forming
-        'ath_proximity': 15,      # 🆕 PHASE 4: Near session high with overbought RSI
+        'time_pressure': 10,      # 🆕 Time-based exit pressure for memecoins
     }
     
     # Hold override (subtracts from score)
@@ -156,11 +157,12 @@ class ConfluenceExitScorer:
         signal_breakdown['bearish_pattern'] = bearish_pattern_score
         
         # ============================================================
-        # SIGNAL 7: ATH Proximity (15 pts max) - PHASE 4
-        # Anticipatory exit signal when near session highs + overbought RSI
+        # 🔥 EXPERT SUGGESTION #4: Time-Based Exit Pressure
+        # Memecoins are time-sensitive - many pumps die due to time
+        # After 30min with 50%+ ROI, add exit pressure
         # ============================================================
-        ath_proximity_score = self._score_ath_proximity(tracking_state, current_price, chart_analysis)
-        signal_breakdown['ath_proximity'] = ath_proximity_score
+        time_pressure_score = self._score_time_decay(tracking_state, current_roi)
+        signal_breakdown['time_pressure'] = time_pressure_score
         
         # ============================================================
         # HOLD OVERRIDE: Bullish Continuation Pattern (scaled by ROI)
@@ -194,15 +196,16 @@ class ConfluenceExitScorer:
             signal_breakdown=signal_breakdown,
             hold_override_active=hold_override_active,
             hold_override_reason=hold_override_reason,
+            hold_override_penalty=hold_override_penalty,  # 🔥 Jan 3, 2026: Store actual penalty for logging
             confidence=round(confidence, 2),
             reasoning=reasoning
         )
         
-        logger.info(f"📊 CONFLUENCE SCORE: {total_score:.1f}/115 → {action.value}")
+        logger.info(f"📊 CONFLUENCE SCORE: {total_score:.1f}/110 → {action.value}")
         logger.info(f"   📈 Fib: {fib_score:.1f}, RSI Div: {rsi_divergence_score:.1f}, "
                    f"Vol: {volume_score:.1f}, Res: {resistance_score:.1f}, "
                    f"Trend: {trendline_score:.1f}, Pattern: {bearish_pattern_score:.1f}, "
-                   f"ATH: {ath_proximity_score:.1f}")
+                   f"Time: {time_pressure_score:.1f}")
         
         return result
     
@@ -408,75 +411,57 @@ class ConfluenceExitScorer:
             logger.error(f"Error scoring bearish pattern: {e}")
             return 0.0
     
-    def _score_ath_proximity(
-        self,
-        tracking_state: Any,
-        current_price: float,
-        chart_analysis: Dict[str, Any]
-    ) -> float:
+    def _score_time_decay(self, tracking_state: Any, current_roi: float) -> float:
         """
-        🆕 PHASE 4 (Jan 3, 2026): Anticipatory Exit Signal at Session Highs
+        🔥 EXPERT SUGGESTION #4: Time-Based Exit Pressure
         
-        Expert diagnosis: RSI divergence only confirms AFTER price drops.
-        This signal detects potential tops BEFORE the dump by looking for:
-        - Price near session high (within 5-10%)
-        - RSI overbought (>70)
+        Memecoins are time-sensitive. Many pumps die purely due to time,
+        and no indicator catches this reliably. Time decay is real in memes.
         
-        This helps catch peaks BEFORE divergence confirms.
+        Logic (scaled to max 10 pts to match WEIGHTS['time_pressure']):
+        - ROI > 50% AND time > 30min → 50% of max
+        - ROI > 100% AND time > 45min → 75% of max
+        - ROI > 200% AND time > 60min → 100% of max
         
-        Args:
-            tracking_state: TrackingState with session high info
-            current_price: Current token price
-            chart_analysis: Chart analysis with RSI data
-            
         Returns:
-            Score 0-15 based on proximity to ATH + overbought conditions
+            Time-based exit pressure score (0-10 pts max)
         """
         try:
-            # Get session high from tracking state or chart analysis
-            session_high = getattr(tracking_state, 'max_price', 0) or 0
+            max_time_score = self.WEIGHTS.get('time_pressure', 10)
             
-            # Fallback to chart analysis
-            if session_high <= 0:
-                session_high = chart_analysis.get('session_high', 0) or chart_analysis.get('ath_price', 0)
+            # Get time in trade from tracking state
+            time_in_trade_hours = getattr(tracking_state, 'time_in_trade_hours', 0)
+            if time_in_trade_hours == 0:
+                # Try alternative attribute
+                start_time = getattr(tracking_state, 'start_time', None)
+                if start_time:
+                    import time as time_module
+                    time_in_trade_hours = (time_module.time() - start_time) / 3600
             
-            if session_high <= 0 or current_price <= 0:
+            time_in_trade_minutes = time_in_trade_hours * 60
+            
+            # Only apply time pressure when in profit
+            if current_roi < 50:
                 return 0.0
             
-            # Get RSI
-            rsi = chart_analysis.get('rsi')
-            if rsi is None:
-                indicators = chart_analysis.get('indicators', {})
-                rsi = indicators.get('rsi')
+            # Graduated time pressure (max 10 pts total)
+            # Tier 1: ROI > 50% AND time > 30min → 50% of max (5 pts)
+            if current_roi >= 200 and time_in_trade_minutes >= 60:
+                score = max_time_score  # Full 10 pts
+                logger.info(f"⏱️ TIME DECAY: +{score:.0f} pts (ROI={current_roi:.0f}% ≥200%, time={time_in_trade_minutes:.0f}min ≥60min)")
+            elif current_roi >= 100 and time_in_trade_minutes >= 45:
+                score = max_time_score * 0.75  # 7.5 pts
+                logger.info(f"⏱️ TIME DECAY: +{score:.0f} pts (ROI={current_roi:.0f}% ≥100%, time={time_in_trade_minutes:.0f}min ≥45min)")
+            elif current_roi >= 50 and time_in_trade_minutes >= 30:
+                score = max_time_score * 0.5  # 5 pts
+                logger.info(f"⏱️ TIME DECAY: +{score:.0f} pts (ROI={current_roi:.0f}% ≥50%, time={time_in_trade_minutes:.0f}min ≥30min)")
+            else:
+                score = 0.0
             
-            if rsi is None:
-                # Can't assess overbought without RSI
-                return 0.0
-            
-            # Calculate distance from session high
-            distance_from_high = (session_high - current_price) / session_high
-            
-            score = 0.0
-            
-            # Within 5% of session high AND RSI > 70 = Strong exit signal
-            if distance_from_high < 0.05 and rsi > 70:
-                score = self.WEIGHTS['ath_proximity']  # Full 15 pts
-                logger.info(f"🔥 ATH Proximity: STRONG signal - within {distance_from_high*100:.1f}% of high, RSI={rsi:.1f}")
-            
-            # Within 10% of session high AND RSI > 75 = Moderate signal
-            elif distance_from_high < 0.10 and rsi > 75:
-                score = self.WEIGHTS['ath_proximity'] * 0.66  # 10 pts
-                logger.info(f"⚠️ ATH Proximity: Moderate signal - within {distance_from_high*100:.1f}% of high, RSI={rsi:.1f}")
-            
-            # At session high (making new high) with high RSI
-            elif distance_from_high <= 0 and rsi > 65:  # Making new high
-                score = self.WEIGHTS['ath_proximity'] * 0.5  # 7.5 pts (new high = let it run a bit)
-                logger.info(f"📈 ATH Proximity: At new high with RSI={rsi:.1f} - cautious signal")
-            
-            return score
+            return min(score, max_time_score)  # Cap at max
             
         except Exception as e:
-            logger.error(f"Error scoring ATH proximity: {e}")
+            logger.error(f"Error calculating time decay: {e}")
             return 0.0
     
     def _check_hold_override(

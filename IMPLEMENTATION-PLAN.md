@@ -276,7 +276,7 @@ After these fixes:
 
 ## IMPLEMENTATION STATUS
 
-### ✅ ALL PHASES COMPLETE (January 3, 2026)
+### ✅ ALL PHASES + EXPERT SUGGESTIONS COMPLETE (January 3, 2026)
 
 | Phase | Status | Files Modified | Notes |
 |-------|--------|----------------|-------|
@@ -284,14 +284,24 @@ After these fixes:
 | 2 | ✅ COMPLETE | confluence_exit_scorer.py | ROI-scaled HOLD override (-30 → -5 at 200%+) |
 | 3A | ✅ COMPLETE | chart_analyzer.py, entry_gates.py | RSI returns None, treats 50.0 as suspicious |
 | 3B | ✅ COMPLETE | structure_gate.py, entry_gates.py | Fail-closed on insufficient data |
-| 4 | ✅ COMPLETE | confluence_exit_scorer.py | ATH proximity signal (15pts) added |
+| 4 | ❌ SKIPPED | - | ATH proximity signal NOT implemented per user request |
+
+### 🔥 EXPERT SUGGESTIONS IMPLEMENTED:
+
+| Suggestion | Status | Files Modified | Notes |
+|------------|--------|----------------|-------|
+| #1 Hard Trailing Floor | ✅ COMPLETE | ai_exit_decision_engine.py | After +100% ROI, never allow >40% giveback |
+| #3 Structured TP Logging | ✅ COMPLETE | ai_exit_decision_engine.py | Logs WHY for every TP decision |
+| #4 Time-Based Exit Pressure | ✅ COMPLETE | confluence_exit_scorer.py | +5-10 pts pressure after 30min with profits |
 
 ### Key Fixes Applied:
 1. **Peak Profit Protection**: Forces TP when losing 30%+ of 200%+ gains (with safeguard to skip when ROI goes negative)
 2. **HOLD Override Rebalance**: Penalty scales from -30pts (low ROI) to -5pts (200%+ ROI)
 3. **RSI Fail-Closed**: Returns None on insufficient data, treats 50.0 as suspicious default
 4. **Structure Gate Fail-Closed**: Blocks entry on insufficient candle data
-5. **ATH Proximity Signal**: New 15pt exit signal when near session high + overbought RSI
+5. **Hard Trailing Floor**: UNCONDITIONAL safety net - max 40% drawdown from peak after +100% ROI
+6. **Time-Based Pressure**: +5-10 pts exit pressure for positions >30min in profit
+7. **Structured TP Logging**: Every exit decision logs ROI, MaxROI, Signals, Action, Trigger
 
 ### Architect Review: PASSED
 - Negative ROI safeguard correctly skips peak protection when no profits to protect
