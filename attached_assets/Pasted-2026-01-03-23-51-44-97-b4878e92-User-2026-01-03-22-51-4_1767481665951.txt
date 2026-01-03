@@ -1,0 +1,104 @@
+2026-01-03 23:51:44.97
+b4878e92
+User
+2026-01-03 22:51:44,971 - dexscreener_data_verifier - INFO - ✅ Data corrected for NothingGang using DexScreener
+2026-01-03 23:51:44.97
+b4878e92
+User
+2026-01-03 22:51:44,971 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $1,934,618 for NothingGang (missing data)
+2026-01-03 23:51:44.97
+b4878e92
+User
+2026-01-03 22:51:44,970 - start_bot - INFO - 🔍 Verifying data with DexScreener for NothingGang
+2026-01-03 23:51:44.97
+b4878e92
+User
+2026-01-03 22:51:44,971 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for NothingGang (missing data)
+2026-01-03 23:51:44.97
+b4878e92
+User
+2026-01-03 22:51:44,971 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $54,305 → $55,039 for NothingGang (using accurate on-chain data (was $54,305))
+2026-01-03 23:51:44.97
+b4878e92
+User
+2026-01-03 22:51:44,971 - bulletproof_volume_guard - WARNING - ⚠️ [HIGH_5MIN_VOL] NothingGang (young, 1.6h): 91.5x 5min spike (threshold: 80.0x) - ALLOWING (Pump.fun protected)
+2026-01-03 23:51:44.97
+b4878e92
+User
+2026-01-03 22:51:44,972 - start_bot - INFO - 🔍 Real-time market validation for NothingGang
+2026-01-03 23:51:44.97
+b4878e92
+User
+2026-01-03 22:51:44,972 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] NothingGang (young, 1.6h): Volume ratio 7.31x, threshold 80.0x, all checks passed
+2026-01-03 23:51:45.00
+b4878e92
+User
+2026-01-03 22:51:45,007 - start_bot - INFO - ✅ VOLUME STAGE PASSED: NothingGang - Vol/MC: 7.3x, Liq/MC: 20.8%
+2026-01-03 23:51:45.00
+b4878e92
+User
+2026-01-03 22:51:45,007 - start_bot - INFO - 📈 Analyzing chart trends for NothingGang
+2026-01-03 23:51:45.01
+b4878e92
+User
+2026-01-03 22:51:45,012 - start_bot - INFO - 📊 CHART ANALYSIS: NothingGang - bullish trend (score: 3, stage: growth)
+2026-01-03 23:51:48.14
+b4878e92
+User
+2026-01-03 22:51:48,149 - start_bot - INFO - ✅ Security verification PASSED for NothingGang (Risk score: 0/10, penalty: 0%)
+2026-01-03 23:51:49.32
+b4878e92
+User
+2026-01-03 22:51:49,322 - start_bot - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): NothingGang (BQXNRBFg...)
+2026-01-03 23:55:54.73
+b4878e92
+User
+2026-01-03 22:55:54,731 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: NothingGang
+2026-01-03 23:55:54.73
+b4878e92
+User
+2026-01-03 22:55:54,731 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating NothingGang - retry system candidate
+2026-01-03 23:55:54.73
+b4878e92
+User
+2026-01-03 22:55:54,732 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for NothingGang - allowing processing
+2026-01-03 23:55:54.73
+b4878e92
+User
+2026-01-03 22:55:54,735 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: NothingGang passed all deduplication layers
+2026-01-03 23:55:54.73
+b4878e92
+User
+2026-01-03 22:55:54,736 - start_bot - INFO - 🔍 Verifying data with DexScreener for NothingGang
+2026-01-03 23:55:54.73
+b4878e92
+User
+2026-01-03 22:55:54,736 - start_bot - INFO - 💾 Saved NothingGang (BQXNRBFg...) to memory to prevent reprocessing
+2026-01-03 23:55:57.48
+b4878e92
+User
+2026-01-03 22:55:57,487 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for NothingGang: MC=$211,748, Liquidity=$48,717 (Ratio: 4.3x)
+2026-01-03 23:55:57.48
+b4878e92
+User
+2026-01-03 22:55:57,488 - start_bot - INFO - ✅ Data corrected by DexScreener for NothingGang
+2026-01-03 23:55:57.48
+b4878e92
+User
+2026-01-03 22:55:57,488 - start_bot - INFO - 🔍 Real-time market validation for NothingGang
+2026-01-03 23:55:57.48
+b4878e92
+User
+2026-01-03 22:55:57,488 - bulletproof_volume_guard - WARNING - ⚠️ [HIGH_5MIN_VOL] NothingGang (young, 1.7h): 95.6x 5min spike (threshold: 80.0x) - ALLOWING (Pump.fun protected)
+2026-01-03 23:55:57.48
+b4878e92
+User
+2026-01-03 22:55:57,487 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $69,024 for NothingGang (missing data)
+2026-01-03 23:55:57.48
+b4878e92
+User
+2026-01-03 22:55:57,487 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $48,236 → $48,717 for NothingGang (using accurate on-chain data (was $48,236))
+2026-01-03 23:55:57.48
+b4878e92
+User
+2026-01-03 22:55:57,487 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $2,042,614 for NothingGang (missing data)

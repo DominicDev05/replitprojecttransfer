@@ -1,0 +1,92 @@
+2026-01-03 23:55:57.48
+b4878e92
+User
+2026-01-03 22:55:57,487 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $2,042,614 for NothingGang (missing data)
+2026-01-03 23:55:57.48
+b4878e92
+User
+2026-01-03 22:55:57,487 - dexscreener_data_verifier - INFO - ✅ Data corrected for NothingGang using DexScreener
+2026-01-03 23:55:57.48
+b4878e92
+User
+2026-01-03 22:55:57,487 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for NothingGang (missing data)
+2026-01-03 23:55:57.48
+b4878e92
+User
+2026-01-03 22:55:57,488 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] NothingGang (young, 1.7h): Volume ratio 9.83x, threshold 80.0x, all checks passed
+2026-01-03 23:55:57.52
+b4878e92
+User
+2026-01-03 22:55:57,522 - start_bot - INFO - 📈 Analyzing chart trends for NothingGang
+2026-01-03 23:55:57.52
+b4878e92
+User
+2026-01-03 22:55:57,522 - start_bot - INFO - ✅ VOLUME STAGE PASSED: NothingGang - Vol/MC: 9.8x, Liq/MC: 23.4%
+2026-01-03 23:56:02.86
+b4878e92
+User
+2026-01-03 22:56:02,863 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for NothingGang: Security BLOCKED by holders: insider_cluster_blocked (cluster_size=5, cluster_percentage=0.26414940430714706, source_wallet=6jtTz33VAhFhKkSHqsLMTmPbMaPannpU9ZubperYZb4x)
+2026-01-04 00:00:13.49
+b4878e92
+User
+2026-01-03 23:00:13,492 - start_bot - INFO - ✅ Security verification PASSED for NothingGang (Risk score: 0/10, penalty: 0%)
+2026-01-04 00:00:14.67
+b4878e92
+User
+2026-01-03 23:00:14,669 - start_bot - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): NothingGang (BQXNRBFg...)
+2026-01-04 00:04:03.57
+b4878e92
+User
+2026-01-03 23:04:03,574 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating NothingGang - retry system candidate
+2026-01-04 00:04:03.57
+b4878e92
+User
+2026-01-03 23:04:03,574 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: NothingGang
+2026-01-04 00:04:03.57
+b4878e92
+User
+2026-01-03 23:04:03,576 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for NothingGang - allowing processing
+2026-01-04 00:04:03.57
+b4878e92
+User
+2026-01-03 23:04:03,578 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: NothingGang passed all deduplication layers
+2026-01-04 00:04:03.57
+b4878e92
+User
+2026-01-03 23:04:03,579 - start_bot - INFO - 💾 Saved NothingGang (BQXNRBFg...) to memory to prevent reprocessing
+2026-01-04 00:04:03.57
+b4878e92
+User
+2026-01-03 23:04:03,579 - start_bot - INFO - 🔍 Verifying data with DexScreener for NothingGang
+2026-01-04 00:04:03.81
+b4878e92
+User
+2026-01-03 23:04:03,815 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $84,083 for NothingGang (missing data)
+2026-01-04 00:04:03.81
+b4878e92
+User
+2026-01-03 23:04:03,815 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for NothingGang (missing data)
+2026-01-04 00:04:03.81
+b4878e92
+User
+2026-01-03 23:04:03,815 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $2,196,331 for NothingGang (missing data)
+2026-01-04 00:04:03.81
+b4878e92
+User
+2026-01-03 23:04:03,814 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for NothingGang: MC=$164,692, Liquidity=$43,274 (Ratio: 3.8x)
+2026-01-04 00:04:03.81
+b4878e92
+User
+2026-01-03 23:04:03,815 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $42,961 → $43,274 for NothingGang (using accurate on-chain data (was $42,961))
+2026-01-04 00:04:03.81
+b4878e92
+User
+2026-01-03 23:04:03,815 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] NothingGang (young, 1.8h): Volume ratio 13.52x, threshold 80.0x, all checks passed
+2026-01-04 00:04:03.81
+b4878e92
+User
+2026-01-03 23:04:03,815 - bulletproof_volume_guard - WARNING - ⚠️ [HIGH_5MIN_VOL] NothingGang (young, 1.8h): 149.1x 5min spike (threshold: 80.0x) - ALLOWING (Pump.fun protected)
+2026-01-04 00:04:09.16
+b4878e92
+User
+2026-01-03 23:04:09,163 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for NothingGang: Security BLOCKED by holders: insider_cluster_blocked (cluster_size=4, cluster_percentage=0.20439536423878985, source_wallet=6jtTz33VAhFhKkSHqsLMTmPbMaPannpU9ZubperYZb4x)

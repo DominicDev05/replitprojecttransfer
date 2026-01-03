@@ -1,0 +1,92 @@
+2026-01-03 23:36:27.47
+b4878e92
+User
+2026-01-03 22:36:27,474 - chart_analyzer - INFO - 📊 RSI calculated from 57 real 1m candles: RSI=40.8
+2026-01-03 23:39:41.50
+b4878e92
+User
+2026-01-03 22:39:41,503 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=26.8
+2026-01-03 23:39:42.87
+b4878e92
+User
+2026-01-03 22:39:42,870 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=69.3
+2026-01-03 23:39:54.01
+b4878e92
+User
+2026-01-03 22:39:54,016 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=69.3
+2026-01-03 23:40:21.86
+b4878e92
+User
+2026-01-03 22:40:21,867 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=61.7
+2026-01-03 23:40:37.43
+b4878e92
+User
+2026-01-03 22:40:37,429 - chart_analyzer - INFO - 📊 RSI calculated from 47 real 1m candles: RSI=82.2
+2026-01-03 23:40:43.92
+b4878e92
+User
+2026-01-03 22:40:43,925 - chart_analyzer - INFO - 📊 RSI calculated from 47 real 1m candles: RSI=82.2
+2026-01-03 23:43:53.08
+b4878e92
+User
+2026-01-03 22:43:53,089 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=69.3
+2026-01-03 23:44:12.63
+b4878e92
+User
+2026-01-03 22:44:12,633 - chart_analyzer - INFO - 📊 RSI calculated from 58 real 1m candles: RSI=72.7
+2026-01-03 23:44:17.52
+b4878e92
+User
+2026-01-03 22:44:17,527 - chart_analyzer - INFO - 📊 RSI calculated from 57 real 1m candles: RSI=61.9
+2026-01-03 23:44:23.52
+b4878e92
+User
+2026-01-03 22:44:23,520 - chart_analyzer - INFO - 📊 RSI calculated from 47 real 1m candles: RSI=82.2
+2026-01-03 23:47:32.61
+b4878e92
+User
+2026-01-03 22:47:32,616 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=60.4
+2026-01-03 23:48:11.92
+b4878e92
+User
+2026-01-03 22:48:11,925 - chart_analyzer - INFO - 📊 RSI calculated from 58 real 1m candles: RSI=72.7
+2026-01-03 23:51:36.87
+b4878e92
+User
+2026-01-03 22:51:36,877 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=60.4
+2026-01-03 23:51:57.32
+b4878e92
+User
+2026-01-03 22:51:57,326 - chart_analyzer - INFO - 📊 RSI calculated from 55 real 1m candles: RSI=97.0
+2026-01-03 23:55:17.01
+b4878e92
+User
+2026-01-03 22:55:17,014 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=39.6
+2026-01-03 23:55:23.27
+b4878e92
+User
+2026-01-03 22:55:23,276 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=39.6
+2026-01-03 23:55:58.26
+b4878e92
+User
+2026-01-03 22:55:58,269 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=26.4
+2026-01-03 23:56:09.30
+b4878e92
+User
+2026-01-03 22:56:09,301 - chart_analyzer - INFO - 📊 RSI calculated from 33 real 1m candles: RSI=48.7
+2026-01-03 23:59:16.93
+b4878e92
+User
+2026-01-03 22:59:16,937 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=39.6
+2026-01-03 23:59:30.22
+b4878e92
+User
+2026-01-03 22:59:30,223 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=39.6
+2026-01-03 23:59:37.60
+b4878e92
+User
+2026-01-03 22:59:37,606 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=39.6
+2026-01-03 23:59:42.81
+b4878e92
+User
+2026-01-03 22:59:42,817 - chart_analyzer - INFO - 📊 RSI calculated from 58 real 1m candles: RSI=51.0

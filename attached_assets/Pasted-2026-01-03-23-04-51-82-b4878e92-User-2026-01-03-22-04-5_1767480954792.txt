@@ -1,0 +1,72 @@
+2026-01-03 23:04:51.82
+b4878e92
+User
+2026-01-03 22:04:51,820 - pumpfun_security_gate - WARNING - ⚠️ Pump.fun API returned 530 for 9zL9tZmv
+2026-01-03 23:04:51.91
+b4878e92
+User
+2026-01-03 22:04:51,912 - pumpfun_security_gate - WARNING - API error: API status 530 - Pump.fun API is down/blocked
+2026-01-03 23:09:13.02
+b4878e92
+User
+2026-01-03 22:09:13,022 - pumpfun_security_gate - WARNING - ⚠️ Pump.fun API returned 530 for GcXnZ64T
+2026-01-03 23:12:52.14
+b4878e92
+User
+2026-01-03 22:12:52,147 - chart_analyzer - INFO - ⚠️ DIAGONAL_RESISTANCE_DETECTED: BEARISH BREAKDOWN! Price $0.00031530 < Diagonal Support $132.76717850
+2026-01-03 23:31:53.53
+b4878e92
+User
+2026-01-03 22:31:53,530 - chart_analyzer - INFO - Retrieved price history for ANN3RswKwzMDmAqYWXYBhzTNdEPaPX2Umr1qtvy7z1M4: 4 data points
+2026-01-03 23:39:42.94
+b4878e92
+User
+2026-01-03 22:39:42,940 - pumpfun_security_gate - WARNING - ⚠️ Pump.fun API returned 530 for 8eGysTQi
+2026-01-03 23:39:43.01
+b4878e92
+User
+2026-01-03 22:39:43,012 - pumpfun_security_gate - WARNING - API error: API status 530 - Pump.fun API is down/blocked
+2026-01-03 23:40:04.78
+b4878e92
+User
+2026-01-03 22:40:04,782 - pumpfun_security_gate - WARNING - API error: API status 530 - Pump.fun API is down/blocked
+2026-01-03 23:40:21.95
+b4878e92
+User
+2026-01-03 22:40:21,957 - pumpfun_security_gate - WARNING - ⚠️ Pump.fun API returned 530 for 9BS9MWW6
+2026-01-03 23:40:22.08
+b4878e92
+User
+2026-01-03 22:40:22,084 - pumpfun_security_gate - WARNING - API error: API status 530 - Pump.fun API is down/blocked
+2026-01-03 23:40:26.72
+b4878e92
+User
+2026-01-03 22:40:26,726 - pumpfun_security_gate - WARNING - ⚠️ Pump.fun API returned 530 for CjWK9UFu
+2026-01-03 23:40:37.50
+b4878e92
+User
+2026-01-03 22:40:37,506 - pumpfun_security_gate - WARNING - ⚠️ Pump.fun API returned 530 for Ajfx2Ljm
+2026-01-03 23:44:12.63
+b4878e92
+User
+2026-01-03 22:44:12,632 - chart_analyzer - INFO - 🚀 DIAGONAL_RESISTANCE_DETECTED: BULLISH BREAKOUT! Price $0.00024530 > Diagonal $0.00016541
+2026-01-03 23:47:43.53
+b4878e92
+User
+2026-01-03 22:47:43,530 - chart_analyzer - INFO - 🔍 Starting chart analysis for ANN3RswKwzMDmAqYWXYBhzTNdEPaPX2Umr1qtvy7z1M4
+2026-01-03 23:47:43.53
+b4878e92
+User
+2026-01-03 22:47:43,530 - start_bot - INFO - ✅ Market validation PASSED: $349,988
+2026-01-03 23:47:43.53
+b4878e92
+User
+2026-01-03 22:47:43,530 - start_bot - INFO - ✅ VOLUME STAGE PASSED: Io Codex_AI_COin LAYer - Vol/MC: 117.5x, Liq/MC: 30.4%
+2026-01-03 23:47:43.53
+b4878e92
+User
+2026-01-03 22:47:43,530 - start_bot - INFO - 📈 Analyzing chart trends for Io Codex_AI_COin LAYer
+2026-01-03 23:48:11.92
+b4878e92
+User
+2026-01-03 22:48:11,924 - chart_analyzer - INFO - 🚀 DIAGONAL_RESISTANCE_DETECTED: BULLISH BREAKOUT! Price $0.00024530 > Diagonal $0.00016541

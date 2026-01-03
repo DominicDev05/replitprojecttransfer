@@ -1,0 +1,92 @@
+2026-01-03 23:55:58.26
+b4878e92
+User
+2026-01-03 22:55:58,269 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=26.4
+2026-01-03 23:56:04.21
+b4878e92
+User
+2026-01-03 22:56:04,217 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 58 REAL 1m candles for Ajfx2Ljm... (FREE)
+2026-01-03 23:56:09.29
+b4878e92
+User
+2026-01-03 22:56:09,299 - chart_analyzer - INFO - Using cached 1m candles for FqzWCkPp...: 33 candles
+2026-01-03 23:56:09.30
+b4878e92
+User
+2026-01-03 22:56:09,300 - chart_analyzer - INFO - 📐 Diagonal: Using 33 1m candles for trendline detection
+2026-01-03 23:56:09.30
+b4878e92
+User
+2026-01-03 22:56:09,301 - chart_analyzer - INFO - 📊 RSI calculated from 33 real 1m candles: RSI=48.7
+2026-01-03 23:59:16.93
+b4878e92
+User
+2026-01-03 22:59:16,934 - chart_analyzer - INFO - Using cached 1m candles for 2soMmSGQ...: 59 candles
+2026-01-03 23:59:16.93
+b4878e92
+User
+2026-01-03 22:59:16,935 - chart_analyzer - INFO - 📊 S/R Analysis: Using 59 1m candles for accurate S/R detection
+2026-01-03 23:59:16.93
+b4878e92
+User
+2026-01-03 22:59:16,935 - chart_analyzer - INFO - 📐 Diagonal: Using 59 1m candles for trendline detection
+2026-01-03 23:59:16.93
+b4878e92
+User
+2026-01-03 22:59:16,937 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=39.6
+2026-01-03 23:59:22.26
+b4878e92
+User
+2026-01-03 22:59:22,264 - chart_analyzer - INFO - Using cached 1m candles for 8eGysTQi...: 59 candles
+2026-01-03 23:59:22.26
+b4878e92
+User
+2026-01-03 22:59:22,265 - chart_analyzer - INFO - 📐 Diagonal: Using 59 1m candles for trendline detection
+2026-01-03 23:59:30.22
+b4878e92
+User
+2026-01-03 22:59:30,222 - chart_analyzer - INFO - 📊 S/R Analysis: Using 59 1m candles for accurate S/R detection
+2026-01-03 23:59:30.22
+b4878e92
+User
+2026-01-03 22:59:30,223 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=39.6
+2026-01-03 23:59:33.92
+b4878e92
+User
+2026-01-03 22:59:33,921 - chart_analyzer - INFO - Using cached 1m candles for 55CoRkCh...: 59 candles
+2026-01-03 23:59:37.60
+b4878e92
+User
+2026-01-03 22:59:37,603 - chart_analyzer - INFO - Using cached 1m candles for 9BS9MWW6...: 59 candles
+2026-01-03 23:59:37.60
+b4878e92
+User
+2026-01-03 22:59:37,604 - chart_analyzer - INFO - 📊 S/R Analysis: Using 59 1m candles for accurate S/R detection
+2026-01-03 23:59:37.60
+b4878e92
+User
+2026-01-03 22:59:37,606 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=39.6
+2026-01-03 23:59:42.81
+b4878e92
+User
+2026-01-03 22:59:42,813 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 58 1m candles for Dk2pDpyS...
+2026-01-03 23:59:42.81
+b4878e92
+User
+2026-01-03 22:59:42,813 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 58 REAL 1m candles for Dk2pDpyS... (FREE)
+2026-01-03 23:59:42.81
+b4878e92
+User
+2026-01-03 22:59:42,815 - chart_analyzer - INFO - 📊 S/R Analysis: Using 58 1m candles for accurate S/R detection
+2026-01-03 23:59:42.81
+b4878e92
+User
+2026-01-03 22:59:42,816 - chart_analyzer - INFO - 📐 Diagonal: Using 58 1m candles for trendline detection
+2026-01-03 23:59:42.81
+b4878e92
+User
+2026-01-03 22:59:42,817 - chart_analyzer - INFO - 📊 RSI calculated from 58 real 1m candles: RSI=51.0
+2026-01-04 00:00:04.47
+b4878e92
+User
+2026-01-03 23:00:04,472 - chart_analyzer - INFO - Using cached 1m candles for Ajfx2Ljm...: 58 candles

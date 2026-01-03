@@ -1,0 +1,96 @@
+2026-01-03 23:51:57.32
+b4878e92
+User
+2026-01-03 22:51:57,323 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000017, peak_distance=-44.4%, h1_change=183.0%, velocity_h1=183.00%/hr, entry_signal=AVOID_OVEREXTENDED
+2026-01-03 23:51:57.32
+b4878e92
+User
+2026-01-03 22:51:57,326 - chart_analyzer - INFO - 📊 RSI calculated from 55 real 1m candles: RSI=97.0
+2026-01-03 23:52:05.23
+b4878e92
+User
+2026-01-03 22:52:05,236 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000023, peak_distance=-42.6%, h1_change=776.0%, velocity_h1=776.00%/hr, entry_signal=AVOID_OVEREXTENDED
+2026-01-03 23:55:15.74
+b4878e92
+User
+2026-01-03 22:55:15,740 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000116, peak_distance=-0.6%, h1_change=1.0%, velocity_h1=0.99%/hr, entry_signal=NEUTRAL
+2026-01-03 23:55:17.01
+b4878e92
+User
+2026-01-03 22:55:17,014 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=39.6
+2026-01-03 23:55:22.47
+b4878e92
+User
+2026-01-03 22:55:22,469 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000104, peak_distance=-0.5%, h1_change=0.9%, velocity_h1=0.88%/hr, entry_signal=NEUTRAL
+2026-01-03 23:55:23.27
+b4878e92
+User
+2026-01-03 22:55:23,276 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=39.6
+2026-01-03 23:55:27.50
+b4878e92
+User
+2026-01-03 22:55:27,505 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000101, peak_distance=0.2%, h1_change=1.6%, velocity_h1=1.59%/hr, entry_signal=NEUTRAL
+2026-01-03 23:55:32.93
+b4878e92
+User
+2026-01-03 22:55:32,935 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000092, peak_distance=-0.3%, h1_change=1.1%, velocity_h1=1.10%/hr, entry_signal=NEUTRAL
+2026-01-03 23:55:57.95
+b4878e92
+User
+2026-01-03 22:55:57,958 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000067, peak_distance=16.9%, h1_change=17.6%, velocity_h1=17.65%/hr, entry_signal=NEUTRAL
+2026-01-03 23:55:58.26
+b4878e92
+User
+2026-01-03 22:55:58,269 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=26.4
+2026-01-03 23:56:03.39
+b4878e92
+User
+2026-01-03 22:56:03,398 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000037, peak_distance=-12.3%, h1_change=290.0%, velocity_h1=290.00%/hr, entry_signal=AVOID_OVEREXTENDED
+2026-01-03 23:56:09.29
+b4878e92
+User
+2026-01-03 22:56:09,299 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000023, peak_distance=-42.6%, h1_change=776.0%, velocity_h1=776.00%/hr, entry_signal=AVOID_OVEREXTENDED
+2026-01-03 23:56:09.30
+b4878e92
+User
+2026-01-03 22:56:09,301 - chart_analyzer - INFO - 📊 RSI calculated from 33 real 1m candles: RSI=48.7
+2026-01-03 23:59:16.93
+b4878e92
+User
+2026-01-03 22:59:16,933 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000116, peak_distance=-0.6%, h1_change=1.0%, velocity_h1=0.99%/hr, entry_signal=NEUTRAL
+2026-01-03 23:59:16.93
+b4878e92
+User
+2026-01-03 22:59:16,937 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=39.6
+2026-01-03 23:59:22.26
+b4878e92
+User
+2026-01-03 22:59:22,263 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000104, peak_distance=-0.5%, h1_change=0.9%, velocity_h1=0.88%/hr, entry_signal=NEUTRAL
+2026-01-03 23:59:30.22
+b4878e92
+User
+2026-01-03 22:59:30,223 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=39.6
+2026-01-03 23:59:33.92
+b4878e92
+User
+2026-01-03 22:59:33,921 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000091, peak_distance=0.1%, h1_change=1.2%, velocity_h1=1.19%/hr, entry_signal=CAUTION_EXTENDED
+2026-01-03 23:59:37.60
+b4878e92
+User
+2026-01-03 22:59:37,603 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000076, peak_distance=-0.1%, h1_change=1.5%, velocity_h1=1.54%/hr, entry_signal=CAUTION_EXTENDED
+2026-01-03 23:59:37.60
+b4878e92
+User
+2026-01-03 22:59:37,606 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=39.6
+2026-01-03 23:59:42.01
+b4878e92
+User
+2026-01-03 22:59:42,017 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000047, peak_distance=41.6%, h1_change=-12.2%, velocity_h1=-12.22%/hr, entry_signal=NEUTRAL
+2026-01-03 23:59:42.81
+b4878e92
+User
+2026-01-03 22:59:42,817 - chart_analyzer - INFO - 📊 RSI calculated from 58 real 1m candles: RSI=51.0
+2026-01-04 00:00:04.47
+b4878e92
+User
+2026-01-03 23:00:04,472 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000037, peak_distance=-12.3%, h1_change=290.0%, velocity_h1=290.00%/hr, entry_signal=AVOID_OVEREXTENDED

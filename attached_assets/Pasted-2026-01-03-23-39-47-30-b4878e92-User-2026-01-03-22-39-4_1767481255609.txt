@@ -1,0 +1,99 @@
+2026-01-03 23:39:47.30
+b4878e92
+User
+2026-01-03 22:39:47,302 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $105,311 → $105,328 for Io Codex_AI_COin LAYer (using accurate on-chain data (was $105,311))
+2026-01-03 23:39:47.30
+b4878e92
+User
+2026-01-03 22:39:47,303 - start_bot - INFO - 🔍 Real-time market validation for Io Codex_AI_COin LAYer
+2026-01-03 23:39:47.30
+b4878e92
+User
+2026-01-03 22:39:47,303 - start_bot - INFO - ✅ Data corrected by DexScreener for Io Codex_AI_COin LAYer
+2026-01-03 23:39:47.30
+b4878e92
+User
+2026-01-03 22:39:47,303 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Io Codex_AI_COin LAYer (mature, 7.9h): Volume ratio 117.24x, threshold 45.0x, all checks passed
+2026-01-03 23:39:47.30
+b4878e92
+User
+2026-01-03 22:39:47,303 - bulletproof_volume_guard - WARNING - ⚠️ [HIGH_VOLUME] Io Codex_AI_COin LAYer (mature, 7.9h): 117.2x vol/MC (threshold: 45.0x) - ALLOWING (Pump.fun protected)
+2026-01-03 23:39:47.30
+b4878e92
+User
+2026-01-03 22:39:47,303 - bulletproof_volume_guard - WARNING - ⚠️ [HIGH_5MIN_VOL] Io Codex_AI_COin LAYer (mature, 7.9h): 147.0x 5min spike (threshold: 45.0x) - ALLOWING (Pump.fun protected)
+2026-01-03 23:39:47.34
+b4878e92
+User
+2026-01-03 22:39:47,344 - start_bot - INFO - ✅ VOLUME STAGE PASSED: Io Codex_AI_COin LAYer - Vol/MC: 117.2x, Liq/MC: 30.3%
+2026-01-03 23:39:47.34
+b4878e92
+User
+2026-01-03 22:39:47,344 - start_bot - INFO - 📈 Analyzing chart trends for Io Codex_AI_COin LAYer
+2026-01-03 23:39:52.63
+b4878e92
+User
+2026-01-03 22:39:52,629 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for Io Codex_AI_COin LAYer: Security BLOCKED by unknown: PUMPSWAP_UNLOCKED_LP: RugCheck: LP burned 100.0%
+2026-01-03 23:43:56.69
+b4878e92
+User
+2026-01-03 22:43:56,698 - start_bot - INFO - 📊 CHART ANALYSIS: Io Codex_AI_COin LAYer - bullish trend (score: 3, stage: growth)
+2026-01-03 23:43:56.69
+b4878e92
+User
+2026-01-03 22:43:56,699 - start_bot - INFO - 🔒 Running Pump.fun security verification for Io Codex_AI_COin LAYer (📅 Standard Mode)
+2026-01-03 23:43:57.17
+b4878e92
+User
+2026-01-03 22:43:57,172 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for Io Codex_AI_COin LAYer: Security BLOCKED by unknown: PUMPSWAP_UNLOCKED_LP: RugCheck: LP burned 100.0%
+2026-01-03 23:47:43.42
+b4878e92
+User
+2026-01-03 22:47:43,423 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Io Codex_AI_COin LAYer - retry system candidate
+2026-01-03 23:47:43.42
+b4878e92
+User
+2026-01-03 22:47:43,424 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: Io Codex_AI_COin LAYer
+2026-01-03 23:47:43.42
+b4878e92
+User
+2026-01-03 22:47:43,425 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Io Codex_AI_COin LAYer - allowing processing
+2026-01-03 23:47:43.42
+b4878e92
+User
+2026-01-03 22:47:43,427 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Io Codex_AI_COin LAYer passed all deduplication layers
+2026-01-03 23:47:43.42
+b4878e92
+User
+2026-01-03 22:47:43,427 - start_bot - INFO - 💾 Saved Io Codex_AI_COin LAYer (ANN3RswK...) to memory to prevent reprocessing
+2026-01-03 23:47:43.42
+b4878e92
+User
+2026-01-03 22:47:43,428 - start_bot - INFO - 🔍 Verifying data with DexScreener for Io Codex_AI_COin LAYer
+2026-01-03 23:47:43.49
+b4878e92
+User
+2026-01-03 22:47:43,492 - start_bot - INFO - ✅ Data corrected by DexScreener for Io Codex_AI_COin LAYer
+2026-01-03 23:47:43.49
+b4878e92
+User
+2026-01-03 22:47:43,492 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Io Codex_AI_COin LAYer: MC=$350,048, Liquidity=$106,390 (Ratio: 3.3x)
+2026-01-03 23:47:43.49
+b4878e92
+User
+2026-01-03 22:47:43,492 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $106,317 → $106,390 for Io Codex_AI_COin LAYer (using accurate on-chain data (was $106,317))
+2026-01-03 23:47:43.49
+b4878e92
+User
+2026-01-03 22:47:43,492 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $181,690 for Io Codex_AI_COin LAYer (missing data)
+2026-01-03 23:47:43.49
+b4878e92
+User
+2026-01-03 22:47:43,492 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Io Codex_AI_COin LAYer (missing data)
+2026-01-03 23:47:43.49
+b4878e92
+User
+2026-01-03 22:47:43,492 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $41,109,346 for Io Codex_AI_COin LAYer (missing data)
+2026-01-03 23:47:43.49
+b4878e92
+User
