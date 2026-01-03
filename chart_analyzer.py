@@ -2332,6 +2332,28 @@ class ChartAnalyzer:
                        f"desc_res={desc_res} asc_sup={asc_sup} "
                        f"breakout={diagonal_analysis.get('breakout_type', 'none')}")
             
+            # 🔥 Jan 3, 2026 FIX: Calculate RSI from real candle data (not synthetic price_history)
+            # The original indicators dict is calculated from DexScreener data (only 4-5 points)
+            # But DexPaprika gives us 59+ real 1m candles - use those for accurate RSI!
+            if candle_data and len(candle_prices) >= 14:
+                # Calculate RSI from REAL candle data
+                candle_rsi = self._calculate_rsi(candle_prices, period=14)
+                if candle_rsi is not None:
+                    indicators['rsi'] = candle_rsi
+                    indicators['rsi_overbought'] = candle_rsi > 70
+                    indicators['rsi_oversold'] = candle_rsi < 30
+                    logger.info(f"📊 RSI calculated from {len(candle_prices)} real 1m candles: RSI={candle_rsi:.1f}")
+                else:
+                    logger.warning(f"⚠️ RSI calculation failed despite {len(candle_prices)} candles")
+            elif candle_data and len(candle_prices) >= 6:
+                # Fallback: Shortened RSI for fewer candles
+                candle_rsi = self._calculate_rsi(candle_prices, period=min(6, len(candle_prices)))
+                if candle_rsi is not None:
+                    indicators['rsi'] = candle_rsi
+                    indicators['rsi_overbought'] = candle_rsi > 70
+                    indicators['rsi_oversold'] = candle_rsi < 30
+                    logger.info(f"📊 RSI (shortened) from {len(candle_prices)} candles: RSI={candle_rsi:.1f}")
+            
             # 🆕 Dec 29, 2025: RSI Divergence Detection for Confluence Exit Scorer
             rsi_divergence = {}
             if candle_data and len(candle_prices) >= 14:

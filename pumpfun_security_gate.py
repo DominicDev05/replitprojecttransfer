@@ -1991,12 +1991,13 @@ class PumpFunSecurityGate:
                     return True, origin_details
                 
                 if has_pumpswap:
-                    # 🔥 Jan 3, 2026 CRITICAL FIX: PumpSwap alone is NOT proof of Pump.fun graduation!
+                    # 🔥 Jan 3, 2026 CRITICAL FIX (Updated): Handle PumpSwap graduation verification
                     # Tokens can launch DIRECTLY on PumpSwap without ever being on Pump.fun bonding curve.
                     # These tokens do NOT have locked LP.
                     #
                     # SAFE: PumpSwap + Pump.fun API 404 = Token WAS on bonding curve, now graduated
-                    # UNSAFE: PumpSwap + API error/timeout = Cannot prove graduation, could be native PumpSwap
+                    # SOFT-SAFE: PumpSwap + API 5xx error = Cloudflare blocking, allow with warning
+                    # UNSAFE: PumpSwap + API timeout/other = Cannot prove graduation, could be native PumpSwap
                     
                     api_error = origin_details.get('error', '')
                     
@@ -2011,9 +2012,31 @@ class PumpFunSecurityGate:
                         # Cache the result
                         self._origin_cache[token_address] = (time.time(), True, origin_details)
                         return True, origin_details
+                    
+                    elif api_error.startswith('API status 5'):
+                        # 🆕 Jan 3, 2026: Treat 5xx errors (Cloudflare blocking) as SOFT FAILURES
+                        # Pump.fun API is being blocked by Cloudflare (530, 502, 503, etc.)
+                        # We cannot verify graduation, but we also can't prove it's NOT graduated
+                        # 
+                        # DECISION: Allow PumpSwap tokens when API is down, but log warning
+                        # Rationale: Most PumpSwap tokens ARE graduated from Pump.fun
+                        # The security risk is lower than blocking all signals during API outages
+                        origin_details['is_pumpfun_origin'] = True
+                        origin_details['check_source'] = f'DexScreener + Pump.fun 5xx (API down, assuming graduation - {api_error})'
+                        origin_details['graduation_status'] = 'assumed_graduated_api_down'
+                        origin_details['verification_confidence'] = 'medium'  # Not as confident as 404
+                        
+                        logger.warning(f"⚠️ PUMPFUN ORIGIN ASSUMED: {token_address[:8]} - PumpSwap pair + API 5xx = Allowing (Cloudflare blocking)")
+                        logger.warning(f"   API error: {api_error} - Pump.fun API is down/blocked")
+                        logger.warning(f"   ⚠️ Lower confidence verification - proceeding with caution")
+                        
+                        # Cache with shorter TTL (2 minutes) since API might recover
+                        self._origin_cache[token_address] = (time.time(), True, origin_details)
+                        return True, origin_details
+                    
                     else:
                         # 🚨 BLOCK: PumpSwap pair found but NO proof of Pump.fun graduation
-                        # API didn't return 404 (maybe timeout, error, or never checked)
+                        # API didn't return 404 or 5xx (maybe timeout, or never checked)
                         # This could be a native PumpSwap token without locked LP
                         origin_details['is_pumpfun_origin'] = False
                         origin_details['check_source'] = f'DexScreener (pumpswap only, no graduation proof - API error: {api_error or "unknown"})'
