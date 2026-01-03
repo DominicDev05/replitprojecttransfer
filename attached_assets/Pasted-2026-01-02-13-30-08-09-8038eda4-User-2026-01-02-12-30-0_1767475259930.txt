@@ -1,0 +1,88 @@
+2026-01-02 13:30:08.09
+8038eda4
+User
+2026-01-02 12:30:08,091 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for sawmali at -33.9% ROI, reason: AI Full Exit: Full exit: risk management. Final ROI: -33.9% (from_active_monitoring=True) - Signal type: SELL
+2026-01-02 15:11:04.07
+8038eda4
+User
+2026-01-02 14:11:04,078 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for The Fruit Cat at -48.3% ROI, reason: AI Full Exit: Full exit: 🚨 SEVERE ATH DUMP: -48.3% from ATH (0%). Final ROI: -48.3% (from_active_monitoring=True) - Signal type: SELL
+2026-01-02 15:54:49.64
+8038eda4
+User
+2026-01-02 14:54:49,649 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for IRS-Chan at -64.0% ROI, reason: Emergency Failsafe: 64.0% drawdown at -64.0% ROI (Learned threshold) (from_active_monitoring=True) - Signal type: SELL
+2026-01-02 16:29:48.94
+8038eda4
+User
+2026-01-02 15:29:48,945 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for SOLAMA at 178.8% ROI, reason: AI Full Exit (100%): Full exit: risk management. Final ROI: +178.8%. Final ROI: +178.8% (from_active_monitoring=True) - Signal type: TAKE_PROFIT
+2026-01-02 16:45:43.92
+8038eda4
+User
+🚀 [TRACE] send_full_exit CALLED for SOLAMA at 178.8% ROI, reason: AI Full Exit (100%): Full exit: risk management. Final ROI: +178.8%. Final ROI: +178.8% (from_active_monitoring=True) - Signal type: TAKE_PROFIT
+2026-01-02 20:57:28.54
+8038eda4
+User
+🚀 [TRACE] send_full_exit CALLED for Average Whale Fan at -55.3% ROI, reason: AI Full Exit: Full exit: risk management. Final ROI: -55.3% (from_active_monitoring=True) - Signal type: SELL
+2026-01-02 23:17:14.97
+8038eda4
+User
+2026-01-02 22:17:14,974 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for laying at -54.3% ROI, reason: Emergency Failsafe: 60.6% drawdown at -54.3% ROI (Learned threshold) (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 04:18:18.05
+d168148a
+User
+2026-01-03 03:18:18,052 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Hey Grok at -24.3% ROI, reason: AI Full Exit: Full exit: risk management. Final ROI: -24.3% (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 04:30:08.01
+d168148a
+User
+🚀 [TRACE] send_full_exit CALLED for Hey Grok at -24.3% ROI, reason: AI Full Exit: Full exit: risk management. Final ROI: -24.3% (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 05:39:27.03
+d168148a
+User
+2026-01-03 04:39:27,030 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for The Worst Investor at -60.0% ROI, reason: Emergency Failsafe: 60.0% drawdown at -60.0% ROI (Learned threshold) (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 06:50:27.24
+d168148a
+User
+2026-01-03 05:50:27,248 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Grok Brainrot at -54.3% ROI, reason: Emergency Failsafe: 63.9% drawdown at -54.3% ROI (Learned threshold) (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 07:07:02.35
+d168148a
+User
+🚀 [TRACE] send_full_exit CALLED for Grok Brainrot at -54.3% ROI, reason: Emergency Failsafe: 63.9% drawdown at -54.3% ROI (Learned threshold) (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 07:50:38.53
+d168148a
+User
+2026-01-03 06:50:38,537 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for whitepaper at -55.4% ROI, reason: Emergency Failsafe: 66.2% drawdown at -55.4% ROI (Learned threshold) (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 08:02:28.78
+d168148a
+User
+🚀 [TRACE] send_full_exit CALLED for whitepaper at -55.4% ROI, reason: Emergency Failsafe: 66.2% drawdown at -55.4% ROI (Learned threshold) (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 14:05:01.91
+7ba4fae2
+User
+2026-01-03 13:05:01,910 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for One Rainmaker at -96.4% ROI, reason: Death Spiral Pattern Detected (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 14:28:31.80
+c72ca490
+User
+2026-01-03 13:28:31,801 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Flying Cocaine Dictator at -89.6% ROI, reason: Death Spiral Pattern Detected (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 15:28:00.79
+c72ca490
+User
+2026-01-03 14:28:00,794 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for New Currency at -97.5% ROI, reason: Death Spiral Pattern Detected (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 15:28:00.79
+c72ca490
+User
+🚀 [TRACE] send_full_exit CALLED for Flying Cocaine Dictator at -89.6% ROI, reason: Death Spiral Pattern Detected (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 17:41:19.93
+c72ca490
+User
+2026-01-03 16:41:19,931 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Rugged Individualism at -48.4% ROI, reason: Emergency Failsafe: 60.9% drawdown at -48.4% ROI (Learned threshold) (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 17:51:42.35
+c72ca490
+User
+2026-01-03 16:51:42,356 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Governor of Venezuela at -50.0% ROI, reason: Emergency Failsafe: 61.9% drawdown at -50.0% ROI (Learned threshold) (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 18:51:20.17
+c72ca490
+User
+2026-01-03 17:51:20,171 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Marlee at -61.7% ROI, reason: Emergency Failsafe: 63.3% drawdown at -61.7% ROI (Learned threshold) (from_active_monitoring=True) - Signal type: SELL
+2026-01-03 19:08:58.07
+c72ca490
+User
+🚀 [TRACE] send_full_exit CALLED for Marlee at -61.7% ROI, reason: Emergency Failsafe: 63.3% drawdown at -61.7% ROI (Learned threshold) (from_active_monitoring=True) - Signal type: SELL

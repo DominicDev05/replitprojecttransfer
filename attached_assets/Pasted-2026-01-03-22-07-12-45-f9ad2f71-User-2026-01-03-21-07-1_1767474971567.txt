@@ -1,0 +1,88 @@
+2026-01-03 22:07:12.45
+f9ad2f71
+User
+2026-01-03 21:07:12,456 - chart_analyzer - INFO - 📊 S/R Analysis: Using 57 1m candles for accurate S/R detection
+2026-01-03 22:07:20.49
+f9ad2f71
+User
+2026-01-03 21:07:20,496 - chart_analyzer - INFO - 📊 S/R Analysis: Using 57 1m candles for accurate S/R detection
+2026-01-03 22:07:20.49
+f9ad2f71
+User
+2026-01-03 21:07:20,496 - chart_analyzer - INFO - 📐 Diagonal: Using 57 1m candles for trendline detection
+2026-01-03 22:10:33.16
+f9ad2f71
+User
+2026-01-03 21:10:33,163 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for 2soMmSGQ...
+2026-01-03 22:10:33.16
+f9ad2f71
+User
+2026-01-03 21:10:33,164 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 59 REAL 1m candles for 2soMmSGQ... (FREE)
+2026-01-03 22:10:33.16
+f9ad2f71
+User
+2026-01-03 21:10:33,165 - chart_analyzer - INFO - 📐 Diagonal: Using 59 1m candles for trendline detection
+2026-01-03 22:10:33.16
+f9ad2f71
+User
+2026-01-03 21:10:33,165 - chart_analyzer - INFO - 📊 S/R Analysis: Using 59 1m candles for accurate S/R detection
+2026-01-03 22:10:38.81
+f9ad2f71
+User
+2026-01-03 21:10:38,815 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for ANN3RswK...
+2026-01-03 22:10:38.81
+f9ad2f71
+User
+2026-01-03 21:10:38,815 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 59 REAL 1m candles for ANN3RswK... (FREE)
+2026-01-03 22:10:38.81
+f9ad2f71
+User
+2026-01-03 21:10:38,817 - chart_analyzer - INFO - 📐 Diagonal: Using 59 1m candles for trendline detection
+2026-01-03 22:10:38.81
+f9ad2f71
+User
+2026-01-03 21:10:38,817 - chart_analyzer - INFO - 📊 S/R Analysis: Using 59 1m candles for accurate S/R detection
+2026-01-03 22:10:42.55
+f9ad2f71
+User
+2026-01-03 21:10:42,557 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 59 REAL 1m candles for 55CoRkCh... (FREE)
+2026-01-03 22:10:42.55
+f9ad2f71
+User
+2026-01-03 21:10:42,556 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for 55CoRkCh...
+2026-01-03 22:10:42.55
+f9ad2f71
+User
+2026-01-03 21:10:42,559 - chart_analyzer - INFO - 📐 Diagonal: Using 59 1m candles for trendline detection
+2026-01-03 22:10:42.55
+f9ad2f71
+User
+2026-01-03 21:10:42,559 - chart_analyzer - INFO - 📊 S/R Analysis: Using 59 1m candles for accurate S/R detection
+2026-01-03 22:10:43.96
+f9ad2f71
+User
+2026-01-03 21:10:43,965 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for 9BS9MWW6...
+2026-01-03 22:10:50.47
+f9ad2f71
+User
+2026-01-03 21:10:50,473 - chart_analyzer - INFO - 📐 Diagonal: Using 57 1m candles for trendline detection
+2026-01-03 22:10:55.58
+f9ad2f71
+User
+2026-01-03 21:10:55,583 - chart_analyzer - INFO - Using cached 1m candles for qVd6LzAy...: 50 candles
+2026-01-03 22:10:55.58
+f9ad2f71
+User
+2026-01-03 21:10:55,584 - chart_analyzer - INFO - 📐 Diagonal: Using 50 1m candles for trendline detection
+2026-01-03 22:13:58.20
+f9ad2f71
+User
+2026-01-03 21:13:58,203 - chart_analyzer - INFO - Using cached 1m candles for 2soMmSGQ...: 59 candles
+2026-01-03 22:13:58.20
+f9ad2f71
+User
+2026-01-03 21:13:58,204 - chart_analyzer - INFO - 📊 S/R Analysis: Using 59 1m candles for accurate S/R detection
+2026-01-03 22:13:58.20
+f9ad2f71
+User
+2026-01-03 21:13:58,205 - chart_analyzer - INFO - 📐 Diagonal: Using 59 1m candles for trendline detection

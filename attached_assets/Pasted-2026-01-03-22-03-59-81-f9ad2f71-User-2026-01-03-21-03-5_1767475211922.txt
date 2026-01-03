@@ -1,0 +1,92 @@
+2026-01-03 22:03:59.81
+f9ad2f71
+User
+2026-01-03 21:03:59,810 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for Venezuela Libre: Security BLOCKED by holders: insider_cluster_blocked (cluster_size=3, cluster_percentage=0.4118517342948139, source_wallet=CoPyPPWdm8SirumaAEe8S68nSJpHYhguN2L5i2YGxLB)
+2026-01-03 22:04:07.45
+f9ad2f71
+User
+2026-01-03 21:04:07,453 - start_bot - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Where’s my fucking money? (Dk2pDpyS...)
+2026-01-03 22:07:12.41
+f9ad2f71
+User
+2026-01-03 21:07:12,411 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for ZKROLLup Kalshi_AI_COin flash: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': '8eGysTQiJK5HLCkz6TBKf3WFUvyKzafWhPeWZyCbeses', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_PUMPSWAP', 'check_source': 'DexScreener (pumpswap only, no graduation proof - API error: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-03 22:07:20.44
+f9ad2f71
+User
+2026-01-03 21:07:20,443 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for Venezuela Libre: Security BLOCKED by unknown: PUMPSWAP_UNLOCKED_LP: RugCheck: LP burned 100.0%
+2026-01-03 22:07:25.28
+f9ad2f71
+User
+2026-01-03 21:07:25,280 - start_bot - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Where’s my fucking money? (Dk2pDpyS...)
+2026-01-03 22:07:27.53
+f9ad2f71
+User
+2026-01-03 21:07:27,533 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for USD1 on Pump.: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': 'qVd6LzAy9iaPVULNL5v5An896Eiy1PK9NN11u2WJoLp', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_PUMPSWAP', 'check_source': 'DexScreener (pumpswap only, no graduation proof - API error: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap']}, dex_id=pumpswap)
+2026-01-03 22:10:33.16
+f9ad2f71
+User
+2026-01-03 21:10:33,169 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: 2soMmSGQ - Not a Pump.fun origin token!
+2026-01-03 22:10:33.71
+f9ad2f71
+User
+2026-01-03 21:10:33,711 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for JPYxSol_AI UNit SWAP: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': '2soMmSGQzWMuRtucfMFvreueQitMyjXLMY1ZwxJyhr8P', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_PUMPSWAP', 'check_source': 'DexScreener (pumpswap only, no graduation proof - API error: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-03 22:10:38.82
+f9ad2f71
+User
+2026-01-03 21:10:38,820 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: ANN3RswK - Not a Pump.fun origin token!
+2026-01-03 22:10:39.30
+f9ad2f71
+User
+2026-01-03 21:10:39,302 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for Io Codex_AI_COin LAYer: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': 'ANN3RswKwzMDmAqYWXYBhzTNdEPaPX2Umr1qtvy7z1M4', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_PUMPSWAP', 'check_source': 'DexScreener (pumpswap only, no graduation proof - API error: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-03 22:10:42.56
+f9ad2f71
+User
+2026-01-03 21:10:42,561 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: 55CoRkCh - Not a Pump.fun origin token!
+2026-01-03 22:10:43.04
+f9ad2f71
+User
+2026-01-03 21:10:43,045 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for PARAllel Ai Files__AI__COins: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': '55CoRkCh6euFB9RRqKfGPPSUwc7dA55SParm4rXgNP2M', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_PUMPSWAP', 'check_source': 'DexScreener (pumpswap only, no graduation proof - API error: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-03 22:10:49.59
+f9ad2f71
+User
+2026-01-03 21:10:49,591 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for Venezuela Libre: Security BLOCKED by unknown: PUMPSWAP_UNLOCKED_LP: RugCheck: LP burned 100.0%
+2026-01-03 22:10:55.52
+f9ad2f71
+User
+2026-01-03 21:10:55,523 - start_bot - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Where’s my fucking money? (Dk2pDpyS...)
+2026-01-03 22:10:55.58
+f9ad2f71
+User
+2026-01-03 21:10:55,587 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: qVd6LzAy - Not a Pump.fun origin token!
+2026-01-03 22:13:58.20
+f9ad2f71
+User
+2026-01-03 21:13:58,208 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: 2soMmSGQ - Not a Pump.fun origin token!
+2026-01-03 22:14:08.57
+f9ad2f71
+User
+2026-01-03 21:14:08,572 - start_bot - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Where’s my fucking money? (Dk2pDpyS...)
+2026-01-03 22:17:14.13
+f9ad2f71
+User
+2026-01-03 21:17:14,137 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: 2soMmSGQ - Not a Pump.fun origin token!
+2026-01-03 22:17:17.77
+f9ad2f71
+User
+2026-01-03 21:17:17,776 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: 9GsAQttG - Not a Pump.fun origin token!
+2026-01-03 22:17:18.34
+f9ad2f71
+User
+2026-01-03 21:17:18,345 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for L3 Venezuela_Libre_coin BAse: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': '9GsAQttGp9uz4qEq3Np3GXu9LVTuNnDt53ALrqNygPCi', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_PUMPSWAP', 'check_source': 'DexScreener (pumpswap only, no graduation proof - API error: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-03 22:17:22.69
+f9ad2f71
+User
+2026-01-03 21:17:22,691 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for PARAllel Ai Files__AI__COins: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': '55CoRkCh6euFB9RRqKfGPPSUwc7dA55SParm4rXgNP2M', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_PUMPSWAP', 'check_source': 'DexScreener (pumpswap only, no graduation proof - API error: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-03 22:17:28.52
+f9ad2f71
+User
+2026-01-03 21:17:28,525 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for Venezuela Libre: Security BLOCKED by unknown: PUMPSWAP_UNLOCKED_LP: RugCheck: LP burned 100.0%
+2026-01-03 22:17:42.81
+f9ad2f71
+User
+2026-01-03 21:17:42,813 - start_bot - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): Where’s my fucking money? (Dk2pDpyS...)

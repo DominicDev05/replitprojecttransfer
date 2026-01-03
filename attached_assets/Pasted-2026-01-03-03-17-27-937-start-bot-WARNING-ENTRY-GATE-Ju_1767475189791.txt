@@ -1,0 +1,37 @@
+2026-01-03 03:17:27,937 - start_bot - WARNING - 🚫 ENTRY GATE: Justice for Marlee - Entry gates failed: NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk), RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 05:52:07.37
+d168148a
+User
+2026-01-03 04:52:07,378 - start_bot - WARNING - 🚫 ENTRY GATE: Kurumi-dead - Entry gates failed: BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30), RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 07:06:38.13
+d168148a
+User
+2026-01-03 06:06:38,139 - start_bot - WARNING - 🚫 ENTRY GATE: DumpOnTop - Entry gates failed: NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk), RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 08:53:27.89
+d168148a
+User
+2026-01-03 07:53:27,895 - start_bot - WARNING - 🚫 ENTRY GATE: AUTICOIN XMAS - Entry gates failed: NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk), RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 09:53:27.71
+d168148a
+User
+2026-01-03 08:53:27,719 - start_bot - WARNING - 🚫 ENTRY GATE: SuperBigote - Entry gates failed: RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 11:10:43.24
+d168148a
+User
+2026-01-03 10:10:43,240 - start_bot - WARNING - 🚫 ENTRY GATE: X All Bikini - Entry gates failed: RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 12:51:42.10
+d168148a
+User
+2026-01-03 11:51:42,102 - start_bot - WARNING - 🚫 ENTRY GATE: Peace President Trump - Entry gates failed: NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk), RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 12:56:12.40
+d168148a
+User
+2026-01-03 11:56:12,401 - start_bot - WARNING - 🚫 ENTRY GATE: venezuelascan - Entry gates failed: DESCENDING_RESISTANCE: -35.9% to descending resistance line, RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 13:59:37.35
+7ba4fae2
+User
+2026-01-03 12:59:37,354 - start_bot - WARNING - 🚫 ENTRY GATE: One Rainmaker - Entry gates failed: RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 14:17:33.69
+c72ca490
+User
+2026-01-03 13:17:33,699 - start_bot - WARNING - 🚫 ENTRY GATE: Flying Cocaine Dictator - Entry gates failed: RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety, DISTRIBUTION_PHASE: +384.6% pump detected, but currently in dump (lower highs + lower lows after peak)
