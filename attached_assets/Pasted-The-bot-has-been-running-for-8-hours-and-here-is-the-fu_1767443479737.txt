@@ -1,0 +1,26 @@
+The bot has been running for 8 hours and here is the full analysis: 
+Attached are all Telgeram signals! And the token_performance table for all these tokens: 
+
+LIZARD --> The entry was good because right fater that we pumped around 60%! Sadly we only took Profits fater the pump and that then only was around 15% ROI! The entire pumped happend 2 minutes after buying and we sold like 3 minutes after the pump! It was hard timing! well done, from the AI!
+
+HEYGROK --> This token was a pump and dump and we got in during the dump, thats why we had to sell 2 minutes after for -24%! Very bad play! 
+
+Marlee --> The entry was resonable we were either getting rejected there or pump to be one the safe side we invested and we got rejected but later it pumped so I understand the play there! Well done, what I am more suspious of is our Profit taking! All 3 TPs at the same time? Also we could have done 50% more ROI if we had just sold closer to the top! Looks like we still had the old system saying waiting for the damage to be done first? 
+
+MRWHALE --> I do not belive this is a real token, teh chart looks very manipulated, thats why I will not Analyze this token, even tho it id 30% roi! 
+
+TWI --> This token was a classic pump and dump! We invested on the dump, ity intressting these pump and dumps mostly all only last 1 hour but get huge volume and prices, but are really just pumps and big dumps! We lost 60% here, very bad play investing in these kind of charts! 
+
+Kurumi --> This token is intrestingit pumped hard at the beginning and then just went sideway but didnt have any more enegy I guess and then just dumped all at once! We should have sold at around 123k! Since there was the main support broken! Not sure why we kept on holding and losing more money -25% This play was bad, but it doesnt scream to me red flags! Its an acceptable loss that just happend!
+
+Grokrot --> This play was just stupid, the chart before is just a vertical pump! No real suport structure, invested when the chart dumps! We have a heavy negative trendline over us and no real support! A real trader wouldnt have invested in this, also the TP taking happened at the very worst place losing 50% here was bad and just dumb. This must be an issue in the logic, no expert would have invested there!
+
+DOT --> This play is again very similar to Grokrots play! We invested in a pump and dump during the dump! We had some support, but it just looked to much like a pump and dump so the support didnt hold, the negative trendline was to hard, thats why we lost money!
+
+TRAX --> The entry was good! The exit was bad! We took all 3 Tps just one minute apart and the lows of the entire pump! Proof our fixes yesterday didnt work! We pumped to 180k! We take all profits around 120K after that we pump to 250k! Bad play! We misssed out on 200% ROI HERE!
+
+whitepaper --> Bad Entry bad token! But this shows us the mistakes our Taking Profit has! We saw there was a strong bullish trendline we ride it to the top where was string resistance! The bot decided to NOT TAKE PROFITS! Atleast on TP should have been fired there! Then we dump like 80%! At  80k and 50k we have support but we didnt use the chace to exit there! We waited till absolute lows at 36k we decided to leave then!!! Way to late!
+
+
+
+I think this is enough analysis for now! We can clearly see pattern in our bots performance we have issues and they need to get fixed! 
