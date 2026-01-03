@@ -577,8 +577,12 @@ class EntryGates:
             return True, ""
             
         except Exception as e:
+            # 🔥 PHASE 3B FIX (Jan 3, 2026): FAIL-CLOSED on Wyckoff gate errors
             logger.error(f"   ❌ Wyckoff gate error: {e}")
-            return True, ""  # Don't block on errors
+            logger.warning(f"   🚫 FAIL-CLOSED: Blocking entry due to Wyckoff gate error")
+            token_data['wyckoff_blocked'] = True
+            token_data['wyckoff_error'] = str(e)
+            return False, f"WYCKOFF_ERROR: Gate failed - blocking for safety: {e}"
     
     def _check_rsi_overbought(self, chart_data: Optional[Dict[str, Any]],
                                token_data: Dict[str, Any]) -> Tuple[bool, str]:
@@ -612,6 +616,13 @@ class EntryGates:
         # Fallback to token_data if chart_data doesn't have it
         if rsi is None:
             rsi = token_data.get('rsi') or token_data.get('entry_rsi')
+        
+        # 🔥 PHASE 3A FIX (Jan 3, 2026): Treat RSI=50.0 as suspicious default value
+        # Expert diagnosis: chart_analyzer was returning 50.0 when data unavailable
+        # This masked the fail-closed behavior. Now we treat exact 50.0 as "no real data"
+        if rsi == 50.0:
+            logger.warning(f"   ⚠️ RSI Gate [{token_name}]: RSI=50.0 exactly - likely default value, treating as unavailable")
+            rsi = None
         
         # 🆕 Jan 2, 2026: FAIL-CLOSED - Block when RSI data unavailable
         # Without RSI data, we cannot assess overbought risk, so we BLOCK

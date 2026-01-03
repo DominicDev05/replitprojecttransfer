@@ -441,17 +441,24 @@ class ChartAnalyzer:
             
         return indicators
     
-    def _calculate_rsi(self, prices: List[float], period: int = 14) -> float:
+    def _calculate_rsi(self, prices: List[float], period: int = 14) -> Optional[float]:
         """
         EXPERT: Calculate Relative Strength Index (RSI)
-        Returns: RSI value between 0-100
+        
+        🔥 PHASE 3A FIX (Jan 3, 2026): Return None when data insufficient
+        Expert diagnosis: RSI always returned 50.0 (default), never blocked overbought entries.
+        Now returns None so entry gate can fail-closed.
+        
+        Returns: RSI value between 0-100, or None if insufficient data
         """
         try:
             if len(prices) < period:
                 period = len(prices)
             
             if period < 2:
-                return 50.0  # Neutral if not enough data
+                # 🔥 FIX: Return None, not 50.0 - let entry gate fail-closed
+                logger.warning(f"RSI calculation: insufficient data ({len(prices)} prices, need 2+)")
+                return None
             
             # Calculate price changes
             deltas = [prices[i] - prices[i-1] for i in range(1, len(prices))]
@@ -466,7 +473,7 @@ class ChartAnalyzer:
             
             # Calculate RS and RSI
             if avg_loss == 0:
-                return 100.0 if avg_gain > 0 else 50.0
+                return 100.0 if avg_gain > 0 else None  # 🔥 FIX: None instead of 50.0
             
             rs = avg_gain / avg_loss
             rsi = 100 - (100 / (1 + rs))
@@ -475,7 +482,7 @@ class ChartAnalyzer:
             
         except Exception as e:
             logger.error(f"Error calculating RSI: {e}")
-            return 50.0  # Return neutral on error
+            return None  # 🔥 FIX: Return None on error
     
     def calculate_support_resistance(self, prices: List[float], current_price: float) -> Dict[str, Any]:
         """

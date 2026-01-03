@@ -64,7 +64,8 @@ class ConfluenceExitScorer:
     This replaces the reactive "ATH DUMP" logic with proactive technical analysis.
     """
     
-    # Signal weights (total potential: 100 points)
+    # Signal weights (total potential: 115 points)
+    # 🔥 PHASE 4 (Jan 3, 2026): Added ATH proximity signal for anticipatory exits
     WEIGHTS = {
         'fib_proximity': 15,      # Approaching Fibonacci extension
         'rsi_divergence': 20,     # Bearish RSI divergence
@@ -72,6 +73,7 @@ class ConfluenceExitScorer:
         'at_resistance': 15,      # At resistance zone
         'trendline_break': 20,    # Ascending support broken
         'bearish_pattern': 15,    # Bearish chart pattern forming
+        'ath_proximity': 15,      # 🆕 PHASE 4: Near session high with overbought RSI
     }
     
     # Hold override (subtracts from score)
@@ -154,19 +156,28 @@ class ConfluenceExitScorer:
         signal_breakdown['bearish_pattern'] = bearish_pattern_score
         
         # ============================================================
-        # HOLD OVERRIDE: Bullish Continuation Pattern (-30 pts)
+        # SIGNAL 7: ATH Proximity (15 pts max) - PHASE 4
+        # Anticipatory exit signal when near session highs + overbought RSI
         # ============================================================
-        hold_override_active, hold_override_reason = self._check_hold_override(
-            tracking_state, chart_analysis
+        ath_proximity_score = self._score_ath_proximity(tracking_state, current_price, chart_analysis)
+        signal_breakdown['ath_proximity'] = ath_proximity_score
+        
+        # ============================================================
+        # HOLD OVERRIDE: Bullish Continuation Pattern (scaled by ROI)
+        # 🔥 PHASE 2 FIX (Jan 3, 2026): Override scales DOWN at high ROI
+        # Expert diagnosis: -30 pts override fires at 668% ROI, suppressing exits
+        # ============================================================
+        hold_override_active, hold_override_reason, hold_override_penalty = self._check_hold_override(
+            tracking_state, chart_analysis, current_roi
         )
         
         # Calculate total score
         total_score = sum(signal_breakdown.values())
         
-        # Apply hold override penalty
-        if hold_override_active:
-            total_score = max(0, total_score - self.HOLD_OVERRIDE_PENALTY)
-            logger.info(f"🛡️ HOLD OVERRIDE: {hold_override_reason} (-{self.HOLD_OVERRIDE_PENALTY} pts)")
+        # Apply hold override penalty (now scaled by ROI)
+        if hold_override_active and hold_override_penalty > 0:
+            total_score = max(0, total_score - hold_override_penalty)
+            logger.info(f"🛡️ HOLD OVERRIDE: {hold_override_reason} (-{hold_override_penalty:.0f} pts, ROI={current_roi:.1f}%)")
         
         # Determine action based on score
         action = self._determine_action(total_score, trendline_score, tracking_state)
@@ -187,10 +198,11 @@ class ConfluenceExitScorer:
             reasoning=reasoning
         )
         
-        logger.info(f"📊 CONFLUENCE SCORE: {total_score:.1f}/100 → {action.value}")
+        logger.info(f"📊 CONFLUENCE SCORE: {total_score:.1f}/115 → {action.value}")
         logger.info(f"   📈 Fib: {fib_score:.1f}, RSI Div: {rsi_divergence_score:.1f}, "
                    f"Vol: {volume_score:.1f}, Res: {resistance_score:.1f}, "
-                   f"Trend: {trendline_score:.1f}, Pattern: {bearish_pattern_score:.1f}")
+                   f"Trend: {trendline_score:.1f}, Pattern: {bearish_pattern_score:.1f}, "
+                   f"ATH: {ath_proximity_score:.1f}")
         
         return result
     
@@ -396,28 +408,137 @@ class ConfluenceExitScorer:
             logger.error(f"Error scoring bearish pattern: {e}")
             return 0.0
     
+    def _score_ath_proximity(
+        self,
+        tracking_state: Any,
+        current_price: float,
+        chart_analysis: Dict[str, Any]
+    ) -> float:
+        """
+        🆕 PHASE 4 (Jan 3, 2026): Anticipatory Exit Signal at Session Highs
+        
+        Expert diagnosis: RSI divergence only confirms AFTER price drops.
+        This signal detects potential tops BEFORE the dump by looking for:
+        - Price near session high (within 5-10%)
+        - RSI overbought (>70)
+        
+        This helps catch peaks BEFORE divergence confirms.
+        
+        Args:
+            tracking_state: TrackingState with session high info
+            current_price: Current token price
+            chart_analysis: Chart analysis with RSI data
+            
+        Returns:
+            Score 0-15 based on proximity to ATH + overbought conditions
+        """
+        try:
+            # Get session high from tracking state or chart analysis
+            session_high = getattr(tracking_state, 'max_price', 0) or 0
+            
+            # Fallback to chart analysis
+            if session_high <= 0:
+                session_high = chart_analysis.get('session_high', 0) or chart_analysis.get('ath_price', 0)
+            
+            if session_high <= 0 or current_price <= 0:
+                return 0.0
+            
+            # Get RSI
+            rsi = chart_analysis.get('rsi')
+            if rsi is None:
+                indicators = chart_analysis.get('indicators', {})
+                rsi = indicators.get('rsi')
+            
+            if rsi is None:
+                # Can't assess overbought without RSI
+                return 0.0
+            
+            # Calculate distance from session high
+            distance_from_high = (session_high - current_price) / session_high
+            
+            score = 0.0
+            
+            # Within 5% of session high AND RSI > 70 = Strong exit signal
+            if distance_from_high < 0.05 and rsi > 70:
+                score = self.WEIGHTS['ath_proximity']  # Full 15 pts
+                logger.info(f"🔥 ATH Proximity: STRONG signal - within {distance_from_high*100:.1f}% of high, RSI={rsi:.1f}")
+            
+            # Within 10% of session high AND RSI > 75 = Moderate signal
+            elif distance_from_high < 0.10 and rsi > 75:
+                score = self.WEIGHTS['ath_proximity'] * 0.66  # 10 pts
+                logger.info(f"⚠️ ATH Proximity: Moderate signal - within {distance_from_high*100:.1f}% of high, RSI={rsi:.1f}")
+            
+            # At session high (making new high) with high RSI
+            elif distance_from_high <= 0 and rsi > 65:  # Making new high
+                score = self.WEIGHTS['ath_proximity'] * 0.5  # 7.5 pts (new high = let it run a bit)
+                logger.info(f"📈 ATH Proximity: At new high with RSI={rsi:.1f} - cautious signal")
+            
+            return score
+            
+        except Exception as e:
+            logger.error(f"Error scoring ATH proximity: {e}")
+            return 0.0
+    
     def _check_hold_override(
         self,
         tracking_state: Any,
-        chart_analysis: Dict[str, Any]
-    ) -> Tuple[bool, str]:
-        """Check if bullish continuation pattern should override exit signals"""
+        chart_analysis: Dict[str, Any],
+        current_roi: float = 0
+    ) -> Tuple[bool, str, float]:
+        """
+        Check if bullish continuation pattern should override exit signals.
+        
+        🔥 PHASE 2 FIX (Jan 3, 2026): ROI-Scaled Override Penalty
+        Expert diagnosis: -30 pts override at 668% ROI suppressed all exits.
+        
+        New behavior:
+        - At low ROI (0-50%): Full -30 penalty (let winners run)
+        - At medium ROI (50-100%): -20 penalty 
+        - At high ROI (100-200%): -10 penalty
+        - At very high ROI (200%+): -5 penalty (protect gains!)
+        
+        Also scales by pattern confidence:
+        - Low confidence (<70%): Reduce penalty further
+        
+        Returns:
+            Tuple of (is_active, reason, penalty_amount)
+        """
         try:
+            # Base penalty - will be scaled down at high ROI
+            base_penalty = self.HOLD_OVERRIDE_PENALTY  # 30
+            
+            # Calculate ROI-based penalty reduction
+            # Higher ROI = smaller penalty = easier to exit
+            if current_roi >= 200:
+                roi_adjusted_penalty = 5  # Almost no override at 200%+
+            elif current_roi >= 100:
+                roi_adjusted_penalty = 10  # Small override at 100-200%
+            elif current_roi >= 50:
+                roi_adjusted_penalty = 20  # Medium override at 50-100%
+            else:
+                roi_adjusted_penalty = base_penalty  # Full override below 50%
+            
             pattern_state = getattr(tracking_state, 'pattern_state', 'none')
             
             # Check tracking state pattern
             if pattern_state in ['pennant_forming', 'flag_forming', 'triangle_forming']:
-                return True, f"Bullish {pattern_state.replace('_', ' ')} - holding for breakout"
+                return True, f"Bullish {pattern_state.replace('_', ' ')} - holding for breakout", roi_adjusted_penalty
             
             # Quick access fields from chart_analyzer
             pattern_type = chart_analysis.get('continuation_pattern_type', 'none')
             is_forming = chart_analysis.get('continuation_pattern_forming', False)
             is_bullish = chart_analysis.get('continuation_pattern_bullish', False)
+            pattern_confidence = chart_analysis.get('continuation_pattern_confidence', 70)
+            
+            # Scale penalty further by pattern confidence
+            if pattern_confidence < 70:
+                confidence_reduction = (70 - pattern_confidence) / 10  # Up to 4 pts
+                roi_adjusted_penalty = max(0, roi_adjusted_penalty - confidence_reduction)
             
             # Check for bullish continuation pattern forming
             bullish_patterns = ['pennant', 'flag', 'ascending_triangle']
             if pattern_type in bullish_patterns and is_forming and is_bullish:
-                return True, f"Bullish {pattern_type} forming - holding for breakout"
+                return True, f"Bullish {pattern_type} forming - holding for breakout", roi_adjusted_penalty
             
             # Also check nested pattern_detection dict
             pattern_data = chart_analysis.get('pattern_detection', {})
@@ -427,20 +548,20 @@ class ConfluenceExitScorer:
                 nested_bullish = pattern_data.get('is_bullish', False)
                 
                 if nested_type in bullish_patterns and nested_forming and nested_bullish:
-                    return True, f"Bullish {nested_type} forming - holding for breakout"
+                    return True, f"Bullish {nested_type} forming - holding for breakout", roi_adjusted_penalty
             
             # Check for strong uptrend momentum (momentum_score is 0-100 scale)
             trend_direction = chart_analysis.get('trend_direction', 'neutral')
             momentum_score = chart_analysis.get('momentum_score', 50)
             
             if trend_direction == 'bullish' and momentum_score >= 75:
-                return True, "Strong bullish momentum - holding"
+                return True, "Strong bullish momentum - holding", roi_adjusted_penalty
             
-            return False, ""
+            return False, "", 0
             
         except Exception as e:
             logger.error(f"Error checking hold override: {e}")
-            return False, ""
+            return False, "", 0
     
     def _determine_action(
         self,

@@ -1223,6 +1223,21 @@ class AIExitDecisionEngine:
                     logger.info(f"📊 NORMAL MEMECOIN VOLATILITY - Gates not met, continuing with AI analysis")
                     # Continue to AI scoring - this is expected memecoin behavior
             
+            # 🔥 PHASE 1: PEAK PROFIT PROTECTION (Jan 3, 2026)
+            # Expert analysis: System allows 668% → 3.6% drawdown without forced TP
+            # This layer protects gains BEFORE they're lost, overriding confluence score
+            # Logic: "We were at +X%, now we've lost Y% of those gains → Force TP to protect"
+            peak_protection_result = self._check_peak_profit_protection(
+                max_roi=max_roi,
+                current_roi=current_roi,
+                time_in_trade_hours=time_in_trade_hours,
+                token_name=token_data.get('name', 'Unknown'),
+                pattern_analysis=pattern_analysis
+            )
+            
+            if peak_protection_result:
+                return peak_protection_result
+            
             # Add cached pattern analysis to context (fetched once above)
             if pattern_analysis:
                 context['pattern_analysis'] = pattern_analysis
@@ -2092,6 +2107,123 @@ class AIExitDecisionEngine:
                 score = EARLY_TRADE_MIN_HOLD_SCORE
         
         return max(0, min(1, score))
+    
+    def _check_peak_profit_protection(
+        self,
+        max_roi: float,
+        current_roi: float,
+        time_in_trade_hours: float,
+        token_name: str,
+        pattern_analysis: Optional[Dict[str, Any]] = None
+    ) -> Optional[ExitDecision]:
+        """
+        🔥 PHASE 1: PEAK PROFIT PROTECTION (Jan 3, 2026)
+        
+        Expert diagnosis: System allows 668% → 3.6% drawdown without forced TP.
+        This layer tracks peak ROI and forces partial exits when too much profit is being lost.
+        
+        Key insight: The system "forgets" it was ever at +668% and treats +3.6% as neutral.
+        This function adds MEMORY to protect gains before they're completely lost.
+        
+        Thresholds (tunable):
+        - max_roi >= 200% AND lost 30%+ of peak → Force 75% TP
+        - max_roi >= 100% AND lost 40%+ of peak → Force 50% TP
+        - max_roi >= 50% AND lost 50%+ of peak → Force 25% TP
+        
+        Returns:
+            ExitDecision if protection triggered, None otherwise
+        """
+        if max_roi <= 0:
+            return None
+        
+        # 🔥 SAFEGUARD (Jan 3, 2026): Only protect REMAINING PROFITS
+        # If current_roi is negative, we've lost ALL profits - no protection needed
+        # (regular exit logic will handle negative ROI exits)
+        if current_roi < 0:
+            logger.info(f"🛡️ PEAK PROTECTION [{token_name}]: Skipped - current ROI {current_roi:.1f}% is negative (no profits to protect)")
+            return None
+        
+        profit_lost = max_roi - current_roi
+        profit_lost_pct = (profit_lost / max_roi * 100) if max_roi > 0 else 0
+        
+        time_in_trade_minutes = time_in_trade_hours * 60
+        
+        logger.info(f"🛡️ PEAK PROTECTION CHECK [{token_name}]: max_roi={max_roi:.1f}%, current={current_roi:.1f}%, lost={profit_lost:.1f}% ({profit_lost_pct:.0f}% of peak)")
+        
+        if max_roi >= 200 and profit_lost_pct >= 30:
+            logger.warning(f"🚨 PEAK PROTECTION TRIGGERED [{token_name}]: Lost {profit_lost_pct:.0f}% of {max_roi:.0f}% peak!")
+            logger.warning(f"🚨 ACTION: Force 75% TP to protect remaining gains")
+            
+            return ExitDecision(
+                action_type='partial',
+                percent_to_exit=75.0,
+                reasoning=f"🛡️ PEAK PROFIT PROTECTION: Was +{max_roi:.0f}% ROI, now +{current_roi:.0f}%. Lost {profit_lost:.0f}% ({profit_lost_pct:.0f}% of peak gains). Forcing 75% exit to protect capital.",
+                pattern_analysis=pattern_analysis,
+                confidence=0.95,
+                technical_context={
+                    'peak_protection_triggered': True,
+                    'max_roi': max_roi,
+                    'current_roi': current_roi,
+                    'profit_lost': profit_lost,
+                    'profit_lost_pct': profit_lost_pct,
+                    'protection_tier': 'TIER_1_200PCT'
+                },
+                risk_assessment={'risk_level': 'HIGH', 'protection_triggered': True},
+                potential_upside=current_roi * 0.25,
+                decision_timestamp=time.time(),
+                exit_score_result=None
+            )
+        
+        if max_roi >= 100 and profit_lost_pct >= 40:
+            logger.warning(f"⚠️ PEAK PROTECTION TRIGGERED [{token_name}]: Lost {profit_lost_pct:.0f}% of {max_roi:.0f}% peak!")
+            logger.warning(f"⚠️ ACTION: Force 50% TP to protect remaining gains")
+            
+            return ExitDecision(
+                action_type='partial',
+                percent_to_exit=50.0,
+                reasoning=f"🛡️ PEAK PROFIT PROTECTION: Was +{max_roi:.0f}% ROI, now +{current_roi:.0f}%. Lost {profit_lost:.0f}% ({profit_lost_pct:.0f}% of peak gains). Forcing 50% exit to protect capital.",
+                pattern_analysis=pattern_analysis,
+                confidence=0.90,
+                technical_context={
+                    'peak_protection_triggered': True,
+                    'max_roi': max_roi,
+                    'current_roi': current_roi,
+                    'profit_lost': profit_lost,
+                    'profit_lost_pct': profit_lost_pct,
+                    'protection_tier': 'TIER_2_100PCT'
+                },
+                risk_assessment={'risk_level': 'MEDIUM-HIGH', 'protection_triggered': True},
+                potential_upside=current_roi * 0.50,
+                decision_timestamp=time.time(),
+                exit_score_result=None
+            )
+        
+        if max_roi >= 50 and profit_lost_pct >= 50:
+            logger.warning(f"⚠️ PEAK PROTECTION TRIGGERED [{token_name}]: Lost {profit_lost_pct:.0f}% of {max_roi:.0f}% peak!")
+            logger.warning(f"⚠️ ACTION: Force 25% TP to protect remaining gains")
+            
+            return ExitDecision(
+                action_type='partial',
+                percent_to_exit=25.0,
+                reasoning=f"🛡️ PEAK PROFIT PROTECTION: Was +{max_roi:.0f}% ROI, now +{current_roi:.0f}%. Lost {profit_lost:.0f}% ({profit_lost_pct:.0f}% of peak gains). Forcing 25% exit to protect capital.",
+                pattern_analysis=pattern_analysis,
+                confidence=0.85,
+                technical_context={
+                    'peak_protection_triggered': True,
+                    'max_roi': max_roi,
+                    'current_roi': current_roi,
+                    'profit_lost': profit_lost,
+                    'profit_lost_pct': profit_lost_pct,
+                    'protection_tier': 'TIER_3_50PCT'
+                },
+                risk_assessment={'risk_level': 'MEDIUM', 'protection_triggered': True},
+                potential_upside=current_roi * 0.75,
+                decision_timestamp=time.time(),
+                exit_score_result=None
+            )
+        
+        logger.info(f"   → Peak protection NOT triggered (thresholds not met)")
+        return None
     
     def _analyze_exit_chart_patterns(self, token_data: Dict[str, Any], context: Dict[str, Any]) -> Optional[Dict[str, Any]]:
         """

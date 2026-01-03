@@ -413,18 +413,27 @@ class StructureGate:
         return " | ".join(parts)
     
     def _create_default_result(self, reason: str) -> StructureResult:
-        """Create default result for error cases."""
+        """
+        Create default result for error/insufficient data cases.
+        
+        🔥 PHASE 3B FIX (Jan 3, 2026): FAIL-CLOSED behavior
+        Expert diagnosis: Insufficient data returned score=50 and is_blocked=False,
+        allowing potentially dangerous tokens through.
+        
+        Now: Insufficient data = BLOCK (fail-closed for safety)
+        """
+        logger.warning(f"🚫 StructureGate: Returning BLOCKED result due to: {reason}")
         return StructureResult(
-            score=50.0,  # Neutral score for unknown
-            quality=StructureQuality.WEAK_STRUCTURE,
+            score=0.0,  # 🔥 FIX: Zero score = blocked
+            quality=StructureQuality.NO_STRUCTURE,
             consolidation_ratio=0.0,
             pump_speed_pct_per_min=0.0,
             support_touches=0,
             base_width_candles=0,
             has_base=False,
-            is_blocked=False,  # Don't block on errors
-            block_reason="",
-            reasoning=reason
+            is_blocked=True,  # 🔥 FIX: FAIL-CLOSED - block on insufficient data
+            block_reason=f"FAIL_CLOSED: {reason}",
+            reasoning=f"BLOCKED (fail-closed): {reason}"
         )
     
     def should_block_entry(self, candle_data: List[Dict[str, Any]]) -> Tuple[bool, str]:
