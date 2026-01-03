@@ -464,12 +464,12 @@ def _update_token_performance(token_address: str) -> None:
     CRITICAL: This function is called from OUTSIDE the exit write transaction
     to avoid nested app.app_context() and session conflicts.
     🔥 CRITICAL FIX: Uses centralized retry helper with engine disposal (max_retries=5 for write).
+    🔥 FIX Jan 3, 2026: Added app.app_context() wrapper to ensure database context is available.
     """
     from sqlalchemy import text
     from production_logger import prod_log
+    from models import app
     
-    # 🔥 FIX Nov 29, 2025: REMOVED nested app.app_context()!
-    # The nested context was causing Neon serverless to lose data.
     def _do_update():
         # 🔥 FIX Dec 10, 2025: Clear any poisoned transaction state BEFORE querying
         # PostgreSQL transactions become "poisoned" after any error - all subsequent
@@ -966,9 +966,25 @@ def _update_token_performance(token_address: str) -> None:
                 }
             )
                 
+    def _run_update_with_context():
+        """
+        🔥 FIX Jan 3, 2026: Thin context-aware wrapper for _do_update.
+        Ensures _do_update always runs inside a Flask app context.
+        This fixes "Working outside of application context" errors on first attempt.
+        """
+        import flask
+        if flask.has_app_context():
+            logger.debug(f"📊 [TOKEN PERFORMANCE] Already in app context, calling _do_update directly")
+            return _do_update()
+        else:
+            logger.info(f"📊 [TOKEN PERFORMANCE] Opening app context for _do_update")
+            with app.app_context():
+                return _do_update()
+    
     try:
         # Use centralized retry with max_retries=5 (write operation)
-        _db_retry_with_engine_refresh(_do_update, f"token_performance_update_{token_address[:8]}", max_retries=5)
+        # 🔥 FIX Jan 3, 2026: Use context-aware wrapper instead of _do_update directly
+        _db_retry_with_engine_refresh(_run_update_with_context, f"token_performance_update_{token_address[:8]}", max_retries=5)
     except Exception as e:
         # All retries failed - log error but don't crash the program
         logger.error(f"🚨 [TOKEN PERFORMANCE] All retries exhausted for {token_address}: {e}")

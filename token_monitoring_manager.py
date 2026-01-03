@@ -2030,139 +2030,14 @@ class TokenMonitoringManager:
             except Exception as stats_error:
                 logger.error(f"❌ Failed to log TP signal to stats: {stats_error}")
             
-            # 💾 SAVE EXIT SIGNAL TO DATABASE FOR AI LEARNING
-            try:
-                from models import app, db, ExitSignal
-                
-                with app.app_context():
-                    # Determine outcome category
-                    if roi_percent >= 20:
-                        outcome = 'WIN'
-                    elif roi_percent > 0:
-                        outcome = 'BREAKEVEN'
-                    else:
-                        outcome = 'LOSS'
-                    
-                    exit_signal = ExitSignal(
-                        token_address=state.address,
-                        token_name=state.name,
-                        token_symbol=state.symbol,
-                        entry_timestamp=datetime.fromtimestamp(state.entry_time),
-                        entry_price=state.entry_price,
-                        entry_market_cap=state.entry_market_cap,
-                        entry_liquidity=state.entry_liquidity,
-                        entry_signal_type=state.signal_type,
-                        entry_conviction_score=state.conviction_score,
-                        entry_ai_confidence=state.ai_confidence,
-                        exit_timestamp=datetime.now(),
-                        exit_price=state.current_price,
-                        exit_market_cap=state.current_market_cap,
-                        exit_type='TAKE_PROFIT',
-                        exit_roi_pct=roi_percent,
-                        max_roi_pct=state.max_roi_pct,
-                        hours_held=(time.time() - state.entry_time) / 3600,
-                        percent_to_exit=percent_to_exit,
-                        ai_exit_reasoning=reason,
-                        chart_pattern=getattr(state, 'chart_pattern', None),
-                        trend_direction=getattr(state, 'trend_direction', None),
-                        outcome_category=outcome
-                    )
-                    
-                    db.session.add(exit_signal)
-                    
-                    # 🆕 SAVE EXIT CHART PATTERNS FOR AI LEARNING (BEFORE commit - same transaction)
-                    # 🔥 FIX Nov 30: Use unified ai_exit_engine instead of super_ai (consolidate to one implementation)
-                    if pattern_analysis:
-                        try:
-                            from ai_exit_decision_engine import ai_exit_engine
-                            
-                            # Prepare token_data for ai_exit_engine (different field names)
-                            # 🆕 Dec 26, 2025: Include diagonal trendline data for AI learning
-                            token_data = {
-                                'address': state.address,
-                                'symbol': state.symbol,
-                                'market_cap': state.current_market_cap,
-                                'liquidity': getattr(state, 'liquidity', 0.0),
-                                'volume_24h': getattr(state, 'volume_24h', 0.0),
-                                # Diagonal trendline data (from state, which was populated from chart_result)
-                                'diagonal_pressure': getattr(state, 'diagonal_pressure', 0),
-                                'diagonal_breakout': getattr(state, 'diagonal_breakout', False),
-                                'diagonal_breakout_type': getattr(state, 'diagonal_breakout_type', None),
-                                'descending_resistance': getattr(state, 'descending_resistance', None),
-                                'ascending_support': getattr(state, 'ascending_support', None),
-                                'trendlines_available': getattr(state, 'trendlines_available', False)
-                            }
-                            
-                            # Add to same transaction (doesn't commit)
-                            ai_exit_engine.save_exit_pattern_to_database(
-                                pattern_analysis=pattern_analysis,
-                                token_data=token_data,
-                                exit_signal_id=exit_signal.id if hasattr(exit_signal, 'id') else None,
-                                exit_type='TAKE_PROFIT',
-                                roi_at_exit=roi_percent,
-                                db_session=db.session,
-                                exit_score_result=None
-                            )
-                            logger.info(f"💾 Added exit chart pattern to transaction: {state.name}")
-                        except Exception as pattern_error:
-                            logger.warning(f"⚠️ Failed to add exit pattern (non-fatal): {pattern_error}")
-                    else:
-                        logger.debug(f"No pattern analysis available for TP signal")
-                    
-                    # Commit both exit_signal AND exit_pattern in same transaction
-                    db.session.commit()
-                    logger.info(f"💾 Saved TAKE_PROFIT signal to database: {state.name} ({outcome})")
-                    
-                    # 🎓 Dec 16, 2025: Store exit_signal_id for passive learning checkpoints
-                    # This enables the exit pattern learning system to link checkpoints to exit patterns
-                    state.last_exit_signal_id = exit_signal.id
-                    logger.info(f"🎓 Stored exit_signal_id={exit_signal.id} for passive learning")
-                    
-                    # Log to production logger
-                    prod_log.database_write(
-                        operation='save_exit_signal',
-                        token_address=state.address,
-                        success=True,
-                        details={
-                            'token_name': state.name,
-                            'exit_type': 'TAKE_PROFIT',
-                            'roi_pct': roi_percent,
-                            'max_roi_pct': state.max_roi_pct,
-                            'outcome': outcome,
-                            'hours_held': (time.time() - state.entry_time) / 3600,
-                            'ai_reasoning': reason[:200]
-                        }
-                    )
-                    
-                    # 🔥 CRITICAL FIX: Update token_performance table after exit is saved
-                    try:
-                        logger.error(f"🔥 [TOKEN PERFORMANCE] Calling _update_token_performance for {state.name}")
-                        from unified_sender import _update_token_performance
-                        _update_token_performance(state.address)
-                        logger.error(f"✅ [TOKEN PERFORMANCE] Successfully updated performance table for {state.name}")
-                    except Exception as perf_error:
-                        logger.error(f"❌ [TOKEN PERFORMANCE] Failed to update: {perf_error}", exc_info=True)
-            
-            except Exception as db_error:
-                logger.error(f"❌ Failed to save exit signal to database: {db_error}")
-                # Log database write failure to production logger with FULL AI learning data
-                outcome = 'WIN' if roi_percent >= 20 else 'BREAKEVEN' if roi_percent > 0 else 'LOSS'
-                prod_log.database_write(
-                    operation='save_exit_signal',
-                    token_address=state.address,
-                    success=False,
-                    error=db_error,
-                    details={
-                        'token_name': state.name,
-                        'exit_type': 'TAKE_PROFIT',
-                        'roi_pct': roi_percent,
-                        'max_roi_pct': state.max_roi_pct,
-                        'outcome': outcome,
-                        'hours_held': (time.time() - state.entry_time) / 3600,
-                        'ai_reasoning': reason[:200],
-                        'monitoring_session_id': state.monitoring_session_id
-                    }
-                )
+            # 🔥 FIX Jan 3, 2026: REMOVED DUPLICATE ORM INSERT BLOCK
+            # Database persistence is now handled ONLY by unified_sender._record_exit_to_database()
+            # which is called inside signal_bus.send_take_profit() above (line 1994)
+            # The duplicate insert was causing:
+            # 1. Context errors ("Working outside of application context")
+            # 2. Session state conflicts with Neon serverless
+            # 3. ~45% of tokens failing to persist to token_performance table
+            # unified_sender also handles _update_token_performance() after successful exit write
             
         except Exception as e:
             logger.error(f"❌ Failed to send take-profit signal: {e}")
