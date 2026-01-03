@@ -25,6 +25,13 @@ except ImportError:
     STRUCTURE_GATE_AVAILABLE = False
     logger.warning("⚠️ structure_gate not available - Wyckoff-lite detection disabled")
 
+try:
+    from continuation_gate import continuation_gate, ContinuationDecision
+    CONTINUATION_GATE_AVAILABLE = True
+except ImportError:
+    CONTINUATION_GATE_AVAILABLE = False
+    logger.warning("⚠️ continuation_gate not available - Late-stage pump filtering disabled")
+
 # Gate Configuration
 GATE_CONFIG = {
     # ATH Proximity Gate: Block if price is within X% of 24h ATH
@@ -62,6 +69,11 @@ GATE_CONFIG = {
     # For memecoins, RSI > 80 is the threshold (not 70) due to volatility
     'enable_rsi_gate': True,  # Enable RSI overbought check
     'rsi_overbought_threshold': 80,  # Block if RSI > 80
+    
+    # 🆕 Continuation Probability Gate (Jan 3, 2026)
+    # Block late-stage pump entries with no reset structure
+    # Only activates after detecting a significant recent pump
+    'enable_continuation_gate': True,  # Enable late-stage pump filtering
 }
 
 
@@ -137,6 +149,12 @@ class EntryGates:
         rsi_result = self._check_rsi_overbought(chart_data, token_data)
         if not rsi_result[0]:
             rejection_reasons.append(rsi_result[1])
+        
+        # Gate 8: Continuation Probability Gate (Jan 3, 2026) - NEW
+        # Block late-stage pump entries with no reset structure
+        continuation_result = self._check_continuation_probability(candle_data, token_data)
+        if not continuation_result[0]:
+            rejection_reasons.append(continuation_result[1])
         
         # Determine final result
         passed = len(rejection_reasons) == 0
@@ -654,6 +672,83 @@ class EntryGates:
             logger.info(f"   ✅ RSI Gate [{token_name}]: RSI={rsi:.1f} (healthy)")
             token_data['entry_rsi_overbought'] = False
             return True, ""
+    
+    def _check_continuation_probability(
+        self,
+        candle_data: Optional[List[Dict[str, Any]]],
+        token_data: Dict[str, Any]
+    ) -> Tuple[bool, str]:
+        """
+        Gate 8: Continuation Probability Gate (Jan 3, 2026) - NEW
+        
+        Block late-stage pump entries with no reset structure.
+        Only activates after detecting a significant recent pump.
+        
+        Logic:
+        - No pump detected → ALLOW (early entry)
+        - Pump + reset structure → ALLOW (continuation potential)
+        - Pump + no reset → BLOCK (late-stage, high risk)
+        
+        Reset signals: higher_low, base, volume_reset, reclaim
+        
+        Returns:
+            Tuple of (passed: bool, rejection_reason: str)
+        """
+        if not self.config.get('enable_continuation_gate', True):
+            return True, ""
+        
+        if not CONTINUATION_GATE_AVAILABLE:
+            logger.debug("   Continuation Gate: Module not available, SKIPPING")
+            return True, ""
+        
+        token_name = token_data.get('name', 'Unknown')
+        
+        # Check if we have candle data
+        if not candle_data or len(candle_data) < 10:
+            # FAIL-CLOSED: Block if no candle data
+            reason = "CONTINUATION_NO_DATA: Cannot assess pump/reset structure without candle data - BLOCKED for safety"
+            logger.warning(f"   🚫 Continuation Gate [{token_name}]: {reason}")
+            token_data['continuation_gate_blocked_no_data'] = True
+            return False, reason
+        
+        try:
+            # Run continuation analysis
+            current_price = token_data.get('current_price', 0)
+            result = continuation_gate.evaluate(candle_data, current_price)
+            
+            # Store result in token_data for AI learning
+            token_data['continuation_result'] = {
+                'decision': result.decision.value,
+                'is_blocked': result.is_blocked,
+                'pump_detected': result.pump_detected,
+                'pump_size_pct': result.pump_size_pct,
+                'volatility_multiple': result.volatility_multiple,
+                'has_higher_low': result.has_higher_low,
+                'has_base': result.has_base,
+                'has_volume_reset': result.has_volume_reset,
+                'has_reclaim': result.has_reclaim,
+                'reset_signals_count': result.reset_signals_count,
+            }
+            
+            if result.is_blocked:
+                logger.warning(f"   🚫 Continuation Gate [{token_name}]: {result.block_reason}")
+                return False, result.block_reason
+            
+            # Log success with details
+            if result.pump_detected:
+                logger.info(f"   ✅ Continuation Gate [{token_name}]: Pump +{result.pump_size_pct:.1f}% with reset signals ({result.reset_signals_count})")
+            else:
+                logger.info(f"   ✅ Continuation Gate [{token_name}]: No significant pump detected (early entry)")
+            
+            return True, ""
+            
+        except Exception as e:
+            # FAIL-CLOSED on errors
+            logger.error(f"   ❌ Continuation gate error: {e}")
+            reason = f"CONTINUATION_ERROR: Gate failed - blocking for safety: {e}"
+            logger.warning(f"   🚫 Continuation Gate [{token_name}]: {reason}")
+            token_data['continuation_gate_error'] = str(e)
+            return False, reason
 
 
 # Singleton instance
