@@ -1,0 +1,48 @@
+2026-01-02 23:11:49.96
+8038eda4
+User
+2026-01-02 22:11:49,959 - ai_exit_decision_engine - INFO - 🎯 FINAL EXIT PERCENTAGE: 40% of current position (TP #3/3, tiered allocation curve)
+2026-01-02 23:13:05.07
+8038eda4
+User
+2026-01-02 22:13:05,071 - ai_exit_decision_engine - INFO - 🎯 FINAL EXIT PERCENTAGE: 40% of current position (TP #3/3, tiered allocation curve)
+2026-01-02 23:14:18.62
+8038eda4
+User
+2026-01-02 22:14:18,620 - ai_exit_decision_engine - INFO - 🎯 FINAL EXIT PERCENTAGE: 40% of current position (TP #3/3, tiered allocation curve)
+2026-01-02 23:15:24.41
+8038eda4
+User
+2026-01-02 22:15:24,416 - ai_exit_decision_engine - INFO - 🎯 FINAL EXIT PERCENTAGE: 45% of current position (TP #3/3, tiered allocation curve)
+2026-01-02 23:16:38.16
+8038eda4
+User
+2026-01-02 22:16:38,166 - ai_exit_decision_engine - INFO - 🎯 FINAL EXIT PERCENTAGE: 45% of current position (TP #3/3, tiered allocation curve)
+2026-01-02 23:18:08.01
+8038eda4
+User
+2026-01-02 22:18:08,011 - ai_exit_decision_engine - INFO - 🎯 FINAL EXIT PERCENTAGE: 45% of current position (TP #3/3, tiered allocation curve)
+2026-01-02 23:19:23.85
+8038eda4
+User
+2026-01-02 22:19:23,853 - ai_exit_decision_engine - INFO - 🎯 FINAL EXIT PERCENTAGE: 45% of current position (TP #3/3, tiered allocation curve)
+2026-01-02 23:19:43.07
+8038eda4
+User
+2026-01-02 22:19:43,078 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: POLLY - Take 45% profits: TP 3/3, moderate reversal risk. Current ROI: +70.5% (TP #3/3)
+2026-01-03 01:25:10.93
+8038eda4
+User
+2026-01-03 00:25:10,930 - ai_exit_decision_engine - INFO - 🎯 FINAL EXIT PERCENTAGE: 60% of current position (TP #3/3, tiered allocation curve)
+2026-01-03 01:26:16.71
+8038eda4
+User
+2026-01-03 00:26:16,718 - ai_exit_decision_engine - INFO - 🎯 FINAL EXIT PERCENTAGE: 60% of current position (TP #3/3, tiered allocation curve)
+2026-01-03 01:27:18.47
+8038eda4
+User
+2026-01-03 00:27:18,475 - ai_exit_decision_engine - INFO - 🎯 FINAL EXIT PERCENTAGE: 60% of current position (TP #3/3, tiered allocation curve)
+2026-01-03 01:28:21.56
+8038eda4
+User
+2026-01-03 00:28:21,565 - ai_exit_decision_engine - INFO - 🎯 FINAL EXIT PERCENTAGE: 60% of current position (TP #3/3, tiered allocation curve)

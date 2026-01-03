@@ -1,0 +1,92 @@
+2026-01-02 22:49:07.97
+8038eda4
+User
+2026-01-02 21:49:07,969 - ai_exit_decision_engine - INFO - 1 signals: RSI divergence
+2026-01-02 22:54:38.41
+8038eda4
+User
+2026-01-02 21:54:38,413 - ai_exit_decision_engine - INFO - 1 signals: RSI divergence
+2026-01-02 22:55:44.41
+8038eda4
+User
+2026-01-02 21:55:44,409 - ai_exit_decision_engine - INFO - 1 signals: RSI divergence
+2026-01-02 23:15:17.82
+8038eda4
+User
+2026-01-02 22:15:17,827 - ai_exit_decision_engine - WARNING - 2 signals: RSI divergence, Wyckoff upthrust (ATH 113%, now -12%)
+2026-01-03 00:09:58.85
+8038eda4
+User
+2026-01-02 23:09:58,857 - ai_exit_decision_engine - WARNING - 2 signals: RSI divergence, Wyckoff upthrust (ATH 56%, now -23%)
+2026-01-03 00:09:59.08
+8038eda4
+User
+2026-01-02 23:09:59,085 - confluence_exit_scorer - INFO - divergence=True, vol_exhaust=0.0, fib=True
+2026-01-03 00:13:33.09
+8038eda4
+User
+2026-01-02 23:13:33,092 - ai_exit_decision_engine - INFO - 🔄 CONFLUENCE EVAL: samdineko | fib=True, sr=True, divergence=False, vol_exhaust=0.0
+2026-01-03 00:13:33.09
+8038eda4
+User
+2026-01-02 23:13:33,092 - confluence_exit_scorer - INFO - divergence=False, vol_exhaust=0.0, fib=True
+2026-01-03 00:17:14.32
+8038eda4
+User
+2026-01-02 23:17:14,324 - ai_exit_decision_engine - INFO - 🔄 CONFLUENCE EVAL: samdineko | fib=True, sr=True, divergence=False, vol_exhaust=1.0
+2026-01-03 00:27:34.01
+8038eda4
+User
+2026-01-02 23:27:34,017 - ai_exit_decision_engine - INFO - 🔄 CONFLUENCE EVAL: whalecoin | fib=True, sr=True, divergence=False, vol_exhaust=0.0
+2026-01-03 00:28:54.31
+8038eda4
+User
+2026-01-02 23:28:54,319 - ai_exit_decision_engine - INFO - 🔄 CONFLUENCE EVAL: whalecoin | fib=True, sr=True, divergence=False, vol_exhaust=0.0
+2026-01-03 00:29:57.87
+8038eda4
+User
+2026-01-02 23:29:57,876 - confluence_exit_scorer - INFO - divergence=False, vol_exhaust=0.52, fib=True
+2026-01-03 00:29:57.87
+8038eda4
+User
+2026-01-02 23:29:57,876 - ai_exit_decision_engine - INFO - 🔄 CONFLUENCE EVAL: whalecoin | fib=True, sr=True, divergence=False, vol_exhaust=0.5
+2026-01-03 00:45:03.59
+8038eda4
+User
+2026-01-02 23:45:03,594 - ai_exit_decision_engine - INFO - 🔄 CONFLUENCE EVAL: samdineko | fib=True, sr=True, divergence=False, vol_exhaust=0.0
+2026-01-03 00:45:03.59
+8038eda4
+User
+2026-01-02 23:45:03,594 - confluence_exit_scorer - INFO - divergence=False, vol_exhaust=0.0, fib=True
+2026-01-03 00:46:17.93
+8038eda4
+User
+2026-01-02 23:46:17,939 - confluence_exit_scorer - INFO - divergence=False, vol_exhaust=0.0, fib=True
+2026-01-03 00:46:17.93
+8038eda4
+User
+2026-01-02 23:46:17,939 - ai_exit_decision_engine - INFO - 🔄 CONFLUENCE EVAL: samdineko | fib=True, sr=True, divergence=False, vol_exhaust=0.0
+2026-01-03 01:06:24.44
+8038eda4
+User
+2026-01-03 00:06:24,441 - confluence_exit_scorer - INFO - divergence=False, vol_exhaust=1.0, fib=True
+2026-01-03 01:06:24.44
+8038eda4
+User
+2026-01-03 00:06:24,440 - ai_exit_decision_engine - INFO - 🔄 CONFLUENCE EVAL: samdineko | fib=True, sr=True, divergence=False, vol_exhaust=1.0
+2026-01-03 01:24:04.05
+8038eda4
+User
+2026-01-03 00:24:04,049 - ai_exit_decision_engine - INFO - 🔄 CONFLUENCE EVAL: samdineko | fib=True, sr=True, divergence=False, vol_exhaust=0.4
+2026-01-03 01:24:04.05
+8038eda4
+User
+2026-01-03 00:24:04,050 - confluence_exit_scorer - INFO - divergence=False, vol_exhaust=0.4, fib=True
+2026-01-03 01:25:04.50
+8038eda4
+User
+2026-01-03 00:25:04,507 - confluence_exit_scorer - INFO - divergence=False, vol_exhaust=0.4, fib=True
+2026-01-03 01:29:28.71
+8038eda4
+User
+2026-01-03 00:29:28,719 - ai_exit_decision_engine - INFO - 🔄 CONFLUENCE EVAL: samdineko | fib=True, sr=True, divergence=False, vol_exhaust=1.0

@@ -1,0 +1,92 @@
+2026-01-03 00:34:13.91
+8038eda4
+User
+2026-01-02 23:34:13,913 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 00:34:29.89
+8038eda4
+User
+2026-01-02 23:34:29,892 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 00:34:45.90
+8038eda4
+User
+2026-01-02 23:34:45,907 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 00:35:08.61
+8038eda4
+User
+2026-01-02 23:35:08,611 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 00:35:24.62
+8038eda4
+User
+2026-01-02 23:35:24,622 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:08:04.80
+8038eda4
+User
+2026-01-03 00:08:04,805 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:08:20.81
+8038eda4
+User
+2026-01-03 00:08:20,818 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:09:20.03
+8038eda4
+User
+2026-01-03 00:09:20,039 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:10:12.87
+8038eda4
+User
+2026-01-03 00:10:12,870 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:10:28.96
+8038eda4
+User
+2026-01-03 00:10:28,961 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:15:17.46
+8038eda4
+User
+2026-01-03 00:15:17,461 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:16:26.38
+8038eda4
+User
+2026-01-03 00:16:26,380 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:16:43.70
+8038eda4
+User
+2026-01-03 00:16:43,705 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:17:36.29
+8038eda4
+User
+2026-01-03 00:17:36,299 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:17:52.31
+8038eda4
+User
+2026-01-03 00:17:52,312 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:18:08.43
+8038eda4
+User
+2026-01-03 00:18:08,439 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:22:47.06
+8038eda4
+User
+2026-01-03 00:22:47,064 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:24:01.51
+8038eda4
+User
+2026-01-03 00:24:01,514 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:24:04.05
+8038eda4
+User
+2026-01-03 00:24:04,051 - ai_exit_decision_engine - INFO - 📐 CONFLUENCE HOLD: -0.25 - Bullish flag forming - holding for breakout
+2026-01-03 01:25:01.97
+8038eda4
+User
+2026-01-03 00:25:01,974 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:25:27.51
+8038eda4
+User
+2026-01-03 00:25:27,510 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:26:08.18
+8038eda4
+User
+2026-01-03 00:26:08,181 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)
+2026-01-03 01:26:33.35
+8038eda4
+User
+2026-01-03 00:26:33,356 - chart_analyzer - INFO - 📐 Pattern: flag forming (confidence: 60%)

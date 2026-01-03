@@ -1,0 +1,92 @@
+2026-01-03 01:57:18.08
+8038eda4
+User
+2026-01-03 00:57:18,085 - chart_analyzer - INFO - 📈 BULLISH RSI DIVERGENCE: Price lower_low, RSI higher_low (moderate)
+2026-01-03 01:58:05.19
+8038eda4
+User
+2026-01-03 00:58:05,194 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000086, peak_distance=-0.3%, h1_change=1.7%, velocity_h1=1.66%/hr, entry_signal=CAUTION_EXTENDED
+2026-01-03 01:58:05.19
+8038eda4
+User
+2026-01-03 00:58:05,198 - chart_analyzer - INFO - 📈 BULLISH RSI DIVERGENCE: Price lower_low, RSI higher_low (moderate)
+2026-01-03 01:58:05.70
+8038eda4
+User
+2026-01-03 00:58:05,705 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000086, peak_distance=-0.3%, h1_change=1.7%, velocity_h1=1.66%/hr, entry_signal=CAUTION_EXTENDED
+2026-01-03 01:58:05.70
+8038eda4
+User
+2026-01-03 00:58:05,708 - chart_analyzer - INFO - 📈 BULLISH RSI DIVERGENCE: Price lower_low, RSI higher_low (moderate)
+2026-01-03 01:58:33.87
+8038eda4
+User
+2026-01-03 00:58:33,875 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000075, peak_distance=0.1%, h1_change=0.9%, velocity_h1=0.86%/hr, entry_signal=CAUTION_EXTENDED
+2026-01-03 01:58:33.87
+8038eda4
+User
+2026-01-03 00:58:33,879 - chart_analyzer - INFO - 📈 BULLISH RSI DIVERGENCE: Price lower_low, RSI higher_low (moderate)
+2026-01-03 01:58:34.38
+8038eda4
+User
+2026-01-03 00:58:34,387 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000075, peak_distance=0.1%, h1_change=0.9%, velocity_h1=0.86%/hr, entry_signal=CAUTION_EXTENDED
+2026-01-03 01:58:34.39
+8038eda4
+User
+2026-01-03 00:58:34,391 - chart_analyzer - INFO - 📈 BULLISH RSI DIVERGENCE: Price lower_low, RSI higher_low (moderate)
+2026-01-03 01:59:17.11
+8038eda4
+User
+2026-01-03 00:59:17,113 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000086, peak_distance=-0.4%, h1_change=1.2%, velocity_h1=1.24%/hr, entry_signal=CAUTION_EXTENDED
+2026-01-03 01:59:18.06
+8038eda4
+User
+2026-01-03 00:59:18,065 - chart_analyzer - INFO - 📈 BULLISH RSI DIVERGENCE: Price lower_low, RSI higher_low (moderate)
+2026-01-03 01:59:18.59
+8038eda4
+User
+2026-01-03 00:59:18,592 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000086, peak_distance=-0.4%, h1_change=1.2%, velocity_h1=1.24%/hr, entry_signal=CAUTION_EXTENDED
+2026-01-03 01:59:18.59
+8038eda4
+User
+2026-01-03 00:59:18,597 - chart_analyzer - INFO - 📈 BULLISH RSI DIVERGENCE: Price lower_low, RSI higher_low (moderate)
+2026-01-03 01:59:56.78
+8038eda4
+User
+2026-01-03 00:59:56,785 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000076, peak_distance=0.5%, h1_change=1.5%, velocity_h1=1.48%/hr, entry_signal=CAUTION_EXTENDED
+2026-01-03 01:59:57.85
+8038eda4
+User
+2026-01-03 00:59:57,858 - chart_analyzer - INFO - 📈 BULLISH RSI DIVERGENCE: Price lower_low, RSI higher_low (moderate)
+2026-01-03 01:59:58.33
+8038eda4
+User
+2026-01-03 00:59:58,335 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000076, peak_distance=0.5%, h1_change=1.5%, velocity_h1=1.48%/hr, entry_signal=CAUTION_EXTENDED
+2026-01-03 01:59:58.34
+8038eda4
+User
+2026-01-03 00:59:58,340 - chart_analyzer - INFO - 📈 BULLISH RSI DIVERGENCE: Price lower_low, RSI higher_low (moderate)
+2026-01-03 02:00:34.26
+8038eda4
+User
+2026-01-03 01:00:34,268 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000086, peak_distance=-0.7%, h1_change=0.8%, velocity_h1=0.78%/hr, entry_signal=CAUTION_EXTENDED
+2026-01-03 02:00:34.27
+8038eda4
+User
+2026-01-03 01:00:34,272 - chart_analyzer - INFO - 📈 BULLISH RSI DIVERGENCE: Price lower_low, RSI higher_low (moderate)
+2026-01-03 02:00:51.37
+8038eda4
+User
+2026-01-03 01:00:51,374 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000082, peak_distance=0.9%, h1_change=0.5%, velocity_h1=0.51%/hr, entry_signal=CAUTION_EXTENDED
+2026-01-03 02:00:57.96
+8038eda4
+User
+2026-01-03 01:00:57,968 - chart_analyzer - INFO - 📈 BULLISH RSI DIVERGENCE: Price lower_low, RSI higher_low (moderate)
+2026-01-03 02:01:03.34
+8038eda4
+User
+2026-01-03 01:01:03,340 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000009, peak_distance=-135.0%, h1_change=694.0%, velocity_h1=694.00%/hr, entry_signal=AVOID_OVEREXTENDED
+2026-01-03 02:01:04.15
+8038eda4
+User
+2026-01-03 01:01:04,153 - chart_analyzer - INFO - 📈 BULLISH RSI DIVERGENCE: Price lower_low, RSI higher_low (weak)

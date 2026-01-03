@@ -1,0 +1,80 @@
+2026-01-01 22:50:36.77
+a7808c0c
+User
+{"timestamp": "2026-01-01T21:50:36.772536", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #2** 🎯\n\n💰 **OnlyUp.Fun** (UP)\n📈 **ROI**: +10.9% (1.1x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (45%): Take 45% profits: TP 2/3, ⚠️ ATH DUMP: -31.1% from ATH (61%), moderate ", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 4922, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767304236, "text": "🎯 TAKE PROFIT #2 🎯\n\n💰 OnlyUp.Fun (UP)\n📈 ROI: +10.9% (1.1x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (45%): Take 45% profits: TP 2/3, ⚠️ ATH DUMP: -31.1% from ATH (61%), moderate reversal risk. Current ROI: +10.9%\n🔄 Still monitoring for additional opportunities (TP 2/3)\n\n🔗 Contract: CmZ6L7irz88wUADjywd8RXpEK2Yj9unRWEd5Qhsgpump\n📊 Current MC: $145K\n\n✅ Take partial profits now!", "entities": [{"offset": 293, "length": 44, "type": "code"}]}}}
+2026-01-02 07:37:58.83
+8038eda4
+User
+🎯 **TAKE PROFIT #1** 🎯
+2026-01-02 07:37:59.26
+8038eda4
+User
+{"timestamp": "2026-01-02T06:37:59.260839", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #1** 🎯\n\n💰 **Chinese Whales** (鲸鱼)\n📈 **ROI**: +25.9% (1.3x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (30%): Take 30% profits: TP 1/3, moderate reversal risk. Current ROI: +25.", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 4943, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767335879, "text": "🎯 TAKE PROFIT #1 🎯\n\n💰 Chinese Whales (鲸鱼)\n📈 ROI: +25.9% (1.3x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (30%): Take 30% profits: TP 1/3, moderate reversal risk. Current ROI: +25.9%\n🔄 Still monitoring for additional opportunities (TP 1/3)\n\n🔗 Contract: 5xQqp87nE3N2Rvv4Tj3ioSQ6LJJa7gVcXkee7aYNpump\n📊 Current MC: $101K\n\n✅ Take partial profits now!", "entities": [{"offset": 261, "length": 44, "type": "code"}]}}}
+2026-01-02 14:29:44.67
+8038eda4
+User
+🎯 **TAKE PROFIT #2** 🎯
+2026-01-02 14:38:17.90
+8038eda4
+User
+{"timestamp": "2026-01-02T13:38:17.904483", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #1** 🎯\n\n💰 **Yoshi** (Yoshi)\n📈 **ROI**: +49.8% (1.5x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (50%): Take 50% profits: TP 1/3, ⚠️ ATH DUMP: -28.3% from ATH (109%), moderate r", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 4970, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767361097, "text": "🎯 TAKE PROFIT #1 🎯\n\n💰 Yoshi (Yoshi)\n📈 ROI: +49.8% (1.5x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (50%): Take 50% profits: TP 1/3, ⚠️ ATH DUMP: -28.3% from ATH (109%), moderate reversal risk. Current ROI: +49.8%\n🔄 Still monitoring for additional opportunities (TP 1/3)\n\n🔗 Contract: 7W359GhTF2mPy9cb4sJfec66uJ8oNnM3cr472wLLpump\n📊 Current MC: $139K\n\n✅ Take partial profits now!", "entities": [{"offset": 292, "length": 44, "type": "code"}]}}}
+2026-01-02 14:44:44.83
+8038eda4
+User
+🎯 **TAKE PROFIT #2** 🎯
+2026-01-02 14:47:38.29
+8038eda4
+User
+🎯 **TAKE PROFIT #2** 🎯
+2026-01-02 14:59:44.17
+8038eda4
+User
+🎯 **TAKE PROFIT #1** 🎯
+2026-01-02 15:11:29.60
+8038eda4
+User
+🎯 **TAKE PROFIT #2** 🎯
+2026-01-02 16:29:48.95
+8038eda4
+User
+💰 **TAKE PROFIT SIGNAL** 💰
+2026-01-02 16:29:49.38
+8038eda4
+User
+{"timestamp": "2026-01-02T15:29:49.385177", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "💰 **TAKE PROFIT SIGNAL** 💰\n\n📈 **SOLAMA** (SOLAMA)\n📊 **Final ROI**: +178.8% (2.8x)\n🔻 **Reason**: AI Full Exit (100%): Full exit: risk management. Final ROI: +178.8%. Final ROI: +178.8%\n⏱️ **Monitored**", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 4985, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767367789, "text": "💰 TAKE PROFIT SIGNAL 💰\n\n📈 SOLAMA (SOLAMA)\n📊 Final ROI: +178.8% (2.8x)\n🔻 Reason: AI Full Exit (100%): Full exit: risk management. Final ROI: +178.8%. Final ROI: +178.8%\n⏱️ Monitored: 3.4 hours\n\n🔗 Contract: 8pRfnZxCjhUdN2jPs4BqFZgQE37cQBvxsGu9enjipump\n📈 Final MC: $245K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 211, "length": 44, "type": "code"}]}}}
+2026-01-02 16:45:43.92
+8038eda4
+User
+💰 **TAKE PROFIT SIGNAL** 💰
+2026-01-02 17:10:28.89
+8038eda4
+User
+🎯 **TAKE PROFIT #3** 🎯
+2026-01-02 17:10:29.29
+8038eda4
+User
+{"timestamp": "2026-01-02T16:10:29.291362", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #3** 🎯\n\n💰 **Tax Evasion Lobster** (Lobster)\n📈 **ROI**: +134.3% (2.3x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (85%): Take 85% profits: TP 3/3, moderate reversal risk, approa", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 4991, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767370229, "text": "🎯 TAKE PROFIT #3 🎯\n\n💰 Tax Evasion Lobster (Lobster)\n📈 ROI: +134.3% (2.3x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (85%): Take 85% profits: TP 3/3, moderate reversal risk, approaching significant resistance, substantial gains achieved. Current ROI: +134.3% - Monitoring will stop\n⚠️ FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN\n\n🔗 Contract: 3zAEdmFb74arSbJ5isPU8gWj8MGUJ4GzL4XF6hcwpump\n📊 Current MC: $280K\n\n✅ Take partial profits now!", "entities": [{"offset": 362, "length": 44, "type": "code"}]}}}
+2026-01-02 20:45:43.23
+8038eda4
+User
+{"timestamp": "2026-01-02T19:45:43.237632", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #1** 🎯\n\n💰 **The rock climber horse** (HORSE)\n📈 **ROI**: +311.0% (4.1x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (50%): Take 50% profits: TP 1/3, moderate reversal risk, appro", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5007, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767383143, "text": "🎯 TAKE PROFIT #1 🎯\n\n💰 The rock climber horse (HORSE)\n📈 ROI: +311.0% (4.1x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (50%): Take 50% profits: TP 1/3, moderate reversal risk, approaching major resistance, substantial gains achieved. Current ROI: +311.0%\n🔄 Still monitoring for additional opportunities (TP 1/3)\n\n🔗 Contract: 49q6gxbeJAFDVozPkrJotkMh3wg76gYFmmrcXYocpump\n📊 Current MC: $471K\n\n✅ Take partial profits now!", "entities": [{"offset": 332, "length": 44, "type": "code"}]}}}
+2026-01-02 20:47:58.08
+8038eda4
+User
+{"timestamp": "2026-01-02T19:47:58.081476", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #2** 🎯\n\n💰 **The rock climber horse** (HORSE)\n📈 **ROI**: +363.9% (4.6x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (60%): Take 60% profits: TP 2/3, moderate reversal risk, appro", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5008, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767383278, "text": "🎯 TAKE PROFIT #2 🎯\n\n💰 The rock climber horse (HORSE)\n📈 ROI: +363.9% (4.6x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (60%): Take 60% profits: TP 2/3, moderate reversal risk, approaching major resistance, substantial gains achieved. Current ROI: +363.9%\n🔄 Still monitoring for additional opportunities (TP 2/3)\n\n🔗 Contract: 49q6gxbeJAFDVozPkrJotkMh3wg76gYFmmrcXYocpump\n📊 Current MC: $531K\n\n✅ Take partial profits now!", "entities": [{"offset": 332, "length": 44, "type": "code"}]}}}
+2026-01-02 22:26:58.86
+8038eda4
+User
+🎯 **TAKE PROFIT #2** 🎯
+2026-01-02 22:26:59.25
+8038eda4
+User
+{"timestamp": "2026-01-02T21:26:59.252374", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #2** 🎯\n\n💰 **Polly Penguin** (POLLY )\n📈 **ROI**: +70.2% (1.7x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (45%): Take 45% profits: TP 2/3, prudent risk management. Current ROI: ", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5017, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767389219, "text": "🎯 TAKE PROFIT #2 🎯\n\n💰 Polly Penguin (POLLY )\n📈 ROI: +70.2% (1.7x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (45%): Take 45% profits: TP 2/3, prudent risk management. Current ROI: +70.2%\n🔄 Still monitoring for additional opportunities (TP 2/3)\n\n🔗 Contract: 6GihmsqNR21azuRuHgbjQxcDoxX7xgqqs58PQkyxpump\n📊 Current MC: $286K\n\n✅ Take partial profits now!", "entities": [{"offset": 265, "length": 44, "type": "code"}]}}}
+2026-01-03 01:24:13.04
+8038eda4
+User
+{"timestamp": "2026-01-03T00:24:13.047162", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #2** 🎯\n\n💰 **samdineko** (samdineko)\n📈 **ROI**: +94.6% (1.9x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (45%): Take 45% profits: TP 2/3, moderate reversal risk, approaching sig", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5027, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767399852, "text": "🎯 TAKE PROFIT #2 🎯\n\n💰 samdineko (samdineko)\n📈 ROI: +94.6% (1.9x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (45%): Take 45% profits: TP 2/3, moderate reversal risk, approaching significant resistance. Current ROI: +94.6%\n🔄 Still monitoring for additional opportunities (TP 2/3)\n\n🔗 Contract: DK29axm8KpWExKxxBapPvCTERbwmLsLXpw3f7SRKpump\n📊 Current MC: $211K\n\n✅ Take partial profits now!", "entities": [{"offset": 299, "length": 44, "type": "code"}]}}}
+2026-01-03 01:29:38.07
+8038eda4
+User
+{"timestamp": "2026-01-03T00:29:38.073689", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #3** 🎯\n\n💰 **samdineko** (samdineko)\n📈 **ROI**: +96.9% (2.0x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (45%): Take 45% profits: TP 3/3, moderate reversal risk, approaching sig", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5028, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767400177, "text": "🎯 TAKE PROFIT #3 🎯\n\n💰 samdineko (samdineko)\n📈 ROI: +96.9% (2.0x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (45%): Take 45% profits: TP 3/3, moderate reversal risk, approaching significant resistance. Current ROI: +96.9% - Monitoring will stop\n⚠️ FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN\n\n🔗 Contract: DK29axm8KpWExKxxBapPvCTERbwmLsLXpw3f7SRKpump\n📊 Current MC: $214K\n\n✅ Take partial profits now!", "entities": [{"offset": 324, "length": 44, "type": "code"}]}}}

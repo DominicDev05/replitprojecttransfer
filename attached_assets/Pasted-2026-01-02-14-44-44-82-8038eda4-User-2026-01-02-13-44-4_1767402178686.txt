@@ -1,0 +1,88 @@
+2026-01-02 14:44:44.82
+8038eda4
+User
+2026-01-02 13:44:44,828 - token_monitoring_manager - INFO - 📊 [AI_CONFIDENCE DEBUG] Yoshi TP signal: ai_confidence from state = 50.0
+2026-01-02 14:47:38.29
+8038eda4
+User
+2026-01-02 13:47:38,294 - token_monitoring_manager - INFO - 📊 [AI_CONFIDENCE DEBUG] Polly Penguin TP signal: ai_confidence from state = 28.0
+2026-01-02 14:47:53.80
+8038eda4
+User
+2026-01-02 13:47:53,804 - unified_sender - INFO - 📊 Metrics: Tracked TP signal for Polly Penguin
+2026-01-02 14:59:44.17
+8038eda4
+User
+2026-01-02 13:59:44,174 - token_monitoring_manager - INFO - 📊 [AI_CONFIDENCE DEBUG] Yoshi TP signal: ai_confidence from state = 50.0
+2026-01-02 14:59:59.85
+8038eda4
+User
+2026-01-02 13:59:59,855 - unified_sender - INFO - 📊 Metrics: Tracked TP signal for Yoshi
+2026-01-02 15:00:01.19
+8038eda4
+User
+2026-01-02 14:00:01,190 - token_monitoring_manager - INFO - ✅ MONITORING COMPLETE: Yoshi reached max 3 TP signals - stopping monitoring
+2026-01-02 15:11:29.59
+8038eda4
+User
+2026-01-02 14:11:29,597 - token_monitoring_manager - INFO - 📊 [AI_CONFIDENCE DEBUG] Tax Evasion Lobster TP signal: ai_confidence from state = 28.0
+2026-01-02 15:11:34.00
+8038eda4
+User
+2026-01-02 14:11:34,001 - unified_sender - INFO - 📊 Metrics: Tracked TP signal for Tax Evasion Lobster
+2026-01-02 17:08:10.85
+8038eda4
+User
+2026-01-02 16:08:10,852 - unified_sender - INFO - 📊 Metrics: Tracked TP signal for The Horse Alon
+2026-01-02 17:10:28.88
+8038eda4
+User
+2026-01-02 16:10:28,888 - token_monitoring_manager - INFO - 📊 [AI_CONFIDENCE DEBUG] Tax Evasion Lobster TP signal: ai_confidence from state = 28.0
+2026-01-02 17:10:44.59
+8038eda4
+User
+2026-01-02 16:10:44,596 - unified_sender - INFO - 📊 Metrics: Tracked TP signal for Tax Evasion Lobster
+2026-01-02 17:12:17.82
+8038eda4
+User
+2026-01-02 16:12:17,821 - unified_sender - INFO - 📊 Metrics: Tracked TP signal for The Horse Alon
+2026-01-02 20:45:58.64
+8038eda4
+User
+2026-01-02 19:45:58,641 - unified_sender - INFO - 📊 Metrics: Tracked TP signal for The rock climber horse
+2026-01-02 20:48:13.34
+8038eda4
+User
+2026-01-02 19:48:13,344 - unified_sender - INFO - 📊 Metrics: Tracked TP signal for The rock climber horse
+2026-01-02 21:06:50.18
+8038eda4
+User
+2026-01-02 20:06:50,184 - unified_sender - INFO - 📊 Metrics: Tracked TP signal for The rock climber horse
+2026-01-02 21:06:53.25
+8038eda4
+User
+2026-01-02 20:06:53,258 - token_monitoring_manager - INFO - ✅ MONITORING COMPLETE: HORSE reached max 3 TP signals - stopping monitoring
+2026-01-02 22:26:58.86
+8038eda4
+User
+2026-01-02 21:26:58,860 - token_monitoring_manager - INFO - 📊 [AI_CONFIDENCE DEBUG] Polly Penguin TP signal: ai_confidence from state = 28.0
+2026-01-02 22:27:14.52
+8038eda4
+User
+2026-01-02 21:27:14,521 - unified_sender - INFO - 📊 Metrics: Tracked TP signal for Polly Penguin
+2026-01-02 23:19:43.08
+8038eda4
+User
+2026-01-02 22:19:43,087 - token_monitoring_manager - INFO - ✅ MONITORING COMPLETE: POLLY reached max 3 TP signals - stopping monitoring
+2026-01-03 01:24:28.44
+8038eda4
+User
+2026-01-03 00:24:28,445 - unified_sender - INFO - 📊 Metrics: Tracked TP signal for samdineko
+2026-01-03 01:29:53.12
+8038eda4
+User
+2026-01-03 00:29:53,126 - unified_sender - INFO - 📊 Metrics: Tracked TP signal for samdineko
+2026-01-03 01:29:54.39
+8038eda4
+User
+2026-01-03 00:29:54,394 - token_monitoring_manager - INFO - ✅ MONITORING COMPLETE: samdineko reached max 3 TP signals - stopping monitoring

@@ -1,0 +1,92 @@
+2026-01-02 13:02:28.42
+8038eda4
+User
+2026-01-02 12:02:28,422 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 14:15:18.80
+8038eda4
+User
+2026-01-02 13:15:18,801 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 14:25:43.58
+8038eda4
+User
+2026-01-02 13:25:43,581 - ai_exit_decision_engine - INFO - 📐 CONFLUENCE HOLD: -0.25 - Bullish pennant forming - holding for breakout
+2026-01-02 14:25:43.58
+8038eda4
+User
+2026-01-02 13:25:43,581 - confluence_exit_scorer - INFO - 🛡️ HOLD OVERRIDE: Bullish pennant forming - holding for breakout (-30 pts)
+2026-01-02 16:28:49.94
+8038eda4
+User
+2026-01-02 15:28:49,947 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 16:29:06.02
+8038eda4
+User
+2026-01-02 15:29:06,028 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 16:29:44.28
+8038eda4
+User
+2026-01-02 15:29:44,282 - confluence_exit_scorer - INFO - 🛡️ HOLD OVERRIDE: Bullish pennant forming - holding for breakout (-30 pts)
+2026-01-02 16:29:44.28
+8038eda4
+User
+2026-01-02 15:29:44,282 - ai_exit_decision_engine - INFO - 📐 CONFLUENCE HOLD: -0.25 - Bullish pennant forming - holding for breakout
+2026-01-02 16:57:16.59
+8038eda4
+User
+2026-01-02 15:57:16,594 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 16:57:42.81
+8038eda4
+User
+2026-01-02 15:57:42,811 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 17:56:52.90
+8038eda4
+User
+2026-01-02 16:56:52,909 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 18:20:28.26
+8038eda4
+User
+2026-01-02 17:20:28,269 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 19:32:58.52
+8038eda4
+User
+2026-01-02 18:32:58,521 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 20:11:23.20
+8038eda4
+User
+2026-01-02 19:11:23,202 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 20:12:48.26
+8038eda4
+User
+2026-01-02 19:12:48,263 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 22:54:18.60
+8038eda4
+User
+2026-01-02 21:54:18,604 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 22:54:34.65
+8038eda4
+User
+2026-01-02 21:54:34,659 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 22:55:29.05
+8038eda4
+User
+2026-01-02 21:55:29,051 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 22:57:16.47
+8038eda4
+User
+2026-01-02 21:57:16,476 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 22:57:32.51
+8038eda4
+User
+2026-01-02 21:57:32,514 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-02 23:50:05.03
+8038eda4
+User
+2026-01-02 22:50:05,032 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-03 00:21:18.49
+8038eda4
+User
+2026-01-02 23:21:18,495 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
+2026-01-03 00:22:36.14
+8038eda4
+User
+2026-01-02 23:22:36,149 - chart_analyzer - INFO - 📐 Pattern: pennant forming (confidence: 70%)
