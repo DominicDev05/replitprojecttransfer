@@ -32,6 +32,15 @@ The system employs a multi-stage pipeline for token discovery, filtering, liquid
 - **Jan 1, 2026 Fix**: Now receives 120 real 1-minute OHLCV candles via chart_analyzer
 - **Jan 2, 2026 CRITICAL**: FAIL-CLOSED mode - blocks entry when candle data unavailable (previously failed open)
 
+**Continuation Probability Gate (Jan 3, 2026)**: A late-stage pump filter (`continuation_gate.py`) that blocks entries into tokens that have already pumped significantly with no reset structure. Unlike the Wyckoff gate which looks at accumulation patterns, this gate specifically asks: "After this pump, is there continuation potential?" Key features:
+- **Volatility-Adjusted Pump Detection**: Detects pumps relative to normal volatility (2.5x normal = pump), avoiding over-triggering on naturally volatile tokens
+- **Higher Low Check**: Price dipped after peak but held above prior swing low = bullish reset
+- **Base Formation**: 4+ candles of consolidation (<20% range) = healthy pause
+- **Volume Reset**: Volume compression (stable low volume) vs monotonic decay (distribution)
+- **Reclaim Detection**: Price dropped below key level then recovered = buying pressure
+- **Decision Logic**: No pump = ALLOW (early entry), Pump + reset = ALLOW, Pump + no reset = BLOCK
+- **Fail-Closed**: Blocks when candle data unavailable or analysis errors
+
 **AI Learning & Chart Analysis**: The ChartAnalyzer calculates support/resistance and Fibonacci levels. Structured chart analysis data (e.g., `lifecycle_stage`, `trend_direction`, `ai_confidence`) is stored for AI learning. The AI leverages 25 sub-factors across 5 categories. Entry metrics are stored in `SignalHistory`, and exit signals are linked for AI training. Diagonal trendline analysis detects descending resistance and ascending support, integrated into the danger index and stored for AI learning. Birdeye API provides real 1m OHLCV candles for accurate chart pattern detection and AI learning.
 
 **Security & Risk Management**: A multi-layer security gate integrates various adapters for rug protection, red flag filtering, LP lock verification, and real-time rug pull detection. Key features include Pump.fun origin verification, DEX-aware liquidity lock checks, and a Holder Concentration Gate that blocks tokens with excessive supply concentration. DEX-aware cluster detection identifies potential insider accumulation. If Helius API fails and cluster detection cannot verify wallet clusters, BUY signals are now entirely BLOCKED (not just penalized).
