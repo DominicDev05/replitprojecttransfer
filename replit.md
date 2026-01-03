@@ -58,6 +58,11 @@ The system employs a multi-stage pipeline for token discovery, filtering, liquid
 - **Hard Trailing Floor (Jan 3, 2026)**: UNCONDITIONAL safety net - after +100% ROI, never allows more than 40% giveback. Forces full exit if breached.
 - **Structured TP Logging (Jan 3, 2026)**: Every exit decision logs ROI, MaxROI, Score, Signals, HoldPenalty, FinalAction, Trigger for debugging
 
+**Database Persistence Fix (Jan 3, 2026)**: Fixed critical bug where ~45% of tokens with completed exits were NOT being saved to token_performance table. Root causes:
+- **Duplicate Write Path**: token_monitoring_manager._send_take_profit_signal was duplicating the ExitSignal write already done by unified_sender, causing Flask app context errors
+- **Fix Applied**: Removed duplicate ORM insert block in token_monitoring_manager; unified_sender._record_exit_to_database is now the single authoritative write path
+- **Context Wrapper**: Added _run_update_with_context() wrapper to ensure _update_token_performance always runs inside a Flask app context, fixing "Working outside of application context" errors
+
 ### UI/UX
 The system utilizes a Flask-based web interface for managing API endpoints.
 
