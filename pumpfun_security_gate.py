@@ -1991,17 +1991,41 @@ class PumpFunSecurityGate:
                     return True, origin_details
                 
                 if has_pumpswap:
-                    # Token is on PumpSwap - this means it GRADUATED from Pump.fun
-                    # PumpSwap is the official graduation DEX with locked LP
-                    origin_details['is_pumpfun_origin'] = True
-                    origin_details['check_source'] = 'DexScreener (pumpswap pair found - graduated from Pump.fun)'
-                    origin_details['graduation_status'] = 'graduated_to_pumpswap'
+                    # 🔥 Jan 3, 2026 CRITICAL FIX: PumpSwap alone is NOT proof of Pump.fun graduation!
+                    # Tokens can launch DIRECTLY on PumpSwap without ever being on Pump.fun bonding curve.
+                    # These tokens do NOT have locked LP.
+                    #
+                    # SAFE: PumpSwap + Pump.fun API 404 = Token WAS on bonding curve, now graduated
+                    # UNSAFE: PumpSwap + API error/timeout = Cannot prove graduation, could be native PumpSwap
                     
-                    logger.info(f"✅ PUMPFUN ORIGIN VERIFIED: {token_address[:8]} - Has PumpSwap pair (graduated with locked LP)")
+                    api_error = origin_details.get('error', '')
                     
-                    # Cache the result
-                    self._origin_cache[token_address] = (time.time(), True, origin_details)
-                    return True, origin_details
+                    if api_error == 'api_404_checking_graduation':
+                        # 404 means token was REMOVED from bonding curve = confirmed graduation
+                        origin_details['is_pumpfun_origin'] = True
+                        origin_details['check_source'] = 'DexScreener + Pump.fun 404 (confirmed graduation from bonding curve)'
+                        origin_details['graduation_status'] = 'graduated_to_pumpswap'
+                        
+                        logger.info(f"✅ PUMPFUN ORIGIN VERIFIED: {token_address[:8]} - PumpSwap pair + API 404 = Confirmed graduation with locked LP")
+                        
+                        # Cache the result
+                        self._origin_cache[token_address] = (time.time(), True, origin_details)
+                        return True, origin_details
+                    else:
+                        # 🚨 BLOCK: PumpSwap pair found but NO proof of Pump.fun graduation
+                        # API didn't return 404 (maybe timeout, error, or never checked)
+                        # This could be a native PumpSwap token without locked LP
+                        origin_details['is_pumpfun_origin'] = False
+                        origin_details['check_source'] = f'DexScreener (pumpswap only, no graduation proof - API error: {api_error or "unknown"})'
+                        origin_details['graduation_status'] = 'UNVERIFIED_PUMPSWAP'
+                        
+                        logger.error(f"🚨 BLOCKING PUMPSWAP TOKEN: {token_address[:8]} - Has PumpSwap pair but NO proof of Pump.fun graduation")
+                        logger.error(f"   API error: {api_error or 'no 404 received'}")
+                        logger.error(f"   ⚠️ Could be native PumpSwap token without locked LP - BLOCK for safety")
+                        
+                        # Cache the negative result
+                        self._origin_cache[token_address] = (time.time(), False, origin_details)
+                        return False, origin_details
                 
                 # No pumpfun/pumpswap pairs at all
                 # 🔥 STRICT SECURITY: Without pumpfun or pumpswap pairs, we have NO PROOF

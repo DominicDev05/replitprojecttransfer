@@ -867,6 +867,7 @@ async def main():
 
                         # 🚪 ENTRY GATES: Smart entry filtering (Dec 26, 2025)
                         # Block tokens that have already pumped, low volume, poor win rates, or bearish setups
+                        # 🔥 Jan 3, 2026: Now returns is_hard_block - if True, skip ALL signals including LEARNING
                         try:
                             from entry_gates import evaluate_entry
                             
@@ -878,17 +879,33 @@ async def main():
                                     'weighted_win_rate': token_data.get('weighted_win_rate', hist_analysis.get('success_rate', 0))
                                 }
                             
-                            # Evaluate all entry gates
-                            gates_passed, gate_rejections = evaluate_entry(
+                            # Evaluate all entry gates - 🔥 Now returns 3 values including is_hard_block
+                            gates_passed, gate_rejections, is_hard_block = evaluate_entry(
                                 token_data=token_data,
                                 chart_data=chart_analysis,
                                 pattern_match_data=pattern_match_data
                             )
                             
-                            if not gates_passed:
-                                # Log gate failure but CONTINUE to SuperAI for LEARNING signals
+                            # 🔥 Jan 3, 2026 CRITICAL FIX: Hard blocks skip ALL signals (not just BUY)
+                            # This prevents LEARNING signals from bypassing safety-critical gates
+                            if is_hard_block:
+                                rejection_reason = f"HARD BLOCK: {', '.join(token_data.get('entry_gate_hard_block_reasons', gate_rejections))}"
+                                logger.warning(f"🛑 HARD BLOCK: {token_name} - {rejection_reason}")
+                                logger.warning(f"   → No signal will be sent (not even LEARNING)")
+                                
+                                # Track the rejection for metrics
+                                rejection_tracker.log_rejection(token_data, "ENTRY_GATE_HARD_BLOCK", rejection_reason)
+                                
+                                # 🔥 SKIP ALL FURTHER PROCESSING - no SuperAI, no signal
+                                token_data['entry_gate_failed'] = True
+                                token_data['entry_gate_reasons'] = gate_rejections
+                                token_data['entry_gate_hard_block'] = True
+                                continue  # Skip to next token, don't send any signal
+                            
+                            elif not gates_passed:
+                                # Soft block - Log gate failure but CONTINUE to SuperAI for LEARNING signals
                                 rejection_reason = f"Entry gates failed: {', '.join(gate_rejections)}"
-                                logger.warning(f"🚫 ENTRY GATE: {token_name} - {rejection_reason}")
+                                logger.warning(f"🚫 ENTRY GATE (soft): {token_name} - {rejection_reason}")
                                 logger.info(f"📊 Continuing to SuperAI for LEARNING collection (BUY blocked)")
                                 
                                 # Track the rejection for metrics
@@ -897,17 +914,24 @@ async def main():
                                 # Flag token so SuperAI can downgrade BUY → LEARNING if needed
                                 token_data['entry_gate_failed'] = True
                                 token_data['entry_gate_reasons'] = gate_rejections
+                                token_data['entry_gate_hard_block'] = False
                                 
                                 # DON'T continue - let SuperAI run so we collect LEARNING data
                             else:
                                 logger.info(f"✅ Entry gates PASSED for {token_name} - proceeding to AI analysis")
                                 token_data['entry_gate_failed'] = False
                                 token_data['entry_gate_reasons'] = []
+                                token_data['entry_gate_hard_block'] = False
                                 
                         except Exception as gate_error:
                             logger.error(f"❌ Entry gate evaluation error for {token_name}: {gate_error}")
-                            # On error, be lenient and continue (don't block due to gate code errors)
-                            token_data['entry_gate_failed'] = False
+                            # 🔥 Jan 3, 2026: On error, FAIL-CLOSED - block signal for safety
+                            logger.warning(f"🛑 FAIL-CLOSED: Blocking {token_name} due to gate error")
+                            token_data['entry_gate_failed'] = True
+                            token_data['entry_gate_hard_block'] = True
+                            token_data['entry_gate_reasons'] = [f"GATE_ERROR: {gate_error}"]
+                            rejection_tracker.log_rejection(token_data, "ENTRY_GATE_ERROR", str(gate_error))
+                            continue  # Skip to next token
 
                         # 🚀 SUPER AI ENGINE: Unified intelligence system with dual signal types
                         try:

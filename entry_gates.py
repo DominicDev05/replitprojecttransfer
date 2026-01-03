@@ -9,8 +9,18 @@ These gates are applied BEFORE SuperAI analysis to filter out tokens that:
 3. Have poor historical win rates
 4. Are in bearish technical setups (descending resistance)
 
-Gate failures are logged but don't prevent LEARNING signals - 
-they only block actual BUY signals to avoid bad entries.
+🔥 Jan 3, 2026 CRITICAL FIX: Gate enforcement now applies to ALL signals
+Previously: Gate failures only blocked BUY signals, LEARNING signals bypassed gates
+Now: "Hard block" gates (RSI, Wyckoff, Continuation) block ALL signals including LEARNING
+
+Hard blocks (block ALL signals):
+- RSI_DATA_UNAVAILABLE, RSI_OVERBOUGHT
+- WYCKOFF_BLOCK, WYCKOFF_ERROR
+- CONTINUATION_NO_DATA, CONTINUATION_BLOCK, CONTINUATION_ERROR
+
+Soft blocks (only downgrade BUY → LEARNING):
+- ATH proximity, low volume, no technical structure
+- Wyckoff score 26-50 (weak but not blocking)
 """
 
 import logging
@@ -91,7 +101,7 @@ class EntryGates:
     
     def evaluate(self, token_data: Dict[str, Any], 
                  chart_data: Dict[str, Any] = None,
-                 pattern_match_data: Dict[str, Any] = None) -> Tuple[bool, List[str]]:
+                 pattern_match_data: Dict[str, Any] = None) -> Tuple[bool, List[str], bool]:
         """
         Evaluate all entry gates for a token
         
@@ -101,23 +111,32 @@ class EntryGates:
             pattern_match_data: Historical pattern matching results (win rates)
             
         Returns:
-            Tuple of (passed: bool, rejection_reasons: List[str])
-            If passed=False, rejection_reasons explains why
+            Tuple of (passed: bool, rejection_reasons: List[str], is_hard_block: bool)
+            - passed=False means at least one gate failed
+            - rejection_reasons explains why
+            - is_hard_block=True means NO signal should be sent (not even LEARNING)
+            
+        🔥 Jan 3, 2026: Added is_hard_block to enforce gates on ALL signals
+        Hard block gates: RSI, Wyckoff, Continuation (safety-critical)
+        Soft block gates: ATH, Volume, Technical structure (can still collect LEARNING data)
         """
         rejection_reasons = []
+        hard_block_reasons = []  # 🔥 NEW: Track which rejections are hard blocks
         token_name = token_data.get('name', 'Unknown')
         
         logger.info(f"🚪 Evaluating entry gates for {token_name}...")
         
-        # Gate 1: ATH Proximity Check
+        # Gate 1: ATH Proximity Check (SOFT - can still learn from near-ATH tokens)
         ath_result = self._check_ath_proximity(token_data, chart_data)
         if not ath_result[0]:
             rejection_reasons.append(ath_result[1])
+            # SOFT block - learning allowed
         
-        # Gate 2: Minimum Volume Check
+        # Gate 2: Minimum Volume Check (SOFT - low volume doesn't mean rug)
         volume_result = self._check_minimum_volume(token_data)
         if not volume_result[0]:
             rejection_reasons.append(volume_result[1])
+            # SOFT block - learning allowed
         
         # Gate 3: Win Rate Check - DISABLED (handled by similarity_scorer.py instead)
         # The weighted win rate is calculated inside SuperAI/similarity_scorer, so we
@@ -126,45 +145,62 @@ class EntryGates:
         # if not win_rate_result[0]:
         #     rejection_reasons.append(win_rate_result[1])
         
-        # Gate 4: Technical Setup Check (Diagonal Resistance)
+        # Gate 4: Technical Setup Check (SOFT - diagonal resistance is a warning)
         technical_result = self._check_technical_setup(token_data, chart_data)
         if not technical_result[0]:
             rejection_reasons.append(technical_result[1])
+            # SOFT block - learning allowed
         
-        # Gate 5: Technical Structure Required (Dec 27, 2025)
-        # Tokens with no support/trendlines look like pump-and-dumps
+        # Gate 5: Technical Structure Required (SOFT - no structure is suspicious but not fatal)
         structure_result = self._check_technical_structure(token_data, chart_data)
         if not structure_result[0]:
             rejection_reasons.append(structure_result[1])
+            # SOFT block - learning allowed
         
-        # Gate 6: Wyckoff-Lite Structure Gate (Dec 29, 2025) - NEW
-        # Deep candle-level analysis for pump-dump detection
+        # Gate 6: Wyckoff-Lite Structure Gate (🔥 HARD BLOCK - pump-dump detection is critical)
         candle_data = token_data.get('candle_data') or (chart_data.get('candle_data') if chart_data else None)
         wyckoff_result = self._check_wyckoff_structure(candle_data, token_data)
         if not wyckoff_result[0]:
             rejection_reasons.append(wyckoff_result[1])
+            # 🔥 HARD block - Wyckoff gate failure blocks ALL signals
+            if 'WYCKOFF_BLOCK' in wyckoff_result[1] or 'WYCKOFF_ERROR' in wyckoff_result[1]:
+                hard_block_reasons.append(wyckoff_result[1])
+                logger.warning(f"   🛑 HARD BLOCK (Wyckoff): {token_name} - No signal will be sent")
         
-        # Gate 7: RSI Overbought Gate (Jan 1, 2026) - CRITICAL for pump-dump detection
-        # Block entry when RSI > 80 (extremely overbought = high dump risk)
+        # Gate 7: RSI Overbought Gate (🔥 HARD BLOCK - overbought = high dump risk)
         rsi_result = self._check_rsi_overbought(chart_data, token_data)
         if not rsi_result[0]:
             rejection_reasons.append(rsi_result[1])
+            # 🔥 HARD block - RSI gate failure blocks ALL signals
+            hard_block_reasons.append(rsi_result[1])
+            logger.warning(f"   🛑 HARD BLOCK (RSI): {token_name} - No signal will be sent")
         
-        # Gate 8: Continuation Probability Gate (Jan 3, 2026) - NEW
-        # Block late-stage pump entries with no reset structure
+        # Gate 8: Continuation Probability Gate (🔥 HARD BLOCK - late pump = high loss risk)
         continuation_result = self._check_continuation_probability(candle_data, token_data)
         if not continuation_result[0]:
             rejection_reasons.append(continuation_result[1])
+            # 🔥 HARD block - Continuation gate failure blocks ALL signals
+            hard_block_reasons.append(continuation_result[1])
+            logger.warning(f"   🛑 HARD BLOCK (Continuation): {token_name} - No signal will be sent")
         
         # Determine final result
         passed = len(rejection_reasons) == 0
+        is_hard_block = len(hard_block_reasons) > 0  # 🔥 NEW: True if any hard block
+        
+        # Store hard block info in token_data for downstream use
+        token_data['entry_gate_hard_block'] = is_hard_block
+        token_data['entry_gate_hard_block_reasons'] = hard_block_reasons
         
         if passed:
             logger.info(f"✅ All entry gates PASSED for {token_name}")
+        elif is_hard_block:
+            logger.warning(f"🛑 HARD BLOCK for {token_name}: {', '.join(hard_block_reasons)}")
+            logger.warning(f"   → NO signal will be sent (not even LEARNING)")
         else:
             logger.warning(f"🚫 Entry gates FAILED for {token_name}: {', '.join(rejection_reasons)}")
+            logger.info(f"   → Soft block only - LEARNING signal may be sent")
         
-        return passed, rejection_reasons
+        return passed, rejection_reasons, is_hard_block
     
     def _check_ath_proximity(self, token_data: Dict[str, Any], 
                               chart_data: Dict[str, Any] = None) -> Tuple[bool, str]:
@@ -757,11 +793,15 @@ entry_gates = EntryGates()
 
 def evaluate_entry(token_data: Dict[str, Any],
                    chart_data: Dict[str, Any] = None,
-                   pattern_match_data: Dict[str, Any] = None) -> Tuple[bool, List[str]]:
+                   pattern_match_data: Dict[str, Any] = None) -> Tuple[bool, List[str], bool]:
     """
     Convenience function to evaluate entry gates
     
     Returns:
-        Tuple of (passed: bool, rejection_reasons: List[str])
+        Tuple of (passed: bool, rejection_reasons: List[str], is_hard_block: bool)
+        
+    🔥 Jan 3, 2026: Added is_hard_block return value
+    - If is_hard_block=True, NO signal should be sent (not even LEARNING)
+    - Hard blocks: RSI, Wyckoff, Continuation gate failures
     """
     return entry_gates.evaluate(token_data, chart_data, pattern_match_data)

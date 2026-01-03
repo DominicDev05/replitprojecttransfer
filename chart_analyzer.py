@@ -2007,7 +2007,9 @@ class ChartAnalyzer:
             timing_analysis = {}
             
             # Get key indicators
-            rsi = indicators.get('rsi', 50)
+            # 🔥 Jan 3, 2026 FIX: Don't default RSI to 50 - let it be None if unavailable
+            # Previously defaulted to 50 which poisoned RSI gate (50 = "no data" detection)
+            rsi = indicators.get('rsi')  # Returns None if not set
             change_m5 = indicators.get('change_m5', 0)
             change_h1 = indicators.get('change_h1', 0)
             peak_distance = indicators.get('peak_distance_pct', 0)
@@ -2015,8 +2017,8 @@ class ChartAnalyzer:
             # Detect overextension signals
             overextended_signals = 0
             
-            # Signal 1: RSI overbought (>70)
-            if rsi > 70:
+            # Signal 1: RSI overbought (>70) - only if RSI is available
+            if rsi is not None and rsi > 70:
                 overextended_signals += 2
                 timing_analysis['rsi_overextended'] = True
             
@@ -2038,7 +2040,7 @@ class ChartAnalyzer:
                     overextended_signals += 1
                     timing_analysis['high_volatility'] = True
             
-            # Determine entry signal
+            # Determine entry signal - handle RSI being None
             if overextended_signals >= 4:
                 entry_signal = "AVOID_OVEREXTENDED"
                 timing_analysis['entry_quality'] = "POOR"
@@ -2047,11 +2049,11 @@ class ChartAnalyzer:
                 entry_signal = "CAUTION_EXTENDED"
                 timing_analysis['entry_quality'] = "FAIR"
                 timing_analysis['reason'] = "Some overextension signals - exercise caution"
-            elif rsi < 30:
+            elif rsi is not None and rsi < 30:
                 entry_signal = "GOOD_OVERSOLD"
                 timing_analysis['entry_quality'] = "GOOD"
                 timing_analysis['reason'] = "Token oversold - potential bounce opportunity"
-            elif 40 <= rsi <= 60 and change_h1 > 0:
+            elif rsi is not None and 40 <= rsi <= 60 and change_h1 > 0:
                 entry_signal = "GOOD_MOMENTUM"
                 timing_analysis['entry_quality'] = "GOOD"
                 timing_analysis['reason'] = "Healthy momentum with good RSI"
@@ -2425,7 +2427,9 @@ class ChartAnalyzer:
                 # 🆕 Jan 1, 2026: Pass candle_data for Structure Gate (Wyckoff-lite pump-dump detection)
                 'candle_data': candle_data if candle_data else [],
                 # 🆕 Jan 1, 2026: Pass RSI for entry gate overbought check
-                'rsi': indicators.get('rsi', 50),
+                # 🔥 Jan 3, 2026 FIX: Don't default RSI to 50 - let it be None if unavailable
+                # Previously defaulted to 50 which the RSI gate detected as "no data" and blocked
+                'rsi': indicators.get('rsi'),  # Returns None if not set (no default!)
                 'rsi_overbought': indicators.get('rsi_overbought', False),
                 'rsi_oversold': indicators.get('rsi_oversold', False),
             }
