@@ -1,0 +1,96 @@
+2026-01-02 21:26:23.09
+8038eda4
+User
+2026-01-02 20:26:23,096 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 82%, now -13%)
+2026-01-02 21:36:14.07
+8038eda4
+User
+2026-01-02 20:36:14,069 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 82%, now -13%)
+2026-01-02 22:06:19.66
+8038eda4
+User
+2026-01-02 21:06:19,668 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 104%, now -10%)
+2026-01-02 22:08:33.04
+8038eda4
+User
+2026-01-02 21:08:33,045 - start_bot - INFO - 📊 Added chart_analysis fields to token_data: lifecycle=growth, trend=bullish, RSI=50, Wyckoff=70.0
+2026-01-02 22:17:49.01
+8038eda4
+User
+2026-01-02 21:17:49,015 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 104%, now -12%)
+2026-01-02 22:24:34.07
+8038eda4
+User
+2026-01-02 21:24:34,073 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 104%, now -11%)
+2026-01-02 22:25:49.42
+8038eda4
+User
+2026-01-02 21:25:49,426 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 104%, now -10%)
+2026-01-02 22:26:48.95
+8038eda4
+User
+2026-01-02 21:26:48,954 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 104%, now -17%)
+2026-01-02 23:07:58.84
+8038eda4
+User
+2026-01-02 22:07:58,844 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 113%, now -12%)
+2026-01-02 23:09:13.21
+8038eda4
+User
+2026-01-02 22:09:13,215 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 113%, now -11%)
+2026-01-02 23:12:58.45
+8038eda4
+User
+2026-01-02 22:12:58,459 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 113%, now -10%)
+2026-01-02 23:15:17.82
+8038eda4
+User
+2026-01-02 22:15:17,827 - ai_exit_decision_engine - WARNING - 2 signals: RSI divergence, Wyckoff upthrust (ATH 113%, now -12%)
+2026-01-02 23:57:34.18
+8038eda4
+User
+2026-01-02 22:57:34,188 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 63%, now -12%)
+2026-01-03 00:07:35.14
+8038eda4
+User
+2026-01-02 23:07:35,142 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 63%, now -19%)
+2026-01-03 00:09:58.85
+8038eda4
+User
+2026-01-02 23:09:58,857 - ai_exit_decision_engine - WARNING - 2 signals: RSI divergence, Wyckoff upthrust (ATH 56%, now -23%)
+2026-01-03 00:11:23.19
+8038eda4
+User
+2026-01-02 23:11:23,192 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 63%, now -10%)
+2026-01-03 00:13:32.86
+8038eda4
+User
+2026-01-02 23:13:32,869 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 56%, now -23%)
+2026-01-03 00:20:19.08
+8038eda4
+User
+2026-01-02 23:20:19,087 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 63%, now -16%)
+2026-01-03 00:22:48.28
+8038eda4
+User
+2026-01-02 23:22:48,280 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 63%, now -14%)
+2026-01-03 00:22:58.56
+8038eda4
+User
+2026-01-02 23:22:58,563 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 56%, now -19%)
+2026-01-03 00:24:13.34
+8038eda4
+User
+2026-01-02 23:24:13,343 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 56%, now -22%)
+2026-01-03 00:27:33.79
+8038eda4
+User
+2026-01-02 23:27:33,790 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 63%, now -28%)
+2026-01-03 00:28:54.09
+8038eda4
+User
+2026-01-02 23:28:54,095 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 63%, now -27%)
+2026-01-03 00:31:08.51
+8038eda4
+User
+2026-01-02 23:31:08,519 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 63%, now -26%)

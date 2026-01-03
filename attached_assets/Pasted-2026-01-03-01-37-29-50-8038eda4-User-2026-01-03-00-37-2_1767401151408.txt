@@ -1,0 +1,92 @@
+2026-01-03 01:37:29.50
+8038eda4
+User
+2026-01-03 00:37:29,502 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for ChAGwos5... (59 candles)
+2026-01-03 01:38:18.42
+8038eda4
+User
+2026-01-03 00:38:18,424 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for AseXsG1S... (pool: 4krN1EKY2gCf...)
+2026-01-03 01:38:18.42
+8038eda4
+User
+2026-01-03 00:38:18,423 - dexpaprika_adapter - INFO - 📊 DexPaprika: Found pool 4krN1EKY2gCf... for token AseXsG1S...
+2026-01-03 01:38:18.98
+8038eda4
+User
+2026-01-03 00:38:18,982 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for AseXsG1S...
+2026-01-03 01:38:24.58
+8038eda4
+User
+2026-01-03 00:38:24,587 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for H81gkwkr...
+2026-01-03 01:38:33.68
+8038eda4
+User
+2026-01-03 00:38:33,683 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for Emybk5go... (pool: 7CdnBkHUiVaN...)
+2026-01-03 01:39:52.13
+8038eda4
+User
+2026-01-03 00:39:52,132 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for ChAGwos5... (pool: 2D76kTbwRiHz...)
+2026-01-03 01:39:52.13
+8038eda4
+User
+2026-01-03 00:39:52,132 - dexpaprika_adapter - INFO - 📊 DexPaprika: Found pool 2D76kTbwRiHz... for token ChAGwos5...
+2026-01-03 01:39:52.57
+8038eda4
+User
+2026-01-03 00:39:52,576 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for ChAGwos5...
+2026-01-03 01:39:53.05
+8038eda4
+User
+2026-01-03 00:39:53,055 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for ChAGwos5... (59 candles)
+2026-01-03 01:41:04.26
+8038eda4
+User
+2026-01-03 00:41:04,266 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for ChAGwos5... (59 candles)
+2026-01-03 01:41:04.74
+8038eda4
+User
+2026-01-03 00:41:04,742 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for ChAGwos5... (59 candles)
+2026-01-03 01:41:48.00
+8038eda4
+User
+2026-01-03 00:41:48,008 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for 2pFTYmmD...
+2026-01-03 01:42:15.66
+8038eda4
+User
+2026-01-03 00:42:15,669 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for ChAGwos5... (pool: 2D76kTbwRiHz...)
+2026-01-03 01:42:15.97
+8038eda4
+User
+2026-01-03 00:42:15,976 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for ChAGwos5...
+2026-01-03 01:42:16.46
+8038eda4
+User
+2026-01-03 00:42:16,467 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for ChAGwos5... (59 candles)
+2026-01-03 01:43:26.10
+8038eda4
+User
+2026-01-03 00:43:26,104 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for ChAGwos5... (59 candles)
+2026-01-03 01:43:26.57
+8038eda4
+User
+2026-01-03 00:43:26,576 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for ChAGwos5... (59 candles)
+2026-01-03 01:44:36.14
+8038eda4
+User
+2026-01-03 00:44:36,144 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for ChAGwos5... (pool: 2D76kTbwRiHz...)
+2026-01-03 01:44:36.49
+8038eda4
+User
+2026-01-03 00:44:36,499 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for ChAGwos5...
+2026-01-03 01:44:36.97
+8038eda4
+User
+2026-01-03 00:44:36,976 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for ChAGwos5... (59 candles)
+2026-01-03 01:45:22.18
+8038eda4
+User
+2026-01-03 00:45:22,185 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for AseXsG1S... (pool: 4krN1EKY2gCf...)
+2026-01-03 01:45:22.59
+8038eda4
+User
+2026-01-03 00:45:22,595 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for AseXsG1S...

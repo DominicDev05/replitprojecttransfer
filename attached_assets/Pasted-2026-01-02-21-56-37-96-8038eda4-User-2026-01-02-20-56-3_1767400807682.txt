@@ -1,0 +1,92 @@
+2026-01-02 21:56:37.96
+8038eda4
+User
+2026-01-02 20:56:37,968 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: pitbull
+2026-01-02 21:56:37.96
+8038eda4
+User
+2026-01-02 20:56:37,968 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating pitbull - retry system candidate
+2026-01-02 21:56:37.97
+8038eda4
+User
+2026-01-02 20:56:37,972 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for pitbull - allowing processing
+2026-01-02 21:56:37.97
+8038eda4
+User
+2026-01-02 20:56:37,974 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: pitbull buy sent 59450.9s ago (TTL: 86400s)
+2026-01-02 21:56:37.97
+8038eda4
+User
+2026-01-02 20:56:37,974 - start_bot - INFO - ⏭️ EARLY FILTER: pitbull already has signal sent - skipping expensive processing
+2026-01-02 22:10:07.73
+8038eda4
+User
+2026-01-02 21:10:07,733 - passive_learning - INFO - 📊 Checking pitbull (interval: 60min)
+2026-01-02 22:10:07.81
+8038eda4
+User
+2026-01-02 21:10:07,815 - passive_learning - INFO - ⏳ pitbull: Temporary API failure, will retry next hour
+2026-01-02 22:10:07.81
+8038eda4
+User
+2026-01-02 21:10:07,814 - passive_learning - WARNING - ⚠️ No data for pitbull (failure 17/35)
+2026-01-02 22:10:07.81
+8038eda4
+User
+2026-01-02 21:10:07,817 - passive_learning - INFO - 💾 Passive learning state saved to JSON for pitbull
+2026-01-02 22:10:08.48
+8038eda4
+User
+2026-01-02 21:10:08,487 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for pitbull
+2026-01-02 22:12:28.25
+8038eda4
+User
+2026-01-02 21:12:28,253 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: pitbull
+2026-01-02 22:12:28.25
+8038eda4
+User
+2026-01-02 21:12:28,253 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating pitbull - retry system candidate
+2026-01-02 22:12:28.25
+8038eda4
+User
+2026-01-02 21:12:28,256 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for pitbull - allowing processing
+2026-01-02 22:12:28.25
+8038eda4
+User
+2026-01-02 21:12:28,257 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: pitbull buy sent 60401.2s ago (TTL: 86400s)
+2026-01-02 22:12:28.25
+8038eda4
+User
+2026-01-02 21:12:28,258 - start_bot - INFO - ⏭️ EARLY FILTER: pitbull already has signal sent - skipping expensive processing
+2026-01-02 23:10:23.14
+8038eda4
+User
+2026-01-02 22:10:23,140 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for pitbull
+2026-01-03 00:10:34.80
+8038eda4
+User
+2026-01-02 23:10:34,808 - passive_learning - INFO - 📊 Checking pitbull (interval: 60min)
+2026-01-03 00:10:34.90
+8038eda4
+User
+2026-01-02 23:10:34,904 - passive_learning - INFO - ⏳ pitbull: Temporary API failure, will retry next hour
+2026-01-03 00:10:34.90
+8038eda4
+User
+2026-01-02 23:10:34,904 - passive_learning - WARNING - ⚠️ No data for pitbull (failure 19/35)
+2026-01-03 00:10:34.90
+8038eda4
+User
+2026-01-02 23:10:34,905 - passive_learning - INFO - 💾 Passive learning state saved to JSON for pitbull
+2026-01-03 01:10:38.03
+8038eda4
+User
+2026-01-03 00:10:38,035 - passive_learning - INFO - 📊 Checking pitbull (interval: 60min)
+2026-01-03 01:10:38.12
+8038eda4
+User
+2026-01-03 00:10:38,124 - passive_learning - WARNING - ⚠️ No data for pitbull (failure 20/35)
+2026-01-03 01:10:38.12
+8038eda4
+User
+2026-01-03 00:10:38,124 - passive_learning - INFO - ⏳ pitbull: Temporary API failure, will retry next hour

@@ -1,0 +1,60 @@
+2026-01-02 17:52:28.92
+8038eda4
+User
+2026-01-02 16:52:28,924 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 18 candles returned, trying Birdeye fallback
+2026-01-02 17:52:47.56
+8038eda4
+User
+2026-01-02 16:52:47,568 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 18 candles returned, trying Birdeye fallback
+2026-01-02 17:53:23.92
+8038eda4
+User
+2026-01-02 16:53:23,927 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 17 candles returned, trying Birdeye fallback
+2026-01-02 17:54:01.36
+8038eda4
+User
+2026-01-02 16:54:01,363 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 17 candles returned, trying Birdeye fallback
+2026-01-02 17:54:38.36
+8038eda4
+User
+2026-01-02 16:54:38,366 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 17 candles returned, trying Birdeye fallback
+2026-01-02 17:54:43.60
+8038eda4
+User
+2026-01-02 16:54:43,603 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 17 candles returned, trying Birdeye fallback
+2026-01-02 17:55:03.63
+8038eda4
+User
+2026-01-02 16:55:03,636 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 17 candles returned, trying Birdeye fallback
+2026-01-02 17:55:23.78
+8038eda4
+User
+2026-01-02 16:55:23,786 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 17 candles returned, trying Birdeye fallback
+2026-01-02 17:55:58.47
+8038eda4
+User
+2026-01-02 16:55:58,472 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 18 candles returned, trying Birdeye fallback
+2026-01-02 17:56:27.07
+8038eda4
+User
+2026-01-02 16:56:27,073 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 18 candles returned, trying Birdeye fallback
+2026-01-02 17:56:44.91
+8038eda4
+User
+2026-01-02 16:56:44,917 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 18 candles returned, trying Birdeye fallback
+2026-01-02 17:57:06.22
+8038eda4
+User
+2026-01-02 16:57:06,222 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 18 candles returned, trying Birdeye fallback
+2026-01-02 17:57:26.31
+8038eda4
+User
+2026-01-02 16:57:26,319 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 18 candles returned, trying Birdeye fallback
+2026-01-02 17:58:14.41
+8038eda4
+User
+2026-01-02 16:58:14,415 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 19 candles returned, trying Birdeye fallback
+2026-01-02 17:59:16.25
+8038eda4
+User
+2026-01-02 16:59:16,258 - chart_analyzer - WARNING - 📊 DEXPAPRIKA: Only 19 candles returned, trying Birdeye fallback

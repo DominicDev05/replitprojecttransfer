@@ -1,0 +1,97 @@
+
+2026-01-02 09:37:28.84
+8038eda4
+User
+2026-01-02 08:37:28,840 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating CHOPPER - retry system candidate
+2026-01-02 09:37:28.84
+8038eda4
+User
+2026-01-02 08:37:28,840 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: CHOPPER
+2026-01-02 09:37:28.84
+8038eda4
+User
+2026-01-02 08:37:28,842 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for CHOPPER - allowing processing
+2026-01-02 09:37:28.84
+8038eda4
+User
+2026-01-02 08:37:28,844 - start_bot - INFO - ⏭️ EARLY FILTER: CHOPPER already has signal sent - skipping expensive processing
+2026-01-02 09:37:28.84
+8038eda4
+User
+2026-01-02 08:37:28,844 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: CHOPPER buy sent 15754.9s ago (TTL: 86400s)
+2026-01-02 09:41:19.44
+8038eda4
+User
+2026-01-02 08:41:19,446 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating CHOPPER - retry system candidate
+2026-01-02 09:41:19.44
+8038eda4
+User
+2026-01-02 08:41:19,446 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: CHOPPER
+2026-01-02 09:41:19.44
+8038eda4
+User
+2026-01-02 08:41:19,448 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for CHOPPER - allowing processing
+2026-01-02 09:41:19.44
+8038eda4
+User
+2026-01-02 08:41:19,448 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: CHOPPER buy sent 15985.5s ago (TTL: 86400s)
+2026-01-02 09:41:19.44
+8038eda4
+User
+2026-01-02 08:41:19,448 - start_bot - INFO - ⏭️ EARLY FILTER: CHOPPER already has signal sent - skipping expensive processing
+2026-01-02 09:44:40.52
+8038eda4
+User
+2026-01-02 08:44:40,522 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: CHOPPER
+2026-01-02 09:44:40.52
+8038eda4
+User
+2026-01-02 08:44:40,522 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating CHOPPER - retry system candidate
+2026-01-02 09:44:40.52
+8038eda4
+User
+2026-01-02 08:44:40,525 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for CHOPPER - allowing processing
+2026-01-02 09:44:40.52
+8038eda4
+User
+2026-01-02 08:44:40,526 - start_bot - INFO - ⏭️ EARLY FILTER: CHOPPER already has signal sent - skipping expensive processing
+2026-01-02 09:44:40.52
+8038eda4
+User
+2026-01-02 08:44:40,525 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: CHOPPER buy sent 16186.6s ago (TTL: 86400s)
+2026-01-02 09:48:02.99
+8038eda4
+User
+2026-01-02 08:48:02,996 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: CHOPPER
+2026-01-02 09:48:02.99
+8038eda4
+User
+2026-01-02 08:48:02,995 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating CHOPPER - retry system candidate
+2026-01-02 09:48:02.99
+8038eda4
+User
+2026-01-02 08:48:02,998 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for CHOPPER - allowing processing
+2026-01-02 09:48:02.99
+8038eda4
+User
+2026-01-02 08:48:02,999 - start_bot - INFO - ⏭️ EARLY FILTER: CHOPPER already has signal sent - skipping expensive processing
+2026-01-02 09:48:02.99
+8038eda4
+User
+2026-01-02 08:48:02,999 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: CHOPPER buy sent 16389.0s ago (TTL: 86400s)
+2026-01-02 09:51:26.00
+8038eda4
+User
+2026-01-02 08:51:26,003 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: CHOPPER
+2026-01-02 09:51:26.00
+8038eda4
+User
+2026-01-02 08:51:26,003 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating CHOPPER - retry system candidate
+2026-01-02 09:51:26.00
+8038eda4
+User
+2026-01-02 08:51:26,005 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for CHOPPER - allowing processing
+2026-01-02 09:51:26.00
+8038eda4
+User
+2026-01-02 08:51:26,007 - start_bot - INFO - ⏭️ EARLY FILTER: CHOPPER already has signal sent - skipping expensive processing

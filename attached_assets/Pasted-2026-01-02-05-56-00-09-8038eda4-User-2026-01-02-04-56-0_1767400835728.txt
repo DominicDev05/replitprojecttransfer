@@ -1,0 +1,88 @@
+2026-01-02 05:56:00.09
+8038eda4
+User
+2026-01-02 04:56:00,096 - start_bot - INFO - 🔍 Verifying data with DexScreener for pitbull
+2026-01-02 05:56:00.09
+8038eda4
+User
+2026-01-02 04:56:00,096 - start_bot - INFO - 💾 Saved pitbull (44vohYTA...) to memory to prevent reprocessing
+2026-01-02 05:56:06.99
+8038eda4
+User
+2026-01-02 04:56:06,993 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for pitbull: Security BLOCKED by unknown: PUMPSWAP_UNLOCKED_LP: RugCheck: LP burned 100.0%
+2026-01-02 05:59:43.65
+8038eda4
+User
+2026-01-02 04:59:43,650 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for pitbull: Security BLOCKED by unknown: PUMPSWAP_UNLOCKED_LP: RugCheck: LP burned 100.0%
+2026-01-02 06:03:23.34
+8038eda4
+User
+2026-01-02 05:03:23,345 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating pitbull - retry system candidate
+2026-01-02 06:03:23.34
+8038eda4
+User
+2026-01-02 05:03:23,345 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: pitbull
+2026-01-02 06:03:23.34
+8038eda4
+User
+2026-01-02 05:03:23,348 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for pitbull - allowing processing
+2026-01-02 06:03:23.35
+8038eda4
+User
+2026-01-02 05:03:23,350 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: pitbull buy sent 2256.3s ago (TTL: 86400s)
+2026-01-02 06:03:23.35
+8038eda4
+User
+2026-01-02 05:03:23,351 - start_bot - INFO - ⏭️ EARLY FILTER: pitbull already has signal sent - skipping expensive processing
+2026-01-02 06:06:51.41
+8038eda4
+User
+2026-01-02 05:06:51,419 - start_bot - INFO - 🆕 FIRST-TIME: Processing new token: pitbull
+2026-01-02 06:06:51.42
+8038eda4
+User
+2026-01-02 05:06:51,422 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for pitbull - allowing processing
+2026-01-02 06:06:51.42
+8038eda4
+User
+2026-01-02 05:06:51,425 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: pitbull passed all deduplication layers
+2026-01-02 06:06:51.42
+8038eda4
+User
+2026-01-02 05:06:51,426 - start_bot - INFO - 🔍 Verifying data with DexScreener for pitbull
+2026-01-02 06:06:51.42
+8038eda4
+User
+2026-01-02 05:06:51,426 - start_bot - INFO - 💾 Saved pitbull (5yaBhWXn...) to memory to prevent reprocessing
+2026-01-02 06:06:57.17
+8038eda4
+User
+2026-01-02 05:06:57,172 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for pitbull: Security BLOCKED by unknown: PUMPSWAP_UNLOCKED_LP: RugCheck: LP burned 100.0%
+2026-01-02 06:08:19.73
+8038eda4
+User
+2026-01-02 05:08:19,734 - passive_learning - INFO - 📊 Checking pitbull (interval: 15min)
+2026-01-02 06:08:19.81
+8038eda4
+User
+2026-01-02 05:08:19,819 - passive_learning - WARNING - ⚠️ No data for pitbull (failure 1/35)
+2026-01-02 06:08:19.81
+8038eda4
+User
+2026-01-02 05:08:19,819 - passive_learning - INFO - ⏳ pitbull: Temporary API failure, will retry next hour
+2026-01-02 06:08:19.82
+8038eda4
+User
+2026-01-02 05:08:19,820 - passive_learning - INFO - 💾 Passive learning state saved to JSON for pitbull
+2026-01-02 06:08:20.60
+8038eda4
+User
+2026-01-02 05:08:20,605 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for pitbull
+2026-01-02 07:08:23.96
+8038eda4
+User
+2026-01-02 06:08:23,964 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for pitbull
+2026-01-02 08:08:23.65
+8038eda4
+User
+2026-01-02 07:08:23,652 - passive_learning - INFO - 📊 Checking pitbull (interval: 15min)

@@ -1,0 +1,101 @@
+
+2026-01-02 08:08:23.65
+8038eda4
+User
+2026-01-02 07:08:23,652 - passive_learning - INFO - 📊 Checking pitbull (interval: 15min)
+2026-01-02 08:08:23.74
+8038eda4
+User
+2026-01-02 07:08:23,748 - passive_learning - WARNING - ⚠️ No data for pitbull (failure 3/35)
+2026-01-02 08:08:23.74
+8038eda4
+User
+2026-01-02 07:08:23,748 - passive_learning - INFO - ⏳ pitbull: Temporary API failure, will retry next hour
+2026-01-02 08:08:23.75
+8038eda4
+User
+2026-01-02 07:08:23,750 - passive_learning - INFO - 💾 Passive learning state saved to JSON for pitbull
+2026-01-02 08:08:24.40
+8038eda4
+User
+2026-01-02 07:08:24,409 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for pitbull
+2026-01-02 09:08:23.92
+8038eda4
+User
+2026-01-02 08:08:23,925 - passive_learning - INFO - 📊 Checking pitbull (interval: 15min)
+2026-01-02 09:08:24.01
+8038eda4
+User
+2026-01-02 08:08:24,010 - passive_learning - WARNING - ⚠️ No data for pitbull (failure 4/35)
+2026-01-02 09:08:24.01
+8038eda4
+User
+2026-01-02 08:08:24,011 - passive_learning - INFO - ⏳ pitbull: Temporary API failure, will retry next hour
+2026-01-02 09:08:24.01
+8038eda4
+User
+2026-01-02 08:08:24,012 - passive_learning - INFO - 💾 Passive learning state saved to JSON for pitbull
+2026-01-02 09:08:24.63
+8038eda4
+User
+2026-01-02 08:08:24,636 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for pitbull
+2026-01-02 10:08:24.53
+8038eda4
+User
+2026-01-02 09:08:24,535 - passive_learning - INFO - 📊 Checking pitbull (interval: 15min)
+2026-01-02 10:08:25.46
+8038eda4
+User
+2026-01-02 09:08:25,465 - passive_learning - WARNING - ⚠️ No data for pitbull (failure 5/35)
+2026-01-02 10:08:25.46
+8038eda4
+User
+2026-01-02 09:08:25,465 - passive_learning - INFO - ⏳ pitbull: Temporary API failure, will retry next hour
+2026-01-02 10:08:25.46
+8038eda4
+User
+2026-01-02 09:08:25,466 - passive_learning - INFO - 💾 Passive learning state saved to JSON for pitbull
+2026-01-02 10:08:26.09
+8038eda4
+User
+2026-01-02 09:08:26,091 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for pitbull
+2026-01-02 11:08:26.56
+8038eda4
+User
+2026-01-02 10:08:26,560 - passive_learning - INFO - 📊 Checking pitbull (interval: 15min)
+2026-01-02 11:08:26.63
+8038eda4
+User
+2026-01-02 10:08:26,637 - passive_learning - WARNING - ⚠️ No data for pitbull (failure 6/35)
+2026-01-02 11:08:26.63
+8038eda4
+User
+2026-01-02 10:08:26,637 - passive_learning - INFO - ⏳ pitbull: Temporary API failure, will retry next hour
+2026-01-02 11:08:26.64
+8038eda4
+User
+2026-01-02 10:08:26,640 - passive_learning - INFO - 💾 Passive learning state saved to JSON for pitbull
+2026-01-02 11:08:27.28
+8038eda4
+User
+2026-01-02 10:08:27,289 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for pitbull
+2026-01-02 12:08:27.05
+8038eda4
+User
+2026-01-02 11:08:27,054 - passive_learning - INFO - 📊 Checking pitbull (interval: 60min)
+2026-01-02 12:08:27.13
+8038eda4
+User
+2026-01-02 11:08:27,138 - passive_learning - WARNING - ⚠️ No data for pitbull (failure 7/35)
+2026-01-02 12:08:27.13
+8038eda4
+User
+2026-01-02 11:08:27,138 - passive_learning - INFO - ⏳ pitbull: Temporary API failure, will retry next hour
+2026-01-02 12:08:27.14
+8038eda4
+User
+2026-01-02 11:08:27,140 - passive_learning - INFO - 💾 Passive learning state saved to JSON for pitbull
+2026-01-02 12:08:27.79
+8038eda4
+User
+2026-01-02 11:08:27,796 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for pitbull
