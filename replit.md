@@ -28,6 +28,10 @@ The system employs a multi-stage pipeline for token discovery, filtering, liquid
 
 **Security & Risk Management**: A multi-layer security gate integrates various adapters for rug protection, red flag filtering, LP lock verification, and real-time rug pull detection. This includes Pump.fun origin verification, DEX-aware liquidity lock checks, and a Holder Concentration Gate. If Helius API fails and cluster detection cannot verify wallet clusters, BUY signals are BLOCKED. Critical regression fixes ensure that tokens launched directly on PumpSwap without Pump.fun bonding curve confirmation are blocked, dangerous `indicators.get('rsi', 50)` defaults are removed, and all entry gates enforce hard blocks on ALL signals, not just BUY. Jan 3 fix: Pump.fun API 5xx errors (Cloudflare blocks) are now treated as soft failures - PumpSwap tokens are allowed with medium confidence when the API is unavailable.
 
+**RugCheck LP Burned Fix (Jan 3)**: Fixed critical bug where "LP burned 100%" was incorrectly treated as UNLOCKED. The system now checks `total_secured` (burned + locked percentage) FIRST before checking `lp_unlocked_risk` flag. Tokens with 95%+ LP burned or locked are correctly marked as LOCKED (safe).
+
+**Duplicate Token Blocking Fix (Jan 3)**: Fixed bug where tokens were blocked after passing security, even if never signaled or monitored. The system now only blocks tokens where `was_signaled=True` OR `monitoring_started=True`, allowing retries for tokens that failed later in the pipeline.
+
 **RSI Calculation (Jan 3 Fix)**: RSI is now calculated from real 1-minute candle data (59 candles from DexPaprika) instead of synthetic DexScreener data (4-5 points). This ensures entry gates receive accurate RSI values for overbought detection.
 
 **Intelligent AI Exit System**: The `ai_exit_decision_engine` integrates advanced technical analysis for confluence-based profit-taking. It detects RSI bearish divergence, declining volume on rallies, accumulation zones, pattern completions, and Wyckoff Upthrusts.
