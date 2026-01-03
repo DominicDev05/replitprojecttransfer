@@ -730,16 +730,29 @@ async def main():
                             already_discovered, discovery_info = check_token_already_discovered(token_address)
                             
                             if already_discovered and discovery_info:
-                                logger.warning(f"🚫 DUPLICATE TOKEN BLOCKED (after security): {token_name} ({token_address[:8]}...)")
-                                logger.warning(f"   First discovered: {discovery_info.get('first_discovered_at', 'Unknown')}")
-                                logger.warning(f"   Discovery count: {discovery_info.get('discovery_count', 0)}")
-                                logger.warning(f"   Was signaled: {discovery_info.get('was_signaled', False)} ({discovery_info.get('signal_type', 'N/A')})")
-                                logger.warning(f"   Monitoring started: {discovery_info.get('monitoring_started', False)}")
-                                logger.warning(f"   ✅ Security verified, but blocking duplicate to prevent confused ROI calculations")
+                                # 🔥 Jan 3, 2026 FIX: Only block if token was SIGNALED or MONITORED
+                                # Previously blocked ALL discovered tokens, which prevented retries for tokens
+                                # that failed later in the pipeline (entry gates, SuperAI, etc.)
+                                was_signaled = discovery_info.get('was_signaled', False)
+                                monitoring_started = discovery_info.get('monitoring_started', False)
                                 
-                                rejection_tracker.log_rejection(token_data, "DUPLICATE_DISCOVERY",
-                                    f"Token already discovered {discovery_info.get('discovery_count', 1)} times (passed security)")
-                                continue
+                                if was_signaled or monitoring_started:
+                                    # Token was actually processed - block to prevent duplicate signals/monitoring
+                                    logger.warning(f"🚫 DUPLICATE TOKEN BLOCKED (after security): {token_name} ({token_address[:8]}...)")
+                                    logger.warning(f"   First discovered: {discovery_info.get('first_discovered_at', 'Unknown')}")
+                                    logger.warning(f"   Discovery count: {discovery_info.get('discovery_count', 0)}")
+                                    logger.warning(f"   Was signaled: {was_signaled} ({discovery_info.get('signal_type', 'N/A')})")
+                                    logger.warning(f"   Monitoring started: {monitoring_started}")
+                                    logger.warning(f"   ✅ Security verified, but blocking duplicate to prevent confused ROI calculations")
+                                    
+                                    rejection_tracker.log_rejection(token_data, "DUPLICATE_DISCOVERY",
+                                        f"Token already discovered {discovery_info.get('discovery_count', 1)} times (passed security)")
+                                    continue
+                                else:
+                                    # Token was discovered but never signaled/monitored - ALLOW RETRY
+                                    # This means it failed somewhere in the pipeline after security
+                                    logger.info(f"🔄 RETRY ALLOWED: {token_name} ({token_address[:8]}...) - discovered but never signaled/monitored")
+                                    logger.info(f"   Discovery count: {discovery_info.get('discovery_count', 0)}, allowing retry through pipeline")
                             
                             # Mark token as discovered with entry metrics (for first-time discoveries)
                             mark_success = mark_token_discovered(

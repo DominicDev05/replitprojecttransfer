@@ -274,21 +274,28 @@ class RugCheckAdapter:
                     lp_burned_pct = 100.0
             
             # Determine LP lock status
+            # 🔥 Jan 3, 2026 FIX: Check burned/locked FIRST before checking unlocked risk
+            # If LP is 100% burned, it's SAFE even if the API shows "unlocked" LP tokens
+            # Burned LP cannot be rugged - the tokens are destroyed forever
+            total_secured = lp_burned_pct + lp_locked_pct
+            
             if not has_market_data:
                 logger.warning(f"⚠️ RugCheck: No market data for {token_address[:8]} - returning UNKNOWN")
                 lp_status = LPLockStatus.UNKNOWN
+            elif total_secured >= 95:
+                # PRIORITY: If 95%+ LP is burned or locked, it's SAFE regardless of unlocked risk flag
+                # This fixes false blocks on tokens with "LP burned 100%" that were marked UNLOCKED
+                lp_status = LPLockStatus.LOCKED
+                logger.info(f"✅ RugCheck LP SECURED: {token_address[:8]} - {lp_burned_pct:.1f}% burned, {lp_locked_pct:.1f}% locked")
             elif lp_unlocked_risk:
                 # Risks array explicitly warns about unlocked LP - this is authoritative
+                # But only if we don't have high burned/locked percentage
                 logger.warning(f"🚫 RugCheck: LP UNLOCKED risk detected for {token_address[:8]}")
                 lp_status = LPLockStatus.UNLOCKED
+            elif total_secured <= 20:
+                lp_status = LPLockStatus.UNLOCKED
             else:
-                total_secured = lp_burned_pct + lp_locked_pct
-                if total_secured >= 95:
-                    lp_status = LPLockStatus.LOCKED
-                elif total_secured <= 20:
-                    lp_status = LPLockStatus.UNLOCKED
-                else:
-                    lp_status = LPLockStatus.UNKNOWN
+                lp_status = LPLockStatus.UNKNOWN
             
             # Extract authority info
             token_meta = data.get('tokenMeta', {}) or data.get('token', {}) or {}
