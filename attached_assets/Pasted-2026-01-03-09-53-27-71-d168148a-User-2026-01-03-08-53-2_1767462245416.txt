@@ -1,0 +1,92 @@
+2026-01-03 09:53:27.71
+d168148a
+User
+2026-01-03 08:53:27,717 - entry_gates - INFO - 🏗️ Wyckoff Gate [SuperBigote]: Score=45/100, Quality=weak_structure, Consolidation=3%, PumpSpeed=36%/min, Base=1 candles
+2026-01-03 09:53:27.71
+d168148a
+User
+2026-01-03 08:53:27,717 - entry_gates - WARNING - ⚠️ Wyckoff Gate: Weak structure (score=45) - LEARNING only recommended
+2026-01-03 09:57:27.50
+d168148a
+User
+2026-01-03 08:57:27,509 - start_bot - INFO - 📊 Added chart_analysis fields to token_data: lifecycle=growth, trend=bullish, RSI=None, Wyckoff=100
+2026-01-03 10:10:07.58
+d168148a
+User
+2026-01-03 09:10:07,583 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 369%, now -14%)
+2026-01-03 10:13:28.05
+d168148a
+User
+2026-01-03 09:13:28,053 - ai_exit_decision_engine - INFO - 1 signals: Wyckoff upthrust (ATH 369%, now -14%)
+2026-01-03 11:10:43.23
+d168148a
+User
+2026-01-03 10:10:43,238 - entry_gates - WARNING - ⚠️ Wyckoff Gate: Weak structure (score=40) - LEARNING only recommended
+2026-01-03 11:10:43.23
+d168148a
+User
+2026-01-03 10:10:43,238 - entry_gates - INFO - 🏗️ Wyckoff Gate [X All Bikini]: Score=40/100, Quality=weak_structure, Consolidation=0%, PumpSpeed=32%/min, Base=0 candles
+2026-01-03 12:51:42.10
+d168148a
+User
+2026-01-03 11:51:42,100 - entry_gates - INFO - 🏗️ Wyckoff Gate [Peace President Trump]: Score=45/100, Quality=weak_structure, Consolidation=4%, PumpSpeed=38%/min, Base=1 candles
+2026-01-03 12:51:42.10
+d168148a
+User
+2026-01-03 11:51:42,101 - entry_gates - WARNING - ⚠️ Wyckoff Gate: Weak structure (score=45) - LEARNING only recommended
+2026-01-03 12:56:12.39
+d168148a
+User
+2026-01-03 11:56:12,399 - entry_gates - INFO - 🏗️ Wyckoff Gate [venezuelascan]: Score=100/100, Quality=strong, Consolidation=70%, PumpSpeed=18%/min, Base=12 candles
+2026-01-03 12:56:12.40
+d168148a
+User
+2026-01-03 11:56:12,399 - entry_gates - INFO - ✅ Wyckoff Gate: strong (score=100)
+2026-01-03 13:19:48.47
+d168148a
+User
+2026-01-03 12:19:48,477 - entry_gates - INFO - 🏗️ Wyckoff Gate [Trump captured Maduro ]: Score=45/100, Quality=weak_structure, Consolidation=4%, PumpSpeed=35%/min, Base=1 candles
+2026-01-03 13:47:47.96
+d168148a
+User
+2026-01-03 12:47:47,960 - start_bot - INFO - 📊 Added chart_analysis fields to token_data: lifecycle=growth, trend=bullish, RSI=None, Wyckoff=60.0
+2026-01-03 13:59:37.34
+7ba4fae2
+User
+2026-01-03 12:59:37,343 - structure_gate - INFO - 🏗️ StructureGate initialized - Wyckoff-lite detection active
+2026-01-03 13:59:37.35
+7ba4fae2
+User
+2026-01-03 12:59:37,352 - entry_gates - INFO - 🏗️ Wyckoff Gate [One Rainmaker]: Score=55/100, Quality=moderate, Consolidation=4%, PumpSpeed=16%/min, Base=1 candles
+2026-01-03 13:59:37.35
+7ba4fae2
+User
+2026-01-03 12:59:37,353 - entry_gates - INFO - ✅ Wyckoff Gate: moderate (score=55)
+2026-01-03 13:59:57.89
+7ba4fae2
+User
+2026-01-03 12:59:57,895 - start_bot - INFO - 📊 Added chart_analysis fields to token_data: lifecycle=growth, trend=bullish, RSI=None, Wyckoff=55.0
+2026-01-03 14:17:33.56
+c72ca490
+User
+2026-01-03 13:17:33,568 - structure_gate - INFO - 🏗️ StructureGate initialized - Wyckoff-lite detection active
+2026-01-03 14:17:33.69
+c72ca490
+User
+2026-01-03 13:17:33,698 - entry_gates - INFO - 🏗️ Wyckoff Gate [Flying Cocaine Dictator]: Score=40/100, Quality=weak_structure, Consolidation=0%, PumpSpeed=28%/min, Base=0 candles
+2026-01-03 15:15:07.67
+c72ca490
+User
+2026-01-03 14:15:07,671 - start_bot - INFO - 📊 Added chart_analysis fields to token_data: lifecycle=growth, trend=bullish, RSI=None, Wyckoff=45.0
+2026-01-03 16:15:28.11
+c72ca490
+User
+2026-01-03 15:15:28,116 - start_bot - INFO - 📊 Added chart_analysis fields to token_data: lifecycle=growth, trend=bullish, RSI=None, Wyckoff=65.0
+2026-01-03 17:50:48.77
+c72ca490
+User
+2026-01-03 16:50:48,774 - start_bot - INFO - 📊 Added chart_analysis fields to token_data: lifecycle=growth, trend=bullish, RSI=None, Wyckoff=40.0
+2026-01-03 18:33:23.86
+c72ca490
+User
+2026-01-03 17:33:23,862 - entry_gates - INFO - 🏗️ Wyckoff Gate [Marlee]: Score=35/100, Quality=weak_structure, Consolidation=10%, PumpSpeed=447%/min, Base=2 candles

@@ -1,0 +1,92 @@
+026-01-02 12:34:02.81
+8038eda4
+User
+2026-01-02 11:34:02,815 - entry_gates - INFO - ✅ RSI Gate [sawmali]: RSI=50.0 (healthy)
+2026-01-02 13:04:53.79
+8038eda4
+User
+2026-01-02 12:04:53,796 - entry_gates - INFO - ✅ RSI Gate [SOLAMA]: RSI=50.0 (healthy)
+2026-01-02 15:31:18.86
+8038eda4
+User
+2026-01-02 14:31:18,862 - entry_gates - INFO - ✅ RSI Gate [DEGENSCORE]: RSI=50.0 (healthy)
+2026-01-03 04:17:27.93
+d168148a
+User
+2026-01-03 03:17:27,936 - entry_gates - WARNING - ⚠️ RSI Gate [Justice for Marlee]: RSI=50.0 exactly - likely default value, treating as unavailable
+2026-01-03 04:17:27.93
+d168148a
+User
+2026-01-03 03:17:27,936 - entry_gates - WARNING - 🚫 RSI Gate [Justice for Marlee]: RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 05:52:07.37
+d168148a
+User
+2026-01-03 04:52:07,376 - entry_gates - WARNING - ⚠️ RSI Gate [Kurumi-dead]: RSI=50.0 exactly - likely default value, treating as unavailable
+2026-01-03 05:52:07.37
+d168148a
+User
+2026-01-03 04:52:07,376 - entry_gates - WARNING - 🚫 RSI Gate [Kurumi-dead]: RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 05:56:09.05
+d168148a
+User
+2026-01-03 04:56:09,054 - entry_gates - WARNING - ⚠️ RSI Gate [okstupid.lol]: RSI=50.0 exactly - likely default value, treating as unavailable
+2026-01-03 07:06:38.13
+d168148a
+User
+2026-01-03 06:06:38,138 - entry_gates - WARNING - 🚫 RSI Gate [DumpOnTop]: RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 08:53:27.89
+d168148a
+User
+2026-01-03 07:53:27,893 - entry_gates - WARNING - ⚠️ RSI Gate [AUTICOIN XMAS]: RSI=50.0 exactly - likely default value, treating as unavailable
+2026-01-03 08:53:27.89
+d168148a
+User
+2026-01-03 07:53:27,893 - entry_gates - WARNING - 🚫 RSI Gate [AUTICOIN XMAS]: RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 09:53:27.71
+d168148a
+User
+2026-01-03 08:53:27,718 - entry_gates - WARNING - 🚫 RSI Gate [SuperBigote]: RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 09:53:27.71
+d168148a
+User
+2026-01-03 08:53:27,718 - entry_gates - WARNING - ⚠️ RSI Gate [SuperBigote]: RSI=50.0 exactly - likely default value, treating as unavailable
+2026-01-03 11:10:43.23
+d168148a
+User
+2026-01-03 10:10:43,238 - entry_gates - WARNING - ⚠️ RSI Gate [X All Bikini]: RSI=50.0 exactly - likely default value, treating as unavailable
+2026-01-03 11:10:43.23
+d168148a
+User
+2026-01-03 10:10:43,238 - entry_gates - WARNING - 🚫 RSI Gate [X All Bikini]: RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 12:51:42.10
+d168148a
+User
+2026-01-03 11:51:42,101 - entry_gates - WARNING - ⚠️ RSI Gate [Peace President Trump]: RSI=50.0 exactly - likely default value, treating as unavailable
+2026-01-03 12:51:42.10
+d168148a
+User
+2026-01-03 11:51:42,101 - entry_gates - WARNING - 🚫 RSI Gate [Peace President Trump]: RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 12:56:12.40
+d168148a
+User
+2026-01-03 11:56:12,399 - entry_gates - WARNING - 🚫 RSI Gate [venezuelascan]: RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 12:56:12.40
+d168148a
+User
+2026-01-03 11:56:12,399 - entry_gates - WARNING - ⚠️ RSI Gate [venezuelascan]: RSI=50.0 exactly - likely default value, treating as unavailable
+2026-01-03 13:59:37.35
+7ba4fae2
+User
+2026-01-03 12:59:37,353 - entry_gates - WARNING - ⚠️ RSI Gate [One Rainmaker]: RSI=50.0 exactly - likely default value, treating as unavailable
+2026-01-03 13:59:37.35
+7ba4fae2
+User
+2026-01-03 12:59:37,353 - entry_gates - WARNING - 🚫 RSI Gate [One Rainmaker]: RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety
+2026-01-03 14:17:33.69
+c72ca490
+User
+2026-01-03 13:17:33,698 - entry_gates - WARNING - ⚠️ RSI Gate [Flying Cocaine Dictator]: RSI=50.0 exactly - likely default value, treating as unavailable
+2026-01-03 14:17:33.69
+c72ca490
+User
+2026-01-03 13:17:33,698 - entry_gates - WARNING - 🚫 RSI Gate [Flying Cocaine Dictator]: RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety

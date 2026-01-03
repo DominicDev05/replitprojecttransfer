@@ -1,0 +1,88 @@
+2026-01-02 03:15:23.40
+8038eda4
+User
+2026-01-02 02:15:23,402 - structure_gate - INFO - 🏗️ Structure: strong (score=100.0, base=55 candles, consolidation=100%, pump_speed=0.1%/min)
+2026-01-02 05:25:43.53
+8038eda4
+User
+2026-01-02 04:25:43,534 - structure_gate - INFO - 🏗️ Structure: strong (score=80.0, base=5 candles, consolidation=19%, pump_speed=13.4%/min)
+2026-01-02 10:36:58.72
+8038eda4
+User
+2026-01-02 09:36:58,722 - structure_gate - INFO - 🏗️ Structure: moderate (score=70.0, base=4 candles, consolidation=19%, pump_speed=30.6%/min)
+2026-01-02 12:15:22.85
+8038eda4
+User
+2026-01-02 11:15:22,848 - structure_gate - INFO - 🏗️ Structure: strong (score=100.0, base=11 candles, consolidation=66%, pump_speed=18.9%/min)
+2026-01-02 12:34:02.81
+8038eda4
+User
+2026-01-02 11:34:02,815 - structure_gate - INFO - 🏗️ Structure: strong (score=90.0, base=4 candles, consolidation=41%, pump_speed=15.3%/min)
+2026-01-02 13:04:53.79
+8038eda4
+User
+2026-01-02 12:04:53,796 - structure_gate - INFO - 🏗️ Structure: strong (score=75.0, base=6 candles, consolidation=28%, pump_speed=28.1%/min)
+2026-01-02 15:31:18.86
+8038eda4
+User
+2026-01-02 14:31:18,862 - structure_gate - INFO - 🏗️ Structure: moderate (score=70.0, base=5 candles, consolidation=27%, pump_speed=20.3%/min)
+2026-01-02 15:57:13.78
+8038eda4
+User
+2026-01-02 14:57:13,784 - structure_gate - INFO - 🏗️ Structure: weak_structure (score=45.0, base=2 candles, consolidation=7%, pump_speed=27.5%/min)
+2026-01-03 02:12:29.64
+8038eda4
+User
+2026-01-03 01:12:29,648 - structure_gate - INFO - 🏗️ Structure: moderate (score=60.0, base=3 candles, consolidation=9%, pump_speed=25.7%/min)
+2026-01-03 04:17:27.93
+d168148a
+User
+2026-01-03 03:17:27,936 - structure_gate - INFO - 🏗️ Structure: weak_structure (score=40.0, base=0 candles, consolidation=0%, pump_speed=44.2%/min)
+2026-01-03 05:52:07.37
+d168148a
+User
+2026-01-03 04:52:07,375 - structure_gate - INFO - 🏗️ Structure: strong (score=80.0, base=3 candles, consolidation=37%, pump_speed=48.7%/min)
+2026-01-03 07:06:38.13
+d168148a
+User
+2026-01-03 06:06:38,137 - structure_gate - INFO - 🏗️ Structure: strong (score=90.0, base=9 candles, consolidation=55%, pump_speed=40.1%/min)
+2026-01-03 08:53:27.89
+d168148a
+User
+2026-01-03 07:53:27,893 - structure_gate - INFO - 🏗️ Structure: moderate (score=70.0, base=3 candles, consolidation=18%, pump_speed=38.8%/min)
+2026-01-03 09:53:27.71
+d168148a
+User
+2026-01-03 08:53:27,717 - structure_gate - INFO - 🏗️ Structure: weak_structure (score=45.0, base=1 candles, consolidation=3%, pump_speed=36.4%/min)
+2026-01-03 11:10:43.23
+d168148a
+User
+2026-01-03 10:10:43,238 - structure_gate - INFO - 🏗️ Structure: weak_structure (score=40.0, base=0 candles, consolidation=0%, pump_speed=31.5%/min)
+2026-01-03 12:51:42.10
+d168148a
+User
+2026-01-03 11:51:42,100 - structure_gate - INFO - 🏗️ Structure: weak_structure (score=45.0, base=1 candles, consolidation=4%, pump_speed=37.6%/min)
+2026-01-03 12:56:12.39
+d168148a
+User
+2026-01-03 11:56:12,399 - structure_gate - INFO - 🏗️ Structure: strong (score=100.0, base=12 candles, consolidation=70%, pump_speed=18.5%/min)
+2026-01-03 13:19:48.47
+d168148a
+User
+2026-01-03 12:19:48,476 - structure_gate - INFO - 🏗️ Structure: weak_structure (score=45.0, base=1 candles, consolidation=4%, pump_speed=34.6%/min)
+2026-01-03 13:59:37.34
+7ba4fae2
+User
+2026-01-03 12:59:37,343 - structure_gate - INFO - 🏗️ StructureGate initialized - Wyckoff-lite detection active
+2026-01-03 13:59:37.35
+7ba4fae2
+User
+2026-01-03 12:59:37,352 - structure_gate - INFO - 🏗️ Structure: moderate (score=55.0, base=1 candles, consolidation=4%, pump_speed=16.4%/min)
+2026-01-03 14:17:33.56
+c72ca490
+User
+2026-01-03 13:17:33,568 - structure_gate - INFO - 🏗️ StructureGate initialized - Wyckoff-lite detection active
+2026-01-03 14:17:33.69
+c72ca490
+User
+2026-01-03 13:17:33,698 - structure_gate - INFO - 🏗️ Structure: weak_structure (score=40.0, base=0 candles, consolidation=0%, pump_speed=27.5%/min)
