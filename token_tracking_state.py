@@ -124,6 +124,13 @@ class TrackingState:
     entry_volume_profile: str = "moderate"  # Volume profile at entry (for activity decline detection)
     last_volume_profile: str = "moderate"  # Last known volume profile (for divergence detection)
     
+    # 🔥 FIX Jan 3, 2026: Track support levels for real-time break detection
+    # Fixes Kurumi, whitepaper where support break was not detected due to cached data
+    last_known_support_level: float = 0  # Lock the support level when price was above it
+    support_was_above: bool = False  # Track if we were above support (for break detection)
+    support_break_detected: bool = False  # Flag to prevent re-triggering
+    consumed_resistance_levels: Optional[List[float]] = None  # Resistances where TP was already fired
+    
     # ============================================================
     # CONFLUENCE EXIT SYSTEM (Dec 29, 2025)
     # Proactive TA-based exits instead of reactive ATH dump
@@ -181,6 +188,10 @@ class TrackingState:
             self.fib_targets = {}
         if self.last_confluence_breakdown is None:
             self.last_confluence_breakdown = {}
+        
+        # 🔥 FIX Jan 3, 2026: Initialize consumed_resistance_levels list
+        if self.consumed_resistance_levels is None:
+            self.consumed_resistance_levels = []
     
     @property
     def current_roi_pct(self) -> float:

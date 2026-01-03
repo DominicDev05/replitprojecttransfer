@@ -144,6 +144,29 @@ class ConfluenceExitScorer:
         resistance_score = self._score_at_resistance(chart_analysis, current_price)
         signal_breakdown['at_resistance'] = resistance_score
         
+        # ========== FIX Jan 3, 2026: HARD RESISTANCE TP OVERRIDE ==========
+        # CRITICAL: Force TP1 when at major resistance with ROI > 30%
+        # This fixes whitepaper, TRAX where resistance was hit but no TP fired
+        # Expert rule: "You MUST respect visible resistance in memecoins"
+        hard_resistance_result = self._check_hard_resistance_tp(
+            chart_analysis, current_price, current_roi, tracking_state
+        )
+        
+        if hard_resistance_result['force_tp']:
+            logger.warning(f"🚨 HARD RESISTANCE TP TRIGGERED: {hard_resistance_result['reason']}")
+            # Return early with forced TP action
+            return ConfluenceResult(
+                total_score=60.0,  # Score high enough for partial exit
+                action=ExitAction.PARTIAL_25,  # Force TP1 (25%)
+                signal_breakdown={'hard_resistance_override': 60.0},
+                hold_override_active=False,
+                hold_override_reason="",
+                hold_override_penalty=0,
+                confidence=0.9,  # High confidence - this is a hard rule
+                reasoning=f"HARD RESISTANCE TP: {hard_resistance_result['reason']}"
+            )
+        # ========== END FIX ==========
+        
         # ============================================================
         # SIGNAL 5: Trendline Break (20 pts max)
         # ============================================================
@@ -356,6 +379,81 @@ class ConfluenceExitScorer:
         except Exception as e:
             logger.error(f"Error scoring at resistance: {e}")
             return 0.0
+    
+    def _check_hard_resistance_tp(
+        self,
+        chart_analysis: Dict[str, Any],
+        current_price: float,
+        current_roi: float,
+        tracking_state: Any
+    ) -> Dict[str, Any]:
+        """
+        🔥 FIX Jan 3, 2026: HARD RESISTANCE TP OVERRIDE
+        
+        Force TP1 (25%) when at major resistance regardless of other signals.
+        This is NOT optional in memecoins - you MUST respect visible resistance.
+        
+        Fixes: whitepaper, TRAX where resistance was hit but no TP fired
+        
+        Conditions:
+        - Price within 5% of major resistance
+        - ROI > 30% (so we're profitable)
+        - Haven't already fired a TP at this resistance level
+        
+        Returns:
+            Dict with 'force_tp' (bool), 'reason' (str), 'percent' (float)
+        """
+        try:
+            # Get resistance levels from chart analysis
+            primary_resistance = chart_analysis.get('primary_resistance', 0)
+            resistance_levels = chart_analysis.get('resistance_levels', [])
+            
+            # Also check for strong resistance
+            if not primary_resistance and resistance_levels:
+                primary_resistance = resistance_levels[0] if resistance_levels else 0
+            
+            # Minimum ROI threshold for forced TP
+            MIN_ROI_FOR_HARD_TP = 30.0
+            
+            # Maximum distance from resistance (5%)
+            MAX_DISTANCE_PCT = 5.0
+            
+            if primary_resistance <= 0:
+                return {'force_tp': False, 'reason': 'No resistance data', 'percent': 0}
+            
+            if current_roi < MIN_ROI_FOR_HARD_TP:
+                return {'force_tp': False, 'reason': f'ROI {current_roi:.1f}% < {MIN_ROI_FOR_HARD_TP}%', 'percent': 0}
+            
+            # Calculate distance to resistance
+            distance_pct = abs(current_price - primary_resistance) / primary_resistance * 100
+            
+            if distance_pct > MAX_DISTANCE_PCT:
+                return {'force_tp': False, 'reason': f'Too far from resistance ({distance_pct:.1f}%)', 'percent': 0}
+            
+            # Check if we already fired a TP at this resistance (prevent re-firing)
+            # Track "resistance levels consumed" in tracking state
+            consumed_resistances = getattr(tracking_state, 'consumed_resistance_levels', []) or []
+            
+            # Consider resistances within 3% as "same level"
+            for consumed_level in consumed_resistances:
+                if consumed_level > 0:
+                    consumed_dist = abs(primary_resistance - consumed_level) / consumed_level * 100
+                    if consumed_dist <= 3:
+                        return {'force_tp': False, 'reason': f'Already TP\'d at this resistance level ({consumed_level})', 'percent': 0}
+            
+            # All conditions met - FORCE TP!
+            resistance_strength = chart_analysis.get('resistance_strength', 'moderate')
+            
+            return {
+                'force_tp': True,
+                'reason': f'At {resistance_strength} resistance (${primary_resistance:.8f}, dist={distance_pct:.1f}%), ROI={current_roi:.1f}%',
+                'percent': 25,  # Force TP1 (25%)
+                'resistance_level': primary_resistance  # For tracking
+            }
+            
+        except Exception as e:
+            logger.error(f"Error in hard resistance TP check: {e}")
+            return {'force_tp': False, 'reason': f'Error: {e}', 'percent': 0}
     
     def _score_trendline_break(self, chart_analysis: Dict[str, Any]) -> float:
         """Score based on ascending support trendline break"""

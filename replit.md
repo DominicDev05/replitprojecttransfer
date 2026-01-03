@@ -63,6 +63,29 @@ The system employs a multi-stage pipeline for token discovery, filtering, liquid
 - **Fix Applied**: Removed duplicate ORM insert block in token_monitoring_manager; unified_sender._record_exit_to_database is now the single authoritative write path
 - **Context Wrapper**: Added _run_update_with_context() wrapper to ensure _update_token_performance always runs inside a Flask app context, fixing "Working outside of application context" errors
 
+**Distribution Phase Entry Block (Jan 3, 2026)**: Added `_detect_distribution_phase()` to Continuation Gate to catch tokens entering during dump phase. Key fixes:
+- Detects lower highs + lower lows after pump peak = distribution phase = BLOCK
+- Only analyzes POST-pump candles for reset signals (fixes bug where pre-pump consolidation was counted)
+- Increased min_reset_signals from 1 to 2 for stronger confirmation
+- Expected impact: Blocks HEYGROK, TWI, GROKROT, DOT type entries during dump phase
+
+**TP Cooldown Prevention (Jan 3, 2026)**: Added 3-minute cooldown between TPs to prevent clustering. Key changes:
+- Uses `last_tp_time` field to track when last TP fired
+- If cooldown not elapsed (180s), skips TP and waits for next cycle
+- Expected impact: Prevents TRAX, Marlee pattern where all 3 TPs fired at same bad price
+
+**Hard Resistance TP Override (Jan 3, 2026)**: Added `_check_hard_resistance_tp()` to force TP at major resistance levels. Key features:
+- Forces TP1 (25%) when price within 5% of resistance AND ROI > 30%
+- Returns early before normal confluence scoring
+- Tracks `consumed_resistance_levels` to prevent re-firing at same level
+- Expected impact: Forces profit-taking at whitepaper, TRAX resistance zones
+
+**Real-Time Support Break Detection (Jan 3, 2026)**: Added tracking for support level breaks. Key changes:
+- Tracks `last_known_support_level` to lock support when price is above it
+- Detects CROSSING below locked support (not just current ChartAnalyzer support)
+- Sets `support_break_detected` flag to prevent re-triggering
+- Expected impact: Catches Kurumi, whitepaper support breaks immediately
+
 ### UI/UX
 The system utilizes a Flask-based web interface for managing API endpoints.
 

@@ -199,6 +199,10 @@ class TechnicalContextAggregator:
                 # Technical indicators (RSI for overbought check)
                 'indicators': token_data.get('indicators', {}),
                 'rsi': token_data.get('rsi', 50),
+                
+                # 🔥 FIX Jan 3, 2026: Pass tracking_state for real-time support break detection
+                # Required for Fix #4 - support break detection needs to persist state
+                'tracking_state': tracking_state,
             }
             
             return context
@@ -354,12 +358,54 @@ class TechnicalContextAggregator:
             # 🔥 Dec 18, 2025 FIX (BEARCOIN): Get trend direction for support-aware logic
             trend_direction = context.get('trend_direction', 'neutral')
             
-            # Detect support break: price below support level
+            # ========== FIX Jan 3, 2026: REAL-TIME SUPPORT BREAK DETECTION ==========
+            # This fixes Kurumi, whitepaper where support breaks were not detected
+            # because ChartAnalyzer recalculated a new lower support level
+            # 
+            # NEW LOGIC: Track last_known_support_level and detect CROSSING below it
+            # Once price was above support, we LOCK that level and watch for breaks
+            # =====================================================================
+            
             support_broken = False
-            if support_level > 0 and current_price > 0 and current_price < support_level:
-                support_broken = True
-                break_percent = ((support_level - current_price) / support_level) * 100
-                logger.warning(f"⚠️ SUPPORT BREAK DETECTED: Price ${current_price:.8f} below support ${support_level:.8f} ({break_percent:.1f}% below)")
+            tracking_state = context.get('tracking_state')  # Access tracking state for persistence
+            
+            # Get locked support from tracking state (if available)
+            last_known_support = getattr(tracking_state, 'last_known_support_level', 0) if tracking_state else 0
+            was_above_support = getattr(tracking_state, 'support_was_above', False) if tracking_state else False
+            already_detected_break = getattr(tracking_state, 'support_break_detected', False) if tracking_state else False
+            
+            # Use either ChartAnalyzer's support OR our locked support (whichever is more relevant)
+            effective_support = max(support_level, last_known_support) if last_known_support > 0 else support_level
+            
+            if current_price > 0 and effective_support > 0:
+                price_above_effective = current_price >= effective_support * 0.98  # Within 2% = "above"
+                
+                # STEP 1: Update support tracking state
+                if tracking_state:
+                    if price_above_effective and support_level > 0:
+                        # Lock the support level when we're above it
+                        if support_level > last_known_support or last_known_support == 0:
+                            tracking_state.last_known_support_level = support_level
+                            tracking_state.support_was_above = True
+                            logger.debug(f"📊 Locked support level: ${support_level:.8f}")
+                    
+                # STEP 2: Detect support break (was above, now below)
+                if was_above_support and not already_detected_break:
+                    if current_price < effective_support * 0.97:  # 3%+ below = confirmed break
+                        support_broken = True
+                        break_percent = ((effective_support - current_price) / effective_support) * 100
+                        logger.warning(f"🚨 REAL-TIME SUPPORT BREAK: Price ${current_price:.8f} broke below locked support ${effective_support:.8f} ({break_percent:.1f}% below)")
+                        
+                        # Mark as detected to prevent re-triggering
+                        if tracking_state:
+                            tracking_state.support_break_detected = True
+                
+                # STEP 3: Also check current ChartAnalyzer support (original logic)
+                elif support_level > 0 and current_price < support_level:
+                    support_broken = True
+                    break_percent = ((support_level - current_price) / support_level) * 100
+                    logger.warning(f"⚠️ SUPPORT BREAK DETECTED: Price ${current_price:.8f} below support ${support_level:.8f} ({break_percent:.1f}% below)")
+            # ========== END FIX ==========
             
             support_danger = 0.0
             

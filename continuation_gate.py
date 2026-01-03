@@ -93,7 +93,10 @@ class ContinuationGate:
         'volume_compression_min_candles': 3, # Need 3+ candles of stable low volume
         
         # Reset requirements
-        'min_reset_signals': 1,             # Need at least 1 reset signal to allow
+        'min_reset_signals': 2,             # Need at least 2 reset signals to allow (Jan 3 fix: increased from 1)
+        
+        # Distribution phase detection (Jan 3, 2026)
+        'distribution_check_candles': 6,    # Check last 6 post-pump candles for LH+LL
     }
     
     def __init__(self):
@@ -130,7 +133,7 @@ class ContinuationGate:
                 return self._create_error_result("Not enough price data")
             
             # Step 1: Detect if there was a significant recent pump
-            pump_detected, pump_size_pct, volatility_multiple = self._detect_pump(closes)
+            pump_detected, pump_size_pct, volatility_multiple, pump_apex_index = self._detect_pump(closes)
             
             if not pump_detected:
                 # No pump = early entry = ALLOW
@@ -151,11 +154,42 @@ class ContinuationGate:
                 logger.info(f"✅ CONTINUATION GATE: ALLOW (early entry) - No pump detected, expansion={pump_size_pct:.1f}%")
                 return result
             
-            # Step 2: Pump detected - check for reset structure
-            has_higher_low = self._check_higher_low(lows, closes)
-            has_base = self._check_base_formation(closes)
-            has_volume_reset = self._check_volume_reset(volumes)
-            has_reclaim = self._check_reclaim(closes, lows)
+            # ========== FIX Jan 3, 2026: Distribution Phase Detection ==========
+            # CRITICAL: Check if we're in an active dump (lower highs + lower lows)
+            # This catches tokens like HEYGROK, TWI, GROKROT, DOT that enter during the dump phase
+            in_distribution = self._detect_distribution_phase(highs, lows, pump_apex_index)
+            
+            if in_distribution:
+                block_reason = f"DISTRIBUTION_PHASE: +{pump_size_pct:.1f}% pump detected, but currently in dump (lower highs + lower lows after peak)"
+                result = ContinuationResult(
+                    decision=ContinuationDecision.BLOCK_NO_RESET,
+                    is_blocked=True,
+                    pump_detected=True,
+                    pump_size_pct=pump_size_pct,
+                    volatility_multiple=volatility_multiple,
+                    has_higher_low=False,
+                    has_base=False,
+                    has_volume_reset=False,
+                    has_reclaim=False,
+                    reset_signals_count=0,
+                    block_reason=block_reason,
+                    reasoning=f"Pump detected (+{pump_size_pct:.1f}%) and price is in ACTIVE DISTRIBUTION (lower highs + lower lows after pump apex). This is a dump phase - entry blocked."
+                )
+                logger.warning(f"🚫 CONTINUATION GATE: BLOCK (distribution phase) - {block_reason}")
+                return result
+            # ========== END FIX ==========
+            
+            # Step 2: Pump detected but NOT in distribution - check for reset structure
+            # IMPORTANT: Only analyze POST-PUMP candles for reset signals
+            post_pump_closes = closes[pump_apex_index + 1:] if pump_apex_index + 1 < len(closes) else closes[-5:]
+            post_pump_lows = lows[pump_apex_index + 1:] if pump_apex_index + 1 < len(lows) else lows[-5:]
+            post_pump_volumes = volumes[pump_apex_index + 1:] if pump_apex_index + 1 < len(volumes) else volumes[-5:]
+            
+            # Use post-pump data for reset signals (fixes bug where pre-pump consolidation was counted as reset)
+            has_higher_low = self._check_higher_low(post_pump_lows, post_pump_closes) if len(post_pump_closes) >= 5 else False
+            has_base = self._check_base_formation(post_pump_closes) if len(post_pump_closes) >= 4 else False
+            has_volume_reset = self._check_volume_reset(post_pump_volumes) if len(post_pump_volumes) >= 6 else False
+            has_reclaim = self._check_reclaim(post_pump_closes, post_pump_lows) if len(post_pump_closes) >= 5 else False
             
             reset_signals_count = sum([has_higher_low, has_base, has_volume_reset, has_reclaim])
             
@@ -212,7 +246,7 @@ class ContinuationGate:
             logger.error(f"Error in continuation analysis: {e}")
             return self._create_error_result(f"Analysis error: {e}")
     
-    def _detect_pump(self, closes: List[float]) -> Tuple[bool, float, float]:
+    def _detect_pump(self, closes: List[float]) -> Tuple[bool, float, float, int]:
         """
         Detect if there was a significant recent pump.
         
@@ -220,23 +254,27 @@ class ContinuationGate:
         on naturally volatile small caps.
         
         Returns:
-            (pump_detected, pump_size_pct, volatility_multiple)
+            (pump_detected, pump_size_pct, volatility_multiple, pump_apex_index)
         """
         lookback = min(self.THRESHOLDS['pump_lookback_candles'], len(closes))
         recent_closes = closes[-lookback:]
         
         if len(recent_closes) < 5:
-            return False, 0.0, 0.0
+            return False, 0.0, 0.0, len(closes) - 1
         
         # Calculate recent price range
         recent_low = min(recent_closes)
         recent_high = max(recent_closes)
         
         if recent_low <= 0:
-            return False, 0.0, 0.0
+            return False, 0.0, 0.0, len(closes) - 1
         
         # Calculate pump size (low to high)
         pump_size_pct = ((recent_high - recent_low) / recent_low) * 100
+        
+        # Find the pump apex index (where the peak occurred in the original closes array)
+        peak_idx_in_window = recent_closes.index(recent_high)
+        pump_apex_index = len(closes) - lookback + peak_idx_in_window
         
         # Calculate normal volatility (using older candles if available)
         volatility_multiple = 1.0
@@ -275,7 +313,76 @@ class ContinuationGate:
             if volatility_multiple >= self.THRESHOLDS['pump_volatility_multiplier']:
                 pump_detected = True
         
-        return pump_detected, pump_size_pct, volatility_multiple
+        return pump_detected, pump_size_pct, volatility_multiple, pump_apex_index
+    
+    def _detect_distribution_phase(self, highs: List[float], lows: List[float], pump_apex_index: int) -> bool:
+        """
+        🔥 FIX Jan 3, 2026: Detect if we're in an active distribution (dump) phase.
+        
+        Distribution = lower highs + lower lows after the pump peak.
+        This is the key missing check that allowed entries during dumps like:
+        - HEYGROK, TWI, GROKROT, DOT
+        
+        Args:
+            highs: All candle highs
+            lows: All candle lows
+            pump_apex_index: Index where the pump peaked
+            
+        Returns:
+            True if currently in distribution phase (BLOCK entry)
+        """
+        try:
+            # Get only the candles AFTER the pump apex
+            post_pump_highs = highs[pump_apex_index + 1:]
+            post_pump_lows = lows[pump_apex_index + 1:]
+            
+            # Need at least 4 candles after pump to detect distribution pattern
+            check_candles = self.THRESHOLDS['distribution_check_candles']
+            if len(post_pump_highs) < 4 or len(post_pump_lows) < 4:
+                logger.debug(f"Not enough post-pump candles for distribution check: {len(post_pump_highs)}")
+                return False  # Not enough data, don't block
+            
+            # Take the last N candles for analysis (time-normalized)
+            recent_highs = post_pump_highs[-check_candles:] if len(post_pump_highs) >= check_candles else post_pump_highs
+            recent_lows = post_pump_lows[-check_candles:] if len(post_pump_lows) >= check_candles else post_pump_lows
+            
+            if len(recent_highs) < 4:
+                return False
+            
+            # Count lower highs: each high lower than the previous
+            lower_high_count = 0
+            for i in range(1, len(recent_highs)):
+                if recent_highs[i] < recent_highs[i-1]:
+                    lower_high_count += 1
+            
+            # Count lower lows: each low lower than the previous
+            lower_low_count = 0
+            for i in range(1, len(recent_lows)):
+                if recent_lows[i] < recent_lows[i-1]:
+                    lower_low_count += 1
+            
+            # Calculate what percentage of candles show distribution pattern
+            total_comparisons = len(recent_highs) - 1
+            if total_comparisons <= 0:
+                return False
+                
+            lh_ratio = lower_high_count / total_comparisons
+            ll_ratio = lower_low_count / total_comparisons
+            
+            # Distribution phase = majority of candles making lower highs AND lower lows
+            # Threshold: 60%+ of candles in both directions = clear downtrend
+            is_distribution = (lh_ratio >= 0.6 and ll_ratio >= 0.5) or (lh_ratio >= 0.5 and ll_ratio >= 0.6)
+            
+            if is_distribution:
+                logger.info(f"🔴 Distribution phase detected: {lower_high_count}/{total_comparisons} lower highs ({lh_ratio:.0%}), {lower_low_count}/{total_comparisons} lower lows ({ll_ratio:.0%})")
+            else:
+                logger.debug(f"Distribution check: {lower_high_count}/{total_comparisons} LH ({lh_ratio:.0%}), {lower_low_count}/{total_comparisons} LL ({ll_ratio:.0%}) - NOT in distribution")
+            
+            return is_distribution
+            
+        except Exception as e:
+            logger.error(f"Distribution phase detection error: {e}")
+            return False  # Don't block on error
     
     def _check_higher_low(self, lows: List[float], closes: List[float]) -> bool:
         """

@@ -1099,6 +1099,20 @@ class TokenMonitor:
                 logger.error(f"🚫 BLOCKED TP for {self.state.symbol} - SELL signal already sent!")
                 return
             
+            # ========== FIX Jan 3, 2026: TP COOLDOWN - Prevent TP Clustering ==========
+            # This fixes TRAX, Marlee where all 3 TPs fired simultaneously at bad prices
+            TP_COOLDOWN_SECONDS = 180  # 3 minutes minimum between TPs (3 candles at 1min timeframe)
+            
+            if self.state.last_tp_time > 0:
+                seconds_since_last_tp = time.time() - self.state.last_tp_time
+                if seconds_since_last_tp < TP_COOLDOWN_SECONDS:
+                    remaining_cooldown = TP_COOLDOWN_SECONDS - seconds_since_last_tp
+                    logger.info(f"🕐 TP COOLDOWN: {self.state.symbol} - Last TP was {seconds_since_last_tp:.0f}s ago, need {TP_COOLDOWN_SECONDS}s. Wait {remaining_cooldown:.0f}s more.")
+                    return  # Skip this TP - still in cooldown
+                else:
+                    logger.info(f"✅ TP COOLDOWN PASSED: {self.state.symbol} - {seconds_since_last_tp:.0f}s since last TP (min: {TP_COOLDOWN_SECONDS}s)")
+            # ========== END FIX ==========
+            
             # Record the AI decision
             exit_strategy_ai.record_ai_exit_decision(
                 token_data=token_data,
@@ -1114,10 +1128,11 @@ class TokenMonitor:
             # Update position tracking BEFORE sending signal
             self.state.take_profits_hit += 1
             self.state.tp_signals_count += 1  # Increment TP signal counter
+            self.state.last_tp_time = time.time()  # 🔥 FIX Jan 3, 2026: Track TP time for cooldown
             
             # 💾 SAVE STATE IMMEDIATELY after increment (prevents state loss on reload)
             self.manager.state_manager.save_state(self.state)
-            logger.info(f"💾 Saved state: {self.state.symbol} tp_signals_count={self.state.tp_signals_count}")
+            logger.info(f"💾 Saved state: {self.state.symbol} tp_signals_count={self.state.tp_signals_count}, last_tp_time={self.state.last_tp_time}")
             
             # Check if this is the 3rd TP (final one)
             is_final_tp = (self.state.tp_signals_count >= 3)
