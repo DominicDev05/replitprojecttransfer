@@ -1326,6 +1326,51 @@ class AIExitDecisionEngine:
             # Get technical context
             context = self.context_aggregator.get_technical_context(token_data, tracking_state)
             
+            # 🚨 REAL-TIME SUPPORT BREAK KILL-SWITCH (Jan 4, 2026) 🚨
+            # Expert fix for $meme: Bot held while price crashed 74K → 44K because cached chart data
+            # never showed the support break. This layer compares LIVE price directly against 
+            # tracked support, bypassing all caches and HOLD overrides.
+            # Logic: If we were above support and now we're >5% below it, SELL IMMEDIATELY
+            live_price = token_data.get('current_price', token_data.get('price', 0))
+            if live_price == 0:
+                live_price = token_data.get('priceUsd', 0)
+            tracked_support = getattr(tracking_state, 'last_known_support_level', 0) if tracking_state else 0
+            was_above_support = getattr(tracking_state, 'support_was_above', False) if tracking_state else False
+            
+            if live_price > 0 and tracked_support > 0 and was_above_support:
+                percent_below_support = ((tracked_support - live_price) / tracked_support) * 100
+                
+                if percent_below_support >= 5.0:  # 5%+ below tracked support = confirmed break
+                    token_name = token_data.get('name', 'Unknown')
+                    current_roi = context.get('current_roi', 0)
+                    
+                    logger.error(f"🚨 REAL-TIME SUPPORT BREAK KILL-SWITCH!")
+                    logger.error(f"🚨 {token_name}: Live price ${live_price:.8f} is {percent_below_support:.1f}% below tracked support ${tracked_support:.8f}")
+                    logger.error(f"🚨 ROI: {current_roi:.1f}% | BYPASSING ALL HOLD OVERRIDES - FORCING IMMEDIATE EXIT")
+                    
+                    return ExitDecision(
+                        action_type='sell',
+                        percent_to_exit=100.0,
+                        reasoning=f'🚨 SUPPORT BREAK KILL-SWITCH: Price ${live_price:.8f} crashed {percent_below_support:.1f}% below tracked support ${tracked_support:.8f}. No expert trader holds through major support breaks. Immediate exit to preserve capital.',
+                        pattern_analysis=pattern_analysis,
+                        confidence=1.0,
+                        technical_context={
+                            'support_break_killswitch': True,
+                            'live_price': live_price,
+                            'tracked_support': tracked_support,
+                            'percent_below_support': percent_below_support,
+                            'current_roi': current_roi,
+                            'was_above_support': was_above_support
+                        },
+                        risk_assessment={'risk_level': 'CRITICAL', 'support_broken': True, 'bypass_hold_override': True},
+                        potential_upside=0.0,
+                        decision_timestamp=time.time(),
+                        exit_score_result=None  # Bypassed AI scoring - deterministic exit
+                    )
+                elif percent_below_support >= 3.0:
+                    # 3-5% below = warning, log but continue to AI scoring
+                    logger.warning(f"⚠️ SUPPORT BREAK WARNING: Price {percent_below_support:.1f}% below tracked support - monitoring closely")
+            
             # 🔥 HARD DRAWDOWN GUARD: Deterministic exit before score evaluation
             # ARCHITECT FIX: Only applies AFTER significant time/profit - prevents panic sells during entry volatility
             # Gates: (1) time_in_trade >= 60 min AND (2) max_roi >= 50%
