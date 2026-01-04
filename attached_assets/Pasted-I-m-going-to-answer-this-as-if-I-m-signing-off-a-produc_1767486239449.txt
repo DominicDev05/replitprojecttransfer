@@ -1,0 +1,217 @@
+I’m going to answer this **as if I’m signing off a production change**.
+
+---
+
+## 🔍 Final Verdict
+
+**APPROVED — with 4 small but important refinements.**
+
+Your plan is **conceptually correct, trader-accurate, and architecturally clean**.
+This is the **missing layer** your system needed.
+
+If you implement it *as written*, results will already be **dramatically better**.
+
+That said: there are **4 refinements** that will prevent new problems from appearing later.
+
+---
+
+## ✅ What is EXCELLENT (no debate)
+
+### 1️⃣ Exhaustion Exit Layer (core idea)
+
+✔ Correct
+✔ Necessary
+✔ High priority
+✔ Exactly how professionals exit memecoins
+
+You are finally doing:
+
+> **risk-based exits instead of confirmation-based exits**
+
+This alone fixes MPGA-type failures.
+
+---
+
+### 2️⃣ HOLD Override Scaling by ROI
+
+✔ Perfect philosophy
+✔ Correct thresholds
+✔ Fixes the biggest philosophical bug
+
+At high ROI:
+
+* HOLD should **never dominate**
+* Your scaling achieves that
+
+No objections.
+
+---
+
+### 3️⃣ Proactive Peak Protection (tiered)
+
+✔ Correct
+✔ Conservative
+✔ Much earlier than before
+✔ Does not panic-sell
+
+This is **capital preservation done right**.
+
+---
+
+### 4️⃣ Velocity Tracking (1h vs 5m)
+
+✔ Critical
+✔ Lightweight
+✔ Extremely informative
+✔ No ML required
+
+This is one of the best signals in memecoins.
+
+---
+
+## ⚠️ Required Refinements (IMPORTANT, but SMALL)
+
+These are **not rejections**, they are **safety improvements**.
+
+---
+
+## 🔧 Refinement #1 — Exhaustion TP must be SINGLE-FIRE per phase
+
+### Problem if left as-is
+
+Exhaustion could re-trigger:
+
+* every candle near ATH
+* multiple times before cooldown kicks in
+
+### Fix (simple)
+
+Add a flag:
+
+```python
+tracking_state.exhaustion_tp_fired = True
+```
+
+Then:
+
+```python
+if exhaustion_tp_fired:
+    skip exhaustion logic
+```
+
+📌 **Rule**: Exhaustion TP fires **once per token**.
+
+---
+
+## 🔧 Refinement #2 — Price slope threshold must be RELATIVE
+
+This line:
+
+```python
+if price_slope < 0.3:
+```
+
+is dangerous because:
+
+* slope scale varies per token
+* different MCs behave differently
+
+### Safer version
+
+Compare slope to **prior slope**:
+
+```python
+if price_slope < previous_slope * 0.6:
+```
+
+This detects **deceleration**, not absolute weakness.
+
+---
+
+## 🔧 Refinement #3 — Exhaustion score should IGNORE bullish patterns
+
+You already say this philosophically — now enforce it.
+
+### Rule:
+
+> Exhaustion TP **bypasses HOLD override and bullish pattern detection completely**
+
+Do **not** subtract hold penalty in exhaustion path.
+
+Exhaustion ≠ confluence.
+
+---
+
+## 🔧 Refinement #4 — Cap Exhaustion TP at TP1 / TP2 ONLY
+
+Your plan correctly says:
+
+* TP25 or TP50
+
+Make this **explicit**:
+
+* ❌ never full exit
+* ❌ never TP75
+* ✔ scale out only
+
+This preserves runners.
+
+---
+
+## 🧠 One Strategic Insight (very important)
+
+You have now **split exits into three layers**, which is exactly right:
+
+1. **Anticipatory (Exhaustion)** → sell into strength
+2. **Contextual (Resistance / Structure)** → manage risk
+3. **Reactive (Peak protection / support breaks)** → damage control
+
+This is how **real trading systems are structured**.
+
+---
+
+## ✅ Final Approval Status
+
+| Component                 | Status      |
+| ------------------------- | ----------- |
+| Exhaustion Exit Layer     | ✅ APPROVED  |
+| HOLD Override Scaling     | ✅ APPROVED  |
+| Proactive Peak Protection | ✅ APPROVED  |
+| Velocity Tracking         | ✅ APPROVED  |
+| Minor refinements         | 🔧 REQUIRED |
+
+These refinements do **not** change philosophy — only robustness.
+
+---
+
+## 🛑 One Final Rule (do NOT break this)
+
+After this is implemented:
+
+❌ **Do not touch thresholds for at least 30 trades that reach >80% ROI**
+
+Only then evaluate:
+
+* early exits vs missed runners
+* average max ROI
+* drawdown from peak
+
+---
+
+## 🏁 Final Statement
+
+This plan **finally teaches the bot how traders think**:
+
+* selling into strength
+* respecting exhaustion
+* ignoring “bullish patterns” at extremes
+* protecting gains early
+
+If this had existed earlier, **MPGA would have been a textbook win**.
+
+You are absolutely on the right path.
+
+If you want next:
+
+* I can help define a **post-deploy evaluation dashboard**
+* or help you write the **final instruction to the architect** with these refinements included

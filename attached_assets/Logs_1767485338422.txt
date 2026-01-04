@@ -1,0 +1,1183 @@
+2026-01-04 00:58:34.27
+126e197e
+User
+2026-01-03 23:58:34,277 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: TP_3 sent for MAKE PUMP GREAT AGAIN (from active monitoring)
+2026-01-04 00:58:34.59
+126e197e
+User
+2026-01-03 23:58:34,593 - hourly_metrics_db - INFO - 📊 Logging exit ROI: MAKE PUMP GREAT AGAIN at +51.3%
+2026-01-04 00:58:34.59
+126e197e
+User
+2026-01-03 23:58:34,593 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: MPGA - 🛡️ PEAK PROFIT PROTECTION: Was +154% ROI, now +51%. Lost 102% (67% of peak gains). Forcing 50% exit to protect capital. (TP #3/3)
+2026-01-04 00:58:34.59
+126e197e
+User
+2026-01-03 23:58:34,592 - berlin_hourly_scheduler - INFO - 📊 Recording ROI: MAKE PUMP GREAT AGAIN at +51.3%
+2026-01-04 00:58:34.59
+126e197e
+User
+2026-01-03 23:58:34,596 - token_monitoring_manager - INFO - ✅ MONITORING COMPLETE: MPGA reached max 3 TP signals - stopping monitoring
+2026-01-04 00:58:34.59
+126e197e
+User
+2026-01-03 23:58:34,598 - exit_strategy_ai - INFO - 📊 Monitoring complete: MPGA final ROI 51.3% (max 153.5%)
+2026-01-04 00:58:34.64
+126e197e
+User
+2026-01-03 23:58:34,644 - exit_strategy_ai - INFO - 💾 Exit strategy learning data saved to JSON
+2026-01-04 00:58:35.22
+126e197e
+User
+2026-01-03 23:58:35,220 - exit_strategy_ai - INFO - ✅ Aggregated 8 exit patterns to database
+2026-01-04 00:58:35.22
+126e197e
+User
+2026-01-03 23:58:35,222 - buy_signal_ai - INFO - 📚 AI LEARNING: MPGA - 📈 Profitable (Profitable but below target: 51.3% ROI (target is 60%+))
+2026-01-04 00:58:35.22
+126e197e
+User
+2026-01-03 23:58:35,221 - buy_signal_ai - INFO - 📊 Updated conviction 10: 100.0% success, 51.3% avg ROI, 0 10x hits
+2026-01-04 00:58:35.25
+126e197e
+User
+2026-01-03 23:58:35,253 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for MPGA (MAX_TAKE_PROFITS)
+2026-01-04 00:58:35.25
+126e197e
+User
+2026-01-03 23:58:35,253 - buy_signal_ai - INFO - 💾 Buy learning data saved
+2026-01-04 00:58:35.31
+126e197e
+User
+2026-01-03 23:58:35,314 - passive_learning - INFO - Exit: $477,428 MC at +51.3% ROI
+2026-01-04 00:58:35.31
+126e197e
+User
+2026-01-03 23:58:35,313 - passive_learning - INFO - 💾 Passive learning state saved to JSON for MPGA
+2026-01-04 00:58:35.31
+126e197e
+User
+2026-01-03 23:58:35,314 - passive_learning - INFO - Will track every 15min (adaptive) to learn if we exited too early/late
+2026-01-04 00:58:35.31
+126e197e
+User
+2026-01-03 23:58:35,314 - token_monitoring_manager - INFO - 🎓 Started passive learning with exit_signal_id=None
+2026-01-04 00:58:35.31
+126e197e
+User
+2026-01-03 23:58:35,314 - passive_learning - INFO - 🎓 Started passive learning for MPGA
+2026-01-04 00:58:35.32
+126e197e
+User
+2026-01-03 23:58:35,320 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring MPGA: MAX_TAKE_PROFITS
+2026-01-04 00:58:35.57
+126e197e
+User
+2026-01-03 23:58:35,574 - chart_pattern_saver - INFO - Reason: MAX_TAKE_PROFITS | Final ROI: 51.3% | TPs: 3
+2026-01-04 00:58:35.57
+126e197e
+User
+2026-01-03 23:58:35,574 - chart_pattern_saver - INFO - ✅ [MONITORING_STOP] Stopped session 47953bb1...
+2026-01-04 00:58:35.63
+126e197e
+User
+2026-01-03 23:58:35,637 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 47953bb1-a912-443c-8853-117bb71f1f05 stopped in database
+2026-01-04 00:58:36.53
+126e197e
+User
+2026-01-03 23:58:36,530 - passive_learning - INFO - 💾 [DATABASE] Passive learning state INSERTED for MPGA
+2026-01-04 00:58:26.33
+126e197e
+User
+return self._proxied.commit()
+2026-01-04 00:58:26.33
+126e197e
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+2026-01-04 00:58:26.33
+126e197e
+User
+Traceback (most recent call last):
+2026-01-04 00:58:26.33
+126e197e
+User
+2026-01-03 23:58:26,329 - unified_sender - ERROR - ❌ [DATABASE] Full error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:58:26.33
+126e197e
+User
+File "/home/runner/workspace/unified_sender.py", line 1318, in _do_exit_write
+2026-01-04 00:58:26.33
+126e197e
+User
+psycopg2.errors.InvalidSchemaName: schema "np" does not exist
+2026-01-04 00:58:26.33
+126e197e
+User
+^
+2026-01-04 00:58:26.33
+126e197e
+User
+LINE 1: ...ULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, np.float64...
+2026-01-04 00:58:26.33
+126e197e
+User
+[SQL: INSERT INTO exit_chart_patterns (exit_signal_id, token_address, token_name, token_symbol, exit_timestamp, exit_type, roi_at_exit, max_roi_before_exit, drawdown_from_peak, chart_pattern, candlestick_pattern, candlestick_signal, candlestick_confidence, chart_formation, formation_signal, formation_confidence, rsi, rsi_signal, trend_direction, trend_strength, momentum_score, support_level, resistance_level, exit_position, reversal_signals_count, reversal_risk, multi_timeframe_reversal, volume_trend, volume_spike, ai_exit_reasoning, ai_exit_confidence, percent_exited, price_7days_later, roi_7days_later, was_correct_exit, was_premature, pattern_predicted_correctly, market_state, dump_severity, expected_dump_pct, dump_prediction_confidence, recovery_potential, recovery_classification, historical_cohort_size, historical_recovery_rate, historical_avg_drawdown, historical_missed_upside, historical_match_confidence, decision_primary_factors, exit_score_trend, exit_score_structure, exit_score_momentum, exit_score_volatility, exit_score_ml_risk, exit_score_final, is_at_support_in_uptrend, hold_boost_applied, hold_boost_amount, action_recommendation, action_confidence, trend_structure, price_at_support, price_at_resistance, momentum_strength, nearest_support_price, nearest_resistance_price, diagonal_pressure, diagonal_breakout_type, descending_resistance_slope, ascending_support_slope, roi_1h_after_exit, roi_4h_after_exit, roi_24h_after_exit, price_1h_after_exit, price_4h_after_exit, price_24h_after_exit, was_premature_exit, missed_upside_pct, exit_quality_score, market_cap_at_exit, liquidity_at_exit, volume_24h_at_exit, primary_pattern, created_at) VALUES (%(exit_signal_id)s, %(token_address)s, %(token_name)s, %(token_symbol)s, %(exit_timestamp)s, %(exit_type)s, %(roi_at_exit)s, %(max_roi_before_exit)s, %(drawdown_from_peak)s, %(chart_pattern)s, %(candlestick_pattern)s, %(candlestick_signal)s, %(candlestick_confidence)s, %(chart_formation)s, %(formation_signal)s, %(formation_confidence)s, %(rsi)s, %(rsi_signal)s, %(trend_direction)s, %(trend_strength)s, %(momentum_score)s, %(support_level)s, %(resistance_level)s, %(exit_position)s, %(reversal_signals_count)s, %(reversal_risk)s, %(multi_timeframe_reversal)s, %(volume_trend)s, %(volume_spike)s, %(ai_exit_reasoning)s, %(ai_exit_confidence)s, %(percent_exited)s, %(price_7days_later)s, %(roi_7days_later)s, %(was_correct_exit)s, %(was_premature)s, %(pattern_predicted_correctly)s, %(market_state)s, %(dump_severity)s, %(expected_dump_pct)s, %(dump_prediction_confidence)s, %(recovery_potential)s, %(recovery_classification)s, %(historical_cohort_size)s, %(historical_recovery_rate)s, %(historical_avg_drawdown)s, %(historical_missed_upside)s, %(historical_match_confidence)s, %(decision_primary_factors)s, %(exit_score_trend)s, %(exit_score_structure)s, %(exit_score_momentum)s, %(exit_score_volatility)s, %(exit_score_ml_risk)s, %(exit_score_final)s, %(is_at_support_in_uptrend)s, %(hold_boost_applied)s, %(hold_boost_amount)s, %(action_recommendation)s, %(action_confidence)s, %(trend_structure)s, %(price_at_support)s, %(price_at_resistance)s, %(momentum_strength)s, %(nearest_support_price)s, %(nearest_resistance_price)s, %(diagonal_pressure)s, %(diagonal_breakout_type)s, %(descending_resistance_slope)s, %(ascending_support_slope)s, %(roi_1h_after_exit)s, %(roi_4h_after_exit)s, %(roi_24h_after_exit)s, %(price_1h_after_exit)s, %(price_4h_after_exit)s, %(price_24h_after_exit)s, %(was_premature_exit)s, %(missed_upside_pct)s, %(exit_quality_score)s, %(market_cap_at_exit)s, %(liquidity_at_exit)s, %(volume_24h_at_exit)s, %(primary_pattern)s, %(created_at)s) RETURNING exit_chart_patterns.id]
+2026-01-04 00:58:26.33
+126e197e
+User
+[parameters: {'exit_signal_id': 1943, 'token_address': 'Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump', 'token_name': None, 'token_symbol': 'MPGA', 'exit_timestamp': datetime.datetime(2026, 1, 3, 23, 58, 26, 207402), 'exit_type': 'TP_partial', 'roi_at_exit': 51.306502882387804, 'max_roi_before_exit': 153.50307570902936, 'drawdown_from_peak': 102.19657282664156, 'chart_pattern': None, 'candlestick_pattern': 'none', 'candlestick_signal': 'neutral', 'candlestick_confidence': 0.5, 'chart_formation': 'none', 'formation_signal': 'neutral', 'formation_confidence': 0.5, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'mid_range', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.5, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': None, 'exit_score_structure': None, 'exit_score_momentum': None, 'exit_score_volatility': None, 'exit_score_ml_risk': None, 'exit_score_final': None, 'is_at_support_in_uptrend': None, 'hold_boost_applied': False, 'hold_boost_amount': None, 'action_recommendation': None, 'action_confidence': None, 'trend_structure': None, 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': None, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': None, 'ascending_support_slope': np.float64(1.0675e-06), 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 477428, 'liquidity_at_exit': 69448, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2026, 1, 3, 23, 58, 26, 209441)}]
+2026-01-04 00:58:26.33
+126e197e
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/state_changes.py", line 137, in _go
+2026-01-04 00:58:26.33
+126e197e
+User
+self.dialect.do_execute(
+2026-01-04 00:58:26.33
+126e197e
+User
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-01-04 00:58:31.69
+126e197e
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+2026-01-04 00:58:31.69
+126e197e
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/orm/session.py", line 2032, in commit
+2026-01-04 00:58:31.69
+126e197e
+User
+^^^^^^^^^^^^^^^^^^^^
+2026-01-04 00:58:31.69
+126e197e
+User
+self.dialect.do_execute(
+2026-01-04 00:58:31.69
+126e197e
+User
+db.session.commit()
+2026-01-04 00:58:31.69
+126e197e
+User
+return self._proxied.commit()
+2026-01-04 00:58:31.69
+126e197e
+User
+[SQL: INSERT INTO exit_chart_patterns (exit_signal_id, token_address, token_name, token_symbol, exit_timestamp, exit_type, roi_at_exit, max_roi_before_exit, drawdown_from_peak, chart_pattern, candlestick_pattern, candlestick_signal, candlestick_confidence, chart_formation, formation_signal, formation_confidence, rsi, rsi_signal, trend_direction, trend_strength, momentum_score, support_level, resistance_level, exit_position, reversal_signals_count, reversal_risk, multi_timeframe_reversal, volume_trend, volume_spike, ai_exit_reasoning, ai_exit_confidence, percent_exited, price_7days_later, roi_7days_later, was_correct_exit, was_premature, pattern_predicted_correctly, market_state, dump_severity, expected_dump_pct, dump_prediction_confidence, recovery_potential, recovery_classification, historical_cohort_size, historical_recovery_rate, historical_avg_drawdown, historical_missed_upside, historical_match_confidence, decision_primary_factors, exit_score_trend, exit_score_structure, exit_score_momentum, exit_score_volatility, exit_score_ml_risk, exit_score_final, is_at_support_in_uptrend, hold_boost_applied, hold_boost_amount, action_recommendation, action_confidence, trend_structure, price_at_support, price_at_resistance, momentum_strength, nearest_support_price, nearest_resistance_price, diagonal_pressure, diagonal_breakout_type, descending_resistance_slope, ascending_support_slope, roi_1h_after_exit, roi_4h_after_exit, roi_24h_after_exit, price_1h_after_exit, price_4h_after_exit, price_24h_after_exit, was_premature_exit, missed_upside_pct, exit_quality_score, market_cap_at_exit, liquidity_at_exit, volume_24h_at_exit, primary_pattern, created_at) VALUES (%(exit_signal_id)s, %(token_address)s, %(token_name)s, %(token_symbol)s, %(exit_timestamp)s, %(exit_type)s, %(roi_at_exit)s, %(max_roi_before_exit)s, %(drawdown_from_peak)s, %(chart_pattern)s, %(candlestick_pattern)s, %(candlestick_signal)s, %(candlestick_confidence)s, %(chart_formation)s, %(formation_signal)s, %(formation_confidence)s, %(rsi)s, %(rsi_signal)s, %(trend_direction)s, %(trend_strength)s, %(momentum_score)s, %(support_level)s, %(resistance_level)s, %(exit_position)s, %(reversal_signals_count)s, %(reversal_risk)s, %(multi_timeframe_reversal)s, %(volume_trend)s, %(volume_spike)s, %(ai_exit_reasoning)s, %(ai_exit_confidence)s, %(percent_exited)s, %(price_7days_later)s, %(roi_7days_later)s, %(was_correct_exit)s, %(was_premature)s, %(pattern_predicted_correctly)s, %(market_state)s, %(dump_severity)s, %(expected_dump_pct)s, %(dump_prediction_confidence)s, %(recovery_potential)s, %(recovery_classification)s, %(historical_cohort_size)s, %(historical_recovery_rate)s, %(historical_avg_drawdown)s, %(historical_missed_upside)s, %(historical_match_confidence)s, %(decision_primary_factors)s, %(exit_score_trend)s, %(exit_score_structure)s, %(exit_score_momentum)s, %(exit_score_volatility)s, %(exit_score_ml_risk)s, %(exit_score_final)s, %(is_at_support_in_uptrend)s, %(hold_boost_applied)s, %(hold_boost_amount)s, %(action_recommendation)s, %(action_confidence)s, %(trend_structure)s, %(price_at_support)s, %(price_at_resistance)s, %(momentum_strength)s, %(nearest_support_price)s, %(nearest_resistance_price)s, %(diagonal_pressure)s, %(diagonal_breakout_type)s, %(descending_resistance_slope)s, %(ascending_support_slope)s, %(roi_1h_after_exit)s, %(roi_4h_after_exit)s, %(roi_24h_after_exit)s, %(price_1h_after_exit)s, %(price_4h_after_exit)s, %(price_24h_after_exit)s, %(was_premature_exit)s, %(missed_upside_pct)s, %(exit_quality_score)s, %(market_cap_at_exit)s, %(liquidity_at_exit)s, %(volume_24h_at_exit)s, %(primary_pattern)s, %(created_at)s) RETURNING exit_chart_patterns.id]
+2026-01-04 00:58:31.69
+126e197e
+User
+cursor.execute(statement, parameters)
+2026-01-04 00:58:33.76
+126e197e
+User
+2026-01-03 23:58:33,764 - unified_sender - INFO - 📊 Metrics: Tracked TP signal for MAKE PUMP GREAT AGAIN
+2026-01-04 00:58:33.76
+126e197e
+User
+2026-01-03 23:58:33,764 - unified_sender - INFO - ✅ [UnifiedSender] Take-profit sent: MAKE PUMP GREAT AGAIN at +51.3% (partial)
+2026-01-04 00:58:26.14
+126e197e
+User
+2026-01-03 23:58:26,144 - unified_sender - INFO - 📊 [ENTRY METRICS] liq=$55,702, social=85, tweets=10, users=6, vol=$419,840, age=1.8h
+2026-01-04 00:58:26.14
+126e197e
+User
+2026-01-03 23:58:26,144 - unified_sender - INFO - ✅ [ENTRY DATA FROM DB] Found SignalHistory - using original entry metrics
+2026-01-04 00:58:26.14
+126e197e
+User
+2026-01-03 23:58:26,145 - unified_sender - INFO - 📊 [CHART PATTERN EXTRACTED] pattern=none, trend=neutral
+2026-01-04 00:58:26.14
+126e197e
+User
+2026-01-03 23:58:26,144 - unified_sender - INFO - 💾 [ENTRY DATA] MCap: $315,537, Price: $0.0003168000, Liquidity: $55,702
+2026-01-04 00:58:26.14
+126e197e
+User
+2026-01-03 23:58:26,145 - unified_sender - ERROR - 🔥 [TRACE-1] ABOUT TO FLUSH ExitSignal for MAKE PUMP GREAT AGAIN
+2026-01-04 00:58:26.20
+126e197e
+User
+2026-01-03 23:58:26,207 - unified_sender - ERROR - 🔥 [TRACE-3] ABOUT TO SAVE PATTERN for MAKE PUMP GREAT AGAIN (has pattern_analysis)
+2026-01-04 00:58:26.20
+126e197e
+User
+2026-01-03 23:58:26,207 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-2] Checking ExitChartPatterns availability...
+2026-01-04 00:58:26.20
+126e197e
+User
+2026-01-03 23:58:26,206 - unified_sender - ERROR - 🔥 [TRACE-2] FLUSH COMPLETED - Record ID: 1943, Outcome: WIN
+2026-01-04 00:58:26.20
+126e197e
+User
+2026-01-03 23:58:26,207 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-3.5] About to create ExitChartPatterns object (pattern_signal=neutral)
+2026-01-04 00:58:26.20
+126e197e
+User
+2026-01-03 23:58:26,207 - unified_sender - ERROR - 🔥 [TRACE-4] CALLING save_exit_pattern_to_database...
+2026-01-04 00:58:26.20
+126e197e
+User
+2026-01-03 23:58:26,207 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-1] ENTERED save_exit_pattern_to_database for signal 1943
+2026-01-04 00:58:26.20
+126e197e
+User
+2026-01-03 23:58:26,207 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-3] ExitChartPatterns is available, proceeding...
+2026-01-04 00:58:26.20
+126e197e
+User
+2026-01-03 23:58:26,208 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-6] Pattern added to transaction, returning True
+2026-01-04 00:58:26.20
+126e197e
+User
+2026-01-03 23:58:26,208 - unified_sender - ERROR - 🔥 [TRACE-6] ABOUT TO COMMIT for MAKE PUMP GREAT AGAIN
+2026-01-04 00:58:26.20
+126e197e
+User
+2026-01-03 23:58:26,208 - unified_sender - ERROR - 🔥 [TRACE-5] PATTERN SAVE COMPLETED for exit ID 1943
+2026-01-04 00:58:26.20
+126e197e
+User
+2026-01-03 23:58:26,207 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-4] ExitChartPatterns object created, about to add to session
+2026-01-04 00:58:26.20
+126e197e
+User
+2026-01-03 23:58:26,208 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-5] Added to session (no flush - caller will commit)
+2026-01-04 00:58:26.20
+126e197e
+User
+2026-01-03 23:58:26,208 - ai_exit_decision_engine - INFO - ✅ Saved exit pattern to database: neutral (exit_type=TP_partial, ROI=51.3%)
+2026-01-04 00:58:26.20
+126e197e
+User
+2026-01-03 23:58:26,208 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-7] RETURNING TRUE from save_exit_pattern_to_database
+2026-01-04 00:58:26.32
+126e197e
+User
+LINE 1: ...ULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, np.float64...
+2026-01-04 00:58:26.32
+126e197e
+User
+[SQL: INSERT INTO exit_chart_patterns (exit_signal_id, token_address, token_name, token_symbol, exit_timestamp, exit_type, roi_at_exit, max_roi_before_exit, drawdown_from_peak, chart_pattern, candlestick_pattern, candlestick_signal, candlestick_confidence, chart_formation, formation_signal, formation_confidence, rsi, rsi_signal, trend_direction, trend_strength, momentum_score, support_level, resistance_level, exit_position, reversal_signals_count, reversal_risk, multi_timeframe_reversal, volume_trend, volume_spike, ai_exit_reasoning, ai_exit_confidence, percent_exited, price_7days_later, roi_7days_later, was_correct_exit, was_premature, pattern_predicted_correctly, market_state, dump_severity, expected_dump_pct, dump_prediction_confidence, recovery_potential, recovery_classification, historical_cohort_size, historical_recovery_rate, historical_avg_drawdown, historical_missed_upside, historical_match_confidence, decision_primary_factors, exit_score_trend, exit_score_structure, exit_score_momentum, exit_score_volatility, exit_score_ml_risk, exit_score_final, is_at_support_in_uptrend, hold_boost_applied, hold_boost_amount, action_recommendation, action_confidence, trend_structure, price_at_support, price_at_resistance, momentum_strength, nearest_support_price, nearest_resistance_price, diagonal_pressure, diagonal_breakout_type, descending_resistance_slope, ascending_support_slope, roi_1h_after_exit, roi_4h_after_exit, roi_24h_after_exit, price_1h_after_exit, price_4h_after_exit, price_24h_after_exit, was_premature_exit, missed_upside_pct, exit_quality_score, market_cap_at_exit, liquidity_at_exit, volume_24h_at_exit, primary_pattern, created_at) VALUES (%(exit_signal_id)s, %(token_address)s, %(token_name)s, %(token_symbol)s, %(exit_timestamp)s, %(exit_type)s, %(roi_at_exit)s, %(max_roi_before_exit)s, %(drawdown_from_peak)s, %(chart_pattern)s, %(candlestick_pattern)s, %(candlestick_signal)s, %(candlestick_confidence)s, %(chart_formation)s, %(formation_signal)s, %(formation_confidence)s, %(rsi)s, %(rsi_signal)s, %(trend_direction)s, %(trend_strength)s, %(momentum_score)s, %(support_level)s, %(resistance_level)s, %(exit_position)s, %(reversal_signals_count)s, %(reversal_risk)s, %(multi_timeframe_reversal)s, %(volume_trend)s, %(volume_spike)s, %(ai_exit_reasoning)s, %(ai_exit_confidence)s, %(percent_exited)s, %(price_7days_later)s, %(roi_7days_later)s, %(was_correct_exit)s, %(was_premature)s, %(pattern_predicted_correctly)s, %(market_state)s, %(dump_severity)s, %(expected_dump_pct)s, %(dump_prediction_confidence)s, %(recovery_potential)s, %(recovery_classification)s, %(historical_cohort_size)s, %(historical_recovery_rate)s, %(historical_avg_drawdown)s, %(historical_missed_upside)s, %(historical_match_confidence)s, %(decision_primary_factors)s, %(exit_score_trend)s, %(exit_score_structure)s, %(exit_score_momentum)s, %(exit_score_volatility)s, %(exit_score_ml_risk)s, %(exit_score_final)s, %(is_at_support_in_uptrend)s, %(hold_boost_applied)s, %(hold_boost_amount)s, %(action_recommendation)s, %(action_confidence)s, %(trend_structure)s, %(price_at_support)s, %(price_at_resistance)s, %(momentum_strength)s, %(nearest_support_price)s, %(nearest_resistance_price)s, %(diagonal_pressure)s, %(diagonal_breakout_type)s, %(descending_resistance_slope)s, %(ascending_support_slope)s, %(roi_1h_after_exit)s, %(roi_4h_after_exit)s, %(roi_24h_after_exit)s, %(price_1h_after_exit)s, %(price_4h_after_exit)s, %(price_24h_after_exit)s, %(was_premature_exit)s, %(missed_upside_pct)s, %(exit_quality_score)s, %(market_cap_at_exit)s, %(liquidity_at_exit)s, %(volume_24h_at_exit)s, %(primary_pattern)s, %(created_at)s) RETURNING exit_chart_patterns.id]
+2026-01-04 00:58:26.32
+126e197e
+User
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-01-04 00:58:26.32
+126e197e
+User
+2026-01-03 23:58:26,329 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: MAKE PUMP GREAT AGAIN, Error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:58:26.32
+126e197e
+User
+^
+2026-01-04 00:58:26.32
+126e197e
+User
+[parameters: {'exit_signal_id': 1943, 'token_address': 'Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump', 'token_name': None, 'token_symbol': 'MPGA', 'exit_timestamp': datetime.datetime(2026, 1, 3, 23, 58, 26, 207402), 'exit_type': 'TP_partial', 'roi_at_exit': 51.306502882387804, 'max_roi_before_exit': 153.50307570902936, 'drawdown_from_peak': 102.19657282664156, 'chart_pattern': None, 'candlestick_pattern': 'none', 'candlestick_signal': 'neutral', 'candlestick_confidence': 0.5, 'chart_formation': 'none', 'formation_signal': 'neutral', 'formation_confidence': 0.5, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'mid_range', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.5, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': None, 'exit_score_structure': None, 'exit_score_momentum': None, 'exit_score_volatility': None, 'exit_score_ml_risk': None, 'exit_score_final': None, 'is_at_support_in_uptrend': None, 'hold_boost_applied': False, 'hold_boost_amount': None, 'action_recommendation': None, 'action_confidence': None, 'trend_structure': None, 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': None, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': None, 'ascending_support_slope': np.float64(1.0675e-06), 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 477428, 'liquidity_at_exit': 69448, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2026, 1, 3, 23, 58, 26, 209441)}]
+2026-01-04 00:58:26.32
+126e197e
+User
+2026-01-03 23:58:26,329 - unified_sender - ERROR - ❌ [DATABASE] Exception type: ProgrammingError
+2026-01-04 00:58:26.33
+126e197e
+User
+2026-01-04 00:58:18.98
+126e197e
+User
+[SQL: INSERT INTO exit_chart_patterns (exit_signal_id, token_address, token_name, token_symbol, exit_timestamp, exit_type, roi_at_exit, max_roi_before_exit, drawdown_from_peak, chart_pattern, candlestick_pattern, candlestick_signal, candlestick_confidence, chart_formation, formation_signal, formation_confidence, rsi, rsi_signal, trend_direction, trend_strength, momentum_score, support_level, resistance_level, exit_position, reversal_signals_count, reversal_risk, multi_timeframe_reversal, volume_trend, volume_spike, ai_exit_reasoning, ai_exit_confidence, percent_exited, price_7days_later, roi_7days_later, was_correct_exit, was_premature, pattern_predicted_correctly, market_state, dump_severity, expected_dump_pct, dump_prediction_confidence, recovery_potential, recovery_classification, historical_cohort_size, historical_recovery_rate, historical_avg_drawdown, historical_missed_upside, historical_match_confidence, decision_primary_factors, exit_score_trend, exit_score_structure, exit_score_momentum, exit_score_volatility, exit_score_ml_risk, exit_score_final, is_at_support_in_uptrend, hold_boost_applied, hold_boost_amount, action_recommendation, action_confidence, trend_structure, price_at_support, price_at_resistance, momentum_strength, nearest_support_price, nearest_resistance_price, diagonal_pressure, diagonal_breakout_type, descending_resistance_slope, ascending_support_slope, roi_1h_after_exit, roi_4h_after_exit, roi_24h_after_exit, price_1h_after_exit, price_4h_after_exit, price_24h_after_exit, was_premature_exit, missed_upside_pct, exit_quality_score, market_cap_at_exit, liquidity_at_exit, volume_24h_at_exit, primary_pattern, created_at) VALUES (%(exit_signal_id)s, %(token_address)s, %(token_name)s, %(token_symbol)s, %(exit_timestamp)s, %(exit_type)s, %(roi_at_exit)s, %(max_roi_before_exit)s, %(drawdown_from_peak)s, %(chart_pattern)s, %(candlestick_pattern)s, %(candlestick_signal)s, %(candlestick_confidence)s, %(chart_formation)s, %(formation_signal)s, %(formation_confidence)s, %(rsi)s, %(rsi_signal)s, %(trend_direction)s, %(trend_strength)s, %(momentum_score)s, %(support_level)s, %(resistance_level)s, %(exit_position)s, %(reversal_signals_count)s, %(reversal_risk)s, %(multi_timeframe_reversal)s, %(volume_trend)s, %(volume_spike)s, %(ai_exit_reasoning)s, %(ai_exit_confidence)s, %(percent_exited)s, %(price_7days_later)s, %(roi_7days_later)s, %(was_correct_exit)s, %(was_premature)s, %(pattern_predicted_correctly)s, %(market_state)s, %(dump_severity)s, %(expected_dump_pct)s, %(dump_prediction_confidence)s, %(recovery_potential)s, %(recovery_classification)s, %(historical_cohort_size)s, %(historical_recovery_rate)s, %(historical_avg_drawdown)s, %(historical_missed_upside)s, %(historical_match_confidence)s, %(decision_primary_factors)s, %(exit_score_trend)s, %(exit_score_structure)s, %(exit_score_momentum)s, %(exit_score_volatility)s, %(exit_score_ml_risk)s, %(exit_score_final)s, %(is_at_support_in_uptrend)s, %(hold_boost_applied)s, %(hold_boost_amount)s, %(action_recommendation)s, %(action_confidence)s, %(trend_structure)s, %(price_at_support)s, %(price_at_resistance)s, %(momentum_strength)s, %(nearest_support_price)s, %(nearest_resistance_price)s, %(diagonal_pressure)s, %(diagonal_breakout_type)s, %(descending_resistance_slope)s, %(ascending_support_slope)s, %(roi_1h_after_exit)s, %(roi_4h_after_exit)s, %(roi_24h_after_exit)s, %(price_1h_after_exit)s, %(price_4h_after_exit)s, %(price_24h_after_exit)s, %(was_premature_exit)s, %(missed_upside_pct)s, %(exit_quality_score)s, %(market_cap_at_exit)s, %(liquidity_at_exit)s, %(volume_24h_at_exit)s, %(primary_pattern)s, %(created_at)s) RETURNING exit_chart_patterns.id]
+2026-01-04 00:58:18.98
+126e197e
+User
+return self._proxied.commit()
+2026-01-04 00:58:18.98
+126e197e
+User
+self.dialect.do_execute(
+2026-01-04 00:58:18.98
+126e197e
+User
+^
+2026-01-04 00:58:18.98
+126e197e
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+2026-01-04 00:58:18.98
+126e197e
+User
+[parameters: {'exit_signal_id': 1940, 'token_address': 'Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump', 'token_name': None, 'token_symbol': 'MPGA', 'exit_timestamp': datetime.datetime(2026, 1, 3, 23, 58, 18, 820670), 'exit_type': 'TP_partial', 'roi_at_exit': 51.306502882387804, 'max_roi_before_exit': 153.50307570902936, 'drawdown_from_peak': 102.19657282664156, 'chart_pattern': None, 'candlestick_pattern': 'none', 'candlestick_signal': 'neutral', 'candlestick_confidence': 0.5, 'chart_formation': 'none', 'formation_signal': 'neutral', 'formation_confidence': 0.5, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'mid_range', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.5, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': None, 'exit_score_structure': None, 'exit_score_momentum': None, 'exit_score_volatility': None, 'exit_score_ml_risk': None, 'exit_score_final': None, 'is_at_support_in_uptrend': None, 'hold_boost_applied': False, 'hold_boost_amount': None, 'action_recommendation': None, 'action_confidence': None, 'trend_structure': None, 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': None, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': None, 'ascending_support_slope': np.float64(1.0675e-06), 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 477428, 'liquidity_at_exit': 69448, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2026, 1, 3, 23, 58, 18, 822768)}]
+2026-01-04 00:58:18.98
+126e197e
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+2026-01-04 00:58:23.63
+126e197e
+User
+2026-01-03 23:58:23,637 - unified_sender - WARNING - ⚠️ [DATABASE] Session rolled back after exit signal recording error
+2026-01-04 00:58:23.63
+126e197e
+User
+2026-01-03 23:58:23,638 - unified_sender - ERROR - ❌ Database error in exit_signal_write_MAKE PUMP GREAT AGAIN (attempt 3/5): (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:58:23.63
+126e197e
+User
+[parameters: {'exit_signal_id': 1942, 'token_address': 'Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump', 'token_name': None, 'token_symbol': 'MPGA', 'exit_timestamp': datetime.datetime(2026, 1, 3, 23, 58, 22, 943332), 'exit_type': 'TP_partial', 'roi_at_exit': 51.306502882387804, 'max_roi_before_exit': 153.50307570902936, 'drawdown_from_peak': 102.19657282664156, 'chart_pattern': None, 'candlestick_pattern': 'none', 'candlestick_signal': 'neutral', 'candlestick_confidence': 0.5, 'chart_formation': 'none', 'formation_signal': 'neutral', 'formation_confidence': 0.5, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'mid_range', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.5, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': None, 'exit_score_structure': None, 'exit_score_momentum': None, 'exit_score_volatility': None, 'exit_score_ml_risk': None, 'exit_score_final': None, 'is_at_support_in_uptrend': None, 'hold_boost_applied': False, 'hold_boost_amount': None, 'action_recommendation': None, 'action_confidence': None, 'trend_structure': None, 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': None, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': None, 'ascending_support_slope': np.float64(1.0675e-06), 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 477428, 'liquidity_at_exit': 69448, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2026, 1, 3, 23, 58, 22, 945536)}]
+2026-01-04 00:58:23.63
+126e197e
+User
+2026-01-03 23:58:23,638 - unified_sender - ERROR - ❌ UNDERLYING ERROR (.orig): schema "np" does not exist
+2026-01-04 00:58:23.63
+126e197e
+User
+^
+2026-01-04 00:58:23.63
+126e197e
+User
+LINE 1: ...ULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, np.float64...
+2026-01-04 00:58:23.63
+126e197e
+User
+[SQL: INSERT INTO exit_chart_patterns (exit_signal_id, token_address, token_name, token_symbol, exit_timestamp, exit_type, roi_at_exit, max_roi_before_exit, drawdown_from_peak, chart_pattern, candlestick_pattern, candlestick_signal, candlestick_confidence, chart_formation, formation_signal, formation_confidence, rsi, rsi_signal, trend_direction, trend_strength, momentum_score, support_level, resistance_level, exit_position, reversal_signals_count, reversal_risk, multi_timeframe_reversal, volume_trend, volume_spike, ai_exit_reasoning, ai_exit_confidence, percent_exited, price_7days_later, roi_7days_later, was_correct_exit, was_premature, pattern_predicted_correctly, market_state, dump_severity, expected_dump_pct, dump_prediction_confidence, recovery_potential, recovery_classification, historical_cohort_size, historical_recovery_rate, historical_avg_drawdown, historical_missed_upside, historical_match_confidence, decision_primary_factors, exit_score_trend, exit_score_structure, exit_score_momentum, exit_score_volatility, exit_score_ml_risk, exit_score_final, is_at_support_in_uptrend, hold_boost_applied, hold_boost_amount, action_recommendation, action_confidence, trend_structure, price_at_support, price_at_resistance, momentum_strength, nearest_support_price, nearest_resistance_price, diagonal_pressure, diagonal_breakout_type, descending_resistance_slope, ascending_support_slope, roi_1h_after_exit, roi_4h_after_exit, roi_24h_after_exit, price_1h_after_exit, price_4h_after_exit, price_24h_after_exit, was_premature_exit, missed_upside_pct, exit_quality_score, market_cap_at_exit, liquidity_at_exit, volume_24h_at_exit, primary_pattern, created_at) VALUES (%(exit_signal_id)s, %(token_address)s, %(token_name)s, %(token_symbol)s, %(exit_timestamp)s, %(exit_type)s, %(roi_at_exit)s, %(max_roi_before_exit)s, %(drawdown_from_peak)s, %(chart_pattern)s, %(candlestick_pattern)s, %(candlestick_signal)s, %(candlestick_confidence)s, %(chart_formation)s, %(formation_signal)s, %(formation_confidence)s, %(rsi)s, %(rsi_signal)s, %(trend_direction)s, %(trend_strength)s, %(momentum_score)s, %(support_level)s, %(resistance_level)s, %(exit_position)s, %(reversal_signals_count)s, %(reversal_risk)s, %(multi_timeframe_reversal)s, %(volume_trend)s, %(volume_spike)s, %(ai_exit_reasoning)s, %(ai_exit_confidence)s, %(percent_exited)s, %(price_7days_later)s, %(roi_7days_later)s, %(was_correct_exit)s, %(was_premature)s, %(pattern_predicted_correctly)s, %(market_state)s, %(dump_severity)s, %(expected_dump_pct)s, %(dump_prediction_confidence)s, %(recovery_potential)s, %(recovery_classification)s, %(historical_cohort_size)s, %(historical_recovery_rate)s, %(historical_avg_drawdown)s, %(historical_missed_upside)s, %(historical_match_confidence)s, %(decision_primary_factors)s, %(exit_score_trend)s, %(exit_score_structure)s, %(exit_score_momentum)s, %(exit_score_volatility)s, %(exit_score_ml_risk)s, %(exit_score_final)s, %(is_at_support_in_uptrend)s, %(hold_boost_applied)s, %(hold_boost_amount)s, %(action_recommendation)s, %(action_confidence)s, %(trend_structure)s, %(price_at_support)s, %(price_at_resistance)s, %(momentum_strength)s, %(nearest_support_price)s, %(nearest_resistance_price)s, %(diagonal_pressure)s, %(diagonal_breakout_type)s, %(descending_resistance_slope)s, %(ascending_support_slope)s, %(roi_1h_after_exit)s, %(roi_4h_after_exit)s, %(roi_24h_after_exit)s, %(price_1h_after_exit)s, %(price_4h_after_exit)s, %(price_24h_after_exit)s, %(was_premature_exit)s, %(missed_upside_pct)s, %(exit_quality_score)s, %(market_cap_at_exit)s, %(liquidity_at_exit)s, %(volume_24h_at_exit)s, %(primary_pattern)s, %(created_at)s) RETURNING exit_chart_patterns.id]
+2026-01-04 00:58:23.63
+126e197e
+User
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-01-04 00:58:23.63
+126e197e
+User
+LINE 1: ...ULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, np.float64...
+2026-01-04 00:58:23.63
+126e197e
+User
+^
+2026-01-04 00:58:23.63
+126e197e
+User
+2026-01-03 23:58:23,638 - unified_sender - ERROR - ❌ UNDERLYING ERROR TYPE: InvalidSchemaName
+2026-01-04 00:58:23.64
+126e197e
+User
+2026-01-03 23:58:23,640 - unified_sender - INFO - ⏳ Waiting 2.0s before retry...
+2026-01-04 00:58:23.64
+126e197e
+User
+2026-01-03 23:58:23,639 - unified_sender - INFO - ✅ [DATABASE RECOVERY] Engine disposed after connection failure
+2026-01-04 00:58:25.64
+126e197e
+User
+2026-01-03 23:58:25,640 - unified_sender - INFO - ✅ [DATABASE REFRESH] Session rolled back for retry
+2026-01-04 00:58:25.64
+126e197e
+User
+2026-01-03 23:58:25,640 - unified_sender - INFO - 🔄 [DATABASE RETRY] Attempt 4/5 for exit_signal_write_MAKE PUMP GREAT AGAIN
+2026-01-04 00:58:25.64
+126e197e
+User
+2026-01-03 23:58:25,641 - unified_sender - INFO - 💾 [DATABASE CONNECTION] Writing exit to: ep-orange-mode-af02jux2.c-2.us-west-2.aws.neon.tech/neondb?sslmode=require
+2026-01-04 00:58:25.64
+126e197e
+User
+2026-01-03 23:58:25,641 - unified_sender - WARNING - ⚠️ [PERCENT_TO_EXIT] No exit_score_result provided - using 100%
+2026-01-04 00:58:26.14
+126e197e
+User
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-03 23:58:18,821 - unified_sender - ERROR - 🔥 [TRACE-5] PATTERN SAVE COMPLETED for exit ID 1940
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-03 23:58:18,821 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-6] Pattern added to transaction, returning True
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-03 23:58:18,821 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-4] ExitChartPatterns object created, about to add to session
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-03 23:58:18,821 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-7] RETURNING TRUE from save_exit_pattern_to_database
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-03 23:58:18,821 - unified_sender - ERROR - 🔥 [TRACE-6] ABOUT TO COMMIT for MAKE PUMP GREAT AGAIN
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-03 23:58:18,821 - ai_exit_decision_engine - INFO - ✅ Saved exit pattern to database: neutral (exit_type=TP_partial, ROI=51.3%)
+2026-01-04 00:58:18.97
+126e197e
+User
+^
+2026-01-04 00:58:18.97
+126e197e
+User
+[parameters: {'exit_signal_id': 1940, 'token_address': 'Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump', 'token_name': None, 'token_symbol': 'MPGA', 'exit_timestamp': datetime.datetime(2026, 1, 3, 23, 58, 18, 820670), 'exit_type': 'TP_partial', 'roi_at_exit': 51.306502882387804, 'max_roi_before_exit': 153.50307570902936, 'drawdown_from_peak': 102.19657282664156, 'chart_pattern': None, 'candlestick_pattern': 'none', 'candlestick_signal': 'neutral', 'candlestick_confidence': 0.5, 'chart_formation': 'none', 'formation_signal': 'neutral', 'formation_confidence': 0.5, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'mid_range', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.5, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': None, 'exit_score_structure': None, 'exit_score_momentum': None, 'exit_score_volatility': None, 'exit_score_ml_risk': None, 'exit_score_final': None, 'is_at_support_in_uptrend': None, 'hold_boost_applied': False, 'hold_boost_amount': None, 'action_recommendation': None, 'action_confidence': None, 'trend_structure': None, 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': None, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': None, 'ascending_support_slope': np.float64(1.0675e-06), 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 477428, 'liquidity_at_exit': 69448, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2026, 1, 3, 23, 58, 18, 822768)}]
+2026-01-04 00:58:18.97
+126e197e
+User
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-01-04 00:58:18.97
+126e197e
+User
+LINE 1: ...ULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, np.float64...
+2026-01-04 00:58:18.97
+126e197e
+User
+2026-01-03 23:58:18,975 - unified_sender - ERROR - ❌ [DATABASE] Exception type: ProgrammingError
+2026-01-04 00:58:18.97
+126e197e
+User
+2026-01-03 23:58:18,975 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: MAKE PUMP GREAT AGAIN, Error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:58:18.97
+126e197e
+User
+[SQL: INSERT INTO exit_chart_patterns (exit_signal_id, token_address, token_name, token_symbol, exit_timestamp, exit_type, roi_at_exit, max_roi_before_exit, drawdown_from_peak, chart_pattern, candlestick_pattern, candlestick_signal, candlestick_confidence, chart_formation, formation_signal, formation_confidence, rsi, rsi_signal, trend_direction, trend_strength, momentum_score, support_level, resistance_level, exit_position, reversal_signals_count, reversal_risk, multi_timeframe_reversal, volume_trend, volume_spike, ai_exit_reasoning, ai_exit_confidence, percent_exited, price_7days_later, roi_7days_later, was_correct_exit, was_premature, pattern_predicted_correctly, market_state, dump_severity, expected_dump_pct, dump_prediction_confidence, recovery_potential, recovery_classification, historical_cohort_size, historical_recovery_rate, historical_avg_drawdown, historical_missed_upside, historical_match_confidence, decision_primary_factors, exit_score_trend, exit_score_structure, exit_score_momentum, exit_score_volatility, exit_score_ml_risk, exit_score_final, is_at_support_in_uptrend, hold_boost_applied, hold_boost_amount, action_recommendation, action_confidence, trend_structure, price_at_support, price_at_resistance, momentum_strength, nearest_support_price, nearest_resistance_price, diagonal_pressure, diagonal_breakout_type, descending_resistance_slope, ascending_support_slope, roi_1h_after_exit, roi_4h_after_exit, roi_24h_after_exit, price_1h_after_exit, price_4h_after_exit, price_24h_after_exit, was_premature_exit, missed_upside_pct, exit_quality_score, market_cap_at_exit, liquidity_at_exit, volume_24h_at_exit, primary_pattern, created_at) VALUES (%(exit_signal_id)s, %(token_address)s, %(token_name)s, %(token_symbol)s, %(exit_timestamp)s, %(exit_type)s, %(roi_at_exit)s, %(max_roi_before_exit)s, %(drawdown_from_peak)s, %(chart_pattern)s, %(candlestick_pattern)s, %(candlestick_signal)s, %(candlestick_confidence)s, %(chart_formation)s, %(formation_signal)s, %(formation_confidence)s, %(rsi)s, %(rsi_signal)s, %(trend_direction)s, %(trend_strength)s, %(momentum_score)s, %(support_level)s, %(resistance_level)s, %(exit_position)s, %(reversal_signals_count)s, %(reversal_risk)s, %(multi_timeframe_reversal)s, %(volume_trend)s, %(volume_spike)s, %(ai_exit_reasoning)s, %(ai_exit_confidence)s, %(percent_exited)s, %(price_7days_later)s, %(roi_7days_later)s, %(was_correct_exit)s, %(was_premature)s, %(pattern_predicted_correctly)s, %(market_state)s, %(dump_severity)s, %(expected_dump_pct)s, %(dump_prediction_confidence)s, %(recovery_potential)s, %(recovery_classification)s, %(historical_cohort_size)s, %(historical_recovery_rate)s, %(historical_avg_drawdown)s, %(historical_missed_upside)s, %(historical_match_confidence)s, %(decision_primary_factors)s, %(exit_score_trend)s, %(exit_score_structure)s, %(exit_score_momentum)s, %(exit_score_volatility)s, %(exit_score_ml_risk)s, %(exit_score_final)s, %(is_at_support_in_uptrend)s, %(hold_boost_applied)s, %(hold_boost_amount)s, %(action_recommendation)s, %(action_confidence)s, %(trend_structure)s, %(price_at_support)s, %(price_at_resistance)s, %(momentum_strength)s, %(nearest_support_price)s, %(nearest_resistance_price)s, %(diagonal_pressure)s, %(diagonal_breakout_type)s, %(descending_resistance_slope)s, %(ascending_support_slope)s, %(roi_1h_after_exit)s, %(roi_4h_after_exit)s, %(roi_24h_after_exit)s, %(price_1h_after_exit)s, %(price_4h_after_exit)s, %(price_24h_after_exit)s, %(was_premature_exit)s, %(missed_upside_pct)s, %(exit_quality_score)s, %(market_cap_at_exit)s, %(liquidity_at_exit)s, %(volume_24h_at_exit)s, %(primary_pattern)s, %(created_at)s) RETURNING exit_chart_patterns.id]
+2026-01-04 00:58:18.98
+126e197e
+User
+The above exception was the direct cause of the following exception:
+2026-01-04 00:58:18.98
+126e197e
+User
+Traceback (most recent call last):
+2026-01-04 00:58:18.98
+126e197e
+User
+(Background on this error at: https://sqlalche.me/e/20/f405)
+2026-01-04 00:58:18.98
+126e197e
+User
+2026-01-03 23:58:18,975 - unified_sender - ERROR - ❌ [DATABASE] Full error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:58:18.98
+126e197e
+User
+LINE 1: ...ULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, np.float64...
+2026-01-04 00:58:18.98
+126e197e
+User
+[SQL: INSERT INTO exit_chart_patterns (exit_signal_id, token_address, token_name, token_symbol, exit_timestamp, exit_type, roi_at_exit, max_roi_before_exit, drawdown_from_peak, chart_pattern, candlestick_pattern, candlestick_signal, candlestick_confidence, chart_formation, formation_signal, formation_confidence, rsi, rsi_signal, trend_direction, trend_strength, momentum_score, support_level, resistance_level, exit_position, reversal_signals_count, reversal_risk, multi_timeframe_reversal, volume_trend, volume_spike, ai_exit_reasoning, ai_exit_confidence, percent_exited, price_7days_later, roi_7days_later, was_correct_exit, was_premature, pattern_predicted_correctly, market_state, dump_severity, expected_dump_pct, dump_prediction_confidence, recovery_potential, recovery_classification, historical_cohort_size, historical_recovery_rate, historical_avg_drawdown, historical_missed_upside, historical_match_confidence, decision_primary_factors, exit_score_trend, exit_score_structure, exit_score_momentum, exit_score_volatility, exit_score_ml_risk, exit_score_final, is_at_support_in_uptrend, hold_boost_applied, hold_boost_amount, action_recommendation, action_confidence, trend_structure, price_at_support, price_at_resistance, momentum_strength, nearest_support_price, nearest_resistance_price, diagonal_pressure, diagonal_breakout_type, descending_resistance_slope, ascending_support_slope, roi_1h_after_exit, roi_4h_after_exit, roi_24h_after_exit, price_1h_after_exit, price_4h_after_exit, price_24h_after_exit, was_premature_exit, missed_upside_pct, exit_quality_score, market_cap_at_exit, liquidity_at_exit, volume_24h_at_exit, primary_pattern, created_at) VALUES (%(exit_signal_id)s, %(token_address)s, %(token_name)s, %(token_symbol)s, %(exit_timestamp)s, %(exit_type)s, %(roi_at_exit)s, %(max_roi_before_exit)s, %(drawdown_from_peak)s, %(chart_pattern)s, %(candlestick_pattern)s, %(candlestick_signal)s, %(candlestick_confidence)s, %(chart_formation)s, %(formation_signal)s, %(formation_confidence)s, %(rsi)s, %(rsi_signal)s, %(trend_direction)s, %(trend_strength)s, %(momentum_score)s, %(support_level)s, %(resistance_level)s, %(exit_position)s, %(reversal_signals_count)s, %(reversal_risk)s, %(multi_timeframe_reversal)s, %(volume_trend)s, %(volume_spike)s, %(ai_exit_reasoning)s, %(ai_exit_confidence)s, %(percent_exited)s, %(price_7days_later)s, %(roi_7days_later)s, %(was_correct_exit)s, %(was_premature)s, %(pattern_predicted_correctly)s, %(market_state)s, %(dump_severity)s, %(expected_dump_pct)s, %(dump_prediction_confidence)s, %(recovery_potential)s, %(recovery_classification)s, %(historical_cohort_size)s, %(historical_recovery_rate)s, %(historical_avg_drawdown)s, %(historical_missed_upside)s, %(historical_match_confidence)s, %(decision_primary_factors)s, %(exit_score_trend)s, %(exit_score_structure)s, %(exit_score_momentum)s, %(exit_score_volatility)s, %(exit_score_ml_risk)s, %(exit_score_final)s, %(is_at_support_in_uptrend)s, %(hold_boost_applied)s, %(hold_boost_amount)s, %(action_recommendation)s, %(action_confidence)s, %(trend_structure)s, %(price_at_support)s, %(price_at_resistance)s, %(momentum_strength)s, %(nearest_support_price)s, %(nearest_resistance_price)s, %(diagonal_pressure)s, %(diagonal_breakout_type)s, %(descending_resistance_slope)s, %(ascending_support_slope)s, %(roi_1h_after_exit)s, %(roi_4h_after_exit)s, %(roi_24h_after_exit)s, %(price_1h_after_exit)s, %(price_4h_after_exit)s, %(price_24h_after_exit)s, %(was_premature_exit)s, %(missed_upside_pct)s, %(exit_quality_score)s, %(market_cap_at_exit)s, %(liquidity_at_exit)s, %(volume_24h_at_exit)s, %(primary_pattern)s, %(created_at)s) RETURNING exit_chart_patterns.id]
+2026-01-04 00:58:18.98
+126e197e
+User
+return self._proxied.commit()
+2026-01-04 00:58:18.98
+126e197e
+User
+self.dialect.do_execute(
+2026-01-04 00:58:18.98
+126e197e
+User
+^
+2026-01-04 00:58:18.98
+126e197e
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/default.py", line 951, in do_execute
+2026-01-04 00:58:18.98
+126e197e
+User
+[parameters: {'exit_signal_id': 1940, 'token_address': 'Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump', 'token_name': None, 'token_symbol': 'MPGA', 'exit_timestamp': datetime.datetime(2026, 1, 3, 23, 58, 18, 820670), 'exit_type': 'TP_partial', 'roi_at_exit': 51.306502882387804, 'max_roi_before_exit': 153.50307570902936, 'drawdown_from_peak': 102.19657282664156, 'chart_pattern': None, 'candlestick_pattern': 'none', 'candlestick_signal': 'neutral', 'candlestick_confidence': 0.5, 'chart_formation': 'none', 'formation_signal': 'neutral', 'formation_confidence': 0.5, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'mid_range', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.5, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': None, 'exit_score_structure': None, 'exit_score_momentum': None, 'exit_score_volatility': None, 'exit_score_ml_risk': None, 'exit_score_final': None, 'is_at_support_in_uptrend': None, 'hold_boost_applied': False, 'hold_boost_amount': None, 'action_recommendation': None, 'action_confidence': None, 'trend_structure': None, 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': None, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': None, 'ascending_support_slope': np.float64(1.0675e-06), 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 477428, 'liquidity_at_exit': 69448, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2026, 1, 3, 23, 58, 18, 822768)}]
+2026-01-04 00:58:18.98
+126e197e
+User
+File "/home/runner/workspace/.pythonlibs/lib/python3.11/site-packages/sqlalchemy/engine/base.py", line 1967, in _exec_single_context
+2026-01-04 00:58:23.63
+126e197e
+User
+2026-01-03 23:58:23,637 - unified_sender - WARNING - ⚠️ [DATABASE] Session rolled back after exit signal recording error
+2026-01-04 00:58:23.63
+126e197e
+User
+2026-01-03 23:58:23,638 - unified_sender - ERROR - ❌ Database error in exit_signal_write_MAKE PUMP GREAT AGAIN (attempt 3/5): (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:58:23.63
+126e197e
+User
+[parameters: {'exit_signal_id': 1942, 'token_address': 'Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump', 'token_name': None, 'token_symbol': 'MPGA', 'exit_timestamp': datetime.datetime(2026, 1, 3, 23, 58, 22, 943332), 'exit_type': 'TP_partial', 'roi_at_exit': 51.306502882387804, 'max_roi_before_exit': 153.50307570902936, 'drawdown_from_peak': 102.19657282664156, 'chart_pattern': None, 'candlestick_pattern': 'none', 'candlestick_signal': 'neutral', 'candlestick_confidence': 0.5, 'chart_formation': 'none', 'formation_signal': 'neutral', 'formation_confidence': 0.5, 'rsi': 50.0, 'rsi_signal': 'neutral', 'trend_direction': 'neutral', 'trend_strength': 0.5, 'momentum_score': 0.5, 'support_level': 0.0, 'resistance_level': 0.0, 'exit_position': 'mid_range', 'reversal_signals_count': 0, 'reversal_risk': 'low', 'multi_timeframe_reversal': False, 'volume_trend': 'stable', 'volume_spike': False, 'ai_exit_reasoning': 'Exit pattern analysis at 0.0% ROI', 'ai_exit_confidence': 0.5, 'percent_exited': 0.0, 'price_7days_later': None, 'roi_7days_later': None, 'was_correct_exit': None, 'was_premature': None, 'pattern_predicted_correctly': None, 'market_state': None, 'dump_severity': None, 'expected_dump_pct': None, 'dump_prediction_confidence': None, 'recovery_potential': None, 'recovery_classification': None, 'historical_cohort_size': None, 'historical_recovery_rate': None, 'historical_avg_drawdown': None, 'historical_missed_upside': None, 'historical_match_confidence': None, 'decision_primary_factors': None, 'exit_score_trend': None, 'exit_score_structure': None, 'exit_score_momentum': None, 'exit_score_volatility': None, 'exit_score_ml_risk': None, 'exit_score_final': None, 'is_at_support_in_uptrend': None, 'hold_boost_applied': False, 'hold_boost_amount': None, 'action_recommendation': None, 'action_confidence': None, 'trend_structure': None, 'price_at_support': None, 'price_at_resistance': None, 'momentum_strength': None, 'nearest_support_price': None, 'nearest_resistance_price': None, 'diagonal_pressure': 0, 'diagonal_breakout_type': None, 'descending_resistance_slope': None, 'ascending_support_slope': np.float64(1.0675e-06), 'roi_1h_after_exit': None, 'roi_4h_after_exit': None, 'roi_24h_after_exit': None, 'price_1h_after_exit': None, 'price_4h_after_exit': None, 'price_24h_after_exit': None, 'was_premature_exit': None, 'missed_upside_pct': None, 'exit_quality_score': None, 'market_cap_at_exit': 477428, 'liquidity_at_exit': 69448, 'volume_24h_at_exit': 0.0, 'primary_pattern': None, 'created_at': datetime.datetime(2026, 1, 3, 23, 58, 22, 945536)}]
+2026-01-04 00:58:23.63
+126e197e
+User
+2026-01-03 23:58:23,638 - unified_sender - ERROR - ❌ UNDERLYING ERROR (.orig): schema "np" does not exist
+2026-01-04 00:58:23.63
+126e197e
+User
+^
+2026-01-04 00:58:23.63
+126e197e
+User
+LINE 1: ...ULL, NULL, NULL, NULL, NULL, NULL, 0, NULL, NULL, np.float64...
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,218 - chart_analyzer - INFO - 📈 ASCENDING TRIANGLE detected: flat top, rising lows
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,219 - token_monitoring_manager - INFO - 🧠 Drawdown context available to AI - no hard gates blocking exit decision
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,219 - token_monitoring_manager - INFO - ROI: 51.3% (max: 153.5%), Held: 16min
+2026-01-04 00:58:15.22
+126e197e
+User
+2026-01-03 23:58:15,219 - chart_analyzer - INFO - 🔍 Starting chart analysis for Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump
+2026-01-04 00:58:15.68
+126e197e
+User
+2026-01-03 23:58:15,680 - chart_analyzer - INFO - Retrieved price history for Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump: 4 data points
+2026-01-04 00:58:15.68
+126e197e
+User
+2026-01-03 23:58:15,681 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for Ajfx2Ljm... (59 candles)
+2026-01-04 00:58:15.68
+126e197e
+User
+2026-01-03 23:58:15,681 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for Ajfx2Ljm...
+2026-01-04 00:58:15.68
+126e197e
+User
+2026-01-03 23:58:15,681 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2026-01-04 00:58:15.68
+126e197e
+User
+2026-01-03 23:58:15,681 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2026-01-04 00:58:15.68
+126e197e
+User
+2026-01-03 23:58:15,682 - chart_analyzer - INFO - 📊 S/R Analysis: Primary Support=$0.00047158 (strong), Primary Resistance=$0.00050177 (moderate, historical)
+2026-01-04 00:58:15.68
+126e197e
+User
+2026-01-03 23:58:15,683 - chart_analyzer - INFO - 🔴$0.00070207 (far, strong, +45.2%)
+2026-01-04 00:58:15.68
+126e197e
+User
+2026-01-03 23:58:15,682 - chart_analyzer - INFO - 📈 Resistance Ladder: 5 levels
+2026-01-04 00:58:15.68
+126e197e
+User
+2026-01-03 23:58:15,682 - chart_analyzer - INFO - 🟡$0.00041607 (mid, strong, 13.9%)
+2026-01-04 00:58:15.68
+126e197e
+User
+2026-01-03 23:58:15,682 - chart_analyzer - INFO - 🟡$0.00045309 (mid, strong, 6.3%)
+2026-01-04 00:58:18.74
+126e197e
+User
+2026-01-03 23:58:18,747 - unified_sender - INFO - 💾 [ENTRY DATA] MCap: $315,537, Price: $0.0003168000, Liquidity: $55,702
+2026-01-04 00:58:18.74
+126e197e
+User
+2026-01-03 23:58:18,748 - unified_sender - ERROR - 🔥 [TRACE-1] ABOUT TO FLUSH ExitSignal for MAKE PUMP GREAT AGAIN
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-03 23:58:18,820 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-3.5] About to create ExitChartPatterns object (pattern_signal=neutral)
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-03 23:58:18,820 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-2] Checking ExitChartPatterns availability...
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-03 23:58:18,820 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-1] ENTERED save_exit_pattern_to_database for signal 1940
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-03 23:58:18,820 - unified_sender - ERROR - 🔥 [TRACE-3] ABOUT TO SAVE PATTERN for MAKE PUMP GREAT AGAIN (has pattern_analysis)
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-03 23:58:18,820 - unified_sender - ERROR - 🔥 [TRACE-2] FLUSH COMPLETED - Record ID: 1940, Outcome: WIN
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-03 23:58:18,820 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-3] ExitChartPatterns is available, proceeding...
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-03 23:58:18,820 - unified_sender - ERROR - 🔥 [TRACE-4] CALLING save_exit_pattern_to_database...
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-03 23:58:18,821 - ai_exit_decision_engine - ERROR - 🔥 [PATTERN-TRACE-5] Added to session (no flush - caller will commit)
+2026-01-04 00:58:18.82
+126e197e
+User
+2026-01-04 00:58:14.74
+126e197e
+User
+2026-01-03 23:58:14,739 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info', 'boosts']
+2026-01-04 00:58:14.74
+126e197e
+User
+2026-01-03 23:58:14,739 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for Ajfx2Ljm...
+2026-01-04 00:58:14.74
+126e197e
+User
+2026-01-03 23:58:14,740 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MAKE PUMP GREAT AGAIN: MC=$477,428, Liquidity=$69,449 (Ratio: 6.9x)
+2026-01-04 00:58:14.74
+126e197e
+User
+2026-01-03 23:58:14,740 - chart_analyzer - INFO - 🔍 Starting chart analysis for Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump
+2026-01-04 00:58:14.74
+126e197e
+User
+"type": "twitter"
+2026-01-04 00:58:14.74
+126e197e
+User
+"websites": [
+2026-01-04 00:58:14.74
+126e197e
+User
+{
+2026-01-04 00:58:14.74
+126e197e
+User
+"url": "https://x.com/i/communities/2007562810532778258",
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,212 - chart_analyzer - INFO - Retrieved price history for Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump: 4 data points
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,213 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for Ajfx2Ljm...
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,213 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,213 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=4
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,213 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000125, peak_distance=-12.3%, h1_change=147.0%, velocity_h1=147.00%/hr, entry_signal=AVOID_OVEREXTENDED
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,213 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for Ajfx2Ljm... (59 candles)
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,213 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 59 REAL 1m candles for Ajfx2Ljm... (FREE)
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,214 - chart_analyzer - INFO - 📊 S/R Analysis: Primary Support=$0.00047158 (strong), Primary Resistance=$0.00050177 (moderate, historical)
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,214 - chart_analyzer - INFO - 📉 Support Ladder: 5 levels
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,215 - chart_analyzer - INFO - 🔴$0.00096992 (far, weak, +100.6%)
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,215 - chart_analyzer - INFO - 🔴$0.00080065 (far, strong, +65.6%)
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,214 - chart_analyzer - INFO - 🟢$0.00047158 (near, strong, 2.5%)
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,215 - chart_analyzer - INFO - 🔴$0.00070207 (far, strong, +45.2%)
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,215 - chart_analyzer - INFO - 🔴$0.00039528 (far, strong, 18.2%)
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,217 - chart_analyzer - INFO - 📐 Diagonal: pressure=0.00 desc_res=False asc_sup=True breakout=None
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,216 - chart_analyzer - INFO - 📐 Diagonal Analysis: pressure=0, desc_res=False, asc_sup=True, breakout=None
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-03 23:58:15,218 - chart_analyzer - INFO - S/R: Support=at_support, Resistance=near_resistance
+2026-01-04 00:58:15.21
+126e197e
+User
+2026-01-04 00:57:59.11
+126e197e
+User
+2026-01-03 23:57:59,111 - chart_analyzer - INFO - 📈 ASCENDING TRIANGLE detected: flat top, rising lows
+2026-01-04 00:57:59.11
+126e197e
+User
+2026-01-03 23:57:59,111 - chart_analyzer - INFO - 📐 Pattern: ascending_triangle forming (confidence: 65%)
+2026-01-04 00:57:59.11
+126e197e
+User
+2026-01-03 23:57:59,111 - chart_analyzer - INFO - 🎯 Measured move target: $0.00029414
+2026-01-04 00:57:59.11
+126e197e
+User
+2026-01-03 23:57:59,112 - token_monitoring_manager - INFO - 🧠 Drawdown context available to AI - no hard gates blocking exit decision
+2026-01-04 00:57:59.11
+126e197e
+User
+2026-01-03 23:57:59,112 - token_monitoring_manager - INFO - ROI: 53.1% (max: 153.5%), Held: 16min
+2026-01-04 00:58:14.74
+126e197e
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/fa55c8417b73691222409d89fdbf29530ac89975fd99266313b9cccdb432a50a?width=800&height=800&quality=90",
+2026-01-04 00:58:14.74
+126e197e
+User
+}
+2026-01-04 00:58:14.74
+126e197e
+User
+{
+2026-01-04 00:58:14.74
+126e197e
+User
+}
+2026-01-04 00:58:14.74
+126e197e
+User
+"socials": [
+2026-01-04 00:58:14.74
+126e197e
+User
+],
+2026-01-04 00:58:14.74
+126e197e
+User
+"usd": 69448.61,
+2026-01-04 00:58:14.74
+126e197e
+User
+2026-01-03 23:58:14,740 - token_monitoring_manager - INFO - 💰 MPGA: +51.3% ROI ($0.00048350) | MC: $477,428
+2026-01-04 00:58:14.74
+126e197e
+User
+"header": "https://cdn.dexscreener.com/cms/images/01855ef097273e68849e3f110ac62b9eebf0a269cd14531723717111c360659a?width=1500&height=500&quality=90",
+2026-01-04 00:58:14.74
+126e197e
+User
+2026-01-03 23:58:14,740 - dexscreener_data_verifier - INFO - Labels: []
+2026-01-04 00:58:14.74
+126e197e
+User
+]
+2026-01-04 00:58:14.74
+126e197e
+User
+2026-01-03 23:58:14,740 - dexscreener_data_verifier - INFO - Info: {
+2026-01-04 00:58:14.74
+126e197e
+User
+"base": 71858098,
+2026-01-04 00:58:14.74
+126e197e
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump?timestamp=1767484800000",
+2026-01-04 00:58:14.74
+126e197e
+User
+"label": "Website"
+2026-01-04 00:58:14.74
+126e197e
+User
+"quote": 260.2397
+2026-01-04 00:58:14.74
+126e197e
+User
+}
+2026-01-04 00:58:14.74
+126e197e
+User
+2026-01-03 23:58:14,740 - dexscreener_data_verifier - INFO - Boosts: {'active': 60}
+2026-01-04 00:58:14.74
+126e197e
+User
+"url": "https://pump.fun/coin/Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump",
+2026-01-04 00:58:14.74
+126e197e
+User
+}
+2026-01-04 00:58:14.74
+126e197e
+User
+2026-01-03 23:58:14,740 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2026-01-04 00:58:14.74
+126e197e
+User
+2026-01-04 00:57:58.63
+126e197e
+User
+2026-01-03 23:57:58,630 - dexscreener_data_verifier - INFO - Info: {
+2026-01-04 00:57:58.63
+126e197e
+User
+"type": "twitter"
+2026-01-04 00:57:58.63
+126e197e
+User
+2026-01-03 23:57:58,630 - dexscreener_data_verifier - INFO - Labels: []
+2026-01-04 00:57:58.63
+126e197e
+User
+{
+2026-01-04 00:57:58.63
+126e197e
+User
+}
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,106 - chart_analyzer - INFO - Retrieved price history for Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump: 4 data points
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,106 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=3
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,106 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000214, peak_distance=29.7%, h1_change=144.0%, velocity_h1=144.00%/hr, entry_signal=AVOID_OVEREXTENDED
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,107 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,107 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for Ajfx2Ljm... (59 candles)
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,107 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for Ajfx2Ljm...
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,107 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 59 REAL 1m candles for Ajfx2Ljm... (FREE)
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,108 - chart_analyzer - INFO - 🔴$0.00070207 (far, strong, +43.5%)
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,108 - chart_analyzer - INFO - 🟢$0.00047158 (near, strong, 3.6%)
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,108 - chart_analyzer - INFO - 🟢$0.00050177 (near, strong, +2.5%)
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,108 - chart_analyzer - INFO - 🟡$0.00041607 (mid, strong, 15.0%)
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,108 - chart_analyzer - INFO - 📈 Resistance Ladder: 5 levels
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,108 - chart_analyzer - INFO - 📉 Support Ladder: 5 levels
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,108 - chart_analyzer - INFO - 🟡$0.00045309 (mid, strong, 7.4%)
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,107 - chart_analyzer - INFO - 📊 S/R Analysis: Primary Support=$0.00047158 (strong), Primary Resistance=$0.00050177 (moderate, historical)
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,108 - chart_analyzer - INFO - 🔴$0.00039528 (far, strong, 19.2%)
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,108 - chart_analyzer - INFO - 🔴$0.00080065 (far, strong, +63.6%)
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,109 - chart_analyzer - INFO - 📐 Diagonal: Using 59 1m candles for trendline detection
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,109 - chart_analyzer - INFO - 📊 S/R Analysis: Using 59 1m candles for accurate S/R detection
+2026-01-04 00:57:59.10
+126e197e
+User
+2026-01-03 23:57:59,109 - chart_analyzer - INFO - 🔴$0.00096992 (far, weak, +98.2%)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,997 - chart_analyzer - INFO - 🔴$0.00039528 (far, strong, 19.2%)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,997 - chart_analyzer - INFO - 📈 Resistance Ladder: 5 levels
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,997 - chart_analyzer - INFO - 🟢$0.00047158 (near, strong, 3.6%)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,998 - chart_analyzer - INFO - 📐 Diagonal: Using 59 1m candles for trendline detection
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,998 - chart_analyzer - INFO - 🔴$0.00096992 (far, weak, +98.2%)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,998 - chart_analyzer - INFO - 📊 S/R Analysis: Using 59 1m candles for accurate S/R detection
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,998 - chart_analyzer - INFO - 🔴$0.00070207 (far, strong, +43.5%)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,997 - chart_analyzer - INFO - 🟢$0.00050177 (near, strong, +2.5%)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,998 - chart_analyzer - INFO - 🔴$0.00080065 (far, strong, +63.6%)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,999 - chart_analyzer - INFO - 📐 Diagonal: pressure=0.00 desc_res=False asc_sup=True breakout=None
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,999 - chart_analyzer - INFO - 📐 Diagonal Analysis: pressure=0, desc_res=False, asc_sup=True, breakout=None
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,999 - chart_analyzer - INFO - 📊 RSI calculated from 59 real 1m candles: RSI=54.1
+2026-01-04 00:57:43.00
+126e197e
+User
+2026-01-03 23:57:43,000 - chart_analyzer - INFO - 📐 Pattern: ascending_triangle forming (confidence: 65%)
+2026-01-04 00:57:43.00
+126e197e
+User
+2026-01-03 23:57:43,000 - chart_analyzer - INFO - 📈 ASCENDING TRIANGLE detected: flat top, rising lows
+2026-01-04 00:57:43.00
+126e197e
+User
+2026-01-03 23:57:43,000 - chart_analyzer - INFO - 🎯 Measured move target: $0.00029414
+2026-01-04 00:57:43.00
+126e197e
+User
+2026-01-03 23:57:43,001 - token_monitoring_manager - INFO - AI will evaluate this context in exit scoring
+2026-01-04 00:57:43.00
+126e197e
+User
+2026-01-03 23:57:43,000 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=at_resistance
+2026-01-04 00:57:43.00
+126e197e
+User
+2026-01-03 23:57:43,001 - token_monitoring_manager - INFO - 🧠 Drawdown context available to AI - no hard gates blocking exit decision
+2026-01-04 00:57:58.63
+126e197e
+User
+"usd": 69864.32,
+2026-01-04 00:57:58.63
+126e197e
+User
+{
+2026-01-04 00:57:58.63
+126e197e
+User
+"base": 71415734,
+2026-01-04 00:57:58.63
+126e197e
+User
+"socials": [
+2026-01-04 00:57:58.63
+126e197e
+User
+2026-01-03 23:57:58,630 - token_monitoring_manager - INFO - 💰 MPGA: +53.1% ROI ($0.00048940) | MC: $483,242
+2026-01-04 00:57:58.63
+126e197e
+User
+2026-01-03 23:57:58,630 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2026-01-04 00:57:58.63
+126e197e
+User
+]
+2026-01-04 00:57:58.63
+126e197e
+User
+2026-01-03 23:57:58,630 - dexscreener_data_verifier - INFO - Info: {
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,994 - chart_analyzer - INFO - Retrieved price history for Ajfx2LjmsaQus99sCfr3nWqr17GU6ier3rvHV1CZpump: 4 data points
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,995 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,995 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000214, peak_distance=29.7%, h1_change=144.0%, velocity_h1=144.00%/hr, entry_signal=AVOID_OVEREXTENDED
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,995 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=3
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,996 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 59 REAL 1m candles for Ajfx2Ljm... (FREE)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,996 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for Ajfx2Ljm... (59 candles)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,996 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for Ajfx2Ljm...
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,997 - chart_analyzer - INFO - 📉 Support Ladder: 5 levels
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,997 - chart_analyzer - INFO - 🟡$0.00045309 (mid, strong, 7.4%)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,997 - chart_analyzer - INFO - 📊 S/R Analysis: Primary Support=$0.00047158 (strong), Primary Resistance=$0.00050177 (moderate, historical)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,997 - chart_analyzer - INFO - 🟡$0.00041607 (mid, strong, 15.0%)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,997 - chart_analyzer - INFO - 🔴$0.00039528 (far, strong, 19.2%)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,997 - chart_analyzer - INFO - 📈 Resistance Ladder: 5 levels
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,997 - chart_analyzer - INFO - 🟢$0.00047158 (near, strong, 3.6%)
+2026-01-04 00:57:42.99
+126e197e
+User
+2026-01-03 23:57:42,998 - chart_analyzer - INFO - 📐 Diagonal: Using 59 1m candles for trendline detection
+2026-01-04 00:56:23.02
+126e197e
+User
+"base": 156778103,
+2026-01-04 00:56:23.02
+126e197e
+User
+"usd": 116088.51,
+2026-01-04 00:56:23.02
+126e197e
+User
+2026-01-03 23:56:23,028 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Io Codex_AI_COin LAYer: MC=$370,160, Liquidity=$116,089 (Ratio: 3.2x)
+2026-01-04 00:56:23.02
+126e197e
+User
+2026-01-03 23:56:23,028 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Io Codex_AI_COin LAYer (missing data)
+2026-01-04 00:56:23.02
+126e197e
+User
+2026-01-03 23:56:23,028 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $43,734,892 for Io Codex_AI_COin LAYer (missing data)
+2026-01-04 00:56:23.02
+126e197e
+User
+2026-01-03 23:56:23,027 - dexscreener_data_verifier - INFO - Info: {}
+2026-01-04 00:56:23.02
+126e197e
+User
+2026-01-03 23:56:23,028 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $116,088 → $116,089 for Io Codex_AI_COin LAYer (using accurate on-chain data (was $116,088))
+2026-01-04 00:56:23.02
+126e197e
+User
+2026-01-03 23:56:23,027 - dexscreener_data_verifier - INFO - Boosts: {}
+2026-01-04 00:56:23.02
+126e197e
+User
+2026-01-03 23:56:23,027 - dexscreener_data_verifier - INFO - Labels: []
+2026-01-04 00:56:23.02
+126e197e
+User
+2026-01-03 23:56:23,029 - dexscreener_data_verifier - INFO - ✅ Data corrected for Io Codex_AI_COin LAYer using DexScreener
+2026-01-04 00:56:23.02
+126e197e
+User
+2026-01-03 23:56:23,029 - start_bot - INFO - ✅ Data corrected by DexScreener for Io Codex_AI_COin LAYer
+2026-01-04 00:56:23.02
+126e197e
+User
+2026-01-03 23:56:23,029 - start_bot - INFO - 🔍 Real-time market validation for Io Codex_AI_COin LAYer
+2026-01-04 00:56:23.02
+126e197e
+User
+2026-01-03 23:56:23,029 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Io Codex_AI_COin LAYer (mature, 9.2h): Volume ratio 118.13x, threshold 45.0x, all checks passed
+2026-01-04 00:56:23.02
+126e197e
+User
+2026-01-03 23:56:23,028 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $129,808 for Io Codex_AI_COin LAYer (missing data)
+2026-01-04 00:56:23.02
+126e197e
+User
+2026-01-03 23:56:23,029 - bulletproof_volume_guard - WARNING - ⚠️ [HIGH_5MIN_VOL] Io Codex_AI_COin LAYer (mature, 9.2h): 101.0x 5min spike (threshold: 45.0x) - ALLOWING (Pump.fun protected)
+2026-01-04 00:56:23.02
+126e197e
+User
+2026-01-03 23:56:23,029 - bulletproof_volume_guard - WARNING - ⚠️ [HIGH_VOLUME] Io Codex_AI_COin LAYer (mature, 9.2h): 118.1x vol/MC (threshold: 45.0x) - ALLOWING (Pump.fun protected)
+2026-01-04 00:56:23.06
+126e197e
+User
+2026-01-03 23:56:23,060 - market_validator - INFO - ✅ Market validation PASSED for ANN3RswKwzMDmAqYWXYBhzTNdEPaPX2Umr1qtvy7z1M4
+2026-01-04 00:56:23.06
+126e197e
+User
+2026-01-03 23:56:23,060 - market_validator - INFO - 💰 Market Cap: $371,138.00
+2026-01-04 00:56:23.06
+126e197e
+User
+2026-01-03 23:56:23,060 - market_validator - INFO - 💧 Liquidity: $116,211.88
+2026-01-04 00:56:23.06
+126e197e
+User
+2026-01-03 23:56:23,060 - market_validator - INFO - 🚀 EARLY BREAKOUT DETECTED: 5min volume $151,816 allows reduced liquidity requirement
+2026-01-04 00:56:23.06
+126e197e
+User
+2026-01-03 23:56:23,061 - start_bot - INFO - ✅ VOLUME STAGE PASSED: Io Codex_AI_COin LAYer - Vol/MC: 118.1x, Liq/MC: 31.4%
+2026-01-04 00:56:23.06
+126e197e
+User
+2026-01-03 23:56:23,061 - start_bot - INFO - ✅ Market validation PASSED: $371,138
+2026-01-04 00:56:23.06
+126e197e
+User
+2026-01-03 23:56:23,061 - chart_analyzer - INFO - 🔍 Starting chart analysis for ANN3RswKwzMDmAqYWXYBhzTNdEPaPX2Umr1qtvy7z1M4
+2026-01-04 00:56:23.06
+126e197e
+User
+2026-01-03 23:56:23,061 - start_bot - INFO - 📈 Analyzing chart trends for Io Codex_AI_COin LAYer
+2026-01-04 00:56:23.49
+126e197e
+User
+2026-01-03 23:56:23,493 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=3
