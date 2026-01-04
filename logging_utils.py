@@ -90,8 +90,45 @@ def format_decision_log(
     return '\n'.join(lines)
 
 
+def log_security_summary(
+    token_ticker: str,
+    result: CheckResult,
+    system: str,
+    reason: str,
+    details: Optional[Dict[str, Any]] = None
+) -> None:
+    """Log security check summary."""
+    res_enum = DecisionResult.PASS if result == CheckResult.PASS else DecisionResult.BLOCK
+    header = f"[{token_ticker} | SECURITY | {system} | {res_enum.value}]"
+    
+    lines = [header]
+    lines.append(f"   Reason: {reason}")
+    if details:
+        for k, v in details.items():
+            lines.append(f"   {k}: {v}")
+            
+    log_message = '\n'.join(lines)
+    if res_enum == DecisionResult.BLOCK:
+        logger.warning(log_message)
+    else:
+        logger.info(log_message)
+
+def log_discovery_event(
+    token_ticker: str,
+    system: str,
+    result: str,
+    details: Optional[Dict[str, Any]] = None
+) -> None:
+    """Log discovery stage events."""
+    header = f"[{token_ticker} | DISCOVERY | {system} | {result}]"
+    lines = [header]
+    if details:
+        for k, v in details.items():
+            lines.append(f"   {k}: {v}")
+    logger.info('\n'.join(lines))
+
 def log_entry_summary(
-    token_name: str,
+    token_ticker: str,
     result: str,
     passed_gates: List[str],
     failed_gates: List[str],
@@ -107,7 +144,7 @@ def log_entry_summary(
     else:
         decision = DecisionResult.PASS
     
-    header = f"[{token_name} | ENTRY | SUMMARY | {decision.value}]"
+    header = f"[{token_ticker} | ENTRY | SUMMARY | {decision.value}]"
     
     lines = [header]
     
@@ -139,7 +176,7 @@ def log_entry_summary(
 
 
 def log_super_ai_decision(
-    token_name: str,
+    token_ticker: str,
     decision: str,
     ai_confidence: float,
     conviction_score: float,
@@ -156,7 +193,7 @@ def log_super_ai_decision(
     else:
         result = DecisionResult.BLOCK
     
-    header = f"[{token_name} | SUPER_AI | DECISION | {result.value}]"
+    header = f"[{token_ticker} | SUPER_AI | DECISION | {result.value}]"
     
     lines = [header]
     lines.append(f"   AI Confidence: {ai_confidence:.0f}%")
@@ -177,7 +214,7 @@ def log_super_ai_decision(
 
 
 def log_monitoring_heartbeat(
-    token_name: str,
+    token_ticker: str,
     current_roi: float,
     peak_roi: float,
     current_price: float,
@@ -188,7 +225,7 @@ def log_monitoring_heartbeat(
 ) -> None:
     """Log monitoring status heartbeat - shows current state and AI thinking."""
     
-    header = f"[{token_name} | MONITORING | STATUS | ⏳ HOLD]"
+    header = f"[{token_ticker} | MONITORING | STATUS | ⏳ HOLD]"
     
     lines = [header]
     lines.append(f"   📈 ROI: {current_roi:+.1f}% (Peak: {peak_roi:+.1f}%)")
@@ -208,7 +245,7 @@ def log_monitoring_heartbeat(
 
 
 def log_exit_decision(
-    token_name: str,
+    token_ticker: str,
     action: str,
     exit_type: str,
     current_roi: float,
@@ -229,7 +266,7 @@ def log_exit_decision(
     else:
         result = DecisionResult.HOLD
     
-    header = f"[{token_name} | EXIT | {exit_type} | {result.value}]"
+    header = f"[{token_ticker} | EXIT | {exit_type} | {result.value}]"
     
     lines = [header]
     lines.append(f"   📈 ROI at exit: {current_roi:+.1f}%")
@@ -254,7 +291,7 @@ def log_exit_decision(
 
 
 def log_hold_decision(
-    token_name: str,
+    token_ticker: str,
     current_roi: float,
     hold_reason: str,
     confluence_score: float,
@@ -263,7 +300,7 @@ def log_hold_decision(
 ) -> None:
     """Log HOLD decision with detailed reasoning why NOT exiting."""
     
-    header = f"[{token_name} | EXIT | HOLD_DECISION | ⏳ HOLD]"
+    header = f"[{token_ticker} | EXIT | HOLD_DECISION | ⏳ HOLD]"
     
     lines = [header]
     lines.append(f"   📈 Current ROI: {current_roi:+.1f}%")
@@ -280,7 +317,7 @@ def log_hold_decision(
 
 
 def log_exhaustion_check(
-    token_name: str,
+    token_ticker: str,
     exhaustion_score: int,
     threshold: int,
     signals: List[str],
@@ -290,7 +327,7 @@ def log_exhaustion_check(
     """Log exhaustion layer analysis."""
     
     result = "💰 TP50" if triggered else "⏳ HOLD"
-    header = f"[{token_name} | EXIT | EXHAUSTION | {result}]"
+    header = f"[{token_ticker} | EXIT | EXHAUSTION | {result}]"
     
     lines = [header]
     lines.append(f"   📈 ROI: {current_roi:+.1f}%")
@@ -308,7 +345,7 @@ def log_exhaustion_check(
 
 
 def log_peak_protection(
-    token_name: str,
+    token_ticker: str,
     peak_roi: float,
     current_roi: float,
     drawdown_pct: float,
@@ -318,7 +355,7 @@ def log_peak_protection(
     """Log peak protection analysis."""
     
     result = "💰 TP" if triggered else "⏳ MONITOR"
-    header = f"[{token_name} | EXIT | PEAK_PROTECTION | {result}]"
+    header = f"[{token_ticker} | EXIT | PEAK_PROTECTION | {result}]"
     
     lines = [header]
     lines.append(f"   📈 Peak ROI: {peak_roi:+.1f}% → Current: {current_roi:+.1f}%")
@@ -333,7 +370,7 @@ def log_peak_protection(
 
 
 def log_support_break(
-    token_name: str,
+    token_ticker: str,
     current_price: float,
     support_level: float,
     break_pct: float,
@@ -341,7 +378,7 @@ def log_support_break(
 ) -> None:
     """Log support break detection."""
     
-    header = f"[{token_name} | EXIT | SUPPORT_BREAK | 🔴 {action_taken}]"
+    header = f"[{token_ticker} | EXIT | SUPPORT_BREAK | 🔴 {action_taken}]"
     
     lines = [header]
     lines.append(f"   💵 Price: ${current_price:.8f}")

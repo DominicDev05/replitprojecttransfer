@@ -1,0 +1,38 @@
+01-04 19:56:06
+2026-01-04 18:56:06,841 - rugcheck_adapter - ERROR - 🚫 RugCheck: LP UNLOCKED DANGER for CDsZ8FVY - BLOCKING
+01-04 19:56:06
+2026-01-04 18:56:06,841 - rugcheck_adapter - INFO - lp_burned_pct: 0.0000%, lp_locked_pct: 0.000000%
+01-04 19:56:06
+2026-01-04 18:56:06,841 - rugcheck_adapter - WARNING - ⚠️ RugCheck RISK: Large Amount of LP Unlocked = 100.00%
+01-04 19:56:06
+2026-01-04 18:56:06,841 - rugcheck_adapter - ERROR - ⚠️ Risks array contains 'LP Unlocked: danger' - authoritative rug risk indicator
+01-04 19:56:06
+2026-01-04 18:56:06,841 - rugcheck_adapter - INFO - total_secured: 0.0000%, lp_unlocked_risk: True
+01-04 19:56:06
+2026-01-04 18:56:06,841 - rugcheck_adapter - INFO - 📊 RugCheck LP Analysis for CDsZ8FVY:
+01-04 19:56:06
+2026-01-04 18:56:06,841 - rugcheck_adapter - INFO - ❌ RugCheck: CDsZ8FVY - LP: LP NOT locked (rug risk), Risk: Unknown
+01-04 19:56:06
+2026-01-04 18:56:06,842 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: CDsZ8FVY - PUMPSWAP UNLOCKED LP (RugCheck)
+01-04 19:56:06
+2026-01-04 18:56:06,842 - pumpfun_security_gate - ERROR - 💀 LP Burned: 0.0%, LP Locked: 0.0%
+01-04 19:56:06
+2026-01-04 18:56:06,842 - pumpfun_security_gate - ERROR - 📍 DEX: pumpswap - RugCheck: LP NOT locked (rug risk)
+01-04 19:56:06
+2026-01-04 18:56:06,842 - pumpfun_security_gate - ERROR - 🔒 Risk Score: 13687, Level: Unknown
+01-04 19:56:07
+2026-01-04 18:56:07,083 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for Engine lp Brevis_coin: Security BLOCKED by unknown: PUMPSWAP_UNLOCKED_LP: RugCheck: LP NOT locked (rug risk)
+01-04 19:56:07
+2026-01-04 18:56:07,083 - start_bot - WARNING - 📋 Details: {}
+01-04 19:56:07
+2026-01-04 18:56:07,083 - start_bot - WARNING - 🔍 Blocking check: unknown
+01-04 19:56:07
+2026-01-04 18:56:07,085 - start_bot - INFO - 🆕 FIRST-TIME: Processing new token: BOMP(pump)
+01-04 19:56:07
+2026-01-04 18:56:07,086 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for BOMP(pump) - allowing processing
+01-04 19:56:07
+2026-01-04 18:56:07,088 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: BOMP(pump) passed all deduplication layers
+01-04 19:56:07
+2026-01-04 18:56:07,088 - start_bot - INFO - 🔍 Verifying data with DexScreener for BOMP(pump)
+01-04 19:56:07
+2026-01-04 18:56:07,088 - start_bot - INFO - 💾 Saved BOMP(pump) (CfJxopGj...) to memory to prevent reprocessing

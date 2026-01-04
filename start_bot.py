@@ -444,6 +444,11 @@ async def main():
                                 processed_tokens.add(token_address)
                                 continue
 
+                        # 🔥 UNIFIED LOGGING: DISCOVERY START
+                        symbol = token_data.get("symbol", "UNK")
+                        logger.info(f"[{symbol} | DISCOVERY | START | 🆕 NEW]")
+                        logger.info(f"   Address: {token_address[:16]}...")
+
                         # Note: Signal deduplication moved to after security checks (line ~883)
 
                         # CLARITY: Log distinction between first-time tokens and retry candidates

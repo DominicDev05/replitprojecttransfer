@@ -372,9 +372,20 @@ class RugCheckAdapter:
                 raw_data=data
             )
             
-            # Log result
-            status_emoji = "✅" if lp_status == LPLockStatus.LOCKED else ("❌" if lp_status == LPLockStatus.UNLOCKED else "⚠️")
-            logger.info(f"{status_emoji} RugCheck: {token_address[:8]} - LP: {result.get_lp_lock_source()}, Risk: {risk_level}")
+            # 🔥 UNIFIED LOGGING
+            token_symbol = token_data.get('symbol', 'UNK') if isinstance(token_data, dict) else 'UNK'
+            if not token_symbol or token_symbol == 'UNK':
+                # Try to get from data if available
+                token_symbol = data.get('tokenMeta', {}).get('symbol', 'UNK')
+
+            from logging_utils import CheckResult, PipelineStage, DecisionResult
+            status_emoji = DecisionResult.PASS if lp_status == LPLockStatus.LOCKED else (DecisionResult.BLOCK if lp_status == LPLockStatus.UNLOCKED else DecisionResult.WARNING)
+            
+            header = f"[{token_symbol} | SECURITY | RUGCHECK | {status_emoji.value}]"
+            logger.info(header)
+            logger.info(f"   LP: {result.get_lp_lock_source()}")
+            logger.info(f"   Risk Level: {risk_level}")
+            logger.info(f"   Secured: {total_secured:.2f}%")
             
             return result
             

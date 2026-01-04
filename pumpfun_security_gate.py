@@ -217,18 +217,16 @@ class GoPlusAdapter:
                 # Don't block here - let HolderConcentrationAnalyzer do detailed analysis
                 # This is just a warning flag
             
-            # ✅ ALL GOPLUS CHECKS PASSED
-            logger.info(f"✅ GoPlus: {token_address[:8]} PASSED (mint/freeze revoked, no honeypot, {holder_count} holders)")
-            result = SecurityCheckResponse(
-                result=CheckResult.PASS,
-                reason="all_goplus_checks_passed",
-                details={
-                    'mint_authority': None,  # Revoked
-                    'freeze_authority': None,  # Revoked
-                    'is_honeypot': is_honeypot,
-                    'holder_count': holder_count
-                }
-            )
+            # 🔥 UNIFIED LOGGING
+            token_symbol = getattr(self, 'last_symbol', 'UNK') # Fallback if not injected
+            from logging_utils import DecisionResult
+            status_text = DecisionResult.PASS if result.result == CheckResult.PASS else (DecisionResult.BLOCK if result.result == CheckResult.BLOCK else DecisionResult.WARNING)
+            
+            logger.info(f"[{token_symbol} | SECURITY | GOPLUS | {status_text.value}]")
+            logger.info(f"   Reason: {result.reason}")
+            if result.result == CheckResult.PASS:
+                logger.info(f"   Details: mint/freeze revoked, {holder_count} holders")
+            
             self._add_to_cache(token_address, result)
             return result
             
