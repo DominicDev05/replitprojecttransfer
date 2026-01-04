@@ -459,7 +459,16 @@ class TechnicalContextAggregator:
                 
                 # STEP 1: Update support tracking state
                 if tracking_state:
-                    if price_above_effective and support_level > 0:
+                    # 🔥 Jan 4, 2026 FIX: Initialize support tracking on FIRST cycle
+                    # Previous bug: support_was_above stayed False if token entered already below support
+                    # Fix: If this is the first time we're tracking (last_known_support == 0) and we have 
+                    # a valid support level, initialize was_above_support = True
+                    # Rationale: We entered the position, so we're establishing the baseline support
+                    if last_known_support == 0 and support_level > 0:
+                        tracking_state.last_known_support_level = support_level
+                        tracking_state.support_was_above = True  # Initialize as True on first cycle
+                        logger.info(f"📊 SUPPORT TRACKING INITIALIZED: ${support_level:.8f} (was_above_support=True)")
+                    elif price_above_effective and support_level > 0:
                         # Lock the support level when we're above it
                         if support_level > last_known_support or last_known_support == 0:
                             tracking_state.last_known_support_level = support_level

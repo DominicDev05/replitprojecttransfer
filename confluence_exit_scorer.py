@@ -126,6 +126,9 @@ class ConfluenceExitScorer:
             ConfluenceResult if exhaustion TP triggered, None to continue normal scoring
         """
         try:
+            # 🔥 Jan 4, 2026: Get token_name for all logs in this function
+            token_name = getattr(tracking_state, 'name', 'Unknown') if tracking_state else 'Unknown'
+            
             # Check single-fire flag
             exhaustion_already_fired = getattr(tracking_state, 'exhaustion_tp_fired', False)
             if exhaustion_already_fired:
@@ -151,7 +154,7 @@ class ConfluenceExitScorer:
                 velocity_decay = True
                 exhaustion_score += 25
                 exhaustion_signals.append(f"Velocity decay: +{h1_change:.0f}% 1h but only +{m5_change:.1f}% 5m")
-                logger.info(f"🔥 EXHAUSTION: Velocity decay detected (+{h1_change:.0f}% 1h, +{m5_change:.1f}% 5m)")
+                logger.info(f"🔥 EXHAUSTION [{token_name}]: Velocity decay detected (+{h1_change:.0f}% 1h, +{m5_change:.1f}% 5m)")
             elif h1_change > 50 and m5_change < 10:
                 velocity_decay = True
                 exhaustion_score += 15
@@ -179,7 +182,7 @@ class ConfluenceExitScorer:
                 rsi_flattening = True
                 exhaustion_score += 20
                 exhaustion_signals.append(f"RSI flattening: was {last_rsi:.0f}, now {current_rsi:.0f}")
-                logger.info(f"🔥 EXHAUSTION: RSI flattening (was {last_rsi:.0f}, now {current_rsi:.0f})")
+                logger.info(f"🔥 EXHAUSTION [{token_name}]: RSI flattening (was {last_rsi:.0f}, now {current_rsi:.0f})")
             elif current_rsi >= 80:
                 # Extremely overbought - add some points
                 exhaustion_score += 10
@@ -202,7 +205,7 @@ class ConfluenceExitScorer:
                     parabolic_loss = True
                     exhaustion_score += 25
                     exhaustion_signals.append(f"Parabolic momentum loss: slope {previous_slope:.2f}→{price_slope:.2f}")
-                    logger.info(f"🔥 EXHAUSTION: Parabolic loss (slope {previous_slope:.2f}→{price_slope:.2f})")
+                    logger.info(f"🔥 EXHAUSTION [{token_name}]: Parabolic loss (slope {previous_slope:.2f}→{price_slope:.2f})")
             
             # ============================================================
             # EXHAUSTION SIGNAL 4: ATH Proximity + Stall
@@ -227,7 +230,7 @@ class ConfluenceExitScorer:
                     ath_proximity = True
                     exhaustion_score += 15
                     exhaustion_signals.append(f"ATH proximity with exhaustion: {distance_from_high_pct:.1f}% from high")
-                    logger.info(f"🔥 EXHAUSTION: Near ATH ({distance_from_high_pct:.1f}% away) with exhaustion signals")
+                    logger.info(f"🔥 EXHAUSTION [{token_name}]: Near ATH ({distance_from_high_pct:.1f}% away) with exhaustion signals")
             
             # ============================================================
             # DECISION: Trigger exhaustion TP if score meets threshold
@@ -240,13 +243,13 @@ class ConfluenceExitScorer:
             else:  # 80-100% ROI
                 exhaustion_threshold = 50
             
-            logger.info(f"📊 EXHAUSTION SCORE: {exhaustion_score}/100 (threshold: {exhaustion_threshold}, ROI: {current_roi:.1f}%)")
+            logger.info(f"📊 EXHAUSTION SCORE [{token_name}]: {exhaustion_score}/100 (threshold: {exhaustion_threshold}, ROI: {current_roi:.1f}%)")
             
             if exhaustion_score >= exhaustion_threshold:
                 # 🔥 TRIGGER EXHAUSTION TP
-                logger.warning(f"🔥🔥🔥 EXHAUSTION TP TRIGGERED: Score {exhaustion_score} >= {exhaustion_threshold}")
-                logger.warning(f"   📈 ROI: {current_roi:.1f}%")
-                logger.warning(f"   🎯 Signals: {', '.join(exhaustion_signals)}")
+                logger.warning(f"🔥🔥🔥 EXHAUSTION TP TRIGGERED [{token_name}]: Score {exhaustion_score} >= {exhaustion_threshold}")
+                logger.warning(f"   [{token_name}] 📈 ROI: {current_roi:.1f}%")
+                logger.warning(f"   [{token_name}] 🎯 Signals: {', '.join(exhaustion_signals)}")
                 
                 # Set single-fire flag
                 if hasattr(tracking_state, 'exhaustion_tp_fired'):
@@ -419,8 +422,10 @@ class ConfluenceExitScorer:
         
         # 🆕 Dec 30, 2025: INFO-level logging to verify data flow in production
         # Changed from DEBUG to INFO so it appears in deployment logs
-        logger.info(f"🎯 CONFLUENCE INPUT: ROI={current_roi:.1f}%, price={current_price:.8f}")
-        logger.info(f"   divergence={chart_analysis.get('has_bearish_divergence', False)}, vol_exhaust={chart_analysis.get('volume_exhaustion_score', 0)}, fib={bool(chart_analysis.get('fib_extensions', {}))}")
+        # 🔥 Jan 4, 2026: Added token_name to all logs for debugging (BOMP investigation fix)
+        token_name = getattr(tracking_state, 'name', 'Unknown') if tracking_state else 'Unknown'
+        logger.info(f"🎯 CONFLUENCE INPUT [{token_name}]: ROI={current_roi:.1f}%, price={current_price:.8f}")
+        logger.info(f"   [{token_name}] divergence={chart_analysis.get('has_bearish_divergence', False)}, vol_exhaust={chart_analysis.get('volume_exhaustion_score', 0)}, fib={bool(chart_analysis.get('fib_extensions', {}))}")
         
         # ============================================================
         # SIGNAL 1: Fibonacci Extension Proximity (15 pts max)
@@ -504,7 +509,8 @@ class ConfluenceExitScorer:
         # Apply hold override penalty (now scaled by ROI)
         if hold_override_active and hold_override_penalty > 0:
             total_score = max(0, total_score - hold_override_penalty)
-            logger.info(f"🛡️ HOLD OVERRIDE: {hold_override_reason} (-{hold_override_penalty:.0f} pts, ROI={current_roi:.1f}%)")
+            # 🔥 Jan 4, 2026: Include token_name in HOLD OVERRIDE log for debugging
+            logger.info(f"🛡️ HOLD OVERRIDE [{token_name}]: {hold_override_reason} (-{hold_override_penalty:.0f} pts, ROI={current_roi:.1f}%)")
         
         # Determine action based on score
         action = self._determine_action(total_score, trendline_score, tracking_state)
@@ -526,8 +532,9 @@ class ConfluenceExitScorer:
             reasoning=reasoning
         )
         
-        logger.info(f"📊 CONFLUENCE SCORE: {total_score:.1f}/110 → {action.value}")
-        logger.info(f"   📈 Fib: {fib_score:.1f}, RSI Div: {rsi_divergence_score:.1f}, "
+        # 🔥 Jan 4, 2026: Include token_name in final CONFLUENCE SCORE logs
+        logger.info(f"📊 CONFLUENCE SCORE [{token_name}]: {total_score:.1f}/110 → {action.value}")
+        logger.info(f"   [{token_name}] Fib: {fib_score:.1f}, RSI Div: {rsi_divergence_score:.1f}, "
                    f"Vol: {volume_score:.1f}, Res: {resistance_score:.1f}, "
                    f"Trend: {trendline_score:.1f}, Pattern: {bearish_pattern_score:.1f}, "
                    f"Time: {time_pressure_score:.1f}")

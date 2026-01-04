@@ -17,9 +17,10 @@ Hard blocks (block ALL signals):
 - RSI_DATA_UNAVAILABLE, RSI_OVERBOUGHT
 - WYCKOFF_BLOCK, WYCKOFF_ERROR
 - CONTINUATION_NO_DATA, CONTINUATION_BLOCK, CONTINUATION_ERROR
+- NO_STRUCTURE, PURE_PUMP (Jan 4, 2026 fix - was soft block, now HARD)
 
 Soft blocks (only downgrade BUY → LEARNING):
-- ATH proximity, low volume, no technical structure
+- ATH proximity, low volume
 - Wyckoff score 26-50 (weak but not blocking)
 """
 
@@ -151,11 +152,19 @@ class EntryGates:
             rejection_reasons.append(technical_result[1])
             # SOFT block - learning allowed
         
-        # Gate 5: Technical Structure Required (SOFT - no structure is suspicious but not fatal)
+        # Gate 5: Technical Structure Required (🔥 HARD BLOCK - no structure = pump-and-dump risk)
+        # Jan 4, 2026 FIX: Changed from SOFT to HARD block after niggerfish incident
+        # Token with NO_STRUCTURE passed as LEARNING, got monitored, and crashed -90%
         structure_result = self._check_technical_structure(token_data, chart_data)
         if not structure_result[0]:
-            rejection_reasons.append(structure_result[1])
-            # SOFT block - learning allowed
+            # 🔥 Guard against None reason (architect review fix)
+            structure_reason = structure_result[1] or ''
+            if structure_reason:
+                rejection_reasons.append(structure_reason)
+            # 🔥 HARD block - Structure gate failure blocks ALL signals (NO_STRUCTURE or PURE_PUMP)
+            if 'NO_STRUCTURE' in structure_reason or 'PURE_PUMP' in structure_reason:
+                hard_block_reasons.append(structure_reason)
+                logger.warning(f"   🛑 HARD BLOCK (Structure): {token_name} - No signal will be sent")
         
         # Gate 6: Wyckoff-Lite Structure Gate (🔥 HARD BLOCK - pump-dump detection is critical)
         candle_data = token_data.get('candle_data') or (chart_data.get('candle_data') if chart_data else None)
