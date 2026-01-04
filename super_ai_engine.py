@@ -38,6 +38,12 @@ from sqlalchemy.orm import Session
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("super_ai")
 
+try:
+    from logging_utils import log_super_ai_decision
+    LOGGING_UTILS_AVAILABLE = True
+except ImportError:
+    LOGGING_UTILS_AVAILABLE = False
+
 # 🆕 Onboarding mode integration (Dec 3, 2025) - User approved
 # Allows dynamic threshold adjustment during data collection phase
 try:
@@ -859,20 +865,27 @@ class SuperAIEngine:
                 'chart_pattern_analysis': chart_patterns
             }
             
-            # 🔥 CRITICAL LOGGING: Final decision breakdown for verification
-            logger.info(f"🎯 [SUPER AI DECISION] {token_data.get('name')} → {signal_type} ({final_confidence:.1f}% conf, {conviction_confidence:.1f}% conv)")
-            logger.info(f"📋 [DECISION DETAILS] Category: {category}, Matches: {matched_count} ({profitable_matches} winners, {exploratory_matches} losers), Win Rate: {pattern_result.get('win_rate', 0):.1%}")
-            logger.info(f"🔧 [CONFIDENCE BREAKDOWN] All factors: {', '.join(confidence_factors)}")
-            
-            # Log threshold check result (using 0-100% thresholds)
-            if signal_type == "BUY":
-                logger.info(f"✅ [THRESHOLD CHECK] Confidence {final_confidence:.1f}% ≥ {min_confidence}% AND Conviction {conviction_confidence:.1f}% ≥ {min_conviction_pct:.0f}% → BUY Signal APPROVED")
-            elif signal_type == "LEARNING" and category == "CONVICTION_LEARNING":
-                logger.info(f"⬇️ [CONVICTION DOWNGRADE] Confidence {final_confidence:.1f}% ≥ {min_confidence}% BUT Conviction {conviction_confidence:.1f}% < {min_conviction_pct:.0f}% → LEARNING Signal")
-            elif signal_type == "LEARNING":
-                logger.info(f"📚 [THRESHOLD CHECK] Confidence {final_confidence:.1f}% (50%-{min_confidence-1}%) → LEARNING Signal for Data Collection")
+            # 🔥 UNIFIED LOGGING: Single searchable summary
+            # Format: [TOKEN | SUPER_AI | DECISION | RESULT]
+            token_name = token_data.get('name', 'Unknown')
+            if LOGGING_UTILS_AVAILABLE:
+                log_super_ai_decision(
+                    token_name=token_name,
+                    decision=signal_type,
+                    ai_confidence=final_confidence,
+                    conviction_score=conviction_confidence,
+                    pattern_matches=matched_count,
+                    pattern_win_rate=pattern_result.get('win_rate', 0) * 100,
+                    reasons=confidence_factors[:5]
+                )
             else:
-                logger.warning(f"❌ [THRESHOLD CHECK] Confidence {final_confidence:.1f}% < 50% → Signal REJECTED")
+                # Fallback to standardized format
+                result_icon = "✅ BUY" if signal_type == "BUY" else ("📚 LEARNING" if signal_type == "LEARNING" else "❌ REJECT")
+                logger.info(f"[{token_name} | SUPER_AI | DECISION | {result_icon}]")
+                logger.info(f"   AI Confidence: {final_confidence:.0f}%")
+                logger.info(f"   Conviction Score: {conviction_confidence:.0f}")
+                logger.info(f"   Pattern Matches: {matched_count} ({pattern_result.get('win_rate', 0):.0%} win rate)")
+                logger.info(f"   Factors: {', '.join(confidence_factors[:3])}")
             
             return result
             

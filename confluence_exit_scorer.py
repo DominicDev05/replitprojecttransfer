@@ -28,11 +28,17 @@ EXIT THRESHOLDS:
 
 import logging
 import time
-from typing import Dict, Any, Optional, Tuple
+from typing import Dict, Any, Optional, Tuple, List
 from dataclasses import dataclass
 from enum import Enum
 
 logger = logging.getLogger(__name__)
+
+try:
+    from logging_utils import log_exit_decision, log_hold_decision, log_exhaustion_check, log_peak_protection
+    LOGGING_UTILS_AVAILABLE = True
+except ImportError:
+    LOGGING_UTILS_AVAILABLE = False
 
 
 class ExitAction(Enum):
@@ -243,13 +249,26 @@ class ConfluenceExitScorer:
             else:  # 80-100% ROI
                 exhaustion_threshold = 50
             
-            logger.info(f"📊 EXHAUSTION SCORE [{token_name}]: {exhaustion_score}/100 (threshold: {exhaustion_threshold}, ROI: {current_roi:.1f}%)")
+            # 🔥 UNIFIED LOGGING: Exhaustion check result
+            if LOGGING_UTILS_AVAILABLE:
+                log_exhaustion_check(
+                    token_name=token_name,
+                    exhaustion_score=exhaustion_score,
+                    threshold=exhaustion_threshold,
+                    signals=exhaustion_signals,
+                    triggered=exhaustion_score >= exhaustion_threshold,
+                    current_roi=current_roi
+                )
+            else:
+                logger.info(f"[{token_name} | EXIT | EXHAUSTION | {'💰 TP' if exhaustion_score >= exhaustion_threshold else '⏳ HOLD'}]")
+                logger.info(f"   📈 ROI: {current_roi:+.1f}%")
+                logger.info(f"   📊 Score: {exhaustion_score}/100 (threshold: {exhaustion_threshold})")
+                if exhaustion_signals:
+                    logger.info(f"   🎯 Signals: {', '.join(exhaustion_signals)}")
             
             if exhaustion_score >= exhaustion_threshold:
                 # 🔥 TRIGGER EXHAUSTION TP
-                logger.warning(f"🔥🔥🔥 EXHAUSTION TP TRIGGERED [{token_name}]: Score {exhaustion_score} >= {exhaustion_threshold}")
-                logger.warning(f"   [{token_name}] 📈 ROI: {current_roi:.1f}%")
-                logger.warning(f"   [{token_name}] 🎯 Signals: {', '.join(exhaustion_signals)}")
+                pass  # Logging already handled above
                 
                 # Set single-fire flag
                 if hasattr(tracking_state, 'exhaustion_tp_fired'):
@@ -342,15 +361,31 @@ class ConfluenceExitScorer:
                 drawdown_threshold = 30
                 gains_lost_threshold = 40
             
-            logger.debug(f"📉 PEAK PROTECTION: peak={peak_roi:.1f}%, current={current_roi:.1f}%, "
-                        f"drawdown={drawdown_from_peak_pct:.1f}%, gains_lost={gains_lost_pct:.1f}%")
+            # 🔥 UNIFIED LOGGING: Peak protection check
+            token_name = getattr(tracking_state, 'name', 'Unknown')
+            triggered = drawdown_from_peak_pct >= drawdown_threshold and current_roi > 30
+            
+            if LOGGING_UTILS_AVAILABLE:
+                log_peak_protection(
+                    token_name=token_name,
+                    peak_roi=peak_roi,
+                    current_roi=current_roi,
+                    drawdown_pct=drawdown_from_peak_pct,
+                    threshold_pct=drawdown_threshold,
+                    triggered=triggered
+                )
+            else:
+                if triggered:
+                    logger.warning(f"[{token_name} | EXIT | PEAK_PROTECTION | 💰 TP]")
+                    logger.warning(f"   📈 Peak ROI: {peak_roi:.1f}% → Current: {current_roi:.1f}%")
+                    logger.warning(f"   📉 Drawdown: {drawdown_from_peak_pct:.1f}% (threshold: {drawdown_threshold}%)")
+                    logger.warning(f"   💔 Gains lost: {gains_lost_pct:.1f}%")
+                else:
+                    logger.debug(f"[{token_name} | EXIT | PEAK_PROTECTION | ⏳ MONITOR]")
+                    logger.debug(f"   Peak={peak_roi:.1f}%, Current={current_roi:.1f}%, Drawdown={drawdown_from_peak_pct:.1f}%")
             
             # Trigger if drawdown exceeds threshold AND we still have gains
-            if drawdown_from_peak_pct >= drawdown_threshold and current_roi > 30:
-                logger.warning(f"🛡️ PEAK PROTECTION TRIGGERED!")
-                logger.warning(f"   📈 Peak ROI: {peak_roi:.1f}% → Current: {current_roi:.1f}%")
-                logger.warning(f"   📉 Drawdown from peak: {drawdown_from_peak_pct:.1f}% (threshold: {drawdown_threshold}%)")
-                logger.warning(f"   💔 Gains lost: {gains_lost_pct:.1f}%")
+            if triggered:
                 
                 # Determine TP level based on severity
                 if gains_lost_pct >= 50 or drawdown_from_peak_pct >= 35:
@@ -532,12 +567,53 @@ class ConfluenceExitScorer:
             reasoning=reasoning
         )
         
-        # 🔥 Jan 4, 2026: Include token_name in final CONFLUENCE SCORE logs
-        logger.info(f"📊 CONFLUENCE SCORE [{token_name}]: {total_score:.1f}/110 → {action.value}")
-        logger.info(f"   [{token_name}] Fib: {fib_score:.1f}, RSI Div: {rsi_divergence_score:.1f}, "
-                   f"Vol: {volume_score:.1f}, Res: {resistance_score:.1f}, "
-                   f"Trend: {trendline_score:.1f}, Pattern: {bearish_pattern_score:.1f}, "
-                   f"Time: {time_pressure_score:.1f}")
+        # 🔥 UNIFIED LOGGING: Structured exit decision with all signals
+        # Format: [TOKEN | EXIT | CONFLUENCE | RESULT]
+        triggered_signals = []
+        missing_signals = []
+        
+        for signal_name, score in signal_breakdown.items():
+            if score >= 5:  # Signal contributed meaningfully
+                triggered_signals.append(f"{signal_name}={score:.0f}")
+            else:
+                missing_signals.append(signal_name)
+        
+        if LOGGING_UTILS_AVAILABLE:
+            if action == ExitAction.HOLD:
+                log_hold_decision(
+                    token_name=token_name,
+                    current_roi=current_roi,
+                    hold_reason=hold_override_reason or "Confluence score too low",
+                    confluence_score=total_score,
+                    missing_signals=missing_signals[:3],
+                    active_protections=["HOLD_OVERRIDE"] if hold_override_active else []
+                )
+            else:
+                log_exit_decision(
+                    token_name=token_name,
+                    action=action.value,
+                    exit_type="CONFLUENCE",
+                    current_roi=current_roi,
+                    triggered_signals=triggered_signals,
+                    confluence_score=total_score,
+                    details={
+                        'hold_override': hold_override_reason if hold_override_active else None,
+                        'confidence': confidence
+                    }
+                )
+        else:
+            # Fallback to standardized format
+            if action == ExitAction.HOLD:
+                logger.info(f"[{token_name} | EXIT | HOLD_DECISION | ⏳ HOLD]")
+                logger.info(f"   📈 Current ROI: {current_roi:+.1f}%")
+                logger.info(f"   📊 Confluence Score: {total_score:.1f}/110 (needs 26+ for TP)")
+                logger.info(f"   💭 Hold Reason: {hold_override_reason or 'Score too low'}")
+                logger.info(f"   🎯 Triggered: {', '.join(triggered_signals) or 'None'}")
+            else:
+                logger.info(f"[{token_name} | EXIT | CONFLUENCE | 💰 {action.value}]")
+                logger.info(f"   📈 ROI at exit: {current_roi:+.1f}%")
+                logger.info(f"   📊 Confluence Score: {total_score:.1f}/110")
+                logger.info(f"   🎯 Triggered Signals: {', '.join(triggered_signals)}")
         
         return result
     

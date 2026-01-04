@@ -1532,13 +1532,11 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
 def format_enhanced_signal_message(token_data: Dict, signal_type: str, conviction_score: int, ai_reasoning: str) -> str:
     """Create properly formatted signal message with clean numbers and AI confidence"""
     
-    # >>> TRACE LOGGING: Formatter entry point
+    # Trace logging - demoted to DEBUG level
     token_name = token_data.get('name', 'Unknown')
     token_address = token_data.get('address', 'Unknown')
-    print(f"\n>>> TELEGRAM FORMATTER TRIGGERED: [unified_sender.py] [format_enhanced_signal_message]")
-    print(f">>> FORMATTER INPUT: signal_type='{signal_type}', conviction_score={conviction_score}")
-    print(f">>> FORMATTER INPUT: ai_reasoning[:100]='{ai_reasoning[:100] if ai_reasoning else 'None'}...'")
-    print(f">>> FORMATTER INPUT: token={token_name} ({token_address[:16]}...)\n")
+    logger.debug(f"[{token_name} | TELEGRAM | FORMATTER | 📝 START]")
+    logger.debug(f"   signal_type='{signal_type}', conviction_score={conviction_score}")
     
     # Extract basic data
     symbol = token_data.get('symbol', 'UNK')
@@ -1573,7 +1571,7 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
     
     # CHECK IF THIS IS A LEARNING SIGNAL (data collection)
     is_learning = signal_type == "LEARNING" or "APPROVED FOR DATA LEARNING" in ai_reasoning.upper()
-    print(f">>> FORMATTER DECISION: is_learning={is_learning} (signal_type='{signal_type}', 'APPROVED FOR DATA LEARNING' in reasoning={('APPROVED FOR DATA LEARNING' in ai_reasoning.upper())})")
+    logger.debug(f"[{name} | TELEGRAM | FORMATTER] is_learning={is_learning}")
     
     if is_learning:
         # LEARNING SIGNAL FORMAT - Focus on data collection
@@ -1642,7 +1640,7 @@ Max Target —> ${max_target_display} (11.5x)
 
 💰 Buy on Raydium"""
     
-    print(f">>> FORMATTER OUTPUT: Returning {'LEARNING' if is_learning else 'BUY'} signal format")
+    logger.debug(f"[{name} | TELEGRAM | FORMATTER | 📝 DONE] Returning {'LEARNING' if is_learning else 'BUY'} signal format")
     return message
 
 class TelegramSignalService:
@@ -1931,12 +1929,9 @@ class TelegramSignalService:
                 logger.info(f"⏭️ Duplicate blocked: {token_name} ({token_address[:8]}...)")
                 return True  # Already handled
         
-        # >>> TRACE LOGGING: Only log if signal will actually be sent (after duplicate check)
-        print(f"\n>>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [send_buy_signal] token={token_address[:16]}... decision=BUY_REQUEST")
-        print(f">>> SIGNAL DATA: signal_type={signal_type}, conviction_score={conviction_score}")
-        print(f">>> AI REASONING: {ai_reasoning[:100] if ai_reasoning else 'None'}...")
-        print(f">>> TOKEN DATA KEYS: {list(token_data.keys())}\n")
-        logger.info(f">>> TELEGRAM SEND PATH: [send_buy_signal] signal_type={signal_type}, token={token_name}")
+        # 🔥 UNIFIED LOGGING: Entry signal being sent
+        logger.info(f"[{token_name} | TELEGRAM | SEND_BUY | 📤 SENDING]")
+        logger.info(f"   Signal Type: {signal_type}, Conviction: {conviction_score}")
         
         # 🤝 AI CONSENSUS CHECK - Prevent conflicting Entry/Exit AI signals
         # 🔧 FIX: BYPASS CONSENSUS FOR LEARNING SIGNALS (Nov 21, 2025)
@@ -2166,9 +2161,7 @@ class TelegramSignalService:
         except:
             pass
         
-        print(f"\n>>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token={token_id} decision={decision}")
-        print(f">>> MESSAGE PREVIEW (first 300 chars):\n{message[:300]}\n")
-        logger.info(f">>> TELEGRAM SEND PATH TRIGGERED: [unified_sender.py] [_send_telegram_message] token={token_id} decision={decision}")
+        logger.debug(f"[{token_id[:16]} | TELEGRAM | SEND | 📤 {decision}]")
         
         # 🚨 LEGACY PATTERN DETECTION - Block legacy formatters
         if "16.3149646825 hours ago" in message or "Bot Confidence:" in message or "3.5x" in message and "7.0x" in message:
@@ -2224,8 +2217,9 @@ class TelegramSignalService:
         token_address = token_data.get('address', '')
         token_name = token_data.get('name', 'Unknown')
         
-        logger.info(f"🚀 [TRACE] send_take_profit CALLED for {token_name} TP#{tp_number} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
-        print(f"🚀 [TRACE] send_take_profit CALLED for {token_name} TP#{tp_number} at {roi_percent:.1f}% ROI (from_active_monitoring={from_active_monitoring})")
+        # 🔥 UNIFIED LOGGING: TP signal being sent
+        logger.info(f"[{token_name} | TELEGRAM | SEND_TP | 💰 TP{tp_number}]")
+        logger.info(f"   ROI: {roi_percent:+.1f}%, Level: {level}")
         
         # 🔒 ATOMIC LOCKING: Acquire per-token lock to prevent concurrent sends
         token_lock = self._token_locks[token_address]
@@ -2437,8 +2431,9 @@ class TelegramSignalService:
         # 🔥 FIX: Determine signal type based on ROI (TAKE_PROFIT for profit, SELL for loss)
         signal_type = "TAKE_PROFIT" if roi_percent > 0 else "SELL"
         
-        logger.info(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring}) - Signal type: {signal_type}")
-        print(f"🚀 [TRACE] send_full_exit CALLED for {token_name} at {roi_percent:.1f}% ROI, reason: {reason} (from_active_monitoring={from_active_monitoring}) - Signal type: {signal_type}")
+        # 🔥 UNIFIED LOGGING: Full exit signal being sent
+        logger.info(f"[{token_name} | TELEGRAM | SEND_EXIT | 🔴 {signal_type}]")
+        logger.info(f"   ROI: {roi_percent:+.1f}%, Reason: {reason}")
         
         # 🔒 ATOMIC LOCKING: Acquire per-token lock to prevent concurrent sends
         token_lock = self._token_locks[token_address]

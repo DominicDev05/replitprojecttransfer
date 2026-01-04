@@ -26,6 +26,12 @@ from tp_scheduler import TPScheduler
 
 logger = logging.getLogger(__name__)
 
+try:
+    from logging_utils import log_monitoring_heartbeat, log_hold_decision
+    LOGGING_UTILS_AVAILABLE = True
+except ImportError:
+    LOGGING_UTILS_AVAILABLE = False
+
 # Database imports for monitoring event logging
 try:
     from app import db
@@ -534,6 +540,40 @@ class TokenMonitor:
                 if success:
                     # Analyze for signals
                     await self._analyze_signals()
+                    
+                    # 🔥 UNIFIED LOGGING: Periodic heartbeat every 10 cycles
+                    # Format: [TOKEN | MONITORING | STATUS | RESULT]
+                    if not hasattr(self, '_heartbeat_counter'):
+                        self._heartbeat_counter = 0
+                    self._heartbeat_counter += 1
+                    
+                    if self._heartbeat_counter % 10 == 0:  # Log every 10 cycles (~2.5 min)
+                        ai_state = "HEALTHY" if self.state.current_roi_pct > 0 else "AT_RISK"
+                        if self.state.current_roi_pct > 100:
+                            ai_state = "STRONG_PROFIT"
+                        elif self.state.current_roi_pct < -20:
+                            ai_state = "SIGNIFICANT_LOSS"
+                        
+                        support_level = getattr(self.state, 'last_known_support_level', None)
+                        resistance_level = getattr(self.state, 'last_known_resistance_level', None)
+                        
+                        if LOGGING_UTILS_AVAILABLE:
+                            log_monitoring_heartbeat(
+                                token_name=self.state.name,
+                                current_roi=self.state.current_roi_pct,
+                                peak_roi=self.state.max_roi_pct,
+                                current_price=self.state.current_price,
+                                support_level=support_level,
+                                resistance_level=resistance_level,
+                                ai_state=ai_state,
+                                hold_reason=f"Cycle #{self._heartbeat_counter}, TP count: {self.state.take_profit_count}"
+                            )
+                        else:
+                            # Fallback to standardized format
+                            logger.info(f"[{self.state.name} | MONITORING | STATUS | ⏳ HOLD]")
+                            logger.info(f"   📈 ROI: {self.state.current_roi_pct:+.1f}% (Peak: {self.state.max_roi_pct:+.1f}%)")
+                            logger.info(f"   💵 Price: ${self.state.current_price:.8f}")
+                            logger.info(f"   🤖 AI State: {ai_state}")
                     
                     # Update poll interval based on volatility
                     self._adapt_poll_interval()

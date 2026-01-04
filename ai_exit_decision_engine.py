@@ -883,12 +883,13 @@ class TechnicalContextAggregator:
                 logger.error(f"🚨 DANGER INDEX: {danger_score:.2f} ({danger_level}) - FORCE EXIT: {force_reason}")
             else:
                 logger.info(f"🎯 DANGER INDEX: {danger_score:.2f} ({danger_level}) - Allow Exit: {allow_exit}")
-            logger.info(f"   📊 Components: velocity={velocity_danger:.2f}, support={support_danger:.2f} (broken={support_broken}), reversal={reversal_danger:.2f}")
-            logger.info(f"   📊 Components: liquidity={liquidity_danger:.2f}, volume={volume_danger:.2f}, social={social_danger:.2f}, risk={risk_danger:.2f}")
-            logger.info(f"   ⚡ Prospective: {prospective_danger:.2f} signals={len(prospective_signals)}")
-            logger.info(f"   📐 Diagonal: {diagonal_danger:.2f} pressure={diagonal_pressure:.2f} breakout={diagonal_breakout_type or 'none'}")
+            # Demote verbose component logs to DEBUG level
+            logger.debug(f"   📊 Components: velocity={velocity_danger:.2f}, support={support_danger:.2f} (broken={support_broken}), reversal={reversal_danger:.2f}")
+            logger.debug(f"   📊 Components: liquidity={liquidity_danger:.2f}, volume={volume_danger:.2f}, social={social_danger:.2f}, risk={risk_danger:.2f}")
+            logger.debug(f"   ⚡ Prospective: {prospective_danger:.2f} signals={len(prospective_signals)}")
+            logger.debug(f"   📐 Diagonal: {diagonal_danger:.2f} pressure={diagonal_pressure:.2f} breakout={diagonal_breakout_type or 'none'}")
             if support_level > 0:
-                logger.info(f"   📊 Support/Resistance: support=${support_level:.8f} ({support_strength}), proximity={support_proximity}")
+                logger.debug(f"   📊 Support/Resistance: support=${support_level:.8f} ({support_strength}), proximity={support_proximity}")
             
             return {
                 'danger_score': danger_score,
@@ -3411,10 +3412,10 @@ class AIExitDecisionEngine:
             logger.info(f"   Drawdown from Peak: {(context.get('drawdown_from_peak') or 0):.1f}%")
             logger.info(f"   ATH ROI: {(context.get('ath_roi') or 0):.1f}%")
             logger.info(f"   Dump from ATH: {(context.get('dump_from_ath_pct') or 0):.1f}%")
-            logger.info(f"   Time in Trade: {(context.get('time_in_trade_hours') or 0):.2f}h")
+            logger.debug(f"   Time in Trade: {(context.get('time_in_trade_hours') or 0):.2f}h")
             
-            # Multi-Timeframe Analysis (CRITICAL - This is what's missing!)
-            logger.info(f"⏰ MULTI-TIMEFRAME ANALYSIS:")
+            # Multi-Timeframe Analysis - VERBOSE, demoted to DEBUG
+            logger.debug(f"⏰ MULTI-TIMEFRAME ANALYSIS:")
             price_history = context.get('price_history') or []
             if price_history:
                 for tf_data in price_history:
@@ -3422,42 +3423,42 @@ class AIExitDecisionEngine:
                     change = tf_data.get('change_pct') or 0
                     volume = tf_data.get('volume') or 0
                     signal = "🟢 UP" if change > 2 else ("🔴 DOWN" if change < -2 else "⚪ FLAT")
-                    logger.info(f"   {tf.upper():6s}: {signal} {change:+.1f}% | Vol: ${volume:,.0f}")
+                    logger.debug(f"   {tf.upper():6s}: {signal} {change:+.1f}% | Vol: ${volume:,.0f}")
             else:
-                logger.info(f"   ⚠️ No multi-timeframe data available")
+                logger.debug(f"   ⚠️ No multi-timeframe data available")
             
             # Multi-Timeframe Reversal Signals
             mtf_reversal = context.get('multi_timeframe_reversal') or {}
             if mtf_reversal:
-                logger.info(f"🔄 MULTI-TIMEFRAME REVERSAL:")
-                logger.info(f"   Bearish TFs: {mtf_reversal.get('timeframes_bearish') or 0}")
-                logger.info(f"   Bullish TFs: {mtf_reversal.get('timeframes_bullish') or 0}")
-                logger.info(f"   Confluence Strength: {(mtf_reversal.get('confluence_strength') or 0):.2f}")
-                logger.info(f"   Reversal Confirmed: {mtf_reversal.get('reversal_confirmed') or False}")
+                logger.debug(f"🔄 MULTI-TIMEFRAME REVERSAL:")
+                logger.debug(f"   Bearish TFs: {mtf_reversal.get('timeframes_bearish') or 0}")
+                logger.debug(f"   Bullish TFs: {mtf_reversal.get('timeframes_bullish') or 0}")
+                logger.debug(f"   Confluence Strength: {(mtf_reversal.get('confluence_strength') or 0):.2f}")
+                logger.debug(f"   Reversal Confirmed: {mtf_reversal.get('reversal_confirmed') or False}")
             
-            # Momentum & Trend - Use (x or 0) pattern
-            logger.info(f"📊 MOMENTUM & TREND:")
-            logger.info(f"   Trend Direction: {context.get('trend_direction') or 'unknown'}")
-            logger.info(f"   Trend Strength: {(context.get('trend_strength') or 0):.2f}")
-            logger.info(f"   Momentum Score: {(context.get('momentum_score') or 0):.2f}")
-            logger.info(f"   ROI Velocity 5m: {(context.get('roi_velocity_5min') or 0):.1f}%/hr")
-            logger.info(f"   ROI Velocity 15m: {(context.get('roi_velocity_15min') or 0):.1f}%/hr")
+            # Momentum & Trend - VERBOSE, demoted to DEBUG
+            logger.debug(f"📊 MOMENTUM & TREND:")
+            logger.debug(f"   Trend Direction: {context.get('trend_direction') or 'unknown'}")
+            logger.debug(f"   Trend Strength: {(context.get('trend_strength') or 0):.2f}")
+            logger.debug(f"   Momentum Score: {(context.get('momentum_score') or 0):.2f}")
+            logger.debug(f"   ROI Velocity 5m: {(context.get('roi_velocity_5min') or 0):.1f}%/hr")
+            logger.debug(f"   ROI Velocity 15m: {(context.get('roi_velocity_15min') or 0):.1f}%/hr")
             
-            # Market Conditions
-            logger.info(f"🌐 MARKET CONDITIONS:")
-            logger.info(f"   Volume Profile: {context.get('volume_profile') or 'unknown'}")
-            logger.info(f"   Liquidity Health: {context.get('liquidity_health') or 'unknown'}")
-            logger.info(f"   Volatility Regime: {context.get('volatility_regime') or 'unknown'}")
+            # Market Conditions - VERBOSE, demoted to DEBUG
+            logger.debug(f"🌐 MARKET CONDITIONS:")
+            logger.debug(f"   Volume Profile: {context.get('volume_profile') or 'unknown'}")
+            logger.debug(f"   Liquidity Health: {context.get('liquidity_health') or 'unknown'}")
+            logger.debug(f"   Volatility Regime: {context.get('volatility_regime') or 'unknown'}")
             
-            # Action Scores - Use (x or 0) pattern
-            logger.info(f"🎯 ACTION SCORES:")
+            # Action Scores - VERBOSE, demoted to DEBUG
+            logger.debug(f"🎯 ACTION SCORES:")
             for action in actions:
                 action_type = (action.get('type') or 'unknown').upper()
                 score = action.get('score') or 0
                 confidence = action.get('confidence') or 0
-                logger.info(f"   {action_type:8s}: Score={score:.3f}, Confidence={confidence:.3f}")
+                logger.debug(f"   {action_type:8s}: Score={score:.3f}, Confidence={confidence:.3f}")
             
-            logger.info("=" * 80)
+            logger.debug("=" * 80)
             
         except Exception as e:
             logger.error(f"Error logging exit decision context: {e}")
