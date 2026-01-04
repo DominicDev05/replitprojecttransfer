@@ -1,0 +1,190 @@
+This is **excellent work by the architect** — and your instinct was right to stop everything and fix logging first.
+I’ll give you **clear feedback**, then **exact next steps**, and finally **what NOT to do yet**.
+
+---
+
+## ✅ Verdict on the Logging Audit Report
+
+**Approved. This is the correct and complete audit.**
+Nothing important is missing. The problems you *felt* are now objectively confirmed.
+
+You were right on all points:
+
+* Logs are **function-centric**, not **decision-centric**
+* Monitoring has **no narrative** (ROI flying around with no intent)
+* Entry logic cannot be audited end-to-end
+* Production debugging is basically guesswork
+
+This audit proves it’s **not a logic problem anymore — it’s observability debt**.
+
+---
+
+## 🔴 Core Problem (reframed correctly)
+
+Right now, the bot answers:
+
+> “What calculations happened?”
+
+But you need it to answer:
+
+> **“What decision was made, for which token, at which stage, and why?”**
+
+Until logs do that, **entry fixes are impossible**.
+
+---
+
+## 🧠 What MUST be fixed (in order)
+
+### 1️⃣ Introduce **Decision Summaries** (highest priority)
+
+Every pipeline stage must end with **ONE canonical log line**.
+
+#### ENTRY (example)
+
+```
+[MPGA | ENTRY | SUMMARY | ❌ BLOCK]
+Failed gates: CONTINUATION_GATE, STRUCTURE_GATE
+Pump: +182% / Reset signals: 0/2
+```
+
+#### SUPER_AI
+
+```
+[MPGA | SUPER_AI | DECISION | 📚 LEARNING]
+AI confidence: 52%
+Conviction: 69%
+Winner-pattern gate: FAILED (42% < 60%)
+```
+
+👉 Without this, everything else is noise.
+
+---
+
+### 2️⃣ Monitoring must become **state-based**, not event-based
+
+You described this perfectly.
+
+You want logs that say:
+
+* Are we **considering a TP right now or not?**
+* If not → **why not**
+* If yes → **what blocked it**
+
+#### Required MONITORING heartbeat (every N cycles)
+
+```
+[MPGA | MONITORING | STATUS | HOLD]
+ROI: +62%
+Peak ROI: +154%
+Exhaustion: NOT ACTIVE (velocity stable)
+Support intact at 0.00012
+```
+
+This alone will fix **80% of your confusion**.
+
+---
+
+### 3️⃣ Enforce a **strict INFO vs DEBUG separation**
+
+This is non-negotiable.
+
+#### INFO (prod-visible)
+
+* Decisions
+* Pass / Block / Buy / Learning
+* TP / Exit / Hold (with reason)
+* Monitoring status
+
+#### DEBUG (opt-in)
+
+* RSI numbers
+* slopes
+* cache hits
+* raw indicators
+
+Right now DEBUG is leaking into INFO everywhere.
+
+---
+
+### 4️⃣ Token context must be **mandatory**
+
+No more:
+
+* truncated addresses
+* missing token names
+* implicit context
+
+Every log line must include:
+
+```
+[TOKEN | STAGE | SYSTEM | RESULT]
+```
+
+Anything without that **does not belong in INFO logs**.
+
+---
+
+## 🛑 What NOT to do yet
+
+Do **not**:
+
+* change entry logic again
+* tune thresholds
+* add more gates
+* loosen filters
+
+You will **make things worse** without visibility.
+
+---
+
+## 🎯 What I recommend you ask for NEXT (very specific)
+
+Tell the architect this (short version):
+
+> Before implementing changes, I want:
+>
+> 1. A list of **exact decision summary logs** you will add (copy-paste examples)
+> 2. The **monitoring heartbeat format**
+> 3. A list of logs that will be **demoted to DEBUG**
+> 4. Confirmation that **every INFO log includes token + stage**
+
+Only after you approve **that plan**, implementation starts.
+
+---
+
+## 🔍 When he asks you for prod grep keywords
+
+Here are the **only useful ones** you should care about later:
+
+* `| ENTRY | SUMMARY`
+* `| SUPER_AI | DECISION`
+* `| MONITORING | STATUS`
+* `| EXHAUSTION_LAYER`
+* `| PEAK_PROTECTION`
+* `| CONTINUATION_GATE | ❌ BLOCK`
+
+If logs can’t be debugged with those → logging is still broken.
+
+---
+
+## Final truth (important)
+
+You did **not** “break the bot”.
+
+You:
+
+* made it stricter
+* removed noise
+* exposed that you **cannot see what it’s doing**
+
+That’s progress — but now logging must catch up.
+
+Once logging is fixed, **entry problems will become obvious instead of emotional**.
+
+If you want, next I can:
+
+* review the architect’s proposed log formats
+* help you reject weak logging designs
+* or design a **minimal v1 logging spec** you can lock in
+
+You made the right call stopping here.

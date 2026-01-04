@@ -30,6 +30,12 @@ from typing import Dict, Any, Tuple, List, Optional
 logger = logging.getLogger("entry_gates")
 
 try:
+    from logging_utils import log_entry_summary
+    LOGGING_UTILS_AVAILABLE = True
+except ImportError:
+    LOGGING_UTILS_AVAILABLE = False
+
+try:
     from structure_gate import structure_gate, StructureQuality
     STRUCTURE_GATE_AVAILABLE = True
 except ImportError:
@@ -200,14 +206,36 @@ class EntryGates:
         token_data['entry_gate_hard_block'] = is_hard_block
         token_data['entry_gate_hard_block_reasons'] = hard_block_reasons
         
-        if passed:
-            logger.info(f"✅ All entry gates PASSED for {token_name}")
-        elif is_hard_block:
-            logger.warning(f"🛑 HARD BLOCK for {token_name}: {', '.join(hard_block_reasons)}")
-            logger.warning(f"   → NO signal will be sent (not even LEARNING)")
+        # 🔥 UNIFIED LOGGING: Single summary log line for easy debugging
+        # Format: [TOKEN | ENTRY | SUMMARY | RESULT]
+        all_gates = ['ATH', 'VOLUME', 'TECHNICAL', 'STRUCTURE', 'WYCKOFF', 'RSI', 'CONTINUATION']
+        passed_gates = [g for g in all_gates if not any(g in r.upper() for r in rejection_reasons)]
+        failed_gates = [r.split(':')[0] for r in rejection_reasons if r not in hard_block_reasons]
+        
+        if LOGGING_UTILS_AVAILABLE:
+            log_entry_summary(
+                token_name=token_name,
+                result="PASS" if passed else ("BLOCK" if is_hard_block else "LEARNING"),
+                passed_gates=passed_gates,
+                failed_gates=failed_gates,
+                hard_blocks=[r.split(':')[0] for r in hard_block_reasons],
+                details={
+                    'market_cap': token_data.get('market_cap', 0),
+                    'volume_5min': token_data.get('volume_5min', 0),
+                    'rsi': chart_data.get('indicators', {}).get('rsi', 0) if chart_data else 0
+                }
+            )
         else:
-            logger.warning(f"🚫 Entry gates FAILED for {token_name}: {', '.join(rejection_reasons)}")
-            logger.info(f"   → Soft block only - LEARNING signal may be sent")
+            # Fallback to original logging
+            if passed:
+                logger.info(f"[{token_name} | ENTRY | SUMMARY | ✅ PASS]")
+                logger.info(f"   ✅ Passed: {', '.join(passed_gates)}")
+            elif is_hard_block:
+                logger.warning(f"[{token_name} | ENTRY | SUMMARY | ❌ BLOCK]")
+                logger.warning(f"   🛑 Hard blocks: {', '.join(hard_block_reasons)}")
+            else:
+                logger.info(f"[{token_name} | ENTRY | SUMMARY | 📚 LEARNING]")
+                logger.info(f"   ⚠️ Soft fails: {', '.join(rejection_reasons)}")
         
         return passed, rejection_reasons, is_hard_block
     
