@@ -373,10 +373,9 @@ class RugCheckAdapter:
             )
             
             # 🔥 UNIFIED LOGGING
-            token_symbol = token_data.get('symbol', 'UNK') if isinstance(token_data, dict) else 'UNK'
-            if not token_symbol or token_symbol == 'UNK':
-                # Try to get from data if available
-                token_symbol = data.get('tokenMeta', {}).get('symbol', 'UNK')
+            token_symbol = token_address[:8] # Fallback
+            if 'tokenMeta' in data and 'symbol' in data['tokenMeta']:
+                token_symbol = data['tokenMeta']['symbol']
 
             from logging_utils import CheckResult, PipelineStage, DecisionResult
             status_emoji = DecisionResult.PASS if lp_status == LPLockStatus.LOCKED else (DecisionResult.BLOCK if lp_status == LPLockStatus.UNLOCKED else DecisionResult.WARNING)

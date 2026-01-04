@@ -52,6 +52,13 @@ class DecisionResult(Enum):
     WARNING = "⚠️ WARNING"
 
 
+class CheckResult(Enum):
+    """Result of a security check"""
+    PASS = "pass"
+    BLOCK = "block"
+    UNKNOWN = "unknown"
+
+
 def format_decision_log(
     token_name: str,
     stage: PipelineStage,
@@ -92,7 +99,7 @@ def format_decision_log(
 
 def log_security_summary(
     token_ticker: str,
-    result: CheckResult,
+    result: 'CheckResult',
     system: str,
     reason: str,
     details: Optional[Dict[str, Any]] = None

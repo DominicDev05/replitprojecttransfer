@@ -1,0 +1,96 @@
+2026-01-04 20:42:39.57
+9d0873a8
+User
+File "/home/runner/workspace/start_bot.py", line 114, in <module>
+2026-01-04 20:42:39.57
+9d0873a8
+User
+NameError: name 'CheckResult' is not defined
+2026-01-04 20:42:39.57
+9d0873a8
+User
+✅ Lock acquired - starting CRASH-PROOF bot (this worker is the master)
+2026-01-04 20:42:39.57
+9d0873a8
+User
+Traceback (most recent call last):
+2026-01-04 20:42:39.57
+9d0873a8
+User
+⏰ Waiting 60s before restart #2...
+2026-01-04 20:42:39.57
+9d0873a8
+User
+from super_ai_engine import initialize_super_ai, get_super_ai
+2026-01-04 20:42:39.57
+9d0873a8
+User
+File "/home/runner/workspace/main.py", line 204, in start_bot_thread
+2026-01-04 20:42:39.57
+9d0873a8
+User
+NameError: name 'CheckResult' is not defined
+2026-01-04 20:42:39.57
+9d0873a8
+User
+================================================================================
+2026-01-04 20:42:39.57
+9d0873a8
+User
+File "/home/runner/workspace/super_ai_engine.py", line 42, in <module>
+2026-01-04 20:42:39.57
+9d0873a8
+User
+🤖 Starting Solana memecoin trading bot...
+2026-01-04 20:42:39.57
+9d0873a8
+User
+from logging_utils import log_super_ai_decision
+2026-01-04 20:42:39.57
+9d0873a8
+User
+✅ Telegram Network Guard active - all unauthorized sends will be blocked
+2026-01-04 20:42:39.57
+9d0873a8
+User
+result: CheckResult,
+2026-01-04 20:42:39.57
+9d0873a8
+User
+🤖 Starting Solana memecoin trading bot...
+2026-01-04 20:42:39.57
+9d0873a8
+User
+🛡️ Installing Telegram Network Guard...
+2026-01-04 20:42:39.57
+9d0873a8
+User
+🚀 Running in DEPLOYMENT mode - web dashboard managed by Replit
+2026-01-04 20:42:39.57
+9d0873a8
+User
+================================================================================
+2026-01-04 20:42:39.57
+9d0873a8
+User
+🚀 DEPLOYMENT MODE DETECTED - Starting bot...
+2026-01-04 20:42:39.57
+9d0873a8
+User
+================================================================================
+2026-01-04 20:42:39.57
+9d0873a8
+User
+⏰ Waiting 30s before restart #1...
+2026-01-04 20:42:39.57
+9d0873a8
+User
+File "/home/runner/workspace/logging_utils.py", line 95, in <module>
+2026-01-04 20:42:39.57
+9d0873a8
+User
+File "/home/runner/workspace/super_ai_engine.py", line 42, in <module>
+2026-01-04 20:42:39.57
+9d0873a8
+User
+❌ Bot crashed (restart #2/50): name 'CheckResult' is not defined

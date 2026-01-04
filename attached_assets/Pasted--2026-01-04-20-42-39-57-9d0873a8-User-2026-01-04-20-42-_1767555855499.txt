@@ -1,0 +1,105 @@
+
+2026-01-04 20:42:39.57
+9d0873a8
+User
+^^^^^^^^^^^
+2026-01-04 20:42:39.57
+9d0873a8
+User
+🚀 Starting bot (attempt #1)...
+2026-01-04 20:42:39.57
+9d0873a8
+User
+File "/home/runner/workspace/logging_utils.py", line 95, in <module>
+2026-01-04 20:42:39.57
+9d0873a8
+User
+❌ CRASH LOGGED to /tmp/bot_crash.log: Bot crashed (restart #1/50): name 'CheckResult' is not defined
+2026-01-04 20:42:39.57
+9d0873a8
+User
+import start_bot
+2026-01-04 20:42:39.57
+9d0873a8
+User
+================================================================================
+2026-01-04 20:42:39.57
+9d0873a8
+User
+Stack trace:
+2026-01-04 20:42:39.57
+9d0873a8
+User
+❌ CRASH LOGGED to /tmp/bot_crash.log: Bot crashed (restart #2/50): name 'CheckResult' is not defined
+2026-01-04 20:42:39.57
+9d0873a8
+User
+🚀 Running in DEPLOYMENT mode - web dashboard managed by Replit
+2026-01-04 20:42:39.57
+9d0873a8
+User
+❌ Bot crashed (restart #1/50): name 'CheckResult' is not defined
+2026-01-04 20:42:39.57
+9d0873a8
+User
+✅ Trading channel (-1002949350483) protected from spam
+2026-01-04 20:42:39.57
+9d0873a8
+User
+✅ Web dashboard handled by deployment - skipping local verification
+2026-01-04 20:42:39.57
+9d0873a8
+User
+================================================================================
+2026-01-04 20:42:39.57
+9d0873a8
+User
+File "/home/runner/workspace/start_bot.py", line 114, in <module>
+2026-01-04 20:42:39.57
+9d0873a8
+User
+================================================================================
+2026-01-04 20:42:39.57
+9d0873a8
+User
+Stack trace:
+2026-01-04 20:42:39.57
+9d0873a8
+User
+File "/home/runner/workspace/main.py", line 204, in start_bot_thread
+2026-01-04 20:42:39.57
+9d0873a8
+User
+🚀 Starting bot (attempt #2)...
+2026-01-04 20:42:39.57
+9d0873a8
+User
+♻️ Auto-restarting bot in 60s...
+2026-01-04 20:42:39.57
+9d0873a8
+User
+✅ Web dashboard handled by deployment - skipping local verification
+2026-01-04 20:42:39.57
+9d0873a8
+User
+================================================================================
+2026-01-04 20:42:39.57
+9d0873a8
+User
+📝 Crash logs will be written to: /tmp/bot_crash.log
+2026-01-04 20:42:39.57
+9d0873a8
+User
+✅ Blocking old format reports with 'CONVERSION RATES' across ALL libraries
+2026-01-04 20:42:39.57
+9d0873a8
+User
+🚫 TELEGRAM UNIVERSAL BLOCKER ACTIVE
+2026-01-04 20:42:39.57
+9d0873a8
+User
+================================================================================
+2026-01-04 20:42:39.57
+9d0873a8
+User
+NameError: name 'CheckResult' is not defined

@@ -41,11 +41,7 @@ from enum import Enum
 logger = logging.getLogger(__name__)
 
 
-class CheckResult(Enum):
-    """Result of a security check"""
-    PASS = "pass"
-    BLOCK = "block"
-    UNKNOWN = "unknown"
+from logging_utils import CheckResult, DecisionResult
 
 
 @dataclass
@@ -219,7 +215,6 @@ class GoPlusAdapter:
             
             # 🔥 UNIFIED LOGGING
             token_symbol = getattr(self, 'last_symbol', 'UNK') # Fallback if not injected
-            from logging_utils import DecisionResult
             status_text = DecisionResult.PASS if result.result == CheckResult.PASS else (DecisionResult.BLOCK if result.result == CheckResult.BLOCK else DecisionResult.WARNING)
             
             logger.info(f"[{token_symbol} | SECURITY | GOPLUS | {status_text.value}]")
