@@ -1,0 +1,92 @@
+2026-01-04 20:56:10.85
+7c808b3e
+User
+2026-01-04 19:56:10,856 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] unit fogo_Layer1 SIDECHAin (mature, 11.8h): Volume ratio 160.38x, threshold 45.0x, all checks passed
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,890 - market_validator - INFO - 🚀 EARLY BREAKOUT DETECTED: 5min volume $200,600 allows reduced liquidity requirement
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,891 - market_validator - INFO - ✅ Market validation PASSED for 6uzBy8tm4zMatB8gKEBFvpPjbmMqCA3u6mF2XgTxsoxK
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,891 - start_bot - INFO - 📈 Analyzing chart trends for unit fogo_Layer1 SIDECHAin
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,891 - market_validator - INFO - 💧 Liquidity: $153,682.48
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,891 - chart_analyzer - INFO - 🔍 Starting chart analysis for 6uzBy8tm4zMatB8gKEBFvpPjbmMqCA3u6mF2XgTxsoxK
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,891 - start_bot - INFO - ✅ VOLUME STAGE PASSED: unit fogo_Layer1 SIDECHAin - Vol/MC: 160.4x, Liq/MC: 42.5%
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,891 - start_bot - INFO - ✅ Market validation PASSED: $360,595
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,891 - market_validator - INFO - 💰 Market Cap: $360,595.00
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,892 - chart_analyzer - INFO - Using cached price history for 6uzBy8tm4zMatB8gKEBFvpPjbmMqCA3u6mF2XgTxsoxK
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,892 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000096, peak_distance=-1.1%, h1_change=4.5%, velocity_h1=4.54%/hr, entry_signal=NEUTRAL
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,892 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=3
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,893 - chart_analyzer - INFO - Using cached 1m candles for 6uzBy8tm...: 59 candles
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,892 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,893 - chart_analyzer - INFO - 📊 S/R Analysis: Primary Support=$133.16756515 (strong), Primary Resistance=$134.03863661 (strong, historical)
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,893 - chart_analyzer - INFO - 📈 Resistance Ladder: 5 levels
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,894 - chart_analyzer - INFO - 📐 Diagonal: Using 59 1m candles for trendline detection
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,895 - chart_analyzer - INFO - 📐 Diagonal Analysis: pressure=-0.5, desc_res=True, asc_sup=True, breakout=bearish_diagonal_break
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,895 - chart_analyzer - INFO - 📐 Diagonal: pressure=-0.50 desc_res=True asc_sup=True breakout=bearish_diagonal_break
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,896 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,897 - pumpfun_security_gate - INFO - 📍 DEX Platform: ⚠️ PUMPSWAP (LP NOT guaranteed locked)
+2026-01-04 20:56:10.89
+7c808b3e
+User
+2026-01-04 19:56:10,897 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2026-01-04 20:56:11.04
+7c808b3e
+User
+2026-01-04 19:56:11,045 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Running for 6uzBy8tm (DEX=pumpswap, threshold=45%)
