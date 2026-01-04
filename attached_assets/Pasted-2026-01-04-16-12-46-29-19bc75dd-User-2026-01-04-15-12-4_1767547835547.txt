@@ -1,0 +1,56 @@
+2026-01-04 16:12:46.29
+19bc75dd
+User
+2026-01-04 15:12:46,298 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for niggerfish (hold)
+2026-01-04 16:13:53.96
+19bc75dd
+User
+2026-01-04 15:13:53,962 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for niggerfish - row added to ai_exit_decisions table
+2026-01-04 16:13:53.96
+19bc75dd
+User
+2026-01-04 15:13:53,964 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] niggerfish → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 1.00
+2026-01-04 16:14:26.21
+19bc75dd
+User
+2026-01-04 15:14:26,216 - token_monitoring_manager - INFO - 💰 niggerfish: +63.2% ROI ($0.00015120) | MC: $151,249
+2026-01-04 16:14:26.21
+19bc75dd
+User
+2026-01-04 15:14:26,215 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for niggerfish: MC=$151,249, Liquidity=$41,188 (Ratio: 3.7x)
+2026-01-04 16:14:50.01
+19bc75dd
+User
+2026-01-04 15:14:50,012 - ai_exit_decision_engine - INFO - 🛡️ PEAK PROTECTION CHECK [niggerfish]: max_roi=79.7%, current=63.2%, lost=16.6% (21% of peak)
+2026-01-04 16:14:50.30
+19bc75dd
+User
+2026-01-04 15:14:50,307 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for niggerfish: HIGH_POTENTIAL (44%)
+2026-01-04 16:14:57.66
+19bc75dd
+User
+2026-01-04 15:14:57,662 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for niggerfish (hold)
+2026-01-04 16:14:57.78
+19bc75dd
+User
+2026-01-04 15:14:57,786 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for niggerfish - row added to ai_exit_decisions table
+2026-01-04 16:14:57.78
+19bc75dd
+User
+2026-01-04 15:14:57,788 - token_monitoring_manager - INFO - 🧠 AI Decision for niggerfish: Hold position: no clear exit signals. ROI: +63.2%
+2026-01-04 16:16:14.59
+19bc75dd
+User
+2026-01-04 15:16:14,599 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for niggerfish (hold)
+2026-01-04 16:16:14.72
+19bc75dd
+User
+2026-01-04 15:16:14,722 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for niggerfish - row added to ai_exit_decisions table
+2026-01-04 16:16:14.72
+19bc75dd
+User
+2026-01-04 15:16:14,722 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for niggerfish
+2026-01-04 16:16:14.72
+19bc75dd
+User
+2026-01-04 15:16:14,724 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] niggerfish → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 1.00

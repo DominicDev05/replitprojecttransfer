@@ -1,0 +1,85 @@
+
+2026-01-04 13:52:29.99
+19bc75dd
+User
+2026-01-04 12:52:29,995 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for BOMP(pump) (TweetScout: 50 ≥ Required: 15, Need: 1/3)
+2026-01-04 13:52:29.99
+19bc75dd
+User
+2026-01-04 12:52:29,995 - social_verification - INFO - 📊 METRIC ANALYSIS for BOMP(pump) (🚀 Fresh Launch (≤$150K, <6h)):
+2026-01-04 13:52:29.99
+19bc75dd
+User
+2026-01-04 12:52:29,996 - social_verification - INFO - ✅ [SOCIAL_BONUS] BOMP(pump): Score=85/100, Boost=+15%, Tweets=10, Users=6
+2026-01-04 13:52:29.99
+19bc75dd
+User
+2026-01-04 12:52:29,997 - start_bot - INFO - 🧠 Analyzing historical patterns for BOMP(pump)
+2026-01-04 13:52:30.00
+19bc75dd
+User
+2026-01-04 12:52:30,001 - entry_gates - INFO - 🚪 Evaluating entry gates for BOMP(pump)...
+2026-01-04 13:52:30.00
+19bc75dd
+User
+2026-01-04 12:52:30,002 - entry_gates - INFO - ✅ RSI Gate [BOMP(pump)]: RSI=68.2 (healthy)
+2026-01-04 13:52:30.00
+19bc75dd
+User
+2026-01-04 12:52:30,003 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: BOMP(pump)
+2026-01-04 13:52:30.00
+19bc75dd
+User
+2026-01-04 12:52:30,005 - similarity_scorer - INFO - 🔍 [WINNER-BIASED] Starting analysis for BOMP(pump)
+2026-01-04 13:52:34.99
+19bc75dd
+User
+2026-01-04 12:52:34,993 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: BOMP(pump) (LEARNING, Score: 10, AI: 57.0%, Category: PATTERN_LEARNING)
+2026-01-04 13:52:34.99
+19bc75dd
+User
+2026-01-04 12:52:34,993 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for BOMP(pump) (LEARNING)
+2026-01-04 13:52:34.99
+19bc75dd
+User
+2026-01-04 12:52:34,993 - start_bot - INFO - 📤 Telegram signal sent for BOMP(pump)
+2026-01-04 13:52:35.84
+19bc75dd
+User
+2026-01-04 12:52:35,843 - start_bot - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for BOMP(pump) (signal_type=LEARNING)
+2026-01-04 13:52:35.84
+19bc75dd
+User
+2026-01-04 12:52:35,843 - start_bot - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.0001122, MC=$119391.5803545593, symbol=BOMP(p)
+2026-01-04 13:52:35.84
+19bc75dd
+User
+2026-01-04 12:52:35,844 - start_bot - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for BOMP(pump)...
+2026-01-04 13:52:36.15
+19bc75dd
+User
+2026-01-04 12:52:36,152 - token_monitoring_manager - INFO - 🆔 Started monitoring session 332f7acc... for BOMP(p)
+2026-01-04 13:52:36.15
+19bc75dd
+User
+2026-01-04 12:52:36,154 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for BOMP(p): [2.7, 4.5, 7.2]
+2026-01-04 13:52:36.15
+19bc75dd
+User
+2026-01-04 12:52:36,155 - token_monitoring_manager - INFO - 🔍 Started monitoring BOMP(p) (CfJxopGj...)
+2026-01-04 13:52:36.45
+19bc75dd
+User
+2026-01-04 12:52:36,458 - token_monitoring_manager - INFO - 🎯 Started monitoring BOMP(p) with 3 TP levels
+2026-01-04 13:52:36.45
+19bc75dd
+User
+2026-01-04 12:52:36,458 - token_monitoring_manager - INFO - 💾 [MONITORING_SESSION] Session 332f7acc... saved to database for BOMP(p)
+2026-01-04 13:52:36.45
+19bc75dd
+User
+2026-01-04 12:52:36,458 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for BOMP(p) (CfJxopGj...)
+2026-01-04 13:52:36.94
+19bc75dd
+User
+2026-01-04 12:52:36,945 - start_bot - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for BOMP(pump)

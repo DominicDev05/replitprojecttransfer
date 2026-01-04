@@ -1,0 +1,48 @@
+2026-01-04 16:38:19.58
+19bc75dd
+User
+2026-01-04 15:38:19,584 - token_monitoring_manager - INFO - 💰 niggerfish: +35.2% ROI ($0.00012530) | MC: $125,372
+2026-01-04 16:38:19.58
+19bc75dd
+User
+2026-01-04 15:38:19,584 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for niggerfish: MC=$125,372, Liquidity=$38,016 (Ratio: 3.3x)
+2026-01-04 16:39:03.73
+19bc75dd
+User
+2026-01-04 15:39:03,730 - token_monitoring_manager - INFO - 💰 niggerfish: +29.7% ROI ($0.00012020) | MC: $120,236
+2026-01-04 16:39:03.73
+19bc75dd
+User
+2026-01-04 15:39:03,730 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for niggerfish: MC=$120,236, Liquidity=$37,265 (Ratio: 3.2x)
+2026-01-04 16:39:24.75
+19bc75dd
+User
+2026-01-04 15:39:24,757 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 58 candles for niggerfish
+2026-01-04 16:39:25.25
+19bc75dd
+User
+2026-01-04 15:39:25,249 - ai_exit_decision_engine - ERROR - 🚨 niggerfish: Live price $0.00011930 is 22.4% below tracked support $0.00015365
+2026-01-04 16:40:55.08
+19bc75dd
+User
+2026-01-04 15:40:55,086 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating niggerfish - retry system candidate
+2026-01-04 16:40:55.08
+19bc75dd
+User
+2026-01-04 15:40:55,086 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: niggerfish
+2026-01-04 16:40:55.08
+19bc75dd
+User
+2026-01-04 15:40:55,088 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for niggerfish - allowing processing
+2026-01-04 16:40:55.08
+19bc75dd
+User
+2026-01-04 15:40:55,089 - start_bot - INFO - ⏭️ EARLY FILTER: niggerfish already has signal sent - skipping expensive processing
+2026-01-04 16:40:55.08
+19bc75dd
+User
+2026-01-04 15:40:55,089 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: niggerfish buy sent 5121.4s ago (TTL: 86400s)
+2026-01-04 16:42:22.64
+19bc75dd
+User
+2026-01-04 15:42:22,641 - token_monitoring_manager - INFO - 💰 niggerfish: +53.2% ROI ($0.00014200) | MC: $142,047

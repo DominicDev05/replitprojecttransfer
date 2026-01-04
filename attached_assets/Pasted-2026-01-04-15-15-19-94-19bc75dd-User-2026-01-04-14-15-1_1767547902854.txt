@@ -1,0 +1,96 @@
+2026-01-04 15:15:19.94
+19bc75dd
+User
+2026-01-04 14:15:19,942 - chart_analyzer - INFO - Using cached price history for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump
+2026-01-04 15:15:19.94
+19bc75dd
+User
+2026-01-04 14:15:19,942 - chart_analyzer - INFO - 🔍 Starting chart analysis for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump
+2026-01-04 15:15:37.69
+19bc75dd
+User
+2026-01-04 14:15:37,699 - start_bot - INFO - 💾 [DATABASE] Token: niggerfish (66drJVDRqig4...)
+2026-01-04 15:15:38.74
+19bc75dd
+User
+2026-01-04 14:15:38,742 - chart_analyzer - INFO - 🔍 Starting chart analysis for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump
+2026-01-04 15:15:40.04
+19bc75dd
+User
+2026-01-04 14:15:40,049 - chart_analyzer - INFO - Retrieved price history for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump: 4 data points
+2026-01-04 15:16:15.73
+19bc75dd
+User
+2026-01-04 14:16:15,730 - chart_analyzer - INFO - 🔍 Starting chart analysis for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump
+2026-01-04 15:16:16.19
+19bc75dd
+User
+2026-01-04 14:16:16,191 - chart_analyzer - INFO - Retrieved price history for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump: 4 data points
+2026-01-04 15:16:53.02
+19bc75dd
+User
+2026-01-04 14:16:53,025 - chart_analyzer - INFO - 🔍 Starting chart analysis for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump
+2026-01-04 15:16:53.48
+19bc75dd
+User
+2026-01-04 14:16:53,488 - chart_analyzer - INFO - Retrieved price history for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump: 4 data points
+2026-01-04 15:16:53.49
+19bc75dd
+User
+2026-01-04 14:16:53,493 - chart_analyzer - INFO - 🔍 Starting chart analysis for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump
+2026-01-04 15:16:53.95
+19bc75dd
+User
+2026-01-04 14:16:53,954 - chart_analyzer - INFO - Retrieved price history for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump: 4 data points
+2026-01-04 15:18:21.17
+19bc75dd
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump?timestamp=1767536400000",
+2026-01-04 15:18:21.17
+19bc75dd
+User
+2026-01-04 14:18:21,174 - chart_analyzer - INFO - 🔍 Starting chart analysis for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump
+2026-01-04 15:18:21.66
+19bc75dd
+User
+2026-01-04 14:18:21,663 - chart_analyzer - INFO - Retrieved price history for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump: 4 data points
+2026-01-04 15:18:22.09
+19bc75dd
+User
+2026-01-04 14:18:22,090 - chart_analyzer - INFO - 🔍 Starting chart analysis for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump
+2026-01-04 15:18:22.54
+19bc75dd
+User
+2026-01-04 14:18:22,547 - chart_analyzer - INFO - Retrieved price history for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump: 4 data points
+2026-01-04 15:19:20.68
+19bc75dd
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump?timestamp=1767536400000",
+2026-01-04 15:19:51.67
+19bc75dd
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump?timestamp=1767536400000",
+2026-01-04 15:19:51.67
+19bc75dd
+User
+2026-01-04 14:19:51,674 - chart_analyzer - INFO - 🔍 Starting chart analysis for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump
+2026-01-04 15:19:52.14
+19bc75dd
+User
+2026-01-04 14:19:52,141 - chart_analyzer - INFO - Retrieved price history for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump: 4 data points
+2026-01-04 15:19:52.14
+19bc75dd
+User
+2026-01-04 14:19:52,146 - chart_analyzer - INFO - 🔍 Starting chart analysis for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump
+2026-01-04 15:21:45.12
+19bc75dd
+User
+2026-01-04 14:21:45,126 - chart_analyzer - INFO - Retrieved price history for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump: 4 data points
+2026-01-04 15:22:15.68
+19bc75dd
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump?timestamp=1767536400000",
+2026-01-04 15:22:15.68
+19bc75dd
+User
+2026-01-04 14:22:15,681 - chart_analyzer - INFO - 🔍 Starting chart analysis for 66drJVDRqig4HsoGiSgeBJqqM7Cpo271X6K1c5qpump

@@ -1,0 +1,97 @@
+
+2026-01-04 13:52:37.74
+19bc75dd
+User
+2026-01-04 12:52:37,741 - start_bot - INFO - 💾 [DATABASE] Token: BOMP(pump) (CfJxopGjVVPW...)
+2026-01-04 13:52:38.22
+19bc75dd
+User
+2026-01-04 12:52:38,227 - unified_sender - INFO - Token: BOMP(pump), Session: 332f7acc-d01...
+2026-01-04 13:52:38.29
+19bc75dd
+User
+2026-01-04 12:52:38,290 - start_bot - INFO - ✅ Processed token: BOMP(pump)
+2026-01-04 13:52:42.02
+19bc75dd
+User
+2026-01-04 12:52:42,023 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for BOMP(pump): MC=$112,207, Liquidity=$33,090 (Ratio: 3.4x)
+2026-01-04 13:53:04.61
+19bc75dd
+User
+2026-01-04 12:53:04,611 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for BOMP(p): NORMAL (38%)
+2026-01-04 13:53:39.92
+19bc75dd
+User
+2026-01-04 12:53:39,921 - token_monitoring_manager - INFO - 💰 BOMP(p): +10.5% ROI ($0.00013190) | MC: $131,909
+2026-01-04 13:54:41.31
+19bc75dd
+User
+2026-01-04 12:54:41,315 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for BOMP(pump): MC=$127,554, Liquidity=$35,312 (Ratio: 3.6x)
+2026-01-04 13:54:50.85
+19bc75dd
+User
+2026-01-04 12:54:50,854 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for BOMP(p) (hold)
+2026-01-04 13:54:50.98
+19bc75dd
+User
+2026-01-04 12:54:50,983 - token_monitoring_manager - INFO - 🧠 AI Decision for BOMP(p): Hold position: early in potential move. ROI: +6.8%
+2026-01-04 13:55:57.48
+19bc75dd
+User
+2026-01-04 12:55:57,488 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for BOMP(pump): MC=$124,236, Liquidity=$34,851 (Ratio: 3.6x)
+2026-01-04 13:57:15.95
+19bc75dd
+User
+2026-01-04 12:57:15,957 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating BOMP(pump) - retry system candidate
+2026-01-04 13:57:15.95
+19bc75dd
+User
+2026-01-04 12:57:15,957 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: BOMP(pump)
+2026-01-04 13:57:15.96
+19bc75dd
+User
+2026-01-04 12:57:15,959 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for BOMP(pump) - allowing processing
+2026-01-04 13:57:15.96
+19bc75dd
+User
+2026-01-04 12:57:15,960 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: BOMP(pump) buy sent 282.2s ago (TTL: 86400s)
+2026-01-04 13:57:15.96
+19bc75dd
+User
+2026-01-04 12:57:15,961 - start_bot - INFO - ⏭️ EARLY FILTER: BOMP(pump) already has signal sent - skipping expensive processing
+2026-01-04 13:57:17.15
+19bc75dd
+User
+2026-01-04 12:57:17,156 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for BOMP(pump): MC=$135,975, Liquidity=$36,467 (Ratio: 3.7x)
+2026-01-04 13:57:17.15
+19bc75dd
+User
+2026-01-04 12:57:17,157 - token_monitoring_manager - INFO - 💰 BOMP(p): +13.9% ROI ($0.00013590) | MC: $135,975
+2026-01-04 13:57:19.59
+19bc75dd
+User
+2026-01-04 12:57:19,592 - ai_exit_decision_engine - INFO - 💾 Saved moonshot data for BOMP(p): NORMAL (40%)
+2026-01-04 13:57:27.13
+19bc75dd
+User
+2026-01-04 12:57:27,139 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for BOMP(p) - row added to ai_exit_decisions table
+2026-01-04 13:58:36.79
+19bc75dd
+User
+2026-01-04 12:58:36,799 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for BOMP(p) (hold)
+2026-01-04 13:58:36.92
+19bc75dd
+User
+2026-01-04 12:58:36,921 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for BOMP(p) - row added to ai_exit_decisions table
+2026-01-04 13:58:36.92
+19bc75dd
+User
+2026-01-04 12:58:36,923 - token_monitoring_manager - INFO - 🧠 AI Decision for BOMP(p): Hold position: strong momentum continues, early in potential move. ROI: +22.6%
+2026-01-04 13:59:40.53
+19bc75dd
+User
+2026-01-04 12:59:40,532 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 59 candles for BOMP(p)
+2026-01-04 13:59:48.89
+19bc75dd
+User
+2026-01-04 12:59:48,898 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] BOMP(pump) → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 1.00

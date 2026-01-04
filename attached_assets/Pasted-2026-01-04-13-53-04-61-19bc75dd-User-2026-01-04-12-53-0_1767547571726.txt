@@ -1,0 +1,64 @@
+2026-01-04 13:53:04.61
+19bc75dd
+User
+2026-01-04 12:53:04,612 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2026-01-04 13:53:10.01
+19bc75dd
+User
+2026-01-04 12:53:10,017 - micro_exhaustion_detector - INFO - ✅ Exhaustion check passed: SAFE (15/100)
+2026-01-04 14:08:25.14
+19bc75dd
+User
+2026-01-04 13:08:25,144 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2026-01-04 14:08:25.81
+19bc75dd
+User
+2026-01-04 13:08:25,811 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2026-01-04 14:08:32.46
+19bc75dd
+User
+2026-01-04 13:08:32,459 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2026-01-04 14:09:40.00
+19bc75dd
+User
+2026-01-04 13:09:40,006 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2026-01-04 14:09:40.69
+19bc75dd
+User
+2026-01-04 13:09:40,690 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2026-01-04 14:09:47.24
+19bc75dd
+User
+2026-01-04 13:09:47,248 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2026-01-04 14:11:04.77
+19bc75dd
+User
+2026-01-04 13:11:04,772 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2026-01-04 14:13:25.28
+19bc75dd
+User
+2026-01-04 13:13:25,282 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2026-01-04 14:52:04.78
+19bc75dd
+User
+2026-01-04 13:52:04,785 - exhaustion_detector - INFO - ⚠️ RSI OVERBOUGHT: 70.8 (pump may be exhausted)
+2026-01-04 15:15:40.73
+19bc75dd
+User
+2026-01-04 14:15:40,737 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2026-01-04 15:16:54.74
+19bc75dd
+User
+2026-01-04 14:16:54,747 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2026-01-04 15:23:10.65
+19bc75dd
+User
+2026-01-04 14:23:10,658 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2026-01-04 15:32:19.69
+19bc75dd
+User
+2026-01-04 14:32:19,699 - ai_exit_decision_engine - WARNING - ⚠️ Technical breakdown detected (exhaustion dominates)
+2026-01-04 16:04:46.12
+19bc75dd
+User
+2026-01-04 15:04:46,120 - micro_exhaustion_detector - INFO - ✅ Exhaustion check passed: SAFE (10/100)

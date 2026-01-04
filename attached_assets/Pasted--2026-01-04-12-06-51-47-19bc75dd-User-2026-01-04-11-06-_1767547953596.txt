@@ -1,0 +1,85 @@
+
+2026-01-04 12:06:51.47
+19bc75dd
+User
+2026-01-04 11:06:51,477 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Unifish at -96.3% ROI, reason: Death Spiral Pattern Detected (from_active_monitoring=True) - Signal type: SELL
+2026-01-04 12:06:54.68
+19bc75dd
+User
+2026-01-04 11:06:54,683 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -96.3% | TPs: 0
+2026-01-04 12:41:05.03
+19bc75dd
+User
+2026-01-04 11:41:05,034 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for Who is in the window (from active monitoring)
+2026-01-04 12:41:05.32
+19bc75dd
+User
+2026-01-04 11:41:05,329 - token_monitoring_manager - INFO - 💾 [DATABASE] SELL exit_signals write handled by send_full_exit (no duplicate write)
+2026-01-04 12:41:06.53
+19bc75dd
+User
+2026-01-04 11:41:06,537 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring Vance: SELL_SIGNAL
+2026-01-04 12:41:06.77
+19bc75dd
+User
+2026-01-04 11:41:06,773 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -59.4% | TPs: 0
+2026-01-04 14:22:49.98
+19bc75dd
+User
+2026-01-04 13:22:49,982 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring AfterParty: SELL_SIGNAL
+2026-01-04 14:22:50.22
+19bc75dd
+User
+2026-01-04 13:22:50,223 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -59.6% | TPs: 0
+2026-01-04 14:48:39.73
+19bc75dd
+User
+2026-01-04 13:48:39,733 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -43.0% | TPs: 0
+2026-01-04 15:56:29.79
+19bc75dd
+User
+2026-01-04 14:56:29,790 - unified_sender - ERROR - 🔍 [SELL DEBUG] entry_price=0.0001868, entry_market_cap=210647, price=0.0006255
+2026-01-04 15:56:29.79
+19bc75dd
+User
+2026-01-04 14:56:29,790 - unified_sender - ERROR - 🔍 [SELL DEBUG] token_data fields: ['address', 'name', 'symbol', 'market_cap', 'liquidity', 'price', 'entry_price', 'entry_market_cap', 'max_roi', 'entry_signal_type', 'conviction_score', 'ai_confidence', 'social_score', 'signal_category', 'diagonal_pressure', 'diagonal_breakout', 'diagonal_breakout_type', 'descending_resistance', 'ascending_support', 'trendlines_available']
+2026-01-04 15:56:29.79
+19bc75dd
+User
+2026-01-04 14:56:29,790 - unified_sender - ERROR - 🔍 [SELL DEBUG] max_roi=310.2270623365156, hours_held=None, tp_sequence=1
+2026-01-04 16:25:39.80
+19bc75dd
+User
+2026-01-04 15:25:39,808 - token_monitoring_manager - INFO - 💾 [DATABASE] Updating existing signal_history entry for SELL
+2026-01-04 16:25:40.05
+19bc75dd
+User
+2026-01-04 15:25:40,050 - token_monitoring_manager - INFO - 📊 [AI_CONFIDENCE DEBUG] Dr Disrespect SELL signal: ai_confidence from state = 25.0
+2026-01-04 16:25:40.05
+19bc75dd
+User
+2026-01-04 15:25:40,050 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Dr Disrespect at -58.6% ROI, reason: Emergency Failsafe: 89.9% drawdown at -58.6% ROI (Learned threshold) (from_active_monitoring=True) - Signal type: SELL
+2026-01-04 16:25:40.05
+19bc75dd
+User
+🚨 **SELL SIGNAL** 🚨
+2026-01-04 16:25:40.50
+19bc75dd
+User
+{"timestamp": "2026-01-04T15:25:40.504667", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **Dr Disrespect** (DD)\n📊 **Final ROI**: -58.6% (0.4x)\n🔻 **Reason**: Emergency Failsafe: 89.9% drawdown at -58.6% ROI (Learned threshold)\n⏱️ **Monitored**: 0.9 hours\n\n🔗 **Contrac", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5154, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767540340, "text": "🚨 SELL SIGNAL 🚨\n\n📉 Dr Disrespect (DD)\n📊 Final ROI: -58.6% (0.4x)\n🔻 Reason: Emergency Failsafe: 89.9% drawdown at -58.6% ROI (Learned threshold)\n⏱️ Monitored: 0.9 hours\n\n🔗 Contract: GvSkrFfQK9tWYFtGiaCqMtvxk2hi784sAYgtJxXpump\n📈 Final MC: $87K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 187, "length": 43, "type": "code"}]}}}
+2026-01-04 16:25:40.75
+19bc75dd
+User
+2026-01-04 15:25:40,756 - unified_sender - ERROR - 🔍 [TRACE] Calling _record_exit_to_database(exit_type='SELL', roi=-58.6%, hours=0.9093424601025052, tp_sequence=None)
+2026-01-04 16:25:40.75
+19bc75dd
+User
+2026-01-04 15:25:40,757 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Dr Disrespect, Type: SELL, ROI: -58.6%
+2026-01-04 16:25:40.75
+19bc75dd
+User
+2026-01-04 15:25:40,757 - unified_sender - ERROR - 🔥 [RETRY WRAPPER] ABOUT TO CALL _db_retry_with_engine_refresh for Dr Disrespect, exit_type=SELL
+2026-01-04 16:25:40.75
+19bc75dd
+User
+2026-01-04 15:25:40,756 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for Dr Disrespect, exit_type=SELL

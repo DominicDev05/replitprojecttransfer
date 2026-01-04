@@ -1,0 +1,89 @@
+2026-01-04 04:24:19,896 - token_monitoring_manager - INFO - 📊 [AI_CONFIDENCE DEBUG] Make Pump Great Again SELL signal: ai_confidence from state = 52.0
+2026-01-04 05:24:19.89
+19bc75dd
+User
+2026-01-04 04:24:19,896 - unified_sender - INFO - 🚀 [TRACE] send_full_exit CALLED for Make Pump Great Again at -40.2% ROI, reason: Emergency Failsafe: 63.0% drawdown at -40.2% ROI (Learned threshold) (from_active_monitoring=True) - Signal type: SELL
+2026-01-04 05:24:19.89
+19bc75dd
+User
+🚨 **SELL SIGNAL** 🚨
+2026-01-04 05:24:20.30
+19bc75dd
+User
+{"timestamp": "2026-01-04T04:24:20.308493", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **Make Pump Great Again** (MPGA)\n📊 **Final ROI**: -40.2% (0.6x)\n🔻 **Reason**: Emergency Failsafe: 63.0% drawdown at -40.2% ROI (Learned threshold)\n⏱️ **Monitored**: 3.1 hours\n\n🔗", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5129, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767500660, "text": "🚨 SELL SIGNAL 🚨\n\n📉 Make Pump Great Again (MPGA)\n📊 Final ROI: -40.2% (0.6x)\n🔻 Reason: Emergency Failsafe: 63.0% drawdown at -40.2% ROI (Learned threshold)\n⏱️ Monitored: 3.1 hours\n\n🔗 Contract: 8aTnDuDzgAxdaJBvCFHFCjKsycPq88m1kMVCCnHbpump\n📈 Final MC: $49K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 197, "length": 44, "type": "code"}]}}}
+2026-01-04 05:24:20.60
+19bc75dd
+User
+2026-01-04 04:24:20,609 - unified_sender - ERROR - 🔍 [TRACE] Calling _record_exit_to_database(exit_type='SELL', roi=-40.2%, hours=3.128725479576323, tp_sequence=None)
+2026-01-04 05:24:20.60
+19bc75dd
+User
+2026-01-04 04:24:20,609 - unified_sender - ERROR - 🔥 [FUNCTION ENTRY] _record_exit_to_database CALLED for Make Pump Great Again, exit_type=SELL
+2026-01-04 05:24:20.60
+19bc75dd
+User
+2026-01-04 04:24:20,609 - unified_sender - INFO - 💾 [DATABASE EXIT WRITE ATTEMPT] Token: Make Pump Great Again, Type: SELL, ROI: -40.2%
+2026-01-04 05:24:20.61
+19bc75dd
+User
+2026-01-04 04:24:20,609 - unified_sender - ERROR - 🔍 [SELL DEBUG] token_data fields: ['address', 'name', 'symbol', 'market_cap', 'liquidity', 'price', 'entry_price', 'entry_market_cap', 'max_roi', 'entry_signal_type', 'conviction_score', 'ai_confidence', 'social_score', 'signal_category', 'diagonal_pressure', 'diagonal_breakout', 'diagonal_breakout_type', 'descending_resistance', 'ascending_support', 'trendlines_available']
+2026-01-04 05:24:24.59
+19bc75dd
+User
+2026-01-04 04:24:24,598 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring MPGA: SELL_SIGNAL
+2026-01-04 05:24:24.88
+19bc75dd
+User
+2026-01-04 04:24:24,886 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -40.2% | TPs: 2
+2026-01-04 07:19:44.91
+19bc75dd
+User
+2026-01-04 06:19:44,911 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring BP: SELL_SIGNAL
+2026-01-04 07:19:45.15
+19bc75dd
+User
+2026-01-04 06:19:45,153 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -57.8% | TPs: 0
+2026-01-04 07:43:00.75
+19bc75dd
+User
+2026-01-04 06:43:00,755 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring Bloomer: SELL_SIGNAL
+2026-01-04 10:52:59.72
+19bc75dd
+User
+2026-01-04 09:52:59,728 - unified_sender - INFO - 📊 Metrics: Tracked SELL signal for Miao Ko
+2026-01-04 10:53:00.22
+19bc75dd
+User
+2026-01-04 09:53:00,225 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for Miao Ko (from active monitoring)
+2026-01-04 10:53:00.53
+19bc75dd
+User
+2026-01-04 09:53:00,530 - token_monitoring_manager - INFO - 💾 [DATABASE] SELL exit_signals write handled by send_full_exit (no duplicate write)
+2026-01-04 10:53:01.74
+19bc75dd
+User
+2026-01-04 09:53:01,747 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring Miao: SELL_SIGNAL
+2026-01-04 10:53:01.98
+19bc75dd
+User
+2026-01-04 09:53:01,989 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -43.1% | TPs: 0
+2026-01-04 11:46:35.28
+19bc75dd
+User
+2026-01-04 10:46:35,283 - unified_sender - INFO - 📊 Metrics: Tracked SELL signal for Oil Coin
+2026-01-04 11:46:35.76
+19bc75dd
+User
+2026-01-04 10:46:35,767 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for Oil Coin (from active monitoring)
+2026-01-04 11:46:36.08
+19bc75dd
+User
+2026-01-04 10:46:36,082 - token_monitoring_manager - INFO - 💾 [DATABASE] SELL exit_signals write handled by send_full_exit (no duplicate write)
+2026-01-04 11:46:36.69
+19bc75dd
+User
+2026-01-04 10:46:36,691 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring Oilcoin: SELL_SIGNAL
+2026-01-04 11:46:36.93
+19bc75dd
+User
+2026-01-04 10:46:36,934 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -97.0% | TPs: 0

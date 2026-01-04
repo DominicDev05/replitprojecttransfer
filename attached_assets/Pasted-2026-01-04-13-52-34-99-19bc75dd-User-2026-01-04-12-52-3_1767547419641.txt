@@ -1,0 +1,72 @@
+2026-01-04 13:52:34.99
+19bc75dd
+User
+2026-01-04 12:52:34,993 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for BOMP(pump) (LEARNING)
+2026-01-04 13:52:34.99
+19bc75dd
+User
+2026-01-04 12:52:34,993 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: BOMP(pump) (LEARNING, Score: 10, AI: 57.0%, Category: PATTERN_LEARNING)
+2026-01-04 13:52:35.84
+19bc75dd
+User
+2026-01-04 12:52:35,842 - start_bot - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2026-01-04 13:52:35.84
+19bc75dd
+User
+2026-01-04 12:52:35,843 - start_bot - INFO - 📚 [MONITORING STARTUP] Using CONSERVATIVE TP targets for LEARNING: [1.3, 1.5, 2.0]
+2026-01-04 13:52:35.84
+19bc75dd
+User
+2026-01-04 12:52:35,843 - start_bot - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for BOMP(pump) (signal_type=LEARNING)
+2026-01-04 13:52:36.45
+19bc75dd
+User
+2026-01-04 12:52:36,458 - chart_pattern_saver - INFO - Entry: $0.00011220 | MC: $119,391 | Signal: LEARNING
+2026-01-04 13:52:37.37
+19bc75dd
+User
+2026-01-04 12:52:37,372 - utils.discovery_deduplicator - INFO - ✅ Updated discovered token CfJxopGj... - signal_type=LEARNING, monitoring=TRUE, session_id=332f7acc-d01...
+2026-01-04 13:53:10.01
+19bc75dd
+User
+2026-01-04 12:53:10,017 - ai_rejection_logger - INFO - 🚫 AI REJECT: Groucho-Marxist Movement (7meZW8uL...), because Signal: LEARNING, Level: SAFE, Score: 15/100, Avoided: False, Reason: Exhaustion Score 15/100: RSI e
+2026-01-04 13:53:10.01
+19bc75dd
+User
+2026-01-04 12:53:10,016 - start_bot - INFO - 📚 LEARNING SIGNAL: Groucho-Marxist Movement - Approved for data collection
+2026-01-04 13:53:10.31
+19bc75dd
+User
+2026-01-04 12:53:10,319 - start_bot - INFO - 🎯 SIGNAL APPROVED: Groucho-Marxist Movement | LEARNING | Confidence: 35.0%
+2026-01-04 13:53:10.31
+19bc75dd
+User
+2026-01-04 12:53:10,319 - start_bot - INFO - 🎯 LEARNING SIGNAL: Groucho-Marxist Movement | LEARNING Mode | Confidence: 35.0%
+2026-01-04 13:53:10.34
+19bc75dd
+User
+2026-01-04 12:53:10,342 - pipeline_metrics_logger - INFO - 📊 AI decision logged: Groucho-Marxist Movement - PATTERN_LEARNING (35.0% confidence)
+2026-01-04 13:53:10.38
+19bc75dd
+User
+2026-01-04 12:53:10,380 - outcome_tracker - INFO - 🎯 Registered signal for tracking: Groucho-Marxist Movement (LEARNING, conviction 10)
+2026-01-04 13:53:10.38
+19bc75dd
+User
+2026-01-04 12:53:10,384 - start_bot - INFO - ✅ Preparing signal: Groucho-Marxist Movement - PATTERN_LEARNING (35.0% confidence)
+2026-01-04 13:53:10.38
+19bc75dd
+User
+2026-01-04 12:53:10,386 - signal_ratio_manager - INFO - 📊 RATIO TRACKING: PATTERN_LEARNING signal sent
+2026-01-04 13:53:10.38
+19bc75dd
+User
+2026-01-04 12:53:10,387 - start_bot - INFO - >>> TELEGRAM SEND PATH PREPARING: [start_bot.py] token=Groucho-Marxist Movement, signal_type=LEARNING
+2026-01-04 13:53:10.39
+19bc75dd
+User
+2026-01-04 12:53:10,392 - unified_sender - INFO - 📚 [LEARNING BYPASS] Skipping consensus check for Groucho-Marxist Movement - data collection signal
+2026-01-04 13:53:10.39
+19bc75dd
+User
+2026-01-04 12:53:10,392 - unified_sender - INFO - >>> TELEGRAM SEND PATH: [send_buy_signal] signal_type=LEARNING, token=Groucho-Marxist Movement

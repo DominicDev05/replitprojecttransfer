@@ -1,0 +1,105 @@
+
+2026-01-04 13:47:50.93
+19bc75dd
+User
+2026-01-04 12:47:50,939 - start_bot - INFO - 🔍 Real-time market validation for BOMP(pump)
+2026-01-04 13:47:50.93
+19bc75dd
+User
+2026-01-04 12:47:50,939 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $337,556 for BOMP(pump) (missing data)
+2026-01-04 13:47:50.93
+19bc75dd
+User
+2026-01-04 12:47:50,939 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $15,552 for BOMP(pump) (missing data)
+2026-01-04 13:47:50.93
+19bc75dd
+User
+2026-01-04 12:47:50,938 - start_bot - INFO - 💾 Saved BOMP(pump) (CfJxopGj...) to memory to prevent reprocessing
+2026-01-04 13:47:50.93
+19bc75dd
+User
+2026-01-04 12:47:50,939 - start_bot - INFO - 🔍 Verifying data with DexScreener for BOMP(pump)
+2026-01-04 13:47:50.93
+19bc75dd
+User
+2026-01-04 12:47:50,939 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for BOMP(pump) (missing data)
+2026-01-04 13:47:50.93
+19bc75dd
+User
+2026-01-04 12:47:50,939 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] BOMP(pump) (young, 1.5h): Volume ratio 3.80x, threshold 80.0x, all checks passed
+2026-01-04 13:47:50.93
+19bc75dd
+User
+2026-01-04 12:47:50,939 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $29,399 → $32,179 for BOMP(pump) (using accurate on-chain data (was $29,399))
+2026-01-04 13:47:50.93
+19bc75dd
+User
+2026-01-04 12:47:50,939 - start_bot - INFO - ✅ Data corrected by DexScreener for BOMP(pump)
+2026-01-04 13:47:50.97
+19bc75dd
+User
+2026-01-04 12:47:50,971 - start_bot - INFO - ✅ VOLUME STAGE PASSED: BOMP(pump) - Vol/MC: 3.8x, Liq/MC: 36.3%
+2026-01-04 13:47:50.97
+19bc75dd
+User
+2026-01-04 12:47:50,971 - start_bot - INFO - 📈 Analyzing chart trends for BOMP(pump)
+2026-01-04 13:47:55.16
+19bc75dd
+User
+2026-01-04 12:47:55,169 - start_bot - INFO - 🔄 RETRY ALLOWED: BOMP(pump) (CfJxopGj...) - discovered but never signaled/monitored
+2026-01-04 13:47:55.40
+19bc75dd
+User
+2026-01-04 12:47:55,405 - start_bot - INFO - ✅ FIRST TIME DISCOVERY: BOMP(pump) - Entry MC $88,748
+2026-01-04 13:47:55.88
+19bc75dd
+User
+2026-01-04 12:47:55,888 - start_bot - INFO - 📊 Running chart analysis for BOMP(pump)
+2026-01-04 13:47:55.89
+19bc75dd
+User
+2026-01-04 12:47:55,894 - start_bot - INFO - 🐦 Running social assessment for BOMP(pump)
+2026-01-04 13:47:55.89
+19bc75dd
+User
+2026-01-04 12:47:55,894 - social_verification - INFO - 🐦 Analyzing social activity for BOMP(pump) (BOMP(p))
+2026-01-04 13:47:55.89
+19bc75dd
+User
+2026-01-04 12:47:55,894 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='BOMPpump'
+2026-01-04 13:47:55.89
+19bc75dd
+User
+2026-01-04 12:47:55,894 - social_verification - INFO - 🔍 TweetScout search strategies for BOMP(pump): ['BOMPpump', 'BOMPp', '$BOMPp']
+2026-01-04 13:47:59.61
+19bc75dd
+User
+2026-01-04 12:47:59,618 - social_verification - WARNING - TweetScout API error 401 for '$BOMPp' on https://api.tweetscout.io/v2/search-tweets: {'message': 'ApiKey required'}
+2026-01-04 13:47:59.61
+19bc75dd
+User
+2026-01-04 12:47:59,619 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='$BOMPp'
+2026-01-04 13:52:18.20
+19bc75dd
+User
+2026-01-04 12:52:18,205 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating BOMP(pump) - retry system candidate
+2026-01-04 13:52:18.20
+19bc75dd
+User
+2026-01-04 12:52:18,205 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: BOMP(pump)
+2026-01-04 13:52:18.20
+19bc75dd
+User
+2026-01-04 12:52:18,206 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for BOMP(pump) - allowing processing
+2026-01-04 13:52:18.20
+19bc75dd
+User
+2026-01-04 12:52:18,208 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: BOMP(pump) passed all deduplication layers
+2026-01-04 13:52:18.20
+19bc75dd
+User
+2026-01-04 12:52:18,209 - start_bot - INFO - 🔍 Verifying data with DexScreener for BOMP(pump)
+2026-01-04 13:52:18.20
+19bc75dd
+User
+2026-01-04 12:52:18,209 - start_bot - INFO - 💾 Saved BOMP(pump) (CfJxopGj...) to memory to prevent reprocessing

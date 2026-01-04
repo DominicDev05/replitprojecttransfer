@@ -1,0 +1,100 @@
+2026-01-04 13:28:50.67
+19bc75dd
+User
+2026-01-04 12:28:50,671 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2026-01-04 13:28:59.72
+19bc75dd
+User
+2026-01-04 12:28:59,722 - adaptive_conviction_system - INFO - 🔒 FACTOR [Security 18%]: 0.0/100
+2026-01-04 13:28:59.72
+19bc75dd
+User
+2026-01-04 12:28:59,722 - adaptive_conviction_system - INFO - 📊 Historical ROI: 858 similar, win_rate=69.0%, avg_roi=22.2%, score=79.0
+2026-01-04 13:28:59.72
+19bc75dd
+User
+2026-01-04 12:28:59,722 - adaptive_conviction_system - INFO - 📊 FACTOR [Historical ROI 40%]: 79.0/100
+2026-01-04 13:28:59.72
+19bc75dd
+User
+2026-01-04 12:28:59,722 - adaptive_conviction_system - INFO - 💧 FACTOR [Liquidity 12%]: 90.0/100
+2026-01-04 13:28:59.72
+19bc75dd
+User
+2026-01-04 12:28:59,723 - adaptive_conviction_system - INFO - 🎯 WEIGHTED CONFIDENCE: 69.0% + ML(+0) = 69.0%
+2026-01-04 13:28:59.72
+19bc75dd
+User
+2026-01-04 12:28:59,722 - adaptive_conviction_system - INFO - 🐦 FACTOR [Social 12%]: 100.0/100
+2026-01-04 13:28:59.72
+19bc75dd
+User
+2026-01-04 12:28:59,722 - adaptive_conviction_system - INFO - 📈 FACTOR [S/R 18%]: 81.0/100
+2026-01-04 13:28:59.72
+19bc75dd
+User
+2026-01-04 12:28:59,723 - super_ai - INFO - 📊 [ONBOARDING MODE] Using relaxed thresholds: 50% confidence, 33% conviction
+2026-01-04 13:28:59.72
+19bc75dd
+User
+2026-01-04 12:28:59,725 - start_bot - INFO - Reasoning: AI confidence 28.0% and conviction 69.0% meet thresholds, but winner-biased pattern gate not met: Moderate pattern (77 winners, 43% weighted WR). Coll...
+2026-01-04 13:28:59.72
+19bc75dd
+User
+2026-01-04 12:28:59,725 - start_bot - INFO - 📊 AI learning fields added: conviction=10, lifecycle=None
+2026-01-04 13:28:59.72
+19bc75dd
+User
+2026-01-04 12:28:59,727 - unified_sender - INFO - 🔍 [DEBUG] super_ai_result keys: ['signal_type', 'confidence', 'confidence_factors', 'ai_reasoning', 'category', 'pattern_match_count', 'profitable_match_count', 'exploratory_match_count', 'historical_win_rate', 'avg_similarity_score', 'similarity_category_matches', 'similarity_breakdown', 'conviction_score', 'conviction_confidence', 'conviction_breakdown', 'ai_engine_version', 'chart_pattern_analysis']
+2026-01-04 13:28:59.72
+19bc75dd
+User
+2026-01-04 12:28:59,727 - unified_sender - INFO - 📊 [AI LEARNING] Saving conviction breakdown: ['factor_breakdown', 'weighted_confidence', 'ml_prediction', 'ml_adjustment', 'final_confidence', 'scoring_model', 'legacy_conviction']
+2026-01-04 13:32:09.86
+19bc75dd
+User
+2026-01-04 12:32:09,863 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2026-01-04 13:32:19.64
+19bc75dd
+User
+2026-01-04 12:32:19,639 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2026-01-04 13:32:24.63
+19bc75dd
+User
+2026-01-04 12:32:24,633 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2026-01-04 13:35:49.76
+19bc75dd
+User
+2026-01-04 12:35:49,764 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2026-01-04 13:43:15.59
+19bc75dd
+User
+2026-01-04 12:43:15,598 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2026-01-04 13:43:35.60
+19bc75dd
+User
+2026-01-04 12:43:35,603 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2026-01-04 13:47:10.91
+19bc75dd
+User
+2026-01-04 12:47:10,910 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2026-01-04 13:47:50.97
+19bc75dd
+User
+2026-01-04 12:47:50,978 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2026-01-04 13:52:19.67
+19bc75dd
+User
+2026-01-04 12:52:19,670 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2026-01-04 13:53:10.38
+19bc75dd
+User
+2026-01-04 12:53:10,380 - outcome_tracker - INFO - 🎯 Registered signal for tracking: Groucho-Marxist Movement (LEARNING, conviction 10)
+2026-01-04 13:53:10.38
+19bc75dd
+User
+2026-01-04 12:53:10,384 - start_bot - INFO - 🎯 Confidence calculated: conviction=10 → confidence=50.0%
+2026-01-04 13:53:10.70
+19bc75dd
+User
+🧠 AI Analysis: AI confidence 35.0% and conviction 69.2% meet threshold...

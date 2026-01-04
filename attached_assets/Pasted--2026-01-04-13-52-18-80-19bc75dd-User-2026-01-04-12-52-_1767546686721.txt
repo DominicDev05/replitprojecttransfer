@@ -1,0 +1,93 @@
+
+2026-01-04 13:52:18.80
+19bc75dd
+User
+2026-01-04 12:52:18,809 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for BOMP(pump): MC=$112,207, Liquidity=$33,090 (Ratio: 3.4x)
+2026-01-04 13:52:18.80
+19bc75dd
+User
+2026-01-04 12:52:18,809 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $34,125 → $33,090 for BOMP(pump) (using accurate on-chain data (was $34,125))
+2026-01-04 13:52:19.67
+19bc75dd
+User
+2026-01-04 12:52:19,669 - start_bot - INFO - 📊 CHART ANALYSIS: BOMP(pump) - bullish trend (score: 3, stage: growth)
+2026-01-04 13:52:19.67
+19bc75dd
+User
+2026-01-04 12:52:19,670 - start_bot - INFO - 🔒 Running Pump.fun security verification for BOMP(pump) (📅 Standard Mode)
+2026-01-04 13:52:25.52
+19bc75dd
+User
+2026-01-04 12:52:25,521 - start_bot - INFO - ✅ Security verification PASSED for BOMP(pump) (Risk score: 0/10, penalty: 0%)
+2026-01-04 13:52:26.68
+19bc75dd
+User
+2026-01-04 12:52:26,680 - start_bot - INFO - 🔄 RETRY ALLOWED: BOMP(pump) (CfJxopGj...) - discovered but never signaled/monitored
+2026-01-04 13:52:26.92
+19bc75dd
+User
+2026-01-04 12:52:26,927 - start_bot - INFO - ✅ FIRST TIME DISCOVERY: BOMP(pump) - Entry MC $119,392
+2026-01-04 13:52:27.41
+19bc75dd
+User
+2026-01-04 12:52:27,414 - start_bot - INFO - 📊 Running chart analysis for BOMP(pump)
+2026-01-04 13:52:27.42
+19bc75dd
+User
+2026-01-04 12:52:27,420 - social_verification - INFO - 🐦 Analyzing social activity for BOMP(pump) (BOMP(p))
+2026-01-04 13:52:27.42
+19bc75dd
+User
+2026-01-04 12:52:27,420 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='BOMPpump'
+2026-01-04 13:52:27.42
+19bc75dd
+User
+2026-01-04 12:52:27,420 - start_bot - INFO - 🐦 Running social assessment for BOMP(pump)
+2026-01-04 13:52:27.42
+19bc75dd
+User
+2026-01-04 12:52:27,420 - social_verification - INFO - 🔍 TweetScout search strategies for BOMP(pump): ['BOMPpump', 'BOMPp', '$BOMPp']
+2026-01-04 13:52:29.64
+19bc75dd
+User
+2026-01-04 12:52:29,647 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='$BOMPp'
+2026-01-04 13:52:29.64
+19bc75dd
+User
+2026-01-04 12:52:29,647 - social_verification - WARNING - TweetScout API error 401 for '$BOMPp' on https://api.tweetscout.io/v2/tweets/search: {'message': 'ApiKey required'}
+2026-01-04 13:52:29.82
+19bc75dd
+User
+2026-01-04 12:52:29,825 - social_verification - WARNING - TweetScout API error 401 for '$BOMPp' on https://api.tweetscout.io/v2/twitter/search: {'message': 'ApiKey required'}
+2026-01-04 13:52:29.82
+19bc75dd
+User
+2026-01-04 12:52:29,826 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='$BOMPp'
+2026-01-04 13:52:29.99
+19bc75dd
+User
+2026-01-04 12:52:29,993 - social_verification - WARNING - All TweetScout queries failed for BOMP(pump)
+2026-01-04 13:52:29.99
+19bc75dd
+User
+2026-01-04 12:52:29,992 - social_verification - WARNING - TweetScout API error 404 for '$BOMPp' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2026-01-04 13:52:29.99
+19bc75dd
+User
+2026-01-04 12:52:29,994 - social_verification - INFO - 🔧 REALISTIC Fallback scoring for BOMP(pump):
+2026-01-04 13:52:29.99
+19bc75dd
+User
+2026-01-04 12:52:29,994 - social_verification - INFO - 📊 No TweetScout data for BOMP(pump) - SOCIAL AS BONUS: proceeding with neutral score
+2026-01-04 13:52:29.99
+19bc75dd
+User
+2026-01-04 12:52:29,995 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for BOMP(pump) (TweetScout: 50 ≥ Required: 15, Need: 1/3)
+2026-01-04 13:52:29.99
+19bc75dd
+User
+2026-01-04 12:52:29,995 - social_verification - INFO - 📊 METRIC ANALYSIS for BOMP(pump) (🚀 Fresh Launch (≤$150K, <6h)):
+2026-01-04 13:52:29.99
+19bc75dd
+User
+2026-01-04 12:52:29,996 - social_verification - INFO - ✅ [SOCIAL_BONUS] BOMP(pump): Score=85/100, Boost=+15%, Tweets=10, Users=6
