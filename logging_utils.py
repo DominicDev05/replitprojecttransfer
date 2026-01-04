@@ -393,3 +393,47 @@ def log_support_break(
     lines.append(f"   📉 Break: {break_pct:.1f}% below support")
     
     logger.error('\n'.join(lines))
+
+
+def log_rejection_to_db(
+    token_address: str,
+    token_ticker: str,
+    rejection_stage: str,
+    rejection_reason: str,
+    market_cap: float = 0.0
+) -> bool:
+    """
+    Log a token rejection to the database for analysis.
+    
+    Stages: ENTRY_GATES, AI_ANALYSIS, CONVICTION
+    
+    Returns True if logged successfully, False on error.
+    """
+    try:
+        from app import db
+        from models import TokenRejection
+        from datetime import datetime
+        
+        rejection = TokenRejection(
+            token_address=token_address,
+            token_name=token_ticker,
+            token_symbol=token_ticker,
+            rejection_stage=rejection_stage,
+            rejection_reason=rejection_reason[:500],
+            rejection_timestamp=datetime.utcnow(),
+            market_cap=float(market_cap) if market_cap else 0.0
+        )
+        
+        db.session.add(rejection)
+        db.session.commit()
+        
+        logger.debug(f"[DB] Logged rejection: {token_ticker} | {rejection_stage} | {rejection_reason[:50]}...")
+        return True
+        
+    except Exception as e:
+        logger.error(f"[DB] Failed to log rejection: {e}")
+        try:
+            db.session.rollback()
+        except:
+            pass
+        return False
