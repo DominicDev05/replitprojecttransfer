@@ -48,6 +48,8 @@ The system utilizes a Flask-based web interface for managing API endpoints.
 ### Backend and Infrastructure
 The system is built on Flask with an event-driven, queue-based architecture, featuring self-healing design with API failure detection, circuit breakers, auto-restarts, and caching. It supports offline operation via persistent storage. PostgreSQL is used for data storage, including database-backed logging and JSON-based token memory with three-layer deduplication. A critical bug fix ensures that token exit data is consistently saved to the performance table.
 
+**Numpy Serialization Fix (Jan 4, 2026)**: Critical fix for "schema 'np' does not exist" PostgreSQL errors. numpy.float64 values were being serialized as literal 'np.float64(...)' strings. Added sanitize_for_db() and sanitize_dict_for_db()/sanitize_list_for_db() helper functions with recursive list/tuple/dict handling to convert all numpy types to native Python types before database insertion. Applied to both ExitSignal (unified_sender.py) and ExitChartPatterns (ai_exit_decision_engine.py) inserts.
+
 ## External Dependencies
 
 ### Primary APIs
