@@ -1,0 +1,92 @@
+2026-01-04 00:51:32.37
+126e197e
+User
+2026-01-03 23:51:32,372 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: MAKE PUMP GREAT AGAIN, Error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:51:32.37
+126e197e
+User
+psycopg2.errors.InvalidSchemaName: schema "np" does not exist
+2026-01-04 00:51:32.37
+126e197e
+User
+2026-01-03 23:51:32,372 - unified_sender - ERROR - ❌ [DATABASE] Full error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:54:54.50
+126e197e
+User
+2026-01-03 23:54:54,508 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: MAKE PUMP GREAT AGAIN, Error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:54:54.51
+126e197e
+User
+2026-01-03 23:54:54,509 - unified_sender - ERROR - ❌ [DATABASE] Full error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:54:54.51
+126e197e
+User
+psycopg2.errors.InvalidSchemaName: schema "np" does not exist
+2026-01-04 00:54:58.47
+126e197e
+User
+2026-01-03 23:54:58,474 - unified_sender - ERROR - ❌ Database error in exit_signal_write_MAKE PUMP GREAT AGAIN (attempt 4/5): (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:54:58.47
+126e197e
+User
+2026-01-03 23:54:58,474 - unified_sender - ERROR - ❌ UNDERLYING ERROR TYPE: InvalidSchemaName
+2026-01-04 00:55:03.17
+126e197e
+User
+2026-01-03 23:55:03,171 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: MAKE PUMP GREAT AGAIN, Error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:55:03.17
+126e197e
+User
+2026-01-03 23:55:03,171 - unified_sender - ERROR - ❌ [DATABASE] Full error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:55:03.84
+126e197e
+User
+2026-01-03 23:55:03,849 - unified_sender - ERROR - ❌ UNDERLYING ERROR TYPE: InvalidSchemaName
+2026-01-04 00:55:03.84
+126e197e
+User
+2026-01-03 23:55:03,849 - unified_sender - ERROR - ❌ Database error in exit_signal_write_MAKE PUMP GREAT AGAIN (attempt 5/5): (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:55:03.85
+126e197e
+User
+2026-01-03 23:55:03,851 - unified_sender - ERROR - 🚨 [EXIT WRITE] All retries failed for MAKE PUMP GREAT AGAIN: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:58:18.97
+126e197e
+User
+2026-01-03 23:58:18,975 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: MAKE PUMP GREAT AGAIN, Error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:58:18.98
+126e197e
+User
+2026-01-03 23:58:18,975 - unified_sender - ERROR - ❌ [DATABASE] Full error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:58:23.63
+126e197e
+User
+2026-01-03 23:58:23,638 - unified_sender - ERROR - ❌ Database error in exit_signal_write_MAKE PUMP GREAT AGAIN (attempt 3/5): (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:58:23.63
+126e197e
+User
+2026-01-03 23:58:23,638 - unified_sender - ERROR - ❌ UNDERLYING ERROR TYPE: InvalidSchemaName
+2026-01-04 00:58:26.32
+126e197e
+User
+2026-01-03 23:58:26,329 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: MAKE PUMP GREAT AGAIN, Error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:58:26.33
+126e197e
+User
+psycopg2.errors.InvalidSchemaName: schema "np" does not exist
+2026-01-04 00:58:26.33
+126e197e
+User
+2026-01-03 23:58:26,329 - unified_sender - ERROR - ❌ [DATABASE] Full error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:58:31.68
+126e197e
+User
+2026-01-03 23:58:31,685 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: MAKE PUMP GREAT AGAIN, Error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:58:31.69
+126e197e
+User
+2026-01-03 23:58:31,685 - unified_sender - ERROR - ❌ [DATABASE] Full error: (psycopg2.errors.InvalidSchemaName) schema "np" does not exist
+2026-01-04 00:58:31.69
+126e197e
+User
+psycopg2.errors.InvalidSchemaName: schema "np" does not exist
