@@ -30,10 +30,11 @@ from typing import Dict, Any, Tuple, List, Optional
 logger = logging.getLogger("entry_gates")
 
 try:
-    from logging_utils import log_entry_summary
+    from logging_utils import log_entry_summary, log_rejection_to_db
     LOGGING_UTILS_AVAILABLE = True
 except ImportError:
     LOGGING_UTILS_AVAILABLE = False
+    log_rejection_to_db = None
 
 try:
     from structure_gate import structure_gate, StructureQuality
@@ -236,6 +237,19 @@ class EntryGates:
             else:
                 logger.info(f"[{token_name} | ENTRY | SUMMARY | 📚 LEARNING]")
                 logger.info(f"   ⚠️ Soft fails: {', '.join(rejection_reasons)}")
+        
+        # 🔥 Log hard blocks to database for rejection analysis
+        if is_hard_block and log_rejection_to_db:
+            token_address = token_data.get('address', token_data.get('token_address', ''))
+            market_cap = token_data.get('market_cap', 0)
+            combined_reason = '; '.join(hard_block_reasons)
+            log_rejection_to_db(
+                token_address=token_address,
+                token_ticker=token_name,
+                rejection_stage='ENTRY_GATES',
+                rejection_reason=combined_reason,
+                market_cap=market_cap
+            )
         
         return passed, rejection_reasons, is_hard_block
     

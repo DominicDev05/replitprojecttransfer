@@ -39,10 +39,11 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("super_ai")
 
 try:
-    from logging_utils import log_super_ai_decision
+    from logging_utils import log_super_ai_decision, log_rejection_to_db
     LOGGING_UTILS_AVAILABLE = True
 except ImportError:
     LOGGING_UTILS_AVAILABLE = False
+    log_rejection_to_db = None
 
 # 🆕 Onboarding mode integration (Dec 3, 2025) - User approved
 # Allows dynamic threshold adjustment during data collection phase
@@ -886,6 +887,32 @@ class SuperAIEngine:
                 logger.info(f"   Conviction Score: {conviction_confidence:.0f}")
                 logger.info(f"   Pattern Matches: {matched_count} ({pattern_result.get('win_rate', 0):.0%} win rate)")
                 logger.info(f"   Factors: {', '.join(confidence_factors[:3])}")
+            
+            # 🔥 Log AI/Conviction rejections to database for analysis
+            if log_rejection_to_db and signal_type != "BUY":
+                token_address = token_data.get('address', token_data.get('token_address', ''))
+                market_cap = token_data.get('market_cap', 0)
+                
+                if category == "CONVICTION_LEARNING":
+                    rejection_stage = "CONVICTION"
+                    rejection_reason = f"Conviction {conviction_confidence:.1f}% below {min_conviction_pct:.0f}% threshold (confidence was {final_confidence:.1f}%)"
+                elif category == "PATTERN_LEARNING":
+                    rejection_stage = "AI_ANALYSIS"
+                    rejection_reason = f"Pattern gate failed: {pattern_result.get('routing_reason', 'insufficient matches')} (confidence {final_confidence:.1f}%)"
+                elif final_confidence < min_confidence:
+                    rejection_stage = "AI_ANALYSIS"
+                    rejection_reason = f"AI confidence {final_confidence:.1f}% below {min_confidence}% threshold"
+                else:
+                    rejection_stage = None
+                
+                if rejection_stage:
+                    log_rejection_to_db(
+                        token_address=token_address,
+                        token_ticker=token_name,
+                        rejection_stage=rejection_stage,
+                        rejection_reason=rejection_reason,
+                        market_cap=market_cap
+                    )
             
             return result
             
