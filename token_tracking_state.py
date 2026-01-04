@@ -144,6 +144,19 @@ class TrackingState:
     last_tp_roi: float = 0  # ROI when last TP was taken (prevent taking next TP at lower price)
     last_tp_market_cap: float = 0  # Market cap when last TP was taken
     
+    # ============================================================
+    # EXHAUSTION EXIT SYSTEM (Jan 4, 2026) - ANTICIPATORY EXITS
+    # Sell INTO strength, not AFTER weakness
+    # Expert diagnosis: Previous system only reacted after damage was done
+    # ============================================================
+    exhaustion_tp_fired: bool = False  # Single-fire flag - exhaustion TP only fires ONCE per token
+    velocity_history: Optional[List[Dict[str, float]]] = None  # [{timestamp, roi, price_slope}] for deceleration detection
+    previous_price_slope: float = 0  # Store previous slope for relative deceleration check
+    session_high_price: float = 0  # Session high for ATH proximity detection
+    session_high_timestamp: float = 0  # When session high was hit
+    last_rsi_value: float = 50  # Track RSI for flattening detection
+    rsi_was_high: bool = False  # Track if RSI was previously high (for divergence)
+    
     def __post_init__(self):
         """Initialize default values after creation"""
         if self.monitoring_deadline == 0:

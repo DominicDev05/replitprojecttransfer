@@ -92,6 +92,288 @@ class ConfluenceExitScorer:
     def __init__(self):
         logger.info("🎯 ConfluenceExitScorer initialized")
     
+    # ============================================================
+    # 🔥 EXHAUSTION EXIT SYSTEM (Jan 4, 2026) - ANTICIPATORY EXITS
+    # ============================================================
+    # Expert diagnosis: "Pros sell INTO strength, not AFTER weakness"
+    # This layer runs BEFORE confluence scoring and BYPASSES HOLD override
+    # Triggers partial TP (max 50%) when exhaustion signals appear at high ROI
+    # Single-fire: Exhaustion TP fires ONCE per token
+    # ============================================================
+    
+    def check_exhaustion_exit(
+        self,
+        tracking_state: Any,
+        chart_analysis: Dict[str, Any],
+        current_price: float,
+        current_roi: float,
+    ) -> Optional[ConfluenceResult]:
+        """
+        🔥 ANTICIPATORY EXIT: Check for exhaustion signals BEFORE price falls.
+        
+        This is the missing layer that fixes MPGA-type failures where the bot
+        held through +154% peak and only sold at +51% after losing 67% of gains.
+        
+        Expert rules:
+        - Runs BEFORE confluence scoring
+        - BYPASSES HOLD override completely (no -30 penalty)
+        - Only fires when ROI > 80% AND exhaustion signals present
+        - Single-fire per token (exhaustion_tp_fired flag)
+        - Max TP50 (never full exit from exhaustion alone)
+        - Uses RELATIVE slope detection (deceleration, not absolute weakness)
+        
+        Returns:
+            ConfluenceResult if exhaustion TP triggered, None to continue normal scoring
+        """
+        try:
+            # Check single-fire flag
+            exhaustion_already_fired = getattr(tracking_state, 'exhaustion_tp_fired', False)
+            if exhaustion_already_fired:
+                return None  # Already fired - skip exhaustion layer
+            
+            # Only trigger at high ROI (minimum 80%)
+            if current_roi < 80:
+                return None  # ROI too low for exhaustion exit
+            
+            # Get exhaustion signals
+            exhaustion_score = 0
+            exhaustion_signals = []
+            
+            # ============================================================
+            # EXHAUSTION SIGNAL 1: Velocity Decay (1hr vs 5min momentum)
+            # If 1hr change is +200% but 5min is only +14%, momentum is dying
+            # ============================================================
+            h1_change = chart_analysis.get('price_change_1h', 0) or 0
+            m5_change = chart_analysis.get('price_change_5m', 0) or 0
+            
+            # Velocity decay: 1hr pumped but 5min is weak
+            if h1_change > 100 and m5_change < 20:
+                velocity_decay = True
+                exhaustion_score += 25
+                exhaustion_signals.append(f"Velocity decay: +{h1_change:.0f}% 1h but only +{m5_change:.1f}% 5m")
+                logger.info(f"🔥 EXHAUSTION: Velocity decay detected (+{h1_change:.0f}% 1h, +{m5_change:.1f}% 5m)")
+            elif h1_change > 50 and m5_change < 10:
+                velocity_decay = True
+                exhaustion_score += 15
+                exhaustion_signals.append(f"Velocity decay: +{h1_change:.0f}% 1h but only +{m5_change:.1f}% 5m")
+            else:
+                velocity_decay = False
+            
+            # ============================================================
+            # EXHAUSTION SIGNAL 2: RSI Flattening (RSI high but not accelerating)
+            # ============================================================
+            indicators = chart_analysis.get('indicators', {})
+            current_rsi = indicators.get('rsi', 50)
+            last_rsi = getattr(tracking_state, 'last_rsi_value', 50)
+            rsi_was_high = getattr(tracking_state, 'rsi_was_high', False)
+            
+            # Update tracking state for next cycle
+            if hasattr(tracking_state, 'last_rsi_value'):
+                tracking_state.last_rsi_value = current_rsi
+            if hasattr(tracking_state, 'rsi_was_high'):
+                tracking_state.rsi_was_high = current_rsi >= 70
+            
+            # RSI flattening: Was high (>70), still high, but not making new highs
+            rsi_flattening = False
+            if rsi_was_high and current_rsi >= 70 and current_rsi < last_rsi:
+                rsi_flattening = True
+                exhaustion_score += 20
+                exhaustion_signals.append(f"RSI flattening: was {last_rsi:.0f}, now {current_rsi:.0f}")
+                logger.info(f"🔥 EXHAUSTION: RSI flattening (was {last_rsi:.0f}, now {current_rsi:.0f})")
+            elif current_rsi >= 80:
+                # Extremely overbought - add some points
+                exhaustion_score += 10
+                exhaustion_signals.append(f"RSI extremely overbought: {current_rsi:.0f}")
+            
+            # ============================================================
+            # EXHAUSTION SIGNAL 3: Parabolic Structure (extreme slope loss)
+            # ============================================================
+            price_slope = chart_analysis.get('price_slope', 0) or 0
+            previous_slope = getattr(tracking_state, 'previous_price_slope', 0)
+            
+            # Update tracking state for next cycle
+            if hasattr(tracking_state, 'previous_price_slope'):
+                tracking_state.previous_price_slope = price_slope
+            
+            # RELATIVE deceleration: slope < 60% of previous slope = losing steam
+            parabolic_loss = False
+            if previous_slope > 0.5 and price_slope > 0:  # Was in strong uptrend
+                if price_slope < previous_slope * 0.6:  # Lost 40%+ of momentum
+                    parabolic_loss = True
+                    exhaustion_score += 25
+                    exhaustion_signals.append(f"Parabolic momentum loss: slope {previous_slope:.2f}→{price_slope:.2f}")
+                    logger.info(f"🔥 EXHAUSTION: Parabolic loss (slope {previous_slope:.2f}→{price_slope:.2f})")
+            
+            # ============================================================
+            # EXHAUSTION SIGNAL 4: ATH Proximity + Stall
+            # Price near session high but momentum dying
+            # ============================================================
+            max_price = getattr(tracking_state, 'max_price_seen', current_price)
+            session_high = getattr(tracking_state, 'session_high_price', 0)
+            
+            # Update session high if we're making new highs
+            if current_price > session_high:
+                if hasattr(tracking_state, 'session_high_price'):
+                    tracking_state.session_high_price = current_price
+                if hasattr(tracking_state, 'session_high_timestamp'):
+                    tracking_state.session_high_timestamp = time.time()
+                session_high = current_price
+            
+            ath_proximity = False
+            if session_high > 0:
+                distance_from_high_pct = ((session_high - current_price) / session_high) * 100
+                # Within 5% of session high AND any other exhaustion signal
+                if distance_from_high_pct < 5 and (velocity_decay or rsi_flattening):
+                    ath_proximity = True
+                    exhaustion_score += 15
+                    exhaustion_signals.append(f"ATH proximity with exhaustion: {distance_from_high_pct:.1f}% from high")
+                    logger.info(f"🔥 EXHAUSTION: Near ATH ({distance_from_high_pct:.1f}% away) with exhaustion signals")
+            
+            # ============================================================
+            # DECISION: Trigger exhaustion TP if score meets threshold
+            # ============================================================
+            # Threshold is ROI-scaled: higher ROI = lower threshold needed
+            if current_roi >= 150:
+                exhaustion_threshold = 30  # Easier trigger at 150%+
+            elif current_roi >= 100:
+                exhaustion_threshold = 40
+            else:  # 80-100% ROI
+                exhaustion_threshold = 50
+            
+            logger.info(f"📊 EXHAUSTION SCORE: {exhaustion_score}/100 (threshold: {exhaustion_threshold}, ROI: {current_roi:.1f}%)")
+            
+            if exhaustion_score >= exhaustion_threshold:
+                # 🔥 TRIGGER EXHAUSTION TP
+                logger.warning(f"🔥🔥🔥 EXHAUSTION TP TRIGGERED: Score {exhaustion_score} >= {exhaustion_threshold}")
+                logger.warning(f"   📈 ROI: {current_roi:.1f}%")
+                logger.warning(f"   🎯 Signals: {', '.join(exhaustion_signals)}")
+                
+                # Set single-fire flag
+                if hasattr(tracking_state, 'exhaustion_tp_fired'):
+                    tracking_state.exhaustion_tp_fired = True
+                
+                # Determine TP level: 25% or 50% based on score
+                if exhaustion_score >= 60 or current_roi >= 150:
+                    action = ExitAction.PARTIAL_50
+                    tp_level = "50%"
+                else:
+                    action = ExitAction.PARTIAL_25
+                    tp_level = "25%"
+                
+                return ConfluenceResult(
+                    total_score=float(exhaustion_score),
+                    action=action,
+                    signal_breakdown={'exhaustion_exit': float(exhaustion_score)},
+                    hold_override_active=False,  # BYPASSES HOLD override
+                    hold_override_reason="",
+                    hold_override_penalty=0,
+                    confidence=0.85,
+                    reasoning=f"🔥 EXHAUSTION TP ({tp_level}): {', '.join(exhaustion_signals)} | ROI={current_roi:.1f}%"
+                )
+            
+            return None  # No exhaustion TP - continue to normal confluence
+            
+        except Exception as e:
+            logger.error(f"Error in exhaustion exit check: {e}", exc_info=True)
+            return None  # Fail-open: continue to normal confluence on error
+    
+    def check_peak_protection(
+        self,
+        tracking_state: Any,
+        current_price: float,
+        current_roi: float,
+    ) -> Optional[ConfluenceResult]:
+        """
+        🔥 PROACTIVE PEAK PROTECTION (Jan 4, 2026) - DAMAGE CONTROL LAYER
+        
+        When exhaustion exit didn't fire (or already fired), this layer protects
+        remaining gains by triggering TPs when drawdown from peak is too large.
+        
+        Expert rules:
+        - Tiered drawdown thresholds based on peak ROI
+        - Peak > 100% ROI: Trigger at 25% drawdown from peak
+        - Peak > 200% ROI: Trigger at 20% drawdown from peak  
+        - BYPASSES HOLD override (damage control takes priority)
+        - Separate from exhaustion TP (can trigger after exhaustion already fired)
+        
+        Example: MPGA peaked at +154%, this would trigger at 115% ROI (25% drawdown)
+        instead of waiting until +51% where 67% of gains were lost.
+        
+        Returns:
+            ConfluenceResult if peak protection triggered, None to continue normal scoring
+        """
+        try:
+            max_price = getattr(tracking_state, 'max_price_seen', current_price)
+            entry_price = getattr(tracking_state, 'entry_price', current_price)
+            
+            if max_price <= entry_price or entry_price <= 0:
+                return None  # No meaningful peak yet
+            
+            # Calculate peak ROI (what we COULD have had)
+            peak_roi = ((max_price - entry_price) / entry_price) * 100
+            
+            # Only trigger peak protection if we had significant gains (peak > 100%)
+            if peak_roi < 100:
+                return None  # Peak too low - let normal confluence handle
+            
+            # Calculate drawdown from peak
+            if max_price > 0:
+                drawdown_from_peak_pct = ((max_price - current_price) / max_price) * 100
+            else:
+                return None
+            
+            # Calculate how much of peak gains we've lost
+            gains_lost_pct = ((peak_roi - current_roi) / peak_roi) * 100 if peak_roi > 0 else 0
+            
+            # Tiered thresholds based on peak ROI
+            if peak_roi >= 200:
+                # Very high peak: protect earlier (20% drawdown threshold)
+                drawdown_threshold = 20
+                gains_lost_threshold = 30
+            elif peak_roi >= 150:
+                # High peak: moderate protection (25% drawdown)
+                drawdown_threshold = 25
+                gains_lost_threshold = 35
+            else:  # peak_roi >= 100
+                # Good peak: standard protection (30% drawdown)
+                drawdown_threshold = 30
+                gains_lost_threshold = 40
+            
+            logger.debug(f"📉 PEAK PROTECTION: peak={peak_roi:.1f}%, current={current_roi:.1f}%, "
+                        f"drawdown={drawdown_from_peak_pct:.1f}%, gains_lost={gains_lost_pct:.1f}%")
+            
+            # Trigger if drawdown exceeds threshold AND we still have gains
+            if drawdown_from_peak_pct >= drawdown_threshold and current_roi > 30:
+                logger.warning(f"🛡️ PEAK PROTECTION TRIGGERED!")
+                logger.warning(f"   📈 Peak ROI: {peak_roi:.1f}% → Current: {current_roi:.1f}%")
+                logger.warning(f"   📉 Drawdown from peak: {drawdown_from_peak_pct:.1f}% (threshold: {drawdown_threshold}%)")
+                logger.warning(f"   💔 Gains lost: {gains_lost_pct:.1f}%")
+                
+                # Determine TP level based on severity
+                if gains_lost_pct >= 50 or drawdown_from_peak_pct >= 35:
+                    action = ExitAction.PARTIAL_50
+                    tp_level = "50%"
+                else:
+                    action = ExitAction.PARTIAL_25
+                    tp_level = "25%"
+                
+                return ConfluenceResult(
+                    total_score=60.0,
+                    action=action,
+                    signal_breakdown={'peak_protection': 60.0},
+                    hold_override_active=False,  # BYPASSES HOLD override
+                    hold_override_reason="",
+                    hold_override_penalty=0,
+                    confidence=0.80,
+                    reasoning=f"🛡️ PEAK PROTECTION ({tp_level}): Drawdown {drawdown_from_peak_pct:.1f}% from peak, lost {gains_lost_pct:.1f}% of gains (peak {peak_roi:.1f}% → current {current_roi:.1f}%)"
+                )
+            
+            return None  # No peak protection triggered - continue to normal confluence
+            
+        except Exception as e:
+            logger.error(f"Error in peak protection check: {e}", exc_info=True)
+            return None  # Fail-open: continue to normal confluence on error
+    
     def calculate_score(
         self,
         tracking_state: Any,
@@ -111,6 +393,26 @@ class ConfluenceExitScorer:
         Returns:
             ConfluenceResult with score, action, and breakdown
         """
+        # ============================================================
+        # 🔥 EXHAUSTION EXIT: Check FIRST, before confluence scoring
+        # This is the anticipatory layer that sells INTO strength
+        # ============================================================
+        exhaustion_result = self.check_exhaustion_exit(
+            tracking_state, chart_analysis, current_price, current_roi
+        )
+        if exhaustion_result is not None:
+            return exhaustion_result  # Early return - exhaustion TP triggered
+        
+        # ============================================================
+        # 🛡️ PEAK PROTECTION: Check SECOND - damage control layer
+        # Triggers when significant gains have been lost from peak
+        # ============================================================
+        peak_protection_result = self.check_peak_protection(
+            tracking_state, current_price, current_roi
+        )
+        if peak_protection_result is not None:
+            return peak_protection_result  # Early return - peak protection triggered
+        
         signal_breakdown = {}
         hold_override_active = False
         hold_override_reason = ""
