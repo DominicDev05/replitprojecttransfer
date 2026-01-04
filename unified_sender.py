@@ -25,6 +25,75 @@ from sqlalchemy import exc as sqlalchemy_exc
 
 logger = logging.getLogger(__name__)
 
+
+def sanitize_for_db(value):
+    """
+    🔥 FIX Jan 4, 2026: Sanitize numpy types to native Python types for database insertion.
+    
+    Root cause: numpy.float64 values were being serialized as literal 'np.float64(...)' 
+    strings in SQL INSERT statements, causing "schema 'np' does not exist" errors.
+    """
+    if value is None:
+        return None
+    
+    type_name = type(value).__name__
+    module_name = type(value).__module__
+    
+    if module_name == 'numpy' or type_name.startswith('float') or type_name.startswith('int'):
+        if hasattr(value, 'item'):
+            try:
+                return value.item()
+            except (ValueError, AttributeError):
+                pass
+    
+    if type_name in ('float64', 'float32', 'float16', 'float_'):
+        return float(value)
+    if type_name in ('int64', 'int32', 'int16', 'int8', 'int_', 'uint64', 'uint32', 'uint16', 'uint8'):
+        return int(value)
+    if type_name in ('bool_', 'bool8'):
+        return bool(value)
+    
+    if isinstance(value, (int, float, bool, str)):
+        return value
+    
+    try:
+        if hasattr(value, '__float__'):
+            return float(value)
+    except (TypeError, ValueError):
+        pass
+    
+    return value
+
+
+def sanitize_list_for_db(data: list) -> list:
+    """Recursively sanitize all values in a list for database insertion."""
+    if data is None:
+        return []
+    result = []
+    for value in data:
+        if isinstance(value, dict):
+            result.append(sanitize_dict_for_db(value))
+        elif isinstance(value, (list, tuple)):
+            result.append(sanitize_list_for_db(list(value)))
+        else:
+            result.append(sanitize_for_db(value))
+    return result
+
+
+def sanitize_dict_for_db(data: dict) -> dict:
+    """Recursively sanitize all values in a dictionary for database insertion."""
+    if data is None:
+        return {}
+    result = {}
+    for key, value in data.items():
+        if isinstance(value, dict):
+            result[key] = sanitize_dict_for_db(value)
+        elif isinstance(value, (list, tuple)):
+            result[key] = sanitize_list_for_db(list(value))
+        else:
+            result[key] = sanitize_for_db(value)
+    return result
+
 def _db_retry_with_engine_refresh(operation_func, operation_name: str, max_retries: int = 3, base_delay: float = 0.5):
     """
     🔥 CENTRALIZED DATABASE RETRY HELPER (FIXED Nov 29, 2025)
@@ -1210,6 +1279,28 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 logger.info(f"💾 [ENTRY DATA] MCap: ${entry_mcap:,.0f}, Price: ${entry_px:.10f}, Liquidity: ${entry_liq:,.0f}")
             else:
                 logger.warning(f"⚠️ [ENTRY DATA MISSING] No market cap found for {token_name}!")
+            
+            # 🔥 FIX Jan 4, 2026: Sanitize all numeric values to native Python types
+            # This fixes "schema 'np' does not exist" error from numpy.float64 serialization
+            entry_mcap = sanitize_for_db(entry_mcap)
+            entry_px = sanitize_for_db(entry_px)
+            entry_liq = sanitize_for_db(entry_liq)
+            entry_social = sanitize_for_db(entry_social)
+            entry_tweets = sanitize_for_db(entry_tweets)
+            entry_users = sanitize_for_db(entry_users)
+            entry_vol = sanitize_for_db(entry_vol)
+            entry_age = sanitize_for_db(entry_age)
+            entry_conviction = sanitize_for_db(entry_conviction)
+            entry_confidence = sanitize_for_db(entry_confidence)
+            roi_percent = sanitize_for_db(roi_percent)
+            max_roi = sanitize_for_db(max_roi)
+            hours_held = sanitize_for_db(hours_held)
+            percent_to_exit = sanitize_for_db(percent_to_exit)
+            token_data = sanitize_dict_for_db(token_data)
+            if pattern_analysis:
+                pattern_analysis = sanitize_dict_for_db(pattern_analysis)
+            if exit_score_result:
+                exit_score_result = sanitize_dict_for_db(exit_score_result)
             
             # 🔥 FIX Dec 18, 2025: Extract chart_pattern and trend_direction from pattern_analysis
             # These fields were NULL causing exit learning pipeline to break

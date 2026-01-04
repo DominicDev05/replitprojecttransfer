@@ -37,6 +37,83 @@ except ImportError as e:
     EXIT_CHART_PATTERNS_AVAILABLE = False
     ExitChartPatterns = None
 
+
+def sanitize_for_db(value):
+    """
+    🔥 FIX Jan 4, 2026: Sanitize numpy types to native Python types for database insertion.
+    
+    Root cause: numpy.float64 values were being serialized as literal 'np.float64(...)' 
+    strings in SQL INSERT statements, causing "schema 'np' does not exist" errors.
+    
+    This fix ensures all numeric values are converted to Python native types 
+    before database insertion.
+    """
+    if value is None:
+        return None
+    
+    # Check for numpy types - use string check to avoid import dependency
+    type_name = type(value).__name__
+    module_name = type(value).__module__
+    
+    # Handle numpy numeric types
+    if module_name == 'numpy' or type_name.startswith('float') or type_name.startswith('int'):
+        if hasattr(value, 'item'):  # numpy arrays/scalars have .item() method
+            try:
+                return value.item()  # Convert numpy scalar to Python native type
+            except (ValueError, AttributeError):
+                pass
+    
+    # Handle specific numpy type names
+    if type_name in ('float64', 'float32', 'float16', 'float_'):
+        return float(value)
+    if type_name in ('int64', 'int32', 'int16', 'int8', 'int_', 'uint64', 'uint32', 'uint16', 'uint8'):
+        return int(value)
+    if type_name in ('bool_', 'bool8'):
+        return bool(value)
+    
+    # Already a native Python type
+    if isinstance(value, (int, float, bool, str)):
+        return value
+    
+    # Fallback: try to convert to float if it looks numeric
+    try:
+        if hasattr(value, '__float__'):
+            return float(value)
+    except (TypeError, ValueError):
+        pass
+    
+    return value
+
+
+def sanitize_list_for_db(data: list) -> list:
+    """Recursively sanitize all values in a list for database insertion."""
+    if data is None:
+        return []
+    result = []
+    for value in data:
+        if isinstance(value, dict):
+            result.append(sanitize_dict_for_db(value))
+        elif isinstance(value, (list, tuple)):
+            result.append(sanitize_list_for_db(list(value)))
+        else:
+            result.append(sanitize_for_db(value))
+    return result
+
+
+def sanitize_dict_for_db(data: dict) -> dict:
+    """Recursively sanitize all values in a dictionary for database insertion."""
+    if data is None:
+        return {}
+    result = {}
+    for key, value in data.items():
+        if isinstance(value, dict):
+            result[key] = sanitize_dict_for_db(value)
+        elif isinstance(value, (list, tuple)):
+            result[key] = sanitize_list_for_db(list(value))
+        else:
+            result[key] = sanitize_for_db(value)
+    return result
+
 @dataclass
 class DecisionEvidence:
     """Evidence and reasoning behind exit decision for traceability and learning"""
@@ -4507,6 +4584,13 @@ class AIExitDecisionEngine:
                 return False
             logger.error(f"🔥 [PATTERN-TRACE-3] ExitChartPatterns is available, proceeding...")
             
+            # 🔥 FIX Jan 4, 2026: Sanitize all input dicts to convert numpy types to native Python types
+            # Root cause: numpy.float64 values were being serialized as 'np.float64(...)' in SQL
+            token_data = sanitize_dict_for_db(token_data)
+            pattern_analysis = sanitize_dict_for_db(pattern_analysis)
+            if exit_score_result:
+                exit_score_result = sanitize_dict_for_db(exit_score_result)
+            
             # Extract detected patterns
             detected_patterns = pattern_analysis.get('detected_patterns', [])
             primary_pattern = detected_patterns[0] if detected_patterns else {}
@@ -4515,6 +4599,16 @@ class AIExitDecisionEngine:
             pattern_signal = pattern_analysis.get('pattern_signal', 'neutral')
             
             logger.error(f"🔥 [PATTERN-TRACE-3.5] About to create ExitChartPatterns object (pattern_signal={pattern_signal})")
+            
+            # 🔥 FIX Jan 4, 2026: Sanitize DecisionEvidence fields that may contain numpy types
+            de_expected_dump_pct = sanitize_for_db(decision_evidence.expected_dump_pct) if decision_evidence else None
+            de_recovery_potential = sanitize_for_db(decision_evidence.recovery_potential) if decision_evidence else None
+            de_historical_cohort_size = sanitize_for_db(decision_evidence.historical_cohort_size) if decision_evidence else None
+            de_historical_recovery_rate = sanitize_for_db(decision_evidence.historical_recovery_rate) if decision_evidence else None
+            de_historical_avg_drawdown = sanitize_for_db(decision_evidence.historical_avg_drawdown) if decision_evidence else None
+            de_historical_missed_upside = sanitize_for_db(decision_evidence.historical_missed_upside) if decision_evidence else None
+            de_dump_prediction_confidence = sanitize_for_db(decision_evidence.confidence_breakdown.get('dump_prediction')) if decision_evidence and decision_evidence.confidence_breakdown else None
+            de_historical_match_confidence = sanitize_for_db(decision_evidence.confidence_breakdown.get('historical_match')) if decision_evidence and decision_evidence.confidence_breakdown else None
             
             # Extract pattern data matching database schema
             exit_pattern = ExitChartPatterns(
@@ -4568,17 +4662,18 @@ class AIExitDecisionEngine:
                 percent_exited=pattern_analysis.get('percent_exited', 100.0),
                 
                 # 🎯 NEW: 5-Stage Intelligent Profit-Taking Data
+                # 🔥 FIX Jan 4, 2026: Use pre-sanitized variables to avoid numpy serialization issues
                 market_state=decision_evidence.market_state if decision_evidence else None,
                 dump_severity=decision_evidence.dump_severity if decision_evidence else None,
-                expected_dump_pct=decision_evidence.expected_dump_pct if decision_evidence else None,
-                dump_prediction_confidence=decision_evidence.confidence_breakdown.get('dump_prediction') if decision_evidence and decision_evidence.confidence_breakdown else None,
-                recovery_potential=decision_evidence.recovery_potential if decision_evidence else None,
-                recovery_classification=self._classify_recovery(decision_evidence.recovery_potential) if decision_evidence else None,
-                historical_cohort_size=decision_evidence.historical_cohort_size if decision_evidence else None,
-                historical_recovery_rate=decision_evidence.historical_recovery_rate if decision_evidence else None,
-                historical_avg_drawdown=decision_evidence.historical_avg_drawdown if decision_evidence else None,
-                historical_missed_upside=decision_evidence.historical_missed_upside if decision_evidence else None,
-                historical_match_confidence=decision_evidence.confidence_breakdown.get('historical_match') if decision_evidence and decision_evidence.confidence_breakdown else None,
+                expected_dump_pct=de_expected_dump_pct,
+                dump_prediction_confidence=de_dump_prediction_confidence,
+                recovery_potential=de_recovery_potential,
+                recovery_classification=self._classify_recovery(de_recovery_potential) if de_recovery_potential is not None else None,
+                historical_cohort_size=de_historical_cohort_size,
+                historical_recovery_rate=de_historical_recovery_rate,
+                historical_avg_drawdown=de_historical_avg_drawdown,
+                historical_missed_upside=de_historical_missed_upside,
+                historical_match_confidence=de_historical_match_confidence,
                 decision_primary_factors=json.dumps(list(decision_evidence.primary_factors)) if decision_evidence and decision_evidence.primary_factors else None,
                 
                 # 🎯 SMART EXIT AI LEARNING DATA (Oct 31, 2025)
