@@ -118,6 +118,16 @@ class SimpleRejectionTracker:
             # Update analytics patterns
             self._update_analytics_pattern(stage, reason, market_cap, liquidity, volume_24h)
             
+            # 🔥 Also log to database for SQL analysis (ENTRY_GATES, AI_ANALYSIS, CONVICTION only)
+            self._log_to_database(
+                token_address=token_address,
+                token_name=token_name,
+                token_symbol=token_symbol,
+                stage=stage,
+                reason=reason[:500],
+                market_cap=market_cap
+            )
+            
             logger.debug(f"Logged rejection: {token_name} at {stage} - {reason[:100]}")
                 
         except Exception as e:
@@ -251,6 +261,55 @@ class SimpleRejectionTracker:
             return 'SOCIAL_REQUIREMENTS'
         else:
             return 'OTHER'
+    
+    def _log_to_database(self, token_address: str, token_name: str, token_symbol: str,
+                         stage: str, reason: str, market_cap: float) -> bool:
+        """
+        Log rejection to database for SQL analysis.
+        Only logs ENTRY_GATES, AI_ANALYSIS, and CONVICTION stages.
+        """
+        # Map internal stages to database stages
+        stage_mapping = {
+            'ENTRY_GATE': 'ENTRY_GATES',
+            'ENTRY_GATE_HARD_BLOCK': 'ENTRY_GATES',
+            'ENTRY_GATE_ERROR': 'ENTRY_GATES',
+            'SUPER_AI_REJECT': 'AI_ANALYSIS',
+            'SUPER_AI_ERROR': 'AI_ANALYSIS',
+            'CONVICTION': 'CONVICTION'
+        }
+        
+        db_stage = stage_mapping.get(stage)
+        if not db_stage:
+            return False
+        
+        try:
+            from app import db
+            from models import TokenRejection
+            
+            rejection = TokenRejection(
+                token_address=token_address,
+                token_name=token_name,
+                token_symbol=token_symbol,
+                rejection_stage=db_stage,
+                rejection_reason=reason,
+                rejection_timestamp=datetime.utcnow(),
+                market_cap=float(market_cap) if market_cap else 0.0
+            )
+            
+            db.session.add(rejection)
+            db.session.commit()
+            
+            logger.info(f"[DB_REJECTION] ✅ Saved: {token_symbol} | {db_stage}")
+            return True
+            
+        except Exception as e:
+            logger.error(f"[DB_REJECTION] ❌ Failed: {token_symbol} | {e}")
+            try:
+                from app import db
+                db.session.rollback()
+            except:
+                pass
+            return False
     
     def get_rejection_summary(self, days: int = 1) -> Dict[str, Any]:
         """
