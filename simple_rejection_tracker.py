@@ -267,6 +267,7 @@ class SimpleRejectionTracker:
         """
         Log rejection to database for SQL analysis.
         Only logs ENTRY_GATES, AI_ANALYSIS, and CONVICTION stages.
+        Uses Flask app context to ensure database operations work from any thread.
         """
         # Map internal stages to database stages
         stage_mapping = {
@@ -283,21 +284,23 @@ class SimpleRejectionTracker:
             return False
         
         try:
-            from app import db
+            from app import app, db
             from models import TokenRejection
             
-            rejection = TokenRejection(
-                token_address=token_address,
-                token_name=token_name,
-                token_symbol=token_symbol,
-                rejection_stage=db_stage,
-                rejection_reason=reason,
-                rejection_timestamp=datetime.utcnow(),
-                market_cap=float(market_cap) if market_cap else 0.0
-            )
-            
-            db.session.add(rejection)
-            db.session.commit()
+            # Use app context to ensure database operations work from any thread
+            with app.app_context():
+                rejection = TokenRejection(
+                    token_address=token_address,
+                    token_name=token_name,
+                    token_symbol=token_symbol,
+                    rejection_stage=db_stage,
+                    rejection_reason=reason,
+                    rejection_timestamp=datetime.utcnow(),
+                    market_cap=float(market_cap) if market_cap else 0.0
+                )
+                
+                db.session.add(rejection)
+                db.session.commit()
             
             logger.info(f"[DB_REJECTION] ✅ Saved: {token_symbol} | {db_stage}")
             return True
@@ -305,8 +308,9 @@ class SimpleRejectionTracker:
         except Exception as e:
             logger.error(f"[DB_REJECTION] ❌ Failed: {token_symbol} | {e}")
             try:
-                from app import db
-                db.session.rollback()
+                from app import app, db
+                with app.app_context():
+                    db.session.rollback()
             except:
                 pass
             return False
