@@ -32,9 +32,11 @@ logger = logging.getLogger("entry_gates")
 try:
     from logging_utils import log_entry_summary, log_rejection_to_db
     LOGGING_UTILS_AVAILABLE = True
-except ImportError:
+    logger.info("✅ [ENTRY_GATES] log_rejection_to_db imported successfully")
+except ImportError as e:
     LOGGING_UTILS_AVAILABLE = False
     log_rejection_to_db = None
+    logger.warning(f"⚠️ [ENTRY_GATES] Failed to import log_rejection_to_db: {e}")
 
 try:
     from structure_gate import structure_gate, StructureQuality
@@ -250,16 +252,20 @@ class EntryGates:
                 combined_reason = '[SOFT FAIL] ' + '; '.join(rejection_reasons)
             
             try:
-                log_rejection_to_db(
+                logger.info(f"📝 [REJECTION] Attempting to log: {token_name} | {combined_reason[:60]}...")
+                result = log_rejection_to_db(
                     token_address=token_address,
                     token_ticker=token_name,
                     rejection_stage='ENTRY_GATES',
                     rejection_reason=combined_reason,
                     market_cap=market_cap
                 )
-                logger.debug(f"📝 Logged rejection to DB: {token_name} - {combined_reason[:50]}...")
+                if result:
+                    logger.info(f"✅ [REJECTION] Saved to DB: {token_name}")
+                else:
+                    logger.warning(f"⚠️ [REJECTION] log_rejection_to_db returned False for {token_name}")
             except Exception as e:
-                logger.error(f"❌ Failed to log rejection to DB: {e}")
+                logger.error(f"❌ [REJECTION] Exception: {token_name} - {e}")
         
         return passed, rejection_reasons, is_hard_block
     

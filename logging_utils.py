@@ -409,6 +409,7 @@ def log_rejection_to_db(
     
     Returns True if logged successfully, False on error.
     """
+    logger.info(f"[DB_REJECTION] Starting insert: {token_ticker} | {rejection_stage}")
     try:
         from app import db
         from models import TokenRejection
@@ -427,11 +428,11 @@ def log_rejection_to_db(
         db.session.add(rejection)
         db.session.commit()
         
-        logger.debug(f"[DB] Logged rejection: {token_ticker} | {rejection_stage} | {rejection_reason[:50]}...")
+        logger.info(f"[DB_REJECTION] ✅ Committed: {token_ticker} | {rejection_stage}")
         return True
         
     except Exception as e:
-        logger.error(f"[DB] Failed to log rejection: {e}")
+        logger.error(f"[DB_REJECTION] ❌ FAILED: {token_ticker} | Error: {e}")
         try:
             db.session.rollback()
         except:
