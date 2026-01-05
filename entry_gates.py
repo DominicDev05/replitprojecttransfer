@@ -238,18 +238,28 @@ class EntryGates:
                 logger.info(f"[{token_name} | ENTRY | SUMMARY | 📚 LEARNING]")
                 logger.info(f"   ⚠️ Soft fails: {', '.join(rejection_reasons)}")
         
-        # 🔥 Log hard blocks to database for rejection analysis
-        if is_hard_block and log_rejection_to_db:
+        # 🔥 Log ALL entry gate rejections to database for analysis
+        # (Both hard blocks AND soft failures that prevent entry)
+        if not passed and log_rejection_to_db:
             token_address = token_data.get('address', token_data.get('token_address', ''))
             market_cap = token_data.get('market_cap', 0)
-            combined_reason = '; '.join(hard_block_reasons)
-            log_rejection_to_db(
-                token_address=token_address,
-                token_ticker=token_name,
-                rejection_stage='ENTRY_GATES',
-                rejection_reason=combined_reason,
-                market_cap=market_cap
-            )
+            
+            if is_hard_block:
+                combined_reason = '[HARD BLOCK] ' + '; '.join(hard_block_reasons)
+            else:
+                combined_reason = '[SOFT FAIL] ' + '; '.join(rejection_reasons)
+            
+            try:
+                log_rejection_to_db(
+                    token_address=token_address,
+                    token_ticker=token_name,
+                    rejection_stage='ENTRY_GATES',
+                    rejection_reason=combined_reason,
+                    market_cap=market_cap
+                )
+                logger.debug(f"📝 Logged rejection to DB: {token_name} - {combined_reason[:50]}...")
+            except Exception as e:
+                logger.error(f"❌ Failed to log rejection to DB: {e}")
         
         return passed, rejection_reasons, is_hard_block
     
