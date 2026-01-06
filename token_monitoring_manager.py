@@ -559,7 +559,7 @@ class TokenMonitor:
                         
                         if LOGGING_UTILS_AVAILABLE:
                             log_monitoring_heartbeat(
-                                token_name=self.state.name,
+                                token_ticker=self.state.name,
                                 current_roi=self.state.current_roi_pct,
                                 peak_roi=self.state.max_roi_pct,
                                 current_price=self.state.current_price,
