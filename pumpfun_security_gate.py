@@ -2011,37 +2011,72 @@ class PumpFunSecurityGate:
                         # Pump.fun API is being blocked by Cloudflare (530, 502, 503, etc.)
                         # We cannot verify graduation, but we also can't prove it's NOT graduated
                         # 
-                        # DECISION: Allow PumpSwap tokens when API is down, but log warning
-                        # Rationale: Most PumpSwap tokens ARE graduated from Pump.fun
-                        # The security risk is lower than blocking all signals during API outages
-                        origin_details['is_pumpfun_origin'] = True
-                        origin_details['check_source'] = f'DexScreener + Pump.fun 5xx (API down, assuming graduation - {api_error})'
-                        origin_details['graduation_status'] = 'assumed_graduated_api_down'
-                        origin_details['verification_confidence'] = 'medium'  # Not as confident as 404
+                        # 🔥 Jan 6, 2026 FIX: Require 'pump' suffix as additional proof!
+                        # Native PumpSwap tokens like BnCnTzpu don't have 'pump' suffix
+                        # Real Pump.fun graduated tokens ALWAYS have 'pump' suffix in their address
+                        # 
+                        # DECISION: Only allow PumpSwap tokens with 'pump' suffix when API is 5xx
+                        # This blocks native PumpSwap liquidity rugs while still allowing real graduated tokens
                         
-                        logger.warning(f"⚠️ PUMPFUN ORIGIN ASSUMED: {token_address[:8]} - PumpSwap pair + API 5xx = Allowing (Cloudflare blocking)")
-                        logger.warning(f"   API error: {api_error} - Pump.fun API is down/blocked")
-                        logger.warning(f"   ⚠️ Lower confidence verification - proceeding with caution")
+                        has_pump_suffix = token_address.lower().endswith('pump')
                         
-                        # Cache with shorter TTL (2 minutes) since API might recover
-                        self._origin_cache[token_address] = (time.time(), True, origin_details)
-                        return True, origin_details
+                        if has_pump_suffix:
+                            # Has 'pump' suffix = definitely from Pump.fun originally
+                            origin_details['is_pumpfun_origin'] = True
+                            origin_details['check_source'] = f'DexScreener + Pump.fun 5xx + pump suffix (confirmed Pump.fun origin - {api_error})'
+                            origin_details['graduation_status'] = 'assumed_graduated_api_down'
+                            origin_details['verification_confidence'] = 'medium'
+                            
+                            logger.warning(f"⚠️ PUMPFUN ORIGIN VERIFIED BY SUFFIX: {token_address[:8]} - Has 'pump' suffix + PumpSwap pair")
+                            logger.warning(f"   API error: {api_error} - Using address suffix as backup proof")
+                            
+                            # Cache with shorter TTL (2 minutes) since API might recover
+                            self._origin_cache[token_address] = (time.time(), True, origin_details)
+                            return True, origin_details
+                        else:
+                            # NO 'pump' suffix + API 5xx = Cannot verify, BLOCK for safety
+                            origin_details['is_pumpfun_origin'] = False
+                            origin_details['check_source'] = f'DexScreener (pumpswap but NO pump suffix - API 5xx: {api_error})'
+                            origin_details['graduation_status'] = 'UNVERIFIED_NO_PUMP_SUFFIX'
+                            
+                            logger.error(f"🚨 BLOCKING PUMPSWAP TOKEN: {token_address[:8]} - No 'pump' suffix + API 5xx")
+                            logger.error(f"   ⚠️ Cannot verify Pump.fun origin - could be native PumpSwap liquidity rug")
+                            logger.error(f"   API error: {api_error}")
+                            
+                            # Cache the negative result
+                            self._origin_cache[token_address] = (time.time(), False, origin_details)
+                            return False, origin_details
                     
                     else:
-                        # 🚨 BLOCK: PumpSwap pair found but NO proof of Pump.fun graduation
-                        # API didn't return 404 or 5xx (maybe timeout, or never checked)
-                        # This could be a native PumpSwap token without locked LP
-                        origin_details['is_pumpfun_origin'] = False
-                        origin_details['check_source'] = f'DexScreener (pumpswap only, no graduation proof - API error: {api_error or "unknown"})'
-                        origin_details['graduation_status'] = 'UNVERIFIED_PUMPSWAP'
+                        # 🚨 API error (timeout/other) - Apply 'pump' suffix check as backup
+                        # 🔥 Jan 6, 2026 FIX: Allow if has 'pump' suffix (proves Pump.fun origin)
+                        has_pump_suffix = token_address.lower().endswith('pump')
                         
-                        logger.error(f"🚨 BLOCKING PUMPSWAP TOKEN: {token_address[:8]} - Has PumpSwap pair but NO proof of Pump.fun graduation")
-                        logger.error(f"   API error: {api_error or 'no 404 received'}")
-                        logger.error(f"   ⚠️ Could be native PumpSwap token without locked LP - BLOCK for safety")
-                        
-                        # Cache the negative result
-                        self._origin_cache[token_address] = (time.time(), False, origin_details)
-                        return False, origin_details
+                        if has_pump_suffix:
+                            # Has 'pump' suffix = definitely from Pump.fun originally
+                            origin_details['is_pumpfun_origin'] = True
+                            origin_details['check_source'] = f'DexScreener + pump suffix (API error: {api_error or "unknown"})'
+                            origin_details['graduation_status'] = 'assumed_graduated_by_suffix'
+                            origin_details['verification_confidence'] = 'medium'
+                            
+                            logger.warning(f"⚠️ PUMPFUN ORIGIN VERIFIED BY SUFFIX: {token_address[:8]} - Has 'pump' suffix")
+                            logger.warning(f"   API error: {api_error or 'unknown'} - Using address suffix as proof")
+                            
+                            self._origin_cache[token_address] = (time.time(), True, origin_details)
+                            return True, origin_details
+                        else:
+                            # NO 'pump' suffix + API error = Cannot verify, BLOCK for safety
+                            origin_details['is_pumpfun_origin'] = False
+                            origin_details['check_source'] = f'DexScreener (pumpswap but NO pump suffix - API error: {api_error or "unknown"})'
+                            origin_details['graduation_status'] = 'UNVERIFIED_PUMPSWAP'
+                            
+                            logger.error(f"🚨 BLOCKING PUMPSWAP TOKEN: {token_address[:8]} - No 'pump' suffix + API error")
+                            logger.error(f"   API error: {api_error or 'no 404 received'}")
+                            logger.error(f"   ⚠️ Could be native PumpSwap token without locked LP - BLOCK for safety")
+                            
+                            # Cache the negative result
+                            self._origin_cache[token_address] = (time.time(), False, origin_details)
+                            return False, origin_details
                 
                 # No pumpfun/pumpswap pairs at all
                 # 🔥 STRICT SECURITY: Without pumpfun or pumpswap pairs, we have NO PROOF

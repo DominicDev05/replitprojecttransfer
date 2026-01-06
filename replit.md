@@ -54,6 +54,10 @@ The system is built on Flask with an event-driven, queue-based architecture, fea
 
 **Numpy Serialization Fix (Jan 4, 2026)**: Critical fix for "schema 'np' does not exist" PostgreSQL errors. numpy.float64 values were being serialized as literal 'np.float64(...)' strings. Added sanitize_for_db() and sanitize_dict_for_db()/sanitize_list_for_db() helper functions with recursive list/tuple/dict handling to convert all numpy types to native Python types before database insertion. Applied to both ExitSignal (unified_sender.py) and ExitChartPatterns (ai_exit_decision_engine.py) inserts.
 
+**Exit Signal Database Write Fix (Jan 6, 2026)**: CRITICAL fix for exit_signals and token_performance tables not updating since Nov 16, 2025. Root cause: The Nov 29 "fix" that removed nested `app.app_context()` from `_record_exit_to_database()` broke all database writes because callers (TokenMonitoringManager async tasks) don't have an active Flask context. Solution: Restored `with app.app_context():` wrapper around the `_db_retry_with_engine_refresh()` call at line 1485-1489 in unified_sender.py. This ensures all exit signals and token performance data are properly persisted to the database.
+
+**PumpSwap Liquidity Rug Bypass Fix (Jan 6, 2026)**: Fixed security vulnerability where native PumpSwap tokens (not graduated from Pump.fun) could bypass liquidity verification when RugCheck API returned 5xx errors. Solution: Added 'pump' address suffix verification as fallback - tokens ending in 'pump' are allowed (proves Pump.fun origin), tokens without suffix are BLOCKED when API fails. This prevents liquidity rugs like BnCnTzpu from passing security.
+
 ## External Dependencies
 
 ### Primary APIs

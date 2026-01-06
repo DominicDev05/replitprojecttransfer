@@ -1177,9 +1177,10 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
     logger.info(f"💾 [DATABASE EXIT DATA] Address: {token_address}, Max ROI: {max_roi_display}%, Hours: {hours_held_display}h")
     logger.info(f"💾 [DATABASE EXIT REASONING] AI Reasoning: {ai_reasoning[:100] if ai_reasoning else 'N/A'}...")
     
-    # 🔥 FIX Nov 29, 2025: REMOVED nested app.app_context()!
-    # The nested context was causing Neon serverless to lose commits.
-    # Now the SINGLE app context is created by the caller, and we just use the session.
+    # 🔥🔥🔥 CRITICAL FIX Jan 6, 2026: RESTORED app.app_context() wrapper!
+    # The Nov 29 "fix" that removed nested app.app_context() BROKE database writes
+    # because callers (TokenMonitoringManager async tasks) don't have Flask context.
+    # This caused exit_signals & token_performance to stop updating since Nov 16, 2025.
     def _do_exit_write():
         try:
             # Log database connection info
@@ -1471,13 +1472,34 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 logger.error(f"🔥 [DATABASE] Rollback failed: {rollback_error}")
             raise
     
+    # 🔥🔥🔥 CRITICAL FIX Jan 6, 2026: Context-aware wrapper for _do_exit_write
+    # The Nov 29 "fix" that removed app.app_context() BROKE database writes because
+    # callers (TokenMonitoringManager async tasks) don't have an active Flask context.
+    # This caused exit_signals & token_performance to stop updating since Nov 16, 2025.
+    # Pattern: Open context per retry attempt (not around retry loop) to handle disposal.
+    def _run_exit_write_with_context():
+        """
+        🔥 FIX Jan 6, 2026: Thin context-aware wrapper for _do_exit_write.
+        Ensures _do_exit_write always runs inside a Flask app context.
+        Opens context per attempt to handle engine disposal during retries.
+        """
+        import flask
+        if flask.has_app_context():
+            logger.debug(f"💾 [EXIT WRITE] Already in app context, calling _do_exit_write directly")
+            return _do_exit_write()
+        else:
+            logger.info(f"💾 [EXIT WRITE] Opening app context for _do_exit_write")
+            with app.app_context():
+                return _do_exit_write()
+    
     # 🔥 CRITICAL FIX: Use the NEW retry wrapper with engine disposal
     # This replaces the old deprecated _db_operation_with_retry which could silently fail
     # 🎓 Dec 16, 2025: Now returns record_id (int) instead of True/False for passive learning
     logger.error(f"🔥 [RETRY WRAPPER] ABOUT TO CALL _db_retry_with_engine_refresh for {token_name}, exit_type={exit_type}")
     exit_signal_id = None
     try:
-        exit_signal_id = _db_retry_with_engine_refresh(_do_exit_write, f"exit_signal_write_{token_name}", max_retries=5)
+        # 🔥 Jan 6, 2026: Use context-aware wrapper - opens context per attempt
+        exit_signal_id = _db_retry_with_engine_refresh(_run_exit_write_with_context, f"exit_signal_write_{token_name}", max_retries=5)
         logger.error(f"🔥 [RETRY WRAPPER] RETURNED from _db_retry_with_engine_refresh: exit_signal_id={exit_signal_id}")
         if exit_signal_id:
             logger.info(f"✅ [EXIT WRITE] Successfully saved exit signal for {token_name} (ID: {exit_signal_id})")
