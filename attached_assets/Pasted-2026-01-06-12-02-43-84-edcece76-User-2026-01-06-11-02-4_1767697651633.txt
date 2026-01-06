@@ -1,0 +1,91 @@
+2026-01-06 12:02:43.84
+edcece76
+User
+2026-01-06 11:02:43,848 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Keroro - allowing processing
+2026-01-06 12:02:43.85
+edcece76
+User
+2026-01-06 11:02:43,850 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Keroro passed all deduplication layers
+2026-01-06 12:02:43.85
+edcece76
+User
+2026-01-06 11:02:43,851 - start_bot - INFO - 🔍 Verifying data with DexScreener for Keroro
+2026-01-06 12:02:43.85
+edcece76
+User
+2026-01-06 11:02:43,851 - start_bot - INFO - 💾 Saved Keroro (CEiFnoc4...) to memory to prevent reprocessing
+2026-01-06 12:02:43.88
+edcece76
+User
+2026-01-06 11:02:43,883 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Keroro: MC=$424,808, Liquidity=$68,634 (Ratio: 6.2x)
+2026-01-06 12:02:43.88
+edcece76
+User
+2026-01-06 11:02:43,884 - start_bot - INFO - ✅ Data corrected by DexScreener for Keroro
+2026-01-06 12:02:45.15
+edcece76
+User
+2026-01-06 11:02:45,150 - start_bot - INFO - 🔒 Running Pump.fun security verification for Keroro (📅 Standard Mode)
+2026-01-06 12:02:45.15
+edcece76
+User
+2026-01-06 11:02:45,150 - start_bot - INFO - 📊 CHART ANALYSIS: Keroro - bullish trend (score: 3, stage: growth)
+2026-01-06 12:02:50.28
+edcece76
+User
+2026-01-06 11:02:50,283 - start_bot - INFO - 🔄 RETRY ALLOWED: Keroro (CEiFnoc4...) - discovered but never signaled/monitored
+2026-01-06 12:02:50.52
+edcece76
+User
+2026-01-06 11:02:50,519 - start_bot - INFO - ✅ FIRST TIME DISCOVERY: Keroro - Entry MC $397,944
+2026-01-06 12:02:51.00
+edcece76
+User
+2026-01-06 11:02:51,003 - start_bot - INFO - 📊 Running chart analysis for Keroro
+2026-01-06 12:02:51.00
+edcece76
+User
+2026-01-06 11:02:51,008 - start_bot - INFO - 🐦 Running social assessment for Keroro
+2026-01-06 12:02:51.00
+edcece76
+User
+2026-01-06 11:02:51,008 - social_verification - INFO - 🐦 Analyzing social activity for Keroro (ケロロ)
+2026-01-06 12:02:51.00
+edcece76
+User
+2026-01-06 11:02:51,009 - social_verification - INFO - 🔍 TweetScout search strategies for Keroro: ['Keroro', 'ケロロ', '$ケロロ']
+2026-01-06 12:02:51.00
+edcece76
+User
+2026-01-06 11:02:51,009 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='Keroro'
+2026-01-06 12:02:51.32
+edcece76
+User
+2026-01-06 11:02:51,327 - social_verification - WARNING - TweetScout API error 401 for 'Keroro' on https://api.tweetscout.io/v2/search-tweets: {'message': 'ApiKey required'}
+2026-01-06 12:02:51.32
+edcece76
+User
+2026-01-06 11:02:51,328 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='Keroro'
+2026-01-06 12:02:51.50
+edcece76
+User
+2026-01-06 11:02:51,508 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='Keroro'
+2026-01-06 12:02:51.69
+edcece76
+User
+2026-01-06 11:02:51,692 - social_verification - WARNING - TweetScout API error 401 for 'Keroro' on https://api.tweetscout.io/v2/twitter/search: {'message': 'ApiKey required'}
+2026-01-06 12:02:51.69
+edcece76
+User
+2026-01-06 11:02:51,692 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='Keroro'
+2026-01-06 12:02:53.25
+edcece76
+User
+2026-01-06 11:02:53,256 - social_verification - WARNING - All TweetScout queries failed for Keroro
+2026-01-06 12:02:53.25
+edcece76
+User
+2026-01-06 11:02:53,256 - social_verification - INFO - 🔧 REALISTIC Fallback scoring for Keroro:
+2026-01-06 12:02:53.25
+edcece76
+User

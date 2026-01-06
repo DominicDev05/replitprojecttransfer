@@ -1,0 +1,108 @@
+2026-01-06 11:53:38.85
+1f4bee0b
+User
+2026-01-06 10:53:38,857 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $9,832 for Keroro (missing data)
+2026-01-06 11:53:38.85
+1f4bee0b
+User
+2026-01-06 10:53:38,857 - dexscreener_data_verifier - INFO - ✅ Data corrected for Keroro using DexScreener
+2026-01-06 11:53:38.85
+1f4bee0b
+User
+2026-01-06 10:53:38,857 - start_bot - INFO - ✅ Data corrected by DexScreener for Keroro
+2026-01-06 11:53:38.85
+1f4bee0b
+User
+2026-01-06 10:53:38,856 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Keroro (missing data)
+2026-01-06 11:53:38.85
+1f4bee0b
+User
+2026-01-06 10:53:38,857 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $1,469,168 for Keroro (missing data)
+2026-01-06 11:53:38.85
+1f4bee0b
+User
+2026-01-06 10:53:38,857 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Keroro (young, 4.0h): Volume ratio 3.79x, threshold 80.0x, all checks passed
+2026-01-06 11:53:38.85
+1f4bee0b
+User
+2026-01-06 10:53:38,858 - start_bot - INFO - 🔍 Real-time market validation for Keroro
+2026-01-06 11:53:38.89
+1f4bee0b
+User
+2026-01-06 10:53:38,891 - start_bot - INFO - ✅ VOLUME STAGE PASSED: Keroro - Vol/MC: 3.8x, Liq/MC: 16.3%
+2026-01-06 11:53:38.89
+1f4bee0b
+User
+2026-01-06 10:53:38,891 - start_bot - INFO - 📈 Analyzing chart trends for Keroro
+2026-01-06 11:53:38.89
+1f4bee0b
+User
+2026-01-06 10:53:38,899 - start_bot - INFO - 🔒 Running Pump.fun security verification for Keroro (📅 Standard Mode)
+2026-01-06 11:53:38.89
+1f4bee0b
+User
+2026-01-06 10:53:38,899 - start_bot - INFO - 📊 CHART ANALYSIS: Keroro - bullish trend (score: 3, stage: growth)
+2026-01-06 11:53:43.66
+1f4bee0b
+User
+2026-01-06 10:53:43,663 - start_bot - INFO - 🔄 RETRY ALLOWED: Keroro (CEiFnoc4...) - discovered but never signaled/monitored
+2026-01-06 11:53:43.90
+1f4bee0b
+User
+2026-01-06 10:53:43,905 - start_bot - INFO - ✅ FIRST TIME DISCOVERY: Keroro - Entry MC $388,008
+2026-01-06 11:53:44.39
+1f4bee0b
+User
+2026-01-06 10:53:44,396 - start_bot - INFO - 📊 Running chart analysis for Keroro
+2026-01-06 11:53:44.40
+1f4bee0b
+User
+2026-01-06 10:53:44,402 - social_verification - INFO - 🐦 Analyzing social activity for Keroro (ケロロ)
+2026-01-06 11:53:44.40
+1f4bee0b
+User
+2026-01-06 10:53:44,402 - start_bot - INFO - 🐦 Running social assessment for Keroro
+2026-01-06 11:53:44.40
+1f4bee0b
+User
+2026-01-06 10:53:44,402 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='Keroro'
+2026-01-06 11:53:44.40
+1f4bee0b
+User
+2026-01-06 10:53:44,402 - social_verification - INFO - 🔍 TweetScout search strategies for Keroro: ['Keroro', 'ケロロ', '$ケロロ']
+2026-01-06 11:53:44.72
+1f4bee0b
+User
+2026-01-06 10:53:44,726 - social_verification - WARNING - TweetScout API error 401 for 'Keroro' on https://api.tweetscout.io/v2/search-tweets: {'message': 'ApiKey required'}
+2026-01-06 11:53:44.72
+1f4bee0b
+User
+2026-01-06 10:53:44,727 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='Keroro'
+2026-01-06 11:53:44.90
+1f4bee0b
+User
+2026-01-06 10:53:44,905 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='Keroro'
+2026-01-06 11:53:44.90
+1f4bee0b
+User
+2026-01-06 10:53:44,904 - social_verification - WARNING - TweetScout API error 401 for 'Keroro' on https://api.tweetscout.io/v2/tweets/search: {'message': 'ApiKey required'}
+2026-01-06 11:53:45.08
+1f4bee0b
+User
+2026-01-06 10:53:45,083 - social_verification - WARNING - TweetScout API error 401 for 'Keroro' on https://api.tweetscout.io/v2/twitter/search: {'message': 'ApiKey required'}
+2026-01-06 11:53:45.08
+1f4bee0b
+User
+2026-01-06 10:53:45,083 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='Keroro'
+2026-01-06 11:53:45.25
+1f4bee0b
+User
+2026-01-06 10:53:45,250 - social_verification - WARNING - TweetScout API error 404 for 'Keroro' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2026-01-06 11:58:13.64
+1f4bee0b
+User
+2026-01-06 10:58:13,649 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $1,491,390 for Keroro (missing data)
+2026-01-06 11:58:13.64
+1f4bee0b
+User
+2

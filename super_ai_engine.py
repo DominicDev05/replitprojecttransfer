@@ -871,7 +871,7 @@ class SuperAIEngine:
             token_name = token_data.get('name', 'Unknown')
             if LOGGING_UTILS_AVAILABLE:
                 log_super_ai_decision(
-                    token_name=token_name,
+                    token_ticker=token_name,
                     decision=signal_type,
                     ai_confidence=final_confidence,
                     conviction_score=conviction_confidence,

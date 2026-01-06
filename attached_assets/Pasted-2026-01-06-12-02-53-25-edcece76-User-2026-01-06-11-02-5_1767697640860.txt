@@ -1,0 +1,92 @@
+2026-01-06 12:02:53.25
+edcece76
+User
+2026-01-06 11:02:53,256 - social_verification - INFO - 📊 No TweetScout data for Keroro - SOCIAL AS BONUS: proceeding with neutral score
+2026-01-06 12:03:15.22
+edcece76
+User
+2026-01-06 11:03:15,226 - super_ai - INFO - 🎯 [WEIGHTED CONVICTION] Keroro: 64.0% confidence (legacy: 10/15)
+2026-01-06 12:03:15.22
+edcece76
+User
+2026-01-06 11:03:15,227 - super_ai - INFO - ⬇️ [WINNER-BIASED GATE] Keroro: Moderate pattern (10 winners, 15% weighted WR) → Forced LEARNING (need 2+ winners)
+2026-01-06 12:03:15.22
+edcece76
+User
+2026-01-06 11:03:15,227 - super_ai - ERROR - ❌ [SUPER AI CRASH] Analysis failed for Keroro (CEiFnoc4ahx7eo8i...)
+2026-01-06 12:03:15.23
+edcece76
+User
+2026-01-06 11:03:15,237 - start_bot - INFO - 🤖 SUPER AI DECISION: Keroro → LEARNING (40.0%)
+2026-01-06 12:03:15.23
+edcece76
+User
+2026-01-06 11:03:15,238 - start_bot - INFO - 💾 [FIX] Stored super_ai_result_for_db in token_data for Keroro
+2026-01-06 12:03:15.23
+edcece76
+User
+2026-01-06 11:03:15,238 - start_bot - INFO - 💾 [PERSISTENCE] Attempting to save chart patterns for Keroro...
+2026-01-06 12:03:15.23
+edcece76
+User
+2026-01-06 11:03:15,238 - unified_sender - INFO - 💾 [DATABASE WRITE ATTEMPT] Token: Keroro, Type: LEARNING, Session: N/A...
+2026-01-06 12:03:15.82
+edcece76
+User
+2026-01-06 11:03:15,821 - unified_sender - INFO - ✅ [DATABASE WRITE SUCCESS] Keroro (LEARNING) - Record ID: 625
+2026-01-06 12:03:16.80
+edcece76
+User
+2026-01-06 11:03:16,802 - start_bot - INFO - 📚 LEARNING SIGNAL: Keroro - Approved for data collection
+2026-01-06 12:03:17.17
+edcece76
+User
+2026-01-06 11:03:17,172 - start_bot - INFO - 🎯 LEARNING SIGNAL: Keroro | LEARNING Mode | Confidence: 40.0%
+2026-01-06 12:03:17.33
+edcece76
+User
+2026-01-06 11:03:17,337 - signal_performance_tracker - INFO - ✅ Signal logged for performance tracking: Keroro
+2026-01-06 12:03:19.80
+edcece76
+User
+2026-01-06 11:03:19,809 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for Keroro (LEARNING)
+2026-01-06 12:03:19.80
+edcece76
+User
+2026-01-06 11:03:19,809 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: Keroro (LEARNING, Score: 10, AI: 40.0%, Category: ANALYSIS_CRASH)
+2026-01-06 12:03:19.81
+edcece76
+User
+2026-01-06 11:03:19,810 - start_bot - INFO - 📤 Telegram signal sent for Keroro
+2026-01-06 12:03:20.66
+edcece76
+User
+2026-01-06 11:03:20,665 - start_bot - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for Keroro (signal_type=LEARNING)
+2026-01-06 12:03:20.66
+edcece76
+User
+2026-01-06 11:03:20,666 - start_bot - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Keroro...
+2026-01-06 12:03:21.84
+edcece76
+User
+2026-01-06 11:03:21,846 - start_bot - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for Keroro
+2026-01-06 12:03:22.64
+edcece76
+User
+2026-01-06 11:03:22,640 - start_bot - INFO - 💾 [DATABASE] Token: Keroro (CEiFnoc4ahx7...)
+2026-01-06 12:03:23.13
+edcece76
+User
+2026-01-06 11:03:23,132 - unified_sender - INFO - Token: Keroro, Session: fbfc87b2-3b5...
+2026-01-06 12:03:23.19
+edcece76
+User
+2026-01-06 11:03:23,192 - start_bot - INFO - ✅ Processed token: Keroro
+2026-01-06 12:03:26.82
+edcece76
+User
+2026-01-06 11:03:26,826 - ai_exit_decision_engine - INFO - 🛡️ PEAK PROTECTION CHECK [Keroro]: max_roi=4.3%, current=4.3%, lost=0.0% (0% of peak)
+2026-01-06 12:03:32.28
+edcece76
+User
+2026-01-06 11:03:32,281 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] Keroro → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 1.00
