@@ -217,7 +217,7 @@ class EntryGates:
         
         if LOGGING_UTILS_AVAILABLE:
             log_entry_summary(
-                token_name=token_name,
+                token_ticker=token_name,
                 result="PASS" if passed else ("BLOCK" if is_hard_block else "LEARNING"),
                 passed_gates=passed_gates,
                 failed_gates=failed_gates,
