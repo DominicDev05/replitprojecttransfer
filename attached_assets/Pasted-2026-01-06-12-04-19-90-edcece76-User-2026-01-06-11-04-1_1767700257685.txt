@@ -1,0 +1,84 @@
+2026-01-06 12:04:19.90
+edcece76
+User
+2026-01-06 11:04:19,908 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: MADURO SLEAZE (LEARNING, Score: 10, AI: 65.0%, Category: ANALYSIS_CRASH)
+2026-01-06 12:04:19.90
+edcece76
+User
+2026-01-06 11:04:19,908 - start_bot - INFO - 📤 Telegram signal sent for MADURO SLEAZE
+2026-01-06 12:04:20.75
+edcece76
+User
+2026-01-06 11:04:20,754 - start_bot - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for MADURO SLEAZE (signal_type=LEARNING)
+2026-01-06 12:04:20.75
+edcece76
+User
+2026-01-06 11:04:20,755 - start_bot - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for MADURO SLEAZE...
+2026-01-06 12:04:21.85
+edcece76
+User
+2026-01-06 11:04:21,859 - start_bot - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for MADURO SLEAZE
+2026-01-06 12:04:22.65
+edcece76
+User
+2026-01-06 11:04:22,657 - start_bot - INFO - 💾 [DATABASE] Token: MADURO SLEAZE (GJU1hGot22sD...)
+2026-01-06 12:04:23.14
+edcece76
+User
+2026-01-06 11:04:23,141 - unified_sender - INFO - Token: MADURO SLEAZE, Session: dec781fe-ff0...
+2026-01-06 12:04:23.20
+edcece76
+User
+2026-01-06 11:04:23,203 - start_bot - INFO - ✅ Processed token: MADURO SLEAZE
+2026-01-06 12:04:25.17
+edcece76
+User
+2026-01-06 11:04:25,179 - ai_exit_decision_engine - INFO - 🛡️ PEAK PROTECTION CHECK [MADURO SLEAZE]: max_roi=11.6%, current=11.6%, lost=0.0% (0% of peak)
+2026-01-06 12:04:33.22
+edcece76
+User
+2026-01-06 11:04:33,227 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] MADURO SLEAZE → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 1.00
+2026-01-06 12:05:52.65
+edcece76
+User
+2026-01-06 11:05:52,652 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] MADURO SLEAZE → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 1.00
+2026-01-06 12:07:09.45
+edcece76
+User
+2026-01-06 11:07:09,454 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] MADURO SLEAZE → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 1.00
+2026-01-06 12:08:10.02
+edcece76
+User
+2026-01-06 11:08:10,028 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MADURO SLEAZE: MC=$276,527, Liquidity=$56,625 (Ratio: 4.9x)
+2026-01-06 12:09:17.67
+edcece76
+User
+2026-01-06 11:09:17,670 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MADURO SLEAZE: MC=$291,332, Liquidity=$58,156 (Ratio: 5.0x)
+2026-01-06 12:10:01.39
+edcece76
+User
+2026-01-06 11:10:01,392 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: MADURO SLEAZE
+2026-01-06 12:10:01.39
+edcece76
+User
+2026-01-06 11:10:01,391 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating MADURO SLEAZE - retry system candidate
+2026-01-06 12:10:01.39
+edcece76
+User
+2026-01-06 11:10:01,394 - start_bot - INFO - ⏭️ EARLY FILTER: MADURO SLEAZE already has signal sent - skipping expensive processing
+2026-01-06 12:10:44.53
+edcece76
+User
+2026-01-06 11:10:44,536 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] MADURO SLEAZE → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 1.00
+2026-01-06 12:11:15.05
+edcece76
+User
+2026-01-06 11:11:15,052 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MADURO SLEAZE: MC=$442,449, Liquidity=$71,896 (Ratio: 6.2x)
+2026-01-06 12:11:31.04
+edcece76
+User
+2026-01-06 11:11:31,048 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MADURO SLEAZE: MC=$442,449, Liquidity=$71,896 (Ratio: 6.2x)
+2026-01-06 12:19:12.20
+edcece76
+User
+2026-01-06 11:19:12,209 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating MADURO SLEAZE - retry system candidate

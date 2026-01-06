@@ -1,0 +1,76 @@
+2026-01-06 11:58:33.94
+1f4bee0b
+User
+2026-01-06 10:58:33,942 - social_verification - INFO - 📊 No TweetScout data for MADURO SLEAZE - SOCIAL AS BONUS: proceeding with neutral score
+2026-01-06 11:58:33.94
+1f4bee0b
+User
+2026-01-06 10:58:33,942 - social_verification - INFO - 🔧 REALISTIC Fallback scoring for MADURO SLEAZE:
+2026-01-06 11:58:33.94
+1f4bee0b
+User
+2026-01-06 10:58:33,943 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for MADURO SLEAZE (TweetScout: 85 ≥ Required: 35, Need: 2/3)
+2026-01-06 11:58:33.94
+1f4bee0b
+User
+2026-01-06 10:58:33,943 - social_verification - INFO - ✅ [SOCIAL_BONUS] MADURO SLEAZE: Score=85/100, Boost=+15%, Tweets=24, Users=13
+2026-01-06 11:58:33.94
+1f4bee0b
+User
+2026-01-06 10:58:33,943 - social_verification - INFO - 📊 METRIC ANALYSIS for MADURO SLEAZE (Mid-Cap ($250K-$750K, <24h)):
+2026-01-06 11:58:33.94
+1f4bee0b
+User
+2026-01-06 10:58:33,944 - start_bot - INFO - ✅ Social data AVAILABLE for MADURO SLEAZE: strong (+15% boost)
+2026-01-06 11:58:33.94
+1f4bee0b
+User
+2026-01-06 10:58:33,945 - start_bot - INFO - 🧠 Analyzing historical patterns for MADURO SLEAZE
+2026-01-06 11:58:33.94
+1f4bee0b
+User
+2026-01-06 10:58:33,949 - entry_gates - INFO - 🚪 Evaluating entry gates for MADURO SLEAZE...
+2026-01-06 11:58:33.95
+1f4bee0b
+User
+2026-01-06 10:58:33,951 - entry_gates - INFO - 🏗️ Wyckoff Gate [MADURO SLEAZE]: Score=60/100, Quality=moderate, Consolidation=27%, PumpSpeed=58%/min, Base=5 candles
+2026-01-06 11:58:33.95
+1f4bee0b
+User
+2026-01-06 10:58:33,952 - entry_gates - INFO - ✅ RSI Gate [MADURO SLEAZE]: RSI=46.6 (healthy)
+2026-01-06 11:58:33.95
+1f4bee0b
+User
+2026-01-06 10:58:33,953 - entry_gates - INFO - ✅ Continuation Gate [MADURO SLEAZE]: No significant pump detected (early entry)
+2026-01-06 11:58:33.95
+1f4bee0b
+User
+2026-01-06 10:58:33,953 - start_bot - WARNING - 🛑 FAIL-CLOSED: Blocking MADURO SLEAZE due to gate error
+2026-01-06 11:58:33.95
+1f4bee0b
+User
+2026-01-06 10:58:33,953 - start_bot - ERROR - ❌ Entry gate evaluation error for MADURO SLEAZE: log_entry_summary() got an unexpected keyword argument 'token_name'
+2026-01-06 12:03:52.22
+edcece76
+User
+2026-01-06 11:03:52,226 - start_bot - INFO - 🆕 FIRST-TIME: Processing new token: MADURO SLEAZE
+2026-01-06 12:03:52.22
+edcece76
+User
+2026-01-06 11:03:52,228 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for MADURO SLEAZE - allowing processing
+2026-01-06 12:03:52.22
+edcece76
+User
+2026-01-06 11:03:52,229 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: MADURO SLEAZE passed all deduplication layers
+2026-01-06 12:03:52.23
+edcece76
+User
+2026-01-06 11:03:52,230 - start_bot - INFO - 💾 Saved MADURO SLEAZE (GJU1hGot...) to memory to prevent reprocessing
+2026-01-06 12:03:52.23
+edcece76
+User
+2026-01-06 11:03:52,230 - start_bot - INFO - 🔍 Verifying data with DexScreener for MADURO SLEAZE
+2026-01-06 12:03:52.29
+edcece76
+User
+2026-01-06 11:03:52,296 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $1,909,052 for MADURO SLEAZE (missing data)

@@ -1,0 +1,112 @@
+2026-01-06 12:04:10.11
+edcece76
+User
+2026-01-06 11:04:10,111 - start_bot - INFO - ✅ Security verification PASSED for MADURO SLEAZE (Risk score: 0/10, penalty: 0%)
+2026-01-06 12:04:11.27
+edcece76
+User
+2026-01-06 11:04:11,275 - start_bot - INFO - 🔄 RETRY ALLOWED: MADURO SLEAZE (GJU1hGot...) - discovered but never signaled/monitored
+2026-01-06 12:04:11.52
+edcece76
+User
+2026-01-06 11:04:11,521 - start_bot - INFO - ✅ FIRST TIME DISCOVERY: MADURO SLEAZE - Entry MC $286,349
+2026-01-06 12:04:12.00
+edcece76
+User
+2026-01-06 11:04:12,006 - start_bot - INFO - 📊 Running chart analysis for MADURO SLEAZE
+2026-01-06 12:04:12.01
+edcece76
+User
+2026-01-06 11:04:12,012 - start_bot - INFO - 🐦 Running social assessment for MADURO SLEAZE
+2026-01-06 12:04:12.01
+edcece76
+User
+2026-01-06 11:04:12,012 - social_verification - INFO - 🐦 Analyzing social activity for MADURO SLEAZE (MADAZE)
+2026-01-06 12:04:12.01
+edcece76
+User
+2026-01-06 11:04:12,012 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='MADURO SLEAZE'
+2026-01-06 12:04:12.01
+edcece76
+User
+2026-01-06 11:04:12,012 - social_verification - INFO - 🔍 TweetScout search strategies for MADURO SLEAZE: ['MADURO SLEAZE', 'MADAZE', '$MADAZE']
+2026-01-06 12:04:14.65
+edcece76
+User
+2026-01-06 11:04:14,657 - entry_gates - INFO - 🚪 Evaluating entry gates for MADURO SLEAZE...
+2026-01-06 12:04:14.65
+edcece76
+User
+2026-01-06 11:04:14,658 - entry_gates - INFO - 🏗️ Wyckoff Gate [MADURO SLEAZE]: Score=60/100, Quality=moderate, Consolidation=23%, PumpSpeed=58%/min, Base=5 candles
+2026-01-06 12:04:14.65
+edcece76
+User
+2026-01-06 11:04:14,659 - entry_gates - INFO - ✅ RSI Gate [MADURO SLEAZE]: RSI=41.4 (healthy)
+2026-01-06 12:04:14.66
+edcece76
+User
+2026-01-06 11:04:14,660 - logging_utils - INFO - [DB_REJECTION] Starting insert: MADURO SLEAZE | ENTRY_GATES
+2026-01-06 12:04:14.66
+edcece76
+User
+2026-01-06 11:04:14,660 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: MADURO SLEAZE | [SOFT FAIL] BEARISH_DIAGONAL: Diagonal pressure -0.50 (thres...
+2026-01-06 12:04:14.66
+edcece76
+User
+2026-01-06 11:04:14,660 - logging_utils - INFO - [MADURO SLEAZE | ENTRY | SUMMARY | 📚 LEARNING]
+2026-01-06 12:04:14.66
+edcece76
+User
+2026-01-06 11:04:14,660 - entry_gates - INFO - ✅ Continuation Gate [MADURO SLEAZE]: No significant pump detected (early entry)
+2026-01-06 12:04:14.91
+edcece76
+User
+2026-01-06 11:04:14,919 - entry_gates - INFO - ✅ [REJECTION] Saved to DB: MADURO SLEAZE
+2026-01-06 12:04:14.91
+edcece76
+User
+2026-01-06 11:04:14,919 - logging_utils - INFO - [DB_REJECTION] ✅ Committed: MADURO SLEAZE | ENTRY_GATES
+2026-01-06 12:04:14.92
+edcece76
+User
+2026-01-06 11:04:14,919 - start_bot - WARNING - 🚫 ENTRY GATE (soft): MADURO SLEAZE - Entry gates failed: BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-06 12:04:15.17
+edcece76
+User
+2026-01-06 11:04:15,172 - super_ai - INFO - 🧠 [SUPER AI START] Analyzing: MADURO SLEAZE
+2026-01-06 12:04:15.17
+edcece76
+User
+2026-01-06 11:04:15,174 - similarity_scorer - INFO - 🔍 [WINNER-BIASED] Starting analysis for MADURO SLEAZE
+2026-01-06 12:04:15.32
+edcece76
+User
+2026-01-06 11:04:15,326 - similarity_scorer - INFO - 📊 [MODERATE] MADURO SLEAZE: 15 winners but 20% WR → LEARNING
+2026-01-06 12:04:15.33
+edcece76
+User
+2026-01-06 11:04:15,331 - similarity_scorer - INFO - 📊 [SimilarityScorer] Results for MADURO SLEAZE:
+2026-01-06 12:04:19.90
+edcece76
+User
+2026-01-06 11:04:19,908 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for MADURO SLEAZE (LEARNING)
+2026-01-06 12:04:19.90
+edcece76
+User
+2026-01-06 11:04:19,908 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: MADURO SLEAZE (LEARNING, Score: 10, AI: 65.0%, Category: ANALYSIS_CRASH)
+2026-01-06 12:04:19.90
+edcece76
+User
+2026-01-06 11:04:19,908 - start_bot - INFO - 📤 Telegram signal sent for MADURO SLEAZE
+2026-01-06 12:04:20.75
+edcece76
+User
+2026-01-06 11:04:20,754 - start_bot - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for MADURO SLEAZE (signal_type=LEARNING)
+2026-01-06 12:04:20.75
+edcece76
+User
+2026-01-06 11:04:20,755 - start_bot - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for MADURO SLEAZE...
+2026-01-06 12:04:21.85
+edcece76
+User
+2026-01-06 11:04:21,859 - start_bot - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for MADURO SLEAZE

@@ -1,0 +1,92 @@
+2026-01-06 14:23:53.25
+da56e829
+User
+2026-01-06 13:23:53,256 - token_monitoring_manager - INFO - 💰 TAKUYA: -20.2% ROI ($0.00009833) | MC: $196,672
+2026-01-06 14:24:30.28
+da56e829
+User
+2026-01-06 13:24:30,288 - token_monitoring_manager - INFO - 💰 TAKUYA: -27.1% ROI ($0.00008986) | MC: $179,732
+2026-01-06 14:25:03.74
+da56e829
+User
+2026-01-06 13:25:03,744 - start_bot - INFO - [TAKUYA | DISCOVERY | START | 🆕 NEW]
+2026-01-06 14:25:05.21
+da56e829
+User
+2026-01-06 13:25:05,213 - token_monitoring_manager - INFO - 📊 Drawdown signal: TAKUYA - 40.1% from peak
+2026-01-06 14:25:05.72
+da56e829
+User
+2026-01-06 13:25:05,728 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 57 candles for TAKUYA
+2026-01-06 14:25:22.05
+da56e829
+User
+2026-01-06 13:25:22,049 - token_monitoring_manager - INFO - 💰 TAKUYA: -40.1% ROI ($0.00007385) | MC: $147,717
+2026-01-06 14:25:23.37
+da56e829
+User
+2026-01-06 13:25:23,376 - token_monitoring_manager - INFO - 📊 Drawdown signal: TAKUYA - 40.1% from peak
+2026-01-06 14:25:23.37
+da56e829
+User
+2026-01-06 13:25:23,376 - token_monitoring_manager - ERROR - ❌ Monitor error for TAKUYA: log_monitoring_heartbeat() got an unexpected keyword argument 'token_name'
+2026-01-06 14:25:23.37
+da56e829
+User
+2026-01-06 13:25:23,378 - exit_strategy_ai - INFO - 📊 Monitoring complete: TAKUYA final ROI -40.1% (max 0.0%)
+2026-01-06 14:25:24.45
+da56e829
+User
+2026-01-06 13:25:24,450 - buy_signal_ai - INFO - 📚 AI LEARNING: TAKUYA - 📉 Loss (Clear loss: -40.1%)
+2026-01-06 14:25:24.46
+da56e829
+User
+2026-01-06 13:25:24,466 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for TAKUYA (ERROR)
+2026-01-06 14:25:24.46
+da56e829
+User
+2026-01-06 13:25:24,468 - passive_learning - INFO - 💾 Passive learning state saved to JSON for TAKUYA
+2026-01-06 14:25:24.47
+da56e829
+User
+2026-01-06 13:25:24,472 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring TAKUYA: ERROR
+2026-01-06 15:25:17.64
+da56e829
+User
+2026-01-06 14:25:17,648 - passive_learning - INFO - 📊 Checking TAKUYA (interval: 15min)
+2026-01-06 15:25:17.72
+da56e829
+User
+2026-01-06 14:25:17,728 - passive_learning - WARNING - ⚠️ No data for TAKUYA (failure 1/35)
+2026-01-06 15:25:17.72
+da56e829
+User
+2026-01-06 14:25:17,728 - passive_learning - INFO - ⏳ TAKUYA: Temporary API failure, will retry next hour
+2026-01-06 15:25:17.73
+da56e829
+User
+2026-01-06 14:25:17,729 - passive_learning - INFO - 💾 Passive learning state saved to JSON for TAKUYA
+2026-01-06 15:25:23.81
+da56e829
+User
+2026-01-06 14:25:23,810 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for TAKUYA
+2026-01-06 16:25:18.77
+da56e829
+User
+2026-01-06 15:25:18,779 - passive_learning - INFO - 📊 Checking TAKUYA (interval: 15min)
+2026-01-06 16:25:18.85
+da56e829
+User
+2026-01-06 15:25:18,859 - passive_learning - WARNING - ⚠️ No data for TAKUYA (failure 2/35)
+2026-01-06 16:25:18.85
+da56e829
+User
+2026-01-06 15:25:18,859 - passive_learning - INFO - ⏳ TAKUYA: Temporary API failure, will retry next hour
+2026-01-06 16:25:18.86
+da56e829
+User
+2026-01-06 15:25:18,860 - passive_learning - INFO - 💾 Passive learning state saved to JSON for TAKUYA
+2026-01-06 16:25:21.23
+da56e829
+User
+2026-01-06 15:25:21,232 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for TAKUYA
