@@ -1,0 +1,56 @@
+2026-01-06 19:06:13.23
+f4984cff
+User
+2026-01-06 18:06:13,231 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): BnCnTzpu - Top1=4.7%, Top5=14.0%, Top10=24.7%
+2026-01-06 19:06:13.23
+f4984cff
+User
+2026-01-06 18:06:13,232 - pumpfun_security_gate - INFO - ✅ NON-PUMPFUN PASS (PARTIAL): BnCnTzpu - UNKNOWN APIs allowed (critical checks passed)
+2026-01-06 19:06:13.23
+f4984cff
+User
+2026-01-06 18:06:13,232 - pumpfun_security_gate - ERROR - 🚫 SECURITY BLOCK: BnCnTzpu - PUMPSWAP UNLOCKED LP (RugCheck)
+2026-01-06 19:11:01.72
+f4984cff
+User
+2026-01-06 18:11:01,721 - rugcheck_adapter - ERROR - RugCheck API request error: HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Max retries exceeded with url: /v1/tokens/BnCnTzpug1bdFyo9bFmKBrRJmHWBVCSid79tsjuz6GoD/report (Caused by ResponseError('too many 502 error responses'))
+2026-01-06 19:11:01.72
+f4984cff
+User
+2026-01-06 18:11:01,722 - pumpfun_security_gate - WARNING - 📍 Source: RugCheck: Request error: HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Max retries exceeded with url: /v1/tokens/BnCnTzpug1bdFyo9bFmKBrRJmHWBVCSid79tsjuz6GoD/report (Caused by ResponseError('too many 502 error responses'))
+2026-01-06 19:11:01.72
+f4984cff
+User
+2026-01-06 18:11:01,722 - pumpfun_security_gate - WARNING - ⚠️ RUGCHECK LP UNKNOWN: BnCnTzpu - PUMPSWAP
+2026-01-06 19:11:01.72
+f4984cff
+User
+2026-01-06 18:11:01,722 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: BnCnTzpu PASSED all checks in 7.32s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2026-01-06 19:11:03.35
+f4984cff
+User
+2026-01-06 18:11:03,352 - utils.discovery_deduplicator - INFO - ✅ Marked token BREV (BnCnTzpu...) as discovered at MC $379,701
+2026-01-06 19:11:04.07
+f4984cff
+User
+2026-01-06 18:11:04,074 - chart_analyzer - INFO - 🔍 Starting chart analysis for BnCnTzpug1bdFyo9bFmKBrRJmHWBVCSid79tsjuz6GoD
+2026-01-06 19:11:04.07
+f4984cff
+User
+2026-01-06 18:11:04,075 - chart_analyzer - INFO - Using cached 1m candles for BnCnTzpu...: 59 candles
+2026-01-06 19:11:04.07
+f4984cff
+User
+2026-01-06 18:11:04,075 - chart_analyzer - INFO - Using cached price history for BnCnTzpug1bdFyo9bFmKBrRJmHWBVCSid79tsjuz6GoD
+2026-01-06 19:11:16.37
+f4984cff
+User
+2026-01-06 18:11:16,371 - chart_analyzer - INFO - Retrieved price history for BnCnTzpug1bdFyo9bFmKBrRJmHWBVCSid79tsjuz6GoD: 4 data points
+2026-01-06 19:11:16.73
+f4984cff
+User
+2026-01-06 18:11:16,737 - unified_sender - INFO - 💾 [DATABASE WRITE DATA] Address: BnCnTzpug1bdFyo9bFmKBrRJmHWBVCSid79tsjuz6GoD, MC: $379,701, Monitoring: False
+2026-01-06 19:11:21.68
+f4984cff
+User
+2026-01-06 18:11:21,687 - token_monitoring_manager - INFO - 🔍 Started monitoring BREV (BnCnTzpu...)

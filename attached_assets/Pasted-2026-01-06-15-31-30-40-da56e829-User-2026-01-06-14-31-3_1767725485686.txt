@@ -1,0 +1,91 @@
+2026-01-06 15:31:30.40
+da56e829
+User
+2026-01-06 14:31:30,406 - logging_utils - WARNING - [Team Bitcoin | ENTRY | SUMMARY | ❌ BLOCK]
+2026-01-06 15:31:30.66
+da56e829
+User
+2026-01-06 14:31:30,668 - start_bot - WARNING - 🛑 HARD BLOCK: Team Bitcoin - HARD BLOCK: NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk), LATE_STAGE_PUMP: +204.5% pump detected (0.6x volatility) with no reset structure (0/2 signals)
+2026-01-06 15:35:36.29
+da56e829
+User
+2026-01-06 14:35:36,292 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: Team Bitcoin
+2026-01-06 15:35:36.29
+da56e829
+User
+2026-01-06 14:35:36,292 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Team Bitcoin - retry system candidate
+2026-01-06 15:35:36.29
+da56e829
+User
+2026-01-06 14:35:36,295 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Team Bitcoin - allowing processing
+2026-01-06 15:35:36.29
+da56e829
+User
+2026-01-06 14:35:36,297 - bulletproof_dedup - INFO - ✅ UNIQUE SIGNAL CONFIRMED: Team Bitcoin passed all deduplication layers
+2026-01-06 15:35:36.29
+da56e829
+User
+2026-01-06 14:35:36,299 - start_bot - INFO - 💾 Saved Team Bitcoin (nMLUqWiu...) to memory to prevent reprocessing
+2026-01-06 15:35:36.29
+da56e829
+User
+2026-01-06 14:35:36,299 - start_bot - INFO - 🔍 Verifying data with DexScreener for Team Bitcoin
+2026-01-06 15:35:36.42
+da56e829
+User
+2026-01-06 14:35:36,422 - dexscreener_data_verifier - INFO - 🔧 Correcting liquidity: $57,047 → $60,625 for Team Bitcoin (using accurate on-chain data (was $57,047))
+2026-01-06 15:35:36.42
+da56e829
+User
+2026-01-06 14:35:36,422 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Team Bitcoin: MC=$332,782, Liquidity=$60,625 (Ratio: 5.5x)
+2026-01-06 15:35:36.42
+da56e829
+User
+2026-01-06 14:35:36,422 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_5m: $0 → $104,840 for Team Bitcoin (missing data)
+2026-01-06 15:35:36.42
+da56e829
+User
+2026-01-06 14:35:36,422 - dexscreener_data_verifier - INFO - 🔧 Correcting volume_24h: $0 → $1,231,643 for Team Bitcoin (missing data)
+2026-01-06 15:35:36.42
+da56e829
+User
+2026-01-06 14:35:36,422 - dexscreener_data_verifier - INFO - 🔧 Correcting price: $0 → $0 for Team Bitcoin (missing data)
+2026-01-06 15:35:36.42
+da56e829
+User
+2026-01-06 14:35:36,423 - start_bot - INFO - ✅ Data corrected by DexScreener for Team Bitcoin
+2026-01-06 15:35:36.42
+da56e829
+User
+2026-01-06 14:35:36,423 - dexscreener_data_verifier - INFO - ✅ Data corrected for Team Bitcoin using DexScreener
+2026-01-06 15:35:36.42
+da56e829
+User
+2026-01-06 14:35:36,423 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] Team Bitcoin (very_young, 0.6h): Volume ratio 4.18x, threshold 120.0x, all checks passed
+2026-01-06 15:35:46.63
+da56e829
+User
+2026-01-06 14:35:46,633 - start_bot - INFO - ✅ Security verification PASSED for Team Bitcoin (Risk score: 0/10, penalty: 0%)
+2026-01-06 15:35:47.79
+da56e829
+User
+2026-01-06 14:35:47,794 - start_bot - INFO - 🔄 RETRY ALLOWED: Team Bitcoin (nMLUqWiu...) - discovered but never signaled/monitored
+2026-01-06 15:35:48.04
+da56e829
+User
+2026-01-06 14:35:48,045 - start_bot - INFO - ✅ FIRST TIME DISCOVERY: Team Bitcoin - Entry MC $294,770
+2026-01-06 15:35:48.53
+da56e829
+User
+2026-01-06 14:35:48,534 - start_bot - INFO - 📊 Running chart analysis for Team Bitcoin
+2026-01-06 15:35:48.54
+da56e829
+User
+2026-01-06 14:35:48,542 - start_bot - INFO - 🐦 Running social assessment for Team Bitcoin
+2026-01-06 15:35:48.54
+da56e829
+User
+2026-01-06 14:35:48,542 - social_verification - INFO - 🐦 Analyzing social activity for Team Bitcoin (TB)
+2026-01-06 15:35:48.54
+da56e829
+User

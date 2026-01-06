@@ -1,0 +1,107 @@
+2026-01-06 15:35:59.19
+da56e829
+User
+2026-01-06 14:35:59,190 - unified_sender - INFO - Token: Team Bitcoin, Session: bd7994e7-f7c...
+2026-01-06 15:35:59.25
+da56e829
+User
+2026-01-06 14:35:59,253 - start_bot - INFO - ✅ Processed token: Team Bitcoin
+2026-01-06 15:36:02.99
+da56e829
+User
+2026-01-06 14:36:02,998 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Team Bitcoin: MC=$332,782, Liquidity=$60,625 (Ratio: 5.5x)
+2026-01-06 15:36:06.60
+da56e829
+User
+2026-01-06 14:36:06,604 - ai_exit_decision_engine - INFO - 🛡️ PEAK PROTECTION CHECK [Team Bitcoin]: max_roi=12.9%, current=12.9%, lost=0.0% (0% of peak)
+2026-01-06 15:36:15.18
+da56e829
+User
+2026-01-06 14:36:15,182 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] Team Bitcoin → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.90
+2026-01-06 15:37:15.70
+da56e829
+User
+2026-01-06 14:37:15,708 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Team Bitcoin: MC=$434,444, Liquidity=$69,406 (Ratio: 6.3x)
+2026-01-06 15:37:25.49
+da56e829
+User
+2026-01-06 14:37:25,499 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] Team Bitcoin → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 1.00
+2026-01-06 15:37:56.02
+da56e829
+User
+2026-01-06 14:37:56,028 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Team Bitcoin: MC=$484,800, Liquidity=$73,283 (Ratio: 6.6x)
+2026-01-06 15:38:13.62
+da56e829
+User
+2026-01-06 14:38:13,622 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Team Bitcoin: MC=$440,661, Liquidity=$69,909 (Ratio: 6.3x)
+2026-01-06 15:38:44.66
+da56e829
+User
+2026-01-06 14:38:44,664 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Team Bitcoin: MC=$374,474, Liquidity=$64,510 (Ratio: 5.8x)
+2026-01-06 15:38:46.11
+da56e829
+User
+2026-01-06 14:38:46,112 - ai_exit_decision_engine - INFO - 🛡️ PEAK PROTECTION CHECK [Team Bitcoin]: max_roi=64.5%, current=27.0%, lost=37.4% (58% of peak)
+2026-01-06 15:38:46.11
+da56e829
+User
+2026-01-06 14:38:46,112 - ai_exit_decision_engine - WARNING - ⚠️ PEAK PROTECTION TRIGGERED [Team Bitcoin]: Lost 58% of 64% peak!
+2026-01-06 15:38:50.23
+da56e829
+User
+2026-01-06 14:38:50,231 - berlin_hourly_scheduler - INFO - 📊 Recording ROI: Team Bitcoin at +27.0%
+2026-01-06 15:38:50.23
+da56e829
+User
+2026-01-06 14:38:50,231 - hourly_metrics_db - INFO - 📊 Logging exit ROI: Team Bitcoin at +27.0%
+2026-01-06 15:39:05.76
+da56e829
+User
+2026-01-06 14:39:05,769 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Team Bitcoin: MC=$374,474, Liquidity=$64,510 (Ratio: 5.8x)
+2026-01-06 15:39:21.77
+da56e829
+User
+2026-01-06 14:39:21,777 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Team Bitcoin: MC=$353,026, Liquidity=$62,678 (Ratio: 5.6x)
+2026-01-06 15:39:37.82
+da56e829
+User
+2026-01-06 14:39:37,828 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Team Bitcoin: MC=$353,026, Liquidity=$62,678 (Ratio: 5.6x)
+2026-01-06 15:40:01.75
+da56e829
+User
+2026-01-06 14:40:01,756 - ai_exit_decision_engine - INFO - 🛡️ PEAK PROTECTION CHECK [Team Bitcoin]: max_roi=64.5%, current=5.1%, lost=59.3% (92% of peak)
+2026-01-06 15:40:01.75
+da56e829
+User
+2026-01-06 14:40:01,756 - ai_exit_decision_engine - WARNING - ⚠️ PEAK PROTECTION TRIGGERED [Team Bitcoin]: Lost 92% of 64% peak!
+2026-01-06 15:40:01.75
+da56e829
+User
+2026-01-06 14:40:01,756 - ai_exit_decision_engine - INFO - 📊 TP_DECISION [Team Bitcoin]:
+2026-01-06 15:40:17.28
+da56e829
+User
+2026-01-06 14:40:17,284 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Team Bitcoin: MC=$309,915, Liquidity=$58,784 (Ratio: 5.3x)
+2026-01-06 15:43:36.19
+da56e829
+User
+2026-01-06 14:43:36,192 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Team Bitcoin - retry system candidate
+2026-01-06 15:43:36.19
+da56e829
+User
+2026-01-06 14:43:36,193 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: Team Bitcoin
+2026-01-06 15:43:36.19
+da56e829
+User
+2026-01-06 14:43:36,195 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Team Bitcoin - allowing processing
+2026-01-06 15:43:36.19
+da56e829
+User
+2026-01-06 14:43:36,197 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: Team Bitcoin buy sent 461.6s ago (TTL: 86400s)
+2026-01-06 15:43:36.19
+da56e829
+User
+2026-01-06 14:43:36,197 - start_bot - INFO - ⏭️ EARLY FILTER: Team Bitcoin already has signal sent - skipping expensive processing
+2026-01-06 15:47:33.26
+da56e829
+User

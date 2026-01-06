@@ -1,0 +1,43 @@
+Okay lets make a test and see if its working! 
+PEAK PROTECTION TRIGGERED --> 2026-01-06 14:40:01,756 - ai_exit_decision_engine - WARNING - ⚠️ PEAK PROTECTION TRIGGERED [Team Bitcoin]: Lost 92% of 64% peak!
+
+ACTION: SELL --> No Logs
+
+ACTION: TP --> No Logs
+
+Weird we had one Tp and a few sells! Check all attached telegram signals! 
+
+log_monitoring_heartbeat() got an unexpected keyword argument --> No Logs
+
+Okay The bot has been running for 2 hours! We got 7 signals! 
+
+1.
+AsrtqZiNYt3c6nNCtkj7abUrVc8APsFF37Wffq45rkVh --> Sold for -50%
+
+2. 
+2TmxGAkrKMFFMNLMZja3LrQTUtjvUKxEccM87anof5RS
+--> Is A Liqudity Rug! Because its a PUMP SWAP NOT PUMPFUN TOKEN! (Needs to be PumpSwap via PumpFun!) 
+
+3.
+Gxcc7M2caTKdxvw2dT1b8tEdwAqwcnvFsdw8eLKpump --> 
+TP AT 75% at 200%ROI then sell at -50% the rest! 
+
+4. 7gJ5SM6YthGfGAbC6EhJ2kJG99C8ctf6971y92Zcpump -->
+Still around breakeven no exit nor TP yet! 
+
+5. 5s2k9jMhg9wwKk41jhBY4pZqQZ5qDjSZX6yBGQLbpump --> 
+Little bit up rn, no Tps nor Sell yet!
+
+6. A94G4PcndyU3ppqGwsii5xzpmkLZN8M1cuWAsTLZpump -->
+Breakeven no TP no Sell till now!
+
+7. BnCnTzpug1bdFyo9bFmKBrRJmHWBVCSid79tsjuz6GoD -->
+Again a liqudity rug, Pump Swap token not via Pumpfun, also has no pump at the end of the ca! 
+
+The Liqudity rugs must get investugated! Why are they being pushed as signals?! If need be I can provide Logs, if you give me keywords! Dont forget the bot is running on REVERSED VM, Only I can see the deployment logs and the production database! The bot is also running on the most recent code! If you realize druing your task, that you need the DEployment logs or the production Database, send me a message. tell me what tests to run on the database or what keywords to search for in the logs!
+
+We have another issue! I just checked the token_performance table and it doesn not include any of the tokens! We must fix that! I see the last DB entry there was three days ago! Please investigate and fix! 
+
+Also one more small adjsutment I want token minimum age to be 1hr 
+
+Lets do the investigation and then build

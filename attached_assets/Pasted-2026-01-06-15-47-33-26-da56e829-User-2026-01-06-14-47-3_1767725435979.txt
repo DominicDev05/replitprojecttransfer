@@ -1,0 +1,92 @@
+2026-01-06 15:47:33.26
+da56e829
+User
+2026-01-06 14:47:33,268 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Team Bitcoin - retry system candidate
+2026-01-06 15:47:33.26
+da56e829
+User
+2026-01-06 14:47:33,268 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: Team Bitcoin
+2026-01-06 15:47:33.27
+da56e829
+User
+2026-01-06 14:47:33,270 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Team Bitcoin - allowing processing
+2026-01-06 15:47:33.27
+da56e829
+User
+2026-01-06 14:47:33,271 - start_bot - INFO - ⏭️ EARLY FILTER: Team Bitcoin already has signal sent - skipping expensive processing
+2026-01-06 15:47:33.27
+da56e829
+User
+2026-01-06 14:47:33,271 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: Team Bitcoin buy sent 698.6s ago (TTL: 86400s)
+2026-01-06 15:51:10.37
+da56e829
+User
+2026-01-06 14:51:10,375 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Team Bitcoin - retry system candidate
+2026-01-06 15:54:30.01
+da56e829
+User
+2026-01-06 14:54:30,018 - solana_tracker_discovery - INFO - 🎯 SWEET SPOT SUCCESS: Team Bitcoin - MC=$165,302, Vol/MC: 8.6x, Age: 57.6m - EXACTLY THE B2F WINDOW!
+2026-01-06 15:54:30.01
+da56e829
+User
+2026-01-06 14:54:30,018 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Team Bitcoin - allowing processing
+2026-01-06 15:54:30.02
+da56e829
+User
+2026-01-06 14:54:30,027 - solana_tracker_discovery - INFO - ✅ Added token to batch: Team Bitcoin - Pipeline will handle security verification
+2026-01-06 15:55:03.18
+da56e829
+User
+2026-01-06 14:55:03,180 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Team Bitcoin - retry system candidate
+2026-01-06 15:55:03.18
+da56e829
+User
+2026-01-06 14:55:03,181 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: Team Bitcoin
+2026-01-06 15:55:03.18
+da56e829
+User
+2026-01-06 14:55:03,182 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Team Bitcoin - allowing processing
+2026-01-06 15:55:03.18
+da56e829
+User
+2026-01-06 14:55:03,183 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: Team Bitcoin buy sent 1148.5s ago (TTL: 86400s)
+2026-01-06 15:55:03.18
+da56e829
+User
+2026-01-06 14:55:03,183 - start_bot - INFO - ⏭️ EARLY FILTER: Team Bitcoin already has signal sent - skipping expensive processing
+2026-01-06 15:58:55.93
+da56e829
+User
+2026-01-06 14:58:55,936 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Team Bitcoin - retry system candidate
+2026-01-06 16:11:21.58
+da56e829
+User
+2026-01-06 15:11:21,583 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: Team Bitcoin
+2026-01-06 16:11:21.58
+da56e829
+User
+2026-01-06 15:11:21,586 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: Team Bitcoin buy sent 2126.9s ago (TTL: 86400s)
+2026-01-06 16:15:17.18
+da56e829
+User
+2026-01-06 15:15:17,183 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Team Bitcoin - retry system candidate
+2026-01-06 16:15:17.18
+da56e829
+User
+2026-01-06 15:15:17,183 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: Team Bitcoin
+2026-01-06 16:15:17.18
+da56e829
+User
+2026-01-06 15:15:17,186 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Team Bitcoin - allowing processing
+2026-01-06 16:15:17.18
+da56e829
+User
+2026-01-06 15:15:17,187 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: Team Bitcoin buy sent 2362.5s ago (TTL: 86400s)
+2026-01-06 16:15:17.18
+da56e829
+User
+2026-01-06 15:15:17,188 - start_bot - INFO - ⏭️ EARLY FILTER: Team Bitcoin already has signal sent - skipping expensive processing
+2026-01-06 16:39:46.02
+da56e829
+User
+🚨 [TRACE] _send_take_profit_signal CALLED for Team Bitcoin TP_1 at 27.0%

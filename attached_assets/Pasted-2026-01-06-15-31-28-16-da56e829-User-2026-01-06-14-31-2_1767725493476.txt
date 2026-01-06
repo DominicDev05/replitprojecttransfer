@@ -1,0 +1,79 @@
+2026-01-06 15:31:28.16
+da56e829
+User
+2026-01-06 14:31:28,163 - start_bot - INFO - 📊 Running chart analysis for Team Bitcoin
+2026-01-06 15:31:28.16
+da56e829
+User
+2026-01-06 14:31:28,169 - social_verification - INFO - 🔍 TweetScout search strategies for Team Bitcoin: ['Team Bitcoin', 'TB', '$TB']
+2026-01-06 15:31:28.16
+da56e829
+User
+2026-01-06 14:31:28,168 - social_verification - INFO - 🐦 Analyzing social activity for Team Bitcoin (TB)
+2026-01-06 15:31:28.16
+da56e829
+User
+2026-01-06 14:31:28,169 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='Team Bitcoin'
+2026-01-06 15:31:28.16
+da56e829
+User
+2026-01-06 14:31:28,168 - start_bot - INFO - 🐦 Running social assessment for Team Bitcoin
+2026-01-06 15:31:28.42
+da56e829
+User
+2026-01-06 14:31:28,421 - social_verification - WARNING - TweetScout API error 401 for 'Team Bitcoin' on https://api.tweetscout.io/v2/search-tweets: {'message': 'ApiKey required'}
+2026-01-06 15:31:28.42
+da56e829
+User
+2026-01-06 14:31:28,421 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='Team Bitcoin'
+2026-01-06 15:31:28.60
+da56e829
+User
+2026-01-06 14:31:28,600 - social_verification - WARNING - TweetScout API error 401 for 'Team Bitcoin' on https://api.tweetscout.io/v2/tweets/search: {'message': 'ApiKey required'}
+2026-01-06 15:31:28.78
+da56e829
+User
+2026-01-06 14:31:28,784 - social_verification - WARNING - TweetScout API error 401 for 'Team Bitcoin' on https://api.tweetscout.io/v2/twitter/search: {'message': 'ApiKey required'}
+2026-01-06 15:31:28.78
+da56e829
+User
+2026-01-06 14:31:28,784 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='Team Bitcoin'
+2026-01-06 15:31:28.95
+da56e829
+User
+2026-01-06 14:31:28,952 - social_verification - WARNING - TweetScout API error 404 for 'Team Bitcoin' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2026-01-06 15:31:30.39
+da56e829
+User
+2026-01-06 14:31:30,398 - start_bot - INFO - 🧠 Analyzing historical patterns for Team Bitcoin
+2026-01-06 15:31:30.40
+da56e829
+User
+2026-01-06 14:31:30,402 - entry_gates - INFO - 🚪 Evaluating entry gates for Team Bitcoin...
+2026-01-06 15:31:30.40
+da56e829
+User
+2026-01-06 14:31:30,404 - entry_gates - INFO - 🏗️ Wyckoff Gate [Team Bitcoin]: Score=40/100, Quality=weak_structure, Consolidation=0%, PumpSpeed=35%/min, Base=0 candles
+2026-01-06 15:31:30.40
+da56e829
+User
+2026-01-06 14:31:30,404 - entry_gates - WARNING - ⚠️ RSI Gate [Team Bitcoin]: RSI=70.8 (overbought warning, threshold=80)
+2026-01-06 15:31:30.40
+da56e829
+User
+2026-01-06 14:31:30,403 - entry_gates - WARNING - 🛑 HARD BLOCK (Structure): Team Bitcoin - No signal will be sent
+2026-01-06 15:31:30.40
+da56e829
+User
+2026-01-06 14:31:30,406 - entry_gates - WARNING - 🛑 HARD BLOCK (Continuation): Team Bitcoin - No signal will be sent
+2026-01-06 15:31:30.40
+da56e829
+User
+2026-01-06 14:31:30,406 - entry_gates - WARNING - 🚫 Continuation Gate [Team Bitcoin]: LATE_STAGE_PUMP: +204.5% pump detected (0.6x volatility) with no reset structure (0/2 signals)
+2026-01-06 15:31:30.40
+da56e829
+User
+2026-01-06 14:31:30,406 - logging_utils - INFO - [DB_REJECTION] Starting insert: Team Bitcoin | ENTRY_GATES
+2026-01-06 15:31:30.40
+da56e829
+User

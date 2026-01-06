@@ -1,0 +1,89 @@
+2026-01-06 14:35:48,543 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='Team Bitcoin'
+2026-01-06 15:35:51.10
+da56e829
+User
+2026-01-06 14:35:51,101 - social_verification - INFO - 📊 No TweetScout data for Team Bitcoin - SOCIAL AS BONUS: proceeding with neutral score
+2026-01-06 15:35:51.10
+da56e829
+User
+2026-01-06 14:35:51,101 - social_verification - INFO - 🔧 REALISTIC Fallback scoring for Team Bitcoin:
+2026-01-06 15:35:51.10
+da56e829
+User
+2026-01-06 14:35:51,101 - social_verification - WARNING - All TweetScout queries failed for Team Bitcoin
+2026-01-06 15:35:51.10
+da56e829
+User
+2026-01-06 14:35:51,102 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for Team Bitcoin (TweetScout: 61 ≥ Required: 35, Need: 2/3)
+2026-01-06 15:35:51.10
+da56e829
+User
+2026-01-06 14:35:51,102 - social_verification - INFO - 📊 METRIC ANALYSIS for Team Bitcoin (Mid-Cap ($250K-$750K, <24h)):
+2026-01-06 15:35:51.10
+da56e829
+User
+2026-01-06 14:35:51,103 - social_verification - INFO - ✅ [SOCIAL_BONUS] Team Bitcoin: Score=85/100, Boost=+15%, Tweets=15, Users=11
+2026-01-06 15:35:51.10
+da56e829
+User
+2026-01-06 14:35:51,103 - start_bot - INFO - ✅ Social data AVAILABLE for Team Bitcoin: strong (+15% boost)
+2026-01-06 15:35:51.10
+da56e829
+User
+2026-01-06 14:35:51,104 - start_bot - INFO - 🧠 Analyzing historical patterns for Team Bitcoin
+2026-01-06 15:35:51.10
+da56e829
+User
+2026-01-06 14:35:51,109 - entry_gates - INFO - 🚪 Evaluating entry gates for Team Bitcoin...
+2026-01-06 15:35:51.11
+da56e829
+User
+2026-01-06 14:35:51,110 - entry_gates - INFO - 🏗️ Wyckoff Gate [Team Bitcoin]: Score=40/100, Quality=weak_structure, Consolidation=0%, PumpSpeed=35%/min, Base=0 candles
+2026-01-06 15:35:51.11
+da56e829
+User
+2026-01-06 14:35:51,112 - logging_utils - INFO - [Team Bitcoin | ENTRY | SUMMARY | ✅ PASS]
+2026-01-06 15:35:51.11
+da56e829
+User
+2026-01-06 14:35:51,112 - entry_gates - INFO - ✅ Continuation Gate [Team Bitcoin]: Pump +136.9% with reset signals (3)
+2026-01-06 15:35:51.11
+da56e829
+User
+2026-01-06 14:35:51,112 - start_bot - INFO - ✅ Entry gates PASSED for Team Bitcoin - proceeding to AI analysis
+2026-01-06 15:35:55.90
+da56e829
+User
+2026-01-06 14:35:55,904 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for Team Bitcoin (LEARNING)
+2026-01-06 15:35:55.90
+da56e829
+User
+2026-01-06 14:35:55,905 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: Team Bitcoin (LEARNING, Score: 10, AI: 28.0%, Category: PATTERN_LEARNING)
+2026-01-06 15:35:55.90
+da56e829
+User
+2026-01-06 14:35:55,905 - start_bot - INFO - 📤 Telegram signal sent for Team Bitcoin
+2026-01-06 15:35:56.76
+da56e829
+User
+2026-01-06 14:35:56,760 - start_bot - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for Team Bitcoin (signal_type=LEARNING)
+2026-01-06 15:35:56.76
+da56e829
+User
+2026-01-06 14:35:56,761 - start_bot - INFO - ⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for Team Bitcoin...
+2026-01-06 15:35:57.89
+da56e829
+User
+2026-01-06 14:35:57,892 - start_bot - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for Team Bitcoin
+2026-01-06 15:35:58.70
+da56e829
+User
+2026-01-06 14:35:58,703 - start_bot - INFO - 💾 [DATABASE] Token: Team Bitcoin (nMLUqWiueghV...)
+2026-01-06 15:35:59.19
+da56e829
+User
+2026-01-06 14:35:59,190 - unified_sender - INFO - Token: Team Bitcoin, Session: bd7994e7-f7c...
+2026-01-06 15:35:59.25
+da56e829
+User
+2026-01-06 14:35:59,253 - start_bot - INFO - ✅ Processed token: Team Bitcoin
