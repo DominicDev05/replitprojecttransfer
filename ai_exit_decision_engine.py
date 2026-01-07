@@ -1461,6 +1461,130 @@ class AIExitDecisionEngine:
             if pattern_analysis:
                 context['pattern_analysis'] = pattern_analysis
             
+            # 🔥 THREE-LAYER EXIT SYSTEM (Jan 7, 2026) 🔥
+            # Expert-approved architecture that runs BEFORE legacy scoring
+            # Philosophy: "Selling is normal once extended. Holding must be earned."
+            # Layers: 0=Autopilot, 1=Anticipatory, 2=Contextual, 3=Defensive
+            try:
+                from layered_exit_system import get_layered_exit_system, ExitAction
+                
+                layered_system = get_layered_exit_system()
+                token_name = token_data.get('name', 'Unknown')
+                entry_price = tracking_state.entry_price if hasattr(tracking_state, 'entry_price') else 0
+                
+                # Prepare chart analysis dict from pattern_analysis and context
+                chart_analysis_dict = {
+                    'rsi': context.get('rsi', 50),
+                    'rsi_slope': context.get('rsi_slope', 0),
+                    'trend_direction': context.get('trend_direction', 'neutral'),
+                    'has_lower_high': context.get('has_lower_high', False),
+                    'continuation_failed': context.get('continuation_failed', False),
+                    'descending_resistance': context.get('descending_resistance', False),
+                    'at_resistance': context.get('at_resistance', False),
+                    'resistance_rejection_count': context.get('resistance_rejection_count', 0),
+                    'higher_high_failed': context.get('higher_high_failed', False),
+                    'consecutive_lower_highs': context.get('consecutive_lower_highs', 0),
+                    'support_test_count': context.get('support_test_count', 0),
+                    'nearest_support': context.get('nearest_support', 0),
+                    'new_high_in_2_candles': context.get('new_high_in_2_candles', False),
+                    'continuation_pattern_forming': context.get('continuation_pattern_forming', False),
+                    'continuation_pattern_bullish': context.get('continuation_pattern_bullish', False),
+                }
+                
+                # Add pattern analysis data if available
+                if pattern_analysis:
+                    chart_analysis_dict.update({
+                        'rsi': pattern_analysis.get('rsi', chart_analysis_dict['rsi']),
+                        'trend_direction': pattern_analysis.get('trend_direction', chart_analysis_dict['trend_direction']),
+                    })
+                
+                # Prepare technical context
+                tech_ctx = {
+                    'momentum_1h': context.get('momentum_1h', 0),
+                    'momentum_5m': context.get('momentum_5m', 0),
+                    'price_change_1h': context.get('price_change_1h', 0),
+                    'volume_expanding': context.get('volume_expanding', False),
+                    'volume_trend': context.get('volume_trend', 'stable'),
+                }
+                
+                # Run layered exit evaluation
+                layered_result = layered_system.evaluate(
+                    token_address=token_data.get('address', ''),
+                    token_name=token_name,
+                    current_roi=current_roi,
+                    max_roi=max_roi,
+                    peak_roi=ath_roi,
+                    current_price=live_price if live_price > 0 else token_data.get('current_price', 0),
+                    entry_price=entry_price,
+                    tracking_state=tracking_state,
+                    chart_analysis=chart_analysis_dict,
+                    technical_context=tech_ctx
+                )
+                
+                # If layered system triggered an action (not just HOLD), return it
+                if layered_result.action not in [ExitAction.HOLD, ExitAction.NO_ACTION]:
+                    # Check TP spacing first
+                    can_tp, spacing_reason = layered_system.can_take_tp(token_data.get('address', ''))
+                    
+                    if can_tp:
+                        # Convert to ExitDecision
+                        action_type_map = {
+                            ExitAction.TP15: 'partial',
+                            ExitAction.TP25: 'partial',
+                            ExitAction.TP35: 'partial',
+                            ExitAction.TP50: 'partial',
+                            ExitAction.TP75: 'partial',
+                            ExitAction.FULL_EXIT: 'sell',
+                        }
+                        
+                        action_type = action_type_map.get(layered_result.action, 'partial')
+                        
+                        # Record the TP for cooldown tracking
+                        layered_system.record_tp(
+                            token_data.get('address', ''),
+                            layered_result.percent_to_exit,
+                            layered_result.layer_triggered
+                        )
+                        
+                        logger.info(f"🎯 [LAYERED EXIT SYSTEM] {token_name} → {layered_result.layer_triggered.value}: {layered_result.action.value}")
+                        logger.info(f"   Reason: {layered_result.reason}")
+                        logger.info(f"   HOLD Blocked: {layered_result.hold_blocked}")
+                        if layered_result.hold_block_reasons:
+                            logger.info(f"   Block Reasons: {'; '.join(layered_result.hold_block_reasons)}")
+                        
+                        return ExitDecision(
+                            action_type=action_type,
+                            percent_to_exit=layered_result.percent_to_exit,
+                            reasoning=f'🎯 LAYERED EXIT: {layered_result.reason}',
+                            pattern_analysis=pattern_analysis,
+                            confidence=0.95,
+                            technical_context={
+                                'layered_exit_system': True,
+                                'layer_triggered': layered_result.layer_triggered.value,
+                                'signals': layered_result.signals,
+                                'hold_blocked': layered_result.hold_blocked,
+                                'current_roi': current_roi,
+                                'max_roi': max_roi
+                            },
+                            risk_assessment={'risk_level': 'CONTROLLED', 'layered_exit': True},
+                            potential_upside=0.0,
+                            decision_timestamp=time.time(),
+                            exit_score_result={'layered_system': True, 'layer': layered_result.layer_triggered.value}
+                        )
+                    else:
+                        logger.info(f"⏳ [LAYERED EXIT] TP Spacing: {spacing_reason} - continuing to legacy scoring")
+                
+                # If HOLD was blocked but no action taken, log it for visibility
+                elif layered_result.hold_blocked:
+                    logger.warning(f"⚠️ [LAYERED EXIT] HOLD blocked for {token_name}: {'; '.join(layered_result.hold_block_reasons)}")
+                    logger.warning(f"⚠️ No layer triggered action, continuing to legacy scoring with HOLD restrictions")
+                    # Store hold_blocked in context so legacy scoring can respect it
+                    context['layered_hold_blocked'] = True
+                    context['layered_hold_block_reasons'] = layered_result.hold_block_reasons
+                
+            except Exception as e:
+                logger.error(f"❌ Layered exit system error: {e} - falling back to legacy scoring")
+            
             # 🌙 MOONSHOT DETECTION: Calculate moonshot confidence to identify 10x-100x potential
             # This influences exit strategy: High confidence = wider TP ladder + require stronger exit signals
             try:

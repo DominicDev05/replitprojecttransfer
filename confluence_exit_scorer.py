@@ -1019,10 +1019,39 @@ class ConfluenceExitScorer:
                     return True, f"Bullish {nested_type} forming - holding for breakout", roi_adjusted_penalty
             
             # Check for strong uptrend momentum (momentum_score is 0-100 scale)
+            # 🔥 JAN 7, 2026 FIX: "Strong bullish momentum" must be VALIDATED, not just detected
+            # Expert rule: Momentum only valid if:
+            # 1. Price is making new highs (not 10%+ below recent peak)
+            # 2. Velocity is accelerating, not decelerating
+            # 3. No lower highs detected
             trend_direction = chart_analysis.get('trend_direction', 'neutral')
             momentum_score = chart_analysis.get('momentum_score', 50)
             
             if trend_direction == 'bullish' and momentum_score >= 75:
+                # 🔥 NEW VALIDATION CHECKS - prevent false "Strong bullish momentum" during dumps
+                
+                # Check 1: Not far from peak (drawdown < 10%)
+                # If we're 10%+ below peak, momentum is suspect
+                max_roi = getattr(tracking_state, 'max_roi_pct', current_roi)
+                drawdown_from_peak = max_roi - current_roi if max_roi > current_roi else 0
+                
+                if drawdown_from_peak >= 10:
+                    logger.info(f"🚫 MOMENTUM OVERRIDE BLOCKED: Drawdown {drawdown_from_peak:.0f}% from peak - momentum invalid during pullback")
+                    return False, "", 0
+                
+                # Check 2: No lower highs detected
+                has_lower_high = chart_analysis.get('has_lower_high', False)
+                if has_lower_high:
+                    logger.info(f"🚫 MOMENTUM OVERRIDE BLOCKED: Lower high detected - trend weakening")
+                    return False, "", 0
+                
+                # Check 3: At high ROI (>=80%), momentum override is completely disabled
+                if current_roi >= 80:
+                    logger.info(f"🚫 MOMENTUM OVERRIDE BLOCKED: ROI {current_roi:.0f}% >= 80% - HOLD disabled at high ROI")
+                    return False, "", 0
+                
+                # All validations passed - allow momentum override
+                logger.info(f"✅ MOMENTUM OVERRIDE VALID: trend=bullish, score={momentum_score}, drawdown={drawdown_from_peak:.0f}%")
                 return True, "Strong bullish momentum - holding", roi_adjusted_penalty
             
             return False, "", 0

@@ -193,12 +193,21 @@ class ExitScoreComposer:
             minutes_held = time_in_trade_seconds / 60
             current_roi = tracking_state.current_roi_pct
             
+            # 🔥 JAN 7, 2026 FIX: Disable HOLD boosts at high ROI
+            # Expert rule: "HOLD must earn authority. At ROI >= 60%, HOLD boosts are disabled."
+            hold_boost_disabled_reason = None
+            if current_roi >= 80:
+                hold_boost_disabled_reason = f"ROI {current_roi:.0f}% >= 80% - ALL HOLD boosts disabled"
+            elif current_roi >= 60:
+                hold_boost_disabled_reason = f"ROI {current_roi:.0f}% >= 60% - LEARNED HOLD boost disabled"
+            
             # Get learned hold boost from adaptive thresholds
             try:
                 from adaptive_thresholds import adaptive_thresholds
                 learned_boost = adaptive_thresholds.get_hold_boost_for_age(minutes_held)
                 
-                if learned_boost > 0:
+                # 🔥 FIX: Only apply learned boost if ROI < 60%
+                if learned_boost > 0 and current_roi < 60:
                     # Apply learned boost (value and decay learned from data)
                     exit_score += learned_boost
                     hold_boost_applied = True
@@ -206,17 +215,21 @@ class ExitScoreComposer:
                     logger.info(f"🆕 LEARNED HOLD BOOST: Position {minutes_held:.0f} min old - "
                                f"adding +{learned_boost:.3f} HOLD boost (learned from 368 exits)")
                     logger.info(f"   Purpose: Data-driven protection based on historical early exit performance")
+                elif learned_boost > 0:
+                    logger.info(f"🚫 LEARNED HOLD BOOST BLOCKED: {hold_boost_disabled_reason}")
+                    logger.info(f"   Would have added +{learned_boost:.3f} but HOLD disabled at high ROI")
             except Exception as e:
                 logger.error(f"❌ Failed to get learned hold boost: {e} - using default behavior")
             
             # Check other HOLD boost conditions if learned boost wasn't applied
-            if not hold_boost_applied and tech_scores['is_at_support_in_uptrend']:
+            # 🔥 FIX: All HOLD boosts blocked at ROI >= 80%
+            if not hold_boost_applied and current_roi < 80 and tech_scores['is_at_support_in_uptrend']:
                 exit_score += self.support_uptrend_boost
                 hold_boost_applied = True
                 boost_reason = "at support in uptrend"
                 logger.info(f"🛡️ CHART-AWARE HOLD BOOST: Price at support in uptrend - "
                            f"adding +{self.support_uptrend_boost} to exit score")
-            elif not hold_boost_applied and high_liquidity and high_volume:
+            elif not hold_boost_applied and current_roi < 80 and high_liquidity and high_volume:
                 # NEW: High activity boost - even if breaking support, high volume + liquidity = still bullish
                 activity_boost = 0.25  # Smaller than support boost but still significant
                 exit_score += activity_boost
@@ -224,8 +237,11 @@ class ExitScoreComposer:
                 boost_reason = "high activity regime"
                 logger.info(f"🚀 HIGH ACTIVITY BOOST: Excellent liquidity + massive volume - "
                            f"adding +{activity_boost} to exit score (normal volatility)")
+            elif current_roi >= 80 and (tech_scores['is_at_support_in_uptrend'] or (high_liquidity and high_volume)):
+                logger.info(f"🚫 CHART/ACTIVITY HOLD BOOST BLOCKED: {hold_boost_disabled_reason}")
             
             # 🆕 Dec 14, 2025: STABLE GROWER BOOST - Let winners run!
+            # 🔥 JAN 7, 2026 FIX: Disabled at ROI >= 80% (expert rule: no HOLD protection at high ROI)
             # Detect stable growers: positive ROI + healthy structure + held for a while
             # This encourages holding longer on winning positions with steady growth
             stable_grower_boost = 0.0
@@ -236,8 +252,10 @@ class ExitScoreComposer:
             # 1. Currently profitable (ROI > 15%)
             # 2. Not far from peak (drawdown < 20%)
             # 3. Has been held for at least 15 minutes
+            # 4. 🔥 NEW: ROI < 80% (no HOLD protection at high ROI)
             is_stable_grower = (
                 current_roi >= 15 and  # Currently in profit
+                current_roi < 80 and   # 🔥 NEW: HOLD blocked at high ROI
                 max_roi >= 20 and  # Has shown potential (hit at least 20%)
                 drawdown_from_peak < 20 and  # Not dumping from peak
                 minutes_held >= 15  # Not a brand new position
@@ -265,6 +283,8 @@ class ExitScoreComposer:
                 if not hold_boost_applied:
                     hold_boost_applied = True
                     boost_reason = f"stable grower ({current_roi:.0f}% ROI, {drawdown_from_peak:.0f}% from peak)"
+            elif current_roi >= 80 and current_roi >= 15 and max_roi >= 20:
+                logger.info(f"🚫 STABLE GROWER BOOST BLOCKED: {hold_boost_disabled_reason}")
             
             # Clamp to [-1, 1] range
             exit_score = max(-1.0, min(1.0, exit_score))

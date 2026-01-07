@@ -36,15 +36,27 @@ The system employs a multi-stage pipeline for token discovery, filtering, liquid
 
 **RSI Calculation (Jan 3 Fix)**: RSI is now calculated from real 1-minute candle data (59 candles from DexPaprika) instead of synthetic DexScreener data (4-5 points). This ensures entry gates receive accurate RSI values for overbought detection.
 
-**Intelligent AI Exit System**: The `ai_exit_decision_engine` integrates advanced technical analysis for confluence-based profit-taking. It detects RSI bearish divergence, declining volume on rallies, accumulation zones, pattern completions, and Wyckoff Upthrusts.
-- **Confluence Exit Scorer**: A proactive exit system that replaces reactive ATH DUMP exits with technical-level exits, utilizing Fibonacci Extension Targets. It scores 7 signals (Fib proximity, RSI divergence, volume exhaustion, resistance zone, trendline break, bearish pattern, time pressure). Features a TP Cooldown Logic, ROI-scaled HOLD override, time-based exit pressure, peak profit protection, and a hard trailing floor (unconditional safety net after +100% ROI).
-- **Exhaustion Exit System (Jan 4, 2026)**: Anticipatory exit layer that sells INTO strength, not AFTER weakness. Runs BEFORE confluence scoring and BYPASSES HOLD override. Scores 4 signals: velocity decay (1hr vs 5min momentum), RSI flattening (RSI high but decelerating), parabolic momentum loss (relative slope reduction >40%), and ATH proximity with exhaustion. ROI-scaled thresholds: 150%+ needs 30pts, 100%+ needs 40pts, 80%+ needs 50pts. Single-fire per token (exhaustion_tp_fired flag). Maximum action is TP50 (never full exit from exhaustion alone). Expert diagnosis fix: MPGA held through +154% peak and only sold at +51%, losing 67% of gains.
-- **Proactive Peak Protection (Jan 4, 2026)**: Damage control layer that runs after exhaustion check. Triggers TPs when drawdown from peak exceeds tiered thresholds: 200%+ peak = 20% drawdown trigger, 150%+ peak = 25%, 100%+ peak = 30%. Also bypasses HOLD override. Protects remaining gains when exhaustion layer didn't fire.
-- **Real-Time Support Break Kill-Switch (Jan 4, 2026)**: Critical fix for $meme bug where bot held through 74K→44K crash. Chart data was cached for 5 minutes, so support break was never detected. Fix: Compares LIVE price directly against tracking_state.last_known_support_level, bypassing all cached data. If price is >5% below tracked support AND was previously above support → forces immediate 100% SELL, bypassing all HOLD overrides and AI scoring. 3-5% breach logs warnings for observability.
-- **Support Kill-Switch Initialization Fix (Jan 4, 2026)**: Fixed bug where kill-switch never fired because `support_was_above` was never set to True. Now initializes `support_was_above=True` on first monitoring cycle when entry price is above detected support level, ensuring the kill-switch can properly detect when price crosses BELOW support.
-- **TP Cooldown Prevention**: Implements a 3-minute cooldown between TPs to prevent clustering.
-- **Hard Resistance TP Override**: Forces TP1 (25%) when price is within 5% of resistance and ROI > 30%.
-- **Real-Time Support Break Detection**: Tracks and detects when the price crosses below the last known support level.
+**THREE-LAYER EXIT ARCHITECTURE (Jan 7, 2026)**: Expert-approved professional memecoin exit system that trades like a distribution trader. Philosophy: "Selling is normal once extended. Holding must be earned." Replaces the legacy confluence-only approach with a strict priority system.
+
+**Layer 0 - ROI Autopilot**: Hard guarantees (non-negotiable). +75%→TP15, +120%→TP25 (cum 40%), +180%→TP35 (cum 75%), +250%→TP25 (exit unless new ATH). These ALWAYS execute.
+
+**Layer 1 - Anticipatory Exit**: Sells INTO strength at ROI ≥60%. ROI-scaled signal requirements: 60-120% needs 3 signals, 120-200% needs 2 signals, 200%+ needs 1 signal. Signals: velocity_decay, rsi_flattening, parabolic_structure, near_session_high, first_lower_high, failed_continuation. NO HOLD override allowed.
+
+**Layer 2 - Contextual Exit**: Structure weakening detection at ROI ≥30%. Triggers: descending_resistance, resistance_rejection, failed_higher_high, repeated_support_tests. Needs 2+ signals for TP25-50.
+
+**Layer 3 - Defensive Exit**: Two-tier stop-loss: -20% if ROI<50%, -12% if ROI≥50% (had profits). Support break detection. This layer should almost NEVER be the first exit.
+
+**HOLD Authority Rules (Jan 7, 2026)**: HOLD must EARN the right to override exits. HOLD is BLOCKED when: ROI≥80% (no authority), ROI 60-80% without Continuation Proof (new high in 2 candles OR volume expanding OR breakout pattern), drawdown from peak >10%, momentum decelerating, lower high detected.
+
+**LEARNED HOLD BOOST Disabled (Jan 7, 2026)**: The legacy +0.488 learned hold boost that blocked all exits is now disabled at ROI≥60%. All HOLD boosts (learned, chart-aware, activity, stable grower) are disabled at ROI≥80%.
+
+**Strong Bullish Momentum Fix (Jan 7, 2026)**: The "Strong bullish momentum - holding" override that fired during dumps is now validated: requires drawdown<10% from peak, no lower highs detected, and ROI<80%. Invalid momentum is blocked with logging.
+
+**TP Spacing Rule**: Blocks new TP for 2 candles minimum (4 minutes) after any TP to prevent clustering.
+
+**Structured Logging**: All layer decisions use format `[TOKEN | MONITORING | LAYER | RESULT]` with signals and reasons.
+
+**Legacy Systems Preserved**: Confluence Exit Scorer, Exhaustion Exit System, Proactive Peak Protection, Real-Time Support Break Kill-Switch, Hard Trailing Floor still run as fallbacks after the layered system.
 
 ### UI/UX
 The system utilizes a Flask-based web interface for managing API endpoints.
