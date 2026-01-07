@@ -190,9 +190,21 @@ class DecisionLogger:
         cls.log_decision(token_id, f"EXIT | {layer}", cls.EXIT_SL, reason, details, level="error")
     
     @classmethod
-    def exit_force(cls, token_id: str, roi: float, token_age_minutes: int, 
+    def exit_force(cls, token_id: str, roi: float, token_age_minutes: int = 0, 
                    details: Optional[Dict] = None):
         """Failsafe force exit executed"""
+        # Handle dict passed as roi (backwards compatibility)
+        if isinstance(roi, dict):
+            details = roi
+            roi = float(details.get('roi', 0))
+            token_age_minutes = int(details.get('age_min', 0))
+        # Ensure proper types
+        try:
+            roi = float(roi)
+            token_age_minutes = int(token_age_minutes)
+        except (ValueError, TypeError):
+            roi = 0.0
+            token_age_minutes = 0
         reason = f"ROI {roi:.1f}% at {token_age_minutes}min age - FAILSAFE TRIGGERED"
         cls.log_decision(token_id, f"EXIT | {cls.FAILSAFE}", cls.EXIT_FORCE, reason, details, level="error")
     
