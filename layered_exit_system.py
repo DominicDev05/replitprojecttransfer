@@ -411,13 +411,18 @@ class LayeredExitSystem:
             stop_loss_threshold = -15
             signals_detected.append(f"base_tier_stop: -15%")
         
+        # 🔥 DEBUG LOGGING (Jan 7, 2026): Log threshold comparison for debugging
+        logger.info(f"🔍 [LAYER3 DEBUG] {token_name}: current_roi={current_roi:.2f}%, max_roi={max_roi:.2f}%, threshold={stop_loss_threshold}%")
+        logger.info(f"🔍 [LAYER3 DEBUG] {token_name}: Check {current_roi:.2f} <= {stop_loss_threshold} = {current_roi <= stop_loss_threshold}")
+        
         if current_roi <= stop_loss_threshold:
+            logger.warning(f"🚨 [LAYER3 TRIGGER] {token_name}: STOP-LOSS HIT! ROI {current_roi:.2f}% <= {stop_loss_threshold}% → FULL EXIT")
             return LayerDecision(
                 layer=ExitLayer.LAYER3_DEFENSIVE,
                 action=ExitAction.FULL_EXIT,
                 triggered=True,
-                signals_fired=signals_detected + [f"ROI {current_roi:.0f}% <= {stop_loss_threshold}%"],
-                reason=f"DEFENSIVE STOP-LOSS: ROI {current_roi:.0f}% hit stop at {stop_loss_threshold}% → FULL EXIT",
+                signals_fired=signals_detected + [f"ROI {current_roi:.1f}% <= {stop_loss_threshold}%"],
+                reason=f"DEFENSIVE STOP-LOSS: ROI {current_roi:.1f}% hit stop at {stop_loss_threshold}% → FULL EXIT",
                 bypass_hold=True
             )
         
@@ -435,12 +440,13 @@ class LayeredExitSystem:
                 bypass_hold=True
             )
         
+        logger.info(f"🔍 [LAYER3 PASS] {token_name}: ROI {current_roi:.2f}% > {stop_loss_threshold}% - No stop-loss trigger")
         return LayerDecision(
             layer=ExitLayer.LAYER3_DEFENSIVE,
             action=ExitAction.NO_ACTION,
             triggered=False,
             signals_fired=signals_detected,
-            reason=f"No defensive triggers (ROI {current_roi:.0f}% > stop {stop_loss_threshold}%)",
+            reason=f"No defensive triggers (ROI {current_roi:.1f}% > stop {stop_loss_threshold}%)",
             bypass_hold=False
         )
     

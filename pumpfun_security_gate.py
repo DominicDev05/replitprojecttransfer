@@ -417,27 +417,51 @@ class HolderConcentrationAnalyzer:
         self.cache = {}
         self.cache_expiry = 600  # 10 minutes
         
-        # Security thresholds (adjusted for pump.fun bonding curve tokens)
-        # 🔥 FIX Jan 7, 2026 - 14-HOUR PERFORMANCE REVIEW:
-        # TIGHTENED thresholds based on production data analysis!
-        # Buner (30% single holder, 60% top10) passed security and crashed -60%
-        # LP addresses are excluded first, so these thresholds apply to REAL holders only
+        # ============================================================================
+        # 🔥 4-TIER HOLDER CLASSIFICATION SYSTEM (Jan 7, 2026)
+        # Expert-approved framework to catch coordinated wallets while allowing natural distribution
         #
-        # NEW STRICT THRESHOLDS (user requirement: block cartel-controlled tokens):
-        self.max_top_holder_pct = 0.25  # Block if single REAL holder > 25% (was 35%)
-        self.max_top3_combined_pct = 0.45  # Block if top 3 REAL holders > 45% (was 55%)
-        self.max_top5_combined_pct = 0.55  # Block if top 5 REAL holders > 55% (was 65%)
-        self.max_top10_combined_pct = 0.55  # 🆕 Block if top 10 REAL holders > 55%
+        # TYPE A - NATURAL DISTRIBUTION: Largest non-LP ≤10%, Top10 ≤50%, No clusters >20% → PASS
+        # TYPE B - EARLY TEAM CONTROL: Largest cluster ≤25%, Top10 ≤55% → CONDITIONAL (risk flag)
+        # TYPE C - COORDINATED CONTROL: Cluster ≥30% OR Top10 ≥60% OR 3+ linked ≥25% → HARD BLOCK
+        # TYPE D - RUG STRUCTURE: Cluster ≥40% OR Top5 ≥70% OR deployer-linked ≥25% → AUTO BLOCK
+        #
+        # LP addresses are EXCLUDED first - these thresholds apply to REAL holders only
+        # ============================================================================
+        
+        # TYPE A thresholds (NATURAL - ideal distribution)
+        self.type_a_max_single_holder = 0.10  # Largest non-LP holder ≤10%
+        self.type_a_max_top10 = 0.50          # Top 10 ≤50% combined
+        self.type_a_max_any_cluster = 0.20    # No single cluster >20%
+        
+        # TYPE B thresholds (EARLY_TEAM - acceptable with risk flag)
+        self.type_b_max_single_holder = 0.25  # Largest ≤25%
+        self.type_b_max_top10 = 0.55          # Top 10 ≤55% combined
+        
+        # TYPE C thresholds (COORDINATED - HARD BLOCK)
+        self.type_c_cluster_block = 0.30      # Any cluster ≥30% → BLOCK
+        self.type_c_top10_block = 0.60        # Top 10 ≥60% → BLOCK
+        self.type_c_linked_wallets_pct = 0.25 # ≥3 linked wallets controlling ≥25% → BLOCK
+        
+        # TYPE D thresholds (RUG - AUTO BLOCK, highest risk)
+        self.type_d_cluster_block = 0.40      # Any cluster ≥40% → AUTO BLOCK
+        self.type_d_top5_block = 0.70         # Top 5 ≥70% → AUTO BLOCK
+        self.type_d_deployer_linked = 0.20    # Deployer-linked wallets ≥20% → AUTO BLOCK
+        
+        # Legacy thresholds (kept for backward compatibility with existing code paths)
+        self.max_top_holder_pct = 0.25        # Block if single REAL holder > 25%
+        self.max_top3_combined_pct = 0.45     # Block if top 3 REAL holders > 45%
+        self.max_top5_combined_pct = 0.55     # Block if top 5 REAL holders > 55%
+        self.max_top10_combined_pct = 0.60    # 🔥 Updated: Block if top 10 REAL holders > 60% (was 55%)
         
         # 🆕 Wallet cluster detection - THE ONLY holder check that matters
         self.cluster_min_wallets = 3  # Min wallets sharing same source to flag cluster
         
-        # 🔥 DEX-AWARE CLUSTER THRESHOLDS (Dec 7, 2025):
-        # Pump.fun graduation distributes to multiple wallets from same source - this is NORMAL
-        # Only pure Raydium tokens need strict 25% threshold
-        self.cluster_max_allowed_pct_pumpfun = 0.45  # 45% for pump.fun/pumpswap (relaxed - graduation creates clusters)
+        # 🔥 DEX-AWARE CLUSTER THRESHOLDS (Updated Jan 7, 2026):
+        # Using TYPE C thresholds as the default DEX-aware settings
+        self.cluster_max_allowed_pct_pumpfun = 0.30  # 30% for pump.fun (was 45%, now stricter per expert)
         self.cluster_max_allowed_pct_raydium = 0.25  # 25% for Raydium (strict - no graduation protection)
-        self.cluster_max_allowed_pct = 0.25  # Default fallback (strict)
+        self.cluster_max_allowed_pct = 0.30          # Default fallback (per expert TYPE C)
         
         # 🆕 Known pump.fun distributor addresses (whitelisted from cluster detection)
         # These addresses legitimately distribute tokens during graduation
@@ -532,6 +556,67 @@ class HolderConcentrationAnalyzer:
         }
         
         return filtered_accounts, excluded_info
+    
+    def _classify_holder_distribution(
+        self,
+        top_holder_pct: float,
+        top3_combined: float,
+        top5_combined: float,
+        top10_combined: float,
+        largest_cluster_pct: float,
+        linked_wallets_count: int,
+        linked_wallets_pct: float,
+        deployer_linked_pct: float = 0.0
+    ) -> tuple:
+        """
+        🔥 4-TIER HOLDER CLASSIFICATION (Jan 7, 2026)
+        
+        Classifies holder distribution into one of 4 types:
+        - TYPE_A (Natural): Ideal distribution → PASS
+        - TYPE_B (Early Team): Acceptable with risk flag → CONDITIONAL PASS
+        - TYPE_C (Coordinated): Significant control → HARD BLOCK
+        - TYPE_D (Rug): Extreme control → AUTO BLOCK
+        
+        Returns:
+            Tuple of (classification: str, action: str, reason: str, risk_flag: bool)
+        """
+        # TYPE D - RUG STRUCTURE (check first - most dangerous)
+        if largest_cluster_pct >= self.type_d_cluster_block:
+            return ("TYPE_D_RUG", "BLOCK", 
+                    f"Single cluster controls {largest_cluster_pct:.1%} (≥{self.type_d_cluster_block:.0%})", True)
+        if top5_combined >= self.type_d_top5_block:
+            return ("TYPE_D_RUG", "BLOCK",
+                    f"Top 5 holders control {top5_combined:.1%} (≥{self.type_d_top5_block:.0%})", True)
+        if deployer_linked_pct >= self.type_d_deployer_linked:
+            return ("TYPE_D_RUG", "BLOCK",
+                    f"Deployer-linked wallets control {deployer_linked_pct:.1%} (≥{self.type_d_deployer_linked:.0%})", True)
+        
+        # TYPE C - COORDINATED CONTROL
+        if largest_cluster_pct >= self.type_c_cluster_block:
+            return ("TYPE_C_COORDINATED", "BLOCK",
+                    f"Single cluster controls {largest_cluster_pct:.1%} (≥{self.type_c_cluster_block:.0%})", True)
+        if top10_combined >= self.type_c_top10_block:
+            return ("TYPE_C_COORDINATED", "BLOCK",
+                    f"Top 10 holders control {top10_combined:.1%} (≥{self.type_c_top10_block:.0%})", True)
+        if linked_wallets_count >= 3 and linked_wallets_pct >= self.type_c_linked_wallets_pct:
+            return ("TYPE_C_COORDINATED", "BLOCK",
+                    f"{linked_wallets_count} linked wallets control {linked_wallets_pct:.1%} (≥{self.type_c_linked_wallets_pct:.0%})", True)
+        
+        # TYPE B - EARLY TEAM CONTROL (conditional pass with risk flag)
+        if top_holder_pct > self.type_a_max_single_holder or top10_combined > self.type_a_max_top10:
+            if top_holder_pct <= self.type_b_max_single_holder and top10_combined <= self.type_b_max_top10:
+                return ("TYPE_B_EARLY_TEAM", "CONDITIONAL",
+                        f"Team distribution: Top1={top_holder_pct:.1%}, Top10={top10_combined:.1%}", True)
+        
+        # TYPE A - NATURAL DISTRIBUTION (ideal, fully pass)
+        if top_holder_pct <= self.type_a_max_single_holder and top10_combined <= self.type_a_max_top10:
+            if largest_cluster_pct <= self.type_a_max_any_cluster:
+                return ("TYPE_A_NATURAL", "PASS",
+                        f"Natural distribution: Top1={top_holder_pct:.1%}, Top10={top10_combined:.1%}", False)
+        
+        # Default fallback - treat as TYPE B if not clearly TYPE A
+        return ("TYPE_B_EARLY_TEAM", "CONDITIONAL",
+                f"Mixed distribution: Top1={top_holder_pct:.1%}, Top10={top10_combined:.1%}", True)
     
     def clear_cache(self):
         """Clear all cached holder data - call after code changes to force fresh calculations"""
@@ -642,13 +727,20 @@ class HolderConcentrationAnalyzer:
                     logger.warning(f"⚠️ Helius: No result data for {token_address[:8]}")
             else:
                 logger.warning(f"⚠️ Helius: API error {response.status_code} for {token_address[:8]}")
+                # 🔥 JAN 7, 2026 FIX: Non-200 status (429 rate limit, 5xx errors) = fail-closed
+                largest_accounts = []  # Ensure empty to trigger fail-closed
+                logger.error(f"   🚨 FAIL-CLOSED: Helius {response.status_code} = cluster_detection_failed")
                 
         except requests.Timeout:
             logger.error(f"⏱️ HELIUS TIMEOUT: {token_address[:8]} - Cluster detection UNAVAILABLE!")
-            logger.error(f"   🚨 This token will proceed WITHOUT cluster verification - higher rug risk")
+            # 🔥 JAN 7, 2026 FIX: Set cluster_detection_failed on timeout
+            largest_accounts = []  # Ensure empty to trigger fail-closed
+            logger.error(f"   🚨 FAIL-CLOSED: Setting cluster_detection_failed=True")
         except Exception as e:
             logger.error(f"⚠️ HELIUS ERROR: {token_address[:8]} - {e}")
-            logger.error(f"   🚨 Cluster detection UNAVAILABLE - higher rug risk")
+            # 🔥 JAN 7, 2026 FIX: Set cluster_detection_failed on any error
+            largest_accounts = []  # Ensure empty to trigger fail-closed
+            logger.error(f"   🚨 FAIL-CLOSED: Setting cluster_detection_failed=True")
         
         # Step 3: Run cluster detection if we have data
         # 🔥 FIX Dec 28, 2025: Track cluster detection failure for penalty/blocking
@@ -817,21 +909,30 @@ class HolderConcentrationAnalyzer:
             whale_activity_tier = 'distribution'
             whale_buy_ratio = 0.3
         
-        # 🔥 FIX Dec 28, 2025: Flag cluster detection failure for confidence penalty
-        # If cluster detection failed, the token is higher risk (can't verify no coordinated wallets)
-        # 🔥 UPDATE Dec 29, 2025: Increased penalty from 15% to 25% - EXARION and Whale Wifhat showed
-        # that 15% wasn't enough to prevent rugs when cluster detection failed
-        cluster_confidence_penalty = 0.25 if cluster_detection_failed else 0.0  # 25% penalty when cluster check fails
-        
+        # 🔥 JAN 7, 2026: FAIL-CLOSED MODE - HARD BLOCK when cluster detection fails
+        # INFX rug showed that 25% penalty wasn't enough - 8+ wallet clusters passed undetected
+        # If Helius API is down/429, we CANNOT verify wallet clusters = BLOCK for safety
         if cluster_detection_failed:
-            # 🚨 VERY PROMINENT WARNING - These must show in deployment logs!
-            logger.warning(f"=" * 60)
-            logger.warning(f"🚨🚨🚨 CLUSTER DETECTION FAILED for {token_address[:8]}! 🚨🚨🚨")
-            logger.warning(f"   ⚠️ Helius API unavailable - CANNOT verify wallet clusters")
-            logger.warning(f"   ⚠️ Token proceeding with UNVERIFIED holder structure")
-            logger.warning(f"   ⚠️ -25% confidence penalty applied (higher rug risk)")
-            logger.warning(f"   📋 Status: {cluster_check_status}")
-            logger.warning(f"=" * 60)
+            logger.error(f"=" * 60)
+            logger.error(f"🚨🚨🚨 CLUSTER DETECTION FAILED: HARD BLOCK for {token_address[:8]}! 🚨🚨🚨")
+            logger.error(f"   ⚠️ Helius API unavailable - CANNOT verify wallet clusters")
+            logger.error(f"   ⚠️ FAIL-CLOSED: Blocking token due to unverifiable holder structure")
+            logger.error(f"   📋 Status: {cluster_check_status}")
+            logger.error(f"=" * 60)
+            
+            return SecurityCheckResponse(
+                result=CheckResult.BLOCK,
+                reason="cluster_detection_api_failure_fail_closed",
+                details={
+                    'cluster_check': cluster_check_status,
+                    'cluster_detection_failed': True,
+                    'fail_closed_reason': 'Helius API unavailable - cannot verify wallet clusters. Blocking for safety.',
+                    'holder_data_source': holder_data_source,
+                }
+            )
+        
+        # Legacy penalty (only reached if fail-closed is somehow bypassed - shouldn't happen)
+        cluster_confidence_penalty = 0.0  # Now using HARD BLOCK instead of penalty
         
         result = SecurityCheckResponse(
             result=CheckResult.PASS,
@@ -1168,26 +1269,43 @@ class HolderConcentrationAnalyzer:
                     
                     logger.warning(f"🔍 Cluster Detection: Found cluster of {len(wallets)} wallets from source {source[:8]}... holding {cluster_pct:.1%} (threshold={effective_threshold:.0%})")
                     
-                    # 🔥 FIX Dec 18, 2025: AGGRESSIVE CLUSTER BLOCK - Block ≥18% clusters regardless of sells
-                    # The NEWYEAR scam passed because a 19.7% cluster wasn't blocked (below 45% threshold)
-                    # New rule: Any single cluster ≥18% = BLOCK (insider accumulation pattern)
-                    # Using 18% to catch the 19.7% NEWYEAR-type clusters with some margin
-                    AGGRESSIVE_CLUSTER_THRESHOLD = 0.18  # 18% = block immediately
-                    
-                    if cluster_pct >= AGGRESSIVE_CLUSTER_THRESHOLD:
-                        logger.error(f"🚨 INSIDER CLUSTER BLOCKED: {token_address[:8]} - {len(wallets)} wallets from same source hold {cluster_pct:.1%} (≥18%)")
+                    # 🔥 JAN 7, 2026: Use 4-TIER CLASSIFICATION thresholds
+                    # TYPE C threshold (30%) for coordinated control detection
+                    # TYPE D threshold (40%) for rug structure detection
+                    if cluster_pct >= self.type_d_cluster_block:
+                        logger.error(f"🚨 [TYPE_D RUG] CLUSTER BLOCKED: {token_address[:8]} - {len(wallets)} wallets from same source hold {cluster_pct:.1%} (≥{self.type_d_cluster_block:.0%})")
                         logger.error(f"🚨 Source wallet: {source}")
-                        logger.error(f"🚨 BLOCKING: Cluster ≥18% = insider accumulation pattern (no sell check needed)")
+                        logger.error(f"🚨 BLOCKING: TYPE D rug structure - insider cluster detected (no sell check needed)")
                         return SecurityCheckResponse(
                             result=CheckResult.BLOCK,
-                            reason="insider_cluster_blocked",
+                            reason="type_d_rug_cluster_blocked",
                             details={
                                 'cluster_size': len(wallets),
                                 'cluster_percentage': cluster_pct,
                                 'source_wallet': source,
                                 'clustered_wallets': wallets,
-                                'threshold_used': AGGRESSIVE_CLUSTER_THRESHOLD,
-                                'risk': f'Insider cluster: {len(wallets)} wallets from same source control {cluster_pct:.1%}'
+                                'threshold_used': self.type_d_cluster_block,
+                                'classification': 'TYPE_D_RUG',
+                                'risk': f'TYPE D: Cluster of {len(wallets)} wallets from same source control {cluster_pct:.1%}'
+                            }
+                        )
+                    
+                    # 🔥 TYPE C CLUSTER CHECK (30% threshold - coordinated control)
+                    if cluster_pct >= self.type_c_cluster_block:
+                        logger.error(f"🚨 [TYPE_C COORDINATED] CLUSTER BLOCKED: {token_address[:8]} - {len(wallets)} wallets from same source hold {cluster_pct:.1%} (≥{self.type_c_cluster_block:.0%})")
+                        logger.error(f"🚨 Source wallet: {source}")
+                        logger.error(f"🚨 BLOCKING: TYPE C coordinated control - cluster detected (no sell check needed)")
+                        return SecurityCheckResponse(
+                            result=CheckResult.BLOCK,
+                            reason="type_c_coordinated_cluster_blocked",
+                            details={
+                                'cluster_size': len(wallets),
+                                'cluster_percentage': cluster_pct,
+                                'source_wallet': source,
+                                'clustered_wallets': wallets,
+                                'threshold_used': self.type_c_cluster_block,
+                                'classification': 'TYPE_C_COORDINATED',
+                                'risk': f'TYPE C: Cluster of {len(wallets)} wallets from same source control {cluster_pct:.1%}'
                             }
                         )
                     

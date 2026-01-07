@@ -154,13 +154,13 @@ class ContinuationGate:
                 logger.info(f"✅ CONTINUATION GATE: ALLOW (early entry) - No pump detected, expansion={pump_size_pct:.1f}%")
                 return result
             
-            # ========== FIX Jan 3, 2026: Distribution Phase Detection ==========
-            # CRITICAL: Check if we're in an active dump (lower highs + lower lows)
-            # This catches tokens like HEYGROK, TWI, GROKROT, DOT that enter during the dump phase
-            in_distribution = self._detect_distribution_phase(highs, lows, pump_apex_index)
+            # ========== CONTEXTUAL DISTRIBUTION DETECTION (Jan 7, 2026) ==========
+            # CRITICAL: Check if we're in an active dump - now requires 2+ signals
+            # This protects Echo/early while blocking RUNNER/FLOW type dumps
+            in_distribution = self._detect_distribution_phase(highs, lows, pump_apex_index, closes, volumes)
             
             if in_distribution:
-                block_reason = f"DISTRIBUTION_PHASE: +{pump_size_pct:.1f}% pump detected, but currently in dump (lower highs + lower lows after peak)"
+                block_reason = f"CONTEXTUAL_DISTRIBUTION: +{pump_size_pct:.1f}% pump detected with 2+ distribution signals (dump phase)"
                 result = ContinuationResult(
                     decision=ContinuationDecision.BLOCK_NO_RESET,
                     is_blocked=True,
@@ -173,9 +173,9 @@ class ContinuationGate:
                     has_reclaim=False,
                     reset_signals_count=0,
                     block_reason=block_reason,
-                    reasoning=f"Pump detected (+{pump_size_pct:.1f}%) and price is in ACTIVE DISTRIBUTION (lower highs + lower lows after pump apex). This is a dump phase - entry blocked."
+                    reasoning=f"Pump detected (+{pump_size_pct:.1f}%) with 2+ contextual distribution signals. Entry blocked to prevent buying into dump."
                 )
-                logger.warning(f"🚫 CONTINUATION GATE: BLOCK (distribution phase) - {block_reason}")
+                logger.warning(f"🚫 CONTINUATION GATE: BLOCK (contextual distribution) - {block_reason}")
                 return result
             # ========== END FIX ==========
             
@@ -315,23 +315,33 @@ class ContinuationGate:
         
         return pump_detected, pump_size_pct, volatility_multiple, pump_apex_index
     
-    def _detect_distribution_phase(self, highs: List[float], lows: List[float], pump_apex_index: int) -> bool:
+    def _detect_distribution_phase(self, highs: List[float], lows: List[float], pump_apex_index: int, 
+                                     closes: List[float] = None, volumes: List[float] = None) -> bool:
         """
-        🔥 FIX Jan 3, 2026: Detect if we're in an active distribution (dump) phase.
+        🔥 EXPERT CONTEXTUAL DISTRIBUTION DETECTION (Jan 7, 2026)
         
-        Distribution = lower highs + lower lows after the pump peak.
-        This is the key missing check that allowed entries during dumps like:
-        - HEYGROK, TWI, GROKROT, DOT
+        Block ONLY when 2+ distribution signals are present:
+        1. Lower high formed after pump peak
+        2. Distance from prior high >= 10%
+        3. Price below resistance (prior pump peak)
+        4. Trend slope <= 0 (price decreasing over time)
+        5. Volume increases on down candles (distribution selling)
+        
+        This protects Echo/early (shallow pullbacks) while blocking RUNNER/FLOW (clear distribution).
         
         Args:
             highs: All candle highs
             lows: All candle lows
             pump_apex_index: Index where the pump peaked
+            closes: Optional - all closes for trend slope
+            volumes: Optional - all volumes for volume analysis
             
         Returns:
-            True if currently in distribution phase (BLOCK entry)
+            True if currently in distribution phase (BLOCK entry) - requires 2+ signals
         """
         try:
+            distribution_signals = []
+            
             # Get only the candles AFTER the pump apex
             post_pump_highs = highs[pump_apex_index + 1:]
             post_pump_lows = lows[pump_apex_index + 1:]
@@ -349,19 +359,18 @@ class ContinuationGate:
             if len(recent_highs) < 4:
                 return False
             
-            # Count lower highs: each high lower than the previous
+            # ========== SIGNAL 1: Lower highs formed ==========
             lower_high_count = 0
             for i in range(1, len(recent_highs)):
                 if recent_highs[i] < recent_highs[i-1]:
                     lower_high_count += 1
             
-            # Count lower lows: each low lower than the previous
+            # Count lower lows
             lower_low_count = 0
             for i in range(1, len(recent_lows)):
                 if recent_lows[i] < recent_lows[i-1]:
                     lower_low_count += 1
             
-            # Calculate what percentage of candles show distribution pattern
             total_comparisons = len(recent_highs) - 1
             if total_comparisons <= 0:
                 return False
@@ -369,14 +378,72 @@ class ContinuationGate:
             lh_ratio = lower_high_count / total_comparisons
             ll_ratio = lower_low_count / total_comparisons
             
-            # Distribution phase = majority of candles making lower highs AND lower lows
-            # Threshold: 60%+ of candles in both directions = clear downtrend
-            is_distribution = (lh_ratio >= 0.6 and ll_ratio >= 0.5) or (lh_ratio >= 0.5 and ll_ratio >= 0.6)
+            # SIGNAL 1: Majority of candles showing lower highs (>=60%)
+            if lh_ratio >= 0.6:
+                distribution_signals.append(f"lower_high_pattern ({lh_ratio:.0%})")
+            
+            # ========== SIGNAL 2: Distance from prior high >= 10% ==========
+            pump_high = highs[pump_apex_index]
+            current_high = recent_highs[-1]
+            distance_from_peak = ((pump_high - current_high) / pump_high) * 100 if pump_high > 0 else 0
+            
+            if distance_from_peak >= 10:
+                distribution_signals.append(f"distance_from_peak ({distance_from_peak:.1f}%)")
+            
+            # ========== SIGNAL 3: Price below resistance (pump peak) ==========
+            if current_high < pump_high * 0.95:  # At least 5% below peak
+                distribution_signals.append("price_below_resistance")
+            
+            # ========== SIGNAL 4: Trend slope <= 0 (if closes available) ==========
+            if closes:
+                post_pump_closes = closes[pump_apex_index + 1:]
+                if len(post_pump_closes) >= 4:
+                    recent_closes = post_pump_closes[-check_candles:] if len(post_pump_closes) >= check_candles else post_pump_closes
+                    # Simple trend: compare first half average to second half average
+                    # Guard against empty halves and division by zero
+                    mid = len(recent_closes) // 2
+                    if mid >= 1 and len(recent_closes) >= 2:  # Need at least 2 candles total
+                        first_half = recent_closes[:mid]
+                        second_half = recent_closes[mid:]
+                        
+                        if first_half and second_half:  # Both halves non-empty
+                            first_half_avg = sum(first_half) / len(first_half)
+                            second_half_avg = sum(second_half) / len(second_half)
+                            
+                            if first_half_avg > 0 and second_half_avg < first_half_avg:
+                                slope_pct = ((second_half_avg - first_half_avg) / first_half_avg) * 100
+                                distribution_signals.append(f"negative_trend_slope ({slope_pct:.1f}%)")
+            
+            # ========== SIGNAL 5: Bearish volume (volume on down moves) ==========
+            if volumes and closes:
+                post_pump_volumes = volumes[pump_apex_index + 1:]
+                post_pump_closes = closes[pump_apex_index + 1:]
+                if len(post_pump_volumes) >= 4 and len(post_pump_closes) >= 4:
+                    # Calculate volume on red candles vs green candles
+                    recent_vols = post_pump_volumes[-check_candles:] if len(post_pump_volumes) >= check_candles else post_pump_volumes
+                    recent_cls = post_pump_closes[-check_candles:] if len(post_pump_closes) >= check_candles else post_pump_closes
+                    
+                    red_volume = 0
+                    green_volume = 0
+                    for i in range(1, len(recent_cls)):
+                        if recent_cls[i] < recent_cls[i-1]:  # Red candle
+                            red_volume += recent_vols[i] if i < len(recent_vols) else 0
+                        else:  # Green candle
+                            green_volume += recent_vols[i] if i < len(recent_vols) else 0
+                    
+                    # If red volume is higher than green volume by 20%+, it's distribution selling
+                    if red_volume > green_volume * 1.2:
+                        distribution_signals.append("bearish_volume_imbalance")
+            
+            # ========== FINAL DECISION: Require 2+ signals ==========
+            signal_count = len(distribution_signals)
+            is_distribution = signal_count >= 2
             
             if is_distribution:
-                logger.info(f"🔴 Distribution phase detected: {lower_high_count}/{total_comparisons} lower highs ({lh_ratio:.0%}), {lower_low_count}/{total_comparisons} lower lows ({ll_ratio:.0%})")
+                logger.warning(f"🔴 [CONTEXTUAL DISTRIBUTION] BLOCKED - {signal_count} signals detected: {', '.join(distribution_signals)}")
+                logger.warning(f"   LH/LL ratios: {lower_high_count}/{total_comparisons} LH ({lh_ratio:.0%}), {lower_low_count}/{total_comparisons} LL ({ll_ratio:.0%})")
             else:
-                logger.debug(f"Distribution check: {lower_high_count}/{total_comparisons} LH ({lh_ratio:.0%}), {lower_low_count}/{total_comparisons} LL ({ll_ratio:.0%}) - NOT in distribution")
+                logger.debug(f"Distribution check: {signal_count} signals ({', '.join(distribution_signals) if distribution_signals else 'none'}) - ALLOWING (need 2+)")
             
             return is_distribution
             
