@@ -40,7 +40,14 @@ LP addresses are excluded before classification. Helius API failures trigger HAR
 - **Layer 1 - Anticipatory Exit**: Sells into strength at high ROI based on multiple signal confirmations (e.g., velocity decay, RSI flattening).
 - **Layer 2 - Contextual Exit**: Triggers profit taking based on structure weakening detection (e.g., descending resistance, failed higher highs).
 - **Layer 3 - Defensive Exit**: Three-tier stop-loss mechanism with tightened thresholds, triggered by support breaks.
+- **FAILSAFE OVERRIDE (Jan 7, 2026)**: Non-negotiable circuit breaker that fires BEFORE all layer checks. Rule: IF ROI ≤ -15% AND token_age < 4h → FORCE EXIT (no debate, no HOLD override). Prevents riding garbage to -60%.
 HOLD overrides are strictly controlled, requiring strong bullish momentum and specific conditions, with boosts disabled at higher ROIs. Support Telemetry Initialization ensures accurate support break detection. TP spacing rules prevent clustered sells, and all layer decisions are logged. Legacy exit systems function as fallbacks.
+
+**Unified Decision Logging (Jan 7, 2026)**: All decisions logged via `decision_logger.py` with format: `[TOKEN | STAGE | DECISION] REASON`
+- **Stages**: DISCOVERY, SECURITY, CLUSTER, ENTRY_GATE, MONITORING, EXIT
+- **Decisions**: ✅ PASS, ❌ BLOCK, 📚 LEARNING, 🎯 TP, 🛑 SL, ⚡ FORCE
+- **Purpose**: 10-second queryability for debugging any token decision
+- **Coverage**: entry_gates.py, layered_exit_system.py, pumpfun_security_gate.py
 
 ### UI/UX
 A Flask-based web interface manages API endpoints.
