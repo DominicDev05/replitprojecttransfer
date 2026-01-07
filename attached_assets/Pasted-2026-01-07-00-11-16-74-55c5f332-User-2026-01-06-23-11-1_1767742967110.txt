@@ -1,0 +1,92 @@
+2026-01-07 00:11:16.74
+55c5f332
+User
+2026-01-06 23:11:16,744 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): CEiFnoc4 - Top1=5.3%, Top5=21.7%, Top10=37.7%
+2026-01-07 00:11:36.05
+55c5f332
+User
+2026-01-06 23:11:36,052 - ai_exit_decision_engine - ERROR - 🚨 ROI: -45.4% | BYPASSING ALL HOLD OVERRIDES - FORCING IMMEDIATE EXIT
+2026-01-07 00:12:25.85
+55c5f332
+User
+2026-01-06 23:12:25,849 - logging_utils - INFO - [0112358132134 | MONITORING | STATUS | ⏳ HOLD]
+2026-01-07 00:14:36.04
+55c5f332
+User
+2026-01-06 23:14:36,047 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): CEiFnoc4 - Top1=5.4%, Top5=21.9%, Top10=38.0%
+2026-01-07 00:15:19.24
+55c5f332
+User
+2026-01-06 23:15:19,243 - logging_utils - INFO - [0112358132134 | MONITORING | STATUS | ⏳ HOLD]
+2026-01-07 00:18:00.59
+55c5f332
+User
+2026-01-06 23:18:00,591 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): CEiFnoc4 - Top1=5.2%, Top5=21.3%, Top10=37.0%
+2026-01-07 00:21:13.56
+55c5f332
+User
+2026-01-06 23:21:13,568 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): 62YRQudQ - Top1=7.1%, Top5=26.3%, Top10=45.4%
+2026-01-07 00:21:28.27
+55c5f332
+User
+2026-01-06 23:21:28,276 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): o5XguNKk - Top1=5.4%, Top5=22.9%, Top10=40.9%
+2026-01-07 00:24:47.56
+55c5f332
+User
+2026-01-06 23:24:47,560 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): o5XguNKk - Top1=5.5%, Top5=23.3%, Top10=41.5%
+2026-01-07 00:28:09.00
+55c5f332
+User
+2026-01-06 23:28:09,009 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): o5XguNKk - Top1=5.5%, Top5=23.4%, Top10=41.6%
+2026-01-07 00:31:23.47
+55c5f332
+User
+2026-01-06 23:31:23,471 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): 5X61PKDG - Top1=4.8%, Top5=20.6%, Top10=36.9%
+2026-01-07 00:35:07.43
+55c5f332
+User
+2026-01-06 23:35:07,431 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): 6BQFGNTg - Top1=6.2%, Top5=25.2%, Top10=42.5%
+2026-01-07 00:35:19.93
+55c5f332
+User
+2026-01-06 23:35:19,929 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): AsrtqZiN - Top1=4.4%, Top5=19.2%, Top10=34.5%
+2026-01-07 00:38:38.43
+55c5f332
+User
+2026-01-06 23:38:38,437 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): 5X61PKDG - Top1=4.9%, Top5=21.2%, Top10=37.9%
+2026-01-07 00:39:14.31
+55c5f332
+User
+2026-01-06 23:39:14,315 - exit_score_composer - INFO - HOLD Boost: +applied
+2026-01-07 00:39:14.31
+55c5f332
+User
+2026-01-06 23:39:14,315 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 0 min old - adding +0.488 HOLD boost (learned from 368 exits)
+2026-01-07 00:39:20.82
+55c5f332
+User
+2026-01-06 23:39:20,823 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET (Enhancement #2 - Nov 20, 2025) - HOLDING
+2026-01-07 00:39:20.82
+55c5f332
+User
+2026-01-06 23:39:20,823 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 0.971
+2026-01-07 00:39:21.11
+55c5f332
+User
+2026-01-06 23:39:21,115 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] The White Fish → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.97
+2026-01-07 00:39:21.12
+55c5f332
+User
+2026-01-06 23:39:21,120 - pumpfun_security_gate - INFO - 📊 HOLDER CONCENTRATION (LP excluded): 6BQFGNTg - Top1=6.1%, Top5=24.7%, Top10=40.0%
+2026-01-07 00:41:05.08
+55c5f332
+User
+2026-01-06 23:41:05,088 - ai_exit_decision_engine - INFO - 🛡️ HOLD Score: 1.000
+2026-01-07 00:41:05.08
+55c5f332
+User
+2026-01-06 23:41:05,088 - ai_exit_decision_engine - INFO - 🛡️ EXIT THRESHOLD NOT MET (Enhancement #2 - Nov 20, 2025) - HOLDING
+2026-01-07 00:41:05.36
+55c5f332
+User
+2026-01-06 23:41:05,364 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] The White Fish → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 1.00

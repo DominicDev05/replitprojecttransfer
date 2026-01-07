@@ -1,0 +1,150 @@
+Hey — before you start implementing the new exit system, we need to fix something just as important as the logic itself: **logging**.
+
+Right now the system is almost impossible to debug in production. When something goes wrong, I can’t tell:
+
+* which layer evaluated,
+* why we didn’t take profit,
+* why HOLD won,
+* or which signal blocked what.
+
+So this is now a **hard requirement**:
+the new exit architecture must ship with a **structured, decision-level logging system**.
+
+---
+
+## 🎯 GOAL OF LOGGING
+
+For every token, at any moment, I must be able to answer in 10 seconds:
+
+1. Where is the token in the pipeline?
+2. What layer just evaluated it?
+3. What was the decision?
+4. Why exactly?
+5. What blocked the alternative?
+
+If we can’t answer that, the system is still blind.
+
+---
+
+## 🧱 REQUIRED LOG FORMAT (NON-NEGOTIABLE)
+
+Every important log line must follow this structure:
+
+[TOKEN | STAGE | LAYER/SYSTEM | RESULT]
+Key facts
+Reason(s)
+
+Example:
+[MPGA | MONITORING | LAYER1_ANTICIPATORY | ✅ TP25]
+Signals: velocity_decay, rsi_flattening
+ROI: 142% → action: sell into strength
+
+Or:
+[MPGA | MONITORING | HOLD_AUTHORITY | ❌ BLOCKED]
+Reason: ROI 92% ≥ 80% threshold
+Reason: Momentum decelerating
+Reason: Lower high detected
+
+---
+
+## 🧠 WHAT MUST BE LOGGED (AT INFO LEVEL)
+
+### 1️⃣ Every layer decision
+
+Each cycle must log:
+
+* Layer 0 (ROI Autopilot)
+* Layer 1 (Anticipatory Exit)
+* Layer 2 (Contextual Exit)
+* Layer 3 (Defensive Exit)
+* HOLD authority check
+
+Example flow:
+
+[TOKEN | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+ROI 98% < 120%
+
+[TOKEN | MONITORING | LAYER1_ANTICIPATORY | ✅ TP25]
+Signals: velocity_decay, near_session_high
+
+[TOKEN | MONITORING | HOLD_AUTHORITY | ❌ DISABLED]
+Reason: ROI ≥ 80%
+
+---
+
+### 2️⃣ Every TP or SELL must log:
+
+[TOKEN | EXIT | ACTION]
+
+* ROI now
+* Max ROI
+* Drawdown
+* Which layer triggered
+* Which signals fired
+* Why HOLD could not block it
+
+---
+
+### 3️⃣ HOLD decisions must be justified
+
+No more silent HOLD.
+
+Every HOLD must log:
+
+[TOKEN | MONITORING | HOLD | ALLOWED/BLOCKED]
+Reasons list:
+
+* ROI check
+* Momentum check
+* Structure check
+* Distance from peak
+* Continuation proof
+
+---
+
+## 🧹 WHAT MUST BE REMOVED / DEMOTED
+
+Move these to DEBUG (not INFO):
+
+* Raw indicator math
+* Cache hits/misses
+* API payloads
+* Micro values (slope=0.12, velocity=0.04)
+
+INFO logs must be **decisions**, not calculations.
+
+---
+
+## 🧩 SYSTEM-LEVEL LOGGING MAP
+
+You don’t need to code yet — first I want a **Logging Audit Report** from you:
+
+Please deliver:
+
+1. List of every place that logs today
+2. What context it includes (token, stage, result, reason?)
+3. What is missing
+4. What is redundant/noisy
+5. Your proposed final logging map
+
+Only after that do we implement.
+
+---
+
+## 🏁 WHY THIS MATTERS
+
+We are no longer debugging “bugs”.
+We are tuning a **trading system**.
+
+If logging is unclear:
+
+* we will misdiagnose logic
+* over-fix what isn’t broken
+* and break what works
+
+So before touching exits again:
+➡️ **Design the logging system first.**
+
+Once logging is right, we can safely evolve the strategy.
+
+Let me know when the logging audit is ready — then we lock the format and implement everything in one clean pass.
