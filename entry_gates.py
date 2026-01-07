@@ -230,6 +230,36 @@ class EntryGates:
         passed_gates = [g for g in all_gates if not any(g in r.upper() for r in rejection_reasons)]
         failed_gates = [r.split(':')[0] for r in rejection_reasons if r not in hard_block_reasons]
         
+        # 🔥 UNIFIED DECISION LOGGING (Jan 7, 2026)
+        # Use DecisionLogger for consistent, queryable output
+        try:
+            from decision_logger import DecisionLogger
+            if passed:
+                DecisionLogger.entry_gate_pass(
+                    token_id=token_name,
+                    gate_name="SUMMARY",
+                    reason=f"All gates passed ({len(passed_gates)} gates)",
+                    details={'gates': ', '.join(passed_gates[:4])}
+                )
+            elif is_hard_block:
+                DecisionLogger.entry_gate_block(
+                    token_id=token_name,
+                    gate_name="SUMMARY",
+                    reason='; '.join(hard_block_reasons)[:100],
+                    details={'hard_blocks': len(hard_block_reasons)}
+                )
+            else:
+                # Soft fail = LEARNING signal
+                DecisionLogger.log_decision(
+                    token_id=token_name,
+                    stage="ENTRY | SUMMARY",
+                    decision="📚 LEARNING",
+                    reason=f"Soft fails: {'; '.join(rejection_reasons)[:80]}"
+                )
+        except ImportError:
+            pass
+        
+        # Also log via original methods for backwards compatibility
         if LOGGING_UTILS_AVAILABLE:
             log_entry_summary(
                 token_ticker=token_name,

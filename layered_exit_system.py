@@ -114,6 +114,21 @@ class LayeredExitSystem:
         """
         layer_decisions = []
         
+        # ============================================================================
+        # 🔥 FAILSAFE OVERRIDE (Jan 7, 2026) - Non-negotiable circuit breaker
+        # This fires BEFORE any layer checks. No debate, no HOLD override.
+        # Guarantees we NEVER ride garbage to -60%.
+        #
+        # Rule: IF ROI <= -15% AND token_age < 4h → FORCE EXIT
+        # ============================================================================
+        failsafe_result = self._check_failsafe_override(
+            token_name, token_address, current_roi, tracking_state
+        )
+        if failsafe_result is not None:
+            layer_decisions.append(failsafe_result)
+            return self._create_result(failsafe_result, layer_decisions)
+        # ============================================================================
+        
         cumulative_tp_pct = self._get_cumulative_tp_pct(token_address)
         drawdown_from_peak = peak_roi - current_roi if peak_roi > current_roi else 0
         
@@ -377,6 +392,85 @@ class LayeredExitSystem:
             bypass_hold=False
         )
     
+    def _check_failsafe_override(
+        self,
+        token_name: str,
+        token_address: str,
+        current_roi: float,
+        tracking_state: Any
+    ) -> Optional[LayerDecision]:
+        """
+        🔥 FAILSAFE OVERRIDE (Jan 7, 2026)
+        
+        Non-negotiable circuit breaker that fires BEFORE any layer checks.
+        No debate, no HOLD override. Guarantees we NEVER ride garbage to -60%.
+        
+        Rule: IF ROI <= -15% AND token_age < 4h → FORCE EXIT
+        
+        This is the ultimate safety net when all other layers fail.
+        """
+        # Get token age from tracking state
+        monitoring_start = None
+        if hasattr(tracking_state, 'monitoring_start_time'):
+            monitoring_start = tracking_state.monitoring_start_time
+        elif isinstance(tracking_state, dict):
+            monitoring_start = tracking_state.get('monitoring_start_time')
+        
+        # Calculate token age in minutes
+        token_age_minutes = 0
+        if monitoring_start:
+            try:
+                if isinstance(monitoring_start, (int, float)):
+                    token_age_minutes = (time.time() - monitoring_start) / 60
+                else:
+                    # Already in datetime format
+                    token_age_minutes = (time.time() - monitoring_start.timestamp()) / 60
+            except Exception:
+                token_age_minutes = 0
+        
+        # FAILSAFE CONDITIONS:
+        # 1. ROI <= -15%
+        # 2. Token age < 4 hours (240 minutes)
+        FAILSAFE_ROI_THRESHOLD = -15
+        FAILSAFE_MAX_AGE_MINUTES = 240  # 4 hours
+        
+        if current_roi <= FAILSAFE_ROI_THRESHOLD and token_age_minutes < FAILSAFE_MAX_AGE_MINUTES:
+            logger.error(f"🚨🚨🚨 [FAILSAFE] {token_name}: FORCE EXIT TRIGGERED! 🚨🚨🚨")
+            logger.error(f"🚨 [FAILSAFE] ROI {current_roi:.2f}% <= {FAILSAFE_ROI_THRESHOLD}% AND age {token_age_minutes:.0f}min < {FAILSAFE_MAX_AGE_MINUTES}min")
+            logger.error(f"🚨 [FAILSAFE] This is a NON-NEGOTIABLE circuit breaker - no layers, no debate, no HOLD override")
+            
+            # Import decision logger for unified logging
+            try:
+                from decision_logger import DecisionLogger
+                DecisionLogger.exit_force(
+                    token_id=token_name,
+                    roi=current_roi,
+                    token_age_minutes=int(token_age_minutes),
+                    details={
+                        "threshold": FAILSAFE_ROI_THRESHOLD,
+                        "max_age": FAILSAFE_MAX_AGE_MINUTES,
+                        "address": token_address[:8]
+                    }
+                )
+            except ImportError:
+                pass
+            
+            return LayerDecision(
+                layer=ExitLayer.LAYER3_DEFENSIVE,  # Use Layer 3 enum for compatibility
+                action=ExitAction.FULL_EXIT,
+                triggered=True,
+                signals_fired=[
+                    f"FAILSAFE: ROI {current_roi:.1f}% <= {FAILSAFE_ROI_THRESHOLD}%",
+                    f"FAILSAFE: Age {token_age_minutes:.0f}min < {FAILSAFE_MAX_AGE_MINUTES}min (4h)",
+                    "FAILSAFE: Non-negotiable circuit breaker"
+                ],
+                reason=f"FAILSAFE FORCE EXIT: ROI {current_roi:.1f}% at {token_age_minutes:.0f}min age → IMMEDIATE EXIT (no debate)",
+                bypass_hold=True
+            )
+        
+        # Failsafe not triggered - return None to continue normal layer evaluation
+        return None
+    
     def _evaluate_layer3_defensive(
         self,
         token_name: str,
@@ -624,6 +718,7 @@ class LayeredExitSystem:
         Structured logging for each layer decision.
         
         Format: [TOKEN | MONITORING | LAYER | RESULT]
+        Uses DecisionLogger for unified output.
         """
         result_emoji = "✅" if decision.triggered else "➖"
         
@@ -634,6 +729,39 @@ class LayeredExitSystem:
         else:
             result_str = decision.action.value
         
+        # Use DecisionLogger for triggered decisions
+        if decision.triggered:
+            try:
+                from decision_logger import DecisionLogger
+                layer_name = decision.layer.value
+                
+                if decision.action == ExitAction.FULL_EXIT:
+                    # Check if this is a failsafe or regular stop-loss
+                    if "FAILSAFE" in decision.reason:
+                        DecisionLogger.log_decision(
+                            token_id=token_name,
+                            stage=f"EXIT | FAILSAFE",
+                            decision=DecisionLogger.EXIT_FORCE,
+                            reason=decision.reason
+                        )
+                    else:
+                        DecisionLogger.log_decision(
+                            token_id=token_name,
+                            stage=f"EXIT | {layer_name}",
+                            decision=DecisionLogger.EXIT_SL,
+                            reason=decision.reason
+                        )
+                elif decision.action in [ExitAction.TP15, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75]:
+                    DecisionLogger.log_decision(
+                        token_id=token_name,
+                        stage=f"EXIT | {layer_name}",
+                        decision=DecisionLogger.EXIT_TP,
+                        reason=decision.reason
+                    )
+            except ImportError:
+                pass
+        
+        # Existing logging
         logger.info(f"[{token_name} | MONITORING | {decision.layer.value} | {result_emoji} {result_str}]")
         
         if decision.signals_fired:

@@ -1273,6 +1273,18 @@ class HolderConcentrationAnalyzer:
                     # TYPE C threshold (30%) for coordinated control detection
                     # TYPE D threshold (40%) for rug structure detection
                     if cluster_pct >= self.type_d_cluster_block:
+                        # Unified decision logging
+                        try:
+                            from decision_logger import DecisionLogger
+                            DecisionLogger.cluster_block(
+                                token_id=token_address[:8],
+                                cluster_type="TYPE_D_RUG",
+                                wallet_count=len(wallets),
+                                percentage=cluster_pct,
+                                source=source
+                            )
+                        except ImportError:
+                            pass
                         logger.error(f"🚨 [TYPE_D RUG] CLUSTER BLOCKED: {token_address[:8]} - {len(wallets)} wallets from same source hold {cluster_pct:.1%} (≥{self.type_d_cluster_block:.0%})")
                         logger.error(f"🚨 Source wallet: {source}")
                         logger.error(f"🚨 BLOCKING: TYPE D rug structure - insider cluster detected (no sell check needed)")
@@ -1292,6 +1304,18 @@ class HolderConcentrationAnalyzer:
                     
                     # 🔥 TYPE C CLUSTER CHECK (30% threshold - coordinated control)
                     if cluster_pct >= self.type_c_cluster_block:
+                        # Unified decision logging
+                        try:
+                            from decision_logger import DecisionLogger
+                            DecisionLogger.cluster_block(
+                                token_id=token_address[:8],
+                                cluster_type="TYPE_C_COORDINATED",
+                                wallet_count=len(wallets),
+                                percentage=cluster_pct,
+                                source=source
+                            )
+                        except ImportError:
+                            pass
                         logger.error(f"🚨 [TYPE_C COORDINATED] CLUSTER BLOCKED: {token_address[:8]} - {len(wallets)} wallets from same source hold {cluster_pct:.1%} (≥{self.type_c_cluster_block:.0%})")
                         logger.error(f"🚨 Source wallet: {source}")
                         logger.error(f"🚨 BLOCKING: TYPE C coordinated control - cluster detected (no sell check needed)")
