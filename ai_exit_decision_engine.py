@@ -1473,8 +1473,14 @@ class AIExitDecisionEngine:
                 entry_price = tracking_state.entry_price if hasattr(tracking_state, 'entry_price') else 0
                 
                 # Prepare chart analysis dict from pattern_analysis and context
+                # 🔥 Jan 7, 2026 FIX: Prioritize tracking_state data over context defaults
+                # Architect diagnosis: Layers 1-3 returned NO_ACTION because signals were
+                # extracted from context defaults instead of tracking_state telemetry
+                tracked_support = getattr(tracking_state, 'last_known_support_level', 0) if tracking_state else 0
+                tracked_rsi = getattr(tracking_state, 'last_rsi_value', 50) if tracking_state else 50
+                
                 chart_analysis_dict = {
-                    'rsi': context.get('rsi', 50),
+                    'rsi': context.get('rsi', tracked_rsi),
                     'rsi_slope': context.get('rsi_slope', 0),
                     'trend_direction': context.get('trend_direction', 'neutral'),
                     'has_lower_high': context.get('has_lower_high', False),
@@ -1485,7 +1491,7 @@ class AIExitDecisionEngine:
                     'higher_high_failed': context.get('higher_high_failed', False),
                     'consecutive_lower_highs': context.get('consecutive_lower_highs', 0),
                     'support_test_count': context.get('support_test_count', 0),
-                    'nearest_support': context.get('nearest_support', 0),
+                    'nearest_support': tracked_support if tracked_support > 0 else context.get('nearest_support', 0),
                     'new_high_in_2_candles': context.get('new_high_in_2_candles', False),
                     'continuation_pattern_forming': context.get('continuation_pattern_forming', False),
                     'continuation_pattern_bullish': context.get('continuation_pattern_bullish', False),

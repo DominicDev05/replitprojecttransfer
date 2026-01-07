@@ -390,20 +390,26 @@ class LayeredExitSystem:
         """
         Layer 3: Defensive Exit - Stop-loss and support breaks
         
-        Two-tier stop-loss (expert-approved):
-        - ROI < +50%: Stop at -20%
-        - ROI >= +50% (had profits): Stop at -12%
+        🔥 Jan 7, 2026 TIGHTENED: User requirement - max 15% loss
+        Three-tier stop-loss:
+        - ROI >= +100%: Stop at -8% (had huge profits, protect them aggressively)
+        - ROI >= +50%: Stop at -10% (had good profits, protect them)
+        - ROI < +50%: Stop at -15% (base tier - never lose more than 15%)
         
         This layer should almost NEVER be the first exit.
         """
         signals_detected = []
         
-        if max_roi >= 50:
-            stop_loss_threshold = -12
-            signals_detected.append(f"profit_tier_stop: -12% (had +{max_roi:.0f}%)")
+        # 🔥 TIGHTENED STOP-LOSS (Jan 7, 2026): User wants max -15% loss
+        if max_roi >= 100:
+            stop_loss_threshold = -8
+            signals_detected.append(f"profit_tier_stop: -8% (had +{max_roi:.0f}%)")
+        elif max_roi >= 50:
+            stop_loss_threshold = -10
+            signals_detected.append(f"profit_tier_stop: -10% (had +{max_roi:.0f}%)")
         else:
-            stop_loss_threshold = -20
-            signals_detected.append(f"base_tier_stop: -20%")
+            stop_loss_threshold = -15
+            signals_detected.append(f"base_tier_stop: -15%")
         
         if current_roi <= stop_loss_threshold:
             return LayerDecision(
