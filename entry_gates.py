@@ -94,6 +94,13 @@ GATE_CONFIG = {
     # Block late-stage pump entries with no reset structure
     # Only activates after detecting a significant recent pump
     'enable_continuation_gate': True,  # Enable late-stage pump filtering
+    
+    # 🆕 Pump Speed Gate (Jan 7, 2026) - HARD BLOCK
+    # Block tokens that pumped too fast recently (likely pump & dump in progress)
+    # User requirement: No entries after vertical pumps with no consolidation
+    'enable_pump_speed_gate': True,  # Enable pump speed detection
+    'pump_speed_20min_threshold_pct': 80.0,  # Block if +80% in <20 min
+    'pump_speed_40min_threshold_pct': 120.0,  # Block if +120% in <40 min
 }
 
 
@@ -201,6 +208,14 @@ class EntryGates:
             hard_block_reasons.append(continuation_result[1])
             logger.warning(f"   🛑 HARD BLOCK (Continuation): {token_name} - No signal will be sent")
         
+        # Gate 9: Pump Speed Gate (🔥 HARD BLOCK - vertical pump = dump imminent)
+        pump_speed_result = self._check_pump_speed(candle_data, token_data, chart_data)
+        if not pump_speed_result[0]:
+            rejection_reasons.append(pump_speed_result[1])
+            # 🔥 HARD block - Pump speed gate failure blocks ALL signals
+            hard_block_reasons.append(pump_speed_result[1])
+            logger.warning(f"   🛑 HARD BLOCK (Pump Speed): {token_name} - No signal will be sent")
+        
         # Determine final result
         passed = len(rejection_reasons) == 0
         is_hard_block = len(hard_block_reasons) > 0  # 🔥 NEW: True if any hard block
@@ -211,7 +226,7 @@ class EntryGates:
         
         # 🔥 UNIFIED LOGGING: Single summary log line for easy debugging
         # Format: [TOKEN | ENTRY | SUMMARY | RESULT]
-        all_gates = ['ATH', 'VOLUME', 'TECHNICAL', 'STRUCTURE', 'WYCKOFF', 'RSI', 'CONTINUATION']
+        all_gates = ['ATH', 'VOLUME', 'TECHNICAL', 'STRUCTURE', 'WYCKOFF', 'RSI', 'CONTINUATION', 'PUMP_SPEED']
         passed_gates = [g for g in all_gates if not any(g in r.upper() for r in rejection_reasons)]
         failed_gates = [r.split(':')[0] for r in rejection_reasons if r not in hard_block_reasons]
         
@@ -852,6 +867,108 @@ class EntryGates:
             logger.warning(f"   🚫 Continuation Gate [{token_name}]: {reason}")
             token_data['continuation_gate_error'] = str(e)
             return False, reason
+    
+    def _check_pump_speed(
+        self,
+        candle_data: Optional[List[Dict[str, Any]]],
+        token_data: Dict[str, Any],
+        chart_data: Optional[Dict[str, Any]] = None
+    ) -> Tuple[bool, str]:
+        """
+        Gate 9: Pump Speed Gate (Jan 7, 2026) - HARD BLOCK
+        
+        Block tokens that have pumped too fast recently (vertical pump = dump imminent).
+        This catches pump-and-dump schemes by detecting unsustainable price increases.
+        
+        Thresholds:
+        - +80% in <20 min → BLOCK (too fast, likely to dump)
+        - +120% in <40 min → BLOCK (unsustainable pump)
+        
+        If either threshold is exceeded, we BLOCK - no exceptions.
+        
+        FAIL-OPEN: If candle data is unavailable, we allow entry (handled by other gates).
+        
+        Returns:
+            Tuple of (passed: bool, rejection_reason: str)
+        """
+        if not self.config.get('enable_pump_speed_gate', True):
+            return True, ""
+        
+        token_name = token_data.get('name', 'Unknown')
+        threshold_20min = self.config.get('pump_speed_20min_threshold_pct', 80.0)
+        threshold_40min = self.config.get('pump_speed_40min_threshold_pct', 120.0)
+        
+        # Check if we have candle data
+        if not candle_data or len(candle_data) < 5:
+            # FAIL-OPEN: Allow entry if no candle data (other gates handle this)
+            logger.debug(f"   Pump Speed Gate [{token_name}]: No candle data, SKIPPING")
+            return True, ""
+        
+        try:
+            # Calculate price changes over different windows
+            # Candles are typically 1-minute, so we need 20 and 40 candles
+            current_price = token_data.get('current_price', 0)
+            
+            # Get prices from candle history
+            # We look backwards in time: candle_data[-1] is most recent
+            if current_price <= 0:
+                # Try to get from most recent candle
+                current_price = float(candle_data[-1].get('close', 0))
+            
+            if current_price <= 0:
+                logger.debug(f"   Pump Speed Gate [{token_name}]: No price data, SKIPPING")
+                return True, ""
+            
+            # Calculate 20-minute pump (look back 20 candles)
+            pump_20min_pct = 0.0
+            if len(candle_data) >= 20:
+                price_20min_ago = float(candle_data[-20].get('close', 0) or candle_data[-20].get('open', 0))
+                if price_20min_ago > 0:
+                    pump_20min_pct = ((current_price - price_20min_ago) / price_20min_ago) * 100
+            
+            # Calculate 40-minute pump (look back 40 candles)
+            pump_40min_pct = 0.0
+            if len(candle_data) >= 40:
+                price_40min_ago = float(candle_data[-40].get('close', 0) or candle_data[-40].get('open', 0))
+                if price_40min_ago > 0:
+                    pump_40min_pct = ((current_price - price_40min_ago) / price_40min_ago) * 100
+            
+            # Also check Wyckoff pump speed if available (more accurate)
+            wyckoff_pump_speed = token_data.get('wyckoff_pump_speed', 0)
+            
+            # Store data for AI learning
+            token_data['pump_speed_20min_pct'] = pump_20min_pct
+            token_data['pump_speed_40min_pct'] = pump_40min_pct
+            
+            # Log the analysis
+            logger.info(f"   🚀 Pump Speed Gate [{token_name}]: 20min={pump_20min_pct:+.1f}%, 40min={pump_40min_pct:+.1f}%")
+            
+            # Check 20-minute threshold (stricter)
+            if pump_20min_pct >= threshold_20min:
+                reason = f"PUMP_SPEED_20MIN: +{pump_20min_pct:.1f}% in 20min (threshold: +{threshold_20min:.0f}%) - vertical pump detected"
+                logger.warning(f"   🚫 [PUMP_SPEED_GATE | BLOCK] {token_name}: {reason}")
+                token_data['pump_speed_blocked'] = True
+                token_data['pump_speed_block_reason'] = '20min_threshold'
+                return False, reason
+            
+            # Check 40-minute threshold
+            if pump_40min_pct >= threshold_40min:
+                reason = f"PUMP_SPEED_40MIN: +{pump_40min_pct:.1f}% in 40min (threshold: +{threshold_40min:.0f}%) - unsustainable pump"
+                logger.warning(f"   🚫 [PUMP_SPEED_GATE | BLOCK] {token_name}: {reason}")
+                token_data['pump_speed_blocked'] = True
+                token_data['pump_speed_block_reason'] = '40min_threshold'
+                return False, reason
+            
+            # PASSED - pump speed within acceptable range
+            logger.info(f"   ✅ [PUMP_SPEED_GATE | PASS] {token_name}: Pump speed acceptable")
+            token_data['pump_speed_blocked'] = False
+            return True, ""
+            
+        except Exception as e:
+            # FAIL-OPEN on errors (other gates provide redundant coverage)
+            logger.error(f"   ❌ Pump Speed gate error: {e}")
+            logger.debug(f"   Pump Speed Gate [{token_name}]: Error occurred, ALLOWING (fail-open)")
+            return True, ""
 
 
 # Singleton instance

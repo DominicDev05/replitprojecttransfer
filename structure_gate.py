@@ -133,11 +133,19 @@ class StructureGate:
             # Classify quality
             quality = self._classify_quality(score)
             
-            # Determine if blocked
+            # 🔥 Jan 7, 2026: HARD BLOCK for tokens with no base formation
+            # User requirement: "No base = No entry" - tokens without any consolidation
+            # or sideways action are pure pumps that will inevitably crash
+            # This is a HARD requirement separate from the score-based blocking
             is_blocked = score < self.THRESHOLDS['block_threshold']
             block_reason = ""
             
-            if is_blocked:
+            # 🔥 HARD BLOCK: No base formation = BLOCK regardless of score
+            if not has_base and base_candles < self.THRESHOLDS['min_base_candles']:
+                is_blocked = True
+                block_reason = f"NO_BASE_HARD_BLOCK: Token has no base formation ({base_candles} candles < {self.THRESHOLDS['min_base_candles']} min) - pure pump detected, high crash risk"
+                logger.warning(f"🛑 STRUCTURE GATE HARD BLOCK: No base formation - {block_reason}")
+            elif is_blocked:
                 block_reason = self._generate_block_reason(
                     score, consolidation_ratio, pump_speed, support_touches, base_candles
                 )

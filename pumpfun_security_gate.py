@@ -418,13 +418,16 @@ class HolderConcentrationAnalyzer:
         self.cache_expiry = 600  # 10 minutes
         
         # Security thresholds (adjusted for pump.fun bonding curve tokens)
-        # 🔥 FIX Dec 12, 2025 - RIPALON RUG ANALYSIS:
-        # Re-enabled holder concentration limits! LP addresses are excluded first,
-        # so these thresholds only apply to REAL holders (not LP/bonding curve)
-        # RIPALON rugged because insiders held 60%+ with no concentration check
-        self.max_top_holder_pct = 0.35  # Block if single REAL holder > 35%
-        self.max_top3_combined_pct = 0.55  # Block if top 3 REAL holders > 55%
-        self.max_top5_combined_pct = 0.65  # Block if top 5 REAL holders > 65%
+        # 🔥 FIX Jan 7, 2026 - 14-HOUR PERFORMANCE REVIEW:
+        # TIGHTENED thresholds based on production data analysis!
+        # Buner (30% single holder, 60% top10) passed security and crashed -60%
+        # LP addresses are excluded first, so these thresholds apply to REAL holders only
+        #
+        # NEW STRICT THRESHOLDS (user requirement: block cartel-controlled tokens):
+        self.max_top_holder_pct = 0.25  # Block if single REAL holder > 25% (was 35%)
+        self.max_top3_combined_pct = 0.45  # Block if top 3 REAL holders > 45% (was 55%)
+        self.max_top5_combined_pct = 0.55  # Block if top 5 REAL holders > 55% (was 65%)
+        self.max_top10_combined_pct = 0.55  # 🆕 Block if top 10 REAL holders > 55%
         
         # 🆕 Wallet cluster detection - THE ONLY holder check that matters
         self.cluster_min_wallets = 3  # Min wallets sharing same source to flag cluster
@@ -757,21 +760,26 @@ class HolderConcentrationAnalyzer:
             block_reason = "top1_holder_too_high"
             block_threshold = self.max_top_holder_pct
             block_value = top_holder_pct
-            logger.error(f"🚨 HOLDER CONCENTRATION BLOCKED: {token_address[:8]} - Top 1 REAL holder controls {top_holder_pct:.1%} (>{self.max_top_holder_pct:.0%})")
+            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 1 REAL holder: {top_holder_pct:.1%} > {self.max_top_holder_pct:.0%} threshold")
         elif top3_combined > self.max_top3_combined_pct:
             block_reason = "top3_holders_too_high"
             block_threshold = self.max_top3_combined_pct
             block_value = top3_combined
-            logger.error(f"🚨 HOLDER CONCENTRATION BLOCKED: {token_address[:8]} - Top 3 REAL holders control {top3_combined:.1%} (>{self.max_top3_combined_pct:.0%})")
+            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 3 REAL holders: {top3_combined:.1%} > {self.max_top3_combined_pct:.0%} threshold")
         elif top5_combined > self.max_top5_combined_pct:
             block_reason = "top5_holders_too_high"
             block_threshold = self.max_top5_combined_pct
             block_value = top5_combined
-            logger.error(f"🚨 HOLDER CONCENTRATION BLOCKED: {token_address[:8]} - Top 5 REAL holders control {top5_combined:.1%} (>{self.max_top5_combined_pct:.0%})")
+            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 5 REAL holders: {top5_combined:.1%} > {self.max_top5_combined_pct:.0%} threshold")
+        elif top10_combined > self.max_top10_combined_pct:
+            block_reason = "top10_holders_too_high"
+            block_threshold = self.max_top10_combined_pct
+            block_value = top10_combined
+            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Top 10 REAL holders: {top10_combined:.1%} > {self.max_top10_combined_pct:.0%} threshold")
         
         if block_reason:
-            logger.error(f"🚨 BLOCKING: Too few wallets control too much supply - insider rug risk")
-            logger.error(f"🚨 Breakdown: Top1={top_holder_pct:.1%}, Top3={top3_combined:.1%}, Top5={top5_combined:.1%} (LP excluded: {lp_excluded_pct:.1%})")
+            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Too few wallets control too much supply - insider rug risk")
+            logger.error(f"🚨 [HOLDER_GATE | BLOCK] Breakdown: Top1={top_holder_pct:.1%}, Top3={top3_combined:.1%}, Top5={top5_combined:.1%}, Top10={top10_combined:.1%} (LP excluded: {lp_excluded_pct:.1%})")
             return SecurityCheckResponse(
                 result=CheckResult.BLOCK,
                 reason=block_reason,
@@ -788,9 +796,12 @@ class HolderConcentrationAnalyzer:
                 }
             )
         
-        # Log concentration PASS
+        # Log concentration PASS with structured logging
         if largest_accounts and total_supply > 0:
-            logger.info(f"✅ CONCENTRATION PASSED: {token_address[:8]} - Top1={top_holder_pct:.1%} (≤{self.max_top_holder_pct:.0%}), Top3={top3_combined:.1%} (≤{self.max_top3_combined_pct:.0%}), Top5={top5_combined:.1%} (≤{self.max_top5_combined_pct:.0%})")
+            logger.info(f"✅ [HOLDER_GATE | PASS] Concentration check passed for {token_address[:8]}")
+            logger.info(f"   Top1={top_holder_pct:.1%} (≤{self.max_top_holder_pct:.0%}), Top3={top3_combined:.1%} (≤{self.max_top3_combined_pct:.0%})")
+            logger.info(f"   Top5={top5_combined:.1%} (≤{self.max_top5_combined_pct:.0%}), Top10={top10_combined:.1%} (≤{self.max_top10_combined_pct:.0%})")
+            logger.info(f"   LP Excluded: {lp_excluded_count} addresses ({lp_excluded_pct:.1%})")
         
         # Step 5: Return PASS (Pump.fun locked liquidity protects us)
         
