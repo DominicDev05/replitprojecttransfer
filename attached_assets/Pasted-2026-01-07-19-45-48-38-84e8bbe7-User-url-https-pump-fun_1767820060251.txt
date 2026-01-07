@@ -1,0 +1,92 @@
+2026-01-07 19:45:48.38
+84e8bbe7
+User
+"url": "https://pump.fun/coin/FazQfzKZNsojBTJF9wHao9e9cuEr74f2scJ7pXgHpump",
+2026-01-07 19:46:06.43
+84e8bbe7
+User
+2026-01-07 18:46:06,433 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for FazQfzKZ...
+2026-01-07 19:46:06.43
+84e8bbe7
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/FazQfzKZNsojBTJF9wHao9e9cuEr74f2scJ7pXgHpump?timestamp=1767811500000",
+2026-01-07 19:46:06.43
+84e8bbe7
+User
+"url": "https://pump.fun/coin/FazQfzKZNsojBTJF9wHao9e9cuEr74f2scJ7pXgHpump",
+2026-01-07 19:46:06.43
+84e8bbe7
+User
+2026-01-07 18:46:06,435 - chart_analyzer - INFO - 🔍 Starting chart analysis for FazQfzKZNsojBTJF9wHao9e9cuEr74f2scJ7pXgHpump
+2026-01-07 19:46:06.92
+84e8bbe7
+User
+2026-01-07 18:46:06,921 - chart_analyzer - INFO - Retrieved price history for FazQfzKZNsojBTJF9wHao9e9cuEr74f2scJ7pXgHpump: 4 data points
+2026-01-07 19:46:06.92
+84e8bbe7
+User
+2026-01-07 18:46:06,922 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 58 REAL 1m candles for FazQfzKZ... (FREE)
+2026-01-07 19:46:06.92
+84e8bbe7
+User
+2026-01-07 18:46:06,922 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for FazQfzKZ... (58 candles)
+2026-01-07 19:46:06.92
+84e8bbe7
+User
+2026-01-07 18:46:06,922 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for FazQfzKZ...
+2026-01-07 19:46:07.42
+84e8bbe7
+User
+2026-01-07 18:46:07,421 - chart_analyzer - INFO - Retrieved price history for FazQfzKZNsojBTJF9wHao9e9cuEr74f2scJ7pXgHpump: 4 data points
+2026-01-07 19:46:07.42
+84e8bbe7
+User
+2026-01-07 18:46:07,422 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for FazQfzKZ...
+2026-01-07 19:46:07.42
+84e8bbe7
+User
+2026-01-07 18:46:07,423 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 58 REAL 1m candles for FazQfzKZ... (FREE)
+2026-01-07 19:46:07.42
+84e8bbe7
+User
+2026-01-07 18:46:07,423 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for FazQfzKZ... (58 candles)
+2026-01-07 19:46:23.49
+84e8bbe7
+User
+2026-01-07 18:46:23,492 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for FazQfzKZ...
+2026-01-07 19:46:23.49
+84e8bbe7
+User
+"url": "https://pump.fun/coin/FazQfzKZNsojBTJF9wHao9e9cuEr74f2scJ7pXgHpump",
+2026-01-07 19:46:23.49
+84e8bbe7
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/FazQfzKZNsojBTJF9wHao9e9cuEr74f2scJ7pXgHpump?timestamp=1767811500000",
+2026-01-07 19:46:23.49
+84e8bbe7
+User
+2026-01-07 18:46:23,494 - chart_analyzer - INFO - 🔍 Starting chart analysis for FazQfzKZNsojBTJF9wHao9e9cuEr74f2scJ7pXgHpump
+2026-01-07 19:46:24.05
+84e8bbe7
+User
+2026-01-07 18:46:24,057 - chart_analyzer - INFO - Retrieved price history for FazQfzKZNsojBTJF9wHao9e9cuEr74f2scJ7pXgHpump: 4 data points
+2026-01-07 19:46:24.05
+84e8bbe7
+User
+2026-01-07 18:46:24,058 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for FazQfzKZ...
+2026-01-07 19:46:24.05
+84e8bbe7
+User
+2026-01-07 18:46:24,058 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 58 REAL 1m candles for FazQfzKZ... (FREE)
+2026-01-07 19:46:24.05
+84e8bbe7
+User
+2026-01-07 18:46:24,058 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for FazQfzKZ... (58 candles)
+2026-01-07 19:46:24.55
+84e8bbe7
+User
+🔗 **Contract**: `FazQfzKZNsojBTJF9wHao9e9cuEr74f2scJ7pXgHpump`
+2026-01-07 21:28:48.75
+84e8bbe7
+User
+>>> TELEGRAM SEND PATH PREPARING: [start_bot.py] [main] token=FazQfzKZNsojBTJF... decision=LEARNING

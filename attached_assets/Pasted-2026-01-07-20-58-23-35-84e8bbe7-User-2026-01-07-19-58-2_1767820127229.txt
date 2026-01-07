@@ -1,0 +1,36 @@
+2026-01-07 20:58:23.35
+84e8bbe7
+User
+2026-01-07 19:58:23,357 - entry_gates - WARNING - 🚫 WYCKOFF_BLOCK: NO_BASE_HARD_BLOCK: Token has no base formation (1 candles < 3 min) - pure pump detected, high crash risk
+2026-01-07 20:58:23.35
+84e8bbe7
+User
+2026-01-07 19:58:23,357 - structure_gate - WARNING - 🚫 STRUCTURE GATE BLOCKED: Score 35.0 - NO_BASE_HARD_BLOCK: Token has no base formation (1 candles < 3 min) - pure pump detected, high crash risk
+2026-01-07 21:09:09.79
+84e8bbe7
+User
+2026-01-07 20:09:09,796 - structure_gate - WARNING - 🚫 STRUCTURE GATE BLOCKED: Score 55.0 - NO_BASE_HARD_BLOCK: Token has no base formation (1 candles < 3 min) - pure pump detected, high crash risk
+2026-01-07 21:19:53.98
+84e8bbe7
+User
+2026-01-07 20:19:53,982 - entry_gates - WARNING - 🚫 WYCKOFF_BLOCK: NO_BASE_HARD_BLOCK: Token has no base formation (1 candles < 3 min) - pure pump detected, high crash risk
+2026-01-07 21:19:53.98
+84e8bbe7
+User
+2026-01-07 20:19:53,982 - structure_gate - WARNING - 🚫 STRUCTURE GATE BLOCKED: Score 35.0 - NO_BASE_HARD_BLOCK: Token has no base formation (1 candles < 3 min) - pure pump detected, high crash risk
+2026-01-07 21:19:53.98
+84e8bbe7
+User
+2026-01-07 20:19:53,982 - structure_gate - WARNING - 🛑 STRUCTURE GATE HARD BLOCK: No base formation - NO_BASE_HARD_BLOCK: Token has no base formation (1 candles < 3 min) - pure pump detected, high crash risk
+2026-01-07 21:19:54.22
+84e8bbe7
+User
+2026-01-07 20:19:54,220 - start_bot - WARNING - 🛑 HARD BLOCK: FUCK ICE - HARD BLOCK: WYCKOFF_BLOCK: NO_BASE_HARD_BLOCK: Token has no base formation (1 candles < 3 min) - pure pump detected, high crash risk, LATE_STAGE_PUMP: +132.5% pump detected (0.4x volatility) with no reset structure (0/2 signals)
+2026-01-07 21:37:34.04
+84e8bbe7
+User
+2026-01-07 20:37:34,041 - structure_gate - WARNING - 🛑 STRUCTURE GATE HARD BLOCK: No base formation - NO_BASE_HARD_BLOCK: Token has no base formation (1 candles < 3 min) - pure pump detected, high crash risk
+2026-01-07 21:37:34.04
+84e8bbe7
+User
+2026-01-07 20:37:34,041 - structure_gate - WARNING - 🚫 STRUCTURE GATE BLOCKED: Score 35.0 - NO_BASE_HARD_BLOCK: Token has no base formation (1 candles < 3 min) - pure pump detected, high crash risk

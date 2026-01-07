@@ -1,0 +1,92 @@
+2026-01-07 21:18:58.48
+84e8bbe7
+User
+2026-01-07 20:18:58,485 - token_monitoring_manager - INFO - 💰 INFX: -15.7% ROI ($0.00014110) | MC: $141,108
+2026-01-07 21:19:29.59
+84e8bbe7
+User
+2026-01-07 20:19:29,598 - token_monitoring_manager - INFO - 💰 INFX: -15.0% ROI ($0.00014240) | MC: $142,411
+2026-01-07 21:19:36.34
+84e8bbe7
+User
+2026-01-07 20:19:36,349 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 25 candles for INFX
+2026-01-07 21:20:07.45
+84e8bbe7
+User
+2026-01-07 20:20:07,458 - token_monitoring_manager - INFO - 💰 INFX: -15.0% ROI ($0.00014240) | MC: $142,411
+2026-01-07 21:21:11.73
+84e8bbe7
+User
+2026-01-07 20:21:11,733 - token_monitoring_manager - INFO - 💰 INFX: -15.0% ROI ($0.00014240) | MC: $142,411
+2026-01-07 21:21:42.83
+84e8bbe7
+User
+2026-01-07 20:21:42,837 - token_monitoring_manager - INFO - 💰 INFX: -15.0% ROI ($0.00014240) | MC: $142,411
+2026-01-07 21:22:14.92
+84e8bbe7
+User
+2026-01-07 20:22:14,922 - token_monitoring_manager - INFO - 💰 INFX: -15.0% ROI ($0.00014240) | MC: $142,411
+2026-01-07 21:22:45.99
+84e8bbe7
+User
+2026-01-07 20:22:45,993 - token_monitoring_manager - INFO - 💰 INFX: -15.0% ROI ($0.00014230) | MC: $142,347
+2026-01-07 21:22:48.32
+84e8bbe7
+User
+2026-01-07 20:22:48,329 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 26 candles for INFX
+2026-01-07 21:23:55.62
+84e8bbe7
+User
+2026-01-07 20:23:55,621 - token_monitoring_manager - INFO - 💰 INFX: -17.3% ROI ($0.00013850) | MC: $138,557
+2026-01-07 21:24:27.66
+84e8bbe7
+User
+2026-01-07 20:24:27,661 - token_monitoring_manager - INFO - 💰 INFX: -17.3% ROI ($0.00013850) | MC: $138,557
+2026-01-07 21:24:58.73
+84e8bbe7
+User
+2026-01-07 20:24:58,733 - token_monitoring_manager - INFO - 💰 INFX: -17.3% ROI ($0.00013850) | MC: $138,557
+2026-01-07 21:25:31.13
+84e8bbe7
+User
+2026-01-07 20:25:31,137 - token_monitoring_manager - INFO - 💰 INFX: -18.0% ROI ($0.00013730) | MC: $137,337
+2026-01-07 21:26:02.24
+84e8bbe7
+User
+2026-01-07 20:26:02,244 - token_monitoring_manager - INFO - 💰 INFX: -18.0% ROI ($0.00013730) | MC: $137,337
+2026-01-07 21:26:03.31
+84e8bbe7
+User
+2026-01-07 20:26:03,313 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 28 candles for INFX
+2026-01-07 21:26:39.04
+84e8bbe7
+User
+2026-01-07 20:26:39,046 - token_monitoring_manager - INFO - 💰 INFX: -18.0% ROI ($0.00013730) | MC: $137,337
+2026-01-07 21:27:11.43
+84e8bbe7
+User
+2026-01-07 20:27:11,433 - token_monitoring_manager - INFO - 💰 INFX: -18.0% ROI ($0.00013730) | MC: $137,337
+2026-01-07 21:27:12.85
+84e8bbe7
+User
+2026-01-07 20:27:12,855 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 27 candles for INFX
+2026-01-07 21:27:43.89
+84e8bbe7
+User
+2026-01-07 20:27:43,898 - token_monitoring_manager - INFO - 💰 INFX: -18.0% ROI ($0.00013730) | MC: $137,337
+2026-01-07 21:28:14.96
+84e8bbe7
+User
+2026-01-07 20:28:14,967 - token_monitoring_manager - INFO - 💰 INFX: -17.3% ROI ($0.00013840) | MC: $138,494
+2026-01-07 21:28:47.04
+84e8bbe7
+User
+2026-01-07 20:28:47,040 - token_monitoring_manager - INFO - 💰 INFX: -97.5% ROI ($0.00000418) | MC: $4,181
+2026-01-07 21:28:47.52
+84e8bbe7
+User
+2026-01-07 20:28:47,523 - exit_strategy_ai - INFO - 📊 Sell signal outcome recorded: INFX due to death_spiral at -97.5% ROI
+2026-01-07 21:28:48.25
+84e8bbe7
+User
+2026-01-07 20:28:48,250 - buy_signal_ai - INFO - 📚 AI LEARNING: INFX - 📉 Loss (Clear loss: -97.5%)

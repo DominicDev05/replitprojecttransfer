@@ -1,0 +1,88 @@
+2026-01-07 21:16:23.60
+84e8bbe7
+User
+2026-01-07 20:16:23,609 - pumpfun_security_gate - INFO - ✅ Helius: 9tqLggTC PASSED on-chain verification (authorities revoked)
+2026-01-07 21:16:23.61
+84e8bbe7
+User
+2026-01-07 20:16:23,610 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Fetching Helius data for 9tqLggTC...
+2026-01-07 21:16:23.81
+84e8bbe7
+User
+2026-01-07 20:16:23,813 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=484653996364433.0
+2026-01-07 21:23:03.51
+84e8bbe7
+User
+2026-01-07 20:23:03,510 - pumpfun_security_gate - INFO - 🔍 Helius: Checking on-chain authorities for 9U3bCt2k...
+2026-01-07 21:23:03.79
+84e8bbe7
+User
+2026-01-07 20:23:03,795 - pumpfun_security_gate - INFO - ✅ Helius: 9U3bCt2k PASSED on-chain verification (authorities revoked)
+2026-01-07 21:23:03.79
+84e8bbe7
+User
+2026-01-07 20:23:03,795 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Fetching Helius data for 9U3bCt2k...
+2026-01-07 21:23:04.05
+84e8bbe7
+User
+2026-01-07 20:23:04,052 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=369547399039007.0
+2026-01-07 21:23:17.77
+84e8bbe7
+User
+2026-01-07 20:23:17,778 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Fetching Helius data for CTy5ZYub...
+2026-01-07 21:23:17.99
+84e8bbe7
+User
+2026-01-07 20:23:17,995 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=392334941441181.0
+2026-01-07 21:30:14.05
+84e8bbe7
+User
+2026-01-07 20:30:14,059 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=395802547560677.0
+2026-01-07 21:30:32.85
+84e8bbe7
+User
+2026-01-07 20:30:32,858 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=409096155189375.0
+2026-01-07 21:33:47.85
+84e8bbe7
+User
+2026-01-07 20:33:47,853 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=395647126312523.0
+2026-01-07 21:37:12.91
+84e8bbe7
+User
+2026-01-07 20:37:12,916 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=374291870384320.0
+2026-01-07 21:44:58.35
+84e8bbe7
+User
+2026-01-07 20:44:58,353 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Fetching Helius data for 9U3bCt2k...
+2026-01-07 21:44:58.78
+84e8bbe7
+User
+2026-01-07 20:44:58,787 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=380779101498278.0
+2026-01-07 21:48:48.29
+84e8bbe7
+User
+2026-01-07 20:48:48,291 - pumpfun_security_gate - INFO - 🔍 Helius: Checking on-chain authorities for CTy5ZYub...
+2026-01-07 21:48:48.49
+84e8bbe7
+User
+2026-01-07 20:48:48,496 - pumpfun_security_gate - INFO - ✅ Helius: CTy5ZYub PASSED on-chain verification (authorities revoked)
+2026-01-07 21:48:48.49
+84e8bbe7
+User
+2026-01-07 20:48:48,497 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Fetching Helius data for CTy5ZYub...
+2026-01-07 21:48:48.64
+84e8bbe7
+User
+2026-01-07 20:48:48,640 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=386905257832727.0
+2026-01-07 21:48:58.42
+84e8bbe7
+User
+2026-01-07 20:48:58,427 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=484781715625630.0
+2026-01-07 21:52:18.98
+84e8bbe7
+User
+2026-01-07 20:52:18,985 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Fetching Helius data for 9U3bCt2k...
+2026-01-07 21:52:19.31
+84e8bbe7
+User
+2026-01-07 20:52:19,317 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=381419963588246.0

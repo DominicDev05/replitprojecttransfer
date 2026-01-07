@@ -1,0 +1,92 @@
+2026-01-07 20:43:22.42
+84e8bbe7
+User
+2026-01-07 19:43:22,429 - chart_analyzer - INFO - 🟢$0.00014623 (near, strong, 0.3%)
+2026-01-07 20:43:22.42
+84e8bbe7
+User
+2026-01-07 19:43:22,429 - chart_analyzer - INFO - 📐 Diagonal: Using 30 1m candles for trendline detection
+2026-01-07 20:43:22.42
+84e8bbe7
+User
+2026-01-07 19:43:22,429 - chart_analyzer - INFO - 🟢$0.00014849 (near, strong, +1.2%)
+2026-01-07 20:43:22.42
+84e8bbe7
+User
+2026-01-07 19:43:22,429 - chart_analyzer - INFO - 📊 S/R Analysis: Using 30 1m candles for accurate S/R detection
+2026-01-07 20:43:22.42
+84e8bbe7
+User
+2026-01-07 19:43:22,429 - chart_analyzer - INFO - 🟢$0.00014617 (near, strong, 0.4%)
+2026-01-07 20:47:49.14
+84e8bbe7
+User
+2026-01-07 19:47:49,144 - chart_analyzer - INFO - 🔴$135.67508025 (far, strong, +39717429.4%)
+2026-01-07 20:49:48.42
+84e8bbe7
+User
+2026-01-07 19:49:48,429 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, unknown stage, score=3
+2026-01-07 20:49:48.42
+84e8bbe7
+User
+2026-01-07 19:49:48,429 - chart_analyzer - INFO - S/R: Support=at_support, Resistance=at_resistance
+2026-01-07 20:49:48.43
+84e8bbe7
+User
+2026-01-07 19:49:48,429 - chart_analyzer - INFO - 🔍 Starting chart analysis for E6WqQgaCUa35Doiik5VhNuN1M1L8fSFEf2UJB3BJpump
+2026-01-07 21:37:12.91
+84e8bbe7
+User
+2026-01-07 20:37:12,916 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=374291870384320.0
+2026-01-07 21:41:36.42
+84e8bbe7
+User
+2026-01-07 20:41:36,429 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='$remiel'
+2026-01-07 21:43:28.42
+84e8bbe7
+User
+2026-01-07 20:43:28,429 - chart_analyzer - INFO - 📊 S/R Analysis: Primary Support=$0.00013305 (strong), Primary Resistance=$0.00017108 (weak, fib_extension)
+2026-01-07 21:43:28.42
+84e8bbe7
+User
+2026-01-07 20:43:28,429 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for 8PULU841...
+2026-01-07 21:43:28.42
+84e8bbe7
+User
+2026-01-07 20:43:28,429 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2026-01-07 21:43:28.42
+84e8bbe7
+User
+2026-01-07 20:43:28,429 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for 8PULU841... (58 candles)
+2026-01-07 21:43:28.42
+84e8bbe7
+User
+2026-01-07 20:43:28,429 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 58 REAL 1m candles for 8PULU841... (FREE)
+2026-01-07 21:43:28.43
+84e8bbe7
+User
+2026-01-07 20:43:28,429 - chart_analyzer - INFO - 📉 Support Ladder: 5 levels
+2026-01-07 21:44:43.19
+84e8bbe7
+User
+2026-01-07 20:44:43,191 - ai_exit_decision_engine - INFO - Support: 0.00013643885108429558, Trend: uptrend
+2026-01-07 21:48:43.42
+84e8bbe7
+User
+2026-01-07 20:48:43,429 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 20 holder funding sources (max 20)...
+2026-01-07 21:52:14.01
+84e8bbe7
+User
+2026-01-07 20:52:14,010 - chart_analyzer - INFO - 🔴$135.85429979 (far, strong, +37570226.3%)
+2026-01-07 21:55:47.91
+84e8bbe7
+User
+2026-01-07 20:55:47,911 - chart_analyzer - INFO - 🔴$135.85429979 (far, strong, +36295465.0%)
+2026-01-07 21:59:48.50
+84e8bbe7
+User
+2026-01-07 20:59:48,506 - chart_analyzer - INFO - 🔴$135.85429979 (far, strong, +41520162.8%)
+2026-01-07 22:03:02.94
+84e8bbe7
+User
+2026-01-07 21:03:02,944 - chart_analyzer - INFO - 🔴$135.85429979 (far, strong, +38365983.0%)

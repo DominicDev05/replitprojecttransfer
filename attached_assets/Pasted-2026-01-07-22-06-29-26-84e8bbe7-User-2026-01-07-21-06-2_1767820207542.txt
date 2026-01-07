@@ -1,0 +1,92 @@
+2026-01-07 22:06:29.26
+84e8bbe7
+User
+2026-01-07 21:06:29,265 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2026-01-07 22:06:29.26
+84e8bbe7
+User
+2026-01-07 21:06:29,265 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+2026-01-07 22:06:29.26
+84e8bbe7
+User
+2026-01-07 21:06:29,265 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2026-01-07 22:06:29.26
+84e8bbe7
+User
+2026-01-07 21:06:29,265 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2026-01-07 22:06:29.26
+84e8bbe7
+User
+2026-01-07 21:06:29,265 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2026-01-07 22:06:44.74
+84e8bbe7
+User
+2026-01-07 21:06:44,742 - token_monitoring_manager - INFO - 💰 HFB: +22.6% ROI ($0.00014710) | MC: $147,194
+2026-01-07 22:07:16.84
+84e8bbe7
+User
+2026-01-07 21:07:16,842 - token_monitoring_manager - INFO - 💰 HFB: +18.2% ROI ($0.00014190) | MC: $141,926
+2026-01-07 22:07:17.87
+84e8bbe7
+User
+2026-01-07 21:07:17,875 - token_monitoring_manager - INFO - 📐 DIAGONAL_TRENDLINES: pressure=0.00, breakout=none, desc_res=none, asc_sup=detected
+2026-01-07 22:07:17.87
+84e8bbe7
+User
+2026-01-07 21:07:17,875 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 59 candles for HFB
+2026-01-07 22:07:17.87
+84e8bbe7
+User
+2026-01-07 21:07:17,875 - token_monitoring_manager - INFO - 📊 S/R CONTEXT: Resistance=at_resistance (historical, score=10.0), Support=far_from_support
+2026-01-07 22:07:18.36
+84e8bbe7
+User
+2026-01-07 21:07:18,362 - ai_exit_decision_engine - WARNING - ⚠️ SUPPORT BREAK WARNING: Price 3.5% below tracked support - monitoring closely
+2026-01-07 22:07:26.53
+84e8bbe7
+User
+2026-01-07 21:07:26,538 - token_monitoring_manager - INFO - 🧠 AI Decision for HFB: Hold position: early in potential move. ROI: +18.2%
+2026-01-07 22:07:57.54
+84e8bbe7
+User
+2026-01-07 21:07:57,542 - token_monitoring_manager - INFO - 💰 HFB: +13.2% ROI ($0.00013590) | MC: $135,917
+2026-01-07 22:07:57.57
+84e8bbe7
+User
+2026-01-07 21:07:57,572 - token_monitoring_manager - INFO - 💰 FUCK ICE: -10.5% ROI ($0.00015130) | MC: $151,051
+2026-01-07 22:08:28.62
+84e8bbe7
+User
+2026-01-07 21:08:28,621 - token_monitoring_manager - INFO - 💰 HFB: +11.9% ROI ($0.00013430) | MC: $134,388
+2026-01-07 22:09:00.78
+84e8bbe7
+User
+2026-01-07 21:09:00,783 - token_monitoring_manager - INFO - 💰 HFB: +17.9% ROI ($0.00014160) | MC: $141,601
+2026-01-07 22:09:02.87
+84e8bbe7
+User
+2026-01-07 21:09:02,871 - token_monitoring_manager - INFO - 📊 S/R CONTEXT: Resistance=far_from_resistance (historical, score=4.7), Support=at_support
+2026-01-07 22:09:02.87
+84e8bbe7
+User
+2026-01-07 21:09:02,871 - token_monitoring_manager - INFO - ⚠️ DIAGONAL_RESISTANCE_DETECTED: slope=-0.000002, dist=12.95%
+2026-01-07 22:09:02.87
+84e8bbe7
+User
+2026-01-07 21:09:02,871 - token_monitoring_manager - INFO - 📐 DIAGONAL_TRENDLINES: pressure=-0.50, breakout=bearish_diagonal_break, desc_res=detected, asc_sup=detected
+2026-01-07 22:09:02.87
+84e8bbe7
+User
+2026-01-07 21:09:02,871 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 59 candles for FUCK ICE
+2026-01-07 22:09:02.87
+84e8bbe7
+User
+2026-01-07 21:09:02,870 - token_monitoring_manager - WARNING - 📉 VOLUME EXHAUSTION: score=1.00
+2026-01-07 22:09:03.36
+84e8bbe7
+User
+2026-01-07 21:09:03,361 - ai_exit_decision_engine - WARNING - ⚠️ SUPPORT BREAK WARNING: Price 3.8% below tracked support - monitoring closely
+2026-01-07 22:09:47.65
+84e8bbe7
+User
+2026-01-07 21:09:47,653 - token_monitoring_manager - INFO - 🧠 AI Decision for HFB: Hold position: early in potential move. ROI: +17.9%

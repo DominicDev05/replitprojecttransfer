@@ -1,0 +1,92 @@
+2026-01-07 19:42:54.68
+84e8bbe7
+User
+2026-01-07 18:42:54,680 - token_monitoring_manager - INFO - 💰 RUNNER: -44.3% ROI ($0.00005450) | MC: $54,505
+2026-01-07 19:43:10.71
+84e8bbe7
+User
+2026-01-07 18:43:10,710 - token_monitoring_manager - INFO - 💰 RUNNER: -44.3% ROI ($0.00005450) | MC: $54,505
+2026-01-07 19:43:11.18
+84e8bbe7
+User
+2026-01-07 18:43:11,183 - token_monitoring_manager - INFO - 📊 Drawdown signal: RUNNER - 45.5% from peak
+2026-01-07 19:43:50.72
+84e8bbe7
+User
+2026-01-07 18:43:50,722 - token_monitoring_manager - INFO - 💰 RUNNER: -46.9% ROI ($0.00005198) | MC: $51,983
+2026-01-07 19:43:51.20
+84e8bbe7
+User
+2026-01-07 18:43:51,200 - token_monitoring_manager - INFO - 📊 Drawdown signal: RUNNER - 48.0% from peak
+2026-01-07 19:44:08.20
+84e8bbe7
+User
+2026-01-07 18:44:08,206 - token_monitoring_manager - INFO - 📊 Drawdown signal: RUNNER - 55.7% from peak
+2026-01-07 19:44:23.74
+84e8bbe7
+User
+2026-01-07 18:44:23,741 - token_monitoring_manager - INFO - 💰 RUNNER: -54.8% ROI ($0.00004429) | MC: $44,292
+2026-01-07 19:44:56.23
+84e8bbe7
+User
+2026-01-07 18:44:56,231 - token_monitoring_manager - INFO - 💰 RUNNER: -56.0% ROI ($0.00004304) | MC: $43,045
+2026-01-07 19:44:56.71
+84e8bbe7
+User
+2026-01-07 18:44:56,717 - token_monitoring_manager - INFO - 📊 Drawdown signal: RUNNER - 56.9% from peak
+2026-01-07 19:45:32.33
+84e8bbe7
+User
+2026-01-07 18:45:32,332 - token_monitoring_manager - INFO - 💰 RUNNER: -56.2% ROI ($0.00004286) | MC: $42,861
+2026-01-07 19:45:32.81
+84e8bbe7
+User
+2026-01-07 18:45:32,817 - token_monitoring_manager - INFO - 📊 Drawdown signal: RUNNER - 57.1% from peak
+2026-01-07 19:45:48.38
+84e8bbe7
+User
+2026-01-07 18:45:48,386 - token_monitoring_manager - INFO - 💰 RUNNER: -58.6% ROI ($0.00004055) | MC: $40,554
+2026-01-07 19:46:06.43
+84e8bbe7
+User
+2026-01-07 18:46:06,435 - token_monitoring_manager - INFO - 💰 RUNNER: -58.6% ROI ($0.00004055) | MC: $40,554
+2026-01-07 19:46:06.92
+84e8bbe7
+User
+2026-01-07 18:46:06,926 - token_monitoring_manager - INFO - 📊 Drawdown signal: RUNNER - 59.4% from peak
+2026-01-07 19:46:23.49
+84e8bbe7
+User
+2026-01-07 18:46:23,494 - token_monitoring_manager - INFO - 💰 RUNNER: -61.0% ROI ($0.00003818) | MC: $38,184
+2026-01-07 19:46:24.06
+84e8bbe7
+User
+2026-01-07 18:46:24,062 - token_monitoring_manager - ERROR - 🚨 LEARNED EMERGENCY FAILSAFE: RUNNER
+2026-01-07 19:46:24.06
+84e8bbe7
+User
+2026-01-07 18:46:24,062 - token_monitoring_manager - INFO - 📊 Drawdown signal: RUNNER - 61.8% from peak
+2026-01-07 19:46:28.18
+84e8bbe7
+User
+2026-01-07 18:46:28,180 - buy_signal_ai - INFO - 📚 AI LEARNING: RUNNER - 📉 Loss (Hit stop loss (-58.6% worst drawdown) - even though final ROI was -61.0%)
+2026-01-07 19:46:28.19
+84e8bbe7
+User
+2026-01-07 18:46:28,196 - passive_learning - INFO - 🎓 Started passive learning for RUNNER
+2026-01-07 19:46:28.19
+84e8bbe7
+User
+2026-01-07 18:46:28,196 - passive_learning - INFO - 💾 Passive learning state saved to JSON for RUNNER
+2026-01-07 19:46:28.20
+84e8bbe7
+User
+2026-01-07 18:46:28,202 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring RUNNER: SELL_SIGNAL
+2026-01-07 19:46:29.39
+84e8bbe7
+User
+2026-01-07 18:46:29,392 - passive_learning - INFO - 💾 [DATABASE] Passive learning state INSERTED for RUNNER
+2026-01-07 21:51:36.01
+84e8bbe7
+User
+2026-01-07 20:51:36,017 - passive_learning - INFO - 💾 Passive learning state saved to JSON for RUNNER

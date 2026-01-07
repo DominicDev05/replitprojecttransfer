@@ -1,0 +1,92 @@
+2026-01-07 21:52:13.10
+84e8bbe7
+User
+2026-01-07 20:52:13,106 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for kalshi_ai_coin ASSet layer3: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': 'AyS9PBgddyBg8iP88cjgjev7a3VB5ypqDEeWVv5DzYg5', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-07 21:52:18.81
+84e8bbe7
+User
+2026-01-07 20:52:18,811 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying 9U3bCt2k... (📅 MATURE - 8.1h old)
+2026-01-07 21:52:24.18
+84e8bbe7
+User
+2026-01-07 20:52:24,180 - rugcheck_adapter - INFO - [WBE | SECURITY | RUGCHECK | ✅ PASS]
+2026-01-07 21:52:24.18
+84e8bbe7
+User
+2026-01-07 20:52:24,181 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: 9U3bCt2k PASSED all checks in 5.37s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2026-01-07 21:52:30.93
+84e8bbe7
+User
+2026-01-07 20:52:30,930 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: CTy5ZYub PASSED all checks in 5.04s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2026-01-07 21:52:41.08
+84e8bbe7
+User
+2026-01-07 20:52:41,088 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: E4LxpUbS PASSED all checks in 5.58s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2026-01-07 21:55:47.91
+84e8bbe7
+User
+2026-01-07 20:55:47,914 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying AyS9PBgd... (📅 MATURE - 16.1h old)
+2026-01-07 21:55:48.68
+84e8bbe7
+User
+2026-01-07 20:55:48,684 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for kalshi_ai_coin ASSet layer3: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': 'AyS9PBgddyBg8iP88cjgjev7a3VB5ypqDEeWVv5DzYg5', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-07 21:56:07.88
+84e8bbe7
+User
+2026-01-07 20:56:07,887 - rugcheck_adapter - INFO - [FUCK ICE | SECURITY | RUGCHECK | ✅ PASS]
+2026-01-07 21:56:07.88
+84e8bbe7
+User
+2026-01-07 20:56:07,887 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: CTy5ZYub PASSED all checks in 15.61s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2026-01-07 21:56:34.27
+84e8bbe7
+User
+2026-01-07 20:56:34,277 - rugcheck_adapter - INFO - [remiel | SECURITY | RUGCHECK | ✅ PASS]
+2026-01-07 21:56:34.27
+84e8bbe7
+User
+2026-01-07 20:56:34,278 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: E4LxpUbS PASSED all checks in 5.29s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2026-01-07 21:59:42.82
+84e8bbe7
+User
+2026-01-07 20:59:42,822 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for kalshi_ai_coin ASSet layer3: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': 'AyS9PBgddyBg8iP88cjgjev7a3VB5ypqDEeWVv5DzYg5', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-07 21:59:44.91
+84e8bbe7
+User
+2026-01-07 20:59:44,918 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for zama_fhe PRIME Validator: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': 'EUNiUGi6JbscgqKvYxAZzXu96xXa5zzs7GGofELZucTG', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-07 21:59:48.51
+84e8bbe7
+User
+2026-01-07 20:59:48,510 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying BGy5ARje... (📅 MATURE - 9.7h old)
+2026-01-07 21:59:54.71
+84e8bbe7
+User
+2026-01-07 20:59:54,719 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: E4LxpUbS PASSED all checks in 5.52s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)
+2026-01-07 22:03:02.86
+84e8bbe7
+User
+2026-01-07 21:03:02,863 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for zama_fhe PRIME Validator: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': 'EUNiUGi6JbscgqKvYxAZzXu96xXa5zzs7GGofELZucTG', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-07 22:03:02.94
+84e8bbe7
+User
+2026-01-07 21:03:02,947 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying C2iMxqKE... (📅 MATURE - 14.2h old)
+2026-01-07 22:06:18.13
+84e8bbe7
+User
+2026-01-07 21:06:18,137 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: C2iMxqKE REJECTED - not_pumpfun_origin (0.00s)
+2026-01-07 22:06:18.13
+84e8bbe7
+User
+2026-01-07 21:06:18,136 - pumpfun_security_gate - INFO - 🛡️ SECURITY GATE: Verifying C2iMxqKE... (📅 MATURE - 14.3h old)
+2026-01-07 22:06:18.62
+84e8bbe7
+User
+2026-01-07 21:06:18,626 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for oracle NETWOrk sent_ai_coins: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': 'C2iMxqKEyzuNxH7jeZbDz36yTRrGVnJZyRkjpRVEH2gn', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-07 22:06:27.59
+84e8bbe7
+User
+2026-01-07 21:06:27,597 - rugcheck_adapter - INFO - [WBE | SECURITY | RUGCHECK | ✅ PASS]
+2026-01-07 22:06:27.59
+84e8bbe7
+User
+2026-01-07 21:06:27,598 - pumpfun_security_gate - INFO - ✅ SECURITY GATE: 9U3bCt2k PASSED all checks in 6.16s (📊 UNKNOWN APIs allowed - Pump.fun locked liquidity)

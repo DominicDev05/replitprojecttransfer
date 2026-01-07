@@ -1,0 +1,116 @@
+2026-01-07 20:32:36.36
+84e8bbe7
+User
+2026-01-07 19:32:36,364 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for AUTISTIC FLOW STATE: MC=$79,496, Liquidity=$28,073 (Ratio: 2.8x)
+2026-01-07 20:32:36.36
+84e8bbe7
+User
+2026-01-07 19:32:36,365 - token_monitoring_manager - INFO - 💰 FLOW: -21.1% ROI ($0.00007949) | MC: $79,496
+2026-01-07 20:32:52.72
+84e8bbe7
+User
+2026-01-07 19:32:52,720 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for AUTISTIC FLOW STATE: MC=$78,703, Liquidity=$27,940 (Ratio: 2.8x)
+2026-01-07 20:32:52.72
+84e8bbe7
+User
+2026-01-07 19:32:52,720 - token_monitoring_manager - INFO - 💰 FLOW: -21.9% ROI ($0.00007870) | MC: $78,703
+2026-01-07 20:32:53.22
+84e8bbe7
+User
+2026-01-07 19:32:53,220 - token_monitoring_manager - INFO - 📊 Drawdown signal: FLOW - 40.6% from peak
+2026-01-07 20:33:25.73
+84e8bbe7
+User
+2026-01-07 19:33:25,730 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for AUTISTIC FLOW STATE: MC=$78,703, Liquidity=$27,940 (Ratio: 2.8x)
+2026-01-07 20:33:25.73
+84e8bbe7
+User
+2026-01-07 19:33:25,731 - token_monitoring_manager - INFO - 💰 FLOW: -21.9% ROI ($0.00007870) | MC: $78,703
+2026-01-07 20:33:26.22
+84e8bbe7
+User
+2026-01-07 19:33:26,221 - token_monitoring_manager - INFO - 📊 Drawdown signal: FLOW - 40.6% from peak
+2026-01-07 20:33:43.18
+84e8bbe7
+User
+2026-01-07 19:33:43,184 - token_monitoring_manager - INFO - 📊 Drawdown signal: FLOW - 40.6% from peak
+2026-01-07 20:33:58.77
+84e8bbe7
+User
+2026-01-07 19:33:58,771 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for AUTISTIC FLOW STATE: MC=$78,703, Liquidity=$27,940 (Ratio: 2.8x)
+2026-01-07 20:33:58.77
+84e8bbe7
+User
+2026-01-07 19:33:58,771 - token_monitoring_manager - INFO - 💰 FLOW: -21.9% ROI ($0.00007870) | MC: $78,703
+2026-01-07 20:33:59.25
+84e8bbe7
+User
+2026-01-07 19:33:59,255 - token_monitoring_manager - INFO - 📊 Drawdown signal: FLOW - 40.6% from peak
+2026-01-07 20:34:14.76
+84e8bbe7
+User
+2026-01-07 19:34:14,762 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for AUTISTIC FLOW STATE: MC=$78,703, Liquidity=$27,940 (Ratio: 2.8x)
+2026-01-07 20:34:14.76
+84e8bbe7
+User
+2026-01-07 19:34:14,763 - token_monitoring_manager - INFO - 💰 FLOW: -21.9% ROI ($0.00007870) | MC: $78,703
+2026-01-07 20:34:30.84
+84e8bbe7
+User
+2026-01-07 19:34:30,840 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for AUTISTIC FLOW STATE: MC=$73,485, Liquidity=$27,019 (Ratio: 2.7x)
+2026-01-07 20:34:30.84
+84e8bbe7
+User
+2026-01-07 19:34:30,841 - token_monitoring_manager - INFO - 💰 FLOW: -27.1% ROI ($0.00007348) | MC: $73,485
+2026-01-07 20:34:31.32
+84e8bbe7
+User
+2026-01-07 19:34:31,321 - token_monitoring_manager - INFO - 📊 Drawdown signal: FLOW - 44.6% from peak
+2026-01-07 20:34:50.03
+84e8bbe7
+User
+2026-01-07 19:34:50,036 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for AUTISTIC FLOW STATE: MC=$73,485, Liquidity=$27,019 (Ratio: 2.7x)
+2026-01-07 20:34:50.03
+84e8bbe7
+User
+2026-01-07 19:34:50,037 - token_monitoring_manager - INFO - 💰 FLOW: -27.1% ROI ($0.00007348) | MC: $73,485
+2026-01-07 20:34:50.81
+84e8bbe7
+User
+2026-01-07 19:34:50,809 - token_monitoring_manager - INFO - 📊 Drawdown signal: FLOW - 44.6% from peak
+2026-01-07 20:35:06.41
+84e8bbe7
+User
+2026-01-07 19:35:06,413 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for AUTISTIC FLOW STATE: MC=$63,131, Liquidity=$25,042 (Ratio: 2.5x)
+2026-01-07 20:35:06.41
+84e8bbe7
+User
+2026-01-07 19:35:06,414 - token_monitoring_manager - INFO - 💰 FLOW: -37.3% ROI ($0.00006313) | MC: $63,131
+2026-01-07 20:35:06.89
+84e8bbe7
+User
+2026-01-07 19:35:06,894 - token_monitoring_manager - INFO - 📊 Drawdown signal: FLOW - 52.4% from peak
+2026-01-07 20:35:22.40
+84e8bbe7
+User
+2026-01-07 19:35:22,403 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for AUTISTIC FLOW STATE: MC=$63,131, Liquidity=$25,042 (Ratio: 2.5x)
+2026-01-07 20:35:22.40
+84e8bbe7
+User
+2026-01-07 19:35:22,403 - token_monitoring_manager - INFO - 💰 FLOW: -37.3% ROI ($0.00006313) | MC: $63,131
+2026-01-07 20:35:23.83
+84e8bbe7
+User
+2026-01-07 19:35:23,838 - token_monitoring_manager - INFO - 📊 Drawdown signal: FLOW - 52.4% from peak
+2026-01-07 20:35:39.44
+84e8bbe7
+User
+2026-01-07 19:35:39,446 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for AUTISTIC FLOW STATE: MC=$49,853, Liquidity=$22,254 (Ratio: 2.2x)
+2026-01-07 20:35:39.44
+84e8bbe7
+User
+2026-01-07 19:35:39,446 - token_monitoring_manager - INFO - 💰 FLOW: -50.5% ROI ($0.00004985) | MC: $49,853
+2026-01-07 20:35:39.92
+84e8bbe7
+User
+2026-01-07 19:35:39,921 - token_monitoring_manager - INFO - 📊 Drawdown signal: FLOW - 62.4% from peak

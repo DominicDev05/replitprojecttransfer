@@ -1,0 +1,92 @@
+2026-01-07 01:45:01.91
+3b30fe3b
+User
+2026-01-07 00:45:01,911 - continuation_gate - INFO - 🔄 ContinuationGate initialized - Late-stage pump filtering active
+2026-01-07 01:45:01.91
+3b30fe3b
+User
+2026-01-07 00:45:01,913 - continuation_gate - INFO - ✅ CONTINUATION GATE: ALLOW (early entry) - No pump detected, expansion=41.8%
+2026-01-07 03:48:40.64
+3b30fe3b
+User
+2026-01-07 02:48:40,648 - continuation_gate - WARNING - 🚫 CONTINUATION GATE: BLOCK - LATE_STAGE_PUMP: +420.1% pump detected (0.3x volatility) with no reset structure (0/2 signals)
+2026-01-07 04:16:09.46
+3b30fe3b
+User
+2026-01-07 03:16:09,462 - continuation_gate - INFO - 🔴 Distribution phase detected: 3/5 lower highs (60%), 3/5 lower lows (60%)
+2026-01-07 04:16:09.46
+3b30fe3b
+User
+2026-01-07 03:16:09,463 - continuation_gate - WARNING - 🚫 CONTINUATION GATE: BLOCK (distribution phase) - DISTRIBUTION_PHASE: +100.1% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-07 04:37:20.02
+3b30fe3b
+User
+2026-01-07 03:37:20,020 - continuation_gate - INFO - 🔴 Distribution phase detected: 3/3 lower highs (100%), 3/3 lower lows (100%)
+2026-01-07 04:37:20.02
+3b30fe3b
+User
+2026-01-07 03:37:20,020 - continuation_gate - WARNING - 🚫 CONTINUATION GATE: BLOCK (distribution phase) - DISTRIBUTION_PHASE: +182.4% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-07 04:44:40.12
+3b30fe3b
+User
+2026-01-07 03:44:40,124 - continuation_gate - INFO - 🔴 Distribution phase detected: 3/5 lower highs (60%), 3/5 lower lows (60%)
+2026-01-07 05:58:15.88
+3b30fe3b
+User
+2026-01-07 04:58:15,884 - continuation_gate - INFO - ✅ CONTINUATION GATE: ALLOW (early entry) - No pump detected, expansion=46.3%
+2026-01-07 06:12:29.90
+3b30fe3b
+User
+2026-01-07 05:12:29,909 - continuation_gate - WARNING - 🚫 CONTINUATION GATE: BLOCK - LATE_STAGE_PUMP: +120.2% pump detected (0.8x volatility) with no reset structure (0/2 signals)
+2026-01-07 07:11:15.02
+3b30fe3b
+User
+2026-01-07 06:11:15,028 - continuation_gate - WARNING - 🚫 CONTINUATION GATE: BLOCK - LATE_STAGE_PUMP: +164.3% pump detected (2.5x volatility) with no reset structure (0/2 signals)
+2026-01-07 07:49:45.47
+3b30fe3b
+User
+2026-01-07 06:49:45,470 - continuation_gate - INFO - ✅ CONTINUATION GATE: ALLOW (early entry) - No pump detected, expansion=41.1%
+2026-01-07 09:01:06.05
+3b30fe3b
+User
+2026-01-07 08:01:06,054 - continuation_gate - WARNING - 🚫 CONTINUATION GATE: BLOCK - LATE_STAGE_PUMP: +91.9% pump detected (1.0x volatility) with no reset structure (0/2 signals)
+2026-01-07 09:08:00.26
+3b30fe3b
+User
+2026-01-07 08:08:00,263 - continuation_gate - INFO - ✅ CONTINUATION GATE: ALLOW (early entry) - No pump detected, expansion=60.1%
+2026-01-07 12:27:20.69
+3b30fe3b
+User
+2026-01-07 11:27:20,691 - continuation_gate - INFO - 🔴 Distribution phase detected: 5/5 lower highs (100%), 3/5 lower lows (60%)
+2026-01-07 12:27:20.69
+3b30fe3b
+User
+2026-01-07 11:27:20,691 - continuation_gate - WARNING - 🚫 CONTINUATION GATE: BLOCK (distribution phase) - DISTRIBUTION_PHASE: +219.8% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-07 12:44:49.46
+3b30fe3b
+User
+2026-01-07 11:44:49,464 - continuation_gate - INFO - ✅ CONTINUATION GATE: ALLOW (early entry) - No pump detected, expansion=50.6%
+2026-01-07 17:52:18.52
+84e8bbe7
+User
+2026-01-07 16:52:18,523 - continuation_gate - INFO - ✅ CONTINUATION GATE: ALLOW (early entry) - No pump detected, expansion=57.0%
+2026-01-07 18:28:47.82
+84e8bbe7
+User
+2026-01-07 17:28:47,822 - continuation_gate - INFO - ✅ CONTINUATION GATE: ALLOW (early entry) - No pump detected, expansion=30.3%
+2026-01-07 20:58:23.35
+84e8bbe7
+User
+2026-01-07 19:58:23,358 - continuation_gate - INFO - ✅ CONTINUATION GATE: ALLOW (reset found) - Pump +86.1%, signals: base, vol_reset
+2026-01-07 21:09:09.79
+84e8bbe7
+User
+2026-01-07 20:09:09,797 - continuation_gate - INFO - ✅ CONTINUATION GATE: ALLOW (reset found) - Pump +110.9%, signals: base, vol_reset
+2026-01-07 21:19:53.98
+84e8bbe7
+User
+2026-01-07 20:19:53,983 - continuation_gate - WARNING - 🚫 CONTINUATION GATE: BLOCK - LATE_STAGE_PUMP: +132.5% pump detected (0.4x volatility) with no reset structure (0/2 signals)
+2026-01-07 21:56:38.87
+84e8bbe7
+User
+2026-01-07 20:56:38,879 - continuation_gate - INFO - 🔴 Distribution phase detected: 4/5 lower highs (80%), 3/5 lower lows (60%)

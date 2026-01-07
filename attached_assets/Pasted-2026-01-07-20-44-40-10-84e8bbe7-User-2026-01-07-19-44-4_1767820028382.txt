@@ -1,0 +1,92 @@
+2026-01-07 20:44:40.10
+84e8bbe7
+User
+2026-01-07 19:44:40,106 - pumpfun_security_gate - ERROR - 🚨 INSIDER CLUSTER BLOCKED: CTy5ZYub - 8 wallets from same source hold 38.1% (≥18%)
+2026-01-07 20:47:57.03
+84e8bbe7
+User
+2026-01-07 19:47:57,038 - pumpfun_security_gate - ERROR - 🚨 INSIDER CLUSTER BLOCKED: CTy5ZYub - 8 wallets from same source hold 36.4% (≥18%)
+2026-01-07 20:47:57.03
+84e8bbe7
+User
+2026-01-07 19:47:57,038 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: CTy5ZYub - insider_cluster_blocked
+2026-01-07 20:54:52.03
+84e8bbe7
+User
+2026-01-07 19:54:52,039 - pumpfun_security_gate - ERROR - 🚨 INSIDER CLUSTER BLOCKED: CTy5ZYub - 4 wallets from same source hold 18.5% (≥18%)
+2026-01-07 20:54:52.04
+84e8bbe7
+User
+2026-01-07 19:54:52,039 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: CTy5ZYub - insider_cluster_blocked
+2026-01-07 21:02:07.41
+84e8bbe7
+User
+2026-01-07 20:02:07,413 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: FszD6HYo - insider_cluster_blocked
+2026-01-07 21:02:07.41
+84e8bbe7
+User
+2026-01-07 20:02:07,413 - pumpfun_security_gate - ERROR - 🚨 INSIDER CLUSTER BLOCKED: FszD6HYo - 5 wallets from same source hold 24.2% (≥18%)
+2026-01-07 21:05:37.58
+84e8bbe7
+User
+2026-01-07 20:05:37,584 - pumpfun_security_gate - ERROR - 🚨 INSIDER CLUSTER BLOCKED: FszD6HYo - 6 wallets from same source hold 30.3% (≥18%)
+2026-01-07 21:05:37.58
+84e8bbe7
+User
+2026-01-07 20:05:37,584 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: FszD6HYo - insider_cluster_blocked
+2026-01-07 21:08:59.34
+84e8bbe7
+User
+2026-01-07 20:08:59,340 - pumpfun_security_gate - ERROR - 🚨 INSIDER CLUSTER BLOCKED: CTy5ZYub - 5 wallets from same source hold 23.5% (≥18%)
+2026-01-07 21:08:59.34
+84e8bbe7
+User
+2026-01-07 20:08:59,340 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: CTy5ZYub - insider_cluster_blocked
+2026-01-07 21:12:30.14
+84e8bbe7
+User
+2026-01-07 20:12:30,143 - pumpfun_security_gate - ERROR - 🚨 INSIDER CLUSTER BLOCKED: CTy5ZYub - 5 wallets from same source hold 25.3% (≥18%)
+2026-01-07 21:12:30.14
+84e8bbe7
+User
+2026-01-07 20:12:30,144 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: CTy5ZYub - insider_cluster_blocked
+2026-01-07 21:16:08.53
+84e8bbe7
+User
+2026-01-07 20:16:08,536 - pumpfun_security_gate - ERROR - 🚨 INSIDER CLUSTER BLOCKED: CTy5ZYub - 5 wallets from same source hold 23.3% (≥18%)
+2026-01-07 21:16:08.53
+84e8bbe7
+User
+2026-01-07 20:16:08,537 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: CTy5ZYub - insider_cluster_blocked
+2026-01-07 21:20:00.52
+84e8bbe7
+User
+2026-01-07 20:20:00,524 - pumpfun_security_gate - ERROR - 🚨 INSIDER CLUSTER BLOCKED: FszD6HYo - 5 wallets from same source hold 26.2% (≥18%)
+2026-01-07 21:20:00.52
+84e8bbe7
+User
+2026-01-07 20:20:00,525 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: FszD6HYo - insider_cluster_blocked
+2026-01-07 21:23:32.19
+84e8bbe7
+User
+2026-01-07 20:23:32,189 - pumpfun_security_gate - ERROR - 🚨 INSIDER CLUSTER BLOCKED: FszD6HYo - 5 wallets from same source hold 26.2% (≥18%)
+2026-01-07 21:23:32.19
+84e8bbe7
+User
+2026-01-07 20:23:32,190 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: FszD6HYo - insider_cluster_blocked
+2026-01-07 21:27:02.09
+84e8bbe7
+User
+2026-01-07 20:27:02,098 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: FszD6HYo - insider_cluster_blocked
+2026-01-07 21:27:02.09
+84e8bbe7
+User
+2026-01-07 20:27:02,098 - pumpfun_security_gate - ERROR - 🚨 INSIDER CLUSTER BLOCKED: FszD6HYo - 7 wallets from same source hold 31.0% (≥18%)
+2026-01-07 21:30:30.03
+84e8bbe7
+User
+2026-01-07 20:30:30,033 - pumpfun_security_gate - ERROR - 🚨 INSIDER CLUSTER BLOCKED: 3PcQ1Q1s - 3 wallets from same source hold 21.3% (≥18%)
+2026-01-07 21:30:30.03
+84e8bbe7
+User
+2026-01-07 20:30:30,033 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: 3PcQ1Q1s - insider_cluster_blocked

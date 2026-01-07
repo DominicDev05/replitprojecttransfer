@@ -1,0 +1,124 @@
+026-01-07 21:27:11.91
+84e8bbe7
+User
+2026-01-07 20:27:11,910 - chart_analyzer - INFO - Retrieved price history for E6WqQgaCUa35Doiik5VhNuN1M1L8fSFEf2UJB3BJpump: 4 data points
+2026-01-07 21:27:11.91
+84e8bbe7
+User
+2026-01-07 20:27:11,911 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for E6WqQgaC...
+2026-01-07 21:27:11.91
+84e8bbe7
+User
+2026-01-07 20:27:11,911 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for E6WqQgaC... (pool: 6qKfidz9pv5D...)
+2026-01-07 21:27:12.37
+84e8bbe7
+User
+2026-01-07 20:27:12,374 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 27 1m candles for E6WqQgaC...
+2026-01-07 21:27:12.37
+84e8bbe7
+User
+2026-01-07 20:27:12,374 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 27 REAL 1m candles for E6WqQgaC... (FREE)
+2026-01-07 21:27:12.37
+84e8bbe7
+User
+2026-01-07 20:27:12,378 - chart_analyzer - INFO - 🔍 Starting chart analysis for E6WqQgaCUa35Doiik5VhNuN1M1L8fSFEf2UJB3BJpump
+2026-01-07 21:27:12.85
+84e8bbe7
+User
+2026-01-07 20:27:12,850 - chart_analyzer - INFO - Retrieved price history for E6WqQgaCUa35Doiik5VhNuN1M1L8fSFEf2UJB3BJpump: 4 data points
+2026-01-07 21:27:12.85
+84e8bbe7
+User
+2026-01-07 20:27:12,851 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 27 REAL 1m candles for E6WqQgaC... (FREE)
+2026-01-07 21:27:12.85
+84e8bbe7
+User
+2026-01-07 20:27:12,851 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for E6WqQgaC... (27 candles)
+2026-01-07 21:27:12.85
+84e8bbe7
+User
+2026-01-07 20:27:12,851 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for E6WqQgaC...
+2026-01-07 21:27:12.85
+84e8bbe7
+User
+2026-01-07 20:27:12,854 - chart_analyzer - INFO - Using cached 1m candles for E6WqQgaC...: 27 candles
+2026-01-07 21:27:43.89
+84e8bbe7
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/E6WqQgaCUa35Doiik5VhNuN1M1L8fSFEf2UJB3BJpump?timestamp=1767817800000",
+2026-01-07 21:27:43.89
+84e8bbe7
+User
+2026-01-07 20:27:43,897 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for E6WqQgaC...
+2026-01-07 21:27:43.89
+84e8bbe7
+User
+2026-01-07 20:27:43,898 - chart_analyzer - INFO - 🔍 Starting chart analysis for E6WqQgaCUa35Doiik5VhNuN1M1L8fSFEf2UJB3BJpump
+2026-01-07 21:27:44.37
+84e8bbe7
+User
+2026-01-07 20:27:44,376 - chart_analyzer - INFO - Retrieved price history for E6WqQgaCUa35Doiik5VhNuN1M1L8fSFEf2UJB3BJpump: 4 data points
+2026-01-07 21:27:44.37
+84e8bbe7
+User
+2026-01-07 20:27:44,376 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for E6WqQgaC...
+2026-01-07 21:27:44.37
+84e8bbe7
+User
+2026-01-07 20:27:44,377 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for E6WqQgaC... (27 candles)
+2026-01-07 21:27:44.37
+84e8bbe7
+User
+2026-01-07 20:27:44,377 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 27 REAL 1m candles for E6WqQgaC... (FREE)
+2026-01-07 21:28:14.96
+84e8bbe7
+User
+2026-01-07 20:28:14,966 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for E6WqQgaC...
+2026-01-07 21:28:14.96
+84e8bbe7
+User
+2026-01-07 20:28:14,968 - chart_analyzer - INFO - 🔍 Starting chart analysis for E6WqQgaCUa35Doiik5VhNuN1M1L8fSFEf2UJB3BJpump
+2026-01-07 21:28:14.96
+84e8bbe7
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/E6WqQgaCUa35Doiik5VhNuN1M1L8fSFEf2UJB3BJpump?timestamp=1767817800000",
+2026-01-07 21:28:15.46
+84e8bbe7
+User
+2026-01-07 20:28:15,467 - chart_analyzer - INFO - Retrieved price history for E6WqQgaCUa35Doiik5VhNuN1M1L8fSFEf2UJB3BJpump: 4 data points
+2026-01-07 21:28:15.46
+84e8bbe7
+User
+2026-01-07 20:28:15,469 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for E6WqQgaC...
+2026-01-07 21:28:15.46
+84e8bbe7
+User
+2026-01-07 20:28:15,469 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 27 REAL 1m candles for E6WqQgaC... (FREE)
+2026-01-07 21:28:15.46
+84e8bbe7
+User
+2026-01-07 20:28:15,469 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for E6WqQgaC... (27 candles)
+2026-01-07 21:28:15.47
+84e8bbe7
+User
+2026-01-07 20:28:15,474 - chart_analyzer - INFO - 🔍 Starting chart analysis for E6WqQgaCUa35Doiik5VhNuN1M1L8fSFEf2UJB3BJpump
+2026-01-07 21:28:15.97
+84e8bbe7
+User
+2026-01-07 20:28:15,975 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for E6WqQgaC...
+2026-01-07 21:28:47.03
+84e8bbe7
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/E6WqQgaCUa35Doiik5VhNuN1M1L8fSFEf2UJB3BJpump?timestamp=1767817800000",
+2026-01-07 21:28:47.03
+84e8bbe7
+User
+2026-01-07 20:28:47,039 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for E6WqQgaC...
+2026-01-07 21:28:47.04
+84e8bbe7
+User
+2026-01-07 20:28:47,040 - chart_analyzer - INFO - 🔍 Starting chart analysis for E6WqQgaCUa35Doiik5VhNuN1M1L8fSFEf2UJB3BJpump
+2026-01-07 21:28:47.51
+84e8bbe7
+User
+2026-01-07 20:28:47,513 - chart_analyzer - INFO - Retrieved price history for E6WqQgaCUa35Doiik5VhNuN1M1L8fSFEf2UJB3BJpump: 4 data points

@@ -1,0 +1,92 @@
+2026-01-07 21:37:47.80
+84e8bbe7
+User
+2026-01-07 20:37:47,805 - unified_sender - INFO - 💾 [LEARNING] Saved position context for monitoring/learning
+2026-01-07 21:37:47.87
+84e8bbe7
+User
+📚 LEARNING SIGNAL - DATA COLLECTION 📚
+2026-01-07 21:37:48.32
+84e8bbe7
+User
+{"timestamp": "2026-01-07T20:37:48.328198", "event": "TELEGRAM_SEND", "token_address": "8PULU8418EyYkWuUrZBak3JpqtFBSvQfKhGNm9MUpump", "signal_type": "LEARNING_SIGNAL", "success": true, "message_preview": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n[✅ CODE v2.0 ACTIVE]\n\n🪙 hippo fart battle ($HFB)\n📐 8PULU8418EyYkWuUrZBak3JpqtFBSvQfKhGNm9MUpump\n\n💎 Market Cap: $120K\n🕙 Created: 1 hour ago\n📈 5min Vol: $14K\n💧 Liqu", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5287, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767818268, "text": "📚 LEARNING SIGNAL - DATA COLLECTION 📚\n✅ CODE v2.0 ACTIVE\n\n🪙 hippo fart battle ($HFB)\n📐 8PULU8418EyYkWuUrZBak3JpqtFBSvQfKhGNm9MUpump\n\n💎 Market Cap: $120K\n🕙 Created: 1 hour ago\n📈 5min Vol: $14K\n💧 Liquidity: $34K\n\n🧠 AI Analysis: AI confidence 48.0% and conviction 69.1% meet thresholds, but winner-biased pattern gate not met: Moderate pattern (53 winners, 33% weighted WR). Collecting outcome data.\n\n📊 Signal Type: DATA LEARNING\n🎯 AI Confidence: 48%\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n\n📚 Why This Signal?\nThis token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.\n\n🔬 Purpose: Data Collection & Pattern Learning\n💡 Action: Optional - Use for learning or trade at your own discretion\n⏰ Tracking: Will monitor performance to enhance AI accuracy\n\n💰 Available on Raydium", "entities": [{"offset": 82, "length": 4, "type": "cashtag"}]}}}
+2026-01-07 21:37:49.83
+84e8bbe7
+User
+2026-01-07 20:37:49,837 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for hippo fart battle (LEARNING)
+2026-01-07 21:37:50.70
+84e8bbe7
+User
+2026-01-07 20:37:50,701 - start_bot - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2026-01-07 21:41:04.18
+84e8bbe7
+User
+2026-01-07 20:41:04,181 - start_bot - WARNING - Was signaled: True (LEARNING)
+2026-01-07 21:45:06.27
+84e8bbe7
+User
+2026-01-07 20:45:06,272 - start_bot - WARNING - Was signaled: True (LEARNING)
+2026-01-07 21:56:13.00
+84e8bbe7
+User
+2026-01-07 20:56:12,999 - start_bot - INFO - 📊 Continuing to SuperAI for LEARNING collection (BUY blocked)
+2026-01-07 21:56:13.26
+84e8bbe7
+User
+2026-01-07 20:56:13,268 - similarity_scorer - INFO - 📊 [MODERATE WR] FUCK ICE: 58% win rate < 60% threshold → LEARNING
+2026-01-07 21:56:13.27
+84e8bbe7
+User
+2026-01-07 20:56:13,271 - similarity_scorer - INFO - Signal routing: LEARNING
+2026-01-07 21:56:13.27
+84e8bbe7
+User
+2026-01-07 20:56:13,273 - super_ai - INFO - 📊 [WINNER-BIASED] Moderate win rate (58% < 60% required for BUY) → LEARNING mode
+2026-01-07 21:56:13.27
+84e8bbe7
+User
+2026-01-07 20:56:13,272 - super_ai - INFO - Signal routing: LEARNING
+2026-01-07 21:56:13.27
+84e8bbe7
+User
+2026-01-07 20:56:13,273 - super_ai - INFO - Signal routing: LEARNING - Moderate win rate (58% < 60% required for BUY)
+2026-01-07 21:56:14.04
+84e8bbe7
+User
+2026-01-07 20:56:14,041 - super_ai - INFO - ⬇️ [WINNER-BIASED GATE] FUCK ICE: Moderate win rate (58% < 60% required for BUY) → Forced LEARNING (need 2+ winners)
+2026-01-07 21:56:18.18
+84e8bbe7
+User
+2026-01-07 20:56:18,187 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: FUCK ICE (LEARNING, Score: 9, AI: 30.0%, Category: PATTERN_LEARNING)
+2026-01-07 21:56:18.18
+84e8bbe7
+User
+2026-01-07 20:56:18,187 - unified_sender - INFO - 📊 Metrics: Tracked telegram delivery for FUCK ICE (LEARNING)
+2026-01-07 21:56:19.05
+84e8bbe7
+User
+2026-01-07 20:56:19,051 - start_bot - INFO - 📊 Hourly metrics updated: LEARNING signal counted
+2026-01-07 21:56:19.05
+84e8bbe7
+User
+2026-01-07 20:56:19,052 - start_bot - INFO - 📚 [MONITORING STARTUP] Using CONSERVATIVE TP targets for LEARNING: [1.3, 1.5, 2.0]
+2026-01-07 21:56:19.05
+84e8bbe7
+User
+2026-01-07 20:56:19,051 - start_bot - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for FUCK ICE (signal_type=LEARNING)
+2026-01-07 21:56:20.23
+84e8bbe7
+User
+2026-01-07 20:56:20,231 - chart_pattern_saver - INFO - Entry: $0.00017280 | MC: $168,732 | Signal: LEARNING
+2026-01-07 21:56:21.15
+84e8bbe7
+User
+2026-01-07 20:56:21,158 - utils.discovery_deduplicator - INFO - ✅ Updated discovered token CTy5ZYub... - signal_type=LEARNING, monitoring=TRUE, session_id=a62030b8-40a...
+2026-01-07 21:56:39.13
+84e8bbe7
+User
+2026-01-07 20:56:39,132 - start_bot - WARNING - → No signal will be sent (not even LEARNING)
+2026-01-07 22:06:29.24
+84e8bbe7
+User
+2026-01-07 21:06:29,248 - start_bot - WARNING - Was signaled: True (LEARNING)

@@ -1,0 +1,80 @@
+2026-01-07 21:55:47.91
+84e8bbe7
+User
+2026-01-07 20:55:47,915 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: AyS9PBgd - Not a Pump.fun origin token!
+2026-01-07 21:55:48.68
+84e8bbe7
+User
+2026-01-07 20:55:48,684 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for kalshi_ai_coin ASSet layer3: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': 'AyS9PBgddyBg8iP88cjgjev7a3VB5ypqDEeWVv5DzYg5', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-07 21:56:38.88
+84e8bbe7
+User
+2026-01-07 20:56:38,880 - logging_utils - WARNING - [remielOS | ENTRY | SUMMARY | ❌ BLOCK]
+2026-01-07 21:56:38.88
+84e8bbe7
+User
+2026-01-07 20:56:38,879 - entry_gates - WARNING - 🛑 HARD BLOCK (Continuation): remielOS - No signal will be sent
+2026-01-07 21:56:39.38
+84e8bbe7
+User
+2026-01-07 20:56:39,387 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: Just Ice buy sent 1634.2s ago (TTL: 86400s)
+2026-01-07 21:56:39.39
+84e8bbe7
+User
+2026-01-07 20:56:39,391 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: hippo fart battle buy sent 1130.8s ago (TTL: 86400s)
+2026-01-07 21:59:42.82
+84e8bbe7
+User
+2026-01-07 20:59:42,822 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for kalshi_ai_coin ASSet layer3: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': 'AyS9PBgddyBg8iP88cjgjev7a3VB5ypqDEeWVv5DzYg5', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-07 21:59:44.42
+84e8bbe7
+User
+2026-01-07 20:59:44,427 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: EUNiUGi6 - Not a Pump.fun origin token!
+2026-01-07 21:59:44.91
+84e8bbe7
+User
+2026-01-07 20:59:44,918 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for zama_fhe PRIME Validator: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': 'EUNiUGi6JbscgqKvYxAZzXu96xXa5zzs7GGofELZucTG', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-07 21:59:48.65
+84e8bbe7
+User
+2026-01-07 20:59:48,651 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: BGy5ARje - Not a Pump.fun origin token!
+2026-01-07 21:59:59.32
+84e8bbe7
+User
+2026-01-07 20:59:59,328 - entry_gates - WARNING - 🛑 HARD BLOCK (Structure): remielOS - No signal will be sent
+2026-01-07 21:59:59.33
+84e8bbe7
+User
+2026-01-07 20:59:59,331 - logging_utils - WARNING - [remielOS | ENTRY | SUMMARY | ❌ BLOCK]
+2026-01-07 21:59:59.33
+84e8bbe7
+User
+2026-01-07 20:59:59,331 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: remielOS | [HARD BLOCK] NO_STRUCTURE: No support/trendline/pattern dete...
+2026-01-07 21:59:59.33
+84e8bbe7
+User
+2026-01-07 20:59:59,331 - entry_gates - WARNING - 🛑 HARD BLOCK (Continuation): remielOS - No signal will be sent
+2026-01-07 22:03:02.86
+84e8bbe7
+User
+2026-01-07 21:03:02,863 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for zama_fhe PRIME Validator: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': 'EUNiUGi6JbscgqKvYxAZzXu96xXa5zzs7GGofELZucTG', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-07 22:06:18.13
+84e8bbe7
+User
+2026-01-07 21:06:18,136 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: C2iMxqKE - Not a Pump.fun origin token!
+2026-01-07 22:06:18.62
+84e8bbe7
+User
+2026-01-07 21:06:18,626 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for oracle NETWOrk sent_ai_coins: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': 'C2iMxqKEyzuNxH7jeZbDz36yTRrGVnJZyRkjpRVEH2gn', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['pumpswap', 'meteora']}, dex_id=pumpswap)
+2026-01-07 22:06:29.24
+84e8bbe7
+User
+2026-01-07 21:06:29,248 - start_bot - WARNING - 🚫 DUPLICATE TOKEN BLOCKED (after security): WBE Coin (9U3bCt2k...)
+2026-01-07 22:06:29.25
+84e8bbe7
+User
+2026-01-07 21:06:29,255 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: FUCK ICE buy sent 612.3s ago (TTL: 86400s)
+2026-01-07 22:06:29.25
+84e8bbe7
+User
+2026-01-07 21:06:29,257 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: hippo fart battle buy sent 1720.7s ago (TTL: 86400s)
