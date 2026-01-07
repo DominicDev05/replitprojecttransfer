@@ -1,0 +1,96 @@
+2026-01-07 14:11:44.55
+3b30fe3b
+User
+2026-01-07 13:11:44,550 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.86); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.60 indicates strong bullish conditions
+2026-01-07 14:15:29.99
+3b30fe3b
+User
+2026-01-07 13:15:29,994 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.86); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.60 indicates strong bullish conditions
+2026-01-07 14:25:55.83
+3b30fe3b
+User
+2026-01-07 13:25:55,838 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.93); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.62 indicates strong bullish conditions
+2026-01-07 15:08:40.03
+3b30fe3b
+User
+2026-01-07 14:08:40,037 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.80); Strong bullish momentum; Exit score 0.75 indicates strong bullish conditions
+2026-01-07 15:09:34.49
+3b30fe3b
+User
+2026-01-07 14:09:34,496 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.74); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.56 indicates strong bullish conditions
+2026-01-07 15:10:59.40
+3b30fe3b
+User
+2026-01-07 14:10:59,408 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.80); Strong bullish momentum; Exit score 0.76 indicates strong bullish conditions
+2026-01-07 15:13:20.29
+3b30fe3b
+User
+2026-01-07 14:13:20,293 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.80); Strong bullish momentum; Exit score 0.66 indicates strong bullish conditions
+2026-01-07 15:14:19.64
+3b30fe3b
+User
+2026-01-07 14:14:19,649 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.86); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.60 indicates strong bullish conditions
+2026-01-07 15:15:40.43
+3b30fe3b
+User
+2026-01-07 14:15:40,431 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.80); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.71 indicates strong bullish conditions
+2026-01-07 15:34:15.23
+3b30fe3b
+User
+2026-01-07 14:34:15,234 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.86); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.60 indicates strong bullish conditions
+2026-01-07 15:36:39.81
+3b30fe3b
+User
+2026-01-07 14:36:39,814 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.80); Strong bullish momentum; Exit score 0.52 indicates strong bullish conditions
+2026-01-07 15:45:04.41
+3b30fe3b
+User
+2026-01-07 14:45:04,419 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.74); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.56 indicates strong bullish conditions
+2026-01-07 15:46:14.75
+3b30fe3b
+User
+2026-01-07 14:46:14,752 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.74); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.56 indicates strong bullish conditions
+2026-01-07 15:47:25.09
+3b30fe3b
+User
+2026-01-07 14:47:25,096 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.74); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.56 indicates strong bullish conditions
+2026-01-07 15:49:48.97
+3b30fe3b
+User
+2026-01-07 14:49:48,970 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.86); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.60 indicates strong bullish conditions
+2026-01-07 15:56:59.77
+3b30fe3b
+User
+2026-01-07 14:56:59,771 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.86); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.60 indicates strong bullish conditions
+2026-01-07 16:02:55.34
+3b30fe3b
+User
+2026-01-07 15:02:55,345 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.86); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.85 indicates strong bullish conditions
+2026-01-07 16:04:05.90
+3b30fe3b
+User
+2026-01-07 15:04:05,906 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.74); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.56 indicates strong bullish conditions
+2026-01-07 16:07:10.79
+3b30fe3b
+User
+2026-01-07 15:07:10,798 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.79); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.42 indicates strong bullish conditions
+2026-01-07 16:15:57.03
+3b30fe3b
+User
+2026-01-07 15:15:57,033 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.86); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.60 indicates strong bullish conditions
+2026-01-07 16:16:39.45
+3b30fe3b
+User
+2026-01-07 15:16:39,457 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.93); Strong bullish momentum; Exit score 0.83 indicates strong bullish conditions
+2026-01-07 16:18:20.49
+3b30fe3b
+User
+2026-01-07 15:18:20,490 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.86); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.85 indicates strong bullish conditions
+2026-01-07 16:20:14.71
+3b30fe3b
+User
+2026-01-07 15:20:14,714 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.80); Strong bullish momentum; Exit score 0.70 indicates strong bullish conditions
+2026-01-07 16:25:24.85
+3b30fe3b
+User
+2026-01-07 15:25:24,852 - exit_score_composer - INFO - Reasoning: Strong uptrend detected (score: 0.86); Price at support level in uptrend - HOLD signal; Bullish price structure (score: 1.00); Strong bullish momentum; Exit score 0.85 indicates strong bullish conditions

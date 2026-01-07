@@ -1,0 +1,92 @@
+2026-01-07 15:48:35.89
+3b30fe3b
+User
+2026-01-07 14:48:35,899 - exit_score_composer - INFO - 🛡️ CHART-AWARE HOLD BOOST: Price at support in uptrend - adding +0.2 to exit score
+2026-01-07 15:56:59.77
+3b30fe3b
+User
+2026-01-07 14:56:59,770 - exit_score_composer - INFO - 🛡️ CHART-AWARE HOLD BOOST: Price at support in uptrend - adding +0.2 to exit score
+2026-01-07 15:56:59.77
+3b30fe3b
+User
+2026-01-07 14:56:59,771 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=14.1% < 38.3% learned threshold)
+2026-01-07 16:02:55.34
+3b30fe3b
+User
+2026-01-07 15:02:55,344 - exit_score_composer - INFO - 🛡️ CHART-AWARE HOLD BOOST: Price at support in uptrend - adding +0.2 to exit score
+2026-01-07 16:02:55.34
+3b30fe3b
+User
+2026-01-07 15:02:55,345 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=16.4% < 38.3% learned threshold)
+2026-01-07 16:04:05.90
+3b30fe3b
+User
+2026-01-07 15:04:05,905 - exit_score_composer - INFO - 🛡️ CHART-AWARE HOLD BOOST: Price at support in uptrend - adding +0.2 to exit score
+2026-01-07 16:07:10.79
+3b30fe3b
+User
+2026-01-07 15:07:10,797 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 9 min old - adding +0.044 HOLD boost (learned from 368 exits)
+2026-01-07 16:07:10.79
+3b30fe3b
+User
+2026-01-07 15:07:10,798 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=4.6% < 38.3% learned threshold)
+2026-01-07 16:10:44.73
+3b30fe3b
+User
+2026-01-07 15:10:44,734 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 13 min old - adding +0.260 HOLD boost (learned from 368 exits)
+2026-01-07 16:10:44.73
+3b30fe3b
+User
+2026-01-07 15:10:44,736 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=18.5% < 38.3% learned threshold)
+2026-01-07 16:11:55.63
+3b30fe3b
+User
+2026-01-07 15:11:55,635 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=23.4% < 38.3% learned threshold)
+2026-01-07 16:11:55.63
+3b30fe3b
+User
+2026-01-07 15:11:55,634 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 14 min old - adding +0.242 HOLD boost (learned from 368 exits)
+2026-01-07 16:15:57.03
+3b30fe3b
+User
+2026-01-07 15:15:57,032 - exit_score_composer - INFO - 🛡️ CHART-AWARE HOLD BOOST: Price at support in uptrend - adding +0.2 to exit score
+2026-01-07 16:15:57.03
+3b30fe3b
+User
+2026-01-07 15:15:57,033 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=14.8% < 38.3% learned threshold)
+2026-01-07 16:16:39.45
+3b30fe3b
+User
+2026-01-07 15:16:39,456 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 19 min old - adding +0.171 HOLD boost (learned from 368 exits)
+2026-01-07 16:16:39.45
+3b30fe3b
+User
+2026-01-07 15:16:39,457 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=30.9% < 38.3% learned threshold)
+2026-01-07 16:18:20.48
+3b30fe3b
+User
+2026-01-07 15:18:20,489 - exit_score_composer - INFO - 🛡️ CHART-AWARE HOLD BOOST: Price at support in uptrend - adding +0.2 to exit score
+2026-01-07 16:18:20.49
+3b30fe3b
+User
+2026-01-07 15:18:20,490 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=16.2% < 38.3% learned threshold)
+2026-01-07 16:20:14.71
+3b30fe3b
+User
+2026-01-07 15:20:14,713 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 22 min old - adding +0.117 HOLD boost (learned from 368 exits)
+2026-01-07 16:20:14.71
+3b30fe3b
+User
+2026-01-07 15:20:14,714 - ai_exit_decision_engine - INFO - 📊 HOLD BOOST REDUCED: +0.40 → +0.40 after decay (ROI=47.7%, TPs=0)
+2026-01-07 16:22:41.86
+3b30fe3b
+User
+2026-01-07 15:22:41,861 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 25 min old - adding +0.081 HOLD boost (learned from 368 exits)
+2026-01-07 16:25:04.61
+3b30fe3b
+User
+2026-01-07 15:25:04,618 - exit_score_composer - INFO - 🆕 LEARNED HOLD BOOST: Position 27 min old - adding +0.045 HOLD boost (learned from 368 exits)
+2026-01-07 16:25:04.62
+3b30fe3b
+User
+2026-01-07 15:25:04,620 - ai_exit_decision_engine - INFO - 📊 CHART-AWARE HOLD BOOST: +0.80 → +0.80 after decay (ROI=15.3% < 38.3% learned threshold)

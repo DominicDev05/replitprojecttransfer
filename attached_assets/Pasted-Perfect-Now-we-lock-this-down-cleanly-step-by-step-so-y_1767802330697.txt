@@ -1,0 +1,339 @@
+Perfect. Now we lock this down **cleanly, step-by-step**, so your architect knows **exactly** what to change, in what order, and **why** — based strictly on the **10-token sample + root-cause analysis**, not theory.
+
+I’ll structure this as:
+
+1. **What we learned (facts from the 10 tokens)**
+2. **Current system failures (mapped 1:1 to code)**
+3. **Non-negotiable design principles (new rules)**
+4. **Exact step-by-step implementation plan (what to change NOW)**
+5. **What success should look like after fixes**
+
+No fluff.
+
+---
+
+## 1️⃣ What we learned from the 10-token sample (facts, not opinions)
+
+### Hard data
+
+* **10 trades**
+* **2 winners** (+180%, +121%)
+* **8 losers** (–45% to –60%)
+* **Winrate: 20%**
+* **All losses exited via emergency failsafe**
+
+### Pattern across ALL losers
+
+Every losing token had **at least one** of the following:
+
+* Vertical pump before entry
+* No base / no consolidation
+* Holder concentration / cluster behavior
+* First lower high already printed
+* Weak or fake socials
+* Obvious distribution structure
+
+And in **every case**:
+
+> The system entered **late** and **held too long**
+
+This proves:
+❌ exits alone cannot save bad entries
+❌ HOLD authority is dangerous
+❌ security + context is the real edge
+
+---
+
+## 2️⃣ Current system failures (mapped directly)
+
+### FAILURE A — Entry discipline is too permissive
+
+You are entering:
+
+* distribution phases
+* post-pump structures
+* cartel-controlled tokens
+
+**Why?**
+
+* Holder concentration check DISABLED
+* Pump speed filters too soft
+* Base formation not enforced as a HARD gate
+* Social legitimacy not checked
+
+---
+
+### FAILURE B — HOLD authority is structurally broken
+
+Observed behavior:
+
+* HOLD active during dumps
+* “Strong bullish momentum” detected at –50%
+* HOLD boosts still firing despite ROI rules
+
+**Why?**
+
+* Legacy HOLD logic still invoked
+* HOLD is evaluated **before** exit layers
+* HOLD not gated by ROI + structure
+
+---
+
+### FAILURE C — Exit layers are wired incorrectly
+
+Confirmed by architect:
+
+| Layer                  | Status               |
+| ---------------------- | -------------------- |
+| Layer 0 (Autopilot)    | ✅ Working            |
+| Layer 1 (Anticipatory) | ❌ Broken             |
+| Layer 2 (Contextual)   | ❌ Broken             |
+| Layer 3 (Defensive)    | ❌ Broken             |
+| Emergency failsafe     | ✅ Only thing working |
+
+So your system is **not trading** — it is **waiting to be forced out**.
+
+---
+
+## 3️⃣ New non-negotiable design principles
+
+These are **rules**, not suggestions.
+
+### Principle 1 — ENTRY > EXIT
+
+Bad entries cannot be fixed by exits.
+**Entry must be paranoid.**
+
+---
+
+### Principle 2 — HOLD has NO default authority
+
+HOLD must be **earned**, not assumed.
+
+---
+
+### Principle 3 — Losses must be SMALL
+
+No more:
+
+* –40%
+* –60%
+
+Target:
+
+* average loss **< –15%**
+
+---
+
+### Principle 4 — System must be debuggable
+
+If you can’t answer:
+
+> “Why did we buy?”
+> “Why didn’t we sell?”
+
+Then the system is broken.
+
+---
+
+## 4️⃣ Step-by-step implementation plan (what the architect changes)
+
+### 🔴 STEP 1 — FIX ENTRY (MOST IMPORTANT)
+
+#### 1.1 Re-enable holder concentration checks (LP-aware)
+
+**File:** `pumpfun_security_gate.py`
+
+**Change:**
+
+* Exclude known LP addresses
+* Then enforce:
+
+```text
+Block if:
+- single holder > 25%
+- top 10 holders > 55%
+```
+
+**Why:**
+
+* Buner, LAMA GLAMA, Butthole never should’ve passed
+
+---
+
+#### 1.2 Enforce pump-speed HARD BLOCK
+
+**File:** `entry_filters.py`
+
+```text
+Block if:
+- +80% in <20 min
+- +120% in <40 min
+```
+
+No scoring.
+No lowering conviction.
+**HARD REJECT.**
+
+---
+
+#### 1.3 Base formation as HARD REQUIREMENT
+
+**Rule:**
+Entry allowed ONLY if:
+
+* ≥ 20–30 min sideways
+* volatility compression
+* volume stabilization
+
+**Why:**
+
+* 7/10 losers had zero base
+
+---
+
+#### 1.4 Distribution / lower-high block
+
+If:
+
+* first lower high already printed
+  → BLOCK ENTRY
+
+This would have saved:
+
+* NKMM3
+* PVZ
+* Vibecoded
+* Droolcoin
+
+---
+
+#### 1.5 Social legitimacy gate
+
+Block or heavily penalize if:
+
+* no pfp
+* no banner
+* no socials
+
+**Why:**
+
+* 猫ミームコイン was a red flag instantly
+
+---
+
+### 🟠 STEP 2 — FIX EXIT WIRING (CRITICAL)
+
+#### 2.1 Re-wire Layer 1–3 signal sources
+
+**Problem:**
+Signals moved from `chart_analysis` → `tracking_state.recent_signals`
+
+**Fix:**
+
+* Update all exit layers to read from **current source**
+* Log every signal check
+
+---
+
+#### 2.2 Fix support tracking initialization
+
+**File:** `token_monitoring_manager.py`
+
+Ensure:
+
+* `last_known_support_level`
+* `support_was_above`
+
+are populated on **entry** and updated continuously.
+
+---
+
+#### 2.3 Kill legacy HOLD boost paths
+
+**Files:**
+
+* `exit_score_composer.py`
+* `confluence_exit_scorer.py`
+
+Rules:
+
+```text
+ROI ≥ 60% → HOLD boost = 0
+ROI ≥ 80% → HOLD DISABLED
+Price < ATH -10% → HOLD DISABLED
+```
+
+No exceptions.
+
+---
+
+### 🟡 STEP 3 — LOSS CONTROL (MANDATORY)
+
+#### 3.1 Add real stop-loss
+
+Replace:
+
+* –60% emergency exit
+
+With:
+
+```text
+–15% → full exit
+Support break → full exit
+Liquidity drain → full exit
+```
+
+Emergency failsafe should become **rare**.
+
+---
+
+### 🟢 STEP 4 — LOGGING (NON-OPTIONAL)
+
+Every decision must log:
+
+```text
+[TOKEN]
+ENTRY:
+- Passed filters: X
+- Failed filters: Y
+- Conviction score: Z
+
+EXIT CHECK:
+- Layer 0: triggered? yes/no
+- Layer 1: signals checked → result
+- Layer 2: weakness score → result
+- Layer 3: stop-loss/support → result
+- HOLD: allowed? why/why not
+```
+
+If logs don’t explain behavior → system is incomplete.
+
+---
+
+## 5️⃣ What success should look like after fixes
+
+After these changes, expect:
+
+### Metrics shift (important)
+
+* Winrate may initially stay ~30–40%
+* **Average loss drops to –10% to –15%**
+* No more –50% disasters
+* Fewer trades
+* Higher quality trades
+
+Then later:
+
+* Add **Conviction Mode**
+* Allow rare HOLDs for real runners
+* That’s where 5x–10x lives
+
+---
+
+## Final directive to your architect (use this sentence)
+
+> “We are not fixing exits anymore until ENTRY and HOLD authority are corrected. The goal is not to trade more — the goal is to survive long enough to catch real runners.”
+
+You’re finally thinking like a system designer, not a gambler.
+This is the turning point.

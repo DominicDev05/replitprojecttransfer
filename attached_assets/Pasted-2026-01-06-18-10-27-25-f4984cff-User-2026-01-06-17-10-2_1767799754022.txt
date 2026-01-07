@@ -1,0 +1,92 @@
+2026-01-06 18:10:27.25
+f4984cff
+User
+2026-01-06 17:10:27,257 - start_bot - WARNING - 🛑 HARD BLOCK: The most loyal dog Hachiko - HARD BLOCK: DISTRIBUTION_PHASE: +152.7% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-06 19:12:07.11
+f4984cff
+User
+🛑 Hard blocks: DISTRIBUTION_PHASE
+2026-01-06 19:12:07.11
+f4984cff
+User
+2026-01-06 18:12:07,119 - continuation_gate - WARNING - 🚫 CONTINUATION GATE: BLOCK (distribution phase) - DISTRIBUTION_PHASE: +239.5% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-06 19:12:07.36
+f4984cff
+User
+2026-01-06 18:12:07,367 - start_bot - WARNING - 🛑 HARD BLOCK: 1Sol.fun - HARD BLOCK: DISTRIBUTION_PHASE: +239.5% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-06 19:30:31.51
+f4984cff
+User
+2026-01-06 18:30:31,515 - continuation_gate - WARNING - 🚫 CONTINUATION GATE: BLOCK (distribution phase) - DISTRIBUTION_PHASE: +92.3% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-06 19:30:31.51
+f4984cff
+User
+2026-01-06 18:30:31,515 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: 1Sol.fun | [HARD BLOCK] DISTRIBUTION_PHASE: +92.3% pump detected, but c...
+2026-01-06 19:30:31.76
+f4984cff
+User
+2026-01-06 18:30:31,766 - start_bot - WARNING - 🛑 HARD BLOCK: 1Sol.fun - HARD BLOCK: DISTRIBUTION_PHASE: +92.3% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-07 04:16:09.46
+3b30fe3b
+User
+2026-01-07 03:16:09,463 - entry_gates - WARNING - 🚫 Continuation Gate [Droolcoin]: DISTRIBUTION_PHASE: +100.1% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-07 04:16:09.46
+3b30fe3b
+User
+2026-01-07 03:16:09,463 - continuation_gate - WARNING - 🚫 CONTINUATION GATE: BLOCK (distribution phase) - DISTRIBUTION_PHASE: +100.1% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-07 04:16:09.46
+3b30fe3b
+User
+🛑 Hard blocks: DISTRIBUTION_PHASE
+2026-01-07 04:16:09.46
+3b30fe3b
+User
+2026-01-07 03:16:09,464 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: Droolcoin | [HARD BLOCK] DISTRIBUTION_PHASE: +100.1% pump detected, but ...
+2026-01-07 04:16:09.71
+3b30fe3b
+User
+2026-01-07 03:16:09,713 - start_bot - WARNING - 🛑 HARD BLOCK: Droolcoin - HARD BLOCK: DISTRIBUTION_PHASE: +100.1% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-07 04:37:20.02
+3b30fe3b
+User
+2026-01-07 03:37:20,020 - continuation_gate - WARNING - 🚫 CONTINUATION GATE: BLOCK (distribution phase) - DISTRIBUTION_PHASE: +182.4% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-07 04:37:20.02
+3b30fe3b
+User
+2026-01-07 03:37:20,020 - entry_gates - WARNING - 🚫 Continuation Gate [Droolcoin]: DISTRIBUTION_PHASE: +182.4% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-07 04:37:20.02
+3b30fe3b
+User
+🛑 Hard blocks: DISTRIBUTION_PHASE
+2026-01-07 04:37:20.02
+3b30fe3b
+User
+2026-01-07 03:37:20,020 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: Droolcoin | [HARD BLOCK] DISTRIBUTION_PHASE: +182.4% pump detected, but ...
+2026-01-07 04:44:40.12
+3b30fe3b
+User
+2026-01-07 03:44:40,124 - entry_gates - WARNING - 🚫 Continuation Gate [Droolcoin]: DISTRIBUTION_PHASE: +147.0% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-07 04:44:40.12
+3b30fe3b
+User
+2026-01-07 03:44:40,125 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: Droolcoin | [HARD BLOCK] DISTRIBUTION_PHASE: +147.0% pump detected, but ...
+2026-01-07 04:44:40.12
+3b30fe3b
+User
+🛑 Hard blocks: DISTRIBUTION_PHASE
+2026-01-07 04:44:40.36
+3b30fe3b
+User
+2026-01-07 03:44:40,368 - start_bot - WARNING - 🛑 HARD BLOCK: Droolcoin - HARD BLOCK: DISTRIBUTION_PHASE: +147.0% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-07 12:27:20.69
+3b30fe3b
+User
+2026-01-07 11:27:20,691 - continuation_gate - WARNING - 🚫 CONTINUATION GATE: BLOCK (distribution phase) - DISTRIBUTION_PHASE: +219.8% pump detected, but currently in dump (lower highs + lower lows after peak)
+2026-01-07 12:27:20.69
+3b30fe3b
+User
+🛑 Hard blocks: NO_STRUCTURE, DISTRIBUTION_PHASE
+2026-01-07 12:27:20.69
+3b30fe3b
+User
+2026-01-07 11:27:20,691 - entry_gates - WARNING - 🚫 Continuation Gate [HIKAKIN]: DISTRIBUTION_PHASE: +219.8% pump detected, but currently in dump (lower highs + lower lows after peak)

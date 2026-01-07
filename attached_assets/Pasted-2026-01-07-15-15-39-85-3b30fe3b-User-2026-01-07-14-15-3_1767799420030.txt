@@ -1,0 +1,92 @@
+2026-01-07 15:15:39.85
+3b30fe3b
+User
+2026-01-07 14:15:39,852 - layered_exit_system - INFO - [WBE Coin | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 15:19:22.32
+3b30fe3b
+User
+2026-01-07 14:19:22,321 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 15:21:39.62
+3b30fe3b
+User
+{"timestamp": "2026-01-07T14:21:39.620309", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #1** 🎯\n\n💰 **WBE Coin** (WBE)\n📈 **ROI**: +86.5% (1.9x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (15%): 🎯 LAYERED EXIT: AUTOPILOT: ROI +87% hit 75% threshold → TP15\n🔄 **Still m", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5267, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767795699, "text": "🎯 TAKE PROFIT #1 🎯\n\n💰 WBE Coin (WBE)\n📈 ROI: +86.5% (1.9x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (15%): 🎯 LAYERED EXIT: AUTOPILOT: ROI +87% hit 75% threshold → TP15\n🔄 Still monitoring for additional opportunities (TP 1/3)\n\n🔗 Contract: 9U3bCt2k72Wj9sRf6YTt8gxoNUFeC8vXtVbZD54Epump\n📊 Current MC: $526K\n\n✅ Take partial profits now!", "entities": [{"offset": 248, "length": 44, "type": "code"}]}}}
+2026-01-07 15:21:39.87
+3b30fe3b
+User
+2026-01-07 14:21:39,875 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: AI Partial Exit (15%): 🎯 LAYERED EXIT: AUTOPILOT: ROI +87% hit 75% threshold → TP15...
+2026-01-07 15:21:41.84
+3b30fe3b
+User
+2026-01-07 14:21:41,846 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: WBE - 🎯 LAYERED EXIT: AUTOPILOT: ROI +87% hit 75% threshold → TP15 (TP #1/3)
+2026-01-07 15:22:49.63
+3b30fe3b
+User
+2026-01-07 14:22:49,631 - layered_exit_system - INFO - [WBE Coin | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 15:23:01.10
+3b30fe3b
+User
+2026-01-07 14:23:01,102 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 15:24:15.34
+3b30fe3b
+User
+2026-01-07 14:24:15,348 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 15:27:50.12
+3b30fe3b
+User
+2026-01-07 14:27:50,122 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: WBE - 🎯 LAYERED EXIT: AUTOPILOT: ROI +136% hit 120% threshold → TP25 (TP #2/3)
+2026-01-07 15:29:19.44
+3b30fe3b
+User
+2026-01-07 14:29:19,442 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 15:30:31.09
+3b30fe3b
+User
+2026-01-07 14:30:31,090 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 15:34:14.66
+3b30fe3b
+User
+2026-01-07 14:34:14,661 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 15:35:26.86
+3b30fe3b
+User
+2026-01-07 14:35:26,864 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 15:39:07.08
+3b30fe3b
+User
+2026-01-07 14:39:07,081 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 15:41:30.64
+3b30fe3b
+User
+2026-01-07 14:41:30,645 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 15:48:35.34
+3b30fe3b
+User
+2026-01-07 14:48:35,347 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 15:49:45.08
+3b30fe3b
+User
+2026-01-07 14:49:45,086 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 15:51:00.17
+3b30fe3b
+User
+2026-01-07 14:51:00,174 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 15:52:10.10
+3b30fe3b
+User
+2026-01-07 14:52:10,106 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 16:02:54.69
+3b30fe3b
+User
+2026-01-07 15:02:54,695 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 16:04:05.17
+3b30fe3b
+User
+2026-01-07 15:04:05,176 - layered_exit_system - INFO - [Buner | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 16:11:55.12
+3b30fe3b
+User
+2026-01-07 15:11:55,120 - layered_exit_system - INFO - [Barong | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]
+2026-01-07 16:17:51.06
+3b30fe3b
+User
+2026-01-07 15:17:51,067 - layered_exit_system - INFO - [Barong | MONITORING | LAYER0_AUTOPILOT | ➖ NO ACTION]

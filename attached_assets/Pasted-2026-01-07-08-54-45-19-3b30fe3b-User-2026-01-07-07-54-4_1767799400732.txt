@@ -1,0 +1,92 @@
+2026-01-07 08:54:45.19
+3b30fe3b
+User
+2026-01-07 07:54:45,195 - ai_exit_decision_engine - WARNING - ⚠️ [LAYERED EXIT] HOLD blocked for MUSH: ROI 115% >= 80% - HOLD disabled at high ROI
+2026-01-07 08:56:00.23
+3b30fe3b
+User
+2026-01-07 07:56:00,237 - ai_exit_decision_engine - WARNING - ⚠️ [LAYERED EXIT] HOLD blocked for MUSH: ROI 118% >= 80% - HOLD disabled at high ROI
+2026-01-07 09:10:59.63
+3b30fe3b
+User
+2026-01-07 08:10:59,637 - ai_exit_decision_engine - WARNING - ⚠️ [LAYERED EXIT] HOLD blocked for MUSH: ROI 111% >= 80% - HOLD disabled at high ROI
+2026-01-07 09:14:24.75
+3b30fe3b
+User
+2026-01-07 08:14:24,759 - ai_exit_decision_engine - WARNING - ⚠️ [LAYERED EXIT] HOLD blocked for MUSH: ROI 127% >= 80% - HOLD disabled at high ROI
+2026-01-07 09:17:34.88
+3b30fe3b
+User
+2026-01-07 08:17:34,887 - ai_exit_decision_engine - WARNING - ⚠️ [LAYERED EXIT] HOLD blocked for MUSH: ROI 168% >= 80% - HOLD disabled at high ROI
+2026-01-07 09:25:04.95
+3b30fe3b
+User
+2026-01-07 08:25:04,953 - ai_exit_decision_engine - WARNING - ⚠️ [LAYERED EXIT] HOLD blocked for MUSH: ROI 174% >= 80% - HOLD disabled at high ROI
+2026-01-07 09:26:21.36
+3b30fe3b
+User
+2026-01-07 08:26:21,367 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: MUSH - 🎯 LAYERED EXIT: AUTOPILOT: ROI +182% hit 180% threshold → TP35 (TP #3/3)
+2026-01-07 10:06:39.42
+3b30fe3b
+User
+2026-01-07 09:06:39,427 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: AI Partial Exit (15%): 🎯 LAYERED EXIT: AUTOPILOT: ROI +81% hit 75% threshold → TP15...
+2026-01-07 10:06:41.41
+3b30fe3b
+User
+2026-01-07 09:06:41,411 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: 3.1459 - 🎯 LAYERED EXIT: AUTOPILOT: ROI +81% hit 75% threshold → TP15 (TP #2/3)
+2026-01-07 10:19:29.78
+3b30fe3b
+User
+2026-01-07 09:19:29,784 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: 3.1459 - 🎯 LAYERED EXIT: AUTOPILOT: ROI +121% hit 120% threshold → TP25 (TP #3/3)
+2026-01-07 13:05:54.97
+3b30fe3b
+User
+2026-01-07 12:05:54,978 - ai_exit_decision_engine - INFO - 🎯 [LAYERED EXIT SYSTEM] Purple Alon → LAYER0_AUTOPILOT: TP15
+2026-01-07 13:05:55.60
+3b30fe3b
+User
+2026-01-07 12:05:55,603 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: partial 15% for PURPLON - 🎯 LAYERED EXIT: AUTOPILOT: ROI +92% hit 75% threshold → TP15
+2026-01-07 13:14:54.81
+3b30fe3b
+User
+2026-01-07 12:14:54,817 - ai_exit_decision_engine - WARNING - ⚠️ [LAYERED EXIT] HOLD blocked for Purple Alon: ROI 80% >= 80% - HOLD disabled at high ROI
+2026-01-07 13:33:30.13
+3b30fe3b
+User
+2026-01-07 12:33:30,137 - ai_exit_decision_engine - INFO - 🎯 [LAYERED EXIT SYSTEM] Purple Alon → LAYER0_AUTOPILOT: TP25
+2026-01-07 13:36:59.69
+3b30fe3b
+User
+2026-01-07 12:36:59,692 - ai_exit_decision_engine - WARNING - ⚠️ [LAYERED EXIT] HOLD blocked for Purple Alon: ROI 150% >= 80% - HOLD disabled at high ROI
+2026-01-07 13:39:19.87
+3b30fe3b
+User
+2026-01-07 12:39:19,879 - ai_exit_decision_engine - WARNING - ⚠️ [LAYERED EXIT] HOLD blocked for Purple Alon: ROI 157% >= 80% - HOLD disabled at high ROI
+2026-01-07 13:42:49.42
+3b30fe3b
+User
+2026-01-07 12:42:49,425 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: PURPLON - 🎯 LAYERED EXIT: AUTOPILOT: ROI +185% hit 180% threshold → TP35 (TP #3/3)
+2026-01-07 15:13:19.82
+3b30fe3b
+User
+2026-01-07 14:13:19,826 - ai_exit_decision_engine - WARNING - ⚠️ [LAYERED EXIT] HOLD blocked for WBE Coin: ROI 71% in 60-80% range with NO continuation proof
+2026-01-07 15:21:39.62
+3b30fe3b
+User
+{"timestamp": "2026-01-07T14:21:39.620309", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #1** 🎯\n\n💰 **WBE Coin** (WBE)\n📈 **ROI**: +86.5% (1.9x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (15%): 🎯 LAYERED EXIT: AUTOPILOT: ROI +87% hit 75% threshold → TP15\n🔄 **Still m", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5267, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767795699, "text": "🎯 TAKE PROFIT #1 🎯\n\n💰 WBE Coin (WBE)\n📈 ROI: +86.5% (1.9x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (15%): 🎯 LAYERED EXIT: AUTOPILOT: ROI +87% hit 75% threshold → TP15\n🔄 Still monitoring for additional opportunities (TP 1/3)\n\n🔗 Contract: 9U3bCt2k72Wj9sRf6YTt8gxoNUFeC8vXtVbZD54Epump\n📊 Current MC: $526K\n\n✅ Take partial profits now!", "entities": [{"offset": 248, "length": 44, "type": "code"}]}}}
+2026-01-07 15:21:39.87
+3b30fe3b
+User
+2026-01-07 14:21:39,875 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: AI Partial Exit (15%): 🎯 LAYERED EXIT: AUTOPILOT: ROI +87% hit 75% threshold → TP15...
+2026-01-07 15:21:41.84
+3b30fe3b
+User
+2026-01-07 14:21:41,846 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: WBE - 🎯 LAYERED EXIT: AUTOPILOT: ROI +87% hit 75% threshold → TP15 (TP #1/3)
+2026-01-07 15:22:49.63
+3b30fe3b
+User
+2026-01-07 14:22:49,631 - ai_exit_decision_engine - WARNING - ⚠️ [LAYERED EXIT] HOLD blocked for WBE Coin: ROI 79% in 60-80% range with NO continuation proof
+2026-01-07 15:27:50.12
+3b30fe3b
+User
+2026-01-07 14:27:50,122 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: WBE - 🎯 LAYERED EXIT: AUTOPILOT: ROI +136% hit 120% threshold → TP25 (TP #2/3)

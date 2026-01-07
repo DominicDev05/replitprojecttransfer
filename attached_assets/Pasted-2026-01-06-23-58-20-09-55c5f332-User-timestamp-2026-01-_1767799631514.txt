@@ -1,0 +1,88 @@
+2026-01-06 23:58:20.09
+55c5f332
+User
+{"timestamp": "2026-01-06T22:58:20.092851", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **oora** (oora)\n📊 **Final ROI**: -41.9% (0.6x)\n🔻 **Reason**: Emergency Failsafe: 75.1% drawdown at -41.9% ROI (Learned threshold)\n⏱️ **Monitored**: 1.2 hours\n\n🔗 **Contract**: `C", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5220, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767740300, "text": "🚨 SELL SIGNAL 🚨\n\n📉 oora (oora)\n📊 Final ROI: -41.9% (0.6x)\n🔻 Reason: Emergency Failsafe: 75.1% drawdown at -41.9% ROI (Learned threshold)\n⏱️ Monitored: 1.2 hours\n\n🔗 Contract: Cck21qHq33rezTeuQbPSvULXF2vLUTMErJwbPdUGpump\n📈 Final MC: $83K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 180, "length": 44, "type": "code"}]}}}
+2026-01-06 23:58:20.34
+55c5f332
+User
+2026-01-06 22:58:20,342 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: Emergency Failsafe: 75.1% drawdown at -41.9% ROI (Learned threshold)...
+2026-01-06 23:58:21.24
+55c5f332
+User
+2026-01-06 22:58:21,240 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: oora at -41.9% (Emergency Failsafe: 75.1% drawdown at -41.9% ROI (Learned threshold))
+2026-01-06 23:59:19.36
+55c5f332
+User
+2026-01-06 22:59:19,365 - unified_sender - INFO - ROI: -40.6%, Reason: Emergency Failsafe: 86.9% drawdown at -40.6% ROI (Learned threshold)
+2026-01-06 23:59:19.77
+55c5f332
+User
+{"timestamp": "2026-01-06T22:59:19.774686", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **やる夫** (Yaruo)\n📊 **Final ROI**: -40.6% (0.6x)\n🔻 **Reason**: Emergency Failsafe: 86.9% drawdown at -40.6% ROI (Learned threshold)\n⏱️ **Monitored**: 2.7 hours\n\n🔗 **Contract**: `9", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5221, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767740359, "text": "🚨 SELL SIGNAL 🚨\n\n📉 やる夫 (Yaruo)\n📊 Final ROI: -40.6% (0.6x)\n🔻 Reason: Emergency Failsafe: 86.9% drawdown at -40.6% ROI (Learned threshold)\n⏱️ Monitored: 2.7 hours\n\n🔗 Contract: 9pgx8fuYwG4wFFrcPAhJquSEenvDCCbbnqQ9RzVgpump\n📈 Final MC: $85K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 180, "length": 44, "type": "code"}]}}}
+2026-01-06 23:59:20.03
+55c5f332
+User
+2026-01-06 22:59:20,030 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: Emergency Failsafe: 86.9% drawdown at -40.6% ROI (Learned threshold)...
+2026-01-06 23:59:20.93
+55c5f332
+User
+2026-01-06 22:59:20,932 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: やる夫 at -40.6% (Emergency Failsafe: 86.9% drawdown at -40.6% ROI (Learned threshold))
+2026-01-07 01:28:44.68
+55c5f332
+User
+🚨 [TRACE] _send_sell_signal CALLED for JUN1 at -61.8%, reason: Emergency Failsafe: 65.9% drawdown at -61.8% ROI (Learned threshold), percent_to_exit=100.0%
+2026-01-07 01:28:44.68
+55c5f332
+User
+🚨 [TRACE] _send_sell_signal CALLED for oora at -41.9%, reason: Emergency Failsafe: 75.1% drawdown at -41.9% ROI (Learned threshold), percent_to_exit=100.0%
+2026-01-07 01:28:45.07
+55c5f332
+User
+{"timestamp": "2026-01-07T00:28:45.074559", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **くまモン** (Kumamon)\n📊 **Final ROI**: -46.0% (0.5x)\n🔻 **Reason**: Emergency Failsafe: 61.3% drawdown at -46.0% ROI (Learned threshold)\n⏱️ **Monitored**: 0.8 hours\n\n🔗 **Contract**:", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5226, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767745724, "text": "🚨 SELL SIGNAL 🚨\n\n📉 くまモン (Kumamon)\n📊 Final ROI: -46.0% (0.5x)\n🔻 Reason: Emergency Failsafe: 61.3% drawdown at -46.0% ROI (Learned threshold)\n⏱️ Monitored: 0.8 hours\n\n🔗 Contract: 6BQFGNTggPyHuUBowHMHStkwytVLFALm3niu5Qu9pump\n📈 Final MC: $56K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 183, "length": 44, "type": "code"}]}}}
+2026-01-07 01:28:45.34
+55c5f332
+User
+2026-01-07 00:28:45,341 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: Emergency Failsafe: 61.3% drawdown at -46.0% ROI (Learned threshold)...
+2026-01-07 01:28:46.26
+55c5f332
+User
+2026-01-07 00:28:46,264 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: くまモン at -46.0% (Emergency Failsafe: 61.3% drawdown at -46.0% ROI (Learned threshold))
+2026-01-07 03:50:04.43
+3b30fe3b
+User
+2026-01-07 02:50:04,436 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for 猫ミームコイン at -64.7%, reason: Emergency Failsafe: 65.3% drawdown at -64.7% ROI (Learned threshold), percent_to_exit=100.0%
+2026-01-07 03:50:04.92
+3b30fe3b
+User
+2026-01-07 02:50:04,920 - unified_sender - INFO - ROI: -64.7%, Reason: Emergency Failsafe: 65.3% drawdown at -64.7% ROI (Learned threshold)
+2026-01-07 06:38:39.61
+3b30fe3b
+User
+2026-01-07 05:38:39,614 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for SOL THE TROPHY PVZ at -60.8%, reason: Emergency Failsafe: 60.8% drawdown at -60.8% ROI (Learned threshold), percent_to_exit=100.0%
+2026-01-07 06:38:40.09
+3b30fe3b
+User
+2026-01-07 05:38:40,089 - unified_sender - INFO - ROI: -60.8%, Reason: Emergency Failsafe: 60.8% drawdown at -60.8% ROI (Learned threshold)
+2026-01-07 06:51:21.73
+3b30fe3b
+User
+2026-01-07 05:51:21,734 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for Butthole at -44.3%, reason: Emergency Failsafe: 66.8% drawdown at -44.3% ROI (Learned threshold), percent_to_exit=100.0%
+2026-01-07 12:26:05.07
+3b30fe3b
+User
+2026-01-07 11:26:05,072 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: Inmates at -62.6% (Emergency Failsafe: 62.6% drawdown at -62.6% ROI (Learned threshold))
+2026-01-07 13:56:14.57
+3b30fe3b
+User
+2026-01-07 12:56:14,573 - unified_sender - INFO - ROI: -51.7%, Reason: Emergency Failsafe: 62.4% drawdown at -51.7% ROI (Learned threshold)
+2026-01-07 13:56:14.57
+3b30fe3b
+User
+🔻 **Reason**: Emergency Failsafe: 62.4% drawdown at -51.7% ROI (Learned threshold)
+2026-01-07 13:56:15.01
+3b30fe3b
+User
+{"timestamp": "2026-01-07T12:56:15.012273", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **claudeball** (claudeball)\n📊 **Final ROI**: -51.7% (0.5x)\n🔻 **Reason**: Emergency Failsafe: 62.4% drawdown at -51.7% ROI (Learned threshold)\n⏱️ **Monitored**: 1.2 hours\n\n🔗 **Co", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5264, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1767790574, "text": "🚨 SELL SIGNAL 🚨\n\n📉 claudeball (claudeball)\n📊 Final ROI: -51.7% (0.5x)\n🔻 Reason: Emergency Failsafe: 62.4% drawdown at -51.7% ROI (Learned threshold)\n⏱️ Monitored: 1.2 hours\n\n🔗 Contract: CStjRFT1EqeHAbV3BRbvViAV76enWgCYEdffFPrdpump\n📈 Final MC: $103K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 192, "length": 44, "type": "code"}]}}}
+2026-01-07 16:11:39.93
+3b30fe3b
+User
+2026-01-07 15:11:39,939 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: WBE Coin at -40.7% (Emergency Failsafe: 74.8% drawdown at -40.7% ROI (Learned threshold))
