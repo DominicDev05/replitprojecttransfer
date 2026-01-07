@@ -25,6 +25,9 @@ The system employs a multi-stage pipeline for token discovery, filtering, liquid
 - **Wyckoff-Lite Structure Gate**: Detects pump-and-dump schemes using adapted Wyckoff accumulation principles. Features include consolidation ratio, pump speed detection, support touch counter, and base width analysis. Operates in FAIL-CLOSED mode, blocking entry when candle data is unavailable.
 - **Continuation Probability Gate**: A late-stage pump filter that blocks entries into tokens that have already pumped significantly without a proper reset structure. It checks for volatility-adjusted pump detection, higher low checks, base formation, volume reset, and reclaim detection. Operates in FAIL-CLOSED mode.
 - **Distribution Phase Entry Block**: Detects lower highs + lower lows after a pump peak, indicating a distribution phase, and blocks entry.
+- **Holder Concentration Gate (Jan 7, 2026 Tightened)**: Re-enabled with LP-aware thresholds: 25% single wallet (was 35%), 45% top 3 wallets, 55% top 5 wallets, 55% top 10 wallets. LP addresses are excluded from concentration calculations. Operates in FAIL-CLOSED mode.
+- **Pump Speed HARD BLOCK (Jan 7, 2026)**: Blocks tokens that pumped too fast: +80% in <20 minutes OR +120% in <40 minutes triggers immediate BLOCK. Prevents buying into late-stage pumps.
+- **Base Formation HARD Requirement (Jan 7, 2026)**: Tokens without a proper base formation (has_base=False from Wyckoff gate) are HARD BLOCKED regardless of other scores. Integrated with structure_gate.py.
 
 **AI Learning & Chart Analysis**: The ChartAnalyzer calculates support/resistance and Fibonacci levels. Structured chart analysis data (e.g., `lifecycle_stage`, `trend_direction`, `ai_confidence`) is stored for AI learning. The AI leverages 25 sub-factors across 5 categories. Diagonal trendline analysis detects descending resistance and ascending support.
 
@@ -44,13 +47,15 @@ The system employs a multi-stage pipeline for token discovery, filtering, liquid
 
 **Layer 2 - Contextual Exit**: Structure weakening detection at ROI ≥30%. Triggers: descending_resistance, resistance_rejection, failed_higher_high, repeated_support_tests. Needs 2+ signals for TP25-50.
 
-**Layer 3 - Defensive Exit**: Two-tier stop-loss: -20% if ROI<50%, -12% if ROI≥50% (had profits). Support break detection. This layer should almost NEVER be the first exit.
+**Layer 3 - Defensive Exit**: Three-tier stop-loss (Jan 7, 2026 TIGHTENED - user requirement max 15% loss): -15% if ROI<50% (base tier), -10% if ROI>=50% (had profits), -8% if ROI>=100% (had huge profits). Support break detection. This layer should almost NEVER be the first exit.
 
 **HOLD Authority Rules (Jan 7, 2026)**: HOLD must EARN the right to override exits. HOLD is BLOCKED when: ROI≥80% (no authority), ROI 60-80% without Continuation Proof (new high in 2 candles OR volume expanding OR breakout pattern), drawdown from peak >10%, momentum decelerating, lower high detected.
 
 **LEARNED HOLD BOOST Disabled (Jan 7, 2026)**: The legacy +0.488 learned hold boost that blocked all exits is now disabled at ROI≥60%. All HOLD boosts (learned, chart-aware, activity, stable grower) are disabled at ROI≥80%.
 
 **Strong Bullish Momentum Fix (Jan 7, 2026)**: The "Strong bullish momentum - holding" override that fired during dumps is now validated: requires drawdown<10% from peak, no lower highs detected, and ROI<80%. Invalid momentum is blocked with logging.
+
+**Support Telemetry Initialization (Jan 7, 2026)**: Critical fix for Layer 3 support break detection. When monitoring starts, ChartAnalyzer is called to initialize `last_known_support_level` and `support_was_above` in TrackingState. Previously these fields were always empty (None), causing support break detection to never trigger. Layers 1-3 now use tracking_state data instead of empty context defaults.
 
 **TP Spacing Rule**: Blocks new TP for 2 candles minimum (4 minutes) after any TP to prevent clustering.
 

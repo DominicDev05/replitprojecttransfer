@@ -1818,11 +1818,11 @@ class TokenMonitoringManager:
             # 🔥 Jan 7, 2026 FIX: Initialize support telemetry for Layer 3 defensive exits
             # Architect diagnosis: last_known_support_level and support_was_above were
             # never populated, causing Layer 3 support break detection to always fail
+            chart_analyzer = None
             try:
                 chart_analyzer = ChartAnalyzer()
                 await chart_analyzer.ensure_session()
                 chart_result = await chart_analyzer.analyze_token_chart(address)
-                await chart_analyzer.close()
                 
                 if chart_result and chart_result.get('support_level', 0) > 0:
                     state.last_known_support_level = chart_result.get('support_level', 0)
@@ -1834,6 +1834,12 @@ class TokenMonitoringManager:
                     logger.warning(f"⚠️ [SUPPORT TELEMETRY] {symbol}: No support level found at entry - Layer 3 break detection limited")
             except Exception as e:
                 logger.error(f"❌ [SUPPORT TELEMETRY] Failed to initialize for {symbol}: {e}")
+            finally:
+                if chart_analyzer:
+                    try:
+                        await chart_analyzer.close()
+                    except Exception:
+                        pass  # Ignore close errors
             
             # AI LEARNING: Get AI-adjusted take-profit levels
             try:
