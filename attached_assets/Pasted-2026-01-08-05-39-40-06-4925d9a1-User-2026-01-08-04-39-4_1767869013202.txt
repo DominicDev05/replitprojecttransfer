@@ -1,0 +1,92 @@
+2026-01-08 05:39:40.06
+4925d9a1
+User
+2026-01-08 04:39:40,065 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Ascend - Confidence 40.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 05:47:05.05
+4925d9a1
+User
+2026-01-08 04:47:05,054 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Mogged - Confidence 50.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 06:10:40.25
+4925d9a1
+User
+2026-01-08 05:10:40,255 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Justice for Renee Good - Confidence 70.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 06:22:05.17
+4925d9a1
+User
+2026-01-08 05:22:05,174 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: The Official 89 Coin (89) - Confidence 40.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 06:37:45.11
+4925d9a1
+User
+2026-01-08 05:37:45,118 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Justice for Renée Nicole Good - Confidence 41.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 07:33:14.98
+4925d9a1
+User
+2026-01-08 06:33:14,988 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: YURAI - Confidence 53.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 07:33:24.86
+4925d9a1
+User
+2026-01-08 06:33:24,867 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Justice for Renee Good - Confidence 70.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 07:57:40.17
+4925d9a1
+User
+2026-01-08 06:57:40,170 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: YURAI - Confidence 75.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 08:09:49.98
+4925d9a1
+User
+2026-01-08 07:09:49,984 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: The Official 89 Coin (89) - Confidence 43.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 08:54:55.49
+4925d9a1
+User
+2026-01-08 07:54:55,497 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: The Shark Whale - Confidence 40.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 09:21:24.98
+4925d9a1
+User
+2026-01-08 08:21:24,987 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: YURAI - Confidence 53.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 10:00:05.31
+4925d9a1
+User
+2026-01-08 09:00:05,314 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Weegee - Confidence 58.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 10:16:10.52
+4925d9a1
+User
+2026-01-08 09:16:10,521 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Weegee - Confidence 58.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 10:24:29.99
+4925d9a1
+User
+2026-01-08 09:24:29,991 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Zero Effort Coin - Confidence 48.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 10:33:44.95
+4925d9a1
+User
+2026-01-08 09:33:44,950 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: baby goat - Confidence 51.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 10:37:15.15
+4925d9a1
+User
+2026-01-08 09:37:15,155 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Zero Effort Coin - Confidence 48.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 10:37:35.46
+4925d9a1
+User
+2026-01-08 09:37:35,467 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: baby goat - Confidence 51.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 10:45:40.20
+4925d9a1
+User
+2026-01-08 09:45:40,209 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: YURAI - Confidence 45.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 10:45:50.06
+4925d9a1
+User
+2026-01-08 09:45:50,066 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Liquid Token - Confidence 60.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 10:49:40.07
+4925d9a1
+User
+2026-01-08 09:49:40,072 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: The Shark Whale - Confidence 90.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 10:57:15.28
+4925d9a1
+User
+2026-01-08 09:57:15,283 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Liquid Token - Confidence 48.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 11:08:55.35
+4925d9a1
+User
+2026-01-08 10:08:55,357 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Weegee - Confidence 48.0% meets 40% minimum for BUY_SIGNAL
+2026-01-08 11:09:05.22
+4925d9a1
+User
+2026-01-08 10:09:05,226 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: Liquid Token - Confidence 58.0% meets 40% minimum for BUY_SIGNAL

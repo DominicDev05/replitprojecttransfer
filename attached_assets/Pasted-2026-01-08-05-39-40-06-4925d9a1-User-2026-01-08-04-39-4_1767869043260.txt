@@ -1,0 +1,88 @@
+2026-01-08 05:39:40.06
+4925d9a1
+User
+2026-01-08 04:39:40,066 - start_bot - ERROR - ❌ Failed to send Telegram signal for Ascend
+2026-01-08 05:47:05.05
+4925d9a1
+User
+2026-01-08 04:47:05,055 - start_bot - ERROR - ❌ Failed to send Telegram signal for Mogged
+2026-01-08 06:22:05.17
+4925d9a1
+User
+2026-01-08 05:22:05,175 - start_bot - ERROR - ❌ Failed to send Telegram signal for The Official 89 Coin (89)
+2026-01-08 06:37:45.11
+4925d9a1
+User
+2026-01-08 05:37:45,119 - start_bot - ERROR - ❌ Failed to send Telegram signal for Justice for Renée Nicole Good
+2026-01-08 07:33:14.98
+4925d9a1
+User
+2026-01-08 06:33:14,989 - start_bot - ERROR - ❌ Failed to send Telegram signal for YURAI
+2026-01-08 07:33:24.86
+4925d9a1
+User
+2026-01-08 06:33:24,868 - start_bot - ERROR - ❌ Failed to send Telegram signal for Justice for Renee Good
+2026-01-08 07:57:40.17
+4925d9a1
+User
+2026-01-08 06:57:40,172 - start_bot - ERROR - ❌ Failed to send Telegram signal for YURAI
+2026-01-08 08:09:49.98
+4925d9a1
+User
+2026-01-08 07:09:49,984 - start_bot - ERROR - ❌ Failed to send Telegram signal for The Official 89 Coin (89)
+2026-01-08 09:21:24.98
+4925d9a1
+User
+2026-01-08 08:21:24,988 - start_bot - ERROR - ❌ Failed to send Telegram signal for YURAI
+2026-01-08 10:08:10.89
+4925d9a1
+User
+2026-01-08 09:08:10,891 - start_bot - ERROR - ❌ Failed to send Telegram signal for George Foid
+2026-01-08 10:16:10.52
+4925d9a1
+User
+2026-01-08 09:16:10,522 - start_bot - ERROR - ❌ Failed to send Telegram signal for Weegee
+2026-01-08 10:24:29.99
+4925d9a1
+User
+2026-01-08 09:24:29,992 - start_bot - ERROR - ❌ Failed to send Telegram signal for Zero Effort Coin
+2026-01-08 10:33:44.95
+4925d9a1
+User
+2026-01-08 09:33:44,951 - start_bot - ERROR - ❌ Failed to send Telegram signal for baby goat
+2026-01-08 10:37:15.15
+4925d9a1
+User
+2026-01-08 09:37:15,155 - start_bot - ERROR - ❌ Failed to send Telegram signal for Zero Effort Coin
+2026-01-08 10:45:40.21
+4925d9a1
+User
+2026-01-08 09:45:40,210 - start_bot - ERROR - ❌ Failed to send Telegram signal for YURAI
+2026-01-08 10:45:50.06
+4925d9a1
+User
+2026-01-08 09:45:50,067 - start_bot - ERROR - ❌ Failed to send Telegram signal for Liquid Token
+2026-01-08 10:49:40.07
+4925d9a1
+User
+2026-01-08 09:49:40,073 - start_bot - ERROR - ❌ Failed to send Telegram signal for The Shark Whale
+2026-01-08 10:57:15.28
+4925d9a1
+User
+2026-01-08 09:57:15,283 - start_bot - ERROR - ❌ Failed to send Telegram signal for Liquid Token
+2026-01-08 11:09:05.22
+4925d9a1
+User
+2026-01-08 10:09:05,227 - start_bot - ERROR - ❌ Failed to send Telegram signal for Liquid Token
+2026-01-08 11:12:55.21
+4925d9a1
+User
+2026-01-08 10:12:55,218 - start_bot - ERROR - ❌ Failed to send Telegram signal for Weegee
+2026-01-08 11:36:20.13
+4925d9a1
+User
+2026-01-08 10:36:20,136 - start_bot - ERROR - ❌ Failed to send Telegram signal for Flying Ketamine Horse
+2026-01-08 11:43:39.87
+4925d9a1
+User
+2026-01-08 10:43:39,872 - start_bot - ERROR - ❌ Failed to send Telegram signal for Zero Effort Coin

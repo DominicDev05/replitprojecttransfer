@@ -1,0 +1,92 @@
+026-01-08 10:41:49.89
+4925d9a1
+User
+2026-01-08 09:41:49,896 - decision_logger - ERROR - [Weegee | ENTRY | SUMMARY | ❌ BLOCK] LOW_VOLUME: $3,488 5min vol (3.0% of MC) - need $5,000 or 3.0%; DESCENDING_RESISTANCE: -26.1% to des
+2026-01-08 10:42:09.94
+4925d9a1
+User
+2026-01-08 09:42:09,945 - decision_logger - INFO - [Liquid Token | ENTRY | SUMMARY | ✅ PASS] All gates passed (8 gates)
+2026-01-08 10:42:09.94
+4925d9a1
+User
+2026-01-08 09:42:09,945 - logging_utils - INFO - [Liquid Token | ENTRY | SUMMARY | ✅ PASS]
+2026-01-08 10:46:00.54
+4925d9a1
+User
+2026-01-08 09:46:00,541 - decision_logger - ERROR - [Weegee | ENTRY | SUMMARY | ❌ BLOCK] LOW_VOLUME: $3,377 5min vol (2.9% of MC) - need $5,000 or 3.0%; BEARISH_DIAGONAL: Diagonal pressure
+2026-01-08 10:46:00.66
+4925d9a1
+User
+2026-01-08 09:46:00,663 - start_bot - WARNING - 🚫 ENTRY GATE (soft): Weegee - Entry gates failed: LOW_VOLUME: $3,377 5min vol (2.9% of MC) - need $5,000 or 3.0%, BEARISH_DIAGONAL: Diagonal pressure -0.40 (threshold: -0.30)
+2026-01-08 10:49:25.96
+4925d9a1
+User
+2026-01-08 09:49:25,963 - logging_utils - INFO - [Weegee | ENTRY | SUMMARY | 📚 LEARNING]
+2026-01-08 10:49:25.96
+4925d9a1
+User
+2026-01-08 09:49:25,962 - decision_logger - ERROR - [Weegee | ENTRY | SUMMARY | ❌ BLOCK] LOW_VOLUME: $3,034 5min vol (2.6% of MC) - need $5,000 or 3.0%; BEARISH_DIAGONAL: Diagonal pressure
+2026-01-08 10:57:35.11
+4925d9a1
+User
+2026-01-08 09:57:35,118 - logging_utils - INFO - [The Shark Whale | ENTRY | SUMMARY | ✅ PASS]
+2026-01-08 11:05:01.46
+4925d9a1
+User
+2026-01-08 10:05:01,462 - logging_utils - WARNING - [The Shark Whale | ENTRY | SUMMARY | ❌ BLOCK]
+2026-01-08 11:05:20.07
+4925d9a1
+User
+2026-01-08 10:05:20,078 - decision_logger - ERROR - [Liquid Token | ENTRY | SUMMARY | ❌ BLOCK] DESCENDING_RESISTANCE: 7.5% to descending resistance line
+2026-01-08 11:05:20.07
+4925d9a1
+User
+2026-01-08 10:05:20,078 - logging_utils - INFO - [Liquid Token | ENTRY | SUMMARY | 📚 LEARNING]
+2026-01-08 11:08:44.99
+4925d9a1
+User
+2026-01-08 10:08:44,999 - decision_logger - ERROR - [The Shark Whale | ENTRY | SUMMARY | ❌ BLOCK] RSI_OVERBOUGHT: RSI 84.0 > 80 (extremely overbought, high dump risk)
+2026-01-08 11:08:44.99
+4925d9a1
+User
+2026-01-08 10:08:44,999 - logging_utils - WARNING - [The Shark Whale | ENTRY | SUMMARY | ❌ BLOCK]
+2026-01-08 11:12:45.79
+4925d9a1
+User
+2026-01-08 10:12:45,794 - decision_logger - ERROR - [The Shark Whale | ENTRY | SUMMARY | ❌ BLOCK] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk); RSI_OVERBOUGHT: RSI 97.1 >
+2026-01-08 11:12:45.79
+4925d9a1
+User
+2026-01-08 10:12:45,794 - logging_utils - WARNING - [The Shark Whale | ENTRY | SUMMARY | ❌ BLOCK]
+2026-01-08 11:28:25.79
+4925d9a1
+User
+2026-01-08 10:28:25,798 - decision_logger - ERROR - [Weegee | ENTRY | SUMMARY | ❌ BLOCK] BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-08 11:28:35.58
+4925d9a1
+User
+2026-01-08 10:28:35,587 - logging_utils - WARNING - [Liquid Token | ENTRY | SUMMARY | ❌ BLOCK]
+2026-01-08 11:28:35.58
+4925d9a1
+User
+2026-01-08 10:28:35,587 - decision_logger - ERROR - [Liquid Token | ENTRY | SUMMARY | ❌ BLOCK] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2026-01-08 11:32:30.16
+4925d9a1
+User
+2026-01-08 10:32:30,162 - decision_logger - ERROR - [Weegee | ENTRY | SUMMARY | ❌ BLOCK] BEARISH_DIAGONAL: Diagonal pressure -0.90 (threshold: -0.30)
+2026-01-08 11:32:30.16
+4925d9a1
+User
+2026-01-08 10:32:30,162 - logging_utils - INFO - [Weegee | ENTRY | SUMMARY | 📚 LEARNING]
+2026-01-08 11:32:30.40
+4925d9a1
+User
+2026-01-08 10:32:30,402 - start_bot - WARNING - 🚫 ENTRY GATE (soft): Weegee - Entry gates failed: BEARISH_DIAGONAL: Diagonal pressure -0.90 (threshold: -0.30)
+2026-01-08 11:36:10.05
+4925d9a1
+User
+2026-01-08 10:36:10,052 - decision_logger - ERROR - [Uplifted Rubber Chicken | ENTRY | SUMMARY | ❌ BLOCK] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2026-01-08 11:36:10.05
+4925d9a1
+User
+2026-01-08 10:36:10,052 - logging_utils - WARNING - [Uplifted Rubber Chicken | ENTRY | SUMMARY | ❌ BLOCK]

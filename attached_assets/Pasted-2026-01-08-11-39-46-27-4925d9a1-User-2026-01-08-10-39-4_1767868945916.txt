@@ -1,0 +1,96 @@
+2026-01-08 11:39:46.27
+4925d9a1
+User
+2026-01-08 10:39:46,273 - social_verification - WARNING - TweetScout API error 401 for '$ZEC' on https://api.tweetscout.io/v2/search-tweets: {'message': 'ApiKey required'}
+2026-01-08 11:39:46.45
+4925d9a1
+User
+2026-01-08 10:39:46,455 - social_verification - WARNING - TweetScout API error 401 for '$ZEC' on https://api.tweetscout.io/v2/tweets/search: {'message': 'ApiKey required'}
+2026-01-08 11:39:46.63
+4925d9a1
+User
+2026-01-08 10:39:46,632 - social_verification - WARNING - TweetScout API error 401 for '$ZEC' on https://api.tweetscout.io/v2/twitter/search: {'message': 'ApiKey required'}
+2026-01-08 11:39:46.80
+4925d9a1
+User
+2026-01-08 10:39:46,801 - social_verification - WARNING - TweetScout API error 404 for '$ZEC' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2026-01-08 11:39:55.82
+4925d9a1
+User
+2026-01-08 10:39:55,823 - social_verification - WARNING - TweetScout API error 401 for 'baby goat' on https://api.tweetscout.io/v2/search-tweets: {'message': 'ApiKey required'}
+2026-01-08 11:39:56.01
+4925d9a1
+User
+2026-01-08 10:39:56,010 - social_verification - WARNING - TweetScout API error 401 for 'baby goat' on https://api.tweetscout.io/v2/tweets/search: {'message': 'ApiKey required'}
+2026-01-08 11:39:56.19
+4925d9a1
+User
+2026-01-08 10:39:56,191 - social_verification - WARNING - TweetScout API error 401 for 'baby goat' on https://api.tweetscout.io/v2/twitter/search: {'message': 'ApiKey required'}
+2026-01-08 11:39:56.36
+4925d9a1
+User
+2026-01-08 10:39:56,361 - social_verification - WARNING - TweetScout API error 404 for 'baby goat' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2026-01-08 11:39:56.54
+4925d9a1
+User
+2026-01-08 10:39:56,548 - social_verification - WARNING - TweetScout API error 401 for 'kid' on https://api.tweetscout.io/v2/search-tweets: {'message': 'ApiKey required'}
+2026-01-08 11:39:56.73
+4925d9a1
+User
+2026-01-08 10:39:56,734 - social_verification - WARNING - TweetScout API error 401 for 'kid' on https://api.tweetscout.io/v2/tweets/search: {'message': 'ApiKey required'}
+2026-01-08 11:39:56.92
+4925d9a1
+User
+2026-01-08 10:39:56,924 - social_verification - WARNING - TweetScout API error 401 for 'kid' on https://api.tweetscout.io/v2/twitter/search: {'message': 'ApiKey required'}
+2026-01-08 11:39:57.64
+4925d9a1
+User
+2026-01-08 10:39:57,644 - social_verification - WARNING - TweetScout API error 401 for '$kid' on https://api.tweetscout.io/v2/twitter/search: {'message': 'ApiKey required'}
+2026-01-08 11:40:05.63
+4925d9a1
+User
+2026-01-08 10:40:05,638 - social_verification - WARNING - TweetScout API error 401 for 'Uplifted Rubber Chicken' on https://api.tweetscout.io/v2/search-tweets: {'message': 'ApiKey required'}
+2026-01-08 11:40:05.82
+4925d9a1
+User
+2026-01-08 10:40:05,824 - social_verification - WARNING - TweetScout API error 401 for 'Uplifted Rubber Chicken' on https://api.tweetscout.io/v2/tweets/search: {'message': 'ApiKey required'}
+2026-01-08 11:40:06.01
+4925d9a1
+User
+2026-01-08 10:40:06,010 - social_verification - WARNING - TweetScout API error 401 for 'Uplifted Rubber Chicken' on https://api.tweetscout.io/v2/twitter/search: {'message': 'ApiKey required'}
+2026-01-08 11:40:06.17
+4925d9a1
+User
+2026-01-08 10:40:06,179 - social_verification - WARNING - TweetScout API error 404 for 'Uplifted Rubber Chicken' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2026-01-08 11:40:06.35
+4925d9a1
+User
+2026-01-08 10:40:06,359 - social_verification - WARNING - TweetScout API error 401 for 'URC' on https://api.tweetscout.io/v2/search-tweets: {'message': 'ApiKey required'}
+2026-01-08 11:40:06.54
+4925d9a1
+User
+2026-01-08 10:40:06,543 - social_verification - WARNING - TweetScout API error 401 for 'URC' on https://api.tweetscout.io/v2/tweets/search: {'message': 'ApiKey required'}
+2026-01-08 11:40:06.72
+4925d9a1
+User
+2026-01-08 10:40:06,726 - social_verification - WARNING - TweetScout API error 401 for 'URC' on https://api.tweetscout.io/v2/twitter/search: {'message': 'ApiKey required'}
+2026-01-08 11:40:06.89
+4925d9a1
+User
+2026-01-08 10:40:06,894 - social_verification - WARNING - TweetScout API error 404 for 'URC' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
+2026-01-08 11:40:07.07
+4925d9a1
+User
+2026-01-08 10:40:07,076 - social_verification - WARNING - TweetScout API error 401 for '$URC' on https://api.tweetscout.io/v2/search-tweets: {'message': 'ApiKey required'}
+2026-01-08 11:40:07.25
+4925d9a1
+User
+2026-01-08 10:40:07,257 - social_verification - WARNING - TweetScout API error 401 for '$URC' on https://api.tweetscout.io/v2/tweets/search: {'message': 'ApiKey required'}
+2026-01-08 11:40:07.44
+4925d9a1
+User
+2026-01-08 10:40:07,441 - social_verification - WARNING - TweetScout API error 401 for '$URC' on https://api.tweetscout.io/v2/twitter/search: {'message': 'ApiKey required'}
+2026-01-08 11:40:07.60
+4925d9a1
+User
+2026-01-08 10:40:07,607 - social_verification - WARNING - TweetScout API error 404 for '$URC' on https://api.tweetscout.io/search-tweets: {'message': 'Not Found'}
