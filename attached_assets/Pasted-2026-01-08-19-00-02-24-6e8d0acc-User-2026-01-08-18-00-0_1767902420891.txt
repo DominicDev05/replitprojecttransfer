@@ -1,0 +1,92 @@
+2026-01-08 19:00:02.24
+6e8d0acc
+User
+2026-01-08 18:00:02,240 - berlin_hourly_scheduler - INFO - 📊 Atomic snapshot: 0 discovered, 0 buy signals (stats now reset)
+2026-01-08 19:00:02.24
+6e8d0acc
+User
+2026-01-08 18:00:02,241 - berlin_hourly_scheduler - INFO - 📊 Retrieved 0 active positions
+2026-01-08 19:00:02.24
+6e8d0acc
+User
+2026-01-08 18:00:02,242 - berlin_hourly_scheduler - INFO - 📤 Sending report to ADMIN channel -1002792384211...
+2026-01-08 19:00:02.24
+6e8d0acc
+User
+2026-01-08 18:00:02,242 - berlin_hourly_scheduler - INFO - 📝 Report length: 594 characters
+2026-01-08 19:00:02.67
+6e8d0acc
+User
+2026-01-08 18:00:02,675 - berlin_hourly_scheduler - INFO - ✅ Message delivered to channel -1002792384211
+2026-01-08 19:00:02.67
+6e8d0acc
+User
+2026-01-08 18:00:02,675 - berlin_hourly_scheduler - INFO - ✅ REPORT SENT SUCCESSFULLY to ADMIN channel at 19:00 Berlin time
+2026-01-08 19:00:02.67
+6e8d0acc
+User
+2026-01-08 18:00:02,675 - berlin_hourly_scheduler - INFO - 📡 Telegram response status: 200
+2026-01-08 20:00:00.92
+6e8d0acc
+User
+2026-01-08 19:00:00,921 - berlin_hourly_scheduler - INFO - 📌 Current hour timestamp: 2026-01-08-20
+2026-01-08 20:00:00.92
+6e8d0acc
+User
+2026-01-08 19:00:00,921 - berlin_hourly_scheduler - INFO - ================================================================================
+2026-01-08 20:00:00.92
+6e8d0acc
+User
+2026-01-08 19:00:00,921 - berlin_hourly_scheduler - INFO - ================================================================================
+2026-01-08 20:00:00.92
+6e8d0acc
+User
+2026-01-08 19:00:00,921 - berlin_hourly_scheduler - INFO - 🕐 TOP OF HOUR CHECK: 2026-01-08 20:00:00 Berlin
+2026-01-08 20:00:02.25
+6e8d0acc
+User
+2026-01-08 19:00:02,254 - berlin_hourly_scheduler - INFO - 🔒 Acquired file lock - performing atomic DB check-and-set
+2026-01-08 20:00:02.56
+6e8d0acc
+User
+2026-01-08 19:00:02,566 - berlin_hourly_scheduler - INFO - 📝 Generating report for hour slot: 20:00 Berlin...
+2026-01-08 20:00:02.56
+6e8d0acc
+User
+2026-01-08 19:00:02,566 - berlin_hourly_scheduler - INFO - [AUDIT] Report slot 2026-01-08-20 atomically reserved
+2026-01-08 20:00:02.56
+6e8d0acc
+User
+2026-01-08 19:00:02,566 - berlin_hourly_scheduler - INFO - 📊 SENDING REPORT: 20:00 Berlin
+2026-01-08 20:00:02.87
+6e8d0acc
+User
+2026-01-08 19:00:02,875 - berlin_hourly_scheduler - INFO - 📊 Atomic snapshot: 0 discovered, 0 buy signals (stats now reset)
+2026-01-08 20:00:02.87
+6e8d0acc
+User
+2026-01-08 19:00:02,875 - berlin_hourly_scheduler - INFO - 📊 Fetching active positions from state_manager...
+2026-01-08 20:00:02.87
+6e8d0acc
+User
+2026-01-08 19:00:02,877 - berlin_hourly_scheduler - INFO - 📊 Retrieved 0 active positions
+2026-01-08 20:00:02.87
+6e8d0acc
+User
+2026-01-08 19:00:02,878 - berlin_hourly_scheduler - INFO - 📤 Sending report to ADMIN channel -1002792384211...
+2026-01-08 20:00:02.87
+6e8d0acc
+User
+2026-01-08 19:00:02,878 - berlin_hourly_scheduler - INFO - 📝 Report length: 594 characters
+2026-01-08 20:00:03.32
+6e8d0acc
+User
+2026-01-08 19:00:03,320 - berlin_hourly_scheduler - INFO - ✅ Message delivered to channel -1002792384211
+2026-01-08 20:00:03.32
+6e8d0acc
+User
+2026-01-08 19:00:03,320 - berlin_hourly_scheduler - INFO - ✅ REPORT SENT SUCCESSFULLY to ADMIN channel at 20:00 Berlin time
+2026-01-08 20:00:03.57
+6e8d0acc
+User
+2026-01-08 19:00:03,572 - berlin_hourly_scheduler - INFO - 🔓 Released scheduler lock

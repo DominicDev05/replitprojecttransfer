@@ -1,0 +1,92 @@
+2026-01-08 20:48:14.05
+6e8d0acc
+User
+2026-01-08 19:48:14,050 - adaptive_conviction_system - INFO - 🔒 FACTOR [Security 18%]: 0.0/100
+2026-01-08 20:48:27.09
+6e8d0acc
+User
+2026-01-08 19:48:27,093 - adaptive_conviction_system - INFO - 🔒 FACTOR [Security 18%]: 0.0/100
+2026-01-08 20:48:27.09
+6e8d0acc
+User
+2026-01-08 19:48:27,093 - adaptive_conviction_system - INFO - 💧 FACTOR [Liquidity 12%]: 90.0/100
+2026-01-08 20:48:27.09
+6e8d0acc
+User
+2026-01-08 19:48:27,093 - adaptive_conviction_system - INFO - 🎯 WEIGHTED CONFIDENCE: 69.1% + ML(+0) = 69.1%
+2026-01-08 20:48:27.09
+6e8d0acc
+User
+2026-01-08 19:48:27,093 - adaptive_conviction_system - INFO - 📈 FACTOR [S/R 18%]: 81.0/100
+2026-01-08 20:48:27.09
+6e8d0acc
+User
+2026-01-08 19:48:27,093 - adaptive_conviction_system - INFO - 📊 FACTOR [Historical ROI 40%]: 79.3/100
+2026-01-08 20:48:27.09
+6e8d0acc
+User
+2026-01-08 19:48:27,093 - adaptive_conviction_system - INFO - 🐦 FACTOR [Social 12%]: 100.0/100
+2026-01-08 20:48:27.09
+6e8d0acc
+User
+2026-01-08 19:48:27,093 - super_ai - INFO - 📊 [ONBOARDING MODE] Using relaxed thresholds: 50% confidence, 33% conviction
+2026-01-08 20:48:27.09
+6e8d0acc
+User
+2026-01-08 19:48:27,093 - adaptive_conviction_system - INFO - 📊 Historical ROI: 872 similar, win_rate=69.3%, avg_roi=21.9%, score=79.3
+2026-01-08 20:48:27.09
+6e8d0acc
+User
+2026-01-08 19:48:27,094 - start_bot - INFO - Reasoning: AI confidence 60.0% and conviction 69.1% meet thresholds, but winner-biased pattern gate not met: Moderate pattern (53 winners, 32% weighted WR). Bloc...
+2026-01-08 20:51:32.42
+6e8d0acc
+User
+2026-01-08 19:51:32,426 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2026-01-08 20:51:47.09
+6e8d0acc
+User
+2026-01-08 19:51:47,097 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2026-01-08 20:52:02.50
+6e8d0acc
+User
+2026-01-08 19:52:02,509 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
+2026-01-08 20:52:31.56
+6e8d0acc
+User
+2026-01-08 19:52:31,569 - adaptive_conviction_system - INFO - 📊 Historical ROI: 856 similar, win_rate=69.2%, avg_roi=22.4%, score=79.2
+2026-01-08 20:52:31.56
+6e8d0acc
+User
+2026-01-08 19:52:31,569 - adaptive_conviction_system - INFO - 📈 FACTOR [S/R 18%]: 81.0/100
+2026-01-08 20:52:31.56
+6e8d0acc
+User
+2026-01-08 19:52:31,569 - adaptive_conviction_system - INFO - 🔒 FACTOR [Security 18%]: 0.0/100
+2026-01-08 20:52:31.56
+6e8d0acc
+User
+2026-01-08 19:52:31,569 - adaptive_conviction_system - INFO - 💧 FACTOR [Liquidity 12%]: 90.0/100
+2026-01-08 20:52:31.56
+6e8d0acc
+User
+2026-01-08 19:52:31,569 - adaptive_conviction_system - INFO - 📊 FACTOR [Historical ROI 40%]: 79.2/100
+2026-01-08 20:52:31.57
+6e8d0acc
+User
+2026-01-08 19:52:31,570 - adaptive_conviction_system - INFO - 🎯 WEIGHTED CONFIDENCE: 69.0% + ML(+0) = 69.0%
+2026-01-08 20:52:31.57
+6e8d0acc
+User
+2026-01-08 19:52:31,569 - adaptive_conviction_system - INFO - 🐦 FACTOR [Social 12%]: 100.0/100
+2026-01-08 20:52:31.57
+6e8d0acc
+User
+2026-01-08 19:52:31,571 - super_ai - INFO - 📊 [ONBOARDING MODE] Using relaxed thresholds: 50% confidence, 33% conviction
+2026-01-08 20:52:31.57
+6e8d0acc
+User
+2026-01-08 19:52:31,572 - start_bot - INFO - Reasoning: AI confidence 50.0% and conviction 69.0% meet thresholds, but winner-biased pattern gate not met: Moderate pattern (49 winners, 32% weighted WR). Bloc...
+2026-01-08 20:55:46.76
+6e8d0acc
+User
+2026-01-08 19:55:46,769 - start_bot - INFO - 🎯 80/20 SYSTEM: ✅ BULLISH trend detected - passing to conviction scoring
