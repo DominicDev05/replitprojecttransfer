@@ -1632,7 +1632,8 @@ Max Target —> ${max_target_display} (11.5x)
 
 💰 Buy on Raydium"""
     
-    logger.debug(f"[{name} | TELEGRAM | FORMATTER | 📝 DONE] Returning {'LEARNING' if is_learning else 'BUY'} signal format")
+    # 🔥 Jan 8, 2026: All signals are now BUY format (LEARNING removed)
+    logger.debug(f"[{name} | TELEGRAM | FORMATTER | 📝 DONE] Returning BUY signal format")
     return message
 
 class TelegramSignalService:
