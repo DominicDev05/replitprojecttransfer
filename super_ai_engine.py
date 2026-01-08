@@ -1546,7 +1546,7 @@ class SuperAIEngine:
                 token_address=str(token_data.get('address', '')),
                 token_symbol=str(token_data.get('symbol', '')),
                 signal_timestamp=datetime.utcnow(),
-                signal_type=str(token_data.get('signal_type', 'LEARNING')),
+                signal_type=str(token_data.get('signal_type', 'BUY')),
                 
                 # Candlestick patterns - convert floats to native Python types
                 candlestick_pattern=str(pattern_analysis.get('primary_pattern', 'none')),

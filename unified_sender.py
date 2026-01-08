@@ -1591,39 +1591,9 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
     risk_level = min(5, max(1, token_data.get('risk_level', 3)))
     risk_display = "🔴" * risk_level + "⚪" * (5 - risk_level)
     
-    # CHECK IF THIS IS A LEARNING SIGNAL (data collection)
-    is_learning = signal_type == "LEARNING" or "APPROVED FOR DATA LEARNING" in ai_reasoning.upper()
-    logger.debug(f"[{name} | TELEGRAM | FORMATTER] is_learning={is_learning}")
-    
-    if is_learning:
-        # LEARNING SIGNAL FORMAT - Focus on data collection
-        message = f"""📚 LEARNING SIGNAL - DATA COLLECTION 📚
-[✅ CODE v2.0 ACTIVE]
-
-🪙 {name} (${symbol})
-📐 {address}
-
-💎 Market Cap: ${market_cap_display}
-🕙 Created: {created_time}
-📈 5min Vol: ${volume_display}
-💧 Liquidity: ${liquidity_display}
-
-🧠 AI Analysis: {ai_reasoning}
-
-📊 Signal Type: DATA LEARNING
-🎯 AI Confidence: {ai_confidence_percentage:.0f}%
-⚠️ Risk Level: {risk_display}
-
-📚 Why This Signal?
-This token passed basic security checks and shows promise, but needs more validation. By tracking its performance, we build our historical pattern database and improve future predictions.
-
-🔬 Purpose: Data Collection & Pattern Learning
-💡 Action: Optional - Use for learning or trade at your own discretion
-⏰ Tracking: Will monitor performance to enhance AI accuracy
-
-💰 Available on Raydium"""
-    
-    else:
+    # 🔥 Jan 8, 2026: LEARNING signals removed - all signals are now BUY quality
+    # Legacy LEARNING check removed - go straight to BUY format
+    if True:
         # REGULAR BUY SIGNAL FORMAT
         # Create confident AI reasoning if not provided
         if not ai_reasoning or "approved for data collection" in ai_reasoning.lower():
@@ -1956,113 +1926,64 @@ class TelegramSignalService:
         logger.info(f"   Signal Type: {signal_type}, Conviction: {conviction_score}")
         
         # 🤝 AI CONSENSUS CHECK - Prevent conflicting Entry/Exit AI signals
-        # 🔧 FIX: BYPASS CONSENSUS FOR LEARNING SIGNALS (Nov 21, 2025)
-        # LEARNING signals are for data collection, not trading - don't need Exit AI approval
-        signal_type_from_ai = token_data.get('super_ai_result', {}).get('signal_type', '')
-        # SECURITY: Use strict check on structured field only, not string matching
-        is_learning_signal = signal_type_from_ai == "LEARNING"
-        
-        if is_learning_signal:
-            # 🔧 FIX (Nov 23, 2025): LEARNING signals still need position contexts for monitoring/learning
-            # They bypass Exit AI consensus check (data collection, not trades) but MUST create context
-            logger.info(f"📚 [LEARNING BYPASS] Skipping consensus check for {token_name} - data collection signal")
-            logger.info(f"   Entry AI: {token_data.get('ai_confidence', 50):.1f}% confidence")
-            logger.info(f"   Purpose: Learning & pattern database building")
+        # 🔥 Jan 8, 2026: LEARNING signals removed - all signals use standard consensus flow
+        logger.info(f"🤝 [AI CONSENSUS] Checking Entry/Exit AI agreement for {token_name}")
+        try:
+            from position_manager import position_manager
             
-            try:
-                from position_manager import position_manager
+            # Build position context from Entry AI analysis
+            entry_ai_result = token_data.get('super_ai_result', {})
+            if not entry_ai_result:
+                # Fallback to individual fields if super_ai_result not available
+                entry_ai_result = {
+                    'signal_type': signal_type,
+                    'confidence': token_data.get('ai_confidence', 50),
+                    'ai_reasoning': ai_reasoning or "No reasoning provided"
+                }
+            
+            position_context = position_manager.build_context(
+                token_data=token_data,
+                entry_ai_result=entry_ai_result,
+                conviction_score=conviction_score
+            )
+            
+            # Evaluate consensus between Entry and Exit AI
+            consensus_approved, updated_context = position_manager.evaluate_consensus(
+                position_context=position_context,
+                token_data=token_data
+            )
+            
+            # Save position context to database (regardless of approval)
+            position_manager.save_position_context(updated_context)
+            
+            if not consensus_approved:
+                # AIs disagree - REJECT signal
+                logger.warning(f"❌ [CONSENSUS REJECTED] {token_name} - Entry/Exit AIs disagree")
+                logger.warning(f"   Entry AI: {updated_context['entry_confidence']:.1f}% confident")
+                logger.warning(f"   Exit AI: {updated_context.get('exit_precheck_confidence', 0):.1f}% confident")
+                logger.warning(f"   Gap: {updated_context.get('consensus_gap', 0):.1f} points (threshold: 25)")
                 
-                # Build position context from Entry AI analysis (same as BUY signals)
-                entry_ai_result = token_data.get('super_ai_result', {})
-                if not entry_ai_result:
-                    entry_ai_result = {
-                        'signal_type': signal_type,
-                        'confidence': token_data.get('ai_confidence', 50),
-                        'ai_reasoning': ai_reasoning or "No reasoning provided"
-                    }
+                # Mark as processed to prevent retries
+                self._mark_as_sent(token_data, "buy", None, {
+                    'blocked_reason': 'consensus_rejected',
+                    'consensus_gap': updated_context.get('consensus_gap', 0)
+                })
                 
-                position_context = position_manager.build_context(
-                    token_data=token_data,
-                    entry_ai_result=entry_ai_result,
-                    conviction_score=conviction_score
-                )
-                
-                # Mark as learning bypass (no Exit AI check needed)
-                position_context['consensus_state'] = 'learning_bypass'
-                position_context['exit_precheck_confidence'] = None
-                position_context['exit_precheck_reasoning'] = 'N/A - LEARNING signal'
-                position_context['consensus_gap'] = None
-                position_context['is_active'] = True
-                
-                # Save to database for monitoring and learning
-                position_manager.save_position_context(position_context)
-                logger.info(f"💾 [LEARNING] Saved position context for monitoring/learning")
-                
-                # Store for monitoring system
-                token_data['position_context'] = position_context
-                
-            except Exception as e:
-                logger.error(f"❌ [LEARNING ERROR] Failed to create position context: {e}", exc_info=True)
-                # Don't block LEARNING signal on position context error
-                token_data['position_context'] = None
-        else:
-            logger.info(f"🤝 [AI CONSENSUS] Checking Entry/Exit AI agreement for {token_name}")
-            try:
-                from position_manager import position_manager
-                
-                # Build position context from Entry AI analysis
-                entry_ai_result = token_data.get('super_ai_result', {})
-                if not entry_ai_result:
-                    # Fallback to individual fields if super_ai_result not available
-                    entry_ai_result = {
-                        'signal_type': signal_type,
-                        'confidence': token_data.get('ai_confidence', 50),
-                        'ai_reasoning': ai_reasoning or "No reasoning provided"
-                    }
-                
-                position_context = position_manager.build_context(
-                    token_data=token_data,
-                    entry_ai_result=entry_ai_result,
-                    conviction_score=conviction_score
-                )
-                
-                # Evaluate consensus between Entry and Exit AI
-                consensus_approved, updated_context = position_manager.evaluate_consensus(
-                    position_context=position_context,
-                    token_data=token_data
-                )
-                
-                # Save position context to database (regardless of approval)
-                position_manager.save_position_context(updated_context)
-                
-                if not consensus_approved:
-                    # AIs disagree - REJECT signal
-                    logger.warning(f"❌ [CONSENSUS REJECTED] {token_name} - Entry/Exit AIs disagree")
-                    logger.warning(f"   Entry AI: {updated_context['entry_confidence']:.1f}% confident")
-                    logger.warning(f"   Exit AI: {updated_context.get('exit_precheck_confidence', 0):.1f}% confident")
-                    logger.warning(f"   Gap: {updated_context.get('consensus_gap', 0):.1f} points (threshold: 25)")
-                    
-                    # Mark as processed to prevent retries
-                    self._mark_as_sent(token_data, "buy", None, {
-                        'blocked_reason': 'consensus_rejected',
-                        'consensus_gap': updated_context.get('consensus_gap', 0)
-                    })
-                    
-                    return False  # Don't send signal
-                
-                # Consensus approved - continue with signal
-                logger.info(f"✅ [CONSENSUS APPROVED] {token_name} - Both AIs agree")
-                logger.info(f"   Entry AI: {updated_context['entry_confidence']:.1f}% confident")
-                logger.info(f"   Exit AI: {updated_context.get('exit_precheck_confidence', 0):.1f}% confident")
-                logger.info(f"   Gap: {updated_context.get('consensus_gap', 0):.1f} points ≤ threshold")
-                
-                # Store position_context_id for later use in monitoring
-                token_data['position_context'] = updated_context
-                
-            except Exception as e:
-                logger.error(f"❌ [CONSENSUS ERROR] Failed to check consensus: {e}", exc_info=True)
-                logger.error(f"   Defaulting to REJECT for safety")
-                return False  # On error, reject to be safe
+                return False  # Don't send signal
+            
+            # Consensus approved - continue with signal
+            logger.info(f"✅ [CONSENSUS APPROVED] {token_name} - Both AIs agree")
+            logger.info(f"   Entry AI: {updated_context['entry_confidence']:.1f}% confident")
+            logger.info(f"   Exit AI: {updated_context.get('exit_precheck_confidence', 0):.1f}% confident")
+            logger.info(f"   Gap: {updated_context.get('consensus_gap', 0):.1f} points ≤ threshold")
+            
+            # Store position_context_id for later use in monitoring
+            token_data['position_context'] = updated_context
+            
+        except Exception as e:
+            logger.error(f"❌ [CONSENSUS ERROR] Failed to check consensus: {e}", exc_info=True)
+            logger.error(f"   Defaulting to REJECT for safety")
+            return False  # On error, reject to be safe
         
         # 🚨 EMERGENCY SAFETY GATE - PREVENT RUG PULLS 🚨
         safety_check = await self._emergency_safety_verification(token_data)
@@ -2073,24 +1994,14 @@ class TelegramSignalService:
         
         # Extract AI confidence data
         ai_confidence = token_data.get('ai_confidence', 50)
-        signal_category = token_data.get('signal_category', 'LEARNING_SIGNAL')
+        signal_category = token_data.get('signal_category', 'BUY_SIGNAL')
         confidence_analyzer_score = token_data.get('ai_confidence_percentage', ai_confidence)
-        learning_ai_score = token_data.get('learning_ai_confidence', ai_confidence)
         
         # 🚨 CRITICAL CONFIDENCE BYPASS PROTECTION 🚨
-        # Architect-optimized: Different thresholds for BUY (65%) vs LEARNING (20%) signals
-        # 🔧 FIX Dec 6, 2025: Lowered LEARNING minimum from 45% to 20% for ONBOARDING MODE
-        # Reason: Need to collect historical data - signals at 28-40% were being blocked
-        # Once 5+ trades complete, similarity matching will filter properly
+        # 🔥 Jan 8, 2026: Unified 40% minimum for all signals (no more LEARNING vs BUY distinction)
         final_confidence = token_data.get('ai_confidence', 50)
-        
-        # Determine threshold based on signal type (already checked earlier)
-        if is_learning_signal:
-            MIN_CONFIDENCE = 20  # LEARNING signals for data collection (lowered from 45% for onboarding)
-            signal_purpose = "DATA_COLLECTION"
-        else:
-            MIN_CONFIDENCE = 65  # BUY signals (lowered from 75% for 10/day target)
-            signal_purpose = "BUY_SIGNAL"
+        MIN_CONFIDENCE = 40  # All signals must meet 40% minimum (unified threshold)
+        signal_purpose = "BUY_SIGNAL"
         
         if final_confidence < MIN_CONFIDENCE:
             confidence_reason = f"Confidence {final_confidence:.1f}% below {MIN_CONFIDENCE}% minimum for {signal_purpose}"
@@ -2135,11 +2046,8 @@ class TelegramSignalService:
                         self.metrics_db.increment_counter('total_signals')
                         self.metrics_db.increment_counter('telegram_sent')
                         
-                        # Increment signal type counters (only for actually sent signals)
-                        if signal_type in ['SNIPER', 'HIGH_CONVICTION', 'EARLY_ENTRY']:
-                            self.metrics_db.increment_counter('buy_signals')
-                        elif signal_type in ['LEARNING', 'DATA_COLLECTION']:
-                            self.metrics_db.increment_counter('learning_signals')
+                        # 🔥 Jan 8, 2026: All signals are now BUY quality - increment buy counter
+                        self.metrics_db.increment_counter('buy_signals')
                         
                         self.metrics_db.add_unique_token(token_data.get('address', ''))
                         logger.info(f"📊 Metrics: Tracked telegram delivery for {token_name} ({signal_type})")
