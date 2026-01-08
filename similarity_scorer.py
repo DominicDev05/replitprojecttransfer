@@ -980,23 +980,20 @@ class SimilarityScorer:
             routing_reason = f'Building winner profile ({profitable_match_count} winners, need 2+)'
             learning_mode = True
             logger.info(f"📈 [BUILDING PROFILE] {token_name}: {profitable_match_count} winner matches (need 2+) → LEARNING")
-        elif profitable_match_count >= 2 and weighted_win_rate >= 0.60:
-            # 🔧 FIX Dec 26, 2025: Raised from 45% to 60% WR for stricter signal quality
+        elif profitable_match_count >= 2:
+            # 🔥 Jan 8, 2026: PATTERN GATE FIX - Removed win rate requirement
+            # User requested 0% minimum WR - if 2+ winners exist, allow BUY
+            # Previous: required 60% WR which blocked most tokens
             signal_routing = 'BUY_CANDIDATE'
-            routing_reason = f'Strong winner match: {profitable_match_count} winners ({weighted_win_rate:.0%} weighted win rate)'
+            routing_reason = f'Winner match: {profitable_match_count} winners ({weighted_win_rate:.0%} weighted WR)'
             learning_mode = False
-            logger.info(f"✅ [BUY CANDIDATE] {token_name}: {profitable_match_count} winner matches, {weighted_win_rate:.0%} weighted WR → BUY")
-        elif profitable_match_count >= 2 and weighted_win_rate >= 0.45:
-            # 🆕 Dec 26, 2025: 45-59% win rate = LEARNING (was BUY before)
-            signal_routing = 'LEARNING'
-            routing_reason = f'Moderate win rate ({weighted_win_rate:.0%} < 60% required for BUY)'
-            learning_mode = True
-            logger.info(f"📊 [MODERATE WR] {token_name}: {weighted_win_rate:.0%} win rate < 60% threshold → LEARNING")
+            logger.info(f"✅ [BUY CANDIDATE] {token_name}: {profitable_match_count} winner matches, {weighted_win_rate:.0%} WR → BUY (0% min WR)")
         else:
+            # Less than 2 profitable matches - still LEARNING to collect data
             signal_routing = 'LEARNING'
-            routing_reason = f'Moderate pattern ({profitable_match_count} winners, {weighted_win_rate:.0%} weighted WR)'
+            routing_reason = f'Insufficient winners ({profitable_match_count} winners, need 2+)'
             learning_mode = True
-            logger.info(f"📊 [MODERATE] {token_name}: {profitable_match_count} winners but {weighted_win_rate:.0%} WR → LEARNING")
+            logger.info(f"📊 [INSUFFICIENT WINNERS] {token_name}: {profitable_match_count} winners < 2 required → LEARNING")
         
         avg_score = sum(all_scores) / len(all_scores) if all_scores else 0
         
