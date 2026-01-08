@@ -16,7 +16,14 @@ NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are O
 ## System Architecture
 
 ### Core Pipeline and Features
-The system employs a multi-stage pipeline for token discovery, filtering, liquidity lock verification, social assessment, technical chart analysis, expanded conviction scoring, probabilistic AI pattern similarity, and an AI consensus system with rejection learning. BUY signals require specific confidence, conviction, and pattern matching criteria. Conviction scoring uses a weighted 5-factor model: Historical ROI, Security, S/R Levels, Liquidity, and Social.
+The system employs a multi-stage pipeline for token discovery, filtering, liquidity lock verification, social assessment, technical chart analysis, expanded conviction scoring, probabilistic AI pattern similarity, and an AI consensus system with rejection learning. 
+
+**Unified Signal System (Jan 8, 2026)**: All signals are now BUY or REJECT - no more LEARNING signals. Requirements:
+- **BUY signals**: ≥40% AI confidence + ≥60% conviction + passes pattern gate + passes all safety gates
+- **REJECT**: Below thresholds or fails any gate → completely blocked (no data collection)
+- **Benefit**: All BUY signals now use LayeredExitSystem with -15% failsafe protection (no more -60% emergency exits)
+
+Conviction scoring uses a weighted 5-factor model: Historical ROI, Security, S/R Levels, Liquidity, and Social.
 
 **Smart Entry Gates**: A pre-SuperAI filtering system prevents entries for tokens at high ATH, requires minimum volume, and blocks tokens with unfavorable price action or structure. This includes gates for RSI overbought conditions, Wyckoff-Lite accumulation/distribution detection, continuation probability, and distribution phase detection. Tokens lacking proper structure or identified as pure pump-and-dumps are now completely blocked.
 
@@ -45,7 +52,7 @@ HOLD overrides are strictly controlled, requiring strong bullish momentum and sp
 
 **Unified Decision Logging (Jan 7, 2026)**: All decisions logged via `decision_logger.py` with format: `[TOKEN | STAGE | DECISION] REASON`
 - **Stages**: DISCOVERY, SECURITY, CLUSTER, ENTRY_GATE, MONITORING, EXIT
-- **Decisions**: ✅ PASS, ❌ BLOCK, 📚 LEARNING, 🎯 TP, 🛑 SL, ⚡ FORCE
+- **Decisions**: ✅ PASS, ❌ BLOCK, 🎯 TP, 🛑 SL, ⚡ FORCE (no more 📚 LEARNING as of Jan 8, 2026)
 - **Purpose**: 10-second queryability for debugging any token decision
 - **Coverage**: entry_gates.py, layered_exit_system.py, pumpfun_security_gate.py
 

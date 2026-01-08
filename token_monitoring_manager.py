@@ -1567,20 +1567,73 @@ class TokenMonitor:
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
             
+            # 🔥 Jan 8, 2026: -15% FAILSAFE CHECK (fires BEFORE legacy emergency)
+            # Non-negotiable circuit breaker for all signals (BUY, formerly LEARNING)
+            # Rule: IF ROI ≤ -15% AND token_age < 4h → FORCE EXIT (no debate)
+            current_roi = self.state.current_roi_pct
+            hours_held = (time.time() - self.state.entry_time) / 3600
+            token_age_minutes = hours_held * 60
+            
+            if current_roi <= -15 and token_age_minutes < 240:  # 4 hours = 240 minutes
+                logger.error(f"🔴 FAILSAFE TRIGGERED: {self.state.symbol}")
+                logger.error(f"   ROI: {current_roi:.1f}% ≤ -15% AND age {token_age_minutes:.0f}min < 240min")
+                logger.error(f"   → FORCE EXIT (no debate, no HOLD override)")
+                
+                # Log via unified decision logger
+                try:
+                    from decision_logger import DecisionLogger
+                    DecisionLogger.exit_force(
+                        token_id=self.state.symbol,
+                        roi=current_roi,
+                        token_age_minutes=int(token_age_minutes)
+                    )
+                except ImportError:
+                    pass
+                
+                await self.manager._send_sell_signal(
+                    self.state,
+                    f"FAILSAFE: ROI {current_roi:.1f}% at {token_age_minutes:.0f}min - forced exit (-15% protection)",
+                    monitoring_hours=hours_held
+                )
+                
+                # Record for learning
+                try:
+                    token_data = build_enriched_token_data(self.state)
+                    exit_strategy_ai.record_sell_signal_outcome(
+                        token_data=token_data,
+                        sell_reason="failsafe_15pct",
+                        roi_at_exit=current_roi,
+                        max_roi_achieved=self.state.max_roi_pct,
+                        hours_held=hours_held
+                    )
+                    buy_signal_ai.record_buy_signal_outcome(
+                        token_data=token_data,
+                        final_roi=current_roi,
+                        max_roi=self.state.max_roi_pct,
+                        hours_held=hours_held,
+                        conviction_score=getattr(self.state, 'conviction_score', 8),
+                        exit_reason="failsafe_15pct"
+                    )
+                    self._ai_outcome_recorded = True
+                except Exception as e:
+                    logger.error(f"❌ Failed to record failsafe outcome: {e}")
+                
+                await self.stop_monitoring(StopReason.SELL_SIGNAL)
+                return
+            
             # Phase 1 Redesign (Nov 20): Drawdown is AI signal input with learned failsafe
             # REMOVED: All hard-coded gates (30min minimum, 30%/50% ROI thresholds)
             # AI makes ALL decisions based on learned patterns from 368 historical exits
+            # 🔥 Jan 8, 2026: Legacy emergency at -40% is now backup only - -15% failsafe fires first
             if self.state.drawdown_from_peak_pct >= 35:
-                hours_held = (time.time() - self.state.entry_time) / 3600
                 max_roi = self.state.max_roi_pct
-                current_roi = self.state.current_roi_pct
                 
                 # Log drawdown context as AI signal (not a trigger)
                 logger.info(f"📊 Drawdown signal: {self.state.symbol} - {self.state.drawdown_from_peak_pct:.1f}% from peak")
                 logger.info(f"   ROI: {current_roi:.1f}% (max: {max_roi:.1f}%), Held: {hours_held*60:.0f}min")
                 logger.info(f"   AI will evaluate this context in exit scoring")
                 
-                # Learned emergency failsafe (prevents catastrophic -80% losses)
+                # Legacy emergency failsafe (backup - should rarely trigger now that -15% failsafe is active)
                 try:
                     from adaptive_thresholds import adaptive_thresholds
                     drawdown_config = adaptive_thresholds.get_drawdown_config()
@@ -1589,6 +1642,7 @@ class TokenMonitor:
                     # Only trigger if BOTH conditions met:
                     # 1. Extreme drawdown (learned threshold, typically 55-65%)
                     # 2. Deep negative ROI (<-40%)
+                    # Note: With -15% failsafe, this should RARELY trigger anymore
                     if self.state.drawdown_from_peak_pct >= emergency_threshold and current_roi < -40:
                         logger.error(f"🚨 LEARNED EMERGENCY FAILSAFE: {self.state.symbol}")
                         logger.error(f"   Drawdown: {self.state.drawdown_from_peak_pct:.1f}% (threshold: {emergency_threshold:.1f}%)")
@@ -1780,15 +1834,12 @@ class TokenMonitoringManager:
                 return True  # Return success since it's already monitored
             
             # 🛡️ HISTORICAL EXIT CHECK: Check if token was already exited in ANY prior session
-            # EXCEPTION: Allow LEARNING signals to re-monitor for data collection
+            # 🔥 Jan 8, 2026: No more LEARNING exception - all signals blocked if already exited
             should_stop, stop_reason = check_monitoring_should_stop(address)
-            if should_stop and signal_type != "LEARNING":
+            if should_stop:
                 logger.warning(f"🚫 HISTORICAL EXIT FOUND: {symbol} ({address[:8]}...) already exited in prior session - reason: {stop_reason}")
                 logger.warning(f"⚠️ BLOCKING new monitoring session to prevent duplicate signals")
                 return False  # Block monitoring - token already exited
-            elif should_stop and signal_type == "LEARNING":
-                logger.info(f"📚 LEARNING SIGNAL: Allowing re-monitoring of {symbol} despite historical exit - Data collection purpose")
-                logger.info(f"🔄 Previous exit reason: {stop_reason} - Will collect new performance data")
             
             # Generate session ID for this monitoring session (prevents stale signal checks)
             session_id = str(uuid.uuid4())
@@ -2047,7 +2098,7 @@ class TokenMonitoringManager:
                 'entry_price': state.entry_price,
                 'entry_market_cap': state.entry_market_cap,
                 'max_roi': state.max_roi_pct,
-                'entry_signal_type': getattr(state, 'entry_signal_type', 'LEARNING'),
+                'entry_signal_type': getattr(state, 'entry_signal_type', 'BUY'),
                 'conviction_score': getattr(state, 'conviction_score', 0),
                 'ai_confidence': actual_ai_confidence,  # 🔥 Use actual value (no default override)
                 'social_score': getattr(state, 'social_score', 50),
@@ -2255,7 +2306,7 @@ class TokenMonitoringManager:
                 'entry_price': state.entry_price,
                 'entry_market_cap': state.entry_market_cap,
                 'max_roi': state.max_roi_pct,
-                'entry_signal_type': getattr(state, 'entry_signal_type', 'LEARNING'),
+                'entry_signal_type': getattr(state, 'entry_signal_type', 'BUY'),
                 'conviction_score': getattr(state, 'conviction_score', 0),
                 'ai_confidence': actual_ai_confidence,  # 🔥 Use actual value (no default override)
                 'social_score': getattr(state, 'social_score', 50),

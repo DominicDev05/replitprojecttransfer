@@ -12,10 +12,10 @@ This unified AI system replaces the fragmented conviction scoring + multiple AI 
 with ONE intelligent engine that:
 
 1. Combines pattern matching, confidence analysis, and sentiment into unified reasoning
-2. Implements DUAL SIGNAL TYPES:
-   - BUY signals (≥60% confidence): AI explains WHY it's bullish
-   - LEARNING signals (30-59% confidence): "APPROVED FOR DATA LEARNING" - builds historical database
-3. Solves data sparsity problem by collecting data from borderline tokens
+2. Implements SINGLE SIGNAL TYPE:
+   - BUY signals (≥40% confidence): AI explains WHY it's bullish
+   - REJECT: Below 40% confidence - blocked from signaling
+3. All signals use LayeredExitSystem with -15% failsafe protection
 4. Smart scoring without over-penalization
 
 IMPROVEMENTS:
@@ -321,7 +321,7 @@ class SuperAIEngine:
                     try:
                         from models import SignalHistory
                         signal_records = self.db_session.query(SignalHistory).filter(
-                            SignalHistory.signal_type.in_(['LEARNING', 'BUY'])
+                            SignalHistory.signal_type == 'BUY'
                         ).order_by(SignalHistory.created_at.desc()).limit(200).all()
                         
                         signal_history_loaded = 0
@@ -469,7 +469,7 @@ class SuperAIEngine:
         Main analysis function - returns comprehensive AI analysis with signal type
         
         Returns:
-        - signal_type: "BUY" or "LEARNING" or "REJECT"
+        - signal_type: "BUY" or "REJECT" (no more LEARNING signals as of Jan 8, 2026)
         - confidence: 0-100%
         - ai_reasoning: Detailed explanation
         - category: High confidence category for BUY signals
@@ -737,42 +737,11 @@ class SuperAIEngine:
                 logger.error(f"   Error: {str(e)}", exc_info=True)
                 logger.error(f"   Result: Signal will be downgraded to LEARNING/REJECT to maintain quality gate")
             
-            # === 🆕 INSUFFICIENT DATA BYPASS (Nov 21, 2025) ===
-            # User requirement: "We'll never get data if we don't send LEARNING signals!"
-            # Strategy: When pattern matches < 5, bypass confidence penalties and ALWAYS send as LEARNING
-            # Rationale: AI can't predict without data, so collect data instead of rejecting
-            # FIX: Return immediately to prevent later logic from overwriting LEARNING state
-            insufficient_data = pattern_result.get('similar_count', 0) < 5
-            if insufficient_data:
-                signal_type = "LEARNING"
-                category = "INSUFFICIENT_DATA_COLLECTION"
-                ai_reasoning = f"Insufficient historical patterns ({matched_count} similar tokens, {profitable_matches} profitable) - collecting outcome data. AI confidence would be {final_confidence:.1f}% but we need more data."
-                logger.info(f"📊 [INSUFFICIENT DATA BYPASS] {token_data.get('name')}: Only {matched_count} pattern matches ({profitable_matches} winners) → Force LEARNING")
-                logger.info(f"   Raw confidence: {final_confidence:.1f}% (before bypass)")
-                logger.info(f"   Purpose: Build pattern database to enable better predictions")
-                
-                # Return immediately - don't let other logic overwrite this
-                result = {
-                    'signal_type': signal_type,
-                    'confidence': round(final_confidence, 1),
-                    'confidence_factors': confidence_factors,
-                    'ai_reasoning': ai_reasoning,
-                    'category': category,
-                    'pattern_match_count': matched_count,
-                    'profitable_match_count': profitable_matches,
-                    'exploratory_match_count': exploratory_matches,
-                    'historical_win_rate': pattern_result.get('win_rate', 0),
-                    'avg_similarity_score': pattern_result.get('avg_score', 0),
-                    'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0)),
-                    'similarity_breakdown': pattern_result.get('avg_breakdown', {}),
-                    'conviction_score': conviction_score,  # Legacy 0-15 for backward compat
-                    'conviction_confidence': conviction_confidence,  # 🔥 New 0-100 weighted score
-                    'conviction_breakdown': conviction_details,
-                    'ai_engine_version': 'super_ai_v1.0',
-                    'chart_pattern_analysis': chart_patterns
-                }
-                logger.info(f"📚 [THRESHOLD CHECK] Confidence {final_confidence:.1f}% → LEARNING Signal (Insufficient Data: {matched_count} matches, {profitable_matches} winners)")
-                return result
+            # === 🆕 Jan 8, 2026: UNIFIED SIGNAL SYSTEM ===
+            # No more LEARNING bypass - insufficient data tokens follow same BUY/REJECT logic
+            # If confidence ≥40% and conviction ≥60%, it's a BUY (even with limited data)
+            # Otherwise it's a REJECT
+            # This ensures ALL signals get the same -15% failsafe protection via LayeredExitSystem
             
             # === DETERMINE SIGNAL TYPE (Normal flow when sufficient data) ===
             # 🆕 ONBOARDING MODE (Dec 3, 2025): Dynamic thresholds during data collection
@@ -787,61 +756,59 @@ class SuperAIEngine:
                 min_conviction_pct = min_conviction_legacy * 6.67 if min_conviction_legacy <= 15 else min_conviction_legacy
                 logger.info(f"📊 [ONBOARDING MODE] Using relaxed thresholds: {min_confidence}% confidence, {min_conviction_pct:.0f}% conviction")
             else:
-                min_confidence = 65  # Default dual-gate threshold
-                min_conviction_pct = 60.0  # Default conviction threshold (was 9/15 = 60%)
+                # 🔥 Jan 8, 2026: UNIFIED SIGNAL SYSTEM - All signals are BUY or REJECT
+                # Minimum 40% confidence for BUY, anything below is REJECT
+                min_confidence = 40  # Unified threshold - no more LEARNING signals
+                min_conviction_pct = 60.0  # Conviction threshold still applies
             
             # 🆕 Dec 11, 2025: WINNER-BIASED PATTERN GATE
-            # BUY requires BOTH signal_routing == 'BUY_CANDIDATE' AND confidence/conviction thresholds
-            # This ensures tokens only match against profitable historical patterns before becoming BUY
-            pattern_routing = pattern_result.get('signal_routing', 'LEARNING')
+            # BUY requires signal_routing == 'BUY_CANDIDATE' for pattern-matched confidence boost
+            pattern_routing = pattern_result.get('signal_routing', 'REJECT')
             pattern_allows_buy = pattern_routing == 'BUY_CANDIDATE'
             
-            # CRITICAL: Conviction failure blocks BUY eligibility regardless of confidence
+            # === UNIFIED SIGNAL LOGIC (Jan 8, 2026) ===
+            # All signals are either BUY or REJECT - no LEARNING signals
+            # BUY: ≥40% confidence + passes safety gates
+            # REJECT: <40% confidence OR fails critical gates
+            
+            # CRITICAL: Conviction failure blocks BUY eligibility
             if conviction_failed:
-                signal_type = "LEARNING"
+                signal_type = "REJECT"
                 category = "CONVICTION_FAILURE"
-                ai_reasoning = f"AI confidence {final_confidence:.1f}% but conviction system unavailable. Downgraded to LEARNING."
-                logger.warning(f"⚠️ [CONVICTION FAILURE DOWNGRADE] {token_data.get('name')}: Conviction system error → Forced LEARNING")
+                ai_reasoning = f"AI confidence {final_confidence:.1f}% but conviction system unavailable. Blocked for safety."
+                logger.warning(f"❌ [CONVICTION FAILURE] {token_data.get('name')}: Conviction system error → REJECT")
             # 🔥 Dec 29, 2025: Cluster detection failure BLOCKS BUY signals completely
             elif cluster_forces_learning:
-                signal_type = "LEARNING"
+                signal_type = "REJECT"
                 category = "CLUSTER_UNVERIFIED"
-                ai_reasoning = f"AI confidence {final_confidence:.1f}% and conviction {conviction_confidence:.1f}% but cluster detection FAILED. Helius API unavailable - wallet clusters NOT verified. FORCED to LEARNING for safety."
-                logger.warning(f"🚨 [CLUSTER BLOCK] {token_data.get('name')}: Cluster detection failed → Forced LEARNING (no BUY when Helius down)")
+                ai_reasoning = f"AI confidence {final_confidence:.1f}% and conviction {conviction_confidence:.1f}% but cluster detection FAILED. Helius API unavailable - wallet clusters NOT verified. BLOCKED for safety."
+                logger.warning(f"🚨 [CLUSTER BLOCK] {token_data.get('name')}: Cluster detection failed → REJECT (no BUY when Helius down)")
+            elif final_confidence < min_confidence:
+                # 🔥 Jan 8, 2026: Below 40% = REJECT (no more LEARNING)
+                signal_type = "REJECT"
+                category = "LOW_CONFIDENCE"
+                ai_reasoning = self._generate_rejection_reasoning(token_data, final_confidence, confidence_factors)
+                logger.info(f"❌ [LOW CONFIDENCE] {token_data.get('name')}: {final_confidence:.1f}% < {min_confidence}% → REJECT")
+            elif conviction_confidence < min_conviction_pct:
+                # High confidence but low conviction → REJECT (no more LEARNING)
+                signal_type = "REJECT"
+                category = "LOW_CONVICTION"
+                ai_reasoning = f"AI confidence ({final_confidence:.1f}%) but conviction {conviction_confidence:.1f}% below {min_conviction_pct:.0f}% quality threshold. Blocked."
+                logger.info(f"❌ [LOW CONVICTION] {token_data.get('name')}: {final_confidence:.1f}% confidence but only {conviction_confidence:.1f}% conviction → REJECT")
             elif not pattern_allows_buy:
-                # 🆕 Dec 11, 2025: WINNER-BIASED PATTERN GATE - Only BUY_CANDIDATE routing allows BUY signals
-                # This ensures we have ≥3 profitable matches with ≥60% weighted win rate
-                signal_type = "LEARNING"
-                category = "PATTERN_LEARNING"
+                # Pattern gate not met → REJECT (no more LEARNING) 
+                signal_type = "REJECT"
+                category = "PATTERN_GATE_FAILED"
                 pattern_reason = pattern_result.get('routing_reason', 'insufficient winner matches')
-                ai_reasoning = f"AI confidence {final_confidence:.1f}% and conviction {conviction_confidence:.1f}% meet thresholds, but winner-biased pattern gate not met: {pattern_reason}. Collecting outcome data."
-                logger.info(f"⬇️ [WINNER-BIASED GATE] {token_data.get('name')}: {pattern_reason} → Forced LEARNING (need 2+ winners)")
+                ai_reasoning = f"AI confidence {final_confidence:.1f}% and conviction {conviction_confidence:.1f}% meet thresholds, but winner-biased pattern gate not met: {pattern_reason}. Blocked."
+                logger.info(f"❌ [PATTERN GATE] {token_data.get('name')}: {pattern_reason} → REJECT (need 2+ winners)")
             elif final_confidence >= min_confidence and conviction_confidence >= min_conviction_pct:
-                # 🔥 Dec 25, 2025: Now using 0-100% conviction_confidence for gating (not legacy /15)
+                # 🔥 Jan 8, 2026: All signals that pass gates are BUY signals
                 signal_type = "BUY"
                 category = self._determine_buy_category(final_confidence, token_data)
                 ai_reasoning = self._generate_buy_reasoning(token_data, final_confidence, confidence_factors)
-            elif final_confidence >= min_confidence and conviction_confidence < min_conviction_pct:
-                # CONVICTION DOWNGRADE: High confidence but low conviction → LEARNING for data collection
-                # 🔥 Dec 25, 2025: Now using 0-100% conviction_confidence for gating (not legacy /15)
-                signal_type = "LEARNING"
-                category = "CONVICTION_LEARNING"  # Special category for high-confidence low-conviction
-                ai_reasoning = f"High AI confidence ({final_confidence:.1f}%) but conviction {conviction_confidence:.1f}% below {min_conviction_pct:.0f}% quality threshold. Collecting data to improve conviction model."
-                logger.info(f"⬇️ [CONVICTION DOWNGRADE] {token_data.get('name')}: {final_confidence:.1f}% confidence but only {conviction_confidence:.1f}% conviction → LEARNING")
-            elif final_confidence >= 50:
-                signal_type = "LEARNING"
-                category = "DATA_COLLECTION"
-                # 🔥 FIX (Nov 22, 2025): Unified LEARNING format - removed duplicate formatter
-                ai_reasoning = f"Moderate AI confidence ({final_confidence:.1f}%) with limited historical data. Collecting performance data to improve AI accuracy and build pattern database."
-                logger.info(f"📚 [DATA COLLECTION] {token_data.get('name')}: {final_confidence:.1f}% confidence → LEARNING (limited data)")
-            elif ONBOARDING_AVAILABLE and is_onboarding_mode_active() and final_confidence >= 20:
-                # 🔥 FIX Dec 6, 2025: Lowered from 30% to 20% for onboarding data collection
-                # Collect more data during onboarding phase to train the AI
-                signal_type = "LEARNING"
-                category = "ONBOARDING_DATA_COLLECTION"
-                ai_reasoning = f"AI confidence ({final_confidence:.1f}%) meets 20% minimum for DATA_COLLECTION. Security checks still apply."
-                logger.info(f"📊 [ONBOARDING DATA COLLECTION] {token_data.get('name')}: {final_confidence:.1f}% confidence → LEARNING (onboarding mode, 20% threshold)")
             else:
+                # Fallback: anything else is REJECT
                 signal_type = "REJECT"
                 category = "TOO_RISKY"
                 ai_reasoning = self._generate_rejection_reasoning(token_data, final_confidence, confidence_factors)
@@ -881,7 +848,7 @@ class SuperAIEngine:
                 )
             else:
                 # Fallback to standardized format
-                result_icon = "✅ BUY" if signal_type == "BUY" else ("📚 LEARNING" if signal_type == "LEARNING" else "❌ REJECT")
+                result_icon = "✅ BUY" if signal_type == "BUY" else "❌ REJECT"
                 logger.info(f"[{token_name} | SUPER_AI | DECISION | {result_icon}]")
                 logger.info(f"   AI Confidence: {final_confidence:.0f}%")
                 logger.info(f"   Conviction Score: {conviction_confidence:.0f}")
@@ -917,9 +884,8 @@ class SuperAIEngine:
             return result
             
         except Exception as e:
-            # 🆕 ENHANCED ERROR LOGGING (Nov 21, 2025)
-            # Better crash detection with full token context
-            # FIX: Return LEARNING (not REJECT) to collect data even when analysis crashes
+            # 🆕 Jan 8, 2026: FAIL-CLOSED - Crashes result in REJECT (not LEARNING)
+            # No more bypassing safety gates due to errors
             token_name = token_data.get('name', 'Unknown')
             token_address = token_data.get('address', 'Unknown')
             logger.error(f"❌ [SUPER AI CRASH] Analysis failed for {token_name} ({token_address[:16]}...)")
@@ -928,22 +894,22 @@ class SuperAIEngine:
             logger.error(f"   Token data keys: {list(token_data.keys())}")
             logger.error(f"   Market cap: ${token_data.get('market_cap', 0):,.0f}")
             logger.error(f"   Full traceback:", exc_info=True)
-            logger.warning(f"   Returning LEARNING signal to collect outcome data despite crash")
+            logger.warning(f"   Returning REJECT signal - fail-closed for safety")
             return {
-                'signal_type': 'LEARNING',
-                'confidence': final_confidence,
-                'ai_reasoning': f"Analysis crashed ({type(e).__name__}: {str(e)}) but sending as LEARNING to collect outcome data.",
+                'signal_type': 'REJECT',
+                'confidence': 0,
+                'ai_reasoning': f"Analysis crashed ({type(e).__name__}: {str(e)}) - REJECTED for safety.",
                 'category': 'ANALYSIS_CRASH',
-                'pattern_match_count': pattern_result.get('similar_count', 0),
-                'profitable_match_count': pattern_result.get('profitable_match_count', 0),
-                'exploratory_match_count': pattern_result.get('exploratory_match_count', 0),
-                'historical_win_rate': pattern_result.get('win_rate', 0),
-                'chart_pattern_analysis': chart_patterns,
-                'similarity_breakdown': pattern_result.get('avg_breakdown', {}),
-                'conviction_breakdown': conviction_details,
-                'conviction_score': conviction_score,  # Legacy 0-15
-                'conviction_confidence': conviction_confidence,  # 🔥 New 0-100 weighted score
-                'similarity_category_matches': int(pattern_result.get('avg_category_matches', 0))
+                'pattern_match_count': 0,
+                'profitable_match_count': 0,
+                'exploratory_match_count': 0,
+                'historical_win_rate': 0,
+                'chart_pattern_analysis': {},
+                'similarity_breakdown': {},
+                'conviction_breakdown': {},
+                'conviction_score': 0,
+                'conviction_confidence': 0,
+                'similarity_category_matches': 0
             }
     
     def _find_similar_patterns(self, token_data: Dict[str, Any]) -> Dict[str, Any]:
@@ -967,7 +933,7 @@ class SuperAIEngine:
         if not self.historical_data or len(self.historical_data) < 5:
             current_count = len(self.historical_data) if self.historical_data else 0
             logger.info(f"🚀 [ONBOARDING MODE] Building baseline data ({current_count}/5 completed trades)")
-            logger.info(f"   → Signal will proceed as LEARNING to collect outcome data")
+            logger.info(f"   → Signal follows BUY/REJECT logic based on confidence/conviction")
             logger.info(f"   → Similarity matching activates after 5 completed trades")
             return {
                 'similar_count': 0,
@@ -975,8 +941,8 @@ class SuperAIEngine:
                 'profitable_match_count': 0,
                 'exploratory_match_count': 0,
                 'learning_mode': True,
-                'signal_routing': 'LEARNING',
-                'routing_reason': f'ONBOARDING MODE - collecting baseline trades ({current_count}/5)',
+                'signal_routing': 'BUY_CANDIDATE',  # 🔥 Jan 8, 2026: Allow BUY during onboarding
+                'routing_reason': f'ONBOARDING MODE - confidence/conviction gates apply ({current_count}/5 trades)',
                 'avg_score': 0,
                 'avg_category_matches': 0,
                 'avg_breakdown': {},

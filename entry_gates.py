@@ -9,19 +9,15 @@ These gates are applied BEFORE SuperAI analysis to filter out tokens that:
 3. Have poor historical win rates
 4. Are in bearish technical setups (descending resistance)
 
-🔥 Jan 3, 2026 CRITICAL FIX: Gate enforcement now applies to ALL signals
-Previously: Gate failures only blocked BUY signals, LEARNING signals bypassed gates
-Now: "Hard block" gates (RSI, Wyckoff, Continuation) block ALL signals including LEARNING
+🔥 Jan 8, 2026 UNIFIED SIGNAL SYSTEM: All signals are now BUY or REJECT
+No more LEARNING signals - everything is either BUY (passes all gates) or REJECT (blocked)
 
-Hard blocks (block ALL signals):
+Hard blocks (REJECT signal):
 - RSI_DATA_UNAVAILABLE, RSI_OVERBOUGHT
 - WYCKOFF_BLOCK, WYCKOFF_ERROR
 - CONTINUATION_NO_DATA, CONTINUATION_BLOCK, CONTINUATION_ERROR
-- NO_STRUCTURE, PURE_PUMP (Jan 4, 2026 fix - was soft block, now HARD)
-
-Soft blocks (only downgrade BUY → LEARNING):
-- ATH proximity, low volume
-- Wyckoff score 26-50 (weak but not blocking)
+- NO_STRUCTURE, PURE_PUMP, ATH proximity, low volume
+- ALL gate failures now result in REJECT (no soft blocks)
 """
 
 import logging
@@ -249,12 +245,12 @@ class EntryGates:
                     details={'hard_blocks': len(hard_block_reasons)}
                 )
             else:
-                # Soft fail = LEARNING signal
-                DecisionLogger.log_decision(
+                # 🔥 Jan 8, 2026: Soft fails are now REJECT (no more LEARNING signals)
+                DecisionLogger.entry_gate_block(
                     token_id=token_name,
-                    stage="ENTRY | SUMMARY",
-                    decision="📚 LEARNING",
-                    reason=f"Soft fails: {'; '.join(rejection_reasons)[:80]}"
+                    gate_name="SUMMARY",
+                    reason='; '.join(rejection_reasons)[:100],
+                    details={'soft_blocks': len(rejection_reasons)}
                 )
         except ImportError:
             pass
@@ -263,7 +259,7 @@ class EntryGates:
         if LOGGING_UTILS_AVAILABLE:
             log_entry_summary(
                 token_ticker=token_name,
-                result="PASS" if passed else ("BLOCK" if is_hard_block else "LEARNING"),
+                result="PASS" if passed else "BLOCK",
                 passed_gates=passed_gates,
                 failed_gates=failed_gates,
                 hard_blocks=[r.split(':')[0] for r in hard_block_reasons],
@@ -282,8 +278,9 @@ class EntryGates:
                 logger.warning(f"[{token_name} | ENTRY | SUMMARY | ❌ BLOCK]")
                 logger.warning(f"   🛑 Hard blocks: {', '.join(hard_block_reasons)}")
             else:
-                logger.info(f"[{token_name} | ENTRY | SUMMARY | 📚 LEARNING]")
-                logger.info(f"   ⚠️ Soft fails: {', '.join(rejection_reasons)}")
+                # 🔥 Jan 8, 2026: All failures are now BLOCK (no more LEARNING)
+                logger.warning(f"[{token_name} | ENTRY | SUMMARY | ❌ BLOCK]")
+                logger.warning(f"   🛑 Soft blocks: {', '.join(rejection_reasons)}")
         
         # 🔥 Log ALL entry gate rejections to database for analysis
         # (Both hard blocks AND soft failures that prevent entry)

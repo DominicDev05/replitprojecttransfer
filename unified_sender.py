@@ -640,19 +640,19 @@ def _update_token_performance(token_address: str) -> None:
                     token_address=token_address,
                     monitoring_session_id=first_exit_session_id
                 ).filter(
-                    SignalHistory.signal_type.in_(['BUY', 'LEARNING'])
+                    SignalHistory.signal_type == 'BUY'
                 ).first()
                 # 🔍 DEBUG Dec 9: Log if signal found via session ID
                 logger.error(f"🔍 [AI LINK DEBUG] Signal via session_id: {'FOUND' if signal_record else 'NOT FOUND'}")
             
-            # Fallback: Time window match ONLY if we have exactly 1 BUY/LEARNING signal for this token
+            # Fallback: Time window match ONLY if we have exactly 1 BUY signal for this token
             # This prevents cross-session contamination for multi-cycle tokens
             if not signal_record:
                 # Count how many entry signals exist for this token
                 entry_count = SignalHistory.query.filter_by(
                     token_address=token_address
                 ).filter(
-                    SignalHistory.signal_type.in_(['BUY', 'LEARNING'])
+                    SignalHistory.signal_type == 'BUY'
                 ).count()
                 
                 if entry_count == 1:
@@ -661,7 +661,7 @@ def _update_token_performance(token_address: str) -> None:
                     signal_record = SignalHistory.query.filter_by(
                         token_address=token_address
                     ).filter(
-                        SignalHistory.signal_type.in_(['BUY', 'LEARNING']),
+                        SignalHistory.signal_type == 'BUY',
                         SignalHistory.created_at >= entry_timestamp - time_window,
                         SignalHistory.created_at <= entry_timestamp + time_window
                     ).first()
@@ -720,7 +720,7 @@ def _update_token_performance(token_address: str) -> None:
                     entry_pattern = EntryChartPatterns.query.filter_by(
                         token_address=token_address
                     ).filter(
-                        EntryChartPatterns.signal_type.in_(['BUY', 'LEARNING'])
+                        EntryChartPatterns.signal_type == 'BUY'
                     ).order_by(EntryChartPatterns.signal_timestamp.desc()).first()
                     
                     if entry_pattern:
@@ -1232,7 +1232,7 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                     token_address=token_address,
                     monitoring_session_id=monitoring_session_id
                 ).filter(
-                    SignalHistory.signal_type.in_(['BUY', 'LEARNING'])
+                    SignalHistory.signal_type == 'BUY'
                 ).first()
             
             # Fallback: Find by token address if session ID not available
@@ -1240,7 +1240,7 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 entry_signal = SignalHistory.query.filter_by(
                     token_address=token_address
                 ).filter(
-                    SignalHistory.signal_type.in_(['BUY', 'LEARNING'])
+                    SignalHistory.signal_type == 'BUY'
                 ).order_by(SignalHistory.created_at.desc()).first()
             
             # Get entry data: prefer SignalHistory (original entry), fallback to token_data
@@ -2174,8 +2174,6 @@ class TelegramSignalService:
                 token_id = message.split("📐")[1].split("\n")[0].strip()
             if "🚨 NEW MEMECOIN OPPORTUNITY DETECTED!" in message:
                 decision = "BUY_SIGNAL"
-            elif "📚 LEARNING SIGNAL" in message:
-                decision = "LEARNING_SIGNAL"
             elif "TAKE PROFIT" in message:
                 decision = "TAKE_PROFIT"
             elif "FULL EXIT" in message:
@@ -2391,7 +2389,7 @@ class TelegramSignalService:
                 if self.metrics_db and not is_duplicate_tp_send:
                     try:
                         self.metrics_db.increment_counter('tp_signals')
-                        # Note: total_signals only counts BUY+LEARNING signals, not TP
+                        # Note: total_signals only counts BUY signals, not TP
                         self.metrics_db.increment_counter('telegram_sent')
                         self.metrics_db.add_unique_token(token_data.get('address', ''))
                         logger.info(f"📊 Metrics: Tracked TP signal for {token_name}")
@@ -2595,7 +2593,7 @@ class TelegramSignalService:
                 if self.metrics_db and not is_duplicate_telegram_send:
                     try:
                         self.metrics_db.increment_counter('sell_signals')
-                        # Note: total_signals only counts BUY+LEARNING signals, not exits
+                        # Note: total_signals only counts BUY signals, not exits
                         self.metrics_db.increment_counter('telegram_sent')
                         self.metrics_db.add_unique_token(token_data.get('address', ''))
                         logger.info(f"📊 Metrics: Tracked {signal_type} signal for {token_name}")
@@ -2718,34 +2716,20 @@ class TelegramSignalService:
             logger.error(f"🚫 [BULLETPROOF_ERROR] {token_name}: Volume check failed - {e}")
             return {'safe': False, 'reason': f'Volume safety check error: {str(e)}'}
         
-        # EMERGENCY RULE 1: Confidence thresholds by signal type
-        # BUY/HIGH_CONVICTION signals: 60% minimum (trading protection)
-        # LEARNING signals: 30% minimum (data collection - designed for 30-59% range)
+        # 🔥 Jan 8, 2026: UNIFIED SIGNAL SYSTEM - All signals are BUY with 40% minimum
+        # EMERGENCY RULE 1: Confidence threshold (unified - no more LEARNING signals)
         ai_confidence = token_data.get('ai_confidence', 0)
         signal_type = token_data.get('signal_type', 'UNKNOWN')
         
-        # Different thresholds for different purposes
-        if signal_category == 'DATA_COLLECTION' or signal_category == 'LEARNING_SIGNAL' or signal_type == 'LEARNING':
-            # 🔥 FIX Dec 6, 2025: Lowered from 30% to 20% for onboarding data collection
-            # LEARNING signals designed for 20-59% confidence range during onboarding
-            min_confidence = 20
-            if ai_confidence < min_confidence:
-                logger.error(f"🚫 [CONFIDENCE_BLOCKED] {token_name}: {ai_confidence:.1f}% confidence below {min_confidence}% minimum for LEARNING signals")
-                return {
-                    'safe': False,
-                    'reason': f'LEARNING signals require minimum {min_confidence}% AI confidence (got {ai_confidence:.1f}%)'
-                }
-            logger.info(f"✅ [LEARNING_APPROVED] {token_name}: {ai_confidence:.1f}% confidence passes {min_confidence}% threshold for data collection")
-        else:
-            # BUY/HIGH_CONVICTION signals require higher confidence
-            min_confidence = 60
-            if ai_confidence < min_confidence:
-                logger.error(f"🚫 [CONFIDENCE_BLOCKED] {token_name}: {ai_confidence:.1f}% confidence below {min_confidence}% minimum for BUY signals")
-                return {
-                    'safe': False,
-                    'reason': f'BUY signals require minimum {min_confidence}% AI confidence (got {ai_confidence:.1f}%) - protects against low-quality signals'
-                }
-            logger.info(f"✅ [BUY_APPROVED] {token_name}: {ai_confidence:.1f}% confidence passes {min_confidence}% threshold for trading")
+        # All signals use unified 40% threshold now
+        min_confidence = 40
+        if ai_confidence < min_confidence:
+            logger.error(f"🚫 [CONFIDENCE_BLOCKED] {token_name}: {ai_confidence:.1f}% confidence below {min_confidence}% minimum")
+            return {
+                'safe': False,
+                'reason': f'Signals require minimum {min_confidence}% AI confidence (got {ai_confidence:.1f}%)'
+            }
+        logger.info(f"✅ [BUY_APPROVED] {token_name}: {ai_confidence:.1f}% confidence passes {min_confidence}% threshold")
         
         # EMERGENCY RULE 2: Fresh liquidity verification (within 30 seconds)
         try:
