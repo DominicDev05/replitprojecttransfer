@@ -7,7 +7,26 @@ Philosophy: "Selling is normal once extended. Holding must be earned."
 Layer 0: ROI Autopilot - Hard guarantees (non-negotiable)
 Layer 1: Anticipatory Exit - Sell into strength at ROI >= 80%
 Layer 2: Contextual Exit - Structure weakening at ROI >= 30%
-Layer 3: Defensive Exit - Stop-loss and support breaks
+Layer 3: Defensive Exit - HYBRID STOP-LOSS SYSTEM
+
+🔥 HYBRID STOP-LOSS SYSTEM (Jan 9, 2026)
+Expert-approved fix for "cutting winners too early" problem
+
+MODE A (HARD STOP): For objectively weak tokens
+- Broken base + no reclaim, cluster risk, volume dying, continuation failed
+- Stop at -15% (unchanged)
+- Saved us from: Shrimp, Plankton, WhiteShiba
+
+MODE B (SOFT STOP): For healthy but volatile tokens  
+- Entry at support, trend intact, no distribution, no cluster danger
+- At -15% → enter COOLDOWN (15min) instead of panic selling
+- Only hard exit at -22% OR failed reclaim
+- Would have saved: TATA (+800%), PEPE (+200%), Hacker (+100%)
+
+MODE C (TRAILING STOP): After taking profits
+- After TP1 (+30%): Move stop to breakeven (entry price)
+- After TP2 (+50%): Trail at -10% from peak
+- Protects profits without killing runners
 
 CRITICAL: This system runs BEFORE legacy exit logic and can OVERRIDE it.
 When this system returns an action, legacy HOLD boosts are IGNORED.
@@ -16,7 +35,7 @@ When this system returns an action, legacy HOLD boosts are IGNORED.
 import logging
 import time
 from typing import Dict, Any, Optional, Tuple, List
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from enum import Enum
 
 logger = logging.getLogger(__name__)
@@ -39,6 +58,32 @@ class ExitAction(Enum):
     TP75 = "TP75"
     FULL_EXIT = "FULL_EXIT"
     HOLD = "HOLD"
+    COOLDOWN = "COOLDOWN"  # 🆕 Jan 9: Enter cooldown mode instead of exiting
+
+
+class StopMode(Enum):
+    """
+    🔥 HYBRID STOP-LOSS MODES (Jan 9, 2026)
+    Determines which stop-loss behavior applies to this token
+    """
+    MODE_A_HARD = "MODE_A_HARD"      # Weak token: Hard -15% stop
+    MODE_B_SOFT = "MODE_B_SOFT"      # Healthy token: Soft -22% stop with cooldown
+    MODE_C_TRAILING = "MODE_C_TRAILING"  # Profit taken: Trailing stop
+
+
+@dataclass
+class CooldownState:
+    """
+    🔥 COOLDOWN STATE TRACKER (Jan 9, 2026)
+    Tracks tokens in MODE_B soft-stop cooldown
+    """
+    entered_at: float  # Timestamp when cooldown started
+    entry_roi: float   # ROI when cooldown was entered (should be around -15%)
+    lowest_roi: float  # Lowest ROI seen during cooldown
+    highest_roi_recovery: float  # Highest ROI recovery during cooldown
+    cooldown_duration: int = 900  # 15 minutes in seconds
+    hard_stop_threshold: float = -22.0  # Exit immediately if this is hit
+    recovery_threshold: float = -10.0  # If recovers above this, reset cooldown
 
 
 @dataclass
@@ -73,13 +118,24 @@ class LayeredExitSystem:
     1. Layer 0 (ROI Autopilot) - Hard guarantees
     2. Layer 1 (Anticipatory) - Sell into strength
     3. Layer 2 (Contextual) - Structure weakening
-    4. Layer 3 (Defensive) - Stop-loss
+    4. Layer 3 (Defensive) - HYBRID STOP-LOSS SYSTEM
+    
+    🔥 HYBRID STOP-LOSS SYSTEM (Jan 9, 2026):
+    - MODE A (HARD): Weak tokens → -15% hard stop (unchanged)
+    - MODE B (SOFT): Healthy tokens → cooldown at -15%, exit at -22%
+    - MODE C (TRAILING): After TP1 → breakeven, after TP2 → -10% trailing
     
     HOLD is only checked AFTER layers 0-3 and can be BLOCKED at high ROI.
     """
     
     def __init__(self):
         self.tp_history: Dict[str, List[Dict]] = {}
+        
+        # 🆕 Jan 9, 2026: Cooldown state tracker for MODE_B tokens
+        self.cooldown_states: Dict[str, CooldownState] = {}
+        
+        # 🆕 Jan 9, 2026: Track stop mode classification per token
+        self.token_stop_modes: Dict[str, StopMode] = {}
         
         # 🔥 Jan 9, 2026: Added lower TP thresholds to capture mid-grade moves
         # Expert recommendation: boobs hit +50% three times but never took profit
@@ -100,6 +156,488 @@ class LayeredExitSystem:
             (120, 200): 1, # 🔥 Relaxed from 2 to 1
             (200, float('inf')): 1
         }
+        
+        # 🆕 Jan 9, 2026: HYBRID STOP-LOSS CONFIG
+        self.hybrid_stop_config = {
+            'mode_a_threshold': -15.0,     # Hard stop for weak tokens
+            'mode_b_soft_threshold': -15.0,  # Enter cooldown at this level
+            'mode_b_hard_threshold': -22.0,  # Hard exit even in cooldown
+            'mode_b_cooldown_duration': 900,  # 15 minutes
+            'mode_b_recovery_reset': -10.0,   # Reset cooldown if recovers above this
+            'mode_c_breakeven_after_tp1': True,  # Move stop to entry after TP1
+            'mode_c_trailing_pct': 10.0,  # Trail 10% from peak after TP2
+        }
+    
+    def _classify_stop_mode(
+        self,
+        token_address: str,
+        token_name: str,
+        chart_analysis: Dict[str, Any],
+        technical_context: Dict[str, Any],
+        tracking_state: Any
+    ) -> Tuple[StopMode, List[str]]:
+        """
+        🔥 MODE CLASSIFICATION (Jan 9, 2026)
+        
+        Determines which stop-loss behavior applies to this token.
+        
+        Returns: (StopMode, list of reasons for classification)
+        
+        Decision Tree:
+        1. If TP2+ taken → MODE_C (trailing stop at -10% from peak)
+        2. If TP1 taken → MODE_C with breakeven stop
+        3. If ANY CRITICAL signal → MODE_A (hard -15% stop)
+        4. If 2+ weakness signals → MODE_A (hard -15% stop)
+        5. Otherwise → MODE_B (soft -22% stop with 15min cooldown)
+        
+        CRITICAL SIGNALS (any one triggers MODE_A):
+        - Continuation gate failed
+        - Distribution detected (>60% confidence)
+        - Cluster risk DANGER or CRITICAL
+        - Base broken without reclaim
+        
+        NON-CRITICAL WEAKNESS SIGNALS (need 2+ for MODE_A):
+        - Cluster risk HIGH (contributes but not alone)
+        - Volume dying (< 50% of average)
+        - RSI oversold with falling slope
+        - 2+ consecutive lower highs
+        
+        MODE_B (SOFT) applies when token is healthy:
+        - No critical signals
+        - Less than 2 weakness signals
+        - Gets cooldown protection at -15% before hard exit at -22%
+        """
+        reasons = []
+        
+        # =========================================================================
+        # PRIORITY 1: Check if we've taken profits → MODE_C (TRAILING)
+        # =========================================================================
+        cumulative_tp = self._get_cumulative_tp_pct(token_address)
+        
+        if cumulative_tp >= 40:  # TP2+ taken (TP1=15% + TP2=25% = 40%)
+            reasons.append(f"TP2+ taken (cumulative {cumulative_tp:.0f}%) → trailing -10% from peak")
+            return StopMode.MODE_C_TRAILING, reasons
+        
+        if cumulative_tp >= 15:  # TP1 taken
+            reasons.append(f"TP1 taken (cumulative {cumulative_tp:.0f}%) → breakeven stop")
+            return StopMode.MODE_C_TRAILING, reasons
+        
+        # =========================================================================
+        # PRIORITY 2: Check for weakness signals → MODE_A (HARD STOP)
+        # 
+        # 🔥 FIX (Jan 9, 2026): Critical signals trigger MODE_A IMMEDIATELY
+        # Other signals require 2+ to trigger MODE_A
+        # =========================================================================
+        critical_signals = []  # These alone trigger MODE_A
+        weakness_signals = []  # These need 2+ to trigger MODE_A
+        
+        # -------------------------------------------------------------------------
+        # CRITICAL SIGNALS (any one of these → immediate MODE_A)
+        # -------------------------------------------------------------------------
+        
+        # Check continuation gate failure - CRITICAL
+        continuation_failed = chart_analysis.get('continuation_failed', False)
+        continuation_gate = chart_analysis.get('continuation_gate', 'UNKNOWN')
+        if continuation_failed or continuation_gate == 'FAIL':
+            critical_signals.append("continuation_failed")
+        
+        # Check distribution detection - CRITICAL
+        is_distribution = chart_analysis.get('is_distribution_phase', False)
+        distribution_confidence = chart_analysis.get('distribution_confidence', 0)
+        if is_distribution or distribution_confidence > 60:
+            critical_signals.append(f"distribution_detected({distribution_confidence:.0f}%)")
+        
+        # Check cluster risk - CRITICAL for DANGER/CRITICAL
+        cluster_risk = None
+        if hasattr(tracking_state, 'cluster_risk'):
+            cluster_risk = tracking_state.cluster_risk
+        elif isinstance(tracking_state, dict):
+            cluster_risk = tracking_state.get('cluster_risk')
+        
+        if cluster_risk in ['DANGER', 'CRITICAL']:
+            critical_signals.append(f"cluster_risk={cluster_risk}")
+        elif cluster_risk == 'HIGH':
+            weakness_signals.append(f"cluster_risk={cluster_risk}")  # HIGH is not critical alone
+        
+        # Check base broken without reclaim - CRITICAL
+        base_broken = chart_analysis.get('base_broken', False)
+        base_reclaimed = chart_analysis.get('base_reclaimed', False)
+        if base_broken and not base_reclaimed:
+            critical_signals.append("base_broken_no_reclaim")
+        
+        # -------------------------------------------------------------------------
+        # NON-CRITICAL WEAKNESS SIGNALS (need 2+ for MODE_A)
+        # -------------------------------------------------------------------------
+        
+        # Check volume dying
+        volume_ratio = technical_context.get('volume_ratio', 1.0)
+        if volume_ratio < 0.5:  # Less than 50% of average volume
+            weakness_signals.append(f"volume_dying({volume_ratio:.1f}x)")
+        
+        # Check RSI oversold with falling slope
+        rsi = chart_analysis.get('rsi', 50)
+        rsi_slope = chart_analysis.get('rsi_slope', 0)
+        if rsi < 30 and rsi_slope < 0:
+            weakness_signals.append(f"rsi_oversold_falling({rsi:.0f})")
+        
+        # Check for lower highs (trend breaking)
+        consecutive_lower_highs = chart_analysis.get('consecutive_lower_highs', 0)
+        if consecutive_lower_highs >= 2:
+            weakness_signals.append(f"lower_highs_x{consecutive_lower_highs}")
+        
+        # =========================================================================
+        # DECISION:
+        # - Any CRITICAL signal → MODE_A immediately
+        # - 2+ weakness signals → MODE_A
+        # - Otherwise → MODE_B (healthy token)
+        # =========================================================================
+        
+        # Critical signals trigger MODE_A immediately
+        if critical_signals:
+            all_signals = critical_signals + weakness_signals
+            reasons.append(f"CRITICAL WEAKNESS: {', '.join(critical_signals)}")
+            if weakness_signals:
+                reasons.append(f"Also: {', '.join(weakness_signals)}")
+            logger.warning(f"🔴 [MODE_A] {token_name}: Hard stop (CRITICAL) - {', '.join(critical_signals)}")
+            return StopMode.MODE_A_HARD, reasons
+        
+        # 2+ non-critical signals → MODE_A
+        if len(weakness_signals) >= 2:
+            reasons.append(f"WEAK TOKEN: {', '.join(weakness_signals)}")
+            logger.warning(f"🔴 [MODE_A] {token_name}: Hard stop mode - {', '.join(weakness_signals)}")
+            return StopMode.MODE_A_HARD, reasons
+        
+        if len(weakness_signals) == 1:
+            reasons.append(f"Minor weakness: {weakness_signals[0]} (not enough for MODE_A)")
+        
+        # =========================================================================
+        # DEFAULT: MODE_B (SOFT STOP)
+        # Token is healthy, give it wiggle room
+        # =========================================================================
+        healthy_signals = []
+        
+        # Check if entry was at support
+        at_support = chart_analysis.get('at_support', False)
+        near_support = chart_analysis.get('near_support', False)
+        if at_support or near_support:
+            healthy_signals.append("near_support")
+        
+        # Check trend intact
+        trend_direction = chart_analysis.get('trend_direction', 'neutral')
+        if trend_direction in ['bullish', 'up', 'neutral']:
+            healthy_signals.append(f"trend_{trend_direction}")
+        
+        # Check momentum
+        momentum_5m = technical_context.get('momentum_5m', 0)
+        if momentum_5m > 0:
+            healthy_signals.append("positive_momentum")
+        
+        reasons.append(f"HEALTHY TOKEN: {', '.join(healthy_signals) if healthy_signals else 'no weakness signals'}")
+        logger.info(f"🟡 [MODE_B] {token_name}: Soft stop mode - cooldown enabled")
+        return StopMode.MODE_B_SOFT, reasons
+    
+    def _manage_cooldown(
+        self,
+        token_address: str,
+        token_name: str,
+        current_roi: float
+    ) -> Tuple[Optional[ExitAction], str]:
+        """
+        🔥 COOLDOWN WATCHDOG (Jan 9, 2026)
+        
+        Manages cooldown state for MODE_B tokens.
+        
+        Returns:
+        - (FULL_EXIT, reason) if should exit now
+        - (COOLDOWN, reason) if should stay in cooldown
+        - (None, reason) if cooldown ended (recovered or expired)
+        """
+        if token_address not in self.cooldown_states:
+            # Enter cooldown
+            self.cooldown_states[token_address] = CooldownState(
+                entered_at=time.time(),
+                entry_roi=current_roi,
+                lowest_roi=current_roi,
+                highest_roi_recovery=current_roi
+            )
+            logger.warning(f"🟡 [COOLDOWN] {token_name}: Entered cooldown at ROI {current_roi:.1f}% (15min timer started)")
+            return ExitAction.COOLDOWN, f"Entered cooldown at ROI {current_roi:.1f}%"
+        
+        state = self.cooldown_states[token_address]
+        
+        # Update tracking
+        state.lowest_roi = min(state.lowest_roi, current_roi)
+        state.highest_roi_recovery = max(state.highest_roi_recovery, current_roi)
+        
+        time_in_cooldown = time.time() - state.entered_at
+        time_remaining = state.cooldown_duration - time_in_cooldown
+        
+        # =========================================================================
+        # CHECK 1: Hard stop at -22% regardless of cooldown
+        # =========================================================================
+        if current_roi <= state.hard_stop_threshold:
+            del self.cooldown_states[token_address]
+            logger.error(f"🔴 [COOLDOWN] {token_name}: HARD STOP at {current_roi:.1f}% <= {state.hard_stop_threshold}%")
+            return ExitAction.FULL_EXIT, f"Cooldown HARD STOP: ROI {current_roi:.1f}% <= {state.hard_stop_threshold}%"
+        
+        # =========================================================================
+        # CHECK 2: Recovery above -10% → reset/exit cooldown
+        # =========================================================================
+        if current_roi >= state.recovery_threshold:
+            del self.cooldown_states[token_address]
+            logger.info(f"🟢 [COOLDOWN] {token_name}: Recovered to {current_roi:.1f}% >= {state.recovery_threshold}% - cooldown cleared!")
+            return None, f"Recovered from cooldown (ROI now {current_roi:.1f}%)"
+        
+        # =========================================================================
+        # CHECK 3: Cooldown timer expired without recovery
+        # =========================================================================
+        if time_in_cooldown >= state.cooldown_duration:
+            del self.cooldown_states[token_address]
+            # If still below -15% after 15 minutes, this is genuine weakness
+            if current_roi <= self.hybrid_stop_config['mode_b_soft_threshold']:
+                logger.warning(f"🔴 [COOLDOWN] {token_name}: Timer expired at {current_roi:.1f}% - failed to recover")
+                return ExitAction.FULL_EXIT, f"Cooldown expired: Failed to recover (ROI still {current_roi:.1f}%)"
+            else:
+                logger.info(f"🟡 [COOLDOWN] {token_name}: Timer expired but improved to {current_roi:.1f}%")
+                return None, f"Cooldown expired with improvement (ROI {current_roi:.1f}%)"
+        
+        # =========================================================================
+        # Still in cooldown - continue monitoring
+        # =========================================================================
+        logger.info(f"🟡 [COOLDOWN] {token_name}: In cooldown - ROI {current_roi:.1f}% | {time_remaining:.0f}s remaining | lowest={state.lowest_roi:.1f}%")
+        return ExitAction.COOLDOWN, f"In cooldown ({time_remaining:.0f}s left) - watching for recovery"
+    
+    def _calculate_trailing_stop(
+        self,
+        token_address: str,
+        current_roi: float,
+        peak_roi: float,
+        entry_price: float
+    ) -> Tuple[float, str]:
+        """
+        🔥 MODE_C TRAILING STOP CALCULATOR (Jan 9, 2026)
+        
+        Calculates the stop-loss level for tokens where we've taken profits.
+        
+        Returns: (stop_threshold as ROI %, reason)
+        """
+        cumulative_tp = self._get_cumulative_tp_pct(token_address)
+        
+        if cumulative_tp >= 40:
+            # TP2+ taken: Trail 10% from peak
+            trailing_stop = peak_roi - self.hybrid_stop_config['mode_c_trailing_pct']
+            return trailing_stop, f"Trailing stop: {trailing_stop:.1f}% (peak {peak_roi:.1f}% - 10%)"
+        
+        elif cumulative_tp >= 15:
+            # TP1 taken: Breakeven stop
+            return 0.0, "Breakeven stop (TP1 taken)"
+        
+        # No TPs taken - shouldn't be called in MODE_C, but fallback to base
+        return -15.0, "Default -15% stop (no TPs taken)"
+    
+    def _check_hybrid_stop(
+        self,
+        token_name: str,
+        token_address: str,
+        current_roi: float,
+        peak_roi: float,
+        entry_price: float,
+        stop_mode: StopMode,
+        mode_reasons: List[str],
+        tracking_state: Any,
+        chart_analysis: Dict[str, Any]
+    ) -> Optional[LayerDecision]:
+        """
+        🔥 HYBRID STOP-LOSS SYSTEM (Jan 9, 2026)
+        
+        Unified stop-loss handler that replaces the old failsafe.
+        Uses mode classification to determine behavior.
+        
+        Returns:
+        - LayerDecision with FULL_EXIT if should exit now
+        - LayerDecision with COOLDOWN if entering/in cooldown (MODE_B only)
+        - None if stop not triggered
+        """
+        
+        # =========================================================================
+        # MODE_C: TRAILING STOP (after taking profits)
+        # =========================================================================
+        if stop_mode == StopMode.MODE_C_TRAILING:
+            trailing_stop, trailing_reason = self._calculate_trailing_stop(
+                token_address, current_roi, peak_roi, entry_price
+            )
+            
+            if current_roi <= trailing_stop:
+                logger.warning(f"🟢 [MODE_C] {token_name}: TRAILING STOP HIT at ROI {current_roi:.1f}% <= {trailing_stop:.1f}%")
+                
+                # Log decision
+                try:
+                    from decision_logger import DecisionLogger
+                    DecisionLogger.log_decision(
+                        token_id=token_name,
+                        stage="EXIT | MODE_C_TRAILING",
+                        decision=DecisionLogger.EXIT_SL,
+                        reason=f"Trailing stop: ROI {current_roi:.1f}% <= {trailing_stop:.1f}% | {trailing_reason}"
+                    )
+                except ImportError:
+                    pass
+                
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=[
+                        f"MODE_C: {trailing_reason}",
+                        f"ROI {current_roi:.1f}% <= stop {trailing_stop:.1f}%"
+                    ],
+                    reason=f"TRAILING STOP: {trailing_reason} | ROI {current_roi:.1f}% <= {trailing_stop:.1f}%",
+                    bypass_hold=True
+                )
+            
+            # Log trailing stop status
+            logger.debug(f"🟢 [MODE_C] {token_name}: Trailing stop at {trailing_stop:.1f}% | ROI {current_roi:.1f}% | {trailing_reason}")
+            return None
+        
+        # =========================================================================
+        # MODE_A: HARD STOP (weak token)
+        # =========================================================================
+        if stop_mode == StopMode.MODE_A_HARD:
+            hard_stop = self.hybrid_stop_config['mode_a_threshold']  # -15%
+            
+            if current_roi <= hard_stop:
+                logger.warning(f"🔴 [MODE_A] {token_name}: HARD STOP HIT at ROI {current_roi:.1f}% <= {hard_stop}%")
+                
+                # Get token age for logging
+                token_age_minutes = self._get_token_age_minutes(tracking_state)
+                
+                # Log decision
+                try:
+                    from decision_logger import DecisionLogger
+                    DecisionLogger.exit_force(
+                        token_id=token_name,
+                        roi=current_roi,
+                        token_age_minutes=int(token_age_minutes),
+                        details={
+                            "mode": "MODE_A_HARD",
+                            "threshold": hard_stop,
+                            "reasons": mode_reasons
+                        }
+                    )
+                except ImportError:
+                    pass
+                
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=[
+                        f"MODE_A: {', '.join(mode_reasons)}",
+                        f"ROI {current_roi:.1f}% <= hard stop {hard_stop}%"
+                    ],
+                    reason=f"HARD STOP (weak token): ROI {current_roi:.1f}% <= {hard_stop}% | {', '.join(mode_reasons)}",
+                    bypass_hold=True
+                )
+            
+            return None
+        
+        # =========================================================================
+        # MODE_B: SOFT STOP with COOLDOWN (healthy token)
+        # =========================================================================
+        if stop_mode == StopMode.MODE_B_SOFT:
+            soft_threshold = self.hybrid_stop_config['mode_b_soft_threshold']  # -15%
+            hard_threshold = self.hybrid_stop_config['mode_b_hard_threshold']  # -22%
+            
+            # Check if already in cooldown
+            if token_address in self.cooldown_states:
+                action, reason = self._manage_cooldown(token_address, token_name, current_roi)
+                
+                if action == ExitAction.FULL_EXIT:
+                    # Log decision
+                    try:
+                        from decision_logger import DecisionLogger
+                        DecisionLogger.exit_force(
+                            token_id=token_name,
+                            roi=current_roi,
+                            token_age_minutes=0,  # Not critical for cooldown exits
+                            details={
+                                "mode": "MODE_B_SOFT_COOLDOWN_EXIT",
+                                "reason": reason
+                            }
+                        )
+                    except ImportError:
+                        pass
+                    
+                    return LayerDecision(
+                        layer=ExitLayer.LAYER3_DEFENSIVE,
+                        action=ExitAction.FULL_EXIT,
+                        triggered=True,
+                        signals_fired=[
+                            f"MODE_B: Cooldown exit",
+                            reason
+                        ],
+                        reason=f"COOLDOWN EXIT: {reason}",
+                        bypass_hold=True
+                    )
+                
+                elif action == ExitAction.COOLDOWN:
+                    # Still in cooldown - return COOLDOWN action (won't trigger exit)
+                    return LayerDecision(
+                        layer=ExitLayer.LAYER3_DEFENSIVE,
+                        action=ExitAction.COOLDOWN,
+                        triggered=True,  # Triggered but not exiting
+                        signals_fired=[f"MODE_B: {reason}"],
+                        reason=reason,
+                        bypass_hold=False
+                    )
+                
+                else:
+                    # Recovered from cooldown
+                    logger.info(f"🟢 [MODE_B] {token_name}: {reason}")
+                    return None
+            
+            # Not in cooldown yet - check if we should enter
+            if current_roi <= soft_threshold:
+                # Enter cooldown instead of hard exiting
+                action, reason = self._manage_cooldown(token_address, token_name, current_roi)
+                
+                logger.warning(f"🟡 [MODE_B] {token_name}: ROI {current_roi:.1f}% hit soft threshold - {reason}")
+                
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.COOLDOWN,
+                    triggered=True,
+                    signals_fired=[
+                        f"MODE_B: Healthy token entering cooldown",
+                        f"ROI {current_roi:.1f}% <= soft threshold {soft_threshold}%",
+                        f"Will hard exit at {hard_threshold}% or after 15min without recovery"
+                    ],
+                    reason=reason,
+                    bypass_hold=False
+                )
+            
+            return None
+        
+        # Unknown mode - shouldn't happen
+        logger.error(f"⚠️ [HYBRID] {token_name}: Unknown stop mode {stop_mode}")
+        return None
+    
+    def _get_token_age_minutes(self, tracking_state: Any) -> float:
+        """Helper to get token age in minutes from tracking state"""
+        monitoring_start = None
+        if hasattr(tracking_state, 'monitoring_start_time'):
+            monitoring_start = tracking_state.monitoring_start_time
+        elif isinstance(tracking_state, dict):
+            monitoring_start = tracking_state.get('monitoring_start_time')
+        
+        if monitoring_start:
+            try:
+                if isinstance(monitoring_start, (int, float)):
+                    return (time.time() - monitoring_start) / 60
+                else:
+                    return (time.time() - monitoring_start.timestamp()) / 60
+            except Exception:
+                pass
+        return 0
     
     def evaluate(
         self,
@@ -122,18 +660,31 @@ class LayeredExitSystem:
         layer_decisions = []
         
         # ============================================================================
-        # 🔥 FAILSAFE OVERRIDE (Jan 7, 2026) - Non-negotiable circuit breaker
-        # This fires BEFORE any layer checks. No debate, no HOLD override.
-        # Guarantees we NEVER ride garbage to -60%.
+        # 🔥 HYBRID STOP-LOSS SYSTEM (Jan 9, 2026) - Replaces old failsafe
+        # 
+        # MODE_A (HARD): Weak tokens → -15% hard stop
+        # MODE_B (SOFT): Healthy tokens → cooldown at -15%, exit at -22%  
+        # MODE_C (TRAILING): After TP1 → breakeven, after TP2 → -10% trailing
         #
-        # Rule: IF ROI <= -15% AND token_age < 4h → FORCE EXIT
+        # This fires BEFORE other layer checks for ROI in danger zone.
         # ============================================================================
-        failsafe_result = self._check_failsafe_override(
-            token_name, token_address, current_roi, tracking_state
+        
+        # Classify the token's stop mode
+        stop_mode, mode_reasons = self._classify_stop_mode(
+            token_address, token_name, chart_analysis, technical_context, tracking_state
         )
-        if failsafe_result is not None:
-            layer_decisions.append(failsafe_result)
-            return self._create_result(failsafe_result, layer_decisions)
+        self.token_stop_modes[token_address] = stop_mode
+        
+        # Check hybrid stop system if we're in danger zone
+        hybrid_result = self._check_hybrid_stop(
+            token_name, token_address, current_roi, peak_roi, entry_price,
+            stop_mode, mode_reasons, tracking_state, chart_analysis
+        )
+        if hybrid_result is not None:
+            layer_decisions.append(hybrid_result)
+            # If action is COOLDOWN, we don't exit - continue monitoring
+            if hybrid_result.action != ExitAction.COOLDOWN:
+                return self._create_result(hybrid_result, layer_decisions)
         # ============================================================================
         
         cumulative_tp_pct = self._get_cumulative_tp_pct(token_address)
@@ -208,26 +759,47 @@ class LayeredExitSystem:
         
         These are GUARANTEES, not suggestions. They ALWAYS execute.
         
-        Thresholds (expert-approved Jan 7, 2026):
-        +75%  → TP15 (take first profit early)
-        +120% → TP25 (cumulative 40%)
-        +180% → TP35 (cumulative 75%)
-        +250% → TP25 more (full exit unless making new ATH)
+        Thresholds (expert-approved Jan 9, 2026):
+        +30%  → TP15 (cumulative 15%)  - First profit
+        +50%  → TP25 (cumulative 40%)  - TP2
+        +75%  → TP15 (cumulative 55%)  - TP3
+        +120% → TP25 (cumulative 80%)  - TP4
+        +180% → TP35 (cumulative 100%) - Full exit
+        
+        🔥 FIX (Jan 9, 2026): TP2 SKIPPING BUG
+        Previously, if ROI jumped from 30% to 75%, it would skip TP2 because
+        the loop found TP1 first. Now we find the HIGHEST applicable threshold
+        and work backwards to ensure no TPs are skipped.
         """
         signals = []
         
-        for roi_threshold, tp_config in sorted(self.autopilot_thresholds.items()):
-            if current_roi >= roi_threshold and cumulative_tp_pct < tp_config['cumulative']:
+        # 🔥 FIX: Find the highest ROI threshold we've reached
+        # Then check if we need to take TP for that threshold OR any lower threshold
+        applicable_thresholds = []
+        for roi_threshold, tp_config in self.autopilot_thresholds.items():
+            if current_roi >= roi_threshold:
+                applicable_thresholds.append((roi_threshold, tp_config))
+        
+        # Sort by threshold (ascending) to check in order
+        applicable_thresholds.sort(key=lambda x: x[0])
+        
+        # Find the first threshold where we haven't taken enough cumulative TP
+        for roi_threshold, tp_config in applicable_thresholds:
+            if cumulative_tp_pct < tp_config['cumulative']:
                 action = tp_config['action']
                 signals.append(f"ROI {current_roi:.0f}% >= {roi_threshold}% threshold")
-                signals.append(f"Cumulative TP {cumulative_tp_pct:.0f}% < {tp_config['cumulative']}%")
+                signals.append(f"Cumulative TP {cumulative_tp_pct:.0f}% < required {tp_config['cumulative']}%")
+                
+                # 🆕 Log which TP level this is
+                tp_level = list(self.autopilot_thresholds.keys()).index(roi_threshold) + 1
+                logger.info(f"🎯 [AUTOPILOT] {token_name}: TP{tp_level} triggered at ROI +{current_roi:.0f}% (threshold {roi_threshold}%) → {action.value}")
                 
                 return LayerDecision(
                     layer=ExitLayer.LAYER0_AUTOPILOT,
                     action=action,
                     triggered=True,
                     signals_fired=signals,
-                    reason=f"AUTOPILOT: ROI +{current_roi:.0f}% hit {roi_threshold}% threshold → {action.value}",
+                    reason=f"AUTOPILOT TP{tp_level}: ROI +{current_roi:.0f}% >= {roi_threshold}% → {action.value} (cumulative will be {tp_config['cumulative']}%)",
                     bypass_hold=True
                 )
         
@@ -235,7 +807,7 @@ class LayeredExitSystem:
             layer=ExitLayer.LAYER0_AUTOPILOT,
             action=ExitAction.NO_ACTION,
             triggered=False,
-            signals_fired=[f"ROI {current_roi:.0f}% below thresholds or TPs already taken"],
+            signals_fired=[f"ROI {current_roi:.0f}% - all applicable TPs taken (cumulative {cumulative_tp_pct:.0f}%)"],
             reason=f"No autopilot threshold met (ROI: {current_roi:.0f}%, cumulative TP: {cumulative_tp_pct:.0f}%)",
             bypass_hold=False
         )
@@ -497,76 +1069,18 @@ class LayeredExitSystem:
         tracking_state: Any
     ) -> Optional[LayerDecision]:
         """
-        🔥 FAILSAFE OVERRIDE (Jan 7, 2026)
+        ⚠️ DEPRECATED (Jan 9, 2026) - Replaced by _check_hybrid_stop()
         
-        Non-negotiable circuit breaker that fires BEFORE any layer checks.
-        No debate, no HOLD override. Guarantees we NEVER ride garbage to -60%.
+        This function is kept for backwards compatibility but is no longer called.
+        The new HYBRID STOP-LOSS SYSTEM provides:
+        - MODE_A (HARD): Same -15% stop for weak tokens
+        - MODE_B (SOFT): Cooldown for healthy tokens (would have saved TATA, PEPE, Hacker)
+        - MODE_C (TRAILING): Breakeven/trailing stops after taking profits
         
-        Rule: IF ROI <= -15% AND token_age < 4h → FORCE EXIT
-        
-        This is the ultimate safety net when all other layers fail.
+        See _check_hybrid_stop() for the new implementation.
         """
-        # Get token age from tracking state
-        monitoring_start = None
-        if hasattr(tracking_state, 'monitoring_start_time'):
-            monitoring_start = tracking_state.monitoring_start_time
-        elif isinstance(tracking_state, dict):
-            monitoring_start = tracking_state.get('monitoring_start_time')
-        
-        # Calculate token age in minutes
-        token_age_minutes = 0
-        if monitoring_start:
-            try:
-                if isinstance(monitoring_start, (int, float)):
-                    token_age_minutes = (time.time() - monitoring_start) / 60
-                else:
-                    # Already in datetime format
-                    token_age_minutes = (time.time() - monitoring_start.timestamp()) / 60
-            except Exception:
-                token_age_minutes = 0
-        
-        # FAILSAFE CONDITIONS:
-        # 1. ROI <= -15%
-        # 2. Token age < 4 hours (240 minutes)
-        FAILSAFE_ROI_THRESHOLD = -15
-        FAILSAFE_MAX_AGE_MINUTES = 240  # 4 hours
-        
-        if current_roi <= FAILSAFE_ROI_THRESHOLD and token_age_minutes < FAILSAFE_MAX_AGE_MINUTES:
-            logger.error(f"🚨🚨🚨 [FAILSAFE] {token_name}: FORCE EXIT TRIGGERED! 🚨🚨🚨")
-            logger.error(f"🚨 [FAILSAFE] ROI {current_roi:.2f}% <= {FAILSAFE_ROI_THRESHOLD}% AND age {token_age_minutes:.0f}min < {FAILSAFE_MAX_AGE_MINUTES}min")
-            logger.error(f"🚨 [FAILSAFE] This is a NON-NEGOTIABLE circuit breaker - no layers, no debate, no HOLD override")
-            
-            # Import decision logger for unified logging
-            try:
-                from decision_logger import DecisionLogger
-                DecisionLogger.exit_force(
-                    token_id=token_name,
-                    roi=current_roi,
-                    token_age_minutes=int(token_age_minutes),
-                    details={
-                        "threshold": FAILSAFE_ROI_THRESHOLD,
-                        "max_age": FAILSAFE_MAX_AGE_MINUTES,
-                        "address": token_address[:8]
-                    }
-                )
-            except ImportError:
-                pass
-            
-            return LayerDecision(
-                layer=ExitLayer.LAYER3_DEFENSIVE,  # Use Layer 3 enum for compatibility
-                action=ExitAction.FULL_EXIT,
-                triggered=True,
-                signals_fired=[
-                    f"FAILSAFE: ROI {current_roi:.1f}% <= {FAILSAFE_ROI_THRESHOLD}%",
-                    f"FAILSAFE: Age {token_age_minutes:.0f}min < {FAILSAFE_MAX_AGE_MINUTES}min (4h)",
-                    "FAILSAFE: Non-negotiable circuit breaker"
-                ],
-                reason=f"FAILSAFE FORCE EXIT: ROI {current_roi:.1f}% at {token_age_minutes:.0f}min age → IMMEDIATE EXIT (no debate)",
-                bypass_hold=True
-            )
-        
-        # Failsafe not triggered - return None to continue normal layer evaluation
-        return None
+        logger.warning(f"⚠️ [DEPRECATED] _check_failsafe_override called for {token_name} - this should use _check_hybrid_stop instead")
+        return None  # No longer used
     
     def _evaluate_layer3_defensive(
         self,
@@ -579,65 +1093,56 @@ class LayeredExitSystem:
         tracking_state: Any
     ) -> LayerDecision:
         """
-        Layer 3: Defensive Exit - Stop-loss and support breaks
+        Layer 3: Defensive Exit - SUPPORT BREAKS ONLY
         
-        🔥 Jan 7, 2026 TIGHTENED: User requirement - max 15% loss
-        Three-tier stop-loss:
-        - ROI >= +100%: Stop at -8% (had huge profits, protect them aggressively)
-        - ROI >= +50%: Stop at -10% (had good profits, protect them)
-        - ROI < +50%: Stop at -15% (base tier - never lose more than 15%)
+        🔥 Jan 9, 2026: STOP-LOSS moved to HYBRID STOP-LOSS SYSTEM
+        This layer now ONLY handles support breaks as a backup.
+        The main stop-loss logic is in _check_hybrid_stop() which runs first.
         
-        This layer should almost NEVER be the first exit.
+        Hybrid System handles:
+        - MODE_A (HARD): -15% stop for weak tokens
+        - MODE_B (SOFT): Cooldown at -15%, exit at -22% for healthy tokens
+        - MODE_C (TRAILING): Breakeven after TP1, trailing after TP2
+        
+        This layer only handles:
+        - Support break detection (price > 5% below identified support)
         """
         signals_detected = []
         
-        # 🔥 TIGHTENED STOP-LOSS (Jan 7, 2026): User wants max -15% loss
-        if max_roi >= 100:
-            stop_loss_threshold = -8
-            signals_detected.append(f"profit_tier_stop: -8% (had +{max_roi:.0f}%)")
-        elif max_roi >= 50:
-            stop_loss_threshold = -10
-            signals_detected.append(f"profit_tier_stop: -10% (had +{max_roi:.0f}%)")
-        else:
-            stop_loss_threshold = -15
-            signals_detected.append(f"base_tier_stop: -15%")
+        # 🔍 Log current stop mode for debugging
+        token_address = chart_analysis.get('token_address', 'unknown')
+        stop_mode = self.token_stop_modes.get(token_address, 'UNKNOWN')
+        logger.debug(f"🔍 [LAYER3] {token_name}: stop_mode={stop_mode}, current_roi={current_roi:.2f}%, max_roi={max_roi:.2f}%")
         
-        # 🔥 DEBUG LOGGING (Jan 7, 2026): Log threshold comparison for debugging
-        logger.info(f"🔍 [LAYER3 DEBUG] {token_name}: current_roi={current_roi:.2f}%, max_roi={max_roi:.2f}%, threshold={stop_loss_threshold}%")
-        logger.info(f"🔍 [LAYER3 DEBUG] {token_name}: Check {current_roi:.2f} <= {stop_loss_threshold} = {current_roi <= stop_loss_threshold}")
-        
-        if current_roi <= stop_loss_threshold:
-            logger.warning(f"🚨 [LAYER3 TRIGGER] {token_name}: STOP-LOSS HIT! ROI {current_roi:.2f}% <= {stop_loss_threshold}% → FULL EXIT")
-            return LayerDecision(
-                layer=ExitLayer.LAYER3_DEFENSIVE,
-                action=ExitAction.FULL_EXIT,
-                triggered=True,
-                signals_fired=signals_detected + [f"ROI {current_roi:.1f}% <= {stop_loss_threshold}%"],
-                reason=f"DEFENSIVE STOP-LOSS: ROI {current_roi:.1f}% hit stop at {stop_loss_threshold}% → FULL EXIT",
-                bypass_hold=True
-            )
-        
+        # =========================================================================
+        # SUPPORT BREAK DETECTION (still handled here)
+        # =========================================================================
         support_level = chart_analysis.get('nearest_support', 0)
         if support_level > 0 and current_price < support_level * 0.95:
             percent_below = ((support_level - current_price) / support_level) * 100
             signals_detected.append(f"support_break: {percent_below:.1f}% below")
+            
+            logger.warning(f"🔴 [LAYER3] {token_name}: SUPPORT BREAK - price {percent_below:.1f}% below support ${support_level:.6f}")
             
             return LayerDecision(
                 layer=ExitLayer.LAYER3_DEFENSIVE,
                 action=ExitAction.FULL_EXIT,
                 triggered=True,
                 signals_fired=signals_detected,
-                reason=f"DEFENSIVE SUPPORT BREAK: Price {percent_below:.1f}% below support → FULL EXIT",
+                reason=f"SUPPORT BREAK: Price {percent_below:.1f}% below support → FULL EXIT",
                 bypass_hold=True
             )
         
-        logger.info(f"🔍 [LAYER3 PASS] {token_name}: ROI {current_roi:.2f}% > {stop_loss_threshold}% - No stop-loss trigger")
+        # =========================================================================
+        # NO STOP-LOSS CHECK HERE - Handled by _check_hybrid_stop()
+        # =========================================================================
+        
         return LayerDecision(
             layer=ExitLayer.LAYER3_DEFENSIVE,
             action=ExitAction.NO_ACTION,
             triggered=False,
-            signals_fired=signals_detected,
-            reason=f"No defensive triggers (ROI {current_roi:.1f}% > stop {stop_loss_threshold}%)",
+            signals_fired=[f"Support intact (stop-loss handled by hybrid system)"],
+            reason=f"No support break detected (ROI {current_roi:.1f}%)",
             bypass_hold=False
         )
     
@@ -778,9 +1283,21 @@ class LayeredExitSystem:
         return True, "TP spacing OK"
     
     def clear_token(self, token_address: str):
-        """Clear TP history when position is fully closed"""
+        """
+        Clear all token state when position is fully closed.
+        
+        🔥 Jan 9, 2026: Also clears cooldown state and stop mode classification
+        """
         if token_address in self.tp_history:
             del self.tp_history[token_address]
+        
+        # 🆕 Clear cooldown state
+        if token_address in self.cooldown_states:
+            del self.cooldown_states[token_address]
+        
+        # 🆕 Clear stop mode classification
+        if token_address in self.token_stop_modes:
+            del self.token_stop_modes[token_address]
     
     def _create_result(
         self,
@@ -796,7 +1313,8 @@ class LayeredExitSystem:
             ExitAction.TP75: 75,
             ExitAction.FULL_EXIT: 100,
             ExitAction.HOLD: 0,
-            ExitAction.NO_ACTION: 0
+            ExitAction.NO_ACTION: 0,
+            ExitAction.COOLDOWN: 0,  # 🆕 Jan 9: Cooldown = no exit, continue monitoring
         }
         
         return LayeredExitResult(

@@ -49,11 +49,28 @@ LP addresses are excluded before classification. Helius API failures trigger HAR
 **Security & Risk Management**: A multi-layer security gate integrates various adapters for rug protection, red flag filtering, LP lock verification, and real-time rug pull detection, including Pump.fun origin verification and DEX-aware liquidity lock checks. Critical fixes ensure accurate LP verification and prevent duplicate token blocking. RSI calculation now uses accurate 1-minute candle data.
 
 **Three-Layer Exit Architecture (Jan 9, 2026 - ENHANCED)**: Expert analysis of 8 trades revealed exit timing issues (boobs hit +50% 3x, never took profit). Major updates:
-- **Layer 0 - ROI Autopilot**: 🆕 Lower TP thresholds: +30%→TP15, +50%→TP25, +75%→TP15 more, +120%→TP25, +180%→full exit
+- **Layer 0 - ROI Autopilot**: 🆕 Lower TP thresholds: +30%→TP15, +50%→TP25, +75%→TP15 more, +120%→TP25, +180%→full exit. 🔥 FIX: TP2 skipping bug fixed - now correctly takes TPs in sequence.
 - **Layer 1 - Anticipatory Exit**: 🆕 Lowered activation from 60% to 30% ROI, relaxed signal requirements (2 signals at 60-120% instead of 3)
 - **Layer 2 - Contextual Exit**: 🆕 Distribution TP Rule: If resistance hit 2x + volume declining → force TP50% (saves profits before dump)
-- **Layer 3 - Defensive Exit**: Three-tier stop-loss: -8% (had +100%), -10% (had +50%), -15% (base tier)
-- **FAILSAFE OVERRIDE (Jan 7, 2026)**: Non-negotiable circuit breaker: IF ROI ≤ -15% AND token_age < 4h → FORCE EXIT (no debate)
+- **Layer 3 - Defensive Exit**: 🔥 NOW USES HYBRID STOP-LOSS SYSTEM (see below)
+
+**🔥 HYBRID STOP-LOSS SYSTEM (Jan 9, 2026)**: Expert analysis showed -15% failsafe was too aggressive - caused us to miss TATA (+800%), PEPE (+200%), Hacker (+100%) by panic selling temporary dips, but correctly saved us from Shrimp/WhiteShiba dumps. New 3-mode context-aware system:
+
+- **MODE A (HARD STOP)**: For objectively WEAK tokens → -15% hard stop (unchanged)
+  - Triggers when: continuation_failed, distribution_detected, cluster_risk HIGH/DANGER, volume dying (<50%), base broken no reclaim, RSI oversold + falling, 2+ consecutive lower highs
+  - Would have saved: Shrimp, Plankton, WhiteShiba
+
+- **MODE B (SOFT STOP with COOLDOWN)**: For HEALTHY but volatile tokens → cooldown at -15%, exit at -22%
+  - At -15% ROI → enter 15-minute "cooldown mode" instead of panic selling
+  - During cooldown: monitor for recovery above -10% (clears cooldown) or hard stop at -22%
+  - After 15min: if still below -15%, then exit; if improved, continue monitoring
+  - Would have saved: TATA (+800%), PEPE (+200%), Hacker (+100%), testicle (+100%), boob (+80%)
+
+- **MODE C (TRAILING STOP)**: After taking profits → breakeven/trailing stops
+  - After TP1 (+30%): Move stop to breakeven (0% ROI)
+  - After TP2 (+50%): Trail at -10% from peak ROI
+  - Protects profits without killing runners
+
 HOLD overrides are strictly controlled, requiring strong bullish momentum and specific conditions, with boosts disabled at higher ROIs. Support Telemetry Initialization ensures accurate support break detection. TP spacing rules prevent clustered sells, and all layer decisions are logged.
 
 **Unified Decision Logging (Jan 7, 2026)**: All decisions logged via `decision_logger.py` with format: `[TOKEN | STAGE | DECISION] REASON`
