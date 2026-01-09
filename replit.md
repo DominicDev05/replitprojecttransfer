@@ -29,9 +29,9 @@ Conviction scoring uses a weighted 5-factor model: Historical ROI, Security, S/R
 
 **Critical Entry Gate Fixes (Jan 9, 2026)**: Expert analysis of 8 trades (7 losses, 1 perfect win) identified 5 critical failures. Implemented fixes:
 - **Past Pump Gate**: Block if +60% in 30min, +100% in 60min, or any 5m candle >35% (would have blocked KAMIYO, BLACKFISH)
-- **P&D History Gate**: Block if token did +150% pump then -50% dump, or has 2+ vertical dumps >-30% (would have blocked GREENLAND, FREN, NiggaWhale)
+- **P&D History Gate**: Block if token did +150% pump then -50% dump, or has 2+ vertical dumps >-30%. Uses 4-hour lookback window (would have blocked GREENLAND, FREN, NiggaWhale)
 - **Pump Speed Gate**: Tightened thresholds from +80%/20min to +60%/20min, and +120%/40min to +100%/40min
-- **All Gates FAIL-CLOSED**: Missing data now triggers REJECT (not pass) - "When in doubt, block"
+- **Smart FAIL-CLOSED**: Gates BLOCK on missing data for old tokens (>60min) but PASS for new tokens (<60min) where data gaps are expected. Prevents both false blocks on new launches AND entries without proper analysis.
 
 **Holder Analysis (Jan 9, 2026 - TIGHTENED)**: Expert analysis of MEMEMIND cluster revealed thresholds were too permissive. Updated:
 - **TYPE_A (Natural)**: Largest ≤10%, Top10 ≤50%, No cluster >10% (was 20%) → PASS

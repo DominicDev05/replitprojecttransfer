@@ -377,13 +377,45 @@ class LayeredExitSystem:
         rejection_count = chart_analysis.get('resistance_rejection_count', 0)
         volume_declining = technical_context.get('volume_declining', False) or chart_analysis.get('volume_declining', False)
         
-        # 🆕 DISTRIBUTION TP RULE (Jan 9, 2026): Expert recommendation
+        # 🆕 DISTRIBUTION TP RULE (Jan 9, 2026 v2): Expert recommendation
         # If hit resistance 2x + volume declining → This is distribution, exit NOW
         # boobs hit +50% THREE times and we never took profit - this would have saved it
         
-        # Count resistance hits from multiple sources
+        # 🔥 ROBUST REJECTION COUNTING: Multiple sources to detect repeated failures
+        # Problem: chart_analysis['resistance_rejection_count'] may be 0 even when rejections happened
+        # Solution: Use multiple indicators to infer rejection count
+        
+        # Source 1: Explicit rejection count from chart analysis
+        inferred_rejection_count = rejection_count
+        
+        # Source 2: If at resistance now, that's at least 1
         if at_resistance:
-            rejection_count = max(rejection_count, 1)  # At least 1 if we're at resistance
+            inferred_rejection_count = max(inferred_rejection_count, 1)
+        
+        # Source 3: Consecutive lower highs = repeated failures to break resistance
+        consecutive_lower_highs = chart_analysis.get('consecutive_lower_highs', 0)
+        if consecutive_lower_highs >= 1:
+            inferred_rejection_count = max(inferred_rejection_count, consecutive_lower_highs + 1)
+        
+        # Source 4: If we've hit high ROI multiple times (peak tracking)
+        peak_roi = chart_analysis.get('peak_roi', current_roi)
+        times_near_peak = chart_analysis.get('times_near_peak', 0)
+        # If current ROI is within 10% of peak and we've been here before, count as rejection
+        if peak_roi > 0 and current_roi >= (peak_roi * 0.9):
+            if times_near_peak >= 2:
+                inferred_rejection_count = max(inferred_rejection_count, times_near_peak)
+        
+        # Source 5: RSI divergence - price trying to go up but RSI not confirming
+        bearish_divergence = technical_context.get('bearish_divergence', False) or chart_analysis.get('bearish_divergence', False)
+        if bearish_divergence and at_resistance:
+            inferred_rejection_count = max(inferred_rejection_count, 2)  # Divergence = strong rejection signal
+        
+        # Use the inferred count
+        rejection_count = inferred_rejection_count
+        
+        # Log the rejection count for debugging
+        if rejection_count >= 1:
+            logger.info(f"   🔍 [LAYER2] {token_name}: Inferred rejection count = {rejection_count} (sources: chart={chart_analysis.get('resistance_rejection_count', 0)}, at_res={at_resistance}, lower_highs={consecutive_lower_highs})")
         
         # 🔥 PRIORITY CHECK: Distribution detection (exits immediately if triggered)
         if rejection_count >= 2:

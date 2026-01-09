@@ -1067,12 +1067,14 @@ class EntryGates:
         threshold_60min = self.config.get('past_pump_60min_threshold_pct', 100.0)
         threshold_5m_candle = self.config.get('past_pump_5min_candle_threshold_pct', 35.0)
         
-        # 🔥 SMART FAIL-CLOSED: New tokens may have <10 candles - that's OK for fresh entries
-        # Only BLOCK if token is >30 min old AND still has insufficient data (API failure)
+        # 🔥 SMART FAIL-CLOSED (Jan 9, 2026 v2): New tokens may have <10 candles - that's OK for fresh entries
+        # Only BLOCK if token is >60 min old AND still has insufficient data (API failure)
+        # Architect feedback: 30 min was too aggressive, discovery often happens at 30-45 min
         token_age_minutes = token_data.get('token_age_minutes', 0) or 0
         if not candle_data or len(candle_data) < 10:
-            # If token is very new (<30 min), allow entry - can't have past pump if just launched
-            if token_age_minutes < 30:
+            # If token is new (<60 min), allow entry - can't have past pump if recently launched
+            # Discovery typically happens 30-60 min after launch, data may still be populating
+            if token_age_minutes < 60:
                 logger.info(f"   ✅ Past Pump Gate [{token_name}]: New token ({token_age_minutes:.0f}min old), insufficient data is expected - PASS")
                 return True, ""
             # If token is old but no data, block (likely API failure)
@@ -1185,14 +1187,18 @@ class EntryGates:
         # 🔥 Jan 9, 2026: Only look at P&D cycles within recent window (default 4 hours = 240 candles for 1m data)
         pnd_lookback_candles = self.config.get('pnd_lookback_candles', 240)
         
-        # 🔥 SMART FAIL-CLOSED: Same as past pump gate - allow new tokens
+        # 🔥 SMART FAIL-CLOSED (Jan 9, 2026 v3): Allow new tokens unconditionally
+        # P&D cycle requires time for pump AND dump - tokens <90 min can't have completed a P&D cycle
         token_age_minutes = token_data.get('token_age_minutes', 0) or 0
+        
+        # NEW: Short-circuit PASS for ALL tokens <90 min - P&D detection not applicable
+        if token_age_minutes < 90:
+            logger.info(f"   ✅ P&D History Gate [{token_name}]: New token ({token_age_minutes:.0f}min old), no P&D cycle possible yet - PASS")
+            return True, ""
+        
+        # For older tokens, require candle data
         if not candle_data or len(candle_data) < 30:
-            # If token is very new (<60 min), P&D cycle isn't possible yet - PASS
-            if token_age_minutes < 60:
-                logger.info(f"   ✅ P&D History Gate [{token_name}]: New token ({token_age_minutes:.0f}min old), no P&D cycle possible yet - PASS")
-                return True, ""
-            # If token is old but no data, block (likely API failure)
+            # Token is old but no data, block (likely API failure)
             reason = "PND_HISTORY_NO_DATA: Token is {:.0f}min old but no candle history - BLOCKED for safety".format(token_age_minutes)
             logger.warning(f"   🚫 P&D History Gate [{token_name}]: {reason}")
             return False, reason
