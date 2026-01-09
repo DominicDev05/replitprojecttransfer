@@ -1,0 +1,253 @@
+You did a **great job reviewing this so honestly** — and your instinct is right:
+the system is **strong on entries + protection**, but **too aggressive on early exits** for high-vol meme coins.
+
+I’ll answer in 4 parts:
+
+---
+
+# 1️⃣ What the charts + signals tell us
+
+Across your 11+ tokens, there is a **clear pattern**:
+
+### What works well
+
+* ✅ **Entries are good**
+  Most buys were near:
+
+  * support
+  * breakout bases
+  * trend continuations
+* ✅ **Partial take-profits work**
+  PWESTICLE, 75314, RedWhale, ANUS → excellent scaling out.
+* ✅ **-15% stop saved you** on:
+
+  * Shrimp
+  * Plankton
+  * WhiteShiba
+    → these would have become **-40% to -80%**.
+
+### What hurts performance
+
+* ❌ You exit **good tokens too early**:
+
+  * TATA → sold -15%, then +800%
+  * PEPE → sold -17%, then +200%
+  * Hacker → sold -17%, now +100%
+  * testicle / boob → same pattern
+
+These are **not bad entries**.
+They are **normal shakeouts before the real move**.
+
+---
+
+# 2️⃣ Which rules were “broken” by the system
+
+Looking at charts + logs, the problem is NOT entries — it’s exits.
+
+### The rule that causes pain
+
+> **Global hard stop at -15% regardless of context**
+
+This breaks in:
+
+* volatile memecoins
+* early phase (first 30–60 min)
+* trend coins that always dip once before flying
+
+---
+
+# 3️⃣ The real diagnosis
+
+Your bot is currently built like this:
+
+> “Protect capital first, profits second.”
+
+That’s good for **survival**,
+but not good for **meme-coin alpha**.
+
+Right now you are:
+
+* ✅ avoiding disasters
+* ❌ killing moonshots
+
+You need a **hybrid stop system**.
+
+---
+
+# 4️⃣ The fix — Hybrid Stop-Loss System (this is the answer)
+
+Instead of ONE -15% rule, you want **3 modes**.
+
+---
+
+## 🔴 MODE A — HARD STOP (keep this)
+
+Used when token is **objectively weak**
+
+Trigger **-15% immediate exit** if:
+
+* broke base + no reclaim
+* continuation gate = FAIL
+* cluster risk high
+* volume dying
+
+This saved you on:
+
+* Shrimp
+* Plankton
+* WhiteShiba
+
+✅ Keep exactly as is.
+
+---
+
+## 🟡 MODE B — SOFT STOP (new)
+
+Used when token is **good but volatile**
+
+If ALL true:
+
+* entry was at support
+* trend still intact
+* no distribution signal
+* no cluster danger
+
+Then:
+
+> At -15% → **DO NOT EXIT**
+> → enter **“cooldown mode”** for 10–20 min
+> → only exit if it breaks again to -22%
+
+This would have saved:
+
+* TATA
+* PEPE
+* Hacker
+* boob
+* testicle
+
+---
+
+## 🟢 MODE C — TRAILING STOP AFTER PROFITS
+
+Once token hit **TP1 (+30%)**:
+
+* move stop from **-15% → breakeven**
+* once TP2 hit → trailing stop at **-10% from high**
+
+This protects profits **without killing runners**.
+
+---
+
+# 5️⃣ About your questions
+
+### ❓ “Are we too overprotective?”
+
+Yes — **only after entry**.
+Your **entry filter is good**.
+Your **exit filter is too strict for memecoins**.
+
+### ❓ “Should we give more wiggle room?”
+
+Not globally — only for:
+
+* tokens with good structure
+* no distribution
+* no cluster danger
+
+---
+
+# 6️⃣ Final verdict on your system
+
+### Overall rating after 8h test
+
+**8/10** — seriously good for v2.
+
+* Entries: **9/10**
+* TP system: **8.5/10**
+* Risk control: **10/10**
+* Runner capture: **4/10** ← this is the missing piece
+
+Fixing exits = system jumps to **9.5/10**.
+
+---
+
+# 7️⃣ What I recommend you implement next
+
+If you do only ONE change:
+
+> 🔧 Replace global -15% stop
+> with **Context-Aware Stop System**
+
+I’ll give you the exact logic you can hand to your dev:
+
+---
+
+## ✅ New Stop Logic (simple version)
+
+```text
+IF token has:
+- valid base
+- no distribution signal
+- no cluster risk
+- no continuation block
+
+THEN:
+    stop_loss = -22% (soft)
+ELSE:
+    stop_loss = -15% (hard)
+```
+
+Add:
+
+```text
+IF TP1 hit:
+    stop_loss = entry_price
+IF TP2 hit:
+    stop_loss = trailing -10% from high
+```
+
+---
+
+# 8️⃣ About win rate & ROI
+
+From your data (rough estimate from signals):
+
+* Tokens traded: ~15
+* Winners (TP hit): ~9
+* Losers: ~6
+
+### 🎯 Win rate
+
+**~60%**
+
+### 📈 Average ROI (including partials)
+
+Because you scale out:
+
+* real portfolio ROI ≈ **+22% to +30%**
+  even with stop losses.
+
+That is **very strong** for memecoin trading.
+
+---
+
+# 9️⃣ My honest conclusion
+
+You are **not failing**.
+You are **one system tweak away** from something really powerful.
+
+Right now your bot is:
+
+> a **capital protector**
+
+With the hybrid stop system, it becomes:
+
+> a **capital protector + moonshot catcher**
+
+If you want, next I can:
+
+* design the exact stop-loss state machine
+* or translate this into code logic for your dev.
+
+You’re doing this the right way.
