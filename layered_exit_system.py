@@ -81,16 +81,23 @@ class LayeredExitSystem:
     def __init__(self):
         self.tp_history: Dict[str, List[Dict]] = {}
         
+        # 🔥 Jan 9, 2026: Added lower TP thresholds to capture mid-grade moves
+        # Expert recommendation: boobs hit +50% three times but never took profit
+        # because the lowest threshold was 75%. Now we start taking profits at +30%.
         self.autopilot_thresholds = {
-            75: {'action': ExitAction.TP15, 'cumulative': 15},
-            120: {'action': ExitAction.TP25, 'cumulative': 40},
-            180: {'action': ExitAction.TP35, 'cumulative': 75},
-            250: {'action': ExitAction.TP25, 'cumulative': 100},
+            30: {'action': ExitAction.TP15, 'cumulative': 15},   # 🆕 First profit at +30%
+            50: {'action': ExitAction.TP25, 'cumulative': 40},   # 🆕 More at +50% (would have saved boobs)
+            75: {'action': ExitAction.TP15, 'cumulative': 55},   # Original threshold, now TP15 more
+            120: {'action': ExitAction.TP25, 'cumulative': 80},  # Adjusted cumulative
+            180: {'action': ExitAction.TP35, 'cumulative': 100}, # Full exit at +180%
         }
         
+        # 🔥 Jan 9, 2026: Relaxed anticipatory signals at lower ROI ranges
+        # Since we now take profits earlier, we can be more aggressive with anticipatory exits
         self.anticipatory_signal_requirements = {
-            (60, 120): 3,
-            (120, 200): 2,
+            (30, 60): 3,   # 🆕 Added - at lower ROI, need 3 signals
+            (60, 120): 2,  # 🔥 Relaxed from 3 to 2
+            (120, 200): 1, # 🔥 Relaxed from 2 to 1
             (200, float('inf')): 1
         }
     
@@ -246,22 +253,24 @@ class LayeredExitSystem:
         """
         Layer 1: Anticipatory Exit - Sell INTO strength, not AFTER weakness
         
-        Active when ROI >= 60%
+        🔥 Jan 9, 2026: Lowered activation from 60% to 30% to match new TP thresholds
+        Active when ROI >= 30%
         
         Signal requirements (ROI-scaled):
-        - 60-120%: 3 signals required
-        - 120-200%: 2 signals required  
+        - 30-60%: 3 signals required
+        - 60-120%: 2 signals required (relaxed from 3)
+        - 120-200%: 1 signal (relaxed from 2)
         - 200%+: 1 strong signal
         
         NO HOLD override allowed at this layer.
         """
-        if current_roi < 60:
+        if current_roi < 30:
             return LayerDecision(
                 layer=ExitLayer.LAYER1_ANTICIPATORY,
                 action=ExitAction.NO_ACTION,
                 triggered=False,
-                signals_fired=[f"ROI {current_roi:.0f}% < 60% - Layer 1 not active"],
-                reason="Anticipatory layer requires ROI >= 60%",
+                signals_fired=[f"ROI {current_roi:.0f}% < 30% - Layer 1 not active"],
+                reason="Anticipatory layer requires ROI >= 30%",
                 bypass_hold=False
             )
         
@@ -334,21 +343,27 @@ class LayeredExitSystem:
         """
         Layer 2: Contextual Exit - Structure weakening
         
-        Active when ROI >= 30%
+        🔥 Jan 9, 2026: Enhanced with Distribution TP Rule per expert
+        Active when ROI >= 20% (lowered from 30% to catch distribution earlier)
         
         Triggers:
         - Negative trendline forming
-        - Rejection at resistance
+        - Rejection at resistance (2x fails = distribution TP)
         - Failure to make higher highs
         - Repeated support tests
+        
+        🆕 DISTRIBUTION TP RULE (Expert recommendation):
+        If price hits same resistance 2x, fails to break, AND volume drops → TP50%
+        This would have saved the boobs trade which hit +50% three times.
         """
-        if current_roi < 30:
+        # 🔥 Lowered activation threshold from 30% to 20%
+        if current_roi < 20:
             return LayerDecision(
                 layer=ExitLayer.LAYER2_CONTEXTUAL,
                 action=ExitAction.NO_ACTION,
                 triggered=False,
-                signals_fired=[f"ROI {current_roi:.0f}% < 30% - Layer 2 not active"],
-                reason="Contextual layer requires ROI >= 30%",
+                signals_fired=[f"ROI {current_roi:.0f}% < 20% - Layer 2 not active"],
+                reason="Contextual layer requires ROI >= 20%",
                 bypass_hold=False
             )
         
@@ -360,8 +375,40 @@ class LayeredExitSystem:
         
         at_resistance = chart_analysis.get('at_resistance', False)
         rejection_count = chart_analysis.get('resistance_rejection_count', 0)
-        if at_resistance and rejection_count >= 2:
-            signals_detected.append("resistance_rejection")
+        volume_declining = technical_context.get('volume_declining', False) or chart_analysis.get('volume_declining', False)
+        
+        # 🆕 DISTRIBUTION TP RULE (Jan 9, 2026): Expert recommendation
+        # If hit resistance 2x + volume declining → This is distribution, exit NOW
+        # boobs hit +50% THREE times and we never took profit - this would have saved it
+        
+        # Count resistance hits from multiple sources
+        if at_resistance:
+            rejection_count = max(rejection_count, 1)  # At least 1 if we're at resistance
+        
+        # 🔥 PRIORITY CHECK: Distribution detection (exits immediately if triggered)
+        if rejection_count >= 2:
+            signals_detected.append(f"resistance_rejection_x{rejection_count}")
+            
+            # If volume is declining OR we've hit resistance 3+ times, this is distribution
+            # boobs hit 50% THREE times - even without explicit volume data, 3x rejection = exit
+            if volume_declining or rejection_count >= 3:
+                if volume_declining:
+                    signals_detected.append("distribution_volume_decline")
+                logger.warning(f"   🔔 [LAYER2] {token_name}: Distribution detected - {rejection_count}x resistance rejection" + (" + volume decline" if volume_declining else " (3x rejection threshold)"))
+                # Force immediate TP50 regardless of other signals
+                return LayerDecision(
+                    layer=ExitLayer.LAYER2_CONTEXTUAL,
+                    action=ExitAction.TP50,
+                    triggered=True,
+                    signals_fired=signals_detected,
+                    reason=f"DISTRIBUTION TP: {rejection_count}x resistance rejection" + (" + declining volume" if volume_declining else " (forced at 3x)") + " → TP50% (save profits before dump)",
+                    bypass_hold=True
+                )
+        
+        # Add as regular signal if not distribution-level (1 rejection = warning)
+        if rejection_count >= 1:
+            if f"resistance_rejection_x{rejection_count}" not in signals_detected:
+                signals_detected.append("resistance_hit")
         
         higher_high_failed = chart_analysis.get('higher_high_failed', False)
         consecutive_lower_highs = chart_analysis.get('consecutive_lower_highs', 0)
@@ -372,8 +419,14 @@ class LayeredExitSystem:
         if support_test_count >= 3:
             signals_detected.append("repeated_support_tests")
         
+        # 🆕 Check for volume imbalance (more sells than buys)
+        buy_sell_ratio = technical_context.get('buy_sell_ratio', 1.0)
+        if buy_sell_ratio < 0.7:  # More than 30% more sells than buys
+            signals_detected.append("sell_pressure")
+        
+        # Trigger if 2+ signals detected
         if len(signals_detected) >= 2:
-            action = ExitAction.TP25 if current_roi < 80 else ExitAction.TP50
+            action = ExitAction.TP25 if current_roi < 50 else ExitAction.TP50
             return LayerDecision(
                 layer=ExitLayer.LAYER2_CONTEXTUAL,
                 action=action,
@@ -383,12 +436,24 @@ class LayeredExitSystem:
                 bypass_hold=True
             )
         
+        # 🆕 Single strong signal with high ROI should still trigger (relaxed requirement)
+        if len(signals_detected) >= 1 and current_roi >= 40:
+            action = ExitAction.TP15
+            return LayerDecision(
+                layer=ExitLayer.LAYER2_CONTEXTUAL,
+                action=action,
+                triggered=True,
+                signals_fired=signals_detected,
+                reason=f"CONTEXTUAL: Early weakness at +{current_roi:.0f}% ({', '.join(signals_detected)}) → {action.value}",
+                bypass_hold=True
+            )
+        
         return LayerDecision(
             layer=ExitLayer.LAYER2_CONTEXTUAL,
             action=ExitAction.NO_ACTION,
             triggered=False,
             signals_fired=signals_detected,
-            reason=f"Structure holding - {len(signals_detected)} weakness signals (need 2)",
+            reason=f"Structure holding - {len(signals_detected)} weakness signals (need 2, or 1 at ROI≥40%)",
             bypass_hold=False
         )
     

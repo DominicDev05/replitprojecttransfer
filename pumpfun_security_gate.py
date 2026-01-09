@@ -429,24 +429,27 @@ class HolderConcentrationAnalyzer:
         # LP addresses are EXCLUDED first - these thresholds apply to REAL holders only
         # ============================================================================
         
+        # 🔥 Jan 9, 2026: TIGHTENED THRESHOLDS per expert recommendation
+        # MEMEMIND had massive connected clusters that slipped through - tightening all thresholds
+        
         # TYPE A thresholds (NATURAL - ideal distribution)
         self.type_a_max_single_holder = 0.10  # Largest non-LP holder ≤10%
         self.type_a_max_top10 = 0.50          # Top 10 ≤50% combined
-        self.type_a_max_any_cluster = 0.20    # No single cluster >20%
+        self.type_a_max_any_cluster = 0.10    # 🔥 Tightened from 20% to 10% - No single cluster >10% (expert: must be scattered)
         
         # TYPE B thresholds (EARLY_TEAM - acceptable with risk flag)
-        self.type_b_max_single_holder = 0.25  # Largest ≤25%
-        self.type_b_max_top10 = 0.55          # Top 10 ≤55% combined
+        self.type_b_max_single_holder = 0.20  # 🔥 Tightened from 25% to 20%
+        self.type_b_max_top10 = 0.50          # 🔥 Tightened from 55% to 50%
         
         # TYPE C thresholds (COORDINATED - HARD BLOCK)
-        self.type_c_cluster_block = 0.30      # Any cluster ≥30% → BLOCK
-        self.type_c_top10_block = 0.60        # Top 10 ≥60% → BLOCK
-        self.type_c_linked_wallets_pct = 0.25 # ≥3 linked wallets controlling ≥25% → BLOCK
+        self.type_c_cluster_block = 0.20      # 🔥 Tightened from 30% to 20% - Any cluster ≥20% → BLOCK (expert recommendation)
+        self.type_c_top10_block = 0.55        # 🔥 Tightened from 60% to 55% - Top 10 ≥55% → BLOCK
+        self.type_c_linked_wallets_pct = 0.20 # 🔥 Tightened from 25% to 20% - ≥3 linked wallets controlling ≥20% → BLOCK
         
         # TYPE D thresholds (RUG - AUTO BLOCK, highest risk)
-        self.type_d_cluster_block = 0.40      # Any cluster ≥40% → AUTO BLOCK
-        self.type_d_top5_block = 0.70         # Top 5 ≥70% → AUTO BLOCK
-        self.type_d_deployer_linked = 0.20    # Deployer-linked wallets ≥20% → AUTO BLOCK
+        self.type_d_cluster_block = 0.35      # 🔥 Tightened from 40% to 35% - Any cluster ≥35% → AUTO BLOCK
+        self.type_d_top5_block = 0.65         # 🔥 Tightened from 70% to 65% - Top 5 ≥65% → AUTO BLOCK
+        self.type_d_deployer_linked = 0.15    # 🔥 Tightened from 20% to 15% - Deployer-linked wallets ≥15% → AUTO BLOCK
         
         # Legacy thresholds (kept for backward compatibility with existing code paths)
         self.max_top_holder_pct = 0.25        # Block if single REAL holder > 25%
@@ -457,11 +460,11 @@ class HolderConcentrationAnalyzer:
         # 🆕 Wallet cluster detection - THE ONLY holder check that matters
         self.cluster_min_wallets = 3  # Min wallets sharing same source to flag cluster
         
-        # 🔥 DEX-AWARE CLUSTER THRESHOLDS (Updated Jan 7, 2026):
-        # Using TYPE C thresholds as the default DEX-aware settings
-        self.cluster_max_allowed_pct_pumpfun = 0.30  # 30% for pump.fun (was 45%, now stricter per expert)
-        self.cluster_max_allowed_pct_raydium = 0.25  # 25% for Raydium (strict - no graduation protection)
-        self.cluster_max_allowed_pct = 0.30          # Default fallback (per expert TYPE C)
+        # 🔥 DEX-AWARE CLUSTER THRESHOLDS (Updated Jan 9, 2026):
+        # TIGHTENED per expert recommendation - MEMEMIND had visible clusters that should have been blocked
+        self.cluster_max_allowed_pct_pumpfun = 0.20  # 🔥 Tightened from 30% to 20% - expert recommends strict blocking
+        self.cluster_max_allowed_pct_raydium = 0.20  # 🔥 Tightened from 25% to 20% - strict uniform threshold
+        self.cluster_max_allowed_pct = 0.20          # 🔥 Tightened from 30% to 20% - Default fallback (per expert: any cluster >20% = BLOCK)
         
         # 🆕 Known pump.fun distributor addresses (whitelisted from cluster detection)
         # These addresses legitimately distribute tokens during graduation

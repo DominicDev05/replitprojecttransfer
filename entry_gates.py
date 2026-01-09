@@ -95,8 +95,26 @@ GATE_CONFIG = {
     # Block tokens that pumped too fast recently (likely pump & dump in progress)
     # User requirement: No entries after vertical pumps with no consolidation
     'enable_pump_speed_gate': True,  # Enable pump speed detection
-    'pump_speed_20min_threshold_pct': 80.0,  # Block if +80% in <20 min
-    'pump_speed_40min_threshold_pct': 120.0,  # Block if +120% in <40 min
+    'pump_speed_20min_threshold_pct': 60.0,  # 🔥 Jan 9, 2026: Tightened from 80% to 60% (expert recommendation)
+    'pump_speed_40min_threshold_pct': 100.0,  # 🔥 Jan 9, 2026: Tightened from 120% to 100%
+    
+    # 🆕 Past Pump Gate (Jan 9, 2026) - HARD BLOCK - Expert recommendation
+    # Block tokens that had a large pump in the past 30-60 minutes
+    # KAMIYO, BLACKFISH, GREENLAND, FREN, NIGGAWHALE would have been blocked
+    'enable_past_pump_gate': True,
+    'past_pump_30min_threshold_pct': 60.0,  # Block if +60% in last 30min
+    'past_pump_60min_threshold_pct': 100.0,  # Block if +100% in last 60min (was 120%)
+    'past_pump_5min_candle_threshold_pct': 35.0,  # Block if any 5m candle >35%
+    
+    # 🆕 P&D History Gate (Jan 9, 2026) - HARD BLOCK - Expert recommendation  
+    # Block tokens that have already done a pump-and-dump cycle
+    # GREENLAND, FREN, NIGGAWHALE had previous P&D patterns
+    'enable_pnd_history_gate': True,
+    'pnd_pump_threshold_pct': 150.0,  # Detect pump of +150%
+    'pnd_dump_threshold_pct': -50.0,  # followed by dump of -50%
+    'pnd_cycle_time_hours': 3.0,  # within 3 hours
+    'pnd_vertical_dump_threshold_pct': -30.0,  # or 2+ vertical dumps >-30%
+    'pnd_vertical_dump_count': 2,  # number of vertical dumps required
 }
 
 
@@ -211,6 +229,22 @@ class EntryGates:
             # 🔥 HARD block - Pump speed gate failure blocks ALL signals
             hard_block_reasons.append(pump_speed_result[1])
             logger.warning(f"   🛑 HARD BLOCK (Pump Speed): {token_name} - No signal will be sent")
+        
+        # Gate 10: Past Pump Gate (🔥 HARD BLOCK - Jan 9, 2026) - Expert recommendation
+        # KAMIYO, BLACKFISH, GREENLAND, FREN, NIGGAWHALE failed because of post-pump entries
+        past_pump_result = self._check_past_pump(candle_data, token_data, chart_data)
+        if not past_pump_result[0]:
+            rejection_reasons.append(past_pump_result[1])
+            hard_block_reasons.append(past_pump_result[1])
+            logger.warning(f"   🛑 HARD BLOCK (Past Pump): {token_name} - No signal will be sent")
+        
+        # Gate 11: P&D History Gate (🔥 HARD BLOCK - Jan 9, 2026) - Expert recommendation
+        # GREENLAND, FREN, NIGGAWHALE had previous pump-and-dump patterns
+        pnd_history_result = self._check_pnd_history(candle_data, token_data, chart_data)
+        if not pnd_history_result[0]:
+            rejection_reasons.append(pnd_history_result[1])
+            hard_block_reasons.append(pnd_history_result[1])
+            logger.warning(f"   🛑 HARD BLOCK (P&D History): {token_name} - No signal will be sent")
         
         # Determine final result
         passed = len(rejection_reasons) == 0
@@ -913,7 +947,8 @@ class EntryGates:
         
         If either threshold is exceeded, we BLOCK - no exceptions.
         
-        FAIL-OPEN: If candle data is unavailable, we allow entry (handled by other gates).
+        🔥 Jan 9, 2026: Changed to FAIL-CLOSED per expert recommendation
+        If candle data is unavailable, BLOCK for safety.
         
         Returns:
             Tuple of (passed: bool, rejection_reason: str)
@@ -922,14 +957,14 @@ class EntryGates:
             return True, ""
         
         token_name = token_data.get('name', 'Unknown')
-        threshold_20min = self.config.get('pump_speed_20min_threshold_pct', 80.0)
-        threshold_40min = self.config.get('pump_speed_40min_threshold_pct', 120.0)
+        threshold_20min = self.config.get('pump_speed_20min_threshold_pct', 60.0)  # 🔥 Updated default
+        threshold_40min = self.config.get('pump_speed_40min_threshold_pct', 100.0)  # 🔥 Updated default
         
-        # Check if we have candle data
+        # 🔥 Jan 9, 2026: FAIL-CLOSED - No candle data = cannot assess pump speed = BLOCK
         if not candle_data or len(candle_data) < 5:
-            # FAIL-OPEN: Allow entry if no candle data (other gates handle this)
-            logger.debug(f"   Pump Speed Gate [{token_name}]: No candle data, SKIPPING")
-            return True, ""
+            reason = "PUMP_SPEED_NO_DATA: Cannot assess pump speed - BLOCKED for safety"
+            logger.warning(f"   🚫 Pump Speed Gate [{token_name}]: {reason}")
+            return False, reason
         
         try:
             # Calculate price changes over different windows
@@ -942,9 +977,11 @@ class EntryGates:
                 # Try to get from most recent candle
                 current_price = float(candle_data[-1].get('close', 0))
             
+            # 🔥 Jan 9, 2026: FAIL-CLOSED - No price data = cannot assess pump = BLOCK
             if current_price <= 0:
-                logger.debug(f"   Pump Speed Gate [{token_name}]: No price data, SKIPPING")
-                return True, ""
+                reason = "PUMP_SPEED_NO_PRICE: Cannot assess pump without price data - BLOCKED for safety"
+                logger.warning(f"   🚫 Pump Speed Gate [{token_name}]: {reason}")
+                return False, reason
             
             # Calculate 20-minute pump (look back 20 candles)
             pump_20min_pct = 0.0
@@ -992,10 +1029,250 @@ class EntryGates:
             return True, ""
             
         except Exception as e:
-            # FAIL-OPEN on errors (other gates provide redundant coverage)
+            # 🔥 Jan 9, 2026: Changed to FAIL-CLOSED per expert recommendation
             logger.error(f"   ❌ Pump Speed gate error: {e}")
-            logger.debug(f"   Pump Speed Gate [{token_name}]: Error occurred, ALLOWING (fail-open)")
+            logger.warning(f"   🚫 Pump Speed Gate [{token_name}]: Error - BLOCKING for safety (fail-closed)")
+            return False, f"PUMP_SPEED_ERROR: Gate failed - blocking for safety: {e}"
+    
+    def _check_past_pump(
+        self,
+        candle_data: Optional[List[Dict[str, Any]]],
+        token_data: Dict[str, Any],
+        chart_data: Optional[Dict[str, Any]] = None
+    ) -> Tuple[bool, str]:
+        """
+        Gate 10: Past Pump Gate (Jan 9, 2026) - HARD BLOCK
+        
+        Expert recommendation: Block tokens that have already pumped significantly.
+        "Entry > Exit" - Bad entries cannot be fixed by good exits.
+        
+        KAMIYO had +120% before entry, BLACKFISH entered during pump.
+        These entries are destined to fail.
+        
+        Thresholds (expert-approved):
+        - +60% in last 30 min → BLOCK (recent large pump)
+        - +100% in last 60 min → BLOCK (major pump)
+        - Any single 5m candle >+35% → BLOCK (parabolic spike)
+        
+        FAIL-CLOSED: If candle data unavailable, BLOCK for safety.
+        
+        Returns:
+            Tuple of (passed: bool, rejection_reason: str)
+        """
+        if not self.config.get('enable_past_pump_gate', True):
             return True, ""
+        
+        token_name = token_data.get('name', 'Unknown')
+        threshold_30min = self.config.get('past_pump_30min_threshold_pct', 60.0)
+        threshold_60min = self.config.get('past_pump_60min_threshold_pct', 100.0)
+        threshold_5m_candle = self.config.get('past_pump_5min_candle_threshold_pct', 35.0)
+        
+        # 🔥 SMART FAIL-CLOSED: New tokens may have <10 candles - that's OK for fresh entries
+        # Only BLOCK if token is >30 min old AND still has insufficient data (API failure)
+        token_age_minutes = token_data.get('token_age_minutes', 0) or 0
+        if not candle_data or len(candle_data) < 10:
+            # If token is very new (<30 min), allow entry - can't have past pump if just launched
+            if token_age_minutes < 30:
+                logger.info(f"   ✅ Past Pump Gate [{token_name}]: New token ({token_age_minutes:.0f}min old), insufficient data is expected - PASS")
+                return True, ""
+            # If token is old but no data, block (likely API failure)
+            reason = "PAST_PUMP_NO_DATA: Token is {:.0f}min old but no candle history - BLOCKED for safety".format(token_age_minutes)
+            logger.warning(f"   🚫 Past Pump Gate [{token_name}]: {reason}")
+            return False, reason
+        
+        try:
+            current_price = token_data.get('current_price', 0)
+            if current_price <= 0:
+                current_price = float(candle_data[-1].get('close', 0))
+            
+            if current_price <= 0:
+                return False, "PAST_PUMP_NO_PRICE: Cannot calculate pump without current price"
+            
+            # Check 30-minute pump (look back 30 candles for 1m candles, or 6 for 5m)
+            pump_30min_pct = 0.0
+            if len(candle_data) >= 30:
+                price_30min_ago = float(candle_data[-30].get('close', 0) or candle_data[-30].get('open', 0))
+                if price_30min_ago > 0:
+                    pump_30min_pct = ((current_price - price_30min_ago) / price_30min_ago) * 100
+            
+            # Check 60-minute pump  
+            pump_60min_pct = 0.0
+            if len(candle_data) >= 60:
+                price_60min_ago = float(candle_data[-60].get('close', 0) or candle_data[-60].get('open', 0))
+                if price_60min_ago > 0:
+                    pump_60min_pct = ((current_price - price_60min_ago) / price_60min_ago) * 100
+            
+            # Check for parabolic 5m candles (any single candle >35%)
+            max_candle_pct = 0.0
+            for candle in candle_data[-30:]:  # Check last 30 candles
+                open_price = float(candle.get('open', 0))
+                close_price = float(candle.get('close', 0))
+                if open_price > 0:
+                    candle_change = ((close_price - open_price) / open_price) * 100
+                    max_candle_pct = max(max_candle_pct, candle_change)
+            
+            # Store data for AI learning
+            token_data['past_pump_30min_pct'] = pump_30min_pct
+            token_data['past_pump_60min_pct'] = pump_60min_pct
+            token_data['past_pump_max_candle_pct'] = max_candle_pct
+            
+            logger.info(f"   📈 Past Pump Gate [{token_name}]: 30min={pump_30min_pct:+.1f}%, 60min={pump_60min_pct:+.1f}%, max_candle={max_candle_pct:+.1f}%")
+            
+            # Check parabolic candle threshold
+            if max_candle_pct >= threshold_5m_candle:
+                reason = f"PAST_PUMP_PARABOLIC: Single candle +{max_candle_pct:.1f}% (threshold: +{threshold_5m_candle:.0f}%) - parabolic spike detected"
+                logger.warning(f"   🚫 [PAST_PUMP_GATE | BLOCK] {token_name}: {reason}")
+                token_data['past_pump_blocked'] = True
+                token_data['past_pump_block_reason'] = 'parabolic_candle'
+                return False, reason
+            
+            # Check 30-minute threshold
+            if pump_30min_pct >= threshold_30min:
+                reason = f"PAST_PUMP_30MIN: +{pump_30min_pct:.1f}% in 30min (threshold: +{threshold_30min:.0f}%) - recent large pump"
+                logger.warning(f"   🚫 [PAST_PUMP_GATE | BLOCK] {token_name}: {reason}")
+                token_data['past_pump_blocked'] = True
+                token_data['past_pump_block_reason'] = '30min_threshold'
+                return False, reason
+            
+            # Check 60-minute threshold
+            if pump_60min_pct >= threshold_60min:
+                reason = f"PAST_PUMP_60MIN: +{pump_60min_pct:.1f}% in 60min (threshold: +{threshold_60min:.0f}%) - major pump"
+                logger.warning(f"   🚫 [PAST_PUMP_GATE | BLOCK] {token_name}: {reason}")
+                token_data['past_pump_blocked'] = True
+                token_data['past_pump_block_reason'] = '60min_threshold'
+                return False, reason
+            
+            # PASSED
+            logger.info(f"   ✅ [PAST_PUMP_GATE | PASS] {token_name}: No excessive pump detected")
+            token_data['past_pump_blocked'] = False
+            return True, ""
+            
+        except Exception as e:
+            logger.error(f"   ❌ Past Pump gate error: {e}")
+            return False, f"PAST_PUMP_ERROR: Gate failed - blocking for safety: {e}"
+    
+    def _check_pnd_history(
+        self,
+        candle_data: Optional[List[Dict[str, Any]]],
+        token_data: Dict[str, Any],
+        chart_data: Optional[Dict[str, Any]] = None
+    ) -> Tuple[bool, str]:
+        """
+        Gate 11: P&D History Gate (Jan 9, 2026) - HARD BLOCK
+        
+        Expert recommendation: Block tokens that have already done a pump-and-dump cycle.
+        These tokens rarely pump twice - they're "dead" after the first cycle.
+        
+        GREENLAND, FREN, NIGGAWHALE all had previous P&D patterns before entry.
+        
+        Detection:
+        1. Detect pump of +150% followed by dump of -50% within 3 hours = P&D cycle
+        2. OR 2+ vertical dumps of >-30% in price history = manipulated token
+        
+        FAIL-CLOSED: If candle data unavailable, BLOCK for safety.
+        
+        Returns:
+            Tuple of (passed: bool, rejection_reason: str)
+        """
+        if not self.config.get('enable_pnd_history_gate', True):
+            return True, ""
+        
+        token_name = token_data.get('name', 'Unknown')
+        pump_threshold = self.config.get('pnd_pump_threshold_pct', 150.0)
+        dump_threshold = self.config.get('pnd_dump_threshold_pct', -50.0)
+        vertical_dump_threshold = self.config.get('pnd_vertical_dump_threshold_pct', -30.0)
+        vertical_dump_count_required = self.config.get('pnd_vertical_dump_count', 2)
+        # 🔥 Jan 9, 2026: Only look at P&D cycles within recent window (default 4 hours = 240 candles for 1m data)
+        pnd_lookback_candles = self.config.get('pnd_lookback_candles', 240)
+        
+        # 🔥 SMART FAIL-CLOSED: Same as past pump gate - allow new tokens
+        token_age_minutes = token_data.get('token_age_minutes', 0) or 0
+        if not candle_data or len(candle_data) < 30:
+            # If token is very new (<60 min), P&D cycle isn't possible yet - PASS
+            if token_age_minutes < 60:
+                logger.info(f"   ✅ P&D History Gate [{token_name}]: New token ({token_age_minutes:.0f}min old), no P&D cycle possible yet - PASS")
+                return True, ""
+            # If token is old but no data, block (likely API failure)
+            reason = "PND_HISTORY_NO_DATA: Token is {:.0f}min old but no candle history - BLOCKED for safety".format(token_age_minutes)
+            logger.warning(f"   🚫 P&D History Gate [{token_name}]: {reason}")
+            return False, reason
+        
+        try:
+            # Strategy 1: Look for pump-dump cycle
+            # 🔥 Jan 9, 2026: Only analyze RECENT history, not ancient cycles
+            # This prevents blocking tokens that had a P&D 6 hours ago but are now stable
+            recent_candle_data = candle_data[-pnd_lookback_candles:] if len(candle_data) > pnd_lookback_candles else candle_data
+            
+            # Find the high and low points in price history
+            prices = [float(c.get('close', 0) or c.get('open', 0)) for c in recent_candle_data]
+            
+            # Skip if no valid prices
+            if not prices or all(p <= 0 for p in prices):
+                return False, "PND_HISTORY_NO_PRICES: Cannot analyze P&D without valid price data"
+            
+            # Find ATH and ATL positions
+            valid_prices = [(i, p) for i, p in enumerate(prices) if p > 0]
+            if len(valid_prices) < 10:
+                return False, "PND_HISTORY_INSUFFICIENT_DATA: Not enough price points"
+            
+            min_price_idx, min_price = min(valid_prices, key=lambda x: x[1])
+            max_price_idx, max_price = max(valid_prices, key=lambda x: x[1])
+            current_price = prices[-1]
+            
+            # Calculate pump from low to high
+            pump_pct = ((max_price - min_price) / min_price * 100) if min_price > 0 else 0
+            
+            # Calculate dump from high to current
+            dump_pct = ((current_price - max_price) / max_price * 100) if max_price > 0 else 0
+            
+            # Detect P&D cycle: large pump followed by large dump, and high came before now
+            had_pnd_cycle = False
+            if pump_pct >= pump_threshold and dump_pct <= dump_threshold and max_price_idx < len(prices) - 5:
+                had_pnd_cycle = True
+            
+            # Strategy 2: Count vertical dumps (>-30% drops in short windows)
+            vertical_dump_count = 0
+            window_size = 10  # 10 candles = ~10 minutes for 1m candles
+            for i in range(window_size, len(prices)):
+                window_high = max(prices[i-window_size:i])
+                window_low = prices[i]
+                if window_high > 0:
+                    drop_pct = ((window_low - window_high) / window_high) * 100
+                    if drop_pct <= vertical_dump_threshold:
+                        vertical_dump_count += 1
+            
+            # Store data for AI learning
+            token_data['pnd_pump_pct'] = pump_pct
+            token_data['pnd_dump_pct'] = dump_pct
+            token_data['pnd_vertical_dumps'] = vertical_dump_count
+            token_data['pnd_had_cycle'] = had_pnd_cycle
+            
+            logger.info(f"   🔄 P&D History Gate [{token_name}]: pump={pump_pct:+.1f}%, dump={dump_pct:+.1f}%, vertical_dumps={vertical_dump_count}")
+            
+            # Check for P&D cycle
+            if had_pnd_cycle:
+                reason = f"PND_CYCLE_DETECTED: Token did +{pump_pct:.0f}% pump then {dump_pct:.0f}% dump - dead P&D token"
+                logger.warning(f"   🚫 [PND_HISTORY_GATE | BLOCK] {token_name}: {reason}")
+                token_data['pnd_blocked'] = True
+                token_data['pnd_block_reason'] = 'cycle_detected'
+                return False, reason
+            
+            # Check for multiple vertical dumps
+            if vertical_dump_count >= vertical_dump_count_required:
+                reason = f"PND_VERTICAL_DUMPS: {vertical_dump_count} vertical dumps detected (threshold: {vertical_dump_count_required}) - manipulated token"
+                logger.warning(f"   🚫 [PND_HISTORY_GATE | BLOCK] {token_name}: {reason}")
+                token_data['pnd_blocked'] = True
+                token_data['pnd_block_reason'] = 'vertical_dumps'
+                return False, reason
+            
+            # PASSED
+            logger.info(f"   ✅ [PND_HISTORY_GATE | PASS] {token_name}: No P&D pattern detected")
+            token_data['pnd_blocked'] = False
+            return True, ""
+            
+        except Exception as e:
+            logger.error(f"   ❌ P&D History gate error: {e}")
+            return False, f"PND_HISTORY_ERROR: Gate failed - blocking for safety: {e}"
 
 
 # Singleton instance

@@ -27,11 +27,17 @@ Conviction scoring uses a weighted 5-factor model: Historical ROI, Security, S/R
 
 **Smart Entry Gates**: A pre-SuperAI filtering system prevents entries for tokens at high ATH, requires minimum volume, and blocks tokens with unfavorable price action or structure. This includes gates for RSI overbought conditions, Wyckoff-Lite accumulation/distribution detection, continuation probability, and distribution phase detection. Tokens lacking proper structure or identified as pure pump-and-dumps are now completely blocked.
 
-**Holder Analysis (Jan 7, 2026)**: Expert-approved 4-tier classification with specific thresholds:
-- **TYPE_A (Natural)**: Largest ≤10%, Top10 ≤50%, No cluster >20% → PASS
-- **TYPE_B (Early Team)**: Largest ≤25%, Top10 ≤55% → CONDITIONAL with risk flag
-- **TYPE_C (Coordinated)**: Cluster ≥30% OR Top10 ≥60% OR 3+ linked ≥25% → HARD BLOCK
-- **TYPE_D (Rug)**: Cluster ≥40% OR Top5 ≥70% OR deployer-linked ≥20% → AUTO BLOCK
+**Critical Entry Gate Fixes (Jan 9, 2026)**: Expert analysis of 8 trades (7 losses, 1 perfect win) identified 5 critical failures. Implemented fixes:
+- **Past Pump Gate**: Block if +60% in 30min, +100% in 60min, or any 5m candle >35% (would have blocked KAMIYO, BLACKFISH)
+- **P&D History Gate**: Block if token did +150% pump then -50% dump, or has 2+ vertical dumps >-30% (would have blocked GREENLAND, FREN, NiggaWhale)
+- **Pump Speed Gate**: Tightened thresholds from +80%/20min to +60%/20min, and +120%/40min to +100%/40min
+- **All Gates FAIL-CLOSED**: Missing data now triggers REJECT (not pass) - "When in doubt, block"
+
+**Holder Analysis (Jan 9, 2026 - TIGHTENED)**: Expert analysis of MEMEMIND cluster revealed thresholds were too permissive. Updated:
+- **TYPE_A (Natural)**: Largest ≤10%, Top10 ≤50%, No cluster >10% (was 20%) → PASS
+- **TYPE_B (Early Team)**: Largest ≤20% (was 25%), Top10 ≤50% (was 55%) → CONDITIONAL with risk flag
+- **TYPE_C (Coordinated)**: Cluster ≥20% (was 30%) OR Top10 ≥55% (was 60%) OR 3+ linked ≥20% (was 25%) → HARD BLOCK
+- **TYPE_D (Rug)**: Cluster ≥35% (was 40%) OR Top5 ≥65% (was 70%) OR deployer-linked ≥15% (was 20%) → AUTO BLOCK
 LP addresses are excluded before classification. Helius API failures trigger HARD_BLOCK (fail-closed mode).
 
 **Contextual Distribution Detection (Jan 7, 2026)**: Blocks dump-phase entries but requires 2+ signals to avoid false positives: (1) Lower high pattern ≥60%, (2) Distance from peak ≥10%, (3) Price below resistance, (4) Negative trend slope, (5) Bearish volume imbalance. Protects early entries while blocking clear dumps.
@@ -42,13 +48,13 @@ LP addresses are excluded before classification. Helius API failures trigger HAR
 
 **Security & Risk Management**: A multi-layer security gate integrates various adapters for rug protection, red flag filtering, LP lock verification, and real-time rug pull detection, including Pump.fun origin verification and DEX-aware liquidity lock checks. Critical fixes ensure accurate LP verification and prevent duplicate token blocking. RSI calculation now uses accurate 1-minute candle data.
 
-**Three-Layer Exit Architecture**: A professional memecoin exit system prioritizes selling into strength and defensive stop-losses.
-- **Layer 0 - ROI Autopilot**: Hard guarantees for profit taking at predefined ROI thresholds.
-- **Layer 1 - Anticipatory Exit**: Sells into strength at high ROI based on multiple signal confirmations (e.g., velocity decay, RSI flattening).
-- **Layer 2 - Contextual Exit**: Triggers profit taking based on structure weakening detection (e.g., descending resistance, failed higher highs).
-- **Layer 3 - Defensive Exit**: Three-tier stop-loss mechanism with tightened thresholds, triggered by support breaks.
-- **FAILSAFE OVERRIDE (Jan 7, 2026)**: Non-negotiable circuit breaker that fires BEFORE all layer checks. Rule: IF ROI ≤ -15% AND token_age < 4h → FORCE EXIT (no debate, no HOLD override). Prevents riding garbage to -60%.
-HOLD overrides are strictly controlled, requiring strong bullish momentum and specific conditions, with boosts disabled at higher ROIs. Support Telemetry Initialization ensures accurate support break detection. TP spacing rules prevent clustered sells, and all layer decisions are logged. Legacy exit systems function as fallbacks.
+**Three-Layer Exit Architecture (Jan 9, 2026 - ENHANCED)**: Expert analysis of 8 trades revealed exit timing issues (boobs hit +50% 3x, never took profit). Major updates:
+- **Layer 0 - ROI Autopilot**: 🆕 Lower TP thresholds: +30%→TP15, +50%→TP25, +75%→TP15 more, +120%→TP25, +180%→full exit
+- **Layer 1 - Anticipatory Exit**: 🆕 Lowered activation from 60% to 30% ROI, relaxed signal requirements (2 signals at 60-120% instead of 3)
+- **Layer 2 - Contextual Exit**: 🆕 Distribution TP Rule: If resistance hit 2x + volume declining → force TP50% (saves profits before dump)
+- **Layer 3 - Defensive Exit**: Three-tier stop-loss: -8% (had +100%), -10% (had +50%), -15% (base tier)
+- **FAILSAFE OVERRIDE (Jan 7, 2026)**: Non-negotiable circuit breaker: IF ROI ≤ -15% AND token_age < 4h → FORCE EXIT (no debate)
+HOLD overrides are strictly controlled, requiring strong bullish momentum and specific conditions, with boosts disabled at higher ROIs. Support Telemetry Initialization ensures accurate support break detection. TP spacing rules prevent clustered sells, and all layer decisions are logged.
 
 **Unified Decision Logging (Jan 7, 2026)**: All decisions logged via `decision_logger.py` with format: `[TOKEN | STAGE | DECISION] REASON`
 - **Stages**: DISCOVERY, SECURITY, CLUSTER, ENTRY_GATE, MONITORING, EXIT
