@@ -115,6 +115,30 @@ GATE_CONFIG = {
     'pnd_cycle_time_hours': 3.0,  # within 3 hours
     'pnd_vertical_dump_threshold_pct': -30.0,  # or 2+ vertical dumps >-30%
     'pnd_vertical_dump_count': 2,  # number of vertical dumps required
+    
+    # 🔥 IGNITION ENGINE v1.0 (Jan 10, 2026) - Expert-approved system
+    # Detects tokens about to pump, not just safe tokens
+    # Score 0-100: ≥70 = MODE_C, 55-69 = MODE_B, <55 = REJECT
+    'enable_ignition_engine': True,
+    'ignition_score_threshold_mode_c': 70,  # Score ≥70 → BUY with MODE_C (runner)
+    'ignition_score_threshold_mode_b': 55,  # Score 55-69 → BUY with MODE_B (standard)
+    'ignition_score_threshold_reject': 55,  # Score <55 → REJECT
+    
+    # Age Zone Configuration (replaces hard 60-min minimum)
+    'age_zone_too_early_min': 3,  # <3 min = too early
+    'age_zone_early_max_min': 25,  # 3-25 min = early zone (strict rules)
+    'age_zone_core_max_min': 90,  # 10-90 min = core zone (main hunting)
+    'age_zone_late_min': 120,  # >120 min = late zone (breakout only)
+    
+    # Dead Token Filter (Jan 10, 2026)
+    'enable_dead_token_filter': True,
+    'dead_token_age_threshold_min': 90,  # Check tokens >90 min old
+    'dead_token_pump_threshold_pct': 35.0,  # Must have pumped ≥35% from first range
+    
+    # Pump History Killer - Enhanced P&D detection
+    'pump_history_killer_pump_pct': 300.0,  # ≥300% pump
+    'pump_history_killer_dump_pct': -70.0,  # followed by ≥70% dump
+    'pump_history_killer_ath_ratio': 0.5,  # and currently <50% of ATH
 }
 
 
@@ -245,6 +269,62 @@ class EntryGates:
             rejection_reasons.append(pnd_history_result[1])
             hard_block_reasons.append(pnd_history_result[1])
             logger.warning(f"   🛑 HARD BLOCK (P&D History): {token_name} - No signal will be sent")
+        
+        # =========================================================================
+        # 🔥 IGNITION ENGINE v1.0 (Jan 10, 2026) - Expert-approved system
+        # =========================================================================
+        if self.config.get('enable_ignition_engine', True):
+            token_age_minutes = token_data.get('token_age_minutes', 0) or 0
+            market_cap = token_data.get('market_cap', 0) or 0
+            
+            # Gate 12: Age Zone Check
+            age_zone, zone_rule = ignition_engine.get_age_zone(token_age_minutes, market_cap)
+            token_data['age_zone'] = age_zone
+            token_data['age_zone_rule'] = zone_rule
+            
+            if zone_rule == "BLOCK":
+                reason = f"AGE_ZONE_BLOCK: Token too new ({token_age_minutes:.0f}min) - wait for structure"
+                rejection_reasons.append(reason)
+                hard_block_reasons.append(reason)
+                logger.warning(f"   🛑 HARD BLOCK (Age Zone): {token_name} - {reason}")
+            
+            # Gate 13: Dead Token Filter (for old tokens)
+            dead_token_result = ignition_engine.check_dead_token(token_age_minutes, candle_data, token_data)
+            if not dead_token_result[0]:
+                rejection_reasons.append(dead_token_result[1])
+                hard_block_reasons.append(dead_token_result[1])
+                logger.warning(f"   🛑 HARD BLOCK (Dead Token): {token_name} - {dead_token_result[1]}")
+            
+            # Gate 14: Straight Line Pump Check (for EARLY/CORE zones)
+            if age_zone in ["EARLY_ZONE", "CORE_ZONE"]:
+                straight_line_result = ignition_engine.check_straight_line_pump(candle_data, token_data)
+                if not straight_line_result[0]:
+                    rejection_reasons.append(straight_line_result[1])
+                    hard_block_reasons.append(straight_line_result[1])
+                    logger.warning(f"   🛑 HARD BLOCK (Straight Line): {token_name} - {straight_line_result[1]}")
+            
+            # Gate 15: Compute Ignition Score (if no hard blocks so far)
+            if len(hard_block_reasons) == 0:
+                holder_data = token_data.get('holder_analysis', {})
+                ignition_score, ignition_breakdown = ignition_engine.compute_ignition_score(
+                    token_data, chart_data, candle_data, holder_data
+                )
+                
+                # Store in token_data for downstream use
+                token_data['ignition_score'] = ignition_score
+                token_data['ignition_breakdown'] = ignition_breakdown
+                
+                # Determine entry mode
+                entry_mode = ignition_engine.get_entry_mode(ignition_score)
+                token_data['ignition_entry_mode'] = entry_mode
+                
+                if entry_mode == 'REJECT':
+                    reason = f"IGNITION_SCORE_LOW: Score {ignition_score}/100 (need ≥55 for BUY)"
+                    rejection_reasons.append(reason)
+                    hard_block_reasons.append(reason)
+                    logger.warning(f"   🛑 HARD BLOCK (Ignition): {token_name} - {reason}")
+                else:
+                    logger.info(f"   ✅ Ignition Engine [{token_name}]: Score={ignition_score} → {entry_mode}")
         
         # Determine final result
         passed = len(rejection_reasons) == 0
@@ -1231,7 +1311,28 @@ class EntryGates:
             # Calculate dump from high to current
             dump_pct = ((current_price - max_price) / max_price * 100) if max_price > 0 else 0
             
-            # Detect P&D cycle: large pump followed by large dump, and high came before now
+            # Calculate ATH ratio for Pump History Killer
+            ath_price = max_price
+            ath_ratio = current_price / ath_price if ath_price > 0 else 1.0
+            
+            # =========================================================================
+            # 🔥 PUMP HISTORY KILLER (Jan 10, 2026) - Enhanced P&D detection
+            # Block if: ≥300% pump + ≥70% dump + currently <50% of ATH
+            # These tokens are DEAD - they already had their moment
+            # =========================================================================
+            killer_pump_threshold = self.config.get('pump_history_killer_pump_pct', 300.0)
+            killer_dump_threshold = self.config.get('pump_history_killer_dump_pct', -70.0)
+            killer_ath_ratio = self.config.get('pump_history_killer_ath_ratio', 0.5)
+            
+            if pump_pct >= killer_pump_threshold and dump_pct <= killer_dump_threshold and ath_ratio < killer_ath_ratio:
+                reason = f"PUMP_HISTORY_KILLER: Token did +{pump_pct:.0f}% then {dump_pct:.0f}% dump, now at {ath_ratio:.0%} of ATH - DEAD token"
+                logger.warning(f"   🔥 [PUMP_HISTORY_KILLER | BLOCK] {token_name}: {reason}")
+                token_data['pnd_blocked'] = True
+                token_data['pnd_block_reason'] = 'pump_history_killer'
+                token_data['pnd_ath_ratio'] = ath_ratio
+                return False, reason
+            
+            # Detect standard P&D cycle: large pump followed by large dump, and high came before now
             had_pnd_cycle = False
             if pump_pct >= pump_threshold and dump_pct <= dump_threshold and max_price_idx < len(prices) - 5:
                 had_pnd_cycle = True
@@ -1279,6 +1380,362 @@ class EntryGates:
         except Exception as e:
             logger.error(f"   ❌ P&D History gate error: {e}")
             return False, f"PND_HISTORY_ERROR: Gate failed - blocking for safety: {e}"
+
+
+# =============================================================================
+# 🔥 IGNITION ENGINE v1.0 (Jan 10, 2026) - Expert-approved system
+# =============================================================================
+
+class IgnitionEngine:
+    """
+    Ignition Score System - Detects tokens about to pump
+    
+    Score 0-100 based on 4 pillars:
+    - Energy (0-40): Volume spike, buyer pressure, trade velocity
+    - Breakout (0-30): Range escape detection
+    - Freshness (0-20): Kill old cycles
+    - Supply (0-10): Holder concentration
+    
+    Decision thresholds:
+    - ≥70: BUY → MODE_C (runner protection)
+    - 55-69: BUY → MODE_B (standard)
+    - <55: REJECT
+    """
+    
+    def __init__(self, config: Dict[str, Any] = None):
+        self.config = config or GATE_CONFIG
+    
+    def get_age_zone(self, token_age_minutes: float, market_cap: float = 0) -> Tuple[str, str]:
+        """
+        Contextual age zones (replaces hard 60-min minimum)
+        
+        Returns: (zone_name, zone_rule)
+        - TOO_EARLY: <3 min, BLOCK
+        - EARLY_ZONE: 3-25 min, STRICT_RULES (no vertical pumps)
+        - CORE_ZONE: 10-90 min, STANDARD (main hunting zone)
+        - MATURE_ZONE: 90-120 min, CAUTIOUS
+        - LATE_ZONE: >120 min, BREAKOUT_ONLY
+        """
+        too_early = self.config.get('age_zone_too_early_min', 3)
+        early_max = self.config.get('age_zone_early_max_min', 25)
+        core_max = self.config.get('age_zone_core_max_min', 90)
+        late_min = self.config.get('age_zone_late_min', 120)
+        
+        if token_age_minutes < too_early:
+            return "TOO_EARLY", "BLOCK"
+        elif token_age_minutes < early_max:
+            return "EARLY_ZONE", "STRICT_RULES"
+        elif token_age_minutes < core_max:
+            return "CORE_ZONE", "STANDARD"
+        elif token_age_minutes < late_min:
+            return "MATURE_ZONE", "CAUTIOUS"
+        else:
+            return "LATE_ZONE", "BREAKOUT_ONLY"
+    
+    def check_dead_token(
+        self,
+        token_age_minutes: float,
+        candle_data: Optional[List[Dict[str, Any]]],
+        token_data: Dict[str, Any]
+    ) -> Tuple[bool, str]:
+        """
+        Dead Token Filter - Block stagnant tokens that never pumped
+        
+        Block if:
+        - Token age > 90 min
+        - AND never exceeded +35% from first 15-min range
+        
+        Returns: (passed: bool, reason: str)
+        """
+        if not self.config.get('enable_dead_token_filter', True):
+            return True, ""
+        
+        token_name = token_data.get('name', 'Unknown')
+        age_threshold = self.config.get('dead_token_age_threshold_min', 90)
+        pump_threshold = self.config.get('dead_token_pump_threshold_pct', 35.0)
+        
+        if token_age_minutes < age_threshold:
+            return True, ""
+        
+        if not candle_data or len(candle_data) < 20:
+            return True, ""
+        
+        try:
+            first_15_candles = candle_data[:15]
+            first_range_high = max(float(c.get('high', 0) or c.get('close', 0)) for c in first_15_candles if c)
+            first_range_low = min(float(c.get('low', 0) or c.get('open', 0)) for c in first_15_candles if c and float(c.get('low', 0) or c.get('open', 0)) > 0)
+            
+            if first_range_high <= 0 or first_range_low <= 0:
+                return True, ""
+            
+            all_prices = [float(c.get('high', 0) or c.get('close', 0)) for c in candle_data if c]
+            max_price_ever = max(all_prices) if all_prices else 0
+            
+            if max_price_ever <= 0 or first_range_high <= 0:
+                return True, ""
+            
+            max_gain_from_range = ((max_price_ever - first_range_high) / first_range_high) * 100
+            
+            token_data['dead_token_max_gain'] = max_gain_from_range
+            
+            if max_gain_from_range < pump_threshold:
+                reason = f"DEAD_TOKEN: Only +{max_gain_from_range:.1f}% gain ever (need ≥+{pump_threshold:.0f}%) - token never pumped"
+                logger.warning(f"   🚫 Dead Token Filter [{token_name}]: {reason}")
+                return False, reason
+            
+            logger.info(f"   ✅ Dead Token Filter [{token_name}]: Max gain +{max_gain_from_range:.1f}% (passed)")
+            return True, ""
+            
+        except Exception as e:
+            logger.error(f"   ❌ Dead Token Filter error: {e}")
+            return True, ""
+    
+    def compute_ignition_score(
+        self,
+        token_data: Dict[str, Any],
+        chart_data: Optional[Dict[str, Any]],
+        candle_data: Optional[List[Dict[str, Any]]],
+        holder_data: Optional[Dict[str, Any]] = None
+    ) -> Tuple[int, Dict[str, Any]]:
+        """
+        Compute Ignition Score (0-100)
+        
+        Components:
+        - Energy (0-40): Volume spike + buyer pressure + trade velocity
+        - Breakout (0-30): Range escape detection
+        - Freshness (0-20): Penalize old cycles
+        - Supply (0-10): Holder concentration
+        
+        Returns: (score, breakdown_dict)
+        """
+        token_name = token_data.get('name', 'Unknown')
+        breakdown = {
+            'energy': 0,
+            'breakout': 0,
+            'freshness': 20,
+            'supply': 0,
+            'negative_override': False,
+            'reasons': []
+        }
+        
+        # =========================================================================
+        # NEGATIVE OVERRIDE: Vertical pump + no base = score 0
+        # =========================================================================
+        wyckoff_has_base = token_data.get('wyckoff_has_base', True)
+        wyckoff_pump_speed = token_data.get('wyckoff_pump_speed', 0)
+        
+        if wyckoff_pump_speed > 5 and not wyckoff_has_base:
+            breakdown['negative_override'] = True
+            breakdown['reasons'].append(f"NEGATIVE_OVERRIDE: Vertical pump ({wyckoff_pump_speed:.1f}%/min) with no base")
+            logger.warning(f"   🔥 Ignition [{token_name}]: NEGATIVE OVERRIDE - Vertical pump without base → score=0")
+            return 0, breakdown
+        
+        # =========================================================================
+        # ENERGY (0-40 pts): Volume spike + buyer pressure + trade velocity
+        # =========================================================================
+        energy_score = 0
+        
+        vol_5min = token_data.get('volume_5min', 0) or token_data.get('vol_5min', 0) or 0
+        vol_15min_avg = token_data.get('volume_15min_avg', 0) or (vol_5min * 0.5)
+        
+        if vol_15min_avg > 0:
+            volume_ratio = vol_5min / vol_15min_avg
+            if volume_ratio >= 2.0:
+                energy_score += 15
+                breakdown['reasons'].append(f"Volume spike: {volume_ratio:.1f}x (+15)")
+        
+        buy_volume = token_data.get('buy_volume', 0) or chart_data.get('buy_volume', 0) if chart_data else 0
+        sell_volume = token_data.get('sell_volume', 0) or chart_data.get('sell_volume', 0) if chart_data else 0
+        
+        if sell_volume > 0:
+            buyer_ratio = buy_volume / sell_volume
+            if buyer_ratio >= 1.8:
+                energy_score += 15
+                breakdown['reasons'].append(f"Buyer pressure: {buyer_ratio:.1f}x (+15)")
+        elif buy_volume > 0:
+            energy_score += 10
+            breakdown['reasons'].append("Strong buying, no sells (+10)")
+        
+        trades_5min = token_data.get('trades_5min', 0) or token_data.get('txns_5min', 0) or 0
+        trades_baseline = token_data.get('trades_baseline', 10)
+        
+        if trades_baseline > 0 and trades_5min >= trades_baseline * 2:
+            energy_score += 10
+            breakdown['reasons'].append(f"Trade velocity: {trades_5min}/{trades_baseline} (+10)")
+        
+        liquidity = token_data.get('liquidity', 0) or token_data.get('liquidity_usd', 0) or 0
+        if liquidity >= 50000:
+            energy_score += 5
+            breakdown['reasons'].append(f"Strong liquidity: ${liquidity:,.0f} (+5)")
+        
+        breakdown['energy'] = min(40, energy_score)
+        
+        # =========================================================================
+        # BREAKOUT (0-30 pts): Range escape detection
+        # =========================================================================
+        breakout_score = 0
+        
+        if candle_data and len(candle_data) >= 15:
+            first_15_candles = candle_data[:15]
+            range_high = max(float(c.get('high', 0) or c.get('close', 0)) for c in first_15_candles if c)
+            
+            current_price = token_data.get('current_price', 0)
+            if current_price <= 0 and candle_data:
+                current_price = float(candle_data[-1].get('close', 0))
+            
+            if range_high > 0 and current_price > 0:
+                breakout_pct = ((current_price - range_high) / range_high) * 100
+                
+                if breakout_pct >= 5:
+                    breakout_score = 25
+                    breakdown['reasons'].append(f"Strong breakout: +{breakout_pct:.1f}% above range (+25)")
+                elif breakout_pct >= 2:
+                    breakout_score = 15
+                    breakdown['reasons'].append(f"Breakout: +{breakout_pct:.1f}% above range (+15)")
+                elif breakout_pct >= 0:
+                    breakout_score = 5
+                    breakdown['reasons'].append(f"At range high (+5)")
+                
+                has_base = token_data.get('wyckoff_has_base', False)
+                if breakout_pct >= 2 and has_base:
+                    breakout_score = 30
+                    breakdown['reasons'].append("Breakout with base formation (+30)")
+        
+        breakdown['breakout'] = min(30, breakout_score)
+        
+        # =========================================================================
+        # FRESHNESS (0-20 pts): Penalize old cycles
+        # =========================================================================
+        freshness_score = 20
+        
+        token_age = token_data.get('token_age_minutes', 0) or 0
+        
+        if token_age > 120:
+            freshness_score -= 10
+            breakdown['reasons'].append(f"Old token: {token_age:.0f}min (-10)")
+        elif token_age > 60:
+            freshness_score -= 5
+            breakdown['reasons'].append(f"Mature token: {token_age:.0f}min (-5)")
+        
+        current_price = token_data.get('current_price', 0)
+        ath_price = token_data.get('ath_price', 0) or chart_data.get('ath_24h', 0) if chart_data else 0
+        launch_price = token_data.get('launch_price', 0)
+        
+        if launch_price > 0 and current_price > 0:
+            pump_from_launch = ((current_price - launch_price) / launch_price) * 100
+            if pump_from_launch >= 300:
+                freshness_score -= 10
+                breakdown['reasons'].append(f"Already pumped {pump_from_launch:.0f}% (-10)")
+        
+        if ath_price > 0 and current_price > 0:
+            ath_ratio = current_price / ath_price
+            if ath_ratio < 0.5:
+                freshness_score -= 10
+                breakdown['reasons'].append(f"At {ath_ratio:.0%} of ATH (-10)")
+        
+        breakdown['freshness'] = max(0, freshness_score)
+        
+        # =========================================================================
+        # SUPPLY (0-10 pts): Holder concentration
+        # =========================================================================
+        supply_score = 0
+        
+        if holder_data:
+            top10_pct = holder_data.get('top10_concentration', 100)
+            max_cluster = holder_data.get('max_cluster_pct', 0)
+        else:
+            top10_pct = token_data.get('top10_holder_pct', 100)
+            max_cluster = token_data.get('max_cluster_pct', 0)
+        
+        if top10_pct <= 55:
+            supply_score += 5
+            breakdown['reasons'].append(f"Clean top10: {top10_pct:.0f}% (+5)")
+        
+        if max_cluster <= 25:
+            supply_score += 5
+            breakdown['reasons'].append(f"No large clusters (+5)")
+        
+        breakdown['supply'] = min(10, supply_score)
+        
+        # =========================================================================
+        # FINAL SCORE
+        # =========================================================================
+        total_score = breakdown['energy'] + breakdown['breakout'] + breakdown['freshness'] + breakdown['supply']
+        
+        logger.info(f"   🔥 Ignition [{token_name}]: Score={total_score}/100 "
+                   f"(E:{breakdown['energy']} B:{breakdown['breakout']} F:{breakdown['freshness']} S:{breakdown['supply']})")
+        
+        return total_score, breakdown
+    
+    def get_entry_mode(self, ignition_score: int) -> str:
+        """
+        Determine entry mode based on ignition score
+        
+        Returns: 'MODE_C', 'MODE_B', or 'REJECT'
+        """
+        threshold_c = self.config.get('ignition_score_threshold_mode_c', 70)
+        threshold_b = self.config.get('ignition_score_threshold_mode_b', 55)
+        
+        if ignition_score >= threshold_c:
+            return 'MODE_C'
+        elif ignition_score >= threshold_b:
+            return 'MODE_B'
+        else:
+            return 'REJECT'
+    
+    def check_straight_line_pump(
+        self,
+        candle_data: Optional[List[Dict[str, Any]]],
+        token_data: Dict[str, Any]
+    ) -> Tuple[bool, str]:
+        """
+        Block straight-line pumps without retest (EARLY/CORE zone rule)
+        
+        Runners almost always: break → pullback → then go
+        Straight lines are exit ramps.
+        
+        Returns: (passed: bool, reason: str)
+        """
+        if not candle_data or len(candle_data) < 15:
+            return True, ""
+        
+        token_name = token_data.get('name', 'Unknown')
+        
+        try:
+            prices = [float(c.get('close', 0)) for c in candle_data[-20:] if c and float(c.get('close', 0)) > 0]
+            
+            if len(prices) < 10:
+                return True, ""
+            
+            up_moves = 0
+            down_moves = 0
+            for i in range(1, len(prices)):
+                if prices[i] > prices[i-1]:
+                    up_moves += 1
+                elif prices[i] < prices[i-1]:
+                    down_moves += 1
+            
+            total_moves = up_moves + down_moves
+            if total_moves == 0:
+                return True, ""
+            
+            up_ratio = up_moves / total_moves
+            
+            total_gain = ((prices[-1] - prices[0]) / prices[0]) * 100 if prices[0] > 0 else 0
+            
+            if up_ratio > 0.85 and total_gain > 30:
+                reason = f"STRAIGHT_LINE_PUMP: {up_ratio:.0%} up candles, +{total_gain:.1f}% gain - no pullback/retest"
+                logger.warning(f"   🚫 Straight Line Check [{token_name}]: {reason}")
+                return False, reason
+            
+            return True, ""
+            
+        except Exception as e:
+            logger.error(f"   ❌ Straight line check error: {e}")
+            return True, ""
+
+
+ignition_engine = IgnitionEngine()
 
 
 # Singleton instance

@@ -210,6 +210,17 @@ class LayeredExitSystem:
         reasons = []
         
         # =========================================================================
+        # 🔥 PRIORITY 0: Force MODE C at high ROI (Jan 10, 2026) - Runner protection
+        # Winners must be treated as winners, not potential losers
+        # =========================================================================
+        current_roi = technical_context.get('roi', 0)
+        
+        if current_roi >= 40:
+            reasons.append(f"🔥 FORCED MODE_C: ROI={current_roi:.1f}% ≥40% → Runner protection enabled")
+            logger.info(f"   🚀 [{token_name}] MODE_C FORCED: ROI {current_roi:.1f}% triggers runner protection")
+            return StopMode.MODE_C_TRAILING, reasons
+        
+        # =========================================================================
         # PRIORITY 1: Check if we've taken profits → MODE_C (TRAILING)
         # =========================================================================
         cumulative_tp = self._get_cumulative_tp_pct(token_address)
@@ -690,9 +701,43 @@ class LayeredExitSystem:
         cumulative_tp_pct = self._get_cumulative_tp_pct(token_address)
         drawdown_from_peak = peak_roi - current_roi if peak_roi > current_roi else 0
         
-        layer0 = self._evaluate_layer0_autopilot(
-            token_name, current_roi, max_roi, cumulative_tp_pct
-        )
+        # =========================================================================
+        # 🔥 MODE_C RUNNER PROTECTION (Jan 10, 2026)
+        # Disable early TP spam for MODE_C tokens - only allow safety TP at +80%
+        # Expert rule: "Runners die from early selling, not late selling"
+        # =========================================================================
+        is_mode_c_runner = stop_mode == StopMode.MODE_C_TRAILING
+        
+        if is_mode_c_runner:
+            # MODE_C: Skip all early TPs, only allow safety TP at +80%
+            if current_roi >= 80 and cumulative_tp_pct < 10:
+                # Safety TP triggered at +80%: take 10% to lock in profits
+                layer0 = LayerDecision(
+                    layer=ExitLayer.LAYER0_AUTOPILOT,
+                    action=ExitAction.TP15,  # Safety TP ~10% at +80%
+                    triggered=True,
+                    signals_fired=[f"MODE_C RUNNER: Safety TP at ROI +{current_roi:.0f}%"],
+                    reason=f"MODE_C safety TP: Lock in 10% at +{current_roi:.0f}% ROI",
+                    bypass_hold=True
+                )
+                logger.info(f"   🎯 [{token_name}] MODE_C SAFETY TP: Taking 10% at ROI +{current_roi:.0f}%")
+            else:
+                # Below +80% or already took safety TP: skip all autopilot TPs
+                layer0 = LayerDecision(
+                    layer=ExitLayer.LAYER0_AUTOPILOT,
+                    action=ExitAction.NO_ACTION,
+                    triggered=False,
+                    signals_fired=[f"MODE_C RUNNER: Early TPs skipped at ROI {current_roi:.0f}%"],
+                    reason=f"MODE_C runner protection - early TPs disabled until ROI ≥80%",
+                    bypass_hold=False
+                )
+                logger.info(f"   🚀 [{token_name}] MODE_C RUNNER: Skipping early TPs (ROI {current_roi:.1f}%) - let it run!")
+        else:
+            # Non-MODE_C tokens: standard autopilot TP schedule
+            layer0 = self._evaluate_layer0_autopilot(
+                token_name, current_roi, max_roi, cumulative_tp_pct
+            )
+        
         layer_decisions.append(layer0)
         self._log_layer_decision(token_name, layer0)
         

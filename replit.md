@@ -27,6 +27,31 @@ Conviction scoring uses a weighted 5-factor model: Historical ROI, Security, S/R
 
 **Smart Entry Gates**: A pre-SuperAI filtering system prevents entries for tokens at high ATH, requires minimum volume, and blocks tokens with unfavorable price action or structure. This includes gates for RSI overbought conditions, Wyckoff-Lite accumulation/distribution detection, continuation probability, and distribution phase detection. Tokens lacking proper structure or identified as pure pump-and-dumps are now completely blocked.
 
+**🔥 IGNITION ENGINE v1.0 (Jan 10, 2026)**: Expert-approved system that shifts focus from "Is this token safe?" to "Is this token about to pump?" Based on analysis of 14-hour trading performance showing most losses came from entering stagnant/post-pump tokens.
+
+**Ignition Score (0-100)**:
+- **Energy (0-40 pts)**: Volume spike (5m≥2×15m avg +15), Buyer pressure (buys≥1.8×sells +15), Trade velocity (trades≥2×baseline +10), Strong liquidity (>$50k +5)
+- **Breakout (0-30 pts)**: Price >R_high+2% and held (+15), >+5% above range (+25), Retest+bounce+base (+30)
+- **Freshness (0-20 pts)**: Start at 20, subtract: age>60min (-5), age>120min (-10), pumped≥3× (-10), <50% ATH (-10)
+- **Supply (0-10 pts)**: Top10≤55% (+5), No cluster>25% (+5)
+- **NEGATIVE OVERRIDE**: Vertical pump + no base → Score=0 (blocks fake ignition)
+
+**Ignition Score Decision**:
+- Score ≥70 → BUY with MODE_C (runner protection)
+- Score 55-69 → BUY with MODE_B (standard)
+- Score <55 → REJECT (HARD BLOCK)
+
+**Age Zone System** (replaces hard 60-min minimum):
+- **TOO_EARLY (<3min)**: BLOCK - wait for structure
+- **EARLY_ZONE (3-25min)**: Strict rules - block straight-line pumps without retest
+- **CORE_ZONE (10-90min)**: Main hunting zone - standard Ignition Score applies
+- **MATURE_ZONE (90-120min)**: Cautious - require good ignition score
+- **LATE_ZONE (>120min)**: Breakout only - require breakout structure
+
+**Dead Token Filter (Jan 10, 2026)**: Block tokens >90min old that never exceeded +35% from first 15-min range. Would have blocked: MTS, GOATED, Vergo.
+
+**Pump History Killer (Jan 10, 2026)**: Enhanced P&D detection - HARD BLOCK if token did ≥300% pump then ≥70% dump and currently <50% of ATH. Would have blocked: IRAN, SAVE, BlackPepe.
+
 **Critical Entry Gate Fixes (Jan 9, 2026)**: Expert analysis of 8 trades (7 losses, 1 perfect win) identified 5 critical failures. Implemented fixes:
 - **Past Pump Gate**: Block if +60% in 30min, +100% in 60min, or any 5m candle >35% (would have blocked KAMIYO, BLACKFISH)
 - **P&D History Gate**: Block if token did +150% pump then -50% dump, or has 2+ vertical dumps >-30%. Uses 4-hour lookback window (would have blocked GREENLAND, FREN, NiggaWhale)
