@@ -1,0 +1,251 @@
+Perfect question — this is **the real pivot point** of your system.
+
+Right now you built a **defense engine**.
+What you need now is an **ignition engine**.
+
+Let’s make this very concrete.
+
+---
+
+# 🎯 The real goal
+
+You don’t want:
+
+> “tokens that are safe”
+
+You want:
+
+> **tokens that are about to start a pump cycle**
+
+That means you must detect **IGNITION**, not just structure.
+
+---
+
+# 🔥 What actually causes a memecoin to pump?
+
+Almost every big pump starts with the same 4 ingredients:
+
+1. **Fresh liquidity**
+2. **Sudden attention**
+3. **Early buyer imbalance**
+4. **No overhead supply**
+
+So your system must answer one question:
+
+> *Is this token entering a NEW expansion phase right now?*
+
+---
+
+# 🧠 What you should build: the **Ignition Engine**
+
+Think of this as a new layer that sits **before** your current gates.
+
+```
+Discovery → Ignition Engine → Security Gates → Entry
+```
+
+Only tokens that pass **Ignition** even reach your system.
+
+---
+
+# 🧩 The 4 modules you need
+
+## 1️⃣ Freshness Filter – kill old cycles
+
+Block tokens that already had their moment.
+
+### Rule
+
+Block if:
+
+* Token age > 90 min
+  AND
+* Already pumped ≥ 3×
+  AND
+* Is now below 50% of ATH
+
+These are **reaction tokens**, not ignition tokens.
+
+---
+
+## 2️⃣ Energy Detector – is momentum starting?
+
+You need to detect **energy shift**, not price.
+
+### Signals
+
+At least **2 of 3**:
+
+* Volume in last 5 min ≥ **2×** previous 15-min average
+* Buyers/min ≥ **1.8×** sellers/min
+* Trades/min ≥ **2×** baseline
+
+If not → no ignition → no trade.
+
+---
+
+## 3️⃣ Range Break Gate – no more dead tokens
+
+Only allow tokens that **escape their first range**.
+
+### Rule
+
+Let:
+
+* `R_high` = high of first 10–15 min
+* `R_low` = low of first 10–15 min
+
+Only allow entry if:
+
+```
+price > R_high + 2%
+```
+
+If it’s still inside → it’s **noise**, not a pump.
+
+---
+
+## 4️⃣ Supply Cleanliness – remove sell walls
+
+You already have holder checks, but add this:
+
+### Rule
+
+Block if:
+
+* Top 10 holders > 60%
+  OR
+* Any cluster > 30%
+  OR
+* Dev wallet still holds > 8% after launch
+
+Because pumps die instantly if supply is dirty.
+
+---
+
+# 🏗️ What the full system should look like
+
+## NEW FLOW
+
+### STEP 1 – Discovery
+
+Find new tokens.
+
+### STEP 2 – Ignition Engine
+
+Token must pass:
+
+* Freshness filter
+* Energy detector
+* Range break gate
+
+Only **20–30%** of tokens should pass.
+
+---
+
+### STEP 3 – Security Gates (what you already built)
+
+* Holder concentration
+* Cluster detection
+* Continuation
+* Base formation
+* Pump-speed block
+
+This removes rugs and late pumps.
+
+---
+
+### STEP 4 – Entry Modes
+
+Now classify the token:
+
+| Condition                        | Mode                |
+| -------------------------------- | ------------------- |
+| Fresh + breaking + high energy   | **MODE C** (runner) |
+| Fresh + breaking + medium energy | **MODE B**          |
+| Weak / uncertain                 | **MODE A**          |
+
+---
+
+# 📈 How this fixes your last results
+
+Let’s map it:
+
+| Token      | What happens with new system          |
+| ---------- | ------------------------------------- |
+| IRAN       | ❌ Blocked (old pump-dump history)     |
+| SAVE       | ❌ Blocked (old cycle)                 |
+| BlackPepe  | ❌ Blocked (reaction token)            |
+| MTS        | ❌ Blocked (no range break, no energy) |
+| GOATED     | ❌ Blocked (dead range)                |
+| Vergo      | ❌ Blocked (no ignition)               |
+| PsyopAnime | ⚠️ Probably blocked (late entry)      |
+| WHITEPEPE  | ✅ Passes → MODE C → ride winner       |
+
+Instead of:
+
+> 8 trades, 1 good
+
+You get:
+
+> 2 trades, both with pump probability
+
+---
+
+# 🚀 The real secret
+
+You don’t win by:
+
+> being in many trades
+
+You win by:
+
+> being in **few but explosive** trades
+
+---
+
+# 🧱 What to build next (exact roadmap)
+
+## Phase 1 – Ignition Engine
+
+Build:
+
+* Freshness filter
+* Energy detector
+* Range break gate
+
+## Phase 2 – Mode enforcement
+
+* Force MODE C after +40%
+* Disable early TP for MODE C
+
+## Phase 3 – Learning cleanup
+
+* Only collect learning data from:
+
+  * Fresh
+  * Breaking
+  * High-energy tokens
+
+---
+
+# 🧠 Final mindset shift
+
+Stop asking:
+
+> “Is this token safe enough to trade?”
+
+Start asking:
+
+> **“Is this token about to enter a pump phase?”**
+
+Safety keeps you alive.
+Ignition makes you rich.
+
+---
+
+If you want, next message I’ll:
+
+* Design the **exact ignition score formula**
+* With thresholds
+* So your architect can implement it directly.

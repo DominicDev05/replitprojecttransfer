@@ -1,0 +1,145 @@
+Perfect — here is the **exact Ignition Score system** you can give to your architect and implement 1:1.
+
+Short. Precise. Build-ready.
+
+---
+
+# 🔥 IGNITION SCORE v1.0
+
+Purpose:
+Only enter tokens that are **about to start a pump** — not safe, not old, not dead.
+
+---
+
+## 🧮 Final Score
+
+```
+IGNITION_SCORE = Energy (0–40)
+               + Breakout (0–30)
+               + Freshness (0–20)
+               + Supply (0–10)
+               = 0–100
+```
+
+---
+
+# 1️⃣ ENERGY (0–40)
+
+Detect **momentum shift**.
+
+Give points:
+
+* Volume spike
+
+  * 5m volume ≥ 2× last 15m avg → **+15**
+* Buyer pressure
+
+  * Buyers/min ≥ 1.8× sellers/min → **+15**
+* Trade velocity
+
+  * Trades/min ≥ 2× baseline → **+10**
+
+Max: **40**
+
+---
+
+# 2️⃣ BREAKOUT (0–30)
+
+Detect **range escape**.
+
+Let:
+
+* `R_high` = high of first 10–15 min
+
+Score:
+
+* Price > R_high +2% → **+15**
+* Price > R_high +5% → **+25**
+* Retest + hold above R_high → **+30**
+
+If still inside range → **0**
+
+---
+
+# 3️⃣ FRESHNESS (0–20)
+
+Kill old cycles.
+
+Start at **20**
+Subtract:
+
+* Age > 60 min → **–5**
+* Age > 120 min → **–10**
+* Already pumped ≥ 3× → **–10**
+* Now <50% of ATH → **–10**
+
+Min: **0**
+
+---
+
+# 4️⃣ SUPPLY CLEANLINESS (0–10)
+
+* Top 10 ≤ 55% → **+5**
+* No cluster > 25% → **+5**
+
+If any cluster > 30% → **0** (or block upstream)
+
+---
+
+# 🎯 DECISION RULES
+
+| Score     | Action                    |
+| --------- | ------------------------- |
+| **≥ 70**  | ✅ ENTER — MODE C (runner) |
+| **55–69** | ⚠️ ENTER — MODE B         |
+| **40–54** | 📚 LEARNING only          |
+| **< 40**  | ❌ BLOCK                   |
+
+---
+
+# 🧠 WHY THIS WORKS
+
+You now only trade tokens that have:
+
+* **Energy starting**
+* **Structure breaking**
+* **Cycle still fresh**
+* **Supply not toxic**
+
+This filters out:
+
+* IRAN, SAVE, BlackPepe, GOATED, MTS
+  And keeps:
+* WHITEPEPE-type tokens
+
+---
+
+# 🏗️ HOW TO PLUG INTO YOUR SYSTEM
+
+```
+Discovery
+ → IgnitionScore()
+    if score < 40 → drop
+ → Security Gates
+ → Entry Mode
+```
+
+---
+
+# 🔑 ONE IMPORTANT RULE
+
+Disable early TP for **MODE C** until:
+
+* Either:
+
+  * Trailing stop active
+  * Or distribution detected
+
+Runners die from **early selling**, not late selling.
+
+---
+
+If you want, next I’ll give you:
+
+* The **exact pseudocode** for `compute_ignition_score()`
+  so your dev can paste it straight into the system.

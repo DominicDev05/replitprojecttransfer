@@ -1,0 +1,169 @@
+Perfect — that actually makes your goal **much clearer** now 👍
+
+You don’t want snipes at 20k.
+You don’t want pump & dumps.
+You want **structured moves from ~100k → 1M**.
+
+That’s a **good strategy**. You just need to align the rules with that goal.
+
+---
+
+# The real problem
+
+Right now you’re using:
+
+* **Min age = 60 min**
+* **Min MC = 80k**
+
+Both are meant to protect you.
+But together they sometimes do this:
+
+> They filter **by time**, not by **behavior**.
+
+So you still get:
+
+* dead tokens at 100k
+* post-pump leftovers
+* slow rugs that already dumped once
+
+And you miss:
+
+* early healthy runners that start at 80–150k.
+
+---
+
+# What should NOT change
+
+Keep this:
+
+✅ **Minimum MC ≈ 80k–100k**
+That’s perfect for your goal.
+
+This ensures:
+
+* Liquidity is real
+* Early snipers are mostly gone
+* You’re not in raw chaos
+
+---
+
+# What SHOULD change
+
+The **age rule** needs to become **contextual**, not absolute.
+
+Instead of:
+
+❌ `min_age = 60 min`
+
+Do this:
+
+---
+
+## New system: Market-cap based age logic
+
+### Rule 1 — very young tokens
+
+If
+
+* MC ≥ 80k
+* but age < 10 min
+
+Then:
+➡️ **ALLOW only if structure is clean**
+
+* no vertical pump
+* no dump already
+* holders clean
+* volume rising, not spiking
+
+These are your future WHITEPEPEs.
+
+---
+
+### Rule 2 — mid age tokens (best zone)
+
+If
+
+* age 10–90 min
+* MC 80k–300k
+
+➡️ This is your **core hunting zone**
+These are exactly the tokens that:
+
+* finished early noise
+* are not distributed yet
+* can run 5–10x
+
+---
+
+### Rule 3 — old tokens
+
+If
+
+* age > 120 min
+
+➡️ Only allow if:
+
+* clear base
+* just broke resistance
+* no previous pump-dump cycle
+
+Otherwise:
+❌ block — too late or already farmed.
+
+---
+
+# Why this matches your goal perfectly
+
+Your goal:
+
+> trade tokens from **100k → ~1M**
+
+Those tokens usually:
+
+* are **10–60 minutes old**, not 60+ only
+* already passed the first chaos
+* but are **not yet in distribution**
+
+So the protection must come from:
+
+* **pump-speed gate**
+* **distribution detection**
+* **cluster / holder system**
+* **base formation**
+
+Not just from age.
+
+---
+
+# Final concrete recommendation
+
+Keep:
+
+```text
+MIN_MC = 80k
+```
+
+Replace age logic with:
+
+```text
+MIN_AGE_HARD = 3 min
+EARLY_ZONE = 3–25 min (strict structure rules)
+CORE_ZONE = 10–90 min (main trading zone)
+MAX_AGE = 120 min (after that only breakout setups)
+```
+
+---
+
+# The mindset shift
+
+You don’t block pump & dumps by waiting.
+You block pump & dumps by **recognizing them**.
+
+Age is just a filter.
+**Behavior is the defense.**
+
+---
+
+If you want, next I’ll design the exact **“100k → 1M Runner Filter”** module:
+rules, thresholds, and how it fits into your current gates so your architect can plug it in cleanly.
