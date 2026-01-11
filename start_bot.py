@@ -408,7 +408,10 @@ async def main():
             for addr, defer_info in list(deferred_tokens.items()):
                 if current_time >= defer_info['defer_until']:
                     # Token has aged past 3 minutes, ready for recheck
-                    ready_deferred.append(defer_info['token_data'])
+                    # Store the discovered_at time in the token data for age calculation
+                    token_copy = defer_info['token_data'].copy()
+                    token_copy['_defer_discovered_at'] = defer_info['discovered_at']
+                    ready_deferred.append(token_copy)
                     logger.info(f"⏰ DEFER READY: {defer_info['token_data'].get('name', 'Unknown')} - now ready for re-evaluation")
                 elif current_time - defer_info['discovered_at'] > 600:  # 10 min max defer
                     # Token too old - remove from defer queue
@@ -440,8 +443,51 @@ async def main():
                 all_tokens_to_process.extend(filtered_tokens)
             if ready_deferred:
                 # Mark deferred tokens so we handle them differently
+                # 🔥 CRITICAL FIX: Update token age before re-evaluation
                 for t in ready_deferred:
                     t['is_deferred_recheck'] = True
+                    # 🔥 CRITICAL: Clear the defer flag so it doesn't auto-requeue
+                    t['defer_recheck'] = False
+                    t['defer_reason'] = None
+                    # Recalculate age based on current time and original creation
+                    original_created_at = t.get('created_at')
+                    if original_created_at:
+                        try:
+                            # Try to parse as timestamp or datetime
+                            if isinstance(original_created_at, (int, float)):
+                                age_seconds = current_time - original_created_at
+                            else:
+                                # Parse ISO datetime string
+                                from datetime import datetime
+                                if 'Z' in str(original_created_at):
+                                    created_dt = datetime.fromisoformat(str(original_created_at).replace('Z', '+00:00'))
+                                else:
+                                    created_dt = datetime.fromisoformat(str(original_created_at))
+                                age_seconds = current_time - created_dt.timestamp()
+                            t['token_age_minutes'] = age_seconds / 60
+                            t['age_hours'] = age_seconds / 3600
+                            logger.info(f"   📅 Updated age for {t.get('name', 'Unknown')}: {t['token_age_minutes']:.1f} min")
+                        except Exception as e:
+                            # Fallback: estimate age using stored defer discovery time
+                            defer_discovered_at = t.get('_defer_discovered_at', current_time - 180)
+                            defer_time = current_time - defer_discovered_at
+                            old_age = t.get('token_age_minutes', 0) or 0
+                            t['token_age_minutes'] = old_age + (defer_time / 60)
+                            t['age_hours'] = t['token_age_minutes'] / 60
+                            logger.info(f"   📅 Estimated age for {t.get('name', 'Unknown')}: {t['token_age_minutes']:.1f} min (fallback)")
+                    else:
+                        # No created_at - estimate from defer queue using stored discovery time
+                        original_age = t.get('token_age_minutes', 0) or 0
+                        defer_discovered_at = t.get('_defer_discovered_at')
+                        if defer_discovered_at:
+                            # Time elapsed since we first saw this token
+                            elapsed_since_defer = current_time - defer_discovered_at
+                            t['token_age_minutes'] = original_age + (elapsed_since_defer / 60)
+                        else:
+                            # Ultimate fallback: add at least 3.5 minutes
+                            t['token_age_minutes'] = original_age + 3.5
+                        t['age_hours'] = t['token_age_minutes'] / 60
+                        logger.info(f"   📅 Approximate age for {t.get('name', 'Unknown')}: {t['token_age_minutes']:.1f} min")
                 all_tokens_to_process.extend(ready_deferred)
             
             if all_tokens_to_process:

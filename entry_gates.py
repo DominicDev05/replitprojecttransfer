@@ -353,9 +353,17 @@ class EntryGates:
         
         # 🔥 UNIFIED DECISION LOGGING (Jan 7, 2026)
         # Use DecisionLogger for consistent, queryable output
+        # 🔥 Jan 11, 2026: Skip logging for DEFER cases - they're not rejections, just waiting
+        is_defer = token_data.get('defer_recheck', False)
+        
         try:
             from decision_logger import DecisionLogger
-            if passed:
+            if is_defer:
+                # 🔥 Jan 11, 2026: Skip DecisionLogger entirely for defer cases
+                # They're not passes or blocks - they'll be rechecked later
+                # Just log to standard logger, not to DecisionLogger which affects metrics
+                logger.info(f"[{token_name} | ENTRY | AGE_ZONE | ⏳ DEFER] Token too new ({token_data.get('token_age_minutes', 0):.1f}min), queued for recheck")
+            elif passed:
                 DecisionLogger.entry_gate_pass(
                     token_id=token_name,
                     gate_name="SUMMARY",
@@ -381,7 +389,8 @@ class EntryGates:
             pass
         
         # Also log via original methods for backwards compatibility
-        if LOGGING_UTILS_AVAILABLE:
+        # 🔥 Jan 11, 2026: Skip detailed logging for DEFER cases
+        if LOGGING_UTILS_AVAILABLE and not is_defer:
             log_entry_summary(
                 token_ticker=token_name,
                 result="PASS" if passed else "BLOCK",
@@ -394,6 +403,9 @@ class EntryGates:
                     'rsi': chart_data.get('indicators', {}).get('rsi', 0) if chart_data else 0
                 }
             )
+        elif is_defer:
+            # Defer already logged above in DecisionLogger block - skip duplicate
+            pass
         else:
             # Fallback to original logging
             if passed:
@@ -409,7 +421,8 @@ class EntryGates:
         
         # 🔥 Log ALL entry gate rejections to database for analysis
         # (Both hard blocks AND soft failures that prevent entry)
-        if not passed and log_rejection_to_db:
+        # 🔥 Jan 11, 2026: Skip DB logging for DEFER cases - they'll be rechecked
+        if not passed and log_rejection_to_db and not is_defer:
             token_address = token_data.get('address', token_data.get('token_address', ''))
             market_cap = token_data.get('market_cap', 0)
             
