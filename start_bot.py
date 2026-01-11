@@ -379,6 +379,10 @@ async def main():
 
     processed_tokens = set()
     last_reset_time = time.time()
+    
+    # 🔥 DEFER QUEUE (Jan 11, 2026): Tokens too new (<3min) are queued for recheck
+    # Dict of {token_address: {'token_data': data, 'defer_until': timestamp, 'discovered_at': timestamp}}
+    deferred_tokens = {}
 
     while True:
         try:
@@ -396,6 +400,28 @@ async def main():
                 processed_tokens.clear()
                 last_reset_time = current_time
                 logger.info("🔄 Reset processed tokens cache - allowing reprocessing")
+            
+            # 🔥 PROCESS DEFERRED TOKENS (Jan 11, 2026)
+            # Check if any deferred tokens are now ready for re-evaluation
+            ready_deferred = []
+            expired_deferred = []
+            for addr, defer_info in list(deferred_tokens.items()):
+                if current_time >= defer_info['defer_until']:
+                    # Token has aged past 3 minutes, ready for recheck
+                    ready_deferred.append(defer_info['token_data'])
+                    logger.info(f"⏰ DEFER READY: {defer_info['token_data'].get('name', 'Unknown')} - now ready for re-evaluation")
+                elif current_time - defer_info['discovered_at'] > 600:  # 10 min max defer
+                    # Token too old - remove from defer queue
+                    expired_deferred.append(addr)
+                    logger.info(f"⌛ DEFER EXPIRED: {defer_info['token_data'].get('name', 'Unknown')} - exceeded 10min defer window")
+            
+            # Remove ready and expired tokens from defer queue
+            for addr in [d.get('address') for d in ready_deferred] + expired_deferred:
+                if addr in deferred_tokens:
+                    del deferred_tokens[addr]
+            
+            if ready_deferred:
+                logger.info(f"🔄 Re-processing {len(ready_deferred)} deferred tokens")
 
             # Get tokens from discovery
             filtered_tokens = solana_tracker_discovery.discover_tokens()
@@ -408,11 +434,21 @@ async def main():
             berlin_scheduler.log_volume_passed(actual_volume_passed)
             logger.info(f"📊 METRICS: {actual_discovered} discovered → {actual_volume_passed} passed volume → {len(filtered_tokens)} for processing")
 
+            # 🔥 COMBINE: Fresh discoveries + ready deferred tokens
+            all_tokens_to_process = []
             if filtered_tokens:
-                logger.info(f"✅ Found {len(filtered_tokens)} tokens for processing")
+                all_tokens_to_process.extend(filtered_tokens)
+            if ready_deferred:
+                # Mark deferred tokens so we handle them differently
+                for t in ready_deferred:
+                    t['is_deferred_recheck'] = True
+                all_tokens_to_process.extend(ready_deferred)
+            
+            if all_tokens_to_process:
+                logger.info(f"✅ Found {len(all_tokens_to_process)} tokens for processing (fresh: {len(filtered_tokens) if filtered_tokens else 0}, deferred: {len(ready_deferred)})")
 
                 # Sort tokens by market cap descending to process best candidates first
-                filtered_tokens_sorted = sorted(filtered_tokens, 
+                filtered_tokens_sorted = sorted(all_tokens_to_process, 
                                                key=lambda x: x.get("market_cap", 0), 
                                                reverse=True)
 
@@ -421,24 +457,29 @@ async def main():
                         token_address = token_data.get("address")
                         token_name = token_data.get("name", "")
                         is_reevaluation = token_data.get("is_reevaluation", False)
+                        is_deferred_recheck = token_data.get("is_deferred_recheck", False)
 
                         if not token_address or not token_name:
                             continue
 
                         # ENHANCED DUPLICATE CHECK: Skip if already processed this session
-                        # BUT: Allow re-evaluation candidates to bypass session cache (retry system needs this)
-                        if token_address in processed_tokens and not is_reevaluation:
+                        # BUT: Allow re-evaluation candidates AND deferred rechecks to bypass session cache
+                        if token_address in processed_tokens and not is_reevaluation and not is_deferred_recheck:
                             logger.info(f"⏭️ Skipping {token_name} - already processed this session")
                             continue
 
                         # Re-evaluation candidates get a second chance
                         if is_reevaluation:
                             logger.info(f"🔄 RETRY CANDIDATE: Re-evaluating {token_name} - retry system candidate")
+                        
+                        # 🔥 Deferred tokens get a recheck after aging past 3 minutes
+                        if is_deferred_recheck:
+                            logger.info(f"⏰ DEFER RECHECK: Re-evaluating {token_name} - token has aged past 3 minutes")
 
                         # PERSISTENT DUPLICATE CHECK: Skip if in 24h memory (by contract address ONLY)
-                        # BUT: Allow re-evaluation candidates to bypass 24h memory (retry system needs this)
+                        # BUT: Allow re-evaluation candidates AND deferred rechecks to bypass 24h memory
                         # 🔥 CRITICAL FIX: Now only checks contract address, NOT token name
-                        if not is_reevaluation:
+                        if not is_reevaluation and not is_deferred_recheck:
                             if token_address in discovered_token_memory:
                                 logger.info(f"⏭️ Skipping {token_name} ({token_address[:8]}...) - processed within last 24 hours")
                                 processed_tokens.add(token_address)
@@ -903,6 +944,28 @@ async def main():
                                 chart_data=chart_analysis,
                                 pattern_match_data=pattern_match_data
                             )
+                            
+                            # 🔥 Jan 11, 2026: Check for DEFER instead of hard block
+                            # Deferred tokens get added to the recheck queue instead of being permanently blocked
+                            if token_data.get('defer_recheck', False):
+                                # Add to defer queue for later recheck
+                                defer_seconds = 180  # 3 minutes
+                                token_age_minutes = token_data.get('token_age_minutes', 0) or 0
+                                # Calculate when token will be 3+ minutes old
+                                time_until_ready = max(0, (3 - token_age_minutes) * 60)
+                                defer_until = current_time + time_until_ready + 15  # Add 15s buffer
+                                
+                                deferred_tokens[token_address] = {
+                                    'token_data': token_data.copy(),
+                                    'defer_until': defer_until,
+                                    'discovered_at': current_time
+                                }
+                                logger.info(f"   ⏳ DEFERRED: {token_name} - will recheck in {time_until_ready + 15:.0f}s (when token is >3min old)")
+                                logger.info(f"   📋 Defer queue size: {len(deferred_tokens)}")
+                                
+                                # Don't add to 24h memory - allow recheck
+                                # Don't add to processed_tokens - allow immediate requeue if discovered again
+                                continue  # Skip to next token for now
                             
                             # 🔥 Jan 3, 2026 CRITICAL FIX: Hard blocks skip ALL signals (not just BUY)
                             # This prevents LEARNING signals from bypassing safety-critical gates

@@ -278,12 +278,23 @@ class EntryGates:
             market_cap = token_data.get('market_cap', 0) or 0
             
             # Gate 12: Age Zone Check
+            # 🔥 FIX (Jan 11, 2026): TOO_EARLY is now DEFER, not BLOCK
+            # Tokens discovered <3min are queued for recheck, not permanently blocked
             age_zone, zone_rule = ignition_engine.get_age_zone(token_age_minutes, market_cap)
             token_data['age_zone'] = age_zone
             token_data['age_zone_rule'] = zone_rule
             
-            if zone_rule == "BLOCK":
-                reason = f"AGE_ZONE_BLOCK: Token too new ({token_age_minutes:.0f}min) - wait for structure"
+            if zone_rule == "BLOCK" and age_zone == "TOO_EARLY":
+                # 🔥 DEFER instead of BLOCK - token will be re-evaluated later
+                reason = f"AGE_ZONE_DEFER: Token too new ({token_age_minutes:.1f}min) - will recheck after 3min"
+                token_data['defer_recheck'] = True
+                token_data['defer_reason'] = reason
+                # Add to soft rejection but NOT to hard_block (allows requeue)
+                rejection_reasons.append(reason)
+                logger.info(f"   ⏳ DEFER (Age Zone): {token_name} - {reason}")
+            elif zone_rule == "BLOCK":
+                # Other BLOCK reasons (if any) remain hard blocks
+                reason = f"AGE_ZONE_BLOCK: Token blocked ({token_age_minutes:.0f}min) - {age_zone}"
                 rejection_reasons.append(reason)
                 hard_block_reasons.append(reason)
                 logger.warning(f"   🛑 HARD BLOCK (Age Zone): {token_name} - {reason}")
