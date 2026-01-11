@@ -42,11 +42,20 @@ Conviction scoring uses a weighted 5-factor model: Historical ROI, Security, S/R
 - Score <55 → REJECT (HARD BLOCK)
 
 **Age Zone System** (replaces hard 60-min minimum):
-- **TOO_EARLY (<3min)**: BLOCK - wait for structure
+- **TOO_EARLY (<3min)**: DEFER - queue for recheck after aging (not hard block)
 - **EARLY_ZONE (3-25min)**: Strict rules - block straight-line pumps without retest
 - **CORE_ZONE (10-90min)**: Main hunting zone - standard Ignition Score applies
 - **MATURE_ZONE (90-120min)**: Cautious - require good ignition score
 - **LATE_ZONE (>120min)**: Breakout only - require breakout structure
+
+**🔥 Defer Queue System (Jan 11, 2026)**: Fixed zero-signals issue caused by TOO_EARLY permanently blocking all tokens discovered <3min old. New system:
+- TOO_EARLY tokens set `defer_recheck=True` instead of hard block
+- `start_bot.py` checks defer flag FIRST after entry_gates, adds to defer queue
+- Deferred tokens stored with timestamps, rechecked every cycle
+- Age recalculated from `created_at` or defer time before re-evaluation
+- `defer_recheck` flag cleared before re-eval to prevent infinite loops
+- DecisionLogger/DB logging skipped for defers - not counted as rejections
+- Tokens expire from queue after 10min if not processed
 
 **Dead Token Filter (Jan 10, 2026)**: Block tokens >90min old that never exceeded +35% from first 15-min range. Would have blocked: MTS, GOATED, Vergo.
 
