@@ -708,16 +708,30 @@ class SolanaTrackerFilteredDiscovery:
                     "source": "SolanaTracker_Filtered"
                 }
                 
-                # Calculate age in hours if timestamp available
+                # 🔥 CRITICAL FIX (Jan 12, 2026): Calculate age properly with ms detection
                 if normalized["created_at"]:
                     try:
-                        created_time = datetime.fromtimestamp(normalized["created_at"] / 1000)
-                        age_hours = (datetime.utcnow() - created_time).total_seconds() / 3600
+                        created_at_raw = normalized["created_at"]
+                        # Detect milliseconds (> year 2001 in ms = 1e12)
+                        if created_at_raw > 1e12:
+                            created_at_seconds = created_at_raw / 1000
+                        else:
+                            created_at_seconds = created_at_raw
+                        
+                        current_time = time.time()
+                        age_seconds = max(0, current_time - created_at_seconds)  # Clamp to >= 0
+                        age_minutes = age_seconds / 60
+                        age_hours = age_seconds / 3600
+                        
                         normalized["age_hours"] = age_hours
-                    except:
+                        normalized["token_age_minutes"] = age_minutes  # 🔥 Critical for entry_gates
+                    except Exception as e:
+                        logger.warning(f"Age calculation error for {normalized.get('name', 'Unknown')}: {e}")
                         normalized["age_hours"] = 0
+                        normalized["token_age_minutes"] = 0
                 else:
                     normalized["age_hours"] = 0
+                    normalized["token_age_minutes"] = 0
                 
                 # Add real volume data from API response
                 normalized["vol_5min"] = float(token.get("volume_5m", 0))  # Use actual 5-minute volume

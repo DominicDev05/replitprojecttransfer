@@ -150,6 +150,72 @@ from berlin_hourly_scheduler import berlin_scheduler
 # 🔥 Import production logger for deployment visibility
 from production_logger import prod_log
 
+# 🔥 CRITICAL FIX (Jan 12, 2026): Robust token age calculation
+# Handles milliseconds vs seconds timestamps, timezone-aware strings, and clamps to >=0
+def calculate_token_age_minutes(created_at, current_time_seconds=None) -> float:
+    """
+    Calculate token age in minutes from various timestamp formats.
+    
+    Args:
+        created_at: Can be int/float (epoch ms or s), ISO string, or None
+        current_time_seconds: Current time in seconds (defaults to time.time())
+    
+    Returns:
+        Age in minutes, always >= 0
+    """
+    if current_time_seconds is None:
+        current_time_seconds = time.time()
+    
+    if created_at is None:
+        return 0.0
+    
+    try:
+        # Handle numeric timestamps (could be seconds or milliseconds)
+        if isinstance(created_at, (int, float)):
+            # Detect milliseconds (timestamp > year 2001 in ms = 1e12)
+            if created_at > 1e12:
+                created_at_seconds = created_at / 1000
+            else:
+                created_at_seconds = created_at
+            
+            age_seconds = current_time_seconds - created_at_seconds
+            age_minutes = max(0, age_seconds / 60)  # Clamp to >= 0
+            return age_minutes
+        
+        # Handle ISO datetime strings
+        if isinstance(created_at, str):
+            from datetime import datetime, timezone
+            
+            # Normalize ISO string (handle 'Z' suffix)
+            iso_str = str(created_at)
+            if iso_str.endswith('Z'):
+                iso_str = iso_str.replace('Z', '+00:00')
+            
+            # Parse and convert to timestamp
+            try:
+                created_dt = datetime.fromisoformat(iso_str)
+                # If naive datetime, assume UTC
+                if created_dt.tzinfo is None:
+                    created_dt = created_dt.replace(tzinfo=timezone.utc)
+                created_at_seconds = created_dt.timestamp()
+            except ValueError:
+                # Try parsing as epoch string
+                created_at_seconds = float(iso_str)
+                if created_at_seconds > 1e12:
+                    created_at_seconds = created_at_seconds / 1000
+            
+            age_seconds = current_time_seconds - created_at_seconds
+            age_minutes = max(0, age_seconds / 60)  # Clamp to >= 0
+            return age_minutes
+        
+        # Unknown type - return 0
+        logger.warning(f"⚠️ Unknown created_at type: {type(created_at)} = {created_at}")
+        return 0.0
+        
+    except Exception as e:
+        logger.warning(f"⚠️ Age calculation failed for {created_at}: {e}")
+        return 0.0
+
 async def main():
     """Main bot loop"""
     # 🔥 CRITICAL FIX: Push Flask app context for database operations
@@ -443,51 +509,31 @@ async def main():
                 all_tokens_to_process.extend(filtered_tokens)
             if ready_deferred:
                 # Mark deferred tokens so we handle them differently
-                # 🔥 CRITICAL FIX: Update token age before re-evaluation
+                # 🔥 CRITICAL FIX (Jan 12, 2026): Use robust age calculation helper
                 for t in ready_deferred:
                     t['is_deferred_recheck'] = True
                     # 🔥 CRITICAL: Clear the defer flag so it doesn't auto-requeue
                     t['defer_recheck'] = False
                     t['defer_reason'] = None
-                    # Recalculate age based on current time and original creation
-                    original_created_at = t.get('created_at')
+                    
+                    # 🔥 FIXED: Use robust helper that handles ms vs s timestamps
+                    original_created_at = t.get('created_at') or t.get('createdAt')
                     if original_created_at:
-                        try:
-                            # Try to parse as timestamp or datetime
-                            if isinstance(original_created_at, (int, float)):
-                                age_seconds = current_time - original_created_at
-                            else:
-                                # Parse ISO datetime string
-                                from datetime import datetime
-                                if 'Z' in str(original_created_at):
-                                    created_dt = datetime.fromisoformat(str(original_created_at).replace('Z', '+00:00'))
-                                else:
-                                    created_dt = datetime.fromisoformat(str(original_created_at))
-                                age_seconds = current_time - created_dt.timestamp()
-                            t['token_age_minutes'] = age_seconds / 60
-                            t['age_hours'] = age_seconds / 3600
-                            logger.info(f"   📅 Updated age for {t.get('name', 'Unknown')}: {t['token_age_minutes']:.1f} min")
-                        except Exception as e:
-                            # Fallback: estimate age using stored defer discovery time
-                            defer_discovered_at = t.get('_defer_discovered_at', current_time - 180)
-                            defer_time = current_time - defer_discovered_at
-                            old_age = t.get('token_age_minutes', 0) or 0
-                            t['token_age_minutes'] = old_age + (defer_time / 60)
-                            t['age_hours'] = t['token_age_minutes'] / 60
-                            logger.info(f"   📅 Estimated age for {t.get('name', 'Unknown')}: {t['token_age_minutes']:.1f} min (fallback)")
+                        new_age = calculate_token_age_minutes(original_created_at, current_time)
+                        t['token_age_minutes'] = new_age
+                        t['age_hours'] = new_age / 60
+                        logger.info(f"   📅 Updated age for {t.get('name', 'Unknown')}: {new_age:.1f} min (created_at={original_created_at})")
                     else:
                         # No created_at - estimate from defer queue using stored discovery time
                         original_age = t.get('token_age_minutes', 0) or 0
                         defer_discovered_at = t.get('_defer_discovered_at')
                         if defer_discovered_at:
-                            # Time elapsed since we first saw this token
                             elapsed_since_defer = current_time - defer_discovered_at
-                            t['token_age_minutes'] = original_age + (elapsed_since_defer / 60)
+                            t['token_age_minutes'] = max(0, original_age + (elapsed_since_defer / 60))
                         else:
-                            # Ultimate fallback: add at least 3.5 minutes
-                            t['token_age_minutes'] = original_age + 3.5
+                            t['token_age_minutes'] = max(0, original_age + 3.5)
                         t['age_hours'] = t['token_age_minutes'] / 60
-                        logger.info(f"   📅 Approximate age for {t.get('name', 'Unknown')}: {t['token_age_minutes']:.1f} min")
+                        logger.info(f"   📅 Approximate age for {t.get('name', 'Unknown')}: {t['token_age_minutes']:.1f} min (no created_at)")
                 all_tokens_to_process.extend(ready_deferred)
             
             if all_tokens_to_process:
