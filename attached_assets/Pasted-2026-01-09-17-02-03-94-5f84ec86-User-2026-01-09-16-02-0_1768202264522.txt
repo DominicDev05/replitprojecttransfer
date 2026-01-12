@@ -1,0 +1,92 @@
+2026-01-09 17:02:03.94
+5f84ec86
+User
+2026-01-09 16:02:03,947 - start_bot - INFO - 🚀 BUY SIGNAL: 75314b9c23e3ee03e79af1d0666746bc - SNIPER
+2026-01-09 17:02:04.26
+5f84ec86
+User
+2026-01-09 16:02:04,265 - start_bot - INFO - 🎯 BUY SIGNAL: 75314b9c23e3ee03e79af1d0666746bc | SNIPER Mode | Confidence: 80.0%
+2026-01-09 17:19:23.34
+5f84ec86
+User
+2026-01-09 16:19:23,344 - start_bot - INFO - 🎯 BUY SIGNAL: Slopcoin | SNIPER Mode | Confidence: 41.0%
+2026-01-09 17:41:38.85
+5f84ec86
+User
+2026-01-09 16:41:38,856 - start_bot - INFO - 🎯 BUY SIGNAL: The Alpha Deer | SNIPER Mode | Confidence: 38.0%
+2026-01-09 18:58:04.15
+5f84ec86
+User
+2026-01-09 17:58:04,157 - start_bot - INFO - 🚀 BUY SIGNAL: The Alpha Deer - EARLY_ENTRY
+2026-01-09 18:58:04.47
+5f84ec86
+User
+2026-01-09 17:58:04,472 - start_bot - INFO - 🎯 BUY SIGNAL: The Alpha Deer | EARLY_ENTRY Mode | Confidence: 51.0%
+2026-01-09 20:08:53.84
+5f84ec86
+User
+2026-01-09 19:08:53,845 - start_bot - INFO - 🚀 BUY SIGNAL: The Shrimp - HIGH_CONVICTION
+2026-01-09 20:08:54.11
+5f84ec86
+User
+2026-01-09 19:08:54,116 - start_bot - INFO - 🎯 BUY SIGNAL: The Shrimp | HIGH_CONVICTION Mode | Confidence: 78.0%
+2026-01-09 23:05:43.44
+5f84ec86
+User
+2026-01-09 22:05:43,443 - start_bot - INFO - 🚀 BUY SIGNAL: The Official 67 coincle - EARLY_ENTRY
+2026-01-09 23:05:43.75
+5f84ec86
+User
+2026-01-09 22:05:43,756 - start_bot - INFO - 🎯 BUY SIGNAL: The Official 67 coincle | EARLY_ENTRY Mode | Confidence: 68.0%
+2026-01-09 23:14:03.26
+5f84ec86
+User
+2026-01-09 22:14:03,262 - start_bot - INFO - 🎯 BUY SIGNAL: Iranian Flag | EARLY_ENTRY Mode | Confidence: 38.0%
+2026-01-09 23:37:23.35
+5f84ec86
+User
+2026-01-09 22:37:23,356 - start_bot - INFO - 🎯 BUY SIGNAL: Vergo Cash | EARLY_ENTRY Mode | Confidence: 48.0%
+2026-01-09 23:56:13.44
+5f84ec86
+User
+2026-01-09 22:56:13,445 - start_bot - INFO - 🎯 BUY SIGNAL: Vergo Cash | EARLY_ENTRY Mode | Confidence: 48.0%
+2026-01-10 00:00:08.42
+5f84ec86
+User
+2026-01-09 23:00:08,424 - start_bot - INFO - 🎯 BUY SIGNAL: Iranian Flag | EARLY_ENTRY Mode | Confidence: 38.0%
+2026-01-10 00:03:43.55
+5f84ec86
+User
+2026-01-09 23:03:43,552 - start_bot - INFO - 🎯 BUY SIGNAL: Iranian Flag | EARLY_ENTRY Mode | Confidence: 38.0%
+2026-01-10 03:26:44.82
+aab8436b
+User
+2026-01-10 02:26:44,827 - start_bot - INFO - 🚀 BUY SIGNAL: GOATED - EARLY_ENTRY
+2026-01-10 04:32:08.74
+aab8436b
+User
+2026-01-10 03:32:08,741 - start_bot - INFO - 🚀 BUY SIGNAL: The White Monster - EARLY_ENTRY
+2026-01-10 04:32:09.08
+aab8436b
+User
+2026-01-10 03:32:09,083 - start_bot - INFO - 🎯 BUY SIGNAL: The White Monster | EARLY_ENTRY Mode | Confidence: 56.0%
+2026-01-10 04:43:08.84
+aab8436b
+User
+2026-01-10 03:43:08,849 - start_bot - INFO - 🚀 BUY SIGNAL: The Bull Whale - HIGH_CONVICTION
+2026-01-10 04:43:09.16
+aab8436b
+User
+2026-01-10 03:43:09,162 - start_bot - INFO - 🎯 BUY SIGNAL: The Bull Whale | HIGH_CONVICTION Mode | Confidence: 78.0%
+2026-01-10 06:32:08.70
+aab8436b
+User
+2026-01-10 05:32:08,703 - start_bot - INFO - 🎯 BUY SIGNAL: The Nigga Whale | HIGH_CONVICTION Mode | Confidence: 48.0%
+2026-01-10 13:33:23.27
+aab8436b
+User
+2026-01-10 12:33:23,277 - start_bot - INFO - 🚀 BUY SIGNAL: The Nigga Whale - EARLY_ENTRY
+2026-01-10 13:33:23.63
+aab8436b
+User
+2026-01-10 12:33:23,632 - start_bot - INFO - 🎯 BUY SIGNAL: The Nigga Whale | EARLY_ENTRY Mode | Confidence: 51.0%

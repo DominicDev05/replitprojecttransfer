@@ -1,0 +1,92 @@
+2026-01-07 22:29:42.47
+84e8bbe7
+User
+2026-01-07 21:29:42,475 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-07 22:30:43.73
+84e8bbe7
+User
+2026-01-07 21:30:43,737 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-07 23:58:52.55
+68d00b8d
+User
+2026-01-07 22:58:52,550 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-08 00:40:35.44
+68d00b8d
+User
+2026-01-07 23:40:35,442 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-08 00:41:48.90
+68d00b8d
+User
+2026-01-07 23:41:48,905 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-08 23:24:52.11
+e283a6a5
+User
+2026-01-08 22:24:52,110 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-08 23:26:06.33
+e283a6a5
+User
+2026-01-08 22:26:06,338 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-09 02:23:18.89
+e283a6a5
+User
+2026-01-09 01:23:18,899 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-09 02:24:34.27
+e283a6a5
+User
+2026-01-09 01:24:34,277 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-09 02:40:29.16
+e283a6a5
+User
+2026-01-09 01:40:29,164 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=0.85 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-09 02:51:41.34
+e283a6a5
+User
+2026-01-09 01:51:41,347 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=0.94 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-09 03:12:49.14
+e283a6a5
+User
+2026-01-09 02:12:49,142 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-09 03:14:01.96
+e283a6a5
+User
+2026-01-09 02:14:01,967 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-09 03:25:55.86
+e283a6a5
+User
+2026-01-09 02:25:55,861 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-09 03:29:28.97
+e283a6a5
+User
+2026-01-09 02:29:28,973 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-09 04:43:35.06
+e283a6a5
+User
+2026-01-09 03:43:35,060 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-09 07:16:29.03
+e283a6a5
+User
+2026-01-09 06:16:29,033 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-09 13:07:14.38
+e283a6a5
+User
+2026-01-09 12:07:14,382 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=0.97 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-09 13:12:07.71
+e283a6a5
+User
+2026-01-09 12:12:07,718 - dynamic_exit_threshold - INFO - 🎯 AI CONFIDENCE OVERRIDE: exit_score=0.75 ≥ 0.75 → threshold=0.20 (trust AI)
+2026-01-09 14:17:00.35
+e283a6a5
+User
+2026-01-09 13:17:00,358 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-09 19:08:03.00
+5f84ec86
+User
+2026-01-09 18:08:03,003 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=0.91 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-10 03:09:13.69
+aab8436b
+User
+2026-01-10 02:09:13,690 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)
+2026-01-10 03:46:10.04
+aab8436b
+User
+2026-01-10 02:46:10,041 - dynamic_exit_threshold - INFO - 🚨 AI CONFIDENCE OVERRIDE: exit_score=1.00 ≥ 0.85 → threshold=0.10 (TRUST AI!)

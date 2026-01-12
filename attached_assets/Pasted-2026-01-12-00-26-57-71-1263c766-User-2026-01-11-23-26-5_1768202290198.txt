@@ -1,0 +1,92 @@
+2026-01-12 00:26:57.71
+1263c766
+User
+2026-01-11 23:26:57,717 - entry_gates - INFO - ✅ Ignition Engine [Remusofmars]: Score=70 → MODE_C
+2026-01-12 00:48:41.57
+1263c766
+User
+2026-01-11 23:48:41,575 - entry_gates - INFO - ✅ Ignition Engine [B]: Score=75 → MODE_C
+2026-01-12 01:36:32.00
+1263c766
+User
+2026-01-12 00:36:32,004 - entry_gates - INFO - ✅ Ignition Engine [Whale Testicle Fart]: Score=75 → MODE_C
+2026-01-12 01:37:38.14
+1263c766
+User
+2026-01-12 00:37:38,143 - entry_gates - INFO - ✅ Ignition Engine [super testicle farting unicorn]: Score=70 → MODE_C
+2026-01-12 01:41:43.13
+1263c766
+User
+2026-01-12 00:41:43,137 - entry_gates - INFO - ✅ Ignition Engine [super testicle farting unicorn]: Score=70 → MODE_C
+2026-01-12 02:20:12.93
+1263c766
+User
+2026-01-12 01:20:12,937 - entry_gates - INFO - ✅ Ignition Engine [the little trencher that couldnt]: Score=70 → MODE_C
+2026-01-12 02:24:36.47
+1263c766
+User
+2026-01-12 01:24:36,470 - entry_gates - INFO - ✅ Ignition Engine [pepicle]: Score=70 → MODE_C
+2026-01-12 02:28:46.82
+1263c766
+User
+2026-01-12 01:28:46,823 - entry_gates - INFO - ✅ Ignition Engine [the little trencher that couldnt]: Score=70 → MODE_C
+2026-01-12 02:33:21.68
+1263c766
+User
+2026-01-12 01:33:21,685 - entry_gates - INFO - ✅ Ignition Engine [The White Testicle]: Score=70 → MODE_C
+2026-01-12 03:06:27.80
+1263c766
+User
+2026-01-12 02:06:27,809 - entry_gates - INFO - ✅ Ignition Engine [NIKITA BOAR]: Score=70 → MODE_C
+2026-01-12 03:06:46.65
+1263c766
+User
+2026-01-12 02:06:46,652 - entry_gates - INFO - ✅ Ignition Engine [The White Testicle]: Score=70 → MODE_C
+2026-01-12 03:10:36.91
+1263c766
+User
+2026-01-12 02:10:36,913 - entry_gates - INFO - ✅ Ignition Engine [NIKITA BOAR]: Score=75 → MODE_C
+2026-01-12 03:14:37.05
+1263c766
+User
+2026-01-12 02:14:37,050 - entry_gates - INFO - ✅ Ignition Engine [NIKITA BOAR]: Score=75 → MODE_C
+2026-01-12 03:28:42.54
+1263c766
+User
+2026-01-12 02:28:42,548 - entry_gates - INFO - ✅ Ignition Engine [NIKITA BOAR]: Score=70 → MODE_C
+2026-01-12 05:19:33.13
+1263c766
+User
+2026-01-12 04:19:33,130 - entry_gates - INFO - ✅ Ignition Engine [NIKITA BOAR]: Score=75 → MODE_C
+2026-01-12 05:19:51.73
+1263c766
+User
+2026-01-12 04:19:51,734 - entry_gates - INFO - ✅ Ignition Engine [the little trencher that couldnt]: Score=70 → MODE_C
+2026-01-12 05:32:47.13
+1263c766
+User
+2026-01-12 04:32:47,131 - entry_gates - INFO - ✅ Ignition Engine [EMBRIO]: Score=75 → MODE_C
+2026-01-12 05:47:26.46
+1263c766
+User
+2026-01-12 04:47:26,460 - entry_gates - INFO - ✅ Ignition Engine [NIKITA BOAR]: Score=75 → MODE_C
+2026-01-12 05:51:31.47
+1263c766
+User
+2026-01-12 04:51:31,474 - entry_gates - INFO - ✅ Ignition Engine [EMBRIO]: Score=75 → MODE_C
+2026-01-12 05:52:11.60
+1263c766
+User
+2026-01-12 04:52:11,608 - entry_gates - INFO - ✅ Ignition Engine [NIKITA BOAR]: Score=75 → MODE_C
+2026-01-12 06:44:32.13
+1263c766
+User
+2026-01-12 05:44:32,134 - entry_gates - INFO - ✅ Ignition Engine [DYLDO]: Score=70 → MODE_C
+2026-01-12 08:07:41.44
+1263c766
+User
+2026-01-12 07:07:41,446 - entry_gates - INFO - ✅ Ignition Engine [P]: Score=70 → MODE_C
+2026-01-12 08:16:56.53
+1263c766
+User
+2026-01-12 07:16:56,536 - entry_gates - INFO - ✅ Ignition Engine [WIF WHALE]: Score=70 → MODE_C

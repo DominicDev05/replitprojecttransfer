@@ -1,0 +1,92 @@
+026-01-10 04:46:08.23
+aab8436b
+User
+2026-01-10 03:46:08,237 - layered_exit_system - INFO - 🟡 [MODE_B] The Bull Whale: Soft stop mode - cooldown enabled
+2026-01-10 04:54:23.01
+aab8436b
+User
+2026-01-10 03:54:23,012 - layered_exit_system - INFO - 🟡 [MODE_B] DJT Is Gonna Kill You: Soft stop mode - cooldown enabled
+2026-01-10 05:16:18.27
+aab8436b
+User
+2026-01-10 04:16:18,270 - layered_exit_system - INFO - 🟡 [MODE_B] The Bull Whale: Soft stop mode - cooldown enabled
+2026-01-10 07:30:18.09
+aab8436b
+User
+2026-01-10 06:30:18,092 - layered_exit_system - INFO - 🟡 [MODE_B] Copyrighted Coin ©: Soft stop mode - cooldown enabled
+2026-01-10 07:31:43.48
+aab8436b
+User
+2026-01-10 06:31:43,487 - layered_exit_system - INFO - 🟡 [MODE_B] Copyrighted Coin ©: Soft stop mode - cooldown enabled
+2026-01-10 07:56:28.24
+aab8436b
+User
+2026-01-10 06:56:28,248 - layered_exit_system - INFO - 🟡 [MODE_B] Copyrighted Coin ©: Soft stop mode - cooldown enabled
+2026-01-10 07:57:12.97
+aab8436b
+User
+2026-01-10 06:57:12,976 - layered_exit_system - INFO - 🟡 [MODE_B] Pepius Minimus: Soft stop mode - cooldown enabled
+2026-01-10 09:21:38.61
+aab8436b
+User
+2026-01-10 08:21:38,619 - layered_exit_system - INFO - 🟡 [MODE_B] The Temu Whale: Soft stop mode - cooldown enabled
+2026-01-10 09:29:23.85
+aab8436b
+User
+2026-01-10 08:29:23,854 - layered_exit_system - INFO - 🟡 [MODE_B] Kujira 鯨: Soft stop mode - cooldown enabled
+2026-01-10 11:39:39.32
+aab8436b
+User
+2026-01-10 10:39:39,325 - layered_exit_system - INFO - 🟡 [MODE_B] PENYS: Soft stop mode - cooldown enabled
+2026-01-10 11:42:03.63
+aab8436b
+User
+2026-01-10 10:42:03,634 - layered_exit_system - INFO - 🟡 [MODE_B] Trenches: Soft stop mode - cooldown enabled
+2026-01-10 11:43:18.08
+aab8436b
+User
+2026-01-10 10:43:18,079 - layered_exit_system - INFO - 🟡 [MODE_B] Trenches: Soft stop mode - cooldown enabled
+2026-01-10 11:44:33.26
+aab8436b
+User
+2026-01-10 10:44:33,263 - layered_exit_system - INFO - 🟡 [MODE_B] Trenches: Soft stop mode - cooldown enabled
+2026-01-10 11:45:43.74
+aab8436b
+User
+2026-01-10 10:45:43,743 - layered_exit_system - INFO - 🟡 [MODE_B] Trenches: Soft stop mode - cooldown enabled
+2026-01-10 11:46:54.05
+aab8436b
+User
+2026-01-10 10:46:54,056 - layered_exit_system - INFO - 🟡 [MODE_B] Trenches: Soft stop mode - cooldown enabled
+2026-01-10 11:54:33.63
+aab8436b
+User
+2026-01-10 10:54:33,638 - layered_exit_system - INFO - 🟡 [MODE_B] Trenches: Soft stop mode - cooldown enabled
+2026-01-10 11:58:38.35
+aab8436b
+User
+2026-01-10 10:58:38,355 - layered_exit_system - INFO - 🟡 [MODE_B] Trenches: Soft stop mode - cooldown enabled
+2026-01-10 12:01:02.84
+aab8436b
+User
+2026-01-10 11:01:02,845 - layered_exit_system - INFO - 🟡 [MODE_B] Trenches: Soft stop mode - cooldown enabled
+2026-01-10 12:02:14.25
+aab8436b
+User
+2026-01-10 11:02:14,253 - layered_exit_system - INFO - 🟡 [MODE_B] Trenches: Soft stop mode - cooldown enabled
+2026-01-10 13:33:33.56
+aab8436b
+User
+2026-01-10 12:33:33,562 - layered_exit_system - INFO - 🟡 [MODE_B] The Nigga Whale: Soft stop mode - cooldown enabled
+2026-01-10 13:34:48.56
+aab8436b
+User
+2026-01-10 12:34:48,565 - layered_exit_system - INFO - 🟡 [MODE_B] The Nigga Whale: Soft stop mode - cooldown enabled
+2026-01-10 14:09:18.91
+aab8436b
+User
+2026-01-10 13:09:18,914 - layered_exit_system - INFO - 🟡 [MODE_B] コメタ: Soft stop mode - cooldown enabled
+2026-01-10 14:10:33.20
+aab8436b
+User
+2026-01-10 13:10:33,205 - layered_exit_system - INFO - 🟡 [MODE_B] コメタ: Soft stop mode - cooldown enabled

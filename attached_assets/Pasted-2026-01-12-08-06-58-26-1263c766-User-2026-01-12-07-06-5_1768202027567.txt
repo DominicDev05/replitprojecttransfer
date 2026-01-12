@@ -1,0 +1,92 @@
+2026-01-12 08:06:58.26
+1263c766
+User
+2026-01-12 07:06:58,266 - entry_gates - INFO - ⏳ DEFER (Age Zone): NIKITA BOAR - AGE_ZONE_DEFER: Token too new (-29439543658.1min) - will recheck after 3min
+2026-01-12 08:06:58.26
+1263c766
+User
+2026-01-12 07:06:58,267 - start_bot - INFO - ⏳ DEFERRED: NIKITA BOAR - will recheck in 1766372619683s (when token is >3min old)
+2026-01-12 08:07:21.53
+1263c766
+User
+2026-01-12 07:07:21,531 - entry_gates - INFO - ⏳ DEFER (Age Zone): DYLDO - AGE_ZONE_DEFER: Token too new (0.0min) - will recheck after 3min
+2026-01-12 08:07:21.53
+1263c766
+User
+2026-01-12 07:07:21,532 - start_bot - INFO - ⏳ DEFERRED: DYLDO - will recheck in 195s (when token is >3min old)
+2026-01-12 08:07:21.53
+1263c766
+User
+2026-01-12 07:07:21,532 - start_bot - INFO - ⏰ DEFER RECHECK: Re-evaluating DYLDO - token has aged past 3 minutes
+2026-01-12 08:07:41.44
+1263c766
+User
+2026-01-12 07:07:41,447 - start_bot - INFO - ⏰ DEFER RECHECK: Re-evaluating P - token has aged past 3 minutes
+2026-01-12 08:07:41.44
+1263c766
+User
+2026-01-12 07:07:41,447 - start_bot - INFO - ⏳ DEFERRED: P - will recheck in 195s (when token is >3min old)
+2026-01-12 08:08:11.58
+1263c766
+User
+2026-01-12 07:08:11,581 - entry_gates - INFO - ⏳ DEFER (Age Zone): The White Cat - AGE_ZONE_DEFER: Token too new (0.0min) - will recheck after 3min
+2026-01-12 08:08:11.58
+1263c766
+User
+2026-01-12 07:08:11,582 - start_bot - INFO - ⏳ DEFERRED: The White Cat - will recheck in 195s (when token is >3min old)
+2026-01-12 08:08:11.58
+1263c766
+User
+2026-01-12 07:08:11,582 - entry_gates - INFO - [The White Cat | ENTRY | AGE_ZONE | ⏳ DEFER] Token too new (0.0min), queued for recheck
+2026-01-12 08:08:11.58
+1263c766
+User
+2026-01-12 07:08:11,583 - start_bot - INFO - ⏰ DEFER RECHECK: Re-evaluating WIF WHALE - token has aged past 3 minutes
+2026-01-12 08:11:28.90
+1263c766
+User
+2026-01-12 07:11:28,906 - start_bot - INFO - ⏰ DEFER READY: NIKITA BOAR - now ready for re-evaluation
+2026-01-12 08:11:28.90
+1263c766
+User
+2026-01-12 07:11:28,907 - start_bot - INFO - ⏰ DEFER READY: The White Cat - now ready for re-evaluation
+2026-01-12 08:11:28.90
+1263c766
+User
+2026-01-12 07:11:28,906 - start_bot - INFO - ⏰ DEFER READY: WIN - now ready for re-evaluation
+2026-01-12 08:11:51.54
+1263c766
+User
+2026-01-12 07:11:51,549 - entry_gates - INFO - ⏳ DEFER (Age Zone): Whale Testicle Fart - AGE_ZONE_DEFER: Token too new (0.0min) - will recheck after 3min
+2026-01-12 08:11:51.55
+1263c766
+User
+2026-01-12 07:11:51,550 - start_bot - INFO - ⏳ DEFERRED: Whale Testicle Fart - will recheck in 195s (when token is >3min old)
+2026-01-12 08:11:51.55
+1263c766
+User
+2026-01-12 07:11:51,550 - entry_gates - INFO - [Whale Testicle Fart | ENTRY | AGE_ZONE | ⏳ DEFER] Token too new (0.0min), queued for recheck
+2026-01-12 08:11:51.55
+1263c766
+User
+2026-01-12 07:11:51,551 - start_bot - INFO - ⏰ DEFER RECHECK: Re-evaluating NIKITA BOAR - token has aged past 3 minutes
+2026-01-12 08:12:07.30
+1263c766
+User
+2026-01-12 07:12:07,301 - entry_gates - INFO - ⏳ DEFER (Age Zone): NIKITA BOAR - AGE_ZONE_DEFER: Token too new (-29439543653.2min) - will recheck after 3min
+2026-01-12 08:12:07.30
+1263c766
+User
+2026-01-12 07:12:07,302 - start_bot - INFO - ⏳ DEFERRED: NIKITA BOAR - will recheck in 1766372619389s (when token is >3min old)
+2026-01-12 08:12:36.77
+1263c766
+User
+2026-01-12 07:12:36,771 - entry_gates - INFO - ⏳ DEFER (Age Zone): The White Cat - AGE_ZONE_DEFER: Token too new (-29439951871.5min) - will recheck after 3min
+2026-01-12 08:12:36.77
+1263c766
+User
+2026-01-12 07:12:36,771 - entry_gates - INFO - [The White Cat | ENTRY | AGE_ZONE | ⏳ DEFER] Token too new (-29439951871.5min), queued for recheck
+2026-01-12 08:12:36.77
+1263c766
+User
+2026-01-12 07:12:36,771 - start_bot - INFO - ⏳ DEFERRED: The White Cat - will recheck in 1766397112482s (when token is >3min old)
