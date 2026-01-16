@@ -417,6 +417,15 @@ class HolderConcentrationAnalyzer:
         self.cache = {}
         self.cache_expiry = 600  # 10 minutes
         
+        # 🔥 JAN 16, 2026: RATE LIMITING + GRACEFUL DEGRADATION
+        # Helius 429 errors were blocking 100% of tokens - this fixes it
+        self.last_helius_call_time = 0  # Timestamp of last Helius API call
+        self.helius_rate_limit_delay = 2.0  # Minimum seconds between Helius calls
+        self.helius_429_backoff_until = 0  # If we hit 429, back off until this time
+        self.helius_429_consecutive_count = 0  # Track consecutive 429s for exponential backoff
+        self.helius_cluster_cache = {}  # Separate cache for cluster detection results
+        self.helius_cluster_cache_expiry = 600  # 10 minutes cache for cluster results
+        
         # ============================================================================
         # 🔥 4-TIER HOLDER CLASSIFICATION SYSTEM (Jan 7, 2026)
         # Expert-approved framework to catch coordinated wallets while allowing natural distribution
@@ -559,6 +568,167 @@ class HolderConcentrationAnalyzer:
         }
         
         return filtered_accounts, excluded_info
+    
+    def _call_helius_with_rate_limit(self, token_address: str) -> dict:
+        """
+        🔥 JAN 16, 2026: Rate-limited Helius API call with caching and backoff
+        
+        Fixes the 429 rate limit issue that was blocking 100% of tokens:
+        1. Cache cluster detection results for 10 minutes
+        2. Rate limit to 1 request per 2 seconds
+        3. Exponential backoff on 429 errors
+        4. Return cached/empty result gracefully when rate limited
+        
+        Returns:
+            dict with keys: 'success', 'accounts', 'total_supply', 'rate_limited', 'cached'
+        """
+        import time as time_module
+        current_time = time_module.time()
+        
+        # Check cluster cache first
+        if token_address in self.helius_cluster_cache:
+            cache_entry = self.helius_cluster_cache[token_address]
+            if current_time - cache_entry['timestamp'] < self.helius_cluster_cache_expiry:
+                logger.info(f"📦 Helius CACHE HIT for {token_address[:8]} (age: {current_time - cache_entry['timestamp']:.0f}s)")
+                return {
+                    'success': True,
+                    'accounts': cache_entry['accounts'],
+                    'total_supply': cache_entry['total_supply'],
+                    'rate_limited': False,
+                    'cached': True
+                }
+        
+        # Check if we're in backoff mode
+        if current_time < self.helius_429_backoff_until:
+            wait_time = self.helius_429_backoff_until - current_time
+            logger.warning(f"⏳ Helius in BACKOFF mode for {token_address[:8]} - {wait_time:.0f}s remaining")
+            return {
+                'success': False,
+                'accounts': [],
+                'total_supply': 0,
+                'rate_limited': True,
+                'cached': False,
+                'backoff_remaining': wait_time
+            }
+        
+        # Rate limit: wait if needed
+        time_since_last_call = current_time - self.last_helius_call_time
+        if time_since_last_call < self.helius_rate_limit_delay:
+            sleep_time = self.helius_rate_limit_delay - time_since_last_call
+            logger.debug(f"⏳ Rate limiting Helius call - sleeping {sleep_time:.2f}s")
+            time_module.sleep(sleep_time)
+        
+        # Make the API call with retry
+        max_retries = 2
+        for attempt in range(max_retries):
+            try:
+                self.last_helius_call_time = time_module.time()
+                
+                payload = {
+                    "jsonrpc": "2.0",
+                    "id": 1,
+                    "method": "getTokenLargestAccounts",
+                    "params": [token_address]
+                }
+                
+                response = requests.post(self.rpc_url, json=payload, timeout=4)
+                
+                if response.status_code == 200:
+                    data = response.json()
+                    if 'result' in data and 'value' in data['result']:
+                        accounts = data['result']['value']
+                        total_supply = sum(float(acc.get('amount', 0)) for acc in accounts) if accounts else 0
+                        
+                        # Cache successful result
+                        self.helius_cluster_cache[token_address] = {
+                            'accounts': accounts,
+                            'total_supply': total_supply,
+                            'timestamp': time_module.time()
+                        }
+                        
+                        # Reset consecutive 429 count on success
+                        self.helius_429_consecutive_count = 0
+                        
+                        logger.info(f"✅ Helius API success for {token_address[:8]}: {len(accounts)} accounts")
+                        return {
+                            'success': True,
+                            'accounts': accounts,
+                            'total_supply': total_supply,
+                            'rate_limited': False,
+                            'cached': False
+                        }
+                    else:
+                        logger.warning(f"⚠️ Helius: No result data for {token_address[:8]}")
+                        return {
+                            'success': False,
+                            'accounts': [],
+                            'total_supply': 0,
+                            'rate_limited': False,
+                            'cached': False
+                        }
+                
+                elif response.status_code == 429:
+                    # Rate limited - exponential backoff
+                    self.helius_429_consecutive_count += 1
+                    backoff_seconds = min(60, 5 * (2 ** self.helius_429_consecutive_count))
+                    self.helius_429_backoff_until = time_module.time() + backoff_seconds
+                    
+                    logger.warning(f"⚠️ Helius 429 for {token_address[:8]} (attempt {attempt+1}/{max_retries})")
+                    logger.warning(f"   → Backoff for {backoff_seconds}s (consecutive 429s: {self.helius_429_consecutive_count})")
+                    
+                    if attempt < max_retries - 1:
+                        time_module.sleep(2)  # Short wait before retry
+                        continue
+                    else:
+                        return {
+                            'success': False,
+                            'accounts': [],
+                            'total_supply': 0,
+                            'rate_limited': True,
+                            'cached': False,
+                            'status_code': 429
+                        }
+                else:
+                    logger.warning(f"⚠️ Helius API error {response.status_code} for {token_address[:8]}")
+                    return {
+                        'success': False,
+                        'accounts': [],
+                        'total_supply': 0,
+                        'rate_limited': False,
+                        'cached': False,
+                        'status_code': response.status_code
+                    }
+                    
+            except requests.Timeout:
+                logger.error(f"⏱️ Helius timeout for {token_address[:8]} (attempt {attempt+1}/{max_retries})")
+                if attempt < max_retries - 1:
+                    continue
+                return {
+                    'success': False,
+                    'accounts': [],
+                    'total_supply': 0,
+                    'rate_limited': False,
+                    'cached': False,
+                    'timeout': True
+                }
+            except Exception as e:
+                logger.error(f"❌ Helius error for {token_address[:8]}: {e}")
+                return {
+                    'success': False,
+                    'accounts': [],
+                    'total_supply': 0,
+                    'rate_limited': False,
+                    'cached': False,
+                    'error': str(e)
+                }
+        
+        return {
+            'success': False,
+            'accounts': [],
+            'total_supply': 0,
+            'rate_limited': False,
+            'cached': False
+        }
     
     def _classify_holder_distribution(
         self,
@@ -703,47 +873,38 @@ class HolderConcentrationAnalyzer:
                     top5_combined = sum(float(h.get('percent', 0)) / 100.0 for h in holders[:5])
                     logger.info(f"✅ Holders (DexScreener): {token_address[:8]} top1={top_holder_pct:.1%}, top5={top5_combined:.1%}")
             
-            # Step 2: ALWAYS get Helius data for cluster detection
+            # Step 2: 🔥 JAN 16, 2026: Use rate-limited Helius call with caching and backoff
+            # This fixes the 429 rate limit issue that was blocking 100% of tokens
             logger.info(f"🔍 Cluster Detection: Fetching Helius data for {token_address[:8]}...")
             
-            payload = {
-                "jsonrpc": "2.0",
-                "id": 1,
-                "method": "getTokenLargestAccounts",
-                "params": [token_address]
-            }
+            helius_result = self._call_helius_with_rate_limit(token_address)
+            helius_rate_limited = helius_result.get('rate_limited', False)
             
-            response = requests.post(self.rpc_url, json=payload, timeout=4)
-            
-            if response.status_code == 200:
-                data = response.json()
-                if 'result' in data and 'value' in data['result']:
-                    largest_accounts = data['result']['value']
-                    if largest_accounts and len(largest_accounts) > 0:
-                        total_supply = sum(float(acc.get('amount', 0)) for acc in largest_accounts)
-                        if holder_data_source == "none":
-                            holder_data_source = "helius"
-                        logger.info(f"📊 Helius: Got {len(largest_accounts)} accounts, supply={total_supply}")
+            if helius_result.get('success'):
+                largest_accounts = helius_result.get('accounts', [])
+                total_supply = helius_result.get('total_supply', 0)
+                if largest_accounts and len(largest_accounts) > 0:
+                    if holder_data_source == "none":
+                        holder_data_source = "helius"
+                    if helius_result.get('cached'):
+                        logger.info(f"📦 Helius CACHED: {len(largest_accounts)} accounts for {token_address[:8]}")
                     else:
-                        logger.warning(f"⚠️ Helius: Empty accounts list for {token_address[:8]}")
+                        logger.info(f"📊 Helius: Got {len(largest_accounts)} accounts, supply={total_supply}")
                 else:
-                    logger.warning(f"⚠️ Helius: No result data for {token_address[:8]}")
+                    logger.warning(f"⚠️ Helius: Empty accounts list for {token_address[:8]}")
             else:
-                logger.warning(f"⚠️ Helius: API error {response.status_code} for {token_address[:8]}")
-                # 🔥 JAN 7, 2026 FIX: Non-200 status (429 rate limit, 5xx errors) = fail-closed
-                largest_accounts = []  # Ensure empty to trigger fail-closed
-                logger.error(f"   🚨 FAIL-CLOSED: Helius {response.status_code} = cluster_detection_failed")
+                # API call failed - but DON'T immediately fail-closed
+                # We'll apply a penalty instead of hard block (graceful degradation)
+                largest_accounts = []
+                if helius_rate_limited:
+                    logger.warning(f"⚠️ Helius RATE LIMITED for {token_address[:8]} - will apply penalty instead of block")
+                else:
+                    logger.warning(f"⚠️ Helius API error for {token_address[:8]} - will apply penalty instead of block")
                 
-        except requests.Timeout:
-            logger.error(f"⏱️ HELIUS TIMEOUT: {token_address[:8]} - Cluster detection UNAVAILABLE!")
-            # 🔥 JAN 7, 2026 FIX: Set cluster_detection_failed on timeout
-            largest_accounts = []  # Ensure empty to trigger fail-closed
-            logger.error(f"   🚨 FAIL-CLOSED: Setting cluster_detection_failed=True")
         except Exception as e:
             logger.error(f"⚠️ HELIUS ERROR: {token_address[:8]} - {e}")
-            # 🔥 JAN 7, 2026 FIX: Set cluster_detection_failed on any error
-            largest_accounts = []  # Ensure empty to trigger fail-closed
-            logger.error(f"   🚨 FAIL-CLOSED: Setting cluster_detection_failed=True")
+            helius_rate_limited = False
+            largest_accounts = []
         
         # Step 3: Run cluster detection if we have data
         # 🔥 FIX Dec 28, 2025: Track cluster detection failure for penalty/blocking
@@ -770,11 +931,15 @@ class HolderConcentrationAnalyzer:
                 cluster_check_status = f"error_{type(e).__name__}"
                 cluster_detection_failed = True
         else:
-            cluster_check_status = "no_helius_data"
+            # 🔥 JAN 16, 2026: Better status tracking for rate limit vs other failures
+            if helius_rate_limited:
+                cluster_check_status = "helius_rate_limited"
+            else:
+                cluster_check_status = "no_helius_data"
             cluster_detection_failed = True
-            logger.error(f"🚨 CLUSTER CHECK SKIPPED: {token_address[:8]} - No Helius data available!")
-            logger.error(f"   ⚠️ This token is proceeding WITHOUT cluster verification")
-            logger.error(f"   ⚠️ If this is a coordinated wallet rug, we won't catch it")
+            logger.warning(f"⚠️ CLUSTER CHECK SKIPPED: {token_address[:8]} - Helius unavailable")
+            logger.warning(f"   📋 Status: {cluster_check_status}")
+            logger.warning(f"   🔧 Token will proceed with 35% confidence penalty")
         
         # Step 4: Calculate holder concentration metrics
         # 🔥 FIX Dec 12, 2025: EXCLUDE LP/POOL ADDRESSES from concentration calculation
@@ -912,30 +1077,20 @@ class HolderConcentrationAnalyzer:
             whale_activity_tier = 'distribution'
             whale_buy_ratio = 0.3
         
-        # 🔥 JAN 7, 2026: FAIL-CLOSED MODE - HARD BLOCK when cluster detection fails
-        # INFX rug showed that 25% penalty wasn't enough - 8+ wallet clusters passed undetected
-        # If Helius API is down/429, we CANNOT verify wallet clusters = BLOCK for safety
-        if cluster_detection_failed:
-            logger.error(f"=" * 60)
-            logger.error(f"🚨🚨🚨 CLUSTER DETECTION FAILED: HARD BLOCK for {token_address[:8]}! 🚨🚨🚨")
-            logger.error(f"   ⚠️ Helius API unavailable - CANNOT verify wallet clusters")
-            logger.error(f"   ⚠️ FAIL-CLOSED: Blocking token due to unverifiable holder structure")
-            logger.error(f"   📋 Status: {cluster_check_status}")
-            logger.error(f"=" * 60)
-            
-            return SecurityCheckResponse(
-                result=CheckResult.BLOCK,
-                reason="cluster_detection_api_failure_fail_closed",
-                details={
-                    'cluster_check': cluster_check_status,
-                    'cluster_detection_failed': True,
-                    'fail_closed_reason': 'Helius API unavailable - cannot verify wallet clusters. Blocking for safety.',
-                    'holder_data_source': holder_data_source,
-                }
-            )
+        # 🔥 JAN 16, 2026: GRACEFUL DEGRADATION - Apply penalty instead of HARD BLOCK
+        # Previously (Jan 7): FAIL-CLOSED blocked 100% of tokens when Helius was rate-limited
+        # Now: Apply 35% confidence penalty when cluster detection unavailable
+        # This balances safety (penalized signals) with functionality (signals can still pass)
+        cluster_confidence_penalty = 0.0
         
-        # Legacy penalty (only reached if fail-closed is somehow bypassed - shouldn't happen)
-        cluster_confidence_penalty = 0.0  # Now using HARD BLOCK instead of penalty
+        if cluster_detection_failed:
+            cluster_confidence_penalty = 0.35  # 35% penalty for unverified cluster status
+            logger.warning(f"=" * 60)
+            logger.warning(f"⚠️ CLUSTER DETECTION UNAVAILABLE for {token_address[:8]}")
+            logger.warning(f"   📋 Status: {cluster_check_status}")
+            logger.warning(f"   🔧 GRACEFUL DEGRADATION: Applying {cluster_confidence_penalty*100:.0f}% confidence penalty")
+            logger.warning(f"   📊 Token will PASS with penalty instead of HARD BLOCK")
+            logger.warning(f"=" * 60)
         
         result = SecurityCheckResponse(
             result=CheckResult.PASS,
@@ -992,22 +1147,15 @@ class HolderConcentrationAnalyzer:
         
         # 🆕 Dec 6, 2025: ALWAYS run wallet cluster detection (the ONLY check that matters)
         # Need to get largest_accounts from Helius for cluster detection even when using DexScreener
+        # 🔥 JAN 16, 2026: Use rate-limited Helius call with caching
         logger.info(f"🔍 Cluster Detection: Running for {token_address[:8]} (DexScreener path)...")
         cluster_check_status = "not_run"  # Default if nothing executes
         try:
             # Get Helius data for cluster detection (DexScreener doesn't have transaction history)
-            payload = {
-                "jsonrpc": "2.0",
-                "id": 1,
-                "method": "getTokenLargestAccounts",
-                "params": [token_address]
-            }
+            helius_result = self._call_helius_with_rate_limit(token_address)
             
-            response = requests.post(self.rpc_url, json=payload, timeout=4)
-            
-            if response.status_code == 200:
-                data = response.json()
-                largest_accounts = data.get('result', {}).get('value', [])
+            if helius_result.get('success'):
+                largest_accounts = helius_result.get('accounts', [])
                 
                 if largest_accounts and len(largest_accounts) > 0:
                     # Calculate total supply for cluster detection
@@ -1031,11 +1179,14 @@ class HolderConcentrationAnalyzer:
                     cluster_check_status = "skipped_no_helius_data"
                     logger.info(f"📊 Skipping cluster check (no Helius accounts): {token_address[:8]}")
             else:
-                cluster_check_status = f"helius_error_{response.status_code}"
-                logger.warning(f"⚠️ Cluster check unavailable (Helius error {response.status_code}): {token_address[:8]}")
-        except requests.Timeout:
-            logger.warning(f"⏱️ Cluster check timeout (proceeding - Pump.fun liquidity locked): {token_address[:8]}")
-            cluster_check_status = "timeout"
+                # Helius call failed (rate limited or error)
+                if helius_result.get('rate_limited'):
+                    cluster_check_status = "helius_rate_limited"
+                    logger.warning(f"⚠️ Cluster check skipped (Helius rate limited): {token_address[:8]} - applying penalty")
+                else:
+                    status_code = helius_result.get('status_code', 'unknown')
+                    cluster_check_status = f"helius_error_{status_code}"
+                    logger.warning(f"⚠️ Cluster check unavailable (Helius error): {token_address[:8]} - applying penalty")
         except Exception as e:
             logger.warning(f"⚠️ Cluster check error (proceeding - Pump.fun liquidity locked): {token_address[:8]} - {e}")
             cluster_check_status = f"error_{type(e).__name__}"
@@ -1043,6 +1194,15 @@ class HolderConcentrationAnalyzer:
         # ✅ ALL HOLDER CHECKS PASSED
         # Note: If cluster check failed, we still PASS due to Pump.fun locked liquidity
         # But we DON'T cache if cluster check couldn't run (so next attempt can retry)
+        
+        # 🔥 JAN 16, 2026: Determine cluster detection failure and penalty
+        cluster_detection_failed = cluster_check_status != "completed"
+        cluster_confidence_penalty = 0.35 if cluster_detection_failed else 0.0
+        
+        if cluster_detection_failed:
+            logger.warning(f"⚠️ DexScreener path: Cluster detection failed for {token_address[:8]}")
+            logger.warning(f"   📋 Status: {cluster_check_status}")
+            logger.warning(f"   🔧 Applying {cluster_confidence_penalty*100:.0f}% confidence penalty")
         
         # 🆕 Dec 9, 2025: Derive whale_activity_tier for AI learning
         # Based on holder concentration: low = accumulation, mid = neutral, high = distribution
@@ -1064,6 +1224,9 @@ class HolderConcentrationAnalyzer:
                 'top5_combined_pct': top5_combined,
                 'holder_count': len(holders),
                 'cluster_check': cluster_check_status,
+                # 🔥 JAN 16, 2026: Add penalty fields for graceful degradation
+                'cluster_detection_failed': cluster_detection_failed,
+                'cluster_confidence_penalty': cluster_confidence_penalty,
                 # 🆕 Dec 9, 2025: AI learning sub-factors
                 'whale_activity_tier': whale_activity_tier,
                 'whale_buy_ratio': whale_buy_ratio
