@@ -1,0 +1,92 @@
+2026-01-16 08:43:12.87
+2ec8d49b
+User
+2026-01-16 07:43:12,877 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 08:49:47.42
+2ec8d49b
+User
+2026-01-16 07:49:47,423 - pumpfun_security_gate - WARNING - ⚠️ Helius: API error 429 for Eevkzw3D
+2026-01-16 08:49:47.42
+2ec8d49b
+User
+2026-01-16 07:49:47,423 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 08:56:22.12
+2ec8d49b
+User
+2026-01-16 07:56:22,124 - pumpfun_security_gate - WARNING - ⚠️ Helius: API error 429 for FcnrZ2WB
+2026-01-16 08:56:22.12
+2ec8d49b
+User
+2026-01-16 07:56:22,124 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 08:56:28.06
+2ec8d49b
+User
+2026-01-16 07:56:28,065 - pumpfun_security_gate - WARNING - ⚠️ Helius: API error 429 for 24oUAULC
+2026-01-16 08:56:28.06
+2ec8d49b
+User
+2026-01-16 07:56:28,065 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 08:56:37.21
+2ec8d49b
+User
+2026-01-16 07:56:37,209 - pumpfun_security_gate - WARNING - ⚠️ Helius: API error 429 for AentZ28d
+2026-01-16 08:59:57.77
+2ec8d49b
+User
+2026-01-16 07:59:57,778 - pumpfun_security_gate - WARNING - ⚠️ Helius: API error 429 for 63XL5ttV
+2026-01-16 08:59:57.77
+2ec8d49b
+User
+2026-01-16 07:59:57,778 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 09:03:17.06
+2ec8d49b
+User
+2026-01-16 08:03:17,067 - pumpfun_security_gate - WARNING - ⚠️ Helius: API error 429 for Eevkzw3D
+2026-01-16 09:03:17.06
+2ec8d49b
+User
+2026-01-16 08:03:17,067 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 09:06:29.37
+2ec8d49b
+User
+2026-01-16 08:06:29,378 - pumpfun_security_gate - WARNING - ⚠️ Helius: API error 429 for GKKMynd3
+2026-01-16 09:13:17.12
+2ec8d49b
+User
+2026-01-16 08:13:17,124 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 09:13:17.12
+2ec8d49b
+User
+2026-01-16 08:13:17,124 - pumpfun_security_gate - WARNING - ⚠️ Helius: API error 429 for Eevkzw3D
+2026-01-16 09:36:22.71
+2ec8d49b
+User
+2026-01-16 08:36:22,712 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 09:36:22.71
+2ec8d49b
+User
+2026-01-16 08:36:22,712 - pumpfun_security_gate - WARNING - ⚠️ Helius: API error 429 for 24oUAULC
+2026-01-16 09:39:42.54
+2ec8d49b
+User
+2026-01-16 08:39:42,548 - pumpfun_security_gate - WARNING - ⚠️ Helius: API error 429 for DTozGGgj
+2026-01-16 10:02:43.23
+2ec8d49b
+User
+2026-01-16 09:02:43,235 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 10:02:43.23
+2ec8d49b
+User
+2026-01-16 09:02:43,235 - pumpfun_security_gate - WARNING - ⚠️ Helius: API error 429 for Eevkzw3D
+2026-01-16 10:09:17.75
+2ec8d49b
+User
+2026-01-16 09:09:17,757 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 10:09:17.75
+2ec8d49b
+User
+2026-01-16 09:09:17,757 - pumpfun_security_gate - WARNING - ⚠️ Helius: API error 429 for FcnrZ2WB
+2026-01-16 10:16:02.66
+2ec8d49b
+User
+2026-01-16 09:16:02,665 - pumpfun_security_gate - WARNING - ⚠️ Helius: API error 429 for 4jJN3PPG

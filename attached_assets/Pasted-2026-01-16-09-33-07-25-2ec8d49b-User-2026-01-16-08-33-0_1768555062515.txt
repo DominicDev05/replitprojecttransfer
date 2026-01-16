@@ -1,0 +1,88 @@
+2026-01-16 09:33:07.25
+2ec8d49b
+User
+2026-01-16 08:33:07,254 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for Gascoin: Security BLOCKED by holders: cluster_detection_api_failure_fail_closed (cluster_check=no_helius_data, cluster_detection_failed=True, fail_closed_reason=Helius API unavailable - cannot verify wallet clusters. Blocking for safety.)
+2026-01-16 09:33:07.25
+2ec8d49b
+User
+2026-01-16 08:33:07,254 - start_bot - WARNING - 📋 Details: {'cluster_check': 'no_helius_data', 'cluster_detection_failed': True, 'fail_closed_reason': 'Helius API unavailable - cannot verify wallet clusters. Blocking for safety.', 'holder_data_source': 'none'}
+2026-01-16 09:36:22.71
+2ec8d49b
+User
+2026-01-16 08:36:22,712 - pumpfun_security_gate - ERROR - ⚠️ Helius API unavailable - CANNOT verify wallet clusters
+2026-01-16 09:36:23.20
+2ec8d49b
+User
+2026-01-16 08:36:23,205 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for Pokemon TCG: Security BLOCKED by holders: cluster_detection_api_failure_fail_closed (cluster_check=no_helius_data, cluster_detection_failed=True, fail_closed_reason=Helius API unavailable - cannot verify wallet clusters. Blocking for safety.)
+2026-01-16 09:36:23.20
+2ec8d49b
+User
+2026-01-16 08:36:23,205 - start_bot - WARNING - 📋 Details: {'cluster_check': 'no_helius_data', 'cluster_detection_failed': True, 'fail_closed_reason': 'Helius API unavailable - cannot verify wallet clusters. Blocking for safety.', 'holder_data_source': 'none'}
+2026-01-16 09:39:42.54
+2ec8d49b
+User
+2026-01-16 08:39:42,548 - pumpfun_security_gate - ERROR - ⚠️ Helius API unavailable - CANNOT verify wallet clusters
+2026-01-16 09:42:57.43
+2ec8d49b
+User
+2026-01-16 08:42:57,435 - start_bot - WARNING - 📋 Details: {'cluster_check': 'no_helius_data', 'cluster_detection_failed': True, 'fail_closed_reason': 'Helius API unavailable - cannot verify wallet clusters. Blocking for safety.', 'holder_data_source': 'none'}
+2026-01-16 09:42:57.43
+2ec8d49b
+User
+2026-01-16 08:42:57,434 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for PSYOP SAGA: Security BLOCKED by holders: cluster_detection_api_failure_fail_closed (cluster_check=no_helius_data, cluster_detection_failed=True, fail_closed_reason=Helius API unavailable - cannot verify wallet clusters. Blocking for safety.)
+2026-01-16 09:49:32.11
+2ec8d49b
+User
+2026-01-16 08:49:32,111 - start_bot - WARNING - 📋 Details: {'cluster_check': 'no_helius_data', 'cluster_detection_failed': True, 'fail_closed_reason': 'Helius API unavailable - cannot verify wallet clusters. Blocking for safety.', 'holder_data_source': 'none'}
+2026-01-16 09:49:32.11
+2ec8d49b
+User
+2026-01-16 08:49:32,111 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for PSYOP SAGA: Security BLOCKED by holders: cluster_detection_api_failure_fail_closed (cluster_check=no_helius_data, cluster_detection_failed=True, fail_closed_reason=Helius API unavailable - cannot verify wallet clusters. Blocking for safety.)
+2026-01-16 09:52:52.13
+2ec8d49b
+User
+2026-01-16 08:52:52,138 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for Gascoin: Security BLOCKED by holders: cluster_detection_api_failure_fail_closed (cluster_check=no_helius_data, cluster_detection_failed=True, fail_closed_reason=Helius API unavailable - cannot verify wallet clusters. Blocking for safety.)
+2026-01-16 09:52:52.13
+2ec8d49b
+User
+2026-01-16 08:52:52,138 - start_bot - WARNING - 📋 Details: {'cluster_check': 'no_helius_data', 'cluster_detection_failed': True, 'fail_closed_reason': 'Helius API unavailable - cannot verify wallet clusters. Blocking for safety.', 'holder_data_source': 'none'}
+2026-01-16 09:59:22.26
+2ec8d49b
+User
+2026-01-16 08:59:22,264 - pumpfun_security_gate - ERROR - ⚠️ Helius API unavailable - CANNOT verify wallet clusters
+2026-01-16 09:59:22.74
+2ec8d49b
+User
+2026-01-16 08:59:22,747 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for HAMURA: Security BLOCKED by holders: cluster_detection_api_failure_fail_closed (cluster_check=no_helius_data, cluster_detection_failed=True, fail_closed_reason=Helius API unavailable - cannot verify wallet clusters. Blocking for safety.)
+2026-01-16 10:02:37.42
+2ec8d49b
+User
+2026-01-16 09:02:37,425 - start_bot - WARNING - 📋 Details: {'cluster_check': 'no_helius_data', 'cluster_detection_failed': True, 'fail_closed_reason': 'Helius API unavailable - cannot verify wallet clusters. Blocking for safety.', 'holder_data_source': 'none'}
+2026-01-16 10:02:37.42
+2ec8d49b
+User
+2026-01-16 09:02:37,424 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for Pokemon TCG: Security BLOCKED by holders: cluster_detection_api_failure_fail_closed (cluster_check=no_helius_data, cluster_detection_failed=True, fail_closed_reason=Helius API unavailable - cannot verify wallet clusters. Blocking for safety.)
+2026-01-16 10:02:43.23
+2ec8d49b
+User
+2026-01-16 09:02:43,235 - pumpfun_security_gate - ERROR - ⚠️ Helius API unavailable - CANNOT verify wallet clusters
+2026-01-16 10:02:43.71
+2ec8d49b
+User
+2026-01-16 09:02:43,719 - start_bot - WARNING - 📋 Details: {'cluster_check': 'no_helius_data', 'cluster_detection_failed': True, 'fail_closed_reason': 'Helius API unavailable - cannot verify wallet clusters. Blocking for safety.', 'holder_data_source': 'none'}
+2026-01-16 10:09:17.75
+2ec8d49b
+User
+2026-01-16 09:09:17,757 - pumpfun_security_gate - ERROR - ⚠️ Helius API unavailable - CANNOT verify wallet clusters
+2026-01-16 10:09:18.28
+2ec8d49b
+User
+2026-01-16 09:09:18,282 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for HAMURA: Security BLOCKED by holders: cluster_detection_api_failure_fail_closed (cluster_check=no_helius_data, cluster_detection_failed=True, fail_closed_reason=Helius API unavailable - cannot verify wallet clusters. Blocking for safety.)
+2026-01-16 10:09:18.28
+2ec8d49b
+User
+2026-01-16 09:09:18,283 - start_bot - WARNING - 📋 Details: {'cluster_check': 'no_helius_data', 'cluster_detection_failed': True, 'fail_closed_reason': 'Helius API unavailable - cannot verify wallet clusters. Blocking for safety.', 'holder_data_source': 'none'}
+2026-01-16 10:16:03.15
+2ec8d49b
+User
+2026-01-16 09:16:03,156 - start_bot - WARNING - 📋 Details: {'cluster_check': 'no_helius_data', 'cluster_detection_failed': True, 'fail_closed_reason': 'Helius API unavailable - cannot verify wallet clusters. Blocking for safety.', 'holder_data_source': 'none'}

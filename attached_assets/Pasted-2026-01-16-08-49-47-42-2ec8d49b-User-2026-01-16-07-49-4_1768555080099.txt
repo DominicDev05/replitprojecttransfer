@@ -1,0 +1,76 @@
+2026-01-16 08:49:47.42
+2ec8d49b
+User
+2026-01-16 07:49:47,424 - pumpfun_security_gate - ERROR - ⚠️ FAIL-CLOSED: Blocking token due to unverifiable holder structure
+2026-01-16 08:56:22.12
+2ec8d49b
+User
+2026-01-16 07:56:22,124 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 08:56:22.12
+2ec8d49b
+User
+2026-01-16 07:56:22,124 - pumpfun_security_gate - ERROR - ⚠️ FAIL-CLOSED: Blocking token due to unverifiable holder structure
+2026-01-16 08:56:28.06
+2ec8d49b
+User
+2026-01-16 07:56:28,065 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 08:56:28.06
+2ec8d49b
+User
+2026-01-16 07:56:28,065 - pumpfun_security_gate - ERROR - ⚠️ FAIL-CLOSED: Blocking token due to unverifiable holder structure
+2026-01-16 08:56:37.21
+2ec8d49b
+User
+2026-01-16 07:56:37,210 - pumpfun_security_gate - ERROR - ⚠️ FAIL-CLOSED: Blocking token due to unverifiable holder structure
+2026-01-16 08:59:57.77
+2ec8d49b
+User
+2026-01-16 07:59:57,778 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 08:59:57.77
+2ec8d49b
+User
+2026-01-16 07:59:57,778 - pumpfun_security_gate - ERROR - ⚠️ FAIL-CLOSED: Blocking token due to unverifiable holder structure
+2026-01-16 09:03:17.06
+2ec8d49b
+User
+2026-01-16 08:03:17,067 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 09:03:17.06
+2ec8d49b
+User
+2026-01-16 08:03:17,068 - pumpfun_security_gate - ERROR - ⚠️ FAIL-CLOSED: Blocking token due to unverifiable holder structure
+2026-01-16 09:13:17.12
+2ec8d49b
+User
+2026-01-16 08:13:17,124 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 09:13:17.12
+2ec8d49b
+User
+2026-01-16 08:13:17,125 - pumpfun_security_gate - ERROR - ⚠️ FAIL-CLOSED: Blocking token due to unverifiable holder structure
+2026-01-16 09:36:22.71
+2ec8d49b
+User
+2026-01-16 08:36:22,712 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 09:39:42.54
+2ec8d49b
+User
+2026-01-16 08:39:42,548 - pumpfun_security_gate - ERROR - ⚠️ FAIL-CLOSED: Blocking token due to unverifiable holder structure
+2026-01-16 09:59:22.26
+2ec8d49b
+User
+2026-01-16 08:59:22,264 - pumpfun_security_gate - ERROR - ⚠️ FAIL-CLOSED: Blocking token due to unverifiable holder structure
+2026-01-16 10:02:43.23
+2ec8d49b
+User
+2026-01-16 09:02:43,235 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 10:05:57.37
+2ec8d49b
+User
+2026-01-16 09:05:57,374 - pumpfun_security_gate - ERROR - ⚠️ FAIL-CLOSED: Blocking token due to unverifiable holder structure
+2026-01-16 10:09:17.75
+2ec8d49b
+User
+2026-01-16 09:09:17,757 - pumpfun_security_gate - ERROR - 🚨 FAIL-CLOSED: Helius 429 = cluster_detection_failed
+2026-01-16 10:09:17.75
+2ec8d49b
+User
+2026-01-16 09:09:17,757 - pumpfun_security_gate - ERROR - ⚠️ FAIL-CLOSED: Blocking token due to unverifiable holder structure
