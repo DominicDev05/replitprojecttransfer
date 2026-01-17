@@ -98,6 +98,7 @@ class ModeCState:
     last_hh_timestamp: float = 0.0   # Last time we made a higher high
     hl_break_count: int = 0          # Count of 5m closes below HL (need 2 for exit)
     max_extension_snapback: bool = False  # True if >300% ROI + 55% retrace in <10min
+    exhaustion_exit_taken: bool = False  # True if 50% exhaustion exit was taken
 
 
 @dataclass
@@ -113,6 +114,30 @@ class CooldownState:
     cooldown_duration: int = 900  # 15 minutes in seconds
     hard_stop_threshold: float = -22.0  # Exit immediately if this is hit
     recovery_threshold: float = -10.0  # If recovers above this, reset cooldown
+
+
+@dataclass
+class ModeBState:
+    """
+    🔥 MODE B VOLATILITY-AWARE STATE TRACKER (Jan 17, 2026)
+    
+    Expert recommendation: MODE B tokens are valid but volatile.
+    They should NOT die at -15%/-17% automatically.
+    
+    Volatility-Aware Rules:
+    - Allow ONE volatility reset if token reclaims support
+    - Require 2x HL break OR -30% from local high after +60% ROI
+    - Track support reclaim history
+    """
+    entered_at: float = 0.0           # Timestamp when MODE B started
+    local_high_roi: float = 0.0       # Highest ROI since entry
+    local_high_price: float = 0.0     # Highest price since entry
+    last_hl_price: float = 0.0        # Last higher low price
+    hl_break_count: int = 0           # Count of closes below HL (need 2 for exit)
+    support_reclaim_count: int = 0    # How many times support was reclaimed
+    volatility_reset_used: bool = False  # TRUE if already used the one reset
+    last_support_test: float = 0.0    # Timestamp of last support test
+    dip_recovery_count: int = 0       # How many times recovered from dip
 
 
 @dataclass
@@ -137,6 +162,8 @@ class LayeredExitResult:
     hold_blocked: bool
     hold_block_reasons: List[str]
     layer_decisions: List[LayerDecision]
+    # 🔥 Jan 17, 2026: Trade Outcome Aggregation fields
+    stop_mode: Optional[str] = None  # MODE_A_HARD, MODE_B_SOFT, MODE_C_TRAILING
 
 
 class LayeredExitSystem:
@@ -169,6 +196,9 @@ class LayeredExitSystem:
         # 🔥 Jan 17, 2026: MODE C state tracker for runner tokens
         self.mode_c_states: Dict[str, ModeCState] = {}
         
+        # 🔥 Jan 17, 2026: MODE B volatility-aware state tracker
+        self.mode_b_states: Dict[str, ModeBState] = {}
+        
         # 🔥 Jan 17, 2026: MODE C STRUCTURAL EXIT CONFIG (Expert-approved)
         # Replaces fixed percentage TPs with structure-based exits for runners
         self.mode_c_config = {
@@ -183,6 +213,12 @@ class LayeredExitSystem:
             'max_extension_roi': 300.0,        # Trigger snapback check above +300% ROI
             'snapback_retrace_pct': 55.0,      # 55% retrace in <10min = force C2
             'snapback_time_window_min': 10.0,  # Time window for snapback detection
+            # 🔥 Jan 17, 2026: POSITION EXHAUSTION RULE (Expert recommendation)
+            # Mega runners often bleed for hours - this protects monster gains
+            'exhaustion_roi_threshold': 400.0,  # Only trigger exhaustion check above +400% ROI
+            'exhaustion_no_hh_minutes': 45.0,   # No HH for 45-60min = exhaustion
+            'exhaustion_volume_decline': 0.60,  # Volume trend <60% of avg = declining
+            'exhaustion_staged_exit_pct': 50.0, # Sell 50% on exhaustion, trail rest
         }
         
         # 🔥 Jan 9, 2026: OLD fixed TP thresholds (now only for MODE A/B tokens)
@@ -215,6 +251,141 @@ class LayeredExitSystem:
             'mode_c_breakeven_after_tp1': True,  # Move stop to entry after TP1
             'mode_c_trailing_pct': 10.0,  # Trail 10% from peak after TP2
         }
+        
+        # 🔥 Jan 17, 2026: MODE B VOLATILITY-AWARE EXIT CONFIG (Expert recommendation)
+        # MODE B tokens are valid but volatile - don't kill them at -15%/-17%
+        self.mode_b_config = {
+            'hl_break_count_required': 2,      # Require 2x HL break before exit
+            'drawdown_roi_threshold': 60.0,    # Only use drawdown exit after +60% ROI
+            'max_drawdown_from_peak': 30.0,    # -30% from local high after +60% ROI
+            'support_reclaim_window_sec': 300,  # 5 min window for support reclaim
+            'allow_volatility_reset': True,    # Allow ONE volatility reset
+            'dip_recovery_threshold': -10.0,   # If recovers above -10% after dip, count as reclaim
+        }
+        
+        # 🔥 Jan 17, 2026: POST-ENTRY P&D RECLASSIFICATION (Expert recommendation)
+        # Catch klodchain-style second-cycle P&D tokens that looked valid at entry
+        self.post_entry_pd_config = {
+            'detection_window_minutes': 30.0,  # Only check in first 20-30 min after entry
+            'prior_pump_threshold_pct': 200.0, # Prior pump >200% = suspicious
+            'volume_decline_ratio': 0.30,      # Post-entry volume <30% of ignition volume
+            'no_hh_minutes': 15.0,             # No HH within 15 min = dead
+        }
+        
+        # Track post-entry P&D detection state per token
+        self.post_entry_pd_triggered: Dict[str, bool] = {}
+    
+    def _check_post_entry_pd_reclassification(
+        self,
+        token_address: str,
+        token_name: str,
+        current_roi: float,
+        chart_analysis: Dict[str, Any],
+        technical_context: Dict[str, Any],
+        tracking_state: Any
+    ) -> Optional[LayerDecision]:
+        """
+        🔥 POST-ENTRY P&D RECLASSIFICATION (Jan 17, 2026) - Expert recommendation
+        
+        Catch klodchain-style second-cycle P&D tokens that looked valid at entry.
+        Only active during first 20-30 minutes after entry.
+        
+        Kill Switch Triggers (ALL must be true):
+        1. Prior pump >200% before entry
+        2. Post-entry volume <30% of ignition volume
+        3. No HH within 15 min of entry
+        
+        Action:
+        - If already negative ROI: FULL EXIT
+        - If positive ROI: Downgrade MODE_C to MODE_B (tighter stops)
+        """
+        # Skip if already triggered for this token
+        if self.post_entry_pd_triggered.get(token_address, False):
+            return None
+        
+        config = self.post_entry_pd_config
+        
+        # Check if we're within the detection window
+        monitoring_start_minutes = self._get_token_age_minutes(tracking_state)
+        detection_window = config.get('detection_window_minutes', 30.0)
+        
+        if monitoring_start_minutes > detection_window:
+            # Past detection window - no longer check
+            return None
+        
+        # Get prior pump data
+        prior_pump_pct = chart_analysis.get('pump_from_launch', 0) or \
+                         technical_context.get('prior_pump_pct', 0) or 0
+        
+        # Get volume comparison
+        ignition_volume = technical_context.get('ignition_volume', 0) or \
+                         chart_analysis.get('entry_volume', 0) or 0
+        current_volume = chart_analysis.get('volume_5min', 0) or \
+                        technical_context.get('current_volume', 0) or 0
+        
+        # Check time since last HH
+        mode_c_state = self.mode_c_states.get(token_address)
+        time_since_hh_min = 0
+        if mode_c_state and mode_c_state.last_hh_timestamp > 0:
+            time_since_hh_min = (time.time() - mode_c_state.last_hh_timestamp) / 60
+        
+        # Check thresholds
+        prior_pump_threshold = config.get('prior_pump_threshold_pct', 200.0)
+        volume_decline_ratio = config.get('volume_decline_ratio', 0.30)
+        no_hh_minutes = config.get('no_hh_minutes', 15.0)
+        
+        # Calculate volume ratio
+        volume_ratio = current_volume / ignition_volume if ignition_volume > 0 else 1.0
+        
+        # Check all three P&D conditions
+        has_prior_pump = prior_pump_pct >= prior_pump_threshold
+        has_volume_decline = volume_ratio < volume_decline_ratio
+        has_no_hh = time_since_hh_min >= no_hh_minutes or (mode_c_state is None and monitoring_start_minutes >= no_hh_minutes)
+        
+        if has_prior_pump and has_volume_decline and has_no_hh:
+            # Mark as triggered to avoid repeated checks
+            self.post_entry_pd_triggered[token_address] = True
+            
+            logger.warning(f"   ⚠️ [{token_name}] POST-ENTRY P&D DETECTED: prior pump {prior_pump_pct:.0f}%, vol ratio {volume_ratio*100:.0f}%, no HH {time_since_hh_min:.0f}min")
+            
+            # Log decision
+            try:
+                from decision_logger import DecisionLogger
+                DecisionLogger.log_decision(
+                    token_id=token_name,
+                    stage="MONITORING | POST_ENTRY_PD",
+                    decision="❌ BLOCK",
+                    reason=f"P&D reclassified: prior pump {prior_pump_pct:.0f}% + vol {volume_ratio*100:.0f}% + no HH {time_since_hh_min:.0f}min"
+                )
+            except ImportError:
+                pass
+            
+            # Decision based on current ROI
+            if current_roi <= 0:
+                # Negative ROI - immediate exit
+                logger.warning(f"   🚫 [{token_name}] POST-ENTRY P&D: Negative ROI {current_roi:.1f}% → IMMEDIATE EXIT")
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=[
+                        f"POST_ENTRY_PD: Prior pump {prior_pump_pct:.0f}%",
+                        f"Volume collapsed to {volume_ratio*100:.0f}% of ignition",
+                        f"No HH for {time_since_hh_min:.0f}min",
+                        f"ROI negative {current_roi:.1f}% → EXIT"
+                    ],
+                    reason=f"POST-ENTRY P&D KILL SWITCH: Second-cycle P&D detected, negative ROI → FULL EXIT",
+                    bypass_hold=True
+                )
+            else:
+                # Positive ROI - downgrade to MODE_B (will use tighter stops)
+                logger.warning(f"   📉 [{token_name}] POST-ENTRY P&D: Positive ROI {current_roi:.1f}% → downgrading to MODE_B")
+                # Force MODE_B classification on next cycle
+                self.token_stop_modes[token_address] = StopMode.MODE_B_SOFT
+                # Don't exit yet, but log the downgrade
+                return None  # Continue with MODE_B logic
+        
+        return None
     
     def _classify_stop_mode(
         self,
@@ -573,84 +744,247 @@ class LayeredExitSystem:
             return None
         
         # =========================================================================
-        # MODE_B: SOFT STOP with COOLDOWN (healthy token)
+        # MODE_B: VOLATILITY-AWARE STRUCTURAL EXITS (Jan 17, 2026)
+        # Expert recommendation: MODE B tokens are valid but volatile
+        # Don't kill them at -15%/-17% automatically
         # =========================================================================
         if stop_mode == StopMode.MODE_B_SOFT:
-            soft_threshold = self.hybrid_stop_config['mode_b_soft_threshold']  # -15%
-            hard_threshold = self.hybrid_stop_config['mode_b_hard_threshold']  # -22%
+            return self._evaluate_mode_b_volatility_aware(
+                token_address=token_address,
+                token_name=token_name,
+                current_roi=current_roi,
+                peak_roi=peak_roi,
+                current_price=chart_analysis.get('current_price', 0),
+                chart_analysis=chart_analysis,
+                technical_context={'roi': current_roi},  # Pass technical context
+                tracking_state=tracking_state
+            )
+        
+        # Unknown mode - shouldn't happen
+        logger.error(f"⚠️ [HYBRID] {token_name}: Unknown stop mode {stop_mode}")
+        return None
+    
+    def _evaluate_mode_b_volatility_aware(
+        self,
+        token_address: str,
+        token_name: str,
+        current_roi: float,
+        peak_roi: float,
+        current_price: float,
+        chart_analysis: Dict[str, Any],
+        technical_context: Dict[str, Any],
+        tracking_state: Any
+    ) -> Optional[LayerDecision]:
+        """
+        🔥 MODE B VOLATILITY-AWARE EXITS (Jan 17, 2026) - Expert recommendation
+        
+        MODE B tokens are structurally valid but volatile.
+        They should NOT die at -15%/-17% automatically like MODE A.
+        
+        Exit Triggers (more lenient than before):
+        1. 2x HL break (consecutive closes below higher low) → EXIT
+        2. -30% from local high AFTER +60% ROI was reached → EXIT
+        3. -22% ROI absolute hard stop (kept as safety net)
+        
+        Volatility Protection:
+        - Track support reclaim history
+        - Allow ONE volatility reset if support is reclaimed after dip
+        - Cooldown period is replaced by structure-aware monitoring
+        """
+        config = self.mode_b_config
+        
+        # Get or create MODE B state
+        state = self.mode_b_states.get(token_address)
+        if not state:
+            state = ModeBState(entered_at=time.time())
+            self.mode_b_states[token_address] = state
+        
+        # Track local high
+        if current_roi > state.local_high_roi:
+            state.local_high_roi = current_roi
+        if current_price > state.local_high_price:
+            state.local_high_price = current_price
+        
+        signals = []
+        
+        # =========================================================================
+        # CHECK 1: ABSOLUTE HARD STOP (-22%) - Non-negotiable safety net
+        # =========================================================================
+        hard_threshold = self.hybrid_stop_config['mode_b_hard_threshold']  # -22%
+        if current_roi <= hard_threshold:
+            signals.append(f"HARD_STOP: ROI {current_roi:.1f}% <= {hard_threshold}%")
+            logger.warning(f"🔴 [MODE_B] {token_name}: HARD STOP at ROI {current_roi:.1f}% (absolute floor)")
             
+            try:
+                from decision_logger import DecisionLogger
+                DecisionLogger.exit_force(
+                    token_id=token_name,
+                    roi=current_roi,
+                    token_age_minutes=0,
+                    details={"mode": "MODE_B_HARD_STOP", "threshold": hard_threshold}
+                )
+            except ImportError:
+                pass
+            
+            return LayerDecision(
+                layer=ExitLayer.LAYER3_DEFENSIVE,
+                action=ExitAction.FULL_EXIT,
+                triggered=True,
+                signals_fired=signals,
+                reason=f"MODE_B HARD STOP: ROI {current_roi:.1f}% <= {hard_threshold}% → FULL EXIT",
+                bypass_hold=True
+            )
+        
+        # =========================================================================
+        # CHECK 2: STRUCTURE BREAK (2x HL break)
+        # =========================================================================
+        last_hl = chart_analysis.get('last_higher_low', 0) or chart_analysis.get('nearest_support', 0)
+        if last_hl > 0:
+            state.last_hl_price = last_hl
+        
+        if state.last_hl_price > 0 and current_price < state.last_hl_price * 0.98:
+            state.hl_break_count += 1
+        else:
+            # Support reclaimed - potential volatility reset
+            if state.hl_break_count > 0 and not state.volatility_reset_used:
+                state.support_reclaim_count += 1
+                state.dip_recovery_count += 1
+                logger.info(f"🟢 [MODE_B] {token_name}: Support reclaimed (reclaim #{state.support_reclaim_count})")
+                
+                # Use volatility reset if available
+                if config.get('allow_volatility_reset', True) and state.hl_break_count == 1:
+                    state.volatility_reset_used = True
+                    state.hl_break_count = 0
+                    logger.info(f"🔄 [MODE_B] {token_name}: Volatility reset used - HL break count cleared")
+            
+            state.hl_break_count = 0
+        
+        hl_break_required = config.get('hl_break_count_required', 2)
+        if state.hl_break_count >= hl_break_required:
+            signals.append(f"HL_BREAK: {state.hl_break_count} consecutive closes below HL ({state.last_hl_price:.8f})")
+            logger.warning(f"🛑 [MODE_B] {token_name}: STRUCTURE BREAK - {state.hl_break_count}x closes below HL")
+            
+            try:
+                from decision_logger import DecisionLogger
+                DecisionLogger.exit_force(
+                    token_id=token_name,
+                    roi=current_roi,
+                    token_age_minutes=0,
+                    details={"mode": "MODE_B_HL_BREAK", "hl_breaks": state.hl_break_count}
+                )
+            except ImportError:
+                pass
+            
+            return LayerDecision(
+                layer=ExitLayer.LAYER3_DEFENSIVE,
+                action=ExitAction.FULL_EXIT,
+                triggered=True,
+                signals_fired=signals,
+                reason=f"MODE_B STRUCTURE BREAK: {state.hl_break_count} closes below HL → FULL EXIT",
+                bypass_hold=True
+            )
+        
+        # =========================================================================
+        # CHECK 3: DRAWDOWN FROM PEAK (after reaching +60% ROI)
+        # -30% from local high triggers exit
+        # =========================================================================
+        drawdown_roi_threshold = config.get('drawdown_roi_threshold', 60.0)
+        max_drawdown = config.get('max_drawdown_from_peak', 30.0)
+        
+        if state.local_high_roi >= drawdown_roi_threshold:
+            drawdown_from_peak = ((state.local_high_roi - current_roi) / state.local_high_roi * 100) if state.local_high_roi > 0 else 0
+            
+            if drawdown_from_peak >= max_drawdown:
+                signals.append(f"DRAWDOWN: {drawdown_from_peak:.0f}% from peak ({state.local_high_roi:.0f}% → {current_roi:.0f}%)")
+                logger.warning(f"📉 [MODE_B] {token_name}: DRAWDOWN EXIT - {drawdown_from_peak:.0f}% from {state.local_high_roi:.0f}% peak")
+                
+                try:
+                    from decision_logger import DecisionLogger
+                    DecisionLogger.exit_force(
+                        token_id=token_name,
+                        roi=current_roi,
+                        token_age_minutes=0,
+                        details={"mode": "MODE_B_DRAWDOWN", "peak_roi": state.local_high_roi, "drawdown_pct": drawdown_from_peak}
+                    )
+                except ImportError:
+                    pass
+                
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=signals,
+                    reason=f"MODE_B DRAWDOWN: -{drawdown_from_peak:.0f}% from {state.local_high_roi:.0f}% peak → FULL EXIT",
+                    bypass_hold=True
+                )
+        
+        # =========================================================================
+        # CHECK 4: SOFT THRESHOLD - COOLDOWN MODE (legacy, but with volatility awareness)
+        # =========================================================================
+        soft_threshold = self.hybrid_stop_config['mode_b_soft_threshold']  # -15%
+        
+        if current_roi <= soft_threshold:
             # Check if already in cooldown
             if token_address in self.cooldown_states:
                 action, reason = self._manage_cooldown(token_address, token_name, current_roi)
                 
                 if action == ExitAction.FULL_EXIT:
-                    # Log decision
-                    try:
-                        from decision_logger import DecisionLogger
-                        DecisionLogger.exit_force(
-                            token_id=token_name,
-                            roi=current_roi,
-                            token_age_minutes=0,  # Not critical for cooldown exits
-                            details={
-                                "mode": "MODE_B_SOFT_COOLDOWN_EXIT",
-                                "reason": reason
-                            }
-                        )
-                    except ImportError:
-                        pass
+                    # Check volatility reset before exiting
+                    if not state.volatility_reset_used and state.dip_recovery_count > 0:
+                        state.volatility_reset_used = True
+                        del self.cooldown_states[token_address]  # Clear cooldown
+                        logger.info(f"🔄 [MODE_B] {token_name}: Volatility reset used at cooldown exit - continuing monitoring")
+                        return None
                     
                     return LayerDecision(
                         layer=ExitLayer.LAYER3_DEFENSIVE,
                         action=ExitAction.FULL_EXIT,
                         triggered=True,
-                        signals_fired=[
-                            f"MODE_B: Cooldown exit",
-                            reason
-                        ],
+                        signals_fired=[f"MODE_B: Cooldown exit (volatility reset exhausted)", reason],
                         reason=f"COOLDOWN EXIT: {reason}",
                         bypass_hold=True
                     )
                 
                 elif action == ExitAction.COOLDOWN:
-                    # Still in cooldown - return COOLDOWN action (won't trigger exit)
                     return LayerDecision(
                         layer=ExitLayer.LAYER3_DEFENSIVE,
                         action=ExitAction.COOLDOWN,
-                        triggered=True,  # Triggered but not exiting
+                        triggered=True,
                         signals_fired=[f"MODE_B: {reason}"],
                         reason=reason,
                         bypass_hold=False
                     )
-                
                 else:
-                    # Recovered from cooldown
-                    logger.info(f"🟢 [MODE_B] {token_name}: {reason}")
+                    # Recovered - count as dip recovery
+                    state.dip_recovery_count += 1
+                    logger.info(f"🟢 [MODE_B] {token_name}: {reason} (dip recovery #{state.dip_recovery_count})")
                     return None
             
-            # Not in cooldown yet - check if we should enter
-            if current_roi <= soft_threshold:
-                # Enter cooldown instead of hard exiting
-                action, reason = self._manage_cooldown(token_address, token_name, current_roi)
-                
-                logger.warning(f"🟡 [MODE_B] {token_name}: ROI {current_roi:.1f}% hit soft threshold - {reason}")
-                
-                return LayerDecision(
-                    layer=ExitLayer.LAYER3_DEFENSIVE,
-                    action=ExitAction.COOLDOWN,
-                    triggered=True,
-                    signals_fired=[
-                        f"MODE_B: Healthy token entering cooldown",
-                        f"ROI {current_roi:.1f}% <= soft threshold {soft_threshold}%",
-                        f"Will hard exit at {hard_threshold}% or after 15min without recovery"
-                    ],
-                    reason=reason,
-                    bypass_hold=False
-                )
+            # Not in cooldown yet - enter with awareness
+            action, reason = self._manage_cooldown(token_address, token_name, current_roi)
+            logger.warning(f"🟡 [MODE_B] {token_name}: ROI {current_roi:.1f}% hit soft threshold - {reason}")
             
-            return None
+            return LayerDecision(
+                layer=ExitLayer.LAYER3_DEFENSIVE,
+                action=ExitAction.COOLDOWN,
+                triggered=True,
+                signals_fired=[
+                    f"MODE_B: Volatile token entering cooldown",
+                    f"ROI {current_roi:.1f}% <= soft threshold {soft_threshold}%",
+                    f"Volatility reset available: {'YES' if not state.volatility_reset_used else 'NO (used)'}"
+                ],
+                reason=reason,
+                bypass_hold=False
+            )
         
-        # Unknown mode - shouldn't happen
-        logger.error(f"⚠️ [HYBRID] {token_name}: Unknown stop mode {stop_mode}")
+        # No exit triggered - log status periodically
+        if hasattr(self, '_mode_b_log_counter'):
+            self._mode_b_log_counter[token_address] = self._mode_b_log_counter.get(token_address, 0) + 1
+            if self._mode_b_log_counter[token_address] % 10 == 0:
+                logger.debug(f"🟡 [MODE_B] {token_name}: ROI={current_roi:.1f}% peak={state.local_high_roi:.1f}% HL_breaks={state.hl_break_count} Reset={'used' if state.volatility_reset_used else 'avail'}")
+        else:
+            self._mode_b_log_counter = {token_address: 1}
+        
         return None
     
     def _get_token_age_minutes(self, tracking_state: Any) -> float:
@@ -707,6 +1041,18 @@ class LayeredExitSystem:
         )
         self.token_stop_modes[token_address] = stop_mode
         
+        # =========================================================================
+        # 🔥 POST-ENTRY P&D RECLASSIFICATION (Jan 17, 2026) - Expert recommendation
+        # Catch klodchain-style second-cycle P&D tokens in first 20-30 min
+        # =========================================================================
+        pd_result = self._check_post_entry_pd_reclassification(
+            token_address, token_name, current_roi, chart_analysis, 
+            technical_context, tracking_state
+        )
+        if pd_result is not None:
+            layer_decisions.append(pd_result)
+            return self._create_result(pd_result, layer_decisions, token_address)
+        
         # Check hybrid stop system if we're in danger zone
         hybrid_result = self._check_hybrid_stop(
             token_name, token_address, current_roi, peak_roi, entry_price,
@@ -716,7 +1062,7 @@ class LayeredExitSystem:
             layer_decisions.append(hybrid_result)
             # If action is COOLDOWN, we don't exit - continue monitoring
             if hybrid_result.action != ExitAction.COOLDOWN:
-                return self._create_result(hybrid_result, layer_decisions)
+                return self._create_result(hybrid_result, layer_decisions, token_address)
         # ============================================================================
         
         cumulative_tp_pct = self._get_cumulative_tp_pct(token_address)
@@ -752,7 +1098,7 @@ class LayeredExitSystem:
         self._log_layer_decision(token_name, layer0)
         
         if layer0.triggered:
-            return self._create_result(layer0, layer_decisions)
+            return self._create_result(layer0, layer_decisions, token_address)
         
         layer1 = self._evaluate_layer1_anticipatory(
             token_name, current_roi, peak_roi, drawdown_from_peak,
@@ -762,7 +1108,7 @@ class LayeredExitSystem:
         self._log_layer_decision(token_name, layer1)
         
         if layer1.triggered:
-            return self._create_result(layer1, layer_decisions)
+            return self._create_result(layer1, layer_decisions, token_address)
         
         layer2 = self._evaluate_layer2_contextual(
             token_name, current_roi, peak_roi, drawdown_from_peak,
@@ -772,7 +1118,7 @@ class LayeredExitSystem:
         self._log_layer_decision(token_name, layer2)
         
         if layer2.triggered:
-            return self._create_result(layer2, layer_decisions)
+            return self._create_result(layer2, layer_decisions, token_address)
         
         layer3 = self._evaluate_layer3_defensive(
             token_name, current_roi, max_roi, current_price, entry_price,
@@ -782,7 +1128,7 @@ class LayeredExitSystem:
         self._log_layer_decision(token_name, layer3)
         
         if layer3.triggered:
-            return self._create_result(layer3, layer_decisions)
+            return self._create_result(layer3, layer_decisions, token_address)
         
         hold_decision, hold_blocked, hold_block_reasons = self._check_hold_authority(
             token_name, current_roi, peak_roi, drawdown_from_peak,
@@ -790,6 +1136,9 @@ class LayeredExitSystem:
         )
         layer_decisions.append(hold_decision)
         self._log_layer_decision(token_name, hold_decision)
+        
+        # 🔥 Jan 17, 2026: Get stop_mode for trade outcome aggregation
+        stop_mode_str = stop_mode.value if stop_mode else None
         
         return LayeredExitResult(
             action=ExitAction.HOLD,
@@ -799,7 +1148,8 @@ class LayeredExitSystem:
             signals=[],
             hold_blocked=hold_blocked,
             hold_block_reasons=hold_block_reasons,
-            layer_decisions=layer_decisions
+            layer_decisions=layer_decisions,
+            stop_mode=stop_mode_str
         )
     
     def _evaluate_layer0_autopilot(
@@ -1026,6 +1376,34 @@ class LayeredExitSystem:
                     reason=f"MODE_C C2 DRAWDOWN: -{drawdown_from_peak:.0f}% from {state.local_high_roi:.0f}% peak → FULL EXIT",
                     bypass_hold=True
                 )
+        
+        # =========================================================================
+        # POSITION EXHAUSTION RULE (Jan 17, 2026) - Expert recommendation
+        # Mega runners often bleed for hours after peak - this protects monster gains
+        # Trigger: ROI >400% + no HH for 45-60min + declining volume → staged exit
+        # =========================================================================
+        exhaustion_roi_threshold = config.get('exhaustion_roi_threshold', 400.0)
+        exhaustion_no_hh_minutes = config.get('exhaustion_no_hh_minutes', 45.0)
+        exhaustion_volume_decline = config.get('exhaustion_volume_decline', 0.60)
+        
+        if (state.local_high_roi >= exhaustion_roi_threshold and 
+            not state.exhaustion_exit_taken and
+            time_since_hh_min >= exhaustion_no_hh_minutes and
+            volume_ratio < exhaustion_volume_decline):
+            
+            state.exhaustion_exit_taken = True
+            signals.append(f"POSITION_EXHAUSTION: peak {state.local_high_roi:.0f}% + no HH for {time_since_hh_min:.0f}min + vol {volume_ratio*100:.0f}%")
+            logger.warning(f"   🔋 [{token_name}] MODE_C POSITION EXHAUSTION: peak {state.local_high_roi:.0f}%, no HH {time_since_hh_min:.0f}min, vol {volume_ratio*100:.0f}% → staged exit 50%")
+            self._log_mode_c_telemetry(token_name, token_address, state, current_roi, current_price, volume_ratio, close_below_hl, time_since_hh_min, "EXHAUSTION_EXIT")
+            
+            return LayerDecision(
+                layer=ExitLayer.LAYER0_AUTOPILOT,
+                action=ExitAction.TP50,  # Sell 50%, trail the rest
+                triggered=True,
+                signals_fired=signals,
+                reason=f"MODE_C EXHAUSTION: Peak {state.local_high_roi:.0f}% + no HH {time_since_hh_min:.0f}min + declining vol → TP50 (trail rest)",
+                bypass_hold=True
+            )
         
         safety_skim_roi = config.get('safety_skim_roi', 40.0)
         safety_skim_pct = config.get('safety_skim_pct', 12.0)
@@ -1638,7 +2016,8 @@ class LayeredExitSystem:
     def _create_result(
         self,
         decision: LayerDecision,
-        layer_decisions: List[LayerDecision]
+        layer_decisions: List[LayerDecision],
+        token_address: Optional[str] = None
     ) -> LayeredExitResult:
         """Create final result from a triggered layer decision"""
         percent_map = {
@@ -1653,6 +2032,13 @@ class LayeredExitSystem:
             ExitAction.COOLDOWN: 0,  # 🆕 Jan 9: Cooldown = no exit, continue monitoring
         }
         
+        # 🔥 Jan 17, 2026: Get stop_mode for trade outcome aggregation
+        stop_mode_str = None
+        if token_address:
+            stop_mode = self.token_stop_modes.get(token_address)
+            if stop_mode:
+                stop_mode_str = stop_mode.value  # Convert enum to string
+        
         return LayeredExitResult(
             action=decision.action,
             percent_to_exit=percent_map.get(decision.action, 0),
@@ -1661,7 +2047,8 @@ class LayeredExitSystem:
             signals=decision.signals_fired,
             hold_blocked=decision.bypass_hold,
             hold_block_reasons=["Layer bypassed HOLD"] if decision.bypass_hold else [],
-            layer_decisions=layer_decisions
+            layer_decisions=layer_decisions,
+            stop_mode=stop_mode_str
         )
     
     def _log_layer_decision(self, token_name: str, decision: LayerDecision):

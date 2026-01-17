@@ -1023,10 +1023,22 @@ class TokenMonitor:
                 
             elif decision.action_type == 'partial':
                 # AI wants partial exit
+                # 🔥 Jan 17, 2026: Extract trade outcome aggregation fields from decision
+                if hasattr(decision, 'technical_context') and decision.technical_context:
+                    if decision.technical_context.get('stop_mode'):
+                        token_data['stop_mode'] = decision.technical_context['stop_mode']
+                    if decision.technical_context.get('exit_reason_detail'):
+                        token_data['exit_reason_detail'] = decision.technical_context['exit_reason_detail']
                 await self._execute_partial_exit(decision, token_data)
                 
             elif decision.action_type == 'full':
                 # AI wants full exit
+                # 🔥 Jan 17, 2026: Extract trade outcome aggregation fields from decision
+                if hasattr(decision, 'technical_context') and decision.technical_context:
+                    if decision.technical_context.get('stop_mode'):
+                        token_data['stop_mode'] = decision.technical_context['stop_mode']
+                    if decision.technical_context.get('exit_reason_detail'):
+                        token_data['exit_reason_detail'] = decision.technical_context['exit_reason_detail']
                 await self._execute_full_exit(decision, token_data)
                 
             elif decision.action_type == 'trail_adjust':

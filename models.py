@@ -195,6 +195,14 @@ class ExitSignal(db.Model):
     # Performance category
     outcome_category = db.Column(db.String(20))  # WIN, LOSS, BREAKEVEN
     
+    # 🔥 Jan 17, 2026: Trade Outcome Aggregation Fields (Expert recommendation)
+    # These fields enable analysis by ignition bucket, mode, and structure type
+    stop_mode = db.Column(db.String(20))  # MODE_A_HARD, MODE_B_SOFT, MODE_C_TRAILING
+    structure_type = db.Column(db.String(20))  # TYPE_A (natural), TYPE_B (early team), etc.
+    ignition_score = db.Column(db.Integer)  # Raw ignition score (0-100)
+    ignition_bucket = db.Column(db.String(20))  # 55-69 (standard), 70+ (runner)
+    exit_reason_detail = db.Column(db.String(200))  # Detailed exit reason from LayeredExitSystem
+    
     # 📚 Passive Learning Tracker - Post-Exit Performance
     roi_7d_later = db.Column(db.Float)  # ROI 7 days after exit (for missed opportunity detection)
     missed_roi_pct = db.Column(db.Float)  # Missed profit: roi_7d_later - exit_roi_pct (negative = sold too early)

@@ -1570,7 +1570,10 @@ class AIExitDecisionEngine:
                                 'signals': layered_result.signals,
                                 'hold_blocked': layered_result.hold_blocked,
                                 'current_roi': current_roi,
-                                'max_roi': max_roi
+                                'max_roi': max_roi,
+                                # 🔥 Jan 17, 2026: Trade Outcome Aggregation
+                                'stop_mode': layered_result.stop_mode,
+                                'exit_reason_detail': layered_result.reason
                             },
                             risk_assessment={'risk_level': 'CONTROLLED', 'layered_exit': True},
                             potential_upside=0.0,

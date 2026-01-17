@@ -1146,7 +1146,11 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                              entry_signal_type: str = "UNKNOWN", hours_held: Optional[float] = None,
                              max_roi: Optional[float] = None, pattern_analysis: Optional[Dict] = None,
                              ai_reasoning: Optional[str] = None, exit_score_result: Optional[Dict] = None,
-                             tp_sequence: Optional[int] = None) -> Tuple[bool, Optional[int]]:
+                             tp_sequence: Optional[int] = None,
+                             stop_mode: Optional[str] = None,
+                             structure_type: Optional[str] = None,
+                             ignition_score: Optional[int] = None,
+                             exit_reason_detail: Optional[str] = None) -> Tuple[bool, Optional[int]]:
     """
     🔥 DATABASE PERSISTENCE: Record exit signal to PostgreSQL for AI learning.
     This data is critical for training the exit strategy AI.
@@ -1343,6 +1347,16 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 
                 logger.info(f"📊 [CHART PATTERN EXTRACTED] pattern={exit_chart_pattern}, trend={exit_trend_direction}")
             
+            # 🔥 Jan 17, 2026: Calculate ignition bucket from score
+            ignition_bucket = None
+            if ignition_score is not None:
+                if ignition_score >= 70:
+                    ignition_bucket = "70+ (runner)"
+                elif ignition_score >= 55:
+                    ignition_bucket = "55-69 (standard)"
+                else:
+                    ignition_bucket = "<55 (weak)"
+            
             exit_record = ExitSignal(
                 token_address=token_address,
                 token_name=token_name,
@@ -1377,7 +1391,13 @@ def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: floa
                 chart_pattern=exit_chart_pattern,
                 trend_direction=exit_trend_direction,
                 support_level=exit_support_level,
-                resistance_level=exit_resistance_level
+                resistance_level=exit_resistance_level,
+                # 🔥 Jan 17, 2026: Trade Outcome Aggregation fields
+                stop_mode=stop_mode,
+                structure_type=structure_type,
+                ignition_score=ignition_score,
+                ignition_bucket=ignition_bucket,
+                exit_reason_detail=exit_reason_detail[:200] if exit_reason_detail else None
             )
             db.session.add(exit_record)
             logger.error(f"🔥 [TRACE-1] ABOUT TO FLUSH ExitSignal for {token_name}")
@@ -2281,7 +2301,16 @@ class TelegramSignalService:
                 hours_held = token_data.get('hours_held', None)
                 max_roi = token_data.get('max_roi', roi_percent)
                 logger.error(f"🔍 [TRACE] Calling _record_exit_to_database(exit_type='TP_{level}', roi={roi_percent:.1f}%, hours={hours_held}, tp_sequence={tp_number})")
-                db_write_success, exit_signal_id = _record_exit_to_database(token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result, tp_sequence=tp_number)
+                # 🔥 Jan 17, 2026: Pass trade outcome aggregation fields
+                db_write_success, exit_signal_id = _record_exit_to_database(
+                    token_data, f"TP_{level}", roi_percent, entry_signal_type, hours_held, max_roi, 
+                    pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result, 
+                    tp_sequence=tp_number,
+                    stop_mode=token_data.get('stop_mode'),
+                    structure_type=token_data.get('structure_type'),
+                    ignition_score=token_data.get('ignition_score'),
+                    exit_reason_detail=reason
+                )
                 logger.error(f"🔍 [TRACE] _record_exit_to_database returned: success={db_write_success}, exit_signal_id={exit_signal_id}")
                 # 🎓 Dec 16, 2025: Store exit_signal_id in token_data for passive learning
                 if exit_signal_id:
@@ -2493,7 +2522,16 @@ class TelegramSignalService:
                 entry_signal_type = token_data.get('entry_signal_type', 'UNKNOWN')
                 max_roi = token_data.get('max_roi', roi_percent)
                 logger.error(f"🔍 [TRACE] Calling _record_exit_to_database(exit_type='{signal_type}', roi={roi_percent:.1f}%, hours={monitoring_hours}, tp_sequence=None)")
-                db_write_success, exit_signal_id = _record_exit_to_database(token_data, signal_type, roi_percent, entry_signal_type, monitoring_hours, max_roi, pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result, tp_sequence=None)
+                # 🔥 Jan 17, 2026: Pass trade outcome aggregation fields
+                db_write_success, exit_signal_id = _record_exit_to_database(
+                    token_data, signal_type, roi_percent, entry_signal_type, monitoring_hours, max_roi, 
+                    pattern_analysis, ai_reasoning=reason, exit_score_result=exit_score_result, 
+                    tp_sequence=None,
+                    stop_mode=token_data.get('stop_mode'),
+                    structure_type=token_data.get('structure_type'),
+                    ignition_score=token_data.get('ignition_score'),
+                    exit_reason_detail=reason
+                )
                 logger.error(f"🔍 [TRACE] _record_exit_to_database returned: success={db_write_success}, exit_signal_id={exit_signal_id}")
                 # 🎓 Dec 16, 2025: Store exit_signal_id in token_data for passive learning
                 if exit_signal_id:
