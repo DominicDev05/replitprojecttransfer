@@ -1932,6 +1932,71 @@ ignition_engine = IgnitionEngine()
 entry_gates = EntryGates()
 
 
+def calculate_position_size_multiplier(
+    ignition_score: int,
+    structure_type: str,
+    entry_mode: str
+) -> Tuple[float, str]:
+    """
+    🔥 Jan 17, 2026: Conviction-Based Position Sizing
+    
+    Determines position size multiplier based on ignition score and structure type.
+    
+    Position Sizing Rules:
+    - Score ≥75 + TYPE_A (accumulation) = 1.0x (FULL SIZE)
+    - Score 75-84 + TYPE_B = 0.75x
+    - Score 65-74 + TYPE_A = 0.6x
+    - Score 65-74 + TYPE_B = 0.5x (CAPPED)
+    - Score 55-64 + any = 0.4x (minimum for MODE_B)
+    - MODE_C always gets 0.75x minimum (runner protection)
+    
+    Returns: (multiplier: float, display_text: str)
+    """
+    multiplier = 0.5  # Default
+    
+    # Normalize structure type
+    struct = structure_type.upper() if structure_type else 'UNKNOWN'
+    
+    if ignition_score >= 75:
+        if struct == 'TYPE_A':
+            multiplier = 1.0
+        elif struct == 'TYPE_B':
+            multiplier = 0.75
+        else:
+            multiplier = 0.6
+    elif ignition_score >= 65:
+        if struct == 'TYPE_A':
+            multiplier = 0.6
+        elif struct == 'TYPE_B':
+            multiplier = 0.5
+        else:
+            multiplier = 0.5
+    else:
+        # Score 55-64 (minimum for MODE_B entry)
+        multiplier = 0.4
+    
+    # MODE_C floor: runners get at least 0.75x
+    if entry_mode == 'MODE_C' and multiplier < 0.75:
+        multiplier = 0.75
+    
+    # Convert to percentage range
+    base_min = 3  # 3%
+    base_max = 7  # 7%
+    
+    if multiplier >= 1.0:
+        display = "5-7% portfolio (FULL SIZE)"
+    elif multiplier >= 0.75:
+        display = "4-6% portfolio"
+    elif multiplier >= 0.6:
+        display = "3-5% portfolio"
+    elif multiplier >= 0.5:
+        display = "2-4% portfolio"
+    else:
+        display = "1-3% portfolio (cautious)"
+    
+    return multiplier, display
+
+
 def evaluate_entry(token_data: Dict[str, Any],
                    chart_data: Dict[str, Any] = None,
                    pattern_match_data: Dict[str, Any] = None) -> Tuple[bool, List[str], bool]:

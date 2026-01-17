@@ -100,10 +100,25 @@ LP addresses are excluded before classification. Helius API failures trigger HAR
   - After 15min: if still below -15%, then exit; if improved, continue monitoring
   - Would have saved: TATA (+800%), PEPE (+200%), Hacker (+100%), testicle (+100%), boob (+80%)
 
-- **MODE C (TRAILING STOP)**: After taking profits → breakeven/trailing stops
-  - After TP1 (+30%): Move stop to breakeven (0% ROI)
-  - After TP2 (+50%): Trail at -10% from peak ROI
-  - Protects profits without killing runners
+- **MODE C (STRUCTURAL EXITS - Jan 17, 2026)**: For runner tokens (ignition ≥70 OR ROI ≥40%)
+  - 🔥 Expert-approved: Fixed percentage TPs were killing winners (ClaudeChain exited at 180% but did 900%+)
+  - Now uses STRUCTURE-BASED exits, not arbitrary percentages
+  - **Safety Skim**: At +40% ROI → sell 10-15% for risk-off (protection only)
+  - **HL Break Exit**: 2 consecutive 5m closes below previous Higher Low → FULL EXIT
+  - **Volume Collapse Exit**: Volume <40% of avg + no HH in C2 phase → TP50
+  - **C1 Drawdown Exit**: -35% from local high AFTER >100% run → FULL EXIT (C1 phase)
+  - **C2 Drawdown Exit**: -25% from local high AFTER >100% run → FULL EXIT (C2 phase - tighter due to distribution risk)
+  - **Disaster Stop**: -45% ROI absolute floor (non-negotiable)
+  - **Phase Transitions**: C1 (expansion) → C2 (distribution risk) when no HH for 15min OR max extension snapback (>300% ROI + 55% retrace in <10min)
+  - **NO -15%/-17%/-22% stops for MODE_C** - only structure dictates exits
+
+**Conviction-Based Position Sizing (Jan 17, 2026)**: Position size scales with conviction level:
+- Score ≥75 + TYPE_A (accumulation) = 5-7% portfolio (FULL SIZE)
+- Score 75-84 + TYPE_B = 4-6% portfolio
+- Score 65-74 + TYPE_A = 3-5% portfolio
+- Score 65-74 + TYPE_B = 2-4% portfolio (CAPPED)
+- Score 55-64 = 1-3% portfolio (cautious)
+- MODE_C always gets minimum 4-6% floor (runner protection)
 
 HOLD overrides are strictly controlled, requiring strong bullish momentum and specific conditions, with boosts disabled at higher ROIs. Support Telemetry Initialization ensures accurate support break detection. TP spacing rules prevent clustered sells, and all layer decisions are logged.
 

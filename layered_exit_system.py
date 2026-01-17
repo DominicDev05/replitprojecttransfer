@@ -519,43 +519,16 @@ class LayeredExitSystem:
         """
         
         # =========================================================================
-        # MODE_C: TRAILING STOP (after taking profits)
+        # MODE_C: STRUCTURAL EXITS ONLY (Jan 17, 2026)
+        # 🔥 Expert-approved: MODE_C stops are handled by _evaluate_mode_c_structural_exit
+        # This means NO -15%/-17%/-22% stops for runners - only structure dictates exits
+        # The structural exit system handles: HL breaks, volume collapse, disaster stop
         # =========================================================================
         if stop_mode == StopMode.MODE_C_TRAILING:
-            trailing_stop, trailing_reason = self._calculate_trailing_stop(
-                token_address, current_roi, peak_roi, entry_price
-            )
-            
-            if current_roi <= trailing_stop:
-                logger.warning(f"🟢 [MODE_C] {token_name}: TRAILING STOP HIT at ROI {current_roi:.1f}% <= {trailing_stop:.1f}%")
-                
-                # Log decision
-                try:
-                    from decision_logger import DecisionLogger
-                    DecisionLogger.log_decision(
-                        token_id=token_name,
-                        stage="EXIT | MODE_C_TRAILING",
-                        decision=DecisionLogger.EXIT_SL,
-                        reason=f"Trailing stop: ROI {current_roi:.1f}% <= {trailing_stop:.1f}% | {trailing_reason}"
-                    )
-                except ImportError:
-                    pass
-                
-                return LayerDecision(
-                    layer=ExitLayer.LAYER3_DEFENSIVE,
-                    action=ExitAction.FULL_EXIT,
-                    triggered=True,
-                    signals_fired=[
-                        f"MODE_C: {trailing_reason}",
-                        f"ROI {current_roi:.1f}% <= stop {trailing_stop:.1f}%"
-                    ],
-                    reason=f"TRAILING STOP: {trailing_reason} | ROI {current_roi:.1f}% <= {trailing_stop:.1f}%",
-                    bypass_hold=True
-                )
-            
-            # Log trailing stop status
-            logger.debug(f"🟢 [MODE_C] {token_name}: Trailing stop at {trailing_stop:.1f}% | ROI {current_roi:.1f}% | {trailing_reason}")
-            return None
+            # MODE_C tokens use structural exits, not the old trailing stop system
+            # Log for debugging but don't take any action here
+            logger.debug(f"🟢 [MODE_C] {token_name}: Hybrid stop skipped - structural exit system handles MODE_C")
+            return None  # Let structural exit system handle everything
         
         # =========================================================================
         # MODE_A: HARD STOP (weak token)
@@ -944,6 +917,9 @@ class LayeredExitSystem:
         if current_roi <= disaster_stop:
             signals.append(f"DISASTER_STOP: ROI {current_roi:.1f}% <= {disaster_stop}%")
             logger.warning(f"   🚨 [{token_name}] MODE_C DISASTER STOP: ROI {current_roi:.1f}% hit absolute floor")
+            # Log telemetry with default values for variables not yet calculated
+            self._log_mode_c_telemetry(token_name, token_address, state, current_roi, current_price, 
+                                       technical_context.get('volume_ratio', 1.0), False, 0.0, "DISASTER_STOP_EXIT")
             return LayerDecision(
                 layer=ExitLayer.LAYER0_AUTOPILOT,
                 action=ExitAction.FULL_EXIT,
@@ -986,6 +962,7 @@ class LayeredExitSystem:
         if state.hl_break_count >= hl_break_required:
             signals.append(f"HL_BREAK: {state.hl_break_count} consecutive closes below HL ({state.last_hl_price:.8f})")
             logger.warning(f"   🛑 [{token_name}] MODE_C STRUCTURE BREAK: {state.hl_break_count}x closes below HL")
+            self._log_mode_c_telemetry(token_name, token_address, state, current_roi, current_price, volume_ratio, close_below_hl, time_since_hh_min, "HL_BREAK_EXIT")
             return LayerDecision(
                 layer=ExitLayer.LAYER0_AUTOPILOT,
                 action=ExitAction.FULL_EXIT,
@@ -1002,6 +979,7 @@ class LayeredExitSystem:
         if volume_ratio < volume_collapse_threshold and not has_hh and state.phase == ModeCPhase.C2_DISTRIBUTION_RISK:
             signals.append(f"VOLUME_COLLAPSE: {volume_ratio*100:.0f}% of avg + no HH in C2")
             logger.warning(f"   📉 [{token_name}] MODE_C VOLUME COLLAPSE in C2: {volume_ratio*100:.0f}% vol + no HH")
+            self._log_mode_c_telemetry(token_name, token_address, state, current_roi, current_price, volume_ratio, close_below_hl, time_since_hh_min, "VOLUME_COLLAPSE_EXIT")
             return LayerDecision(
                 layer=ExitLayer.LAYER0_AUTOPILOT,
                 action=ExitAction.TP50,
@@ -1011,13 +989,35 @@ class LayeredExitSystem:
                 bypass_hold=True
             )
         
-        if state.phase == ModeCPhase.C2_DISTRIBUTION_RISK and state.local_high_roi >= 200:
+        # =========================================================================
+        # C1/C2 DRAWDOWN CHECKS - Phase-aware volatility tolerance
+        # C1: Allow more drawdown (runners need room to breathe)
+        # C2: Tighter drawdown (distribution phase = protect profits)
+        # =========================================================================
+        drawdown_from_peak = ((state.local_high_roi - current_roi) / state.local_high_roi * 100) if state.local_high_roi > 0 else 0
+        
+        if state.phase == ModeCPhase.C1_EXPANSION and state.local_high_roi >= 100:
+            c1_max_drawdown = config.get('c1_max_drawdown_pct', 35.0)
+            if drawdown_from_peak >= c1_max_drawdown:
+                signals.append(f"C1_DRAWDOWN: {drawdown_from_peak:.0f}% from peak ({state.local_high_roi:.0f}% → {current_roi:.0f}%)")
+                logger.warning(f"   📉 [{token_name}] MODE_C C1 DRAWDOWN EXIT: -{drawdown_from_peak:.0f}% from peak (threshold {c1_max_drawdown}%)")
+                self._log_mode_c_telemetry(token_name, token_address, state, current_roi, current_price, volume_ratio, close_below_hl, time_since_hh_min, "C1_DRAWDOWN_EXIT")
+                return LayerDecision(
+                    layer=ExitLayer.LAYER0_AUTOPILOT,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=signals,
+                    reason=f"MODE_C C1 DRAWDOWN: -{drawdown_from_peak:.0f}% from {state.local_high_roi:.0f}% peak → FULL EXIT",
+                    bypass_hold=True
+                )
+        
+        if state.phase == ModeCPhase.C2_DISTRIBUTION_RISK and state.local_high_roi >= 100:
             max_drawdown = config.get('c2_max_drawdown_pct', 25.0)
-            drawdown_from_peak = ((state.local_high_roi - current_roi) / state.local_high_roi) * 100 if state.local_high_roi > 0 else 0
             
             if drawdown_from_peak >= max_drawdown:
                 signals.append(f"C2_DRAWDOWN: {drawdown_from_peak:.0f}% from peak ({state.local_high_roi:.0f}% → {current_roi:.0f}%)")
                 logger.warning(f"   📉 [{token_name}] MODE_C C2 DRAWDOWN EXIT: -{drawdown_from_peak:.0f}% from peak")
+                self._log_mode_c_telemetry(token_name, token_address, state, current_roi, current_price, volume_ratio, close_below_hl, time_since_hh_min, "C2_DRAWDOWN_EXIT")
                 return LayerDecision(
                     layer=ExitLayer.LAYER0_AUTOPILOT,
                     action=ExitAction.FULL_EXIT,
@@ -1034,6 +1034,7 @@ class LayeredExitSystem:
             state.safety_skim_taken = True
             signals.append(f"SAFETY_SKIM: ROI {current_roi:.0f}% >= {safety_skim_roi:.0f}% → sell {safety_skim_pct:.0f}% for risk-off")
             logger.info(f"   💰 [{token_name}] MODE_C SAFETY SKIM: +{current_roi:.0f}% → selling {safety_skim_pct:.0f}% for protection")
+            self._log_mode_c_telemetry(token_name, token_address, state, current_roi, current_price, volume_ratio, close_below_hl, time_since_hh_min, "SAFETY_SKIM")
             return LayerDecision(
                 layer=ExitLayer.LAYER0_AUTOPILOT,
                 action=ExitAction.TP15,
@@ -1046,6 +1047,19 @@ class LayeredExitSystem:
         phase_str = "C1_EXPANSION" if state.phase == ModeCPhase.C1_EXPANSION else "C2_DISTRIBUTION"
         signals.append(f"MODE_C {phase_str}: Structure intact, ROI={current_roi:.0f}%, peak={state.local_high_roi:.0f}%")
         
+        # 🔥 Jan 17, 2026: MODE C Telemetry Logging
+        self._log_mode_c_telemetry(
+            token_name=token_name,
+            token_address=token_address,
+            state=state,
+            current_roi=current_roi,
+            current_price=current_price,
+            volume_ratio=volume_ratio,
+            close_below_hl=close_below_hl,
+            time_since_hh_min=time_since_hh_min,
+            decision="HOLD"
+        )
+        
         return LayerDecision(
             layer=ExitLayer.LAYER0_AUTOPILOT,
             action=ExitAction.NO_ACTION,
@@ -1054,6 +1068,85 @@ class LayeredExitSystem:
             reason=f"MODE_C {phase_str}: No structural exit signal (ROI: {current_roi:.0f}%, peak: {state.local_high_roi:.0f}%)",
             bypass_hold=False
         )
+    
+    def _log_mode_c_telemetry(
+        self,
+        token_name: str,
+        token_address: str,
+        state: 'ModeCState',
+        current_roi: float,
+        current_price: float,
+        volume_ratio: float,
+        close_below_hl: bool,
+        time_since_hh_min: float,
+        decision: str
+    ):
+        """
+        🔥 Jan 17, 2026: MODE C Telemetry Logging
+        
+        Logs all MODE C state for debugging and observability.
+        For HOLD decisions: logs every 5 cycles to avoid spam.
+        For EXIT decisions: always logs immediately.
+        
+        Required fields logged:
+        - Phase (C1/C2)
+        - ROI (current, peak, drawdown)
+        - Volume ratio
+        - HL break count + last_hl price
+        - Time since HH + last_hh_timestamp
+        - Decision + reason
+        """
+        try:
+            is_exit = decision != "HOLD"
+            
+            # For HOLD decisions, only log every 5th cycle to reduce spam
+            if not is_exit:
+                if not hasattr(self, '_mode_c_log_counter'):
+                    self._mode_c_log_counter = {}
+                
+                counter = self._mode_c_log_counter.get(token_address, 0) + 1
+                self._mode_c_log_counter[token_address] = counter
+                
+                if counter % 5 != 0:
+                    return
+            
+            phase_str = "C1" if state.phase == ModeCPhase.C1_EXPANSION else "C2"
+            drawdown_from_peak = ((state.local_high_roi - current_roi) / state.local_high_roi * 100) if state.local_high_roi > 0 else 0
+            
+            # Format timestamps for logging
+            last_hh_ts = "never" if state.last_hh_timestamp == 0 else f"{state.last_hh_timestamp:.0f}"
+            
+            telemetry_msg = (
+                f"📊 MODE_C [{token_name}] "
+                f"| Phase: {phase_str} "
+                f"| ROI: {current_roi:+.0f}% (peak: {state.local_high_roi:+.0f}%, DD: {drawdown_from_peak:.0f}%) "
+                f"| Vol: {volume_ratio*100:.0f}% "
+                f"| HL: cnt={state.hl_break_count} last={state.last_hl_price:.8f} "
+                f"| HH: ago={time_since_hh_min:.0f}min ts={last_hh_ts} "
+                f"| Skim: {'✓' if state.safety_skim_taken else '✗'} "
+                f"| Decision: {decision}"
+            )
+            
+            if is_exit:
+                logger.warning(telemetry_msg)  # Exits use warning level
+            else:
+                logger.info(telemetry_msg)
+            
+            # Always log to decision logger for exits or significant state changes
+            if is_exit or phase_str == "C2" or state.hl_break_count > 0 or time_since_hh_min > 10:
+                try:
+                    from decision_logger import DecisionLogger
+                    decision_type = DecisionLogger.EXIT_SL if "EXIT" in decision else "⚡ HOLD"
+                    DecisionLogger.log_decision(
+                        token_id=token_name,
+                        stage="EXIT | MODE_C" if is_exit else "MONITORING | MODE_C",
+                        decision=decision_type if is_exit else f"⚡ {phase_str}",
+                        reason=f"ROI:{current_roi:+.0f}% Peak:{state.local_high_roi:+.0f}% Vol:{volume_ratio*100:.0f}% HL:{state.last_hl_price:.8f} HLBreak:{state.hl_break_count} NoHH:{time_since_hh_min:.0f}min | {decision}"
+                    )
+                except ImportError:
+                    pass
+        except Exception as e:
+            logger.debug(f"⚠️ MODE C telemetry error (non-fatal): {e}")
     
     def _evaluate_layer1_anticipatory(
         self,

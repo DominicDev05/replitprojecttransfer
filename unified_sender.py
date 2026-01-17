@@ -1591,6 +1591,17 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
     risk_level = min(5, max(1, token_data.get('risk_level', 3)))
     risk_display = "🔴" * risk_level + "⚪" * (5 - risk_level)
     
+    # 🔥 Jan 17, 2026: Conviction-Based Position Sizing
+    ignition_score = token_data.get('ignition_score', 60)
+    structure_type = token_data.get('structure_type', 'UNKNOWN')
+    entry_mode = token_data.get('entry_mode', 'MODE_B')
+    
+    try:
+        from entry_gates import calculate_position_size_multiplier
+        _, position_size_display = calculate_position_size_multiplier(ignition_score, structure_type, entry_mode)
+    except ImportError:
+        position_size_display = "3-7% portfolio"  # Fallback
+    
     # 🔥 Jan 8, 2026: LEARNING signals removed - all signals are now BUY quality
     # Legacy LEARNING check removed - go straight to BUY format
     if True:
@@ -1623,7 +1634,7 @@ Max Target —> ${max_target_display} (11.5x)
 🧠 AI Reasoning: {ai_reasoning}
 
 🎲 Strategy: High Growth
-📊 Position Size: 3-7% portfolio
+📊 Position Size: {position_size_display}
 ⏰ Time Horizon: 2-7 days
 📈 Entry: IMMEDIATE - High volume confirms strong interest
 
