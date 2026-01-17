@@ -139,6 +139,19 @@ GATE_CONFIG = {
     'pump_history_killer_pump_pct': 300.0,  # ≥300% pump
     'pump_history_killer_dump_pct': -70.0,  # followed by ≥70% dump
     'pump_history_killer_ath_ratio': 0.5,  # and currently <50% of ATH
+    
+    # 🔥 STRUCTURE STATE MACHINE (Jan 17, 2026) - Expert-approved system
+    # Classifies tokens by market structure phase to block post-P&D trash
+    # Runs BEFORE Ignition Engine to prevent entering distribution/drift phases
+    'enable_structure_state_machine': True,
+    'structure_type_a_max_prior_pump_pct': 100.0,  # TYPE A: Max prior pump for accumulation
+    'structure_type_b_max_prior_pump_pct': 150.0,  # TYPE B: Max prior pump for reclaim
+    'structure_type_b_min_pullback_pct': 25.0,     # TYPE B: Min pullback for healthy reset
+    'structure_type_c_min_pump_pct': 150.0,        # TYPE C: Min pump to qualify as distribution
+    'structure_type_c_time_since_peak_min': 30.0,  # TYPE C: Min time since peak (recency window)
+    'structure_type_c_ath_ratio': 0.60,            # TYPE C: Current price <60% of ATH
+    'structure_type_d_min_age_minutes': 60.0,      # TYPE D: Min age for dead range check
+    'structure_type_d_volume_ratio_threshold': 0.3,  # TYPE D: Volume <30% of avg = dead
 }
 
 
@@ -269,6 +282,22 @@ class EntryGates:
             rejection_reasons.append(pnd_history_result[1])
             hard_block_reasons.append(pnd_history_result[1])
             logger.warning(f"   🛑 HARD BLOCK (P&D History): {token_name} - No signal will be sent")
+        
+        # =========================================================================
+        # 🔥 STRUCTURE STATE MACHINE (Jan 17, 2026) - Expert-approved system
+        # Classifies tokens by market structure phase BEFORE Ignition Engine
+        # Blocks: TYPE_C (distribution/drift), TYPE_D (dead range)
+        # Passes: TYPE_A (accumulation/breakout), TYPE_B (conditional - with risk flag)
+        # =========================================================================
+        structure_result = self._classify_structure_type(candle_data, token_data, chart_data)
+        structure_type, structure_passed, structure_reason = structure_result
+        
+        if not structure_passed:
+            rejection_reasons.append(structure_reason)
+            hard_block_reasons.append(structure_reason)
+            logger.warning(f"   🛑 HARD BLOCK (Structure State): {token_name} - {structure_type} - No signal will be sent")
+        else:
+            logger.info(f"   ✅ Structure State Machine [{token_name}]: {structure_type}")
         
         # =========================================================================
         # 🔥 IGNITION ENGINE v1.0 (Jan 10, 2026) - Expert-approved system
@@ -1404,6 +1433,143 @@ class EntryGates:
         except Exception as e:
             logger.error(f"   ❌ P&D History gate error: {e}")
             return False, f"PND_HISTORY_ERROR: Gate failed - blocking for safety: {e}"
+    
+    def _classify_structure_type(
+        self,
+        candle_data: Optional[List[Dict[str, Any]]],
+        token_data: Dict[str, Any],
+        chart_data: Optional[Dict[str, Any]] = None
+    ) -> Tuple[str, bool, str]:
+        """
+        🔥 STRUCTURE STATE MACHINE (Jan 17, 2026) - Expert-approved system
+        
+        Classifies tokens by market structure phase to block post-P&D trash.
+        Runs BEFORE Ignition Engine.
+        
+        Structure Types:
+        - TYPE_A (ACCUMULATION→BREAKOUT): Fresh structure, no prior pump → PASS
+        - TYPE_B (PUMP→PULLBACK→RECLAIM): Healthy reset after pump → CONDITIONAL
+        - TYPE_C (DISTRIBUTION→DRIFT): Post-pump drift, no HL → BLOCK
+        - TYPE_D (DEAD RANGE): No volume, stuck in range → BLOCK
+        
+        Returns: (structure_type, passed, reason)
+        
+        Expert refinement: TYPE C requires RECENCY WINDOW check
+        - Pump >150%
+        - Time since peak >30min
+        - No higher low formed since peak
+        - Volume trend flat or declining
+        """
+        if not self.config.get('enable_structure_state_machine', True):
+            return "TYPE_A", True, ""
+        
+        token_name = token_data.get('name', 'Unknown')
+        token_age_minutes = token_data.get('token_age_minutes', 0) or 0
+        
+        if not candle_data or len(candle_data) < 10:
+            logger.info(f"   ⚠️ Structure State Machine [{token_name}]: Insufficient candle data, defaulting to TYPE_A")
+            token_data['structure_type'] = 'TYPE_A'
+            return "TYPE_A", True, ""
+        
+        try:
+            prices = [float(c.get('close', 0) or c.get('high', 0)) for c in candle_data if c]
+            highs = [float(c.get('high', 0) or c.get('close', 0)) for c in candle_data if c]
+            lows = [float(c.get('low', 0) or c.get('close', 0)) for c in candle_data if c]
+            
+            if not prices or len(prices) < 10:
+                token_data['structure_type'] = 'TYPE_A'
+                return "TYPE_A", True, ""
+            
+            current_price = prices[-1] if prices else 0
+            min_price = min(p for p in prices if p > 0) if any(p > 0 for p in prices) else 1
+            max_price = max(prices) if prices else 0
+            ath_index = prices.index(max_price) if max_price in prices else 0
+            
+            if min_price <= 0:
+                min_price = 1
+            if max_price <= 0:
+                token_data['structure_type'] = 'TYPE_A'
+                return "TYPE_A", True, ""
+            
+            prior_pump_pct = ((max_price - min_price) / min_price) * 100
+            ath_ratio = current_price / max_price if max_price > 0 else 1.0
+            candles_since_peak = len(candle_data) - 1 - ath_index
+            time_since_peak_minutes = candles_since_peak
+            
+            type_a_max_pump = self.config.get('structure_type_a_max_prior_pump_pct', 100.0)
+            type_b_max_pump = self.config.get('structure_type_b_max_prior_pump_pct', 150.0)
+            type_b_min_pullback = self.config.get('structure_type_b_min_pullback_pct', 25.0)
+            type_c_min_pump = self.config.get('structure_type_c_min_pump_pct', 150.0)
+            type_c_time_threshold = self.config.get('structure_type_c_time_since_peak_min', 30.0)
+            type_c_ath_ratio = self.config.get('structure_type_c_ath_ratio', 0.60)
+            type_d_min_age = self.config.get('structure_type_d_min_age_minutes', 60.0)
+            type_d_volume_ratio = self.config.get('structure_type_d_volume_ratio_threshold', 0.3)
+            
+            has_higher_low = False
+            if len(lows) >= 5 and ath_index < len(lows) - 3:
+                post_peak_lows = lows[ath_index:]
+                if len(post_peak_lows) >= 3:
+                    for i in range(2, len(post_peak_lows)):
+                        if post_peak_lows[i] > post_peak_lows[i-2] * 1.02:
+                            has_higher_low = True
+                            break
+            
+            volumes = [float(c.get('volume', 0) or 0) for c in candle_data if c]
+            volume_declining = False
+            if len(volumes) >= 10:
+                first_half_vol = sum(volumes[:len(volumes)//2])
+                second_half_vol = sum(volumes[len(volumes)//2:])
+                if first_half_vol > 0 and second_half_vol < first_half_vol * 0.5:
+                    volume_declining = True
+            
+            avg_volume = sum(volumes) / len(volumes) if volumes else 0
+            recent_volume = sum(volumes[-5:]) / 5 if len(volumes) >= 5 else avg_volume
+            volume_ratio = recent_volume / avg_volume if avg_volume > 0 else 1.0
+            
+            pullback_pct = ((max_price - current_price) / max_price) * 100 if max_price > 0 else 0
+            
+            token_data['structure_prior_pump_pct'] = prior_pump_pct
+            token_data['structure_ath_ratio'] = ath_ratio
+            token_data['structure_time_since_peak'] = time_since_peak_minutes
+            token_data['structure_has_higher_low'] = has_higher_low
+            token_data['structure_volume_declining'] = volume_declining
+            token_data['structure_pullback_pct'] = pullback_pct
+            
+            if prior_pump_pct >= type_c_min_pump and \
+               time_since_peak_minutes >= type_c_time_threshold and \
+               ath_ratio < type_c_ath_ratio and \
+               not has_higher_low and \
+               volume_declining:
+                reason = f"STRUCTURE_TYPE_C: Distribution/drift detected - pump +{prior_pump_pct:.0f}%, {time_since_peak_minutes:.0f}min since peak, at {ath_ratio*100:.0f}% of ATH, no HL, volume dying"
+                logger.warning(f"   🚫 Structure State Machine [{token_name}]: TYPE_C BLOCK - {reason}")
+                token_data['structure_type'] = 'TYPE_C'
+                return "TYPE_C", False, reason
+            
+            if token_age_minutes >= type_d_min_age and volume_ratio < type_d_volume_ratio:
+                recent_range = max(highs[-10:]) - min(lows[-10:]) if len(highs) >= 10 else 0
+                price_range_pct = (recent_range / current_price) * 100 if current_price > 0 else 0
+                
+                if price_range_pct < 15:
+                    reason = f"STRUCTURE_TYPE_D: Dead range - volume {volume_ratio*100:.0f}% of avg, range {price_range_pct:.1f}%, age {token_age_minutes:.0f}min"
+                    logger.warning(f"   🚫 Structure State Machine [{token_name}]: TYPE_D BLOCK - {reason}")
+                    token_data['structure_type'] = 'TYPE_D'
+                    return "TYPE_D", False, reason
+            
+            if prior_pump_pct >= type_a_max_pump and prior_pump_pct < type_b_max_pump:
+                if pullback_pct >= type_b_min_pullback and has_higher_low:
+                    logger.info(f"   ⚠️ Structure State Machine [{token_name}]: TYPE_B - Pump +{prior_pump_pct:.0f}% with {pullback_pct:.0f}% pullback, HL formed → CONDITIONAL")
+                    token_data['structure_type'] = 'TYPE_B'
+                    token_data['structure_type_b_risk'] = True
+                    return "TYPE_B", True, ""
+            
+            logger.info(f"   ✅ Structure State Machine [{token_name}]: TYPE_A - Fresh structure, pump +{prior_pump_pct:.0f}%")
+            token_data['structure_type'] = 'TYPE_A'
+            return "TYPE_A", True, ""
+            
+        except Exception as e:
+            logger.error(f"   ❌ Structure State Machine error: {e}")
+            token_data['structure_type'] = 'TYPE_A'
+            return "TYPE_A", True, ""
 
 
 # =============================================================================

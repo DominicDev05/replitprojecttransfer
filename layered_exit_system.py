@@ -71,6 +71,35 @@ class StopMode(Enum):
     MODE_C_TRAILING = "MODE_C_TRAILING"  # Profit taken: Trailing stop
 
 
+class ModeCPhase(Enum):
+    """
+    🔥 MODE C PHASE SYSTEM (Jan 17, 2026) - Expert-approved system
+    
+    MODE C tokens have TWO internal phases with different behaviors:
+    - C1 (EXPANSION): Strong trend, high volatility tolerance, no exits except safety skim
+    - C2 (DISTRIBUTION_RISK): Triggered when structure shows weakness, tighter trailing
+    """
+    C1_EXPANSION = "C1_EXPANSION"        # Strong trend, let it run
+    C2_DISTRIBUTION_RISK = "C2_DISTRIBUTION_RISK"  # Structure weakening, tighter stops
+
+
+@dataclass
+class ModeCState:
+    """
+    🔥 MODE C STATE TRACKER (Jan 17, 2026) - Expert-approved system
+    Tracks MODE C runner tokens with structural exit logic
+    """
+    phase: ModeCPhase = ModeCPhase.C1_EXPANSION
+    entered_at: float = 0.0          # Timestamp when MODE C started
+    safety_skim_taken: bool = False  # +40% protection TP taken (10-15%)
+    local_high_price: float = 0.0    # Highest price since entry (for trailing)
+    local_high_roi: float = 0.0      # Highest ROI since entry
+    last_hl_price: float = 0.0       # Last confirmed higher low price
+    last_hh_timestamp: float = 0.0   # Last time we made a higher high
+    hl_break_count: int = 0          # Count of 5m closes below HL (need 2 for exit)
+    max_extension_snapback: bool = False  # True if >300% ROI + 55% retrace in <10min
+
+
 @dataclass
 class CooldownState:
     """
@@ -137,15 +166,34 @@ class LayeredExitSystem:
         # 🆕 Jan 9, 2026: Track stop mode classification per token
         self.token_stop_modes: Dict[str, StopMode] = {}
         
-        # 🔥 Jan 9, 2026: Added lower TP thresholds to capture mid-grade moves
-        # Expert recommendation: boobs hit +50% three times but never took profit
-        # because the lowest threshold was 75%. Now we start taking profits at +30%.
+        # 🔥 Jan 17, 2026: MODE C state tracker for runner tokens
+        self.mode_c_states: Dict[str, ModeCState] = {}
+        
+        # 🔥 Jan 17, 2026: MODE C STRUCTURAL EXIT CONFIG (Expert-approved)
+        # Replaces fixed percentage TPs with structure-based exits for runners
+        self.mode_c_config = {
+            'safety_skim_roi': 40.0,           # +40% → sell 10-15% for risk-off
+            'safety_skim_pct': 12.0,           # Sell 12% of position (between 10-15%)
+            'hl_break_count_required': 2,      # 2 consecutive 5m closes below HL to exit
+            'volume_collapse_ratio': 0.40,     # Volume <40% of rolling avg = collapse
+            'hh_timeout_minutes': 15,          # No HH for 15min → C2 phase
+            'c1_max_drawdown_pct': 35.0,       # C1: allow -35% from local high
+            'c2_max_drawdown_pct': 25.0,       # C2: tighter -25% from local high
+            'disaster_stop_pct': -45.0,        # Absolute floor: -45% ROI (non-negotiable)
+            'max_extension_roi': 300.0,        # Trigger snapback check above +300% ROI
+            'snapback_retrace_pct': 55.0,      # 55% retrace in <10min = force C2
+            'snapback_time_window_min': 10.0,  # Time window for snapback detection
+        }
+        
+        # 🔥 Jan 9, 2026: OLD fixed TP thresholds (now only for MODE A/B tokens)
+        # Expert recommendation: These kill winners like ClaudeChain
+        # For MODE C tokens, we use structural exits instead
         self.autopilot_thresholds = {
-            30: {'action': ExitAction.TP15, 'cumulative': 15},   # 🆕 First profit at +30%
-            50: {'action': ExitAction.TP25, 'cumulative': 40},   # 🆕 More at +50% (would have saved boobs)
-            75: {'action': ExitAction.TP15, 'cumulative': 55},   # Original threshold, now TP15 more
-            120: {'action': ExitAction.TP25, 'cumulative': 80},  # Adjusted cumulative
-            180: {'action': ExitAction.TP35, 'cumulative': 100}, # Full exit at +180%
+            30: {'action': ExitAction.TP15, 'cumulative': 15},   # MODE A/B: First profit at +30%
+            50: {'action': ExitAction.TP25, 'cumulative': 40},   # MODE A/B: More at +50%
+            75: {'action': ExitAction.TP15, 'cumulative': 55},   # MODE A/B: TP3
+            120: {'action': ExitAction.TP25, 'cumulative': 80},  # MODE A/B: TP4
+            180: {'action': ExitAction.TP35, 'cumulative': 100}, # MODE A/B: Full exit at +180%
         }
         
         # 🔥 Jan 9, 2026: Relaxed anticipatory signals at lower ROI ranges
@@ -702,38 +750,27 @@ class LayeredExitSystem:
         drawdown_from_peak = peak_roi - current_roi if peak_roi > current_roi else 0
         
         # =========================================================================
-        # 🔥 MODE_C RUNNER PROTECTION (Jan 10, 2026)
-        # Disable early TP spam for MODE_C tokens - only allow safety TP at +80%
-        # Expert rule: "Runners die from early selling, not late selling"
+        # 🔥 MODE_C STRUCTURAL EXIT SYSTEM (Jan 17, 2026) - Expert-approved
+        # Replace fixed TPs with structure-based exits for runner tokens
+        # Expert rule: "Winners should be exited by weakness, not by percentages"
         # =========================================================================
         is_mode_c_runner = stop_mode == StopMode.MODE_C_TRAILING
         
         if is_mode_c_runner:
-            # MODE_C: Skip all early TPs, only allow safety TP at +80%
-            if current_roi >= 80 and cumulative_tp_pct < 10:
-                # Safety TP triggered at +80%: take 10% to lock in profits
-                layer0 = LayerDecision(
-                    layer=ExitLayer.LAYER0_AUTOPILOT,
-                    action=ExitAction.TP15,  # Safety TP ~10% at +80%
-                    triggered=True,
-                    signals_fired=[f"MODE_C RUNNER: Safety TP at ROI +{current_roi:.0f}%"],
-                    reason=f"MODE_C safety TP: Lock in 10% at +{current_roi:.0f}% ROI",
-                    bypass_hold=True
-                )
-                logger.info(f"   🎯 [{token_name}] MODE_C SAFETY TP: Taking 10% at ROI +{current_roi:.0f}%")
-            else:
-                # Below +80% or already took safety TP: skip all autopilot TPs
-                layer0 = LayerDecision(
-                    layer=ExitLayer.LAYER0_AUTOPILOT,
-                    action=ExitAction.NO_ACTION,
-                    triggered=False,
-                    signals_fired=[f"MODE_C RUNNER: Early TPs skipped at ROI {current_roi:.0f}%"],
-                    reason=f"MODE_C runner protection - early TPs disabled until ROI ≥80%",
-                    bypass_hold=False
-                )
-                logger.info(f"   🚀 [{token_name}] MODE_C RUNNER: Skipping early TPs (ROI {current_roi:.1f}%) - let it run!")
+            # MODE_C: Use new structural exit system instead of fixed percentage TPs
+            # This evaluates: safety skim, HL breaks, volume collapse, drawdown, disaster stop
+            layer0 = self._evaluate_mode_c_structural_exit(
+                token_address, token_name, current_roi, current_price,
+                chart_analysis, technical_context, tracking_state
+            )
+            
+            # Log MODE C phase for telemetry
+            state = self.mode_c_states.get(token_address)
+            if state:
+                phase_str = "C1_EXPANSION" if state.phase == ModeCPhase.C1_EXPANSION else "C2_DISTRIBUTION"
+                logger.info(f"   🚀 [{token_name}] MODE_C {phase_str}: ROI={current_roi:.1f}%, Peak={state.local_high_roi:.1f}%, HL_breaks={state.hl_break_count}")
         else:
-            # Non-MODE_C tokens: standard autopilot TP schedule
+            # Non-MODE_C tokens (MODE_A/MODE_B): standard autopilot TP schedule
             layer0 = self._evaluate_layer0_autopilot(
                 token_name, current_roi, max_roi, cumulative_tp_pct
             )
@@ -854,6 +891,167 @@ class LayeredExitSystem:
             triggered=False,
             signals_fired=[f"ROI {current_roi:.0f}% - all applicable TPs taken (cumulative {cumulative_tp_pct:.0f}%)"],
             reason=f"No autopilot threshold met (ROI: {current_roi:.0f}%, cumulative TP: {cumulative_tp_pct:.0f}%)",
+            bypass_hold=False
+        )
+    
+    def _evaluate_mode_c_structural_exit(
+        self,
+        token_address: str,
+        token_name: str,
+        current_roi: float,
+        current_price: float,
+        chart_analysis: Dict[str, Any],
+        technical_context: Dict[str, Any],
+        tracking_state: Any
+    ) -> LayerDecision:
+        """
+        🔥 MODE C STRUCTURAL EXIT SYSTEM (Jan 17, 2026) - Expert-approved
+        
+        For MODE C (runner) tokens, replaces fixed percentage TPs with structure-based exits.
+        Only exits when market structure breaks, not at arbitrary percentages.
+        
+        Exit Triggers (any ONE triggers exit):
+        1. 2 consecutive 5m closes below previous HL (structure break)
+        2. Volume <40% of rolling 15m avg + price fails to make HH (exhaustion)
+        3. -25% from local high AFTER >200% run (C2 phase only)
+        4. -45% ROI absolute disaster stop (non-negotiable)
+        
+        Safety Skim:
+        - At +40% ROI: Sell 10-15% for risk-off (protection, not profit)
+        - Then let structure dictate ALL remaining exits
+        
+        Phase Transitions:
+        - C1 → C2 when: no HH for 15min, or max extension snapback detected
+        """
+        signals = []
+        
+        state = self.mode_c_states.get(token_address)
+        if not state:
+            state = ModeCState(entered_at=time.time())
+            self.mode_c_states[token_address] = state
+        
+        if current_price > state.local_high_price:
+            state.local_high_price = current_price
+            state.last_hh_timestamp = time.time()
+            state.hl_break_count = 0
+        
+        if current_roi > state.local_high_roi:
+            state.local_high_roi = current_roi
+        
+        config = self.mode_c_config
+        
+        disaster_stop = config.get('disaster_stop_pct', -45.0)
+        if current_roi <= disaster_stop:
+            signals.append(f"DISASTER_STOP: ROI {current_roi:.1f}% <= {disaster_stop}%")
+            logger.warning(f"   🚨 [{token_name}] MODE_C DISASTER STOP: ROI {current_roi:.1f}% hit absolute floor")
+            return LayerDecision(
+                layer=ExitLayer.LAYER0_AUTOPILOT,
+                action=ExitAction.FULL_EXIT,
+                triggered=True,
+                signals_fired=signals,
+                reason=f"MODE_C DISASTER: ROI {current_roi:.1f}% <= {disaster_stop}% → FULL EXIT",
+                bypass_hold=True
+            )
+        
+        if state.local_high_roi >= config.get('max_extension_roi', 300.0):
+            retrace_pct = ((state.local_high_roi - current_roi) / state.local_high_roi) * 100 if state.local_high_roi > 0 else 0
+            time_since_high = (time.time() - state.last_hh_timestamp) / 60
+            
+            if retrace_pct >= config.get('snapback_retrace_pct', 55.0) and time_since_high <= config.get('snapback_time_window_min', 10.0):
+                state.max_extension_snapback = True
+                state.phase = ModeCPhase.C2_DISTRIBUTION_RISK
+                signals.append(f"MAX_EXTENSION_SNAPBACK: {retrace_pct:.0f}% retrace in {time_since_high:.1f}min from {state.local_high_roi:.0f}% peak")
+                logger.warning(f"   ⚠️ [{token_name}] MODE_C MAX EXTENSION SNAPBACK → C2")
+        
+        time_since_hh_min = (time.time() - state.last_hh_timestamp) / 60 if state.last_hh_timestamp > 0 else 0
+        hh_timeout = config.get('hh_timeout_minutes', 15)
+        
+        if state.phase == ModeCPhase.C1_EXPANSION and time_since_hh_min >= hh_timeout:
+            state.phase = ModeCPhase.C2_DISTRIBUTION_RISK
+            signals.append(f"NO_HH_TIMEOUT: No higher high for {time_since_hh_min:.0f}min → C2")
+            logger.info(f"   📊 [{token_name}] MODE_C C1→C2: No HH for {time_since_hh_min:.0f}min")
+        
+        last_hl = chart_analysis.get('last_higher_low', 0) or technical_context.get('support_level', 0)
+        if last_hl > 0:
+            state.last_hl_price = last_hl
+        
+        close_below_hl = False
+        if state.last_hl_price > 0 and current_price < state.last_hl_price * 0.98:
+            close_below_hl = True
+            state.hl_break_count += 1
+        else:
+            state.hl_break_count = 0
+        
+        hl_break_required = config.get('hl_break_count_required', 2)
+        if state.hl_break_count >= hl_break_required:
+            signals.append(f"HL_BREAK: {state.hl_break_count} consecutive closes below HL ({state.last_hl_price:.8f})")
+            logger.warning(f"   🛑 [{token_name}] MODE_C STRUCTURE BREAK: {state.hl_break_count}x closes below HL")
+            return LayerDecision(
+                layer=ExitLayer.LAYER0_AUTOPILOT,
+                action=ExitAction.FULL_EXIT,
+                triggered=True,
+                signals_fired=signals,
+                reason=f"MODE_C STRUCTURE BREAK: {state.hl_break_count} closes below HL → FULL EXIT",
+                bypass_hold=True
+            )
+        
+        volume_ratio = technical_context.get('volume_ratio', 1.0)
+        has_hh = current_price >= state.local_high_price * 0.98
+        volume_collapse_threshold = config.get('volume_collapse_ratio', 0.40)
+        
+        if volume_ratio < volume_collapse_threshold and not has_hh and state.phase == ModeCPhase.C2_DISTRIBUTION_RISK:
+            signals.append(f"VOLUME_COLLAPSE: {volume_ratio*100:.0f}% of avg + no HH in C2")
+            logger.warning(f"   📉 [{token_name}] MODE_C VOLUME COLLAPSE in C2: {volume_ratio*100:.0f}% vol + no HH")
+            return LayerDecision(
+                layer=ExitLayer.LAYER0_AUTOPILOT,
+                action=ExitAction.TP50,
+                triggered=True,
+                signals_fired=signals,
+                reason=f"MODE_C VOLUME COLLAPSE: {volume_ratio*100:.0f}% volume + no HH in C2 → TP50",
+                bypass_hold=True
+            )
+        
+        if state.phase == ModeCPhase.C2_DISTRIBUTION_RISK and state.local_high_roi >= 200:
+            max_drawdown = config.get('c2_max_drawdown_pct', 25.0)
+            drawdown_from_peak = ((state.local_high_roi - current_roi) / state.local_high_roi) * 100 if state.local_high_roi > 0 else 0
+            
+            if drawdown_from_peak >= max_drawdown:
+                signals.append(f"C2_DRAWDOWN: {drawdown_from_peak:.0f}% from peak ({state.local_high_roi:.0f}% → {current_roi:.0f}%)")
+                logger.warning(f"   📉 [{token_name}] MODE_C C2 DRAWDOWN EXIT: -{drawdown_from_peak:.0f}% from peak")
+                return LayerDecision(
+                    layer=ExitLayer.LAYER0_AUTOPILOT,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=signals,
+                    reason=f"MODE_C C2 DRAWDOWN: -{drawdown_from_peak:.0f}% from {state.local_high_roi:.0f}% peak → FULL EXIT",
+                    bypass_hold=True
+                )
+        
+        safety_skim_roi = config.get('safety_skim_roi', 40.0)
+        safety_skim_pct = config.get('safety_skim_pct', 12.0)
+        
+        if current_roi >= safety_skim_roi and not state.safety_skim_taken:
+            state.safety_skim_taken = True
+            signals.append(f"SAFETY_SKIM: ROI {current_roi:.0f}% >= {safety_skim_roi:.0f}% → sell {safety_skim_pct:.0f}% for risk-off")
+            logger.info(f"   💰 [{token_name}] MODE_C SAFETY SKIM: +{current_roi:.0f}% → selling {safety_skim_pct:.0f}% for protection")
+            return LayerDecision(
+                layer=ExitLayer.LAYER0_AUTOPILOT,
+                action=ExitAction.TP15,
+                triggered=True,
+                signals_fired=signals,
+                reason=f"MODE_C SAFETY SKIM: ROI +{current_roi:.0f}% → TP15 for risk-off (structure dictates rest)",
+                bypass_hold=True
+            )
+        
+        phase_str = "C1_EXPANSION" if state.phase == ModeCPhase.C1_EXPANSION else "C2_DISTRIBUTION"
+        signals.append(f"MODE_C {phase_str}: Structure intact, ROI={current_roi:.0f}%, peak={state.local_high_roi:.0f}%")
+        
+        return LayerDecision(
+            layer=ExitLayer.LAYER0_AUTOPILOT,
+            action=ExitAction.NO_ACTION,
+            triggered=False,
+            signals_fired=signals,
+            reason=f"MODE_C {phase_str}: No structural exit signal (ROI: {current_roi:.0f}%, peak: {state.local_high_roi:.0f}%)",
             bypass_hold=False
         )
     
