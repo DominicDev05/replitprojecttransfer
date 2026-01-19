@@ -88,9 +88,12 @@ class ModeCState:
     """
     🔥 MODE C STATE TRACKER (Jan 17, 2026) - Expert-approved system
     Tracks MODE C runner tokens with structural exit logic
+    
+    🔥 Jan 19, 2026: Added expansion_armed_at and fired_milestones
     """
     phase: ModeCPhase = ModeCPhase.C1_EXPANSION
     entered_at: float = 0.0          # Timestamp when MODE C started
+    expansion_armed_at: float = 0.0  # 🔥 Jan 19: Timestamp when expansion was confirmed
     safety_skim_taken: bool = False  # +40% protection TP taken (10-15%)
     local_high_price: float = 0.0    # Highest price since entry (for trailing)
     local_high_roi: float = 0.0      # Highest ROI since entry
@@ -99,6 +102,7 @@ class ModeCState:
     hl_break_count: int = 0          # Count of 5m closes below HL (need 2 for exit)
     max_extension_snapback: bool = False  # True if >300% ROI + 55% retrace in <10min
     exhaustion_exit_taken: bool = False  # True if 50% exhaustion exit was taken
+    fired_milestones: set = field(default_factory=set)  # 🔥 Jan 19: Track fired TPs (one-time only)
 
 
 @dataclass
@@ -208,7 +212,7 @@ class LayeredExitSystem:
             'volume_collapse_ratio': 0.40,     # Volume <40% of rolling avg = collapse
             'hh_timeout_minutes': 15,          # No HH for 15min → C2 phase
             'c1_max_drawdown_pct': 35.0,       # C1: allow -35% from local high
-            'c2_max_drawdown_pct': 25.0,       # C2: tighter -25% from local high
+            'c2_max_drawdown_pct': 28.0,       # 🔥 Jan 19: Changed from 25% to 28%
             'disaster_stop_pct': -45.0,        # Absolute floor: -45% ROI (non-negotiable)
             'max_extension_roi': 300.0,        # Trigger snapback check above +300% ROI
             'snapback_retrace_pct': 55.0,      # 55% retrace in <10min = force C2
@@ -219,6 +223,20 @@ class LayeredExitSystem:
             'exhaustion_no_hh_minutes': 45.0,   # No HH for 45-60min = exhaustion
             'exhaustion_volume_decline': 0.60,  # Volume trend <60% of avg = declining
             'exhaustion_staged_exit_pct': 50.0, # Sell 50% on exhaustion, trail rest
+            # 🔥 Jan 19, 2026: EXPANSION BREATHING ROOM (Expert recommendation)
+            # Let expansion breathe before any exits
+            'expansion_min_duration_min': 10.0,  # Disable exits for first 10 min after expansion trigger
+            # 🔥 Jan 19, 2026: RUNNER DYNAMIC DRAWDOWN (Expert recommendation)
+            # Big runners (peak ≥150%) get more room to breathe
+            'runner_threshold_roi': 150.0,     # ROI threshold to qualify as runner
+            'c2_runner_max_drawdown_pct': 45.0,  # Big runners: -45% from peak (not -28%)
+            # 🔥 Jan 19, 2026: EXPANSION MILESTONES (Expert recommendation)
+            # One-time profit taking at key levels
+            'expansion_milestones': [
+                (60, 10),   # +60% ROI → skim 10%
+                (120, 15),  # +120% ROI → skim 15%
+                (250, 25),  # +250% ROI → skim 25%
+            ],
         }
         
         # 🔥 Jan 9, 2026: OLD fixed TP thresholds (now only for MODE A/B tokens)
@@ -1247,10 +1265,11 @@ class LayeredExitSystem:
         - C1 → C2 when: no HH for 15min, or max extension snapback detected
         """
         signals = []
+        config = self.mode_c_config
         
         state = self.mode_c_states.get(token_address)
         if not state:
-            state = ModeCState(entered_at=time.time())
+            state = ModeCState(entered_at=time.time(), expansion_armed_at=time.time())
             self.mode_c_states[token_address] = state
         
         if current_price > state.local_high_price:
@@ -1261,7 +1280,27 @@ class LayeredExitSystem:
         if current_roi > state.local_high_roi:
             state.local_high_roi = current_roi
         
-        config = self.mode_c_config
+        # 🔥 Jan 19, 2026: EXPANSION BREATHING ROOM (Expert recommendation)
+        # Don't exit for first 10 min after expansion trigger - let it breathe
+        expansion_min_duration = config.get('expansion_min_duration_min', 10.0)
+        expansion_age_min = (time.time() - state.expansion_armed_at) / 60 if state.expansion_armed_at > 0 else 0
+        
+        if expansion_age_min < expansion_min_duration and current_roi >= 0:
+            # Still in expansion breathing room - only allow disaster stop
+            disaster_stop = config.get('disaster_stop_pct', -45.0)
+            if current_roi <= disaster_stop:
+                # Allow disaster stop even during breathing
+                pass
+            else:
+                logger.debug(f"   ⏳ [{token_name}] MODE_C expansion breathing: {expansion_age_min:.1f}min < {expansion_min_duration}min - exits disabled")
+                return LayerDecision(
+                    layer=ExitLayer.HOLD_AUTHORITY,
+                    action=ExitAction.HOLD,
+                    triggered=False,
+                    signals_fired=[f"Expansion breathing: {expansion_age_min:.1f}min < {expansion_min_duration}min required"],
+                    reason=f"MODE_C expansion phase ({expansion_age_min:.1f}min) - exits disabled until {expansion_min_duration}min",
+                    bypass_hold=False
+                )
         
         disaster_stop = config.get('disaster_stop_pct', -45.0)
         if current_roi <= disaster_stop:
@@ -1362,11 +1401,18 @@ class LayeredExitSystem:
                 )
         
         if state.phase == ModeCPhase.C2_DISTRIBUTION_RISK and state.local_high_roi >= 100:
-            max_drawdown = config.get('c2_max_drawdown_pct', 25.0)
+            # 🔥 Jan 19, 2026: RUNNER DYNAMIC DRAWDOWN (Expert recommendation)
+            # Big runners (peak ≥150%) get more room to breathe
+            runner_threshold = config.get('runner_threshold_roi', 150.0)
+            if state.local_high_roi >= runner_threshold:
+                max_drawdown = config.get('c2_runner_max_drawdown_pct', 45.0)
+                logger.debug(f"   🚀 [{token_name}] MODE_C RUNNER MODE: Peak {state.local_high_roi:.0f}% - using {max_drawdown}% drawdown limit")
+            else:
+                max_drawdown = config.get('c2_max_drawdown_pct', 28.0)
             
             if drawdown_from_peak >= max_drawdown:
                 signals.append(f"C2_DRAWDOWN: {drawdown_from_peak:.0f}% from peak ({state.local_high_roi:.0f}% → {current_roi:.0f}%)")
-                logger.warning(f"   📉 [{token_name}] MODE_C C2 DRAWDOWN EXIT: -{drawdown_from_peak:.0f}% from peak")
+                logger.warning(f"   📉 [{token_name}] MODE_C C2 DRAWDOWN EXIT: -{drawdown_from_peak:.0f}% from peak (threshold {max_drawdown}%)")
                 self._log_mode_c_telemetry(token_name, token_address, state, current_roi, current_price, volume_ratio, close_below_hl, time_since_hh_min, "C2_DRAWDOWN_EXIT")
                 return LayerDecision(
                     layer=ExitLayer.LAYER0_AUTOPILOT,
@@ -1422,6 +1468,35 @@ class LayeredExitSystem:
                 bypass_hold=True
             )
         
+        # =========================================================================
+        # 🔥 Jan 19, 2026: EXPANSION MILESTONES (Expert recommendation)
+        # One-time profit taking at key expansion levels - fired_milestones tracks fired
+        # =========================================================================
+        expansion_milestones = config.get('expansion_milestones', [(60, 10), (120, 15), (250, 25)])
+        for roi_threshold, skim_pct in expansion_milestones:
+            milestone_key = f"milestone_{roi_threshold}"
+            if current_roi >= roi_threshold and milestone_key not in state.fired_milestones:
+                state.fired_milestones.add(milestone_key)
+                # Determine exit action based on skim percentage
+                if skim_pct <= 10:
+                    exit_action = ExitAction.TP10
+                elif skim_pct <= 15:
+                    exit_action = ExitAction.TP15
+                else:
+                    exit_action = ExitAction.TP25
+                
+                signals.append(f"EXPANSION_MILESTONE: ROI {current_roi:.0f}% >= {roi_threshold}% → skim {skim_pct}%")
+                logger.info(f"   🎯 [{token_name}] MODE_C MILESTONE: +{current_roi:.0f}% hit +{roi_threshold}% → skimming {skim_pct}%")
+                self._log_mode_c_telemetry(token_name, token_address, state, current_roi, current_price, volume_ratio, close_below_hl, time_since_hh_min, f"MILESTONE_{roi_threshold}")
+                return LayerDecision(
+                    layer=ExitLayer.LAYER0_AUTOPILOT,
+                    action=exit_action,
+                    triggered=True,
+                    signals_fired=signals,
+                    reason=f"MODE_C MILESTONE: +{current_roi:.0f}% >= +{roi_threshold}% → TP{skim_pct} (one-time)",
+                    bypass_hold=True
+                )
+        
         phase_str = "C1_EXPANSION" if state.phase == ModeCPhase.C1_EXPANSION else "C2_DISTRIBUTION"
         signals.append(f"MODE_C {phase_str}: Structure intact, ROI={current_roi:.0f}%, peak={state.local_high_roi:.0f}%")
         
@@ -1461,6 +1536,7 @@ class LayeredExitSystem:
     ):
         """
         🔥 Jan 17, 2026: MODE C Telemetry Logging
+        🔥 Jan 19, 2026: Added expansion_armed_at, fired_milestones, expansion_age
         
         Logs all MODE C state for debugging and observability.
         For HOLD decisions: logs every 5 cycles to avoid spam.
@@ -1472,6 +1548,7 @@ class LayeredExitSystem:
         - Volume ratio
         - HL break count + last_hl price
         - Time since HH + last_hh_timestamp
+        - expansion_armed_at, expansion_age, fired_milestones
         - Decision + reason
         """
         try:
@@ -1494,6 +1571,11 @@ class LayeredExitSystem:
             # Format timestamps for logging
             last_hh_ts = "never" if state.last_hh_timestamp == 0 else f"{state.last_hh_timestamp:.0f}"
             
+            # 🔥 Jan 19, 2026: Calculate expansion age and format armed_at timestamp
+            expansion_age_min = (time.time() - state.expansion_armed_at) / 60 if state.expansion_armed_at > 0 else 0
+            expansion_armed_ts = f"{state.expansion_armed_at:.0f}" if state.expansion_armed_at > 0 else "never"
+            fired_milestones_str = ','.join(sorted(state.fired_milestones)) if state.fired_milestones else 'none'
+            
             telemetry_msg = (
                 f"📊 MODE_C [{token_name}] "
                 f"| Phase: {phase_str} "
@@ -1502,6 +1584,8 @@ class LayeredExitSystem:
                 f"| HL: cnt={state.hl_break_count} last={state.last_hl_price:.8f} "
                 f"| HH: ago={time_since_hh_min:.0f}min ts={last_hh_ts} "
                 f"| Skim: {'✓' if state.safety_skim_taken else '✗'} "
+                f"| ExpArmed: ts={expansion_armed_ts} age={expansion_age_min:.0f}min "
+                f"| Milestones: {fired_milestones_str} "
                 f"| Decision: {decision}"
             )
             

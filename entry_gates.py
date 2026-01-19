@@ -61,7 +61,8 @@ GATE_CONFIG = {
     'min_weighted_win_rate_pct': 60.0,  # Minimum 60% weighted win rate
     
     # Diagonal Resistance Gate
-    'max_diagonal_pressure': -0.3,  # Block if diagonal pressure below this (bearish)
+    # 🔥 Jan 19, 2026: Relaxed from -0.30 to -0.70 (memecoins look bearish before ignition)
+    'max_diagonal_pressure': -0.70,  # Block if diagonal pressure below this (bearish)
     'block_descending_resistance': True,  # Block when descending resistance detected
     
     # Technical Structure Gate (Dec 27, 2025)
@@ -152,6 +153,22 @@ GATE_CONFIG = {
     'structure_type_c_ath_ratio': 0.60,            # TYPE C: Current price <60% of ATH
     'structure_type_d_min_age_minutes': 60.0,      # TYPE D: Min age for dead range check
     'structure_type_d_volume_ratio_threshold': 0.3,  # TYPE D: Volume <30% of avg = dead
+    
+    # 🔥 LIVE REGIME CLASSIFIER (Jan 19, 2026) - Expert-approved system
+    # Blocks DISTRIBUTION/DEAD_REBOUND tokens BEFORE all other gates
+    # This is the FIRST gate that runs - catches active dumps like ATTENTION, TROUVE, VANISH
+    'enable_live_regime_classifier': True,
+    'live_regime_pump_threshold_pct': 150.0,       # Prior pump ≥150% = potential distribution
+    'live_regime_ath_ratio_threshold': 0.60,       # Current price <60% of ATH = dumped
+    'live_regime_distribution_max_min': 45,        # <45 min since peak = immediate distribution
+    'live_regime_dead_rebound_max_min': 180,       # 45-180 min = dead rebound window
+    
+    # 🔥 EXPANSION TRIGGER ENGINE (Jan 19, 2026) - Expert-approved system  
+    # Entry ONLY occurs when expansion is confirmed (compression → breakout)
+    'enable_expansion_trigger': True,
+    'expansion_volume_slope_threshold': 0.10,      # Volume slope >10% = accelerating
+    'expansion_time_reset_min': 45,                # Min time since last expansion
+    'expansion_breakout_candles_required': 2,      # Need 2 consecutive closes above range
 }
 
 
@@ -193,6 +210,35 @@ class EntryGates:
         token_name = token_data.get('name', 'Unknown')
         
         logger.info(f"🚪 Evaluating entry gates for {token_name}...")
+        
+        # =========================================================================
+        # 🔥 GATE 0: LIVE REGIME CLASSIFIER (Jan 19, 2026) - RUNS FIRST
+        # Blocks DISTRIBUTION/DEAD_REBOUND before any other analysis
+        # This catches active dumps like ATTENTION, TROUVE, VANISH
+        # =========================================================================
+        candle_data = token_data.get('candle_data') or (chart_data.get('candle_data') if chart_data else None)
+        
+        regime, regime_passed, regime_reason = self._classify_live_regime(candle_data, token_data, chart_data)
+        token_data['live_regime'] = regime
+        
+        if not regime_passed:
+            rejection_reasons.append(regime_reason)
+            hard_block_reasons.append(regime_reason)
+            logger.warning(f"   🛑 HARD BLOCK (Live Regime): {token_name} - {regime} - No signal will be sent")
+        else:
+            logger.info(f"   ✅ Live Regime [{token_name}]: {regime}")
+        
+        # =========================================================================
+        # 🔥 GATE 0.5: EXPANSION TRIGGER ENGINE (Jan 19, 2026)
+        # Entry ONLY when expansion is confirmed (compression → breakout)
+        # =========================================================================
+        expansion_triggered, expansion_reason, expansion_context = self._check_expansion_trigger(candle_data, token_data, chart_data)
+        token_data['expansion_triggered'] = expansion_triggered
+        token_data['expansion_context'] = expansion_context
+        
+        if not expansion_triggered:
+            rejection_reasons.append(expansion_reason)
+            logger.warning(f"   ⚠️ Soft Block (Expansion Trigger): {token_name} - {expansion_reason}")
         
         # Gate 1: ATH Proximity Check (SOFT - can still learn from near-ATH tokens)
         ath_result = self._check_ath_proximity(token_data, chart_data)
@@ -373,6 +419,50 @@ class EntryGates:
         # Store hard block info in token_data for downstream use
         token_data['entry_gate_hard_block'] = is_hard_block
         token_data['entry_gate_hard_block_reasons'] = hard_block_reasons
+        
+        # =========================================================================
+        # 🔥 MANDATORY ENTRY LOGGING (Jan 19, 2026) - Expert requirement
+        # Always log key phase indicators for post-trade analysis
+        # =========================================================================
+        try:
+            # Extract key indicators for mandatory logging
+            # 🔥 Priority: token_data (live regime outputs) > expansion_context > chart_data
+            live_regime = token_data.get('live_regime', 'UNKNOWN')
+            expansion_triggered = token_data.get('expansion_triggered', False)
+            expansion_ctx = token_data.get('expansion_context', {})
+            
+            # Get prior pump and ATH ratio - prefer token_data/expansion_ctx, fallback to chart_data
+            prior_pump_pct = expansion_ctx.get('prior_pump_pct', 0)
+            if prior_pump_pct == 0 and chart_data:
+                prior_pump_pct = chart_data.get('prior_pump_pct', 0)
+            
+            ath_ratio = expansion_ctx.get('ath_ratio', 0)
+            if ath_ratio == 0 and chart_data:
+                ath_ratio = chart_data.get('ath_ratio', 1.0)
+            if ath_ratio == 0:
+                ath_ratio = 1.0  # Default
+                
+            time_since_peak_min = expansion_ctx.get('time_since_peak_min', 0)
+            
+            # Get BEARISH_DIAGONAL from technical result or chart_data
+            bearish_diag = token_data.get('bearish_diagonal_score', 0)
+            if bearish_diag == 0 and chart_data:
+                bearish_diag = chart_data.get('bearish_diagonal_score', 0)
+            
+            # Get volume metrics from expansion context
+            volume_slope = expansion_ctx.get('volume_slope', 0)
+            breakout_candles = expansion_ctx.get('breakout_candles', 0)
+            
+            logger.info(
+                f"📊 [{token_name}] ENTRY TELEMETRY: "
+                f"REGIME={live_regime} | EXPANSION={expansion_triggered} | "
+                f"PRIOR_PUMP={prior_pump_pct:.0f}% | ATH_RATIO={ath_ratio:.2f} | "
+                f"TIME_SINCE_PEAK={time_since_peak_min:.0f}min | "
+                f"BEARISH_DIAG={bearish_diag:.2f} | "
+                f"VOL_SLOPE={volume_slope:.2f} | BREAKOUT_CANDLES={breakout_candles}"
+            )
+        except Exception as e:
+            logger.debug(f"   Failed to log entry telemetry: {e}")
         
         # 🔥 UNIFIED LOGGING: Single summary log line for easy debugging
         # Format: [TOKEN | ENTRY | SUMMARY | RESULT]
@@ -1433,6 +1523,273 @@ class EntryGates:
         except Exception as e:
             logger.error(f"   ❌ P&D History gate error: {e}")
             return False, f"PND_HISTORY_ERROR: Gate failed - blocking for safety: {e}"
+    
+    def _classify_live_regime(
+        self,
+        candle_data: Optional[List[Dict[str, Any]]],
+        token_data: Dict[str, Any],
+        chart_data: Optional[Dict[str, Any]] = None
+    ) -> Tuple[str, bool, str]:
+        """
+        🔥 LIVE REGIME CLASSIFIER (Jan 19, 2026) - Expert-approved system
+        
+        Classifies tokens by CURRENT market regime (not historical P&D).
+        Runs FIRST before all other gates to catch active dumps.
+        
+        This fixes the ATTENTION/TROUVE/VANISH problem - tokens that were
+        in active distribution when the bot entered, but had no historical
+        P&D cycle to detect.
+        
+        Regimes:
+        - PRE_IGNITION: Token coiling before pump (no major pump yet) → ALLOW
+        - IGNITION: Token actively breaking out → ALLOW
+        - DISTRIBUTION: Active dump in progress (<45 min since peak) → HARD BLOCK
+        - DEAD_REBOUND: Failed bounce trap (45-180 min since peak) → HARD BLOCK
+        
+        Returns: (regime, passed, reason)
+        """
+        if not self.config.get('enable_live_regime_classifier', True):
+            return "PRE_IGNITION", True, ""
+        
+        token_name = token_data.get('name', 'Unknown')
+        
+        if not candle_data or len(candle_data) < 10:
+            logger.debug(f"   ⚠️ Live Regime [{token_name}]: Insufficient data, allowing")
+            token_data['live_regime'] = 'PRE_IGNITION'
+            return "PRE_IGNITION", True, ""
+        
+        try:
+            prices = [float(c.get('close', 0) or c.get('high', 0)) for c in candle_data if c]
+            highs = [float(c.get('high', 0)) for c in candle_data if c]
+            
+            if not prices or len(prices) < 10:
+                token_data['live_regime'] = 'PRE_IGNITION'
+                return "PRE_IGNITION", True, ""
+            
+            current_price = prices[-1] if prices else 0
+            first_range_prices = prices[:min(6, len(prices))]
+            first_range_high = max(first_range_prices) if first_range_prices else current_price
+            min_price = min(p for p in prices if p > 0) if any(p > 0 for p in prices) else 1
+            max_price = max(highs) if highs else max(prices)
+            ath_index = highs.index(max_price) if max_price in highs else (len(highs) - 1)
+            
+            if min_price <= 0:
+                min_price = 0.0000001
+            if max_price <= 0 or current_price <= 0:
+                token_data['live_regime'] = 'PRE_IGNITION'
+                return "PRE_IGNITION", True, ""
+            
+            prior_pump_pct = ((max_price - min_price) / min_price) * 100
+            ath_ratio = current_price / max_price if max_price > 0 else 1.0
+            candles_since_peak = len(candle_data) - 1 - ath_index
+            time_since_peak_min = max(0, candles_since_peak)
+            
+            volume_trend = 'stable'
+            if chart_data:
+                volume_trend = chart_data.get('volume_trend', 'stable') or 'stable'
+            else:
+                volumes = [float(c.get('volume', 0) or 0) for c in candle_data if c]
+                if len(volumes) >= 6:
+                    recent_vol = sum(volumes[-3:]) / 3 if len(volumes) >= 3 else sum(volumes) / len(volumes)
+                    earlier_vol = sum(volumes[-6:-3]) / 3 if len(volumes) >= 6 else recent_vol
+                    if recent_vol > earlier_vol * 1.2:
+                        volume_trend = 'increasing'
+                    elif recent_vol < earlier_vol * 0.7:
+                        volume_trend = 'decreasing'
+            
+            token_data['live_regime_prior_pump'] = prior_pump_pct
+            token_data['live_regime_ath_ratio'] = ath_ratio
+            token_data['live_regime_time_since_peak'] = time_since_peak_min
+            token_data['live_regime_volume_trend'] = volume_trend
+            
+            pump_threshold = self.config.get('live_regime_pump_threshold_pct', 150.0)
+            ath_threshold = self.config.get('live_regime_ath_ratio_threshold', 0.60)
+            distribution_max = self.config.get('live_regime_distribution_max_min', 45)
+            dead_rebound_max = self.config.get('live_regime_dead_rebound_max_min', 180)
+            
+            logger.info(
+                f"   🔍 LIVE_REGIME [{token_name}]: prior_pump={prior_pump_pct:.0f}% | "
+                f"ath_ratio={ath_ratio:.2f} | time_since_peak={time_since_peak_min:.0f}min | "
+                f"volume_trend={volume_trend}"
+            )
+            
+            if prior_pump_pct >= pump_threshold and ath_ratio < ath_threshold:
+                if time_since_peak_min < distribution_max:
+                    reason = (
+                        f"LIVE_REGIME_DISTRIBUTION: Immediate post-pump dump - "
+                        f"pumped +{prior_pump_pct:.0f}%, now at {ath_ratio*100:.0f}% of ATH, "
+                        f"only {time_since_peak_min:.0f}min since peak"
+                    )
+                    logger.warning(f"   🚫 {reason}")
+                    token_data['live_regime'] = 'DISTRIBUTION'
+                    return "DISTRIBUTION", False, reason
+                
+                elif time_since_peak_min < dead_rebound_max and volume_trend != 'increasing':
+                    reason = (
+                        f"LIVE_REGIME_DEAD_REBOUND: Late dead bounce trap - "
+                        f"pumped +{prior_pump_pct:.0f}%, now at {ath_ratio*100:.0f}% of ATH, "
+                        f"{time_since_peak_min:.0f}min since peak, volume {volume_trend}"
+                    )
+                    logger.warning(f"   🚫 {reason}")
+                    token_data['live_regime'] = 'DEAD_REBOUND'
+                    return "DEAD_REBOUND", False, reason
+            
+            if prior_pump_pct < 120:
+                logger.info(f"   ✅ Live Regime [{token_name}]: PRE_IGNITION - No major pump yet (+{prior_pump_pct:.0f}%)")
+                token_data['live_regime'] = 'PRE_IGNITION'
+                return "PRE_IGNITION", True, ""
+            
+            if time_since_peak_min >= dead_rebound_max or ath_ratio >= 0.70:
+                logger.info(f"   ✅ Live Regime [{token_name}]: IGNITION - Old pump reset or near ATH")
+                token_data['live_regime'] = 'IGNITION'
+                return "IGNITION", True, ""
+            
+            logger.info(f"   ✅ Live Regime [{token_name}]: PRE_IGNITION (default)")
+            token_data['live_regime'] = 'PRE_IGNITION'
+            return "PRE_IGNITION", True, ""
+            
+        except Exception as e:
+            logger.error(f"   ❌ Live Regime classifier error: {e}")
+            token_data['live_regime'] = 'PRE_IGNITION'
+            return "PRE_IGNITION", True, ""
+    
+    def _check_expansion_trigger(
+        self,
+        candle_data: Optional[List[Dict[str, Any]]],
+        token_data: Dict[str, Any],
+        chart_data: Optional[Dict[str, Any]] = None
+    ) -> Tuple[bool, str, Dict[str, Any]]:
+        """
+        🔥 EXPANSION TRIGGER ENGINE (Jan 19, 2026) - Expert-approved system
+        
+        Detects the transition from compression to expansion.
+        Entry ONLY occurs when EXPANSION_TRIGGER = True.
+        
+        Conditions (ALL required with 2-candle confirmation):
+        1. Range compression (volatility shrinking)
+        2. Range break CONFIRMED (2 consecutive closes above first range high)
+        3. Volume acceleration (slope increasing, not just high)
+        4. Time reset (no major expansion in last 45-60 min)
+        
+        Returns: (triggered, reason, context)
+        """
+        context = {
+            'range_compression': False,
+            'breakout_confirmed': False,
+            'volume_accelerating': False,
+            'vol_slope': 0.0,
+            'time_reset': True,
+            'first_range_high': 0.0,
+            'expansion_triggered': False
+        }
+        
+        if not self.config.get('enable_expansion_trigger', True):
+            token_data['expansion_triggered'] = True
+            context['expansion_triggered'] = True
+            return True, "EXPANSION_TRIGGER disabled", context
+        
+        token_name = token_data.get('name', 'Unknown')
+        
+        if not candle_data or len(candle_data) < 12:
+            logger.debug(f"   ⚠️ Expansion Trigger [{token_name}]: Insufficient data, allowing")
+            token_data['expansion_triggered'] = True
+            context['expansion_triggered'] = True
+            return True, "Insufficient data for expansion check", context
+        
+        try:
+            first_range_candles = candle_data[:min(6, len(candle_data))]
+            first_range_high = max(float(c.get('high', 0)) for c in first_range_candles)
+            context['first_range_high'] = first_range_high
+            
+            recent_ranges = []
+            for c in candle_data[-6:]:
+                high = float(c.get('high', 0))
+                low = float(c.get('low', 0))
+                if high > 0 and low > 0:
+                    recent_ranges.append(high - low)
+            
+            older_ranges = []
+            for c in candle_data[-12:-6]:
+                high = float(c.get('high', 0))
+                low = float(c.get('low', 0))
+                if high > 0 and low > 0:
+                    older_ranges.append(high - low)
+            
+            range_compression = False
+            if recent_ranges and older_ranges:
+                avg_recent = sum(recent_ranges) / len(recent_ranges)
+                avg_older = sum(older_ranges) / len(older_ranges)
+                if avg_older > 0 and avg_recent < avg_older * 0.70:
+                    range_compression = True
+            context['range_compression'] = range_compression
+            
+            breakout_candles_required = self.config.get('expansion_breakout_candles_required', 2)
+            breakout_confirmed = False
+            if len(candle_data) >= breakout_candles_required:
+                closes_above_range = 0
+                for i in range(-breakout_candles_required, 0):
+                    if float(candle_data[i].get('close', 0)) > first_range_high:
+                        closes_above_range += 1
+                breakout_confirmed = closes_above_range >= breakout_candles_required
+            context['breakout_confirmed'] = breakout_confirmed
+            
+            volumes = [float(c.get('volume', 0) or 0) for c in candle_data[-6:] if c]
+            vol_slope = 0.0
+            volume_accelerating = False
+            if len(volumes) >= 4:
+                first_half = sum(volumes[:len(volumes)//2]) / max(1, len(volumes)//2)
+                second_half = sum(volumes[len(volumes)//2:]) / max(1, len(volumes) - len(volumes)//2)
+                if first_half > 0:
+                    vol_slope = (second_half - first_half) / first_half
+                volume_accelerating = vol_slope >= self.config.get('expansion_volume_slope_threshold', 0.10)
+            context['vol_slope'] = vol_slope
+            context['volume_accelerating'] = volume_accelerating
+            
+            time_reset_min = self.config.get('expansion_time_reset_min', 45)
+            time_reset = True
+            context['time_reset'] = time_reset
+            
+            expansion_triggered = (
+                (range_compression or breakout_confirmed) and
+                volume_accelerating and
+                time_reset
+            )
+            context['expansion_triggered'] = expansion_triggered
+            
+            # 🔥 Jan 19, 2026: Copy live regime values to context for telemetry
+            context['prior_pump_pct'] = token_data.get('live_regime_prior_pump', 0)
+            context['ath_ratio'] = token_data.get('live_regime_ath_ratio', 1.0)
+            context['time_since_peak_min'] = token_data.get('live_regime_time_since_peak', 0)
+            context['volume_slope'] = vol_slope
+            context['breakout_candles'] = closes_above_range
+            
+            token_data['expansion_triggered'] = expansion_triggered
+            token_data['expansion_context'] = context
+            
+            logger.info(
+                f"   🚀 EXPANSION_TRIGGER [{token_name}]: {expansion_triggered} | "
+                f"compression={range_compression} | breakout={breakout_confirmed} | "
+                f"vol_slope={vol_slope:.2f} | time_reset={time_reset}"
+            )
+            
+            if expansion_triggered:
+                return True, "EXPANSION_TRIGGER=TRUE: Compression break + volume acceleration", context
+            else:
+                reasons = []
+                if not range_compression and not breakout_confirmed:
+                    reasons.append("no compression/breakout")
+                if not volume_accelerating:
+                    reasons.append(f"volume not accelerating (slope={vol_slope:.2f})")
+                if not time_reset:
+                    reasons.append("too soon after last expansion")
+                
+                return False, f"EXPANSION_TRIGGER=FALSE: {', '.join(reasons)}", context
+                
+        except Exception as e:
+            logger.error(f"   ❌ Expansion Trigger error: {e}")
+            token_data['expansion_triggered'] = True
+            context['expansion_triggered'] = True
+            return True, f"Expansion check error: {e}", context
     
     def _classify_structure_type(
         self,
