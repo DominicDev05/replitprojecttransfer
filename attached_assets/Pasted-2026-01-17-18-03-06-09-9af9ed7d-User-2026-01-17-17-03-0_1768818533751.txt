@@ -1,0 +1,56 @@
+2026-01-17 18:03:06.09
+9af9ed7d
+User
+2026-01-17 17:03:06,091 - layered_exit_system - INFO - Signals: MODE_C C1_EXPANSION: Structure intact, ROI=-6%, peak=0%
+2026-01-17 18:05:55.72
+9af9ed7d
+User
+2026-01-17 17:05:55,725 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C1_EXPANSION: ROI=-0.7%, Peak=0.0%, HL_breaks=0
+2026-01-17 18:05:55.72
+9af9ed7d
+User
+2026-01-17 17:05:55,725 - layered_exit_system - INFO - Signals: MODE_C C1_EXPANSION: Structure intact, ROI=-1%, peak=0%
+2026-01-17 18:07:05.81
+9af9ed7d
+User
+2026-01-17 17:07:05,818 - layered_exit_system - INFO - Signals: MODE_C C1_EXPANSION: Structure intact, ROI=4%, peak=4%
+2026-01-17 18:07:05.81
+9af9ed7d
+User
+2026-01-17 17:07:05,818 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C1_EXPANSION: ROI=4.4%, Peak=4.4%, HL_breaks=0
+2026-01-17 18:14:51.53
+9af9ed7d
+User
+2026-01-17 17:14:51,539 - layered_exit_system - INFO - Signals: MODE_C C1_EXPANSION: Structure intact, ROI=-1%, peak=5%
+2026-01-18 00:17:07.37
+9af9ed7d
+User
+2026-01-17 23:17:07,376 - layered_exit_system - INFO - 🚀 [Attention Markets] MODE_C C1_EXPANSION: ROI=5.7%, Peak=7.6%, HL_breaks=0
+2026-01-18 00:28:17.28
+9af9ed7d
+User
+2026-01-17 23:28:17,287 - layered_exit_system - INFO - Signals: MODE_C C1_EXPANSION: Structure intact, ROI=3%, peak=8%
+2026-01-18 03:40:51.25
+9af9ed7d
+User
+2026-01-18 02:40:51,249 - layered_exit_system - INFO - Signals: MODE_C C1_EXPANSION: Structure intact, ROI=2%, peak=2%
+2026-01-18 03:42:40.73
+9af9ed7d
+User
+2026-01-18 02:42:40,730 - layered_exit_system - INFO - 🚀 [Swimming Cocaine Shrimp] MODE_C C1_EXPANSION: ROI=-5.3%, Peak=2.0%, HL_breaks=0
+2026-01-18 03:42:40.73
+9af9ed7d
+User
+2026-01-18 02:42:40,730 - layered_exit_system - INFO - Signals: MODE_C C1_EXPANSION: Structure intact, ROI=-5%, peak=2%
+2026-01-18 23:52:26.71
+9af9ed7d
+User
+2026-01-18 22:52:26,710 - layered_exit_system - INFO - 🚀 [TROUVE] MODE_C C1_EXPANSION: ROI=-11.2%, Peak=0.0%, HL_breaks=0
+2026-01-19 04:49:55.37
+9af9ed7d
+User
+2026-01-19 03:49:55,371 - layered_exit_system - INFO - Signals: MODE_C C1_EXPANSION: Structure intact, ROI=-7%, peak=0%
+2026-01-19 04:49:55.37
+9af9ed7d
+User
+2026-01-19 03:49:55,371 - layered_exit_system - INFO - 🚀 [Alien Invasion] MODE_C C1_EXPANSION: ROI=-7.4%, Peak=0.0%, HL_breaks=0

@@ -1,0 +1,245 @@
+This is **very strong**. Overall verdict first, then precise adjustments.
+
+---
+
+## ✅ VERDICT
+
+**I approve this plan.**
+It fixes the *correct layer*, in the *correct order*, with *minimal new complexity*.
+
+If implemented exactly like this, you should see:
+
+* Signals return (but not spam)
+* Bad “dead rebound” entries disappear
+* Runners finally **run**
+* Logs that actually explain behavior
+
+**Rating:** **9.5 / 10**
+
+That said, there are **4 critical adjustments** I strongly recommend before the architect builds. These are not rewrites — they are **precision tweaks** to avoid new failure modes.
+
+---
+
+# 🔧 REQUIRED ADJUSTMENTS (IMPORTANT)
+
+## 🔴 Adjustment 1 — Live Regime: Time Logic Is Slightly Backwards
+
+### Issue
+
+This condition:
+
+```python
+time_since_peak_min < 120
+```
+
+is too permissive and may still allow **late dead rebounds** that happen *after* the pump but *before* your 2h cutoff.
+
+### Fix (much safer)
+
+Split logic by **recency vs decay**:
+
+```python
+if prior_pump_pct >= 150 and current_price < ath * 0.60:
+    if time_since_peak_min < 45:
+        return ('DISTRIBUTION', 'Immediate post-pump distribution')
+    elif time_since_peak_min < 180 and volume_trend != 'increasing':
+        return ('DEAD_REBOUND', 'Late dead rebound')
+```
+
+### Why
+
+* <45 min → still dumping
+* 45–180 min → classic dead bounce trap
+* > 180 min → only allow if compression + expansion reset exists (handled later)
+
+This **directly fixes ATTENTION / TROUVE / VANISH**.
+
+---
+
+## 🔴 Adjustment 2 — Expansion Trigger: Require a CLOSE, Not Just Condition OR
+
+Right now:
+
+```python
+range_compression or range_break
+```
+
+This is **too loose** and will fire early.
+
+### Fix (critical)
+
+Make this **two-stage logic**:
+
+```python
+structure_ready = range_compression
+breakout_confirmed = (
+    current_close > first_range_high and
+    previous_close > first_range_high
+)
+```
+
+Then:
+
+```python
+expansion_triggered = all([
+    structure_ready,
+    breakout_confirmed,
+    volume_accelerating,
+    time_reset
+])
+```
+
+### Why
+
+You want:
+
+* compression → **then**
+* confirmed break → **then**
+* volume → **then**
+* entry
+
+This prevents **fake micro-pops**.
+
+---
+
+## 🔴 Adjustment 3 — MODE C: Add an “Expansion Armed” Flag
+
+Right now MODE C checks:
+
+```python
+if not tracking_state.expansion_triggered:
+    return None
+```
+
+This is good, but incomplete.
+
+### Add:
+
+```python
+state.expansion_armed_at = timestamp
+```
+
+And require **minimum expansion duration** before exits:
+
+```python
+if now - state.expansion_armed_at < 10 minutes:
+    return None
+```
+
+### Why
+
+This prevents:
+
+* early C2 transitions
+* premature skims
+* PIGEONS-type early exits
+
+You *must* give expansion time to breathe.
+
+---
+
+## 🔴 Adjustment 4 — Expansion Milestones: Make Them One-Time Only
+
+Right now milestones could theoretically re-fire.
+
+### Fix
+
+Store fired milestones:
+
+```python
+state.fired_milestones = set()
+```
+
+Then:
+
+```python
+if roi >= level and level not in state.fired_milestones:
+    fire_tp()
+    state.fired_milestones.add(level)
+```
+
+### Why
+
+Prevents:
+
+* duplicate TP spam
+* inconsistent exits
+* accounting confusion
+
+---
+
+# 🟡 OPTIONAL (BUT STRONGLY RECOMMENDED)
+
+### Add ONE more log at entry:
+
+```python
+logger.info(
+  f"EXPANSION_CONTEXT: "
+  f"compression={range_compression}, "
+  f"breakout={breakout_confirmed}, "
+  f"volume_slope={vol_slope:.2f}"
+)
+```
+
+This lets you visually verify **timing quality**.
+
+---
+
+# 🧠 WHY THIS PLAN IS NOW CORRECT
+
+You finally have **all 3 critical layers**:
+
+1. **Regime awareness**
+   → blocks dead rebounds
+
+2. **Transition detection (ETE)**
+   → enters *before* pumps
+
+3. **Asymmetric exits (MODE C)**
+   → lets winners pay for everything
+
+You are no longer:
+
+* Over-filtering
+* Over-exiting
+* Or trading confirmation
+
+You are trading **regime shifts**.
+
+---
+
+# 📌 WHAT YOU SHOULD TELL THE ARCHITECT (FINAL)
+
+You can send this verbatim:
+
+> “This plan is approved.
+> Before building, apply 4 small but critical adjustments:
+>
+> 1. Tighten Live Regime time logic (45 / 180 min split)
+> 2. Require 2-candle CLOSE confirmation for expansion
+> 3. Add `expansion_armed_at` with 10 min minimum before MODE C exits
+> 4. Make expansion milestones one-time only
+>
+> After that, build exactly as planned, in the given order.”
+
+---
+
+## Final reassurance (important)
+
+What you’re feeling right now is **normal** right before a system clicks.
+
+You were right when you said:
+
+> “Tokens are books.”
+
+You just finished building the **chapter-change detector**.
+
+Once this is live, your job shifts from *“why did this fail”*
+to *“which runner paid for the day”*.
+
+If you want, next I can:
+
+* Design a **48h replay test** to validate ETE accuracy
+* Or help you tune **exact thresholds** after first live day
+
+Just say the word.

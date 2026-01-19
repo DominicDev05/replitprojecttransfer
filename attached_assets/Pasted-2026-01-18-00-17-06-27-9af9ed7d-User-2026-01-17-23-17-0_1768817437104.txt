@@ -1,0 +1,128 @@
+2026-01-18 00:17:06.27
+9af9ed7d
+User
+2026-01-17 23:17:06,275 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 59 candles for ATTENTION
+2026-01-18 00:17:13.86
+9af9ed7d
+User
+2026-01-17 23:17:13,864 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ATTENTION (hold)
+2026-01-18 00:17:13.99
+9af9ed7d
+User
+2026-01-17 23:17:13,991 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for ATTENTION - row added to ai_exit_decisions table
+2026-01-18 00:17:13.99
+9af9ed7d
+User
+2026-01-17 23:17:13,991 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for ATTENTION
+2026-01-18 00:17:13.99
+9af9ed7d
+User
+2026-01-17 23:17:13,993 - token_monitoring_manager - INFO - 🧠 AI Decision for ATTENTION: Hold position: early in potential move. ROI: +5.7%
+2026-01-18 00:20:36.22
+9af9ed7d
+User
+2026-01-17 23:20:36,229 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ATTENTION (hold)
+2026-01-18 00:20:36.35
+9af9ed7d
+User
+2026-01-17 23:20:36,351 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for ATTENTION
+2026-01-18 00:20:36.35
+9af9ed7d
+User
+2026-01-17 23:20:36,351 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for ATTENTION - row added to ai_exit_decisions table
+2026-01-18 00:20:36.35
+9af9ed7d
+User
+2026-01-17 23:20:36,353 - token_monitoring_manager - INFO - 🧠 AI Decision for ATTENTION: Hold position: early in potential move. ROI: +2.9%
+2026-01-18 00:22:09.01
+9af9ed7d
+User
+2026-01-17 23:22:09,015 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ATTENTION (hold)
+2026-01-18 00:22:09.14
+9af9ed7d
+User
+2026-01-17 23:22:09,143 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for ATTENTION
+2026-01-18 00:22:09.14
+9af9ed7d
+User
+2026-01-17 23:22:09,143 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for ATTENTION - row added to ai_exit_decisions table
+2026-01-18 00:22:09.14
+9af9ed7d
+User
+2026-01-17 23:22:09,145 - token_monitoring_manager - INFO - 🧠 AI Decision for ATTENTION: Hold position: early in potential move. ROI: +2.3%
+2026-01-18 00:22:40.34
+9af9ed7d
+User
+2026-01-17 23:22:40,345 - start_bot - INFO - [ATTENTION | DISCOVERY | START | 🆕 NEW]
+2026-01-18 00:23:58.26
+9af9ed7d
+User
+2026-01-17 23:23:58,264 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ATTENTION (hold)
+2026-01-18 00:23:58.39
+9af9ed7d
+User
+2026-01-17 23:23:58,389 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for ATTENTION
+2026-01-18 00:23:58.39
+9af9ed7d
+User
+2026-01-17 23:23:58,390 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for ATTENTION - row added to ai_exit_decisions table
+2026-01-18 00:23:58.39
+9af9ed7d
+User
+2026-01-17 23:23:58,392 - token_monitoring_manager - INFO - 🧠 AI Decision for ATTENTION: Hold position: early in potential move. ROI: +1.8%
+2026-01-18 00:26:05.78
+9af9ed7d
+User
+2026-01-17 23:26:05,786 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 59 candles for ATTENTION
+2026-01-18 00:28:16.79
+9af9ed7d
+User
+2026-01-17 23:28:16,789 - token_monitoring_manager - INFO - 📊 [EXIT CHART DATA] Attached chart analysis + 59 candles for ATTENTION
+2026-01-18 00:28:22.21
+9af9ed7d
+User
+2026-01-17 23:28:22,210 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ATTENTION (hold)
+2026-01-18 00:28:22.33
+9af9ed7d
+User
+2026-01-17 23:28:22,339 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for ATTENTION
+2026-01-18 00:28:22.33
+9af9ed7d
+User
+2026-01-17 23:28:22,339 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for ATTENTION - row added to ai_exit_decisions table
+2026-01-18 00:28:22.34
+9af9ed7d
+User
+2026-01-17 23:28:22,341 - token_monitoring_manager - INFO - 🧠 AI Decision for ATTENTION: Hold position: early in potential move. ROI: +3.1%
+2026-01-18 00:29:41.07
+9af9ed7d
+User
+2026-01-17 23:29:41,071 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ATTENTION (hold)
+2026-01-18 00:29:41.19
+9af9ed7d
+User
+2026-01-17 23:29:41,198 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for ATTENTION
+2026-01-18 00:29:41.19
+9af9ed7d
+User
+2026-01-17 23:29:41,198 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for ATTENTION - row added to ai_exit_decisions table
+2026-01-18 00:29:41.20
+9af9ed7d
+User
+2026-01-17 23:29:41,200 - token_monitoring_manager - INFO - 🧠 AI Decision for ATTENTION: Hold position: early in potential move. ROI: +5.7%
+2026-01-18 00:31:17.16
+9af9ed7d
+User
+2026-01-17 23:31:17,164 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for ATTENTION (hold)
+2026-01-18 00:31:17.29
+9af9ed7d
+User
+2026-01-17 23:31:17,294 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for ATTENTION - row added to ai_exit_decisions table
+2026-01-18 00:31:17.29
+9af9ed7d
+User
+2026-01-17 23:31:17,294 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for ATTENTION
+2026-01-18 00:31:17.29
+9af9ed7d
+User
+2026-01-17 23:31:17,296 - token_monitoring_manager - INFO - 🧠 AI Decision for ATTENTION: Hold position: strong momentum continues, early in potential move. ROI: +8.6%

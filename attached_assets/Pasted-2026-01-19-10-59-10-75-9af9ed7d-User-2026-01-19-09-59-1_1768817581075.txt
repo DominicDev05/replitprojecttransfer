@@ -1,0 +1,92 @@
+2026-01-19 10:59:10.75
+9af9ed7d
+User
+2026-01-19 09:59:10,755 - logging_utils - WARNING - [61 | ENTRY | SUMMARY | ❌ BLOCK]
+2026-01-19 10:59:20.44
+9af9ed7d
+User
+2026-01-19 09:59:20,447 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: 9h8Gf393 - Not a Pump.fun origin token!
+2026-01-19 10:59:20.92
+9af9ed7d
+User
+2026-01-19 09:59:20,928 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for ZKROLLUp 聚宝盆 Vault: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': '9h8Gf393tDxRdzx24jAm19zxNb46vxxrnLP6xfSbRcNE', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['meteora', 'pumpswap']}, dex_id=pumpswap)
+2026-01-19 11:02:26.05
+9af9ed7d
+User
+2026-01-19 10:02:26,053 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: 4fKpUaF8 - Not a Pump.fun origin token!
+2026-01-19 11:02:26.91
+9af9ed7d
+User
+2026-01-19 10:02:26,918 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for PLATform SENT_RWA_COINS Layer1: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': '4fKpUaF8rTTeHCQkX4FxVcASWhkTBNvv82vJU69caRxe', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['meteora', 'pumpswap']}, dex_id=pumpswap)
+2026-01-19 11:02:32.04
+9af9ed7d
+User
+2026-01-19 10:02:32,043 - pumpfun_security_gate - WARNING - 📊 Token will PASS with penalty instead of HARD BLOCK
+2026-01-19 11:02:36.82
+9af9ed7d
+User
+2026-01-19 10:02:36,822 - logging_utils - WARNING - [THE BLACK TESTICLE | ENTRY | SUMMARY | ❌ BLOCK]
+2026-01-19 11:02:36.82
+9af9ed7d
+User
+2026-01-19 10:02:36,822 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: THE BLACK TESTICLE | [HARD BLOCK] PND_VERTICAL_DUMPS: 11 vertical dumps detected ...
+2026-01-19 11:03:06.43
+9af9ed7d
+User
+2026-01-19 10:03:06,437 - entry_gates - WARNING - 🛑 HARD BLOCK (Structure): yumeko - No signal will be sent
+2026-01-19 11:03:06.44
+9af9ed7d
+User
+2026-01-19 10:03:06,440 - logging_utils - WARNING - [yumeko | ENTRY | SUMMARY | ❌ BLOCK]
+2026-01-19 11:06:21.60
+9af9ed7d
+User
+2026-01-19 10:06:21,599 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: 4fKpUaF8 - Not a Pump.fun origin token!
+2026-01-19 11:06:25.63
+9af9ed7d
+User
+2026-01-19 10:06:25,636 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for IMPUlse PROGram WARDEN_PROTOCOL: Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': '5eqTPJAnQzrsp5N1DJE4NYAK6Npf7irdYis29VHgv2jx', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['meteora', 'pumpswap']}, dex_id=pumpswap)
+2026-01-19 11:06:40.40
+9af9ed7d
+User
+2026-01-19 10:06:40,403 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: wsKsAm8B - Not a Pump.fun origin token!
+2026-01-19 11:06:40.88
+9af9ed7d
+User
+2026-01-19 10:06:40,885 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for drive ZKROLLup XINGXING MONKEY : Security BLOCKED by origin: not_pumpfun_origin (is_pumpfun_origin=False, origin_details={'token_address': 'wsKsAm8Bhu9ejFtR8oDkRjtQvc27cqH217EptXixSvR', 'is_pumpfun_origin': False, 'bonding_curve_complete': None, 'graduation_status': 'UNVERIFIED_NO_PUMP_SUFFIX', 'check_source': 'DexScreener (pumpswap but NO pump suffix - API 5xx: API status 530)', 'error': 'API status 530', 'dex_ids_found': ['meteora', 'pumpswap']}, dex_id=pumpswap)
+2026-01-19 11:09:55.90
+9af9ed7d
+User
+2026-01-19 10:09:55,905 - pumpfun_security_gate - WARNING - 📊 Token will PASS with penalty instead of HARD BLOCK
+2026-01-19 11:10:01.02
+9af9ed7d
+User
+2026-01-19 10:10:01,021 - logging_utils - WARNING - [grokformayor | ENTRY | SUMMARY | ❌ BLOCK]
+2026-01-19 11:10:15.84
+9af9ed7d
+User
+2026-01-19 10:10:15,842 - decision_logger - ERROR - [WhiteBull | ENTRY | SUMMARY | ❌ BLOCK] DEAD_TOKEN: Only +21.6% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:10:15.84
+9af9ed7d
+User
+2026-01-19 10:10:15,842 - logging_utils - WARNING - [WhiteBull | ENTRY | SUMMARY | ❌ BLOCK]
+2026-01-19 11:10:15.84
+9af9ed7d
+User
+2026-01-19 10:10:15,842 - entry_gates - WARNING - 🛑 HARD BLOCK (Dead Token): WhiteBull - DEAD_TOKEN: Only +21.6% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:10:36.45
+9af9ed7d
+User
+2026-01-19 10:10:36,457 - unified_sender - ERROR - 🚫 [SAFETY_GUARD_BLOCKED] JUST A CAT: Signals require minimum 40% AI confidence (got 21.0%)
+2026-01-19 11:10:36.45
+9af9ed7d
+User
+2026-01-19 10:10:36,457 - unified_sender - ERROR - 🚫 [CONFIDENCE_BLOCKED] JUST A CAT: 21.0% confidence below 40% minimum
+2026-01-19 11:10:50.94
+9af9ed7d
+User
+2026-01-19 10:10:50,941 - pumpfun_security_gate - WARNING - 📊 Token will PASS with penalty instead of HARD BLOCK
+2026-01-19 11:10:56.01
+9af9ed7d
+User
+2026-01-19 10:10:56,012 - start_bot - WARNING - 🛑 HARD BLOCK: CannaClaude - HARD BLOCK: DEAD_TOKEN: Only +0.0% gain ever (need ≥+35%) - token never pumped

@@ -1,0 +1,88 @@
+2026-01-19 09:44:40.35
+9af9ed7d
+User
+2026-01-19 08:44:40,351 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 5eqTPJAn REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 09:52:08.10
+9af9ed7d
+User
+2026-01-19 08:52:08,101 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 5eqTPJAn REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 09:55:58.85
+9af9ed7d
+User
+2026-01-19 08:55:58,852 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 4fKpUaF8 REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 09:56:15.52
+9af9ed7d
+User
+2026-01-19 08:56:15,523 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 9h8Gf393 REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:04:16.00
+9af9ed7d
+User
+2026-01-19 09:04:16,009 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 9h8Gf393 REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:07:46.15
+9af9ed7d
+User
+2026-01-19 09:07:46,153 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 4fKpUaF8 REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:08:00.27
+9af9ed7d
+User
+2026-01-19 09:08:00,274 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: wsKsAm8B REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:11:45.30
+9af9ed7d
+User
+2026-01-19 09:11:45,304 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 9h8Gf393 REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:15:25.37
+9af9ed7d
+User
+2026-01-19 09:15:25,374 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 4fKpUaF8 REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:15:31.33
+9af9ed7d
+User
+2026-01-19 09:15:31,338 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 6esmQn6j REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:15:45.51
+9af9ed7d
+User
+2026-01-19 09:15:45,513 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: wsKsAm8B REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:19:01.28
+9af9ed7d
+User
+2026-01-19 09:19:01,283 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 4fKpUaF8 REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:34:10.57
+9af9ed7d
+User
+2026-01-19 09:34:10,573 - start_bot - INFO - Reasoning: ❌ REJECTED (48% confidence - too risky)
+2026-01-19 10:44:25.28
+9af9ed7d
+User
+2026-01-19 09:44:25,283 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 4fKpUaF8 REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:44:35.16
+9af9ed7d
+User
+2026-01-19 09:44:35,163 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 6esmQn6j REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:47:56.65
+9af9ed7d
+User
+2026-01-19 09:47:56,656 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 4fKpUaF8 REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:55:06.49
+9af9ed7d
+User
+2026-01-19 09:55:06,496 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 4fKpUaF8 REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:58:51.06
+9af9ed7d
+User
+2026-01-19 09:58:51,069 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 4fKpUaF8 REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:58:56.18
+9af9ed7d
+User
+2026-01-19 09:58:56,186 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 6esmQn6j REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 10:59:20.44
+9af9ed7d
+User
+2026-01-19 09:59:20,448 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 9h8Gf393 REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 11:02:26.05
+9af9ed7d
+User
+2026-01-19 10:02:26,053 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 4fKpUaF8 REJECTED - not_pumpfun_origin (0.00s)
+2026-01-19 11:06:40.40
+9af9ed7d
+User
+2026-01-19 10:06:40,403 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: wsKsAm8B REJECTED - not_pumpfun_origin (0.00s)

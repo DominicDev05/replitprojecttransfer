@@ -1,0 +1,49 @@
+
+2026-01-16 17:16:47.49
+b9d47311
+User
+2026-01-16 16:16:47,493 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: partial 25% for Claude - 🎯 LAYERED EXIT: ANTICIPATORY: 1/1 exhaustion signals at +181% ROI → TP25
+2026-01-16 17:16:51.11
+b9d47311
+User
+2026-01-16 16:16:51,116 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: Claude - 🎯 LAYERED EXIT: ANTICIPATORY: 1/1 exhaustion signals at +181% ROI → TP25 (TP #2/3)
+2026-01-16 17:19:15.75
+b9d47311
+User
+2026-01-16 16:19:15,758 - layered_exit_system - INFO - Reason: ANTICIPATORY: 1/1 exhaustion signals at +138% ROI → TP25
+2026-01-16 17:19:15.75
+b9d47311
+User
+2026-01-16 16:19:15,758 - decision_logger - INFO - [ClaudeChain | EXIT | LAYER1_ANTICIPATORY | 🔴 TP] ANTICIPATORY: 1/1 exhaustion signals at +138% ROI → TP25
+2026-01-16 17:19:15.75
+b9d47311
+User
+2026-01-16 16:19:15,758 - layered_exit_system - INFO - [ClaudeChain | MONITORING | LAYER1_ANTICIPATORY | ✅ TP25]
+2026-01-16 17:21:45.62
+b9d47311
+User
+{"timestamp": "2026-01-16T16:21:45.624448", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #3** 🎯\n\n💰 **ClaudeChain** (Claude)\n📈 **ROI**: +124.2% (2.2x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (25%): 🎯 LAYERED EXIT: ANTICIPATORY: 1/1 exhaustion signals at +124% ROI", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5513, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1768580505, "text": "🎯 TAKE PROFIT #3 🎯\n\n💰 ClaudeChain (Claude)\n📈 ROI: +124.2% (2.2x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (25%): 🎯 LAYERED EXIT: ANTICIPATORY: 1/1 exhaustion signals at +124% ROI → TP25 - Monitoring will stop\n⚠️ FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN\n\n🔗 Contract: ExNND7vC9wJdov3qCLfrsHV8fugYDEbuyPkYAuVTpump\n📊 Current MC: $389K\n\n✅ Take partial profits now!", "entities": [{"offset": 292, "length": 44, "type": "code"}]}}}
+2026-01-16 17:21:45.88
+b9d47311
+User
+2026-01-16 16:21:45,884 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: AI Partial Exit (25%): 🎯 LAYERED EXIT: ANTICIPATORY: 1/1 exhaustion signals at +124% ROI → TP25 - Mo...
+2026-01-16 17:21:47.82
+b9d47311
+User
+2026-01-16 16:21:47,826 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: Claude - 🎯 LAYERED EXIT: ANTICIPATORY: 1/1 exhaustion signals at +124% ROI → TP25 (TP #3/3)
+2026-01-17 03:17:27.50
+b9d47311
+User
+2026-01-17 02:17:27,501 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: XWHALE - 🎯 LAYERED EXIT: ANTICIPATORY: 1/1 exhaustion signals at +130% ROI → TP25 (TP #2/3)
+2026-01-17 03:19:46.37
+b9d47311
+User
+2026-01-17 02:19:46,377 - layered_exit_system - INFO - Reason: ANTICIPATORY: 1/1 exhaustion signals at +121% ROI → TP25
+2026-01-17 03:19:46.37
+b9d47311
+User
+2026-01-17 02:19:46,377 - decision_logger - INFO - [X-WHALE | EXIT | LAYER1_ANTICIPATORY | 🔴 TP] ANTICIPATORY: 1/1 exhaustion signals at +121% ROI → TP25
+2026-01-17 03:19:46.37
+b9d47311
+User
+2026-01-17 02:19:46,377 - layered_exit_system - INFO - [X-WHALE | MONITORING | LAYER1_ANTICIPATORY | ✅ TP25]

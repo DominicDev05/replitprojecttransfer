@@ -1,0 +1,92 @@
+2026-01-17 19:22:20.92
+9af9ed7d
+User
+2026-01-17 18:22:20,920 - layered_exit_system - INFO - Signals: MODE_C C2_DISTRIBUTION: Structure intact, ROI=22%, peak=42%
+2026-01-17 19:28:20.45
+9af9ed7d
+User
+2026-01-17 18:28:20,452 - layered_exit_system - INFO - Signals: MODE_C C2_DISTRIBUTION: Structure intact, ROI=43%, peak=43%
+2026-01-17 19:28:20.45
+9af9ed7d
+User
+2026-01-17 18:28:20,452 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=42.9%, Peak=42.9%, HL_breaks=0
+2026-01-17 19:35:40.24
+9af9ed7d
+User
+2026-01-17 18:35:40,243 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=79.6%, Peak=79.6%, HL_breaks=0
+2026-01-17 19:35:40.24
+9af9ed7d
+User
+2026-01-17 18:35:40,243 - layered_exit_system - INFO - Signals: MODE_C C2_DISTRIBUTION: Structure intact, ROI=80%, peak=80%
+2026-01-17 19:39:20.44
+9af9ed7d
+User
+2026-01-17 18:39:20,442 - layered_exit_system - INFO - Signals: MODE_C C2_DISTRIBUTION: Structure intact, ROI=81%, peak=86%
+2026-01-17 19:39:20.44
+9af9ed7d
+User
+2026-01-17 18:39:20,442 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=81.3%, Peak=86.1%, HL_breaks=0
+2026-01-17 19:49:55.21
+9af9ed7d
+User
+2026-01-17 18:49:55,216 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=104.1%, Peak=104.1%, HL_breaks=0
+2026-01-17 19:49:55.21
+9af9ed7d
+User
+2026-01-17 18:49:55,216 - layered_exit_system - INFO - Signals: MODE_C C2_DISTRIBUTION: Structure intact, ROI=104%, peak=104%
+2026-01-17 19:53:36.61
+9af9ed7d
+User
+2026-01-17 18:53:36,614 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=85.6%, Peak=104.1%, HL_breaks=0
+2026-01-17 19:53:36.61
+9af9ed7d
+User
+2026-01-17 18:53:36,614 - layered_exit_system - INFO - Signals: MODE_C C2_DISTRIBUTION: Structure intact, ROI=86%, peak=104%
+2026-01-17 20:09:35.45
+9af9ed7d
+User
+2026-01-17 19:09:35,453 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=72.0%, Peak=104.1%, HL_breaks=0
+2026-01-17 20:10:40.90
+9af9ed7d
+User
+2026-01-17 19:10:40,902 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=69.7%, Peak=104.1%, HL_breaks=0
+2026-01-17 20:16:51.13
+9af9ed7d
+User
+2026-01-17 19:16:51,132 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=107.8%, Peak=112.9%, HL_breaks=0
+2026-01-17 20:18:05.20
+9af9ed7d
+User
+2026-01-17 19:18:05,200 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=99.1%, Peak=112.9%, HL_breaks=0
+2026-01-17 20:18:05.20
+9af9ed7d
+User
+2026-01-17 19:18:05,200 - layered_exit_system - INFO - Signals: MODE_C C2_DISTRIBUTION: Structure intact, ROI=99%, peak=113%
+2026-01-17 20:19:20.48
+9af9ed7d
+User
+2026-01-17 19:19:20,486 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=97.6%, Peak=112.9%, HL_breaks=0
+2026-01-17 20:19:20.48
+9af9ed7d
+User
+2026-01-17 19:19:20,486 - layered_exit_system - INFO - Signals: MODE_C C2_DISTRIBUTION: Structure intact, ROI=98%, peak=113%
+2026-01-17 20:50:51.28
+9af9ed7d
+User
+2026-01-17 19:50:51,284 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=89.2%, Peak=112.9%, HL_breaks=0
+2026-01-17 20:50:51.28
+9af9ed7d
+User
+2026-01-17 19:50:51,284 - layered_exit_system - INFO - Signals: MODE_C C2_DISTRIBUTION: Structure intact, ROI=89%, peak=113%
+2026-01-17 20:56:45.94
+9af9ed7d
+User
+2026-01-17 19:56:45,940 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=80.9%, Peak=112.9%, HL_breaks=0
+2026-01-17 20:59:15.56
+9af9ed7d
+User
+2026-01-17 19:59:15,563 - layered_exit_system - INFO - Signals: MODE_C C2_DISTRIBUTION: Structure intact, ROI=87%, peak=113%
+2026-01-17 20:59:15.56
+9af9ed7d
+User
+2026-01-17 19:59:15,563 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=86.5%, Peak=112.9%, HL_breaks=0

@@ -1,0 +1,92 @@
+2026-01-17 20:18:05.20
+9af9ed7d
+User
+2026-01-17 19:18:05,200 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=99.1%, Peak=112.9%, HL_breaks=0
+2026-01-17 20:18:05.20
+9af9ed7d
+User
+2026-01-17 19:18:05,200 - layered_exit_system - INFO - Signals: MODE_C C2_DISTRIBUTION: Structure intact, ROI=99%, peak=113%
+2026-01-17 20:19:20.48
+9af9ed7d
+User
+2026-01-17 19:19:20,486 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=97.6%, Peak=112.9%, HL_breaks=0
+2026-01-17 20:19:20.48
+9af9ed7d
+User
+2026-01-17 19:19:20,486 - layered_exit_system - INFO - Signals: MODE_C C2_DISTRIBUTION: Structure intact, ROI=98%, peak=113%
+2026-01-17 20:50:51.28
+9af9ed7d
+User
+2026-01-17 19:50:51,284 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=89.2%, Peak=112.9%, HL_breaks=0
+2026-01-17 20:50:51.28
+9af9ed7d
+User
+2026-01-17 19:50:51,284 - layered_exit_system - INFO - Signals: MODE_C C2_DISTRIBUTION: Structure intact, ROI=89%, peak=113%
+2026-01-17 20:56:45.94
+9af9ed7d
+User
+2026-01-17 19:56:45,940 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=80.9%, Peak=112.9%, HL_breaks=0
+2026-01-17 20:56:45.94
+9af9ed7d
+User
+2026-01-17 19:56:45,940 - layered_exit_system - INFO - Reason: MODE_C C2 DRAWDOWN: -28% from 113% peak → FULL EXIT
+2026-01-17 20:56:45.94
+9af9ed7d
+User
+2026-01-17 19:56:45,940 - layered_exit_system - WARNING - 📉 [Get bread and shit on niggas.] MODE_C C2 DRAWDOWN EXIT: -28% from peak
+2026-01-17 20:56:45.94
+9af9ed7d
+User
+2026-01-17 19:56:45,940 - decision_logger - ERROR - [Get bread and shit on niggas. | EXIT | LAYER0_AUTOPILOT | 🔴 STOP-LOSS] MODE_C C2 DRAWDOWN: -28% from 113% peak → FULL EXIT
+2026-01-17 20:56:45.94
+9af9ed7d
+User
+2026-01-17 19:56:45,940 - decision_logger - ERROR - [Get bread and shit on niggas. | EXIT | MODE_C | 🔴 STOP-LOSS] ROI:+81% Peak:+113% Vol:100% HL:0.00000000 HLBreak:0 NoHH:41min | C2_DRAWDOWN_EXIT
+2026-01-17 20:56:45.94
+9af9ed7d
+User
+2026-01-17 19:56:45,940 - layered_exit_system - WARNING - 📊 MODE_C [Get bread and shit on niggas.] | Phase: C2 | ROI: +81% (peak: +113%, DD: 28%) | Vol: 100% | HL: cnt=0 last=0.00000000 | HH: ago=41min ts=1768677338 | Skim: ✓ | Decision: C2_DRAWDOWN_EXIT
+2026-01-17 20:59:15.56
+9af9ed7d
+User
+2026-01-17 19:59:15,563 - layered_exit_system - INFO - Signals: MODE_C C2_DISTRIBUTION: Structure intact, ROI=87%, peak=113%
+2026-01-17 20:59:15.56
+9af9ed7d
+User
+2026-01-17 19:59:15,563 - layered_exit_system - INFO - 🚀 [Get bread and shit on niggas.] MODE_C C2_DISTRIBUTION: ROI=86.5%, Peak=112.9%, HL_breaks=0
+2026-01-18 00:17:07.37
+9af9ed7d
+User
+2026-01-17 23:17:07,376 - layered_exit_system - INFO - 🚀 [Attention Markets] MODE_C C1_EXPANSION: ROI=5.7%, Peak=7.6%, HL_breaks=0
+2026-01-18 00:28:17.28
+9af9ed7d
+User
+2026-01-17 23:28:17,287 - layered_exit_system - INFO - Signals: MODE_C C1_EXPANSION: Structure intact, ROI=3%, peak=8%
+2026-01-18 02:02:01.15
+9af9ed7d
+User
+2026-01-18 01:02:01,158 - entry_gates - INFO - ✅ Ignition Engine [GrokTown]: Score=70 → MODE_C
+2026-01-18 03:40:51.25
+9af9ed7d
+User
+2026-01-18 02:40:51,249 - layered_exit_system - INFO - Signals: MODE_C C1_EXPANSION: Structure intact, ROI=2%, peak=2%
+2026-01-18 03:42:40.73
+9af9ed7d
+User
+2026-01-18 02:42:40,730 - layered_exit_system - INFO - 🚀 [Swimming Cocaine Shrimp] MODE_C C1_EXPANSION: ROI=-5.3%, Peak=2.0%, HL_breaks=0
+2026-01-18 03:42:40.73
+9af9ed7d
+User
+2026-01-18 02:42:40,730 - layered_exit_system - INFO - Signals: MODE_C C1_EXPANSION: Structure intact, ROI=-5%, peak=2%
+2026-01-18 23:52:26.71
+9af9ed7d
+User
+2026-01-18 22:52:26,710 - layered_exit_system - INFO - 🚀 [TROUVE] MODE_C C1_EXPANSION: ROI=-11.2%, Peak=0.0%, HL_breaks=0
+2026-01-19 04:49:55.37
+9af9ed7d
+User
+2026-01-19 03:49:55,371 - layered_exit_system - INFO - Signals: MODE_C C1_EXPANSION: Structure intact, ROI=-7%, peak=0%
+2026-01-19 04:49:55.37
+9af9ed7d
+User
+2026-01-19 03:49:55,371 - layered_exit_system - INFO - 🚀 [Alien Invasion] MODE_C C1_EXPANSION: ROI=-7.4%, Peak=0.0%, HL_breaks=0

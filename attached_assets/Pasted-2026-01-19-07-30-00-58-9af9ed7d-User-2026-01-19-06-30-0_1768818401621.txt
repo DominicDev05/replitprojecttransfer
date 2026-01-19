@@ -1,0 +1,92 @@
+2026-01-19 07:30:00.58
+9af9ed7d
+User
+2026-01-19 06:30:00,580 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 09:33:06.11
+9af9ed7d
+User
+2026-01-19 08:33:06,119 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 09:33:06.12
+9af9ed7d
+User
+⚠️ Soft fails: BEARISH_DIAGONAL
+2026-01-19 09:37:16.45
+9af9ed7d
+User
+2026-01-19 08:37:16,453 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 09:37:16.45
+9af9ed7d
+User
+2026-01-19 08:37:16,456 - decision_logger - ERROR - [WhiteBull | ENTRY | SUMMARY | ❌ BLOCK] BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 09:37:16.69
+9af9ed7d
+User
+2026-01-19 08:37:16,698 - start_bot - WARNING - 🚫 ENTRY GATE (soft): WhiteBull - Entry gates failed: BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 09:56:21.06
+9af9ed7d
+User
+2026-01-19 08:56:21,067 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 10:00:45.17
+9af9ed7d
+User
+2026-01-19 09:00:45,178 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 10:00:45.18
+9af9ed7d
+User
+⚠️ Soft fails: BEARISH_DIAGONAL
+2026-01-19 10:04:21.09
+9af9ed7d
+User
+2026-01-19 09:04:21,095 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 10:04:21.09
+9af9ed7d
+User
+2026-01-19 09:04:21,098 - decision_logger - ERROR - [CannaClaude | ENTRY | SUMMARY | ❌ BLOCK] BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 10:22:51.56
+9af9ed7d
+User
+2026-01-19 09:22:51,568 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 10:37:31.44
+9af9ed7d
+User
+2026-01-19 09:37:31,444 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 10:59:06.36
+9af9ed7d
+User
+2026-01-19 09:59:06,365 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 10:59:16.10
+9af9ed7d
+User
+2026-01-19 09:59:16,108 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 10:59:16.11
+9af9ed7d
+User
+2026-01-19 09:59:16,112 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: WhiteBull | [SOFT FAIL] BEARISH_DIAGONAL: Diagonal pressure -0.50 (thres...
+2026-01-19 11:02:36.81
+9af9ed7d
+User
+2026-01-19 10:02:36,817 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 11:10:01.01
+9af9ed7d
+User
+2026-01-19 10:10:01,018 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.70 (threshold: -0.30)
+2026-01-19 11:10:15.83
+9af9ed7d
+User
+2026-01-19 10:10:15,839 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 11:10:55.76
+9af9ed7d
+User
+2026-01-19 10:10:55,763 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 11:10:55.76
+9af9ed7d
+User
+⚠️ Soft fails: BEARISH_DIAGONAL
+2026-01-19 11:14:46.79
+9af9ed7d
+User
+2026-01-19 10:14:46,790 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 11:18:50.21
+9af9ed7d
+User
+2026-01-19 10:18:50,219 - entry_gates - WARNING - 🚫 BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)

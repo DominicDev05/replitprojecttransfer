@@ -1,0 +1,118 @@
+I need a deep technical audit to finalize the next implementation plan. Please answer only with facts from the code + DB, not theory.
+
+1️⃣ ENTRY CONTEXT SNAPSHOT (very important)
+
+For the last 48–72 hours, please extract for every entered trade:
+
+token
+
+entry_time
+
+entry_price
+
+entry_market_cap
+
+ATH_before_entry (and timestamp)
+
+% drawdown from ATH at entry
+
+time_since_ATH_at_entry
+
+structure_type (A/B/C/D)
+
+MODE assigned (A/B/C)
+
+Ignition Score at entry
+
+volume_ratio_at_entry
+
+reason for PASS through P&D gate
+
+👉 Goal: confirm how many entries happened inside distribution / post-distribution
+
+2️⃣ MISSED WINNERS ANALYSIS
+
+For tokens that did:
+
++300% within 2 hours
+but were BLOCKED, please list:
+
+which gate blocked them
+
+BEARISH_DIAGONAL value
+
+structure classification at block time
+
+volume state at block
+
+time_since_launch at block
+
+👉 Goal: identify which filter is killing alpha
+
+3️⃣ LIVE DISTRIBUTION SIGNALS — WHAT EXISTS ALREADY?
+
+Please confirm if the code already tracks (even partially):
+
+time_since_last_higher_high
+
+rolling volume slope (not just absolute volume)
+
+price vs recent ATH (within last 2h)
+
+volatility compression / expansion flags
+
+bounce volume vs pump volume ratio
+
+If yes:
+
+where
+
+variable names
+
+update frequency
+
+👉 Goal: reuse signals instead of rebuilding
+
+4️⃣ MODE C EXIT BEHAVIOR — GROUND TRUTH
+
+For MODE C tokens (last 24h), extract:
+
+peak ROI
+
+ROI when first TP fired
+
+reason for TP
+
+phase at TP (C1/C2)
+
+time_since_entry at exit
+
+did HL logic ever trigger?
+
+👉 Goal: see if exits are structural or accidental
+
+5️⃣ AI LAYER INTERACTION
+
+Please confirm:
+
+Does AI see time_since_ATH?
+
+Does AI see prior pump %?
+
+Does AI see volume trend direction or just ratios?
+
+Can AI override hard BLOCKS?
+
+👉 Goal: avoid fighting AI with deterministic rules
+
+6️⃣ DATA GAPS
+
+Please explicitly list:
+
+Any missing candle data windows
+
+Any API delays (DexScreener / Pump.fun)
+
+Any fields that are unreliable in first 30–60 minutes
+
+👉 Goal: design regime logic that doesn’t fail silently

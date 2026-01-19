@@ -1,0 +1,92 @@
+2026-01-19 09:37:45.87
+9af9ed7d
+User
+2026-01-19 08:37:45,872 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.29, score=1.00, at_resistance=False
+2026-01-19 09:41:11.85
+9af9ed7d
+User
+2026-01-19 08:41:11,855 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.45, score=0.70, at_resistance=False
+2026-01-19 09:44:45.67
+9af9ed7d
+User
+2026-01-19 08:44:45,677 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.77, score=0.52, at_resistance=True
+2026-01-19 09:44:50.68
+9af9ed7d
+User
+2026-01-19 08:44:50,685 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.77, score=0.52, at_resistance=True
+2026-01-19 09:45:07.76
+9af9ed7d
+User
+2026-01-19 08:45:07,765 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.41, score=0.91, at_resistance=True
+2026-01-19 09:45:10.53
+9af9ed7d
+User
+2026-01-19 08:45:10,539 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.45, score=0.70, at_resistance=False
+2026-01-19 09:56:05.37
+9af9ed7d
+User
+2026-01-19 08:56:05,373 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.30, score=1.00, at_resistance=True
+2026-01-19 09:56:10.70
+9af9ed7d
+User
+2026-01-19 08:56:10,705 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.30, score=1.00, at_resistance=True
+2026-01-19 10:08:05.26
+9af9ed7d
+User
+2026-01-19 09:08:05,266 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.70, score=0.40, at_resistance=False
+2026-01-19 10:08:15.66
+9af9ed7d
+User
+2026-01-19 09:08:15,669 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.65, score=0.40, at_resistance=False
+2026-01-19 10:11:40.62
+9af9ed7d
+User
+2026-01-19 09:11:40,625 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.70, score=0.40, at_resistance=False
+2026-01-19 10:12:16.90
+9af9ed7d
+User
+2026-01-19 09:12:16,906 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.65, score=0.40, at_resistance=False
+2026-01-19 10:15:25.37
+9af9ed7d
+User
+2026-01-19 09:15:25,373 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.69, score=0.40, at_resistance=False
+2026-01-19 10:19:01.28
+9af9ed7d
+User
+2026-01-19 09:19:01,281 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.69, score=0.40, at_resistance=False
+2026-01-19 10:44:35.16
+9af9ed7d
+User
+2026-01-19 09:44:35,162 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.69, score=0.40, at_resistance=False
+2026-01-19 10:55:06.49
+9af9ed7d
+User
+2026-01-19 09:55:06,494 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.63, score=0.40, at_resistance=False
+2026-01-19 11:10:41.18
+9af9ed7d
+User
+2026-01-19 10:10:41,189 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.54, score=0.70, at_resistance=False
+2026-01-19 11:10:46.46
+9af9ed7d
+User
+2026-01-19 10:10:46,468 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.67, score=0.52, at_resistance=True
+2026-01-19 11:14:21.41
+9af9ed7d
+User
+2026-01-19 10:14:21,413 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.77, score=0.52, at_resistance=True
+2026-01-19 11:17:56.19
+9af9ed7d
+User
+2026-01-19 10:17:56,191 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.60, score=0.70, at_resistance=False
+2026-01-19 11:18:02.05
+9af9ed7d
+User
+2026-01-19 10:18:02,054 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.60, score=0.70, at_resistance=False
+2026-01-19 11:18:41.96
+9af9ed7d
+User
+2026-01-19 10:18:41,968 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.75, score=0.52, at_resistance=True
+2026-01-19 11:22:32.49
+9af9ed7d
+User
+2026-01-19 10:22:32,494 - chart_analyzer - WARNING - ⚠️ VOLUME EXHAUSTION: ratio=0.75, score=0.52, at_resistance=True

@@ -1,0 +1,92 @@
+2026-01-16 22:04:00.89
+b9d47311
+User
+2026-01-16 21:04:00,896 - start_bot - WARNING - 🚫 ENTRY GATE (soft): HODL COIN - Entry gates failed: LOW_VOLUME: $3,859 5min vol (1.1% of MC) - need $5,000 or 3.0%, BEARISH_DIAGONAL: Diagonal pressure -0.90 (threshold: -0.30)
+2026-01-17 05:15:25.90
+b9d47311
+User
+2026-01-17 04:15:25,904 - start_bot - WARNING - 🚫 ENTRY GATE DOWNGRADE: Get bread and shit on niggas. BUY → LEARNING (before persistence)
+2026-01-17 08:05:21.03
+b9d47311
+User
+2026-01-17 07:05:21,038 - start_bot - WARNING - 🚫 ENTRY GATE DOWNGRADE: Get bread and shit on niggas. BUY → LEARNING (before persistence)
+2026-01-17 09:23:01.20
+b9d47311
+User
+2026-01-17 08:23:01,206 - start_bot - WARNING - 🚫 ENTRY GATE (soft): AKIRA - Entry gates failed: BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-17 11:38:36.07
+b9d47311
+User
+2026-01-17 10:38:36,076 - start_bot - WARNING - 🚫 ENTRY GATE DOWNGRADE: African House Fund BUY → LEARNING (before persistence)
+2026-01-17 12:55:01.34
+b9d47311
+User
+2026-01-17 11:55:01,345 - start_bot - WARNING - 🚫 ENTRY GATE (soft): earl - Entry gates failed: LOW_VOLUME: $4,122 5min vol (2.4% of MC) - need $5,000 or 3.0%, BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-17 13:22:05.74
+b9d47311
+User
+2026-01-17 12:22:05,746 - start_bot - WARNING - 🚫 ENTRY GATE (soft): African House Fund - Entry gates failed: LOW_VOLUME: $4,368 5min vol (2.1% of MC) - need $5,000 or 3.0%, BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-17 13:25:26.81
+b9d47311
+User
+2026-01-17 12:25:26,819 - start_bot - WARNING - 🚫 ENTRY GATE (soft): African House Fund - Entry gates failed: BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-17 15:01:15.65
+b9d47311
+User
+2026-01-17 14:01:15,652 - start_bot - WARNING - 🚫 ENTRY GATE (soft): CATMAN - Entry gates failed: BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-17 15:22:10.67
+b9d47311
+User
+2026-01-17 14:22:10,679 - start_bot - WARNING - 🚫 ENTRY GATE (soft): African House Fund - Entry gates failed: LOW_VOLUME: $3,580 5min vol (1.5% of MC) - need $5,000 or 3.0%
+2026-01-17 17:59:46.19
+9af9ed7d
+User
+2026-01-17 16:59:46,189 - start_bot - WARNING - 🚫 ENTRY GATE (soft): Attention Markets - Entry gates failed: BEARISH_DIAGONAL: Diagonal pressure -0.40 (threshold: -0.30)
+2026-01-18 01:33:25.38
+9af9ed7d
+User
+2026-01-18 00:33:25,384 - start_bot - WARNING - 🚫 ENTRY GATE (soft): Live Action Roleplay - Entry gates failed: LOW_VOLUME: $4,759 5min vol (3.0% of MC) - need $5,000 or 3.0%, BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-18 03:03:41.50
+9af9ed7d
+User
+2026-01-18 02:03:41,501 - start_bot - WARNING - 🚫 ENTRY GATE (soft): The Happy Merchant - Entry gates failed: BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-18 03:07:35.45
+9af9ed7d
+User
+2026-01-18 02:07:35,458 - start_bot - WARNING - 🚫 ENTRY GATE (soft): The Happy Merchant - Entry gates failed: BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-18 04:35:30.18
+9af9ed7d
+User
+2026-01-18 03:35:30,187 - start_bot - WARNING - 🚫 ENTRY GATE (soft): GrokTown - Entry gates failed: LOW_VOLUME: $4,779 5min vol (2.7% of MC) - need $5,000 or 3.0%
+2026-01-18 07:09:25.49
+9af9ed7d
+User
+2026-01-18 06:09:25,491 - start_bot - WARNING - 🚫 ENTRY GATE (soft): The Snow Bull - Entry gates failed: BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-18 13:40:25.22
+9af9ed7d
+User
+2026-01-18 12:40:25,225 - start_bot - WARNING - 🚫 ENTRY GATE (soft): Recursive Language Model - Entry gates failed: BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-18 17:47:25.50
+9af9ed7d
+User
+2026-01-18 16:47:25,501 - start_bot - WARNING - 🚫 ENTRY GATE DOWNGRADE: Launch On Tiktok BUY → LEARNING (before persistence)
+2026-01-18 19:18:10.54
+9af9ed7d
+User
+2026-01-18 18:18:10,543 - start_bot - WARNING - 🚫 ENTRY GATE (soft): Champ - Entry gates failed: BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 00:08:50.79
+9af9ed7d
+User
+2026-01-18 23:08:50,795 - start_bot - WARNING - 🚫 ENTRY GATE DOWNGRADE: NASDUCK BUY → LEARNING (before persistence)
+2026-01-19 04:50:55.18
+9af9ed7d
+User
+2026-01-19 03:50:55,184 - start_bot - WARNING - 🚫 ENTRY GATE (soft): Beast Meme Template - Entry gates failed: LOW_VOLUME: $3,622 5min vol (2.8% of MC) - need $5,000 or 3.0%, BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 09:37:16.69
+9af9ed7d
+User
+2026-01-19 08:37:16,698 - start_bot - WARNING - 🚫 ENTRY GATE (soft): WhiteBull - Entry gates failed: BEARISH_DIAGONAL: Diagonal pressure -0.50 (threshold: -0.30)
+2026-01-19 10:55:15.54
+9af9ed7d
+User
+2026-01-19 09:55:15,545 - start_bot - WARNING - 🚫 ENTRY GATE (soft): WhiteBull - Entry gates failed: DESCENDING_RESISTANCE: 5.0% to descending resistance line

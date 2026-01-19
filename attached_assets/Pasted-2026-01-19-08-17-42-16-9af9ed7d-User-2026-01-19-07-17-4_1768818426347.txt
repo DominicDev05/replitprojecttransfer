@@ -1,0 +1,92 @@
+2026-01-19 08:17:42.16
+9af9ed7d
+User
+2026-01-19 07:17:42,164 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2026-01-19 08:18:01.19
+9af9ed7d
+User
+2026-01-19 07:18:01,199 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2026-01-19 08:18:01.20
+9af9ed7d
+User
+2026-01-19 07:18:01,202 - decision_logger - ERROR - [The Gabagool | ENTRY | SUMMARY | ❌ BLOCK] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk); DEAD_TOKEN: Only +5.9% gai
+2026-01-19 08:18:01.20
+9af9ed7d
+User
+🛑 Hard blocks: NO_STRUCTURE, DEAD_TOKEN
+2026-01-19 08:48:00.91
+9af9ed7d
+User
+2026-01-19 07:48:00,909 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2026-01-19 08:48:16.19
+9af9ed7d
+User
+2026-01-19 07:48:16,191 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2026-01-19 08:48:16.19
+9af9ed7d
+User
+2026-01-19 07:48:16,196 - decision_logger - ERROR - [him | ENTRY | SUMMARY | ❌ BLOCK] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk); DEAD_TOKEN: Only +4.9% gai
+2026-01-19 09:33:31.82
+9af9ed7d
+User
+2026-01-19 08:33:31,826 - decision_logger - ERROR - [THE BLACK TESTICLE | ENTRY | SUMMARY | ❌ BLOCK] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk); CONTEXTUAL_DISTRIBUTION: +
+2026-01-19 10:04:35.78
+9af9ed7d
+User
+2026-01-19 09:04:35,787 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2026-01-19 10:04:35.79
+9af9ed7d
+User
+2026-01-19 09:04:35,790 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: OIL TOWN | [HARD BLOCK] NO_STRUCTURE: No support/trendline/pattern dete...
+2026-01-19 10:08:20.41
+9af9ed7d
+User
+2026-01-19 09:08:20,410 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2026-01-19 10:08:20.41
+9af9ed7d
+User
+2026-01-19 09:08:20,413 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: yumeko | [HARD BLOCK] NO_STRUCTURE: No support/trendline/pattern dete...
+2026-01-19 10:08:20.41
+9af9ed7d
+User
+🛑 Hard blocks: NO_STRUCTURE
+2026-01-19 10:08:20.65
+9af9ed7d
+User
+2026-01-19 09:08:20,651 - start_bot - WARNING - 🛑 HARD BLOCK: yumeko - HARD BLOCK: NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2026-01-19 10:11:50.47
+9af9ed7d
+User
+2026-01-19 09:11:50,473 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2026-01-19 10:11:50.47
+9af9ed7d
+User
+2026-01-19 09:11:50,476 - decision_logger - ERROR - [CannaClaude | ENTRY | SUMMARY | ❌ BLOCK] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk); DEAD_TOKEN: Only +30.2% ga
+2026-01-19 10:19:12.08
+9af9ed7d
+User
+2026-01-19 09:19:12,081 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2026-01-19 10:19:12.08
+9af9ed7d
+User
+2026-01-19 09:19:12,085 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: THE BLACK TESTICLE | [HARD BLOCK] NO_STRUCTURE: No support/trendline/pattern dete...
+2026-01-19 10:26:50.38
+9af9ed7d
+User
+2026-01-19 09:26:50,380 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)
+2026-01-19 10:26:50.38
+9af9ed7d
+User
+2026-01-19 09:26:50,385 - decision_logger - ERROR - [him | ENTRY | SUMMARY | ❌ BLOCK] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk); DEAD_TOKEN: Only +34.1% ga
+2026-01-19 10:26:50.38
+9af9ed7d
+User
+🛑 Hard blocks: NO_STRUCTURE, DEAD_TOKEN
+2026-01-19 10:26:50.38
+9af9ed7d
+User
+2026-01-19 09:26:50,385 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: him | [HARD BLOCK] NO_STRUCTURE: No support/trendline/pattern dete...
+2026-01-19 11:03:06.43
+9af9ed7d
+User
+2026-01-19 10:03:06,437 - entry_gates - WARNING - 🚫 NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk)

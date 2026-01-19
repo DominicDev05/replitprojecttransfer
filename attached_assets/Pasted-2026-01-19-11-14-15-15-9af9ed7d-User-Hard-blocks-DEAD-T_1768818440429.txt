@@ -1,0 +1,92 @@
+2026-01-19 11:14:15.15
+9af9ed7d
+User
+🛑 Hard blocks: DEAD_TOKEN
+2026-01-19 11:14:15.15
+9af9ed7d
+User
+2026-01-19 10:14:15,156 - decision_logger - ERROR - [WhiteBull | ENTRY | SUMMARY | ❌ BLOCK] DEAD_TOKEN: Only +5.9% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:14:15.15
+9af9ed7d
+User
+2026-01-19 10:14:15,156 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: WhiteBull | [HARD BLOCK] DEAD_TOKEN: Only +5.9% gain ever (need ≥+35%) -...
+2026-01-19 11:14:15.43
+9af9ed7d
+User
+2026-01-19 10:14:15,439 - start_bot - WARNING - 🛑 HARD BLOCK: WhiteBull - HARD BLOCK: DEAD_TOKEN: Only +5.9% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:18:10.52
+9af9ed7d
+User
+2026-01-19 10:18:10,525 - entry_gates - WARNING - 🚫 Dead Token Filter [WhiteBull]: DEAD_TOKEN: Only +5.9% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:18:10.52
+9af9ed7d
+User
+2026-01-19 10:18:10,526 - entry_gates - WARNING - 🛑 HARD BLOCK (Dead Token): WhiteBull - DEAD_TOKEN: Only +5.9% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:18:10.52
+9af9ed7d
+User
+2026-01-19 10:18:10,526 - decision_logger - ERROR - [WhiteBull | ENTRY | SUMMARY | ❌ BLOCK] DEAD_TOKEN: Only +5.9% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:18:10.52
+9af9ed7d
+User
+🛑 Hard blocks: DEAD_TOKEN
+2026-01-19 11:18:10.77
+9af9ed7d
+User
+2026-01-19 10:18:10,775 - start_bot - WARNING - 🛑 HARD BLOCK: WhiteBull - HARD BLOCK: DEAD_TOKEN: Only +5.9% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:18:16.24
+9af9ed7d
+User
+2026-01-19 10:18:16,248 - decision_logger - ERROR - [THE BLACK TESTICLE | ENTRY | SUMMARY | ❌ BLOCK] PND_VERTICAL_DUMPS: 17 vertical dumps detected (threshold: 2) - manipulated token; DEAD_TOKEN: Only
+2026-01-19 11:18:16.24
+9af9ed7d
+User
+2026-01-19 10:18:16,248 - entry_gates - WARNING - 🛑 HARD BLOCK (Dead Token): THE BLACK TESTICLE - DEAD_TOKEN: Only +12.2% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:18:50.22
+9af9ed7d
+User
+2026-01-19 10:18:50,222 - decision_logger - ERROR - [CannaClaude | ENTRY | SUMMARY | ❌ BLOCK] PND_VERTICAL_DUMPS: 2 vertical dumps detected (threshold: 2) - manipulated token; DEAD_TOKEN: Only +
+2026-01-19 11:18:50.22
+9af9ed7d
+User
+2026-01-19 10:18:50,222 - entry_gates - WARNING - 🚫 Dead Token Filter [CannaClaude]: DEAD_TOKEN: Only +0.0% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:18:50.22
+9af9ed7d
+User
+🛑 Hard blocks: PND_VERTICAL_DUMPS, DEAD_TOKEN
+2026-01-19 11:22:15.52
+9af9ed7d
+User
+2026-01-19 10:22:15,525 - entry_gates - WARNING - 🚫 Dead Token Filter [WhiteBull]: DEAD_TOKEN: Only +5.9% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:22:15.52
+9af9ed7d
+User
+🛑 Hard blocks: DEAD_TOKEN
+2026-01-19 11:22:15.52
+9af9ed7d
+User
+2026-01-19 10:22:15,525 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: WhiteBull | [HARD BLOCK] DEAD_TOKEN: Only +5.9% gain ever (need ≥+35%) -...
+2026-01-19 11:22:15.77
+9af9ed7d
+User
+2026-01-19 10:22:15,769 - start_bot - WARNING - 🛑 HARD BLOCK: WhiteBull - HARD BLOCK: DEAD_TOKEN: Only +5.9% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:25:50.55
+9af9ed7d
+User
+🛑 Hard blocks: PND_VERTICAL_DUMPS, DEAD_TOKEN
+2026-01-19 11:25:50.55
+9af9ed7d
+User
+2026-01-19 10:25:50,558 - entry_gates - WARNING - 🛑 HARD BLOCK (Dead Token): THE BLACK TESTICLE - DEAD_TOKEN: Only +12.2% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:25:55.29
+9af9ed7d
+User
+2026-01-19 10:25:55,295 - entry_gates - WARNING - 🚫 Dead Token Filter [WhiteBull]: DEAD_TOKEN: Only +5.9% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:25:55.29
+9af9ed7d
+User
+2026-01-19 10:25:55,295 - decision_logger - ERROR - [WhiteBull | ENTRY | SUMMARY | ❌ BLOCK] DEAD_TOKEN: Only +5.9% gain ever (need ≥+35%) - token never pumped
+2026-01-19 11:25:55.29
+9af9ed7d
+User
+🛑 Hard blocks: DEAD_TOKEN

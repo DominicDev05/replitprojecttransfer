@@ -1,0 +1,84 @@
+2026-01-12 14:51:47.38
+2ec8d49b
+User
+2026-01-12 13:51:47,381 - entry_gates - WARNING - 🚫 [PND_HISTORY_GATE | BLOCK] EMBRIO: PND_CYCLE_DETECTED: Token did +239% pump then -58% dump - dead P&D token
+2026-01-12 14:51:47.38
+2ec8d49b
+User
+🛑 Hard blocks: PND_CYCLE_DETECTED, DEAD_TOKEN
+2026-01-12 19:15:12.88
+2ec8d49b
+User
+2026-01-12 18:15:12,880 - entry_gates - WARNING - 🚫 [PND_HISTORY_GATE | BLOCK] Save Hachi: PND_CYCLE_DETECTED: Token did +158% pump then -50% dump - dead P&D token
+2026-01-12 19:15:12.88
+2ec8d49b
+User
+🛑 Hard blocks: PND_CYCLE_DETECTED
+2026-01-12 21:09:58.13
+2ec8d49b
+User
+2026-01-12 20:09:58,134 - entry_gates - WARNING - 🚫 [PND_HISTORY_GATE | BLOCK] WhaleFloki: PND_CYCLE_DETECTED: Token did +287% pump then -60% dump - dead P&D token
+2026-01-12 21:13:42.33
+2ec8d49b
+User
+2026-01-12 20:13:42,333 - entry_gates - WARNING - 🚫 [PND_HISTORY_GATE | BLOCK] WhaleFloki: PND_CYCLE_DETECTED: Token did +287% pump then -60% dump - dead P&D token
+2026-01-16 14:42:17.05
+b9d47311
+User
+2026-01-16 13:42:17,049 - entry_gates - WARNING - 🚫 [PND_HISTORY_GATE | BLOCK] ClaudeChain: PND_CYCLE_DETECTED: Token did +153% pump then -56% dump - dead P&D token
+2026-01-18 02:23:11.11
+9af9ed7d
+User
+2026-01-18 01:23:11,117 - entry_gates - WARNING - 🚫 [PND_HISTORY_GATE | BLOCK] GrokTown: PND_CYCLE_DETECTED: Token did +251% pump then -67% dump - dead P&D token
+2026-01-18 02:23:11.11
+9af9ed7d
+User
+🛑 Hard blocks: NO_STRUCTURE, CONTEXTUAL_DISTRIBUTION, PND_CYCLE_DETECTED, DEAD_TOKEN
+2026-01-18 02:33:50.38
+9af9ed7d
+User
+2026-01-18 01:33:50,384 - entry_gates - WARNING - 🚫 [PND_HISTORY_GATE | BLOCK] GrokTown: PND_CYCLE_DETECTED: Token did +251% pump then -52% dump - dead P&D token
+2026-01-18 02:33:50.38
+9af9ed7d
+User
+2026-01-18 01:33:50,385 - decision_logger - ERROR - [GrokTown | ENTRY | SUMMARY | ❌ BLOCK] PND_CYCLE_DETECTED: Token did +251% pump then -52% dump - dead P&D token; DEAD_TOKEN: Only +0.0% gai
+2026-01-18 02:33:50.38
+9af9ed7d
+User
+2026-01-18 01:33:50,385 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: GrokTown | [HARD BLOCK] PND_CYCLE_DETECTED: Token did +251% pump then -...
+2026-01-18 02:33:50.63
+9af9ed7d
+User
+2026-01-18 01:33:50,630 - start_bot - WARNING - 🛑 HARD BLOCK: GrokTown - HARD BLOCK: PND_CYCLE_DETECTED: Token did +251% pump then -52% dump - dead P&D token, DEAD_TOKEN: Only +0.0% gain ever (need ≥+35%) - token never pumped
+2026-01-18 08:05:15.63
+9af9ed7d
+User
+2026-01-18 07:05:15,638 - entry_gates - WARNING - 🚫 [PND_HISTORY_GATE | BLOCK] Effortlessly Hamburgling: PND_CYCLE_DETECTED: Token did +333% pump then -63% dump - dead P&D token
+2026-01-18 15:30:46.64
+9af9ed7d
+User
+2026-01-18 14:30:46,639 - entry_gates - WARNING - 🚫 [PND_HISTORY_GATE | BLOCK] Vibe Whale: PND_CYCLE_DETECTED: Token did +299% pump then -53% dump - dead P&D token
+2026-01-18 20:07:10.80
+9af9ed7d
+User
+2026-01-18 19:07:10,807 - entry_gates - WARNING - 🚫 [PND_HISTORY_GATE | BLOCK] grokformayor: PND_CYCLE_DETECTED: Token did +167% pump then -53% dump - dead P&D token
+2026-01-18 20:07:10.80
+9af9ed7d
+User
+🛑 Hard blocks: PND_CYCLE_DETECTED
+2026-01-19 01:53:50.95
+9af9ed7d
+User
+2026-01-19 00:53:50,954 - entry_gates - WARNING - 🚫 [PND_HISTORY_GATE | BLOCK] Beast Meme Template: PND_CYCLE_DETECTED: Token did +225% pump then -50% dump - dead P&D token
+2026-01-19 01:57:11.86
+9af9ed7d
+User
+🛑 Hard blocks: PND_CYCLE_DETECTED, DEAD_TOKEN
+2026-01-19 01:57:11.86
+9af9ed7d
+User
+2026-01-19 00:57:11,862 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: Beast Meme Template | [HARD BLOCK] PND_CYCLE_DETECTED: Token did +225% pump then -...
+2026-01-19 01:57:12.12
+9af9ed7d
+User
+2026-01-19 00:57:12,119 - start_bot - WARNING - 🛑 HARD BLOCK: Beast Meme Template - HARD BLOCK: PND_CYCLE_DETECTED: Token did +225% pump then -65% dump - dead P&D token, DEAD_TOKEN: Only +0.0% gain ever (need ≥+35%) - token never pumped
