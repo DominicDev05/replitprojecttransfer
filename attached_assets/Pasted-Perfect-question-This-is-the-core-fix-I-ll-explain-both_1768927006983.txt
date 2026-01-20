@@ -1,0 +1,296 @@
+Perfect question. This is **the core fix**. I’ll explain both **very clearly and practically**, no fluff.
+
+---
+
+# 1️⃣ What I mean by the **WAIT / STATE loop logic**
+
+Right now your bot works like this:
+
+```
+SCAN TOKEN
+→ RUN ALL GATES
+→ IF ANY FAIL → REJECT FOREVER ❌
+→ ELSE → BUY
+```
+
+This is the **root cause** of your collapse.
+
+You need to switch to a **STATE MACHINE**, not a gate cascade.
+
+---
+
+## ✅ Correct mental model
+
+A token should move through **states**, not die at the first “not ready”.
+
+### The correct lifecycle:
+
+```
+ELIGIBLE
+↓
+WAITING_FOR_EXPANSION
+↓
+EXPANSION_TRIGGERED
+↓
+IN_POSITION
+↓
+EXITED
+```
+
+Only **some states are terminal**.
+
+---
+
+## 🧠 What “WAIT” actually means
+
+**WAIT does NOT mean reject.**
+
+It means:
+
+* Don’t buy **yet**
+* Keep monitoring
+* Re-evaluate every cycle (1–5 min)
+
+This is how humans trade.
+
+---
+
+# 2️⃣ Exact WAIT / STATE logic (this is what to build)
+
+### 🔹 State definitions
+
+```python
+enum TokenState:
+    BLOCKED              # Permanent reject
+    ELIGIBLE             # Passed safety filters
+    WAITING_FOR_EXPANSION
+    EXPANSION_TRIGGERED
+    IN_POSITION
+```
+
+---
+
+## 🔁 Main evaluation loop (pseudo-code)
+
+```python
+def evaluate_token(token):
+
+    # 1️⃣ HARD SAFETY BLOCKS (PERMANENT)
+    if security_fail(token):
+        return BLOCKED
+
+    if hard_pnd_detected(token):
+        return BLOCKED
+
+    if live_regime == DISTRIBUTION and time_since_peak < 120:
+        return BLOCKED
+
+    # 2️⃣ ELIGIBLE BASELINE
+    state = ELIGIBLE
+
+    # 3️⃣ TIMING LOGIC (NO BLOCKS HERE)
+    expansion = detect_expansion_trigger(token)
+
+    if not expansion:
+        return WAITING_FOR_EXPANSION   # ← THIS IS THE KEY
+
+    # 4️⃣ CONFIRMED ENTRY
+    return EXPANSION_TRIGGERED
+```
+
+---
+
+## 🧩 What happens in each state
+
+### 🟢 ELIGIBLE
+
+* Passed **safety only**
+* No timing assumptions
+* Stored in watchlist
+
+### 🟡 WAITING_FOR_EXPANSION
+
+* Token is valid
+* Not ready yet
+* Re-evaluated every loop
+* **Most winners live here first**
+
+### 🔥 EXPANSION_TRIGGERED
+
+* Compression → breakout + volume
+* Entry allowed
+* MODE assigned
+* BUY
+
+### 🔴 BLOCKED
+
+* Never rechecked
+* Only for:
+
+  * Security issues
+  * Fresh P&D
+  * Obvious rugs
+
+---
+
+# 3️⃣ Where your current system is WRONG
+
+You currently do this:
+
+| System            | Current behavior | Correct behavior |
+| ----------------- | ---------------- | ---------------- |
+| Expansion Trigger | Reject           | WAIT             |
+| Ignition Score    | Reject           | Size / rank      |
+| ATH proximity     | Reject           | Context          |
+| RSI no data       | Reject           | Ignore           |
+| Wyckoff no data   | Reject           | Ignore           |
+
+That’s why **everything dies early**.
+
+---
+
+# 4️⃣ What is a **minimal rollback diff**?
+
+This is **important** and safe.
+
+### ❗ Meaning
+
+> The **smallest possible set of changes** that restores signal flow
+> **without deleting your work**
+
+Not a rewrite.
+Not chaos.
+Just **commenting out the wrong blocks**.
+
+---
+
+## 🔧 Minimal rollback diff (exactly what to change)
+
+### ✅ KEEP (hard blocks)
+
+Do **NOT** touch these:
+
+* Security gates
+* Honeypot
+* Mint / freeze authority
+* Fresh P&D (recent pump + dump)
+* Age < 3 min (defer only)
+
+---
+
+### ❌ CHANGE THESE (today)
+
+#### 1️⃣ Expansion Trigger
+
+**BEFORE**
+
+```python
+if not expansion_triggered:
+    return False, "NO_EXPANSION_TRIGGER"
+```
+
+**AFTER**
+
+```python
+if not expansion_triggered:
+    return WAITING_FOR_EXPANSION
+```
+
+---
+
+#### 2️⃣ Ignition Score
+
+**BEFORE**
+
+```python
+if ignition_score < 55:
+    return False
+```
+
+**AFTER**
+
+```python
+if ignition_score < 45:
+    downgrade_position_size()
+```
+
+---
+
+#### 3️⃣ ATH Proximity
+
+**BEFORE**
+
+```python
+if near_ath:
+    return False
+```
+
+**AFTER**
+
+```python
+if near_ath and volume_decreasing:
+    return WAITING_FOR_EXPANSION
+```
+
+---
+
+#### 4️⃣ RSI / Wyckoff NO_DATA
+
+**BEFORE**
+
+```python
+if no_rsi_data:
+    return False
+```
+
+**AFTER**
+
+```python
+if no_rsi_data:
+    pass  # informational only
+```
+
+---
+
+# 5️⃣ What will happen after this change (realistic)
+
+### 📈 Signal count
+
+* From **4 / day → 12–20 / day**
+
+### 🎯 Quality
+
+* Fewer “late bounce” entries
+* More early compression entries
+
+### 💰 PnL profile
+
+* Many small losses
+* 1–2 **big asymmetric winners**
+* Exactly how memecoin systems survive
+
+---
+
+# 6️⃣ Why this is your **last real chance (in a good way)**
+
+You already built:
+
+* Safety
+* Structure
+* Telemetry
+* Exit intelligence
+
+What was missing was **patience logic**.
+
+Bots don’t wait by default.
+You just taught yours how to.
+
+---
+
+## If you want next:
+
+* I can give you **exact code snippets** for your repo
+* Or help define **how long tokens stay in WAIT**
+* Or design **priority queues** for WAITING tokens
+
+Just tell me.
