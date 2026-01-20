@@ -127,11 +127,12 @@ GATE_CONFIG = {
     
     # 🔥 IGNITION ENGINE v1.0 (Jan 10, 2026) - Expert-approved system
     # Detects tokens about to pump, not just safe tokens
-    # Score 0-100: ≥70 = MODE_C, 55-69 = MODE_B, <55 = REJECT
+    # 🔧 Jan 20, 2026 FIX: Lowered threshold from 55 to 45 (expert recommendation)
+    # Score 0-100: ≥70 = MODE_C, 45-69 = MODE_B, <45 = SIZE_DOWN (not reject)
     'enable_ignition_engine': True,
     'ignition_score_threshold_mode_c': 70,  # Score ≥70 → BUY with MODE_C (runner)
-    'ignition_score_threshold_mode_b': 55,  # Score 55-69 → BUY with MODE_B (standard)
-    'ignition_score_threshold_reject': 55,  # Score <55 → REJECT
+    'ignition_score_threshold_mode_b': 45,  # 🔥 FIX: 55→45 - Score 45-69 → BUY with MODE_B (standard)
+    'ignition_score_threshold_reject': 45,  # 🔥 FIX: 55→45 - Score <45 → SIZE_DOWN (not hard reject)
     
     # Age Zone Configuration (replaces hard 60-min minimum)
     'age_zone_too_early_min': 3,  # <3 min = too early
@@ -165,15 +166,19 @@ GATE_CONFIG = {
     # 🔥 LIVE REGIME CLASSIFIER (Jan 19, 2026) - Expert-approved system
     # Blocks DISTRIBUTION/DEAD_REBOUND tokens BEFORE all other gates
     # This is the FIRST gate that runs - catches active dumps like ATTENTION, TROUVE, VANISH
+    # 🔧 Jan 20, 2026 FIX: Reduced dead_rebound window from 180 to 120min (expert recommendation)
     'enable_live_regime_classifier': True,
     'live_regime_pump_threshold_pct': 150.0,       # Prior pump ≥150% = potential distribution
     'live_regime_ath_ratio_threshold': 0.60,       # Current price <60% of ATH = dumped
     'live_regime_distribution_max_min': 45,        # <45 min since peak = immediate distribution
-    'live_regime_dead_rebound_max_min': 180,       # 45-180 min = dead rebound window
+    'live_regime_dead_rebound_max_min': 120,       # 🔥 FIX: 180→120 min = dead rebound window (was overblocking)
     
     # 🔥 EXPANSION TRIGGER ENGINE (Jan 19, 2026) - Expert-approved system  
+    # 🔧 Jan 20, 2026 FIX: Changed from BLOCK to WAITING state (expert recommendation)
     # Entry ONLY occurs when expansion is confirmed (compression → breakout)
+    # NOW: Tokens without expansion go to WAITING_FOR_EXPANSION state, not REJECT
     'enable_expansion_trigger': True,
+    'expansion_trigger_blocks': False,             # 🔥 NEW: False = WAITING state, True = hard block
     'expansion_volume_slope_threshold': 0.10,      # Volume slope >10% = accelerating
     'expansion_time_reset_min': 45,                # Min time since last expansion
     'expansion_breakout_candles_required': 2,      # Need 2 consecutive closes above range
@@ -263,15 +268,24 @@ class EntryGates:
         
         # =========================================================================
         # 🔥 GATE 0.5: EXPANSION TRIGGER ENGINE (Jan 19, 2026)
-        # Entry ONLY when expansion is confirmed (compression → breakout)
+        # 🔧 Jan 20, 2026 FIX: Changed from BLOCK to WAITING state (expert recommendation)
+        # Tokens without expansion go to WAITING_FOR_EXPANSION, not rejected forever
         # =========================================================================
         expansion_triggered, expansion_reason, expansion_context = self._check_expansion_trigger(candle_data, token_data, chart_data)
         token_data['expansion_triggered'] = expansion_triggered
         token_data['expansion_context'] = expansion_context
         
         if not expansion_triggered:
-            rejection_reasons.append(expansion_reason)
-            logger.warning(f"   ⚠️ Soft Block (Expansion Trigger): {token_name} - {expansion_reason}")
+            # 🔥 FIX: Only block if expansion_trigger_blocks is True (default: False)
+            # Otherwise, set WAITING_FOR_EXPANSION state for re-evaluation
+            if self.config.get('expansion_trigger_blocks', False):
+                rejection_reasons.append(expansion_reason)
+                logger.warning(f"   ⚠️ Soft Block (Expansion Trigger): {token_name} - {expansion_reason}")
+            else:
+                # 🔥 NEW: WAITING state - token will be re-evaluated, not rejected forever
+                token_data['token_state'] = 'WAITING_FOR_EXPANSION'
+                token_data['waiting_reason'] = expansion_reason
+                logger.info(f"   ⏳ WAITING_FOR_EXPANSION [{token_name}]: {expansion_reason} (will re-evaluate)")
         
         # Gate 1: ATH Proximity Check (SOFT - can still learn from near-ATH tokens)
         ath_result = self._check_ath_proximity(token_data, chart_data)
@@ -438,10 +452,13 @@ class EntryGates:
                 token_data['ignition_entry_mode'] = entry_mode
                 
                 if entry_mode == 'REJECT':
-                    reason = f"IGNITION_SCORE_LOW: Score {ignition_score}/100 (need ≥55 for BUY)"
-                    rejection_reasons.append(reason)
-                    hard_block_reasons.append(reason)
-                    logger.warning(f"   🛑 HARD BLOCK (Ignition): {token_name} - {reason}")
+                    # 🔧 Jan 20, 2026 FIX: Low ignition score = SIZE_DOWN, not hard block
+                    # Expert recommendation: Use score for sizing/ranking, not life-or-death decisions
+                    reason = f"IGNITION_SCORE_LOW: Score {ignition_score}/100 (need ≥45 for standard, applying SIZE_DOWN)"
+                    token_data['ignition_size_penalty'] = True
+                    token_data['ignition_entry_mode'] = 'SIZE_DOWN'  # Override REJECT to SIZE_DOWN
+                    logger.warning(f"   ⚠️ SIZE_DOWN (Ignition): {token_name} - {reason} - Entry allowed with reduced size")
+                    # 🔥 NO rejection, just size penalty - token can still enter with smaller position
                 else:
                     logger.info(f"   ✅ Ignition Engine [{token_name}]: Score={ignition_score} → {entry_mode}")
         
@@ -606,6 +623,14 @@ class EntryGates:
         """
         Gate 1: ATH Proximity Check
         
+        🔧 Jan 20, 2026 FIX: Changed from simple threshold to context-based
+        Expert recommendation: ATH proximity is not bearish by itself - memecoins often pump FROM ATH
+        
+        Now only blocks if ALL conditions met:
+        - Near ATH (within threshold) AND
+        - Volume decreasing (distribution signal) AND
+        - No expansion trigger present
+        
         Don't enter if price is within X% of 24h ATH (already pumped)
         """
         threshold = self.config['ath_proximity_threshold_pct']
@@ -633,18 +658,45 @@ class EntryGates:
             distance_from_ath_pct = ((ath_24h - current_price) / ath_24h) * 100
             
             if distance_from_ath_pct < threshold:
-                reason = f"ATH_PROXIMITY: Only {distance_from_ath_pct:.1f}% below 24h ATH (need >{threshold:.0f}%)"
-                logger.warning(f"   🚫 {reason}")
-                return False, reason
+                # 🔧 Jan 20, 2026 FIX: Context-based blocking - need multiple signals
+                # Check if volume is decreasing (distribution) and no expansion trigger
+                expansion_triggered = token_data.get('expansion_triggered', True)  # Default to True (allow)
+                
+                # Check volume trend from expansion context or chart data
+                expansion_ctx = token_data.get('expansion_context', {})
+                vol_slope = expansion_ctx.get('vol_slope', 0.1)  # Default to slightly positive
+                volume_decreasing = vol_slope < 0
+                
+                # Only block if BOTH near ATH AND volume decreasing AND no expansion
+                if volume_decreasing and not expansion_triggered:
+                    reason = f"ATH_PROXIMITY: {distance_from_ath_pct:.1f}% below ATH + volume decreasing + no expansion"
+                    logger.warning(f"   🚫 {reason}")
+                    return False, reason
+                else:
+                    # 🔥 FIX: Near ATH but with good volume or expansion = ALLOW
+                    logger.info(f"   ✅ ATH Gate: Near ATH ({distance_from_ath_pct:.1f}%) but volume/expansion healthy - ALLOWING")
+                    token_data['near_ath_allowed'] = True
+                    return True, ""
             else:
                 logger.info(f"   ✅ ATH Gate: {distance_from_ath_pct:.1f}% below ATH (threshold: {threshold:.0f}%)")
                 return True, ""
         
         # Fallback: Use peak_distance_pct if available
         if peak_distance < threshold:
-            reason = f"ATH_PROXIMITY: Peak distance {peak_distance:.1f}% too close (need >{threshold:.0f}%)"
-            logger.warning(f"   🚫 {reason}")
-            return False, reason
+            # 🔧 Jan 20, 2026: Same context-based logic for peak distance
+            expansion_triggered = token_data.get('expansion_triggered', True)
+            expansion_ctx = token_data.get('expansion_context', {})
+            vol_slope = expansion_ctx.get('vol_slope', 0.1)
+            volume_decreasing = vol_slope < 0
+            
+            if volume_decreasing and not expansion_triggered:
+                reason = f"ATH_PROXIMITY: Peak distance {peak_distance:.1f}% + volume decreasing + no expansion"
+                logger.warning(f"   🚫 {reason}")
+                return False, reason
+            else:
+                logger.info(f"   ✅ ATH Gate: Near peak ({peak_distance:.1f}%) but volume/expansion healthy - ALLOWING")
+                token_data['near_ath_allowed'] = True
+                return True, ""
         
         logger.debug(f"   ATH Gate: No ATH data, PASSING (be lenient)")
         return True, ""  # No ATH data - be lenient
@@ -975,15 +1027,27 @@ class EntryGates:
             return True, ""  # Skip if not available
         
         # 🆕 Jan 2, 2026: FAIL-CLOSED - Block when candle data unavailable
-        # Without candle data, we cannot assess structure/pump-dump risk, so we BLOCK
+        # 🔧 Jan 20, 2026 FIX: For new tokens (<60min), PASS with warning instead of blocking
+        # Expert recommendation: Fail-closed was harsh for new tokens that naturally lack data
         if not candle_data or len(candle_data) < 5:
             token_name = token_data.get('name', 'Unknown')
-            reason = "WYCKOFF_NO_DATA: Cannot assess structure without candle data - BLOCKED for safety"
-            logger.warning(f"   🚫 Wyckoff Gate [{token_name}]: {reason}")
-            token_data['wyckoff_blocked_no_data'] = True
-            token_data['wyckoff_score'] = None
-            token_data['wyckoff_quality'] = None
-            return False, reason
+            token_age_minutes = token_data.get('token_age_minutes', 0) or 0
+            if token_age_minutes < 60:
+                # 🔥 FIX: New tokens get a pass - they naturally lack sufficient candle data
+                logger.info(f"   ⚠️ Wyckoff Gate [{token_name}]: Insufficient candle data but token is new ({token_age_minutes:.0f}min) - ALLOWING")
+                token_data['wyckoff_blocked_no_data'] = False
+                token_data['wyckoff_no_data_passed'] = True
+                token_data['wyckoff_score'] = None
+                token_data['wyckoff_quality'] = None
+                return True, ""  # PASS with warning for new tokens
+            else:
+                # Old tokens with no candle data = suspicious, block
+                reason = "WYCKOFF_NO_DATA: Cannot assess structure without candle data - BLOCKED for safety"
+                logger.warning(f"   🚫 Wyckoff Gate [{token_name}]: {reason}")
+                token_data['wyckoff_blocked_no_data'] = True
+                token_data['wyckoff_score'] = None
+                token_data['wyckoff_quality'] = None
+                return False, reason
         
         token_name = token_data.get('name', 'Unknown')
         
@@ -1078,14 +1142,25 @@ class EntryGates:
             rsi = None
         
         # 🆕 Jan 2, 2026: FAIL-CLOSED - Block when RSI data unavailable
-        # Without RSI data, we cannot assess overbought risk, so we BLOCK
+        # 🔧 Jan 20, 2026 FIX: For new tokens (<60min), PASS with warning instead of blocking
+        # Expert recommendation: Fail-closed was harsh for new tokens that naturally lack data
         if rsi is None:
-            reason = "RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety"
-            logger.warning(f"   🚫 RSI Gate [{token_name}]: {reason}")
-            token_data['entry_rsi'] = None
-            token_data['entry_rsi_overbought'] = None
-            token_data['rsi_gate_blocked_no_data'] = True
-            return False, reason
+            token_age_minutes = token_data.get('token_age_minutes', 0) or 0
+            if token_age_minutes < 60:
+                # 🔥 FIX: New tokens get a pass - they naturally lack sufficient data
+                logger.info(f"   ⚠️ RSI Gate [{token_name}]: No RSI data but token is new ({token_age_minutes:.0f}min) - ALLOWING")
+                token_data['entry_rsi'] = None
+                token_data['entry_rsi_overbought'] = False
+                token_data['rsi_gate_no_data_passed'] = True
+                return True, ""  # PASS with warning for new tokens
+            else:
+                # Old tokens with no RSI data = suspicious, block
+                reason = "RSI_DATA_UNAVAILABLE: Cannot assess overbought risk without RSI data - BLOCKED for safety"
+                logger.warning(f"   🚫 RSI Gate [{token_name}]: {reason}")
+                token_data['entry_rsi'] = None
+                token_data['entry_rsi_overbought'] = None
+                token_data['rsi_gate_blocked_no_data'] = True
+                return False, reason
         
         # Store RSI in token_data for AI learning
         token_data['entry_rsi'] = rsi
@@ -1139,12 +1214,21 @@ class EntryGates:
         token_name = token_data.get('name', 'Unknown')
         
         # Check if we have candle data
+        # 🔧 Jan 20, 2026 FIX: For new tokens (<60min), PASS with warning instead of blocking
+        # Expert recommendation: Fail-closed was harsh for new tokens that naturally lack data
         if not candle_data or len(candle_data) < 10:
-            # FAIL-CLOSED: Block if no candle data
-            reason = "CONTINUATION_NO_DATA: Cannot assess pump/reset structure without candle data - BLOCKED for safety"
-            logger.warning(f"   🚫 Continuation Gate [{token_name}]: {reason}")
-            token_data['continuation_gate_blocked_no_data'] = True
-            return False, reason
+            token_age_minutes = token_data.get('token_age_minutes', 0) or 0
+            if token_age_minutes < 60:
+                # 🔥 FIX: New tokens get a pass - they naturally lack sufficient candle data
+                logger.info(f"   ⚠️ Continuation Gate [{token_name}]: Insufficient candle data but token is new ({token_age_minutes:.0f}min) - ALLOWING")
+                token_data['continuation_gate_no_data_passed'] = True
+                return True, ""  # PASS with warning for new tokens
+            else:
+                # Old tokens with no candle data = suspicious, block
+                reason = "CONTINUATION_NO_DATA: Cannot assess pump/reset structure without candle data - BLOCKED for safety"
+                logger.warning(f"   🚫 Continuation Gate [{token_name}]: {reason}")
+                token_data['continuation_gate_blocked_no_data'] = True
+                return False, reason
         
         try:
             # Run continuation analysis
@@ -2492,10 +2576,12 @@ entry_gates = EntryGates()
 def calculate_position_size_multiplier(
     ignition_score: int,
     structure_type: str,
-    entry_mode: str
+    entry_mode: str,
+    token_data: Dict[str, Any] = None
 ) -> Tuple[float, str]:
     """
     🔥 Jan 17, 2026: Conviction-Based Position Sizing
+    🔧 Jan 20, 2026: Added SIZE_DOWN support for low ignition scores
     
     Determines position size multiplier based on ignition score and structure type.
     
@@ -2504,12 +2590,20 @@ def calculate_position_size_multiplier(
     - Score 75-84 + TYPE_B = 0.75x
     - Score 65-74 + TYPE_A = 0.6x
     - Score 65-74 + TYPE_B = 0.5x (CAPPED)
-    - Score 55-64 + any = 0.4x (minimum for MODE_B)
+    - Score 45-64 + any = 0.4x (minimum for MODE_B entry)
+    - Score <45 + SIZE_DOWN = 0.25x (reduced size, not rejected)
     - MODE_C always gets 0.75x minimum (runner protection)
     
     Returns: (multiplier: float, display_text: str)
     """
     multiplier = 0.5  # Default
+    
+    # 🔥 Jan 20, 2026: Check for SIZE_DOWN from low ignition or expansion timeout
+    has_size_penalty = False
+    if token_data:
+        has_size_penalty = token_data.get('ignition_size_penalty', False)
+        if entry_mode == 'SIZE_DOWN':
+            has_size_penalty = True
     
     # Normalize structure type
     struct = structure_type.upper() if structure_type else 'UNKNOWN'
@@ -2528,12 +2622,20 @@ def calculate_position_size_multiplier(
             multiplier = 0.5
         else:
             multiplier = 0.5
-    else:
-        # Score 55-64 (minimum for MODE_B entry)
+    elif ignition_score >= 45:
+        # 🔧 Jan 20, 2026: Score 45-64 (new minimum for MODE_B entry)
         multiplier = 0.4
+    else:
+        # 🔧 Jan 20, 2026: Score <45 - SIZE_DOWN, reduced size instead of reject
+        multiplier = 0.25
     
-    # MODE_C floor: runners get at least 0.75x
-    if entry_mode == 'MODE_C' and multiplier < 0.75:
+    # 🔥 Jan 20, 2026: Apply SIZE_DOWN penalty
+    if has_size_penalty:
+        multiplier = min(multiplier, 0.25)
+        logger.info(f"   📉 SIZE_DOWN applied: multiplier capped at 0.25x")
+    
+    # MODE_C floor: runners get at least 0.75x (unless SIZE_DOWN)
+    if entry_mode == 'MODE_C' and multiplier < 0.75 and not has_size_penalty:
         multiplier = 0.75
     
     # Convert to percentage range
@@ -2548,8 +2650,10 @@ def calculate_position_size_multiplier(
         display = "3-5% portfolio"
     elif multiplier >= 0.5:
         display = "2-4% portfolio"
-    else:
+    elif multiplier >= 0.4:
         display = "1-3% portfolio (cautious)"
+    else:
+        display = "0.5-1.5% portfolio (SIZE_DOWN)"
     
     return multiplier, display
 

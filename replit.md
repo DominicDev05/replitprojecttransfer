@@ -22,10 +22,18 @@ The system utilizes a multi-stage pipeline for token discovery, filtering, liqui
 
 **Smart Entry Gates**: A pre-SuperAI filtering system prevents entries into tokens exhibiting high ATH, lacking minimum volume, or displaying unfavorable price action. This includes checks for RSI overbought conditions, Wyckoff-Lite accumulation/distribution, continuation probability, and distribution phase detection, blocking tokens without proper structure.
 
-**Ignition Engine**: This system focuses on identifying tokens poised to pump, based on an "Ignition Score" (0-100). The score comprises Energy (volume, buyer pressure), Breakout (price action), Freshness (age, prior pumps), and Supply (holder distribution). Scores determine entry modes (MODE_C for high scores, MODE_B for standard) or outright rejection. A "NEGATIVE OVERRIDE" blocks vertical pumps without a base.
+**Ignition Engine**: This system focuses on identifying tokens poised to pump, based on an "Ignition Score" (0-100). The score comprises Energy (volume, buyer pressure), Breakout (price action), Freshness (age, prior pumps), and Supply (holder distribution). Scores determine entry modes (MODE_C for high scores ≥70, MODE_B for scores ≥45). A "NEGATIVE OVERRIDE" blocks vertical pumps without a base.
+
+**🔥 Signal Starvation Fix (Jan 20, 2026)**: Comprehensive expert-recommended fixes to increase signal volume from ~1-2/day to 10-15/day:
+- **Expansion Trigger → WAITING State**: Tokens without expansion trigger now enter WAITING_FOR_EXPANSION state instead of being rejected. They are re-evaluated every 60 seconds for up to 10 minutes.
+- **Ignition Score Threshold Lowered**: 55→45 for MODE_B acceptance. Low scores (<45) now apply SIZE_DOWN penalty (0.25x position) instead of hard rejection.
+- **Dead Rebound Window Reduced**: 180min→120min to reduce overblocking of recovering tokens.
+- **ATH Proximity Context-Based**: Only blocks if near ATH AND volume decreasing AND no expansion trigger. Tokens near ATH with healthy volume pass.
+- **NO_DATA Fail-Open for New Tokens**: RSI/Wyckoff/Continuation gates pass with warning for tokens <60min old instead of hard blocking.
+- **SIZE_DOWN Propagation**: Full end-to-end propagation of SIZE_DOWN mode from entry_gates through unified_sender with logging for validation. Expansion timeout also applies SIZE_DOWN penalty.
 
 **Age Zone System**: Tokens are categorized into age zones (TOO_EARLY, EARLY_ZONE, CORE_ZONE, MATURE_ZONE, LATE_ZONE) with specific rules for each.
-**Defer Queue System**: Tokens in the "TOO_EARLY" zone are deferred for re-evaluation after aging, preventing premature blocking.
+**Defer Queue System**: Extended to handle both TOO_EARLY tokens and WAITING_FOR_EXPANSION tokens. Re-evaluates deferred tokens periodically.
 **Dead Token Filter**: Blocks old tokens that never achieved significant price appreciation.
 **Pump History Killer**: Hard blocks tokens with past extreme pump-and-dump cycles.
 **Lifetime P&D Gate (Gate 0.1)**: Added Jan 20, 2026 - Scans full token lifetime history (via DexPaprika 1h candles) to detect 180%+ pump followed by 60%+ dump patterns. Uses rolling scan algorithm: for each candle as potential peak, checks pump from rolling min to peak, then verifies a 60%+ drawdown occurred AFTER the peak. Blocks repeat P&D tokens that slipped through the 4-hour lookback window. Passes new tokens (<30min) and API errors safely.

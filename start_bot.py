@@ -516,6 +516,13 @@ async def main():
                     t['defer_recheck'] = False
                     t['defer_reason'] = None
                     
+                    # 🔥 Jan 20, 2026: Clear token_state for re-evaluation
+                    # This allows the entry gates to re-evaluate expansion trigger fresh
+                    if t.get('token_state') == 'WAITING_FOR_EXPANSION':
+                        t['is_expansion_recheck'] = True
+                        t['token_state'] = None  # Clear state so gates re-evaluate
+                        logger.info(f"   🔄 EXPANSION RECHECK: {t.get('name', 'Unknown')} - clearing state for re-evaluation")
+                    
                     # 🔥 FIXED: Use robust helper that handles ms vs s timestamps
                     original_created_at = t.get('created_at') or t.get('createdAt')
                     if original_created_at:
@@ -1050,7 +1057,8 @@ async def main():
                                 deferred_tokens[token_address] = {
                                     'token_data': token_data.copy(),
                                     'defer_until': defer_until,
-                                    'discovered_at': current_time
+                                    'discovered_at': current_time,
+                                    'defer_type': 'AGE_ZONE'
                                 }
                                 logger.info(f"   ⏳ DEFERRED: {token_name} - will recheck in {time_until_ready + 15:.0f}s (when token is >3min old)")
                                 logger.info(f"   📋 Defer queue size: {len(deferred_tokens)}")
@@ -1058,6 +1066,38 @@ async def main():
                                 # Don't add to 24h memory - allow recheck
                                 # Don't add to processed_tokens - allow immediate requeue if discovered again
                                 continue  # Skip to next token for now
+                            
+                            # 🔥 Jan 20, 2026: WAITING_FOR_EXPANSION state - expert recommendation
+                            # Tokens waiting for expansion get added to recheck queue instead of being rejected
+                            # This allows early entry when the expansion trigger fires
+                            if token_data.get('token_state') == 'WAITING_FOR_EXPANSION':
+                                # Add to defer queue for expansion re-evaluation every 60 seconds
+                                defer_until = current_time + 60  # Re-check in 1 minute
+                                max_wait_time = 600  # Max 10 minutes waiting for expansion
+                                
+                                # Check if already in queue (update defer time) or new addition
+                                existing_defer = deferred_tokens.get(token_address, {})
+                                first_discovered = existing_defer.get('discovered_at', current_time)
+                                wait_time = current_time - first_discovered
+                                
+                                if wait_time > max_wait_time:
+                                    # Waited too long for expansion - allow entry anyway with reduced size
+                                    logger.warning(f"   ⏰ EXPANSION TIMEOUT: {token_name} - waited {wait_time/60:.1f}min for expansion, allowing entry with SIZE_DOWN")
+                                    token_data['expansion_timeout'] = True
+                                    token_data['ignition_size_penalty'] = True
+                                    token_data['ignition_entry_mode'] = 'SIZE_DOWN'  # 🔥 Ensure SIZE_DOWN is honored downstream
+                                    # Continue to SuperAI instead of blocking
+                                else:
+                                    deferred_tokens[token_address] = {
+                                        'token_data': token_data.copy(),
+                                        'defer_until': defer_until,
+                                        'discovered_at': first_discovered,
+                                        'defer_type': 'WAITING_FOR_EXPANSION',
+                                        'waiting_reason': token_data.get('waiting_reason', 'No expansion trigger yet')
+                                    }
+                                    logger.info(f"   ⏳ WAITING_FOR_EXPANSION: {token_name} - will re-check in 60s (waited {wait_time/60:.1f}min)")
+                                    logger.info(f"   📋 Expansion wait queue size: {len([d for d in deferred_tokens.values() if d.get('defer_type') == 'WAITING_FOR_EXPANSION'])}")
+                                    continue  # Skip to next token for now
                             
                             # 🔥 Jan 3, 2026 CRITICAL FIX: Hard blocks skip ALL signals (not just BUY)
                             # This prevents LEARNING signals from bypassing safety-critical gates

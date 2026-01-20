@@ -1612,13 +1612,19 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
     risk_display = "🔴" * risk_level + "⚪" * (5 - risk_level)
     
     # 🔥 Jan 17, 2026: Conviction-Based Position Sizing
+    # 🔧 Jan 20, 2026: Added SIZE_DOWN support for low ignition scores and expansion timeouts
     ignition_score = token_data.get('ignition_score', 60)
     structure_type = token_data.get('structure_type', 'UNKNOWN')
-    entry_mode = token_data.get('entry_mode', 'MODE_B')
+    # 🔥 Jan 20: Check ignition_entry_mode first for SIZE_DOWN mode
+    entry_mode = token_data.get('ignition_entry_mode', token_data.get('entry_mode', 'MODE_B'))
     
     try:
         from entry_gates import calculate_position_size_multiplier
-        _, position_size_display = calculate_position_size_multiplier(ignition_score, structure_type, entry_mode)
+        # 🔥 Jan 20, 2026: Pass token_data for SIZE_DOWN penalty support
+        _, position_size_display = calculate_position_size_multiplier(ignition_score, structure_type, entry_mode, token_data)
+        # 🔥 Jan 20: Log SIZE_DOWN application for validation
+        if entry_mode == 'SIZE_DOWN' or token_data.get('ignition_size_penalty'):
+            logger.info(f"   📉 SIZE_DOWN: {token_data.get('name', 'Unknown')} position={position_size_display} (entry_mode={entry_mode}, penalty={token_data.get('ignition_size_penalty', False)})")
     except ImportError:
         position_size_display = "3-7% portfolio"  # Fallback
     
