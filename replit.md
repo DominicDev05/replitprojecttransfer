@@ -28,6 +28,7 @@ The system utilizes a multi-stage pipeline for token discovery, filtering, liqui
 **Defer Queue System**: Tokens in the "TOO_EARLY" zone are deferred for re-evaluation after aging, preventing premature blocking.
 **Dead Token Filter**: Blocks old tokens that never achieved significant price appreciation.
 **Pump History Killer**: Hard blocks tokens with past extreme pump-and-dump cycles.
+**Lifetime P&D Gate (Gate 0.1)**: Added Jan 20, 2026 - Scans full token lifetime history (via DexPaprika 1h candles) to detect 180%+ pump followed by 60%+ dump patterns. Uses rolling scan algorithm: for each candle as potential peak, checks pump from rolling min to peak, then verifies a 60%+ drawdown occurred AFTER the peak. Blocks repeat P&D tokens that slipped through the 4-hour lookback window. Passes new tokens (<30min) and API errors safely.
 
 **Critical Entry Gate Fixes**: Enhanced gates to block tokens with recent rapid pumps or historical pump-and-dump patterns, and tightened speed thresholds. Gates operate in a "fail-closed" mode for missing data, especially for older tokens.
 
