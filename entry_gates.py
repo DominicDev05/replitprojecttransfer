@@ -48,6 +48,14 @@ except ImportError:
     CONTINUATION_GATE_AVAILABLE = False
     logger.warning("⚠️ continuation_gate not available - Late-stage pump filtering disabled")
 
+try:
+    import requests
+    from datetime import datetime, timedelta
+    REQUESTS_AVAILABLE = True
+except ImportError:
+    REQUESTS_AVAILABLE = False
+    logger.warning("⚠️ requests not available - Lifetime P&D check disabled")
+
 # Gate Configuration
 GATE_CONFIG = {
     # ATH Proximity Gate: Block if price is within X% of 24h ATH
@@ -169,6 +177,15 @@ GATE_CONFIG = {
     'expansion_volume_slope_threshold': 0.10,      # Volume slope >10% = accelerating
     'expansion_time_reset_min': 45,                # Min time since last expansion
     'expansion_breakout_candles_required': 2,      # Need 2 consecutive closes above range
+    
+    # 🔥 LIFETIME P&D GATE (Jan 20, 2026) - CRITICAL EMERGENCY FIX
+    # Blocks tokens that have EVER had a 180%+ pump followed by 60%+ dump in their lifetime
+    # This catches repeat P&D tokens like ragebait, ai67x, TRUMP, SR that slip through
+    # recent-only P&D checks. Uses 1h candles to scan up to 15 days of history.
+    'enable_lifetime_pnd_gate': True,
+    'lifetime_pnd_pump_threshold_pct': 180.0,      # Pump ≥180% = major pump
+    'lifetime_pnd_dump_threshold_pct': -60.0,      # Dump ≤-60% from peak = confirmed dump
+    'lifetime_pnd_min_age_minutes': 30,            # Only check tokens >30 min old (need history)
 }
 
 
@@ -227,6 +244,22 @@ class EntryGates:
             logger.warning(f"   🛑 HARD BLOCK (Live Regime): {token_name} - {regime} - No signal will be sent")
         else:
             logger.info(f"   ✅ Live Regime [{token_name}]: {regime}")
+        
+        # =========================================================================
+        # 🔥 GATE 0.1: LIFETIME P&D GATE (Jan 20, 2026) - CRITICAL EMERGENCY FIX
+        # Blocks tokens that have EVER had a 180%+ pump followed by 60%+ dump
+        # This catches repeat P&D tokens like ragebait, ai67x, TRUMP, SR
+        # =========================================================================
+        token_address = token_data.get('address') or token_data.get('token_address') or token_data.get('contract_address')
+        lifetime_pnd_passed, lifetime_pnd_reason, lifetime_pnd_data = self._check_lifetime_pnd(token_address, token_data)
+        token_data['lifetime_pnd_data'] = lifetime_pnd_data
+        
+        if not lifetime_pnd_passed:
+            rejection_reasons.append(lifetime_pnd_reason)
+            hard_block_reasons.append(lifetime_pnd_reason)
+            logger.warning(f"   🛑 HARD BLOCK (Lifetime P&D): {token_name} - {lifetime_pnd_reason} - No signal will be sent")
+        else:
+            logger.info(f"   ✅ Lifetime P&D Check [{token_name}]: PASS")
         
         # =========================================================================
         # 🔥 GATE 0.5: EXPANSION TRIGGER ENGINE (Jan 19, 2026)
@@ -1523,6 +1556,173 @@ class EntryGates:
         except Exception as e:
             logger.error(f"   ❌ P&D History gate error: {e}")
             return False, f"PND_HISTORY_ERROR: Gate failed - blocking for safety: {e}"
+    
+    def _check_lifetime_pnd(
+        self,
+        token_address: Optional[str],
+        token_data: Dict[str, Any]
+    ) -> Tuple[bool, str, Dict[str, Any]]:
+        """
+        🔥 GATE 0.1: LIFETIME P&D GATE (Jan 20, 2026) - CRITICAL EMERGENCY FIX
+        
+        Checks the ENTIRE token lifetime for any 180%+ pump followed by 60%+ dump.
+        This catches repeat pump-and-dump tokens that slip through recent-only checks.
+        
+        Problem: ragebait, ai67x, TRUMP, SR all had P&D cycles in their history
+        that happened BEFORE the 4-hour lookback window of the regular P&D gate.
+        
+        Solution: Use 1h candles from DexPaprika (366 candles = ~15 days) to scan
+        full token history for the P&D pattern. Uses sync requests to avoid async issues.
+        
+        Returns: (passed, reason, data_dict)
+        """
+        result_data = {
+            'checked': False,
+            'lifetime_pump_pct': 0.0,
+            'lifetime_dump_pct': 0.0,
+            'had_lifetime_pnd': False,
+            'peak_time': None,
+            'error': None
+        }
+        
+        if not self.config.get('enable_lifetime_pnd_gate', True):
+            return True, "", result_data
+        
+        token_name = token_data.get('name', 'Unknown')
+        token_age_minutes = token_data.get('token_age_minutes', 0) or 0
+        min_age = self.config.get('lifetime_pnd_min_age_minutes', 30)
+        
+        if token_age_minutes < min_age:
+            logger.info(f"   ✅ Lifetime P&D Gate [{token_name}]: Token too new ({token_age_minutes:.0f}min < {min_age}min), PASS")
+            return True, "", result_data
+        
+        if not token_address:
+            reason = "LIFETIME_PND_NO_ADDRESS: No token address provided - BLOCKED for safety"
+            logger.warning(f"   🚫 Lifetime P&D Gate [{token_name}]: {reason}")
+            result_data['error'] = 'no_address'
+            return False, reason, result_data
+        
+        if not REQUESTS_AVAILABLE:
+            logger.warning(f"   ⚠️ Lifetime P&D Gate [{token_name}]: requests module unavailable, skipping (PASS)")
+            return True, "", result_data
+        
+        try:
+            pool_url = f"https://api.dexpaprika.com/networks/solana/tokens/{token_address}/pools"
+            pool_resp = requests.get(pool_url, params={"limit": 5, "orderBy": "volume_usd"}, timeout=15)
+            
+            if pool_resp.status_code != 200:
+                logger.debug(f"   ⚠️ Lifetime P&D Gate [{token_name}]: No pool found, skipping (PASS)")
+                return True, "", result_data
+            
+            pools_data = pool_resp.json()
+            pools = pools_data.get('pools', []) if isinstance(pools_data, dict) else pools_data
+            if not pools or len(pools) == 0:
+                logger.debug(f"   ⚠️ Lifetime P&D Gate [{token_name}]: Empty pools, skipping (PASS)")
+                return True, "", result_data
+            
+            pool_address = pools[0].get('id') or pools[0].get('address')
+            if not pool_address:
+                return True, "", result_data
+            
+            start_time = datetime.utcnow() - timedelta(hours=366)
+            end_time = datetime.utcnow()
+            
+            ohlcv_url = f"https://api.dexpaprika.com/networks/solana/pools/{pool_address}/ohlcv"
+            ohlcv_resp = requests.get(ohlcv_url, params={
+                "start": int(start_time.timestamp()),
+                "end": int(end_time.timestamp()),
+                "interval": "1h",
+                "limit": 366
+            }, timeout=20)
+            
+            if ohlcv_resp.status_code != 200:
+                logger.debug(f"   ⚠️ Lifetime P&D Gate [{token_name}]: OHLCV fetch failed, skipping (PASS)")
+                return True, "", result_data
+            
+            raw_candles = ohlcv_resp.json()
+            if not raw_candles or not isinstance(raw_candles, list) or len(raw_candles) < 5:
+                logger.info(f"   ✅ Lifetime P&D Gate [{token_name}]: Insufficient hourly data ({len(raw_candles) if raw_candles else 0} candles), PASS")
+                return True, "", result_data
+            
+            result_data['checked'] = True
+            result_data['candle_count'] = len(raw_candles)
+            
+            prices = []
+            highs = []
+            timestamps = []
+            for c in raw_candles:
+                try:
+                    close_val = float(c.get('close', 0) or 0)
+                    high_val = float(c.get('high', 0) or 0)
+                    ts = c.get('time_open') or c.get('timestamp') or ''
+                    if close_val > 0:
+                        prices.append(close_val)
+                        highs.append(high_val if high_val > 0 else close_val)
+                        timestamps.append(str(ts))
+                except (ValueError, TypeError):
+                    continue
+            
+            if not prices or len(prices) < 5:
+                return True, "", result_data
+            
+            pump_threshold = self.config.get('lifetime_pnd_pump_threshold_pct', 180.0)
+            dump_threshold_pct = abs(self.config.get('lifetime_pnd_dump_threshold_pct', -60.0))
+            
+            found_pnd = False
+            best_pump_pct = 0.0
+            best_dump_pct = 0.0
+            peak_time = None
+            peak_idx = 0
+            
+            for i in range(len(prices)):
+                rolling_min = min(prices[:i+1]) if i > 0 else prices[0]
+                current_high = highs[i]
+                
+                if rolling_min <= 0:
+                    continue
+                    
+                pump_pct = ((current_high - rolling_min) / rolling_min) * 100
+                
+                if pump_pct >= pump_threshold:
+                    if i < len(prices) - 3:
+                        post_peak_prices = prices[i+1:]
+                        if post_peak_prices:
+                            lowest_after_peak = min(post_peak_prices)
+                            dump_pct = ((lowest_after_peak - current_high) / current_high) * 100
+                            
+                            if dump_pct <= -dump_threshold_pct:
+                                if pump_pct > best_pump_pct:
+                                    best_pump_pct = pump_pct
+                                    best_dump_pct = dump_pct
+                                    peak_idx = i
+                                    peak_time = timestamps[i] if i < len(timestamps) else None
+                                    found_pnd = True
+            
+            result_data['lifetime_pump_pct'] = best_pump_pct
+            result_data['lifetime_dump_pct'] = best_dump_pct
+            result_data['peak_idx'] = peak_idx
+            result_data['peak_time'] = peak_time
+            result_data['candles_since_peak'] = len(prices) - peak_idx - 1 if peak_idx > 0 else 0
+            result_data['had_lifetime_pnd'] = found_pnd
+            
+            logger.info(f"   🔍 [LIFETIME_PND_CHECK] {token_name}: pump_pct={best_pump_pct:+.0f}%, dump_pct={best_dump_pct:+.0f}%, peak_time={peak_time}, pattern_found={found_pnd}")
+            
+            if found_pnd:
+                reason = f"LIFETIME_PND_DETECTED: Token had +{best_pump_pct:.0f}% pump then {best_dump_pct:.0f}% dump at idx {peak_idx} - BLOCKED (repeat P&D)"
+                logger.warning(f"   🔥 [LIFETIME_PND_GATE | BLOCK] {token_name}: {reason}")
+                return False, reason, result_data
+            
+            logger.info(f"   ✅ [LIFETIME_PND_GATE | PASS] {token_name}: No P&D pattern found (thresholds: +{pump_threshold:.0f}%/{dump_threshold_pct:.0f}%)")
+            return True, "", result_data
+            
+        except requests.exceptions.Timeout:
+            logger.warning(f"   ⚠️ Lifetime P&D Gate [{token_name}]: API timeout, skipping (PASS)")
+            result_data['error'] = 'timeout'
+            return True, "", result_data
+        except Exception as e:
+            logger.error(f"   ❌ Lifetime P&D Gate error for {token_name}: {e}")
+            result_data['error'] = str(e)
+            return True, "", result_data
     
     def _classify_live_regime(
         self,
