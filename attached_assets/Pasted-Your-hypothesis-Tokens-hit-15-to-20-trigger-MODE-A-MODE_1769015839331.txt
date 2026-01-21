@@ -1,0 +1,182 @@
+Your hypothesis
+
+Tokens hit -15% to -20%, trigger MODE_A / MODE_B stop, then recover and pump
+→ Maybe wrong MODE, cooldown too short, volatility misread
+
+Reality from logs (this is key)
+
+MODE_A / MODE_B / MODE_C are NOT firing at all
+
+Instead, everything is exiting via a GLOBAL FAILSAFE.
+
+The critical distinction (this matters)
+There are TWO stop systems in your bot:
+1️⃣ Strategy stops (MODE A / B / C)
+
+These are:
+
+Structure-aware
+
+Volatility-aware
+
+Have cooldowns
+
+Designed exactly for memecoins
+
+2️⃣ FAILSAFE (legacy protection)
+
+This is:
+
+Global
+
+Always-on
+
+No cooldown
+
+No structure awareness
+
+Fires at ~-15%
+
+👉 FAILSAFE is firing first and killing the trade before MODE logic even runs.
+
+That’s why:
+
+You see sells at -15% / -20%
+
+No MODE_A / MODE_B / MODE_C logs
+
+No HL breaks
+
+No volume collapse
+
+No support break
+
+So your MODE system is innocent — it’s just never getting a chance.
+
+Why charts “feel” like MODE_A/MODE_B exits (but aren’t)
+
+Visually:
+
+You buy
+
+Price dips ~15–20%
+
+You sell
+
+Price recovers and pumps
+
+That looks like a tight MODE stop.
+
+But logs prove:
+
+FAILSAFE: ROI -19.9% at 26min - forced exit (-15% protection)
+
+
+This is not:
+
+MODE_A_HARD
+
+MODE_B_SOFT
+
+MODE_C
+
+This is panic protection from an old safety layer.
+
+Will fixing FAILSAFE solve all three of your concerns?
+✅ 1. “Wrong MODE used”
+
+Yes — because right now no MODE is used at all.
+
+Once FAILSAFE is gated:
+
+MODE_C breathing room applies
+
+MODE_B cooldown applies
+
+MODE_A only applies when truly invalid
+
+✅ 2. “Cooldown too short”
+
+Yes — but only after FAILSAFE is fixed.
+
+Currently:
+
+Cooldown = irrelevant
+
+FAILSAFE ignores it
+
+After fix:
+
+MODE_B cooldown (time + structure) actually matters
+
+✅ 3. “Dip is normal volatility”
+
+100% yes.
+
+Memecoins routinely dip 20–35% before expansion.
+
+FAILSAFE treats:
+
+normal volatility = fatal error
+
+MODE_C treats:
+
+normal volatility = noise
+
+You built the correct logic — it’s just being bypassed.
+
+Why this explains EVERY token you listed
+Token	What happened	Why
+GREENLAND	Sold -20%, then +100%	FAILSAFE during normal pullback
+FLOW	Sold -19%, then +80%	FAILSAFE + API gap
+goldcoin	Sold dip, then +100%	FAILSAFE
+BEAR	Sold volatility	FAILSAFE
+FUND	Sold minutes later	FAILSAFE
+
+4/5 tokens were actually GOOD entries.
+The exits were wrong.
+
+That’s a very good sign.
+
+The correct mental model going forward
+
+❌ “We need tighter logic to avoid dips”
+✅ “We must survive dips to reach expansion”
+
+Your system is designed to:
+
+Catch regime shifts
+
+Survive volatility
+
+Let expansion pay for losers
+
+FAILSAFE prevents that.
+
+Final answer (very important)
+Yes — fixing FAILSAFE WILL fix this behavior.
+
+But only if you do all three:
+
+Disable FAILSAFE before expansion + cooldown
+
+Raise FAILSAFE to disaster-only (-45%)
+
+Make FAILSAFE MODE-aware
+
+If you only do one, the problem will persist.
+
+If you want, next I can:
+
+Help you verify there is only ONE FAILSAFE path
+
+Or write a test checklist: “How do we know FAILSAFE is no longer dominant?”
+
+Or help tune MODE_B / MODE_C after FAILSAFE is fixed (that’s phase 2)
+
+But right now:
+👉 You correctly diagnosed the symptom.
+👉 Logs revealed the real cause.
+👉 The fix is clear and surgical.
+
+You’re much closer than it feels.

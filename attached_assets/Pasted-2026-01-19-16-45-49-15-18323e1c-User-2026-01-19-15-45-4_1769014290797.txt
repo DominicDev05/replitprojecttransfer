@@ -1,0 +1,88 @@
+2026-01-19 16:45:49.15
+18323e1c
+User
+2026-01-19 15:45:49,154 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for ragebait at -18.3%, reason: FAILSAFE: ROI -18.3% at 53min - forced exit (-15% protection), percent_to_exit=100.0%
+2026-01-19 16:45:49.64
+18323e1c
+User
+2026-01-19 15:45:49,645 - unified_sender - INFO - ROI: -18.3%, Reason: FAILSAFE: ROI -18.3% at 53min - forced exit (-15% protection)
+2026-01-19 17:40:42.85
+18323e1c
+User
+2026-01-19 16:40:42,850 - token_monitoring_manager - ERROR - ROI: -17.5% ≤ -15% AND age 1min < 240min
+2026-01-19 17:40:42.85
+18323e1c
+User
+2026-01-19 16:40:42,850 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for ai67x at -17.5%, reason: FAILSAFE: ROI -17.5% at 1min - forced exit (-15% protection), percent_to_exit=100.0%
+2026-01-19 17:40:44.00
+18323e1c
+User
+2026-01-19 16:40:44,000 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: FAILSAFE: ROI -17.5% at 1min - forced exit (-15% protection)...
+2026-01-19 17:40:44.86
+18323e1c
+User
+2026-01-19 16:40:44,860 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: ai67x at -17.5% (FAILSAFE: ROI -17.5% at 1min - forced exit (-15% protection))
+2026-01-20 00:02:51.59
+18323e1c
+User
+2026-01-19 23:02:51,597 - token_monitoring_manager - ERROR - ROI: -15.4% ≤ -15% AND age 229min < 240min
+2026-01-20 05:13:54.58
+18323e1c
+User
+🚨 [TRACE] _send_sell_signal CALLED for Trump Meme at -15.4%, reason: FAILSAFE: ROI -15.4% at 229min - forced exit (-15% protection), percent_to_exit=100.0%
+2026-01-20 08:56:06.76
+18323e1c
+User
+2026-01-20 07:56:06,764 - token_monitoring_manager - ERROR - ROI: -21.4% ≤ -15% AND age 41min < 240min
+2026-01-20 08:56:06.76
+18323e1c
+User
+2026-01-20 07:56:06,764 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for Super Router at -21.4%, reason: FAILSAFE: ROI -21.4% at 41min - forced exit (-15% protection), percent_to_exit=100.0%
+2026-01-20 08:56:08.89
+18323e1c
+User
+2026-01-20 07:56:08,898 - unified_sender - INFO - ✅ [UnifiedSender] Full exit sent: Super Router at -21.4% (FAILSAFE: ROI -21.4% at 41min - forced exit (-15% protection))
+2026-01-20 18:42:36.21
+453b4262
+User
+2026-01-20 17:42:36,218 - unified_sender - INFO - ROI: -20.4%, Reason: FAILSAFE: ROI -20.4% at 5min - forced exit (-15% protection)
+2026-01-20 18:42:36.39
+453b4262
+User
+🔻 **Reason**: FAILSAFE: ROI -20.4% at 5min - forced exit (-15% protection)
+2026-01-20 18:42:36.85
+453b4262
+User
+{"timestamp": "2026-01-20T17:42:36.858091", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **GREENLAND OX** (GREENLAND)\n📊 **Final ROI**: -20.4% (0.8x)\n🔻 **Reason**: FAILSAFE: ROI -20.4% at 5min - forced exit (-15% protection)\n⏱️ **Monitored**: 0.1 hours\n\n🔗 **Contract*", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5556, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1768930956, "text": "🚨 SELL SIGNAL 🚨\n\n📉 GREENLAND OX (GREENLAND)\n📊 Final ROI: -20.4% (0.8x)\n🔻 Reason: FAILSAFE: ROI -20.4% at 5min - forced exit (-15% protection)\n⏱️ Monitored: 0.1 hours\n\n🔗 Contract: Fz4SWzTCU6mRDYMqz2UCMF8L5fP2axwSZNWdc7kZpump\n📈 Final MC: $77K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 185, "length": 44, "type": "code"}]}}}
+2026-01-20 18:42:37.11
+453b4262
+User
+2026-01-20 17:42:37,116 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: FAILSAFE: ROI -20.4% at 5min - forced exit (-15% protection)...
+2026-01-21 01:28:07.42
+453b4262
+User
+2026-01-21 00:28:07,424 - token_monitoring_manager - ERROR - ROI: -17.4% ≤ -15% AND age 23min < 240min
+2026-01-21 03:52:50.72
+453b4262
+User
+2026-01-21 02:52:50,726 - token_monitoring_manager - ERROR - ROI: -19.2% ≤ -15% AND age 15min < 240min
+2026-01-21 03:52:50.72
+453b4262
+User
+2026-01-21 02:52:50,727 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for The Bear at -19.2%, reason: FAILSAFE: ROI -19.2% at 15min - forced exit (-15% protection), percent_to_exit=100.0%
+2026-01-21 03:52:51.21
+453b4262
+User
+2026-01-21 02:52:51,214 - unified_sender - INFO - ROI: -19.2%, Reason: FAILSAFE: ROI -19.2% at 15min - forced exit (-15% protection)
+2026-01-21 03:52:51.21
+453b4262
+User
+🔻 **Reason**: FAILSAFE: ROI -19.2% at 15min - forced exit (-15% protection)
+2026-01-21 03:52:51.64
+453b4262
+User
+{"timestamp": "2026-01-21T02:52:51.645877", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "UNKNOWN", "success": true, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **The Bear** (BEAR)\n📊 **Final ROI**: -19.2% (0.8x)\n🔻 **Reason**: FAILSAFE: ROI -19.2% at 15min - forced exit (-15% protection)\n⏱️ **Monitored**: 0.2 hours\n\n🔗 **Contract**: `73MR", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5562, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1768963971, "text": "🚨 SELL SIGNAL 🚨\n\n📉 The Bear (BEAR)\n📊 Final ROI: -19.2% (0.8x)\n🔻 Reason: FAILSAFE: ROI -19.2% at 15min - forced exit (-15% protection)\n⏱️ Monitored: 0.2 hours\n\n🔗 Contract: 73MRJww5MeMfPtVVcn1SFWQGeYVtc2xvuRioynw1pump\n📈 Final MC: $66K\n\n⚠️ Exit position immediately!\n🛑 Monitoring stopped - No further signals for this token.", "entities": [{"offset": 177, "length": 44, "type": "code"}]}}}
+2026-01-21 03:52:51.90
+453b4262
+User
+2026-01-21 02:52:51,906 - unified_sender - INFO - 💾 [DATABASE EXIT REASONING] AI Reasoning: FAILSAFE: ROI -19.2% at 15min - forced exit (-15% protection)...

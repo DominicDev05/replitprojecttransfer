@@ -1,0 +1,92 @@
+2026-01-21 17:28:46.76
+453b4262
+User
+2026-01-21 16:28:46,761 - start_bot - INFO - ⏰ DEFER READY: Boogie Bug - now ready for re-evaluation
+2026-01-21 17:28:46.76
+453b4262
+User
+2026-01-21 16:28:46,760 - start_bot - INFO - ⏰ DEFER READY: Small Monkey John Deere - now ready for re-evaluation
+2026-01-21 17:29:46.21
+453b4262
+User
+2026-01-21 16:29:46,210 - start_bot - INFO - ⏰ DEFER RECHECK: Re-evaluating Boogie Bug - token has aged past 3 minutes
+2026-01-21 17:33:17.92
+453b4262
+User
+2026-01-21 16:33:17,928 - start_bot - INFO - ⏰ DEFER READY: DogeAir - now ready for re-evaluation
+2026-01-21 17:33:17.92
+453b4262
+User
+2026-01-21 16:33:17,928 - start_bot - INFO - ⏰ DEFER READY: Trump Air - now ready for re-evaluation
+2026-01-21 17:33:17.92
+453b4262
+User
+2026-01-21 16:33:17,928 - start_bot - INFO - ⏰ DEFER READY: Boogie Bug - now ready for re-evaluation
+2026-01-21 17:33:17.92
+453b4262
+User
+2026-01-21 16:33:17,928 - start_bot - INFO - ⏰ DEFER READY: Small Monkey John Deere - now ready for re-evaluation
+2026-01-21 17:33:37.93
+453b4262
+User
+2026-01-21 16:33:37,933 - start_bot - INFO - ⏰ DEFER RECHECK: Re-evaluating Small Monkey John Deere - token has aged past 3 minutes
+2026-01-21 17:37:30.48
+453b4262
+User
+2026-01-21 16:37:30,489 - start_bot - INFO - ⏰ DEFER READY: Trump Air - now ready for re-evaluation
+2026-01-21 17:37:30.48
+453b4262
+User
+2026-01-21 16:37:30,489 - start_bot - INFO - ⏰ DEFER READY: Small Monkey John Deere - now ready for re-evaluation
+2026-01-21 17:37:30.49
+453b4262
+User
+2026-01-21 16:37:30,490 - start_bot - INFO - ⏰ DEFER READY: Boogie Bug - now ready for re-evaluation
+2026-01-21 17:37:30.49
+453b4262
+User
+2026-01-21 16:37:30,490 - start_bot - INFO - ⏰ DEFER READY: DogeAir - now ready for re-evaluation
+2026-01-21 17:41:36.51
+453b4262
+User
+2026-01-21 16:41:36,514 - start_bot - INFO - ⏰ DEFER READY: Bull + Fish - now ready for re-evaluation
+2026-01-21 17:41:36.51
+453b4262
+User
+2026-01-21 16:41:36,514 - start_bot - INFO - ⏰ DEFER READY: Trump Air - now ready for re-evaluation
+2026-01-21 17:45:42.93
+453b4262
+User
+2026-01-21 16:45:42,939 - start_bot - INFO - ⏰ DEFER READY: Bull + Fish - now ready for re-evaluation
+2026-01-21 17:45:42.93
+453b4262
+User
+2026-01-21 16:45:42,939 - start_bot - INFO - ⏰ DEFER READY: Trump Air - now ready for re-evaluation
+2026-01-21 17:49:45.35
+453b4262
+User
+2026-01-21 16:49:45,352 - start_bot - INFO - ⏰ DEFER READY: Small Monkey John Deere - now ready for re-evaluation
+2026-01-21 17:49:45.35
+453b4262
+User
+2026-01-21 16:49:45,352 - start_bot - INFO - ⏰ DEFER READY: fugazicoin - now ready for re-evaluation
+2026-01-21 17:49:45.35
+453b4262
+User
+2026-01-21 16:49:45,352 - start_bot - INFO - ⏰ DEFER READY: Trump Air - now ready for re-evaluation
+2026-01-21 17:49:56.90
+453b4262
+User
+2026-01-21 16:49:56,903 - start_bot - INFO - ⏰ DEFER RECHECK: Re-evaluating Small Monkey John Deere - token has aged past 3 minutes
+2026-01-21 17:53:42.81
+453b4262
+User
+2026-01-21 16:53:42,814 - start_bot - INFO - ⏰ DEFER READY: Trump Air - now ready for re-evaluation
+2026-01-21 17:53:42.81
+453b4262
+User
+2026-01-21 16:53:42,813 - start_bot - INFO - ⏰ DEFER READY: Small Monkey John Deere - now ready for re-evaluation
+2026-01-21 17:53:42.81
+453b4262
+User
+2026-01-21 16:53:42,814 - start_bot - INFO - ⏰ DEFER READY: fugazicoin - now ready for re-evaluation

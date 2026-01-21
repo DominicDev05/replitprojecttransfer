@@ -1,0 +1,92 @@
+2026-01-21 10:01:32.17
+453b4262
+User
+2026-01-21 09:01:32,170 - passive_learning - INFO - 💾 Passive learning state saved to JSON for FLOW
+2026-01-21 10:01:32.17
+453b4262
+User
+2026-01-21 09:01:32,169 - passive_learning - INFO - ⏳ FLOW: Temporary API failure, will retry next hour
+2026-01-21 10:01:33.42
+453b4262
+User
+2026-01-21 09:01:33,420 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for FLOW
+2026-01-21 11:01:32.47
+453b4262
+User
+2026-01-21 10:01:32,479 - passive_learning - INFO - 📊 Checking FLOW (interval: 60min)
+2026-01-21 11:01:32.56
+453b4262
+User
+2026-01-21 10:01:32,564 - passive_learning - INFO - ⏳ FLOW: Temporary API failure, will retry next hour
+2026-01-21 11:01:32.56
+453b4262
+User
+2026-01-21 10:01:32,563 - passive_learning - WARNING - ⚠️ No data for FLOW (failure 10/35)
+2026-01-21 11:01:32.56
+453b4262
+User
+2026-01-21 10:01:32,564 - passive_learning - INFO - 💾 Passive learning state saved to JSON for FLOW
+2026-01-21 11:01:35.78
+453b4262
+User
+2026-01-21 10:01:35,783 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for FLOW
+2026-01-21 12:01:32.81
+453b4262
+User
+2026-01-21 11:01:32,812 - passive_learning - INFO - 📊 Checking FLOW (interval: 60min)
+2026-01-21 12:01:32.90
+453b4262
+User
+2026-01-21 11:01:32,908 - passive_learning - INFO - ⏳ FLOW: Temporary API failure, will retry next hour
+2026-01-21 12:01:32.90
+453b4262
+User
+2026-01-21 11:01:32,907 - passive_learning - WARNING - ⚠️ No data for FLOW (failure 11/35)
+2026-01-21 12:01:32.90
+453b4262
+User
+2026-01-21 11:01:32,908 - passive_learning - INFO - 💾 Passive learning state saved to JSON for FLOW
+2026-01-21 12:01:33.69
+453b4262
+User
+2026-01-21 11:01:33,690 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for FLOW
+2026-01-21 16:01:40.32
+453b4262
+User
+2026-01-21 15:01:40,326 - passive_learning - INFO - 📊 Checking FLOW (interval: 60min)
+2026-01-21 16:01:40.45
+453b4262
+User
+2026-01-21 15:01:40,455 - passive_learning - INFO - ⏳ FLOW: Temporary API failure, will retry next hour
+2026-01-21 16:01:40.45
+453b4262
+User
+2026-01-21 15:01:40,455 - passive_learning - WARNING - ⚠️ No data for FLOW (failure 15/35)
+2026-01-21 16:01:40.45
+453b4262
+User
+2026-01-21 15:01:40,456 - passive_learning - INFO - 💾 Passive learning state saved to JSON for FLOW
+2026-01-21 16:01:41.66
+453b4262
+User
+2026-01-21 15:01:41,669 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for FLOW
+2026-01-21 17:01:40.80
+453b4262
+User
+2026-01-21 16:01:40,804 - passive_learning - INFO - 📊 Checking FLOW (interval: 60min)
+2026-01-21 17:01:40.88
+453b4262
+User
+2026-01-21 16:01:40,888 - passive_learning - WARNING - ⚠️ No data for FLOW (failure 16/35)
+2026-01-21 17:01:40.88
+453b4262
+User
+2026-01-21 16:01:40,888 - passive_learning - INFO - ⏳ FLOW: Temporary API failure, will retry next hour
+2026-01-21 17:01:40.88
+453b4262
+User
+2026-01-21 16:01:40,889 - passive_learning - INFO - 💾 Passive learning state saved to JSON for FLOW
+2026-01-21 17:01:41.68
+453b4262
+User
+2026-01-21 16:01:41,681 - passive_learning - INFO - 💾 [DATABASE] Passive learning state UPDATED for FLOW

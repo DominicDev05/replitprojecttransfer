@@ -1,0 +1,56 @@
+026-01-17 01:34:41.30
+b9d47311
+User
+2026-01-17 00:34:41,301 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring PENGUIN: SELL_SIGNAL
+2026-01-17 01:34:41.57
+b9d47311
+User
+2026-01-17 00:34:41,570 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -17.1% | TPs: 1
+2026-01-17 03:41:13.64
+b9d47311
+User
+2026-01-17 02:41:13,646 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring klodchain: SELL_SIGNAL
+2026-01-17 04:58:25.64
+b9d47311
+User
+2026-01-17 03:58:25,640 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring BACK: SELL_SIGNAL
+2026-01-17 04:58:25.88
+b9d47311
+User
+2026-01-17 03:58:25,883 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -19.1% | TPs: 0
+2026-01-17 10:03:17.95
+b9d47311
+User
+2026-01-17 09:03:17,953 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring OG92: SELL_SIGNAL
+2026-01-18 23:55:45.26
+9af9ed7d
+User
+2026-01-18 22:55:45,262 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -18.8% | TPs: 0
+2026-01-19 04:56:52.82
+9af9ed7d
+User
+2026-01-19 03:56:52,819 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring ALIEN: SELL_SIGNAL
+2026-01-20 00:02:55.06
+18323e1c
+User
+2026-01-19 23:02:55,069 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring TRUMP: SELL_SIGNAL
+2026-01-20 00:02:55.31
+18323e1c
+User
+2026-01-19 23:02:55,312 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -15.4% | TPs: 1
+2026-01-20 08:56:10.33
+18323e1c
+User
+2026-01-20 07:56:10,337 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring SR: SELL_SIGNAL
+2026-01-20 08:56:10.61
+18323e1c
+User
+2026-01-20 07:56:10,615 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -21.4% | TPs: 0
+2026-01-21 01:28:10.99
+453b4262
+User
+2026-01-21 00:28:10,998 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring goldcoin: SELL_SIGNAL
+2026-01-21 01:28:11.27
+453b4262
+User
+2026-01-21 00:28:11,274 - chart_pattern_saver - INFO - Reason: SELL_SIGNAL | Final ROI: -17.4% | TPs: 0

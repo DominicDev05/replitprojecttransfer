@@ -1,0 +1,92 @@
+2026-01-21 17:30:12.53
+453b4262
+User
+2026-01-21 16:30:12,529 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: DogeAir - will re-check in 60s (waited 0.0min)
+2026-01-21 17:30:17.56
+453b4262
+User
+2026-01-21 16:30:17,561 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [DogeAir]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-21 17:30:17.80
+453b4262
+User
+2026-01-21 16:30:17,808 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: DogeAir - will re-check in 60s (waited 0.0min)
+2026-01-21 17:33:47.88
+453b4262
+User
+2026-01-21 16:33:47,886 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Small Monkey John Deere]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-21 17:33:48.13
+453b4262
+User
+2026-01-21 16:33:48,133 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: Small Monkey John Deere - will re-check in 60s (waited 0.0min)
+2026-01-21 17:33:56.85
+453b4262
+User
+2026-01-21 16:33:56,858 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Trump Air]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.14) (will re-evaluate)
+2026-01-21 17:33:57.10
+453b4262
+User
+2026-01-21 16:33:57,108 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: Trump Air - will re-check in 60s (waited 0.0min)
+2026-01-21 17:34:17.01
+453b4262
+User
+2026-01-21 16:34:17,017 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Boogie Bug]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-21 17:34:17.26
+453b4262
+User
+2026-01-21 16:34:17,265 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: Boogie Bug - will re-check in 60s (waited 0.0min)
+2026-01-21 17:38:36.12
+453b4262
+User
+2026-01-21 16:38:36,126 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Bull + Fish ]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.04) (will re-evaluate)
+2026-01-21 17:38:36.37
+453b4262
+User
+2026-01-21 16:38:36,378 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: Bull + Fish - will re-check in 60s (waited 0.0min)
+2026-01-21 17:42:42.54
+453b4262
+User
+2026-01-21 16:42:42,547 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Bull + Fish ]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.04) (will re-evaluate)
+2026-01-21 17:42:42.79
+453b4262
+User
+2026-01-21 16:42:42,795 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: Bull + Fish - will re-check in 60s (waited 0.0min)
+2026-01-21 17:46:00.07
+453b4262
+User
+2026-01-21 16:46:00,070 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Small Monkey John Deere]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=0.04) (will re-evaluate)
+2026-01-21 17:46:26.95
+453b4262
+User
+2026-01-21 16:46:26,951 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Trump Air]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-21 17:46:27.19
+453b4262
+User
+2026-01-21 16:46:27,198 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: Trump Air - will re-check in 60s (waited 0.0min)
+2026-01-21 17:46:37.29
+453b4262
+User
+2026-01-21 16:46:37,292 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [fugazicoin]: EXPANSION_TRIGGER=FALSE: no compression/breakout, volume not accelerating (slope=-0.24) (will re-evaluate)
+2026-01-21 17:50:06.07
+453b4262
+User
+2026-01-21 16:50:06,079 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: Small Monkey John Deere - will re-check in 60s (waited 0.0min)
+2026-01-21 17:50:26.13
+453b4262
+User
+2026-01-21 16:50:26,138 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: Trump Air - will re-check in 60s (waited 0.0min)
+2026-01-21 17:50:31.45
+453b4262
+User
+2026-01-21 16:50:31,453 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Trump Air]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-21 17:50:31.69
+453b4262
+User
+2026-01-21 16:50:31,696 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: Trump Air - will re-check in 60s (waited 0.0min)
+2026-01-21 17:50:37.13
+453b4262
+User
+2026-01-21 16:50:37,131 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [fugazicoin]: EXPANSION_TRIGGER=FALSE: no compression/breakout, volume not accelerating (slope=-0.24) (will re-evaluate)
+2026-01-21 17:50:42.65
+453b4262
+User
+2026-01-21 16:50:42,655 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [fugazicoin]: EXPANSION_TRIGGER=FALSE: no compression/breakout, volume not accelerating (slope=-0.24) (will re-evaluate)

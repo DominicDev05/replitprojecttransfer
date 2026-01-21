@@ -1,0 +1,92 @@
+2026-01-16 17:37:07.50
+b9d47311
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 15 winners but 13% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-18 01:58:30.59
+9af9ed7d
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 14 winners but 12% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-18 03:30:10.83
+9af9ed7d
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 11 winners but 10% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-18 03:33:50.56
+9af9ed7d
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 17 winners but 14% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-18 03:41:20.29
+9af9ed7d
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 8 winners but 8% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-18 04:57:50.58
+9af9ed7d
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 10 winners but 10% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-18 13:36:55.56
+9af9ed7d
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 7 winners but 7% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-18 13:44:00.24
+9af9ed7d
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 13 winners but 12% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-18 18:21:55.87
+9af9ed7d
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 3 winners but 4% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-19 03:22:11.19
+9af9ed7d
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 5 winners but 5% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-19 03:28:50.83
+9af9ed7d
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 5 winners but 5% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-19 09:41:00.87
+9af9ed7d
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 16 winners but 13% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-19 10:34:10.45
+9af9ed7d
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 7 winners but 7% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-19 14:33:34.43
+18323e1c
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 3 winners but 4% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-19 17:43:54.41
+18323e1c
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 3 winners but 4% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-20 06:43:53.87
+18323e1c
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 5 winners but 5% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-20 07:40:23.96
+18323e1c
+User
+Factors: +15% (social bonus: 70/100), +8% (mixed pattern: 3 winners but 5% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-20 07:44:09.01
+18323e1c
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 3 winners but 4% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-20 07:55:29.86
+18323e1c
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 3 winners but 4% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-20 09:30:24.80
+18323e1c
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 2 winners but 3% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-20 09:41:23.85
+18323e1c
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 2 winners but 3% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-21 01:45:21.42
+453b4262
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 3 winners but 17% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)
+2026-01-21 14:43:06.19
+453b4262
+User
+Factors: +15% (social bonus: 85/100), +8% (mixed pattern: 2 winners but 3% WR < 45%), -20% (bearish chart patterns: catastrophic_dump)

@@ -1,0 +1,92 @@
+2026-01-21 17:41:55.12
+453b4262
+User
+2026-01-21 16:41:55,123 - entry_gates - WARNING - 🔥 [LIFETIME_PND_GATE | BLOCK] Small Monkey John Deere: LIFETIME_PND_DETECTED: Token had +638% pump then -65% dump at idx 2 - BLOCKED (repeat P&D)
+2026-01-21 17:41:55.12
+453b4262
+User
+2026-01-21 16:41:55,124 - entry_gates - WARNING - 🛑 HARD BLOCK (Lifetime P&D): Small Monkey John Deere - LIFETIME_PND_DETECTED: Token had +638% pump then -65% dump at idx 2 - BLOCKED (repeat P&D) - No signal will be sent
+2026-01-21 17:42:42.54
+453b4262
+User
+2026-01-21 16:42:42,545 - entry_gates - WARNING - 🔥 [LIFETIME_PND_GATE | BLOCK] Bull + Fish : LIFETIME_PND_DETECTED: Token had +244% pump then -72% dump at idx 1 - BLOCKED (repeat P&D)
+2026-01-21 17:42:42.54
+453b4262
+User
+2026-01-21 16:42:42,545 - entry_gates - INFO - 🔍 [LIFETIME_PND_CHECK] Bull + Fish : pump_pct=+244%, dump_pct=-72%, peak_time=2026-01-21T12:00:00Z, pattern_found=True
+2026-01-21 17:42:42.54
+453b4262
+User
+2026-01-21 16:42:42,546 - entry_gates - WARNING - 🛑 HARD BLOCK (Lifetime P&D): Bull + Fish - LIFETIME_PND_DETECTED: Token had +244% pump then -72% dump at idx 1 - BLOCKED (repeat P&D) - No signal will be sent
+2026-01-21 17:42:42.55
+453b4262
+User
+🛑 Hard blocks: LIFETIME_PND_DETECTED, DEAD_TOKEN
+2026-01-21 17:42:42.55
+453b4262
+User
+2026-01-21 16:42:42,550 - decision_logger - ERROR - [Bull + Fish | ENTRY | SUMMARY | ❌ BLOCK] LIFETIME_PND_DETECTED: Token had +244% pump then -72% dump at idx 1 - BLOCKED (repeat P&D); DEAD_TOK
+2026-01-21 17:42:42.55
+453b4262
+User
+2026-01-21 16:42:42,550 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: Bull + Fish | [HARD BLOCK] LIFETIME_PND_DETECTED: Token had +244% pump the...
+2026-01-21 17:46:00.06
+453b4262
+User
+2026-01-21 16:46:00,069 - entry_gates - WARNING - 🔥 [LIFETIME_PND_GATE | BLOCK] Small Monkey John Deere: LIFETIME_PND_DETECTED: Token had +638% pump then -65% dump at idx 2 - BLOCKED (repeat P&D)
+2026-01-21 17:46:00.07
+453b4262
+User
+2026-01-21 16:46:00,070 - entry_gates - WARNING - 🛑 HARD BLOCK (Lifetime P&D): Small Monkey John Deere - LIFETIME_PND_DETECTED: Token had +638% pump then -65% dump at idx 2 - BLOCKED (repeat P&D) - No signal will be sent
+2026-01-21 17:46:26.95
+453b4262
+User
+2026-01-21 16:46:26,950 - entry_gates - WARNING - 🔥 [LIFETIME_PND_GATE | BLOCK] Trump Air: LIFETIME_PND_DETECTED: Token had +395% pump then -87% dump at idx 1 - BLOCKED (repeat P&D)
+2026-01-21 17:46:26.95
+453b4262
+User
+2026-01-21 16:46:26,949 - entry_gates - INFO - 🔍 [LIFETIME_PND_CHECK] Trump Air: pump_pct=+395%, dump_pct=-87%, peak_time=2026-01-20T23:00:00Z, pattern_found=True
+2026-01-21 17:46:26.95
+453b4262
+User
+2026-01-21 16:46:26,951 - entry_gates - WARNING - 🛑 HARD BLOCK (Lifetime P&D): Trump Air - LIFETIME_PND_DETECTED: Token had +395% pump then -87% dump at idx 1 - BLOCKED (repeat P&D) - No signal will be sent
+2026-01-21 17:46:26.95
+453b4262
+User
+🛑 Hard blocks: LIFETIME_PND_DETECTED, PND_VERTICAL_DUMPS, DEAD_TOKEN
+2026-01-21 17:46:26.95
+453b4262
+User
+2026-01-21 16:46:26,958 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: Trump Air | [HARD BLOCK] LIFETIME_PND_DETECTED: Token had +395% pump the...
+2026-01-21 17:46:26.95
+453b4262
+User
+2026-01-21 16:46:26,958 - decision_logger - ERROR - [Trump Air | ENTRY | SUMMARY | ❌ BLOCK] LIFETIME_PND_DETECTED: Token had +395% pump then -87% dump at idx 1 - BLOCKED (repeat P&D); PND_VERT
+2026-01-21 17:46:44.74
+453b4262
+User
+2026-01-21 16:46:44,740 - entry_gates - WARNING - 🔥 [LIFETIME_PND_GATE | BLOCK] Bull + Fish : LIFETIME_PND_DETECTED: Token had +244% pump then -72% dump at idx 1 - BLOCKED (repeat P&D)
+2026-01-21 17:46:44.74
+453b4262
+User
+2026-01-21 16:46:44,740 - entry_gates - INFO - 🔍 [LIFETIME_PND_CHECK] Bull + Fish : pump_pct=+244%, dump_pct=-72%, peak_time=2026-01-21T12:00:00Z, pattern_found=True
+2026-01-21 17:46:44.74
+453b4262
+User
+2026-01-21 16:46:44,741 - entry_gates - WARNING - 🛑 HARD BLOCK (Lifetime P&D): Bull + Fish - LIFETIME_PND_DETECTED: Token had +244% pump then -72% dump at idx 1 - BLOCKED (repeat P&D) - No signal will be sent
+2026-01-21 17:50:31.45
+453b4262
+User
+2026-01-21 16:50:31,452 - entry_gates - INFO - 🔍 [LIFETIME_PND_CHECK] Trump Air: pump_pct=+395%, dump_pct=-87%, peak_time=2026-01-20T23:00:00Z, pattern_found=True
+2026-01-21 17:50:31.45
+453b4262
+User
+2026-01-21 16:50:31,452 - entry_gates - WARNING - 🔥 [LIFETIME_PND_GATE | BLOCK] Trump Air: LIFETIME_PND_DETECTED: Token had +395% pump then -87% dump at idx 1 - BLOCKED (repeat P&D)
+2026-01-21 17:50:31.45
+453b4262
+User
+2026-01-21 16:50:31,453 - entry_gates - WARNING - 🛑 HARD BLOCK (Lifetime P&D): Trump Air - LIFETIME_PND_DETECTED: Token had +395% pump then -87% dump at idx 1 - BLOCKED (repeat P&D) - No signal will be sent
+2026-01-21 17:50:31.45
+453b4262
+User
+2026-01-21 16:50:31,459 - decision_logger - ERROR - [Trump Air | ENTRY | SUMMARY | ❌ BLOCK] LIFETIME_PND_DETECTED: Token had +395% pump then -87% dump at idx 1 - BLOCKED (repeat P&D); PND_VERT

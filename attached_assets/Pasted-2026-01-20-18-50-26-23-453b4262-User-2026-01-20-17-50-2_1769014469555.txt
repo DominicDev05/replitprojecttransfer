@@ -1,0 +1,52 @@
+2026-01-20 18:50:26.23
+453b4262
+User
+2026-01-20 17:50:26,235 - entry_gates - WARNING - ⚠️ SIZE_DOWN (Ignition): QuantumX - IGNITION_SCORE_LOW: Score 35/100 (need ≥45 for standard, applying SIZE_DOWN) - Entry allowed with reduced size
+2026-01-20 18:55:07.14
+453b4262
+User
+2026-01-20 17:55:07,145 - entry_gates - WARNING - ⚠️ SIZE_DOWN (Ignition): QuantumX - IGNITION_SCORE_LOW: Score 35/100 (need ≥45 for standard, applying SIZE_DOWN) - Entry allowed with reduced size
+2026-01-20 19:04:22.47
+453b4262
+User
+2026-01-20 18:04:22,471 - entry_gates - WARNING - ⚠️ SIZE_DOWN (Ignition): BIG IDIOT - IGNITION_SCORE_LOW: Score 35/100 (need ≥45 for standard, applying SIZE_DOWN) - Entry allowed with reduced size
+2026-01-20 19:10:12.26
+453b4262
+User
+2026-01-20 18:10:12,263 - entry_gates - WARNING - ⚠️ SIZE_DOWN (Ignition): BIG IDIOT - IGNITION_SCORE_LOW: Score 35/100 (need ≥45 for standard, applying SIZE_DOWN) - Entry allowed with reduced size
+2026-01-20 19:16:11.04
+453b4262
+User
+2026-01-20 18:16:11,047 - entry_gates - WARNING - ⚠️ SIZE_DOWN (Ignition): BIG IDIOT - IGNITION_SCORE_LOW: Score 35/100 (need ≥45 for standard, applying SIZE_DOWN) - Entry allowed with reduced size
+2026-01-20 19:16:17.63
+453b4262
+User
+2026-01-20 18:16:17,637 - entry_gates - WARNING - ⚠️ SIZE_DOWN (Ignition): BIG IDIOT - IGNITION_SCORE_LOW: Score 35/100 (need ≥45 for standard, applying SIZE_DOWN) - Entry allowed with reduced size
+2026-01-20 19:27:42.52
+453b4262
+User
+2026-01-20 18:27:42,527 - entry_gates - WARNING - ⚠️ SIZE_DOWN (Ignition): BIG IDIOT - IGNITION_SCORE_LOW: Score 35/100 (need ≥45 for standard, applying SIZE_DOWN) - Entry allowed with reduced size
+2026-01-20 19:27:51.71
+453b4262
+User
+2026-01-20 18:27:51,710 - entry_gates - WARNING - ⚠️ SIZE_DOWN (Ignition): BIG IDIOT - IGNITION_SCORE_LOW: Score 35/100 (need ≥45 for standard, applying SIZE_DOWN) - Entry allowed with reduced size
+2026-01-20 20:02:11.64
+453b4262
+User
+2026-01-20 19:02:11,640 - entry_gates - WARNING - ⚠️ SIZE_DOWN (Ignition): Digital GOLD - IGNITION_SCORE_LOW: Score 35/100 (need ≥45 for standard, applying SIZE_DOWN) - Entry allowed with reduced size
+2026-01-20 20:06:41.38
+453b4262
+User
+2026-01-20 19:06:41,381 - entry_gates - WARNING - ⚠️ SIZE_DOWN (Ignition): Digital GOLD - IGNITION_SCORE_LOW: Score 35/100 (need ≥45 for standard, applying SIZE_DOWN) - Entry allowed with reduced size
+2026-01-20 20:44:11.95
+453b4262
+User
+2026-01-20 19:44:11,957 - entry_gates - WARNING - ⚠️ SIZE_DOWN (Ignition): SLOPCOIN - IGNITION_SCORE_LOW: Score 35/100 (need ≥45 for standard, applying SIZE_DOWN) - Entry allowed with reduced size
+2026-01-20 21:41:13.02
+453b4262
+User
+2026-01-20 20:41:13,022 - entry_gates - WARNING - ⚠️ SIZE_DOWN (Ignition): Evolve - IGNITION_SCORE_LOW: Score 35/100 (need ≥45 for standard, applying SIZE_DOWN) - Entry allowed with reduced size
+2026-01-21 17:50:37.13
+453b4262
+User
+2026-01-21 16:50:37,133 - entry_gates - WARNING - ⚠️ SIZE_DOWN (Ignition): fugazicoin - IGNITION_SCORE_LOW: Score 35/100 (need ≥45 for standard, applying SIZE_DOWN) - Entry allowed with reduced size

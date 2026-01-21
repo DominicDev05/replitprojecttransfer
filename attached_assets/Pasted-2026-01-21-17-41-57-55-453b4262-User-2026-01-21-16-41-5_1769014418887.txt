@@ -1,0 +1,92 @@
+2026-01-21 17:41:57.55
+453b4262
+User
+2026-01-21 16:41:57,551 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for BhH7Gi93... (pool: Arx6P86nW5SY...)
+2026-01-21 17:41:57.55
+453b4262
+User
+2026-01-21 16:41:57,551 - dexpaprika_adapter - INFO - 📊 DexPaprika: Found pool Arx6P86nW5SY... for token BhH7Gi93...
+2026-01-21 17:41:58.71
+453b4262
+User
+2026-01-21 16:41:58,713 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for BhH7Gi93...
+2026-01-21 17:42:01.24
+453b4262
+User
+2026-01-21 16:42:01,243 - dexpaprika_adapter - INFO - 📊 DexPaprika: Found pool BFBmR69s2g2J... for token eS8VHoK7...
+2026-01-21 17:42:01.24
+453b4262
+User
+2026-01-21 16:42:01,243 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for eS8VHoK7... (pool: BFBmR69s2g2J...)
+2026-01-21 17:42:02.42
+453b4262
+User
+2026-01-21 16:42:02,426 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 58 1m candles for eS8VHoK7...
+2026-01-21 17:42:05.15
+453b4262
+User
+2026-01-21 16:42:05,151 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for vt1V64bq... (pool: 3v3WPQjizhxT...)
+2026-01-21 17:42:06.35
+453b4262
+User
+2026-01-21 16:42:06,358 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 58 1m candles for vt1V64bq...
+2026-01-21 17:42:14.09
+453b4262
+User
+2026-01-21 16:42:14,090 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for HzT4Ms9q... (pool: 9t7wq7vWrjxJ...)
+2026-01-21 17:42:14.09
+453b4262
+User
+2026-01-21 16:42:14,090 - dexpaprika_adapter - INFO - 📊 DexPaprika: Found pool 9t7wq7vWrjxJ... for token HzT4Ms9q...
+2026-01-21 17:42:15.27
+453b4262
+User
+2026-01-21 16:42:15,275 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for HzT4Ms9q...
+2026-01-21 17:42:17.91
+453b4262
+User
+2026-01-21 16:42:17,917 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for DPco4UMt... (pool: DFmLyhK2Fvpb...)
+2026-01-21 17:42:17.91
+453b4262
+User
+2026-01-21 16:42:17,916 - dexpaprika_adapter - INFO - 📊 DexPaprika: Found pool DFmLyhK2Fvpb... for token DPco4UMt...
+2026-01-21 17:42:19.09
+453b4262
+User
+2026-01-21 16:42:19,089 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for DPco4UMt...
+2026-01-21 17:42:21.65
+453b4262
+User
+2026-01-21 16:42:21,650 - dexpaprika_adapter - INFO - 📊 DexPaprika: Found pool 97xx9wcx9GFg... for token 7RfQd839...
+2026-01-21 17:42:21.65
+453b4262
+User
+2026-01-21 16:42:21,650 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for 7RfQd839... (pool: 97xx9wcx9GFg...)
+2026-01-21 17:42:22.83
+453b4262
+User
+2026-01-21 16:42:22,830 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for 7RfQd839...
+2026-01-21 17:49:47.83
+453b4262
+User
+2026-01-21 16:49:47,833 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for 53xGfDQY... (pool: 3vhYbodicYfD...)
+2026-01-21 17:49:51.45
+453b4262
+User
+2026-01-21 16:49:51,452 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for GciDnDjy...
+2026-01-21 17:49:56.41
+453b4262
+User
+2026-01-21 16:49:56,413 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for BhH7Gi93...
+2026-01-21 17:50:06.76
+453b4262
+User
+2026-01-21 16:50:06,761 - dexpaprika_adapter - INFO - 📊 DexPaprika: Fetching 1m OHLCV for 2kKMW3rq... (pool: HWGqppu2UhKs...)
+2026-01-21 17:50:07.26
+453b4262
+User
+2026-01-21 16:50:07,265 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for 2kKMW3rq...
+2026-01-21 17:50:19.48
+453b4262
+User
+2026-01-21 16:50:19,481 - dexpaprika_adapter - INFO - 📊 DexPaprika SUCCESS: Got 59 1m candles for 7RfQd839...
