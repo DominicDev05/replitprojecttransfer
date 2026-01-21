@@ -1695,8 +1695,17 @@ class EntryGates:
             pool_resp = requests.get(pool_url, params={"limit": 5, "orderBy": "volume_usd"}, timeout=15)
             
             if pool_resp.status_code != 200:
-                logger.debug(f"   ⚠️ Lifetime P&D Gate [{token_name}]: No pool found, skipping (PASS)")
-                return True, "", result_data
+                # 🔧 Jan 21, 2026: FAIL-CLOSED for older tokens with API errors
+                # FLOW slipped through because API failed - can't verify = can't trust
+                if token_age_minutes > min_age:
+                    logger.warning(f"   🛑 Lifetime P&D Gate [{token_name}]: API pool error (status {pool_resp.status_code}) for established token ({token_age_minutes:.0f}min) - BLOCKING with SIZE_DOWN")
+                    result_data['error'] = f'api_pool_error_{pool_resp.status_code}'
+                    result_data['api_data_missing'] = True
+                    token_data['ignition_size_penalty'] = True  # Reduce position size
+                    return False, f"LIFETIME_PND_API_FAIL_CLOSED: Pool API error for token >30min - blocking for safety", result_data
+                else:
+                    logger.debug(f"   ⚠️ Lifetime P&D Gate [{token_name}]: No pool found (new token), PASS")
+                    return True, "", result_data
             
             pools_data = pool_resp.json()
             pools = pools_data.get('pools', []) if isinstance(pools_data, dict) else pools_data
@@ -1720,8 +1729,16 @@ class EntryGates:
             }, timeout=20)
             
             if ohlcv_resp.status_code != 200:
-                logger.debug(f"   ⚠️ Lifetime P&D Gate [{token_name}]: OHLCV fetch failed, skipping (PASS)")
-                return True, "", result_data
+                # 🔧 Jan 21, 2026: FAIL-CLOSED for older tokens with API errors
+                if token_age_minutes > min_age:
+                    logger.warning(f"   🛑 Lifetime P&D Gate [{token_name}]: OHLCV API error (status {ohlcv_resp.status_code}) for established token ({token_age_minutes:.0f}min) - BLOCKING with SIZE_DOWN")
+                    result_data['error'] = f'api_ohlcv_error_{ohlcv_resp.status_code}'
+                    result_data['api_data_missing'] = True
+                    token_data['ignition_size_penalty'] = True
+                    return False, f"LIFETIME_PND_API_FAIL_CLOSED: OHLCV API error for token >30min - blocking for safety", result_data
+                else:
+                    logger.debug(f"   ⚠️ Lifetime P&D Gate [{token_name}]: OHLCV fetch failed (new token), PASS")
+                    return True, "", result_data
             
             raw_candles = ohlcv_resp.json()
             if not raw_candles or not isinstance(raw_candles, list) or len(raw_candles) < 5:

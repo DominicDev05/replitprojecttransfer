@@ -36,7 +36,7 @@ The system utilizes a multi-stage pipeline for token discovery, filtering, liqui
 **Defer Queue System**: Extended to handle both TOO_EARLY tokens and WAITING_FOR_EXPANSION tokens. Re-evaluates deferred tokens periodically.
 **Dead Token Filter**: Blocks old tokens that never achieved significant price appreciation.
 **Pump History Killer**: Hard blocks tokens with past extreme pump-and-dump cycles.
-**Lifetime P&D Gate (Gate 0.1)**: Added Jan 20, 2026 - Scans full token lifetime history (via DexPaprika 1h candles) to detect 180%+ pump followed by 60%+ dump patterns. Uses rolling scan algorithm: for each candle as potential peak, checks pump from rolling min to peak, then verifies a 60%+ drawdown occurred AFTER the peak. Blocks repeat P&D tokens that slipped through the 4-hour lookback window. Passes new tokens (<30min) and API errors safely.
+**Lifetime P&D Gate (Gate 0.1)**: Added Jan 20, 2026 - Scans full token lifetime history (via DexPaprika 1h candles) to detect 180%+ pump followed by 60%+ dump patterns. Uses rolling scan algorithm: for each candle as potential peak, checks pump from rolling min to peak, then verifies a 60%+ drawdown occurred AFTER the peak. Blocks repeat P&D tokens that slipped through the 4-hour lookback window. Passes new tokens (<30min). **Updated Jan 21, 2026**: API errors now FAIL-CLOSED for tokens >30min old (with SIZE_DOWN penalty) - prevents FLOW-style bypasses where API failure caused false pass.
 
 **Critical Entry Gate Fixes**: Enhanced gates to block tokens with recent rapid pumps or historical pump-and-dump patterns, and tightened speed thresholds. Gates operate in a "fail-closed" mode for missing data, especially for older tokens.
 
@@ -59,6 +59,16 @@ The system utilizes a multi-stage pipeline for token discovery, filtering, liqui
 - **MODE A (HARD STOP)**: -15% hard stop for objectively weak tokens (e.g., failed continuation, high cluster risk, dying volume).
 - **MODE B (SOFT STOP with COOLDOWN)**: For healthy but volatile tokens, a cooldown period at -15% before an exit at -22%, allowing for recovery. Enhanced with volatility-aware exits including support reclaim detection, single volatility reset, and requiring two consecutive higher-low breaks.
 - **MODE C (STRUCTURAL EXITS)**: For "runner" tokens (high ignition or ROI), exits are based on structural cues rather than arbitrary percentages, including safety skims, higher-low breaks, volume collapse, and drawdown protection from local highs, with specific rules for expansion (C1) and distribution risk (C2) phases. No fixed percentage stops apply here.
+
+**🔧 FAILSAFE Redesign (Jan 21, 2026)**: Critical fix for premature exit problem causing missed 80-100%+ gains.
+- **Problem**: Old -15% FAILSAFE fired immediately (5-23min hold times) before MODE logic could evaluate, causing 100% of exits via FAILSAFE instead of intelligent MODE_A/B/C decisions.
+- **Solution**: Mode-aware FAILSAFE with 45-min cooldown
+  - **45-min cooldown**: No FAILSAFE can fire before 45 minutes - memecoins need breathing room for volatility
+  - **MODE-before-FAILSAFE guard**: `mode_evaluated_this_tick` flag ensures LayeredExitSystem always gets first right of refusal
+  - **Mode-aware thresholds (post-cooldown)**: MODE_A: -25%, MODE_B: -35%, MODE_C: -45%
+  - **Absolute disaster stop**: -65% always fires regardless of mode (rugs/exploits protection)
+- **Expected results**: Average hold time increases from ~15min to 45-120min, FAILSAFE exits drop from 100% to <10%, MODE logic finally appears in logs
+- **Logging improvements**: FAILSAFE_SKIPPED (in cooldown), FAILSAFE_MONITORING (watching), FAILSAFE_TRIGGERED (disaster), plus max_drawdown_from_entry and max_drawdown_from_peak in all exit logs
 
 **Post-Entry P&D Reclassification**: A kill switch in the initial monitoring phase to identify and exit or downgrade tokens that appear valid but are in a second-cycle pump-and-dump.
 

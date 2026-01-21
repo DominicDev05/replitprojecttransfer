@@ -104,6 +104,10 @@ class TrackingState:
     # Monitoring control flags
     _should_stop_monitoring: bool = False  # Private flag to force stop monitoring loop
     
+    # 🔧 Jan 21, 2026: FAILSAFE ordering guard - MODE must evaluate before FAILSAFE can fire
+    mode_evaluated_this_tick: bool = False  # Reset at start of each monitoring cycle
+    current_stop_mode: str = "MODE_B_SOFT"  # Last known stop mode from LayeredExitSystem
+    
     # Stop tracking
     stop_reason: Optional[StopReason] = None
     stop_time: Optional[float] = None

@@ -534,6 +534,10 @@ class TokenMonitor:
                 # Check rate limits before making requests
                 await self.manager.rate_limiter.acquire()
                 
+                # 🔧 Jan 21, 2026: Reset MODE evaluation flag at start of each cycle
+                # FAILSAFE can only fire AFTER MODE logic has had a chance to evaluate
+                self.state.mode_evaluated_this_tick = False
+                
                 # Update token data
                 success = await self._update_token_data()
                 
@@ -1012,6 +1016,15 @@ class TokenMonitor:
             
             # Let AI make the exit decision
             decision = ai_exit_engine.make_exit_decision(token_data, self.state)
+            
+            # 🔧 Jan 21, 2026: Set MODE evaluation flag - FAILSAFE can now fire if needed
+            # This ensures MODE logic always gets first right of refusal
+            self.state.mode_evaluated_this_tick = True
+            
+            # 🔧 Jan 21, 2026: Store current stop_mode for FAILSAFE mode-aware thresholds
+            if hasattr(decision, 'technical_context') and decision.technical_context:
+                if decision.technical_context.get('stop_mode'):
+                    self.state.current_stop_mode = decision.technical_context['stop_mode']
             
             # Update decision timestamp
             self.state.last_ai_decision_time = current_time
@@ -1579,41 +1592,68 @@ class TokenMonitor:
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
             
-            # 🔥 Jan 8, 2026: -15% FAILSAFE CHECK (fires BEFORE legacy emergency)
-            # Non-negotiable circuit breaker for all signals (BUY, formerly LEARNING)
-            # Rule: IF ROI ≤ -15% AND token_age < 4h → FORCE EXIT (no debate)
+            # ============================================================================
+            # 🔧 Jan 21, 2026: FAILSAFE REDESIGN - Mode-aware with 45-min cooldown
+            # 
+            # OLD BEHAVIOR: Global -15% panic stop at any time - killed all trades
+            # NEW BEHAVIOR: Intelligent disaster protection that respects volatility
+            #
+            # RULES:
+            # 1. MODE logic MUST evaluate first (checked via mode_evaluated_this_tick)
+            # 2. FAILSAFE is DISABLED for first 45 minutes (memecoins need breathing room)
+            # 3. After 45 min, mode-aware thresholds apply:
+            #    - MODE_A (weak tokens): -25%
+            #    - MODE_B (healthy volatile): -35%  
+            #    - MODE_C (runners): -45%
+            # 4. ABSOLUTE DISASTER STOP at -65% always applies (rugs/exploits)
+            # ============================================================================
             current_roi = self.state.current_roi_pct
             hours_held = (time.time() - self.state.entry_time) / 3600
-            token_age_minutes = hours_held * 60
+            minutes_held = hours_held * 60  # Renamed from token_age_minutes for clarity (it's position age)
             
-            if current_roi <= -15 and token_age_minutes < 240:  # 4 hours = 240 minutes
-                logger.error(f"🔴 FAILSAFE TRIGGERED: {self.state.symbol}")
-                logger.error(f"   ROI: {current_roi:.1f}% ≤ -15% AND age {token_age_minutes:.0f}min < 240min")
-                logger.error(f"   → FORCE EXIT (no debate, no HOLD override)")
+            # Get stop mode (set by LayeredExitSystem after MODE evaluation)
+            stop_mode = getattr(self.state, 'current_stop_mode', 'MODE_B_SOFT')
+            
+            # GUARD: MODE logic must have evaluated first (except for absolute disasters)
+            mode_evaluated = getattr(self.state, 'mode_evaluated_this_tick', False)
+            
+            # Track max drawdowns for learning/telemetry
+            max_drawdown_from_entry = min(0, self.state.current_roi_pct)  # Most negative ROI seen
+            max_drawdown_from_peak = self.state.drawdown_from_peak_pct
+            
+            # ============================================================================
+            # LAYER 1: ABSOLUTE DISASTER STOP (-65%) - Always fires, no exceptions
+            # This catches rugs, exploits, liquidity pulls that MODE logic can't predict
+            # ============================================================================
+            ABSOLUTE_DISASTER_THRESHOLD = -65.0
+            
+            if current_roi <= ABSOLUTE_DISASTER_THRESHOLD:
+                logger.error(f"☠️ ABSOLUTE DISASTER STOP: {self.state.symbol}")
+                logger.error(f"   ROI: {current_roi:.1f}% ≤ {ABSOLUTE_DISASTER_THRESHOLD}% - CATASTROPHIC LOSS")
+                logger.error(f"   Mode: {stop_mode}, Held: {minutes_held:.0f}min")
+                logger.error(f"   Drawdowns: from_entry={max_drawdown_from_entry:.1f}%, from_peak={max_drawdown_from_peak:.1f}%")
                 
-                # Log via unified decision logger
                 try:
                     from decision_logger import DecisionLogger
                     DecisionLogger.exit_force(
                         token_id=self.state.symbol,
                         roi=current_roi,
-                        token_age_minutes=int(token_age_minutes)
+                        token_age_minutes=int(minutes_held)
                     )
                 except ImportError:
                     pass
                 
                 await self.manager._send_sell_signal(
                     self.state,
-                    f"FAILSAFE: ROI {current_roi:.1f}% at {token_age_minutes:.0f}min - forced exit (-15% protection)",
+                    f"☠️ DISASTER: ROI {current_roi:.1f}% - Catastrophic loss (rug/exploit protection)",
                     monitoring_hours=hours_held
                 )
                 
-                # Record for learning
                 try:
                     token_data = build_enriched_token_data(self.state)
                     exit_strategy_ai.record_sell_signal_outcome(
                         token_data=token_data,
-                        sell_reason="failsafe_15pct",
+                        sell_reason="disaster_stop_65pct",
                         roi_at_exit=current_roi,
                         max_roi_achieved=self.state.max_roi_pct,
                         hours_held=hours_held
@@ -1624,14 +1664,95 @@ class TokenMonitor:
                         max_roi=self.state.max_roi_pct,
                         hours_held=hours_held,
                         conviction_score=getattr(self.state, 'conviction_score', 8),
-                        exit_reason="failsafe_15pct"
+                        exit_reason="disaster_stop_65pct"
                     )
                     self._ai_outcome_recorded = True
                 except Exception as e:
-                    logger.error(f"❌ Failed to record failsafe outcome: {e}")
+                    logger.error(f"❌ Failed to record disaster outcome: {e}")
                 
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
+            
+            # ============================================================================
+            # LAYER 2: MODE-AWARE FAILSAFE (with 45-min cooldown)
+            # Only fires after cooldown period to give volatile memecoins breathing room
+            # ============================================================================
+            FAILSAFE_COOLDOWN_MINUTES = 45
+            
+            # Mode-aware thresholds: higher-quality tokens get more room
+            FAILSAFE_THRESHOLDS = {
+                'MODE_A_HARD': -25.0,      # Weak tokens: tighter stop
+                'MODE_B_SOFT': -35.0,      # Healthy volatile: medium tolerance
+                'MODE_C_TRAILING': -45.0,  # Runners: maximum breathing room
+            }
+            
+            if minutes_held < FAILSAFE_COOLDOWN_MINUTES:
+                # COOLDOWN PERIOD: Skip FAILSAFE, let MODE logic handle it
+                if current_roi <= -15:
+                    logger.info(f"⏳ FAILSAFE_SKIPPED: {self.state.symbol} - in cooldown ({minutes_held:.0f}min < {FAILSAFE_COOLDOWN_MINUTES}min)")
+                    logger.info(f"   ROI: {current_roi:.1f}% - MODE logic ({stop_mode}) handles this, not panic stop")
+                    logger.info(f"   mode_evaluated={mode_evaluated}")
+                # Do NOT exit - let MODE_A/B/C handle it
+            else:
+                # GUARD: Ensure MODE logic had a chance to act this tick
+                if not mode_evaluated and current_roi > ABSOLUTE_DISASTER_THRESHOLD:
+                    logger.warning(f"⚠️ FAILSAFE_DEFERRED: {self.state.symbol} - MODE logic hasn't evaluated yet")
+                    # Skip FAILSAFE this tick, let MODE evaluate first
+                else:
+                    # After cooldown: Apply mode-aware FAILSAFE thresholds
+                    failsafe_threshold = FAILSAFE_THRESHOLDS.get(stop_mode, -35.0)
+                    
+                    if current_roi <= failsafe_threshold and minutes_held < 240:
+                        logger.error(f"🔴 FAILSAFE TRIGGERED: {self.state.symbol}")
+                        logger.error(f"   Mode: {stop_mode} → Threshold: {failsafe_threshold}%")
+                        logger.error(f"   ROI: {current_roi:.1f}% ≤ {failsafe_threshold}% AND held {minutes_held:.0f}min")
+                        logger.error(f"   Drawdowns: from_entry={max_drawdown_from_entry:.1f}%, from_peak={max_drawdown_from_peak:.1f}%")
+                        logger.error(f"   → DISASTER EXIT (mode-aware, post-cooldown)")
+                        
+                        try:
+                            from decision_logger import DecisionLogger
+                            DecisionLogger.exit_force(
+                                token_id=self.state.symbol,
+                                roi=current_roi,
+                                token_age_minutes=int(minutes_held)
+                            )
+                        except ImportError:
+                            pass
+                        
+                        await self.manager._send_sell_signal(
+                            self.state,
+                            f"FAILSAFE: ROI {current_roi:.1f}% at {minutes_held:.0f}min - {stop_mode} threshold ({failsafe_threshold}%)",
+                            monitoring_hours=hours_held
+                        )
+                        
+                        try:
+                            token_data = build_enriched_token_data(self.state)
+                            exit_strategy_ai.record_sell_signal_outcome(
+                                token_data=token_data,
+                                sell_reason=f"failsafe_{stop_mode}",
+                                roi_at_exit=current_roi,
+                                max_roi_achieved=self.state.max_roi_pct,
+                                hours_held=hours_held
+                            )
+                            buy_signal_ai.record_buy_signal_outcome(
+                                token_data=token_data,
+                                final_roi=current_roi,
+                                max_roi=self.state.max_roi_pct,
+                                hours_held=hours_held,
+                                conviction_score=getattr(self.state, 'conviction_score', 8),
+                                exit_reason=f"failsafe_{stop_mode}"
+                            )
+                            self._ai_outcome_recorded = True
+                        except Exception as e:
+                            logger.error(f"❌ Failed to record failsafe outcome: {e}")
+                        
+                        await self.stop_monitoring(StopReason.SELL_SIGNAL)
+                        return
+                    elif current_roi <= -15:
+                        # ROI is negative but not at threshold - log for visibility
+                        logger.info(f"⚠️ FAILSAFE_MONITORING: {self.state.symbol} at {current_roi:.1f}%")
+                        logger.info(f"   Mode: {stop_mode} → Threshold: {failsafe_threshold}% (not triggered yet)")
+                        logger.info(f"   Drawdowns: from_entry={max_drawdown_from_entry:.1f}%, from_peak={max_drawdown_from_peak:.1f}%")
             
             # Phase 1 Redesign (Nov 20): Drawdown is AI signal input with learned failsafe
             # REMOVED: All hard-coded gates (30min minimum, 30%/50% ROI thresholds)
