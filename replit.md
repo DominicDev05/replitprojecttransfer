@@ -74,6 +74,8 @@ The system utilizes a multi-stage pipeline for token discovery, filtering, liqui
 - **KILL-SWITCH SELL Handler**: Added missing `action_type='sell'` handler in monitoring loop. Previously, SUPPORT BREAK KILL-SWITCH decisions were silently ignored because only 'hold', 'partial', 'full', 'trail_adjust' were handled. Now 'sell' triggers `_send_sell_signal()` and stops monitoring.
 - **Defer Queue Bypass Fix**: Tokens already in the WAITING_FOR_EXPANSION queue are now skipped during fresh discovery processing. This prevents tokens from being re-discovered and having their `first_discovered` timestamp reset (which caused "waited 0.0min" loops).
 - **Enhanced Defer Queue Logging**: Added `DEFER_QUEUE_SKIP`, `DEFER_QUEUED`, `DEFER_UPDATED` log patterns for debugging queue behavior.
+- **Early Deduplication (Jan 22, 2026)**: Tokens are now checked for duplicates BEFORE entering the pipeline (volume/security/social gates). Previously, dedup happened AFTER security, causing same token to be counted multiple times in funnel metrics. Now tokens that were already signaled/monitored are blocked immediately with `EARLY_DEDUP` log.
+- **Real Candle Trend Detection (Jan 22, 2026)**: Chart analyzer now fetches 60+ real 1-minute candles from DexPaprika for trend detection (via new `calculate_trend_indicators_from_candles()` method). Previously used only 4-5 synthetic data points from DexScreener percentage changes, causing inaccurate trend detection. Falls back to old method if candles unavailable.
 
 **Post-Entry P&D Reclassification**: A kill switch in the initial monitoring phase to identify and exit or downgrade tokens that appear valid but are in a second-cycle pump-and-dump.
 

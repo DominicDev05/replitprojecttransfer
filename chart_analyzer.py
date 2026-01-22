@@ -441,6 +441,109 @@ class ChartAnalyzer:
             
         return indicators
     
+    def calculate_trend_indicators_from_candles(self, candle_data: List[Dict[str, Any]]) -> Dict[str, float]:
+        """
+        🆕 Jan 22, 2026: Calculate trend indicators from REAL 1m candle data
+        
+        This replaces the old method that used only 4-5 synthetic DexScreener data points.
+        Real candle data provides much more accurate trend detection.
+        
+        Args:
+            candle_data: List of 1m OHLCV candles with 'close', 'open', 'high', 'low', 'volume', 'time'
+            
+        Returns:
+            Dictionary of calculated indicators
+        """
+        if not candle_data or len(candle_data) < 5:
+            logger.warning(f"Insufficient candle data: {len(candle_data) if candle_data else 0} candles")
+            return {}
+        
+        indicators = {}
+        
+        try:
+            # Extract close prices (newest last for calculations)
+            prices = [c.get('close', 0) for c in candle_data if c.get('close', 0) > 0]
+            if not prices:
+                return {}
+            
+            current_price = prices[-1]
+            
+            # Price slope over full history
+            if len(prices) >= 2:
+                price_slope = (prices[-1] - prices[0]) / max(len(prices) - 1, 1)
+                indicators['price_slope'] = price_slope
+                
+                # Short-term momentum (last 10 candles = 10 minutes)
+                if len(prices) >= 10:
+                    short_slope = (prices[-1] - prices[-10]) / 9
+                    indicators['short_momentum'] = short_slope
+                elif len(prices) >= 3:
+                    short_slope = (prices[-1] - prices[-3]) / 2
+                    indicators['short_momentum'] = short_slope
+            
+            # RSI calculation with real data
+            if len(prices) >= 14:
+                rsi = self._calculate_rsi(prices, period=14)
+                indicators['rsi'] = rsi
+                indicators['rsi_overbought'] = rsi > 70 if rsi else False
+                indicators['rsi_oversold'] = rsi < 30 if rsi else False
+            elif len(prices) >= 6:
+                rsi = self._calculate_rsi(prices, period=min(6, len(prices)))
+                indicators['rsi'] = rsi
+                indicators['rsi_overbought'] = rsi > 70 if rsi else False
+                indicators['rsi_oversold'] = rsi < 30 if rsi else False
+            
+            # Price volatility from real data
+            if len(prices) >= 3:
+                price_changes = [prices[i] - prices[i-1] for i in range(1, len(prices))]
+                volatility = np.std(price_changes) if price_changes else 0
+                indicators['volatility'] = volatility
+            
+            # Peak distance (how far from recent high)
+            max_historical_price = max(prices) if prices else current_price
+            peak_distance = ((max_historical_price - current_price) / max_historical_price * 100) if max_historical_price > 0 else 0
+            indicators['peak_distance_pct'] = peak_distance
+            
+            # 🆕 Calculate change_h1 from 1m candles (60 candles = 1 hour)
+            if len(prices) >= 60:
+                price_1h_ago = prices[-60]
+                change_h1 = ((current_price - price_1h_ago) / price_1h_ago * 100) if price_1h_ago > 0 else 0
+                indicators['change_h1'] = change_h1
+                indicators['price_velocity_h1'] = change_h1
+            elif len(prices) >= 30:
+                # Use 30 min change * 2 as proxy for 1h
+                price_30m_ago = prices[-30]
+                change_30m = ((current_price - price_30m_ago) / price_30m_ago * 100) if price_30m_ago > 0 else 0
+                indicators['change_h1'] = change_30m * 2  # Extrapolate
+                indicators['price_velocity_h1'] = change_30m * 2
+            else:
+                # Use available data
+                oldest_price = prices[0]
+                change_available = ((current_price - oldest_price) / oldest_price * 100) if oldest_price > 0 else 0
+                indicators['change_h1'] = change_available
+                indicators['price_velocity_h1'] = change_available
+            
+            # 5-minute change for short-term momentum
+            if len(prices) >= 5:
+                price_5m_ago = prices[-5]
+                change_m5 = ((current_price - price_5m_ago) / price_5m_ago * 100) if price_5m_ago > 0 else 0
+                indicators['change_m5'] = change_m5
+            
+            # Entry timing analysis
+            entry_timing = self._analyze_entry_timing(indicators, prices, current_price)
+            indicators.update(entry_timing)
+            
+            logger.info(f"📊 CANDLE Indicators ({len(prices)} candles): RSI={indicators.get('rsi', 'N/A')}, "
+                       f"slope={indicators.get('price_slope', 0):.8f}, "
+                       f"peak_distance={peak_distance:.1f}%, "
+                       f"h1_change={indicators.get('change_h1', 0):.1f}%, "
+                       f"m5_change={indicators.get('change_m5', 0):.1f}%")
+            
+        except Exception as e:
+            logger.error(f"Error calculating candle indicators: {e}")
+            
+        return indicators
+    
     def _calculate_rsi(self, prices: List[float], period: int = 14) -> Optional[float]:
         """
         EXPERT: Calculate Relative Strength Index (RSI)
@@ -2241,80 +2344,84 @@ class ChartAnalyzer:
         logger.info(f"🔍 Starting chart analysis for {token_address}")
         
         try:
-            # Get price history
-            price_history = await self.get_price_history(token_address)
-            if not price_history:
-                logger.warning(f"No price history available for {token_address}")
-                return {
-                    'chart_pattern': 'unknown',
-                    'trend_direction': 'neutral',
-                    'lifecycle_stage': 'unknown',
-                    'trend_score': 0,
-                    'volume_trend': 'unknown',
-                    'support_level': 0,
-                    'resistance_level': 0,
-                    'price_momentum': 0,
-                    'indicators': {},
-                    'analysis_available': False,
-                    'peak_distance_pct': 0,
-                    'h1_change': 0,
-                    'h4_change': 0,
-                    'h24_change': 0
-                }
+            # 🆕 Jan 22, 2026: Fetch 1m candle data FIRST for accurate trend detection
+            # Previously used DexScreener percentages (only 4-5 data points) - now use real candles
+            candle_data = await self.get_1m_candle_history(token_address)
+            candle_prices = []
+            current_price = 0
+            indicators = {}
             
-            # Calculate indicators
-            indicators = self.calculate_trend_indicators(price_history)
+            # Use real candle data for indicators if available (preferred method)
+            if candle_data and len(candle_data) >= 10:
+                candle_prices = [c.get('close', 0) for c in candle_data if c.get('close', 0) > 0]
+                if candle_prices:
+                    current_price = candle_prices[-1]
+                    # 🆕 Use new candle-based indicators (much more accurate!)
+                    indicators = self.calculate_trend_indicators_from_candles(candle_data)
+                    logger.info(f"📊 TREND ANALYSIS: Using {len(candle_prices)} REAL 1m candles for trend detection")
             
-            # Detect trend and lifecycle
+            # Fallback: Use DexScreener percentage changes if candles unavailable
+            if not indicators:
+                price_history = await self.get_price_history(token_address)
+                if not price_history:
+                    logger.warning(f"No price data available for {token_address}")
+                    return {
+                        'chart_pattern': 'unknown',
+                        'trend_direction': 'neutral',
+                        'lifecycle_stage': 'unknown',
+                        'trend_score': 0,
+                        'volume_trend': 'unknown',
+                        'support_level': 0,
+                        'resistance_level': 0,
+                        'price_momentum': 0,
+                        'indicators': {},
+                        'analysis_available': False,
+                        'peak_distance_pct': 0,
+                        'h1_change': 0,
+                        'h4_change': 0,
+                        'h24_change': 0
+                    }
+                
+                # Fallback to old method (only 4-5 synthetic data points)
+                logger.warning(f"📊 TREND ANALYSIS: Falling back to DexScreener percentages (limited data)")
+                indicators = self.calculate_trend_indicators(price_history)
+                
+                # Extract prices from old format for S/R fallback
+                for point in price_history:
+                    if 'price' in point:
+                        candle_prices.append(point['price'])
+                    if 'current_price' in point and point['current_price'] > 0:
+                        current_price = point['current_price']
+                
+                if not current_price and candle_prices:
+                    current_price = candle_prices[-1] if candle_prices else 0
+            
+            # Detect trend and lifecycle using indicators (now from real candles!)
             trend_direction = self.detect_trend_direction(indicators)
             lifecycle_stage = self.classify_lifecycle_stage(indicators)
             
             # Calculate final score
             trend_score = self.calculate_trend_score(trend_direction, lifecycle_stage, indicators)
             
-            # 🔥 NEW: Calculate explicit support/resistance levels (Nov 26, 2025)
-            # Extract prices from history for S/R calculation
-            prices = []
-            current_price = 0
-            for point in price_history:
-                if 'price' in point:
-                    prices.append(point['price'])
-                if 'current_price' in point and point['current_price'] > 0:
-                    current_price = point['current_price']
-            
-            if not current_price and prices:
-                current_price = prices[-1] if prices else 0
-            
-            # 🆕 PHASE 1 FIX (Dec 26, 2025): Fetch 1m candle data for diagonal detection AND S/R analysis
-            # The old 'prices' list only has 4-5 synthesized points which is INSUFFICIENT
-            # for proper S/R ladder detection (needs many data points for swing highs/lows)
-            candle_data = await self.get_1m_candle_history(token_address)
-            candle_prices = []  # Initialize to empty list
-            
-            # 🆕 Jan 2, 2026: Use candle data for S/R calculation if available (more accurate!)
-            if candle_data and len(candle_data) >= 20:
-                candle_prices = [c.get('close', 0) for c in candle_data if c.get('close', 0) > 0]
-                if not current_price and candle_prices:
-                    current_price = candle_prices[-1]
-                # Use candle prices for S/R - much better for detecting swing levels!
+            # S/R and diagonal analysis using candle data
+            if candle_prices and len(candle_prices) >= 20:
                 sr_analysis = self.calculate_support_resistance(candle_prices, current_price)
-                logger.info(f"📊 S/R Analysis: Using {len(candle_prices)} 1m candles for accurate S/R detection")
-            else:
-                # Fallback to synthetic prices
-                sr_analysis = self.calculate_support_resistance(prices, current_price)
-            
-            # Now proceed with diagonal detection using same candle data
-            # (candle_data and candle_prices already set above)
-            
-            if candle_data and len(candle_data) >= 20:
-                # Use 1m candle close prices for diagonal detection
-                candle_prices = [c.get('close', 0) for c in candle_data if c.get('close', 0) > 0]
-                logger.info(f"📐 Diagonal: Using {len(candle_prices)} 1m candles for trendline detection")
+                logger.info(f"📊 S/R Analysis: Using {len(candle_prices)} candles for accurate S/R detection")
+                
+                # Diagonal detection with same candle data
+                logger.info(f"📐 Diagonal: Using {len(candle_prices)} candles for trendline detection")
                 diagonal_analysis = self.detect_diagonal_trendlines(candle_prices, current_price)
             else:
-                # Fallback: Log warning and skip diagonal detection with insufficient data
-                candle_count = len(candle_data) if candle_data else 0
-                logger.warning(f"📐 Diagonal: {candle_count} candles (need ≥20) - skipping diagonal detection")
+                # Fallback: Limited data - use what we have for S/R, skip diagonal
+                candle_count = len(candle_prices) if candle_prices else 0
+                logger.warning(f"📐 Limited data: {candle_count} candles (need ≥20) - using limited S/R, skipping diagonal")
+                
+                # Try S/R with whatever data we have
+                if candle_prices and len(candle_prices) >= 3:
+                    sr_analysis = self.calculate_support_resistance(candle_prices, current_price)
+                else:
+                    sr_analysis = {'support_level': 0, 'resistance_level': 0}
+                
                 diagonal_analysis = {
                     'descending_resistance': None,
                     'ascending_support': None,
@@ -2332,10 +2439,10 @@ class ChartAnalyzer:
                        f"desc_res={desc_res} asc_sup={asc_sup} "
                        f"breakout={diagonal_analysis.get('breakout_type', 'none')}")
             
-            # 🔥 Jan 3, 2026 FIX: Calculate RSI from real candle data (not synthetic price_history)
-            # The original indicators dict is calculated from DexScreener data (only 4-5 points)
-            # But DexPaprika gives us 59+ real 1m candles - use those for accurate RSI!
-            if candle_data and len(candle_prices) >= 14:
+            # 🔄 Jan 22, 2026: RSI override - ensure we have RSI even if fallback path was used
+            # The new calculate_trend_indicators_from_candles already calculates RSI,
+            # but this ensures RSI is set even when using the old DexScreener fallback
+            if 'rsi' not in indicators and candle_data and len(candle_prices) >= 14:
                 # Calculate RSI from REAL candle data
                 candle_rsi = self._calculate_rsi(candle_prices, period=14)
                 if candle_rsi is not None:

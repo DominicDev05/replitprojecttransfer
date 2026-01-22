@@ -575,6 +575,26 @@ async def main():
                             wait_time = (current_time - defer_info.get('discovered_at', current_time)) / 60
                             logger.info(f"⏭️ DEFER_QUEUE_SKIP: {token_name} already in defer queue (waiting {wait_time:.1f}min) - letting queue process it")
                             continue
+                        
+                        # 🔥 Jan 22, 2026: EARLY DEDUPLICATION - Check BEFORE any processing
+                        # This prevents duplicate tokens from wasting API calls on volume/security/social checks
+                        # Previously this check happened AFTER security, causing inflated funnel metrics
+                        if not is_reevaluation and not is_deferred_recheck:
+                            from utils.discovery_deduplicator import check_token_already_discovered
+                            
+                            already_discovered, discovery_info = check_token_already_discovered(token_address)
+                            
+                            if already_discovered and discovery_info:
+                                was_signaled = discovery_info.get('was_signaled', False)
+                                monitoring_started = discovery_info.get('monitoring_started', False)
+                                
+                                if was_signaled or monitoring_started:
+                                    # Token was actually processed - block to prevent duplicate signals/monitoring
+                                    logger.info(f"🚫 EARLY_DEDUP: {token_name} ({token_address[:8]}...) already signaled/monitored - blocking before pipeline")
+                                    rejection_tracker.log_rejection(token_data, "EARLY_DUPLICATE",
+                                        f"Token already processed (signaled={was_signaled}, monitored={monitoring_started})")
+                                    continue
+                                # else: Token discovered but never signaled/monitored - allow retry
 
                         # Re-evaluation candidates get a second chance
                         if is_reevaluation:
@@ -876,37 +896,9 @@ async def main():
                             # This ensures funnel metrics accurately reflect the non-blocking social stage
                             berlin_scheduler.log_social_passed()
                             
-                            # 🛡️ DISCOVERY PIPELINE DEDUPLICATION (MOVED AFTER SECURITY)
-                            # CRITICAL: Now runs AFTER security verification, ensuring ALL tokens get security checked
-                            # Prevents duplicate monitoring sessions while guaranteeing security validation
-                            from utils.discovery_deduplicator import check_token_already_discovered, mark_token_discovered
-                            
-                            already_discovered, discovery_info = check_token_already_discovered(token_address)
-                            
-                            if already_discovered and discovery_info:
-                                # 🔥 Jan 3, 2026 FIX: Only block if token was SIGNALED or MONITORED
-                                # Previously blocked ALL discovered tokens, which prevented retries for tokens
-                                # that failed later in the pipeline (entry gates, SuperAI, etc.)
-                                was_signaled = discovery_info.get('was_signaled', False)
-                                monitoring_started = discovery_info.get('monitoring_started', False)
-                                
-                                if was_signaled or monitoring_started:
-                                    # Token was actually processed - block to prevent duplicate signals/monitoring
-                                    logger.warning(f"🚫 DUPLICATE TOKEN BLOCKED (after security): {token_name} ({token_address[:8]}...)")
-                                    logger.warning(f"   First discovered: {discovery_info.get('first_discovered_at', 'Unknown')}")
-                                    logger.warning(f"   Discovery count: {discovery_info.get('discovery_count', 0)}")
-                                    logger.warning(f"   Was signaled: {was_signaled} ({discovery_info.get('signal_type', 'N/A')})")
-                                    logger.warning(f"   Monitoring started: {monitoring_started}")
-                                    logger.warning(f"   ✅ Security verified, but blocking duplicate to prevent confused ROI calculations")
-                                    
-                                    rejection_tracker.log_rejection(token_data, "DUPLICATE_DISCOVERY",
-                                        f"Token already discovered {discovery_info.get('discovery_count', 1)} times (passed security)")
-                                    continue
-                                else:
-                                    # Token was discovered but never signaled/monitored - ALLOW RETRY
-                                    # This means it failed somewhere in the pipeline after security
-                                    logger.info(f"🔄 RETRY ALLOWED: {token_name} ({token_address[:8]}...) - discovered but never signaled/monitored")
-                                    logger.info(f"   Discovery count: {discovery_info.get('discovery_count', 0)}, allowing retry through pipeline")
+                            # 🔥 Jan 22, 2026: SIMPLIFIED - Early dedup now handles blocking signaled/monitored tokens
+                            # This section only needs to mark first-time discoveries
+                            from utils.discovery_deduplicator import mark_token_discovered
                             
                             # Mark token as discovered with entry metrics (for first-time discoveries)
                             mark_success = mark_token_discovered(
