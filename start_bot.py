@@ -566,6 +566,15 @@ async def main():
                         if token_address in processed_tokens and not is_reevaluation and not is_deferred_recheck:
                             logger.info(f"⏭️ Skipping {token_name} - already processed this session")
                             continue
+                        
+                        # 🔥 Jan 22, 2026: DEFER QUEUE BYPASS FIX
+                        # Skip tokens already in the defer queue - let the queue process them
+                        # This prevents tokens from being re-discovered and reset to "waited 0.0min"
+                        if not is_deferred_recheck and token_address in deferred_tokens:
+                            defer_info = deferred_tokens[token_address]
+                            wait_time = (current_time - defer_info.get('discovered_at', current_time)) / 60
+                            logger.info(f"⏭️ DEFER_QUEUE_SKIP: {token_name} already in defer queue (waiting {wait_time:.1f}min) - letting queue process it")
+                            continue
 
                         # Re-evaluation candidates get a second chance
                         if is_reevaluation:
@@ -1088,6 +1097,8 @@ async def main():
                                     token_data['ignition_entry_mode'] = 'SIZE_DOWN'  # 🔥 Ensure SIZE_DOWN is honored downstream
                                     # Continue to SuperAI instead of blocking
                                 else:
+                                    # 🔥 Jan 22, 2026: Enhanced defer queue logging
+                                    is_new_to_queue = token_address not in deferred_tokens
                                     deferred_tokens[token_address] = {
                                         'token_data': token_data.copy(),
                                         'defer_until': defer_until,
@@ -1095,8 +1106,9 @@ async def main():
                                         'defer_type': 'WAITING_FOR_EXPANSION',
                                         'waiting_reason': token_data.get('waiting_reason', 'No expansion trigger yet')
                                     }
-                                    logger.info(f"   ⏳ WAITING_FOR_EXPANSION: {token_name} - will re-check in 60s (waited {wait_time/60:.1f}min)")
-                                    logger.info(f"   📋 Expansion wait queue size: {len([d for d in deferred_tokens.values() if d.get('defer_type') == 'WAITING_FOR_EXPANSION'])}")
+                                    queue_action = "QUEUED" if is_new_to_queue else "UPDATED"
+                                    logger.info(f"   ⏳ DEFER_{queue_action}: {token_name} | type=EXPANSION | waited={wait_time/60:.1f}min | reason={token_data.get('waiting_reason', 'No expansion trigger')[:50]}")
+                                    logger.info(f"   📋 Defer queue size: {len(deferred_tokens)} (EXPANSION: {len([d for d in deferred_tokens.values() if d.get('defer_type') == 'WAITING_FOR_EXPANSION'])})")
                                     continue  # Skip to next token for now
                             
                             # 🔥 Jan 3, 2026 CRITICAL FIX: Hard blocks skip ALL signals (not just BUY)

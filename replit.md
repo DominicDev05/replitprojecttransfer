@@ -70,6 +70,11 @@ The system utilizes a multi-stage pipeline for token discovery, filtering, liqui
 - **Expected results**: Average hold time increases from ~15min to 45-120min, FAILSAFE exits drop from 100% to <10%, MODE logic finally appears in logs
 - **Logging improvements**: FAILSAFE_SKIPPED (in cooldown), FAILSAFE_MONITORING (watching), FAILSAFE_TRIGGERED (disaster), plus max_drawdown_from_entry and max_drawdown_from_peak in all exit logs
 
+**🔧 Critical Fixes (Jan 22, 2026)**:
+- **KILL-SWITCH SELL Handler**: Added missing `action_type='sell'` handler in monitoring loop. Previously, SUPPORT BREAK KILL-SWITCH decisions were silently ignored because only 'hold', 'partial', 'full', 'trail_adjust' were handled. Now 'sell' triggers `_send_sell_signal()` and stops monitoring.
+- **Defer Queue Bypass Fix**: Tokens already in the WAITING_FOR_EXPANSION queue are now skipped during fresh discovery processing. This prevents tokens from being re-discovered and having their `first_discovered` timestamp reset (which caused "waited 0.0min" loops).
+- **Enhanced Defer Queue Logging**: Added `DEFER_QUEUE_SKIP`, `DEFER_QUEUED`, `DEFER_UPDATED` log patterns for debugging queue behavior.
+
 **Post-Entry P&D Reclassification**: A kill switch in the initial monitoring phase to identify and exit or downgrade tokens that appear valid but are in a second-cycle pump-and-dump.
 
 **Conviction-Based Position Sizing**: Position size scales with the conviction level and holder distribution type, with higher conviction and healthier distribution leading to larger allocations. MODE_C tokens receive a minimum allocation floor.

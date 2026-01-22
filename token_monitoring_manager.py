@@ -1057,6 +1057,34 @@ class TokenMonitor:
             elif decision.action_type == 'trail_adjust':
                 # AI wants to adjust trailing stop
                 await self._adjust_trailing_stop(decision, token_data)
+            
+            elif decision.action_type == 'sell':
+                # 🚨 Jan 22, 2026: CRITICAL FIX - Handle KILL-SWITCH decisions
+                # The SUPPORT BREAK KILL-SWITCH and other emergency exits return action_type='sell'
+                # This was previously missing, causing KILL-SWITCH decisions to be silently ignored!
+                logger.error(f"🚨 KILL-SWITCH SELL: {self.state.symbol} - {decision.reasoning[:100]}...")
+                
+                # Extract trade outcome fields if available
+                if hasattr(decision, 'technical_context') and decision.technical_context:
+                    if decision.technical_context.get('stop_mode'):
+                        token_data['stop_mode'] = decision.technical_context['stop_mode']
+                    if decision.technical_context.get('exit_reason_detail'):
+                        token_data['exit_reason_detail'] = decision.technical_context['exit_reason_detail']
+                
+                hours_held = (time.time() - self.state.entry_time) / 3600 if self.state.entry_time else None
+                
+                # Send SELL signal immediately
+                await self.manager._send_sell_signal(
+                    self.state,
+                    decision.reasoning,
+                    monitoring_hours=hours_held,
+                    pattern_analysis=decision.pattern_analysis if hasattr(decision, 'pattern_analysis') else None,
+                    percent_to_exit=decision.percent_to_exit if hasattr(decision, 'percent_to_exit') else 100.0
+                )
+                
+                # Stop monitoring after SELL
+                await self.stop_monitoring(StopReason.SELL_SIGNAL)
+                return
                 
         except Exception as e:
             logger.error(f"❌ AI decision error for {self.state.symbol}: {e}")
