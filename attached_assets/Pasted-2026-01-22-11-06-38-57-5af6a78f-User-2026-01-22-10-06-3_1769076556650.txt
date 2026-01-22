@@ -1,0 +1,84 @@
+2026-01-22 11:06:38.57
+5af6a78f
+User
+2026-01-22 10:06:38,579 - chart_analyzer - INFO - 🔍 Starting chart analysis for GBqbHGdcj5srqV4AvWThraYc3rrkGFhpp1cxZQ5spump
+2026-01-22 11:06:38.57
+5af6a78f
+User
+2026-01-22 10:06:38,578 - token_monitoring_manager - INFO - 💰 BALLSCOIN: -25.7% ROI ($0.00006212) | MC: $62,123
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,042 - chart_analyzer - INFO - Retrieved price history for GBqbHGdcj5srqV4AvWThraYc3rrkGFhpp1cxZQ5spump: 4 data points
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,043 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,043 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000005, peak_distance=37.3%, h1_change=-13.1%, velocity_h1=-13.12%/hr, entry_signal=NEUTRAL
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,043 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for GBqbHGdc...
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,043 - chart_analyzer - INFO - 📊 Trend Score: 0 (direction=neutral, stage=birth)
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,043 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 50 REAL 1m candles for GBqbHGdc... (FREE)
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,043 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for GBqbHGdc... (50 candles)
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,044 - chart_analyzer - INFO - 📐 Diagonal: Using 50 1m candles for trendline detection
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,044 - chart_analyzer - INFO - 🔴$0.00007470 (far, strong, +20.2%)
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,044 - chart_analyzer - INFO - 🔴$0.00007614 (far, strong, +22.6%)
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,044 - chart_analyzer - INFO - 📊 S/R Analysis: Using 50 1m candles for accurate S/R detection
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,044 - chart_analyzer - INFO - 🔴$0.00007932 (far, moderate, +27.7%)
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,044 - chart_analyzer - INFO - 🔴$0.00007461 (far, strong, +20.1%)
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,044 - chart_analyzer - INFO - 📈 Resistance Ladder: 5 levels
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,043 - chart_analyzer - INFO - 📊 S/R Analysis: Primary Support=$0.00006444 (moderate), Primary Resistance=$0.00007461 (strong, historical)
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,045 - chart_analyzer - INFO - 📊 RSI calculated from 50 real 1m candles: RSI=26.4
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,045 - chart_analyzer - INFO - 📐 Diagonal: pressure=-0.20 desc_res=True asc_sup=False breakout=None
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,045 - chart_analyzer - INFO - 📐 Diagonal Analysis: pressure=-0.2, desc_res=True, asc_sup=False, breakout=None
+2026-01-22 11:06:39.04
+5af6a78f
+User
+2026-01-22 10:06:39,046 - chart_analyzer - INFO - ⚠️ RSI Divergence: BEARISH weak

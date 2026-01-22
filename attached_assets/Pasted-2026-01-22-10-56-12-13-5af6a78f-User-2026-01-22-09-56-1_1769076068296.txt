@@ -1,0 +1,56 @@
+2026-01-22 10:56:12.13
+5af6a78f
+User
+2026-01-22 09:56:12,133 - chart_analyzer - INFO - 📊 S/R Analysis: Using 50 1m candles for accurate S/R detection
+2026-01-22 10:56:12.13
+5af6a78f
+User
+2026-01-22 09:56:12,135 - chart_analyzer - INFO - 📐 Diagonal: pressure=0.00 desc_res=True asc_sup=False breakout=None
+2026-01-22 10:56:12.13
+5af6a78f
+User
+2026-01-22 09:56:12,134 - chart_analyzer - INFO - 📐 Diagonal Analysis: pressure=0, desc_res=True, asc_sup=False, breakout=None
+2026-01-22 10:56:12.13
+5af6a78f
+User
+2026-01-22 09:56:12,135 - chart_analyzer - INFO - 📊 RSI calculated from 50 real 1m candles: RSI=31.0
+2026-01-22 10:56:12.13
+5af6a78f
+User
+2026-01-22 09:56:12,136 - chart_analyzer - INFO - 🚀 BREAKOUT DETECTED: Price $0.00015547 > last high $0.00014590
+2026-01-22 10:56:12.13
+5af6a78f
+User
+2026-01-22 09:56:12,135 - chart_analyzer - INFO - 📈 ASCENDING TRIANGLE detected: flat top, rising lows
+2026-01-22 10:56:12.13
+5af6a78f
+User
+2026-01-22 09:56:12,136 - chart_analyzer - INFO - S/R: Support=near_support, Resistance=far_from_resistance
+2026-01-22 10:56:12.13
+5af6a78f
+User
+2026-01-22 09:56:12,136 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2026-01-22 10:56:12.13
+5af6a78f
+User
+2026-01-22 09:56:12,136 - chart_analyzer - INFO - 🎯 Measured move target: $0.00026752
+2026-01-22 10:56:12.13
+5af6a78f
+User
+2026-01-22 09:56:12,137 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='TANUPPO'
+2026-01-22 10:56:12.13
+5af6a78f
+User
+2026-01-22 09:56:12,137 - social_verification - INFO - 💰 Market Cap: $161,152.41 → Fresh Low-Cap (≤$250K, <12h) → Score needed: 20
+2026-01-22 10:56:12.13
+5af6a78f
+User
+2026-01-22 09:56:12,137 - social_verification - INFO - 🐦 Analyzing social activity for TANUPPO (TANUPPO)
+2026-01-22 10:56:12.13
+5af6a78f
+User
+2026-01-22 09:56:12,136 - start_bot - INFO - 🐦 Running social assessment for TANUPPO
+2026-01-22 10:56:12.13
+5af6a78f
+User
+2026-01-22 09:56:12,137 - social_verification - INFO - 🔍 TweetScout search strategies for TANUPPO: ['TANUPPO', '$TANUPPO']

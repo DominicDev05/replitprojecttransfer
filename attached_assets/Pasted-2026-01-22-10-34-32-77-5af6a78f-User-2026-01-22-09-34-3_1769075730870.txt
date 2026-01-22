@@ -1,0 +1,92 @@
+2026-01-22 10:34:32.77
+5af6a78f
+User
+2026-01-22 09:34:32,779 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [TANUPPO]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.60) (will re-evaluate)
+2026-01-22 10:34:56.55
+5af6a78f
+User
+2026-01-22 09:34:56,559 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [YOINK]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-22 10:34:56.81
+5af6a78f
+User
+2026-01-22 09:34:56,812 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: YOINK - will re-check in 60s (waited 0.0min)
+2026-01-22 10:35:06.39
+5af6a78f
+User
+2026-01-22 09:35:06,395 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [2000 Coin]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-22 10:38:57.60
+5af6a78f
+User
+2026-01-22 09:38:57,608 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [YOINK]: EXPANSION_TRIGGER=FALSE: no compression/breakout, volume not accelerating (slope=-0.97) (will re-evaluate)
+2026-01-22 10:38:57.85
+5af6a78f
+User
+2026-01-22 09:38:57,853 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: YOINK - will re-check in 60s (waited 0.0min)
+2026-01-22 10:39:28.18
+5af6a78f
+User
+2026-01-22 09:39:28,188 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [The Last Clipurai of Pump.Fun]: EXPANSION_TRIGGER=FALSE: no compression/breakout, volume not accelerating (slope=-0.36) (will re-evaluate)
+2026-01-22 10:43:17.28
+5af6a78f
+User
+2026-01-22 09:43:17,284 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Roblox Index 6900]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-22 10:43:17.54
+5af6a78f
+User
+2026-01-22 09:43:17,539 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: Roblox Index 6900 - will re-check in 60s (waited 0.0min)
+2026-01-22 10:43:22.74
+5af6a78f
+User
+2026-01-22 09:43:22,742 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [YOINK]: EXPANSION_TRIGGER=FALSE: no compression/breakout, volume not accelerating (slope=-0.97) (will re-evaluate)
+2026-01-22 10:43:38.93
+5af6a78f
+User
+2026-01-22 09:43:38,931 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [2000 Coin]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-22 10:47:19.06
+5af6a78f
+User
+2026-01-22 09:47:19,059 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [2000 Coin]: EXPANSION_TRIGGER=FALSE: no compression/breakout, volume not accelerating (slope=-0.59) (will re-evaluate)
+2026-01-22 10:47:41.68
+5af6a78f
+User
+2026-01-22 09:47:41,682 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [2000 Coin]: EXPANSION_TRIGGER=FALSE: no compression/breakout, volume not accelerating (slope=-0.59) (will re-evaluate)
+2026-01-22 10:47:46.74
+5af6a78f
+User
+2026-01-22 09:47:46,741 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [TANUPPO]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.67) (will re-evaluate)
+2026-01-22 10:47:46.98
+5af6a78f
+User
+2026-01-22 09:47:46,987 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: TANUPPO - will re-check in 60s (waited 0.0min)
+2026-01-22 10:47:51.48
+5af6a78f
+User
+2026-01-22 09:47:51,486 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [TANUPPO]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.67) (will re-evaluate)
+2026-01-22 10:47:51.73
+5af6a78f
+User
+2026-01-22 09:47:51,734 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: TANUPPO - will re-check in 60s (waited 0.0min)
+2026-01-22 10:51:16.89
+5af6a78f
+User
+2026-01-22 09:51:16,891 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Ralph Niggum]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.07) (will re-evaluate)
+2026-01-22 10:51:17.14
+5af6a78f
+User
+2026-01-22 09:51:17,149 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: Ralph Niggum - will re-check in 60s (waited 0.0min)
+2026-01-22 10:51:22.58
+5af6a78f
+User
+2026-01-22 09:51:22,580 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Ralph Niggum]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.07) (will re-evaluate)
+2026-01-22 10:51:22.81
+5af6a78f
+User
+2026-01-22 09:51:22,818 - start_bot - INFO - ⏳ WAITING_FOR_EXPANSION: Ralph Niggum - will re-check in 60s (waited 0.0min)
+2026-01-22 10:51:42.54
+5af6a78f
+User
+2026-01-22 09:51:42,549 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [YOINK]: EXPANSION_TRIGGER=FALSE: no compression/breakout, volume not accelerating (slope=-0.95) (will re-evaluate)
+2026-01-22 10:51:58.06
+5af6a78f
+User
+2026-01-22 09:51:58,067 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [TANUPPO]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.13) (will re-evaluate)

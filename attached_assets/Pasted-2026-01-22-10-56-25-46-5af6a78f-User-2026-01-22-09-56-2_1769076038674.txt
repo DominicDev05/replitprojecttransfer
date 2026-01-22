@@ -1,0 +1,88 @@
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,464 - start_bot - INFO - 📊 Running chart analysis for TANUPPO
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,464 - chart_analyzer - INFO - Using cached price history for CyHf3YPHymsiHhw2nbYZPNXhjoKAWx4H221mdDHSpump
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,465 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000028, peak_distance=-5.5%, h1_change=5.5%, velocity_h1=5.50%/hr, entry_signal=NEUTRAL
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,465 - chart_analyzer - INFO - 📈 Bullish trend detected: bullish_signals=3
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,465 - chart_analyzer - INFO - Using cached 1m candles for CyHf3YPH...: 50 candles
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,465 - chart_analyzer - INFO - 📊 Trend Score: 3 (direction=bullish, stage=growth)
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,466 - chart_analyzer - INFO - 🟡$0.00014348 (mid, strong, 5.8%)
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,466 - chart_analyzer - INFO - 📊 S/R Analysis: Primary Support=$0.00014348 (strong), Primary Resistance=$0.00018937 (strong, historical)
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,466 - chart_analyzer - INFO - 📉 Support Ladder: 5 levels
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,467 - chart_analyzer - INFO - 🔴$0.00018937 (far, strong, +24.3%)
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,467 - chart_analyzer - INFO - 🟡$0.00013130 (mid, strong, 13.8%)
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,466 - chart_analyzer - INFO - 🟡$0.00013420 (mid, strong, 11.9%)
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,467 - chart_analyzer - INFO - 🟡$0.00013284 (mid, strong, 12.8%)
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,468 - chart_analyzer - INFO - 📊 S/R Analysis: Using 50 1m candles for accurate S/R detection
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,467 - chart_analyzer - INFO - 🔴$0.00019058 (far, strong, +25.1%)
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,469 - chart_analyzer - INFO - 📐 Diagonal Analysis: pressure=0, desc_res=True, asc_sup=False, breakout=None
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,469 - chart_analyzer - INFO - 📐 Diagonal: pressure=0.00 desc_res=True asc_sup=False breakout=None
+2026-01-22 10:56:25.47
+5af6a78f
+User
+2026-01-22 09:56:25,470 - chart_analyzer - INFO - 🚀 BREAKOUT DETECTED: Price $0.00015547 > last high $0.00014590
+2026-01-22 10:56:25.47
+5af6a78f
+User
+2026-01-22 09:56:25,471 - start_bot - INFO - 🐦 Running social assessment for TANUPPO
+2026-01-22 10:56:25.47
+5af6a78f
+User
+2026-01-22 09:56:25,471 - start_bot - INFO - ✅ Chart analysis complete: bullish trend, unknown pattern
+2026-01-22 10:56:25.47
+5af6a78f
+User
+2026-01-22 09:56:25,470 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2026-01-22 10:56:25.47
+5af6a78f
+User
+2026-01-22 09:56:25,471 - social_verification - INFO - 💰 Market Cap: $134,194.82 → Fresh Low-Cap (≤$250K, <12h) → Score needed: 20

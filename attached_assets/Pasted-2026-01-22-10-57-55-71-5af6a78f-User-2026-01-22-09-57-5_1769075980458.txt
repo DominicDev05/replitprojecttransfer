@@ -1,0 +1,92 @@
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,712 - chart_analyzer - INFO - 🟡$0.00007461 (mid, strong, +8.5%)
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,712 - chart_analyzer - INFO - 📊 S/R Analysis: Using 50 1m candles for accurate S/R detection
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,712 - chart_analyzer - INFO - 🟡$0.00007806 (mid, strong, +13.5%)
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,712 - chart_analyzer - INFO - 🟡$0.00007376 (mid, strong, +7.2%)
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,712 - chart_analyzer - INFO - 📉 Support Ladder: 3 levels
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,712 - chart_analyzer - INFO - 🟢$0.00006850 (near, strong, 0.4%)
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,712 - chart_analyzer - INFO - 🟢$0.00006843 (near, strong, 0.5%)
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,712 - chart_analyzer - INFO - 🟢$0.00006863 (near, strong, 0.2%)
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,712 - chart_analyzer - INFO - 📊 S/R Analysis: Primary Support=$0.00006863 (strong), Primary Resistance=$0.00007376 (strong, historical)
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,712 - chart_analyzer - INFO - 📈 Resistance Ladder: 5 levels
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,713 - chart_analyzer - INFO - ⚠️ DIAGONAL_RESISTANCE_DETECTED: AT diagonal resistance (distance: -0.2%, slope: -0.000000)
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,713 - chart_analyzer - INFO - 📐 Diagonal Analysis: pressure=-0.4, desc_res=True, asc_sup=False, breakout=None
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,713 - chart_analyzer - INFO - 📐 Diagonal: pressure=-0.40 desc_res=True asc_sup=False breakout=None
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,714 - chart_analyzer - INFO - 📊 RSI calculated from 50 real 1m candles: RSI=33.1
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,715 - token_monitoring_manager - WARNING - ⚠️ FAILSAFE_DEFERRED: BALLSCOIN - MODE logic hasn't evaluated yet
+2026-01-22 10:58:11.22
+5af6a78f
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/aa78ad7fa63af63dab68446896ca8bcb682aee952de0cdea1c0262d00c7d2e2b?width=800&height=800&quality=90",
+2026-01-22 10:58:11.22
+5af6a78f
+User
+"label": "Website"
+2026-01-22 10:58:11.22
+5af6a78f
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/GBqbHGdcj5srqV4AvWThraYc3rrkGFhpp1cxZQ5spump?timestamp=1769076000000",
+2026-01-22 10:58:11.22
+5af6a78f
+User
+"header": "https://cdn.dexscreener.com/cms/images/f2f4b9e2f45718cb3b477e8c1ac957ea5758652daa035b141fee976fce1bc5af?width=1500&height=500&quality=90",
+2026-01-22 10:58:11.22
+5af6a78f
+User
+2026-01-22 09:58:11,221 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for BALLSCOIN: MC=$68,782, Liquidity=$25,732 (Ratio: 2.7x)
+2026-01-22 10:58:11.22
+5af6a78f
+User
+{
+2026-01-22 10:58:11.22
+5af6a78f
+User
+"url": "https://t.me/ballscoinportal",
+2026-01-22 10:58:11.22
+5af6a78f
+User
+],

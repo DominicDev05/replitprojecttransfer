@@ -1,0 +1,92 @@
+2026-01-22 10:58:11.22
+5af6a78f
+User
+"type": "telegram"
+2026-01-22 10:58:11.22
+5af6a78f
+User
+}
+2026-01-22 10:58:11.22
+5af6a78f
+User
+}
+2026-01-22 10:58:11.22
+5af6a78f
+User
+},
+2026-01-22 10:58:11.22
+5af6a78f
+User
+"socials": [
+2026-01-22 10:58:11.22
+5af6a78f
+User
+2026-01-22 09:58:11,221 - dexscreener_data_verifier - INFO - Info: {
+2026-01-22 10:58:11.22
+5af6a78f
+User
+"websites": [
+2026-01-22 10:58:11.22
+5af6a78f
+User
+2026-01-22 09:58:11,223 - chart_analyzer - INFO - 🔍 Starting chart analysis for GBqbHGdcj5srqV4AvWThraYc3rrkGFhpp1cxZQ5spump
+2026-01-22 10:58:11.22
+5af6a78f
+User
+2026-01-22 09:58:11,223 - token_monitoring_manager - INFO - 💰 BALLSCOIN: -17.7% ROI ($0.00006878) | MC: $68,782
+2026-01-22 10:58:11.68
+5af6a78f
+User
+2026-01-22 09:58:11,688 - chart_analyzer - INFO - Retrieved price history for GBqbHGdcj5srqV4AvWThraYc3rrkGFhpp1cxZQ5spump: 4 data points
+2026-01-22 10:58:11.68
+5af6a78f
+User
+2026-01-22 09:58:11,689 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 50 REAL 1m candles for GBqbHGdc... (FREE)
+2026-01-22 10:58:11.68
+5af6a78f
+User
+2026-01-22 09:58:11,689 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for GBqbHGdc... (50 candles)
+2026-01-22 10:58:11.68
+5af6a78f
+User
+2026-01-22 09:58:11,689 - chart_analyzer - INFO - 📊 Trend Score: 0 (direction=neutral, stage=birth)
+2026-01-22 10:58:11.68
+5af6a78f
+User
+2026-01-22 09:58:11,688 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2026-01-22 10:58:11.68
+5af6a78f
+User
+2026-01-22 09:58:11,689 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for GBqbHGdc...
+2026-01-22 10:58:11.68
+5af6a78f
+User
+2026-01-22 09:58:11,689 - chart_analyzer - INFO - 📊 S/R Analysis: Primary Support=$0.00006863 (strong), Primary Resistance=$0.00007376 (strong, historical)
+2026-01-22 10:58:11.68
+5af6a78f
+User
+2026-01-22 09:58:11,688 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000005, peak_distance=34.4%, h1_change=-11.3%, velocity_h1=-11.31%/hr, entry_signal=NEUTRAL
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,689 - chart_analyzer - INFO - 📉 Support Ladder: 3 levels
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,690 - chart_analyzer - INFO - 🟢$0.00006843 (near, strong, 0.5%)
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,690 - chart_analyzer - INFO - 🟡$0.00007806 (mid, strong, +13.5%)
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,690 - chart_analyzer - INFO - 🟡$0.00007376 (mid, strong, +7.2%)
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,690 - chart_analyzer - INFO - 📐 Diagonal: Using 50 1m candles for trendline detection
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,690 - chart_analyzer - INFO - 🔴$0.00008068 (far, strong, +17.3%)

@@ -1,0 +1,96 @@
+2026-01-22 10:57:39.74
+5af6a78f
+User
+2026-01-22 09:57:39,740 - chart_analyzer - INFO - 📈 Resistance Ladder: 5 levels
+2026-01-22 10:57:39.74
+5af6a78f
+User
+2026-01-22 09:57:39,740 - chart_analyzer - INFO - 🟡$0.00007376 (mid, strong, +6.5%)
+2026-01-22 10:57:39.74
+5af6a78f
+User
+2026-01-22 09:57:39,742 - chart_analyzer - INFO - 📐 Diagonal Analysis: pressure=-0.4, desc_res=True, asc_sup=False, breakout=None
+2026-01-22 10:57:39.74
+5af6a78f
+User
+2026-01-22 09:57:39,742 - chart_analyzer - INFO - 📊 RSI calculated from 50 real 1m candles: RSI=33.1
+2026-01-22 10:57:39.74
+5af6a78f
+User
+2026-01-22 09:57:39,743 - token_monitoring_manager - WARNING - ⚠️ FAILSAFE_DEFERRED: BALLSCOIN - MODE logic hasn't evaluated yet
+2026-01-22 10:57:55.23
+5af6a78f
+User
+"header": "https://cdn.dexscreener.com/cms/images/f2f4b9e2f45718cb3b477e8c1ac957ea5758652daa035b141fee976fce1bc5af?width=1500&height=500&quality=90",
+2026-01-22 10:57:55.23
+5af6a78f
+User
+2026-01-22 09:57:55,239 - dexscreener_data_verifier - INFO - Boosts: {'active': 250}
+2026-01-22 10:57:55.23
+5af6a78f
+User
+"url": "https://x.com/ballscoinmeme",
+2026-01-22 10:57:55.23
+5af6a78f
+User
+"label": "Website"
+2026-01-22 10:57:55.23
+5af6a78f
+User
+"socials": [
+2026-01-22 10:57:55.23
+5af6a78f
+User
+}
+2026-01-22 10:57:55.23
+5af6a78f
+User
+"base": 185977447,
+2026-01-22 10:57:55.23
+5af6a78f
+User
+"websites": [
+2026-01-22 10:57:55.23
+5af6a78f
+User
+"url": "https://t.me/ballscoinportal",
+2026-01-22 10:57:55.23
+5af6a78f
+User
+2026-01-22 09:57:55,239 - dexscreener_data_verifier - INFO - Labels: []
+2026-01-22 10:57:55.23
+5af6a78f
+User
+"type": "telegram"
+2026-01-22 10:57:55.23
+5af6a78f
+User
+]
+2026-01-22 10:57:55.23
+5af6a78f
+User
+2026-01-22 09:57:55,239 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info', 'boosts']
+2026-01-22 10:57:55.23
+5af6a78f
+User
+"type": "twitter"
+2026-01-22 10:57:55.23
+5af6a78f
+User
+}
+2026-01-22 10:57:55.23
+5af6a78f
+User
+{
+2026-01-22 10:57:55.23
+5af6a78f
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/aa78ad7fa63af63dab68446896ca8bcb682aee952de0cdea1c0262d00c7d2e2b?width=800&height=800&quality=90",
+2026-01-22 10:57:55.23
+5af6a78f
+User
+{
+2026-01-22 10:57:55.23
+5af6a78f
+User
+"quote": 99.417

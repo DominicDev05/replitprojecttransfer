@@ -1,0 +1,112 @@
+2026-01-22 10:56:17.41
+5af6a78f
+User
+2026-01-22 09:56:17,415 - chart_analyzer - INFO - 📊 RSI calculated from 50 real 1m candles: RSI=54.5
+2026-01-22 10:56:17.41
+5af6a78f
+User
+2026-01-22 09:56:17,416 - chart_analyzer - INFO - ✅ Chart analysis complete: bullish trend, growth stage, score=3
+2026-01-22 10:56:17.41
+5af6a78f
+User
+2026-01-22 09:56:17,416 - start_bot - INFO - ✅ Chart analysis complete: bullish trend, unknown pattern
+2026-01-22 10:56:17.41
+5af6a78f
+User
+2026-01-22 09:56:17,416 - chart_analyzer - INFO - S/R: Support=at_support, Resistance=at_resistance
+2026-01-22 10:56:17.41
+5af6a78f
+User
+2026-01-22 09:56:17,417 - social_verification - INFO - 💰 Market Cap: $156,920.84 → Fresh Low-Cap (≤$250K, <12h) → Score needed: 20
+2026-01-22 10:56:17.41
+5af6a78f
+User
+2026-01-22 09:56:17,417 - social_verification - INFO - 🐦 Analyzing social activity for 2000 Coin (2000)
+2026-01-22 10:56:17.41
+5af6a78f
+User
+2026-01-22 09:56:17,416 - start_bot - INFO - 🐦 Running social assessment for 2000 Coin
+2026-01-22 10:56:17.41
+5af6a78f
+User
+2026-01-22 09:56:17,417 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/search-tweets with query='2000 Coin'
+2026-01-22 10:56:17.41
+5af6a78f
+User
+2026-01-22 09:56:17,417 - social_verification - INFO - 🔍 TweetScout search strategies for 2000 Coin: ['2000 Coin', '2000', '$2000']
+2026-01-22 10:56:17.89
+5af6a78f
+User
+2026-01-22 09:56:17,897 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info', 'boosts']
+2026-01-22 10:56:17.89
+5af6a78f
+User
+2026-01-22 09:56:17,897 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for GBqbHGdc...
+2026-01-22 10:56:17.89
+5af6a78f
+User
+2026-01-22 09:56:17,898 - dexscreener_data_verifier - INFO - Boosts: {'active': 250}
+2026-01-22 10:56:17.89
+5af6a78f
+User
+"base": 186369878,
+2026-01-22 10:56:17.89
+5af6a78f
+User
+}
+2026-01-22 10:56:17.89
+5af6a78f
+User
+}
+2026-01-22 10:56:17.89
+5af6a78f
+User
+{
+2026-01-22 10:56:17.89
+5af6a78f
+User
+"quote": 99.1987
+2026-01-22 10:56:17.89
+5af6a78f
+User
+}
+2026-01-22 10:56:17.89
+5af6a78f
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/GBqbHGdcj5srqV4AvWThraYc3rrkGFhpp1cxZQ5spump?timestamp=1769075700000",
+2026-01-22 10:56:17.89
+5af6a78f
+User
+"websites": [
+2026-01-22 10:56:17.89
+5af6a78f
+User
+2026-01-22 09:56:17,897 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2026-01-22 10:56:17.89
+5af6a78f
+User
+{
+2026-01-22 10:56:17.89
+5af6a78f
+User
+"url": "https://ballscoin.live/",
+2026-01-22 10:56:17.89
+5af6a78f
+User
+]
+2026-01-22 10:56:17.89
+5af6a78f
+User
+2026-01-22 09:56:17,898 - dexscreener_data_verifier - INFO - Labels: []
+2026-01-22 10:56:17.89
+5af6a78f
+User
+"header": "https://cdn.dexscreener.com/cms/images/f2f4b9e2f45718cb3b477e8c1ac957ea5758652daa035b141fee976fce1bc5af?width=1500&height=500&quality=90",
+2026-01-22 10:56:17.89
+5af6a78f
+User
+"imageUrl": "https://cdn.dexscreener.com/cms/images/aa78ad7fa63af63dab68446896ca8bcb682aee952de0cdea1c0262d00c7d2e2b?width=800&height=800&quality=90",
+2026-01-22 10:56:17.89
+5af6a78f
+User
+2026-01-22 09:56:17,898 - dexscreener_data_verifier - INFO - Info: {

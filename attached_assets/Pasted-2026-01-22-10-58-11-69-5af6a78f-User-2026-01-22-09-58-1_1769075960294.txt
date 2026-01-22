@@ -1,0 +1,92 @@
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,690 - chart_analyzer - INFO - 📈 Resistance Ladder: 5 levels
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,690 - chart_analyzer - INFO - 🟡$0.00007461 (mid, strong, +8.5%)
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,690 - chart_analyzer - INFO - 📊 S/R Analysis: Using 50 1m candles for accurate S/R detection
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,690 - chart_analyzer - INFO - 🟢$0.00006850 (near, strong, 0.4%)
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,689 - chart_analyzer - INFO - 🟢$0.00006863 (near, strong, 0.2%)
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,691 - chart_analyzer - INFO - ⚠️ DIAGONAL_RESISTANCE_DETECTED: AT diagonal resistance (distance: -0.2%, slope: -0.000000)
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,691 - chart_analyzer - INFO - 📐 Diagonal Analysis: pressure=-0.4, desc_res=True, asc_sup=False, breakout=None
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,691 - chart_analyzer - INFO - 📐 Diagonal: pressure=-0.40 desc_res=True asc_sup=False breakout=None
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,692 - chart_analyzer - INFO - S/R: Support=at_support, Resistance=near_resistance
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,691 - chart_analyzer - INFO - 📊 RSI calculated from 50 real 1m candles: RSI=33.1
+2026-01-22 10:58:11.69
+5af6a78f
+User
+2026-01-22 09:58:11,693 - token_monitoring_manager - WARNING - ⚠️ FAILSAFE_DEFERRED: BALLSCOIN - MODE logic hasn't evaluated yet
+2026-01-22 10:58:12.16
+5af6a78f
+User
+2026-01-22 09:58:12,168 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2026-01-22 10:58:12.16
+5af6a78f
+User
+2026-01-22 09:58:12,168 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for GBqbHGdc...
+2026-01-22 10:58:28.16
+5af6a78f
+User
+2026-01-22 09:58:28,167 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2026-01-22 10:58:28.16
+5af6a78f
+User
+2026-01-22 09:58:28,167 - dexscreener_data_verifier - INFO - Labels: []
+2026-01-22 10:58:28.16
+5af6a78f
+User
+2026-01-22 09:58:28,167 - dexscreener_data_verifier - INFO - Keys: ['chainId', 'dexId', 'url', 'pairAddress', 'baseToken', 'quoteToken', 'priceNative', 'priceUsd', 'txns', 'volume', 'priceChange', 'liquidity', 'fdv', 'marketCap', 'pairCreatedAt', 'info', 'boosts']
+2026-01-22 10:58:28.16
+5af6a78f
+User
+"usd": 25794.71,
+2026-01-22 10:58:28.16
+5af6a78f
+User
+2026-01-22 09:58:28,167 - dexscreener_data_verifier - INFO - Boosts: {'active': 250}
+2026-01-22 10:58:28.16
+5af6a78f
+User
+"quote": 99.4295
+2026-01-22 10:58:28.16
+5af6a78f
+User
+"base": 185960663,
+2026-01-22 10:58:28.16
+5af6a78f
+User
+2026-01-22 09:58:28,166 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for GBqbHGdc...
+2026-01-22 10:58:28.16
+5af6a78f
+User
+}
+2026-01-22 10:58:28.16
+5af6a78f
+User
+],

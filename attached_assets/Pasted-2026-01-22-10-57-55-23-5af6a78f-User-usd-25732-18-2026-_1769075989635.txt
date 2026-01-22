@@ -1,0 +1,92 @@
+2026-01-22 10:57:55.23
+5af6a78f
+User
+"usd": 25732.18,
+2026-01-22 10:57:55.23
+5af6a78f
+User
+},
+2026-01-22 10:57:55.23
+5af6a78f
+User
+2026-01-22 09:57:55,239 - dexscreener_data_verifier - INFO - Info: {
+2026-01-22 10:57:55.23
+5af6a78f
+User
+{
+2026-01-22 10:57:55.23
+5af6a78f
+User
+}
+2026-01-22 10:57:55.23
+5af6a78f
+User
+"openGraph": "https://cdn.dexscreener.com/token-images/og/solana/GBqbHGdcj5srqV4AvWThraYc3rrkGFhpp1cxZQ5spump?timestamp=1769076000000",
+2026-01-22 10:57:55.23
+5af6a78f
+User
+}
+2026-01-22 10:57:55.23
+5af6a78f
+User
+"url": "https://ballscoin.live/",
+2026-01-22 10:57:55.23
+5af6a78f
+User
+2026-01-22 09:57:55,239 - dexscreener_data_verifier - INFO - Liquidity structure: {
+2026-01-22 10:57:55.23
+5af6a78f
+User
+],
+2026-01-22 10:57:55.23
+5af6a78f
+User
+2026-01-22 09:57:55,239 - dexscreener_data_verifier - INFO - 🔍 RAW DEXSCREENER RESPONSE for GBqbHGdc...
+2026-01-22 10:57:55.24
+5af6a78f
+User
+2026-01-22 09:57:55,239 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for BALLSCOIN: MC=$68,782, Liquidity=$25,732 (Ratio: 2.7x)
+2026-01-22 10:57:55.24
+5af6a78f
+User
+2026-01-22 09:57:55,241 - token_monitoring_manager - INFO - 💰 BALLSCOIN: -17.7% ROI ($0.00006878) | MC: $68,782
+2026-01-22 10:57:55.24
+5af6a78f
+User
+2026-01-22 09:57:55,241 - chart_analyzer - INFO - 🔍 Starting chart analysis for GBqbHGdcj5srqV4AvWThraYc3rrkGFhpp1cxZQ5spump
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,710 - chart_analyzer - INFO - Retrieved price history for GBqbHGdcj5srqV4AvWThraYc3rrkGFhpp1cxZQ5spump: 4 data points
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,711 - chart_analyzer - INFO - 📊 Trend Score: 0 (direction=neutral, stage=birth)
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,711 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,711 - chart_analyzer - INFO - 📊 DEXPAPRIKA SUCCESS: Got 50 REAL 1m candles for GBqbHGdc... (FREE)
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,711 - dexpaprika_adapter - INFO - 📊 DexPaprika: Using cached OHLCV for GBqbHGdc... (50 candles)
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,711 - chart_analyzer - INFO - 📊 DEXPAPRIKA (FREE): Fetching 1m OHLCV for GBqbHGdc...
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,711 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000005, peak_distance=34.4%, h1_change=-11.3%, velocity_h1=-11.31%/hr, entry_signal=NEUTRAL
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,712 - chart_analyzer - INFO - 🔴$0.00008068 (far, strong, +17.3%)
+2026-01-22 10:57:55.71
+5af6a78f
+User
+2026-01-22 09:57:55,712 - chart_analyzer - INFO - 🟡$0.00007461 (mid, strong, +8.5%)

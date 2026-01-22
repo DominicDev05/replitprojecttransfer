@@ -1,0 +1,96 @@
+2026-01-20 18:42:37.11
+453b4262
+User
+2026-01-20 17:42:37,117 - unified_sender - ERROR - ❌ [DATABASE EXIT WRITE FAILED] Token: GREENLAND OX, Error: cannot access local variable 'token_data' where it is not associated with a value
+2026-01-20 18:42:37.11
+453b4262
+User
+2026-01-20 17:42:37,117 - unified_sender - ERROR - ❌ [DATABASE] Exception type: UnboundLocalError
+2026-01-21 00:17:07.05
+453b4262
+User
+2026-01-20 23:17:07,053 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/HFdaB8pBiVkHG9P1caF78FtwquizUkpVKSvfbUJmpump/report
+2026-01-21 01:10:12.65
+453b4262
+User
+2026-01-21 00:10:12,659 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/H4EkHReWbjJpqNUiUeYNNZbNKLqLfH8Jt9MkceXGpump/report
+2026-01-21 03:52:51.91
+453b4262
+User
+UnboundLocalError: cannot access local variable 'token_data' where it is not associated with a value
+2026-01-21 05:10:46.66
+453b4262
+User
+2026-01-21 04:10:46,660 - logging_utils - ERROR - [DB_REJECTION] ❌ FAILED: Trump Air | Error: (psycopg2.OperationalError) SSL connection has been closed unexpectedly
+2026-01-21 12:08:25.96
+453b4262
+User
+2026-01-21 11:08:25,966 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/jpxfcZEzCX5h1usbaEhwG4vq9A1ZYoceU7wbBDApump/report
+2026-01-21 14:06:23.54
+453b4262
+User
+2026-01-21 13:06:23,541 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/H4EkHReWbjJpqNUiUeYNNZbNKLqLfH8Jt9MkceXGpump/report
+2026-01-21 14:06:34.76
+453b4262
+User
+2026-01-21 13:06:34,766 - urllib3.connectionpool - WARNING - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/H4EkHReWbjJpqNUiUeYNNZbNKLqLfH8Jt9MkceXGpump/report
+2026-01-21 14:18:48.28
+453b4262
+User
+2026-01-21 13:18:48,286 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/84LLQ4RpTDdZQp5qBrst2fdWBCD4yrbLa7E3Huzxpump/report
+2026-01-21 14:18:59.51
+453b4262
+User
+2026-01-21 13:18:59,510 - urllib3.connectionpool - WARNING - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/84LLQ4RpTDdZQp5qBrst2fdWBCD4yrbLa7E3Huzxpump/report
+2026-01-21 14:31:04.20
+453b4262
+User
+2026-01-21 13:31:04,203 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/H4EkHReWbjJpqNUiUeYNNZbNKLqLfH8Jt9MkceXGpump/report
+2026-01-21 14:57:25.10
+453b4262
+User
+2026-01-21 13:57:25,102 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/7LCg1zkom5ewGb43RmrLmgPJh6oZQ6BMhNtVqUnxpump/report
+2026-01-21 14:57:36.33
+453b4262
+User
+2026-01-21 13:57:36,330 - urllib3.connectionpool - WARNING - Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/7LCg1zkom5ewGb43RmrLmgPJh6oZQ6BMhNtVqUnxpump/report
+2026-01-21 16:43:50.69
+453b4262
+User
+2026-01-21 15:43:50,697 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/7LCg1zkom5ewGb43RmrLmgPJh6oZQ6BMhNtVqUnxpump/report
+2026-01-21 18:03:20.15
+453b4262
+User
+2026-01-21 17:03:20,157 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/5Rk1J4g2Pio98iQSu6T29Z45ecp93VZrGW4PBZjWpump/report
+2026-01-21 19:17:33.04
+5af6a78f
+User
+2026-01-21 18:17:33,043 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/s9i4uez2WP2xwqLVR2kJgUBsuc9V5iGpH7NokJDpump/report
+2026-01-21 21:33:25.98
+5af6a78f
+User
+2026-01-21 20:33:25,980 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/ETv3QtkSewhmRM12ARdbEq8baRyCb2b9SyHa6Zerpump/report
+2026-01-21 21:54:18.87
+5af6a78f
+User
+2026-01-21 20:54:18,871 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/5W6bSsFgbaHfFdczVRzo9QZdGLnjHLGLBbHoknHppump/report
+2026-01-21 22:11:28.86
+5af6a78f
+User
+2026-01-21 21:11:28,860 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/5W6bSsFgbaHfFdczVRzo9QZdGLnjHLGLBbHoknHppump/report
+2026-01-22 00:20:53.05
+5af6a78f
+User
+2026-01-21 23:20:53,050 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/CTNzPwk2cxh6dFUoysokKU6umNwmJobYx7SYgwJZpump/report
+2026-01-22 03:42:05.52
+5af6a78f
+User
+2026-01-22 02:42:05,524 - chart_analyzer - ERROR - Error getting price history for AKdN4U5pYLTRc6QCEwNi6J13Ap25j6P6nW53LinGpump:
+2026-01-22 04:46:12.19
+5af6a78f
+User
+2026-01-22 03:46:12,198 - chart_analyzer - ERROR - Error getting price history for GBqbHGdcj5srqV4AvWThraYc3rrkGFhpp1cxZQ5spump:
+2026-01-22 07:09:04.34
+5af6a78f
+User
+2026-01-22 06:09:04,342 - urllib3.connectionpool - WARNING - Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='api.rugcheck.xyz', port=443): Read timed out. (read timeout=10)")': /v1/tokens/CyHf3YPHymsiHhw2nbYZPNXhjoKAWx4H221mdDHSpump/report

@@ -1,0 +1,92 @@
+2026-01-22 10:56:17.89
+5af6a78f
+User
+2026-01-22 09:56:17,898 - dexscreener_data_verifier - INFO - Info: {
+2026-01-22 10:56:17.89
+5af6a78f
+User
+"usd": 25673.71,
+2026-01-22 10:56:18.19
+5af6a78f
+User
+2026-01-22 09:56:18,196 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/twitter/search with query='2000 Coin'
+2026-01-22 10:56:18.36
+5af6a78f
+User
+2026-01-22 09:56:18,360 - chart_analyzer - INFO - ➡️ Neutral trend detected
+2026-01-22 10:56:18.36
+5af6a78f
+User
+2026-01-22 09:56:18,360 - chart_analyzer - INFO - EXPERT Indicators: RSI=N/A, slope=0.000005, peak_distance=34.1%, h1_change=-12.4%, velocity_h1=-12.37%/hr, entry_signal=NEUTRAL
+2026-01-22 10:56:18.38
+5af6a78f
+User
+2026-01-22 09:56:18,383 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/search-tweets with query='2000 Coin'
+2026-01-22 10:56:18.92
+5af6a78f
+User
+2026-01-22 09:56:18,920 - chart_analyzer - INFO - 🟢$0.00006843 (near, strong, 0.1%)
+2026-01-22 10:56:23.10
+5af6a78f
+User
+2026-01-22 09:56:23,108 - pumpfun_security_gate - WARNING - 🔧 GRACEFUL DEGRADATION: Applying 35% confidence penalty
+2026-01-22 10:56:23.59
+5af6a78f
+User
+2026-01-22 09:56:23,593 - start_bot - INFO - 🐋 DEBUG: holders_details keys = ['holder_data_source', 'cluster_check', 'cluster_detection_failed', 'cluster_confidence_penalty', 'pump_fun_protected', 'top_holder_pct', 'top3_combined_pct', 'top5_combined_pct', 'whale_activity_tier', 'whale_buy_ratio']
+2026-01-22 10:56:23.59
+5af6a78f
+User
+2026-01-22 09:56:23,594 - start_bot - WARNING - ==================================================
+2026-01-22 10:56:23.59
+5af6a78f
+User
+2026-01-22 09:56:23,594 - start_bot - WARNING - 🚨 CLUSTER CHECK FAILED: TANUPPO (CyHf3YPH)
+2026-01-22 10:56:23.59
+5af6a78f
+User
+2026-01-22 09:56:23,595 - start_bot - INFO - 🐋 Whale activity: accumulation (top1=0.0%, top5=0.0%)
+2026-01-22 10:56:23.59
+5af6a78f
+User
+2026-01-22 09:56:23,594 - start_bot - WARNING - This token has HIGHER RUG RISK!
+2026-01-22 10:56:23.59
+5af6a78f
+User
+2026-01-22 09:56:23,594 - start_bot - WARNING - Helius API unavailable - wallet clusters UNVERIFIED
+2026-01-22 10:56:23.59
+5af6a78f
+User
+2026-01-22 09:56:23,594 - start_bot - WARNING - ==================================================
+2026-01-22 10:56:23.59
+5af6a78f
+User
+2026-01-22 09:56:23,595 - start_bot - INFO - ✅ Security verification PASSED for TANUPPO (Risk score: 0/10, penalty: 35%)
+2026-01-22 10:56:23.59
+5af6a78f
+User
+2026-01-22 09:56:23,594 - start_bot - WARNING - ⚠️ CLUSTER DETECTION PENALTY: -35% (cluster check failed/skipped)
+2026-01-22 10:56:24.68
+5af6a78f
+User
+2026-01-22 09:56:24,681 - utils.discovery_deduplicator - INFO - 🔄 Token CyHf3YPH... already discovered 290 times (first: 2026-01-22 03:42:12.211772)
+2026-01-22 10:56:24.74
+5af6a78f
+User
+2026-01-22 09:56:24,741 - start_bot - INFO - Discovery count: 290, allowing retry through pipeline
+2026-01-22 10:56:24.74
+5af6a78f
+User
+2026-01-22 09:56:24,741 - start_bot - INFO - 🔄 RETRY ALLOWED: TANUPPO (CyHf3YPH...) - discovered but never signaled/monitored
+2026-01-22 10:56:24.92
+5af6a78f
+User
+2026-01-22 09:56:24,924 - utils.discovery_deduplicator - WARNING - ⚠️ Token CyHf3YPH... already marked as discovered
+2026-01-22 10:56:24.98
+5af6a78f
+User
+2026-01-22 09:56:24,986 - start_bot - INFO - ✅ FIRST TIME DISCOVERY: TANUPPO - Entry MC $134,195
+2026-01-22 10:56:25.46
+5af6a78f
+User
+2026-01-22 09:56:25,464 - chart_analyzer - INFO - 🔍 Starting chart analysis for CyHf3YPHymsiHhw2nbYZPNXhjoKAWx4H221mdDHSpump
