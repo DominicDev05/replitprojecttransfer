@@ -34,6 +34,15 @@ except ImportError as e:
     log_rejection_to_db = None
     logger.warning(f"⚠️ [ENTRY_GATES] Failed to import log_rejection_to_db: {e}")
 
+# 🔧 Jan 22, 2026: AI Starvation Safety Valve - auto-relax thresholds when AI is starving
+try:
+    from hourly_metrics_db import metrics_db
+    METRICS_DB_AVAILABLE = True
+except ImportError:
+    METRICS_DB_AVAILABLE = False
+    metrics_db = None
+    logger.warning("⚠️ hourly_metrics_db not available - AI starvation detection disabled")
+
 try:
     from structure_gate import structure_gate, StructureQuality
     STRUCTURE_GATE_AVAILABLE = True
@@ -141,9 +150,11 @@ GATE_CONFIG = {
     'age_zone_late_min': 120,  # >120 min = late zone (breakout only)
     
     # Dead Token Filter (Jan 10, 2026)
+    # 🔧 Jan 22, 2026: Lowered from 35% to 20% - expert recommendation
+    # Early winners often show only 20-25% before real ignition
     'enable_dead_token_filter': True,
     'dead_token_age_threshold_min': 90,  # Check tokens >90 min old
-    'dead_token_pump_threshold_pct': 35.0,  # Must have pumped ≥35% from first range
+    'dead_token_pump_threshold_pct': 20.0,  # Must have pumped ≥20% from first range (was 35%)
     
     # Pump History Killer - Enhanced P&D detection
     'pump_history_killer_pump_pct': 300.0,  # ≥300% pump
@@ -204,7 +215,59 @@ class EntryGates:
     
     def __init__(self, config: Dict[str, Any] = None):
         self.config = config or GATE_CONFIG
+        self._starvation_relaxed = False  # Track if we're in relaxed mode
+        self._last_starvation_check = 0
         logger.info("🚪 Entry Gates initialized with smart entry filtering")
+    
+    def _check_ai_starvation(self) -> bool:
+        """
+        🔧 Jan 22, 2026: AI Starvation Safety Valve (Expert recommendation)
+        
+        When social_passed >= 50/hour BUT ai_analyzed < 5/hour,
+        the AI is being starved and thresholds need relaxing.
+        
+        Returns True if starvation detected and thresholds should be relaxed.
+        """
+        import time
+        current_time = time.time()
+        
+        # Check at most once per minute to avoid spamming
+        if current_time - self._last_starvation_check < 60:
+            return self._starvation_relaxed
+        self._last_starvation_check = current_time
+        
+        if not METRICS_DB_AVAILABLE or metrics_db is None:
+            return False
+        
+        try:
+            stats = metrics_db.get_current_stats()
+            if not stats:
+                return False
+            
+            social_passed = stats.get('social_passed', 0)
+            ai_analyzed = stats.get('ai_analyzed', 0)
+            
+            # Starvation condition: Many tokens pass social but few reach AI
+            if social_passed >= 50 and ai_analyzed < 5:
+                if not self._starvation_relaxed:
+                    logger.warning(f"🚨 AI STARVATION DETECTED: {social_passed} passed social but only {ai_analyzed} reached AI - RELAXING thresholds")
+                    self._starvation_relaxed = True
+                return True
+            else:
+                if self._starvation_relaxed:
+                    logger.info(f"✅ AI starvation resolved: {ai_analyzed} tokens now reaching AI")
+                    self._starvation_relaxed = False
+                return False
+                
+        except Exception as e:
+            logger.error(f"❌ Error checking AI starvation: {e}")
+            return False
+    
+    def _get_relaxed_threshold(self, key: str, normal_value: float, relaxed_value: float) -> float:
+        """Get threshold value - relaxed if in starvation mode"""
+        if self._check_ai_starvation():
+            return relaxed_value
+        return normal_value
     
     def evaluate(self, token_data: Dict[str, Any], 
                  chart_data: Dict[str, Any] = None,
@@ -276,16 +339,19 @@ class EntryGates:
         token_data['expansion_context'] = expansion_context
         
         if not expansion_triggered:
-            # 🔥 FIX: Only block if expansion_trigger_blocks is True (default: False)
-            # Otherwise, set WAITING_FOR_EXPANSION state for re-evaluation
-            if self.config.get('expansion_trigger_blocks', False):
-                rejection_reasons.append(expansion_reason)
-                logger.warning(f"   ⚠️ Soft Block (Expansion Trigger): {token_name} - {expansion_reason}")
-            else:
-                # 🔥 NEW: WAITING state - token will be re-evaluated, not rejected forever
-                token_data['token_state'] = 'WAITING_FOR_EXPANSION'
-                token_data['waiting_reason'] = expansion_reason
-                logger.info(f"   ⏳ WAITING_FOR_EXPANSION [{token_name}]: {expansion_reason} (will re-evaluate)")
+            # 🔧 Jan 22, 2026: Allow tokens WITHOUT expansion to proceed with SIZE_DOWN (expert recommendation)
+            # Expansion is a TIMING signal, not a TRUTH signal
+            # Tokens stuck in WAITING forever = AI never sees them = system is blind
+            # NEW: Apply SIZE_DOWN 0.25x and let AI decide
+            logger.warning(f"   ⚠️ No Expansion [{token_name}]: {expansion_reason} - ALLOWING with SIZE_DOWN 0.25x")
+            token_data['no_expansion_size_down'] = 0.25
+            # Apply cumulative SIZE_DOWN
+            current_size = token_data.get('size_adjustment', 1.0)
+            token_data['size_adjustment'] = min(current_size, 0.25)
+            token_data['size_down_reasons'] = token_data.get('size_down_reasons', []) + ['NO_EXPANSION_TRIGGER']
+            # Clear any waiting state - token proceeds to AI
+            token_data['token_state'] = None
+            token_data['waiting_reason'] = None
         
         # Gate 1: ATH Proximity Check (SOFT - can still learn from near-ATH tokens)
         ath_result = self._check_ath_proximity(token_data, chart_data)
@@ -336,13 +402,14 @@ class EntryGates:
                 hard_block_reasons.append(wyckoff_result[1])
                 logger.warning(f"   🛑 HARD BLOCK (Wyckoff): {token_name} - No signal will be sent")
         
-        # Gate 7: RSI Overbought Gate (🔥 HARD BLOCK - overbought = high dump risk)
+        # Gate 7: RSI Overbought Gate (🔧 Jan 22, 2026: Now SOFT PASS with SIZE_DOWN)
+        # RSI > 80 no longer blocks - applies SIZE_DOWN 0.5x instead
+        # RSI > 90 applies SIZE_DOWN 0.25x
         rsi_result = self._check_rsi_overbought(chart_data, token_data)
         if not rsi_result[0]:
+            # This branch no longer triggers since RSI gate always passes now
             rejection_reasons.append(rsi_result[1])
-            # 🔥 HARD block - RSI gate failure blocks ALL signals
-            hard_block_reasons.append(rsi_result[1])
-            logger.warning(f"   🛑 HARD BLOCK (RSI): {token_name} - No signal will be sent")
+            logger.warning(f"   ⚠️ RSI Warning (no block): {token_name} - {rsi_result[1]}")
         
         # Gate 8: Continuation Probability Gate (🔥 HARD BLOCK - late pump = high loss risk)
         continuation_result = self._check_continuation_probability(candle_data, token_data)
@@ -1165,13 +1232,29 @@ class EntryGates:
         # Store RSI in token_data for AI learning
         token_data['entry_rsi'] = rsi
         
-        # Log RSI value for visibility (INFO level for production)
-        if rsi > threshold:
-            # BLOCK - extremely overbought
-            reason = f"RSI_OVERBOUGHT: RSI {rsi:.1f} > {threshold} (extremely overbought, high dump risk)"
-            logger.warning(f"   🚫 RSI Gate [{token_name}]: {reason}")
+        # 🔧 Jan 22, 2026: RSI_OVERBOUGHT now SOFT PASS with SIZE_DOWN (expert recommendation)
+        # RSI > 80 is NORMAL during memecoin ignition - blocking kills momentum entries
+        # Instead: Allow entry but with reduced position size
+        if rsi > 90:
+            # EXTREME overbought - pass with SIZE_DOWN 0.25x
+            logger.warning(f"   ⚠️ RSI Gate [{token_name}]: RSI={rsi:.1f} > 90 (extreme overbought) - ALLOWING with SIZE_DOWN 0.25x")
             token_data['entry_rsi_overbought'] = True
-            return False, reason
+            token_data['rsi_size_down'] = 0.25
+            # Apply cumulative SIZE_DOWN
+            current_size = token_data.get('size_adjustment', 1.0)
+            token_data['size_adjustment'] = min(current_size, 0.25)
+            token_data['size_down_reasons'] = token_data.get('size_down_reasons', []) + ['RSI_EXTREME_90']
+            return True, ""  # PASS with penalty
+        elif rsi > threshold:
+            # Overbought - pass with SIZE_DOWN 0.5x
+            logger.warning(f"   ⚠️ RSI Gate [{token_name}]: RSI={rsi:.1f} > {threshold} (overbought) - ALLOWING with SIZE_DOWN 0.5x")
+            token_data['entry_rsi_overbought'] = True
+            token_data['rsi_size_down'] = 0.5
+            # Apply cumulative SIZE_DOWN
+            current_size = token_data.get('size_adjustment', 1.0)
+            token_data['size_adjustment'] = min(current_size, 0.5)
+            token_data['size_down_reasons'] = token_data.get('size_down_reasons', []) + ['RSI_OVERBOUGHT_80']
+            return True, ""  # PASS with penalty
         elif rsi > 70:
             # WARNING but pass - overbought but not extreme
             logger.warning(f"   ⚠️ RSI Gate [{token_name}]: RSI={rsi:.1f} (overbought warning, threshold={threshold})")
@@ -2252,6 +2335,58 @@ class IgnitionEngine:
     
     def __init__(self, config: Dict[str, Any] = None):
         self.config = config or GATE_CONFIG
+        self._starvation_relaxed = False  # Track if we're in relaxed mode
+        self._last_starvation_check = 0
+    
+    def _check_ai_starvation(self) -> bool:
+        """
+        🔧 Jan 22, 2026: AI Starvation Safety Valve (Expert recommendation)
+        
+        When social_passed >= 50/hour BUT ai_analyzed < 5/hour,
+        the AI is being starved and thresholds need relaxing.
+        
+        Returns True if starvation detected and thresholds should be relaxed.
+        """
+        import time
+        current_time = time.time()
+        
+        # Check at most once per minute to avoid spamming
+        if current_time - self._last_starvation_check < 60:
+            return self._starvation_relaxed
+        self._last_starvation_check = current_time
+        
+        if not METRICS_DB_AVAILABLE or metrics_db is None:
+            return False
+        
+        try:
+            stats = metrics_db.get_current_stats()
+            if not stats:
+                return False
+            
+            social_passed = stats.get('social_passed', 0)
+            ai_analyzed = stats.get('ai_analyzed', 0)
+            
+            # Starvation condition: Many tokens pass social but few reach AI
+            if social_passed >= 50 and ai_analyzed < 5:
+                if not self._starvation_relaxed:
+                    logger.warning(f"🚨 AI STARVATION DETECTED: {social_passed} passed social but only {ai_analyzed} reached AI - RELAXING thresholds")
+                    self._starvation_relaxed = True
+                return True
+            else:
+                if self._starvation_relaxed:
+                    logger.info(f"✅ AI starvation resolved: {ai_analyzed} tokens now reaching AI")
+                    self._starvation_relaxed = False
+                return False
+                
+        except Exception as e:
+            logger.error(f"❌ Error checking AI starvation: {e}")
+            return False
+    
+    def _get_relaxed_threshold(self, key: str, normal_value: float, relaxed_value: float) -> float:
+        """Get threshold value - relaxed if in starvation mode"""
+        if self._check_ai_starvation():
+            return relaxed_value
+        return normal_value
     
     def get_age_zone(self, token_age_minutes: float, market_cap: float = 0) -> Tuple[str, str]:
         """
@@ -2300,7 +2435,11 @@ class IgnitionEngine:
         
         token_name = token_data.get('name', 'Unknown')
         age_threshold = self.config.get('dead_token_age_threshold_min', 90)
-        pump_threshold = self.config.get('dead_token_pump_threshold_pct', 35.0)
+        
+        # 🔧 Jan 22, 2026: Use relaxed threshold in starvation mode
+        normal_pump_threshold = self.config.get('dead_token_pump_threshold_pct', 20.0)
+        relaxed_pump_threshold = 10.0  # Even lower in starvation mode
+        pump_threshold = self._get_relaxed_threshold('dead_token_pump', normal_pump_threshold, relaxed_pump_threshold)
         
         if token_age_minutes < age_threshold:
             return True, ""

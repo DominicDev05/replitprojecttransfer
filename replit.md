@@ -77,6 +77,12 @@ The system utilizes a multi-stage pipeline for token discovery, filtering, liqui
 - **Early Deduplication (Jan 22, 2026)**: Tokens are now checked for duplicates BEFORE entering the pipeline (volume/security/social gates). Previously, dedup happened AFTER security, causing same token to be counted multiple times in funnel metrics. Now tokens that were already signaled/monitored are blocked immediately with `EARLY_DEDUP` log.
 - **Real Candle Trend Detection (Jan 22, 2026)**: Chart analyzer now fetches 60+ real 1-minute candles from DexPaprika for trend detection (via new `calculate_trend_indicators_from_candles()` method). Previously used only 4-5 synthetic data points from DexScreener percentage changes, causing inaccurate trend detection. Falls back to old method if candles unavailable.
 
+**🔥 Regime Alignment Fixes (Jan 22, 2026)** - Expert-recommended changes to restore signal flow in cold markets:
+- **DEAD_TOKEN Threshold Lowered**: 35% → 20% (and 10% in starvation mode). Early winners often show only 20-25% before real ignition. Tokens with +20% lifetime gain now pass.
+- **RSI_OVERBOUGHT → SOFT PASS**: RSI > 80 no longer hard-blocks. Instead applies SIZE_DOWN 0.5x (RSI 80-90) or 0.25x (RSI > 90). Memecoins naturally spike RSI during ignition.
+- **EXPANSION_TRIGGER → SIZE_DOWN**: Tokens without expansion trigger now proceed to AI with SIZE_DOWN 0.25x instead of waiting forever in defer queue. Expansion is a timing signal, not a truth signal.
+- **AI Starvation Safety Valve**: Auto-detects when social_passed ≥ 50/hour but ai_analyzed < 5/hour. Automatically relaxes DEAD_TOKEN threshold to 10% to prevent AI blindness.
+
 **Post-Entry P&D Reclassification**: A kill switch in the initial monitoring phase to identify and exit or downgrade tokens that appear valid but are in a second-cycle pump-and-dump.
 
 **Conviction-Based Position Sizing**: Position size scales with the conviction level and holder distribution type, with higher conviction and healthier distribution leading to larger allocations. MODE_C tokens receive a minimum allocation floor.
