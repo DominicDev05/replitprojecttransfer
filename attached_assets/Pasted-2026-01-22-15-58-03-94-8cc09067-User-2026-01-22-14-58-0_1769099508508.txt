@@ -1,0 +1,92 @@
+2026-01-22 15:58:03.94
+8cc09067
+User
+2026-01-22 14:58:03,941 - start_bot - INFO - ⏳ DEFER_QUEUED: Oggie | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (
+2026-01-22 16:09:04.66
+8cc09067
+User
+2026-01-22 15:09:04,659 - start_bot - INFO - ⏳ DEFER_QUEUED: Ralph Niggum | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (
+2026-01-22 16:24:24.26
+8cc09067
+User
+2026-01-22 15:24:24,269 - start_bot - INFO - ⏳ DEFER_QUEUED: just a stick | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: no compression/breakout,
+2026-01-22 16:24:35.26
+8cc09067
+User
+2026-01-22 15:24:35,261 - start_bot - INFO - ⏳ DEFER_QUEUED: Approval Coin | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (
+2026-01-22 16:28:05.45
+8cc09067
+User
+2026-01-22 15:28:05,454 - start_bot - INFO - ⏳ DEFER_QUEUED: NEKOMATA | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (
+2026-01-22 16:28:29.95
+8cc09067
+User
+2026-01-22 15:28:29,952 - start_bot - INFO - ⏳ DEFER_QUEUED: just a stick | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: no compression/breakout,
+2026-01-22 16:28:40.17
+8cc09067
+User
+2026-01-22 15:28:40,174 - start_bot - INFO - ⏳ DEFER_QUEUED: Approval Coin | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: no compression/breakout,
+2026-01-22 16:32:09.08
+8cc09067
+User
+2026-01-22 15:32:09,084 - start_bot - INFO - ⏳ DEFER_QUEUED: Sand Dune | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (
+2026-01-22 16:35:53.98
+8cc09067
+User
+2026-01-22 15:35:53,983 - start_bot - INFO - ⏳ DEFER_QUEUED: NEKOMATA | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (
+2026-01-22 16:36:18.31
+8cc09067
+User
+2026-01-22 15:36:18,314 - start_bot - INFO - ⏳ DEFER_QUEUED: just a stick | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: no compression/breakout
+2026-01-22 16:40:04.10
+8cc09067
+User
+2026-01-22 15:40:04,100 - start_bot - INFO - ⏳ DEFER_QUEUED: NEKOMATA | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (
+2026-01-22 16:40:29.63
+8cc09067
+User
+2026-01-22 15:40:29,633 - start_bot - INFO - ⏳ DEFER_QUEUED: Ralph Niggum | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: no compression/breakout
+2026-01-22 16:55:39.04
+8cc09067
+User
+2026-01-22 15:55:39,044 - start_bot - INFO - ⏳ DEFER_QUEUED: Sand Dune | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (
+2026-01-22 16:55:48.29
+8cc09067
+User
+2026-01-22 15:55:48,293 - start_bot - INFO - ⏳ DEFER_QUEUED: NEKOMATA | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (
+2026-01-22 16:59:43.40
+8cc09067
+User
+2026-01-22 15:59:43,406 - start_bot - INFO - ⏳ DEFER_QUEUED: Sand Dune | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (
+2026-01-22 16:59:48.90
+8cc09067
+User
+2026-01-22 15:59:48,902 - start_bot - INFO - ⏳ DEFER_QUEUED: NEKOMATA | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (
+2026-01-22 17:00:03.33
+8cc09067
+User
+2026-01-22 16:00:03,338 - start_bot - INFO - ⏳ DEFER_QUEUED: Approval Coin | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (
+2026-01-22 17:03:34.24
+8cc09067
+User
+2026-01-22 16:03:34,245 - start_bot - INFO - ⏳ DEFER_QUEUED: Make Grok Great Again | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: no compression/breakout
+2026-01-22 17:11:48.95
+8cc09067
+User
+2026-01-22 16:11:48,950 - start_bot - INFO - ⏳ DEFER_QUEUED: Approval Coin | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (
+2026-01-22 17:15:39.25
+8cc09067
+User
+2026-01-22 16:15:39,255 - start_bot - INFO - ⏳ DEFER_QUEUED: Sand Dune | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: no compression/breakout
+2026-01-22 17:19:43.95
+8cc09067
+User
+2026-01-22 16:19:43,956 - start_bot - INFO - ⏳ DEFER_QUEUED: Sand Dune | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: no compression/breakout
+2026-01-22 17:27:13.95
+8cc09067
+User
+2026-01-22 16:27:13,950 - start_bot - INFO - ⏳ DEFER_QUEUED: Approval Coin | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (
+2026-01-22 17:31:13.91
+8cc09067
+User
+2026-01-22 16:31:13,909 - start_bot - INFO - ⏳ DEFER_QUEUED: Roblox Index 6900 | type=EXPANSION | waited=0.0min | reason=EXPANSION_TRIGGER=FALSE: volume not accelerating (

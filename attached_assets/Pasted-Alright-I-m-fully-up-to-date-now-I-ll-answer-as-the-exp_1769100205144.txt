@@ -1,0 +1,202 @@
+Alright, I’m fully up to date now.
+I’ll answer **as the expert**, directly **to the architect**, with a clear decision.
+
+---
+
+## Executive Summary (Very Clear)
+
+**Nothing is “broken” technically.**
+The system is doing exactly what it’s told to do.
+
+**The problem is REGIME MISMATCH.**
+You are running a **bull-market entry filter set** in a **cold / choppy market**.
+
+Result:
+
+* 500–900 tokens discovered/hour
+* 70–80 pass social
+* **~0 pass entry → AI never runs**
+* No signals, no learning, no feedback loop
+
+This is **worse than having bad signals**, because the system is blind.
+
+---
+
+## The Core Diagnosis (This is the truth)
+
+### Where tokens are dying
+
+From the logs you pasted, tokens are blocked mainly by:
+
+1. **DEAD_TOKEN (≥35% lifetime pump required)**
+2. **RSI_OVERBOUGHT (RSI > 80)**
+3. **EXPANSION_TRIGGER (volume acceleration required)**
+
+These three together are lethal in current market conditions.
+
+In a cold market:
+
+* Tokens often **only pump 15–30% before the real move**
+* RSI **spikes early** and stays elevated
+* Volume **does not accelerate cleanly**, it chops
+
+So you are filtering for **perfect textbook pumps** that currently **do not exist**.
+
+---
+
+## Important Clarification (Your confusion is valid)
+
+> “Does ‘AI Analyzed: 0–1 tokens’ mean only 1 token passed everything?”
+
+**Yes. Exactly.**
+
+The AI is **downstream**.
+It only sees tokens that pass *all* entry gates.
+
+So right now:
+
+* Social is working ✅
+* Security is working ✅
+* **Entry gates are starving the AI** ❌
+
+This is why SQL tables don’t exist — **no decisions ever reach the DB layer**.
+
+---
+
+## My Direct Recommendation (What to do now)
+
+### ❗ You must introduce a **Market Regime Dial**
+
+This is the missing piece.
+
+Right now the bot assumes:
+
+> “Only trade strong expansion conditions”
+
+That’s wrong in this market.
+
+---
+
+## What I Recommend You Tell the Architect (Exact Instructions)
+
+### 1️⃣ Lower DEAD_TOKEN threshold (CRITICAL)
+
+**Change:**
+
+```text
+DEAD_TOKEN lifetime pump
+FROM: ≥35%
+TO:   ≥20%
+```
+
+**Why:**
+
+* Early winners often show only 20–25% before real ignition
+* Your own examples (GREENLAND OX, FUND, goldcoin) prove this
+
+**Risk:** Low
+**Reward:** Restores signal flow immediately
+
+---
+
+### 2️⃣ RSI_OVERBOUGHT must become SOFT, not HARD
+
+**Change:**
+
+```text
+RSI > 80
+FROM: HARD BLOCK
+TO:   SOFT PASS + SIZE_DOWN (0.5x or 0.25x)
+```
+
+**Why:**
+
+* RSI >80 is NORMAL during memecoin ignition
+* Blocking here kills momentum entries
+* You already fixed FAILSAFE → exits can handle risk now
+
+---
+
+### 3️⃣ EXPANSION_TRIGGER must NOT block AI anymore
+
+This is the biggest one.
+
+**Change behavior:**
+
+* EXPANSION_TRIGGER = ❌ → **ALLOW to AI with SIZE_DOWN**
+* EXPANSION_TRIGGER = ✅ → full size
+
+**Why:**
+
+* Expansion is a timing signal, not a truth signal
+* Right now tokens get stuck in WAITING forever
+* AI never sees them → system is blind
+
+You already implemented WAITING logic — now **don’t require it to pass before AI**.
+
+---
+
+### 4️⃣ Add a minimum AI throughput guard (VERY IMPORTANT)
+
+Add a safety valve:
+
+```text
+IF social_passed ≥ 50 in last hour
+AND ai_analyzed < 5
+→ auto-relax:
+   - DEAD_TOKEN by -10%
+   - RSI hard blocks disabled
+```
+
+This prevents future starvation **automatically**.
+
+---
+
+## What NOT to Change
+
+❌ Do NOT weaken:
+
+* Security gates
+* Lifetime P&D detection
+* Honeypot / mint authority
+* Absolute -65% disaster stop
+
+Those are working perfectly.
+
+---
+
+## Final Answer to Architect (You can copy-paste this)
+
+> The system is technically correct but regime-misaligned.
+> Entry gates are starving the AI in current market conditions.
+>
+> I recommend:
+>
+> 1. Lower DEAD_TOKEN threshold from 35% → 20%
+> 2. Convert RSI_OVERBOUGHT to soft-pass with SIZE_DOWN
+> 3. Do NOT hard-block AI on missing EXPANSION_TRIGGER
+> 4. Add an AI starvation safety valve (auto-relax if <5 AI/hour)
+>
+> This will restore signal flow without compromising safety.
+> The FAILSAFE and MODE fixes already protect downside.
+
+---
+
+## One Last Important Thing (Reassurance)
+
+Your last 23h review actually shows something **very encouraging**:
+
+> **The bot did NOT miss winners.
+> It exited them too early.**
+
+You fixed exits.
+Now you must **feed the AI again**.
+
+Do **not abandon the project** — you are **one tuning pass away**.
+
+If you want, next step I can:
+
+* Design the **exact parameter values** for a “Cold Market Mode”
+* Or help you implement the **auto-regime dial**
+
+Just tell me.

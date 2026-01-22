@@ -1,0 +1,92 @@
+2026-01-22 16:59:48.65
+8cc09067
+User
+2026-01-22 15:59:48,655 - entry_gates - WARNING - 🛑 HARD BLOCK (Dead Token): NEKOMATA - DEAD_TOKEN: Only +32.8% gain ever (need ≥+35%) - token never pumped
+2026-01-22 16:59:48.65
+8cc09067
+User
+🛑 Hard blocks: LATE_STAGE_PUMP, PND_VERTICAL_DUMPS, DEAD_TOKEN
+2026-01-22 16:59:48.65
+8cc09067
+User
+2026-01-22 15:59:48,655 - entry_gates - WARNING - 🚫 Dead Token Filter [NEKOMATA]: DEAD_TOKEN: Only +32.8% gain ever (need ≥+35%) - token never pumped
+2026-01-22 16:59:54.52
+8cc09067
+User
+2026-01-22 15:59:54,527 - entry_gates - WARNING - 🛑 HARD BLOCK (Dead Token): Sand Dune - DEAD_TOKEN: Only +11.1% gain ever (need ≥+35%) - token never pumped
+2026-01-22 16:59:54.52
+8cc09067
+User
+2026-01-22 15:59:54,527 - entry_gates - WARNING - 🚫 Dead Token Filter [Sand Dune]: DEAD_TOKEN: Only +11.1% gain ever (need ≥+35%) - token never pumped
+2026-01-22 16:59:54.52
+8cc09067
+User
+2026-01-22 15:59:54,528 - entry_gates - INFO - 📝 [REJECTION] Attempting to log: Sand Dune | [HARD BLOCK] DEAD_TOKEN: Only +11.1% gain ever (need ≥+35%) ...
+2026-01-22 16:59:54.52
+8cc09067
+User
+2026-01-22 15:59:54,527 - decision_logger - ERROR - [Sand Dune | ENTRY | SUMMARY | ❌ BLOCK] DEAD_TOKEN: Only +11.1% gain ever (need ≥+35%) - token never pumped
+2026-01-22 16:59:54.52
+8cc09067
+User
+🛑 Hard blocks: DEAD_TOKEN
+2026-01-22 17:00:08.80
+8cc09067
+User
+🛑 Hard blocks: RSI_OVERBOUGHT, PUMP_SPEED_20MIN, DEAD_TOKEN
+2026-01-22 17:00:08.80
+8cc09067
+User
+2026-01-22 16:00:08,800 - entry_gates - WARNING - 🚫 Dead Token Filter [Gengar Nami]: DEAD_TOKEN: Only +10.7% gain ever (need ≥+35%) - token never pumped
+2026-01-22 17:00:08.80
+8cc09067
+User
+2026-01-22 16:00:08,800 - entry_gates - WARNING - 🛑 HARD BLOCK (Dead Token): Gengar Nami - DEAD_TOKEN: Only +10.7% gain ever (need ≥+35%) - token never pumped
+2026-01-22 17:00:09.04
+8cc09067
+User
+2026-01-22 16:00:09,048 - start_bot - WARNING - 🛑 HARD BLOCK: Gengar Nami - HARD BLOCK: RSI_OVERBOUGHT: RSI 93.6 > 80 (extremely overbought, high dump risk), PUMP_SPEED_20MIN: +61.2% in 20min (threshold: +60%) - vertical pump detected, DEAD_TOKEN: Only +10.7% gain ever (need ≥+35%) - token never pumped
+2026-01-22 17:03:40.37
+8cc09067
+User
+2026-01-22 16:03:40,370 - decision_logger - ERROR - [Sand Dune | ENTRY | SUMMARY | ❌ BLOCK] DEAD_TOKEN: Only +11.1% gain ever (need ≥+35%) - token never pumped
+2026-01-22 17:03:40.37
+8cc09067
+User
+2026-01-22 16:03:40,370 - entry_gates - WARNING - 🛑 HARD BLOCK (Dead Token): Sand Dune - DEAD_TOKEN: Only +11.1% gain ever (need ≥+35%) - token never pumped
+2026-01-22 17:03:40.37
+8cc09067
+User
+2026-01-22 16:03:40,370 - entry_gates - WARNING - 🚫 Dead Token Filter [Sand Dune]: DEAD_TOKEN: Only +11.1% gain ever (need ≥+35%) - token never pumped
+2026-01-22 17:07:45.80
+8cc09067
+User
+2026-01-22 16:07:45,807 - entry_gates - WARNING - 🚫 Dead Token Filter [Sand Dune]: DEAD_TOKEN: Only +31.5% gain ever (need ≥+35%) - token never pumped
+2026-01-22 17:07:45.80
+8cc09067
+User
+2026-01-22 16:07:45,807 - entry_gates - WARNING - 🛑 HARD BLOCK (Dead Token): Sand Dune - DEAD_TOKEN: Only +31.5% gain ever (need ≥+35%) - token never pumped
+2026-01-22 17:15:21.61
+8cc09067
+User
+2026-01-22 16:15:21,611 - entry_gates - WARNING - 🛑 HARD BLOCK (Dead Token): NEKOMATA - DEAD_TOKEN: Only +6.5% gain ever (need ≥+35%) - token never pumped
+2026-01-22 17:23:23.59
+8cc09067
+User
+2026-01-22 16:23:23,591 - entry_gates - WARNING - 🚫 Dead Token Filter [Sand Dune]: DEAD_TOKEN: Only +34.0% gain ever (need ≥+35%) - token never pumped
+2026-01-22 17:23:23.59
+8cc09067
+User
+2026-01-22 16:23:23,591 - decision_logger - ERROR - [Sand Dune | ENTRY | SUMMARY | ❌ BLOCK] RSI_OVERBOUGHT: RSI 90.3 > 80 (extremely overbought, high dump risk); DEAD_TOKEN: Only +34.0% gain e
+2026-01-22 17:23:23.59
+8cc09067
+User
+2026-01-22 16:23:23,591 - entry_gates - WARNING - 🛑 HARD BLOCK (Dead Token): Sand Dune - DEAD_TOKEN: Only +34.0% gain ever (need ≥+35%) - token never pumped
+2026-01-22 17:23:23.59
+8cc09067
+User
+🛑 Hard blocks: RSI_OVERBOUGHT, DEAD_TOKEN
+2026-01-22 17:23:23.71
+8cc09067
+User
+2026-01-22 16:23:23,717 - start_bot - WARNING - 🛑 HARD BLOCK: Sand Dune - HARD BLOCK: RSI_OVERBOUGHT: RSI 90.3 > 80 (extremely overbought, high dump risk), DEAD_TOKEN: Only +34.0% gain ever (need ≥+35%) - token never pumped

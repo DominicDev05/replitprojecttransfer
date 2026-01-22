@@ -1,0 +1,92 @@
+2026-01-22 16:48:20.38
+8cc09067
+User
+2026-01-22 15:48:20,382 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Ralph Niggum]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-22 16:52:16.20
+8cc09067
+User
+2026-01-22 15:52:16,206 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Ralph Niggum]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-22 16:55:38.77
+8cc09067
+User
+2026-01-22 15:55:38,772 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Sand Dune]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.12) (will re-evaluate)
+2026-01-22 16:55:53.59
+8cc09067
+User
+2026-01-22 15:55:53,590 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Sand Dune]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.12) (will re-evaluate)
+2026-01-22 16:55:59.96
+8cc09067
+User
+2026-01-22 15:55:59,967 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Approval Coin]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-22 16:56:05.03
+8cc09067
+User
+2026-01-22 15:56:05,035 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Approval Coin]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-22 16:59:48.65
+8cc09067
+User
+2026-01-22 15:59:48,651 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [NEKOMATA]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.54) (will re-evaluate)
+2026-01-22 16:59:54.52
+8cc09067
+User
+2026-01-22 15:59:54,524 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Sand Dune]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.45) (will re-evaluate)
+2026-01-22 17:00:03.33
+8cc09067
+User
+2026-01-22 16:00:03,333 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Approval Coin]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.29) (will re-evaluate)
+2026-01-22 17:03:33.97
+8cc09067
+User
+2026-01-22 16:03:33,976 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Make Grok Great Again]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-22 17:03:40.36
+8cc09067
+User
+2026-01-22 16:03:40,365 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Sand Dune]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.45) (will re-evaluate)
+2026-01-22 17:07:30.49
+8cc09067
+User
+2026-01-22 16:07:30,490 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Make Grok Great Again]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-22 17:11:48.94
+8cc09067
+User
+2026-01-22 16:11:48,945 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Approval Coin]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.13) (will re-evaluate)
+2026-01-22 17:11:54.02
+8cc09067
+User
+2026-01-22 16:11:54,026 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Approval Coin]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.13) (will re-evaluate)
+2026-01-22 17:15:21.60
+8cc09067
+User
+2026-01-22 16:15:21,605 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [NEKOMATA]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.25) (will re-evaluate)
+2026-01-22 17:15:31.02
+8cc09067
+User
+2026-01-22 16:15:31,025 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [NEKOMATA]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.25) (will re-evaluate)
+2026-01-22 17:15:39.25
+8cc09067
+User
+2026-01-22 16:15:39,251 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Sand Dune]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-22 17:15:44.24
+8cc09067
+User
+2026-01-22 16:15:44,245 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Sand Dune]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-22 17:19:43.95
+8cc09067
+User
+2026-01-22 16:19:43,952 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Sand Dune]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-22 17:19:48.74
+8cc09067
+User
+2026-01-22 16:19:48,741 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Sand Dune]: EXPANSION_TRIGGER=FALSE: no compression/breakout (will re-evaluate)
+2026-01-22 17:27:13.94
+8cc09067
+User
+2026-01-22 16:27:13,946 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Approval Coin]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.28) (will re-evaluate)
+2026-01-22 17:27:19.12
+8cc09067
+User
+2026-01-22 16:27:19,122 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Approval Coin]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.28) (will re-evaluate)
+2026-01-22 17:31:13.65
+8cc09067
+User
+2026-01-22 16:31:13,656 - entry_gates - INFO - ⏳ WAITING_FOR_EXPANSION [Roblox Index 6900]: EXPANSION_TRIGGER=FALSE: volume not accelerating (slope=-0.31) (will re-evaluate)
