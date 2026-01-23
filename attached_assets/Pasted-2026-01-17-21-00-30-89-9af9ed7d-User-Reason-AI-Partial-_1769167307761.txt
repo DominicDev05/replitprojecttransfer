@@ -1,0 +1,92 @@
+2026-01-17 21:00:30.89
+9af9ed7d
+User
+💡 **Reason**: AI Partial Exit (15%): 🎯 LAYERED EXIT: CONTEXTUAL: Early weakness at +91% (descending_resistance) → TP15 - Monitoring will stop
+2026-01-17 21:00:32.63
+9af9ed7d
+User
+2026-01-17 20:00:32,637 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: PIGEONS - 🎯 LAYERED EXIT: CONTEXTUAL: Early weakness at +91% (descending_resistance) → TP15 (TP #3/3)
+2026-01-19 12:25:09.49
+18323e1c
+User
+2026-01-19 11:25:09,498 - exit_performance_analyzer - INFO - 📊 ROI Targets learned: TP1=149.6%, TP2=68.9%, TP3=38.3%, Avg capture=0.39
+2026-01-19 12:25:09.92
+18323e1c
+User
+2026-01-19 11:25:09,928 - adaptive_thresholds - INFO - TP1: 149.6% ROI
+2026-01-19 20:27:39.43
+18323e1c
+User
+2026-01-19 19:27:39,430 - unified_sender - INFO - [Trump Meme | TELEGRAM | SEND_TP | 💰 TP1]
+2026-01-19 20:27:39.43
+18323e1c
+User
+💡 **Reason**: AI Partial Exit (15%): 🎯 LAYERED EXIT: MODE_C SAFETY SKIM: ROI +57% → TP15 for risk-off (structure dictates rest)
+2026-01-19 20:27:39.77
+18323e1c
+User
+{"timestamp": "2026-01-19T19:27:39.774708", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": false, "message_preview": "🎯 **TAKE PROFIT #1** 🎯\n\n💰 **Trump Meme** (TRUMP)\n📈 **ROI**: +57.3% (1.6x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (15%): 🎯 LAYERED EXIT: MODE_C SAFETY SKIM: ROI +57% → TP15 for risk-off (st", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-19 20:27:41.10
+18323e1c
+User
+2026-01-19 19:27:41,107 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: TRUMP - 🎯 LAYERED EXIT: MODE_C SAFETY SKIM: ROI +57% → TP15 for risk-off (structure dictates rest) (TP #1/3)
+2026-01-20 05:13:53.85
+18323e1c
+User
+2026-01-20 04:13:53,852 - exit_strategy_ai - INFO - 📚 AI Decision Recorded: partial 15% for Valentineless - 🎯 LAYERED EXIT: MODE_C SAFETY SKIM: ROI +41% → TP15 for risk-off (structure dictates rest)
+2026-01-20 05:13:54.58
+18323e1c
+User
+2026-01-20 04:13:54,581 - unified_sender - INFO - [Valentineless | TELEGRAM | SEND_TP | 💰 TP1]
+2026-01-20 05:46:45.02
+18323e1c
+User
+2026-01-20 04:46:45,026 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: Valentineless - 🎯 LAYERED EXIT: CONTEXTUAL: Early weakness at +44% (descending_resistance) → TP15 (TP #2/3)
+2026-01-20 05:50:14.57
+18323e1c
+User
+2026-01-20 04:50:14,573 - decision_logger - INFO - [Valentineless | EXIT | LAYER2_CONTEXTUAL | 🔴 TP] CONTEXTUAL: Early weakness at +44% (descending_resistance) → TP15
+2026-01-20 05:50:14.57
+18323e1c
+User
+2026-01-20 04:50:14,573 - layered_exit_system - INFO - [Valentineless | MONITORING | LAYER2_CONTEXTUAL | ✅ TP15]
+2026-01-20 05:50:14.57
+18323e1c
+User
+2026-01-20 04:50:14,574 - layered_exit_system - INFO - Reason: CONTEXTUAL: Early weakness at +44% (descending_resistance) → TP15
+2026-01-20 05:51:29.58
+18323e1c
+User
+2026-01-20 04:51:29,581 - token_monitoring_manager - INFO - 🧠 AI Partial Exit: Valentineless - 🎯 LAYERED EXIT: CONTEXTUAL: Early weakness at +44% (descending_resistance) → TP15 (TP #3/3)
+2026-01-20 18:01:10.99
+453b4262
+User
+2026-01-20 17:01:10,997 - exit_performance_analyzer - INFO - 📊 ROI Targets learned: TP1=149.6%, TP2=68.9%, TP3=38.3%, Avg capture=0.39
+2026-01-20 18:01:11.56
+453b4262
+User
+2026-01-20 17:01:11,569 - adaptive_thresholds - INFO - TP1: 149.6% ROI
+2026-01-21 18:50:45.34
+5af6a78f
+User
+2026-01-21 17:50:45,345 - exit_performance_analyzer - INFO - 📊 ROI Targets learned: TP1=149.6%, TP2=68.9%, TP3=38.3%, Avg capture=0.39
+2026-01-21 18:50:45.81
+5af6a78f
+User
+2026-01-21 17:50:45,815 - adaptive_thresholds - INFO - TP1: 149.6% ROI
+2026-01-22 11:35:39.57
+8cc09067
+User
+2026-01-22 10:35:39,578 - exit_performance_analyzer - INFO - 📊 ROI Targets learned: TP1=149.6%, TP2=68.9%, TP3=38.3%, Avg capture=0.39
+2026-01-22 11:35:40.01
+8cc09067
+User
+2026-01-22 10:35:40,017 - adaptive_thresholds - INFO - TP1: 149.6% ROI
+2026-01-22 17:57:38.21
+9b6d3499
+User
+2026-01-22 16:57:38,215 - exit_performance_analyzer - INFO - 📊 ROI Targets learned: TP1=149.6%, TP2=68.9%, TP3=38.3%, Avg capture=0.39
+2026-01-22 17:57:38.83
+9b6d3499
+User
+2026-01-22 16:57:38,833 - adaptive_thresholds - INFO - TP1: 149.6% ROI

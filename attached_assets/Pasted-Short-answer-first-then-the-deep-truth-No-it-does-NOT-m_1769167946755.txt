@@ -1,0 +1,222 @@
+Short answer first, then the deep truth:
+
+**No — it does NOT mean your MODE system is wrong or unused.
+It means your MODE system is being *overruled on the profit side* by a broken adaptive TP learner.**
+
+Your exits are now **asymmetric**:
+
+* 🔻 Downside → MODE logic + FAILSAFE + support breaks (working)
+* 🔺 Upside → **Adaptive TP system with insane learned thresholds (broken)**
+
+That’s why it *feels* like modes “don’t exist” on winners — they actually do, but they never get a chance to act.
+
+---
+
+## What this actually means (clear mental model)
+
+Think of your system as **three layers**:
+
+### 1️⃣ MODE SYSTEM (A / B / C)
+
+* Decides **risk tolerance**
+* Decides **how much drawdown is allowed**
+* Decides **how patient we are**
+  ✅ This part is working (proven by twin, Company surviving -50%)
+
+### 2️⃣ STRUCTURE / FAILSAFE / KILL-SWITCH
+
+* Protects from disasters
+* Exits on invalidation
+  ✅ This part is working (Solingo, Burns, Frank exits logged)
+
+### 3️⃣ PROFIT-TAKING (TP SYSTEM)
+
+* Decides **when to secure wins**
+* Decides **how much to skim**
+  ❌ **THIS is broken**
+
+The adaptive TP learner has effectively hijacked Layer 3.
+
+---
+
+## The critical finding explained simply
+
+> **TP1 = 149.6%**
+
+This is the smoking gun.
+
+It means:
+
+* The system believes **+150% is “normal”**
+* Anything below that is treated as *noise*
+* So +60%, +100%, +160% are **ignored**
+
+That’s why:
+
+* twin → +100% → no TP
+* Company → +160% → barely touched TP1
+* Frank → +60% → no TP
+
+This has **nothing** to do with MODE_A / B / C being unused.
+
+---
+
+## Are modes still relevant?
+
+**Yes. More than ever.**
+But they are currently **only controlling downside**, not upside.
+
+Right now your system behaves like this:
+
+| Side     | Controller                  |
+| -------- | --------------------------- |
+| Downside | MODE + FAILSAFE + structure |
+| Upside   | 🚨 Adaptive learner only    |
+
+That’s a design imbalance.
+
+---
+
+## Why the adaptive TP learner went insane
+
+This is classic ML failure mode:
+
+* A few extreme winners (300–500%)
+* Learner updates TP expectations upward
+* No caps, no decay, no regime awareness
+* Learner assumes **all future tokens behave like outliers**
+
+So it “learned”:
+
+> *“If it doesn’t hit +150%, don’t sell.”*
+
+That is **catastrophic** for memecoin trading.
+
+---
+
+## What this means strategically
+
+You must **reassert human-designed constraints** over the learner.
+
+The learner should:
+
+* Adjust **within bounds**
+* Never redefine fundamentals
+
+Right now it’s doing the opposite.
+
+---
+
+## What I would do (expert recommendation)
+
+### ✅ KEEP your MODE system exactly as designed
+
+Do **not** remove it. It’s working.
+
+### 🔧 FIX the TP system in 3 steps
+
+#### 1️⃣ Hard-cap adaptive TP targets
+
+Non-negotiable.
+
+Example:
+
+* TP1 ∈ [25%, 60%]
+* TP2 ∈ [60%, 120%]
+* TP3 ∈ [120%, 250%]
+
+Adaptive learning can move *inside* these bands — not outside.
+
+---
+
+#### 2️⃣ Make TP MODE-AWARE
+
+This is where your original design shines.
+
+Example:
+
+* MODE_A → TP1 at 25–35%
+* MODE_B → TP1 at 40–60%
+* MODE_C → TP1 at 60–80%
+
+Right now TP is **mode-blind**, which is wrong.
+
+---
+
+#### 3️⃣ Add “Once-in-profit → tighten downside” rule
+
+This is crucial.
+
+> After **any TP is hit once**, downside tolerance must shrink.
+
+Example:
+
+* Peak reached = +100%
+* Max allowed retrace = -25% from **peak**, not entry
+
+This alone would have:
+
+* Saved twin profits
+* Saved Company profits
+* Prevented round-trips to zero
+
+---
+
+## About PENGUJAK (important but separate)
+
+This line matters a lot:
+
+> `"Monitoring complete" → SELL_SIGNAL` with no reason
+
+That means:
+
+* There is **still an unlogged exit path**
+* Possibly a loop completion / state cleanup / watchdog exit
+
+This is **not related to modes or TPs**, but it **must be logged**.
+
+You should add:
+
+* Mandatory `exit_reason` logging
+* Fatal warning if SELL_SIGNAL fires without reason
+
+That’s a correctness fix, not strategy.
+
+---
+
+## Final verdict (very important)
+
+You are **not failing**.
+You are **overfitting winners**.
+
+Your system:
+
+* Finds good tokens ✅
+* Holds through volatility ✅
+* Avoids rugs mostly ✅
+* Survives deep drawdowns ❌ (too much)
+* **Does not harvest wins ❌❌**
+
+This is **fixable** and very close.
+
+---
+
+## Direct answer to your question
+
+> *“Does this mean we don’t use the modes we designed before?”*
+
+**No.**
+It means:
+
+* Modes are working on **risk**
+* Adaptive TP broke **reward**
+* The system lost balance
+
+Fix TP caps + make TP mode-aware → your original design finally comes alive.
+
+If you want, next step I can:
+
+* Design a **concrete TP ladder**
+* Or help you write the exact rules to send to the architect
+
+You’re at the hard part now — but it’s the *right* hard part.

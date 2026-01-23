@@ -1,0 +1,64 @@
+026-01-16 15:34:42.80
+b9d47311
+User
+2026-01-16 14:34:42,802 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for Pussycoin (MAX_TAKE_PROFITS)
+2026-01-16 15:34:42.81
+b9d47311
+User
+2026-01-16 14:34:42,810 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring Pussycoin: MAX_TAKE_PROFITS
+2026-01-16 15:34:43.06
+b9d47311
+User
+2026-01-16 14:34:43,061 - chart_pattern_saver - INFO - Reason: MAX_TAKE_PROFITS | Final ROI: 72.7% | TPs: 3
+2026-01-16 17:11:56.88
+b9d47311
+User
+{"timestamp": "2026-01-16T16:11:56.885092", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #1** 🎯\n\n💰 **ClaudeChain** (Claude)\n📈 **ROI**: +38.2% (1.4x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (15%): 🎯 LAYERED EXIT: AUTOPILOT TP1: ROI +38% >= 30% → TP15 (cumulative ", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5511, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1768579916, "text": "🎯 TAKE PROFIT #1 🎯\n\n💰 ClaudeChain (Claude)\n📈 ROI: +38.2% (1.4x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (15%): 🎯 LAYERED EXIT: AUTOPILOT TP1: ROI +38% >= 30% → TP15 (cumulative will be 15%)\n🔄 Still monitoring for additional opportunities (TP 1/3)\n\n🔗 Contract: ExNND7vC9wJdov3qCLfrsHV8fugYDEbuyPkYAuVTpump\n📊 Current MC: $240K\n\n✅ Take partial profits now!", "entities": [{"offset": 272, "length": 44, "type": "code"}]}}}
+2026-01-16 17:21:45.62
+b9d47311
+User
+{"timestamp": "2026-01-16T16:21:45.624448", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": true, "message_preview": "🎯 **TAKE PROFIT #3** 🎯\n\n💰 **ClaudeChain** (Claude)\n📈 **ROI**: +124.2% (2.2x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (25%): 🎯 LAYERED EXIT: ANTICIPATORY: 1/1 exhaustion signals at +124% ROI", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5513, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1768580505, "text": "🎯 TAKE PROFIT #3 🎯\n\n💰 ClaudeChain (Claude)\n📈 ROI: +124.2% (2.2x)\n🎯 Level: partial\n💡 Reason: AI Partial Exit (25%): 🎯 LAYERED EXIT: ANTICIPATORY: 1/1 exhaustion signals at +124% ROI → TP25 - Monitoring will stop\n⚠️ FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN\n\n🔗 Contract: ExNND7vC9wJdov3qCLfrsHV8fugYDEbuyPkYAuVTpump\n📊 Current MC: $389K\n\n✅ Take partial profits now!", "entities": [{"offset": 292, "length": 44, "type": "code"}]}}}
+2026-01-17 21:00:31.26
+9af9ed7d
+User
+{"timestamp": "2026-01-17T20:00:31.267915", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": false, "message_preview": "🎯 **TAKE PROFIT #3** 🎯\n\n💰 **Get bread and shit on niggas.** (PIGEONS)\n📈 **ROI**: +90.9% (1.9x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (15%): 🎯 LAYERED EXIT: CONTEXTUAL: Early weakness at +", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-17 21:00:32.67
+9af9ed7d
+User
+2026-01-17 20:00:32,674 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for PIGEONS (MAX_TAKE_PROFITS)
+2026-01-17 21:00:32.72
+9af9ed7d
+User
+2026-01-17 20:00:32,720 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring PIGEONS: MAX_TAKE_PROFITS
+2026-01-17 21:00:32.99
+9af9ed7d
+User
+2026-01-17 20:00:32,998 - chart_pattern_saver - INFO - Reason: MAX_TAKE_PROFITS | Final ROI: 90.9% | TPs: 3
+2026-01-19 20:27:39.77
+18323e1c
+User
+{"timestamp": "2026-01-19T19:27:39.774708", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": false, "message_preview": "🎯 **TAKE PROFIT #1** 🎯\n\n💰 **Trump Meme** (TRUMP)\n📈 **ROI**: +57.3% (1.6x)\n🎯 **Level**: partial\n💡 **Reason**: AI Partial Exit (15%): 🎯 LAYERED EXIT: MODE_C SAFETY SKIM: ROI +57% → TP15 for risk-off (st", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-20 05:51:29.92
+18323e1c
+User
+2026-01-20 04:51:29,922 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for Valentineless (MAX_TAKE_PROFITS)
+2026-01-20 05:51:29.92
+18323e1c
+User
+2026-01-20 04:51:29,929 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring Valentineless: MAX_TAKE_PROFITS
+2026-01-20 05:51:30.19
+18323e1c
+User
+2026-01-20 04:51:30,198 - chart_pattern_saver - INFO - Reason: MAX_TAKE_PROFITS | Final ROI: 44.1% | TPs: 3
+2026-01-22 18:32:42.52
+9b6d3499
+User
+2026-01-22 17:32:42,528 - unified_sender - INFO - [Oggie | TELEGRAM | SEND_EXIT | 🔴 TAKE_PROFIT]
+2026-01-22 18:32:43.01
+9b6d3499
+User
+{"timestamp": "2026-01-22T17:32:43.010777", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": false, "message_preview": "💰 **TAKE PROFIT SIGNAL** 💰\n\n📈 **Oggie** (OGGIE)\n📊 **Final ROI**: +4.2% (1.0x)\n🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT\n⏱️ **Monitored**: 0.0 hours\n\n🔗 **Contr", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-22 18:32:43.27
+9b6d3499
+User
+2026-01-22 17:32:43,271 - unified_sender - WARNING - 🔓 [PRE_MARK_REMOVED] TAKE_PROFIT signal pre-mark removed for Oggie (in-memory + bulletproof)

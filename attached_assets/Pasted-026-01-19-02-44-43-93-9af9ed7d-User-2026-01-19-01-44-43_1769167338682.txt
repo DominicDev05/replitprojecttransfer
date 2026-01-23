@@ -1,0 +1,96 @@
+026-01-19 02:44:43.93
+9af9ed7d
+User
+2026-01-19 01:44:43,929 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2_B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","name":"BrownBear","symbol":"BrownBear","mint":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZm4sxU6LggpZ5xjP1PDEciEkoFaA3yVPbisrqHZNVZYU","decimals":6,"hasSocials":true,"poolAddress":"B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","liquidityUsd":431908.9900112586,"marketCapUsd":292612.0575
+2026-01-19 02:48:18.86
+9af9ed7d
+User
+2026-01-19 01:48:18,863 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2_B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","name":"BrownBear","symbol":"BrownBear","mint":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZm4sxU6LggpZ5xjP1PDEciEkoFaA3yVPbisrqHZNVZYU","decimals":6,"hasSocials":true,"poolAddress":"B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","liquidityUsd":437516.78893803107,"marketCapUsd":297653.549
+2026-01-19 02:51:35.51
+9af9ed7d
+User
+2026-01-19 01:51:35,517 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2_B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","name":"BrownBear","symbol":"BrownBear","mint":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZm4sxU6LggpZ5xjP1PDEciEkoFaA3yVPbisrqHZNVZYU","decimals":6,"hasSocials":true,"poolAddress":"B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","liquidityUsd":446071.86518825253,"marketCapUsd":306695.783
+2026-01-19 02:55:04.06
+9af9ed7d
+User
+2026-01-19 01:55:04,060 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2_B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","name":"BrownBear","symbol":"BrownBear","mint":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZm4sxU6LggpZ5xjP1PDEciEkoFaA3yVPbisrqHZNVZYU","decimals":6,"hasSocials":true,"poolAddress":"B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","liquidityUsd":455530.7409350389,"marketCapUsd":316673.9854
+2026-01-19 02:58:21.67
+9af9ed7d
+User
+2026-01-19 01:58:21,672 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2_B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","name":"BrownBear","symbol":"BrownBear","mint":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZm4sxU6LggpZ5xjP1PDEciEkoFaA3yVPbisrqHZNVZYU","decimals":6,"hasSocials":true,"poolAddress":"B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","liquidityUsd":463070.64928776707,"marketCapUsd":324124.583
+2026-01-19 03:01:44.52
+9af9ed7d
+User
+2026-01-19 02:01:44,528 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2_B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","name":"BrownBear","symbol":"BrownBear","mint":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZm4sxU6LggpZ5xjP1PDEciEkoFaA3yVPbisrqHZNVZYU","decimals":6,"hasSocials":true,"poolAddress":"B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","liquidityUsd":468454.8944725229,"marketCapUsd":329176.8166
+2026-01-19 03:05:01.14
+9af9ed7d
+User
+2026-01-19 02:05:01,144 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2_B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","name":"BrownBear","symbol":"BrownBear","mint":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZm4sxU6LggpZ5xjP1PDEciEkoFaA3yVPbisrqHZNVZYU","decimals":6,"hasSocials":true,"poolAddress":"B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","liquidityUsd":469641.92486178613,"marketCapUsd":327833.399
+2026-01-19 03:08:28.99
+9af9ed7d
+User
+2026-01-19 02:08:28,997 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2_B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","name":"BrownBear","symbol":"BrownBear","mint":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZm4sxU6LggpZ5xjP1PDEciEkoFaA3yVPbisrqHZNVZYU","decimals":6,"hasSocials":true,"poolAddress":"B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","liquidityUsd":470572.45845169516,"marketCapUsd":325904.324
+2026-01-19 03:11:44.89
+9af9ed7d
+User
+2026-01-19 02:11:44,891 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2_B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","name":"BrownBear","symbol":"BrownBear","mint":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZm4sxU6LggpZ5xjP1PDEciEkoFaA3yVPbisrqHZNVZYU","decimals":6,"hasSocials":true,"poolAddress":"B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","liquidityUsd":472495.93496244797,"marketCapUsd":326053.250
+2026-01-19 03:15:11.22
+9af9ed7d
+User
+2026-01-19 02:15:11,220 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2_B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","name":"BrownBear","symbol":"BrownBear","mint":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZm4sxU6LggpZ5xjP1PDEciEkoFaA3yVPbisrqHZNVZYU","decimals":6,"hasSocials":true,"poolAddress":"B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","liquidityUsd":467296.72791162564,"marketCapUsd":316328.140
+2026-01-19 03:18:28.28
+9af9ed7d
+User
+2026-01-19 02:18:28,283 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2_B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","name":"BrownBear","symbol":"BrownBear","mint":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZm4sxU6LggpZ5xjP1PDEciEkoFaA3yVPbisrqHZNVZYU","decimals":6,"hasSocials":true,"poolAddress":"B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","liquidityUsd":463050.5671416379,"marketCapUsd":307847.8676
+2026-01-19 03:21:53.10
+9af9ed7d
+User
+2026-01-19 02:21:53,101 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2_B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","name":"BrownBear","symbol":"BrownBear","mint":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZm4sxU6LggpZ5xjP1PDEciEkoFaA3yVPbisrqHZNVZYU","decimals":6,"hasSocials":true,"poolAddress":"B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","liquidityUsd":463311.1332441678,"marketCapUsd":305012.4113
+2026-01-19 03:25:14.83
+9af9ed7d
+User
+2026-01-19 02:25:14,838 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2_B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","name":"BrownBear","symbol":"BrownBear","mint":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZm4sxU6LggpZ5xjP1PDEciEkoFaA3yVPbisrqHZNVZYU","decimals":6,"hasSocials":true,"poolAddress":"B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","liquidityUsd":466017.2826729853,"marketCapUsd":305514.1710
+2026-01-19 03:28:40.29
+9af9ed7d
+User
+2026-01-19 02:28:40,297 - solana_tracker_discovery - INFO - Response content preview: {"status":"success","data":[{"id":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2_B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","name":"BrownBear","symbol":"BrownBear","mint":"49bd6ZRLjFzfZYNtjiPMA7SoRY2EsyMafzaoddXV9TP2","image":"https://image.solanatracker.io/proxy?url=https%3A%2F%2Fipfs.io%2Fipfs%2FQmZm4sxU6LggpZ5xjP1PDEciEkoFaA3yVPbisrqHZNVZYU","decimals":6,"hasSocials":true,"poolAddress":"B8qbV18PWEwqnUSRRg6gCiSG743V6cGss2RV4HPwyRWU","liquidityUsd":462513.997655259,"marketCapUsd":298812.29046
+2026-01-19 12:25:09.49
+18323e1c
+User
+2026-01-19 11:25:09,498 - exit_performance_analyzer - INFO - 📊 ROI Targets learned: TP1=149.6%, TP2=68.9%, TP3=38.3%, Avg capture=0.39
+2026-01-19 12:25:09.92
+18323e1c
+User
+2026-01-19 11:25:09,928 - adaptive_thresholds - INFO - TP2: 68.9% ROI
+2026-01-20 18:01:10.99
+453b4262
+User
+2026-01-20 17:01:10,997 - exit_performance_analyzer - INFO - 📊 ROI Targets learned: TP1=149.6%, TP2=68.9%, TP3=38.3%, Avg capture=0.39
+2026-01-20 18:01:11.56
+453b4262
+User
+2026-01-20 17:01:11,569 - adaptive_thresholds - INFO - TP2: 68.9% ROI
+2026-01-21 18:50:45.34
+5af6a78f
+User
+2026-01-21 17:50:45,345 - exit_performance_analyzer - INFO - 📊 ROI Targets learned: TP1=149.6%, TP2=68.9%, TP3=38.3%, Avg capture=0.39
+2026-01-21 18:50:45.81
+5af6a78f
+User
+2026-01-21 17:50:45,815 - adaptive_thresholds - INFO - TP2: 68.9% ROI
+2026-01-22 11:35:39.57
+8cc09067
+User
+2026-01-22 10:35:39,578 - exit_performance_analyzer - INFO - 📊 ROI Targets learned: TP1=149.6%, TP2=68.9%, TP3=38.3%, Avg capture=0.39
+2026-01-22 11:35:40.01
+8cc09067
+User
+2026-01-22 10:35:40,017 - adaptive_thresholds - INFO - TP2: 68.9% ROI
+2026-01-22 17:57:38.21
+9b6d3499
+User
+2026-01-22 16:57:38,215 - exit_performance_analyzer - INFO - 📊 ROI Targets learned: TP1=149.6%, TP2=68.9%, TP3=38.3%, Avg capture=0.39
+2026-01-22 17:57:38.83
+9b6d3499
+User
+2026-01-22 16:57:38,833 - adaptive_thresholds - INFO - TP2: 68.9% ROI

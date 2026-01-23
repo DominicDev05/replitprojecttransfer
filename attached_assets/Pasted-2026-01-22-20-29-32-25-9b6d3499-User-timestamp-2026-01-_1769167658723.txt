@@ -1,0 +1,68 @@
+2026-01-22 20:29:32.25
+9b6d3499
+User
+{"timestamp": "2026-01-22T19:29:32.256847", "event": "TELEGRAM_SEND", "token_address": "9uUX1YwqYt3dfjsKdmdid2kikN7QykzRk3Qduouqpump", "signal_type": "BUY_SIGNAL", "success": true, "message_preview": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Pengujak ($PENGUJAK)\n📐 9uUX1YwqYt3dfjsKdmdid2kikN7QykzRk3Qduouqpump\n\n💎 Market Cap: $213K\n🕙 Created: 1 hour ago\n📈 5min Vol: $71K\n\n🎯 Market", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5570, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1769110172, "text": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n✅ CODE v2.0 ACTIVE\n\n🪙 Pengujak ($PENGUJAK)\n📐 9uUX1YwqYt3dfjsKdmdid2kikN7QykzRk3Qduouqpump\n\n💎 Market Cap: $213K\n🕙 Created: 1 hour ago\n📈 5min Vol: $71K\n\n🎯 Market Cap Targets\nEntry —> $213K\nMin Target —> $1.2M (5.5x)\nMax Target —> $2.5M (11.5x)\n\n🤖 Signal Analysis:\n• TREND FORMATION: 1h maturity showing sustained interest\n• QUALITY ENGAGEMENT: High social score (85/100) with organic community\n• EXPLOSIVE VOLUME: 33% of market cap traded in 5 minutes\n• ADEQUATE BACKING: $42K liquidity for medium-sized trades\n\n🧠 AI Reasoning: 🚀 BULLISH SIGNAL (80% confidence)\n\nWhy Pengujak is a BUY:\n1. social bonus: 85/100\n2. winner-biased: 38 profitable matches, 51% weighted WR\n3. proven resilience\n\n✅ Strong social momentum (85/100) indicates viral potential\n\n🎲 Strategy: High Growth\n📊 Position Size: 3-5% portfolio\n⏰ Time Horizon: 2-7 days\n📈 Entry: IMMEDIATE - High volume confirms strong interest\n\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n🎯 AI Confidence: 45%\n\n💰 Buy on Raydium", "entities": [{"offset": 74, "length": 9, "type": "cashtag"}]}}}
+2026-01-22 20:29:34.95
+9b6d3499
+User
+2026-01-22 19:29:34,959 - token_monitoring_manager - INFO - 📊 [SUPPORT TELEMETRY] PENGUJAK: Support=$0.00017307, Entry=$0.00018000, Above=True
+2026-01-22 20:29:35.29
+9b6d3499
+User
+2026-01-22 19:29:35,297 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for PENGUJAK (9uUX1Ywq...)
+2026-01-22 20:30:12.64
+9b6d3499
+User
+2026-01-22 19:30:12,640 - token_monitoring_manager - INFO - 💰 PENGUJAK: -25.7% ROI ($0.00015830) | MC: $158,331
+2026-01-22 20:30:12.64
+9b6d3499
+User
+2026-01-22 19:30:12,645 - token_monitoring_manager - INFO - ⏳ FAILSAFE_SKIPPED: PENGUJAK - in cooldown (1min < 45min)
+2026-01-22 20:30:28.22
+9b6d3499
+User
+2026-01-22 19:30:28,223 - token_monitoring_manager - INFO - 💰 PENGUJAK: -25.7% ROI ($0.00015830) | MC: $158,331
+2026-01-22 20:30:28.22
+9b6d3499
+User
+2026-01-22 19:30:28,229 - token_monitoring_manager - INFO - ⏳ FAILSAFE_SKIPPED: PENGUJAK - in cooldown (1min < 45min)
+2026-01-22 20:30:43.81
+9b6d3499
+User
+2026-01-22 19:30:43,815 - token_monitoring_manager - INFO - 💰 PENGUJAK: -25.4% ROI ($0.00015900) | MC: $159,002
+2026-01-22 20:30:43.82
+9b6d3499
+User
+2026-01-22 19:30:43,820 - token_monitoring_manager - INFO - ⏳ FAILSAFE_SKIPPED: PENGUJAK - in cooldown (1min < 45min)
+2026-01-22 20:30:47.43
+9b6d3499
+User
+2026-01-22 19:30:47,436 - exit_strategy_ai - INFO - 📊 Monitoring complete: PENGUJAK final ROI -25.4% (max 0.0%)
+2026-01-22 20:30:47.76
+9b6d3499
+User
+2026-01-22 19:30:47,765 - buy_signal_ai - INFO - 📚 AI LEARNING: PENGUJAK - 📉 Loss (Clear loss: -25.4%)
+2026-01-22 20:30:47.77
+9b6d3499
+User
+2026-01-22 19:30:47,779 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for PENGUJAK (SELL_SIGNAL)
+2026-01-22 20:30:47.78
+9b6d3499
+User
+2026-01-22 19:30:47,781 - passive_learning - INFO - 🎓 Started passive learning for PENGUJAK
+2026-01-22 20:30:47.78
+9b6d3499
+User
+2026-01-22 19:30:47,781 - passive_learning - INFO - 💾 Passive learning state saved to JSON for PENGUJAK
+2026-01-22 20:30:47.78
+9b6d3499
+User
+2026-01-22 19:30:47,784 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring PENGUJAK: SELL_SIGNAL
+2026-01-22 20:30:48.46
+9b6d3499
+User
+2026-01-22 19:30:48,461 - passive_learning - INFO - 💾 [DATABASE] Passive learning state INSERTED for PENGUJAK
+2026-01-22 20:33:27.73
+9b6d3499
+User
+2026-01-22 19:33:27,735 - start_bot - INFO - [PENGUJAK | DISCOVERY | START | 🆕 NEW]
