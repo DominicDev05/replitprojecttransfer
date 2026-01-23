@@ -343,6 +343,16 @@ class ExitPerformanceAnalyzer:
     def _find_optimal_tp_level(self, buckets: Dict, bucket_name: str, default: float) -> float:
         """
         Find optimal TP level for a bucket based on capture rates.
+        
+        🔧 Jan 23, 2026: HARD CAPS ADDED (Expert recommendation)
+        The adaptive learner was learning insane values like TP1=149.6% from outlier winners.
+        This caused the system to ignore +60%, +100%, +160% gains as "not enough".
+        
+        Now the learner can only move INSIDE fixed bands:
+        - TP1: [25%, 60%]   - First profit MUST happen in this range
+        - TP2: [40%, 100%]  - Second profit range
+        - TP3: [15%, 50%]   - Third profit range
+        - TP4: [10%, 25%]   - Final range
         """
         exits = buckets.get(bucket_name, [])
         
@@ -353,13 +363,25 @@ class ExitPerformanceAnalyzer:
         rois = [e[0] for e in exits]
         optimal_roi = statistics.median(rois)
         
-        # Ensure it's reasonable
-        if optimal_roi < 5:
-            return default
-        if optimal_roi > 200:
-            return min(200, default * 1.5)
+        # 🔧 Jan 23, 2026: HARD CAPS per bucket (Expert recommendation)
+        # Learner can only move INSIDE these bands, never outside
+        tp_caps = {
+            'very_high': (25.0, 60.0),   # TP1: Must be in 25-60% range
+            'high': (40.0, 100.0),        # TP2: Must be in 40-100% range  
+            'medium': (15.0, 50.0),       # TP3: Must be in 15-50% range
+            'low': (10.0, 25.0),          # TP4: Must be in 10-25% range
+            'minimal': (5.0, 15.0),       # Minimal profits
+        }
         
-        return optimal_roi
+        min_cap, max_cap = tp_caps.get(bucket_name, (5.0, 200.0))
+        
+        # Clamp optimal_roi to the allowed band
+        capped_roi = max(min_cap, min(max_cap, optimal_roi))
+        
+        if abs(capped_roi - optimal_roi) > 1.0:
+            logger.info(f"📊 TP cap applied for {bucket_name}: learned {optimal_roi:.1f}% → capped to {capped_roi:.1f}% (band: {min_cap}-{max_cap}%)")
+        
+        return capped_roi
     
     @staticmethod
     def get_default_priors() -> Dict:
@@ -375,12 +397,18 @@ class ExitPerformanceAnalyzer:
     
     @staticmethod
     def get_default_roi_targets() -> Dict:
-        """Default ROI targets when no data."""
+        """
+        Default ROI targets when no data.
+        
+        🔧 Jan 23, 2026: SENSIBLE DEFAULTS (Expert recommendation)
+        Changed from 80/50/25/15 to 40/60/25/15 to match actual memecoin behavior.
+        TP1 MUST fire early to lock in profits - waiting for 80% is crazy.
+        """
         return {
-            'tp1_roi': 80.0,
-            'tp2_roi': 50.0,
-            'tp3_roi': 25.0,
-            'tp4_roi': 15.0,
+            'tp1_roi': 40.0,   # 🔧 Changed from 80% - first profit at 40%
+            'tp2_roi': 60.0,   # TP2 at 60%
+            'tp3_roi': 25.0,   # TP3 unchanged
+            'tp4_roi': 15.0,   # TP4 unchanged
             'avg_capture_rate': 0.7,
             'bucket_distribution': {},
         }

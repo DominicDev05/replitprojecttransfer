@@ -239,16 +239,34 @@ class LayeredExitSystem:
             ],
         }
         
-        # 🔥 Jan 9, 2026: OLD fixed TP thresholds (now only for MODE A/B tokens)
-        # Expert recommendation: These kill winners like ClaudeChain
-        # For MODE C tokens, we use structural exits instead
-        self.autopilot_thresholds = {
-            30: {'action': ExitAction.TP15, 'cumulative': 15},   # MODE A/B: First profit at +30%
-            50: {'action': ExitAction.TP25, 'cumulative': 40},   # MODE A/B: More at +50%
-            75: {'action': ExitAction.TP15, 'cumulative': 55},   # MODE A/B: TP3
-            120: {'action': ExitAction.TP25, 'cumulative': 80},  # MODE A/B: TP4
-            180: {'action': ExitAction.TP35, 'cumulative': 100}, # MODE A/B: Full exit at +180%
+        # 🔥 Jan 23, 2026: MODE-AWARE TP THRESHOLDS (Expert recommendation)
+        # Different TP triggers based on token quality/mode
+        # MODE_A tokens = weak, exit earlier; MODE_C = runners, let them breathe more
+        self.mode_a_thresholds = {
+            25: {'action': ExitAction.TP15, 'cumulative': 15},   # MODE_A: First profit at +25%
+            40: {'action': ExitAction.TP25, 'cumulative': 40},   # MODE_A: TP2 at +40%
+            60: {'action': ExitAction.TP25, 'cumulative': 65},   # MODE_A: TP3 at +60%
+            100: {'action': ExitAction.TP35, 'cumulative': 100}, # MODE_A: Full exit at +100%
         }
+        
+        self.mode_b_thresholds = {
+            30: {'action': ExitAction.TP15, 'cumulative': 15},   # MODE_B: First profit at +30%
+            50: {'action': ExitAction.TP25, 'cumulative': 40},   # MODE_B: TP2 at +50%
+            75: {'action': ExitAction.TP15, 'cumulative': 55},   # MODE_B: TP3 at +75%
+            120: {'action': ExitAction.TP25, 'cumulative': 80},  # MODE_B: TP4 at +120%
+            180: {'action': ExitAction.TP35, 'cumulative': 100}, # MODE_B: Full exit at +180%
+        }
+        
+        self.mode_c_thresholds = {
+            40: {'action': ExitAction.TP15, 'cumulative': 15},   # MODE_C: Safety skim at +40%
+            80: {'action': ExitAction.TP15, 'cumulative': 30},   # MODE_C: TP2 at +80%
+            150: {'action': ExitAction.TP25, 'cumulative': 55},  # MODE_C: TP3 at +150%
+            300: {'action': ExitAction.TP25, 'cumulative': 80},  # MODE_C: TP4 at +300%
+            500: {'action': ExitAction.TP35, 'cumulative': 100}, # MODE_C: Full exit at +500%
+        }
+        
+        # Default thresholds (fallback)
+        self.autopilot_thresholds = self.mode_b_thresholds
         
         # 🔥 Jan 9, 2026: Relaxed anticipatory signals at lower ROI ranges
         # Since we now take profits earlier, we can be more aggressive with anticipatory exits
@@ -272,6 +290,7 @@ class LayeredExitSystem:
         
         # 🔥 Jan 17, 2026: MODE B VOLATILITY-AWARE EXIT CONFIG (Expert recommendation)
         # MODE B tokens are valid but volatile - don't kill them at -15%/-17%
+        # 🔧 Jan 23, 2026: Added post-TP tightening (Expert recommendation)
         self.mode_b_config = {
             'hl_break_count_required': 2,      # Require 2x HL break before exit
             'drawdown_roi_threshold': 60.0,    # Only use drawdown exit after +60% ROI
@@ -279,6 +298,10 @@ class LayeredExitSystem:
             'support_reclaim_window_sec': 300,  # 5 min window for support reclaim
             'allow_volatility_reset': True,    # Allow ONE volatility reset
             'dip_recovery_threshold': -10.0,   # If recovers above -10% after dip, count as reclaim
+            # 🔧 Jan 23, 2026: Post-TP drawdown tightening (Expert recommendation)
+            # After taking ANY profit, tighten the allowed retrace from peak
+            'post_tp_max_drawdown_pct': 25.0,  # After TP, only allow -25% from peak (not -30%)
+            'post_tp_min_roi_floor': 5.0,      # Never give back below +5% ROI after TP
         }
         
         # 🔥 Jan 17, 2026: POST-ENTRY P&D RECLASSIFICATION (Expert recommendation)
@@ -904,17 +927,44 @@ class LayeredExitSystem:
         
         # =========================================================================
         # CHECK 3: DRAWDOWN FROM PEAK (after reaching +60% ROI)
-        # -30% from local high triggers exit
+        # -30% from local high triggers exit (or -25% if TP already taken)
+        # 🔧 Jan 23, 2026: Tighten after ANY TP taken (Expert recommendation)
         # =========================================================================
         drawdown_roi_threshold = config.get('drawdown_roi_threshold', 60.0)
-        max_drawdown = config.get('max_drawdown_from_peak', 30.0)
+        
+        # 🔧 Jan 23, 2026: Use tighter drawdown if TP already taken
+        cumulative_tp_pct = self._get_cumulative_tp_pct(token_address)
+        if cumulative_tp_pct > 0:
+            max_drawdown = config.get('post_tp_max_drawdown_pct', 25.0)
+            min_roi_floor = config.get('post_tp_min_roi_floor', 5.0)
+            drawdown_roi_threshold = 30.0  # Lower threshold after TP - activate protection earlier
+            logger.debug(f"🛡️ [MODE_B] {token_name}: Post-TP protection active - tighter {max_drawdown}% drawdown limit, floor at +{min_roi_floor}%")
+        else:
+            max_drawdown = config.get('max_drawdown_from_peak', 30.0)
+            min_roi_floor = None
         
         if state.local_high_roi >= drawdown_roi_threshold:
             drawdown_from_peak = ((state.local_high_roi - current_roi) / state.local_high_roi * 100) if state.local_high_roi > 0 else 0
             
+            # 🔧 Jan 23, 2026: Also check absolute floor after TP
+            floor_breached = min_roi_floor is not None and current_roi < min_roi_floor
+            if floor_breached:
+                signals.append(f"POST_TP_FLOOR: ROI {current_roi:.0f}% fell below +{min_roi_floor}% floor after TP")
+                logger.warning(f"🛡️ [MODE_B] {token_name}: POST-TP FLOOR BREACH - ROI {current_roi:.0f}% < +{min_roi_floor}% floor")
+                
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=signals,
+                    reason=f"POST-TP FLOOR BREACH: ROI {current_roi:.0f}% fell below +{min_roi_floor}% after taking profits → FULL EXIT",
+                    bypass_hold=True
+                )
+            
             if drawdown_from_peak >= max_drawdown:
                 signals.append(f"DRAWDOWN: {drawdown_from_peak:.0f}% from peak ({state.local_high_roi:.0f}% → {current_roi:.0f}%)")
-                logger.warning(f"📉 [MODE_B] {token_name}: DRAWDOWN EXIT - {drawdown_from_peak:.0f}% from {state.local_high_roi:.0f}% peak")
+                tp_note = " (POST-TP tightened)" if cumulative_tp_pct > 0 else ""
+                logger.warning(f"📉 [MODE_B] {token_name}: DRAWDOWN EXIT{tp_note} - {drawdown_from_peak:.0f}% from {state.local_high_roi:.0f}% peak")
                 
                 try:
                     from decision_logger import DecisionLogger
@@ -922,7 +972,7 @@ class LayeredExitSystem:
                         token_id=token_name,
                         roi=current_roi,
                         token_age_minutes=0,
-                        details={"mode": "MODE_B_DRAWDOWN", "peak_roi": state.local_high_roi, "drawdown_pct": drawdown_from_peak}
+                        details={"mode": "MODE_B_DRAWDOWN", "peak_roi": state.local_high_roi, "drawdown_pct": drawdown_from_peak, "post_tp": cumulative_tp_pct > 0}
                     )
                 except ImportError:
                     pass
@@ -932,7 +982,7 @@ class LayeredExitSystem:
                     action=ExitAction.FULL_EXIT,
                     triggered=True,
                     signals_fired=signals,
-                    reason=f"MODE_B DRAWDOWN: -{drawdown_from_peak:.0f}% from {state.local_high_roi:.0f}% peak → FULL EXIT",
+                    reason=f"MODE_B DRAWDOWN{tp_note}: -{drawdown_from_peak:.0f}% from {state.local_high_roi:.0f}% peak → FULL EXIT",
                     bypass_hold=True
                 )
         
@@ -1108,8 +1158,9 @@ class LayeredExitSystem:
                 logger.info(f"   🚀 [{token_name}] MODE_C {phase_str}: ROI={current_roi:.1f}%, Peak={state.local_high_roi:.1f}%, HL_breaks={state.hl_break_count}")
         else:
             # Non-MODE_C tokens (MODE_A/MODE_B): standard autopilot TP schedule
+            # 🔥 Jan 23, 2026: Pass stop_mode for MODE-aware TP thresholds
             layer0 = self._evaluate_layer0_autopilot(
-                token_name, current_roi, max_roi, cumulative_tp_pct
+                token_name, current_roi, max_roi, cumulative_tp_pct, stop_mode
             )
         
         layer_decisions.append(layer0)
@@ -1175,19 +1226,22 @@ class LayeredExitSystem:
         token_name: str,
         current_roi: float,
         max_roi: float,
-        cumulative_tp_pct: float
+        cumulative_tp_pct: float,
+        stop_mode: StopMode = None
     ) -> LayerDecision:
         """
         Layer 0: ROI Autopilot - Hard guarantees (non-negotiable)
         
         These are GUARANTEES, not suggestions. They ALWAYS execute.
         
-        Thresholds (expert-approved Jan 9, 2026):
-        +30%  → TP15 (cumulative 15%)  - First profit
-        +50%  → TP25 (cumulative 40%)  - TP2
-        +75%  → TP15 (cumulative 55%)  - TP3
-        +120% → TP25 (cumulative 80%)  - TP4
-        +180% → TP35 (cumulative 100%) - Full exit
+        🔥 Jan 23, 2026: MODE-AWARE TP THRESHOLDS (Expert recommendation)
+        Different modes get different TP levels based on token quality:
+        
+        MODE_A (weak tokens): Exit earlier (25%, 40%, 60%, 100%)
+        MODE_B (standard): Standard levels (30%, 50%, 75%, 120%, 180%)
+        MODE_C (runners): Let them run (40%, 80%, 150%, 300%, 500%)
+        
+        This ensures weak tokens get profits locked early while runners breathe.
         
         🔥 FIX (Jan 9, 2026): TP2 SKIPPING BUG
         Previously, if ROI jumped from 30% to 75%, it would skip TP2 because
@@ -1196,10 +1250,21 @@ class LayeredExitSystem:
         """
         signals = []
         
+        # 🔥 Jan 23, 2026: Select thresholds based on stop_mode
+        if stop_mode == StopMode.MODE_A_HARD:
+            thresholds = self.mode_a_thresholds
+            mode_name = "MODE_A"
+        elif stop_mode == StopMode.MODE_C_TRAILING:
+            thresholds = self.mode_c_thresholds
+            mode_name = "MODE_C"
+        else:
+            thresholds = self.mode_b_thresholds
+            mode_name = "MODE_B"
+        
         # 🔥 FIX: Find the highest ROI threshold we've reached
         # Then check if we need to take TP for that threshold OR any lower threshold
         applicable_thresholds = []
-        for roi_threshold, tp_config in self.autopilot_thresholds.items():
+        for roi_threshold, tp_config in thresholds.items():
             if current_roi >= roi_threshold:
                 applicable_thresholds.append((roi_threshold, tp_config))
         
@@ -1210,19 +1275,19 @@ class LayeredExitSystem:
         for roi_threshold, tp_config in applicable_thresholds:
             if cumulative_tp_pct < tp_config['cumulative']:
                 action = tp_config['action']
-                signals.append(f"ROI {current_roi:.0f}% >= {roi_threshold}% threshold")
+                signals.append(f"[{mode_name}] ROI {current_roi:.0f}% >= {roi_threshold}% threshold")
                 signals.append(f"Cumulative TP {cumulative_tp_pct:.0f}% < required {tp_config['cumulative']}%")
                 
                 # 🆕 Log which TP level this is
-                tp_level = list(self.autopilot_thresholds.keys()).index(roi_threshold) + 1
-                logger.info(f"🎯 [AUTOPILOT] {token_name}: TP{tp_level} triggered at ROI +{current_roi:.0f}% (threshold {roi_threshold}%) → {action.value}")
+                tp_level = list(thresholds.keys()).index(roi_threshold) + 1
+                logger.info(f"🎯 [AUTOPILOT/{mode_name}] {token_name}: TP{tp_level} triggered at ROI +{current_roi:.0f}% (threshold {roi_threshold}%) → {action.value}")
                 
                 return LayerDecision(
                     layer=ExitLayer.LAYER0_AUTOPILOT,
                     action=action,
                     triggered=True,
                     signals_fired=signals,
-                    reason=f"AUTOPILOT TP{tp_level}: ROI +{current_roi:.0f}% >= {roi_threshold}% → {action.value} (cumulative will be {tp_config['cumulative']}%)",
+                    reason=f"[{mode_name}] AUTOPILOT TP{tp_level}: ROI +{current_roi:.0f}% >= {roi_threshold}% → {action.value} (cumulative will be {tp_config['cumulative']}%)",
                     bypass_hold=True
                 )
         
@@ -1230,8 +1295,8 @@ class LayeredExitSystem:
             layer=ExitLayer.LAYER0_AUTOPILOT,
             action=ExitAction.NO_ACTION,
             triggered=False,
-            signals_fired=[f"ROI {current_roi:.0f}% - all applicable TPs taken (cumulative {cumulative_tp_pct:.0f}%)"],
-            reason=f"No autopilot threshold met (ROI: {current_roi:.0f}%, cumulative TP: {cumulative_tp_pct:.0f}%)",
+            signals_fired=[f"[{mode_name}] ROI {current_roi:.0f}% - all applicable TPs taken (cumulative {cumulative_tp_pct:.0f}%)"],
+            reason=f"No {mode_name} autopilot threshold met (ROI: {current_roi:.0f}%, cumulative TP: {cumulative_tp_pct:.0f}%)",
             bypass_hold=False
         )
     

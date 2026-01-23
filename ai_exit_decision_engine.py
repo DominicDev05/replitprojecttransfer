@@ -1350,33 +1350,80 @@ class AIExitDecisionEngine:
             if live_price > 0 and tracked_support > 0 and was_above_support:
                 percent_below_support = ((tracked_support - live_price) / tracked_support) * 100
                 
+                # 🔧 Jan 23, 2026: TIME GATE for Support Break Kill-Switch
+                # PENGUJAK sold at -25.4% after only 1.5 min because KILL-SWITCH had no cooldown
+                # Memecoins have normal entry volatility - need 10 min for reliable support detection
+                # After 10 min, chart analyzer has enough data for meaningful support levels
+                time_in_trade_hours = context.get('time_in_trade_hours', 0)
+                time_in_trade_min = time_in_trade_hours * 60
+                KILL_SWITCH_MIN_TIME = 10.0  # Minimum 10 minutes before KILL-SWITCH can fire
+                
                 if percent_below_support >= 5.0:  # 5%+ below tracked support = confirmed break
                     token_name = token_data.get('name', 'Unknown')
                     current_roi = context.get('current_roi', 0)
                     
-                    logger.error(f"🚨 REAL-TIME SUPPORT BREAK KILL-SWITCH!")
-                    logger.error(f"🚨 {token_name}: Live price ${live_price:.8f} is {percent_below_support:.1f}% below tracked support ${tracked_support:.8f}")
-                    logger.error(f"🚨 ROI: {current_roi:.1f}% | BYPASSING ALL HOLD OVERRIDES - FORCING IMMEDIATE EXIT")
+                    # 🚨 SEVERE BREAK OVERRIDE: 30%+ below support = catastrophic collapse, bypass time gate
+                    # Even in first 10 min, 30%+ collapse is likely rug/exploit, not normal volatility
+                    SEVERE_BREAK_THRESHOLD = 30.0
+                    is_severe_break = percent_below_support >= SEVERE_BREAK_THRESHOLD
                     
-                    return ExitDecision(
-                        action_type='sell',
-                        percent_to_exit=100.0,
-                        reasoning=f'🚨 SUPPORT BREAK KILL-SWITCH: Price ${live_price:.8f} crashed {percent_below_support:.1f}% below tracked support ${tracked_support:.8f}. No expert trader holds through major support breaks. Immediate exit to preserve capital.',
-                        pattern_analysis=pattern_analysis,
-                        confidence=1.0,
-                        technical_context={
-                            'support_break_killswitch': True,
-                            'live_price': live_price,
-                            'tracked_support': tracked_support,
-                            'percent_below_support': percent_below_support,
-                            'current_roi': current_roi,
-                            'was_above_support': was_above_support
-                        },
-                        risk_assessment={'risk_level': 'CRITICAL', 'support_broken': True, 'bypass_hold_override': True},
-                        potential_upside=0.0,
-                        decision_timestamp=time.time(),
-                        exit_score_result=None  # Bypassed AI scoring - deterministic exit
-                    )
+                    # Check if we've met the minimum time requirement OR severe break override
+                    if time_in_trade_min < KILL_SWITCH_MIN_TIME and not is_severe_break:
+                        logger.warning(f"⚠️ KILL-SWITCH SKIPPED (time gate): {token_name} is {percent_below_support:.1f}% below support but only {time_in_trade_min:.1f}min in trade (<{KILL_SWITCH_MIN_TIME}min)")
+                        logger.warning(f"⚠️ ROI: {current_roi:.1f}% | ALLOWING ENTRY VOLATILITY - AI will make decision")
+                        # Continue to AI scoring instead of forcing exit
+                    elif is_severe_break:
+                        # SEVERE BREAK - bypass time gate for catastrophic collapses
+                        logger.error(f"🚨 SEVERE SUPPORT BREAK KILL-SWITCH! (bypassed time gate)")
+                        logger.error(f"🚨 {token_name}: Live price ${live_price:.8f} is {percent_below_support:.1f}% below support (>={SEVERE_BREAK_THRESHOLD}% = catastrophic)")
+                        logger.error(f"🚨 ROI: {current_roi:.1f}% | Time: {time_in_trade_min:.1f}min | FORCING EMERGENCY EXIT")
+                        
+                        return ExitDecision(
+                            action_type='sell',
+                            percent_to_exit=100.0,
+                            reasoning=f'🚨 SEVERE SUPPORT BREAK: Price ${live_price:.8f} collapsed {percent_below_support:.1f}% below support (catastrophic >{SEVERE_BREAK_THRESHOLD}% threshold). Likely rug/exploit. Emergency exit.',
+                            pattern_analysis=pattern_analysis,
+                            confidence=1.0,
+                            technical_context={
+                                'support_break_killswitch': True,
+                                'severe_break': True,
+                                'live_price': live_price,
+                                'tracked_support': tracked_support,
+                                'percent_below_support': percent_below_support,
+                                'current_roi': current_roi,
+                                'was_above_support': was_above_support,
+                                'time_in_trade_min': time_in_trade_min
+                            },
+                            risk_assessment={'risk_level': 'CATASTROPHIC', 'support_broken': True, 'severe_collapse': True, 'bypass_hold_override': True},
+                            potential_upside=0.0,
+                            decision_timestamp=time.time(),
+                            exit_score_result=None  # Bypassed AI scoring - emergency exit
+                        )
+                    else:
+                        logger.error(f"🚨 REAL-TIME SUPPORT BREAK KILL-SWITCH!")
+                        logger.error(f"🚨 {token_name}: Live price ${live_price:.8f} is {percent_below_support:.1f}% below tracked support ${tracked_support:.8f}")
+                        logger.error(f"🚨 ROI: {current_roi:.1f}% | Time: {time_in_trade_min:.1f}min | BYPASSING ALL HOLD OVERRIDES - FORCING IMMEDIATE EXIT")
+                        
+                        return ExitDecision(
+                            action_type='sell',
+                            percent_to_exit=100.0,
+                            reasoning=f'🚨 SUPPORT BREAK KILL-SWITCH: Price ${live_price:.8f} crashed {percent_below_support:.1f}% below tracked support ${tracked_support:.8f}. Time in trade: {time_in_trade_min:.1f}min. No expert trader holds through major support breaks. Immediate exit to preserve capital.',
+                            pattern_analysis=pattern_analysis,
+                            confidence=1.0,
+                            technical_context={
+                                'support_break_killswitch': True,
+                                'live_price': live_price,
+                                'tracked_support': tracked_support,
+                                'percent_below_support': percent_below_support,
+                                'current_roi': current_roi,
+                                'was_above_support': was_above_support,
+                                'time_in_trade_min': time_in_trade_min
+                            },
+                            risk_assessment={'risk_level': 'CRITICAL', 'support_broken': True, 'bypass_hold_override': True},
+                            potential_upside=0.0,
+                            decision_timestamp=time.time(),
+                            exit_score_result=None  # Bypassed AI scoring - deterministic exit
+                        )
                 elif percent_below_support >= 3.0:
                     # 3-5% below = warning, log but continue to AI scoring
                     logger.warning(f"⚠️ SUPPORT BREAK WARNING: Price {percent_below_support:.1f}% below tracked support - monitoring closely")

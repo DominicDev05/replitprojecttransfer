@@ -20,81 +20,62 @@ The system utilizes a multi-stage pipeline for token discovery, filtering, liqui
 
 **Unified Signal System**: All signals are classified as BUY or REJECT. BUY signals require high AI confidence, conviction, and passage through pattern and safety gates, and always use a LayeredExitSystem with failsafe protection. REJECT signals occur if thresholds are not met or any gate fails.
 
-**Smart Entry Gates**: A pre-SuperAI filtering system prevents entries into tokens exhibiting high ATH, lacking minimum volume, or displaying unfavorable price action. This includes checks for RSI overbought conditions, Wyckoff-Lite accumulation/distribution, continuation probability, and distribution phase detection, blocking tokens without proper structure.
+**Smart Entry Gates**: A pre-SuperAI filtering system prevents entries into tokens exhibiting high ATH, lacking minimum volume, or displaying unfavorable price action. This includes checks for RSI, Wyckoff-Lite accumulation/distribution, continuation probability, and distribution phase detection.
 
-**Ignition Engine**: This system focuses on identifying tokens poised to pump, based on an "Ignition Score" (0-100). The score comprises Energy (volume, buyer pressure), Breakout (price action), Freshness (age, prior pumps), and Supply (holder distribution). Scores determine entry modes (MODE_C for high scores ≥70, MODE_B for scores ≥45). A "NEGATIVE OVERRIDE" blocks vertical pumps without a base.
+**Ignition Engine**: Identifies tokens poised to pump based on an "Ignition Score" (0-100) comprising Energy, Breakout, Freshness, and Supply. Scores determine entry modes (MODE_C for high scores ≥70, MODE_B for scores ≥45). A "NEGATIVE OVERRIDE" blocks vertical pumps without a base.
 
-**🔥 Signal Starvation Fix (Jan 20, 2026)**: Comprehensive expert-recommended fixes to increase signal volume from ~1-2/day to 10-15/day:
-- **Expansion Trigger → WAITING State**: Tokens without expansion trigger now enter WAITING_FOR_EXPANSION state instead of being rejected. They are re-evaluated every 60 seconds for up to 10 minutes.
-- **Ignition Score Threshold Lowered**: 55→45 for MODE_B acceptance. Low scores (<45) now apply SIZE_DOWN penalty (0.25x position) instead of hard rejection.
-- **Dead Rebound Window Reduced**: 180min→120min to reduce overblocking of recovering tokens.
-- **ATH Proximity Context-Based**: Only blocks if near ATH AND volume decreasing AND no expansion trigger. Tokens near ATH with healthy volume pass.
-- **NO_DATA Fail-Open for New Tokens**: RSI/Wyckoff/Continuation gates pass with warning for tokens <60min old instead of hard blocking.
-- **SIZE_DOWN Propagation**: Full end-to-end propagation of SIZE_DOWN mode from entry_gates through unified_sender with logging for validation. Expansion timeout also applies SIZE_DOWN penalty.
+**Signal Flow Optimization**:
+- Tokens without an expansion trigger now enter a `WAITING_FOR_EXPANSION` state and are re-evaluated.
+- Ignition Score thresholds are adjusted (55→45 for MODE_B). Lower scores apply a `SIZE_DOWN` penalty.
+- `Dead Rebound Window` reduced to 120 minutes.
+- ATH proximity blocks only if volume is decreasing and no expansion trigger.
+- `NO_DATA` for new tokens (<60min) results in a pass with warning for RSI/Wyckoff/Continuation gates.
+- `SIZE_DOWN` propagation is implemented end-to-end.
 
-**Age Zone System**: Tokens are categorized into age zones (TOO_EARLY, EARLY_ZONE, CORE_ZONE, MATURE_ZONE, LATE_ZONE) with specific rules for each.
-**Defer Queue System**: Extended to handle both TOO_EARLY tokens and WAITING_FOR_EXPANSION tokens. Re-evaluates deferred tokens periodically.
+**Age Zone System**: Tokens are categorized into age zones (TOO_EARLY, EARLY_ZONE, CORE_ZONE, MATURE_ZONE, LATE_ZONE) with specific rules.
+**Defer Queue System**: Handles `TOO_EARLY` and `WAITING_FOR_EXPANSION` tokens, re-evaluating them periodically.
 **Dead Token Filter**: Blocks old tokens that never achieved significant price appreciation.
 **Pump History Killer**: Hard blocks tokens with past extreme pump-and-dump cycles.
-**Lifetime P&D Gate (Gate 0.1)**: Added Jan 20, 2026 - Scans full token lifetime history (via DexPaprika 1h candles) to detect 180%+ pump followed by 60%+ dump patterns. Uses rolling scan algorithm: for each candle as potential peak, checks pump from rolling min to peak, then verifies a 60%+ drawdown occurred AFTER the peak. Blocks repeat P&D tokens that slipped through the 4-hour lookback window. Passes new tokens (<30min). **Updated Jan 21, 2026**: API errors now FAIL-CLOSED for tokens >30min old (with SIZE_DOWN penalty) - prevents FLOW-style bypasses where API failure caused false pass.
+**Lifetime P&D Gate**: Scans full token lifetime history (via DexPaprika 1h candles) for 180%+ pump followed by 60%+ dump patterns. API errors for tokens >30min old result in FAIL-CLOSED with a `SIZE_DOWN` penalty.
 
-**Critical Entry Gate Fixes**: Enhanced gates to block tokens with recent rapid pumps or historical pump-and-dump patterns, and tightened speed thresholds. Gates operate in a "fail-closed" mode for missing data, especially for older tokens.
+**Holder Analysis**: Classifies holder distribution types (Natural, Early Team, Coordinated, Rug) to identify and block suspicious allocations, excluding LP addresses.
 
-**Holder Analysis**: Updated thresholds for classifying holder distribution types (Natural, Early Team, Coordinated, Rug) to identify and block suspicious allocations. LP addresses are excluded, and API failures result in hard blocks.
-
-**Contextual Distribution Detection**: Blocks entries during dump phases, requiring multiple bearish signals to avoid false positives.
+**Contextual Distribution Detection**: Blocks entries during dump phases, requiring multiple bearish signals.
 **Pump Speed and Base Formation**: Blocks tokens with excessively fast pumps or lacking proper base formation.
 
-**AI Learning & Chart Analysis**: Utilizes a ChartAnalyzer for support/resistance and Fibonacci levels, storing structured data for AI learning with 25 sub-factors. Diagonal trendline analysis is used for trend detection.
+**AI Learning & Chart Analysis**: Utilizes a ChartAnalyzer for support/resistance and Fibonacci levels, storing structured data for AI learning with 25 sub-factors. Diagonal trendline analysis is used for trend detection, now incorporating 60+ real 1-minute candles from DexPaprika.
 
-**Security & Risk Management**: A multi-layer security gate provides rug protection, red flag filtering, LP lock verification, and real-time rug pull detection, including Pump.fun origin and DEX-aware checks.
+**Security & Risk Management**: Multi-layer security gate for rug protection, red flag filtering, LP lock verification, and real-time rug pull detection.
 
 **Three-Layer Exit Architecture**:
-- **Layer 0 - ROI Autopilot**: Automated profit-taking at defined ROI thresholds (e.g., +30%, +50%, +75%, +120%, +180%).
-- **Layer 1 - Anticipatory Exit**: Activated at lower ROI thresholds with relaxed signal requirements for early profit-taking.
-- **Layer 2 - Contextual Exit**: Triggers profit-taking based on market conditions, e.g., resistance hit with declining volume.
+- **Layer 0 - ROI Autopilot**: Automated profit-taking at defined ROI thresholds.
+- **Layer 1 - Anticipatory Exit**: Activated at lower ROI thresholds with relaxed signal requirements.
+- **Layer 2 - Contextual Exit**: Triggers profit-taking based on market conditions.
 - **Layer 3 - Defensive Exit**: Employs a Hybrid Stop-Loss System.
 
 **Hybrid Stop-Loss System**: A 3-mode context-aware system:
-- **MODE A (HARD STOP)**: -15% hard stop for objectively weak tokens (e.g., failed continuation, high cluster risk, dying volume).
-- **MODE B (SOFT STOP with COOLDOWN)**: For healthy but volatile tokens, a cooldown period at -15% before an exit at -22%, allowing for recovery. Enhanced with volatility-aware exits including support reclaim detection, single volatility reset, and requiring two consecutive higher-low breaks.
-- **MODE C (STRUCTURAL EXITS)**: For "runner" tokens (high ignition or ROI), exits are based on structural cues rather than arbitrary percentages, including safety skims, higher-low breaks, volume collapse, and drawdown protection from local highs, with specific rules for expansion (C1) and distribution risk (C2) phases. No fixed percentage stops apply here.
+- **MODE A (HARD STOP)**: -15% hard stop for weak tokens.
+- **MODE B (SOFT STOP with COOLDOWN)**: For healthy but volatile tokens, a cooldown period at -15% before an exit at -22%, with volatility-aware enhancements.
+- **MODE C (STRUCTURAL EXITS)**: For "runner" tokens, exits based on structural cues (safety skims, higher-low breaks, volume collapse, drawdown protection from local highs) instead of fixed percentages.
 
-**🔧 FAILSAFE Redesign (Jan 21, 2026)**: Critical fix for premature exit problem causing missed 80-100%+ gains.
-- **Problem**: Old -15% FAILSAFE fired immediately (5-23min hold times) before MODE logic could evaluate, causing 100% of exits via FAILSAFE instead of intelligent MODE_A/B/C decisions.
-- **Solution**: Mode-aware FAILSAFE with 45-min cooldown
-  - **45-min cooldown**: No FAILSAFE can fire before 45 minutes - memecoins need breathing room for volatility
-  - **MODE-before-FAILSAFE guard**: `mode_evaluated_this_tick` flag ensures LayeredExitSystem always gets first right of refusal
-  - **Mode-aware thresholds (post-cooldown)**: MODE_A: -25%, MODE_B: -35%, MODE_C: -45%
-  - **Absolute disaster stop**: -65% always fires regardless of mode (rugs/exploits protection)
-- **Expected results**: Average hold time increases from ~15min to 45-120min, FAILSAFE exits drop from 100% to <10%, MODE logic finally appears in logs
-- **Logging improvements**: FAILSAFE_SKIPPED (in cooldown), FAILSAFE_MONITORING (watching), FAILSAFE_TRIGGERED (disaster), plus max_drawdown_from_entry and max_drawdown_from_peak in all exit logs
+**FAILSAFE Redesign**: Implements a mode-aware FAILSAFE with a 45-minute cooldown. Mode-aware thresholds are -25% for MODE_A, -35% for MODE_B, and -45% for MODE_C post-cooldown. An absolute disaster stop of -65% always fires.
 
-**🔧 Critical Fixes (Jan 22, 2026)**:
-- **KILL-SWITCH SELL Handler**: Added missing `action_type='sell'` handler in monitoring loop. Previously, SUPPORT BREAK KILL-SWITCH decisions were silently ignored because only 'hold', 'partial', 'full', 'trail_adjust' were handled. Now 'sell' triggers `_send_sell_signal()` and stops monitoring.
-- **Defer Queue Bypass Fix**: Tokens already in the WAITING_FOR_EXPANSION queue are now skipped during fresh discovery processing. This prevents tokens from being re-discovered and having their `first_discovered` timestamp reset (which caused "waited 0.0min" loops).
-- **Enhanced Defer Queue Logging**: Added `DEFER_QUEUE_SKIP`, `DEFER_QUEUED`, `DEFER_UPDATED` log patterns for debugging queue behavior.
-- **Early Deduplication (Jan 22, 2026)**: Tokens are now checked for duplicates BEFORE entering the pipeline (volume/security/social gates). Previously, dedup happened AFTER security, causing same token to be counted multiple times in funnel metrics. Now tokens that were already signaled/monitored are blocked immediately with `EARLY_DEDUP` log.
-- **Real Candle Trend Detection (Jan 22, 2026)**: Chart analyzer now fetches 60+ real 1-minute candles from DexPaprika for trend detection (via new `calculate_trend_indicators_from_candles()` method). Previously used only 4-5 synthetic data points from DexScreener percentage changes, causing inaccurate trend detection. Falls back to old method if candles unavailable.
+**Kill-Switch Enhancements**:
+- **KILL-SWITCH SELL Handler**: Added `action_type='sell'` handler to the monitoring loop for `SUPPORT BREAK KILL-SWITCH` decisions.
+- **Support Break Kill-Switch Time Gate (Jan 23, 2026)**: Requires a 10-minute minimum hold time before the kill-switch can fire, allowing for meaningful support level calculation. Solves PENGUJAK mystery exit (-25.4% after 1.5 min due to unreliable initial support). **Severe Break Override**: 30%+ below support bypasses the time gate for catastrophic collapses (likely rug/exploit).
 
-**🔥 Regime Alignment Fixes (Jan 22, 2026)** - Expert-recommended changes to restore signal flow in cold markets:
-- **DEAD_TOKEN Threshold Lowered**: 35% → 20% (and 10% in starvation mode). Early winners often show only 20-25% before real ignition. Tokens with +20% lifetime gain now pass.
-- **RSI_OVERBOUGHT → SOFT PASS**: RSI > 80 no longer hard-blocks. Instead applies SIZE_DOWN 0.5x (RSI 80-90) or 0.25x (RSI > 90). Memecoins naturally spike RSI during ignition.
-- **EXPANSION_TRIGGER → SIZE_DOWN**: Tokens without expansion trigger now proceed to AI with SIZE_DOWN 0.25x instead of waiting forever in defer queue. Expansion is a timing signal, not a truth signal.
-- **AI Starvation Safety Valve**: Auto-detects when social_passed ≥ 50/hour but ai_analyzed < 5/hour. Automatically relaxes DEAD_TOKEN threshold to 10% to prevent AI blindness.
+**Regime Alignment Fixes**:
+- `DEAD_TOKEN` threshold lowered (35% → 20%, 10% in starvation mode).
+- `RSI_OVERBOUGHT` no longer hard-blocks; applies `SIZE_DOWN` penalty instead.
+- Tokens without expansion trigger proceed to AI with `SIZE_DOWN` 0.25x.
+- AI Starvation Safety Valve: Auto-detects low AI analysis rates and relaxes `DEAD_TOKEN` threshold.
 
-**Post-Entry P&D Reclassification**: A kill switch in the initial monitoring phase to identify and exit or downgrade tokens that appear valid but are in a second-cycle pump-and-dump.
+**Post-Entry P&D Reclassification**: Kill switch in initial monitoring to exit or downgrade tokens that appear valid but are in a second-cycle pump-and-dump.
 
-**Conviction-Based Position Sizing**: Position size scales with the conviction level and holder distribution type, with higher conviction and healthier distribution leading to larger allocations. MODE_C tokens receive a minimum allocation floor.
+**Conviction-Based Position Sizing**: Position size scales with conviction level and holder distribution type.
 
-**Unified Decision Logging**: All system decisions (PASS, BLOCK, TP, SL, FORCE) are logged with specific stages (DISCOVERY, SECURITY, CLUSTER, ENTRY_GATE, MONITORING, EXIT) and reasons for debugging.
-
-**Trade Outcome Aggregation (Jan 17, 2026)**: Enhanced exit logging for performance analysis:
-- **stop_mode**: MODE_A_HARD, MODE_B_SOFT, MODE_C_TRAILING
-- **structure_type**: TYPE_A (natural), TYPE_B (early team)
-- **ignition_score/bucket**: Raw score (0-100) and bucket ("55-69 standard", "70+ runner")
-- **exit_reason_detail**: Detailed reason string from LayeredExitSystem
-- Enables grouping trades by mode/bucket/structure for pattern analysis
+**Unified Decision Logging**: All system decisions (PASS, BLOCK, TP, SL, FORCE) are logged with specific stages and reasons.
+**Trade Outcome Aggregation**: Enhanced exit logging for performance analysis, including `stop_mode`, `structure_type`, `ignition_score/bucket`, and `exit_reason_detail`.
 
 ### UI/UX
 A Flask-based web interface manages API endpoints.
