@@ -1,0 +1,92 @@
+2026-01-23 12:13:09.87
+9b6d3499
+User
+2026-01-23 11:13:09,876 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: early in potential move. ROI: +-4.6%
+2026-01-23 15:19:52.50
+f4d99bed
+User
+2026-01-23 14:19:52,508 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: strong momentum continues, early in potential move. ROI: +3.0%
+2026-01-23 15:19:52.50
+f4d99bed
+User
+2026-01-23 14:19:52,508 - token_monitoring_manager - INFO - 🧠 AI Decision for Mountain: Hold position: strong momentum continues, early in potential move. ROI: +3.0%
+2026-01-23 16:38:42.39
+f4d99bed
+User
+2026-01-23 15:38:42,399 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: early in potential move. ROI: +-5.4%
+2026-01-23 16:38:42.40
+f4d99bed
+User
+2026-01-23 15:38:42,399 - token_monitoring_manager - INFO - 🧠 AI Decision for PENGICLE: Hold position: early in potential move. ROI: +-5.4%
+2026-01-23 17:08:38.97
+f4d99bed
+User
+2026-01-23 16:08:38,974 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: early in potential move. ROI: +-2.3%
+2026-01-23 19:03:24.81
+f4d99bed
+User
+2026-01-23 18:03:24,814 - token_monitoring_manager - INFO - 🧠 AI Decision for aibitat: Hold position: strong momentum continues, early in potential move. ROI: +0.8%
+2026-01-23 19:03:24.81
+f4d99bed
+User
+2026-01-23 18:03:24,813 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: strong momentum continues, early in potential move. ROI: +0.8%
+2026-01-24 01:27:23.88
+f4d99bed
+User
+2026-01-24 00:27:23,881 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: strong momentum continues, early in potential move. ROI: +0.8%
+2026-01-24 01:27:23.88
+f4d99bed
+User
+2026-01-24 00:27:23,881 - token_monitoring_manager - INFO - 🧠 AI Decision for DrPepper: Hold position: strong momentum continues, early in potential move. ROI: +0.8%
+2026-01-24 01:56:25.54
+f4d99bed
+User
+2026-01-24 00:56:25,542 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: strong momentum continues, early in potential move. ROI: +2.1%
+2026-01-24 01:56:25.54
+f4d99bed
+User
+2026-01-24 00:56:25,543 - token_monitoring_manager - INFO - 🧠 AI Decision for 21: Hold position: strong momentum continues, early in potential move. ROI: +2.1%
+2026-01-24 02:11:12.56
+f4d99bed
+User
+2026-01-24 01:11:12,568 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: strong momentum continues, early in potential move. ROI: +1.8%
+2026-01-24 02:11:12.56
+f4d99bed
+User
+2026-01-24 01:11:12,569 - token_monitoring_manager - INFO - 🧠 AI Decision for GreatStorm: Hold position: strong momentum continues, early in potential move. ROI: +1.8%
+2026-01-24 06:25:28.63
+f4d99bed
+User
+2026-01-24 05:25:28,637 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: early in potential move. ROI: +-6.4%
+2026-01-24 06:25:28.63
+f4d99bed
+User
+2026-01-24 05:25:28,638 - token_monitoring_manager - INFO - 🧠 AI Decision for Greenland: Hold position: early in potential move. ROI: +-6.4%
+2026-01-24 06:55:34.23
+f4d99bed
+User
+2026-01-24 05:55:34,232 - token_monitoring_manager - INFO - 🧠 AI Decision for FSHB: Hold position: strong momentum continues, early in potential move. ROI: +17.4%
+2026-01-24 06:55:34.23
+f4d99bed
+User
+2026-01-24 05:55:34,232 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: strong momentum continues, early in potential move. ROI: +17.4%
+2026-01-24 07:09:52.94
+f4d99bed
+User
+2026-01-24 06:09:52,945 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: strong momentum continues, early in potential move. ROI: +0.7%
+2026-01-24 07:09:52.94
+f4d99bed
+User
+2026-01-24 06:09:52,946 - token_monitoring_manager - INFO - 🧠 AI Decision for Sisyphus: Hold position: strong momentum continues, early in potential move. ROI: +0.7%
+2026-01-24 09:19:32.37
+f4d99bed
+User
+2026-01-24 08:19:32,373 - ai_exit_decision_engine - INFO - 🧠 AI Decision: hold - Hold position: early in potential move. ROI: +-0.4%
+2026-01-24 09:19:32.37
+f4d99bed
+User
+2026-01-24 08:19:32,373 - token_monitoring_manager - INFO - 🧠 AI Decision for Tracks: Hold position: early in potential move. ROI: +-0.4%
+2026-01-24 09:45:19.77
+f4d99bed
+User
+2026-01-24 08:45:19,779 - token_monitoring_manager - INFO - 🧠 AI Decision for GRIZZLY: Hold position: early in potential move. ROI: +-2.2%

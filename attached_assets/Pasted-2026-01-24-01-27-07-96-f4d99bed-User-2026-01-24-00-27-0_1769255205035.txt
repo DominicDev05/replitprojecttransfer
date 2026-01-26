@@ -1,0 +1,92 @@
+2026-01-24 01:27:07.96
+f4d99bed
+User
+2026-01-24 00:27:07,963 - entry_gates - INFO - ✅ Ignition Engine [Dr Pepper Baby]: Score=60 → MODE_B
+2026-01-24 01:48:42.73
+f4d99bed
+User
+2026-01-24 00:48:42,737 - entry_gates - INFO - ✅ Ignition Engine [The Great Storm]: Score=60 → MODE_B
+2026-01-24 01:56:09.38
+f4d99bed
+User
+2026-01-24 00:56:09,386 - entry_gates - INFO - ✅ Ignition Engine [The Perfect Play]: Score=65 → MODE_B
+2026-01-24 03:12:32.52
+f4d99bed
+User
+2026-01-24 02:12:32,529 - entry_gates - INFO - ✅ Ignition Engine [The White Penguin]: Score=60 → MODE_B
+2026-01-24 03:15:55.28
+f4d99bed
+User
+2026-01-24 02:15:55,284 - entry_gates - INFO - ✅ Ignition Engine [The White Penguin]: Score=60 → MODE_B
+2026-01-24 03:19:19.05
+f4d99bed
+User
+2026-01-24 02:19:19,059 - entry_gates - INFO - ✅ Ignition Engine [The White Penguin]: Score=60 → MODE_B
+2026-01-24 06:40:15.20
+f4d99bed
+User
+2026-01-24 05:40:15,205 - entry_gates - INFO - ✅ Ignition Engine [Honnold Foundation]: Score=65 → MODE_B
+2026-01-24 07:02:28.62
+f4d99bed
+User
+2026-01-24 06:02:28,623 - entry_gates - INFO - ✅ Ignition Engine [Sisyphus]: Score=60 → MODE_B
+2026-01-24 09:48:52.94
+f4d99bed
+User
+2026-01-24 08:48:52,944 - entry_gates - INFO - ✅ Ignition Engine [FUGZ]: Score=65 → MODE_B
+2026-01-24 09:59:22.82
+f4d99bed
+User
+2026-01-24 08:59:22,823 - entry_gates - INFO - ✅ Ignition Engine [ANGLERFISH]: Score=65 → MODE_B
+2026-01-24 10:02:53.06
+f4d99bed
+User
+2026-01-24 09:02:53,066 - entry_gates - INFO - ✅ Ignition Engine [ANGLERFISH]: Score=65 → MODE_B
+2026-01-24 11:09:57.80
+f4d99bed
+User
+2026-01-24 10:09:57,807 - entry_gates - INFO - ✅ Ignition Engine [What if everyone is wrong...]: Score=65 → MODE_B
+2026-01-24 11:11:37.14
+f4d99bed
+User
+2026-01-24 10:11:37,147 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for 2010 Coin at -1.2%, reason: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT, percent_to_exit=100%
+2026-01-24 11:11:37.64
+f4d99bed
+User
+2026-01-24 10:11:37,641 - unified_sender - INFO - ROI: -1.2%, Reason: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT
+2026-01-24 11:11:37.64
+f4d99bed
+User
+🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT
+2026-01-24 11:11:37.98
+f4d99bed
+User
+{"timestamp": "2026-01-24T10:11:37.989626", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "SELL_SIGNAL", "success": false, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **2010 Coin** (2010)\n📊 **Final ROI**: -1.2% (1.0x)\n🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT\n⏱️ **Monitored**: 0.0 hours\n\n🔗 **Contract*", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-24 11:44:27.30
+f4d99bed
+User
+2026-01-24 10:44:27,302 - layered_exit_system - INFO - 🟡 [MODE_B] .png: Soft stop mode - cooldown enabled
+2026-01-24 11:44:27.30
+f4d99bed
+User
+2026-01-24 10:44:27,303 - layered_exit_system - WARNING - 🛑 [MODE_B] .png: STRUCTURE BREAK - 2x closes below HL
+2026-01-24 11:44:27.30
+f4d99bed
+User
+2026-01-24 10:44:27,303 - token_monitoring_manager - ERROR - 🚨 KILL-SWITCH SELL: .png - 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT...
+2026-01-24 11:44:27.30
+f4d99bed
+User
+2026-01-24 10:44:27,303 - ai_exit_decision_engine - INFO - Reason: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT
+2026-01-24 11:44:27.30
+f4d99bed
+User
+2026-01-24 10:44:27,303 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for .png at -3.1%, reason: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT, percent_to_exit=100%
+2026-01-24 11:44:27.78
+f4d99bed
+User
+2026-01-24 10:44:27,782 - unified_sender - INFO - ROI: -3.1%, Reason: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT
+2026-01-24 11:44:27.78
+f4d99bed
+User
+🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT

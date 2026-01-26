@@ -1,0 +1,92 @@
+2026-01-24 12:15:27.60
+f4d99bed
+User
+2026-01-24 11:15:27,601 - pumpfun_security_gate - ERROR - ⚠️ This token was NOT created via Pump.fun bonding curve
+2026-01-24 12:15:27.60
+f4d99bed
+User
+2026-01-24 11:15:27,601 - pumpfun_security_gate - ERROR - 📍 Current DEX: pumpswap, but origin is NOT Pump.fun
+2026-01-24 12:15:42.63
+f4d99bed
+User
+2026-01-24 11:15:42,635 - decision_logger - ERROR - [FUGZ | ENTRY | SUMMARY | ❌ BLOCK] PUMP_SPEED_40MIN: +126.6% in 40min (threshold: +100%) - unsustainable pump; PAST_PUMP_30MIN: +83.6%
+2026-01-24 12:19:02.23
+f4d99bed
+User
+2026-01-24 11:19:02,231 - decision_logger - ERROR - [What if everyone is wrong... | ENTRY | SUMMARY | ❌ BLOCK] NO_STRUCTURE: No support/trendline/pattern detected (pump-and-dump risk); CONTEXTUAL_DISTRIBUTION: +
+2026-01-24 12:19:07.98
+f4d99bed
+User
+2026-01-24 11:19:07,980 - pumpfun_security_gate - ERROR - ⚠️ This token was NOT created via Pump.fun bonding curve
+2026-01-24 12:19:07.98
+f4d99bed
+User
+2026-01-24 11:19:07,980 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: 4rvauYBk - Not a Pump.fun origin token!
+2026-01-24 12:19:07.98
+f4d99bed
+User
+2026-01-24 11:19:07,980 - pumpfun_security_gate - ERROR - 🔒 Only tokens that started on Pump.fun are allowed
+2026-01-24 12:19:07.98
+f4d99bed
+User
+2026-01-24 11:19:07,980 - pumpfun_security_gate - ERROR - 📍 Current DEX: pumpswap, but origin is NOT Pump.fun
+2026-01-24 12:19:07.98
+f4d99bed
+User
+2026-01-24 11:19:07,980 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: 4rvauYBk REJECTED - not_pumpfun_origin (0.00s)
+2026-01-24 12:19:12.73
+f4d99bed
+User
+2026-01-24 11:19:12,734 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: ATCryswP - Not a Pump.fun origin token!
+2026-01-24 12:19:12.73
+f4d99bed
+User
+2026-01-24 11:19:12,734 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: ATCryswP REJECTED - not_pumpfun_origin (0.00s)
+2026-01-24 12:19:12.73
+f4d99bed
+User
+2026-01-24 11:19:12,734 - pumpfun_security_gate - ERROR - 🔒 Only tokens that started on Pump.fun are allowed
+2026-01-24 12:19:18.08
+f4d99bed
+User
+2026-01-24 11:19:18,080 - decision_logger - ERROR - [ANGLERFISH | ENTRY | SUMMARY | ❌ BLOCK] PND_VERTICAL_DUMPS: 4 vertical dumps detected (threshold: 2) - manipulated token; DEAD_TOKEN: Only +
+2026-01-24 12:22:42.40
+f4d99bed
+User
+2026-01-24 11:22:42,402 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: EhWdAZ5K REJECTED - not_pumpfun_origin (0.00s)
+2026-01-24 12:22:42.40
+f4d99bed
+User
+2026-01-24 11:22:42,402 - pumpfun_security_gate - ERROR - ⚠️ This token was NOT created via Pump.fun bonding curve
+2026-01-24 12:22:42.40
+f4d99bed
+User
+2026-01-24 11:22:42,402 - pumpfun_security_gate - ERROR - 🔒 Only tokens that started on Pump.fun are allowed
+2026-01-24 12:22:42.40
+f4d99bed
+User
+2026-01-24 11:22:42,402 - pumpfun_security_gate - ERROR - 🚨 ORIGIN GATE BLOCKED: EhWdAZ5K - Not a Pump.fun origin token!
+2026-01-24 12:22:42.40
+f4d99bed
+User
+2026-01-24 11:22:42,402 - pumpfun_security_gate - ERROR - 📍 Current DEX: pumpswap, but origin is NOT Pump.fun
+2026-01-24 12:26:08.61
+f4d99bed
+User
+2026-01-24 11:26:08,611 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: GDoCxF3B REJECTED - not_pumpfun_origin (0.00s)
+2026-01-24 12:26:08.61
+f4d99bed
+User
+2026-01-24 11:26:08,611 - pumpfun_security_gate - ERROR - 📍 Current DEX: pumpswap, but origin is NOT Pump.fun
+2026-01-24 12:26:18.00
+f4d99bed
+User
+2026-01-24 11:26:18,007 - decision_logger - ERROR - [What if everyone is wrong... | ENTRY | SUMMARY | ❌ BLOCK] CONTEXTUAL_DISTRIBUTION: +107.3% pump detected with 2+ distribution signals (dump phase); PUMP_SPEED
+2026-01-24 12:26:27.27
+f4d99bed
+User
+2026-01-24 11:26:27,272 - pumpfun_security_gate - ERROR - ❌ Helius RPC error 429
+2026-01-24 12:27:03.27
+f4d99bed
+User
+2026-01-24 11:27:03,273 - pumpfun_security_gate - ERROR - ❌ Helius RPC error 429

@@ -1,0 +1,266 @@
+Perfect. Let’s lock this in **clean, concrete, build-ready**.
+No theory, no vibes — **exact logic, states, thresholds, flow**.
+
+I’ll give you:
+
+1. **System architecture change (what we add)**
+2. **Exact DEFER → BUY decision logic (rules + thresholds)**
+3. **State machine (how tokens move)**
+4. **Position sizing logic**
+5. **Logging & validation (so we can debug fast)**
+
+---
+
+## 1️⃣ What we are building (high level)
+
+We are **NOT changing discovery**
+We are **NOT tightening early filters**
+We are adding **ONE new decision layer**
+
+### New Component
+
+👉 **Deferred Entry Decision Engine (DEDE)**
+
+This engine decides:
+
+* ❌ Stay deferred
+* ❌ Expire (dead)
+* ✅ Upgrade to BUY (with size)
+
+---
+
+## 2️⃣ Token State Machine (VERY IMPORTANT)
+
+Every token must always be in **one and only one state**
+
+```text
+DISCOVERED
+   ↓
+PASSED_SOCIAL
+   ↓
+ENTRY_GATE
+   ↓
+┌───────────────┬───────────────┐
+│ IMMEDIATE_BUY │ DEFERRED       │
+└───────────────┴───────────────┘
+                    ↓
+        ┌───────────┼───────────┐
+        │            │           │
+   DEFER_BUY     KEEP_WAITING   DEFER_EXPIRE
+```
+
+### Key rule
+
+❗ **Deferred tokens NEVER auto-buy**
+They must **earn** the upgrade.
+
+---
+
+## 3️⃣ Deferred Token Lifecycle
+
+### When a token becomes DEFERRED
+
+Store a snapshot:
+
+```json
+{
+  "token_id": "...",
+  "defer_started_at": timestamp,
+  "defer_price": price,
+  "post_dump_low": price,
+  "mc_at_defer": mc,
+  "defer_reason": "NO_EXPANSION | RSI | TOO_EARLY | ..."
+}
+```
+
+Update every 60s.
+
+---
+
+## 4️⃣ DEFER → BUY DECISION LOGIC (CORE)
+
+A deferred token must score **≥ 3 out of 5 signals**
+
+### 🟢 Signal 1 — Structure Reclaim (**MANDATORY**)
+
+If this fails → **NO BUY EVER**
+
+```python
+structure_reclaim = (
+    price > last_local_resistance
+    OR higher_low_confirmed
+    OR reclaim_vwap == True
+)
+```
+
+If ❌ → stay deferred or expire
+
+---
+
+### 🟢 Signal 2 — Volume Expansion AFTER Base
+
+Reject fake pumps.
+
+```python
+volume_expansion = (
+    avg_volume_last_3_bars >
+    1.5 * avg_volume_last_20_bars
+    AND base_duration_minutes >= 20
+)
+```
+
+---
+
+### 🟢 Signal 3 — Compression → Expansion
+
+We want **coil then break**, not chaos.
+
+```python
+compression = (
+    range_last_20min < 0.35 * range_last_60min
+)
+```
+
+---
+
+### 🟢 Signal 4 — Strength vs Post-Dump Low
+
+Kills dead tokens early.
+
+```python
+strength = (
+    price >= post_dump_low * 1.30
+)
+```
+
+---
+
+### 🟢 Signal 5 — Market Cap Context Filter
+
+Adaptive strictness.
+
+```python
+if mc < 120_000:
+    required_signals = 4
+elif mc < 180_000:
+    required_signals = 3
+else:
+    required_signals = 2
+```
+
+---
+
+## 5️⃣ Final DEFER BUY DECISION
+
+```python
+signals = [
+    structure_reclaim,
+    volume_expansion,
+    compression,
+    strength,
+]
+
+if structure_reclaim == False:
+    decision = "KEEP_DEFERRED"
+
+elif sum(signals) >= required_signals:
+    decision = "DEFER_BUY"
+
+elif time_deferred > 90 minutes:
+    decision = "DEFER_EXPIRE"
+
+else:
+    decision = "KEEP_DEFERRED"
+```
+
+---
+
+## 6️⃣ Position Sizing (VERY IMPORTANT)
+
+Deferred buys are **lower confidence**
+
+```python
+if decision == DEFER_BUY:
+    position_size = BASE_SIZE * 0.6
+else:
+    position_size = BASE_SIZE
+```
+
+Optional later:
+
+* Ladder in 60% + 40% on reclaim confirmation
+
+---
+
+## 7️⃣ Logging (NON-NEGOTIABLE)
+
+Every deferred decision must log **exact signals**
+
+```text
+DEFER_EVAL: TWIN
+Signals:
+✔ StructureReclaim
+✔ VolumeExpansion
+✖ Compression
+✔ Strength
+MC=210k → Required=2
+Decision: DEFER_BUY (3/4)
+```
+
+If expired:
+
+```text
+DEFER_EXPIRE: FRANK
+Reason: No structure reclaim after 92min
+```
+
+---
+
+## 8️⃣ Why this will fix your exact problems
+
+### ✅ Stops -85% disasters
+
+* Dead tokens never reclaim structure → expire
+
+### ✅ Keeps 10x–30x winners
+
+* Winners **always reclaim structure**
+
+### ✅ Improves win rate
+
+* Bad tokens die before entry
+* Good ones enter later but cleaner
+
+### ✅ Keeps volatility tolerance
+
+* You still allow -40% / -60% *before* entry
+* But NOT after buying junk
+
+---
+
+## 9️⃣ What NOT to touch (for now)
+
+❌ Stop losses
+❌ Discovery filters
+❌ Fail-safe logic
+❌ TP logic (already fixed)
+
+---
+
+## 🔥 Final truth (important)
+
+This is the **missing layer** between:
+
+> “I can find alpha”
+> and
+> “I can extract money consistently”
+
+You’re building a **power-law funnel**, not a retail bot.
+
+If you want next:
+
+* I can write **exact pseudo-code per file**
+* Or help tune thresholds using your last 50 tokens
+* Or design **laddered deferred entries**
+
+Just say the word.
