@@ -34,6 +34,24 @@ The system utilizes a multi-stage pipeline for token discovery, filtering, liqui
 
 **Age Zone System**: Tokens are categorized into age zones (TOO_EARLY, EARLY_ZONE, CORE_ZONE, MATURE_ZONE, LATE_ZONE) with specific rules.
 **Defer Queue System**: Handles `TOO_EARLY` and `WAITING_FOR_EXPANSION` tokens, re-evaluating them periodically.
+
+**DEDE (Deferred Entry Decision Engine)**: Jan 26, 2026 - Ensures deferred tokens EARN their entry through structure reclaim and quality signals. Key components:
+- **5-Signal Scoring System** (Fixed 3/5 required, structure reclaim mandatory):
+  - Signal 1 (MANDATORY): Structure Reclaim - requires 2 candle closes above resistance, not just wick touch
+  - Signal 2: Volume Expansion - 50%+ volume increase from snapshot baseline
+  - Signal 3: Compression→Expansion - price range expansion after compression period
+  - Signal 4: Strength vs Low - current price 15%+ above post-dump low
+  - Signal 5: Time Patience - minimum 3 minutes wait before re-evaluation
+- **Hard Invalidators** (checked BEFORE scoring - any one kills the entry):
+  - Liquidity dropped >40% from snapshot
+  - Holder count dropped >15% from snapshot
+  - Market cap crashed >50% from snapshot
+  - Max 10 defer attempts exceeded
+- **Position Sizing**: DEFER_BUY signals use 60% position size (conservative)
+- **Stop Mode**: MODE_B_SOFT for deferred entries (not MODE_C - recovery plays need softer stops)
+- **Telegram GREEN LIGHTS**: BUY signals display which quality signals passed/failed for transparency
+- **Fail-Closed Design**: Missing snapshots or DEDE evaluation errors re-queue for retry (tokens must earn entry)
+
 **Dead Token Filter**: Blocks old tokens that never achieved significant price appreciation.
 **Pump History Killer**: Hard blocks tokens with past extreme pump-and-dump cycles.
 **Lifetime P&D Gate**: Scans full token lifetime history (via DexPaprika 1h candles) for 180%+ pump followed by 60%+ dump patterns. API errors for tokens >30min old result in FAIL-CLOSED with a `SIZE_DOWN` penalty.

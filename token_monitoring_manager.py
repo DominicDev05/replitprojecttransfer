@@ -1985,7 +1985,8 @@ class TokenMonitoringManager:
         conviction_score: int = 8,
         signal_type: str = "UNKNOWN",
         signal_category: str = "UNKNOWN",  # 🔥 Dec 2, 2025: Add signal_category for AI learning
-        ai_confidence: float = 0
+        ai_confidence: float = 0,
+        initial_stop_mode: str = None  # 🔥 Jan 26, 2026: Allow forcing stop mode (e.g., MODE_B for DEDE buys)
     ) -> bool:
         """Start monitoring a new token after buy signal"""
         try:
@@ -2026,6 +2027,11 @@ class TokenMonitoringManager:
             )
             
             logger.info(f"🆔 Started monitoring session {session_id[:8]}... for {symbol}")
+            
+            # 🔥 Jan 26, 2026: Set initial stop mode if provided (e.g., MODE_B for DEDE deferred buys)
+            if initial_stop_mode:
+                state.current_stop_mode = initial_stop_mode
+                logger.info(f"🛑 [STOP MODE] {symbol}: Initial stop mode forced to {initial_stop_mode}")
             
             # 🔥 Jan 7, 2026 FIX: Initialize support telemetry for Layer 3 defensive exits
             # Architect diagnosis: last_known_support_level and support_was_above were

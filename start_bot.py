@@ -149,6 +149,7 @@ from berlin_hourly_scheduler import berlin_scheduler
 
 # 🔥 Import production logger for deployment visibility
 from production_logger import prod_log
+from deferred_entry_decision_engine import evaluate_deferred_token, DEDEDecision
 
 # 🔥 CRITICAL FIX (Jan 12, 2026): Robust token age calculation
 # Handles milliseconds vs seconds timestamps, timezone-aware strings, and clamps to >=0
@@ -477,8 +478,10 @@ async def main():
                     # Store the discovered_at time in the token data for age calculation
                     token_copy = defer_info['token_data'].copy()
                     token_copy['_defer_discovered_at'] = defer_info['discovered_at']
+                    # 🔥 Jan 26, 2026: Pass DEDE snapshot for quality evaluation
+                    token_copy['_dede_snapshot'] = defer_info.get('dede_snapshot', {})
                     ready_deferred.append(token_copy)
-                    logger.info(f"⏰ DEFER READY: {defer_info['token_data'].get('name', 'Unknown')} - now ready for re-evaluation")
+                    logger.info(f"⏰ DEFER READY: {defer_info['token_data'].get('name', 'Unknown')} - now ready for DEDE evaluation")
                 elif current_time - defer_info['discovered_at'] > 600:  # 10 min max defer
                     # Token too old - remove from defer queue
                     expired_deferred.append(addr)
@@ -603,6 +606,97 @@ async def main():
                         # 🔥 Deferred tokens get a recheck after aging past 3 minutes
                         if is_deferred_recheck:
                             logger.info(f"⏰ DEFER RECHECK: Re-evaluating {token_name} - token has aged past 3 minutes")
+                            
+                            # 🔥 Jan 26, 2026: DEDE (Deferred Entry Decision Engine) evaluation
+                            # Deferred tokens must EARN their entry through structure reclaim & signal scoring
+                            try:
+                                dede_snapshot = token_data.get('_dede_snapshot', {})
+                                if dede_snapshot:
+                                    logger.info(f"🔍 DEDE EVAL: {token_name} - running quality gate evaluation")
+                                    
+                                    # Run DEDE evaluation (async)
+                                    dede_result = await evaluate_deferred_token(
+                                        token_address=token_address,
+                                        token_name=token_name,
+                                        defer_snapshot=dede_snapshot,
+                                        current_data=token_data
+                                    )
+                                    
+                                    # Handle DEDE decision
+                                    if dede_result.decision == DEDEDecision.DEFER_EXPIRE:
+                                        logger.warning(f"❌ DEDE EXPIRE: {token_name} - {dede_result.reason}")
+                                        rejection_tracker.log_rejection(token_data, "DEDE_EXPIRE", dede_result.reason)
+                                        processed_tokens.add(token_address)
+                                        continue  # Skip this token - dead
+                                    
+                                    elif dede_result.decision == DEDEDecision.KEEP_WAITING:
+                                        logger.info(f"⏳ DEDE WAIT: {token_name} - {dede_result.reason}")
+                                        # Re-add to defer queue for another check
+                                        deferred_tokens[token_address] = {
+                                            'token_data': token_data.copy(),
+                                            'defer_until': current_time + 60,  # Re-check in 1 minute
+                                            'discovered_at': token_data.get('_defer_discovered_at', current_time),
+                                            'defer_type': 'DEDE_WAITING',
+                                            'dede_snapshot': {
+                                                **dede_snapshot,
+                                                'defer_attempts': dede_result.defer_attempts
+                                            }
+                                        }
+                                        continue  # Skip this token for now
+                                    
+                                    elif dede_result.decision == DEDEDecision.DEFER_BUY:
+                                        logger.info(f"✅ DEDE UPGRADE: {token_name} - {dede_result.reason}")
+                                        logger.info(f"   🟢 Signals: {dede_result.signals.to_telegram_string()}")
+                                        
+                                        # Store DEDE result for Telegram GREEN LIGHTS display
+                                        token_data['dede_result'] = {
+                                            'decision': 'DEFER_BUY',
+                                            'signals': {
+                                                'structure_reclaim': dede_result.signals.structure_reclaim,
+                                                'volume_expansion': dede_result.signals.volume_expansion,
+                                                'compression_expansion': dede_result.signals.compression_expansion,
+                                                'strength_vs_low': dede_result.signals.strength_vs_low
+                                            },
+                                            'passed_signals': dede_result.passed_signals,
+                                            'required_signals': dede_result.required_signals,
+                                            'telegram_display': dede_result.signals.to_telegram_string()
+                                        }
+                                        
+                                        # Apply position sizing (60% for deferred buys)
+                                        token_data['dede_position_multiplier'] = dede_result.position_size_multiplier
+                                        token_data['dede_stop_mode'] = dede_result.stop_mode
+                                        token_data['is_dede_buy'] = True
+                                        
+                                        logger.info(f"   📊 Position: {dede_result.position_size_multiplier*100:.0f}% size, {dede_result.stop_mode} stop mode")
+                                        # Continue to entry gates with DEDE-approved status
+                                else:
+                                    # 🔥 FAIL-CLOSED: No snapshot = re-queue for proper evaluation
+                                    logger.warning(f"⚠️ DEDE: {token_name} - no snapshot data, re-queueing for proper evaluation")
+                                    deferred_tokens[token_address] = {
+                                        'token_data': token_data.copy(),
+                                        'defer_until': current_time + 60,
+                                        'discovered_at': token_data.get('_defer_discovered_at', current_time),
+                                        'defer_type': 'DEDE_NO_SNAPSHOT',
+                                        'dede_snapshot': {
+                                            'initial_mc': token_data.get('market_cap', 0),
+                                            'initial_liquidity': token_data.get('liquidity', 0),
+                                            'initial_holders': token_data.get('holder_count', 0),
+                                            'defer_started_at': current_time,
+                                            'defer_attempts': 1
+                                        }
+                                    }
+                                    continue  # 🔥 FAIL-CLOSED: Don't proceed to entry gates
+                            except Exception as dede_error:
+                                logger.error(f"❌ DEDE ERROR: {token_name} - {dede_error}")
+                                # 🔥 FAIL-CLOSED: On error, keep waiting (don't let bad tokens through)
+                                deferred_tokens[token_address] = {
+                                    'token_data': token_data.copy(),
+                                    'defer_until': current_time + 60,
+                                    'discovered_at': token_data.get('_defer_discovered_at', current_time),
+                                    'defer_type': 'DEDE_ERROR_RETRY',
+                                    'dede_snapshot': token_data.get('_dede_snapshot', {})
+                                }
+                                continue  # 🔥 FAIL-CLOSED: Don't proceed to entry gates
 
                         # PERSISTENT DUPLICATE CHECK: Skip if in 24h memory (by contract address ONLY)
                         # BUT: Allow re-evaluation candidates AND deferred rechecks to bypass 24h memory
@@ -1055,11 +1149,23 @@ async def main():
                                 time_until_ready = max(0, (3 - token_age_minutes) * 60)
                                 defer_until = current_time + time_until_ready + 15  # Add 15s buffer
                                 
+                                # 🔥 Jan 26, 2026: DEDE snapshot data for quality-gating deferred entries
+                                defer_snapshot = {
+                                    'defer_started_at': current_time,
+                                    'defer_price': token_data.get('price', 0) or token_data.get('priceUsd', 0),
+                                    'post_dump_low': token_data.get('price', 0) or token_data.get('priceUsd', 0),
+                                    'mc_at_defer': token_data.get('market_cap', 0) or token_data.get('fdv', 0),
+                                    'liquidity_at_defer': token_data.get('liquidity_usd', 0) or token_data.get('liquidity', {}).get('usd', 0) if isinstance(token_data.get('liquidity'), dict) else token_data.get('liquidity_usd', 0),
+                                    'holders_at_defer': token_data.get('holders', 0),
+                                    'defer_reason': 'AGE_ZONE',
+                                    'defer_attempts': 0
+                                }
                                 deferred_tokens[token_address] = {
                                     'token_data': token_data.copy(),
                                     'defer_until': defer_until,
                                     'discovered_at': current_time,
-                                    'defer_type': 'AGE_ZONE'
+                                    'defer_type': 'AGE_ZONE',
+                                    'dede_snapshot': defer_snapshot  # DEDE evaluation data
                                 }
                                 logger.info(f"   ⏳ DEFERRED: {token_name} - will recheck in {time_until_ready + 15:.0f}s (when token is >3min old)")
                                 logger.info(f"   📋 Defer queue size: {len(deferred_tokens)}")
@@ -1091,15 +1197,39 @@ async def main():
                                 else:
                                     # 🔥 Jan 22, 2026: Enhanced defer queue logging
                                     is_new_to_queue = token_address not in deferred_tokens
+                                    
+                                    # 🔥 Jan 26, 2026: DEDE snapshot data - preserve existing or create new
+                                    existing_snapshot = deferred_tokens.get(token_address, {}).get('dede_snapshot', {})
+                                    if is_new_to_queue:
+                                        defer_snapshot = {
+                                            'defer_started_at': first_discovered,
+                                            'defer_price': token_data.get('price', 0) or token_data.get('priceUsd', 0),
+                                            'post_dump_low': token_data.get('price', 0) or token_data.get('priceUsd', 0),
+                                            'mc_at_defer': token_data.get('market_cap', 0) or token_data.get('fdv', 0),
+                                            'liquidity_at_defer': token_data.get('liquidity_usd', 0) or token_data.get('liquidity', {}).get('usd', 0) if isinstance(token_data.get('liquidity'), dict) else token_data.get('liquidity_usd', 0),
+                                            'holders_at_defer': token_data.get('holders', 0),
+                                            'defer_reason': 'WAITING_FOR_EXPANSION',
+                                            'defer_attempts': 0
+                                        }
+                                    else:
+                                        # Update attempt count, keep original snapshot data
+                                        defer_snapshot = existing_snapshot.copy()
+                                        defer_snapshot['defer_attempts'] = defer_snapshot.get('defer_attempts', 0) + 1
+                                        # Update post_dump_low if current price is lower
+                                        current_price = token_data.get('price', 0) or token_data.get('priceUsd', 0)
+                                        if current_price > 0 and current_price < defer_snapshot.get('post_dump_low', float('inf')):
+                                            defer_snapshot['post_dump_low'] = current_price
+                                    
                                     deferred_tokens[token_address] = {
                                         'token_data': token_data.copy(),
                                         'defer_until': defer_until,
                                         'discovered_at': first_discovered,
                                         'defer_type': 'WAITING_FOR_EXPANSION',
-                                        'waiting_reason': token_data.get('waiting_reason', 'No expansion trigger yet')
+                                        'waiting_reason': token_data.get('waiting_reason', 'No expansion trigger yet'),
+                                        'dede_snapshot': defer_snapshot  # DEDE evaluation data
                                     }
                                     queue_action = "QUEUED" if is_new_to_queue else "UPDATED"
-                                    logger.info(f"   ⏳ DEFER_{queue_action}: {token_name} | type=EXPANSION | waited={wait_time/60:.1f}min | reason={token_data.get('waiting_reason', 'No expansion trigger')[:50]}")
+                                    logger.info(f"   ⏳ DEFER_{queue_action}: {token_name} | type=EXPANSION | waited={wait_time/60:.1f}min | attempts={defer_snapshot.get('defer_attempts', 0)} | reason={token_data.get('waiting_reason', 'No expansion trigger')[:50]}")
                                     logger.info(f"   📋 Defer queue size: {len(deferred_tokens)} (EXPANSION: {len([d for d in deferred_tokens.values() if d.get('defer_type') == 'WAITING_FOR_EXPANSION'])})")
                                     continue  # Skip to next token for now
                             
@@ -1706,6 +1836,9 @@ async def main():
 
                                             logger.info(f"⚡ [MONITORING STARTUP] Calling token_monitor_manager.start_monitoring_token() for {token_name}...")
                                             
+                                            # 🔥 Jan 26, 2026: Get DEDE stop mode if this is a deferred entry
+                                            dede_stop_mode = token_data.get('dede_stop_mode', None)
+                                            
                                             # Start monitoring with AI-driven exit decisions
                                             monitoring_started = await token_monitor_manager.start_monitoring_token(
                                             address=token_address,
@@ -1720,7 +1853,8 @@ async def main():
                                             conviction_score=conviction_score,
                                             signal_type=signal_type,
                                             signal_category=signal_category,  # 🔥 Dec 2, 2025: Pass signal_category for AI learning
-                                            ai_confidence=final_confidence
+                                            ai_confidence=final_confidence,
+                                            initial_stop_mode=dede_stop_mode  # 🔥 Jan 26, 2026: Force MODE_B for DEDE buys
                                         )
 
                                             if monitoring_started:

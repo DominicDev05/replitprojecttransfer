@@ -1636,6 +1636,38 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
         if not ai_reasoning or "approved for data collection" in ai_reasoning.lower():
             ai_reasoning = f"Strong bullish indicators detected: {age_hours:.0f}h mature token showing sustained volume momentum ({volume_5min/market_cap*100:.0f}% MC traded), solid community engagement, and optimal market cap positioning for growth."
         
+        # 🔥 Jan 26, 2026: DEDE GREEN LIGHTS for deferred token entries
+        # Shows which quality signals passed for transparency
+        dede_result = token_data.get('dede_result', {})
+        green_lights_section = ""
+        if dede_result and dede_result.get('decision') == 'DEFER_BUY':
+            signals = dede_result.get('signals', {})
+            passed = dede_result.get('passed_signals', 0)
+            required = dede_result.get('required_signals', 3)
+            
+            green_lights = []
+            green_lights.append(f"{'✅' if signals.get('structure_reclaim') else '❌'} Structure Reclaim")
+            green_lights.append(f"{'✅' if signals.get('volume_expansion') else '❌'} Volume Expansion")
+            green_lights.append(f"{'✅' if signals.get('compression_expansion') else '❌'} Compression→Breakout")
+            green_lights.append(f"{'✅' if signals.get('strength_vs_low') else '❌'} Strength vs Low")
+            
+            green_lights_section = f"""
+🟢 QUALITY SIGNALS ({passed}/{required} passed):
+{chr(10).join(green_lights)}
+"""
+            # Add entry type indicator
+            entry_type = "🔄 DEFERRED ENTRY"
+            position_multiplier = token_data.get('dede_position_multiplier', 0.6)
+            stop_mode = token_data.get('dede_stop_mode', 'MODE_B')
+        else:
+            entry_type = "🚀 IMMEDIATE ENTRY"
+            position_multiplier = 1.0
+            stop_mode = token_data.get('entry_mode', 'MODE_B')
+        
+        # Apply DEDE position sizing if present
+        if token_data.get('is_dede_buy'):
+            position_size_display = f"1-3% portfolio (60% size - deferred)"
+        
         message = f"""🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨
 [✅ CODE v2.0 ACTIVE]
 
@@ -1650,7 +1682,7 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
 Entry —> ${market_cap_display}
 Min Target —> ${min_target_display} (5.5x)
 Max Target —> ${max_target_display} (11.5x)
-
+{green_lights_section}
 🤖 Signal Analysis:
 • TREND FORMATION: {age_hours:.0f}h maturity showing sustained interest
 • QUALITY ENGAGEMENT: High social score ({token_data.get('social_score', 85):.0f}/100) with organic community
@@ -1662,7 +1694,7 @@ Max Target —> ${max_target_display} (11.5x)
 🎲 Strategy: High Growth
 📊 Position Size: {position_size_display}
 ⏰ Time Horizon: 2-7 days
-📈 Entry: IMMEDIATE - High volume confirms strong interest
+📈 Entry: {entry_type} - High volume confirms strong interest
 
 ⚠️ Risk Level: {risk_display}
 🎯 AI Confidence: {ai_confidence_percentage:.0f}%
