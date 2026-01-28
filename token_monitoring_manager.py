@@ -726,6 +726,31 @@ class TokenMonitor:
             if "SELL" in self.state.signals_sent or self.state.status == MonitoringStatus.STOPPED:
                 return
             
+            # 🔥 5-MINUTE ENTRY ACCEPTANCE (Jan 28, 2026) - Expert recommendation
+            # If no higher-low OR acceptance above entry within 5 minutes → quick exit (small loss)
+            # Good entries get accepted fast, bad entries stall or fade
+            await self._check_entry_acceptance()
+            
+            # If entry was rejected, stop monitoring
+            if "SELL" in self.state.signals_sent or self.state.status == MonitoringStatus.STOPPED:
+                return
+            
+            # 🔥 FAST SUPPORT INVALIDATION (Jan 28, 2026)
+            # If support breaks and no reclaim in 3-5 min → SELL immediately
+            await self._check_fast_support_invalidation()
+            
+            # If support was invalidated, stop monitoring
+            if "SELL" in self.state.signals_sent or self.state.status == MonitoringStatus.STOPPED:
+                return
+            
+            # 🔥 HARD PAIN CAP (Jan 28, 2026)
+            # -35% max loss WITHOUT higher-low formation - absolute limit
+            await self._check_hard_pain_cap()
+            
+            # If pain cap was hit, stop monitoring
+            if "SELL" in self.state.signals_sent or self.state.status == MonitoringStatus.STOPPED:
+                return
+            
             # 🔥 EXTENDED PASSIVE RUG MONITORING: After 3 TPs, ONLY rug detection (no other signals)
             # This prevents the QCAT scenario where rug happened after 3 TPs were sent
             if self.state.tp_signals_count >= 3:
@@ -844,6 +869,262 @@ class TokenMonitor:
                     
         except Exception as e:
             logger.error(f"❌ Rug detection error for {self.state.symbol}: {e}")
+    
+    async def _check_entry_acceptance(self):
+        """
+        🔥 5-MINUTE ENTRY ACCEPTANCE (Jan 28, 2026) - Expert recommendation
+        
+        Good entries get accepted fast, bad entries stall or fade.
+        If no higher-low OR acceptance above entry within 5 minutes → quick exit.
+        
+        This rule prevents slow bleedouts and chop losses by requiring
+        the market to "accept" our entry within a short timeframe.
+        
+        Conditions for ACCEPTANCE:
+        - Higher-low formed within 5 minutes, OR
+        - Price is above entry price (acceptance), OR
+        - Clear support level established above entry
+        
+        If not accepted → quick exit with small loss (~5-15%)
+        """
+        try:
+            # Calculate time since entry
+            time_since_entry = time.time() - self.state.entry_time
+            minutes_held = time_since_entry / 60
+            
+            # Only check during the 5-minute window (not before, not after 10 min)
+            ACCEPTANCE_WINDOW_MIN = 5.0
+            ACCEPTANCE_WINDOW_MAX = 10.0
+            
+            if minutes_held < ACCEPTANCE_WINDOW_MIN:
+                # Too early - give entry time to develop
+                return
+            
+            if minutes_held > ACCEPTANCE_WINDOW_MAX:
+                # Past the acceptance window - let normal stops handle it
+                return
+            
+            # Check if already accepted (tracked via state)
+            if getattr(self.state, 'entry_accepted', False):
+                return
+            
+            # Get current price and ROI
+            current_price = self.state.current_price
+            entry_price = self.state.entry_price
+            current_roi = self.state.current_roi_pct
+            
+            # ACCEPTANCE CRITERIA 1: Price is above entry (easiest acceptance)
+            if current_price > entry_price:
+                logger.info(f"✅ [ENTRY ACCEPTANCE] {self.state.symbol}: Accepted - price above entry ({current_roi:+.1f}%)")
+                self.state.entry_accepted = True
+                return
+            
+            # ACCEPTANCE CRITERIA 2: Very small loss (within 5%) - normal volatility
+            if current_roi > -5.0:
+                logger.info(f"✅ [ENTRY ACCEPTANCE] {self.state.symbol}: Accepted - small loss within tolerance ({current_roi:+.1f}%)")
+                self.state.entry_accepted = True
+                return
+            
+            # ACCEPTANCE CRITERIA 3: Higher-low formed since entry
+            # Check if support_was_above indicates a higher-low pattern
+            has_higher_low = getattr(self.state, 'support_was_above', False)
+            
+            # Also check if there's been any recovery (bounce from low)
+            if hasattr(self.state, 'low_since_entry') and self.state.low_since_entry > 0:
+                recovery_from_low = ((current_price - self.state.low_since_entry) / self.state.low_since_entry) * 100
+                if recovery_from_low > 10:  # 10%+ bounce from low = higher-low forming
+                    has_higher_low = True
+                    logger.info(f"📈 [ENTRY ACCEPTANCE] {self.state.symbol}: Bounce detected (+{recovery_from_low:.1f}% from low)")
+            
+            if has_higher_low:
+                logger.info(f"✅ [ENTRY ACCEPTANCE] {self.state.symbol}: Accepted - higher-low formed ({current_roi:+.1f}%)")
+                self.state.entry_accepted = True
+                return
+            
+            # NOT ACCEPTED - should we exit?
+            # Only trigger exit if:
+            # 1. In the 5-10 min window
+            # 2. Price is falling (no recovery signs)
+            # 3. Loss is already significant (-8% to -20%)
+            
+            QUICK_EXIT_THRESHOLD = -8.0  # Exit if down >8% with no acceptance
+            MAX_ACCEPTANCE_LOSS = -20.0  # Don't wait past -20%
+            
+            if current_roi <= MAX_ACCEPTANCE_LOSS:
+                # Too far gone - let normal stops handle it
+                logger.warning(f"⚠️ [ENTRY ACCEPTANCE] {self.state.symbol}: Deep loss ({current_roi:+.1f}%) - deferring to MODE stops")
+                return
+            
+            if current_roi <= QUICK_EXIT_THRESHOLD:
+                # Check if price is still falling (no recovery)
+                # Track if we've already warned about this
+                if not hasattr(self.state, 'acceptance_warning_given'):
+                    self.state.acceptance_warning_given = True
+                    logger.warning(f"⏳ [ENTRY ACCEPTANCE] {self.state.symbol}: No acceptance at {minutes_held:.1f}min, ROI={current_roi:+.1f}% - watching for recovery")
+                    return  # Give one more cycle to recover
+                
+                # No acceptance after warning - trigger quick exit
+                logger.error(f"🚨 [ENTRY ACCEPTANCE FAILED] {self.state.symbol}: No acceptance after {minutes_held:.1f}min at {current_roi:+.1f}% - triggering quick exit")
+                
+                # Send SELL signal for entry rejection
+                await self.manager._send_sell_signal(
+                    self.state,
+                    f"⏱️ ENTRY NOT ACCEPTED: No higher-low or price acceptance after {minutes_held:.0f}min. Exiting early to minimize loss.",
+                    monitoring_hours=minutes_held / 60,
+                    pattern_analysis={'reason': 'entry_not_accepted', 'roi_at_exit': current_roi}
+                )
+                
+                # Stop monitoring
+                await self.stop_monitoring(StopReason.SELL_SIGNAL)
+            
+        except Exception as e:
+            logger.error(f"❌ Entry acceptance check error for {self.state.symbol}: {e}")
+    
+    async def _check_fast_support_invalidation(self):
+        """
+        🔥 FAST SUPPORT INVALIDATION (Jan 28, 2026)
+        
+        If support breaks and no reclaim within 3-5 minutes → SELL immediately.
+        This prevents slow bleedouts where price lingers below support.
+        
+        The rule:
+        1. Detect when price first breaks below support
+        2. Start a 3-5 minute timer
+        3. If no reclaim (price > support * 0.98) within the window → exit
+        4. If price reclaims support → cancel the timer
+        
+        This is faster than the normal Layer 3 support break (which waits for 5% below).
+        """
+        try:
+            # Get current support level and price
+            support_level = getattr(self.state, 'last_known_support_level', 0)
+            current_price = self.state.current_price
+            current_roi = self.state.current_roi_pct
+            
+            if support_level <= 0:
+                # No support level identified - skip
+                return
+            
+            # Define thresholds
+            SUPPORT_BREAK_THRESHOLD = 0.98  # Price below 98% of support = break
+            SUPPORT_RECLAIM_THRESHOLD = 0.99  # Price above 99% of support = reclaim
+            INVALIDATION_WINDOW_MINUTES = 3.0  # Time allowed for reclaim
+            
+            price_vs_support = current_price / support_level
+            
+            # Check if currently below support
+            if price_vs_support < SUPPORT_BREAK_THRESHOLD:
+                # Support is broken
+                
+                if not hasattr(self.state, 'support_break_timestamp'):
+                    # First time breaking support - start timer
+                    self.state.support_break_timestamp = time.time()
+                    percent_below = (1 - price_vs_support) * 100
+                    logger.warning(f"⚠️ [SUPPORT BREAK TIMER] {self.state.symbol}: Started - {percent_below:.1f}% below support ${support_level:.8f}")
+                    return  # Give time for reclaim
+                
+                # Already in support break - check if timer expired
+                time_below_support = time.time() - self.state.support_break_timestamp
+                minutes_below = time_below_support / 60
+                
+                if minutes_below >= INVALIDATION_WINDOW_MINUTES:
+                    # Timer expired - support invalidated
+                    percent_below = (1 - price_vs_support) * 100
+                    logger.error(f"🚨 [FAST SUPPORT INVALIDATION] {self.state.symbol}: No reclaim after {minutes_below:.1f}min - support ${support_level:.8f} is invalid")
+                    
+                    # Send SELL signal
+                    await self.manager._send_sell_signal(
+                        self.state,
+                        f"⚠️ SUPPORT INVALIDATED: Price {percent_below:.1f}% below support for {minutes_below:.1f}min with no reclaim. Structure broken.",
+                        monitoring_hours=(time.time() - self.state.entry_time) / 3600,
+                        pattern_analysis={'reason': 'support_invalidated', 'support_level': support_level, 'minutes_below': minutes_below}
+                    )
+                    
+                    # Stop monitoring
+                    await self.stop_monitoring(StopReason.SELL_SIGNAL)
+                else:
+                    # Still waiting
+                    remaining = INVALIDATION_WINDOW_MINUTES - minutes_below
+                    logger.debug(f"⏳ [SUPPORT BREAK TIMER] {self.state.symbol}: {remaining:.1f}min remaining for reclaim")
+            
+            elif price_vs_support >= SUPPORT_RECLAIM_THRESHOLD:
+                # Price reclaimed support - clear the timer if it exists
+                if hasattr(self.state, 'support_break_timestamp'):
+                    minutes_below = (time.time() - self.state.support_break_timestamp) / 60
+                    logger.info(f"✅ [SUPPORT RECLAIMED] {self.state.symbol}: Reclaimed after {minutes_below:.1f}min - timer cleared")
+                    delattr(self.state, 'support_break_timestamp')
+                    
+        except Exception as e:
+            logger.error(f"❌ Fast support invalidation check error for {self.state.symbol}: {e}")
+    
+    async def _check_hard_pain_cap(self):
+        """
+        🔥 HARD PAIN CAP (Jan 28, 2026)
+        
+        -35% is the absolute maximum loss allowed WITHOUT a higher-low formation.
+        If price drops to -35% and there's no higher-low forming, EXIT immediately.
+        
+        This prevents catastrophic losses from falling knife entries that slip
+        through other defenses. The rule:
+        
+        1. If ROI <= -35% → Check for higher-low evidence
+        2. If no higher-low (bounce from low) → EXIT immediately
+        3. If higher-low forming (10%+ bounce from low) → Allow one more cycle
+        
+        The -35% cap is absolute unless there's clear recovery signs.
+        """
+        try:
+            current_roi = self.state.current_roi_pct
+            current_price = self.state.current_price
+            
+            # Hard pain cap threshold
+            HARD_PAIN_CAP = -35.0
+            
+            if current_roi > HARD_PAIN_CAP:
+                # Not at pain cap yet - normal handling
+                return
+            
+            # At or below -35% - check for higher-low formation
+            has_higher_low = False
+            recovery_pct = 0.0
+            
+            # Track the low since entry if not tracked
+            if not hasattr(self.state, 'lowest_price_seen'):
+                self.state.lowest_price_seen = current_price
+            elif current_price < self.state.lowest_price_seen:
+                self.state.lowest_price_seen = current_price
+            
+            # Check for recovery (bounce from low)
+            if self.state.lowest_price_seen > 0:
+                recovery_pct = ((current_price - self.state.lowest_price_seen) / self.state.lowest_price_seen) * 100
+                
+                # 10%+ bounce from low = higher-low forming
+                if recovery_pct > 10.0:
+                    has_higher_low = True
+            
+            if has_higher_low:
+                # Higher-low is forming - allow continuation but warn
+                if not hasattr(self.state, 'pain_cap_warning_given'):
+                    self.state.pain_cap_warning_given = True
+                    logger.warning(f"⚠️ [PAIN CAP] {self.state.symbol}: At {current_roi:.1f}% but higher-low forming (+{recovery_pct:.1f}% from low) - allowing one more cycle")
+                return  # Give it a chance
+            
+            # No higher-low and at pain cap - EXIT IMMEDIATELY
+            logger.error(f"🚨 [HARD PAIN CAP] {self.state.symbol}: {current_roi:.1f}% with NO higher-low - triggering emergency exit")
+            
+            # Send SELL signal
+            await self.manager._send_sell_signal(
+                self.state,
+                f"🛑 HARD PAIN CAP: {current_roi:.1f}% loss with no recovery signs. Cutting losses immediately.",
+                monitoring_hours=(time.time() - self.state.entry_time) / 3600,
+                pattern_analysis={'reason': 'hard_pain_cap', 'roi_at_exit': current_roi, 'recovery_from_low': recovery_pct}
+            )
+            
+            # Stop monitoring
+            await self.stop_monitoring(StopReason.SELL_SIGNAL)
+            
+        except Exception as e:
+            logger.error(f"❌ Hard pain cap check error for {self.state.symbol}: {e}")
     
     async def _check_take_profit_signals(self):
         """AI-driven intelligent exit decisions"""

@@ -1,8 +1,8 @@
 {
   "priors": {
     "roi_targets": {
-      "tp1_roi": 80.0,
-      "tp2_roi": 50.0,
+      "tp1_roi": 40.0,
+      "tp2_roi": 60.0,
       "tp3_roi": 25.0,
       "tp4_roi": 15.0,
       "avg_capture_rate": 0.7,
@@ -34,8 +34,8 @@
       "drawdown_exit_count": 1,
       "recommendation": "Use drawdown as AI input signal, not hard gate"
     },
-    "analysis_timestamp": "2026-01-08T00:23:40.122524",
+    "analysis_timestamp": "2026-01-28T16:28:43.967533",
     "total_exits_analyzed": 1
   },
-  "last_refresh": "2026-01-08T00:23:40.187817"
+  "last_refresh": "2026-01-28T16:28:44.031350"
 }

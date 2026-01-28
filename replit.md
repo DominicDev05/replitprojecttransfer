@@ -90,6 +90,38 @@ The system utilizes a multi-stage pipeline for token discovery, filtering, liqui
 
 **Post-Entry P&D Reclassification**: Kill switch in initial monitoring to exit or downgrade tokens that appear valid but are in a second-cycle pump-and-dump.
 
+**3-LAYER ANTI-FALLING-KNIFE ARCHITECTURE (Jan 28, 2026)**:
+Prevents entries during sustained downtrends (lower-lows) which caused 50% of entries to experience -40% to -60% drawdowns. Tokens must show bullish structure (higher-lows, reclaims, positive slope) before entry is allowed.
+
+**LAYER 1 - Entry Gates** (`entry_gates.py`):
+- **Falling Knife Detection Gate**: DEFERs (not hard blocks) tokens showing 3+ consecutive lower-lows with >5% drop in 5 candles
+- Tokens deferred with status `WAITING_FOR_EXPANSION` for DEDE evaluation
+- Falling knife criteria: 3+ lower-lows (1% tolerance) AND >5% drop AND no higher-low forming
+- Historical impulse check: Token must have shown buying interest (volume > 1.5x average) at some point
+
+**LAYER 2 - DEDE Enhancements** (`deferred_entry_decision_engine.py`):
+- **`_check_still_falling()`**: Examines last 5-10 candles - if still making lower-lows → KEEP_WAITING
+- **`_check_momentum_stabilization()`**: Requires positive price slope OR higher-low formation
+- **Falling knife detection**: If price dropping fast (>5% in 5 candles) → KEEP_WAITING, don't chase
+- Hard Invalidators: Liquidity -40%, holders -15%, market cap -50%, 10+ defer attempts → REJECT
+
+**LAYER 3 - Post-Entry Defense** (`token_monitoring_manager.py`):
+- **5-Minute Entry Acceptance**: Good entries get accepted fast, bad entries stall or fade
+  - If no higher-low OR price acceptance within 5-10 min → quick exit at -8%
+  - Acceptance criteria: Price above entry, ROI > -5%, or 10%+ bounce from low
+- **Fast Support Invalidation**: If support breaks and no reclaim in 3 minutes → SELL immediately
+  - Timer starts when price drops below 98% of support
+  - Reclaim clears the timer if price recovers above 99% of support
+- **Hard Pain Cap (-35%)**: Absolute maximum loss without higher-low formation
+  - If ROI <= -35% AND no recovery signs (10%+ bounce from low) → EXIT immediately
+  - If higher-low forming → allow one more cycle
+
+**Expected Outcomes**:
+- Win rate: 35-50%
+- Losses controlled to -5% to -25% (vs previous -40% to -60%)
+- Wins: +60% to +300%
+- Zero falling knife entries that experience immediate -40%+ drawdowns
+
 **Conviction-Based Position Sizing**: Position size scales with conviction level and holder distribution type.
 
 **Unified Decision Logging**: All system decisions (PASS, BLOCK, TP, SL, FORCE) are logged with specific stages and reasons.

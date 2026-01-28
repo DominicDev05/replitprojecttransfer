@@ -134,6 +134,14 @@ GATE_CONFIG = {
     'pnd_vertical_dump_threshold_pct': -30.0,  # or 2+ vertical dumps >-30%
     'pnd_vertical_dump_count': 2,  # number of vertical dumps required
     
+    # 🔥 FALLING KNIFE GATE (Jan 28, 2026) - Expert analysis
+    # Prevents buying into sustained downtrends (lower-lows)
+    # Defers tokens until bullish structure forms (higher-lows, reclaims)
+    # Spec: 3+ lower-lows (1% tolerance) AND >5% drop in 5 candles
+    'enable_falling_knife_gate': True,
+    'falling_knife_lower_low_threshold': 3,  # 3+ lower-lows = falling knife
+    'falling_knife_fast_drop_threshold_pct': -5.0,  # >5% drop in 5 candles = falling knife (spec)
+    
     # 🔥 IGNITION ENGINE v1.0 (Jan 10, 2026) - Expert-approved system
     # Detects tokens about to pump, not just safe tokens
     # 🔧 Jan 20, 2026 FIX: Lowered threshold from 55 to 45 (expert recommendation)
@@ -442,6 +450,28 @@ class EntryGates:
             rejection_reasons.append(pnd_history_result[1])
             hard_block_reasons.append(pnd_history_result[1])
             logger.warning(f"   🛑 HARD BLOCK (P&D History): {token_name} - No signal will be sent")
+        
+        # =========================================================================
+        # 🔥 GATE 12: FALLING KNIFE DETECTION (Jan 28, 2026) - Expert analysis
+        # Detects tokens in sustained lower-low downtrend and DEFERs them
+        # We keep buying into crashes (-20% to -60% before recovery)
+        # This gate ensures we buy STRENGTH (higher-lows) not WEAKNESS (lower-lows)
+        # =========================================================================
+        falling_knife_result = self._check_falling_knife(candle_data, token_data)
+        falling_knife_passed, falling_knife_reason, falling_knife_should_defer = falling_knife_result
+        
+        if not falling_knife_passed:
+            rejection_reasons.append(falling_knife_reason)
+            if falling_knife_should_defer:
+                # DEFER (not hard block) - token will be re-evaluated after bullish structure forms
+                token_data['defer_recheck'] = True
+                token_data['defer_reason'] = falling_knife_reason
+                token_data['token_state'] = 'FALLING_KNIFE'
+                logger.info(f"   🔪 DEFER (Falling Knife): {token_name} - {falling_knife_reason}")
+            else:
+                # Shouldn't happen but handle hard block case
+                hard_block_reasons.append(falling_knife_reason)
+                logger.warning(f"   🛑 HARD BLOCK (Falling Knife): {token_name} - No signal will be sent")
         
         # =========================================================================
         # 🔥 STRUCTURE STATE MACHINE (Jan 17, 2026) - Expert-approved system
@@ -1723,6 +1753,112 @@ class EntryGates:
         except Exception as e:
             logger.error(f"   ❌ P&D History gate error: {e}")
             return False, f"PND_HISTORY_ERROR: Gate failed - blocking for safety: {e}"
+    
+    def _check_falling_knife(
+        self,
+        candle_data: Optional[List[Dict[str, Any]]],
+        token_data: Dict[str, Any]
+    ) -> Tuple[bool, str, bool]:
+        """
+        🔥 GATE 12: FALLING KNIFE DETECTION (Jan 28, 2026)
+        
+        Detects tokens in a sustained lower-low pattern and DEFERs them
+        (not hard blocks) until bullish structure forms.
+        
+        Expert insight: We keep buying into falling knives, entering during
+        -20% to -60% crashes before any recovery. This gate ensures we buy
+        into STRENGTH (higher-lows, reclaims) not WEAKNESS (lower-lows).
+        
+        Logic:
+        - Check if last 5-10 candles show consecutive lower-lows
+        - Check if price is actively falling (negative slope)
+        - If falling knife detected → DEFER (not block)
+        
+        Returns: (passed, reason, should_defer)
+        - passed=True: Not a falling knife, proceed
+        - passed=False, should_defer=True: Falling knife, DEFER for later
+        - passed=False, should_defer=False: Hard block (shouldn't happen here)
+        """
+        token_name = token_data.get('name', 'Unknown')
+        
+        if not self.config.get('enable_falling_knife_gate', True):
+            return True, "", False
+        
+        if not candle_data or len(candle_data) < 10:
+            logger.debug(f"   ⚠️ Falling Knife Gate [{token_name}]: Insufficient candle data, PASS")
+            return True, "", False
+        
+        try:
+            # Get the last 10 candles for analysis
+            recent_candles = candle_data[-10:]
+            
+            # Extract lows and closes
+            lows = [float(c.get('low', 0) or c.get('close', 0)) for c in recent_candles if c]
+            closes = [float(c.get('close', 0)) for c in recent_candles if c]
+            
+            if len(lows) < 5 or len(closes) < 5:
+                return True, "", False
+            
+            # Check for consecutive lower-lows
+            # A lower-low occurs when current low < previous low
+            lower_low_count = 0
+            for i in range(1, len(lows)):
+                if lows[i] > 0 and lows[i-1] > 0 and lows[i] < lows[i-1] * 0.99:  # 1% tolerance
+                    lower_low_count += 1
+            
+            # Check if price is actively falling (last 5 candles)
+            last_5_closes = closes[-5:]
+            if len(last_5_closes) >= 5:
+                price_change_pct = ((last_5_closes[-1] - last_5_closes[0]) / last_5_closes[0]) * 100 if last_5_closes[0] > 0 else 0
+            else:
+                price_change_pct = 0
+            
+            # Calculate slope (negative = falling)
+            is_falling_fast = price_change_pct < -5  # Falling more than 5% in last 5 candles
+            
+            # Check if we have a higher-low forming (bullish sign)
+            has_higher_low = False
+            for i in range(len(lows) - 3, len(lows) - 1):
+                if i > 0 and lows[i] > lows[i-1] * 1.01:  # Higher low with 1% tolerance
+                    has_higher_low = True
+                    break
+            
+            # Store analysis data for logging
+            token_data['falling_knife_analysis'] = {
+                'lower_low_count': lower_low_count,
+                'price_change_5min_pct': price_change_pct,
+                'is_falling_fast': is_falling_fast,
+                'has_higher_low': has_higher_low
+            }
+            
+            # Decision logic (ALIGNED WITH SPEC - Jan 28, 2026):
+            # Falling knife = 3+ lower-lows AND >5% drop in 5 candles
+            # Higher-low check is for logging only, not part of base criteria
+            falling_knife_threshold = self.config.get('falling_knife_lower_low_threshold', 3)
+            fast_drop_threshold = self.config.get('falling_knife_fast_drop_threshold_pct', -5.0)
+            
+            # SPEC: DEFER if 3+ lower-lows AND >5% drop (higher-low check removed from base criteria)
+            if lower_low_count >= falling_knife_threshold and price_change_pct < fast_drop_threshold:
+                reason = f"FALLING_KNIFE_DEFER: {lower_low_count} lower-lows, falling {price_change_pct:.1f}% (HL={has_higher_low}) - waiting for bullish structure"
+                logger.warning(f"   🔪 [FALLING_KNIFE_GATE | DEFER] {token_name}: {reason}")
+                token_data['falling_knife_detected'] = True
+                return False, reason, True  # DEFER (not hard block)
+            
+            # Additional check: Very fast drop (>10% in 5 candles) = DEFER as emergency
+            if price_change_pct < -10:
+                reason = f"FALLING_KNIFE_FAST_DROP: Price falling {price_change_pct:.1f}% - waiting for stabilization"
+                logger.warning(f"   🔪 [FALLING_KNIFE_GATE | DEFER] {token_name}: {reason}")
+                token_data['falling_knife_detected'] = True
+                return False, reason, True  # DEFER (not hard block)
+            
+            # PASSED - no falling knife detected
+            logger.info(f"   ✅ [FALLING_KNIFE_GATE | PASS] {token_name}: Lower-lows={lower_low_count}, change={price_change_pct:+.1f}%, HL={has_higher_low}")
+            token_data['falling_knife_detected'] = False
+            return True, "", False
+            
+        except Exception as e:
+            logger.error(f"   ❌ Falling Knife gate error: {e}")
+            return True, "", False  # Fail-open (don't block on error)
     
     def _check_lifetime_pnd(
         self,

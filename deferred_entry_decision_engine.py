@@ -312,6 +312,39 @@ class DeferredEntryDecisionEngine:
             post_dump_low = candle_low
         
         # ============================================
+        # STEP 2.5: CHECK FOR FALLING KNIFE (NEW - Jan 28, 2026)
+        # If token is still making lower-lows, KEEP_WAITING
+        # Don't chase falling knives - wait for bullish structure
+        # ============================================
+        is_falling_knife, falling_knife_reason = self._check_still_falling(candles)
+        
+        if is_falling_knife:
+            logger.info(f"🔪 DEDE: {token_name} - Still falling (lower-lows) → KEEP_WAITING")
+            logger.info(f"   Reason: {falling_knife_reason}")
+            return DEDEResult(
+                decision=DEDEDecision.KEEP_WAITING,
+                signals=signals,
+                reason=f"Still falling: {falling_knife_reason}",
+                defer_attempts=defer_attempts
+            )
+        
+        # ============================================
+        # STEP 2.6: CHECK MOMENTUM STABILIZATION (NEW - Jan 28, 2026)
+        # Price slope must be >= 0 OR higher-low formed
+        # ============================================
+        momentum_stable, momentum_reason = self._check_momentum_stabilization(candles)
+        
+        if not momentum_stable:
+            logger.info(f"📉 DEDE: {token_name} - Momentum not stable yet → KEEP_WAITING")
+            logger.info(f"   Reason: {momentum_reason}")
+            return DEDEResult(
+                decision=DEDEDecision.KEEP_WAITING,
+                signals=signals,
+                reason=f"Momentum unstable: {momentum_reason}",
+                defer_attempts=defer_attempts
+            )
+        
+        # ============================================
         # STEP 3: EVALUATE STRUCTURE RECLAIM (MANDATORY)
         # ============================================
         signals.structure_reclaim, signals.structure_reclaim_reason = self._check_structure_reclaim(
@@ -533,6 +566,116 @@ class DeferredEntryDecisionEngine:
         second_low = local_mins[-1][1]
         
         return second_low > first_low * 1.03  # Second low at least 3% higher
+    
+    def _check_still_falling(self, candles: List[Dict[str, Any]]) -> Tuple[bool, str]:
+        """
+        🔪 FALLING KNIFE CHECK (Jan 28, 2026)
+        
+        Checks if token is still making lower-lows (falling knife).
+        We don't want to buy into a sustained downtrend - wait for bullish structure.
+        
+        Logic:
+        - Check last 5-10 candles for consecutive lower-lows
+        - If 3+ lower-lows in last 10 candles → still falling
+        - If price still dropping fast → still falling
+        
+        Returns: (is_falling: bool, reason: str)
+        - True if token is still falling (should KEEP_WAITING)
+        - False if falling has stopped (can proceed to evaluation)
+        """
+        if len(candles) < 10:
+            return False, "Insufficient data"
+        
+        # Get last 10 candles
+        recent_candles = candles[-10:]
+        lows = [c['low'] for c in recent_candles]
+        closes = [c['close'] for c in recent_candles]
+        
+        # Count consecutive lower-lows
+        lower_low_count = 0
+        for i in range(1, len(lows)):
+            if lows[i] > 0 and lows[i-1] > 0 and lows[i] < lows[i-1] * 0.99:
+                lower_low_count += 1
+        
+        # Check if price is still falling (last 5 candles)
+        if len(closes) >= 5:
+            price_change = ((closes[-1] - closes[-5]) / closes[-5]) * 100 if closes[-5] > 0 else 0
+        else:
+            price_change = 0
+        
+        # Check for any higher-low in recent candles (bullish sign)
+        has_higher_low = False
+        for i in range(len(lows) - 3, len(lows) - 1):
+            if i > 0 and lows[i] > lows[i-1] * 1.02:
+                has_higher_low = True
+                break
+        
+        # Still falling if (ALIGNED WITH SPEC - Jan 28, 2026):
+        # Condition 1: >5% drop in 5 candles (actively dropping)
+        # Condition 2: 3+ lower-lows AND no higher-low (structural decline)
+        # Either condition triggers KEEP_WAITING
+        
+        is_dropping_fast = price_change < -5  # >5% drop in last 5 candles
+        has_structural_decline = lower_low_count >= 3 and not has_higher_low
+        
+        if is_dropping_fast:
+            return True, f"Fast drop: {price_change:+.1f}% in 5 candles (threshold: -5%)"
+        
+        if has_structural_decline:
+            return True, f"{lower_low_count} lower-lows with no higher-low forming"
+        
+        return False, f"Stabilizing: LLs={lower_low_count}, change={price_change:+.1f}%, HL={has_higher_low}"
+    
+    def _check_momentum_stabilization(self, candles: List[Dict[str, Any]]) -> Tuple[bool, str]:
+        """
+        📉 MOMENTUM STABILIZATION CHECK (Jan 28, 2026)
+        
+        Price slope must be >= 0 OR higher-low must have formed.
+        We buy into strength, not weakness.
+        
+        Logic:
+        - Calculate slope of last 5 closes
+        - If slope >= 0 → momentum stable
+        - If slope < 0 but higher-low formed → momentum stable
+        - If slope < 0 and no higher-low → still bearish
+        
+        Returns: (is_stable: bool, reason: str)
+        """
+        if len(candles) < 10:
+            return True, "Insufficient data - assuming stable"
+        
+        # Get last 8 candles for slope calculation
+        recent_candles = candles[-8:]
+        closes = [c['close'] for c in recent_candles]
+        
+        if len(closes) < 5:
+            return True, "Insufficient closes"
+        
+        # Calculate simple price slope (last vs first)
+        slope_pct = ((closes[-1] - closes[0]) / closes[0]) * 100 if closes[0] > 0 else 0
+        
+        # Also check short-term slope (last 3 candles)
+        short_slope = ((closes[-1] - closes[-3]) / closes[-3]) * 100 if closes[-3] > 0 else 0
+        
+        # Check for higher-low
+        has_higher_low = self._check_higher_low(candles[-15:]) if len(candles) >= 15 else False
+        
+        # Momentum is stable if:
+        # 1. Slope is positive or flat (price going up or sideways)
+        # 2. OR short-term slope is positive (recent recovery)
+        # 3. OR higher-low has formed (bullish structure)
+        
+        if slope_pct >= 0:
+            return True, f"Positive slope: {slope_pct:+.1f}%"
+        
+        if short_slope >= 0:
+            return True, f"Short-term recovery: {short_slope:+.1f}%"
+        
+        if has_higher_low:
+            return True, f"Higher-low formed despite negative slope ({slope_pct:+.1f}%)"
+        
+        # Still bearish
+        return False, f"Negative slope ({slope_pct:+.1f}%) with no higher-low"
     
     def _check_volume_expansion(self, candles: List[Dict[str, Any]]) -> Tuple[bool, str]:
         """
