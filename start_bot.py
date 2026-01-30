@@ -1122,7 +1122,7 @@ async def main():
                         # Block tokens that have already pumped, low volume, poor win rates, or bearish setups
                         # 🔥 Jan 3, 2026: Now returns is_hard_block - if True, skip ALL signals including LEARNING
                         try:
-                            from entry_gates import evaluate_entry
+                            from entry_gates import evaluate_entry, pre_ai_timing_gate
                             
                             # Prepare pattern match data from historical analysis for win rate check
                             pattern_match_data = None
@@ -1279,6 +1279,64 @@ async def main():
                             token_data['entry_gate_reasons'] = [f"GATE_ERROR: {gate_error}"]
                             rejection_tracker.log_rejection(token_data, "ENTRY_GATE_ERROR", str(gate_error))
                             continue  # Skip to next token
+
+                        # =========================================================================
+                        # 🔥 PRE-AI TIMING GATE (Jan 30, 2026) - LAYER 1.5
+                        # Expert insight: RAM, Penguin, GCSI bypassed DEDE because Entry Gates
+                        # are snapshot-based. This gate runs for ALL tokens BEFORE AI to catch
+                        # downtrend patterns that should go through DEDE, not straight to AI.
+                        # 
+                        # If downtrend detected → DEFER to DEDE queue (never blocks, only defers)
+                        # =========================================================================
+                        try:
+                            candle_data = token_data.get('candle_data', [])
+                            timing_gate_passed, timing_gate_reason = pre_ai_timing_gate(token_data, candle_data)
+                            
+                            if not timing_gate_passed:
+                                # Token has downtrend pattern - force through DEDE path
+                                logger.warning(f"🔻 PRE-AI TIMING GATE: {token_name} → DEFER to DEDE")
+                                logger.warning(f"   Reason: {timing_gate_reason}")
+                                
+                                # Set up DEDE queue entry (similar to falling knife defer)
+                                token_data['defer_recheck'] = True
+                                token_data['defer_reason'] = timing_gate_reason
+                                token_data['token_state'] = 'PRE_AI_TIMING_DEFER'
+                                
+                                # Add to defer queue for DEDE evaluation
+                                # Use same format as existing deferred_tokens dict
+                                token_address = token_data.get('address', '')
+                                defer_attempts = token_data.get('defer_attempts', 0) + 1
+                                token_data['defer_attempts'] = defer_attempts
+                                
+                                if token_address and token_address not in deferred_tokens:
+                                    deferred_tokens[token_address] = {
+                                        'token_data': token_data.copy(),
+                                        'defer_until': time.time() + 180,  # 3 minutes
+                                        'discovered_at': token_data.get('discovery_time', time.time()),
+                                        'defer_reason': timing_gate_reason,
+                                        'dede_snapshot': {
+                                            'market_cap': token_data.get('market_cap', 0),
+                                            'liquidity': token_data.get('liquidity', 0),
+                                            'holder_count': token_data.get('holder_count', 0),
+                                            'current_price': token_data.get('current_price', 0),
+                                            'defer_price': token_data.get('current_price', 0),
+                                            'defer_attempts': defer_attempts
+                                        }
+                                    }
+                                    logger.info(f"   ⏳ Added to defer queue: {token_name} (attempt {defer_attempts})")
+                                else:
+                                    logger.info(f"   ⏭️ Already in defer queue: {token_name}")
+                                
+                                # Track the deferral
+                                rejection_tracker.log_rejection(token_data, "PRE_AI_TIMING_DEFER", timing_gate_reason)
+                                continue  # Skip AI analysis, token will be re-evaluated via DEDE
+                            
+                            logger.info(f"✅ Pre-AI Timing Gate PASSED for {token_name} - proceeding to AI analysis")
+                            
+                        except Exception as timing_error:
+                            # Fail-open: if timing gate errors, continue to AI
+                            logger.error(f"❌ Pre-AI Timing Gate error for {token_name}: {timing_error}")
+                            logger.info(f"   Continuing to AI (fail-open)")
 
                         # 🚀 SUPER AI ENGINE: Unified intelligence system with dual signal types
                         try:

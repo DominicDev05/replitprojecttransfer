@@ -2964,3 +2964,128 @@ def evaluate_entry(token_data: Dict[str, Any],
     - Hard blocks: RSI, Wyckoff, Continuation gate failures
     """
     return entry_gates.evaluate(token_data, chart_data, pattern_match_data)
+
+
+def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Dict[str, Any]]] = None) -> Tuple[bool, str]:
+    """
+    🔥 PRE-AI TIMING GATE (Jan 30, 2026) - LAYER 1.5
+    
+    This gate runs for ALL tokens RIGHT BEFORE AI analysis.
+    It checks for downtrend patterns that should NOT bypass DEDE.
+    
+    Expert insight: RAM, Penguin, GCSI bypassed DEDE because Entry Gates
+    are snapshot-based and only run at discovery. This gate runs EVERY TIME
+    before AI analysis to catch tokens that slipped through.
+    
+    Logic (DEDE-Lite, stateless):
+    - Check if lower-lows present
+    - Check if momentum slope < 0 (price falling)
+    - Check if no higher-low formed
+    - If ALL three conditions met → DEFER (force DEDE path)
+    
+    CRITICAL RULES:
+    - Never BLOCK, only DEFER
+    - No AI override allowed
+    - Thin and stateless (unlike full DEDE)
+    
+    Returns:
+        (passed: bool, reason: str)
+        - passed=True: Token can proceed to AI
+        - passed=False: Token should be DEFERRED to DEDE queue
+    """
+    token_name = token_data.get('name', 'Unknown')
+    
+    # Get candle data from token_data if not provided
+    if not candle_data:
+        candle_data = token_data.get('candle_data') or token_data.get('chart_data', {}).get('candles', [])
+    
+    if not candle_data or len(candle_data) < 10:
+        logger.debug(f"   ⏳ Pre-AI Timing Gate [{token_name}]: Insufficient candle data ({len(candle_data) if candle_data else 0}), PASS")
+        return True, ""  # Pass if no data (fail-open for this stateless check)
+    
+    try:
+        # Get last 10-15 candles for analysis
+        recent_candles = candle_data[-15:] if len(candle_data) >= 15 else candle_data[-10:]
+        
+        # Extract lows and closes
+        lows = [float(c.get('low', 0) or c.get('close', 0)) for c in recent_candles if c]
+        closes = [float(c.get('close', 0)) for c in recent_candles if c]
+        
+        if len(lows) < 5 or len(closes) < 5:
+            return True, ""  # Pass if insufficient data
+        
+        # ============================================
+        # CHECK 1: COUNT LOWER-LOWS
+        # ============================================
+        lower_low_count = 0
+        for i in range(1, len(lows)):
+            if lows[i] > 0 and lows[i-1] > 0 and lows[i] < lows[i-1] * 0.99:  # 1% tolerance
+                lower_low_count += 1
+        
+        has_lower_lows = lower_low_count >= 2  # At least 2 lower-lows in last 10-15 candles
+        
+        # ============================================
+        # CHECK 2: MOMENTUM SLOPE (PRICE FALLING?)
+        # ============================================
+        last_5_closes = closes[-5:]
+        if len(last_5_closes) >= 5:
+            price_change_pct = ((last_5_closes[-1] - last_5_closes[0]) / last_5_closes[0]) * 100 if last_5_closes[0] > 0 else 0
+        else:
+            price_change_pct = 0
+        
+        # Also check 8-candle slope for trend
+        if len(closes) >= 8:
+            slope_8 = ((closes[-1] - closes[-8]) / closes[-8]) * 100 if closes[-8] > 0 else 0
+        else:
+            slope_8 = 0
+        
+        has_negative_slope = price_change_pct < -3 or slope_8 < -5  # Falling momentum
+        
+        # ============================================
+        # CHECK 3: HIGHER-LOW CHECK (BULLISH STRUCTURE?)
+        # ============================================
+        has_higher_low = False
+        for i in range(len(lows) - 4, len(lows) - 1):
+            if i > 0 and lows[i] > lows[i-1] * 1.02:  # Higher low with 2% tolerance
+                has_higher_low = True
+                break
+        
+        # ============================================
+        # DECISION: DEFER IF ALL THREE CONDITIONS MET
+        # ============================================
+        # If: lower-lows present AND negative slope AND no higher-low → DEFER
+        
+        if has_lower_lows and has_negative_slope and not has_higher_low:
+            reason = f"PRE_AI_TIMING_DEFER: Downtrend detected - {lower_low_count} lower-lows, slope={price_change_pct:+.1f}%/5min, {slope_8:+.1f}%/8min, no higher-low"
+            logger.warning(f"   🔻 [PRE-AI TIMING GATE | DEFER] {token_name}: {reason}")
+            
+            # Store analysis for debugging
+            token_data['pre_ai_timing_gate_analysis'] = {
+                'lower_low_count': lower_low_count,
+                'price_change_5min_pct': price_change_pct,
+                'slope_8min_pct': slope_8,
+                'has_higher_low': has_higher_low,
+                'decision': 'DEFER'
+            }
+            token_data['pre_ai_timing_defer'] = True
+            token_data['pre_ai_timing_reason'] = reason
+            
+            return False, reason
+        
+        # PASSED - no downtrend detected, proceed to AI
+        logger.info(f"   ✅ [PRE-AI TIMING GATE | PASS] {token_name}: LLs={lower_low_count}, slope={price_change_pct:+.1f}%, HL={has_higher_low}")
+        
+        token_data['pre_ai_timing_gate_analysis'] = {
+            'lower_low_count': lower_low_count,
+            'price_change_5min_pct': price_change_pct,
+            'slope_8min_pct': slope_8,
+            'has_higher_low': has_higher_low,
+            'decision': 'PASS'
+        }
+        token_data['pre_ai_timing_defer'] = False
+        
+        return True, ""
+        
+    except Exception as e:
+        logger.error(f"   ❌ Pre-AI Timing Gate error for {token_name}: {e}")
+        return True, ""  # Fail-open (don't block on error)

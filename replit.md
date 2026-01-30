@@ -90,16 +90,28 @@ The system utilizes a multi-stage pipeline for token discovery, filtering, liqui
 
 **Post-Entry P&D Reclassification**: Kill switch in initial monitoring to exit or downgrade tokens that appear valid but are in a second-cycle pump-and-dump.
 
-**3-LAYER ANTI-FALLING-KNIFE ARCHITECTURE (Jan 28, 2026)**:
+**3.5-LAYER ANTI-FALLING-KNIFE ARCHITECTURE (Jan 28-30, 2026)**:
 Prevents entries during sustained downtrends (lower-lows) which caused 50% of entries to experience -40% to -60% drawdowns. Tokens must show bullish structure (higher-lows, reclaims, positive slope) before entry is allowed.
 
-**LAYER 1 - Entry Gates** (`entry_gates.py`):
+**LAYER 1 - Entry Gates (QUALITY)** (`entry_gates.py`):
 - **Falling Knife Detection Gate**: DEFERs (not hard blocks) tokens showing 3+ consecutive lower-lows with >5% drop in 5 candles
 - Tokens deferred with status `WAITING_FOR_EXPANSION` for DEDE evaluation
 - Falling knife criteria: 3+ lower-lows (1% tolerance) AND >5% drop AND no higher-low forming
 - Historical impulse check: Token must have shown buying interest (volume > 1.5x average) at some point
+- **Note**: Entry Gates are snapshot-based (run once at discovery)
 
-**LAYER 2 - DEDE Enhancements** (`deferred_entry_decision_engine.py`):
+**LAYER 1.5 - Pre-AI Timing Gate (NEW Jan 30, 2026)** (`entry_gates.py` + `start_bot.py`):
+- **Critical Fix**: RAM, Penguin, GCSI bypassed DEDE because Entry Gates only run at discovery
+- This gate runs for ALL tokens RIGHT BEFORE AI analysis (not just deferred ones)
+- **DEDE-Lite** (stateless, thin timing filter):
+  - Check 1: Lower-lows present (2+ in last 10-15 candles)
+  - Check 2: Negative momentum slope (price falling >3% in 5 candles OR >5% in 8 candles)
+  - Check 3: No higher-low formed (no bullish structure)
+  - If ALL THREE conditions met → DEFER to DEDE queue (never blocks)
+- **Guarantees**: Tokens like RAM, Penguin cannot bypass DEDE timing rules
+- **Fail-Open**: Errors pass to AI (safety first, but don't over-block)
+
+**LAYER 2 - DEDE (FULL TIMING ENGINE)** (`deferred_entry_decision_engine.py`):
 - **`_check_still_falling()`**: Examines last 5-10 candles - if still making lower-lows → KEEP_WAITING
 - **`_check_momentum_stabilization()`**: Requires positive price slope OR higher-low formation
 - **Falling knife detection**: If price dropping fast (>5% in 5 candles) → KEEP_WAITING, don't chase
