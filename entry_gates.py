@@ -2983,9 +2983,15 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
     - Check if no higher-low formed
     - If ALL three conditions met → DEFER (force DEDE path)
     
+    BULLISH OVERRIDE (Jan 30, 2026):
+    - Even in downtrend, allow PASS if:
+      - Close above resistance (close > recent highs)
+      - AND volume expanding (current volume > 1.5x average)
+    - This catches legitimate V-reversals and post-rug recoveries
+    
     CRITICAL RULES:
     - Never BLOCK, only DEFER
-    - No AI override allowed
+    - FAIL-DEFER on errors (not fail-open) - safety first
     - Thin and stateless (unlike full DEDE)
     
     Returns:
@@ -3000,19 +3006,26 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
         candle_data = token_data.get('candle_data') or token_data.get('chart_data', {}).get('candles', [])
     
     if not candle_data or len(candle_data) < 10:
-        logger.debug(f"   ⏳ Pre-AI Timing Gate [{token_name}]: Insufficient candle data ({len(candle_data) if candle_data else 0}), PASS")
-        return True, ""  # Pass if no data (fail-open for this stateless check)
+        # 🔧 FAIL-DEFER: Not enough data = defer (don't buy weakness by accident)
+        reason = "PRE_AI_TIMING_DEFER: Insufficient candle data for timing analysis"
+        logger.warning(f"   🔻 Pre-AI Timing Gate [{token_name}]: {reason} ({len(candle_data) if candle_data else 0} candles), DEFER")
+        return False, reason
     
     try:
         # Get last 10-15 candles for analysis
         recent_candles = candle_data[-15:] if len(candle_data) >= 15 else candle_data[-10:]
         
-        # Extract lows and closes
+        # Extract lows, closes, highs, and volumes
         lows = [float(c.get('low', 0) or c.get('close', 0)) for c in recent_candles if c]
         closes = [float(c.get('close', 0)) for c in recent_candles if c]
+        highs = [float(c.get('high', 0) or c.get('close', 0)) for c in recent_candles if c]
+        volumes = [float(c.get('volume', 0) or 0) for c in recent_candles if c]
         
         if len(lows) < 5 or len(closes) < 5:
-            return True, ""  # Pass if insufficient data
+            # 🔧 FAIL-DEFER: Not enough data = defer (safety first)
+            reason = "PRE_AI_TIMING_DEFER: Insufficient price data for analysis"
+            logger.warning(f"   🔻 Pre-AI Timing Gate [{token_name}]: {reason}, DEFER")
+            return False, reason
         
         # ============================================
         # CHECK 1: COUNT LOWER-LOWS
@@ -3051,11 +3064,57 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
                 break
         
         # ============================================
+        # CHECK 4: BULLISH OVERRIDE (Jan 30, 2026)
+        # Close above resistance + volume expansion = true trend shift
+        # ============================================
+        close_above_resistance = False
+        volume_expanding = False
+        
+        if len(highs) >= 5 and len(closes) >= 1:
+            # Resistance = max of last 5-10 highs (excluding current)
+            resistance_high = max(highs[:-1]) if len(highs) > 1 else highs[0]
+            current_close = closes[-1]
+            
+            # Close above resistance if current close > recent high peak
+            if current_close > resistance_high * 1.01:  # 1% above resistance
+                close_above_resistance = True
+        
+        if len(volumes) >= 5:
+            # Volume expansion = current volume > 1.5x average
+            avg_volume = sum(volumes[:-1]) / len(volumes[:-1]) if len(volumes) > 1 else volumes[0]
+            current_volume = volumes[-1]
+            
+            if avg_volume > 0 and current_volume > avg_volume * 1.5:
+                volume_expanding = True
+        
+        bullish_override = close_above_resistance and volume_expanding
+        
+        # ============================================
         # DECISION: DEFER IF ALL THREE CONDITIONS MET
+        # (unless bullish override kicks in)
         # ============================================
         # If: lower-lows present AND negative slope AND no higher-low → DEFER
+        # UNLESS: close above resistance AND volume expanding → PASS (V-reversal)
         
         if has_lower_lows and has_negative_slope and not has_higher_low:
+            # Check for bullish override FIRST
+            if bullish_override:
+                logger.info(f"   🚀 [PRE-AI TIMING GATE | BULLISH OVERRIDE] {token_name}: Downtrend BUT close above resistance + volume expansion - PASS")
+                
+                token_data['pre_ai_timing_gate_analysis'] = {
+                    'lower_low_count': lower_low_count,
+                    'price_change_5min_pct': price_change_pct,
+                    'slope_8min_pct': slope_8,
+                    'has_higher_low': has_higher_low,
+                    'close_above_resistance': close_above_resistance,
+                    'volume_expanding': volume_expanding,
+                    'decision': 'PASS_BULLISH_OVERRIDE'
+                }
+                token_data['pre_ai_timing_defer'] = False
+                
+                return True, ""
+            
+            # No override - DEFER
             reason = f"PRE_AI_TIMING_DEFER: Downtrend detected - {lower_low_count} lower-lows, slope={price_change_pct:+.1f}%/5min, {slope_8:+.1f}%/8min, no higher-low"
             logger.warning(f"   🔻 [PRE-AI TIMING GATE | DEFER] {token_name}: {reason}")
             
@@ -3065,6 +3124,8 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
                 'price_change_5min_pct': price_change_pct,
                 'slope_8min_pct': slope_8,
                 'has_higher_low': has_higher_low,
+                'close_above_resistance': close_above_resistance,
+                'volume_expanding': volume_expanding,
                 'decision': 'DEFER'
             }
             token_data['pre_ai_timing_defer'] = True
@@ -3087,5 +3148,7 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
         return True, ""
         
     except Exception as e:
-        logger.error(f"   ❌ Pre-AI Timing Gate error for {token_name}: {e}")
-        return True, ""  # Fail-open (don't block on error)
+        # 🔧 FAIL-DEFER: On error, defer (don't buy weakness by accident)
+        reason = f"PRE_AI_TIMING_DEFER: Error during timing analysis - {str(e)[:50]}"
+        logger.error(f"   ❌ Pre-AI Timing Gate error for {token_name}: {e} → DEFER")
+        return False, reason

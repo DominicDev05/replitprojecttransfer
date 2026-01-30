@@ -107,9 +107,14 @@ Prevents entries during sustained downtrends (lower-lows) which caused 50% of en
   - Check 1: Lower-lows present (2+ in last 10-15 candles)
   - Check 2: Negative momentum slope (price falling >3% in 5 candles OR >5% in 8 candles)
   - Check 3: No higher-low formed (no bullish structure)
+  - Check 4: Bullish Override check (close above resistance + volume expanding)
   - If ALL THREE conditions met → DEFER to DEDE queue (never blocks)
+- **Bullish Override**: Even in downtrend, allow PASS if:
+  - Close above resistance (close > max of recent highs by 1%+)
+  - AND volume expanding (current volume > 1.5x average)
+  - This catches legitimate V-reversals and post-rug recoveries with real demand
 - **Guarantees**: Tokens like RAM, Penguin cannot bypass DEDE timing rules
-- **Fail-Open**: Errors pass to AI (safety first, but don't over-block)
+- **Fail-DEFER**: On errors or missing data → DEFER (not pass). "Never buy weakness by accident."
 
 **LAYER 2 - DEDE (FULL TIMING ENGINE)** (`deferred_entry_decision_engine.py`):
 - **`_check_still_falling()`**: Examines last 5-10 candles - if still making lower-lows → KEEP_WAITING
