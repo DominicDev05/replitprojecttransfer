@@ -100,15 +100,16 @@ Prevents entries during sustained downtrends (lower-lows) which caused 50% of en
 - Historical impulse check: Token must have shown buying interest (volume > 1.5x average) at some point
 - **Note**: Entry Gates are snapshot-based (run once at discovery)
 
-**LAYER 1.5 - Pre-AI Timing Gate (NEW Jan 30, 2026)** (`entry_gates.py` + `start_bot.py`):
+**LAYER 1.5 - Pre-AI Timing Gate (NEW Jan 30, 2026, CALIBRATED Jan 31, 2026)** (`entry_gates.py` + `start_bot.py`):
 - **Critical Fix**: RAM, Penguin, GCSI bypassed DEDE because Entry Gates only run at discovery
 - This gate runs for ALL tokens RIGHT BEFORE AI analysis (not just deferred ones)
-- **DEDE-Lite** (stateless, thin timing filter):
-  - Check 1: Lower-lows present (2+ in last 10-15 candles)
-  - Check 2: Negative momentum slope (price falling >3% in 5 candles OR >5% in 8 candles)
+- **DEDE-Lite** (stateless, thin timing filter) - RELAXED to only catch OBVIOUS falling knives:
+  - Check 1: 3+ CONSECUTIVE lower-lows (was 2+ any) - "messy chop" is normal
+  - Check 2: Significant drop >8-10% (was 3-5%) - only obvious crashes
   - Check 3: No higher-low formed (no bullish structure)
-  - Check 4: Bullish Override check (close above resistance + volume expanding)
-  - If ALL THREE conditions met → DEFER to DEDE queue (never blocks)
+  - Check 4: Volume DECREASING (NEW) - must also have declining buying pressure
+  - Check 5: Bullish Override (close above resistance + volume expanding)
+  - If ALL FOUR conditions met → DEFER to DEDE queue (never blocks)
 - **Bullish Override**: Even in downtrend, allow PASS if:
   - Close above resistance (close > max of recent highs by 1%+)
   - AND volume expanding (current volume > 1.5x average)
@@ -116,10 +117,17 @@ Prevents entries during sustained downtrends (lower-lows) which caused 50% of en
 - **Guarantees**: Tokens like RAM, Penguin cannot bypass DEDE timing rules
 - **Fail-DEFER**: On errors or missing data → DEFER (not pass). "Never buy weakness by accident."
 
-**LAYER 2 - DEDE (FULL TIMING ENGINE)** (`deferred_entry_decision_engine.py`):
-- **`_check_still_falling()`**: Examines last 5-10 candles - if still making lower-lows → KEEP_WAITING
+**LAYER 2 - DEDE (FULL TIMING ENGINE, RELAXED Jan 31, 2026)** (`deferred_entry_decision_engine.py`):
+- **`_check_still_falling()`**: Examines last 5-10 candles for CONSECUTIVE lower-lows
+  - Now allows "messy strength": lower-lows OK if followed by higher-low OR reclaim
+  - This allows: liquidity sweeps, fake breakdowns, fast reclaims
+  - Only blocks 3+ CONSECUTIVE lower-lows with no recovery signs
 - **`_check_momentum_stabilization()`**: Requires positive price slope OR higher-low formation
-- **Falling knife detection**: If price dropping fast (>5% in 5 candles) → KEEP_WAITING, don't chase
+- **Falling knife detection**: If price dropping fast (>8% in 5 candles) → KEEP_WAITING (raised from 5%)
+- **Time-Based Forgiveness (NEW Jan 31, 2026)**:
+  - If token is young (<90 min) AND volume expanding → reduce required signals by 1
+  - Example: 3/5 requirement becomes 2/5 for young tokens with volume
+  - This allows early volatile memecoins that don't have "perfect structure"
 - Hard Invalidators: Liquidity -40%, holders -15%, market cap -50%, 10+ defer attempts → REJECT
 
 **LAYER 3 - Post-Entry Defense** (`token_monitoring_manager.py`):

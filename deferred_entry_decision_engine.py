@@ -378,12 +378,27 @@ class DeferredEntryDecisionEngine:
         
         # ============================================
         # STEP 5: DETERMINE REQUIRED SIGNALS BY MC
+        # 🔧 Jan 31, 2026: TIME-BASED FORGIVENESS
+        # If token is young (<90 min) AND volume expanding → relax by 1 level
         # ============================================
-        required_signals = self._get_required_signals(current_mc)
+        
+        # Calculate token age since defer
+        current_time = time.time()
+        defer_age_minutes = (current_time - defer_started_at) / 60
+        
+        # Time-based forgiveness: age < 90 min AND volume expanding
+        is_young = defer_age_minutes < 90
+        is_young_with_volume = is_young and signals.volume_expansion
+        
+        if is_young_with_volume:
+            logger.info(f"   🔧 Token is young ({defer_age_minutes:.0f}min) with volume expansion → applying forgiveness")
+        
+        required_signals = self._get_required_signals(current_mc, is_young_with_volume=is_young_with_volume)
         passed_signals = signals.count_passed()
         
+        forgiveness_note = " (RELAXED)" if is_young_with_volume else ""
         signals.mc_context_passed = passed_signals >= required_signals
-        signals.mc_context_reason = f"MC=${current_mc/1000:.0f}k → need {required_signals}/4, got {passed_signals}/4"
+        signals.mc_context_reason = f"MC=${current_mc/1000:.0f}k → need {required_signals}/4{forgiveness_note}, got {passed_signals}/4"
         
         # ============================================
         # STEP 6: MAKE FINAL DECISION
@@ -569,19 +584,25 @@ class DeferredEntryDecisionEngine:
     
     def _check_still_falling(self, candles: List[Dict[str, Any]]) -> Tuple[bool, str]:
         """
-        🔪 FALLING KNIFE CHECK (Jan 28, 2026)
+        🔪 FALLING KNIFE CHECK (Jan 28, 2026, RELAXED Jan 31, 2026)
         
         Checks if token is still making lower-lows (falling knife).
         We don't want to buy into a sustained downtrend - wait for bullish structure.
         
+        🔧 Jan 31, 2026: RELAXED to allow "messy strength"
+        - Lower-lows are ALLOWED if followed by higher-low or reclaim within X candles
+        - This allows: liquidity sweeps, fake breakdowns, fast reclaims
+        - "Messy early chop" (1-2 LLs) is normal memecoin volatility, not a downtrend
+        
         Logic:
         - Check last 5-10 candles for consecutive lower-lows
-        - If 3+ lower-lows in last 10 candles → still falling
-        - If price still dropping fast → still falling
+        - If 3+ CONSECUTIVE lower-lows → still falling
+        - If price still dropping fast (>8%) → still falling
+        - BUT if higher-low formed after lower-lows → "messy strength" → NOT falling
         
         Returns: (is_falling: bool, reason: str)
         - True if token is still falling (should KEEP_WAITING)
-        - False if falling has stopped (can proceed to evaluation)
+        - False if falling has stopped or shows messy strength (can proceed)
         """
         if len(candles) < 10:
             return False, "Insufficient data"
@@ -590,12 +611,17 @@ class DeferredEntryDecisionEngine:
         recent_candles = candles[-10:]
         lows = [c['low'] for c in recent_candles]
         closes = [c['close'] for c in recent_candles]
+        highs = [c['high'] for c in recent_candles]
         
-        # Count consecutive lower-lows
-        lower_low_count = 0
+        # Count CONSECUTIVE lower-lows (not just any lower-lows)
+        consecutive_lower_lows = 0
+        max_consecutive = 0
         for i in range(1, len(lows)):
             if lows[i] > 0 and lows[i-1] > 0 and lows[i] < lows[i-1] * 0.99:
-                lower_low_count += 1
+                consecutive_lower_lows += 1
+                max_consecutive = max(max_consecutive, consecutive_lower_lows)
+            else:
+                consecutive_lower_lows = 0  # Reset on non-lower-low
         
         # Check if price is still falling (last 5 candles)
         if len(closes) >= 5:
@@ -605,26 +631,44 @@ class DeferredEntryDecisionEngine:
         
         # Check for any higher-low in recent candles (bullish sign)
         has_higher_low = False
-        for i in range(len(lows) - 3, len(lows) - 1):
+        for i in range(len(lows) - 4, len(lows) - 1):
             if i > 0 and lows[i] > lows[i-1] * 1.02:
                 has_higher_low = True
                 break
         
-        # Still falling if (ALIGNED WITH SPEC - Jan 28, 2026):
-        # Condition 1: >5% drop in 5 candles (actively dropping)
-        # Condition 2: 3+ lower-lows AND no higher-low (structural decline)
-        # Either condition triggers KEEP_WAITING
+        # 🔧 NEW Jan 31: Check for reclaim (close above resistance)
+        has_reclaim = False
+        if len(highs) >= 5 and len(closes) >= 1:
+            # Resistance = max high from last 5-8 candles (excluding last 2)
+            resistance_high = max(highs[:-2]) if len(highs) > 2 else highs[0]
+            current_close = closes[-1]
+            
+            if current_close > resistance_high * 0.99:  # Close at or above resistance
+                has_reclaim = True
         
-        is_dropping_fast = price_change < -5  # >5% drop in last 5 candles
-        has_structural_decline = lower_low_count >= 3 and not has_higher_low
+        # 🔧 Jan 31: "Messy strength" check
+        # Lower-lows are OK if followed by higher-low OR reclaim
+        has_messy_strength = has_higher_low or has_reclaim
         
-        if is_dropping_fast:
-            return True, f"Fast drop: {price_change:+.1f}% in 5 candles (threshold: -5%)"
+        # 🔧 RELAXED: Only still falling if ACTIVE + NO messy strength
+        # Condition 1: >8% drop in 5 candles (actively dropping fast) - raised from 5%
+        # Condition 2: 3+ CONSECUTIVE lower-lows AND no messy strength
         
-        if has_structural_decline:
-            return True, f"{lower_low_count} lower-lows with no higher-low forming"
+        is_dropping_fast = price_change < -8  # Raised from -5% to -8%
+        has_severe_structural_decline = max_consecutive >= 3 and not has_messy_strength
         
-        return False, f"Stabilizing: LLs={lower_low_count}, change={price_change:+.1f}%, HL={has_higher_low}"
+        if is_dropping_fast and not has_messy_strength:
+            return True, f"Fast drop: {price_change:+.1f}% in 5 candles (threshold: -8%), no reclaim"
+        
+        if has_severe_structural_decline:
+            return True, f"{max_consecutive} consecutive lower-lows, no higher-low or reclaim"
+        
+        # 🔧 NEW: Log when messy strength saves a token
+        if max_consecutive >= 2 and has_messy_strength:
+            reason_type = "higher-low" if has_higher_low else "reclaim"
+            return False, f"Messy strength: {max_consecutive} LLs BUT {reason_type} detected → ALLOW"
+        
+        return False, f"Stabilizing: consecutive_LLs={max_consecutive}, change={price_change:+.1f}%, HL={has_higher_low}, reclaim={has_reclaim}"
     
     def _check_momentum_stabilization(self, candles: List[Dict[str, Any]]) -> Tuple[bool, str]:
         """
@@ -771,15 +815,26 @@ class DeferredEntryDecisionEngine:
         else:
             return False, f"Only {pct_above_low:.0f}% above low (need {self.CONFIG['strength_min_above_low_pct']:.0f}%)"
     
-    def _get_required_signals(self, current_mc: float) -> int:
+    def _get_required_signals(self, current_mc: float, is_young_with_volume: bool = False) -> int:
         """
         Get required number of signals.
         
         FIXED: Always require 3/5 signals (structure reclaim mandatory + 2 others)
         Previously this was adaptive by MC, but spec requires fixed 3/5 threshold.
+        
+        🔧 Jan 31, 2026: TIME-BASED FORGIVENESS
+        If token is young (<90 min) AND volume is expanding, reduce by 1 level.
+        This allows early-stage volatile memecoins that don't have "perfect structure".
         """
-        # Fixed 3/5 requirement per spec
-        return self.CONFIG.get('required_signals', 3)
+        base_required = self.CONFIG.get('required_signals', 3)
+        
+        if is_young_with_volume:
+            # Forgiveness: reduce requirement by 1 (but never below 2)
+            relaxed = max(2, base_required - 1)
+            logger.info(f"   🔧 TIME-BASED FORGIVENESS: Young token + volume → {relaxed}/{4} signals (was {base_required})")
+            return relaxed
+        
+        return base_required
 
 
 # Global singleton instance

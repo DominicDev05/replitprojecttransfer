@@ -3028,17 +3028,25 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
             return False, reason
         
         # ============================================
-        # CHECK 1: COUNT LOWER-LOWS
+        # CHECK 1: COUNT CONSECUTIVE LOWER-LOWS
+        # 🔧 Jan 31, 2026: Relaxed from 2 to 3+ CONSECUTIVE lower-lows
+        # "Messy early chop" (1-2 LLs) is not a downtrend - it's normal memecoin volatility
         # ============================================
-        lower_low_count = 0
+        consecutive_lower_lows = 0
+        max_consecutive = 0
         for i in range(1, len(lows)):
             if lows[i] > 0 and lows[i-1] > 0 and lows[i] < lows[i-1] * 0.99:  # 1% tolerance
-                lower_low_count += 1
+                consecutive_lower_lows += 1
+                max_consecutive = max(max_consecutive, consecutive_lower_lows)
+            else:
+                consecutive_lower_lows = 0  # Reset on non-lower-low
         
-        has_lower_lows = lower_low_count >= 2  # At least 2 lower-lows in last 10-15 candles
+        # 🔧 RELAXED: Require 3+ CONSECUTIVE lower-lows (not just any 2)
+        has_severe_lower_lows = max_consecutive >= 3
         
         # ============================================
-        # CHECK 2: MOMENTUM SLOPE (PRICE FALLING?)
+        # CHECK 2: MOMENTUM SLOPE (SIGNIFICANT DROP?)
+        # 🔧 Jan 31, 2026: Relaxed thresholds - only catch OBVIOUS falling knives
         # ============================================
         last_5_closes = closes[-5:]
         if len(last_5_closes) >= 5:
@@ -3052,7 +3060,9 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
         else:
             slope_8 = 0
         
-        has_negative_slope = price_change_pct < -3 or slope_8 < -5  # Falling momentum
+        # 🔧 RELAXED: Require 8-10% drop (not just 3-5%)
+        # This only catches OBVIOUS falling knives, not normal pullbacks
+        has_significant_drop = price_change_pct < -8 or slope_8 < -10
         
         # ============================================
         # CHECK 3: HIGHER-LOW CHECK (BULLISH STRUCTURE?)
@@ -3090,22 +3100,47 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
         bullish_override = close_above_resistance and volume_expanding
         
         # ============================================
-        # DECISION: DEFER IF ALL THREE CONDITIONS MET
-        # (unless bullish override kicks in)
+        # CHECK 5: VOLUME DECREASING (Jan 31, 2026)
+        # 🔧 NEW: Only defer if volume is ALSO declining (no buying pressure)
         # ============================================
-        # If: lower-lows present AND negative slope AND no higher-low → DEFER
-        # UNLESS: close above resistance AND volume expanding → PASS (V-reversal)
+        volume_decreasing = False
+        if len(volumes) >= 5:
+            # Compare recent 3 candles vs previous 3 candles
+            recent_vol_avg = sum(volumes[-3:]) / 3 if len(volumes) >= 3 else volumes[-1]
+            older_vol_avg = sum(volumes[-6:-3]) / 3 if len(volumes) >= 6 else volumes[0]
+            
+            if older_vol_avg > 0 and recent_vol_avg < older_vol_avg * 0.8:  # 20% volume drop
+                volume_decreasing = True
         
-        if has_lower_lows and has_negative_slope and not has_higher_low:
+        # ============================================
+        # DECISION: DEFER ONLY ON OBVIOUS FALLING KNIVES
+        # 🔧 Jan 31, 2026: Relaxed - all 4 conditions must be met
+        # ============================================
+        # DEFER ONLY IF:
+        # - 3+ consecutive lower-lows (severe, not messy chop)
+        # - 8-10% drop (significant, not normal pullback)
+        # - No higher-low (no bullish structure)
+        # - Volume decreasing (no buying pressure)
+        # UNLESS: bullish override (close above resistance + volume expanding)
+        
+        is_obvious_falling_knife = (
+            has_severe_lower_lows and      # 3+ consecutive lower-lows
+            has_significant_drop and        # 8-10% drop
+            not has_higher_low and          # No bullish structure
+            volume_decreasing               # Volume declining
+        )
+        
+        if is_obvious_falling_knife:
             # Check for bullish override FIRST
             if bullish_override:
-                logger.info(f"   🚀 [PRE-AI TIMING GATE | BULLISH OVERRIDE] {token_name}: Downtrend BUT close above resistance + volume expansion - PASS")
+                logger.info(f"   🚀 [PRE-AI TIMING GATE | BULLISH OVERRIDE] {token_name}: Falling knife BUT close above resistance + volume expansion - PASS")
                 
                 token_data['pre_ai_timing_gate_analysis'] = {
-                    'lower_low_count': lower_low_count,
+                    'consecutive_lower_lows': max_consecutive,
                     'price_change_5min_pct': price_change_pct,
                     'slope_8min_pct': slope_8,
                     'has_higher_low': has_higher_low,
+                    'volume_decreasing': volume_decreasing,
                     'close_above_resistance': close_above_resistance,
                     'volume_expanding': volume_expanding,
                     'decision': 'PASS_BULLISH_OVERRIDE'
@@ -3114,16 +3149,17 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
                 
                 return True, ""
             
-            # No override - DEFER
-            reason = f"PRE_AI_TIMING_DEFER: Downtrend detected - {lower_low_count} lower-lows, slope={price_change_pct:+.1f}%/5min, {slope_8:+.1f}%/8min, no higher-low"
+            # No override - DEFER (obvious falling knife)
+            reason = f"PRE_AI_TIMING_DEFER: OBVIOUS falling knife - {max_consecutive} consecutive LLs, drop={price_change_pct:+.1f}%/5min, vol declining, no HL"
             logger.warning(f"   🔻 [PRE-AI TIMING GATE | DEFER] {token_name}: {reason}")
             
             # Store analysis for debugging
             token_data['pre_ai_timing_gate_analysis'] = {
-                'lower_low_count': lower_low_count,
+                'consecutive_lower_lows': max_consecutive,
                 'price_change_5min_pct': price_change_pct,
                 'slope_8min_pct': slope_8,
                 'has_higher_low': has_higher_low,
+                'volume_decreasing': volume_decreasing,
                 'close_above_resistance': close_above_resistance,
                 'volume_expanding': volume_expanding,
                 'decision': 'DEFER'
@@ -3133,14 +3169,16 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
             
             return False, reason
         
-        # PASSED - no downtrend detected, proceed to AI
-        logger.info(f"   ✅ [PRE-AI TIMING GATE | PASS] {token_name}: LLs={lower_low_count}, slope={price_change_pct:+.1f}%, HL={has_higher_low}")
+        # PASSED - no obvious falling knife detected, proceed to AI
+        logger.info(f"   ✅ [PRE-AI TIMING GATE | PASS] {token_name}: consecutive_LLs={max_consecutive}, drop={price_change_pct:+.1f}%, HL={has_higher_low}, vol_dec={volume_decreasing}")
         
         token_data['pre_ai_timing_gate_analysis'] = {
-            'lower_low_count': lower_low_count,
+            'consecutive_lower_lows': max_consecutive,
             'price_change_5min_pct': price_change_pct,
             'slope_8min_pct': slope_8,
             'has_higher_low': has_higher_low,
+            'volume_decreasing': volume_decreasing,
+            'is_obvious_falling_knife': is_obvious_falling_knife,
             'decision': 'PASS'
         }
         token_data['pre_ai_timing_defer'] = False
