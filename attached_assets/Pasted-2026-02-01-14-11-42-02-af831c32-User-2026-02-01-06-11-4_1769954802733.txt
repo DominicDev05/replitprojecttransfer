@@ -1,0 +1,88 @@
+2026-02-01 14:11:42.02
+af831c32
+User
+2026-02-01 06:11:42,023 - social_verification - INFO - 📡 TweetScout request: https://api.tweetscout.io/v2/tweets/search with query='CRAFT'
+2026-02-01 14:11:42.20
+af831c32
+User
+2026-02-01 06:11:42,209 - social_verification - WARNING - TweetScout API error 401 for 'CRAFT' on https://api.tweetscout.io/v2/tweets/search: {'message': 'ApiKey required'}
+2026-02-01 14:11:44.69
+af831c32
+User
+2026-02-01 06:11:44,697 - rejection_tracker - INFO - [DB_REJECTION] ✅ Saved: CRAFT | ENTRY_GATES
+2026-02-01 14:11:48.90
+af831c32
+User
+2026-02-01 06:11:48,907 - start_bot - INFO - 📊 [MONITORING STARTUP] Entry data: price=$0.0003177, MC=$313315.15503459476, symbol=CRAFT
+2026-02-01 14:11:49.24
+af831c32
+User
+2026-02-01 06:11:49,248 - token_monitoring_manager - INFO - 🆔 Started monitoring session 5d11a088... for CRAFT
+2026-02-01 14:11:49.25
+af831c32
+User
+2026-02-01 06:11:49,256 - token_monitoring_manager - INFO - 🤖 Using AI-adjusted TP levels for CRAFT: [2.4, 4.0, 6.4]
+2026-02-01 14:11:49.25
+af831c32
+User
+2026-02-01 06:11:49,255 - token_monitoring_manager - INFO - 📊 [SUPPORT TELEMETRY] CRAFT: Support=$0.00030673, Entry=$0.00031770, Above=True
+2026-02-01 14:11:49.25
+af831c32
+User
+2026-02-01 06:11:49,258 - token_monitoring_manager - INFO - 🔍 Started monitoring CRAFT (B887p4K8...)
+2026-02-01 14:11:49.60
+af831c32
+User
+2026-02-01 06:11:49,601 - chart_pattern_saver - INFO - ✅ [MONITORING_SESSION] Saved session for CRAFT (B887p4K8...)
+2026-02-01 14:11:49.60
+af831c32
+User
+2026-02-01 06:11:49,602 - token_monitoring_manager - INFO - 🎯 Started monitoring CRAFT with 3 TP levels
+2026-02-01 14:11:54.71
+af831c32
+User
+2026-02-01 06:11:54,710 - token_monitoring_manager - INFO - 🏆 CRAFT: NEW ATH - Price: $0.00031770, MC: $317,797
+2026-02-01 14:11:59.95
+af831c32
+User
+2026-02-01 06:11:59,957 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for CRAFT (hold)
+2026-02-01 14:12:00.08
+af831c32
+User
+2026-02-01 06:12:00,088 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for CRAFT - row added to ai_exit_decisions table
+2026-02-01 14:12:00.08
+af831c32
+User
+2026-02-01 06:12:00,088 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for CRAFT
+2026-02-01 14:12:00.09
+af831c32
+User
+2026-02-01 06:12:00,091 - token_monitoring_manager - INFO - 🧠 AI Decision for CRAFT: Hold position: strong momentum continues, early in potential move. ROI: +1.4%
+2026-02-01 14:12:33.62
+af831c32
+User
+2026-02-01 06:12:33,626 - token_monitoring_manager - INFO - 🏆 CRAFT: NEW ATH - Price: $0.00031870, MC: $318,709
+2026-02-01 14:13:13.81
+af831c32
+User
+2026-02-01 06:13:13,812 - buy_signal_ai - WARNING - 🚫 FILTERED OUT: CRAFT - Marginal outcome: 0.6% ROI (too small to learn from) (marginal outcome, not learning)
+2026-02-01 14:13:13.82
+af831c32
+User
+2026-02-01 06:13:13,825 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for CRAFT (SELL_SIGNAL)
+2026-02-01 14:13:13.82
+af831c32
+User
+2026-02-01 06:13:13,827 - passive_learning - INFO - 🎓 Started passive learning for CRAFT
+2026-02-01 14:13:13.82
+af831c32
+User
+2026-02-01 06:13:13,827 - passive_learning - INFO - 💾 Passive learning state saved to JSON for CRAFT
+2026-02-01 14:13:13.83
+af831c32
+User
+2026-02-01 06:13:13,829 - token_monitoring_manager - INFO - ⏹️ Stopped monitoring CRAFT: SELL_SIGNAL
+2026-02-01 14:13:14.73
+af831c32
+User
+2026-02-01 06:13:14,731 - passive_learning - INFO - 💾 [DATABASE] Passive learning state INSERTED for CRAFT

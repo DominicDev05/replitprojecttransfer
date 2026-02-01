@@ -1,0 +1,92 @@
+026-02-01 21:31:28.85
+af831c32
+User
+2026-02-01 13:31:28,854 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Moltmint - retry system candidate
+2026-02-01 21:31:28.85
+af831c32
+User
+2026-02-01 13:31:28,854 - start_bot - INFO - ⏰ DEFER RECHECK: Re-evaluating Moltmint - token has aged past 3 minutes
+2026-02-01 21:31:28.85
+af831c32
+User
+2026-02-01 13:31:28,854 - dede - INFO - 🔍 DEDE EVAL: Moltmint (J69WFv8QGDzJ...)
+2026-02-01 21:31:28.85
+af831c32
+User
+2026-02-01 13:31:28,854 - start_bot - ERROR - ❌ DEDE ERROR: Moltmint - 'float' object has no attribute 'get'
+2026-02-01 21:34:29.02
+af831c32
+User
+2026-02-01 13:34:29,026 - start_bot - INFO - ⏰ DEFER READY: Moltmint - now ready for DEDE evaluation
+2026-02-01 21:34:59.31
+af831c32
+User
+2026-02-01 13:34:59,313 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: Moltmint
+2026-02-01 21:34:59.31
+af831c32
+User
+2026-02-01 13:34:59,313 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Moltmint - retry system candidate
+2026-02-01 21:34:59.31
+af831c32
+User
+2026-02-01 13:34:59,317 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for Moltmint - allowing processing
+2026-02-01 21:34:59.31
+af831c32
+User
+2026-02-01 13:34:59,318 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: Moltmint buy sent 31885.3s ago (TTL: 86400s)
+2026-02-01 21:35:14.21
+af831c32
+User
+2026-02-01 13:35:14,213 - dede - INFO - 🔍 DEDE EVAL: Moltmint (J69WFv8QGDzJ...)
+2026-02-01 21:38:17.75
+af831c32
+User
+2026-02-01 13:38:17,752 - start_bot - INFO - ⏰ DEFER READY: Moltmint - now ready for DEDE evaluation
+2026-02-01 21:38:20.44
+af831c32
+User
+2026-02-01 13:38:20,441 - start_bot - INFO - 📅 Updated age for Moltmint: 772.1 min (created_at=1769906769544)
+2026-02-01 21:39:00.04
+af831c32
+User
+2026-02-01 13:39:00,042 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Moltmint - retry system candidate
+2026-02-01 21:42:00.21
+af831c32
+User
+2026-02-01 13:42:00,212 - start_bot - INFO - ⏰ DEFER READY: Moltmint - now ready for DEDE evaluation
+2026-02-01 21:42:04.54
+af831c32
+User
+2026-02-01 13:42:04,542 - start_bot - INFO - 📅 Updated age for Moltmint: 775.8 min (created_at=1769906769544)
+2026-02-01 21:45:31.97
+af831c32
+User
+2026-02-01 13:45:31,978 - start_bot - INFO - ⏰ DEFER READY: Moltmint - now ready for DEDE evaluation
+2026-02-01 21:45:36.63
+af831c32
+User
+2026-02-01 13:45:36,634 - start_bot - INFO - 📅 Updated age for Moltmint: 779.4 min (created_at=1769906769544)
+2026-02-01 21:49:36.41
+af831c32
+User
+2026-02-01 13:49:36,418 - start_bot - INFO - ⏰ DEFER READY: Moltmint - now ready for DEDE evaluation
+2026-02-01 21:49:41.26
+af831c32
+User
+2026-02-01 13:49:41,262 - start_bot - INFO - 📅 Updated age for Moltmint: 783.4 min (created_at=1769906769544)
+2026-02-01 21:53:26.27
+af831c32
+User
+2026-02-01 13:53:26,277 - start_bot - INFO - ⏰ DEFER READY: Moltmint - now ready for DEDE evaluation
+2026-02-01 21:53:31.18
+af831c32
+User
+2026-02-01 13:53:31,184 - start_bot - INFO - 📅 Updated age for Moltmint: 787.3 min (created_at=1769906769544)
+2026-02-01 21:56:55.23
+af831c32
+User
+2026-02-01 13:56:55,231 - start_bot - INFO - ⏰ DEFER READY: Moltmint - now ready for DEDE evaluation
+2026-02-01 22:00:18.95
+af831c32
+User
+2026-02-01 14:00:18,953 - start_bot - INFO - ⏰ DEFER READY: Moltmint - now ready for DEDE evaluation

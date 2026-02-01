@@ -1,0 +1,91 @@
+2026-01-31 22:21:20.89
+af831c32
+User
+2026-01-31 14:21:20,898 - start_bot - INFO - ✅ Social data AVAILABLE for MoltNet: strong (+15% boost)
+2026-01-31 22:21:20.89
+af831c32
+User
+2026-01-31 14:21:20,897 - social_verification - INFO - 📊 METRIC ANALYSIS for MoltNet (Mid-Cap ($250K-$750K, <24h)):
+2026-01-31 22:21:20.89
+af831c32
+User
+2026-01-31 14:21:20,897 - social_verification - INFO - ✅ TIER 1 (3/3 metrics) PASSED for MoltNet (TweetScout: 69 ≥ Required: 35, Need: 2/3)
+2026-01-31 22:21:20.90
+af831c32
+User
+2026-01-31 14:21:20,902 - entry_gates - INFO - 🚪 Evaluating entry gates for MoltNet...
+2026-01-31 22:21:21.83
+af831c32
+User
+2026-01-31 14:21:21,830 - entry_gates - INFO - ✅ RSI Gate [MoltNet]: RSI=56.0 (healthy)
+2026-01-31 22:21:21.83
+af831c32
+User
+2026-01-31 14:21:21,830 - entry_gates - INFO - 🚀 Pump Speed Gate [MoltNet]: 20min=-5.1%, 40min=+8.5%
+2026-01-31 22:21:21.83
+af831c32
+User
+2026-01-31 14:21:21,831 - entry_gates - INFO - ✅ [FALLING_KNIFE_GATE | PASS] MoltNet: Lower-lows=2, change=-1.6%, HL=True
+2026-01-31 22:21:22.07
+af831c32
+User
+2026-01-31 14:21:22,078 - entry_gates - INFO - 🔥 Ignition [MoltNet]: Score=35/100 (E:20 B:0 F:10 S:5)
+2026-01-31 22:21:22.07
+af831c32
+User
+2026-01-31 14:21:22,078 - entry_gates - WARNING - ⚠️ SIZE_DOWN (Ignition): MoltNet - IGNITION_SCORE_LOW: Score 35/100 (need ≥45 for standard, applying SIZE_DOWN) - Entry allowed with reduced size
+2026-01-31 22:21:22.07
+af831c32
+User
+2026-01-31 14:21:22,078 - decision_logger - ERROR - [MoltNet | ENTRY | SUMMARY | ❌ BLOCK] LOW_VOLUME: $4,770 5min vol (1.2% of MC) - need $5,000 or 3.0%
+2026-01-31 22:21:24.04
+af831c32
+User
+2026-01-31 14:21:24,043 - position_manager - INFO - ✅ Saved PositionContext for MoltNet
+2026-01-31 22:21:24.04
+af831c32
+User
+2026-01-31 14:21:24,044 - bulletproof_volume_guard - INFO - ✅ [BULLETPROOF_CLEAN] MoltNet (young, 5.9h): Volume ratio 2.49x, threshold 80.0x, all checks passed
+2026-01-31 22:21:24.04
+af831c32
+User
+2026-01-31 14:21:24,044 - unified_sender - INFO - ✅ [BUY_APPROVED] MoltNet: 40.0% confidence passes 40% threshold
+2026-01-31 22:21:24.04
+af831c32
+User
+2026-01-31 14:21:24,044 - unified_sender - INFO - ✅ [CONSENSUS APPROVED] MoltNet - Both AIs agree
+2026-01-31 22:21:24.11
+af831c32
+User
+2026-01-31 14:21:24,114 - unified_sender - INFO - 📉 SIZE_DOWN: MoltNet position=0.5-1.5% portfolio (SIZE_DOWN) (entry_mode=SIZE_DOWN, penalty=True)
+2026-01-31 22:21:24.11
+af831c32
+User
+2026-01-31 14:21:24,114 - unified_sender - INFO - ✅ [SAFETY_GATE] MoltNet passed all safety checks (security verified, risk score acceptable)
+2026-01-31 22:21:24.11
+af831c32
+User
+2026-01-31 14:21:24,113 - unified_sender - INFO - ✅ [SAFETY_GATE] Fresh liquidity verified: $58,165 for MoltNet
+2026-01-31 22:21:24.11
+af831c32
+User
+2026-01-31 14:21:24,114 - unified_sender - INFO - ✅ [UnifiedSender] Confidence check passed: MoltNet - Confidence 40.0% meets 40% minimum for BUY_SIGNAL
+2026-01-31 22:21:24.11
+af831c32
+User
+🪙 MoltNet ($MOLTNET)
+2026-01-31 22:21:24.65
+af831c32
+User
+{"timestamp": "2026-01-31T14:21:24.651316", "event": "TELEGRAM_SEND", "token_address": "viQoKRGAhKntb1ifCiXETLgSZJwz9RCUFqgRLEkpump", "signal_type": "BUY_SIGNAL", "success": true, "message_preview": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n[✅ CODE v2.0 ACTIVE]\n\n🪙 MoltNet ($MOLTNET)\n📐 viQoKRGAhKntb1ifCiXETLgSZJwz9RCUFqgRLEkpump\n\n💎 Market Cap: $395K\n🕙 Created: 6 hours ago\n📈 5min Vol: $5K\n\n🎯 Market Ca", "error": null, "telegram_response": {"ok": true, "result": {"message_id": 5670, "sender_chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "chat": {"id": -1002949350483, "title": "Ultimate Pump Club", "type": "channel"}, "date": 1769869284, "text": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n✅ CODE v2.0 ACTIVE\n\n🪙 MoltNet ($MOLTNET)\n📐 viQoKRGAhKntb1ifCiXETLgSZJwz9RCUFqgRLEkpump\n\n💎 Market Cap: $395K\n🕙 Created: 6 hours ago\n📈 5min Vol: $5K\n\n🎯 Market Cap Targets\nEntry —> $395K\nMin Target —> $2.2M (5.5x)\nMax Target —> $4.5M (11.5x)\n\n🤖 Signal Analysis:\n• TREND FORMATION: 6h maturity showing sustained interest\n• QUALITY ENGAGEMENT: High social score (85/100) with organic community\n• EXPLOSIVE VOLUME: 1% of market cap traded in 5 minutes\n• ADEQUATE BACKING: $58K liquidity for medium-sized trades\n\n🧠 AI Reasoning: ❌ REJECTED (40% confidence - too risky)\n\nWhy MoltNet failed:\n1. bearish chart patterns: catastrophicdump\n2. minor security concerns\n\n🎲 Strategy: High Growth\n📊 Position Size: 0.5-1.5% portfolio (SIZEDOWN)\n⏰ Time Horizon: 2-7 days\n📈 Entry: 🚀 IMMEDIATE ENTRY - High volume confirms strong interest\n\n⚠️ Risk Level: 🔴🔴⚪⚪⚪\n🎯 AI Confidence: 40%\n\n💰 Buy on Raydium", "entities": [{"offset": 73, "length": 8, "type": "cashtag"}, {"offset": 671, "length": 100, "type": "italic"}]}}}
+2026-01-31 22:21:24.93
+af831c32
+User
+2026-01-31 14:21:24,931 - bulletproof_dedup - INFO - ✅ GLOBAL TRACKING: MoltNet marked as sent
+2026-01-31 22:21:24.93
+af831c32
+User
+2026-01-31 14:21:24,933 - bulletproof_dedup - INFO - ✅ PROCESS TRACKING: MoltNet marked as sent by PID 16
+2026-01-31 22:21:24.93
+af831c32
+User

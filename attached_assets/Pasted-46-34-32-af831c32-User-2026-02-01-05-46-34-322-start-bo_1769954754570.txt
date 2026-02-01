@@ -1,0 +1,84 @@
+46:34.32
+af831c32
+User
+2026-02-01 05:46:34,322 - start_bot - ERROR - ❌ DEDE ERROR: Open.fun - 'float' object has no attribute 'get'
+2026-02-01 13:46:34.32
+af831c32
+User
+2026-02-01 05:46:34,322 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Open.fun - retry system candidate
+2026-02-01 13:46:34.32
+af831c32
+User
+2026-02-01 05:46:34,322 - start_bot - INFO - 🔍 DEDE EVAL: Open.fun - running quality gate evaluation
+2026-02-01 13:46:34.32
+af831c32
+User
+2026-02-01 05:46:34,322 - dede - INFO - 🔍 DEDE EVAL: Open.fun (Ha3AoVAZBuq8...)
+2026-02-01 13:46:34.32
+af831c32
+User
+2026-02-01 05:46:34,322 - start_bot - INFO - ⏰ DEFER RECHECK: Re-evaluating Open.fun - token has aged past 3 minutes
+2026-02-01 13:47:06.07
+af831c32
+User
+2026-02-01 05:47:06,071 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Open.fun: MC=$171,960, Liquidity=$37,037 (Ratio: 4.6x)
+2026-02-01 13:47:43.01
+af831c32
+User
+2026-02-01 05:47:43,012 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Open.fun: MC=$143,052, Liquidity=$33,785 (Ratio: 4.2x)
+2026-02-01 13:47:43.85
+af831c32
+User
+2026-02-01 05:47:43,853 - token_monitoring_manager - INFO - 💾 [DATABASE] Token: Open.fun (Ha3AoVAZBuq8...)
+2026-02-01 13:47:44.13
+af831c32
+User
+2026-02-01 05:47:44,137 - token_monitoring_manager - INFO - 🚨 [TRACE] About to call signal_bus.send_full_exit for Open.fun
+2026-02-01 13:47:44.13
+af831c32
+User
+2026-02-01 05:47:44,137 - token_monitoring_manager - INFO - 📊 [AI_CONFIDENCE DEBUG] Open.fun SELL signal: ai_confidence from state = 80.0
+2026-02-01 13:47:44.13
+af831c32
+User
+2026-02-01 05:47:44,138 - unified_sender - INFO - ✅ [ACTIVE_POSITION] Bypassing safety checks for Open.fun - already monitoring
+2026-02-01 13:47:44.13
+af831c32
+User
+2026-02-01 05:47:44,137 - unified_sender - INFO - [Open.fun | TELEGRAM | SEND_EXIT | 🔴 SELL]
+2026-02-01 13:47:44.14
+af831c32
+User
+📉 **Open.fun** (OPEN)
+2026-02-01 13:47:44.51
+af831c32
+User
+{"timestamp": "2026-02-01T05:47:44.510658", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "SELL_SIGNAL", "success": false, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **Open.fun** (OPEN)\n📊 **Final ROI**: -17.1% (0.8x)\n🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT\n⏱️ **Monitored**: 0.0 hours\n\n🔗 **Contract*", "error": "API_ERROR_400", "telegram_response": null}
+2026-02-01 13:47:44.76
+af831c32
+User
+2026-02-01 05:47:44,767 - unified_sender - ERROR - ❌ [UnifiedSender] Failed to send exit signal: Open.fun
+2026-02-01 13:47:44.76
+af831c32
+User
+2026-02-01 05:47:44,767 - unified_sender - WARNING - 🔓 [PRE_MARK_REMOVED] SELL signal pre-mark removed for Open.fun (in-memory + bulletproof)
+2026-02-01 13:47:45.66
+af831c32
+User
+2026-02-01 05:47:45,662 - token_monitoring_manager - INFO - 🗑️ Removed Open.fun from active monitors
+2026-02-01 13:47:45.66
+af831c32
+User
+2026-02-01 05:47:45,662 - token_monitoring_manager - INFO - ⏹️ Cancelled monitoring task for Open.fun
+2026-02-01 13:47:45.66
+af831c32
+User
+2026-02-01 05:47:45,661 - token_monitoring_manager - INFO - ✅ SAFE SIGNAL: SELL signal sent for Open.fun (from active monitoring)
+2026-02-01 13:47:45.66
+af831c32
+User
+2026-02-01 05:47:45,663 - token_monitoring_manager - INFO - 🛑 MONITORING TERMINATED IMMEDIATELY: Open.fun
+2026-02-01 13:47:46.02
+af831c32
+User
+2026-02-01 05:47:46,025 - token_monitoring_manager - INFO - 🔄 Reloading AI learning data after Open.fun exit...

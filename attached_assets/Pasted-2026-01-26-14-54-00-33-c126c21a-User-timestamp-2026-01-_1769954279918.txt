@@ -1,0 +1,84 @@
+2026-01-26 14:54:00.33
+c126c21a
+User
+{"timestamp": "2026-01-26T06:54:00.333824", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": false, "message_preview": "💰 **TAKE PROFIT SIGNAL** 💰\n\n📈 **PENGY** (Pengy)\n📊 **Final ROI**: +3.7% (1.0x)\n🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT\n⏱️ **Monitored**: 0.0 hours\n\n🔗 **Contr", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-26 19:20:30.04
+c126c21a
+User
+{"timestamp": "2026-01-26T11:20:30.039486", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": false, "message_preview": "💰 **TAKE PROFIT SIGNAL** 💰\n\n📈 **John Daghita** (Lick)\n📊 **Final ROI**: +5.6% (1.1x)\n🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT\n⏱️ **Monitored**: 0.0 hours\n\n🔗 *", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-26 20:06:50.46
+c126c21a
+User
+{"timestamp": "2026-01-26T12:06:50.465959", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "SELL_SIGNAL", "success": false, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **BULLFIREX** (BULLFIREX)\n📊 **Final ROI**: -25.4% (0.7x)\n🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B HARD STOP: ROI -25.4% <= -22.0% → FULL EXIT\n⏱️ **Monitored**: 0.0 hours\n\n🔗 **Contra", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-27 01:18:19.90
+c126c21a
+User
+{"timestamp": "2026-01-26T17:18:19.901519", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "SELL_SIGNAL", "success": false, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **NASDAWG** (NASDAWG)\n📊 **Final ROI**: -8.1% (0.9x)\n🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT\n⏱️ **Monitored**: 0.0 hours\n\n🔗 **Contract", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-27 17:30:45.05
+c126c21a
+User
+{"timestamp": "2026-01-27T09:30:45.053786", "event": "TELEGRAM_SEND", "token_address": "5hyKDiwhTcg9pKndE3w21qnMpJ969SC91Z2EsVxJpump", "signal_type": "BUY_SIGNAL", "success": false, "message_preview": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n[✅ CODE v2.0 ACTIVE]\n\n🪙 DIAMOND INU ($DIAMONDINU)\n📐 5hyKDiwhTcg9pKndE3w21qnMpJ969SC91Z2EsVxJpump\n\n💎 Market Cap: $154K\n🕙 Created: 1 hour ago\n📈 5min Vol: $6K\n\n🎯 Ma", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-27 21:20:59.52
+c126c21a
+User
+{"timestamp": "2026-01-27T13:20:59.527523", "event": "TELEGRAM_SEND", "token_address": "HJCXTQ45yxjMfRco2Fcho1fHkvm2nCNjdbZha1efpump", "signal_type": "BUY_SIGNAL", "success": false, "message_preview": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Penglana ($PENGLANA)\n📐 HJCXTQ45yxjMfRco2Fcho1fHkvm2nCNjdbZha1efpump\n\n💎 Market Cap: $286K\n🕙 Created: 1 hour ago\n📈 5min Vol: $71K\n\n🎯 Market", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-30 05:23:52.28
+5c54d798
+User
+{"timestamp": "2026-01-29T21:23:52.281405", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": false, "message_preview": "💰 **TAKE PROFIT SIGNAL** 💰\n\n📈 **just put the fries in the bag** (fries)\n📊 **Final ROI**: +24.6% (1.2x)\n🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT\n⏱️ **Monitore", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-30 10:21:06.60
+5c54d798
+User
+{"timestamp": "2026-01-30T02:21:06.601923", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "SELL_SIGNAL", "success": false, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **WIF HEADBAND** (WIFBAND)\n📊 **Final ROI**: -0.8% (1.0x)\n🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT\n⏱️ **Monitored**: 0.0 hours\n\n🔗 **Con", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-30 11:05:16.94
+5c54d798
+User
+{"timestamp": "2026-01-30T03:05:16.941996", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "SELL_SIGNAL", "success": false, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **Elon coin ** (Elon)\n📊 **Final ROI**: -12.0% (0.9x)\n🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT\n⏱️ **Monitored**: 0.0 hours\n\n🔗 **Contrac", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-30 13:55:21.69
+5c54d798
+User
+{"timestamp": "2026-01-30T05:55:21.698173", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": false, "message_preview": "💰 **TAKE PROFIT SIGNAL** 💰\n\n📈 **Chungus Life** (chungus)\n📊 **Final ROI**: +1.7% (1.0x)\n🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT\n⏱️ **Monitored**: 0.0 hours\n\n", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-30 14:08:46.90
+5c54d798
+User
+{"timestamp": "2026-01-30T06:08:46.900260", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "TAKE_PROFIT", "success": false, "message_preview": "💰 **TAKE PROFIT SIGNAL** 💰\n\n📈 **PEACE** (PEACE)\n📊 **Final ROI**: +0.8% (1.0x)\n🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT\n⏱️ **Monitored**: 0.0 hours\n\n🔗 **Contr", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-30 15:34:01.97
+5c54d798
+User
+{"timestamp": "2026-01-30T07:34:01.971287", "event": "TELEGRAM_SEND", "token_address": "FHmF8Twyu2xYoQg22ZVmJAS1HvHfJ2iutHoSZQz7pump", "signal_type": "BUY_SIGNAL", "success": false, "message_preview": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Luna The Cryptonaut ($LUNACRYPTO)\n📐 FHmF8Twyu2xYoQg22ZVmJAS1HvHfJ2iutHoSZQz7pump\n\n💎 Market Cap: $332K\n🕙 Created: 5 hours ago\n📈 5min Vol: ", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-30 19:41:26.80
+5c54d798
+User
+{"timestamp": "2026-01-30T11:41:26.803302", "event": "TELEGRAM_SEND", "token_address": "7GCxHtUttri1gNdt8Asa8DC72DQbiFNrN43ALjptpump", "signal_type": "BUY_SIGNAL", "success": false, "message_preview": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n[✅ CODE v2.0 ACTIVE]\n\n🪙 DARKFLOBI ($DARKFLOBI)\n📐 7GCxHtUttri1gNdt8Asa8DC72DQbiFNrN43ALjptpump\n\n💎 Market Cap: $89K\n🕙 Created: 1 hour ago\n📈 5min Vol: $4K\n\n🎯 Market", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-30 20:37:16.94
+5c54d798
+User
+{"timestamp": "2026-01-30T12:37:16.943371", "event": "TELEGRAM_SEND", "token_address": "63WH2jJfz95fa1cCg2D87WGpDgXNkhk2bJ7f6y6Spump", "signal_type": "BUY_SIGNAL", "success": false, "message_preview": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n[✅ CODE v2.0 ACTIVE]\n\n🪙 krab ($KRAB)\n📐 63WH2jJfz95fa1cCg2D87WGpDgXNkhk2bJ7f6y6Spump\n\n💎 Market Cap: $193K\n🕙 Created: 3 hours ago\n📈 5min Vol: $5K\n\n🎯 Market Cap Tar", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-31 12:58:42.65
+ed6d255c
+User
+{"timestamp": "2026-01-31T04:58:42.655394", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "SELL_SIGNAL", "success": false, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **Molt Donald Trump** (MDT)\n📊 **Final ROI**: -6.6% (0.9x)\n🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT\n⏱️ **Monitored**: 0.0 hours\n\n🔗 **Co", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-31 14:17:36.98
+ed6d255c
+User
+{"timestamp": "2026-01-31T06:17:36.983716", "event": "TELEGRAM_SEND", "token_address": "ErpqjLSbezTjhw1VjUqyuspTdqTR3rxuKRTD3bNpump", "signal_type": "BUY_SIGNAL", "success": false, "message_preview": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n[✅ CODE v2.0 ACTIVE]\n\n🪙 OpenClaw Jarvis ($JARVIS)\n📐 ErpqjLSbezTjhw1VjUqyuspTdqTR3rxuKRTD3bNpump\n\n💎 Market Cap: $161K\n🕙 Created: 1 hour ago\n📈 5min Vol: $3K\n\n🎯 Mar", "error": "API_ERROR_400", "telegram_response": null}
+2026-01-31 21:59:04.45
+af831c32
+User
+{"timestamp": "2026-01-31T13:59:04.456488", "event": "TELEGRAM_SEND", "token_address": "viQoKRGAhKntb1ifCiXETLgSZJwz9RCUFqgRLEkpump", "signal_type": "BUY_SIGNAL", "success": false, "message_preview": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n[✅ CODE v2.0 ACTIVE]\n\n🪙 MoltNet ($MOLTNET)\n📐 viQoKRGAhKntb1ifCiXETLgSZJwz9RCUFqgRLEkpump\n\n💎 Market Cap: $384K\n🕙 Created: 6 hours ago\n📈 5min Vol: $10K\n\n🎯 Market C", "error": "API_ERROR_400", "telegram_response": null}
+2026-02-01 08:11:09.42
+af831c32
+User
+{"timestamp": "2026-02-01T00:11:09.419911", "event": "TELEGRAM_SEND", "token_address": "5f2KbZjnJEnPpW5JqY53mv2cDH7MLixUUgxCFnLBpump", "signal_type": "BUY_SIGNAL", "success": false, "message_preview": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n[✅ CODE v2.0 ACTIVE]\n\n🪙 GreenlandSilverBank ($GSBANK)\n📐 5f2KbZjnJEnPpW5JqY53mv2cDH7MLixUUgxCFnLBpump\n\n💎 Market Cap: $259K\n🕙 Created: 3 hours ago\n📈 5min Vol: $5K\n", "error": "API_ERROR_400", "telegram_response": null}
+2026-02-01 13:47:44.51
+af831c32
+User
+{"timestamp": "2026-02-01T05:47:44.510658", "event": "TELEGRAM_SEND", "token_address": "UNKNOWN", "signal_type": "SELL_SIGNAL", "success": false, "message_preview": "🚨 **SELL SIGNAL** 🚨\n\n📉 **Open.fun** (OPEN)\n📊 **Final ROI**: -17.1% (0.8x)\n🔻 **Reason**: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT\n⏱️ **Monitored**: 0.0 hours\n\n🔗 **Contract*", "error": "API_ERROR_400", "telegram_response": null}
+2026-02-01 19:30:19.21
+af831c32
+User
+{"timestamp": "2026-02-01T11:30:19.212749", "event": "TELEGRAM_SEND", "token_address": "CcYCAx8NzB45yGJT29pxHW1JJ8EHfDLFifkUd7Vxpump", "signal_type": "BUY_SIGNAL", "success": false, "message_preview": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n[✅ CODE v2.0 ACTIVE]\n\n🪙 Smoking Chicken Fish ($SCF)\n📐 CcYCAx8NzB45yGJT29pxHW1JJ8EHfDLFifkUd7Vxpump\n\n💎 Market Cap: $360K\n🕙 Created: 6 hours ago\n📈 5min Vol: $30K\n\n", "error": "API_ERROR_400", "telegram_response": null}
+2026-02-01 21:08:18.99
+af831c32
+User
+{"timestamp": "2026-02-01T13:08:18.998115", "event": "TELEGRAM_SEND", "token_address": "YdAdyWmSXnoPSCdi2aH7wdis1jBPkSFuR5HGB8tpump", "signal_type": "BUY_SIGNAL", "success": false, "message_preview": "🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨\n[✅ CODE v2.0 ACTIVE]\n\n🪙 MOLTBLOX GAME ($MOLTBLOX)\n📐 YdAdyWmSXnoPSCdi2aH7wdis1jBPkSFuR5HGB8tpump\n\n💎 Market Cap: $193K\n🕙 Created: 1 hour ago\n📈 5min Vol: $29K\n\n🎯 Ma", "error": "API_ERROR_400", "telegram_response": null}

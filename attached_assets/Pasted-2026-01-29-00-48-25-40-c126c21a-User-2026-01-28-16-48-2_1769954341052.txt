@@ -1,0 +1,96 @@
+2026-01-29 00:48:25.40
+c126c21a
+User
+2026-01-28 16:48:25,403 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 2191, in _send_telegram_message
+2026-01-29 00:48:25.40
+c126c21a
+User
+success = await self._send_telegram_message(message)
+2026-01-29 13:59:41.95
+5c54d798
+User
+File "/home/runner/workspace/unified_sender.py", line 2190, in _send_telegram_message
+2026-01-29 13:59:41.95
+5c54d798
+User
+[2026-01-29 04:19:02] 🚨 TELEGRAM SEND TRACED [unified_sender.py/_send_telegram_message] 🚨
+2026-01-30 11:05:16.58
+5c54d798
+User
+2026-01-30 03:05:16,579 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 2191, in _send_telegram_message
+2026-01-30 11:05:16.58
+5c54d798
+User
+success = await self._send_telegram_message(message)
+2026-01-30 14:08:46.52
+5c54d798
+User
+success = await self._send_telegram_message(message)
+2026-01-30 14:08:46.52
+5c54d798
+User
+2026-01-30 06:08:46,523 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 2191, in _send_telegram_message
+2026-01-30 15:34:01.61
+5c54d798
+User
+2026-01-30 07:34:01,612 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 2191, in _send_telegram_message
+2026-01-30 15:34:01.61
+5c54d798
+User
+success = await self._send_telegram_message(message, conviction=conviction_score)
+2026-01-30 20:37:16.56
+5c54d798
+User
+success = await self._send_telegram_message(message, conviction=conviction_score)
+2026-01-30 20:37:16.56
+5c54d798
+User
+2026-01-30 12:37:16,567 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 2191, in _send_telegram_message
+2026-01-31 12:58:42.28
+ed6d255c
+User
+2026-01-31 04:58:42,284 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 2191, in _send_telegram_message
+2026-01-31 12:58:42.28
+ed6d255c
+User
+success = await self._send_telegram_message(message)
+2026-01-31 21:54:10.40
+af831c32
+User
+success = await self._send_telegram_message(message, conviction=conviction_score)
+2026-01-31 21:59:04.08
+af831c32
+User
+2026-01-31 13:59:04,083 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 2191, in _send_telegram_message
+2026-01-31 22:21:24.11
+af831c32
+User
+success = await self._send_telegram_message(message, conviction=conviction_score)
+2026-02-01 08:11:09.05
+af831c32
+User
+success = await self._send_telegram_message(message, conviction=conviction_score)
+2026-02-01 08:11:09.05
+af831c32
+User
+2026-02-01 00:11:09,052 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 2191, in _send_telegram_message
+2026-02-01 13:47:44.14
+af831c32
+User
+2026-02-01 05:47:44,142 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 2191, in _send_telegram_message
+2026-02-01 13:47:44.14
+af831c32
+User
+success = await self._send_telegram_message(message)
+2026-02-01 18:01:09.25
+af831c32
+User
+success = await self._send_telegram_message(message, conviction=conviction_score)
+2026-02-01 19:30:18.84
+af831c32
+User
+2026-02-01 11:30:18,844 - telegram_interceptor - INFO - File "/home/runner/workspace/unified_sender.py", line 2191, in _send_telegram_message
+2026-02-01 19:30:18.84
+af831c32
+User
+success = await self._send_telegram_message(message, conviction=conviction_score)

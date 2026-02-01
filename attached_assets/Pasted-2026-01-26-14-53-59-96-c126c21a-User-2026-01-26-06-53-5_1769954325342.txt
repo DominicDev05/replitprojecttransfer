@@ -1,0 +1,96 @@
+2026-01-26 14:53:59.96
+c126c21a
+User
+2026-01-26 06:53:59,965 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 2497, in _send_sell_signal
+2026-01-26 14:53:59.96
+c126c21a
+User
+await self.manager._send_sell_signal(
+2026-01-26 19:20:29.67
+c126c21a
+User
+await self.manager._send_sell_signal(
+2026-01-26 19:20:29.67
+c126c21a
+User
+2026-01-26 11:20:29,671 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 2497, in _send_sell_signal
+2026-01-26 20:06:49.51
+c126c21a
+User
+2026-01-26 12:06:49,513 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for BULLFIREX at -25.4%, reason: 🎯 LAYERED EXIT: MODE_B HARD STOP: ROI -25.4% <= -22.0% → FULL EXIT, percent_to_exit=100%
+2026-01-26 20:06:50.08
+c126c21a
+User
+await self.manager._send_sell_signal(
+2026-01-26 20:06:50.08
+c126c21a
+User
+2026-01-26 12:06:50,082 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 2497, in _send_sell_signal
+2026-01-27 01:18:19.52
+c126c21a
+User
+await self.manager._send_sell_signal(
+2026-01-27 01:18:19.52
+c126c21a
+User
+2026-01-26 17:18:19,527 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 2497, in _send_sell_signal
+2026-01-29 00:48:24.91
+c126c21a
+User
+2026-01-28 16:48:24,916 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for Pokémon Booster Box at 21.5%, reason: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT, percent_to_exit=100%
+2026-01-29 00:48:25.40
+c126c21a
+User
+await self.manager._send_sell_signal(
+2026-01-29 00:48:25.40
+c126c21a
+User
+2026-01-28 16:48:25,403 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 2497, in _send_sell_signal
+2026-01-29 13:59:41.95
+5c54d798
+User
+2026-01-29 05:59:41,951 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for Nobody is coming to save you at 1.7%, reason: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT, percent_to_exit=100%
+2026-01-30 05:23:51.91
+5c54d798
+User
+await self.manager._send_sell_signal(
+2026-01-30 05:23:51.91
+5c54d798
+User
+2026-01-29 21:23:51,914 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 2778, in _send_sell_signal
+2026-01-30 11:05:16.57
+5c54d798
+User
+await self.manager._send_sell_signal(
+2026-01-30 11:05:16.58
+5c54d798
+User
+2026-01-30 03:05:16,579 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 2778, in _send_sell_signal
+2026-01-30 13:33:48.60
+5c54d798
+User
+2026-01-30 05:33:48,604 - token_monitoring_manager - INFO - 🚨 [TRACE] _send_sell_signal CALLED for Moltbot Jarvis at 1.2%, reason: 🎯 LAYERED EXIT: MODE_B STRUCTURE BREAK: 2 closes below HL → FULL EXIT, percent_to_exit=100%
+2026-01-30 14:08:46.52
+5c54d798
+User
+2026-01-30 06:08:46,523 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 2778, in _send_sell_signal
+2026-01-30 14:08:46.52
+5c54d798
+User
+await self.manager._send_sell_signal(
+2026-01-31 12:58:42.28
+ed6d255c
+User
+2026-01-31 04:58:42,284 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 2778, in _send_sell_signal
+2026-01-31 12:58:42.28
+ed6d255c
+User
+await self.manager._send_sell_signal(
+2026-02-01 13:47:44.14
+af831c32
+User
+await self.manager._send_sell_signal(
+2026-02-01 13:47:44.14
+af831c32
+User
+2026-02-01 05:47:44,142 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 2778, in _send_sell_signal

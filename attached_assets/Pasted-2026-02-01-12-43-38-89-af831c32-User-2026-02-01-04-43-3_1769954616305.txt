@@ -1,0 +1,88 @@
+2026-02-01 12:43:38.89
+af831c32
+User
+2026-02-01 04:43:38,894 - start_bot - INFO - 💾 [DATABASE] Token: Moltmint (J69WFv8QGDzJ...)
+2026-02-01 12:43:39.48
+af831c32
+User
+2026-02-01 04:43:39,480 - unified_sender - INFO - Token: Moltmint, Session: d15e52ae-cad...
+2026-02-01 12:43:39.55
+af831c32
+User
+2026-02-01 04:43:39,554 - start_bot - INFO - ✅ Processed token: Moltmint
+2026-02-01 12:43:44.87
+af831c32
+User
+2026-02-01 04:43:44,872 - ai_exit_decision_engine - INFO - [DB] 📝 Attempting to save AI decision for Moltmint (hold)
+2026-02-01 12:43:45.06
+af831c32
+User
+2026-02-01 04:43:45,068 - ai_exit_decision_engine - INFO - [DB] ✅ SAVE SUCCESSFUL for Moltmint - row added to ai_exit_decisions table
+2026-02-01 12:43:45.06
+af831c32
+User
+2026-02-01 04:43:45,068 - ai_decision_database_queries - INFO - ✅ AI decision saved to database: hold for Moltmint
+2026-02-01 12:43:45.07
+af831c32
+User
+2026-02-01 04:43:45,070 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] Moltmint → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.66
+2026-02-01 12:43:45.07
+af831c32
+User
+2026-02-01 04:43:45,070 - token_monitoring_manager - INFO - 🧠 AI Decision for Moltmint: Hold position: early in potential move. ROI: +-1.1%
+2026-02-01 12:44:18.70
+af831c32
+User
+2026-02-01 04:44:18,705 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Moltmint: MC=$140,064, Liquidity=$34,020 (Ratio: 4.1x)
+2026-02-01 12:44:18.70
+af831c32
+User
+2026-02-01 04:44:18,705 - token_monitoring_manager - INFO - 💰 Moltmint: -27.6% ROI ($0.00014000) | MC: $140,064
+2026-02-01 12:44:18.70
+af831c32
+User
+2026-02-01 04:44:18,705 - token_monitoring_manager - WARNING - ⚠️ [SUPPORT BREAK TIMER] Moltmint: Started - 26.5% below support $0.00019047
+2026-02-01 12:44:18.71
+af831c32
+User
+2026-02-01 04:44:18,711 - token_monitoring_manager - INFO - ⏳ FAILSAFE_SKIPPED: Moltmint - in cooldown (1min < 45min)
+2026-02-01 12:44:34.34
+af831c32
+User
+2026-02-01 04:44:34,348 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Moltmint: MC=$140,064, Liquidity=$34,020 (Ratio: 4.1x)
+2026-02-01 12:44:34.34
+af831c32
+User
+2026-02-01 04:44:34,348 - token_monitoring_manager - INFO - 💰 Moltmint: -27.6% ROI ($0.00014000) | MC: $140,064
+2026-02-01 12:44:50.10
+af831c32
+User
+2026-02-01 04:44:50,107 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for Moltmint: MC=$138,463, Liquidity=$33,831 (Ratio: 4.1x)
+2026-02-01 12:44:50.10
+af831c32
+User
+2026-02-01 04:44:50,107 - token_monitoring_manager - INFO - 💰 Moltmint: -28.4% ROI ($0.00013840) | MC: $138,463
+2026-02-01 12:44:50.11
+af831c32
+User
+2026-02-01 04:44:50,115 - token_monitoring_manager - INFO - ⏳ FAILSAFE_SKIPPED: Moltmint - in cooldown (1min < 45min)
+2026-02-01 12:44:53.82
+af831c32
+User
+2026-02-01 04:44:53,822 - token_monitoring_manager - INFO - 🎓 AI systems updated - next signal will use Moltmint outcome data
+2026-02-01 12:44:53.82
+af831c32
+User
+2026-02-01 04:44:53,823 - exit_strategy_ai - INFO - 📊 Monitoring complete: Moltmint final ROI -28.4% (max 0.0%)
+2026-02-01 12:44:54.21
+af831c32
+User
+2026-02-01 04:44:54,218 - buy_signal_ai - INFO - 📚 AI LEARNING: Moltmint - 📉 Loss (Clear loss: -28.4%)
+2026-02-01 12:44:54.23
+af831c32
+User
+2026-02-01 04:44:54,232 - token_monitoring_manager - INFO - ✅ Fallback AI learning recorded for Moltmint (SELL_SIGNAL)
+2026-02-01 12:44:54.23
+af831c32
+User
+2026-02-01 04:44:54,234 - passive_learning - INFO - 💾 Passive learning state saved to JSON for Moltmint

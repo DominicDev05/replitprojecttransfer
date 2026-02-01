@@ -1,0 +1,84 @@
+2026-01-26 02:47:03.19
+f4d99bed
+User
+2026-01-25 18:47:03,192 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 1077, in _check_take_profit_signals
+2026-01-26 14:53:59.96
+c126c21a
+User
+await self._check_take_profit_signals()
+2026-01-26 14:53:59.96
+c126c21a
+User
+2026-01-26 06:53:59,964 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 1077, in _check_take_profit_signals
+2026-01-26 19:20:29.67
+c126c21a
+User
+await self._check_take_profit_signals()
+2026-01-26 19:20:29.67
+c126c21a
+User
+2026-01-26 11:20:29,671 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 1077, in _check_take_profit_signals
+2026-01-26 20:06:50.08
+c126c21a
+User
+await self._check_take_profit_signals()
+2026-01-26 20:06:50.08
+c126c21a
+User
+2026-01-26 12:06:50,082 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 1077, in _check_take_profit_signals
+2026-01-27 01:18:19.52
+c126c21a
+User
+2026-01-26 17:18:19,527 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 1077, in _check_take_profit_signals
+2026-01-27 01:18:19.52
+c126c21a
+User
+await self._check_take_profit_signals()
+2026-01-29 00:48:25.40
+c126c21a
+User
+await self._check_take_profit_signals()
+2026-01-29 00:48:25.40
+c126c21a
+User
+2026-01-28 16:48:25,403 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 1077, in _check_take_profit_signals
+2026-01-30 05:23:51.91
+5c54d798
+User
+2026-01-29 21:23:51,914 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 1358, in _check_take_profit_signals
+2026-01-30 05:23:51.91
+5c54d798
+User
+await self._check_take_profit_signals()
+2026-01-30 11:05:16.57
+5c54d798
+User
+2026-01-30 03:05:16,579 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 1358, in _check_take_profit_signals
+2026-01-30 11:05:16.57
+5c54d798
+User
+await self._check_take_profit_signals()
+2026-01-30 14:08:46.52
+5c54d798
+User
+await self._check_take_profit_signals()
+2026-01-30 14:08:46.52
+5c54d798
+User
+2026-01-30 06:08:46,523 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 1358, in _check_take_profit_signals
+2026-01-31 12:58:42.28
+ed6d255c
+User
+await self._check_take_profit_signals()
+2026-01-31 12:58:42.28
+ed6d255c
+User
+2026-01-31 04:58:42,283 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 1358, in _check_take_profit_signals
+2026-02-01 13:47:44.14
+af831c32
+User
+2026-02-01 05:47:44,142 - telegram_interceptor - INFO - File "/home/runner/workspace/token_monitoring_manager.py", line 1358, in _check_take_profit_signals
+2026-02-01 13:47:44.14
+af831c32
+User
+await self._check_take_profit_signals()

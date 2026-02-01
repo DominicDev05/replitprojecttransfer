@@ -1,0 +1,92 @@
+2026-01-31 22:21:24.93
+af831c32
+User
+2026-01-31 14:21:24,933 - unified_sender - INFO - ✅ [UnifiedSender] BULLETPROOF tracking: buy for MoltNet marked across all processes
+2026-01-31 22:21:25.34
+af831c32
+User
+2026-01-31 14:21:25,341 - offline_resistant_tracker - INFO - ✅ Persistent log tracking successful for MoltNet_1769869285
+2026-01-31 22:21:25.34
+af831c32
+User
+2026-01-31 14:21:25,344 - offline_resistant_tracker - INFO - ✅ Atomic temp file tracking successful for MoltNet_1769869285
+2026-01-31 22:21:25.35
+af831c32
+User
+2026-01-31 14:21:25,351 - offline_resistant_tracker - INFO - ✅ Multiple backup tracking successful for MoltNet_1769869285
+2026-01-31 22:21:25.35
+af831c32
+User
+2026-01-31 14:21:25,354 - offline_resistant_tracker - INFO - ✅ Immediate sync successful for MoltNet_1769869285
+2026-01-31 22:21:26.69
+af831c32
+User
+2026-01-31 14:21:26,690 - unified_sender - INFO - ✅ [UnifiedSender] Enhanced buy signal sent: MoltNet (LEARNING, Score: 6, AI: 40.0%, Category: LOW_CONFIDENCE)
+2026-01-31 22:21:27.65
+af831c32
+User
+2026-01-31 14:21:27,657 - start_bot - INFO - 🔍 [MONITORING STARTUP] Attempting to start monitoring for MoltNet (signal_type=LEARNING)
+2026-01-31 22:21:29.08
+af831c32
+User
+2026-01-31 14:21:29,085 - start_bot - INFO - ✅ [MONITORING STARTUP] SUCCESS! AI monitoring ACTIVE for MoltNet
+2026-01-31 22:21:29.98
+af831c32
+User
+2026-01-31 14:21:29,980 - start_bot - INFO - 💾 [DATABASE] Token: MoltNet (viQoKRGAhKnt...)
+2026-01-31 22:21:30.22
+af831c32
+User
+2026-01-31 14:21:30,225 - start_bot - INFO - ✅ Processed token: MoltNet
+2026-01-31 22:21:40.51
+af831c32
+User
+2026-01-31 14:21:40,518 - ai_exit_decision_engine - INFO - 🎯 [FINAL EXIT DECISION] MoltNet → ACTION: HOLD, EXIT %: 0%, CONFIDENCE: 0.92
+2026-01-31 22:22:14.10
+af831c32
+User
+2026-01-31 14:22:14,101 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MoltNet: MC=$390,089, Liquidity=$57,795 (Ratio: 6.7x)
+2026-01-31 22:22:50.96
+af831c32
+User
+2026-01-31 14:22:50,968 - dexscreener_data_verifier - INFO - ✅ DexScreener data retrieved for MoltNet: MC=$422,093, Liquidity=$60,085 (Ratio: 7.0x)
+2026-01-31 22:22:54.08
+af831c32
+User
+2026-01-31 14:22:54,087 - token_monitoring_manager - INFO - 🔄 Reloading AI learning data after MoltNet exit...
+2026-01-31 22:22:54.08
+af831c32
+User
+2026-01-31 14:22:54,086 - berlin_hourly_scheduler - INFO - 📊 Recording ROI: MoltNet at +6.7%
+2026-01-31 22:22:54.08
+af831c32
+User
+2026-01-31 14:22:54,087 - hourly_metrics_db - INFO - 📊 Logging exit ROI: MoltNet at +6.7%
+2026-01-31 22:22:54.54
+af831c32
+User
+2026-01-31 14:22:54,540 - token_monitoring_manager - INFO - 🎓 AI systems updated - next signal will use MoltNet outcome data
+2026-02-01 01:58:08.53
+af831c32
+User
+2026-01-31 17:58:08,539 - solana_tracker_discovery - INFO - ✅ ACCEPTED PUMP.FUN TOKEN: MoltNet (dexId: pumpfun-amm)
+2026-02-01 01:58:10.15
+af831c32
+User
+2026-01-31 17:58:10,153 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating MoltNet - retry system candidate
+2026-02-01 01:58:10.15
+af831c32
+User
+2026-01-31 17:58:10,154 - start_bot - INFO - 🔄 RETRY: Processing retry candidate: MoltNet
+2026-02-01 01:58:10.15
+af831c32
+User
+2026-01-31 17:58:10,155 - token_retry_system - INFO - 🆕 [RetrySystem] First attempt for MoltNet - allowing processing
+2026-02-01 01:58:10.15
+af831c32
+User
+2026-01-31 17:58:10,156 - bulletproof_dedup - INFO - 🚫 BULLETPROOF DUPLICATE BLOCKED: MoltNet buy sent 13005.2s ago (TTL: 86400s)
+2026-02-01 01:58:10.15
+af831c32
+User
+2026-01-31 17:58:10,157 - start_bot - INFO - ⏭️ EARLY FILTER: MoltNet already has signal sent - skipping expensive processing
