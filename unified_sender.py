@@ -2140,6 +2140,55 @@ class TelegramSignalService:
             logger.error(f"❌ [UnifiedSender] Error sending buy signal for {token_name}: {e}")
             return False
     
+    def _escape_markdown(self, text: str) -> str:
+        """
+        Escape special Markdown characters that break Telegram parsing.
+        This fixes API_ERROR_400 caused by unbalanced or special chars in token names.
+        """
+        if not text:
+            return text
+        special_chars = ['_', '*', '[', ']', '(', ')', '~', '`', '>', '#', '+', '-', '=', '|', '{', '}', '.', '!']
+        escaped = text
+        for char in special_chars:
+            escaped = escaped.replace(char, '\\' + char)
+        return escaped
+    
+    def _sanitize_message_for_telegram(self, message: str) -> str:
+        """
+        Sanitize message to prevent Telegram Markdown parsing errors.
+        Strategy: Keep intentional formatting, escape problematic content in dynamic fields.
+        
+        FIX for API_ERROR_400: Token names with special chars like Open.fun, CRAFT_v2, etc.
+        """
+        import re
+        
+        try:
+            lines = message.split('\n')
+            sanitized_lines = []
+            
+            for line in lines:
+                if '**' in line and ('📈' in line or '📉' in line or '🪙' in line):
+                    parts = line.split('**')
+                    if len(parts) >= 3:
+                        sanitized_parts = []
+                        for i, part in enumerate(parts):
+                            if i % 2 == 1:
+                                safe_part = part.replace('_', ' ').replace('[', '(').replace(']', ')').replace('`', "'")
+                                sanitized_parts.append(safe_part)
+                            else:
+                                sanitized_parts.append(part)
+                        line = '**'.join(sanitized_parts)
+                
+                if '`' in line and 'Contract' in line:
+                    line = line.replace('`', '')
+                    
+                sanitized_lines.append(line)
+            
+            return '\n'.join(sanitized_lines)
+        except Exception as e:
+            logger.warning(f"⚠️ Message sanitization failed: {e}, using original")
+            return message
+    
     async def _send_telegram_message(self, message: str, conviction: Optional[int] = None) -> bool:
         """Send message directly via Telegram Bot API with 3-layer logging"""
         from utils.signal_logger import log_telegram_send
@@ -2167,6 +2216,9 @@ class TelegramSignalService:
             logger.error(f"🚨 BLOCKED MESSAGE PREVIEW: {message[:200]}...")
             log_telegram_send(token_id, decision, False, message, error="LEGACY_PATTERN_BLOCKED", conviction=conviction)
             return False
+        
+        # 🔥 FIX Feb 1, 2026: Sanitize message to prevent Markdown parsing errors (API_ERROR_400)
+        sanitized_message = self._sanitize_message_for_telegram(message)
             
         try:
             import requests
@@ -2180,15 +2232,28 @@ class TelegramSignalService:
                 return False
             
             url = f"https://api.telegram.org/bot{bot_token}/sendMessage"
+            
+            # 🔥 FIX Feb 1, 2026: Try Markdown first, fallback to plain text if it fails
             data = {
                 "chat_id": channel_id,
-                "text": message,
+                "text": sanitized_message,
                 "parse_mode": "Markdown",
                 "disable_web_page_preview": True
             }
             
             debug_trace()
             response = requests.post(url, data=data, timeout=30)
+            
+            # 🔥 FIX Feb 1, 2026: If Markdown fails, retry without parse_mode
+            if response.status_code == 400:
+                logger.warning(f"⚠️ [UnifiedSender] Markdown parsing failed, retrying without formatting...")
+                plain_message = message.replace('**', '').replace('`', '')
+                data_plain = {
+                    "chat_id": channel_id,
+                    "text": plain_message,
+                    "disable_web_page_preview": True
+                }
+                response = requests.post(url, data=data_plain, timeout=30)
             
             if response.status_code == 200:
                 logger.info("✅ [UnifiedSender] Message sent successfully via Telegram API")

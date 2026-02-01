@@ -40,6 +40,19 @@ from enum import Enum
 
 logger = logging.getLogger(__name__)
 
+# 🔥 Feb 1, 2026: Import DipClassifier for behavior-based exit intelligence
+DIP_CLASSIFIER_AVAILABLE = False
+dip_classifier = None
+DipState = None
+try:
+    from dip_classifier import dip_classifier as _dip_classifier, DipState as _DipState
+    dip_classifier = _dip_classifier
+    DipState = _DipState
+    DIP_CLASSIFIER_AVAILABLE = True
+    logger.info("✅ DipClassifier loaded - Behavior-based exit intelligence active")
+except ImportError as e:
+    logger.warning(f"⚠️ DipClassifier not available: {e}")
+
 
 class ExitLayer(Enum):
     LAYER0_AUTOPILOT = "LAYER0_AUTOPILOT"
@@ -291,8 +304,11 @@ class LayeredExitSystem:
         # 🔥 Jan 17, 2026: MODE B VOLATILITY-AWARE EXIT CONFIG (Expert recommendation)
         # MODE B tokens are valid but volatile - don't kill them at -15%/-17%
         # 🔧 Jan 23, 2026: Added post-TP tightening (Expert recommendation)
+        # 🔥 Feb 1, 2026: MAJOR OVERHAUL - Behavior-based exits, not magnitude-based
+        # Expert recommendation: Exit based on "is it getting worse?" not "is it down X%?"
         self.mode_b_config = {
-            'hl_break_count_required': 2,      # Require 2x HL break before exit
+            'hl_break_count_required': 5,      # 🔥 Feb 1: Increased from 2 to 5 (was too aggressive)
+            'stabilization_window_minutes': 15,  # 🔥 Feb 1: No exits during first 15 min except catastrophic
             'drawdown_roi_threshold': 60.0,    # Only use drawdown exit after +60% ROI
             'max_drawdown_from_peak': 30.0,    # -30% from local high after +60% ROI
             'support_reclaim_window_sec': 300,  # 5 min window for support reclaim
@@ -818,19 +834,20 @@ class LayeredExitSystem:
     ) -> Optional[LayerDecision]:
         """
         🔥 MODE B VOLATILITY-AWARE EXITS (Jan 17, 2026) - Expert recommendation
+        🔥 Feb 1, 2026: MAJOR OVERHAUL - Behavior-based exits, not magnitude-based
         
         MODE B tokens are structurally valid but volatile.
-        They should NOT die at -15%/-17% automatically like MODE A.
+        They should NOT die at -15%/-17%/-22% during NORMAL VOLATILITY.
         
-        Exit Triggers (more lenient than before):
-        1. 2x HL break (consecutive closes below higher low) → EXIT
-        2. -30% from local high AFTER +60% ROI was reached → EXIT
-        3. -22% ROI absolute hard stop (kept as safety net)
+        Expert recommendation: "Is this getting worse?" NOT "Is it down X%?"
         
-        Volatility Protection:
-        - Track support reclaim history
-        - Allow ONE volatility reset if support is reclaimed after dip
-        - Cooldown period is replaced by structure-aware monitoring
+        NEW EXIT PHILOSOPHY (Feb 1, 2026):
+        1. STABILIZATION WINDOW (first 15 min): NO exits except catastrophic
+        2. BEHAVIOR-BASED EXITS: Use DipClassifier to detect FAILURE state
+        3. STRUCTURE BREAK: Require 5 candles (not 2) to confirm
+        4. -50% ABSOLUTE FLOOR: Replaces -22% (memecoins routinely dip 20-30%)
+        
+        This fixes MoltNet, Moltmint, Open.fun premature exits.
         """
         config = self.mode_b_config
         
@@ -848,21 +865,211 @@ class LayeredExitSystem:
         
         signals = []
         
+        # Calculate minutes held
+        minutes_held = (time.time() - state.entered_at) / 60 if state.entered_at > 0 else 0
+        stabilization_window = config.get('stabilization_window_minutes', 15)
+        
         # =========================================================================
-        # CHECK 1: ABSOLUTE HARD STOP (-22%) - Non-negotiable safety net
+        # 🔥 Feb 1, 2026: STABILIZATION WINDOW CHECK (FIRST 15 MINUTES)
+        # During stabilization: ONLY catastrophic exits allowed:
+        # - ROI <= -50% (catastrophic price drop)
+        # - Liquidity collapse (>40% drop)
+        # - Holder exodus (>20% drop)
+        # - Rug detection signals
         # =========================================================================
-        hard_threshold = self.hybrid_stop_config['mode_b_hard_threshold']  # -22%
-        if current_roi <= hard_threshold:
-            signals.append(f"HARD_STOP: ROI {current_roi:.1f}% <= {hard_threshold}%")
-            logger.warning(f"🔴 [MODE_B] {token_name}: HARD STOP at ROI {current_roi:.1f}% (absolute floor)")
+        in_stabilization_window = minutes_held < stabilization_window
+        
+        if in_stabilization_window:
+            logger.debug(f"⏳ [MODE_B] {token_name}: In stabilization window ({minutes_held:.1f}/{stabilization_window}min) - only catastrophic exits allowed")
+            
+            # CHECK 1: Catastrophic price drop (-50%)
+            catastrophic_threshold = -50.0
+            if current_roi <= catastrophic_threshold:
+                signals.append(f"CATASTROPHIC_STOP: ROI {current_roi:.1f}% <= {catastrophic_threshold}% during stabilization")
+                logger.error(f"🚨 [MODE_B] {token_name}: CATASTROPHIC STOP at {current_roi:.1f}% (even during stabilization)")
+                
+                try:
+                    from decision_logger import DecisionLogger
+                    DecisionLogger.exit_force(
+                        token_id=token_name,
+                        roi=current_roi,
+                        token_age_minutes=int(minutes_held),
+                        details={"mode": "MODE_B_CATASTROPHIC", "threshold": catastrophic_threshold}
+                    )
+                except ImportError:
+                    pass
+                
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=signals,
+                    reason=f"MODE_B CATASTROPHIC: ROI {current_roi:.1f}% <= {catastrophic_threshold}% → EMERGENCY EXIT",
+                    bypass_hold=True
+                )
+            
+            # CHECK 2: Liquidity collapse (>40% drop from entry)
+            liquidity_drop = chart_analysis.get('liquidity_change_pct', 0)
+            if liquidity_drop <= -40:
+                signals.append(f"LIQUIDITY_COLLAPSE: Liquidity dropped {liquidity_drop:.1f}% during stabilization")
+                logger.error(f"🚨 [MODE_B] {token_name}: LIQUIDITY COLLAPSE ({liquidity_drop:.1f}%) - bypassing stabilization window")
+                
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=signals,
+                    reason=f"MODE_B LIQUIDITY COLLAPSE: {liquidity_drop:.1f}% drop → EMERGENCY EXIT",
+                    bypass_hold=True
+                )
+            
+            # CHECK 3: Holder exodus (>20% drop)
+            holder_change = chart_analysis.get('holder_change_pct', 0)
+            if holder_change <= -20:
+                signals.append(f"HOLDER_EXODUS: Holders dropped {holder_change:.1f}% during stabilization")
+                logger.error(f"🚨 [MODE_B] {token_name}: HOLDER EXODUS ({holder_change:.1f}%) - bypassing stabilization window")
+                
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=signals,
+                    reason=f"MODE_B HOLDER EXODUS: {holder_change:.1f}% drop → EMERGENCY EXIT",
+                    bypass_hold=True
+                )
+            
+            # CHECK 4: Rug detection flags
+            is_rug_detected = chart_analysis.get('rug_detected', False) or chart_analysis.get('honeypot_detected', False)
+            if is_rug_detected:
+                signals.append("RUG_DETECTED: Rug/honeypot signals during stabilization")
+                logger.error(f"🚨 [MODE_B] {token_name}: RUG DETECTED - bypassing stabilization window")
+                
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=signals,
+                    reason=f"MODE_B RUG DETECTED → EMERGENCY EXIT",
+                    bypass_hold=True
+                )
+            
+            # No catastrophic signals - continue holding during stabilization window
+            return None
+        
+        # =========================================================================
+        # 🔥 Feb 1, 2026: BEHAVIOR-BASED EXIT CHECK (DipClassifier)
+        # Only exit if DipClassifier says FAILURE (2+ failure signals)
+        # =========================================================================
+        dip_state_is_failure = False
+        dip_classifier_available_for_token = False
+        
+        if DIP_CLASSIFIER_AVAILABLE and dip_classifier is not None:
+            try:
+                candles = chart_analysis.get('candles', [])
+                
+                # Fallback: if candles missing, we can't use DipClassifier
+                if not candles or len(candles) < 5:
+                    logger.debug(f"⚠️ [MODE_B] {token_name}: Insufficient candles ({len(candles) if candles else 0}), using legacy logic")
+                else:
+                    dip_classifier_available_for_token = True
+                    classification = dip_classifier.classify(
+                        token_address=token_address,
+                        current_price=current_price,
+                        entry_price=tracking_state.entry_price if tracking_state else current_price,
+                        candles=candles,
+                        current_roi=current_roi,
+                        minutes_held=minutes_held
+                    )
+                    
+                    # Track if we're in failure state (for behavioral floor check)
+                    dip_state_is_failure = (classification.state == DipState.FAILURE)
+                    
+                    if dip_state_is_failure and classification.should_exit:
+                        signals.append(f"DIP_CLASSIFIER_FAILURE: {classification.failure_signals} failure signals")
+                        signals.extend(classification.reasons)
+                        logger.warning(f"🔴 [MODE_B] {token_name}: DipClassifier FAILURE state - {classification.reasons}")
+                        
+                        try:
+                            from decision_logger import DecisionLogger
+                            DecisionLogger.exit_force(
+                                token_id=token_name,
+                                roi=current_roi,
+                                token_age_minutes=int(minutes_held),
+                                details={
+                                    "mode": "MODE_B_DIP_FAILURE",
+                                    "failure_signals": classification.failure_signals,
+                                    "recovery_signals": classification.recovery_signals,
+                                    "reasons": classification.reasons
+                                }
+                            )
+                        except ImportError:
+                            pass
+                        
+                        return LayerDecision(
+                            layer=ExitLayer.LAYER3_DEFENSIVE,
+                            action=ExitAction.FULL_EXIT,
+                            triggered=True,
+                            signals_fired=signals,
+                            reason=f"MODE_B DIP FAILURE: Behavior-based exit ({classification.failure_signals} failure signals) → FULL EXIT",
+                            bypass_hold=True
+                        )
+                    else:
+                        logger.debug(f"🟢 [MODE_B] {token_name}: DipClassifier state={classification.state.value}, NOT exiting (failure={classification.failure_signals}, recovery={classification.recovery_signals})")
+            except Exception as e:
+                logger.warning(f"⚠️ [MODE_B] {token_name}: DipClassifier error: {e}, falling back to legacy logic")
+        
+        # =========================================================================
+        # CHECK 1: GRADUATED STOPS (-35% with failure behavior, -50% absolute)
+        # 🔥 Feb 1, 2026: Raised from -22% to -35%/-50% (memecoins need room)
+        # -35% exits ONLY if DipClassifier shows failure OR candles unavailable
+        # =========================================================================
+        absolute_floor = -50.0  # Absolute maximum loss - always exit
+        behavioral_floor = -35.0  # Exit at -35% only if also showing failure behavior
+        
+        # BEHAVIORAL FLOOR: Exit at -35% if showing failure behavior
+        if current_roi <= behavioral_floor and current_roi > absolute_floor:
+            # Only exit at -35% if DipClassifier shows FAILURE or wasn't available
+            should_exit_at_behavioral = dip_state_is_failure or not dip_classifier_available_for_token
+            
+            if should_exit_at_behavioral:
+                reason_suffix = "with FAILURE behavior" if dip_state_is_failure else "(fallback: no candles for DipClassifier)"
+                signals.append(f"BEHAVIORAL_FLOOR: ROI {current_roi:.1f}% <= {behavioral_floor}% {reason_suffix}")
+                logger.warning(f"🔴 [MODE_B] {token_name}: BEHAVIORAL FLOOR at {current_roi:.1f}% {reason_suffix}")
+                
+                try:
+                    from decision_logger import DecisionLogger
+                    DecisionLogger.exit_force(
+                        token_id=token_name,
+                        roi=current_roi,
+                        token_age_minutes=int(minutes_held),
+                        details={"mode": "MODE_B_BEHAVIORAL_FLOOR", "threshold": behavioral_floor, "dip_failure": dip_state_is_failure}
+                    )
+                except ImportError:
+                    pass
+                
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=signals,
+                    reason=f"MODE_B BEHAVIORAL FLOOR: ROI {current_roi:.1f}% <= {behavioral_floor}% {reason_suffix} → FULL EXIT",
+                    bypass_hold=True
+                )
+            else:
+                logger.debug(f"🟡 [MODE_B] {token_name}: At {current_roi:.1f}% but DipClassifier NOT showing failure - holding (waiting for recovery)")
+        
+        # ABSOLUTE FLOOR: Always exit at -50%
+        if current_roi <= absolute_floor:
+            signals.append(f"ABSOLUTE_FLOOR: ROI {current_roi:.1f}% <= {absolute_floor}%")
+            logger.error(f"🚨 [MODE_B] {token_name}: ABSOLUTE FLOOR HIT at {current_roi:.1f}%")
             
             try:
                 from decision_logger import DecisionLogger
                 DecisionLogger.exit_force(
                     token_id=token_name,
                     roi=current_roi,
-                    token_age_minutes=0,
-                    details={"mode": "MODE_B_HARD_STOP", "threshold": hard_threshold}
+                    token_age_minutes=int(minutes_held),
+                    details={"mode": "MODE_B_ABSOLUTE_FLOOR", "threshold": absolute_floor}
                 )
             except ImportError:
                 pass
@@ -872,12 +1079,13 @@ class LayeredExitSystem:
                 action=ExitAction.FULL_EXIT,
                 triggered=True,
                 signals_fired=signals,
-                reason=f"MODE_B HARD STOP: ROI {current_roi:.1f}% <= {hard_threshold}% → FULL EXIT",
+                reason=f"MODE_B ABSOLUTE FLOOR: ROI {current_roi:.1f}% <= {absolute_floor}% → FULL EXIT",
                 bypass_hold=True
             )
         
         # =========================================================================
-        # CHECK 2: STRUCTURE BREAK (2x HL break)
+        # CHECK 2: STRUCTURE BREAK (5x HL break - increased from 2)
+        # 🔥 Feb 1, 2026: Increased from 2 to 5 candles to confirm real breakdown
         # =========================================================================
         last_hl = chart_analysis.get('last_higher_low', 0) or chart_analysis.get('nearest_support', 0)
         if last_hl > 0:
@@ -893,14 +1101,14 @@ class LayeredExitSystem:
                 logger.info(f"🟢 [MODE_B] {token_name}: Support reclaimed (reclaim #{state.support_reclaim_count})")
                 
                 # Use volatility reset if available
-                if config.get('allow_volatility_reset', True) and state.hl_break_count == 1:
+                if config.get('allow_volatility_reset', True) and state.hl_break_count <= 2:
                     state.volatility_reset_used = True
                     state.hl_break_count = 0
                     logger.info(f"🔄 [MODE_B] {token_name}: Volatility reset used - HL break count cleared")
             
             state.hl_break_count = 0
         
-        hl_break_required = config.get('hl_break_count_required', 2)
+        hl_break_required = config.get('hl_break_count_required', 5)  # 🔥 Feb 1: Changed from 2 to 5
         if state.hl_break_count >= hl_break_required:
             signals.append(f"HL_BREAK: {state.hl_break_count} consecutive closes below HL ({state.last_hl_price:.8f})")
             logger.warning(f"🛑 [MODE_B] {token_name}: STRUCTURE BREAK - {state.hl_break_count}x closes below HL")
@@ -910,7 +1118,7 @@ class LayeredExitSystem:
                 DecisionLogger.exit_force(
                     token_id=token_name,
                     roi=current_roi,
-                    token_age_minutes=0,
+                    token_age_minutes=int(minutes_held),
                     details={"mode": "MODE_B_HL_BREAK", "hl_breaks": state.hl_break_count}
                 )
             except ImportError:
