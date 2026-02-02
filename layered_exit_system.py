@@ -870,6 +870,18 @@ class LayeredExitSystem:
         stabilization_window = config.get('stabilization_window_minutes', 15)
         
         # =========================================================================
+        # 🔥 Feb 2, 2026: "WAS PROFITABLE" PROTECTION (fixes LOLITA, Juice premature exits)
+        # Once a token reaches +30%+, it has EARNED TRUST
+        # Don't allow full exit while still profitable - only partial exits/trailing
+        # =========================================================================
+        proven_winner_threshold = 30.0  # Token must have reached +30% to be "proven"
+        is_proven_winner = state.local_high_roi >= proven_winner_threshold
+        is_still_profitable = current_roi > 0
+        
+        if is_proven_winner and is_still_profitable:
+            logger.debug(f"🏆 [MODE_B] {token_name}: PROVEN WINNER protection active (max ROI was +{state.local_high_roi:.1f}%, currently +{current_roi:.1f}%) - full exits blocked while profitable")
+        
+        # =========================================================================
         # 🔥 Feb 1, 2026: STABILIZATION WINDOW CHECK (FIRST 15 MINUTES)
         # During stabilization: ONLY catastrophic exits allowed:
         # - ROI <= -50% (catastrophic price drop)
@@ -985,34 +997,39 @@ class LayeredExitSystem:
                     dip_state_is_failure = (classification.state == DipState.FAILURE)
                     
                     if dip_state_is_failure and classification.should_exit:
-                        signals.append(f"DIP_CLASSIFIER_FAILURE: {classification.failure_signals} failure signals")
-                        signals.extend(classification.reasons)
-                        logger.warning(f"🔴 [MODE_B] {token_name}: DipClassifier FAILURE state - {classification.reasons}")
-                        
-                        try:
-                            from decision_logger import DecisionLogger
-                            DecisionLogger.exit_force(
-                                token_id=token_name,
-                                roi=current_roi,
-                                token_age_minutes=int(minutes_held),
-                                details={
-                                    "mode": "MODE_B_DIP_FAILURE",
-                                    "failure_signals": classification.failure_signals,
-                                    "recovery_signals": classification.recovery_signals,
-                                    "reasons": classification.reasons
-                                }
+                        # 🔥 Feb 2: Check proven winner protection before exiting
+                        if is_proven_winner and is_still_profitable:
+                            logger.info(f"🏆 [MODE_B] {token_name}: DIP FAILURE blocked - Proven winner (max +{state.local_high_roi:.1f}%) still profitable at +{current_roi:.1f}%")
+                            # Don't exit - proven winner protection takes precedence
+                        else:
+                            signals.append(f"DIP_CLASSIFIER_FAILURE: {classification.failure_signals} failure signals")
+                            signals.extend(classification.reasons)
+                            logger.warning(f"🔴 [MODE_B] {token_name}: DipClassifier FAILURE state - {classification.reasons}")
+                            
+                            try:
+                                from decision_logger import DecisionLogger
+                                DecisionLogger.exit_force(
+                                    token_id=token_name,
+                                    roi=current_roi,
+                                    token_age_minutes=int(minutes_held),
+                                    details={
+                                        "mode": "MODE_B_DIP_FAILURE",
+                                        "failure_signals": classification.failure_signals,
+                                        "recovery_signals": classification.recovery_signals,
+                                        "reasons": classification.reasons
+                                    }
+                                )
+                            except ImportError:
+                                pass
+                            
+                            return LayerDecision(
+                                layer=ExitLayer.LAYER3_DEFENSIVE,
+                                action=ExitAction.FULL_EXIT,
+                                triggered=True,
+                                signals_fired=signals,
+                                reason=f"MODE_B DIP FAILURE: Behavior-based exit ({classification.failure_signals} failure signals) → FULL EXIT",
+                                bypass_hold=True
                             )
-                        except ImportError:
-                            pass
-                        
-                        return LayerDecision(
-                            layer=ExitLayer.LAYER3_DEFENSIVE,
-                            action=ExitAction.FULL_EXIT,
-                            triggered=True,
-                            signals_fired=signals,
-                            reason=f"MODE_B DIP FAILURE: Behavior-based exit ({classification.failure_signals} failure signals) → FULL EXIT",
-                            bypass_hold=True
-                        )
                     else:
                         logger.debug(f"🟢 [MODE_B] {token_name}: DipClassifier state={classification.state.value}, NOT exiting (failure={classification.failure_signals}, recovery={classification.recovery_signals})")
             except Exception as e:
@@ -1110,28 +1127,59 @@ class LayeredExitSystem:
         
         hl_break_required = config.get('hl_break_count_required', 5)  # 🔥 Feb 1: Changed from 2 to 5
         if state.hl_break_count >= hl_break_required:
-            signals.append(f"HL_BREAK: {state.hl_break_count} consecutive closes below HL ({state.last_hl_price:.8f})")
-            logger.warning(f"🛑 [MODE_B] {token_name}: STRUCTURE BREAK - {state.hl_break_count}x closes below HL")
+            # =========================================================================
+            # 🔥 Feb 2, 2026: EXPANSION STATE PROTECTION (fixes LOLITA bug)
+            # If token is in EXPANSION state (higher highs, volume up), DO NOT exit
+            # Structure break should never fire on clearly bullish tokens
+            # =========================================================================
+            dip_state_is_expansion = False
+            if DIP_CLASSIFIER_AVAILABLE and dip_classifier is not None:
+                try:
+                    candles = chart_analysis.get('candles', [])
+                    if candles and len(candles) >= 5:
+                        classification = dip_classifier.classify(
+                            token_address=token_address,
+                            current_price=current_price,
+                            entry_price=tracking_state.entry_price if tracking_state else current_price,
+                            candles=candles,
+                            current_roi=current_roi,
+                            minutes_held=minutes_held
+                        )
+                        if classification.state == DipState.EXPANSION:
+                            dip_state_is_expansion = True
+                except Exception as e:
+                    logger.debug(f"DipClassifier check for EXPANSION failed: {e}")
             
-            try:
-                from decision_logger import DecisionLogger
-                DecisionLogger.exit_force(
-                    token_id=token_name,
-                    roi=current_roi,
-                    token_age_minutes=int(minutes_held),
-                    details={"mode": "MODE_B_HL_BREAK", "hl_breaks": state.hl_break_count}
+            if dip_state_is_expansion:
+                logger.info(f"🛡️ [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Token is in EXPANSION state (higher highs, volume up)")
+                # Don't exit - token is still bullish despite HL break count
+            elif is_proven_winner and is_still_profitable:
+                # 🔥 Feb 2: Proven winner protection - don't full exit while profitable
+                logger.info(f"🏆 [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Proven winner (max +{state.local_high_roi:.1f}%) still profitable at +{current_roi:.1f}%")
+                # Don't exit - this token has earned trust, wait until it goes negative
+            else:
+                signals.append(f"HL_BREAK: {state.hl_break_count} consecutive closes below HL ({state.last_hl_price:.8f})")
+                logger.warning(f"🛑 [MODE_B] {token_name}: STRUCTURE BREAK - {state.hl_break_count}x closes below HL")
+                
+                try:
+                    from decision_logger import DecisionLogger
+                    DecisionLogger.exit_force(
+                        token_id=token_name,
+                        roi=current_roi,
+                        token_age_minutes=int(minutes_held),
+                        details={"mode": "MODE_B_HL_BREAK", "hl_breaks": state.hl_break_count}
+                    )
+                except ImportError:
+                    pass
+                
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=signals,
+                    reason=f"MODE_B STRUCTURE BREAK: {state.hl_break_count} closes below HL → FULL EXIT",
+                    bypass_hold=True
                 )
-            except ImportError:
-                pass
-            
-            return LayerDecision(
-                layer=ExitLayer.LAYER3_DEFENSIVE,
-                action=ExitAction.FULL_EXIT,
-                triggered=True,
-                signals_fired=signals,
-                reason=f"MODE_B STRUCTURE BREAK: {state.hl_break_count} closes below HL → FULL EXIT",
-                bypass_hold=True
-            )
         
         # =========================================================================
         # CHECK 3: DRAWDOWN FROM PEAK (after reaching +60% ROI)

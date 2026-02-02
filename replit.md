@@ -95,3 +95,33 @@ The system uses Flask with an event-driven, queue-based architecture, incorporat
 -   **AsyncIO**: Asynchronous processing.
 -   **Requests Library**: HTTP client operations.
 -   **PostgreSQL**: Persistent data storage.
+
+## Recent Changes
+
+### Feb 2, 2026 - Exit System Improvements (Expert-Approved)
+Based on analysis of 10 tokens over 24 hours (PUMPLIFE, CLAW, Goyim, Pussycoin, FIRE, LOLITA, Epstein Inu, Juice, SOL2, Chucky, Epstein Trump).
+
+**1. EXPANSION State Protection (fixes LOLITA bug)**:
+- Structure break exit is BLOCKED if DipClassifier shows EXPANSION state
+- Prevents exiting bullish tokens making higher-highs
+
+**2. "Was Profitable" Protection (fixes LOLITA, Juice)**:
+- Once a token reaches +30% ROI, it is marked as a "proven winner"
+- Proven winners: NO full exit allowed while ROI > 0
+- Only partial exits and trailing stops for proven winners
+
+**3. Bearish Structure Entry Filter (fixes CLAW, Pussycoin, SOL2)**:
+- Detects "under bearish trendline" pattern using proxy:
+  - 3+ consecutive lower-highs
+  - Price below declining 20-candle moving average (2%+ below, MA declining 3%+)
+- DEFER entries (not block) when bearish structure detected
+- Has bullish override for V-reversals
+
+### Feb 1, 2026 - Behavior-Based Exit System
+- DipClassifier module for behavior-based dip classification
+- 15-minute stabilization window (only catastrophic exits allowed)
+- Raised stops from -22% to -35%/-50% graduated system
+- Structure break increased from 2 to 5 candles
+
+### Jan 31, 2026 - Telegram Fix
+- Message sanitization and fallback to plain text for API reliability

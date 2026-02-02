@@ -3074,6 +3074,51 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
                 break
         
         # ============================================
+        # CHECK 3.5: BEARISH STRUCTURE FILTER (Feb 2, 2026)
+        # 🔥 NEW: Detect "under bearish trendline" pattern
+        # Expert observation: CLAW, Pussycoin, SOL2, Epstein Inu all entered
+        # under dominant bearish trendlines and only pumped AFTER breaking them
+        # 
+        # Proxy for trendline detection (simpler than diagonal lines):
+        # - 3+ consecutive lower-highs in last 10 candles
+        # - Price below 20-candle MA with negative slope
+        # ============================================
+        consecutive_lower_highs = 0
+        max_consecutive_lh = 0
+        for i in range(1, len(highs)):
+            if highs[i] > 0 and highs[i-1] > 0 and highs[i] < highs[i-1] * 0.99:  # 1% tolerance
+                consecutive_lower_highs += 1
+                max_consecutive_lh = max(max_consecutive_lh, consecutive_lower_highs)
+            else:
+                consecutive_lower_highs = 0  # Reset on non-lower-high
+        
+        has_bearish_structure = max_consecutive_lh >= 3  # 3+ consecutive lower-highs
+        
+        # Check if price is below declining moving average (20-candle MA per expert spec)
+        price_below_declining_ma = False
+        if len(closes) >= 15:  # Need enough candles for 20-period analysis
+            # Calculate moving average (use available candles, up to 20)
+            ma_period = min(20, len(closes))
+            ma_current = sum(closes[-ma_period:]) / ma_period
+            
+            # Calculate older MA for slope
+            older_period = min(10, len(closes) - 5)
+            if older_period > 0 and len(closes) >= older_period + 5:
+                ma_older = sum(closes[-(older_period + 5):-5]) / older_period
+            else:
+                ma_older = ma_current
+            
+            current_price = closes[-1] if closes else 0
+            if ma_current > 0 and ma_older > 0:
+                ma_slope = ((ma_current - ma_older) / ma_older) * 100
+                # Price below declining MA = bearish
+                if current_price < ma_current * 0.98 and ma_slope < -3:  # Below MA by 2%+ and MA declining 3%+
+                    price_below_declining_ma = True
+        
+        # Combine: bearish structure = lower-highs + below declining MA
+        is_under_bearish_trendline = has_bearish_structure and price_below_declining_ma
+        
+        # ============================================
         # CHECK 4: BULLISH OVERRIDE (Jan 30, 2026)
         # Close above resistance + volume expansion = true trend shift
         # ============================================
@@ -3113,14 +3158,21 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
                 volume_decreasing = True
         
         # ============================================
-        # DECISION: DEFER ONLY ON OBVIOUS FALLING KNIVES
-        # 🔧 Jan 31, 2026: Relaxed - all 4 conditions must be met
+        # DECISION: DEFER ON OBVIOUS FALLING KNIVES OR BEARISH STRUCTURE
+        # 🔧 Jan 31, 2026: Relaxed - all 4 conditions must be met for falling knife
+        # 🔥 Feb 2, 2026: Added bearish structure filter for trendline detection
         # ============================================
-        # DEFER ONLY IF:
+        # DEFER IF:
+        # PATTERN 1 (Falling Knife):
         # - 3+ consecutive lower-lows (severe, not messy chop)
         # - 8-10% drop (significant, not normal pullback)
         # - No higher-low (no bullish structure)
         # - Volume decreasing (no buying pressure)
+        # 
+        # PATTERN 2 (Under Bearish Trendline) - NEW Feb 2:
+        # - 3+ consecutive lower-highs
+        # - Price below declining moving average
+        # 
         # UNLESS: bullish override (close above resistance + volume expanding)
         
         is_obvious_falling_knife = (
@@ -3130,16 +3182,26 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
             volume_decreasing               # Volume declining
         )
         
-        if is_obvious_falling_knife:
+        # 🔥 Feb 2, 2026: NEW - Defer if under bearish trendline structure
+        is_bearish_entry = is_under_bearish_trendline and not has_higher_low
+        
+        # Determine if we should DEFER (either pattern)
+        should_defer = is_obvious_falling_knife or is_bearish_entry
+        
+        if should_defer:
             # Check for bullish override FIRST
             if bullish_override:
-                logger.info(f"   🚀 [PRE-AI TIMING GATE | BULLISH OVERRIDE] {token_name}: Falling knife BUT close above resistance + volume expansion - PASS")
+                override_reason = "Falling knife" if is_obvious_falling_knife else "Bearish structure"
+                logger.info(f"   🚀 [PRE-AI TIMING GATE | BULLISH OVERRIDE] {token_name}: {override_reason} BUT close above resistance + volume expansion - PASS")
                 
                 token_data['pre_ai_timing_gate_analysis'] = {
                     'consecutive_lower_lows': max_consecutive,
+                    'consecutive_lower_highs': max_consecutive_lh,
                     'price_change_5min_pct': price_change_pct,
                     'slope_8min_pct': slope_8,
                     'has_higher_low': has_higher_low,
+                    'has_bearish_structure': has_bearish_structure,
+                    'is_under_bearish_trendline': is_under_bearish_trendline,
                     'volume_decreasing': volume_decreasing,
                     'close_above_resistance': close_above_resistance,
                     'volume_expanding': volume_expanding,
@@ -3149,19 +3211,28 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
                 
                 return True, ""
             
-            # No override - DEFER (obvious falling knife)
-            reason = f"PRE_AI_TIMING_DEFER: OBVIOUS falling knife - {max_consecutive} consecutive LLs, drop={price_change_pct:+.1f}%/5min, vol declining, no HL"
+            # No override - DEFER
+            if is_obvious_falling_knife:
+                reason = f"PRE_AI_TIMING_DEFER: OBVIOUS falling knife - {max_consecutive} consecutive LLs, drop={price_change_pct:+.1f}%/5min, vol declining, no HL"
+            else:
+                reason = f"PRE_AI_TIMING_DEFER: BEARISH STRUCTURE - {max_consecutive_lh} consecutive lower-highs, price below declining MA, no HL (pattern: CLAW/Pussycoin/SOL2)"
+            
             logger.warning(f"   🔻 [PRE-AI TIMING GATE | DEFER] {token_name}: {reason}")
             
             # Store analysis for debugging
             token_data['pre_ai_timing_gate_analysis'] = {
                 'consecutive_lower_lows': max_consecutive,
+                'consecutive_lower_highs': max_consecutive_lh,
                 'price_change_5min_pct': price_change_pct,
                 'slope_8min_pct': slope_8,
                 'has_higher_low': has_higher_low,
+                'has_bearish_structure': has_bearish_structure,
+                'is_under_bearish_trendline': is_under_bearish_trendline,
                 'volume_decreasing': volume_decreasing,
                 'close_above_resistance': close_above_resistance,
                 'volume_expanding': volume_expanding,
+                'is_obvious_falling_knife': is_obvious_falling_knife,
+                'is_bearish_entry': is_bearish_entry,
                 'decision': 'DEFER'
             }
             token_data['pre_ai_timing_defer'] = True
@@ -3169,16 +3240,20 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
             
             return False, reason
         
-        # PASSED - no obvious falling knife detected, proceed to AI
-        logger.info(f"   ✅ [PRE-AI TIMING GATE | PASS] {token_name}: consecutive_LLs={max_consecutive}, drop={price_change_pct:+.1f}%, HL={has_higher_low}, vol_dec={volume_decreasing}")
+        # PASSED - no falling knife or bearish structure detected, proceed to AI
+        logger.info(f"   ✅ [PRE-AI TIMING GATE | PASS] {token_name}: consecutive_LLs={max_consecutive}, consecutive_LHs={max_consecutive_lh}, drop={price_change_pct:+.1f}%, HL={has_higher_low}")
         
         token_data['pre_ai_timing_gate_analysis'] = {
             'consecutive_lower_lows': max_consecutive,
+            'consecutive_lower_highs': max_consecutive_lh,
             'price_change_5min_pct': price_change_pct,
             'slope_8min_pct': slope_8,
             'has_higher_low': has_higher_low,
+            'has_bearish_structure': has_bearish_structure,
+            'is_under_bearish_trendline': is_under_bearish_trendline,
             'volume_decreasing': volume_decreasing,
             'is_obvious_falling_knife': is_obvious_falling_knife,
+            'is_bearish_entry': is_bearish_entry,
             'decision': 'PASS'
         }
         token_data['pre_ai_timing_defer'] = False
