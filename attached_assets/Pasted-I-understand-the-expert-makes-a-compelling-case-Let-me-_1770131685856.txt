@@ -1,0 +1,160 @@
+I understand - the expert makes a compelling case. Let me create a detailed implementation plan based on his recommended approach:
+
+Implementation Plan: Context-Aware Exit System + Fast Expansion Bypass
+Executive Summary
+The expert is correct - we shouldn't simplify to just trendline logic. Instead, we need to:
+
+Formalize phase awareness (we're 80% there)
+Add Fast Expansion Bypass to restore trade count
+Tune thresholds, not remove structure
+PHASE 0: Observability (1-2 hours)
+Goal: Before changing logic, add explicit logging to debug later.
+
+Changes to layered_exit_system.py:
+
+Log on every evaluation:
+- phase: ACCUMULATION / EXPANSION / DISTRIBUTION / COLLAPSE
+- trend_state: bullish / bearish / neutral  
+- support_state: holding / broken / reclaiming
+- volume_state: expanding / contracting
+- exit_block_reason: if exit was blocked, why?
+PHASE 1: Market Phase State Machine (3-4 hours)
+Goal: Formalize what we already have into a clean state machine.
+
+New file: market_phase_classifier.py
+
+States:
+State	Description
+ACCUMULATION	Sideways, forming base, waiting for breakout
+EXPANSION	Active uptrend, higher-highs, higher-lows
+DISTRIBUTION	Topping, selling pressure, lower-highs forming
+COLLAPSE	Rug/catastrophic failure
+Transition Rules:
+ACCUMULATION → EXPANSION:
+  - Higher-low formed (2+ HL pattern)
+  - Close above resistance  
+  - Volume expansion on green candles
+EXPANSION → DISTRIBUTION:
+  - Failure to make higher-high
+  - Rising sell volume
+  - Lower-high formed
+ANY → COLLAPSE:
+  - Liquidity drop > 40%
+  - Price crash > 50% in short window
+  - Rug detection triggers
+Important: Phase is sticky - no rapid flipping candle-to-candle. Require 2-3 confirming candles before transition.
+
+PHASE 2: Fix Exit Logic (4-5 hours)
+Goal: Make all exits phase-aware.
+
+2.1 Phase-Based Exit Rules
+In layered_exit_system.py:
+
+IF phase == EXPANSION:
+    - IGNORE horizontal support breaks
+    - ONLY react to:
+      * Bullish trendline break (2 consecutive closes below)
+      * COLLAPSE signals
+    - Support breaks = normal pullback, HOLD
+ELIF phase == DISTRIBUTION:
+    - Support breaks matter
+    - Tighter stops allowed
+    - Volume on red = exit signal
+ELIF phase == ACCUMULATION:
+    - Patience mode
+    - Wait for expansion confirmation
+2.2 Trend > Support Hierarchy (Hard Rule)
+During EXPANSION phase:
+
+Track dynamic bullish trendline (line connecting higher-lows)
+Ignore: Horizontal support breaks
+Exit on: Trendline break (price closes below trendline 2+ candles)
+2.3 "Was Profitable" Protection (Already Done ✅)
+Keep current implementation:
+
+If max ROI ≥ +30%, mark as "proven winner"
+Block full exit while ROI > 0
+Only allow partial exits + trailing
+PHASE 3: Fast Expansion Bypass (CRITICAL - 3-4 hours)
+Goal: Restore trade count by fast-tracking obvious runners.
+
+This is the missing piece the expert identified.
+
+3.1 "Immediate Expansion Pass" Logic
+In entry_gates.py or new fast_track_system.py:
+
+IF token shows ALL of:
+  1. 2+ higher-lows in recent candles (bullish structure)
+  2. Strong green volume expansion (volume > 1.5x average)
+  3. Reclaim of resistance within last 5 candles
+  4. Price above rising MA(10)
+THEN:
+  → SKIP DEDE waiting queue
+  → SKIP extra confirmation delays
+  → ALLOW immediate entry
+  → Tag as "FAST_TRACKED"
+3.2 Fast-Track Benefits:
+Captures runners that are obviously bullish
+Doesn't wait for bearish trendline break (there is none)
+Still applies all safety gates (rug detection, holder analysis, etc.)
+PHASE 4: Volatility-Scaled Stops (2-3 hours)
+Goal: Scale tolerance based on entry distance from support.
+
+4.1 Distance-to-Support Awareness
+distance_to_support = (entry_price - major_support) / major_support
+IF distance_to_support > 0.5:  # Entered 50%+ above support
+    expected_pullback = 0.30  # 30% pullback is normal
+    initial_stop_tolerance = 0.35  # Don't panic until -35%
+ELSE:
+    expected_pullback = 0.15
+    initial_stop_tolerance = 0.25
+4.2 Why This Fixes BLM, Sad Bunny:
+Both had entries ~60% above major support
+A -30% pullback to retest support is normal, not failure
+Current system panicked at -8% to -12%
+PHASE 5: Multi-Timeframe Lite (2 hours)
+Goal: Add confirmation without 5-minute delays.
+
+5.1 Structure Confirmation (Simplified)
+Instead of waiting for 5-minute candles:
+
+IF 1-minute shows support break:
+    Check: Did last 3-5 candles show recovery attempts?
+    Check: Is volume declining on the break? (exhaustion, not distribution)
+    
+    IF recovery attempts + declining volume:
+        → HOLD (likely pullback)
+    ELSE:
+        → EXIT allowed
+PHASE 6: Keep Safety Nets (No Changes)
+These stay exactly as they are:
+
+-50% absolute disaster stop ✅
+-40% liquidity collapse detection ✅
+-20% holder exodus detection ✅
+Rug/honeypot detection ✅
+Implementation Order (Sequential)
+Step	Component	Time	Dependencies
+1	Phase 0: Add logging	1-2 hrs	None
+2	Phase 1: MarketPhaseState	3-4 hrs	Logging
+3	Phase 2: Phase-aware exits	4-5 hrs	MarketPhaseState
+4	Phase 3: Fast Expansion Bypass	3-4 hrs	MarketPhaseState
+5	Phase 4: Volatility-scaled stops	2-3 hrs	Phase-aware exits
+6	Phase 5: Multi-timeframe lite	2 hrs	All above
+Total: 15-20 hours of work
+
+Expected Outcomes
+Metric	Current	After Implementation
+Trade Count	Low (due to strict timing)	↑ 30-50% (Fast Bypass restores volume)
+Win Rate	~40%	↑ to 55-65% (better exits)
+Avg Win	+15-20%	↑ to +40-60% (ride winners longer)
+Avg Loss	-15%	~ -12% (smarter stops)
+Missed Runners	High	↓ significantly
+What This Fixes (Token by Token)
+Token	Issue	How This Fixes It
+BLM	Sold -8% on support break	Phase=EXPANSION → ignore support, only exit on trendline break
+JEWJITSU	Kill-switch during pump	Phase=EXPANSION → support breaks don't trigger exit
+Sad Bunny	Sold -12% on trendline retest	Distance-to-support awareness → 30% pullback expected
+10M VALENTINES	TPs too conservative	Fast-track + momentum trailing
+Goyim	Good token, unlucky timing	Fast Expansion Bypass would've allowed re-entry
+Send this to your expert and let me know what he says!

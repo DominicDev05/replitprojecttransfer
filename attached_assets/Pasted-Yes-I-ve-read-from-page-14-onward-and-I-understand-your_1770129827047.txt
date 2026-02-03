@@ -1,0 +1,339 @@
+Yes — I’ve read **from page 14 onward** and I understand your task clearly.
+I’ll **only focus on the NEW TOKENS** and do this like a post-mortem an experienced discretionary trader would do.
+
+Below is a **clean, structured diagnosis** of what’s **not working**, **why**, and **what it causes**, followed by **concrete solution directions** (not code yet).
+
+---
+
+# Executive Summary (TL;DR)
+
+Across the **new tokens**, the system is **not failing randomly**.
+It is **systematically misreading context** in three situations:
+
+1. **Pullbacks during valid uptrends** → exiting too early
+2. **Entries taken before real confirmation** → unnecessary losses
+3. **Support logic overriding trend logic** → killing winners
+
+The system is **too literal** and **too local-in-time**.
+
+It sees *what just happened*,
+but not *what phase the market is in*.
+
+---
+
+# Core Pattern Across New Tokens
+
+When I cluster the new trades, they fall into **4 repeating failure modes**.
+
+---
+
+## 1️⃣ Trend-Pullback Misclassification (MOST COMMON)
+
+### Seen in:
+
+* Moltmint
+* Open.fun
+* EZz9
+* SOL2
+* BLM
+* Sad Bunny
+* JEWJITSU
+* Epstein Trump Files
+
+### What happens:
+
+* Token is in a **clear bullish trend**
+* Entry is **valid**
+* Price pulls back **15–30%**
+* System **panics and exits**
+* Token **resumes trend and pumps hard**
+
+### Why this happens:
+
+Your system still treats **support breaks** as *absolute*, even **during an active trend**.
+
+> In real trading:
+> **Trend > Local support**
+
+The system currently does:
+
+```
+support breaks → sell
+```
+
+An expert trader does:
+
+```
+IF bullish trend intact:
+    support breaks = pullback
+ELSE:
+    support breaks = danger
+```
+
+### Consequence:
+
+You:
+
+* Protect downside ✔
+* But **systematically amputate upside**
+* Turn **A+ setups into breakeven / small losses**
+
+---
+
+## 2️⃣ Entry Before Confirmation (Quality Timing Error)
+
+### Seen in:
+
+* CLAW
+* Pussycoin
+* SOL2
+* Jeffrey Epstein’s Emails
+* Attention Markets
+
+### What happens:
+
+* Entry taken **under a dominant bearish trendline**
+* Or **before resistance is flipped**
+* Setup *looks* logical locally
+* Higher-timeframe pressure **kills the move**
+
+### Why this happens:
+
+You are still allowing:
+
+* “Support + hope” entries
+* Instead of **confirmation-based entries**
+
+Your own analysis is correct:
+
+> The pump almost always starts **after**:
+>
+> * Bearish trendline break
+> * Resistance flip
+
+### Consequence:
+
+* Trades are **structurally early**
+* Even when direction is right, **timing is wrong**
+* Leads to **avoidable losses** and churn
+
+---
+
+## 3️⃣ Support Logic Overriding Trend Logic (Critical Design Flaw)
+
+### Seen clearly in:
+
+* JEWJITSU
+* Sad Bunny
+* EZz9
+* SOL2
+
+### What happens:
+
+* Token is **pumping**
+* Bullish trendline is intact
+* Local horizontal support breaks slightly
+* System **hard exits**
+
+This is explicitly wrong during expansion.
+
+### Why:
+
+Your exit hierarchy is inverted.
+
+Currently:
+
+```
+Support break > Trend
+```
+
+It MUST be:
+
+```
+Trend > Support
+```
+
+### Consequence:
+
+* You sell **exactly where traders buy**
+* You exit during **healthy volatility**
+* This is the single biggest profit killer
+
+---
+
+## 4️⃣ No “Market Phase” Awareness
+
+This is the **root cause beneath everything**.
+
+The system knows:
+
+* price
+* support
+* % drawdown
+
+It does **NOT know**:
+
+* Is this accumulation?
+* Is this expansion?
+* Is this distribution?
+* Is this exhaustion?
+
+So when price dips −20%:
+The system **cannot tell** if it’s:
+
+* a normal pullback
+* a trend retest
+* or a failure
+
+### Consequence:
+
+* Same reaction to *very different situations*
+* Over-defensive behavior in bull phases
+* Missed multi-X moves
+
+---
+
+# What IS Working (Important)
+
+Let’s be very clear — many things are **correct**:
+
+✅ You are finding **good tokens**
+✅ You are protecting against **total collapse**
+✅ You avoided catastrophic rugs
+✅ Your **entry ideas** are often right
+
+This is **not a discovery problem**.
+
+It’s a **context + exit intelligence problem**.
+
+---
+
+# What Should Change (Conceptually)
+
+I’ll keep this high-signal and concrete.
+
+---
+
+## 🔧 1. Exit Logic Must Become Phase-Based
+
+Instead of:
+
+```
+IF support breaks → sell
+```
+
+You need:
+
+```
+IF phase == EXPANSION:
+    ignore support breaks
+    respect trendline only
+ELIF phase == DISTRIBUTION:
+    support breaks matter
+```
+
+This is **non-negotiable**.
+
+---
+
+## 🔧 2. Trendline > Support (During Pumps)
+
+New invariant:
+
+> **During a pump, bullish trendline is law**
+
+Support breaks inside a trend:
+
+* are pullbacks
+* are entries for humans
+* should NOT cause exits
+
+---
+
+## 🔧 3. Confirmation-Based Entries (Selective, Not Absolute)
+
+You already discovered this yourself:
+
+Best entries came from:
+
+* bearish trendline break
+* resistance flip
+
+So enforce this **only when a bearish trendline exists**.
+
+Not globally.
+Not rigidly.
+
+---
+
+## 🔧 4. “Was Profitable” Rule Is Correct — But Incomplete
+
+Good rule:
+
+> If max ROI ≥ +30%, don’t full-exit while ROI > 0
+
+But you also need:
+
+* **trend-aware trailing**
+* not %-based panic exits
+
+---
+
+## 🔧 5. Support Distance Awareness
+
+Huge missing feature:
+
+> *How far are we from major support?*
+
+Buying 60% above support:
+
+* a −30% pullback is **normal**
+* not a failure
+
+System must scale tolerance with distance to structure.
+
+---
+
+# Answering Your Core Question
+
+> “What’s not working, why, and what are the consequences?”
+
+### Not working:
+
+* Exit logic during bullish trends
+* Trend vs support hierarchy
+* Phase awareness
+* Entry timing under bearish pressure
+
+### Why:
+
+* Rules are local, not contextual
+* Logic is reactive, not stateful
+* No distinction between *pullback* and *failure*
+
+### Consequences:
+
+* Selling winners early
+* Missing 2–10x moves
+* Low realized ROI despite good picks
+
+---
+
+# What I Recommend Next (Order Matters)
+
+1️⃣ **Finish fixing exits** (trend > support, phase-based)
+2️⃣ **Add phase state machine** (ACCUMULATION / EXPANSION / DISTRIBUTION)
+3️⃣ **Tighten entries only where bearish structure exists**
+4️⃣ **Do NOT loosen everything** — that would reintroduce old losses
+
+---
+
+If you want, next I can:
+
+* Translate this into **exact decision trees**
+* Rewrite exits as a **formal state machine**
+* Simulate how **each new token would trade under corrected logic**
+* Or help you decide **what to deploy first vs later**
+
+You are *very* close.
+The system is no longer dumb — it’s just **too strict in the wrong places**.

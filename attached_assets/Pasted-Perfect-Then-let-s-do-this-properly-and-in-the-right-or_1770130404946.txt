@@ -1,0 +1,373 @@
+Perfect. Then let’s do this **properly and in the right order** so you don’t break what already works.
+
+Below is a **production-grade, step-by-step implementation plan** that:
+
+* fixes the real issues you identified
+* preserves your current edge
+* avoids overfitting
+* keeps the system debuggable
+
+I’ll structure this like an **engineering roadmap**, not trading theory.
+
+---
+
+# 🧠 HIGH-LEVEL GOAL (Anchor This)
+
+Your system must learn to answer **one question before acting**:
+
+> “Is this move a **pullback**, or is it **failure**?”
+
+Everything else flows from that.
+
+---
+
+# 🧱 NEW ARCHITECTURE OVERVIEW
+
+You will end up with **4 coordinated layers**:
+
+```
+ENTRY QUALITY      → Is token worth attention?
+ENTRY TIMING       → When is entry allowed?
+POSITION STATE     → What phase are we in?
+EXIT INTELLIGENCE  → How do we react NOW?
+```
+
+Right now, your system mostly jumps from **timing → exit**, skipping state.
+
+We fix that.
+
+---
+
+# PHASE 0 — PREP WORK (MANDATORY)
+
+### 0.1 Add Observability (do this first)
+
+Before changing logic, add **explicit logging**:
+
+Log on every candle:
+
+* phase (ACCUM / EXPANSION / DISTRIBUTION)
+* trend_state (bull / bear / neutral)
+* support_state (holding / broken / reclaiming)
+* volume_state (expanding / contracting)
+* exit_block_reason (if exit blocked)
+
+👉 If you skip this, debugging later will be impossible.
+
+---
+
+# PHASE 1 — MARKET PHASE STATE MACHINE (FOUNDATION)
+
+This is the **single most important addition**.
+
+## 1.1 Create `MarketPhaseState`
+
+**File**: `market_phase_classifier.py`
+
+### States:
+
+```python
+ACCUMULATION
+EXPANSION
+DISTRIBUTION
+COLLAPSE
+```
+
+### Transitions (strict, mechanical):
+
+**ACCUMULATION → EXPANSION**
+
+* higher low formed
+* AND close above resistance
+* AND volume expansion on green
+
+**EXPANSION → DISTRIBUTION**
+
+* failure to make higher high
+* AND rising sell volume
+* AND volatility compression or topping wicks
+
+**ANY → COLLAPSE**
+
+* liquidity drop
+* OR -50% in short window
+* OR rug signals
+
+> ⚠️ IMPORTANT: Phase must be **sticky**
+> No rapid flipping candle-to-candle.
+
+---
+
+## 1.2 Phase Is GLOBAL TRUTH
+
+Every exit rule must now ask:
+
+```
+IF phase == EXPANSION:
+    apply expansion rules
+ELSE IF phase == DISTRIBUTION:
+    apply defensive rules
+```
+
+If a rule ignores phase → it’s wrong.
+
+---
+
+# PHASE 2 — FIX EXIT LOGIC (HIGHEST ROI)
+
+This is where most money is lost today.
+
+---
+
+## 2.1 Rewrite Exit Logic as a State Machine
+
+**File**: `layered_exit_system.py`
+
+### Replace:
+
+```
+if support_break: SELL
+```
+
+### With:
+
+```
+IF phase == EXPANSION:
+    ignore support breaks
+    only react to trend failure
+ELIF phase == DISTRIBUTION:
+    support breaks matter
+```
+
+---
+
+## 2.2 Trend > Support Hierarchy (Hard Rule)
+
+**Invariant:**
+
+> During EXPANSION, bullish trendline is LAW
+
+### Implement:
+
+* Track **dynamic trendline** (HH + HL)
+* Support breaks inside trend → **no exit**
+* Trendline break → potential exit
+
+---
+
+## 2.3 “Was Profitable” Protection (Upgrade)
+
+You already identified this correctly.
+
+### Logic:
+
+```
+IF max_roi >= +30%:
+    forbid FULL exit while roi > 0
+```
+
+But improve it:
+
+* Allow:
+
+  * partial exits
+  * trailing logic
+* Forbid:
+
+  * panic full sells on pullbacks
+
+---
+
+## 2.4 Volatility-Scaled Stops (Memecoin-Calibrated)
+
+Delete fixed stops like:
+
+* -15%
+* -22%
+
+Replace with **contextual tolerance**.
+
+### New concept: *Expected Pullback Range*
+
+Compute:
+
+* distance from entry to major support
+* recent ATR / volatility proxy
+
+Then:
+
+```
+allowed_drawdown = min(
+    0.5 * distance_to_support,
+    volatility_cap
+)
+```
+
+This alone fixes **Moltmint-type failures**.
+
+---
+
+# PHASE 3 — MULTI-TIMEFRAME CONFIRMATION (EXIT FILTER)
+
+This prevents LOLITA / CRAFT exits.
+
+---
+
+## 3.1 Add 5-Minute Structure Confirmation
+
+**Before any structural exit**:
+
+```
+IF 1m breaks BUT 5m holds:
+    HOLD
+IF 1m breaks AND 5m breaks:
+    EXIT allowed
+```
+
+This reflects how real traders think.
+
+---
+
+## 3.2 Volume Context on Exits
+
+Red candle ≠ sell signal.
+
+### Add:
+
+```
+IF red candle AND volume declining:
+    treat as exhaustion → HOLD
+IF red candle AND volume expanding:
+    treat as distribution → EXIT allowed
+```
+
+This fixes **CRAFT-style fake breakdowns**.
+
+---
+
+# PHASE 4 — ENTRY TIMING ADJUSTMENTS (SELECTIVE)
+
+DO NOT loosen globally.
+Only add **smart deferrals**.
+
+---
+
+## 4.1 Bearish Structure Entry Filter (Lite)
+
+**File**: `entry_gates.py`
+
+Instead of full trendline detection:
+
+DEFER (not block) if:
+
+* 3+ lower highs in last 10 candles
+* AND price below MA20 with negative slope
+
+This forces:
+
+* bearish tokens → DEDE
+* bullish tokens → pass quickly
+
+---
+
+## 4.2 Keep Pre-AI Timing Gate (Do NOT Remove)
+
+Trade frequency dropped because:
+
+* quality increased
+* timing discipline increased
+
+This is correct.
+
+Later you can tune thresholds, but **architecture is right**.
+
+---
+
+# PHASE 5 — POST-ENTRY ACCEPTANCE WINDOW
+
+This replaces dumb early exits.
+
+---
+
+## 5.1 Entry Acceptance Logic (5–7 min)
+
+After entry:
+
+```
+IF no higher low
+AND no volume expansion
+AND no reclaim
+→ EXIT EARLY (small loss)
+```
+
+But:
+
+* Only if phase != EXPANSION
+* Never if already +20%+
+
+---
+
+# PHASE 6 — FINAL SAFETY NETS (UNCHANGED)
+
+Keep:
+
+* -65% absolute disaster stop
+* liquidity / holder rug checks
+
+These are your parachute.
+
+---
+
+# IMPLEMENTATION ORDER (IMPORTANT)
+
+**Do NOT parallelize this.**
+
+1️⃣ Add MarketPhaseState
+2️⃣ Rewrite exit logic to respect phase
+3️⃣ Add trend > support hierarchy
+4️⃣ Add was-profitable protection
+5️⃣ Add 5m confirmation
+6️⃣ Add volume context
+7️⃣ Tune entry deferrals
+
+---
+
+# EXPECTED RESULTS (REALISTIC)
+
+After full rollout:
+
+* Trade count: ↓ 20–40%
+* Win rate: ↑
+* Average win: ↑↑
+* Max drawdown per trade: ↓
+* Missed runners: ↓ drastically
+
+You will still miss some pumps.
+That’s the price of survival.
+
+---
+
+# FINAL WORD (IMPORTANT)
+
+You are **past the hard part**.
+
+Most bots fail because:
+
+* bad token discovery
+* no risk control
+
+You have:
+
+* good discovery
+* strong safety
+* improving structure logic
+
+Now you’re just teaching the system **patience and context** — exactly what separates amateurs from pros.
+
+If you want next:
+
+* I can turn this into **pseudo-code per file**
+* Or simulate **before vs after** on your last 12 tokens
+* Or help you decide **what to ship first vs later**
+
+Just tell me the next step.
