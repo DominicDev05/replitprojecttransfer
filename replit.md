@@ -98,6 +98,32 @@ The system uses Flask with an event-driven, queue-based architecture, incorporat
 
 ## Recent Changes
 
+### Feb 3, 2026 - Market Phase-Aware Exit System (Expert-Approved)
+Based on analysis of 12 tokens showing systematic premature exits during valid uptrends (BLM -8%→+170%, JEWJITSU -6%→+100%, Sad Bunny -12%→continued pump).
+
+**1. Market Phase Classifier (market_phase_classifier.py)**:
+- 4-state machine: ACCUMULATION → EXPANSION → DISTRIBUTION → COLLAPSE
+- Asymmetric transitions: Fast to enter EXPANSION (1 candle with 2x volume), slow to exit (2 candles)
+- Used to determine which exit rules apply in each phase
+
+**2. Phase-Aware Exits in layered_exit_system.py**:
+- EXPANSION phase: Support break exits BLOCKED (they're normal pullbacks)
+- EXPANSION phase: Only trendline breaks trigger exits
+- Prevents exiting runners during normal consolidation
+
+**3. EXPANSION FATIGUE Partial De-Risk**:
+- When higher-high fails twice AND volume declining during EXPANSION
+- Triggers 25% partial exit (de-risk, not full exit)
+- Only fires once per position and only when ROI > 20%
+
+**4. Fast Expansion Bypass (entry_gates.py)**:
+- Allows obvious runners to skip DEDE waiting queue
+- Requires 2+ higher-lows (MANDATORY) PLUS 2-of-3:
+  - Volume surge (2x average)
+  - Resistance reclaim (price above recent high)
+  - Rising MA (price above rising 10-candle MA)
+- Prevents missing runners while still filtering garbage
+
 ### Feb 2, 2026 - Exit System Improvements (Expert-Approved)
 Based on analysis of 10 tokens over 24 hours (PUMPLIFE, CLAW, Goyim, Pussycoin, FIRE, LOLITA, Epstein Inu, Juice, SOL2, Chucky, Epstein Trump).
 

@@ -53,6 +53,19 @@ try:
 except ImportError as e:
     logger.warning(f"⚠️ DipClassifier not available: {e}")
 
+# 🔥 Feb 3, 2026: Import MarketPhaseClassifier for context-aware exits
+PHASE_CLASSIFIER_AVAILABLE = False
+market_phase_classifier = None
+MarketPhase = None
+try:
+    from market_phase_classifier import market_phase_classifier as _phase_classifier, MarketPhase as _MarketPhase
+    market_phase_classifier = _phase_classifier
+    MarketPhase = _MarketPhase
+    PHASE_CLASSIFIER_AVAILABLE = True
+    logger.info("✅ MarketPhaseClassifier loaded - Context-aware exit intelligence active")
+except ImportError as e:
+    logger.warning(f"⚠️ MarketPhaseClassifier not available: {e}")
+
 
 class ExitLayer(Enum):
     LAYER0_AUTOPILOT = "LAYER0_AUTOPILOT"
@@ -155,6 +168,7 @@ class ModeBState:
     volatility_reset_used: bool = False  # TRUE if already used the one reset
     last_support_test: float = 0.0    # Timestamp of last support test
     dip_recovery_count: int = 0       # How many times recovered from dip
+    fatigue_exit_taken: bool = False  # 🔥 Feb 3: TRUE if expansion fatigue partial exit taken
 
 
 @dataclass
@@ -865,6 +879,64 @@ class LayeredExitSystem:
         
         signals = []
         
+        # =========================================================================
+        # 🔥 Feb 3, 2026: MARKET PHASE CLASSIFICATION (Expert-approved)
+        # Get current market phase for CONTEXT-AWARE exits
+        # During EXPANSION: Ignore support breaks, only exit on trendline break
+        # During DISTRIBUTION: Support breaks matter
+        # =========================================================================
+        current_market_phase = None
+        phase_classification = None
+        ignore_support_breaks = False
+        expansion_fatigue = False
+        distance_to_support_pct = 0.0
+        
+        if PHASE_CLASSIFIER_AVAILABLE and market_phase_classifier is not None:
+            try:
+                candles = chart_analysis.get('candles', [])
+                entry_price = tracking_state.entry_price if tracking_state else current_price
+                
+                phase_classification = market_phase_classifier.classify(
+                    token_address=token_address,
+                    candles=candles,
+                    current_price=current_price,
+                    current_roi=current_roi,
+                    entry_price=entry_price,
+                    rug_detected=chart_analysis.get('rug_detected', False)
+                )
+                
+                current_market_phase = phase_classification.phase
+                ignore_support_breaks = phase_classification.ignore_support_breaks
+                expansion_fatigue = phase_classification.expansion_fatigue
+                distance_to_support_pct = phase_classification.distance_to_support_pct
+                
+                # Log phase state for debugging (Phase 0 observability)
+                phase_log = market_phase_classifier.get_phase_log(token_address)
+                logger.debug(f"📊 [PHASE] {token_name}: phase={current_market_phase.value if current_market_phase else 'N/A'}, "
+                           f"ignore_support={ignore_support_breaks}, fatigue={expansion_fatigue}, "
+                           f"dist_to_support={distance_to_support_pct:.1f}%")
+                
+                # Log if phase transition was blocked
+                if phase_log.get('last_transition_blocked'):
+                    logger.debug(f"📊 [PHASE] {token_name}: Transition blocked - {phase_log['last_transition_blocked']}")
+                    
+            except Exception as e:
+                logger.warning(f"⚠️ [PHASE] {token_name}: Phase classification error: {e}")
+        
+        # COLLAPSE phase = immediate exit (no waiting)
+        if current_market_phase == MarketPhase.COLLAPSE if MarketPhase else False:
+            signals.append("PHASE_COLLAPSE: Catastrophic market phase detected")
+            logger.error(f"🚨 [MODE_B] {token_name}: COLLAPSE phase detected - immediate exit")
+            
+            return LayerDecision(
+                layer=ExitLayer.LAYER3_DEFENSIVE,
+                action=ExitAction.FULL_EXIT,
+                triggered=True,
+                signals_fired=signals,
+                reason=f"MODE_B PHASE COLLAPSE: Catastrophic market conditions → EMERGENCY EXIT",
+                bypass_hold=True
+            )
+        
         # Calculate minutes held
         minutes_held = (time.time() - state.entered_at) / 60 if state.entered_at > 0 else 0
         stabilization_window = config.get('stabilization_window_minutes', 15)
@@ -1128,57 +1200,98 @@ class LayeredExitSystem:
         hl_break_required = config.get('hl_break_count_required', 5)  # 🔥 Feb 1: Changed from 2 to 5
         if state.hl_break_count >= hl_break_required:
             # =========================================================================
+            # 🔥 Feb 3, 2026: PHASE-AWARE STRUCTURE BREAK (Expert-approved)
+            # During EXPANSION phase: IGNORE support/HL breaks entirely
+            # Only bullish trendline break matters during a pump
+            # This fixes BLM, JEWJITSU, Sad Bunny - all killed during valid uptrends
+            # =========================================================================
+            
+            # Check if we should ignore support breaks (EXPANSION phase)
+            if ignore_support_breaks:
+                logger.info(f"🛡️ [MODE_B] {token_name}: STRUCTURE BREAK IGNORED - EXPANSION phase (support breaks don't matter during pumps)")
+                # Reset break count - we're in expansion, support breaks are normal
+                state.hl_break_count = 0
+                # Don't exit - during EXPANSION, only trendline breaks matter
+            
             # 🔥 Feb 2, 2026: EXPANSION STATE PROTECTION (fixes LOLITA bug)
             # If token is in EXPANSION state (higher highs, volume up), DO NOT exit
             # Structure break should never fire on clearly bullish tokens
-            # =========================================================================
-            dip_state_is_expansion = False
-            if DIP_CLASSIFIER_AVAILABLE and dip_classifier is not None:
-                try:
-                    candles = chart_analysis.get('candles', [])
-                    if candles and len(candles) >= 5:
-                        classification = dip_classifier.classify(
-                            token_address=token_address,
-                            current_price=current_price,
-                            entry_price=tracking_state.entry_price if tracking_state else current_price,
-                            candles=candles,
-                            current_roi=current_roi,
-                            minutes_held=minutes_held
-                        )
-                        if classification.state == DipState.EXPANSION:
-                            dip_state_is_expansion = True
-                except Exception as e:
-                    logger.debug(f"DipClassifier check for EXPANSION failed: {e}")
-            
-            if dip_state_is_expansion:
-                logger.info(f"🛡️ [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Token is in EXPANSION state (higher highs, volume up)")
-                # Don't exit - token is still bullish despite HL break count
-            elif is_proven_winner and is_still_profitable:
-                # 🔥 Feb 2: Proven winner protection - don't full exit while profitable
-                logger.info(f"🏆 [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Proven winner (max +{state.local_high_roi:.1f}%) still profitable at +{current_roi:.1f}%")
-                # Don't exit - this token has earned trust, wait until it goes negative
-            else:
-                signals.append(f"HL_BREAK: {state.hl_break_count} consecutive closes below HL ({state.last_hl_price:.8f})")
-                logger.warning(f"🛑 [MODE_B] {token_name}: STRUCTURE BREAK - {state.hl_break_count}x closes below HL")
+            elif not ignore_support_breaks:  # Only check DipClassifier if phase didn't already catch it
+                dip_state_is_expansion = False
+                if DIP_CLASSIFIER_AVAILABLE and dip_classifier is not None:
+                    try:
+                        candles = chart_analysis.get('candles', [])
+                        if candles and len(candles) >= 5:
+                            classification = dip_classifier.classify(
+                                token_address=token_address,
+                                current_price=current_price,
+                                entry_price=tracking_state.entry_price if tracking_state else current_price,
+                                candles=candles,
+                                current_roi=current_roi,
+                                minutes_held=minutes_held
+                            )
+                            if classification.state == DipState.EXPANSION:
+                                dip_state_is_expansion = True
+                    except Exception as e:
+                        logger.debug(f"DipClassifier check for EXPANSION failed: {e}")
                 
-                try:
-                    from decision_logger import DecisionLogger
-                    DecisionLogger.exit_force(
-                        token_id=token_name,
-                        roi=current_roi,
-                        token_age_minutes=int(minutes_held),
-                        details={"mode": "MODE_B_HL_BREAK", "hl_breaks": state.hl_break_count}
+                if dip_state_is_expansion:
+                    logger.info(f"🛡️ [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Token is in EXPANSION state (higher highs, volume up)")
+                    # Don't exit - token is still bullish despite HL break count
+                elif is_proven_winner and is_still_profitable:
+                    # 🔥 Feb 2: Proven winner protection - don't full exit while profitable
+                    logger.info(f"🏆 [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Proven winner (max +{state.local_high_roi:.1f}%) still profitable at +{current_roi:.1f}%")
+                    # Don't exit - this token has earned trust, wait until it goes negative
+                else:
+                    signals.append(f"HL_BREAK: {state.hl_break_count} consecutive closes below HL ({state.last_hl_price:.8f})")
+                    logger.warning(f"🛑 [MODE_B] {token_name}: STRUCTURE BREAK - {state.hl_break_count}x closes below HL")
+                    
+                    try:
+                        from decision_logger import DecisionLogger
+                        DecisionLogger.exit_force(
+                            token_id=token_name,
+                            roi=current_roi,
+                            token_age_minutes=int(minutes_held),
+                            details={"mode": "MODE_B_HL_BREAK", "hl_breaks": state.hl_break_count}
+                        )
+                    except ImportError:
+                        pass
+                    
+                    return LayerDecision(
+                        layer=ExitLayer.LAYER3_DEFENSIVE,
+                        action=ExitAction.FULL_EXIT,
+                        triggered=True,
+                        signals_fired=signals,
+                        reason=f"MODE_B STRUCTURE BREAK: {state.hl_break_count} closes below HL → FULL EXIT",
+                        bypass_hold=True
                     )
-                except ImportError:
-                    pass
+        
+        # =========================================================================
+        # 🔥 Feb 3, 2026: EXPANSION FATIGUE CHECK (Expert requirement)
+        # If HH fails twice AND volume declining during EXPANSION → partial de-risk
+        # This prevents overstaying tops without killing the position entirely
+        # ONLY fires during EXPANSION phase (not DISTRIBUTION/COLLAPSE)
+        # =========================================================================
+        is_expansion_phase = (current_market_phase == MarketPhase.EXPANSION) if (PHASE_CLASSIFIER_AVAILABLE and MarketPhase) else False
+        if expansion_fatigue and is_expansion_phase and current_roi > 20:
+            # Only trigger if we're reasonably profitable and showing fatigue signs
+            logger.info(f"⚠️ [MODE_B] {token_name}: EXPANSION FATIGUE detected (HH failed 2x, volume declining)")
+            
+            # Check if we've already taken fatigue exit
+            fatigue_exit_taken = getattr(state, 'fatigue_exit_taken', False)
+            
+            if not fatigue_exit_taken:
+                state.fatigue_exit_taken = True
+                signals.append(f"EXPANSION_FATIGUE: HH failed twice + volume declining at +{current_roi:.0f}% ROI")
+                logger.warning(f"📉 [MODE_B] {token_name}: EXPANSION FATIGUE → Partial de-risk (25%)")
                 
                 return LayerDecision(
                     layer=ExitLayer.LAYER3_DEFENSIVE,
-                    action=ExitAction.FULL_EXIT,
+                    action=ExitAction.TP25,  # 25% partial exit
                     triggered=True,
                     signals_fired=signals,
-                    reason=f"MODE_B STRUCTURE BREAK: {state.hl_break_count} closes below HL → FULL EXIT",
-                    bypass_hold=True
+                    reason=f"EXPANSION FATIGUE: HH failed twice + volume declining → Partial de-risk 25%",
+                    bypass_hold=False  # Don't bypass hold - this is just de-risk
                 )
         
         # =========================================================================

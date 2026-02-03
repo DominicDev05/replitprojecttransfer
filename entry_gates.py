@@ -157,6 +157,18 @@ GATE_CONFIG = {
     'age_zone_core_max_min': 90,  # 10-90 min = core zone (main hunting)
     'age_zone_late_min': 120,  # >120 min = late zone (breakout only)
     
+    # 🔥 FAST EXPANSION BYPASS (Feb 3, 2026) - Expert-approved system
+    # Allows obvious runners to skip DEDE waiting queue
+    # Requires 2+ higher-lows (MANDATORY) PLUS any 2-of-3:
+    # - Volume expansion (2x average)
+    # - Resistance reclaim (price above recent high)
+    # - Rising MA (price above rising 10-candle MA)
+    'enable_fast_expansion_bypass': True,
+    'fast_expansion_min_higher_lows': 2,  # MANDATORY: 2+ higher-lows
+    'fast_expansion_volume_surge': 2.0,   # Volume > 2x average
+    'fast_expansion_resistance_reclaim_pct': 1.0,  # Close above recent resistance by 1%
+    'fast_expansion_ma_slope_threshold': 3.0,  # MA rising 3%+
+    
     # Dead Token Filter (Jan 10, 2026)
     # 🔧 Jan 22, 2026: Lowered from 35% to 20% - expert recommendation
     # Early winners often show only 20-25% before real ignition
@@ -3265,3 +3277,189 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
         reason = f"PRE_AI_TIMING_DEFER: Error during timing analysis - {str(e)[:50]}"
         logger.error(f"   ❌ Pre-AI Timing Gate error for {token_name}: {e} → DEFER")
         return False, reason
+
+
+# =============================================================================
+# 🔥 FAST EXPANSION BYPASS (Feb 3, 2026) - Expert-approved system
+# =============================================================================
+# Allows tokens showing clear expansion signals to bypass DEDE waiting queue
+# 
+# CRITERIA (3-of-4 required):
+# 1. MANDATORY: 2+ higher-lows (bullish structure)
+# PLUS any 2-of-3:
+# 2. Volume surge (2x average)
+# 3. Resistance reclaim (price above recent high)
+# 4. Rising MA (price above rising 10-candle moving average)
+#
+# USE CASE: Prevents missing obvious runners while still filtering garbage
+# =============================================================================
+
+def check_fast_expansion_bypass(token_data: dict, config: dict = None) -> Tuple[bool, str, dict]:
+    """
+    🔥 Fast Expansion Bypass Check (Feb 3, 2026)
+    
+    Determines if a token in WAITING_FOR_EXPANSION or DEFER state
+    should be fast-tracked to entry based on strong expansion signals.
+    
+    Args:
+        token_data: Token data dict with OHLCV data
+        config: Optional config override (uses GATE_CONFIG by default)
+        
+    Returns:
+        Tuple of (bypass_granted, reason, analysis_dict)
+    """
+    if config is None:
+        config = GATE_CONFIG
+    
+    token_name = token_data.get('name', 'UNKNOWN')
+    
+    # Check if feature is enabled
+    if not config.get('enable_fast_expansion_bypass', True):
+        return False, "Fast Expansion Bypass disabled", {}
+    
+    try:
+        # Get OHLCV data
+        candles = token_data.get('candles', token_data.get('ohlcv', []))
+        if not candles or len(candles) < 10:
+            return False, "Insufficient candle data", {}
+        
+        # Extract data
+        closes = [c.get('close', c.get('c', 0)) for c in candles if isinstance(c, dict)]
+        highs = [c.get('high', c.get('h', 0)) for c in candles if isinstance(c, dict)]
+        lows = [c.get('low', c.get('l', 0)) for c in candles if isinstance(c, dict)]
+        volumes = [c.get('volume', c.get('v', 0)) for c in candles if isinstance(c, dict)]
+        
+        if len(closes) < 10 or len(lows) < 10:
+            return False, "Insufficient data after parsing", {}
+        
+        # ======================================================================
+        # CRITERION 1 (MANDATORY): 2+ higher-lows (bullish structure)
+        # ======================================================================
+        min_higher_lows = config.get('fast_expansion_min_higher_lows', 2)
+        higher_low_count = 0
+        
+        for i in range(1, len(lows)):
+            if lows[i] > lows[i-1] * 1.01:  # 1% tolerance for higher-low
+                higher_low_count += 1
+        
+        has_required_higher_lows = higher_low_count >= min_higher_lows
+        
+        if not has_required_higher_lows:
+            analysis = {
+                'higher_low_count': higher_low_count,
+                'required': min_higher_lows,
+                'decision': 'FAIL_MISSING_HIGHER_LOWS'
+            }
+            return False, f"Only {higher_low_count} higher-lows (need {min_higher_lows})", analysis
+        
+        # ======================================================================
+        # CRITERION 2: Volume surge (2x average)
+        # ======================================================================
+        volume_surge = config.get('fast_expansion_volume_surge', 2.0)
+        has_volume_surge = False
+        
+        if len(volumes) >= 5:
+            avg_volume = sum(volumes[:-1]) / len(volumes[:-1]) if len(volumes) > 1 else volumes[0]
+            current_volume = volumes[-1]
+            
+            if avg_volume > 0:
+                volume_ratio = current_volume / avg_volume
+                has_volume_surge = volume_ratio >= volume_surge
+            else:
+                volume_ratio = 0
+        else:
+            volume_ratio = 0
+        
+        # ======================================================================
+        # CRITERION 3: Resistance reclaim (close above recent high)
+        # ======================================================================
+        resistance_reclaim_pct = config.get('fast_expansion_resistance_reclaim_pct', 1.0)
+        has_resistance_reclaim = False
+        
+        if len(highs) >= 10 and len(closes) >= 1:
+            # Resistance = max high from candles 5-15 ago (excluding recent 5)
+            resistance_range = highs[max(0, len(highs)-15):max(0, len(highs)-5)]
+            if resistance_range:
+                resistance = max(resistance_range)
+                current_close = closes[-1]
+                
+                if resistance > 0:
+                    has_resistance_reclaim = current_close > resistance * (1 + resistance_reclaim_pct / 100)
+            else:
+                resistance = 0
+        else:
+            resistance = 0
+        
+        # ======================================================================
+        # CRITERION 4: Rising MA (price above rising 10-candle moving average)
+        # ======================================================================
+        ma_slope_threshold = config.get('fast_expansion_ma_slope_threshold', 3.0)
+        has_rising_ma = False
+        
+        if len(closes) >= 15:
+            # Calculate current 10-candle MA
+            ma_current = sum(closes[-10:]) / 10
+            # Calculate older MA (5 candles back)
+            ma_older = sum(closes[-15:-5]) / 10
+            
+            current_price = closes[-1]
+            
+            if ma_older > 0 and ma_current > 0:
+                ma_slope = ((ma_current - ma_older) / ma_older) * 100
+                # Rising MA: positive slope AND price above MA
+                has_rising_ma = (ma_slope >= ma_slope_threshold and current_price > ma_current)
+            else:
+                ma_slope = 0
+        else:
+            ma_slope = 0
+            ma_current = 0
+        
+        # ======================================================================
+        # DECISION: 2+ higher-lows (mandatory) PLUS 2-of-3 criteria
+        # ======================================================================
+        secondary_criteria_count = sum([has_volume_surge, has_resistance_reclaim, has_rising_ma])
+        
+        # Build analysis dict
+        analysis = {
+            'higher_low_count': higher_low_count,
+            'required_higher_lows': min_higher_lows,
+            'has_required_higher_lows': has_required_higher_lows,
+            'has_volume_surge': has_volume_surge,
+            'volume_ratio': volume_ratio if 'volume_ratio' in dir() else 0,
+            'has_resistance_reclaim': has_resistance_reclaim,
+            'resistance': resistance if 'resistance' in dir() else 0,
+            'current_close': closes[-1] if closes else 0,
+            'has_rising_ma': has_rising_ma,
+            'ma_slope': ma_slope if 'ma_slope' in dir() else 0,
+            'ma_current': ma_current if 'ma_current' in dir() else 0,
+            'secondary_criteria_count': secondary_criteria_count,
+            'required_secondary': 2
+        }
+        
+        # Need 2+ higher-lows AND 2-of-3 secondary criteria
+        bypass_granted = has_required_higher_lows and secondary_criteria_count >= 2
+        
+        if bypass_granted:
+            criteria_met = []
+            if has_volume_surge:
+                criteria_met.append(f"volume_surge ({volume_ratio:.1f}x)")
+            if has_resistance_reclaim:
+                criteria_met.append("resistance_reclaim")
+            if has_rising_ma:
+                criteria_met.append(f"rising_MA ({ma_slope:.1f}%)")
+            
+            reason = f"FAST_EXPANSION_BYPASS: {higher_low_count} HLs + {', '.join(criteria_met)}"
+            analysis['decision'] = 'BYPASS_GRANTED'
+            
+            logger.info(f"🚀 [FAST EXPANSION BYPASS] {token_name}: GRANTED - {reason}")
+        else:
+            analysis['decision'] = 'BYPASS_DENIED'
+            reason = f"Only {secondary_criteria_count}/3 secondary criteria (need 2)"
+            
+            logger.debug(f"   [FAST EXPANSION BYPASS] {token_name}: DENIED - {reason}")
+        
+        return bypass_granted, reason, analysis
+        
+    except Exception as e:
+        logger.error(f"   ❌ Fast Expansion Bypass error for {token_name}: {e}")
+        return False, f"Error: {str(e)[:50]}", {'decision': 'ERROR'}

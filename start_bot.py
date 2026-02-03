@@ -1122,7 +1122,7 @@ async def main():
                         # Block tokens that have already pumped, low volume, poor win rates, or bearish setups
                         # 🔥 Jan 3, 2026: Now returns is_hard_block - if True, skip ALL signals including LEARNING
                         try:
-                            from entry_gates import evaluate_entry, pre_ai_timing_gate
+                            from entry_gates import evaluate_entry, pre_ai_timing_gate, check_fast_expansion_bypass
                             
                             # Prepare pattern match data from historical analysis for win rate check
                             pattern_match_data = None
@@ -1178,60 +1178,78 @@ async def main():
                             # Tokens waiting for expansion get added to recheck queue instead of being rejected
                             # This allows early entry when the expansion trigger fires
                             if token_data.get('token_state') == 'WAITING_FOR_EXPANSION':
-                                # Add to defer queue for expansion re-evaluation every 60 seconds
-                                defer_until = current_time + 60  # Re-check in 1 minute
-                                max_wait_time = 600  # Max 10 minutes waiting for expansion
                                 
-                                # Check if already in queue (update defer time) or new addition
-                                existing_defer = deferred_tokens.get(token_address, {})
-                                first_discovered = existing_defer.get('discovered_at', current_time)
-                                wait_time = current_time - first_discovered
+                                # 🔥 Feb 3, 2026: FAST EXPANSION BYPASS - check if token shows clear runner signals
+                                # Obvious runners with 2+ higher-lows + 2-of-3 secondary criteria skip DEDE queue
+                                fast_bypass_granted = False
+                                try:
+                                    fast_bypass_granted, bypass_reason, bypass_analysis = check_fast_expansion_bypass(token_data)
+                                    if fast_bypass_granted:
+                                        logger.info(f"🚀 [FAST EXPANSION BYPASS] {token_name}: {bypass_reason} → Skipping DEDE queue, proceeding to SuperAI")
+                                        token_data['fast_expansion_bypass'] = True
+                                        token_data['fast_expansion_analysis'] = bypass_analysis
+                                        token_data['token_state'] = 'FAST_BYPASS'  # Clear WAITING state
+                                        # Explicitly fall through to SuperAI processing (no continue/defer queue)
+                                except Exception as e:
+                                    logger.debug(f"Fast Expansion Bypass check failed for {token_name}: {e}")
+                                    fast_bypass_granted = False
                                 
-                                if wait_time > max_wait_time:
-                                    # Waited too long for expansion - allow entry anyway with reduced size
-                                    logger.warning(f"   ⏰ EXPANSION TIMEOUT: {token_name} - waited {wait_time/60:.1f}min for expansion, allowing entry with SIZE_DOWN")
-                                    token_data['expansion_timeout'] = True
-                                    token_data['ignition_size_penalty'] = True
-                                    token_data['ignition_entry_mode'] = 'SIZE_DOWN'  # 🔥 Ensure SIZE_DOWN is honored downstream
-                                    # Continue to SuperAI instead of blocking
-                                else:
-                                    # 🔥 Jan 22, 2026: Enhanced defer queue logging
-                                    is_new_to_queue = token_address not in deferred_tokens
+                                # Only defer if bypass was NOT granted - bypassed tokens proceed to SuperAI
+                                if not fast_bypass_granted:
+                                    # Add to defer queue for expansion re-evaluation every 60 seconds
+                                    defer_until = current_time + 60  # Re-check in 1 minute
+                                    max_wait_time = 600  # Max 10 minutes waiting for expansion
                                     
-                                    # 🔥 Jan 26, 2026: DEDE snapshot data - preserve existing or create new
-                                    existing_snapshot = deferred_tokens.get(token_address, {}).get('dede_snapshot', {})
-                                    if is_new_to_queue:
-                                        defer_snapshot = {
-                                            'defer_started_at': first_discovered,
-                                            'defer_price': token_data.get('price', 0) or token_data.get('priceUsd', 0),
-                                            'post_dump_low': token_data.get('price', 0) or token_data.get('priceUsd', 0),
-                                            'mc_at_defer': token_data.get('market_cap', 0) or token_data.get('fdv', 0),
-                                            'liquidity_at_defer': token_data.get('liquidity_usd', 0) or token_data.get('liquidity', {}).get('usd', 0) if isinstance(token_data.get('liquidity'), dict) else token_data.get('liquidity_usd', 0),
-                                            'holders_at_defer': token_data.get('holders', 0),
-                                            'defer_reason': 'WAITING_FOR_EXPANSION',
-                                            'defer_attempts': 0
-                                        }
+                                    # Check if already in queue (update defer time) or new addition
+                                    existing_defer = deferred_tokens.get(token_address, {})
+                                    first_discovered = existing_defer.get('discovered_at', current_time)
+                                    wait_time = current_time - first_discovered
+                                    
+                                    if wait_time > max_wait_time:
+                                        # Waited too long for expansion - allow entry anyway with reduced size
+                                        logger.warning(f"   ⏰ EXPANSION TIMEOUT: {token_name} - waited {wait_time/60:.1f}min for expansion, allowing entry with SIZE_DOWN")
+                                        token_data['expansion_timeout'] = True
+                                        token_data['ignition_size_penalty'] = True
+                                        token_data['ignition_entry_mode'] = 'SIZE_DOWN'  # 🔥 Ensure SIZE_DOWN is honored downstream
+                                        # Continue to SuperAI instead of blocking
                                     else:
-                                        # Update attempt count, keep original snapshot data
-                                        defer_snapshot = existing_snapshot.copy()
-                                        defer_snapshot['defer_attempts'] = defer_snapshot.get('defer_attempts', 0) + 1
-                                        # Update post_dump_low if current price is lower
-                                        current_price = token_data.get('price', 0) or token_data.get('priceUsd', 0)
-                                        if current_price > 0 and current_price < defer_snapshot.get('post_dump_low', float('inf')):
-                                            defer_snapshot['post_dump_low'] = current_price
-                                    
-                                    deferred_tokens[token_address] = {
-                                        'token_data': token_data.copy(),
-                                        'defer_until': defer_until,
-                                        'discovered_at': first_discovered,
-                                        'defer_type': 'WAITING_FOR_EXPANSION',
-                                        'waiting_reason': token_data.get('waiting_reason', 'No expansion trigger yet'),
-                                        'dede_snapshot': defer_snapshot  # DEDE evaluation data
-                                    }
-                                    queue_action = "QUEUED" if is_new_to_queue else "UPDATED"
-                                    logger.info(f"   ⏳ DEFER_{queue_action}: {token_name} | type=EXPANSION | waited={wait_time/60:.1f}min | attempts={defer_snapshot.get('defer_attempts', 0)} | reason={token_data.get('waiting_reason', 'No expansion trigger')[:50]}")
-                                    logger.info(f"   📋 Defer queue size: {len(deferred_tokens)} (EXPANSION: {len([d for d in deferred_tokens.values() if d.get('defer_type') == 'WAITING_FOR_EXPANSION'])})")
-                                    continue  # Skip to next token for now
+                                        # 🔥 Jan 22, 2026: Enhanced defer queue logging
+                                        is_new_to_queue = token_address not in deferred_tokens
+                                        
+                                        # 🔥 Jan 26, 2026: DEDE snapshot data - preserve existing or create new
+                                        existing_snapshot = deferred_tokens.get(token_address, {}).get('dede_snapshot', {})
+                                        if is_new_to_queue:
+                                            defer_snapshot = {
+                                                'defer_started_at': first_discovered,
+                                                'defer_price': token_data.get('price', 0) or token_data.get('priceUsd', 0),
+                                                'post_dump_low': token_data.get('price', 0) or token_data.get('priceUsd', 0),
+                                                'mc_at_defer': token_data.get('market_cap', 0) or token_data.get('fdv', 0),
+                                                'liquidity_at_defer': token_data.get('liquidity_usd', 0) or token_data.get('liquidity', {}).get('usd', 0) if isinstance(token_data.get('liquidity'), dict) else token_data.get('liquidity_usd', 0),
+                                                'holders_at_defer': token_data.get('holders', 0),
+                                                'defer_reason': 'WAITING_FOR_EXPANSION',
+                                                'defer_attempts': 0
+                                            }
+                                        else:
+                                            # Update attempt count, keep original snapshot data
+                                            defer_snapshot = existing_snapshot.copy()
+                                            defer_snapshot['defer_attempts'] = defer_snapshot.get('defer_attempts', 0) + 1
+                                            # Update post_dump_low if current price is lower
+                                            current_price = token_data.get('price', 0) or token_data.get('priceUsd', 0)
+                                            if current_price > 0 and current_price < defer_snapshot.get('post_dump_low', float('inf')):
+                                                defer_snapshot['post_dump_low'] = current_price
+                                        
+                                        deferred_tokens[token_address] = {
+                                            'token_data': token_data.copy(),
+                                            'defer_until': defer_until,
+                                            'discovered_at': first_discovered,
+                                            'defer_type': 'WAITING_FOR_EXPANSION',
+                                            'waiting_reason': token_data.get('waiting_reason', 'No expansion trigger yet'),
+                                            'dede_snapshot': defer_snapshot  # DEDE evaluation data
+                                        }
+                                        queue_action = "QUEUED" if is_new_to_queue else "UPDATED"
+                                        logger.info(f"   ⏳ DEFER_{queue_action}: {token_name} | type=EXPANSION | waited={wait_time/60:.1f}min | attempts={defer_snapshot.get('defer_attempts', 0)} | reason={token_data.get('waiting_reason', 'No expansion trigger')[:50]}")
+                                        logger.info(f"   📋 Defer queue size: {len(deferred_tokens)} (EXPANSION: {len([d for d in deferred_tokens.values() if d.get('defer_type') == 'WAITING_FOR_EXPANSION'])})")
+                                        continue  # Skip to next token for now
                             
                             # 🔥 Jan 3, 2026 CRITICAL FIX: Hard blocks skip ALL signals (not just BUY)
                             # This prevents LEARNING signals from bypassing safety-critical gates
