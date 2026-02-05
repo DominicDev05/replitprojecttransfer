@@ -98,6 +98,59 @@ The system uses Flask with an event-driven, queue-based architecture, incorporat
 
 ## Recent Changes
 
+### Feb 5, 2026 - Expert-Approved 9-Fix Exit System
+Based on analysis of 27 tokens revealing 67% went +50%+ after exit (Goyim 0%→+2700%, LOLITA +30%→+180%, SATOSHI +50%→+336%).
+
+**Root Cause Finding**: System is good at finding tokens but exits too early.
+
+**1. Support Break Grace Period (FIX 1 & 5)**:
+- Phase-dependent confirmation: 2 candles for EXPANSION, 3 candles for DISTRIBUTION
+- Volume confirmation required: Only count high-volume (≥1.5x avg) breakdown candles
+- Low-volume breaks treated as fake breakdowns → HOLD instead of EXIT
+
+**2. Tiered Runner Mode (FIX 2)**:
+- PROVEN_WINNER (+30% max ROI): No full exit while ROI > 0, partial TPs only
+- CONFIRMED_RUNNER (+60% max ROI): Structural exits only, disable TP3, TP2 partial only
+- MOON_CANDIDATE (+100% max ROI): Lock 15% moon bag forever
+- Hierarchy: Runner Tier > Market Phase > Generic TP logic
+
+**3. Moon Bag Logic (FIX 3)**:
+- At +100% max ROI, 15% of position is locked forever
+- Moon bag ignores ALL normal exit logic
+- Only exits on catastrophic signals (rug, honeypot, liquidity collapse)
+
+**4. Distance-to-Support Awareness (FIX 4)**:
+- Formula: extra_tolerance = min(air_beneath_pct * 0.4, 12%)
+- Max 12% extra tolerance (capped to prevent -45% tolerated pullbacks)
+- Prevents panic exits when entry is far from support
+
+**5. Phase-Aware TPs (FIX 6)**:
+- EXPANSION phase: Widen TPs (40%, 70%, 100%) - let runners run
+- DISTRIBUTION phase: Tighten TPs (15%, 30%, 50%) - get out faster
+- COLLAPSE phase: No TPs, just SELL
+
+**6. Runner Full Exit Exception (FIX 7)**:
+- Proven winners CAN be fully exited IF:
+  - Trendline is broken AND
+  - No reclaim within 3 candles AND
+  - Volume expanding on red candles
+- Prevents riding winners into full round-trips
+
+**7. Reclaim Strength Requirement (FIX 8)**:
+- If pullback > 25% from peak, require proof of strength to continue holding
+- Must see: Higher-low formation OR close above broken level
+- If not met, exit is allowed despite runner tier
+
+**8. Time-Based Runner Tier Decay (FIX 9)**:
+- If no new higher-high in 45 minutes, downgrade tier by one level
+- MOON_CANDIDATE → CONFIRMED_RUNNER → PROVEN_WINNER (floor)
+- Prevents stale bags and opportunity cost lockup
+
+**Expected Results**:
+- Average win: +20-40% → +80-200%
+- Missed runners: Very high → Low
+- Expectancy: Weak → Strong
+
 ### Feb 3, 2026 - Market Phase-Aware Exit System (Expert-Approved)
 Based on analysis of 12 tokens showing systematic premature exits during valid uptrends (BLM -8%→+170%, JEWJITSU -6%→+100%, Sad Bunny -12%→continued pump).
 

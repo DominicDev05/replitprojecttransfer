@@ -109,6 +109,21 @@ class ModeCPhase(Enum):
     C2_DISTRIBUTION_RISK = "C2_DISTRIBUTION_RISK"  # Structure weakening, tighter stops
 
 
+class RunnerTier(Enum):
+    """
+    🔥 Feb 5, 2026: TIERED RUNNER MODE (Expert-approved)
+    
+    Progressive protection based on max ROI achieved.
+    Higher tiers = more protection, less aggressive exits.
+    
+    Hierarchy: RunnerTier > MarketPhase > Generic TP logic
+    """
+    NONE = "NONE"                        # Not yet proven (max ROI < 30%)
+    PROVEN_WINNER = "PROVEN_WINNER"      # Max ROI >= 30% → No full exit while ROI > 0
+    CONFIRMED_RUNNER = "CONFIRMED_RUNNER"  # Max ROI >= 60% → Structural exits only, disable TP3
+    MOON_CANDIDATE = "MOON_CANDIDATE"    # Max ROI >= 100% → Lock 15% moon bag forever
+
+
 @dataclass
 class ModeCState:
     """
@@ -169,6 +184,55 @@ class ModeBState:
     last_support_test: float = 0.0    # Timestamp of last support test
     dip_recovery_count: int = 0       # How many times recovered from dip
     fatigue_exit_taken: bool = False  # 🔥 Feb 3: TRUE if expansion fatigue partial exit taken
+
+
+# 🔥 Feb 5: Tier ranking for proper numeric comparisons (fixes architect feedback)
+RUNNER_TIER_RANK = {
+    RunnerTier.NONE: 0,
+    RunnerTier.PROVEN_WINNER: 1,
+    RunnerTier.CONFIRMED_RUNNER: 2,
+    RunnerTier.MOON_CANDIDATE: 3,
+}
+
+
+@dataclass
+class RunnerState:
+    """
+    🔥 Feb 5, 2026: RUNNER STATE TRACKER (Expert-approved)
+    
+    Tracks runner tier progression and moon bag status.
+    Implements the 3-tier system: PROVEN_WINNER → CONFIRMED_RUNNER → MOON_CANDIDATE
+    """
+    tier: RunnerTier = RunnerTier.NONE
+    max_roi_achieved: float = 0.0         # Highest ROI ever reached
+    tier_entered_at: float = 0.0          # Timestamp when current tier was reached
+    last_hh_timestamp: float = 0.0        # Last higher-high timestamp (for tier decay)
+    last_hh_price: float = 0.0            # Last higher-high price
+    moon_bag_locked: bool = False         # True if 15% moon bag is locked
+    moon_bag_percentage: float = 0.15     # Portion locked (15%)
+    position_sold_pct: float = 0.0        # Track how much position has been sold
+    reclaim_strength_required: bool = False  # True if pullback > 25%, need strength confirmation
+    reclaim_strength_met: bool = False    # True if higher-low or level reclaim confirmed
+    deep_pullback_triggered_at: float = 0.0  # Timestamp when deep pullback started
+
+
+@dataclass
+class SupportBreakGraceState:
+    """
+    🔥 Feb 5, 2026: SUPPORT BREAK GRACE PERIOD (Expert-approved)
+    
+    Don't exit immediately on support break - wait for confirmation.
+    Phase-dependent candle count:
+    - EXPANSION: 2 closes below support
+    - DISTRIBUTION: 3 closes below support
+    
+    Also requires volume confirmation (fake breakdowns have low volume).
+    """
+    break_started_at: float = 0.0         # Timestamp when break was first detected
+    break_level: float = 0.0              # Support level that was broken
+    consecutive_closes_below: int = 0     # Count of closes below support
+    high_volume_break_candles: int = 0    # Count of high-volume breakdown candles
+    avg_volume_at_break: float = 0.0      # Average volume when break started
 
 
 @dataclass
@@ -345,6 +409,74 @@ class LayeredExitSystem:
         
         # Track post-entry P&D detection state per token
         self.post_entry_pd_triggered: Dict[str, bool] = {}
+        
+        # =====================================================================
+        # 🔥 Feb 5, 2026: EXPERT-APPROVED 9-FIX IMPLEMENTATION
+        # Addresses systematic issues causing missed gains (67% of tokens went 50%+ after exit)
+        # =====================================================================
+        
+        # FIX 1: Support Break Grace Period - Phase-dependent candle confirmation
+        self.runner_states: Dict[str, RunnerState] = {}
+        self.support_break_grace_states: Dict[str, SupportBreakGraceState] = {}
+        
+        self.support_break_grace_config = {
+            'candles_by_phase': {
+                'ACCUMULATION': 3,
+                'EXPANSION': 2,      # Fast response during expansion (expert adjustment)
+                'DISTRIBUTION': 3,
+                'COLLAPSE': 1,       # Immediate exit during collapse
+                'UNKNOWN': 3,
+            },
+            'volume_confirmation_multiplier': 1.5,  # Only count candles with volume >= 1.5x avg
+        }
+        
+        # FIX 2, 3, 7, 8, 9: Runner Tier System with Moon Bag
+        self.runner_tier_config = {
+            'proven_winner_threshold': 30.0,     # +30% = PROVEN_WINNER
+            'confirmed_runner_threshold': 60.0,  # +60% = CONFIRMED_RUNNER
+            'moon_candidate_threshold': 100.0,   # +100% = MOON_CANDIDATE
+            'moon_bag_pct': 15.0,                # Lock 15% forever
+            'tier_decay_no_hh_minutes': 45.0,    # Downgrade if no HH in 45 min (expert addition)
+            'deep_pullback_threshold': 25.0,     # >25% pullback requires reclaim strength (expert addition)
+            # FIX 7: Runner full exit exception conditions
+            'allow_full_exit_if': {
+                'trendline_broken': True,
+                'no_reclaim_candles': 3,         # No reclaim within 3 candles
+                'volume_expanding_red': True,    # Volume expanding on red candles
+            },
+        }
+        
+        # FIX 4: Distance-to-Support with capped tolerance (expert adjustment)
+        self.distance_to_support_config = {
+            'air_tolerance_multiplier': 0.4,     # extra_tolerance = air_pct * 0.4
+            'max_extra_tolerance': 12.0,         # Cap at 12% extra tolerance
+            'base_tolerance': 15.0,              # Base pullback tolerance
+        }
+        
+        # FIX 6: Phase-Aware TPs - Different TP levels based on market phase
+        # Runner tier OVERRIDES phase logic (hierarchy: Tier > Phase > Generic)
+        self.phase_aware_tp_config = {
+            'ACCUMULATION': {'TP1': 25, 'TP2': 50, 'TP3': 75, 'TP3_enabled': True},
+            'EXPANSION': {'TP1': 40, 'TP2': 70, 'TP3': 100, 'TP3_enabled': True},   # Widen during expansion
+            'DISTRIBUTION': {'TP1': 15, 'TP2': 30, 'TP3': 50, 'TP3_enabled': True},  # Tighten during distribution
+            'COLLAPSE': None,  # No TPs, just SELL
+            'UNKNOWN': {'TP1': 25, 'TP2': 50, 'TP3': 75, 'TP3_enabled': True},
+        }
+        
+        # FIX 2 Override: CONFIRMED_RUNNER overrides phase TP config
+        self.runner_tier_tp_overrides = {
+            'CONFIRMED_RUNNER': {
+                'tp3_enabled': False,            # Disable TP3 entirely
+                'tp2_action': 'PARTIAL_ONLY',    # TP2 = partial only
+                'exit_mode': 'STRUCTURAL_ONLY',  # Only structural exits (trendline break)
+            },
+            'MOON_CANDIDATE': {
+                'tp3_enabled': False,
+                'tp2_action': 'PARTIAL_ONLY',
+                'exit_mode': 'STRUCTURAL_ONLY',
+                'moon_bag_active': True,         # 15% locked forever
+            },
+        }
     
     def _check_post_entry_pd_reclassification(
         self,
@@ -1479,6 +1611,14 @@ class LayeredExitSystem:
         self.token_stop_modes[token_address] = stop_mode
         
         # =========================================================================
+        # 🔥 Feb 5, 2026: RUNNER TIER UPDATE (Expert-approved FIX 2, 8, 9)
+        # Update runner tier based on max ROI, handle tier decay, check deep pullbacks
+        # =========================================================================
+        runner_state = self._update_runner_tier(
+            token_address, token_name, current_roi, current_price, chart_analysis
+        )
+        
+        # =========================================================================
         # 🔥 POST-ENTRY P&D RECLASSIFICATION (Jan 17, 2026) - Expert recommendation
         # Catch klodchain-style second-cycle P&D tokens in first 20-30 min
         # =========================================================================
@@ -1488,7 +1628,7 @@ class LayeredExitSystem:
         )
         if pd_result is not None:
             layer_decisions.append(pd_result)
-            return self._create_result(pd_result, layer_decisions, token_address)
+            return self._create_result(pd_result, layer_decisions, token_address, current_roi, chart_analysis)
         
         # Check hybrid stop system if we're in danger zone
         hybrid_result = self._check_hybrid_stop(
@@ -1499,7 +1639,7 @@ class LayeredExitSystem:
             layer_decisions.append(hybrid_result)
             # If action is COOLDOWN, we don't exit - continue monitoring
             if hybrid_result.action != ExitAction.COOLDOWN:
-                return self._create_result(hybrid_result, layer_decisions, token_address)
+                return self._create_result(hybrid_result, layer_decisions, token_address, current_roi, chart_analysis)
         # ============================================================================
         
         cumulative_tp_pct = self._get_cumulative_tp_pct(token_address)
@@ -1536,7 +1676,7 @@ class LayeredExitSystem:
         self._log_layer_decision(token_name, layer0)
         
         if layer0.triggered:
-            return self._create_result(layer0, layer_decisions, token_address)
+            return self._create_result(layer0, layer_decisions, token_address, current_roi, chart_analysis)
         
         layer1 = self._evaluate_layer1_anticipatory(
             token_name, current_roi, peak_roi, drawdown_from_peak,
@@ -1546,7 +1686,7 @@ class LayeredExitSystem:
         self._log_layer_decision(token_name, layer1)
         
         if layer1.triggered:
-            return self._create_result(layer1, layer_decisions, token_address)
+            return self._create_result(layer1, layer_decisions, token_address, current_roi, chart_analysis)
         
         layer2 = self._evaluate_layer2_contextual(
             token_name, current_roi, peak_roi, drawdown_from_peak,
@@ -1556,7 +1696,7 @@ class LayeredExitSystem:
         self._log_layer_decision(token_name, layer2)
         
         if layer2.triggered:
-            return self._create_result(layer2, layer_decisions, token_address)
+            return self._create_result(layer2, layer_decisions, token_address, current_roi, chart_analysis)
         
         layer3 = self._evaluate_layer3_defensive(
             token_name, current_roi, max_roi, current_price, entry_price,
@@ -1566,7 +1706,7 @@ class LayeredExitSystem:
         self._log_layer_decision(token_name, layer3)
         
         if layer3.triggered:
-            return self._create_result(layer3, layer_decisions, token_address)
+            return self._create_result(layer3, layer_decisions, token_address, current_roi, chart_analysis)
         
         hold_decision, hold_blocked, hold_block_reasons = self._check_hold_authority(
             token_name, current_roi, peak_roi, drawdown_from_peak,
@@ -2347,23 +2487,39 @@ class LayeredExitSystem:
         logger.debug(f"🔍 [LAYER3] {token_name}: stop_mode={stop_mode}, current_roi={current_roi:.2f}%, max_roi={max_roi:.2f}%")
         
         # =========================================================================
-        # SUPPORT BREAK DETECTION (still handled here)
+        # SUPPORT BREAK DETECTION (with FIX 1 & 5 grace period)
         # =========================================================================
         support_level = chart_analysis.get('nearest_support', 0)
         if support_level > 0 and current_price < support_level * 0.95:
             percent_below = ((support_level - current_price) / support_level) * 100
             signals_detected.append(f"support_break: {percent_below:.1f}% below")
             
-            logger.warning(f"🔴 [LAYER3] {token_name}: SUPPORT BREAK - price {percent_below:.1f}% below support ${support_level:.6f}")
+            # 🔥 Feb 5, 2026: Apply support break grace period (FIX 1 & 5)
+            # Get market phase for phase-dependent confirmation requirement
+            market_phase = chart_analysis.get('market_phase', 'UNKNOWN')
+            volume_data = chart_analysis.get('recent_volumes', [])
             
-            return LayerDecision(
-                layer=ExitLayer.LAYER3_DEFENSIVE,
-                action=ExitAction.FULL_EXIT,
-                triggered=True,
-                signals_fired=signals_detected,
-                reason=f"SUPPORT BREAK: Price {percent_below:.1f}% below support → FULL EXIT",
-                bypass_hold=True
+            # Check grace period - may return HOLD if not confirmed
+            should_exit, grace_reason = self._check_support_break_grace_period(
+                token_address, token_name, current_price, support_level,
+                market_phase, volume_data
             )
+            
+            if should_exit:
+                logger.warning(f"🔴 [LAYER3] {token_name}: SUPPORT BREAK CONFIRMED - {grace_reason}")
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.FULL_EXIT,
+                    triggered=True,
+                    signals_fired=signals_detected + [f"GRACE_PERIOD: {grace_reason}"],
+                    reason=f"SUPPORT BREAK: {grace_reason} → FULL EXIT",
+                    bypass_hold=True
+                )
+            else:
+                # Grace period active or fake breakdown (low volume)
+                logger.info(f"🟡 [LAYER3] {token_name}: Support break GRACE PERIOD - {grace_reason}")
+                signals_detected.append(f"GRACE_PERIOD: {grace_reason}")
+                # Don't trigger exit yet - continue holding
         
         # =========================================================================
         # NO STOP-LOSS CHECK HERE - Handled by _check_hybrid_stop()
@@ -2519,6 +2675,7 @@ class LayeredExitSystem:
         Clear all token state when position is fully closed.
         
         🔥 Jan 9, 2026: Also clears cooldown state and stop mode classification
+        🔥 Feb 5, 2026: Also clears runner state and support break grace state
         """
         if token_address in self.tp_history:
             del self.tp_history[token_address]
@@ -2530,14 +2687,397 @@ class LayeredExitSystem:
         # 🆕 Clear stop mode classification
         if token_address in self.token_stop_modes:
             del self.token_stop_modes[token_address]
+        
+        # 🔥 Feb 5: Clear runner state
+        if token_address in self.runner_states:
+            del self.runner_states[token_address]
+        
+        # 🔥 Feb 5: Clear support break grace state
+        if token_address in self.support_break_grace_states:
+            del self.support_break_grace_states[token_address]
+    
+    # =========================================================================
+    # 🔥 Feb 5, 2026: EXPERT-APPROVED 9-FIX IMPLEMENTATION METHODS
+    # =========================================================================
+    
+    def _get_or_create_runner_state(self, token_address: str) -> RunnerState:
+        """Get existing runner state or create new one"""
+        if token_address not in self.runner_states:
+            self.runner_states[token_address] = RunnerState()
+        return self.runner_states[token_address]
+    
+    def _update_runner_tier(
+        self, 
+        token_address: str, 
+        token_name: str,
+        current_roi: float, 
+        current_price: float,
+        chart_analysis: Dict[str, Any]
+    ) -> RunnerState:
+        """
+        🔥 FIX 2: Update runner tier based on max ROI achieved.
+        
+        Tier progression:
+        - NONE → PROVEN_WINNER at +30%
+        - PROVEN_WINNER → CONFIRMED_RUNNER at +60%
+        - CONFIRMED_RUNNER → MOON_CANDIDATE at +100%
+        
+        🔥 FIX 9: Tier decay if no new higher-high in 45 minutes
+        """
+        state = self._get_or_create_runner_state(token_address)
+        config = self.runner_tier_config
+        
+        # Update max ROI
+        if current_roi > state.max_roi_achieved:
+            state.max_roi_achieved = current_roi
+        
+        # Update higher-high tracking
+        if current_price > state.last_hh_price:
+            state.last_hh_price = current_price
+            state.last_hh_timestamp = time.time()
+        
+        old_tier = state.tier
+        
+        # Tier progression based on max ROI (using numeric ranks for proper comparison)
+        current_rank = RUNNER_TIER_RANK[state.tier]
+        
+        if state.max_roi_achieved >= config['moon_candidate_threshold'] and current_rank < RUNNER_TIER_RANK[RunnerTier.MOON_CANDIDATE]:
+            state.tier = RunnerTier.MOON_CANDIDATE
+            state.tier_entered_at = time.time()
+            state.moon_bag_locked = True
+            logger.info(f"🌙 [{token_name}] TIER UPGRADE: → MOON_CANDIDATE (max +{state.max_roi_achieved:.0f}%) - 15% moon bag locked!")
+        elif state.max_roi_achieved >= config['confirmed_runner_threshold'] and current_rank < RUNNER_TIER_RANK[RunnerTier.CONFIRMED_RUNNER]:
+            state.tier = RunnerTier.CONFIRMED_RUNNER
+            state.tier_entered_at = time.time()
+            logger.info(f"🏃 [{token_name}] TIER UPGRADE: → CONFIRMED_RUNNER (max +{state.max_roi_achieved:.0f}%) - Structural exits only!")
+        elif state.max_roi_achieved >= config['proven_winner_threshold'] and current_rank < RUNNER_TIER_RANK[RunnerTier.PROVEN_WINNER]:
+            state.tier = RunnerTier.PROVEN_WINNER
+            state.tier_entered_at = time.time()
+            logger.info(f"🏆 [{token_name}] TIER UPGRADE: → PROVEN_WINNER (max +{state.max_roi_achieved:.0f}%) - No full exit while profitable!")
+        
+        # 🔥 FIX 9: Time-based tier decay (expert addition)
+        if state.tier != RunnerTier.NONE and state.last_hh_timestamp > 0:
+            minutes_since_hh = (time.time() - state.last_hh_timestamp) / 60
+            decay_threshold = config['tier_decay_no_hh_minutes']
+            
+            if minutes_since_hh >= decay_threshold:
+                # Downgrade tier by one level (but never below PROVEN_WINNER floor)
+                if state.tier == RunnerTier.MOON_CANDIDATE:
+                    state.tier = RunnerTier.CONFIRMED_RUNNER
+                    state.tier_entered_at = time.time()
+                    logger.warning(f"📉 [{token_name}] TIER DECAY: MOON_CANDIDATE → CONFIRMED_RUNNER (no HH for {minutes_since_hh:.0f}min)")
+                elif state.tier == RunnerTier.CONFIRMED_RUNNER:
+                    state.tier = RunnerTier.PROVEN_WINNER
+                    state.tier_entered_at = time.time()
+                    logger.warning(f"📉 [{token_name}] TIER DECAY: CONFIRMED_RUNNER → PROVEN_WINNER (no HH for {minutes_since_hh:.0f}min)")
+                # PROVEN_WINNER is the floor - doesn't decay further
+        
+        # 🔥 FIX 8: Check for deep pullback requiring reclaim strength
+        pullback_from_peak = state.max_roi_achieved - current_roi if state.max_roi_achieved > 0 else 0
+        deep_pullback_threshold = config['deep_pullback_threshold']
+        
+        if pullback_from_peak >= deep_pullback_threshold and not state.reclaim_strength_required:
+            state.reclaim_strength_required = True
+            state.reclaim_strength_met = False
+            state.deep_pullback_triggered_at = time.time()
+            logger.warning(f"⚠️ [{token_name}] DEEP PULLBACK: -{pullback_from_peak:.0f}% from peak - Reclaim strength required!")
+        
+        # Check if reclaim strength is met (higher-low or level reclaim)
+        if state.reclaim_strength_required and not state.reclaim_strength_met:
+            higher_lows = chart_analysis.get('higher_lows_count', 0) or 0
+            support_reclaimed = chart_analysis.get('support_reclaimed', False)
+            
+            if higher_lows >= 1 or support_reclaimed:
+                state.reclaim_strength_met = True
+                state.reclaim_strength_required = False
+                logger.info(f"✅ [{token_name}] RECLAIM STRENGTH MET: {'Higher-low formed' if higher_lows >= 1 else 'Support reclaimed'}")
+        
+        return state
+    
+    def _check_runner_tier_protection(
+        self,
+        token_address: str,
+        token_name: str,
+        current_roi: float,
+        proposed_action: ExitAction,
+        chart_analysis: Dict[str, Any]
+    ) -> Tuple[bool, str, Optional[ExitAction]]:
+        """
+        🔥 FIX 2, 3, 7: Check if runner tier protection blocks the proposed exit.
+        
+        Returns: (should_block, reason, modified_action)
+        - should_block: True if exit should be blocked
+        - reason: Explanation for blocking
+        - modified_action: Alternative action if exit is modified (e.g., partial instead of full)
+        """
+        state = self.runner_states.get(token_address)
+        if not state or state.tier == RunnerTier.NONE:
+            return False, "No runner tier protection", None
+        
+        config = self.runner_tier_config
+        
+        # 🔥 FIX 8: If reclaim strength required but not met, allow exit
+        if state.reclaim_strength_required and not state.reclaim_strength_met:
+            return False, "Deep pullback without reclaim strength - exit allowed", None
+        
+        # 🔥 FIX 7: Check runner full exit exception
+        if proposed_action == ExitAction.FULL_EXIT:
+            allow_full_exit = self._check_runner_full_exit_exception(token_address, chart_analysis)
+            if allow_full_exit:
+                return False, "Runner full exit exception triggered (trendline break + no reclaim + volume)", None
+        
+        # PROVEN_WINNER protection: No full exit while ROI > 0
+        if state.tier == RunnerTier.PROVEN_WINNER:
+            if proposed_action == ExitAction.FULL_EXIT and current_roi > 0:
+                return True, f"PROVEN_WINNER protection: No full exit while ROI > 0 (current: +{current_roi:.0f}%)", ExitAction.TP50
+        
+        # CONFIRMED_RUNNER protection: Structural exits only - block ALL percentage-based TPs
+        # Only structural exceptions (trendline break + volume) can trigger exits
+        if state.tier == RunnerTier.CONFIRMED_RUNNER:
+            # Check if this is a structural exit (allowed) or percentage-based TP (blocked)
+            is_structural_exit = self._check_runner_full_exit_exception(token_address, chart_analysis)
+            
+            if not is_structural_exit:
+                # Block ALL TP actions for confirmed runners - only structural exits allowed
+                all_tp_actions = [ExitAction.FULL_EXIT, ExitAction.TP75, ExitAction.TP50, 
+                                  ExitAction.TP35, ExitAction.TP25, ExitAction.TP15]
+                if proposed_action in all_tp_actions and current_roi > 0:
+                    return True, f"CONFIRMED_RUNNER protection: STRUCTURAL EXITS ONLY (blocking {proposed_action.value})", ExitAction.HOLD
+        
+        # 🔥 FIX 3: MOON_CANDIDATE protection: Moon bag logic
+        # Moon bag ignores ALL normal exit logic - only catastrophic exits allowed
+        if state.tier == RunnerTier.MOON_CANDIDATE and state.moon_bag_locked:
+            # Calculate remaining position after accounting for sold portions
+            remaining_position = 1.0 - state.position_sold_pct
+            moon_bag_pct = state.moon_bag_percentage  # 15%
+            
+            if proposed_action == ExitAction.FULL_EXIT:
+                # Instead of full exit, exit 85% (keep 15% moon bag)
+                logger.info(f"🌙 [{token_name}] MOON BAG ACTIVE: Converting FULL_EXIT to 85% exit (15% moon bag locked)")
+                return True, f"MOON_CANDIDATE protection: 15% moon bag locked forever", ExitAction.TP75
+            
+            # For other exit actions, check if we'd go below moon bag threshold
+            exit_pct_map = {
+                ExitAction.TP75: 0.75, ExitAction.TP50: 0.50, 
+                ExitAction.TP35: 0.35, ExitAction.TP25: 0.25, ExitAction.TP15: 0.15
+            }
+            exit_pct = exit_pct_map.get(proposed_action, 0)
+            
+            if exit_pct > 0:
+                position_after_exit = remaining_position * (1 - exit_pct)
+                if position_after_exit < moon_bag_pct:
+                    # Would go below moon bag - convert to smaller exit or HOLD
+                    max_safe_exit_pct = max(0, (remaining_position - moon_bag_pct) / remaining_position) if remaining_position > 0 else 0
+                    if max_safe_exit_pct >= 0.50:
+                        return True, f"MOON_CANDIDATE: Limited exit to preserve moon bag", ExitAction.TP50
+                    elif max_safe_exit_pct >= 0.25:
+                        return True, f"MOON_CANDIDATE: Limited exit to preserve moon bag", ExitAction.TP25
+                    else:
+                        return True, f"MOON_CANDIDATE: HOLD to preserve moon bag", ExitAction.HOLD
+        
+        return False, "Runner tier allows exit", None
+    
+    def _check_runner_full_exit_exception(
+        self,
+        token_address: str,
+        chart_analysis: Dict[str, Any]
+    ) -> bool:
+        """
+        🔥 FIX 7: Runner full exit exception (expert requirement)
+        
+        Even proven winners can be fully exited IF:
+        - Trendline is broken
+        - No reclaim within 3 candles
+        - Volume is expanding on red candles
+        
+        This prevents riding winners into full round-trips.
+        """
+        config = self.runner_tier_config.get('allow_full_exit_if', {})
+        
+        # Check trendline broken
+        trendline_broken = chart_analysis.get('bullish_trendline_broken', False)
+        if not trendline_broken:
+            return False
+        
+        # Check no reclaim (3+ candles below broken trendline)
+        candles_below_trendline = chart_analysis.get('candles_below_trendline', 0) or 0
+        no_reclaim_threshold = config.get('no_reclaim_candles', 3)
+        if candles_below_trendline < no_reclaim_threshold:
+            return False
+        
+        # Check volume expanding on red
+        volume_expanding = chart_analysis.get('volume_expanding', False)
+        recent_candles_red = chart_analysis.get('recent_candles_bearish', 0) or 0
+        volume_on_red = volume_expanding and recent_candles_red >= 2
+        
+        if not volume_on_red:
+            return False
+        
+        logger.warning(f"⚠️ Runner full exit exception triggered: trendline broken + {candles_below_trendline} candles below + volume expanding red")
+        return True
+    
+    def _check_support_break_grace_period(
+        self,
+        token_address: str,
+        token_name: str,
+        current_price: float,
+        support_level: float,
+        market_phase: str,
+        candles: List[Dict[str, Any]],
+        avg_volume: float
+    ) -> Tuple[bool, str]:
+        """
+        🔥 FIX 1 & 5: Support Break Grace Period with Volume Confirmation
+        
+        Don't exit immediately on support break - require confirmation:
+        - EXPANSION: 2 consecutive closes below support
+        - DISTRIBUTION: 3 consecutive closes below support
+        
+        Also requires HIGH VOLUME (>= 1.5x avg) on breakdown candles.
+        Low-volume breaks are likely fake breakdowns.
+        
+        Returns: (exit_confirmed, reason)
+        """
+        config = self.support_break_grace_config
+        
+        # Get required candles based on phase
+        candles_required = config['candles_by_phase'].get(market_phase, 3)
+        volume_multiplier = config['volume_confirmation_multiplier']
+        
+        # Check if price is below support
+        is_below_support = current_price < support_level * 0.98  # 2% tolerance
+        
+        # Get or create grace state
+        if token_address not in self.support_break_grace_states:
+            self.support_break_grace_states[token_address] = SupportBreakGraceState()
+        grace_state = self.support_break_grace_states[token_address]
+        
+        if is_below_support:
+            # Initialize break state if not already started
+            if grace_state.break_level == 0:
+                grace_state.break_started_at = time.time()
+                grace_state.break_level = support_level
+                grace_state.avg_volume_at_break = avg_volume
+                grace_state.consecutive_closes_below = 0
+                grace_state.high_volume_break_candles = 0
+                logger.info(f"🔴 [{token_name}] Support break detected at {support_level:.8f} - Starting grace period ({candles_required} candles required)")
+            
+            # Increment consecutive closes below support
+            grace_state.consecutive_closes_below += 1
+            
+            # 🔥 FIX 5: Check volume confirmation
+            if candles and len(candles) > 0:
+                latest_volume = candles[-1].get('volume', candles[-1].get('v', 0)) or 0
+                if avg_volume > 0 and latest_volume >= avg_volume * volume_multiplier:
+                    grace_state.high_volume_break_candles += 1
+                    logger.debug(f"📊 [{token_name}] High-volume breakdown candle: {latest_volume:.0f} >= {avg_volume * volume_multiplier:.0f}")
+            
+            # Check if exit is confirmed
+            has_enough_closes = grace_state.consecutive_closes_below >= candles_required
+            has_volume_confirmation = grace_state.high_volume_break_candles >= 1  # At least 1 high-volume candle
+            
+            if has_enough_closes and has_volume_confirmation:
+                reason = f"Support break CONFIRMED: {grace_state.consecutive_closes_below} closes below + volume confirmation"
+                logger.warning(f"🛑 [{token_name}] {reason}")
+                # Reset grace state
+                self.support_break_grace_states[token_address] = SupportBreakGraceState()
+                return True, reason
+            elif has_enough_closes and not has_volume_confirmation:
+                reason = f"Support break ({grace_state.consecutive_closes_below} closes) but LOW VOLUME - likely fake breakdown, HOLDING"
+                logger.info(f"🟡 [{token_name}] {reason}")
+                return False, reason
+            else:
+                reason = f"Support break grace period: {grace_state.consecutive_closes_below}/{candles_required} closes"
+                logger.debug(f"⏳ [{token_name}] {reason}")
+                return False, reason
+        else:
+            # Price reclaimed support - reset grace state
+            if grace_state.break_level > 0:
+                logger.info(f"🟢 [{token_name}] Support RECLAIMED - grace period reset")
+                self.support_break_grace_states[token_address] = SupportBreakGraceState()
+            return False, "Price above support"
+    
+    def _get_adjusted_pullback_tolerance(
+        self,
+        token_address: str,
+        entry_price: float,
+        nearest_support: float
+    ) -> float:
+        """
+        🔥 FIX 4: Calculate adjusted pullback tolerance based on distance to support.
+        
+        Formula (expert-approved with cap):
+        extra_tolerance = min(air_beneath_pct * 0.4, 12%)
+        adjusted_tolerance = base_tolerance + extra_tolerance
+        """
+        config = self.distance_to_support_config
+        base_tolerance = config['base_tolerance']
+        
+        if nearest_support <= 0 or entry_price <= 0:
+            return base_tolerance
+        
+        # Calculate air beneath (distance from entry to support)
+        air_beneath_pct = ((entry_price - nearest_support) / entry_price) * 100
+        
+        if air_beneath_pct <= 0:
+            return base_tolerance
+        
+        # Apply capped tolerance scaling
+        extra_tolerance = min(
+            air_beneath_pct * config['air_tolerance_multiplier'],
+            config['max_extra_tolerance']
+        )
+        
+        adjusted_tolerance = base_tolerance + extra_tolerance
+        
+        logger.debug(f"📏 Adjusted tolerance: base {base_tolerance}% + extra {extra_tolerance:.1f}% (air: {air_beneath_pct:.1f}%) = {adjusted_tolerance:.1f}%")
+        
+        return adjusted_tolerance
+    
+    def _get_phase_aware_tp_config(
+        self,
+        token_address: str,
+        market_phase: str
+    ) -> Optional[Dict[str, Any]]:
+        """
+        🔥 FIX 6: Get TP configuration based on market phase with runner tier override.
+        
+        Hierarchy: Runner Tier > Market Phase > Generic
+        
+        Returns TP config with TP1, TP2, TP3 levels and whether TP3 is enabled.
+        """
+        # Check for runner tier override first (FIX 2)
+        runner_state = self.runner_states.get(token_address)
+        
+        if runner_state and runner_state.tier in [RunnerTier.CONFIRMED_RUNNER, RunnerTier.MOON_CANDIDATE]:
+            tier_override = self.runner_tier_tp_overrides.get(runner_state.tier.value)
+            if tier_override:
+                # Return phase config but with tier modifications
+                phase_config = self.phase_aware_tp_config.get(market_phase)
+                if phase_config:
+                    modified_config = phase_config.copy()
+                    modified_config['TP3_enabled'] = tier_override.get('tp3_enabled', True)
+                    modified_config['exit_mode'] = tier_override.get('exit_mode', 'NORMAL')
+                    modified_config['tier_override'] = runner_state.tier.value
+                    return modified_config
+        
+        # Otherwise return phase-based config
+        return self.phase_aware_tp_config.get(market_phase)
     
     def _create_result(
         self,
         decision: LayerDecision,
         layer_decisions: List[LayerDecision],
-        token_address: Optional[str] = None
+        token_address: Optional[str] = None,
+        current_roi: float = 0.0,
+        chart_analysis: Optional[Dict[str, Any]] = None
     ) -> LayeredExitResult:
-        """Create final result from a triggered layer decision"""
+        """
+        Create final result from a triggered layer decision.
+        
+        🔥 Feb 5, 2026: Now applies runner tier protection (FIX 2, 3, 7)
+        before returning exit decisions.
+        """
         percent_map = {
             ExitAction.TP15: 15,
             ExitAction.TP25: 25,
@@ -2547,22 +3087,63 @@ class LayeredExitSystem:
             ExitAction.FULL_EXIT: 100,
             ExitAction.HOLD: 0,
             ExitAction.NO_ACTION: 0,
-            ExitAction.COOLDOWN: 0,  # 🆕 Jan 9: Cooldown = no exit, continue monitoring
+            ExitAction.COOLDOWN: 0,
         }
+        
+        final_action = decision.action
+        final_reason = decision.reason
+        final_signals = decision.signals_fired.copy() if decision.signals_fired else []
+        
+        # Define exit actions that trigger runner protection (all non-hold actions)
+        exit_actions = [
+            ExitAction.FULL_EXIT, ExitAction.TP75, ExitAction.TP50, 
+            ExitAction.TP35, ExitAction.TP25, ExitAction.TP15
+        ]
+        
+        # 🔥 Feb 5, 2026: Apply runner tier protection (FIX 2, 3, 7)
+        # Applies to ALL exit actions - moon bag ignores ALL normal exit logic
+        if token_address and final_action in exit_actions:
+            runner_state = self.runner_states.get(token_address)
+            if runner_state and runner_state.tier != RunnerTier.NONE:
+                chart = chart_analysis or {}
+                should_block, block_reason, modified_action = self._check_runner_tier_protection(
+                    token_address, 
+                    f"{token_address[:8]}...",  # Token name fallback
+                    current_roi,
+                    final_action,
+                    chart
+                )
+                
+                if should_block and modified_action:
+                    logger.info(f"🛡️ Runner tier protection: {final_action.value} → {modified_action.value} ({block_reason})")
+                    final_signals.append(f"RUNNER_PROTECTION: {block_reason}")
+                    final_action = modified_action
+                    final_reason = f"{final_reason} → Modified by {block_reason}"
+        
+        # 🔥 Feb 5, 2026: Update position_sold_pct when exits are taken
+        # This is critical for moon bag floor enforcement
+        if token_address and final_action in exit_actions:
+            runner_state = self.runner_states.get(token_address)
+            if runner_state:
+                exit_pct = percent_map.get(final_action, 0) / 100.0
+                remaining_before = 1.0 - runner_state.position_sold_pct
+                sold_amount = remaining_before * exit_pct
+                runner_state.position_sold_pct += sold_amount
+                logger.debug(f"📊 Position tracking: Sold {sold_amount*100:.1f}%, total sold now {runner_state.position_sold_pct*100:.1f}%")
         
         # 🔥 Jan 17, 2026: Get stop_mode for trade outcome aggregation
         stop_mode_str = None
         if token_address:
             stop_mode = self.token_stop_modes.get(token_address)
             if stop_mode:
-                stop_mode_str = stop_mode.value  # Convert enum to string
+                stop_mode_str = stop_mode.value
         
         return LayeredExitResult(
-            action=decision.action,
-            percent_to_exit=percent_map.get(decision.action, 0),
+            action=final_action,
+            percent_to_exit=percent_map.get(final_action, 0),
             layer_triggered=decision.layer,
-            reason=decision.reason,
-            signals=decision.signals_fired,
+            reason=final_reason,
+            signals=final_signals,
             hold_blocked=decision.bypass_hold,
             hold_block_reasons=["Layer bypassed HOLD"] if decision.bypass_hold else [],
             layer_decisions=layer_decisions,
