@@ -235,6 +235,52 @@ class SupportBreakGraceState:
     avg_volume_at_break: float = 0.0      # Average volume when break started
 
 
+class BucketType(Enum):
+    """
+    🔥 Feb 6, 2026: BUCKET-BASED EXIT SYSTEM (Expert-Approved)
+    
+    Position is split into 3 buckets with different exit rules:
+    - RISK_OFF (40%): Sells at phase-dynamic TP threshold
+    - TREND_FOLLOW (40%): Only structural exits (trendline break + confirmation)
+    - MOON_BAG (20%): Only catastrophic or stagnation exits
+    """
+    RISK_OFF = 'RISK_OFF'
+    TREND_FOLLOW = 'TREND_FOLLOW'
+    MOON_BAG = 'MOON_BAG'
+
+
+@dataclass
+class BucketState:
+    """State tracker for individual position bucket."""
+    bucket_type: BucketType
+    allocation_pct: float
+    sold_pct: float = 0.0
+    is_active: bool = True
+    exit_reason: str = ''
+    sold_at_roi: float = 0.0
+    sold_at_time: float = 0.0
+
+
+@dataclass
+class PositionBuckets:
+    """
+    🔥 Feb 6, 2026: 40/40/20 BUCKET SYSTEM (Expert-Approved)
+    
+    Splits position into 3 independently-managed buckets:
+    - Risk-Off (40%): De-risks at phase-dynamic TP. Max pullback -20%.
+    - Trend-Follow (40%): Structural exits only. Max pullback -30%. Time failsafe.
+    - Moon Bag (20%): Only exits on catastrophic events or stagnation.
+    """
+    risk_off: BucketState = field(default_factory=lambda: BucketState(BucketType.RISK_OFF, 0.40))
+    trend_follow: BucketState = field(default_factory=lambda: BucketState(BucketType.TREND_FOLLOW, 0.40))
+    moon_bag: BucketState = field(default_factory=lambda: BucketState(BucketType.MOON_BAG, 0.20))
+    initialized: bool = False
+    trendline_hug_candle_count: int = 0
+    last_higher_high_time: float = 0.0
+    last_tracked_roi: float = 0.0
+    entry_avg_volume: float = 0.0
+
+
 @dataclass
 class LayerDecision:
     """Result from a layer evaluation"""
@@ -476,6 +522,28 @@ class LayeredExitSystem:
                 'exit_mode': 'STRUCTURAL_ONLY',
                 'moon_bag_active': True,         # 15% locked forever
             },
+        }
+        
+        # =====================================================================
+        # 🔥 Feb 6, 2026: BUCKET-BASED EXIT SYSTEM (Expert-Approved)
+        # 40% Risk-Off / 40% Trend-Follow / 20% Moon Bag
+        # Replaces percentage-driven exits with structure-driven bucket management
+        # =====================================================================
+        self.position_buckets: Dict[str, PositionBuckets] = {}
+        
+        self.bucket_config = {
+            'risk_off_allocation': 0.40,
+            'trend_follow_allocation': 0.40,
+            'moon_bag_allocation': 0.20,
+            'risk_off_tp_expansion': 50.0,
+            'risk_off_tp_distribution': 30.0,
+            'risk_off_tp_default': 40.0,
+            'risk_off_max_pullback': -20.0,
+            'trend_follow_max_pullback': -30.0,
+            'moon_bag_stagnation_minutes': 120,
+            'moon_bag_volume_collapse_ratio': 0.30,
+            'trendline_hug_max_candles': 8,
+            'trendline_hug_proximity_pct': 4.0,
         }
     
     def _check_post_entry_pd_reclassification(
@@ -1370,33 +1438,41 @@ class LayeredExitSystem:
                 if dip_state_is_expansion:
                     logger.info(f"🛡️ [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Token is in EXPANSION state (higher highs, volume up)")
                     # Don't exit - token is still bullish despite HL break count
+                
                 elif is_proven_winner and is_still_profitable:
                     # 🔥 Feb 2: Proven winner protection - don't full exit while profitable
                     logger.info(f"🏆 [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Proven winner (max +{state.local_high_roi:.1f}%) still profitable at +{current_roi:.1f}%")
                     # Don't exit - this token has earned trust, wait until it goes negative
                 else:
-                    signals.append(f"HL_BREAK: {state.hl_break_count} consecutive closes below HL ({state.last_hl_price:.8f})")
-                    logger.warning(f"🛑 [MODE_B] {token_name}: STRUCTURE BREAK - {state.hl_break_count}x closes below HL")
-                    
-                    try:
-                        from decision_logger import DecisionLogger
-                        DecisionLogger.exit_force(
-                            token_id=token_name,
-                            roi=current_roi,
-                            token_age_minutes=int(minutes_held),
-                            details={"mode": "MODE_B_HL_BREAK", "hl_breaks": state.hl_break_count}
+                    # 🔥 Feb 6, 2026: TRENDLINE AUTHORITY for MODE_B structure breaks
+                    _btl_active, _btl_level = self._check_bullish_trendline_active(chart_analysis)
+                    _btl_blocks = _btl_active and current_price > _btl_level * 0.95
+                    if _btl_blocks:
+                        logger.info(f"📐 [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Bullish trendline intact (retest, not failure)")
+                        state.hl_break_count = max(0, state.hl_break_count - 1)
+                    else:
+                        signals.append(f"HL_BREAK: {state.hl_break_count} consecutive closes below HL ({state.last_hl_price:.8f})")
+                        logger.warning(f"🛑 [MODE_B] {token_name}: STRUCTURE BREAK - {state.hl_break_count}x closes below HL")
+                        
+                        try:
+                            from decision_logger import DecisionLogger
+                            DecisionLogger.exit_force(
+                                token_id=token_name,
+                                roi=current_roi,
+                                token_age_minutes=int(minutes_held),
+                                details={"mode": "MODE_B_HL_BREAK", "hl_breaks": state.hl_break_count}
+                            )
+                        except ImportError:
+                            pass
+                        
+                        return LayerDecision(
+                            layer=ExitLayer.LAYER3_DEFENSIVE,
+                            action=ExitAction.FULL_EXIT,
+                            triggered=True,
+                            signals_fired=signals,
+                            reason=f"MODE_B STRUCTURE BREAK: {state.hl_break_count} closes below HL → FULL EXIT",
+                            bypass_hold=True
                         )
-                    except ImportError:
-                        pass
-                    
-                    return LayerDecision(
-                        layer=ExitLayer.LAYER3_DEFENSIVE,
-                        action=ExitAction.FULL_EXIT,
-                        triggered=True,
-                        signals_fired=signals,
-                        reason=f"MODE_B STRUCTURE BREAK: {state.hl_break_count} closes below HL → FULL EXIT",
-                        bypass_hold=True
-                    )
         
         # =========================================================================
         # 🔥 Feb 3, 2026: EXPANSION FATIGUE CHECK (Expert requirement)
@@ -1617,6 +1693,22 @@ class LayeredExitSystem:
         runner_state = self._update_runner_tier(
             token_address, token_name, current_roi, current_price, chart_analysis
         )
+        
+        # =========================================================================
+        # 🔥 Feb 6, 2026: BUCKET SYSTEM - Initialize on first evaluation
+        # =========================================================================
+        if token_address not in self.position_buckets:
+            entry_volume = chart_analysis.get('entry_avg_volume', 0) or technical_context.get('avg_volume', 0) or 0
+            self._initialize_buckets(token_address, entry_volume)
+        buckets = self.position_buckets[token_address]
+        
+        if current_roi > buckets.last_tracked_roi:
+            buckets.last_higher_high_time = time.time()
+            buckets.last_tracked_roi = current_roi
+        
+        market_phase = chart_analysis.get('market_phase', 'UNKNOWN')
+        if not market_phase or market_phase == '':
+            market_phase = 'UNKNOWN'
         
         # =========================================================================
         # 🔥 POST-ENTRY P&D RECLASSIFICATION (Jan 17, 2026) - Expert recommendation
@@ -2488,38 +2580,73 @@ class LayeredExitSystem:
         
         # =========================================================================
         # SUPPORT BREAK DETECTION (with FIX 1 & 5 grace period)
+        # 🔥 Feb 6, 2026: TRENDLINE AUTHORITY - Bullish trendline overrides support breaks
         # =========================================================================
         support_level = chart_analysis.get('nearest_support', 0)
         if support_level > 0 and current_price < support_level * 0.95:
             percent_below = ((support_level - current_price) / support_level) * 100
             signals_detected.append(f"support_break: {percent_below:.1f}% below")
             
-            # 🔥 Feb 5, 2026: Apply support break grace period (FIX 1 & 5)
-            # Get market phase for phase-dependent confirmation requirement
-            market_phase = chart_analysis.get('market_phase', 'UNKNOWN')
-            volume_data = chart_analysis.get('recent_volumes', [])
+            # 🔥 Feb 6, 2026: TRENDLINE AUTHORITY CHECK
+            bullish_tl_active, tl_level = self._check_bullish_trendline_active(chart_analysis)
             
-            # Check grace period - may return HOLD if not confirmed
-            should_exit, grace_reason = self._check_support_break_grace_period(
-                token_address, token_name, current_price, support_level,
-                market_phase, volume_data
-            )
-            
-            if should_exit:
-                logger.warning(f"🔴 [LAYER3] {token_name}: SUPPORT BREAK CONFIRMED - {grace_reason}")
-                return LayerDecision(
-                    layer=ExitLayer.LAYER3_DEFENSIVE,
-                    action=ExitAction.FULL_EXIT,
-                    triggered=True,
-                    signals_fired=signals_detected + [f"GRACE_PERIOD: {grace_reason}"],
-                    reason=f"SUPPORT BREAK: {grace_reason} → FULL EXIT",
-                    bypass_hold=True
+            if bullish_tl_active and current_price > tl_level * 0.95:
+                logger.info(f"📐 [{token_name}] TRENDLINE AUTHORITY: Support broke but bullish TL intact at {tl_level:.6f}")
+                logger.info(f"   Price {current_price:.6f} > TL {tl_level:.6f} (within {((current_price/tl_level - 1)*100):.1f}%) → HOLD")
+                signals_detected.append(f"TRENDLINE_AUTHORITY: Bullish TL overrides support break")
+                
+                proximity = self._pullback_proximity_classifier(current_price, chart_analysis)
+                if proximity == 'NEAR_SUPPORT':
+                    logger.info(f"📐 [{token_name}] Near support with bullish TL - treating as retest, HOLD")
+                    signals_detected.append(f"PROXIMITY: NEAR_SUPPORT with active TL → retest")
+            elif bullish_tl_active and current_price <= tl_level * 0.95:
+                logger.warning(f"📐 [{token_name}] Price BELOW trendline ({current_price:.6f} < {tl_level*0.95:.6f}) - trendline break, evaluating exit")
+                signals_detected.append(f"TRENDLINE_BREAK: Price below bullish TL")
+                
+                market_phase = chart_analysis.get('market_phase', 'UNKNOWN')
+                volume_data = chart_analysis.get('recent_volumes', [])
+                
+                should_exit, grace_reason = self._check_support_break_grace_period(
+                    token_address, token_name, current_price, support_level,
+                    market_phase, volume_data
                 )
+                
+                if should_exit:
+                    logger.warning(f"🔴 [LAYER3] {token_name}: TRENDLINE + SUPPORT BREAK CONFIRMED - {grace_reason}")
+                    return LayerDecision(
+                        layer=ExitLayer.LAYER3_DEFENSIVE,
+                        action=ExitAction.FULL_EXIT,
+                        triggered=True,
+                        signals_fired=signals_detected + [f"GRACE_PERIOD: {grace_reason}"],
+                        reason=f"TRENDLINE + SUPPORT BREAK: {grace_reason} → FULL EXIT",
+                        bypass_hold=True
+                    )
+                else:
+                    logger.info(f"🟡 [LAYER3] {token_name}: TL break grace period - {grace_reason}")
+                    signals_detected.append(f"GRACE_PERIOD: {grace_reason}")
             else:
-                # Grace period active or fake breakdown (low volume)
-                logger.info(f"🟡 [LAYER3] {token_name}: Support break GRACE PERIOD - {grace_reason}")
-                signals_detected.append(f"GRACE_PERIOD: {grace_reason}")
-                # Don't trigger exit yet - continue holding
+                # No bullish trendline detected → original support break logic
+                market_phase = chart_analysis.get('market_phase', 'UNKNOWN')
+                volume_data = chart_analysis.get('recent_volumes', [])
+                
+                should_exit, grace_reason = self._check_support_break_grace_period(
+                    token_address, token_name, current_price, support_level,
+                    market_phase, volume_data
+                )
+                
+                if should_exit:
+                    logger.warning(f"🔴 [LAYER3] {token_name}: SUPPORT BREAK CONFIRMED - {grace_reason}")
+                    return LayerDecision(
+                        layer=ExitLayer.LAYER3_DEFENSIVE,
+                        action=ExitAction.FULL_EXIT,
+                        triggered=True,
+                        signals_fired=signals_detected + [f"GRACE_PERIOD: {grace_reason}"],
+                        reason=f"SUPPORT BREAK: {grace_reason} → FULL EXIT",
+                        bypass_hold=True
+                    )
+                else:
+                    logger.info(f"🟡 [LAYER3] {token_name}: Support break GRACE PERIOD - {grace_reason}")
+                    signals_detected.append(f"GRACE_PERIOD: {grace_reason}")
         
         # =========================================================================
         # NO STOP-LOSS CHECK HERE - Handled by _check_hybrid_stop()
@@ -2916,6 +3043,275 @@ class LayeredExitSystem:
         logger.warning(f"⚠️ Runner full exit exception triggered: trendline broken + {candles_below_trendline} candles below + volume expanding red")
         return True
     
+    # =====================================================================
+    # 🔥 Feb 6, 2026: BUCKET-BASED EXIT SYSTEM METHODS (Expert-Approved)
+    # 40/40/20 position management with structure-driven exits
+    # =====================================================================
+    
+    def _initialize_buckets(self, token_address: str, entry_volume: float = 0.0) -> PositionBuckets:
+        config = self.bucket_config
+        buckets = PositionBuckets(
+            risk_off=BucketState(BucketType.RISK_OFF, config['risk_off_allocation']),
+            trend_follow=BucketState(BucketType.TREND_FOLLOW, config['trend_follow_allocation']),
+            moon_bag=BucketState(BucketType.MOON_BAG, config['moon_bag_allocation']),
+            initialized=True,
+            last_higher_high_time=time.time(),
+            entry_avg_volume=entry_volume,
+        )
+        self.position_buckets[token_address] = buckets
+        logger.info(f"🪣 BUCKETS INITIALIZED: Risk-Off 40% | Trend-Follow 40% | Moon Bag 20%")
+        return buckets
+    
+    def _route_through_buckets(
+        self, token_address: str, token_name: str,
+        proposed_action: ExitAction, proposed_pct: float,
+        current_roi: float, current_price: float,
+        chart_analysis: Dict[str, Any], market_phase: str,
+        buckets: PositionBuckets
+    ) -> Tuple[ExitAction, float, str]:
+        config = self.bucket_config
+        
+        if self._is_catastrophic_exit(proposed_action, chart_analysis):
+            remaining = self._get_remaining_position_pct(buckets)
+            self._mark_all_buckets_sold(buckets, current_roi, 'CATASTROPHIC')
+            return ExitAction.FULL_EXIT, remaining, f'CATASTROPHIC: All buckets liquidated ({remaining:.0f}% remaining)'
+        
+        if buckets.risk_off.is_active:
+            risk_off_tp = self._get_risk_off_tp_threshold(market_phase)
+            
+            if current_roi >= risk_off_tp:
+                should_delay, delay_reason = self._should_delay_tp(current_roi, chart_analysis, market_phase)
+                if should_delay:
+                    logger.info(f"🚫 [{token_name}] {delay_reason} at ROI +{current_roi:.0f}%")
+                    return ExitAction.HOLD, 0, f'RISK_OFF: TP delayed ({delay_reason})'
+                
+                buckets.risk_off.is_active = False
+                buckets.risk_off.sold_pct = 1.0
+                buckets.risk_off.sold_at_roi = current_roi
+                buckets.risk_off.sold_at_time = time.time()
+                buckets.risk_off.exit_reason = f'RISK_OFF TP at +{current_roi:.0f}% (threshold: +{risk_off_tp:.0f}%)'
+                pct_to_sell = buckets.risk_off.allocation_pct * 100
+                logger.info(f"🪣 [{token_name}] RISK-OFF SOLD: {pct_to_sell:.0f}% at +{current_roi:.0f}% ROI")
+                return ExitAction.TP25, pct_to_sell, buckets.risk_off.exit_reason
+            
+            if current_roi <= config['risk_off_max_pullback']:
+                buckets.risk_off.is_active = False
+                buckets.risk_off.sold_pct = 1.0
+                buckets.risk_off.sold_at_roi = current_roi
+                buckets.risk_off.sold_at_time = time.time()
+                buckets.risk_off.exit_reason = f'RISK_OFF STOP at {current_roi:.0f}% (max pullback: {config["risk_off_max_pullback"]}%)'
+                pct_to_sell = buckets.risk_off.allocation_pct * 100
+                logger.info(f"🪣 [{token_name}] RISK-OFF STOP-LOSS: {pct_to_sell:.0f}% at {current_roi:.0f}% ROI")
+                return ExitAction.TP25, pct_to_sell, buckets.risk_off.exit_reason
+        
+        if buckets.trend_follow.is_active and not buckets.risk_off.is_active:
+            if self._is_structural_exit(token_address, chart_analysis):
+                buckets.trend_follow.is_active = False
+                buckets.trend_follow.sold_pct = 1.0
+                buckets.trend_follow.sold_at_roi = current_roi
+                buckets.trend_follow.sold_at_time = time.time()
+                buckets.trend_follow.exit_reason = f'TREND_FOLLOW structural exit at +{current_roi:.0f}%'
+                pct_to_sell = buckets.trend_follow.allocation_pct * 100
+                logger.info(f"🪣 [{token_name}] TREND-FOLLOW STRUCTURAL EXIT: {pct_to_sell:.0f}% at +{current_roi:.0f}% ROI")
+                return ExitAction.TP25, pct_to_sell, buckets.trend_follow.exit_reason
+            
+            tl_hug = self._check_trendline_hug_failsafe(token_address, current_price, chart_analysis, buckets)
+            if tl_hug:
+                buckets.trend_follow.is_active = False
+                buckets.trend_follow.sold_pct = 1.0
+                buckets.trend_follow.sold_at_roi = current_roi
+                buckets.trend_follow.sold_at_time = time.time()
+                buckets.trend_follow.exit_reason = f'TREND_FOLLOW time failsafe: hugging TL {buckets.trendline_hug_candle_count} candles'
+                pct_to_sell = buckets.trend_follow.allocation_pct * 100
+                logger.info(f"🪣 [{token_name}] TREND-FOLLOW TIME FAILSAFE: {pct_to_sell:.0f}% at +{current_roi:.0f}% ROI")
+                return ExitAction.TP25, pct_to_sell, buckets.trend_follow.exit_reason
+            
+            if current_roi <= config['trend_follow_max_pullback']:
+                buckets.trend_follow.is_active = False
+                buckets.trend_follow.sold_pct = 1.0
+                buckets.trend_follow.sold_at_roi = current_roi
+                buckets.trend_follow.sold_at_time = time.time()
+                buckets.trend_follow.exit_reason = f'TREND_FOLLOW STOP at {current_roi:.0f}%'
+                pct_to_sell = buckets.trend_follow.allocation_pct * 100
+                logger.info(f"🪣 [{token_name}] TREND-FOLLOW STOP-LOSS: {pct_to_sell:.0f}% at {current_roi:.0f}% ROI")
+                return ExitAction.TP25, pct_to_sell, buckets.trend_follow.exit_reason
+            
+            if proposed_action in [ExitAction.TP15, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75]:
+                logger.info(f"🪣 [{token_name}] TREND_FOLLOW: blocking {proposed_action.value} (non-structural, waiting for trendline break)")
+                return ExitAction.HOLD, 0, f'TREND_FOLLOW: blocking {proposed_action.value} (non-structural)'
+        
+        if buckets.moon_bag.is_active and not buckets.trend_follow.is_active and not buckets.risk_off.is_active:
+            stagnation = self._check_moon_bag_stagnation(token_address, chart_analysis, buckets)
+            if stagnation:
+                buckets.moon_bag.is_active = False
+                buckets.moon_bag.sold_pct = 1.0
+                buckets.moon_bag.sold_at_roi = current_roi
+                buckets.moon_bag.sold_at_time = time.time()
+                buckets.moon_bag.exit_reason = f'MOON_BAG stagnation exit at +{current_roi:.0f}%'
+                pct_to_sell = buckets.moon_bag.allocation_pct * 100
+                logger.info(f"🌙 [{token_name}] MOON BAG STAGNATION EXIT: {pct_to_sell:.0f}% at +{current_roi:.0f}% ROI")
+                return ExitAction.TP15, pct_to_sell, buckets.moon_bag.exit_reason
+            
+            if proposed_action != ExitAction.HOLD and proposed_action != ExitAction.NO_ACTION and proposed_action != ExitAction.COOLDOWN:
+                logger.info(f"🌙 [{token_name}] MOON_BAG: holding (only stagnation/catastrophic can exit)")
+                return ExitAction.HOLD, 0, f'MOON_BAG: holding (only stagnation/catastrophic can exit)'
+        
+        return proposed_action, proposed_pct, 'BUCKET: no override'
+    
+    def _get_risk_off_tp_threshold(self, market_phase: str) -> float:
+        config = self.bucket_config
+        if market_phase == 'EXPANSION':
+            return config['risk_off_tp_expansion']
+        elif market_phase == 'DISTRIBUTION':
+            return config['risk_off_tp_distribution']
+        return config['risk_off_tp_default']
+    
+    def _is_structural_exit(self, token_address: str, chart_analysis: Dict[str, Any]) -> bool:
+        return self._check_runner_full_exit_exception(token_address, chart_analysis)
+    
+    def _is_catastrophic_exit(self, proposed_action: ExitAction, chart_analysis: Dict[str, Any]) -> bool:
+        if proposed_action == ExitAction.FULL_EXIT:
+            reason = str(chart_analysis.get('exit_reason', ''))
+            catastrophic_keywords = ['rug', 'honeypot', 'liquidity_collapse', 'CATASTROPHIC', 'RUG_DETECTED']
+            if any(kw.lower() in reason.lower() for kw in catastrophic_keywords):
+                return True
+        security = chart_analysis.get('security_analysis', {})
+        if isinstance(security, dict):
+            if security.get('is_honeypot', False) or security.get('rug_detected', False):
+                return True
+        return False
+    
+    def _check_trendline_hug_failsafe(
+        self, token_address: str, current_price: float,
+        chart_analysis: Dict[str, Any], buckets: PositionBuckets
+    ) -> bool:
+        config = self.bucket_config
+        bullish_tl_active, tl_level = self._check_bullish_trendline_active(chart_analysis)
+        
+        if not bullish_tl_active or tl_level <= 0:
+            buckets.trendline_hug_candle_count = 0
+            return False
+        
+        if current_price <= 0:
+            return False
+        
+        proximity_pct = abs(current_price - tl_level) / tl_level * 100
+        
+        if proximity_pct <= config['trendline_hug_proximity_pct']:
+            buckets.trendline_hug_candle_count += 1
+            if buckets.trendline_hug_candle_count >= config['trendline_hug_max_candles']:
+                logger.warning(f"⏰ TRENDLINE HUG FAILSAFE: {buckets.trendline_hug_candle_count} candles near TL without bounce")
+                return True
+        else:
+            buckets.trendline_hug_candle_count = 0
+        
+        return False
+    
+    def _check_moon_bag_stagnation(
+        self, token_address: str, chart_analysis: Dict[str, Any],
+        buckets: PositionBuckets
+    ) -> bool:
+        config = self.bucket_config
+        
+        minutes_since_hh = (time.time() - buckets.last_higher_high_time) / 60 if buckets.last_higher_high_time > 0 else 0
+        if minutes_since_hh < config['moon_bag_stagnation_minutes']:
+            return False
+        
+        current_volume = chart_analysis.get('current_volume', 0) or 0
+        entry_volume = buckets.entry_avg_volume
+        if entry_volume > 0:
+            volume_ratio = current_volume / entry_volume
+            if volume_ratio < config['moon_bag_volume_collapse_ratio']:
+                logger.warning(f"🌙 MOON BAG STAGNATION: No HH for {minutes_since_hh:.0f}min, volume {volume_ratio:.0%} of entry")
+                return True
+        elif minutes_since_hh >= config['moon_bag_stagnation_minutes'] * 1.5:
+            logger.warning(f"🌙 MOON BAG STAGNATION (no volume data): No HH for {minutes_since_hh:.0f}min")
+            return True
+        
+        return False
+    
+    def _get_remaining_position_pct(self, buckets: PositionBuckets) -> float:
+        remaining = 0.0
+        if buckets.risk_off.is_active:
+            remaining += buckets.risk_off.allocation_pct * 100
+        if buckets.trend_follow.is_active:
+            remaining += buckets.trend_follow.allocation_pct * 100
+        if buckets.moon_bag.is_active:
+            remaining += buckets.moon_bag.allocation_pct * 100
+        return remaining
+    
+    def _mark_all_buckets_sold(self, buckets: PositionBuckets, roi: float, reason: str):
+        for bucket in [buckets.risk_off, buckets.trend_follow, buckets.moon_bag]:
+            if bucket.is_active:
+                bucket.is_active = False
+                bucket.sold_pct = 1.0
+                bucket.sold_at_roi = roi
+                bucket.sold_at_time = time.time()
+                bucket.exit_reason = reason
+    
+    def _check_bullish_trendline_active(self, chart_analysis: Dict[str, Any]) -> Tuple[bool, float]:
+        diagonal = chart_analysis.get('diagonal_analysis', {})
+        if isinstance(diagonal, dict) and diagonal.get('ascending_support'):
+            trendline = diagonal['ascending_support']
+            touches = trendline.get('touches', 0) if isinstance(trendline, dict) else 0
+            if touches >= 2:
+                current_value = trendline.get('current_value', 0)
+                logger.debug(f"📐 Bullish TL active (diagonal): {touches} touches, level={current_value:.6f}")
+                return True, current_value
+        
+        candles = chart_analysis.get('candles', [])
+        if isinstance(candles, list) and len(candles) >= 5:
+            lows = [c.get('low', 0) for c in candles[-6:] if isinstance(c, dict) and c.get('low', 0) > 0]
+            if len(lows) >= 4:
+                higher_low_count = sum(1 for i in range(1, len(lows)) if lows[i] > lows[i-1] * 0.995)
+                if higher_low_count >= 3:
+                    proxy_level = min(lows[-2:])
+                    logger.debug(f"📐 Bullish TL active (proxy): {higher_low_count} higher-lows, proxy level={proxy_level:.6f}")
+                    return True, proxy_level
+        
+        return False, 0.0
+    
+    def _pullback_proximity_classifier(self, current_price: float, chart_analysis: Dict[str, Any]) -> str:
+        bullish_tl_active, tl_level = self._check_bullish_trendline_active(chart_analysis)
+        
+        support = chart_analysis.get('support_level', 0) or 0
+        resistance = chart_analysis.get('resistance_level', 0) or 0
+        
+        support_ref = max(tl_level, support) if bullish_tl_active else support
+        
+        if support_ref <= 0 or resistance <= 0 or current_price <= 0:
+            return 'UNKNOWN'
+        
+        dist_to_support = abs(current_price - support_ref) / current_price
+        dist_to_resistance = abs(resistance - current_price) / current_price
+        
+        if dist_to_support < dist_to_resistance:
+            return 'NEAR_SUPPORT'
+        return 'NEAR_RESISTANCE'
+    
+    def _should_delay_tp(self, current_roi: float, chart_analysis: Dict[str, Any], market_phase: str) -> Tuple[bool, str]:
+        if market_phase != 'EXPANSION':
+            return False, 'Not in expansion'
+        
+        candles = chart_analysis.get('candles', [])
+        if not isinstance(candles, list) or len(candles) < 3:
+            return False, 'Insufficient candle data'
+        
+        last_3 = candles[-3:]
+        current_green = last_3[-1].get('close', 0) > last_3[-1].get('open', 0)
+        
+        volumes = [c.get('volume', 0) for c in last_3]
+        avg_prev = sum(volumes[:-1]) / max(len(volumes) - 1, 1)
+        volume_rising = volumes[-1] > avg_prev * 1.2 if avg_prev > 0 else False
+        
+        highs = [c.get('high', 0) for c in last_3]
+        making_highs = highs[-1] >= max(highs[:-1]) * 0.99 if highs[:-1] else False
+        
+        conditions = sum([current_green, volume_rising, making_highs])
+        if conditions >= 2:
+            return True, f'EXPANSION TP DELAY: {conditions}/3 pump signals (green={current_green}, vol_up={volume_rising}, new_high={making_highs})'
+        return False, 'Expansion but weak pump signals'
+    
     def _check_support_break_grace_period(
         self,
         token_address: str,
@@ -3131,6 +3527,30 @@ class LayeredExitSystem:
                 runner_state.position_sold_pct += sold_amount
                 logger.debug(f"📊 Position tracking: Sold {sold_amount*100:.1f}%, total sold now {runner_state.position_sold_pct*100:.1f}%")
         
+        # =====================================================================
+        # 🔥 Feb 6, 2026: BUCKET SYSTEM ROUTING (Expert-Approved)
+        # Route ALL exit decisions through the bucket system as the LAST gate.
+        # Buckets can: allow exit (risk-off), block exit (trend-follow → HOLD),
+        # convert to HOLD (moon bag), or override to FULL_EXIT (catastrophic).
+        # =====================================================================
+        bucket_pct = 0.0
+        if token_address and token_address in self.position_buckets:
+            buckets = self.position_buckets[token_address]
+            if buckets.initialized:
+                market_phase = (chart_analysis or {}).get('market_phase', 'UNKNOWN') or 'UNKNOWN'
+                bucket_action, bucket_pct, bucket_reason = self._route_through_buckets(
+                    token_address, f"{token_address[:8]}...",
+                    final_action, percent_map.get(final_action, 0),
+                    current_roi, 0.0,
+                    chart_analysis or {}, market_phase, buckets
+                )
+                
+                if bucket_action != final_action or bucket_pct != percent_map.get(final_action, 0):
+                    logger.info(f"🪣 BUCKET OVERRIDE: {final_action.value} → {bucket_action.value} ({bucket_reason})")
+                    final_action = bucket_action
+                    final_reason = f"{final_reason} | BUCKET: {bucket_reason}"
+                    final_signals.append(f"BUCKET: {bucket_reason}")
+        
         # 🔥 Jan 17, 2026: Get stop_mode for trade outcome aggregation
         stop_mode_str = None
         if token_address:
@@ -3138,9 +3558,13 @@ class LayeredExitSystem:
             if stop_mode:
                 stop_mode_str = stop_mode.value
         
+        final_pct = percent_map.get(final_action, 0)
+        if bucket_pct > 0:
+            final_pct = bucket_pct
+        
         return LayeredExitResult(
             action=final_action,
-            percent_to_exit=percent_map.get(final_action, 0),
+            percent_to_exit=final_pct,
             layer_triggered=decision.layer,
             reason=final_reason,
             signals=final_signals,

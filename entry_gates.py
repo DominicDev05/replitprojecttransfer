@@ -3197,8 +3197,32 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
         # 🔥 Feb 2, 2026: NEW - Defer if under bearish trendline structure
         is_bearish_entry = is_under_bearish_trendline and not has_higher_low
         
+        # 🔥 Feb 6, 2026: EMERGING BEARISH TRENDLINE DETECTION (2-point system)
+        # Catches Jerry/Black Trout patterns with only 2 lower-highs forming a projected line
+        is_emerging_bearish_tl = False
+        emerging_tl_reason = ''
+        try:
+            from chart_analyzer import ChartAnalyzer
+            _chart_analyzer = ChartAnalyzer()
+            emerging_tl_data = _chart_analyzer.detect_emerging_bearish_trendline(candles, current_price)
+            if emerging_tl_data.get('emerging_bearish', False):
+                distance = emerging_tl_data.get('distance_to_resistance_pct', 100)
+                confidence = emerging_tl_data.get('confidence', 0)
+                if distance < 8 and confidence > 0.6:
+                    is_emerging_bearish_tl = True
+                    emerging_tl_reason = f"EMERGING BEARISH TL: {distance:.1f}% from projected resistance (conf: {confidence:.0%})"
+                    logger.warning(f"   ⚠️ [PRE-AI TIMING GATE | EMERGING BEARISH TL] {token_name}: {emerging_tl_reason}")
+                elif distance < 15 and confidence > 0.8:
+                    logger.info(f"   ⚠️ [PRE-AI TIMING GATE] {token_name}: Approaching potential bearish TL ({distance:.1f}% away) - reducing conviction")
+                    if 'conviction_penalty' not in token_data:
+                        token_data['conviction_penalty'] = 0
+                    token_data['conviction_penalty'] = token_data.get('conviction_penalty', 0) + 2
+            token_data['emerging_bearish_trendline'] = emerging_tl_data
+        except Exception as e:
+            logger.debug(f"Emerging bearish TL detection failed: {e}")
+        
         # Determine if we should DEFER (either pattern)
-        should_defer = is_obvious_falling_knife or is_bearish_entry
+        should_defer = is_obvious_falling_knife or is_bearish_entry or is_emerging_bearish_tl
         
         if should_defer:
             # Check for bullish override FIRST

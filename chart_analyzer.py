@@ -2005,6 +2005,79 @@ class ChartAnalyzer:
                 'error': str(e)
             }
     
+    def detect_emerging_bearish_trendline(self, candles: list, current_price: float) -> dict:
+        """
+        🔥 Feb 6, 2026: Detect bearish trendline forming with only 2 connection points.
+        Catches Jerry/Black Trout patterns where 3rd touch is about to form.
+        
+        Uses 2 swing highs that form a descending line and projects where
+        the trendline would be NOW. If price is approaching → flag as emerging.
+        """
+        result = {
+            'emerging_bearish': False,
+            'confidence': 0.0,
+            'projected_resistance': 0.0,
+            'distance_to_resistance_pct': 100.0,
+            'touch_points': 0
+        }
+        
+        if len(candles) < 10 or current_price <= 0:
+            return result
+        
+        try:
+            highs = [c.get('high', 0) for c in candles if isinstance(c, dict)]
+            if len(highs) < 10:
+                return result
+            
+            swing_highs = []
+            for i in range(2, len(highs) - 2):
+                if (highs[i] > highs[i-1] and highs[i] > highs[i-2] and 
+                    highs[i] > highs[i+1] and highs[i] > highs[i+2]):
+                    swing_highs.append((i, highs[i]))
+            
+            if len(swing_highs) < 2:
+                return result
+            
+            last_two = swing_highs[-2:]
+            if last_two[1][1] >= last_two[0][1]:
+                return result
+            
+            idx1, val1 = last_two[0]
+            idx2, val2 = last_two[1]
+            slope = (val2 - val1) / (idx2 - idx1) if idx2 != idx1 else 0
+            current_idx = len(candles) - 1
+            projected_resistance = val2 + slope * (current_idx - idx2)
+            
+            if projected_resistance <= 0:
+                return result
+            
+            distance_pct = ((projected_resistance - current_price) / current_price) * 100
+            
+            price_direction_up = current_price > candles[-3].get('close', 0) if len(candles) >= 3 else False
+            
+            confidence = 0.0
+            if distance_pct < 5:
+                confidence = 0.9 if price_direction_up else 0.7
+            elif distance_pct < 10:
+                confidence = 0.7 if price_direction_up else 0.5
+            elif distance_pct < 15:
+                confidence = 0.5 if price_direction_up else 0.3
+            
+            result['emerging_bearish'] = distance_pct < 15 and confidence >= 0.5
+            result['confidence'] = confidence
+            result['projected_resistance'] = projected_resistance
+            result['distance_to_resistance_pct'] = distance_pct
+            result['touch_points'] = 2
+            
+            if result['emerging_bearish']:
+                logger.info(f"⚠️ EMERGING BEARISH TL: {distance_pct:.1f}% from projected resistance, conf={confidence:.0%}")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error detecting emerging bearish trendline: {e}")
+            return result
+    
     def _extract_pivot_points(self, prices: List[float], pivot_type: str = 'high', 
                                lookback: int = 3) -> List[Tuple[int, float]]:
         """
