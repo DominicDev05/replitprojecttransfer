@@ -1,0 +1,48 @@
+Your expert's analysis is excellent and I agree with the core conclusions. Let me give you my honest take, then build the implementation plan.
+
+My Opinion
+What's spot on:
+
+The bucket system (40/40/20) is the right approach. It solves the fundamental dilemma you described with Tú Anh - you want BOTH capital protection AND big wins. Buckets give you both.
+"Trendline Authority" is the single most impactful fix. 11 tokens were sold during normal pullbacks that then pumped 100-350%. That's the biggest leak.
+The insight that your entries are good but exits cap winners - the data proves this beyond doubt.
+Keeping TPs at 3 or fewer and making them structural, not percentage-based - absolutely correct.
+What I'd adjust/add:
+
+The expert's Fix 4 ("Is price closer to bullish trendline than resistance? → HOLD") is elegant but needs a time component. A price can sit near the trendline for a long time while slowly bleeding. I'd add: hold for up to X candles near trendline, but if no bounce materializes, allow exit.
+The 20% moon bag should have a time decay. The expert says "24h stagnation" as an exit - I agree but would make it more specific (e.g., no new high in 2 hours AND volume below 30% of average).
+For Fix 2 (retest allowance), the -25% tolerance after breakout is aggressive. Given your loss data, I'd cap it at -20% for the risk-off bucket but allow the trend-follow bucket to tolerate up to -30%.
+What I'd keep from your existing system:
+
+The runner tier system (PROVEN_WINNER/CONFIRMED_RUNNER/MOON_CANDIDATE) maps well onto the bucket system. We should merge them, not replace.
+The market phase classifier stays - it feeds directly into the new bucket logic.
+Let me look at the current exit system to understand exactly how to wire this in.
+
+Now let me read the key files I need to understand for the implementation plan:
+
+Let me check a few more critical parts to make the plan precise:
+
+Now I have a complete picture of your codebase. Here's my opinion and the detailed implementation plan.
+
+MY EXPERT OPINION ON THE 3 DOCUMENTS
+Your expert nailed it. The core insight is dead accurate: your entries are good, your exits are the bottleneck. The data proves it - 67% of tokens went +50%+ at some point.
+
+What I fully agree with:
+
+The 40/40/20 bucket system is the right architecture. It solves the Tú Anh dilemma elegantly.
+"TPs are for de-risking, not for exiting winners" - this is the key mindset shift.
+Trendline Authority is non-negotiable. 11 tokens sold during pullbacks that were just trendline retests.
+The flowchart comparison (current vs new) is accurate - your system IS percentage-driven when it should be structure-driven.
+What I'd adjust slightly:
+
+Risk-Off bucket TP range: Expert says +30-50%. I'd make it dynamic: use +30% during DISTRIBUTION, +50% during EXPANSION. This way you don't sell too early during active pumps (Charizard issue).
+
+Moon bag stagnation exit: Expert says "24h stagnation." I'd make it "2 hours with no new high AND volume below 30% of entry volume." Memecoins move fast - 24h is too long.
+
+Trend-Follow bucket exit: Expert says "trendline break + no reclaim." I'd add a time window: "no reclaim within 3 candles" to match what you already have in the runner full exit exception. This prevents whipsaw exits.
+
+Missing from expert's proposal: The emerging bearish trendline issue (Jerry, Black Trout). The expert focuses on exits but doesn't address the 2-point trendline detection for entries. We need that too.
+
+The "Pullback ≠ Exit" classifier (Fix 4) is simple and brilliant but needs a fallback. If the trendline data isn't available (sometimes chart analyzer can't detect it), we need a proxy: "3+ consecutive higher-lows = implicit bullish trendline."
+
+Nothing needs to be removed - all 5 fixes are valid and data-backed.
