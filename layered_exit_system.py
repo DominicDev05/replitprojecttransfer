@@ -305,6 +305,8 @@ class LayeredExitResult:
     layer_decisions: List[LayerDecision]
     # 🔥 Jan 17, 2026: Trade Outcome Aggregation fields
     stop_mode: Optional[str] = None  # MODE_A_HARD, MODE_B_SOFT, MODE_C_TRAILING
+    # 🔥 Feb 6, 2026: Bucket status for Telegram signals
+    bucket_status: Optional[dict] = None
 
 
 class LayeredExitSystem:
@@ -3534,6 +3536,7 @@ class LayeredExitSystem:
         # convert to HOLD (moon bag), or override to FULL_EXIT (catastrophic).
         # =====================================================================
         bucket_pct = 0.0
+        bucket_reason = ''
         if token_address and token_address in self.position_buckets:
             buckets = self.position_buckets[token_address]
             if buckets.initialized:
@@ -3562,6 +3565,18 @@ class LayeredExitSystem:
         if bucket_pct > 0:
             final_pct = bucket_pct
         
+        # 🔥 Feb 6, 2026: Build bucket status for Telegram signals
+        bucket_status_dict = None
+        if token_address and token_address in self.position_buckets:
+            b = self.position_buckets[token_address]
+            if b.initialized:
+                bucket_status_dict = {
+                    'risk_off_pct': int(b.risk_off.allocation_pct * 100) if b.risk_off.is_active else 0,
+                    'trend_follow_pct': int(b.trend_follow.allocation_pct * 100) if b.trend_follow.is_active else 0,
+                    'moon_bag_pct': int(b.moon_bag.allocation_pct * 100) if b.moon_bag.is_active else 0,
+                    'exiting_bucket': bucket_reason.split(':')[0].strip() if bucket_pct > 0 and bucket_reason else ''
+                }
+        
         return LayeredExitResult(
             action=final_action,
             percent_to_exit=final_pct,
@@ -3571,7 +3586,8 @@ class LayeredExitSystem:
             hold_blocked=decision.bypass_hold,
             hold_block_reasons=["Layer bypassed HOLD"] if decision.bypass_hold else [],
             layer_decisions=layer_decisions,
-            stop_mode=stop_mode_str
+            stop_mode=stop_mode_str,
+            bucket_status=bucket_status_dict
         )
     
     def _log_layer_decision(self, token_name: str, decision: LayerDecision):

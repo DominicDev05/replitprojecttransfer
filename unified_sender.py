@@ -2364,13 +2364,26 @@ class TelegramSignalService:
             # Format ROI with correct sign
             roi_sign = "+" if roi_percent >= 0 else ""
             
+            # 🔥 Feb 6, 2026: Bucket-aware position status
+            bucket_status_line = ""
+            bucket_info = token_data.get('bucket_status', {})
+            if bucket_info:
+                risk_off = bucket_info.get('risk_off_pct', 40)
+                trend_follow = bucket_info.get('trend_follow_pct', 40)
+                moon_bag = bucket_info.get('moon_bag_pct', 20)
+                which_bucket = bucket_info.get('exiting_bucket', '')
+                if which_bucket:
+                    bucket_status_line = f"\n🪣 **Bucket**: {which_bucket} exit | Remaining: R:{risk_off}% T:{trend_follow}% M:{moon_bag}%"
+                else:
+                    bucket_status_line = f"\n🪣 **Position**: R:{risk_off}% T:{trend_follow}% M:{moon_bag}%"
+            
             # Create take-profit message with proper formatting
             message = f"""🎯 **TAKE PROFIT #{tp_number}** 🎯
 
 💰 **{token_name}** ({token_data.get('symbol', 'N/A')})
 📈 **ROI**: {roi_sign}{roi_percent:.1f}% ({_format_multiplier(roi_percent)})
 🎯 **Level**: {level}
-💡 **Reason**: {reason or 'Target achieved'}{monitoring_status}
+💡 **Reason**: {reason or 'Target achieved'}{bucket_status_line}{monitoring_status}
 
 🔗 **Contract**: `{token_address}`
 📊 **Current MC**: ${format_market_cap(token_data.get('market_cap', 0))}
@@ -2586,11 +2599,22 @@ class TelegramSignalService:
             if monitoring_hours is not None:
                 monitoring_info = f"\n⏱️ **Monitored**: {monitoring_hours:.1f} hours"
             
+            # 🔥 Feb 6, 2026: Bucket-aware position status for SELL
+            bucket_status_line = ""
+            bucket_info = token_data.get('bucket_status', {})
+            if bucket_info:
+                exiting_bucket = bucket_info.get('exiting_bucket', '')
+                moon_bag_pct = bucket_info.get('moon_bag_pct', 0)
+                if moon_bag_pct > 0 and signal_type != "TAKE_PROFIT":
+                    bucket_status_line = f"\n🌙 **Moon bag**: {moon_bag_pct}% locked (exits only on catastrophic)"
+                elif exiting_bucket:
+                    bucket_status_line = f"\n🪣 **Bucket**: {exiting_bucket} exit"
+            
             message = f"""{status_emoji} **{signal_header}** {status_emoji}
 
 {exit_icon} **{token_name}** ({token_data.get('symbol', 'N/A')})
 📊 **Final ROI**: {roi_display} ({multiplier_display})
-🔻 **Reason**: {reason}{monitoring_info}
+🔻 **Reason**: {reason}{bucket_status_line}{monitoring_info}
 
 🔗 **Contract**: `{token_address}`
 📈 **Final MC**: ${format_market_cap(token_data.get('market_cap', 0))}

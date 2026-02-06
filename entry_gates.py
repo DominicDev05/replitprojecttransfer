@@ -3250,6 +3250,8 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
             # No override - DEFER
             if is_obvious_falling_knife:
                 reason = f"PRE_AI_TIMING_DEFER: OBVIOUS falling knife - {max_consecutive} consecutive LLs, drop={price_change_pct:+.1f}%/5min, vol declining, no HL"
+            elif is_emerging_bearish_tl:
+                reason = f"PRE_AI_TIMING_DEFER: {emerging_tl_reason} (pattern: Jerry/Black Trout)"
             else:
                 reason = f"PRE_AI_TIMING_DEFER: BEARISH STRUCTURE - {max_consecutive_lh} consecutive lower-highs, price below declining MA, no HL (pattern: CLAW/Pussycoin/SOL2)"
             
@@ -3269,6 +3271,7 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
                 'volume_expanding': volume_expanding,
                 'is_obvious_falling_knife': is_obvious_falling_knife,
                 'is_bearish_entry': is_bearish_entry,
+                'is_emerging_bearish_tl': is_emerging_bearish_tl,
                 'decision': 'DEFER'
             }
             token_data['pre_ai_timing_defer'] = True

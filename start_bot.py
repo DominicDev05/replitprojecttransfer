@@ -474,18 +474,32 @@ async def main():
             expired_deferred = []
             for addr, defer_info in list(deferred_tokens.items()):
                 if current_time >= defer_info['defer_until']:
-                    # Token has aged past 3 minutes, ready for recheck
-                    # Store the discovered_at time in the token data for age calculation
                     token_copy = defer_info['token_data'].copy()
                     token_copy['_defer_discovered_at'] = defer_info['discovered_at']
-                    # 🔥 Jan 26, 2026: Pass DEDE snapshot for quality evaluation
                     token_copy['_dede_snapshot'] = defer_info.get('dede_snapshot', {})
                     ready_deferred.append(token_copy)
                     logger.info(f"⏰ DEFER READY: {defer_info['token_data'].get('name', 'Unknown')} - now ready for DEDE evaluation")
                 elif current_time - defer_info['discovered_at'] > 600:  # 10 min max defer
-                    # Token too old - remove from defer queue
                     expired_deferred.append(addr)
                     logger.info(f"⌛ DEFER EXPIRED: {defer_info['token_data'].get('name', 'Unknown')} - exceeded 10min defer window")
+                elif defer_info.get('defer_type') in ('BEARISH_TL', 'EMERGING_BEARISH_TL', 'PRE_AI_TIMING'):
+                    # 🔥 Feb 6, 2026: FAST RE-ENTRY ON TRENDLINE FLIP
+                    # Deferred tokens that were blocked by bearish trendline can re-enter
+                    # early if the trendline appears broken (price above projected resistance)
+                    try:
+                        emerging_tl = defer_info['token_data'].get('emerging_bearish_trendline', {})
+                        projected_res = emerging_tl.get('projected_resistance', 0)
+                        current_price_check = defer_info['token_data'].get('price', 0) or defer_info['token_data'].get('priceUsd', 0)
+                        if projected_res > 0 and current_price_check > projected_res * 1.02:
+                            token_copy = defer_info['token_data'].copy()
+                            token_copy['_defer_discovered_at'] = defer_info['discovered_at']
+                            token_copy['_dede_snapshot'] = defer_info.get('dede_snapshot', {})
+                            token_copy['trendline_flip_reentry'] = True
+                            ready_deferred.append(token_copy)
+                            token_name_tl = defer_info['token_data'].get('name', 'Unknown')
+                            logger.info(f"🔄 TRENDLINE FLIP RE-ENTRY: {token_name_tl} - price above projected bearish resistance → fast re-entry")
+                    except Exception:
+                        pass
             
             # Remove ready and expired tokens from defer queue
             for addr in [d.get('address') for d in ready_deferred] + expired_deferred:

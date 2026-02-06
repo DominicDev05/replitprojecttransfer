@@ -1306,6 +1306,8 @@ class TokenMonitor:
             if hasattr(decision, 'technical_context') and decision.technical_context:
                 if decision.technical_context.get('stop_mode'):
                     self.state.current_stop_mode = decision.technical_context['stop_mode']
+                if decision.technical_context.get('bucket_status'):
+                    self.state.bucket_status = decision.technical_context['bucket_status']
             
             # Update decision timestamp
             self.state.last_ai_decision_time = current_time
@@ -2558,6 +2560,7 @@ class TokenMonitoringManager:
                 'descending_resistance': getattr(state, 'descending_resistance', None),
                 'ascending_support': getattr(state, 'ascending_support', None),
                 'trendlines_available': getattr(state, 'trendlines_available', False),
+                'bucket_status': getattr(state, 'bucket_status', None),
             }
             
             # Calculate ROI
@@ -2766,6 +2769,7 @@ class TokenMonitoringManager:
                 'descending_resistance': getattr(state, 'descending_resistance', None),
                 'ascending_support': getattr(state, 'ascending_support', None),
                 'trendlines_available': getattr(state, 'trendlines_available', False),
+                'bucket_status': getattr(state, 'bucket_status', None),
             }
             
             # Calculate monitoring hours if not provided
