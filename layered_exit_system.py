@@ -235,6 +235,27 @@ class SupportBreakGraceState:
     avg_volume_at_break: float = 0.0      # Average volume when break started
 
 
+@dataclass
+class RetestState:
+    """
+    Feb 9, 2026: RETEST STATE DETECTOR (Expert requirement)
+    Identifies when price is pulling back toward trendline/support with:
+    - Declining volume (not panic selling)
+    - No lower-low close (structure intact)
+    - Price approaching but not crashing through support/trendline
+    
+    During RETEST: Block all exits and all TPs. Just observe.
+    """
+    is_retesting: bool = False
+    retest_started_at: float = 0.0
+    retest_target: str = ''  # 'trendline', 'support', or 'both'
+    retest_level: float = 0.0
+    candles_in_retest: int = 0
+    max_retest_candles: int = 8  # Max candles before retest expires
+    volume_declining: bool = False
+    no_lower_low: bool = True
+
+
 class BucketType(Enum):
     """
     🔥 Feb 6, 2026: BUCKET-BASED EXIT SYSTEM (Expert-Approved)
@@ -466,6 +487,7 @@ class LayeredExitSystem:
         # FIX 1: Support Break Grace Period - Phase-dependent candle confirmation
         self.runner_states: Dict[str, RunnerState] = {}
         self.support_break_grace_states: Dict[str, SupportBreakGraceState] = {}
+        self.retest_states: Dict[str, RetestState] = {}
         
         self.support_break_grace_config = {
             'candles_by_phase': {
@@ -1713,6 +1735,63 @@ class LayeredExitSystem:
             market_phase = 'UNKNOWN'
         
         # =========================================================================
+        # Feb 9, 2026: RETEST STATE DETECTION
+        # When price is retesting trendline/support with declining volume and
+        # no lower-low, block ALL exits and TPs. Just observe.
+        # =========================================================================
+        retest_state = self._detect_retest_state(
+            token_address, token_name, current_price, chart_analysis
+        )
+        
+        if retest_state.is_retesting:
+            logger.info(f"📐 [{token_name}] IN RETEST: Blocking all exits/TPs (target: {retest_state.retest_target}, candle {retest_state.candles_in_retest}/{retest_state.max_retest_candles})")
+            
+            hold_decision = LayerDecision(
+                layer=ExitLayer.HOLD_AUTHORITY,
+                action=ExitAction.HOLD,
+                triggered=False,
+                signals_fired=[f"RETEST_IMMUNITY: Pullback to {retest_state.retest_target} with declining volume, no lower-low"],
+                reason=f"RETEST STATE: Price retesting {retest_state.retest_target} - all exits/TPs blocked",
+                bypass_hold=False
+            )
+            layer_decisions.append(hold_decision)
+            
+            stop_mode_str = None
+            if token_address:
+                sm = self.token_stop_modes.get(token_address)
+                if sm:
+                    stop_mode_str = sm.value
+            
+            return LayeredExitResult(
+                action=ExitAction.HOLD,
+                percent_to_exit=0,
+                layer_triggered=ExitLayer.HOLD_AUTHORITY,
+                reason=f"RETEST IMMUNITY: Pulling back to {retest_state.retest_target} (vol declining, no lower-low) - observing",
+                signals=[f"RETEST_IMMUNITY"],
+                hold_blocked=False,
+                hold_block_reasons=[],
+                layer_decisions=layer_decisions,
+                stop_mode=stop_mode_str
+            )
+        
+        # =========================================================================
+        # Feb 9, 2026: DISTANCE-TO-SUPPORT EXIT TOLERANCE
+        # When entry is far from support (40%+), allow larger pullbacks before exit
+        # This prevents panic sells when normal retests happen after high entries
+        # =========================================================================
+        support_level = chart_analysis.get('nearest_support', 0) or chart_analysis.get('support_level', 0) or 0
+        dist_to_support_pct = 0.0
+        if support_level > 0 and entry_price > 0:
+            dist_to_support_pct = ((entry_price - support_level) / support_level) * 100 if support_level > 0 else 0
+        
+        if dist_to_support_pct > 40 and current_roi > -35:
+            expected_pullback = min(dist_to_support_pct * 0.6, 35.0)
+            if current_roi < 0 and abs(current_roi) < expected_pullback:
+                bullish_tl_active_dist, _ = self._check_bullish_trendline_active(chart_analysis)
+                if bullish_tl_active_dist:
+                    logger.info(f"📏 [{token_name}] DISTANCE TOLERANCE: Entry {dist_to_support_pct:.0f}% above support, pullback {current_roi:.1f}% within expected range ({expected_pullback:.0f}%), trendline intact → HOLD")
+        
+        # =========================================================================
         # 🔥 POST-ENTRY P&D RECLASSIFICATION (Jan 17, 2026) - Expert recommendation
         # Catch klodchain-style second-cycle P&D tokens in first 20-30 min
         # =========================================================================
@@ -1763,7 +1842,8 @@ class LayeredExitSystem:
             # Non-MODE_C tokens (MODE_A/MODE_B): standard autopilot TP schedule
             # 🔥 Jan 23, 2026: Pass stop_mode for MODE-aware TP thresholds
             layer0 = self._evaluate_layer0_autopilot(
-                token_name, current_roi, max_roi, cumulative_tp_pct, stop_mode
+                token_name, current_roi, max_roi, cumulative_tp_pct, stop_mode,
+                chart_analysis=chart_analysis
             )
         
         layer_decisions.append(layer0)
@@ -1830,7 +1910,8 @@ class LayeredExitSystem:
         current_roi: float,
         max_roi: float,
         cumulative_tp_pct: float,
-        stop_mode: StopMode = None
+        stop_mode: StopMode = None,
+        chart_analysis: Dict[str, Any] = None
     ) -> LayerDecision:
         """
         Layer 0: ROI Autopilot - Hard guarantees (non-negotiable)
@@ -1852,6 +1933,27 @@ class LayeredExitSystem:
         and work backwards to ensure no TPs are skipped.
         """
         signals = []
+        
+        # Feb 9, 2026: PULLBACK-AWARE TP LOGIC
+        # Block TPs during red candles when bullish trendline is intact
+        if chart_analysis:
+            candles = chart_analysis.get('candles', [])
+            if isinstance(candles, list) and len(candles) >= 2:
+                last_candle = candles[-1] if isinstance(candles[-1], dict) else {}
+                is_red = last_candle.get('close', 0) < last_candle.get('open', 0)
+                
+                if is_red:
+                    bullish_tl_active, _ = self._check_bullish_trendline_active(chart_analysis)
+                    if bullish_tl_active:
+                        logger.info(f"🚫 [{token_name}] TP BLOCKED: Red candle + bullish trendline intact = pullback, not exit opportunity")
+                        return LayerDecision(
+                            layer=ExitLayer.LAYER0_AUTOPILOT,
+                            action=ExitAction.NO_ACTION,
+                            triggered=False,
+                            signals_fired=[f"PULLBACK_TP_BLOCK: Red candle during active bullish trendline"],
+                            reason=f"TP blocked: red candle with bullish trendline intact (pullback, not distribution)",
+                            bypass_hold=False
+                        )
         
         # 🔥 Jan 23, 2026: Select thresholds based on stop_mode
         if stop_mode == StopMode.MODE_A_HARD:
@@ -2824,6 +2926,9 @@ class LayeredExitSystem:
         # 🔥 Feb 5: Clear support break grace state
         if token_address in self.support_break_grace_states:
             del self.support_break_grace_states[token_address]
+        
+        if token_address in self.retest_states:
+            del self.retest_states[token_address]
     
     # =========================================================================
     # 🔥 Feb 5, 2026: EXPERT-APPROVED 9-FIX IMPLEMENTATION METHODS
@@ -2960,17 +3065,15 @@ class LayeredExitSystem:
             if proposed_action == ExitAction.FULL_EXIT and current_roi > 0:
                 return True, f"PROVEN_WINNER protection: No full exit while ROI > 0 (current: +{current_roi:.0f}%)", ExitAction.TP50
         
-        # CONFIRMED_RUNNER protection: Structural exits only - block ALL percentage-based TPs
-        # Only structural exceptions (trendline break + volume) can trigger exits
+        # CONFIRMED_RUNNER protection: Block ALL full exits + percentage TPs
+        # Only structural exits (trendline break + volume + no reclaim) allowed
         if state.tier == RunnerTier.CONFIRMED_RUNNER:
-            # Check if this is a structural exit (allowed) or percentage-based TP (blocked)
-            is_structural_exit = self._check_runner_full_exit_exception(token_address, chart_analysis)
-            
-            if not is_structural_exit:
-                # Block ALL TP actions for confirmed runners - only structural exits allowed
-                all_tp_actions = [ExitAction.FULL_EXIT, ExitAction.TP75, ExitAction.TP50, 
-                                  ExitAction.TP35, ExitAction.TP25, ExitAction.TP15]
-                if proposed_action in all_tp_actions and current_roi > 0:
+            if proposed_action == ExitAction.FULL_EXIT and current_roi > -20:
+                return True, f"CONFIRMED_RUNNER protection: FULL EXIT BLOCKED (only catastrophic/structural allowed, ROI: +{current_roi:.0f}%)", ExitAction.TP25
+            if proposed_action in [ExitAction.TP75, ExitAction.TP50, ExitAction.TP35]:
+                if self._check_runner_full_exit_exception(token_address, chart_analysis):
+                    return False, "", proposed_action
+                else:
                     return True, f"CONFIRMED_RUNNER protection: STRUCTURAL EXITS ONLY (blocking {proposed_action.value})", ExitAction.HOLD
         
         # 🔥 FIX 3: MOON_CANDIDATE protection: Moon bag logic
@@ -3251,6 +3354,100 @@ class LayeredExitSystem:
                 bucket.sold_at_time = time.time()
                 bucket.exit_reason = reason
     
+    def _detect_retest_state(
+        self, token_address: str, token_name: str,
+        current_price: float, chart_analysis: Dict[str, Any]
+    ) -> RetestState:
+        """
+        Feb 9, 2026: RETEST STATE DETECTOR
+        Detects when price is pulling back toward support/trendline in a healthy way.
+        
+        RETEST = Price moving toward trendline/support AND volume declining AND no lower-low close
+        During RETEST: No exits, No TPs - only observe.
+        """
+        if token_address not in self.retest_states:
+            self.retest_states[token_address] = RetestState()
+        
+        state = self.retest_states[token_address]
+        candles = chart_analysis.get('candles', [])
+        
+        if not isinstance(candles, list) or len(candles) < 4:
+            state.is_retesting = False
+            return state
+        
+        bullish_tl_active, tl_level = self._check_bullish_trendline_active(chart_analysis)
+        support_level = chart_analysis.get('nearest_support', 0) or chart_analysis.get('support_level', 0) or 0
+        
+        retest_target_level = 0.0
+        retest_target_name = ''
+        
+        if bullish_tl_active and tl_level > 0:
+            retest_target_level = tl_level
+            retest_target_name = 'trendline'
+            if support_level > 0 and abs(tl_level - support_level) / max(tl_level, 1) < 0.05:
+                retest_target_name = 'both'
+        elif support_level > 0:
+            retest_target_level = support_level
+            retest_target_name = 'support'
+        
+        if retest_target_level <= 0:
+            state.is_retesting = False
+            return state
+        
+        distance_above = (current_price - retest_target_level) / retest_target_level if retest_target_level > 0 else 999
+        approaching = 0 <= distance_above <= 0.15
+        
+        not_crashed = current_price >= retest_target_level * 0.97
+        
+        last_candles = candles[-4:]
+        volumes = [c.get('volume', 0) for c in last_candles if isinstance(c, dict)]
+        volume_declining = False
+        if len(volumes) >= 3:
+            avg_early = sum(volumes[:2]) / 2 if volumes[:2] else 1
+            latest = volumes[-1] if volumes else 0
+            volume_declining = latest < avg_early * 0.85
+        
+        lows = [c.get('low', 0) for c in last_candles if isinstance(c, dict) and c.get('low', 0) > 0]
+        no_lower_low = True
+        if len(lows) >= 3:
+            if lows[-1] < lows[-2] * 0.98:
+                no_lower_low = False
+        
+        last_candle = candles[-1] if candles else {}
+        is_red = last_candle.get('close', 0) < last_candle.get('open', 0) if isinstance(last_candle, dict) else False
+        
+        is_retest = approaching and not_crashed and volume_declining and no_lower_low
+        
+        if is_retest:
+            if not state.is_retesting:
+                state.is_retesting = True
+                state.retest_started_at = time.time()
+                state.retest_target = retest_target_name
+                state.retest_level = retest_target_level
+                state.candles_in_retest = 1
+                logger.info(f"📐 [{token_name}] RETEST DETECTED: Pulling back to {retest_target_name} at {retest_target_level:.6f}")
+                logger.info(f"   Volume declining: {volume_declining}, No lower-low: {no_lower_low}")
+            else:
+                state.candles_in_retest += 1
+                logger.debug(f"📐 [{token_name}] RETEST continues: candle {state.candles_in_retest}/{state.max_retest_candles}")
+            
+            if state.candles_in_retest >= state.max_retest_candles:
+                logger.warning(f"📐 [{token_name}] RETEST EXPIRED: {state.candles_in_retest} candles without bounce")
+                state.is_retesting = False
+        else:
+            if state.is_retesting:
+                if current_price > retest_target_level * 1.03:
+                    logger.info(f"📐 [{token_name}] RETEST SUCCEEDED: Bounced above {retest_target_name}")
+                else:
+                    logger.info(f"📐 [{token_name}] RETEST ENDED: Conditions no longer met")
+                state.is_retesting = False
+                state.candles_in_retest = 0
+        
+        state.volume_declining = volume_declining
+        state.no_lower_low = no_lower_low
+        
+        return state
+
     def _check_bullish_trendline_active(self, chart_analysis: Dict[str, Any]) -> Tuple[bool, float]:
         diagonal = chart_analysis.get('diagonal_analysis', {})
         if isinstance(diagonal, dict) and diagonal.get('ascending_support'):

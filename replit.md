@@ -46,7 +46,15 @@ The system employs a multi-stage pipeline for token discovery, filtering, and an
 
 **FAILSAFE Redesign**: Implements a mode-aware FAILSAFE with a cooldown and adjusted thresholds, including an absolute disaster stop.
 
-**Kill-Switch Enhancements**: Includes a `KILL-SWITCH SELL Handler` and a `Support Break Kill-Switch Time Gate` with a severe break override.
+**Kill-Switch Enhancements**: Includes a `KILL-SWITCH SELL Handler` and a `Support Break Kill-Switch Time Gate` with a severe break override. Kill-switch now routes through trendline authority (trendline intact = block kill-switch) and runner protection (runners get 40% partial exit, not full exit).
+
+**Retest State Detector**: Identifies when price is pulling back toward trendline/support with declining volume and no lower-low close. During RETEST state: all exits and TPs are blocked. Prevents selling at local lows during healthy pullbacks.
+
+**Pullback-Aware TP Logic**: TPs are blocked during red candles when bullish trendline is intact. TPs only fire on green candles during expansion continuation or distribution signs. Prevents profit-taking at the worst moments.
+
+**Absolute Runner Protection**: Once a token reaches CONFIRMED_RUNNER (+60% max ROI), full exits are impossible unless ROI drops below -20% (catastrophic). Only partial/structural exits allowed. Moon Bag truly untouchable.
+
+**Distance-to-Support Exit Tolerance**: When entry is 40%+ above support/trendline, the system expects larger pullbacks and logs awareness. Combined with trendline authority and retest state, prevents panic exits on high entries.
 
 **Regime Alignment Fixes**: Adjustments to `DEAD_TOKEN` thresholds, `RSI_OVERBOUGHT` handling, and an AI Starvation Safety Valve.
 
