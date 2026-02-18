@@ -38,15 +38,21 @@ The system employs a multi-stage pipeline for token discovery, filtering, and an
 
 **Security & Risk Management**: Multi-layer security gate for rug protection, red flag filtering, LP lock verification, and real-time rug pull detection.
 
-**Three-Layer Exit Architecture**: Comprises ROI Autopilot, Anticipatory Exit, and Contextual Exit, culminating in a Defensive Exit with a Hybrid Stop-Loss System and a Bucket-Based Exit System.
+**Regime Guard Authority Layer (Feb 19, 2026)**: Top-level exit authority (`regime_guard.py`). During EXPANSION, ALL exits blocked unless 3 conditions met: trendline break + momentum collapse + volume contraction. Only rug detection and -50% disaster floor bypass. Includes TP cooldown (blocks TPs for 5min after firing during expansion). SELL = 100% always (no more partial exits).
+
+**Structure Priority System (Feb 19, 2026)**: Dynamic weighting of trendline vs support signals based on market phase (`structure_priority.py`). During EXPANSION: trendline weight HIGH, support weight LOW. During DISTRIBUTION: support weight increases.
+
+**Projected Structure Detector (Feb 19, 2026)**: 2-point bearish trendline projection for entry gates (`projected_structure_detector.py`). Detects forming descending trendlines with 2 swing highs and projects where 3rd touch would be. DEFERs entries when price approaching projected resistance from below.
+
+**Binary Exit System (Feb 19, 2026)**: Bucket system removed entirely. All exits are binary: HOLD or SELL 100%. No partial exits, no bucket routing. When regime guard approves exit, full position close.
+
+**Three-Layer Exit Architecture**: Comprises ROI Autopilot, Anticipatory Exit, and Contextual Exit, culminating in a Defensive Exit with a Hybrid Stop-Loss System, governed by Regime Guard.
 
 **Hybrid Stop-Loss System**: A 3-mode context-aware system with Hard Stop, Behavior-Based Exits, and Structural Exits.
 
-**Bucket-Based Exit System**: Utilizes a 40/40/20 bucket system (Risk-Off, Trend-Follow, Moon Bag) with independent management.
-
 **FAILSAFE Redesign**: Implements a mode-aware FAILSAFE with a cooldown and adjusted thresholds, including an absolute disaster stop.
 
-**Kill-Switch Enhancements**: Includes a `KILL-SWITCH SELL Handler` and a `Support Break Kill-Switch Time Gate` with a severe break override. Kill-switch now routes through trendline authority (trendline intact = block kill-switch) and runner protection (runners get 40% partial exit, not full exit).
+**Kill-Switch Enhancements**: Support break threshold widened from 5% to 12% (Feb 19, 2026). Includes trendline authority (trendline intact = block kill-switch) and runner deferral (runners defer to regime guard). SELL = 100% when kill-switch fires (no more partial bucket exits).
 
 **Retest State Detector**: Identifies when price is pulling back toward trendline/support with declining volume and no lower-low close. During RETEST state: all exits and TPs are blocked. Prevents selling at local lows during healthy pullbacks.
 

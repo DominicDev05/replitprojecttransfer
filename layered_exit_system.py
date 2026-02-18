@@ -66,6 +66,17 @@ try:
 except ImportError as e:
     logger.warning(f"⚠️ MarketPhaseClassifier not available: {e}")
 
+# Feb 19, 2026: Import RegimeGuard for regime-first exit authority
+REGIME_GUARD_AVAILABLE = False
+regime_guard_instance = None
+try:
+    from regime_guard import get_regime_guard
+    regime_guard_instance = get_regime_guard()
+    REGIME_GUARD_AVAILABLE = True
+    logger.info("✅ RegimeGuard loaded - Regime-first exit authority active")
+except ImportError as e:
+    logger.warning(f"⚠️ RegimeGuard not available: {e}")
+
 
 class ExitLayer(Enum):
     LAYER0_AUTOPILOT = "LAYER0_AUTOPILOT"
@@ -1718,18 +1729,7 @@ class LayeredExitSystem:
             token_address, token_name, current_roi, current_price, chart_analysis
         )
         
-        # =========================================================================
-        # 🔥 Feb 6, 2026: BUCKET SYSTEM - Initialize on first evaluation
-        # =========================================================================
-        if token_address not in self.position_buckets:
-            entry_volume = chart_analysis.get('entry_avg_volume', 0) or technical_context.get('avg_volume', 0) or 0
-            self._initialize_buckets(token_address, entry_volume)
-        buckets = self.position_buckets[token_address]
-        
-        if current_roi > buckets.last_tracked_roi:
-            buckets.last_higher_high_time = time.time()
-            buckets.last_tracked_roi = current_roi
-        
+        # Extract market phase for regime guard and phase-aware exits
         market_phase = chart_analysis.get('market_phase', 'UNKNOWN')
         if not market_phase or market_phase == '':
             market_phase = 'UNKNOWN'
@@ -1791,6 +1791,32 @@ class LayeredExitSystem:
                 if bullish_tl_active_dist:
                     logger.info(f"📏 [{token_name}] DISTANCE TOLERANCE: Entry {dist_to_support_pct:.0f}% above support, pullback {current_roi:.1f}% within expected range ({expected_pullback:.0f}%), trendline intact → HOLD")
         
+        # =========================================================================
+        # Feb 19, 2026: REGIME GUARD - TOP-LEVEL EXIT AUTHORITY
+        # Before ANY exit fires, the regime guard checks if the market phase
+        # allows it. During EXPANSION, exits are blocked unless 3 conditions met.
+        # This is stored and used by _create_result to enforce regime rules.
+        # =========================================================================
+        regime_permission = None
+        if REGIME_GUARD_AVAILABLE and regime_guard_instance:
+            is_rug = chart_analysis.get('rug_detected', False) or chart_analysis.get('honeypot', False)
+            regime_permission = regime_guard_instance.evaluate(
+                token_address=token_address,
+                token_name=token_name,
+                market_phase=market_phase,
+                current_roi=current_roi,
+                current_price=current_price,
+                entry_price=entry_price,
+                chart_analysis=chart_analysis,
+                is_rug_detected=is_rug,
+                is_honeypot=chart_analysis.get('honeypot', False)
+            )
+        
+        # Store regime permission for use in _create_result
+        if not hasattr(self, '_current_regime_permissions'):
+            self._current_regime_permissions = {}
+        self._current_regime_permissions[token_address] = regime_permission
+
         # =========================================================================
         # 🔥 POST-ENTRY P&D RECLASSIFICATION (Jan 17, 2026) - Expert recommendation
         # Catch klodchain-style second-cycle P&D tokens in first 20-30 min
@@ -3727,29 +3753,46 @@ class LayeredExitSystem:
                 logger.debug(f"📊 Position tracking: Sold {sold_amount*100:.1f}%, total sold now {runner_state.position_sold_pct*100:.1f}%")
         
         # =====================================================================
-        # 🔥 Feb 6, 2026: BUCKET SYSTEM ROUTING (Expert-Approved)
-        # Route ALL exit decisions through the bucket system as the LAST gate.
-        # Buckets can: allow exit (risk-off), block exit (trend-follow → HOLD),
-        # convert to HOLD (moon bag), or override to FULL_EXIT (catastrophic).
+        # Feb 19, 2026: REGIME GUARD ENFORCEMENT (Replaces bucket system)
+        # All exits must pass regime guard approval. During EXPANSION,
+        # exits are blocked unless structural breakdown confirmed.
+        # SELL = 100% always. No more partial bucket exits.
         # =====================================================================
-        bucket_pct = 0.0
-        bucket_reason = ''
-        if token_address and token_address in self.position_buckets:
-            buckets = self.position_buckets[token_address]
-            if buckets.initialized:
-                market_phase = (chart_analysis or {}).get('market_phase', 'UNKNOWN') or 'UNKNOWN'
-                bucket_action, bucket_pct, bucket_reason = self._route_through_buckets(
-                    token_address, f"{token_address[:8]}...",
-                    final_action, percent_map.get(final_action, 0),
-                    current_roi, 0.0,
-                    chart_analysis or {}, market_phase, buckets
-                )
+        if token_address and hasattr(self, '_current_regime_permissions'):
+            regime_perm = self._current_regime_permissions.get(token_address)
+            if regime_perm and final_action in exit_actions:
+                from regime_guard import RegimePermissionLevel
                 
-                if bucket_action != final_action or bucket_pct != percent_map.get(final_action, 0):
-                    logger.info(f"🪣 BUCKET OVERRIDE: {final_action.value} → {bucket_action.value} ({bucket_reason})")
-                    final_action = bucket_action
-                    final_reason = f"{final_reason} | BUCKET: {bucket_reason}"
-                    final_signals.append(f"BUCKET: {bucket_reason}")
+                if regime_perm.permission_level == RegimePermissionLevel.BLOCK_EXITS:
+                    is_tp_action = final_action in [ExitAction.TP15, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75]
+                    
+                    if is_tp_action and not regime_perm.allow_tp:
+                        logger.warning(f"🛡️ REGIME GUARD BLOCKED TP: {final_action.value} blocked during {regime_perm.market_phase} (pullback/cooldown)")
+                        final_action = ExitAction.HOLD
+                        final_reason = f"REGIME GUARD: TP blocked during expansion pullback/cooldown | Original: {final_reason}"
+                        final_signals.append(f"REGIME_BLOCK: TP blocked in {regime_perm.market_phase}")
+                    elif is_tp_action and regime_perm.allow_tp:
+                        logger.info(f"✅ REGIME GUARD: TP {final_action.value} allowed (expansion, no pullback)")
+                        if REGIME_GUARD_AVAILABLE and regime_guard_instance:
+                            regime_guard_instance.activate_tp_cooldown(token_address, token_address[:8])
+                    elif not is_tp_action:
+                        logger.warning(f"🛡️ REGIME GUARD BLOCKED EXIT: {final_action.value} blocked during {regime_perm.market_phase} ({', '.join(regime_perm.reasons[:1])})")
+                        final_action = ExitAction.HOLD
+                        final_reason = f"REGIME GUARD: Exit blocked during expansion | {', '.join(regime_perm.reasons[:1])}"
+                        final_signals.append(f"REGIME_BLOCK: {regime_perm.market_phase}")
+                
+                elif regime_perm.permission_level == RegimePermissionLevel.ALLOW_WITH_CONFIRMATION:
+                    logger.info(f"⚠️ REGIME GUARD: Exit {final_action.value} allowed with caution ({regime_perm.market_phase})")
+                    final_signals.append(f"REGIME_CAUTION: {regime_perm.market_phase}")
+        
+        # Feb 19, 2026: SELL = 100% always (no more bucket partial exits)
+        # When the bot says sell, it sells everything
+        if final_action == ExitAction.FULL_EXIT:
+            final_pct_override = 100
+        elif final_action in [ExitAction.TP15, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75]:
+            final_pct_override = percent_map.get(final_action, 15)
+        else:
+            final_pct_override = 0
         
         # 🔥 Jan 17, 2026: Get stop_mode for trade outcome aggregation
         stop_mode_str = None
@@ -3758,21 +3801,7 @@ class LayeredExitSystem:
             if stop_mode:
                 stop_mode_str = stop_mode.value
         
-        final_pct = percent_map.get(final_action, 0)
-        if bucket_pct > 0:
-            final_pct = bucket_pct
-        
-        # 🔥 Feb 6, 2026: Build bucket status for Telegram signals
-        bucket_status_dict = None
-        if token_address and token_address in self.position_buckets:
-            b = self.position_buckets[token_address]
-            if b.initialized:
-                bucket_status_dict = {
-                    'risk_off_pct': int(b.risk_off.allocation_pct * 100) if b.risk_off.is_active else 0,
-                    'trend_follow_pct': int(b.trend_follow.allocation_pct * 100) if b.trend_follow.is_active else 0,
-                    'moon_bag_pct': int(b.moon_bag.allocation_pct * 100) if b.moon_bag.is_active else 0,
-                    'exiting_bucket': bucket_reason.split(':')[0].strip() if bucket_pct > 0 and bucket_reason else ''
-                }
+        final_pct = final_pct_override if 'final_pct_override' in dir() else percent_map.get(final_action, 0)
         
         return LayeredExitResult(
             action=final_action,
@@ -3784,7 +3813,7 @@ class LayeredExitSystem:
             hold_block_reasons=["Layer bypassed HOLD"] if decision.bypass_hold else [],
             layer_decisions=layer_decisions,
             stop_mode=stop_mode_str,
-            bucket_status=bucket_status_dict
+            bucket_status=None
         )
     
     def _log_layer_decision(self, token_name: str, decision: LayerDecision):

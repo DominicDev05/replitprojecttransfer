@@ -486,6 +486,27 @@ class EntryGates:
                 logger.warning(f"   🛑 HARD BLOCK (Falling Knife): {token_name} - No signal will be sent")
         
         # =========================================================================
+        # Feb 19, 2026: PROJECTED BEARISH TRENDLINE GATE
+        # Detects 2-point descending trendlines and projects where 3rd touch would be
+        # If price is approaching projected resistance from below → DEFER
+        # =========================================================================
+        try:
+            from projected_structure_detector import get_projected_structure_detector
+            psd = get_projected_structure_detector()
+            current_price = token_data.get('current_price', token_data.get('price', 0))
+            if candle_data and current_price > 0:
+                psd_result = psd.evaluate(candle_data, current_price, token_name)
+                if psd_result.should_defer:
+                    defer_reason = f"PROJECTED_BEARISH_TL: Price {psd_result.distance_to_resistance_pct:.1f}% from projected resistance (slope {psd_result.slope_per_candle:.2f}%/candle, conf={psd_result.confidence:.0%})"
+                    rejection_reasons.append(defer_reason)
+                    token_data['defer_recheck'] = True
+                    token_data['defer_reason'] = defer_reason
+                    token_data['projected_bearish_tl'] = True
+                    logger.warning(f"   📐 DEFER (Projected Bearish TL): {token_name} - {defer_reason}")
+        except Exception as e:
+            logger.debug(f"Projected structure detector unavailable: {e}")
+        
+        # =========================================================================
         # 🔥 STRUCTURE STATE MACHINE (Jan 17, 2026) - Expert-approved system
         # Classifies tokens by market structure phase BEFORE Ignition Engine
         # Blocks: TYPE_C (distribution/drift), TYPE_D (dead range)

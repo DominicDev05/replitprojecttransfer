@@ -1340,7 +1340,8 @@ class AIExitDecisionEngine:
             # Expert fix for $meme: Bot held while price crashed 74K → 44K because cached chart data
             # never showed the support break. This layer compares LIVE price directly against 
             # tracked support, bypassing all caches and HOLD overrides.
-            # Logic: If we were above support and now we're >5% below it, SELL IMMEDIATELY
+            # Logic: If we were above support and now we're >12% below it, SELL IMMEDIATELY
+            # Feb 19, 2026: Widened from 5% to 12% - memecoins have normal 5-10% dips
             live_price = token_data.get('current_price', token_data.get('price', 0))
             if live_price == 0:
                 live_price = token_data.get('priceUsd', 0)
@@ -1358,7 +1359,7 @@ class AIExitDecisionEngine:
                 time_in_trade_min = time_in_trade_hours * 60
                 KILL_SWITCH_MIN_TIME = 10.0  # Minimum 10 minutes before KILL-SWITCH can fire
                 
-                if percent_below_support >= 5.0:  # 5%+ below tracked support = confirmed break
+                if percent_below_support >= 12.0:  # 12%+ below tracked support = confirmed break (Feb 19: widened from 5%)
                     token_name = token_data.get('name', 'Unknown')
                     current_roi = context.get('current_roi', 0)
                     
@@ -1437,18 +1438,25 @@ class AIExitDecisionEngine:
                             # Trendline intact - this is likely a retest, NOT a breakdown
                             logger.warning(f"📐 KILL-SWITCH BLOCKED (trendline authority): {token_name} is {percent_below_support:.1f}% below support BUT bullish trendline intact")
                             logger.warning(f"📐 Treating as RETEST, not breakdown. Continuing to AI scoring.")
-                        elif is_runner and percent_below_support < 15.0:
-                            # Runner with moderate support break - partial exit only, not full
-                            logger.warning(f"🏃 KILL-SWITCH SOFTENED (runner protection): {token_name} is {percent_below_support:.1f}% below support, runner status → partial exit")
+                        elif is_runner:
+                            # Feb 19, 2026: Runner with support break - defer to regime guard
+                            # Runners during expansion get protected by regime guard, not kill-switch
+                            logger.warning(f"🏃 KILL-SWITCH DEFERRED (runner): {token_name} is {percent_below_support:.1f}% below support, runner → deferring to AI/regime guard")
+                        else:
+                            # Feb 19, 2026: No trendline, not a runner - FULL EXIT (SELL = 100%)
+                            # No more bucket partial exits. When kill-switch fires, it's 100%.
+                            logger.error(f"🚨 SUPPORT BREAK KILL-SWITCH!")
+                            logger.error(f"🚨 {token_name}: Live price ${live_price:.8f} is {percent_below_support:.1f}% below tracked support ${tracked_support:.8f}")
+                            logger.error(f"🚨 ROI: {current_roi:.1f}% | Time: {time_in_trade_min:.1f}min | FULL EXIT (structure broken)")
+                            
                             return ExitDecision(
                                 action_type='sell',
-                                percent_to_exit=40.0,
-                                reasoning=f'🏃 RUNNER SUPPORT BREAK: Price {percent_below_support:.1f}% below support. Runner protection → 40% risk-off exit only (not full). Trend-follow + moon bag continue.',
+                                percent_to_exit=100.0,
+                                reasoning=f'🚨 SUPPORT BREAK: Price {percent_below_support:.1f}% below support. No trendline protection, no runner status. Full exit to preserve capital.',
                                 pattern_analysis=pattern_analysis,
-                                confidence=0.8,
+                                confidence=1.0,
                                 technical_context={
                                     'support_break_killswitch': True,
-                                    'runner_protected': True,
                                     'live_price': live_price,
                                     'tracked_support': tracked_support,
                                     'percent_below_support': percent_below_support,
@@ -1456,69 +1464,13 @@ class AIExitDecisionEngine:
                                     'was_above_support': was_above_support,
                                     'time_in_trade_min': time_in_trade_min
                                 },
-                                risk_assessment={'risk_level': 'HIGH', 'support_broken': True, 'runner_protected': True},
+                                risk_assessment={'risk_level': 'CRITICAL', 'support_broken': True, 'bypass_hold_override': True},
                                 potential_upside=0.0,
                                 decision_timestamp=time.time(),
                                 exit_score_result=None
                             )
-                        else:
-                            # No trendline, not a runner - kill-switch fires
-                            # Feb 9, 2026: BUCKET-AWARE KILL-SWITCH
-                            # Moderate breaks (5-15%): Risk-off bucket exit only (40%)
-                            # Heavy breaks (15%+): Full exit through all buckets
-                            if percent_below_support < 15.0:
-                                logger.error(f"🚨 SUPPORT BREAK KILL-SWITCH (bucket-aware: risk-off exit)!")
-                                logger.error(f"🚨 {token_name}: {percent_below_support:.1f}% below support → 40% risk-off exit (trend-follow + moon bag continue)")
-                                
-                                return ExitDecision(
-                                    action_type='sell',
-                                    percent_to_exit=40.0,
-                                    reasoning=f'🚨 SUPPORT BREAK: Price {percent_below_support:.1f}% below support. Bucket-aware exit → 40% risk-off only. Trend-follow + moon bag continue monitoring.',
-                                    pattern_analysis=pattern_analysis,
-                                    confidence=0.9,
-                                    technical_context={
-                                        'support_break_killswitch': True,
-                                        'bucket_aware': True,
-                                        'exit_bucket': 'risk_off',
-                                        'live_price': live_price,
-                                        'tracked_support': tracked_support,
-                                        'percent_below_support': percent_below_support,
-                                        'current_roi': current_roi,
-                                        'was_above_support': was_above_support,
-                                        'time_in_trade_min': time_in_trade_min
-                                    },
-                                    risk_assessment={'risk_level': 'HIGH', 'support_broken': True, 'bucket_aware': True},
-                                    potential_upside=0.0,
-                                    decision_timestamp=time.time(),
-                                    exit_score_result=None
-                                )
-                            else:
-                                logger.error(f"🚨 HEAVY SUPPORT BREAK KILL-SWITCH!")
-                                logger.error(f"🚨 {token_name}: Live price ${live_price:.8f} is {percent_below_support:.1f}% below tracked support ${tracked_support:.8f}")
-                                logger.error(f"🚨 ROI: {current_roi:.1f}% | Time: {time_in_trade_min:.1f}min | FULL EXIT (>15% below support)")
-                                
-                                return ExitDecision(
-                                    action_type='sell',
-                                    percent_to_exit=100.0,
-                                    reasoning=f'🚨 HEAVY SUPPORT BREAK: Price ${live_price:.8f} crashed {percent_below_support:.1f}% below support. Structure destroyed. Full exit.',
-                                    pattern_analysis=pattern_analysis,
-                                    confidence=1.0,
-                                    technical_context={
-                                        'support_break_killswitch': True,
-                                        'live_price': live_price,
-                                        'tracked_support': tracked_support,
-                                        'percent_below_support': percent_below_support,
-                                        'current_roi': current_roi,
-                                        'was_above_support': was_above_support,
-                                        'time_in_trade_min': time_in_trade_min
-                                    },
-                                    risk_assessment={'risk_level': 'CRITICAL', 'support_broken': True, 'bypass_hold_override': True},
-                                    potential_upside=0.0,
-                                    decision_timestamp=time.time(),
-                                    exit_score_result=None
-                                )
-                elif percent_below_support >= 3.0:
-                    # 3-5% below = warning, log but continue to AI scoring
+                elif percent_below_support >= 5.0:
+                    # 5-12% below = warning, log but continue to AI scoring (Feb 19: raised from 3%)
                     logger.warning(f"⚠️ SUPPORT BREAK WARNING: Price {percent_below_support:.1f}% below tracked support - monitoring closely")
             
             # 🔥 HARD DRAWDOWN GUARD: Deterministic exit before score evaluation
