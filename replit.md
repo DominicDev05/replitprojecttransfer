@@ -54,6 +54,16 @@ The system employs a multi-stage pipeline for token discovery, filtering, and an
 
 **Kill-Switch Enhancements**: Support break threshold widened from 5% to 12% (Feb 19, 2026). Includes trendline authority (trendline intact = block kill-switch) and runner deferral (runners defer to regime guard). SELL = 100% when kill-switch fires (no more partial bucket exits).
 
+**9-Fix Performance Optimization (Feb 20, 2026)**: Based on comprehensive 9-token analysis identifying 8 critical bugs:
+- FIX 1: Support/Resistance bounce/rejection validation with ATR-adaptive thresholds (`chart_analyzer.py`). Swing lows require confirmed bounce, swing highs require confirmed rejection. Threshold scales with token volatility.
+- FIX 2: Graduated resistance proximity confidence penalty (`entry_gates.py`). Replaces hard block with conviction penalty scaled by distance and validation status. Only hard blocks at <2% from validated resistance.
+- FIX 3: Dominant Structure Scanner (`chart_analyzer.py`). Multi-timeframe scan finds THE most important structure level via cluster analysis with dominance scoring (touches + reaction magnitude + volume).
+- FIX 4: Softened trendline retest detection (`layered_exit_system.py`). Trendline touches only need proximity + not crashed (volume/no-lower-low bonuses, not requirements).
+- FIX 5+6: Structure-governed TP system (`layered_exit_system.py`). TPs blocked during EXPANSION with intact trendline (up to 150% ROI). Momentum acceleration defers TPs when ROI velocity >5%/3candles. All TPs now FULL_EXIT (binary).
+- FIX 7: Peak profit drawdown blocked during EXPANSION (`layered_exit_system.py`). With bullish trendline intact, drawdown exits blocked unless >70% drawdown (safety override).
+- FIX 8: MODE_B structure break requires macro + time persistence (`layered_exit_system.py`). Breaks must persist 3+ evaluations AND dominant macro support must also be broken.
+- Entry Context Classifier (`entry_gates.py`): Tags entries as SUPPORT_ENTRY/BREAKOUT_ENTRY/MOMENTUM_ENTRY. Adjusts support break threshold (5%/8%/12%) based on entry type.
+
 **Retest State Detector**: Identifies when price is pulling back toward trendline/support with declining volume and no lower-low close. During RETEST state: all exits and TPs are blocked. Prevents selling at local lows during healthy pullbacks.
 
 **Pullback-Aware TP Logic**: TPs are blocked during red candles when bullish trendline is intact. TPs only fire on green candles during expansion continuation or distribution signs. Prevents profit-taking at the worst moments.

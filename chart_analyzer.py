@@ -620,12 +620,30 @@ class ChartAnalyzer:
             low = min(prices)
             avg_price = np.mean(prices)
             
+            # === VOLATILITY-ADAPTIVE BOUNCE THRESHOLD (Feb 20, 2026) ===
+            # Expert requirement: fixed % thresholds fail across volatility regimes
+            # Use ATR-based threshold that scales with each token's actual volatility
+            atr_values = []
+            for i in range(1, len(prices)):
+                atr_values.append(abs(prices[i] - prices[i-1]))
+            avg_true_range_pct = 0.0
+            if atr_values and avg_price > 0:
+                avg_true_range_pct = (np.mean(atr_values[-10:] if len(atr_values) >= 10 else atr_values) / avg_price) * 100
+            bounce_threshold = max(2.0, avg_true_range_pct * 0.6)
+            
             # === SUPPORT LEVELS ===
-            # Method 1: Recent swing lows (local minima)
+            # Method 1: Recent swing lows (local minima) WITH bounce validation
             swing_lows = []
+            swing_lows_with_bounce = []
             for i in range(1, len(prices) - 1):
                 if prices[i] < prices[i-1] and prices[i] < prices[i+1]:
                     swing_lows.append(prices[i])
+                    lookahead = min(i + 6, len(prices))
+                    if lookahead > i + 1:
+                        max_after = max(prices[i+1:lookahead])
+                        bounce_displacement = ((max_after - prices[i]) / prices[i]) * 100 if prices[i] > 0 else 0
+                        if bounce_displacement >= bounce_threshold:
+                            swing_lows_with_bounce.append(prices[i])
             
             # Method 2: Fibonacci retracement levels (common support zones)
             price_range = high - low
@@ -634,12 +652,16 @@ class ChartAnalyzer:
             fib_618 = high - (price_range * 0.618)  # 61.8% retracement
             
             # Identify strongest support (closest level below current price)
+            # Prioritize validated (bounced) swing lows over raw swing lows
             potential_supports = [low]  # Absolute low is always support
-            if swing_lows:
-                # Filter swing lows below current price
+            if swing_lows_with_bounce:
+                valid_bounce_lows = [s for s in swing_lows_with_bounce if s < current_price]
+                if valid_bounce_lows:
+                    potential_supports.append(max(valid_bounce_lows))
+            elif swing_lows:
                 valid_swing_lows = [s for s in swing_lows if s < current_price]
                 if valid_swing_lows:
-                    potential_supports.append(max(valid_swing_lows))  # Nearest swing low
+                    potential_supports.append(max(valid_swing_lows))
             
             # Add Fib levels if below current price
             for fib in [fib_382, fib_500, fib_618]:
@@ -741,11 +763,18 @@ class ChartAnalyzer:
             # Problem: When price is pumping, there are no swing highs above it!
             # Solution: Use Fibonacci EXTENSIONS + psychological levels for forward-looking resistance
             
-            # Method 1: Recent swing highs (local maxima) - historical resistance
+            # Method 1: Recent swing highs (local maxima) WITH rejection validation
             swing_highs = []
+            swing_highs_with_rejection = []
             for i in range(1, len(prices) - 1):
                 if prices[i] > prices[i-1] and prices[i] > prices[i+1]:
                     swing_highs.append(prices[i])
+                    lookahead = min(i + 6, len(prices))
+                    if lookahead > i + 1:
+                        min_after = min(prices[i+1:lookahead])
+                        rejection_displacement = ((prices[i] - min_after) / prices[i]) * 100 if prices[i] > 0 else 0
+                        if rejection_displacement >= bounce_threshold:
+                            swing_highs_with_rejection.append(prices[i])
             
             # Method 2: Fibonacci EXTENSIONS (above ATH for forward-looking resistance)
             # These project where price MIGHT find resistance when pumping into new highs
@@ -932,6 +961,12 @@ class ChartAnalyzer:
                 'ext_2000': round(fib_ext_2000, 8),
                 'ext_2618': round(fib_ext_2618, 8)
             }
+            
+            # === LEVEL VALIDATION FLAGS (Feb 20, 2026) ===
+            # Tells downstream systems whether levels have confirmed reactions
+            result['support_validated'] = len(swing_lows_with_bounce) > 0
+            result['resistance_validated'] = len(swing_highs_with_rejection) > 0
+            result['bounce_threshold_pct'] = round(bounce_threshold, 2)
             
             # === PROXIMITY ANALYSIS ===
             # How close is current price to support/resistance?
@@ -2559,6 +2594,9 @@ class ChartAnalyzer:
                     logger.info(f"📐 Pattern: {pattern_detection.get('pattern_type', 'unknown')} forming "
                                f"(confidence: {pattern_detection.get('pattern_confidence', 0):.0%})")
             
+            # 🆕 Feb 20, 2026: Dominant Structure Scan (FIX 3)
+            dominant_structure = self.detect_dominant_structure(candle_data if candle_data else [], current_price)
+            
             # 🔥 FIX Dec 4, 2025: Calculate momentum_score from short_momentum for AI learning
             # short_momentum is a slope value, normalize to 0-100 scale
             short_momentum = indicators.get('short_momentum', 0)
@@ -2605,6 +2643,11 @@ class ChartAnalyzer:
                 'support_strength_label': sr_analysis.get('support_strength_label', 'unknown'),
                 'resistance_strength_label': sr_analysis.get('resistance_strength_label', 'unknown'),
                 'support_resistance_available': sr_analysis.get('support_resistance_available', False),
+                # 🆕 Feb 20, 2026: Bounce/rejection validation flags + dominant structure
+                'support_validated': sr_analysis.get('support_validated', False),
+                'resistance_validated': sr_analysis.get('resistance_validated', False),
+                'bounce_threshold_pct': sr_analysis.get('bounce_threshold_pct', 2.0),
+                'dominant_structure': dominant_structure,
                 # 🆕 PHASE 1 (Dec 26, 2025): Diagonal trendline analysis
                 'diagonal_pressure': diagonal_analysis.get('diagonal_pressure', 0),
                 'descending_resistance': diagonal_analysis.get('descending_resistance'),
@@ -2660,6 +2703,110 @@ class ChartAnalyzer:
                 'error': str(e)
             }
     
+    def detect_dominant_structure(self, candle_data: List[Dict], current_price: float) -> Dict[str, Any]:
+        """
+        FIX 3 (Feb 20, 2026): Multi-timeframe dominant structure scan.
+        Scans full candle history to find THE most important structure level,
+        not just local swing points. Prevents misclassification like GROKIUS
+        where a minor swing was treated as primary support.
+        
+        Returns the single most dominant structure level (support or resistance)
+        and its characteristics.
+        """
+        try:
+            if not candle_data or len(candle_data) < 15:
+                return {'dominant_structure_available': False}
+            
+            prices = [c.get('close', 0) for c in candle_data if c.get('close', 0) > 0]
+            volumes = [c.get('volume', 0) for c in candle_data]
+            if len(prices) < 15:
+                return {'dominant_structure_available': False}
+            
+            avg_price = np.mean(prices)
+            atr_values = [abs(prices[i] - prices[i-1]) for i in range(1, len(prices))]
+            atr = np.mean(atr_values[-10:] if len(atr_values) >= 10 else atr_values) if atr_values else 0
+            cluster_threshold = max(atr * 1.5, avg_price * 0.02) if avg_price > 0 else 0
+            
+            swing_points = []
+            for i in range(2, len(prices) - 2):
+                if prices[i] <= prices[i-1] and prices[i] <= prices[i-2] and prices[i] <= prices[i+1] and prices[i] <= prices[i+2]:
+                    lookahead = min(i + 8, len(prices))
+                    bounce = ((max(prices[i+1:lookahead]) - prices[i]) / prices[i] * 100) if prices[i] > 0 and lookahead > i+1 else 0
+                    vol_at_point = volumes[i] if i < len(volumes) else 0
+                    swing_points.append({'price': prices[i], 'type': 'low', 'index': i, 'bounce': bounce, 'volume': vol_at_point})
+                
+                if prices[i] >= prices[i-1] and prices[i] >= prices[i-2] and prices[i] >= prices[i+1] and prices[i] >= prices[i+2]:
+                    lookahead = min(i + 8, len(prices))
+                    rejection = ((prices[i] - min(prices[i+1:lookahead])) / prices[i] * 100) if prices[i] > 0 and lookahead > i+1 else 0
+                    vol_at_point = volumes[i] if i < len(volumes) else 0
+                    swing_points.append({'price': prices[i], 'type': 'high', 'index': i, 'bounce': rejection, 'volume': vol_at_point})
+            
+            if not swing_points:
+                return {'dominant_structure_available': False}
+            
+            clusters = []
+            used = set()
+            for i, sp in enumerate(swing_points):
+                if i in used:
+                    continue
+                cluster = [sp]
+                used.add(i)
+                for j, sp2 in enumerate(swing_points):
+                    if j in used:
+                        continue
+                    if abs(sp['price'] - sp2['price']) <= cluster_threshold:
+                        cluster.append(sp2)
+                        used.add(j)
+                
+                cluster_price = np.mean([c['price'] for c in cluster])
+                touch_count = len(cluster)
+                avg_reaction = np.mean([c['bounce'] for c in cluster])
+                avg_vol = np.mean([c['volume'] for c in cluster]) if any(c['volume'] > 0 for c in cluster) else 0
+                avg_volume_all = np.mean([v for v in volumes if v > 0]) if any(v > 0 for v in volumes) else 1
+                vol_ratio = avg_vol / avg_volume_all if avg_volume_all > 0 else 1.0
+                
+                dominance_score = (touch_count * 25) + (avg_reaction * 2) + (min(vol_ratio, 3.0) * 15)
+                
+                is_support = cluster_price < current_price
+                is_resistance = cluster_price > current_price
+                
+                clusters.append({
+                    'price': round(cluster_price, 10),
+                    'touch_count': touch_count,
+                    'avg_reaction_pct': round(avg_reaction, 2),
+                    'volume_ratio': round(vol_ratio, 2),
+                    'dominance_score': round(dominance_score, 1),
+                    'is_support': is_support,
+                    'is_resistance': is_resistance,
+                    'type': 'support' if is_support else 'resistance'
+                })
+            
+            clusters.sort(key=lambda x: x['dominance_score'], reverse=True)
+            
+            dominant = clusters[0] if clusters else None
+            dominant_support = next((c for c in clusters if c['is_support']), None)
+            dominant_resistance = next((c for c in clusters if c['is_resistance']), None)
+            
+            result = {
+                'dominant_structure_available': True,
+                'dominant_level': dominant,
+                'dominant_support': dominant_support,
+                'dominant_resistance': dominant_resistance,
+                'all_clusters': clusters[:6],
+                'cluster_threshold_pct': round((cluster_threshold / avg_price * 100) if avg_price > 0 else 0, 2)
+            }
+            
+            if dominant:
+                logger.info(f"🏗️ Dominant Structure: ${dominant['price']:.8f} ({dominant['type']}) "
+                           f"score={dominant['dominance_score']:.0f} touches={dominant['touch_count']} "
+                           f"reaction={dominant['avg_reaction_pct']:.1f}%")
+            
+            return result
+            
+        except Exception as e:
+            logger.error(f"Error in dominant structure detection: {e}")
+            return {'dominant_structure_available': False, 'error': str(e)}
+
     def should_block_signal(self, analysis: Dict[str, Any]) -> Tuple[bool, str]:
         """
         Determine if a signal should be blocked based on chart analysis

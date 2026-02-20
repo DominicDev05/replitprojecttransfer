@@ -1485,29 +1485,55 @@ class LayeredExitSystem:
                     if _btl_blocks:
                         logger.info(f"📐 [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Bullish trendline intact (retest, not failure)")
                         state.hl_break_count = max(0, state.hl_break_count - 1)
+                        if hasattr(state, 'structure_break_persist_count'):
+                            state.structure_break_persist_count = 0
                     else:
-                        signals.append(f"HL_BREAK: {state.hl_break_count} consecutive closes below HL ({state.last_hl_price:.8f})")
-                        logger.warning(f"🛑 [MODE_B] {token_name}: STRUCTURE BREAK - {state.hl_break_count}x closes below HL")
+                        # 🆕 FIX 8 (Feb 20, 2026): Macro + time persistence for structure break
+                        # Require break to persist for 3+ evaluations AND check dominant structure
+                        if not hasattr(state, 'structure_break_persist_count'):
+                            state.structure_break_persist_count = 0
+                        state.structure_break_persist_count += 1
                         
-                        try:
-                            from decision_logger import DecisionLogger
-                            DecisionLogger.exit_force(
-                                token_id=token_name,
-                                roi=current_roi,
-                                token_age_minutes=int(minutes_held),
-                                details={"mode": "MODE_B_HL_BREAK", "hl_breaks": state.hl_break_count}
+                        # Check macro structure: if price is above dominant support, be cautious
+                        macro_confirms_break = True
+                        dominant_structure = chart_analysis.get('dominant_structure', {})
+                        if isinstance(dominant_structure, dict) and dominant_structure.get('dominant_support'):
+                            dom_sup = dominant_structure['dominant_support']
+                            dom_sup_price = dom_sup.get('price', 0)
+                            if dom_sup_price > 0 and current_price > dom_sup_price * 1.03:
+                                macro_confirms_break = False
+                                logger.info(f"🏗️ [MODE_B] {token_name}: Macro support at {dom_sup_price:.8f} still holds (price {((current_price/dom_sup_price-1)*100):.1f}% above)")
+                        
+                        persist_threshold = 3
+                        if state.structure_break_persist_count < persist_threshold:
+                            logger.info(f"⏳ [MODE_B] {token_name}: Structure break persistence {state.structure_break_persist_count}/{persist_threshold} - waiting for confirmation")
+                        elif not macro_confirms_break and current_roi > -10:
+                            logger.info(f"🏗️ [MODE_B] {token_name}: Structure break BLOCKED by macro support (dominant structure intact, ROI {current_roi:.0f}%)")
+                            state.structure_break_persist_count = max(0, state.structure_break_persist_count - 1)
+                        else:
+                            signals.append(f"HL_BREAK: {state.hl_break_count} consecutive closes below HL ({state.last_hl_price:.8f})")
+                            signals.append(f"PERSIST: {state.structure_break_persist_count} evaluations, MACRO_CONFIRMS: {macro_confirms_break}")
+                            logger.warning(f"🛑 [MODE_B] {token_name}: STRUCTURE BREAK CONFIRMED - {state.hl_break_count}x HL breaks, persisted {state.structure_break_persist_count}x")
+                            
+                            try:
+                                from decision_logger import DecisionLogger
+                                DecisionLogger.exit_force(
+                                    token_id=token_name,
+                                    roi=current_roi,
+                                    token_age_minutes=int(minutes_held),
+                                    details={"mode": "MODE_B_HL_BREAK", "hl_breaks": state.hl_break_count, "persist": state.structure_break_persist_count}
+                                )
+                            except ImportError:
+                                pass
+                            
+                            return LayerDecision(
+                                layer=ExitLayer.LAYER3_DEFENSIVE,
+                                action=ExitAction.FULL_EXIT,
+                                triggered=True,
+                                signals_fired=signals,
+                                reason=f"MODE_B STRUCTURE BREAK: {state.hl_break_count} HL breaks, persisted {state.structure_break_persist_count}x → FULL EXIT",
+                                bypass_hold=True
                             )
-                        except ImportError:
-                            pass
-                        
-                        return LayerDecision(
-                            layer=ExitLayer.LAYER3_DEFENSIVE,
-                            action=ExitAction.FULL_EXIT,
-                            triggered=True,
-                            signals_fired=signals,
-                            reason=f"MODE_B STRUCTURE BREAK: {state.hl_break_count} closes below HL → FULL EXIT",
-                            bypass_hold=True
-                        )
         
         # =========================================================================
         # 🔥 Feb 3, 2026: EXPANSION FATIGUE CHECK (Expert requirement)
@@ -1574,29 +1600,42 @@ class LayeredExitSystem:
                 )
             
             if drawdown_from_peak >= max_drawdown:
-                signals.append(f"DRAWDOWN: {drawdown_from_peak:.0f}% from peak ({state.local_high_roi:.0f}% → {current_roi:.0f}%)")
-                tp_note = " (POST-TP tightened)" if cumulative_tp_pct > 0 else ""
-                logger.warning(f"📉 [MODE_B] {token_name}: DRAWDOWN EXIT{tp_note} - {drawdown_from_peak:.0f}% from {state.local_high_roi:.0f}% peak")
+                # 🆕 FIX 7 (Feb 20, 2026): Block drawdown exit during EXPANSION unless 70%+ drawdown
+                # Expert guidance: drawdown protection kills winners during healthy pullbacks
+                # Safety override at 70% drawdown catches actual disasters
+                expansion_blocks = False
+                if ignore_support_breaks and drawdown_from_peak < 70:
+                    bullish_tl_active_dd, _ = self._check_bullish_trendline_active(chart_analysis)
+                    if bullish_tl_active_dd:
+                        expansion_blocks = True
+                        logger.info(f"🛡️ [MODE_B] {token_name}: DRAWDOWN EXIT BLOCKED - EXPANSION + bullish TL intact "
+                                   f"(drawdown {drawdown_from_peak:.0f}% < 70% safety override)")
+                        signals.append(f"DRAWDOWN_BLOCKED: EXPANSION phase + TL intact ({drawdown_from_peak:.0f}% < 70%)")
                 
-                try:
-                    from decision_logger import DecisionLogger
-                    DecisionLogger.exit_force(
-                        token_id=token_name,
-                        roi=current_roi,
-                        token_age_minutes=0,
-                        details={"mode": "MODE_B_DRAWDOWN", "peak_roi": state.local_high_roi, "drawdown_pct": drawdown_from_peak, "post_tp": cumulative_tp_pct > 0}
+                if not expansion_blocks:
+                    signals.append(f"DRAWDOWN: {drawdown_from_peak:.0f}% from peak ({state.local_high_roi:.0f}% → {current_roi:.0f}%)")
+                    tp_note = " (POST-TP tightened)" if cumulative_tp_pct > 0 else ""
+                    logger.warning(f"📉 [MODE_B] {token_name}: DRAWDOWN EXIT{tp_note} - {drawdown_from_peak:.0f}% from {state.local_high_roi:.0f}% peak")
+                    
+                    try:
+                        from decision_logger import DecisionLogger
+                        DecisionLogger.exit_force(
+                            token_id=token_name,
+                            roi=current_roi,
+                            token_age_minutes=0,
+                            details={"mode": "MODE_B_DRAWDOWN", "peak_roi": state.local_high_roi, "drawdown_pct": drawdown_from_peak, "post_tp": cumulative_tp_pct > 0}
+                        )
+                    except ImportError:
+                        pass
+                    
+                    return LayerDecision(
+                        layer=ExitLayer.LAYER3_DEFENSIVE,
+                        action=ExitAction.FULL_EXIT,
+                        triggered=True,
+                        signals_fired=signals,
+                        reason=f"MODE_B DRAWDOWN{tp_note}: -{drawdown_from_peak:.0f}% from {state.local_high_roi:.0f}% peak → FULL EXIT",
+                        bypass_hold=True
                     )
-                except ImportError:
-                    pass
-                
-                return LayerDecision(
-                    layer=ExitLayer.LAYER3_DEFENSIVE,
-                    action=ExitAction.FULL_EXIT,
-                    triggered=True,
-                    signals_fired=signals,
-                    reason=f"MODE_B DRAWDOWN{tp_note}: -{drawdown_from_peak:.0f}% from {state.local_high_roi:.0f}% peak → FULL EXIT",
-                    bypass_hold=True
-                )
         
         # =========================================================================
         # CHECK 4: SOFT THRESHOLD - COOLDOWN MODE (legacy, but with volatility awareness)
@@ -1992,33 +2031,64 @@ class LayeredExitSystem:
             thresholds = self.mode_b_thresholds
             mode_name = "MODE_B"
         
+        # 🆕 FIX 5+6 (Feb 20, 2026): Structure-governed TP with momentum acceleration
+        # TPs are now gated by structure: during EXPANSION with intact trendline, TPs are deferred
+        # Momentum acceleration: if ROI velocity is >5%/min, defer TP to capture runners
+        structure_blocks_tp = False
+        momentum_acceleration = False
+        if chart_analysis:
+            bullish_tl_active, _ = self._check_bullish_trendline_active(chart_analysis)
+            market_phase = chart_analysis.get('market_phase', 'UNKNOWN')
+            
+            candles = chart_analysis.get('candles', [])
+            roi_velocity = 0
+            if isinstance(candles, list) and len(candles) >= 3:
+                recent_closes = [c.get('close', 0) for c in candles[-3:] if isinstance(c, dict) and c.get('close', 0) > 0]
+                if len(recent_closes) >= 2 and recent_closes[0] > 0:
+                    roi_velocity = ((recent_closes[-1] - recent_closes[0]) / recent_closes[0]) * 100
+            
+            if market_phase == 'EXPANSION' and bullish_tl_active:
+                structure_blocks_tp = True
+                logger.info(f"🛡️ [{token_name}] TP DEFERRED: EXPANSION phase with intact bullish trendline")
+            
+            if roi_velocity > 5.0:
+                momentum_acceleration = True
+                logger.info(f"🚀 [{token_name}] TP DEFERRED: Momentum acceleration {roi_velocity:.1f}%/3candles")
+        
         # 🔥 FIX: Find the highest ROI threshold we've reached
-        # Then check if we need to take TP for that threshold OR any lower threshold
         applicable_thresholds = []
         for roi_threshold, tp_config in thresholds.items():
             if current_roi >= roi_threshold:
                 applicable_thresholds.append((roi_threshold, tp_config))
         
-        # Sort by threshold (ascending) to check in order
         applicable_thresholds.sort(key=lambda x: x[0])
         
-        # Find the first threshold where we haven't taken enough cumulative TP
         for roi_threshold, tp_config in applicable_thresholds:
             if cumulative_tp_pct < tp_config['cumulative']:
-                action = tp_config['action']
+                action = ExitAction.FULL_EXIT
+                
+                if structure_blocks_tp and current_roi < 150:
+                    logger.info(f"🛡️ [{token_name}] TP{list(thresholds.keys()).index(roi_threshold)+1} BLOCKED by structure (EXPANSION + TL intact, ROI +{current_roi:.0f}%)")
+                    signals.append(f"TP_STRUCTURE_BLOCK: EXPANSION + trendline intact")
+                    continue
+                
+                if momentum_acceleration and current_roi < 200:
+                    logger.info(f"🚀 [{token_name}] TP DEFERRED by momentum acceleration at ROI +{current_roi:.0f}%")
+                    signals.append(f"TP_MOMENTUM_DEFER: Velocity too high to sell")
+                    continue
+                
                 signals.append(f"[{mode_name}] ROI {current_roi:.0f}% >= {roi_threshold}% threshold")
                 signals.append(f"Cumulative TP {cumulative_tp_pct:.0f}% < required {tp_config['cumulative']}%")
                 
-                # 🆕 Log which TP level this is
                 tp_level = list(thresholds.keys()).index(roi_threshold) + 1
-                logger.info(f"🎯 [AUTOPILOT/{mode_name}] {token_name}: TP{tp_level} triggered at ROI +{current_roi:.0f}% (threshold {roi_threshold}%) → {action.value}")
+                logger.info(f"🎯 [AUTOPILOT/{mode_name}] {token_name}: TP{tp_level} triggered at ROI +{current_roi:.0f}% (threshold {roi_threshold}%) → FULL_EXIT")
                 
                 return LayerDecision(
                     layer=ExitLayer.LAYER0_AUTOPILOT,
                     action=action,
                     triggered=True,
                     signals_fired=signals,
-                    reason=f"[{mode_name}] AUTOPILOT TP{tp_level}: ROI +{current_roi:.0f}% >= {roi_threshold}% → {action.value} (cumulative will be {tp_config['cumulative']}%)",
+                    reason=f"[{mode_name}] AUTOPILOT TP{tp_level}: ROI +{current_roi:.0f}% >= {roi_threshold}% → FULL_EXIT (structure-governed)",
                     bypass_hold=True
                 )
         
@@ -2713,7 +2783,14 @@ class LayeredExitSystem:
         # 🔥 Feb 6, 2026: TRENDLINE AUTHORITY - Bullish trendline overrides support breaks
         # =========================================================================
         support_level = chart_analysis.get('nearest_support', 0)
-        if support_level > 0 and current_price < support_level * 0.95:
+        # 🆕 Feb 20, 2026: Entry context adjusts support break threshold
+        entry_context = chart_analysis.get('entry_context', None)
+        if not entry_context and hasattr(tracking_state, 'entry_context'):
+            entry_context = getattr(tracking_state, 'entry_context', 'BREAKOUT_ENTRY')
+        if not entry_context:
+            entry_context = 'BREAKOUT_ENTRY'
+        support_break_mult = 0.88 if entry_context == 'MOMENTUM_ENTRY' else (0.95 if entry_context == 'SUPPORT_ENTRY' else 0.92)
+        if support_level > 0 and current_price < support_level * support_break_mult:
             percent_below = ((support_level - current_price) / support_level) * 100
             signals_detected.append(f"support_break: {percent_below:.1f}% below")
             
@@ -3442,7 +3519,14 @@ class LayeredExitSystem:
         last_candle = candles[-1] if candles else {}
         is_red = last_candle.get('close', 0) < last_candle.get('open', 0) if isinstance(last_candle, dict) else False
         
-        is_retest = approaching and not_crashed and volume_declining and no_lower_low
+        # 🆕 FIX 4 (Feb 20, 2026): Soften trendline retest detection
+        # When touching a bullish trendline, we only need approach + not crashed
+        # Volume declining and no-lower-low are bonuses, not requirements for TL touch
+        is_tl_touch = (retest_target_name in ['trendline', 'both'] and 
+                       approaching and not_crashed and 
+                       distance_above <= 0.05)
+        
+        is_retest = is_tl_touch or (approaching and not_crashed and volume_declining and no_lower_low)
         
         if is_retest:
             if not state.is_retesting:

@@ -948,11 +948,39 @@ class EntryGates:
             token_data.get('support_proximity', 'unknown')
         )
         
-        # Bad: At resistance, far from support
-        if resistance_proximity in ['near', 'at_resistance'] and support_proximity in ['far', 'unknown']:
-            reason = f"BAD_SETUP: Near resistance ({resistance_proximity}), far from support ({support_proximity})"
-            logger.warning(f"   🚫 {reason}")
-            return False, reason
+        # 🆕 FIX 2 (Feb 20, 2026): Graduated resistance proximity confidence penalty
+        # Expert guidance: Don't hard block - apply confidence penalty scaled by distance
+        # Only hard block if resistance is VALIDATED (confirmed rejection) AND very close
+        resistance_validated = (
+            (chart_data.get('resistance_validated', False) if chart_data else False) or
+            token_data.get('resistance_validated', False)
+        )
+        distance_to_resistance = (
+            (chart_data.get('distance_to_resistance_pct', 100) if chart_data else 100) or
+            token_data.get('distance_to_resistance_pct', 100)
+        )
+        
+        if resistance_proximity in ['near', 'at_resistance']:
+            if 'conviction_penalty' not in token_data:
+                token_data['conviction_penalty'] = 0
+            
+            if resistance_validated:
+                if distance_to_resistance < 2:
+                    penalty = 5
+                elif distance_to_resistance < 5:
+                    penalty = 3
+                else:
+                    penalty = 1
+            else:
+                penalty = 1
+            
+            token_data['conviction_penalty'] = token_data.get('conviction_penalty', 0) + penalty
+            logger.warning(f"   ⚠️ Resistance penalty: -{penalty} conviction (dist={distance_to_resistance:.1f}%, validated={resistance_validated})")
+            
+            if resistance_validated and distance_to_resistance < 2 and support_proximity in ['far', 'unknown']:
+                reason = f"BAD_SETUP: At validated resistance ({distance_to_resistance:.1f}%), far from support"
+                logger.warning(f"   🚫 {reason}")
+                return False, reason
         
         # Good: Near support (bullish bounce potential)
         if support_proximity in ['near', 'at_support']:
@@ -2983,6 +3011,58 @@ def calculate_position_size_multiplier(
     return multiplier, display
 
 
+def classify_entry_context(token_data: Dict[str, Any], chart_data: Dict[str, Any] = None) -> str:
+    """
+    Entry Context Classifier (Feb 20, 2026)
+    Tags entries as SUPPORT_ENTRY, BREAKOUT_ENTRY, or MOMENTUM_ENTRY.
+    This classification determines pullback tolerance in the exit system:
+    - SUPPORT_ENTRY: Tight stops (entered near support, should hold)
+    - BREAKOUT_ENTRY: Medium tolerance (entered on breakout, needs room)
+    - MOMENTUM_ENTRY: Wide tolerance (entered during momentum, expect pullbacks)
+    """
+    try:
+        support_proximity = (
+            (chart_data.get('support_proximity', 'unknown') if chart_data else 'unknown') or
+            token_data.get('support_proximity', 'unknown')
+        )
+        resistance_proximity = (
+            (chart_data.get('resistance_proximity', 'unknown') if chart_data else 'unknown') or
+            token_data.get('resistance_proximity', 'unknown')
+        )
+        distance_to_support = (
+            (chart_data.get('distance_to_support_pct', 50) if chart_data else 50) or
+            token_data.get('distance_to_support_pct', 50)
+        )
+        
+        diagonal_breakout = (
+            (chart_data.get('diagonal_breakout', False) if chart_data else False) or
+            token_data.get('diagonal_breakout', False)
+        )
+        
+        market_phase = (
+            (chart_data.get('market_phase', 'UNKNOWN') if chart_data else 'UNKNOWN') or
+            token_data.get('market_phase', 'UNKNOWN')
+        )
+        
+        if support_proximity in ['near', 'at_support'] or distance_to_support < 5:
+            entry_type = 'SUPPORT_ENTRY'
+        elif diagonal_breakout or market_phase == 'EXPANSION':
+            entry_type = 'BREAKOUT_ENTRY'
+        elif distance_to_support > 20:
+            entry_type = 'MOMENTUM_ENTRY'
+        else:
+            entry_type = 'BREAKOUT_ENTRY'
+        
+        token_data['entry_context'] = entry_type
+        logger.info(f"   🏷️ Entry Context: {entry_type} (support_dist={distance_to_support:.1f}%, phase={market_phase})")
+        
+        return entry_type
+    except Exception as e:
+        logger.debug(f"Entry context classification failed: {e}")
+        token_data['entry_context'] = 'BREAKOUT_ENTRY'
+        return 'BREAKOUT_ENTRY'
+
+
 def evaluate_entry(token_data: Dict[str, Any],
                    chart_data: Dict[str, Any] = None,
                    pattern_match_data: Dict[str, Any] = None) -> Tuple[bool, List[str], bool]:
@@ -2996,6 +3076,9 @@ def evaluate_entry(token_data: Dict[str, Any],
     - If is_hard_block=True, NO signal should be sent (not even LEARNING)
     - Hard blocks: RSI, Wyckoff, Continuation gate failures
     """
+    # 🆕 Feb 20, 2026: Classify entry context before evaluating gates
+    classify_entry_context(token_data, chart_data)
+    
     return entry_gates.evaluate(token_data, chart_data, pattern_match_data)
 
 
