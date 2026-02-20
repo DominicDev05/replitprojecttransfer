@@ -90,6 +90,7 @@ class RegimeGuard:
     """
     
     CATASTROPHIC_ROI_FLOOR = -50.0
+    LOSS_OVERRIDE_FLOOR = -35.0
     MAX_PULLBACK_IN_EXPANSION = 35.0
     TP_COOLDOWN_SECONDS = 300
     
@@ -139,6 +140,23 @@ class RegimeGuard:
                 reasons=[f"DISASTER FLOOR: ROI {current_roi:.1f}% below {self.CATASTROPHIC_ROI_FLOOR}%"],
                 market_phase=market_phase
             )
+        
+        # 🆕 Feb 20, 2026: LOSS OVERRIDE at -35% with momentum confirmation
+        # Prevents exit paralysis when multiple blockers stack up
+        # At -35% loss + negative momentum → bypass ALL blockers
+        if current_roi <= self.LOSS_OVERRIDE_FLOOR:
+            momentum_negative = not self._check_momentum_alive(chart_analysis, self.get_or_create_state(token_address))
+            if momentum_negative:
+                logger.warning(f"🚨 [{token_name}] REGIME GUARD: LOSS OVERRIDE (ROI {current_roi:.1f}% <= {self.LOSS_OVERRIDE_FLOOR}% + momentum negative)")
+                return RegimePermission(
+                    allow_full_exit=True,
+                    allow_tp=True,
+                    permission_level=RegimePermissionLevel.CATASTROPHIC_OVERRIDE,
+                    reasons=[f"LOSS OVERRIDE: ROI {current_roi:.1f}% below {self.LOSS_OVERRIDE_FLOOR}% with negative momentum → bypass all blockers"],
+                    market_phase=market_phase
+                )
+            else:
+                logger.info(f"⚠️ [{token_name}] REGIME GUARD: ROI {current_roi:.1f}% below {self.LOSS_OVERRIDE_FLOOR}% but momentum still alive - allowing phase evaluation")
         
         phase_upper = (market_phase or "UNKNOWN").upper()
         
@@ -208,6 +226,26 @@ class RegimeGuard:
         )
         
         tp_on_cooldown = time.time() < state.tp_cooldown_until
+        
+        # 🆕 Feb 20, 2026: MOMENTUM COLLAPSE DETECTOR
+        # Detects slow-bleed tops: sideways price + falling volume + shrinking volatility
+        # Prevents holding through distribution disguised as consolidation
+        momentum_collapse_detected = self._detect_momentum_collapse(chart_analysis, token_name)
+        if momentum_collapse_detected and current_roi > -10:
+            reasons.append(f"MOMENTUM COLLAPSE DETECTED: Sideways price + falling volume + shrinking volatility → exits allowed")
+            logger.warning(f"💀 [{token_name}] REGIME GUARD: MOMENTUM COLLAPSE in EXPANSION - slow bleed detected, exits ALLOWED")
+            return RegimePermission(
+                allow_full_exit=True,
+                allow_tp=True,
+                permission_level=RegimePermissionLevel.ALLOW_WITH_CONFIRMATION,
+                require_confirmation_count=1,
+                reasons=reasons,
+                market_phase="EXPANSION",
+                trendline_intact=trendline_intact,
+                momentum_alive=False,
+                volume_healthy=False,
+                is_expansion_pullback=False
+            )
         
         conditions_met = sum([trendline_broken, momentum_collapsed, volume_collapsed])
         
@@ -426,6 +464,68 @@ class RegimeGuard:
                 return False
         
         return True
+    
+    def _detect_momentum_collapse(self, chart_analysis: Dict[str, Any], token_name: str) -> bool:
+        """
+        🆕 Feb 20, 2026: MOMENTUM COLLAPSE DETECTOR
+        
+        Detects slow-bleed tops where:
+        1. Price is sideways (low range relative to ATR)
+        2. Volume is falling (recent < earlier average)
+        3. Volatility is shrinking (candle ranges getting smaller)
+        
+        This catches distribution disguised as consolidation and prevents
+        holding through slow descents that don't trigger normal exits.
+        """
+        if not chart_analysis:
+            return False
+        
+        candles = chart_analysis.get('candles', [])
+        if not isinstance(candles, list) or len(candles) < 8:
+            return False
+        
+        recent = candles[-8:]
+        
+        closes = [c.get('close', 0) for c in recent if isinstance(c, dict) and c.get('close', 0) > 0]
+        if len(closes) < 6:
+            return False
+        
+        avg_close = sum(closes) / len(closes)
+        if avg_close <= 0:
+            return False
+        max_deviation = max(abs(c - avg_close) / avg_close * 100 for c in closes)
+        price_sideways = max_deviation < 5.0
+        
+        volumes = [c.get('volume', 0) for c in recent if isinstance(c, dict)]
+        if len(volumes) < 6:
+            return False
+        earlier_vol = sum(volumes[:4]) / 4 if sum(volumes[:4]) > 0 else 1
+        later_vol = sum(volumes[4:]) / len(volumes[4:]) if len(volumes[4:]) > 0 else 0
+        volume_falling = later_vol < earlier_vol * 0.5
+        
+        ranges = []
+        for c in recent:
+            if isinstance(c, dict):
+                h = c.get('high', 0)
+                l = c.get('low', 0)
+                if h > 0 and l > 0:
+                    ranges.append((h - l) / l * 100)
+        
+        if len(ranges) < 6:
+            return False
+        earlier_range = sum(ranges[:4]) / 4 if ranges[:4] else 1
+        later_range = sum(ranges[4:]) / len(ranges[4:]) if ranges[4:] else 0
+        volatility_shrinking = later_range < earlier_range * 0.4
+        
+        signals = sum([price_sideways, volume_falling, volatility_shrinking])
+        
+        if signals >= 3:
+            logger.info(f"💀 [{token_name}] MOMENTUM COLLAPSE: sideways={price_sideways} (dev {max_deviation:.1f}%), "
+                       f"vol_falling={volume_falling} ({later_vol:.0f} vs {earlier_vol:.0f}), "
+                       f"vol_shrink={volatility_shrinking} ({later_range:.2f}% vs {earlier_range:.2f}%)")
+            return True
+        
+        return False
     
     def activate_tp_cooldown(self, token_address: str, token_name: str):
         """

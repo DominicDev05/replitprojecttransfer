@@ -38,7 +38,7 @@ The system employs a multi-stage pipeline for token discovery, filtering, and an
 
 **Security & Risk Management**: Multi-layer security gate for rug protection, red flag filtering, LP lock verification, and real-time rug pull detection.
 
-**Regime Guard Authority Layer (Feb 19, 2026)**: Top-level exit authority (`regime_guard.py`). During EXPANSION, ALL exits blocked unless 3 conditions met: trendline break + momentum collapse + volume contraction. Only rug detection and -50% disaster floor bypass. Includes TP cooldown (blocks TPs for 5min after firing during expansion). SELL = 100% always (no more partial exits).
+**Regime Guard Authority Layer (Feb 19, 2026)**: Top-level exit authority (`regime_guard.py`). During EXPANSION, ALL exits blocked unless 3 conditions met: trendline break + momentum collapse + volume contraction. Only rug detection and -50% disaster floor bypass. Includes TP cooldown (blocks TPs for 5min after firing during expansion). SELL = 100% always (no more partial exits). **Safety Overrides (Feb 20, 2026)**: (1) Loss Override at -35% ROI with negative momentum bypasses ALL blockers. (2) Momentum Collapse Detector identifies slow-bleed tops (sideways price + falling volume + shrinking volatility) and allows exits even during expansion. Prevents exit paralysis from stacked blockers.
 
 **Structure Priority System (Feb 19, 2026)**: Dynamic weighting of trendline vs support signals based on market phase (`structure_priority.py`). During EXPANSION: trendline weight HIGH, support weight LOW. During DISTRIBUTION: support weight increases.
 
@@ -59,7 +59,7 @@ The system employs a multi-stage pipeline for token discovery, filtering, and an
 - FIX 2: Graduated resistance proximity confidence penalty (`entry_gates.py`). Replaces hard block with conviction penalty scaled by distance and validation status. Only hard blocks at <2% from validated resistance.
 - FIX 3: Dominant Structure Scanner (`chart_analyzer.py`). Multi-timeframe scan finds THE most important structure level via cluster analysis with dominance scoring (touches + reaction magnitude + volume).
 - FIX 4: Softened trendline retest detection (`layered_exit_system.py`). Trendline touches only need proximity + not crashed (volume/no-lower-low bonuses, not requirements).
-- FIX 5+6: Structure-governed TP system (`layered_exit_system.py`). TPs blocked during EXPANSION with intact trendline (up to 150% ROI). Momentum acceleration defers TPs when ROI velocity >5%/3candles. All TPs now FULL_EXIT (binary).
+- FIX 5+6: Structure-governed TP system (`layered_exit_system.py`). TPs blocked during EXPANSION with intact trendline (up to 150% ROI). Momentum acceleration defers TPs when ROI velocity >5%/3candles. All TPs now FULL_EXIT (binary). Velocity Collapse Override: if upward speed suddenly dies (earlier >3%/3candles → recent <0.5%), TPs allowed even in expansion.
 - FIX 7: Peak profit drawdown blocked during EXPANSION (`layered_exit_system.py`). With bullish trendline intact, drawdown exits blocked unless >70% drawdown (safety override).
 - FIX 8: MODE_B structure break requires macro + time persistence (`layered_exit_system.py`). Breaks must persist 3+ evaluations AND dominant macro support must also be broken.
 - Entry Context Classifier (`entry_gates.py`): Tags entries as SUPPORT_ENTRY/BREAKOUT_ENTRY/MOMENTUM_ENTRY. Adjusts support break threshold (5%/8%/12%) based on entry type.

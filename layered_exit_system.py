@@ -2054,6 +2054,21 @@ class LayeredExitSystem:
             if roi_velocity > 5.0:
                 momentum_acceleration = True
                 logger.info(f"🚀 [{token_name}] TP DEFERRED: Momentum acceleration {roi_velocity:.1f}%/3candles")
+            
+            # 🆕 Feb 20, 2026: VELOCITY COLLAPSE OVERRIDE
+            # If upward speed suddenly dies → allow TP even in expansion
+            # Prevents holding through peaks where momentum exhausts
+            if structure_blocks_tp and isinstance(candles, list) and len(candles) >= 6:
+                earlier_closes = [c.get('close', 0) for c in candles[-6:-3] if isinstance(c, dict) and c.get('close', 0) > 0]
+                recent_closes_vc = [c.get('close', 0) for c in candles[-3:] if isinstance(c, dict) and c.get('close', 0) > 0]
+                if len(earlier_closes) >= 2 and len(recent_closes_vc) >= 2:
+                    earlier_velocity = ((earlier_closes[-1] - earlier_closes[0]) / earlier_closes[0]) * 100 if earlier_closes[0] > 0 else 0
+                    recent_velocity = ((recent_closes_vc[-1] - recent_closes_vc[0]) / recent_closes_vc[0]) * 100 if recent_closes_vc[0] > 0 else 0
+                    
+                    if earlier_velocity > 3.0 and recent_velocity < 0.5:
+                        structure_blocks_tp = False
+                        momentum_acceleration = False
+                        logger.warning(f"⚡ [{token_name}] VELOCITY COLLAPSE OVERRIDE: Speed dropped from {earlier_velocity:.1f}%→{recent_velocity:.1f}%/3candles → TPs ALLOWED")
         
         # 🔥 FIX: Find the highest ROI threshold we've reached
         applicable_thresholds = []
