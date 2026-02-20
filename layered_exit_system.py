@@ -427,7 +427,7 @@ class LayeredExitSystem:
         
         self.mode_c_thresholds = {
             40: {'action': ExitAction.TP25, 'cumulative': 25},   # MODE_C: TP1 = 25% skim at +40%
-            100: {'action': ExitAction.FULL_EXIT, 'cumulative': 100},  # MODE_C: TP2 = FULL EXIT at +100%
+            200: {'action': ExitAction.FULL_EXIT, 'cumulative': 100},  # MODE_C: TP2 = FULL EXIT at +200% (runners need room)
         }
         
         # Default thresholds (fallback)
@@ -949,8 +949,9 @@ class LayeredExitSystem:
         """
         cumulative_tp = self._get_cumulative_tp_pct(token_address)
         
-        if cumulative_tp >= 40:
-            # TP2+ taken: Trail 10% from peak
+        # 🆕 Feb 20, 2026: Simplified 2-tier TP progression (0 → 25% skim → 100% full exit)
+        if cumulative_tp >= 100:
+            # Full exit already taken - trailing from peak (safety fallback)
             trailing_stop = peak_roi - self.hybrid_stop_config['mode_c_trailing_pct']
             return trailing_stop, f"Trailing stop: {trailing_stop:.1f}% (peak {peak_roi:.1f}% - 10%)"
         
