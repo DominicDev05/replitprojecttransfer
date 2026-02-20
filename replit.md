@@ -44,7 +44,7 @@ The system employs a multi-stage pipeline for token discovery, filtering, and an
 
 **Projected Structure Detector (Feb 19, 2026)**: 2-point bearish trendline projection for entry gates (`projected_structure_detector.py`). Detects forming descending trendlines with 2 swing highs and projects where 3rd touch would be. DEFERs entries when price approaching projected resistance from below.
 
-**Binary Exit System (Feb 19, 2026)**: Bucket system removed entirely. All exits are binary: HOLD or SELL 100%. No partial exits, no bucket routing. When regime guard approves exit, full position close.
+**Binary Exit System (Feb 19, 2026, updated Feb 20)**: SELL/danger exits are binary: HOLD or SELL 100%. No partial exits for defensive/structural exits. When regime guard approves exit, full position close. **Partial Profit Skim (Feb 20, 2026)**: TP1 = 25% partial skim (first profit target). TP2+ = FULL_EXIT (100%). This distinction: SELL = always 100%, but profit-taking can be partial to stabilize equity curve.
 
 **Three-Layer Exit Architecture**: Comprises ROI Autopilot, Anticipatory Exit, and Contextual Exit, culminating in a Defensive Exit with a Hybrid Stop-Loss System, governed by Regime Guard.
 

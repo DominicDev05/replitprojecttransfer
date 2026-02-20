@@ -413,27 +413,21 @@ class LayeredExitSystem:
         # 🔥 Jan 23, 2026: MODE-AWARE TP THRESHOLDS (Expert recommendation)
         # Different TP triggers based on token quality/mode
         # MODE_A tokens = weak, exit earlier; MODE_C = runners, let them breathe more
+        # 🆕 Feb 20, 2026: TP1 = 25% partial skim, TP2+ = FULL_EXIT (100%)
+        # SELL/defensive exits remain binary (100%). Only profit-taking uses partial.
         self.mode_a_thresholds = {
-            25: {'action': ExitAction.TP15, 'cumulative': 15},   # MODE_A: First profit at +25%
-            40: {'action': ExitAction.TP25, 'cumulative': 40},   # MODE_A: TP2 at +40%
-            60: {'action': ExitAction.TP25, 'cumulative': 65},   # MODE_A: TP3 at +60%
-            100: {'action': ExitAction.TP35, 'cumulative': 100}, # MODE_A: Full exit at +100%
+            25: {'action': ExitAction.TP25, 'cumulative': 25},   # MODE_A: TP1 = 25% skim at +25%
+            40: {'action': ExitAction.FULL_EXIT, 'cumulative': 100},   # MODE_A: TP2 = FULL EXIT at +40%
         }
         
         self.mode_b_thresholds = {
-            30: {'action': ExitAction.TP15, 'cumulative': 15},   # MODE_B: First profit at +30%
-            50: {'action': ExitAction.TP25, 'cumulative': 40},   # MODE_B: TP2 at +50%
-            75: {'action': ExitAction.TP15, 'cumulative': 55},   # MODE_B: TP3 at +75%
-            120: {'action': ExitAction.TP25, 'cumulative': 80},  # MODE_B: TP4 at +120%
-            180: {'action': ExitAction.TP35, 'cumulative': 100}, # MODE_B: Full exit at +180%
+            30: {'action': ExitAction.TP25, 'cumulative': 25},   # MODE_B: TP1 = 25% skim at +30%
+            60: {'action': ExitAction.FULL_EXIT, 'cumulative': 100},   # MODE_B: TP2 = FULL EXIT at +60%
         }
         
         self.mode_c_thresholds = {
-            40: {'action': ExitAction.TP15, 'cumulative': 15},   # MODE_C: Safety skim at +40%
-            80: {'action': ExitAction.TP15, 'cumulative': 30},   # MODE_C: TP2 at +80%
-            150: {'action': ExitAction.TP25, 'cumulative': 55},  # MODE_C: TP3 at +150%
-            300: {'action': ExitAction.TP25, 'cumulative': 80},  # MODE_C: TP4 at +300%
-            500: {'action': ExitAction.TP35, 'cumulative': 100}, # MODE_C: Full exit at +500%
+            40: {'action': ExitAction.TP25, 'cumulative': 25},   # MODE_C: TP1 = 25% skim at +40%
+            100: {'action': ExitAction.FULL_EXIT, 'cumulative': 100},  # MODE_C: TP2 = FULL EXIT at +100%
         }
         
         # Default thresholds (fallback)
@@ -750,12 +744,8 @@ class LayeredExitSystem:
         # =========================================================================
         cumulative_tp = self._get_cumulative_tp_pct(token_address)
         
-        if cumulative_tp >= 40:  # TP2+ taken (TP1=15% + TP2=25% = 40%)
-            reasons.append(f"TP2+ taken (cumulative {cumulative_tp:.0f}%) → trailing -10% from peak")
-            return StopMode.MODE_C_TRAILING, reasons
-        
-        if cumulative_tp >= 15:  # TP1 taken
-            reasons.append(f"TP1 taken (cumulative {cumulative_tp:.0f}%) → breakeven stop")
+        if cumulative_tp >= 25:  # TP1+ taken (TP1=25% skim)
+            reasons.append(f"TP1+ taken (cumulative {cumulative_tp:.0f}%) → trailing/breakeven stop")
             return StopMode.MODE_C_TRAILING, reasons
         
         # =========================================================================
@@ -964,9 +954,9 @@ class LayeredExitSystem:
             trailing_stop = peak_roi - self.hybrid_stop_config['mode_c_trailing_pct']
             return trailing_stop, f"Trailing stop: {trailing_stop:.1f}% (peak {peak_roi:.1f}% - 10%)"
         
-        elif cumulative_tp >= 15:
-            # TP1 taken: Breakeven stop
-            return 0.0, "Breakeven stop (TP1 taken)"
+        elif cumulative_tp >= 25:
+            # TP1 taken (25% skim): Breakeven stop on remaining 75%
+            return 0.0, "Breakeven stop (TP1 taken - 25% skimmed)"
         
         # No TPs taken - shouldn't be called in MODE_C, but fallback to base
         return -15.0, "Default -15% stop (no TPs taken)"
@@ -2080,10 +2070,20 @@ class LayeredExitSystem:
         
         for roi_threshold, tp_config in applicable_thresholds:
             if cumulative_tp_pct < tp_config['cumulative']:
-                action = ExitAction.FULL_EXIT
+                tp_level = list(thresholds.keys()).index(roi_threshold) + 1
+                
+                # 🆕 Feb 20, 2026: PARTIAL TP FOR TP1, FULL EXIT FOR TP2+
+                # Rule: SELL = always 100%. TP1 = partial skim (20-25%). TP2+ = FULL_EXIT.
+                # This stabilizes equity curve while keeping binary exit for danger/structural exits.
+                if tp_level == 1 and cumulative_tp_pct == 0:
+                    action = ExitAction.TP25
+                    exit_label = "PARTIAL_SKIM (25%)"
+                else:
+                    action = ExitAction.FULL_EXIT
+                    exit_label = "FULL_EXIT (100%)"
                 
                 if structure_blocks_tp and current_roi < 150:
-                    logger.info(f"🛡️ [{token_name}] TP{list(thresholds.keys()).index(roi_threshold)+1} BLOCKED by structure (EXPANSION + TL intact, ROI +{current_roi:.0f}%)")
+                    logger.info(f"🛡️ [{token_name}] TP{tp_level} BLOCKED by structure (EXPANSION + TL intact, ROI +{current_roi:.0f}%)")
                     signals.append(f"TP_STRUCTURE_BLOCK: EXPANSION + trendline intact")
                     continue
                 
@@ -2095,15 +2095,14 @@ class LayeredExitSystem:
                 signals.append(f"[{mode_name}] ROI {current_roi:.0f}% >= {roi_threshold}% threshold")
                 signals.append(f"Cumulative TP {cumulative_tp_pct:.0f}% < required {tp_config['cumulative']}%")
                 
-                tp_level = list(thresholds.keys()).index(roi_threshold) + 1
-                logger.info(f"🎯 [AUTOPILOT/{mode_name}] {token_name}: TP{tp_level} triggered at ROI +{current_roi:.0f}% (threshold {roi_threshold}%) → FULL_EXIT")
+                logger.info(f"🎯 [AUTOPILOT/{mode_name}] {token_name}: TP{tp_level} triggered at ROI +{current_roi:.0f}% (threshold {roi_threshold}%) → {exit_label}")
                 
                 return LayerDecision(
                     layer=ExitLayer.LAYER0_AUTOPILOT,
                     action=action,
                     triggered=True,
                     signals_fired=signals,
-                    reason=f"[{mode_name}] AUTOPILOT TP{tp_level}: ROI +{current_roi:.0f}% >= {roi_threshold}% → FULL_EXIT (structure-governed)",
+                    reason=f"[{mode_name}] AUTOPILOT TP{tp_level}: ROI +{current_roi:.0f}% >= {roi_threshold}% → {exit_label} (structure-governed)",
                     bypass_hold=True
                 )
         
