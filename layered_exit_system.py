@@ -1470,41 +1470,54 @@ class LayeredExitSystem:
                     logger.info(f"🏆 [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Proven winner (max +{state.local_high_roi:.1f}%) still profitable at +{current_roi:.1f}%")
                     # Don't exit - this token has earned trust, wait until it goes negative
                 else:
-                    # 🔥 Feb 6, 2026: TRENDLINE AUTHORITY for MODE_B structure breaks
+                    # 🔥 Feb 23, 2026: STRENGTHENED STRUCTURE BREAK with dominant support + trendline authority
+                    # Gate 1: Bullish trendline intact = HARD BLOCK (retest, not failure)
                     _btl_active, _btl_level = self._check_bullish_trendline_active(chart_analysis)
                     _btl_blocks = _btl_active and current_price > _btl_level * 0.95
                     if _btl_blocks:
-                        logger.info(f"📐 [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Bullish trendline intact (retest, not failure)")
+                        logger.info(f"📐 [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Bullish trendline intact at {_btl_level:.8f} (retest, not failure)")
                         state.hl_break_count = max(0, state.hl_break_count - 1)
                         if hasattr(state, 'structure_break_persist_count'):
                             state.structure_break_persist_count = 0
+                        if hasattr(state, 'structure_break_first_seen'):
+                            delattr(state, 'structure_break_first_seen')
                     else:
-                        # 🆕 FIX 8 (Feb 20, 2026): Macro + time persistence for structure break
-                        # Require break to persist for 3+ evaluations AND check dominant structure
+                        # Gate 2: Persistence - require 5+ minutes instead of 3 evaluations
                         if not hasattr(state, 'structure_break_persist_count'):
                             state.structure_break_persist_count = 0
+                        if not hasattr(state, 'structure_break_first_seen'):
+                            state.structure_break_first_seen = time.time()
                         state.structure_break_persist_count += 1
                         
-                        # Check macro structure: if price is above dominant support, be cautious
+                        minutes_since_first_break = (time.time() - state.structure_break_first_seen) / 60.0
+                        
+                        # Gate 3: Check DOMINANT support (not minor levels)
                         macro_confirms_break = True
                         dominant_structure = chart_analysis.get('dominant_structure', {})
                         if isinstance(dominant_structure, dict) and dominant_structure.get('dominant_support'):
                             dom_sup = dominant_structure['dominant_support']
                             dom_sup_price = dom_sup.get('price', 0)
-                            if dom_sup_price > 0 and current_price > dom_sup_price * 1.03:
+                            dom_sup_touches = dom_sup.get('touches', 0) if isinstance(dom_sup, dict) else 0
+                            dom_sup_score = dom_sup.get('dominance_score', 0) if isinstance(dom_sup, dict) else 0
+                            if dom_sup_price > 0 and current_price > dom_sup_price * 1.05:
                                 macro_confirms_break = False
-                                logger.info(f"🏗️ [MODE_B] {token_name}: Macro support at {dom_sup_price:.8f} still holds (price {((current_price/dom_sup_price-1)*100):.1f}% above)")
+                                logger.info(f"🏗️ [MODE_B] {token_name}: DOMINANT support at {dom_sup_price:.8f} still holds "
+                                          f"(price {((current_price/dom_sup_price-1)*100):.1f}% above, touches={dom_sup_touches}, score={dom_sup_score:.1f})")
                         
-                        persist_threshold = 3
+                        persist_threshold = 5
+                        time_threshold_minutes = 5.0
+                        
                         if state.structure_break_persist_count < persist_threshold:
-                            logger.info(f"⏳ [MODE_B] {token_name}: Structure break persistence {state.structure_break_persist_count}/{persist_threshold} - waiting for confirmation")
-                        elif not macro_confirms_break and current_roi > -10:
-                            logger.info(f"🏗️ [MODE_B] {token_name}: Structure break BLOCKED by macro support (dominant structure intact, ROI {current_roi:.0f}%)")
+                            logger.info(f"⏳ [MODE_B] {token_name}: Structure break persistence {state.structure_break_persist_count}/{persist_threshold} ({minutes_since_first_break:.1f}min) - waiting")
+                        elif minutes_since_first_break < time_threshold_minutes:
+                            logger.info(f"⏳ [MODE_B] {token_name}: Structure break time {minutes_since_first_break:.1f}/{time_threshold_minutes:.0f}min - too soon to confirm")
+                        elif not macro_confirms_break and current_roi > -15:
+                            logger.info(f"🏗️ [MODE_B] {token_name}: Structure break BLOCKED by DOMINANT support (intact, ROI {current_roi:.0f}%)")
                             state.structure_break_persist_count = max(0, state.structure_break_persist_count - 1)
                         else:
                             signals.append(f"HL_BREAK: {state.hl_break_count} consecutive closes below HL ({state.last_hl_price:.8f})")
-                            signals.append(f"PERSIST: {state.structure_break_persist_count} evaluations, MACRO_CONFIRMS: {macro_confirms_break}")
-                            logger.warning(f"🛑 [MODE_B] {token_name}: STRUCTURE BREAK CONFIRMED - {state.hl_break_count}x HL breaks, persisted {state.structure_break_persist_count}x")
+                            signals.append(f"PERSIST: {state.structure_break_persist_count} evals over {minutes_since_first_break:.1f}min, DOMINANT_CONFIRMS: {macro_confirms_break}")
+                            logger.warning(f"🛑 [MODE_B] {token_name}: STRUCTURE BREAK CONFIRMED - {state.hl_break_count}x HL breaks, {minutes_since_first_break:.1f}min, dominant break={macro_confirms_break}")
                             
                             try:
                                 from decision_logger import DecisionLogger
@@ -1512,7 +1525,7 @@ class LayeredExitSystem:
                                     token_id=token_name,
                                     roi=current_roi,
                                     token_age_minutes=int(minutes_held),
-                                    details={"mode": "MODE_B_HL_BREAK", "hl_breaks": state.hl_break_count, "persist": state.structure_break_persist_count}
+                                    details={"mode": "MODE_B_HL_BREAK", "hl_breaks": state.hl_break_count, "persist": state.structure_break_persist_count, "minutes": minutes_since_first_break}
                                 )
                             except ImportError:
                                 pass
@@ -1522,7 +1535,7 @@ class LayeredExitSystem:
                                 action=ExitAction.FULL_EXIT,
                                 triggered=True,
                                 signals_fired=signals,
-                                reason=f"MODE_B STRUCTURE BREAK: {state.hl_break_count} HL breaks, persisted {state.structure_break_persist_count}x → FULL EXIT",
+                                reason=f"MODE_B STRUCTURE BREAK: {state.hl_break_count} HL breaks over {minutes_since_first_break:.1f}min, dominant confirms={macro_confirms_break} → FULL EXIT",
                                 bypass_hold=True
                             )
         

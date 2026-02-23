@@ -1325,17 +1325,24 @@ async def main():
                             timing_gate_passed, timing_gate_reason = pre_ai_timing_gate(token_data, candle_data)
                             
                             if not timing_gate_passed:
-                                # Token has downtrend pattern - force through DEDE path
+                                # 🔥 Feb 23, 2026: Check for HARD BLOCK (bearish trendline) vs DEFER (falling knife)
+                                is_hard_block = token_data.get('pre_ai_timing_hard_block', False)
+                                
+                                if is_hard_block:
+                                    # HARD BLOCK: Bearish trendline detected - REJECT entirely, no defer queue
+                                    logger.error(f"🚫 PRE-AI TIMING GATE: {token_name} → HARD BLOCK (bearish trendline)")
+                                    logger.error(f"   Reason: {timing_gate_reason}")
+                                    rejection_tracker.log_rejection(token_data, "PRE_AI_TIMING_HARD_BLOCK", timing_gate_reason)
+                                    continue  # Complete rejection - no DEDE, no retry
+                                
+                                # DEFER: Falling knife only - send to DEDE for re-evaluation
                                 logger.warning(f"🔻 PRE-AI TIMING GATE: {token_name} → DEFER to DEDE")
                                 logger.warning(f"   Reason: {timing_gate_reason}")
                                 
-                                # Set up DEDE queue entry (similar to falling knife defer)
                                 token_data['defer_recheck'] = True
                                 token_data['defer_reason'] = timing_gate_reason
                                 token_data['token_state'] = 'PRE_AI_TIMING_DEFER'
                                 
-                                # Add to defer queue for DEDE evaluation
-                                # Use same format as existing deferred_tokens dict
                                 token_address = token_data.get('address', '')
                                 defer_attempts = token_data.get('defer_attempts', 0) + 1
                                 token_data['defer_attempts'] = defer_attempts
@@ -1343,7 +1350,7 @@ async def main():
                                 if token_address and token_address not in deferred_tokens:
                                     deferred_tokens[token_address] = {
                                         'token_data': token_data.copy(),
-                                        'defer_until': time.time() + 180,  # 3 minutes
+                                        'defer_until': time.time() + 180,
                                         'discovered_at': token_data.get('discovery_time', time.time()),
                                         'defer_reason': timing_gate_reason,
                                         'dede_snapshot': {
@@ -1359,9 +1366,8 @@ async def main():
                                 else:
                                     logger.info(f"   ⏭️ Already in defer queue: {token_name}")
                                 
-                                # Track the deferral
                                 rejection_tracker.log_rejection(token_data, "PRE_AI_TIMING_DEFER", timing_gate_reason)
-                                continue  # Skip AI analysis, token will be re-evaluated via DEDE
+                                continue
                             
                             logger.info(f"✅ Pre-AI Timing Gate PASSED for {token_name} - proceeding to AI analysis")
                             

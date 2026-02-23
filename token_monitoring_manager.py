@@ -743,6 +743,13 @@ class TokenMonitor:
             if "SELL" in self.state.signals_sent or self.state.status == MonitoringStatus.STOPPED:
                 return
             
+            # 🔥 DOUBLE STRUCTURE FAILURE FAST EXIT (Feb 23, 2026)
+            # Both trendline AND support broken + bearish trendline above = immediate exit
+            await self._check_double_structure_failure()
+            
+            if "SELL" in self.state.signals_sent or self.state.status == MonitoringStatus.STOPPED:
+                return
+            
             # 🔥 HARD PAIN CAP (Jan 28, 2026)
             # -35% max loss WITHOUT higher-low formation - absolute limit
             await self._check_hard_pain_cap()
@@ -983,79 +990,208 @@ class TokenMonitor:
     async def _check_fast_support_invalidation(self):
         """
         🔥 FAST SUPPORT INVALIDATION (Jan 28, 2026)
+        🔥 Feb 23, 2026: DOMINANT SUPPORT UPGRADE
         
-        If support breaks and no reclaim within 3-5 minutes → SELL immediately.
-        This prevents slow bleedouts where price lingers below support.
+        Now uses DOMINANT support (most significant level from Dominant Structure Scanner)
+        as the primary reference instead of the nearest local support.
+        
+        Minor/local supports are logged for awareness only - they do NOT trigger exits.
         
         The rule:
-        1. Detect when price first breaks below support
-        2. Start a 3-5 minute timer
-        3. If no reclaim (price > support * 0.98) within the window → exit
-        4. If price reclaims support → cancel the timer
-        
-        This is faster than the normal Layer 3 support break (which waits for 5% below).
+        1. Use dominant support (weighted by touches, reaction magnitude, volume)
+        2. If bullish trendline is intact, treat support break as retest → BLOCK exit
+        3. Detect when price breaks below DOMINANT support
+        4. Start a 3-5 minute timer
+        5. If no reclaim within the window → exit
+        6. If price reclaims → cancel the timer
         """
         try:
-            # Get current support level and price
-            support_level = getattr(self.state, 'last_known_support_level', 0)
             current_price = self.state.current_price
             current_roi = self.state.current_roi_pct
             
-            if support_level <= 0:
-                # No support level identified - skip
+            # 🔥 Feb 23, 2026: Use DOMINANT support as primary reference
+            dominant_support_level = getattr(self.state, 'dominant_support_level', 0)
+            local_support_level = getattr(self.state, 'last_known_support_level', 0)
+            
+            # Primary: dominant support. Fallback: local support only if no dominant available
+            if dominant_support_level > 0:
+                support_level = dominant_support_level
+                support_type = "DOMINANT"
+            elif local_support_level > 0:
+                support_level = local_support_level
+                support_type = "LOCAL (fallback)"
+            else:
                 return
             
-            # Define thresholds
-            SUPPORT_BREAK_THRESHOLD = 0.98  # Price below 98% of support = break
-            SUPPORT_RECLAIM_THRESHOLD = 0.99  # Price above 99% of support = reclaim
-            INVALIDATION_WINDOW_MINUTES = 3.0  # Time allowed for reclaim
+            # Log minor support awareness (not exit trigger)
+            if local_support_level > 0 and dominant_support_level > 0 and abs(local_support_level - dominant_support_level) / dominant_support_level > 0.05:
+                local_pct = ((current_price / local_support_level) - 1) * 100
+                logger.debug(f"📋 [SUPPORT AWARENESS] {self.state.symbol}: Local support at ${local_support_level:.8f} ({local_pct:+.1f}%) - awareness only, not exit trigger")
+            
+            SUPPORT_BREAK_THRESHOLD = 0.98
+            SUPPORT_RECLAIM_THRESHOLD = 0.99
+            INVALIDATION_WINDOW_MINUTES = 3.0
             
             price_vs_support = current_price / support_level
             
-            # Check if currently below support
             if price_vs_support < SUPPORT_BREAK_THRESHOLD:
-                # Support is broken
+                # 🔥 Feb 23, 2026: Check bullish trendline - if intact, this is a retest not a break
+                btl_intact = False
+                try:
+                    chart_result = getattr(self.state, '_latest_chart_result', None)
+                    if chart_result:
+                        diagonal = chart_result.get('diagonal_analysis', {})
+                        if isinstance(diagonal, dict) and diagonal.get('ascending_support'):
+                            tl_data = diagonal['ascending_support']
+                            tl_touches = tl_data.get('touches', 0) if isinstance(tl_data, dict) else 0
+                            tl_value = tl_data.get('current_value', 0) if isinstance(tl_data, dict) else 0
+                            if tl_touches >= 2 and tl_value > 0 and current_price > tl_value * 0.95:
+                                btl_intact = True
+                except Exception:
+                    pass
+                
+                if btl_intact:
+                    percent_below = (1 - price_vs_support) * 100
+                    logger.info(f"📐 [SUPPORT BREAK BLOCKED] {self.state.symbol}: {percent_below:.1f}% below {support_type} support BUT bullish trendline intact - treating as retest")
+                    if hasattr(self.state, 'support_break_timestamp'):
+                        delattr(self.state, 'support_break_timestamp')
+                    return
                 
                 if not hasattr(self.state, 'support_break_timestamp'):
-                    # First time breaking support - start timer
                     self.state.support_break_timestamp = time.time()
                     percent_below = (1 - price_vs_support) * 100
-                    logger.warning(f"⚠️ [SUPPORT BREAK TIMER] {self.state.symbol}: Started - {percent_below:.1f}% below support ${support_level:.8f}")
-                    return  # Give time for reclaim
+                    logger.warning(f"⚠️ [SUPPORT BREAK TIMER] {self.state.symbol}: Started - {percent_below:.1f}% below {support_type} support ${support_level:.8f}")
+                    return
                 
-                # Already in support break - check if timer expired
                 time_below_support = time.time() - self.state.support_break_timestamp
                 minutes_below = time_below_support / 60
                 
                 if minutes_below >= INVALIDATION_WINDOW_MINUTES:
-                    # Timer expired - support invalidated
                     percent_below = (1 - price_vs_support) * 100
-                    logger.error(f"🚨 [FAST SUPPORT INVALIDATION] {self.state.symbol}: No reclaim after {minutes_below:.1f}min - support ${support_level:.8f} is invalid")
+                    logger.error(f"🚨 [FAST SUPPORT INVALIDATION] {self.state.symbol}: No reclaim after {minutes_below:.1f}min - {support_type} support ${support_level:.8f} is invalid")
                     
-                    # Send SELL signal
                     await self.manager._send_sell_signal(
                         self.state,
-                        f"⚠️ SUPPORT INVALIDATED: Price {percent_below:.1f}% below support for {minutes_below:.1f}min with no reclaim. Structure broken.",
+                        f"⚠️ SUPPORT INVALIDATED: Price {percent_below:.1f}% below {support_type} support for {minutes_below:.1f}min with no reclaim. Structure broken.",
                         monitoring_hours=(time.time() - self.state.entry_time) / 3600,
-                        pattern_analysis={'reason': 'support_invalidated', 'support_level': support_level, 'minutes_below': minutes_below}
+                        pattern_analysis={'reason': 'support_invalidated', 'support_level': support_level, 'support_type': support_type, 'minutes_below': minutes_below}
                     )
                     
-                    # Stop monitoring
                     await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 else:
-                    # Still waiting
                     remaining = INVALIDATION_WINDOW_MINUTES - minutes_below
-                    logger.debug(f"⏳ [SUPPORT BREAK TIMER] {self.state.symbol}: {remaining:.1f}min remaining for reclaim")
+                    logger.debug(f"⏳ [SUPPORT BREAK TIMER] {self.state.symbol}: {remaining:.1f}min remaining for reclaim ({support_type})")
             
             elif price_vs_support >= SUPPORT_RECLAIM_THRESHOLD:
-                # Price reclaimed support - clear the timer if it exists
                 if hasattr(self.state, 'support_break_timestamp'):
                     minutes_below = (time.time() - self.state.support_break_timestamp) / 60
-                    logger.info(f"✅ [SUPPORT RECLAIMED] {self.state.symbol}: Reclaimed after {minutes_below:.1f}min - timer cleared")
+                    logger.info(f"✅ [SUPPORT RECLAIMED] {self.state.symbol}: Reclaimed {support_type} support after {minutes_below:.1f}min - timer cleared")
                     delattr(self.state, 'support_break_timestamp')
                     
         except Exception as e:
             logger.error(f"❌ Fast support invalidation check error for {self.state.symbol}: {e}")
+    
+    async def _check_double_structure_failure(self):
+        """
+        🔥 DOUBLE STRUCTURE FAILURE FAST EXIT (Feb 23, 2026)
+        
+        When BOTH bullish trendline AND dominant support break within a short window,
+        AND a bearish trendline exists above current price, this is a catastrophic
+        structural collapse. Exit immediately - no stabilization window.
+        
+        This catches the scenario where a token loses ALL bullish structure simultaneously,
+        indicating a trend reversal rather than a pullback.
+        """
+        try:
+            if not self.state.current_price or not self.state.entry_price:
+                return
+            
+            current_price = self.state.current_price
+            entry_price = self.state.entry_price
+            
+            dominant_support = getattr(self.state, 'dominant_support_level', 0)
+            if dominant_support <= 0:
+                return
+            
+            chart_result = getattr(self.state, '_latest_chart_result', None)
+            if not chart_result or not isinstance(chart_result, dict):
+                return
+            
+            # Check 1: Is bullish trendline broken?
+            btl_broken = True
+            bullish_tl = chart_result.get('bullish_trendline', {})
+            if isinstance(bullish_tl, dict):
+                tl_touches = bullish_tl.get('touches', 0)
+                tl_value = bullish_tl.get('current_value', 0)
+                if tl_touches >= 2 and tl_value > 0 and current_price > tl_value * 0.97:
+                    btl_broken = False
+            
+            if not btl_broken:
+                if hasattr(self.state, '_double_structure_fail_timer'):
+                    delattr(self.state, '_double_structure_fail_timer')
+                return
+            
+            # Check 2: Is price below dominant support?
+            price_vs_dominant = current_price / dominant_support if dominant_support > 0 else 1.0
+            support_broken = price_vs_dominant < 0.95  # 5% below dominant support
+            
+            if not support_broken:
+                if hasattr(self.state, '_double_structure_fail_timer'):
+                    delattr(self.state, '_double_structure_fail_timer')
+                return
+            
+            # Check 3: Does bearish trendline exist above?
+            bearish_tl = chart_result.get('bearish_trendline', {})
+            bearish_above = False
+            if isinstance(bearish_tl, dict):
+                bear_touches = bearish_tl.get('touches', 0)
+                bear_value = bearish_tl.get('current_value', 0)
+                if bear_touches >= 2 and bear_value > 0 and bear_value > current_price:
+                    bearish_above = True
+            
+            # All conditions met: both structures broken + bearish ceiling
+            if not bearish_above:
+                # Still dangerous but less urgent without bearish trendline
+                # Start timer but require 2 candle persistence
+                if not hasattr(self.state, '_double_structure_fail_timer'):
+                    self.state._double_structure_fail_timer = time.time()
+                    percent_below = (1 - price_vs_dominant) * 100
+                    logger.warning(f"⚠️ [DOUBLE STRUCTURE FAIL] {self.state.symbol}: Trendline broken + {percent_below:.1f}% below dominant support - watching (no bearish TL above)")
+                    return
+                
+                elapsed = time.time() - self.state._double_structure_fail_timer
+                if elapsed < 120:  # 2 minutes for non-bearish-ceiling case
+                    return
+            else:
+                # With bearish trendline above: immediate exit (worst case scenario)
+                if not hasattr(self.state, '_double_structure_fail_timer'):
+                    self.state._double_structure_fail_timer = time.time()
+                    # Still give 1 minute to avoid false trigger on single bad candle
+                
+                elapsed = time.time() - self.state._double_structure_fail_timer
+                if elapsed < 60:  # 1 minute for bearish-ceiling case
+                    percent_below = (1 - price_vs_dominant) * 100
+                    logger.warning(f"🔴 [DOUBLE STRUCTURE FAIL] {self.state.symbol}: ALL structures collapsed + bearish TL above - {60 - elapsed:.0f}s to exit")
+                    return
+            
+            # FIRE: Double structure failure confirmed
+            percent_below = (1 - price_vs_dominant) * 100
+            roi = ((current_price - entry_price) / entry_price) * 100
+            
+            bearish_str = " + bearish trendline ceiling" if bearish_above else ""
+            logger.error(f"🚨 [DOUBLE STRUCTURE FAILURE] {self.state.symbol}: Trendline BROKEN + {percent_below:.1f}% below dominant support{bearish_str} → IMMEDIATE FULL EXIT (ROI: {roi:+.1f}%)")
+            
+            await self.manager._send_sell_signal(
+                self.state,
+                f"🚨 DOUBLE STRUCTURE FAILURE: Bullish trendline broken AND {percent_below:.1f}% below dominant support${dominant_support:.8f}{bearish_str}. All bullish structure collapsed. ROI: {roi:+.1f}%",
+                monitoring_hours=(time.time() - self.state.entry_time) / 3600,
+                pattern_analysis={'reason': 'double_structure_failure', 'dominant_support': dominant_support, 'percent_below': percent_below, 'bearish_above': bearish_above}
+            )
+            
+            await self.stop_monitoring(StopReason.SELL_SIGNAL)
+            
+        except Exception as e:
+            logger.error(f"❌ Double structure failure check error for {self.state.symbol}: {e}")
     
     async def _check_hard_pain_cap(self):
         """
@@ -1180,6 +1316,22 @@ class TokenMonitor:
                     token_data['support_ladder'] = chart_result.get('support_ladder', [])
                     token_data['resistance_ladder'] = chart_result.get('resistance_ladder', [])
                     token_data['support_resistance_available'] = chart_result.get('support_resistance_available', False)
+                    
+                    # 🔥 Feb 23, 2026: Update dominant support during monitoring refresh
+                    dominant_structure = chart_result.get('dominant_structure', {})
+                    if isinstance(dominant_structure, dict) and dominant_structure.get('dominant_support'):
+                        dom_sup = dominant_structure['dominant_support']
+                        dom_sup_price = dom_sup.get('price', 0) if isinstance(dom_sup, dict) else 0
+                        if dom_sup_price > 0:
+                            old_dom = getattr(self.state, 'dominant_support_level', 0)
+                            self.state.dominant_support_level = dom_sup_price
+                            self.state.dominant_support_touches = dom_sup.get('touches', 0) if isinstance(dom_sup, dict) else 0
+                            self.state.dominant_support_score = dom_sup.get('dominance_score', 0) if isinstance(dom_sup, dict) else 0
+                            if old_dom > 0 and abs(dom_sup_price - old_dom) / old_dom > 0.03:
+                                logger.info(f"🏗️ [DOMINANT SUPPORT UPDATE] {self.state.symbol}: ${old_dom:.8f} → ${dom_sup_price:.8f}")
+                    
+                    # Store latest chart result for trendline checks
+                    self.state._latest_chart_result = chart_result
                     
                     # 🔥 PHASE 2 FIX (Dec 20, 2025): Merge Enhanced S/R fields for resistance-based exit decisions
                     # These are REQUIRED for evaluate_resistance_exit_decision() in ai_exit_decision_engine.py
@@ -2327,10 +2479,32 @@ class TokenMonitoringManager:
                 
                 if chart_result and chart_result.get('support_level', 0) > 0:
                     state.last_known_support_level = chart_result.get('support_level', 0)
-                    # Check if entry price is above support (typical for good entries)
-                    state.support_was_above = entry_price > state.last_known_support_level * 0.97  # 3% tolerance
-                    logger.info(f"📊 [SUPPORT TELEMETRY] {symbol}: Support=${state.last_known_support_level:.8f}, "
-                               f"Entry=${entry_price:.8f}, Above={state.support_was_above}")
+                    state.support_was_above = entry_price > state.last_known_support_level * 0.97
+                    
+                    # 🔥 Feb 23, 2026: Extract and store DOMINANT support from Dominant Structure Scanner
+                    dominant_structure = chart_result.get('dominant_structure', {})
+                    if isinstance(dominant_structure, dict) and dominant_structure.get('dominant_support'):
+                        dom_sup = dominant_structure['dominant_support']
+                        dom_sup_price = dom_sup.get('price', 0) if isinstance(dom_sup, dict) else 0
+                        dom_sup_touches = dom_sup.get('touches', 0) if isinstance(dom_sup, dict) else 0
+                        dom_sup_score = dom_sup.get('dominance_score', 0) if isinstance(dom_sup, dict) else 0
+                        if dom_sup_price > 0:
+                            state.dominant_support_level = dom_sup_price
+                            state.dominant_support_touches = dom_sup_touches
+                            state.dominant_support_score = dom_sup_score
+                            logger.info(f"🏗️ [DOMINANT SUPPORT] {symbol}: ${dom_sup_price:.8f} (touches={dom_sup_touches}, score={dom_sup_score:.1f})")
+                        else:
+                            state.dominant_support_level = state.last_known_support_level
+                            logger.info(f"🏗️ [DOMINANT SUPPORT] {symbol}: Falling back to local support ${state.last_known_support_level:.8f}")
+                    else:
+                        state.dominant_support_level = state.last_known_support_level
+                        logger.info(f"🏗️ [DOMINANT SUPPORT] {symbol}: No dominant scanner data, using local ${state.last_known_support_level:.8f}")
+                    
+                    # Store chart result for trendline checks during monitoring
+                    state._latest_chart_result = chart_result
+                    
+                    logger.info(f"📊 [SUPPORT TELEMETRY] {symbol}: Local=${state.last_known_support_level:.8f}, "
+                               f"Dominant=${state.dominant_support_level:.8f}, Entry=${entry_price:.8f}, Above={state.support_was_above}")
                 else:
                     logger.warning(f"⚠️ [SUPPORT TELEMETRY] {symbol}: No support level found at entry - Layer 3 break detection limited")
             except Exception as e:

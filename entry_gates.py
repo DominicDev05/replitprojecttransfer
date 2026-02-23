@@ -3325,14 +3325,53 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
         except Exception as e:
             logger.debug(f"Emerging bearish TL detection failed: {e}")
         
-        # Determine if we should DEFER (either pattern)
-        should_defer = is_obvious_falling_knife or is_bearish_entry or is_emerging_bearish_tl
+        # 🔥 Feb 23, 2026: Bearish trendline = HARD BLOCK (not defer)
+        # Bearish trendline with 2+ swing highs = REJECT entry entirely
+        # Only falling knives get deferred. Bearish structure entries are blocked.
+        # Bullish override can ONLY override falling knives, NOT macro bearish trendlines.
+        
+        # HARD BLOCK: Bearish trendline or emerging bearish trendline
+        is_bearish_hard_block = is_bearish_entry or is_emerging_bearish_tl
+        
+        if is_bearish_hard_block:
+            if is_emerging_bearish_tl:
+                reason = f"PRE_AI_TIMING_BLOCK: {emerging_tl_reason} → HARD BLOCK (bearish trendline, not deferrable)"
+            else:
+                reason = f"PRE_AI_TIMING_BLOCK: BEARISH TRENDLINE - {max_consecutive_lh} consecutive lower-highs, price below declining MA → HARD BLOCK (pattern: BabyPunch/Pika/CWIF)"
+            
+            # Bullish override does NOT override bearish trendlines - only falling knives
+            if bullish_override:
+                logger.info(f"   ⚠️ [PRE-AI TIMING GATE] {token_name}: Bullish override detected BUT bearish trendline is macro-level → OVERRIDE REJECTED, still blocking")
+            
+            logger.error(f"   🚫 [PRE-AI TIMING GATE | HARD BLOCK] {token_name}: {reason}")
+            
+            token_data['pre_ai_timing_gate_analysis'] = {
+                'consecutive_lower_lows': max_consecutive,
+                'consecutive_lower_highs': max_consecutive_lh,
+                'price_change_5min_pct': price_change_pct,
+                'slope_8min_pct': slope_8,
+                'has_higher_low': has_higher_low,
+                'has_bearish_structure': has_bearish_structure,
+                'is_under_bearish_trendline': is_under_bearish_trendline,
+                'volume_decreasing': volume_decreasing,
+                'close_above_resistance': close_above_resistance,
+                'volume_expanding': volume_expanding,
+                'is_bearish_entry': is_bearish_entry,
+                'is_emerging_bearish_tl': is_emerging_bearish_tl,
+                'decision': 'HARD_BLOCK'
+            }
+            token_data['pre_ai_timing_defer'] = False
+            token_data['pre_ai_timing_hard_block'] = True
+            token_data['pre_ai_timing_reason'] = reason
+            
+            return False, reason
+        
+        # DEFER: Falling knives only (can be overridden by bullish signals)
+        should_defer = is_obvious_falling_knife
         
         if should_defer:
-            # Check for bullish override FIRST
             if bullish_override:
-                override_reason = "Falling knife" if is_obvious_falling_knife else "Bearish structure"
-                logger.info(f"   🚀 [PRE-AI TIMING GATE | BULLISH OVERRIDE] {token_name}: {override_reason} BUT close above resistance + volume expansion - PASS")
+                logger.info(f"   🚀 [PRE-AI TIMING GATE | BULLISH OVERRIDE] {token_name}: Falling knife BUT close above resistance + volume expansion - PASS")
                 
                 token_data['pre_ai_timing_gate_analysis'] = {
                     'consecutive_lower_lows': max_consecutive,
@@ -3351,17 +3390,10 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
                 
                 return True, ""
             
-            # No override - DEFER
-            if is_obvious_falling_knife:
-                reason = f"PRE_AI_TIMING_DEFER: OBVIOUS falling knife - {max_consecutive} consecutive LLs, drop={price_change_pct:+.1f}%/5min, vol declining, no HL"
-            elif is_emerging_bearish_tl:
-                reason = f"PRE_AI_TIMING_DEFER: {emerging_tl_reason} (pattern: Jerry/Black Trout)"
-            else:
-                reason = f"PRE_AI_TIMING_DEFER: BEARISH STRUCTURE - {max_consecutive_lh} consecutive lower-highs, price below declining MA, no HL (pattern: CLAW/Pussycoin/SOL2)"
+            reason = f"PRE_AI_TIMING_DEFER: OBVIOUS falling knife - {max_consecutive} consecutive LLs, drop={price_change_pct:+.1f}%/5min, vol declining, no HL"
             
             logger.warning(f"   🔻 [PRE-AI TIMING GATE | DEFER] {token_name}: {reason}")
             
-            # Store analysis for debugging
             token_data['pre_ai_timing_gate_analysis'] = {
                 'consecutive_lower_lows': max_consecutive,
                 'consecutive_lower_highs': max_consecutive_lh,

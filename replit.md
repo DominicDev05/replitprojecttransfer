@@ -64,6 +64,13 @@ The system employs a multi-stage pipeline for token discovery, filtering, and an
 - FIX 8: MODE_B structure break requires macro + time persistence (`layered_exit_system.py`). Breaks must persist 3+ evaluations AND dominant macro support must also be broken.
 - Entry Context Classifier (`entry_gates.py`): Tags entries as SUPPORT_ENTRY/BREAKOUT_ENTRY/MOMENTUM_ENTRY. Adjusts support break threshold (5%/8%/12%) based on entry type.
 
+**Feb 23, 2026 - Structure Break & Entry Hardening (4 Fixes)**:
+Based on analysis of 10+ trades showing 25% win rate with "SUPPORT INVALIDATED" as #1 exit reason in 7/8 losing trades:
+- FIX 1 (Strengthened): MODE_B structure break now blocks when bullish trendline intact, requires 5+ MINUTES persistence (not 3 evaluations), and uses DOMINANT support with 5% margin instead of any minor support level.
+- FIX 2 (Dominant Support): Support invalidation upgraded to use Dominant Structure Scanner as primary reference (`token_monitoring_manager.py`). Dominant support stored at monitoring start and updated during chart refreshes. Minor support breaks become awareness-only logging.
+- FIX 3 (Bearish TL Hard Block): Bearish trendline changed from DEFER to HARD BLOCK in `entry_gates.py`. Tokens with descending trendline (2+ swing highs) are REJECTED entirely, never deferred. Bullish override can only override falling knives, NOT macro bearish trendlines. Prevents -23% avg losses on bearish entries (BabyPunch, Pika, AlienTroll pattern).
+- FIX 4 (Double Structure Failure): New fast exit when BOTH bullish trendline AND dominant support break simultaneously (`token_monitoring_manager.py`). With bearish trendline above: 1min timer to exit. Without: 2min timer. Bypasses stabilization window for catastrophic structural collapse.
+
 **Retest State Detector**: Identifies when price is pulling back toward trendline/support with declining volume and no lower-low close. During RETEST state: all exits and TPs are blocked. Prevents selling at local lows during healthy pullbacks.
 
 **Pullback-Aware TP Logic**: TPs are blocked during red candles when bullish trendline is intact. TPs only fire on green candles during expansion continuation or distribution signs. Prevents profit-taking at the worst moments.
