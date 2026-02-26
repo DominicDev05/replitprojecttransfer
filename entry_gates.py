@@ -601,6 +601,58 @@ class EntryGates:
         token_data['entry_gate_hard_block_reasons'] = hard_block_reasons
         
         # =========================================================================
+        # 🆕 T004 (Feb 26, 2026): POSITION CONFIDENCE TIER COMPUTATION
+        # Computed at gate evaluation time. Stored in token_data and later transferred
+        # to MonitoringState. Controls exit sensitivity (HL break threshold, TL margin).
+        # =========================================================================
+        if passed:
+            try:
+                bcs = token_data.get('bullish_context_score', None)
+                if bcs is None:
+                    # Compute if not already done (entry came through a different path)
+                    bcs, _ = self._compute_bullish_context_score(token_data, chart_data)
+                    token_data['bullish_context_score'] = bcs
+                
+                has_bullish_tl = bcs >= 1  # First point in BCS = bullish trendline
+                near_support = (
+                    token_data.get('support_proximity', '') in ['near', 'at_support'] or
+                    (chart_data.get('support_proximity', '') in ['near', 'at_support'] if chart_data else False)
+                )
+                no_resistance_nearby = (
+                    token_data.get('resistance_proximity', 'unknown') not in ['near', 'at_resistance'] and
+                    (chart_data.get('resistance_proximity', 'unknown') not in ['near', 'at_resistance'] if chart_data else True)
+                )
+                bearish_diag_present = bool(token_data.get('bearish_diagonal_score', 0))
+                range_pos = token_data.get('range_position', None)
+                
+                # Base confidence from context score
+                if bcs >= 3 and near_support and no_resistance_nearby:
+                    confidence = 'HIGH'
+                elif bcs >= 2 or near_support:
+                    confidence = 'MEDIUM'
+                else:
+                    confidence = 'LOW'
+                
+                # Override UP: bullish trendline + near support → at least MEDIUM
+                if has_bullish_tl and near_support and confidence == 'LOW':
+                    confidence = 'MEDIUM'
+                
+                # Override DOWN: no trendline AND upper range (range_pos > 0.55)
+                if not has_bullish_tl and range_pos is not None and range_pos > 0.55:
+                    confidence = 'LOW'
+                
+                # Override DOWN: bearish diagonal present → LOW
+                if bearish_diag_present:
+                    confidence = 'LOW'
+                
+                token_data['position_confidence'] = confidence
+                logger.info(f"   🎯 [CONFIDENCE] {token_name}: {confidence} "
+                            f"(bcs={bcs}/4, near_support={near_support}, no_resistance={no_resistance_nearby})")
+            except Exception as e:
+                token_data['position_confidence'] = 'MEDIUM'
+                logger.debug(f"   Confidence tier error for {token_name}: {e}")
+        
+        # =========================================================================
         # 🔥 MANDATORY ENTRY LOGGING (Jan 19, 2026) - Expert requirement
         # Always log key phase indicators for post-trade analysis
         # =========================================================================
@@ -988,7 +1040,160 @@ class EntryGates:
         else:
             logger.info(f"   ✅ Technical Gate: Acceptable setup")
         
+        # =========================================================================
+        # 🆕 T001 (Feb 26, 2026): BULLISH CONTEXT SCORE + UPPER-RANGE DEFER GATE
+        # Prevents entries in the upper range when there's no directional signal pushing price up.
+        # Clawbook/Phoneclaw/World Monitor/CLIFF: all entered upper range with zero bullish context.
+        # Rule: If price is in upper 45% of range AND context score < 2 → DEFER
+        # =========================================================================
+        try:
+            bullish_context_score, bcs_reason = self._compute_bullish_context_score(token_data, chart_data)
+            token_data['bullish_context_score'] = bullish_context_score
+            
+            # Compute range position (0=at support, 1=at resistance)
+            current_price = token_data.get('current_price', 0) or token_data.get('price', 0)
+            support_price = 0
+            resistance_price = 0
+            if chart_data:
+                support_price = chart_data.get('support_price', 0) or chart_data.get('support_level', 0)
+                resistance_price = chart_data.get('resistance_price', 0) or chart_data.get('resistance_level', 0)
+            
+            if not support_price:
+                support_price = token_data.get('support_price', 0)
+            if not resistance_price:
+                resistance_price = token_data.get('resistance_price', 0)
+            
+            range_position = None
+            if current_price > 0 and support_price > 0 and resistance_price > 0:
+                price_range = resistance_price - support_price
+                if price_range > support_price * 0.10:  # Range must be at least 10% wide
+                    range_position = (current_price - support_price) / price_range
+                    range_position = max(0.0, min(1.0, range_position))
+            
+            logger.info(f"   🎯 [CONTEXT GATE] {token_name}: score={bullish_context_score}/4, "
+                        f"range_pos={f'{range_position:.2f}' if range_position is not None else 'N/A'} | {bcs_reason}")
+            
+            if range_position is not None and range_position > 0.55 and bullish_context_score < 2:
+                defer_reason = (f"UPPER_RANGE_NO_STRUCTURE: range_pos={range_position:.2f} (>{0.55}), "
+                                f"context={bullish_context_score}/4 (need ≥2) | {bcs_reason}")
+                logger.warning(f"   ⏳ DEFER (Upper Range / No Bullish Context): {token_name} - {defer_reason}")
+                token_data['defer_recheck'] = True
+                token_data['defer_reason'] = defer_reason
+                return False, defer_reason
+        except Exception as e:
+            logger.debug(f"   Context gate error for {token_name}: {e}")
+        
         return True, ""
+    
+    def _compute_bullish_context_score(self, token_data: Dict[str, Any],
+                                        chart_data: Dict[str, Any] = None) -> Tuple[int, str]:
+        """
+        T001 (Feb 26, 2026): Compute a 0-4 bullish context score.
+        Measures how many directional signals are pushing price up right now.
+        
+        Score sources (1 point each):
+          1. Bullish trendline (ascending_support with ≥2 touches)
+          2. Higher-low sequence (≥2 HLs in last 8 candles)
+          3. Range compression detected (price coiling = energy building)
+          4. Volume expansion (current volume > 20-period avg × 1.3)
+        
+        Returns: (score: int, reason: str)
+        """
+        score = 0
+        details = []
+        
+        # --- Factor 1: Bullish trendline ---
+        diag = None
+        if chart_data:
+            diag = chart_data.get('diagonal_analysis', {})
+        if not diag:
+            diag = token_data.get('diagonal_analysis', {})
+        
+        if isinstance(diag, dict) and diag.get('ascending_support'):
+            tl = diag['ascending_support']
+            touches = tl.get('touches', 0) if isinstance(tl, dict) else 0
+            if touches >= 2:
+                score += 1
+                details.append(f"BullishTL({touches})")
+            else:
+                details.append("NoTL")
+        else:
+            details.append("NoTL")
+        
+        # --- Factor 2: Higher-low sequence ---
+        has_higher_low = (
+            token_data.get('has_higher_low', False) or
+            token_data.get('structure_has_higher_low', False)
+        )
+        candles = None
+        if chart_data:
+            candles = chart_data.get('candles', [])
+        if not candles:
+            candles = token_data.get('candle_data', []) or []
+        
+        # Check directly from candles if not flagged
+        if not has_higher_low and isinstance(candles, list) and len(candles) >= 4:
+            lows = [c.get('low', 0) for c in candles[-8:] if isinstance(c, dict) and c.get('low', 0) > 0]
+            hl_count = sum(1 for i in range(1, len(lows)) if lows[i] > lows[i-1] * 0.998)
+            has_higher_low = hl_count >= 2
+        
+        if has_higher_low:
+            score += 1
+            details.append("HLSeq")
+        else:
+            details.append("NoHL")
+        
+        # --- Factor 3: Range compression ---
+        range_compression = (
+            token_data.get('range_compression', False) or
+            (chart_data.get('range_compression', False) if chart_data else False)
+        )
+        if not range_compression and isinstance(candles, list) and len(candles) >= 10:
+            recent_ranges = []
+            older_ranges = []
+            for c in candles[-5:]:
+                if isinstance(c, dict):
+                    h, lo = c.get('high', 0), c.get('low', 0)
+                    if h > 0 and lo > 0:
+                        recent_ranges.append(h - lo)
+            for c in candles[-10:-5]:
+                if isinstance(c, dict):
+                    h, lo = c.get('high', 0), c.get('low', 0)
+                    if h > 0 and lo > 0:
+                        older_ranges.append(h - lo)
+            if recent_ranges and older_ranges:
+                avg_r = sum(recent_ranges) / len(recent_ranges)
+                avg_o = sum(older_ranges) / len(older_ranges)
+                range_compression = avg_o > 0 and (avg_r / avg_o) < 0.70
+        
+        if range_compression:
+            score += 1
+            details.append("Compression")
+        else:
+            details.append("NoCompression")
+        
+        # --- Factor 4: Volume expansion ---
+        volume_expanded = False
+        if isinstance(candles, list) and len(candles) >= 10:
+            volumes = [c.get('volume', 0) for c in candles if isinstance(c, dict) and c.get('volume', 0) > 0]
+            if len(volumes) >= 5:
+                avg_vol = sum(volumes[:-1]) / len(volumes[:-1]) if len(volumes) > 1 else volumes[0]
+                current_vol = volumes[-1]
+                volume_expanded = avg_vol > 0 and current_vol > avg_vol * 1.3
+        if not volume_expanded:
+            recent_vol = token_data.get('volume_5min', 0) or token_data.get('recent_volume', 0)
+            avg_vol = token_data.get('volume_15min_avg', 0) or token_data.get('avg_volume', 0)
+            if recent_vol > 0 and avg_vol > 0:
+                volume_expanded = recent_vol > avg_vol * 1.3
+        
+        if volume_expanded:
+            score += 1
+            details.append("VolExpansion")
+        else:
+            details.append("NoVolExpansion")
+        
+        reason = " | ".join(details)
+        return score, reason
     
     def _check_technical_structure(self, token_data: Dict[str, Any],
                                     chart_data: Dict[str, Any] = None) -> Tuple[bool, str]:

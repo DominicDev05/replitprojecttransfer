@@ -257,9 +257,10 @@ def record_signal_sent(token_address: str, token_name: str, token_symbol: str,
             tp_count = SignalHistory.query.filter(*base_filters).count()
             
             # Determine if monitoring should stop
+            # Feb 26, 2026: Stop at TP4 (4 levels) or on SELL
             is_sell = signal_type == 'SELL'
-            is_third_tp = signal_type in ['TP_1', 'TP_2', 'TP_3', 'TP_4'] and (tp_count + 1) >= 3
-            monitoring_active = not (is_sell or is_third_tp)
+            is_fourth_tp = signal_type in ['TP_1', 'TP_2', 'TP_3', 'TP_4'] and (tp_count + 1) >= 4
+            monitoring_active = not (is_sell or is_fourth_tp)
             
             # Create signal record
             signal = SignalHistory(
@@ -524,6 +525,11 @@ class TokenMonitor:
                 if should_stop:
                     logger.info(f"🛑 SESSION-AWARE STOP: {self.state.symbol} - {stop_reason.value}")
                     await self.stop_monitoring(stop_reason, notify=False)
+                    break
+                
+                # Feb 26, 2026: Hard exit if position was already fully closed (prevents phantom signals)
+                if getattr(self.state, 'position_fully_closed', False):
+                    logger.info(f"🛑 [CLOSED] {self.state.symbol}: position_fully_closed=True — exiting monitor loop")
                     break
                 
                 # SAFETY: Double-check status hasn't changed (prevent race conditions)
@@ -1389,6 +1395,29 @@ class TokenMonitor:
                         diag_breakout = chart_result.get('diagonal_breakout_type')
                         desc_res = chart_result.get('descending_resistance')
                         asc_sup = chart_result.get('ascending_support')
+                        
+                        # 🆕 T002 (Feb 26, 2026): 2-CANDLE PERSISTENCE for bearish_diagonal_break
+                        # Single-candle dips below trendline (healthy retest) should NOT trigger "bearish_diagonal_break"
+                        # Only confirm break when 2+ consecutive evaluations detect the break
+                        if diag_breakout == 'bearish_diagonal_break':
+                            self.state._tl_break_streak = getattr(self.state, '_tl_break_streak', 0) + 1
+                            if self.state._tl_break_streak < 2:
+                                logger.info(f"   📐 [TL BREAK STREAK] {self.state.symbol}: bearish_diagonal_break streak "
+                                            f"{self.state._tl_break_streak}/2 — waiting for persistence before confirming")
+                                # Override: suppress the break until streak >= 2
+                                chart_result['diagonal_breakout_type'] = None
+                                diag_breakout = None
+                                token_data['diagonal_breakout_type'] = None
+                                self.state.diagonal_breakout_type = None
+                            else:
+                                logger.info(f"   🛑 [TL BREAK CONFIRMED] {self.state.symbol}: bearish_diagonal_break confirmed "
+                                            f"({self.state._tl_break_streak} consecutive evals)")
+                        else:
+                            # Price returned above threshold — reset streak
+                            if getattr(self.state, '_tl_break_streak', 0) > 0:
+                                logger.info(f"   ✅ [TL BREAK RESET] {self.state.symbol}: break streak reset (price back above TL)")
+                            self.state._tl_break_streak = 0
+                        
                         logger.info(f"   📐 DIAGONAL_TRENDLINES: pressure={diag_pressure:.2f}, breakout={diag_breakout or 'none'}, "
                                    f"desc_res={'detected' if desc_res else 'none'}, asc_sup={'detected' if asc_sup else 'none'}")
                         if desc_res and diag_pressure < -0.3:
@@ -1518,6 +1547,7 @@ class TokenMonitor:
                 )
                 
                 # Stop monitoring after SELL
+                self.state.position_fully_closed = True  # Feb 26, 2026: Hard-stop all further signals
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
                 
@@ -1584,9 +1614,14 @@ class TokenMonitor:
             
             # POSITIVE ROI - Continue with normal TAKE_PROFIT logic
             
-            # 🚨 CRITICAL: Check TP limit (max 3 TP signals per token)
-            if self.state.tp_signals_count >= 3:
-                logger.warning(f"⏸️ {self.state.symbol} reached max 3 TP signals - no more TP allowed")
+            # 🚨 CRITICAL: Check TP limit (max 4 TP signals per token — Feb 26, 2026: expanded from 3)
+            if self.state.tp_signals_count >= 4:
+                logger.warning(f"⏸️ {self.state.symbol} reached max 4 TP signals - no more TP allowed")
+                return
+            
+            # Feb 26, 2026: Hard block any signals if position already fully closed
+            if getattr(self.state, 'position_fully_closed', False):
+                logger.warning(f"🛑 [CLOSED] {self.state.symbol} position_fully_closed=True — blocking TP signal")
                 return
             
             # 🎯 CONTEXT-AWARE TP SCHEDULER (Nov 2025 - Anti-Cascade Fix)
@@ -1662,8 +1697,8 @@ class TokenMonitor:
             self.manager.state_manager.save_state(self.state)
             logger.info(f"💾 Saved state: {self.state.symbol} tp_signals_count={self.state.tp_signals_count}, last_tp_time={self.state.last_tp_time}")
             
-            # Check if this is the 3rd TP (final one)
-            is_final_tp = (self.state.tp_signals_count >= 3)
+            # Check if this is the 4th TP (final one — Feb 26, 2026: expanded from 3 to 4)
+            is_final_tp = (self.state.tp_signals_count >= 4)
             
             # Send partial take-profit signal with AI reasoning
             await self.manager._send_take_profit_signal(
@@ -1723,6 +1758,8 @@ class TokenMonitor:
             # Mark as stopped and stop monitoring
             self.state.stop_reason = "AI_FULL_EXIT"
             self.state.signals_sent.append("AI_FULL_EXIT")
+            self.state.position_fully_closed = True  # Feb 26, 2026: Hard-stop all further signals
+            logger.info(f"🛑 [CLOSED] {self.state.symbol}: position_fully_closed=True (AI_FULL_EXIT)")
             await self.stop_monitoring(StopReason.SELL_SIGNAL)
             
         except Exception as e:
@@ -1745,9 +1782,12 @@ class TokenMonitor:
         if (current_roi > 20 and  # Must be profitable
             self.state.drawdown_from_peak_pct >= self.state.trailing_stop_pct):
             
-            # 🚨 CRITICAL: Check TP limit (max 3 TP signals per token)
-            if self.state.tp_signals_count >= 3:
-                logger.warning(f"⏸️ {self.state.symbol} reached max 3 TP signals - no more TP allowed (fallback)")
+            # 🚨 CRITICAL: Check TP limit (max 4 TP signals per token — Feb 26, 2026: expanded)
+            if self.state.tp_signals_count >= 4:
+                logger.warning(f"⏸️ {self.state.symbol} reached max 4 TP signals - no more TP allowed (fallback)")
+                return
+            if getattr(self.state, 'position_fully_closed', False):
+                logger.warning(f"🛑 [CLOSED] {self.state.symbol} position_fully_closed=True — blocking fallback TP")
                 return
             
             # 🎯 CONTEXT-AWARE TP SCHEDULER (Even for fallback path)
@@ -1856,6 +1896,7 @@ class TokenMonitor:
                 monitoring_hours=hours_held,
                 percent_to_exit=100.0
             )
+            self.state.position_fully_closed = True
             await self.stop_monitoring(StopReason.SELL_SIGNAL)
             logger.error(f"🚨 HONEYPOT RUG: {self.state.symbol} - Liquidity=${current_liquidity:.0f}, MC=${self.state.current_market_cap:,.0f}")
             return
@@ -1908,6 +1949,7 @@ class TokenMonitor:
                 monitoring_hours=hours_held,
                 percent_to_exit=100.0
             )
+            self.state.position_fully_closed = True
             await self.stop_monitoring(StopReason.SELL_SIGNAL)
             logger.error(f"🚨 LIQUIDITY DRAIN RUG: {self.state.symbol} - {liquidity_drain_pct:.1f}% drain (${entry_liquidity:,.0f} → ${current_liquidity:,.0f})")
             return
@@ -2421,7 +2463,8 @@ class TokenMonitoringManager:
         signal_type: str = "UNKNOWN",
         signal_category: str = "UNKNOWN",  # 🔥 Dec 2, 2025: Add signal_category for AI learning
         ai_confidence: float = 0,
-        initial_stop_mode: str = None  # 🔥 Jan 26, 2026: Allow forcing stop mode (e.g., MODE_B for DEDE buys)
+        initial_stop_mode: str = None,  # 🔥 Jan 26, 2026: Allow forcing stop mode (e.g., MODE_B for DEDE buys)
+        position_confidence: str = 'MEDIUM'  # 🆕 T004 Feb 26, 2026: Entry quality confidence tier (HIGH/MEDIUM/LOW)
     ) -> bool:
         """Start monitoring a new token after buy signal"""
         try:
@@ -2467,6 +2510,17 @@ class TokenMonitoringManager:
             if initial_stop_mode:
                 state.current_stop_mode = initial_stop_mode
                 logger.info(f"🛑 [STOP MODE] {symbol}: Initial stop mode forced to {initial_stop_mode}")
+            
+            # 🆕 T004 (Feb 26, 2026): Set position confidence tier from entry gate computation
+            # Controls MODE_B HL break threshold and trendline retest tolerance during monitoring
+            if position_confidence in ('HIGH', 'MEDIUM', 'LOW'):
+                state.position_confidence = position_confidence
+                logger.info(f"🎯 [CONFIDENCE] {symbol}: position_confidence={position_confidence} "
+                            f"(HIGH=7 HL breaks, MEDIUM=5, LOW=3)")
+            
+            # 🆕 T002 (Feb 26, 2026): Initialize trendline break streak counter
+            # Prevents single-candle dips below trendline from triggering bearish_diagonal_break
+            state._tl_break_streak = 0
             
             # 🔥 Jan 7, 2026 FIX: Initialize support telemetry for Layer 3 defensive exits
             # Architect diagnosis: last_known_support_level and support_was_above were

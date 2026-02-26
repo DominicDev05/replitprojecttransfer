@@ -1985,11 +1985,22 @@ class ChartAnalyzer:
                     result['ascending_support']['distance_pct'] = distance_pct
                     
                     # Breakout detection: Price broke BELOW ascending support
-                    if current_price < expected_support * 0.98:  # 2% margin for confirmation
+                    # Feb 26, 2026: ATR-adaptive threshold — memecoins have 3-8% candle ATR,
+                    # fixed 2% is too tight and invalidates trendlines during healthy retests
+                    _tl_atr_diffs = []
+                    if len(prices) >= 3:
+                        for _i in range(1, min(len(prices), 11)):
+                            if prices[-_i] > 0 and prices[-_i-1] > 0:
+                                _tl_atr_diffs.append(abs(prices[-_i] - prices[-_i-1]) / prices[-_i-1])
+                    _recent_atr_pct = (sum(_tl_atr_diffs) / len(_tl_atr_diffs)) if _tl_atr_diffs else 0.02
+                    _tl_break_threshold = max(0.025, 1.5 * _recent_atr_pct)  # Min 2.5%, scales with volatility
+                    result['ascending_support']['tl_break_threshold'] = _tl_break_threshold
+                    if current_price < expected_support * (1.0 - _tl_break_threshold):
                         result['breakout_detected'] = True
                         result['breakout_type'] = 'bearish_diagonal_break'
                         logger.info(f"⚠️ DIAGONAL_RESISTANCE_DETECTED: BEARISH BREAKDOWN! "
-                                   f"Price ${current_price:.8f} < Diagonal Support ${expected_support:.8f}")
+                                   f"Price ${current_price:.8f} < Diagonal Support ${expected_support:.8f} "
+                                   f"(threshold={_tl_break_threshold*100:.1f}%)")
                     elif distance_pct < 3:
                         logger.info(f"🛡️ DIAGONAL_RESISTANCE_DETECTED: AT diagonal support "
                                    f"(distance: {distance_pct:.1f}%, slope: {asc_support['slope']:.6f})")

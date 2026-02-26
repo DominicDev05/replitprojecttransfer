@@ -1950,7 +1950,8 @@ async def main():
                                             signal_type=signal_type,
                                             signal_category=signal_category,  # 🔥 Dec 2, 2025: Pass signal_category for AI learning
                                             ai_confidence=final_confidence,
-                                            initial_stop_mode=dede_stop_mode  # 🔥 Jan 26, 2026: Force MODE_B for DEDE buys
+                                            initial_stop_mode=dede_stop_mode,  # 🔥 Jan 26, 2026: Force MODE_B for DEDE buys
+                                            position_confidence=token_data.get('position_confidence', 'MEDIUM')  # 🆕 T004 Feb 26, 2026
                                         )
 
                                             if monitoring_started:

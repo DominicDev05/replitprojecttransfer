@@ -103,6 +103,10 @@ class TrackingState:
     
     # Monitoring control flags
     _should_stop_monitoring: bool = False  # Private flag to force stop monitoring loop
+    position_fully_closed: bool = False  # Feb 26, 2026: Set True when 100% SELL fires — hard-stops all further signals
+    
+    # Feb 26, 2026: Position Confidence Tier (LOW / MEDIUM / HIGH) — drives exit sensitivity
+    position_confidence: str = "MEDIUM"  # Derived from conviction score + entry structure quality
     
     # 🔧 Jan 21, 2026: FAILSAFE ordering guard - MODE must evaluate before FAILSAFE can fire
     mode_evaluated_this_tick: bool = False  # Reset at start of each monitoring cycle

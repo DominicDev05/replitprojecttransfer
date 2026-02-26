@@ -89,6 +89,7 @@ class ExitLayer(Enum):
 class ExitAction(Enum):
     NO_ACTION = "NO_ACTION"
     TP15 = "TP15"
+    TP20 = "TP20"
     TP25 = "TP25"
     TP35 = "TP35"
     TP50 = "TP50"
@@ -411,23 +412,28 @@ class LayeredExitSystem:
         }
         
         # 🔥 Jan 23, 2026: MODE-AWARE TP THRESHOLDS (Expert recommendation)
-        # Different TP triggers based on token quality/mode
-        # MODE_A tokens = weak, exit earlier; MODE_C = runners, let them breathe more
-        # 🆕 Feb 20, 2026: TP1 = 25% partial skim, TP2+ = FULL_EXIT (100%)
-        # SELL/defensive exits remain binary (100%). Only profit-taking uses partial.
+        # 🆕 Feb 26, 2026: EXPANDED to 4-level TP ladder for better profit scraping
+        # TP1=20% skim | TP2=15% skim | TP3=15% skim | TP4=FULL EXIT
+        # Regime Guard + trendline authority hold runners — no fixed delays needed
         self.mode_a_thresholds = {
-            25: {'action': ExitAction.TP25, 'cumulative': 25},   # MODE_A: TP1 = 25% skim at +25%
-            40: {'action': ExitAction.FULL_EXIT, 'cumulative': 100},   # MODE_A: TP2 = FULL EXIT at +40%
+            25: {'action': ExitAction.TP20, 'cumulative': 20},    # MODE_A TP1: 20% skim at +25%
+            40: {'action': ExitAction.TP15, 'cumulative': 35},    # MODE_A TP2: 15% skim at +40%
+            60: {'action': ExitAction.TP15, 'cumulative': 50},    # MODE_A TP3: 15% skim at +60%
+            90: {'action': ExitAction.FULL_EXIT, 'cumulative': 100},  # MODE_A TP4: FULL EXIT at +90%
         }
         
         self.mode_b_thresholds = {
-            30: {'action': ExitAction.TP25, 'cumulative': 25},   # MODE_B: TP1 = 25% skim at +30%
-            60: {'action': ExitAction.FULL_EXIT, 'cumulative': 100},   # MODE_B: TP2 = FULL EXIT at +60%
+            30: {'action': ExitAction.TP20, 'cumulative': 20},    # MODE_B TP1: 20% skim at +30%
+            55: {'action': ExitAction.TP15, 'cumulative': 35},    # MODE_B TP2: 15% skim at +55%
+            80: {'action': ExitAction.TP15, 'cumulative': 50},    # MODE_B TP3: 15% skim at +80%
+            120: {'action': ExitAction.FULL_EXIT, 'cumulative': 100}, # MODE_B TP4: FULL EXIT at +120%
         }
         
         self.mode_c_thresholds = {
-            40: {'action': ExitAction.TP25, 'cumulative': 25},   # MODE_C: TP1 = 25% skim at +40%
-            200: {'action': ExitAction.FULL_EXIT, 'cumulative': 100},  # MODE_C: TP2 = FULL EXIT at +200% (runners need room)
+            40: {'action': ExitAction.TP20, 'cumulative': 20},    # MODE_C TP1: 20% skim at +40%
+            80: {'action': ExitAction.TP15, 'cumulative': 35},    # MODE_C TP2: 15% skim at +80%
+            130: {'action': ExitAction.TP15, 'cumulative': 50},   # MODE_C TP3: 15% skim at +130%
+            200: {'action': ExitAction.FULL_EXIT, 'cumulative': 100}, # MODE_C TP4: FULL EXIT at +200% (runners breathe)
         }
         
         # Default thresholds (fallback)
@@ -1471,17 +1477,57 @@ class LayeredExitSystem:
                     # Don't exit - this token has earned trust, wait until it goes negative
                 else:
                     # 🔥 Feb 23, 2026: STRENGTHENED STRUCTURE BREAK with dominant support + trendline authority
+                    # 🔥 Feb 26, 2026: Trendline memory (T002) + Compression detection (T003) + Confidence (T004)
+
                     # Gate 1: Bullish trendline intact = HARD BLOCK (retest, not failure)
-                    _btl_active, _btl_level = self._check_bullish_trendline_active(chart_analysis)
-                    _btl_blocks = _btl_active and current_price > _btl_level * 0.95
+                    # Pass state for trendline memory — preserves TL through short retests
+                    _btl_active, _btl_level = self._check_bullish_trendline_active(chart_analysis, state=state)
+                    
+                    # T004: Confidence-based trendline margin (HIGH confidence = wider margin)
+                    _position_confidence = getattr(state, 'position_confidence', 'MEDIUM')
+                    if _position_confidence == 'HIGH':
+                        _btl_margin = 0.92  # 8% below trendline allowed for HIGH confidence entries
+                    elif _position_confidence == 'LOW':
+                        _btl_margin = 0.97  # Only 3% below trendline for LOW confidence
+                    else:
+                        _btl_margin = 0.95  # Default: 5% margin
+                    
+                    _btl_blocks = _btl_active and current_price > _btl_level * _btl_margin
                     if _btl_blocks:
-                        logger.info(f"📐 [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Bullish trendline intact at {_btl_level:.8f} (retest, not failure)")
+                        logger.info(f"📐 [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED — Bullish TL intact at {_btl_level:.8f} "
+                                    f"(retest, confidence={_position_confidence}, margin={int((1-_btl_margin)*100)}%)")
                         state.hl_break_count = max(0, state.hl_break_count - 1)
                         if hasattr(state, 'structure_break_persist_count'):
                             state.structure_break_persist_count = 0
                         if hasattr(state, 'structure_break_first_seen'):
                             delattr(state, 'structure_break_first_seen')
-                    else:
+
+                    # Gate 1b: Compression state = BLOCK (T003)
+                    # Price compressing against resistance with rising floor = do NOT exit
+                    elif not _btl_blocks:
+                        _is_compressing, _compress_reason = self._detect_compression_state(chart_analysis)
+                        if _is_compressing:
+                            _compress_start = getattr(state, '_compression_start_time', None)
+                            if _compress_start is None:
+                                state._compression_start_time = time.time()
+                                _compress_start = state._compression_start_time
+                            _compress_minutes = (time.time() - _compress_start) / 60.0
+                            if _compress_minutes <= 15:  # Max 15 min compression block
+                                logger.info(f"🔲 [MODE_B] {token_name}: COMPRESSION STATE BLOCK — {_compress_reason} "
+                                            f"({_compress_minutes:.1f}min, max=15min)")
+                                state.hl_break_count = max(0, state.hl_break_count - 1)
+                                if hasattr(state, 'structure_break_persist_count'):
+                                    state.structure_break_persist_count = 0
+                                if hasattr(state, 'structure_break_first_seen'):
+                                    delattr(state, 'structure_break_first_seen')
+                                _btl_blocks = True  # Treat same as TL block for flow below
+                            else:
+                                logger.info(f"⏰ [MODE_B] {token_name}: Compression timeout ({_compress_minutes:.1f}min > 15min) — allowing re-evaluation")
+                        else:
+                            if hasattr(state, '_compression_start_time'):
+                                delattr(state, '_compression_start_time')
+
+                    if not _btl_blocks:
                         # Gate 2: Persistence - require 5+ minutes instead of 3 evaluations
                         if not hasattr(state, 'structure_break_persist_count'):
                             state.structure_break_persist_count = 0
@@ -1504,8 +1550,17 @@ class LayeredExitSystem:
                                 logger.info(f"🏗️ [MODE_B] {token_name}: DOMINANT support at {dom_sup_price:.8f} still holds "
                                           f"(price {((current_price/dom_sup_price-1)*100):.1f}% above, touches={dom_sup_touches}, score={dom_sup_score:.1f})")
                         
-                        persist_threshold = 5
-                        time_threshold_minutes = 5.0
+                        # T004 (Feb 26, 2026): Confidence-based thresholds
+                        _pos_conf = getattr(state, 'position_confidence', 'MEDIUM')
+                        if _pos_conf == 'HIGH':
+                            persist_threshold = 7      # HIGH: needs 7 evals before firing
+                            time_threshold_minutes = 7.0
+                        elif _pos_conf == 'LOW':
+                            persist_threshold = 3      # LOW: fires faster (3 evals)
+                            time_threshold_minutes = 2.0
+                        else:
+                            persist_threshold = 5      # MEDIUM: default 5 evals, 5 min
+                            time_threshold_minutes = 5.0
                         
                         if state.structure_break_persist_count < persist_threshold:
                             logger.info(f"⏳ [MODE_B] {token_name}: Structure break persistence {state.structure_break_persist_count}/{persist_threshold} ({minutes_since_first_break:.1f}min) - waiting")
@@ -2086,15 +2141,19 @@ class LayeredExitSystem:
             if cumulative_tp_pct < tp_config['cumulative']:
                 tp_level = list(thresholds.keys()).index(roi_threshold) + 1
                 
-                # 🆕 Feb 20, 2026: PARTIAL TP FOR TP1, FULL EXIT FOR TP2+
-                # Rule: SELL = always 100%. TP1 = partial skim (20-25%). TP2+ = FULL_EXIT.
-                # This stabilizes equity curve while keeping binary exit for danger/structural exits.
-                if tp_level == 1 and cumulative_tp_pct == 0:
-                    action = ExitAction.TP25
-                    exit_label = "PARTIAL_SKIM (25%)"
-                else:
-                    action = ExitAction.FULL_EXIT
+                # 🆕 Feb 26, 2026: Use action from threshold config directly
+                # TP1=TP20(20% skim), TP2=TP15(15% skim), TP3=TP15(15% skim), TP4=FULL_EXIT
+                # SELL/defensive exits remain binary (100%). Only TPs use partial skims.
+                action = tp_config.get('action', ExitAction.FULL_EXIT)
+                if action == ExitAction.FULL_EXIT:
                     exit_label = "FULL_EXIT (100%)"
+                elif action in (ExitAction.TP20, ExitAction.TP25):
+                    pct = 20 if action == ExitAction.TP20 else 25
+                    exit_label = f"PARTIAL_SKIM ({pct}%)"
+                elif action == ExitAction.TP15:
+                    exit_label = "PARTIAL_SKIM (15%)"
+                else:
+                    exit_label = f"PARTIAL_SKIM ({action.value})"
                 
                 if structure_blocks_tp and current_roi < 150:
                     logger.info(f"🛡️ [{token_name}] TP{tp_level} BLOCKED by structure (EXPANSION + TL intact, ROI +{current_roi:.0f}%)")
@@ -3372,7 +3431,7 @@ class LayeredExitSystem:
                 logger.info(f"🪣 [{token_name}] TREND-FOLLOW STOP-LOSS: {pct_to_sell:.0f}% at {current_roi:.0f}% ROI")
                 return ExitAction.TP25, pct_to_sell, buckets.trend_follow.exit_reason
             
-            if proposed_action in [ExitAction.TP15, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75]:
+            if proposed_action in [ExitAction.TP15, ExitAction.TP20, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75]:
                 logger.info(f"🪣 [{token_name}] TREND_FOLLOW: blocking {proposed_action.value} (non-structural, waiting for trendline break)")
                 return ExitAction.HOLD, 0, f'TREND_FOLLOW: blocking {proposed_action.value} (non-structural)'
         
@@ -3586,15 +3645,26 @@ class LayeredExitSystem:
         
         return state
 
-    def _check_bullish_trendline_active(self, chart_analysis: Dict[str, Any]) -> Tuple[bool, float]:
+    def _check_bullish_trendline_active(self, chart_analysis: Dict[str, Any], state=None) -> Tuple[bool, float]:
+        """
+        Feb 26, 2026: Enhanced with trendline memory (T002).
+        If state is passed, previously confirmed trendlines are remembered even
+        when chart refresh doesn't return them (prevents fake invalidation during retests).
+        """
         diagonal = chart_analysis.get('diagonal_analysis', {})
+        found_level = 0.0
         if isinstance(diagonal, dict) and diagonal.get('ascending_support'):
             trendline = diagonal['ascending_support']
             touches = trendline.get('touches', 0) if isinstance(trendline, dict) else 0
             if touches >= 2:
-                current_value = trendline.get('current_value', 0)
-                logger.debug(f"📐 Bullish TL active (diagonal): {touches} touches, level={current_value:.6f}")
-                return True, current_value
+                current_value = trendline.get('current_value', 0) or trendline.get('expected_level', 0)
+                if current_value > 0:
+                    logger.debug(f"📐 Bullish TL active (diagonal): {touches} touches, level={current_value:.6f}")
+                    if state is not None:
+                        state._confirmed_tl_level = current_value
+                        state._confirmed_tl_time = time.time()
+                    return True, current_value
+                found_level = current_value
         
         candles = chart_analysis.get('candles', [])
         if isinstance(candles, list) and len(candles) >= 5:
@@ -3604,9 +3674,116 @@ class LayeredExitSystem:
                 if higher_low_count >= 3:
                     proxy_level = min(lows[-2:])
                     logger.debug(f"📐 Bullish TL active (proxy): {higher_low_count} higher-lows, proxy level={proxy_level:.6f}")
+                    if state is not None:
+                        state._confirmed_tl_level = proxy_level
+                        state._confirmed_tl_time = time.time()
                     return True, proxy_level
         
+        # Feb 26, 2026: Trendline Memory — if we had a confirmed trendline recently,
+        # don't declare it gone just because one chart refresh didn't detect it.
+        # This prevents AUTISM-style false "no trendline" during healthy retests.
+        if state is not None:
+            confirmed_level = getattr(state, '_confirmed_tl_level', 0)
+            confirmed_time = getattr(state, '_confirmed_tl_time', 0)
+            if confirmed_level > 0 and confirmed_time > 0:
+                age_minutes = (time.time() - confirmed_time) / 60.0
+                current_price = chart_analysis.get('current_price', 0) or confirmed_level
+                if current_price > 0:
+                    distance_pct = abs(current_price - confirmed_level) / current_price * 100
+                    memory_margin = max(6.0, distance_pct * 1.2)  # At least 6%, adaptive above that
+                    if distance_pct <= memory_margin and age_minutes <= 30:
+                        logger.info(f"📐 [TL MEMORY] Trendline preserved at {confirmed_level:.8f} "
+                                    f"(retest, price within {distance_pct:.1f}%, age={age_minutes:.1f}min)")
+                        return True, confirmed_level
+                    elif age_minutes > 30:
+                        state._confirmed_tl_level = 0
+                        state._confirmed_tl_time = 0
+        
         return False, 0.0
+
+    def _detect_compression_state(self, chart_analysis: Dict[str, Any]) -> Tuple[bool, str]:
+        """
+        Feb 26, 2026 (T003): Detect market compression physics — range shrinking + rising support
+        + stable resistance. Works for ascending triangles, wedges, flags, coils.
+        
+        Returns (is_compressing, reason_str).
+        When True: MODE_B exits should be blocked (compression precedes breakout).
+        Has a 15-minute timeout to prevent getting stuck in dead tokens.
+        """
+        candles = chart_analysis.get('candles', [])
+        if not isinstance(candles, list) or len(candles) < 12:
+            return False, "Insufficient candle data for compression check"
+        
+        try:
+            recent = candles[-6:]
+            older = candles[-12:-6]
+            
+            # --- Check 1: Range shrinking ---
+            recent_ranges = []
+            for c in recent:
+                if isinstance(c, dict):
+                    h = c.get('high', 0)
+                    lo = c.get('low', 0)
+                    if h > 0 and lo > 0:
+                        recent_ranges.append(h - lo)
+            
+            older_ranges = []
+            for c in older:
+                if isinstance(c, dict):
+                    h = c.get('high', 0)
+                    lo = c.get('low', 0)
+                    if h > 0 and lo > 0:
+                        older_ranges.append(h - lo)
+            
+            if not recent_ranges or not older_ranges:
+                return False, "No range data available"
+            
+            avg_recent_range = sum(recent_ranges) / len(recent_ranges)
+            avg_older_range = sum(older_ranges) / len(older_ranges)
+            
+            if avg_older_range <= 0:
+                return False, "Zero older range (data error)"
+            
+            range_ratio = avg_recent_range / avg_older_range
+            range_shrinking = range_ratio < 0.65  # Recent range < 65% of older range
+            
+            if not range_shrinking:
+                return False, f"Range not shrinking (ratio={range_ratio:.2f}, need <0.65)"
+            
+            # --- Check 2: Support rising (higher lows in recent candles) ---
+            recent_lows = [c.get('low', 0) for c in recent if isinstance(c, dict) and c.get('low', 0) > 0]
+            if len(recent_lows) < 3:
+                return False, "Insufficient low data"
+            
+            higher_low_count = sum(1 for i in range(1, len(recent_lows)) if recent_lows[i] >= recent_lows[i-1] * 0.99)
+            support_rising = higher_low_count >= 2  # At least 2 of 5 transitions are higher lows
+            
+            if not support_rising:
+                return False, f"Support not rising (HL count={higher_low_count}, need >= 2)"
+            
+            # --- Check 3: Resistance stable (flat ceiling) ---
+            recent_highs = sorted([c.get('high', 0) for c in recent if isinstance(c, dict) and c.get('high', 0) > 0], reverse=True)
+            if len(recent_highs) >= 2:
+                top_high = recent_highs[0]
+                second_high = recent_highs[1]
+                if top_high > 0:
+                    resistance_spread = abs(top_high - second_high) / top_high * 100
+                    resistance_stable = resistance_spread < 8.0  # Highs within 8% = stable ceiling
+                else:
+                    resistance_stable = True
+            else:
+                resistance_stable = True
+            
+            if not resistance_stable:
+                return False, f"Resistance not stable (spread={resistance_spread:.1f}%)"
+            
+            reason = (f"COMPRESSION: range_ratio={range_ratio:.2f}, "
+                      f"higher_lows={higher_low_count}, resistance_stable={resistance_stable}")
+            return True, reason
+            
+        except Exception as e:
+            logger.debug(f"Compression state detection error: {e}")
+            return False, f"Error: {e}"
     
     def _pullback_proximity_classifier(self, current_price: float, chart_analysis: Dict[str, Any]) -> str:
         bullish_tl_active, tl_level = self._check_bullish_trendline_active(chart_analysis)
@@ -3813,6 +3990,7 @@ class LayeredExitSystem:
         """
         percent_map = {
             ExitAction.TP15: 15,
+            ExitAction.TP20: 20,
             ExitAction.TP25: 25,
             ExitAction.TP35: 35,
             ExitAction.TP50: 50,
@@ -3830,7 +4008,7 @@ class LayeredExitSystem:
         # Define exit actions that trigger runner protection (all non-hold actions)
         exit_actions = [
             ExitAction.FULL_EXIT, ExitAction.TP75, ExitAction.TP50, 
-            ExitAction.TP35, ExitAction.TP25, ExitAction.TP15
+            ExitAction.TP35, ExitAction.TP25, ExitAction.TP20, ExitAction.TP15
         ]
         
         # 🔥 Feb 5, 2026: Apply runner tier protection (FIX 2, 3, 7)
@@ -3876,7 +4054,7 @@ class LayeredExitSystem:
                 from regime_guard import RegimePermissionLevel
                 
                 if regime_perm.permission_level == RegimePermissionLevel.BLOCK_EXITS:
-                    is_tp_action = final_action in [ExitAction.TP15, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75]
+                    is_tp_action = final_action in [ExitAction.TP15, ExitAction.TP20, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75]
                     
                     if is_tp_action and not regime_perm.allow_tp:
                         logger.warning(f"🛡️ REGIME GUARD BLOCKED TP: {final_action.value} blocked during {regime_perm.market_phase} (pullback/cooldown)")
@@ -3901,7 +4079,7 @@ class LayeredExitSystem:
         # When the bot says sell, it sells everything
         if final_action == ExitAction.FULL_EXIT:
             final_pct_override = 100
-        elif final_action in [ExitAction.TP15, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75]:
+        elif final_action in [ExitAction.TP15, ExitAction.TP20, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75]:
             final_pct_override = percent_map.get(final_action, 15)
         else:
             final_pct_override = 0
@@ -3966,7 +4144,7 @@ class LayeredExitSystem:
                             decision=DecisionLogger.EXIT_SL,
                             reason=decision.reason
                         )
-                elif decision.action in [ExitAction.TP15, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75]:
+                elif decision.action in [ExitAction.TP15, ExitAction.TP20, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75]:
                     DecisionLogger.log_decision(
                         token_id=token_name,
                         stage=f"EXIT | {layer_name}",
