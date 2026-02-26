@@ -261,7 +261,11 @@ class DeferredEntryDecisionEngine:
         # Extract current data
         current_price = current_data.get('price', 0) or current_data.get('priceUsd', 0)
         current_mc = current_data.get('market_cap', 0) or current_data.get('fdv', 0)
-        current_liquidity = current_data.get('liquidity_usd', 0) or current_data.get('liquidity', {}).get('usd', 0)
+        _liq_raw = current_data.get('liquidity')
+        current_liquidity = (
+            current_data.get('liquidity_usd', 0) or
+            (_liq_raw.get('usd', 0) if isinstance(_liq_raw, dict) else (_liq_raw or 0))
+        )
         current_holders = current_data.get('holders', holders_at_defer)
         
         # Initialize signals
