@@ -1,0 +1,128 @@
+2026-02-27 01:51:46.96
+fe8adb9c
+User
+2026-02-26 16:51:46,966 - pumpfun_security_gate - INFO - 📊 Helius: Got 20 accounts, supply=332562744986914.0
+2026-02-27 01:51:50.26
+fe8adb9c
+User
+2026-02-26 16:51:50,267 - pumpfun_security_gate - INFO - 🔍 Cluster Detection: Tracing 20 holder funding sources (max 20)...
+2026-02-27 01:51:51.60
+fe8adb9c
+User
+2026-02-26 16:51:51,608 - pumpfun_security_gate - WARNING - 🔍 Cluster Detection: Found cluster of 5 wallets from source F2M2Q522... holding 21.5% (threshold=20%)
+2026-02-27 01:51:51.60
+fe8adb9c
+User
+2026-02-26 16:51:51,608 - pumpfun_security_gate - ERROR - 🚨 [TYPE_C COORDINATED] CLUSTER BLOCKED: G7FHa9R6 - 5 wallets from same source hold 21.5% (≥20%)
+2026-02-27 01:51:51.60
+fe8adb9c
+User
+2026-02-26 16:51:51,608 - decision_logger - ERROR - [G7FHa9R6 | SECURITY | CLUSTER | ❌ BLOCK] TYPE_C_COORDINATED: 5 wallets control 21.5% (source: F2M2Q522...)
+2026-02-27 01:51:51.60
+fe8adb9c
+User
+2026-02-26 16:51:51,608 - pumpfun_security_gate - ERROR - 🚨 Source wallet: F2M2Q522nULDFpyyzaqkqqc2wnpjs7rB71KQEcbNxj69
+2026-02-27 01:51:51.60
+fe8adb9c
+User
+2026-02-26 16:51:51,608 - pumpfun_security_gate - ERROR - 🚨 BLOCKING: TYPE C coordinated control - cluster detected (no sell check needed)
+2026-02-27 01:51:51.61
+fe8adb9c
+User
+2026-02-26 16:51:51,608 - pumpfun_security_gate - WARNING - 🚨 CLUSTER DETECTED: G7FHa9R6 - type_c_coordinated_cluster_blocked
+2026-02-27 01:51:51.61
+fe8adb9c
+User
+2026-02-26 16:51:51,609 - pumpfun_security_gate - ERROR - 🚨 SECURITY GATE: G7FHa9R6 REJECTED - type_c_coordinated_cluster_blocked (5.41s)
+2026-02-27 01:51:52.09
+fe8adb9c
+User
+2026-02-26 16:51:52,098 - start_bot - WARNING - 🔍 Blocking check: holders
+2026-02-27 01:51:52.09
+fe8adb9c
+User
+2026-02-26 16:51:52,098 - start_bot - WARNING - 📋 Details: {'cluster_size': 5, 'cluster_percentage': 0.21503035638782958, 'source_wallet': 'F2M2Q522nULDFpyyzaqkqqc2wnpjs7rB71KQEcbNxj69', 'clustered_wallets': ['ANuZkYygM5TUwwARaoT6Wj7JLfawYDKk2VUGRneGuFSq', 'BAEMLfh3fwzpT4ys9fmZaJVRs5pCg1qAGYt3H85xaDmu', 'Bp1c188Dbp2pv1gyS666YKTp4oabjDMYogzAsKx6CrDq', 'GMkF3r9tia7HUg9coHnVHjC8T23XjZdeW2aZK713j9hA', 'Ap7NogwRw9diYdsYn5rRDStVncFEKjZKjrCKBCzzbxDF'], 'threshold_used': 0.2, 'classification': 'TYPE_C_COORDINATED', 'risk': 'TYPE C: Cluster of 5 wallets from same source control 21.5%'}
+2026-02-27 01:51:52.09
+fe8adb9c
+User
+2026-02-26 16:51:52,098 - start_bot - WARNING - ❌ SECURITY VERIFICATION FAILED for retard coin: Security BLOCKED by holders: type_c_coordinated_cluster_blocked (cluster_size=5, cluster_percentage=0.21503035638782958, source_wallet=F2M2Q522nULDFpyyzaqkqqc2wnpjs7rB71KQEcbNxj69)
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,101 - start_bot - INFO - ⏰ DEFER RECHECK: Re-evaluating Axioom - token has aged past 3 minutes
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,101 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Axioom - retry system candidate
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,102 - start_bot - INFO - ⏰ DEFER RECHECK: Re-evaluating Dickcoin - token has aged past 3 minutes
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,102 - start_bot - INFO - 🔍 DEDE EVAL: Dickcoin - running quality gate evaluation
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,102 - start_bot - ERROR - ❌ DEDE ERROR: Axioom - 'float' object has no attribute 'get'
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,102 - start_bot - INFO - 🔄 RETRY CANDIDATE: Re-evaluating Dickcoin - retry system candidate
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,102 - dede - INFO - 🔍 DEDE EVAL: Dickcoin (92g1NYv9dHtw...)
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,102 - start_bot - ERROR - ❌ DEDE ERROR: Dickcoin - 'float' object has no attribute 'get'
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,103 - monitoring_hooks - INFO - ⏱️ Avg discovery time: 0.000s
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,103 - monitoring_hooks - INFO - 🛡️ Rugs blocked: 0
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,103 - monitoring_hooks - INFO - 🔍 Total discoveries: 0
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,103 - monitoring_hooks - INFO - 📊 OPERATIONAL_METRICS_SUMMARY:
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,103 - monitoring_hooks - INFO - 📤 Signals per hour: 0.0
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,103 - monitoring_hooks - INFO - ⚠️ False rejects: 0
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,104 - start_bot - INFO - ⏱️ Waiting 3 minutes before next discovery...
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,103 - monitoring_hooks - INFO - 📊 Total signals sent: 0
+2026-02-27 01:51:52.10
+fe8adb9c
+User
+2026-02-26 16:51:52,104 - monitoring_hooks - INFO - 🚨 Security violations: 0
+2026-02-27 01:54:52.21
+fe8adb9c
+User
+2026-02-26 16:54:52,216 - start_bot - INFO - 🔍 Starting discovery cycle...
+2026-02-27 01:54:52.21
+fe8adb9c
+User
+2026-02-26 16:54:52,217 - start_bot - INFO - 🔄 Reset processed tokens cache - allowing reprocessing
+2026-02-27 01:54:52.21
+fe8adb9c
+User
+2026-02-26 16:54:52,218 - solana_tracker_discovery - INFO - 🎯 Starting Solana Tracker filtered token discovery...
