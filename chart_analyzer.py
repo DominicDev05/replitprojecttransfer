@@ -2780,13 +2780,69 @@ class ChartAnalyzer:
                 
                 is_support = cluster_price < current_price
                 is_resistance = cluster_price > current_price
-                
+
+                # =====================================================================
+                # T001 (Mar 2026): SUPPORT STRENGTH SCORING
+                # Replaces simplistic touch_count with a composite memory score:
+                #   touch_count        — base market memory
+                #   rejection_size     — larger bounces = stronger absorption
+                #   volume_spike       — did buyers show up on touch? (+1 if vol >= 1.5x avg)
+                #   time_spacing       — levels tested over longer windows are more significant
+                #   failed_break_bonus — price broke below then immediately reclaimed = absorption
+                # ATR-adaptive threshold prevents high-volatility tokens from over-triggering
+                # =====================================================================
+                volume_spike_bonus = 1.0 if vol_ratio >= 1.5 else 0.0
+
+                # Time spacing: how spread out are the touches? (in candle indices)
+                indices = [c['index'] for c in cluster]
+                if len(indices) >= 2:
+                    time_spread = (max(indices) - min(indices))
+                    time_spacing_bonus = 0.5 if time_spread >= 10 else 0.0
+                else:
+                    time_spacing_bonus = 0.0
+
+                # Failed break attempts: count instances where price briefly broke below
+                # cluster level but immediately closed back above (absorption behavior)
+                failed_break_bonus = 0.0
+                break_margin = cluster_price * 0.015  # 1.5% tolerance for a "false break"
+                for idx in indices:
+                    lookahead_end = min(idx + 5, len(prices))
+                    look_slice = prices[idx:lookahead_end]
+                    if len(look_slice) >= 2:
+                        min_price = min(look_slice)
+                        if min_price < cluster_price - break_margin:
+                            # Price dipped below — did it recover quickly?
+                            recovery_end = min(idx + 4, len(prices))
+                            if recovery_end > idx + 1 and prices[min(idx + 2, len(prices) - 1)] > cluster_price:
+                                failed_break_bonus += 0.5
+
+                support_strength = (
+                    touch_count
+                    + (avg_reaction * 0.15)      # weighted reaction size contribution
+                    + volume_spike_bonus
+                    + time_spacing_bonus
+                    + min(failed_break_bonus, 1.0)
+                )
+
+                # ATR-adaptive minimum strength threshold
+                recent_atr_pcts = [abs(prices[i] - prices[i-1]) / prices[i-1]
+                                   for i in range(1, min(len(prices), 11))
+                                   if prices[i-1] > 0]
+                recent_atr_pct = (sum(recent_atr_pcts) / len(recent_atr_pcts)) if recent_atr_pcts else 0.03
+                rolling_atr_baseline = 0.03  # 3% baseline for memecoins
+                volatility_factor = max(0.7, min(1.8, recent_atr_pct / rolling_atr_baseline))
+                base_strength_threshold = 2.0
+                required_strength = base_strength_threshold * volatility_factor
+
                 clusters.append({
                     'price': round(cluster_price, 10),
                     'touch_count': touch_count,
                     'avg_reaction_pct': round(avg_reaction, 2),
                     'volume_ratio': round(vol_ratio, 2),
                     'dominance_score': round(dominance_score, 1),
+                    'support_strength': round(support_strength, 2),
+                    'required_strength': round(required_strength, 2),
+                    'is_strong_enough': support_strength >= required_strength,
                     'is_support': is_support,
                     'is_resistance': is_resistance,
                     'type': 'support' if is_support else 'resistance'

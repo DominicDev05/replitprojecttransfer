@@ -97,7 +97,8 @@ class TrackingState:
     # Signal tracking
     last_signal_time: float = 0
     signals_sent: Optional[List[str]] = None  # Track what signals were sent
-    tp_signals_count: int = 0  # Count of TP signals sent (max 3 allowed)
+    tp_signals_count: int = 0  # Count of TP signals sent (no hard cap — monitoring ends at 100% sold)
+    total_sold_pct: float = 0.0  # T005 (Mar 2026): Cumulative % of position sold (0.0–100.0). Monitoring ends when this hits 100.
     worst_drawdown_pct: float = 0.0  # Track worst drawdown from entry for learning classification
     last_ai_decision_time: float = 0  # Track last AI exit decision to avoid spam
     
@@ -287,7 +288,8 @@ class TrackingState:
             return True
         if self.is_expired:
             return True
-        if self.tp_signals_count >= 3:
+        # T005 (Mar 2026): Stop only when 100% of position is sold, not on TP count
+        if self.total_sold_pct >= 100.0:
             return True
         if any("SELL" in signal for signal in self.signals_sent):
             return True

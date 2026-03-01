@@ -177,14 +177,17 @@ def check_monitoring_should_stop(token_address: str, session_id: str = None, ses
                 logger.warning(f"🛑 HISTORICAL STOP: {token_address[:8]}... - SELL signal found{session_info}")
                 return True, StopReason.SELL_SIGNAL
             
-            # SAFETY NET: Check for 3+ TP signals across ALL sessions
+            # SAFETY NET: Check for SELL signal or 100%-sold across ALL sessions
+            # T005 (Mar 2026): Stop only when a SELL fires — not on TP count.
+            # Unlimited TPs allowed until total position is closed.
             total_tp_count = SignalHistory.query.filter(
                 SignalHistory.token_address == token_address,
                 SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3', 'TP_4'])
             ).count()
             
-            if total_tp_count >= 3:
-                logger.warning(f"🛑 HISTORICAL STOP: {token_address[:8]}... - {total_tp_count} TP signals found across sessions")
+            # Historical hard cap retained at 8 TPs as sanity guard (far above practical max of 4-5)
+            if total_tp_count >= 8:
+                logger.warning(f"🛑 HISTORICAL STOP: {token_address[:8]}... - {total_tp_count} TP signals found (sanity cap)")
                 return True, StopReason.MAX_TAKE_PROFITS
             
             # Current session check (fast path for recent signals)
@@ -212,8 +215,9 @@ def check_monitoring_should_stop(token_address: str, session_id: str = None, ses
                     SignalHistory.signal_type.in_(['TP_1', 'TP_2', 'TP_3', 'TP_4'])
                 ).count()
                 
-                if session_tp_count >= 3:
-                    logger.info(f"🛑 CURRENT SESSION STOP: {token_address[:8]}... - 3 TPs in this session")
+                # T005: No session-level TP count stop — only SELL or sanity cap
+                if session_tp_count >= 8:
+                    logger.info(f"🛑 CURRENT SESSION STOP: {token_address[:8]}... - {session_tp_count} TPs (sanity cap)")
                     return True, StopReason.MAX_TAKE_PROFITS
             
             return False, None
@@ -764,23 +768,21 @@ class TokenMonitor:
             if "SELL" in self.state.signals_sent or self.state.status == MonitoringStatus.STOPPED:
                 return
             
-            # 🔥 EXTENDED PASSIVE RUG MONITORING: After 3 TPs, ONLY rug detection (no other signals)
-            # This prevents the QCAT scenario where rug happened after 3 TPs were sent
-            if self.state.tp_signals_count >= 3:
-                # Already hit 3 TPs - extended rug monitoring mode (rugs only, no TP/SELL)
-                # Continue monitoring for rugs for 2 more hours, then stop
-                time_since_last_tp = time.time() - self.state.last_signal_time
-                extended_monitoring_hours = 2.0  # 2 hours of rug protection after 3 TPs
-                
-                if time_since_last_tp > (extended_monitoring_hours * 3600):
-                    logger.info(f"⏰ {self.state.symbol}: Extended rug monitoring complete ({extended_monitoring_hours}h after 3 TPs)")
+            # T005 (Mar 2026): EXTENDED PASSIVE RUG MONITORING after position fully closed
+            # Monitoring only ends when total_sold_pct >= 100 (position fully closed).
+            # Keeping rug detection active post-close is harmless and prevents QCAT scenarios.
+            if getattr(self.state, 'position_fully_closed', False) or getattr(self.state, 'total_sold_pct', 0.0) >= 100.0:
+                # Position is fully closed — only run rug detection, stop all other checks
+                time_since_close = time.time() - (self.state.last_signal_time or time.time())
+                extended_monitoring_hours = 2.0
+                if time_since_close > (extended_monitoring_hours * 3600):
+                    logger.info(f"⏰ {self.state.symbol}: Extended rug monitoring complete ({extended_monitoring_hours}h after full close) — stopping")
                     await self.stop_monitoring(StopReason.MAX_TAKE_PROFITS)
                     return
                 else:
-                    # Still in extended rug monitoring period - skip TP and regular SELL checks
-                    remaining_minutes = ((extended_monitoring_hours * 3600) - time_since_last_tp) / 60
-                    logger.debug(f"🛡️ {self.state.symbol}: Extended rug monitoring active ({remaining_minutes:.0f}min remaining, rugs ONLY)")
-                    return  # Skip TP and regular SELL checks, but rug detection already ran above
+                    remaining_minutes = ((extended_monitoring_hours * 3600) - time_since_close) / 60
+                    logger.debug(f"🛡️ {self.state.symbol}: Position fully closed — rug monitoring only ({remaining_minutes:.0f}min remaining)")
+                    return
             
             # Normal monitoring: Check sell signal conditions FIRST (higher priority than TP)
             await self._check_sell_signals()
@@ -1691,14 +1693,26 @@ class TokenMonitor:
             # Update position tracking BEFORE sending signal
             self.state.take_profits_hit += 1
             self.state.tp_signals_count += 1  # Increment TP signal counter
-            self.state.last_tp_time = time.time()  # 🔥 FIX Jan 3, 2026: Track TP time for cooldown
+            self.state.last_tp_time = time.time()
+
+            # T005 (Mar 2026): Track cumulative sold percentage
+            pct_sold_this_tp = getattr(decision, 'percent_to_exit', 20.0)
+            # Convert from remaining-position % to total-position %
+            already_sold = getattr(self.state, 'total_sold_pct', 0.0)
+            remaining = max(0.0, 100.0 - already_sold)
+            sold_now = remaining * (pct_sold_this_tp / 100.0)
+            self.state.total_sold_pct = min(100.0, already_sold + sold_now)
             
             # 💾 SAVE STATE IMMEDIATELY after increment (prevents state loss on reload)
             self.manager.state_manager.save_state(self.state)
-            logger.info(f"💾 Saved state: {self.state.symbol} tp_signals_count={self.state.tp_signals_count}, last_tp_time={self.state.last_tp_time}")
+            logger.info(f"💾 Saved state: {self.state.symbol} tp_signals_count={self.state.tp_signals_count}, "
+                       f"total_sold_pct={self.state.total_sold_pct:.1f}%, last_tp_time={self.state.last_tp_time}")
             
-            # Check if this is the 4th TP (final one — Feb 26, 2026: expanded from 3 to 4)
-            is_final_tp = (self.state.tp_signals_count >= 4)
+            # T005: Final TP = when position is fully sold (≥100%)
+            is_final_tp = self.state.total_sold_pct >= 99.0  # 99% tolerance for float rounding
+            if is_final_tp:
+                self.state.position_fully_closed = True
+                logger.info(f"🏁 [CLOSED] {self.state.symbol}: Position fully closed — total_sold={self.state.total_sold_pct:.1f}%")
             
             # Send partial take-profit signal with AI reasoning
             await self.manager._send_take_profit_signal(
@@ -1822,10 +1836,16 @@ class TokenMonitor:
             # Update counters
             self.state.take_profits_hit += 1
             self.state.tp_signals_count += 1  # Keep both fields in sync
+
+            # T005: Track total_sold_pct for this fallback exit (25% default)
+            already_sold_fb = getattr(self.state, 'total_sold_pct', 0.0)
+            remaining_fb = max(0.0, 100.0 - already_sold_fb)
+            self.state.total_sold_pct = min(100.0, already_sold_fb + remaining_fb * 0.25)
             
             # 💾 SAVE STATE IMMEDIATELY after increment
             self.manager.state_manager.save_state(self.state)
-            logger.info(f"💾 Saved state: {self.state.symbol} tp_signals_count={self.state.tp_signals_count}")
+            logger.info(f"💾 Saved state: {self.state.symbol} tp_signals_count={self.state.tp_signals_count}, "
+                       f"total_sold_pct={self.state.total_sold_pct:.1f}%")
             
             await self.manager._send_take_profit_signal(
                 self.state,
@@ -2349,9 +2369,9 @@ class TokenMonitor:
             return self.state.stop_reason
         elif self.state.is_expired:
             return StopReason.TIME_EXPIRED
-        # Stop monitoring after 3 TP signals (max allowed)
-        elif self.state.tp_signals_count >= 3:
-            logger.info(f"✅ MONITORING COMPLETE: {self.state.symbol} reached max 3 TP signals - stopping monitoring")
+        # T005: Stop when position is fully sold (100%)
+        elif getattr(self.state, 'total_sold_pct', 0.0) >= 100.0:
+            logger.info(f"🏁 MONITORING COMPLETE: {self.state.symbol} — position 100% sold, stopping")
             return StopReason.MAX_TAKE_PROFITS
         else:
             return StopReason.NO_ACTIVITY

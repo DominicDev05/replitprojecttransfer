@@ -1082,7 +1082,74 @@ class EntryGates:
                 return False, defer_reason
         except Exception as e:
             logger.debug(f"   Context gate error for {token_name}: {e}")
-        
+
+        # =========================================================================
+        # T004 (Mar 2026): TREND DISAGREEMENT FILTER
+        # PEACEMAN pattern: local bullish structure embedded in macro bearish context.
+        # Detects disagreement between local trend (last 10c) and macro trend (30c / 60c).
+        # When disagreement detected: raise context score requirement OR require breakout impulse.
+        # No pattern naming — detect condition only (avoid "wedge", "triangle" labels).
+        # =========================================================================
+        try:
+            candles_for_macro = []
+            if chart_data:
+                candles_for_macro = chart_data.get('candles', [])
+            if not candles_for_macro:
+                candles_for_macro = token_data.get('candles', [])
+
+            if candles_for_macro and len(candles_for_macro) >= 30:
+                closes = [c.get('close', 0) for c in candles_for_macro if c.get('close', 0) > 0]
+                if len(closes) >= 30:
+                    price_now = closes[-1]
+                    price_30c_ago = closes[-30] if len(closes) >= 30 else closes[0]
+                    price_60c_ago = closes[-60] if len(closes) >= 60 else closes[0]
+
+                    macro_bearish_30 = price_now < price_30c_ago
+                    macro_bearish_60 = price_now < price_60c_ago
+
+                    # Local trend: is current bullish? (check context score)
+                    current_bcs = token_data.get('bullish_context_score', 0)
+                    local_trend_bullish = current_bcs >= 1  # at least some bullish signal
+
+                    if local_trend_bullish and macro_bearish_30:
+                        # Detect breakout impulse: volume spike + range expansion + resistance break
+                        impulse_detected = False
+                        if chart_data:
+                            vol_spike = chart_data.get('volume_spike_ratio', 0)
+                            vol_expansion = chart_data.get('volume_expanding', False)
+                            resistance_broken = chart_data.get('resistance_broken', False)
+                            candle_range_expansion = chart_data.get('candle_range_above_atr', False)
+                            if (vol_spike >= 2.0 or vol_expansion) and resistance_broken:
+                                impulse_detected = True
+                                logger.info(f"   🚀 [TREND DISAGREEMENT] {token_name}: Macro bearish but BREAKOUT IMPULSE detected "
+                                           f"(vol_spike={vol_spike:.1f}x, resistance_broken={resistance_broken}) — PASS")
+
+                        macro_bearish_both = macro_bearish_30 and macro_bearish_60
+
+                        if not impulse_detected:
+                            pct_30 = ((price_now - price_30c_ago) / price_30c_ago * 100) if price_30c_ago > 0 else 0
+                            pct_60 = ((price_now - price_60c_ago) / price_60c_ago * 100) if price_60c_ago > 0 else 0
+
+                            if macro_bearish_both:
+                                required_score = 3  # Both 30c and 60c bearish: need score >= 3
+                            else:
+                                required_score = 3  # Only 30c bearish: also raise to 3
+
+                            if current_bcs < required_score:
+                                defer_reason = (
+                                    f"TREND_DISAGREEMENT: local_bullish=True but macro bearish "
+                                    f"(30c={pct_30:+.1f}%{'  60c='+str(round(pct_60,1))+'%' if macro_bearish_60 else ''}) "
+                                    f"— context_score={current_bcs}/4 (need ≥{required_score} or breakout impulse)"
+                                )
+                                logger.warning(f"   ⏳ DEFER (Trend Disagreement): {token_name} - {defer_reason}")
+                                token_data['defer_recheck'] = True
+                                token_data['defer_reason'] = defer_reason
+                                return False, defer_reason
+                            else:
+                                logger.info(f"   ✅ [TREND DISAGREEMENT] {token_name}: Macro bearish but context_score={current_bcs}/4 ≥ {required_score} — PASS")
+        except Exception as e:
+            logger.debug(f"   Trend disagreement filter error for {token_name}: {e}")
+
         return True, ""
     
     def _compute_bullish_context_score(self, token_data: Dict[str, Any],
@@ -3530,26 +3597,24 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
         except Exception as e:
             logger.debug(f"Emerging bearish TL detection failed: {e}")
         
-        # 🔥 Feb 23, 2026: Bearish trendline = HARD BLOCK (not defer)
-        # Bearish trendline with 2+ swing highs = REJECT entry entirely
-        # Only falling knives get deferred. Bearish structure entries are blocked.
-        # Bullish override can ONLY override falling knives, NOT macro bearish trendlines.
+        # T003 (Mar 2026): Bearish trendline = DEFER (never hard block)
+        # User decision: deferring allows DEDE to re-evaluate when the bearish TL breaks.
+        # That breakout moment is often the best entry (DOH Market pattern).
+        # HIGH confidence bearish TL → DEFER immediately.
+        # MODERATE bearish TL → penalize bullish context score by -1 (already done above in detection).
+        # Bullish override with impulse CAN override moderate bearish TL → falls through to normal gates.
         
-        # HARD BLOCK: Bearish trendline or emerging bearish trendline
-        is_bearish_hard_block = is_bearish_entry or is_emerging_bearish_tl
-        
-        if is_bearish_hard_block:
-            if is_emerging_bearish_tl:
-                reason = f"PRE_AI_TIMING_BLOCK: {emerging_tl_reason} → HARD BLOCK (bearish trendline, not deferrable)"
-            else:
-                reason = f"PRE_AI_TIMING_BLOCK: BEARISH TRENDLINE - {max_consecutive_lh} consecutive lower-highs, price below declining MA → HARD BLOCK (pattern: BabyPunch/Pika/CWIF)"
-            
-            # Bullish override does NOT override bearish trendlines - only falling knives
+        # Classify bearish trendline severity
+        is_high_confidence_bearish_tl = is_bearish_entry  # 3+ lower highs + below declining MA
+        is_moderate_bearish_tl = is_emerging_bearish_tl    # 2-point projection system
+
+        if is_high_confidence_bearish_tl:
             if bullish_override:
-                logger.info(f"   ⚠️ [PRE-AI TIMING GATE] {token_name}: Bullish override detected BUT bearish trendline is macro-level → OVERRIDE REJECTED, still blocking")
-            
-            logger.error(f"   🚫 [PRE-AI TIMING GATE | HARD BLOCK] {token_name}: {reason}")
-            
+                # Bullish override (close above resistance + volume expansion) CAN bypass moderate structure
+                logger.info(f"   🚀 [PRE-AI TIMING GATE] {token_name}: Bearish TL but BULLISH OVERRIDE active — deferring for DEDE re-check with bullish signal")
+            reason = (f"PRE_AI_TIMING_DEFER: BEARISH TRENDLINE - {max_consecutive_lh} consecutive lower-highs, "
+                      f"price below declining MA → DEFER (waiting for bearish TL break and reversal)")
+            logger.warning(f"   ⏳ [PRE-AI TIMING GATE | BEARISH TL DEFER] {token_name}: {reason}")
             token_data['pre_ai_timing_gate_analysis'] = {
                 'consecutive_lower_lows': max_consecutive,
                 'consecutive_lower_highs': max_consecutive_lh,
@@ -3563,13 +3628,34 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
                 'volume_expanding': volume_expanding,
                 'is_bearish_entry': is_bearish_entry,
                 'is_emerging_bearish_tl': is_emerging_bearish_tl,
-                'decision': 'HARD_BLOCK'
+                'decision': 'BEARISH_TL_DEFER'
             }
-            token_data['pre_ai_timing_defer'] = False
-            token_data['pre_ai_timing_hard_block'] = True
+            token_data['pre_ai_timing_defer'] = True
+            token_data['pre_ai_timing_hard_block'] = False
             token_data['pre_ai_timing_reason'] = reason
-            
+            token_data['defer_reason'] = reason
+            token_data['defer_recheck'] = True
             return False, reason
+
+        if is_moderate_bearish_tl:
+            if bullish_override:
+                # Volume impulse can override an emerging/moderate bearish TL
+                logger.info(f"   🚀 [PRE-AI TIMING GATE | BULLISH OVERRIDE] {token_name}: Emerging bearish TL BUT bullish impulse override — PASS")
+                token_data['pre_ai_timing_defer'] = False
+            else:
+                reason = (f"PRE_AI_TIMING_DEFER: {emerging_tl_reason} → DEFER (emerging bearish TL, "
+                          f"watching for breakout above projected resistance)")
+                logger.warning(f"   ⏳ [PRE-AI TIMING GATE | BEARISH TL DEFER] {token_name}: {reason}")
+                token_data['pre_ai_timing_gate_analysis'] = {
+                    'is_emerging_bearish_tl': is_emerging_bearish_tl,
+                    'decision': 'EMERGING_BEARISH_TL_DEFER'
+                }
+                token_data['pre_ai_timing_defer'] = True
+                token_data['pre_ai_timing_hard_block'] = False
+                token_data['pre_ai_timing_reason'] = reason
+                token_data['defer_reason'] = reason
+                token_data['defer_recheck'] = True
+                return False, reason
         
         # DEFER: Falling knives only (can be overridden by bullish signals)
         should_defer = is_obvious_falling_knife

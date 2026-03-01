@@ -1475,6 +1475,32 @@ class LayeredExitSystem:
                     # 🔥 Feb 2: Proven winner protection - don't full exit while profitable
                     logger.info(f"🏆 [MODE_B] {token_name}: STRUCTURE BREAK BLOCKED - Proven winner (max +{state.local_high_roi:.1f}%) still profitable at +{current_roi:.1f}%")
                     # Don't exit - this token has earned trust, wait until it goes negative
+
+                elif runner_state and runner_state.tier in [RunnerTier.CONFIRMED_RUNNER, RunnerTier.MOON_CANDIDATE]:
+                    # T006 (Mar 2026): CONFIRMED_RUNNER MODE_B block
+                    # Expert: "This single rule dramatically increases big winners."
+                    # CONFIRMED_RUNNER (ROI ≥ 60%) blocks MODE_B structure break UNLESS
+                    # dominant support ALSO fails simultaneously (not just HL count).
+                    _cr_dom_structure = chart_analysis.get('dominant_structure', {})
+                    _cr_dom_sup = _cr_dom_structure.get('dominant_support', {}) if isinstance(_cr_dom_structure, dict) else {}
+                    _cr_dom_price = _cr_dom_sup.get('price', 0) if isinstance(_cr_dom_sup, dict) else 0
+                    _cr_dom_strength = _cr_dom_sup.get('support_strength', 999) if isinstance(_cr_dom_sup, dict) else 999
+                    _cr_required_str = _cr_dom_sup.get('required_strength', 2.0) if isinstance(_cr_dom_sup, dict) else 2.0
+
+                    # Dominant support failed: price significantly below it AND level is strong
+                    _dom_sup_broken = (_cr_dom_price > 0 and
+                                       current_price < _cr_dom_price * 0.97 and
+                                       _cr_dom_strength >= _cr_required_str)
+
+                    if not _dom_sup_broken:
+                        logger.info(f"🚀 [MODE_B] {token_name}: CONFIRMED_RUNNER BLOCK — "
+                                   f"MODE_B exit disabled (tier={runner_state.tier.value}, "
+                                   f"ROI=+{current_roi:.0f}%). Dominant support intact or weak level.")
+                    else:
+                        logger.warning(f"⚠️ [MODE_B] {token_name}: CONFIRMED_RUNNER but DOMINANT support broke — "
+                                      f"allowing structure break evaluation (dom_sup={_cr_dom_price:.8f})")
+                        # Fall through to standard structure break evaluation below
+
                 else:
                     # 🔥 Feb 23, 2026: STRENGTHENED STRUCTURE BREAK with dominant support + trendline authority
                     # 🔥 Feb 26, 2026: Trendline memory (T002) + Compression detection (T003) + Confidence (T004)
@@ -1538,6 +1564,9 @@ class LayeredExitSystem:
                         minutes_since_first_break = (time.time() - state.structure_break_first_seen) / 60.0
                         
                         # Gate 3: Check DOMINANT support (not minor levels)
+                        # T001 (Mar 2026): Support Strength Scoring — only strong multi-touch
+                        # levels with high market memory can qualify as exit triggers.
+                        # Single-touch fresh levels (Pikachu/DOODENG issue) are ignored.
                         macro_confirms_break = True
                         dominant_structure = chart_analysis.get('dominant_structure', {})
                         if isinstance(dominant_structure, dict) and dominant_structure.get('dominant_support'):
@@ -1545,10 +1574,32 @@ class LayeredExitSystem:
                             dom_sup_price = dom_sup.get('price', 0)
                             dom_sup_touches = dom_sup.get('touches', 0) if isinstance(dom_sup, dict) else 0
                             dom_sup_score = dom_sup.get('dominance_score', 0) if isinstance(dom_sup, dict) else 0
+
+                            # T001: Check support_strength score if available
+                            dom_sup_strength = dom_sup.get('support_strength', None)
+                            dom_sup_required = dom_sup.get('required_strength', 2.0)
+                            # Trendline modifier: require 20% stronger support to exit when TL active
+                            _tl_active_for_strength, _ = self._check_bullish_trendline_active(chart_analysis)
+                            if _tl_active_for_strength:
+                                dom_sup_required *= 1.2
+
+                            support_is_strong_enough = True
+                            if dom_sup_strength is not None:
+                                support_is_strong_enough = dom_sup_strength >= dom_sup_required
+                                if not support_is_strong_enough:
+                                    logger.info(f"📊 [MODE_B] {token_name}: Support strength INSUFFICIENT "
+                                               f"(strength={dom_sup_strength:.1f} < required={dom_sup_required:.1f}) — "
+                                               f"weak 1-touch level, not a valid exit trigger")
+
                             if dom_sup_price > 0 and current_price > dom_sup_price * 1.05:
                                 macro_confirms_break = False
                                 logger.info(f"🏗️ [MODE_B] {token_name}: DOMINANT support at {dom_sup_price:.8f} still holds "
                                           f"(price {((current_price/dom_sup_price-1)*100):.1f}% above, touches={dom_sup_touches}, score={dom_sup_score:.1f})")
+                            elif not support_is_strong_enough:
+                                # Level exists but is too weak (single-touch, no volume reaction)
+                                macro_confirms_break = False
+                                logger.info(f"📊 [MODE_B] {token_name}: Support break BLOCKED — level too weak "
+                                           f"(strength={dom_sup_strength:.1f} < {dom_sup_required:.1f})")
                         
                         # T004 (Feb 26, 2026): Confidence-based thresholds
                         _pos_conf = getattr(state, 'position_confidence', 'MEDIUM')
@@ -1659,17 +1710,58 @@ class LayeredExitSystem:
                 )
             
             if drawdown_from_peak >= max_drawdown:
-                # 🆕 FIX 7 (Feb 20, 2026): Block drawdown exit during EXPANSION unless 70%+ drawdown
-                # Expert guidance: drawdown protection kills winners during healthy pullbacks
-                # Safety override at 70% drawdown catches actual disasters
+                # T002 (Mar 2026): ADAPTIVE PEAK PROFIT PROTECTION
+                # Replace fixed 70% safety override with regime-tier scaling:
+                #   Strong trend (expansion + TL + HH/HL forming) → allow 70% drawdown
+                #   Trendline only (no confirmed expansion)        → allow 50% drawdown
+                #   No trend signals                              → allow 30% drawdown (tighter)
+                # Safety fuse: volume collapse + large bearish candle → override scaling immediately
                 expansion_blocks = False
-                if ignore_support_breaks and drawdown_from_peak < 70:
-                    bullish_tl_active_dd, _ = self._check_bullish_trendline_active(chart_analysis)
-                    if bullish_tl_active_dd:
-                        expansion_blocks = True
-                        logger.info(f"🛡️ [MODE_B] {token_name}: DRAWDOWN EXIT BLOCKED - EXPANSION + bullish TL intact "
-                                   f"(drawdown {drawdown_from_peak:.0f}% < 70% safety override)")
-                        signals.append(f"DRAWDOWN_BLOCKED: EXPANSION phase + TL intact ({drawdown_from_peak:.0f}% < 70%)")
+
+                # Compute trend_strength_factor from current regime
+                bullish_tl_active_dd, _ = self._check_bullish_trendline_active(chart_analysis)
+                hh_hl_forming = chart_analysis.get('higher_highs_count', 0) > 0 and chart_analysis.get('higher_lows_count', 0) > 0
+
+                if ignore_support_breaks and bullish_tl_active_dd and hh_hl_forming:
+                    trend_strength_factor = 1.8   # Full expansion: allow ~70% drawdown
+                    adaptive_dd_threshold = 70.0
+                elif bullish_tl_active_dd:
+                    trend_strength_factor = 1.3   # Trendline only: allow ~50% drawdown
+                    adaptive_dd_threshold = 50.0
+                else:
+                    trend_strength_factor = 0.8   # Weak/no trend: tighten to ~30% drawdown
+                    adaptive_dd_threshold = 30.0
+
+                # Safety fuse: sudden catastrophic collapse overrides all scaling
+                candles = chart_analysis.get('candles', [])
+                _safety_fuse_triggered = False
+                if candles and len(candles) >= 2:
+                    last_candle = candles[-1]
+                    last_vol = last_candle.get('volume', 0)
+                    avg_vol_10 = 0
+                    recent_vols = [c.get('volume', 0) for c in candles[-11:-1] if c.get('volume', 0) > 0]
+                    if recent_vols:
+                        avg_vol_10 = sum(recent_vols) / len(recent_vols)
+                    last_close = last_candle.get('close', 0)
+                    last_open = last_candle.get('open', last_close)
+                    candle_body_pct = abs(last_close - last_open) / last_open if last_open > 0 else 0
+                    _atr_diffs = [abs(candles[-i].get('close', 0) - candles[-i-1].get('close', 0)) / candles[-i-1].get('close', 1)
+                                  for i in range(1, min(len(candles), 6)) if candles[-i-1].get('close', 0) > 0]
+                    _avg_atr_pct = sum(_atr_diffs) / len(_atr_diffs) if _atr_diffs else 0.03
+                    volume_collapsed = last_vol < avg_vol_10 * 0.4 if avg_vol_10 > 0 else False
+                    large_bearish_candle = (last_close < last_open) and (candle_body_pct > 2 * _avg_atr_pct)
+                    if volume_collapsed and large_bearish_candle:
+                        _safety_fuse_triggered = True
+                        logger.warning(f"🚨 [MODE_B] {token_name}: SAFETY FUSE — volume collapse + large bearish candle "
+                                      f"({candle_body_pct:.1%} body > 2×ATR {_avg_atr_pct:.1%}) → disabling adaptive protection")
+
+                if not _safety_fuse_triggered and drawdown_from_peak < adaptive_dd_threshold:
+                    expansion_blocks = True
+                    logger.info(f"🛡️ [MODE_B] {token_name}: DRAWDOWN EXIT BLOCKED - "
+                               f"regime_factor={trend_strength_factor:.1f}, adaptive_threshold={adaptive_dd_threshold:.0f}% "
+                               f"(drawdown {drawdown_from_peak:.0f}% < {adaptive_dd_threshold:.0f}%)")
+                    signals.append(f"DRAWDOWN_BLOCKED: regime_factor={trend_strength_factor:.1f}, "
+                                  f"threshold={adaptive_dd_threshold:.0f}% (drawdown {drawdown_from_peak:.0f}%)")
                 
                 if not expansion_blocks:
                     signals.append(f"DRAWDOWN: {drawdown_from_peak:.0f}% from peak ({state.local_high_roi:.0f}% → {current_roi:.0f}%)")
@@ -3267,16 +3359,39 @@ class LayeredExitSystem:
                     return True, f"CONFIRMED_RUNNER protection: STRUCTURAL EXITS ONLY (blocking {proposed_action.value})", ExitAction.HOLD
         
         # 🔥 FIX 3: MOON_CANDIDATE protection: Moon bag logic
-        # Moon bag ignores ALL normal exit logic - only catastrophic exits allowed
+        # T006 (Mar 2026): Moon bag exits ONLY on triple-confirmation:
+        #   dominant_support broken AND trendline broken AND momentum collapse
+        # User decision: strict triple-confirmation (liquidity is protected at gate level)
         if state.tier == RunnerTier.MOON_CANDIDATE and state.moon_bag_locked:
             # Calculate remaining position after accounting for sold portions
             remaining_position = 1.0 - state.position_sold_pct
             moon_bag_pct = state.moon_bag_percentage  # 15%
-            
+
             if proposed_action == ExitAction.FULL_EXIT:
-                # Instead of full exit, exit 85% (keep 15% moon bag)
-                logger.info(f"🌙 [{token_name}] MOON BAG ACTIVE: Converting FULL_EXIT to 85% exit (15% moon bag locked)")
-                return True, f"MOON_CANDIDATE protection: 15% moon bag locked forever", ExitAction.TP75
+                # Check triple-confirmation before allowing FULL_EXIT on moon bag
+                tl_broken = chart_analysis.get('bullish_trendline_broken', False)
+                # Dominant support broken
+                _mb_dom_structure = chart_analysis.get('dominant_structure', {})
+                _mb_dom_sup = _mb_dom_structure.get('dominant_support', {}) if isinstance(_mb_dom_structure, dict) else {}
+                _mb_dom_price = _mb_dom_sup.get('price', 0) if isinstance(_mb_dom_sup, dict) else 0
+                _mb_strength = _mb_dom_sup.get('support_strength', 999) if isinstance(_mb_dom_sup, dict) else 999
+                _mb_req = _mb_dom_sup.get('required_strength', 2.0) if isinstance(_mb_dom_sup, dict) else 2.0
+                dom_sup_broken = (_mb_dom_price > 0 and current_price < _mb_dom_price * 0.97 and _mb_strength >= _mb_req)
+                # Momentum collapse
+                momentum_collapsed, collapse_reason = self._detect_momentum_collapse(chart_analysis)
+
+                triple_confirmed = tl_broken and dom_sup_broken and momentum_collapsed
+
+                if triple_confirmed:
+                    logger.warning(f"🌙💀 [{token_name}] MOON BAG TRIPLE-CONFIRMATION: "
+                                  f"TL broken={tl_broken}, dom_sup broken={dom_sup_broken}, "
+                                  f"momentum_collapse={momentum_collapsed} → allowing full exit")
+                    return False, "MOON_CANDIDATE: Triple-confirmation failure — moon bag exit allowed", None
+                else:
+                    logger.info(f"🌙 [{token_name}] MOON BAG ACTIVE: FULL_EXIT blocked — "
+                               f"triple-confirmation not met (TL={tl_broken}, dom_sup={dom_sup_broken}, "
+                               f"momentum_collapse={momentum_collapsed}) | {collapse_reason}")
+                    return True, f"MOON_CANDIDATE protection: 15% moon bag — triple-confirmation required", ExitAction.TP75
             
             # For other exit actions, check if we'd go below moon bag threshold
             exit_pct_map = {
@@ -3337,7 +3452,74 @@ class LayeredExitSystem:
         
         logger.warning(f"⚠️ Runner full exit exception triggered: trendline broken + {candles_below_trendline} candles below + volume expanding red")
         return True
-    
+
+    def _detect_momentum_collapse(self, chart_analysis: Dict[str, Any]) -> Tuple[bool, str]:
+        """
+        T006 (Mar 2026): Momentum Collapse Detector for moon bag exits.
+
+        Three-condition confirmation required (all must be true):
+          1. volume_falling:    last 5c avg volume < prior 5c avg by >30% (distribution drying up)
+          2. range_shrinking:   candle high-low range shrinking 3 consecutive candles (energy leaving)
+          3. lower_highs_forming: 2+ lower highs in last 6 candles (momentum ceiling dropping)
+
+        Early warning (logged but not a hard condition):
+          delta_volume:  last candle volume < 40% of 10-candle avg (early distribution signal)
+
+        Returns: (collapse_confirmed: bool, reason: str)
+        """
+        try:
+            candles = chart_analysis.get('candles', [])
+            if not candles or len(candles) < 12:
+                return False, "insufficient_data"
+
+            closes = [c.get('close', 0) for c in candles if c.get('close', 0) > 0]
+            highs = [c.get('high', c.get('close', 0)) for c in candles]
+            lows = [c.get('low', c.get('close', 0)) for c in candles]
+            volumes = [c.get('volume', 0) for c in candles]
+
+            # Condition 1: Volume falling — last 5 vs prior 5
+            vol_last5 = [v for v in volumes[-5:] if v > 0]
+            vol_prior5 = [v for v in volumes[-10:-5] if v > 0]
+            vol_avg_last = sum(vol_last5) / len(vol_last5) if vol_last5 else 0
+            vol_avg_prior = sum(vol_prior5) / len(vol_prior5) if vol_prior5 else 1
+            volume_falling = vol_avg_last < vol_avg_prior * 0.70  # 30% drop
+
+            # Early warning: last candle volume vs 10-period avg
+            recent_vols = [v for v in volumes[-11:-1] if v > 0]
+            avg_vol_10 = sum(recent_vols) / len(recent_vols) if recent_vols else 1
+            last_vol = volumes[-1] if volumes else 0
+            delta_volume_early = last_vol < avg_vol_10 * 0.40
+
+            # Condition 2: Range shrinking — 3 consecutive contracting candles
+            recent_ranges = [abs(highs[i] - lows[i]) for i in range(-4, 0) if i < len(highs)]
+            range_shrinking = (
+                len(recent_ranges) >= 3 and
+                recent_ranges[-1] < recent_ranges[-2] < recent_ranges[-3]
+            )
+
+            # Condition 3: Lower highs forming — 2+ lower highs in last 6 candles
+            last6_highs = [highs[i] for i in range(-6, 0) if abs(i) <= len(highs)]
+            lower_high_count = sum(1 for i in range(1, len(last6_highs)) if last6_highs[i] < last6_highs[i-1])
+            lower_highs_forming = lower_high_count >= 2
+
+            collapse_confirmed = volume_falling and range_shrinking and lower_highs_forming
+
+            details = (f"vol_falling={volume_falling}({vol_avg_last:.0f}<{vol_avg_prior:.0f}), "
+                      f"range_shrinking={range_shrinking}, "
+                      f"lower_highs={lower_highs_forming}({lower_high_count}/5), "
+                      f"delta_vol_early={delta_volume_early}")
+
+            if collapse_confirmed:
+                logger.warning(f"💀 [MOMENTUM COLLAPSE] Confirmed: {details}")
+            elif delta_volume_early:
+                logger.info(f"⚠️ [MOMENTUM COLLAPSE] Early warning (delta_vol): {details}")
+
+            return collapse_confirmed, details
+
+        except Exception as e:
+            logger.debug(f"Momentum collapse detection error: {e}")
+            return False, f"error: {e}"
+
     # =====================================================================
     # 🔥 Feb 6, 2026: BUCKET-BASED EXIT SYSTEM METHODS (Expert-Approved)
     # 40/40/20 position management with structure-driven exits
