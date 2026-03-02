@@ -59,6 +59,13 @@ The system employs a multi-stage pipeline for token discovery, filtering, and an
 -   **Softened Trendline Retest**: Allows retests with proximity and specific conditions.
 -   **Structure-governed TP System**: TPs blocked during expansion with intact trendline unless specific conditions (e.g., ROI velocity collapse) are met. All TPs after TP1 are full exits.
 
+**Entry Gate Architecture Overhaul (Mar 2026)**:
+-   **Per-Gate Rejection Counters** (`entry_gates.py`, `berlin_hourly_scheduler.py`): Every hard block and defer path now increments a named counter. Hourly report shows `🔬 GATE BREAKDOWN` section showing top-6 rejection reasons — permanent observability into the funnel.
+-   **Wyckoff + Continuation API Failure Pass-Through** (`entry_gates.py`): Changed from hard-block to pass-with-flag when candle API returns empty. Intermittent DexPaprika/BirdEye failures no longer permanently kill tokens.
+-   **Linear Regression Slope for Macro Trend** (`entry_gates.py`): Replaced point-to-point comparison (`price_now < price_30c_ago`) with slope computed over 30 candles, normalized by ATR. Correctly classifies healthy pullbacks and sideways coils as neutral. Three tiers: norm_slope ≥ -0.15 skip filter, -0.4 to -0.15 penalty, ≤ -0.4 DEFER.
+-   **Gate Penalty Accumulator / Weighted Scoring** (`entry_gates.py`): Replaced serial AND-chain with accumulated float penalty. UPPER_RANGE_NO_STRUCTURE = +1.0, TREND_DISAGREE moderate = +0.5. penalty ≥ 1.5 → DEFER; penalty ≥ 0.5 → SIZE_DOWN 0.75x + pass to AI. Eliminates filter-stacking collapse (36 → 0 AI analyzed).
+-   **Penalty Decay for Deferred Rechecks** (`entry_gates.py`): When a DEDE token re-enters gates, the penalty multiplier decays as `0.7^(elapsed_min/20)` (min 0.3). Conditions from 20+ minutes ago apply less weight — allows tokens to "redeem" themselves as market conditions evolve.
+
 **Version 26 Analysis Improvements (Mar 2026)**:
 -   **Support Strength Scoring** (`chart_analyzer.py`, `layered_exit_system.py`): Replaces simple touch_count with a composite score: touch_count + rejection_size + volume_spike_on_touch + time_spacing + failed_break_attempts. ATR-adaptive threshold prevents high-volatility tokens from over-triggering. Only levels with sufficient strength can qualify as exit triggers. Fixes Pikachu/DOODENG early exits on single-touch minor levels.
 -   **Adaptive Peak Profit Protection** (`layered_exit_system.py`): Regime-tier scaling replaces fixed 70% override. Strong trend (expansion + TL + HH/HL) allows 70% drawdown, trendline-only allows 50%, no trend tightens to 30%. Safety fuse (volume collapse + large bearish candle) overrides scaling for catastrophic failures. Fixes Dove TP3 firing during healthy retest.

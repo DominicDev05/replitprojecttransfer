@@ -312,7 +312,20 @@ class EntryGates:
         """
         rejection_reasons = []
         hard_block_reasons = []  # 🔥 NEW: Track which rejections are hard blocks
-        gate_penalty = 0  # T002 (Mar 2026): Soft-condition accumulator — final DEFER/PASS decided at end
+        gate_penalty = 0.0  # Mar 2026: Weighted float accumulator — final DEFER/PASS decided at end
+
+        # Penalty decay for deferred rechecks (expert recommendation Mar 2026)
+        # Bearish conditions from 20+ minutes ago are less relevant — allow token to "redeem" itself
+        # Formula: multiplier = 0.7^(elapsed_min / 20) clamped at minimum 0.3
+        import time as _time
+        if token_data.get('is_deferred_recheck') and token_data.get('_defer_discovered_at'):
+            _elapsed_min = (_time.time() - token_data['_defer_discovered_at']) / 60.0
+            penalty_multiplier = max(0.3, 0.7 ** (_elapsed_min / 20.0))
+            if penalty_multiplier < 0.9:
+                logger.info(f"   ⏱️ Deferred recheck: penalty_multiplier={penalty_multiplier:.2f} ({_elapsed_min:.1f}min elapsed)")
+        else:
+            penalty_multiplier = 1.0
+
         token_name = token_data.get('name', 'Unknown')
         
         logger.info(f"🚪 Evaluating entry gates for {token_name}...")
@@ -1155,7 +1168,7 @@ class EntryGates:
                 # T002 (Mar 2026): Changed from early-return DEFER to accumulated penalty
                 # Old behavior: immediately stopped evaluation — all other gates skipped
                 # New behavior: mark penalty, continue evaluating remaining gates, decide at end
-                gate_penalty += 1
+                gate_penalty += 1.0 * penalty_multiplier
                 token_data['upper_range_penalty'] = True
                 token_data['upper_range_penalty_reason'] = (
                     f"UPPER_RANGE: range_pos={range_position:.2f}, context={bullish_context_score}/4"
@@ -1165,7 +1178,7 @@ class EntryGates:
                         metrics_db.add_rejection_reason('DEFER_CONTEXT_GATE')
                     except Exception:
                         pass
-                logger.warning(f"   ⚠️ PENALTY +1 (Upper Range): {token_name} — range={range_position:.2f}, context={bullish_context_score}/4 — continuing evaluation")
+                logger.warning(f"   ⚠️ PENALTY +{1.0*penalty_multiplier:.2f} (Upper Range): {token_name} — range={range_position:.2f}, context={bullish_context_score}/4 — continuing evaluation")
         except Exception as e:
             logger.debug(f"   Context gate error for {token_name}: {e}")
 
@@ -1203,10 +1216,36 @@ class EntryGates:
                     den = sum((i - x_mean) ** 2 for i in range(n))
                     slope_per_candle = (num / den) if den != 0 else 0
                     slope_pct = slope_per_candle / y_mean if y_mean != 0 else 0
-                    token_data['macro_trend_slope_pct'] = slope_pct
 
-                    if local_trend_bullish and slope_pct < -0.0005:
-                        # Token has some local bullish signal but macro slope is declining
+                    # T001 (Mar 2026): ATR normalization — expert recommendation
+                    # slope / ATR_pct makes the threshold adapt to each token's volatility regime.
+                    # A -0.003 slope in a 10%-ATR token = noise. Same slope in a 0.5%-ATR token = real trend.
+                    try:
+                        raw14 = candles_for_macro[-14:] if len(candles_for_macro) >= 14 else candles_for_macro
+                        tr_values = []
+                        for _i in range(1, len(raw14)):
+                            _h = float(raw14[_i].get('high', 0) or 0)
+                            _l = float(raw14[_i].get('low', 0) or 0)
+                            _pc = float(raw14[_i-1].get('close', 0) or 0)
+                            if _h and _l and _pc:
+                                tr_values.append(max(_h - _l, abs(_h - _pc), abs(_l - _pc)))
+                        atr = sum(tr_values) / len(tr_values) if tr_values else 0
+                        atr_pct = atr / y_mean if y_mean > 0 and atr > 0 else 0
+                        normalized_slope = slope_pct / atr_pct if atr_pct > 0 else slope_pct * 500
+                    except Exception:
+                        atr_pct = 0
+                        normalized_slope = slope_pct * 500  # fallback scaling
+
+                    token_data['macro_trend_slope_pct'] = slope_pct
+                    token_data['macro_trend_normalized_slope'] = normalized_slope
+                    token_data['macro_trend_atr_pct'] = atr_pct
+
+                    # Thresholds use normalized_slope — adapts automatically to token volatility
+                    # >= -0.15: slope < 15% of ATR = healthy consolidation → skip filter entirely
+                    # -0.4 to -0.15: slope 15-40% of ATR = mild decline → penalty
+                    # <= -0.4: slope > 40% of ATR = real directional sell-off → DEFER
+                    if local_trend_bullish and normalized_slope < -0.15:
+                        # Token has some local bullish signal but macro slope is meaningfully declining
 
                         # Check for breakout impulse override first (unchanged from before)
                         impulse_detected = False
@@ -1216,34 +1255,37 @@ class EntryGates:
                             resistance_broken = chart_data.get('resistance_broken', False)
                             if (vol_spike >= 2.0 or vol_expansion) and resistance_broken:
                                 impulse_detected = True
-                                logger.info(f"   🚀 [TREND DISAGREE] {token_name}: Slope={slope_pct:.5f} but BREAKOUT IMPULSE detected "
+                                logger.info(f"   🚀 [TREND DISAGREE] {token_name}: norm_slope={normalized_slope:.3f} but BREAKOUT IMPULSE detected "
                                            f"(vol_spike={vol_spike:.1f}x, resistance_broken={resistance_broken}) — PASS")
 
                         if not impulse_detected:
-                            if slope_pct > -0.002:
-                                # MODERATE decline — T002: penalty only, continue evaluating
-                                gate_penalty += 1
+                            if normalized_slope > -0.4:
+                                # MODERATE decline (15-40% of ATR) — penalty only, continue evaluating
+                                _pen = 0.5 * penalty_multiplier
+                                gate_penalty += _pen
                                 token_data['trend_disagree_penalty'] = True
                                 token_data['trend_disagree_slope'] = slope_pct
+                                token_data['trend_disagree_norm'] = normalized_slope
                                 if METRICS_DB_AVAILABLE and metrics_db:
                                     try:
                                         metrics_db.add_rejection_reason('DEFER_TREND_DISAGREE')
                                     except Exception:
                                         pass
-                                logger.warning(f"   ⚠️ PENALTY +1 (Trend Disagree moderate): {token_name} — slope={slope_pct:.5f}, context={current_bcs}/4 — continuing evaluation")
+                                logger.warning(f"   ⚠️ PENALTY +{_pen:.2f} (Trend Disagree moderate): {token_name} — norm_slope={normalized_slope:.3f} (ATR_pct={atr_pct:.4f}), context={current_bcs}/4 — continuing evaluation")
                             else:
-                                # STRONG decline — genuine downtrend, require context or DEFER
+                                # STRONG decline (norm_slope <= -0.4, >40% of ATR) — genuine downtrend
                                 if current_bcs >= 3:
-                                    logger.info(f"   ✅ [TREND DISAGREE] {token_name}: Strong slope={slope_pct:.5f} but context_score={current_bcs}/4 ≥ 3 — PASS")
+                                    logger.info(f"   ✅ [TREND DISAGREE] {token_name}: Strong norm_slope={normalized_slope:.3f} but context_score={current_bcs}/4 ≥ 3 — PASS")
                                 else:
                                     defer_reason = (
-                                        f"TREND_DISAGREEMENT: strong macro downtrend slope={slope_pct:.5f} "
-                                        f"(≤ -0.002/candle), context_score={current_bcs}/4 (need ≥3 or impulse)"
+                                        f"TREND_DISAGREEMENT: strong macro downtrend norm_slope={normalized_slope:.3f} "
+                                        f"(raw={slope_pct:.5f}, ATR_pct={atr_pct:.4f}), context_score={current_bcs}/4 (need ≥3 or impulse)"
                                     )
                                     logger.warning(f"   ⏳ DEFER (Trend Disagree strong): {token_name} - {defer_reason}")
                                     token_data['defer_recheck'] = True
                                     token_data['defer_reason'] = defer_reason
                                     token_data['trend_disagree_slope'] = slope_pct
+                                    token_data['trend_disagree_norm'] = normalized_slope
                                     if METRICS_DB_AVAILABLE and metrics_db:
                                         try:
                                             metrics_db.add_rejection_reason('DEFER_TREND_DISAGREE')
@@ -1252,22 +1294,23 @@ class EntryGates:
                                     return False, defer_reason
                     else:
                         if local_trend_bullish:
-                            logger.info(f"   ✅ [TREND DISAGREE] {token_name}: Slope={slope_pct:.5f} (≥ -0.0005) — flat/positive, filter skipped")
+                            logger.info(f"   ✅ [TREND DISAGREE] {token_name}: norm_slope={normalized_slope:.3f} (≥ -0.15) — consolidation, filter skipped")
         except Exception as e:
             logger.debug(f"   Trend disagreement filter error for {token_name}: {e}")
 
         # =========================================================================
-        # T002 (Mar 2026): FINAL ACCUMULATED GATE PENALTY CHECK
-        # Tokens failing one soft gate → SIZE_DOWN 0.75x, pass to AI.
-        # Tokens failing two soft gates → DEFER (AND-chain collapse prevented).
+        # FINAL ACCUMULATED GATE PENALTY CHECK (Mar 2026)
+        # Weighted floats: upper_range=1.0, trend_disagree=0.5 (×penalty_multiplier for decay)
+        # penalty >= 1.5 → DEFER (both conditions fired, or one severe)
+        # penalty >= 0.5 → SIZE_DOWN 0.75x (one soft condition, pass to AI)
         # Hard blocks are unaffected — this only applies to soft penalty gates.
         # =========================================================================
-        if gate_penalty >= 2:
+        if gate_penalty >= 1.5:
             upper_range = token_data.get('upper_range_penalty', False)
             trend_disagree = token_data.get('trend_disagree_penalty', False)
             defer_reason = (
-                f"GATE_PENALTY_THRESHOLD: accumulated_penalty={gate_penalty} "
-                f"(upper_range={upper_range}, trend_disagree={trend_disagree})"
+                f"GATE_PENALTY_THRESHOLD: accumulated_penalty={gate_penalty:.2f} "
+                f"(upper_range={upper_range}, trend_disagree={trend_disagree}, multiplier={penalty_multiplier:.2f})"
             )
             token_data['defer_recheck'] = True
             token_data['defer_reason'] = defer_reason
@@ -1276,9 +1319,9 @@ class EntryGates:
                     metrics_db.add_rejection_reason('DEFER_GATE_PENALTY')
                 except Exception:
                     pass
-            logger.warning(f"   ⏳ DEFER (Gate Penalty ≥2): {token_name} - {defer_reason}")
+            logger.warning(f"   ⏳ DEFER (Gate Penalty ≥1.5): {token_name} - {defer_reason}")
             return False, defer_reason
-        elif gate_penalty == 1:
+        elif gate_penalty >= 0.5:
             current_size = token_data.get('size_adjustment', 1.0)
             token_data['size_adjustment'] = min(current_size, 0.75)
             token_data['size_down_reasons'] = token_data.get('size_down_reasons', []) + ['GATE_PENALTY']
