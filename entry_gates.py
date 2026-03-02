@@ -312,6 +312,7 @@ class EntryGates:
         """
         rejection_reasons = []
         hard_block_reasons = []  # 🔥 NEW: Track which rejections are hard blocks
+        gate_penalty = 0  # T002 (Mar 2026): Soft-condition accumulator — final DEFER/PASS decided at end
         token_name = token_data.get('name', 'Unknown')
         
         logger.info(f"🚪 Evaluating entry gates for {token_name}...")
@@ -1151,26 +1152,34 @@ class EntryGates:
                         f"range_pos={f'{range_position:.2f}' if range_position is not None else 'N/A'} | {bcs_reason}")
             
             if range_position is not None and range_position > 0.55 and bullish_context_score < 2:
-                defer_reason = (f"UPPER_RANGE_NO_STRUCTURE: range_pos={range_position:.2f} (>{0.55}), "
-                                f"context={bullish_context_score}/4 (need ≥2) | {bcs_reason}")
-                logger.warning(f"   ⏳ DEFER (Upper Range / No Bullish Context): {token_name} - {defer_reason}")
-                token_data['defer_recheck'] = True
-                token_data['defer_reason'] = defer_reason
+                # T002 (Mar 2026): Changed from early-return DEFER to accumulated penalty
+                # Old behavior: immediately stopped evaluation — all other gates skipped
+                # New behavior: mark penalty, continue evaluating remaining gates, decide at end
+                gate_penalty += 1
+                token_data['upper_range_penalty'] = True
+                token_data['upper_range_penalty_reason'] = (
+                    f"UPPER_RANGE: range_pos={range_position:.2f}, context={bullish_context_score}/4"
+                )
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
                         metrics_db.add_rejection_reason('DEFER_CONTEXT_GATE')
                     except Exception:
                         pass
-                return False, defer_reason
+                logger.warning(f"   ⚠️ PENALTY +1 (Upper Range): {token_name} — range={range_position:.2f}, context={bullish_context_score}/4 — continuing evaluation")
         except Exception as e:
             logger.debug(f"   Context gate error for {token_name}: {e}")
 
         # =========================================================================
         # T004 (Mar 2026): TREND DISAGREEMENT FILTER
         # PEACEMAN pattern: local bullish structure embedded in macro bearish context.
-        # Detects disagreement between local trend (last 10c) and macro trend (30c / 60c).
-        # When disagreement detected: raise context score requirement OR require breakout impulse.
-        # No pattern naming — detect condition only (avoid "wedge", "triangle" labels).
+        # Detects disagreement between local trend and macro trend using LINEAR REGRESSION SLOPE.
+        # T001 (Mar 2026): Replaced point-to-point comparison with slope over 30 candles.
+        # Point-to-point fires on ANY consolidation after a pump (even 0.001% pullback = "bearish").
+        # Slope measures the actual direction of the trend window — correctly handles sideways coils.
+        # Three tiers:
+        #   slope_pct >= -0.0005  → flat/positive = healthy pullback → SKIP filter entirely
+        #   -0.002 < slope < -0.0005 → moderate decline → PENALTY +1 (continues evaluation)
+        #   slope <= -0.002        → strong downtrend → DEFER unless impulse override
         # =========================================================================
         try:
             candles_for_macro = []
@@ -1182,67 +1191,98 @@ class EntryGates:
             if candles_for_macro and len(candles_for_macro) >= 30:
                 closes = [c.get('close', 0) for c in candles_for_macro if c.get('close', 0) > 0]
                 if len(closes) >= 30:
-                    price_now = closes[-1]
-                    price_30c_ago = closes[-30] if len(closes) >= 30 else closes[0]
-                    price_60c_ago = closes[-60] if len(closes) >= 60 else closes[0]
-
-                    macro_bearish_30 = price_now < price_30c_ago
-                    macro_bearish_60 = price_now < price_60c_ago
-
-                    # Local trend: is current bullish? (check context score)
                     current_bcs = token_data.get('bullish_context_score', 0)
-                    local_trend_bullish = current_bcs >= 1  # at least some bullish signal
+                    local_trend_bullish = current_bcs >= 1
 
-                    if local_trend_bullish and macro_bearish_30:
-                        # T002 (Mar 2026): Magnitude check — skip filter for consolidation noise
-                        pct_below_30 = ((price_30c_ago - price_now) / price_30c_ago * 100) if price_30c_ago > 0 else 0
+                    # T001: Compute linear regression slope over last 30 candles
+                    c30 = closes[-30:]
+                    n = len(c30)
+                    x_mean = (n - 1) / 2.0
+                    y_mean = sum(c30) / n
+                    num = sum((i - x_mean) * (c30[i] - y_mean) for i in range(n))
+                    den = sum((i - x_mean) ** 2 for i in range(n))
+                    slope_per_candle = (num / den) if den != 0 else 0
+                    slope_pct = slope_per_candle / y_mean if y_mean != 0 else 0
+                    token_data['macro_trend_slope_pct'] = slope_pct
 
-                        if pct_below_30 < 3.0:
-                            # Less than 3% below 30-min price = normal consolidation, not a macro trend
-                            logger.info(f"   ✅ [TREND DISAGREEMENT] {token_name}: Macro bearish only {pct_below_30:.1f}% (< 3%) — consolidation noise, SKIP filter")
-                        else:
-                            # Detect breakout impulse: volume spike + range expansion + resistance break
-                            impulse_detected = False
-                            if chart_data:
-                                vol_spike = chart_data.get('volume_spike_ratio', 0)
-                                vol_expansion = chart_data.get('volume_expanding', False)
-                                resistance_broken = chart_data.get('resistance_broken', False)
-                                if (vol_spike >= 2.0 or vol_expansion) and resistance_broken:
-                                    impulse_detected = True
-                                    logger.info(f"   🚀 [TREND DISAGREEMENT] {token_name}: Macro bearish but BREAKOUT IMPULSE detected "
-                                               f"(vol_spike={vol_spike:.1f}x, resistance_broken={resistance_broken}) — PASS")
+                    if local_trend_bullish and slope_pct < -0.0005:
+                        # Token has some local bullish signal but macro slope is declining
 
-                            macro_bearish_both = macro_bearish_30 and macro_bearish_60
+                        # Check for breakout impulse override first (unchanged from before)
+                        impulse_detected = False
+                        if chart_data:
+                            vol_spike = chart_data.get('volume_spike_ratio', 0)
+                            vol_expansion = chart_data.get('volume_expanding', False)
+                            resistance_broken = chart_data.get('resistance_broken', False)
+                            if (vol_spike >= 2.0 or vol_expansion) and resistance_broken:
+                                impulse_detected = True
+                                logger.info(f"   🚀 [TREND DISAGREE] {token_name}: Slope={slope_pct:.5f} but BREAKOUT IMPULSE detected "
+                                           f"(vol_spike={vol_spike:.1f}x, resistance_broken={resistance_broken}) — PASS")
 
-                            if not impulse_detected:
-                                pct_30 = ((price_now - price_30c_ago) / price_30c_ago * 100) if price_30c_ago > 0 else 0
-                                pct_60 = ((price_now - price_60c_ago) / price_60c_ago * 100) if price_60c_ago > 0 else 0
-
-                                # T002 (Mar 2026): Tiered required_score by magnitude
-                                if pct_below_30 < 10.0 and not macro_bearish_60:
-                                    required_score = 2  # Mild 30c-only bearish: same as standard context gate
+                        if not impulse_detected:
+                            if slope_pct > -0.002:
+                                # MODERATE decline — T002: penalty only, continue evaluating
+                                gate_penalty += 1
+                                token_data['trend_disagree_penalty'] = True
+                                token_data['trend_disagree_slope'] = slope_pct
+                                if METRICS_DB_AVAILABLE and metrics_db:
+                                    try:
+                                        metrics_db.add_rejection_reason('DEFER_TREND_DISAGREE')
+                                    except Exception:
+                                        pass
+                                logger.warning(f"   ⚠️ PENALTY +1 (Trend Disagree moderate): {token_name} — slope={slope_pct:.5f}, context={current_bcs}/4 — continuing evaluation")
+                            else:
+                                # STRONG decline — genuine downtrend, require context or DEFER
+                                if current_bcs >= 3:
+                                    logger.info(f"   ✅ [TREND DISAGREE] {token_name}: Strong slope={slope_pct:.5f} but context_score={current_bcs}/4 ≥ 3 — PASS")
                                 else:
-                                    required_score = 3  # Severe (>10% below OR both 30c+60c bearish): strict
-
-                                if current_bcs < required_score:
                                     defer_reason = (
-                                        f"TREND_DISAGREEMENT: local_bullish=True but macro bearish "
-                                        f"(30c={pct_30:+.1f}%{('  60c='+str(round(pct_60,1))+'%') if macro_bearish_60 else ''}) "
-                                        f"magnitude={pct_below_30:.1f}% — context_score={current_bcs}/4 (need ≥{required_score} or breakout impulse)"
+                                        f"TREND_DISAGREEMENT: strong macro downtrend slope={slope_pct:.5f} "
+                                        f"(≤ -0.002/candle), context_score={current_bcs}/4 (need ≥3 or impulse)"
                                     )
-                                    logger.warning(f"   ⏳ DEFER (Trend Disagreement): {token_name} - {defer_reason}")
+                                    logger.warning(f"   ⏳ DEFER (Trend Disagree strong): {token_name} - {defer_reason}")
                                     token_data['defer_recheck'] = True
                                     token_data['defer_reason'] = defer_reason
+                                    token_data['trend_disagree_slope'] = slope_pct
                                     if METRICS_DB_AVAILABLE and metrics_db:
                                         try:
                                             metrics_db.add_rejection_reason('DEFER_TREND_DISAGREE')
                                         except Exception:
                                             pass
                                     return False, defer_reason
-                                else:
-                                    logger.info(f"   ✅ [TREND DISAGREEMENT] {token_name}: Macro bearish {pct_below_30:.1f}% but context_score={current_bcs}/4 ≥ {required_score} — PASS")
+                    else:
+                        if local_trend_bullish:
+                            logger.info(f"   ✅ [TREND DISAGREE] {token_name}: Slope={slope_pct:.5f} (≥ -0.0005) — flat/positive, filter skipped")
         except Exception as e:
             logger.debug(f"   Trend disagreement filter error for {token_name}: {e}")
+
+        # =========================================================================
+        # T002 (Mar 2026): FINAL ACCUMULATED GATE PENALTY CHECK
+        # Tokens failing one soft gate → SIZE_DOWN 0.75x, pass to AI.
+        # Tokens failing two soft gates → DEFER (AND-chain collapse prevented).
+        # Hard blocks are unaffected — this only applies to soft penalty gates.
+        # =========================================================================
+        if gate_penalty >= 2:
+            upper_range = token_data.get('upper_range_penalty', False)
+            trend_disagree = token_data.get('trend_disagree_penalty', False)
+            defer_reason = (
+                f"GATE_PENALTY_THRESHOLD: accumulated_penalty={gate_penalty} "
+                f"(upper_range={upper_range}, trend_disagree={trend_disagree})"
+            )
+            token_data['defer_recheck'] = True
+            token_data['defer_reason'] = defer_reason
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.add_rejection_reason('DEFER_GATE_PENALTY')
+                except Exception:
+                    pass
+            logger.warning(f"   ⏳ DEFER (Gate Penalty ≥2): {token_name} - {defer_reason}")
+            return False, defer_reason
+        elif gate_penalty == 1:
+            current_size = token_data.get('size_adjustment', 1.0)
+            token_data['size_adjustment'] = min(current_size, 0.75)
+            token_data['size_down_reasons'] = token_data.get('size_down_reasons', []) + ['GATE_PENALTY']
+            logger.info(f"   ⚠️ Gate penalty 1/2 — passing to AI with SIZE_DOWN 0.75x ({token_name})")
 
         return True, ""
     
