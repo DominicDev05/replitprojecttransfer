@@ -213,6 +213,17 @@ class BerlinHourlyScheduler:
         next_hour = (hour_slot + timedelta(hours=1))
         next_report_time = next_hour.strftime('%H:%M:%S')
         
+        # Build gate breakdown section from rejected_reasons if tokens were evaluated but dropped
+        gate_breakdown_text = ""
+        rejected_reasons = stats.get('rejected_reasons', {})
+        social_passed = stats.get('social_passed', 0)
+        ai_analyzed = stats.get('ai_analyzed', 0)
+        tokens_blocked = social_passed - ai_analyzed
+        if rejected_reasons and tokens_blocked > 0:
+            sorted_reasons = sorted(rejected_reasons.items(), key=lambda x: x[1], reverse=True)[:6]
+            gate_lines = "\n".join(f"   {label}: {count}" for label, count in sorted_reasons)
+            gate_breakdown_text = f"\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n🔬 GATE BREAKDOWN ({social_passed} evaluated → {ai_analyzed} passed):\n{gate_lines}\n"
+
         # Build funnel-based report using DATABASE stats and HOUR SLOT time
         report = f"""📊 HOURLY PIPELINE REPORT
 ⏰ {hour_slot.strftime('%Y-%m-%d %H:%M')}
@@ -233,7 +244,7 @@ class BerlinHourlyScheduler:
 🤖 AI Analyzed: {stats['ai_analyzed']} tokens
     ↓
 📤 Signals Sent: {stats['total_signals']} signals
-
+{gate_breakdown_text}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 🚀 SIGNAL BREAKDOWN:

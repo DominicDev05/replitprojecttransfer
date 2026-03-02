@@ -330,6 +330,11 @@ class EntryGates:
             rejection_reasons.append(regime_reason)
             hard_block_reasons.append(regime_reason)
             logger.warning(f"   🛑 HARD BLOCK (Live Regime): {token_name} - {regime} - No signal will be sent")
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.add_rejection_reason('LIVE_REGIME')
+                except Exception:
+                    pass
         else:
             logger.info(f"   ✅ Live Regime [{token_name}]: {regime}")
         
@@ -346,6 +351,11 @@ class EntryGates:
             rejection_reasons.append(lifetime_pnd_reason)
             hard_block_reasons.append(lifetime_pnd_reason)
             logger.warning(f"   🛑 HARD BLOCK (Lifetime P&D): {token_name} - {lifetime_pnd_reason} - No signal will be sent")
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.add_rejection_reason('PND_LIFETIME')
+                except Exception:
+                    pass
         else:
             logger.info(f"   ✅ Lifetime P&D Check [{token_name}]: PASS")
         
@@ -411,6 +421,11 @@ class EntryGates:
             if 'NO_STRUCTURE' in structure_reason or 'PURE_PUMP' in structure_reason:
                 hard_block_reasons.append(structure_reason)
                 logger.warning(f"   🛑 HARD BLOCK (Structure): {token_name} - No signal will be sent")
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('STRUCTURE')
+                    except Exception:
+                        pass
         
         # Gate 6: Wyckoff-Lite Structure Gate (🔥 HARD BLOCK - pump-dump detection is critical)
         candle_data = token_data.get('candle_data') or (chart_data.get('candle_data') if chart_data else None)
@@ -421,6 +436,17 @@ class EntryGates:
             if 'WYCKOFF_BLOCK' in wyckoff_result[1] or 'WYCKOFF_ERROR' in wyckoff_result[1]:
                 hard_block_reasons.append(wyckoff_result[1])
                 logger.warning(f"   🛑 HARD BLOCK (Wyckoff): {token_name} - No signal will be sent")
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('WYCKOFF')
+                    except Exception:
+                        pass
+            elif 'WYCKOFF_NO_DATA' in wyckoff_result[1]:
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('WYCKOFF_NO_DATA')
+                    except Exception:
+                        pass
         
         # Gate 7: RSI Overbought Gate (🔧 Jan 22, 2026: Now SOFT PASS with SIZE_DOWN)
         # RSI > 80 no longer blocks - applies SIZE_DOWN 0.5x instead
@@ -438,6 +464,12 @@ class EntryGates:
             # 🔥 HARD block - Continuation gate failure blocks ALL signals
             hard_block_reasons.append(continuation_result[1])
             logger.warning(f"   🛑 HARD BLOCK (Continuation): {token_name} - No signal will be sent")
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    label = 'CONTINUATION_NO_DATA' if 'CONTINUATION_NO_DATA' in continuation_result[1] else 'CONTINUATION'
+                    metrics_db.add_rejection_reason(label)
+                except Exception:
+                    pass
         
         # Gate 9: Pump Speed Gate (🔥 HARD BLOCK - vertical pump = dump imminent)
         pump_speed_result = self._check_pump_speed(candle_data, token_data, chart_data)
@@ -446,6 +478,11 @@ class EntryGates:
             # 🔥 HARD block - Pump speed gate failure blocks ALL signals
             hard_block_reasons.append(pump_speed_result[1])
             logger.warning(f"   🛑 HARD BLOCK (Pump Speed): {token_name} - No signal will be sent")
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.add_rejection_reason('PUMP_SPEED')
+                except Exception:
+                    pass
         
         # Gate 10: Past Pump Gate (🔥 HARD BLOCK - Jan 9, 2026) - Expert recommendation
         # KAMIYO, BLACKFISH, GREENLAND, FREN, NIGGAWHALE failed because of post-pump entries
@@ -454,6 +491,11 @@ class EntryGates:
             rejection_reasons.append(past_pump_result[1])
             hard_block_reasons.append(past_pump_result[1])
             logger.warning(f"   🛑 HARD BLOCK (Past Pump): {token_name} - No signal will be sent")
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.add_rejection_reason('PAST_PUMP')
+                except Exception:
+                    pass
         
         # Gate 11: P&D History Gate (🔥 HARD BLOCK - Jan 9, 2026) - Expert recommendation
         # GREENLAND, FREN, NIGGAWHALE had previous pump-and-dump patterns
@@ -462,6 +504,11 @@ class EntryGates:
             rejection_reasons.append(pnd_history_result[1])
             hard_block_reasons.append(pnd_history_result[1])
             logger.warning(f"   🛑 HARD BLOCK (P&D History): {token_name} - No signal will be sent")
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.add_rejection_reason('PND_HISTORY')
+                except Exception:
+                    pass
         
         # =========================================================================
         # 🔥 GATE 12: FALLING KNIFE DETECTION (Jan 28, 2026) - Expert analysis
@@ -480,10 +527,20 @@ class EntryGates:
                 token_data['defer_reason'] = falling_knife_reason
                 token_data['token_state'] = 'FALLING_KNIFE'
                 logger.info(f"   🔪 DEFER (Falling Knife): {token_name} - {falling_knife_reason}")
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('DEFER_FALLING_KNIFE')
+                    except Exception:
+                        pass
             else:
                 # Shouldn't happen but handle hard block case
                 hard_block_reasons.append(falling_knife_reason)
                 logger.warning(f"   🛑 HARD BLOCK (Falling Knife): {token_name} - No signal will be sent")
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('FALLING_KNIFE')
+                    except Exception:
+                        pass
         
         # =========================================================================
         # Feb 19, 2026: PROJECTED BEARISH TRENDLINE GATE
@@ -503,6 +560,11 @@ class EntryGates:
                     token_data['defer_reason'] = defer_reason
                     token_data['projected_bearish_tl'] = True
                     logger.warning(f"   📐 DEFER (Projected Bearish TL): {token_name} - {defer_reason}")
+                    if METRICS_DB_AVAILABLE and metrics_db:
+                        try:
+                            metrics_db.add_rejection_reason('DEFER_PROJ_TL')
+                        except Exception:
+                            pass
         except Exception as e:
             logger.debug(f"Projected structure detector unavailable: {e}")
         
@@ -519,6 +581,11 @@ class EntryGates:
             rejection_reasons.append(structure_reason)
             hard_block_reasons.append(structure_reason)
             logger.warning(f"   🛑 HARD BLOCK (Structure State): {token_name} - {structure_type} - No signal will be sent")
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.add_rejection_reason('STRUCTURE_TYPE')
+                except Exception:
+                    pass
         else:
             logger.info(f"   ✅ Structure State Machine [{token_name}]: {structure_type}")
         
@@ -557,6 +624,11 @@ class EntryGates:
                 rejection_reasons.append(dead_token_result[1])
                 hard_block_reasons.append(dead_token_result[1])
                 logger.warning(f"   🛑 HARD BLOCK (Dead Token): {token_name} - {dead_token_result[1]}")
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('DEAD_TOKEN')
+                    except Exception:
+                        pass
             
             # Gate 14: Straight Line Pump Check (for EARLY/CORE zones)
             if age_zone in ["EARLY_ZONE", "CORE_ZONE"]:
@@ -565,6 +637,11 @@ class EntryGates:
                     rejection_reasons.append(straight_line_result[1])
                     hard_block_reasons.append(straight_line_result[1])
                     logger.warning(f"   🛑 HARD BLOCK (Straight Line): {token_name} - {straight_line_result[1]}")
+                    if METRICS_DB_AVAILABLE and metrics_db:
+                        try:
+                            metrics_db.add_rejection_reason('STRAIGHT_LINE')
+                        except Exception:
+                            pass
             
             # Gate 15: Compute Ignition Score (if no hard blocks so far)
             if len(hard_block_reasons) == 0:
@@ -1079,6 +1156,11 @@ class EntryGates:
                 logger.warning(f"   ⏳ DEFER (Upper Range / No Bullish Context): {token_name} - {defer_reason}")
                 token_data['defer_recheck'] = True
                 token_data['defer_reason'] = defer_reason
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('DEFER_CONTEXT_GATE')
+                    except Exception:
+                        pass
                 return False, defer_reason
         except Exception as e:
             logger.debug(f"   Context gate error for {token_name}: {e}")
@@ -1112,41 +1194,53 @@ class EntryGates:
                     local_trend_bullish = current_bcs >= 1  # at least some bullish signal
 
                     if local_trend_bullish and macro_bearish_30:
-                        # Detect breakout impulse: volume spike + range expansion + resistance break
-                        impulse_detected = False
-                        if chart_data:
-                            vol_spike = chart_data.get('volume_spike_ratio', 0)
-                            vol_expansion = chart_data.get('volume_expanding', False)
-                            resistance_broken = chart_data.get('resistance_broken', False)
-                            candle_range_expansion = chart_data.get('candle_range_above_atr', False)
-                            if (vol_spike >= 2.0 or vol_expansion) and resistance_broken:
-                                impulse_detected = True
-                                logger.info(f"   🚀 [TREND DISAGREEMENT] {token_name}: Macro bearish but BREAKOUT IMPULSE detected "
-                                           f"(vol_spike={vol_spike:.1f}x, resistance_broken={resistance_broken}) — PASS")
+                        # T002 (Mar 2026): Magnitude check — skip filter for consolidation noise
+                        pct_below_30 = ((price_30c_ago - price_now) / price_30c_ago * 100) if price_30c_ago > 0 else 0
 
-                        macro_bearish_both = macro_bearish_30 and macro_bearish_60
+                        if pct_below_30 < 3.0:
+                            # Less than 3% below 30-min price = normal consolidation, not a macro trend
+                            logger.info(f"   ✅ [TREND DISAGREEMENT] {token_name}: Macro bearish only {pct_below_30:.1f}% (< 3%) — consolidation noise, SKIP filter")
+                        else:
+                            # Detect breakout impulse: volume spike + range expansion + resistance break
+                            impulse_detected = False
+                            if chart_data:
+                                vol_spike = chart_data.get('volume_spike_ratio', 0)
+                                vol_expansion = chart_data.get('volume_expanding', False)
+                                resistance_broken = chart_data.get('resistance_broken', False)
+                                if (vol_spike >= 2.0 or vol_expansion) and resistance_broken:
+                                    impulse_detected = True
+                                    logger.info(f"   🚀 [TREND DISAGREEMENT] {token_name}: Macro bearish but BREAKOUT IMPULSE detected "
+                                               f"(vol_spike={vol_spike:.1f}x, resistance_broken={resistance_broken}) — PASS")
 
-                        if not impulse_detected:
-                            pct_30 = ((price_now - price_30c_ago) / price_30c_ago * 100) if price_30c_ago > 0 else 0
-                            pct_60 = ((price_now - price_60c_ago) / price_60c_ago * 100) if price_60c_ago > 0 else 0
+                            macro_bearish_both = macro_bearish_30 and macro_bearish_60
 
-                            if macro_bearish_both:
-                                required_score = 3  # Both 30c and 60c bearish: need score >= 3
-                            else:
-                                required_score = 3  # Only 30c bearish: also raise to 3
+                            if not impulse_detected:
+                                pct_30 = ((price_now - price_30c_ago) / price_30c_ago * 100) if price_30c_ago > 0 else 0
+                                pct_60 = ((price_now - price_60c_ago) / price_60c_ago * 100) if price_60c_ago > 0 else 0
 
-                            if current_bcs < required_score:
-                                defer_reason = (
-                                    f"TREND_DISAGREEMENT: local_bullish=True but macro bearish "
-                                    f"(30c={pct_30:+.1f}%{'  60c='+str(round(pct_60,1))+'%' if macro_bearish_60 else ''}) "
-                                    f"— context_score={current_bcs}/4 (need ≥{required_score} or breakout impulse)"
-                                )
-                                logger.warning(f"   ⏳ DEFER (Trend Disagreement): {token_name} - {defer_reason}")
-                                token_data['defer_recheck'] = True
-                                token_data['defer_reason'] = defer_reason
-                                return False, defer_reason
-                            else:
-                                logger.info(f"   ✅ [TREND DISAGREEMENT] {token_name}: Macro bearish but context_score={current_bcs}/4 ≥ {required_score} — PASS")
+                                # T002 (Mar 2026): Tiered required_score by magnitude
+                                if pct_below_30 < 10.0 and not macro_bearish_60:
+                                    required_score = 2  # Mild 30c-only bearish: same as standard context gate
+                                else:
+                                    required_score = 3  # Severe (>10% below OR both 30c+60c bearish): strict
+
+                                if current_bcs < required_score:
+                                    defer_reason = (
+                                        f"TREND_DISAGREEMENT: local_bullish=True but macro bearish "
+                                        f"(30c={pct_30:+.1f}%{('  60c='+str(round(pct_60,1))+'%') if macro_bearish_60 else ''}) "
+                                        f"magnitude={pct_below_30:.1f}% — context_score={current_bcs}/4 (need ≥{required_score} or breakout impulse)"
+                                    )
+                                    logger.warning(f"   ⏳ DEFER (Trend Disagreement): {token_name} - {defer_reason}")
+                                    token_data['defer_recheck'] = True
+                                    token_data['defer_reason'] = defer_reason
+                                    if METRICS_DB_AVAILABLE and metrics_db:
+                                        try:
+                                            metrics_db.add_rejection_reason('DEFER_TREND_DISAGREE')
+                                        except Exception:
+                                            pass
+                                    return False, defer_reason
+                                else:
+                                    logger.info(f"   ✅ [TREND DISAGREEMENT] {token_name}: Macro bearish {pct_below_30:.1f}% but context_score={current_bcs}/4 ≥ {required_score} — PASS")
         except Exception as e:
             logger.debug(f"   Trend disagreement filter error for {token_name}: {e}")
 
@@ -1471,13 +1565,21 @@ class EntryGates:
                 token_data['wyckoff_quality'] = None
                 return True, ""  # PASS with warning for new tokens
             else:
-                # Old tokens with no candle data = suspicious, block
-                reason = "WYCKOFF_NO_DATA: Cannot assess structure without candle data - BLOCKED for safety"
-                logger.warning(f"   🚫 Wyckoff Gate [{token_name}]: {reason}")
-                token_data['wyckoff_blocked_no_data'] = True
+                # T003 (Mar 2026): Changed from hard-block to pass-through
+                # Old behavior: permanent hard block on candle API failure (kills tokens on API glitches)
+                # New behavior: pass through with missing-data flag — let AI evaluate with what it has
+                reason = "WYCKOFF_NO_DATA: candle API unavailable, passing through with flag"
+                logger.warning(f"   ⚠️ Wyckoff Gate [{token_name}]: candle API empty (age={token_age_minutes:.0f}min) — PASS WITH FLAG (not blocking on API failure)")
+                token_data['wyckoff_no_data'] = True
+                token_data['wyckoff_blocked_no_data'] = False
                 token_data['wyckoff_score'] = None
                 token_data['wyckoff_quality'] = None
-                return False, reason
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('WYCKOFF_NO_DATA')
+                    except Exception:
+                        pass
+                return True, ""
         
         token_name = token_data.get('name', 'Unknown')
         
@@ -1670,11 +1772,19 @@ class EntryGates:
                 token_data['continuation_gate_no_data_passed'] = True
                 return True, ""  # PASS with warning for new tokens
             else:
-                # Old tokens with no candle data = suspicious, block
-                reason = "CONTINUATION_NO_DATA: Cannot assess pump/reset structure without candle data - BLOCKED for safety"
-                logger.warning(f"   🚫 Continuation Gate [{token_name}]: {reason}")
-                token_data['continuation_gate_blocked_no_data'] = True
-                return False, reason
+                # T003 (Mar 2026): Changed from hard-block to pass-through
+                # Old behavior: permanent hard block on candle API failure (kills tokens on API glitches)
+                # New behavior: pass through with missing-data flag — let AI evaluate with what it has
+                logger.warning(f"   ⚠️ Continuation Gate [{token_name}]: candle API empty (age={token_age_minutes:.0f}min) — PASS WITH FLAG (not blocking on API failure)")
+                token_data['continuation_no_data'] = True
+                token_data['continuation_gate_blocked_no_data'] = False
+                token_data['continuation_gate_no_data_passed'] = True
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('CONTINUATION_NO_DATA')
+                    except Exception:
+                        pass
+                return True, ""
         
         try:
             # Run continuation analysis
