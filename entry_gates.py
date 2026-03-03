@@ -704,7 +704,14 @@ class EntryGates:
                     bcs, _ = self._compute_bullish_context_score(token_data, chart_data)
                     token_data['bullish_context_score'] = bcs
                 
-                has_bullish_tl = bcs >= 1  # First point in BCS = bullish trendline
+                # T002 (Mar 2026): Check for real ascending trendline, not just any BCS >= 1
+                # bcs >= 1 is wrong: volume expansion or higher-lows alone gives BCS=1 with no TL
+                _diag_tl = {}
+                if chart_data:
+                    _diag_tl = (chart_data.get('diagonal_analysis', {}) or {}).get('ascending_support', {}) or {}
+                if not _diag_tl:
+                    _diag_tl = (token_data.get('diagonal_analysis', {}) or {}).get('ascending_support', {}) or {}
+                has_bullish_tl = bool(_diag_tl) and ((_diag_tl.get('touches', 0) if isinstance(_diag_tl, dict) else 0) >= 2)
                 near_support = (
                     token_data.get('support_proximity', '') in ['near', 'at_support'] or
                     (chart_data.get('support_proximity', '') in ['near', 'at_support'] if chart_data else False)
@@ -1163,7 +1170,40 @@ class EntryGates:
             
             logger.info(f"   🎯 [CONTEXT GATE] {token_name}: score={bullish_context_score}/4, "
                         f"range_pos={f'{range_position:.2f}' if range_position is not None else 'N/A'} | {bcs_reason}")
-            
+
+            # =========================================================================
+            # T001 (Mar 2026): TRENDLINE-AWARE RANGE GATE
+            # Without a confirmed bullish trendline (ascending_support ≥2 touches), the bot
+            # must only enter near the range floor. Mid-range entries without a directional
+            # reason = Ditto problem (-20% loss, no trendline, entered at range_pos ≈ 0.50).
+            # With confirmed TL: existing UPPER_RANGE block below applies (no extra restriction).
+            # =========================================================================
+            has_confirmed_tl = 'BullishTL' in bcs_reason
+            if not has_confirmed_tl and range_position is not None:
+                if range_position > 0.50:
+                    defer_reason = (f"NO_TL_MIDDLE_RANGE: range_pos={range_position:.2f} (>0.50) "
+                                   f"with no confirmed bullish trendline — must be ≤0.50 or have ascending TL | {bcs_reason}")
+                    token_data['defer_recheck'] = True
+                    token_data['defer_reason'] = defer_reason
+                    token_data['no_tl_range_defer'] = True
+                    if METRICS_DB_AVAILABLE and metrics_db:
+                        try:
+                            metrics_db.add_rejection_reason('DEFER_NO_TL_RANGE')
+                        except Exception:
+                            pass
+                    logger.warning(f"   ⏳ DEFER (No TL / Mid Range): {token_name} - {defer_reason}")
+                    return False, defer_reason
+                elif range_position > 0.35:
+                    _no_tl_pen = 0.75 * penalty_multiplier
+                    gate_penalty += _no_tl_pen
+                    token_data['no_tl_range_penalty'] = True
+                    if METRICS_DB_AVAILABLE and metrics_db:
+                        try:
+                            metrics_db.add_rejection_reason('DEFER_NO_TL_RANGE')
+                        except Exception:
+                            pass
+                    logger.warning(f"   ⚠️ PENALTY +{_no_tl_pen:.2f} (No TL / Caution Range {range_position:.2f}): {token_name}")
+
             if range_position is not None and range_position > 0.55 and bullish_context_score < 2:
                 # T002 (Mar 2026): Changed from early-return DEFER to accumulated penalty
                 # Old behavior: immediately stopped evaluation — all other gates skipped

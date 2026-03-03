@@ -113,6 +113,8 @@ from pumpfun_security_gate import PumpFunSecurityGate
 from social_verification import SocialVerifier
 from super_ai_engine import initialize_super_ai, get_super_ai
 from dexscreener_data_verifier import verify_token_data
+from watchlist_manager import WatchlistManager
+from watchlist_trigger import compute_trigger_score, batch_fetch_prices
 from chart_analyzer import analyze_token_trend, chart_analyzer
 from unified_sender import signal_bus  # BULLETPROOF DEDUPLICATION
 # from fresh_telegram_sender import send_telegram_signal  # OLD - NO DEDUPLICATION
@@ -419,6 +421,8 @@ async def main():
     # 🔒 NEW: Initialize Pump.fun Security Gate with 3-layer verification
     security_verifier = PumpFunSecurityGate(fail_closed=True)
     social_verifier = SocialVerifier()
+    # 📋 Watchlist: continuous token monitoring for developing bullish setups
+    watchlist_manager = WatchlistManager()
 
     # Initialize token monitoring system for take-profit and sell signals
     # 🔥 CRITICAL: Initialize to None BEFORE try block for proper variable scope
@@ -520,10 +524,27 @@ async def main():
             berlin_scheduler.log_volume_passed(actual_volume_passed)
             logger.info(f"📊 METRICS: {actual_discovered} discovered → {actual_volume_passed} passed volume → {len(filtered_tokens)} for processing")
 
-            # 🔥 COMBINE: Fresh discoveries + ready deferred tokens
+            # 🔥 COMBINE: Fresh discoveries + ready deferred tokens + watchlist-triggered tokens
             all_tokens_to_process = []
             if filtered_tokens:
                 all_tokens_to_process.extend(filtered_tokens)
+
+            # 📋 WATCHLIST: Pop any tokens queued for full analysis by the lightweight scan
+            try:
+                _wl_pending = watchlist_manager.pop_pending_full_analysis()
+                if _wl_pending:
+                    logger.info(f"📋 WATCHLIST: {len(_wl_pending)} token(s) queued for full analysis this cycle")
+                    for _wl_addr, _wl_name in _wl_pending:
+                        # Minimal dict — market validation step will fetch fresh data
+                        all_tokens_to_process.append({
+                            'address': _wl_addr,
+                            'mint': _wl_addr,
+                            'name': _wl_name,
+                            'is_watchlist_reeval': True,
+                        })
+            except Exception as _wle:
+                logger.debug(f"📋 Watchlist pending pop error: {_wle}")
+
             if ready_deferred:
                 # Mark deferred tokens so we handle them differently
                 # 🔥 CRITICAL FIX (Jan 12, 2026): Use robust age calculation helper
@@ -579,8 +600,9 @@ async def main():
                             continue
 
                         # ENHANCED DUPLICATE CHECK: Skip if already processed this session
-                        # BUT: Allow re-evaluation candidates AND deferred rechecks to bypass session cache
-                        if token_address in processed_tokens and not is_reevaluation and not is_deferred_recheck:
+                        # BUT: Allow re-evaluation candidates, deferred rechecks, AND watchlist re-evals to bypass
+                        is_watchlist_reeval = token_data.get("is_watchlist_reeval", False)
+                        if token_address in processed_tokens and not is_reevaluation and not is_deferred_recheck and not is_watchlist_reeval:
                             logger.info(f"⏭️ Skipping {token_name} - already processed this session")
                             continue
                         
@@ -640,8 +662,16 @@ async def main():
                                     if dede_result.decision == DEDEDecision.DEFER_EXPIRE:
                                         logger.warning(f"❌ DEDE EXPIRE: {token_name} - {dede_result.reason}")
                                         rejection_tracker.log_rejection(token_data, "DEDE_EXPIRE", dede_result.reason)
-                                        processed_tokens.add(token_address)
-                                        continue  # Skip this token - dead
+                                        # T003 (Mar 2026): Add to watchlist instead of freezing in processed_tokens.
+                                        # Patterns like ascending triangles take 20+ minutes to confirm — the old
+                                        # behaviour froze the token for up to 20 min after DEDE, missing the breakout.
+                                        _wl_added = watchlist_manager.add_token(
+                                            address=token_address, name=token_name,
+                                            token_data=token_data, add_reason='DEDE_EXPIRE'
+                                        )
+                                        if not _wl_added:
+                                            processed_tokens.add(token_address)  # watchlist full or duplicate
+                                        continue  # Skip this token - monitoring via watchlist
                                     
                                     elif dede_result.decision == DEDEDecision.KEEP_WAITING:
                                         logger.info(f"⏳ DEDE WAIT: {token_name} - {dede_result.reason}")
@@ -1294,6 +1324,16 @@ async def main():
                                 token_data['entry_gate_failed'] = True
                                 token_data['entry_gate_reasons'] = gate_rejections
                                 token_data['entry_gate_hard_block'] = False
+
+                                # 📋 WATCHLIST: Add for continuous monitoring — setup may mature later
+                                try:
+                                    watchlist_manager.add_token(
+                                        address=token_address, name=token_name,
+                                        token_data=token_data,
+                                        add_reason=f"SOFT_DEFER:{','.join(gate_rejections[:2])}"
+                                    )
+                                except Exception:
+                                    pass
                                 
                                 # DON'T continue - let SuperAI run so we collect LEARNING data
                             else:
@@ -1881,6 +1921,11 @@ async def main():
                                     # MARK AS PROCESSED only after successful send
                                     # This allows retries if send fails (e.g., Telegram outage)
                                     processed_tokens.add(token_address)
+                                    # Remove from watchlist — position is now being tracked by token_monitor_manager
+                                    try:
+                                        watchlist_manager.remove_token(token_address, reason='BUY_SIGNAL_SENT')
+                                    except Exception:
+                                        pass
 
                                 if telegram_success:
                                     logger.info(f"📤 Telegram signal sent for {token_name}")
@@ -2113,6 +2158,43 @@ async def main():
 
             # ENHANCEMENT: Log operational metrics summary every cycle
             log_metrics_summary()
+
+            # 📋 WATCHLIST SCAN: Lightweight price/volume check on all monitored tokens
+            # Only runs full analysis on tokens where trigger score > 60 (queued for next cycle)
+            try:
+                _wl_stats = watchlist_manager.get_stats()
+                if _wl_stats['total'] > 0:
+                    logger.info(f"📋 WATCHLIST SCAN: {_wl_stats['total']} tokens "
+                                f"(HIGH={_wl_stats['tiers']['HIGH']} MEDIUM={_wl_stats['tiers']['MEDIUM']} LOW={_wl_stats['tiers']['LOW']})")
+                    _wl_due = watchlist_manager.get_due_tokens()
+                    if _wl_due:
+                        _wl_addresses = [s.address for s in _wl_due]
+                        _wl_prices = batch_fetch_prices(_wl_addresses)
+                        _wl_triggered = 0
+                        for _wl_state in _wl_due:
+                            _pdata = _wl_prices.get(_wl_state.address.lower(), {})
+                            _cur_price = _pdata.get('price', 0) or _wl_state.last_known_price
+                            _cur_vol = _pdata.get('volume', 0) or _wl_state.last_known_volume
+                            _tscore, _treason = compute_trigger_score(_wl_state, _cur_price, _cur_vol)
+                            watchlist_manager.update_after_lightweight(
+                                _wl_state.address, _cur_price, _cur_vol, _tscore
+                            )
+                            if _cur_price == 0:
+                                watchlist_manager.remove_token(_wl_state.address, 'price_unavailable')
+                                continue
+                            now_t = time.time()
+                            if _tscore > 60 and (now_t - _wl_state.last_full_analysis_time) > 300:
+                                logger.info(f"📋 WATCHLIST TRIGGER: {_wl_state.name} "
+                                            f"score={_tscore:.0f} ({_treason}) → queuing full analysis")
+                                watchlist_manager.queue_full_analysis(_wl_state.address)
+                                watchlist_manager.mark_full_analysis_done(_wl_state.address)
+                                _wl_triggered += 1
+                        if _wl_triggered:
+                            logger.info(f"📋 WATCHLIST: {_wl_triggered} token(s) triggered → will process next cycle")
+                    # Lifecycle cleanup (remove dead/old tokens)
+                    watchlist_manager.run_lifecycle_cleanup()
+            except Exception as _wl_err:
+                logger.warning(f"⚠️ Watchlist scan error: {_wl_err}")
 
             # NOTE: Hourly reports handled by Berlin scheduler running in background (sends at XX:00 only)
 
