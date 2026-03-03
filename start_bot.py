@@ -2193,6 +2193,26 @@ async def main():
                             logger.info(f"📋 WATCHLIST: {_wl_triggered} token(s) triggered → will process next cycle")
                     # Lifecycle cleanup (remove dead/old tokens)
                     watchlist_manager.run_lifecycle_cleanup()
+
+                # Write stats to shared file for hourly report
+                try:
+                    _wl_hourly_file = '/tmp/watchlist_hourly.json'
+                    _existing_hourly = {}
+                    try:
+                        with open(_wl_hourly_file, 'r') as _wf:
+                            _existing_hourly = json.load(_wf)
+                    except Exception:
+                        pass
+                    _existing_hourly['total'] = _wl_stats['total']
+                    _existing_hourly['tiers'] = _wl_stats['tiers']
+                    _existing_hourly['triggered_this_hour'] = (
+                        _existing_hourly.get('triggered_this_hour', 0) + _wl_triggered
+                    )
+                    _existing_hourly['last_scan'] = time.time()
+                    with open(_wl_hourly_file, 'w') as _wf:
+                        json.dump(_existing_hourly, _wf)
+                except Exception:
+                    pass
             except Exception as _wl_err:
                 logger.warning(f"⚠️ Watchlist scan error: {_wl_err}")
 

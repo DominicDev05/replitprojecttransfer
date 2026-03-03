@@ -1179,6 +1179,30 @@ class EntryGates:
             # With confirmed TL: existing UPPER_RANGE block below applies (no extra restriction).
             # =========================================================================
             has_confirmed_tl = 'BullishTL' in bcs_reason
+
+            # T002 (Mar 2026): TL PROXIMITY CHECK
+            # Even when TL is confirmed, if price is far above the projected TL level,
+            # the TL doesn't provide immediate floor support. (42 case: TL at 65k, entry at 80k = 23% above)
+            # >30% above: treat as no TL for range gate. 15-30% above: penalty +0.5.
+            if has_confirmed_tl and current_price > 0:
+                _diag_for_prox = {}
+                if chart_data:
+                    _diag_for_prox = (chart_data.get('diagonal_analysis', {}) or {}).get('ascending_support', {}) or {}
+                if not _diag_for_prox:
+                    _diag_for_prox = (token_data.get('diagonal_analysis', {}) or {}).get('ascending_support', {}) or {}
+                _tl_cur_val = 0.0
+                if isinstance(_diag_for_prox, dict):
+                    _tl_cur_val = float(_diag_for_prox.get('current_value') or _diag_for_prox.get('expected_level') or 0)
+                if _tl_cur_val > 0:
+                    _tl_dist_pct = (current_price - _tl_cur_val) / _tl_cur_val * 100
+                    if _tl_dist_pct > 30:
+                        has_confirmed_tl = False
+                        logger.warning(f"   ⚠️ TL PROXIMITY: {token_name} — TL is {_tl_dist_pct:.1f}% below price (>30%), treating as no-TL for range gate")
+                    elif _tl_dist_pct > 15:
+                        _tl_prox_pen = 0.5 * penalty_multiplier
+                        gate_penalty += _tl_prox_pen
+                        logger.warning(f"   ⚠️ PENALTY +{_tl_prox_pen:.2f} (TL far: {_tl_dist_pct:.1f}% below price): {token_name}")
+
             if not has_confirmed_tl and range_position is not None:
                 if range_position > 0.50:
                     defer_reason = (f"NO_TL_MIDDLE_RANGE: range_pos={range_position:.2f} (>0.50) "

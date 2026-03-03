@@ -213,6 +213,31 @@ class BerlinHourlyScheduler:
         next_hour = (hour_slot + timedelta(hours=1))
         next_report_time = next_hour.strftime('%H:%M:%S')
         
+        # Build watchlist section from shared JSON file written by start_bot.py watchlist scan
+        watchlist_text = ""
+        try:
+            with open('/tmp/watchlist_hourly.json', 'r') as _wf:
+                _wl_data = json.load(_wf)
+            _wl_total = _wl_data.get('total', 0)
+            _wl_tiers = _wl_data.get('tiers', {})
+            _wl_triggered = _wl_data.get('triggered_this_hour', 0)
+            if _wl_total > 0 or _wl_triggered > 0:
+                watchlist_text = (
+                    f"\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n"
+                    f"📋 WATCHLIST (24/7 Monitoring):\n"
+                    f"   Tokens tracked: {_wl_total}\n"
+                    f"   Active (HIGH tier): {_wl_tiers.get('HIGH', 0)}\n"
+                    f"   Watching (MEDIUM): {_wl_tiers.get('MEDIUM', 0)}\n"
+                    f"   Low priority: {_wl_tiers.get('LOW', 0)}\n"
+                    f"   Triggered full analysis this hour: {_wl_triggered}\n"
+                )
+            # Reset triggered_this_hour so next hour starts from 0
+            _wl_data['triggered_this_hour'] = 0
+            with open('/tmp/watchlist_hourly.json', 'w') as _wf:
+                json.dump(_wl_data, _wf)
+        except Exception:
+            watchlist_text = ""
+
         # Build gate breakdown section from rejected_reasons if tokens were evaluated but dropped
         gate_breakdown_text = ""
         rejected_reasons = stats.get('rejected_reasons', {})
@@ -255,7 +280,7 @@ class BerlinHourlyScheduler:
 
 • TP Signals: {stats['tp_signals']}
 • Sell Signals: {stats['sell_signals']}
-
+{watchlist_text}
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
 🏆 TOP 3 TOKENS:

@@ -2974,7 +2974,9 @@ class LayeredExitSystem:
             signals_detected.append(f"support_break: {percent_below:.1f}% below")
             
             # 🔥 Feb 6, 2026: TRENDLINE AUTHORITY CHECK
-            bullish_tl_active, tl_level = self._check_bullish_trendline_active(chart_analysis)
+            # T001 (Mar 2026): Pass tracking_state for TL memory — prevents fake invalidation
+            # during healthy retests when one chart refresh fails to detect the TL.
+            bullish_tl_active, tl_level = self._check_bullish_trendline_active(chart_analysis, state=tracking_state)
             
             if bullish_tl_active and current_price > tl_level * 0.95:
                 logger.info(f"📐 [{token_name}] TRENDLINE AUTHORITY: Support broke but bullish TL intact at {tl_level:.6f}")
