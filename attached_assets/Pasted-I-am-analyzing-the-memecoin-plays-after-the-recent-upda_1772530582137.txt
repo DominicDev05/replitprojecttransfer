@@ -1,0 +1,23 @@
+I am analyzing the memecoin plays, after the recent update, its been only 5 hours, but results are showing already! 
+
+Muppin 
+
+ 
+The entry was nice, we had the bullish trendline, the issue now just was that it did not pump directly after we had bought in! You can see that it actually had again retested support and during that we sold! Price 12.1% below support. No trendline protection, no runner status. Full exit to preserve capital.  Here the issue is that the bot didn’t understand the correct support level! We should not have sold! You can also later see we wpul pump big! 
+
+42 
+ Here to be honest I don’t really understand why we had invested! There was a bullish trendline, but far away! Also the support was there yes, but we also had strong resistance, so I m not convinced, by the investemt, in this scenario I would prefer us to rather invest at the bullish trendline then support, since there would be more potential upside.. Does that make sense? We sold for -16%!
+
+PIZZA 
+ 
+Okay so here the entry isn’t that nice, since we have a bearish trendline, it made us go down and we sold directly fir -11%, after that we got caught by the support and then started reversing and forming a bullish trendline and then pumping, after breaking the resistance! So the token was good, just either we sold kinda early or we what I think just entered to early, when the chart wasn’t bullish enough! 
+
+
+My verdict: 
+Looks like our entry are still not the best! We still struggle to identify the important support area! Overall we did get 3 tokens tho in 5 hours, since the bot has been running, so that’s good! The token quality also seems to be good, and importantly we actually saw us investing into the tokens, before the tokens pumped! So our constant 24/7 monitoring strategy is paying off! Is there maybe a way to better see that the 24/7 monitoring is working? Like any proof? 
+
+I can add the different gate breakdowns:
+GATE BREAKDOWN (26 evaluated → 1 passed): DEAD_TOKEN: 14 PND_LIFETIME: 10 STRUCTURE: 3 DEFER_PROJ_TL: 2 DEFER_FALLING_KNIFE: 1 PUMP_SPEED: 1
+GATE BREAKDOWN (13 evaluated → 1 passed): DEAD_TOKEN: 2 PND_LIFETIME: 1 DEFER_FALLING_KNIFE: 1
+GATE BREAKDOWN (16 evaluated → 1 passed): DEAD_TOKEN: 8 PND_HISTORY: 2 DEFER_PROJ_TL: 1
+
