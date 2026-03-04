@@ -1109,7 +1109,42 @@ class EntryGates:
             (chart_data.get('distance_to_resistance_pct', 100) if chart_data else 100) or
             token_data.get('distance_to_resistance_pct', 100)
         )
-        
+
+        # T003 (Mar 2026): Resistance Authority Gate
+        # Expert: multi-touch resistance = validated rejection zone. Don't enter below a confirmed wall.
+        # Gay/Irrawaddy root cause: resistance at 12%, chart returned non-'near' label → gate skipped.
+        resistance_touch_count = (
+            (chart_data.get('resistance_touch_count', 0) if chart_data else 0) or
+            token_data.get('resistance_touch_count', 0)
+        )
+        is_multi_touch_resistance = resistance_touch_count >= 2 or resistance_validated
+
+        # Architect: dynamic threshold based on ATR — memecoins vary wildly
+        # macro_trend_atr_pct is set later in this gate; use stored value from prior evaluations
+        _atr_pct = token_data.get('macro_trend_atr_pct', 0) or 0.06
+        _resist_authority_threshold = max(8.0, _atr_pct * 300)
+
+        if is_multi_touch_resistance and 0 < distance_to_resistance < _resist_authority_threshold:
+            defer_reason = (
+                f"RESISTANCE_AUTHORITY: {distance_to_resistance:.1f}% to "
+                f"{resistance_touch_count or 'validated'}-touch resistance "
+                f"(threshold={_resist_authority_threshold:.0f}%) — wait for breakout+retest"
+            )
+            logger.warning(f"   🚫 DEFER: {defer_reason}: {token_name}")
+            return False, defer_reason
+
+        # Extended distance-based penalty for unlabeled resistance in the 10-20% zone
+        # Fires regardless of chart label — catches cases where label is 'moderate'/'above'/etc.
+        if 0 < distance_to_resistance < 20 and resistance_proximity not in ['near', 'at_resistance']:
+            if distance_to_resistance < 8:
+                _dist_pen = 2.0 * penalty_multiplier
+            elif distance_to_resistance < 15:
+                _dist_pen = 1.0 * penalty_multiplier
+            else:
+                _dist_pen = 0.5 * penalty_multiplier
+            gate_penalty += _dist_pen
+            logger.warning(f"   ⚠️ DISTANCE-RESISTANCE PENALTY +{_dist_pen:.1f} ({distance_to_resistance:.1f}% to resistance, label='{resistance_proximity}'): {token_name}")
+
         if resistance_proximity in ['near', 'at_resistance']:
             if 'conviction_penalty' not in token_data:
                 token_data['conviction_penalty'] = 0

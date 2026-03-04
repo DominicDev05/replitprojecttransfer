@@ -2059,7 +2059,8 @@ class LayeredExitSystem:
             # 🔥 Jan 23, 2026: Pass stop_mode for MODE-aware TP thresholds
             layer0 = self._evaluate_layer0_autopilot(
                 token_name, current_roi, max_roi, cumulative_tp_pct, stop_mode,
-                chart_analysis=chart_analysis
+                chart_analysis=chart_analysis,
+                token_address=token_address
             )
         
         layer_decisions.append(layer0)
@@ -2127,7 +2128,8 @@ class LayeredExitSystem:
         max_roi: float,
         cumulative_tp_pct: float,
         stop_mode: StopMode = None,
-        chart_analysis: Dict[str, Any] = None
+        chart_analysis: Dict[str, Any] = None,
+        token_address: str = None
     ) -> LayerDecision:
         """
         Layer 0: ROI Autopilot - Hard guarantees (non-negotiable)
@@ -2247,6 +2249,17 @@ class LayeredExitSystem:
                 else:
                     exit_label = f"PARTIAL_SKIM ({action.value})"
                 
+                # T004 (Mar 2026): Runner Mode — skip TP3 for CONFIRMED_RUNNER tokens
+                # Wires up existing CONFIRMED_RUNNER infrastructure (tier set at ROI ≥ 60%)
+                # which had tp3_enabled=False in config but was never checked in this dispatch loop.
+                # Effect: 50%+ runner stays alive past TP3, only exits at TP4 full exit threshold.
+                if tp_level == 3 and token_address:
+                    _runner_state = self.runner_states.get(token_address)
+                    if _runner_state and _runner_state.tier in [RunnerTier.CONFIRMED_RUNNER, RunnerTier.MOON_CANDIDATE]:
+                        logger.info(f"🏃 [{token_name}] RUNNER MODE: TP3 SKIPPED — tier={_runner_state.tier.value}, ROI +{current_roi:.0f}% — keeping runner alive")
+                        signals.append(f"RUNNER_MODE_TP3_SKIP: tier={_runner_state.tier.value}")
+                        continue
+
                 if structure_blocks_tp and current_roi < 150:
                     logger.info(f"🛡️ [{token_name}] TP{tp_level} BLOCKED by structure (EXPANSION + TL intact, ROI +{current_roi:.0f}%)")
                     signals.append(f"TP_STRUCTURE_BLOCK: EXPANSION + trendline intact")

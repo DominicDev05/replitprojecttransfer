@@ -1127,14 +1127,29 @@ class TokenMonitor:
             
             # Check 1: Is bullish trendline broken?
             btl_broken = True
+            tl_value = 0
             bullish_tl = chart_result.get('bullish_trendline', {})
             if isinstance(bullish_tl, dict):
                 tl_touches = bullish_tl.get('touches', 0)
                 tl_value = bullish_tl.get('current_value', 0)
                 if tl_touches >= 2 and tl_value > 0 and current_price > tl_value * 0.97:
                     btl_broken = False
-            
+
+            # T001 (Mar 2026): TL memory — same principle as Muppin fix in layered_exit_system.py
+            # If chart missed the TL this cycle but we confirmed it within the last 30 min, trust memory.
+            if btl_broken:
+                _mem_tl_level = getattr(self.state, '_confirmed_tl_level', None)
+                _mem_tl_time = getattr(self.state, '_confirmed_tl_time', 0)
+                if _mem_tl_level and _mem_tl_time and (time.time() - _mem_tl_time) < 1800:
+                    if current_price >= _mem_tl_level * 0.97:
+                        btl_broken = False
+                        logger.info(f"🧠 [DOUBLE STRUCT] {self.state.symbol}: TL MEMORY active — treating TL as intact (level={_mem_tl_level:.8f}, age={time.time()-_mem_tl_time:.0f}s)")
+
             if not btl_broken:
+                # Keep TL memory warm while TL is confirmed
+                if tl_value > 0:
+                    self.state._confirmed_tl_level = tl_value
+                    self.state._confirmed_tl_time = time.time()
                 if hasattr(self.state, '_double_structure_fail_timer'):
                     delattr(self.state, '_double_structure_fail_timer')
                 return
@@ -1185,7 +1200,9 @@ class TokenMonitor:
             # FIRE: Double structure failure confirmed
             percent_below = (1 - price_vs_dominant) * 100
             roi = ((current_price - entry_price) / entry_price) * 100
-            
+
+            self.state.position_fully_closed = True  # T002 (Mar 2026): Block all future TP signals immediately
+
             bearish_str = " + bearish trendline ceiling" if bearish_above else ""
             logger.error(f"🚨 [DOUBLE STRUCTURE FAILURE] {self.state.symbol}: Trendline BROKEN + {percent_below:.1f}% below dominant support{bearish_str} → IMMEDIATE FULL EXIT (ROI: {roi:+.1f}%)")
             
