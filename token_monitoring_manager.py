@@ -14,6 +14,7 @@ from datetime import datetime, timedelta
 
 from token_tracking_state import TrackingState, TrackingStateManager, MonitoringStatus, StopReason
 from chart_analyzer import ChartAnalyzer
+from config import ENABLE_MACRO_EXIT_FILTER
 from enhanced_volume_analysis import EnhancedVolumeAnalyzer
 # LEGACY IMPORT DISABLED: dynamic_signal_generator deleted as part of cleanup
 # from dynamic_signal_generator import DynamicSignalGenerator
@@ -1076,6 +1077,24 @@ class TokenMonitor:
                 
                 if minutes_below >= INVALIDATION_WINDOW_MINUTES:
                     percent_below = (1 - price_vs_support) * 100
+
+                    # T009 Part B (Mar 2026): Macro Timeframe Filter — delay exit when 5m trend is BULLISH
+                    # Catastrophic override: >10% below support = immediate exit regardless of macro trend
+                    _macro_catastrophic_sb = percent_below > 10.0
+                    _macro_trend_sb = getattr(self.state, 'macro_trend', 'NEUTRAL')
+                    if _macro_trend_sb == 'BULLISH' and not _macro_catastrophic_sb:
+                        _sb_roi = ((self.state.current_price - self.state.entry_price) / self.state.entry_price) * 100 if self.state.entry_price else 0
+                        if ENABLE_MACRO_EXIT_FILTER:
+                            logger.info(f"⚠️ [MACRO_FILTER_DELAY] {self.state.symbol}: Support break {percent_below:.1f}% but 5m macro BULLISH — requiring extra cycle")
+                            self.state.support_break_timestamp = time.time() - (INVALIDATION_WINDOW_MINUTES - 1) * 60
+                            return
+                        else:
+                            _obs_reason_sb = getattr(self.state, 'macro_trend_reason', '')
+                            logger.info(f"📊 [MACRO_FILTER_DELAY OBSERVATION] {self.state.symbol}: Support break — would delay exit (filter disabled, 5m BULLISH: {_obs_reason_sb})")
+                            asyncio.create_task(self._send_macro_observation_telegram("Support Break", "SELL", self.state.current_price, _sb_roi))
+                    elif _macro_catastrophic_sb:
+                        logger.warning(f"🚨 [MACRO_CATASTROPHIC_OVERRIDE] {self.state.symbol}: {percent_below:.1f}% below support — bypassing macro filter")
+
                     logger.error(f"🚨 [FAST SUPPORT INVALIDATION] {self.state.symbol}: No reclaim after {minutes_below:.1f}min - {support_type} support ${support_level:.8f} is invalid")
                     
                     await self.manager._send_sell_signal(
@@ -1201,6 +1220,26 @@ class TokenMonitor:
             percent_below = (1 - price_vs_dominant) * 100
             roi = ((current_price - entry_price) / entry_price) * 100
 
+            # T009 Part C (Mar 2026): Macro Timeframe Filter — require 2nd confirmation when 5m BULLISH
+            # Catastrophic override: >10% below dominant support = immediate exit regardless of macro
+            _macro_catastrophic_dsf = percent_below > 10.0
+            _macro_trend_dsf = getattr(self.state, 'macro_trend', 'NEUTRAL')
+            if _macro_trend_dsf == 'BULLISH' and not _macro_catastrophic_dsf:
+                if ENABLE_MACRO_EXIT_FILTER:
+                    if not getattr(self.state, '_dsf_macro_pending', False):
+                        self.state._dsf_macro_pending = True
+                        self.state._dsf_macro_pending_time = time.time()
+                        logger.info(f"⚠️ [MACRO_FILTER_DELAY] {self.state.symbol}: DSF confirmed but 5m macro BULLISH — waiting for 2nd confirmation (next cycle)")
+                        return
+                    else:
+                        logger.warning(f"🚨 [MACRO_FILTER_OVERRIDE] {self.state.symbol}: DSF confirmed on 2nd cycle — exiting despite bullish macro")
+                else:
+                    _obs_reason_dsf = getattr(self.state, 'macro_trend_reason', '')
+                    logger.info(f"📊 [MACRO_FILTER_DELAY OBSERVATION] {self.state.symbol}: DSF — would have required 2nd confirmation (filter disabled, 5m BULLISH: {_obs_reason_dsf})")
+                    asyncio.create_task(self._send_macro_observation_telegram("Double Structure Failure", "SELL", current_price, roi))
+            elif _macro_catastrophic_dsf:
+                logger.warning(f"🚨 [MACRO_CATASTROPHIC_OVERRIDE] {self.state.symbol}: {percent_below:.1f}% below dominant support — bypassing macro filter")
+
             self.state.position_fully_closed = True  # T002 (Mar 2026): Block all future TP signals immediately
 
             bearish_str = " + bearish trendline ceiling" if bearish_above else ""
@@ -1217,7 +1256,43 @@ class TokenMonitor:
             
         except Exception as e:
             logger.error(f"❌ Double structure failure check error for {self.state.symbol}: {e}")
-    
+
+    async def _send_macro_observation_telegram(self, event_type: str, signal_type: str, price: float, roi: float):
+        """T008 (Mar 2026): Send MACRO FILTER OBSERVATION message to Telegram.
+
+        Called ONLY in observation mode (ENABLE_MACRO_EXIT_FILTER = False).
+        When filter is live, delays are logged internally only — no Telegram to avoid spam
+        during volatile markets with frequent 1m dips.
+        """
+        try:
+            import os
+            import requests as _req
+            _bot_token = os.environ.get("TELEGRAM_BOT_TOKEN")
+            _channel_id = os.environ.get("TELEGRAM_CHANNEL_ID")
+            if not _bot_token or not _channel_id:
+                return
+            _macro_reason = getattr(self.state, 'macro_trend_reason', '')
+            _msg = (
+                f"📊 *MACRO FILTER (OBSERVATION)*\n\n"
+                f"*{self.state.symbol}*\n"
+                f"Event: {event_type}\n"
+                f"1m signal: *{signal_type}* would trigger\n"
+                f"5m macro: *BULLISH* — {_macro_reason}\n\n"
+                f"➡ Would delay exit\n\n"
+                f"Price: `{price:.8f}`\n"
+                f"ROI: `{roi:+.1f}%`\n\n"
+                f"_Observation mode — no action taken_"
+            )
+            _url = f"https://api.telegram.org/bot{_bot_token}/sendMessage"
+            _req.post(_url, data={
+                "chat_id": _channel_id,
+                "text": _msg,
+                "parse_mode": "Markdown",
+                "disable_web_page_preview": True
+            }, timeout=10)
+        except Exception as _e:
+            logger.debug(f"Macro observation Telegram send failed for {self.state.symbol}: {_e}")
+
     async def _check_hard_pain_cap(self):
         """
         🔥 HARD PAIN CAP (Jan 28, 2026)
@@ -1315,7 +1390,23 @@ class TokenMonitor:
                 # 🆕 Jan 2, 2026: Request 90 candles for exit analysis (more than entry's 60)
                 # Fair use: Only fetching when actively monitoring, not on every discovery
                 price_history = await chart_analyzer.get_1m_candle_history(self.state.address, limit=90)
-                
+
+                # T009 Part A (Mar 2026): Refresh 5m macro trend every 5 minutes.
+                # chart_analyzer session is already open — reuse it, no extra connection overhead.
+                _MACRO_REFRESH_INTERVAL = 300  # 5 minutes
+                if time.time() - self.state.macro_trend_last_update >= _MACRO_REFRESH_INTERVAL:
+                    try:
+                        _ohlcv_5m = await chart_analyzer.get_5m_candle_history(self.state.address, limit=60)
+                        if _ohlcv_5m:
+                            from macro_trend_analyzer import detect_macro_trend, MacroTrend
+                            _macro, _macro_reason = detect_macro_trend(_ohlcv_5m)
+                            self.state.macro_trend = _macro.value
+                            self.state.macro_trend_reason = _macro_reason
+                            self.state.macro_trend_last_update = time.time()
+                            logger.info(f"🌍 [MACRO TREND] {self.state.symbol}: {_macro.value} — {_macro_reason}")
+                    except Exception as _macro_e:
+                        logger.debug(f"Macro trend update skipped for {self.state.symbol}: {_macro_e}")
+
                 await chart_analyzer.close()
                 
                 if chart_result and price_history:

@@ -105,6 +105,11 @@ class TrackingState:
     # Monitoring control flags
     _should_stop_monitoring: bool = False  # Private flag to force stop monitoring loop
     position_fully_closed: bool = False  # Feb 26, 2026: Set True when 100% SELL fires — hard-stops all further signals
+
+    # Macro Timeframe Filter (Mar 2026)
+    macro_trend: str = "NEUTRAL"          # "BULLISH" / "NEUTRAL" / "BEARISH" — from 5m OHLCV
+    macro_trend_reason: str = ""          # Human-readable reason from detect_macro_trend()
+    macro_trend_last_update: float = 0    # Unix timestamp of last 5m OHLCV fetch
     
     # Feb 26, 2026: Position Confidence Tier (LOW / MEDIUM / HIGH) — drives exit sensitivity
     position_confidence: str = "MEDIUM"  # Derived from conviction score + entry structure quality

@@ -1122,7 +1122,7 @@ class EntryGates:
         # Architect: dynamic threshold based on ATR — memecoins vary wildly
         # macro_trend_atr_pct is set later in this gate; use stored value from prior evaluations
         _atr_pct = token_data.get('macro_trend_atr_pct', 0) or 0.06
-        _resist_authority_threshold = max(8.0, _atr_pct * 300)
+        _resist_authority_threshold = min(20.0, max(8.0, _atr_pct * 300))
 
         if is_multi_touch_resistance and 0 < distance_to_resistance < _resist_authority_threshold:
             defer_reason = (

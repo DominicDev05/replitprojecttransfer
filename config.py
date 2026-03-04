@@ -101,3 +101,11 @@ SIMILARITY_MC_RATIO_MAX = 2.0       # Market cap within 2x (0.5x to 2x)
 SIMILARITY_LIQ_DIFF_MAX = 15        # Liquidity ratio difference ±15%
 SIMILARITY_VOL_RATIO_MAX = 3.0      # Volume within 3x
 SIMILARITY_AGE_DIFF_MAX = 6         # Age within ±6 hours
+
+# ============================================================================
+# Macro Timeframe Exit Filter (Mar 2026)
+# ============================================================================
+# Defaults False for 48-hour observation run.
+# While False: logs MACRO_FILTER_DELAY OBSERVATION + sends Telegram info message — does not delay exits.
+# Flip to True after 48h confirms correct delay behavior without bad false holds.
+ENABLE_MACRO_EXIT_FILTER = False

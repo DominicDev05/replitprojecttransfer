@@ -3278,9 +3278,20 @@ class LayeredExitSystem:
             state.moon_bag_locked = True
             logger.info(f"🌙 [{token_name}] TIER UPGRADE: → MOON_CANDIDATE (max +{state.max_roi_achieved:.0f}%) - 15% moon bag locked!")
         elif state.max_roi_achieved >= config['confirmed_runner_threshold'] and current_rank < RUNNER_TIER_RANK[RunnerTier.CONFIRMED_RUNNER]:
-            state.tier = RunnerTier.CONFIRMED_RUNNER
-            state.tier_entered_at = time.time()
-            logger.info(f"🏃 [{token_name}] TIER UPGRADE: → CONFIRMED_RUNNER (max +{state.max_roi_achieved:.0f}%) - Structural exits only!")
+            # A2 (Mar 2026): Expert — require structure confirmation alongside ROI.
+            # ROI alone can fire on P&D spikes. Need at least one of: BTL active, volume expansion, higher lows.
+            _btl_active = bool(
+                chart_analysis.get('diagonal_analysis', {}).get('ascending_support')
+                if isinstance(chart_analysis.get('diagonal_analysis'), dict) else False
+            )
+            _vol_ratio = float(chart_analysis.get('volume_ratio', 1.0) or 1.0)
+            _higher_lows = int(chart_analysis.get('higher_lows_count', 0) or 0) >= 1
+            if _btl_active or _vol_ratio >= 1.3 or _higher_lows:
+                state.tier = RunnerTier.CONFIRMED_RUNNER
+                state.tier_entered_at = time.time()
+                logger.info(f"🏃 [{token_name}] TIER UPGRADE: → CONFIRMED_RUNNER (max +{state.max_roi_achieved:.0f}%, btl={_btl_active}, vol={_vol_ratio:.1f}x, hl={_higher_lows})")
+            else:
+                logger.warning(f"⚠️ [{token_name}] CONFIRMED_RUNNER BLOCKED: ROI +{state.max_roi_achieved:.0f}% but no structure (btl={_btl_active}, vol={_vol_ratio:.1f}x, hl={_higher_lows}) — waiting for structure")
         elif state.max_roi_achieved >= config['proven_winner_threshold'] and current_rank < RUNNER_TIER_RANK[RunnerTier.PROVEN_WINNER]:
             state.tier = RunnerTier.PROVEN_WINNER
             state.tier_entered_at = time.time()

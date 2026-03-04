@@ -351,7 +351,111 @@ class ChartAnalyzer:
         except Exception as e:
             logger.error(f"Error getting 1m candle history for {token_address}: {e}")
             return None
-    
+
+    async def get_5m_candle_history(self, token_address: str, limit: int = 60) -> Optional[List[Dict[str, Any]]]:
+        """
+        T005 (Mar 2026): Fetch 5-minute OHLCV candle data for macro trend detection.
+
+        Provides 5 hours of macro structure (60 candles × 5 min each).
+        Used by detect_macro_trend() every 5 minutes per active position.
+
+        Priority:
+        1. DexPaprika OHLCV API (FREE — 5m explicitly supported)
+        2. BirdEye OHLCV API (paid fallback)
+        Returns None if both fail — caller treats missing data as NEUTRAL macro trend.
+
+        Args:
+            token_address: Token contract address
+            limit: Number of 5m candles (default 60 = 5 hours)
+
+        Returns:
+            List of {timestamp, open, high, low, close, volume} dicts, or None
+        """
+        import os
+
+        cache_key = f"candles_5m_{token_address}"
+        cached_data = self._get_from_cache(cache_key)
+        if cached_data:
+            logger.info(f"Using cached 5m candles for {token_address[:8]}...: {len(cached_data)} candles")
+            return cached_data
+
+        await self.ensure_session()
+
+        # === PRIORITY 1: DexPaprika (FREE, 5m explicitly supported) ===
+        try:
+            from dexpaprika_adapter import dexpaprika
+
+            logger.info(f"📊 DEXPAPRIKA (FREE): Fetching 5m OHLCV for {token_address[:8]}...")
+            candles = await dexpaprika.get_ohlcv(token_address, "5m", limit)
+
+            if candles and len(candles) >= 10:
+                self._add_to_cache(cache_key, candles)
+                logger.info(f"📊 DEXPAPRIKA SUCCESS: Got {len(candles)} 5m candles for {token_address[:8]}... (FREE)")
+                return candles
+            else:
+                candle_count = len(candles) if candles else 0
+                logger.warning(f"📊 DEXPAPRIKA 5m: Only {candle_count} candles, trying BirdEye fallback")
+
+        except ImportError:
+            logger.warning(f"📊 DEXPAPRIKA: Module not available for 5m fetch")
+        except Exception as e:
+            logger.warning(f"📊 DEXPAPRIKA 5m failed: {e}, trying BirdEye fallback")
+
+        # === PRIORITY 2: BirdEye (paid fallback) ===
+        birdeye_api_key = os.environ.get("BIRDEYE_API_KEY", "")
+        if birdeye_api_key:
+            try:
+                await asyncio.sleep(0.2)
+
+                birdeye_url = "https://public-api.birdeye.so/defi/ohlcv"
+                params = {
+                    "address": token_address,
+                    "type": "5m",
+                    "time_from": int((datetime.utcnow() - timedelta(hours=6)).timestamp()),
+                    "time_to": int(datetime.utcnow().timestamp())
+                }
+                headers = {
+                    "X-API-KEY": birdeye_api_key,
+                    "x-chain": "solana"
+                }
+
+                logger.info(f"📊 BIRDEYE (fallback): Fetching 5m OHLCV for {token_address[:8]}...")
+
+                async with self.session.get(birdeye_url, params=params, headers=headers) as response:
+                    if response.status == 200:
+                        data = await response.json()
+                        items = data.get('data', {}).get('items', [])
+
+                        if items and len(items) >= 10:
+                            candles = []
+                            for item in items:
+                                candles.append({
+                                    'timestamp': datetime.fromtimestamp(item.get('unixTime', 0)).isoformat(),
+                                    'open': float(item.get('o', 0)),
+                                    'high': float(item.get('h', 0)),
+                                    'low': float(item.get('l', 0)),
+                                    'close': float(item.get('c', 0)),
+                                    'volume': float(item.get('v', 0))
+                                })
+
+                            candles = sorted(candles, key=lambda x: x['timestamp'])
+                            self._add_to_cache(cache_key, candles)
+                            logger.info(f"📊 BIRDEYE 5m: Got {len(candles)} candles for {token_address[:8]}...")
+                            return candles
+                        else:
+                            logger.warning(f"📊 BIRDEYE 5m: Only {len(items) if items else 0} candles returned")
+                    else:
+                        resp_text = await response.text()
+                        logger.warning(f"📊 BIRDEYE 5m returned {response.status}: {resp_text[:100]}")
+
+            except Exception as e:
+                logger.warning(f"📊 BIRDEYE 5m failed: {e}")
+        else:
+            logger.debug(f"📊 BIRDEYE: No API key for 5m fallback")
+
+        logger.warning(f"📊 5m candles unavailable for {token_address[:8]}... — macro trend will stay NEUTRAL")
+        return None
+
     def calculate_trend_indicators(self, price_history: List[Dict[str, Any]]) -> Dict[str, float]:
         """
         EXPERT: Calculate technical indicators including RSI, momentum, and entry timing
