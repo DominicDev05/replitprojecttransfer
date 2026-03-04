@@ -1,0 +1,58 @@
+We made these changes: 
+Three problems fixed:
+1. Muppin — Premature sell during TL retest (critical fix)
+The TRENDLINE AUTHORITY check in the exit system wasn't using TL memory when deciding whether the ascending trendline was still intact. If one chart refresh failed to detect it, the system treated the trendline as gone and allowed the support-break sell to fire. Fixed: authority check now passes the position's tracking state, so previously confirmed TLs stay "remembered" for up to 30 minutes — protecting entries like Muppin where price briefly dipped toward the TL during a healthy retest.
+2. 42 — Entry far above TL with strong resistance above (new gate)
+The bot saw "confirmed TL" and bypassed the range restriction, even though the TL was 23% below the entry price. Fixed: when a TL's projected level is >30% below current price, it's treated as "no immediate TL" for the range gate (same restriction as no-TL). 15–30% below = penalty. The TL only counts as protection if price is actually close to it.
+3. Hourly report now shows watchlist proof
+Every hourly Telegram report will now include a section like:
+📋 WATCHLIST (24/7 Monitoring):
+   Tokens tracked: 18
+   Active (HIGH tier): 3
+   Watching (MEDIUM): 11
+   Low priority: 4
+   Triggered full analysis this hour: 2
+This gives direct visibility into how many tokens the bot is continuously watching and how many times the watchlist engine spotted a developing setup and promoted it to full analysis.
+Regarding your analysis: Your verdict is accurate. Entry quality is the remaining challenge. PIZZA entered inside an active bearish structure — that's the next thing to tighten, but the DEFER_PROJ_TL gate already caught 2 other tokens this session, so the mechanism exists. It needs calibration. The 24/7 monitoring strategy is already paying off in theory (you entered before the pumps) — the job now is just ensuring the setup is genuinely bullish at entry time.
+
+The bot has been running for 15 hours, here are the results: 
+
+Irrawaddy 
+ 
+Alright, very interesting play, the entry is bad. It might not be so easy to understand, but there is a clear red flag. Look at my technical analysis! We see we have two support lines and one resistance! We entered just below the resistance and above the middle support. Now was that entry valid? Theortically yes… Because we also had a bullish trendline and no bearish one! So what happened? We can see the price went up then it went down from 300k to around 190k! That’s where the support is, we started bouncing from there and during that we build a weak bullish trendline! Here is when the bot invested! The issue was, we then hit the resistance and got rejected! This just happens! That’s why we should have waited, deferred earlier and then later see if we breaktrough the resistance and after that we should see if we retetst healthy without again breaking it! Does this make sense? The point when we had invested just wasn’t save! The exit was good at the other lower, main support! We lost -14%!
+
+SHAPE 
+ 
+Okay, this chart is very beautiful! It shows two things. First, we are doing great! Second, there is still so much more air up left! 
+First, our entry is great and our TPs are valid too! I will not go to deep in the technical deep dive! I would rather now point out that, all four TPs have been fired within one hour of the entry! Tp1 20%, Tp2 15%, TP3 15%, TP 4 25%  That’s 75% total sold! With an average ROI of around 50%! That’s good, BUT look the chart ended up making a 4x! Comparing 400% to 50% then seems weak! So my issue is that we trade to fast? Its hard to say, we are in a very ticky phase of the market, in the entire market segment! When token launch, people trade those tokens in minutes! When token are old like ours, maybe like 5 hours old we don’t have too trade them in less then 1 hour! I know we don’t think that way, having to sell everything within an hour, that would be wrong! But fact is we do. We do it often selling fast. Why is that? I think it’s because we focus on like bullish signs in a low timeframe! Now here comes the hard part! Looking at the 1-minute chart seeing okay we just pumped 50% and it looks like we will again go down, what should we do then? Take the 50% roi? Yes and no, yes if the chart doesn’t return! No if the chart comes back up and goes to 400% ROI! So how do we decide? There is a few tricks, for example looking at a bigger timeframe, or focus on more macro trends, rather than micro! If macro is bullish, then we don’t care that much about micro! Does this make sense? There is a lot of different ways we can be smarter about this and we must do that! Because we miss out on to many profits if we don’t. We could also say for example, okay we already sold 20% at 50% ROI, now it looks like we can go back to zero or even below in the micro trend, but marco is bullish, since we already took some ROI out, we could then say we are willing to be a bit more riskier and trust in the macro! Important is also if we do these things, we must analyse macro trend, and bigger timeframes too! Does this make sense? I feel like this entire feature to see macro trends and bigger timeframe + the decision logic to rather hold a shakey micro trend, since there is a bullish macro is till missing. It needs to be implemented and that’s hard and needs to be done like an expert tarder would do so! I just saw there was another TP the last one and it was taken at 175K at 3:30, when we had that bearish tunnel, so well done that we did take those last final profits, now I am confused since we waited so long for the last one! Maybe that’s how we compensate for the “macro” I didn’t know that! So we sell 70% at 50% ROI and hope to sell all the rest for like 400%?! That would be great actually! Still doesn’t invalidate what I said before, what do you think is btter should be changed?
+
+NOBRAINER 
+ 
+The entry was fair, an ascending triangle, it just didn’t pump the sell was good too, below support, no big loss -3%!
+
+OILCOIN 
+ 
+Okay so fair entry! Good TP1 and TP2, now interesting for TP3 we take the final TP at 1% Roi and the bot says, SUPPORT BREAK: Price 19.8% below support. No trendline protection, no runner status. Full exit to preserve capital.  That’s true! There is no support left at the current level and we are under the last one! The next one is about 26% father down below, and the one were price reverse is 50% down below! So what is my point? I think taking the final TP was correct, since the next support was way to far down, here the micro was more important then macro! Because macro was far away, bigger risk! Also it didn’t look 100% safe! What ended up happening is actually price reversed and then went to around 400k! But I do believe it wasn’t worth it holding it through that mess! So well done from the bot there! But what I wanted to showcase in the future sometimes the bot must make these descion then to decide to macro or micro and here micro still was the right choice! But for the other token SHAPE, macro would have been the right one! Why, we do risk assessment for a possible macro trend the chart had to go down 50% for this token, the risk to great if it doesn’t happen! But for SHAPE the macro trend would continue at the point we had invested in! 
+
+Pike 
+ 
+Very good entry! We pumped just a few minutes after! Beautiful setup! The bot found it and well done! TP1 taken at max roi around 50% well done! And then Tp2 and Tp3 taken at key levels, when chart could have turned around but didn’t! So well done! Only kinda sad thing, we took out 20% at 50% ROI, meaning we didn’t even profit that much! 
+
+CHINESEROT 
+ 
+Unlucky here, we had a bullish setup and bought, didn’t end up happening and sold at support for -17% That’s fine! 
+
+Spike 
+ 
+Good entry, good tps! This actually looks like a pro just had traded this token! They take Tps all the time like this! Well done! 
+
+WTF 
+ 
+The buy was good and Tp1 and Tp2 too! My only question is why did we take a take profit signal and after that a TP1 and Tp2?  
+I don’t really understand, doesn’t make sense when we already sell 100% at a Take profit signal! This is a bug and should be fixed! Also the take profit was wrong you saw 1 minute after we pumped like 40%! 
+
+Gay 
+ 
+This entry was stupid! We should have waited for us to first flip the resistance! We enede up being rejected and lost 30% then! Wehen we have this strong resistance it has to be broken and then survive a retest! 
+
+Okay this is it these were all token we got in the past 16 hours! There are some bugy, some logic issue and some improvements we should make! I believe this analysis will greatly benefit the bot! Lets think of fixes and solution to our issues! Your task! Analyse my analysis and say id you agree or not! If not why? Also then make a list of all issues, what went wrong, why and what was the result fo that? Then do the same for good things, what did we do good, why, what was the result? Where do you see the biggest issue and place to improve? Please also tell me what is our Winrate? I am happy with the volume of signals we get! I think the win rate is over 50% not sure tho! But more importantly the avegae Roi, is still kinda low! So lets try to optimize! So after saing whats good and bad! Say what are the sultions, why would it work, what does it do, what would the result be? And how should we implement it! 
