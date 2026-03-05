@@ -1,0 +1,241 @@
+Objective
+
+Fix the two root causes behind the winrate collapse and the missed big winners. Expert review score: High quality — deploy with 6 calibration improvements (all accepted).
+
+Problem A — Bot enters bearish charts (1/8 profitable in final bloodbath period) Bearish TL detection had a calibration gap, emerging TL defer was too narrow, young tokens at resistance bypassed the gate (touch count = 1), and the exit strength gate silently failed with a type error.
+
+Problem B — Bot is blind to the real big winners The past pump gate hard-blocked ANY token up 60%+ in 30 minutes, including legitimate structured pumps (wcd +61,651%, shitcoin +1,059%, XMoney +4,589%). The bot traded tokens with NO momentum instead.
+
+All expert modifications accepted:
+
+T001: Add lower lows AND condition — prevents ascending triangles being classified as bearish; use 0.995 threshold for LL detection (less noise-sensitive than 0.99)
+T003: Add breakout exception with liquidity ≥ $50k guard — prevents small-cap manipulation bypassing resistance gate
+T005: Linear regression slope (threshold > 0.0005), volume 5MA > 10MA × 1.1, 40% spike threshold
+Part 1 — Stop Entering Bearish Charts
+
+T001: Fix Bearish TL Detection — Window Count + Lower Lows AND Condition
+
+Blocked By: []
+File: entry_gates.py (~line 3766–3775)
+The Bug: Consecutive counter resets on any flat candle: else: consecutive_lower_highs = 0. A chart with LH → LH → flat → LH → LH scores max = 2, never reaches 3, has_bearish_structure = False. BEETLE, HUNTER, Blackout, PRODUCT all had this pattern.
+Full Expert-Refined Logic: True bearish structure requires lower highs AND lower lows simultaneously. An ascending triangle has lower highs but RISING lows — bullish compression, not bearish. The AND condition separates them. The LL threshold uses 0.995 (not 0.99) to reduce noise sensitivity on choppy 1-minute memecoin charts.
+Fix:
+# KEEP existing consecutive counter unchanged
+consecutive_lower_highs = 0
+max_consecutive_lh = 0
+for i in range(1, len(highs)):
+    if highs[i] > 0 and highs[i-1] > 0 and highs[i] < highs[i-1] * 0.99:
+        consecutive_lower_highs += 1
+        max_consecutive_lh = max(max_consecutive_lh, consecutive_lower_highs)
+    else:
+        consecutive_lower_highs = 0
+# ADD window-based lower-high count (last 15 candles, non-consecutive)
+window_highs = highs[-15:] if len(highs) >= 15 else highs
+window_lh_count = sum(
+    1 for i in range(1, len(window_highs))
+    if window_highs[i] > 0 and window_highs[i-1] > 0
+    and window_highs[i] < window_highs[i-1] * 0.99
+)
+# ADD window-based lower-low count (last 15 candles, non-consecutive)
+# Use 0.995 threshold (less sensitive to noise than 0.99 — avoids classifying micro-dips as structural lows)
+window_lows = lows[-15:] if len(lows) >= 15 else lows
+window_ll_count = sum(
+    1 for i in range(1, len(window_lows))
+    if window_lows[i] > 0 and window_lows[i-1] > 0
+    and window_lows[i] < window_lows[i-1] * 0.995
+)
+# has_bearish_structure = lower highs AND lower lows (prevents blocking ascending triangles)
+has_bearish_structure = (max_consecutive_lh >= 3 or window_lh_count >= 4) and window_ll_count >= 3
+Also change ma_slope < -3 to ma_slope < -1 (~line 3795).
+Acceptance: Ascending triangle (lower highs, rising lows) → PASS. Genuine downtrend (lower highs AND lower lows) → DEFER. Log shows window_LHs=X, window_LLs=Y.
+T002: Fix Emerging TL Defer Threshold
+
+Blocked By: []
+File: entry_gates.py (~line 3879)
+The Bug: detect_emerging_bearish_trendline returns emerging_bearish = True up to 15% distance. Gate only defers at distance < 8 AND confidence > 0.6. The 8–15% zone gets only a conviction penalty.
+Expert verdict: 100% correct. Both review rounds approved with no modification.
+Fix:
+# BEFORE:
+if distance < 8 and confidence > 0.6:
+# AFTER:
+if distance < 15 and confidence > 0.5:
+Acceptance: Tokens with projected bearish TL 8–15% above entry DEFER. Log shows EMERGING BEARISH TL: 12.x% with DEFER outcome.
+T003: Near-Resistance Hard Defer (< 3%) With Breakout Exception + Liquidity Guard
+
+Blocked By: []
+File: entry_gates.py (before line 1127)
+The Bug: Resistance Authority Gate requires resistance_touch_count >= 2. Young tokens (DIAMOND 1% below resistance, LAMBO at resistance) had touch count = 1 → gate skipped entirely.
+Expert-Refined Logic: Hard defer at < 3% with a breakout exception requiring volume ≥ 1.5x AND ascending support active AND liquidity ≥ $50k. The liquidity guard prevents a small-cap token with $3k liquidity faking a breakout signal from a single $300 trade — the volume ratio would be enormous but meaningless. Real breakout buying pressure requires meaningful liquidity to be valid.
+Fix:
+# Hard defer: < 3% from ANY resistance regardless of touch history
+if 0 < distance_to_resistance < 3:
+    # Breakout exception: allow if volume expanding AND bullish structure active AND sufficient liquidity
+    _vol_ratio = (chart_data.get('volume_ratio', 1.0) if chart_data else 1.0) or 1.0
+    _btl_active = bool(
+        (chart_data.get('diagonal_analysis', {}) or {}).get('ascending_support')
+        if chart_data else False
+    )
+    _liquidity = float(token_data.get('liquidity', 0) or 0)
+    _is_breakout = _vol_ratio >= 1.5 and _btl_active and _liquidity >= 50000
+    if _is_breakout:
+        logger.info(
+            f"   ✅ RESISTANCE_PROXIMITY BREAKOUT: {token_name}: {distance_to_resistance:.1f}% to resistance "
+            f"but vol={_vol_ratio:.1f}x + BTL active + liq=${_liquidity:,.0f} — breakout entry, PASS"
+        )
+    else:
+        defer_reason = (
+            f"RESISTANCE_PROXIMITY: {distance_to_resistance:.1f}% to resistance "
+            f"(< 3% hard buffer, vol={_vol_ratio:.1f}x, btl={_btl_active}, liq=${_liquidity:,.0f}) — too close"
+        )
+        logger.warning(f"   🚫 DEFER: {defer_reason}: {token_name}")
+        if metrics_db:
+            metrics_db.add_rejection_reason('DEFER_NEAR_RESISTANCE')
+        return False, defer_reason
+Acceptance: DIAMOND/LAMBO scenario (1% from resistance, no volume, no BTL) → DEFER. Genuine breakout (1% from resistance, 2x volume, ascending support, $50k+ liquidity) → PASS. Low-liquidity fake breakout → DEFER even if volume_ratio appears high.
+T004: Fix Support Strength Type Mismatch in Exit Gate
+
+Blocked By: []
+File: layered_exit_system.py (~line 1579–1602)
+The Bug: dom_sup_strength arrives as a string in some code paths. String vs float comparison raises TypeError silently, leaving support_is_strong_enough = True always. Gate never activates on string path. BRAINLET, Muppin exits driven by this silent failure.
+Expert verdict: Pure bug fix. Both review rounds approved with no modification.
+Fix:
+support_is_strong_enough = True  # permissive default
+# PRIMARY: use pre-computed boolean from chart_analyzer (always a bool, never a string)
+_is_strong_precomputed = dom_sup.get('is_strong_enough', None)
+if _is_strong_precomputed is not None:
+    support_is_strong_enough = bool(_is_strong_precomputed)
+    if not support_is_strong_enough:
+        logger.info(f"📊 [MODE_B] {token_name}: Support strength INSUFFICIENT "
+                   f"(is_strong_enough=False, touches={dom_sup_touches}) — weak level, not a valid exit trigger")
+elif dom_sup_strength is not None and isinstance(dom_sup_strength, (int, float)):
+    # FALLBACK: numeric comparison only if value is actually numeric
+    support_is_strong_enough = dom_sup_strength >= dom_sup_required
+    if not support_is_strong_enough:
+        logger.info(f"📊 [MODE_B] {token_name}: Support strength INSUFFICIENT "
+                   f"(strength={dom_sup_strength:.1f} < required={dom_sup_required:.1f})")
+Acceptance: Gate correctly blocks exits on weak single-touch support. Log shows is_strong_enough=False. No TypeError in logs.
+Part 2 — Unlock the Big Winners
+
+T005: Past Pump Structural Override
+
+Blocked By: []
+File: entry_gates.py, function _check_past_pump (~line 2200–2223)
+Problem: Gate hard-blocks any token up 60%+ in 30 minutes, including tokens like wcd/shitcoin/XMoney with genuine structured buying pressure. Bot instead traded tokens with no momentum and no bullish catalyst.
+
+Final expert-calibrated structured pump criteria:
+
+Trend: Linear regression slope on last 10 closes, normalized by mean price, threshold > 0.0005 (not just > 0 — prevents meaningless micro-slopes from qualifying)
+Volume: 5-candle MA > 10-candle MA × 1.1 (10% buffer ensures real expansion, not statistical noise equality)
+Spike: No single candle > 40% (raised from 25% — legitimate memecoin pumps regularly print 25–30% candles)
+Hard blocks that remain unconditional regardless of structure:
+
+Single 5m candle > 35%: always block
+Pump > 200% in 30 minutes: always block
+Pump > 350% in 60 minutes: always block
+Fix — replace 30-min and 60-min binary hard blocks:
+
+# Absolute hard blocks
+if pump_30min_pct >= 200.0:
+    reason = f"PAST_PUMP_EXTREME: +{pump_30min_pct:.1f}% in 30min — extreme spike, hard block"
+    logger.warning(f"   🚫 [PAST_PUMP_GATE | HARD BLOCK] {token_name}: {reason}")
+    token_data['past_pump_blocked'] = True
+    return False, reason
+if pump_60min_pct >= 350.0:
+    reason = f"PAST_PUMP_EXTREME: +{pump_60min_pct:.1f}% in 60min — extreme spike, hard block"
+    logger.warning(f"   🚫 [PAST_PUMP_GATE | HARD BLOCK] {token_name}: {reason}")
+    token_data['past_pump_blocked'] = True
+    return False, reason
+# Moderate pump zone: check structure
+if pump_30min_pct >= threshold_30min or pump_60min_pct >= threshold_60min:
+    trend_rising = False
+    vol_expanding = False
+    no_spike_candle = True
+    if candle_data and len(candle_data) >= 10:
+        # Linear regression slope (normalized by mean price, threshold > 0.0005)
+        closes_10 = [float(c.get('close', 0)) for c in candle_data[-10:] if float(c.get('close', 0)) > 0]
+        if len(closes_10) >= 5:
+            n = len(closes_10)
+            xs = list(range(n))
+            mean_x = sum(xs) / n
+            mean_y = sum(closes_10) / n
+            if mean_y > 0:
+                numerator = sum((xs[i] - mean_x) * (closes_10[i] - mean_y) for i in range(n))
+                denominator = sum((xs[i] - mean_x) ** 2 for i in range(n))
+                slope = numerator / denominator if denominator != 0 else 0
+                slope_norm = slope / mean_y
+                trend_rising = slope_norm > 0.0005  # meaningful momentum threshold
+        # Volume MA: 5-candle vs 10-candle with 1.1x buffer (real expansion, not noise)
+        vols_10 = [float(c.get('volume', 0)) for c in candle_data[-10:]]
+        if len(vols_10) >= 10:
+            vol_5ma = sum(vols_10[-5:]) / 5
+            vol_10ma = sum(vols_10) / 10
+            vol_expanding = vol_5ma > vol_10ma * 1.1
+        # No spike candle > 40%
+        for c in candle_data[-10:]:
+            op = float(c.get('open', 0))
+            cl = float(c.get('close', 0))
+            if op > 0 and ((cl - op) / op) * 100 > 40:
+                no_spike_candle = False
+                break
+    is_structured = trend_rising and vol_expanding and no_spike_candle
+    pump_label = f"30min=+{pump_30min_pct:.0f}%" if pump_30min_pct >= threshold_30min else f"60min=+{pump_60min_pct:.0f}%"
+    if is_structured:
+        logger.info(
+            f"   ⚡ [PAST_PUMP_GATE | STRUCTURED OVERRIDE] {token_name}: {pump_label} pump "
+            f"BUT structure confirmed (slope_norm={slope_norm:.5f}>0.0005, vol_exp={vol_expanding}, no_spike={no_spike_candle}) "
+            f"— PASS with conviction -2"
+        )
+        token_data['past_pump_blocked'] = False
+        token_data['past_pump_structured'] = True
+        token_data['conviction_penalty'] = token_data.get('conviction_penalty', 0) + 2
+        return True, ""
+    else:
+        reason = (
+            f"PAST_PUMP_UNSTRUCTURED: {pump_label} pump, no structure "
+            f"(slope_rising={trend_rising}, vol_exp={vol_expanding}, no_spike={no_spike_candle})"
+        )
+        logger.warning(f"   🚫 [PAST_PUMP_GATE | BLOCK] {token_name}: {reason}")
+        token_data['past_pump_blocked'] = True
+        token_data['past_pump_block_reason'] = 'unstructured_pump'
+        return False, reason
+Acceptance: Structured pumps log STRUCTURED OVERRIDE with slope_norm=X.XXXXX>0.0005. Unstructured spikes log UNSTRUCTURED. Extreme pumps (>200%/30min) always hard-block. Single candle >35% always hard-blocks.
+Part 3 — Compile and Validate
+
+T006: Compile + Validate
+
+Blocked By: [T001, T002, T003, T004, T005]
+Details:
+python3 -m py_compile entry_gates.py layered_exit_system.py
+Restart workflow. Confirm in logs within first trading hour:
+T001: Log shows window_LHs=X, window_LLs=Y; ascending triangles PASS; genuine downtrends DEFER
+T002: Emerging TL 8–15% above price DEFERs
+T003: DEFER_NEAR_RESISTANCE appears for proximity cases; RESISTANCE_PROXIMITY BREAKOUT for genuine breakouts with $50k+ liq
+T004: is_strong_enough=False in logs; no TypeErrors
+T005: STRUCTURED OVERRIDE with slope_norm printed; UNSTRUCTURED for spikes; HARD BLOCK for >200%/30min
+No import errors or runtime exceptions
+Acceptance: Both files compile clean. All five fix signatures visible in logs.
+Why Both Problem Sets Must Be Fixed Together
+
+The gate system was calibrated for a market that doesn't exist:
+
+Bearish detection too lenient in wrong places → bearish charts slip through
+Momentum detection too aggressive → bullish charts get blocked
+Net result: only tokens going sideways with no catalyst pass both gates
+T001–T004 close the bearish entry holes. T005 opens the door to the real opportunities. Without T005, fixing T001–T004 alone only reduces signal volume (fewer bad entries) without adding good entries — the big winners would still be blocked.
+
+Note on Macro Filter
+
+The expert flagged macro timeframe awareness as "not addressed" — it is already deployed. ENABLE_MACRO_EXIT_FILTER = False with full Telegram observation infrastructure has been running since last session. Every support break and DSF with BULLISH 5m macro sends an observation message. Flip ENABLE_MACRO_EXIT_FILTER = True in config.py after the 48-hour window confirms correct behavior.
+
+What to Watch After Deployment
+
+Gate breakdown: DEFER_NEAR_RESISTANCE and DEFER_PROJ_TL should appear regularly in logs
+STRUCTURED OVERRIDE: When a pumping token passes T005, verify manually it had rising price and sustained volume
+Support strength gate: is_strong_enough=False means position should now hold through the weak support retest
+Macro Telegram messages: Still in observation. Flip to True after 48-hour confirmation.
+Deferred
+
+ENABLE_MACRO_EXIT_FILTER = True: After 48-hour observation window
+Momentum Ignition Detection (expert suggestion Round 2): Next session after these fixes validated live
+Liquidity Regime Detection: Next major upgrade
+TP4 moon bag: Optional, separate session
