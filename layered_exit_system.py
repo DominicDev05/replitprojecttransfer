@@ -1583,8 +1583,19 @@ class LayeredExitSystem:
                             if _tl_active_for_strength:
                                 dom_sup_required *= 1.2
 
+                            # T004 (Mar 2026): Fix support strength type mismatch
+                            # dom_sup_strength can be a string ('unknown','strong') or float depending on code path.
+                            # String vs float comparison raises TypeError silently → support_is_strong_enough = True always.
+                            # Fix: use pre-computed is_strong_enough bool from chart_analyzer (never a string).
                             support_is_strong_enough = True
-                            if dom_sup_strength is not None:
+                            _is_strong_precomputed = dom_sup.get('is_strong_enough', None)
+                            if _is_strong_precomputed is not None:
+                                support_is_strong_enough = bool(_is_strong_precomputed)
+                                if not support_is_strong_enough:
+                                    logger.info(f"📊 [MODE_B] {token_name}: Support strength INSUFFICIENT "
+                                               f"(is_strong_enough=False, touches={dom_sup_touches}) — "
+                                               f"weak level, not a valid exit trigger")
+                            elif dom_sup_strength is not None and isinstance(dom_sup_strength, (int, float)):
                                 support_is_strong_enough = dom_sup_strength >= dom_sup_required
                                 if not support_is_strong_enough:
                                     logger.info(f"📊 [MODE_B] {token_name}: Support strength INSUFFICIENT "

@@ -1124,6 +1124,32 @@ class EntryGates:
         _atr_pct = token_data.get('macro_trend_atr_pct', 0) or 0.06
         _resist_authority_threshold = min(20.0, max(8.0, _atr_pct * 300))
 
+        # T003 (Mar 2026): Hard defer — within 3% of ANY resistance regardless of touch history
+        # At this distance price will immediately test the level — dangerous regardless of prior touches.
+        # Exception: allow breakout entries (volume ≥ 1.5x + ascending support active + liquidity ≥ $50k)
+        if 0 < distance_to_resistance < 3:
+            _vol_ratio = (chart_data.get('volume_ratio', 1.0) if chart_data else 1.0) or 1.0
+            _btl_active = bool(
+                (chart_data.get('diagonal_analysis', {}) or {}).get('ascending_support')
+                if chart_data else False
+            )
+            _liquidity = float(token_data.get('liquidity', 0) or 0)
+            _is_breakout = _vol_ratio >= 1.5 and _btl_active and _liquidity >= 50000
+            if _is_breakout:
+                logger.info(
+                    f"   ✅ RESISTANCE_PROXIMITY BREAKOUT: {token_name}: {distance_to_resistance:.1f}% to resistance "
+                    f"but vol={_vol_ratio:.1f}x + BTL active + liq=${_liquidity:,.0f} — breakout entry, PASS"
+                )
+            else:
+                defer_reason = (
+                    f"RESISTANCE_PROXIMITY: {distance_to_resistance:.1f}% to resistance "
+                    f"(< 3% hard buffer, vol={_vol_ratio:.1f}x, btl={_btl_active}, liq=${_liquidity:,.0f}) — too close, wait for breakout"
+                )
+                logger.warning(f"   🚫 DEFER: {defer_reason}: {token_name}")
+                if metrics_db:
+                    metrics_db.add_rejection_reason('DEFER_NEAR_RESISTANCE')
+                return False, defer_reason
+
         if is_multi_touch_resistance and 0 < distance_to_resistance < _resist_authority_threshold:
             defer_reason = (
                 f"RESISTANCE_AUTHORITY: {distance_to_resistance:.1f}% to "
@@ -2206,21 +2232,89 @@ class EntryGates:
                 token_data['past_pump_block_reason'] = 'parabolic_candle'
                 return False, reason
             
-            # Check 30-minute threshold
-            if pump_30min_pct >= threshold_30min:
-                reason = f"PAST_PUMP_30MIN: +{pump_30min_pct:.1f}% in 30min (threshold: +{threshold_30min:.0f}%) - recent large pump"
-                logger.warning(f"   🚫 [PAST_PUMP_GATE | BLOCK] {token_name}: {reason}")
+            # T005 (Mar 2026): Absolute hard blocks — structure cannot override these extremes
+            # No legitimate organic pump goes 200% in 30 minutes
+            if pump_30min_pct >= 200.0:
+                reason = f"PAST_PUMP_EXTREME: +{pump_30min_pct:.1f}% in 30min — extreme spike, hard block regardless of structure"
+                logger.warning(f"   🚫 [PAST_PUMP_GATE | HARD BLOCK] {token_name}: {reason}")
                 token_data['past_pump_blocked'] = True
-                token_data['past_pump_block_reason'] = '30min_threshold'
+                token_data['past_pump_block_reason'] = 'extreme_30min'
                 return False, reason
-            
-            # Check 60-minute threshold
-            if pump_60min_pct >= threshold_60min:
-                reason = f"PAST_PUMP_60MIN: +{pump_60min_pct:.1f}% in 60min (threshold: +{threshold_60min:.0f}%) - major pump"
-                logger.warning(f"   🚫 [PAST_PUMP_GATE | BLOCK] {token_name}: {reason}")
+
+            if pump_60min_pct >= 350.0:
+                reason = f"PAST_PUMP_EXTREME: +{pump_60min_pct:.1f}% in 60min — extreme spike, hard block regardless of structure"
+                logger.warning(f"   🚫 [PAST_PUMP_GATE | HARD BLOCK] {token_name}: {reason}")
                 token_data['past_pump_blocked'] = True
-                token_data['past_pump_block_reason'] = '60min_threshold'
+                token_data['past_pump_block_reason'] = 'extreme_60min'
                 return False, reason
+
+            # T005 (Mar 2026): Moderate pump zone (60-200% in 30min or 100-350% in 60min)
+            # Check for structured pump vs spike — wcd/shitcoin/XMoney were structured pumps,
+            # they have higher lows + expanding volume and go on to 500-60,000% in 24h.
+            # Spikes are single vertical candles with dying volume — those remain hard blocks.
+            if pump_30min_pct >= threshold_30min or pump_60min_pct >= threshold_60min:
+                trend_rising = False
+                vol_expanding = False
+                no_spike_candle = True
+                slope_norm = 0.0
+
+                if candle_data and len(candle_data) >= 10:
+                    # Guard: only run structure check if we have sufficient candles
+                    # Linear regression slope on last 10 closes — robust vs noisy memecoin 1-min data
+                    closes_10 = [float(c.get('close', 0)) for c in candle_data[-10:] if float(c.get('close', 0)) > 0]
+                    if len(closes_10) >= 5:
+                        n = len(closes_10)
+                        xs = list(range(n))
+                        mean_x = sum(xs) / n
+                        mean_y = sum(closes_10) / n
+                        if mean_y > 0:
+                            numerator = sum((xs[i] - mean_x) * (closes_10[i] - mean_y) for i in range(n))
+                            denominator = sum((xs[i] - mean_x) ** 2 for i in range(n))
+                            raw_slope = numerator / denominator if denominator != 0 else 0
+                            slope_norm = raw_slope / mean_y
+                            trend_rising = slope_norm > 0.0005  # meaningful momentum threshold (expert: not just > 0)
+
+                    # Volume MA: 5-candle vs 10-candle with 1.1x buffer (real expansion, not noise equality)
+                    vols_10 = [float(c.get('volume', 0)) for c in candle_data[-10:]]
+                    if len(vols_10) >= 10:
+                        vol_5ma = sum(vols_10[-5:]) / 5
+                        vol_10ma = sum(vols_10) / 10
+                        vol_expanding = vol_5ma > vol_10ma * 1.1
+
+                    # Spike detection: check BOTH body AND wick (wick manipulation: open → spike up → close near open)
+                    for c in candle_data[-10:]:
+                        op = float(c.get('open', 0))
+                        hi = float(c.get('high', 0))
+                        cl = float(c.get('close', 0))
+                        if op > 0:
+                            body_pct = ((cl - op) / op) * 100
+                            wick_pct = ((hi - op) / op) * 100
+                            if body_pct > 40 or wick_pct > 40:
+                                no_spike_candle = False
+                                break
+
+                is_structured = trend_rising and vol_expanding and no_spike_candle
+                pump_label = f"30min=+{pump_30min_pct:.0f}%" if pump_30min_pct >= threshold_30min else f"60min=+{pump_60min_pct:.0f}%"
+
+                if is_structured:
+                    logger.info(
+                        f"   ⚡ [PAST_PUMP_GATE | STRUCTURED OVERRIDE] {token_name}: {pump_label} pump "
+                        f"BUT structure confirmed (slope_norm={slope_norm:.5f}>0.0005, "
+                        f"vol_exp={vol_expanding}, no_spike={no_spike_candle}) — PASS with conviction -2"
+                    )
+                    token_data['past_pump_blocked'] = False
+                    token_data['past_pump_structured'] = True
+                    token_data['conviction_penalty'] = token_data.get('conviction_penalty', 0) + 2
+                    return True, ""
+                else:
+                    reason = (
+                        f"PAST_PUMP_UNSTRUCTURED: {pump_label} pump with no structure "
+                        f"(slope_norm={slope_norm:.5f}, vol_exp={vol_expanding}, no_spike={no_spike_candle}) — spike"
+                    )
+                    logger.warning(f"   🚫 [PAST_PUMP_GATE | BLOCK] {token_name}: {reason}")
+                    token_data['past_pump_blocked'] = True
+                    token_data['past_pump_block_reason'] = 'unstructured_pump'
+                    return False, reason
             
             # PASSED
             logger.info(f"   ✅ [PAST_PUMP_GATE | PASS] {token_name}: No excessive pump detected")
@@ -3766,13 +3860,33 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
         consecutive_lower_highs = 0
         max_consecutive_lh = 0
         for i in range(1, len(highs)):
-            if highs[i] > 0 and highs[i-1] > 0 and highs[i] < highs[i-1] * 0.99:  # 1% tolerance
+            if highs[i] > 0 and highs[i-1] > 0 and highs[i] < highs[i-1] * 0.99:
                 consecutive_lower_highs += 1
                 max_consecutive_lh = max(max_consecutive_lh, consecutive_lower_highs)
             else:
-                consecutive_lower_highs = 0  # Reset on non-lower-high
-        
-        has_bearish_structure = max_consecutive_lh >= 3  # 3+ consecutive lower-highs
+                consecutive_lower_highs = 0
+
+        # T001 (Mar 2026): Non-consecutive window count — catches bearish TLs interrupted by flat candles
+        # e.g. LH → LH → flat → LH → LH scores max_consecutive=2 (misses), window_lh_count=4 (catches)
+        window_highs = highs[-15:] if len(highs) >= 15 else highs
+        window_lh_count = sum(
+            1 for i in range(1, len(window_highs))
+            if window_highs[i] > 0 and window_highs[i-1] > 0
+            and window_highs[i] < window_highs[i-1] * 0.99
+        )
+
+        # T001 (Mar 2026): Lower-low window count — AND condition prevents ascending triangles being
+        # classified as bearish (ascending triangle has lower highs but RISING lows).
+        # Use 0.995 threshold (less noise-sensitive than 0.99 — avoids micro-dips triggering LL count)
+        window_lows = lows[-15:] if len(lows) >= 15 else lows
+        window_ll_count = sum(
+            1 for i in range(1, len(window_lows))
+            if window_lows[i] > 0 and window_lows[i-1] > 0
+            and window_lows[i] < window_lows[i-1] * 0.995
+        )
+
+        # True bearish structure = lower highs AND lower lows (both ceiling dropping and floor crumbling)
+        has_bearish_structure = (max_consecutive_lh >= 3 or window_lh_count >= 4) and window_ll_count >= 3
         
         # Check if price is below declining moving average (20-candle MA per expert spec)
         price_below_declining_ma = False
@@ -3792,7 +3906,7 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
             if ma_current > 0 and ma_older > 0:
                 ma_slope = ((ma_current - ma_older) / ma_older) * 100
                 # Price below declining MA = bearish
-                if current_price < ma_current * 0.98 and ma_slope < -3:  # Below MA by 2%+ and MA declining 3%+
+                if current_price < ma_current * 0.98 and ma_slope < -1:  # Below MA by 2%+ and MA declining 1%+
                     price_below_declining_ma = True
         
         # Combine: bearish structure = lower-highs + below declining MA
@@ -3876,11 +3990,11 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
             if emerging_tl_data.get('emerging_bearish', False):
                 distance = emerging_tl_data.get('distance_to_resistance_pct', 100)
                 confidence = emerging_tl_data.get('confidence', 0)
-                if distance < 8 and confidence > 0.6:
+                if distance < 15 and confidence > 0.5:
                     is_emerging_bearish_tl = True
                     emerging_tl_reason = f"EMERGING BEARISH TL: {distance:.1f}% from projected resistance (conf: {confidence:.0%})"
                     logger.warning(f"   ⚠️ [PRE-AI TIMING GATE | EMERGING BEARISH TL] {token_name}: {emerging_tl_reason}")
-                elif distance < 15 and confidence > 0.8:
+                elif distance < 20 and confidence > 0.7:
                     logger.info(f"   ⚠️ [PRE-AI TIMING GATE] {token_name}: Approaching potential bearish TL ({distance:.1f}% away) - reducing conviction")
                     if 'conviction_penalty' not in token_data:
                         token_data['conviction_penalty'] = 0
@@ -3904,7 +4018,8 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
             if bullish_override:
                 # Bullish override (close above resistance + volume expansion) CAN bypass moderate structure
                 logger.info(f"   🚀 [PRE-AI TIMING GATE] {token_name}: Bearish TL but BULLISH OVERRIDE active — deferring for DEDE re-check with bullish signal")
-            reason = (f"PRE_AI_TIMING_DEFER: BEARISH TRENDLINE - {max_consecutive_lh} consecutive lower-highs, "
+            reason = (f"PRE_AI_TIMING_DEFER: BEARISH TRENDLINE - consec_LH={max_consecutive_lh}, "
+                      f"window_LHs={window_lh_count}/15, window_LLs={window_ll_count}/15, "
                       f"price below declining MA → DEFER (waiting for bearish TL break and reversal)")
             logger.warning(f"   ⏳ [PRE-AI TIMING GATE | BEARISH TL DEFER] {token_name}: {reason}")
             token_data['pre_ai_timing_gate_analysis'] = {

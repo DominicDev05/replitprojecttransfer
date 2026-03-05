@@ -13,6 +13,38 @@ Positions MUST always send TP/SELL signals before stopping monitoring - No silen
 Buy Signal System LOCKED - super_ai_engine.py, adaptive_conviction_system.py, buy_signal_ai_learning.py are working and should not be modified without explicit approval.
 NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
 
+## Recent Changes (Mar 5, 2026)
+**T001 — Bearish TL Detection (entry_gates.py ~3769)**
+- Added non-consecutive window LH count (last 15 candles) — catches bearish TLs interrupted by flat candles
+- Added lower-low window count (0.995 threshold) as AND condition — prevents ascending triangles being classified as bearish
+- `has_bearish_structure = (consec >= 3 OR window_LH >= 4) AND window_LL >= 3`
+- Changed `ma_slope < -3` to `ma_slope < -1`
+- Log now shows `window_LHs=X/15, window_LLs=Y/15`
+
+**T002 — Emerging TL Defer Threshold (entry_gates.py ~3993)**
+- Widened defer from `distance < 8 AND confidence > 0.6` to `distance < 15 AND confidence > 0.5`
+- Aligns gate action with what the detector already classifies as an emerging bearish TL
+
+**T003 — Near-Resistance Hard Defer (entry_gates.py ~1127)**
+- Added hard defer when `distance_to_resistance < 3%` regardless of touch count
+- Exception: pass if vol_ratio >= 1.5 AND ascending_support active AND liquidity >= $50k (breakout entry)
+- Logs `RESISTANCE_PROXIMITY BREAKOUT` or `DEFER_NEAR_RESISTANCE`
+
+**T004 — Support Strength Type Fix (layered_exit_system.py ~1589)**
+- Fixed silent TypeError when `support_strength` arrives as string instead of float
+- Now uses pre-computed `is_strong_enough` boolean from chart_analyzer as primary source
+- Fallback numeric comparison only if isinstance(dom_sup_strength, (int, float))
+
+**T005 — Past Pump Structural Override (entry_gates.py ~2238)**
+- Replaced binary 30-min/60-min hard blocks with structural evaluation
+- Absolute hard blocks preserved: single candle >35%, pump >200%/30min, pump >350%/60min
+- Moderate zone (60-200% in 30min or 100-350% in 60min): check structure
+  - Structured = regression slope_norm > 0.0005 + vol 5MA > 10MA × 1.1 + no body/wick > 40%
+  - Structured pump → PASS with conviction penalty -2 (smaller position size)
+  - Unstructured spike → BLOCK with `PAST_PUMP_UNSTRUCTURED`
+
+**PENDING**: Flip `ENABLE_MACRO_EXIT_FILTER = True` in config.py after 48-hour observation window confirms correct behavior. Look for `🌍 [MACRO TREND]` in deployment logs to confirm macro updater is running per active position.
+
 ## System Architecture
 
 ### Core Pipeline and Features
