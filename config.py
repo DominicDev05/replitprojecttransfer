@@ -108,4 +108,4 @@ SIMILARITY_AGE_DIFF_MAX = 6         # Age within ±6 hours
 # Defaults False for 48-hour observation run.
 # While False: logs MACRO_FILTER_DELAY OBSERVATION + sends Telegram info message — does not delay exits.
 # Flip to True after 48h confirms correct delay behavior without bad false holds.
-ENABLE_MACRO_EXIT_FILTER = False
+ENABLE_MACRO_EXIT_FILTER = True

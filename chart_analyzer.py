@@ -2108,7 +2108,33 @@ class ChartAnalyzer:
                     elif distance_pct < 3:
                         logger.info(f"🛡️ DIAGONAL_RESISTANCE_DETECTED: AT diagonal support "
                                    f"(distance: {distance_pct:.1f}%, slope: {asc_support['slope']:.6f})")
-            
+
+                    # T005 (Mar 2026): ATR-fuzzy near-touch validation
+                    # Bug: exact pivot detection loses valid trendlines when one pivot shifts
+                    # to a nearby candle between analysis cycles (common on volatile 1-min charts).
+                    # Fix: count candle prices within ATR*1.5 of the projected line as near-touches.
+                    # If near-touch count < min_touches, remove the trendline — it's not structural.
+                    _atr_tol = _recent_atr_pct * 1.5  # 1.5x ATR tolerance
+                    _near_touch_count = 0
+                    for _ni in range(len(prices)):
+                        _projected = asc_support['intercept'] + asc_support['slope'] * _ni
+                        if _projected > 0 and prices[_ni] > 0:
+                            _dist_to_tl = abs(prices[_ni] - _projected) / _projected
+                            if _dist_to_tl <= _atr_tol:
+                                _near_touch_count += 1
+                    if _near_touch_count < min_touches:
+                        result['ascending_support'] = None
+                        logger.debug(
+                            f"   TL fuzzy: {_near_touch_count} near-touches < {min_touches} required "
+                            f"(ATR tol={_atr_tol*100:.1f}%) — trendline removed"
+                        )
+                    else:
+                        asc_support['near_touch_count'] = _near_touch_count
+                        asc_support['atr_tolerance_pct'] = round(_atr_tol * 100, 2)
+                        logger.debug(
+                            f"   TL fuzzy: {_near_touch_count} near-touches within {_atr_tol*100:.1f}% ATR — trendline persists"
+                        )
+
             # === STEP 4: Calculate Diagonal Pressure ===
             # Pressure ranges from -1 (bearish) to +1 (bullish)
             pressure = 0
@@ -2880,7 +2906,17 @@ class ChartAnalyzer:
                 avg_volume_all = np.mean([v for v in volumes if v > 0]) if any(v > 0 for v in volumes) else 1
                 vol_ratio = avg_vol / avg_volume_all if avg_volume_all > 0 else 1.0
                 
-                dominance_score = (touch_count * 25) + (avg_reaction * 2) + (min(vol_ratio, 3.0) * 15)
+                # T004 (Mar 2026): Dominant support score reform
+                # Old formula: (touch*25) + (reaction*2) + (vol*15) — single-touch bounce beat multi-touch structural
+                # Example: 1-touch 20% bounce 3xvol = 110; 3-touch 5% bounce 1xvol = 100 (wrong winner)
+                # New formula raises touch_count multiplier, adds time_spacing, reduces single-bounce sensitivity
+                # Example: 1-touch 20% bounce 3xvol = 90; 3-touch 5% bounce 1xvol spread=15 = 182.5 (correct winner)
+                dominance_score = (
+                    (touch_count * 40)              # Primary: market memory raised (was 25)
+                    + (avg_reaction * 1.5)          # Bounce magnitude reduced (was 2.0)
+                    + (min(vol_ratio, 2.0) * 10)    # Volume capped/reduced (was min(3.0)*15)
+                    + (time_spacing_score * 15)     # Time persistence: new component
+                )
                 
                 is_support = cluster_price < current_price
                 is_resistance = cluster_price > current_price
@@ -2902,8 +2938,11 @@ class ChartAnalyzer:
                 if len(indices) >= 2:
                     time_spread = (max(indices) - min(indices))
                     time_spacing_bonus = 0.5 if time_spread >= 10 else 0.0
+                    # Continuous score for dominance_score (capped at 3.0 — 30 candle spread = max)
+                    time_spacing_score = min(time_spread / 10.0, 3.0)
                 else:
                     time_spacing_bonus = 0.0
+                    time_spacing_score = 0.0
 
                 # Failed break attempts: count instances where price briefly broke below
                 # cluster level but immediately closed back above (absorption behavior)

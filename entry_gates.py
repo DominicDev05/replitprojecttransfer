@@ -936,7 +936,33 @@ class EntryGates:
         if ath_24h > 0:
             # Calculate how far from ATH
             distance_from_ath_pct = ((ath_24h - current_price) / ath_24h) * 100
-            
+
+            # T003 (Mar 2026): Age-aware post-pump ATH guard
+            # MESSI root cause: 19h old token, 1000%+ prior pump, within 10% of ATH, volume still healthy
+            # (coordinated dump ongoing) — current ATH gate passes it because vol is healthy.
+            # An old token near its all-time high after a big pump has no upside left regardless of volume.
+            # Young tokens (<4h) may legitimately be near ATH during initial discovery — do NOT block those.
+            _token_age_min = float(token_data.get('token_age_minutes', 0) or 0)
+            _prior_pump_pct = float(
+                token_data.get('live_regime_prior_pump', 0)
+                or token_data.get('prior_pump_pct', 0)
+                or (chart_data.get('prior_pump_pct', 0) if chart_data else 0)
+                or 0
+            )
+            if (_token_age_min > 240            # older than 4 hours
+                    and _prior_pump_pct > 100   # already had a significant pump in its lifecycle
+                    and distance_from_ath_pct < 15  # within 15% of all-time high
+            ):
+                reason = (
+                    f"ATH_POST_PUMP: Token {_token_age_min:.0f}min old, "
+                    f"prior pump {_prior_pump_pct:.0f}%, within {distance_from_ath_pct:.1f}% of ATH — "
+                    f"no upside left, hard defer"
+                )
+                logger.warning(f"   🚫 DEFER: {reason}: {token_name}")
+                if metrics_db:
+                    metrics_db.add_rejection_reason('DEFER_ATH_POST_PUMP')
+                return False, reason
+
             if distance_from_ath_pct < threshold:
                 # 🔧 Jan 20, 2026 FIX: Context-based blocking - need multiple signals
                 # Check if volume is decreasing (distribution) and no expansion trigger
@@ -1126,7 +1152,11 @@ class EntryGates:
 
         # T003 (Mar 2026): Hard defer — within 3% of ANY resistance regardless of touch history
         # At this distance price will immediately test the level — dangerous regardless of prior touches.
-        # Exception: allow breakout entries (volume ≥ 1.5x + ascending support active + liquidity ≥ $50k)
+        # Exception: allow CONFIRMED breakout entries (volume ≥ 1.5x + ascending support active +
+        #            liquidity ≥ $50k + price has ALREADY closed above resistance level)
+        # T002 tighten (Mar 2026): Require current_price > resistance_price*1.005 to confirm the break
+        # Zebra root cause: ascending triangle approaching resistance with elevated vol passed exception
+        # even though price had not crossed resistance yet — now requires confirmed close above.
         if 0 < distance_to_resistance < 3:
             _vol_ratio = (chart_data.get('volume_ratio', 1.0) if chart_data else 1.0) or 1.0
             _btl_active = bool(
@@ -1134,21 +1164,38 @@ class EntryGates:
                 if chart_data else False
             )
             _liquidity = float(token_data.get('liquidity', 0) or 0)
-            _is_breakout = _vol_ratio >= 1.5 and _btl_active and _liquidity >= 50000
+            _resistance_price = float(
+                (chart_data.get('resistance_price', 0) or chart_data.get('resistance_level', 0))
+                if chart_data else 0
+            ) or float(token_data.get('resistance_price', 0) or 0)
+            _current_price = float(token_data.get('current_price', 0) or 0)
+            _has_confirmed_break = (_resistance_price <= 0) or (_current_price > _resistance_price * 1.005)
+            _is_breakout = _vol_ratio >= 1.5 and _btl_active and _liquidity >= 50000 and _has_confirmed_break
             if _is_breakout:
                 logger.info(
                     f"   ✅ RESISTANCE_PROXIMITY BREAKOUT: {token_name}: {distance_to_resistance:.1f}% to resistance "
-                    f"but vol={_vol_ratio:.1f}x + BTL active + liq=${_liquidity:,.0f} — breakout entry, PASS"
+                    f"— confirmed break (price={_current_price:.8f} > resist={_resistance_price:.8f}*1.005), "
+                    f"vol={_vol_ratio:.1f}x + BTL active + liq=${_liquidity:,.0f} — PASS"
                 )
             else:
                 defer_reason = (
                     f"RESISTANCE_PROXIMITY: {distance_to_resistance:.1f}% to resistance "
-                    f"(< 3% hard buffer, vol={_vol_ratio:.1f}x, btl={_btl_active}, liq=${_liquidity:,.0f}) — too close, wait for breakout"
+                    f"(< 3% hard buffer, vol={_vol_ratio:.1f}x, btl={_btl_active}, "
+                    f"liq=${_liquidity:,.0f}, confirmed_break={_has_confirmed_break}) — too close, wait for breakout"
                 )
                 logger.warning(f"   🚫 DEFER: {defer_reason}: {token_name}")
                 if metrics_db:
                     metrics_db.add_rejection_reason('DEFER_NEAR_RESISTANCE')
                 return False, defer_reason
+
+        # T002 soft penalty zone: 3-6% from resistance — not a hard block but penalise proximity
+        # Expert + architect: hard block <3%, soft penalty 3-6%, free above 6%
+        elif 3 <= distance_to_resistance < 6:
+            token_data['gate_penalty'] = token_data.get('gate_penalty', 0) + 0.75
+            logger.info(
+                f"   ⚠️ RESISTANCE_SOFT_ZONE: {token_name}: {distance_to_resistance:.1f}% to resistance "
+                f"(3-6% zone) — penalty +0.75 (total={token_data['gate_penalty']:.2f})"
+            )
 
         if is_multi_touch_resistance and 0 < distance_to_resistance < _resist_authority_threshold:
             defer_reason = (

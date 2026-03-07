@@ -13,7 +13,34 @@ Positions MUST always send TP/SELL signals before stopping monitoring - No silen
 Buy Signal System LOCKED - super_ai_engine.py, adaptive_conviction_system.py, buy_signal_ai_learning.py are working and should not be modified without explicit approval.
 NO SAFETY FILTERS FOR ACTIVE POSITIONS - Once monitoring starts, decisions are ONLY Hold/Sell/TP based on AI + chart analysis. Safety filters are for pre-entry filtering only.
 
-## Recent Changes (Mar 5, 2026)
+## Recent Changes (Mar 7, 2026)
+**T001 — Activate Macro Exit Filter (config.py line 114)**
+- Flipped `ENABLE_MACRO_EXIT_FILTER = True` (was False)
+- 48-hour observation window confirmed correct behavior. Filter now live.
+- When 5-minute macro is BULLISH, micro-timeframe support breaks are suppressed → runners hold through healthy pullbacks
+
+**T002 — Tighten Breakout Exception + Soft Penalty Zone (entry_gates.py ~1130)**
+- Near-resistance breakout exception now requires `current_price > resistance_price * 1.005` (confirmed close above)
+- Zebra root cause: ascending triangle approaching resistance with elevated vol fired exception — now blocked
+- Added 3–6% soft penalty zone: `gate_penalty += 0.75` for tokens 3–6% below resistance (log: `RESISTANCE_SOFT_ZONE`)
+
+**T003 — ATH Post-Pump Guard (entry_gates.py ~943)**
+- Added age-aware ATH guard inside `_check_ath_proximity`
+- Blocks: token_age > 240min AND prior_pump > 100% AND within 15% of ATH → hard defer
+- MESSI root cause: 19h old token near ATH after lifecycle pump — now caught at entry
+- Young tokens (<4h) are unaffected
+
+**T004 — Dominant Support Score Reform (chart_analyzer.py ~2886)**
+- New formula: `(touch_count * 40) + (avg_reaction * 1.5) + (min(vol_ratio,2.0) * 10) + (time_spacing_score * 15)`
+- Old: `(touch*25) + (reaction*2) + (vol*15)` — single-touch bounce beat multi-touch structural floors
+- AUTISM/Muppin/Beginning Pikachu root cause: single-touch reaction level scored higher than 3-touch structural floor → premature exits
+
+**T005 — ATR-Fuzzy Trendline Touch Counting (chart_analyzer.py ~2115)**
+- After fitting ascending_support, validates persistence using near-touch count (prices within ATR×1.5 of projected line)
+- If near-touch count < min_touches, trendline removed (not structural)
+- Muppin root cause: exact pivot shifted by one candle → trendline vanished → exit on stale structure → now stabilized
+
+## Previous Changes (Mar 5, 2026)
 **T001 — Bearish TL Detection (entry_gates.py ~3769)**
 - Added non-consecutive window LH count (last 15 candles) — catches bearish TLs interrupted by flat candles
 - Added lower-low window count (0.995 threshold) as AND condition — prevents ascending triangles being classified as bearish
