@@ -2071,7 +2071,8 @@ class LayeredExitSystem:
             layer0 = self._evaluate_layer0_autopilot(
                 token_name, current_roi, max_roi, cumulative_tp_pct, stop_mode,
                 chart_analysis=chart_analysis,
-                token_address=token_address
+                token_address=token_address,
+                entry_price=entry_price
             )
         
         layer_decisions.append(layer0)
@@ -2140,7 +2141,8 @@ class LayeredExitSystem:
         cumulative_tp_pct: float,
         stop_mode: StopMode = None,
         chart_analysis: Dict[str, Any] = None,
-        token_address: str = None
+        token_address: str = None,
+        entry_price: float = 0
     ) -> LayerDecision:
         """
         Layer 0: ROI Autopilot - Hard guarantees (non-negotiable)
@@ -2234,6 +2236,58 @@ class LayeredExitSystem:
                         momentum_acceleration = False
                         logger.warning(f"⚡ [{token_name}] VELOCITY COLLAPSE OVERRIDE: Speed dropped from {earlier_velocity:.1f}%→{recent_velocity:.1f}%/3candles → TPs ALLOWED")
         
+        # T007 (Mar 2026): STRUCTURE-AWARE TP1 — take profit just before resistance wall
+        # When identified resistance is between +10% and +50% above entry, set TP1 to
+        # min(resistance_roi * 0.97, mode_tp1_roi) — takes profit just before the wall
+        # only when resistance is CLOSER than the scheduled TP1.
+        # If resistance is far (>50%) or not identified → scheduled TP1 wins unchanged.
+        # Volume breakout exception: if current 3-candle volume > 3x average, skip resistance TP
+        # because strong volume momentum often pushes through resistance cleanly.
+        # Expert formula: TP1 = min(resistance * 0.97, fixed_tp) — preserves runners.
+        try:
+            if entry_price > 0 and chart_analysis:
+                _resistance_level_t7 = float(
+                    chart_analysis.get('resistance_price', 0)
+                    or chart_analysis.get('resistance_level', 0)
+                    or 0
+                )
+                if _resistance_level_t7 > entry_price:
+                    _resistance_roi_t7 = (_resistance_level_t7 - entry_price) / entry_price * 100
+                    if 10 <= _resistance_roi_t7 <= 50:
+                        # Volume breakout exception: skip if strong volume momentum
+                        _vol_breakout_t7 = False
+                        _ca_t7 = chart_analysis.get('candles', [])
+                        if isinstance(_ca_t7, list) and len(_ca_t7) >= 6:
+                            _recent_vols_t7 = [c.get('volume', 0) for c in _ca_t7[-3:] if isinstance(c, dict)]
+                            _older_vols_t7  = [c.get('volume', 0) for c in _ca_t7[-6:-3] if isinstance(c, dict)]
+                            _avg_recent = sum(_recent_vols_t7) / max(1, len(_recent_vols_t7))
+                            _avg_older  = sum(_older_vols_t7)  / max(1, len(_older_vols_t7))
+                            if _avg_older > 0 and _avg_recent > _avg_older * 3.0:
+                                _vol_breakout_t7 = True
+                                logger.info(f"🚀 [{token_name}] STRUCTURE_TP1 SKIPPED: Volume breakout ({_avg_recent:.0f} vs {_avg_older:.0f} avg) — resistance may be broken, holding for higher TP")
+
+                        if not _vol_breakout_t7:
+                            _structure_tp1_roi = _resistance_roi_t7 * 0.97  # 3% cushion before resistance
+                            # Adjust TP1 threshold to be min(structure_tp1, mode_tp1)
+                            _mode_tp1_threshold = min(thresholds.keys())  # Lowest threshold = TP1
+                            if _structure_tp1_roi < _mode_tp1_threshold:
+                                # Resistance is BELOW the scheduled TP1 — advance TP1 to take before wall
+                                thresholds = dict(thresholds)  # Copy to avoid mutating class-level dict
+                                _old_tp1_config = thresholds.pop(_mode_tp1_threshold)
+                                thresholds[_structure_tp1_roi] = _old_tp1_config
+                                logger.info(
+                                    f"🎯 [{token_name}] STRUCTURE_TP1: Resistance at +{_resistance_roi_t7:.0f}% — "
+                                    f"advancing TP1 from +{_mode_tp1_threshold:.0f}% → +{_structure_tp1_roi:.0f}% "
+                                    f"(97% of resistance, {_resistance_roi_t7*0.03:.1f}% cushion)"
+                                )
+                            else:
+                                logger.debug(
+                                    f"   [{token_name}] STRUCTURE_TP1: resistance +{_resistance_roi_t7:.0f}% "
+                                    f"> TP1 +{_mode_tp1_threshold:.0f}% — scheduled TP1 fires first, no change"
+                                )
+        except Exception as _e_t7:
+            logger.debug(f"Structure TP1 error for {token_name}: {_e_t7}")
+
         # 🔥 FIX: Find the highest ROI threshold we've reached
         applicable_thresholds = []
         for roi_threshold, tp_config in thresholds.items():

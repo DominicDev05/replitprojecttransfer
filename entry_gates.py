@@ -1086,6 +1086,18 @@ class EntryGates:
         - Strong bearish diagonal pressure
         - Price at/near resistance (not support)
         """
+        token_name = token_data.get('name', 'Unknown')
+        gate_penalty = 0.0   # Accumulated penalty score; >= 1.5 → defer at end of function
+        gate_bonus   = 0.0   # Accumulated bonus score from quality signals
+
+        # Penalty decay for deferred rechecks
+        import time as _tgs_time
+        if token_data.get('is_deferred_recheck') and token_data.get('_defer_discovered_at'):
+            _elapsed_min = (_tgs_time.time() - token_data['_defer_discovered_at']) / 60.0
+            penalty_multiplier = max(0.3, 0.7 ** (_elapsed_min / 20.0))
+        else:
+            penalty_multiplier = 1.0
+
         # Check diagonal pressure (from our new trendline detection)
         diagonal_pressure = (
             (chart_data.get('diagonal_pressure', 0) if chart_data else 0) or
@@ -1107,13 +1119,46 @@ class EntryGates:
             )
             
             if descending_resistance:
-                # Only block if close to resistance
+                # T002 (Mar 2026): Widened from 10% → 20%. A token only 15% below a descending ceiling
+                # still has very limited upside before hitting a structural wall.
                 distance_to_resistance = descending_resistance.get('distance_pct', 100)
-                if distance_to_resistance <= 10:  # Within 10% of descending resistance
+                if distance_to_resistance <= 20:  # Within 20% of descending resistance
                     reason = f"DESCENDING_RESISTANCE: {distance_to_resistance:.1f}% to descending resistance line"
                     logger.warning(f"   🚫 {reason}")
                     return False, reason
-        
+
+        # T002 Part B (Mar 2026): CONVERGING CHANNEL GUARD — Hate fix
+        # When BOTH descending resistance AND ascending support are detected (a converging channel),
+        # compute the token's position within the channel and defer if it is in the top 30%.
+        # Entering in the top 30% of a channel = entering near the ceiling, worst possible R/R.
+        # Expert-adjusted threshold: 70% (more aggressive than original 50% — top 30% of channel only).
+        try:
+            _diag_for_ch = (chart_data.get('diagonal_analysis', {}) or {}) if chart_data else {}
+            _ch_asc_sup  = _diag_for_ch.get('ascending_support')  or {}
+            _ch_desc_res = _diag_for_ch.get('descending_resistance') or {}
+            if _ch_asc_sup and _ch_desc_res:
+                _exp_sup_ch = float(_ch_asc_sup.get('expected_level') or 0)
+                _exp_res_ch = float(_ch_desc_res.get('expected_level') or 0)
+                _cur_p_ch   = float(token_data.get('current_price', 0) or 0)
+                if _exp_sup_ch > 0 and _exp_res_ch > _exp_sup_ch and _cur_p_ch > 0:
+                    _ch_height = _exp_res_ch - _exp_sup_ch
+                    if _ch_height > _exp_sup_ch * 0.05:  # Channel must be ≥5% wide to be meaningful
+                        _pos_in_channel = (_cur_p_ch - _exp_sup_ch) / _ch_height
+                        if _pos_in_channel > 0.70:
+                            reason = (
+                                f"CHANNEL_TOP_DEFER: {_pos_in_channel*100:.0f}% of converging channel "
+                                f"(res={_exp_res_ch:.8f}, sup={_exp_sup_ch:.8f}) "
+                                f"— wait for pullback toward ascending support"
+                            )
+                            logger.warning(f"   ⏳ DEFER: {reason}: {token_name}")
+                            return False, reason
+                        elif _pos_in_channel > 0.40:
+                            logger.info(f"   ⚠️ CHANNEL_NEUTRAL: {token_name}: {_pos_in_channel*100:.0f}% of channel — mid-channel, proceed with caution")
+                        else:
+                            logger.info(f"   ✅ CHANNEL_BOTTOM: {token_name}: {_pos_in_channel*100:.0f}% of channel — near ascending support, ideal entry zone")
+        except Exception as _ech:
+            logger.debug(f"Channel guard error for {token_name}: {_ech}")
+
         # Check support/resistance proximity
         resistance_proximity = (
             (chart_data.get('resistance_proximity', 'unknown') if chart_data else 'unknown') or
@@ -1170,6 +1215,38 @@ class EntryGates:
             ) or float(token_data.get('resistance_price', 0) or 0)
             _current_price = float(token_data.get('current_price', 0) or 0)
             _has_confirmed_break = (_resistance_price <= 0) or (_current_price > _resistance_price * 1.005)
+
+            # T003 (Mar 2026): WICK-TOP BREAKOUT GUARD — MOLTG fix
+            # If price has already spiked > 5% above resistance BUT the candle OPENED below resistance,
+            # the move is a wick sweep, not a genuine sustained breakout. In both the low-volume case
+            # (classic stop hunt / liquidity grab) and the high-volume case (pump that gapped back down),
+            # the breakout exception should not fire. Setting _has_confirmed_break = False invalidates
+            # the exception — but the token still continues through all remaining gates and can still pass
+            # if it has other qualifying structure (ascending trendline, strong support, etc.).
+            if _has_confirmed_break and _resistance_price > 0 and _current_price > _resistance_price * 1.05:
+                _candle_t3 = token_data.get('candle_data') or []
+                if _candle_t3:
+                    _t3_last    = _candle_t3[-1]
+                    _t3_open    = float(_t3_last.get('open', 0) or 0)
+                    _t3_vol     = float(_t3_last.get('volume', 0) or 0)
+                    _t3_avg_vol = sum(float(c.get('volume', 0) or 0) for c in _candle_t3[-20:]) / max(1, min(len(_candle_t3), 20))
+                    _t3_vol_r   = _t3_vol / _t3_avg_vol if _t3_avg_vol > 0 else 1.0
+                    if _t3_open > 0 and _t3_open < _resistance_price * 1.002:
+                        # Candle opened below resistance but price is already > 5% above → wick spike
+                        _has_confirmed_break = False
+                        if _t3_vol_r >= 1.5:
+                            logger.warning(
+                                f"   ⏳ DEFER: BREAKOUT_WICK_HIGH_VOL_DEFER: {token_name}: candle opened "
+                                f"at {_t3_open:.8f} (below resistance {_resistance_price:.8f}), "
+                                f"vol={_t3_vol_r:.1f}x — wick spike with high volume, re-check next candle"
+                            )
+                        else:
+                            logger.warning(
+                                f"   ⏳ DEFER: BREAKOUT_WICK_LOW_VOL_DEFER: {token_name}: candle opened "
+                                f"at {_t3_open:.8f} (below resistance {_resistance_price:.8f}), "
+                                f"vol={_t3_vol_r:.1f}x — likely liquidity sweep, re-check next candle"
+                            )
+
             _is_breakout = _vol_ratio >= 1.5 and _btl_active and _liquidity >= 50000 and _has_confirmed_break
             if _is_breakout:
                 logger.info(
@@ -1245,7 +1322,151 @@ class EntryGates:
             logger.info(f"   ✅ Technical Gate: Near support (good entry)")
         else:
             logger.info(f"   ✅ Technical Gate: Acceptable setup")
-        
+
+        # =========================================================================
+        # T008 (Mar 2026): DISTANCE FROM SUPPORT — DEFER if already overextended
+        # Buying a token 60% above its support level means the stop (at support) has
+        # to be set 60% away — unacceptably wide risk/reward. Defer until the token
+        # pulls back closer to support. Exception: ascending trendline breakout entries
+        # are naturally extended above the prior base and are expected to be.
+        # =========================================================================
+        try:
+            _sup_lvl_t8 = float(
+                (chart_data.get('support_level', 0) or chart_data.get('support_price', 0))
+                if chart_data else 0
+            ) or float(token_data.get('support_level', 0) or token_data.get('support_price', 0) or 0)
+            _cur_p_t8   = float(token_data.get('current_price', 0) or 0)
+
+            # Exception: skip if ascending trendline breakout is confirmed
+            _asc_sup_active_t8 = bool(
+                (chart_data.get('diagonal_analysis', {}) or {}).get('ascending_support')
+                if chart_data else False
+            )
+            _breakout_active_t8 = bool(
+                ((chart_data.get('diagonal_analysis', {}) or {}).get('breakout_type') == 'bullish_diagonal_break')
+                if chart_data else False
+            )
+
+            if _sup_lvl_t8 > 0 and _cur_p_t8 > _sup_lvl_t8 and not (_asc_sup_active_t8 and _breakout_active_t8):
+                _dist_from_sup = (_cur_p_t8 - _sup_lvl_t8) / _sup_lvl_t8
+                if _dist_from_sup > 0.35:
+                    reason = (
+                        f"OVEREXTENDED_DEFER: {_dist_from_sup*100:.0f}% above support ({_sup_lvl_t8:.8f}) "
+                        f"— risk/reward poor at this distance, re-check on pullback toward support"
+                    )
+                    logger.warning(f"   ⏳ DEFER: {reason}: {token_name}")
+                    return False, reason
+                else:
+                    logger.info(f"   ✅ Distance from support: {_dist_from_sup*100:.0f}% — acceptable R/R")
+        except Exception as _e_t8:
+            logger.debug(f"Distance-from-support gate error for {token_name}: {_e_t8}")
+
+        # =========================================================================
+        # T005 (Mar 2026): REVERSAL CONFIRMATION GATE
+        # Prevents entering when price is still declining INTO support (catching a falling knife).
+        # Three conditions must ALL be true to defer:
+        #   1. Support touched: candle low reached within 3% of support level
+        #   2. Declining: last 3 consecutive closes each dropped > 0.3%
+        #   3. No bullish candle: last candle is NOT a bullish candle
+        # Only if all three are true is the entry deferred. Any one condition alone is insufficient.
+        # =========================================================================
+        try:
+            _sup_lvl_t5 = float(
+                (chart_data.get('support_level', 0) or chart_data.get('support_price', 0))
+                if chart_data else 0
+            ) or float(token_data.get('support_level', 0) or token_data.get('support_price', 0) or 0)
+            _cdl_t5 = token_data.get('candle_data') or []
+
+            if _sup_lvl_t5 > 0 and _cdl_t5 and len(_cdl_t5) >= 4:
+                _t5_last      = _cdl_t5[-1]
+                _t5_last_low  = float(_t5_last.get('low', _t5_last.get('close', 0)) or 0)
+                _support_touch = _t5_last_low > 0 and _t5_last_low <= _sup_lvl_t5 * 1.03
+
+                _t5_closes = [float(c.get('close', 0) or 0) for c in _cdl_t5[-4:] if c.get('close', 0)]
+                _declining = (
+                    len(_t5_closes) >= 3
+                    and all(_t5_closes[i] < _t5_closes[i-1] * 0.997 for i in range(1, len(_t5_closes)))
+                )
+
+                _t5_open  = float(_t5_last.get('open', 0) or 0)
+                _t5_close = float(_t5_last.get('close', 0) or 0)
+                _t5_high  = float(_t5_last.get('high', _t5_close) or _t5_close)
+                _t5_low_c = float(_t5_last.get('low', _t5_close) or _t5_close)
+                _t5_range = (_t5_high - _t5_low_c) if _t5_high > _t5_low_c else 0.0001
+                _bullish_candle = (
+                    _t5_close > _t5_open
+                    and (_t5_close - _t5_low_c) / _t5_range > 0.5
+                )
+
+                if _support_touch and _declining and not _bullish_candle:
+                    reason = (
+                        f"SUPPORT_APPROACH_DEFER: support touched ({_sup_lvl_t5:.8f}), "
+                        f"{len(_t5_closes)} declining closes, no bounce candle — wait for reversal"
+                    )
+                    logger.warning(f"   ⏳ DEFER: {reason}: {token_name}")
+                    return False, reason
+                elif _support_touch and _bullish_candle:
+                    logger.info(f"   ✅ SUPPORT_BOUNCE_CONFIRMED: {token_name} — support touch + bullish candle")
+        except Exception as _e_t5:
+            logger.debug(f"Reversal confirmation gate error for {token_name}: {_e_t5}")
+
+        # =========================================================================
+        # T009 (Mar 2026): VOLUME COMPRESSION SIGNAL
+        # Volume tightening before a move is a quality signal for breakout entries.
+        # vol_last5 / vol_last20 < 0.85 → VOL_COMPRESSION bonus +0.5 (tighter setup)
+        # vol_last5 / vol_last20 > 1.50 → VOL_NO_COMPRESSION (noted only, no penalty)
+        # =========================================================================
+        try:
+            _cdl_t9 = token_data.get('candle_data') or []
+            if len(_cdl_t9) >= 20:
+                _vols_t9       = [float(c.get('volume', 0) or 0) for c in _cdl_t9]
+                _vol_last5_t9  = sum(_vols_t9[-5:])  / 5
+                _vol_last20_t9 = sum(_vols_t9[-20:]) / 20
+                if _vol_last20_t9 > 0:
+                    _compression_ratio = _vol_last5_t9 / _vol_last20_t9
+                    if _compression_ratio < 0.85:
+                        logger.info(
+                            f"   ✅ VOL_COMPRESSION: {token_name}: {_compression_ratio:.2f}x "
+                            f"— volume tightening, higher-quality setup"
+                        )
+                        gate_bonus += 0.5
+                    elif _compression_ratio > 1.5:
+                        logger.info(
+                            f"   ⚠️ VOL_NO_COMPRESSION: {token_name}: {_compression_ratio:.2f}x "
+                            f"— volume expanding without prior compression (noted only)"
+                        )
+        except Exception as _e_t9:
+            logger.debug(f"Volume compression gate error for {token_name}: {_e_t9}")
+
+        # =========================================================================
+        # T006 (Mar 2026): BULLISH CANDLESTICK PATTERN RECOGNITION
+        # Hammer/pin bar at support → bonus +0.7. Bullish engulfing → bonus +0.4.
+        # Bonuses only — no defers. Called via ChartAnalyzer to keep detection logic centralised.
+        # =========================================================================
+        try:
+            from chart_analyzer import ChartAnalyzer as _CA_T6
+            _cdl_t6  = token_data.get('candle_data') or []
+            _sup_t6  = float(
+                (chart_data.get('support_level', 0) or chart_data.get('support_price', 0))
+                if chart_data else 0
+            ) or float(token_data.get('support_level', 0) or 0)
+            _res_t6  = float(
+                (chart_data.get('resistance_level', 0) or chart_data.get('resistance_price', 0))
+                if chart_data else 0
+            ) or float(token_data.get('resistance_level', 0) or 0)
+            if _cdl_t6 and len(_cdl_t6) >= 2:
+                _ca_t6 = _CA_T6()
+                _cs_result = _ca_t6.detect_candlestick_patterns(_cdl_t6, support_level=_sup_t6, resistance_level=_res_t6)
+                if _cs_result.get('patterns'):
+                    _cs_bonus = _cs_result.get('gate_bonus', 0.0)
+                    gate_bonus += _cs_bonus
+                    logger.info(
+                        f"   ✅ CANDLESTICK PATTERNS: {token_name}: {_cs_result['patterns']} "
+                        f"→ gate_bonus +{_cs_bonus:.1f}"
+                    )
+        except Exception as _e_t6:
+            logger.debug(f"Candlestick pattern gate error for {token_name}: {_e_t6}")
+
         # =========================================================================
         # 🆕 T001 (Feb 26, 2026): BULLISH CONTEXT SCORE + UPPER-RANGE DEFER GATE
         # Prevents entries in the upper range when there's no directional signal pushing price up.
@@ -3934,6 +4155,33 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
 
         # True bearish structure = lower highs AND lower lows (both ceiling dropping and floor crumbling)
         has_bearish_structure = (max_consecutive_lh >= 3 or window_lh_count >= 4) and window_ll_count >= 3
+
+        # T001 (Mar 2026): Bearish Ceiling Pattern — PATTY fix
+        # Distinguishes bearish ceiling (lower highs + FLAT lows) from ascending triangle (lower highs + RISING lows).
+        # An ascending triangle has lower highs but the lows are steadily rising — that is a bullish coiling pattern,
+        # not a bearish ceiling. Only classify as bearish ceiling when lows are flat or declining AND the
+        # pattern has been forming for >= 10 candles (short LH sequences in 3-5 candles = noise, not structure).
+        lows_are_rising = False
+        if len(window_lows) >= 6:
+            _n = len(window_lows)
+            _first_half_avg  = sum(window_lows[:_n//2])  / (_n//2)
+            _second_half_avg = sum(window_lows[_n//2:]) / (_n - _n//2)
+            lows_are_rising = _first_half_avg > 0 and _second_half_avg > _first_half_avg * 1.03
+
+        # Pattern span: distance from first to last lower-high in the sequence (in candle indices)
+        lh_indices = [
+            i for i in range(1, len(window_highs))
+            if window_highs[i] > 0 and window_highs[i-1] > 0
+            and window_highs[i] < window_highs[i-1] * 0.99
+        ]
+        pattern_span = (lh_indices[-1] - lh_indices[0]) if len(lh_indices) >= 2 else 0
+        pattern_duration_ok = pattern_span >= 10  # Must span ≥10 candles to be structural
+
+        has_bearish_ceiling = (
+            (max_consecutive_lh >= 3 or window_lh_count >= 4)
+            and not lows_are_rising
+            and pattern_duration_ok
+        )
         
         # Check if price is below declining moving average (20-candle MA per expert spec)
         price_below_declining_ma = False
@@ -3957,7 +4205,8 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
                     price_below_declining_ma = True
         
         # Combine: bearish structure = lower-highs + below declining MA
-        is_under_bearish_trendline = has_bearish_structure and price_below_declining_ma
+        # T001 (Mar 2026): Also include bearish ceiling (lower highs + flat lows + >= 10 candle span)
+        is_under_bearish_trendline = (has_bearish_structure or has_bearish_ceiling) and price_below_declining_ma
         
         # ============================================
         # CHECK 4: BULLISH OVERRIDE (Jan 30, 2026)
@@ -4067,6 +4316,7 @@ def pre_ai_timing_gate(token_data: Dict[str, Any], candle_data: Optional[List[Di
                 logger.info(f"   🚀 [PRE-AI TIMING GATE] {token_name}: Bearish TL but BULLISH OVERRIDE active — deferring for DEDE re-check with bullish signal")
             reason = (f"PRE_AI_TIMING_DEFER: BEARISH TRENDLINE - consec_LH={max_consecutive_lh}, "
                       f"window_LHs={window_lh_count}/15, window_LLs={window_ll_count}/15, "
+                      f"has_bearish_ceiling={has_bearish_ceiling}, pattern_span={pattern_span}, "
                       f"price below declining MA → DEFER (waiting for bearish TL break and reversal)")
             logger.warning(f"   ⏳ [PRE-AI TIMING GATE | BEARISH TL DEFER] {token_name}: {reason}")
             token_data['pre_ai_timing_gate_analysis'] = {

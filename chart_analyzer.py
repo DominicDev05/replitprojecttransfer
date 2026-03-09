@@ -691,7 +691,7 @@ class ChartAnalyzer:
             logger.error(f"Error calculating RSI: {e}")
             return None  # 🔥 FIX: Return None on error
     
-    def calculate_support_resistance(self, prices: List[float], current_price: float) -> Dict[str, Any]:
+    def calculate_support_resistance(self, prices: List[float], current_price: float, candle_data: List[Dict] = None) -> Dict[str, Any]:
         """
         EXPERT: Calculate explicit support and resistance levels from price history
         
@@ -718,10 +718,22 @@ class ChartAnalyzer:
                 }
             
             result = {}
-            
+
+            # T004 (Mar 2026): Extract actual candle lows/highs when available.
+            # Previously both swing_lows and swing_highs used close prices, missing
+            # the wick-based levels where buyers and sellers actually participated.
+            _sr_lows  = prices   # fallback = closes
+            _sr_highs = prices   # fallback = closes
+            if candle_data and len(candle_data) >= 3:
+                _cl = [float(c.get('low',  c.get('close', 0)) or 0) for c in candle_data if c.get('close', 0) > 0]
+                _ch = [float(c.get('high', c.get('close', 0)) or 0) for c in candle_data if c.get('close', 0) > 0]
+                if len(_cl) == len(prices) and len(_ch) == len(prices):
+                    _sr_lows  = _cl
+                    _sr_highs = _ch
+
             # Calculate basic statistics
-            high = max(prices)
-            low = min(prices)
+            high = max(_sr_highs)
+            low  = min(_sr_lows)
             avg_price = np.mean(prices)
             
             # === VOLATILITY-ADAPTIVE BOUNCE THRESHOLD (Feb 20, 2026) ===
@@ -737,17 +749,19 @@ class ChartAnalyzer:
             
             # === SUPPORT LEVELS ===
             # Method 1: Recent swing lows (local minima) WITH bounce validation
+            # T004 (Mar 2026): Use actual candle lows (_sr_lows) for local-minima detection.
+            # The recorded price is the candle low — that is the level buyers defended.
             swing_lows = []
             swing_lows_with_bounce = []
-            for i in range(1, len(prices) - 1):
-                if prices[i] < prices[i-1] and prices[i] < prices[i+1]:
-                    swing_lows.append(prices[i])
+            for i in range(1, len(_sr_lows) - 1):
+                if _sr_lows[i] < _sr_lows[i-1] and _sr_lows[i] < _sr_lows[i+1]:
+                    swing_lows.append(_sr_lows[i])
                     lookahead = min(i + 6, len(prices))
                     if lookahead > i + 1:
                         max_after = max(prices[i+1:lookahead])
-                        bounce_displacement = ((max_after - prices[i]) / prices[i]) * 100 if prices[i] > 0 else 0
+                        bounce_displacement = ((max_after - _sr_lows[i]) / _sr_lows[i]) * 100 if _sr_lows[i] > 0 else 0
                         if bounce_displacement >= bounce_threshold:
-                            swing_lows_with_bounce.append(prices[i])
+                            swing_lows_with_bounce.append(_sr_lows[i])
             
             # Method 2: Fibonacci retracement levels (common support zones)
             price_range = high - low
@@ -868,17 +882,19 @@ class ChartAnalyzer:
             # Solution: Use Fibonacci EXTENSIONS + psychological levels for forward-looking resistance
             
             # Method 1: Recent swing highs (local maxima) WITH rejection validation
+            # T004 (Mar 2026): Use actual candle highs (_sr_highs) for local-maxima detection.
+            # The recorded price is the candle high — that is the level sellers rejected.
             swing_highs = []
             swing_highs_with_rejection = []
-            for i in range(1, len(prices) - 1):
-                if prices[i] > prices[i-1] and prices[i] > prices[i+1]:
-                    swing_highs.append(prices[i])
+            for i in range(1, len(_sr_highs) - 1):
+                if _sr_highs[i] > _sr_highs[i-1] and _sr_highs[i] > _sr_highs[i+1]:
+                    swing_highs.append(_sr_highs[i])
                     lookahead = min(i + 6, len(prices))
                     if lookahead > i + 1:
                         min_after = min(prices[i+1:lookahead])
-                        rejection_displacement = ((prices[i] - min_after) / prices[i]) * 100 if prices[i] > 0 else 0
+                        rejection_displacement = ((_sr_highs[i] - min_after) / _sr_highs[i]) * 100 if _sr_highs[i] > 0 else 0
                         if rejection_displacement >= bounce_threshold:
-                            swing_highs_with_rejection.append(prices[i])
+                            swing_highs_with_rejection.append(_sr_highs[i])
             
             # Method 2: Fibonacci EXTENSIONS (above ATH for forward-looking resistance)
             # These project where price MIGHT find resistance when pumping into new highs
@@ -2002,8 +2018,63 @@ class ChartAnalyzer:
                 'error': str(e)
             }
     
-    def detect_diagonal_trendlines(self, prices: List[float], current_price: float, 
-                                    lookback: int = 5, min_touches: int = 2) -> Dict[str, Any]:
+    def detect_candlestick_patterns(self, candle_data: List[Dict], support_level: float = 0, resistance_level: float = 0) -> Dict[str, Any]:
+        """
+        T006 (Mar 2026): Detect bullish candlestick patterns at structural levels.
+        Expert guidance: Only bullish patterns in memecoin context.
+        Bearish patterns (shooting star, bearish engulfing) are excluded — memecoins
+        frequently form these then pump +200% in bull markets, making them unreliable.
+
+        Returns dict with detected patterns and gate_bonus value.
+        """
+        result = {'patterns': [], 'gate_bonus': 0.0}
+        try:
+            if not candle_data or len(candle_data) < 2:
+                return result
+
+            last_c = candle_data[-1]
+            prev_c = candle_data[-2]
+
+            lc_open  = float(last_c.get('open', 0) or 0)
+            lc_close = float(last_c.get('close', 0) or 0)
+            lc_high  = float(last_c.get('high', lc_close) or lc_close)
+            lc_low   = float(last_c.get('low', lc_close) or lc_close)
+
+            if lc_open <= 0 or lc_close <= 0:
+                return result
+
+            body        = abs(lc_close - lc_open)
+            lower_wick  = (lc_open if lc_close >= lc_open else lc_close) - lc_low
+            upper_wick  = lc_high - (lc_close if lc_close >= lc_open else lc_open)
+
+            # Hammer / Pin Bar at support
+            # Long lower wick (≥ 2× body), small upper wick (< body), candle low within 5% of support
+            if (body > 0
+                    and lower_wick >= 2 * body
+                    and upper_wick < body
+                    and support_level > 0
+                    and lc_low <= support_level * 1.05):
+                result['patterns'].append('HAMMER_AT_SUPPORT')
+                result['gate_bonus'] += 0.7  # Expert: slightly reduced to avoid overweighting single candle
+
+            # Bullish Engulfing
+            # Current candle is green AND its body fully covers previous candle's body
+            prev_open  = float(prev_c.get('open', 0) or 0)
+            prev_close = float(prev_c.get('close', 0) or 0)
+            if (lc_close > lc_open         # Current is green
+                    and prev_close < prev_open  # Previous was red
+                    and lc_open <= prev_close   # Current open ≤ prev close (engulfs)
+                    and lc_close >= prev_open): # Current close ≥ prev open (engulfs)
+                result['patterns'].append('BULLISH_ENGULFING')
+                result['gate_bonus'] += 0.4  # Expert: slightly reduced
+
+        except Exception as e:
+            logger.debug(f"Candlestick pattern detection error: {e}")
+        return result
+
+    def detect_diagonal_trendlines(self, prices: List[float], current_price: float,
+                                    lookback: int = 5, min_touches: int = 2,
+                                    highs_data: List[float] = None, lows_data: List[float] = None) -> Dict[str, Any]:
         """
         🆕 PHASE 1: Diagonal Trendline Detection (Dec 26, 2025)
         
@@ -2047,9 +2118,14 @@ class ChartAnalyzer:
             }
             
             # === STEP 1: Extract Pivot Highs and Lows ===
-            pivot_highs = self._extract_pivot_points(prices, 'high', lookback=min(lookback, len(prices)//3))
-            pivot_lows = self._extract_pivot_points(prices, 'low', lookback=min(lookback, len(prices)//3))
-            
+            # T004 (Mar 2026): Use candle highs for resistance pivot detection and candle lows
+            # for support pivot detection when caller supplies them. Previously both used close prices,
+            # which missed wick-based structural levels that buyers/sellers actually defended.
+            _pivot_high_src = highs_data if (highs_data and len(highs_data) >= 5) else prices
+            _pivot_low_src  = lows_data  if (lows_data  and len(lows_data)  >= 5) else prices
+            pivot_highs = self._extract_pivot_points(_pivot_high_src, 'high', lookback=min(lookback, len(_pivot_high_src)//3))
+            pivot_lows  = self._extract_pivot_points(_pivot_low_src,  'low',  lookback=min(lookback, len(_pivot_low_src)//3))
+
             # === STEP 2: Fit Descending Resistance (through pivot highs) ===
             if len(pivot_highs) >= min_touches:
                 desc_resistance = self._fit_trendline(pivot_highs, 'descending')
@@ -2057,7 +2133,7 @@ class ChartAnalyzer:
                     result['descending_resistance'] = desc_resistance
                     
                     # Calculate current distance to descending resistance
-                    current_idx = len(prices) - 1
+                    current_idx = len(_pivot_high_src) - 1
                     expected_resistance = desc_resistance['intercept'] + desc_resistance['slope'] * current_idx
                     distance_pct = ((expected_resistance - current_price) / current_price) * 100 if current_price > 0 else 0
                     
@@ -2081,7 +2157,7 @@ class ChartAnalyzer:
                     result['ascending_support'] = asc_support
                     
                     # Calculate current distance to ascending support
-                    current_idx = len(prices) - 1
+                    current_idx = len(_pivot_low_src) - 1
                     expected_support = asc_support['intercept'] + asc_support['slope'] * current_idx
                     distance_pct = ((current_price - expected_support) / current_price) * 100 if current_price > 0 else 0
                     
@@ -2114,12 +2190,14 @@ class ChartAnalyzer:
                     # to a nearby candle between analysis cycles (common on volatile 1-min charts).
                     # Fix: count candle prices within ATR*1.5 of the projected line as near-touches.
                     # If near-touch count < min_touches, remove the trendline — it's not structural.
+                    # T004 (Mar 2026): Use lows_data for near-touch validation (not closes)
+                    # — ascending support is anchored to candle lows, not closes.
                     _atr_tol = _recent_atr_pct * 1.5  # 1.5x ATR tolerance
                     _near_touch_count = 0
-                    for _ni in range(len(prices)):
+                    for _ni in range(len(_pivot_low_src)):
                         _projected = asc_support['intercept'] + asc_support['slope'] * _ni
-                        if _projected > 0 and prices[_ni] > 0:
-                            _dist_to_tl = abs(prices[_ni] - _projected) / _projected
+                        if _projected > 0 and _pivot_low_src[_ni] > 0:
+                            _dist_to_tl = abs(_pivot_low_src[_ni] - _projected) / _projected
                             if _dist_to_tl <= _atr_tol:
                                 _near_touch_count += 1
                     if _near_touch_count < min_touches:
@@ -2654,12 +2732,15 @@ class ChartAnalyzer:
             
             # S/R and diagonal analysis using candle data
             if candle_prices and len(candle_prices) >= 20:
-                sr_analysis = self.calculate_support_resistance(candle_prices, current_price)
-                logger.info(f"📊 S/R Analysis: Using {len(candle_prices)} candles for accurate S/R detection")
+                # T004 (Mar 2026): Extract candle highs/lows for wick-based structure detection
+                _diag_highs = [c.get('high', c.get('close', 0)) for c in candle_data if c.get('close', 0) > 0] if candle_data else None
+                _diag_lows  = [c.get('low',  c.get('close', 0)) for c in candle_data if c.get('close', 0) > 0] if candle_data else None
+                sr_analysis = self.calculate_support_resistance(candle_prices, current_price, candle_data=candle_data)
+                logger.info(f"📊 S/R Analysis: Using {len(candle_prices)} candles for accurate S/R detection (wick-based)")
                 
                 # Diagonal detection with same candle data
-                logger.info(f"📐 Diagonal: Using {len(candle_prices)} candles for trendline detection")
-                diagonal_analysis = self.detect_diagonal_trendlines(candle_prices, current_price)
+                logger.info(f"📐 Diagonal: Using {len(candle_prices)} candles for trendline detection (wick-based highs/lows)")
+                diagonal_analysis = self.detect_diagonal_trendlines(candle_prices, current_price, highs_data=_diag_highs, lows_data=_diag_lows)
             else:
                 # Fallback: Limited data - use what we have for S/R, skip diagonal
                 candle_count = len(candle_prices) if candle_prices else 0
@@ -2862,7 +2943,16 @@ class ChartAnalyzer:
             volumes = [c.get('volume', 0) for c in candle_data]
             if len(prices) < 15:
                 return {'dominant_structure_available': False}
-            
+
+            # T004 (Mar 2026): Use actual candle lows/highs for swing point detection.
+            # Buyers defend candle lows; sellers reject at candle highs. Using closes alone
+            # means the algorithm misses wick-based structural levels entirely.
+            _ds_lows  = [float(c.get('low',  c.get('close', 0)) or 0) for c in candle_data if c.get('close', 0) > 0]
+            _ds_highs = [float(c.get('high', c.get('close', 0)) or 0) for c in candle_data if c.get('close', 0) > 0]
+            if len(_ds_lows) != len(prices):
+                _ds_lows  = prices
+                _ds_highs = prices
+
             avg_price = np.mean(prices)
             atr_values = [abs(prices[i] - prices[i-1]) for i in range(1, len(prices))]
             atr = np.mean(atr_values[-10:] if len(atr_values) >= 10 else atr_values) if atr_values else 0
@@ -2870,17 +2960,19 @@ class ChartAnalyzer:
             
             swing_points = []
             for i in range(2, len(prices) - 2):
-                if prices[i] <= prices[i-1] and prices[i] <= prices[i-2] and prices[i] <= prices[i+1] and prices[i] <= prices[i+2]:
+                # Swing low: use candle lows for comparison; record candle low as the support price
+                if _ds_lows[i] <= _ds_lows[i-1] and _ds_lows[i] <= _ds_lows[i-2] and _ds_lows[i] <= _ds_lows[i+1] and _ds_lows[i] <= _ds_lows[i+2]:
                     lookahead = min(i + 8, len(prices))
-                    bounce = ((max(prices[i+1:lookahead]) - prices[i]) / prices[i] * 100) if prices[i] > 0 and lookahead > i+1 else 0
+                    bounce = ((max(prices[i+1:lookahead]) - _ds_lows[i]) / _ds_lows[i] * 100) if _ds_lows[i] > 0 and lookahead > i+1 else 0
                     vol_at_point = volumes[i] if i < len(volumes) else 0
-                    swing_points.append({'price': prices[i], 'type': 'low', 'index': i, 'bounce': bounce, 'volume': vol_at_point})
-                
-                if prices[i] >= prices[i-1] and prices[i] >= prices[i-2] and prices[i] >= prices[i+1] and prices[i] >= prices[i+2]:
+                    swing_points.append({'price': _ds_lows[i], 'type': 'low', 'index': i, 'bounce': bounce, 'volume': vol_at_point})
+
+                # Swing high: use candle highs for comparison; record candle high as the resistance price
+                if _ds_highs[i] >= _ds_highs[i-1] and _ds_highs[i] >= _ds_highs[i-2] and _ds_highs[i] >= _ds_highs[i+1] and _ds_highs[i] >= _ds_highs[i+2]:
                     lookahead = min(i + 8, len(prices))
-                    rejection = ((prices[i] - min(prices[i+1:lookahead])) / prices[i] * 100) if prices[i] > 0 and lookahead > i+1 else 0
+                    rejection = ((_ds_highs[i] - min(prices[i+1:lookahead])) / _ds_highs[i] * 100) if _ds_highs[i] > 0 and lookahead > i+1 else 0
                     vol_at_point = volumes[i] if i < len(volumes) else 0
-                    swing_points.append({'price': prices[i], 'type': 'high', 'index': i, 'bounce': rejection, 'volume': vol_at_point})
+                    swing_points.append({'price': _ds_highs[i], 'type': 'high', 'index': i, 'bounce': rejection, 'volume': vol_at_point})
             
             if not swing_points:
                 return {'dominant_structure_available': False}
