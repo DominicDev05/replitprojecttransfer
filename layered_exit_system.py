@@ -97,6 +97,7 @@ class ExitAction(Enum):
     FULL_EXIT = "FULL_EXIT"
     HOLD = "HOLD"
     COOLDOWN = "COOLDOWN"  # 🆕 Jan 9: Enter cooldown mode instead of exiting
+    TP_DYNAMIC = "TP_DYNAMIC"  # T001 (Mar 2026): Dynamic allocation based on momentum score
 
 
 class StopMode(Enum):
@@ -323,6 +324,8 @@ class LayerDecision:
     signals_fired: List[str]
     reason: str
     bypass_hold: bool = False
+    exit_percent: Optional[float] = None  # T001 (Mar 2026): dynamic TP exit %, set by momentum score
+    score_breakdown: Optional[dict] = None  # T001 (Mar 2026): momentum score factors for Telegram
 
 
 @dataclass
@@ -412,28 +415,32 @@ class LayeredExitSystem:
         }
         
         # 🔥 Jan 23, 2026: MODE-AWARE TP THRESHOLDS (Expert recommendation)
-        # 🆕 Feb 26, 2026: EXPANDED to 4-level TP ladder for better profit scraping
-        # TP1=20% skim | TP2=15% skim | TP3=15% skim | TP4=FULL EXIT
-        # Regime Guard + trendline authority hold runners — no fixed delays needed
+        # T001 (Mar 2026): 5-TP LADDER WITH DYNAMIC ALLOCATION
+        # TP1–TP4 use ExitAction.TP_DYNAMIC — exit % is determined at fire time by _compute_momentum_score()
+        # TP5 is always FULL_EXIT (non-skippable, position closed regardless of momentum)
+        # Guard: tp_fires_count counter (not cumulative %) — fires_count < tp_number to allow fire
         self.mode_a_thresholds = {
-            25: {'action': ExitAction.TP20, 'cumulative': 20},    # MODE_A TP1: 20% skim at +25%
-            40: {'action': ExitAction.TP15, 'cumulative': 35},    # MODE_A TP2: 15% skim at +40%
-            60: {'action': ExitAction.TP15, 'cumulative': 50},    # MODE_A TP3: 15% skim at +60%
-            90: {'action': ExitAction.FULL_EXIT, 'cumulative': 100},  # MODE_A TP4: FULL EXIT at +90%
+            25:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 20, 'tp_number': 1},   # MODE_A TP1
+            40:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 35, 'tp_number': 2},   # MODE_A TP2
+            65:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 50, 'tp_number': 3},   # MODE_A TP3
+            90:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 65, 'tp_number': 4},   # MODE_A TP4
+            130: {'action': ExitAction.FULL_EXIT,  'cumulative': 100, 'tp_number': 5},  # MODE_A TP5: forced full exit
         }
-        
+
         self.mode_b_thresholds = {
-            30: {'action': ExitAction.TP20, 'cumulative': 20},    # MODE_B TP1: 20% skim at +30%
-            55: {'action': ExitAction.TP15, 'cumulative': 35},    # MODE_B TP2: 15% skim at +55%
-            80: {'action': ExitAction.TP15, 'cumulative': 50},    # MODE_B TP3: 15% skim at +80%
-            120: {'action': ExitAction.FULL_EXIT, 'cumulative': 100}, # MODE_B TP4: FULL EXIT at +120%
+            30:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 20, 'tp_number': 1},   # MODE_B TP1
+            55:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 35, 'tp_number': 2},   # MODE_B TP2
+            85:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 50, 'tp_number': 3},   # MODE_B TP3
+            130: {'action': ExitAction.TP_DYNAMIC, 'cumulative': 65, 'tp_number': 4},   # MODE_B TP4
+            180: {'action': ExitAction.FULL_EXIT,  'cumulative': 100, 'tp_number': 5},  # MODE_B TP5: forced full exit
         }
-        
+
         self.mode_c_thresholds = {
-            40: {'action': ExitAction.TP20, 'cumulative': 20},    # MODE_C TP1: 20% skim at +40%
-            80: {'action': ExitAction.TP15, 'cumulative': 35},    # MODE_C TP2: 15% skim at +80%
-            130: {'action': ExitAction.TP15, 'cumulative': 50},   # MODE_C TP3: 15% skim at +130%
-            200: {'action': ExitAction.FULL_EXIT, 'cumulative': 100}, # MODE_C TP4: FULL EXIT at +200% (runners breathe)
+            40:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 20, 'tp_number': 1},   # MODE_C TP1
+            80:  {'action': ExitAction.TP_DYNAMIC, 'cumulative': 35, 'tp_number': 2},   # MODE_C TP2
+            130: {'action': ExitAction.TP_DYNAMIC, 'cumulative': 50, 'tp_number': 3},   # MODE_C TP3
+            200: {'action': ExitAction.TP_DYNAMIC, 'cumulative': 65, 'tp_number': 4},   # MODE_C TP4
+            300: {'action': ExitAction.FULL_EXIT,  'cumulative': 100, 'tp_number': 5},  # MODE_C TP5: forced full exit (runners breathe)
         }
         
         # Default thresholds (fallback)
@@ -2072,7 +2079,8 @@ class LayeredExitSystem:
                 token_name, current_roi, max_roi, cumulative_tp_pct, stop_mode,
                 chart_analysis=chart_analysis,
                 token_address=token_address,
-                entry_price=entry_price
+                entry_price=entry_price,
+                state=tracking_state
             )
         
         layer_decisions.append(layer0)
@@ -2133,6 +2141,152 @@ class LayeredExitSystem:
             stop_mode=stop_mode_str
         )
     
+    def _compute_momentum_score(
+        self,
+        chart_analysis: Dict[str, Any],
+        current_roi: float,
+        state=None
+    ) -> Dict[str, Any]:
+        """
+        T001 (Mar 2026): MOMENTUM SCORE — drives dynamic TP allocation.
+
+        Returns dict: {'score': int 0–100, 'reasoning': str, 'factors': dict}
+
+        High score (≥75) = strong momentum → take less, hold the runner.
+        Low score (<15)  = fading momentum → take more, protect capital.
+
+        Five factors (max 80 raw points, normalised to 0–100):
+          1. Macro trend (5m candles, 30-candle slope)  : +30 / 0 / -20
+          2. Volume trend (last 5 vs prior 5)           : +20 / 0 / -15
+          3. Candle structure (last closed candle)       : +15 / +10 / 0 / -15
+          4. TL status                                   : +15 / +5 / -5
+          5. Price velocity (3-candle close slope)       : +20 / +8 / -10
+        """
+        score = 0
+        factors = {}
+        reasons = []
+
+        try:
+            candles = chart_analysis.get('candles', []) if chart_analysis else []
+            candles = [c for c in candles if isinstance(c, dict)] if isinstance(candles, list) else []
+
+            # Factor 1: Macro trend — 30-candle slope of closes
+            macro_pts = 0
+            if len(candles) >= 6:
+                closes = [c.get('close', 0) for c in candles[-30:] if c.get('close', 0) > 0]
+                if len(closes) >= 4:
+                    mid = len(closes) // 2
+                    avg_first = sum(closes[:mid]) / mid
+                    avg_last = sum(closes[mid:]) / (len(closes) - mid)
+                    if avg_first > 0:
+                        trend_pct = (avg_last - avg_first) / avg_first * 100
+                        if trend_pct > 3:
+                            macro_pts = 30
+                            reasons.append("macro↑")
+                        elif trend_pct > -1:
+                            macro_pts = 0
+                            reasons.append("macro~")
+                        else:
+                            macro_pts = -20
+                            reasons.append("macro↓")
+            factors['macro'] = macro_pts
+            score += macro_pts
+
+            # Factor 2: Volume trend — last 5 vs prior 5 candles
+            vol_pts = 0
+            if len(candles) >= 10:
+                vols = [c.get('volume', 0) for c in candles[-10:] if c.get('volume', 0) > 0]
+                if len(vols) >= 8:
+                    avg_recent = sum(vols[-5:]) / 5
+                    avg_prior = sum(vols[:5]) / 5
+                    if avg_prior > 0:
+                        vol_ratio = avg_recent / avg_prior
+                        if vol_ratio > 1.10:
+                            vol_pts = 20
+                            reasons.append("vol↑")
+                        elif vol_ratio >= 0.90:
+                            vol_pts = 0
+                            reasons.append("vol~")
+                        else:
+                            vol_pts = -15
+                            reasons.append("vol↓")
+            factors['volume'] = vol_pts
+            score += vol_pts
+
+            # Factor 3: Candle structure — last closed candle
+            candle_pts = 0
+            if len(candles) >= 2:
+                prev = candles[-2]
+                last = candles[-1]
+                o, h, l, c_ = (last.get('open', 0), last.get('high', 0),
+                                last.get('low', 0), last.get('close', 0))
+                if o > 0 and h > l and h > 0:
+                    body = abs(c_ - o)
+                    rng = h - l
+                    upper_wick = h - max(o, c_)
+                    lower_wick = min(o, c_) - l
+                    is_green = c_ > o
+                    if is_green and rng > 0 and upper_wick < rng * 0.30:
+                        candle_pts = 15
+                        reasons.append("bull_candle")
+                    elif (lower_wick > body * 2 and upper_wick < body * 0.5 and rng > 0):
+                        candle_pts = 10
+                        reasons.append("hammer")
+                    elif (not is_green and body > 0):
+                        prev_o, prev_c = prev.get('open', 0), prev.get('close', 0)
+                        if prev_c > prev_o and body > abs(prev_c - prev_o):
+                            candle_pts = -15
+                            reasons.append("bear_engulf")
+            factors['candle'] = candle_pts
+            score += candle_pts
+
+            # Factor 4: TL status
+            tl_pts = -5
+            try:
+                tl_active, _ = self._check_bullish_trendline_active(chart_analysis, state=state)
+                if tl_active:
+                    is_retesting = getattr(state, 'is_retesting', False) if state else False
+                    if is_retesting:
+                        tl_pts = 5
+                        reasons.append("tl_retest")
+                    else:
+                        tl_pts = 15
+                        reasons.append("tl_intact")
+                else:
+                    reasons.append("no_tl")
+            except Exception:
+                reasons.append("tl_err")
+            factors['trendline'] = tl_pts
+            score += tl_pts
+
+            # Factor 5: Price velocity — 3-candle close slope
+            vel_pts = -10
+            if len(candles) >= 3:
+                recent_closes = [c.get('close', 0) for c in candles[-3:] if c.get('close', 0) > 0]
+                if len(recent_closes) >= 3 and recent_closes[0] > 0:
+                    slope_pct = (recent_closes[-1] - recent_closes[0]) / recent_closes[0] * 100
+                    if slope_pct > 2.0:
+                        vel_pts = 20
+                        reasons.append(f"vel+{slope_pct:.1f}%")
+                    elif slope_pct > 0.5:
+                        vel_pts = 8
+                        reasons.append(f"vel+{slope_pct:.1f}%")
+                    else:
+                        vel_pts = -10
+                        reasons.append(f"vel{slope_pct:.1f}%")
+            factors['velocity'] = vel_pts
+            score += vel_pts
+
+        except Exception as e:
+            logger.debug(f"_compute_momentum_score error: {e}")
+
+        score = max(0, min(100, score + 30))  # shift baseline: raw 0 → score 30
+        return {
+            'score': score,
+            'reasoning': ' | '.join(reasons) if reasons else 'no_data',
+            'factors': factors
+        }
+
     def _evaluate_layer0_autopilot(
         self,
         token_name: str,
@@ -2142,7 +2296,8 @@ class LayeredExitSystem:
         stop_mode: StopMode = None,
         chart_analysis: Dict[str, Any] = None,
         token_address: str = None,
-        entry_price: float = 0
+        entry_price: float = 0,
+        state=None
     ) -> LayerDecision:
         """
         Layer 0: ROI Autopilot - Hard guarantees (non-negotiable)
@@ -2297,49 +2452,67 @@ class LayeredExitSystem:
         applicable_thresholds.sort(key=lambda x: x[0])
         
         for roi_threshold, tp_config in applicable_thresholds:
-            if cumulative_tp_pct < tp_config['cumulative']:
-                tp_level = list(thresholds.keys()).index(roi_threshold) + 1
-                
-                # 🆕 Feb 26, 2026: Use action from threshold config directly
-                # TP1=TP20(20% skim), TP2=TP15(15% skim), TP3=TP15(15% skim), TP4=FULL_EXIT
-                # SELL/defensive exits remain binary (100%). Only TPs use partial skims.
-                action = tp_config.get('action', ExitAction.FULL_EXIT)
-                if action == ExitAction.FULL_EXIT:
-                    exit_label = "FULL_EXIT (100%)"
-                elif action in (ExitAction.TP20, ExitAction.TP25):
-                    pct = 20 if action == ExitAction.TP20 else 25
-                    exit_label = f"PARTIAL_SKIM ({pct}%)"
-                elif action == ExitAction.TP15:
-                    exit_label = "PARTIAL_SKIM (15%)"
-                else:
-                    exit_label = f"PARTIAL_SKIM ({action.value})"
-                
-                # T004 (Mar 2026): Runner Mode — skip TP3 for CONFIRMED_RUNNER tokens
-                # Wires up existing CONFIRMED_RUNNER infrastructure (tier set at ROI ≥ 60%)
-                # which had tp3_enabled=False in config but was never checked in this dispatch loop.
-                # Effect: 50%+ runner stays alive past TP3, only exits at TP4 full exit threshold.
-                if tp_level == 3 and token_address:
-                    _runner_state = self.runner_states.get(token_address)
-                    if _runner_state and _runner_state.tier in [RunnerTier.CONFIRMED_RUNNER, RunnerTier.MOON_CANDIDATE]:
-                        logger.info(f"🏃 [{token_name}] RUNNER MODE: TP3 SKIPPED — tier={_runner_state.tier.value}, ROI +{current_roi:.0f}% — keeping runner alive")
-                        signals.append(f"RUNNER_MODE_TP3_SKIP: tier={_runner_state.tier.value}")
-                        continue
+            # T001 (Mar 2026): NEW GUARD — use tp_fires_count, not cumulative_tp_pct
+            # This cleanly handles dynamic amounts: once a TP level fires, it never fires again
+            # regardless of how much % was actually taken at that level.
+            tp_number = tp_config.get('tp_number', 99)
+            fires_so_far = getattr(state, 'tp_fires_count', 0)
+            if tp_number <= fires_so_far:
+                continue  # This TP level already fired — skip
 
-                if structure_blocks_tp and current_roi < 150:
-                    logger.info(f"🛡️ [{token_name}] TP{tp_level} BLOCKED by structure (EXPANSION + TL intact, ROI +{current_roi:.0f}%)")
-                    signals.append(f"TP_STRUCTURE_BLOCK: EXPANSION + trendline intact")
+            tp_level = list(thresholds.keys()).index(roi_threshold) + 1
+            action = tp_config.get('action', ExitAction.FULL_EXIT)
+
+            # T004 (Mar 2026): Runner Mode — skip TP3 for CONFIRMED_RUNNER tokens
+            if tp_level == 3 and token_address:
+                _runner_state = self.runner_states.get(token_address)
+                if _runner_state and _runner_state.tier in [RunnerTier.CONFIRMED_RUNNER, RunnerTier.MOON_CANDIDATE]:
+                    logger.info(f"🏃 [{token_name}] RUNNER MODE: TP3 SKIPPED — tier={_runner_state.tier.value}, ROI +{current_roi:.0f}%")
+                    signals.append(f"RUNNER_MODE_TP3_SKIP: tier={_runner_state.tier.value}")
                     continue
-                
-                if momentum_acceleration and current_roi < 200:
-                    logger.info(f"🚀 [{token_name}] TP DEFERRED by momentum acceleration at ROI +{current_roi:.0f}%")
-                    signals.append(f"TP_MOMENTUM_DEFER: Velocity too high to sell")
-                    continue
-                
-                signals.append(f"[{mode_name}] ROI {current_roi:.0f}% >= {roi_threshold}% threshold")
-                signals.append(f"Cumulative TP {cumulative_tp_pct:.0f}% < required {tp_config['cumulative']}%")
-                
-                logger.info(f"🎯 [AUTOPILOT/{mode_name}] {token_name}: TP{tp_level} triggered at ROI +{current_roi:.0f}% (threshold {roi_threshold}%) → {exit_label}")
-                
+
+            if structure_blocks_tp and current_roi < 150:
+                logger.info(f"🛡️ [{token_name}] TP{tp_level} BLOCKED by structure (EXPANSION + TL intact, ROI +{current_roi:.0f}%)")
+                signals.append(f"TP_STRUCTURE_BLOCK: EXPANSION + trendline intact")
+                continue
+
+            if momentum_acceleration and current_roi < 200:
+                logger.info(f"🚀 [{token_name}] TP DEFERRED by momentum acceleration at ROI +{current_roi:.0f}%")
+                signals.append(f"TP_MOMENTUM_DEFER: Velocity too high to sell")
+                continue
+
+            signals.append(f"[{mode_name}] ROI {current_roi:.0f}% >= {roi_threshold}% threshold (TP{tp_level}, fires={fires_so_far})")
+
+            if action == ExitAction.TP_DYNAMIC:
+                # T001 (Mar 2026): DYNAMIC ALLOCATION — exit % set by momentum score
+                momentum = self._compute_momentum_score(chart_analysis or {}, current_roi, state)
+                score = momentum.get('score', 35)
+                reasoning = momentum.get('reasoning', 'no data')
+                # Map score → exit percentage (higher score = stronger momentum = take less)
+                _score_map = sorted([(75, 10), (55, 18), (35, 28), (15, 40), (0, 60)], reverse=True)
+                exit_pct = next((pct for threshold, pct in _score_map if score >= threshold), 60)
+                dynamic_reason = f"DYNAMIC_TP{tp_level}: score={score} ({reasoning}) → {exit_pct}% exit"
+                exit_label = f"DYNAMIC_SKIM ({exit_pct}%)"
+                logger.info(f"🎯 [AUTOPILOT/{mode_name}] {token_name}: TP{tp_level} triggered at ROI +{current_roi:.0f}% → {exit_label} | {reasoning}")
+                if state is not None:
+                    state.tp_fires_count += 1
+                signals.append(dynamic_reason)
+                return LayerDecision(
+                    layer=ExitLayer.LAYER0_AUTOPILOT,
+                    action=ExitAction.TP_DYNAMIC,
+                    triggered=True,
+                    signals_fired=signals,
+                    reason=f"[{mode_name}] AUTOPILOT TP{tp_level}: ROI +{current_roi:.0f}% >= {roi_threshold}% → {exit_label}",
+                    bypass_hold=True,
+                    exit_percent=float(exit_pct),
+                    score_breakdown=momentum.get('factors', {})
+                )
+            else:
+                # FULL_EXIT (TP5 or legacy non-dynamic)
+                exit_label = "FULL_EXIT (100%)"
+                logger.info(f"🎯 [AUTOPILOT/{mode_name}] {token_name}: TP{tp_level} triggered at ROI +{current_roi:.0f}% → {exit_label}")
+                if state is not None:
+                    state.tp_fires_count += 1
                 return LayerDecision(
                     layer=ExitLayer.LAYER0_AUTOPILOT,
                     action=action,
@@ -2348,13 +2521,13 @@ class LayeredExitSystem:
                     reason=f"[{mode_name}] AUTOPILOT TP{tp_level}: ROI +{current_roi:.0f}% >= {roi_threshold}% → {exit_label} (structure-governed)",
                     bypass_hold=True
                 )
-        
+
         return LayerDecision(
             layer=ExitLayer.LAYER0_AUTOPILOT,
             action=ExitAction.NO_ACTION,
             triggered=False,
-            signals_fired=[f"[{mode_name}] ROI {current_roi:.0f}% - all applicable TPs taken (cumulative {cumulative_tp_pct:.0f}%)"],
-            reason=f"No {mode_name} autopilot threshold met (ROI: {current_roi:.0f}%, cumulative TP: {cumulative_tp_pct:.0f}%)",
+            signals_fired=[f"[{mode_name}] ROI {current_roi:.0f}% - all applicable TPs taken (fires={getattr(state, 'tp_fires_count', 0)})"],
+            reason=f"No {mode_name} autopilot threshold met (ROI: {current_roi:.0f}%, tp_fires={getattr(state, 'tp_fires_count', 0)})",
             bypass_hold=False
         )
     
@@ -3936,9 +4109,28 @@ class LayeredExitSystem:
                     if state is not None:
                         state._confirmed_tl_level = current_value
                         state._confirmed_tl_time = time.time()
+                        state._confirmed_tl_margin_override = 0  # full-strength TL — use normal 6% margin
                     return True, current_value
                 found_level = current_value
-        
+            elif touches == 1:
+                # T004 (Mar 2026): MISSILE FIX — 1-touch trendline + rising lows = semi-confirmed TL
+                # A single confirmed touch on the ascending_support + ≥2 higher lows in last 10 candles
+                # activates TL memory with a tighter 4% margin (vs normal 6%).
+                # This prevents premature "TL gone" signals after the first bounce.
+                tl_level_1t = trendline.get('current_value', 0) or trendline.get('expected_level', 0) if isinstance(trendline, dict) else 0
+                if tl_level_1t > 0:
+                    _candles_10 = chart_analysis.get('candles', [])
+                    if isinstance(_candles_10, list) and len(_candles_10) >= 3:
+                        _lows_10 = [c.get('low', 0) for c in _candles_10[-10:] if isinstance(c, dict) and c.get('low', 0) > 0]
+                        _hl_count = sum(1 for i in range(1, len(_lows_10)) if _lows_10[i] > _lows_10[i-1] * 0.998)
+                        if _hl_count >= 2:
+                            logger.info(f"📐 [TL SEMI-CONFIRMED] 1 touch + {_hl_count} higher lows → activating TL memory at {tl_level_1t:.8f} (4% margin)")
+                            if state is not None:
+                                state._confirmed_tl_level = tl_level_1t
+                                state._confirmed_tl_time = time.time()
+                                state._confirmed_tl_margin_override = 4.0  # T004: tighter margin for semi-confirmed TL
+                            return True, tl_level_1t
+
         candles = chart_analysis.get('candles', [])
         if isinstance(candles, list) and len(candles) >= 5:
             lows = [c.get('low', 0) for c in candles[-6:] if isinstance(c, dict) and c.get('low', 0) > 0]
@@ -3963,14 +4155,17 @@ class LayeredExitSystem:
                 current_price = chart_analysis.get('current_price', 0) or confirmed_level
                 if current_price > 0:
                     distance_pct = abs(current_price - confirmed_level) / current_price * 100
-                    memory_margin = max(6.0, distance_pct * 1.2)  # At least 6%, adaptive above that
+                    # T004 (Mar 2026): Use override margin from 1-touch semi-confirmed TL (4% tighter)
+                    _margin_override = getattr(state, '_confirmed_tl_margin_override', 0)
+                    memory_margin = _margin_override if _margin_override > 0 else max(6.0, distance_pct * 1.2)
                     if distance_pct <= memory_margin and age_minutes <= 30:
                         logger.info(f"📐 [TL MEMORY] Trendline preserved at {confirmed_level:.8f} "
-                                    f"(retest, price within {distance_pct:.1f}%, age={age_minutes:.1f}min)")
+                                    f"(retest, price within {distance_pct:.1f}%, margin={memory_margin:.1f}%, age={age_minutes:.1f}min)")
                         return True, confirmed_level
                     elif age_minutes > 30:
                         state._confirmed_tl_level = 0
                         state._confirmed_tl_time = 0
+                        state._confirmed_tl_margin_override = 0
         
         return False, 0.0
 
@@ -4272,6 +4467,7 @@ class LayeredExitSystem:
             ExitAction.HOLD: 0,
             ExitAction.NO_ACTION: 0,
             ExitAction.COOLDOWN: 0,
+            ExitAction.TP_DYNAMIC: getattr(decision, 'exit_percent', 28) or 28,  # T001: dynamic — use whatever score computed
         }
         
         final_action = decision.action
@@ -4280,8 +4476,9 @@ class LayeredExitSystem:
         
         # Define exit actions that trigger runner protection (all non-hold actions)
         exit_actions = [
-            ExitAction.FULL_EXIT, ExitAction.TP75, ExitAction.TP50, 
-            ExitAction.TP35, ExitAction.TP25, ExitAction.TP20, ExitAction.TP15
+            ExitAction.FULL_EXIT, ExitAction.TP75, ExitAction.TP50,
+            ExitAction.TP35, ExitAction.TP25, ExitAction.TP20, ExitAction.TP15,
+            ExitAction.TP_DYNAMIC,  # T001: dynamic TP is also an exit action
         ]
         
         # 🔥 Feb 5, 2026: Apply runner tier protection (FIX 2, 3, 7)
@@ -4327,7 +4524,7 @@ class LayeredExitSystem:
                 from regime_guard import RegimePermissionLevel
                 
                 if regime_perm.permission_level == RegimePermissionLevel.BLOCK_EXITS:
-                    is_tp_action = final_action in [ExitAction.TP15, ExitAction.TP20, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75]
+                    is_tp_action = final_action in [ExitAction.TP15, ExitAction.TP20, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75, ExitAction.TP_DYNAMIC]
                     
                     if is_tp_action and not regime_perm.allow_tp:
                         logger.warning(f"🛡️ REGIME GUARD BLOCKED TP: {final_action.value} blocked during {regime_perm.market_phase} (pullback/cooldown)")
@@ -4354,6 +4551,9 @@ class LayeredExitSystem:
             final_pct_override = 100
         elif final_action in [ExitAction.TP15, ExitAction.TP20, ExitAction.TP25, ExitAction.TP35, ExitAction.TP50, ExitAction.TP75]:
             final_pct_override = percent_map.get(final_action, 15)
+        elif final_action == ExitAction.TP_DYNAMIC:
+            # T001: Use the dynamic exit_percent computed by _compute_momentum_score
+            final_pct_override = percent_map.get(ExitAction.TP_DYNAMIC, 28)
         else:
             final_pct_override = 0
         

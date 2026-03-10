@@ -27,6 +27,23 @@ from tp_scheduler import TPScheduler
 
 logger = logging.getLogger(__name__)
 
+# T006 (Mar 2026): RE-ENTRY COOLDOWN — prevents re-buying a token within 30 minutes of close
+# Maps contract_address → close_timestamp (unix float).
+# Checked in start_bot.py before allowing a new BUY signal on the same token.
+_recently_closed: Dict[str, float] = {}
+_REENTRY_COOLDOWN_SECONDS = 1800  # 30 minutes
+
+def _record_position_closed(token_address: str, symbol: str = ""):
+    """Record a closed position for re-entry cooldown. Safe to call multiple times."""
+    if token_address:
+        _recently_closed[token_address] = time.time()
+        # Purge entries older than 2 hours to prevent unbounded growth
+        cutoff = time.time() - 7200
+        expired = [k for k, v in _recently_closed.items() if v < cutoff]
+        for k in expired:
+            del _recently_closed[k]
+        logger.info(f"🔒 [RE-ENTRY COOLDOWN] {symbol or token_address[:8]}: recorded close, cooldown {_REENTRY_COOLDOWN_SECONDS//60}min")
+
 try:
     from logging_utils import log_monitoring_heartbeat, log_hold_decision
     LOGGING_UTILS_AVAILABLE = True
@@ -1241,6 +1258,7 @@ class TokenMonitor:
                 logger.warning(f"🚨 [MACRO_CATASTROPHIC_OVERRIDE] {self.state.symbol}: {percent_below:.1f}% below dominant support — bypassing macro filter")
 
             self.state.position_fully_closed = True  # T002 (Mar 2026): Block all future TP signals immediately
+            _record_position_closed(self.state.address, self.state.symbol)  # T006
 
             bearish_str = " + bearish trendline ceiling" if bearish_above else ""
             logger.error(f"🚨 [DOUBLE STRUCTURE FAILURE] {self.state.symbol}: Trendline BROKEN + {percent_below:.1f}% below dominant support{bearish_str} → IMMEDIATE FULL EXIT (ROI: {roi:+.1f}%)")
@@ -1658,6 +1676,7 @@ class TokenMonitor:
                 
                 # Stop monitoring after SELL
                 self.state.position_fully_closed = True  # Feb 26, 2026: Hard-stop all further signals
+                _record_position_closed(self.state.address, self.state.symbol)  # T006
                 await self.stop_monitoring(StopReason.SELL_SIGNAL)
                 return
                 
@@ -1820,6 +1839,7 @@ class TokenMonitor:
             is_final_tp = self.state.total_sold_pct >= 99.0  # 99% tolerance for float rounding
             if is_final_tp:
                 self.state.position_fully_closed = True
+                _record_position_closed(self.state.address, self.state.symbol)  # T006
                 logger.info(f"🏁 [CLOSED] {self.state.symbol}: Position fully closed — total_sold={self.state.total_sold_pct:.1f}%")
             
             # Send partial take-profit signal with AI reasoning
@@ -1881,6 +1901,7 @@ class TokenMonitor:
             self.state.stop_reason = "AI_FULL_EXIT"
             self.state.signals_sent.append("AI_FULL_EXIT")
             self.state.position_fully_closed = True  # Feb 26, 2026: Hard-stop all further signals
+            _record_position_closed(self.state.address, self.state.symbol)  # T006
             logger.info(f"🛑 [CLOSED] {self.state.symbol}: position_fully_closed=True (AI_FULL_EXIT)")
             await self.stop_monitoring(StopReason.SELL_SIGNAL)
             
@@ -2025,6 +2046,7 @@ class TokenMonitor:
                 percent_to_exit=100.0
             )
             self.state.position_fully_closed = True
+            _record_position_closed(self.state.address, self.state.symbol)  # T006
             await self.stop_monitoring(StopReason.SELL_SIGNAL)
             logger.error(f"🚨 HONEYPOT RUG: {self.state.symbol} - Liquidity=${current_liquidity:.0f}, MC=${self.state.current_market_cap:,.0f}")
             return
@@ -2078,6 +2100,7 @@ class TokenMonitor:
                 percent_to_exit=100.0
             )
             self.state.position_fully_closed = True
+            _record_position_closed(self.state.address, self.state.symbol)  # T006
             await self.stop_monitoring(StopReason.SELL_SIGNAL)
             logger.error(f"🚨 LIQUIDITY DRAIN RUG: {self.state.symbol} - {liquidity_drain_pct:.1f}% drain (${entry_liquidity:,.0f} → ${current_liquidity:,.0f})")
             return

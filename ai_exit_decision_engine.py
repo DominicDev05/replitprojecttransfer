@@ -1632,6 +1632,7 @@ class AIExitDecisionEngine:
                             ExitAction.TP35: 'partial',
                             ExitAction.TP50: 'partial',
                             ExitAction.TP75: 'partial',
+                            ExitAction.TP_DYNAMIC: 'partial',  # T001 (Mar 2026): dynamic allocation = partial exit
                             ExitAction.FULL_EXIT: 'sell',
                         }
                         

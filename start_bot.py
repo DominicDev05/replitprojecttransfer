@@ -428,7 +428,7 @@ async def main():
     # 🔥 CRITICAL: Initialize to None BEFORE try block for proper variable scope
     token_monitor_manager = None
     try:
-        from token_monitoring_manager import token_monitor_manager
+        from token_monitoring_manager import token_monitor_manager, _recently_closed, _REENTRY_COOLDOWN_SECONDS
         await token_monitor_manager.recovery_startup()
         logger.info("✅ Token monitoring system initialized successfully")
         prod_log.info('monitoring_init', '✅ Token monitoring system initialized successfully')
@@ -598,6 +598,20 @@ async def main():
 
                         if not token_address or not token_name:
                             continue
+
+                        # T006 (Mar 2026): RE-ENTRY COOLDOWN — skip tokens closed in last 30 minutes
+                        # Prevents the FRED problem: re-discovering a token we just exited and
+                        # sending a second BUY signal before the position is fully out of system.
+                        try:
+                            _rc = _recently_closed if '_recently_closed' in dir() else {}
+                            _close_ts = _rc.get(token_address, 0)
+                            if _close_ts > 0:
+                                _elapsed = time.time() - _close_ts
+                                if _elapsed < _REENTRY_COOLDOWN_SECONDS:
+                                    logger.info(f"🔒 RE_ENTRY_COOLDOWN: {token_name} closed {_elapsed:.0f}s ago — skipping for {(_REENTRY_COOLDOWN_SECONDS - _elapsed):.0f}s more")
+                                    continue
+                        except Exception:
+                            pass
 
                         # ENHANCED DUPLICATE CHECK: Skip if already processed this session
                         # BUT: Allow re-evaluation candidates, deferred rechecks, AND watchlist re-evals to bypass

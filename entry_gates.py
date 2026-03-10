@@ -1532,6 +1532,21 @@ class EntryGates:
                         gate_penalty += _tl_prox_pen
                         logger.warning(f"   ⚠️ PENALTY +{_tl_prox_pen:.2f} (TL far: {_tl_dist_pct:.1f}% below price): {token_name}")
 
+            # T005 (Mar 2026): ZERO-BULLISH-SIGNAL DEFER
+            # When the bullish_context_score is exactly 0 (no trendline, no higher lows,
+            # no compression, no volume expansion) AND price is above the range midpoint,
+            # this is a TRUMPOIL/COW style entry — no reason to expect upward movement.
+            # Fire a hard DEFER before the range gate to catch the 0.45-0.50 dead zone.
+            if (not has_confirmed_tl and bullish_context_score == 0
+                    and range_position is not None and range_position > 0.45):
+                defer_reason = (f"ZERO_BULLISH_SIGNAL_DEFER: range_pos={range_position:.2f} (>0.45) "
+                               f"with bcs=0 — no TL, no higher lows, no compression, no vol expansion. "
+                               f"Nothing pushing price up from this level | {bcs_reason}")
+                token_data['defer_recheck'] = True
+                token_data['defer_reason'] = defer_reason
+                logger.warning(f"   ⏳ DEFER (Zero Bullish Signal): {token_name} — range={range_position:.2f}, {bcs_reason}")
+                return False, defer_reason
+
             if not has_confirmed_tl and range_position is not None:
                 if range_position > 0.50:
                     defer_reason = (f"NO_TL_MIDDLE_RANGE: range_pos={range_position:.2f} (>0.50) "

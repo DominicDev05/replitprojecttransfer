@@ -99,6 +99,7 @@ class TrackingState:
     signals_sent: Optional[List[str]] = None  # Track what signals were sent
     tp_signals_count: int = 0  # Count of TP signals sent (no hard cap — monitoring ends at 100% sold)
     total_sold_pct: float = 0.0  # T005 (Mar 2026): Cumulative % of position sold (0.0–100.0). Monitoring ends when this hits 100.
+    tp_fires_count: int = 0  # T002 (Mar 2026): Count of TP levels fired (0-5). Guards dynamic TP to prevent re-firing same level regardless of amount taken.
     worst_drawdown_pct: float = 0.0  # Track worst drawdown from entry for learning classification
     last_ai_decision_time: float = 0  # Track last AI exit decision to avoid spam
     

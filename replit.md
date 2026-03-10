@@ -41,6 +41,11 @@ Key features include:
 -   **Advanced Exit Logic**: Pullback-aware TPs, absolute runner protection, and post-entry P&D reclassification.
 -   **Anti-Falling-Knife Architecture**: Prevents entries during sustained downtrends.
 -   **Conviction-Based Position Sizing**: Position size scales with conviction and holder distribution.
+-   **Dynamic TP Allocation (T001, Mar 2026)**: `_compute_momentum_score()` in LayeredExitSystem evaluates 5 factors (macro trend, volume, candle structure, TL status, price velocity) to produce a 0–100 score at each TP event. Score maps to exit %, letting the system take less when momentum is strong and more when it's fading.
+-   **5-TP Ladder with tp_fires_count Guard (T002, Mar 2026)**: All three mode tables expanded to 5 TPs. TP1–4 use `ExitAction.TP_DYNAMIC`; TP5 always FULL_EXIT. The old `cumulative_tp_pct` guard replaced with `tp_fires_count` on TrackingState — each level fires at most once regardless of how much % was taken.
+-   **1-Touch Trendline Memory (T004, Mar 2026)**: `_check_bullish_trendline_active` now activates TL memory on 1 confirmed touch + ≥2 higher lows in last 10 candles, with a tighter 4% margin (vs normal 6%). Fixes MISSILE-style premature "no TL" signals after the first bounce.
+-   **Zero-Bullish-Signal Entry DEFER (T005, Mar 2026)**: In `_check_technical_setup`, when `bullish_context_score == 0` (no TL, no higher lows, no compression, no vol expansion) AND `range_pos > 0.45` with no confirmed TL, hard DEFER fires before entering. Targets TRUMPOIL/COW style mid-range entries with no directional reason.
+-   **Re-entry Cooldown (T006, Mar 2026)**: Module-level `_recently_closed` dict in `token_monitoring_manager.py` records all 6 position close paths. `start_bot.py` scan loop checks this dict and skips any token closed in the last 30 minutes. Prevents FRED-style double-entry after an exit.
 
 ### UI/UX
 A Flask-based web interface manages API endpoints.
