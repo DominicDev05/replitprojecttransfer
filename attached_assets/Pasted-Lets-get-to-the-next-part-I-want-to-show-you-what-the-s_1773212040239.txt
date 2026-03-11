@@ -1,0 +1,70 @@
+Lets get to the next part! I want to show you what the signals the bot send look like! Please dont let yourself get confused by it! We have mostly only been working on the system not on the message! So stuff like targets are wrong also the strategy and signal analysis and reasoning! But I would just like you to see it! In the future I will again only send charts! The Tps are good, but sometimes they claim wrong stuff, like no trendline protection, in this case! Even tho we do have trendline protection! With our next fix, we will for sure update the messaging format! Maybe you have a idea, what it should look like? My concerns are that still the old system writes the messages, that would be the good case... the bad one is that the AI actually belives there is no trendline protection... 
+
+
+
+NEW MEMECOIN OPPORTUNITY DETECTED! 🚨
+✅ CODE v2.0 ACTIVE
+
+🪙 Habibi Cat ($HABIBI)
+📐 7beP2jW6Rtbz6w7q6LNFx9o1jEDdtWKLboPk9faspump
+
+💎 Market Cap: $267K
+🕙 Created: 4 hours ago
+📈 5min Vol: $20K
+
+🎯 Market Cap Targets
+Entry —> $267K
+Min Target —> $1.5M (5.5x)
+Max Target —> $3.1M (11.5x)
+
+🤖 Signal Analysis:
+• TREND FORMATION: 4h maturity showing sustained interest
+• QUALITY ENGAGEMENT: High social score (85/100) with organic community
+• EXPLOSIVE VOLUME: 7% of market cap traded in 5 minutes
+• ADEQUATE BACKING: $43K liquidity for medium-sized trades
+
+🧠 AI Reasoning: 🚀 BULLISH SIGNAL (80% confidence)
+
+Why Habibi Cat is a BUY:
+1. social bonus: 85/100
+2. winner-biased: 90 profitable matches, 49% weighted WR
+3. proven resilience
+
+✅ Strong social momentum (85/100) indicates viral potential
+
+🎲 Strategy: High Growth
+📊 Position Size: 1-3% portfolio (cautious)
+⏰ Time Horizon: 2-7 days
+📈 Entry: 🚀 IMMEDIATE ENTRY - High volume confirms strong interest
+
+⚠️ Risk Level: 🔴🔴⚪⚪⚪
+🎯 AI Confidence: 80%
+
+💰 Buy on Raydium
+
+🎯 TAKE PROFIT #1 🎯
+
+💰 Habibi Cat (HABIBI)
+📈 ROI: +31.9% (1.3x)
+🎯 Level: partial
+💡 Reason: AI Partial Exit (40%): 🎯 LAYERED EXIT: [MODE_B] AUTOPILOT TP1: ROI +32% >= 30% → DYNAMIC_SKIM (40%)
+🔄 Still monitoring for additional opportunities (TP 1/3)
+
+🔗 Contract: 7beP2jW6Rtbz6w7q6LNFx9o1jEDdtWKLboPk9faspump
+📊 Current MC: $352K
+
+✅ Take partial profits now!
+
+
+💰 TAKE PROFIT SIGNAL 💰
+
+📈 Habibi Cat (HABIBI)
+📊 Final ROI: +7.2% (1.1x)
+🔻 Reason: 🚨 SUPPORT BREAK: Price 13.2% below support. No trendline protection, no runner status. Full exit to preserve capital.
+⏱️ Monitored: 0.5 hours
+
+🔗 Contract: 7beP2jW6Rtbz6w7q6LNFx9o1jEDdtWKLboPk9faspump
+📈 Final MC: $286K
+
+⚠️ Exit position immediately!
+🛑 Monitoring stopped - No further signals for this token.
