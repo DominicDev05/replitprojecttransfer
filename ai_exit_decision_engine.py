@@ -1404,28 +1404,17 @@ class AIExitDecisionEngine:
                         # Feb 9, 2026: TRENDLINE AUTHORITY + RUNNER CHECK before kill-switch
                         # If bullish trendline is intact, this is likely a retest, not a breakdown
                         chart_data = context.get('chart_analysis', {}) or {}
-                        has_bullish_tl = False
-                        
-                        # Check diagonal trendline
-                        diagonal = chart_data.get('diagonal_analysis', {})
-                        if isinstance(diagonal, dict) and diagonal.get('ascending_support'):
-                            tl = diagonal['ascending_support']
-                            if isinstance(tl, dict) and tl.get('touches', 0) >= 2:
-                                tl_value = tl.get('current_value', 0)
-                                if tl_value > 0 and live_price >= tl_value * 0.95:
-                                    has_bullish_tl = True
-                        
-                        # Fallback: higher-low proxy
-                        if not has_bullish_tl:
-                            candles = chart_data.get('candles', [])
-                            if isinstance(candles, list) and len(candles) >= 5:
-                                lows = [c.get('low', 0) for c in candles[-6:] if isinstance(c, dict) and c.get('low', 0) > 0]
-                                if len(lows) >= 4:
-                                    hl_count = sum(1 for i in range(1, len(lows)) if lows[i] > lows[i-1] * 0.995)
-                                    if hl_count >= 3:
-                                        proxy_level = min(lows[-2:])
-                                        if live_price >= proxy_level * 0.95:
-                                            has_bullish_tl = True
+
+                        # Mar 2026: Use the canonical _check_bullish_trendline_active method
+                        # so TL memory (state._confirmed_tl_level), T004 1-touch logic, and
+                        # the higher-low proxy are all respected — same as the rest of the system.
+                        try:
+                            from layered_exit_system import get_layered_exit_system as _get_les
+                            _les = _get_les()
+                            has_bullish_tl, _tl_level = _les._check_bullish_trendline_active(chart_data, state=tracking_state)
+                        except Exception as _tl_err:
+                            logger.warning(f"⚠️ Kill-switch TL check failed ({_tl_err}), defaulting has_bullish_tl=False")
+                            has_bullish_tl = False
                         
                         # Check runner status (CONFIRMED_RUNNER = +60% max ROI)
                         is_runner = False

@@ -1142,6 +1142,30 @@ def _save_exit_sr_feedback(token_data: Dict, exit_signal_id: int, exit_type: str
         return False
 
 
+def _clean_tp_reason(reason: str) -> str:
+    """Strip internal log prefixes from TP reason strings for user-facing Telegram messages."""
+    if not reason:
+        return "Target achieved"
+    import re
+    # Strip "AI Partial Exit (X%): " prefix
+    reason = re.sub(r'^AI (?:Partial|Full) Exit \([^)]+\):\s*', '', reason)
+    # Strip "🎯 LAYERED EXIT: [MODE_X] AUTOPILOT " prefix
+    reason = re.sub(r'🎯 LAYERED EXIT:\s*\[MODE_[A-Z]\]\s*AUTOPILOT\s*', '', reason)
+    # Strip "🎯 LAYERED EXIT: [MODE_X] " prefix (without AUTOPILOT)
+    reason = re.sub(r'🎯 LAYERED EXIT:\s*\[MODE_[A-Z]\]\s*', '', reason)
+    # Reformat "TP1: ROI +32% >= 30% → DYNAMIC_SKIM (40%)" → "TP1: +32% ROI → 40% exit (dynamic)"
+    match = re.match(r'(TP\d):\s*ROI\s*([+-]?\d+\.?\d*)%.*?→\s*DYNAMIC_SKIM\s*\((\d+)%\)', reason)
+    if match:
+        tp_label, roi_val, exit_pct = match.groups()
+        return f"{tp_label}: +{roi_val}% ROI → {exit_pct}% exit (dynamic)"
+    # Reformat "TP1: ROI +32% >= 30% → FULL_EXIT" style
+    match = re.match(r'(TP\d):\s*ROI\s*([+-]?\d+\.?\d*)%.*?→\s*FULL_EXIT', reason)
+    if match:
+        tp_label, roi_val = match.groups()
+        return f"{tp_label}: +{roi_val}% ROI → full exit"
+    return reason.strip()
+
+
 def _record_exit_to_database(token_data: Dict, exit_type: str, roi_percent: float, 
                              entry_signal_type: str = "UNKNOWN", hours_held: Optional[float] = None,
                              max_roi: Optional[float] = None, pattern_analysis: Optional[Dict] = None,
@@ -1668,36 +1692,18 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
         if token_data.get('is_dede_buy'):
             position_size_display = f"1-3% portfolio (60% size - deferred)"
         
-        message = f"""🚨 NEW MEMECOIN OPPORTUNITY DETECTED! 🚨
-[✅ CODE v2.0 ACTIVE]
+        message = f"""🚨 NEW MEMECOIN SIGNAL 🚨
 
 🪙 {name} (${symbol})
 📐 {address}
 
-💎 Market Cap: ${market_cap_display}
-🕙 Created: {created_time}
-📈 5min Vol: ${volume_display}
-
-🎯 Market Cap Targets
-Entry —> ${market_cap_display}
-Min Target —> ${min_target_display} (5.5x)
-Max Target —> ${max_target_display} (11.5x)
+💎 MC: ${market_cap_display} | 🕙 {created_time} | 📈 Vol: ${volume_display} | 💧 Liq: ${liquidity_display}
 {green_lights_section}
-🤖 Signal Analysis:
-• TREND FORMATION: {age_hours:.0f}h maturity showing sustained interest
-• QUALITY ENGAGEMENT: High social score ({token_data.get('social_score', 85):.0f}/100) with organic community
-• EXPLOSIVE VOLUME: {volume_5min/market_cap*100:.0f}% of market cap traded in 5 minutes
-• ADEQUATE BACKING: ${liquidity_display} liquidity for medium-sized trades
-
 🧠 AI Reasoning: {ai_reasoning}
 
-🎲 Strategy: High Growth
-📊 Position Size: {position_size_display}
-⏰ Time Horizon: 2-7 days
-📈 Entry: {entry_type} - High volume confirms strong interest
-
-⚠️ Risk Level: {risk_display}
-🎯 AI Confidence: {ai_confidence_percentage:.0f}%
+📈 Entry: {entry_type}
+📊 Position: {position_size_display} | Mode: {stop_mode}
+🎯 Confidence: {ai_confidence_percentage:.0f}%
 
 💰 Buy on Raydium"""
     
@@ -2348,16 +2354,16 @@ class TelegramSignalService:
             else:
                 logger.info(f"✅ [TP_NUMBERING] Using passed tp_number={tp_number} for {token_name} (reliable)")
             
-            # Format TP position as "1/3", "2/3", etc (max 3 TPs per token)
-            tp_position = f"{tp_number}/3"
+            # Format TP position as "1/5", "2/5", etc (5-TP ladder)
+            tp_position = f"{tp_number}/5"
             
             # Add monitoring status info with position awareness
             monitoring_status = ""
-            if tp_number >= 3:
-                # Final TP - warn no more updates
-                monitoring_status = "\n⚠️ **FINAL TAKE PROFIT (3/3) - NO MORE UPDATES FOR THIS TOKEN**"
+            if tp_number >= 5:
+                # Final TP - position fully closed
+                monitoring_status = "\n⚠️ **FINAL TAKE PROFIT (5/5) — position fully closed**"
             elif monitoring_continues:
-                monitoring_status = f"\n🔄 **Still monitoring** for additional opportunities (TP {tp_position})"
+                monitoring_status = f"\n🔄 **Still monitoring** — TP {tp_position} taken, watching for more"
             else:
                 monitoring_status = "\n🛑 **Monitoring stopped** - No further signals for this token"
             
@@ -2377,18 +2383,20 @@ class TelegramSignalService:
                 else:
                     bucket_status_line = f"\n🪣 **Position**: R:{risk_off}% T:{trend_follow}% M:{moon_bag}%"
             
+            # Clean reason string for user-facing display
+            clean_reason = _clean_tp_reason(reason)
+
             # Create take-profit message with proper formatting
-            message = f"""🎯 **TAKE PROFIT #{tp_number}** 🎯
+            message = f"""🎯 **TAKE PROFIT {tp_position}** 🎯
 
 💰 **{token_name}** ({token_data.get('symbol', 'N/A')})
 📈 **ROI**: {roi_sign}{roi_percent:.1f}% ({_format_multiplier(roi_percent)})
-🎯 **Level**: {level}
-💡 **Reason**: {reason or 'Target achieved'}{bucket_status_line}{monitoring_status}
+💡 **Reason**: {clean_reason}{bucket_status_line}{monitoring_status}
 
 🔗 **Contract**: `{token_address}`
 📊 **Current MC**: ${format_market_cap(token_data.get('market_cap', 0))}
 
-✅ **Take {level} profits now!**"""
+✅ **Take profits now!**"""
             
             # Send message using internal method (bypassing blocked reliable_telegram_sender)
             # 🔥 FIX Jan 2, 2026: Skip Telegram send for duplicates but still write to DB
