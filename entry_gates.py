@@ -557,6 +557,22 @@ class EntryGates:
                         pass
         
         # =========================================================================
+        # Mar 2026 (LUFFY/brainrot fix): POST-PUMP DUMP GATE
+        # Catches tokens that already had their big 24h pump and are now actively
+        # declining. The PURE_PUMP gate was mis-classifying the dump phase as a
+        # "healthy pullback" (h6 < -10 → has_pullback=True) and passing entries.
+        # NO metrics_db call per user preference (new gates are DEFER only).
+        # =========================================================================
+        ppd_result = self._check_post_pump_dump(token_data, chart_data)
+        ppd_passed, ppd_reason, ppd_defer = ppd_result
+        if not ppd_passed and ppd_defer:
+            rejection_reasons.append(ppd_reason)
+            token_data['defer_recheck'] = True
+            token_data['defer_reason'] = ppd_reason
+            token_data['token_state'] = 'POST_PUMP_DUMP'
+            logger.warning(f"   ⏳ DEFER (Post-Pump Dump): {token_name} - {ppd_reason}")
+
+        # =========================================================================
         # Mar 2026 (LOBSTER fix): DESCENDING CHANNEL GATE
         # Detects tokens in confirmed descending channels (lower highs + lower lows).
         # Entering in a channel means fighting the dominant trend. DEFER until reversal.
@@ -2877,6 +2893,71 @@ class EntryGates:
             logger.error(f"   ❌ Falling Knife gate error: {e}")
             return True, "", False  # Fail-open (don't block on error)
     
+    def _check_post_pump_dump(
+        self,
+        token_data: Dict[str, Any],
+        chart_data: Optional[Dict[str, Any]] = None
+    ) -> Tuple[bool, str, bool]:
+        """
+        Mar 2026 (LUFFY/brainrot fix): POST-PUMP DUMP DETECTION — DEFER gate.
+
+        Root cause: The PURE_PUMP gate was treating the dump phase after a big pump
+        as a "healthy pullback" (because h6 < -10 sets has_pullback=True) and passing
+        entries into the ongoing dump. e.g. LUFFY (24h +563%, 6h -28.69%) entered;
+        brainrot (24h +490%, 6h -28.48%) entered.
+
+        A post-pump dump is NOT a healthy pullback. The primary move is over.
+        The bot must wait for a new base to form before re-entering.
+
+        Conditions (ALL must be met to DEFER):
+          1. 24h change > 200%   — a major pump already happened in this lifecycle
+          2. h1 < -3% OR h6 < -8% — price is currently declining from that peak
+          3. peak_distance > 15%  — confirmed: the peak has passed, dump is underway
+
+        Returns: (passed, reason, should_defer)
+          passed=True  → not a post-pump dump, proceed normally
+          passed=False → post-pump dump detected, DEFER
+        """
+        token_name = token_data.get('name', 'Unknown')
+
+        try:
+            price_data = token_data if token_data.get('priceChange') else (chart_data or token_data)
+
+            h1_change  = float(price_data.get('priceChange', {}).get('h1',  0) or 0)
+            h6_change  = float(price_data.get('priceChange', {}).get('h6',  0) or 0)
+            h24_change = float(price_data.get('priceChange', {}).get('h24', 0) or 0)
+
+            # 1. Must have had a significant prior pump (24h > 200%)
+            if h24_change <= 200:
+                return True, "", False
+
+            # 2. Must currently be declining (not still pumping)
+            is_declining = h1_change < -3 or h6_change < -8
+            if not is_declining:
+                return True, "", False
+
+            # 3. Price must be meaningfully below the recent peak (confirms dump, not minor dip)
+            peak_distance = float(
+                (chart_data.get('peak_distance_pct', 0) if chart_data else 0)
+                or token_data.get('peak_distance_pct', 0)
+                or 0
+            )
+            if peak_distance < 15:
+                return True, "", False
+
+            # All conditions met — post-pump dump confirmed
+            short_term = f"1h: {h1_change:+.1f}%" if h1_change < -3 else f"6h: {h6_change:+.1f}%"
+            reason = (
+                f"POST_PUMP_DUMP: Token ran +{h24_change:.0f}% in 24h, "
+                f"now dumping ({short_term}), {peak_distance:.0f}% below recent peak — "
+                f"pump phase over, wait for new base to form"
+            )
+            return False, reason, True
+
+        except Exception as e:
+            logger.error(f"   ❌ Post-pump dump gate error for {token_name}: {e}")
+            return True, "", False
+
     def _check_descending_channel(
         self,
         candle_data: Optional[List[Dict[str, Any]]],
