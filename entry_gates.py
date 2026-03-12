@@ -994,6 +994,22 @@ class EntryGates:
                     metrics_db.add_rejection_reason('DEFER_ATH_POST_PUMP')
                 return False, reason
 
+            # Mar 2026 (Apple fix): EXTREME SPIKE AT ATH GUARD
+            # Apple case: h1 +110%, h6 +23.76%, h24 +91% — token was actively spiking vertically
+            # and the bot entered AT the ATH peak. Volume was still high (spike volume), so the
+            # standard ATH gate passed it. But h1 > 60% + within 10% of ATH = we're buying the
+            # absolute top of a vertical pump. This ALWAYS reverses.
+            # The POST_PUMP_DUMP gate doesn't catch this because 24h < 200%.
+            _price_data = token_data if token_data.get('priceChange') else (chart_data or {})
+            _h1_spike = float((_price_data.get('priceChange') or {}).get('h1', 0) or 0)
+            if _h1_spike > 60 and distance_from_ath_pct < 10:
+                reason = (
+                    f"ATH_SPIKE_TOP: h1 +{_h1_spike:.0f}% vertical spike with price "
+                    f"only {distance_from_ath_pct:.1f}% below ATH — buying the top, will reverse"
+                )
+                logger.warning(f"   ⏳ DEFER (ATH Spike Top): {token_name} — {reason}")
+                return False, reason
+
             if distance_from_ath_pct < threshold:
                 # 🔧 Jan 20, 2026 FIX: Context-based blocking - need multiple signals
                 # Check if volume is decreasing (distribution) and no expansion trigger

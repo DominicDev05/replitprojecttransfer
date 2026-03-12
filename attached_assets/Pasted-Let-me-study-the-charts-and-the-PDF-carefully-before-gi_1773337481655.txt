@@ -1,0 +1,99 @@
+Let me study the charts and the PDF carefully before giving my analysis.
+
+Now I have everything I need for a complete analysis. Let me read the key part where entries are evaluated to understand the exact flow, then I'll give you my full diagnosis and implement the fix.
+
+Now I have everything I need. Let me give you my full analysis first, then implement the fix.
+
+My Analysis: What Happened and Why
+What was GOOD before (pages 73–76)
+Looking at Tahlequah, LOBCULT, AUTISM, and MECHA — these all share one thing: the bot was catching tokens at the very beginning of their move.
+
+Entry timing: Price was near the base, ascending trendline was just forming or freshly confirmed
+Token lifecycle: The 24h change was small (the big pump hadn't happened yet)
+Structure: Clear support below, ascending trendline active, not near a ceiling
+Result: Price moved UP immediately after entry because momentum was still building
+What broke after (pages 78+)
+Looking at LUFFY, brainrot, and Apple — these all share the opposite pattern: the bot is entering AFTER the main pump already finished.
+
+LUFFY: 24h change +563%. The token's big moment was hours ago. At entry, it had already been dumping for 6 hours (-28.69% in 6h). The bot bought into the dump.
+brainrot: 24h change +490%. Token ran from 250K to 358K (+43%) on a mini-pump. Bot entered at 293K during that mini-pump — which immediately reversed into a crash. The larger 6h context was already -28%.
+Apple: Entered at essentially the 24h ATH. Volume was still active from the pump/dump activity, making it look "healthy."
+The Root Cause — A Code Logic Bug
+This is not caused by my F1–F4 changes (those only affect the exit system). The bug was already present, and it explains exactly why these entries slip through:
+
+In _check_technical_structure(), the PURE_PUMP gate has a fatal contradiction:
+
+elif h1_change < -5 or h6_change < -10:
+    has_pullback = True  # "healthy pullback" signal
+if h1_change > 30 and h6_change > 50 and not has_pullback:
+    → blocks PURE_PUMP
+The bug: When a token pumped +490% in 24h and is now DUMPING -28% in 6 hours, the code reads that -28% 6h drop as has_pullback = True — treating the active dump as a "healthy pullback." This then prevents the PURE_PUMP gate from ever firing, because it only fires when there is NO pullback.
+
+In plain terms: The token is dumping hard, which the code interprets as "oh good, it pulled back, safe to enter." The exact opposite of what it should mean.
+
+LUFFY: h6 = -28.69% → has_pullback = True → PURE_PUMP check bypassed → enters the dump
+brainrot: h6 = -28.48% → same bug → enters
+
+The ATH gate also fails because it only blocks when near-ATH + volume decreasing + no expansion. But during a dump, volume is STILL elevated from all the sell activity — so it looks "healthy" and the ATH gate waves it through.
+
+The Fix
+A new POST_PUMP_DUMP DEFER gate: If a token has had a big 24h run (>200%) AND is now actively declining (h1 < -3% OR h6 < -8%) AND price is more than 15% below the recent peak → DEFER. The primary move is over. Wait for a new base to form.
+
+This is completely targeted — it would have caught LUFFY and brainrot without affecting good fresh entries like Tahlequah, LOBCULT, or MECHA. Let me implement it now:
+
+Now I'll implement the fix. I need to:
+
+Add the _check_post_pump_dump() method
+Call it in the evaluate flow
+Now I'll add the new gate method and its call in the evaluate flow:
+
+Good, the method is added. Now I need to add the call in the evaluate flow, right before the descending channel gate:
+
+Let me clean up the double logging — the method shouldn't log since the call site already does:
+
+Now verify there are no syntax errors:
+
+Clean. Let me restart the bot so the fix goes live:
+
+Now let me update replit.md to document this new gate:
+
+The fix is live. Here's my complete breakdown:
+
+What Happened to Your Win Rate — Full Analysis
+What made the good entries (pages 73–76) work
+Tahlequah, LOBCULT, AUTISM, MECHA — all share one thing: the bot caught these tokens at the very beginning of their move.
+
+24h change was still small (the big pump hadn't happened yet)
+A fresh ascending trendline was forming at entry
+Price was near a real base/support, not floating in mid-air
+Momentum was building, not fading
+The result: price moved up immediately after entry because the pump was still ahead of you.
+
+What broke (pages 78+)
+LUFFY, brainrot, Apple — the opposite pattern. The bot entered after the primary move was already over.
+
+LUFFY: The token pumped +563% in 24h. At entry, it had been dumping for 6 straight hours (-28.69% in 6h). The boat had already sailed.
+brainrot: +490% in 24h, then a mini recovery pump from 250K → 358K. Bot entered at 293K. The mini-pump immediately reversed and crashed back through.
+Apple: Entered essentially at the 24h ATH while the pump was peaking. No room to go up.
+The actual code bug (why this was happening)
+In the PURE_PUMP gate, there was a fatal backwards logic:
+
+elif h1_change < -5 or h6_change < -10:
+    has_pullback = True  ← treated as "good, healthy structure"
+if h1_change > 30 and h6_change > 50 and not has_pullback:
+    → blocks the entry  ← only fires when there is NO pullback
+When LUFFY was dumping -28% over 6 hours, the code read that as has_pullback = True — a green light. The very thing that should have been a warning (actively declining after a massive pump) was being interpreted as healthy consolidation. The PURE_PUMP protection was completely bypassed for the worst offenders.
+
+The ATH gate also failed because it only blocks when volume is decreasing. During a dump, volume is still elevated from all the selling activity — so the gate saw "healthy volume" and let it through.
+
+The fix applied
+A new Post-Pump Dump gate in entry_gates.py:
+
+24h change > 200% — the major pump already happened
+AND h1 < -3% OR h6 < -8% — price is now actively declining from that peak
+AND price > 15% below recent peak — the dump phase is confirmed, not just a tiny dip
+All three must be true → DEFER. Wait for a new base to form.
+
+What this blocks: LUFFY (24h +563%, 6h -28.69% ✓), brainrot (24h +490%, 6h -28.48% ✓)
+
+What this does NOT block: Tahlequah, LOBCULT, MECHA, AUTISM — all had modest 24h changes at the time of entry. Fresh opportunities are completely unaffected. The bot will still catch new pumps early — it just won't re-enter after the train already left.
