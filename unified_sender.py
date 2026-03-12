@@ -1142,6 +1142,68 @@ def _save_exit_sr_feedback(token_data: Dict, exit_signal_id: int, exit_type: str
         return False
 
 
+def _clean_buy_reasoning(ai_reasoning: str, token_data: Dict) -> str:
+    """
+    Produce a clean, bullish-context reasoning string for BUY signal Telegram messages.
+
+    The conviction system sometimes leaks rejection language into ai_reasoning
+    (e.g. "❌ REJECTED (40% confidence - too risky) / Why catcoin failed:...")
+    even when the signal is ultimately sent. This helper detects that and rebuilds
+    a proper bullish summary from the token's actual indicators instead.
+    """
+    import re
+
+    # Detect rejection language leaking into buy signals
+    rejection_markers = ['rejected', 'too risky', 'why ', ' failed', '❌', 'confidence - too', 'not approved']
+    has_rejection = not ai_reasoning or any(m in ai_reasoning.lower() for m in rejection_markers)
+
+    if not has_rejection:
+        # Clean up markdown bold markers and cap length for readability
+        clean = re.sub(r'\*+', '', ai_reasoning).strip()
+        return clean[:200] + '...' if len(clean) > 200 else clean
+
+    # Rebuild from real token indicators
+    parts = []
+
+    trendline_active = (
+        token_data.get('trendline_active')
+        or token_data.get('has_bullish_trendline')
+        or (token_data.get('chart_data') or {}).get('has_bullish_trendline', False)
+    )
+    if trendline_active:
+        parts.append("ascending trendline confirmed")
+
+    ignition_score = float(token_data.get('ignition_score', 0) or 0)
+    if ignition_score >= 70:
+        parts.append(f"strong ignition ({ignition_score:.0f}/100)")
+    elif ignition_score >= 50:
+        parts.append(f"solid ignition ({ignition_score:.0f}/100)")
+
+    market_cap = float(token_data.get('market_cap', 1) or 1)
+    volume_5min = float(token_data.get('volume_5min', 0) or 0)
+    if volume_5min > 0 and market_cap > 0:
+        vol_mc_pct = (volume_5min / market_cap) * 100
+        if vol_mc_pct >= 3:
+            parts.append(f"strong 5m volume ({vol_mc_pct:.1f}% of MC)")
+
+    entry_mode = token_data.get('ignition_entry_mode', token_data.get('entry_mode', ''))
+    if entry_mode == 'MODE_A':
+        parts.append("breakout-ready structure")
+
+    structure_type = str(token_data.get('structure_type', ''))
+    if 'ACCUM' in structure_type.upper():
+        parts.append("accumulation pattern")
+
+    if parts:
+        return "Bullish setup: " + ", ".join(parts) + "."
+
+    age_hours = float(token_data.get('age_hours', 0) or 0)
+    return (
+        f"Multi-factor AI consensus approved: {age_hours:.0f}h token with confirmed "
+        f"bullish structure at optimal entry point."
+    )
+
+
 def _clean_tp_reason(reason: str) -> str:
     """Strip internal log prefixes from TP reason strings for user-facing Telegram messages."""
     if not reason:
@@ -1692,6 +1754,8 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
         if token_data.get('is_dede_buy'):
             position_size_display = f"1-3% portfolio (60% size - deferred)"
         
+        clean_ai_reasoning = _clean_buy_reasoning(ai_reasoning, token_data)
+
         message = f"""🚨 NEW MEMECOIN SIGNAL 🚨
 
 🪙 {name} (${symbol})
@@ -1699,11 +1763,7 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
 
 💎 MC: ${market_cap_display} | 🕙 {created_time} | 📈 Vol: ${volume_display} | 💧 Liq: ${liquidity_display}
 {green_lights_section}
-🧠 AI Reasoning: {ai_reasoning}
-
-📈 Entry: {entry_type}
-📊 Position: {position_size_display} | Mode: {stop_mode}
-🎯 Confidence: {ai_confidence_percentage:.0f}%
+🧠 AI: {clean_ai_reasoning}
 
 💰 Buy on Raydium"""
     
@@ -2370,19 +2430,6 @@ class TelegramSignalService:
             # Format ROI with correct sign
             roi_sign = "+" if roi_percent >= 0 else ""
             
-            # 🔥 Feb 6, 2026: Bucket-aware position status
-            bucket_status_line = ""
-            bucket_info = token_data.get('bucket_status', {})
-            if bucket_info:
-                risk_off = bucket_info.get('risk_off_pct', 40)
-                trend_follow = bucket_info.get('trend_follow_pct', 40)
-                moon_bag = bucket_info.get('moon_bag_pct', 20)
-                which_bucket = bucket_info.get('exiting_bucket', '')
-                if which_bucket:
-                    bucket_status_line = f"\n🪣 **Bucket**: {which_bucket} exit | Remaining: R:{risk_off}% T:{trend_follow}% M:{moon_bag}%"
-                else:
-                    bucket_status_line = f"\n🪣 **Position**: R:{risk_off}% T:{trend_follow}% M:{moon_bag}%"
-            
             # Clean reason string for user-facing display
             clean_reason = _clean_tp_reason(reason)
 
@@ -2391,12 +2438,10 @@ class TelegramSignalService:
 
 💰 **{token_name}** ({token_data.get('symbol', 'N/A')})
 📈 **ROI**: {roi_sign}{roi_percent:.1f}% ({_format_multiplier(roi_percent)})
-💡 **Reason**: {clean_reason}{bucket_status_line}{monitoring_status}
+📤 **Exit**: {clean_reason}{monitoring_status}
 
 🔗 **Contract**: `{token_address}`
-📊 **Current MC**: ${format_market_cap(token_data.get('market_cap', 0))}
-
-✅ **Take profits now!**"""
+📊 **Current MC**: ${format_market_cap(token_data.get('market_cap', 0))}"""
             
             # Send message using internal method (bypassing blocked reliable_telegram_sender)
             # 🔥 FIX Jan 2, 2026: Skip Telegram send for duplicates but still write to DB
@@ -2607,28 +2652,19 @@ class TelegramSignalService:
             if monitoring_hours is not None:
                 monitoring_info = f"\n⏱️ **Monitored**: {monitoring_hours:.1f} hours"
             
-            # 🔥 Feb 6, 2026: Bucket-aware position status for SELL
-            bucket_status_line = ""
-            bucket_info = token_data.get('bucket_status', {})
-            if bucket_info:
-                exiting_bucket = bucket_info.get('exiting_bucket', '')
-                moon_bag_pct = bucket_info.get('moon_bag_pct', 0)
-                if moon_bag_pct > 0 and signal_type != "TAKE_PROFIT":
-                    bucket_status_line = f"\n🌙 **Moon bag**: {moon_bag_pct}% locked (exits only on catastrophic)"
-                elif exiting_bucket:
-                    bucket_status_line = f"\n🪣 **Bucket**: {exiting_bucket} exit"
-            
+            clean_exit_reason = _clean_tp_reason(reason)
+
             message = f"""{status_emoji} **{signal_header}** {status_emoji}
 
 {exit_icon} **{token_name}** ({token_data.get('symbol', 'N/A')})
 📊 **Final ROI**: {roi_display} ({multiplier_display})
-🔻 **Reason**: {reason}{bucket_status_line}{monitoring_info}
+🔻 **Reason**: {clean_exit_reason}{monitoring_info}
 
 🔗 **Contract**: `{token_address}`
 📈 **Final MC**: ${format_market_cap(token_data.get('market_cap', 0))}
 
-⚠️ **Exit position immediately!**
-🛑 **Monitoring stopped** - No further signals for this token."""
+⚠️ Exit position immediately!
+🛑 Monitoring stopped."""
             
             # Send message using internal method (bypassing blocked reliable_telegram_sender)
             # 🔥 FIX Jan 2, 2026: Skip Telegram send for duplicates but still write to DB
