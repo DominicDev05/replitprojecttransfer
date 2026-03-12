@@ -2277,6 +2277,32 @@ class LayeredExitSystem:
             factors['velocity'] = vel_pts
             score += vel_pts
 
+            # Factor 6: Consolidation / Accumulation bonus
+            # Healthy consolidation above support looks like "fading momentum" to Factors 2 & 5
+            # (volume declining, velocity flat) but is actually accumulation, NOT exhaustion.
+            # Conditions: TL intact + tight price range over last 5 candles + volume declining.
+            # Adding +20 so the score stays in the 18–28% exit range instead of firing 40%.
+            consol_pts = 0
+            try:
+                tl_active_consol, _ = self._check_bullish_trendline_active(chart_analysis, state=state)
+                if tl_active_consol and len(candles) >= 5:
+                    recent_5 = candles[-5:]
+                    highs_5 = [c.get('high', 0) for c in recent_5 if c.get('high', 0) > 0]
+                    lows_5 = [c.get('low', 0) for c in recent_5 if c.get('low', 0) > 0]
+                    if highs_5 and lows_5:
+                        avg_price = (max(highs_5) + min(lows_5)) / 2
+                        price_range_pct = (max(highs_5) - min(lows_5)) / avg_price * 100 if avg_price > 0 else 100
+                        # Vol already computed in Factor 2
+                        vol_declining = factors.get('volume', 0) < 0
+                        tight_range = price_range_pct < 8.0
+                        if tight_range and vol_declining:
+                            consol_pts = 20
+                            reasons.append(f"consolidation_bonus(range={price_range_pct:.1f}%)")
+            except Exception:
+                pass
+            factors['consolidation'] = consol_pts
+            score += consol_pts
+
         except Exception as e:
             logger.debug(f"_compute_momentum_score error: {e}")
 
@@ -2489,7 +2515,7 @@ class LayeredExitSystem:
                 score = momentum.get('score', 35)
                 reasoning = momentum.get('reasoning', 'no data')
                 # Map score → exit percentage (higher score = stronger momentum = take less)
-                _score_map = sorted([(75, 10), (55, 18), (35, 28), (15, 40), (0, 60)], reverse=True)
+                _score_map = sorted([(75, 8), (55, 15), (35, 22), (15, 30), (0, 40)], reverse=True)
                 exit_pct = next((pct for threshold, pct in _score_map if score >= threshold), 60)
                 dynamic_reason = f"DYNAMIC_TP{tp_level}: score={score} ({reasoning}) → {exit_pct}% exit"
                 exit_label = f"DYNAMIC_SKIM ({exit_pct}%)"
@@ -3251,15 +3277,48 @@ class LayeredExitSystem:
                 )
                 
                 if should_exit:
-                    logger.warning(f"🔴 [LAYER3] {token_name}: TRENDLINE + SUPPORT BREAK CONFIRMED - {grace_reason}")
-                    return LayerDecision(
-                        layer=ExitLayer.LAYER3_DEFENSIVE,
-                        action=ExitAction.FULL_EXIT,
-                        triggered=True,
-                        signals_fired=signals_detected + [f"GRACE_PERIOD: {grace_reason}"],
-                        reason=f"TRENDLINE + SUPPORT BREAK: {grace_reason} → FULL EXIT",
-                        bypass_hold=True
-                    )
+                    # Mar 2026 (ZOO fix): Before exiting on TL break, check if the dominant
+                    # horizontal support is still intact. If price broke the ascending TL but
+                    # is still well above a solid horizontal support level, this is a retest of
+                    # the channel support — NOT a structural breakdown. Hold and tighten failsafe.
+                    _hor_protected = False
+                    try:
+                        _dom_struct = chart_analysis.get('dominant_structure', {}) if chart_analysis else {}
+                        _dom_sup = _dom_struct.get('dominant_support', {}) if isinstance(_dom_struct, dict) else {}
+                        _hor_sup_price = float(_dom_sup.get('price', 0)) if isinstance(_dom_sup, dict) else 0
+                        _hor_strength = float(_dom_sup.get('support_strength', 0)) if isinstance(_dom_sup, dict) else 0
+                        _hor_required = float(_dom_sup.get('required_strength', 2.0)) if isinstance(_dom_sup, dict) else 2.0
+                        if _hor_sup_price > 0 and _hor_strength >= _hor_required and current_price > _hor_sup_price * 0.97:
+                            # Horizontal support is still intact and validated — check for bounce candle
+                            _candles_for_bounce = chart_analysis.get('candles', []) if chart_analysis else []
+                            _last_candle = _candles_for_bounce[-1] if isinstance(_candles_for_bounce, list) and _candles_for_bounce else {}
+                            _bounce_confirmed = (
+                                isinstance(_last_candle, dict) and
+                                _last_candle.get('close', 0) > _last_candle.get('open', 0)
+                            )
+                            if _bounce_confirmed:
+                                _hor_protected = True
+                                logger.warning(
+                                    f"📐🟡 [ZOO-GUARD] {token_name}: TL broke but horizontal support "
+                                    f"at {_hor_sup_price:.6f} still intact (price {current_price:.6f} > "
+                                    f"sup {_hor_sup_price * 0.97:.6f}) + bounce candle → treating as retest, HOLD"
+                                )
+                                signals_detected.append(f"ZOO_GUARD: TL broke but horizontal support intact → HOLD")
+                    except Exception as _zoo_err:
+                        logger.debug(f"ZOO-guard check failed: {_zoo_err}")
+
+                    if _hor_protected:
+                        pass  # Fall through — do NOT return FULL_EXIT, let normal AI scoring continue
+                    else:
+                        logger.warning(f"🔴 [LAYER3] {token_name}: TRENDLINE + SUPPORT BREAK CONFIRMED - {grace_reason}")
+                        return LayerDecision(
+                            layer=ExitLayer.LAYER3_DEFENSIVE,
+                            action=ExitAction.FULL_EXIT,
+                            triggered=True,
+                            signals_fired=signals_detected + [f"GRACE_PERIOD: {grace_reason}"],
+                            reason=f"TRENDLINE + SUPPORT BREAK: {grace_reason} → FULL EXIT",
+                            bypass_hold=True
+                        )
                 else:
                     logger.info(f"🟡 [LAYER3] {token_name}: TL break grace period - {grace_reason}")
                     signals_detected.append(f"GRACE_PERIOD: {grace_reason}")

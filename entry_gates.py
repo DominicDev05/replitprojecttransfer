@@ -557,6 +557,21 @@ class EntryGates:
                         pass
         
         # =========================================================================
+        # Mar 2026 (LOBSTER fix): DESCENDING CHANNEL GATE
+        # Detects tokens in confirmed descending channels (lower highs + lower lows).
+        # Entering in a channel means fighting the dominant trend. DEFER until reversal.
+        # NO metrics_db call per user preference (new gates are DEFER only).
+        # =========================================================================
+        desc_channel_result = self._check_descending_channel(candle_data, token_data)
+        desc_channel_passed, desc_channel_reason, desc_channel_defer = desc_channel_result
+        if not desc_channel_passed and desc_channel_defer:
+            rejection_reasons.append(desc_channel_reason)
+            token_data['defer_recheck'] = True
+            token_data['defer_reason'] = desc_channel_reason
+            token_data['token_state'] = 'DESCENDING_CHANNEL'
+            logger.warning(f"   📉 DEFER (Descending Channel): {token_name} - {desc_channel_reason}")
+
+        # =========================================================================
         # Feb 19, 2026: PROJECTED BEARISH TRENDLINE GATE
         # Detects 2-point descending trendlines and projects where 3rd touch would be
         # If price is approaching projected resistance from below → DEFER
@@ -2862,6 +2877,80 @@ class EntryGates:
             logger.error(f"   ❌ Falling Knife gate error: {e}")
             return True, "", False  # Fail-open (don't block on error)
     
+    def _check_descending_channel(
+        self,
+        candle_data: Optional[List[Dict[str, Any]]],
+        token_data: Dict[str, Any]
+    ) -> Tuple[bool, str, bool]:
+        """
+        Mar 2026 (LOBSTER fix): DESCENDING CHANNEL DETECTION — DEFER gate.
+
+        Detects tokens in a confirmed descending channel (lower highs + lower lows across
+        the last 8 candles). A bearish channel at entry means we're fighting the trend.
+        These should be deferred until a structural reversal is confirmed.
+
+        This is distinct from _check_falling_knife (which only checks lower lows + speed).
+        This gate requires BOTH lower highs AND lower lows to confirm a channel.
+
+        Returns: (passed, reason, should_defer)
+          passed=True  → not in a descending channel, proceed
+          passed=False → descending channel detected, DEFER
+        """
+        token_name = token_data.get('name', 'Unknown')
+
+        if not candle_data or len(candle_data) < 8:
+            return True, "", False
+
+        try:
+            recent = candle_data[-8:]
+            highs = [float(c.get('high', 0) or c.get('close', 0)) for c in recent if c]
+            lows = [float(c.get('low', 0) or c.get('close', 0)) for c in recent if c]
+
+            if len(highs) < 8 or len(lows) < 8:
+                return True, "", False
+
+            # Count declining highs: how many consecutive pairs have h[i] < h[i-1] * 0.99
+            declining_highs = sum(
+                1 for i in range(1, len(highs))
+                if highs[i] > 0 and highs[i-1] > 0 and highs[i] < highs[i-1] * 0.99
+            )
+            # Count declining lows: how many consecutive pairs have l[i] < l[i-1] * 0.99
+            declining_lows = sum(
+                1 for i in range(1, len(lows))
+                if lows[i] > 0 and lows[i-1] > 0 and lows[i] < lows[i-1] * 0.99
+            )
+
+            # Require ≥5 of 7 pairs showing decline on BOTH highs and lows
+            is_descending_channel = declining_highs >= 5 and declining_lows >= 5
+
+            if not is_descending_channel:
+                return True, "", False
+
+            # Exception: if current price has already broken ABOVE the last swing high,
+            # this is a breakout — do NOT defer
+            current_price = float(token_data.get('current_price', 0) or token_data.get('price', 0) or 0)
+            last_high = highs[-1]
+            prev_high = highs[-2] if len(highs) >= 2 else last_high
+            if current_price > 0 and current_price > prev_high * 1.02:
+                logger.info(
+                    f"   ✅ [DESCENDING_CHANNEL | BREAKOUT] {token_name}: price {current_price:.6f} > "
+                    f"prev_high {prev_high:.6f} — breakout confirmed, skip channel defer"
+                )
+                return True, "", False
+
+            reason = (
+                f"DESCENDING_CHANNEL_DEFER: {declining_highs}/7 declining highs + "
+                f"{declining_lows}/7 declining lows — lower highs & lower lows confirmed. "
+                f"Wait for structural reversal before entry."
+            )
+            logger.warning(f"   📉 [DESCENDING_CHANNEL | DEFER] {token_name}: {reason}")
+            token_data['descending_channel_detected'] = True
+            return False, reason, True  # DEFER (not hard block)
+
+        except Exception as e:
+            logger.debug(f"Descending channel gate error [{token_name}]: {e}")
+            return True, "", False  # Fail-open
+
     def _check_lifetime_pnd(
         self,
         token_address: Optional[str],
