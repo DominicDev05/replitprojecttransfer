@@ -1,0 +1,72 @@
+Okay since that the Bot had been running again! Now I will analyse the past 24 hours of it performance! 
+1st token: 
+🚨 NEW MEMECOIN SIGNAL 🚨🪙 This will make ur monthly ($Salary)📐 HYntXiazzANDFmxnLVHAQiwFszzEVjKHZ4cMVc6dpump💎 MC: $200K | 🕙 2 hours ago | 📈 Vol: $19K | 💧 Liq: $38K🧠 AI: Bullish setup: solid ignition (65/100), strong 5m volume (9.4% of MC).💰 Buy on Raydium
+ 
+Okay, I am judging this entry harsh. I see the bullish pattern! An ascending triangle! That’s good, but our point of entry is bad! Have a look at when we entered what level where we at? We entered when being to close at resistance! That’s not good! What should have happened  Deferred  You see then the price dropped! It dropped on the support and bullish trendline! Then its okay to invest not at the resistance! AT bullishtrendline or support during an ascending triangle is okay. By the way! The AI reasoning sucks! AI: Bullish setup: solid ignition (65/100), strong 5m volume (9.4% of MC).   What bullish setup? Asending triangle? Why do you believe it go up? What does solid ignition (65/100) mean? This must be upgraded! 
+
+🚨 SELL SIGNAL 🚨📉 This will make ur monthly (Salary)📊 Final ROI: -1.8% (1.0x)🔻 Reason: 🚨 SUPPORT BREAK: Price 13.5% below support. No trendline protection, no runner status. Full exit to preserve capital.⏱️ Monitored: 0.4 hours🔗 Contract: HYntXiazzANDFmxnLVHAQiwFszzEVjKHZ4cMVc6dpump📈 Final MC: $196K⚠️ Exit position immediately!🛑 Monitoring stopped.
+
+ Here was the sell signal, we only lost 1.8% that’s okay! The play was bad tho! We should have bought lower and then the profit would have been greater and I believe we would have taken Tps then! In total the chart only went up 30%! But fi we had deferred earlier it would have been 45%! This is proof why its important to time the entry! Its good we understood a bullish setup is happening! We should say tho, what bullish setup it is! And then leverage the fact that we know its an ascending triangkle and we understand price will get rejected and then we just wait for a better entry at support or bullish trendline, its also saver and better returns! This must be changed!
+
+2nd token: 
+🚨 NEW MEMECOIN SIGNAL 🚨🪙 how to become a plumber? ($plumber)📐 2Pah9ZUfpii27ABrWfQorzdW8FSJimxj6izFr4oGpump💎 MC: $164K | 🕙 4 hours ago | 📈 Vol: $9K | 💧 Liq: $34K🧠 AI: Bullish setup: solid ignition (60/100), strong 5m volume (5.8% of MC).💰 Buy on Raydium
+ 
+I cant nor understand the bots choice to entry at that point! The issue with that entry is, I don’t see any bullish sign! Obviusoly the buy message says bullish setup, but I cant see it, that’s why I need an explanation so we can actualy evaluate if there was a bllish setup! I don’t see one! For me we are in an accumulation zone which is good, but that makes price chop around, that’s why we have these resistance and support bounces! We got shaken out when we broke support! The thing is… our bot did what its supposed to do the exit is valid! Support has been broken! BUT entry was never valid! We should be entering when there is also a bullish setup! The bullish setup was macro and still forming at our hold period! You an see how we had three reversal happen and they all align on one line, that’s the bullish trendline! After the third touch and we broke the previous resistance the chart exploded to to 550k marketcap! Now I can not fully reason the entry, if we had deferred maybe longer we would have seen the macro asending triangle and then would have invested! The token ended up being very good, because of the big pump, we just didn’t understand! I think that’s the hard thing it was hard to see this coming move! What do you think, if you had been watching this chart live, what would you have done? What should we change on our bot, to make him take advantage of these insane pumps! We sadly lost -14%! 
+🚨 SELL SIGNAL 🚨📉 how to become a plumber? (plumber)📊 Final ROI: -14.6% (0.9x)🔻 Reason: ⚠️ SUPPORT INVALIDATED: Price 13.1% below DOMINANT support for 3.1min with no reclaim. Structure broken.⏱️ Monitored: 0.1 hours🔗 Contract: 2Pah9ZUfpii27ABrWfQorzdW8FSJimxj6izFr4oGpump📈 Final MC: $140K⚠️ Exit position immediately!🛑 Monitoring stopped.
+
+3rd token: 
+🚨 NEW MEMECOIN SIGNAL 🚨🪙 Universal High Wealth ($WEALTH)📐 D84ahv37pDpr13GfNGUypR5yKtjCKqivzMmqjrKbpump💎 MC: $174K | 🕙 1 hour ago | 📈 Vol: $47K | 💧 Liq: $35K🧠 AI: Bullish setup: solid ignition (65/100), strong 5m volume (27.3% of MC).💰 Buy on Raydium
+ 
+Okay so this token was obviously a fake token! Only went up the  dumped 99%! Not sure how it passed our security! This is very concerning tho! This kind of rug isn’t liquidity its holder share! Which means either one holder or a group of holder held most of the supply and sold at the same time! Please investigate how we check that and why this one probably passed! We want to avoid rugs! Its hodul be impossible to rug the tokens we invest into! 
+🎯 TAKE PROFIT 1/5 🎯💰 Universal High Wealth (WEALTH)📈 ROI: +37.9% (1.4x)📤 Exit: TP1: ++38% ROI → 30% exit (dynamic)🔄 Still monitoring — TP 1/5 taken, watching for more🔗 Contract: D84ahv37pDpr13GfNGUypR5yKtjCKqivzMmqjrKbpump📊 Current MC: $240K
+🎯 TAKE PROFIT 2/5 🎯💰 Universal High Wealth (WEALTH)📈 ROI: +55.2% (1.6x)📤 Exit: 🎯 LAYERED EXIT: MODE_C SAFETY SKIM: ROI +55% → TP15 for risk-off (structure dictates rest)🔄 Still monitoring — TP 2/5 taken, watching for more🔗 Contract: D84ahv37pDpr13GfNGUypR5yKtjCKqivzMmqjrKbpump📊 Current MC: $270K
+🚨 SELL SIGNAL 🚨📉 Universal High Wealth (WEALTH)📊 Final ROI: -98.6% (0.0x)🔻 Reason: 🛑 HARD PAIN CAP: -98.6% loss with no recovery signs. Cutting losses immediately.⏱️ Monitored: 0.9 hours🔗 Contract: D84ahv37pDpr13GfNGUypR5yKtjCKqivzMmqjrKbpump📈 Final MC: $2K⚠️ Exit position immediately!🛑 Monitoring stopped.
+
+4th Token: 
+🚨 NEW MEMECOIN SIGNAL 🚨🪙 Self Replicating Agent ($SRAA)📐 6onRcUxc3PChE4DK6FygJeuPDBUFhoZjJauNfPsapump💎 MC: $236K | 🕙 3 hours ago | 📈 Vol: $3K | 💧 Liq: $42K🧠 AI: Bullish setup: solid ignition (60/100).💰 Buy on Raydium
+ 
+Here I again have the issue that I can just not validate this entry! Only semi positive I can say about the entry is that its taken at weak support, but its weak! That’s why one minute later we fell down to the main support! There we ended up selling, that makes sense, since it also didn’t hold and saved us from further damage! The entry tho was really bad, because for me it looks like the chart was about to turn around  and it ended up doing so! It looks like its building a new bearish trendline and lossing momentum! So a bullish turnaround is unlikely! The Ais explanation is completely worthless “AI: Bullish setup: solid ignition (60/100)”!
+🚨 SELL SIGNAL 🚨📉 Self Replicating Agent (SRAA)📊 Final ROI: -13.8% (0.9x)🔻 Reason: 🚨 DOUBLE STRUCTURE FAILURE: Bullish trendline broken AND 12.6% below dominant support$0.00023223. All bullish structure collapsed. ROI: -16.0%⏱️ Monitored: 0.1 hours🔗 Contract: 6onRcUxc3PChE4DK6FygJeuPDBUFhoZjJauNfPsapump📈 Final MC: $203K⚠️ Exit position immediately!🛑 Monitoring stopped.
+
+5th token: 
+🚨 NEW MEMECOIN SIGNAL 🚨🪙 Rooster Fighter ($ケイジ)📐 4d7hkcY3MGAmYRi1vYNaDwi9C5Sfvdi4FqWCiLhtpump💎 MC: $111K | 🕙 4 hours ago | 📈 Vol: $5K | 💧 Liq: $27K🧠 AI: Bullish setup: solid ignition (60/100), strong 5m volume (4.5% of MC).💰 Buy on Raydium 
+ 
+This entry I again do not see as bullish! I see it as bearish! I see zero bullish setup! Only thing here is we are at support, but like before very weak support, breaking 1 minute after! Price then dumpes to next support and we end up selling! Can you see why the AI would enter here? I have a theory, please check our code to see if its somewhat true! I think the AI knows its not bullish! And understand the chances are not so good for this to turn profitable! But I believe, since it sees the support, which is weak it feels okay to invest, because it hopes it will turn around, but its just very very unlikely! Upport normally seems like a safe bet, a save option to enter, but that’s not always the case! We must probably better define the different zones of supports and make the bot understand, it shouldn’t override nothing is bullish! 
+
+🚨 SELL SIGNAL 🚨📉 Rooster Fighter (ケイジ)📊 Final ROI: -13.0% (0.9x)🔻 Reason: 🚨 DOUBLE STRUCTURE FAILURE: Bullish trendline broken AND 10.5% below dominant support$0.00010749. All bullish structure collapsed. ROI: -12.0%⏱️ Monitored: 0.2 hours🔗 Contract: 4d7hkcY3MGAmYRi1vYNaDwi9C5Sfvdi4FqWCiLhtpump📈 Final MC: $96K⚠️ Exit position immediately!🛑 Monitoring stopped.
+
+
+6th token: 
+🚨 NEW MEMECOIN SIGNAL 🚨🪙 Gayatollah ($Gayatollah)📐 AN52QGkAUU6kmoHHHDhYUz1TjkFUPcAU3RxTNgJbpump💎 MC: $252K | 🕙 3 hours ago | 📈 Vol: $7K | 💧 Liq: $42K🧠 AI: Bullish setup: solid ignition (60/100).💰 Buy on Raydium 
+
+ 
+No bullish setup! Maybe you could argue there was this bullish trendline and its an asending triangle, but it would be false, since you can clearly see a resistance over 3 hours and a bullish trendline from 5 minutes will always not work out and lose money! Not valid! Sell was good at support, saved us from losing more money! 
+🚨 SELL SIGNAL 🚨📉 Gayatollah (Gayatollah)📊 Final ROI: -16.4% (0.8x)🔻 Reason: ⚠️ SUPPORT INVALIDATED: Price 10.0% below DOMINANT support for 3.1min with no reclaim. Structure broken.⏱️ Monitored: 0.3 hours🔗 Contract: AN52QGkAUU6kmoHHHDhYUz1TjkFUPcAU3RxTNgJbpump📈 Final MC: $211K⚠️ Exit position immediately!🛑 Monitoring stopped.
+
+
+
+
+
+
+
+7th token: 
+🚨 NEW MEMECOIN SIGNAL 🚨🪙 Call for Peace ($CALL4PEACE)📐 J1dApoEinQtyoeWwbJgPfCy3TKdiZmCuv8AoNT8kpump💎 MC: $106K | 🕙 1 hour ago | 📈 Vol: $6K | 💧 Liq: $27K🧠 AI: Bullish setup: solid ignition (65/100), strong 5m volume (5.3% of MC).💰 Buy on Raydium
+ 
+Okay so yes, we made profits here, the issue tho this chart was fake again! It’s a rug! You can see it later rugs 98%! Same like the other token! Bad play! We need to stay waway from tokens like these! 
+🎯 TAKE PROFIT 1/5 🎯💰 Call for Peace (CALL4PEACE)📈 ROI: +34.9% (1.3x)📤 Exit: TP1: ++35% ROI → 30% exit (dynamic)🔄 Still monitoring — TP 1/5 taken, watching for more🔗 Contract: J1dApoEinQtyoeWwbJgPfCy3TKdiZmCuv8AoNT8kpump📊 Current MC: $142K 
+🎯 TAKE PROFIT 2/5 🎯💰 Call for Peace (CALL4PEACE)📈 ROI: +16.4% (1.2x)📤 Exit: 🛡️ PEAK PROFIT PROTECTION: Was +54% ROI, now +16%. Lost 38% (70% of peak gains). Forcing 25% exit to protect capital.🔄 Still monitoring — TP 2/5 taken, watching for more🔗 Contract: J1dApoEinQtyoeWwbJgPfCy3TKdiZmCuv8AoNT8kpump📊 Current MC: $123K🎯 TAKE PROFIT 3/5 🎯💰 Call for Peace (CALL4PEACE)📈 ROI: +41.2% (1.4x)📤 Exit: 🎯 LAYERED EXIT: MODE_C SAFETY SKIM: ROI +41% → TP15 for risk-off (structure dictates rest)🔄 Still monitoring — TP 3/5 taken, watching for more🔗 Contract: J1dApoEinQtyoeWwbJgPfCy3TKdiZmCuv8AoNT8kpump📊 Current MC: $149K🎯 TAKE PROFIT 4/5 🎯💰 Call for Peace (CALL4PEACE)📈 ROI: +26.7% (1.3x)📤 Exit: 🛡️ PEAK PROFIT PROTECTION: Was +59% ROI, now +27%. Lost 33% (55% of peak gains). Forcing 25% exit to protect capital.🔄 Still monitoring — TP 4/5 taken, watching for more🔗 Contract: J1dApoEinQtyoeWwbJgPfCy3TKdiZmCuv8AoNT8kpump📊 Current MC: $134K💰 TAKE PROFIT SIGNAL 💰📈 Call for Peace (CALL4PEACE)📊 Final ROI: +19.1% (1.2x)🔻 Reason: 🚨 SUPPORT BREAK: Price 13.0% below support. No trendline protection, no runner status. Full exit to preserve capital.⏱️ Monitored: 1.2 hours🔗 Contract: J1dApoEinQtyoeWwbJgPfCy3TKdiZmCuv8AoNT8kpump📈 Final MC: $126K⚠️ Exit position immediately!🛑 Monitoring stopped.
+
+9th token: 
+🚨 NEW MEMECOIN SIGNAL 🚨🪙 Solana is Life ($SOLANA)📐 AnBYhAnC4TxyYLaT53FXgQCrmcKBoYbXJab6uPWCpump💎 MC: $117K | 🕙 1 hour ago | 📈 Vol: $24K | 💧 Liq: $28K🧠 AI: Bullish setup: strong 5m volume (20.8% of MC).💰 Buy on Raydium 
+
+ 
+This token is also a rug! Same situation like the two token previously, we must fin dout why these keep passing! 
+
+🚨 SELL SIGNAL 🚨📉 Solana is Life (SOLANA)📊 Final ROI: -98.0% (0.0x)🔻 Reason: 🛑 HARD PAIN CAP: -98.0% loss with no recovery signs. Cutting losses immediately.⏱️ Monitored: 0.0 hours🔗 Contract: AnBYhAnC4TxyYLaT53FXgQCrmcKBoYbXJab6uPWCpump📈 Final MC: $2K⚠️ Exit position immediately!🛑 Monitoring stopped.
+
+
+
+9th token: 
+🚨 NEW MEMECOIN SIGNAL 🚨🪙 Retirement Coin ($401k)📐 B9Tyqo7A1B8wE9TTQV1BupP5A6LMiaTLiHv8sdQLpump💎 MC: $240K | 🕙 1 hour ago | 📈 Vol: $24K | 💧 Liq: $44K🟢 QUALITY SIGNALS (3/2 passed):✅ Structure Reclaim✅ Volume Expansion❌ Compression→Breakout✅ Strength vs Low🧠 AI: Bullish setup: solid ignition (65/100), strong 5m volume (9.9% of MC).💰 Buy on Raydium
+ 
+I don’t understand this entry either! It was taken at a local high! Then sold at support! The sell is okay, the entry is fine. I am also confused why is the Buy signal in a different format here? Please investigate! All token I have just shared were running on the bot with most recent update in the past 24 hours! There were even more token, I analyzed for just around 12 hours! I think we see here enough issues to focus on that need fixing! I am very shocked to see no profits! Especially after the good run we had once before on the 12th of march! Now please read my analysis and make your own of all entries and say what went wrong, why was it wrong and what it resulted in! Then say how we will fix the bot to stop him doing these wrongs! Start now! 

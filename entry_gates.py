@@ -397,6 +397,43 @@ class EntryGates:
             token_data['token_state'] = None
             token_data['waiting_reason'] = None
         
+        # =========================================================================
+        # Mar 2026: HOLDER CONCENTRATION / API-FAILURE GATE
+        # Two-layer rug protection that catches what the security gate misses:
+        #   1. If Helius cluster check failed AND holder data is 0 → API failure → DEFER
+        #      (a 0 value silently passes the security gate's ">25% threshold" check)
+        #   2. If holder data IS available and top single wallet >15% → DEFER
+        #      (more conservative than the security gate's 25% threshold)
+        # NO metrics_db call per user preference. All new gates DEFER only.
+        # =========================================================================
+        try:
+            _top_holder = float(token_data.get('top_holder_pct', 0) or 0)
+            _top5 = float(token_data.get('top5_combined_pct', 0) or 0)
+            _cluster_failed = bool(token_data.get('cluster_detection_failed', False))
+
+            if _cluster_failed and _top_holder == 0 and _top5 == 0:
+                _holder_defer_reason = (
+                    "HOLDER_DATA_UNAVAILABLE: Helius API failed — holder distribution unverified. "
+                    "Cannot confirm supply is not concentrated. Deferring to protect against rug."
+                )
+                rejection_reasons.append(_holder_defer_reason)
+                token_data['defer_recheck'] = True
+                token_data['defer_reason'] = _holder_defer_reason
+                logger.warning(f"   ⏳ DEFER (Holder Data Unavailable): {token_name} — cluster check failed, top1={_top_holder:.0%}")
+            elif _top_holder > 0.15:
+                _holder_defer_reason = (
+                    f"CONCENTRATED_HOLDER: single wallet holds {_top_holder:.0%} of supply "
+                    f"(threshold 15%) — elevated rug risk from insider dump"
+                )
+                rejection_reasons.append(_holder_defer_reason)
+                token_data['defer_recheck'] = True
+                token_data['defer_reason'] = _holder_defer_reason
+                logger.warning(f"   ⏳ DEFER (Concentrated Holder): {token_name} — top wallet {_top_holder:.0%} > 15%")
+            else:
+                logger.info(f"   ✅ Holder Gate [{token_name}]: top1={_top_holder:.0%}, top5={_top5:.0%} — within limits")
+        except Exception as _hg_err:
+            logger.debug(f"   Holder gate error for {token_name}: {_hg_err}")
+
         # Gate 1: ATH Proximity Check (SOFT - can still learn from near-ATH tokens)
         ath_result = self._check_ath_proximity(token_data, chart_data)
         if not ath_result[0]:
@@ -588,6 +625,63 @@ class EntryGates:
             logger.warning(f"   📉 DEFER (Descending Channel): {token_name} - {desc_channel_reason}")
 
         # =========================================================================
+        # Mar 2026: BULLISH PATTERN REQUIRED GATE
+        # Requires at least one confirmed bullish chart pattern (or strong pressure
+        # score) before allowing entry. Implements expert-designed tiered logic:
+        #   BUY        — confirmed pattern (confidence>60) or pressure≥70
+        #   WATCH      — forming pattern + decent pressure → inject into DEDE queue
+        #   DEFER      — no pattern, no pressure → actionable defer message
+        # Patterns: ascending triangle, bull flag, staircase, flat base, falling
+        # wedge, liquidity sweep reversal, double bottom, symmetrical triangle.
+        # NO metrics_db call per user preference. All new gates DEFER only.
+        # =========================================================================
+        try:
+            from bullish_pattern_detector import detect_bullish_pattern
+            _pattern_candles = candle_data or token_data.get('candle_data')
+            _pattern_result = detect_bullish_pattern(_pattern_candles, token_data, chart_data)
+
+            # Store in token_data for signal formatting
+            token_data['confirmed_pattern'] = _pattern_result.get('best_pattern')
+            token_data['pattern_stage'] = _pattern_result.get('pattern_stage', 'none')
+            token_data['pattern_confidence'] = _pattern_result.get('pattern_confidence', 0)
+            token_data['pressure_score'] = _pattern_result.get('pressure_score', 0)
+            token_data['pattern_defer_reason'] = _pattern_result.get('defer_reason', '')
+
+            _pat_decision = _pattern_result.get('entry_decision', 'DEFER')
+
+            if _pat_decision == 'WATCH':
+                # Forming pattern + decent pressure → defer into DEDE watchlist
+                _pat_defer = _pattern_result.get('defer_reason', 'Pattern forming — monitoring for breakout')
+                rejection_reasons.append(f"PATTERN_FORMING: {_pat_defer}")
+                token_data['defer_recheck'] = True
+                token_data['defer_reason'] = f"PATTERN_FORMING: {_pat_defer}"
+                token_data['token_state'] = 'PATTERN_WATCH'
+                logger.info(f"   👁 WATCH (Pattern Forming): {token_name} — {_pat_defer}")
+
+            elif _pat_decision == 'DEFER':
+                _pat_defer = _pattern_result.get('defer_reason', 'No bullish pattern detected')
+                rejection_reasons.append(f"NO_BULLISH_PATTERN: {_pat_defer}")
+                token_data['defer_recheck'] = True
+                token_data['defer_reason'] = f"NO_BULLISH_PATTERN: {_pat_defer}"
+                logger.warning(f"   ⏳ DEFER (No Pattern): {token_name} — {_pat_defer}")
+
+            else:
+                # BUY or EARLY_BUY — pattern or pressure confirmed
+                _best = _pattern_result.get('best_pattern', 'pressure build')
+                _stage = _pattern_result.get('pattern_stage', '')
+                _conf = _pattern_result.get('pattern_confidence', 0)
+                _pressure = _pattern_result.get('pressure_score', 0)
+                if _pat_decision == 'EARLY_BUY':
+                    logger.info(f"   ⚡ EARLY BUY (Pressure): {token_name} — pressure={_pressure}/100, forming={_best}")
+                else:
+                    logger.info(f"   ✅ Pattern Gate [{token_name}]: {_best} {_stage} ({_conf}% conf), pressure={_pressure}")
+
+        except ImportError:
+            logger.warning(f"   ⚠️ BullishPatternDetector not available — pattern gate skipped for {token_name}")
+        except Exception as _pg_err:
+            logger.error(f"   ⚠️ Pattern gate error for {token_name}: {_pg_err}")
+
+        # =========================================================================
         # Feb 19, 2026: PROJECTED BEARISH TRENDLINE GATE
         # Detects 2-point descending trendlines and projects where 3rd touch would be
         # If price is approaching projected resistance from below → DEFER
@@ -713,7 +807,51 @@ class EntryGates:
                     # 🔥 NO rejection, just size penalty - token can still enter with smaller position
                 else:
                     logger.info(f"   ✅ Ignition Engine [{token_name}]: Score={ignition_score} → {entry_mode}")
-        
+
+        # =========================================================================
+        # Mar 2026: MODE_B + NEAR-RESISTANCE DEFER GATE
+        # Low-conviction entries (MODE_B, ignition 55-69) near resistance are the
+        # biggest source of losing trades. The resistance penalty only reduces
+        # conviction, it doesn't block. This gate adds an explicit DEFER when:
+        #   ignition < 65 (MODE_B territory) AND resistance is within 15%
+        # A confirmed bullish pattern can override this — pattern trumps resistance.
+        # NO metrics_db call per user preference.
+        # =========================================================================
+        try:
+            _ign_score = float(token_data.get('ignition_score', 100) or 100)
+            _ign_mode = token_data.get('ignition_entry_mode', 'MODE_C')
+            _has_confirmed_pattern = bool(token_data.get('confirmed_pattern'))
+            _pat_stage = token_data.get('pattern_stage', 'none')
+            _pattern_is_breaking = _pat_stage == 'breaking'
+
+            if _ign_score < 65 and not _has_confirmed_pattern and not _pattern_is_breaking:
+                # Check resistance distance
+                _dist_to_res = float(
+                    token_data.get('distance_to_resistance', 100)
+                    or (chart_data.get('distance_to_resistance', 100) if chart_data else 100)
+                    or 100
+                )
+                _res_validated = bool(
+                    token_data.get('resistance_validated', False)
+                    or (chart_data.get('resistance_validated', False) if chart_data else False)
+                )
+                if 0 < _dist_to_res < 15 and _res_validated:
+                    _mode_b_reason = (
+                        f"MODE_B_AT_RESISTANCE: ignition {_ign_score:.0f}/100 (MODE_B) "
+                        f"with validated resistance only {_dist_to_res:.1f}% away. "
+                        f"Low conviction + near resistance = poor risk/reward. "
+                        f"Wait for pullback to support or pattern breakout."
+                    )
+                    rejection_reasons.append(_mode_b_reason)
+                    token_data['defer_recheck'] = True
+                    token_data['defer_reason'] = _mode_b_reason
+                    logger.warning(
+                        f"   ⏳ DEFER (MODE_B + Resistance): {token_name} — "
+                        f"ignition={_ign_score:.0f}, dist_to_resistance={_dist_to_res:.1f}%"
+                    )
+        except Exception as _mb_err:
+            logger.debug(f"   MODE_B resistance gate error for {token_name}: {_mb_err}")
+
         # Determine final result
         passed = len(rejection_reasons) == 0
         is_hard_block = len(hard_block_reasons) > 0  # 🔥 NEW: True if any hard block

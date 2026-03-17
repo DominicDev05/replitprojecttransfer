@@ -1150,8 +1150,30 @@ def _clean_buy_reasoning(ai_reasoning: str, token_data: Dict) -> str:
     (e.g. "❌ REJECTED (40% confidence - too risky) / Why catcoin failed:...")
     even when the signal is ultimately sent. This helper detects that and rebuilds
     a proper bullish summary from the token's actual indicators instead.
+
+    Mar 2026: Prepends confirmed chart pattern name (from BullishPatternDetector)
+    when available, so users see e.g. "Ascending triangle breaking out — ignition 72/100, ..."
     """
     import re
+
+    # ── Build pattern prefix (new Mar 2026) ──────────────────────────────────
+    pattern_prefix = ""
+    confirmed_pattern = token_data.get('confirmed_pattern')
+    pattern_stage = token_data.get('pattern_stage', 'none')
+    pattern_confidence = int(token_data.get('pattern_confidence', 0) or 0)
+
+    if confirmed_pattern and pattern_stage not in ('none', 'forming'):
+        _stage_labels = {
+            'confirmed': 'confirmed',
+            'breaking': 'breaking out',
+        }
+        _stage_txt = _stage_labels.get(pattern_stage, pattern_stage)
+        _pat_display = confirmed_pattern.replace('_', ' ').title()
+        _conf_txt = f" ({pattern_confidence}% conf)" if pattern_confidence > 0 else ""
+        pattern_prefix = f"{_pat_display} {_stage_txt}{_conf_txt} — "
+    elif confirmed_pattern and pattern_stage == 'forming':
+        _pat_display = confirmed_pattern.replace('_', ' ').title()
+        pattern_prefix = f"{_pat_display} forming — "
 
     # Detect rejection language leaking into buy signals
     rejection_markers = ['rejected', 'too risky', 'why ', ' failed', '❌', 'confidence - too', 'not approved']
@@ -1160,7 +1182,8 @@ def _clean_buy_reasoning(ai_reasoning: str, token_data: Dict) -> str:
     if not has_rejection:
         # Clean up markdown bold markers and cap length for readability
         clean = re.sub(r'\*+', '', ai_reasoning).strip()
-        return clean[:200] + '...' if len(clean) > 200 else clean
+        clean = clean[:200] + '...' if len(clean) > 200 else clean
+        return pattern_prefix + clean
 
     # Rebuild from real token indicators
     parts = []
@@ -1194,11 +1217,16 @@ def _clean_buy_reasoning(ai_reasoning: str, token_data: Dict) -> str:
     if 'ACCUM' in structure_type.upper():
         parts.append("accumulation pattern")
 
+    pressure_score = int(token_data.get('pressure_score', 0) or 0)
+    if pressure_score >= 70 and not parts:
+        parts.append(f"high pressure score ({pressure_score}/100)")
+
     if parts:
-        return "Bullish setup: " + ", ".join(parts) + "."
+        return pattern_prefix + "Bullish setup: " + ", ".join(parts) + "."
 
     age_hours = float(token_data.get('age_hours', 0) or 0)
     return (
+        pattern_prefix +
         f"Multi-factor AI consensus approved: {age_hours:.0f}h token with confirmed "
         f"bullish structure at optimal entry point."
     )
@@ -1211,20 +1239,30 @@ def _clean_tp_reason(reason: str) -> str:
     import re
     # Strip "AI Partial Exit (X%): " prefix
     reason = re.sub(r'^AI (?:Partial|Full) Exit \([^)]+\):\s*', '', reason)
-    # Strip "🎯 LAYERED EXIT: [MODE_X] AUTOPILOT " prefix
+    # Strip "🎯 LAYERED EXIT: [MODE_X] AUTOPILOT " prefix (with brackets)
     reason = re.sub(r'🎯 LAYERED EXIT:\s*\[MODE_[A-Z]\]\s*AUTOPILOT\s*', '', reason)
-    # Strip "🎯 LAYERED EXIT: [MODE_X] " prefix (without AUTOPILOT)
+    # Strip "🎯 LAYERED EXIT: [MODE_X] " prefix (with brackets, without AUTOPILOT)
     reason = re.sub(r'🎯 LAYERED EXIT:\s*\[MODE_[A-Z]\]\s*', '', reason)
+    # Strip "MODE_X WORD SKIM: " prefix (no brackets — e.g. "MODE_C SAFETY SKIM: ...")
+    reason = re.sub(r'\bMODE_[A-Z]\s+\w+\s+SKIM:\s*', '', reason)
+    # Strip "MODE_X AUTOPILOT: " or "MODE_X SAFETY: " style prefixes
+    reason = re.sub(r'\bMODE_[A-Z]\s+\w+:\s*', '', reason)
+    # Strip trailing " → TP1" / " → TP2" markers (internal log artifact)
+    reason = re.sub(r'\s*→\s*TP\d+\b', '', reason)
+    # Strip "(structure dictates rest)" parenthetical
+    reason = re.sub(r'\s*\(structure dictates rest\)', '', reason, flags=re.IGNORECASE)
     # Reformat "TP1: ROI +32% >= 30% → DYNAMIC_SKIM (40%)" → "TP1: +32% ROI → 40% exit (dynamic)"
     match = re.match(r'(TP\d):\s*ROI\s*([+-]?\d+\.?\d*)%.*?→\s*DYNAMIC_SKIM\s*\((\d+)%\)', reason)
     if match:
-        tp_label, roi_val, exit_pct = match.groups()
-        return f"{tp_label}: +{roi_val}% ROI → {exit_pct}% exit (dynamic)"
+        tp_label, roi_raw, exit_pct = match.groups()
+        roi_abs = abs(float(roi_raw))
+        return f"{tp_label}: +{roi_abs:.1f}% ROI → {exit_pct}% exit (dynamic)"
     # Reformat "TP1: ROI +32% >= 30% → FULL_EXIT" style
     match = re.match(r'(TP\d):\s*ROI\s*([+-]?\d+\.?\d*)%.*?→\s*FULL_EXIT', reason)
     if match:
-        tp_label, roi_val = match.groups()
-        return f"{tp_label}: +{roi_val}% ROI → full exit"
+        tp_label, roi_raw = match.groups()
+        roi_abs = abs(float(roi_raw))
+        return f"{tp_label}: +{roi_abs:.1f}% ROI → full exit"
     return reason.strip()
 
 
@@ -1738,7 +1776,7 @@ def format_enhanced_signal_message(token_data: Dict, signal_type: str, convictio
             green_lights.append(f"{'✅' if signals.get('strength_vs_low') else '❌'} Strength vs Low")
             
             green_lights_section = f"""
-🟢 QUALITY SIGNALS ({passed}/{required} passed):
+🟢 QUALITY SIGNALS ({passed}/4 signals confirmed):
 {chr(10).join(green_lights)}
 """
             # Add entry type indicator
