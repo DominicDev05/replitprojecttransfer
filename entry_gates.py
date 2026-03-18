@@ -4037,17 +4037,36 @@ class EntryGates:
                 return 'SUPPORT'
 
             # ── 2. BREAKOUT ───────────────────────────────────────────────────────
-            # Must have confirmed price > resistance AND structural confirmation.
-            if _ctx in ('BREAKOUT_ENTRY', 'MOMENTUM_ENTRY'):
-                diagonal_breakout = (
-                    (chart_data.get('diagonal_breakout', False) if chart_data else False) or
-                    token_data.get('diagonal_breakout', False)
-                )
-                market_phase = str(
-                    (chart_data.get('market_phase', '') if chart_data else '') or
-                    token_data.get('market_phase', '') or ''
-                ).upper()
-                if diagonal_breakout or market_phase == 'EXPANSION':
+            # breakout_confirmed semantics: price > resistance AND volume expanding.
+            # Also accepts forced breakout (diagonal_breakout or EXPANSION phase).
+            _res_level = float(
+                (chart_data.get('resistance_level', 0) if chart_data else 0) or
+                token_data.get('resistance_level', 0) or 0
+            )
+            _cur_price = float(
+                (chart_data.get('current_price', 0) if chart_data else 0) or
+                token_data.get('current_price', 0) or token_data.get('price', 0) or 0
+            )
+            _vol_expanding = (
+                float(token_data.get('volume_ratio', 0) or
+                      (chart_data.get('volume_ratio', 0) if chart_data else 0) or 0) >= 1.5
+            )
+            # Strict breakout: price must be above resistance level
+            _price_above_res = (_res_level > 0 and _cur_price > _res_level)
+            # breakout_confirmed = price > resistance AND (volume expanding OR forced structural breakout)
+            _diagonal_breakout = (
+                (chart_data.get('diagonal_breakout', False) if chart_data else False) or
+                token_data.get('diagonal_breakout', False)
+            )
+            _market_phase = str(
+                (chart_data.get('market_phase', '') if chart_data else '') or
+                token_data.get('market_phase', '') or ''
+            ).upper()
+            _forced_breakout = _diagonal_breakout or _market_phase == 'EXPANSION'
+            _breakout_confirmed = _price_above_res and (_vol_expanding or _forced_breakout)
+
+            if _ctx in ('BREAKOUT_ENTRY', 'MOMENTUM_ENTRY') or _breakout_confirmed:
+                if _breakout_confirmed or _forced_breakout:
                     return 'BREAKOUT'
 
             # ── 3. TREND (lowest priority — continuation / late entry) ────────────
