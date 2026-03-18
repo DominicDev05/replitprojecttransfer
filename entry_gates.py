@@ -3960,45 +3960,46 @@ class EntryGates:
         """
         Stage 4: Classify entry type as SUPPORT / BREAKOUT / TREND / DEFER.
 
+        Wraps the existing classify_entry_context() for SUPPORT and BREAKOUT detection
+        (single source of truth), then extends with TREND detection per task spec.
+
         Returns 'DEFER' when none of the 3 valid triggers fire — the caller will
         emit a STAGE4_ENTRY_TIMING DEFER (30 s, resume_stage=4).
         """
         try:
-            support_proximity = (
-                (chart_data.get('support_proximity', 'unknown') if chart_data else 'unknown') or
-                token_data.get('support_proximity', 'unknown')
-            )
-            distance_to_support = float(
-                (chart_data.get('distance_to_support_pct', 50) if chart_data else 50) or
-                token_data.get('distance_to_support_pct', 50)
-            )
-            diagonal_breakout = (
-                (chart_data.get('diagonal_breakout', False) if chart_data else False) or
-                token_data.get('diagonal_breakout', False)
-            )
-            market_phase = (
-                (chart_data.get('market_phase', 'UNKNOWN') if chart_data else 'UNKNOWN') or
-                token_data.get('market_phase', 'UNKNOWN')
-            )
-            # SUPPORT: near or at a support level
-            if support_proximity in ('near', 'at_support') or distance_to_support < 5:
+            # Use the existing classifier for SUPPORT/BREAKOUT detection
+            _ctx = classify_entry_context(token_data, chart_data)
+            if _ctx == 'SUPPORT_ENTRY':
                 return 'SUPPORT'
-            # BREAKOUT: confirmed diagonal breakout or expansion phase
-            if diagonal_breakout or market_phase == 'EXPANSION':
-                return 'BREAKOUT'
-            # TREND: higher-high + higher-low structure confirmed, no resistance within 10%
-            hh_hl_ok = (
-                token_data.get('has_higher_high', False) and
-                token_data.get('has_higher_low', False)
-            )
-            dist_to_res = float(
-                token_data.get('distance_to_resistance', 100) or
-                (chart_data.get('distance_to_resistance', 100) if chart_data else 100) or
-                100
-            )
-            if hh_hl_ok and dist_to_res > 10:
-                return 'TREND'
-            # No valid entry trigger found → Stage 4 timing defer (30s)
+            if _ctx in ('BREAKOUT_ENTRY', 'MOMENTUM_ENTRY'):
+                # BREAKOUT_ENTRY = confirmed diagonal breakout or expansion phase
+                # MOMENTUM_ENTRY = distance_to_support > 20 (staircase or strong trend)
+                # Check TREND first: HH+HL structure confirmed AND no resistance within 10%
+                hh_hl_ok = (
+                    token_data.get('has_higher_high', False) and
+                    token_data.get('has_higher_low', False)
+                )
+                dist_to_res = float(
+                    token_data.get('distance_to_resistance', 100) or
+                    (chart_data.get('distance_to_resistance', 100) if chart_data else 100) or
+                    100
+                )
+                if hh_hl_ok and dist_to_res > 10:
+                    return 'TREND'
+                # Confirmed diagonal breakout or expansion phase
+                diagonal_breakout = (
+                    (chart_data.get('diagonal_breakout', False) if chart_data else False) or
+                    token_data.get('diagonal_breakout', False)
+                )
+                market_phase = (
+                    (chart_data.get('market_phase', 'UNKNOWN') if chart_data else 'UNKNOWN') or
+                    token_data.get('market_phase', 'UNKNOWN')
+                )
+                if diagonal_breakout or market_phase == 'EXPANSION':
+                    return 'BREAKOUT'
+                # MOMENTUM_ENTRY with no TREND or BREAKOUT trigger → no valid entry yet
+                return 'DEFER'
+            # Fallback (shouldn't happen) → defer
             return 'DEFER'
         except Exception:
             return 'DEFER'
@@ -4030,15 +4031,37 @@ class EntryGates:
         pipeline_path = token_data.get('pipeline_path', 'STRUCTURE')
 
         # ── Volume scoring (0-25 pts) ──────────────────────────────────────────
+        # Momentum Path: use breakout candle ratio (last candle vs avg of prior candles).
+        # Structure Path: use 5-min average ratio (stored in chart_data or token_data).
+        # Both fall back to token_data['volume_ratio'] if candle data is unavailable.
         vol_ratio = 1.0
-        try:
-            _cd = candle_data or []
-            _vols = [float(c.get('volume', 0) or 0) for c in _cd if float(c.get('volume', 0) or 0) > 0]
-            if len(_vols) >= 3:
-                _avg_v = sum(_vols[:-1]) / (len(_vols) - 1)
-                vol_ratio = _vols[-1] / _avg_v if _avg_v > 0 else 1.0
-        except Exception:
-            pass
+        if pipeline_path == 'MOMENTUM':
+            # Breakout candle vol vs prior average
+            try:
+                _cd = candle_data or []
+                _vols = [float(c.get('volume', 0) or 0) for c in _cd if float(c.get('volume', 0) or 0) > 0]
+                if len(_vols) >= 2:
+                    _avg_v = sum(_vols[:-1]) / len(_vols[:-1])
+                    vol_ratio = _vols[-1] / _avg_v if _avg_v > 0 else 1.0
+            except Exception:
+                pass
+        else:
+            # Structure Path: 5-min average ratio from chart_data, else compute from candles
+            try:
+                _chart_vol = float(
+                    (chart_data.get('volume_ratio', 0) if chart_data else 0) or
+                    token_data.get('volume_ratio', 0) or 0
+                )
+                if _chart_vol > 0:
+                    vol_ratio = _chart_vol
+                else:
+                    _cd = candle_data or []
+                    _vols = [float(c.get('volume', 0) or 0) for c in _cd if float(c.get('volume', 0) or 0) > 0]
+                    if len(_vols) >= 3:
+                        _avg_v = sum(_vols[:-3]) / max(1, len(_vols[:-3])) if len(_vols) > 3 else sum(_vols[:-1]) / len(_vols[:-1])
+                        vol_ratio = sum(_vols[-3:]) / 3 / _avg_v if _avg_v > 0 else 1.0
+            except Exception:
+                pass
         if vol_ratio <= 0:
             vol_ratio = float(token_data.get('volume_ratio', 1.0) or 1.0)
 
@@ -4056,8 +4079,11 @@ class EntryGates:
         pattern_stage      = token_data.get('pattern_stage', 'none')
         pattern_confidence = int(token_data.get('pattern_confidence', 0) or 0)
         pressure_score     = int(token_data.get('pressure_score', 0) or 0)
-        token_stage        = str(token_data.get('lifecycle_stage') or
-                                 token_data.get('stage') or 'accumulation').lower()
+        # token_stage: authoritative source is token_data['token_stage'] (set by Stage 1 classifier).
+        # Fall back to 'stage' (legacy key) then 'lifecycle_stage' for backward compat.
+        token_stage        = str(token_data.get('token_stage') or
+                                 token_data.get('stage') or
+                                 token_data.get('lifecycle_stage') or 'accumulation').lower()
 
         signal_type      = token_data.get('pipeline_signal_type', 'NONE')
         pattern_score    = int(token_data.get('_s2_pattern_score', 0) or 0)
