@@ -1299,7 +1299,10 @@ async def main():
                                 else:
                                     defer_until = current_time + max(time_until_ready + 15, defer_seconds)
                                 
-                                # Determine defer_type for later routing
+                                # Determine defer_type for later routing.
+                                # Preserve explicit stage codes (STAGE2_NO_PATTERN,
+                                # STAGE3_REAL_FLAG, STAGE4_ENTRY_TIMING, etc.) as
+                                # the primary defer_type for metrics/reporting.
                                 _defer_reason_str = token_data.get('defer_reason', '')
                                 _is_pipeline_defer = (
                                     _defer_reason_str.startswith('STAGE')
@@ -1307,11 +1310,18 @@ async def main():
                                     or _defer_reason_str.startswith('STAGE_FLOOR')
                                     or _resume_stage >= 3  # Stage 3/4 re-checks always pipeline
                                 )
-                                _defer_type_str = (
-                                    f'PIPELINE_STAGE{_resume_stage}'
-                                    if _is_pipeline_defer
-                                    else 'AGE_ZONE'
-                                )
+                                if _is_pipeline_defer:
+                                    # Extract the explicit stage code (the text before the first ':')
+                                    _raw_code = _defer_reason_str.split(':')[0].strip() if ':' in _defer_reason_str else _defer_reason_str.strip()
+                                    # Valid explicit codes — use them directly
+                                    _explicit_codes = {
+                                        'STAGE1_BAD_PHASE', 'STAGE2_NO_PATTERN',
+                                        'STAGE3_REAL_FLAG', 'STAGE4_ENTRY_TIMING',
+                                        'STAGE_PIPELINE_ERROR',
+                                    }
+                                    _defer_type_str = _raw_code if _raw_code in _explicit_codes else f'PIPELINE_STAGE{_resume_stage}'
+                                else:
+                                    _defer_type_str = 'AGE_ZONE'
 
                                 # 🔥 Jan 26, 2026: DEDE snapshot data for quality-gating deferred entries
                                 defer_snapshot = {

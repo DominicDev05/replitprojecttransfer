@@ -978,13 +978,17 @@ class EntryGates:
                     token_data['signal_tier']  = _pipeline['signal_tier']
                     token_data['entry_type']   = _pipeline['entry_type']
             except Exception as _pipe_err:
+                # Fail-safe: pipeline error → DEFER (never default to BUY)
+                import traceback as _tb
                 logger.warning(
                     f"   ⚠️ Pipeline Stage 2-4 error for {token_name}: {_pipe_err} — "
-                    f"proceeding with best-effort defaults"
+                    f"failing safe with STAGE_PIPELINE_ERROR DEFER\n{_tb.format_exc()}"
                 )
-                token_data.setdefault('entry_score', 50)
-                token_data.setdefault('signal_tier', 'BUY')
-                token_data.setdefault('entry_type', 'BREAKOUT')
+                _err_reason = f"STAGE_PIPELINE_ERROR: Internal pipeline error — {_pipe_err}"
+                rejection_reasons.append(_err_reason)
+                token_data['defer_recheck'] = True
+                token_data['defer_reason'] = _err_reason
+                token_data['defer_resume_stage'] = 2
 
         # Determine final result
         passed = len(rejection_reasons) == 0
