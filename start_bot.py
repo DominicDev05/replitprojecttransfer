@@ -675,6 +675,13 @@ async def main():
                                 token_data.get('_defer_resume_stage') == 1
                                 or token_data.get('_defer_type') == 'STAGE1_BAD_PHASE'
                             )
+                            # Mar 2026: Pipeline Stage 3/4 re-checks bypass DEDE
+                            # (the token already passed structural quality gates on the first run)
+                            _pipeline_resume_stage = int(token_data.get('_defer_resume_stage') or 0)
+                            _is_pipeline_recheck = (
+                                _pipeline_resume_stage in (3, 4)
+                                or (token_data.get('_defer_type', '').startswith('PIPELINE_STAGE'))
+                            )
                             if _is_stage1_recheck:
                                 _s1rc_name = token_data.get('name', 'Unknown')
                                 logger.info(
@@ -684,6 +691,18 @@ async def main():
                                 # Clear stage1_bad_phase so Stage 1 re-evaluates fresh
                                 for _k in ('stage1_bad_phase', 'stage1_defer_reason',
                                            'token_stage', 'pipeline_path', 'stage_score'):
+                                    token_data.pop(_k, None)
+                                # Fall through to entry gates below (DEDE block is skipped)
+                            elif _is_pipeline_recheck:
+                                _prc_name = token_data.get('name', 'Unknown')
+                                logger.info(
+                                    f"🔄 PIPELINE RE-CHECK (Stage {_pipeline_resume_stage}): {_prc_name} — "
+                                    f"bypassing DEDE, re-running entry gates"
+                                )
+                                # Clear previous pipeline results so Stage 2-4 re-runs fresh
+                                for _k in ('entry_score', 'signal_tier', 'entry_type',
+                                           'pipeline_signal_type', 's3_contextual_penalty',
+                                           'defer_recheck', 'defer_reason', 'defer_resume_stage'):
                                     token_data.pop(_k, None)
                                 # Fall through to entry gates below (DEDE block is skipped)
                             else:
@@ -1256,13 +1275,34 @@ async def main():
                             # 🔥 Jan 11, 2026: Check for DEFER instead of hard block
                             # Deferred tokens get added to the recheck queue instead of being permanently blocked
                             if token_data.get('defer_recheck', False):
-                                # Add to defer queue for later recheck
-                                defer_seconds = 180  # 3 minutes
+                                # Mar 2026: Stage-aware defer timing
+                                # Stage 2 (pattern/breakout) = 3 min, Stage 3 (red flags) = 1 min,
+                                # Stage 4 (entry type / floor) = 30 sec, default = 3 min
+                                _resume_stage = int(token_data.get('defer_resume_stage', 2) or 2)
+                                if _resume_stage == 4:
+                                    defer_seconds = 30
+                                elif _resume_stage == 3:
+                                    defer_seconds = 60
+                                else:
+                                    defer_seconds = 180  # Stage 2 or default: 3 minutes
+
                                 token_age_minutes = token_data.get('token_age_minutes', 0) or 0
-                                # Calculate when token will be 3+ minutes old
+                                # Calculate when token will be 3+ minutes old (for age-zone deferrals)
                                 time_until_ready = max(0, (3 - token_age_minutes) * 60)
-                                defer_until = current_time + time_until_ready + 15  # Add 15s buffer
+                                # For Stage 3/4 (short re-checks), skip the age-zone buffer
+                                if _resume_stage >= 3:
+                                    defer_until = current_time + defer_seconds
+                                else:
+                                    defer_until = current_time + max(time_until_ready + 15, defer_seconds)
                                 
+                                # Determine defer_type for later routing
+                                _defer_type_str = (
+                                    f'PIPELINE_STAGE{_resume_stage}'
+                                    if token_data.get('defer_reason', '').startswith('STAGE')
+                                    or token_data.get('defer_reason', '').startswith('SPECULATIVE')
+                                    else 'AGE_ZONE'
+                                )
+
                                 # 🔥 Jan 26, 2026: DEDE snapshot data for quality-gating deferred entries
                                 defer_snapshot = {
                                     'defer_started_at': current_time,
@@ -1271,17 +1311,21 @@ async def main():
                                     'mc_at_defer': token_data.get('market_cap', 0) or token_data.get('fdv', 0),
                                     'liquidity_at_defer': token_data.get('liquidity_usd', 0) or token_data.get('liquidity', {}).get('usd', 0) if isinstance(token_data.get('liquidity'), dict) else token_data.get('liquidity_usd', 0),
                                     'holders_at_defer': token_data.get('holders', 0),
-                                    'defer_reason': 'AGE_ZONE',
+                                    'defer_reason': _defer_type_str,
                                     'defer_attempts': 0
                                 }
                                 deferred_tokens[token_address] = {
                                     'token_data': token_data.copy(),
                                     'defer_until': defer_until,
                                     'discovered_at': current_time,
-                                    'defer_type': 'AGE_ZONE',
+                                    'defer_type': _defer_type_str,
+                                    'defer_resume_stage': _resume_stage,
                                     'dede_snapshot': defer_snapshot  # DEDE evaluation data
                                 }
-                                logger.info(f"   ⏳ DEFERRED: {token_name} - will recheck in {time_until_ready + 15:.0f}s (when token is >3min old)")
+                                logger.info(
+                                    f"   ⏳ DEFERRED: {token_name} — "
+                                    f"stage={_resume_stage} recheck in {int(defer_until - current_time)}s"
+                                )
                                 logger.info(f"   📋 Defer queue size: {len(deferred_tokens)}")
                                 
                                 # Don't add to 24h memory - allow recheck

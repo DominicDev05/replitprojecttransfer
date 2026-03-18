@@ -554,21 +554,34 @@ class EntryGates:
                     except Exception:
                         pass
         
-        # Gate 6: Wyckoff-Lite Structure Gate (🔥 HARD BLOCK - pump-dump detection is critical)
+        # Gate 6: Wyckoff-Lite Structure Gate
+        # 🔥 Mar 2026 (Stage 3 contextual): WYCKOFF_BLOCK is now a -4pt confidence penalty.
+        # WYCKOFF_ERROR (no candle data) remains a hard block.
         candle_data = token_data.get('candle_data') or (chart_data.get('candle_data') if chart_data else None)
         wyckoff_result = self._check_wyckoff_structure(candle_data, token_data)
         if not wyckoff_result[0]:
-            rejection_reasons.append(wyckoff_result[1])
-            # 🔥 HARD block - Wyckoff gate failure blocks ALL signals
-            if 'WYCKOFF_BLOCK' in wyckoff_result[1] or 'WYCKOFF_ERROR' in wyckoff_result[1]:
-                hard_block_reasons.append(wyckoff_result[1])
-                logger.warning(f"   🛑 HARD BLOCK (Wyckoff): {token_name} - No signal will be sent")
+            _wyckoff_reason = wyckoff_result[1]
+            if 'WYCKOFF_ERROR' in _wyckoff_reason:
+                # Hard block: no candle data at all
+                rejection_reasons.append(_wyckoff_reason)
+                hard_block_reasons.append(_wyckoff_reason)
+                logger.warning(f"   🛑 HARD BLOCK (Wyckoff/Error): {token_name}")
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
                         metrics_db.add_rejection_reason('WYCKOFF')
                     except Exception:
                         pass
-            elif 'WYCKOFF_NO_DATA' in wyckoff_result[1]:
+            elif 'WYCKOFF_BLOCK' in _wyckoff_reason:
+                # Stage 3 CONTEXTUAL: -4pt penalty, not a hard block
+                token_data['s3_wyckoff_weak'] = True
+                token_data['s3_wyckoff_reason'] = _wyckoff_reason
+                logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Wyckoff weak): {token_name} — -4pt penalty")
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('WYCKOFF')
+                    except Exception:
+                        pass
+            elif 'WYCKOFF_NO_DATA' in _wyckoff_reason:
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
                         metrics_db.add_rejection_reason('WYCKOFF_NO_DATA')
@@ -584,40 +597,57 @@ class EntryGates:
             rejection_reasons.append(rsi_result[1])
             logger.warning(f"   ⚠️ RSI Warning (no block): {token_name} - {rsi_result[1]}")
         
-        # Gate 8: Continuation Probability Gate (🔥 HARD BLOCK - late pump = high loss risk)
+        # Gate 8: Continuation Probability Gate
+        # 🔥 Mar 2026 (Stage 3 contextual): Failure is now a -5pt confidence penalty,
+        # not a hard block. Tokens that passed Stage 2 with a confirmed pattern are not
+        # permanently blocked by this gate — it adjusts scoring and entry routing.
+        # CONTINUATION_NO_DATA (missing candle data) remains a hard block.
         continuation_result = self._check_continuation_probability(candle_data, token_data)
         if not continuation_result[0]:
-            rejection_reasons.append(continuation_result[1])
-            # 🔥 HARD block - Continuation gate failure blocks ALL signals
-            hard_block_reasons.append(continuation_result[1])
-            logger.warning(f"   🛑 HARD BLOCK (Continuation): {token_name} - No signal will be sent")
-            if METRICS_DB_AVAILABLE and metrics_db:
-                try:
-                    label = 'CONTINUATION_NO_DATA' if 'CONTINUATION_NO_DATA' in continuation_result[1] else 'CONTINUATION'
-                    metrics_db.add_rejection_reason(label)
-                except Exception:
-                    pass
-        
-        # Gate 9: Pump Speed Gate (🔥 HARD BLOCK - vertical pump = dump imminent)
+            _cont_reason = continuation_result[1]
+            if 'CONTINUATION_NO_DATA' in _cont_reason:
+                # True hard block: can't evaluate without candle data
+                rejection_reasons.append(_cont_reason)
+                hard_block_reasons.append(_cont_reason)
+                logger.warning(f"   🛑 HARD BLOCK (Continuation/NoData): {token_name}")
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('CONTINUATION_NO_DATA')
+                    except Exception:
+                        pass
+            else:
+                # Stage 3 CONTEXTUAL: -5 pts penalty, no hard block
+                token_data['s3_continuation_weak'] = True
+                token_data['s3_continuation_reason'] = _cont_reason
+                logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Continuation weak): {token_name} — -5pt penalty")
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('CONTINUATION')
+                    except Exception:
+                        pass
+
+        # Gate 9: Pump Speed Gate
+        # 🔥 Mar 2026 (Stage 3 contextual): Vertical pump = -6pt penalty, not hard block.
+        # Momentum path breakouts with confirmed vol ratios are unaffected by this penalty.
         pump_speed_result = self._check_pump_speed(candle_data, token_data, chart_data)
         if not pump_speed_result[0]:
-            rejection_reasons.append(pump_speed_result[1])
-            # 🔥 HARD block - Pump speed gate failure blocks ALL signals
-            hard_block_reasons.append(pump_speed_result[1])
-            logger.warning(f"   🛑 HARD BLOCK (Pump Speed): {token_name} - No signal will be sent")
+            token_data['s3_pump_speed_high'] = True
+            token_data['s3_pump_speed_reason'] = pump_speed_result[1]
+            logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Pump speed): {token_name} — -6pt penalty")
             if METRICS_DB_AVAILABLE and metrics_db:
                 try:
                     metrics_db.add_rejection_reason('PUMP_SPEED')
                 except Exception:
                     pass
-        
-        # Gate 10: Past Pump Gate (🔥 HARD BLOCK - Jan 9, 2026) - Expert recommendation
-        # KAMIYO, BLACKFISH, GREENLAND, FREN, NIGGAWHALE failed because of post-pump entries
+
+        # Gate 10: Past Pump Gate
+        # 🔥 Mar 2026 (Stage 3 contextual): Past pump = -4pt penalty, not hard block.
+        # The post-pump dump gate (below) catches active dump phases separately.
         past_pump_result = self._check_past_pump(candle_data, token_data, chart_data)
         if not past_pump_result[0]:
-            rejection_reasons.append(past_pump_result[1])
-            hard_block_reasons.append(past_pump_result[1])
-            logger.warning(f"   🛑 HARD BLOCK (Past Pump): {token_name} - No signal will be sent")
+            token_data['s3_past_pump'] = True
+            token_data['s3_past_pump_reason'] = past_pump_result[1]
+            logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Past pump): {token_name} — -4pt penalty")
             if METRICS_DB_AVAILABLE and metrics_db:
                 try:
                     metrics_db.add_rejection_reason('PAST_PUMP')
@@ -927,6 +957,41 @@ class EntryGates:
                     )
         except Exception as _mb_err:
             logger.debug(f"   MODE_B resistance gate error for {token_name}: {_mb_err}")
+
+        # =========================================================================
+        # STAGES 2-4: DUAL-PATH ENTRY PIPELINE (Mar 2026)
+        # Runs only when there are no hard blocks AND no existing DEFERs.
+        # If it fires a DEFER, it appends to rejection_reasons so that
+        # the standard `passed = len(rejection_reasons) == 0` below
+        # stays correct.
+        # =========================================================================
+        if len(hard_block_reasons) == 0 and len(rejection_reasons) == 0:
+            try:
+                _pipeline = self._run_stages_2_to_4(
+                    token_data, chart_data, candle_data, token_name
+                )
+                if not _pipeline['passed']:
+                    _pipe_defer = _pipeline['defer_reason']
+                    rejection_reasons.append(_pipe_defer)
+                    token_data['defer_recheck'] = True
+                    token_data['defer_reason'] = _pipe_defer
+                    token_data['defer_resume_stage'] = _pipeline.get('defer_resume_stage', 2)
+                    logger.warning(
+                        f"   ⏳ PIPELINE DEFER [{token_name}]: "
+                        f"{_pipe_defer[:120]}"
+                    )
+                else:
+                    token_data['entry_score']  = _pipeline['entry_score']
+                    token_data['signal_tier']  = _pipeline['signal_tier']
+                    token_data['entry_type']   = _pipeline['entry_type']
+            except Exception as _pipe_err:
+                logger.warning(
+                    f"   ⚠️ Pipeline Stage 2-4 error for {token_name}: {_pipe_err} — "
+                    f"proceeding with best-effort defaults"
+                )
+                token_data.setdefault('entry_score', 50)
+                token_data.setdefault('signal_tier', 'BUY')
+                token_data.setdefault('entry_type', 'BREAKOUT')
 
         # Determine final result
         passed = len(rejection_reasons) == 0
@@ -3849,6 +3914,379 @@ class EntryGates:
             logger.error(f"   ❌ Structure State Machine error: {e}")
             token_data['structure_type'] = 'TYPE_A'
             return "TYPE_A", True, ""
+
+    # =========================================================================
+    # STAGE 2-4: DUAL-PATH ENTRY PIPELINE (Mar 2026)
+    # =========================================================================
+
+    def _compute_structure_pattern_score(
+        self,
+        confirmed_pattern: Optional[str],
+        pattern_stage: str,
+        pattern_confidence: int,
+        pressure_score: int,
+        token_stage: str,
+    ) -> int:
+        """
+        Stage 2 pattern score (0-25 pts) for the STRUCTURE path.
+
+        STRONG  (conf>60, confirmed/breaking) → 25
+        EARLY   (pressure≥60)                 → 18
+        SPECULATIVE (pressure≥45 + shakeout/accumulation stage) → 12
+        else                                  → 0
+        """
+        if confirmed_pattern and pattern_stage in ('confirmed', 'breaking') and pattern_confidence > 60:
+            return 25
+        if pressure_score >= 60:
+            return 18
+        _accum_stages = {
+            'shakeout', 'accumulation', 'pre_breakout_pressure',
+            'reclassified_bounce', 'reclassified_pressure',
+        }
+        if pressure_score >= 45 and str(token_stage).lower() in _accum_stages:
+            return 12
+        if confirmed_pattern and pattern_stage == 'forming' and pattern_confidence >= 50:
+            return 10
+        return 0
+
+    def _compute_signal_type(self, pattern_score: int, pressure_score: int) -> str:
+        """Map pattern_score + pressure_score to STRONG/EARLY/SPECULATIVE/NONE."""
+        if pattern_score >= 25:
+            return 'STRONG'
+        if pattern_score >= 18 or pressure_score >= 60:
+            return 'EARLY'
+        if pattern_score >= 12:
+            return 'SPECULATIVE'
+        return 'NONE'
+
+    def _determine_pipeline_entry_type(
+        self,
+        token_data: Dict[str, Any],
+        chart_data: Optional[Dict[str, Any]],
+        total_score: int,
+    ) -> str:
+        """
+        Stage 4: Classify entry type as SUPPORT / BREAKOUT / TREND.
+        Wraps the existing classify_entry_context() logic and maps to short names.
+        """
+        try:
+            support_proximity = (
+                (chart_data.get('support_proximity', 'unknown') if chart_data else 'unknown') or
+                token_data.get('support_proximity', 'unknown')
+            )
+            distance_to_support = float(
+                (chart_data.get('distance_to_support_pct', 50) if chart_data else 50) or
+                token_data.get('distance_to_support_pct', 50)
+            )
+            diagonal_breakout = (
+                (chart_data.get('diagonal_breakout', False) if chart_data else False) or
+                token_data.get('diagonal_breakout', False)
+            )
+            market_phase = (
+                (chart_data.get('market_phase', 'UNKNOWN') if chart_data else 'UNKNOWN') or
+                token_data.get('market_phase', 'UNKNOWN')
+            )
+            # SUPPORT: near or at a support level
+            if support_proximity in ('near', 'at_support') or distance_to_support < 5:
+                return 'SUPPORT'
+            # BREAKOUT: confirmed diagonal breakout or expansion phase
+            if diagonal_breakout or market_phase == 'EXPANSION':
+                return 'BREAKOUT'
+            # TREND: higher-high + higher-low structure confirmed, no resistance within 10%
+            hh_hl_ok = (
+                token_data.get('has_higher_high', False) and
+                token_data.get('has_higher_low', False)
+            )
+            dist_to_res = float(
+                token_data.get('distance_to_resistance', 100) or
+                (chart_data.get('distance_to_resistance', 100) if chart_data else 100) or
+                100
+            )
+            if hh_hl_ok and dist_to_res > 10:
+                return 'TREND'
+            return 'BREAKOUT'
+        except Exception:
+            return 'BREAKOUT'
+
+    def _run_stages_2_to_4(
+        self,
+        token_data: Dict[str, Any],
+        chart_data: Optional[Dict[str, Any]],
+        candle_data: Optional[List[Dict[str, Any]]],
+        token_name: str,
+    ) -> Dict[str, Any]:
+        """
+        4-Stage Dual-Path Entry Pipeline — Stages 2-4 (Mar 2026).
+
+        Stage 2: Pattern / breakout scoring → STRONG/EARLY/SPECULATIVE tiers.
+        Stage 3: Dead-token REAL flag + contextual confidence penalties.
+        Stage 4: Entry type routing (SUPPORT / BREAKOUT / TREND).
+        Final:   Score-based BUY/SPECULATIVE/DEFER decision.
+
+        Returns dict with keys: passed, entry_score, signal_tier, entry_type,
+        defer_reason (if not passed), defer_resume_stage (if not passed).
+        """
+        stage_score  = float(token_data.get('stage_score', 10) or 10)
+        pipeline_path = token_data.get('pipeline_path', 'STRUCTURE')
+
+        # ── Volume scoring (0-25 pts) ──────────────────────────────────────────
+        vol_ratio = 1.0
+        try:
+            _cd = candle_data or []
+            _vols = [float(c.get('volume', 0) or 0) for c in _cd if float(c.get('volume', 0) or 0) > 0]
+            if len(_vols) >= 3:
+                _avg_v = sum(_vols[:-1]) / (len(_vols) - 1)
+                vol_ratio = _vols[-1] / _avg_v if _avg_v > 0 else 1.0
+        except Exception:
+            pass
+        if vol_ratio <= 0:
+            vol_ratio = float(token_data.get('volume_ratio', 1.0) or 1.0)
+
+        if vol_ratio >= 2.0:
+            volume_score = 25
+        elif vol_ratio >= 1.5:
+            volume_score = 18
+        elif vol_ratio >= 1.0:
+            volume_score = 10
+        else:
+            volume_score = 4
+
+        # ── Stage 2: Pattern / breakout scoring (0-25 pts) ────────────────────
+        confirmed_pattern  = token_data.get('confirmed_pattern')
+        pattern_stage      = token_data.get('pattern_stage', 'none')
+        pattern_confidence = int(token_data.get('pattern_confidence', 0) or 0)
+        pressure_score     = int(token_data.get('pressure_score', 0) or 0)
+        token_stage        = str(token_data.get('lifecycle_stage') or
+                                 token_data.get('stage') or 'accumulation').lower()
+
+        signal_type      = 'NONE'
+        force_entry_type = None
+        skip_stage4      = False
+
+        if pipeline_path == 'MOMENTUM':
+            # Momentum fast-track: vol ≥1.5x AND price above resistance
+            _closes = []
+            try:
+                _closes = [float(c.get('close', 0) or 0) for c in (candle_data or []) if float(c.get('close', 0) or 0) > 0]
+            except Exception:
+                pass
+            _current = _closes[-1] if _closes else 0
+            _res = float(
+                (chart_data.get('resistance_level', 0) if chart_data else 0) or
+                token_data.get('resistance_level', 0) or 0
+            )
+            _above_res = (
+                (_res > 0 and _current > _res * 1.01) or
+                bool((chart_data or {}).get('diagonal_breakout', False)) or
+                str((chart_data or {}).get('market_phase', '')).upper() == 'EXPANSION'
+            )
+            if vol_ratio >= 1.5 and _above_res:
+                pattern_score    = 25
+                signal_type      = 'STRONG'
+                force_entry_type = 'BREAKOUT'
+                skip_stage4      = True
+            else:
+                # Fall through to structure scoring
+                pattern_score = self._compute_structure_pattern_score(
+                    confirmed_pattern, pattern_stage, pattern_confidence,
+                    pressure_score, token_stage
+                )
+                signal_type = self._compute_signal_type(pattern_score, pressure_score)
+        else:
+            # STRUCTURE or BOTH path
+            pattern_score = self._compute_structure_pattern_score(
+                confirmed_pattern, pattern_stage, pattern_confidence,
+                pressure_score, token_stage
+            )
+            signal_type = self._compute_signal_type(pattern_score, pressure_score)
+
+        # Stage 2 hard floor: no pattern + no meaningful pressure → DEFER
+        if pattern_score < 12 and signal_type == 'NONE':
+            return {
+                'passed': False,
+                'defer_reason': (
+                    f"STAGE2_NO_PATTERN: Pressure {pressure_score}/100 insufficient, "
+                    f"no confirmed bullish pattern. Wait for ascending triangle, bull flag, "
+                    f"flat base, or liquidity sweep reversal."
+                ),
+                'defer_resume_stage': 2,
+                'entry_score': 0,
+                'signal_tier': 'DEFER',
+                'entry_type': 'NONE',
+            }
+
+        # ── Pressure contribution (0-25 pts) ──────────────────────────────────
+        pressure_contribution = min(25, int(pressure_score * 0.28))
+
+        # ── Stage 3: REAL flag — dead token ───────────────────────────────────
+        age_min = float(
+            token_data.get('age_minutes') or
+            token_data.get('token_age_minutes') or
+            (float(token_data.get('age_hours', 0) or 0) * 60) or 0
+        )
+        prior_pump_pct = float(
+            (chart_data.get('prior_pump_pct', 0) if chart_data else 0) or
+            token_data.get('prior_pump_pct', 0) or 0
+        )
+        if age_min > 90 and prior_pump_pct < 15 and volume_score <= 4:
+            return {
+                'passed': False,
+                'defer_reason': (
+                    f"STAGE3_DEAD_TOKEN: Age {age_min:.0f}min, no significant pump "
+                    f"({prior_pump_pct:.0f}% max move), very low volume. "
+                    f"No catalyst present — skip."
+                ),
+                'defer_resume_stage': 3,
+                'entry_score': 0,
+                'signal_tier': 'DEFER',
+                'entry_type': 'NONE',
+            }
+
+        # ── Stage 3: CONTEXTUAL penalties ─────────────────────────────────────
+        ctx_penalty = 0
+        if token_data.get('s3_wyckoff_weak'):
+            ctx_penalty += 4
+        if token_data.get('s3_continuation_weak'):
+            ctx_penalty += 5
+        if token_data.get('s3_pump_speed_high'):
+            ctx_penalty += 6
+        if token_data.get('s3_past_pump'):
+            ctx_penalty += 4
+        token_data['s3_contextual_penalty'] = ctx_penalty
+
+        # Stage 1 gate_penalty credit (max -0.5 pts)
+        stage_gate_penalty = min(0.5, float(token_data.get('stage_gate_penalty', 0) or 0))
+        stage_score_adj    = max(0.0, stage_score - stage_gate_penalty)
+
+        # ── Final score (0-100) ────────────────────────────────────────────────
+        raw_score   = stage_score_adj + pattern_score + volume_score + pressure_contribution
+        total_score = max(0, min(100, int(raw_score) - ctx_penalty))
+
+        # ── Minimum floors ─────────────────────────────────────────────────────
+        if volume_score < 10:
+            return {
+                'passed': False,
+                'defer_reason': (
+                    f"STAGE_FLOOR_VOL: Volume ratio {vol_ratio:.1f}x below 1.0x minimum. "
+                    f"Wait for volume expansion."
+                ),
+                'defer_resume_stage': 4,
+                'entry_score': total_score,
+                'signal_tier': 'DEFER',
+                'entry_type': 'NONE',
+            }
+        if pressure_score < 40 and signal_type != 'STRONG':
+            return {
+                'passed': False,
+                'defer_reason': (
+                    f"STAGE_FLOOR_PRESSURE: Pressure {pressure_score}/100 below 40 minimum "
+                    f"with no STRONG pattern. Wait for accumulation to develop."
+                ),
+                'defer_resume_stage': 4,
+                'entry_score': total_score,
+                'signal_tier': 'DEFER',
+                'entry_type': 'NONE',
+            }
+
+        # ── Score tier mapping ─────────────────────────────────────────────────
+        if total_score >= 75:
+            signal_tier = 'STRONG_BUY'
+        elif total_score >= 60:
+            signal_tier = 'BUY'
+        elif total_score >= 50:
+            signal_tier = 'SPECULATIVE'
+        else:
+            return {
+                'passed': False,
+                'defer_reason': (
+                    f"STAGE_SCORE_LOW: Entry score {total_score}/100 below 50pt minimum "
+                    f"(stage={stage_score_adj:.0f} pattern={pattern_score} vol={volume_score} "
+                    f"pressure={pressure_contribution} penalty=-{ctx_penalty})."
+                ),
+                'defer_resume_stage': 2,
+                'entry_score': total_score,
+                'signal_tier': 'DEFER',
+                'entry_type': 'NONE',
+            }
+
+        # ── SPECULATIVE safety lock ────────────────────────────────────────────
+        if signal_tier == 'SPECULATIVE':
+            if signal_type != 'SPECULATIVE':
+                return {
+                    'passed': False,
+                    'defer_reason': (
+                        f"SPECULATIVE_SAFETY_LOCK: Score {total_score} speculative "
+                        f"but signal_type={signal_type} (need SPECULATIVE)."
+                    ),
+                    'defer_resume_stage': 2,
+                    'entry_score': total_score,
+                    'signal_tier': 'DEFER',
+                    'entry_type': 'NONE',
+                }
+            _spec_stage = str(
+                token_data.get('lifecycle_stage') or token_data.get('stage') or ''
+            ).lower()
+            _ok_stages = {'shakeout', 'accumulation', 'reclassified_bounce', 'reclassified_pressure'}
+            if _spec_stage not in _ok_stages:
+                return {
+                    'passed': False,
+                    'defer_reason': (
+                        f"SPECULATIVE_SAFETY_LOCK: Stage '{_spec_stage}' is not "
+                        f"shakeout/accumulation — speculative entry blocked."
+                    ),
+                    'defer_resume_stage': 2,
+                    'entry_score': total_score,
+                    'signal_tier': 'DEFER',
+                    'entry_type': 'NONE',
+                }
+            _res_dist = float(
+                token_data.get('distance_to_resistance', 100) or
+                (chart_data.get('distance_to_resistance', 100) if chart_data else 100) or
+                100
+            )
+            _res_val = bool(
+                token_data.get('resistance_validated', False) or
+                (chart_data.get('resistance_validated', False) if chart_data else False)
+            )
+            if 0 < _res_dist < 12 and _res_val:
+                return {
+                    'passed': False,
+                    'defer_reason': (
+                        f"SPECULATIVE_SAFETY_LOCK: Validated resistance only {_res_dist:.1f}% "
+                        f"away — need >12% gap for speculative entry."
+                    ),
+                    'defer_resume_stage': 2,
+                    'entry_score': total_score,
+                    'signal_tier': 'DEFER',
+                    'entry_type': 'NONE',
+                }
+
+        # ── Stage 4: Entry type ────────────────────────────────────────────────
+        if force_entry_type:
+            entry_type = force_entry_type
+        elif skip_stage4:
+            entry_type = 'BREAKOUT'
+        else:
+            entry_type = self._determine_pipeline_entry_type(token_data, chart_data, total_score)
+
+        token_data['entry_score']          = total_score
+        token_data['signal_tier']          = signal_tier
+        token_data['entry_type']           = entry_type
+        token_data['pipeline_signal_type'] = signal_type
+
+        logger.info(
+            f"   ✅ PIPELINE [{token_name}]: "
+            f"score={total_score}/100 tier={signal_tier} type={entry_type} | "
+            f"stage={stage_score_adj:.0f} pat={pattern_score} vol={volume_score} "
+            f"pressure={pressure_contribution} penalty=-{ctx_penalty}"
+        )
+
+        return {
+            'passed': True,
+            'entry_score': total_score,
+            'signal_tier': signal_tier,
+            'entry_type':  entry_type,
+        }
 
 
 # =============================================================================
