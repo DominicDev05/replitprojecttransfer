@@ -1296,10 +1296,16 @@ async def main():
                                     defer_until = current_time + max(time_until_ready + 15, defer_seconds)
                                 
                                 # Determine defer_type for later routing
+                                _defer_reason_str = token_data.get('defer_reason', '')
+                                _is_pipeline_defer = (
+                                    _defer_reason_str.startswith('STAGE')
+                                    or _defer_reason_str.startswith('SPECULATIVE')
+                                    or _defer_reason_str.startswith('STAGE_FLOOR')
+                                    or _resume_stage >= 3  # Stage 3/4 re-checks always pipeline
+                                )
                                 _defer_type_str = (
                                     f'PIPELINE_STAGE{_resume_stage}'
-                                    if token_data.get('defer_reason', '').startswith('STAGE')
-                                    or token_data.get('defer_reason', '').startswith('SPECULATIVE')
+                                    if _is_pipeline_defer
                                     else 'AGE_ZONE'
                                 )
 
