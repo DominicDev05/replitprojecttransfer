@@ -403,13 +403,17 @@ def classify_token_stage(
 
         # ── 6. PRE-BREAKOUT PRESSURE: Compression + rising vol + higher lows ──
         if range_pct < 12 and vol_slope > 0.10 and hl >= 1:
-            logger.info(f'   ✅ STAGE1 [{token_name}]: pre_breakout_pressure → MOMENTUM path '
+            # pre_breakout_pressure is eligible for BOTH paths: a momentum breakout
+            # above the compression zone (MOMENTUM) or a structure re-test entry (STRUCTURE).
+            # Task #5 pipeline router will select the active path based on candle action at entry.
+            logger.info(f'   ✅ STAGE1 [{token_name}]: pre_breakout_pressure → BOTH paths eligible '
                         f'(range={range_pct:.1f}%, vol_slope={vol_slope:.2f}, HL={hl})')
             return _make_result(
                 'pre_breakout_pressure', STAGE_SCORES['pre_breakout_pressure'], 75,
-                'MOMENTUM', 'PROCEED',
+                'BOTH', 'PROCEED',
                 f'Pre-breakout pressure: range {range_pct:.1f}%, '
-                f'vol rising +{vol_slope*100:.0f}%, {hl} higher lows'
+                f'vol rising +{vol_slope*100:.0f}%, {hl} higher lows — '
+                f'eligible for momentum breakout or structure re-test entry'
             )
 
         # ── 7. SHAKEOUT: Pullback from prior move + higher lows forming ───────

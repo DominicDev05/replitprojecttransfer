@@ -1162,6 +1162,13 @@ def _clean_buy_reasoning(ai_reasoning: str, token_data: Dict) -> str:
     pattern_stage = token_data.get('pattern_stage', 'none')
     pattern_confidence = int(token_data.get('pattern_confidence', 0) or 0)
 
+    # Stage 1 reclassification prefix: surface reversal context for BUY signals
+    # e.g. "Shakeout reversal confirmed (bounce +12%, vol 2.1x) — Ascending Triangle..."
+    _stage_rc_reason = token_data.get('stage_reclassification_reason', '')
+    if _stage_rc_reason and not confirmed_pattern:
+        _clean_rc = _stage_rc_reason.split(':')[-1].strip() if ':' in _stage_rc_reason else _stage_rc_reason
+        pattern_prefix = f"Stage reversal: {_clean_rc} — "
+
     if confirmed_pattern and pattern_stage not in ('none', 'forming'):
         _stage_labels = {
             'confirmed': 'confirmed',

@@ -372,6 +372,21 @@ class EntryGates:
                     except Exception:
                         pass
                 return False, rejection_reasons, False
+
+            # 🔥 Stage score gate_penalty credit: good lifecycle stages reduce gate_penalty.
+            # Max reduction = 0.5 pts (stage_score=25 → -0.5, score=10 → -0.2).
+            # This is the Stage 1 contribution to the overall confidence/penalty system.
+            # Full 0-100 entry scoring is built in the next task (Task #5).
+            _s1_score = int(_stage_result.get('stage_score', 0) or 0)
+            if _s1_score > 0:
+                _s1_penalty_credit = round(_s1_score / 25.0 * 0.5, 3)
+                gate_penalty -= _s1_penalty_credit
+                token_data['stage_score_penalty_credit'] = _s1_penalty_credit
+                logger.debug(
+                    f"   💡 STAGE1 penalty credit [{token_name}]: "
+                    f"stage_score={_s1_score} → gate_penalty -{_s1_penalty_credit:.3f}"
+                )
+
         except ImportError:
             logger.debug("token_stage_classifier not available — skipping Stage 1")
         except Exception as _stage_exc:
@@ -385,21 +400,33 @@ class EntryGates:
         # This catches active dumps like ATTENTION, TROUVE, VANISH
         # =========================================================================
         candle_data = token_data.get('candle_data') or (chart_data.get('candle_data') if chart_data else None)
-        
-        regime, regime_passed, regime_reason = self._classify_live_regime(candle_data, token_data, chart_data)
-        token_data['live_regime'] = regime
-        
-        if not regime_passed:
-            rejection_reasons.append(regime_reason)
-            hard_block_reasons.append(regime_reason)
-            logger.warning(f"   🛑 HARD BLOCK (Live Regime): {token_name} - {regime} - No signal will be sent")
-            if METRICS_DB_AVAILABLE and metrics_db:
-                try:
-                    metrics_db.add_rejection_reason('LIVE_REGIME')
-                except Exception:
-                    pass
+
+        # 🔥 Mar 2026: Skip live_regime hard-block if Stage 1 already reclassified this token
+        # (reclassification means we already confirmed a reversal signal — re-blocking on the same
+        # candle state would directly contradict Stage 1's decision).
+        _stage1_reclassified = token_data.get('stage_reclassified', False)
+
+        if _stage1_reclassified:
+            token_data['live_regime'] = token_data.get('token_stage', 'RECLASSIFIED').upper()
+            logger.info(
+                f"   ✅ Live Regime [{token_name}]: SKIPPED — Stage 1 reclassification active "
+                f"({token_data.get('stage_reclassification_reason', '')})"
+            )
         else:
-            logger.info(f"   ✅ Live Regime [{token_name}]: {regime}")
+            regime, regime_passed, regime_reason = self._classify_live_regime(candle_data, token_data, chart_data)
+            token_data['live_regime'] = regime
+
+            if not regime_passed:
+                rejection_reasons.append(regime_reason)
+                hard_block_reasons.append(regime_reason)
+                logger.warning(f"   🛑 HARD BLOCK (Live Regime): {token_name} - {regime} - No signal will be sent")
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('LIVE_REGIME')
+                    except Exception:
+                        pass
+            else:
+                logger.info(f"   ✅ Live Regime [{token_name}]: {regime}")
         
         # =========================================================================
         # 🔥 GATE 0.1: LIFETIME P&D GATE (Jan 20, 2026) - CRITICAL EMERGENCY FIX
