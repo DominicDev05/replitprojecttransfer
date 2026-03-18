@@ -572,6 +572,23 @@ def _validate_pattern(pattern: Dict, highs: List, lows: List,
 
 
 # ─────────────────────────────────────────────────────────────────────────────
+# Public wrapper — use this instead of the private _compute_pressure_score symbol
+def compute_pressure_score(
+    highs: List[float],
+    lows: List[float],
+    closes: List[float],
+    volumes: List[float],
+    existing_chart_data: Dict = None,
+) -> Tuple[int, Dict]:
+    """
+    Public API for the pressure scoring engine.
+    Returns (score: int 0-100, breakdown: dict).
+    Delegates to internal implementation; prefer this over importing
+    the private ``_compute_pressure_score`` directly.
+    """
+    return _compute_pressure_score(highs, lows, closes, volumes, existing_chart_data)
+
+
 # Main entry point
 # ─────────────────────────────────────────────────────────────────────────────
 

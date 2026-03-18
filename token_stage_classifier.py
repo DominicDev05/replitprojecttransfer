@@ -195,8 +195,8 @@ def _try_reclassify(
     pressure_score = int(token_data.get('pressure_score', 0) or 0)
     if pressure_score == 0:
         try:
-            from bullish_pattern_detector import _compute_pressure_score
-            pressure_score, _ = _compute_pressure_score(
+            from bullish_pattern_detector import compute_pressure_score
+            pressure_score, _ = compute_pressure_score(
                 highs, lows, closes, volumes, chart_data or {}
             )
         except Exception:
