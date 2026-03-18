@@ -671,7 +671,7 @@ class EntryGates:
                 logger.info(f"   🔪 DEFER (Falling Knife / STAGE3_REAL_FLAG): {token_name} - {falling_knife_reason}")
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
-                        metrics_db.add_rejection_reason('DEFER_FALLING_KNIFE')
+                        metrics_db.add_rejection_reason('STAGE3_REAL_FLAG')
                     except Exception:
                         pass
             else:
@@ -849,14 +849,21 @@ class EntryGates:
                 logger.warning(f"   🛑 HARD BLOCK (Age Zone): {token_name} - {reason}")
             
             # Gate 13: Dead Token Filter (for old tokens)
+            # 🔥 Mar 2026: Converted from hard block to Stage 3 REAL flag DEFER (60s).
+            # Task #5 — DEAD_TOKEN is a Stage 3 REAL flag: 1-min defer, resume_stage=3.
+            # Only LIFETIME_PND-style irrecoverables remain permanent hard blocks.
             dead_token_result = ignition_engine.check_dead_token(token_age_minutes, candle_data, token_data)
             if not dead_token_result[0]:
-                rejection_reasons.append(dead_token_result[1])
-                hard_block_reasons.append(dead_token_result[1])
-                logger.warning(f"   🛑 HARD BLOCK (Dead Token): {token_name} - {dead_token_result[1]}")
+                _dt_reason = f"STAGE3_REAL_FLAG: Dead token — {dead_token_result[1]}"
+                rejection_reasons.append(_dt_reason)
+                token_data['defer_recheck'] = True
+                token_data['defer_reason'] = _dt_reason
+                token_data['defer_resume_stage'] = 3
+                token_data['token_state'] = 'DEAD_TOKEN'
+                logger.info(f"   ⏳ DEFER Stage3/REAL (Dead Token): {token_name} - 60s recheck")
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
-                        metrics_db.add_rejection_reason('DEAD_TOKEN')
+                        metrics_db.add_rejection_reason('STAGE3_REAL_FLAG')
                     except Exception:
                         pass
             
@@ -915,30 +922,29 @@ class EntryGates:
             _pat_stage = token_data.get('pattern_stage', 'none')
             _pattern_is_breaking = _pat_stage == 'breaking'
 
+            # Stage 3 CONTEXTUAL: near_resistance → -8pt penalty (Mar 2026, Task #5)
+            # No longer a hard DEFER — reduced to contextual penalty so tokens with confirmed
+            # patterns can still enter with reduced score. Flags s3_near_resistance for scoring.
+            # NO metrics_db call (prohibited for Stage 3 contextual penalties).
+            _dist_to_res_mb = float(
+                token_data.get('distance_to_resistance', 100)
+                or (chart_data.get('distance_to_resistance', 100) if chart_data else 100)
+                or 100
+            )
+            _res_validated_mb = bool(
+                token_data.get('resistance_validated', False)
+                or (chart_data.get('resistance_validated', False) if chart_data else False)
+            )
             if _ign_score < 65 and not _has_confirmed_pattern and not _pattern_is_breaking:
-                # Check resistance distance
-                _dist_to_res = float(
-                    token_data.get('distance_to_resistance', 100)
-                    or (chart_data.get('distance_to_resistance', 100) if chart_data else 100)
-                    or 100
-                )
-                _res_validated = bool(
-                    token_data.get('resistance_validated', False)
-                    or (chart_data.get('resistance_validated', False) if chart_data else False)
-                )
-                if 0 < _dist_to_res < 15 and _res_validated:
-                    _mode_b_reason = (
-                        f"MODE_B_AT_RESISTANCE: ignition {_ign_score:.0f}/100 (MODE_B) "
-                        f"with validated resistance only {_dist_to_res:.1f}% away. "
-                        f"Low conviction + near resistance = poor risk/reward. "
-                        f"Wait for pullback to support or pattern breakout."
+                if 0 < _dist_to_res_mb < 15 and _res_validated_mb:
+                    token_data['s3_near_resistance'] = True
+                    token_data['s3_near_resistance_reason'] = (
+                        f"MODE_B_AT_RESISTANCE: ignition {_ign_score:.0f}/100, "
+                        f"resistance {_dist_to_res_mb:.1f}% away — -8pt contextual penalty"
                     )
-                    rejection_reasons.append(_mode_b_reason)
-                    token_data['defer_recheck'] = True
-                    token_data['defer_reason'] = _mode_b_reason
-                    logger.warning(
-                        f"   ⏳ DEFER (MODE_B + Resistance): {token_name} — "
-                        f"ignition={_ign_score:.0f}, dist_to_resistance={_dist_to_res:.1f}%"
+                    logger.info(
+                        f"   ⚠️ Stage3 CONTEXTUAL (Near resistance): {token_name} — "
+                        f"ignition={_ign_score:.0f}, dist_to_resistance={_dist_to_res_mb:.1f}% — -8pt penalty"
                     )
         except Exception as _mb_err:
             logger.debug(f"   MODE_B resistance gate error for {token_name}: {_mb_err}")
@@ -4164,6 +4170,8 @@ class EntryGates:
 
             # CONTEXTUAL penalties — NO metrics_db calls here (prohibited)
             ctx_penalty = 0
+            if token_data.get('s3_near_resistance'):
+                ctx_penalty += 8
             if token_data.get('s3_wyckoff_weak'):
                 ctx_penalty += 4
             if token_data.get('s3_continuation_weak'):
