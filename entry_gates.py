@@ -4261,6 +4261,28 @@ class EntryGates:
         ctx_penalty = int(token_data.get('s3_contextual_penalty', 0) or 0)
 
         if resume_from_stage <= 3:
+            # REAL flag: falling knife — re-evaluated on every Stage 3 pass (including resumes).
+            # This ensures resume-stage=3 rechecks do not skip this safety signal.
+            try:
+                _fk_result = self._check_falling_knife(candle_data, token_data)
+                _fk_passed, _fk_reason, _fk_should_defer = _fk_result
+                if not _fk_passed and _fk_should_defer:
+                    if METRICS_DB_AVAILABLE and metrics_db:
+                        try:
+                            metrics_db.add_rejection_reason('STAGE3_REAL_FLAG')
+                        except Exception:
+                            pass
+                    return {
+                        'passed': False,
+                        'defer_reason': f"STAGE3_REAL_FLAG: {_fk_reason}",
+                        'defer_resume_stage': 3,
+                        'entry_score': 0,
+                        'signal_tier': 'DEFER',
+                        'entry_type': 'NONE',
+                    }
+            except Exception:
+                pass  # Falling knife check failure is non-fatal — proceed to dead token check
+
             # REAL flag: dead token → DEFER 60s, resume Stage 3
             age_min = float(
                 token_data.get('age_minutes') or
@@ -4271,12 +4293,14 @@ class EntryGates:
                 (chart_data.get('prior_pump_pct', 0) if chart_data else 0) or
                 token_data.get('prior_pump_pct', 0) or 0
             )
-            if age_min > 90 and prior_pump_pct < 15 and volume_score <= 4:
+            # Spec: age > 90 min AND never achieved >= 15% pump from range.
+            # volume_score dependency removed — spec does not mention volume here.
+            if age_min > 90 and prior_pump_pct < 15:
                 return {
                     'passed': False,
                     'defer_reason': (
                         f"STAGE3_REAL_FLAG: Dead token — age {age_min:.0f}min, no significant "
-                        f"pump ({prior_pump_pct:.0f}% max move), very low volume. "
+                        f"pump ({prior_pump_pct:.0f}% max move from range). "
                         f"No catalyst present — re-check in 60s."
                     ),
                     'defer_resume_stage': 3,
