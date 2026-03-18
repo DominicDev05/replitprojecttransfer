@@ -412,6 +412,7 @@ class HourlyStatistics(db.Model):
     top_performers = db.Column(db.Text, default='[]')  # JSON array
 
     # 4-Stage Pipeline tracking (added Mar 2026 — schema_synchronizer adds missing columns)
+    pipeline_entered = db.Column(db.Integer, default=0)     # tokens that entered Stage 1
     stage_distribution = db.Column(db.Text, default='{}')   # {stage_name: count}
     path_split = db.Column(db.Text, default='{}')           # {MOMENTUM/STRUCTURE/BOTH: count}
     signal_tier_counts = db.Column(db.Text, default='{}')   # {STRONG_BUY/BUY/SPECULATIVE: count}

@@ -131,6 +131,7 @@ class HourlyMetricsDB:
                     unique_tokens='[]',
                     rejected_reasons='{}',
                     top_performers='[]',
+                    pipeline_entered=0,
                     stage_distribution='{}',
                     path_split='{}',
                     signal_tier_counts='{}',
@@ -246,6 +247,8 @@ class HourlyMetricsDB:
             if stats:
                 stage_key = str(token_stage or 'unknown').lower()
                 path_key  = str(pipeline_path or 'STRUCTURE').upper()
+
+                stats.pipeline_entered = (stats.pipeline_entered or 0) + 1
 
                 try:
                     sd = json.loads(stats.stage_distribution or '{}')
@@ -383,6 +386,7 @@ class HourlyMetricsDB:
                 'unique_tokens': unique_tokens,
                 'rejected_reasons': rejected_reasons,
                 'top_performers': top_performers,
+                'pipeline_entered': stats.pipeline_entered or 0,
                 'stage_distribution': _parse_json(stats.stage_distribution, {}),
                 'path_split': _parse_json(stats.path_split, {}),
                 'signal_tier_counts': _parse_json(stats.signal_tier_counts, {}),
@@ -459,6 +463,7 @@ class HourlyMetricsDB:
                 'unique_tokens': unique_tokens,
                 'rejected_reasons': rejected_reasons,
                 'top_performers': top_performers,
+                'pipeline_entered': stats.pipeline_entered or 0,
                 'stage_distribution': _pj(stats.stage_distribution, {}),
                 'path_split': _pj(stats.path_split, {}),
                 'signal_tier_counts': _pj(stats.signal_tier_counts, {}),
@@ -469,6 +474,7 @@ class HourlyMetricsDB:
             }
             
             # Reset all counters to zero (while row is still locked)
+            stats.pipeline_entered = 0
             stats.discovered = 0
             stats.validation_passed = 0
             stats.security_passed = 0
@@ -534,6 +540,7 @@ class HourlyMetricsDB:
             'unique_tokens': [],
             'rejected_reasons': {},
             'top_performers': [],
+            'pipeline_entered': 0,
             'stage_distribution': {},
             'path_split': {},
             'signal_tier_counts': {},
@@ -575,6 +582,7 @@ class HourlyMetricsDB:
                 stats.unique_tokens = '[]'
                 stats.rejected_reasons = '{}'
                 stats.top_performers = '[]'
+                stats.pipeline_entered = 0
                 stats.stage_distribution = '{}'
                 stats.path_split = '{}'
                 stats.signal_tier_counts = '{}'

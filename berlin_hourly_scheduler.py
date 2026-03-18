@@ -182,8 +182,7 @@ class BerlinHourlyScheduler:
         discovered   = stats.get('discovered', 0)
         vol_passed   = stats.get('validation_passed', 0)
         sec_passed   = stats.get('security_passed', 0)
-        # "Entered Pipeline" = security_passed (tokens that cleared pre-pipeline gates)
-        pipeline_in  = sec_passed
+        pipeline_in  = stats.get('pipeline_entered', sec_passed)
         total_signals= stats.get('total_signals', 0)
         
         tier_counts  = stats.get('signal_tier_counts', {})
@@ -383,6 +382,9 @@ class BerlinHourlyScheduler:
                     top_candidates_text += "\n\n"
             else:
                 top_candidates_text += "   No candidates tracked yet\n"
+            # Clear file so next hour starts fresh (hourly window semantics)
+            with open('/tmp/pipeline_top_candidates.json', 'w') as _cf:
+                json.dump([], _cf)
         except Exception:
             top_candidates_text += "   No candidates tracked yet\n"
         

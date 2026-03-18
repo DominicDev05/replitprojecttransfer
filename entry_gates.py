@@ -426,12 +426,44 @@ class EntryGates:
                     token_data['entry_score']  = _fp_pipeline['entry_score']
                     token_data['signal_tier']  = _fp_pipeline['signal_tier']
                     token_data['entry_type']   = _fp_pipeline['entry_type']
+                    try:
+                        metrics_db.log_pipeline_pass(
+                            signal_tier=_fp_pipeline['signal_tier'],
+                            entry_type=_fp_pipeline['entry_type'],
+                            score=_fp_pipeline['entry_score'],
+                        )
+                        _update_top_candidates({
+                            'token_address': token_data.get('token_address', ''),
+                            'symbol': token_data.get('token_symbol', token_data.get('token_name', '?')),
+                            'token_name': token_data.get('token_name', '?'),
+                            'token_stage': token_data.get('token_stage', '?'),
+                            'pipeline_path': token_data.get('pipeline_path', '?'),
+                            'score': _fp_pipeline['entry_score'],
+                            'status': f"PASSED ({_fp_pipeline['signal_tier']})",
+                        })
+                    except Exception:
+                        pass
                     return True, [], False
                 else:
                     _fp_reason = _fp_pipeline['defer_reason']
                     token_data['defer_recheck']       = True
                     token_data['defer_reason']        = _fp_reason
                     token_data['defer_resume_stage']  = _fp_pipeline.get('defer_resume_stage', 2)
+                    try:
+                        _fp_score = _fp_pipeline.get('entry_score', 0) or 0
+                        if _fp_score >= 55:
+                            _update_top_candidates({
+                                'token_address': token_data.get('token_address', ''),
+                                'symbol': token_data.get('token_symbol', token_data.get('token_name', '?')),
+                                'token_name': token_data.get('token_name', '?'),
+                                'token_stage': token_data.get('token_stage', '?'),
+                                'pipeline_path': token_data.get('pipeline_path', '?'),
+                                'score': _fp_score,
+                                'status': 'DEFERRED',
+                                'defer_reason': _fp_reason,
+                            })
+                    except Exception:
+                        pass
                     return False, [_fp_reason], False
             except Exception as _fp_err:
                 import traceback as _tb2
