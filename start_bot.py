@@ -327,11 +327,17 @@ async def main():
         logger.info(f"💾 [DATABASE STARTUP] Total tables: {len(tables)}")
         prod_log.info('bot_startup', '✅ Database schema verified/created - all tables ready')
         
-        # 🔥 DATABASE SCHEMA NOTE:
-        # All columns are now defined in models.py and created by db.create_all()
-        # Legacy migrations (add_exit_learning_columns_migration, add_all_missing_exit_columns_migration)
-        # are no longer needed for fresh deployments
-        logger.info("✅ [DATABASE SCHEMA] All columns defined in models.py - no migrations needed")
+        # Run schema synchronizer to add any new columns to existing tables
+        # (db.create_all() only creates missing tables, not missing columns)
+        try:
+            from schema_synchronizer import sync_schema
+            cols_added, cols_failed = sync_schema(db)
+            if cols_added:
+                logger.info(f"✅ [SCHEMA SYNC] Added {cols_added} missing column(s) to production DB")
+            if cols_failed:
+                logger.warning(f"⚠️ [SCHEMA SYNC] {cols_failed} column(s) failed to add")
+        except Exception as _ss_err:
+            logger.warning(f"⚠️ [SCHEMA SYNC] Schema sync error (non-fatal): {_ss_err}")
         
         # 🔥 CRITICAL: Initialize SuperAI with database session for AI learning
         logger.info("🧠 [SUPER AI] Initializing AI learning system with database...")

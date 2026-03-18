@@ -105,6 +105,25 @@ class HourlyMetricsDB:
     
     def _ensure_stats_row(self):
         """Ensure exactly one row exists in hourly_statistics table."""
+        try:
+            self._ensure_stats_row_inner()
+        except Exception as _e:
+            _estr = str(_e)
+            if 'UndefinedColumn' in type(_e).__name__ or 'undefined column' in _estr.lower() or 'does not exist' in _estr:
+                logger.warning(f"⚠️ [SCHEMA SELF-HEAL] Missing column detected — running emergency sync: {_e}")
+                try:
+                    from schema_synchronizer import sync_schema
+                    sync_schema(db)
+                    logger.info("✅ [SCHEMA SELF-HEAL] Emergency sync complete — retrying stats row")
+                    self._ensure_stats_row_inner()
+                except Exception as _repair_err:
+                    logger.error(f"❌ [SCHEMA SELF-HEAL] Emergency sync failed: {_repair_err}")
+                    raise
+            else:
+                raise
+
+    def _ensure_stats_row_inner(self):
+        """Inner implementation of _ensure_stats_row."""
         with self._get_session() as session:
             stats = session.query(HourlyStatistics).first()
             if not stats:
