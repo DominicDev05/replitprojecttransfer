@@ -675,11 +675,16 @@ async def main():
                                 token_data.get('_defer_resume_stage') == 1
                                 or token_data.get('_defer_type') == 'STAGE1_BAD_PHASE'
                             )
-                            # Mar 2026: Pipeline Stage 3/4 re-checks bypass DEDE
-                            # (the token already passed structural quality gates on the first run)
+                            # Mar 2026: Pipeline Stage 2/3/4 re-checks all bypass DEDE
+                            # (Stage 2: STAGE2_NO_PATTERN deferrals re-run pattern detection only,
+                            #  Stage 3/4: token already passed structural quality gates on first run)
                             _pipeline_resume_stage = int(token_data.get('_defer_resume_stage') or 0)
                             _is_pipeline_recheck = (
-                                _pipeline_resume_stage in (3, 4)
+                                _pipeline_resume_stage in (2, 3, 4)
+                                or token_data.get('_defer_type') in (
+                                    'STAGE2_NO_PATTERN', 'STAGE3_REAL_FLAG',
+                                    'STAGE4_ENTRY_TIMING', 'STAGE_PIPELINE_ERROR',
+                                )
                                 or (token_data.get('_defer_type', '').startswith('PIPELINE_STAGE'))
                             )
                             if _is_stage1_recheck:
@@ -1293,8 +1298,11 @@ async def main():
                                 token_age_minutes = token_data.get('token_age_minutes', 0) or 0
                                 # Calculate when token will be 3+ minutes old (for age-zone deferrals)
                                 time_until_ready = max(0, (3 - token_age_minutes) * 60)
-                                # For Stage 3/4 (short re-checks), skip the age-zone buffer
-                                if _resume_stage >= 3:
+                                # Pipeline re-checks (Stage 2/3/4) skip the age-zone buffer —
+                                # they are pattern/structure re-evaluations, not first-time age gates.
+                                # Only AGE_ZONE deferrals (resume_stage=0) respect the age buffer.
+                                _is_pipeline_resume = _resume_stage >= 2
+                                if _is_pipeline_resume:
                                     defer_until = current_time + defer_seconds
                                 else:
                                     defer_until = current_time + max(time_until_ready + 15, defer_seconds)

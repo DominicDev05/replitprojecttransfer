@@ -4112,11 +4112,10 @@ class EntryGates:
                     (chart_data.get('resistance_level', 0) if chart_data else 0) or
                     token_data.get('resistance_level', 0) or 0
                 )
-                _above_res = (
-                    (_res > 0 and _current > _res * 1.01) or
-                    bool((chart_data or {}).get('diagonal_breakout', False)) or
-                    str((chart_data or {}).get('market_phase', '')).upper() == 'EXPANSION'
-                )
+                # Momentum fast-track requires strict price > resistance confirmation.
+                # diagonal_breakout / EXPANSION are supporting context only — price MUST
+                # actually be above the resistance level (current > resistance * 1.01).
+                _above_res = (_res > 0 and _current > _res * 1.01)
                 if vol_ratio >= 1.5 and _above_res:
                     pattern_score    = 25
                     signal_type      = 'STRONG'
