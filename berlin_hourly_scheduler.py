@@ -156,139 +156,273 @@ class BerlinHourlyScheduler:
                 await asyncio.sleep(60)
     
     async def send_report(self, hour_slot: Optional[datetime] = None):
-        """Generate and send hourly report in funnel format - reads from PostgreSQL"""
-        # Use hour slot for accurate report time (not current time which could be 04:59 or 05:01)
+        """Generate and send pipeline-aware hourly report - reads from PostgreSQL"""
         if hour_slot is None:
             hour_slot = datetime.now(BERLIN_TZ).replace(minute=0, second=0, microsecond=0)
         
         logger.info(f"📝 Generating report for hour slot: {hour_slot.strftime('%H:%M')} Berlin...")
         
-        # ATOMIC: Get stats snapshot and reset in single transaction (prevents race condition)
+        # ATOMIC: Get stats snapshot and reset in single transaction
         stats = metrics_db.get_and_reset_stats()
         logger.info(f"📊 Atomic snapshot: {stats['discovered']} discovered, {stats['buy_signals']} buy signals (stats now reset)")
         
-        # Calculate hours since last report (default 1.0)
-        period_hours = 1.0
-        
-        # Get all actively monitored positions from injected state manager
+        # ── Active positions (for monitoring count) ────────────────────────────
         active_positions = []
         if self.state_manager:
             try:
-                logger.info(f"📊 Fetching active positions from state_manager...")
                 active_positions = self.state_manager.get_all_active_states()
                 logger.info(f"📊 Retrieved {len(active_positions)} active positions")
-                for pos in active_positions:
-                    logger.info(f"   - {pos.symbol}: {pos.current_roi_pct:+.1f}% ROI")
             except Exception as e:
                 logger.error(f"Failed to get active positions: {e}", exc_info=True)
+        
+        # ── Next report time ────────────────────────────────────────────────────
+        next_report_time = (hour_slot + timedelta(hours=1)).strftime('%H:%M')
+        
+        # ── Section 1: FLOW OVERVIEW ───────────────────────────────────────────
+        discovered   = stats.get('discovered', 0)
+        vol_passed   = stats.get('validation_passed', 0)
+        sec_passed   = stats.get('security_passed', 0)
+        # "Entered Pipeline" = security_passed (tokens that cleared pre-pipeline gates)
+        pipeline_in  = sec_passed
+        total_signals= stats.get('total_signals', 0)
+        
+        tier_counts  = stats.get('signal_tier_counts', {})
+        strong_cnt   = tier_counts.get('STRONG_BUY', 0)
+        buy_cnt      = tier_counts.get('BUY', 0)
+        spec_cnt     = tier_counts.get('SPECULATIVE', 0)
+        
+        flow_text = (
+            f"🚦 FLOW OVERVIEW\n\n"
+            f"Discovered:          {discovered}\n"
+            f"After Volume:        {vol_passed}\n"
+            f"After Security:      {sec_passed}\n"
+            f"→ Entered Pipeline:  {pipeline_in}\n\n"
+            f"Signals Sent:        {total_signals}\n"
+            f"• Strong:            {strong_cnt}\n"
+            f"• Standard:          {buy_cnt}\n"
+            f"• Speculative:       {spec_cnt}\n"
+        )
+        
+        # ── Section 2: STAGE DISTRIBUTION ─────────────────────────────────────
+        stage_dist = stats.get('stage_distribution', {})
+        GOOD_STAGES = {'launch', 'shakeout', 'accumulation', 'pre_breakout', 'breakout',
+                       'trend', 'reclassified_bounce', 'reclassified_pressure'}
+        BAD_STAGES  = {'blow_off', 'blow-off', 'blowoff', 'distribution', 'dump', 'dead'}
+        
+        good_lines = []
+        bad_lines  = []
+        for stage, cnt in sorted(stage_dist.items(), key=lambda x: x[1], reverse=True):
+            label = stage.replace('_', ' ').title()
+            if stage in BAD_STAGES:
+                bad_lines.append(f"• {label}: {cnt}")
+            else:
+                good_lines.append(f"   {label}: {cnt}")
+        
+        stage_text = "🧠 STAGE DISTRIBUTION (KEY INSIGHT)\n\n"
+        if good_lines:
+            stage_text += "\n".join(good_lines) + "\n"
         else:
-            logger.warning("⚠️ No state manager available - cannot show active positions")
+            stage_text += "   No stage data yet\n"
+        if bad_lines:
+            stage_text += "\nBad Stages:\n" + "\n".join(bad_lines) + "\n"
         
-        # Sort by ROI descending for TOP 3
-        active_positions.sort(key=lambda s: s.current_roi_pct, reverse=True)
+        # ── Section 3: PATH SPLIT ──────────────────────────────────────────────
+        path_split = stats.get('path_split', {})
+        mom_cnt  = path_split.get('MOMENTUM', 0)
+        str_cnt  = path_split.get('STRUCTURE', 0)
+        both_cnt = path_split.get('BOTH', 0)
         
-        # Build TOP 3 TOKENS section
-        top_3_text = ""
-        if active_positions:
-            for i, state in enumerate(active_positions[:3], 1):
-                emoji = "🥇" if i == 1 else "🥈" if i == 2 else "🥉"
-                multiplier = (state.current_roi_pct / 100) + 1
-                
-                # Calculate time held
-                hours_held = (time.time() - state.entry_time) / 3600
-                if hours_held < 1:
-                    time_held = f"{int(hours_held * 60)}m"
-                else:
-                    time_held = f"{hours_held:.1f}h"
-                
-                # Format with MC progression (Entry MC → NOW MC)
-                entry_mc = state.entry_market_cap if hasattr(state, 'entry_market_cap') else state.current_market_cap / multiplier
-                top_3_text += f"{emoji} {state.symbol} {state.current_roi_pct:+.0f}% ({multiplier:.2f}x)\n"
-                top_3_text += f"Entry: ${entry_mc:,.0f} --> NOW: ${state.current_market_cap:,.0f} | Held: {time_held}\n\n"
+        etype_counts = stats.get('entry_type_counts', {})
+        mom_signals  = etype_counts.get('BREAKOUT', 0)  # Momentum → Breakout entries
+        str_signals  = etype_counts.get('SUPPORT', 0) + etype_counts.get('TREND', 0)
         
-        if not top_3_text:
-            top_3_text = "No active positions yet\n"
+        path_text = (
+            f"⚡ PATH SPLIT\n\n"
+            f"Momentum Path:   {mom_cnt} tokens\n"
+            f"Structure Path:  {str_cnt} tokens\n"
+        )
+        if both_cnt:
+            path_text += f"Both Path:       {both_cnt} tokens\n"
+        path_text += (
+            f"\nSignals:\n"
+            f"• Momentum:      {mom_signals}\n"
+            f"• Structure:     {str_signals}\n"
+        )
         
-        # Calculate next report time (always 1 hour from this hour slot)
-        next_hour = (hour_slot + timedelta(hours=1))
-        next_report_time = next_hour.strftime('%H:%M:%S')
+        # ── Section 4: STAGE DEFER ANALYSIS ───────────────────────────────────
+        rejected_reasons = stats.get('rejected_reasons', {})
+        s1_defers = rejected_reasons.get('STAGE1_BAD_PHASE', 0)
+        s2_defers = rejected_reasons.get('STAGE2_NO_PATTERN', 0)
+        s3_defers = rejected_reasons.get('STAGE3_REAL_FLAG', 0)
+        s4_defers = rejected_reasons.get('STAGE4_ENTRY_TIMING', 0)
         
-        # Build watchlist section from shared JSON file written by start_bot.py watchlist scan
+        defer_text = (
+            f"🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)\n\n"
+            f"Stage 1 (Bad Phase):               {s1_defers}\n"
+            f"Stage 2 (No Pattern / Pressure):   {s2_defers}"
+        )
+        if s2_defers > 5:
+            defer_text += " ⚠️"
+        defer_text += (
+            f"\nStage 3 (Real Red Flags):          {s3_defers}\n"
+            f"Stage 4 (Entry Timing):            {s4_defers}\n"
+        )
+        
+        # Auto-detect bottleneck
+        stage_defer_map = {
+            'Stage 1 (Bad Phase)': s1_defers,
+            'Stage 2 (No Pattern / Pressure)': s2_defers,
+            'Stage 3 (Real Red Flags)': s3_defers,
+            'Stage 4 (Entry Timing)': s4_defers,
+        }
+        bottleneck_stage, bottleneck_count = max(stage_defer_map.items(), key=lambda x: x[1])
+        bottleneck_line = ""
+        if bottleneck_count > 0:
+            bottleneck_line = f"\n⚠️ PIPELINE BOTTLENECK: {bottleneck_stage}\n"
+        
+        # ── Section 5: SCORE DISTRIBUTION ─────────────────────────────────────
+        score_dist = stats.get('score_distribution', {})
+        score_text = (
+            f"📊 SCORE DISTRIBUTION\n\n"
+            f"90–100:  {score_dist.get('90_100', 0)} token(s)\n"
+            f"75–89:   {score_dist.get('75_89', 0)} token(s)\n"
+            f"60–74:   {score_dist.get('60_74', 0)} token(s)\n"
+            f"50–59:   {score_dist.get('50_59', 0)} token(s)\n"
+            f"<50:     {score_dist.get('below_50', 0)} token(s)\n"
+        )
+        
+        # ── Section 6: ENTRY TYPE BREAKDOWN ───────────────────────────────────
+        support_cnt  = etype_counts.get('SUPPORT', 0)
+        breakout_cnt = etype_counts.get('BREAKOUT', 0)
+        trend_cnt    = etype_counts.get('TREND', 0)
+        
+        entry_note = ""
+        if breakout_cnt == 0 and total_signals > 0:
+            entry_note = "\n👉 NOTE: No breakout entries — check breakout logic"
+        
+        entry_text = (
+            f"🎯 ENTRY TYPE BREAKDOWN\n\n"
+            f"Support Entries:    {support_cnt}\n"
+            f"Breakout Entries:   {breakout_cnt}\n"
+            f"Trend Entries:      {trend_cnt}\n"
+            f"{entry_note}"
+        )
+        
+        # ── Section 7: TOP BLOCKING REASONS ───────────────────────────────────
+        # Show top 2 non-stage reasons per stage group, simplified
+        other_reasons = {k: v for k, v in rejected_reasons.items()
+                         if k not in ('STAGE1_BAD_PHASE', 'STAGE2_NO_PATTERN',
+                                      'STAGE3_REAL_FLAG', 'STAGE4_ENTRY_TIMING')}
+        blocking_lines = []
+        if s2_defers > 0:
+            blocking_lines.append(f"Stage 2:\n   • No pattern / low pressure: {s2_defers}")
+        if s3_defers > 0:
+            # Show up to top 2 stage 3 sub-reasons if available
+            s3_sub = {k: v for k, v in other_reasons.items()
+                      if 'knife' in k.lower() or 'dead' in k.lower() or 'falling' in k.lower()}
+            if s3_sub:
+                top_s3 = sorted(s3_sub.items(), key=lambda x: x[1], reverse=True)[:2]
+                sub_lines = "\n".join(f"   • {k.split(':')[-1].strip()[:40]}: {v}" for k, v in top_s3)
+                blocking_lines.append(f"Stage 3:\n{sub_lines}")
+            else:
+                blocking_lines.append(f"Stage 3:\n   • Real flags / risk: {s3_defers}")
+        if s4_defers > 0:
+            blocking_lines.append(f"Stage 4:\n   • Not at entry level: {s4_defers}")
+        if s1_defers > 0:
+            blocking_lines.append(f"Stage 1:\n   • Bad phase (Blow-Off/Dump): {s1_defers}")
+        
+        if blocking_lines:
+            blocking_text = "⚠️ TOP BLOCKING REASONS\n\n" + "\n\n".join(blocking_lines) + "\n"
+        else:
+            blocking_text = "⚠️ TOP BLOCKING REASONS\n\n   No deferrals this hour\n"
+        
+        # ── Section 8: WATCHLIST HEALTH ────────────────────────────────────────
         watchlist_text = ""
         try:
             with open('/tmp/watchlist_hourly.json', 'r') as _wf:
                 _wl_data = json.load(_wf)
-            _wl_total = _wl_data.get('total', 0)
-            _wl_tiers = _wl_data.get('tiers', {})
-            _wl_triggered = _wl_data.get('triggered_this_hour', 0)
+            _wl_total    = _wl_data.get('total', 0)
+            _wl_tiers    = _wl_data.get('tiers', {})
+            _wl_triggered= _wl_data.get('triggered_this_hour', 0)
             if _wl_total > 0 or _wl_triggered > 0:
                 watchlist_text = (
-                    f"\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n"
-                    f"📋 WATCHLIST (24/7 Monitoring):\n"
-                    f"   Tokens tracked: {_wl_total}\n"
-                    f"   Active (HIGH tier): {_wl_tiers.get('HIGH', 0)}\n"
-                    f"   Watching (MEDIUM): {_wl_tiers.get('MEDIUM', 0)}\n"
-                    f"   Low priority: {_wl_tiers.get('LOW', 0)}\n"
-                    f"   Triggered full analysis this hour: {_wl_triggered}\n"
+                    f"👀 WATCHLIST HEALTH\n\n"
+                    f"Tracked:              {_wl_total}\n"
+                    f"High priority:        {_wl_tiers.get('HIGH', 0)}\n"
+                    f"Watching (MEDIUM):    {_wl_tiers.get('MEDIUM', 0)}\n"
+                    f"Low priority:         {_wl_tiers.get('LOW', 0)}\n"
+                    f"Re-check triggered:   {_wl_triggered}\n"
                 )
-            # Reset triggered_this_hour so next hour starts from 0
             _wl_data['triggered_this_hour'] = 0
             with open('/tmp/watchlist_hourly.json', 'w') as _wf:
                 json.dump(_wl_data, _wf)
         except Exception:
             watchlist_text = ""
-
-        # Build gate breakdown section from rejected_reasons if tokens were evaluated but dropped
-        gate_breakdown_text = ""
-        rejected_reasons = stats.get('rejected_reasons', {})
-        social_passed = stats.get('social_passed', 0)
-        ai_analyzed = stats.get('ai_analyzed', 0)
-        tokens_blocked = social_passed - ai_analyzed
-        if rejected_reasons and tokens_blocked > 0:
-            sorted_reasons = sorted(rejected_reasons.items(), key=lambda x: x[1], reverse=True)[:6]
-            gate_lines = "\n".join(f"   {label}: {count}" for label, count in sorted_reasons)
-            gate_breakdown_text = f"\n━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n🔬 GATE BREAKDOWN ({social_passed} evaluated → {ai_analyzed} passed):\n{gate_lines}\n"
-
-        # Build funnel-based report using DATABASE stats and HOUR SLOT time
-        report = f"""📊 HOURLY PIPELINE REPORT
-⏰ {hour_slot.strftime('%Y-%m-%d %H:%M')}
-⏱️ Period: {period_hours} hours
-
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-📈 TOKEN FUNNEL (Passing Only):
-
-🔍 Discovered: {stats['discovered']} tokens
-    ↓
-✅ Passed Volume: {stats['validation_passed']} tokens
-    ↓
-🔒 Passed Security: {stats['security_passed']} tokens
-    ↓
-🐦 Passed Social: {stats['social_passed']} tokens
-    ↓
-🤖 AI Analyzed: {stats['ai_analyzed']} tokens
-    ↓
-📤 Signals Sent: {stats['total_signals']} signals
-{gate_breakdown_text}
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-🚀 SIGNAL BREAKDOWN:
-• BUY Signals: {stats['buy_signals']}
-• LEARNING Signals: {stats['learning_signals']}
-
-📊 Currently Monitoring: {len(active_positions)} tokens
-
-• TP Signals: {stats['tp_signals']}
-• Sell Signals: {stats['sell_signals']}
-{watchlist_text}
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-
-🏆 TOP 3 TOKENS:
-{top_3_text}
-Report Time: {hour_slot.strftime('%H:%M')} Berlin
-
-⏱️ NEXT REPORT: {next_report_time}
-"""
+        
+        # ── Section 9: TOP 3 CANDIDATES ───────────────────────────────────────
+        top_candidates_text = "🏆 TOP 3 CANDIDATES\n\n"
+        try:
+            with open('/tmp/pipeline_top_candidates.json', 'r') as _cf:
+                candidates = json.load(_cf)
+            if not isinstance(candidates, list):
+                candidates = []
+            candidates = sorted(candidates, key=lambda x: x.get('score', 0), reverse=True)[:3]
+            if candidates:
+                for i, c in enumerate(candidates, 1):
+                    sym    = c.get('symbol', c.get('token_name', '?'))[:12]
+                    score  = c.get('score', 0)
+                    stage  = c.get('token_stage', '?').replace('_', ' ').title()
+                    path   = c.get('pipeline_path', '?')
+                    status = c.get('status', '?')
+                    dreq   = c.get('defer_reason', '')[:50]
+                    top_candidates_text += f"{i}. {sym}\n"
+                    top_candidates_text += f"   Score: {score} | Stage: {stage} | Path: {path}\n"
+                    top_candidates_text += f"   Status: {status}"
+                    if dreq:
+                        top_candidates_text += f" ({dreq})"
+                    top_candidates_text += "\n\n"
+            else:
+                top_candidates_text += "   No candidates tracked yet\n"
+        except Exception:
+            top_candidates_text += "   No candidates tracked yet\n"
+        
+        # ── Monitoring summary ────────────────────────────────────────────────
+        monitoring_text = (
+            f"📊 Monitoring: {len(active_positions)} positions | "
+            f"TP: {stats.get('tp_signals', 0)} | "
+            f"Sell: {stats.get('sell_signals', 0)}\n"
+        )
+        
+        # ── Assemble report ────────────────────────────────────────────────────
+        sep = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
+        report = (
+            f"📊 HOURLY PIPELINE REPORT\n"
+            f"⏰ {hour_slot.strftime('%H:%M')} Berlin\n\n"
+            f"{sep}\n"
+            f"{flow_text}\n"
+            f"{sep}\n"
+            f"{stage_text}\n"
+            f"{sep}\n"
+            f"{path_text}\n"
+            f"{sep}\n"
+            f"{defer_text}\n"
+            f"{sep}\n"
+            f"{score_text}\n"
+            f"{sep}\n"
+            f"{entry_text}\n"
+            f"{sep}\n"
+            f"{blocking_text}"
+        )
+        if watchlist_text:
+            report += f"\n{sep}\n{watchlist_text}"
+        report += (
+            f"\n{sep}\n"
+            f"{top_candidates_text}"
+            f"{bottleneck_line}\n"
+            f"{sep}\n"
+            f"{monitoring_text}"
+            f"⏱️ NEXT REPORT: {next_report_time}\n"
+        )
         
         # Send to Admin Telegram channel
         if self.telegram_token and self.admin_channel:

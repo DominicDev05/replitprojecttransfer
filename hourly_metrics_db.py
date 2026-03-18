@@ -131,6 +131,11 @@ class HourlyMetricsDB:
                     unique_tokens='[]',
                     rejected_reasons='{}',
                     top_performers='[]',
+                    stage_distribution='{}',
+                    path_split='{}',
+                    signal_tier_counts='{}',
+                    score_distribution='{}',
+                    entry_type_counts='{}',
                     start_time=datetime.utcnow()
                 )
                 session.add(stats)
@@ -231,6 +236,88 @@ class HourlyMetricsDB:
         except Exception as e:
             logger.error(f"Failed to add top performer: {e}")
     
+    def log_pipeline_entry(self, token_stage: str, pipeline_path: str):
+        """
+        Track pipeline entry: stage distribution and path split.
+        Called once per first-time evaluation (not resumes) when Stage 1 runs.
+        """
+        def _do_log_entry():
+            stats = db.session.query(HourlyStatistics).with_for_update().first()
+            if stats:
+                stage_key = str(token_stage or 'unknown').lower()
+                path_key  = str(pipeline_path or 'STRUCTURE').upper()
+
+                try:
+                    sd = json.loads(stats.stage_distribution or '{}')
+                except (json.JSONDecodeError, TypeError):
+                    sd = {}
+                sd[stage_key] = sd.get(stage_key, 0) + 1
+                stats.stage_distribution = json.dumps(sd)
+
+                try:
+                    ps = json.loads(stats.path_split or '{}')
+                except (json.JSONDecodeError, TypeError):
+                    ps = {}
+                ps[path_key] = ps.get(path_key, 0) + 1
+                stats.path_split = json.dumps(ps)
+
+                stats.updated_at = datetime.utcnow()
+
+        try:
+            self._execute_with_retry(_do_log_entry, f"log_pipeline_entry_{token_stage}")
+        except Exception as e:
+            logger.error(f"Failed to log pipeline entry: {e}")
+
+    def log_pipeline_pass(self, signal_tier: str, entry_type: str, score: int):
+        """
+        Track pipeline pass: signal tier, entry type, and score bucket.
+        Called once per token that passes all 4 stages and generates a signal.
+        """
+        def _do_log_pass():
+            stats = db.session.query(HourlyStatistics).with_for_update().first()
+            if stats:
+                tier_key  = str(signal_tier or 'UNKNOWN').upper()
+                etype_key = str(entry_type or 'UNKNOWN').upper()
+                s = int(score or 0)
+
+                try:
+                    tc = json.loads(stats.signal_tier_counts or '{}')
+                except (json.JSONDecodeError, TypeError):
+                    tc = {}
+                tc[tier_key] = tc.get(tier_key, 0) + 1
+                stats.signal_tier_counts = json.dumps(tc)
+
+                try:
+                    ec = json.loads(stats.entry_type_counts or '{}')
+                except (json.JSONDecodeError, TypeError):
+                    ec = {}
+                ec[etype_key] = ec.get(etype_key, 0) + 1
+                stats.entry_type_counts = json.dumps(ec)
+
+                if s >= 90:
+                    bucket = '90_100'
+                elif s >= 75:
+                    bucket = '75_89'
+                elif s >= 60:
+                    bucket = '60_74'
+                elif s >= 50:
+                    bucket = '50_59'
+                else:
+                    bucket = 'below_50'
+                try:
+                    sc = json.loads(stats.score_distribution or '{}')
+                except (json.JSONDecodeError, TypeError):
+                    sc = {}
+                sc[bucket] = sc.get(bucket, 0) + 1
+                stats.score_distribution = json.dumps(sc)
+
+                stats.updated_at = datetime.utcnow()
+
+        try:
+            self._execute_with_retry(_do_log_pass, f"log_pipeline_pass_{signal_tier}")
+        except Exception as e:
+            logger.error(f"Failed to log pipeline pass: {e}")
+
     def log_exit_roi(self, token_name: str, roi_percent: float):
         """Log exit ROI for performance tracking (TP/SELL signals)."""
         try:
@@ -267,6 +354,12 @@ class HourlyMetricsDB:
             except (json.JSONDecodeError, TypeError):
                 top_performers = []
             
+            def _parse_json(raw, default):
+                try:
+                    return json.loads(raw or json.dumps(default))
+                except (json.JSONDecodeError, TypeError):
+                    return default
+
             return {
                 'discovered': stats.discovered,
                 'validation_passed': stats.validation_passed,
@@ -290,6 +383,11 @@ class HourlyMetricsDB:
                 'unique_tokens': unique_tokens,
                 'rejected_reasons': rejected_reasons,
                 'top_performers': top_performers,
+                'stage_distribution': _parse_json(stats.stage_distribution, {}),
+                'path_split': _parse_json(stats.path_split, {}),
+                'signal_tier_counts': _parse_json(stats.signal_tier_counts, {}),
+                'score_distribution': _parse_json(stats.score_distribution, {}),
+                'entry_type_counts': _parse_json(stats.entry_type_counts, {}),
                 'start_time': stats.start_time,
                 'updated_at': stats.updated_at
             }
@@ -331,6 +429,12 @@ class HourlyMetricsDB:
             except (json.JSONDecodeError, TypeError):
                 top_performers = []
             
+            def _pj(raw, default):
+                try:
+                    return json.loads(raw or json.dumps(default))
+                except (json.JSONDecodeError, TypeError):
+                    return default
+
             # Create snapshot of current stats
             snapshot = {
                 'discovered': stats.discovered,
@@ -355,6 +459,11 @@ class HourlyMetricsDB:
                 'unique_tokens': unique_tokens,
                 'rejected_reasons': rejected_reasons,
                 'top_performers': top_performers,
+                'stage_distribution': _pj(stats.stage_distribution, {}),
+                'path_split': _pj(stats.path_split, {}),
+                'signal_tier_counts': _pj(stats.signal_tier_counts, {}),
+                'score_distribution': _pj(stats.score_distribution, {}),
+                'entry_type_counts': _pj(stats.entry_type_counts, {}),
                 'start_time': stats.start_time,
                 'updated_at': stats.updated_at
             }
@@ -382,6 +491,11 @@ class HourlyMetricsDB:
             stats.unique_tokens = '[]'
             stats.rejected_reasons = '{}'
             stats.top_performers = '[]'
+            stats.stage_distribution = '{}'
+            stats.path_split = '{}'
+            stats.signal_tier_counts = '{}'
+            stats.score_distribution = '{}'
+            stats.entry_type_counts = '{}'
             stats.start_time = datetime.utcnow()
             stats.updated_at = datetime.utcnow()
             
@@ -420,6 +534,11 @@ class HourlyMetricsDB:
             'unique_tokens': [],
             'rejected_reasons': {},
             'top_performers': [],
+            'stage_distribution': {},
+            'path_split': {},
+            'signal_tier_counts': {},
+            'score_distribution': {},
+            'entry_type_counts': {},
             'start_time': datetime.utcnow(),
             'updated_at': datetime.utcnow()
         }
@@ -456,6 +575,11 @@ class HourlyMetricsDB:
                 stats.unique_tokens = '[]'
                 stats.rejected_reasons = '{}'
                 stats.top_performers = '[]'
+                stats.stage_distribution = '{}'
+                stats.path_split = '{}'
+                stats.signal_tier_counts = '{}'
+                stats.score_distribution = '{}'
+                stats.entry_type_counts = '{}'
                 stats.start_time = datetime.utcnow()
                 stats.updated_at = datetime.utcnow()
                 logger.info("Reset hourly statistics in database")

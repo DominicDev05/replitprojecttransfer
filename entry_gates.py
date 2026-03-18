@@ -65,6 +65,36 @@ except ImportError:
     REQUESTS_AVAILABLE = False
     logger.warning("⚠️ requests not available - Lifetime P&D check disabled")
 
+import json as _json_mod
+
+_TOP_CANDIDATES_FILE = '/tmp/pipeline_top_candidates.json'
+
+def _update_top_candidates(entry: dict):
+    """
+    Maintain /tmp/pipeline_top_candidates.json for the hourly report.
+    Keeps the top 10 tokens by score seen this hour.
+    entry keys: token_name, symbol, score, token_stage, pipeline_path, status, defer_reason
+    """
+    try:
+        try:
+            with open(_TOP_CANDIDATES_FILE, 'r') as _f:
+                candidates = _json_mod.load(_f)
+            if not isinstance(candidates, list):
+                candidates = []
+        except Exception:
+            candidates = []
+
+        # Upsert by token_name: replace existing entry for same token
+        candidates = [c for c in candidates if c.get('token_name') != entry.get('token_name')]
+        candidates.append(entry)
+        # Keep top 10 by score
+        candidates = sorted(candidates, key=lambda x: x.get('score', 0), reverse=True)[:10]
+
+        with open(_TOP_CANDIDATES_FILE, 'w') as _f:
+            _json_mod.dump(candidates, _f)
+    except Exception:
+        pass
+
 # Gate Configuration
 GATE_CONFIG = {
     # ATH Proximity Gate: Block if price is within X% of 24h ATH
@@ -438,6 +468,16 @@ class EntryGates:
             if _stage_result.get('reclassified'):
                 token_data['stage_reclassified']        = True
                 token_data['stage_reclassification_reason'] = _stage_result['reclassification_reason']
+
+            # Track pipeline entry: stage distribution + path split
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.log_pipeline_entry(
+                        token_data.get('token_stage', 'unknown'),
+                        token_data.get('pipeline_path', 'STRUCTURE')
+                    )
+                except Exception:
+                    pass
 
             logger.info(
                 f"   🔢 STAGE1 [{token_name}]: stage={_stage_result['stage']} | "
@@ -1037,10 +1077,50 @@ class EntryGates:
                         f"   ⏳ PIPELINE DEFER [{token_name}]: "
                         f"{_pipe_defer[:120]}"
                     )
+                    # Track high-scored deferred tokens as top candidates
+                    _defer_score = int(_pipeline.get('entry_score', 0) or 0)
+                    if _defer_score >= 55:
+                        try:
+                            _cand_defer = {
+                                'token_name': token_name,
+                                'symbol': token_data.get('symbol', token_name),
+                                'score': _defer_score,
+                                'token_stage': token_data.get('token_stage', 'unknown'),
+                                'pipeline_path': token_data.get('pipeline_path', 'STRUCTURE'),
+                                'status': 'Deferred',
+                                'defer_reason': _pipe_defer[:80],
+                            }
+                            _update_top_candidates(_cand_defer)
+                        except Exception:
+                            pass
                 else:
                     token_data['entry_score']  = _pipeline['entry_score']
                     token_data['signal_tier']  = _pipeline['signal_tier']
                     token_data['entry_type']   = _pipeline['entry_type']
+                    # Track pipeline pass: tier, entry type, score
+                    if METRICS_DB_AVAILABLE and metrics_db:
+                        try:
+                            metrics_db.log_pipeline_pass(
+                                _pipeline['signal_tier'],
+                                _pipeline['entry_type'],
+                                _pipeline['entry_score']
+                            )
+                        except Exception:
+                            pass
+                    # Update top candidates file (passed tokens always qualify)
+                    try:
+                        _cand_entry = {
+                            'token_name': token_name,
+                            'symbol': token_data.get('symbol', token_name),
+                            'score': _pipeline['entry_score'],
+                            'token_stage': token_data.get('token_stage', 'unknown'),
+                            'pipeline_path': token_data.get('pipeline_path', 'STRUCTURE'),
+                            'status': 'Signal',
+                            'defer_reason': '',
+                        }
+                        _update_top_candidates(_cand_entry)
+                    except Exception:
+                        pass
             except Exception as _pipe_err:
                 # Fail-safe: pipeline error → DEFER (never default to BUY)
                 import traceback as _tb

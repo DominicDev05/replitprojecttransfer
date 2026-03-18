@@ -410,7 +410,14 @@ class HourlyStatistics(db.Model):
     unique_tokens = db.Column(db.Text, default='[]')  # JSON array
     rejected_reasons = db.Column(db.Text, default='{}')  # JSON object
     top_performers = db.Column(db.Text, default='[]')  # JSON array
-    
+
+    # 4-Stage Pipeline tracking (added Mar 2026 — schema_synchronizer adds missing columns)
+    stage_distribution = db.Column(db.Text, default='{}')   # {stage_name: count}
+    path_split = db.Column(db.Text, default='{}')           # {MOMENTUM/STRUCTURE/BOTH: count}
+    signal_tier_counts = db.Column(db.Text, default='{}')   # {STRONG_BUY/BUY/SPECULATIVE: count}
+    score_distribution = db.Column(db.Text, default='{}')   # {90_100/75_89/60_74/50_59/below_50: count}
+    entry_type_counts = db.Column(db.Text, default='{}')    # {SUPPORT/BREAKOUT/TREND: count}
+
     # Timestamps
     last_report_time = db.Column(db.DateTime, default=datetime.utcnow)
     last_report_slot = db.Column(db.DateTime, default=datetime.utcnow)  # Hour-slot for deduplication
