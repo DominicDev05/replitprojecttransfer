@@ -4412,6 +4412,11 @@ class EntryGates:
             # Spec: age > 90 min AND never achieved >= 15% pump from range.
             # volume_score dependency removed — spec does not mention volume here.
             if age_min > 90 and prior_pump_pct < 15:
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('STAGE3_REAL_FLAG')
+                    except Exception:
+                        pass
                 return {
                     'passed': False,
                     'defer_reason': (
@@ -4551,6 +4556,11 @@ class EntryGates:
             _et = self._determine_pipeline_entry_type(token_data, chart_data, total_score)
             if _et == 'DEFER':
                 # No valid trigger — STAGE4_ENTRY_TIMING defer (30s)
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('STAGE4_ENTRY_TIMING')
+                    except Exception:
+                        pass
                 return {
                     'passed': False,
                     'defer_reason': (
