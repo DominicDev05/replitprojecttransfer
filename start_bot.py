@@ -481,8 +481,17 @@ async def main():
                     token_copy = defer_info['token_data'].copy()
                     token_copy['_defer_discovered_at'] = defer_info['discovered_at']
                     token_copy['_dede_snapshot'] = defer_info.get('dede_snapshot', {})
+                    # 🔥 Mar 2026: Carry defer_resume_stage so Stage 1 re-check path is preserved
+                    _resume_stage = defer_info.get('defer_resume_stage', 0)
+                    _defer_type = defer_info.get('defer_type', '')
+                    if _resume_stage:
+                        token_copy['_defer_resume_stage'] = _resume_stage
+                    if _defer_type:
+                        token_copy['_defer_type'] = _defer_type
+                    _is_stage1 = _resume_stage == 1
                     ready_deferred.append(token_copy)
-                    logger.info(f"⏰ DEFER READY: {defer_info['token_data'].get('name', 'Unknown')} - now ready for DEDE evaluation")
+                    _eval_path = "Stage 1 re-check" if _is_stage1 else "DEDE evaluation"
+                    logger.info(f"⏰ DEFER READY: {defer_info['token_data'].get('name', 'Unknown')} - now ready for {_eval_path}")
                 elif current_time - defer_info['discovered_at'] > 600:  # 10 min max defer
                     expired_deferred.append(addr)
                     logger.info(f"⌛ DEFER EXPIRED: {defer_info['token_data'].get('name', 'Unknown')} - exceeded 10min defer window")
@@ -656,105 +665,126 @@ async def main():
                         # 🔥 Deferred tokens get a recheck after aging past 3 minutes
                         if is_deferred_recheck:
                             logger.info(f"⏰ DEFER RECHECK: Re-evaluating {token_name} - token has aged past 3 minutes")
-                            
-                            # 🔥 Jan 26, 2026: DEDE (Deferred Entry Decision Engine) evaluation
-                            # Deferred tokens must EARN their entry through structure reclaim & signal scoring
-                            try:
-                                dede_snapshot = token_data.get('_dede_snapshot', {})
-                                if dede_snapshot:
-                                    logger.info(f"🔍 DEDE EVAL: {token_name} - running quality gate evaluation")
+
+                            # 🔥 Mar 2026: Stage 1 re-check path — skip DEDE for STAGE1_BAD_PHASE tokens.
+                            # These tokens were deferred because Stage 1 detected a bad lifecycle phase
+                            # (blow_off_top, distribution, dump_bleed_out). After the 3-min cooldown,
+                            # we re-run Stage 1 + all entry gates from scratch — NOT DEDE, which would
+                            # evaluate structural signals that are irrelevant to a lifecycle phase re-check.
+                            _is_stage1_recheck = (
+                                token_data.get('_defer_resume_stage') == 1
+                                or token_data.get('_defer_type') == 'STAGE1_BAD_PHASE'
+                            )
+                            if _is_stage1_recheck:
+                                _s1rc_name = token_data.get('name', 'Unknown')
+                                logger.info(
+                                    f"🔄 STAGE1 RE-CHECK: {_s1rc_name} — bypassing DEDE, "
+                                    f"re-running full entry gate pipeline from Stage 1"
+                                )
+                                # Clear stage1_bad_phase so Stage 1 re-evaluates fresh
+                                for _k in ('stage1_bad_phase', 'stage1_defer_reason',
+                                           'token_stage', 'pipeline_path', 'stage_score'):
+                                    token_data.pop(_k, None)
+                                # Fall through to entry gates below (DEDE block is skipped)
+                            else:
+                                # 🔥 Jan 26, 2026: DEDE (Deferred Entry Decision Engine) evaluation
+                                # Deferred tokens must EARN their entry through structure reclaim & signal scoring
+                                try:
+                                    dede_snapshot = token_data.get('_dede_snapshot', {})
+                                    if dede_snapshot:
+                                        logger.info(f"🔍 DEDE EVAL: {token_name} - running quality gate evaluation")
                                     
-                                    # Run DEDE evaluation (async)
-                                    dede_result = await evaluate_deferred_token(
-                                        token_address=token_address,
-                                        token_name=token_name,
-                                        defer_snapshot=dede_snapshot,
-                                        current_data=token_data
-                                    )
-                                    
-                                    # Handle DEDE decision
-                                    if dede_result.decision == DEDEDecision.DEFER_EXPIRE:
-                                        logger.warning(f"❌ DEDE EXPIRE: {token_name} - {dede_result.reason}")
-                                        rejection_tracker.log_rejection(token_data, "DEDE_EXPIRE", dede_result.reason)
-                                        # T003 (Mar 2026): Add to watchlist instead of freezing in processed_tokens.
-                                        # Patterns like ascending triangles take 20+ minutes to confirm — the old
-                                        # behaviour froze the token for up to 20 min after DEDE, missing the breakout.
-                                        _wl_added = watchlist_manager.add_token(
-                                            address=token_address, name=token_name,
-                                            token_data=token_data, add_reason='DEDE_EXPIRE'
+                                        # Run DEDE evaluation (async)
+                                        dede_result = await evaluate_deferred_token(
+                                            token_address=token_address,
+                                            token_name=token_name,
+                                            defer_snapshot=dede_snapshot,
+                                            current_data=token_data
                                         )
-                                        if not _wl_added:
-                                            processed_tokens.add(token_address)  # watchlist full or duplicate
-                                        continue  # Skip this token - monitoring via watchlist
-                                    
-                                    elif dede_result.decision == DEDEDecision.KEEP_WAITING:
-                                        logger.info(f"⏳ DEDE WAIT: {token_name} - {dede_result.reason}")
-                                        # Re-add to defer queue for another check
+                                        
+                                        # Handle DEDE decision
+                                        if dede_result.decision == DEDEDecision.DEFER_EXPIRE:
+                                            logger.warning(f"❌ DEDE EXPIRE: {token_name} - {dede_result.reason}")
+                                            rejection_tracker.log_rejection(token_data, "DEDE_EXPIRE", dede_result.reason)
+                                            # T003 (Mar 2026): Add to watchlist instead of freezing in processed_tokens.
+                                            # Patterns like ascending triangles take 20+ minutes to confirm — the old
+                                            # behaviour froze the token for up to 20 min after DEDE, missing the breakout.
+                                            _wl_added = watchlist_manager.add_token(
+                                                address=token_address, name=token_name,
+                                                token_data=token_data, add_reason='DEDE_EXPIRE'
+                                            )
+                                            if not _wl_added:
+                                                processed_tokens.add(token_address)  # watchlist full or duplicate
+                                            continue  # Skip this token - monitoring via watchlist
+                                        
+                                        elif dede_result.decision == DEDEDecision.KEEP_WAITING:
+                                            logger.info(f"⏳ DEDE WAIT: {token_name} - {dede_result.reason}")
+                                            # Re-add to defer queue for another check
+                                            deferred_tokens[token_address] = {
+                                                'token_data': token_data.copy(),
+                                                'defer_until': current_time + 60,  # Re-check in 1 minute
+                                                'discovered_at': token_data.get('_defer_discovered_at', current_time),
+                                                'defer_type': 'DEDE_WAITING',
+                                                'dede_snapshot': {
+                                                    **dede_snapshot,
+                                                    'defer_attempts': dede_result.defer_attempts
+                                                }
+                                            }
+                                            continue  # Skip this token for now
+                                        
+                                        elif dede_result.decision == DEDEDecision.DEFER_BUY:
+                                            logger.info(f"✅ DEDE UPGRADE: {token_name} - {dede_result.reason}")
+                                            logger.info(f"   🟢 Signals: {dede_result.signals.to_telegram_string()}")
+                                            
+                                            # Store DEDE result for Telegram GREEN LIGHTS display
+                                            token_data['dede_result'] = {
+                                                'decision': 'DEFER_BUY',
+                                                'signals': {
+                                                    'structure_reclaim': dede_result.signals.structure_reclaim,
+                                                    'volume_expansion': dede_result.signals.volume_expansion,
+                                                    'compression_expansion': dede_result.signals.compression_expansion,
+                                                    'strength_vs_low': dede_result.signals.strength_vs_low
+                                                },
+                                                'passed_signals': dede_result.passed_signals,
+                                                'required_signals': dede_result.required_signals,
+                                                'telegram_display': dede_result.signals.to_telegram_string()
+                                            }
+                                            
+                                            # Apply position sizing (60% for deferred buys)
+                                            token_data['dede_position_multiplier'] = dede_result.position_size_multiplier
+                                            token_data['dede_stop_mode'] = dede_result.stop_mode
+                                            token_data['is_dede_buy'] = True
+                                            
+                                            logger.info(f"   📊 Position: {dede_result.position_size_multiplier*100:.0f}% size, {dede_result.stop_mode} stop mode")
+                                            # Continue to entry gates with DEDE-approved status
+                                    else:
+                                        # 🔥 FAIL-CLOSED: No snapshot = re-queue for proper evaluation
+                                        logger.warning(f"⚠️ DEDE: {token_name} - no snapshot data, re-queueing for proper evaluation")
                                         deferred_tokens[token_address] = {
                                             'token_data': token_data.copy(),
-                                            'defer_until': current_time + 60,  # Re-check in 1 minute
+                                            'defer_until': current_time + 60,
                                             'discovered_at': token_data.get('_defer_discovered_at', current_time),
-                                            'defer_type': 'DEDE_WAITING',
+                                            'defer_type': 'DEDE_NO_SNAPSHOT',
                                             'dede_snapshot': {
-                                                **dede_snapshot,
-                                                'defer_attempts': dede_result.defer_attempts
+                                                'initial_mc': token_data.get('market_cap', 0),
+                                                'initial_liquidity': token_data.get('liquidity', 0),
+                                                'initial_holders': token_data.get('holder_count', 0),
+                                                'defer_started_at': current_time,
+                                                'defer_attempts': 1
                                             }
                                         }
-                                        continue  # Skip this token for now
-                                    
-                                    elif dede_result.decision == DEDEDecision.DEFER_BUY:
-                                        logger.info(f"✅ DEDE UPGRADE: {token_name} - {dede_result.reason}")
-                                        logger.info(f"   🟢 Signals: {dede_result.signals.to_telegram_string()}")
-                                        
-                                        # Store DEDE result for Telegram GREEN LIGHTS display
-                                        token_data['dede_result'] = {
-                                            'decision': 'DEFER_BUY',
-                                            'signals': {
-                                                'structure_reclaim': dede_result.signals.structure_reclaim,
-                                                'volume_expansion': dede_result.signals.volume_expansion,
-                                                'compression_expansion': dede_result.signals.compression_expansion,
-                                                'strength_vs_low': dede_result.signals.strength_vs_low
-                                            },
-                                            'passed_signals': dede_result.passed_signals,
-                                            'required_signals': dede_result.required_signals,
-                                            'telegram_display': dede_result.signals.to_telegram_string()
-                                        }
-                                        
-                                        # Apply position sizing (60% for deferred buys)
-                                        token_data['dede_position_multiplier'] = dede_result.position_size_multiplier
-                                        token_data['dede_stop_mode'] = dede_result.stop_mode
-                                        token_data['is_dede_buy'] = True
-                                        
-                                        logger.info(f"   📊 Position: {dede_result.position_size_multiplier*100:.0f}% size, {dede_result.stop_mode} stop mode")
-                                        # Continue to entry gates with DEDE-approved status
-                                else:
-                                    # 🔥 FAIL-CLOSED: No snapshot = re-queue for proper evaluation
-                                    logger.warning(f"⚠️ DEDE: {token_name} - no snapshot data, re-queueing for proper evaluation")
+                                        continue  # 🔥 FAIL-CLOSED: Don't proceed to entry gates
+                                except Exception as dede_error:
+                                    logger.error(f"❌ DEDE ERROR: {token_name} - {dede_error}")
+                                    # 🔥 FAIL-CLOSED: On error, keep waiting (don't let bad tokens through)
                                     deferred_tokens[token_address] = {
                                         'token_data': token_data.copy(),
                                         'defer_until': current_time + 60,
                                         'discovered_at': token_data.get('_defer_discovered_at', current_time),
-                                        'defer_type': 'DEDE_NO_SNAPSHOT',
-                                        'dede_snapshot': {
-                                            'initial_mc': token_data.get('market_cap', 0),
-                                            'initial_liquidity': token_data.get('liquidity', 0),
-                                            'initial_holders': token_data.get('holder_count', 0),
-                                            'defer_started_at': current_time,
-                                            'defer_attempts': 1
-                                        }
+                                        'defer_type': 'DEDE_ERROR_RETRY',
+                                        'dede_snapshot': token_data.get('_dede_snapshot', {})
                                     }
                                     continue  # 🔥 FAIL-CLOSED: Don't proceed to entry gates
-                            except Exception as dede_error:
-                                logger.error(f"❌ DEDE ERROR: {token_name} - {dede_error}")
-                                # 🔥 FAIL-CLOSED: On error, keep waiting (don't let bad tokens through)
-                                deferred_tokens[token_address] = {
-                                    'token_data': token_data.copy(),
-                                    'defer_until': current_time + 60,
-                                    'discovered_at': token_data.get('_defer_discovered_at', current_time),
-                                    'defer_type': 'DEDE_ERROR_RETRY',
-                                    'dede_snapshot': token_data.get('_dede_snapshot', {})
-                                }
-                                continue  # 🔥 FAIL-CLOSED: Don't proceed to entry gates
 
                         # PERSISTENT DUPLICATE CHECK: Skip if in 24h memory (by contract address ONLY)
                         # BUT: Allow re-evaluation candidates AND deferred rechecks to bypass 24h memory
