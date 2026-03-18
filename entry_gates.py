@@ -370,11 +370,19 @@ class EntryGates:
             except Exception:
                 pass  # Keep existing pattern data if detector fails
 
-            # Clear previous pipeline outputs so Stage 2 scores fresh
-            for _k in ('entry_score', 'signal_tier', 'entry_type',
-                       'pipeline_signal_type', 's3_contextual_penalty',
-                       'defer_recheck', 'defer_reason', '_s2_pattern_score'):
+            # Clear previous pipeline outputs — but preserve Stage 2 state when
+            # resuming from Stage 3 or 4 (Stage 3/4 need _s2_pattern_score,
+            # pipeline_signal_type, and _s2_skip_stage4 from the prior Stage 2 run).
+            _always_clear = ('entry_score', 'signal_tier', 'entry_type',
+                             's3_contextual_penalty', 'defer_recheck', 'defer_reason')
+            _stage2_fields = ('_s2_pattern_score', 'pipeline_signal_type',
+                              '_s2_skip_stage4', '_s2_force_entry_type')
+            for _k in _always_clear:
                 token_data.pop(_k, None)
+            if _pipeline_resume_stage <= 2:
+                # Resuming from Stage 2: also clear Stage 2 outputs so they are recomputed
+                for _k in _stage2_fields:
+                    token_data.pop(_k, None)
 
             # Run the pipeline from the resume stage
             try:
