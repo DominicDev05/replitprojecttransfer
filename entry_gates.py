@@ -4189,7 +4189,11 @@ class EntryGates:
             force_entry_type = None
             skip_stage4      = False
 
-            if pipeline_path == 'MOMENTUM':
+            # Momentum fast-track applies to MOMENTUM path AND BOTH path when breakout
+            # confirmation is present (vol_ratio + price>resistance). 'BOTH' means
+            # Stage 1 detected pre_breakout_pressure with structural breakout signals.
+            _is_momentum_eligible = pipeline_path in ('MOMENTUM', 'BOTH')
+            if _is_momentum_eligible:
                 _closes = []
                 try:
                     _closes = [float(c.get('close', 0) or 0) for c in (candle_data or []) if float(c.get('close', 0) or 0) > 0]
