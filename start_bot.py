@@ -699,10 +699,14 @@ async def main():
                                     f"🔄 PIPELINE RE-CHECK (Stage {_pipeline_resume_stage}): {_prc_name} — "
                                     f"bypassing DEDE, re-running entry gates"
                                 )
-                                # Clear previous pipeline results so Stage 2-4 re-runs fresh
+                                # Promote _defer_resume_stage → defer_resume_stage so evaluate()
+                                # can read it and pass it to _run_stages_2_to_4().
+                                # IMPORTANT: Do NOT pop defer_resume_stage — evaluate() needs it.
+                                token_data['defer_resume_stage'] = _pipeline_resume_stage
+                                # Clear previous pipeline results (but keep defer_resume_stage)
                                 for _k in ('entry_score', 'signal_tier', 'entry_type',
                                            'pipeline_signal_type', 's3_contextual_penalty',
-                                           'defer_recheck', 'defer_reason', 'defer_resume_stage'):
+                                           'defer_recheck', 'defer_reason'):
                                     token_data.pop(_k, None)
                                 # Fall through to entry gates below (DEDE block is skipped)
                             else:

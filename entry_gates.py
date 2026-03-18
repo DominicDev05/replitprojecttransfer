@@ -3938,8 +3938,7 @@ class EntryGates:
         }
         if pressure_score >= 45 and str(token_stage).lower() in _accum_stages:
             return 12
-        if confirmed_pattern and pattern_stage == 'forming' and pattern_confidence >= 50:
-            return 10
+        # Per task spec: exactly 3 tiers (25/18/12); anything below → 0 → STAGE2_NO_PATTERN defer
         return 0
 
     def _compute_signal_type(self, pattern_score: int, pressure_score: int) -> str:
@@ -4106,8 +4105,9 @@ class EntryGates:
                 )
                 signal_type = self._compute_signal_type(pattern_score, pressure_score)
 
-            # Stage 2 hard floor: no pattern + no meaningful pressure → DEFER
-            if pattern_score < 12 and signal_type == 'NONE':
+            # Stage 2 hard floor: below SPECULATIVE tier (score<12) → STAGE2_NO_PATTERN DEFER
+            # Task spec: exactly 3 tiers (25/18/12). score<12 always defers.
+            if pattern_score < 12:
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
                         metrics_db.add_rejection_reason('STAGE2_NO_PATTERN')
@@ -4270,16 +4270,13 @@ class EntryGates:
                 (chart_data.get('distance_to_resistance', 100) if chart_data else 100) or
                 100
             )
-            _res_val = bool(
-                token_data.get('resistance_validated', False) or
-                (chart_data.get('resistance_validated', False) if chart_data else False)
-            )
-            if 0 < _res_dist < 12 and _res_val:
+            # Task spec: resistance gap must be >12% — no validation qualifier required
+            if 0 < _res_dist < 12:
                 return {
                     'passed': False,
                     'defer_reason': (
-                        f"SPECULATIVE_SAFETY_LOCK: Validated resistance only {_res_dist:.1f}% "
-                        f"away — need >12% gap for speculative entry."
+                        f"SPECULATIVE_SAFETY_LOCK: Resistance only {_res_dist:.1f}% away "
+                        f"— need >12% gap for speculative entry."
                     ),
                     'defer_resume_stage': 2,
                     'entry_score': total_score,
