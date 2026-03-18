@@ -327,7 +327,86 @@ class EntryGates:
             penalty_multiplier = 1.0
 
         token_name = token_data.get('name', 'Unknown')
-        
+
+        # =========================================================================
+        # PIPELINE RESUME FAST-PATH (Mar 2026)
+        # When a deferred token re-enters at Stage 2/3/4, it has already passed all
+        # legacy safety gates on the first evaluation. Re-running those gates would
+        # undo the DEFER semantics and impose hard blocks that don't belong here.
+        # Fast-path: skip directly to _run_stages_2_to_4() and return immediately.
+        # Stage 1 lifecycle re-classification is still run (it's lightweight and
+        # necessary to update token_stage/pipeline_path after the deferral window).
+        # =========================================================================
+        _pipeline_resume_stage = int(token_data.get('defer_resume_stage', 0) or 0)
+        if _pipeline_resume_stage >= 2:
+            logger.info(
+                f"🔄 PIPELINE RESUME FAST-PATH [{token_name}]: "
+                f"resuming from Stage {_pipeline_resume_stage} — skipping legacy gates"
+            )
+            # Re-run Stage 1 classifier to refresh token_stage/pipeline_path
+            _stage_candle_data_fp = (
+                token_data.get('candle_data') or
+                (chart_data.get('candle_data') if chart_data else None)
+            )
+            try:
+                from token_stage_classifier import classify_token_stage
+                _stage_result_fp = classify_token_stage(_stage_candle_data_fp, token_data, chart_data)
+                token_data['token_stage']   = _stage_result_fp['stage']
+                token_data['stage_score']   = _stage_result_fp['stage_score']
+                token_data['pipeline_path'] = _stage_result_fp['pipeline_path']
+            except Exception:
+                pass  # Keep existing token_stage/pipeline_path if classifier fails
+
+            # Re-populate pattern data (needed for Stage 2)
+            try:
+                from bullish_pattern_detector import detect_bullish_pattern
+                _fp_candles = token_data.get('candle_data')
+                _fp_result = detect_bullish_pattern(_fp_candles, token_data, chart_data)
+                token_data['confirmed_pattern']   = _fp_result.get('best_pattern')
+                token_data['pattern_stage']       = _fp_result.get('pattern_stage', 'none')
+                token_data['pattern_confidence']  = _fp_result.get('pattern_confidence', 0)
+                token_data['pressure_score']      = _fp_result.get('pressure_score', 0)
+                token_data['_raw_pattern_decision'] = _fp_result.get('entry_decision', 'DEFER')
+            except Exception:
+                pass  # Keep existing pattern data if detector fails
+
+            # Clear previous pipeline outputs so Stage 2 scores fresh
+            for _k in ('entry_score', 'signal_tier', 'entry_type',
+                       'pipeline_signal_type', 's3_contextual_penalty',
+                       'defer_recheck', 'defer_reason', '_s2_pattern_score'):
+                token_data.pop(_k, None)
+
+            # Run the pipeline from the resume stage
+            try:
+                _fp_pipeline = self._run_stages_2_to_4(
+                    token_data, chart_data,
+                    token_data.get('candle_data'),
+                    token_name,
+                    resume_from_stage=_pipeline_resume_stage,
+                )
+                if _fp_pipeline['passed']:
+                    token_data['entry_score']  = _fp_pipeline['entry_score']
+                    token_data['signal_tier']  = _fp_pipeline['signal_tier']
+                    token_data['entry_type']   = _fp_pipeline['entry_type']
+                    return True, [], False
+                else:
+                    _fp_reason = _fp_pipeline['defer_reason']
+                    token_data['defer_recheck']       = True
+                    token_data['defer_reason']        = _fp_reason
+                    token_data['defer_resume_stage']  = _fp_pipeline.get('defer_resume_stage', 2)
+                    return False, [_fp_reason], False
+            except Exception as _fp_err:
+                import traceback as _tb2
+                logger.warning(
+                    f"   ⚠️ Pipeline resume error for {token_name}: {_fp_err}\n{_tb2.format_exc()}"
+                )
+                _fp_err_reason = f"STAGE_PIPELINE_ERROR: Resume error — {_fp_err}"
+                token_data['defer_recheck']      = True
+                token_data['defer_reason']       = _fp_err_reason
+                token_data['defer_resume_stage'] = 2
+                return False, [_fp_err_reason], False
+        # ─── END PIPELINE RESUME FAST-PATH ───────────────────────────────────────
+
         logger.info(f"🚪 Evaluating entry gates for {token_name}...")
 
         # =========================================================================
@@ -4094,10 +4173,10 @@ class EntryGates:
                     (chart_data.get('resistance_level', 0) if chart_data else 0) or
                     token_data.get('resistance_level', 0) or 0
                 )
-                # Momentum fast-track requires strict price > resistance confirmation.
+                # Momentum fast-track requires strict price > resistance confirmation per spec.
                 # diagonal_breakout / EXPANSION are supporting context only — price MUST
-                # actually be above the resistance level (current > resistance * 1.01).
-                _above_res = (_res > 0 and _current > _res * 1.01)
+                # actually be above the resistance level.
+                _above_res = (_res > 0 and _current > _res)
                 if vol_ratio >= 1.5 and _above_res:
                     pattern_score    = 25
                     signal_type      = 'STRONG'
