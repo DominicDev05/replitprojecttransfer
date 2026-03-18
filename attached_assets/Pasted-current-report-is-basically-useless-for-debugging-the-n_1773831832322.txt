@@ -1,0 +1,245 @@
+current report is basically useless for debugging the new system.
+
+It shows:
+
+old funnel (volume → security → social) ✅
+
+BUT your new system is stage-based + scoring + dual-path
+
+👉 So you're looking at the wrong data.
+
+🧠 Core Problem
+
+Your report answers:
+
+“How many tokens passed?”
+
+But you actually need:
+
+“WHERE and WHY are tokens getting stuck?”
+
+🔥 What Your New Report MUST Show
+
+You now have:
+
+4 stages
+
+2 paths (Momentum / Structure)
+
+Scores
+
+Defers (with timing)
+
+👉 So your report must reflect THAT.
+
+✅ NEW REPORT STRUCTURE (clean + powerful)
+📊 HOURLY PERFORMANCE REPORT (NEW)
+📊 HOURLY PIPELINE REPORT
+⏰ 08:00 (1h window)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:        392
+After Volume:       95
+After Security:     31
+→ Entered Pipeline: 31
+
+Signals Sent:       6
+• Strong:           2
+• Standard:         3
+• Speculative:      1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+Launch:            5
+Shakeout:          6
+Accumulation:      8
+Pre-Breakout:      4
+Breakout:          3
+Trend:             2
+
+Bad Stages:
+• Blow-off:        1
+• Distribution:    1
+• Dump:            1
+
+👉 This tells you:
+Are you even SEEING good tokens?
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:     9 tokens
+Structure Path:    22 tokens
+
+Signals:
+• Momentum:        4
+• Structure:       2
+
+👉 Shows if breakout logic works
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE FAIL / DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):
+• Deferred:        3
+
+Stage 2 (No Pattern / Low Pressure):
+• Deferred:        14  ⚠️
+
+Stage 3 (Real Red Flags):
+• Deferred:        5
+
+Stage 4 (Entry Timing):
+• Deferred:        7
+
+👉 THIS replaces your old “gate breakdown”
+
+Now you instantly see:
+👉 “Ah, Stage 2 is killing everything”
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION
+
+90–100:  1 token
+75–89:   3 tokens
+60–74:   8 tokens
+50–59:   6 tokens
+<50:     13 tokens
+
+👉 Shows if your scoring is too strict
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:   2
+Breakout Entries:  3
+Trend Entries:     1
+
+👉 SUPER important:
+If Breakout = 0 → your system is broken
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ TOP BLOCKING REASONS (SIMPLIFIED)
+
+Stage 2:
+• No pattern / low pressure: 14
+
+Stage 3:
+• Falling knife: 3
+• Dead token: 2
+
+Stage 4:
+• Not at entry level: 7
+
+👉 Keep it SIMPLE (no 15 random flags)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:           33
+High priority:     5
+Re-check triggered: 12
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES (IMPORTANT)
+
+1. Token XYZ
+   Score: 78
+   Stage: Pre-Breakout
+   Path: Momentum
+   Status: Deferred (waiting breakout)
+
+2. Token ABC
+   Score: 72
+   Stage: Accumulation
+   Path: Structure
+   Status: Watching support
+
+3. Token DEF
+   Score: 65
+   Stage: Shakeout
+   Status: Early signal candidate
+
+👉 THIS is gold for debugging
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+🔥 WHY THIS IS 10x BETTER
+1. You see WHERE it breaks
+
+Instead of:
+
+“0 signals”
+
+You see:
+
+“Stage 2 blocked 14 tokens”
+
+2. You see if your market is dead
+
+Stage distribution tells you:
+
+No breakout tokens? → market dead
+
+Many accumulation? → prepare
+
+3. You see if your logic is wrong
+
+Examples:
+
+No breakout entries? → bug
+
+All stuck at Stage 4? → entry too strict
+
+All low scores? → scoring broken
+
+4. You see missed opportunities
+
+Top candidates section = 🔥
+
+You can literally say:
+
+“Why didn’t we enter this 78 score token?”
+
+⚡ Keep It SIMPLE (Important)
+
+DO NOT:
+
+Add 20 metrics
+
+Add every flag
+
+👉 Only show:
+
+Stage
+
+Score
+
+Path
+
+Reason
+
+💣 Most Important Addition
+Add this line:
+⚠️ PIPELINE BOTTLENECK: Stage 2 (No Pattern / Pressure)
+
+👉 Auto-detect biggest blocker each hour
+
+🧠 Final Advice
+
+Your system is now:
+👉 Complex internally
+
+So your report must be:
+👉 Simple externally but high signal
