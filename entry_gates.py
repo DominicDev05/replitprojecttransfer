@@ -329,7 +329,56 @@ class EntryGates:
         token_name = token_data.get('name', 'Unknown')
         
         logger.info(f"🚪 Evaluating entry gates for {token_name}...")
-        
+
+        # =========================================================================
+        # 🔥 STAGE 1: TOKEN LIFECYCLE CLASSIFIER (Mar 2026) — RUNS BEFORE ALL GATES
+        # Classifies lifecycle phase, sets pipeline_path (MOMENTUM/STRUCTURE),
+        # contributes stage_score (0-25) to the overall confidence score.
+        # Bad stages (Blow-Off Top, Distribution, Dump) defer 3 min unless
+        # reclassification fires (price bounce or pressure override).
+        # =========================================================================
+        _stage_candle_data = (
+            token_data.get('candle_data')
+            or (chart_data.get('candle_data') if chart_data else None)
+        )
+        try:
+            from token_stage_classifier import classify_token_stage
+            _stage_result = classify_token_stage(_stage_candle_data, token_data, chart_data)
+            token_data['token_stage']      = _stage_result['stage']
+            token_data['stage_score']      = _stage_result['stage_score']
+            token_data['stage_confidence'] = _stage_result['confidence']
+            token_data['pipeline_path']    = _stage_result['pipeline_path']
+            if _stage_result.get('reclassified'):
+                token_data['stage_reclassified']        = True
+                token_data['stage_reclassification_reason'] = _stage_result['reclassification_reason']
+
+            logger.info(
+                f"   🔢 STAGE1 [{token_name}]: stage={_stage_result['stage']} | "
+                f"score={_stage_result['stage_score']}/25 | "
+                f"path={_stage_result['pipeline_path']} | "
+                f"conf={_stage_result['confidence']} | "
+                f"rec={_stage_result['recommendation']}"
+            )
+
+            if _stage_result['recommendation'] == 'DEFER_3MIN':
+                _s1_reason = f"STAGE1_BAD_PHASE: {_stage_result['defer_reason']}"
+                rejection_reasons.append(_s1_reason)
+                token_data['stage1_bad_phase']   = True
+                token_data['stage1_defer_reason'] = _stage_result['defer_reason']
+                logger.warning(f"   ⏳ STAGE1 DEFER [{token_name}]: {_stage_result['defer_reason']}")
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('STAGE1_BAD_PHASE')
+                    except Exception:
+                        pass
+                return False, rejection_reasons, False
+        except ImportError:
+            logger.debug("token_stage_classifier not available — skipping Stage 1")
+        except Exception as _stage_exc:
+            logger.warning(
+                f"   ⚠️ STAGE1 error [{token_name}]: {_stage_exc} — proceeding without stage classification"
+            )
+
         # =========================================================================
         # 🔥 GATE 0: LIVE REGIME CLASSIFIER (Jan 19, 2026) - RUNS FIRST
         # Blocks DISTRIBUTION/DEAD_REBOUND before any other analysis

@@ -1196,7 +1196,33 @@ async def main():
                                 chart_data=chart_analysis,
                                 pattern_match_data=pattern_match_data
                             )
-                            
+
+                            # 🔥 STAGE1 BAD PHASE DEFER (Mar 2026)
+                            # Token is in blow-off top / distribution / dump-bleed stage with no
+                            # reclassification signal — defer exactly 3 minutes for re-check.
+                            # resume_stage=1 means it re-enters the full pipeline from Stage 1.
+                            if token_data.get('stage1_bad_phase', False):
+                                deferred_tokens[token_address] = {
+                                    'token_data':        token_data.copy(),
+                                    'defer_until':       current_time + 180,
+                                    'discovered_at':     current_time,
+                                    'defer_type':        'STAGE1_BAD_PHASE',
+                                    'defer_resume_stage': 1,
+                                    'dede_snapshot':     {
+                                        'initial_mc':       token_data.get('market_cap', 0),
+                                        'initial_liquidity': token_data.get('liquidity', 0),
+                                        'initial_holders':  token_data.get('holder_count', 0),
+                                        'defer_started_at': current_time,
+                                        'defer_attempts':   1,
+                                        'defer_reason':     token_data.get('stage1_defer_reason', ''),
+                                    }
+                                }
+                                logger.info(
+                                    f"   ⏳ STAGE1 DEFER: {token_name} queued for 3-min recheck "
+                                    f"({token_data.get('stage1_defer_reason', '')})"
+                                )
+                                continue
+
                             # 🔥 Jan 11, 2026: Check for DEFER instead of hard block
                             # Deferred tokens get added to the recheck queue instead of being permanently blocked
                             if token_data.get('defer_recheck', False):
