@@ -716,61 +716,38 @@ class EntryGates:
             logger.warning(f"   📉 DEFER (Descending Channel): {token_name} - {desc_channel_reason}")
 
         # =========================================================================
-        # Mar 2026: BULLISH PATTERN REQUIRED GATE
-        # Requires at least one confirmed bullish chart pattern (or strong pressure
-        # score) before allowing entry. Implements expert-designed tiered logic:
-        #   BUY        — confirmed pattern (confidence>60) or pressure≥70
-        #   WATCH      — forming pattern + decent pressure → inject into DEDE queue
-        #   DEFER      — no pattern, no pressure → actionable defer message
-        # Patterns: ascending triangle, bull flag, staircase, flat base, falling
-        # wedge, liquidity sweep reversal, double bottom, symmetrical triangle.
-        # NO metrics_db call per user preference. All new gates DEFER only.
+        # Mar 2026: BULLISH PATTERN DATA POPULATION (pre-Stage 2)
+        # Run detect_bullish_pattern() here ONLY to populate token_data fields used by
+        # Stage 2. ALL entry/defer decisions are made inside Stage 2 (_run_stages_2_to_4).
+        # This block MUST NOT append to rejection_reasons or set defer_recheck — that
+        # would bypass Stage 2 and make the old flat-gate behavior dominant again.
         # =========================================================================
         try:
             from bullish_pattern_detector import detect_bullish_pattern
             _pattern_candles = candle_data or token_data.get('candle_data')
             _pattern_result = detect_bullish_pattern(_pattern_candles, token_data, chart_data)
 
-            # Store in token_data for signal formatting
+            # Populate token_data for Stage 2 consumption — NO gate decisions here
             token_data['confirmed_pattern'] = _pattern_result.get('best_pattern')
             token_data['pattern_stage'] = _pattern_result.get('pattern_stage', 'none')
             token_data['pattern_confidence'] = _pattern_result.get('pattern_confidence', 0)
             token_data['pressure_score'] = _pattern_result.get('pressure_score', 0)
             token_data['pattern_defer_reason'] = _pattern_result.get('defer_reason', '')
+            token_data['_raw_pattern_decision'] = _pattern_result.get('entry_decision', 'DEFER')
 
             _pat_decision = _pattern_result.get('entry_decision', 'DEFER')
-
-            if _pat_decision == 'WATCH':
-                # Forming pattern + decent pressure → defer into DEDE watchlist
-                _pat_defer = _pattern_result.get('defer_reason', 'Pattern forming — monitoring for breakout')
-                rejection_reasons.append(f"PATTERN_FORMING: {_pat_defer}")
-                token_data['defer_recheck'] = True
-                token_data['defer_reason'] = f"PATTERN_FORMING: {_pat_defer}"
-                token_data['token_state'] = 'PATTERN_WATCH'
-                logger.info(f"   👁 WATCH (Pattern Forming): {token_name} — {_pat_defer}")
-
-            elif _pat_decision == 'DEFER':
-                _pat_defer = _pattern_result.get('defer_reason', 'No bullish pattern detected')
-                rejection_reasons.append(f"NO_BULLISH_PATTERN: {_pat_defer}")
-                token_data['defer_recheck'] = True
-                token_data['defer_reason'] = f"NO_BULLISH_PATTERN: {_pat_defer}"
-                logger.warning(f"   ⏳ DEFER (No Pattern): {token_name} — {_pat_defer}")
-
-            else:
-                # BUY or EARLY_BUY — pattern or pressure confirmed
-                _best = _pattern_result.get('best_pattern', 'pressure build')
-                _stage = _pattern_result.get('pattern_stage', '')
-                _conf = _pattern_result.get('pattern_confidence', 0)
-                _pressure = _pattern_result.get('pressure_score', 0)
-                if _pat_decision == 'EARLY_BUY':
-                    logger.info(f"   ⚡ EARLY BUY (Pressure): {token_name} — pressure={_pressure}/100, forming={_best}")
-                else:
-                    logger.info(f"   ✅ Pattern Gate [{token_name}]: {_best} {_stage} ({_conf}% conf), pressure={_pressure}")
+            _best = _pattern_result.get('best_pattern', 'none')
+            _conf = _pattern_result.get('pattern_confidence', 0)
+            _pressure = _pattern_result.get('pressure_score', 0)
+            logger.info(
+                f"   📊 Pattern data [{token_name}]: decision={_pat_decision} "
+                f"pattern={_best} conf={_conf}% pressure={_pressure} → Stage 2 will decide"
+            )
 
         except ImportError:
-            logger.warning(f"   ⚠️ BullishPatternDetector not available — pattern gate skipped for {token_name}")
+            logger.warning(f"   ⚠️ BullishPatternDetector not available — Stage 2 uses token_data fallbacks")
         except Exception as _pg_err:
-            logger.error(f"   ⚠️ Pattern gate error for {token_name}: {_pg_err}")
+            logger.error(f"   ⚠️ Pattern data population error for {token_name}: {_pg_err}")
 
         # =========================================================================
         # Feb 19, 2026: PROJECTED BEARISH TRENDLINE GATE
@@ -3971,39 +3948,44 @@ class EntryGates:
         emit a STAGE4_ENTRY_TIMING DEFER (30 s, resume_stage=4).
         """
         try:
-            # Use the existing classifier for SUPPORT/BREAKOUT detection
+            # Strict priority order: SUPPORT → BREAKOUT → TREND → DEFER
+            # classify_entry_context() is the single source of truth for SUPPORT/BREAKOUT.
+
             _ctx = classify_entry_context(token_data, chart_data)
+
+            # ── 1. SUPPORT (highest priority — best risk/reward) ──────────────────
             if _ctx == 'SUPPORT_ENTRY':
                 return 'SUPPORT'
+
+            # ── 2. BREAKOUT ───────────────────────────────────────────────────────
+            # Must have confirmed price > resistance AND structural confirmation.
             if _ctx in ('BREAKOUT_ENTRY', 'MOMENTUM_ENTRY'):
-                # BREAKOUT_ENTRY = confirmed diagonal breakout or expansion phase
-                # MOMENTUM_ENTRY = distance_to_support > 20 (staircase or strong trend)
-                # Check TREND first: HH+HL structure confirmed AND no resistance within 10%
-                hh_hl_ok = (
-                    token_data.get('has_higher_high', False) and
-                    token_data.get('has_higher_low', False)
-                )
-                dist_to_res = float(
-                    token_data.get('distance_to_resistance', 100) or
-                    (chart_data.get('distance_to_resistance', 100) if chart_data else 100) or
-                    100
-                )
-                if hh_hl_ok and dist_to_res > 10:
-                    return 'TREND'
-                # Confirmed diagonal breakout or expansion phase
                 diagonal_breakout = (
                     (chart_data.get('diagonal_breakout', False) if chart_data else False) or
                     token_data.get('diagonal_breakout', False)
                 )
-                market_phase = (
-                    (chart_data.get('market_phase', 'UNKNOWN') if chart_data else 'UNKNOWN') or
-                    token_data.get('market_phase', 'UNKNOWN')
-                )
+                market_phase = str(
+                    (chart_data.get('market_phase', '') if chart_data else '') or
+                    token_data.get('market_phase', '') or ''
+                ).upper()
                 if diagonal_breakout or market_phase == 'EXPANSION':
                     return 'BREAKOUT'
-                # MOMENTUM_ENTRY with no TREND or BREAKOUT trigger → no valid entry yet
-                return 'DEFER'
-            # Fallback (shouldn't happen) → defer
+
+            # ── 3. TREND (lowest priority — continuation / late entry) ────────────
+            # Requires HH+HL structure confirmed AND resistance not within 10%
+            hh_hl_ok = (
+                token_data.get('has_higher_high', False) and
+                token_data.get('has_higher_low', False)
+            )
+            dist_to_res = float(
+                token_data.get('distance_to_resistance', 100) or
+                (chart_data.get('distance_to_resistance', 100) if chart_data else 100) or
+                100
+            )
+            if hh_hl_ok and dist_to_res > 10:
+                return 'TREND'
+
+            # ── 4. DEFER — no valid trigger found ─────────────────────────────────
             return 'DEFER'
         except Exception:
             return 'DEFER'
