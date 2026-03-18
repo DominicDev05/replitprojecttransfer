@@ -433,13 +433,13 @@ class EntryGates:
                             score=_fp_pipeline['entry_score'],
                         )
                         _update_top_candidates({
-                            'token_address': token_data.get('token_address', ''),
-                            'symbol': token_data.get('token_symbol', token_data.get('token_name', '?')),
-                            'token_name': token_data.get('token_name', '?'),
-                            'token_stage': token_data.get('token_stage', '?'),
-                            'pipeline_path': token_data.get('pipeline_path', '?'),
+                            'token_name': token_data.get('token_name', token_name),
+                            'symbol': token_data.get('symbol', token_data.get('token_name', token_name)),
                             'score': _fp_pipeline['entry_score'],
-                            'status': f"PASSED ({_fp_pipeline['signal_tier']})",
+                            'token_stage': token_data.get('token_stage', 'unknown'),
+                            'pipeline_path': token_data.get('pipeline_path', 'STRUCTURE'),
+                            'status': 'Signal',
+                            'defer_reason': '',
                         })
                     except Exception:
                         pass
@@ -453,14 +453,13 @@ class EntryGates:
                         _fp_score = _fp_pipeline.get('entry_score', 0) or 0
                         if _fp_score >= 55:
                             _update_top_candidates({
-                                'token_address': token_data.get('token_address', ''),
-                                'symbol': token_data.get('token_symbol', token_data.get('token_name', '?')),
-                                'token_name': token_data.get('token_name', '?'),
-                                'token_stage': token_data.get('token_stage', '?'),
-                                'pipeline_path': token_data.get('pipeline_path', '?'),
+                                'token_name': token_data.get('token_name', token_name),
+                                'symbol': token_data.get('symbol', token_data.get('token_name', token_name)),
                                 'score': _fp_score,
-                                'status': 'DEFERRED',
-                                'defer_reason': _fp_reason,
+                                'token_stage': token_data.get('token_stage', 'unknown'),
+                                'pipeline_path': token_data.get('pipeline_path', 'STRUCTURE'),
+                                'status': 'Deferred',
+                                'defer_reason': _fp_reason[:80],
                             })
                     except Exception:
                         pass
