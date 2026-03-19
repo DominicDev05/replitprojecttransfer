@@ -249,6 +249,25 @@ class SupportBreakGraceState:
 
 
 @dataclass
+class BreakoutRetestGraceState:
+    """
+    🔥 Mar 2026: BREAKOUT RETEST GRACE (Task #8)
+
+    After a BREAKOUT_ENTRY, a dip back to the breakout support level is NORMAL
+    price action (the token is retesting the breakout as new support).  We should
+    NOT exit during this retest window unless the price collapses far below.
+
+    Rules:
+    - Window: first 15 minutes after monitoring_start_time
+    - Suppress support-break exit when price is 0–20% below breakout_level
+    - If price goes >20% below → genuine breakdown, allow exit normally
+    - After 15 min window expires → no more suppression (normal logic)
+    """
+    breakout_level: float = 0.0   # Nearest-support price captured at entry
+    initialized: bool = False     # True once we have stored the breakout_level
+
+
+@dataclass
 class RetestState:
     """
     Feb 9, 2026: RETEST STATE DETECTOR (Expert requirement)
@@ -506,6 +525,9 @@ class LayeredExitSystem:
         self.runner_states: Dict[str, RunnerState] = {}
         self.support_break_grace_states: Dict[str, SupportBreakGraceState] = {}
         self.retest_states: Dict[str, RetestState] = {}
+        # 🔥 Mar 2026 (Task #8): Breakout retest grace + universal +20% TP
+        self.breakout_retest_states: Dict[str, BreakoutRetestGraceState] = {}
+        self.universal_tp20_fired: set = set()  # Tokens where universal +20% partial TP has fired
         
         self.support_break_grace_config = {
             'candles_by_phase': {
@@ -2051,7 +2073,36 @@ class LayeredExitSystem:
         
         cumulative_tp_pct = self._get_cumulative_tp_pct(token_address)
         drawdown_from_peak = peak_roi - current_roi if peak_roi > current_roi else 0
-        
+
+        # ─────────────────────────────────────────────────────────────────────────
+        # 🔥 Mar 2026 (Task #8): UNIVERSAL +20% PARTIAL TP
+        # Fires a 30% exit for ALL modes (A, B, and C) once ROI reaches +20%.
+        # This is a guaranteed floor that locks in meaningful gains before the
+        # support-break exit can erase them (e.g. Aliens.GOV: +25% → -2.3%).
+        # Placed BEFORE mode-specific logic so it covers MODE_C tokens too.
+        # Guard: self.universal_tp20_fired set — fires ONCE per position.
+        # Does NOT touch tp_fires_count so the 5-TP ladder is fully unaffected.
+        # ─────────────────────────────────────────────────────────────────────────
+        if (current_roi >= 20.0
+                and token_address
+                and token_address not in self.universal_tp20_fired):
+            self.universal_tp20_fired.add(token_address)
+            logger.info(
+                f"🎯 [AUTOPILOT/UNIVERSAL] {token_name}: Universal +20% partial TP fired "
+                f"(ROI +{current_roi:.1f}%) → selling 30% of position (floor TP, all modes)"
+            )
+            universal_tp_decision = LayerDecision(
+                layer=ExitLayer.LAYER0_AUTOPILOT,
+                action=ExitAction.TP_DYNAMIC,
+                triggered=True,
+                signals_fired=[f"UNIVERSAL_TP20: ROI +{current_roi:.1f}% → 30% exit (floor TP, all modes)"],
+                reason=f"UNIVERSAL +20% PARTIAL TP: ROI +{current_roi:.1f}% → selling 30% (floor before mode TP ladder)",
+                bypass_hold=True,
+                exit_percent=30.0,
+            )
+            layer_decisions.append(universal_tp_decision)
+            return self._create_result(universal_tp_decision, layer_decisions, token_address, current_roi, chart_analysis)
+
         # =========================================================================
         # 🔥 MODE_C STRUCTURAL EXIT SYSTEM (Jan 17, 2026) - Expert-approved
         # Replace fixed TPs with structure-based exits for runner tokens
@@ -3248,6 +3299,30 @@ class LayeredExitSystem:
         support_break_mult = 0.88 if entry_context == 'MOMENTUM_ENTRY' else (0.95 if entry_context == 'SUPPORT_ENTRY' else 0.92)
         if support_level > 0 and current_price < support_level * support_break_mult:
             percent_below = ((support_level - current_price) / support_level) * 100
+
+            # 🔥 Mar 2026 (Task #8): BREAKOUT RETEST GRACE WINDOW
+            # A post-breakout dip back to the breakout level is normal price action.
+            # Suppress the exit for BREAKOUT_ENTRY tokens within the first 15 min
+            # as long as price hasn't fallen >20% below the breakout support.
+            if self._check_breakout_retest_grace(
+                token_address, token_name, current_price, support_level,
+                entry_context, tracking_state
+            ):
+                return LayerDecision(
+                    layer=ExitLayer.LAYER3_DEFENSIVE,
+                    action=ExitAction.NO_ACTION,
+                    triggered=False,
+                    signals_fired=signals_detected + [
+                        f"BREAKOUT_RETEST_GRACE: {percent_below:.1f}% below breakout level "
+                        f"(≤20%, within 15-min window) → HOLD (retest, not breakdown)"
+                    ],
+                    reason=(
+                        f"BREAKOUT RETEST: Price {percent_below:.1f}% below breakout level — "
+                        f"suppressing support-break exit (normal post-breakout retest)"
+                    ),
+                    bypass_hold=False
+                )
+
             signals_detected.append(f"support_break: {percent_below:.1f}% below")
             
             # 🔥 Feb 6, 2026: TRENDLINE AUTHORITY CHECK
@@ -3523,6 +3598,10 @@ class LayeredExitSystem:
         
         if token_address in self.retest_states:
             del self.retest_states[token_address]
+        # 🔥 Mar 2026 (Task #8): Clear breakout retest grace state + universal TP flag
+        if token_address in self.breakout_retest_states:
+            del self.breakout_retest_states[token_address]
+        self.universal_tp20_fired.discard(token_address)
     
     # =========================================================================
     # 🔥 Feb 5, 2026: EXPERT-APPROVED 9-FIX IMPLEMENTATION METHODS
@@ -4353,6 +4432,90 @@ class LayeredExitSystem:
             return True, f'EXPANSION TP DELAY: {conditions}/3 pump signals (green={current_green}, vol_up={volume_rising}, new_high={making_highs})'
         return False, 'Expansion but weak pump signals'
     
+    def _check_breakout_retest_grace(
+        self,
+        token_address: str,
+        token_name: str,
+        current_price: float,
+        support_level: float,
+        entry_context: str,
+        tracking_state: Any,
+    ) -> bool:
+        """
+        🔥 Mar 2026 (Task #8): BREAKOUT RETEST GRACE WINDOW
+
+        After a BREAKOUT_ENTRY, a price dip back to the breakout support level
+        is standard price action — the token is retesting the breakout zone as
+        new support before continuing higher.  We must NOT exit during this
+        retest window unless the collapse is severe.
+
+        Returns True  → suppress the support-break exit (retest in progress)
+        Returns False → allow normal exit logic to proceed
+
+        Logic:
+        1. Only applies to BREAKOUT_ENTRY context (not MOMENTUM or SUPPORT entries).
+        2. Only active for the first 15 minutes of monitoring (monitoring_start_time).
+        3. Captures the breakout level (nearest_support at entry) on first call.
+        4. Suppresses exit when current_price is 0–20% below breakout_level.
+        5. Genuine breakdown (>20% below) still triggers exit normally.
+        6. After 15-minute window expires → no more suppression.
+        """
+        if entry_context != 'BREAKOUT_ENTRY':
+            return False
+
+        if support_level <= 0:
+            return False
+
+        # Determine elapsed time since monitoring started
+        monitoring_start = None
+        if hasattr(tracking_state, 'monitoring_start_time'):
+            monitoring_start = tracking_state.monitoring_start_time
+        elif isinstance(tracking_state, dict):
+            monitoring_start = tracking_state.get('monitoring_start_time')
+
+        if monitoring_start is None:
+            return False
+
+        elapsed_minutes = (time.time() - monitoring_start) / 60.0
+        if elapsed_minutes > 15.0:
+            return False  # Window expired — normal logic resumes
+
+        # Get or create grace state for this token
+        if token_address not in self.breakout_retest_states:
+            self.breakout_retest_states[token_address] = BreakoutRetestGraceState()
+        grace = self.breakout_retest_states[token_address]
+
+        # Capture the breakout level once (first call within the window)
+        if not grace.initialized:
+            grace.breakout_level = support_level
+            grace.initialized = True
+            logger.info(
+                f"📐 [{token_name}] BREAKOUT_RETEST_GRACE: Capturing breakout level "
+                f"at {support_level:.8f} (15-min window started)"
+            )
+
+        if grace.breakout_level <= 0:
+            return False
+
+        # Measure how far below the breakout level price has fallen
+        pct_below = (grace.breakout_level - current_price) / grace.breakout_level * 100
+
+        if 0 < pct_below <= 20.0:
+            logger.info(
+                f"📐 [{token_name}] BREAKOUT_RETEST_GRACE: Suppressing exit — "
+                f"price {pct_below:.1f}% below breakout level {grace.breakout_level:.8f} "
+                f"(≤20%, within 15-min window, {elapsed_minutes:.1f} min elapsed) "
+                f"→ HOLD (retest, not breakdown)"
+            )
+            return True  # Suppress exit
+        else:
+            if pct_below > 20.0:
+                logger.warning(
+                    f"📐 [{token_name}] BREAKOUT_RETEST_GRACE: NOT suppressing — "
+                    f"price {pct_below:.1f}% below breakout level (>20% = genuine breakdown)"
+                )
+            return False
+
     def _check_support_break_grace_period(
         self,
         token_address: str,
