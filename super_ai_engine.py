@@ -590,32 +590,157 @@ class SuperAIEngine:
                 confidence_factors.append(f"+0% ({pattern_result.get('routing_reason', 'collecting data')})")
                 logger.info(f"📊 [WINNER-BIASED] {pattern_result.get('routing_reason', 'unknown')} → LEARNING mode")
             
-            # === CHART PATTERN ANALYSIS (0-20%) ===
-            chart_patterns = self._analyze_chart_patterns(token_data)
-            if chart_patterns:
-                pattern_signal = chart_patterns.get('primary_signal', 'neutral')
-                pattern_confidence = chart_patterns.get('confidence', 0)
-                
-                if pattern_signal == 'bullish' and pattern_confidence >= 0.7:
+            # === ENTRY PIPELINE DATA (replaces old candlestick chart analysis) ===
+            # 🆕 Task #11: SuperAI is now the FINAL consensus layer.
+            # When entry_type is present, the entry_gates pipeline has already run
+            # BullishPatternDetector, pressure scoring, and 4-stage classification.
+            # Use those pre-computed results instead of re-running a basic candlestick detector.
+            # Fallback: when entry_type is absent (tests, edge cases), use legacy candlestick analysis.
+            entry_type_input = token_data.get('entry_type')
+
+            if entry_type_input is not None:
+                # ── Pipeline data available: use rich pre-computed signals ──
+                logger.info(f"📊 [SUPER AI] Using pre-computed entry pipeline data for {token_name_display}")
+
+                confirmed_pattern  = token_data.get('confirmed_pattern')
+                pattern_conf       = int(token_data.get('pattern_confidence', 0) or 0)
+                pressure_score_val = int(token_data.get('pressure_score', 0) or 0)
+                signal_tier_input  = token_data.get('signal_tier')
+                ignition_score_val = float(token_data.get('ignition_score', 0) or 0)
+                s3_past_pump_flag  = bool(token_data.get('s3_past_pump', False))
+                s3_wyckoff_flag    = bool(token_data.get('s3_wyckoff_weak', False))
+                s3_cont_flag       = bool(token_data.get('s3_continuation_weak', False))
+
+                logger.info(
+                    f"   entry_type={entry_type_input} | tier={signal_tier_input} | "
+                    f"pattern={confirmed_pattern}@{pattern_conf}% | pressure={pressure_score_val} | "
+                    f"ignition={ignition_score_val:.0f} | "
+                    f"s3_flags: pump={s3_past_pump_flag}, wyckoff={s3_wyckoff_flag}, cont={s3_cont_flag}"
+                )
+
+                # -- 1. Pattern quality (from BullishPatternDetector, 0 to +20 / -8) --
+                if confirmed_pattern and pattern_conf >= 70:
                     boost = 20
                     confidence += boost
-                    patterns_list = ', '.join([p['pattern'] for p in chart_patterns.get('patterns', [])])
-                    confidence_factors.append(f"+{boost}% (bullish chart patterns: {patterns_list})")
-                elif pattern_signal == 'bullish' and pattern_confidence >= 0.5:
+                    confidence_factors.append(f"+{boost}% (confirmed pattern: {confirmed_pattern} @ {pattern_conf}%)")
+                    logger.info(f"   ✅ [PATTERN] High-confidence {confirmed_pattern} → +{boost}%")
+                elif confirmed_pattern and pattern_conf >= 50:
                     boost = 12
                     confidence += boost
-                    patterns_list = ', '.join([p['pattern'] for p in chart_patterns.get('patterns', [])])
-                    confidence_factors.append(f"+{boost}% (moderate bullish patterns: {patterns_list})")
-                elif pattern_signal == 'bearish' and pattern_confidence >= 0.7:
-                    penalty = 20
+                    confidence_factors.append(f"+{boost}% (moderate pattern: {confirmed_pattern} @ {pattern_conf}%)")
+                    logger.info(f"   ✅ [PATTERN] Moderate {confirmed_pattern} → +{boost}%")
+                else:
+                    penalty = 8
                     confidence -= penalty
-                    patterns_list = ', '.join([p['pattern'] for p in chart_patterns.get('patterns', [])])
-                    confidence_factors.append(f"-{penalty}% (bearish chart patterns: {patterns_list})")
-                elif pattern_signal == 'bearish' and pattern_confidence >= 0.5:
+                    confidence_factors.append(f"-{penalty}% (no confirmed bullish pattern)")
+                    logger.info(f"   ⚠️ [PATTERN] No confirmed pattern → -{penalty}%")
+
+                # -- 2. Pressure score: buying pressure from full candle analysis (0 to +12 / -10) --
+                if pressure_score_val >= 70:
+                    boost = 12
+                    confidence += boost
+                    confidence_factors.append(f"+{boost}% (strong buying pressure: {pressure_score_val}/100)")
+                    logger.info(f"   ✅ [PRESSURE] High pressure {pressure_score_val} → +{boost}%")
+                elif pressure_score_val >= 50:
+                    boost = 6
+                    confidence += boost
+                    confidence_factors.append(f"+{boost}% (moderate buying pressure: {pressure_score_val}/100)")
+                elif pressure_score_val < 30:
+                    penalty = 10
+                    confidence -= penalty
+                    confidence_factors.append(f"-{penalty}% (weak buying pressure: {pressure_score_val}/100)")
+                    logger.info(f"   ⚠️ [PRESSURE] Low pressure {pressure_score_val} → -{penalty}%")
+
+                # -- 3. Entry type quality (-5 to +8) --
+                if entry_type_input == 'BREAKOUT':
+                    boost = 8
+                    confidence += boost
+                    confidence_factors.append(f"+{boost}% (breakout entry — confirmed above resistance)")
+                elif entry_type_input == 'SUPPORT':
+                    boost = 5
+                    confidence += boost
+                    confidence_factors.append(f"+{boost}% (support bounce entry — tested and held)")
+                elif entry_type_input == 'TREND':
+                    boost = 3
+                    confidence += boost
+                    confidence_factors.append(f"+{boost}% (trend continuation entry)")
+                elif entry_type_input == 'SPECULATIVE':
+                    penalty = 5
+                    confidence -= penalty
+                    confidence_factors.append(f"-{penalty}% (speculative entry — lower quality signal)")
+                logger.info(f"   📌 [ENTRY TYPE] {entry_type_input}")
+
+                # -- 4. Signal tier — 4-stage pipeline verdict (+2 to +15) --
+                if signal_tier_input == 'STRONG_BUY':
+                    boost = 15
+                    confidence += boost
+                    confidence_factors.append(f"+{boost}% (pipeline verdict: STRONG_BUY — all stages aligned)")
+                    logger.info(f"   ✅ [TIER] STRONG_BUY → +{boost}%")
+                elif signal_tier_input == 'BUY':
+                    boost = 8
+                    confidence += boost
+                    confidence_factors.append(f"+{boost}% (pipeline verdict: BUY — solid multi-stage agreement)")
+                elif signal_tier_input == 'SPECULATIVE':
+                    boost = 2
+                    confidence += boost
+                    confidence_factors.append(f"+{boost}% (pipeline verdict: SPECULATIVE — borderline entry)")
+
+                # -- 5. Stage 3 negative flags (0 to -26 combined) --
+                if s3_past_pump_flag:
                     penalty = 12
                     confidence -= penalty
-                    patterns_list = ', '.join([p['pattern'] for p in chart_patterns.get('patterns', [])])
-                    confidence_factors.append(f"-{penalty}% (moderate bearish patterns: {patterns_list})")
+                    confidence_factors.append(f"-{penalty}% (stage3: past pump detected)")
+                    logger.info(f"   🚨 [S3] Past pump → -{penalty}%")
+                if s3_wyckoff_flag:
+                    penalty = 8
+                    confidence -= penalty
+                    confidence_factors.append(f"-{penalty}% (stage3: weak Wyckoff accumulation)")
+                if s3_cont_flag:
+                    penalty = 6
+                    confidence -= penalty
+                    confidence_factors.append(f"-{penalty}% (stage3: weak continuation signal)")
+
+                # -- 6. Ignition score (0 to +10) --
+                if ignition_score_val >= 60:
+                    boost = 10
+                    confidence += boost
+                    confidence_factors.append(f"+{boost}% (ignition score {ignition_score_val:.0f}: breakout imminent)")
+                    logger.info(f"   🔥 [IGNITION] Score {ignition_score_val:.0f} → +{boost}%")
+                elif ignition_score_val >= 40:
+                    boost = 5
+                    confidence += boost
+                    confidence_factors.append(f"+{boost}% (ignition score {ignition_score_val:.0f}: moderate signal)")
+
+                # chart_patterns remains None — no legacy candlestick run needed
+                chart_patterns = None
+
+            else:
+                # ── Fallback: no pipeline data — run legacy candlestick detector ──
+                logger.info(f"📊 [SUPER AI] No pipeline data — falling back to legacy chart analysis for {token_name_display}")
+                chart_patterns = self._analyze_chart_patterns(token_data)
+                if chart_patterns:
+                    pattern_signal = chart_patterns.get('primary_signal', 'neutral')
+                    pattern_confidence_val = chart_patterns.get('confidence', 0)
+                    if pattern_signal == 'bullish' and pattern_confidence_val >= 0.7:
+                        boost = 20
+                        confidence += boost
+                        patterns_list = ', '.join([p['pattern'] for p in chart_patterns.get('patterns', [])])
+                        confidence_factors.append(f"+{boost}% (bullish chart patterns [fallback]: {patterns_list})")
+                    elif pattern_signal == 'bullish' and pattern_confidence_val >= 0.5:
+                        boost = 12
+                        confidence += boost
+                        patterns_list = ', '.join([p['pattern'] for p in chart_patterns.get('patterns', [])])
+                        confidence_factors.append(f"+{boost}% (moderate bullish patterns [fallback]: {patterns_list})")
+                    elif pattern_signal == 'bearish' and pattern_confidence_val >= 0.7:
+                        penalty = 20
+                        confidence -= penalty
+                        patterns_list = ', '.join([p['pattern'] for p in chart_patterns.get('patterns', [])])
+                        confidence_factors.append(f"-{penalty}% (bearish chart patterns [fallback]: {patterns_list})")
+                    elif pattern_signal == 'bearish' and pattern_confidence_val >= 0.5:
+                        penalty = 12
+                        confidence -= penalty
+                        patterns_list = ', '.join([p['pattern'] for p in chart_patterns.get('patterns', [])])
+                        confidence_factors.append(f"-{penalty}% (moderate bearish patterns [fallback]: {patterns_list})")
             
             # === TRENDING/ACCELERATION (0-10%) ===
             trending_acceleration = token_data.get('trending_acceleration', 1.0)

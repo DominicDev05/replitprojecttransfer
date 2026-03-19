@@ -1593,7 +1593,24 @@ async def main():
                                 'whale_activity_tier': token_data.get('whale_activity_tier'),
                                 'whale_buy_ratio': token_data.get('whale_buy_ratio'),
                                 'top_holder_pct': token_data.get('top_holder_pct'),
-                                'top5_combined_pct': token_data.get('top5_combined_pct')
+                                'top5_combined_pct': token_data.get('top5_combined_pct'),
+                                # 🆕 Task #11: Entry pipeline data (pre-computed by entry_gates Stages 1-4)
+                                # SuperAI is now the FINAL consensus layer — it receives all computed intelligence
+                                'entry_type':           token_data.get('entry_type'),           # BREAKOUT/SUPPORT/TREND/SPECULATIVE
+                                'signal_tier':          token_data.get('signal_tier'),           # STRONG_BUY/BUY/SPECULATIVE
+                                'entry_score':          token_data.get('entry_score', 0),        # 0-100 composite pipeline score
+                                'confirmed_pattern':    token_data.get('confirmed_pattern'),     # flat_base, bull_flag, etc.
+                                'pattern_confidence':   token_data.get('pattern_confidence', 0), # 0-100
+                                'pattern_stage':        token_data.get('pattern_stage', 'none'), # forming/confirmed/breaking
+                                'pressure_score':       token_data.get('pressure_score', 0),     # 0-100 buying pressure
+                                'token_stage':          token_data.get('token_stage'),           # lifecycle stage
+                                'stage_score':          token_data.get('stage_score', 0),        # stage confidence
+                                'pipeline_path':        token_data.get('pipeline_path'),         # MOMENTUM/STRUCTURE
+                                'ignition_score':       token_data.get('ignition_score', 0),     # ignition engine score
+                                'expansion_triggered':  token_data.get('expansion_triggered', False),
+                                's3_wyckoff_weak':      token_data.get('s3_wyckoff_weak', False),
+                                's3_continuation_weak': token_data.get('s3_continuation_weak', False),
+                                's3_past_pump':         token_data.get('s3_past_pump', False),
                             }
 
                             # Analyze token with super AI (use getter to access initialized singleton)
@@ -1625,25 +1642,16 @@ async def main():
                             logger.info(f"   Category: {signal_category}")
                             logger.info(f"   Reasoning: {ai_reasoning[:150]}...")
                             
-                            # 🚪 Dec 26, 2025: Entry gate downgrade BEFORE persistence
-                            # If SuperAI says BUY but gates failed, downgrade to LEARNING NOW
-                            # This ensures persistence saves LEARNING, not BUY
+                            # 🆕 Task #11: Clean gate-fail override (replaces retroactive mutation)
+                            # SuperAI ran with full enriched data (useful for data collection),
+                            # but if entry gates failed we enforce REJECT — no BUY can slip through.
                             if signal_type_decision == "BUY" and token_data.get('entry_gate_failed', False):
                                 gate_reasons = token_data.get('entry_gate_reasons', [])
-                                logger.warning(f"🚫 ENTRY GATE DOWNGRADE: {token_name} BUY → LEARNING (before persistence)")
+                                logger.warning(f"🚫 GATE REJECT: {token_name} BUY → REJECT (entry gates failed)")
                                 logger.warning(f"   Gate failures: {', '.join(gate_reasons)}")
-                                
-                                # Downgrade all relevant fields BEFORE persistence
-                                signal_type_decision = "LEARNING"
-                                signal_category = "LEARNING"
-                                super_ai_result['signal_type_decision'] = "LEARNING"
-                                super_ai_result['signal_type'] = "LEARNING"  # This is what persistence reads
-                                super_ai_result['signal_category'] = "LEARNING"
-                                super_ai_result['category'] = "LEARNING"
-                                super_ai_result['entry_gate_downgrade'] = True
-                                super_ai_result['entry_gate_reasons'] = gate_reasons
-                                
-                                logger.info(f"📚 LEARNING SIGNAL (gate downgrade): {token_name} - proceeding with LEARNING persistence")
+                                signal_type_decision = "REJECT"
+                                signal_category = "ENTRY_GATE_REJECT"
+                                final_confidence = 0.0
                             
                             # 🔥 FIX (Dec 2, 2025): Add AI learning fields to token_data BEFORE database save
                             # Previous fix was in wrong location - fields must be set BEFORE _record_signal_to_database
