@@ -244,12 +244,22 @@ def _detect_flat_base(highs, lows, closes, volumes) -> Optional[Dict]:
     vol_trend = _volume_trend(volumes, lookback=5)
     vol_declining = vol_trend < 0
 
-    # Check there was a prior move (otherwise it's just a dead token)
-    if len(closes) >= 20:
+    # 🔥 Mar 2026 (Task #9): PRIOR IMPULSE REQUIREMENT — raised from >10% to >35%.
+    # A flat base is only valid after a genuine compression following a real move.
+    # 10% was too loose: any dead sideways token passed.  Expert rule: ≥30-50% prior
+    # impulse required.  We use 35% as the conservative midpoint.
+    # Lookback extended from 12 candles ([-20:-8]) to 15 candles ([-23:-8]) so we
+    # capture the full prior impulse window before the compression zone starts.
+    if len(closes) >= 23:
+        prior = closes[-23:-8]
+        prior_move = (max(prior) - min(prior)) / (min(prior) or 1) * 100
+        if prior_move < 35:
+            return None  # No meaningful prior impulse — dead token, not a flat base
+    elif len(closes) >= 20:
         prior = closes[-20:-8]
         prior_move = (max(prior) - min(prior)) / (min(prior) or 1) * 100
-        if prior_move < 10:
-            return None  # No prior move, just a dead flatline
+        if prior_move < 35:
+            return None  # Shorter lookback, same 35% threshold
 
     confidence = 65 + (10 if vol_declining else 0) + (10 if range_pct < 4 else 0)
     # Stage: if volume is declining and range is very tight, breakout likely

@@ -3351,22 +3351,64 @@ class EntryGates:
                 'has_higher_low': has_higher_low
             }
             
+            # 🔥 Mar 2026 (Task #9): CONFIRMED HIGHER-LOW STRUCTURE — shakeout exemption.
+            # If the token has 2+ confirmed Higher Lows in the last 10 candles AND the
+            # current dip is within the HL channel (price hasn't broken below the HL floor),
+            # this is a shakeout/retest within a developing uptrend — NOT a falling knife.
+            # Only genuine sustained lower-low sequences (no HL recovery) should trigger.
+            hl_count = 0
+            hl_prices = []
+            for i in range(1, len(lows)):
+                if lows[i] > 0 and lows[i-1] > 0 and lows[i] > lows[i-1] * 1.01:
+                    hl_count += 1
+                    hl_prices.append(lows[i])
+            in_shakeout_retest = False
+            if hl_count >= 2 and hl_prices:
+                # HL channel floor = the lowest of the confirmed HL prices
+                hl_floor = min(hl_prices)
+                current_close = closes[-1] if closes else 0
+                # Current price must be at or above the HL floor (±3% tolerance)
+                if current_close > 0 and current_close >= hl_floor * 0.97:
+                    in_shakeout_retest = True
+                    logger.info(
+                        f"   📐 [FALLING_KNIFE_GATE] {token_name}: HL structure detected "
+                        f"({hl_count} HLs, floor={hl_floor:.6f}), close={current_close:.6f} "
+                        f"→ SHAKEOUT/RETEST exemption (not a falling knife)"
+                    )
+
             # Decision logic (ALIGNED WITH SPEC - Jan 28, 2026):
             # Falling knife = 3+ lower-lows AND >5% drop in 5 candles
-            # Higher-low check is for logging only, not part of base criteria
+            # Task #9: exempt tokens with confirmed HL structure (shakeout/retest)
             falling_knife_threshold = self.config.get('falling_knife_lower_low_threshold', 3)
             fast_drop_threshold = self.config.get('falling_knife_fast_drop_threshold_pct', -5.0)
             
-            # SPEC: DEFER if 3+ lower-lows AND >5% drop (higher-low check removed from base criteria)
+            # SPEC: DEFER if 3+ lower-lows AND >5% drop (HL structure = exempt)
             if lower_low_count >= falling_knife_threshold and price_change_pct < fast_drop_threshold:
-                reason = f"FALLING_KNIFE_DEFER: {lower_low_count} lower-lows, falling {price_change_pct:.1f}% (HL={has_higher_low}) - waiting for bullish structure"
-                logger.warning(f"   🔪 [FALLING_KNIFE_GATE | DEFER] {token_name}: {reason}")
-                token_data['falling_knife_detected'] = True
-                return False, reason, True  # DEFER (not hard block)
+                if in_shakeout_retest:
+                    logger.info(
+                        f"   ✅ [FALLING_KNIFE_GATE | HL_EXEMPT] {token_name}: "
+                        f"{lower_low_count} lower-lows / {price_change_pct:.1f}% drop BUT "
+                        f"{hl_count} confirmed HLs → shakeout retest, not a falling knife"
+                    )
+                else:
+                    reason = (
+                        f"FALLING_KNIFE_DEFER: {lower_low_count} lower-lows, "
+                        f"falling {price_change_pct:.1f}% (HLs={hl_count}) - "
+                        f"waiting for bullish structure"
+                    )
+                    logger.warning(f"   🔪 [FALLING_KNIFE_GATE | DEFER] {token_name}: {reason}")
+                    token_data['falling_knife_detected'] = True
+                    return False, reason, True  # DEFER (not hard block)
             
-            # Additional check: Very fast drop (>10% in 5 candles) = DEFER as emergency
-            if price_change_pct < -10:
-                reason = f"FALLING_KNIFE_FAST_DROP: Price falling {price_change_pct:.1f}% - waiting for stabilization"
+            # 🔥 Mar 2026 (Task #9): Emergency fast-drop check — REQUIRES lower-lows too.
+            # Previously fired on ANY >10% 5-candle drop (including healthy pullbacks from
+            # momentum moves and normal volatility).  Now requires 2+ lower-lows to confirm
+            # a genuine sustained decline before deferring.  HL structure also exempts.
+            if price_change_pct < -10 and lower_low_count >= 2 and not in_shakeout_retest:
+                reason = (
+                    f"FALLING_KNIFE_FAST_DROP: Price falling {price_change_pct:.1f}% "
+                    f"with {lower_low_count} lower-lows — waiting for stabilization"
+                )
                 logger.warning(f"   🔪 [FALLING_KNIFE_GATE | DEFER] {token_name}: {reason}")
                 token_data['falling_knife_detected'] = True
                 return False, reason, True  # DEFER (not hard block)
