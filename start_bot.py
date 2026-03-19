@@ -1644,10 +1644,12 @@ async def main():
                             
                             # 🆕 Task #11: Clean gate-fail override (replaces retroactive mutation)
                             # SuperAI ran with full enriched data (useful for data collection),
-                            # but if entry gates failed we enforce REJECT — no BUY can slip through.
-                            if signal_type_decision == "BUY" and token_data.get('entry_gate_failed', False):
+                            # but if entry gates failed we enforce REJECT — regardless of signal state.
+                            # Unconditional check future-proofs against any non-REJECT state returning
+                            # from SuperAI (e.g. LEARNING, NEW_STATE) that might re-emerge later.
+                            if token_data.get('entry_gate_failed', False):
                                 gate_reasons = token_data.get('entry_gate_reasons', [])
-                                logger.warning(f"🚫 GATE REJECT: {token_name} BUY → REJECT (entry gates failed)")
+                                logger.warning(f"🚫 GATE REJECT: {token_name} ({signal_type_decision}) → REJECT (entry gates failed)")
                                 logger.warning(f"   Gate failures: {', '.join(gate_reasons)}")
                                 signal_type_decision = "REJECT"
                                 signal_category = "ENTRY_GATE_REJECT"
