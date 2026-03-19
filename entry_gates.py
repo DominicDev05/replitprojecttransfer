@@ -171,7 +171,16 @@ GATE_CONFIG = {
     'enable_falling_knife_gate': True,
     'falling_knife_lower_low_threshold': 3,  # 3+ lower-lows = falling knife
     'falling_knife_fast_drop_threshold_pct': -5.0,  # >5% drop in 5 candles = falling knife (spec)
-    
+
+    # 🔥 BREAKOUT QUALITY FILTER (Mar 2026, Task #10) - Expert-identified Missing Piece #3
+    # Prevents fake breakouts, liquidity grabs, and weak pushes from triggering BREAKOUT entries.
+    # Applies ONLY to BREAKOUT entry_type at the moment of issuing the entry signal.
+    'enable_breakout_quality_filter': True,
+    'bqf_body_ratio_min': 0.40,       # Candle body must be ≥40% of total range (fake breakouts have tiny bodies)
+    'bqf_close_pos_min': 0.40,        # Close must be in upper 60% of candle range (wick-only close = grab)
+    'bqf_volume_conviction': 1.5,     # Breakout candle volume must be ≥1.5x 10-candle average
+    'bqf_vol_lookback': 10,            # Candles to compute average volume for conviction check
+
     # 🔥 IGNITION ENGINE v1.0 (Jan 10, 2026) - Expert-approved system
     # Detects tokens about to pump, not just safe tokens
     # 🔧 Jan 20, 2026 FIX: Lowered threshold from 55 to 45 (expert recommendation)
@@ -4547,6 +4556,193 @@ class EntryGates:
         except Exception:
             return 'DEFER'
 
+    def _check_breakout_quality(
+        self,
+        candle_data: Optional[List[Dict[str, Any]]],
+        token_data: Dict[str, Any],
+        chart_data: Optional[Dict[str, Any]],
+        entry_type: str,
+    ) -> Tuple[bool, str, bool]:
+        """
+        🔥 BREAKOUT QUALITY FILTER (Mar 2026, Task #10) — Expert Missing Piece #3.
+
+        Applies ONLY to BREAKOUT entry_type at the moment the signal is about to fire.
+        Validates three structural quality signals:
+
+        1. CANDLE BODY QUALITY — reject if body/range < 40% OR close in lower 40% of range.
+           These are wicky candles (liquidity grabs) that briefly cross resistance and close weak.
+
+        2. VOLUME CONVICTION — reject if breakout candle volume < 1.5x the 10-candle average.
+           A breakout without volume is a low-conviction push that fails under any selling pressure.
+
+        3. IMMEDIATE REJECTION GUARD — if the candle after the breakout is available AND shows
+           a red engulfing pattern (open ≥ breakout close AND close ≤ breakout open), defer entry
+           to see if the rejection holds.
+
+        Flat-base breakout, ignition entries, SUPPORT, and TREND entries are NOT affected.
+
+        Returns: (passed, reason, should_defer)
+          passed=True  → quality confirmed, proceed
+          passed=False, should_defer=False → hard reject (liquidity grab / weak push)
+          passed=False, should_defer=True  → defer (immediate rejection, wait for recovery)
+        """
+        token_name = token_data.get('name', 'Unknown')
+
+        if not self.config.get('enable_breakout_quality_filter', True):
+            return True, '', False
+
+        if entry_type != 'BREAKOUT':
+            return True, '', False  # Only applies to BREAKOUT entries
+
+        if not candle_data or len(candle_data) < 2:
+            return True, '', False  # Insufficient data — fail-open
+
+        try:
+            body_min    = float(self.config.get('bqf_body_ratio_min', 0.40))
+            close_min   = float(self.config.get('bqf_close_pos_min', 0.40))
+            vol_conv    = float(self.config.get('bqf_volume_conviction', 1.5))
+            vol_lookback = int(self.config.get('bqf_vol_lookback', 10))
+
+            # Resistance level — used to identify which candle is the breakout candle
+            res_level = float(
+                (chart_data.get('resistance_level', 0) if chart_data else 0) or
+                token_data.get('resistance_level', 0) or 0
+            )
+
+            # Identify breakout candle and optional followup candle.
+            # Priority: check if candle[-2] crossed resistance (most recent closed candle),
+            # with candle[-1] as the live/followup candle; then fall back to candle[-1].
+            breakout_candle = None
+            followup_candle = None
+
+            c_last = candle_data[-1]
+            c_prev = candle_data[-2]
+
+            if res_level > 0:
+                last_close = float(c_last.get('close', 0) or 0)
+                prev_close = float(c_prev.get('close', 0) or 0)
+                if prev_close > res_level:
+                    # The candle[-2] is the breakout candle; candle[-1] is the followup
+                    breakout_candle = c_prev
+                    followup_candle = c_last
+                elif last_close > res_level:
+                    # The most recent candle is the breakout candle; no followup yet
+                    breakout_candle = c_last
+                    followup_candle = None
+                else:
+                    # Can't identify which candle broke resistance — use latest
+                    breakout_candle = c_last
+                    followup_candle = None
+            else:
+                # No resistance level: use latest candle as breakout candle
+                breakout_candle = c_last
+                followup_candle = None
+
+            # Extract OHLCV from breakout candle
+            bo_open   = float(breakout_candle.get('open', 0)   or 0)
+            bo_high   = float(breakout_candle.get('high', 0)   or 0)
+            bo_low    = float(breakout_candle.get('low', 0)    or 0)
+            bo_close  = float(breakout_candle.get('close', 0)  or 0)
+            bo_volume = float(breakout_candle.get('volume', 0) or 0)
+
+            if bo_high <= bo_low or bo_close <= 0:
+                return True, '', False  # Degenerate candle — fail-open
+
+            total_range = bo_high - bo_low
+            body        = abs(bo_close - bo_open)
+
+            # ── Check 1: Candle body quality ──────────────────────────────────────
+            body_ratio  = body / total_range if total_range > 0 else 1.0
+            close_pos   = (bo_close - bo_low) / total_range if total_range > 0 else 1.0
+
+            if body_ratio < body_min:
+                reason = (
+                    f"BQF_WICK_BREAKOUT: body_ratio={body_ratio:.2f} < {body_min:.2f} — "
+                    f"wicky candle (body={body:.6f}, range={total_range:.6f}). "
+                    f"Liquidity grab / fake breakout — rejecting."
+                )
+                logger.warning(f"   🚫 [BQF | REJECT] {token_name}: {reason}")
+                token_data['bqf_rejected'] = True
+                token_data['bqf_reject_reason'] = 'WICK_BREAKOUT'
+                return False, reason, False  # Hard reject
+
+            if close_pos < close_min:
+                reason = (
+                    f"BQF_WEAK_CLOSE: close_position={close_pos:.2f} < {close_min:.2f} — "
+                    f"closed in lower {close_min*100:.0f}% of candle range. "
+                    f"Breakout rejected at resistance — rejecting."
+                )
+                logger.warning(f"   🚫 [BQF | REJECT] {token_name}: {reason}")
+                token_data['bqf_rejected'] = True
+                token_data['bqf_reject_reason'] = 'WEAK_CLOSE'
+                return False, reason, False  # Hard reject
+
+            # ── Check 2: Volume conviction ────────────────────────────────────────
+            # Average volume = mean of the 10 candles BEFORE the breakout candle
+            # (i.e., candle_data[-(vol_lookback+1):-1] when breakout is candle[-1],
+            #  or candle_data[-(vol_lookback+2):-2] when breakout is candle[-2])
+            try:
+                if followup_candle is not None:
+                    # breakout candle is candle[-2]
+                    vol_window = candle_data[-(vol_lookback + 2):-2]
+                else:
+                    # breakout candle is candle[-1]
+                    vol_window = candle_data[-(vol_lookback + 1):-1]
+
+                vol_values = [float(c.get('volume', 0) or 0) for c in vol_window if c]
+                avg_vol = sum(vol_values) / len(vol_values) if vol_values else 0
+
+                if avg_vol > 0 and bo_volume < avg_vol * vol_conv:
+                    reason = (
+                        f"BQF_LOW_VOLUME: breakout_vol={bo_volume:.0f} < "
+                        f"{vol_conv:.1f}x avg({avg_vol:.0f}) = {avg_vol*vol_conv:.0f}. "
+                        f"Weak-conviction push — rejecting."
+                    )
+                    logger.warning(f"   🚫 [BQF | REJECT] {token_name}: {reason}")
+                    token_data['bqf_rejected'] = True
+                    token_data['bqf_reject_reason'] = 'LOW_VOLUME'
+                    return False, reason, False  # Hard reject
+            except Exception:
+                pass  # Volume check failure is non-fatal
+
+            # ── Check 3: Immediate rejection guard ───────────────────────────────
+            # Only fires if we have the candle after the breakout candle.
+            # Red engulf = followup opens AT OR ABOVE breakout close AND
+            #              closes AT OR BELOW breakout open (full reversal of the breakout candle).
+            if followup_candle is not None:
+                fu_open  = float(followup_candle.get('open',  0) or 0)
+                fu_close = float(followup_candle.get('close', 0) or 0)
+                if (fu_open > 0 and fu_close > 0 and bo_close > 0 and bo_open > 0):
+                    is_red_engulf = (
+                        fu_open  >= bo_close * 0.995 and  # Opened at/near breakout close
+                        fu_close <= bo_open  * 1.005 and  # Closed at/below breakout open
+                        fu_close < fu_open               # Followup candle is bearish
+                    )
+                    if is_red_engulf:
+                        reason = (
+                            f"BQF_IMMEDIATE_REJECTION: Followup candle red-engulfed breakout "
+                            f"(bo: {bo_open:.6f}→{bo_close:.6f}, fu: {fu_open:.6f}→{fu_close:.6f}) — "
+                            f"deferring to see if price recovers."
+                        )
+                        logger.warning(f"   ⏳ [BQF | DEFER] {token_name}: {reason}")
+                        token_data['bqf_deferred'] = True
+                        token_data['bqf_defer_reason'] = 'IMMEDIATE_REJECTION'
+                        return False, reason, True  # DEFER (not hard block)
+
+            # ── Passed all quality checks ─────────────────────────────────────────
+            logger.info(
+                f"   ✅ [BQF | PASS] {token_name}: body_ratio={body_ratio:.2f} "
+                f"close_pos={close_pos:.2f} vol={bo_volume:.0f} — genuine breakout"
+            )
+            token_data['bqf_rejected'] = False
+            token_data['bqf_body_ratio'] = body_ratio
+            token_data['bqf_close_pos']  = close_pos
+            return True, '', False
+
+        except Exception as e:
+            logger.error(f"   ❌ Breakout Quality Filter error: {e}")
+            return True, '', False  # Fail-open on error
+
     def _run_stages_2_to_4(
         self,
         token_data: Dict[str, Any],
@@ -4917,6 +5113,43 @@ class EntryGates:
         token_data['signal_tier']          = signal_tier
         token_data['entry_type']           = entry_type
         token_data['pipeline_signal_type'] = signal_type
+
+        # ── Breakout Quality Filter (Task #10) ────────────────────────────────
+        # Applied AFTER entry_type is resolved — only fires for BREAKOUT entries.
+        # Rejects fake breakouts (wicky candles), low-conviction volume, and
+        # immediate post-breakout rejection patterns before the signal is issued.
+        try:
+            _bqf_passed, _bqf_reason, _bqf_defer = self._check_breakout_quality(
+                candle_data, token_data, chart_data, entry_type
+            )
+            if not _bqf_passed:
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        _bqf_key = 'BQF_DEFER' if _bqf_defer else 'BQF_REJECT'
+                        metrics_db.add_rejection_reason(_bqf_key)
+                    except Exception:
+                        pass
+                if _bqf_defer:
+                    return {
+                        'passed': False,
+                        'defer_reason': _bqf_reason,
+                        'defer_resume_stage': 4,
+                        'entry_score': total_score,
+                        'signal_tier': 'DEFER',
+                        'entry_type': 'NONE',
+                    }
+                else:
+                    return {
+                        'passed': False,
+                        'defer_reason': _bqf_reason,
+                        'defer_resume_stage': 2,
+                        'entry_score': total_score,
+                        'signal_tier': 'DEFER',
+                        'entry_type': 'NONE',
+                    }
+        except Exception as _bqf_err:
+            logger.error(f"   ❌ BQF call error: {_bqf_err}")
+            # Non-fatal — proceed to issue signal even if BQF had an error
 
         logger.info(
             f"   ✅ PIPELINE [{token_name}]: "
