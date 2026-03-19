@@ -209,7 +209,7 @@ def test_green_followup_passes():
 
 
 # ─────────────────────────────────────────────────────────────
-# D. Non-BREAKOUT entry types are not affected
+# D. Non-BREAKOUT / exempt entry types are not affected
 # ─────────────────────────────────────────────────────────────
 
 def test_support_entry_not_filtered():
@@ -230,6 +230,52 @@ def test_trend_entry_not_filtered():
     passed, reason, defer = _bqf(candles, entry_type='TREND')
     assert passed and reason == '', (
         f"TREND entries should bypass BQF. Got passed={passed}, reason={reason}"
+    )
+
+
+def test_ignition_momentum_fast_track_exempt():
+    """Ignition/momentum fast-track (_s2_force_entry_type='BREAKOUT') → BQF exempt.
+
+    Even a wicky low-volume breakout on the ignition path should bypass BQF,
+    because the Stage 2 momentum fast-track already validates vol>=1.5x and
+    price>resistance before setting force_entry_type='BREAKOUT'.
+    """
+    # Wicky low-volume candle that would normally be rejected
+    bo = _candle(open_=1.01, high=1.20, low=0.90, close=1.05, volume=200.0)
+    candles = _flat_candles(11) + [bo]
+    token_data = {'name': 'TEST', '_s2_force_entry_type': 'BREAKOUT'}
+    passed, reason, defer = _bqf(candles, token_data=token_data, entry_type='BREAKOUT')
+    assert passed and reason == '', (
+        f"Ignition fast-track should be BQF-exempt. Got passed={passed}, reason={reason}"
+    )
+
+
+def test_flat_base_entry_exempt():
+    """Flat-base breakout (confirmed_pattern='flat_base') → BQF exempt.
+
+    Flat-base breakouts have their own quality criteria (tight compression + prior impulse).
+    Candle bodies during flat-base compression are naturally small, which would
+    incorrectly trigger the body_ratio check for classic breakouts.
+    """
+    # Wicky low-volume candle that would normally be rejected
+    bo = _candle(open_=1.01, high=1.20, low=0.90, close=1.05, volume=200.0)
+    candles = _flat_candles(11) + [bo]
+    token_data = {'name': 'TEST', 'confirmed_pattern': 'flat_base'}
+    passed, reason, defer = _bqf(candles, token_data=token_data, entry_type='BREAKOUT')
+    assert passed and reason == '', (
+        f"Flat-base breakout should be BQF-exempt. Got passed={passed}, reason={reason}"
+    )
+
+
+def test_classic_breakout_still_filtered():
+    """Classic BREAKOUT (no force, no flat_base) → BQF applies normally."""
+    # Wicky low-volume breakout on a classic BREAKOUT entry (no exemption flags)
+    bo = _candle(open_=1.01, high=1.20, low=0.90, close=1.05, volume=200.0)
+    candles = _flat_candles(11) + [bo]
+    token_data = {'name': 'TEST'}  # No _s2_force_entry_type, no confirmed_pattern
+    passed, reason, defer = _bqf(candles, token_data=token_data, entry_type='BREAKOUT')
+    assert not passed, (
+        f"Classic BREAKOUT with wicky candle should be REJECTED by BQF. Got passed={passed}"
     )
 
 
@@ -296,9 +342,12 @@ if __name__ == '__main__':
         test_immediate_rejection_deferred,
         test_no_rejection_candle_passes,
         test_green_followup_passes,
-        # D. Non-BREAKOUT
+        # D. Non-BREAKOUT / exempt types
         test_support_entry_not_filtered,
         test_trend_entry_not_filtered,
+        test_ignition_momentum_fast_track_exempt,
+        test_flat_base_entry_exempt,
+        test_classic_breakout_still_filtered,
         # E. Edge cases
         test_insufficient_candles_passes,
         test_filter_disabled_passes,

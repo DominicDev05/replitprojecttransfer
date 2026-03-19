@@ -4594,6 +4594,33 @@ class EntryGates:
         if entry_type != 'BREAKOUT':
             return True, '', False  # Only applies to BREAKOUT entries
 
+        # Exempt ignition / momentum fast-track entries.
+        # These are force-classified as BREAKOUT by the Stage 2 momentum path when
+        # vol_ratio>=1.5 AND price>resistance — they have their own quality criteria
+        # built into the Stage 2 fast-track logic (volume already confirmed at 1.5x).
+        if token_data.get('_s2_force_entry_type') == 'BREAKOUT':
+            logger.debug(
+                f"   ℹ️ [BQF] {token_name}: ignition/momentum fast-track — BQF exempt"
+            )
+            return True, '', False
+
+        # Exempt flat-base breakout entries.
+        # Flat-base entries have their own distinct quality criteria (tight compression +
+        # prior impulse requirements in bullish_pattern_detector).  Applying candle-body /
+        # volume thresholds designed for classic resistance BREAKOUTS would incorrectly
+        # filter out breakouts from low-volatility bases where the candle bodies are small
+        # by nature during the compression phase.
+        _confirmed_pattern = str(
+            token_data.get('confirmed_pattern', '') or
+            token_data.get('bullish_pattern', '') or
+            token_data.get('pattern_name', '') or ''
+        ).lower()
+        if 'flat_base' in _confirmed_pattern:
+            logger.debug(
+                f"   ℹ️ [BQF] {token_name}: flat_base entry — BQF exempt"
+            )
+            return True, '', False
+
         if not candle_data or len(candle_data) < 2:
             return True, '', False  # Insufficient data — fail-open
 
