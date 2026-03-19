@@ -212,13 +212,77 @@ def test_fast_drop_hl_exempt_prevents_defer():
     )
 
 
+def test_fast_drop_only_2_lower_lows_passes():
+    """Fast >10% drop but only 2 lower-lows (needs 3+) → should PASS per spec.
+
+    8 flat candles then 2 falling candles: produces exactly 2 lower-lows.
+    Lows for flat section are all 0.99 — consecutive 0.99 values are NOT lower-lows
+    because 0.99 < 0.99*0.99 is False (0.99 < 0.9801 is False).
+    Then lows[8]=0.87 < 0.99*0.99=0.9801 → LL#1; lows[9]=0.84 < 0.87*0.99=0.8613 → LL#2.
+    Last-5 5-candle change: (0.86 - 1.00)/1.00*100 = -14% → qualifies as fast drop.
+    With new spec (3+ lower-lows required), 2 lower-lows → should PASS.
+    """
+    closes = [1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 1.00, 0.89, 0.86]
+    lows   = [0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.99, 0.87, 0.84]
+    passed, reason, should_defer = _falling_knife_check(closes, lows=lows)
+    assert passed, (
+        f"2 lower-lows with 14% drop should PASS (spec requires 3+ for DEFER). "
+        f"Got passed={passed}, reason={reason}"
+    )
+
+
+# ─────────────────────────────────────────────────────────────
+# D. Flat base regression tests (directional + short-history)
+# ─────────────────────────────────────────────────────────────
+
+def test_flat_base_downtrend_then_flat_rejected():
+    """Prior window is a downtrend (high before low) → flat base should be rejected.
+
+    A large downtrend followed by tight sideways compression has the same amplitude
+    as a pump, but the direction is wrong.  Flat base should require an ASCENDING
+    prior impulse (low→high), not a descending one (high→low).
+    """
+    # Descending prior: 1.50 → 1.00 (large range but falling)
+    prior_descend = [1.50 - i * 0.035 for i in range(15)]   # ~53% amplitude, but downtrend
+    flat = [prior_descend[-1] * (1 + (-1)**i * 0.003) for i in range(8)]
+    volumes = [2000.0] * 15 + [800.0] * 8
+    closes  = prior_descend + flat
+    result  = _flat_base_check(closes, volumes=volumes)
+    assert result is None, (
+        f"Downtrend-then-flat should NOT be tagged as flat base (directional gate). Got {result}"
+    )
+
+
+def test_flat_base_short_history_fail_closed():
+    """Fewer than 20 candles → flat base must fail closed (return None).
+
+    Cannot verify prior impulse without enough history, so we fail closed
+    rather than pass a token we cannot evaluate.
+    """
+    closes = [1.00] * 6    # Only 6 candles — well below the 20-candle minimum
+    result = _flat_base_check(closes)
+    assert result is None, (
+        f"Short-history (<20 candles) should fail closed, got {result}"
+    )
+
+
+def test_flat_base_19_candles_fail_closed():
+    """19 candles (just below 20) → fail closed even if the range looks tight."""
+    closes = [1.0 + i * 0.02 for i in range(12)] + [1.24] * 7   # 19 total
+    assert len(closes) == 19
+    result = _flat_base_check(closes)
+    assert result is None, (
+        f"19-candle history should fail closed (needs 20+), got {result}"
+    )
+
+
 # ─────────────────────────────────────────────────────────────
 # Runner
 # ─────────────────────────────────────────────────────────────
 
 if __name__ == '__main__':
     tests = [
-        # A. Flat base
+        # A. Flat base threshold
         test_flat_base_dead_token_no_prior_move,
         test_flat_base_small_prior_move_blocked,
         test_flat_base_genuine_prior_move_detected,
@@ -233,6 +297,11 @@ if __name__ == '__main__':
         test_fast_drop_no_lower_lows_passes,
         test_fast_drop_with_lower_lows_deferred,
         test_fast_drop_hl_exempt_prevents_defer,
+        test_fast_drop_only_2_lower_lows_passes,
+        # D. Flat base regression
+        test_flat_base_downtrend_then_flat_rejected,
+        test_flat_base_short_history_fail_closed,
+        test_flat_base_19_candles_fail_closed,
     ]
 
     passed = 0

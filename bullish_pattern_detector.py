@@ -244,22 +244,37 @@ def _detect_flat_base(highs, lows, closes, volumes) -> Optional[Dict]:
     vol_trend = _volume_trend(volumes, lookback=5)
     vol_declining = vol_trend < 0
 
-    # 🔥 Mar 2026 (Task #9): PRIOR IMPULSE REQUIREMENT — raised from >10% to >35%.
-    # A flat base is only valid after a genuine compression following a real move.
-    # 10% was too loose: any dead sideways token passed.  Expert rule: ≥30-50% prior
-    # impulse required.  We use 35% as the conservative midpoint.
-    # Lookback extended from 12 candles ([-20:-8]) to 15 candles ([-23:-8]) so we
-    # capture the full prior impulse window before the compression zone starts.
+    # 🔥 Mar 2026 (Task #9 rev2): PRIOR IMPULSE REQUIREMENT — 35% directional threshold.
+    #
+    # Rules:
+    #  1. Fail-closed: if the prior window is too short to evaluate, return None.
+    #     (We cannot confirm a prior impulse without sufficient history.)
+    #  2. Directional check: the impulse must be ASCENDING (min appears before max
+    #     in the prior window).  A downtrend of equal amplitude is NOT a valid prior
+    #     impulse — it means the token is compressing out of a decline, not a pump.
+    #  3. Magnitude check: high-to-low range ≥ 35% (raised from the original 10%).
+    #
+    # Lookback: 15 candles ([-23:-8]) preferred; 12 candles ([-20:-8]) accepted.
+    # If neither window is available → fail closed.
     if len(closes) >= 23:
         prior = closes[-23:-8]
-        prior_move = (max(prior) - min(prior)) / (min(prior) or 1) * 100
-        if prior_move < 35:
-            return None  # No meaningful prior impulse — dead token, not a flat base
     elif len(closes) >= 20:
         prior = closes[-20:-8]
-        prior_move = (max(prior) - min(prior)) / (min(prior) or 1) * 100
-        if prior_move < 35:
-            return None  # Shorter lookback, same 35% threshold
+    else:
+        # Insufficient history — cannot verify prior impulse → fail closed
+        return None
+
+    prior_min_idx = prior.index(min(prior))
+    prior_max_idx = prior.index(max(prior))
+    prior_move = (max(prior) - min(prior)) / (min(prior) or 1) * 100
+
+    # Directional gate: minimum must precede maximum (bullish impulse, not a dump)
+    if prior_min_idx >= prior_max_idx:
+        return None  # Downtrend compression — not a valid flat base setup
+
+    # Magnitude gate: impulse must be ≥ 35%
+    if prior_move < 35:
+        return None  # Prior move too small — dead sideways token, not a flat base
 
     confidence = 65 + (10 if vol_declining else 0) + (10 if range_pct < 4 else 0)
     # Stage: if volume is declining and range is very tight, breakout likely

@@ -3400,11 +3400,12 @@ class EntryGates:
                     token_data['falling_knife_detected'] = True
                     return False, reason, True  # DEFER (not hard block)
             
-            # 🔥 Mar 2026 (Task #9): Emergency fast-drop check — REQUIRES lower-lows too.
+            # 🔥 Mar 2026 (Task #9 rev2): Emergency fast-drop check — REQUIRES 3+ lower-lows.
             # Previously fired on ANY >10% 5-candle drop (including healthy pullbacks from
-            # momentum moves and normal volatility).  Now requires 2+ lower-lows to confirm
-            # a genuine sustained decline before deferring.  HL structure also exempts.
-            if price_change_pct < -10 and lower_low_count >= 2 and not in_shakeout_retest:
+            # momentum moves and normal volatility).  Now requires the SAME sustained-decline
+            # threshold as the main gate (3+ lower-lows) to prevent deferring on sharp
+            # but recoverable pullbacks.  HL structure also exempts.
+            if price_change_pct < -10 and lower_low_count >= falling_knife_threshold and not in_shakeout_retest:
                 reason = (
                     f"FALLING_KNIFE_FAST_DROP: Price falling {price_change_pct:.1f}% "
                     f"with {lower_low_count} lower-lows — waiting for stabilization"
