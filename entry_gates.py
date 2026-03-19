@@ -479,6 +479,26 @@ class EntryGates:
         logger.info(f"🚪 Evaluating entry gates for {token_name}...")
 
         # =========================================================================
+        # Task #7 (Mar 2026): TREND CONTEXT & STRUCTURE GATES — TRUE PRE-STAGE-1
+        # Runs BEFORE Stage 1 (classify_token_stage) so bad market contexts are
+        # rejected before any further pipeline compute is wasted.
+        # =========================================================================
+        _early_candles = (
+            token_data.get('candle_data') or
+            (chart_data.get('candle_data') if chart_data else None)
+        )
+        if not token_data.get('defer_recheck'):
+            _tcg_pre = self._check_trend_context_gates(_early_candles, token_data, chart_data)
+            for _tcg_p, _tcg_r, _tcg_d in _tcg_pre:
+                if not _tcg_p and _tcg_d:
+                    rejection_reasons.append(_tcg_r)
+                    token_data['defer_recheck'] = True
+                    token_data['defer_reason']  = _tcg_r
+                    token_data['token_state']   = 'TREND_CONTEXT_BLOCK'
+                    logger.warning(f"   ⛔ DEFER (Trend Context): {token_name} — {_tcg_r[:120]}")
+                    break
+
+        # =========================================================================
         # 🔥 STAGE 1: TOKEN LIFECYCLE CLASSIFIER (Mar 2026) — RUNS BEFORE ALL GATES
         # Classifies lifecycle phase, sets pipeline_path (MOMENTUM/STRUCTURE),
         # contributes stage_score (0-25) to the overall confidence score.
@@ -667,26 +687,6 @@ class EntryGates:
                 logger.info(f"   ✅ Holder Gate [{token_name}]: top1={_top_holder:.0%}, top5={_top5:.0%} — within limits")
         except Exception as _hg_err:
             logger.debug(f"   Holder gate error for {token_name}: {_hg_err}")
-
-        # =========================================================================
-        # Task #7 (Mar 2026): TREND CONTEXT & STRUCTURE GATES — EARLY PRE-PIPELINE
-        # Runs BEFORE any legacy gates so context failures do not conflict with
-        # structural gates below.  Skipped if a prior safety gate already deferred.
-        # 5 gates: HH/HL Trend Score, Broken Structure, ATH-Distance Dump,
-        # Blow-Off Top, Range/Chop Zone.
-        # =========================================================================
-        if not token_data.get('defer_recheck'):
-            _tcg_results_early = self._check_trend_context_gates(candle_data, token_data, chart_data)
-            for _tcg_passed, _tcg_reason, _tcg_defer in _tcg_results_early:
-                if not _tcg_passed and _tcg_defer:
-                    rejection_reasons.append(_tcg_reason)
-                    token_data['defer_recheck'] = True
-                    token_data['defer_reason'] = _tcg_reason
-                    token_data['token_state'] = 'TREND_CONTEXT_BLOCK'
-                    logger.warning(
-                        f"   ⛔ DEFER (Trend Context): {token_name} — {_tcg_reason[:120]}"
-                    )
-                    break
 
         # Gate 1: ATH Proximity Check (SOFT - can still learn from near-ATH tokens)
         ath_result = self._check_ath_proximity(token_data, chart_data)
@@ -3554,53 +3554,38 @@ class EntryGates:
         if not candle_data or len(candle_data) < 8:
             return []
 
+        def _extract(src):
+            """Extract (highs, lows, closes, volumes, n) from a candle list, filtered."""
+            h  = [float(c.get('high',   0) or c.get('close', 0) or 0) for c in src if c]
+            l  = [float(c.get('low',    0) or c.get('close', 0) or 0) for c in src if c]
+            cl = [float(c.get('close',  0) or 0) for c in src if c]
+            v  = [float(c.get('volume', 0) or 0) for c in src if c]
+            h  = [x for x in h  if x > 0]
+            l  = [x for x in l  if x > 0]
+            cl = [x for x in cl if x > 0]
+            v  = [x for x in v  if x >= 0]
+            nn = min(len(h), len(l), len(cl))
+            return h[:nn], l[:nn], cl[:nn], (v[:nn] if len(v) >= nn else v), nn
+
         try:
-            # ── Extract last 20 candles ────────────────────────────────────────
-            window  = candle_data[-20:]
-            highs   = [float(c.get('high',   0) or c.get('close', 0) or 0) for c in window if c]
-            lows    = [float(c.get('low',    0) or c.get('close', 0) or 0) for c in window if c]
-            closes  = [float(c.get('close',  0) or 0) for c in window if c]
-            volumes = [float(c.get('volume', 0) or 0) for c in window if c]
-
-            highs   = [h for h in highs   if h > 0]
-            lows    = [l for l in lows    if l > 0]
-            closes  = [c for c in closes  if c > 0]
-            volumes = [v for v in volumes if v >= 0]
-
-            n = min(len(highs), len(lows), len(closes))
+            # ── Primary 20-candle window (Gates A, D, E) ─────────────────────
+            highs, lows, closes, volumes, n = _extract(candle_data[-20:])
             if n < 8:
                 return []
 
-            highs   = highs[:n]
-            lows    = lows[:n]
-            closes  = closes[:n]
-            volumes = volumes[:n] if len(volumes) >= n else volumes
-
-            # ── Compute HH / HL / LH / LL counts (1% tolerance) ───────────────
-            # Use swing-points (compare each candle to its neighbours) for accuracy
-            hh_count = sum(
-                1 for i in range(1, n) if highs[i] > highs[i-1] * 1.01
-            )
-            hl_count = sum(
-                1 for i in range(1, n) if lows[i] > lows[i-1] * 1.01
-            )
-            lh_count = sum(
-                1 for i in range(1, n) if highs[i] < highs[i-1] * 0.99
-            )
-            ll_count = sum(
-                1 for i in range(1, n) if lows[i] < lows[i-1] * 0.99
-            )
-
-            # Spec formula: weighted trend score
-            # trend_score = (HH*2 + HL*2) - (LH*2 + LL*2)
-            trend_score = (hh_count * 2 + hl_count * 2) - (lh_count * 2 + ll_count * 2)
+            # ── Weighted HH/HL/LH/LL trend score (1% tolerance, spec formula) ──
+            hh_count = sum(1 for i in range(1, n) if highs[i]  > highs[i-1] * 1.01)
+            hl_count = sum(1 for i in range(1, n) if lows[i]   > lows[i-1]  * 1.01)
+            lh_count = sum(1 for i in range(1, n) if highs[i]  < highs[i-1] * 0.99)
+            ll_count = sum(1 for i in range(1, n) if lows[i]   < lows[i-1]  * 0.99)
+            # Spec: trend_score = (HH*2 + HL*2) - (LH*2 + LL*2)
+            trend_score = (hh_count + hl_count) * 2 - (lh_count + ll_count) * 2
 
             # ================================================================
-            # GATE A: Global HH/HL Trend Score
-            # Spec: trend_score = (HH*2 + HL*2) - (LH*2 + LL*2)
-            # Threshold: trend_score < -2 → DEFER  (one net bearish signal = block)
+            # GATE A: Global HH/HL Weighted Trend Score
+            # Spec threshold: trend_score < -2 → DEFER
             # Exempt: shakeout / accumulation / pre_breakout_pressure stages
-            #   (these legitimately show LL during base-building and should not block).
+            #   (these legitimately show LL during base-building and must not block)
             # ================================================================
             _EXEMPT_STAGES = {'shakeout', 'accumulation', 'pre_breakout_pressure'}
             _stage_exempt  = any(s in token_stage for s in _EXEMPT_STAGES)
@@ -3608,74 +3593,76 @@ class EntryGates:
             if n >= 12 and not _stage_exempt:
                 if trend_score < -2:
                     reason = (
-                        f"BEARISH_TREND_STRUCTURE: weighted trend_score={trend_score} over last {n} "
-                        f"candles (HH={hh_count}, HL={hl_count} vs LH={lh_count}, LL={ll_count}) — "
-                        f"net-bearish price structure. Await HH+HL reversal before entry."
+                        f"BEARISH_TREND_STRUCTURE: weighted trend_score={trend_score} over "
+                        f"last {n} candles (HH={hh_count}, HL={hl_count} vs "
+                        f"LH={lh_count}, LL={ll_count}) — net-bearish structure. "
+                        f"Await HH+HL reversal before entry."
                     )
                     logger.warning(f"   📉 [TREND_SCORE | DEFER] {token_name}: {reason}")
                     token_data['trend_score_detected'] = True
-                    token_data['trend_score_value'] = trend_score
+                    token_data['trend_score_value']    = trend_score
                     return [(False, reason, True)]
 
             # ================================================================
-            # GATE B: Broken Bullish Structure with No-Reclaim Window
-            # Spec: If token established bullish structure (2+ HH in early portion),
-            # then broke the trendline (price stayed >10% below structure peak for
-            # 3+ candles), and failed to reclaim within the next 5–10 candles → DEFER.
-            # Requires 20 candles for meaningful early/recent split.
+            # GATE B: Broken Bullish Structure — No-Reclaim Window (30 candles)
+            # Spec: bullish TL over ~first 18 candles (2+ HH confirmed), then
+            # trendline breaks (close stays >12% below peak for 3+ candles),
+            # no reclaim in next 5-10 candles → DEFER.
+            # Uses a 30-candle window so the early/post-break split is adequate
+            # (spec: ~30 candles on a 5-min chart = last ~2.5h of context).
             # ================================================================
-            if n >= 20:
-                split        = n * 3 // 5          # first 60% = "early structure"
-                early_highs  = highs[:split]
-                early_lows   = lows[:split]
-                recent_closes = closes[split:]      # last 40% = "post-break window"
+            b_highs, b_lows, b_closes, _, nb = _extract(candle_data[-30:])
+            if nb >= 20:
+                b_split       = nb * 3 // 5          # first ~60% = early bullish structure
+                b_early_highs = b_highs[:b_split]
+                b_early_lows  = b_lows[:b_split]
+                b_recent_cl   = b_closes[b_split:]   # last ~40% = post-break observation
 
-                early_hh = sum(
-                    1 for i in range(1, len(early_highs))
-                    if early_highs[i] > early_highs[i-1] * 1.01
+                b_early_hh = sum(
+                    1 for i in range(1, len(b_early_highs))
+                    if b_early_highs[i] > b_early_highs[i-1] * 1.01
                 )
-                early_hl = sum(
-                    1 for i in range(1, len(early_lows))
-                    if early_lows[i] > early_lows[i-1] * 1.01
+                b_early_hl = sum(
+                    1 for i in range(1, len(b_early_lows))
+                    if b_early_lows[i] > b_early_lows[i-1] * 1.01
                 )
-                early_peak = max(early_highs) if early_highs else 0
+                b_early_peak = max(b_early_highs) if b_early_highs else 0
 
-                if (early_hh >= 2 or early_hl >= 2) and early_peak > 0:
-                    break_level = early_peak * 0.88  # 12% below early peak = trendline broken
+                if (b_early_hh >= 2 or b_early_hl >= 2) and b_early_peak > 0:
+                    break_level = b_early_peak * 0.88  # 12% below peak = broken trendline
 
-                    # Find the first post-break candle (close dropped below break_level)
+                    # Find the first candle in the post-break window below break_level
                     break_idx = None
-                    for i, c in enumerate(recent_closes):
+                    for i, c in enumerate(b_recent_cl):
                         if c < break_level:
                             break_idx = i
                             break
 
                     if break_idx is not None:
-                        # Count how many consecutive candles stayed below break_level
+                        # Count consecutive candles below break_level (≥3 confirms break)
                         below_streak = 0
-                        for c in recent_closes[break_idx:]:
+                        for c in b_recent_cl[break_idx:]:
                             if c < break_level:
                                 below_streak += 1
                             else:
                                 break
 
                         if below_streak >= 3:
-                            # Check reclaim window: any of the 5–10 candles AFTER the break
-                            # recovered back to within 88% of early_peak
-                            post_break_window = recent_closes[break_idx: break_idx + 10]
-                            reclaimed = any(c >= break_level for c in post_break_window[1:])
+                            # 5-10 candle reclaim window: did price recover above break_level?
+                            post_break = b_recent_cl[break_idx: break_idx + 10]
+                            reclaimed  = any(c >= break_level for c in post_break[1:])
 
                             if not reclaimed:
                                 pct_below = (
-                                    (early_peak - recent_closes[-1]) / early_peak * 100
-                                    if recent_closes else 0
+                                    (b_early_peak - b_recent_cl[-1]) / b_early_peak * 100
+                                    if b_recent_cl else 0
                                 )
                                 reason = (
-                                    f"BROKEN_BULLISH_STRUCTURE: Bullish TL peaked at {early_peak:.8f}, "
-                                    f"price broke {below_streak} consecutive candles below "
-                                    f"{break_level:.8f} with no reclaim in {len(post_break_window)} "
-                                    f"candle window ({pct_below:.0f}% below peak) — "
-                                    f"uptrend broken, await structural recovery."
+                                    f"BROKEN_BULLISH_STRUCTURE: bullish TL peaked at "
+                                    f"{b_early_peak:.8f}, closed below break-level "
+                                    f"{break_level:.8f} for {below_streak} consecutive "
+                                    f"candles with no reclaim in {len(post_break)}-candle "
+                                    f"window ({pct_below:.0f}% below peak) — uptrend broken."
                                 )
                                 logger.warning(
                                     f"   🏚️ [BROKEN_STRUCTURE | DEFER] {token_name}: {reason}"
@@ -3684,97 +3671,93 @@ class EntryGates:
                                 return [(False, reason, True)]
 
             # ================================================================
-            # GATE C: ATH-Distance Dump/Bleed Block
-            # Spec: Token >40% below window ATH AND ATH occurred >20 candles ago
-            # AND no Higher High formed in the post-ATH candles → DEFER.
-            # (spec: candles_since_ath > 20 — strict, not ≥15)
+            # GATE C: ATH-Distance Dump/Bleed Block (50-candle window)
+            # Spec: >40% below window ATH AND ATH occurred >20 candles ago AND
+            # no Higher High formed post-ATH → DEFER.
+            # Uses a 50-candle window so candles_since_ath > 20 triggers naturally
+            # from candle data alone without relying solely on chart_data override.
             # ================================================================
-            if n >= 10:
-                window_ath          = max(highs)
-                ath_candle_idx      = highs.index(window_ath)
-                candles_since_win_ath = n - 1 - ath_candle_idx
-                current_close       = closes[-1] if closes else 0
-                win_ath_distance    = (
-                    (window_ath - current_close) / window_ath * 100
-                    if window_ath > 0 and current_close > 0 else 0
+            c_highs, _, c_closes, _, nc = _extract(candle_data[-50:])
+            if nc >= 10:
+                c_ath       = max(c_highs)
+                c_ath_idx   = c_highs.index(c_ath)
+                c_since_ath = nc - 1 - c_ath_idx
+                c_cur       = c_closes[-1] if c_closes else 0
+                c_dist      = (
+                    (c_ath - c_cur) / c_ath * 100
+                    if c_ath > 0 and c_cur > 0 else 0
                 )
 
-                # Allow chart_data peak distance to override if larger
+                # chart_data peak_distance augments if larger
                 chart_peak_dist = float(
                     (chart_data.get('peak_distance_pct', 0) if chart_data else 0)
                     or token_data.get('peak_distance_pct', 0)
                     or 0
                 )
-                if chart_peak_dist > win_ath_distance:
-                    win_ath_distance      = chart_peak_dist
-                    candles_since_win_ath = 21  # treat as confirmed bleed (>20)
+                if chart_peak_dist > c_dist:
+                    c_dist      = chart_peak_dist
+                    c_since_ath = max(c_since_ath, 21)  # confirm >20
 
-                # Spec: "no HH in last 20 candles" = none of the post-ATH candles
-                # came close to or exceeded the ATH (within 5%)
-                post_ath_highs   = highs[ath_candle_idx + 1:] if ath_candle_idx < n - 1 else []
-                has_hh_after_ath = any(h >= window_ath * 0.95 for h in post_ath_highs)
+                # "no HH": none of the post-ATH candles reached within 5% of the ATH
+                post_ath   = c_highs[c_ath_idx + 1:] if c_ath_idx < nc - 1 else []
+                has_hh_ath = any(h >= c_ath * 0.95 for h in post_ath)
 
-                if (win_ath_distance > 40 and candles_since_win_ath > 20
-                        and not has_hh_after_ath):
+                if c_dist > 40 and c_since_ath > 20 and not has_hh_ath:
                     reason = (
-                        f"ATH_DISTANCE_DUMP: Token is {win_ath_distance:.0f}% below its "
-                        f"{candles_since_win_ath}-candle-ago peak ({window_ath:.8f}), "
-                        f"no recovery higher high formed — dump/bleed-out confirmed. "
-                        f"Await new base formation and HH."
+                        f"ATH_DISTANCE_DUMP: token is {c_dist:.0f}% below its "
+                        f"{c_since_ath}-candle-ago peak ({c_ath:.8f}), no recovery HH "
+                        f"formed — bleed-out confirmed. Await new base + HH."
                     )
                     logger.warning(f"   🩸 [ATH_DUMP_BLEED | DEFER] {token_name}: {reason}")
                     token_data['ath_distance_dump_detected'] = True
                     return [(False, reason, True)]
 
             # ================================================================
-            # GATE D: Blow-Off Top — 3-Candle Spike + Sell Volume + Lower High
-            # Spec: Combined 3-candle gain >30% AND immediate lower high AND
-            # sell-side volume >15% of market cap (exhaustion at top).
-            # Catches GrokTrader-type entries at the very top of a volume spike.
-            #
-            # Gain is computed as the MAXIMUM gain achievable over any 3-candle
-            # window in the last 6 candles (sliding window), to correctly attribute
-            # the spike regardless of which exact 3 candles formed it.
+            # GATE D: Blow-Off Top — 3-Candle Spike + Sell Dominance + Lower High
+            # Spec: max 3-candle gain >30% AND sell-side volume >15% MC AND
+            # net selling confirmed AND immediate lower high AND price off spike.
+            # Net-selling: explicit sell_volume > buy_volume; or red-candle proxy.
             # ================================================================
             market_cap = float(token_data.get('market_cap', 0) or 0)
             if n >= 6 and market_cap > 0:
-                # Sliding-window: find max 3-candle gain in the last 6 candles
-                gain_3c = 0.0
-                spike_peak_3c = 0.0
+                # Sliding 3-candle gain over last 6 candles
+                gain_3c, spike_peak_3c = 0.0, 0.0
                 for _si in range(max(0, n - 6), n - 2):
                     if closes[_si] > 0:
-                        _window_peak = max(highs[_si + 1: _si + 4]) if _si + 4 <= n else max(highs[_si + 1:])
-                        _g = (_window_peak - closes[_si]) / closes[_si] * 100
+                        _wp = max(highs[_si + 1: _si + 4]) if _si + 4 <= n else max(highs[_si + 1:])
+                        _g  = (_wp - closes[_si]) / closes[_si] * 100
                         if _g > gain_3c:
-                            gain_3c      = _g
-                            spike_peak_3c = _window_peak
+                            gain_3c, spike_peak_3c = _g, _wp
 
-                # Immediate lower high: current candle high is below the recent spike peak
-                lower_high = (
-                    highs[-1] < spike_peak_3c * 0.98 and  # ≥2% lower than spike peak
-                    spike_peak_3c > 0
-                )
+                lower_high = highs[-1] < spike_peak_3c * 0.98 and spike_peak_3c > 0
 
-                # Sell-side volume: use 5m volume from token_data or last candle volume
                 vol_5m = float(token_data.get('volume_5m', 0) or 0)
                 if vol_5m == 0 and volumes:
                     vol_5m = volumes[-1]
                 vol_pct_of_mc = (vol_5m / market_cap * 100) if market_cap > 0 else 0
 
-                # Confirm price has pulled off the spike (not still at top)
-                current_price_d = closes[-1] if closes else 0
-                price_off_spike = (
-                    current_price_d > 0 and spike_peak_3c > 0 and
-                    current_price_d < spike_peak_3c * 0.95  # at least 5% off spike peak
-                )
+                cur_d = closes[-1] if closes else 0
+                price_off_spike = cur_d > 0 and spike_peak_3c > 0 and cur_d < spike_peak_3c * 0.95
+
+                # Net-selling: explicit sell > buy volume, or red-candle proxy
+                buy_vol  = float(token_data.get('buy_volume',  0) or 0)
+                sell_vol = float(token_data.get('sell_volume', 0) or 0)
+                if buy_vol > 0 or sell_vol > 0:
+                    net_selling = sell_vol > buy_vol
+                else:
+                    net_selling = (
+                        sum(1 for h, c in zip(highs[-3:], closes[-3:]) if c < h * 0.97) >= 2
+                    )
 
                 if (gain_3c > 30 and lower_high and vol_pct_of_mc > 15
-                        and price_off_spike):
+                        and price_off_spike and net_selling):
+                    net_label = 'explicit' if (buy_vol + sell_vol > 0) else 'proxy'
                     reason = (
                         f"BLOW_OFF_TOP: max 3-candle spike +{gain_3c:.0f}% "
                         f"(peak {spike_peak_3c:.8f}), vol={vol_pct_of_mc:.0f}% of MC "
                         f"(sell exhaustion), lower high at {highs[-1]:.8f}, "
-                        f"price {((current_price_d/spike_peak_3c)-1)*100:.0f}% off spike — "
+                        f"net_selling={net_label}, "
+                        f"price {((cur_d/spike_peak_3c)-1)*100:.0f}% off spike — "
                         f"blow-off distribution in progress."
                     )
                     logger.warning(f"   💥 [BLOW_OFF_TOP | DEFER] {token_name}: {reason}")
@@ -3782,36 +3765,26 @@ class EntryGates:
                     return [(False, reason, True)]
 
             # ================================================================
-            # GATE E: Range / Chop Zone Detection (3% equality clusters)
-            # Spec: 3+ highs within 3% of the resistance level AND 3+ lows within
-            # 3% of the support level AND no HH/HL progression → DEFER.
-            # Targets Giga Maxxing pattern: choppy multi-equal-high resistance zone.
+            # GATE E: Range / Chop Zone Detection (3% equality clusters, 15 candles)
+            # Spec: 3+ highs within 3% of resistance AND 3+ lows within 3% of
+            # support AND no HH/HL progression (trend_score ∈ [-2, 2]) → DEFER.
             # ================================================================
             if n >= 12:
-                # Use last 15 candles for this gate (spec: "15 candles")
-                chop_window = min(15, n)
-                chop_highs  = highs[-chop_window:]
-                chop_lows   = lows[-chop_window:]
+                chop_w  = min(15, n)
+                ch      = highs[-chop_w:]
+                cl_     = lows[-chop_w:]
+                h_ref   = max(ch)
+                l_ref   = min(cl_)
+                eq_h    = sum(1 for h in ch  if h >= h_ref * 0.97)
+                eq_l    = sum(1 for l in cl_ if l <= l_ref * 1.03)
+                is_chop = eq_h >= 3 and eq_l >= 3 and -2 <= trend_score <= 2
+                bk_out  = (closes[-1] if closes else 0) > h_ref * 1.015
 
-                h_ref = max(chop_highs)   # resistance reference
-                l_ref = min(chop_lows)    # support reference
-
-                # 3% equality: how many highs/lows cluster within 3% of the reference
-                equal_highs = sum(1 for h in chop_highs if h >= h_ref * 0.97)
-                equal_lows  = sum(1 for l in chop_lows  if l <= l_ref * 1.03)
-
-                # No directional progression: trend_score close to zero
-                is_chop = equal_highs >= 3 and equal_lows >= 3 and -2 <= trend_score <= 2
-
-                # Exception: current close just broke above resistance → breakout
-                current_close_e = closes[-1] if closes else 0
-                broke_out       = current_close_e > h_ref * 1.015
-
-                if is_chop and not broke_out:
+                if is_chop and not bk_out:
                     reason = (
-                        f"RANGE_CHOP_ZONE: {equal_highs} equal highs within 3% of "
-                        f"{h_ref:.8f}, {equal_lows} equal lows within 3% of {l_ref:.8f}, "
-                        f"trend_score={trend_score} — horizontal chop, no directional bias. "
+                        f"RANGE_CHOP_ZONE: {eq_h} highs within 3% of {h_ref:.8f}, "
+                        f"{eq_l} lows within 3% of {l_ref:.8f}, "
+                        f"trend_score={trend_score} — horizontal chop. "
                         f"Await confirmed breakout above {h_ref:.8f}."
                     )
                     logger.warning(f"   ↔️ [RANGE_CHOP | DEFER] {token_name}: {reason}")
