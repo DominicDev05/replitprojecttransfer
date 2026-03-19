@@ -1934,7 +1934,27 @@ class LayeredExitSystem:
         Returns a LayeredExitResult with the action to take.
         """
         layer_decisions = []
-        
+
+        # 🔥 Mar 2026 (Task #8): Capture breakout level AT ENTRY TIME (first evaluate() call).
+        # We store nearest_support the very first time evaluate() is called for this token.
+        # This ensures the breakout_level is the support price at entry, not at the moment
+        # the support-break event is later detected (which could be a different support level).
+        if token_address and token_address not in self.breakout_retest_states:
+            _entry_ctx = (chart_analysis or {}).get('entry_context', None)
+            if not _entry_ctx and hasattr(tracking_state, 'entry_context'):
+                _entry_ctx = getattr(tracking_state, 'entry_context', None)
+            if _entry_ctx == 'BREAKOUT_ENTRY':
+                _entry_sup = (chart_analysis or {}).get('nearest_support', 0) or 0
+                if _entry_sup > 0:
+                    self.breakout_retest_states[token_address] = BreakoutRetestGraceState(
+                        breakout_level=float(_entry_sup),
+                        initialized=True,
+                    )
+                    logger.debug(
+                        f"📐 [{token_name}] BREAKOUT_RETEST_GRACE: Entry breakout level "
+                        f"captured at {_entry_sup:.8f} (from first evaluate() call)"
+                    )
+
         # ============================================================================
         # 🔥 HYBRID STOP-LOSS SYSTEM (Jan 9, 2026) - Replaces old failsafe
         # 
@@ -2101,7 +2121,16 @@ class LayeredExitSystem:
                 exit_percent=30.0,
             )
             layer_decisions.append(universal_tp_decision)
-            return self._create_result(universal_tp_decision, layer_decisions, token_address, current_roi, chart_analysis)
+            _univ_result = self._create_result(universal_tp_decision, layer_decisions, token_address, current_roi, chart_analysis)
+            # Fix 3: If regime guard converted this TP to HOLD, roll back the fired flag
+            # so the universal TP can retry on the next evaluate() tick (when conditions allow).
+            if _univ_result.action == ExitAction.HOLD:
+                self.universal_tp20_fired.discard(token_address)
+                logger.info(
+                    f"🛡️ [{token_name}] UNIVERSAL_TP20: Regime guard blocked TP → "
+                    f"flag rolled back (will retry next tick)"
+                )
+            return _univ_result
 
         # =========================================================================
         # 🔥 MODE_C STRUCTURAL EXIT SYSTEM (Jan 17, 2026) - Expert-approved
@@ -3306,7 +3335,7 @@ class LayeredExitSystem:
             # as long as price hasn't fallen >20% below the breakout support.
             if self._check_breakout_retest_grace(
                 token_address, token_name, current_price, support_level,
-                entry_context, tracking_state
+                entry_context, tracking_state, max_roi=max_roi
             ):
                 return LayerDecision(
                     layer=ExitLayer.LAYER3_DEFENSIVE,
@@ -4440,6 +4469,7 @@ class LayeredExitSystem:
         support_level: float,
         entry_context: str,
         tracking_state: Any,
+        max_roi: float = 0.0,
     ) -> bool:
         """
         🔥 Mar 2026 (Task #8): BREAKOUT RETEST GRACE WINDOW
@@ -4455,15 +4485,21 @@ class LayeredExitSystem:
         Logic:
         1. Only applies to BREAKOUT_ENTRY context (not MOMENTUM or SUPPORT entries).
         2. Only active for the first 15 minutes of monitoring (monitoring_start_time).
-        3. Captures the breakout level (nearest_support at entry) on first call.
-        4. Suppresses exit when current_price is 0–20% below breakout_level.
-        5. Genuine breakdown (>20% below) still triggers exit normally.
-        6. After 15-minute window expires → no more suppression.
+        3. Breakout level was captured AT ENTRY TIME in evaluate() — not here.
+           This method falls back to support_level only if not yet initialized.
+        4. Requires max_roi > 0: confirms the token actually broke out (was above
+           entry price) before falling back. Tokens that only go down from entry
+           (immediate reversal) exit normally — no grace protection.
+        5. Suppresses exit when current_price is 0–20% below breakout_level.
+        6. Genuine breakdown (>20% below) still triggers exit normally.
+        7. After 15-minute window expires → no more suppression.
         """
         if entry_context != 'BREAKOUT_ENTRY':
             return False
 
-        if support_level <= 0:
+        # Fix 2: Gate on confirmed prior breakout. If price never rose above entry
+        # (max_roi <= 0), the token immediately reversed — no retest suppression.
+        if max_roi <= 0:
             return False
 
         # Determine elapsed time since monitoring started
@@ -4480,19 +4516,23 @@ class LayeredExitSystem:
         if elapsed_minutes > 15.0:
             return False  # Window expired — normal logic resumes
 
-        # Get or create grace state for this token
-        if token_address not in self.breakout_retest_states:
-            self.breakout_retest_states[token_address] = BreakoutRetestGraceState()
-        grace = self.breakout_retest_states[token_address]
-
-        # Capture the breakout level once (first call within the window)
-        if not grace.initialized:
-            grace.breakout_level = support_level
-            grace.initialized = True
-            logger.info(
-                f"📐 [{token_name}] BREAKOUT_RETEST_GRACE: Capturing breakout level "
-                f"at {support_level:.8f} (15-min window started)"
-            )
+        # Get grace state (should already be initialized by evaluate() at entry time)
+        grace = self.breakout_retest_states.get(token_address)
+        if grace is None or not grace.initialized:
+            # Fallback: initialize here if evaluate() missed it (e.g. non-BREAKOUT entry
+            # that later acquired BREAKOUT context)
+            if support_level <= 0:
+                return False
+            if token_address not in self.breakout_retest_states:
+                self.breakout_retest_states[token_address] = BreakoutRetestGraceState()
+            grace = self.breakout_retest_states[token_address]
+            if not grace.initialized:
+                grace.breakout_level = float(support_level)
+                grace.initialized = True
+                logger.debug(
+                    f"📐 [{token_name}] BREAKOUT_RETEST_GRACE: Fallback — capturing "
+                    f"breakout level at {support_level:.8f}"
+                )
 
         if grace.breakout_level <= 0:
             return False
@@ -4504,8 +4544,8 @@ class LayeredExitSystem:
             logger.info(
                 f"📐 [{token_name}] BREAKOUT_RETEST_GRACE: Suppressing exit — "
                 f"price {pct_below:.1f}% below breakout level {grace.breakout_level:.8f} "
-                f"(≤20%, within 15-min window, {elapsed_minutes:.1f} min elapsed) "
-                f"→ HOLD (retest, not breakdown)"
+                f"(≤20%, within 15-min window, {elapsed_minutes:.1f} min elapsed, "
+                f"peak_roi=+{max_roi:.1f}%) → HOLD (retest, not breakdown)"
             )
             return True  # Suppress exit
         else:
