@@ -1,0 +1,1 @@
+[{"column_name":"exit_reason_detail","data_type":"character varying"},{"column_name":"ignition_bucket","data_type":"character varying"},{"column_name":"ignition_score","data_type":"integer"},{"column_name":"structure_type","data_type":"character varying"}]
