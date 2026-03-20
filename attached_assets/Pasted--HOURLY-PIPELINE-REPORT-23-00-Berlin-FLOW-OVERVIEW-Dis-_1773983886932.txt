@@ -1,0 +1,797 @@
+📊 HOURLY PIPELINE REPORT
+⏰ 23:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          211
+After Volume:        70
+After Security:      92
+→ Entered Pipeline:  28
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          0
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 11
+   Accumulation: 9
+   Breakout: 2
+   Pre Breakout Pressure: 2
+
+Bad Stages:
+• Distribution: 4
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   2 tokens
+Structure Path:  20 tokens
+Both Path:       2 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):               4
+Stage 2 (No Pattern / Pressure):   5
+Stage 3 (Real Red Flags):          69
+Stage 4 (Entry Timing):            0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION
+
+90–100:  0 token(s)
+75–89:   0 token(s)
+60–74:   0 token(s)
+50–59:   0 token(s)
+<50:     0 token(s)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ TOP BLOCKING REASONS
+
+Stage 2:
+   • No pattern / low pressure: 5
+
+Stage 3:
+   • Real flags / risk: 69
+
+Stage 1:
+   • Bad phase (Blow-Off/Dump): 4
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              14
+High priority:        0
+Watching (MEDIUM):    1
+Low priority:         13
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (Real Red Flags)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+⏱️ NEXT REPORT: 00:00
+📊 HOURLY PIPELINE REPORT
+⏰ 00:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          176
+After Volume:        53
+After Security:      80
+→ Entered Pipeline:  20
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          0
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 11
+   Accumulation: 5
+   Breakout: 2
+   Pre Breakout Pressure: 1
+
+Bad Stages:
+• Distribution: 1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   2 tokens
+Structure Path:  16 tokens
+Both Path:       1 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):               1
+Stage 2 (No Pattern / Pressure):   0
+Stage 3 (Real Red Flags):          77
+Stage 4 (Entry Timing):            0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION
+
+90–100:  0 token(s)
+75–89:   0 token(s)
+60–74:   0 token(s)
+50–59:   0 token(s)
+<50:     0 token(s)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ TOP BLOCKING REASONS
+
+Stage 3:
+   • Real flags / risk: 77
+
+Stage 1:
+   • Bad phase (Blow-Off/Dump): 1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              14
+High priority:        0
+Watching (MEDIUM):    0
+Low priority:         14
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (Real Red Flags)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+⏱️ NEXT REPORT: 01:00
+📊 HOURLY PIPELINE REPORT
+⏰ 01:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          166
+After Volume:        37
+After Security:      64
+→ Entered Pipeline:  12
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          0
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 5
+   Accumulation: 5
+   Pre Breakout Pressure: 2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  10 tokens
+Both Path:       2 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):               0
+Stage 2 (No Pattern / Pressure):   0
+Stage 3 (Real Red Flags):          55
+Stage 4 (Entry Timing):            0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION
+
+90–100:  0 token(s)
+75–89:   0 token(s)
+60–74:   0 token(s)
+50–59:   0 token(s)
+<50:     0 token(s)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ TOP BLOCKING REASONS
+
+Stage 3:
+   • Real flags / risk: 55
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              14
+High priority:        0
+Watching (MEDIUM):    0
+Low priority:         14
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (Real Red Flags)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+⏱️ NEXT REPORT: 02:00
+📊 HOURLY PIPELINE REPORT
+⏰ 02:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          135
+After Volume:        44
+After Security:      60
+→ Entered Pipeline:  13
+
+Signals Sent:        0
+• Strong:            2
+• Standard:          0
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 5
+   Accumulation: 4
+   Pre Breakout Pressure: 4
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   0 tokens
+Structure Path:  9 tokens
+Both Path:       4 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):               0
+Stage 2 (No Pattern / Pressure):   0
+Stage 3 (Real Red Flags):          45
+Stage 4 (Entry Timing):            0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION
+
+90–100:  0 token(s)
+75–89:   2 token(s)
+60–74:   0 token(s)
+50–59:   0 token(s)
+<50:     0 token(s)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    2
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ TOP BLOCKING REASONS
+
+Stage 3:
+   • Real flags / risk: 45
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              15
+High priority:        0
+Watching (MEDIUM):    0
+Low priority:         15
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+1. Pete
+   Score: 78 | Stage: Breakout | Path: MOMENTUM
+   Status: Signal
+
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (Real Red Flags)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+⏱️ NEXT REPORT: 03:00
+📊 HOURLY PIPELINE REPORT
+⏰ 03:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          106
+After Volume:        63
+After Security:      78
+→ Entered Pipeline:  26
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          0
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 8
+   Pre Breakout Pressure: 6
+   Breakout: 5
+   Accumulation: 5
+
+Bad Stages:
+• Distribution: 2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   5 tokens
+Structure Path:  13 tokens
+Both Path:       6 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):               2
+Stage 2 (No Pattern / Pressure):   0
+Stage 3 (Real Red Flags):          54
+Stage 4 (Entry Timing):            0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION
+
+90–100:  0 token(s)
+75–89:   0 token(s)
+60–74:   0 token(s)
+50–59:   0 token(s)
+<50:     0 token(s)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ TOP BLOCKING REASONS
+
+Stage 3:
+   • Real flags / risk: 54
+
+Stage 1:
+   • Bad phase (Blow-Off/Dump): 2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              15
+High priority:        0
+Watching (MEDIUM):    2
+Low priority:         13
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (Real Red Flags)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+⏱️ NEXT REPORT: 04:00
+📊 HOURLY PIPELINE REPORT
+⏰ 04:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          120
+After Volume:        55
+After Security:      93
+→ Entered Pipeline:  32
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          1
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 13
+   Accumulation: 8
+   Pre Breakout Pressure: 8
+   Breakout: 2
+
+Bad Stages:
+• Distribution: 1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   2 tokens
+Structure Path:  21 tokens
+Both Path:       8 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):               1
+Stage 2 (No Pattern / Pressure):   0
+Stage 3 (Real Red Flags):          54
+Stage 4 (Entry Timing):            0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION
+
+90–100:  0 token(s)
+75–89:   0 token(s)
+60–74:   1 token(s)
+50–59:   0 token(s)
+<50:     0 token(s)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    1
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ TOP BLOCKING REASONS
+
+Stage 3:
+   • Real flags / risk: 54
+
+Stage 1:
+   • Bad phase (Blow-Off/Dump): 1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              18
+High priority:        0
+Watching (MEDIUM):    1
+Low priority:         17
+Re-check triggered:   1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+1. PIXELS
+   Score: 66 | Stage: Accumulation | Path: STRUCTURE
+   Status: Signal
+
+2. YEPE
+   Score: 56 | Stage: Pre Breakout Pressure | Path: BOTH
+   Status: Deferred (SPECULATIVE_SAFETY_LOCK: Score 56 speculative but )
+
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (Real Red Flags)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+⏱️ NEXT REPORT: 05:00
+📊 HOURLY PIPELINE REPORT
+⏰ 05:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          191
+After Volume:        66
+After Security:      69
+→ Entered Pipeline:  18
+
+Signals Sent:        0
+• Strong:            0
+• Standard:          0
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Shakeout: 6
+   Pre Breakout Pressure: 4
+   Accumulation: 4
+   Breakout: 2
+
+Bad Stages:
+• Distribution: 2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   2 tokens
+Structure Path:  10 tokens
+Both Path:       4 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):               2
+Stage 2 (No Pattern / Pressure):   0
+Stage 3 (Real Red Flags):          65
+Stage 4 (Entry Timing):            0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION
+
+90–100:  0 token(s)
+75–89:   0 token(s)
+60–74:   0 token(s)
+50–59:   0 token(s)
+<50:     0 token(s)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    0
+Breakout Entries:   0
+Trend Entries:      0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ TOP BLOCKING REASONS
+
+Stage 3:
+   • Real flags / risk: 65
+
+Stage 1:
+   • Bad phase (Blow-Off/Dump): 2
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              18
+High priority:        0
+Watching (MEDIUM):    3
+Low priority:         15
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+   No candidates tracked yet
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (Real Red Flags)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 0
+⏱️ NEXT REPORT: 06:00
+📊 HOURLY PIPELINE REPORT
+⏰ 06:00 Berlin
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🚦 FLOW OVERVIEW
+
+Discovered:          152
+After Volume:        75
+After Security:      65
+→ Entered Pipeline:  13
+
+Signals Sent:        2
+• Strong:            0
+• Standard:          1
+• Speculative:       0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧠 STAGE DISTRIBUTION (KEY INSIGHT)
+
+   Accumulation: 7
+   Pre Breakout Pressure: 3
+   Breakout: 2
+   Shakeout: 1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚡ PATH SPLIT
+
+Momentum Path:   2 tokens
+Structure Path:  8 tokens
+Both Path:       3 tokens
+
+Signals:
+• Momentum:      0
+• Structure:     1
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🧬 STAGE DEFER ANALYSIS (MOST IMPORTANT)
+
+Stage 1 (Bad Phase):               0
+Stage 2 (No Pattern / Pressure):   0
+Stage 3 (Real Red Flags):          65
+Stage 4 (Entry Timing):            0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 SCORE DISTRIBUTION
+
+90–100:  0 token(s)
+75–89:   0 token(s)
+60–74:   1 token(s)
+50–59:   0 token(s)
+<50:     0 token(s)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🎯 ENTRY TYPE BREAKDOWN
+
+Support Entries:    1
+Breakout Entries:   0
+Trend Entries:      0
+
+👉 NOTE: No breakout entries — check breakout logic
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+⚠️ TOP BLOCKING REASONS
+
+Stage 3:
+   • Real flags / risk: 65
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+👀 WATCHLIST HEALTH
+
+Tracked:              18
+High priority:        0
+Watching (MEDIUM):    0
+Low priority:         18
+Re-check triggered:   0
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+🏆 TOP 3 CANDIDATES
+
+1. Floki
+   Score: 64 | Stage: Shakeout | Path: STRUCTURE
+   Status: Signal
+
+
+⚠️ PIPELINE BOTTLENECK: Stage 3 (Real Red Flags)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+📊 Monitoring: 0 positions | TP: 0 | Sell: 2
+⏱️ NEXT REPORT: 07:00
