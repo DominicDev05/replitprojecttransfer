@@ -266,7 +266,11 @@ class BerlinHourlyScheduler:
             defer_text += " ⚠️"
         defer_text += f"\nStage 3 (Real Red Flags):          {s3_defers}"
         if s3_fk_defers > 0 or s3_dt_defers > 0:
-            defer_text += f"\n  ↳ Falling Knife: {s3_fk_defers} | Dead Token: {s3_dt_defers}"
+            defer_text += (
+                f"\nStage 3 breakdown:"
+                f"\n   Falling Knife: {s3_fk_defers}"
+                f"\n   Dead Token:    {s3_dt_defers}"
+            )
         defer_text += (
             f"\nStage 4 (Entry Timing):            {s4_defers}\n"
         )

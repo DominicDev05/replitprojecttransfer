@@ -3362,13 +3362,44 @@ class EntryGates:
                 'has_higher_low': has_higher_low
             }
             
+            # 🆕 Task #12: YOUNG TOKEN DOWNTREND — unconditional Stage 3 REAL-FLAG defer.
+            # This check runs BEFORE the shakeout exemption and before lower-low counting.
+            # If a token is < 2 hours old AND showing a clear dump (>15% 1h decline AND
+            # >20% below session high), it is treated as a falling knife unconditionally,
+            # bypassing ALL exemption logic. This directly prevents Floki-style (-35.6%)
+            # misclassified support-bounce entries where minor dead-cat bounces created
+            # apparent HL structure within a clear sustained downtrend from launch ATH.
+            _age_hours_fk = float(token_data.get('age_hours', 24) or 24)
+            _price_data_fk = token_data.get('price_data', {}) or {}
+            _h1_change_fk = float(
+                (_price_data_fk.get('priceChange', {}) or {}).get('h1', 0) or 0
+            ) if _price_data_fk else 0
+            _session_high_fk = max(closes) if closes else 0
+            _current_close_fk = closes[-1] if closes else 0
+            _pct_from_high_fk = (
+                (_current_close_fk - _session_high_fk) / _session_high_fk * 100
+            ) if _session_high_fk > 0 else 0
+
+            if _age_hours_fk < 2 and _h1_change_fk < -15 and _pct_from_high_fk < -20:
+                reason = (
+                    f"FALLING_KNIFE_YOUNG_DUMP: age={_age_hours_fk:.1f}h, "
+                    f"1h={_h1_change_fk:.0f}%, {_pct_from_high_fk:.0f}% from session high "
+                    f"— young token in sustained dump, shakeout exemption bypassed"
+                )
+                logger.warning(
+                    f"   🚨 [FALLING_KNIFE_GATE | YOUNG_DUMP_UNCONDITIONAL] {token_name}: "
+                    f"age={_age_hours_fk:.1f}h, 1h={_h1_change_fk:.0f}%, "
+                    f"from_session_high={_pct_from_high_fk:.0f}% → DEFER (unconditional)"
+                )
+                token_data['falling_knife_detected'] = True
+                return False, reason, True  # DEFER — unconditional, no exemption check
+
             # 🆕 Task #12: TIGHTENED SHAKEOUT EXEMPTION — rising HL series required.
             # Task #9 used 2+ any higher-lows anywhere in 10 candles. That was too
             # permissive: a falling-knife token with minor dead-cat bounces (2 upward wicks)
-            # would pass, leading to Floki-style -35% losses.
-            # New requirements:
+            # would pass. New requirements:
             #   1. 3+ higher-lows (up from 2)
-            #   2. Each successive HL must be higher than the previous (genuinely rising series)
+            #   2. Each successive HL must be higher than the previous (genuinely rising)
             #   3. Current price above the HL floor within 3% tolerance
             hl_count = 0
             hl_prices = []
@@ -3398,31 +3429,6 @@ class EntryGates:
                     logger.info(
                         f"   ⚠️ [FALLING_KNIFE_GATE] {token_name}: {hl_count} HLs found but NOT "
                         f"rising series (random bounces in downtrend) → exemption denied"
-                    )
-
-            # 🆕 Task #12: YOUNG TOKEN DOWNTREND OVERRIDE — bypass shakeout exemption.
-            # For tokens under 2 hours old that are in a clear dump (>15% 1h decline AND
-            # >20% below session high), the shakeout exemption is cancelled unconditionally.
-            # This directly prevents Floki-style entries: token dumps from launch ATH,
-            # has minor bounces that create HL-like patterns, but is NOT recovering.
-            if in_shakeout_retest:
-                _age_hours_fk = float(token_data.get('age_hours', 24) or 24)
-                _price_data_fk = token_data.get('price_data', {}) or {}
-                _h1_change_fk = float(
-                    (_price_data_fk.get('priceChange', {}) or {}).get('h1', 0) or 0
-                ) if _price_data_fk else 0
-                _session_high_fk = max(closes) if closes else 0
-                _current_close_fk = closes[-1] if closes else 0
-                _pct_from_high_fk = (
-                    (_current_close_fk - _session_high_fk) / _session_high_fk * 100
-                ) if _session_high_fk > 0 else 0
-                if _age_hours_fk < 2 and _h1_change_fk < -15 and _pct_from_high_fk < -20:
-                    in_shakeout_retest = False
-                    logger.warning(
-                        f"   🚨 [FALLING_KNIFE_GATE | YOUNG_DUMP_OVERRIDE] {token_name}: "
-                        f"age={_age_hours_fk:.1f}h, 1h={_h1_change_fk:.0f}%, "
-                        f"from_session_high={_pct_from_high_fk:.0f}% "
-                        f"→ shakeout exemption CANCELLED (young token dumping)"
                     )
 
             # 🆕 Task #12: STAGE-AWARE FAST-DROP THRESHOLD.
@@ -4551,7 +4557,8 @@ class EntryGates:
                 # If a token is < 3 hours old AND its 1h price change is < -12%, "near support"
                 # is NOT genuine support — it is just a temporary pause in an ongoing dump.
                 # The "support level" was identified from only a few candles of price history,
-                # making it unreliable. Route to DEFER so the token must prove stability first.
+                # making it unreliable. Route to DEFER with specific reason so the caller can
+                # surface "young token downtrend — not genuine support" to the user.
                 _age_s4 = float(token_data.get('age_hours', 24) or 24)
                 _price_data_s4 = token_data.get('price_data', {}) or {}
                 _h1_s4 = float(
@@ -4563,6 +4570,11 @@ class EntryGates:
                         f"   🚨 [STAGE4 | YOUNG_DOWNTREND_GATE] {_name_s4}: "
                         f"age={_age_s4:.1f}h, 1h={_h1_s4:.0f}% — SUPPORT_ENTRY blocked "
                         f"(young token downtrend, not genuine support) → DEFER"
+                    )
+                    # Store specific reason so caller can surface it instead of generic message
+                    token_data['_stage4_young_downtrend_defer'] = (
+                        f"young token downtrend — not genuine support "
+                        f"(age={_age_s4:.1f}h, 1h={_h1_s4:.0f}%)"
                     )
                     return 'DEFER'
                 return 'SUPPORT'
@@ -5188,12 +5200,17 @@ class EntryGates:
                         metrics_db.add_rejection_reason('STAGE4_ENTRY_TIMING')
                     except Exception:
                         pass
+                # 🆕 Task #12: Surface specific young-downtrend reason if that gate fired
+                _young_dt_reason = token_data.pop('_stage4_young_downtrend_defer', None)
+                _defer_msg = (
+                    f"STAGE4_ENTRY_TIMING: {_young_dt_reason} — re-check in 30s."
+                    if _young_dt_reason else
+                    f"STAGE4_ENTRY_TIMING: No SUPPORT/BREAKOUT/TREND trigger found "
+                    f"(score={total_score}/100). Re-check in 30s for entry window."
+                )
                 return {
                     'passed': False,
-                    'defer_reason': (
-                        f"STAGE4_ENTRY_TIMING: No SUPPORT/BREAKOUT/TREND trigger found "
-                        f"(score={total_score}/100). Re-check in 30s for entry window."
-                    ),
+                    'defer_reason': _defer_msg,
                     'defer_resume_stage': 4,
                     'entry_score': total_score,
                     'signal_tier': 'DEFER',
