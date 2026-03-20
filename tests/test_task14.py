@@ -263,16 +263,18 @@ class TestComputeTradeVerdict(unittest.TestCase):
 # ══════════════════════════════════════════════════════════════════════════════
 
 class TestRootCauseAssignment(unittest.TestCase):
+    """Tests for _tag_root_causes() — requires outcome_category = 'LOSS' on the record."""
 
-    def _run(self, **kwargs):
+    def _run_tags(self, **kwargs):
+        """Create a LOSS record and run _tag_root_causes() directly."""
         rec = _make_record(**kwargs)
-        logger_instance._compute_trade_verdict(rec)
+        rec.outcome_category = 'LOSS'
+        logger_instance._tag_root_causes(rec)
         return rec.root_causes_json
 
-    def test_trend_conflict_tagged(self):
-        """Bot BULLISH + Truth DOWNTREND → TREND_CONFLICT."""
-        causes = self._run(
-            real_exit_roi_pct=-15.0,
+    def test_trend_conflict_requires_explicit_bullish(self):
+        """Bot explicitly BULLISH + Truth DOWNTREND → TREND_CONFLICT."""
+        causes = self._run_tags(
             truth_trend='DOWNTREND',
             bot_trend_direction='BULLISH',
             truth_trendline_context='NEUTRAL',
@@ -281,10 +283,20 @@ class TestRootCauseAssignment(unittest.TestCase):
         )
         self.assertIn('TREND_CONFLICT', causes)
 
+    def test_trend_conflict_with_uptrend_bot_value(self):
+        """Bot 'UPTREND' + Truth DOWNTREND → TREND_CONFLICT."""
+        causes = self._run_tags(
+            truth_trend='DOWNTREND',
+            bot_trend_direction='UPTREND',
+            truth_trendline_context='NEUTRAL',
+            truth_hl_score=2,
+            setup_quality_score=60,
+        )
+        self.assertIn('TREND_CONFLICT', causes)
+
     def test_no_trend_conflict_when_bot_bearish(self):
-        """No TREND_CONFLICT when bot direction was also bearish/downtrend."""
-        causes = self._run(
-            real_exit_roi_pct=-15.0,
+        """No TREND_CONFLICT when bot direction was bearish — no contradiction."""
+        causes = self._run_tags(
             truth_trend='DOWNTREND',
             bot_trend_direction='BEARISH',
             truth_trendline_context='NEUTRAL',
@@ -293,59 +305,69 @@ class TestRootCauseAssignment(unittest.TestCase):
         )
         self.assertNotIn('TREND_CONFLICT', causes)
 
+    def test_no_trend_conflict_when_bot_neutral(self):
+        """No TREND_CONFLICT when bot direction was neutral — not explicitly bullish."""
+        causes = self._run_tags(
+            truth_trend='DOWNTREND',
+            bot_trend_direction='NEUTRAL',
+            truth_trendline_context='NEUTRAL',
+            truth_hl_score=2,
+            setup_quality_score=60,
+        )
+        self.assertNotIn('TREND_CONFLICT', causes)
+
     def test_stage1_misclassification_tagged(self):
         """stage1 lifecycle + negative truth_hl_score → STAGE1_MISCLASSIFICATION."""
-        causes = self._run(
-            real_exit_roi_pct=-10.0,
+        causes = self._run_tags(
             bot_lifecycle_stage='stage1',
             truth_hl_score=-3,
             truth_trend='NEUTRAL',
             truth_trendline_context='NEUTRAL',
             setup_quality_score=60,
+            bot_trend_direction='NEUTRAL',
         )
         self.assertIn('STAGE1_MISCLASSIFICATION', causes)
 
     def test_pattern_false_positive_tagged(self):
         """Bot confirmed pattern + Truth NO_PATTERN → PATTERN_FALSE_POSITIVE."""
-        causes = self._run(
-            real_exit_roi_pct=-10.0,
+        causes = self._run_tags(
             confirmed_pattern='BULL_FLAG',
             truth_pattern='NO_PATTERN',
             truth_trend='NEUTRAL',
             truth_trendline_context='NEUTRAL',
             truth_hl_score=2,
             setup_quality_score=60,
+            bot_trend_direction='NEUTRAL',
         )
         self.assertIn('PATTERN_FALSE_POSITIVE', causes)
 
     def test_below_resistance_entry_tagged(self):
         """truth_trendline_context BELOW_RESISTANCE → BELOW_RESISTANCE_ENTRY."""
-        causes = self._run(
-            real_exit_roi_pct=-12.0,
+        causes = self._run_tags(
             truth_trend='NEUTRAL',
             truth_trendline_context='BELOW_RESISTANCE',
             truth_hl_score=3,
             setup_quality_score=50,
+            bot_trend_direction='NEUTRAL',
         )
         self.assertIn('BELOW_RESISTANCE_ENTRY', causes)
 
     def test_setup_low_quality_tagged(self):
         """setup_quality_score < 40 → SETUP_LOW_QUALITY."""
-        causes = self._run(
-            real_exit_roi_pct=-8.0,
+        causes = self._run_tags(
             truth_trend='NEUTRAL',
             truth_trendline_context='NEUTRAL',
             truth_hl_score=3,
             setup_quality_score=20,
+            bot_trend_direction='NEUTRAL',
         )
         self.assertIn('SETUP_LOW_QUALITY', causes)
 
     def test_random_loss_when_all_checks_fine(self):
         """No other triggers + LOSS → RANDOM_LOSS (genuine market noise)."""
-        causes = self._run(
-            real_exit_roi_pct=-8.0,
+        causes = self._run_tags(
             truth_trend='UPTREND',
-            bot_trend_direction='BULLISH',
+            bot_trend_direction='NEUTRAL',
             truth_trendline_context='ABOVE_SUPPORT',
             truth_hl_score=4,
             truth_pattern='HIGHER_LOW_ONLY',
@@ -357,8 +379,7 @@ class TestRootCauseAssignment(unittest.TestCase):
 
     def test_multiple_causes_simultaneously(self):
         """Multiple cause tags can apply at the same time."""
-        causes = self._run(
-            real_exit_roi_pct=-20.0,
+        causes = self._run_tags(
             truth_trend='DOWNTREND',
             bot_trend_direction='BULLISH',
             truth_trendline_context='BELOW_RESISTANCE',

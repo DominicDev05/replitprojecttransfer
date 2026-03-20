@@ -1020,12 +1020,18 @@ class DeferAuditLogger:
 
     # ── Trade Audit: async outcome linker ────────────────────────────────────
 
+    # Final exit types that indicate a position has fully closed
+    _FINAL_EXIT_TYPES = frozenset({'SELL', 'AI_FULL', 'FULL', 'STOP_LOSS'})
+
     async def link_trade_outcomes(self) -> None:
         """
         Match unresolved TradeAuditLog rows to real ExitSignal outcomes.
         Runs every 30 minutes from the defer audit background loop.
         Processes all rows where outcome_linked_at IS NULL.
         Matches on token_address + entry_timestamp within 5 minutes of created_at.
+
+        Only links when a confirmed final/closing exit row exists (SELL/AI_FULL/FULL/STOP_LOSS).
+        Copies exit_roi_pct, max_roi_pct, outcome_category directly from the ExitSignal.
         """
         try:
             from app import db
@@ -1047,23 +1053,24 @@ class DeferAuditLogger:
                         ExitSignal.entry_timestamp <= entry_window_end,
                     ).order_by(ExitSignal.exit_timestamp.desc()).all()
 
-                    if not exits:
-                        continue  # position still open or not tracked
+                    # Only proceed if at least one final/closing exit row exists
+                    final_exit = next(
+                        (ex for ex in exits if ex.exit_type in self._FINAL_EXIT_TYPES),
+                        None
+                    )
+                    if final_exit is None:
+                        continue  # position still open or only partial TPs so far
 
-                    # Prefer SELL/FULL/STOP_LOSS as the final exit
-                    final_exit = exits[0]
-                    for ex in exits:
-                        if ex.exit_type in ('SELL', 'AI_FULL', 'FULL', 'STOP_LOSS'):
-                            final_exit = ex
-                            break
-
-                    record.exit_signal_id   = final_exit.id
-                    record.real_exit_roi_pct = (final_exit.weighted_avg_roi
-                                                if final_exit.weighted_avg_roi is not None
-                                                else final_exit.exit_roi_pct)
+                    # Copy canonical outcome fields directly from ExitSignal
+                    record.exit_signal_id    = final_exit.id
+                    record.real_exit_roi_pct = final_exit.exit_roi_pct
                     record.real_max_roi_pct  = final_exit.max_roi_pct
-
-                    self._compute_trade_verdict(record)
+                    # Use the canonical outcome_category if available, else derive it
+                    if final_exit.outcome_category:
+                        record.outcome_category = final_exit.outcome_category
+                        self._tag_root_causes(record)
+                    else:
+                        self._compute_trade_verdict(record)
                     record.outcome_linked_at = datetime.utcnow()
                     db.session.commit()
 
@@ -1074,37 +1081,25 @@ class DeferAuditLogger:
         except Exception as exc:
             logger.debug("[TradeAudit] link_trade_outcomes error: %s", exc)
 
-    def _compute_trade_verdict(self, record) -> None:
+    # Explicitly bullish bot trend values for TREND_CONFLICT detection
+    _BULLISH_TREND_VALUES = frozenset({'BULLISH', 'UP', 'UPTREND', 'STRONG_BULLISH',
+                                       'STRONG_UP', 'POSITIVE', 'BUY'})
+
+    def _tag_root_causes(self, record) -> None:
         """
-        Classify outcome (WIN / LOSS / BREAKEVEN) and tag root causes for LOSS rows.
+        Assign root cause tags to LOSS rows.
+        Called when outcome_category is already set to 'LOSS'.
+        Multiple tags can apply simultaneously.
 
-        WIN  ≥ +5%
-        BREAKEVEN  -5% to +5%
-        LOSS < -5%
-
-        Required LOSS tags (multiple can apply simultaneously):
-          TREND_CONFLICT          — bot said bullish, Truth Layer said DOWNTREND
-          STAGE1_MISCLASSIFICATION — bot lifecycle stage contradicts truth_hl_score
-          PATTERN_FALSE_POSITIVE  — bot had confirmed_pattern but Truth Layer found NO_PATTERN
+        Required tags per spec:
+          TREND_CONFLICT          — bot explicitly said bullish, Truth Layer said DOWNTREND
+          STAGE1_MISCLASSIFICATION — positive-growth lifecycle but truth_hl_score < 0
+          PATTERN_FALSE_POSITIVE  — bot confirmed_pattern present but truth_pattern == NO_PATTERN
           BELOW_RESISTANCE_ENTRY  — truth_trendline_context was BELOW_RESISTANCE
           SETUP_LOW_QUALITY       — setup_quality_score < 40
-          RANDOM_LOSS             — all checks were fine; genuine market noise
+          RANDOM_LOSS             — all checks fine; genuine market noise
         """
-        roi = record.real_exit_roi_pct
-        if roi is None:
-            return
-
-        if roi >= 5:
-            outcome = 'WIN'
-        elif roi >= -5:
-            outcome = 'BREAKEVEN'
-        else:
-            outcome = 'LOSS'
-
-        record.outcome_category = outcome
-
-        # Root causes only for LOSS rows
-        if outcome != 'LOSS':
+        if (record.outcome_category or '').upper() != 'LOSS':
             return
 
         causes: List[str] = []
@@ -1114,17 +1109,17 @@ class DeferAuditLogger:
         truth_hl     = record.truth_hl_score or 0
         truth_pat    = record.truth_pattern or ''
         quality      = record.setup_quality_score or 0
-        bot_trend    = record.bot_trend_direction or ''
+        bot_trend    = (record.bot_trend_direction or '').upper()
         bot_stage    = record.bot_lifecycle_stage or ''
         bot_pattern  = record.confirmed_pattern or ''
 
-        # TREND_CONFLICT: bot trend was bullish but Truth Layer saw DOWNTREND
-        if truth_trend == 'DOWNTREND' and bot_trend.upper() not in ('DOWNTREND', 'BEARISH', ''):
+        # TREND_CONFLICT: bot explicitly bullish + Truth Layer saw DOWNTREND
+        if truth_trend == 'DOWNTREND' and bot_trend in self._BULLISH_TREND_VALUES:
             causes.append('TREND_CONFLICT')
 
         # STAGE1_MISCLASSIFICATION: bot lifecycle is growth-positive but structure is weak
-        positive_stages = ('stage1', 'stage2', 'early', 'growing', 'launch', 'new')
-        if (any(s in bot_stage.lower() for s in positive_stages) and truth_hl < 0):
+        _positive_stages = ('stage1', 'stage2', 'early', 'growing', 'launch', 'new')
+        if any(s in bot_stage.lower() for s in _positive_stages) and truth_hl < 0:
             causes.append('STAGE1_MISCLASSIFICATION')
 
         # PATTERN_FALSE_POSITIVE: bot detected a pattern but Truth Layer found NO_PATTERN
@@ -1144,6 +1139,29 @@ class DeferAuditLogger:
             causes.append('RANDOM_LOSS')
 
         record.root_causes_json = causes
+
+    def _compute_trade_verdict(self, record) -> None:
+        """
+        Fallback outcome classifier when ExitSignal has no outcome_category.
+        Classifies WIN / BREAKEVEN / LOSS from real_exit_roi_pct, then tags root causes.
+
+        WIN  ≥ +5%
+        BREAKEVEN  -5% to +5%
+        LOSS < -5%
+        """
+        roi = record.real_exit_roi_pct
+        if roi is None:
+            return
+
+        if roi >= 5:
+            outcome = 'WIN'
+        elif roi >= -5:
+            outcome = 'BREAKEVEN'
+        else:
+            outcome = 'LOSS'
+
+        record.outcome_category = outcome
+        self._tag_root_causes(record)
 
     # ── Trade Audit: hourly snippet ───────────────────────────────────────────
 
