@@ -402,6 +402,14 @@ class BerlinHourlyScheduler:
         except Exception:
             top_candidates_text += "   No candidates tracked yet\n"
         
+        # ── Defer Audit accuracy snippet (Task #13) ──────────────────────────
+        defer_accuracy_snippet = ""
+        try:
+            from defer_audit_system import defer_audit_logger as _dal
+            defer_accuracy_snippet = _dal.get_hourly_accuracy_snippet()
+        except Exception:
+            defer_accuracy_snippet = ""
+
         # ── Monitoring summary ────────────────────────────────────────────────
         monitoring_text = (
             f"📊 Monitoring: {len(active_positions)} positions | "
@@ -437,8 +445,10 @@ class BerlinHourlyScheduler:
             f"{bottleneck_line}\n"
             f"{sep}\n"
             f"{monitoring_text}"
-            f"⏱️ NEXT REPORT: {next_report_time}\n"
         )
+        if defer_accuracy_snippet:
+            report += f"{defer_accuracy_snippet}\n"
+        report += f"⏱️ NEXT REPORT: {next_report_time}\n"
         
         # Send to Admin Telegram channel
         if self.telegram_token and self.admin_channel:

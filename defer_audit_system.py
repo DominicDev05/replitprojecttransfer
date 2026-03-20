@@ -1,0 +1,798 @@
+"""
+Task #13: Defer Audit System + Truth Layer
+
+Records every Stage 3 (FK / DT) and Stage 4 (entry-timing) defer event with:
+  1. Numeric trigger detail (falling_knife_analysis dict etc.)
+  2. Five independent Truth Layer checks:
+       - truth_trend         (last-5-close direction)
+       - truth_hl_score      (-10 to +10, HH+HL vs LL+LH across last 10 candles)
+       - truth_support_proximity (within 5% of last known support)
+       - truth_pattern       (Ascending Triangle / Bull Flag / Higher-Low Only / NO_PATTERN)
+       - truth_trendline_context (BELOW_RESISTANCE / ABOVE_SUPPORT / NEUTRAL)
+  3. Bot expectation fields (stage, pattern, trend at defer time)
+  4. Setup quality score (0-100)
+
+Outcome tracking: every 30 minutes for 4 hours, simulates a simplified MODE B trade.
+  TP1 at +20% (sell 30%), TP2 at +55% (sell 25%),
+  SL at -15% if TP1 never hit, breakeven stop if TP1 hit, trailing -10% from peak after TP2.
+
+Verdicts:
+  WINNER_MISSED — max_roi >= +20%
+  CORRECT_BLOCK — max_roi < +10% AND min_roi < -10%
+  UNCLEAR       — everything else
+
+Daily Telegram report at 8am Berlin:
+  - Accuracy % by defer type (FK / DT / S4)
+  - Root cause frequency (STAGE1_MISCLASSIFICATION / TREND_CONFLICT / STAGE3_TOO_STRICT / PATTERN_MISSED / CORRECT_DECISION)
+  - Top 5 WINNER_MISSED with candlestick chart images
+"""
+
+import os
+import io
+import logging
+import asyncio
+import aiohttp
+from datetime import datetime, timedelta
+from typing import Dict, Any, List, Optional
+
+logger = logging.getLogger("defer_audit")
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Truth Layer helpers  (no entry_gates logic reused — fully independent)
+# ─────────────────────────────────────────────────────────────────────────────
+
+def _compute_trend(closes: list) -> str:
+    """Last 5 closes: 3+ rising → UPTREND, 3+ falling → DOWNTREND, else NEUTRAL."""
+    if len(closes) < 5:
+        return 'NEUTRAL'
+    last5 = closes[-5:]
+    ups   = sum(1 for i in range(1, len(last5)) if last5[i] > last5[i - 1])
+    downs = sum(1 for i in range(1, len(last5)) if last5[i] < last5[i - 1])
+    if ups >= 3:
+        return 'UPTREND'
+    if downs >= 3:
+        return 'DOWNTREND'
+    return 'NEUTRAL'
+
+
+def _compute_hl_score(candles: list) -> int:
+    """
+    Count HH+HL (bullish) vs LH+LL (bearish) candle-pair transitions across
+    the last 10 candles.  Returns a score clipped to [-10, +10].
+    """
+    recent = candles[-10:] if len(candles) >= 10 else candles
+    if len(recent) < 3:
+        return 0
+    highs = [float(c.get('high', c.get('close', 0))) for c in recent]
+    lows  = [float(c.get('low',  c.get('close', 0))) for c in recent]
+    bullish = 0
+    bearish = 0
+    for i in range(1, len(highs)):
+        if highs[i] > highs[i - 1] and lows[i] > lows[i - 1]:
+            bullish += 1
+        elif highs[i] < highs[i - 1] and lows[i] < lows[i - 1]:
+            bearish += 1
+    return max(-10, min(10, bullish - bearish))
+
+
+def _compute_support_proximity(token_data: dict, chart_data: Optional[dict]) -> bool:
+    """Return True if current price is within 5% of a known support level."""
+    for src in (chart_data, token_data):
+        if not src:
+            continue
+        if src.get('support_proximity'):
+            return True
+        dist = src.get('distance_to_support_pct')
+        if dist is not None:
+            try:
+                return abs(float(dist)) <= 5.0
+            except (TypeError, ValueError):
+                pass
+    return False
+
+
+def _compute_pattern(candles: list) -> str:
+    """
+    Heuristic pattern detection (independent of BullishPatternDetector):
+      - ASCENDING_TRIANGLE: 2+ equal highs (±3%) + rising lows
+      - BULL_FLAG: >20% prior move + shallow downward channel + decreasing volume
+      - HIGHER_LOW_ONLY: two or more rising lows with no full pattern
+      - NO_PATTERN: none of the above
+    """
+    if len(candles) < 10:
+        return 'NO_PATTERN'
+    recent  = candles[-15:] if len(candles) >= 15 else candles
+    highs   = [float(c.get('high',   c.get('close', 0))) for c in recent]
+    lows    = [float(c.get('low',    c.get('close', 0))) for c in recent]
+    closes  = [float(c.get('close',  0))                 for c in recent]
+    volumes = [float(c.get('volume', 0))                 for c in recent]
+
+    # Ascending Triangle
+    if len(highs) >= 6:
+        peak = max(highs[-6:])
+        equal_highs  = sum(1 for h in highs[-6:] if peak > 0 and abs(h - peak) / peak <= 0.03)
+        lows_rising  = sum(1 for i in range(1, min(len(lows), 6))
+                           if lows[-i] > lows[-i - 1] * 1.005) >= 2
+        if equal_highs >= 2 and lows_rising:
+            return 'ASCENDING_TRIANGLE'
+
+    # Bull Flag
+    if len(closes) >= 10 and closes[0] > 0:
+        early_move = (max(closes[:5]) - closes[0]) / closes[0] * 100
+        if early_move > 20:
+            last5 = closes[-5:]
+            if len(last5) >= 3:
+                correction = (last5[-1] - max(last5)) / max(last5) * 100 if max(last5) > 0 else 0
+                vol_dec    = (len(volumes) >= 5 and
+                              volumes[-5] > 0 and volumes[-1] < volumes[-5] * 0.8)
+                if correction > -15 and vol_dec:
+                    return 'BULL_FLAG'
+
+    # Higher Low Only
+    if len(lows) >= 4:
+        hl_count = sum(1 for i in range(1, len(lows)) if lows[i] > lows[i - 1] * 1.005)
+        if hl_count >= 2:
+            return 'HIGHER_LOW_ONLY'
+
+    return 'NO_PATTERN'
+
+
+def _compute_trendline_context(candles: list) -> str:
+    """
+    BELOW_RESISTANCE: last 3 local highs are each lower AND current price is
+                      at or below the last local high.
+    ABOVE_SUPPORT: last 3 local lows are each higher AND current price is
+                   at or above the last local low.
+    NEUTRAL otherwise.
+    """
+    if len(candles) < 10:
+        return 'NEUTRAL'
+    recent = candles[-20:] if len(candles) >= 20 else candles
+    highs  = [float(c.get('high',  c.get('close', 0))) for c in recent]
+    lows   = [float(c.get('low',   c.get('close', 0))) for c in recent]
+    closes = [float(c.get('close', 0))                  for c in recent]
+    if not closes:
+        return 'NEUTRAL'
+    current = closes[-1]
+
+    local_highs = [highs[i] for i in range(1, len(highs) - 1)
+                   if highs[i] > highs[i - 1] and highs[i] >= highs[i + 1]]
+    local_lows  = [lows[i]  for i in range(1, len(lows)  - 1)
+                   if lows[i]  < lows[i - 1]  and lows[i]  <= lows[i + 1]]
+
+    if len(local_highs) >= 3:
+        lh = local_highs[-3:]
+        if lh[0] > lh[1] > lh[2] and current < lh[-1] * 1.02:
+            return 'BELOW_RESISTANCE'
+
+    if len(local_lows) >= 3:
+        ll = local_lows[-3:]
+        if ll[0] < ll[1] < ll[2] and current > ll[-1] * 0.98:
+            return 'ABOVE_SUPPORT'
+
+    return 'NEUTRAL'
+
+
+def _compute_setup_quality(trend: str, hl_score: int, pattern: str, candles: list) -> int:
+    """
+    0–100 composite score across four equal dimensions (+25 each):
+      1. Trend–structure alignment
+      2. Structure clarity (|hl_score|)
+      3. Pattern clarity
+      4. Volume confirmation (rising volume in last 5 candles)
+    """
+    score = 0
+
+    # 1. Trend alignment
+    if trend == 'UPTREND' and hl_score > 0:
+        score += 25
+    elif trend == 'DOWNTREND' and hl_score < 0:
+        score += 25
+    elif trend == 'NEUTRAL' and abs(hl_score) <= 2:
+        score += 12
+
+    # 2. Structure clarity
+    score += min(int(abs(hl_score) * 2.5), 25)
+
+    # 3. Pattern clarity
+    pattern_pts = {
+        'ASCENDING_TRIANGLE': 25,
+        'BULL_FLAG':          20,
+        'HIGHER_LOW_ONLY':    10,
+        'NO_PATTERN':          0,
+    }
+    score += pattern_pts.get(pattern, 0)
+
+    # 4. Volume confirmation
+    if candles and len(candles) >= 5:
+        vols = [float(c.get('volume', 0)) for c in candles[-5:] if c]
+        if len(vols) >= 3 and vols[0] > 0:
+            if vols[-1] > vols[0] * 1.1:
+                score += 25
+            else:
+                score += 10
+
+    return min(100, score)
+
+
+def compute_truth_layer(candle_data: Optional[list],
+                        token_data: dict,
+                        chart_data: Optional[dict] = None) -> dict:
+    """
+    Run all 5 Truth Layer checks on the provided candle data.
+    Returns a dict with keys matching DeferAuditLog columns.
+    Safe to call with None / empty candle_data — returns neutral defaults.
+    """
+    if not candle_data:
+        return {
+            'truth_trend':             'NEUTRAL',
+            'truth_hl_score':          0,
+            'truth_support_proximity': False,
+            'truth_pattern':           'NO_PATTERN',
+            'truth_trendline_context': 'NEUTRAL',
+            'setup_quality_score':     0,
+        }
+
+    closes = [float(c.get('close', 0)) for c in candle_data if c]
+
+    trend   = _compute_trend(closes)
+    hl_sc   = _compute_hl_score(candle_data)
+    sup_prx = _compute_support_proximity(token_data, chart_data)
+    pattern = _compute_pattern(candle_data)
+    tl_ctx  = _compute_trendline_context(candle_data)
+    quality = _compute_setup_quality(trend, hl_sc, pattern, candle_data)
+
+    return {
+        'truth_trend':             trend,
+        'truth_hl_score':          hl_sc,
+        'truth_support_proximity': sup_prx,
+        'truth_pattern':           pattern,
+        'truth_trendline_context': tl_ctx,
+        'setup_quality_score':     quality,
+    }
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Main audit logger class
+# ─────────────────────────────────────────────────────────────────────────────
+
+class DeferAuditLogger:
+    """
+    Records Stage 3 / Stage 4 defer events, tracks simulated outcomes,
+    and sends a daily Telegram accuracy report.
+
+    log_defer()             — synchronous; called inline at each defer site
+    run_outcome_checker_loop() — async background task (every 30 min)
+    send_defer_accuracy_report() — async; sends daily Telegram report
+    get_hourly_accuracy_snippet() — synchronous; one-line string for hourly report
+    """
+
+    _instance: Optional['DeferAuditLogger'] = None
+
+    @classmethod
+    def get_instance(cls) -> 'DeferAuditLogger':
+        if cls._instance is None:
+            cls._instance = cls()
+        return cls._instance
+
+    def __init__(self):
+        self._telegram_token = os.environ.get('TELEGRAM_BOT_TOKEN', '')
+        self._admin_channel  = '-1002792384211'
+
+    # ── Public: synchronous log call ─────────────────────────────────────────
+
+    def log_defer(self,
+                  token_data:  dict,
+                  candle_data: Optional[list],
+                  defer_reason: str,
+                  defer_type:  str,
+                  chart_data:  Optional[dict] = None) -> None:
+        """
+        Write one row to defer_audit_log.
+        Silently swallows all exceptions — never raises.
+
+        defer_type: 'FK' | 'DT' | 'S4'
+        """
+        try:
+            from app import db
+            from models import DeferAuditLog
+
+            token_address = (token_data.get('address') or
+                             token_data.get('mint') or
+                             token_data.get('token_address') or '')
+            token_name    = token_data.get('name', 'Unknown') or 'Unknown'
+            price         = float(token_data.get('price') or
+                                  token_data.get('price_usd') or 0)
+            age_hours     = float(token_data.get('age_hours') or
+                                  (float(token_data.get('age_minutes') or 0) / 60))
+            lifecycle     = (token_data.get('token_stage') or
+                             token_data.get('lifecycle_stage') or
+                             token_data.get('chart_stage') or 'unknown')
+            dex_url       = (f"https://dexscreener.com/solana/{token_address}"
+                             if token_address else '')
+
+            # Bot expectations
+            bot_pattern = str(token_data.get('confirmed_pattern') or
+                              token_data.get('bullish_pattern_detected') or '') or None
+            bot_trend   = str(token_data.get('trend_direction') or
+                              token_data.get('chart_trend') or '') or None
+
+            # Defer trigger detail — prefer already-computed falling_knife_analysis
+            defer_detail = token_data.get('falling_knife_analysis')
+            if defer_detail is None and defer_type == 'DT':
+                defer_detail = {
+                    'age_minutes':     float(token_data.get('age_minutes') or age_hours * 60),
+                    'prior_pump_pct':  float(token_data.get('prior_pump_pct') or 0),
+                }
+
+            # Truth Layer — fresh independent assessment
+            truth = compute_truth_layer(candle_data, token_data, chart_data)
+
+            # Candle snapshot (cap at 30 candles)
+            candles_snap = None
+            if candle_data:
+                candles_snap = candle_data[-30:] if len(candle_data) > 30 else candle_data
+
+            record = DeferAuditLog(
+                token_address          = token_address[:64],
+                token_name             = token_name[:200],
+                price_at_defer         = price if price > 0 else None,
+                age_hours              = age_hours,
+                lifecycle_stage        = lifecycle[:80],
+                dexscreener_url        = dex_url[:200],
+                bot_lifecycle_stage    = lifecycle[:80],
+                bot_pattern_detected   = (bot_pattern[:120] if bot_pattern else None),
+                bot_trend_assessment   = (bot_trend[:80] if bot_trend else None),
+                defer_type             = defer_type[:10],
+                defer_reason           = (defer_reason or '')[:2000],
+                defer_detail_json      = defer_detail,
+                truth_trend            = truth['truth_trend'],
+                truth_hl_score         = truth['truth_hl_score'],
+                truth_support_proximity= truth['truth_support_proximity'],
+                truth_pattern          = truth['truth_pattern'],
+                truth_trendline_context= truth['truth_trendline_context'],
+                setup_quality_score    = truth['setup_quality_score'],
+                candles_json           = candles_snap,
+            )
+            db.session.add(record)
+            db.session.commit()
+            logger.debug("[DeferAudit] Logged %s defer for %s (%s…)",
+                         defer_type, token_name, token_address[:8])
+        except Exception as exc:
+            logger.debug("[DeferAudit] log_defer non-fatal: %s", exc)
+            try:
+                from app import db
+                db.session.rollback()
+            except Exception:
+                pass
+
+    # ── Async: outcome tracking loop ─────────────────────────────────────────
+
+    async def run_outcome_checker_loop(self) -> None:
+        """Background task: check pending outcomes every 30 minutes."""
+        logger.info("[DeferAudit] Outcome checker loop started (30-min interval)")
+        while True:
+            try:
+                await self._check_pending_outcomes()
+            except Exception as exc:
+                logger.debug("[DeferAudit] Outcome checker loop error: %s", exc)
+            await asyncio.sleep(1800)
+
+    async def _check_pending_outcomes(self) -> None:
+        """Fetch current prices for unresolved records, apply MODE B simulation."""
+        try:
+            from app import db
+            from models import DeferAuditLog
+
+            now     = datetime.utcnow()
+            cutoff  = now - timedelta(hours=4)   # records at least 4h old get final verdict
+
+            pending = db.session.query(DeferAuditLog).filter(
+                DeferAuditLog.verdict.is_(None),
+                DeferAuditLog.token_address.isnot(None),
+                DeferAuditLog.price_at_defer.isnot(None),
+            ).all()
+
+            for record in pending:
+                try:
+                    current_price = await self._fetch_current_price(record.token_address)
+                    if not current_price:
+                        continue
+
+                    tracking = list(record.tracking_prices_json or [])
+                    tracking.append({'ts': now.isoformat(), 'price': current_price})
+                    record.tracking_prices_json = tracking
+
+                    # Apply final verdict only after 4+ hours of tracking
+                    age_h = (now - record.created_at).total_seconds() / 3600
+                    if age_h >= 4.0 and len(tracking) >= 2:
+                        self._compute_verdict(record)
+
+                    db.session.commit()
+                except Exception as rec_exc:
+                    logger.debug("[DeferAudit] Record %s update error: %s", record.id, rec_exc)
+                    db.session.rollback()
+
+        except Exception as exc:
+            logger.debug("[DeferAudit] _check_pending_outcomes error: %s", exc)
+
+    async def _fetch_current_price(self, token_address: str) -> Optional[float]:
+        """Try DexPaprika first, fall back to DexScreener."""
+        # DexPaprika
+        try:
+            from dexpaprika_adapter import dexpaprika
+            price_data = await dexpaprika.get_token_price(token_address)
+            if price_data and float(price_data.get('price_usd', 0)) > 0:
+                return float(price_data['price_usd'])
+        except Exception:
+            pass
+
+        # DexScreener fallback
+        try:
+            async with aiohttp.ClientSession(
+                timeout=aiohttp.ClientTimeout(total=10)
+            ) as session:
+                url = f"https://api.dexscreener.com/latest/dex/tokens/{token_address}"
+                async with session.get(url) as resp:
+                    if resp.status == 200:
+                        data  = await resp.json()
+                        pairs = data.get('pairs') or []
+                        if pairs:
+                            p = float(pairs[0].get('priceUsd', 0) or 0)
+                            if p > 0:
+                                return p
+        except Exception:
+            pass
+
+        return None
+
+    def _compute_verdict(self, record) -> None:
+        """
+        Apply simplified MODE B simulation over all tracked prices.
+        Sets simulated_max_roi, simulated_exit_roi, verdict, root_causes_json,
+        and verdict_detail on the record object (caller commits).
+        """
+        tracking = record.tracking_prices_json or []
+        entry    = record.price_at_defer
+        if not entry or entry <= 0 or len(tracking) < 2:
+            return
+
+        prices = [float(p['price']) for p in tracking if p.get('price', 0) > 0]
+        if not prices:
+            return
+
+        rois = [(p / entry - 1) * 100 for p in prices]
+        max_roi = max(rois)
+        min_roi = min(rois)
+
+        # Simulate MODE B exit walk-through
+        position   = 1.0
+        exit_roi   = 0.0
+        tp1_hit    = False
+        tp2_hit    = False
+
+        for i, roi in enumerate(rois):
+            if position <= 0:
+                break
+
+            # TP1: sell 30% at +20%
+            if not tp1_hit and roi >= 20:
+                tp1_hit  = True
+                exit_roi += 0.30 * roi
+                position -= 0.30
+
+            # TP2: sell 25% at +55%
+            if tp1_hit and not tp2_hit and roi >= 55:
+                tp2_hit  = True
+                exit_roi += 0.25 * roi
+                position -= 0.25
+
+            # SL: -15% if TP1 never hit
+            if not tp1_hit and roi <= -15:
+                exit_roi += position * roi
+                position  = 0
+                break
+
+            # Breakeven stop if TP1 hit but TP2 not yet
+            if tp1_hit and not tp2_hit and roi <= 0:
+                exit_roi += position * 0   # exit at breakeven
+                position  = 0
+                break
+
+            # Trailing -10% from peak after TP2
+            if tp2_hit:
+                peak = max(rois[:i + 1])
+                if roi <= peak - 10:
+                    exit_roi += position * roi
+                    position  = 0
+                    break
+
+        # Any remaining position exits at last price
+        if position > 0:
+            exit_roi += position * rois[-1]
+
+        record.simulated_max_roi  = round(max_roi, 2)
+        record.simulated_exit_roi = round(exit_roi, 2)
+
+        # Verdict
+        if max_roi >= 20:
+            record.verdict = 'WINNER_MISSED'
+        elif max_roi < 10 and min_roi < -10:
+            record.verdict = 'CORRECT_BLOCK'
+        else:
+            record.verdict = 'UNCLEAR'
+
+        # Root causes
+        causes: List[str] = []
+        if record.verdict == 'WINNER_MISSED':
+            bullish_stages = {
+                'accumulation', 'shakeout', 'pre_breakout_pressure',
+                'pre_breakout', 'breakout', 'launch',
+            }
+            bot_stage = (record.bot_lifecycle_stage or '').lower()
+            truth_trend = record.truth_trend or ''
+            truth_tl    = record.truth_trendline_context or ''
+            truth_pat   = record.truth_pattern or ''
+
+            if truth_trend == 'DOWNTREND' and bot_stage in bullish_stages:
+                causes.append('STAGE1_MISCLASSIFICATION')
+            if truth_tl == 'BELOW_RESISTANCE':
+                causes.append('TREND_CONFLICT')
+            if truth_pat not in ('NO_PATTERN', ''):
+                causes.append('STAGE3_TOO_STRICT')
+            if not causes:
+                causes.append('PATTERN_MISSED')
+        else:
+            causes.append('CORRECT_DECISION')
+
+        record.root_causes_json = causes
+        record.verdict_detail   = (
+            f"max={max_roi:.1f}% exit={exit_roi:.1f}% "
+            f"trend={record.truth_trend} pat={record.truth_pattern} "
+            f"tl={record.truth_trendline_context}"
+        )
+
+    # ── Async: daily Telegram report ─────────────────────────────────────────
+
+    async def send_defer_accuracy_report(self) -> None:
+        """
+        Send a daily accuracy report to the admin Telegram channel:
+        - Summary % breakdown (correct / missed / unclear)
+        - Per-defer-type accuracy
+        - Root cause frequency
+        - Top 5 WINNER_MISSED with candlestick chart images
+        """
+        try:
+            from app import db
+            from models import DeferAuditLog
+
+            since   = datetime.utcnow() - timedelta(hours=24)
+            records = db.session.query(DeferAuditLog).filter(
+                DeferAuditLog.created_at >= since,
+                DeferAuditLog.verdict.isnot(None),
+            ).all()
+
+            if not records:
+                await self._send_text(
+                    "📋 DEFER ACCURACY REPORT (24h)\n\n"
+                    "No outcomes resolved yet. Records accumulate over 4 hours of tracking."
+                )
+                return
+
+            total   = len(records)
+            correct = [r for r in records if r.verdict == 'CORRECT_BLOCK']
+            missed  = [r for r in records if r.verdict == 'WINNER_MISSED']
+            unclear = [r for r in records if r.verdict == 'UNCLEAR']
+
+            cb_pct = len(correct) / total * 100
+            wm_pct = len(missed)  / total * 100
+            un_pct = len(unclear) / total * 100
+
+            # Per defer type
+            type_names = {'FK': 'Falling Knife', 'DT': 'Dead Token', 'S4': 'Entry Timing'}
+            type_lines = []
+            for dt in ('FK', 'DT', 'S4'):
+                dt_recs = [r for r in records if r.defer_type == dt]
+                if not dt_recs:
+                    continue
+                dt_total = len(dt_recs)
+                dt_wm    = sum(1 for r in dt_recs if r.verdict == 'WINNER_MISSED')
+                dt_cb    = sum(1 for r in dt_recs if r.verdict == 'CORRECT_BLOCK')
+                wm_rate  = dt_wm / dt_total * 100
+                flag     = ' ⚠️' if wm_rate > 25 else ''
+                type_lines.append(
+                    f"{type_names.get(dt, dt)}: {dt_total} | "
+                    f"✅ Correct {dt_cb} ({dt_cb/dt_total*100:.0f}%) | "
+                    f"❌ Missed {dt_wm} ({wm_rate:.0f}%){flag}"
+                )
+
+            # Root cause counts
+            cause_counts: Dict[str, int] = {}
+            for r in missed:
+                for cause in (r.root_causes_json or []):
+                    cause_counts[cause] = cause_counts.get(cause, 0) + 1
+            cause_lines = [
+                f"  {k}: {v}"
+                for k, v in sorted(cause_counts.items(), key=lambda x: x[1], reverse=True)
+            ]
+
+            summary = (
+                f"📋 DEFER ACCURACY REPORT (24h)\n\n"
+                f"Resolved:          {total}\n"
+                f"✅ Correct Block:  {len(correct)} ({cb_pct:.0f}%)\n"
+                f"❌ Winner Missed:  {len(missed)}  ({wm_pct:.0f}%)\n"
+                f"❓ Unclear:        {len(unclear)} ({un_pct:.0f}%)\n\n"
+                f"━━ By Defer Type ━━\n"
+                + "\n".join(type_lines) +
+                "\n\n━━ Root Causes (missed winners) ━━\n"
+                + ("\n".join(cause_lines) if cause_lines else "  None")
+                + "\n\n🔍 Top 5 false positives below..."
+            )
+            await self._send_text(summary)
+
+            # Top 5 WINNER_MISSED ordered by simulated_max_roi
+            top5 = sorted(missed, key=lambda r: r.simulated_max_roi or 0, reverse=True)[:5]
+            for r in top5:
+                caption = (
+                    f"❌ WINNER MISSED: {r.token_name}\n"
+                    f"Deferred as: {r.defer_type} — {(r.defer_reason or '')[:80]}\n"
+                    f"Truth: {r.truth_trend} | {r.truth_pattern} | "
+                    f"{r.truth_trendline_context}\n"
+                    f"Sim max ROI: +{r.simulated_max_roi:.0f}% | "
+                    f"Quality: {r.setup_quality_score}/100\n"
+                    f"Root: {', '.join(r.root_causes_json or [])}\n"
+                    f"{r.dexscreener_url or ''}"
+                )
+                if r.candles_json:
+                    chart = self._render_candle_chart(
+                        r.candles_json, r.token_name or '', r.defer_type or ''
+                    )
+                    if chart:
+                        await self._send_photo(chart, caption)
+                        continue
+                await self._send_text(caption)
+
+        except Exception as exc:
+            logger.error("[DeferAudit] send_defer_accuracy_report error: %s", exc, exc_info=True)
+
+    # ── Synchronous: hourly snippet ───────────────────────────────────────────
+
+    def get_hourly_accuracy_snippet(self) -> str:
+        """
+        Returns a one-line summary for the Berlin hourly report.
+        Example:
+          🎯 Defer accuracy (24h, 12 resolved): ✅ 75% correct | ❌ 17% false positive | ❓ 8% unclear
+        Returns empty string if no resolved records or on error.
+        """
+        try:
+            from app import db
+            from models import DeferAuditLog
+
+            since   = datetime.utcnow() - timedelta(hours=24)
+            records = db.session.query(DeferAuditLog).filter(
+                DeferAuditLog.created_at >= since,
+                DeferAuditLog.verdict.isnot(None),
+            ).all()
+
+            if not records:
+                return ""
+
+            total   = len(records)
+            correct = sum(1 for r in records if r.verdict == 'CORRECT_BLOCK')
+            missed  = sum(1 for r in records if r.verdict == 'WINNER_MISSED')
+            unclear = sum(1 for r in records if r.verdict == 'UNCLEAR')
+
+            c_pct = correct / total * 100
+            m_pct = missed  / total * 100
+            u_pct = unclear / total * 100
+
+            flag = " ⚠️" if m_pct > 25 else ""
+            return (
+                f"🎯 Defer accuracy (24h, {total} resolved): "
+                f"✅ {c_pct:.0f}% correct | "
+                f"❌ {m_pct:.0f}% false positive | "
+                f"❓ {u_pct:.0f}% unclear{flag}"
+            )
+        except Exception:
+            return ""
+
+    # ── Private Telegram helpers ──────────────────────────────────────────────
+
+    async def _send_text(self, text: str) -> bool:
+        if not self._telegram_token:
+            return False
+        try:
+            url = f"https://api.telegram.org/bot{self._telegram_token}/sendMessage"
+            payload = {
+                'chat_id': self._admin_channel,
+                'text': text[:4096],
+                'disable_web_page_preview': True,
+            }
+            async with aiohttp.ClientSession(
+                timeout=aiohttp.ClientTimeout(total=10)
+            ) as session:
+                async with session.post(url, json=payload) as resp:
+                    return resp.status == 200
+        except Exception as exc:
+            logger.debug("[DeferAudit] _send_text error: %s", exc)
+            return False
+
+    async def _send_photo(self, photo_bytes: bytes, caption: str) -> bool:
+        if not self._telegram_token or not photo_bytes:
+            return False
+        try:
+            url  = f"https://api.telegram.org/bot{self._telegram_token}/sendPhoto"
+            data = aiohttp.FormData()
+            data.add_field('chat_id', self._admin_channel)
+            data.add_field('caption', caption[:1024])
+            data.add_field('photo', photo_bytes,
+                           filename='chart.png', content_type='image/png')
+            async with aiohttp.ClientSession(
+                timeout=aiohttp.ClientTimeout(total=20)
+            ) as session:
+                async with session.post(url, data=data) as resp:
+                    return resp.status == 200
+        except Exception as exc:
+            logger.debug("[DeferAudit] _send_photo error: %s", exc)
+            return False
+
+    # ── Private chart renderer ────────────────────────────────────────────────
+
+    def _render_candle_chart(self,
+                             candles_json: list,
+                             token_name:   str,
+                             defer_type:   str) -> Optional[bytes]:
+        """
+        Render a simple dark-mode OHLCV candlestick chart via matplotlib.
+        Returns PNG bytes or None on failure.
+        """
+        try:
+            import matplotlib
+            matplotlib.use('Agg')
+            import matplotlib.pyplot as plt
+
+            candles = (candles_json[-30:] if len(candles_json) > 30 else candles_json)
+            if len(candles) < 3:
+                return None
+
+            o_vals = [float(c.get('open',   c.get('close', 0))) for c in candles]
+            h_vals = [float(c.get('high',   c.get('close', 0))) for c in candles]
+            l_vals = [float(c.get('low',    c.get('close', 0))) for c in candles]
+            c_vals = [float(c.get('close',  0))                  for c in candles]
+
+            fig, ax = plt.subplots(figsize=(10, 5))
+            fig.patch.set_facecolor('#1a1a2e')
+            ax.set_facecolor('#1a1a2e')
+
+            for i, (o, h, l, c) in enumerate(zip(o_vals, h_vals, l_vals, c_vals)):
+                color = '#00b894' if c >= o else '#d63031'
+                ax.bar(i, abs(c - o), bottom=min(o, c), color=color, width=0.7, alpha=0.9)
+                ax.plot([i, i], [l, h], color=color, linewidth=0.8)
+
+            ax.set_title(
+                f"{token_name[:40]} — {defer_type} defer",
+                color='white', fontsize=9, pad=8
+            )
+            ax.tick_params(colors='#aaaaaa', labelsize=7)
+            for spine in ('bottom', 'left'):
+                ax.spines[spine].set_color('#333')
+            ax.spines['top'].set_visible(False)
+            ax.spines['right'].set_visible(False)
+            plt.tight_layout()
+
+            buf = io.BytesIO()
+            plt.savefig(buf, format='png', dpi=120, bbox_inches='tight',
+                        facecolor='#1a1a2e')
+            plt.close(fig)
+            buf.seek(0)
+            return buf.getvalue()
+        except Exception as exc:
+            logger.debug("[DeferAudit] Chart render error: %s", exc)
+            return None
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+# Module-level singleton — import this everywhere
+# ─────────────────────────────────────────────────────────────────────────────
+defer_audit_logger = DeferAuditLogger()

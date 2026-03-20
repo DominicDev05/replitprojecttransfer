@@ -48,7 +48,13 @@ try:
     STRUCTURE_GATE_AVAILABLE = True
 except ImportError:
     STRUCTURE_GATE_AVAILABLE = False
-    logger.warning("⚠️ structure_gate not available - Wyckoff-lite detection disabled")
+
+try:
+    from defer_audit_system import defer_audit_logger
+    DEFER_AUDIT_AVAILABLE = True
+except ImportError:
+    DEFER_AUDIT_AVAILABLE = False
+    defer_audit_logger = None
 
 try:
     from continuation_gate import continuation_gate, ContinuationDecision
@@ -862,6 +868,11 @@ class EntryGates:
                         metrics_db.add_rejection_reason('STAGE3_FK')
                     except Exception:
                         pass
+                if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
+                    try:
+                        defer_audit_logger.log_defer(token_data, candle_data, falling_knife_reason, 'FK', chart_data)
+                    except Exception:
+                        pass
             else:
                 # Shouldn't happen but handle hard block case
                 hard_block_reasons.append(falling_knife_reason)
@@ -1030,6 +1041,11 @@ class EntryGates:
                     try:
                         metrics_db.add_rejection_reason('STAGE3_REAL_FLAG')
                         metrics_db.add_rejection_reason('STAGE3_DT')
+                    except Exception:
+                        pass
+                if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
+                    try:
+                        defer_audit_logger.log_defer(token_data, candle_data, _dt_reason, 'DT', chart_data)
                     except Exception:
                         pass
             
@@ -5032,6 +5048,11 @@ class EntryGates:
                             metrics_db.add_rejection_reason('STAGE3_FK')
                         except Exception:
                             pass
+                    if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
+                        try:
+                            defer_audit_logger.log_defer(token_data, candle_data, _fk_reason, 'FK', chart_data)
+                        except Exception:
+                            pass
                     return {
                         'passed': False,
                         'defer_reason': f"STAGE3_REAL_FLAG: {_fk_reason}",
@@ -5056,19 +5077,25 @@ class EntryGates:
             # Spec: age > 90 min AND never achieved >= 15% pump from range.
             # volume_score dependency removed — spec does not mention volume here.
             if age_min > 90 and prior_pump_pct < 15:
+                _dt_pipeline_reason = (
+                    f"STAGE3_REAL_FLAG: Dead token — age {age_min:.0f}min, no significant "
+                    f"pump ({prior_pump_pct:.0f}% max move from range). "
+                    f"No catalyst present — re-check in 60s."
+                )
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
                         metrics_db.add_rejection_reason('STAGE3_REAL_FLAG')
                         metrics_db.add_rejection_reason('STAGE3_DT')
                     except Exception:
                         pass
+                if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
+                    try:
+                        defer_audit_logger.log_defer(token_data, candle_data, _dt_pipeline_reason, 'DT', chart_data)
+                    except Exception:
+                        pass
                 return {
                     'passed': False,
-                    'defer_reason': (
-                        f"STAGE3_REAL_FLAG: Dead token — age {age_min:.0f}min, no significant "
-                        f"pump ({prior_pump_pct:.0f}% max move from range). "
-                        f"No catalyst present — re-check in 60s."
-                    ),
+                    'defer_reason': _dt_pipeline_reason,
                     'defer_resume_stage': 3,
                     'entry_score': 0,
                     'signal_tier': 'DEFER',
@@ -5214,6 +5241,11 @@ class EntryGates:
                     f"STAGE4_ENTRY_TIMING: No SUPPORT/BREAKOUT/TREND trigger found "
                     f"(score={total_score}/100). Re-check in 30s for entry window."
                 )
+                if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
+                    try:
+                        defer_audit_logger.log_defer(token_data, candle_data, _defer_msg, 'S4', chart_data)
+                    except Exception:
+                        pass
                 return {
                     'passed': False,
                     'defer_reason': _defer_msg,

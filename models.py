@@ -1508,3 +1508,63 @@ class ExitCohortPenalties(db.Model):
         Index('idx_cohort_sample_size', 'sample_size'),
         Index('idx_cohort_rsi_momentum', 'rsi_zone', 'momentum_state'),
     )
+
+
+class DeferAuditLog(db.Model):
+    """
+    Task #13: Defer Audit System + Truth Layer
+    Records every Stage 3 (FK / DT) and Stage 4 (entry-timing) defer with:
+    - Numeric trigger detail captured at defer time
+    - 5-check Truth Layer: independent market assessment at defer moment
+    - Bot expectation fields (Expectation vs Reality comparison)
+    - Setup quality score (0-100)
+    - Simulated MODE B outcome (filled by background checker)
+    """
+    __tablename__ = 'defer_audit_log'
+
+    id = db.Column(db.Integer, primary_key=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+
+    # Token identification
+    token_address = db.Column(db.String(64), nullable=False)
+    token_name = db.Column(db.String(200))
+    price_at_defer = db.Column(db.Float)
+    age_hours = db.Column(db.Float)
+    lifecycle_stage = db.Column(db.String(80))
+    dexscreener_url = db.Column(db.String(200))
+
+    # Bot expectation at defer time
+    bot_lifecycle_stage = db.Column(db.String(80))
+    bot_pattern_detected = db.Column(db.String(120))
+    bot_trend_assessment = db.Column(db.String(80))
+
+    # Defer classification
+    defer_type = db.Column(db.String(10))   # 'FK', 'DT', 'S4'
+    defer_reason = db.Column(db.Text)
+    defer_detail_json = db.Column(JSONB)    # falling_knife_analysis dict
+
+    # Truth Layer (5 independent checks — computed fresh at defer time)
+    truth_trend = db.Column(db.String(20))               # UPTREND / DOWNTREND / NEUTRAL
+    truth_hl_score = db.Column(db.Integer)               # -10 to +10
+    truth_support_proximity = db.Column(db.Boolean)
+    truth_pattern = db.Column(db.String(60))             # NO_PATTERN / ASCENDING_TRIANGLE / BULL_FLAG / HIGHER_LOW_ONLY
+    truth_trendline_context = db.Column(db.String(30))   # BELOW_RESISTANCE / ABOVE_SUPPORT / NEUTRAL
+    setup_quality_score = db.Column(db.Integer)          # 0-100
+
+    # Candle snapshot for chart rendering (last 30 candles)
+    candles_json = db.Column(JSONB)
+
+    # Outcome tracking (filled by background job over 4 hours)
+    tracking_prices_json = db.Column(JSONB)   # list of {ts, price} snapshots
+    simulated_max_roi = db.Column(db.Float)
+    simulated_exit_roi = db.Column(db.Float)
+    verdict = db.Column(db.String(25))        # WINNER_MISSED / CORRECT_BLOCK / UNCLEAR
+    root_causes_json = db.Column(JSONB)       # array of cause tags
+    verdict_detail = db.Column(db.Text)
+
+    __table_args__ = (
+        Index('idx_dal_created_at', 'created_at'),
+        Index('idx_dal_verdict', 'verdict'),
+        Index('idx_dal_defer_type', 'defer_type'),
+        Index('idx_dal_token_address', 'token_address'),
+    )

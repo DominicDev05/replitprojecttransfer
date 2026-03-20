@@ -128,6 +128,7 @@ from real_time_roi_tracker import roi_tracker
 from signal_ratio_manager import signal_ratio_manager
 import json
 import time
+from datetime import datetime
 
 # Configure logging FIRST before any logger calls
 logging.basicConfig(
@@ -219,6 +220,35 @@ def calculate_token_age_minutes(created_at, current_time_seconds=None) -> float:
         logger.warning(f"⚠️ Age calculation failed for {created_at}: {e}")
         return 0.0
 
+async def _run_defer_audit_loop(audit_logger) -> None:
+    """
+    Combined background task for the Defer Audit System:
+    - Every 30 min: fetch prices for pending records, apply MODE B simulation
+    - Daily at 8am Berlin: send accuracy Telegram report
+    """
+    from zoneinfo import ZoneInfo
+    BERLIN = ZoneInfo("Europe/Berlin")
+    last_daily_report_date = None
+
+    while True:
+        await asyncio.sleep(1800)
+
+        try:
+            await audit_logger._check_pending_outcomes()
+        except Exception:
+            pass
+
+        try:
+            now_berlin   = datetime.now(BERLIN)
+            today_key    = now_berlin.strftime('%Y-%m-%d')
+            is_report_hr = (now_berlin.hour == 8 and now_berlin.minute < 30)
+            if is_report_hr and last_daily_report_date != today_key:
+                last_daily_report_date = today_key
+                await audit_logger.send_defer_accuracy_report()
+        except Exception:
+            pass
+
+
 async def main():
     """Main bot loop"""
     # 🔥 CRITICAL FIX: Push Flask app context for database operations
@@ -235,7 +265,8 @@ async def main():
             MonitoringSession, SignalHistory, DiscoveredToken,
             TokenRejection, ExitSignal, PositionContext, HourlyStatistics,
             TelegramAuditLog, ProductionLog, TokenPerformance,
-            EntryChartPatterns, ExitChartPatterns, AIRejection
+            EntryChartPatterns, ExitChartPatterns, AIRejection,
+            DeferAuditLog
         )
         logger.info("✅ All database models imported")
         
@@ -421,6 +452,14 @@ async def main():
     from passive_learning_tracker import passive_learning_tracker
     asyncio.create_task(passive_learning_tracker.run())
     logger.info("✅ Passive learning tracker started - hourly post-exit tracking")
+
+    # Start Defer Audit System: outcome checker (30-min) + daily 8am Berlin report
+    try:
+        from defer_audit_system import defer_audit_logger as _defer_audit
+        asyncio.create_task(_run_defer_audit_loop(_defer_audit))
+        logger.info("✅ Defer Audit System started - outcome checker + daily 8am report")
+    except Exception as _da_err:
+        logger.warning(f"⚠️ Defer Audit System not started: {_da_err}")
 
     # Initialize components
     solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
