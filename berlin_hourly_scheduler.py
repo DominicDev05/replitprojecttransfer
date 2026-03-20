@@ -253,6 +253,8 @@ class BerlinHourlyScheduler:
         s1_defers = rejected_reasons.get('STAGE1_BAD_PHASE', 0)
         s2_defers = rejected_reasons.get('STAGE2_NO_PATTERN', 0)
         s3_defers = rejected_reasons.get('STAGE3_REAL_FLAG', 0)
+        s3_fk_defers = rejected_reasons.get('STAGE3_FK', 0)
+        s3_dt_defers = rejected_reasons.get('STAGE3_DT', 0)
         s4_defers = rejected_reasons.get('STAGE4_ENTRY_TIMING', 0)
         
         defer_text = (
@@ -262,9 +264,11 @@ class BerlinHourlyScheduler:
         )
         if s2_defers > 5:
             defer_text += " ⚠️"
+        defer_text += f"\nStage 3 (Real Red Flags):          {s3_defers}"
+        if s3_fk_defers > 0 or s3_dt_defers > 0:
+            defer_text += f"\n  ↳ Falling Knife: {s3_fk_defers} | Dead Token: {s3_dt_defers}"
         defer_text += (
-            f"\nStage 3 (Real Red Flags):          {s3_defers}\n"
-            f"Stage 4 (Entry Timing):            {s4_defers}\n"
+            f"\nStage 4 (Entry Timing):            {s4_defers}\n"
         )
         
         # Auto-detect bottleneck
@@ -309,22 +313,28 @@ class BerlinHourlyScheduler:
         
         # ── Section 7: TOP BLOCKING REASONS ───────────────────────────────────
         # Show top 2 non-stage reasons per stage group, simplified
+        _s3_sub_keys = ('STAGE3_FK', 'STAGE3_DT')
         other_reasons = {k: v for k, v in rejected_reasons.items()
                          if k not in ('STAGE1_BAD_PHASE', 'STAGE2_NO_PATTERN',
-                                      'STAGE3_REAL_FLAG', 'STAGE4_ENTRY_TIMING')}
+                                      'STAGE3_REAL_FLAG', 'STAGE4_ENTRY_TIMING') + _s3_sub_keys}
         blocking_lines = []
         if s2_defers > 0:
             blocking_lines.append(f"Stage 2:\n   • No pattern / low pressure: {s2_defers}")
         if s3_defers > 0:
-            # Show up to top 2 stage 3 sub-reasons if available
-            s3_sub = {k: v for k, v in other_reasons.items()
-                      if 'knife' in k.lower() or 'dead' in k.lower() or 'falling' in k.lower()}
-            if s3_sub:
-                top_s3 = sorted(s3_sub.items(), key=lambda x: x[1], reverse=True)[:2]
-                sub_lines = "\n".join(f"   • {k.split(':')[-1].strip()[:40]}: {v}" for k, v in top_s3)
+            # Use named STAGE3_FK / STAGE3_DT sub-counters first (Task #12);
+            # fall back to keyword scan for any legacy reason strings.
+            if s3_fk_defers > 0 or s3_dt_defers > 0:
+                sub_lines = f"   • Falling Knife: {s3_fk_defers}\n   • Dead Token: {s3_dt_defers}"
                 blocking_lines.append(f"Stage 3:\n{sub_lines}")
             else:
-                blocking_lines.append(f"Stage 3:\n   • Real flags / risk: {s3_defers}")
+                s3_sub = {k: v for k, v in other_reasons.items()
+                          if 'knife' in k.lower() or 'dead' in k.lower() or 'falling' in k.lower()}
+                if s3_sub:
+                    top_s3 = sorted(s3_sub.items(), key=lambda x: x[1], reverse=True)[:2]
+                    sub_lines = "\n".join(f"   • {k.split(':')[-1].strip()[:40]}: {v}" for k, v in top_s3)
+                    blocking_lines.append(f"Stage 3:\n{sub_lines}")
+                else:
+                    blocking_lines.append(f"Stage 3:\n   • Real flags / risk: {s3_defers}")
         if s4_defers > 0:
             blocking_lines.append(f"Stage 4:\n   • Not at entry level: {s4_defers}")
         if s1_defers > 0:

@@ -859,6 +859,7 @@ class EntryGates:
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
                         metrics_db.add_rejection_reason('STAGE3_REAL_FLAG')
+                        metrics_db.add_rejection_reason('STAGE3_FK')
                     except Exception:
                         pass
             else:
@@ -1028,6 +1029,7 @@ class EntryGates:
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
                         metrics_db.add_rejection_reason('STAGE3_REAL_FLAG')
+                        metrics_db.add_rejection_reason('STAGE3_DT')
                     except Exception:
                         pass
             
@@ -3360,60 +3362,103 @@ class EntryGates:
                 'has_higher_low': has_higher_low
             }
             
-            # 🔥 Mar 2026 (Task #9): CONFIRMED HIGHER-LOW STRUCTURE — shakeout exemption.
-            # If the token has 2+ confirmed Higher Lows in the last 10 candles AND the
-            # current dip is within the HL channel (price hasn't broken below the HL floor),
-            # this is a shakeout/retest within a developing uptrend — NOT a falling knife.
-            # Only genuine sustained lower-low sequences (no HL recovery) should trigger.
+            # 🆕 Task #12: TIGHTENED SHAKEOUT EXEMPTION — rising HL series required.
+            # Task #9 used 2+ any higher-lows anywhere in 10 candles. That was too
+            # permissive: a falling-knife token with minor dead-cat bounces (2 upward wicks)
+            # would pass, leading to Floki-style -35% losses.
+            # New requirements:
+            #   1. 3+ higher-lows (up from 2)
+            #   2. Each successive HL must be higher than the previous (genuinely rising series)
+            #   3. Current price above the HL floor within 3% tolerance
             hl_count = 0
             hl_prices = []
             for i in range(1, len(lows)):
                 if lows[i] > 0 and lows[i-1] > 0 and lows[i] > lows[i-1] * 1.01:
                     hl_count += 1
                     hl_prices.append(lows[i])
+
             in_shakeout_retest = False
-            if hl_count >= 2 and hl_prices:
-                # HL channel floor = the lowest of the confirmed HL prices
-                hl_floor = min(hl_prices)
-                current_close = closes[-1] if closes else 0
-                # Current price must be at or above the HL floor (±3% tolerance)
-                if current_close > 0 and current_close >= hl_floor * 0.97:
-                    in_shakeout_retest = True
+            if hl_count >= 3 and hl_prices:
+                # Verify HL series is genuinely rising (monotonically increasing)
+                is_rising_hl_series = all(
+                    hl_prices[j] >= hl_prices[j-1] * 1.005  # each HL at least 0.5% above previous
+                    for j in range(1, len(hl_prices))
+                )
+                if is_rising_hl_series:
+                    hl_floor = min(hl_prices)
+                    current_close = closes[-1] if closes else 0
+                    if current_close > 0 and current_close >= hl_floor * 0.97:
+                        in_shakeout_retest = True
+                        logger.info(
+                            f"   📐 [FALLING_KNIFE_GATE] {token_name}: Rising HL structure "
+                            f"({hl_count} HLs, floor={hl_floor:.6f}), close={current_close:.6f} "
+                            f"→ SHAKEOUT/RETEST exemption (genuine rising HL series)"
+                        )
+                else:
                     logger.info(
-                        f"   📐 [FALLING_KNIFE_GATE] {token_name}: HL structure detected "
-                        f"({hl_count} HLs, floor={hl_floor:.6f}), close={current_close:.6f} "
-                        f"→ SHAKEOUT/RETEST exemption (not a falling knife)"
+                        f"   ⚠️ [FALLING_KNIFE_GATE] {token_name}: {hl_count} HLs found but NOT "
+                        f"rising series (random bounces in downtrend) → exemption denied"
                     )
 
-            # Decision logic (ALIGNED WITH SPEC - Jan 28, 2026):
-            # Falling knife = 3+ lower-lows AND >5% drop in 5 candles
-            # Task #9: exempt tokens with confirmed HL structure (shakeout/retest)
+            # 🆕 Task #12: YOUNG TOKEN DOWNTREND OVERRIDE — bypass shakeout exemption.
+            # For tokens under 2 hours old that are in a clear dump (>15% 1h decline AND
+            # >20% below session high), the shakeout exemption is cancelled unconditionally.
+            # This directly prevents Floki-style entries: token dumps from launch ATH,
+            # has minor bounces that create HL-like patterns, but is NOT recovering.
+            if in_shakeout_retest:
+                _age_hours_fk = float(token_data.get('age_hours', 24) or 24)
+                _price_data_fk = token_data.get('price_data', {}) or {}
+                _h1_change_fk = float(
+                    (_price_data_fk.get('priceChange', {}) or {}).get('h1', 0) or 0
+                ) if _price_data_fk else 0
+                _session_high_fk = max(closes) if closes else 0
+                _current_close_fk = closes[-1] if closes else 0
+                _pct_from_high_fk = (
+                    (_current_close_fk - _session_high_fk) / _session_high_fk * 100
+                ) if _session_high_fk > 0 else 0
+                if _age_hours_fk < 2 and _h1_change_fk < -15 and _pct_from_high_fk < -20:
+                    in_shakeout_retest = False
+                    logger.warning(
+                        f"   🚨 [FALLING_KNIFE_GATE | YOUNG_DUMP_OVERRIDE] {token_name}: "
+                        f"age={_age_hours_fk:.1f}h, 1h={_h1_change_fk:.0f}%, "
+                        f"from_session_high={_pct_from_high_fk:.0f}% "
+                        f"→ shakeout exemption CANCELLED (young token dumping)"
+                    )
+
+            # 🆕 Task #12: STAGE-AWARE FAST-DROP THRESHOLD.
+            # Tokens in Accumulation or Shakeout lifecycle stages naturally pull back during
+            # consolidation. Using -5% for these stages causes excessive false positives.
+            # Apply a more permissive -8% threshold only for these specific stages.
+            # All other stages (Pre-Breakout, Breakout, Distribution) keep the strict -5%.
+            _token_stage_fk = str(token_data.get('token_stage', '') or '').lower()
+            if _token_stage_fk in ('accumulation', 'shakeout'):
+                fast_drop_threshold = -8.0  # More permissive for healthy consolidation dips
+            else:
+                fast_drop_threshold = self.config.get('falling_knife_fast_drop_threshold_pct', -5.0)
             falling_knife_threshold = self.config.get('falling_knife_lower_low_threshold', 3)
-            fast_drop_threshold = self.config.get('falling_knife_fast_drop_threshold_pct', -5.0)
-            
-            # SPEC: DEFER if 3+ lower-lows AND >5% drop (HL structure = exempt)
+
+            # SPEC: DEFER if 3+ lower-lows AND drop exceeds stage-aware threshold
+            # (HL rising series = shakeout exemption, unless young-token override fires)
             if lower_low_count >= falling_knife_threshold and price_change_pct < fast_drop_threshold:
                 if in_shakeout_retest:
                     logger.info(
                         f"   ✅ [FALLING_KNIFE_GATE | HL_EXEMPT] {token_name}: "
                         f"{lower_low_count} lower-lows / {price_change_pct:.1f}% drop BUT "
-                        f"{hl_count} confirmed HLs → shakeout retest, not a falling knife"
+                        f"{hl_count} rising HLs → shakeout retest, not a falling knife"
                     )
                 else:
                     reason = (
                         f"FALLING_KNIFE_DEFER: {lower_low_count} lower-lows, "
-                        f"falling {price_change_pct:.1f}% (HLs={hl_count}) - "
+                        f"falling {price_change_pct:.1f}% (stage={_token_stage_fk or 'unknown'}, "
+                        f"threshold={fast_drop_threshold}%, HLs={hl_count}) - "
                         f"waiting for bullish structure"
                     )
                     logger.warning(f"   🔪 [FALLING_KNIFE_GATE | DEFER] {token_name}: {reason}")
                     token_data['falling_knife_detected'] = True
                     return False, reason, True  # DEFER (not hard block)
-            
-            # 🔥 Mar 2026 (Task #9 rev2): Emergency fast-drop check — REQUIRES 3+ lower-lows.
-            # Previously fired on ANY >10% 5-candle drop (including healthy pullbacks from
-            # momentum moves and normal volatility).  Now requires the SAME sustained-decline
-            # threshold as the main gate (3+ lower-lows) to prevent deferring on sharp
-            # but recoverable pullbacks.  HL structure also exempts.
+
+            # Emergency fast-drop check — REQUIRES 3+ lower-lows (Task #9 rev2).
+            # HL rising-series exemption also applies here.
             if price_change_pct < -10 and lower_low_count >= falling_knife_threshold and not in_shakeout_retest:
                 reason = (
                     f"FALLING_KNIFE_FAST_DROP: Price falling {price_change_pct:.1f}% "
@@ -4502,6 +4547,24 @@ class EntryGates:
 
             # ── 1. SUPPORT (highest priority — best risk/reward) ──────────────────
             if _ctx == 'SUPPORT_ENTRY':
+                # 🆕 Task #12: YOUNG TOKEN DOWNTREND GATE — Support bounce in a dump is fake.
+                # If a token is < 3 hours old AND its 1h price change is < -12%, "near support"
+                # is NOT genuine support — it is just a temporary pause in an ongoing dump.
+                # The "support level" was identified from only a few candles of price history,
+                # making it unreliable. Route to DEFER so the token must prove stability first.
+                _age_s4 = float(token_data.get('age_hours', 24) or 24)
+                _price_data_s4 = token_data.get('price_data', {}) or {}
+                _h1_s4 = float(
+                    (_price_data_s4.get('priceChange', {}) or {}).get('h1', 0) or 0
+                ) if _price_data_s4 else 0
+                if _age_s4 < 3 and _h1_s4 < -12:
+                    _name_s4 = token_data.get('name', '?')
+                    logger.warning(
+                        f"   🚨 [STAGE4 | YOUNG_DOWNTREND_GATE] {_name_s4}: "
+                        f"age={_age_s4:.1f}h, 1h={_h1_s4:.0f}% — SUPPORT_ENTRY blocked "
+                        f"(young token downtrend, not genuine support) → DEFER"
+                    )
+                    return 'DEFER'
                 return 'SUPPORT'
 
             # ── 2. BREAKOUT ───────────────────────────────────────────────────────
@@ -4948,6 +5011,7 @@ class EntryGates:
                     if METRICS_DB_AVAILABLE and metrics_db:
                         try:
                             metrics_db.add_rejection_reason('STAGE3_REAL_FLAG')
+                            metrics_db.add_rejection_reason('STAGE3_FK')
                         except Exception:
                             pass
                     return {
@@ -4977,6 +5041,7 @@ class EntryGates:
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
                         metrics_db.add_rejection_reason('STAGE3_REAL_FLAG')
+                        metrics_db.add_rejection_reason('STAGE3_DT')
                     except Exception:
                         pass
                 return {
