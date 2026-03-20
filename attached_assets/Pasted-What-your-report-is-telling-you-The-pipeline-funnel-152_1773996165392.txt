@@ -1,0 +1,38 @@
+What your report is telling you
+The pipeline funnel:
+152 discovered → 75 passed volume → 65 passed security → 13 entered the pipeline → 2 signals sent.
+
+That last jump is fine. The real story is at Stage 3.
+
+Stage 3 = 65 defers with 13 tokens entering — that's ~5 rechecks per token on average per hour. Tokens that get Stage 3 deferred come back every 60 seconds. So 13 tokens × ~5 rechecks = 65. The system is just looping on the same tokens all hour, unable to clear Stage 3.
+
+Stage 2 = 0 defers — here's why that's misleading, not a good sign:
+Stage 2 only blocks when the pattern score is zero. But 7 of your 13 tokens are in Accumulation and 1 is in Shakeout — those two stages only need a pressure score above 45 to automatically pass Stage 2 with a Speculative tier score of 12. That bar is very easy to clear. Stage 2 is essentially not filtering accumulation/shakeout tokens at all right now. This means 8 of 13 tokens slide through Stage 2 on leniency, not on genuine bullish patterns.
+
+Floki: Looking at the chart — textbook pump-and-dump. The bot entered during a descending channel right after the ATH. The entry arrow in your screenshot is near the top of a dead-cat bounce inside a confirmed downtrend (the blue diagonal line is the descending resistance). Our Task #12 changes add a guard for exactly this (young token <2h, 1h change < -15%, >20% below session high → unconditional defer). That fix wasn't live when this report ran, so the 06:00 signal slipped through.
+
+The core problem you're identifying: 65 tokens are getting deferred at Stage 3, but you have no idea which are correct defers and which are false positives. The only way to know is to see the defer reason AND the outcome. Right now the system is a black box on this.
+
+The right solution: Shadow Mode + Defer Audit Log
+You're exactly right on the direction. The document you attached lays it out well. Manually reading per-token defer logs would be exhausting, but an automated version is very practical. Here's the system:
+
+Defer Audit Log — Every Stage 3 and Stage 4 defer gets saved to a database table with: token name, reason, price at defer time, token age, lifecycle stage, and timestamp
+Outcome Checker — A background job runs 90 minutes after each defer and fetches the token's current price. It calculates what happened: did the token pump (wrong defer) or dump/die (correct defer)?
+Daily Accuracy Report — Sent to Telegram every day, showing the last 24h of defers categorized as: correct blocks vs false positives, and breaking down which specific Stage 3 reason is the biggest source of false positives
+No changes to trading logic — This is purely observational. The system still trades normally. You just gain visibility.
+This directly answers your question "was that defer legit?" without any manual work. You'll see something like:
+
+📋 DEFER ACCURACY (last 24h)
+Falling Knife defers:  42 total
+  ✅ Correct (token dumped):   31 (74%)
+  ❌ False positive (pumped):   11 (26%)
+Dead Token defers:     28 total  
+  ✅ Correct:  25 (89%)
+  ❌ False:     3 (11%)
+Top false-positive reason: FALLING_KNIFE_DEFER
+→ 11 tokens pumped after being deferred as "falling knife"
+→ Average pump: +67% in 90 min after defer
+→ Recommendation: threshold may be too aggressive for Shakeout stage
+Once you have 3-5 days of that data, calibration becomes obvious — you'll see exactly which filter is wrong and by how much, without guessing.
+
+Should I plan this as the next task?
