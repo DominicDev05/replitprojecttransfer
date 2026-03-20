@@ -3370,11 +3370,15 @@ class EntryGates:
             # misclassified support-bounce entries where minor dead-cat bounces created
             # apparent HL structure within a clear sustained downtrend from launch ATH.
             _age_hours_fk = float(token_data.get('age_hours', 24) or 24)
-            _price_data_fk = token_data.get('price_data', {}) or {}
+            # Use the same priceChange lookup pattern as the rest of entry_gates.py:
+            # priceChange lives directly on token_data (or chart_data), not in a nested 'price_data' key.
+            _pdata_src_fk = token_data if token_data.get('priceChange') else token_data
             _h1_change_fk = float(
-                (_price_data_fk.get('priceChange', {}) or {}).get('h1', 0) or 0
-            ) if _price_data_fk else 0
-            _session_high_fk = max(closes) if closes else 0
+                (_pdata_src_fk.get('priceChange', {}) or {}).get('h1', 0) or 0
+            )
+            # Session high from ALL available candles (not just the last 10 used for pattern analysis)
+            _all_closes_fk = [float(c.get('close', 0)) for c in candle_data if c] if candle_data else []
+            _session_high_fk = max(_all_closes_fk) if _all_closes_fk else 0
             _current_close_fk = closes[-1] if closes else 0
             _pct_from_high_fk = (
                 (_current_close_fk - _session_high_fk) / _session_high_fk * 100
@@ -4560,10 +4564,12 @@ class EntryGates:
                 # making it unreliable. Route to DEFER with specific reason so the caller can
                 # surface "young token downtrend — not genuine support" to the user.
                 _age_s4 = float(token_data.get('age_hours', 24) or 24)
-                _price_data_s4 = token_data.get('price_data', {}) or {}
+                # priceChange sits directly on token_data (or chart_data) — same pattern
+                # used throughout entry_gates.py (see lines 1485-1486, 3516-3518 etc.)
+                _pdata_src_s4 = token_data if token_data.get('priceChange') else (chart_data or token_data)
                 _h1_s4 = float(
-                    (_price_data_s4.get('priceChange', {}) or {}).get('h1', 0) or 0
-                ) if _price_data_s4 else 0
+                    (_pdata_src_s4.get('priceChange', {}) or {}).get('h1', 0) or 0
+                )
                 if _age_s4 < 3 and _h1_s4 < -12:
                     _name_s4 = token_data.get('name', '?')
                     logger.warning(

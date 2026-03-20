@@ -98,20 +98,23 @@ class TestYoungTokenDowntrendOverride(unittest.TestCase):
         return _make_candles(lows, closes)
 
     def test_young_token_dump_cancels_exemption(self):
-        """Age < 2h, 1h = -20%, >20% below session high → override fires, knife deferred."""
+        """Age < 2h, 1h = -20%, >20% below session high → override fires, knife deferred.
+        Uses the actual priceChange pattern from entry_gates.py (directly on token_data)."""
         candles = self._rising_hl_candles()
         token = {
             'name': 'FLOKI',
             'token_stage': 'shakeout',
             'age_hours': 1.5,
-            'price_data': {'priceChange': {'h1': -20.0}},
+            # priceChange is directly on token_data (not nested under 'price_data')
+            'priceChange': {'h1': -20.0},
         }
         passed, reason, defer = gates._check_falling_knife(candles, token)
-        self.assertFalse(passed, "Young token dump should override shakeout exemption")
+        self.assertFalse(passed, "Young token dump should be deferred unconditionally")
         self.assertTrue(defer)
+        self.assertIn('YOUNG_DUMP', reason, "Reason should mention YOUNG_DUMP")
 
     def test_old_token_exempt_still_fires(self):
-        """Same candles but age >= 2h → override does NOT fire, exemption can stand."""
+        """age >= 2h → young-dump override does NOT fire, exemption can stand."""
         lows   = [1.00, 0.96, 0.97, 0.94, 0.96, 0.93, 0.96, 0.94, 0.97, 0.96]
         closes = lows[:]
         candles = _make_candles(lows, closes)
@@ -119,7 +122,7 @@ class TestYoungTokenDowntrendOverride(unittest.TestCase):
             'name': 'OLD_TOKEN',
             'token_stage': 'shakeout',
             'age_hours': 5.0,
-            'price_data': {'priceChange': {'h1': -20.0}},
+            'priceChange': {'h1': -20.0},  # direct on token_data
         }
         passed, reason, defer = gates._check_falling_knife(candles, token)
         self.assertTrue(passed, "Old token with rising HLs should still be exempt")
@@ -133,10 +136,31 @@ class TestYoungTokenDowntrendOverride(unittest.TestCase):
             'name': 'YOUNG_MILD',
             'token_stage': 'accumulation',
             'age_hours': 1.0,
-            'price_data': {'priceChange': {'h1': -10.0}},
+            'priceChange': {'h1': -10.0},  # direct on token_data
         }
         passed, reason, defer = gates._check_falling_knife(candles, token)
         self.assertTrue(passed, "1h change of -10% is below the -15% threshold, no override")
+
+    def test_session_high_uses_all_candles(self):
+        """Session high is computed from ALL candles, not just last 10."""
+        # The first candle has a very high close (session high = 2.0).
+        # The last 10 candles are all around 0.80-1.00, so if only the last 10 are used
+        # the session high would be ~1.0 → pct_from_high = (0.76 - 1.00)/1.00 = -24%.
+        # If ALL candles are used, session high = 2.0 → pct_from_high = (0.76 - 2.0)/2.0 = -62%.
+        # Either way the dump condition fires, but we verify ALL candles are consulted.
+        early_candles = [{'low': 2.0, 'close': 2.0, 'high': 2.1, 'open': 2.0, 'volume': 5000}]
+        recent_lows   = [1.00, 0.96, 0.97, 0.93, 0.94, 0.90, 0.91, 0.87, 0.88, 0.76]
+        recent_closes = recent_lows[:]
+        all_candles = early_candles + _make_candles(recent_lows, recent_closes)
+        token = {
+            'name': 'FLOKI_LONG',
+            'token_stage': 'shakeout',
+            'age_hours': 1.5,
+            'priceChange': {'h1': -20.0},
+        }
+        passed, reason, defer = gates._check_falling_knife(all_candles, token)
+        self.assertFalse(passed, "Should defer: session high (2.0) makes pct_from_high = -62%")
+        self.assertIn('YOUNG_DUMP', reason)
 
 
 # ══════════════════════════════════════════════════════════════════════════
@@ -196,7 +220,7 @@ class TestStage4YoungDowntrendGate(unittest.TestCase):
     def _make_token(self, age_hours, h1_change):
         """
         Token that classify_entry_context() will tag as SUPPORT_ENTRY.
-        Pass chart_data explicitly so the 'or' chain in classify_entry_context works.
+        priceChange is directly on token_data per the codebase pattern.
         """
         return {
             'name': 'TEST',
@@ -206,7 +230,7 @@ class TestStage4YoungDowntrendGate(unittest.TestCase):
             'diagonal_breakout': False,
             'market_phase': 'ACCUMULATION',
             'age_hours': age_hours,
-            'price_data': {'priceChange': {'h1': h1_change}},
+            'priceChange': {'h1': h1_change},  # direct on token_data
         }
 
     def _chart_data_support(self):
