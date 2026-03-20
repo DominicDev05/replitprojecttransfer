@@ -2104,8 +2104,9 @@ async def main():
                                     logger.warning(f"Signal deduplication check failed for {token_name}: {e}")
 
                                 # 📊 TASK #14: Log to Trade Audit System BEFORE Telegram send
-                                # Only for confirmed BUY signals — never LEARNING
-                                if signal_type == 'BUY':
+                                # decision == 'BUY' covers all signal categories (SNIPER/HIGH_CONVICTION/EARLY_ENTRY)
+                                # signal_type is the category string, not 'BUY' — use decision variable
+                                if decision == 'BUY':
                                     try:
                                         from defer_audit_system import defer_audit_logger as _trade_audit
                                         _candles = None

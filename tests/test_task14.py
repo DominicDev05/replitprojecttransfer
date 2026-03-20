@@ -583,5 +583,62 @@ class TestSignalFieldCapture(unittest.TestCase):
         self.assertAlmostEqual(kwargs['pressure_score'], 77.5, places=1)
 
 
+# ══════════════════════════════════════════════════════════════════════════════
+#  9. BUY hook regression: decision == 'BUY' gates log_trade_entry correctly
+# ══════════════════════════════════════════════════════════════════════════════
+
+class TestBuyHookDecisionGuard(unittest.TestCase):
+    """
+    Regression test: the start_bot.py hook must use `decision == 'BUY'` not
+    `signal_type == 'BUY'`.  In the BUY path signal_type is set to the
+    signal_category (SNIPER / HIGH_CONVICTION / EARLY_ENTRY), so checking
+    `signal_type == 'BUY'` would silently skip all real trades.
+    """
+
+    def test_start_bot_uses_decision_not_signal_type(self):
+        """
+        Source inspection: the BUY hook condition must reference `decision`
+        (or `signal_type_decision`) rather than `signal_type` for the gate.
+        """
+        import inspect
+        src_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'start_bot.py')
+        with open(src_path, 'r') as f:
+            src = f.read()
+
+        # Find the trade audit logging block
+        self.assertIn('TASK #14', src,
+                      "Trade audit block marker not found in start_bot.py")
+        self.assertIn('log_trade_entry', src,
+                      "log_trade_entry not called in start_bot.py")
+
+        # The guard must NOT rely on signal_type == 'BUY' (signal_type = signal_category)
+        import re
+        # Find lines in the TASK #14 block that contain the guard condition
+        block_match = re.search(
+            r'TASK #14.*?log_trade_entry', src, re.DOTALL
+        )
+        self.assertIsNotNone(block_match,
+                             "TASK #14 block with log_trade_entry not found")
+        block = block_match.group(0)
+        self.assertNotIn("signal_type == 'BUY'", block,
+                         "Hook uses signal_type == 'BUY' which is always False "
+                         "(signal_type is set to the signal_category, not 'BUY')")
+        # Must instead use decision == 'BUY'
+        self.assertIn("decision == 'BUY'", block,
+                      "Hook must use decision == 'BUY' to correctly gate logging")
+
+    def test_signal_type_set_to_category_in_buy_path(self):
+        """
+        Source inspection: confirms signal_type is assigned signal_category in BUY branch.
+        This is the root cause of the regression — log hook must use decision, not signal_type.
+        """
+        src_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), 'start_bot.py')
+        with open(src_path, 'r') as f:
+            src = f.read()
+        # signal_type = signal_category must be present in the BUY branch
+        self.assertIn('signal_type = signal_category', src,
+                      "signal_type is not set to signal_category — validate BUY path logic")
+
+
 if __name__ == '__main__':
     unittest.main()
