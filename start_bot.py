@@ -239,12 +239,18 @@ async def _run_defer_audit_loop(audit_logger) -> None:
             pass
 
         try:
+            await audit_logger.link_trade_outcomes()
+        except Exception:
+            pass
+
+        try:
             now_berlin   = datetime.now(BERLIN)
             today_key    = now_berlin.strftime('%Y-%m-%d')
             is_report_hr = (now_berlin.hour == 8 and now_berlin.minute < 30)
             if is_report_hr and last_daily_report_date != today_key:
                 last_daily_report_date = today_key
                 await audit_logger.send_defer_accuracy_report()
+                await audit_logger.send_trade_accuracy_report()
         except Exception:
             pass
 
@@ -2123,6 +2129,20 @@ async def main():
                                         watchlist_manager.remove_token(token_address, reason='BUY_SIGNAL_SENT')
                                     except Exception:
                                         pass
+
+                                    # 📊 TASK #14: Log to Trade Audit System
+                                    try:
+                                        from defer_audit_system import defer_audit_logger as _trade_audit
+                                        _candles = None
+                                        if chart_analysis:
+                                            _candles = chart_analysis.get('candles') or chart_analysis.get('candle_data')
+                                        if not _candles and super_ai_result:
+                                            _cpa = super_ai_result.get('chart_pattern_analysis') or {}
+                                            _candles = _cpa.get('candles') or _cpa.get('candle_data')
+                                        _trade_audit.log_trade_entry(token_data, _candles, chart_analysis)
+                                        logger.debug(f"[TradeAudit] Entry logged for {token_name}")
+                                    except Exception as _ta_err:
+                                        logger.debug(f"[TradeAudit] log_trade_entry non-fatal: {_ta_err}")
 
                                 if telegram_success:
                                     logger.info(f"📤 Telegram signal sent for {token_name}")

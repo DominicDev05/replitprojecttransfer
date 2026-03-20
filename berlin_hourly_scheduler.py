@@ -410,6 +410,14 @@ class BerlinHourlyScheduler:
         except Exception:
             defer_accuracy_snippet = ""
 
+        # ── Trade Audit accuracy snippet (Task #14) ───────────────────────────
+        trade_accuracy_snippet = ""
+        try:
+            from defer_audit_system import defer_audit_logger as _tal
+            trade_accuracy_snippet = _tal.get_hourly_trade_snippet()
+        except Exception:
+            trade_accuracy_snippet = ""
+
         # ── Monitoring summary ────────────────────────────────────────────────
         monitoring_text = (
             f"📊 Monitoring: {len(active_positions)} positions | "
@@ -448,6 +456,8 @@ class BerlinHourlyScheduler:
         )
         if defer_accuracy_snippet:
             report += f"{defer_accuracy_snippet}\n"
+        if trade_accuracy_snippet:
+            report += f"{trade_accuracy_snippet}\n"
         report += f"⏱️ NEXT REPORT: {next_report_time}\n"
         
         # Send to Admin Telegram channel
