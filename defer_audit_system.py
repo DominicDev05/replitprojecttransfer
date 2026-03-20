@@ -140,36 +140,71 @@ def _compute_pattern(candles: list) -> str:
 
 def _compute_trendline_context(candles: list) -> str:
     """
-    BELOW_RESISTANCE: last 3 local highs are each lower AND current price is
-                      at or below the last local high.
-    ABOVE_SUPPORT: last 3 local lows are each higher AND current price is
-                   at or above the last local low.
+    Uses proper line geometry from the last 3 local highs / lows:
+
+    BELOW_RESISTANCE:
+      - Last 3 local highs form a strictly descending sequence (each < previous),
+        confirming a downward resistance trendline.
+      - Project that line to the current candle index.
+      - Current price is at or below the projected resistance line.
+
+    ABOVE_SUPPORT:
+      - Last 3 local lows form a strictly ascending sequence (each > previous),
+        confirming an upward support trendline.
+      - Project that line to the current candle index.
+      - Current price is at or above the projected support line.
+
     NEUTRAL otherwise.
     """
     if len(candles) < 10:
         return 'NEUTRAL'
     recent = candles[-20:] if len(candles) >= 20 else candles
+    n      = len(recent)
     highs  = [float(c.get('high',  c.get('close', 0))) for c in recent]
     lows   = [float(c.get('low',   c.get('close', 0))) for c in recent]
     closes = [float(c.get('close', 0))                  for c in recent]
     if not closes:
         return 'NEUTRAL'
-    current = closes[-1]
+    current_price = closes[-1]
+    current_x     = n - 1  # index of the last candle
 
-    local_highs = [highs[i] for i in range(1, len(highs) - 1)
-                   if highs[i] > highs[i - 1] and highs[i] >= highs[i + 1]]
-    local_lows  = [lows[i]  for i in range(1, len(lows)  - 1)
-                   if lows[i]  < lows[i - 1]  and lows[i]  <= lows[i + 1]]
+    # Collect (index, value) for local highs and lows
+    local_highs_iv: list = []
+    local_lows_iv:  list = []
+    for i in range(1, n - 1):
+        if highs[i] > highs[i - 1] and highs[i] >= highs[i + 1]:
+            local_highs_iv.append((i, highs[i]))
+        if lows[i] < lows[i - 1] and lows[i] <= lows[i + 1]:
+            local_lows_iv.append((i, lows[i]))
 
-    if len(local_highs) >= 3:
-        lh = local_highs[-3:]
-        if lh[0] > lh[1] > lh[2] and current < lh[-1] * 1.02:
-            return 'BELOW_RESISTANCE'
+    # ── Resistance check (last 3 local highs form descending line) ────────────
+    if len(local_highs_iv) >= 3:
+        lh = local_highs_iv[-3:]            # [(x0,y0), (x1,y1), (x2,y2)]
+        y_vals = [y for _, y in lh]
+        if y_vals[0] > y_vals[1] > y_vals[2]:  # strictly descending
+            # Slope from first to last pivot
+            x0, y0 = lh[0]
+            x2, y2 = lh[2]
+            dx = x2 - x0
+            if dx > 0:
+                slope = (y2 - y0) / dx
+                projected = y2 + slope * (current_x - x2)
+                if current_price <= projected:
+                    return 'BELOW_RESISTANCE'
 
-    if len(local_lows) >= 3:
-        ll = local_lows[-3:]
-        if ll[0] < ll[1] < ll[2] and current > ll[-1] * 0.98:
-            return 'ABOVE_SUPPORT'
+    # ── Support check (last 3 local lows form ascending line) ─────────────────
+    if len(local_lows_iv) >= 3:
+        ll = local_lows_iv[-3:]             # [(x0,y0), (x1,y1), (x2,y2)]
+        y_vals = [y for _, y in ll]
+        if y_vals[0] < y_vals[1] < y_vals[2]:  # strictly ascending
+            x0, y0 = ll[0]
+            x2, y2 = ll[2]
+            dx = x2 - x0
+            if dx > 0:
+                slope = (y2 - y0) / dx
+                projected = y2 + slope * (current_x - x2)
+                if current_price >= projected:
+                    return 'ABOVE_SUPPORT'
 
     return 'NEUTRAL'
 
@@ -528,14 +563,25 @@ class DeferAuditLogger:
         if record.verdict == 'WINNER_MISSED':
             bullish_stages = {
                 'accumulation', 'shakeout', 'pre_breakout_pressure',
-                'pre_breakout', 'breakout', 'launch',
+                'pre_breakout', 'breakout', 'launch', 'reclassified_bounce',
+                'reclassified_pressure', 'trend',
             }
-            bot_stage = (record.bot_lifecycle_stage or '').lower()
+            bearish_stages = {
+                'blow_off', 'blow-off', 'blowoff', 'distribution',
+                'dump', 'dead', 'decline',
+            }
+            bot_stage   = (record.bot_lifecycle_stage or '').lower()
             truth_trend = record.truth_trend or ''
             truth_tl    = record.truth_trendline_context or ''
             truth_pat   = record.truth_pattern or ''
 
-            if truth_trend == 'DOWNTREND' and bot_stage in bullish_stages:
+            # Contradiction: bot saw bullish stage but market was in downtrend
+            # OR bot saw bearish stage but market was actually uptrending
+            stage_mismatch = (
+                (truth_trend == 'DOWNTREND' and bot_stage in bullish_stages) or
+                (truth_trend == 'UPTREND'   and bot_stage in bearish_stages)
+            )
+            if stage_mismatch:
                 causes.append('STAGE1_MISCLASSIFICATION')
             if truth_tl == 'BELOW_RESISTANCE':
                 causes.append('TREND_CONFLICT')
