@@ -1572,13 +1572,9 @@ class DeferAuditLog(db.Model):
 
 class TradeAuditLog(db.Model):
     """
-    Task #14: Trade Audit System
-    Records every BUY (and LEARNING) signal with:
-    - Entry metrics at signal time
-    - 5-check Truth Layer: independent market assessment at entry moment
-    - Signal classification (signal_type, category, conviction, pipeline path)
-    - Candle snapshot for chart rendering (last 30 candles)
-    - Real outcome (filled by linker from exit_signals table after position closes)
+    Task #14: Trade Audit System.
+    One row per BUY signal — captures the full market snapshot at entry time
+    and is later linked to the real outcome stored in exit_signals.
     """
     __tablename__ = 'trade_audit_log'
 
@@ -1587,46 +1583,43 @@ class TradeAuditLog(db.Model):
 
     # Token identification
     token_address = db.Column(db.String(64), nullable=False)
-    token_name = db.Column(db.String(200))
-    price_at_entry = db.Column(db.Float)
-    age_hours = db.Column(db.Float)
-    lifecycle_stage = db.Column(db.String(80))
+    token_name    = db.Column(db.String(200))
+    entry_price   = db.Column(db.Float)
+    age_hours     = db.Column(db.Float)
     dexscreener_url = db.Column(db.String(200))
 
-    # Signal classification
-    signal_type = db.Column(db.String(20))    # 'BUY' or 'LEARNING'
-    signal_category = db.Column(db.String(80))  # HIGH_CONVICTION, SNIPER, EARLY_ENTRY, etc.
-    conviction_score = db.Column(db.Integer)  # 0-20
-    ai_confidence = db.Column(db.Float)       # 0-100
-    pipeline_path = db.Column(db.String(20))  # MOMENTUM / STRUCTURE / BOTH
-    entry_type = db.Column(db.String(30))     # BREAKOUT / SUPPORT / TREND / SPECULATIVE
-    entry_score = db.Column(db.Float)         # 0-100 composite pipeline score
-    signal_tier = db.Column(db.String(30))    # STRONG_BUY / BUY / SPECULATIVE
+    # Bot expectations at signal time
+    signal_tier        = db.Column(db.String(30))   # STRONG_BUY / BUY / SPECULATIVE
+    entry_type         = db.Column(db.String(30))   # BREAKOUT / SUPPORT / TREND / SPECULATIVE
+    confirmed_pattern  = db.Column(db.String(80))   # pattern name or None
+    pattern_confidence = db.Column(db.Float)        # 0–100
+    bot_lifecycle_stage = db.Column(db.String(80))  # Stage1 / Stage2 / etc.
+    bot_trend_direction = db.Column(db.String(30))  # BULLISH / BEARISH / NEUTRAL
+    entry_score        = db.Column(db.Float)        # 0–100 composite pipeline score
+    pressure_score     = db.Column(db.Float)        # 0–100 momentum pressure
 
     # Truth Layer (5 independent checks — computed fresh at signal time)
-    truth_trend = db.Column(db.String(20))               # UPTREND / DOWNTREND / NEUTRAL
-    truth_hl_score = db.Column(db.Integer)               # -10 to +10
+    truth_trend             = db.Column(db.String(20))   # UPTREND / DOWNTREND / NEUTRAL
+    truth_hl_score          = db.Column(db.Integer)      # -10 to +10
     truth_support_proximity = db.Column(db.Boolean)
-    truth_pattern = db.Column(db.String(60))             # NO_PATTERN / ASCENDING_TRIANGLE / BULL_FLAG / HIGHER_LOW_ONLY
+    truth_pattern           = db.Column(db.String(60))   # NO_PATTERN / ASCENDING_TRIANGLE / etc.
     truth_trendline_context = db.Column(db.String(30))   # BELOW_RESISTANCE / ABOVE_SUPPORT / NEUTRAL
-    setup_quality_score = db.Column(db.Integer)          # 0-100
+    setup_quality_score     = db.Column(db.Integer)      # 0–100
 
     # Candle snapshot for chart rendering (last 30 candles)
     candles_json = db.Column(JSONB)
 
-    # Outcome (filled by background linker after position closes)
-    exit_signal_id = db.Column(db.Integer, db.ForeignKey('exit_signals.id'), nullable=True, index=True)
-    real_max_roi = db.Column(db.Float)       # max_roi_pct from exit_signals
-    real_exit_roi = db.Column(db.Float)      # weighted_avg_roi or exit_roi_pct from exit_signals
-    hours_held = db.Column(db.Float)         # hours from entry to final exit
-    outcome_category = db.Column(db.String(20))  # WIN / PARTIAL_WIN / BREAKEVEN / LOSS
-    verdict = db.Column(db.String(25))       # WIN / PARTIAL_WIN / BREAKEVEN / LOSS (alias)
-    root_causes_json = db.Column(JSONB)      # array of cause tags
-    verdict_detail = db.Column(db.Text)
+    # Outcome — filled by background linker after position closes
+    exit_signal_id   = db.Column(db.Integer, db.ForeignKey('exit_signals.id'), nullable=True, index=True)
+    real_exit_roi_pct = db.Column(db.Float)         # exit_roi_pct from exit_signals
+    real_max_roi_pct  = db.Column(db.Float)         # max_roi_pct from exit_signals
+    outcome_category  = db.Column(db.String(20))    # WIN / LOSS / BREAKEVEN
+    root_causes_json  = db.Column(JSONB)            # list of cause tag strings
+    outcome_linked_at = db.Column(db.DateTime)      # timestamp when linker resolved this row
 
     __table_args__ = (
-        Index('idx_tal_created_at', 'created_at'),
-        Index('idx_tal_verdict', 'verdict'),
-        Index('idx_tal_signal_type', 'signal_type'),
-        Index('idx_tal_token_address', 'token_address'),
+        Index('idx_tal_created_at',       'created_at'),
+        Index('idx_tal_outcome_category', 'outcome_category'),
+        Index('idx_tal_token_address',    'token_address'),
+        Index('idx_tal_outcome_linked',   'outcome_linked_at'),
     )

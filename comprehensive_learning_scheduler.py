@@ -171,16 +171,6 @@ class ComprehensiveLearningScheduler:
         except Exception as e:
             logger.error(f"Error in defer accuracy report: {e}")
 
-    def run_trade_accuracy_report(self):
-        """Send daily trade audit accuracy report to Telegram (8am Berlin)."""
-        try:
-            import asyncio
-            from defer_audit_system import defer_audit_logger
-            asyncio.run(defer_audit_logger.send_trade_accuracy_report())
-            logger.info("✅ Trade accuracy daily report sent")
-        except Exception as e:
-            logger.error(f"Error in trade accuracy report: {e}")
-
     def setup_schedule(self):
         """Setup the learning schedule"""
         
@@ -193,18 +183,15 @@ class ComprehensiveLearningScheduler:
         # Dynamic adjustments daily at 3 AM
         schedule.every().day.at("03:00").do(self.run_dynamic_adjustments)
 
-        # Defer audit accuracy report daily at 8 AM (Berlin local time on scheduler host)
+        # Defer + trade audit accuracy report daily at 8 AM (Berlin local time on scheduler host)
+        # Trade audit section is embedded as Section 2 of the defer report
         schedule.every().day.at("08:00").do(self.run_defer_accuracy_report)
-
-        # Trade audit accuracy report daily at 8 AM (same window as defer report)
-        schedule.every().day.at("08:01").do(self.run_trade_accuracy_report)
         
         logger.info("📅 Learning schedule configured:")
         logger.info("   • Comprehensive cycle: Every 6 hours")
         logger.info("   • Rejection analysis: Every 2 hours")  
         logger.info("   • Dynamic adjustments: Daily at 3 AM")
-        logger.info("   • Defer accuracy report: Daily at 8:00 AM")
-        logger.info("   • Trade accuracy report: Daily at 8:01 AM")
+        logger.info("   • Defer + trade audit report: Daily at 8:00 AM")
     
     def run_scheduler_loop(self):
         """Run the scheduler loop in a separate thread"""

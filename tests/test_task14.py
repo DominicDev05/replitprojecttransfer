@@ -1,15 +1,15 @@
 """
 Task #14 — Trade Audit System
 Tests for:
-  1. TradeAuditLog model is importable and has correct columns
+  1. TradeAuditLog model is importable and has the spec-exact columns
   2. log_trade_entry() writes a row (mocked DB) and handles None candles gracefully
-  3. _compute_trade_verdict() assigns WIN / PARTIAL_WIN / BREAKEVEN / LOSS correctly
-  4. Root causes: CORRECT_ENTRY, LUCKY_ENTRY, ENTRY_DOWNTREND, BOUGHT_AT_RESISTANCE,
-     WEAK_STRUCTURE, LOW_QUALITY_SETUP, MARKET_DUMP
-  5. link_trade_outcomes() matches TradeAuditLog rows to ExitSignal rows (mocked DB)
+  3. _compute_trade_verdict() assigns WIN / BREAKEVEN / LOSS correctly
+  4. Root cause tags: TREND_CONFLICT, STAGE1_MISCLASSIFICATION, PATTERN_FALSE_POSITIVE,
+     BELOW_RESISTANCE_ENTRY, SETUP_LOW_QUALITY, RANDOM_LOSS (multiple simultaneous)
+  5. link_trade_outcomes() uses outcome_linked_at IS NULL and sets outcome_linked_at
   6. get_hourly_trade_snippet() returns a non-empty string with resolved records
   7. Truth Layer neutral defaults when candle_data is None
-  8. Signal-type fields (pipeline_path, entry_type, signal_tier) correctly captured
+  8. Bot-expectation fields (signal_tier, entry_type, bot_lifecycle_stage, etc.) captured
 """
 
 import sys
@@ -17,7 +17,7 @@ import os
 import unittest
 import unittest.mock as mock
 from datetime import datetime, timedelta
-from unittest.mock import MagicMock, patch, PropertyMock
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
@@ -62,44 +62,49 @@ def _make_candles(n=15, trend='up'):
 
 
 def _make_record(**kwargs):
-    """Make a mock TradeAuditLog-like object."""
+    """
+    Make a mock TradeAuditLog-like object using spec-exact field names.
+    Defaults: a healthy WIN scenario with no root cause triggers.
+    """
     rec = MagicMock()
-    rec.real_exit_roi  = kwargs.get('real_exit_roi', 25.0)
-    rec.real_max_roi   = kwargs.get('real_max_roi', 30.0)
-    rec.truth_trend    = kwargs.get('truth_trend', 'UPTREND')
+    rec.real_exit_roi_pct       = kwargs.get('real_exit_roi_pct', 25.0)
+    rec.real_max_roi_pct        = kwargs.get('real_max_roi_pct', 30.0)
+    rec.truth_trend             = kwargs.get('truth_trend', 'UPTREND')
     rec.truth_trendline_context = kwargs.get('truth_trendline_context', 'ABOVE_SUPPORT')
-    rec.truth_hl_score = kwargs.get('truth_hl_score', 3)
-    rec.setup_quality_score = kwargs.get('setup_quality_score', 60)
-    rec.verdict        = None
-    rec.outcome_category = None
-    rec.root_causes_json = None
-    rec.verdict_detail = None
+    rec.truth_hl_score          = kwargs.get('truth_hl_score', 3)
+    rec.truth_pattern           = kwargs.get('truth_pattern', 'HIGHER_LOW_ONLY')
+    rec.setup_quality_score     = kwargs.get('setup_quality_score', 60)
+    rec.bot_trend_direction     = kwargs.get('bot_trend_direction', 'BULLISH')
+    rec.bot_lifecycle_stage     = kwargs.get('bot_lifecycle_stage', 'stage1')
+    rec.confirmed_pattern       = kwargs.get('confirmed_pattern', None)
+    rec.outcome_category        = None
+    rec.root_causes_json        = None
+    rec.outcome_linked_at       = None
     return rec
 
-
-# ── Patch _compute_trade_verdict_standalone (module-level helper for testing) ─
-# We test the private method via the class instance directly.
 
 logger_instance = DeferAuditLogger()
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  1. TradeAuditLog model columns
+#  1. TradeAuditLog model columns — spec-exact
 # ══════════════════════════════════════════════════════════════════════════════
 
 class TestTradeAuditLogColumns(unittest.TestCase):
-    """Verify required columns are defined on TradeAuditLog."""
+    """Verify required columns are defined on TradeAuditLog in models.py."""
 
     REQUIRED_COLUMNS = [
         'id', 'created_at', 'token_address', 'token_name',
-        'price_at_entry', 'age_hours', 'lifecycle_stage', 'dexscreener_url',
-        'signal_type', 'signal_category', 'conviction_score', 'ai_confidence',
-        'pipeline_path', 'entry_type', 'entry_score', 'signal_tier',
+        'entry_price', 'age_hours', 'dexscreener_url',
+        'signal_tier', 'entry_type',
+        'confirmed_pattern', 'pattern_confidence',
+        'bot_lifecycle_stage', 'bot_trend_direction',
+        'entry_score', 'pressure_score',
         'truth_trend', 'truth_hl_score', 'truth_support_proximity',
         'truth_pattern', 'truth_trendline_context', 'setup_quality_score',
-        'candles_json', 'exit_signal_id',
-        'real_max_roi', 'real_exit_roi', 'hours_held', 'outcome_category',
-        'verdict', 'root_causes_json', 'verdict_detail',
+        'candles_json',
+        'real_exit_roi_pct', 'real_max_roi_pct',
+        'outcome_category', 'root_causes_json', 'outcome_linked_at',
     ]
 
     def test_columns_exist_in_source(self):
@@ -125,30 +130,29 @@ class TestLogTradeEntry(unittest.TestCase):
 
     def _call(self, candle_data, extra_token=None):
         token_data = {
-            'address': 'ADDR1234567890ABCDEF',
-            'name': 'TestToken',
-            'price': 0.00012,
-            'age_hours': 3.5,
-            'token_stage': 'accumulation',
-            'signal_type': 'BUY',
-            'signal_category': 'HIGH_CONVICTION',
-            'conviction_score': 8,
-            'ai_confidence': 74.5,
-            'pipeline_path': 'MOMENTUM',
-            'entry_type': 'BREAKOUT',
-            'entry_score': 82.0,
-            'signal_tier': 'BUY',
+            'address':           'ADDR1234567890ABCDEF',
+            'name':              'TestToken',
+            'price':             0.00012,
+            'age_hours':         3.5,
+            'token_stage':       'stage1',
+            'trend_direction':   'BULLISH',
+            'confirmed_pattern': 'BULL_FLAG',
+            'pattern_confidence': 72.0,
+            'pressure_score':    55.0,
+            'entry_type':        'BREAKOUT',
+            'entry_score':       82.0,
+            'signal_tier':       'BUY',
         }
         if extra_token:
             token_data.update(extra_token)
 
         mock_record = MagicMock()
-        mock_db = MagicMock()
-        mock_tal = MagicMock()
+        mock_db     = MagicMock()
+        mock_tal    = MagicMock()
         mock_tal.return_value = mock_record
 
         with patch.dict(sys.modules, {
-            'app': MagicMock(db=mock_db),
+            'app':    MagicMock(db=mock_db),
             'models': MagicMock(TradeAuditLog=mock_tal),
         }):
             logger_instance.log_trade_entry(token_data, candle_data)
@@ -175,27 +179,31 @@ class TestLogTradeEntry(unittest.TestCase):
         self.assertEqual(kwargs['setup_quality_score'], 0)
 
     def test_signal_fields_captured(self):
+        """Bot-expectation fields are stored correctly."""
         candles = _make_candles(15, 'up')
         mock_tal, _, _ = self._call(candles)
         kwargs = mock_tal.call_args[1]
-        self.assertIn('BUY', kwargs['signal_type'])
-        self.assertEqual(kwargs['conviction_score'], 8)
-        self.assertAlmostEqual(kwargs['ai_confidence'], 74.5, places=1)
-        self.assertEqual(kwargs['pipeline_path'], 'MOMENTUM')
+        self.assertEqual(kwargs['signal_tier'], 'BUY')
         self.assertEqual(kwargs['entry_type'], 'BREAKOUT')
+        self.assertAlmostEqual(kwargs['entry_score'], 82.0, places=1)
+        self.assertEqual(kwargs['bot_lifecycle_stage'], 'stage1')
+        self.assertEqual(kwargs['bot_trend_direction'], 'BULLISH')
+        self.assertEqual(kwargs['confirmed_pattern'], 'BULL_FLAG')
+        self.assertAlmostEqual(kwargs['pattern_confidence'], 72.0, places=1)
+        self.assertAlmostEqual(kwargs['pressure_score'], 55.0, places=1)
 
     def test_exception_does_not_propagate(self):
         """log_trade_entry must never raise — silently swallows DB errors."""
         with patch.dict(sys.modules, {
-            'app': MagicMock(db=MagicMock(**{'session.add.side_effect': RuntimeError("DB down")})),
+            'app':    MagicMock(db=MagicMock(**{'session.add.side_effect': RuntimeError("DB down")})),
             'models': MagicMock(),
         }):
-            # Should not raise
             logger_instance.log_trade_entry({'address': 'X'}, None)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  3. _compute_trade_verdict() — verdict assignments
+#  3. _compute_trade_verdict() — outcome_category assignments
+#     WIN ≥ +5%, BREAKEVEN -5% to +5%, LOSS < -5%
 # ══════════════════════════════════════════════════════════════════════════════
 
 class TestComputeTradeVerdict(unittest.TestCase):
@@ -205,52 +213,53 @@ class TestComputeTradeVerdict(unittest.TestCase):
         logger_instance._compute_trade_verdict(rec)
         return rec
 
-    def test_win_at_20_pct(self):
-        rec = self._run(real_exit_roi=20.0)
-        self.assertEqual(rec.verdict, 'WIN')
+    def test_win_at_5_pct(self):
+        rec = self._run(real_exit_roi_pct=5.0)
         self.assertEqual(rec.outcome_category, 'WIN')
 
     def test_win_above_20_pct(self):
-        rec = self._run(real_exit_roi=55.0)
-        self.assertEqual(rec.verdict, 'WIN')
-
-    def test_partial_win_at_10_pct(self):
-        rec = self._run(real_exit_roi=10.0)
-        self.assertEqual(rec.verdict, 'PARTIAL_WIN')
-
-    def test_partial_win_boundary_5_pct(self):
-        rec = self._run(real_exit_roi=5.0)
-        self.assertEqual(rec.verdict, 'PARTIAL_WIN')
+        rec = self._run(real_exit_roi_pct=55.0)
+        self.assertEqual(rec.outcome_category, 'WIN')
 
     def test_breakeven_at_zero(self):
-        rec = self._run(real_exit_roi=0.0)
-        self.assertEqual(rec.verdict, 'BREAKEVEN')
+        rec = self._run(real_exit_roi_pct=0.0)
+        self.assertEqual(rec.outcome_category, 'BREAKEVEN')
 
     def test_breakeven_at_negative_3(self):
-        rec = self._run(real_exit_roi=-3.0)
-        self.assertEqual(rec.verdict, 'BREAKEVEN')
+        rec = self._run(real_exit_roi_pct=-3.0)
+        self.assertEqual(rec.outcome_category, 'BREAKEVEN')
 
     def test_breakeven_boundary_minus_5(self):
-        rec = self._run(real_exit_roi=-5.0)
-        self.assertEqual(rec.verdict, 'BREAKEVEN')
+        rec = self._run(real_exit_roi_pct=-5.0)
+        self.assertEqual(rec.outcome_category, 'BREAKEVEN')
 
     def test_loss_below_minus_5(self):
-        rec = self._run(real_exit_roi=-5.1)
-        self.assertEqual(rec.verdict, 'LOSS')
+        rec = self._run(real_exit_roi_pct=-5.1)
+        self.assertEqual(rec.outcome_category, 'LOSS')
 
     def test_loss_heavy(self):
-        rec = self._run(real_exit_roi=-40.0)
-        self.assertEqual(rec.verdict, 'LOSS')
+        rec = self._run(real_exit_roi_pct=-40.0)
+        self.assertEqual(rec.outcome_category, 'LOSS')
 
     def test_none_roi_does_nothing(self):
         rec = _make_record()
-        rec.real_exit_roi = None
+        rec.real_exit_roi_pct = None
         logger_instance._compute_trade_verdict(rec)
-        self.assertIsNone(rec.verdict)
+        self.assertIsNone(rec.outcome_category)
+
+    def test_win_does_not_set_root_causes(self):
+        """WIN outcome_category should not populate root_causes_json."""
+        rec = self._run(real_exit_roi_pct=30.0)
+        self.assertIsNone(rec.root_causes_json)
+
+    def test_breakeven_does_not_set_root_causes(self):
+        """BREAKEVEN outcome_category should not populate root_causes_json."""
+        rec = self._run(real_exit_roi_pct=-2.0)
+        self.assertIsNone(rec.root_causes_json)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  4. Root cause assignment
+#  4. Root cause assignment — spec-required tags for LOSS rows
 # ══════════════════════════════════════════════════════════════════════════════
 
 class TestRootCauseAssignment(unittest.TestCase):
@@ -260,96 +269,155 @@ class TestRootCauseAssignment(unittest.TestCase):
         logger_instance._compute_trade_verdict(rec)
         return rec.root_causes_json
 
-    def test_win_correct_entry(self):
-        causes = self._run(real_exit_roi=25.0, truth_trend='UPTREND',
-                           truth_trendline_context='ABOVE_SUPPORT')
-        self.assertIn('CORRECT_ENTRY', causes)
+    def test_trend_conflict_tagged(self):
+        """Bot BULLISH + Truth DOWNTREND → TREND_CONFLICT."""
+        causes = self._run(
+            real_exit_roi_pct=-15.0,
+            truth_trend='DOWNTREND',
+            bot_trend_direction='BULLISH',
+            truth_trendline_context='NEUTRAL',
+            truth_hl_score=2,
+            setup_quality_score=60,
+        )
+        self.assertIn('TREND_CONFLICT', causes)
 
-    def test_win_lucky_entry_downtrend(self):
-        causes = self._run(real_exit_roi=25.0, truth_trend='DOWNTREND',
-                           truth_trendline_context='ABOVE_SUPPORT')
-        self.assertIn('LUCKY_ENTRY', causes)
+    def test_no_trend_conflict_when_bot_bearish(self):
+        """No TREND_CONFLICT when bot direction was also bearish/downtrend."""
+        causes = self._run(
+            real_exit_roi_pct=-15.0,
+            truth_trend='DOWNTREND',
+            bot_trend_direction='BEARISH',
+            truth_trendline_context='NEUTRAL',
+            truth_hl_score=2,
+            setup_quality_score=60,
+        )
+        self.assertNotIn('TREND_CONFLICT', causes)
 
-    def test_win_lucky_entry_below_resistance(self):
-        causes = self._run(real_exit_roi=25.0, truth_trend='UPTREND',
-                           truth_trendline_context='BELOW_RESISTANCE')
-        self.assertIn('LUCKY_ENTRY', causes)
+    def test_stage1_misclassification_tagged(self):
+        """stage1 lifecycle + negative truth_hl_score → STAGE1_MISCLASSIFICATION."""
+        causes = self._run(
+            real_exit_roi_pct=-10.0,
+            bot_lifecycle_stage='stage1',
+            truth_hl_score=-3,
+            truth_trend='NEUTRAL',
+            truth_trendline_context='NEUTRAL',
+            setup_quality_score=60,
+        )
+        self.assertIn('STAGE1_MISCLASSIFICATION', causes)
 
-    def test_loss_entry_downtrend(self):
-        causes = self._run(real_exit_roi=-15.0, truth_trend='DOWNTREND',
-                           truth_trendline_context='NEUTRAL',
-                           truth_hl_score=5, setup_quality_score=60)
-        self.assertIn('ENTRY_DOWNTREND', causes)
+    def test_pattern_false_positive_tagged(self):
+        """Bot confirmed pattern + Truth NO_PATTERN → PATTERN_FALSE_POSITIVE."""
+        causes = self._run(
+            real_exit_roi_pct=-10.0,
+            confirmed_pattern='BULL_FLAG',
+            truth_pattern='NO_PATTERN',
+            truth_trend='NEUTRAL',
+            truth_trendline_context='NEUTRAL',
+            truth_hl_score=2,
+            setup_quality_score=60,
+        )
+        self.assertIn('PATTERN_FALSE_POSITIVE', causes)
 
-    def test_loss_bought_at_resistance(self):
-        causes = self._run(real_exit_roi=-12.0, truth_trend='NEUTRAL',
-                           truth_trendline_context='BELOW_RESISTANCE',
-                           truth_hl_score=3, setup_quality_score=50)
-        self.assertIn('BOUGHT_AT_RESISTANCE', causes)
+    def test_below_resistance_entry_tagged(self):
+        """truth_trendline_context BELOW_RESISTANCE → BELOW_RESISTANCE_ENTRY."""
+        causes = self._run(
+            real_exit_roi_pct=-12.0,
+            truth_trend='NEUTRAL',
+            truth_trendline_context='BELOW_RESISTANCE',
+            truth_hl_score=3,
+            setup_quality_score=50,
+        )
+        self.assertIn('BELOW_RESISTANCE_ENTRY', causes)
 
-    def test_loss_weak_structure(self):
-        causes = self._run(real_exit_roi=-10.0, truth_trend='NEUTRAL',
-                           truth_trendline_context='NEUTRAL',
-                           truth_hl_score=0, setup_quality_score=50)
-        self.assertIn('WEAK_STRUCTURE', causes)
+    def test_setup_low_quality_tagged(self):
+        """setup_quality_score < 40 → SETUP_LOW_QUALITY."""
+        causes = self._run(
+            real_exit_roi_pct=-8.0,
+            truth_trend='NEUTRAL',
+            truth_trendline_context='NEUTRAL',
+            truth_hl_score=3,
+            setup_quality_score=20,
+        )
+        self.assertIn('SETUP_LOW_QUALITY', causes)
 
-    def test_loss_low_quality_setup(self):
-        causes = self._run(real_exit_roi=-8.0, truth_trend='NEUTRAL',
-                           truth_trendline_context='NEUTRAL',
-                           truth_hl_score=3, setup_quality_score=20)
-        self.assertIn('LOW_QUALITY_SETUP', causes)
+    def test_random_loss_when_all_checks_fine(self):
+        """No other triggers + LOSS → RANDOM_LOSS (genuine market noise)."""
+        causes = self._run(
+            real_exit_roi_pct=-8.0,
+            truth_trend='UPTREND',
+            bot_trend_direction='BULLISH',
+            truth_trendline_context='ABOVE_SUPPORT',
+            truth_hl_score=4,
+            truth_pattern='HIGHER_LOW_ONLY',
+            confirmed_pattern=None,
+            setup_quality_score=70,
+            bot_lifecycle_stage='unknown',
+        )
+        self.assertIn('RANDOM_LOSS', causes)
 
-    def test_loss_market_dump_fallback(self):
-        """When Truth Layer was neutral/positive, losses get MARKET_DUMP."""
-        causes = self._run(real_exit_roi=-8.0, truth_trend='UPTREND',
-                           truth_trendline_context='ABOVE_SUPPORT',
-                           truth_hl_score=4, setup_quality_score=70)
-        self.assertIn('MARKET_DUMP', causes)
-
-    def test_multiple_loss_causes(self):
-        """Multiple causes can be assigned simultaneously."""
-        causes = self._run(real_exit_roi=-20.0, truth_trend='DOWNTREND',
-                           truth_trendline_context='BELOW_RESISTANCE',
-                           truth_hl_score=-2, setup_quality_score=15)
-        self.assertIn('ENTRY_DOWNTREND', causes)
-        self.assertIn('BOUGHT_AT_RESISTANCE', causes)
-        self.assertIn('WEAK_STRUCTURE', causes)
-        self.assertIn('LOW_QUALITY_SETUP', causes)
+    def test_multiple_causes_simultaneously(self):
+        """Multiple cause tags can apply at the same time."""
+        causes = self._run(
+            real_exit_roi_pct=-20.0,
+            truth_trend='DOWNTREND',
+            bot_trend_direction='BULLISH',
+            truth_trendline_context='BELOW_RESISTANCE',
+            truth_hl_score=-2,
+            bot_lifecycle_stage='stage1',
+            confirmed_pattern='ASCENDING_TRIANGLE',
+            truth_pattern='NO_PATTERN',
+            setup_quality_score=15,
+        )
+        self.assertIn('TREND_CONFLICT', causes)
+        self.assertIn('STAGE1_MISCLASSIFICATION', causes)
+        self.assertIn('PATTERN_FALSE_POSITIVE', causes)
+        self.assertIn('BELOW_RESISTANCE_ENTRY', causes)
+        self.assertIn('SETUP_LOW_QUALITY', causes)
+        self.assertNotIn('RANDOM_LOSS', causes)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  5. link_trade_outcomes() — matching logic (mocked async)
+#  5. link_trade_outcomes() — uses outcome_linked_at IS NULL; sets outcome_linked_at
 # ══════════════════════════════════════════════════════════════════════════════
 
 class TestLinkTradeOutcomes(unittest.IsolatedAsyncioTestCase):
 
     async def test_link_trade_outcomes_no_crash_on_empty(self):
         """link_trade_outcomes silently handles empty result sets."""
-        mock_db = MagicMock()
-        tal_query = MagicMock()
-        tal_query.filter.return_value.all.return_value = []
-        mock_db.session.query.return_value = tal_query
+        mock_db  = MagicMock()
+        mock_tal = MagicMock()
+        mock_tal.outcome_linked_at.is_.return_value = True
+        mock_tal.token_address.isnot.return_value    = True
+        mock_db.session.query.return_value.filter.return_value.all.return_value = []
 
         with patch.dict(sys.modules, {
-            'app': MagicMock(db=mock_db),
-            'models': MagicMock(TradeAuditLog=MagicMock(), ExitSignal=MagicMock()),
+            'app':    MagicMock(db=mock_db),
+            'models': MagicMock(TradeAuditLog=mock_tal, ExitSignal=MagicMock()),
         }):
-            await logger_instance.link_trade_outcomes()  # Should not raise
+            await logger_instance.link_trade_outcomes()
 
     async def test_link_trade_outcomes_no_crash_on_exception(self):
-        """link_trade_outcomes silently swallows errors."""
+        """link_trade_outcomes silently swallows DB errors."""
         mock_db = MagicMock()
         mock_db.session.query.side_effect = RuntimeError("DB connection lost")
 
         with patch.dict(sys.modules, {
-            'app': MagicMock(db=mock_db),
+            'app':    MagicMock(db=mock_db),
             'models': MagicMock(TradeAuditLog=MagicMock(), ExitSignal=MagicMock()),
         }):
-            await logger_instance.link_trade_outcomes()  # Should not raise
+            await logger_instance.link_trade_outcomes()
+
+    def test_outcome_linked_at_field_exists_in_source(self):
+        """outcome_linked_at used in link_trade_outcomes for filtering and stamping."""
+        with open(os.path.join(os.path.dirname(os.path.dirname(__file__)),
+                               'defer_audit_system.py')) as f:
+            src = f.read()
+        self.assertIn('outcome_linked_at', src)
+        self.assertIn('outcome_linked_at.is_(None)', src)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  6. get_hourly_trade_snippet() — non-empty string with data
+#  6. get_hourly_trade_snippet() — non-empty string with resolved records
 # ══════════════════════════════════════════════════════════════════════════════
 
 class _FakeCol:
@@ -359,26 +427,28 @@ class _FakeCol:
     def __gt__(self, other): return True
     def __lt__(self, other): return True
     def isnot(self, other):  return True
+    def is_(self, other):    return True
 
 
 class _FakeTAL:
     """Minimal TradeAuditLog class stub — comparison-safe for filter() args."""
-    created_at = _FakeCol()
-    verdict    = _FakeCol()
+    created_at        = _FakeCol()
+    outcome_linked_at = _FakeCol()
+    outcome_category  = _FakeCol()
 
 
 class TestHourlyTradeSnippet(unittest.TestCase):
 
     def test_returns_snippet_with_resolved_records(self):
-        rec1 = MagicMock(); rec1.verdict = 'WIN';       rec1.real_exit_roi = 25.0
-        rec2 = MagicMock(); rec2.verdict = 'LOSS';      rec2.real_exit_roi = -12.0
-        rec3 = MagicMock(); rec3.verdict = 'BREAKEVEN'; rec3.real_exit_roi = 1.0
+        rec1 = MagicMock(); rec1.outcome_category = 'WIN';       rec1.real_exit_roi_pct = 25.0
+        rec2 = MagicMock(); rec2.outcome_category = 'LOSS';      rec2.real_exit_roi_pct = -12.0
+        rec3 = MagicMock(); rec3.outcome_category = 'BREAKEVEN'; rec3.real_exit_roi_pct = 1.0
 
         mock_db = MagicMock()
         mock_db.session.query.return_value.filter.return_value.all.return_value = [rec1, rec2, rec3]
 
         with patch.dict(sys.modules, {
-            'app': MagicMock(db=mock_db),
+            'app':    MagicMock(db=mock_db),
             'models': MagicMock(TradeAuditLog=_FakeTAL),
         }):
             snippet = logger_instance.get_hourly_trade_snippet()
@@ -393,7 +463,7 @@ class TestHourlyTradeSnippet(unittest.TestCase):
         mock_db.session.query.return_value.filter.return_value.all.return_value = []
 
         with patch.dict(sys.modules, {
-            'app': MagicMock(db=mock_db),
+            'app':    MagicMock(db=mock_db),
             'models': MagicMock(TradeAuditLog=_FakeTAL),
         }):
             snippet = logger_instance.get_hourly_trade_snippet()
@@ -405,7 +475,7 @@ class TestHourlyTradeSnippet(unittest.TestCase):
         mock_db.session.query.side_effect = RuntimeError("DB error")
 
         with patch.dict(sys.modules, {
-            'app': MagicMock(db=mock_db),
+            'app':    MagicMock(db=mock_db),
             'models': MagicMock(TradeAuditLog=_FakeTAL),
         }):
             snippet = logger_instance.get_hourly_trade_snippet()
@@ -446,85 +516,50 @@ class TestTruthLayerNeutralDefaults(unittest.TestCase):
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  8. Signal fields captured from token_data
+#  8. Bot-expectation fields captured from token_data
 # ══════════════════════════════════════════════════════════════════════════════
 
 class TestSignalFieldCapture(unittest.TestCase):
 
-    def test_pipeline_path_captured(self):
-        token_data = {
-            'address': 'ADDR1',
-            'name': 'T1',
-            'pipeline_path': 'STRUCTURE',
-            'signal_type': 'BUY',
-        }
+    def _call_with(self, token_data):
         mock_tal = MagicMock()
-        mock_db = MagicMock()
-
+        mock_db  = MagicMock()
         with patch.dict(sys.modules, {
-            'app': MagicMock(db=mock_db),
+            'app':    MagicMock(db=mock_db),
             'models': MagicMock(TradeAuditLog=mock_tal),
         }):
             logger_instance.log_trade_entry(token_data, None)
-
-        kwargs = mock_tal.call_args[1]
-        self.assertEqual(kwargs['pipeline_path'], 'STRUCTURE')
+        return mock_tal.call_args[1]
 
     def test_entry_type_captured(self):
-        token_data = {
-            'address': 'ADDR2',
-            'name': 'T2',
-            'entry_type': 'SUPPORT',
-            'signal_type': 'BUY',
-        }
-        mock_tal = MagicMock()
-        mock_db = MagicMock()
-
-        with patch.dict(sys.modules, {
-            'app': MagicMock(db=mock_db),
-            'models': MagicMock(TradeAuditLog=mock_tal),
-        }):
-            logger_instance.log_trade_entry(token_data, None)
-
-        kwargs = mock_tal.call_args[1]
+        kwargs = self._call_with({'address': 'A', 'name': 'T', 'entry_type': 'SUPPORT'})
         self.assertEqual(kwargs['entry_type'], 'SUPPORT')
 
     def test_signal_tier_captured(self):
-        token_data = {
-            'address': 'ADDR3',
-            'name': 'T3',
-            'signal_tier': 'STRONG_BUY',
-            'signal_type': 'BUY',
-        }
-        mock_tal = MagicMock()
-        mock_db = MagicMock()
-
-        with patch.dict(sys.modules, {
-            'app': MagicMock(db=mock_db),
-            'models': MagicMock(TradeAuditLog=mock_tal),
-        }):
-            logger_instance.log_trade_entry(token_data, None)
-
-        kwargs = mock_tal.call_args[1]
+        kwargs = self._call_with({'address': 'A', 'name': 'T', 'signal_tier': 'STRONG_BUY'})
         self.assertEqual(kwargs['signal_tier'], 'STRONG_BUY')
 
-    def test_learning_signal_type(self):
-        token_data = {
-            'address': 'ADDR4',
-            'name': 'T4',
-            'signal_type': 'LEARNING',
-        }
-        mock_tal = MagicMock()
-        mock_db = MagicMock()
+    def test_bot_lifecycle_stage_captured(self):
+        kwargs = self._call_with({'address': 'A', 'name': 'T', 'token_stage': 'stage2'})
+        self.assertEqual(kwargs['bot_lifecycle_stage'], 'stage2')
 
-        with patch.dict(sys.modules, {
-            'app': MagicMock(db=mock_db),
-            'models': MagicMock(TradeAuditLog=mock_tal),
-        }):
-            logger_instance.log_trade_entry(token_data, None)
+    def test_bot_trend_direction_captured(self):
+        kwargs = self._call_with({'address': 'A', 'name': 'T', 'trend_direction': 'BEARISH'})
+        self.assertEqual(kwargs['bot_trend_direction'], 'BEARISH')
 
-        kwargs = mock_tal.call_args[1]
-        self.assertIn('LEARNING', kwargs['signal_type'])
+    def test_confirmed_pattern_captured(self):
+        kwargs = self._call_with({
+            'address': 'A', 'name': 'T',
+            'confirmed_pattern': 'ASCENDING_TRIANGLE',
+        })
+        self.assertEqual(kwargs['confirmed_pattern'], 'ASCENDING_TRIANGLE')
+
+    def test_pressure_score_captured(self):
+        kwargs = self._call_with({
+            'address': 'A', 'name': 'T',
+            'pressure_score': 77.5,
+        })
+        self.assertAlmostEqual(kwargs['pressure_score'], 77.5, places=1)
 
 
 if __name__ == '__main__':

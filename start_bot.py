@@ -2103,6 +2103,21 @@ async def main():
                                 except Exception as e:
                                     logger.warning(f"Signal deduplication check failed for {token_name}: {e}")
 
+                                # 📊 TASK #14: Log to Trade Audit System BEFORE Telegram send
+                                # Must not block signal delivery — wrapped in try/except
+                                try:
+                                    from defer_audit_system import defer_audit_logger as _trade_audit
+                                    _candles = None
+                                    if chart_analysis:
+                                        _candles = chart_analysis.get('candles') or chart_analysis.get('candle_data')
+                                    if not _candles and super_ai_result:
+                                        _cpa = super_ai_result.get('chart_pattern_analysis') or {}
+                                        _candles = _cpa.get('candles') or _cpa.get('candle_data')
+                                    _trade_audit.log_trade_entry(token_data, _candles, chart_analysis)
+                                    logger.debug(f"[TradeAudit] Entry logged for {token_name}")
+                                except Exception as _ta_err:
+                                    logger.debug(f"[TradeAudit] log_trade_entry non-fatal: {_ta_err}")
+
                                 # BULLETPROOF DEDUPLICATION - Unified sender with cross-process protection
                                 # 🔥 FIX (Nov 22, 2025): Pass super_ai_result to enable chart pattern saving
                                 telegram_success = await signal_bus.send_buy_signal(
@@ -2129,20 +2144,6 @@ async def main():
                                         watchlist_manager.remove_token(token_address, reason='BUY_SIGNAL_SENT')
                                     except Exception:
                                         pass
-
-                                    # 📊 TASK #14: Log to Trade Audit System
-                                    try:
-                                        from defer_audit_system import defer_audit_logger as _trade_audit
-                                        _candles = None
-                                        if chart_analysis:
-                                            _candles = chart_analysis.get('candles') or chart_analysis.get('candle_data')
-                                        if not _candles and super_ai_result:
-                                            _cpa = super_ai_result.get('chart_pattern_analysis') or {}
-                                            _candles = _cpa.get('candles') or _cpa.get('candle_data')
-                                        _trade_audit.log_trade_entry(token_data, _candles, chart_analysis)
-                                        logger.debug(f"[TradeAudit] Entry logged for {token_name}")
-                                    except Exception as _ta_err:
-                                        logger.debug(f"[TradeAudit] log_trade_entry non-fatal: {_ta_err}")
 
                                 if telegram_success:
                                     logger.info(f"📤 Telegram signal sent for {token_name}")

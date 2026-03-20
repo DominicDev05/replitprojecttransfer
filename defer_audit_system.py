@@ -699,8 +699,105 @@ class DeferAuditLogger:
                         continue
                 await self._send_text(caption)
 
+            # ── Section 2: Trade Audit (last 7 days) ──────────────────────────
+            await self._send_trade_audit_section()
+
         except Exception as exc:
             logger.error("[DeferAudit] send_defer_accuracy_report error: %s", exc, exc_info=True)
+
+    async def _send_trade_audit_section(self) -> None:
+        """
+        Trade audit section appended to the daily 8am report.
+        Queries last 7 days of resolved TradeAuditLog rows (outcome_linked_at IS NOT NULL).
+        Reports: win rate, avg setup quality for wins vs losses,
+                 root cause frequency table, top 3 worst losses with charts.
+        """
+        try:
+            from app import db
+            from models import TradeAuditLog
+
+            since   = datetime.utcnow() - timedelta(days=7)
+            records = db.session.query(TradeAuditLog).filter(
+                TradeAuditLog.created_at >= since,
+                TradeAuditLog.outcome_linked_at.isnot(None),
+            ).all()
+
+            if not records:
+                await self._send_text(
+                    "📈 TRADE AUDIT (7d)\n\n"
+                    "No resolved trades yet. Outcomes link after positions close."
+                )
+                return
+
+            total    = len(records)
+            wins     = [r for r in records if r.outcome_category == 'WIN']
+            bevens   = [r for r in records if r.outcome_category == 'BREAKEVEN']
+            losses   = [r for r in records if r.outcome_category == 'LOSS']
+
+            win_rate = len(wins) / total * 100
+            l_rate   = len(losses) / total * 100
+
+            # Average setup quality: wins vs losses
+            def avg_quality(rows):
+                vals = [r.setup_quality_score for r in rows if r.setup_quality_score is not None]
+                return sum(vals) / len(vals) if vals else 0.0
+
+            avg_q_win  = avg_quality(wins)
+            avg_q_loss = avg_quality(losses)
+
+            # Root cause frequency table (LOSS rows only)
+            cause_counts: Dict[str, int] = {}
+            for r in losses:
+                for cause in (r.root_causes_json or []):
+                    cause_counts[cause] = cause_counts.get(cause, 0) + 1
+            cause_lines = [
+                f"  {k}: {v}"
+                for k, v in sorted(cause_counts.items(), key=lambda x: x[1], reverse=True)
+            ]
+
+            wr_flag = " ⚠️" if win_rate < 60 else ""
+            summary = (
+                f"📈 TRADE AUDIT (7d)\n\n"
+                f"Resolved:          {total}\n"
+                f"Win Rate:          {win_rate:.0f}%{wr_flag}\n"
+                f"✅ WIN (≥+5%):     {len(wins)} ({win_rate:.0f}%)\n"
+                f"⚪ BREAKEVEN:      {len(bevens)} ({len(bevens)/total*100:.0f}%)\n"
+                f"❌ LOSS (<-5%):    {len(losses)} ({l_rate:.0f}%)\n\n"
+                f"━━ Setup Quality (avg) ━━\n"
+                f"  WIN  rows:  {avg_q_win:.0f}/100\n"
+                f"  LOSS rows:  {avg_q_loss:.0f}/100\n"
+                f"  Gap:        {avg_q_win - avg_q_loss:+.0f} pts\n\n"
+                f"━━ Loss Root Causes ━━\n"
+                + ("\n".join(cause_lines) if cause_lines else "  None")
+                + "\n\n🔍 Top 3 worst losses below..."
+            )
+            await self._send_text(summary)
+
+            # Top 3 worst losses with chart images
+            top3 = sorted(losses, key=lambda r: r.real_exit_roi_pct or 0)[:3]
+            for r in top3:
+                roi_str  = f"{r.real_exit_roi_pct:.1f}%" if r.real_exit_roi_pct is not None else "N/A"
+                max_str  = f"{r.real_max_roi_pct:.1f}%" if r.real_max_roi_pct is not None else "N/A"
+                caption  = (
+                    f"❌ LOSS: {r.token_name}\n"
+                    f"Tier: {r.signal_tier or 'N/A'} | Entry: {r.entry_type or 'N/A'}\n"
+                    f"Bot trend: {r.bot_trend_direction or 'N/A'} | Truth trend: {r.truth_trend or 'N/A'}\n"
+                    f"Truth context: {r.truth_trendline_context or 'N/A'}\n"
+                    f"ROI: {roi_str} | Max: {max_str}\n"
+                    f"Root: {', '.join(r.root_causes_json or ['N/A'])}\n"
+                    f"{r.dexscreener_url or ''}"
+                )
+                if r.candles_json:
+                    chart = self._render_candle_chart(
+                        r.candles_json, r.token_name or '', r.entry_type or 'BUY'
+                    )
+                    if chart:
+                        await self._send_photo(chart, caption)
+                        continue
+                await self._send_text(caption)
+
+        except Exception as exc:
+            logger.error("[TradeAudit] _send_trade_audit_section error: %s", exc, exc_info=True)
 
     # ── Synchronous: hourly snippet ───────────────────────────────────────────
 
@@ -845,8 +942,9 @@ class DeferAuditLogger:
                         candle_data: Optional[list],
                         chart_data:  Optional[dict] = None) -> None:
         """
-        Write one row to trade_audit_log for every BUY or LEARNING signal.
-        Silently swallows all exceptions — never raises.
+        Write one row to trade_audit_log for every BUY signal.
+        Captures bot expectations + Truth Layer snapshot at the moment of entry.
+        Silently swallows all exceptions — never blocks signal delivery.
         """
         try:
             from app import db
@@ -856,18 +954,30 @@ class DeferAuditLogger:
                              token_data.get('mint') or
                              token_data.get('token_address') or '')
             token_name    = token_data.get('name', 'Unknown') or 'Unknown'
-            price         = float(token_data.get('price') or
-                                  token_data.get('current_price') or
-                                  token_data.get('price_usd') or 0)
+            entry_price   = (token_data.get('price') or
+                             token_data.get('current_price') or
+                             token_data.get('price_usd'))
             age_hours     = float(token_data.get('age_hours') or
                                   (float(token_data.get('age_minutes') or 0) / 60))
-            lifecycle     = (token_data.get('token_stage') or
-                             token_data.get('lifecycle_stage') or
-                             token_data.get('chart_stage') or 'unknown')
             dex_url       = (f"https://dexscreener.com/solana/{token_address}"
                              if token_address else '')
 
-            # Truth Layer — fresh independent assessment
+            # Bot expectations — read directly off token_data as set by pipeline
+            confirmed_pattern  = (token_data.get('confirmed_pattern') or
+                                  token_data.get('chart_pattern') or
+                                  token_data.get('pattern_type') or None)
+            pattern_confidence = (token_data.get('pattern_confidence') or
+                                  token_data.get('pattern_score') or None)
+            bot_lifecycle      = (token_data.get('token_stage') or
+                                  token_data.get('lifecycle_stage') or
+                                  token_data.get('chart_stage') or None)
+            bot_trend          = (token_data.get('trend_direction') or
+                                  token_data.get('bot_trend_direction') or
+                                  token_data.get('market_trend') or None)
+            pressure           = (token_data.get('pressure_score') or
+                                  token_data.get('momentum_score') or None)
+
+            # Truth Layer — fresh independent assessment (reuses Task #13 logic)
             truth = compute_truth_layer(candle_data, token_data, chart_data)
 
             # Candle snapshot (cap at 30 candles)
@@ -878,20 +988,17 @@ class DeferAuditLogger:
             record = TradeAuditLog(
                 token_address          = token_address[:64],
                 token_name             = token_name[:200],
-                price_at_entry         = price if price > 0 else None,
+                entry_price            = float(entry_price) if entry_price else None,
                 age_hours              = age_hours,
-                lifecycle_stage        = lifecycle[:80],
                 dexscreener_url        = dex_url[:200],
-                signal_type            = str(token_data.get('signal_type') or
-                                            token_data.get('bullish_prediction_type') or 'BUY')[:20],
-                signal_category        = str(token_data.get('signal_category') or '')[:80],
-                conviction_score       = int(token_data.get('conviction_score') or 0),
-                ai_confidence          = float(token_data.get('ai_confidence') or
-                                               token_data.get('entry_confidence') or 0),
-                pipeline_path          = str(token_data.get('pipeline_path') or '')[:20],
-                entry_type             = str(token_data.get('entry_type') or '')[:30],
-                entry_score            = float(token_data.get('entry_score') or 0),
                 signal_tier            = str(token_data.get('signal_tier') or '')[:30],
+                entry_type             = str(token_data.get('entry_type') or '')[:30],
+                confirmed_pattern      = str(confirmed_pattern)[:80] if confirmed_pattern else None,
+                pattern_confidence     = float(pattern_confidence) if pattern_confidence else None,
+                bot_lifecycle_stage    = str(bot_lifecycle)[:80] if bot_lifecycle else None,
+                bot_trend_direction    = str(bot_trend)[:30] if bot_trend else None,
+                entry_score            = float(token_data.get('entry_score') or 0),
+                pressure_score         = float(pressure) if pressure else None,
                 truth_trend            = truth['truth_trend'],
                 truth_hl_score         = truth['truth_hl_score'],
                 truth_support_proximity= truth['truth_support_proximity'],
@@ -902,8 +1009,7 @@ class DeferAuditLogger:
             )
             db.session.add(record)
             db.session.commit()
-            logger.debug("[TradeAudit] Logged %s entry for %s (%s…)",
-                         record.signal_type, token_name, token_address[:8])
+            logger.debug("[TradeAudit] Entry logged for %s (%s…)", token_name, token_address[:8])
         except Exception as exc:
             logger.debug("[TradeAudit] log_trade_entry non-fatal: %s", exc)
             try:
@@ -918,30 +1024,23 @@ class DeferAuditLogger:
         """
         Match unresolved TradeAuditLog rows to real ExitSignal outcomes.
         Runs every 30 minutes from the defer audit background loop.
-        Only processes records older than 2 hours (give positions time to close).
+        Processes all rows where outcome_linked_at IS NULL.
+        Matches on token_address + entry_timestamp within 5 minutes of created_at.
         """
         try:
             from app import db
             from models import TradeAuditLog, ExitSignal
 
-            now    = datetime.utcnow()
-            cutoff = now - timedelta(hours=2)
-
             pending = db.session.query(TradeAuditLog).filter(
-                TradeAuditLog.verdict.is_(None),
+                TradeAuditLog.outcome_linked_at.is_(None),
                 TradeAuditLog.token_address.isnot(None),
-                TradeAuditLog.created_at <= cutoff,
             ).all()
 
             for record in pending:
                 try:
-                    # Find the latest SELL-type ExitSignal for this token
-                    # within a 5-minute window around the trade entry time
                     entry_window_start = record.created_at - timedelta(minutes=5)
                     entry_window_end   = record.created_at + timedelta(minutes=5)
 
-                    # Get all exit signals for this token whose entry_timestamp
-                    # falls within the entry window
                     exits = db.session.query(ExitSignal).filter(
                         ExitSignal.token_address == record.token_address,
                         ExitSignal.entry_timestamp >= entry_window_start,
@@ -949,36 +1048,23 @@ class DeferAuditLogger:
                     ).order_by(ExitSignal.exit_timestamp.desc()).all()
 
                     if not exits:
-                        # Try a wider 15-minute window as fallback
-                        exits = db.session.query(ExitSignal).filter(
-                            ExitSignal.token_address == record.token_address,
-                            ExitSignal.entry_timestamp >= record.created_at - timedelta(minutes=15),
-                            ExitSignal.entry_timestamp <= record.created_at + timedelta(minutes=15),
-                        ).order_by(ExitSignal.exit_timestamp.desc()).all()
+                        continue  # position still open or not tracked
 
-                    if not exits:
-                        # No exit data yet — skip (still in trade or position not tracked)
-                        continue
-
-                    # Use the latest exit (final close), preferring SELL/FULL over partials
+                    # Prefer SELL/FULL/STOP_LOSS as the final exit
                     final_exit = exits[0]
                     for ex in exits:
                         if ex.exit_type in ('SELL', 'AI_FULL', 'FULL', 'STOP_LOSS'):
                             final_exit = ex
                             break
 
-                    # Fill outcome fields
-                    record.exit_signal_id = final_exit.id
-                    record.real_max_roi   = final_exit.max_roi_pct
-                    record.real_exit_roi  = (final_exit.weighted_avg_roi
-                                             if final_exit.weighted_avg_roi is not None
-                                             else final_exit.exit_roi_pct)
-
-                    if (final_exit.exit_timestamp and record.created_at):
-                        held = (final_exit.exit_timestamp - record.created_at).total_seconds() / 3600
-                        record.hours_held = max(0.0, round(held, 2))
+                    record.exit_signal_id   = final_exit.id
+                    record.real_exit_roi_pct = (final_exit.weighted_avg_roi
+                                                if final_exit.weighted_avg_roi is not None
+                                                else final_exit.exit_roi_pct)
+                    record.real_max_roi_pct  = final_exit.max_roi_pct
 
                     self._compute_trade_verdict(record)
+                    record.outcome_linked_at = datetime.utcnow()
                     db.session.commit()
 
                 except Exception as rec_exc:
@@ -990,165 +1076,74 @@ class DeferAuditLogger:
 
     def _compute_trade_verdict(self, record) -> None:
         """
-        Classify the trade outcome and assign root causes.
-        WIN ≥ +20%, PARTIAL_WIN +5–20%, BREAKEVEN -5–+5%, LOSS < -5%.
+        Classify outcome (WIN / LOSS / BREAKEVEN) and tag root causes for LOSS rows.
+
+        WIN  ≥ +5%
+        BREAKEVEN  -5% to +5%
+        LOSS < -5%
+
+        Required LOSS tags (multiple can apply simultaneously):
+          TREND_CONFLICT          — bot said bullish, Truth Layer said DOWNTREND
+          STAGE1_MISCLASSIFICATION — bot lifecycle stage contradicts truth_hl_score
+          PATTERN_FALSE_POSITIVE  — bot had confirmed_pattern but Truth Layer found NO_PATTERN
+          BELOW_RESISTANCE_ENTRY  — truth_trendline_context was BELOW_RESISTANCE
+          SETUP_LOW_QUALITY       — setup_quality_score < 40
+          RANDOM_LOSS             — all checks were fine; genuine market noise
         """
-        roi = record.real_exit_roi
+        roi = record.real_exit_roi_pct
         if roi is None:
             return
 
-        if roi >= 20:
-            verdict = 'WIN'
-        elif roi >= 5:
-            verdict = 'PARTIAL_WIN'
+        if roi >= 5:
+            outcome = 'WIN'
         elif roi >= -5:
-            verdict = 'BREAKEVEN'
+            outcome = 'BREAKEVEN'
         else:
-            verdict = 'LOSS'
+            outcome = 'LOSS'
 
-        record.verdict          = verdict
-        record.outcome_category = verdict
+        record.outcome_category = outcome
 
-        # Root cause analysis
+        # Root causes only for LOSS rows
+        if outcome != 'LOSS':
+            return
+
         causes: List[str] = []
-        truth_trend = record.truth_trend or ''
-        truth_tl    = record.truth_trendline_context or ''
-        truth_hl    = record.truth_hl_score or 0
-        quality     = record.setup_quality_score or 0
-        max_roi     = record.real_max_roi or 0
 
-        if verdict in ('WIN', 'PARTIAL_WIN'):
-            if truth_trend == 'DOWNTREND' or truth_tl == 'BELOW_RESISTANCE':
-                causes.append('LUCKY_ENTRY')   # Truth was negative but market pumped anyway
-            else:
-                causes.append('CORRECT_ENTRY')
-        else:  # BREAKEVEN or LOSS
-            if truth_trend == 'DOWNTREND':
-                causes.append('ENTRY_DOWNTREND')
-            if truth_tl == 'BELOW_RESISTANCE':
-                causes.append('BOUGHT_AT_RESISTANCE')
-            if truth_hl <= 0:
-                causes.append('WEAK_STRUCTURE')
-            if quality < 30:
-                causes.append('LOW_QUALITY_SETUP')
-            # If Truth Layer was neutral/positive but we still lost → external market dump
-            if not causes:
-                causes.append('MARKET_DUMP')
+        truth_trend  = record.truth_trend or ''
+        truth_tl     = record.truth_trendline_context or ''
+        truth_hl     = record.truth_hl_score or 0
+        truth_pat    = record.truth_pattern or ''
+        quality      = record.setup_quality_score or 0
+        bot_trend    = record.bot_trend_direction or ''
+        bot_stage    = record.bot_lifecycle_stage or ''
+        bot_pattern  = record.confirmed_pattern or ''
+
+        # TREND_CONFLICT: bot trend was bullish but Truth Layer saw DOWNTREND
+        if truth_trend == 'DOWNTREND' and bot_trend.upper() not in ('DOWNTREND', 'BEARISH', ''):
+            causes.append('TREND_CONFLICT')
+
+        # STAGE1_MISCLASSIFICATION: bot lifecycle is growth-positive but structure is weak
+        positive_stages = ('stage1', 'stage2', 'early', 'growing', 'launch', 'new')
+        if (any(s in bot_stage.lower() for s in positive_stages) and truth_hl < 0):
+            causes.append('STAGE1_MISCLASSIFICATION')
+
+        # PATTERN_FALSE_POSITIVE: bot detected a pattern but Truth Layer found NO_PATTERN
+        if bot_pattern and truth_pat == 'NO_PATTERN':
+            causes.append('PATTERN_FALSE_POSITIVE')
+
+        # BELOW_RESISTANCE_ENTRY: entered with price below descending resistance
+        if truth_tl == 'BELOW_RESISTANCE':
+            causes.append('BELOW_RESISTANCE_ENTRY')
+
+        # SETUP_LOW_QUALITY: setup quality score below threshold
+        if quality < 40:
+            causes.append('SETUP_LOW_QUALITY')
+
+        # RANDOM_LOSS: all other checks were fine — genuine market noise
+        if not causes:
+            causes.append('RANDOM_LOSS')
 
         record.root_causes_json = causes
-        record.verdict_detail   = (
-            f"exit_roi={roi:.1f}% max_roi={max_roi:.1f}% "
-            f"trend={truth_trend} tl={truth_tl} "
-            f"hl={truth_hl} quality={quality}/100"
-        )
-
-    # ── Trade Audit: daily Telegram report ───────────────────────────────────
-
-    async def send_trade_accuracy_report(self) -> None:
-        """
-        Send a daily trade accuracy report to the admin Telegram channel:
-        - Win-rate breakdown (WIN / PARTIAL_WIN / BREAKEVEN / LOSS)
-        - Per-signal-type accuracy (BUY vs LEARNING)
-        - Root cause frequency for losses
-        - Top 5 LOSSes with candlestick chart images
-        """
-        try:
-            from app import db
-            from models import TradeAuditLog
-
-            since   = datetime.utcnow() - timedelta(hours=24)
-            records = db.session.query(TradeAuditLog).filter(
-                TradeAuditLog.created_at >= since,
-                TradeAuditLog.verdict.isnot(None),
-            ).all()
-
-            if not records:
-                await self._send_text(
-                    "📈 TRADE ACCURACY REPORT (24h)\n\n"
-                    "No resolved trades yet. Outcomes are linked after positions close."
-                )
-                return
-
-            total = len(records)
-            wins      = [r for r in records if r.verdict == 'WIN']
-            partial   = [r for r in records if r.verdict == 'PARTIAL_WIN']
-            beven     = [r for r in records if r.verdict == 'BREAKEVEN']
-            losses    = [r for r in records if r.verdict == 'LOSS']
-
-            w_pct  = len(wins)    / total * 100
-            pw_pct = len(partial) / total * 100
-            be_pct = len(beven)   / total * 100
-            l_pct  = len(losses)  / total * 100
-
-            win_rate = (len(wins) + len(partial)) / total * 100
-
-            # Per signal-type breakdown
-            type_lines = []
-            for st in ('BUY', 'LEARNING'):
-                st_recs = [r for r in records if (r.signal_type or '').startswith(st)]
-                if not st_recs:
-                    continue
-                st_total = len(st_recs)
-                st_win   = sum(1 for r in st_recs if r.verdict in ('WIN', 'PARTIAL_WIN'))
-                st_loss  = sum(1 for r in st_recs if r.verdict == 'LOSS')
-                wr       = st_win / st_total * 100
-                type_lines.append(
-                    f"{st}: {st_total} | "
-                    f"✅ Wins {st_win} ({wr:.0f}%) | "
-                    f"❌ Loss {st_loss} ({st_loss/st_total*100:.0f}%)"
-                )
-
-            # Root cause counts (from losses)
-            cause_counts: Dict[str, int] = {}
-            for r in losses:
-                for cause in (r.root_causes_json or []):
-                    cause_counts[cause] = cause_counts.get(cause, 0) + 1
-            cause_lines = [
-                f"  {k}: {v}"
-                for k, v in sorted(cause_counts.items(), key=lambda x: x[1], reverse=True)
-            ]
-
-            wr_flag = "" if win_rate >= 60 else " ⚠️"
-            summary = (
-                f"📈 TRADE ACCURACY REPORT (24h)\n\n"
-                f"Resolved:          {total}\n"
-                f"Win Rate:          {win_rate:.0f}%{wr_flag}\n\n"
-                f"✅ WIN (≥+20%):    {len(wins)} ({w_pct:.0f}%)\n"
-                f"🟡 PARTIAL (+5–20%): {len(partial)} ({pw_pct:.0f}%)\n"
-                f"⚪ BREAKEVEN:      {len(beven)} ({be_pct:.0f}%)\n"
-                f"❌ LOSS (<-5%):    {len(losses)} ({l_pct:.0f}%)\n\n"
-                f"━━ By Signal Type ━━\n"
-                + "\n".join(type_lines) +
-                "\n\n━━ Loss Root Causes ━━\n"
-                + ("\n".join(cause_lines) if cause_lines else "  None")
-                + "\n\n🔍 Top 5 losses below..."
-            )
-            await self._send_text(summary)
-
-            # Top 5 LOSSes ordered by worst real_exit_roi
-            top5 = sorted(losses, key=lambda r: r.real_exit_roi or 0)[:5]
-            for r in top5:
-                caption = (
-                    f"❌ LOSS: {r.token_name}\n"
-                    f"Signal: {r.signal_type} — {r.signal_category or ''}\n"
-                    f"Entry ROI: {r.real_exit_roi:.1f}% | Max ROI: {r.real_max_roi or 0:.1f}%\n"
-                    f"Truth: {r.truth_trend} | {r.truth_pattern} | "
-                    f"{r.truth_trendline_context}\n"
-                    f"Quality: {r.setup_quality_score}/100 | "
-                    f"Root: {', '.join(r.root_causes_json or [])}\n"
-                    f"{r.dexscreener_url or ''}"
-                )
-                if r.candles_json:
-                    chart = self._render_candle_chart(
-                        r.candles_json, r.token_name or '', r.signal_type or ''
-                    )
-                    if chart:
-                        await self._send_photo(chart, caption)
-                        continue
-                await self._send_text(caption)
-
-        except Exception as exc:
-            logger.error("[TradeAudit] send_trade_accuracy_report error: %s", exc, exc_info=True)
 
     # ── Trade Audit: hourly snippet ───────────────────────────────────────────
 
@@ -1166,16 +1161,16 @@ class DeferAuditLogger:
             since   = datetime.utcnow() - timedelta(hours=24)
             records = db.session.query(TradeAuditLog).filter(
                 TradeAuditLog.created_at >= since,
-                TradeAuditLog.verdict.isnot(None),
+                TradeAuditLog.outcome_linked_at.isnot(None),
             ).all()
 
             if not records:
                 return ""
 
             total   = len(records)
-            wins    = sum(1 for r in records if r.verdict in ('WIN', 'PARTIAL_WIN'))
-            losses  = sum(1 for r in records if r.verdict == 'LOSS')
-            rois    = [r.real_exit_roi for r in records if r.real_exit_roi is not None]
+            wins    = sum(1 for r in records if r.outcome_category == 'WIN')
+            losses  = sum(1 for r in records if r.outcome_category == 'LOSS')
+            rois    = [r.real_exit_roi_pct for r in records if r.real_exit_roi_pct is not None]
             avg_roi = sum(rois) / len(rois) if rois else 0.0
 
             w_pct = wins   / total * 100
