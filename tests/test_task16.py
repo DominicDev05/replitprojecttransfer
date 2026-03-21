@@ -254,6 +254,29 @@ class TestDeadTokenTieredPenalty(unittest.TestCase):
         self.assertEqual(td.get('s3_dead_token_penalty'), 0,
                          "max_gain=50% is above all tiers; penalty must be cleared to 0")
 
+    def test_severe_tier_when_max_gain_is_zero_with_nonzero_prior_pump(self):
+        """dead_token_max_gain=0 must produce SEVERE (-20pts) even when prior_pump_pct=50.
+        Explicit 0 must NOT be overridden by Python `or` falling back to prior_pump_pct.
+        """
+        eg = _make_gates()
+        eg._compute_structure_pattern_score.return_value = 25
+        eg._compute_signal_type.return_value = 'STRONG'
+        td = _base_token(
+            age_min=120,
+            prior_pump_pct=50,        # conflicting non-zero prior_pump_pct
+            dead_token_max_gain=0,    # explicitly set to 0 → SEVERE
+            confirmed_pattern='BULL_FLAG',
+            pressure_score=65,
+            stage_score=80,
+            pipeline_path='STRUCTURE',
+            vol_ratio=1.5,
+        )
+        cd = _base_chart(prior_pump_pct=50, support_level=0.001, vol_ratio=1.5)
+        _run(eg, td, cd)
+        self.assertEqual(td.get('s3_dead_token_penalty'), 20,
+                         "dead_token_max_gain=0 must yield SEVERE (-20pts); "
+                         "prior_pump_pct=50 must NOT override the explicit zero")
+
     def test_penalty_reset_clears_stale_value(self):
         """s3_dead_token_penalty set from a previous pass must be cleared when condition no longer met."""
         eg = _make_gates()
@@ -415,6 +438,37 @@ class TestStage2StructureGuard(unittest.TestCase):
         """STRUCTURE: ascending_support trendline → passes structure guard."""
         r = self._run_path('STRUCTURE', ascending_support={'touches': 3}, pressure_score=50)
         self.assertNotIn('STAGE2_NO_STRUCTURE', r.get('defer_reason', ''))
+
+    def test_structure_guard_ascending_support_in_token_data_only(self):
+        """ascending_support in token_data only (chart_data.diagonal_analysis is empty) must pass guard.
+        _diag_s2 must fall back to token_data.diagonal_analysis when chart diagonal data is absent.
+        """
+        eg = _make_gates()
+        eg._compute_structure_pattern_score.return_value = 18
+        eg._compute_signal_type.return_value = 'EARLY'
+        td = _base_token(
+            pipeline_path='STRUCTURE',
+            confirmed_pattern=None,
+            support_level=0.0,           # no support_level
+            ascending_support={'touches': 3},  # trendline ONLY in token_data
+            pressure_score=50,
+            vol_ratio=1.2,
+            age_min=30,
+            prior_pump_pct=50,
+        )
+        # chart_data has an empty diagonal_analysis dict (typical when ChartAnalyzer
+        # didn't detect a trendline but token_data already has one from Stage 1).
+        cd = _base_chart(
+            support_level=0.0,
+            resistance_level=0.0,
+            # no ascending_support in chart → empty diagonal_analysis {}
+        )
+        r = _run(eg, td, cd)
+        self.assertNotIn(
+            'STAGE2_NO_STRUCTURE', r.get('defer_reason', ''),
+            "Ascending trendline in token_data must pass structure guard even when "
+            "chart_data.diagonal_analysis is empty (fallback must be used)"
+        )
 
     # ── Momentum override (STRUCTURE path) ────────────────────────────────────
 

@@ -4989,8 +4989,12 @@ class EntryGates:
             # whether to apply the structure guard. A token "has structure" if it
             # already has a confirmed bullish pattern, a detected support level, or
             # an active ascending trendline — any of these is sufficient.
-            _diag_s2 = (chart_data.get('diagonal_analysis', {}) or {}) if chart_data else \
-                       (token_data.get('diagonal_analysis', {}) or {})
+            # Prefer chart_data diagonal analysis; fall back to token_data when
+            # chart_data is absent OR its diagonal_analysis dict is empty/None
+            # (avoids false "no structure" when trendline lives in token_data).
+            _diag_s2 = (chart_data.get('diagonal_analysis') or {}) if chart_data else {}
+            if not _diag_s2:
+                _diag_s2 = token_data.get('diagonal_analysis') or {}
             _s2_has_structure = bool(
                 confirmed_pattern or
                 float((chart_data.get('support_level', 0) if chart_data else 0) or
@@ -5238,11 +5242,12 @@ class EntryGates:
             #   SEVERE   (max_gain  0– 4%) → -20 pts
             #   MODERATE (max_gain  5– 9%) → -15 pts
             #   MILD     (max_gain 10–19%) → -10 pts
-            # Use dead_token_max_gain if set by check_dead_token(), else fall back to prior_pump_pct.
-            # Always write the key so stale penalties from prior passes are cleared on re-evaluation.
-            _dt_max_gain = float(
-                token_data.get('dead_token_max_gain', prior_pump_pct) or prior_pump_pct
-            )
+            # Use dead_token_max_gain if explicitly set (including 0 = SEVERE tier);
+            # fall back to prior_pump_pct only when the key is truly absent.
+            # Explicit-None check avoids Python `or` treating 0 as falsy and
+            # silently overriding a legitimately-zero max_gain with prior_pump_pct.
+            _dt_raw = token_data.get('dead_token_max_gain', None)
+            _dt_max_gain = float(_dt_raw if _dt_raw is not None else prior_pump_pct)
             if age_min > 90 and _dt_max_gain < 20:
                 if _dt_max_gain < 5:
                     _dt_penalty = 20
