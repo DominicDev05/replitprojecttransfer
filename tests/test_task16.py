@@ -1,35 +1,29 @@
 """
 Task #16 — Pipeline Overblocking: 3 Structural Fixes
 
-Tests for:
-  1. Dead token tiered score penalty (replaces hard DEFER):
-     - age 90-180 min → -10 pts contextual penalty (MILD)
-     - age 180-360 min → -15 pts contextual penalty (MODERATE)
-     - age 360+ min   → -20 pts contextual penalty (SEVERE)
-     - Strong setup with DT penalty can still pass Stage 3
-     - Token NOT flagged when prior_pump >= 15% (not a dead token)
+Tests exercise EntryGates._run_stages_2_to_4 behavior directly.
 
-  2. Stage 2 structure guard + momentum override:
-     - Token with NO pattern, NO support, NO trendline → DEFER STAGE2_NO_STRUCTURE
-     - Token with confirmed_pattern → passes structure guard
-     - Token with support_level > 0 → passes structure guard
-     - Token with ascending_support trendline → passes structure guard
-     - High momentum (vol>=1.8 + pressure>=60) with no structure → MOMENTUM_OVERRIDE (passes)
-     - High vol but low pressure with no structure → still DEFERRED
-     - Guard applies to both MOMENTUM and STRUCTURE pipeline paths
+Fix 1 — Dead token: tiered score penalty (max-gain severity, not hard DEFER)
+  SEVERE   (max_gain  0– 4%) → -20 pts contextual penalty
+  MODERATE (max_gain  5– 9%) → -15 pts contextual penalty
+  MILD     (max_gain 10–14%) → -10 pts contextual penalty
 
-  3. Breakout resistance fallback:
-     - resistance=0 + bullish_diagonal_break + price_change>=2% → BREAKOUT_CONFIRMED
-     - resistance=0 + expansion_phase=True + price_change>=2% → BREAKOUT_CONFIRMED
-     - resistance=0 + diagonal break but price_change<2% → NOT confirmed (noise filter)
-     - resistance=0 + no diagonal + no expansion → NOT confirmed
-     - resistance>0 + price above → still confirms (original path unaffected)
+Fix 2 — Stage 2 structure guard + momentum override
+  No pattern + no support + no trendline → DEFER STAGE2_NO_STRUCTURE
+  (unless vol>=1.8 AND pressure>=60 → MOMENTUM_OVERRIDE passes)
+  (or breakout_confirmed → bypass guard)
+  Applies to both MOMENTUM and STRUCTURE pipeline paths.
+
+Fix 3 — Breakout resistance fallback
+  resistance=0 + (diagonal_break OR expansion_phase) + (price>=2% OR range_expansion) → confirmed
+  resistance=0 but no expansion signal → NOT confirmed
+  resistance>0 but price below → NOT confirmed (fallback suppressed)
 """
 
 import sys
 import os
 import unittest
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(__file__)))
 
@@ -45,193 +39,260 @@ for _m in [
     sys.modules.setdefault(_m, MagicMock())
 
 
-# ══════════════════════════════════════════════════════════════════════════════
-#  Source inspection helpers
-# ══════════════════════════════════════════════════════════════════════════════
-
-ENTRY_GATES_SRC_PATH = os.path.join(
-    os.path.dirname(os.path.dirname(__file__)), 'entry_gates.py'
-)
-
-
-def _src():
-    with open(ENTRY_GATES_SRC_PATH) as f:
-        return f.read()
+# ── Import EntryGates ─────────────────────────────────────────────────────────
+from entry_gates import EntryGates
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  Logic helpers — mirror the implementations under test
-#  (Pure-Python re-implementations allow testing without Flask/DB)
+#  Fixtures
 # ══════════════════════════════════════════════════════════════════════════════
 
-def _dead_token_penalty(age_min: float, max_gain: float) -> int:
-    """
-    Mirror of Task #16 dead-token tiered penalty logic.
-    Returns the contextual penalty points for a dead token, or 0 if not dead.
-    """
-    if age_min > 90 and max_gain < 15:
-        if age_min > 360:
-            return 20
-        elif age_min > 180:
-            return 15
-        else:
-            return 10
-    return 0
+def _make_gates() -> EntryGates:
+    """EntryGates instance with falling-knife check stubbed to pass (not interfere)."""
+    eg = EntryGates()
+    eg._check_falling_knife = MagicMock(return_value=(True, '', False))
+    # _compute_structure_pattern_score returns 12 (SPECULATIVE) by default
+    eg._compute_structure_pattern_score = MagicMock(return_value=12)
+    eg._compute_signal_type = MagicMock(return_value='NONE')
+    return eg
 
 
-def _s2_structure_check(
+def _base_token(
+    pipeline_path='STRUCTURE',
+    pressure_score=50,
+    age_min=30,
     confirmed_pattern=None,
-    support_level: float = 0.0,
+    support_level=0.0,
     ascending_support=None,
-    vol_ratio: float = 1.0,
-    pressure_score: int = 50,
-    breakout_confirmed: bool = False,
+    prior_pump_pct=50.0,
+    dead_token_max_gain=None,
+    vol_ratio=1.2,
+    stage_score=15,
 ) -> dict:
-    """
-    Mirror of Task #16 Stage 2 structure guard logic.
-    Returns {'defer': bool, 'reason': str, 'override': bool}.
-    """
-    _s2_has_structure = bool(
-        confirmed_pattern or
-        support_level > 0 or
-        ascending_support
-    )
+    """Base passing token — override fields to trigger specific conditions."""
+    td = {
+        'address': 'TESTADDR',
+        'name': 'TESTTOKEN',
+        'pipeline_path': pipeline_path,
+        'pressure_score': pressure_score,
+        'age_minutes': age_min,
+        'confirmed_pattern': confirmed_pattern,
+        'support_level': support_level,
+        'prior_pump_pct': prior_pump_pct,
+        'stage_score': stage_score,
+        'token_stage': 'accumulation',
+        'pattern_stage': 'none',
+        'pattern_confidence': 0,
+        'volume_ratio': vol_ratio,
+        'pipeline_signal_type': 'NONE',
+    }
+    if ascending_support:
+        td['diagonal_analysis'] = {'ascending_support': ascending_support}
+    if dead_token_max_gain is not None:
+        td['dead_token_max_gain'] = dead_token_max_gain
+    return td
 
-    if _s2_has_structure or breakout_confirmed:
-        return {'defer': False, 'reason': 'HAS_STRUCTURE', 'override': False}
 
-    _momentum_override = (vol_ratio >= 1.8 and pressure_score >= 60)
-    if _momentum_override:
-        return {'defer': False, 'reason': 'MOMENTUM_OVERRIDE', 'override': True}
-
-    return {'defer': True, 'reason': 'STAGE2_NO_STRUCTURE', 'override': False}
-
-
-def _breakout_fallback_check(
-    res: float,
-    current_price: float,
-    vol_ratio: float,
-    diagonal_break: bool = False,
-    expansion_phase: bool = False,
-    price_chg_5m: float = 0.0,
+def _base_chart(
+    support_level=0.0,
+    resistance_level=0.0,
+    current_price=0.001,
+    prior_pump_pct=50.0,
+    ascending_support=None,
+    diagonal_break=False,
+    expansion_phase=False,
+    range_expansion=False,
+    price_change_5m=0.0,
+    vol_ratio=1.2,
 ) -> dict:
+    cd = {
+        'current_price': current_price,
+        'support_level': support_level,
+        'resistance_level': resistance_level,
+        'prior_pump_pct': prior_pump_pct,
+        'volume_ratio': vol_ratio,
+        'expansion_phase': expansion_phase,
+        'range_expansion': range_expansion,
+        'price_change_5m': price_change_5m,
+        'diagonal_analysis': {},
+    }
+    if ascending_support:
+        cd['diagonal_analysis']['ascending_support'] = ascending_support
+    if diagonal_break:
+        cd['diagonal_analysis']['breakout_type'] = 'bullish_diagonal_break'
+    return cd
+
+
+def _candles(n=10, vol=5000.0) -> list:
+    return [{'open': 0.001, 'high': 0.0011, 'low': 0.0009, 'close': 0.001, 'volume': vol}
+            for _ in range(n)]
+
+
+def _momentum_candles(n=10, base_vol=3000.0, spike_ratio=1.8) -> list:
+    """Candles where the last one has a volume spike (simulating a breakout candle).
+    MOMENTUM path computes vol_ratio = last_candle_vol / avg(prior_candles).
+    Providing spike_ratio >= 1.5 makes the breakout fast-track eligible.
     """
-    Mirror of Task #16 breakout resistance fallback logic.
-    Returns {'confirmed': bool, 'path': str}.
+    candles = [{'open': 0.001, 'high': 0.0011, 'low': 0.0009, 'close': 0.001,
+                'volume': base_vol} for _ in range(n - 1)]
+    candles.append({'open': 0.001, 'high': 0.0015, 'low': 0.0009, 'close': 0.0014,
+                    'volume': base_vol * spike_ratio})
+    return candles
 
-    Fallback ONLY fires when res == 0 (resistance not detected).
-    When res > 0 but price < res, the token has NOT broken out — fallback does NOT fire.
-    """
-    _above_res = (res > 0 and current_price > res)
-    if _above_res:
-        return {'confirmed': True, 'path': 'RESISTANCE_BREAK'}
 
-    # Fallback only when resistance was not detected (res == 0)
-    if res == 0 and vol_ratio >= 1.5:
-        _price_expanding = price_chg_5m >= 2.0
-        if (diagonal_break or expansion_phase) and _price_expanding:
-            return {'confirmed': True, 'path': 'BREAKOUT_FALLBACK'}
-        else:
-            return {'confirmed': False, 'path': 'BREAKOUT_NO_RESISTANCE'}
-
-    return {'confirmed': False, 'path': 'VOL_INSUFFICIENT'}
+def _run(eg, token_data, chart_data, candle_data=None, resume_from_stage=2):
+    """Run _run_stages_2_to_4 with positional args matching the actual signature."""
+    import entry_gates as eg_mod
+    with patch.object(eg_mod, 'METRICS_DB_AVAILABLE', False), \
+         patch.object(eg_mod, 'DEFER_AUDIT_AVAILABLE', False):
+        return eg._run_stages_2_to_4(
+            token_data=token_data,
+            chart_data=chart_data,
+            candle_data=candle_data or _candles(),
+            token_name=token_data.get('name', 'TEST'),
+            resume_from_stage=resume_from_stage,
+        )
 
 
 # ══════════════════════════════════════════════════════════════════════════════
-#  1. Dead Token Tiered Penalty
+#  1. Dead Token Tiered Penalty — max_gain severity tiers
 # ══════════════════════════════════════════════════════════════════════════════
 
 class TestDeadTokenTieredPenalty(unittest.TestCase):
+    """
+    Dead tokens must receive a contextual score penalty based on max_gain severity,
+    NOT a hard DEFER. A strong setup can still pass despite the penalty.
+    """
+
+    def _run_dt(self, age_min, max_gain, stage_score=80):
+        """Run with a dead-token scenario and return result + token_data."""
+        eg = _make_gates()
+        eg._compute_structure_pattern_score.return_value = 25  # STRONG pattern
+        eg._compute_signal_type.return_value = 'STRONG'
+        td = _base_token(
+            age_min=age_min,
+            prior_pump_pct=max_gain,
+            dead_token_max_gain=max_gain,
+            confirmed_pattern='BULL_FLAG',
+            pressure_score=65,
+            stage_score=stage_score,
+            pipeline_path='STRUCTURE',
+            vol_ratio=1.5,
+        )
+        cd = _base_chart(
+            prior_pump_pct=max_gain,
+            support_level=0.001,
+            vol_ratio=1.5,
+        )
+        result = _run(eg, td, cd)
+        return result, td
 
     # ── Penalty tiers ──────────────────────────────────────────────────────────
 
-    def test_mild_penalty_at_91_minutes(self):
-        """age=91min, max_gain=5% → MILD tier → -10 pts."""
-        self.assertEqual(_dead_token_penalty(91, 5), 10)
+    def test_severe_penalty_max_gain_0pct(self):
+        """max_gain=0% → SEVERE (-20 pts) stored in s3_dead_token_penalty."""
+        result, td = self._run_dt(age_min=120, max_gain=0)
+        self.assertEqual(td.get('s3_dead_token_penalty'), 20,
+                         "max_gain=0% should set s3_dead_token_penalty=20 (SEVERE)")
 
-    def test_mild_penalty_at_179_minutes(self):
-        """age=179min, max_gain=0% → still MILD (< 180min boundary) → -10 pts."""
-        self.assertEqual(_dead_token_penalty(179, 0), 10)
+    def test_severe_penalty_max_gain_4pct(self):
+        """max_gain=4% (< 5) → SEVERE (-20 pts)."""
+        result, td = self._run_dt(age_min=150, max_gain=4)
+        self.assertEqual(td.get('s3_dead_token_penalty'), 20)
 
-    def test_moderate_penalty_at_181_minutes(self):
-        """age=181min → MODERATE tier (> 180) → -15 pts."""
-        self.assertEqual(_dead_token_penalty(181, 3), 15)
+    def test_moderate_penalty_max_gain_5pct(self):
+        """max_gain=5% → MODERATE (-15 pts)."""
+        result, td = self._run_dt(age_min=150, max_gain=5)
+        self.assertEqual(td.get('s3_dead_token_penalty'), 15,
+                         "max_gain=5% should set s3_dead_token_penalty=15 (MODERATE)")
 
-    def test_mild_penalty_at_180_minutes_exactly(self):
-        """age=180min exactly → still MILD (boundary is > 180, not >= 180) → -10 pts."""
-        self.assertEqual(_dead_token_penalty(180, 3), 10)
+    def test_moderate_penalty_max_gain_9pct(self):
+        """max_gain=9% (< 10) → MODERATE (-15 pts)."""
+        result, td = self._run_dt(age_min=200, max_gain=9)
+        self.assertEqual(td.get('s3_dead_token_penalty'), 15)
 
-    def test_moderate_penalty_at_250_minutes(self):
-        """age=250min → MODERATE tier → -15 pts."""
-        self.assertEqual(_dead_token_penalty(250, 10), 15)
+    def test_mild_penalty_max_gain_10pct(self):
+        """max_gain=10% → MILD (-10 pts)."""
+        result, td = self._run_dt(age_min=120, max_gain=10)
+        self.assertEqual(td.get('s3_dead_token_penalty'), 10,
+                         "max_gain=10% should set s3_dead_token_penalty=10 (MILD)")
 
-    def test_severe_penalty_at_361_minutes(self):
-        """age=361min → SEVERE tier → -20 pts."""
-        self.assertEqual(_dead_token_penalty(361, 0), 20)
+    def test_mild_penalty_max_gain_14pct(self):
+        """max_gain=14% (< 15) → MILD (-10 pts)."""
+        result, td = self._run_dt(age_min=200, max_gain=14)
+        self.assertEqual(td.get('s3_dead_token_penalty'), 10)
 
-    def test_severe_penalty_at_large_age(self):
-        """age=1440min (24h) → SEVERE tier → -20 pts."""
-        self.assertEqual(_dead_token_penalty(1440, 0), 20)
+    # ── Gate boundary ─────────────────────────────────────────────────────────
 
-    # ── Boundary: 360 min ─────────────────────────────────────────────────────
+    def test_no_penalty_age_below_90min(self):
+        """age=80min → not a dead token → no penalty set."""
+        result, td = self._run_dt(age_min=80, max_gain=0)
+        self.assertIsNone(td.get('s3_dead_token_penalty'),
+                          "age <= 90min should not set s3_dead_token_penalty")
 
-    def test_boundary_360_minutes_is_moderate(self):
-        """age=360min exactly → MODERATE (not yet SEVERE, boundary is > 360) → -15."""
-        self.assertEqual(_dead_token_penalty(360, 8), 15)
+    def test_no_penalty_max_gain_15pct_exactly(self):
+        """max_gain=15% exactly → NOT a dead token → no penalty."""
+        result, td = self._run_dt(age_min=150, max_gain=15)
+        self.assertIsNone(td.get('s3_dead_token_penalty'),
+                          "max_gain >= 15% should not be classified as dead token")
 
-    def test_boundary_90_minutes_no_penalty(self):
-        """age=90min exactly → NOT a dead token (gate is > 90, not >= 90) → 0."""
-        self.assertEqual(_dead_token_penalty(90, 5), 0)
+    def test_no_penalty_max_gain_50pct(self):
+        """max_gain=50% → had a pump → no dead token penalty."""
+        result, td = self._run_dt(age_min=300, max_gain=50)
+        self.assertIsNone(td.get('s3_dead_token_penalty'))
 
-    # ── Not a dead token ──────────────────────────────────────────────────────
+    # ── Does NOT hard-DEFER (strong setup still passes) ───────────────────────
 
-    def test_no_penalty_when_prior_pump_15pct(self):
-        """prior_pump >= 15% → NOT a dead token → 0 penalty regardless of age."""
-        self.assertEqual(_dead_token_penalty(200, 15), 0)
+    def test_dead_token_does_not_hard_defer(self):
+        """Dead token with high stage_score should NOT be hard-deferred — just penalized."""
+        result, td = self._run_dt(age_min=120, max_gain=0, stage_score=80)
+        # Token should not be hard-deferred due to dead-token status
+        if not result['passed']:
+            # Acceptable if blocked by another gate (e.g. pressure floor)
+            # but must NOT be DEFER with DT as the explicit reason in isolation
+            self.assertNotIn(
+                'Dead token',
+                result.get('defer_reason', ''),
+                "Dead token should not produce a hard DEFER with 'Dead token' reason"
+            )
 
-    def test_no_penalty_when_prior_pump_above_15pct(self):
-        """prior_pump=50% → token had a pump → no dead-token penalty."""
-        self.assertEqual(_dead_token_penalty(300, 50), 0)
+    # ── Penalty carries into final score ──────────────────────────────────────
 
-    def test_no_penalty_young_token(self):
-        """age=45min → too young to be dead → 0."""
-        self.assertEqual(_dead_token_penalty(45, 0), 0)
-
-    # ── Source verification ────────────────────────────────────────────────────
-
-    def test_no_hard_defer_return_for_dead_token(self):
-        """
-        Ensure the old hard DEFER code path for dead tokens is gone.
-        The old code returned immediately with defer_resume_stage=3 for dead tokens.
-        Now it should apply a penalty and continue — no early return inside the DT block.
-        """
-        src = _src()
-        # The new code stores penalty and logs — should NOT have the old DEFER-return pattern
-        # immediately following the dead token check.
-        # Key signal: old code had 'STAGE3_REAL_FLAG' + 'Dead token' together with a return.
-        # New code should have 'STAGE3_DT' (kept as counter) but NO immediate return.
-        self.assertIn('s3_dead_token_penalty', src,
-                      "Task #16: token_data['s3_dead_token_penalty'] must be set")
-
-    def test_dead_token_penalty_carries_to_contextual(self):
-        """
-        s3_contextual_penalty initialization must start from s3_dead_token_penalty,
-        not reset to 0 (which would wipe the dead-token penalty).
-        """
-        src = _src()
-        self.assertIn('s3_dead_token_penalty', src)
-        # Contextual penalty must pick up dead_token_penalty, not reset to 0 first
-        self.assertNotIn(
-            "ctx_penalty = 0\n            if token_data.get('s3_near_resistance')", src,
-            "ctx_penalty must not be reset to 0 immediately before the contextual block"
+    def test_penalty_accumulates_with_other_contextual_penalties(self):
+        """Dead token penalty + s3_near_resistance → both reflected in s3_contextual_penalty."""
+        eg = _make_gates()
+        eg._compute_structure_pattern_score.return_value = 25
+        eg._compute_signal_type.return_value = 'STRONG'
+        td = _base_token(
+            age_min=120, prior_pump_pct=0, dead_token_max_gain=0,
+            confirmed_pattern='BULL_FLAG', pressure_score=65,
+            stage_score=80, pipeline_path='STRUCTURE', vol_ratio=1.5,
         )
+        td['s3_near_resistance'] = True  # +8 contextual
+        cd = _base_chart(prior_pump_pct=0, support_level=0.001, vol_ratio=1.5)
+        _run(eg, td, cd)
+        # -20 DT + 8 near_resistance = 28 total contextual penalty
+        self.assertEqual(td.get('s3_contextual_penalty'), 28,
+                         "s3_contextual_penalty must sum dead_token(-20) + near_resistance(+8) = 28")
 
-    def test_tier_labels_logged(self):
-        """Source must reference MILD, MODERATE, SEVERE tier labels for observability."""
-        src = _src()
-        self.assertIn('MILD', src)
-        self.assertIn('MODERATE', src)
+    # ── Source checks ──────────────────────────────────────────────────────────
+
+    def test_max_gain_thresholds_in_source(self):
+        """Source must check max_gain < 5, < 10, < 15 for tier assignment."""
+        with open(os.path.join(os.path.dirname(os.path.dirname(__file__)), 'entry_gates.py')) as f:
+            src = f.read()
+        self.assertIn('< 5', src)
+        self.assertIn('< 10', src)
+        self.assertIn('< 15', src)
+        self.assertIn('s3_dead_token_penalty', src)
+
+    def test_tier_labels_in_source(self):
+        """SEVERE, MODERATE, MILD tier labels must appear in source."""
+        with open(os.path.join(os.path.dirname(os.path.dirname(__file__)), 'entry_gates.py')) as f:
+            src = f.read()
         self.assertIn('SEVERE', src)
+        self.assertIn('MODERATE', src)
+        self.assertIn('MILD', src)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -239,114 +300,140 @@ class TestDeadTokenTieredPenalty(unittest.TestCase):
 # ══════════════════════════════════════════════════════════════════════════════
 
 class TestStage2StructureGuard(unittest.TestCase):
+    """
+    Stage 2 must defer tokens with no structural evidence unless:
+      - breakout confirmed (momentum fast-track), OR
+      - vol >= 1.8 AND pressure >= 60 (momentum override)
+    Guard applies to both MOMENTUM and STRUCTURE pipeline paths.
+    """
 
-    # ── Defer cases ───────────────────────────────────────────────────────────
-
-    def test_no_structure_low_momentum_defers(self):
-        """No pattern, no support, no trendline, low vol → DEFER."""
-        result = _s2_structure_check(
-            confirmed_pattern=None, support_level=0, ascending_support=None,
-            vol_ratio=1.2, pressure_score=45
+    def _run_path(self, path, confirmed_pattern=None, support_level=0.0,
+                  ascending_support=None, vol_ratio=1.2, pressure_score=50,
+                  breakout_res=0.0, current_price=0.001, price_chg=0.0,
+                  diagonal_break=False, expansion_phase=False):
+        eg = _make_gates()
+        eg._compute_structure_pattern_score.return_value = 18
+        eg._compute_signal_type.return_value = 'EARLY'
+        td = _base_token(
+            pipeline_path=path,
+            confirmed_pattern=confirmed_pattern,
+            support_level=support_level,
+            ascending_support=ascending_support,
+            pressure_score=pressure_score,
+            vol_ratio=vol_ratio,
+            age_min=30,
+            prior_pump_pct=50,
         )
-        self.assertTrue(result['defer'])
-        self.assertEqual(result['reason'], 'STAGE2_NO_STRUCTURE')
-
-    def test_no_structure_high_vol_low_pressure_defers(self):
-        """High vol but pressure < 60 with no structure → still DEFER."""
-        result = _s2_structure_check(
-            confirmed_pattern=None, support_level=0, ascending_support=None,
-            vol_ratio=2.5, pressure_score=55
+        td['price_change_5min_pct'] = price_chg
+        cd = _base_chart(
+            support_level=support_level,
+            resistance_level=breakout_res,
+            current_price=current_price,
+            ascending_support=ascending_support,
+            diagonal_break=diagonal_break,
+            expansion_phase=expansion_phase,
+            vol_ratio=vol_ratio,
         )
-        self.assertTrue(result['defer'])
+        # MOMENTUM path computes vol_ratio from candles (last vs avg prior);
+        # provide spike candles so the intended vol_ratio is reflected.
+        if path == 'MOMENTUM':
+            candles = _momentum_candles(spike_ratio=max(vol_ratio, 1.2))
+        else:
+            candles = _candles()
+        result = _run(eg, td, cd, candle_data=candles)
+        return result
 
-    def test_no_structure_low_vol_high_pressure_defers(self):
-        """High pressure but vol < 1.8 with no structure → still DEFER."""
-        result = _s2_structure_check(
-            confirmed_pattern=None, support_level=0, ascending_support=None,
-            vol_ratio=1.5, pressure_score=70
-        )
-        self.assertTrue(result['defer'])
+    # ── STRUCTURE path defers ──────────────────────────────────────────────────
 
-    # ── Momentum override ─────────────────────────────────────────────────────
+    def test_structure_path_no_struct_defers(self):
+        """STRUCTURE: no pattern + no support + no trendline → DEFER STAGE2_NO_STRUCTURE."""
+        r = self._run_path('STRUCTURE', confirmed_pattern=None, support_level=0,
+                           vol_ratio=1.2, pressure_score=50)
+        self.assertFalse(r['passed'])
+        self.assertIn('STAGE2_NO_STRUCTURE', r.get('defer_reason', ''))
 
-    def test_momentum_override_exactly_at_threshold(self):
-        """vol=1.8 AND pressure=60 → MOMENTUM_OVERRIDE (passes with no structure)."""
-        result = _s2_structure_check(
-            confirmed_pattern=None, support_level=0, ascending_support=None,
-            vol_ratio=1.8, pressure_score=60
-        )
-        self.assertFalse(result['defer'])
-        self.assertTrue(result['override'])
+    def test_structure_path_high_vol_low_pressure_defers(self):
+        """STRUCTURE: vol=2.5 but pressure=55 (< 60) → still DEFER."""
+        r = self._run_path('STRUCTURE', vol_ratio=2.5, pressure_score=55)
+        self.assertFalse(r['passed'])
+        self.assertIn('STAGE2_NO_STRUCTURE', r.get('defer_reason', ''))
 
-    def test_momentum_override_above_threshold(self):
-        """vol=2.5, pressure=80 → MOMENTUM_OVERRIDE."""
-        result = _s2_structure_check(
-            confirmed_pattern=None, support_level=0, ascending_support=None,
-            vol_ratio=2.5, pressure_score=80
-        )
-        self.assertFalse(result['defer'])
-        self.assertTrue(result['override'])
+    def test_structure_path_low_vol_high_pressure_defers(self):
+        """STRUCTURE: pressure=70 but vol=1.5 (< 1.8) → still DEFER."""
+        r = self._run_path('STRUCTURE', vol_ratio=1.5, pressure_score=70)
+        self.assertFalse(r['passed'])
+        self.assertIn('STAGE2_NO_STRUCTURE', r.get('defer_reason', ''))
 
-    # ── Structure passes ──────────────────────────────────────────────────────
+    # ── STRUCTURE path passes with structure ──────────────────────────────────
 
-    def test_confirmed_pattern_passes_guard(self):
-        """Token with a confirmed bullish pattern → passes."""
-        result = _s2_structure_check(
-            confirmed_pattern='BULL_FLAG', support_level=0, ascending_support=None,
-            vol_ratio=1.0, pressure_score=40
-        )
-        self.assertFalse(result['defer'])
+    def test_structure_path_confirmed_pattern_passes(self):
+        """STRUCTURE: confirmed_pattern → passes structure guard."""
+        r = self._run_path('STRUCTURE', confirmed_pattern='BULL_FLAG', pressure_score=50)
+        self.assertNotIn('STAGE2_NO_STRUCTURE', r.get('defer_reason', ''))
 
-    def test_support_level_passes_guard(self):
-        """Token with support_level > 0 → passes."""
-        result = _s2_structure_check(
-            confirmed_pattern=None, support_level=0.00025, ascending_support=None,
-            vol_ratio=1.0, pressure_score=40
-        )
-        self.assertFalse(result['defer'])
+    def test_structure_path_support_level_passes(self):
+        """STRUCTURE: support_level > 0 → passes structure guard."""
+        r = self._run_path('STRUCTURE', support_level=0.00025, pressure_score=50)
+        self.assertNotIn('STAGE2_NO_STRUCTURE', r.get('defer_reason', ''))
 
-    def test_ascending_trendline_passes_guard(self):
-        """Token with active ascending_support trendline → passes."""
-        result = _s2_structure_check(
-            confirmed_pattern=None, support_level=0,
-            ascending_support={'touches': 3, 'slope': 0.002},
-            vol_ratio=1.0, pressure_score=40
-        )
-        self.assertFalse(result['defer'])
+    def test_structure_path_ascending_trendline_passes(self):
+        """STRUCTURE: ascending_support trendline → passes structure guard."""
+        r = self._run_path('STRUCTURE', ascending_support={'touches': 3}, pressure_score=50)
+        self.assertNotIn('STAGE2_NO_STRUCTURE', r.get('defer_reason', ''))
 
-    def test_breakout_confirmed_bypasses_guard(self):
-        """Breakout confirmed (diagonal fallback fired) → guard bypassed entirely."""
-        result = _s2_structure_check(
-            confirmed_pattern=None, support_level=0, ascending_support=None,
-            vol_ratio=1.6, pressure_score=30,
-            breakout_confirmed=True
-        )
-        self.assertFalse(result['defer'])
+    # ── Momentum override (STRUCTURE path) ────────────────────────────────────
 
-    # ── Source verification ────────────────────────────────────────────────────
+    def test_structure_momentum_override_passes(self):
+        """STRUCTURE: no structure but vol=1.8 AND pressure=60 → MOMENTUM_OVERRIDE passes."""
+        r = self._run_path('STRUCTURE', vol_ratio=1.8, pressure_score=60)
+        self.assertNotIn('STAGE2_NO_STRUCTURE', r.get('defer_reason', ''))
 
-    def test_stage2_no_structure_defer_reason_in_source(self):
-        """STAGE2_NO_STRUCTURE defer reason present in source."""
-        self.assertIn('STAGE2_NO_STRUCTURE', _src())
+    def test_structure_momentum_override_strong_passes(self):
+        """STRUCTURE: vol=2.5, pressure=80 → MOMENTUM_OVERRIDE passes."""
+        r = self._run_path('STRUCTURE', vol_ratio=2.5, pressure_score=80)
+        self.assertNotIn('STAGE2_NO_STRUCTURE', r.get('defer_reason', ''))
 
-    def test_momentum_override_in_source(self):
-        """STAGE2_MOMENTUM_OVERRIDE counter/log present in source."""
-        self.assertIn('STAGE2_MOMENTUM_OVERRIDE', _src())
+    # ── MOMENTUM path defers ──────────────────────────────────────────────────
 
-    def test_guard_applied_to_structure_path_in_source(self):
-        """Structure guard must appear in the else (STRUCTURE path) branch."""
-        src = _src()
-        # The guard should be applied in both momentum and structure paths
-        self.assertGreaterEqual(src.count('STAGE2_NO_STRUCTURE'), 2,
-                                "STAGE2_NO_STRUCTURE must appear in both MOMENTUM and STRUCTURE paths")
+    def test_momentum_path_no_struct_no_breakout_defers(self):
+        """MOMENTUM: no structure, vol=1.3 (no breakout), pressure=50 → DEFER."""
+        r = self._run_path('MOMENTUM', vol_ratio=1.3, pressure_score=50,
+                           breakout_res=0, current_price=0.001)
+        self.assertFalse(r['passed'])
+        self.assertIn('STAGE2_NO_STRUCTURE', r.get('defer_reason', ''))
 
-    def test_s2_has_structure_computed_once_in_source(self):
-        """_s2_has_structure must be computed once (before the momentum/structure split)."""
-        src = _src()
-        self.assertIn('_s2_has_structure', src)
-        # Should only be defined once (not duplicated inside each branch)
-        self.assertEqual(src.count('_s2_has_structure = bool('), 1,
-                         "_s2_has_structure must be computed exactly once before the path split")
+    def test_momentum_path_with_breakout_bypasses_guard(self):
+        """MOMENTUM: vol=1.6, price > resistance → breakout confirmed → guard bypassed."""
+        r = self._run_path('MOMENTUM', vol_ratio=1.6, pressure_score=45,
+                           breakout_res=0.00050, current_price=0.00060)
+        self.assertNotIn('STAGE2_NO_STRUCTURE', r.get('defer_reason', ''))
+
+    def test_momentum_path_fallback_breakout_bypasses_guard(self):
+        """MOMENTUM: res=0, diagonal_break=True, price_chg=3% → fallback fires → guard bypassed."""
+        r = self._run_path('MOMENTUM', vol_ratio=1.6, pressure_score=45,
+                           breakout_res=0, current_price=0.001,
+                           diagonal_break=True, price_chg=3.0)
+        self.assertNotIn('STAGE2_NO_STRUCTURE', r.get('defer_reason', ''))
+
+    def test_momentum_path_momentum_override_passes(self):
+        """MOMENTUM: vol=1.8, pressure=60, no structure, no breakout → MOMENTUM_OVERRIDE."""
+        r = self._run_path('MOMENTUM', vol_ratio=1.8, pressure_score=60,
+                           breakout_res=0, current_price=0.001)
+        self.assertNotIn('STAGE2_NO_STRUCTURE', r.get('defer_reason', ''))
+
+    # ── Source checks ──────────────────────────────────────────────────────────
+
+    def test_stage2_no_structure_in_source_twice(self):
+        """STAGE2_NO_STRUCTURE must appear in both MOMENTUM and STRUCTURE branches."""
+        with open(os.path.join(os.path.dirname(os.path.dirname(__file__)), 'entry_gates.py')) as f:
+            src = f.read()
+        self.assertGreaterEqual(src.count('STAGE2_NO_STRUCTURE'), 2)
+
+    def test_s2_has_structure_defined_once_before_split(self):
+        """_s2_has_structure computed exactly once before the momentum/structure split."""
+        with open(os.path.join(os.path.dirname(os.path.dirname(__file__)), 'entry_gates.py')) as f:
+            src = f.read()
+        self.assertEqual(src.count('_s2_has_structure = bool('), 1)
 
 
 # ══════════════════════════════════════════════════════════════════════════════
@@ -354,122 +441,157 @@ class TestStage2StructureGuard(unittest.TestCase):
 # ══════════════════════════════════════════════════════════════════════════════
 
 class TestBreakoutResistanceFallback(unittest.TestCase):
+    """
+    When resistance=0, the MOMENTUM fast-track can still fire via fallback:
+    (diagonal_break OR expansion_phase) AND (price_chg>=2% OR range_expansion).
+    When resistance>0 but price<resistance, fallback is suppressed.
+    """
 
-    # ── Fallback fires ────────────────────────────────────────────────────────
-
-    def test_diagonal_break_with_price_expansion(self):
-        """resistance=0, diagonal_break=True, price_chg=3% → BREAKOUT_FALLBACK."""
-        result = _breakout_fallback_check(
-            res=0, current_price=0.001, vol_ratio=1.6,
-            diagonal_break=True, expansion_phase=False, price_chg_5m=3.0
+    def _run_momentum(self, diagonal_break=False, expansion_phase=False,
+                      price_chg_5m=0.0, range_expansion=False,
+                      resistance=0.0, current_price=0.001, vol_ratio=1.6,
+                      confirmed_pattern=None, support_level=0.0,
+                      stage_score=25):
+        """
+        MOMENTUM path helper.
+        Uses _momentum_candles(spike_ratio=vol_ratio) so the MOMENTUM vol calculation
+        (last candle vs prior avg) produces the desired vol_ratio from candle data.
+        """
+        eg = _make_gates()
+        eg._compute_structure_pattern_score.return_value = 18
+        eg._compute_signal_type.return_value = 'EARLY'
+        td = _base_token(
+            pipeline_path='MOMENTUM',
+            confirmed_pattern=confirmed_pattern,
+            support_level=support_level,
+            pressure_score=50,
+            vol_ratio=vol_ratio,
+            age_min=30,
+            prior_pump_pct=50,
+            stage_score=stage_score,
         )
-        self.assertTrue(result['confirmed'])
-        self.assertEqual(result['path'], 'BREAKOUT_FALLBACK')
-
-    def test_expansion_phase_with_price_expansion(self):
-        """resistance=0, expansion_phase=True, price_chg=2.5% → BREAKOUT_FALLBACK."""
-        result = _breakout_fallback_check(
-            res=0, current_price=0.001, vol_ratio=1.6,
-            diagonal_break=False, expansion_phase=True, price_chg_5m=2.5
+        td['price_change_5min_pct'] = price_chg_5m
+        if range_expansion:
+            td['range_expansion'] = True
+        cd = _base_chart(
+            support_level=support_level,
+            resistance_level=resistance,
+            current_price=current_price,
+            vol_ratio=vol_ratio,
+            diagonal_break=diagonal_break,
+            expansion_phase=expansion_phase,
+            range_expansion=range_expansion,
+            price_change_5m=price_chg_5m,
         )
-        self.assertTrue(result['confirmed'])
-        self.assertEqual(result['path'], 'BREAKOUT_FALLBACK')
+        # Use spike candles so MOMENTUM vol computation gives vol_ratio>=1.5
+        candles = _momentum_candles(spike_ratio=max(vol_ratio, 1.6))
+        return _run(eg, td, cd, candle_data=candles)
 
-    def test_both_signals_with_price_expansion(self):
-        """Both diagonal_break and expansion_phase → BREAKOUT_FALLBACK."""
-        result = _breakout_fallback_check(
-            res=0, current_price=0.001, vol_ratio=1.8,
-            diagonal_break=True, expansion_phase=True, price_chg_5m=4.0
-        )
-        self.assertTrue(result['confirmed'])
-        self.assertEqual(result['path'], 'BREAKOUT_FALLBACK')
+    # ── Fallback fires → entry_type='BREAKOUT' ───────────────────────────────
 
-    def test_exactly_at_price_threshold(self):
-        """price_chg=2.0% exactly → meets threshold → BREAKOUT_FALLBACK."""
-        result = _breakout_fallback_check(
-            res=0, current_price=0.001, vol_ratio=1.6,
-            diagonal_break=True, expansion_phase=False, price_chg_5m=2.0
-        )
-        self.assertTrue(result['confirmed'])
+    def test_diagonal_break_plus_price_chg(self):
+        """res=0, diagonal_break=True, price_chg=3% → BREAKOUT fast-track fires → entry_type=BREAKOUT."""
+        r = self._run_momentum(diagonal_break=True, price_chg_5m=3.0,
+                               resistance=0, vol_ratio=1.6, stage_score=35)
+        self.assertEqual(r.get('entry_type'), 'BREAKOUT',
+                         f"Breakout fallback (diagonal+price) must set entry_type=BREAKOUT; result={r}")
 
-    # ── Noise filter: fallback does NOT fire ──────────────────────────────────
+    def test_expansion_phase_plus_price_chg(self):
+        """res=0, expansion_phase=True, price_chg=2.5% → fallback fires → entry_type=BREAKOUT."""
+        r = self._run_momentum(expansion_phase=True, price_chg_5m=2.5,
+                               resistance=0, vol_ratio=1.6, stage_score=35)
+        self.assertEqual(r.get('entry_type'), 'BREAKOUT',
+                         f"Breakout fallback (expansion+price) must set entry_type=BREAKOUT; result={r}")
 
-    def test_diagonal_break_but_price_chg_below_threshold(self):
-        """diagonal_break=True but price_chg=1.5% → noise filter → NOT confirmed."""
-        result = _breakout_fallback_check(
-            res=0, current_price=0.001, vol_ratio=1.6,
-            diagonal_break=True, expansion_phase=False, price_chg_5m=1.5
-        )
-        self.assertFalse(result['confirmed'])
-        self.assertEqual(result['path'], 'BREAKOUT_NO_RESISTANCE')
+    def test_diagonal_break_plus_range_expansion(self):
+        """res=0, diagonal_break=True, range_expansion=True, price_chg=0% → fallback fires → BREAKOUT."""
+        r = self._run_momentum(diagonal_break=True, range_expansion=True,
+                               price_chg_5m=0.0, resistance=0, vol_ratio=1.6, stage_score=35)
+        self.assertEqual(r.get('entry_type'), 'BREAKOUT',
+                         "Diagonal break + range_expansion (no price change) must fire breakout fallback")
 
-    def test_no_diagonal_no_expansion_no_confirmation(self):
-        """resistance=0, no diagonal, no expansion → NOT confirmed even with high vol."""
-        result = _breakout_fallback_check(
-            res=0, current_price=0.001, vol_ratio=2.0,
-            diagonal_break=False, expansion_phase=False, price_chg_5m=5.0
-        )
-        self.assertFalse(result['confirmed'])
+    def test_expansion_phase_plus_range_expansion_no_price_chg(self):
+        """res=0, expansion_phase=True, range_expansion=True → fallback fires without price change."""
+        r = self._run_momentum(expansion_phase=True, range_expansion=True,
+                               price_chg_5m=0.5, resistance=0, vol_ratio=1.6, stage_score=35)
+        self.assertEqual(r.get('entry_type'), 'BREAKOUT',
+                         "expansion_phase + range_expansion must fire fallback even with low price_chg")
 
-    def test_price_negative_change_no_confirmation(self):
-        """price_chg=-1% (falling) → NOT confirmed despite diagonal."""
-        result = _breakout_fallback_check(
-            res=0, current_price=0.001, vol_ratio=1.6,
-            diagonal_break=True, expansion_phase=False, price_chg_5m=-1.0
-        )
-        self.assertFalse(result['confirmed'])
+    def test_exactly_at_2pct_price_threshold(self):
+        """price_chg=2.0% exactly meets the threshold → fallback fires → BREAKOUT."""
+        r = self._run_momentum(diagonal_break=True, price_chg_5m=2.0,
+                               resistance=0, vol_ratio=1.6, stage_score=35)
+        self.assertEqual(r.get('entry_type'), 'BREAKOUT',
+                         "price_change_5m=2.0% exactly must meet the >= 2.0 threshold")
 
-    def test_fallback_requires_min_vol_ratio(self):
-        """vol_ratio=1.4 (< 1.5 threshold) → fallback not evaluated."""
-        result = _breakout_fallback_check(
-            res=0, current_price=0.001, vol_ratio=1.4,
-            diagonal_break=True, expansion_phase=True, price_chg_5m=3.0
-        )
-        self.assertFalse(result['confirmed'])
-        self.assertEqual(result['path'], 'VOL_INSUFFICIENT')
+    # ── Noise filter: fallback suppressed ─────────────────────────────────────
 
-    # ── Original resistance path unaffected ───────────────────────────────────
+    def test_diagonal_break_but_low_price_chg_no_range_exp(self):
+        """diagonal_break=True but price_chg=1.5% and no range_expansion → fallback suppressed."""
+        r = self._run_momentum(diagonal_break=True, price_chg_5m=1.5,
+                               range_expansion=False, resistance=0, vol_ratio=1.6)
+        self.assertNotEqual(r.get('entry_type'), 'BREAKOUT',
+                            "price_chg < 2% AND no range_expansion must suppress diagonal breakout fallback")
 
-    def test_original_resistance_break_still_works(self):
-        """resistance > 0 AND price > resistance → RESISTANCE_BREAK (original path)."""
-        result = _breakout_fallback_check(
-            res=0.00050, current_price=0.00055, vol_ratio=1.6,
-            diagonal_break=False, expansion_phase=False, price_chg_5m=0.5
-        )
-        self.assertTrue(result['confirmed'])
-        self.assertEqual(result['path'], 'RESISTANCE_BREAK')
+    def test_no_diagonal_no_expansion_not_confirmed(self):
+        """res=0, neither diagonal nor expansion signal → fallback does not fire."""
+        r = self._run_momentum(diagonal_break=False, expansion_phase=False,
+                               price_chg_5m=5.0, resistance=0, vol_ratio=1.8)
+        self.assertNotEqual(r.get('entry_type'), 'BREAKOUT',
+                            "Without diagonal or expansion, breakout fast-track must not fire via fallback")
 
-    def test_resistance_present_price_below_no_confirmation(self):
-        """resistance > 0 AND price < resistance → NOT confirmed (not above resistance)."""
-        result = _breakout_fallback_check(
-            res=0.00050, current_price=0.00045, vol_ratio=1.6,
-            diagonal_break=True, expansion_phase=True, price_chg_5m=3.0
-        )
-        self.assertFalse(result['confirmed'])
+    def test_resistance_present_price_below_fallback_suppressed(self):
+        """res>0 but last-candle close < res → fallback suppressed (not broken out).
+        Note: MOMENTUM path reads _current from last candle close (not chart_data current_price).
+        _momentum_candles(spike_ratio=1.6) sets last close=0.0014; resistance=0.0020 keeps it below.
+        """
+        r = self._run_momentum(diagonal_break=True, price_chg_5m=3.0,
+                               resistance=0.0020, current_price=0.0008,
+                               vol_ratio=1.6)
+        self.assertNotEqual(r.get('entry_type'), 'BREAKOUT',
+                            "Resistance detected but last-candle close below it: "
+                            "breakout fallback must be suppressed")
 
-    # ── Source verification ────────────────────────────────────────────────────
+    def test_resistance_above_price_normal_breakout(self):
+        """res>0, price>res → standard resistance-break path fires (original logic intact)."""
+        r = self._run_momentum(resistance=0.0010, current_price=0.0012,
+                               diagonal_break=False, price_chg_5m=0.0,
+                               vol_ratio=1.6, stage_score=35)
+        self.assertEqual(r.get('entry_type'), 'BREAKOUT',
+                         "Standard resistance-break path must still fire when price > resistance")
+
+    # ── Source checks ──────────────────────────────────────────────────────────
+
+    def test_range_expansion_in_source(self):
+        """range_expansion must be checked as alternate expansion confirmation."""
+        with open(os.path.join(os.path.dirname(os.path.dirname(__file__)), 'entry_gates.py')) as f:
+            src = f.read()
+        self.assertIn('range_expansion', src)
+
+    def test_expansion_confirmed_or_condition_in_source(self):
+        """Source must use OR logic for expansion confirmation (price OR range_expansion)."""
+        with open(os.path.join(os.path.dirname(os.path.dirname(__file__)), 'entry_gates.py')) as f:
+            src = f.read()
+        self.assertIn('_expansion_confirmed', src,
+                      "_expansion_confirmed variable must be used in breakout fallback")
 
     def test_breakout_fallback_fired_log_in_source(self):
-        """BREAKOUT_FALLBACK_FIRED log message present in source."""
-        self.assertIn('BREAKOUT_FALLBACK_FIRED', _src())
+        """BREAKOUT_FALLBACK_FIRED observability log must be present."""
+        with open(os.path.join(os.path.dirname(os.path.dirname(__file__)), 'entry_gates.py')) as f:
+            src = f.read()
+        self.assertIn('BREAKOUT_FALLBACK_FIRED', src)
 
     def test_breakout_no_resistance_log_in_source(self):
-        """BREAKOUT_NO_RESISTANCE debug log present in source."""
-        self.assertIn('BREAKOUT_NO_RESISTANCE', _src())
+        """BREAKOUT_NO_RESISTANCE debug log must be present."""
+        with open(os.path.join(os.path.dirname(os.path.dirname(__file__)), 'entry_gates.py')) as f:
+            src = f.read()
+        self.assertIn('BREAKOUT_NO_RESISTANCE', src)
 
-    def test_diagonal_break_check_in_source(self):
-        """Source must check diagonal_analysis.breakout_type == 'bullish_diagonal_break'."""
-        self.assertIn('bullish_diagonal_break', _src())
-
-    def test_expansion_phase_check_in_source(self):
-        """Source must check expansion_phase as a fallback trigger."""
-        self.assertIn('expansion_phase', _src())
-
-    def test_price_change_5m_threshold_in_source(self):
-        """Source must check price_change_5min_pct >= 2.0 as noise filter."""
-        src = _src()
-        self.assertIn('price_change_5min_pct', src)
-        self.assertIn('>= 2.0', src)
+    def test_res_zero_guard_in_source(self):
+        """Fallback must guard against res == 0 (not applied when resistance is detected)."""
+        with open(os.path.join(os.path.dirname(os.path.dirname(__file__)), 'entry_gates.py')) as f:
+            src = f.read()
+        self.assertIn('_res == 0', src)
 
 
 if __name__ == '__main__':

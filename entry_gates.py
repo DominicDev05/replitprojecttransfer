@@ -5035,19 +5035,25 @@ class EntryGates:
                                            token_data.get('expansion_phase'))
                     _price_chg_5m    = float(token_data.get('price_change_5min_pct', 0) or
                                              (chart_data.get('price_change_5m', 0) if chart_data else 0) or 0)
-                    _price_expanding = _price_chg_5m >= 2.0
-                    if (_diagonal_break or _expansion_phase) and _price_expanding:
+                    _range_expansion = bool((chart_data.get('range_expansion') if chart_data else False) or
+                                           token_data.get('range_expansion'))
+                    # Expansion confirmation: price accelerating ≥ 2% OR range is expanding.
+                    # Either signal is sufficient to avoid filtering out a legitimate diagonal breakout.
+                    _expansion_confirmed = _price_chg_5m >= 2.0 or _range_expansion
+                    if (_diagonal_break or _expansion_phase) and _expansion_confirmed:
                         _breakout_confirmed = True
                         logger.info(
                             f"   🚀 BREAKOUT_FALLBACK_FIRED [{token_data.get('name', '?')}]: "
                             f"diagonal={_diagonal_break} expansion={_expansion_phase} "
-                            f"price_chg={_price_chg_5m:.1f}% vol={vol_ratio:.1f}x (no resistance level)"
+                            f"price_chg={_price_chg_5m:.1f}% range_exp={_range_expansion} "
+                            f"vol={vol_ratio:.1f}x (no resistance level)"
                         )
-                    elif _res == 0:
+                    else:
                         logger.debug(
                             f"   📊 BREAKOUT_NO_RESISTANCE [{token_data.get('name', '?')}]: "
-                            f"vol={vol_ratio:.1f}x but resistance=0, diagonal={_diagonal_break}, "
-                            f"expansion={_expansion_phase}, price_chg={_price_chg_5m:.1f}% — no fallback"
+                            f"vol={vol_ratio:.1f}x, resistance=0, diagonal={_diagonal_break}, "
+                            f"expansion={_expansion_phase}, price_chg={_price_chg_5m:.1f}%, "
+                            f"range_exp={_range_expansion} — no fallback"
                         )
 
                 # ── Stage 2 structure guard + momentum override (Task #16) ──────
@@ -5227,20 +5233,21 @@ class EntryGates:
             )
             # Spec: age > 90 min AND never achieved >= 15% pump from range.
             # Task #16 fix: instead of hard DEFER (infinite 60s loop), apply a tiered
-            # contextual score penalty that still allows genuinely strong setups to pass.
-            # Penalty tier is based on age severity:
-            #   Mild     (age  90–180 min) → -10 pts
-            #   Moderate (age 180–360 min) → -15 pts
-            #   Severe   (age  360+   min) → -20 pts
+            # contextual score penalty based on max-gain severity.
+            # A truly dead token (0–4% max gain) gets the harshest penalty;
+            # a sluggish token (10–14% max gain) gets a lighter penalty.
+            #   SEVERE   (max_gain  0– 4%) → -20 pts
+            #   MODERATE (max_gain  5– 9%) → -15 pts
+            #   MILD     (max_gain 10–14%) → -10 pts
             # Use dead_token_max_gain if set by check_dead_token(), else fall back to prior_pump_pct.
             _dt_max_gain = float(
                 token_data.get('dead_token_max_gain', prior_pump_pct) or prior_pump_pct
             )
             if age_min > 90 and _dt_max_gain < 15:
-                if age_min > 360:
+                if _dt_max_gain < 5:
                     _dt_penalty = 20
                     _dt_tier    = 'SEVERE'
-                elif age_min > 180:
+                elif _dt_max_gain < 10:
                     _dt_penalty = 15
                     _dt_tier    = 'MODERATE'
                 else:
