@@ -5053,7 +5053,7 @@ class EntryGates:
                             f"vol={vol_ratio:.1f}x (no resistance level)"
                         )
                     else:
-                        logger.debug(
+                        logger.info(
                             f"   📊 BREAKOUT_NO_RESISTANCE [{token_data.get('name', '?')}]: "
                             f"vol={vol_ratio:.1f}x, resistance=0, diagonal={_diagonal_break}, "
                             f"expansion={_expansion_phase}, price_chg={_price_chg_5m:.1f}%, "
@@ -5225,7 +5225,7 @@ class EntryGates:
             except Exception:
                 pass  # Falling knife check failure is non-fatal — proceed to dead token check
 
-            # REAL flag: dead token → DEFER 60s, resume Stage 3
+            # Task #16: dead token now applies tiered contextual penalty (not hard DEFER)
             age_min = float(
                 token_data.get('age_minutes') or
                 token_data.get('token_age_minutes') or
