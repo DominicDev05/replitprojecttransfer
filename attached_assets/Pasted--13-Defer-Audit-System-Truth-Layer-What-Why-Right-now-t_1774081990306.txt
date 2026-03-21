@@ -1,0 +1,64 @@
+#13 - Defer Audit System + Truth Layer
+What & Why
+Right now the bot defers 65+ tokens per hour at Stage 3 with zero visibility into whether those defers were correct. Calibration is pure guesswork. This task makes the pipeline observable and self-evaluating through five components working together.
+
+Defer Audit Log — Every Stage 3 and Stage 4 defer is saved to the database at the moment it fires. This includes the full numeric trigger detail (already computed in falling_knife_analysis — just needs saving), a Truth Layer snapshot, an Expectation vs Reality comparison, and a setup quality score.
+
+Truth Layer (5 checks) — An independent read of the market using 5 simple checks with no reuse of entry gate logic: trend direction, higher-low/lower-high structure score, support proximity, pattern detection (ascending triangle or bull flag), and trendline context (is price below a descending resistance line or above a support trendline). That last check alone would have caught Floki, Dislike, and GrokTrader — price was clearly below a descending resistance at entry time.
+
+Expectation vs Reality — Store what the bot believed about the token at defer time (lifecycle_stage, any bullish pattern it detected, its trend assessment) alongside what the Truth Layer independently observed. The mismatch between these two surfaces the root cause.
+
+Multi-cause Root Tagging — Root cause is an array of tags (not a single field) because real failures have multiple causes simultaneously. A token can be STAGE1_MISCLASSIFICATION + PATTERN_FALSE_POSITIVE at the same time. Possible tags: STAGE1_MISCLASSIFICATION, STAGE3_TOO_STRICT, PATTERN_MISSED, TREND_CONFLICT, CORRECT_DECISION.
+
+Setup Quality Score (0–100) — At defer time, score the setup across 4 dimensions: trend alignment (+25), structure clarity — how clean the HH/HL or LL/LH pattern is (+25), pattern clarity — confidence and stage of any detected pattern (+25), volume confirmation — is volume rising or falling into the move (+25). This enables later analysis like "low-quality setups (score <40) pump 10% of the time vs high-quality setups (score >70) pump 60% of the time."
+
+Simulated Trade Outcome — Instead of checking price at 90 minutes, simulate what would have happened if we entered at the defer price using simplified MODE B exit logic: universal TP at +20% (sell 30%), SL at -15% if never reached +20%, breakeven stop if it did, trailing -10% from peak after +55%. Track price at 30-minute intervals for up to 4 hours. Verdict: WINNER_MISSED (simulated max ROI ≥ +20%), CORRECT_BLOCK, or UNCLEAR.
+
+Chart Snapshot + Daily Report — Save OHLCV candle data JSON at defer time. Daily 8am Berlin report renders candlestick charts for the top 5 worst false positives using matplotlib and sends them as Telegram photos. Every defer is stored; only top 5 surface in Telegram to avoid brain overload.
+
+Done looks like
+Every Stage 3 FK, Stage 3 DT, and Stage 4 timing defer is saved to defer_audit_log with:
+Token info: name, address, price_at_defer, age_hours, dexscreener_url
+Bot expectation: bot_lifecycle_stage, bot_pattern_detected, bot_trend_assessment
+Defer detail: defer_type (FK/DT/S4), defer_reason string, defer_detail_json (falling_knife_analysis dict — already computed)
+Truth Layer: truth_trend, truth_hl_score, truth_support_proximity, truth_pattern, truth_trendline_context (BELOW_RESISTANCE / ABOVE_SUPPORT / NEUTRAL)
+setup_quality_score (0–100)
+candles_json (OHLCV snapshot at defer time)
+Outcome: tracking_prices_json, simulated_max_roi, simulated_exit_roi, verdict (WINNER_MISSED / CORRECT_BLOCK / UNCLEAR), root_causes_json (array of tags), verdict_detail
+Background job runs every 30 minutes, tracks prices for up to 4 hours, applies MODE B simulation, fills verdict and root_causes_json
+Daily 8am Berlin report: accuracy % per defer_type and per root_cause tag, top 5 WINNER_MISSED with rendered chart image + full context, flags any defer_type above 25% false positive rate
+Hourly report: one-line accuracy snippet (last 24h correct % / false positive % / unclear %)
+No changes to trading logic, entry thresholds, exit system, or locked files
+Out of scope
+Threshold or filter changes based on this data (future task after data accumulates)
+Vision AI chart analysis (data structure is designed to support it later)
+Real paper trading or live signals from shadow positions
+Changes to the DEDE deferred entry queue (handles TOO_EARLY defers, not Stage 3)
+Changes to Super AI, adaptive conviction system, buy signal AI learning
+Tasks
+DB table + DeferAuditLogger class — Create defer_audit_log in models.py. Columns: id, created_at, token_address, token_name, price_at_defer, age_hours, lifecycle_stage, dexscreener_url, bot_lifecycle_stage, bot_pattern_detected, bot_trend_assessment, defer_type (FK/DT/S4), defer_reason, defer_detail_json, truth_trend, truth_hl_score, truth_support_proximity, truth_pattern, truth_trendline_context, setup_quality_score, candles_json, tracking_prices_json, simulated_max_roi, simulated_exit_roi, verdict, root_causes_json, verdict_detail. Create defer_audit_system.py with DeferAuditLogger class exposing log_defer(token_data, candle_data, defer_reason, defer_type, chart_data=None) and compute_truth_layer(candle_data, token_data).
+
+Truth Layer (5 independent checks, no entry gate reuse) — (a) Trend: last 5 closes ascending vs descending → UPTREND/DOWNTREND/NEUTRAL. (b) Structure score -10 to +10: count HH+HL (bullish) vs LL+LH (bearish) pairs across last 10 candles. (c) Support proximity: read directly from token_data/chart_data. (d) Pattern: ascending triangle (2+ equal highs ±3% + rising lows) and bull flag (prior move >20% + small downward channel + decreasing volume). (e) Trendline context: find the last 3 local highs in the candle series; if each is lower than the previous AND current price is below the line they form → BELOW_RESISTANCE. If the last 3 local lows are rising AND current price is above them → ABOVE_SUPPORT. Otherwise NEUTRAL. Also compute setup_quality_score (0–100) from: trend_aligned_with_structure (+25), structure_clarity (+25), pattern_clarity (+25), volume_confirmation (+25).
+
+Hook into every defer site — In entry_gates.py, add defer_audit_logger.log_defer() at Stage 3 FK defer (pass token_data['falling_knife_analysis'] as defer_detail), Stage 3 DT defer in both legacy and modern pipeline paths, and Stage 4 entry timing defer. All calls wrapped in try/except with silent failure.
+
+Simulated outcome tracker — Add check_pending_outcomes() to DeferAuditLogger: appends prices to tracking_prices_json every 30 min; after 4 hours applies MODE B simulation; writes verdict and root_causes_json array (can contain multiple tags from: STAGE1_MISCLASSIFICATION, STAGE3_TOO_STRICT, PATTERN_MISSED, TREND_CONFLICT, CORRECT_DECISION). For WINNER_MISSED, check all applicable tags: if bot_lifecycle_stage contradicts truth_trend → add STAGE1_MISCLASSIFICATION; if truth_trendline_context is BELOW_RESISTANCE → add TREND_CONFLICT; if truth_pattern ≠ NO_PATTERN → add STAGE3_TOO_STRICT. Start as asyncio background task in start_bot.py every 30 minutes.
+
+Chart rendering + daily report — render_candle_chart(candles_json, token_name, defer_reason) uses matplotlib to generate an OHLCV candlestick PNG in memory. send_defer_accuracy_report() queries last 24h, computes accuracy per defer_type and per root_cause tag, selects top 5 WINNER_MISSED by simulated_max_roi, sends each as Telegram photo with caption (bot decision / Truth Layer / setup quality score / simulated ROI / dexscreener_url), then sends summary flagging any type above 25% false positive rate. Schedule in comprehensive_learning_scheduler.py at 8am Berlin daily. Add one-line snippet to hourly berlin report.
+
+Relevant files
+models.py
+entry_gates.py:847-870,1020-1038,3288-3410,5025-5080,5195-5225
+berlin_hourly_scheduler.py
+start_bot.py
+comprehensive_learning_scheduler.py
+dexpaprika_adapter.py
+dexscreener_api.py
+Dependencies
+
+
+
+
+
+
+

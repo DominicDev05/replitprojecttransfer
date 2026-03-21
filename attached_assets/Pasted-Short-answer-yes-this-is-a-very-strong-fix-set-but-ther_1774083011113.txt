@@ -1,0 +1,260 @@
+Short answer: **yes, this is a very strong fix set** — but there are **3 critical tweaks missing** that will decide if this actually improves performance or just shifts problems around.
+
+I’ll go straight to what I’d **change / add / be careful with** 👇
+
+---
+
+# 🔥 1. Dead Token → penalty (GOOD, but incomplete)
+
+### ✅ Your idea:
+
+Replace infinite defer loop with `-15 score`
+
+### ⚠️ Problem:
+
+A flat `-15` is **too static** for something that can vary massively in severity.
+
+### 🔧 Fix (important):
+
+Make it **dynamic instead of fixed**
+
+**Better:**
+
+```
+penalty = min(25, dead_score * 0.5)
+```
+
+or simpler:
+
+* mild dead → -10
+* medium → -15
+* extreme → -25
+
+### 💡 Why:
+
+Right now:
+
+* some “dead tokens” are just slow → should pass
+* others are truly dead → should be almost impossible to pass
+
+Flat -15 = **too forgiving for bad ones, too harsh for good ones**
+
+---
+
+# 🧱 2. Stage 2 structure guard (GOOD, but too aggressive)
+
+### ✅ Your idea:
+
+Block if NO:
+
+* pattern
+* trendline
+* support
+
+### ⚠️ Problem:
+
+You will **kill early runners**
+
+A lot of big winners:
+
+* have **zero structure early**
+* only show **volume + momentum**
+
+→ especially memecoins (your niche)
+
+---
+
+### 🔧 Fix (very important):
+
+Instead of hard block:
+
+### Option A (best)
+
+Allow pass if **strong momentum overrides**
+
+```
+if no_structure:
+    if vol_ratio >= 1.8 AND pressure_score >= 60:
+        PASS (momentum override)
+    else:
+        DEFER
+```
+
+---
+
+### Option B (safer)
+
+Instead of DEFER → apply **penalty**
+
+```
+no_structure → -10 score
+```
+
+---
+
+### 💡 Why:
+
+Your current change:
+👉 shifts bottleneck from Stage 3 → Stage 2
+👉 but risks killing your **highest ROI tokens**
+
+---
+
+# 🚀 3. Breakout fallback (VERY GOOD, but missing 1 key filter)
+
+### ✅ Your idea:
+
+Fallback to:
+
+* diagonal breakout
+* expansion phase
+
+### ⚠️ Problem:
+
+These signals can be **noisy / fake**
+
+---
+
+### 🔧 Add THIS filter:
+
+Require **price acceleration OR candle expansion**
+
+Example:
+
+```
+price_change_5m >= 2% 
+OR 
+range_expansion == True
+```
+
+---
+
+### 💡 Why:
+
+Without this:
+
+* you’ll trigger breakout on **fake diagonals**
+* especially in low liquidity coins
+
+---
+
+# 📊 4. Missing: Feedback loop (CRITICAL)
+
+You fixed structure… but you’re not **learning from results yet**
+
+---
+
+### 🔧 Add metric tracking:
+
+Track per signal:
+
+* entry_type (BREAKOUT / STRUCTURE / MOMENTUM)
+* had_structure (yes/no)
+* dead_token_penalty_applied (yes/no)
+* outcome (win/loss)
+
+---
+
+### 💡 Goal:
+
+After ~100 trades you’ll know:
+
+* Are no-structure tokens profitable?
+* Is dead-token penalty too soft?
+* Are breakout fallbacks actually working?
+
+👉 Without this = guessing
+
+---
+
+# ⚖️ 5. Stage balance (VERY IMPORTANT)
+
+You wrote:
+
+> Stage 2 defers should rise to 10–30
+
+### ⚠️ Reality:
+
+That’s fine ONLY if:
+
+```
+Total pipeline entries stay stable
+```
+
+---
+
+### 🔧 Add guardrail:
+
+Track:
+
+```
+Stage2_pass_rate
+Stage3_pass_rate
+Final_signal_rate
+```
+
+If:
+
+* signals drop too much → you over-filtered
+* signals spike → you under-filtered
+
+---
+
+# 🧪 6. Tests (you’re missing 1 key case)
+
+You already have:
+
+* dead token penalty
+* no structure defer
+* breakout fallback
+
+---
+
+### 🔧 ADD THIS:
+
+**Edge case test:**
+
+```
+High momentum + no structure → should PASS (override)
+```
+
+Without this → you won’t notice if you killed runners
+
+---
+
+# 🧠 Final Verdict
+
+### ✅ What’s strong:
+
+* Dead token loop fix → HUGE improvement
+* Breakout fallback → fixes a real blind spot
+* Stage redistribution → correct direction
+
+---
+
+### ⚠️ What I would change:
+
+**1. Dead token**
+→ make penalty dynamic
+
+**2. Stage 2**
+→ DO NOT hard-block everything without structure
+→ add momentum override
+
+**3. Breakout**
+→ require price expansion confirmation
+
+**4. Add learning loop**
+→ otherwise you’re optimizing blind
+
+---
+
+# 🧩 If I simplify everything into 1 sentence:
+
+👉 You’re fixing overblocking correctly,
+but you must **protect high-momentum no-structure runners**,
+or you’ll lose your biggest winners.
+
+---
+
+If you want, I can rewrite your exact patch (code-level changes for `entry_gates.py`) so you can paste it directly.
