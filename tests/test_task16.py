@@ -470,6 +470,35 @@ class TestStage2StructureGuard(unittest.TestCase):
             "chart_data.diagonal_analysis is empty (fallback must be used)"
         )
 
+    def test_structure_guard_token_ascending_support_not_missed_when_chart_has_unrelated_diag(self):
+        """chart_data.diagonal_analysis has unrelated keys (non-empty) but no ascending_support;
+        token_data has ascending_support → guard must still detect structure (no false defer).
+        Fixes the mixed-diagonal source precedence edge case.
+        """
+        eg = _make_gates()
+        eg._compute_structure_pattern_score.return_value = 18
+        eg._compute_signal_type.return_value = 'EARLY'
+        td = _base_token(
+            pipeline_path='STRUCTURE',
+            confirmed_pattern=None,
+            support_level=0.0,
+            ascending_support={'touches': 3},  # ascending_support ONLY in token_data
+            pressure_score=50,
+            vol_ratio=1.2,
+            age_min=30,
+            prior_pump_pct=50,
+        )
+        # chart_data has a NON-EMPTY diagonal_analysis (so the simple empty-fallback
+        # doesn't trigger) but it contains only unrelated keys, not ascending_support.
+        cd = _base_chart(support_level=0.0, resistance_level=0.0)
+        cd['diagonal_analysis'] = {'bearish_trendline': {'slope': -0.002}}  # unrelated key
+        r = _run(eg, td, cd)
+        self.assertNotIn(
+            'STAGE2_NO_STRUCTURE', r.get('defer_reason', ''),
+            "token_data.ascending_support must be recognized even when "
+            "chart_data.diagonal_analysis is non-empty but lacks ascending_support"
+        )
+
     # ── Momentum override (STRUCTURE path) ────────────────────────────────────
 
     def test_structure_momentum_override_passes(self):

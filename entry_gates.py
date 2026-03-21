@@ -4995,13 +4995,19 @@ class EntryGates:
             _diag_s2 = (chart_data.get('diagonal_analysis') or {}) if chart_data else {}
             if not _diag_s2:
                 _diag_s2 = token_data.get('diagonal_analysis') or {}
+            # Explicitly check token_data.diagonal_analysis for ascending_support too.
+            # When chart_data.diagonal_analysis exists but has unrelated keys (non-empty),
+            # the fallback above won't trigger, but token_data may still hold a valid
+            # ascending trendline detected at Stage 1 — always check both to avoid false defers.
+            _td_diag = token_data.get('diagonal_analysis') or {}
             _s2_has_structure = bool(
                 confirmed_pattern or
                 float((chart_data.get('support_level', 0) if chart_data else 0) or
                       (chart_data.get('support_price', 0) if chart_data else 0) or
                       token_data.get('support_level', 0) or
                       token_data.get('support_price', 0) or 0) > 0 or
-                _diag_s2.get('ascending_support')
+                _diag_s2.get('ascending_support') or
+                _td_diag.get('ascending_support')
             )
 
             # Momentum fast-track applies to MOMENTUM path AND BOTH path when breakout
