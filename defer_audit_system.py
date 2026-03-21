@@ -801,6 +801,61 @@ class DeferAuditLogger:
 
     # ── Synchronous: hourly snippet ───────────────────────────────────────────
 
+    def get_hourly_winner_missed_breakdown(self) -> str:
+        """
+        Task #17: Returns a compact WINNER_MISSED breakdown for the hourly report.
+        Shows top-3 missed winners by gate type (FK/DT/S4) in the last hour.
+        Returns empty string if no WINNER_MISSED records or on error.
+        Example:
+          ❌ WINNER_MISSED (1h): FK×2 (+38%, +22%) | DT×1 (+25%)
+        """
+        try:
+            from app import db
+            from models import DeferAuditLog
+
+            since = datetime.utcnow() - timedelta(hours=1)
+            missed = db.session.query(DeferAuditLog).filter(
+                DeferAuditLog.created_at >= since,
+                DeferAuditLog.verdict == 'WINNER_MISSED',
+            ).order_by(DeferAuditLog.simulated_max_roi.desc()).all()
+
+            if not missed:
+                return ""
+
+            fk_rois = []
+            dt_rois = []
+            s4_rois = []
+            other_rois = []
+
+            for r in missed:
+                roi_str = f"+{r.simulated_max_roi:.0f}%" if r.simulated_max_roi else "?"
+                dtype = (r.defer_type or '').upper()
+                if dtype == 'FK':
+                    fk_rois.append(roi_str)
+                elif dtype == 'DT':
+                    dt_rois.append(roi_str)
+                elif dtype == 'S4':
+                    s4_rois.append(roi_str)
+                else:
+                    other_rois.append(roi_str)
+
+            parts = []
+            if fk_rois:
+                parts.append(f"FK×{len(fk_rois)} ({', '.join(fk_rois[:3])})")
+            if dt_rois:
+                parts.append(f"DT×{len(dt_rois)} ({', '.join(dt_rois[:3])})")
+            if s4_rois:
+                parts.append(f"S4×{len(s4_rois)} ({', '.join(s4_rois[:3])})")
+            if other_rois:
+                parts.append(f"OTHER×{len(other_rois)} ({', '.join(other_rois[:3])})")
+
+            if not parts:
+                return ""
+
+            return f"❌ WINNER_MISSED (1h): {' | '.join(parts)}"
+        except Exception:
+            return ""
+
     def get_hourly_accuracy_snippet(self) -> str:
         """
         Returns a one-line summary for the Berlin hourly report.

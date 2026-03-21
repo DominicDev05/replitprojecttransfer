@@ -288,14 +288,21 @@ class BerlinHourlyScheduler:
             bottleneck_line = f"\n⚠️ PIPELINE BOTTLENECK: {bottleneck_stage}\n"
         
         # ── Section 5: SCORE DISTRIBUTION ─────────────────────────────────────
-        score_dist = stats.get('score_distribution', {})
+        # All-token distribution (Task #17)
+        all_score_dist = stats.get('all_score_distribution', {})
+        score_sum   = stats.get('score_sum', 0.0)
+        score_count = stats.get('score_count', 0)
+        avg_score   = round(score_sum / score_count) if score_count > 0 else 0
+        SIGNAL_THRESHOLD = 65  # minimum score for a buy signal
+
         score_text = (
-            f"📊 SCORE DISTRIBUTION\n\n"
-            f"90–100:  {score_dist.get('90_100', 0)} token(s)\n"
-            f"75–89:   {score_dist.get('75_89', 0)} token(s)\n"
-            f"60–74:   {score_dist.get('60_74', 0)} token(s)\n"
-            f"50–59:   {score_dist.get('50_59', 0)} token(s)\n"
-            f"<50:     {score_dist.get('below_50', 0)} token(s)\n"
+            f"📊 SCORE DISTRIBUTION (all scored tokens)\n\n"
+            f"80+:    {all_score_dist.get('80_plus', 0)}\n"
+            f"60–79:  {all_score_dist.get('60_80', 0)}\n"
+            f"40–59:  {all_score_dist.get('40_60', 0)}\n"
+            f"20–39:  {all_score_dist.get('20_40', 0)}\n"
+            f"0–19:   {all_score_dist.get('0_20', 0)}\n\n"
+            f"Avg: {avg_score} | Signal threshold: {SIGNAL_THRESHOLD}\n"
         )
         
         # ── Section 6: ENTRY TYPE BREAKDOWN ───────────────────────────────────
@@ -315,39 +322,59 @@ class BerlinHourlyScheduler:
             f"{entry_note}"
         )
         
-        # ── Section 7: TOP BLOCKING REASONS ───────────────────────────────────
-        # Show top 2 non-stage reasons per stage group, simplified
-        _s3_sub_keys = ('STAGE3_FK', 'STAGE3_DT')
-        other_reasons = {k: v for k, v in rejected_reasons.items()
-                         if k not in ('STAGE1_BAD_PHASE', 'STAGE2_NO_PATTERN',
-                                      'STAGE3_REAL_FLAG', 'STAGE4_ENTRY_TIMING') + _s3_sub_keys}
-        blocking_lines = []
-        if s2_defers > 0:
-            blocking_lines.append(f"Stage 2:\n   • No pattern / low pressure: {s2_defers}")
-        if s3_defers > 0:
-            # Use named STAGE3_FK / STAGE3_DT sub-counters first (Task #12);
-            # fall back to keyword scan for any legacy reason strings.
-            if s3_fk_defers > 0 or s3_dt_defers > 0:
-                sub_lines = f"   • Falling Knife: {s3_fk_defers}\n   • Dead Token: {s3_dt_defers}"
-                blocking_lines.append(f"Stage 3:\n{sub_lines}")
-            else:
-                s3_sub = {k: v for k, v in other_reasons.items()
-                          if 'knife' in k.lower() or 'dead' in k.lower() or 'falling' in k.lower()}
-                if s3_sub:
-                    top_s3 = sorted(s3_sub.items(), key=lambda x: x[1], reverse=True)[:2]
-                    sub_lines = "\n".join(f"   • {k.split(':')[-1].strip()[:40]}: {v}" for k, v in top_s3)
-                    blocking_lines.append(f"Stage 3:\n{sub_lines}")
-                else:
-                    blocking_lines.append(f"Stage 3:\n   • Real flags / risk: {s3_defers}")
-        if s4_defers > 0:
-            blocking_lines.append(f"Stage 4:\n   • Not at entry level: {s4_defers}")
-        if s1_defers > 0:
-            blocking_lines.append(f"Stage 1:\n   • Bad phase (Blow-Off/Dump): {s1_defers}")
-        
-        if blocking_lines:
-            blocking_text = "⚠️ TOP BLOCKING REASONS\n\n" + "\n\n".join(blocking_lines) + "\n"
+        # ── Section 7: GATE ACCURACY (Task #17) ───────────────────────────────
+        # Fetch WINNER_MISSED breakdown for annotation
+        winner_missed_line = ""
+        try:
+            from defer_audit_system import defer_audit_logger as _dal17
+            winner_missed_line = _dal17.get_hourly_winner_missed_breakdown()
+        except Exception:
+            winner_missed_line = ""
+
+        # Stage pass-rate funnel (Task #17)
+        stage2_p = stats.get('stage2_passed', 0)
+        stage3_p = stats.get('stage3_passed', 0)
+        funnel_lines = []
+        funnel_lines.append(f"   Discovered → Pipeline: {discovered} → {pipeline_in}")
+        if stage2_p or stage3_p:
+            funnel_lines.append(f"   Stage 2 passed: {stage2_p}  |  Stage 3 passed: {stage3_p}")
+        funnel_lines.append(f"   Signals: {total_signals}")
+        funnel_text = "\n".join(funnel_lines)
+
+        # Gate accuracy lines (Stage 3 contextual sub-counters)
+        _GATE_LABELS = {
+            'STAGE3_FK':        'FallingKnife',
+            'STAGE3_DT':        'DeadToken',
+            'STAGE3_WYCKOFF':   'Wyckoff',
+            'STAGE3_CONT':      'Continuation',
+            'STAGE3_VERT_PUMP': 'VertPump',
+            'STAGE3_PAST_PUMP': 'PastPump',
+            'STAGE3_HOLDER':    'Holder',
+            'STAGE3_NEAR_RES':  'NearRes',
+            'STAGE3_ATH':       'ATH_Spike',
+        }
+        gate_lines = []
+        for key, label in _GATE_LABELS.items():
+            cnt = rejected_reasons.get(key, 0)
+            if cnt > 0:
+                gate_lines.append(f"   {label:<16}: {cnt}")
+
+        if gate_lines:
+            gate_accuracy_text = (
+                f"⚠️ GATE ACCURACY\n\n"
+                f"Pipeline funnel:\n{funnel_text}\n\n"
+                f"Stage 3 gate counts:\n" + "\n".join(gate_lines) + "\n"
+            )
         else:
-            blocking_text = "⚠️ TOP BLOCKING REASONS\n\n   No deferrals this hour\n"
+            gate_accuracy_text = (
+                f"⚠️ GATE ACCURACY\n\n"
+                f"Pipeline funnel:\n{funnel_text}\n\n"
+                f"Stage 3 gates: none triggered\n"
+            )
+        if winner_missed_line:
+            gate_accuracy_text += f"\n{winner_missed_line}\n"
+
+        blocking_text = gate_accuracy_text
         
         # ── Section 8: WATCHLIST HEALTH ────────────────────────────────────────
         watchlist_text = ""

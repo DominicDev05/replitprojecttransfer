@@ -675,13 +675,13 @@ class EntryGates:
         #   3. If top5 combined > 30% → DEFER (coordinated cluster rug risk)
         #      (catches multi-wallet coordinated groups each individually under single-wallet limit)
         #   4. If wallet_cluster_risk is 'high' or 'critical' → DEFER (Helius cluster detection)
-        # NO metrics_db call per user preference. All new gates DEFER only.
         # =========================================================================
         try:
             _top_holder = float(token_data.get('top_holder_pct', 0) or 0)
             _top5 = float(token_data.get('top5_combined_pct', 0) or 0)
             _cluster_failed = bool(token_data.get('cluster_detection_failed', False))
             _cluster_risk = str(token_data.get('wallet_cluster_risk', '') or '').lower()
+            _holder_triggered = False
 
             if _cluster_failed and _top_holder == 0 and _top5 == 0:
                 _holder_defer_reason = (
@@ -692,6 +692,7 @@ class EntryGates:
                 token_data['defer_recheck'] = True
                 token_data['defer_reason'] = _holder_defer_reason
                 logger.warning(f"   ⏳ DEFER (Holder Data Unavailable): {token_name} — cluster check failed, top1={_top_holder:.0%}")
+                _holder_triggered = True
             elif _top_holder > 0.15:
                 _holder_defer_reason = (
                     f"CONCENTRATED_HOLDER: single wallet holds {_top_holder:.0%} of supply "
@@ -701,6 +702,7 @@ class EntryGates:
                 token_data['defer_recheck'] = True
                 token_data['defer_reason'] = _holder_defer_reason
                 logger.warning(f"   ⏳ DEFER (Concentrated Holder): {token_name} — top wallet {_top_holder:.0%} > 15%")
+                _holder_triggered = True
             elif _top5 > 0.30:
                 # 🔥 Mar 2026: Catches coordinated multi-wallet clusters (CULTURE-style 3-cluster rugs)
                 # Each wallet may be < 15% individually but the group holds > 30% combined
@@ -712,6 +714,7 @@ class EntryGates:
                 token_data['defer_recheck'] = True
                 token_data['defer_reason'] = _holder_defer_reason
                 logger.warning(f"   ⏳ DEFER (Top5 Concentration): {token_name} — top5={_top5:.0%} > 30%")
+                _holder_triggered = True
             elif _cluster_risk in ('high', 'critical'):
                 # 🔥 Mar 2026: Helius wallet cluster detection flagged coordinated wallets
                 _holder_defer_reason = (
@@ -722,8 +725,15 @@ class EntryGates:
                 token_data['defer_recheck'] = True
                 token_data['defer_reason'] = _holder_defer_reason
                 logger.warning(f"   ⏳ DEFER (Cluster Risk {_cluster_risk.upper()}): {token_name} — wallet_cluster_risk={_cluster_risk}")
+                _holder_triggered = True
             else:
                 logger.info(f"   ✅ Holder Gate [{token_name}]: top1={_top_holder:.0%}, top5={_top5:.0%}, cluster_risk={_cluster_risk or 'n/a'} — within limits")
+
+            if _holder_triggered and METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.add_rejection_reason('STAGE3_HOLDER')
+                except Exception:
+                    pass
         except Exception as _hg_err:
             logger.debug(f"   Holder gate error for {token_name}: {_hg_err}")
 
@@ -790,10 +800,14 @@ class EntryGates:
                         pass
             elif 'WYCKOFF_BLOCK' in _wyckoff_reason:
                 # Stage 3 CONTEXTUAL: -4pt penalty, not a hard block
-                # NO metrics_db call (prohibited for Stage 3 contextual penalties)
                 token_data['s3_wyckoff_weak'] = True
                 token_data['s3_wyckoff_reason'] = _wyckoff_reason
                 logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Wyckoff weak): {token_name} — -4pt penalty")
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('STAGE3_WYCKOFF')
+                    except Exception:
+                        pass
             elif 'WYCKOFF_NO_DATA' in _wyckoff_reason:
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
@@ -830,30 +844,42 @@ class EntryGates:
                         pass
             else:
                 # Stage 3 CONTEXTUAL: -5 pts penalty, no hard block
-                # NO metrics_db call (prohibited for Stage 3 contextual penalties)
                 token_data['s3_continuation_weak'] = True
                 token_data['s3_continuation_reason'] = _cont_reason
                 logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Continuation weak): {token_name} — -5pt penalty")
+                if METRICS_DB_AVAILABLE and metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('STAGE3_CONT')
+                    except Exception:
+                        pass
 
         # Gate 9: Pump Speed Gate
         # 🔥 Mar 2026 (Stage 3 contextual): Vertical pump = -6pt penalty, not hard block.
         # Momentum path breakouts with confirmed vol ratios are unaffected by this penalty.
-        # NO metrics_db call (prohibited for Stage 3 contextual penalties)
         pump_speed_result = self._check_pump_speed(candle_data, token_data, chart_data)
         if not pump_speed_result[0]:
             token_data['s3_pump_speed_high'] = True
             token_data['s3_pump_speed_reason'] = pump_speed_result[1]
             logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Pump speed): {token_name} — -6pt penalty")
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.add_rejection_reason('STAGE3_VERT_PUMP')
+                except Exception:
+                    pass
 
         # Gate 10: Past Pump Gate
         # 🔥 Mar 2026 (Stage 3 contextual): Past pump = -4pt penalty, not hard block.
         # The post-pump dump gate (below) catches active dump phases separately.
-        # NO metrics_db call (prohibited for Stage 3 contextual penalties)
         past_pump_result = self._check_past_pump(candle_data, token_data, chart_data)
         if not past_pump_result[0]:
             token_data['s3_past_pump'] = True
             token_data['s3_past_pump_reason'] = past_pump_result[1]
             logger.info(f"   ⚠️ Stage3 CONTEXTUAL (Past pump): {token_name} — -4pt penalty")
+            if METRICS_DB_AVAILABLE and metrics_db:
+                try:
+                    metrics_db.add_rejection_reason('STAGE3_PAST_PUMP')
+                except Exception:
+                    pass
         
         # Gate 11: P&D History Gate (🔥 HARD BLOCK - Jan 9, 2026) - Expert recommendation
         # GREENLAND, FREN, NIGGAWHALE had previous pump-and-dump patterns
@@ -1152,6 +1178,11 @@ class EntryGates:
                         f"   ⚠️ Stage3 CONTEXTUAL (Near resistance): {token_name} — "
                         f"ignition={_ign_score:.0f}, dist_to_resistance={_dist_to_res_mb:.1f}% — -8pt penalty"
                     )
+                    if METRICS_DB_AVAILABLE and metrics_db:
+                        try:
+                            metrics_db.add_rejection_reason('STAGE3_NEAR_RES')
+                        except Exception:
+                            pass
         except Exception as _mb_err:
             logger.debug(f"   MODE_B resistance gate error for {token_name}: {_mb_err}")
 
@@ -1530,6 +1561,11 @@ class EntryGates:
                     f"only {distance_from_ath_pct:.1f}% below ATH — buying the top, will reverse"
                 )
                 logger.warning(f"   ⏳ DEFER (ATH Spike Top): {token_name} — {reason}")
+                if metrics_db:
+                    try:
+                        metrics_db.add_rejection_reason('STAGE3_ATH')
+                    except Exception:
+                        pass
                 return False, reason
 
             if distance_from_ath_pct < threshold:
@@ -5199,6 +5235,13 @@ class EntryGates:
         # ── Pressure contribution (0-25 pts) ──────────────────────────────────
         pressure_contribution = min(25, int(pressure_score * 0.28))
 
+        # Task #17: Stage 2 pass counter — only when Stage 2 actually ran
+        if resume_from_stage <= 2 and METRICS_DB_AVAILABLE and metrics_db:
+            try:
+                metrics_db.log_stage_passed(2)
+            except Exception:
+                pass
+
         # ── Stage 3 (skipped when resuming from Stage 4) ──────────────────────
         ctx_penalty = int(token_data.get('s3_contextual_penalty', 0) or 0)
 
@@ -5295,6 +5338,13 @@ class EntryGates:
                 ctx_penalty += 4
             token_data['s3_contextual_penalty'] = ctx_penalty
 
+        # Task #17: Stage 3 pass counter — only when Stage 3 actually ran
+        if resume_from_stage <= 3 and METRICS_DB_AVAILABLE and metrics_db:
+            try:
+                metrics_db.log_stage_passed(3)
+            except Exception:
+                pass
+
         # Stage 1 gate_penalty credit
         stage_gate_penalty = min(0.5, float(token_data.get('stage_gate_penalty', 0) or 0))
         stage_score_adj    = max(0.0, stage_score - stage_gate_penalty)
@@ -5302,6 +5352,13 @@ class EntryGates:
         # ── Final score (0-100) ────────────────────────────────────────────────
         raw_score   = stage_score_adj + pattern_score + volume_score + pressure_contribution
         total_score = max(0, min(100, int(raw_score) - ctx_penalty))
+
+        # Task #17: Log all-token pipeline score for distribution tracking
+        if METRICS_DB_AVAILABLE and metrics_db:
+            try:
+                metrics_db.log_pipeline_score(total_score)
+            except Exception:
+                pass
 
         # ── Minimum floors ─────────────────────────────────────────────────────
         if volume_score < 10:

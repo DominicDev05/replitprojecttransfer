@@ -348,6 +348,58 @@ class HourlyMetricsDB:
             # This is called on every TP/SELL signal to track exit performance
         except Exception as e:
             logger.error(f"Failed to log exit ROI: {e}")
+
+    def log_pipeline_score(self, score: float):
+        """
+        Task #17: Log an all-token pipeline score (0-100) for score distribution tracking.
+        Buckets: 0-20, 20-40, 40-60, 60-80, 80+.
+        Also accumulates sum + count for average score reporting.
+        """
+        def _do_log_score():
+            stats = db.session.query(HourlyStatistics).first()
+            if not stats:
+                return
+            score_int = max(0, min(100, int(score)))
+            if score_int < 20:
+                bucket = '0_20'
+            elif score_int < 40:
+                bucket = '20_40'
+            elif score_int < 60:
+                bucket = '40_60'
+            elif score_int < 80:
+                bucket = '60_80'
+            else:
+                bucket = '80_plus'
+            try:
+                dist = json.loads(stats.all_score_distribution or '{}')
+            except (json.JSONDecodeError, TypeError):
+                dist = {}
+            dist[bucket] = dist.get(bucket, 0) + 1
+            stats.all_score_distribution = json.dumps(dist)
+            stats.score_sum = (stats.score_sum or 0.0) + score_int
+            stats.score_count = (stats.score_count or 0) + 1
+        try:
+            self._execute_with_retry(_do_log_score, "log_pipeline_score")
+        except Exception as e:
+            logger.error(f"Failed to log pipeline score: {e}")
+
+    def log_stage_passed(self, stage_num: int):
+        """
+        Task #17: Increment stage2_passed or stage3_passed counter.
+        stage_num must be 2 or 3.
+        """
+        def _do_log_stage():
+            stats = db.session.query(HourlyStatistics).first()
+            if not stats:
+                return
+            if stage_num == 2:
+                stats.stage2_passed = (stats.stage2_passed or 0) + 1
+            elif stage_num == 3:
+                stats.stage3_passed = (stats.stage3_passed or 0) + 1
+        try:
+            self._execute_with_retry(_do_log_stage, f"log_stage_passed_{stage_num}")
+        except Exception as e:
+            logger.error(f"Failed to log stage {stage_num} passed: {e}")
     
     def get_current_stats(self) -> Dict:
         """
@@ -411,6 +463,11 @@ class HourlyMetricsDB:
                 'signal_tier_counts': _parse_json(stats.signal_tier_counts, {}),
                 'score_distribution': _parse_json(stats.score_distribution, {}),
                 'entry_type_counts': _parse_json(stats.entry_type_counts, {}),
+                'all_score_distribution': _parse_json(stats.all_score_distribution, {}),
+                'score_sum': stats.score_sum or 0.0,
+                'score_count': stats.score_count or 0,
+                'stage2_passed': stats.stage2_passed or 0,
+                'stage3_passed': stats.stage3_passed or 0,
                 'start_time': stats.start_time,
                 'updated_at': stats.updated_at
             }
@@ -488,6 +545,11 @@ class HourlyMetricsDB:
                 'signal_tier_counts': _pj(stats.signal_tier_counts, {}),
                 'score_distribution': _pj(stats.score_distribution, {}),
                 'entry_type_counts': _pj(stats.entry_type_counts, {}),
+                'all_score_distribution': _pj(stats.all_score_distribution, {}),
+                'score_sum': stats.score_sum or 0.0,
+                'score_count': stats.score_count or 0,
+                'stage2_passed': stats.stage2_passed or 0,
+                'stage3_passed': stats.stage3_passed or 0,
                 'start_time': stats.start_time,
                 'updated_at': stats.updated_at
             }
@@ -521,6 +583,11 @@ class HourlyMetricsDB:
             stats.signal_tier_counts = '{}'
             stats.score_distribution = '{}'
             stats.entry_type_counts = '{}'
+            stats.all_score_distribution = '{}'
+            stats.score_sum = 0.0
+            stats.score_count = 0
+            stats.stage2_passed = 0
+            stats.stage3_passed = 0
             stats.start_time = datetime.utcnow()
             stats.updated_at = datetime.utcnow()
             
@@ -565,6 +632,11 @@ class HourlyMetricsDB:
             'signal_tier_counts': {},
             'score_distribution': {},
             'entry_type_counts': {},
+            'all_score_distribution': {},
+            'score_sum': 0.0,
+            'score_count': 0,
+            'stage2_passed': 0,
+            'stage3_passed': 0,
             'start_time': datetime.utcnow(),
             'updated_at': datetime.utcnow()
         }
@@ -607,6 +679,11 @@ class HourlyMetricsDB:
                 stats.signal_tier_counts = '{}'
                 stats.score_distribution = '{}'
                 stats.entry_type_counts = '{}'
+                stats.all_score_distribution = '{}'
+                stats.score_sum = 0.0
+                stats.score_count = 0
+                stats.stage2_passed = 0
+                stats.stage3_passed = 0
                 stats.start_time = datetime.utcnow()
                 stats.updated_at = datetime.utcnow()
                 logger.info("Reset hourly statistics in database")

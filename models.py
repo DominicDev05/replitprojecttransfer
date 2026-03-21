@@ -419,6 +419,13 @@ class HourlyStatistics(db.Model):
     score_distribution = db.Column(db.Text, default='{}')   # {90_100/75_89/60_74/50_59/below_50: count}
     entry_type_counts = db.Column(db.Text, default='{}')    # {SUPPORT/BREAKOUT/TREND: count}
 
+    # Task #17: All-token score distribution + stage pass counters
+    all_score_distribution = db.Column(db.Text, default='{}')  # {0_20/20_40/40_60/60_80/80_plus: count}
+    score_sum = db.Column(db.Float, default=0.0)    # sum of all pipeline scores (for avg)
+    score_count = db.Column(db.Integer, default=0)  # count of all scored tokens (for avg)
+    stage2_passed = db.Column(db.Integer, default=0)    # tokens passing Stage 2
+    stage3_passed = db.Column(db.Integer, default=0)    # tokens passing Stage 3
+
     # Timestamps
     last_report_time = db.Column(db.DateTime, default=datetime.utcnow)
     last_report_slot = db.Column(db.DateTime, default=datetime.utcnow)  # Hour-slot for deduplication
