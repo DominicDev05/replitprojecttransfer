@@ -668,17 +668,20 @@ class EntryGates:
         
         # =========================================================================
         # Mar 2026: HOLDER CONCENTRATION / API-FAILURE GATE
-        # Two-layer rug protection that catches what the security gate misses:
+        # Four-layer rug protection that catches what the security gate misses:
         #   1. If Helius cluster check failed AND holder data is 0 → API failure → DEFER
-        #      (a 0 value silently passes the security gate's ">25% threshold" check)
-        #   2. If holder data IS available and top single wallet >15% → DEFER
-        #      (more conservative than the security gate's 25% threshold)
+        #      (a 0 value silently passes the security gate's threshold check)
+        #   2. If top single wallet > 15% → DEFER (insider/dev dump risk)
+        #   3. If top5 combined > 30% → DEFER (coordinated cluster rug risk)
+        #      (catches multi-wallet coordinated groups each individually under single-wallet limit)
+        #   4. If wallet_cluster_risk is 'high' or 'critical' → DEFER (Helius cluster detection)
         # NO metrics_db call per user preference. All new gates DEFER only.
         # =========================================================================
         try:
             _top_holder = float(token_data.get('top_holder_pct', 0) or 0)
             _top5 = float(token_data.get('top5_combined_pct', 0) or 0)
             _cluster_failed = bool(token_data.get('cluster_detection_failed', False))
+            _cluster_risk = str(token_data.get('wallet_cluster_risk', '') or '').lower()
 
             if _cluster_failed and _top_holder == 0 and _top5 == 0:
                 _holder_defer_reason = (
@@ -698,8 +701,29 @@ class EntryGates:
                 token_data['defer_recheck'] = True
                 token_data['defer_reason'] = _holder_defer_reason
                 logger.warning(f"   ⏳ DEFER (Concentrated Holder): {token_name} — top wallet {_top_holder:.0%} > 15%")
+            elif _top5 > 0.30:
+                # 🔥 Mar 2026: Catches coordinated multi-wallet clusters (CULTURE-style 3-cluster rugs)
+                # Each wallet may be < 15% individually but the group holds > 30% combined
+                _holder_defer_reason = (
+                    f"CONCENTRATED_TOP5: top 5 wallets hold {_top5:.0%} of supply combined "
+                    f"(threshold 30%) — coordinated cluster rug risk"
+                )
+                rejection_reasons.append(_holder_defer_reason)
+                token_data['defer_recheck'] = True
+                token_data['defer_reason'] = _holder_defer_reason
+                logger.warning(f"   ⏳ DEFER (Top5 Concentration): {token_name} — top5={_top5:.0%} > 30%")
+            elif _cluster_risk in ('high', 'critical'):
+                # 🔥 Mar 2026: Helius wallet cluster detection flagged coordinated wallets
+                _holder_defer_reason = (
+                    f"CLUSTER_RISK_{_cluster_risk.upper()}: Helius wallet cluster detection flagged "
+                    f"coordinated wallets ({_cluster_risk} risk) — elevated rug risk from coordinated dump"
+                )
+                rejection_reasons.append(_holder_defer_reason)
+                token_data['defer_recheck'] = True
+                token_data['defer_reason'] = _holder_defer_reason
+                logger.warning(f"   ⏳ DEFER (Cluster Risk {_cluster_risk.upper()}): {token_name} — wallet_cluster_risk={_cluster_risk}")
             else:
-                logger.info(f"   ✅ Holder Gate [{token_name}]: top1={_top_holder:.0%}, top5={_top5:.0%} — within limits")
+                logger.info(f"   ✅ Holder Gate [{token_name}]: top1={_top_holder:.0%}, top5={_top5:.0%}, cluster_risk={_cluster_risk or 'n/a'} — within limits")
         except Exception as _hg_err:
             logger.debug(f"   Holder gate error for {token_name}: {_hg_err}")
 

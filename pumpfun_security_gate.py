@@ -452,19 +452,20 @@ class HolderConcentrationAnalyzer:
         
         # TYPE C thresholds (COORDINATED - HARD BLOCK)
         self.type_c_cluster_block = 0.20      # 🔥 Tightened from 30% to 20% - Any cluster ≥20% → BLOCK (expert recommendation)
-        self.type_c_top10_block = 0.55        # 🔥 Tightened from 60% to 55% - Top 10 ≥55% → BLOCK
+        self.type_c_top10_block = 0.50        # 🔥 Mar 2026: Tightened from 55% to 50% - Top 10 ≥50% → BLOCK
         self.type_c_linked_wallets_pct = 0.20 # 🔥 Tightened from 25% to 20% - ≥3 linked wallets controlling ≥20% → BLOCK
         
         # TYPE D thresholds (RUG - AUTO BLOCK, highest risk)
-        self.type_d_cluster_block = 0.35      # 🔥 Tightened from 40% to 35% - Any cluster ≥35% → AUTO BLOCK
-        self.type_d_top5_block = 0.65         # 🔥 Tightened from 70% to 65% - Top 5 ≥65% → AUTO BLOCK
+        self.type_d_cluster_block = 0.30      # 🔥 Mar 2026: Tightened from 35% to 30% - Any cluster ≥30% → AUTO BLOCK
+        self.type_d_top5_block = 0.55         # 🔥 Mar 2026: Tightened from 65% to 55% - Top 5 ≥55% → AUTO BLOCK
         self.type_d_deployer_linked = 0.15    # 🔥 Tightened from 20% to 15% - Deployer-linked wallets ≥15% → AUTO BLOCK
         
         # Legacy thresholds (kept for backward compatibility with existing code paths)
-        self.max_top_holder_pct = 0.25        # Block if single REAL holder > 25%
-        self.max_top3_combined_pct = 0.45     # Block if top 3 REAL holders > 45%
-        self.max_top5_combined_pct = 0.55     # Block if top 5 REAL holders > 55%
-        self.max_top10_combined_pct = 0.60    # 🔥 Updated: Block if top 10 REAL holders > 60% (was 55%)
+        # 🔥 Mar 2026: All tightened after BONER/LUMI/CULTURE rug analysis
+        self.max_top_holder_pct = 0.15        # 🔥 Mar 2026: Tightened from 25% to 15% - matches entry gate threshold
+        self.max_top3_combined_pct = 0.25     # 🔥 Mar 2026: Tightened from 45% to 25% - 3 wallets controlling >25% = rug risk
+        self.max_top5_combined_pct = 0.35     # 🔥 Mar 2026: Tightened from 55% to 35% - 5 wallets >35% = dangerous concentration
+        self.max_top10_combined_pct = 0.50    # 🔥 Mar 2026: Tightened from 60% to 50% - top 10 must stay under half
         
         # 🆕 Wallet cluster detection - THE ONLY holder check that matters
         self.cluster_min_wallets = 3  # Min wallets sharing same source to flag cluster
