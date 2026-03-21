@@ -6,7 +6,7 @@ Tests exercise EntryGates._run_stages_2_to_4 behavior directly.
 Fix 1 — Dead token: tiered score penalty (max-gain severity, not hard DEFER)
   SEVERE   (max_gain  0– 4%) → -20 pts contextual penalty
   MODERATE (max_gain  5– 9%) → -15 pts contextual penalty
-  MILD     (max_gain 10–14%) → -10 pts contextual penalty
+  MILD     (max_gain 10–19%) → -10 pts contextual penalty
 
 Fix 2 — Stage 2 structure guard + momentum override
   No pattern + no support + no trendline → DEFER STAGE2_NO_STRUCTURE
@@ -218,28 +218,63 @@ class TestDeadTokenTieredPenalty(unittest.TestCase):
                          "max_gain=10% should set s3_dead_token_penalty=10 (MILD)")
 
     def test_mild_penalty_max_gain_14pct(self):
-        """max_gain=14% (< 15) → MILD (-10 pts)."""
+        """max_gain=14% (< 20) → MILD (-10 pts)."""
         result, td = self._run_dt(age_min=200, max_gain=14)
         self.assertEqual(td.get('s3_dead_token_penalty'), 10)
+
+    def test_mild_penalty_max_gain_17pct(self):
+        """max_gain=17% (10 ≤ gain < 20) → MILD (-10 pts)."""
+        result, td = self._run_dt(age_min=200, max_gain=17)
+        self.assertEqual(td.get('s3_dead_token_penalty'), 10,
+                         "max_gain=17% is in the 10–19% MILD tier, must apply -10pt penalty")
+
+    def test_mild_penalty_max_gain_15pct(self):
+        """max_gain=15% (10 ≤ gain < 20) → MILD (-10 pts); NOT the old boundary at 15%."""
+        result, td = self._run_dt(age_min=150, max_gain=15)
+        self.assertEqual(td.get('s3_dead_token_penalty'), 10,
+                         "max_gain=15% should now be in MILD tier (< 20), not penalty-free")
 
     # ── Gate boundary ─────────────────────────────────────────────────────────
 
     def test_no_penalty_age_below_90min(self):
-        """age=80min → not a dead token → no penalty set."""
+        """age=80min → dead-token condition skipped → penalty cleared to 0."""
         result, td = self._run_dt(age_min=80, max_gain=0)
-        self.assertIsNone(td.get('s3_dead_token_penalty'),
-                          "age <= 90min should not set s3_dead_token_penalty")
+        self.assertEqual(td.get('s3_dead_token_penalty'), 0,
+                         "age < 90min: dead-token branch not taken; else clears penalty to 0")
 
-    def test_no_penalty_max_gain_15pct_exactly(self):
-        """max_gain=15% exactly → NOT a dead token → no penalty."""
-        result, td = self._run_dt(age_min=150, max_gain=15)
-        self.assertIsNone(td.get('s3_dead_token_penalty'),
-                          "max_gain >= 15% should not be classified as dead token")
+    def test_no_penalty_max_gain_20pct_exactly(self):
+        """max_gain=20% exactly → NOT a dead token (threshold is < 20) → penalty cleared to 0."""
+        result, td = self._run_dt(age_min=150, max_gain=20)
+        self.assertEqual(td.get('s3_dead_token_penalty'), 0,
+                         "max_gain >= 20% is above all tiers; penalty must be cleared to 0")
 
     def test_no_penalty_max_gain_50pct(self):
-        """max_gain=50% → had a pump → no dead token penalty."""
+        """max_gain=50% → had a pump → penalty cleared to 0."""
         result, td = self._run_dt(age_min=300, max_gain=50)
-        self.assertIsNone(td.get('s3_dead_token_penalty'))
+        self.assertEqual(td.get('s3_dead_token_penalty'), 0,
+                         "max_gain=50% is above all tiers; penalty must be cleared to 0")
+
+    def test_penalty_reset_clears_stale_value(self):
+        """s3_dead_token_penalty set from a previous pass must be cleared when condition no longer met."""
+        eg = _make_gates()
+        eg._compute_structure_pattern_score.return_value = 25
+        eg._compute_signal_type.return_value = 'STRONG'
+        td = _base_token(
+            age_min=120, prior_pump_pct=0, dead_token_max_gain=0,
+            confirmed_pattern='BULL_FLAG', pressure_score=65,
+            stage_score=80, pipeline_path='STRUCTURE', vol_ratio=1.5,
+        )
+        cd = _base_chart(prior_pump_pct=0, support_level=0.001, vol_ratio=1.5)
+        # First pass: age=120, max_gain=0 → SEVERE, penalty=20
+        _run(eg, td, cd)
+        self.assertEqual(td.get('s3_dead_token_penalty'), 20, "First pass: SEVERE penalty must be set")
+
+        # Simulate recovery: max_gain now 25% (above all tiers) and age still 120
+        td['dead_token_max_gain'] = 25
+        td['prior_pump_pct'] = 25
+        _run(eg, td, cd)
+        self.assertEqual(td.get('s3_dead_token_penalty'), 0,
+                         "Second pass with max_gain=25%: stale penalty must be reset to 0")
 
     # ── Does NOT hard-DEFER (strong setup still passes) ───────────────────────
 
@@ -278,12 +313,12 @@ class TestDeadTokenTieredPenalty(unittest.TestCase):
     # ── Source checks ──────────────────────────────────────────────────────────
 
     def test_max_gain_thresholds_in_source(self):
-        """Source must check max_gain < 5, < 10, < 15 for tier assignment."""
+        """Source must check max_gain < 5, < 10, < 20 for tier assignment."""
         with open(os.path.join(os.path.dirname(os.path.dirname(__file__)), 'entry_gates.py')) as f:
             src = f.read()
         self.assertIn('< 5', src)
         self.assertIn('< 10', src)
-        self.assertIn('< 15', src)
+        self.assertIn('< 20', src)
         self.assertIn('s3_dead_token_penalty', src)
 
     def test_tier_labels_in_source(self):

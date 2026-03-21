@@ -5231,19 +5231,19 @@ class EntryGates:
                 (chart_data.get('prior_pump_pct', 0) if chart_data else 0) or
                 token_data.get('prior_pump_pct', 0) or 0
             )
-            # Spec: age > 90 min AND never achieved >= 15% pump from range.
             # Task #16 fix: instead of hard DEFER (infinite 60s loop), apply a tiered
-            # contextual score penalty based on max-gain severity.
+            # contextual score penalty based on max-gain severity (age > 90 min, gain < 20%).
             # A truly dead token (0–4% max gain) gets the harshest penalty;
-            # a sluggish token (10–14% max gain) gets a lighter penalty.
+            # a sluggish token (10–19% max gain) gets a lighter penalty.
             #   SEVERE   (max_gain  0– 4%) → -20 pts
             #   MODERATE (max_gain  5– 9%) → -15 pts
-            #   MILD     (max_gain 10–14%) → -10 pts
+            #   MILD     (max_gain 10–19%) → -10 pts
             # Use dead_token_max_gain if set by check_dead_token(), else fall back to prior_pump_pct.
+            # Always write the key so stale penalties from prior passes are cleared on re-evaluation.
             _dt_max_gain = float(
                 token_data.get('dead_token_max_gain', prior_pump_pct) or prior_pump_pct
             )
-            if age_min > 90 and _dt_max_gain < 15:
+            if age_min > 90 and _dt_max_gain < 20:
                 if _dt_max_gain < 5:
                     _dt_penalty = 20
                     _dt_tier    = 'SEVERE'
@@ -5264,6 +5264,10 @@ class EntryGates:
                     f"→ contextual penalty -{_dt_penalty}pts (continues to scoring)"
                 )
                 token_data['s3_dead_token_penalty'] = _dt_penalty
+            else:
+                # Dead-token condition not met; explicitly clear so stale values from
+                # previous Stage 3 passes cannot carry over into the score.
+                token_data['s3_dead_token_penalty'] = 0
 
             # CONTEXTUAL penalties — NO metrics_db calls here (prohibited)
             # Initialize from dead token penalty (Task #16) so it carries through to final score.
