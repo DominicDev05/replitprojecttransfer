@@ -4984,6 +4984,22 @@ class EntryGates:
             force_entry_type = None
             skip_stage4      = False
 
+            # ── Stage 2 structure presence check (Task #16) ─────────────────
+            # Computed once; used by BOTH momentum and structure paths to decide
+            # whether to apply the structure guard. A token "has structure" if it
+            # already has a confirmed bullish pattern, a detected support level, or
+            # an active ascending trendline — any of these is sufficient.
+            _diag_s2 = (chart_data.get('diagonal_analysis', {}) or {}) if chart_data else \
+                       (token_data.get('diagonal_analysis', {}) or {})
+            _s2_has_structure = bool(
+                confirmed_pattern or
+                float((chart_data.get('support_level', 0) if chart_data else 0) or
+                      (chart_data.get('support_price', 0) if chart_data else 0) or
+                      token_data.get('support_level', 0) or
+                      token_data.get('support_price', 0) or 0) > 0 or
+                _diag_s2.get('ascending_support')
+            )
+
             # Momentum fast-track applies to MOMENTUM path AND BOTH path when breakout
             # confirmation is present (vol_ratio + price>resistance). 'BOTH' means
             # Stage 1 detected pre_breakout_pressure with structural breakout signals.
@@ -5000,10 +5016,81 @@ class EntryGates:
                     token_data.get('resistance_level', 0) or 0
                 )
                 # Momentum fast-track requires strict price > resistance confirmation per spec.
-                # diagonal_breakout / EXPANSION are supporting context only — price MUST
-                # actually be above the resistance level.
+                # When resistance is detected: price MUST be above it.
+                # When resistance is NOT detected (= 0): check diagonal breakout + expansion fallback.
                 _above_res = (_res > 0 and _current > _res)
-                if vol_ratio >= 1.5 and _above_res:
+
+                # ── Breakout resistance fallback (Task #16) ─────────────────────
+                # When resistance = 0 (ChartAnalyzer couldn't detect it), allow a BREAKOUT
+                # if a diagonal breakout OR expansion phase is confirmed, AND price is
+                # actually accelerating (price_change_5m ≥ 2%) to filter noisy diagonals.
+                _breakout_confirmed = _above_res
+                # Fallback only applies when resistance was NOT detected (res==0).
+                # If resistance IS detected but price is still below it, the token has
+                # NOT broken out — do NOT apply the diagonal/expansion fallback.
+                if not _above_res and _res == 0 and vol_ratio >= 1.5:
+                    _diag_analysis   = (chart_data.get('diagonal_analysis', {}) or {}) if chart_data else {}
+                    _diagonal_break  = _diag_analysis.get('breakout_type') == 'bullish_diagonal_break'
+                    _expansion_phase = bool((chart_data.get('expansion_phase') if chart_data else False) or
+                                           token_data.get('expansion_phase'))
+                    _price_chg_5m    = float(token_data.get('price_change_5min_pct', 0) or
+                                             (chart_data.get('price_change_5m', 0) if chart_data else 0) or 0)
+                    _price_expanding = _price_chg_5m >= 2.0
+                    if (_diagonal_break or _expansion_phase) and _price_expanding:
+                        _breakout_confirmed = True
+                        logger.info(
+                            f"   🚀 BREAKOUT_FALLBACK_FIRED [{token_data.get('name', '?')}]: "
+                            f"diagonal={_diagonal_break} expansion={_expansion_phase} "
+                            f"price_chg={_price_chg_5m:.1f}% vol={vol_ratio:.1f}x (no resistance level)"
+                        )
+                    elif _res == 0:
+                        logger.debug(
+                            f"   📊 BREAKOUT_NO_RESISTANCE [{token_data.get('name', '?')}]: "
+                            f"vol={vol_ratio:.1f}x but resistance=0, diagonal={_diagonal_break}, "
+                            f"expansion={_expansion_phase}, price_chg={_price_chg_5m:.1f}% — no fallback"
+                        )
+
+                # ── Stage 2 structure guard + momentum override (Task #16) ──────
+                # _s2_has_structure was computed before the momentum/structure split above.
+                # Guard fires when there is NO structure AND the momentum fast-track did not
+                # already confirm a breakout. High-momentum tokens (vol≥1.8 + pressure≥60)
+                # get a bypass (momentum override) so legitimate breakouts aren't killed.
+                if not _s2_has_structure and not _breakout_confirmed:
+                    _momentum_override = (vol_ratio >= 1.8 and pressure_score >= 60)
+                    if _momentum_override:
+                        if METRICS_DB_AVAILABLE and metrics_db:
+                            try:
+                                metrics_db.add_rejection_reason('STAGE2_MOMENTUM_OVERRIDE')
+                            except Exception:
+                                pass
+                        logger.info(
+                            f"   ⚡ STAGE2_MOMENTUM_OVERRIDE [{token_data.get('name', '?')}]: "
+                            f"no structure but vol={vol_ratio:.1f}x ≥1.8 + pressure={pressure_score} ≥60 — passing"
+                        )
+                    else:
+                        if METRICS_DB_AVAILABLE and metrics_db:
+                            try:
+                                metrics_db.add_rejection_reason('STAGE2_NO_STRUCTURE')
+                            except Exception:
+                                pass
+                        logger.info(
+                            f"   ⏳ DEFER STAGE2_NO_STRUCTURE [{token_data.get('name', '?')}]: "
+                            f"no pattern/trendline/support, vol={vol_ratio:.1f}x, pressure={pressure_score} — wait"
+                        )
+                        return {
+                            'passed': False,
+                            'defer_reason': (
+                                f"STAGE2_NO_STRUCTURE: No bullish pattern, trendline, or support detected. "
+                                f"Vol={vol_ratio:.1f}x pressure={pressure_score}/100. "
+                                f"Wait for structure to form (ascending triangle, bull flag, or support hold)."
+                            ),
+                            'defer_resume_stage': 2,
+                            'entry_score': 0,
+                            'signal_tier': 'DEFER',
+                            'entry_type': 'NONE',
+                        }
+
+                if vol_ratio >= 1.5 and _breakout_confirmed:
                     pattern_score    = 25
                     signal_type      = 'STRONG'
                     force_entry_type = 'BREAKOUT'
@@ -5015,6 +5102,46 @@ class EntryGates:
                     )
                     signal_type = self._compute_signal_type(pattern_score, pressure_score)
             else:
+                # ── Structure path: apply structure guard (Task #16) ─────────
+                # Same logic as momentum path but no breakout_confirmed override.
+                # Tokens with no confirmed pattern, no support, and no trendline
+                # must show high momentum (vol≥1.8 + pressure≥60) to continue.
+                if not _s2_has_structure:
+                    _str_momentum_override = (vol_ratio >= 1.8 and pressure_score >= 60)
+                    if _str_momentum_override:
+                        if METRICS_DB_AVAILABLE and metrics_db:
+                            try:
+                                metrics_db.add_rejection_reason('STAGE2_MOMENTUM_OVERRIDE')
+                            except Exception:
+                                pass
+                        logger.info(
+                            f"   ⚡ STAGE2_MOMENTUM_OVERRIDE [{token_data.get('name', '?')}]: "
+                            f"structure path, no structure but vol={vol_ratio:.1f}x ≥1.8 "
+                            f"+ pressure={pressure_score} ≥60 — passing"
+                        )
+                    else:
+                        if METRICS_DB_AVAILABLE and metrics_db:
+                            try:
+                                metrics_db.add_rejection_reason('STAGE2_NO_STRUCTURE')
+                            except Exception:
+                                pass
+                        logger.info(
+                            f"   ⏳ DEFER STAGE2_NO_STRUCTURE [{token_data.get('name', '?')}]: "
+                            f"structure path, no pattern/trendline/support, "
+                            f"vol={vol_ratio:.1f}x, pressure={pressure_score} — wait"
+                        )
+                        return {
+                            'passed': False,
+                            'defer_reason': (
+                                f"STAGE2_NO_STRUCTURE: No bullish pattern, trendline, or support detected. "
+                                f"Vol={vol_ratio:.1f}x pressure={pressure_score}/100. "
+                                f"Wait for structure to form (ascending triangle, bull flag, or support hold)."
+                            ),
+                            'defer_resume_stage': 2,
+                            'entry_score': 0,
+                            'signal_tier': 'DEFER',
+                            'entry_type': 'NONE',
+                        }
                 pattern_score = self._compute_structure_pattern_score(
                     confirmed_pattern, pattern_stage, pattern_confidence,
                     pressure_score, token_stage
@@ -5099,35 +5226,41 @@ class EntryGates:
                 token_data.get('prior_pump_pct', 0) or 0
             )
             # Spec: age > 90 min AND never achieved >= 15% pump from range.
-            # volume_score dependency removed — spec does not mention volume here.
-            if age_min > 90 and prior_pump_pct < 15:
-                _dt_pipeline_reason = (
-                    f"STAGE3_REAL_FLAG: Dead token — age {age_min:.0f}min, no significant "
-                    f"pump ({prior_pump_pct:.0f}% max move from range). "
-                    f"No catalyst present — re-check in 60s."
-                )
+            # Task #16 fix: instead of hard DEFER (infinite 60s loop), apply a tiered
+            # contextual score penalty that still allows genuinely strong setups to pass.
+            # Penalty tier is based on age severity:
+            #   Mild     (age  90–180 min) → -10 pts
+            #   Moderate (age 180–360 min) → -15 pts
+            #   Severe   (age  360+   min) → -20 pts
+            # Use dead_token_max_gain if set by check_dead_token(), else fall back to prior_pump_pct.
+            _dt_max_gain = float(
+                token_data.get('dead_token_max_gain', prior_pump_pct) or prior_pump_pct
+            )
+            if age_min > 90 and _dt_max_gain < 15:
+                if age_min > 360:
+                    _dt_penalty = 20
+                    _dt_tier    = 'SEVERE'
+                elif age_min > 180:
+                    _dt_penalty = 15
+                    _dt_tier    = 'MODERATE'
+                else:
+                    _dt_penalty = 10
+                    _dt_tier    = 'MILD'
                 if METRICS_DB_AVAILABLE and metrics_db:
                     try:
-                        metrics_db.add_rejection_reason('STAGE3_REAL_FLAG')
                         metrics_db.add_rejection_reason('STAGE3_DT')
                     except Exception:
                         pass
-                if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
-                    try:
-                        defer_audit_logger.log_defer(token_data, candle_data, _dt_pipeline_reason, 'DT', chart_data)
-                    except Exception:
-                        pass
-                return {
-                    'passed': False,
-                    'defer_reason': _dt_pipeline_reason,
-                    'defer_resume_stage': 3,
-                    'entry_score': 0,
-                    'signal_tier': 'DEFER',
-                    'entry_type': 'NONE',
-                }
+                logger.info(
+                    f"   ⚠️  STAGE3_DT_{_dt_tier} [{token_data.get('name', '?')}]: "
+                    f"age={age_min:.0f}min max_gain={_dt_max_gain:.0f}% "
+                    f"→ contextual penalty -{_dt_penalty}pts (continues to scoring)"
+                )
+                token_data['s3_dead_token_penalty'] = _dt_penalty
 
             # CONTEXTUAL penalties — NO metrics_db calls here (prohibited)
-            ctx_penalty = 0
+            # Initialize from dead token penalty (Task #16) so it carries through to final score.
+            ctx_penalty = int(token_data.get('s3_dead_token_penalty', 0) or 0)
             if token_data.get('s3_near_resistance'):
                 ctx_penalty += 8
             if token_data.get('s3_wyckoff_weak'):
