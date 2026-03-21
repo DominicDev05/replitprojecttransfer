@@ -317,9 +317,16 @@ class TestWinnerMissedBreakdown(unittest.TestCase):
     def test_method_handles_s4_type(self):
         self.assertIn("'S4'", DAS_SRC)
 
-    def test_method_returns_empty_on_no_records(self):
-        # Verify the method has a branch that returns ""
-        self.assertIn('return ""', DAS_SRC)
+    def test_method_returns_dict_structure(self):
+        # Verify the method returns a dict with gate_wrong_counts and top_tokens keys
+        self.assertIn('gate_wrong_counts', DAS_SRC)
+        self.assertIn('top_tokens', DAS_SRC)
+
+    def test_method_severity_labels_present(self):
+        # Verify severity labels for top token display
+        self.assertIn("'🔥'", DAS_SRC)
+        self.assertIn("'⚠️'", DAS_SRC)
+        self.assertIn("'🟡'", DAS_SRC)
 
     def test_method_uses_1h_lookback(self):
         self.assertIn('hours=1', DAS_SRC)
@@ -361,7 +368,26 @@ class TestBerlinSchedulerUpdates(unittest.TestCase):
         self.assertIn('stage3_passed', BHS_SRC)
 
     def test_funnel_in_report(self):
-        self.assertIn('Pipeline funnel', BHS_SRC)
+        self.assertIn('Disc→Vol→Sec→Pipe→Signal', BHS_SRC)
+
+    def test_pipeline_pressure_section_exists(self):
+        self.assertIn('PIPELINE PRESSURE', BHS_SRC)
+
+    def test_pass_rates_in_report(self):
+        self.assertIn('pass_rates', BHS_SRC)
+
+    def test_winner_missed_section_c(self):
+        self.assertIn('WINNER_MISSED', BHS_SRC)
+
+    def test_severity_labels_in_scheduler(self):
+        self.assertIn('🔥', BHS_SRC)
+        self.assertIn('⚠️', BHS_SRC)
+        self.assertIn('🟡', BHS_SRC)
+
+    def test_gate_accuracy_compact_format(self):
+        # The gate accuracy must show ✅ and ❌ inline with gate counts
+        self.assertIn('✅', BHS_SRC)
+        self.assertIn('❌', BHS_SRC)
 
     def test_gate_labels_wyckoff(self):
         self.assertIn('STAGE3_WYCKOFF', BHS_SRC)
@@ -380,97 +406,94 @@ class TestBerlinSchedulerUpdates(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------
-# 12. Integration: WINNER_MISSED breakdown format
+# 12. Integration: WINNER_MISSED breakdown dict format
 # ---------------------------------------------------------------------------
 class TestWinnerMissedFormat(unittest.TestCase):
-    """Test the format output logic without hitting DB."""
+    """Test the structured dict output logic without hitting DB."""
 
-    def _format_breakdown(self, missed_records):
+    def _build_breakdown(self, missed_records):
         """Reproduce the logic from get_hourly_winner_missed_breakdown without DB."""
-        fk_rois = []
-        dt_rois = []
-        s4_rois = []
-        other_rois = []
-
+        _DEFER_TO_GATE = {'FK': 'STAGE3_FK', 'DT': 'STAGE3_DT', 'S4': 'STAGE4'}
+        gate_wrong_counts = {}
         for r in missed_records:
-            roi = r.get('simulated_max_roi')
-            roi_str = f"+{roi:.0f}%" if roi else "?"
             dtype = (r.get('defer_type') or '').upper()
-            if dtype == 'FK':
-                fk_rois.append(roi_str)
-            elif dtype == 'DT':
-                dt_rois.append(roi_str)
-            elif dtype == 'S4':
-                s4_rois.append(roi_str)
+            gate_key = _DEFER_TO_GATE.get(dtype, 'OTHER')
+            gate_wrong_counts[gate_key] = gate_wrong_counts.get(gate_key, 0) + 1
+
+        top_tokens = []
+        for r in sorted(missed_records, key=lambda x: x.get('simulated_max_roi', 0), reverse=True)[:3]:
+            roi = r.get('simulated_max_roi') or 0.0
+            if roi >= 200:
+                severity = '🔥'
+            elif roi >= 100:
+                severity = '⚠️'
             else:
-                other_rois.append(roi_str)
+                severity = '🟡'
+            cause = r.get('root_causes_json_str', 'UNKNOWN')
+            top_tokens.append({'name': r.get('token_name', '?'), 'roi': roi,
+                                'severity': severity, 'cause': cause})
 
-        parts = []
-        if fk_rois:
-            parts.append(f"FK×{len(fk_rois)} ({', '.join(fk_rois[:3])})")
-        if dt_rois:
-            parts.append(f"DT×{len(dt_rois)} ({', '.join(dt_rois[:3])})")
-        if s4_rois:
-            parts.append(f"S4×{len(s4_rois)} ({', '.join(s4_rois[:3])})")
-        if other_rois:
-            parts.append(f"OTHER×{len(other_rois)} ({', '.join(other_rois[:3])})")
+        if not missed_records:
+            return {'gate_wrong_counts': {}, 'top_tokens': []}
+        return {'gate_wrong_counts': gate_wrong_counts, 'top_tokens': top_tokens}
 
-        if not parts:
-            return ""
-        return f"❌ WINNER_MISSED (1h): {' | '.join(parts)}"
+    def test_empty_returns_empty_dict(self):
+        result = self._build_breakdown([])
+        self.assertEqual(result['gate_wrong_counts'], {})
+        self.assertEqual(result['top_tokens'], [])
 
-    def test_empty_returns_empty_string(self):
-        result = self._format_breakdown([])
-        self.assertEqual(result, "")
-
-    def test_single_fk(self):
+    def test_single_fk_maps_to_stage3_fk(self):
         records = [{'defer_type': 'FK', 'simulated_max_roi': 38.0}]
-        result = self._format_breakdown(records)
-        self.assertIn('FK×1', result)
-        self.assertIn('+38%', result)
+        result = self._build_breakdown(records)
+        self.assertEqual(result['gate_wrong_counts'].get('STAGE3_FK'), 1)
 
-    def test_multiple_fk_shows_count(self):
+    def test_multiple_fk_accumulates(self):
         records = [
             {'defer_type': 'FK', 'simulated_max_roi': 45.0},
             {'defer_type': 'FK', 'simulated_max_roi': 22.0},
         ]
-        result = self._format_breakdown(records)
-        self.assertIn('FK×2', result)
+        result = self._build_breakdown(records)
+        self.assertEqual(result['gate_wrong_counts'].get('STAGE3_FK'), 2)
 
-    def test_mixed_types(self):
+    def test_mixed_types_separate_gate_counts(self):
         records = [
             {'defer_type': 'FK', 'simulated_max_roi': 38.0},
             {'defer_type': 'DT', 'simulated_max_roi': 25.0},
         ]
-        result = self._format_breakdown(records)
-        self.assertIn('FK×1', result)
-        self.assertIn('DT×1', result)
+        result = self._build_breakdown(records)
+        self.assertEqual(result['gate_wrong_counts'].get('STAGE3_FK'), 1)
+        self.assertEqual(result['gate_wrong_counts'].get('STAGE3_DT'), 1)
 
-    def test_truncates_to_3_per_type(self):
+    def test_truncates_to_3_top_tokens(self):
         records = [
             {'defer_type': 'FK', 'simulated_max_roi': 50.0},
             {'defer_type': 'FK', 'simulated_max_roi': 40.0},
             {'defer_type': 'FK', 'simulated_max_roi': 30.0},
             {'defer_type': 'FK', 'simulated_max_roi': 20.0},
         ]
-        result = self._format_breakdown(records)
-        self.assertIn('FK×4', result)
-        # Extract the ROI section inside the FK parentheses (last group of parens)
-        import re
-        roi_match = re.search(r'FK×\d+ \(([^)]+)\)', result)
-        self.assertIsNotNone(roi_match, "Expected FK×N (rois) format")
-        roi_section = roi_match.group(1)
-        self.assertEqual(roi_section.count('%'), 3, "Should show at most 3 ROI values")
+        result = self._build_breakdown(records)
+        self.assertEqual(result['gate_wrong_counts'].get('STAGE3_FK'), 4)
+        self.assertLessEqual(len(result['top_tokens']), 3, "Should show at most 3 top tokens")
 
-    def test_s4_type(self):
+    def test_s4_maps_to_stage4(self):
         records = [{'defer_type': 'S4', 'simulated_max_roi': 30.0}]
-        result = self._format_breakdown(records)
-        self.assertIn('S4×1', result)
+        result = self._build_breakdown(records)
+        self.assertEqual(result['gate_wrong_counts'].get('STAGE4'), 1)
 
-    def test_prefix_present(self):
-        records = [{'defer_type': 'FK', 'simulated_max_roi': 20.0}]
-        result = self._format_breakdown(records)
-        self.assertTrue(result.startswith("❌ WINNER_MISSED (1h):"))
+    def test_severity_high_impact(self):
+        records = [{'defer_type': 'FK', 'simulated_max_roi': 300.0}]
+        result = self._build_breakdown(records)
+        self.assertEqual(result['top_tokens'][0]['severity'], '🔥')
+
+    def test_severity_medium(self):
+        records = [{'defer_type': 'FK', 'simulated_max_roi': 120.0}]
+        result = self._build_breakdown(records)
+        self.assertEqual(result['top_tokens'][0]['severity'], '⚠️')
+
+    def test_severity_low(self):
+        records = [{'defer_type': 'FK', 'simulated_max_roi': 45.0}]
+        result = self._build_breakdown(records)
+        self.assertEqual(result['top_tokens'][0]['severity'], '🟡')
 
 
 # ---------------------------------------------------------------------------

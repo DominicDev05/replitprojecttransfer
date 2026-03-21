@@ -801,14 +801,20 @@ class DeferAuditLogger:
 
     # ── Synchronous: hourly snippet ───────────────────────────────────────────
 
-    def get_hourly_winner_missed_breakdown(self) -> str:
+    def get_hourly_winner_missed_breakdown(self) -> dict:
         """
-        Task #17: Returns a compact WINNER_MISSED breakdown for the hourly report.
-        Shows top-3 missed winners by gate type (FK/DT/S4) in the last hour.
-        Returns empty string if no WINNER_MISSED records or on error.
-        Example:
-          ❌ WINNER_MISSED (1h): FK×2 (+38%, +22%) | DT×1 (+25%)
+        Task #17: Returns structured WINNER_MISSED breakdown for the hourly report.
+        Queries DeferAuditLog for WINNER_MISSED records in last 1h.
+        Returns:
+          {
+            'gate_wrong_counts': {'STAGE3_FK': N, 'STAGE3_DT': M, 'STAGE4': K},
+            'top_tokens': [
+              {'name': str, 'roi': float, 'severity': str, 'cause': str}, ...
+            ]
+          }
+        Returns empty dict structure on error or no records.
         """
+        _EMPTY = {'gate_wrong_counts': {}, 'top_tokens': []}
         try:
             from app import db
             from models import DeferAuditLog
@@ -820,41 +826,38 @@ class DeferAuditLogger:
             ).order_by(DeferAuditLog.simulated_max_roi.desc()).all()
 
             if not missed:
-                return ""
+                return _EMPTY
 
-            fk_rois = []
-            dt_rois = []
-            s4_rois = []
-            other_rois = []
-
+            # Map defer_type to gate key for wrong-count annotation
+            _DEFER_TO_GATE = {'FK': 'STAGE3_FK', 'DT': 'STAGE3_DT', 'S4': 'STAGE4'}
+            gate_wrong_counts = {}
             for r in missed:
-                roi_str = f"+{r.simulated_max_roi:.0f}%" if r.simulated_max_roi else "?"
                 dtype = (r.defer_type or '').upper()
-                if dtype == 'FK':
-                    fk_rois.append(roi_str)
-                elif dtype == 'DT':
-                    dt_rois.append(roi_str)
-                elif dtype == 'S4':
-                    s4_rois.append(roi_str)
+                gate_key = _DEFER_TO_GATE.get(dtype, 'OTHER')
+                gate_wrong_counts[gate_key] = gate_wrong_counts.get(gate_key, 0) + 1
+
+            # Top 3 tokens sorted by simulated_max_roi DESC with severity labels
+            # Severity: >=200% (3x gain) = 🔥 HIGH, >=100% (2x gain) = ⚠️ MEDIUM, else = 🟡 LOW
+            top_tokens = []
+            for r in missed[:3]:
+                roi = r.simulated_max_roi or 0.0
+                if roi >= 200:
+                    severity = '🔥'
+                elif roi >= 100:
+                    severity = '⚠️'
                 else:
-                    other_rois.append(roi_str)
+                    severity = '🟡'
+                cause = ', '.join(r.root_causes_json or [])
+                top_tokens.append({
+                    'name': (r.token_name or '?')[:20],
+                    'roi': roi,
+                    'severity': severity,
+                    'cause': cause or 'UNKNOWN',
+                })
 
-            parts = []
-            if fk_rois:
-                parts.append(f"FK×{len(fk_rois)} ({', '.join(fk_rois[:3])})")
-            if dt_rois:
-                parts.append(f"DT×{len(dt_rois)} ({', '.join(dt_rois[:3])})")
-            if s4_rois:
-                parts.append(f"S4×{len(s4_rois)} ({', '.join(s4_rois[:3])})")
-            if other_rois:
-                parts.append(f"OTHER×{len(other_rois)} ({', '.join(other_rois[:3])})")
-
-            if not parts:
-                return ""
-
-            return f"❌ WINNER_MISSED (1h): {' | '.join(parts)}"
+            return {'gate_wrong_counts': gate_wrong_counts, 'top_tokens': top_tokens}
         except Exception:
-            return ""
+            return _EMPTY
 
     def get_hourly_accuracy_snippet(self) -> str:
         """

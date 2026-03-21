@@ -323,58 +323,84 @@ class BerlinHourlyScheduler:
         )
         
         # ── Section 7: GATE ACCURACY (Task #17) ───────────────────────────────
-        # Fetch WINNER_MISSED breakdown for annotation
-        winner_missed_line = ""
+        # Fetch WINNER_MISSED structured breakdown for annotation
+        _wm_data = {'gate_wrong_counts': {}, 'top_tokens': []}
         try:
             from defer_audit_system import defer_audit_logger as _dal17
-            winner_missed_line = _dal17.get_hourly_winner_missed_breakdown()
+            _wm_data = _dal17.get_hourly_winner_missed_breakdown()
         except Exception:
-            winner_missed_line = ""
+            pass
+        _gate_wrongs = _wm_data.get('gate_wrong_counts', {})
+        _top_tokens  = _wm_data.get('top_tokens', [])
 
-        # Stage pass-rate funnel (Task #17)
+        # Compact one-line gate accuracy: FK(12 ❌3) DT(4 ❌1) WYCKOFF(8 ✅) ...
+        _GATE_KEYS = [
+            'STAGE3_FK', 'STAGE3_DT', 'STAGE3_WYCKOFF', 'STAGE3_CONT',
+            'STAGE3_VERT_PUMP', 'STAGE3_PAST_PUMP', 'STAGE3_HOLDER',
+            'STAGE3_NEAR_RES', 'STAGE3_ATH',
+        ]
+        _GATE_SHORT = {
+            'STAGE3_FK': 'FK', 'STAGE3_DT': 'DT', 'STAGE3_WYCKOFF': 'WYCKOFF',
+            'STAGE3_CONT': 'CONT', 'STAGE3_VERT_PUMP': 'VERT_PUMP',
+            'STAGE3_PAST_PUMP': 'PAST_PUMP', 'STAGE3_HOLDER': 'HOLDER',
+            'STAGE3_NEAR_RES': 'NEAR_RES', 'STAGE3_ATH': 'ATH',
+        }
+        gate_parts = []
+        for key in _GATE_KEYS:
+            cnt = rejected_reasons.get(key, 0)
+            if cnt == 0:
+                continue
+            wrong = _gate_wrongs.get(key, 0)
+            label = _GATE_SHORT[key]
+            if wrong > 0:
+                gate_parts.append(f"{label}({cnt} ❌{wrong})")
+            else:
+                gate_parts.append(f"{label}({cnt} ✅)")
+        gate_accuracy_line = " ".join(gate_parts) if gate_parts else "none triggered"
+
+        # Pipeline funnel: Disc → Vol → Sec → Pipe → Signal
         stage2_p = stats.get('stage2_passed', 0)
         stage3_p = stats.get('stage3_passed', 0)
-        funnel_lines = []
-        funnel_lines.append(f"   Discovered → Pipeline: {discovered} → {pipeline_in}")
-        if stage2_p or stage3_p:
-            funnel_lines.append(f"   Stage 2 passed: {stage2_p}  |  Stage 3 passed: {stage3_p}")
-        funnel_lines.append(f"   Signals: {total_signals}")
-        funnel_text = "\n".join(funnel_lines)
+        funnel_str = f"{discovered} → {vol_passed} → {sec_passed} → {pipeline_in} → {total_signals}"
 
-        # Gate accuracy lines (Stage 3 contextual sub-counters)
-        _GATE_LABELS = {
-            'STAGE3_FK':        'FallingKnife',
-            'STAGE3_DT':        'DeadToken',
-            'STAGE3_WYCKOFF':   'Wyckoff',
-            'STAGE3_CONT':      'Continuation',
-            'STAGE3_VERT_PUMP': 'VertPump',
-            'STAGE3_PAST_PUMP': 'PastPump',
-            'STAGE3_HOLDER':    'Holder',
-            'STAGE3_NEAR_RES':  'NearRes',
-            'STAGE3_ATH':       'ATH_Spike',
-        }
-        gate_lines = []
-        for key, label in _GATE_LABELS.items():
-            cnt = rejected_reasons.get(key, 0)
-            if cnt > 0:
-                gate_lines.append(f"   {label:<16}: {cnt}")
+        # Stage pass rates with percentages
+        def _pct(num, den):
+            return f"{num}/{den} ({int(num/den*100)}%)" if den > 0 else f"0/0 (0%)"
+        s2_rate = _pct(stage2_p, pipeline_in)
+        s3_rate = _pct(stage3_p, stage2_p)
+        sig_rate = _pct(total_signals, stage3_p)
+        pass_rates = f"Stage 2: {s2_rate} | Stage 3: {s3_rate} | Signal: {sig_rate}"
 
-        if gate_lines:
-            gate_accuracy_text = (
-                f"⚠️ GATE ACCURACY\n\n"
-                f"Pipeline funnel:\n{funnel_text}\n\n"
-                f"Stage 3 gate counts:\n" + "\n".join(gate_lines) + "\n"
-            )
-        else:
-            gate_accuracy_text = (
-                f"⚠️ GATE ACCURACY\n\n"
-                f"Pipeline funnel:\n{funnel_text}\n\n"
-                f"Stage 3 gates: none triggered\n"
-            )
-        if winner_missed_line:
-            gate_accuracy_text += f"\n{winner_missed_line}\n"
+        # Pipeline funnel text (used in section and pipeline pressure block)
+        funnel_text = f"{funnel_str}  (Disc→Vol→Sec→Pipe→Signal)"
+
+        # Section A: Gate accuracy block
+        gate_accuracy_text = (
+            f"⚠️ GATE ACCURACY\n\n"
+            f"Gates: {gate_accuracy_line}\n"
+        )
+
+        # Section C: WINNER_MISSED severity list (most actionable — stays expanded)
+        # Severity: 🔥 HIGH (>=3x/200%), ⚠️ MEDIUM (>=2x/100%), 🟡 LOW (<2x)
+        if _top_tokens:
+            total_wm = sum(_gate_wrongs.values())
+            winner_missed_lines = [f"🔴 WINNER_MISSED (1h): {total_wm} false blocks"]
+            for tok in _top_tokens:
+                _roi = tok.get('roi', 0)
+                _sev = tok.get('severity') or ('🔥' if _roi >= 200 else '⚠️' if _roi >= 100 else '🟡')
+                winner_missed_lines.append(
+                    f"  {_sev} {tok['name']} +{_roi:.0f}% — {tok['cause']}"
+                )
+            gate_accuracy_text += "\n" + "\n".join(winner_missed_lines) + "\n"
 
         blocking_text = gate_accuracy_text
+
+        # ── Section D: PIPELINE PRESSURE (compact bottom block) ────────────────
+        pipeline_pressure_text = (
+            f"📊 PIPELINE PRESSURE\n"
+            f"{funnel_text}\n"
+            f"{pass_rates}\n"
+        )
         
         # ── Section 8: WATCHLIST HEALTH ────────────────────────────────────────
         watchlist_text = ""
@@ -485,6 +511,7 @@ class BerlinHourlyScheduler:
             report += f"{defer_accuracy_snippet}\n"
         if trade_accuracy_snippet:
             report += f"{trade_accuracy_snippet}\n"
+        report += f"{sep}\n{pipeline_pressure_text}"
         report += f"⏱️ NEXT REPORT: {next_report_time}\n"
         
         # Send to Admin Telegram channel
