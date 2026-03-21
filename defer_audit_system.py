@@ -561,6 +561,12 @@ class DeferAuditLogger:
         # Root causes
         causes: List[str] = []
         if record.verdict == 'WINNER_MISSED':
+            # First cause is always the gate key (derived from defer_type) — first-gate-only rule.
+            # This enables get_hourly_winner_missed_breakdown() to group by root_causes_json[0].
+            _DEFER_TO_GATE_KEY = {'FK': 'STAGE3_FK', 'DT': 'STAGE3_DT', 'S4': 'STAGE4'}
+            _gate_key = _DEFER_TO_GATE_KEY.get((record.defer_type or '').upper(), 'OTHER')
+            causes.append(_gate_key)
+
             bullish_stages = {
                 'accumulation', 'shakeout', 'pre_breakout_pressure',
                 'pre_breakout', 'breakout', 'launch', 'reclassified_bounce',
@@ -587,8 +593,6 @@ class DeferAuditLogger:
                 causes.append('TREND_CONFLICT')
             if truth_pat not in ('NO_PATTERN', ''):
                 causes.append('STAGE3_TOO_STRICT')
-            if not causes:
-                causes.append('PATTERN_MISSED')
         else:
             causes.append('CORRECT_DECISION')
 
@@ -828,12 +832,12 @@ class DeferAuditLogger:
             if not missed:
                 return _EMPTY
 
-            # Map defer_type to gate key for wrong-count annotation
-            _DEFER_TO_GATE = {'FK': 'STAGE3_FK', 'DT': 'STAGE3_DT', 'S4': 'STAGE4'}
+            # Group by root_causes_json[0] which is always the gate key (first-gate-only rule).
+            # root_causes_json[0] is set from defer_type mapping in _compute_outcome_deferred().
             gate_wrong_counts = {}
             for r in missed:
-                dtype = (r.defer_type or '').upper()
-                gate_key = _DEFER_TO_GATE.get(dtype, 'OTHER')
+                causes = r.root_causes_json or []
+                gate_key = causes[0] if causes else 'OTHER'
                 gate_wrong_counts[gate_key] = gate_wrong_counts.get(gate_key, 0) + 1
 
             # Top 3 tokens sorted by simulated_max_roi DESC with severity labels

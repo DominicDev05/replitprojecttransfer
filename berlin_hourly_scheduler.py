@@ -293,7 +293,7 @@ class BerlinHourlyScheduler:
         score_sum   = stats.get('score_sum', 0.0)
         score_count = stats.get('score_count', 0)
         avg_score   = round(score_sum / score_count) if score_count > 0 else 0
-        SIGNAL_THRESHOLD = 65  # minimum score for a buy signal
+        SIGNAL_THRESHOLD = stats.get('signal_threshold', 60)  # sourced from entry_gates._SIGNAL_BUY_FLOOR
 
         score_text = (
             f"📊 SCORE DISTRIBUTION (all scored tokens)\n\n"
@@ -337,13 +337,14 @@ class BerlinHourlyScheduler:
         _GATE_KEYS = [
             'STAGE3_FK', 'STAGE3_DT', 'STAGE3_WYCKOFF', 'STAGE3_CONT',
             'STAGE3_VERT_PUMP', 'STAGE3_PAST_PUMP', 'STAGE3_HOLDER',
-            'STAGE3_NEAR_RES', 'STAGE3_ATH',
+            'STAGE3_NEAR_RES', 'STAGE3_ATH', 'STAGE3_YOUNG_DOWN',
         ]
         _GATE_SHORT = {
             'STAGE3_FK': 'FK', 'STAGE3_DT': 'DT', 'STAGE3_WYCKOFF': 'WYCKOFF',
             'STAGE3_CONT': 'CONT', 'STAGE3_VERT_PUMP': 'VERT_PUMP',
             'STAGE3_PAST_PUMP': 'PAST_PUMP', 'STAGE3_HOLDER': 'HOLDER',
             'STAGE3_NEAR_RES': 'NEAR_RES', 'STAGE3_ATH': 'ATH',
+            'STAGE3_YOUNG_DOWN': 'YOUNG_DOWN',
         }
         gate_parts = []
         for key in _GATE_KEYS:

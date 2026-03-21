@@ -73,6 +73,10 @@ except ImportError:
 
 import json as _json_mod
 
+# Signal score floor: minimum total_score to pass Stage 4 and produce a signal
+# STRONG_BUY >= 75, BUY >= 60, SPECULATIVE >= 50; floor = 50 (any signal tier)
+_SIGNAL_BUY_FLOOR = 60  # minimum score for a standard BUY signal (non-speculative)
+
 _TOP_CANDIDATES_FILE = '/tmp/pipeline_top_candidates.json'
 
 def _update_top_candidates(entry: dict):
@@ -4658,6 +4662,8 @@ class EntryGates:
                         f"young token downtrend — not genuine support "
                         f"(age={_age_s4:.1f}h, 1h={_h1_s4:.0f}%)"
                     )
+                    if METRICS_DB_AVAILABLE:
+                        metrics_db.add_rejection_reason('STAGE3_YOUNG_DOWN')
                     return 'DEFER'
                 return 'SUPPORT'
 

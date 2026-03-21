@@ -18,6 +18,15 @@ from models import db, HourlyStatistics, TelegramAuditLog, app
 logger = logging.getLogger(__name__)
 
 
+def _get_signal_threshold() -> int:
+    """Return the actual BUY signal score floor from entry_gates module."""
+    try:
+        from entry_gates import _SIGNAL_BUY_FLOOR
+        return int(_SIGNAL_BUY_FLOOR)
+    except Exception:
+        return 60  # fallback: matches entry_gates._SIGNAL_BUY_FLOOR default
+
+
 def _is_ssl_connection_error(error: Exception) -> bool:
     """Check if error is an SSL/connection error that should be retried."""
     error_str = str(error).lower()
@@ -468,6 +477,7 @@ class HourlyMetricsDB:
                 'score_count': stats.score_count or 0,
                 'stage2_passed': stats.stage2_passed or 0,
                 'stage3_passed': stats.stage3_passed or 0,
+                'signal_threshold': _get_signal_threshold(),
                 'start_time': stats.start_time,
                 'updated_at': stats.updated_at
             }
@@ -550,6 +560,7 @@ class HourlyMetricsDB:
                 'score_count': stats.score_count or 0,
                 'stage2_passed': stats.stage2_passed or 0,
                 'stage3_passed': stats.stage3_passed or 0,
+                'signal_threshold': _get_signal_threshold(),
                 'start_time': stats.start_time,
                 'updated_at': stats.updated_at
             }
@@ -637,6 +648,7 @@ class HourlyMetricsDB:
             'score_count': 0,
             'stage2_passed': 0,
             'stage3_passed': 0,
+            'signal_threshold': _get_signal_threshold(),
             'start_time': datetime.utcnow(),
             'updated_at': datetime.utcnow()
         }

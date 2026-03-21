@@ -328,6 +328,18 @@ class TestWinnerMissedBreakdown(unittest.TestCase):
         self.assertIn("'⚠️'", DAS_SRC)
         self.assertIn("'🟡'", DAS_SRC)
 
+    def test_gate_key_first_in_root_causes(self):
+        # Gate key must be first element of root_causes_json for WINNER_MISSED
+        # (first-gate-only rule — enables gate-level grouping)
+        self.assertIn('_DEFER_TO_GATE_KEY', DAS_SRC)
+        self.assertIn('causes.append(_gate_key)', DAS_SRC)
+
+    def test_groups_by_root_causes_json_not_defer_type(self):
+        # get_hourly_winner_missed_breakdown must group by root_causes_json[0], not defer_type
+        self.assertIn('root_causes_json', DAS_SRC)
+        # Must use causes[0] as the gate key for wrong-count grouping
+        self.assertIn('causes[0]', DAS_SRC)
+
     def test_method_uses_1h_lookback(self):
         self.assertIn('hours=1', DAS_SRC)
 
@@ -403,6 +415,31 @@ class TestBerlinSchedulerUpdates(unittest.TestCase):
 
     def test_gate_labels_near_res(self):
         self.assertIn('STAGE3_NEAR_RES', BHS_SRC)
+
+    def test_gate_labels_young_down(self):
+        self.assertIn('STAGE3_YOUNG_DOWN', BHS_SRC)
+
+    def test_signal_threshold_from_stats(self):
+        # Scheduler must read signal_threshold from stats dict, not hardcode a literal value
+        self.assertIn("stats.get('signal_threshold'", BHS_SRC)
+
+
+# ---------------------------------------------------------------------------
+# 11b. Signal threshold sourced from entry_gates
+# ---------------------------------------------------------------------------
+class TestSignalThresholdSource(unittest.TestCase):
+
+    def test_signal_buy_floor_defined_in_entry_gates(self):
+        self.assertIn('_SIGNAL_BUY_FLOOR', EG_SRC)
+
+    def test_young_down_gate_counter_in_entry_gates(self):
+        self.assertIn("'STAGE3_YOUNG_DOWN'", EG_SRC)
+
+    def test_get_signal_threshold_in_hourly_metrics_db(self):
+        self.assertIn('_get_signal_threshold', HMD_SRC)
+
+    def test_signal_threshold_in_stats_snapshot(self):
+        self.assertIn("'signal_threshold'", HMD_SRC)
 
 
 # ---------------------------------------------------------------------------
