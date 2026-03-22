@@ -332,9 +332,10 @@ class TestGetHourlyWinRateSnippet(unittest.TestCase):
         with patch.object(db.session, "query", return_value=mock_query_obj):
             return tracker.get_hourly_win_rate_snippet()
 
-    def test_returns_empty_string_when_no_records(self):
+    def test_returns_na_when_no_records(self):
         result = self._run_snippet_with_records([])
-        self.assertEqual(result, "")
+        self.assertIn("N/A", result)
+        self.assertIn("SIGNAL OUTCOMES", result)
 
     def test_win_rate_calculation(self):
         records = [

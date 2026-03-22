@@ -111,29 +111,34 @@ class SignalOutcomeTracker:
 
             for record in pending:
                 try:
+                    age_h = (now - record.created_at).total_seconds() / 3600.0
+
+                    # Try to get a fresh price snapshot
                     current_price = await self._fetch_current_price(record.token_address)
-                    if not current_price:
-                        continue
 
                     tracking = list(record.tracking_prices_json or [])
-                    tracking.append({"ts": now.isoformat(), "price": current_price})
-                    record.tracking_prices_json = tracking
+                    if current_price:
+                        tracking.append({"ts": now.isoformat(), "price": current_price})
+                        record.tracking_prices_json = tracking
 
-                    roi_now = (current_price - record.entry_price) / record.entry_price * 100.0
+                    # Compute peak/trough from all historical snapshots
                     all_rois = [
                         (p["price"] - record.entry_price) / record.entry_price * 100.0
                         for p in tracking
                         if p.get("price") and record.entry_price
                     ]
 
+                    roi_now = (
+                        (current_price - record.entry_price) / record.entry_price * 100.0
+                        if current_price else (all_rois[-1] if all_rois else 0.0)
+                    )
                     peak   = max(all_rois) if all_rois else roi_now
                     trough = min(all_rois) if all_rois else roi_now
                     record.peak_roi   = peak
                     record.trough_roi = trough
 
-                    age_h = (now - record.created_at).total_seconds() / 3600.0
-
                     should_resolve = False
+                    outcome = "BREAKEVEN"
                     if peak >= WIN_THRESHOLD_PCT:
                         outcome = "WIN"
                         should_resolve = True
@@ -141,6 +146,7 @@ class SignalOutcomeTracker:
                         outcome = "LOSS"
                         should_resolve = True
                     elif age_h >= TRACKING_HOURS:
+                        # Expire even if price fetch failed — use best available data
                         outcome = "BREAKEVEN"
                         should_resolve = True
 
@@ -169,36 +175,41 @@ class SignalOutcomeTracker:
         """
         Returns a multi-line win-rate block for the Berlin hourly report.
 
-        Shows resolved outcomes from the last 24 h, broken down by:
+        Shows outcomes resolved in the last hour, broken down by:
           • Signal tier   (STRONG_BUY / BUY / SPECULATIVE)
           • Entry type    (SUPPORT / BREAKOUT / TREND)
 
-        Returns empty string if no resolved records exist yet.
+        Always returns a block (N/A when no data).
         """
         try:
             from app import db
             from models import SignalOutcome
 
-            since   = datetime.utcnow() - timedelta(hours=24)
+            since   = datetime.utcnow() - timedelta(hours=1)
             records = db.session.query(SignalOutcome).filter(
-                SignalOutcome.created_at >= since,
+                SignalOutcome.resolved_at >= since,
                 SignalOutcome.outcome.isnot(None),
             ).all()
 
-            if not records:
-                return ""
+            header = "📈 SIGNAL OUTCOMES (4h tracker, last hour)"
 
-            total  = len(records)
-            wins   = sum(1 for r in records if r.outcome == "WIN")
-            losses = sum(1 for r in records if r.outcome == "LOSS")
-            rois   = [r.exit_roi for r in records if r.exit_roi is not None]
+            if not records:
+                return "\n".join([
+                    header,
+                    "",
+                    "Win Rate: N/A — no signals resolved in last hour",
+                ])
+
+            total   = len(records)
+            wins    = sum(1 for r in records if r.outcome == "WIN")
+            rois    = [r.exit_roi for r in records if r.exit_roi is not None]
             avg_roi = sum(rois) / len(rois) if rois else 0.0
             win_pct = wins / total * 100 if total else 0
 
             flag = " ⚠️" if win_pct < 60 else ""
 
             lines = [
-                f"📈 SIGNAL OUTCOMES (4h tracker, last 24h, {total} resolved)",
+                header,
                 "",
                 f"Win Rate: {win_pct:.0f}% ({wins}/{total}) | avg ROI: {avg_roi:+.1f}%{flag}",
                 "",
@@ -242,7 +253,7 @@ class SignalOutcomeTracker:
 
         except Exception as exc:
             logger.debug("[SignalOutcome] get_hourly_win_rate_snippet error: %s", exc)
-            return ""
+            return "📈 SIGNAL OUTCOMES — N/A (error)"
 
     async def _fetch_current_price(self, token_address: str) -> Optional[float]:
         """DexPaprika first, DexScreener fallback — same pattern as defer_audit_system."""
