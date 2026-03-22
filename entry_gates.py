@@ -1615,7 +1615,9 @@ class EntryGates:
                 '; '.join(hard_block_reasons) or
                 'rejected by entry gates'
             )[:200]
-            _log_eval_outcome(token_data, 'HARD_BLOCK', _fallback_stage, _fallback_reason)
+            # Determine outcome type from context: is_defer → LOW_SCORE, hard block → HARD_BLOCK
+            _fb_outcome = 'HARD_BLOCK' if is_hard_block else 'LOW_SCORE'
+            _log_eval_outcome(token_data, _fb_outcome, _fallback_stage, _fallback_reason)
         
         return passed, rejection_reasons, is_hard_block
     
