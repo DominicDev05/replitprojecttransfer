@@ -1896,9 +1896,10 @@ class DeferAuditLogger:
                 label  = _DISPLAY.get(r.outcome_type or '', r.outcome_type or '?')
                 reason = (r.defer_reason or '')[:200]
                 name   = (r.token_name or '?')[:18]
+                stage  = (r.stage_blocked or '')[:25]
                 entry  = (
                     f"{ts} → {name} | {label} | {mcap_s} | {ca_fmt}\n"
-                    f"         {reason}"
+                    f"         [{stage}] {reason}"
                 )
                 entry_len = len(entry) + 1  # +1 for join newline
                 # Secondary char guard: stop early only if char budget would be exceeded
