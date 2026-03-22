@@ -4686,7 +4686,9 @@ class EntryGates:
                         f"young token downtrend — not genuine support "
                         f"(age={_age_s4:.1f}h, 1h={_h1_s4:.0f}%)"
                     )
-                    if METRICS_DB_AVAILABLE:
+                    if METRICS_DB_AVAILABLE and not token_data.get('_s3_gate_counted'):
+                        token_data['_s3_gate_counted'] = True
+                        token_data['_s3_first_gate'] = 'YOUNG_DOWN'
                         metrics_db.add_rejection_reason('STAGE3_YOUNG_DOWN')
                     return 'DEFER'
                 return 'SUPPORT'
@@ -5509,15 +5511,10 @@ class EntryGates:
                 )
                 if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
                     try:
-                        # Use first-fired Stage 3 gate key as defer_type for WINNER_MISSED attribution.
-                        # Priority: YOUNG_DOWN (hard gate) > _s3_first_gate (soft-penalty gate) > 'S4'.
-                        # This ensures get_hourly_winner_missed_breakdown() groups wrong-blocks by the
-                        # true first-fired Stage 3 gate rather than the generic STAGE4 bucket.
-                        _s4_defer_type = (
-                            'YOUNG_DOWN' if _young_dt_reason
-                            else token_data.get('_s3_first_gate')
-                            or 'S4'
-                        )
+                        # Use whichever Stage 3 gate fired first (set via _s3_first_gate sentinel).
+                        # YOUNG_DOWN, HOLDER, WYCKOFF etc. all set _s3_first_gate via the same
+                        # first-gate-only sentinel in token_data — no special-case overrides needed.
+                        _s4_defer_type = token_data.get('_s3_first_gate') or 'S4'
                         defer_audit_logger.log_defer(token_data, candle_data, _defer_msg, _s4_defer_type, chart_data)
                     except Exception:
                         pass

@@ -476,10 +476,20 @@ class TestSignalThresholdSource(unittest.TestCase):
         self.assertIn('log_defer', EG_SRC)
 
     def test_young_down_uses_own_defer_type(self):
-        # YOUNG_DOWN should log a DeferAuditLog with defer_type='YOUNG_DOWN'
-        # not generic 'S4', so WINNER_MISSED attribution maps to STAGE3_YOUNG_DOWN
-        self.assertIn("'YOUNG_DOWN'", EG_SRC)
+        # YOUNG_DOWN sets _s3_first_gate='YOUNG_DOWN' via sentinel so Stage 4 uses it
+        self.assertIn("_s3_first_gate'] = 'YOUNG_DOWN'", EG_SRC)
         self.assertIn('_s4_defer_type', EG_SRC)
+
+    def test_young_down_counter_guarded_by_sentinel(self):
+        # STAGE3_YOUNG_DOWN counter must check _s3_gate_counted sentinel
+        # so it doesn't double-count when a prior Stage 3 gate already fired
+        self.assertIn("not token_data.get('_s3_gate_counted')", EG_SRC)
+        self.assertIn("_s3_gate_counted'] = True", EG_SRC)
+
+    def test_stage4_defer_type_no_special_young_down_override(self):
+        # Stage 4 defer_type must use _s3_first_gate uniformly — no special YOUNG_DOWN override.
+        # The sentinel mechanism handles priority for ALL gates including YOUNG_DOWN.
+        self.assertIn("token_data.get('_s3_first_gate') or 'S4'", EG_SRC)
 
     def test_all_soft_penalty_gates_in_defer_to_gate_key(self):
         # All Stage 3 gate short keys must be in _DEFER_TO_GATE_KEY in defer_audit_system
