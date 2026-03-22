@@ -57,11 +57,21 @@ except ImportError:
     defer_audit_logger = None
 
 
-def _log_eval_outcome(token_data: dict, outcome_stage: str, brief_reason: str = '') -> None:
-    """Task #21: Log a pipeline evaluation outcome to PipelineOutcomeLog. Never raises."""
+def _log_eval_outcome(token_data: dict, outcome_type: str,
+                      stage_blocked: str, reason: str = '') -> None:
+    """
+    Task #21: Log the FIRST non-buy pipeline outcome for a token this cycle.
+    Deduplication: skips if token_data['_outcome_logged'] is already set.
+    outcome_type: HOLDER / FK / DT / S4 / NO_PATTERN / HARD_BLOCK / LOW_SCORE
+    """
+    if token_data.get('_outcome_logged'):
+        return
     if DEFER_AUDIT_AVAILABLE and defer_audit_logger:
         try:
-            defer_audit_logger.log_pipeline_outcome(token_data, outcome_stage, brief_reason)
+            defer_audit_logger.log_pipeline_outcome(
+                token_data, outcome_type, stage_blocked, reason
+            )
+            token_data['_outcome_logged'] = True
         except Exception:
             pass
 
@@ -771,7 +781,7 @@ class EntryGates:
                         )
                     except Exception:
                         pass
-                _log_eval_outcome(token_data, 'STAGE3_HOLDER', (_holder_defer_reason or '')[:200])
+                _log_eval_outcome(token_data, 'HOLDER', 'STAGE3_HOLDER', (_holder_defer_reason or '')[:200])
         except Exception as _hg_err:
             logger.debug(f"   Holder gate error for {token_name}: {_hg_err}")
 
@@ -1006,7 +1016,7 @@ class EntryGates:
                         defer_audit_logger.log_defer(token_data, candle_data, falling_knife_reason, 'FK', chart_data)
                     except Exception:
                         pass
-                _log_eval_outcome(token_data, 'STAGE3_FK', (falling_knife_reason or '')[:200])
+                _log_eval_outcome(token_data, 'FK', 'STAGE3_FK', (falling_knife_reason or '')[:200])
             else:
                 # Shouldn't happen but handle hard block case
                 hard_block_reasons.append(falling_knife_reason)
@@ -1200,7 +1210,7 @@ class EntryGates:
                                 defer_audit_logger.log_defer(token_data, candle_data, _dt_reason, 'DT', chart_data)
                             except Exception:
                                 pass
-                        _log_eval_outcome(token_data, 'STAGE3_DT', (_dt_reason or '')[:200])
+                        _log_eval_outcome(token_data, 'DT', 'STAGE3_DT', (_dt_reason or '')[:200])
             
             # Gate 14: Straight Line Pump Check (for EARLY/CORE zones)
             if age_zone in ["EARLY_ZONE", "CORE_ZONE"]:
@@ -1584,6 +1594,12 @@ class EntryGates:
                     logger.warning(f"⚠️ [REJECTION] log_rejection_to_db returned False for {token_name}")
             except Exception as e:
                 logger.error(f"❌ [REJECTION] Exception: {token_name} - {e}")
+
+        # Task #21: Log hard block outcomes to pipeline_outcome_log
+        if is_hard_block and hard_block_reasons:
+            _hb_stage = hard_block_reasons[0].split(':')[0][:40]
+            _hb_reason = '; '.join(hard_block_reasons)[:200]
+            _log_eval_outcome(token_data, 'HARD_BLOCK', _hb_stage, _hb_reason)
         
         return passed, rejection_reasons, is_hard_block
     
@@ -5266,6 +5282,10 @@ class EntryGates:
                             f"   ⏳ DEFER STAGE2_NO_STRUCTURE [{token_data.get('name', '?')}]: "
                             f"no pattern/trendline/support, vol={vol_ratio:.1f}x, pressure={pressure_score} — wait"
                         )
+                        _log_eval_outcome(
+                            token_data, 'NO_PATTERN', 'STAGE2_NO_STRUCTURE',
+                            f"No pattern/trendline/support. vol={vol_ratio:.1f}x pressure={pressure_score}/100"
+                        )
                         return {
                             'passed': False,
                             'defer_reason': (
@@ -5318,6 +5338,10 @@ class EntryGates:
                             f"   ⏳ DEFER STAGE2_NO_STRUCTURE [{token_data.get('name', '?')}]: "
                             f"structure path, no pattern/trendline/support, "
                             f"vol={vol_ratio:.1f}x, pressure={pressure_score} — wait"
+                        )
+                        _log_eval_outcome(
+                            token_data, 'NO_PATTERN', 'STAGE2_NO_STRUCTURE',
+                            f"Structure path: no pattern/trendline/support. vol={vol_ratio:.1f}x pressure={pressure_score}/100"
                         )
                         return {
                             'passed': False,
@@ -5409,7 +5433,7 @@ class EntryGates:
                             defer_audit_logger.log_defer(token_data, candle_data, _fk_reason, 'FK', chart_data)
                         except Exception:
                             pass
-                    _log_eval_outcome(token_data, 'STAGE3_FK', (_fk_reason or '')[:200])
+                    _log_eval_outcome(token_data, 'FK', 'STAGE3_FK', (_fk_reason or '')[:200])
                     return {
                         'passed': False,
                         'defer_reason': f"STAGE3_REAL_FLAG: {_fk_reason}",
@@ -5529,7 +5553,7 @@ class EntryGates:
         # ── Minimum floors ─────────────────────────────────────────────────────
         if volume_score < 10:
             _log_eval_outcome(
-                token_data, 'STAGE_FLOOR_VOL',
+                token_data, 'LOW_SCORE', 'STAGE_FLOOR_VOL',
                 f"vol_ratio {vol_ratio:.1f}x below 1.0x minimum"
             )
             return {
@@ -5545,7 +5569,7 @@ class EntryGates:
             }
         if pressure_score < 40 and signal_type != 'STRONG':
             _log_eval_outcome(
-                token_data, 'STAGE_FLOOR_PRESSURE',
+                token_data, 'LOW_SCORE', 'STAGE_FLOOR_PRESSURE',
                 f"Pressure {pressure_score}/100 below 40 minimum, signal_type={signal_type}"
             )
             return {
@@ -5569,7 +5593,7 @@ class EntryGates:
             signal_tier = 'SPECULATIVE'
         else:
             _log_eval_outcome(
-                token_data, 'STAGE_SCORE_LOW',
+                token_data, 'LOW_SCORE', 'STAGE_SCORE_LOW',
                 f"score {total_score}/100 below 50 (stage={stage_score_adj:.0f} pat={pattern_score} vol={volume_score} penalty=-{ctx_penalty})"
             )
             return {
@@ -5589,7 +5613,7 @@ class EntryGates:
         if signal_tier == 'SPECULATIVE':
             if signal_type != 'SPECULATIVE':
                 _log_eval_outcome(
-                    token_data, 'SPECULATIVE_SAFETY_LOCK',
+                    token_data, 'LOW_SCORE', 'SPECULATIVE_SAFETY_LOCK',
                     f"score {total_score} speculative but signal_type={signal_type}"
                 )
                 return {
@@ -5607,7 +5631,7 @@ class EntryGates:
             _ok_stages = {'shakeout', 'accumulation', 'reclassified_bounce', 'reclassified_pressure'}
             if token_stage not in _ok_stages:
                 _log_eval_outcome(
-                    token_data, 'SPECULATIVE_SAFETY_LOCK',
+                    token_data, 'LOW_SCORE', 'SPECULATIVE_SAFETY_LOCK',
                     f"stage '{token_stage}' not shakeout/accumulation"
                 )
                 return {
@@ -5677,7 +5701,7 @@ class EntryGates:
                     except Exception:
                         pass
                 _log_eval_outcome(
-                    token_data, 'STAGE4_ENTRY_TIMING',
+                    token_data, 'S4', 'STAGE4_ENTRY_TIMING',
                     f"score={total_score} — no SUPPORT/BREAKOUT/TREND trigger"
                 )
                 return {
@@ -5711,7 +5735,7 @@ class EntryGates:
                     except Exception:
                         pass
                 if _bqf_defer:
-                    _log_eval_outcome(token_data, 'BQF_DEFER', (_bqf_reason or '')[:200])
+                    _log_eval_outcome(token_data, 'S4', 'BQF_DEFER', (_bqf_reason or '')[:200])
                     return {
                         'passed': False,
                         'defer_reason': _bqf_reason,
@@ -5721,7 +5745,7 @@ class EntryGates:
                         'entry_type': 'NONE',
                     }
                 else:
-                    _log_eval_outcome(token_data, 'BQF_REJECT', (_bqf_reason or '')[:200])
+                    _log_eval_outcome(token_data, 'S4', 'BQF_REJECT', (_bqf_reason or '')[:200])
                     return {
                         'passed': False,
                         'defer_reason': _bqf_reason,
@@ -5742,10 +5766,6 @@ class EntryGates:
             f"(resumed_from_stage={resume_from_stage})"
         )
 
-        _log_eval_outcome(
-            token_data, 'SIGNAL_PASS',
-            f"tier={signal_tier} score={total_score} type={entry_type}"
-        )
         return {
             'passed': True,
             'entry_score': total_score,

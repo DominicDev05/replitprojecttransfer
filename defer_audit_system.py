@@ -1773,10 +1773,14 @@ class DeferAuditLogger:
 
     # ── Task #21: Pipeline outcome logging ───────────────────────────────────
 
-    def log_pipeline_outcome(self, token_data: dict, outcome_stage: str, brief_reason: str = '') -> None:
+    def log_pipeline_outcome(self, token_data: dict, outcome_type: str,
+                              stage_blocked: str, reason: str = '') -> None:
         """
-        Task #21: Write one row to pipeline_outcome_log for every terminal
-        pipeline result (DEFER / BLOCK / SIGNAL).  Non-fatal — never raises.
+        Task #21: Write one row to pipeline_outcome_log for the FIRST terminal
+        non-buy pipeline result per token per evaluation cycle.
+        outcome_type: HOLDER / FK / DT / S4 / NO_PATTERN / HARD_BLOCK / LOW_SCORE
+        stage_blocked: the specific gate string (e.g. STAGE2_NO_PATTERN, LIVE_REGIME)
+        Non-fatal — never raises.
         """
         try:
             from models import PipelineOutcomeLog
@@ -1790,23 +1794,15 @@ class DeferAuditLogger:
             except (TypeError, ValueError):
                 mcap = None
 
-            stage_upper = (outcome_stage or '').upper()
-            if 'SIGNAL' in stage_upper or stage_upper == 'PASS':
-                label = 'SIGNAL'
-            elif 'BLOCK' in stage_upper or 'HARD' in stage_upper:
-                label = 'BLOCK'
-            else:
-                label = 'DEFER'
-
             with _app.app_context():
                 record = PipelineOutcomeLog(
-                    logged_at=datetime.utcnow(),
+                    evaluated_at=datetime.utcnow(),
                     token_name=name,
                     token_address=address,
                     market_cap_usd=mcap,
-                    outcome_stage=outcome_stage[:40],
-                    outcome_label=label,
-                    brief_reason=(brief_reason or '')[:300],
+                    stage_blocked=stage_blocked[:40],
+                    outcome_type=outcome_type[:20],
+                    defer_reason=(reason or '')[:300],
                 )
                 db.session.add(record)
                 db.session.commit()
@@ -1819,57 +1815,87 @@ class DeferAuditLogger:
             except Exception:
                 pass
 
-    def get_hourly_evaluation_timeline(self, limit: int = 60) -> str:
+    def get_hourly_evaluation_timeline(self) -> str:
         """
-        Task #21: Return a formatted text block listing all pipeline evaluation
-        outcomes from the past hour, sorted oldest-to-newest.
+        Task #21: Return a formatted evaluation timeline for the past hour.
+        Groups: HARD_BLOCK first, then defers (HOLDER/FK/DT/S4/NO_PATTERN), then LOW_SCORE.
+        Truncates at 30 tokens with "... and N more".
         Returns empty string on error or if no records.
         """
         try:
             from models import PipelineOutcomeLog
             from app import db, app as _app
 
-            cutoff = datetime.utcnow() - timedelta(hours=1)
+            now    = datetime.utcnow()
+            cutoff = now - timedelta(hours=1)
+            # Hour window label: e.g. "14:00 → 15:00"
+            start_h = f"{cutoff.hour:02d}:00"
+            end_h   = f"{now.hour:02d}:00"
+
             with _app.app_context():
                 records = (
                     db.session.query(PipelineOutcomeLog)
-                    .filter(PipelineOutcomeLog.logged_at >= cutoff)
-                    .order_by(PipelineOutcomeLog.logged_at.asc())
-                    .limit(limit)
+                    .filter(PipelineOutcomeLog.evaluated_at >= cutoff)
+                    .order_by(PipelineOutcomeLog.evaluated_at.asc())
                     .all()
                 )
 
             if not records:
                 return ""
 
-            total = len(records)
-            signals = sum(1 for r in records if r.outcome_label == 'SIGNAL')
-            defers  = sum(1 for r in records if r.outcome_label == 'DEFER')
-            blocks  = sum(1 for r in records if r.outcome_label == 'BLOCK')
+            # Group order: HARD_BLOCK → defer types → LOW_SCORE
+            _GROUP_ORDER = ['HARD_BLOCK', 'HOLDER', 'FK', 'DT', 'S4',
+                            'NO_PATTERN', 'LOW_SCORE']
+            _DISPLAY = {
+                'HARD_BLOCK':  'Hard block',
+                'HOLDER':      'HOLDER defer',
+                'FK':          'FK defer',
+                'DT':          'DT defer',
+                'S4':          'Stage 4 timing',
+                'NO_PATTERN':  'Stage 2 no-pattern',
+                'LOW_SCORE':   'Low score',
+            }
 
-            lines = [
-                f"📋 EVALUATED TOKENS (1h) — {total} events "
-                f"| ✅ {signals} signal | ⏳ {defers} defer | 🚫 {blocks} block\n"
-            ]
-            for r in records:
-                ts = r.logged_at.strftime('%H:%M')
-                ca_short = (r.token_address or '')[:8]
-                mcap_val = r.market_cap_usd or 0
-                if mcap_val >= 1_000_000:
-                    mcap_str = f"${mcap_val/1_000_000:.1f}M"
-                elif mcap_val >= 1_000:
-                    mcap_str = f"${mcap_val/1000:.0f}K"
-                elif mcap_val > 0:
-                    mcap_str = f"${mcap_val:.0f}"
+            def _sort_key(r):
+                ot = r.outcome_type or ''
+                try:
+                    return (_GROUP_ORDER.index(ot), r.evaluated_at)
+                except ValueError:
+                    return (len(_GROUP_ORDER), r.evaluated_at)
+
+            sorted_records = sorted(records, key=_sort_key)
+            total          = len(sorted_records)
+            shown          = sorted_records[:30]
+            remainder      = total - 30
+
+            header = (
+                f"📋 EVALUATED TOKENS ({start_h} → {end_h}) — {total} tokens\n"
+            )
+            lines = [header]
+
+            for r in shown:
+                ts      = r.evaluated_at.strftime('%H:%M')
+                ca      = r.token_address or ''
+                ca_fmt  = f"{ca[:6]}...pump" if len(ca) >= 6 else ca
+                mcap_v  = r.market_cap_usd or 0
+                if mcap_v >= 1_000_000:
+                    mcap_s = f"${mcap_v/1_000_000:.1f}M"
+                elif mcap_v >= 1_000:
+                    mcap_s = f"${mcap_v/1000:.0f}k"
+                elif mcap_v > 0:
+                    mcap_s = f"${mcap_v:.0f}"
                 else:
-                    mcap_str = "?"
-                icon = {'SIGNAL': '✅', 'BLOCK': '🚫', 'DEFER': '⏳'}.get(r.outcome_label, '•')
-                brief = (r.brief_reason or '')[:100]
-                name_padded = (r.token_name or '?')[:15]
+                    mcap_s = "?"
+                label   = _DISPLAY.get(r.outcome_type or '', r.outcome_type or '?')
+                reason  = (r.defer_reason or '')[:120]
+                name    = (r.token_name or '?')[:20]
                 lines.append(
-                    f"{icon} {ts} {name_padded:<15} {mcap_str:<7} [{ca_short}]\n"
-                    f"   {r.outcome_stage}: {brief}\n"
+                    f"{ts} → {name} | {label} | {mcap_s} | {ca_fmt}\n"
+                    f"         {reason}"
                 )
+
+            if remainder > 0:
+                lines.append(f"... and {remainder} more")
 
             return "\n".join(lines)
 

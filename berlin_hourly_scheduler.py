@@ -492,7 +492,7 @@ class BerlinHourlyScheduler:
         evaluation_timeline_text = ""
         try:
             from defer_audit_system import defer_audit_logger as _dal21
-            evaluation_timeline_text = _dal21.get_hourly_evaluation_timeline(limit=60)
+            evaluation_timeline_text = _dal21.get_hourly_evaluation_timeline()
         except Exception:
             evaluation_timeline_text = ""
 

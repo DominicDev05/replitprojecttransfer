@@ -1679,22 +1679,23 @@ class SignalOutcome(db.Model):
 
 class PipelineOutcomeLog(db.Model):
     """
-    Task #21: One row per pipeline evaluation outcome.
+    Task #21: One row per pipeline evaluation outcome (first evaluation only).
     Powers the hourly evaluation timeline in the admin report.
     Suppresses individual Telegram defer alerts — all info is here.
+    outcome_type: HOLDER / FK / DT / S4 / NO_PATTERN / HARD_BLOCK / LOW_SCORE
     """
     __tablename__ = 'pipeline_outcome_log'
 
     id             = db.Column(db.Integer, primary_key=True)
-    logged_at      = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
+    evaluated_at   = db.Column(db.DateTime, default=datetime.utcnow, nullable=False)
     token_name     = db.Column(db.String(200), nullable=False)
     token_address  = db.Column(db.String(64),  nullable=False)
     market_cap_usd = db.Column(db.Float)
-    outcome_stage  = db.Column(db.String(40),  nullable=False)
-    outcome_label  = db.Column(db.String(20),  nullable=False)
-    brief_reason   = db.Column(db.String(300))
+    stage_blocked  = db.Column(db.String(40),  nullable=False)
+    outcome_type   = db.Column(db.String(20),  nullable=False)
+    defer_reason   = db.Column(db.String(300))
 
     __table_args__ = (
-        Index('idx_pol_logged_at',     'logged_at'),
+        Index('idx_pol_evaluated_at',  'evaluated_at'),
         Index('idx_pol_token_address', 'token_address'),
     )
