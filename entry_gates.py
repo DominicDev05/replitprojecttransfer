@@ -939,12 +939,11 @@ class EntryGates:
                 token_data.get('price_change_5min_pct', 0) or
                 (chart_data.get('price_change_5m', 0) if chart_data else 0) or 0
             )
-            # Require at least 10 candles for a reliable baseline.
-            # Use the last 20 prior candles (excluding current) as the average baseline
+            # Require at least 20 prior candles + 1 current for a full 20-candle baseline.
             # per spec: vol_ratio = last_candle_vol / 20-candle-avg ≥ 2.0.
-            if len(_mb_vols) >= 10:
+            if len(_mb_vols) >= 21:
                 _mb_last_vol = _mb_vols[-1]
-                _mb_prior_vols = _mb_vols[-21:-1]  # up to 20 prior candles
+                _mb_prior_vols = _mb_vols[-21:-1]  # exactly 20 prior candles
                 _mb_avg_vol = sum(_mb_prior_vols) / len(_mb_prior_vols) if _mb_prior_vols else 0
                 _mb_vol_ratio = _mb_last_vol / _mb_avg_vol if _mb_avg_vol > 0 else 0
                 if _mb_vol_ratio >= 2.0 and _mb_price_chg_5m >= 3.0:
@@ -3478,7 +3477,10 @@ class EntryGates:
         - passed=False, should_defer=False: Hard block (shouldn't happen here)
         """
         token_name = token_data.get('name', 'Unknown')
-        
+
+        # Reset per-cycle flag so stale borderline penalty never carries into later evaluations
+        token_data['fk_borderline_penalty'] = 0
+
         if not self.config.get('enable_falling_knife_gate', True):
             return True, "", False
         
@@ -5815,7 +5817,10 @@ class IgnitionEngine:
         """
         if not self.config.get('enable_dead_token_filter', True):
             return True, ""
-        
+
+        # Reset per-cycle flags so they never carry stale state into subsequent evaluations
+        token_data['dt_volume_spike_bypass'] = False
+
         token_name = token_data.get('name', 'Unknown')
         age_threshold = self.config.get('dead_token_age_threshold_min', 90)
         

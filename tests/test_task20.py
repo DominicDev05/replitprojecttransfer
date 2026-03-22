@@ -116,7 +116,7 @@ class TestCheckDeadTokenVolumeSpike(unittest.TestCase):
         self.assertFalse(result[0])
         mode = result[2] if len(result) > 2 else 'DEFER'
         self.assertEqual(mode, 'DEFER')
-        self.assertNotIn('dt_volume_spike_bypass', token_data)
+        self.assertFalse(token_data.get('dt_volume_spike_bypass'))
 
     def test_dt_below_threshold_with_spike_returns_penalty(self):
         """Token never pumped BUT spike detected → PENALTY (3-tuple mode='PENALTY').
@@ -230,7 +230,7 @@ class TestFallingKnifeBorderlinePenalty(unittest.TestCase):
         passed, reason, should_defer = self.eg._check_falling_knife(candles, token_data)
         self.assertFalse(passed)
         self.assertTrue(should_defer)
-        self.assertNotIn('fk_borderline_penalty', token_data)
+        self.assertFalse(token_data.get('fk_borderline_penalty'))
 
     def test_borderline_fk_exact_threshold_gives_penalty_not_defer(self):
         """lower_low_count == 3 (the threshold) → penalty -12, no DEFER."""
@@ -265,8 +265,9 @@ class TestMomentumBypassInCheckGates(unittest.TestCase):
     """evaluate() momentum bypass skips Gate 12 (FK) and Gate 13 (DT)."""
 
     def _make_momentum_token(self, price_chg_5m=5.0, vol_spike=3.0, age_min=150, max_gain=10.0):
-        """Token that would trigger DT gate but has strong momentum."""
-        n = 20
+        """Token that would trigger DT gate but has strong momentum.
+        Uses 21 candles so the 20-candle prior baseline is always fully populated."""
+        n = 21
         base_vol = 100
         candles = []
         for i in range(n):
@@ -411,7 +412,7 @@ class TestMomentumBypassInCheckGates(unittest.TestCase):
         self.assertTrue(token_data.get('momentum_bypass_fired'))
 
         # Cycle 2: same token_data dict, now low vol (bypass should NOT persist)
-        flat_candles = [{'open': 1.0, 'high': 1.01, 'low': 0.99, 'close': 1.0, 'volume': 100} for _ in range(20)]
+        flat_candles = [{'open': 1.0, 'high': 1.01, 'low': 0.99, 'close': 1.0, 'volume': 100} for _ in range(21)]
         token_data['candle_data'] = flat_candles
         token_data['price_change_5min_pct'] = 0.5  # low price change
         eg.evaluate(token_data, chart_data)
