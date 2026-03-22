@@ -1114,7 +1114,7 @@ class DeferAuditLogger:
                 missed = _records
 
             if not missed:
-                return ""
+                return "  FK/DT sub-reasons: N/A — no WINNER_MISSED blocks this hour"
 
             # Map readable short names for display
             _TAG_LABELS = {

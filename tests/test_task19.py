@@ -278,9 +278,9 @@ class TestGetFkSubReasonBreakdown(unittest.TestCase):
     def _run(self, records):
         return self._inst().get_fk_sub_reason_breakdown(_records=records)
 
-    def test_empty_when_no_missed(self):
+    def test_na_when_no_missed(self):
         result = self._run([])
-        self.assertEqual(result, "")
+        self.assertIn('N/A', result)
 
     def test_fk_block_shown_correctly(self):
         r1 = _make_record(defer_type='FK', root_causes_json=['STAGE3_FK', 'FK_SHAKEOUT_MISREAD'])
