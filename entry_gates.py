@@ -1600,6 +1600,17 @@ class EntryGates:
             _hb_stage = hard_block_reasons[0].split(':')[0][:40]
             _hb_reason = '; '.join(hard_block_reasons)[:200]
             _log_eval_outcome(token_data, 'HARD_BLOCK', _hb_stage, _hb_reason)
+
+        # Task #21: Catch-all — log any non-buy outcome that was not yet recorded
+        # (soft rejects and defers not hooked above). Preserves _outcome_logged dedup.
+        if not passed and not token_data.get('_outcome_logged'):
+            _fallback_stage = 'ENTRY_GATES_REJECT'
+            _fallback_reason = (
+                '; '.join(rejection_reasons) or
+                '; '.join(hard_block_reasons) or
+                'rejected by entry gates'
+            )[:200]
+            _log_eval_outcome(token_data, 'HARD_BLOCK', _fallback_stage, _fallback_reason)
         
         return passed, rejection_reasons, is_hard_block
     

@@ -1693,7 +1693,7 @@ class PipelineOutcomeLog(db.Model):
     market_cap_usd = db.Column(db.Float)
     stage_blocked  = db.Column(db.String(40),  nullable=False)
     outcome_type   = db.Column(db.String(20),  nullable=False)
-    defer_reason   = db.Column(db.String(300))
+    defer_reason   = db.Column(db.String(200))
 
     __table_args__ = (
         Index('idx_pol_evaluated_at',  'evaluated_at'),

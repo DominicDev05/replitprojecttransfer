@@ -1802,7 +1802,7 @@ class DeferAuditLogger:
                     market_cap_usd=mcap,
                     stage_blocked=stage_blocked[:40],
                     outcome_type=outcome_type[:20],
-                    defer_reason=(reason or '')[:300],
+                    defer_reason=(reason or '')[:200],
                 )
                 db.session.add(record)
                 db.session.commit()
@@ -1868,14 +1868,18 @@ class DeferAuditLogger:
 
             header = f"📋 EVALUATED TOKENS ({start_h} → {end_h}) — {total} tokens\n"
 
-            # Character-budget truncation: keep well under Telegram's 4096 limit.
-            # Reserve 2048 chars for other report sections; timeline gets 1800 chars max.
+            # Primary: count-based truncation at 30 entries (spec requirement).
+            # Secondary: character-safety guard — stop early if approaching 1800 chars
+            # to stay well under Telegram's 4096-char message cap.
+            COUNT_LIMIT = 30
             CHAR_BUDGET = 1800
             budget_used = len(header)
             entry_lines = []
             shown_count = 0
 
             for r in sorted_records:
+                if shown_count >= COUNT_LIMIT:
+                    break
                 ts      = r.evaluated_at.strftime('%H:%M')
                 ca      = r.token_address or ''
                 ca_fmt  = f"{ca[:6]}...pump" if len(ca) >= 6 else ca
@@ -1889,14 +1893,14 @@ class DeferAuditLogger:
                 else:
                     mcap_s = "?"
                 label  = _DISPLAY.get(r.outcome_type or '', r.outcome_type or '?')
-                reason = (r.defer_reason or '')[:80]
+                reason = (r.defer_reason or '')[:200]
                 name   = (r.token_name or '?')[:18]
                 entry  = (
                     f"{ts} → {name} | {label} | {mcap_s} | {ca_fmt}\n"
                     f"         {reason}"
                 )
                 entry_len = len(entry) + 1  # +1 for join newline
-                # Reserve 30 chars for the trailing "... and N more" line
+                # Secondary char guard: stop early only if char budget would be exceeded
                 if budget_used + entry_len + 30 > CHAR_BUDGET:
                     break
                 entry_lines.append(entry)
