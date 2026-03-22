@@ -1630,3 +1630,45 @@ class TradeAuditLog(db.Model):
         Index('idx_tal_token_address',    'token_address'),
         Index('idx_tal_outcome_linked',   'outcome_linked_at'),
     )
+
+
+class SignalOutcome(db.Model):
+    """
+    Task #18: Independent 4-hour price tracker for every BUY signal.
+    Outcome assigned from price action alone — not from actual exit signals.
+
+    WIN       : peak_roi >= +30% above entry price
+    LOSS      : price dropped >= -20% below entry price (trough_roi <= -20)
+    BREAKEVEN : after 4 hours, neither threshold was hit
+    """
+    __tablename__ = 'signal_outcomes'
+
+    id         = db.Column(db.Integer, primary_key=True)
+    created_at = db.Column(db.DateTime, default=datetime.utcnow, nullable=False, index=True)
+
+    token_address  = db.Column(db.String(64),  nullable=False, index=True)
+    token_name     = db.Column(db.String(200),  nullable=False)
+    token_symbol   = db.Column(db.String(50))
+
+    entry_price      = db.Column(db.Float, nullable=False)
+    signal_tier      = db.Column(db.String(30))   # STRONG_BUY / BUY / SPECULATIVE
+    entry_type       = db.Column(db.String(30))   # SUPPORT / BREAKOUT / TREND
+    entry_score      = db.Column(db.Integer)      # 0-100 total pipeline score
+    conviction_score = db.Column(db.Integer)
+    ai_confidence    = db.Column(db.Float)
+    lifecycle_stage  = db.Column(db.String(50))
+
+    tracking_prices_json = db.Column(JSONB)        # [{ts, price}, …]
+
+    outcome      = db.Column(db.String(20), index=True)  # WIN / LOSS / BREAKEVEN / null while pending
+    peak_roi     = db.Column(db.Float)    # highest % above entry (positive = good)
+    trough_roi   = db.Column(db.Float)    # lowest % reached (negative = bad)
+    exit_roi     = db.Column(db.Float)    # % at resolution time
+    hold_minutes = db.Column(db.Integer)
+    resolved_at  = db.Column(db.DateTime)
+
+    __table_args__ = (
+        Index('idx_so_created_at',    'created_at'),
+        Index('idx_so_token_address', 'token_address'),
+        Index('idx_so_outcome',       'outcome'),
+    )

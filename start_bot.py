@@ -467,6 +467,21 @@ async def main():
     except Exception as _da_err:
         logger.warning(f"⚠️ Defer Audit System not started: {_da_err}")
 
+    # Task #18: Start Signal Outcome Tracker (independent 4-hour price tracker for BUY signals)
+    try:
+        from signal_outcome_tracker import signal_outcome_tracker as _sot
+        async def _run_signal_outcome_loop(_tracker) -> None:
+            while True:
+                await asyncio.sleep(1800)  # every 30 minutes
+                try:
+                    await _tracker.check_pending_outcomes()
+                except Exception:
+                    pass
+        asyncio.create_task(_run_signal_outcome_loop(_sot))
+        logger.info("✅ Signal Outcome Tracker started - checks BUY signal outcomes every 30 min")
+    except Exception as _sot_err:
+        logger.warning(f"⚠️ Signal Outcome Tracker not started: {_sot_err}")
+
     # Initialize components
     solana_tracker_discovery = SolanaTrackerFilteredDiscovery()
     # 🔒 NEW: Initialize Pump.fun Security Gate with 3-layer verification

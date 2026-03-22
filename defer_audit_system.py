@@ -394,6 +394,30 @@ class DeferAuditLogger:
             db.session.commit()
             logger.debug("[DeferAudit] Logged %s defer for %s (%s…)",
                          defer_type, token_name, token_address[:8])
+
+            # Task #19: Fire Defer Diagnostic Telegram Alert (non-blocking)
+            try:
+                import asyncio as _asyncio
+                _msg = self._build_defer_alert(
+                    token_name=token_name,
+                    token_address=token_address,
+                    defer_type=defer_type,
+                    defer_reason=defer_reason or '',
+                    price=price,
+                    age_hours=age_hours,
+                    lifecycle=lifecycle,
+                    truth=truth,
+                    dex_url=dex_url,
+                    token_data=token_data,
+                )
+                loop = _asyncio.get_event_loop()
+                if loop.is_running():
+                    loop.create_task(self._send_defer_alert(_msg))
+                else:
+                    loop.run_until_complete(self._send_defer_alert(_msg))
+            except Exception as _alert_err:
+                logger.debug("[DeferAudit] defer alert non-fatal: %s", _alert_err)
+
         except Exception as exc:
             logger.debug("[DeferAudit] log_defer non-fatal: %s", exc)
             try:
@@ -401,6 +425,91 @@ class DeferAuditLogger:
                 db.session.rollback()
             except Exception:
                 pass
+
+    # ── Task #19: Defer alert helpers ────────────────────────────────────────
+
+    def _build_defer_alert(self, *, token_name: str, token_address: str,
+                            defer_type: str, defer_reason: str,
+                            price: float, age_hours: float, lifecycle: str,
+                            truth: dict, dex_url: str, token_data: dict) -> str:
+        """
+        Build the full-context Telegram message for a single defer event.
+        Human admin reads this and labels it: Correct / False-Positive.
+        """
+        from datetime import datetime as _dt
+        ts = _dt.utcnow().strftime('%Y-%m-%d %H:%M UTC')
+
+        type_labels = {
+            'FK': '🔪 Falling-Knife (FK)',
+            'DT': '⏳ Too-Early / Dead-Token (DT)',
+            'S4': '🧠 Stage-4 AI Defer (S4)',
+        }
+        type_label = type_labels.get(defer_type.upper(), f'📋 {defer_type}')
+
+        # Truth layer fields
+        t_trend   = truth.get('truth_trend',  'unknown')
+        t_hl      = truth.get('truth_hl_score', 0)
+        t_support = truth.get('truth_support_proximity', 'unknown')
+        t_pattern = truth.get('truth_pattern', 'none')
+        t_quality = truth.get('setup_quality_score', 0)
+
+        # Bot context
+        b_pattern = token_data.get('confirmed_pattern') or token_data.get('bullish_pattern_detected') or 'none'
+        b_trend   = token_data.get('trend_direction') or token_data.get('chart_trend') or 'unknown'
+        b_conv    = token_data.get('conviction_score') or token_data.get('ai_confidence') or 'n/a'
+        b_score   = token_data.get('entry_score') or 'n/a'
+        b_vol     = token_data.get('volume_24h') or token_data.get('volume') or 'n/a'
+        b_mcap    = token_data.get('market_cap') or token_data.get('fdv') or 'n/a'
+
+        # Format large numbers
+        def _fmt(v):
+            try:
+                v = float(v)
+                return f"${v:,.0f}" if v >= 1000 else f"${v:.4f}"
+            except Exception:
+                return str(v)
+
+        lines = [
+            f"🚨 DEFER ALERT — {type_label}",
+            f"━━━━━━━━━━━━━━━━━━━━━━",
+            f"Token:   {token_name}",
+            f"Address: {token_address[:20]}…",
+            f"Time:    {ts}",
+            f"",
+            f"📋 DEFER DETAILS",
+            f"Type:   {defer_type}",
+            f"Reason: {defer_reason[:200]}",
+            f"",
+            f"📊 TOKEN CONTEXT",
+            f"Price:    {_fmt(price) if price else 'n/a'}",
+            f"Age:      {age_hours:.1f}h",
+            f"Stage:    {lifecycle}",
+            f"Volume:   {_fmt(b_vol)}",
+            f"MCap:     {_fmt(b_mcap)}",
+            f"",
+            f"🤖 BOT ANALYSIS",
+            f"Pattern:    {b_pattern}",
+            f"Trend:      {b_trend}",
+            f"Conviction: {b_conv}",
+            f"Score:      {b_score}",
+            f"",
+            f"🔍 TRUTH LAYER (independent)",
+            f"Trend:    {t_trend}",
+            f"HL Score: {t_hl}",
+            f"Support:  {t_support}",
+            f"Pattern:  {t_pattern}",
+            f"Quality:  {t_quality}/100",
+            f"",
+            f"🔗 {dex_url}",
+            f"",
+            f"📝 Label this defer:",
+            f"✅ CORRECT  |  ❌ FALSE-POSITIVE  |  ❓ UNCLEAR",
+        ]
+        return "\n".join(lines)
+
+    async def _send_defer_alert(self, text: str) -> bool:
+        """Fire a Telegram message to the admin channel for a defer event."""
+        return await self._send_text(text)
 
     # ── Async: outcome tracking loop ─────────────────────────────────────────
 

@@ -512,6 +512,17 @@ class BerlinHourlyScheduler:
             report += f"{defer_accuracy_snippet}\n"
         if trade_accuracy_snippet:
             report += f"{trade_accuracy_snippet}\n"
+
+        # Task #18: Signal outcome win-rate block
+        signal_outcome_snippet = ""
+        try:
+            from signal_outcome_tracker import signal_outcome_tracker as _sot18
+            signal_outcome_snippet = _sot18.get_hourly_win_rate_snippet()
+        except Exception:
+            pass
+        if signal_outcome_snippet:
+            report += f"{sep}\n{signal_outcome_snippet}\n"
+
         report += f"{sep}\n{pipeline_pressure_text}"
         report += f"⏱️ NEXT REPORT: {next_report_time}\n"
         

@@ -408,7 +408,15 @@ def _record_signal_to_database(token_data: Dict, signal_type: str, monitoring_se
                 
                 db.session.commit()
                 logger.info(f"✅ [DATABASE WRITE SUCCESS] {token_name} ({signal_type}) - Record ID: {signal_record.id}")
-                
+
+                # Task #18: Log BUY signals to independent 4-hour outcome tracker
+                if signal_type == 'BUY':
+                    try:
+                        from signal_outcome_tracker import signal_outcome_tracker as _sot
+                        _sot.log_buy_signal(token_data)
+                    except Exception as _sot_err:
+                        logger.debug("[SignalOutcome] hook non-fatal: %s", _sot_err)
+
                 # Production logger call - wrapped to prevent failures
                 try:
                     from production_logger import prod_log
