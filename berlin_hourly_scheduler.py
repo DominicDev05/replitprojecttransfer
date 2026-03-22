@@ -488,6 +488,14 @@ class BerlinHourlyScheduler:
             f"Sell: {stats.get('sell_signals', 0)}\n"
         )
         
+        # ── Task #21: Hourly evaluation timeline ──────────────────────────────
+        evaluation_timeline_text = ""
+        try:
+            from defer_audit_system import defer_audit_logger as _dal21
+            evaluation_timeline_text = _dal21.get_hourly_evaluation_timeline(limit=60)
+        except Exception:
+            evaluation_timeline_text = ""
+
         # ── Assemble report ────────────────────────────────────────────────────
         sep = "━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"
         report = (
@@ -543,6 +551,8 @@ class BerlinHourlyScheduler:
             report += f"{sep}\n{lifecycle_accuracy_snippet}\n"
 
         report += f"{sep}\n{pipeline_pressure_text}"
+        if evaluation_timeline_text:
+            report += f"{sep}\n{evaluation_timeline_text}\n"
         report += f"⏱️ NEXT REPORT: {next_report_time}\n"
         
         # Send to Admin Telegram channel

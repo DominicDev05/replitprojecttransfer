@@ -493,28 +493,9 @@ class DeferAuditLogger:
             logger.debug("[DeferAudit] Logged %s defer for %s (%s…)",
                          defer_type, token_name, token_address[:8])
 
-            # Task #19: Fire Defer Diagnostic Telegram Alert (non-blocking)
-            try:
-                import asyncio as _asyncio
-                _msg = self._build_defer_alert(
-                    token_name=token_name,
-                    token_address=token_address,
-                    defer_type=defer_type,
-                    defer_reason=defer_reason or '',
-                    price=price,
-                    age_hours=age_hours,
-                    lifecycle=lifecycle,
-                    truth=truth,
-                    dex_url=dex_url,
-                    token_data=token_data,
-                )
-                loop = _asyncio.get_event_loop()
-                if loop.is_running():
-                    loop.create_task(self._send_defer_alert(_msg))
-                else:
-                    loop.run_until_complete(self._send_defer_alert(_msg))
-            except Exception as _alert_err:
-                logger.debug("[DeferAudit] defer alert non-fatal: %s", _alert_err)
+            # Task #21: Individual defer Telegram alerts suppressed.
+            # All defer data is now captured in PipelineOutcomeLog and shown in the
+            # hourly evaluation timeline instead of per-event Telegram noise.
 
         except Exception as exc:
             logger.debug("[DeferAudit] log_defer non-fatal: %s", exc)
@@ -1787,6 +1768,113 @@ class DeferAuditLogger:
                 f"avg ROI: {sign}{avg_roi:.1f}%{flag}"
             )
         except Exception:
+            return ""
+
+
+    # ── Task #21: Pipeline outcome logging ───────────────────────────────────
+
+    def log_pipeline_outcome(self, token_data: dict, outcome_stage: str, brief_reason: str = '') -> None:
+        """
+        Task #21: Write one row to pipeline_outcome_log for every terminal
+        pipeline result (DEFER / BLOCK / SIGNAL).  Non-fatal — never raises.
+        """
+        try:
+            from models import PipelineOutcomeLog
+            from app import db, app as _app
+
+            name    = (token_data.get('name') or token_data.get('token_name') or 'UNKNOWN')[:200]
+            address = (token_data.get('token_address') or token_data.get('address') or 'UNKNOWN')[:64]
+            mcap_raw = token_data.get('market_cap_usd') or token_data.get('market_cap') or 0
+            try:
+                mcap = float(mcap_raw) if mcap_raw else None
+            except (TypeError, ValueError):
+                mcap = None
+
+            stage_upper = (outcome_stage or '').upper()
+            if 'SIGNAL' in stage_upper or stage_upper == 'PASS':
+                label = 'SIGNAL'
+            elif 'BLOCK' in stage_upper or 'HARD' in stage_upper:
+                label = 'BLOCK'
+            else:
+                label = 'DEFER'
+
+            with _app.app_context():
+                record = PipelineOutcomeLog(
+                    logged_at=datetime.utcnow(),
+                    token_name=name,
+                    token_address=address,
+                    market_cap_usd=mcap,
+                    outcome_stage=outcome_stage[:40],
+                    outcome_label=label,
+                    brief_reason=(brief_reason or '')[:300],
+                )
+                db.session.add(record)
+                db.session.commit()
+
+        except Exception as _e:
+            logger.debug("[DeferAudit] log_pipeline_outcome non-fatal: %s", _e)
+            try:
+                from app import db as _db2
+                _db2.session.rollback()
+            except Exception:
+                pass
+
+    def get_hourly_evaluation_timeline(self, limit: int = 60) -> str:
+        """
+        Task #21: Return a formatted text block listing all pipeline evaluation
+        outcomes from the past hour, sorted oldest-to-newest.
+        Returns empty string on error or if no records.
+        """
+        try:
+            from models import PipelineOutcomeLog
+            from app import db, app as _app
+
+            cutoff = datetime.utcnow() - timedelta(hours=1)
+            with _app.app_context():
+                records = (
+                    db.session.query(PipelineOutcomeLog)
+                    .filter(PipelineOutcomeLog.logged_at >= cutoff)
+                    .order_by(PipelineOutcomeLog.logged_at.asc())
+                    .limit(limit)
+                    .all()
+                )
+
+            if not records:
+                return ""
+
+            total = len(records)
+            signals = sum(1 for r in records if r.outcome_label == 'SIGNAL')
+            defers  = sum(1 for r in records if r.outcome_label == 'DEFER')
+            blocks  = sum(1 for r in records if r.outcome_label == 'BLOCK')
+
+            lines = [
+                f"📋 EVALUATED TOKENS (1h) — {total} events "
+                f"| ✅ {signals} signal | ⏳ {defers} defer | 🚫 {blocks} block\n"
+            ]
+            for r in records:
+                ts = r.logged_at.strftime('%H:%M')
+                ca_short = (r.token_address or '')[:8]
+                mcap_val = r.market_cap_usd or 0
+                if mcap_val >= 1_000_000:
+                    mcap_str = f"${mcap_val/1_000_000:.1f}M"
+                elif mcap_val >= 1_000:
+                    mcap_str = f"${mcap_val/1000:.0f}K"
+                elif mcap_val > 0:
+                    mcap_str = f"${mcap_val:.0f}"
+                else:
+                    mcap_str = "?"
+                icon = {'SIGNAL': '✅', 'BLOCK': '🚫', 'DEFER': '⏳'}.get(r.outcome_label, '•')
+                brief = (r.brief_reason or '')[:100]
+                name_padded = (r.token_name or '?')[:15]
+                lines.append(
+                    f"{icon} {ts} {name_padded:<15} {mcap_str:<7} [{ca_short}]\n"
+                    f"   {r.outcome_stage}: {brief}\n"
+                )
+
+            return "\n".join(lines)
+
+        except Exception as _e:
+            logger.debug("[DeferAudit] get_hourly_evaluation_timeline error: %s", _e)
             return ""
 
 
